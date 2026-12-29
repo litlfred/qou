@@ -10,7 +10,7 @@ tents, one for each cell (`boundaryExcess_eq`). The slope of a tent is `1` on it
 weights are the partial fractions of `∏ (z - y_j) / ∏ (z - x_k)` (`sum_transitionWeight_div`), and by the second difference over the cells
 this function is `(1/z) ∏_c (c - z)² / ((c - 1 - z)(c + 1 - z))` (`one_div_mul_prod_cells`).
 
--- Ref: [biane2001] eq. (1.1) (arXiv math/0006111v2)
+-- Ref: [biane2000] eq. (1.1) (arXiv math/0006111v2)
 -/
 
 set_option autoImplicit false

@@ -14,7 +14,7 @@ theorem extends the real limit to that half plane, and `1/Γ_q(s) = [s]_q /Γ_q(
 Archimedean step: T1 tendsto_qGamma
 
 -- Ref: [askey1978] R. Askey, *The q-gamma and q-beta functions*, Applicable Analysis 8(2)
---   (1978), 125–141; [gasper-rahman2004] G. Gasper, M. Rahman, *Basic Hypergeometric Series*,
+--   (1978), 125–141; [gasper-rahman-2004] G. Gasper, M. Rahman, *Basic Hypergeometric Series*,
 --   2nd ed., CUP 2004, §1.10.
 -/
 

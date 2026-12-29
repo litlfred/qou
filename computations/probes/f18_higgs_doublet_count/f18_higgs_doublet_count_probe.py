@@ -9,6 +9,8 @@ import math
 import os
 from collections import Counter
 
+from qou_substrate.witness import q0_stamped
+
 OUT = {}
 FAIL = []
 
@@ -92,5 +94,6 @@ check("P5 6Y=+3 doublet is colour singlet",
 
 here = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(here, "f18-higgs-doublet-count.witness.json"), "w") as fh:
-    json.dump({"probe": "f18_higgs_doublet_count", "checks": OUT, "failures": FAIL}, fh, indent=2)
+    json.dump(q0_stamped({"probe": "f18_higgs_doublet_count", "checks": OUT, "failures": FAIL},
+                         "independent", "exact integer counts over the SU(5) states; reads no q0"), fh, indent=2)
 print(f"{len(OUT) - len(FAIL)} / {len(OUT)} as preregistered")

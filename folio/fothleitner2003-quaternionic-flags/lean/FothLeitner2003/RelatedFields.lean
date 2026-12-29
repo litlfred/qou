@@ -39,10 +39,8 @@ lemma sum_ι_cl {β : Type*} [Fintype β] (b : Module.Basis β K V) {n : ℕ} {w
   refine hom_ind (C := fun n w => ∑ i, ι K (b i) * cl (b.coord i) w = (n : K) • w) (fun a => ?_)
     (fun n x y hx hy => ?_) (fun n u x _ hx => ?_) hw
   · simp [cl_alg]
-  · dsimp only at hx hy ⊢
-    simp only [map_add, mul_add, Finset.sum_add_distrib, hx, hy, smul_add]
-  · dsimp only at hx ⊢
-    have h1 : ∀ i, ι K (b i) * cl (b.coord i) (ι K u * x) =
+  · simp only [map_add, mul_add, Finset.sum_add_distrib, hx, hy, smul_add]
+  · have h1 : ∀ i, ι K (b i) * cl (b.coord i) (ι K u * x) =
         b.coord i u • (ι K (b i) * x) + ι K u * (ι K (b i) * cl (b.coord i) x) := fun i => by
       have h2 : ι K (b i) * ι K u = -(ι K u * ι K (b i)) :=
         eq_neg_of_add_eq_zero_left (ι_add_mul_swap _ _)
@@ -127,15 +125,19 @@ lemma Related.sub {W W' : ExteriorAlgebra (Fn J G) (VF J G)}
     Related π (W - W') (Z - Z') := fun x => by
   have h1 : (evalAt x (W - W') : ExteriorAlgebra ℝ E) = (evalAt x W : ExteriorAlgebra ℝ E) -
     (evalAt x W' : ExteriorAlgebra ℝ E) := RingHom.map_sub (evalAt x) W W'
-  rw [h1, map_sub, h x, h' x]
-  exact (RingHom.map_sub (evalAt (π x)) Z Z').symm
+  have key : ∀ (T : E →L[ℝ] V) (a b c : ExteriorAlgebra ℝ E) (y z : ExteriorAlgebra ℝ V), c = a - b →
+      map T.toLinearMap a = y → map T.toLinearMap b = z → map T.toLinearMap c = y - z :=
+    fun T a b c y z hc hy hz => by rw [hc, map_sub, hy, hz]
+  exact (key _ _ _ _ _ _ h1 (h x) (h' x)).trans (RingHom.map_sub (evalAt (π x)) Z Z').symm
 
 lemma Related.neg {W : ExteriorAlgebra (Fn J G) (VF J G)}
     {Z : ExteriorAlgebra (Fn I P) (VF I P)} (h : Related π W Z) : Related π (-W) (-Z) := fun x => by
   have h1 : (evalAt x (-W) : ExteriorAlgebra ℝ E) = -(evalAt x W : ExteriorAlgebra ℝ E) :=
     RingHom.map_neg (evalAt x) W
-  rw [h1, map_neg, h x]
-  exact (RingHom.map_neg (evalAt (π x)) Z).symm
+  have key : ∀ (T : E →L[ℝ] V) (a c : ExteriorAlgebra ℝ E) (y : ExteriorAlgebra ℝ V), c = -a →
+      map T.toLinearMap a = y → map T.toLinearMap c = -y :=
+    fun T a c y hc hy => by rw [hc, map_neg, hy]
+  exact (key _ _ _ _ h1 (h x)).trans (RingHom.map_neg (evalAt (π x)) Z).symm
 
 lemma Related.sign {W : ExteriorAlgebra (Fn J G) (VF J G)}
     {Z : ExteriorAlgebra (Fn I P) (VF I P)} (h : Related π W Z) (n : ℕ) :
@@ -170,8 +172,12 @@ variable [J.Boundaryless] [CompleteSpace E] [I.Boundaryless] [CompleteSpace V]
 lemma Related.cl (hπ : ContMDiff J I ∞ π) (f : Fn I P) {W : ExteriorAlgebra (Fn J G) (VF J G)}
     {Z : ExteriorAlgebra (Fn I P) (VF I P)} (h : Related π W Z) :
     Related π (SchoutenLie.cl (dif ℝ (pull hπ f)) W) (SchoutenLie.cl (dif ℝ f) Z) := fun x => by
-  rw [evalAt_cl, dFn_pull, map_cl, h x]
-  exact (evalAt_cl f (π x) Z).symm
+  have key : ∀ (T : E →L[ℝ] V) (φ : V →ₗ[ℝ] ℝ) (φ' : E →ₗ[ℝ] ℝ) (w w' : ExteriorAlgebra ℝ E)
+      (z : ExteriorAlgebra ℝ V), φ' = φ ∘ₗ T.toLinearMap → w' = SchoutenLie.cl φ' w →
+      map T.toLinearMap w = z → map T.toLinearMap w' = SchoutenLie.cl φ z :=
+    fun T φ φ' w w' z h1 h2 h3 => by rw [h2, h1, map_cl, h3]
+  exact (key _ _ _ _ _ _ (dFn_pull hπ f x) (evalAt_cl (pull hπ f) x W) (h x)).trans
+    (evalAt_cl f (π x) Z).symm
 
 /-- The contraction of a bracket, from the Jacobi identity. -/
 lemma cl_br {K A L : Type*} [CommRing K] [CommRing A] [Algebra K A] [LieRing L] [Module A L]
@@ -229,9 +235,13 @@ theorem related_br [FiniteDimensional ℝ V] (hπ : ContMDiff J I ∞ π)
       (show E →L[ℝ] V from mfderiv J I π x).toLinearMap m1) m2
     refine sub_eq_zero.1 (eq_zero_of_cl (n := p + q) (by rwa [add_right_comm] at m3) fun φ => ?_)
     obtain ⟨f, rfl⟩ := hd x φ
-    have h3 := hf f x
-    rw [evalAt_cl, dFn_pull, map_cl] at h3
-    rw [map_sub, sub_eq_zero]
-    exact h3.trans (evalAt_cl f (π x) _)
+    have key : ∀ (T : E →L[ℝ] V) (φ : V →ₗ[ℝ] ℝ) (φ' : E →ₗ[ℝ] ℝ) (w w' : ExteriorAlgebra ℝ E)
+        (z z' : ExteriorAlgebra ℝ V), φ' = φ ∘ₗ T.toLinearMap → w' = SchoutenLie.cl φ' w →
+        z' = SchoutenLie.cl φ z → map T.toLinearMap w' = z' →
+        SchoutenLie.cl φ (map T.toLinearMap w - z) = 0 :=
+      fun T φ φ' w w' z z' h1 h2 h3 h4 => by
+        rw [map_sub, sub_eq_zero, ← h3, ← h4, h2, h1, map_cl]
+    exact key _ _ _ _ _ _ _ (dFn_pull hπ f x) (evalAt_cl (pull hπ f) x (br ℝ W W'))
+      (evalAt_cl f (π x) (br ℝ Z Z')) (hf f x)
 
 end FothLeitner2003.QuatrissonAction

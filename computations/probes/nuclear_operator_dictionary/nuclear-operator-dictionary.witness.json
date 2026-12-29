@@ -1,4 +1,5 @@
 {
+ "scriptFile": "nuclear_operator_dictionary_probe.py",
  "checks": {
   "B.braid": {
    "detail": "",

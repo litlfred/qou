@@ -89,7 +89,7 @@ from radial_star_qalpha_and_prolate_wkb_probe import (  # noqa: E402
 )
 from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     build_fcc_shell_ordering,
-    solve_form_b_alpha,
+    solve_form_c_alpha,
 )
 from witness_base import WitnessBuilder  # noqa: E402
 
@@ -246,7 +246,7 @@ def main() -> int:
     m_p_pred, m_n_pred = proton_neutron_mass_mev()
     set_compute_dps(WORK_DPS)
     m_n_avg = half * (m_p_pred + m_n_pred)
-    alpha_q = solve_form_b_alpha(q0)
+    alpha_q = solve_form_c_alpha(q0)
 
     c_m_s = codata("speed of light in vacuum").value
     c_fm_s = c_m_s * mp.mpf("1e15")

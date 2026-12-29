@@ -1,4 +1,5 @@
 {
+  "scriptFile": "hh1_bar_odd_channel_is_skein_generated.py",
   "schema": "qou-probe/v1",
   "probe": "bar-odd channel is Skein/a-generated (R-matrix reading)",
   "bean": "qou-qb8d follow-up; feeds qou-qb8e",

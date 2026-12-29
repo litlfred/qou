@@ -29,7 +29,7 @@
     "graph-spectrum",
     "golden-ratio"
   ],
-  "leanRef": "qou:QOU.Brings.DualLaplacianSpectrum.dual_min_poly",
+  "leanRef": "qou:QOU.Brings.DualLaplacianSpectrum.bring_face_laplacian_spectrum_every_item",
   "text": "bring-face-laplacian-spectrum.md",
   "provenance": "authored"
 }

@@ -16,7 +16,6 @@ export default remark({
     "conj:categorical-neutrality-saturated-shells",
     "prop:hoefsmit-seminormal-form",
     "rem:phi-n-global-section",
-    "conj:atom-word-mass-derivation",
   ],
   cites: ["geckpfeiffer2000", "mathas1999"],
   authorNotes: [

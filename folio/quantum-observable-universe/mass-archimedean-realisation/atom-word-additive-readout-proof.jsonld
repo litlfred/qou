@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-atom-word-additive-readout",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:atom-word-additive-readout",
+  "kind": "proof",
+  "title": "Proof that additive readouts of the atom word carry no surface, Coulomb or shell term",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-atom-word-additive-readout",
+    "papers/quantum-observable-universe/blocks/prop-mass-categorical-descent"
+  ],
+  "leanRef": "qou:QOU.Nuclear.AtomWordAdditiveReadout.no_shell",
+  "text": "atom-word-additive-readout-proof.md",
+  "provenance": "authored"
+}

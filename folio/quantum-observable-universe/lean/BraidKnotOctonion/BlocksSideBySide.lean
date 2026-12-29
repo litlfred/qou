@@ -91,9 +91,8 @@ theorem jimboEnd_blockIncl (hqi : q * qi = 1) (hM : M + 1 = (k + 1) * A) (a : Fi
   refine DFunLike.congr_fun (QOU.SchurWeyl.Hecke.hom_ext R q qi k
     (φ := (rhoGL (d := d) q qi hqi M).comp (blockIncl q qi ((k + 1) * a) (block_le hM a)))
     (ψ := (siteEnd (sites hM a)).comp (rhoGL (d := d) q qi hqi k)) fun i => ?_) y
-  rw [AlgHom.comp_apply, AlgHom.comp_apply, blockIncl_σ, rhoGL_σ, rhoGL_σ, braidEnd, braidEnd,
-    ← endOf_siteHom]
-  exact congrArg _ (siteHom_strandBraid _ q qi (Fin.ext rfl) (Fin.ext rfl)).symm
+  rw [AlgHom.comp_apply, AlgHom.comp_apply, blockIncl_σ, rhoGL_σ, rhoGL_σ, braidEnd, braidEnd]
+  exact (congrArg _ (siteHom_strandBraid _ q qi (Fin.ext rfl) (Fin.ext rfl)).symm).trans (endOf_siteHom _ _)
 
 /-- A product over distinct blocks is the tensor product of the operators. -/
 theorem prod_siteEnd {n r N d : ℕ} {ι : Fin n → (Fin r ↪ Fin N)} (h : IsSplit ι)

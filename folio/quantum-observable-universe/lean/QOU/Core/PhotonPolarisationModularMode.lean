@@ -5,6 +5,7 @@ Released under CC BY 4.0 as described in the repository LICENSE.
 import Mathlib.Algebra.Ring.Basic
 import Mathlib.Algebra.GroupWithZero.Basic
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # One thermal mode from the photon's two polarisation lines

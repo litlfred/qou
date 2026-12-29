@@ -1,0 +1,51 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-math-0312357v2",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "sha256": "5098cf2490b0c8bf55c100ad53aa13b8f1b0cf7f108b1f2ad1a3a5a60351cd65",
+  "file": "arxiv-math-0312357v2.pdf"
+ },
+ "provenance": {
+  "title": "Arakelov invariants of Riemann surfaces",
+  "authors": "Robin de Jong",
+  "arxiv": {
+   "id": "math/0312357",
+   "version": "2",
+   "primary_class": "math.NT",
+   "stamp_date": "25 Aug 2004"
+  },
+  "doi": null
+ },
+ "disposition": "referenced kind (licence grants arXiv distribution only): result index with agent paraphrases, no text from the source. Ingested for the v_weak zero-mode question, bean qou-vewd, 2026-12-29.",
+ "summary": {
+  "candidates": 1,
+  "by_kind": {
+   "definition": 1
+  },
+  "formalization_candidates": 0
+ },
+ "candidates": [
+  {
+   "kind": "definition",
+   "source_kind": "definition",
+   "number": null,
+   "name": "Arakelov canonical form and Arakelov-Green function",
+   "statement": "On a compact Riemann surface of genus g > 0, with holomorphic 1-forms orthonormal for (i/2)∫ω∧η̄, the canonical form is μ = (i/2g)Σ ω_k∧ω̄_k. The Arakelov-Green function G is the unique non-negative function with G² smooth, vanishing to order one exactly on the diagonal, ∂∂̄ log G² = 2πi μ off the diagonal, and ∫ log G · μ = 0. Recalled from Arakelov (1974) and Faltings (1984).",
+   "section_file": null,
+   "section_title": "§2 (Proofs), opening paragraph",
+   "pages": "4-5",
+   "evidence_location": "in-paper",
+   "external_refs": [
+    "Arakelov 1974",
+    "Faltings 1984"
+   ],
+   "formalization_candidate": false,
+   "formalization_note": "Cited for the normalisation constant in docs/audits/2026-12-27-vweak-free-law-tail.md (Arakelov follow-up). Mathlib has no compact Riemann surfaces.",
+   "route_to": null,
+   "fair_use": "agent paraphrase of a standard definition the source restates; read the source for the exact wording"
+  }
+ ]
+}

@@ -6,7 +6,7 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import Mathlib.RingTheory.Real.Irrational
+import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecificLimits.Normed
 import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements.SummableInvSuccSq
@@ -17,8 +17,8 @@ import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements.SummableInvSu
 Formalizes the chain of results connecting the cosimplicial brane tower
 to algebraic independence of hyperbolic volumes:
 
-1. `VolumeTowerDecomposition` — Vol(K) = Σ_n Φ_n(K) (proposition)
-2. `CSEvaluationFaithful` — κ_n ≠ 0 ⟹ Φ_n(K) ≠ 0 (proposition)
+1. `VolumeTowerDecomposition` — a volume with a series Σ_n Φ_n that sums to it (data)
+2. `CSEvaluationFaithful` — such a series with κ_n ≠ 0 ⟹ Φ_n ≠ 0 (data)
 3. `SingleVolumeIrrational` — Vol(4₁) ∉ ℚ (conjecture)
 4. `BorelZagierQOU` — ℚ-linear independence (conjecture)
 5. `HyperbolicVolumeIndependence` — algebraic independence (conjecture)
@@ -261,9 +261,9 @@ symbolic bound `0.915 < G < 0.916` into the concrete numerical
 gap `vol_B3 ∈ (7.32, 7.328)` separating it from the 4₁ / 5₂
 literals. -/
 
-/-! ## §5  Tower-level volume decomposition (Conjecture, bean qou-12ge)
+/-! ## §5  Tower-level volume decomposition (hypothesis)
 
-Conjecturally, Vol(K) decomposes as a convergent series over tower levels, each
+Suppose Vol(K) decomposes as a convergent series over tower levels, each
 controlled by a Yekutieli triple.  This is the structural statement
 that would connect the cosimplicial tower to the volume. The structure
 below carries the decomposition as data; it does not prove it. -/
@@ -272,7 +272,8 @@ below carries the decomposition as data; it does not prove it. -/
     The hyperbolic volume of a knot K decomposes as a convergent sum
     of Chern–Simons period integrals, one per tower level.
 
-    LaTeX: `\label{conj:volume-tower-decomposition}` -/
+    The series is data. The brane tower does not supply one: over it every natural evaluation is
+    concentrated at level 0 (`TangentTower.contribution_const`, `prop:tangent-tower-evaluation`). -/
 structure VolumeTowerDecomposition where
   /-- The brane tower providing the cosimplicial structure. -/
   tower : QOU.Torsion.RecursiveBraneTower
@@ -328,13 +329,15 @@ noncomputable def baselineDecomposition
    witnesses `csFaithfulOfGeometric`, `csFaithful_4_1/5_2/B3` were moved to the Recycle Bin
    (fsh-guts retired-lean/2026-12-22-stale-carriers; owner card 2026-12-22, "All three"):
    the split was not built from Chern–Simons integrals, so it filled the conjecture with no
-   content. `CSEvaluationFaithful` has no instance: the honest open state (bean qou-s4xp). -/
+   content. `CSEvaluationFaithful` has no instance: the series
+   of the figure-eight knot by powers of its shape parameter does not satisfy it for the Kummer classes
+   (`QOU.MassTheory.WindingSectors.figureEight_windingSectors`). -/
 
 /-- **CS evaluation faithfulness.**
     If the Yekutieli obstruction class κ_n is non-trivial, then
     the Chern–Simons period integral at level n is non-zero.
 
-    LaTeX: `\label{conj:cs-evaluation-faithfulness}` -/
+    This is a hypothesis on the data, not a statement that the paper makes. -/
 structure CSEvaluationFaithful where
   /-- The lifting condition with obstruction classes. -/
   ylc : QOU.Torsion.YekutieliLiftingCondition ℝ

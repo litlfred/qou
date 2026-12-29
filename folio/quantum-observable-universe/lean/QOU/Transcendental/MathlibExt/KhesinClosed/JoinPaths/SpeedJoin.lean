@@ -30,8 +30,8 @@ lemma speed_join {ℓ : Gauge I M} (hℓ : IsGauge ℓ) {τ ρ : ℝ → M → M
       ℓ (ρ s (τ 1 x)) (vel (fun s => ρ s (τ 1 x)) s) ≤ D) :
     ∀ᵐ s : ℝ, s ∈ Icc (0 : ℝ) 1 →
       ℓ (joinPath τ ρ s x) (vel (fun s => joinPath τ ρ s x) s) ≤ 2 * (C + D) := by
-  have f1 := (quasi_affine 0).ae (h3.and (ae_mdifferentiableAt_of_piecewise h1))
-  have f2 := (quasi_affine (-1)).ae (h4.and (ae_mdifferentiableAt_of_piecewise h2))
+  have f1 := MeasureTheory.QuasiMeasurePreserving.ae (quasi_affine 0) (h3.and (ae_mdifferentiableAt_of_piecewise h1))
+  have f2 := MeasureTheory.QuasiMeasurePreserving.ae (quasi_affine (-1)) (h4.and (ae_mdifferentiableAt_of_piecewise h2))
   have f3 : ∀ᵐ s : ℝ, s ≠ 1 / 2 := by simp [ae_iff]
   filter_upwards [f1, f2, f3] with s g1 g2 g3 hs
   rcases lt_or_gt_of_ne g3 with h | h

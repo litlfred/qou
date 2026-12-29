@@ -74,17 +74,17 @@ lemma tilt_three {α β γ : ℝ} (h : α + β + γ = 1) (a b x : Fin 3 → ℝ)
   funext i
   fin_cases i <;> simp [tilt] <;> ring
 
-lemma frame_of_area (h : area a b x ≠ 0) : Frame ℝ a b x := by
+lemma frame_of_area (h : turnArea a b x ≠ 0) : Frame ℝ a b x := by
   intro u v e
   have e0 := congrFun e 0
   have e1 := congrFun e 1
   simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul, Pi.zero_apply] at e0 e1
-  have key : area a b x = (b 0 - a 0) * (x 1 - a 1) - (b 1 - a 1) * (x 0 - a 0) := by
-    unfold area turn; ring
+  have key : turnArea a b x = (b 0 - a 0) * (x 1 - a 1) - (b 1 - a 1) * (x 0 - a 0) := by
+    unfold turnArea turn; ring
   constructor
-  · refine (mul_eq_zero.1 (show u * area a b x = 0 from ?_)).resolve_right h
+  · refine (mul_eq_zero.1 (show u * turnArea a b x = 0 from ?_)).resolve_right h
     rw [key]; linear_combination (x 1 - a 1) * e0 - (x 0 - a 0) * e1
-  · refine (mul_eq_zero.1 (show v * area a b x = 0 from ?_)).resolve_right h
+  · refine (mul_eq_zero.1 (show v * turnArea a b x = 0 from ?_)).resolve_right h
     rw [key]; linear_combination (b 0 - a 0) * e1 - (b 1 - a 1) * e0
 
 /-- **An edge** has turn different from zero after all small tilts. -/
@@ -122,7 +122,7 @@ theorem turn_tilt (h : a ≠ b) : ∀ᶠ t in 𝓝[>] (0 : ℝ), turn (tilt t a)
 
 /-- **A triangle** is not parallel to the axis after all small tilts. -/
 theorem area_tilt (h : Frame ℝ a b x) :
-    ∀ᶠ t in 𝓝[>] (0 : ℝ), area (tilt t a) (tilt t b) (tilt t x) ≠ 0 := by
+    ∀ᶠ t in 𝓝[>] (0 : ℝ), turnArea (tilt t a) (tilt t b) (tilt t x) ≠ 0 := by
   set P : Polynomial ℝ :=
     Polynomial.C ((b 0 - a 0) * (x 1 - a 1) - (b 1 - a 1) * (x 0 - a 0)) +
     Polynomial.C ((b 2 - a 2) * (x 1 - a 1) - (b 1 - a 1) * (x 2 - a 2)) * Polynomial.X +
@@ -150,7 +150,7 @@ theorem area_tilt (h : Frame ℝ a b x) :
   filter_upwards [eventually_poly h0] with t ht e
   refine ht ?_
   rw [← e]
-  simp [hP, area, turn, tilt]; ring
+  simp [hP, turnArea, turn, tilt]; ring
 
 /-! ## Tilting a link -/
 

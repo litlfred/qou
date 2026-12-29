@@ -106,7 +106,7 @@ theorem zD_inv (q : R) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
   have e3 : (Ring.inverse q ^ 2 + 1) * (q ^ 2 * Ring.inverse (q ^ 2 + 1)) = 1 := by
     linear_combination e2 + (q * Ring.inverse q + 1) * Ring.inverse (q ^ 2 + 1) * e1
   have e4 : Ring.inverse (Ring.inverse q ^ 2 + 1) = q ^ 2 * Ring.inverse (q ^ 2 + 1) := by
-    have hu : IsUnit (Ring.inverse q ^ 2 + 1) := isUnit_of_mul_eq_one _ _ e3
+    have hu : IsUnit (Ring.inverse q ^ 2 + 1) := IsUnit.of_mul_eq_one (a := _) _ e3
     have := Ring.inverse_mul_cancel _ hu
     calc _ = Ring.inverse (Ring.inverse q ^ 2 + 1)
           * ((Ring.inverse q ^ 2 + 1) * (q ^ 2 * Ring.inverse (q ^ 2 + 1))) := by rw [e3, mul_one]

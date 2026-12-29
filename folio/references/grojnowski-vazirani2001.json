@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "grojnowski-vazirani2001",
+  "type": "article-journal",
+  "title": "Strong multiplicity one theorems for affine Hecke algebras of type A",
+  "author": [
+    {
+      "family": "Grojnowski",
+      "given": "I."
+    },
+    {
+      "family": "Vazirani",
+      "given": "M."
+    }
+  ],
+  "container-title": "Transformation Groups",
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "volume": "6",
+  "issue": "2",
+  "page": "143-155",
+  "DOI": "10.1007/bf01597133",
+  "URL": "https://doi.org/10.1007/bf01597133",
+  "note": "ACCESS: bibliography entry only (light ingest, owner 2026-12-04); no full text read or held. Title, authors, venue, volume, pages and year verified 2026-12-28 against the Crossref record for DOI 10.1007/bf01597133 (api.crossref.org/works/10.1007/bf01597133). Identified from the key and citing context: the Lean sites give the key only, beside Kleshchev's book and Ariki's modular branching rule for affine Hecke algebras of type A; this is the one joint Grojnowski-Vazirani paper of 2001 in Crossref."
+}

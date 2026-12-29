@@ -20,6 +20,7 @@
     "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two",
     "papers/quantum-observable-universe/blocks/prop-temperley-lieb-comodule-maps"
   ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.maps_between_strands_items",
   "text": "maps-between-strands-basis-proof.md",
   "provenance": "authored"
 }

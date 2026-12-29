@@ -1,5 +1,9 @@
 import QOU.Transcendental.MassTheory.LiWangRegulatorPeriods.Symbol
-import Mathlib.Topology.OpenPartialHomeomorph
+import Mathlib.Topology.OpenPartialHomeomorph.Basic
+import Mathlib.Topology.OpenPartialHomeomorph.Composition
+import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 
 /-!
 # `LiWangRegulatorPeriods`, Proposition 3.2 on the surface: `punctured_neBot`

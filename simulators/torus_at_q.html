@@ -1,31 +1,35 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" class="qu"><head><meta charset="utf-8"><script src="lib/qou-theme.js"></script>
+<link rel="stylesheet" href="lib/qou-ui.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Torus at q: shears and traces</title>
 <link rel="stylesheet" href="lib/qou-figure.css">
 <script src="lib/qou-sim.js"></script>
 <style>
 :root{--ink:#16181c;--ctx:#8a8f96;--ghost:#d5d7da;--acc:#1f4e9e;--c1:#1f4e9e;--c2:#f0a03a;--c3:#2a9d55;--c4:#8e44ad;--c5:#c0392b;--fa:#dfe8f5;--fb:#f6e7cc}
 *{box-sizing:border-box;min-width:0}
-body{font-family:"DejaVu Serif","STIX Two Text",Georgia,serif;margin:0;background:#fff;color:var(--ink)}
+body{font-family:"DejaVu Serif","STIX Two Text",Georgia,serif;margin:0;background:var(--qu-bg);color:var(--qu-ink)}
 .wrap{max-width:1240px;margin:0 auto;padding:14px 18px}
 h1{font-weight:600;font-size:1.45em;margin:.1em 0 .2em}
-.sub{color:#555;font-size:.92em;margin-bottom:.6em;max-width:95ch}
+.sub{color:var(--qu-mute);font-size:.92em;margin-bottom:.6em;max-width:95ch}
 .badge{display:inline-block;background:#fde9c8;border:1px solid #e6b35c;border-radius:4px;padding:0 6px;font-size:.8em;font-style:normal}
 .layout{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:16px;align-items:start}
 .panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 @media(max-width:900px){.layout,.panels{grid-template-columns:minmax(0,1fr)}}
-.card{border:1px solid #e2e2e2;border-radius:6px;padding:10px;background:#fff}
+/* The cards are the paper's figures: they stay on white paper in both schemes. */
+.card{border:1px solid var(--qu-line);border-radius:10px;padding:10px;background:#fff;color:var(--ink)}
 .card h3{margin:0 0 .3em;font-size:1.02em;font-weight:600}
-.cap{font-size:.84em;color:#444;margin-top:.4em;line-height:1.4}
+.cap{font-size:.84em;color:var(--qu-mute);margin-top:.4em;line-height:1.4}
 label{display:block;margin:.5em 0 .1em;font-size:.93em}
-input[type=range]{width:100%;height:28px;accent-color:#16181c}
-button{font:inherit;font-size:.9em;padding:8px 10px;margin:3px 3px 0 0;border:1px solid #999;border-radius:6px;background:#f5f5f2;cursor:pointer;min-height:40px}
-button.on{background:#16181c;color:#fff;border-color:#16181c}
+input[type=range]{width:100%;height:28px}
+button{margin:3px 3px 0 0;min-height:40px}
+button.on{background:var(--qu-acc);color:var(--qu-acc-ink)}
 table{border-collapse:collapse;font-size:.86em;width:100%}
-td,th{padding:3px 4px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+td,th{padding:3px 4px;border-bottom:1px solid var(--qu-line);text-align:left;vertical-align:top}
 .ok{color:#1d6b38}.bad{color:#b33}
 .sw{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:4px;border-radius:2px}
 svg text{font-family:inherit;fill:var(--ink)}
+.card .cap{color:#444}
 </style></head><body><div class="wrap">
 <h1>Bring's systole torus is two ideal triangles; three shears fix every trace, and at <i>q</i> = e<sup>2π<i>i</i>/<i>N</i></sup> each trace becomes <i>N</i> quantum eigenvalues</h1>
 <div class="sub">Every number is computed on the page from the shears; <code>computations/figures/torus_at_q/torus_at_q_snapshot.py</code> recomputes the same values in mpmath at 60 digits. Bring's shears solve the exact system of <code>computations/probes/bring_q_geodesics/bring_shears.py</code>.</div>

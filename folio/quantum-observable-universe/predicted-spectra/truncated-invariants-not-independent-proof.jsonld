@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-truncated-invariants-not-independent",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:truncated-invariants-not-independent",
+  "kind": "proof",
+  "title": "Proof that truncated knot invariants are never algebraically independent",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-truncated-invariants-not-independent"
+  ],
+  "text": "truncated-invariants-not-independent-proof.md",
+  "provenance": "authored"
+}

@@ -9,6 +9,9 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Categorical mass at `q = 1`, and the cut-based energy-to-mass reading of the `n`–`p` cell
 
@@ -48,7 +51,7 @@ lemma fixed_zpow {π : Equiv.Perm (Fin n)} (f : Fin n → Fin 2)
   | pred k ih =>
       rw [zpow_sub_one, Equiv.Perm.mul_apply, ih]
       have h := hf (π⁻¹ i)
-      simp only [Equiv.Perm.apply_inv_self] at h
+      rw [show π (π⁻¹ i) = i from Equiv.apply_symm_apply π i] at h
       exact h.symm
 
 /-- A fixed colouring is equivalent to a colouring of the closure components. -/

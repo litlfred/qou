@@ -12,10 +12,11 @@ export default proposition({
     "prop:braid-chirality-blind-to-hypercharge-sign",
   ],
   lean: {
-    ref: "qou:QOU.StandardModel.ComplexVolumeSign.mirror_flips_readout",
+    ref: "qou:QOU.StandardModel.ComplexVolumeSign.complex_volume_sign_placement",
   },
   tags: ["appendix", "standard-model", "brings-surface", "chirality"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.StandardModel.ComplexVolumeSign.complex_volume_sign_placement. Axioms propext, Classical.choice, Quot.sound at most. Issue #21157." },
     {
       kind: "status",
       date: "2026-11-28",

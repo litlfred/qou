@@ -49,8 +49,8 @@ lemma angle_le_of_unit {x y : V} (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) :
   have h4 : (θ / 4) ^ 3 ≤ Real.sin (θ / 2) ^ 3 := pow_le_pow_left₀ (by linarith) h3 3
   rw [hd]
   by_cases h1 : θ / 2 ≤ 1
-  · have h2 := Real.sin_gt_sub_cube (by linarith : 0 < θ / 2) h1
-    have h5 : 2 * Real.sin (θ / 2) > θ - θ ^ 3 / 16 := by nlinarith
+  · have h2 := Real.sin_gt_sub_cube (by linarith : 0 < θ / 2)
+    have h5 : 2 * Real.sin (θ / 2) > θ - θ ^ 3 / 16 := by nlinarith [pow_pos h 3]
     have h6 : (2 * Real.sin (θ / 2)) ^ 3 ≥ θ ^ 3 / 8 := by nlinarith
     have h7 : 0 < θ ^ 3 := pow_pos h 3
     linarith

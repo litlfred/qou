@@ -235,7 +235,7 @@ theorem prod_faces (f : ℕ → Sphere x (n + 1)) (h : Bounds f) :
       · rw [if_pos rfl, if_neg (Nat.succ_ne_self p), if_pos rfl, hy, mk_one, one_zpow, div_one,
           pow_succ, mul_neg_one, zpow_neg, zpow_neg, div_zpow, inv_div_inv, div_div_cancel_left,
           mul_inv_cancel]
-      · dsimp only
+      · (try dsimp only)
         rw [if_neg hj.1, if_neg hj.2, div_self']
   exact key (n + 2) 0 rfl f h fun j hj => absurd hj (Nat.not_lt_zero j)
 

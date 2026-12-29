@@ -3,6 +3,7 @@ import Mathlib.Algebra.NoZeroSMulDivisors.Basic
 import Mathlib.Data.Set.Insert
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Ring
 
 /-!
 # QOU.Core.BlochRigidityAlgebra — the algebra of the abstract Dolbeault structure
@@ -83,12 +84,22 @@ theorem half_smul_add_self (m : M) : F.half • (m + m) = m := by
 
 /-- On a torsion-free module, `a · e = b · e` forces `a = b`. -/
 theorem smul_e_inj [NoZeroSMulDivisors R M] {a b : R} (h : a • F.e = b • F.e) : a = b :=
-  smul_left_injective R F.e_ne h
+  by
+    -- v4.35 port: `smul_left_injective` now asks for `IsCancelMulZero R`; argue directly.
+    have h' : (a - b) • F.e = 0 := by rw [sub_smul, h, sub_self]
+    rcases NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero h' with h0 | h0
+    · exact sub_eq_zero.mp h0
+    · exact absurd h0 F.e_ne
 
 /-- On a torsion-free module, `a · ē = b · ē` forces `a = b`. -/
 theorem smul_ebar_inj [NoZeroSMulDivisors R M] {a b : R} (h : a • F.ebar = b • F.ebar) :
     a = b :=
-  smul_left_injective R F.ebar_ne h
+  by
+    -- v4.35 port: `smul_left_injective` now asks for `IsCancelMulZero R`; argue directly.
+    have h' : (a - b) • F.ebar = 0 := by rw [sub_smul, h, sub_self]
+    rcases NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero h' with h0 | h0
+    · exact sub_eq_zero.mp h0
+    · exact absurd h0 F.ebar_ne
 
 /-- The `+i` coordinate of `e` is `1`. -/
 theorem c₁_e [NoZeroSMulDivisors R M] : F.c₁ F.e = 1 := by

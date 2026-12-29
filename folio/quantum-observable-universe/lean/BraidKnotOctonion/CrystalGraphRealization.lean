@@ -119,9 +119,7 @@ is restored to an `instance`.
 
 The model stays available to anyone who wants it by name; it is simply no longer
 found by instance synthesis. Same disposition as `triv_hecke` /
-`triv_wedderburn` (PR #5581) and `skeletonRealisation` (PR #5621).
-`QOU/MassEndomorphism/VolumeBridge.lean` is the instance-free design this
-follows. -/
+`triv_wedderburn` (PR #5581) and `skeletonRealisation` (PR #5621). -/
 -- Ref: [leitner2026] braids-and-knots/crystal-graph-realization
 def canonical (R : Type u) [CommRing R] (q : R) :
     CrystalGraphRealization R q where

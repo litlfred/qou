@@ -17,7 +17,7 @@ F X = \begin{pmatrix} 0 & X_{00} \\ q^{-1} X_{00} & q X_{01} + X_{10} \end{pmatr
 \cap(X) = X_{10} - q^{-1} X_{01} .
 $$
 
-**Item 1.** For $c$ we have $X_{01} = 1$ and $X_{10} = -q$, so $Ec = Fc = 0$ and $\cap(c) = -q - q^{-1}$. Both $EX$ and $FX$ have their $(1,0)$ entry equal to $q^{-1}$ times their $(0,1)$ entry, so $\cap(EX) = \cap(FX) = 0$.
+**Item 1.** For $c$ one has $X_{01} = 1$ and $X_{10} = -q$, so $Ec = Fc = 0$ and $\cap(c) = -q - q^{-1}$. Both $EX$ and $FX$ have their $(1,0)$ entry equal to $q^{-1}$ times their $(0,1)$ entry, so $\cap(EX) = \cap(FX) = 0$.
 
 **Item 2.** Every $a + dU$ commutes with $E$ and $F$, by item 1. Conversely let $B$ commute with them. The idea is that $B$ is determined on the ladder $e_0 \otimes e_0,\ F(e_0 \otimes e_0),\ F^2(e_0 \otimes e_0)$ by its value at the top, and on $c$ separately; the factor $[2]_q$ appears because the ladder and $c$ together span only a submodule in which $[2]_q$ is not yet divided out.
 

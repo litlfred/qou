@@ -17,8 +17,8 @@ def Li : SpecialLinearGroup (Fin 2) ℤ := ⟨!![1, 0; -1, 1], by simp [det_fin_
 def Einv : SpecialLinearGroup (Fin 2) ℤ := (R * Li * R)⁻¹
 
 macro "sl2_tr" : tactic =>
-  `(tactic| simp [Matrix.trace_fin_two, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv,
-      SpecialLinearGroup.coe_pow, adjugate_fin_two_of, Matrix.mul_fin_two, pow_succ, R, Li, Einv])
+  `(tactic| (simp only [Matrix.trace_fin_two, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv,
+      SpecialLinearGroup.coe_pow, Einv]; simp [adjugate_fin_two_of, Matrix.mul_fin_two, pow_succ, R, Li]))
 
 /-- e = σ₀σ₁σ₀ (electron, Δ). -/
 def e : SpecialLinearGroup (Fin 2) ℤ := R * Li * R

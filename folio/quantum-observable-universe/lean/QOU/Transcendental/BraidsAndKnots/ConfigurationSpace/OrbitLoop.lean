@@ -45,13 +45,13 @@ theorem orbitLoop_central [ContinuousSMul G X] (α : Path (1 : G) 1) {x : X} (γ
   let F : C(G × X, X) := ⟨fun p => p.1 • p.2, continuous_smul⟩
   have key : ((α.prod (Path.refl x)).trans ((Path.refl (1 : G)).prod γ)).Homotopic
       (((Path.refl (1 : G)).prod γ).trans (α.prod (Path.refl x))) := by
-    suffices h : (⟦(α.prod (Path.refl x)).trans ((Path.refl (1 : G)).prod γ)⟧ :
-        Path.Homotopic.Quotient _ _) = ⟦((Path.refl (1 : G)).prod γ).trans (α.prod (Path.refl x))⟧ from
+    suffices h : Path.Homotopic.Quotient.mk ((α.prod (Path.refl x)).trans ((Path.refl (1 : G)).prod γ))
+        = Path.Homotopic.Quotient.mk (((Path.refl (1 : G)).prod γ).trans (α.prod (Path.refl x))) from
       Quotient.exact h
-    rw [Path.Homotopic.comp_lift, Path.Homotopic.comp_lift, ← Path.Homotopic.prod_lift,
+    rw [Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_trans, ← Path.Homotopic.prod_lift,
       ← Path.Homotopic.prod_lift, Path.Homotopic.comp_prod_eq_prod_comp,
-      Path.Homotopic.comp_prod_eq_prod_comp, ← Path.Homotopic.comp_lift,
-      ← Path.Homotopic.comp_lift, ← Path.Homotopic.comp_lift, ← Path.Homotopic.comp_lift]
+      Path.Homotopic.comp_prod_eq_prod_comp, ← Path.Homotopic.Quotient.mk_trans,
+      ← Path.Homotopic.Quotient.mk_trans, ← Path.Homotopic.Quotient.mk_trans, ← Path.Homotopic.Quotient.mk_trans]
     congr 1
     · exact Quotient.sound ⟨(Path.Homotopy.transRefl α).trans (Path.Homotopy.reflTrans α).symm⟩
     · exact Quotient.sound ⟨(Path.Homotopy.reflTrans γ).trans (Path.Homotopy.transRefl γ).symm⟩

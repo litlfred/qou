@@ -50,7 +50,7 @@ theorem addMonoidHom_zmod_eq_zero {M : Type*} [AddCommGroup M]
   ext x
   have h : n • φ x = 0 := by
     rw [← map_nsmul, nsmul_eq_mul, ZMod.natCast_self, zero_mul, map_zero]
-  rcases smul_eq_zero.mp h with h | h
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero h with h | h
   · exact absurd h hn
   · simpa using h
 

@@ -75,7 +75,7 @@ theorem integral_div_axis {V : (Fin 3 → ℝ) → Fin 3 → ℂ} {M C : ℝ} (h
       refine (Complex.ofRealCLM.hasFDerivAt.comp y h1).congr_fderiv ?_
       ext; simp; ring
     have hχ : ContDiff ℝ 1 fun y => (χ ε y : ℂ) := Complex.ofRealCLM.contDiff.comp
-      ((contDiff_cutoff.1.of_le (by norm_num)).comp ((((contDiff_apply ℝ ℝ 1).pow 2).add ((contDiff_apply ℝ ℝ 2).pow 2)).div_const _))
+      ((contDiff_cutoff.1.of_le (by norm_num)).comp ((((contDiff_apply ℝ (fun _ : Fin 3 => ℝ) 1).pow 2).add ((contDiff_apply ℝ (fun _ : Fin 3 => ℝ) 2).pow 2)).div_const _))
     let W : (Fin 3 → ℝ) → Fin 3 → ℂ := fun y i => (χ ε y : ℂ) * V y i
     have hW : ∀ i, ContDiff ℝ 1 fun q => W q i := fun i => contDiff_iff_contDiffAt.2 fun y => by
       by_cases hy : axisSq y = 0
@@ -92,7 +92,7 @@ theorem integral_div_axis {V : (Fin 3 → ℝ) → Fin 3 → ℂ} {M C : ℝ} (h
       filter_upwards [ae_axisSq_ne] with y hy
       have h4 : ∀ i, fderiv ℝ (fun q => W q i) y (Pi.single i 1) = (χ ε y : ℂ) * fderiv ℝ (fun q => V q i) y (Pi.single i 1) +
           V y i * fderiv ℝ (fun y => (χ ε y : ℂ)) y (Pi.single i 1) := fun i => by
-        have h5 := (hdχ y).mul (((hV i).contDiffAt (hopen.mem_nhds hy)).differentiableAt le_rfl).hasFDerivAt
+        have h5 := (hdχ y).mul (((hV i).contDiffAt (hopen.mem_nhds hy)).differentiableAt (by simp)).hasFDerivAt
         rw [show fderiv ℝ (fun q => W q i) y = _ from h5.fderiv, (hdχ y).fderiv]
         simp
         try ring
@@ -125,8 +125,7 @@ theorem integral_div_axis {V : (Fin 3 → ℝ) → Fin 3 → ℂ} {M C : ℝ} (h
       refine tendsto_const_nhds.congr' ?_
       have h1 : ∀ᶠ ε : ℝ in 𝓝[>] 0, 2 * ε ^ 2 < axisSq y := by
         have : Tendsto (fun ε : ℝ => 2 * ε ^ 2) (𝓝 0) (𝓝 0) := by
-          have := ((continuous_const (y := (2 : ℝ))).mul (continuous_pow (M := ℝ) 2)).tendsto 0
-          simpa using this
+          exact ((continuous_pow (M := ℝ) 2).const_mul 2).tendsto' 0 0 (by simp)
         exact (this.mono_left nhdsWithin_le_nhds).eventually_lt_const (hpos hy)
       filter_upwards [hεp, h1] with ε hε h2
       show _ = ((cutoff _ : ℝ) : ℂ) * _
@@ -228,8 +227,8 @@ theorem integral_div_axis {V : (Fin 3 → ℝ) → Fin 3 → ℂ} {M C : ℝ} (h
         rw [axisArg, Complex.sin_arg, hn]; exact mul_div_cancel₀ _ hp.ne'
       have h1 : Tendsto (fun ε : ℝ => ε * √(axisSq y)) (𝓝[>] 0) (𝓝[>] 0) := by
         refine tendsto_nhdsWithin_iff.2 ⟨?_, by filter_upwards [hεp] with ε hε using mul_pos hε hp⟩
-        have := (continuous_id.mul (continuous_const (y := √(axisSq y)))).tendsto (0 : ℝ)
-        simp only [id, zero_mul] at this
+        have : Tendsto (fun ε : ℝ => ε * √(axisSq y)) (𝓝 0) (𝓝 0) :=
+          (continuous_id.mul_const _).tendsto' 0 0 (zero_mul _)
         exact this.mono_left nhdsWithin_le_nhds
       refine ((hlim (y 0) (axisArg y)).comp h1).congr fun ε => ?_
       have h2 : (![y 0, ε * √(axisSq y) * Real.cos (axisArg y), ε * √(axisSq y) * Real.sin (axisArg y)] : Fin 3 → ℝ) = axisScale ε y := by

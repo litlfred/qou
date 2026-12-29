@@ -170,7 +170,7 @@
   "QOU/Transcendental/MassTheory/ArchimedeanLimitNegative.lean": 2,
   "QOU/Transcendental/MassTheory/ArchimedeanTraceBridge.lean": 5,
   "QOU/Transcendental/MassTheory/B4NonSaturatingBracket.lean": 3,
-  "QOU/Transcendental/MassTheory/Backing/MtowerProductForm.lean": 8,
+  "QOU/Transcendental/MassTheory/Backing/MtowerProductForm.lean": 0,
   "QOU/Transcendental/MassTheory/BindingMassRung.lean": 2,
   "QOU/Transcendental/MassTheory/BlochRigidity/Abstract.lean": 3,
   "QOU/Transcendental/MassTheory/BlochRigidity/Smooth.lean": 1,

@@ -27,7 +27,7 @@
   "defines": [
     "aeon-adjacency"
   ],
-  "leanRef": "qou:QOU.aeonAdjacent",
+  "leanRef": "qou:QOU.AeonInheritance.Adjacent",
   "text": "aeon-adjacency.md",
   "leanSource": "aeon-adjacency.lean",
   "provenance": "authored"

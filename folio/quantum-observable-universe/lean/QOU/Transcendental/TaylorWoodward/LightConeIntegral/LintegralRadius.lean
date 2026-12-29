@@ -18,7 +18,7 @@ open scoped ENNReal
 theorem lintegral_radius {t : ℝ} (ht : 0 < t) :
     ∫⁻ u in Ioi (0 : ℝ), ENNReal.ofReal (2 * u ^ 3 * t * Real.exp (-(u ^ 2 * t ^ 2))) = ENNReal.ofReal ((t ^ 3)⁻¹) := by
   have e := integral_rpow_mul_exp_neg_mul_rpow (p := 2) (q := 3) (b := t ^ 2) two_pos (by norm_num) (by positivity)
-  have i := integrableOn_rpow_mul_exp_neg_mul_rpow (p := 2) (s := 3) (b := t ^ 2) (by norm_num) one_le_two (by positivity)
+  have i := integrableOn_rpow_mul_exp_neg_mul_rpow (p := 2) (s := 3) (b := t ^ 2) (by norm_num) (by norm_num) (by positivity)
   have k : ∀ u : ℝ, 2 * u ^ 3 * t * Real.exp (-(u ^ 2 * t ^ 2)) = 2 * t * (u ^ (3 : ℝ) * Real.exp (-t ^ 2 * u ^ (2 : ℝ))) := fun u => by
     rw [show (3 : ℝ) = (3 : ℕ) by norm_num, Real.rpow_natCast, show (2 : ℝ) = (2 : ℕ) by norm_num, Real.rpow_natCast,
       show -t ^ 2 * u ^ 2 = -(u ^ 2 * t ^ 2) by ring]

@@ -54,7 +54,7 @@ def tangentSeries : K[T;T⁻¹] →+* K⟦X⟧ :=
 
 /-- The invariant logarithmic derivative of `G_m` in the coordinate `t = q − 1`:
 `f ↦ (1 + t) f′ / f`. -/
-def invLogDeriv (f : K⟦X⟧) : K⟦X⟧ := (1 + X) * d⁄dX K f * Ring.inverse f
+def invLogDeriv (f : K⟦X⟧) : K⟦X⟧ := (1 + X) * d⁄dX f * Ring.inverse f
 
 /-- **The invariant log-derivative is a homomorphism** from `×` to `+`. -/
 theorem invLogDeriv_mul {f g : K⟦X⟧} (hf : IsUnit (constantCoeff f))
@@ -64,8 +64,8 @@ theorem invLogDeriv_mul {f g : K⟦X⟧} (hf : IsUnit (constantCoeff f))
   have hf' := Ring.mul_inverse_cancel f ((PowerSeries.isUnit_iff_constantCoeff).mpr hf)
   have hg' := Ring.mul_inverse_cancel g ((PowerSeries.isUnit_iff_constantCoeff).mpr hg)
   rw [Derivation.leibniz, Ring.mul_inverse_rev, smul_eq_mul, smul_eq_mul]
-  linear_combination ((1 + X) * d⁄dX K g * Ring.inverse g) * hf' +
-    ((1 + X) * d⁄dX K f * Ring.inverse f) * hg'
+  linear_combination ((1 + X) * d⁄dX g * Ring.inverse g) * hf' +
+    ((1 + X) * d⁄dX f * Ring.inverse f) * hg'
 
 theorem invLogDeriv_one : invLogDeriv (1 : K⟦X⟧) = 0 := by
   simp [invLogDeriv, Ring.inverse_one]
@@ -88,7 +88,7 @@ theorem constantCoeff_invLogDeriv (f : K⟦X⟧) :
     constantCoeff (invLogDeriv f) = coeff 1 f * Ring.inverse (constantCoeff f) := by
   unfold invLogDeriv
   rw [map_mul, map_mul, constantCoeff_ringInverse]
-  have h1 : constantCoeff (d⁄dX K f) = coeff 1 f := by
+  have h1 : constantCoeff (d⁄dX f) = coeff 1 f := by
     rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_derivative]
     simp
   rw [h1]
@@ -176,10 +176,10 @@ theorem binding_tower_eq_ratio {mA mB r mAB : K[T;T⁻¹]} (h : mAB = mA * mB * 
 theorem energyTower_C_mul_T (c : K) (hc : IsUnit c) (k : ℤ) :
     energyTower (LaurentPolynomial.C c * T k : K[T;T⁻¹]) = PowerSeries.C (k : K) := by
   have hC : IsUnit (valueAtOne (LaurentPolynomial.C c : K[T;T⁻¹])) := by
-    simpa [valueAtOne, tangentSeries, eval₂_C] using hc
+    simpa [valueAtOne, tangentSeries, LaurentPolynomial.eval₂_C] using hc
   rw [energyTower_mul hC (by rw [valueAtOne_T]; exact isUnit_one), energyTower_T]
   have : energyTower (LaurentPolynomial.C c : K[T;T⁻¹]) = 0 := by
-    simp [energyTower, invLogDeriv, tangentSeries, eval₂_C]
+    simp [energyTower, invLogDeriv, tangentSeries, LaurentPolynomial.eval₂_C]
   rw [this, zero_add]
 
 /-- **Integer binding to all orders.** If `m_AB = m_A · m_B · c qᵏ`, the binding series is the
@@ -190,7 +190,7 @@ theorem binding_tower_integer_of_unit {mA mB mAB : K[T;T⁻¹]} (c : K) (hc : Is
     energyTower mAB - energyTower mA - energyTower mB = PowerSeries.C (k : K) := by
   have hr : IsUnit (valueAtOne (LaurentPolynomial.C c * T k : K[T;T⁻¹])) := by
     rw [valueAtOne_mul, valueAtOne_T, mul_one]
-    simpa [valueAtOne, tangentSeries, eval₂_C] using hc
+    simpa [valueAtOne, tangentSeries, LaurentPolynomial.eval₂_C] using hc
   rw [binding_tower_eq_ratio h hA hB hr, energyTower_C_mul_T c hc]
 
 end

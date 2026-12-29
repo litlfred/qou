@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "grahamlehrer1996",
+  "type": "article-journal",
+  "title": "Cellular algebras",
+  "author": [
+    {
+      "family": "Graham",
+      "given": "J. J."
+    },
+    {
+      "family": "Lehrer",
+      "given": "G. I."
+    }
+  ],
+  "container-title": "Inventiones mathematicae",
+  "issued": {
+    "date-parts": [
+      [
+        1996
+      ]
+    ]
+  },
+  "volume": "123",
+  "page": "1-34",
+  "note": "verified 2026-12-27 on the Geodesic (mathdoc) BibTeX export IM_1996__123_3_144334 (title, authors, volume, pages, 1996). That export gives the issue as 3 while pages 1-34 suggest the first issue, so no issue is recorded. No DOI was given there."
+}

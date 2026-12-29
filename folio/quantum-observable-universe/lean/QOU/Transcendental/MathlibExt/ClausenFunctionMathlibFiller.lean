@@ -23,7 +23,6 @@ Both volumes are needed in:
 * prop:em-coupling-bring-zero-mode (additive Bring zero-mode for 1/α_EM)
 * rem:figure-8-archimedean-illustration (algebraic / archimedean dichotomy)
 * binding-scale-catalan (Borromean = 8G nuclear binding scale)
-* conj:bring-hyperbolic-knot-bloch-decomposition (K-theoretic ID search)
 
 This file provides:
 

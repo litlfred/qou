@@ -26,7 +26,7 @@
     "lie-bracket",
     "tangent-space"
   ],
-  "leanRef": "qou:QOU.PhotonDiscussionChecks.bracket_lands_in_W",
+  "leanRef": "qou:QOU.PhotonDiscussionChecks.photon_lie_closure_every_item",
   "text": "photon-lie-closure.md",
   "provenance": "authored"
 }

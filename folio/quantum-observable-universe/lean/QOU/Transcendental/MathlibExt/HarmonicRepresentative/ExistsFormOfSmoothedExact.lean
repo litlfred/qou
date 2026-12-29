@@ -15,6 +15,9 @@ open Set MeasureTheory Filter SmoothForms HermitianSquares SmoothVectors Homogen
   PositiveTrace
 open scoped Topology ContDiff ENNReal NNReal InnerProductSpace
 
+-- Lean v4.35 port: `LieRing.ofAssociativeRing` is no longer a global instance.
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 variable {A : Type} [NormedRing A] [NormedAlgebra ℝ A] [FiniteDimensional ℝ A] [CompleteSpace A]
   [MeasurableSpace A] [BorelSpace A] {Λ : Subgroup Aˣ} [MeasurableSpace (Aˣ ⧸ Λ)]
   [BorelSpace (Aˣ ⧸ Λ)] [MeasurableSMul Aˣ (Aˣ ⧸ Λ)] {ν : Measure (Aˣ ⧸ Λ)} [IsFiniteMeasure ν]

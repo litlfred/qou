@@ -1597,16 +1597,6 @@
       "scriptExists": true
     },
     {
-      "script": "computations/markov-free-energy-qvalues.py",
-      "witnesses": [
-        "computations/markov-free-energy-qvalues.witness.json"
-      ],
-      "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/neutron-proton-splitting.ts"
-      ],
-      "scriptExists": true
-    },
-    {
       "script": "computations/markov/markov_peel_atomic_witness.py",
       "witnesses": [
         "computations/markov/markov-peel-atomic-tr-m.witness.json"
@@ -1872,16 +1862,6 @@
       ],
       "blocks": [
         "folio/quantum-observable-universe/knots-particles-confinement/g-action-on-substrate.ts"
-      ],
-      "scriptExists": true
-    },
-    {
-      "script": "computations/nf_transition_lifting.py",
-      "witnesses": [
-        "computations/nf-transition-lifting.witness.json"
-      ],
-      "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/jet-filtered-knot-factor.ts"
       ],
       "scriptExists": true
     },
@@ -2541,7 +2521,7 @@
         "computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/qvalue-derivation-chain.ts",
+        "folio/quantum-observable-universe/appendix-transfer-matrices/qvalue-derivation-chain.ts",
         "folio/quantum-observable-universe/observations/composite-beta-shape-and-benchmark-upgrade-comparison.ts",
         "folio/quantum-observable-universe/observations/qvalue-observation-table-data.ts",
         "folio/quantum-observable-universe/observations/qvalue-observation.ts"
@@ -3511,7 +3491,6 @@
         "computations/q-beta-form-a-n1-extension.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/alpha-k-categorical-closure.ts",
         "folio/quantum-observable-universe/nuclear-interactions/beta-decay-energy-scale.ts"
       ],
       "scriptExists": true
@@ -3543,7 +3522,6 @@
         "folio/quantum-observable-universe/mass-archimedean-realisation/mass-from-generators.ts",
         "folio/quantum-observable-universe/mass-archimedean-realisation/quantum-dilog-convergence-scope.ts",
         "folio/quantum-observable-universe/mass-archimedean-realisation/topological-mass-trefoil.ts",
-        "folio/quantum-observable-universe/mass-habiro-plancherel/gs-archimedean-agreement-residue.ts",
         "folio/quantum-observable-universe/mass-habiro-plancherel/gs-residue-at-root-existence.ts",
         "folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness.ts",
         "folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.ts",
@@ -4329,7 +4307,6 @@
         "computations/term6-full-pole-sum.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/gs-archimedean-agreement-residue.ts",
         "folio/quantum-observable-universe/mass-habiro-plancherel/gs-residue-at-root-existence.ts"
       ],
       "scriptExists": true

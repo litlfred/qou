@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/def-q-deformed-commutator",
     "papers/quantum-observable-universe/blocks/def-quantum-planck-constant"
   ],
+  "leanRef": "qou:QOU.ArchimedeanUniverse.heisenberg_commutator_relation",
   "text": "heisenberg-commutator-prop-proof.md",
   "provenance": "authored"
 }

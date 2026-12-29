@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "weisz2010",
+  "type": "article",
+  "title": "Renormalization and lattice artifacts",
+  "author": [
+    {
+      "family": "Weisz",
+      "given": "Peter"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "number": "arXiv:1004.3462",
+  "URL": "https://arxiv.org/abs/1004.3462",
+  "note": "ACCESS: arXiv PDF read 2026-12-26, section 4.2 (Symanzik's effective action, stated there as a conjecture; coefficients depend on the spacing only weakly, logarithmically). Cited in thm:lattice-weight-cut. Light ingest, nothing placed in library/."
+}

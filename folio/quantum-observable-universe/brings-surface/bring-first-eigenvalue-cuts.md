@@ -10,7 +10,7 @@ This is the best rigorous upper cut in genus $4$; the linear-programming bound o
 $$
   \operatorname{area}(B)/\pi = 2 \cdot 120 \cdot \bigl(1 - \tfrac12 - \tfrac14 - \tfrac15\bigr) = 12 \;\ge\; 6 \cdot 5 \cdot \bigl(1 - \tfrac12 - \tfrac14 - \tfrac15\bigr) = \tfrac32 .
 $$
-By Lemma 9.2 of \cite{fortierbourque2023}, no $1$-dimensional real representation of $S_5$ then occurs in the $\lambda_1$-eigenspace. The other real irreducibles of $S_5$ have degrees $4, 4, 5, 5, 6$ ([the character table](#rem:bring-symmetry-character-table)), so $m_1 = 4a + 5b + 6c$ with $a + b + c \ge 1$. Together with their linear-programming bound $m_1 \le 10$,
+By Lemma 9.2 of \cite{fortierbourque2023}, which [follows from Courant's nodal domain theorem](#prop:triangle-surface-one-dimensional-representations), no $1$-dimensional real representation of $S_5$ then occurs in the $\lambda_1$-eigenspace. The other real irreducibles of $S_5$ have degrees $4, 4, 5, 5, 6$ ([the character table](#rem:bring-symmetry-character-table)), so $m_1 = 4a + 5b + 6c$ with $a + b + c \ge 1$. Together with their linear-programming bound $m_1 \le 10$,
 $$
   m_1(B) \in \{4, 5, 6, 8, 9, 10\}.
 $$

@@ -7,6 +7,8 @@ import QOU.BraidsAndKnots.GenBraid.SkeinForward
 import QOU.BraidsAndKnots.ConnectedSum.Unknot
 import BraidKnotOctonion.Topology.PL.Seifert.StackedCircles
 
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!

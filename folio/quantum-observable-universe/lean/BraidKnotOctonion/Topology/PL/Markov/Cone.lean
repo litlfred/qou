@@ -246,10 +246,10 @@ theorem cls_cone_right (hL : NoFlat L) (h : IsDelta L L' a b x) (hF : Frame ℝ 
 /-! ## The apex -/
 
 /-- The signed double area of the projection of the triangle along the axis. -/
-def area (a b x : Fin 3 → ℝ) : ℝ := turn a b + turn b x + turn x a
+def turnArea (a b x : Fin 3 → ℝ) : ℝ := turn a b + turn b x + turn x a
 
-lemma pl_axisPt (d : ℝ) : pl a b x (axisPt d) = pl a b x (axisPt 0) + d * area a b x := by
-  simp only [pl, area, turn, det₃, axisPt, Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+lemma pl_axisPt (d : ℝ) : pl a b x (axisPt d) = pl a b x (axisPt 0) + d * turnArea a b x := by
+  simp only [pl, turnArea, turn, det₃, axisPt, Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
   ring
 
@@ -293,7 +293,7 @@ lemma sign_heights (P : ℝ) {Q σ : ℝ} (hQ : Q ≠ 0) (hσ : σ ≠ 0) :
     linarith
 
 /-- **Near each point of the triangle one height serves all small triangles.** -/
-theorem exists_apex_cone (hL : NoFlat L) (h : IsDelta L L' a₀ b₀ x₀) (hA : area a₀ b₀ x₀ ≠ 0)
+theorem exists_apex_cone (hL : NoFlat L) (h : IsDelta L L' a₀ b₀ x₀) (hA : turnArea a₀ b₀ x₀ ≠ 0)
     (hp : p ∈ convexHull ℝ {a₀, b₀, x₀}) : ∃ d, pl a₀ b₀ x₀ (axisPt d) ≠ 0 ∧ ∃ ε > 0,
     ∀ u ∈ convexHull ℝ {a₀, b₀, x₀}, ∀ v ∈ convexHull ℝ {a₀, b₀, x₀},
       ∀ m ∈ convexHull ℝ {a₀, b₀, x₀}, dist u p < ε → dist v p < ε → dist m p < ε →
@@ -390,7 +390,7 @@ theorem exists_apex_cone (hL : NoFlat L) (h : IsDelta L L' a₀ b₀ x₀) (hA :
         obtain ⟨ε, hε, h2⟩ := h1 d hd hdX.2 h0
         obtain ⟨ε', hε', h4⟩ := cone_disjoint (O := segment ℝ e.1 e.2) (by
           rw [← convexHull_pair]
-          exact (Set.Finite.isCompact_convexHull (by simp)).isClosed) (h3 d hdX.1)
+          exact (Set.Finite.isCompact_convexHull (𝕜 := ℝ) (by simp)).isClosed) (h3 d hdX.1)
         refine ⟨min ε ε', lt_min hε hε', fun u hu v hv m hm g1 g2 g3 η g4 g5 f hf => ?_⟩
         rw [lt_min_iff] at g1 g2 g3 g5
         rcases hf with rfl | hf
@@ -517,14 +517,14 @@ lemma ball_hull {ε : ℝ} (ha : dist a p < ε) (hb : dist b p < ε) (hx : dist 
 /-- **Two links related by a Δ-move have the same closed braid**, when no edge has turn `0` and the
 triangle is not parallel to the axis. -/
 theorem cls_delta (hL : NoFlat L) (hL' : NoFlat L') (h : IsDelta L L' a₀ b₀ x₀)
-    (hF₀ : Frame ℝ a₀ b₀ x₀) (hA : area a₀ b₀ x₀ ≠ 0) : Cls L L' := by
+    (hF₀ : Frame ℝ a₀ b₀ x₀) (hA : turnArea a₀ b₀ x₀ ≠ 0) : Cls L L' := by
   set T := convexHull ℝ {a₀, b₀, x₀} with hT
   have hTc : Convex ℝ T := convex_convexHull ℝ _
   have flat_of : ∀ {M}, Inside (L.dedges \ {(a₀, b₀)}) T M → NoFlat M := fun h e he => (h e he).1
   have old : ∀ {e : (Fin 3 → ℝ) × (Fin 3 → ℝ)}, e ∈ L.dedges \ {(a₀, b₀)} → e ∈ L.dedges :=
     fun h => h.1
   refine h.induction_small (N := L.dedges \ {(a₀, b₀)}) (T := T) cls_equivalence hTc
-    (Set.Finite.isCompact_convexHull (by simp)) ?_ ?_ ?_ ?_ hull₁ hull₂ hull₃ hF₀
+    (Set.Finite.isCompact_convexHull (𝕜 := ℝ) (by simp)) ?_ ?_ ?_ ?_ hull₁ hull₂ hull₃ hF₀
   · exact fun M M' a b x hM _ _ _ hx hd => cls_flat (flat_of hM) hd hx
   · intro p hp
     obtain ⟨d, hd, ε, hε, hcone⟩ := exists_apex_cone hL h hA hp

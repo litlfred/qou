@@ -1,6 +1,7 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import QOU.Transcendental.BringsSurface.BringForms.FormMem
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.BiholoEquiv
+import QOU.Transcendental.MathlibExt.RiemannSurfaceQuotient.CoeffPullback
 
 set_option autoImplicit false
 
@@ -25,10 +26,6 @@ open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCor
 namespace RiemannSurfaceField
 
 variable {X : CompactRiemannSurface}
-
-/-- The pullback `φ^* ω`. -/
-noncomputable def pullback (φ : X.X → X.X) (ω : ∀ x : X.X, TangentSpace 𝓘(ℂ) x →L[ℂ] ℂ) (x : X.X) : TangentSpace 𝓘(ℂ) x →L[ℂ] ℂ :=
-  (ω (φ x)).comp (mfderiv 𝓘(ℂ) 𝓘(ℂ) φ x)
 
 theorem pullback_form {F : X.X → X.X → Fin 5 → ℂ} (hF : IsEmbedding F) {r : X.X → ℂ}
     (hr : ∀ p, IsResidue (F p p) (tangent F p) (r p)) (hvan : ∀ p, ∃ π : Equiv.Perm (Fin 5), van (F p p ∘ π) ≠ 0) {φ : X.X → X.X}
@@ -94,7 +91,7 @@ theorem pullback_form {F : X.X → X.X → Fin 5 → ℂ} (hF : IsEmbedding F) {
     rw [hHu]
     have e : (F (φ p) (φ p) ∘ π) ∘ ⇑(π⁻¹ * σ) = F (φ p) (φ p) ∘ σ := funext fun i => by
       show F (φ p) (φ p) (π (π⁻¹ (σ i))) = _
-      rw [Equiv.Perm.apply_inv_self]; rfl
+      exact congrArg _ (π.apply_symm_apply (σ i))
     rwa [e]
   have h5 : ∑ i, a i * F (φ p) (φ p) i = c₀ * ∑ i, a (π i) * F p p i := by
     rw [← Equiv.sum_comp π, Finset.mul_sum]

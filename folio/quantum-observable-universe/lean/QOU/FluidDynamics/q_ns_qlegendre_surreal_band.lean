@@ -1,3 +1,5 @@
+import QOU.FluidDynamics.q_ns_qlegendre_recurrence
+import QOU.FluidDynamics.q_ns_qlegendre_band_edge
 import QOU.FluidDynamics.q_ns_qlegendre_classical_limit
 import QOU.FluidDynamics.surreal_enstrophy_finite_modes
 
@@ -87,5 +89,73 @@ theorem Rc_not_infinitesimal (q : Kˣ) (hq : 1 ≤ (q : K))
   have hab : Rc q s ≤ |Rc q s| := le_abs_self _
   push_cast at h32
   nlinarith
+
+section Statement
+
+open Polynomial QOU.AlgebraicSubstrate QOU.AlgebraicSubstrate.OqSU2
+open QOU.FluidDynamics.HaarFieldInvariance QOU.FluidDynamics.TriadRaising
+open QOU.FluidDynamics.QLegendreNorm
+
+/-- **How far up the spectrum the raising coupling reaches, all parts.** `Rc q s = R_s(q)`.
+(a) Over a commutative ring in which every `[n]_x`, `n ≥ 1`, `x = q²`, is a unit: the closed
+form of `R_s(q)`; the norms of the monic modes `P_n = mp q n` are units and `R_s(q)` is the
+normalised square of the raising coupling. If the ring contains `ℚ`, the hypothesis holds at
+`q = 1` and `R_s(1)` is the stated rational number.
+Over an ordered field with `q > 0` every `[n]_x` is a unit, and:
+(b) the three size estimates;
+(c) the two-sided bound by `(δ z)⁻²` for `x = 1 + δ`, `0 < δ ≤ 1` and `z = x^{s+1} ≥ 2`;
+(d) if `q ≥ 1` and `q - 1` is infinitesimal, `R_s(q) ≥ (s+1)²/32`, so it is not
+infinitesimal. -/
+theorem raising_coupling_range {R : Type*} [CommRing R] :
+    (∀ (q : Rˣ) (s : ℕ), Rc q s =
+        ((q⁻¹ : Rˣ) : R) ^ 4 * (((q⁻¹ : Rˣ) : R) * ((q⁻¹ : Rˣ) : R)) ^ (2 * s) *
+          jk ((q : R) * q) (s + 1) ^ 2 *
+          (((q : R) * q) ^ (2 * s + 4) * jk ((q : R) * q) (s + 2) ^ 4 *
+            Ring.inverse (jk ((q : R) * q) (2 * s + 3) * jk ((q : R) * q) (2 * s + 4) ^ 2 *
+              jk ((q : R) * q) (2 * s + 5)))) ∧
+    (∀ q : Rˣ, (∀ n : ℕ, IsUnit (jk ((q : R) * q) (n + 1))) →
+      (∀ n : ℕ, IsUnit (haarState q (ev q (mp q n) * ev q (mp q n)))) ∧
+      ∀ s : ℕ, haarState q (ev q (mp q (s + 2)) *
+          ((β q * δ q) * fieldPlus q (ev q (mp q (s + 1))))) ^ 2 =
+        Rc q s * (haarState q (ev q (mp q (s + 2)) * ev q (mp q (s + 2))) *
+          haarState q (ev q (mp q (s + 1)) * ev q (mp q (s + 1))))) ∧
+    (∀ [Algebra ℚ R], (∀ n : ℕ, IsUnit (jk (((1 : Rˣ) : R) * ((1 : Rˣ) : R)) (n + 1))) ∧
+      ∀ s : ℕ, Rc (1 : Rˣ) s = ((s : R) + 1) ^ 2 * ((s : R) + 2) ^ 4 *
+        Ring.inverse ((2 * (s : R) + 3) * (2 * (s : R) + 4) ^ 2 * (2 * (s : R) + 5))) ∧
+    (∀ q : Kˣ, 0 < (q : K) →
+      (∀ n : ℕ, IsUnit (jk ((q : K) * q) (n + 1))) ∧
+      ((∀ s : ℕ, ((s : K) + 1) ^ 2 / 16 ≤ Rc (1 : Kˣ) s) ∧
+        (1 ≤ (q : K) → ∀ s : ℕ,
+          ((s : K) + 1) ^ 2 / 16 ≤ Rc q s * ((q : K) * q) ^ (10 * s + 14)) ∧
+        (1 < (q : K) → ∀ s : ℕ, Rc q s * ((q : K) * q) ^ (2 * s) *
+          (((q : K) * q - 1) ^ 3 * (((q : K) * q) ^ 2 - 1) ^ 2 * (((q : K) * q) ^ 3 - 1)) ≤
+            ((q : K) * q) ^ 4)) ∧
+      (∀ δ : K, (q : K) * q = 1 + δ → 0 < δ → δ ≤ 1 → ∀ s : ℕ,
+        2 ≤ ((q : K) * q) ^ (s + 1) →
+          1 / (16384 * (δ * ((q : K) * q) ^ (s + 1)) ^ 2) ≤ Rc q s ∧
+            Rc q s ≤ 256 / (δ * ((q : K) * q) ^ (s + 1)) ^ 2) ∧
+      (1 ≤ (q : K) → (∀ n : ℕ, (n : K) * |(q : K) - 1| < 1) → ∀ s : ℕ,
+        ((s : K) + 1) ^ 2 / 32 ≤ Rc q s ∧ ¬ ∀ n : ℕ, (n : K) * |Rc q s| < 1)) := by
+  refine ⟨fun q s => ?_, fun q hu => ⟨H_isUnit q hu, fun s => ?_⟩, ?_, fun q hq => ⟨?_,
+    ⟨Rc_one_ge, Rc_ge q, fun h s => Rc_le q (by nlinarith) s⟩, ?_, ?_⟩⟩
+  · rw [Rc, kap, nfc, show 2 * (s + 1) + 2 = 2 * s + 4 by ring,
+      show 2 * (s + 1) + 1 = 2 * s + 3 by ring, show 2 * (s + 1) + 3 = 2 * s + 5 by ring]
+    ring
+  · rw [QLegendreRecurrence.coupling_mp_sq q hu s, Rc, H, H]; ring
+  · intro _
+    refine ⟨fun n => ?_, Rc_one_ring⟩
+    rw [Units.val_one, mul_one, jk_one_eq]
+    have h : IsUnit (((n + 1 : ℕ) : ℚ)) := isUnit_iff_ne_zero.2 (by positivity)
+    simpa using h.map (algebraMap ℚ R)
+  · intro n
+    exact isUnit_iff_ne_zero.2 (QLegendreNorm.jk_pos (mul_pos hq hq) n).ne'
+  · intro δ hδ h0 h1 s hz
+    have h := Rcz_bounds h0 h1 hz
+    rw [← hδ, Rcz_pow_eq_Rc q (by rw [hδ]; simpa using h0.ne') s] at h
+    exact h
+  · intro h1 hi s
+    exact ⟨Rc_ge_of_infinitesimal q h1 hi s, Rc_not_infinitesimal q h1 hi s⟩
+
+end Statement
 
 end QOU.FluidDynamics.QLegendreClassical

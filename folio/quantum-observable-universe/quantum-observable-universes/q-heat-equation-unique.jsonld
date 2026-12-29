@@ -23,7 +23,7 @@
     "uniqueness",
     "q-heat-equation"
   ],
-  "leanRef": "qou:QOU.QHeatEquation.exists_unique",
+  "leanRef": "qou:QOU.QHeatEquation.q_heat_equation_unique_every_item",
   "text": "q-heat-equation-unique.md",
   "leanSource": "q-heat-equation-unique.lean",
   "provenance": "authored"

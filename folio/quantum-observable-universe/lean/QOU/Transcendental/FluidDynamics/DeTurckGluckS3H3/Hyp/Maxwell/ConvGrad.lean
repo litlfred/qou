@@ -48,7 +48,8 @@ theorem conv_grad {f : H3 → ℝ} (h : CDiff 1 f) (hV : ∀ x, V x = grad f x) 
   · rw [neg_zero, integral_congr_ae ((ae_ne 1).mono e)] at key
     exact key
   · have := ((h.hasFlow y).deriv a x).smul (hasDerivAt_ker a hx (hasDerivAt_row a a x))
-    simpa only [flow_zero] using this
+    simp only [flow_zero] at this
+    exact this
   · refine tendsto_const_nhds.congr fun x => ?_
     have h2 := t_mul x
     have h3 := ch_sq x

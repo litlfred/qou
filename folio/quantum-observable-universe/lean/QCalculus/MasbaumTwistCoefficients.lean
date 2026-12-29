@@ -16,7 +16,7 @@ For `p ∈ ℤ`, Habiro's series satisfies `ω^p = Σₙ c_{n,p} Rₙ` with
 
     c_{n,p} = (a − a⁻¹)^{−2n} Σ_{k=0}^{n} (−1)ᵏ μ_{2k}^p [2k+1] / ([n+k+1]! [n−k]!).   (33)
 
-## What is proved, and what stays cited
+## What is proved
 
 The skein theory enters only through one property, which the source recalls from
 Blanchet–Habegger–Masbaum–Vogel and Habiro (§2, eqs. (3)–(4)): evaluating `ω^p` at the node
@@ -28,6 +28,8 @@ pure algebra, and this file proves it:
   for every `m`;
 * `masbaum_coeff_unique` — they are the only coefficients that do, because `Rₙ(λ_{2m}) = 0` for
   `n > m` and `R_m(λ_{2m}) ≠ 0` (the system is triangular).
+
+`MasbaumTwistPowers.lean` proves that property (`masbaum_theorem_3_2_skein`).
 
 So any expansion `ω^p = Σ dₙ Rₙ` of a series with `ω^p(λ_{2m}) = μ_{2m}^p` has `dₙ = c_{n,p}`:
 `masbaum_theorem_3_2`.
@@ -96,7 +98,7 @@ theorem sum_newton_eq_lagrange {x : ℕ → K} (hx : Pairwise fun i j => IsUnit 
     unfold newtonP lagrangeNum
     rw [range_succ_erase_self]
   | succ N hkN ih =>
-    rw [← Nat.Icc_insert_succ_right (by omega), sum_insert (by simp), ih, nodeQ_succ hkN,
+    rw [← Finset.insert_Icc_right_eq_Icc_add_one (by omega), sum_insert (by simp), ih, nodeQ_succ hkN,
       lagrangeNum_succ hkN, newtonP_eq hkN]
     have hd : IsUnit (x k - x (N + 1)) := hx (by omega)
     rw [Ring.mul_inverse_rev]
@@ -124,12 +126,13 @@ theorem newton_eval {x : ℕ → K} (hx : Pairwise fun i j => IsUnit (x i - x j)
     ∑ n ∈ range (m + 1), dividedDiff x f n * newtonP x n (x m) = f m := by
   unfold dividedDiff
   simp_rw [sum_mul]
-  rw [range_eq_Ico, ← sum_Ico_Ico_comm 0 (m + 1)]
+  simp only [range_eq_Ico]
+  rw [← sum_Ico_Ico_comm 0 (m + 1)]
   have h : ∀ i ∈ Ico 0 (m + 1), ∑ j ∈ Ico i (m + 1), f i * Ring.inverse (nodeQ x j i) * newtonP x j (x m) =
       if i = m then f i else 0 := by
     intro i hi
     have him : i ≤ m := by simp at hi; omega
-    rw [← Nat.Icc_pred_right _ (by omega : 0 < m + 1), Nat.add_sub_cancel]
+    rw [show Ico i (m + 1) = Icc i m from by ext j; simp only [mem_Ico, mem_Icc]; omega]
     have := sum_newton_node hx him
     calc ∑ j ∈ Icc i m, f i * Ring.inverse (nodeQ x j i) * newtonP x j (x m)
         = f i * ∑ j ∈ Icc i m, newtonP x j (x m) * Ring.inverse (nodeQ x j i) := by
@@ -348,11 +351,8 @@ then its coefficients are Masbaum's
 `dₙ = c_{n,p} = (a − a⁻¹)^{−2n} Σ_{k=0}^{n} (−1)ᵏ μ_{2k}^p [2k+1] / ([n+k+1]! [n−k]!)`,
 and these coefficients do take those values.
 
-That `ω^p` has this evaluation property is the skein-theoretic input the source recalls from
-Blanchet–Habegger–Masbaum–Vogel and Habiro (§2, eqs. (3)–(4)); it is the hypothesis here, not
-proved. Everything else in Theorem 3.2 is proved.
-Cited result: agt-v3-n1-p17-p#theorem:3.2 (part; missing:
-the skein theory that gives the values at the nodes) -/
+That `ω^p` has this evaluation property is the hypothesis here. `MasbaumTwistPowers.lean` proves it
+from the definition of `ω` and from diagrams, and gives the theorem as the source states it. -/
 theorem masbaum_theorem_3_2 (hA : ∀ n : ℕ, 0 < n → IsUnit (br A n)) (p : ℤ) :
     (∀ m, ∑ n ∈ range (m + 1), coeff A n p * R A n (lam A (2 * m)) = ((mu A (2 * m) ^ p : Kˣ) : K)) ∧
       ∀ d : ℕ → K,

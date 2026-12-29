@@ -1,4 +1,5 @@
 {
+ "scriptFile": "closed_web_qilp_aggregate.py",
  "description": "Aggregate step-2 states: R1 q-ILP pick (fewest crossings), R2 energy pick (largest B_A),\nR3 Z(q0)-average (weight 1, labelled probe), and the saturated webs K_A. Writes closed-web-qilp.witness.json.",
  "exploratory": true,
  "q0Anchor": "proton",
@@ -158,5 +159,13 @@
    "3": "3.81",
    "4": "12.72"
   }
- }
+ },
+ "scriptFile": "closed_web_qilp_aggregate.py",
+ "scriptHash": "b4631d5ff186",
+ "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+ "commitSha": "afdf6e4bd1819008814ec13206e2a42eaa420e39",
+ "engine": "mpmath 1.3.0",
+ "computedAt": "2026-12-27T17:25:15.826291+00:00",
+ "durationMs": 0,
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

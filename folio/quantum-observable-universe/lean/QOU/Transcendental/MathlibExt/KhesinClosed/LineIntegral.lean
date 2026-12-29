@@ -35,7 +35,7 @@ lemma abs_lint_le {c : ℝ → M} {C : ℝ}
       filter_upwards [h] with t h1 ht
       rw [uIoc_of_le zero_le_one] at ht
       exact h1 (Ioc_subset_Icc_self ht))
-  simpa using h1
+  simpa [lint] using h1
 
 end
 

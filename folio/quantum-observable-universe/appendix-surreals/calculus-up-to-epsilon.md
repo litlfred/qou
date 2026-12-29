@@ -7,9 +7,7 @@ $$
   d_q f(x) = \frac{f(q x) - f(x)}{(q - 1)\, x} = \frac{f((1+\varepsilon) x) - f(x)}{\varepsilon\, x}
 $$
 
-divides by the forward [$q$-step](#def:q-step) $\Delta_+ x$.
-
-is a native difference quotient on $\mathbf{No}$. Both numerator and denominator are surreals, and their ratio is well-defined wherever $\varepsilon \, x \neq 0$. For a standard function $f : \mathbb{R} \to \mathbb{R}$ lifted polynomially to $\mathbf{No}$, the classical derivative is recovered as
+is a native difference quotient on $\mathbf{No}$: it divides by the forward [$q$-step](#def:q-step) $\Delta_+ x$. Both numerator and denominator are surreals, and their ratio is well-defined wherever $\varepsilon \, x \neq 0$. For a standard function $f : \mathbb{R} \to \mathbb{R}$ lifted polynomially to $\mathbf{No}$, the classical derivative is recovered as
 
 $$
   \frac{df}{dx}(x_0) = \mathrm{st}\!\left(d_q f(x_0)\right) \qquad (x_0 \in \mathbb{R},\; q = 1 + \varepsilon).

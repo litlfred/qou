@@ -94,6 +94,7 @@ theorem hasDerivAt_liOneOne {x y : ℂ} (hy : ‖y‖ < 1) (hxy : ‖x * y‖ < 
       (norm_nonneg _)) (norm_nonneg _)
   refine ⟨hsum, ?_⟩
   convert key using 1
+  (try (funext y; first | rfl | (simp only [Function.comp_def, Pi.div_apply, Pi.sub_apply, Pi.add_apply, Pi.mul_apply, Pi.neg_apply, id]; done) | (simp [Function.comp_def]; done) | (simp [Function.comp_def]; ring)))
   have hs : Summable fun n : ℕ => (∑ m ∈ Ioo 0 n, x ^ m / (m * n)) * (n * y ^ (n - 1)) :=
     Summable.of_norm_bounded hu fun n => hbd n y hyb
   have hl := Complex.hasSum_taylorSeries_neg_log hxy

@@ -13,6 +13,7 @@ import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Geometry.Manifold.IsManifold.Basic
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
+import QOU.Core.Structures
 
 
 /-!
@@ -30,22 +31,6 @@ namespace QOU
 
 universe u v
 
-/-- **Spin labels**: the simple objects of a quantum observable universe
-    are indexed by half-integer spin labels `j ∈ {0, 1/2, 1, 3/2, ...}`,
-    with `V_j` having categorical dimension `2j + 1`.
-
-    By the SU(2) emergence theorem (`thm:su2-emergence`), the gauge group
-    of any QOU is `SU(2)`, whose irreducible representations are exactly
-    the spin-`j` representations `V_j` with `dim V_j = 2j + 1`.
-
-    LaTeX: `\label{prop:spin-labels}` -/
-structure SpinLabels where
-  /-- The spin label `j`, represented as twice the spin (so `j = 0, 1, 2, 3, ...`
-      corresponds to spin `0, 1/2, 1, 3/2, ...`). -/
-  twice_j : ℕ
-
-/-- The categorical dimension of `V_j` is `2j + 1 = twice_j + 1`. -/
-def SpinLabels.cat_dim (j : SpinLabels) : ℕ := j.twice_j + 1
 
 /-- **Spin decomposition** in a QOU: the simple objects of `C` are
     indexed by `SpinLabels`, and the fundamental object has spin `1/2`.

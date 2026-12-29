@@ -73,7 +73,7 @@ theorem adj_mul_adj_of_far {i j : Fin m} (h : (i : ℕ) + 1 < j ∨ (j : ℕ) + 
     adj i * adj j = adj j * adj i := by
   refine (Perm.disjoint_iff_disjoint_support.mpr ?_).commute.eq
   have hs : ∀ i : Fin m, (adj i).support = {i.castSucc, i.succ} := fun i =>
-    Perm.support_swap (Fin.castSucc_lt_succ i).ne
+    Perm.support_swap (Fin.castSucc_lt_succ (i := i)).ne
   rw [hs, hs]
   simp only [Finset.disjoint_insert_left, Finset.disjoint_insert_right, Finset.mem_insert,
     Finset.mem_singleton, Finset.disjoint_singleton, Fin.ext_iff, Fin.coe_castSucc, Fin.val_succ,
@@ -117,7 +117,7 @@ theorem card_inversions_of_ascent {w : Perm (Fin (m + 1))} {i : Fin m} (h : Asce
     simp only [Finset.mem_map_equiv, inversions, Finset.mem_filter, Finset.mem_univ, true_and]
     change ¬ ((adj i).symm i.castSucc < (adj i).symm i.succ ∧ _)
     rw [show (adj i).symm = adj i from adj_inv i, adj_castSucc, adj_succ]
-    exact fun h => absurd h.1 (Fin.castSucc_lt_succ i).not_gt
+    exact fun h => absurd h.1 (Fin.castSucc_lt_succ (i := i)).not_gt
   have h1 : inversions (adj i * w)
       = insert (i.castSucc, i.succ) ((inversions w).map ((adj i).prodCongr (adj i)).toEmbedding) := by
     ext ⟨a, b⟩
@@ -129,7 +129,7 @@ theorem card_inversions_of_ascent {w : Perm (Fin (m + 1))} {i : Fin m} (h : Asce
     · by_cases hb : b = i.succ
       · subst ha hb
         simp only [adj_castSucc, adj_succ, and_self, true_or, iff_true]
-        exact ⟨Fin.castSucc_lt_succ i, h⟩
+        exact ⟨Fin.castSucc_lt_succ (i := i), h⟩
       · subst ha
         by_cases hb' : b = i.castSucc
         · subst hb'; simp only [lt_self_iff_false, false_and, or_false, true_and, hb]
@@ -143,7 +143,7 @@ theorem card_inversions_of_ascent {w : Perm (Fin (m + 1))} {i : Fin m} (h : Asce
         by_cases hb : b = i.castSucc
         · subst hb
           simp only [adj_castSucc, adj_succ, ha, false_and, false_or]
-          have h2 := Fin.castSucc_lt_succ i
+          have h2 := Fin.castSucc_lt_succ (i := i)
           refine iff_of_false (fun h => h.1.not_gt h2) fun h' => ?_
           exact h'.2.not_gt h
         · by_cases hb' : b = i.succ
@@ -302,7 +302,7 @@ theorem Cell.exchange (hu : BraidRelations u) (hK : ∀ a : K, 0 < a → IsUnit 
     cases hg with
     | one =>
       exact absurd (show Ascent 1 j by
-        rw [Ascent, inv_one, Perm.one_apply, Perm.one_apply]; exact Fin.castSucc_lt_succ j) hj
+        rw [Ascent, inv_one, Perm.one_apply, Perm.one_apply]; exact Fin.castSucc_lt_succ (i := j)) hj
     | @mul n w g i a hg hi ha =>
       by_cases hij : i = j
       · subst hij

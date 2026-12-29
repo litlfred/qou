@@ -102,4 +102,17 @@ theorem anomGrav_of_gaugeAnomalyFree_rat (c : Charges ℚ) (h : GaugeAnomalyFree
     anomGrav c = 0 :=
   ((anomalyFree_iff (K := ℚ) (by norm_num) c).mpr ((gaugeAnomalyFree_iff_rat c).mp h)).2.2.1
 
+/-- **The gauge anomalies and Fermat's cubic.**
+1. Over every commutative ring, when the two linear conditions hold, the cubic condition is
+   `ye³ + (yu - 2 yQ)³ = (yu + 4 yQ)³`.
+2. Over `ℚ` the three conditions hold exactly for the chiral and the vector-like charges.
+3. Over `ℚ` the three conditions imply that the mixed gravitational anomaly vanishes. -/
+theorem hypercharge_fermat_cubic :
+    (∀ {K : Type*} [CommRing K] (c : Charges K), anomSU3 c = 0 → anomSU2 c = 0 →
+      (anomCubic c = 0 ↔ c.ye ^ 3 + (c.yu - 2 * c.yQ) ^ 3 = (c.yu + 4 * c.yQ) ^ 3)) ∧
+    (∀ c : Charges ℚ, GaugeAnomalyFree c ↔ IsChiralSolution c ∨ IsVectorLikeSolution c) ∧
+    (∀ c : Charges ℚ, GaugeAnomalyFree c → anomGrav c = 0) :=
+  ⟨fun c h3 h2 => by rw [cubic_eq_fermat c h3 h2, sub_eq_zero], gaugeAnomalyFree_iff_rat,
+    anomGrav_of_gaugeAnomalyFree_rat⟩
+
 end QOU.StandardModel.AnomalyFreeHypercharge

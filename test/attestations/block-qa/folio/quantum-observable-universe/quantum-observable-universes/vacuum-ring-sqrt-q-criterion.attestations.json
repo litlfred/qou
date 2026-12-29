@@ -40,6 +40,36 @@
         },
         "result": "pass",
         "evidence": "PASS; only the second sentence of the last paragraph changed since the pass at 58bddf0ca5. It now says that a braiding that is a multiple of c_q supplies a square root of q when the object has a cup and a cap, which is the hypothesis of thm:vacuum-ring-sqrt-q (its remaining condition, that q^2 - 1 is not a zero divisor, is in the linked theorem). The Lean is unchanged since 58bddf0ca5 and compiles with default options (axioms: propext, Classical.choice, Quot.sound)."
+      },
+      {
+        "field_hash": {
+          "md": "46feaa3d1af6",
+          "ts": "ad3b46e9633e",
+          "lean": "4e5efe3e9d5d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "afa7e86563f441743e9c2c48bd57a48b975267b7",
+        "evidence": "Every item of the statement compared with the conjuncts of the single Lean theorem now named by lean.ref (bean qou-tnpg); compiled, axioms propext, Classical.choice, Quot.sound only."
+      },
+      {
+        "field_hash": {
+          "md": "46feaa3d1af6",
+          "ts": "33952a68ed8c",
+          "lean": "4e5efe3e9d5d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "28455aeed8b16339fbd9f9687ad7a4dc84283899",
+        "evidence": "The theorem was only renamed; it states every item of the page."
       }
     ]
   }

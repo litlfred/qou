@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 
 from mpmath import mp, mpf
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 ROOT = Path(__file__).resolve().parents[3]
 SM = ROOT / "computations" / "standard_model"
@@ -145,8 +146,8 @@ def main():
             for arm in ("R1", "R2"):
                 out["comparison"][f"{name}/{arm}"] = numbers(mpf(row[arm]["dm31_eV2"]))
         out["comparison"]["predictions_chapter_arm"] = numbers((mpf(out["predictions_chapter_arm"]["m3_with_running_meV"]) / 1000) ** 2)
-        Path(__file__).with_name("out.json").write_text(json.dumps(out, indent=2) + "\n")
-        print(json.dumps(out, indent=1))
+        Path(__file__).with_name("out.json").write_text(json.dumps(out, indent=2, default=_mpf_strict_json_default) + "\n")
+        print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 
 
 if __name__ == "__main__":

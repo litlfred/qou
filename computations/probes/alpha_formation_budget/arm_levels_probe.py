@@ -29,6 +29,7 @@ from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.witness import q0_stamped  # noqa: E402
 from simplicial_regime_topological_splice_probe import CHAMBER_ORDERED_SUBSHELLS_30  # noqa: E402
 from tetrahedral_3d_simplicial_binding import compute_k2_slot1_invariants  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 DPS = 50
 # Needed S, flat interior and nuclear Q (docs/audits/2026-12-23-alpha-barrier-radius.md).
@@ -126,8 +127,8 @@ def main() -> int:
                "exploratory_gap_scan": scan, "uncorrelated_pair_ceiling_212Po": mp.nstr(ceiling, 10),
                "checks": {k: bool(v) for k, v in checks.items()}}
         (_HERE / "arm-levels.witness.json").write_text(
-            json.dumps(q0_stamped(out, "proton"), indent=1) + "\n", encoding="utf-8")
-        print(json.dumps(out, indent=1))
+            json.dumps(q0_stamped(out, "proton"), indent=1, default=_mpf_strict_json_default) + "\n", encoding="utf-8")
+        print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
         return 0
 
 if __name__ == "__main__":

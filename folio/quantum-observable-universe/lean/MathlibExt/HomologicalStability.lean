@@ -2,6 +2,9 @@ import MathlibExt.GroupHomologyOrbit
 import MathlibExt.OrderedCliqueComplex
 import MathlibExt.RepExactSequence
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # A criterion for homological stability
 
@@ -317,30 +320,28 @@ theorem toLists_bd (N l : ℕ) (y : F.Simp N (l + 1) →₀ k) :
   (F.bdry_toLists k N l y).choose_spec
 
 /-- The permutation representation on simplices of length `l`. -/
-abbrev C (N l : ℕ) : Rep k (F.G N) := Rep.ofMulAction k (F.G N) (F.Simp N l)
+abbrev C (N l : ℕ) : Rep k (F.G N) := Rep.ofMulActionFinsupp k (F.G N) (F.Simp N l)
 
 theorem toLists_ρ {N l : ℕ} (g : F.G N) (y : F.Simp N l →₀ k) :
-    F.toLists k N l (Representation.ofMulAction k (F.G N) (F.Simp N l) g y) =
+    F.toLists k N l (Representation.ofMulActionFinsupp k (F.G N) (F.Simp N l) g y) =
       (F.toLists k N l y).mapDomain (List.map ((g : Γ) • ·)) := by
   induction y using Finsupp.induction_linear with
   | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb, Finsupp.mapDomain_add]
   | single σ c =>
-    rw [Representation.ofMulAction_single, toLists_single, toLists_single,
+    rw [Representation.ofMulActionFinsupp_single, toLists_single, toLists_single,
       Finsupp.mapDomain_single, coe_smul]
 
 /-- The boundary map as a map of representations. -/
-def d (N l : ℕ) : F.C k N (l + 1) ⟶ F.C k N l where
-  hom := ModuleCat.ofHom (F.bd k N l)
-  comm g := ModuleCat.hom_ext <| LinearMap.ext fun y => by
+def d (N l : ℕ) : F.C k N (l + 1) ⟶ F.C k N l :=
+  Rep.ofHom ⟨(F.bd k N l), fun g => LinearMap.ext fun y => by
     refine F.toLists_injective k N l ?_
-    change F.toLists k N l (F.bd k N l (Representation.ofMulAction k _ _ g y)) =
-      F.toLists k N l (Representation.ofMulAction k _ _ g (F.bd k N l y))
-    rw [toLists_bd, toLists_ρ, toLists_ρ, toLists_bd, bdry_mapDomain]
+    change F.toLists k N l (F.bd k N l (Representation.ofMulActionFinsupp k _ _ g y)) =
+      F.toLists k N l (Representation.ofMulActionFinsupp k _ _ g (F.bd k N l y))
+    rw [toLists_bd, toLists_ρ, toLists_ρ, toLists_bd, bdry_mapDomain]⟩
 
 theorem d_comp_d (N l : ℕ) : F.d k N (l + 1) ≫ F.d k N l = 0 := by
-  ext1
-  refine ModuleCat.hom_ext <| LinearMap.ext fun y => F.toLists_injective k N l ?_
+  refine Rep.hom_ext <| Representation.IntertwiningMap.ext <| LinearMap.ext fun y => F.toLists_injective k N l ?_
   change F.toLists k N l (F.bd k N l (F.bd k N (l + 1) y)) = F.toLists k N l 0
   rw [toLists_bd, toLists_bd, bdry_bdry, map_zero]
 
@@ -379,8 +380,8 @@ theorem S_le (N l : ℕ) : F.S N (l + 1) ≤ F.S N l := fun _ h => F.mono (by om
 /-- The standard simplex as a vector fixed by its stabiliser. -/
 def stdVec {N l : ℕ} (h : l ≤ N) : fixedBy (F.S N l) (F.C k N l) :=
   ⟨Finsupp.single ⟨F.std N l, F.std_mem h⟩ 1, fun g hg => by
-    change Representation.ofMulAction k (F.G N) (F.Simp N l) g (Finsupp.single _ _) = _
-    rw [Representation.ofMulAction_single]
+    change Representation.ofMulActionFinsupp k (F.G N) (F.Simp N l) g (Finsupp.single _ _) = _
+    rw [Representation.ofMulActionFinsupp_single]
     exact congrArg (Finsupp.single · (1 : k)) (Subtype.ext (F.map_std_of_mem h hg))⟩
 
 /-- The map `H_j(G (N - l)) → H_j(G N; C l)` given by the standard simplex. -/

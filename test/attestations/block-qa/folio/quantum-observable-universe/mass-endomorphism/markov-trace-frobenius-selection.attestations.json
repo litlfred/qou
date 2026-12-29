@@ -480,6 +480,38 @@
         },
         "reviewed_tree": "b8c5f54f3cb1b752ab85d300d7b7c714ee21258d",
         "evidence": "Statement and Lean theorem unchanged; the framing facts link the proved blocks, with the r = 2 computation written out, the ideal I_n defined by its map, and the field hypothesis of the radical theorem stated."
+      },
+      {
+        "field_hash": {
+          "md": "4b3a1863dc57",
+          "ts": "8a657f4e5fd3",
+          "lean": "b22ce09eddb8",
+          "lean_statement": "b9cc82811e80"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "972524350a5be20057df545d2f4eee254350e385",
+        "evidence": "Compared statement, proof and Lean again; only the note on which facts are cited is changed, the statement and the Lean reference are as before."
+      },
+      {
+        "field_hash": {
+          "md": "bf9ac5dd2207",
+          "ts": "1a98a3573bab",
+          "lean": "b22ce09eddb8",
+          "lean_statement": "b9cc82811e80"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "6d70241a6c876f2d5af32647b99f57c16ffa38b4",
+        "evidence": "Read against BraidClosureQuantumTrace.braid_closure_is_quantum_trace: state sum = trace, stabilisations, Markov trace."
       }
     ],
     "proof-no-decide-masking": [

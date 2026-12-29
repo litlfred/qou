@@ -38,6 +38,8 @@ A closed geodesic of Bring's surface is the axis of a hyperbolic `γ ∈ Γ`; it
 * (W) `systole_witness_nrd`, `second_witness_nrd`, `systole_witness_congr`: explicit elements of
   `Γ` of traces `2 + 5φ` and `−(3 + 5φ)`.
 
+`BringPrincipalTraces.lean` puts these together: `principal_traces` gives the possible traces of all of `Γ`.
+
 So, given the cited identification, the systole of Bring's surface is
 `2 arccosh((2 + 5φ)/2) = 2 arccosh((9 + 5√5)/4)`, and the next length is
 `2 arccosh((3 + 5φ)/2)`. The probe counts 20 and 30 closed geodesics of these two lengths

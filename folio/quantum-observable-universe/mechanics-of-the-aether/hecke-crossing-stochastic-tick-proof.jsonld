@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hecke-crossing-stochastic-tick"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.HeckeStochasticTick.bond_quadratic",
+  "leanRef": "qou:QOU.FluidDynamics.HeckeStochasticTick.hecke_crossing_stochastic_tick",
   "text": "hecke-crossing-stochastic-tick-proof.md",
   "provenance": "authored"
 }

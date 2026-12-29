@@ -22,7 +22,8 @@ from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
 from qou_substrate.witness import q0_stamped  # noqa: E402
 from alpha_decay_n126_qalpha_probe import (  # noqa: E402
     AME_JSON_PATH, M_PI_CHARGED_MEV, NUBASE2020_ALPHA_EMITTERS, gamow_wkb_half_life_s,
-    load_ame2020_by_za, solve_form_b_alpha_inv)
+    load_ame2020_by_za, solve_form_c_alpha_inv)
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 DPS = 80
 set_compute_dps(DPS)
@@ -45,7 +46,7 @@ def main() -> int:
     with mp.workdps(DPS):
         one, two = mp.mpf(1), mp.mpf(2)
         q0 = q_at(dps=DPS)
-        alpha = one / solve_form_b_alpha_inv(q0)
+        alpha = one / solve_form_c_alpha_inv(q0)
         c = codata("speed of light in vacuum").value
         hbar = codata("Planck constant").value / (two * mp.pi)
         hc = hbar * c / (codata("elementary charge").value * mp.mpf("1e6")) * mp.mpf("1e15")
@@ -120,8 +121,8 @@ def main() -> int:
     out = q0_stamped(out, "proton")
     out["q0AnchorReason"] = "reads q_0 through qou_substrate.constants.q_at(), the proton pin"
     Path(__file__).with_name("alpha-assault-speed.witness.json").write_text(
-        json.dumps(out, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(out, indent=1))
+        json.dumps(out, indent=2, default=_mpf_strict_json_default) + "\n", encoding="utf-8")
+    print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
     return 0
 
 

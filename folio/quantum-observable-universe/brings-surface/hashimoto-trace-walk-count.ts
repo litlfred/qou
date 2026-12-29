@@ -12,7 +12,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-26",
-      body: "Lean, sorry-free, no axiom beyond Lean's standard three: `MathlibExt/IharaBass/WalkCount.lean` (`isNBWalk_cons`, `hashimoto_pow_apply`, `trace_hashimoto_pow`), with the trace written as a diagonal sum by `trace_eq_sum_diag` in the bridge `MathlibExt/IharaBass/SylvesterBridge.lean`. The passage from the traces to the Euler product over primitive walks (taking logarithms of det(1 − uB), and grouping walks into primitive classes) is not formalised.",
+      body: "Lean, sorry-free, no axiom beyond Lean's standard three: `MathlibExt/IharaBass/WalkCount.lean` (`isNBWalk_cons`, `hashimoto_pow_apply`, `trace_hashimoto_pow`), with the trace written as a diagonal sum by `trace_eq_sum_diag` in the bridge `MathlibExt/IharaBass/SylvesterBridge.lean`. The passage from the traces to the Euler product over primitive walks is prop:ihara-euler-product.",
     },
   ],
 });

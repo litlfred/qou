@@ -12,11 +12,11 @@ are emitted by that script, not hand-typed.
 * Basis `T_w`, `w ∈ S₄`, in shortlex order of reduced words (`word`, `len`). Index `0` is `1`, and
   the `S₃` part (letters `0, 1` only) is the indices `{0, 1, 2, 4, 6, 9}`.
 * `ms0`, `ms1`, `ms2`: right multiplication by `σᵢ`, `(v σ)_u = v_{us} + [ℓ(us) < ℓ(u)] h v_u`.
-* `act v l`: right multiplication along a word. `mulNF u v = Σ_j v_j (u · T_{w_j})`, the product
+* `act v l`: right multiplication along a word. `wordMulNF u v = Σ_j v_j (u · T_{w_j})`, the product
   `u · v`.
 * The model is a Hecke algebra: `quad` (`σᵢ² = h σᵢ + 1`), `braid01`, `braid12`, `far02`.
-* Generic lemmas: `ms`, `act` and `mulNF` are linear. `act_eigen`: a right `q`-eigenvector of
-  every `σᵢ` satisfies `u · T_w = q^{ℓ(w)} u`. `mulNF_eigen`: then `u · v = (Σ_j v_j q^{ℓ_j}) u`.
+* Generic lemmas: `ms`, `act` and `wordMulNF` are linear. `act_eigen`: a right `q`-eigenvector of
+  every `σᵢ` satisfies `u · T_w = q^{ℓ(w)} u`. `wordMulNF_eigen`: then `u · v = (Σ_j v_j q^{ℓ_j}) u`.
 
 Over any commutative ring `R`; `h` is a parameter (`h = q − q⁻¹` in use).
 
@@ -60,7 +60,7 @@ def act (h : R) (v : Fin 24 → R) : List (Fin 3) → Fin 24 → R
   | i :: l => act h (ms h i v) l
 
 /-- The product `u · v` in normal form. -/
-def mulNF (h : R) (u v : Fin 24 → R) : Fin 24 → R := ∑ j, v j • act h u (word j)
+def wordMulNF (h : R) (u v : Fin 24 → R) : Fin 24 → R := ∑ j, v j • act h u (word j)
 
 variable (h : R)
 
@@ -94,14 +94,14 @@ theorem act_append (l₁ l₂ : List (Fin 3)) : ∀ v : Fin 24 → R,
   | nil => intro v; rfl
   | cons i l ih => intro v; simp only [List.cons_append, act]; rw [ih]
 
-theorem mulNF_sub_left (u u' v : Fin 24 → R) :
-    mulNF h (u - u') v = mulNF h u v - mulNF h u' v := by
-  unfold mulNF
+theorem wordMulNF_sub_left (u u' v : Fin 24 → R) :
+    wordMulNF h (u - u') v = wordMulNF h u v - wordMulNF h u' v := by
+  unfold wordMulNF
   simp only [act_sub, smul_sub, Finset.sum_sub_distrib]
 
-theorem mulNF_sub_right (u v v' : Fin 24 → R) :
-    mulNF h u (v - v') = mulNF h u v - mulNF h u v' := by
-  unfold mulNF
+theorem wordMulNF_sub_right (u v v' : Fin 24 → R) :
+    wordMulNF h u (v - v') = wordMulNF h u v - wordMulNF h u v' := by
+  unfold wordMulNF
   simp only [Pi.sub_apply, sub_smul, Finset.sum_sub_distrib]
 
 /-! ## The Hecke relations -/
@@ -133,9 +133,9 @@ theorem word_length (j : Fin 24) : (word j).length = len j := by
   fin_cases j <;> rfl
 
 /-- If `u` is a right `q`-eigenvector of every `σᵢ`, then `u · v = (Σ_j v_j q^{ℓ_j}) u`. -/
-theorem mulNF_eigen (q : R) (u v : Fin 24 → R) (hu : ∀ i, ms h i u = q • u) :
-    mulNF h u v = (∑ j, v j * q ^ len j) • u := by
-  unfold mulNF
+theorem wordMulNF_eigen (q : R) (u v : Fin 24 → R) (hu : ∀ i, ms h i u = q • u) :
+    wordMulNF h u v = (∑ j, v j * q ^ len j) • u := by
+  unfold wordMulNF
   rw [Finset.sum_smul]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [act_eigen h q u hu, word_length, smul_smul]
@@ -144,7 +144,7 @@ theorem mulNF_eigen (q : R) (u v : Fin 24 → R) (hu : ∀ i, ms h i u = q • u
 
 `ml0`, `ml1`, `ml2` are left multiplication by `σᵢ` on the basis, `(σ v)_u = v_{su} + [ℓ(su) < ℓ(u)] h v_u`.
 They commute with the right actions (`ms_ml`), agree with them on the unit (`ml_e0`), and are the
-model product with `σᵢ` on the left (`mulNF_ms_e0`). `mulNF_left_eigen`: a left `q`-eigenvector `v`
+model product with `σᵢ` on the left (`wordMulNF_ms_e0`). `wordMulNF_left_eigen`: a left `q`-eigenvector `v`
 of every `σᵢ` satisfies `u · v = (Σ_k u_k q^{ℓ_k}) v`.
 -/
 
@@ -202,50 +202,50 @@ theorem act_e0 (j : Fin 24) : act h (e0 : Fin 24 → R) (word j) = Pi.single j 1
   fin_cases j <;> funext k <;> fin_cases k <;>
     simp [act, ms, ms0, ms1, ms2, e0, word]
 
-theorem mulNF_e0 (v : Fin 24 → R) : mulNF h e0 v = v := by
-  unfold mulNF
+theorem wordMulNF_e0 (v : Fin 24 → R) : wordMulNF h e0 v = v := by
+  unfold wordMulNF
   simp_rw [act_e0]
   ext k
   simp [Finset.sum_apply, Pi.single_apply]
 
-theorem mulNF_ml (i : Fin 3) (u v : Fin 24 → R) : mulNF h (ml h i u) v = ml h i (mulNF h u v) := by
-  unfold mulNF
+theorem wordMulNF_ml (i : Fin 3) (u v : Fin 24 → R) : wordMulNF h (ml h i u) v = ml h i (wordMulNF h u v) := by
+  unfold wordMulNF
   simp_rw [act_ml, ← ml_smul]
   exact (map_sum (mlHom h i) _ _).symm
 
 /-- **Left multiplication by `σᵢ` in the model is `ml`**: `σᵢ · v = ml h i v`. -/
-theorem mulNF_ms_e0 (i : Fin 3) (v : Fin 24 → R) : mulNF h (ms h i e0) v = ml h i v := by
-  rw [← ml_e0, mulNF_ml, mulNF_e0]
+theorem wordMulNF_ms_e0 (i : Fin 3) (v : Fin 24 → R) : wordMulNF h (ms h i e0) v = ml h i v := by
+  rw [← ml_e0, wordMulNF_ml, wordMulNF_e0]
 
-theorem mulNF_add_left (u u' v : Fin 24 → R) :
-    mulNF h (u + u') v = mulNF h u v + mulNF h u' v := by
-  unfold mulNF
+theorem wordMulNF_add_left (u u' v : Fin 24 → R) :
+    wordMulNF h (u + u') v = wordMulNF h u v + wordMulNF h u' v := by
+  unfold wordMulNF
   simp only [act_add, smul_add, Finset.sum_add_distrib]
 
-theorem mulNF_smul_left (c : R) (u v : Fin 24 → R) : mulNF h (c • u) v = c • mulNF h u v := by
-  unfold mulNF
+theorem wordMulNF_smul_left (c : R) (u v : Fin 24 → R) : wordMulNF h (c • u) v = c • wordMulNF h u v := by
+  unfold wordMulNF
   simp only [act_smul, smul_comm (v _) c, Finset.smul_sum]
 
-/-- `mulNF h · v` as an additive map. -/
+/-- `wordMulNF h · v` as an additive map. -/
 def mulLeftHom (v : Fin 24 → R) : (Fin 24 → R) →+ (Fin 24 → R) :=
-  AddMonoidHom.mk' (fun u => mulNF h u v) (fun u u' => mulNF_add_left h u u' v)
+  AddMonoidHom.mk' (fun u => wordMulNF h u v) (fun u u' => wordMulNF_add_left h u u' v)
 
 theorem act_e0_cons (i : Fin 3) (l : List (Fin 3)) :
     act h (e0 : Fin 24 → R) (i :: l) = ml h i (act h e0 l) := by
   simp only [act]; rw [← ml_e0, act_ml]
 
 /-- A left `q`-eigenvector absorbs every basis word: `T_w · v = q^{ℓ(w)} v`. -/
-theorem mulNF_chain (q : R) (v : Fin 24 → R) (hv : ∀ i, ml h i v = q • v) :
-    ∀ l : List (Fin 3), mulNF h (act h e0 l) v = q ^ l.length • v := by
+theorem wordMulNF_chain (q : R) (v : Fin 24 → R) (hv : ∀ i, ml h i v = q • v) :
+    ∀ l : List (Fin 3), wordMulNF h (act h e0 l) v = q ^ l.length • v := by
   intro l
   induction l with
-  | nil => simp [act, mulNF_e0]
+  | nil => simp [act, wordMulNF_e0]
   | cons i l ih =>
-    rw [act_e0_cons, mulNF_ml, ih, ml_smul, hv, smul_smul, List.length_cons, pow_succ, mul_comm]
+    rw [act_e0_cons, wordMulNF_ml, ih, ml_smul, hv, smul_smul, List.length_cons, pow_succ, mul_comm]
 
 /-- If `v` is a left `q`-eigenvector of every `σᵢ`, then `u · v = (Σ_k u_k q^{ℓ_k}) v`. -/
-theorem mulNF_left_eigen (q : R) (u v : Fin 24 → R) (hv : ∀ i, ml h i v = q • v) :
-    mulNF h u v = (∑ k, u k * q ^ len k) • v := by
+theorem wordMulNF_left_eigen (q : R) (u v : Fin 24 → R) (hv : ∀ i, ml h i v = q • v) :
+    wordMulNF h u v = (∑ k, u k * q ^ len k) • v := by
   have hu : u = ∑ k, u k • act h (e0 : Fin 24 → R) (word k) := by
     simp_rw [act_e0]
     ext j
@@ -255,6 +255,6 @@ theorem mulNF_left_eigen (q : R) (u v : Fin 24 → R) (hv : ∀ i, ml h i v = q 
   simp only [mulLeftHom, AddMonoidHom.mk'_apply] at this
   rw [this, Finset.sum_smul]
   refine Finset.sum_congr rfl fun k _ => ?_
-  rw [mulNF_smul_left, mulNF_chain h q v hv, word_length, smul_smul]
+  rw [wordMulNF_smul_left, wordMulNF_chain h q v hv, word_length, smul_smul]
 
 end QOU.Machinery.H4

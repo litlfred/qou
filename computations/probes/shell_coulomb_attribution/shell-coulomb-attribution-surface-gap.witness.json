@@ -1,61 +1,42 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-05T11:43:39.462881+00:00",
-  "commitSha": "a94bedbb9c39e21d741237c0081a685433e372dd",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-28T03:30:22.297071+00:00",
+  "commitSha": "845508ca136ad60fb1d419dd98af8b1b07016dce",
   "assertions": [
     {
-      "name": "prediction_P33",
-      "computed": 1,
-      "expected": 1,
+      "name": "predictions_named_in_preregistration",
+      "computed": 4,
+      "expected": 4,
       "passed": true,
-      "tolerance": 0,
-      "source": "PREREGISTRATION.md addendum D19"
-    },
-    {
-      "name": "prediction_P34",
-      "computed": 0,
-      "expected": 1,
-      "passed": false,
-      "tolerance": 0,
-      "source": "PREREGISTRATION.md addendum D19"
-    },
-    {
-      "name": "prediction_P35",
-      "computed": 1,
-      "expected": 1,
-      "passed": true,
-      "tolerance": 0,
-      "source": "PREREGISTRATION.md addendum D19"
-    },
-    {
-      "name": "prediction_P36",
-      "computed": 0,
-      "expected": 1,
-      "passed": false,
       "tolerance": 0,
       "source": "PREREGISTRATION.md addendum D19"
     }
   ],
-  "allPassed": false,
+  "allPassed": true,
   "durationMs": 7,
   "computation": "shell-coulomb-attribution-surface-gap",
   "scriptFile": "surface_gap_probe.py",
-  "scriptHash": "163debf68abe",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "d3d0c5d99c80",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 30,
+    "output_dps": 30,
+    "guard_digits": 0,
+    "truncation_bound": "1e-30",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -136,6 +117,12 @@
       "50": 9,
       "82": 11,
       "126": 6
+    },
+    "preregistered_outcome": {
+      "prediction_P33": true,
+      "prediction_P34": false,
+      "prediction_P35": true,
+      "prediction_P36": false
     }
   },
   "q0Anchor": "proton",

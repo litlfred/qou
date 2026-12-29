@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hilbert-series-symmetric-powers",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hilbert-series-symmetric-powers",
+  "kind": "proposition",
+  "title": "The graded Hilbert series of the symmetric powers of the doublet",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-su2"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hilbert-series-symmetric-powers"
+  ],
+  "tags": [
+    "hilbert-series",
+    "molien",
+    "quantum-dimension",
+    "symmetric-powers"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.HilbertSeriesSymmetricPowers.hilbert_series_symmetric_powers",
+  "text": "hilbert-series-symmetric-powers.md",
+  "provenance": "authored"
+}

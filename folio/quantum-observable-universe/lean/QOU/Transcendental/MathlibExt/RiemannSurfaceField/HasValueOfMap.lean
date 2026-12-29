@@ -34,8 +34,11 @@ theorem hasValue_ofMap {f : X → ℂ} {hf} {p : X} {c : ℂ} : HasValue p (Mero
   have h1 : Tendsto (f - fun _ => c) (𝓝[≠] p) (𝓝 0) ↔ Tendsto f (𝓝[≠] p) (𝓝 c) := by
     constructor <;> intro ht
     · simpa using ht.add_const c
-    · simpa using ht.sub_const c
-  rw [HasValue, MeroFun.algebraMap_eq, MeroFun.ofMap_sub, ← h1]
+    · have h2 := ht.sub_const c
+      rw [sub_self] at h2
+      exact h2
+  rw [← h1]
+  change MeroFun.ofMap (f - fun _ => c) hm = 0 ∨ 1 ≤ MeroFun.ordAt p (MeroFun.ofMap (f - fun _ => c) hm) ↔ _
   constructor
   · rintro (h0 | h2)
     · exact tendsto_const_nhds.congr' ((MeroFun.ofMap_eq_zero.1 h0 p).mono fun x hx => hx.symm)

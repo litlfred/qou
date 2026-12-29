@@ -2,6 +2,7 @@ import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.Algebra.Group.Nat.Even
 import Mathlib.Algebra.Ring.Parity
 import Mathlib.Tactic.FinCases
+import Mathlib.Data.Fintype.Basic
 
 /-!
 # Stage `T0`: closing a labelled braid forces purity on unlike strands
@@ -30,7 +31,7 @@ No ring, no `q`, no category, no `classical` tactic, no `sorry`; axioms: `propex
 
 ## References
 
-* [kassel-turaev2008] C. Kassel, V. Turaev, *Braid Groups*, GTM 247, Springer 2008, §1.3 (the
+* [kassel2008] C. Kassel, V. Turaev, *Braid Groups*, GTM 247, Springer 2008, §1.3 (the
   permutation of a braid; pure braids as its kernel).
 * [etingof2015] P. Etingof et al., *Tensor Categories*, AMS 2015, Lemma 1.5.2 (Schur's lemma).
 -/

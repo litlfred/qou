@@ -1,0 +1,35 @@
+like/unlike ratio of today's code 0.7881
+
+1. every connected FCC cluster, best first (one line per contact graph)
+A=2: 1 clusters, 1 graphs | best S=2.0000 (0.5000 pairs/nucleon) contacts 1 (most possible 1) T=0 | next S=nan contacts 0 | today 1.000, best today 1.000, same graph best: True | ((0, 0, 0), (0, 1, 1))
+A=3: 4 clusters, 2 graphs | best S=3.0000 (0.5000 pairs/nucleon) contacts 3 (most possible 3) T=1/2 | next S=3.0000 contacts 2 | today 2.788, best today 2.788, same graph best: True | ((0, 0, 0), (0, 1, 1), (1, 0, 1))
+A=4: 20 clusters, 6 graphs | best S=6.0000 (0.7500 pairs/nucleon) contacts 6 (most possible 6) T=0 | next S=6.0000 contacts 5 | today 5.576, best today 5.576, same graph best: True | ((0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 1, 0))
+A=5: 131 clusters, 15 graphs | best S=8.0000 (0.8000 pairs/nucleon) contacts 8 (most possible 8) T=1/2 | next S=8.0000 contacts 8 | today 7.576, best today 7.576, same graph best: True | ((0, 0, 0), (0, 0, 2), (0, 1, 1), (1, 0, 1), (1, 1, 0))
+A=6: 1211 clusters, 58 graphs | best S=12.0000 (1.0000 pairs/nucleon) contacts 12 (most possible 12) T=0 | next S=11.1774 contacts 11 | today 11.152, best today 11.152, same graph best: True | ((0, 1, 1), (1, 0, 1), (1, 1, 0), (1, 1, 2), (1, 2, 1), (2, 1, 1))
+A=7: 12734 clusters, 230 graphs | best S=13.7321 (0.9809 pairs/nucleon) contacts 15 (most possible 15) T=1/2 | next S=13.2850 contacts 14 | today 13.940, best today 13.940, same graph best: True | ((0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 1, 0), (1, 1, 2), (1, 2, 1), (2, 1, 1))
+
+2. the code's site order
+A=2: contacts 1 S=2.0000 S/A=1.0000 step 2.0000 T=0 residual 0.0e+00 | best labels: unlike 1, today 1.000, neutrons alone S=0, today 0.788
+A=3: contacts 3 S=3.0000 S/A=1.0000 step 1.0000 T=1/2 residual 0.0e+00 | best labels: unlike 2, today 2.788, neutrons alone S=0, today 2.364
+A=4: contacts 6 S=6.0000 S/A=1.5000 step 3.0000 T=0 residual 0.0e+00 | best labels: unlike 4, today 5.576, neutrons alone S=0, today 4.729
+A=5: contacts 8 S=8.0000 S/A=1.6000 step 2.0000 T=1/2 residual 3.2e-06 | best labels: unlike 6, today 7.576, neutrons alone S=0, today 6.305
+A=6: contacts 11 S=10.0000 S/A=1.6667 step 2.0000 T=1 residual 6.9e-06 | best labels: unlike 8, today 10.364, neutrons alone S=0, today 8.669
+A=7: contacts 14 S=13.2850 S/A=1.8979 step 3.2850 T=1/2 residual 5.0e-06 | best labels: unlike 10, today 13.152, neutrons alone S=0, today 11.033
+A=8: contacts 18 S=16.5891 S/A=2.0736 step 3.3041 T=0 residual 2.9e-05 | best labels: unlike 12, today 16.729, neutrons alone S=0, today 14.186
+A=9: contacts 21 S=19.2303 S/A=2.1367 step 2.6412 T=1/2 residual 2.8e-05 | best labels: unlike 15, today 19.729, neutrons alone S=0, today 16.550
+A=10: contacts 25 S=22.9445 S/A=2.2945 step 3.7142 T=0 residual 4.3e-05 | best labels: unlike 17, today 23.305, neutrons alone S=0, today 19.702
+A=11: contacts 28 S=24.8048 S/A=2.2550 step 1.8603 T=1/2 residual 6.3e-05 | best labels: unlike 19, today 26.093, neutrons alone S=0, today 22.067
+A=12: contacts 32 S=28.5822 S/A=2.3819 step 3.7774 T=0 residual 1.1e-04 | best labels: unlike 22, today 29.881, neutrons alone S=0, today 25.219
+A=13: contacts 36 S=30.9472 S/A=2.3806 step 2.3649 T=1/2 residual 1.4e-04 | best labels: unlike 24, today 33.457, neutrons alone S=0, today 28.372
+A=14: contacts 39 S=33.7084 S/A=2.4077 step 2.7613 T=0 residual 2.3e-04 | best labels: unlike 26, today 36.245, neutrons alone S=0, today 30.736
+A=15: contacts 43 S=36.6638 S/A=2.4443 step 2.9554 T=1/2 residual 3.4e-04 | best labels: unlike 29, today 40.033, neutrons alone S=0, today 33.888
+A=16: contacts 48 S=40.7494 S/A=2.5468 step 4.0856 T=0 residual 5.3e-04 | best labels: unlike 32, today 44.610, neutrons alone S=0, today 37.829
+
+3. twelve nucleons, fixed isospin (first 12 sites)
+M=0: S=28.5822 | today 29.881 unlike 22
+M=1: S=27.3825 | today 29.881 unlike 22
+M=2: S=24.7560 | today 29.457 unlike 20
+M=3: S=21.2700 | today 28.821 unlike 17
+M=4: S=16.6968 | today 28.186 unlike 14
+M=5: S=10.1966 | today 27.126 unlike 9
+M=6: S=0.0000 | today 25.219 unlike 0

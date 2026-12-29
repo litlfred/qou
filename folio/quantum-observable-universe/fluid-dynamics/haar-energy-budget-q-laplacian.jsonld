@@ -28,7 +28,7 @@
     "quantum-su2",
     "dissipation"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.HaarBudgetFull.haarState_budget_full",
+  "leanRef": "qou:QOU.FluidDynamics.HaarBudgetFull.haar_energy_budget",
   "text": "haar-energy-budget-q-laplacian.md",
   "provenance": "authored"
 }
