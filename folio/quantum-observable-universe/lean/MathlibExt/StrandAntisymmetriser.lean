@@ -368,4 +368,18 @@ theorem slide_value {a b : R} {k : ℕ} (S : VolumePair a b Y (k + 1)) (h : TwoE
 
 end VolumePair
 
+/-- **The antisymmetriser and the coform of a strand of degree `k + 1`.** The top exterior power
+gives a volume form with a coform; the coform is determined by the volume form; and the two close
+one crossing to the scalar `a^(k+1) / qnum a b (k + 1)`. -/
+theorem exists_unique_coform (h : TwoEigenvalues a b Y) {k : ℕ}
+    (hu : ∀ i, 0 < i → i ≤ k + 1 → IsUnit (qnum a b i)) (E : ExteriorPower (-b) Y (k + 1))
+    (i : E.obj ≅ 𝟙_ C)
+    (top : ∀ {Z : C} (f : copies Y (k + 2) ⟶ Z), Antisymm (-b) f → f = 0) :
+    ∃ S : VolumePair a b Y (k + 1), S.vol = E.π ≫ i.hom ∧
+      (∀ T : VolumePair a b Y (k + 1), T.vol = S.vol → T.covol = S.covol) ∧
+      qnum a b (k + 1) • (Y ◁ S.covol ≫ firstCrossing Y k ≫ Y ◁ S.vol) = a ^ (k + 1) • 𝟙 _ := by
+  refine ⟨volumePair h hu E i, rfl, fun T hT => ?_, (volumePair h hu E i).slide_value h hu top⟩
+  have t : (volumePair h hu E i).covol ≫ T.vol = 𝟙 _ := by rw [hT, VolumePair.covol_vol]
+  rw [← Category.id_comp T.covol, ← t, Category.assoc, T.vol_covol, VolumePair.covol_comp _ hu]
+
 end MathlibExt.ForceOfAStrand

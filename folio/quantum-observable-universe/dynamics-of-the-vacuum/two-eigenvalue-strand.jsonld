@@ -26,7 +26,7 @@
     "volume-form",
     "pre-transcription"
   ],
-  "leanRef": "qou:MathlibExt.ForceOfAStrand.volumePair",
+  "leanRef": "qou:MathlibExt.ForceOfAStrand.exists_unique_coform",
   "text": "two-eigenvalue-strand.md",
   "provenance": "authored"
 }
