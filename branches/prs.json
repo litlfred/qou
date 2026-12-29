@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T20:20:24Z",
- "generatedBy": "preview-index.yml run 52605430569",
+ "generatedAt": "2026-12-29T20:27:01Z",
+ "generatedBy": "preview-index.yml run 52606736304",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,13 +110,55 @@
  },
  "prs": [
   {
+   "number": 21598,
+   "title": "Target 5: one binding model for light and heavy nuclei (probe, negative)",
+   "stage": "ready",
+   "labels": [],
+   "head": "1ee7b14c6b0ea1faaa13f802670d77838c4d3698",
+   "branch": "claude/project-thread-7376v6",
+   "updatedAt": "2026-12-29T20:25:44Z",
+   "createdAt": "2026-12-29T19:26:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu628GiG68GRoZvv4eEzDPhv"
+   }
+  },
+  {
+   "number": 21604,
+   "title": "pairing: Pauli switch matches the odd-odd pn residual in all six cells (preregistered)",
+   "stage": "ready",
+   "labels": [],
+   "head": "f8f5c176409954bdd3827511e8ecfb599041165b",
+   "branch": "claude/project-thread-v5ngsy",
+   "updatedAt": "2026-12-29T20:24:54Z",
+   "createdAt": "2026-12-29T20:24:52Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuXTWsFp8iPtA6M7vUMsxkhQ"
+   }
+  },
+  {
+   "number": 21524,
+   "title": "Citation audit: QOU and Speculations papers (qou-au9r)",
+   "stage": "draft",
+   "labels": [],
+   "head": "cdec7e80fb381b8d8eb794ded0aaee9cff95c802",
+   "branch": "claude/citation-audit-1798537797",
+   "updatedAt": "2026-12-29T20:20:41Z",
+   "createdAt": "2026-12-29T09:51:03Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21602,
    "title": "Bean qou-f2dd: state and next step at the handover",
    "stage": "ready",
    "labels": [],
-   "head": "923f2dd3675e6bf7d1ec1c23ec854ce5de8f4d8f",
+   "head": "961cc797760795bf1da726fb8bc4961f8c85e55f",
    "branch": "claude/bean-recast-handover-2026-12-29",
-   "updatedAt": "2026-12-29T20:19:51Z",
+   "updatedAt": "2026-12-29T20:20:06Z",
    "createdAt": "2026-12-29T20:19:51Z",
    "author": "litlfred",
    "thread": {}
@@ -135,50 +177,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPet9v896x9YmtucErs"
    }
-  },
-  {
-   "number": 21597,
-   "title": "Isospin: the bond's q is q-isospin; q-Casimir in the bonds (slope not derived)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "abccad599c573f5d555d69b8f0263d14eac57a07",
-   "branch": "claude/project-thread-n41bs2",
-   "updatedAt": "2026-12-29T20:17:50Z",
-   "createdAt": "2026-12-29T19:14:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuRYBFo8uDMWfqtuSGubR14H"
-   }
-  },
-  {
-   "number": 21598,
-   "title": "Target 5: one binding model for light and heavy nuclei (probe, negative)",
-   "stage": "ready",
-   "labels": [],
-   "head": "5d7dabc9797add17a3098912789055e63f621966",
-   "branch": "claude/project-thread-7376v6",
-   "updatedAt": "2026-12-29T20:16:02Z",
-   "createdAt": "2026-12-29T19:26:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu628GiG68GRoZvv4eEzDPhv"
-   }
-  },
-  {
-   "number": 21601,
-   "title": "Lean split batch 5 + tidy MathlibContrib names with a naming QA audit",
-   "stage": "ready",
-   "labels": [],
-   "head": "265871b7b0c58e0bb2b4b1097ffb239932c1696d",
-   "branch": "claude/project-thread-uk39qm",
-   "updatedAt": "2026-12-29T20:14:14Z",
-   "createdAt": "2026-12-29T19:52:17Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21575,
@@ -248,18 +246,6 @@
    "branch": "claude/m8gh-unverified-keys-2026-12-27",
    "updatedAt": "2026-12-29T18:02:23Z",
    "createdAt": "2026-12-27T21:54:54Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21524,
-   "title": "Citation audit: QOU and Speculations papers (qou-au9r)",
-   "stage": "draft",
-   "labels": [],
-   "head": "78b14acd93ef98da55943f5467735734802c51fc",
-   "branch": "claude/citation-audit-1798537797",
-   "updatedAt": "2026-12-29T17:53:49Z",
-   "createdAt": "2026-12-29T09:51:03Z",
    "author": "litlfred",
    "thread": {}
   },
