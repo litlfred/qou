@@ -9,15 +9,25 @@ priority: normal
 tags:
     - notation
 created_at: 2026-12-29T16:40:00Z
-updated_at: 2026-12-29T19:05:00Z
+updated_at: 2026-12-29T20:20:00Z
 ---
 
-**State (2026-12-29 19:05Z).** Branch `claude/empty-strand-notation-2026-12-29`, head `0c438315cef`, with main `d57512ef7c4` merged (PR 21542 included) and every page converted. KG check passes. No PR yet; the owner has approved it, and the merge manager merges it. Rulings are in `docs/coordination/owner-rulings.md` on the branch (13:28Z, 13:44Z, 15:21Z). PR 21537 is closed in favour of this branch.
+**Handed over 2026-12-29 20:20Z (owner: "agent taking over"). No PR is open.** The owner has approved one PR for this work; the merge manager merges it. PR 21537 is closed in favour of this branch.
 
-**Waits on** the PR that combines 21541, 21544 and 21559, and on 21572, 21578, 21579 and 21562. If they are not in by 2026-12-30, ask the coordinator and go first.
+**Branch** `claude/empty-strand-notation-2026-12-29`, head `0e6a1b2dd88`, main merged up to `d57512ef7c4`. KG check passes. Rulings: `docs/coordination/owner-rulings.md` on the branch (13:28Z, 13:44Z, 15:21Z, 18:58Z).
 
-**Next steps.**
-1. Merge main and convert the pages it changed: \mathbf{1} for the unit and raw \varnothing become `\emptystrand`, 0_1 becomes `\unknot`, "the vacuum" for the unknot becomes "the vacuum loop". On attestation conflicts keep the entries of both sides.
-2. 19 results reviewed on main on 2026-12-29 are stale by symbols only; the owner has a card on carrying them over. `prop:quantum-ideal-gas-law` needs a fresh independent review.
-3. Regenerate the index: `bun run folio-assistant-sci/pipeline/generate-index.ts quantum-observable-universe --out notation/definition-index.md --headings h2`, then `bun scripts/gen-volume-indices.ts`.
-4. Run `scripts/kg-update-check.sh`, the result-completeness ratchet, `scripts/paper-preflight.sh` and the strangler ratchet; open one PR, ready for review.
+**Waits on** PR 21562 (F and N tables). PRs 21542, 21572, 21578, 21579, 21588 and 21590 are in main.
+
+**Done**
+- [x] unit for the tensor product `\emptystrand`, unknot `\unknot`, on every page of main `d57512ef7c4`; rows in the notation table
+- [x] "the vacuum" = the empty strand; the unknot = "the vacuum loop"
+- [x] reviews carried over for 105 + 19 results, by the owner's taps
+
+**To do**
+- [ ] When 21562 is in, merge main. In a shallow clone use `git merge-tree --merge-base=d57512ef7c4`. On page conflicts take main and convert again. On attestation conflicts keep the entries of both sides.
+- [ ] Convert the pages main changed: scripts in `beans/notes/qou-estr-scripts/` (`unk1.py`, then `conv2.py`, which reads the list of changed files from `/tmp/mn.txt`; `unk1.py` wrongly touches `neutrino-knot.md` and the notation index, restore those). Bold 1 stays for algebra identities and for singlets beside **3**, **8**, **10**. Raw `\varnothing` inside tikz and in `.ts` titles.
+- [ ] `same2.py` lists the pages whose change against main is more than symbols; read those.
+- [ ] Fresh independent review of `prop:quantum-ideal-gas-law` (words changed, `agreement:stale`). The carry-over taps cover only the 124 named results; for any of those that go stale again by symbols only, `carry19.py <base>` re-records them. Others need a review.
+- [ ] Regenerate the index: `bun run folio-assistant-sci/pipeline/generate-index.ts quantum-observable-universe --out notation/definition-index.md --headings h2`, then `bun scripts/gen-volume-indices.ts`.
+- [ ] `scripts/kg-update-check.sh`, result-completeness ratchet, `scripts/paper-preflight.sh`, strangler ratchet. Four `lean-unresolved` findings (frobenius-relation, module-connection-twist, positive-definite-dagger, vacuum-restriction-braided) come from main's Lean split into MathlibContrib, not from this branch.
+- [ ] Open one PR, ready for review. The move of 384 blocks to Volume I (thread "Move five chapters to Volume I") goes after it.
