@@ -2,13 +2,13 @@
 # qou-kvs7
 $schema: bean/1.0.0
 title: 'a-K LP residuals: He-4 chi-cache producer at 50 dps, and the LP re-pose on the two-row quotient'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-12-03T13:30:00Z
-updated_at: 2026-12-27T15:20:00Z
+updated_at: 2026-12-29T08:20:00Z
 parent: qou-s028
 ---
 
@@ -33,3 +33,6 @@ Item 1 is done on main 801f7d798f: computations/chi-helium-4-h12-at-q0-50dps.wit
 
 ## 2026-12-27T15:20Z — quotient arm done (thread "Drain swarm handover epics")
 Owner card 14:45Z chose "Add a quotient arm, keep both". PR #20828 (issue #20826): two-row quotient arm in aK_via_lp_dual_full.py, full arm unchanged, 30 assertions pass, all 5 pre-registered predictions hold. y0* > 0 on the quotient for all six atoms, but a_K there equals 1 + Σu/min|c| and is set by the smallest block (13.98 to 17734), far from closed forms; reported only. Open: whether a non-trivial objective on the quotient gives a binding scale (scope a negative for this LP). Bean stays in-progress until #20828 merges.
+
+## 2026-12-29T08:20:00Z completed (thread "Drain swarm handover epics", owner "go" 2026-12-29 08:16Z)
+Done: two-row quotient arm added beside the full LP (owner card 2026-12-27 14:45Z, "Add a quotient arm, keep both"); merged in PR #20828 (2026-12-28 00:46Z).

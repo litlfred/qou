@@ -2,11 +2,11 @@
 # qou-2k68
 $schema: bean/1.0.0
 title: 'GAP: BraidBoostInertialEquivalence cannot be derived until inertial mass has an independent definition'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-25T00:38:04Z
-updated_at: 2026-12-27T17:40:00Z
+updated_at: 2026-12-29T08:20:00Z
 parent: qou-s028
 targets:
     - 'prop:mass-energy'
@@ -142,3 +142,6 @@ Re-read against main 801f7d798f. Nothing an agent can close here without an owne
 
 ## 2026-12-27 17:40Z — owner card answered, done in PR #20828 (commit c7e6968db1)
 Owner chose "Say it is a definition" (16:58Z). def braidInertialMass := holonomyMass replaces the class; rest-energy and mass-shell results are now unconditional corollaries. Conjecture block retired to fsh-guts; routes (incl. clock-Lagrangian negative, PR 9402) kept in rem:braid-inertial-mass-routes. Complete when #20828 merges.
+
+## 2026-12-29T08:20:00Z completed (thread "Drain swarm handover epics", owner "go" 2026-12-29 08:16Z)
+Done: braid inertial mass stated as a definition (holonomy mass), not a derived equivalence (owner card 2026-12-27 16:58Z, "Say it is a definition"); merged in PR #20828.

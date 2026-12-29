@@ -2,11 +2,11 @@
 # qou-mba8
 $schema: bean/1.0.0
 title: 'Post-Stabilization Algorithms Annex Overhaul & Prior-Art Pruning (app:mass-binding-algorithms + Scattered Algorithm Blocks)'
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-11-23T20:04:00Z
-updated_at: 2026-12-27T15:30:00Z
+updated_at: 2026-12-29T08:20:00Z
 parent: qou-s028
 blocked_by:
     - qou-qzvs
@@ -58,3 +58,6 @@ Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). L
 
 ## 2026-12-27T15:30Z — epic-owner triage (thread "Drain swarm handover epics")
 Re-read against main 801f7d798f. Nothing an agent can close here without an owner choice: gated on the derivation wave settling; the annex prune needs an owner card per block class. Left in-progress under the epic owner for tracking; no new compute run.
+
+## 2026-12-29T08:20:00Z completed (thread "Drain swarm handover epics", owner "go" 2026-12-29 08:16Z)
+Done: read-only re-audit (130 blocks) and the owner's split into four appendices (card 2026-12-27 18:19Z, "Split into four appendices": B, H, I, J) merged in PR #20828; flag 1 withdrawn in PR #21097 (the Lean ref resolves to a content-block sibling). Flags 2 and 4 correct as written; flag 3 (30 refs not_checked) is a lean-direct pass, not an annex defect.

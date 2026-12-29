@@ -2,10 +2,10 @@
 # qou-pa4q
 $schema: bean/1.0.0
 title: 'U3: which q-step is canonical for c_q, t_P and ħ_q (investigate; downstream impact recorded)'
-status: in-progress
+status: completed
 type: task
 created_at: 2026-11-30T18:57:54Z
-updated_at: 2026-12-27T17:40:00Z
+updated_at: 2026-12-29T08:20:00Z
 parent: qou-s028
 targets:
     - 'def:categorical-hamiltonian'
@@ -45,3 +45,6 @@ Re-read against main 801f7d798f. Nothing an agent can close here without an owne
 
 ## 2026-12-27 17:40Z — owner card answered, done in PR #20828 (commit c7e6968db1)
 Owner chose "Keep the mix, name it" (16:58Z). rem:q-step-convention records c_q forward / ħ_q backward as a convention, citing QStepFreedom.step_eq_normalisedStep. No numbers move. Complete when #20828 merges.
+
+## 2026-12-29T08:20:00Z completed (thread "Drain swarm handover epics", owner "go" 2026-12-29 08:16Z)
+Done: c_q = 1/(q-1) forward step and ħ_q = 1 - q⁻¹ backward step kept and named (owner card 2026-12-27 16:58Z, "Keep the mix, name it"); merged in PR #20828.
