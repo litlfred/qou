@@ -43,7 +43,7 @@ export default chapter({
     section({
       title: "Beyond the Standard Model",
       label: "sec:sm-beyond",
-      blocks: ["sm-beyond-table"],
+      blocks: ["beyond-by-relation", "strands-joined", "strands-joined-proof", "joined-strands-su5", "further-line", "further-line-proof", "sm-beyond-table"],
     }),
     section({
       title: "In this paper",

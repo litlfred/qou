@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-testing-relations",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:testing-relations",
+  "kind": "remark",
+  "title": "How experiment tests the relations of the Standard Model",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-beyond-by-relation",
+    "papers/quantum-observable-universe/blocks/rem-joined-strands-su5",
+    "papers/quantum-observable-universe/blocks/rem-beyond-standard-model-evidence",
+    "papers/quantum-observable-universe/blocks/rem-w-r-searches"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/rem-beyond-by-relation",
+  "cites": [
+    "references/nath2006",
+    "references/takenaka2020-superk",
+    "references/macro2002-monopoles",
+    "references/cms2020-dijet",
+    "references/atlas2019-dilepton",
+    "references/janot-jadach2020",
+    "references/kamlandzen2024"
+  ],
+  "tags": [
+    "comparison",
+    "falsifiability",
+    "beyond-standard-model"
+  ],
+  "text": "testing-relations.md",
+  "provenance": "authored"
+}
