@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-reeb-turing-completeness-classical",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:reeb-turing-completeness-classical",
+  "kind": "proposition",
+  "title": "Reeb flows on the 3-sphere are Turing complete",
+  "cites": [
+    "references/cardona2021"
+  ],
+  "tags": [
+    "reeb-flow",
+    "euler-flow",
+    "turing-completeness",
+    "contact-geometry",
+    "undecidability",
+    "information-theory"
+  ],
+  "leanRef": "qou:QOU.InformationTheory.reeb_turing_completeness",
+  "text": "reeb-turing-completeness-classical.md",
+  "provenance": "authored"
+}

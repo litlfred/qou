@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:separated-support-count</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-separated-support-count",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:separated-support-count",
+  "kind": "proof",
+  "title": "Proof of the exact count of words for separated supports",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-separated-support-count"
+  ],
+  "leanRef": "qou:QOU.Interactions.SeparatedSupportCount.word_injOn",
+  "text": "separated-support-count-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-separated-support-count/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:separated-support-count</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-separated-support-count</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:separated-support-count">en/quantum-observable-universe/#prf:separated-support-count</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>of the exact count of words for separated supports.</strong> The proof is about permutations; the algebra only enters through the multiplication rule for the basis. Two facts are needed: in the product <code class="language-math math-inline">u \cdot x \cdot v</code> the lengths add, so the rule applies at each multiplication; and different triples give different permutations, so no two terms of the product land on the same basis word.</p>
+<p><strong>When lengths add.</strong> Write <code class="language-math math-inline">\mathrm{Inv}(y)</code> for the pairs <code class="language-math math-inline">i &#x3C; j</code> with <code class="language-math math-inline">y(j) &#x3C; y(i)</code>. If <code class="language-math math-inline">x</code> keeps the order of every pair that <code class="language-math math-inline">y</code> inverts, then <code class="language-math math-inline">\ell(xy) = \ell(x) + \ell(y)</code>. Indeed a pair <code class="language-math math-inline">i &#x3C; j</code> is inverted by <code class="language-math math-inline">xy</code> exactly when either <code class="language-math math-inline">y</code> inverts it (and then, by assumption, <code class="language-math math-inline">x</code> does not undo it), or <code class="language-math math-inline">y</code> keeps it and <code class="language-math math-inline">x</code> inverts its image <code class="language-math math-inline">(y(i), y(j))</code>. The first kind are the <code class="language-math math-inline">\ell(y)</code> inversions of <code class="language-math math-inline">y</code>. The second kind correspond, through <code class="language-math math-inline">y</code>, to the inversions of <code class="language-math math-inline">x</code>: an inversion <code class="language-math math-inline">(c, d)</code> of <code class="language-math math-inline">x</code> cannot come from a pair that <code class="language-math math-inline">y</code> inverts, since <code class="language-math math-inline">x</code> keeps the order of those, so it comes from a pair that <code class="language-math math-inline">y</code> keeps. There are <code class="language-math math-inline">\ell(x)</code> of them.</p>
+<p><strong>The lengths add in <code class="language-math math-inline">u x v</code>.</strong> A left word <code class="language-math math-inline">u</code> sends the positions <code class="language-math math-inline">\le a</code> among themselves, because it is a bijection fixing every position <code class="language-math math-inline">\ge b</code>; in the same way a right word sends the positions <code class="language-math math-inline">\ge b</code> among themselves. The crossing <code class="language-math math-inline">s = (a\,b)</code> inverts only the pair <code class="language-math math-inline">(a, b)</code>, because no position lies between <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code>. Its image <code class="language-math math-inline">(b, a)</code> is kept in order by <code class="language-math math-inline">u</code>, since <code class="language-math math-inline">u(a) \le a &#x3C; b = u(b)</code>. So <code class="language-math math-inline">\ell(us) = \ell(u) + 1</code>. A pair that <code class="language-math math-inline">v</code> inverts lies past the cut, and so does its image. On positions <code class="language-math math-inline">\ge b</code> the word <code class="language-math math-inline">us</code> moves only <code class="language-math math-inline">b</code>, sending it to <code class="language-math math-inline">u(a) \le a</code>, which is below every other position past the cut. So <code class="language-math math-inline">us</code> keeps the order of every pair that <code class="language-math math-inline">v</code> inverts, and <code class="language-math math-inline">\ell(usv) = \ell(us) + \ell(v)</code>. Without the crossing the same argument, with <code class="language-math math-inline">u</code> fixing everything past the cut, gives <code class="language-math math-inline">\ell(uv) = \ell(u) + \ell(v)</code>. By the multiplication rule, <code class="language-math math-inline">T_u T_x T_v = T_{uxv}</code> for <code class="language-math math-inline">x = 1</code> and for <code class="language-math math-inline">x = s</code>. This proves item 1.</p>
+<p><strong>The word map is injective.</strong> First, the middle factor can be read off the product. A word <code class="language-math math-inline">u v</code> sends every position past the cut to a position past the cut. A word <code class="language-math math-inline">u s v</code> does not: it sends <code class="language-math math-inline">v^{-1}(b)</code>, which lies past the cut, to <code class="language-math math-inline">u(a) \le a</code>. So <code class="language-math math-inline">u x v = u' x' v'</code> forces <code class="language-math math-inline">x = x'</code>. Put <code class="language-math math-inline">\alpha = u'^{-1} u</code>, a left word, and <code class="language-math math-inline">\beta = v' v^{-1}</code>, a right word. Then <code class="language-math math-inline">\alpha x = x \beta</code>. If <code class="language-math math-inline">x = 1</code>, then <code class="language-math math-inline">\alpha = \beta</code> fixes the positions <code class="language-math math-inline">\ge b</code> and the positions <code class="language-math math-inline">\le a</code>, which are all of them, so <code class="language-math math-inline">\alpha = 1</code>. If <code class="language-math math-inline">x = s</code>, evaluating <code class="language-math math-inline">\alpha s = s \beta</code> at a position <code class="language-math math-inline">i &#x3C; a</code> gives <code class="language-math math-inline">\alpha(i) = i</code>. So <code class="language-math math-inline">\alpha</code> fixes every position except possibly <code class="language-math math-inline">a</code>, and a bijection that fixes all but one point fixes that one too. So <code class="language-math math-inline">\alpha = 1</code>, hence <code class="language-math math-inline">s = s \beta</code> and <code class="language-math math-inline">\beta = 1</code>. In both cases <code class="language-math math-inline">u = u'</code> and <code class="language-math math-inline">v = v'</code>. This proves item 2.</p>
+<p><strong>Counting.</strong> Expanding <code class="language-math math-inline">f g h</code> and moving the central scalars to the front gives <code class="language-math math-inline">\sum f_u g_x h_v\, T_u T_x T_v</code>, which is <code class="language-math math-inline">\sum f_u g_x h_v\, T_{uxv}</code> by item 1. By item 2 the words <code class="language-math math-inline">T_{uxv}</code> of different triples are different, so the coefficient of <code class="language-math math-inline">T_{uxv}</code> in <code class="language-math math-inline">fgh</code> is the single product <code class="language-math math-inline">f_u g_x h_v</code>. By linear independence this coefficient is well defined. There are <code class="language-math math-inline">|f| \cdot |g| \cdot |h|</code> triples, so there are at most that many basis words. If <code class="language-math math-inline">R</code> has no zero divisors each <code class="language-math math-inline">f_u g_x h_v</code> is nonzero, so every triple gives a basis word and the count is exact. At <code class="language-math math-inline">q = 1</code>, in <code class="language-math math-inline">R[S_n]</code>, the rule <code class="language-math math-inline">T_x T_y = T_{xy}</code> holds for all <code class="language-math math-inline">x, y</code>, so the hypotheses are met.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/computation/separated-support-count-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/computation/separated-support-count-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:separated-support-count</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the exact count of words for separated supports</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-separated-support-count</dd>
+<dt>leanRef</dt><dd>qou:QOU.Interactions.SeparatedSupportCount.word_injOn</dd>
+<dt>text</dt><dd>separated-support-count-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
