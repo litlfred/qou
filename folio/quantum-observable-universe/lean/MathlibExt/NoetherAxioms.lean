@@ -148,7 +148,8 @@ theorem noetherAxioms_of_two_letters (S : VolumeForm Y) (h2 : S.degree = 2) (x :
         u • (x 0 ⊗ₜ[R] x 1) + v • (x 1 ⊗ₜ[R] x 0)) : NoetherAxioms F S := by
   intro p
   refine ⟨2, Algebra.TensorProduct.basis _ x, ?_⟩
-  have hu : ∀ u : R, IsUnit u → algebraMap R p.asIdeal.ResidueField u ≠ 0 := fun u h => (h.map _).ne_zero
+  have hu : ∀ u : R, IsUnit u → ∃ u', algebraMap R p.asIdeal.ResidueField u * u' = 1 := fun u h =>
+    (h.map _).exists_right_inv
   have hp : ∀ (e : Y ⊗ Y ⟶ 𝟙_ C) (c : 𝟙_ C ⟶ Y ⊗ Y), Snakes e c →
       (formChain (coefficients F Y (m := 1) (Algebra.TensorProduct.basis p.asIdeal.ResidueField x) c) 2).Continuum ∧
       (formChain (coefficients F Y (m := 1) (Algebra.TensorProduct.basis p.asIdeal.ResidueField x) c) 2).Exact 2 :=
@@ -156,7 +157,9 @@ theorem noetherAxioms_of_two_letters (S : VolumeForm Y) (h2 : S.degree = 2) (x :
       obtain ⟨u, v, h⟩ := hx e c hs
       obtain ⟨h1, h2⟩ := isUnit_of_snakes F hs h
       rw [coefficients_two F h]
-      exact ⟨continuum_two (hu u h1), formChain_exact_two (hu u h1) (hu v h2)⟩
+      obtain ⟨u', e1⟩ := hu u h1
+      obtain ⟨v', e2⟩ := hu v h2
+      exact ⟨continuum_two e1, formChain_exact_two e1 e2⟩
   obtain ⟨i, T, π, hπ, vi, c, sn⟩ := S
   obtain rfl : i = 0 := by simpa [VolumeForm.degree] using h2
   exact ⟨(hp _ c sn).1, fun e c hs => (hp e c hs).1, (hp _ c sn).2⟩
