@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-12-29
 created_at: 2026-12-29T20:55:00Z
-updated_at: 2026-12-29T20:55:00Z
+updated_at: 2026-12-29T20:46:00Z
 parent: qou-5vkl
 related: [qou-v5c1, qou-estr, qou-es2v]
 ---
@@ -16,6 +16,11 @@ related: [qou-v5c1, qou-estr, qou-es2v]
 Owner, 2026-12-29 20:38-20:41Z, verbatim: *"I want to split QOU paper into 3 papers on for each volume. also I want Vol 0, 1 2 numbering. need to detangle (I think largley ok). may impact lean refactor"*; *"and then a fouth "paper" which is MEQOU: Annexes"*; *"so we have MEQOU: 0, 1, 2, Annexes"*; *"do Vol split properly and put it as epic on stability mileston"*.
 
 Thread: https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuCLUXQXrfzmVenvGHZmjakE
+
+## Decided
+
+- 2026-12-29 20:44:56Z, owner card tap (cmsg_011bkBLBMGfXd4kzKFRJBWKu9ynzPGSQUevDDExHtw1GEy), verbatim option *"Open Vol 0 with it"*: volumes renumber I to 0, II to 1, III to 2; introduction and author's note open Vol 0; Vol 1 and Vol 2 each get a one-page intro. To be added as a dated row in docs/coordination/owner-rulings.md in the first PR.
+- Open: four real paper folders vs one folder with four builds (card cmsg_011bkBLBMGfXd4kzKFRJBWKuEsppQ2apbYikb8fJ32sk3S).
 
 ## Measured on main a4f39431c4 (2026-12-29)
 
