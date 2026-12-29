@@ -944,6 +944,12 @@
   "computations/probes/fine_structure_bound/error_formula_highprec.py": {
    "*": "Checks an exact formula already proved in Lean (MathlibContrib SeriesRatio.ratio_error, ExpSum.order_n_error_exact): compares both sides with 50 digits on two solved lattices; feeds no value, paper text or proof."
   },
+  "computations/probes/fine_structure_bound/observed_gap.py": {
+   "*": "Exploratory probe (qou-afb0): evaluates the two-sided observed-gap bound for a spinless strand in double precision, with a grid and a fit; feeds no predicted value, paper text or proof. Owner card tap 2026-12-29 22:23:22Z \"Admit both as exploratory\", PR #21618."
+  },
+  "computations/probes/fine_structure_bound/q0_numbers.py": {
+   "*": "Exploratory probe (qou-afb0): evaluates the error bounds at q0 for a spinless strand from sampled loops, so it cannot be exact; feeds no predicted value, paper text or proof. Owner card tap 2026-12-29 22:23:22Z \"Admit both as exploratory\", PR #21618."
+  },
   "computations/probes/covariance_kernel_a2_bessel_cauchy_probe.py": {
    "*": "Diagnostic probe (qou-g0n2): A(n) = Cov_Planch(ln H, sum c^2) for n up to 512 from the Borodin-Okounkov-Olshanski discrete Bessel kernel and the radius-n contour integral (math/9905032 eq. 1.10); the kernel entries are Bessel values, so they cannot be exact; ball arithmetic (python-flint acb) throughout, window and quadrature truncation checked by preregistered H0; feeds no predicted value, paper text or proof. Owner card tap 2026-12-26 14:18:35Z \"Allow it as a diagnostic\"."
   }
