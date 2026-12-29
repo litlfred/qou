@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T14:19:25Z",
- "generatedBy": "preview-index.yml run 52539405992",
+ "generatedAt": "2026-12-29T14:34:11Z",
+ "generatedBy": "preview-index.yml run 52542165644",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -114,6 +114,23 @@
   }
  },
  "prs": [
+  {
+   "number": 21542,
+   "title": "Quantum universe has two axioms, Time and Frame; the integral moves to W1",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4e3ba77eee42f636f9f5a1a14166079ad7f0611a",
+   "branch": "claude/aether-from-strands-2026-12-29",
+   "updatedAt": "2026-12-29T14:26:30Z",
+   "createdAt": "2026-12-29T14:26:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMYXcy5aFCRrc6RyuCxYRYL9"
+   }
+  },
   {
    "number": 21517,
    "title": "Lean split: land the first 311 MathlibContrib files on Lean 4.35",
