@@ -165,7 +165,7 @@ def stab {β : Type*} (k : α → β) : Subgroup (Perm α) where
   one_mem' _ := rfl
   inv_mem' {g} hg u := by
     have := hg (g⁻¹ u)
-    rw [Perm.apply_inv_self] at this
+    rw [show g (g⁻¹ u) = u from Equiv.apply_symm_apply g u] at this
     exact this.symm
 
 theorem eq_of_sameCycle {β : Type*} {k : α → β} {f : Perm α} (hf : f ∈ stab k) {z w : α}

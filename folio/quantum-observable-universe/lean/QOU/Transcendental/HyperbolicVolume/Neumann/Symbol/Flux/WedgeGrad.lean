@@ -22,7 +22,7 @@ theorem div_wedge_grad {f g : (Fin 3 → ℝ) → ℂ} {p : Fin 3 → ℝ} (hf :
     (∀ i, DifferentiableAt ℝ (fun q => wedge (grad f q) (grad g q) i) p) ∧ div (fun q => wedge (grad f q) (grad g q)) p = 0 := by
   have h2 : ∀ {f : (Fin 3 → ℝ) → ℂ}, ContDiffAt ℝ 2 f p → ∀ i, HasFDerivAt (fun q => grad f q i) ((fderiv ℝ (fderiv ℝ f) p).flip (Pi.single i 1)) p :=
     fun hf i => ((ContinuousLinearMap.apply ℝ ℂ (Pi.single i (1 : ℝ) : Fin 3 → ℝ)).hasFDerivAt.comp p
-      ((hf.fderiv_right (m := 1) (by norm_num)).differentiableAt le_rfl).hasFDerivAt).congr_fderiv rfl
+      ((hf.fderiv_right (m := 1) (by norm_num)).differentiableAt (by simp)).hasFDerivAt).congr_fderiv rfl
   have hs : ∀ {f : (Fin 3 → ℝ) → ℂ}, ContDiffAt ℝ 2 f p → ∀ i j, fderiv ℝ (fderiv ℝ f) p (Pi.single i 1) (Pi.single j 1) =
       fderiv ℝ (fderiv ℝ f) p (Pi.single j 1) (Pi.single i 1) := fun hf i j => hf.isSymmSndFDerivAt (by simp) _ _
   have hw : ∀ i j, HasFDerivAt (fun q => grad f q i * grad g q j - grad f q j * grad g q i) _ p := fun i j =>

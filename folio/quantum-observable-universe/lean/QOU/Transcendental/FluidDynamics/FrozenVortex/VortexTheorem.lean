@@ -57,7 +57,7 @@ theorem vortex_lines_move {I : Set ℝ} (hI : IsOpen I) (hc : IsPreconnected I) 
         vform B W (t, ψ (t, x)) (fderiv ℝ ψ (t, x) (0, a)) (fderiv ℝ ψ (t, x) (0, b)) =
           vform B W (s, ψ (s, x)) (fderiv ℝ ψ (s, x) (0, a)) (fderiv ℝ ψ (s, x) (0, b)) := by
   have hφ1 : ∀ t ∈ I, ∀ y, DifferentiableAt ℝ φ (t, y) := fun t ht y =>
-    (hφ t ht y).differentiableAt one_le_two
+    (hφ t ht y).differentiableAt two_ne_zero
   have hV1 : ∀ t ∈ I, ∀ y, ContDiffAt ℝ 1 V (t, y) := fun t ht y => (hV t ht y).of_le one_le_two
   refine ⟨fun t ht x => ?_, fun t ht γ s hγ =>
     vortexLine_flow hI hc h0 hφ hV hh hρ pos start flow euler mass ht hγ,
@@ -86,7 +86,7 @@ theorem vortex_lines_move {I : Set ℝ} (hI : IsOpen I) (hc : IsPreconnected I) 
       refine (injective_iff_map_eq_zero D).2 fun a ha => ?_
       have ha' : fderiv ℝ φ (t, x) (0, a) = 0 := ha
       have vol : ∀ b c, triple a b c = 0 := fun b c => by
-        have := mass_flow hI hc hφ (fun t ht y => (hV t ht y).differentiableAt one_le_two) hρ flow
+        have := mass_flow hI hc hφ (fun t ht y => (hV t ht y).differentiableAt two_ne_zero) hρ flow
           mass h0 ht x a b c
         rw [id0, id0, id0, start, ha'] at this
         refine (mul_eq_zero.1 (this.symm.trans ?_)).resolve_left (pos 0 h0 x)

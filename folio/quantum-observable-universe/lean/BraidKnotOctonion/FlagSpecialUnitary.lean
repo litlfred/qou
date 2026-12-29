@@ -48,7 +48,7 @@ theorem lin_mul (g h : SU 3) (x : C3) : lin (g * h) x = lin g (lin h x) := by
 theorem star_mul_self (g : SU 3) (i j : Fin 3) :
     star (g.1 0 i) * g.1 0 j + star (g.1 1 i) * g.1 1 j + star (g.1 2 i) * g.1 2 j =
       if i = j then 1 else 0 := by
-  have h : star g.1 * g.1 = 1 := (unitary.mem_iff.1 g.2.1).1
+  have h : star g.1 * g.1 = 1 := (Unitary.mem_iff.1 g.2.1).1
   exact (Fin.sum_univ_three fun k => star (g.1 k i) * g.1 k j).symm.trans
     (congrFun (congrFun h i) j)
 
@@ -122,8 +122,8 @@ def frameRows (p q : C3) : Fin 3 → Fin 3 → ℂ :=
 theorem mem_iff : ∀ A, A ∈ SU 3 ↔ star A * A = 1 ∧
     A 0 0 * A 1 1 * A 2 2 - A 0 0 * A 1 2 * A 2 1 - A 0 1 * A 1 0 * A 2 2 +
     A 0 1 * A 1 2 * A 2 0 + A 0 2 * A 1 0 * A 2 1 - A 0 2 * A 1 1 * A 2 0 = 1 := fun A =>
-  and_congr ⟨fun h => (unitary.mem_iff.1 h).1, fun h =>
-    unitary.mem_iff.2 ⟨h, (star A).mul_eq_one_comm.1 h⟩⟩ (by rw [← A.det_fin_three]; rfl)
+  and_congr ⟨fun h => (Unitary.mem_iff.1 h).1, fun h =>
+    Unitary.mem_iff.2 ⟨h, mul_eq_one_comm.1 h⟩⟩ (by rw [← A.det_fin_three]; rfl)
 
 theorem frameRows_mem {p q : C3} (hp : dotProduct p (star p) = 1)
     (hq : dotProduct q (star q) = 1) (h0 : dotProduct p q = 0) : frameRows p q ∈ SU 3 := by

@@ -93,7 +93,7 @@ theorem IsTriangle.repr (a b c : ℝ) :
     · intro j _ hij; rw [h.zero i j hij.symm, mul_zero]
     · intro hi; exact absurd (Finset.mem_univ i) hi
   have h3 : Q (L ![a, b, c]) = ![a, b, c] :=
-    LinearMap.congr_fun (LinearMap.mul_eq_one_comm.1 h1) _
+    LinearMap.congr_fun (mul_eq_one_comm.1 h1) _
   exact ⟨(congrFun h3 0).symm, (congrFun h3 1).symm, (congrFun h3 2).symm⟩
 
 /-- Every point is the combination of the vertices with its wall functions as coefficients. -/

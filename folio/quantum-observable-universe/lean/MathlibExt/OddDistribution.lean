@@ -56,7 +56,7 @@ theorem conductor_dvd {χ : DirichletCharacter R N} {M : ℕ} (h : χ.FactorsThr
     χ.conductor ∣ M := by
   have hc := χ.factorsThrough_conductor
   set f := χ.conductor
-  have hf0 : f ≠ 0 := χ.conductor_ne_zero (NeZero.ne N)
+  have hf0 : f ≠ 0 := χ.conductor_ne_zero
   have hg : χ.FactorsThrough (Nat.gcd M f) := by
     have hd : Nat.gcd M f ∣ N := (Nat.gcd_dvd_right _ _).trans hc.dvd
     rw [DirichletCharacter.factorsThrough_iff_ker_unitsMap hd]
@@ -503,7 +503,8 @@ theorem odd_primitiveCharacter {R : Type*} [CommRing R] {χ : DirichletCharacter
     (ho : χ.Odd) : χ.primitiveCharacter.Odd := by
   have h1 := congrArg (fun φ : DirichletCharacter R N => φ ((-1 : (ZMod N)ˣ) : ZMod N))
     χ.factorsThrough_conductor.eq_changeLevel
-  have h2 : χ ((-1 : (ZMod N)ˣ) : ZMod N) = -1 := by simpa using ho
+  have h2 : χ ((-1 : (ZMod N)ˣ) : ZMod N) = -1 := by
+    have h := ho; unfold DirichletCharacter.Odd at h; simpa using h
   have h3 : (ZMod.cast (((-1 : (ZMod N)ˣ)) : ZMod N) : ZMod χ.conductor) = -1 := by
     simp [ZMod.cast_neg χ.conductor_dvd_level, ZMod.cast_one χ.conductor_dvd_level]
   beta_reduce at h1

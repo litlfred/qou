@@ -43,7 +43,7 @@ theorem gaussInt_ring {a : ℝ} {η : ℝ → E3} (hη : ClosedCurve a η) {F : 
   obtain ⟨η', δ, hδ, m, hm, hη', hline, hnf⟩ := exists_straight hη hε hT0
     (fun t ht => (hT t (Ioo_subset_Icc_self (hT0 t ht))).2 ht) hv fun t ht h => (hT t ht).1 h
   -- the ring is close to the ellipse
-  have hd := ((hF.contDiffAt (hO.mem_nhds hz)).differentiableAt le_rfl).hasFDerivAt
+  have hd := ((hF.contDiffAt (hO.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt
   obtain ⟨r₁, hr₁, h1⟩ := Metric.eventually_nhds_iff.1
     (hd.isLittleO.def hε)
   obtain ⟨r₂, hr₂, h2⟩ := Metric.isOpen_iff.1 hO z hz

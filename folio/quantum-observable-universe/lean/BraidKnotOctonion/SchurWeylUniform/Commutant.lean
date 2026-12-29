@@ -175,8 +175,6 @@ theorem content_castLE (c : Fin n → Fin d) (x : Fin D) :
   split_ifs with h
   · rw [content, content]
     congr 1
-    ext k
-    rw [mem_filter, mem_filter, Fin.ext_iff, Fin.ext_iff]; rfl
   · rw [content, card_eq_zero, filter_eq_empty_iff]
     intro k _ e
     have := congrArg Fin.val e

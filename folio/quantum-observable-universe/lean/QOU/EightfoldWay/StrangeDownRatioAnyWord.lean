@@ -93,7 +93,7 @@ lemma fixedLabelling_zpow {α : Type*} {n : ℕ} {π : Equiv.Perm (Fin n)} (f : 
   | pred k ih =>
       rw [zpow_sub_one, Equiv.Perm.mul_apply, ih]
       have h := hf (π⁻¹ i)
-      simp only [Equiv.Perm.apply_inv_self] at h
+      simp only [Equiv.Perm.inv_def, Equiv.apply_symm_apply] at h
       exact h.symm
 
 /-- A fixed labelling is a labelling of the closure components. -/

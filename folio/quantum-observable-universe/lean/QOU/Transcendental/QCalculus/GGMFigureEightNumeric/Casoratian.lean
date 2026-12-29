@@ -46,7 +46,7 @@ theorem casoratian_of_tendsto {A : Type*} [NormedCommRing A] [CompleteSpace A] (
           simp only [if_neg hn.ne']
           exact this.congr fun m => by rw [hmn]; ring)
       (Eventually.of_forall fun m n => by
-        dsimp only
+        (try dsimp only)
         rw [hmn, mul_right_comm, ← pow_mul]
         exact (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_left (hB ⟨n * m, rfl⟩) (norm_nonneg _)))
     rwa [tsum_ite_eq] at h

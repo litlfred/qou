@@ -66,9 +66,9 @@ lemma mean_det {r : ℝ} (hr : 1 ≤ r) : ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ 
         field_simp
     refine (lintegral_mono h2).trans ?_
     rw [lintegral_const_mul _ (measurable_inv_sq E t)]
-    refine (mul_le_mul_left' (h E t ht) _).trans ?_
+    refine (mul_le_mul_right (h E t ht) _).trans ?_
     rw [← mul_assoc, mul_right_comm (ENNReal.ofReal _) C]
-    refine mul_le_mul_right' ?_ C
+    refine mul_le_mul_left ?_ C
     rw [← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity)]
     refine ENNReal.ofReal_le_ofReal ?_
     have h6 : ‖E‖ + t ≤ 3 * r * t := by nlinarith

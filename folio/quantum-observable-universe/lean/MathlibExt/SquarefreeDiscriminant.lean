@@ -3,6 +3,9 @@ import Mathlib.RingTheory.Discriminant
 import Mathlib.Algebra.Squarefree.Basic
 import Mathlib.LinearAlgebra.Determinant
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # A squarefree polynomial discriminant is the field discriminant
 

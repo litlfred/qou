@@ -29,11 +29,11 @@ theorem sphMap_charQ {X Y Z : ℝ → S3} (sX : ContDiff ℝ 1 fun s => (X s).v)
   have cZ := closedCurve_of_smooth sZ pZ
   let g : E3 → E3 := fun x => charMap (X (x 0)) (Y (x 1)) (Z (x 2))
   have h0 : ∀ x : E3, confF (X (x 0)) (Y (x 1)) (Z (x 2)) ≠ 0 := fun x => confF_ne (hXY _ _).symm (hZX _ _) (hYZ _ _)
-  have pr : ∀ (i : Fin 3) {X : ℝ → S3}, (ContDiff ℝ 1 fun s => (X s).v) → ContDiff ℝ 1 fun x : E3 => (X (x i)).v := fun i _ h => h.comp (contDiff_apply ℝ ℝ i)
+  have pr : ∀ (i : Fin 3) {X : ℝ → S3}, (ContDiff ℝ 1 fun s => (X s).v) → ContDiff ℝ 1 fun x : E3 => (X (x i)).v := fun i _ h => h.comp (by fun_prop)
   have hg : ContDiff ℝ 1 g := by
     have c := contDiff_confF (pr 0 sX) (pr 1 sY) (pr 2 sZ)
     refine contDiff_iff_contDiffAt.2 fun x => ?_
-    exact (((contDiffAt_nrm (h0 x)).comp x c.contDiffAt).inv (nrm_ne (h0 x))).smul c.contDiffAt
+    exact (((contDiffAt_nrm (h0 x)).comp x c.contDiffAt).inv (by exact nrm_ne (h0 x))).smul c.contDiffAt
   have hn : ∀ x, nrm (g x) = 1 := fun x => nrm_unitV (h0 x)
   refine ⟨qI.contDiff.comp hg, fun x i => congrArg qI ?_, fun x => ?_, fun x => isIm_quatI _, fun i s => ?_⟩
   · fin_cases i <;> simp [pX, pY, pZ]

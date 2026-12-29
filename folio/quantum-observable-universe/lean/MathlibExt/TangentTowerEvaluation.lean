@@ -55,7 +55,7 @@ theorem contribution_const {F : CommAlgCat.{v} R ⥤ Type v} (E : F ⟶ forget (
     (x : F.obj S) (n : ℕ) :
     top R S n (E.app (level R S n) (F.map (const R S n) x)) = if n = 0 then E.app S x else 0 := by
   have h : E.app (level R S n) (F.map (const R S n) x) = const R S n (E.app S x) :=
-    congrFun (E.naturality (const R S n)) x
+    ConcreteCategory.congr_hom (E.naturality (const R S n)) x
   rw [h]
   cases n with
   | zero => rfl

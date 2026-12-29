@@ -191,7 +191,7 @@ theorem exists_corner [DecidableEq M] (hB : ∀ x y, B x y = B y x) {N : ℤ} (h
   | cons x s hx ih =>
     have hNR : (0 : R) < (N : R) := Int.cast_pos.2 hN
     have hax := ha x (mem_cons_self x s)
-    have h0 : (0 : R) ≤ (a x : R) := Int.cast_nonneg.2 hax.1
+    have h0 : (0 : R) ≤ (a x : R) := Int.cast_nonneg hax.1
     have h1 : (0 : R) ≤ (N : R) - a x := by
       have : (a x : R) ≤ N := Int.cast_le.2 hax.2
       linarith

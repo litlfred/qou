@@ -57,11 +57,9 @@ def envAlgebra (R P L : Type*) [CommRing R] [CommRing P] [Algebra R P] [Ring L] 
     fun q x => by
       change Commute _ _
       induction q with
-      | zero => rw [map_zero]; exact Commute.zero_left _
       | add q q' h h' => rw [map_add]; exact h.add_left h'
       | tmul p p' =>
         induction x with
-        | zero => exact Commute.zero_right _
         | add x x' h h' => exact h.add_right h'
         | tmul a b =>
           change (algebraMap P L p ⊗ₜ[R] algebraMap P Lᵐᵒᵖ p') * (a ⊗ₜ b) =
@@ -86,11 +84,9 @@ def pairForm (f g : Omega P L) : Omega (P ⊗[R] P) (L ⊗[R] Lᵐᵒᵖ) :=
     map_smul' := fun q x => by
       rw [RingHom.id_apply]
       induction q with
-      | zero => rw [zero_smul, zero_smul, map_zero]
       | add q q' h h' => rw [add_smul, add_smul, map_add, h, h']
       | tmul p p' =>
         induction x with
-        | zero => rw [smul_zero, map_zero, smul_zero]
         | add x x' h h' => rw [smul_add, map_add, map_add, smul_add, h, h']
         | tmul a b =>
           rw [env_smul_tmul]
@@ -102,7 +98,6 @@ theorem pairForm_tmul (f g : Omega P L) (a b : L) : pairForm (R := R) f g (a ⊗
 theorem envForm_ext {F G : Omega (P ⊗[R] P) (L ⊗[R] Lᵐᵒᵖ)} (h : ∀ a b : L, F (a ⊗ₜ op b) = G (a ⊗ₜ op b)) : F = G :=
   Omega.ext fun x => by
     induction x with
-    | zero => rw [map_zero, map_zero]
     | add x y hx hy => rw [map_add, map_add, hx, hy]
     | tmul a b => exact h a b.unop
 
@@ -124,9 +119,6 @@ theorem pairMap_smul (s : L ⊗[R] Lᵐᵒᵖ) (z : Outer R (Omega P L) L) :
     pairMap (R := R) (show Omega P L ⊗[R] Omega P L from s • z) =
       s • pairMap (R := R) (show Omega P L ⊗[R] Omega P L from z) := by
   induction s with
-  | zero =>
-    exact (congrArg pairMap (mzero_smul (S := L ⊗[R] Lᵐᵒᵖ) z)).trans ((map_zero _).trans
-      (mzero_smul (S := L ⊗[R] Lᵐᵒᵖ) (N := Omega (P ⊗[R] P) (L ⊗[R] Lᵐᵒᵖ)) _).symm)
   | add s t hs ht =>
     exact (congrArg pairMap (add_smul s t z)).trans ((map_add pairMap _ _).trans ((congrArg₂ (· + ·) hs ht).trans
       (add_smul s t _).symm))
@@ -135,7 +127,6 @@ theorem pairMap_smul (s : L ⊗[R] Lᵐᵒᵖ) (z : Outer R (Omega P L) L) :
     refine (congrArg pairMap (outer_smul x y z)).trans ?_
     change Omega P L ⊗[R] Omega P L at z
     induction z with
-    | zero => rw [map_zero, map_zero, map_zero, smul_zero]
     | add z z' h h' => rw [map_add, map_add, map_add, h, h', map_add, smul_add]
     | tmul f g =>
       refine envForm_ext fun a b => ?_
@@ -154,7 +145,6 @@ theorem env_dualBasis [IsScalarTower R P L] : ∃ (n : ℕ) (e : Fin n → L) (e
   obtain ⟨n, e, e', he⟩ := exists_dualBasis (R := P) (M := L)
   refine ⟨n, e, e', omega_dualBasis he, fun x => ?_⟩
   induction x with
-  | zero => simp only [map_zero, zero_smul, Finset.sum_const_zero]
   | add x y hx hy =>
     conv_rhs => rw [← hx, ← hy]
     simp only [map_add, add_smul, Finset.sum_add_distrib]
@@ -182,7 +172,6 @@ theorem pairMap_bijective : Function.Bijective (pairMap (R := R) (P := P) (L := 
   let act : Fin n → Fin n → P ⊗[R] P →+ Omega P L ⊗[R] Omega P L := fun i j =>
     TensorProduct.liftAddHom (AddMonoidHom.mk' (fun p => AddMonoidHom.mk' (fun p' => (p • e' i) ⊗ₜ (p' • e' j))
       fun p' q' => by
-        dsimp only
         rw [add_smul, tmul_add]) fun p q => AddMonoidHom.ext fun p' => by
         change ((p + q) • e' i) ⊗ₜ[R] _ = (p • e' i) ⊗ₜ[R] _ + (q • e' i) ⊗ₜ[R] _
         rw [add_smul, add_tmul]) fun r p p' => by
@@ -192,7 +181,6 @@ theorem pairMap_bijective : Function.Bijective (pairMap (R := R) (P := P) (L := 
           rw [this, this, smul_tmul]
   have hact : ∀ i j (q : P ⊗[R] P), pairMap (act i j q) = q • pairForm (R := R) (e' i) (e' j) := fun i j q => by
     induction q with
-    | zero => rw [map_zero, map_zero, zero_smul]
     | add q q' hq hq' => rw [map_add, map_add, hq, hq', add_smul]
     | tmul p p' =>
       refine envForm_ext fun a b => ?_
@@ -202,7 +190,6 @@ theorem pairMap_bijective : Function.Bijective (pairMap (R := R) (P := P) (L := 
     fun F => Omega.ext fun x => ?_⟩
   · dsimp only
     induction z with
-    | zero => simp only [map_zero, Omega.zero_apply, Finset.sum_const_zero]
     | add z z' hz hz' =>
       conv_rhs => rw [← hz, ← hz']
       simp only [map_add, Omega.add_apply, Finset.sum_add_distrib]
@@ -218,7 +205,9 @@ theorem pairMap_bijective : Function.Bijective (pairMap (R := R) (P := P) (L := 
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [map_sum, map_sum, hs]
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [hact, Omega.smul_apply, map_smul, smul_eq_mul, mul_comm]
+    rw [hact]
+    refine (Omega.smul_apply _ _ _).trans ?_
+    rw [map_smul, smul_eq_mul, mul_comm]
 
 variable (R P L) in
 /-- **`Omega ⊗ Omega` over `R` is the dual of the enveloping algebra over `P ⊗ P`.** -/
@@ -253,7 +242,6 @@ instance envLine : Module P (Env R L L) := inferInstanceAs (Module P L)
 
 theorem env_ground_tower : IsScalarTower (P ⊗[R] P) P (Env R L L) := ⟨fun q p m => by
   induction q with
-  | zero => rw [zero_smul, zero_smul, zero_smul]
   | add q q' h h' => rw [add_smul, add_smul, add_smul, h, h']
   | tmul a b =>
     refine Eq.trans ?_ (env_ground_smul a b (p • (show L from m))).symm
@@ -274,7 +262,6 @@ def diagEquiv : Omega P L ≃+ (Env R L L →ₗ[P ⊗[R] P] P) where
       map_smul' := fun q m => by
         rw [RingHom.id_apply]
         induction q with
-        | zero => rw [zero_smul, zero_smul]; exact map_zero f
         | add q q' h h' => rw [add_smul, add_smul, ← h, ← h']; exact map_add f _ _
         | tmul p p' =>
           refine (congrArg f (env_ground_smul (L := L) p p' m)).trans ?_
@@ -375,7 +362,6 @@ theorem isDiagonal_line (R : Type u) [CommRing R] : IsDiagonal R R[X] (X ⊗ₜ[
     rw [map_sub, he, he, Polynomial.map_one, Polynomial.map_X, one_smul, neg_sub, smul_eq_C_mul, mul_one]
   have hm : ∀ q, Algebra.TensorProduct.lmul' R (S := R[X]) q = eval X (e q) := fun q => by
     induction q with
-    | zero => rw [map_zero, map_zero, eval_zero]
     | add q q' h h' => rw [map_add, map_add, eval_add, h, h']
     | tmul a p =>
       rw [he, smul_eq_C_mul, eval_mul, eval_C, eval_map, Algebra.TensorProduct.lmul'_apply_tmul]

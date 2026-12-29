@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import QOU.MassTheory.MTower.KenyonChainGeometryCore
 import QOU.MassTheory.MTower.MassiveKenyonChain
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # The colour-ladder angle `c_k` is a hyperbolic right-triangle angle — evaluation layer (`ℝ`)

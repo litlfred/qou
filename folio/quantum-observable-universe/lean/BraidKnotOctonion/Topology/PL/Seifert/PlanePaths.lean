@@ -311,7 +311,7 @@ lemma beside_corner_half {f g : Φ} {c α γ n : ℝ × ℝ} {s s' σ : ℝ} (hf
       have k5 : l = 0 := (mul_eq_zero.1 (by linarith : l * (σ * (-s * det2 γ n)) = 0)).resolve_right h2.ne'
       have k6 : x = 1 := by have := (mul_eq_zero.1 k4).resolve_left he.ne'; linarith
       rw [k4, k5, k6, zero_smul, zero_smul, zero_add, mul_one] at e'
-      have : n = 0 := (smul_eq_zero.1 e').resolve_left he.ne'
+      have : n = 0 := (eq_zero_or_eq_zero_of_smul_eq_zero e').resolve_left he.ne'
       rw [this] at h1; simp [det2] at h1
     · exact Or.inl (ho k hk hkf hkg)
 

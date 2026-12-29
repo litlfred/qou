@@ -80,7 +80,7 @@ omit hadd hsmul
 
 /-- A combination of words acting on the right. -/
 noncomputable def actM (v : ι → K) (a : MonoidAlgebra K (FreeMonoid X)) : ι → K :=
-  a.sum fun w c => c • actW op v w
+  a.coeff.sum fun w c => c • actW op v w
 
 theorem actM_zero (v : ι → K) : actM op v 0 = 0 := by simp [actM]
 
@@ -91,35 +91,36 @@ theorem actM_single (v : ι → K) (w : FreeMonoid X) (c : K) :
 theorem actM_add (v : ι → K) (a b : MonoidAlgebra K (FreeMonoid X)) :
     actM op v (a + b) = actM op v a + actM op v b := by
   unfold actM
+  rw [MonoidAlgebra.coeff_add]
   exact Finsupp.sum_add_index' (fun _ => zero_smul K _) (fun _ _ _ => add_smul _ _ _)
 
 theorem actM_smul (v : ι → K) (c : K) (a : MonoidAlgebra K (FreeMonoid X)) :
     actM op v (c • a) = c • actM op v a := by
-  induction a using Finsupp.induction_linear with
+  induction a using MonoidAlgebra.induction_linear with
   | zero => simp [actM_zero]
   | add a b ha hb => rw [smul_add, actM_add, actM_add, ha, hb, smul_add]
   | single w d =>
-    rw [Finsupp.smul_single, ← MonoidAlgebra.single, ← MonoidAlgebra.single, actM_single,
+    rw [MonoidAlgebra.smul_single, actM_single,
       actM_single, smul_eq_mul, mul_smul]
 
 include hadd hsmul
 
 theorem actM_vadd (v v' : ι → K) (a : MonoidAlgebra K (FreeMonoid X)) :
     actM op (v + v') a = actM op v a + actM op v' a := by
-  induction a using Finsupp.induction_linear with
+  induction a using MonoidAlgebra.induction_linear with
   | zero => simp [actM_zero]
   | add a b ha hb => rw [actM_add, actM_add, actM_add, ha, hb]; abel
   | single w d =>
-    rw [← MonoidAlgebra.single, actM_single, actM_single, actM_single, actW_add op hadd hsmul,
+    rw [actM_single, actM_single, actM_single, actW_add op hadd hsmul,
       smul_add]
 
 theorem actM_vsmul (c : K) (v : ι → K) (a : MonoidAlgebra K (FreeMonoid X)) :
     actM op (c • v) a = c • actM op v a := by
-  induction a using Finsupp.induction_linear with
+  induction a using MonoidAlgebra.induction_linear with
   | zero => simp [actM_zero]
   | add a b ha hb => rw [actM_add, actM_add, ha, hb, smul_add]
   | single w d =>
-    rw [← MonoidAlgebra.single, actM_single, actM_single, actW_smul op hadd hsmul, smul_comm]
+    rw [actM_single, actM_single, actW_smul op hadd hsmul, smul_comm]
 
 theorem actM_vzero (a : MonoidAlgebra K (FreeMonoid X)) : actM op 0 a = 0 := by
   have := actM_vsmul op hadd hsmul 0 0 a
@@ -127,15 +128,15 @@ theorem actM_vzero (a : MonoidAlgebra K (FreeMonoid X)) : actM op 0 a = 0 := by
 
 theorem actM_mul (v : ι → K) (a b : MonoidAlgebra K (FreeMonoid X)) :
     actM op v (a * b) = actM op (actM op v a) b := by
-  induction a using Finsupp.induction_linear generalizing b with
+  induction a using MonoidAlgebra.induction_linear generalizing b with
   | zero => simp [actM_zero, actM_vzero op hadd hsmul]
   | add a a' ha ha' => rw [add_mul, actM_add, ha, ha', actM_add, actM_vadd op hadd hsmul]
   | single w c =>
-    induction b using Finsupp.induction_linear with
+    induction b using MonoidAlgebra.induction_linear with
     | zero => simp [actM_zero]
     | add b b' hb hb' => rw [mul_add, actM_add, hb, hb', actM_add]
     | single w' c' =>
-      rw [← MonoidAlgebra.single, ← MonoidAlgebra.single, MonoidAlgebra.single_mul_single,
+      rw [MonoidAlgebra.single_mul_single,
         actM_single, actM_single, actM_single, actW_mul, actW_smul op hadd hsmul, mul_comm,
         mul_smul]
 
@@ -295,7 +296,7 @@ omit hadd hsmul
 
 /-- A combination of words acting on the left. -/
 noncomputable def actML (f : ι → K) (a : MonoidAlgebra K (FreeMonoid X)) : ι → K :=
-  a.sum fun w c => c • actWL op f w
+  a.coeff.sum fun w c => c • actWL op f w
 
 theorem actML_zero (f : ι → K) : actML op f 0 = 0 := by simp [actML]
 
@@ -306,35 +307,36 @@ theorem actML_single (f : ι → K) (w : FreeMonoid X) (c : K) :
 theorem actML_add (f : ι → K) (a b : MonoidAlgebra K (FreeMonoid X)) :
     actML op f (a + b) = actML op f a + actML op f b := by
   unfold actML
+  rw [MonoidAlgebra.coeff_add]
   exact Finsupp.sum_add_index' (fun _ => zero_smul K _) (fun _ _ _ => add_smul _ _ _)
 
 theorem actML_smul (f : ι → K) (c : K) (a : MonoidAlgebra K (FreeMonoid X)) :
     actML op f (c • a) = c • actML op f a := by
-  induction a using Finsupp.induction_linear with
+  induction a using MonoidAlgebra.induction_linear with
   | zero => simp [actML_zero]
   | add a b ha hb => rw [smul_add, actML_add, actML_add, ha, hb, smul_add]
   | single w d =>
-    rw [Finsupp.smul_single, ← MonoidAlgebra.single, ← MonoidAlgebra.single, actML_single,
+    rw [MonoidAlgebra.smul_single, actML_single,
       actML_single, smul_eq_mul, mul_smul]
 
 include hadd hsmul
 
 theorem actML_vadd (v v' : ι → K) (a : MonoidAlgebra K (FreeMonoid X)) :
     actML op (v + v') a = actML op v a + actML op v' a := by
-  induction a using Finsupp.induction_linear with
+  induction a using MonoidAlgebra.induction_linear with
   | zero => simp [actML_zero]
   | add a b ha hb => rw [actML_add, actML_add, actML_add, ha, hb]; abel
   | single w d =>
-    rw [← MonoidAlgebra.single, actML_single, actML_single, actML_single, actWL,
+    rw [actML_single, actML_single, actML_single, actWL,
       actLL_add op hadd hsmul, smul_add]; rfl
 
 theorem actML_vsmul (c : K) (v : ι → K) (a : MonoidAlgebra K (FreeMonoid X)) :
     actML op (c • v) a = c • actML op v a := by
-  induction a using Finsupp.induction_linear with
+  induction a using MonoidAlgebra.induction_linear with
   | zero => simp [actML_zero]
   | add a b ha hb => rw [actML_add, actML_add, ha, hb, smul_add]
   | single w d =>
-    rw [← MonoidAlgebra.single, actML_single, actML_single, actWL, actWL,
+    rw [actML_single, actML_single, actWL, actWL,
       actLL_smul op hadd hsmul, smul_comm]
 
 theorem actML_vzero (a : MonoidAlgebra K (FreeMonoid X)) : actML op 0 a = 0 := by
@@ -343,15 +345,15 @@ theorem actML_vzero (a : MonoidAlgebra K (FreeMonoid X)) : actML op 0 a = 0 := b
 
 theorem actML_mul (f : ι → K) (a b : MonoidAlgebra K (FreeMonoid X)) :
     actML op f (a * b) = actML op (actML op f b) a := by
-  induction b using Finsupp.induction_linear generalizing a with
+  induction b using MonoidAlgebra.induction_linear generalizing a with
   | zero => simp [actML_zero, actML_vzero op hadd hsmul]
   | add b b' hb hb' => rw [mul_add, actML_add, hb, hb', actML_add, actML_vadd op hadd hsmul]
   | single w' c' =>
-    induction a using Finsupp.induction_linear with
+    induction a using MonoidAlgebra.induction_linear with
     | zero => simp [actML_zero]
     | add a a' ha ha' => rw [add_mul, actML_add, ha, ha', actML_add]
     | single w c =>
-      rw [← MonoidAlgebra.single, ← MonoidAlgebra.single, MonoidAlgebra.single_mul_single,
+      rw [MonoidAlgebra.single_mul_single,
         actML_single, actML_single, actML_single, actWL_mul]
       simp only [actWL]
       rw [actLL_smul op hadd hsmul, smul_smul]

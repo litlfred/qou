@@ -49,7 +49,7 @@ The block asks `ε(x)` to be infinitesimal (item 2) and also writes
 `ε(x) = ofReal (q₀ − 1) + δ(x)`. By this theorem the two together force
 `q₀ = 1`, contradicting `q₀ − 1 ≈ 0.11`. -/
 theorem realShift_infinitesimal_eq_zero {K : Type u} [QOU.AppendixSurreals.SurrealBase K] (r : ℝ) (δ : K)
-    (hδ : IsInfinitesimal δ) (h : IsInfinitesimal (SurrealField.ofReal r + δ)) :
+    (hδ : IsInfinitesimal δ) (h : IsInfinitesimal (SurrealField.ofReal (K := K) r + δ)) :
     r = 0 := by
   have hsum : standardPart (SurrealField.ofReal (K := K) r + δ) = r := by
     rw [standardPart_add (ofReal_isFinite r) hδ.isFinite, standardPart_ofReal,

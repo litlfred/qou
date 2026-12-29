@@ -2,6 +2,9 @@ import Mathlib.Tactic
 import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.GroupTheory.SpecificGroups.Alternating
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.KleinBringBridge — the Klein icosahedral–quintic / Bring-radical bridge
 

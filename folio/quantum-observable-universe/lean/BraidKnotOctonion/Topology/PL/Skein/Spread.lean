@@ -228,7 +228,7 @@ theorem exists_spread : ∃ (D' : Fin (n + 1) → ℕ → ℝ × ℝ) (S' : Set 
     · exact cV _ _ (by omega)
   -- the crossing stays clear
   have hK : IsClosed (convexHull ℝ ({a, b, c, e, m} : Set (Fin 3 → ℝ))) :=
-    (Set.toFinite _).isCompact_convexHull.isClosed
+    ((Set.toFinite _).isCompact_convexHull (𝕜 := ℝ)).isClosed
   have ev1 : ∀ᶠ θ in 𝓝 (0 : ℝ), ∀ (p : Fin (n + 1)) (i : Bool),
       ¬ NearPass M σ s t p (if i then 0 else M - 1) →
       Disjoint (convexHull ℝ {angVert d (spread D s t θ) p (if i then 0 else M - 1),

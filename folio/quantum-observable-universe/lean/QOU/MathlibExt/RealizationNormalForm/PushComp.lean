@@ -19,7 +19,8 @@ open TopCat
 variable {K L : SSet.{u}} {n m l : ℕ}
 
 /-- The map of topological simplices of a monotone map. -/
-abbrev push (θ : ⦋m⦌ ⟶ ⦋n⦌) (t : simplex.{u} m) : simplex.{u} n := SimplexCategory.toTop.map θ t
+noncomputable abbrev push (θ : ⦋m⦌ ⟶ ⦋n⦌) (t : simplex.{u} m) : simplex.{u} n :=
+  SimplexCategory.toTop.map θ t
 
 theorem push_comp (θ : ⦋m⦌ ⟶ ⦋n⦌) (η : ⦋l⦌ ⟶ ⦋m⦌) (t : simplex.{u} l) :
     push (η ≫ θ) t = push θ (push η t) :=

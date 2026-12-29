@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.FibreCategoricalTraceForcesJones
 
+
 /-!
 # The categorical trace of a two-dimensional fibre satisfies the mass-trace premise
 
@@ -98,13 +99,13 @@ theorem fibreQuantumDimensionTrace_markov [Nontrivial R] (q e : Rˣ)
       ∧ (q : R) * ctx.weightSym + ((q : R) - qi) * ctx.weightMixed + (-qi) * ctx.weightAlt = z
       ∧ (q : R) ^ 2 * ctx.weightSym + (-1) * ctx.weightMixed + qi ^ 2 * ctx.weightAlt
         = z ^ 2 := by
-  intro ctx z qi
+  dsimp only [fibreQuantumDimensionTrace]
   have hs : weylDimSym 2 = 4 := by decide
   have hm : weylDimMixed 2 = 2 := by decide
   have ha : weylDimAlt 2 = 0 := by decide
   have hinv : Ring.inverse ((q : R) + ((q⁻¹ : Rˣ) : R)) = (q : R) * ((e⁻¹ : Rˣ) : R) := by
     rw [← qInt_two]; exact inverse_qInt_two q e he
-  simp only [ctx, z, qi, fibreQuantumDimensionTrace, hs, hm, ha, qInt_zero, qInt_two,
+  simp only [fibreQuantumDimensionTrace, hs, hm, ha, qInt_zero, qInt_two,
     qInt_four, hinv]
   have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
   have hei : (e : R) * ((e⁻¹ : Rˣ) : R) = 1 := e.mul_inv

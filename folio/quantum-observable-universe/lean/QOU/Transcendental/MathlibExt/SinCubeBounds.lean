@@ -64,8 +64,8 @@ theorem sub_cube_div_six_lt_sin {x : ℝ} (hx : 0 < x) :
       (Real.cos y - 1 + y ^ 2 / 2) y := by
     intro y
     have h3 : HasDerivAt (fun z : ℝ => z ^ 3) (3 * y ^ 2) y := by
-      have h := (hasDerivAt_id y).pow 3; norm_num at h; convert h using 1
-    have h := ((Real.hasDerivAt_sin y).sub (hasDerivAt_id y)).add (h3.div_const 6)
+      have h := hasDerivAt_pow 3 y; norm_num at h; exact h
+    have h := ((Real.hasDerivAt_sin y).fun_sub (hasDerivAt_id' y)).fun_add (h3.div_const 6)
     convert h using 1
     ring
   have hmono : StrictMonoOn (fun z : ℝ => Real.sin z - z + z ^ 3 / 6)

@@ -134,33 +134,78 @@ theorem ptrN_add {W W' : TLCat K δ} (x : ℕ) : ∀ (y : ℕ) (g : W ⊗ (obj �
     refine (ptrN_add x y _).trans ?_
     exact congrArg (fun z => ptrN x (ptrN y z)) k.symm
 
+/-- Closing strands sends zero to zero. -/
+private theorem ptrN_zero_map : ∀ {W W' : TLCat K δ} (n : ℕ), ptrN n (0 : W ⊗ obj δ n ⟶ W' ⊗ obj δ n) = 0 := by
+  intro W W' n
+  have := ptrN_left (0 : W ⟶ W') n (0 : W' ⊗ obj δ n ⟶ W' ⊗ obj δ n)
+  rwa [Limits.comp_zero, Limits.zero_comp] at this
+
+/-- Closing strands is additive. -/
+private theorem ptrN_add_map : ∀ {W W' : TLCat K δ} (n : ℕ) (g h : W ⊗ obj δ n ⟶ W' ⊗ obj δ n), ptrN n (g + h) = ptrN n g + ptrN n h := by
+  intro W W' n
+  induction n with
+  | zero => intro g h; exact (congrArg _ (Preadditive.add_comp _ _ _ _ _ _)).trans (Preadditive.comp_add _ _ _ _ _ _)
+  | succ n ih =>
+    intro g h
+    refine (congrArg (ptrN n) ?_).trans (ih _ _)
+    show ptr cupU capU (W := W ⊗ obj δ n) (W' := W' ⊗ obj δ n) (g + h) = _
+    unfold ptr
+    simp only [monoidalComp, MonoidalPreadditive.add_whiskerRight, Preadditive.add_comp, Preadditive.comp_add]
+
+/-- Closing strands commutes with scalars. -/
+private theorem ptrN_smul_map : ∀ {W W' : TLCat K δ} (n : ℕ) (c : K) (g : W ⊗ obj δ n ⟶ W' ⊗ obj δ n), ptrN n (c • g) = c • ptrN n g := by
+  intro W W' n
+  induction n with
+  | zero => intro c g; exact (congrArg _ (Linear.smul_comp _ _ _ _ _ _)).trans (Linear.comp_smul _ _ _ _ _ _)
+  | succ n ih =>
+    intro c g
+    refine (congrArg (ptrN n) ?_).trans (ih _ _)
+    show ptr cupU capU (W := W ⊗ obj δ n) (W' := W' ⊗ obj δ n) (c • g) = _
+    unfold ptr
+    simp only [monoidalComp, MonoidalLinear.smul_whiskerRight, Linear.smul_comp, Linear.comp_smul]
+
+/-- The cup slides around the closed strands. -/
+private theorem ptrN_comm_cup {W W' : TLCat K δ} (g : W ⊗ (obj δ 1 ⊗ obj δ 1) ⟶ W' ⊗ 𝟙_ (TLCat K δ)) :
+    ptrN 0 (W ◁ cupU ≫ g : W ⊗ 𝟙_ (TLCat K δ) ⟶ W' ⊗ 𝟙_ (TLCat K δ)) =
+      ptrN 2 (g ≫ W' ◁ cupU : W ⊗ (obj δ 1 ⊗ obj δ 1) ⟶ W' ⊗ (obj δ 1 ⊗ obj δ 1)) := by
+  have h := ptr_ptr_cup (W := W) (W' := W') (zag (K := K) (δ := δ)) g
+  rw [assoc_hom_comp] at h
+  have h' : ptr cupU capU (ptr cupU capU (W := W ⊗ obj δ 1) (W' := W' ⊗ obj δ 1)
+      (g ≫ W' ◁ cupU : W ⊗ (obj δ 1 ⊗ obj δ 1) ⟶ W' ⊗ (obj δ 1 ⊗ obj δ 1))) =
+      (ρ_ W).inv ≫ (W ◁ cupU ≫ g) ≫ (ρ_ W').hom := by
+    refine Eq.trans ?_ (h.trans ?_)
+    · exact congrArg (fun z => ptr cupU capU (W := W) (W' := W') (ptr cupU capU (W := W ⊗ obj δ 1) (W' := W' ⊗ obj δ 1) (g ≫ z)))
+        (comp_assoc_inv (W' ◁ cupU)).symm
+    · rw [Category.assoc]
+  refine h'.symm.trans ?_
+  show _ = (ρ_ W).inv ≫ ptr cupU capU (ptr cupU capU (W := W ⊗ obj δ 1) (W' := W' ⊗ obj δ 1)
+      (g ≫ W' ◁ cupU : W ⊗ (obj δ 1 ⊗ obj δ 1) ⟶ W' ⊗ (obj δ 1 ⊗ obj δ 1))) ≫ (ρ_ W').hom
+  rw [rho_inv, rho_hom]
+  exact ((Category.id_comp _).trans (Category.comp_id _)).symm
+
+/-- The cap slides around the closed strands. -/
+private theorem ptrN_comm_cap {W W' : TLCat K δ} (g : W ⊗ 𝟙_ (TLCat K δ) ⟶ W' ⊗ (obj δ 1 ⊗ obj δ 1)) :
+    ptrN 2 (W ◁ capU ≫ g : W ⊗ (obj δ 1 ⊗ obj δ 1) ⟶ W' ⊗ (obj δ 1 ⊗ obj δ 1)) =
+      ptrN 0 (g ≫ W' ◁ capU : W ⊗ 𝟙_ (TLCat K δ) ⟶ W' ⊗ 𝟙_ (TLCat K δ)) := by
+  have h := ptr_ptr_cap (I := obj δ 1) (η := cupU) (ε := capU) (W := W) (W' := W')
+    (zigOf (obj δ 1) (obj δ 1)) g
+  rw [assoc_hom_comp] at h
+  have h' : ptr cupU capU (ptr cupU capU (W := W ⊗ obj δ 1) (W' := W' ⊗ obj δ 1)
+      (W ◁ capU ≫ g : W ⊗ (obj δ 1 ⊗ obj δ 1) ⟶ W' ⊗ (obj δ 1 ⊗ obj δ 1))) =
+      (ρ_ W).inv ≫ (g ≫ W' ◁ capU) ≫ (ρ_ W').hom := by
+    refine Eq.trans ?_ (h.trans ?_)
+    · exact congrArg (fun z => ptr cupU capU (W := W) (W' := W') (ptr cupU capU (W := W ⊗ obj δ 1) (W' := W' ⊗ obj δ 1) (W ◁ capU ≫ z)))
+        (comp_assoc_inv g).symm
+    · rw [Category.assoc]
+  refine Eq.trans ?_ h'
+  show (ρ_ W).inv ≫ ptr cupU capU (ptr cupU capU (W := W ⊗ obj δ 1) (W' := W' ⊗ obj δ 1)
+      (W ◁ capU ≫ g : W ⊗ (obj δ 1 ⊗ obj δ 1) ⟶ W' ⊗ (obj δ 1 ⊗ obj δ 1))) ≫ (ρ_ W').hom = _
+  rw [rho_inv, rho_hom]
+  exact (Category.id_comp _).trans (Category.comp_id _)
+
 /-- **The generators slide around the closed strands.** -/
 theorem ptrN_comm {X Y : TLCat K δ} (f : X ⟶ Y) : ∀ {W W' : TLCat K δ} (g : W ⊗ Y ⟶ W' ⊗ X),
     ptrN X.n (W ◁ f ≫ g) = ptrN Y.n (g ≫ W' ◁ f) := by
-  have hz : ∀ {W W' : TLCat K δ} (n : ℕ), ptrN n (0 : W ⊗ obj δ n ⟶ W' ⊗ obj δ n) = 0 := by
-    intro W W' n
-    have := ptrN_left (0 : W ⟶ W') n (0 : W' ⊗ obj δ n ⟶ W' ⊗ obj δ n)
-    rwa [Limits.comp_zero, Limits.zero_comp] at this
-  have ha : ∀ {W W' : TLCat K δ} (n : ℕ) (g h : W ⊗ obj δ n ⟶ W' ⊗ obj δ n), ptrN n (g + h) = ptrN n g + ptrN n h := by
-    intro W W' n
-    induction n with
-    | zero => intro g h; exact (congrArg _ (Preadditive.add_comp _ _ _ _ _ _)).trans (Preadditive.comp_add _ _ _ _ _ _)
-    | succ n ih =>
-      intro g h
-      refine (congrArg (ptrN n) ?_).trans (ih _ _)
-      show ptr cupU capU (W := W ⊗ obj δ n) (W' := W' ⊗ obj δ n) (g + h) = _
-      unfold ptr
-      simp only [monoidalComp, MonoidalPreadditive.add_whiskerRight, Preadditive.add_comp, Preadditive.comp_add]
-  have hs : ∀ {W W' : TLCat K δ} (n : ℕ) (c : K) (g : W ⊗ obj δ n ⟶ W' ⊗ obj δ n), ptrN n (c • g) = c • ptrN n g := by
-    intro W W' n
-    induction n with
-    | zero => intro c g; exact (congrArg _ (Linear.smul_comp _ _ _ _ _ _)).trans (Linear.comp_smul _ _ _ _ _ _)
-    | succ n ih =>
-      intro c g
-      refine (congrArg (ptrN n) ?_).trans (ih _ _)
-      show ptr cupU capU (W := W ⊗ obj δ n) (W' := W' ⊗ obj δ n) (c • g) = _
-      unfold ptr
-      simp only [monoidalComp, MonoidalLinear.smul_whiskerRight, Linear.smul_comp, Linear.comp_smul]
   intro W W' g
   refine generated (P := fun {X Y} f => ∀ (W W' : TLCat K δ) (g : W ⊗ Y ⟶ W' ⊗ X),
     ptrN X.n (W ◁ f ≫ g) = ptrN Y.n (g ≫ W' ◁ f)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ f W W' g <;> clear g W W'
@@ -171,13 +216,13 @@ theorem ptrN_comm {X Y : TLCat K δ} (f : X ⟶ Y) : ∀ {W W' : TLCat K δ} (g 
   · intro X Y f g hf hg W W' h
     rw [MonoidalPreadditive.whiskerLeft_add, MonoidalPreadditive.whiskerLeft_add, Preadditive.add_comp,
       Preadditive.comp_add]
-    exact (ha _ _ _).trans ((congrArg₂ (· + ·) (hf _ _ h) (hg _ _ h)).trans (ha _ _ _).symm)
+    exact (ptrN_add_map _ _ _).trans ((congrArg₂ (· + ·) (hf _ _ h) (hg _ _ h)).trans (ptrN_add_map _ _ _).symm)
   · intro X Y r f hf W W' h
     rw [MonoidalLinear.whiskerLeft_smul, MonoidalLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul]
-    exact (hs _ _ _).trans ((congrArg (r • ·) (hf _ _ h)).trans (hs _ _ _).symm)
+    exact (ptrN_smul_map _ _ _).trans ((congrArg (r • ·) (hf _ _ h)).trans (ptrN_smul_map _ _ _).symm)
   · intro X Y W W' g
     rw [MonoidalPreadditive.whiskerLeft_zero, MonoidalPreadditive.whiskerLeft_zero, Limits.zero_comp, Limits.comp_zero]
-    exact (hz _).trans (hz _).symm
+    exact (ptrN_zero_map _).trans (ptrN_zero_map _).symm
   · -- one object on the right
     intro X Y f V hf W W' g
     refine (ptrN_add X.n V.n _).trans (Eq.trans ?_ (ptrN_add Y.n V.n _).symm)
@@ -197,36 +242,8 @@ theorem ptrN_comm {X Y : TLCat K δ} (f : X ⟶ Y) : ∀ {W W' : TLCat K δ} (g 
         ((α_ W V Y).hom ≫ g ≫ (α_ W' V X).inv) ≫ (W' ⊗ V) ◁ f := by simp
     refine (congrArg (fun z => ptrN V.n (ptrN X.n z)) e1).trans (Eq.trans ?_ (congrArg (fun z => ptrN V.n (ptrN Y.n z)) e2).symm)
     exact congrArg (ptrN V.n) (hf _ _ _)
-  · intro W W' g
-    have h := ptr_ptr_cup (W := W) (W' := W') (zag (K := K) (δ := δ)) g
-    rw [assoc_hom_comp] at h
-    have h' : ptr cupU capU (ptr cupU capU (W := W ⊗ obj δ 1) (W' := W' ⊗ obj δ 1)
-        (g ≫ W' ◁ cupU : W ⊗ (obj δ 1 ⊗ obj δ 1) ⟶ W' ⊗ (obj δ 1 ⊗ obj δ 1))) =
-        (ρ_ W).inv ≫ (W ◁ cupU ≫ g) ≫ (ρ_ W').hom := by
-      refine Eq.trans ?_ (h.trans ?_)
-      · exact congrArg (fun z => ptr cupU capU (W := W) (W' := W') (ptr cupU capU (W := W ⊗ obj δ 1) (W' := W' ⊗ obj δ 1) (g ≫ z)))
-          (comp_assoc_inv (W' ◁ cupU)).symm
-      · rw [Category.assoc]
-    refine h'.symm.trans ?_
-    show _ = (ρ_ W).inv ≫ ptr cupU capU (ptr cupU capU (W := W ⊗ obj δ 1) (W' := W' ⊗ obj δ 1)
-        (g ≫ W' ◁ cupU : W ⊗ (obj δ 1 ⊗ obj δ 1) ⟶ W' ⊗ (obj δ 1 ⊗ obj δ 1))) ≫ (ρ_ W').hom
-    rw [rho_inv, rho_hom]
-    exact ((Category.id_comp _).trans (Category.comp_id _)).symm
-  · intro W W' g
-    have h := ptr_ptr_cap (W := W) (W' := W') (zig (K := K) (δ := δ)) g
-    rw [assoc_hom_comp] at h
-    have h' : ptr cupU capU (ptr cupU capU (W := W ⊗ obj δ 1) (W' := W' ⊗ obj δ 1)
-        (W ◁ capU ≫ g : W ⊗ (obj δ 1 ⊗ obj δ 1) ⟶ W' ⊗ (obj δ 1 ⊗ obj δ 1))) =
-        (ρ_ W).inv ≫ (g ≫ W' ◁ capU) ≫ (ρ_ W').hom := by
-      refine Eq.trans ?_ (h.trans ?_)
-      · exact congrArg (fun z => ptr cupU capU (W := W) (W' := W') (ptr cupU capU (W := W ⊗ obj δ 1) (W' := W' ⊗ obj δ 1) (W ◁ capU ≫ z)))
-          (comp_assoc_inv g).symm
-      · rw [Category.assoc]
-    refine Eq.trans ?_ h'
-    show (ρ_ W).inv ≫ ptr cupU capU (ptr cupU capU (W := W ⊗ obj δ 1) (W' := W' ⊗ obj δ 1)
-        (W ◁ capU ≫ g : W ⊗ (obj δ 1 ⊗ obj δ 1) ⟶ W' ⊗ (obj δ 1 ⊗ obj δ 1))) ≫ (ρ_ W').hom = _
-    rw [rho_inv, rho_hom]
-    exact (Category.id_comp _).trans (Category.comp_id _)
+  · intro W W' g; exact ptrN_comm_cup g
+  · intro W W' g; exact ptrN_comm_cap g
 
 /-- `closure` is the closing of all strands. -/
 theorem closure_eq_ptrN : ∀ (n : ℕ) (f : obj δ n ⟶ obj δ n), closure n f =

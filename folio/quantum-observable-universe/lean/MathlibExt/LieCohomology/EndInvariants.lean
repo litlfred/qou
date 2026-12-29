@@ -42,6 +42,9 @@ namespace LieCohomology
 
 open Function Equiv
 
+-- Lean v4.35 port: Mathlib made the commutator Lie ring on an associative ring a local instance.
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 variable {R V M ι α : Type*} [CommRing R] [AddCommGroup V] [Module R V]
 variable [AddCommGroup M] [Module R M] [Fintype ι] [DecidableEq ι] [Fintype α] [DecidableEq α]
 

@@ -213,7 +213,7 @@ theorem exists_su {v w : V} (hv : ⟪v, v⟫ = 1) (hw : ⟪w, w⟫ = 1) : ∃ u,
   have hs' : u * star u = 1 := by
     have h : (star u : V →L[ℂ] V).toLinearMap * u.toLinearMap = 1 :=
       congrArg ContinuousLinearMap.toLinearMap hs
-    exact ContinuousLinearMap.coe_injective (LinearMap.mul_eq_one_comm.mp h)
+    exact ContinuousLinearMap.coe_injective (mul_eq_one_comm.mp h)
   exact ⟨u, ⟨hs, hs', hdet⟩, u0⟩
 
 theorem isProj_conj {u ρ : V →L[ℂ] V} (hu : IsSU u) (h : IsProj ρ) :
@@ -444,7 +444,7 @@ theorem isPretransitive : MulAction.IsPretransitive (SU V) (Proj V) := by
   refine ⟨fun ρ₁ ρ₂ => ?_⟩
   obtain ⟨u, rfl⟩ := h ρ₁
   obtain ⟨w, rfl⟩ := h ρ₂
-  exact ⟨w * u⁻¹, by rw [MulAction.mul_smul, inv_smul_smul]⟩
+  exact ⟨w * u⁻¹, by rw [mul_smul, inv_smul_smul]⟩
 
 /-- The stabiliser of `diag(1, 0)` is the diagonal torus: the elements whose two
 off-diagonal coefficients in the basis `e` vanish. -/

@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import MathlibExt.AdicDeformation
 import Mathlib.Algebra.Group.Subgroup.Basic
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Mathlib.Algebra.Module.Torsion
+import Mathlib.Algebra.Module.Torsion.Basic
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.RingTheory.Finiteness.Subalgebra
 import Mathlib.Tactic.NoncommRing
@@ -285,7 +285,6 @@ theorem map_coordMap (c : grPiece 𝔞 n →ₗ[R] R ⧸ 𝔞) (g : R ⧸ 𝔞 �
     (f : O →ₐ[R] P) (z : grPiece 𝔞 n ⊗[R] O) :
     f (coordMap c g z) = coordMap c g' (f.toLinearMap.lTensor _ z) := by
   induction z with
-  | zero => simp only [map_zero]
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul x o =>
     rw [LinearMap.lTensor_tmul, coordMap_tmul, coordMap_tmul, map_mul]
@@ -300,7 +299,6 @@ theorem sum_coordMap {ι : Type w} [Fintype ι] {m : ι → grPiece 𝔞 n}
     (h : ∀ x, ∃ r : ι → R, (∀ a, Ideal.Quotient.mk 𝔞 (r a) = c a x) ∧ ∑ a, r a • m a = x)
     (g : R ⧸ 𝔞 →ₐ[R] O) (z : grPiece 𝔞 n ⊗[R] O) : ∑ a, m a ⊗ₜ[R] coordMap (c a) g z = z := by
   induction z with
-  | zero => simp only [map_zero, tmul_zero, Finset.sum_const_zero]
   | add x y hx hy => simp only [map_add, tmul_add, Finset.sum_add_distrib, hx, hy]
   | tmul x o =>
     obtain ⟨r, hr, e⟩ := h x

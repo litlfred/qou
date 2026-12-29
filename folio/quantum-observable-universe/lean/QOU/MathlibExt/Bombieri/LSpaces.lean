@@ -68,7 +68,7 @@ theorem finrank_L_eq_of_deg (c : ℤ) (hχ : ∀ D : Divisor R₁ R₂, EulerCha
 theorem residue_pow_card {R : Type*} [CommRing R] [Algebra k R] [Fintype k]
     (v : HeightOneSpectrum R) [FiniteDimensional k (R ⧸ v.asIdeal)] (hv : primeDeg k v = 1)
     (y : R ⧸ v.asIdeal) : y ^ Fintype.card k = y := by
-  haveI : Nontrivial (R ⧸ v.asIdeal) := Ideal.Quotient.nontrivial v.isPrime.ne_top
+  haveI : Nontrivial (R ⧸ v.asIdeal) := Ideal.Quotient.nontrivial_iff.mpr v.isPrime.ne_top
   have hinj : Function.Injective (Algebra.linearMap k (R ⧸ v.asIdeal)) :=
     (algebraMap k (R ⧸ v.asIdeal)).injective
   have hsurj : Function.Surjective (Algebra.linearMap k (R ⧸ v.asIdeal)) := by

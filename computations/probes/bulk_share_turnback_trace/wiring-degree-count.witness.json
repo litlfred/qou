@@ -1,4 +1,5 @@
 {
+ "scriptFile": "wiring_degree_count.py",
  "description": "Addendum C W2: photon-wiring share quantisation vs site degrees in the evaluator complexes (bean qou-rnv9, PR 14142). Scope (a).",
  "result": {
   "first_A_with_incompatible_degree": 6,

@@ -190,7 +190,7 @@ def Series (_ : Type w) (O : Type w) : Type w := PowerSeries O
 
 instance : CommRing (AtZero k O) := inferInstanceAs (CommRing O)
 
-instance : Algebra (PowerSeries k) (AtZero k O) :=
+noncomputable instance : Algebra (PowerSeries k) (AtZero k O) :=
   ((algebraMap k O).comp PowerSeries.constantCoeff).toAlgebra
 
 instance : Algebra k (AtZero k O) := inferInstanceAs (Algebra k O)
@@ -238,9 +238,8 @@ noncomputable def Series.eval : Series k O →ₐ[PowerSeries k] AtZero k O :=
 theorem Series.eval_map (f : O →ₐ[k] P) (x : Series k O) :
     Series.eval k P (Series.map k f x) = AtZero.map k f (Series.eval k O x) := by
   change PowerSeries.constantCoeff (PowerSeries.map (f : O →+* P) x) = f (PowerSeries.constantCoeff x)
-  rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_map,
-    PowerSeries.coeff_zero_eq_constantCoeff_apply]
-  rfl
+  rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply]
+  exact congrArg f (PowerSeries.coeff_zero_eq_constantCoeff_apply x)
 
 /-- **The undeformed product**: `O[[X]]` is a deformation of `O` over `k[[X]]`, for
 `O` flat over the Noetherian ring `k`. -/

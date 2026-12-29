@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 litlfred. All rights reserved.
 -/
-import Mathlib.Algebra.TrivSqZeroExt
+import Mathlib.Algebra.TrivSqZeroExt.Basic
 import Mathlib.Algebra.MvPolynomial.Derivation
 import Mathlib.RingTheory.Localization.Away.Basic
 import Mathlib.Tactic.LinearCombination
@@ -27,8 +27,8 @@ theorem exists_derivation (D : Derivation k A A) : ∃ D' : Derivation k B B, �
     refine ⟨AlgHom.ofLinearMap
       { toFun := fun a => (algebraMap A B a, algebraMap A B (D a))
         map_add' := fun a b => Prod.ext (map_add _ _ _) ((congrArg (algebraMap A B) (map_add D a b)).trans (map_add (algebraMap A B) _ _))
-        map_smul' := fun r a => Prod.ext (algebraMap.coe_smul k A B r a)
-          ((congrArg _ (D.map_smul r a)).trans (algebraMap.coe_smul k A B r (D a))) } ?_ ?_, fun a => ⟨rfl, rfl⟩⟩
+        map_smul' := fun r a => Prod.ext (algebraMap.coe_smul r a B)
+          ((congrArg _ (D.map_smul r a)).trans (algebraMap.coe_smul r (D a) B)) } ?_ ?_, fun a => ⟨rfl, rfl⟩⟩
     · exact Prod.ext (map_one _) ((congrArg (algebraMap A B) D.map_one_eq_zero).trans (map_zero (algebraMap A B)))
     · refine fun a b => TrivSqZeroExt.ext ?_ ?_
       · rw [TrivSqZeroExt.fst_mul]; exact map_mul _ _ _

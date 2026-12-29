@@ -30,7 +30,8 @@ theorem tendsto_orderedProd_jet {B : Type*} [CommRing B] [Algebra ℂ B] {z : B}
     (hz' : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivWithinAt (fun r => φ r z) (z' t) (Icc 0 1) t)
     (hc : ContinuousOn z' (Icc 0 1)) (H : A) (f : B) (n : ℕ) :
     Tendsto (eulerOrderedProd fun t => (φ t (δ^[n + 1] f) * z' t) • H) atTop (𝓝 1) := by
-  have h := tendsto_orderedProd_cartan H ((hφ (δ^[n + 1] f)).continuousOn.mul hc)
+  have h := tendsto_orderedProd_cartan H (a := fun t => φ t (δ^[n + 1] f) * z' t)
+    ((hφ (δ^[n + 1] f)).continuousOn.mul hc)
   rwa [integral_jet hz δ hδ φ hφ hz' hc f n, hloop, sub_self, zero_smul, exp_zero] at h
 
 end QOU.Transcendental.BringsSurface

@@ -19,6 +19,8 @@ theorem hasDerivAt_heightProfile (a b t : ℝ) :
     HasDerivAt (heightProfile a b)
       ((Real.log b - Real.log a) * heightProfile a b t) t := by
   have h := (hasDerivAt_logInterp a b t).exp
-  simpa [heightProfile, mul_comm] using h
+  unfold heightProfile
+  rw [mul_comm]
+  exact h
 
 end QOU.Archimedean
