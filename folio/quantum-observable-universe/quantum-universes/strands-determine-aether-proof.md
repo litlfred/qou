@@ -32,10 +32,10 @@ In (1) and (2) the aether $b$ passes $X$ on different sides. The two ways differ
 $$
   \mathrm{act}_X \circ M_{A,X} \circ (T_A \otimes \mathrm{id}_X) \;=\; \mathrm{act}_X . \tag{3}
 $$
-So the circle of $b$ around $X$, followed by the action, is one turn back in the time of $b$. Now read the map $f \circ \mu \circ \beta_{A,A} \circ (\mathrm{id}_A \otimes T_A)$ on the pair $X \otimes Y$, as in item 3 with $D = \mathbf{1}$. The aether $b$ crosses $X$ by $\beta_{X,A} = M_{A,X} \circ \beta_{A,X}^{-1}$, turns once by $T_A$, and acts by $\mathrm{act}_X$. By (3) the circle and the turn cancel. What is left is $\mathrm{act}_X$ after $\beta_{A,X}^{-1}$, which is (2), and (2) equals (1), the reading of $f \circ \mu$. Two maps $A \otimes A \to \mathbf{1}$ with the same readings are equal, so
+So the circle of $b$ around $X$, followed by the action, is one turn back in the time of $b$. Now read the map $f \circ \mu \circ \beta_{A,A} \circ (\mathrm{id}_A \otimes T_A)$ on the pair $X \otimes Y$, as in item 3 with $D = \mathbf{1}$. By naturality it is $f \circ \mu \circ (T_A \otimes \mathrm{id}_A) \circ \beta_{A,A}$, so its $g$ is $f \circ \mu \circ (T_A \otimes \mathrm{id}_A)$. The aether $b$ crosses $X$ by $\beta_{X,A} = M_{A,X} \circ \beta_{A,X}^{-1}$, turns once by $T_A$, and acts by $\mathrm{act}_X$. By (3) the circle and the turn cancel. What is left is $\mathrm{act}_X$ after $\beta_{A,X}^{-1}$, which is (2), and (2) equals (1), the reading of $f \circ \mu$. Two maps $A \otimes A \to \mathbf{1}$ with the same readings are equal, so
 $$
   f \circ \mu \circ \beta_{A,A} \circ (\mathrm{id}_A \otimes T_A) \;=\; f \circ \mu .
 $$
 This much holds for every time operator. Finally $f \circ \mu \circ \beta_{A,A}$ is itself a pairing $A \otimes A \to \mathbf{1}$, so by hypothesis $T$ may be moved to the other factor, which is the claim.
 
-*The last paragraph.* Items 2 and 3 say that $\delta$ is a coassociative, counital, natural coaction of $A$. Item 6 with $f = \int$ is the first time condition, and the second, $\int (Ta)\, b = \int a\, (Tb)$, is the hypothesis on $T$ for the pairing $\int \circ\, \mu$. $\square$
+*The last paragraph.* A frame is natural by definition, and item 2 says that $\delta$ is a coassociative, counital coaction of $A$. Item 6 with $f = \int$ is the first time condition, and the second, $\int (Ta)\, b = \int a\, (Tb)$, is the hypothesis on $T$ for the pairing $\int \circ\, \mu$. $\square$
