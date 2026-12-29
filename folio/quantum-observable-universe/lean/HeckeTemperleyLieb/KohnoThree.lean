@@ -45,7 +45,7 @@ def magnusFree (m : ℕ) : FreeGroup (Fin 2) × Multiplicative ℤ →* (Trunc R
 
 /-- The Magnus map on the group ring of `P₃`. -/
 def magnus (m : ℕ) : MonoidAlgebra R P₃ →ₐ[R] Trunc R deg m :=
-  MonoidAlgebra.lift R P₃ _ ((Units.coeHom _).comp ((magnusFree R m).comp freeProdEquiv.symm.toMonoidHom))
+  MonoidAlgebra.lift R _ P₃ ((Units.coeHom _).comp ((magnusFree R m).comp freeProdEquiv.symm.toMonoidHom))
 
 theorem magnus_two (m : ℕ) (i : Fin 2) : magnus R m (MonoidAlgebra.of R P₃ (twoP i)) = 1 + toTrunc R deg m (x R i) := by
   have e : freeProdEquiv.symm (twoP i) = (FreeGroup.of i, 1) := by
@@ -54,7 +54,9 @@ theorem magnus_two (m : ℕ) (i : Fin 2) : magnus R m (MonoidAlgebra.of R P₃ (
     rw [FreeGroup.lift_apply_of, zpow_zero, mul_one]
   rw [magnus, MonoidAlgebra.lift_of]
   show ((magnusFree R m (freeProdEquiv.symm (twoP i)) : (Trunc R deg m)ˣ) : Trunc R deg m) = _
-  rw [e, magnusFree, MonoidHom.noncommCoprod_apply, FreeGroup.lift_apply_of, map_one, mul_one, unitOf_val]
+  rw [e, magnusFree]
+  erw [MonoidHom.noncommCoprod_apply]
+  rw [FreeGroup.lift_apply_of, map_one, mul_one, unitOf_val]
 
 theorem magnus_twist (m : ℕ) : magnus R m (MonoidAlgebra.of R P₃ twistP) = 1 + toTrunc R deg m (z R) := by
   have e : freeProdEquiv.symm twistP = (1, Multiplicative.ofAdd 1) := by
@@ -63,7 +65,9 @@ theorem magnus_twist (m : ℕ) : magnus R m (MonoidAlgebra.of R P₃ twistP) = 1
     rw [map_one, one_mul, zpow_one]
   rw [magnus, MonoidAlgebra.lift_of]
   show ((magnusFree R m (freeProdEquiv.symm twistP) : (Trunc R deg m)ˣ) : Trunc R deg m) = _
-  rw [e, magnusFree, MonoidHom.noncommCoprod_apply, map_one, one_mul, zpowersHom_apply, toAdd_ofAdd, zpow_one, unitOf_val]
+  rw [e, magnusFree]
+  erw [MonoidHom.noncommCoprod_apply]
+  rw [map_one, one_mul, zpowersHom_apply, toAdd_ofAdd, zpow_one, unitOf_val]
 
 /-- `y` is the class of an element of degree at least `k`. -/
 def Low (m k : ℕ) (y : Trunc R deg m) : Prop := ∃ b ∈ degGE R deg k, toTrunc R deg m b = y
@@ -163,7 +167,7 @@ theorem gen_cases (g : Gen 3) : g = g01 ∨ g = g12 ∨ g = g02 := by
     | exact Or.inr (Or.inr rfl)
 
 theorem model_gen (g : Gen 3) : model R (FreeAlgebra.ι R g) = fam R g.1.1 g.1.2 := by
-  have e : FreeAlgebra.ι R g = ft R 3 g.1.1 g.1.2 := by unfold ft; simp [g.2]
+  have e : FreeAlgebra.ι R g = ft R 3 g.1.1 g.1.2 := by unfold ft; simp [g.2]; rfl
   show toModel R (mk R 3 _) = _
   rw [e]; exact lift_ut _ _ _ _ _
 
@@ -265,7 +269,8 @@ theorem magnus_poly (m : ℕ) {n : ℕ} {P : FreeAlgebra R (Gen 3)} (hP : P ∈ 
   | algebraMap r =>
     refine ⟨?_, ?_⟩
     · rw [AlgHom.commutes, Algebra.algebraMap_eq_smul_one]
-      exact Submodule.smul_mem _ _ (by simpa using of_mem_homog (R := R) (deg := deg) (w := 1) (by simp))
+      exact Submodule.smul_mem _ _ (by
+        rw [MonoidAlgebra.one_def]; exact of_mem_homog (R := R) (deg := deg) (w := 1) (by simp))
     · rw [diff, AlgHom.commutes, AlgHom.commutes, AlgHom.commutes, AlgHom.commutes, sub_self]
       exact low_zero_mem R m _
   | add a b n _ _ ha hb =>
