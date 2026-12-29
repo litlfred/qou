@@ -39,3 +39,23 @@ Sirlin 1967 (outer function), Sirlin 1978 (current algebra), Wilkinson 1982 (pha
 Marciano–Sirlin 2006, Czarnecki–Marciano–Sirlin 2018, Seng et al. 2018, Hardy–Towner 2020,
 Hayen 2021, Cirigliano et al. 2022, Ma et al. 2024, Walker-Loud–Carlson–Miller 2012,
 Borsanyi et al. 2015 (BMW). Keys in `folio/references/`.
+
+## Addendum 2026-12-29 (follow-up 2, written before the extension is run)
+
+Question: the corpus proves the DGMLY pion splitting under Weinberg's sum rules and the scale lock
+`m_ρ² = 8π² F_π²` (`WeinbergSumRulesAndDGMLYPionSplittingBridge.lean`). With the definition
+`m_{π±}² − m_{π⁰}² = 2e²F_π²Z_π` (Cirigliano et al. 2022, eq. 27) this fixes
+`Z_π = (3/2) log 2 ≈ 1.040` (`PionInducedAxialZpiFromDGMLY.lean`). Every pion-loop term of
+δ_RC^λ is proportional to `Z_π`. How does the corpus value move the missing axial term?
+
+Inputs: the paper's own term values Δ^(0)_{A−V} ∈ {2.4, 5.7} and Δ^(1) ∈ {10.0, 15.9}, both at
+`Z_π = 0.81` and `Ĉ_A − Ĉ_V = 0`; α at CODATA 2022 (comparison only). Rescale both by
+`Z_π / 0.81`. The low-energy constants c₃, c₄ and the counterterms stay external.
+
+4. With `Z_π = (3/2) log 2` the band rises by the factor ≈ 1.28, to about 1.8–3.3 %, so the corpus
+   scale makes the missing term larger, not smaller. On the sym3 arm the low-edge row moves from
+   −0.39 % to about −0.9 % against PDG.
+
+Refuted if the rescaled low-edge sym3 row stays within ±0.5 % of PDG 878.4 s. As a side
+comparison the probe also reports `Z_π` at the PDG ρ mass (`3 m_ρ² log 2 /(16π² F_π²)`, F_π = 92.4 MeV),
+expected near 0.93; this number is not a prediction.
