@@ -15,6 +15,7 @@ export default proposition({
   proofs: ["prf:objects-with-duals"],
   tags: ["rigidity", "dual", "finite-projective", "quantum-observable-universe"],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-29", body: "The Lean theorem is stated for models with a chosen frame and a normalised integral (QUModel, QOUModel). The page speaks of all models. The proof uses only the monoidal fibre functor, the braiding and, in item 3, rigidity; the general fact is MathlibExt.DualizableFibre, which has no aether." },
     {
       kind: "status",
       date: "2026-12-28",

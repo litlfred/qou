@@ -8,6 +8,7 @@ export default proposition({
   tags: ["surreal-numbers", "standard-part", "categorical", "braiding", "chirality"],
   cites: ["robinson1966"],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-29", body: "The Lean model differs from the model of the page. qFaithfulQOU lives on the graded modules CartanCat R q without a group action, its aether is the matrix algebra M_2(R) with a Frobenius form, it has no invariant integral, and so it does not satisfy W1 of def:quantum-observable-universe. The page uses modules with an action of a dihedral group G and the aether R[G]. Lean proves part 2 and the statements on braidings on CartanCat. They transfer to the page: braiding and twist of the modules with G-action are those of the underlying graded modules, forgetting the action is faithful, and V is the same doublet with trivial action. That M_F(q) satisfies N0 to W3 for q^2 different from 1 comes from exists_qouModel_timeMoves (prop:quantum-observable-universe-exists), not from this theorem. Part 1 for every entry is read off the definition of the model; Lean proves it for the powers of q." },
     {
       kind: "status",
       date: "2026-12-28",

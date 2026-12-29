@@ -262,17 +262,17 @@ theorem observable_universe [Nontrivial R] [IsNoetherianRing R]
   ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **The comodules of `O_q(SU(2))` form a quantum observable universe**: the statement of the paper. The first part is
-`comodule_universe`, on the models with a normalised invariant functional, the form of `cap` and the values of `s`. The second
-is the observable universe with universal frame, in which an antiparticle keeps the time of its particle. -/
+taken from `comodule_universe`: for every normalised invariant functional the aether is the braided form and the integral is that
+functional, and `cap` has the values `1` and `-s²`. The second part is `observable_universe`: with the universal frame, volume form
+`cap`, and one turn `s³`; an antiparticle keeps the time of its particle. -/
 theorem comodule_universe_full :
     ((∀ (h : SU2 s →ₗ[R] R) (hh : IsHaar s h), (quModel hh).transcribedHopfHaar.obj = aObj s ∧
         (quModel hh).transcribedHopfHaar.haarIntegral = haarC hh) ∧
       ∀ i j : Fin 2, (capC s).lin (bv R i ⊗ₜ[R] bv R j) = capM s i j) ∧
-    ∀ [Nontrivial R] [IsNoetherianRing R], (∀ n : ℕ, 0 < n → IsUnit (((s ^ 2 : Rˣ) : R) ^ n - 1)) →
-      ∃ (h : SU2 s →ₗ[R] R) (hh : IsHaar s h) (M : QOU.Core.FunctorialModels.ObservableUniverse.{u + 1, u, u + 1, u, u} R),
-        M.toUniverseModel = universeModel s ∧ (∃ e : M.base = strandUniverse s, HEq M.integral (haarC hh) ∧
-          HEq M.fundamental (vObj s)) ∧ M.turn = s ^ 3 :=
-  ⟨⟨comodule_universe.1, comodule_universe.2.2⟩, fun hq =>
-    ⟨_, isHaar_haarState hq, observableUniverse hq, rfl, ⟨rfl, HEq.rfl, HEq.rfl⟩, rfl⟩⟩
+    ∀ [Nontrivial R] [IsNoetherianRing R] (hq : ∀ n : ℕ, 0 < n → IsUnit (((s ^ 2 : Rˣ) : R) ^ n - 1)),
+      (observableUniverse hq).toUniverseModel = universeModel s ∧ (observableUniverse hq).fundamental = vObj s ∧
+      (observableUniverse hq).integral = haarC (isHaar_haarState hq) ∧
+      (observableUniverse hq).exteriorSquareProj = capC s ∧ (observableUniverse hq).turn = s ^ 3 :=
+  ⟨⟨comodule_universe.1, comodule_universe.2.2⟩, fun hq => observable_universe hq⟩
 
 end QOU.AlgebraicSubstrate.OqSU2.Transmutation

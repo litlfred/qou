@@ -3780,6 +3780,7 @@ import QOU.Core.FourOneShapeDilogJet
 import QOU.Core.FreeEnergyReadingIsSignedAlgebra
 import QOU.Core.FreeEnergyReadingIsSignedBlocks
 import QOU.Core.FunctorialQOUModelsAndNaturality
+import QOU.Core.TranscriptionNaturalityItems
 import QOU.Core.GeodesicArc
 import QOU.Core.GammaAtlas
 import QOU.Core.GammaEulerSequenceReindex
