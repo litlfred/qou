@@ -1,4 +1,5 @@
 {
+ "scriptFile": "odd_odd_nz_sign_probe.py",
  "eps_F_MeV": "35.01963902",
  "kappa": "4/3 eps_F",
  "odd_odd_points": 509,

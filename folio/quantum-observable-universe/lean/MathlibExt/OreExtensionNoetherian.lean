@@ -8,6 +8,9 @@ import Mathlib.Algebra.BigOperators.Finsupp.Basic
 import Mathlib.Data.Finsupp.Basic
 import Mathlib.RingTheory.Noetherian.Defs
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The skew Hilbert basis theorem for Ore extensions `A[y; σ]`
 
@@ -87,7 +90,7 @@ theorem lmul_apply (a : A) (f : ℕ →₀ A) (m : ℕ) : lmul a f m = a * f m :
 
 theorem shift_apply_succ (f : ℕ →₀ A) (m : ℕ) : shift σ f (m + 1) = σ (f m) := by
   change Finsupp.mapDomain Nat.succ (Finsupp.mapRange σ (map_zero σ) f) (Nat.succ m) = _
-  rw [Finsupp.mapDomain_apply Nat.succ_injective, Finsupp.mapRange_apply]
+  rw [Finsupp.mapDomain_apply_of_injective Nat.succ_injective, Finsupp.mapRange_apply]
 
 theorem shift_apply_zero (f : ℕ →₀ A) : shift σ f 0 = 0 := by
   change Finsupp.mapDomain Nat.succ (Finsupp.mapRange σ (map_zero σ) f) 0 = 0

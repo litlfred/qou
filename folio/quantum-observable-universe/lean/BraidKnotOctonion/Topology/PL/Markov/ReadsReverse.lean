@@ -65,7 +65,7 @@ lemma revDir_next {k : ℕ} (hk : k < M) : angDirNext M (revDir M d) k = flip₂
 lemma revDat_eq (p : Fin (m + 1)) {k : ℕ} (hk : k < M) : revDat M σ D p k = flip₂ (angDataNext M σ D (σ⁻¹ p) (M - 1 - k)) := by
   unfold revDat angDataNext
   by_cases h : k = 0
-  · rw [if_pos h, if_neg (by omega), Equiv.Perm.apply_inv_self]
+  · rw [if_pos h, if_neg (by omega), Equiv.Perm.inv_def, Equiv.apply_symm_apply]
   · rw [if_neg h, if_pos (by omega), show M - 1 - k + 1 = M - k by omega]
 
 lemma revDat_next (p : Fin (m + 1)) {k : ℕ} (hk : k < M) : angDataNext M σ⁻¹ (revDat M σ D) p k = flip₂ (D (σ⁻¹ p) (M - 1 - k)) := by
@@ -180,10 +180,10 @@ theorem letter_reverse (h : Generic M σ D) {k : ℕ} (hk : k < M) :
       unfold rank
       refine Finset.card_equiv σ⁻¹ fun r => ?_
       simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-      rw [revDat_eq _ hk, revDat_eq _ hk, Equiv.Perm.inv_apply_self]; rfl
+      rw [revDat_eq _ hk, revDat_eq _ hk, Equiv.Perm.inv_def, Equiv.symm_apply_apply]; rfl
     have e2 : innerOver M σ⁻¹ (revDat M σ D) k (σ b) (σ a) = innerOver M σ D (M - 1 - k) a b := by
       unfold innerOver
-      rw [revDat_eq _ hk, revDat_eq _ hk, revDat_next _ hk, revDat_next _ hk, Equiv.Perm.inv_apply_self, Equiv.Perm.inv_apply_self]
+      rw [revDat_eq _ hk, revDat_eq _ hk, revDat_next _ hk, revDat_next _ hk, Equiv.Perm.inv_def, Equiv.symm_apply_apply, Equiv.symm_apply_apply]
       congr 2
       simp only [det2, flip₂]; ring
     rw [e2]; congr 2; exact Fin.ext e1
@@ -247,6 +247,6 @@ theorem Reads.exists_reverse {m : ℕ} {L : PolygonalLink ℝ (Fin 3 → ℝ)} {
     obtain ⟨p, k, hk, h⟩ := h
     obtain ⟨rfl, rfl⟩ := Prod.ext_iff.1 h
     refine ⟨σ p, M - 1 - k, by omega, e.symm.trans ?_⟩
-    rw [hv _ _ (by omega), hv' _ _ (by omega), Equiv.Perm.inv_apply_self, show M - 1 - (M - 1 - k) = k by omega]; rfl
+    rw [hv _ _ (by omega), hv' _ _ (by omega), Equiv.Perm.inv_def, Equiv.symm_apply_apply, show M - 1 - (M - 1 - k) = k by omega]; rfl
 
 end QOU.MathlibExt.PL

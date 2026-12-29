@@ -56,7 +56,7 @@ theorem finRotate_connected (n : ℕ) (i j : Fin (n + 1)) : Relation.ReflTransGe
     intro i
     induction i using Fin.reverseInduction with
     | last => exact .single finRotate_last
-    | cast i ih => exact .head (finRotate_of_lt (by simp)) (by simpa using ih)
+    | cast i ih => exact .head (finRotate_of_lt (by simp)) (by simpa [Fin.succ] using ih)
   exact (down i).trans (up j.1 j.2)
 
 end QOU.Core.LayeredGluing

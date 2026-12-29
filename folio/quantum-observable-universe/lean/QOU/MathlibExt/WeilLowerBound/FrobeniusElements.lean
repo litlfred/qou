@@ -58,7 +58,7 @@ variable (Q : Ideal B) [hQ : Q.IsMaximal] [Finite (B ⧸ Q)]
 include G in
 theorem under_isMaximal : (Q.under A).IsMaximal :=
   haveI := Algebra.IsInvariant.isIntegral A B G
-  Ideal.isMaximal_comap_of_isIntegral_of_isMaximal Q
+  Ideal.isMaximal_under_of_isIntegral_of_isMaximal Q
 
 variable [(Q.under A).IsMaximal]
 

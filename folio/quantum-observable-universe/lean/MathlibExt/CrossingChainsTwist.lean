@@ -131,7 +131,6 @@ theorem IsTwist.edgeJoin_smul (h : IsTwist G y) (h0 : y k = y 0) (h1 : y (k + 1)
         (sum_shift (f := fun j => cell R ![z • u, z • v] (y (j + n)) (y (j + n + 1))) ?_)
       · rw [show j + (n + 1) = j + 1 + n by ring]
       · have p := h.periodic h0 h1 n
-        simp only
         rw [add_comm k n, p.1, zero_add, show n + k + 1 = n + 1 + k by ring, p.2]
   rw [← sub_eq_zero, ← map_sub, q4_eq_zero, ← e (2 * m), edgeJoin, ← Finset.sum_sub_distrib]
   refine Submodule.sum_mem _ fun j _ => rel_le_bd _ ?_
@@ -227,9 +226,9 @@ theorem smul_vol_twist_inv_mem {k : ℕ} {c : ℕ → X}
       have h1 := same_append (R := R) ((sameCon R).refl (FreeMonoid.ofList [(0, false)]))
         (same_append ih ((sameCon R).refl (FreeMonoid.ofList [(0, true)])))
       have h2 := (sameCon R).trans h1 (same_cancel 0 false)
-      convert h2 using 1
-      rw [List.replicate_succ, List.replicate_succ' (n := n) (a := ((0 : ℕ), true))]
-      simp
+      rw [List.replicate_succ, List.replicate_succ' (n := n) (a := ((0 : ℕ), true)), List.cons_append,
+        ← List.append_assoc]
+      exact h2
   have hv : Valid 1 (List.replicate k ((0 : ℕ), false)) := fun l hl => by
     rw [List.eq_of_mem_replicate hl]; exact Nat.one_pos
   have hc' : actW G (List.replicate k (0, false)) c = c := by

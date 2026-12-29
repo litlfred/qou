@@ -2,6 +2,9 @@ import MathlibExt.DGBimodule.HomAllPost
 import MathlibExt.DGBimodule.DualCpx
 import Mathlib.RingTheory.Finiteness.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Evaluation is a quasi-isomorphism
 
@@ -130,8 +133,9 @@ theorem exists_dual_family (hF : ∀ i, Module.Projective R (F.gr i))
     rw [proj_ne _ hi hx, map_zero]
   -- the coordinates that are not zero on `W`
   obtain ⟨C, hC⟩ : ∃ C : Finset ((ℤ × ℤ) × F.X), ∀ x ∈ W, (E x).support ⊆ C := by
-    refine Submodule.fg_induction R F.X (P := fun W => ∃ C : Finset ((ℤ × ℤ) × F.X), ∀ x ∈ W, (E x).support ⊆ C)
-      (fun y => ⟨(E y).support, fun x hx => ?_⟩) (fun U V => ?_) W (Module.Finite.iff_fg.1 hW)
+    refine Submodule.fg_induction
+      (motive := fun W _ => ∃ C : Finset ((ℤ × ℤ) × F.X), ∀ x ∈ W, (E x).support ⊆ C)
+      (fun y => ⟨(E y).support, fun x hx => ?_⟩) (fun U V _ _ => ?_) W (Module.Finite.iff_fg.1 hW)
     · obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.1 hx
       rw [map_smul]; exact Finsupp.support_smul
     · rintro ⟨C, hC⟩ ⟨D, hD⟩
@@ -242,7 +246,8 @@ theorem evFun_injective (hF : ∀ i, Module.Projective R (F.gr i)) {z : TenX F F
     h3 t.1 j t.2 (by rwa [neg_neg] at hj) x hx
   have key : ∀ z : TenX F F, ∃ C : Finset ((ℤ × ℤ) × F.X), ∀ C', C ⊆ C' →
       z = ∑ t ∈ C', tn (evFun F hL z (ν t)) (r (Finsupp.single t 1)) := fun z => by
-    refine TensorProduct.induction_on z ⟨∅, fun C' _ => ?_⟩ (fun x y => ⟨(E y).support, fun C' hC => ?_⟩) fun z w hz hw => ?_
+    refine TensorProduct.induction_on (motive := fun z => ∃ C : Finset ((ℤ × ℤ) × F.X), ∀ C', C ⊆ C' →
+      z = ∑ t ∈ C', tn (evFun F hL z (ν t)) (r (Finsupp.single t 1))) z ⟨∅, fun C' _ => ?_⟩ (fun x y => ⟨(E y).support, fun C' hC => ?_⟩) fun z w hz hw => ?_
     · refine (Finset.sum_eq_zero fun t _ => ?_).symm
       exact (congrArg (fun y => tn y _) (LinearMap.congr_fun (map_zero (evFun F hL)) (ν t))).trans (zero_tn _)
     · change (tn x y : TenX F F) = ∑ t ∈ C', tn (E y t • x) (r (Finsupp.single t 1))
@@ -254,7 +259,7 @@ theorem evFun_injective (hF : ∀ i, Module.Projective R (F.gr i)) {z : TenX F F
       obtain ⟨K, k1, k2⟩ := exists_finset_superset C D
       refine ⟨K, fun C' hK => ?_⟩
       refine (congrArg₂ (· + ·) (hC C' (k1.trans hK)) (hD C' (k2.trans hK))).trans ?_
-      rw [← Finset.sum_add_distrib]
+      erw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun t _ => ?_
       rw [← add_tn]
       exact congrArg (fun y => tn y _) (LinearMap.congr_fun (map_add (evFun F hL) z w) (ν t)).symm
@@ -334,7 +339,7 @@ theorem evTen_isQuasiIso (hF : IsPerfect F) : (evTen F hL).IsQuasiIso := by
         (ha_cocycle (m := i.1) (g := i.2) hL hz).2 fun n => by
           change F.d (evFun F hL z n) = (eps i.1 : R) • evFun F hL z ((dualCpx F hL).d n)
           rw [z3, z3, hc, hpi_d]
-      rw [map_zero, LinearMap.zero_apply]
+      erw [map_zero, LinearMap.zero_apply]
       exact LinearMap.congr_fun (congrArg haVal (((evTen F hL).comm z).trans h4)) n
     · obtain ⟨w, hw⟩ := (ha_coboundary (m := i.1) (g := i.2) hL (sub_mem hφ hz)).2 ⟨χ, c1, fun n => by
         have e1 : haVal ((evTen F hL).f z) n = haVal φ (hpi (dualCpx F hL) s' n) := z3 n

@@ -1,6 +1,9 @@
 import CompactQuantumMetrics.QuantumDeterminantFamily
 import CompactQuantumMetrics.BringCanonicalRing.Fourier
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Bring's canonical ring is a cubic section of the classical limit of the quantum cone
 
@@ -111,8 +114,8 @@ noncomputable def toSection (hζ : 1 + ζ + ζ ^ 2 + ζ ^ 3 + ζ ^ 4 = 0) :
   lift (ofFourier (algebraMap k _ ζ) (sectionEntry k 0 0) (sectionEntry k 0 1)
       (sectionEntry k 1 0) (sectionEntry k 1 1))
     (ofFourier_one (map_zeta hζ) _ _ _ _ _ rfl)
-    (by rw [ofFourier_two (map_zeta hζ) _ _ _ _ _ rfl, sectionEntry_det, mul_zero])
-    (by rw [ofFourier_three (map_zeta hζ) _ _ _ _ _ rfl, sectionEntry_cubic, mul_zero])
+    (by rw [ofFourier_two (map_zeta hζ) _ _ _ _ _ rfl, sectionEntry_det]; exact mul_zero (M₀ := ConeSection k) _)
+    (by rw [ofFourier_three (map_zeta hζ) _ _ _ _ _ rfl, sectionEntry_cubic]; exact mul_zero (M₀ := ConeSection k) _)
 
 /-- The map from the section to the canonical ring. -/
 noncomputable def ofSection (hζ : 1 + ζ + ζ ^ 2 + ζ ^ 3 + ζ ^ 4 = 0) (hw : 5 * w = 1) :
@@ -137,7 +140,7 @@ theorem map_toFourier {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (z
 theorem ofSection_toSection (hζ : 1 + ζ + ζ ^ 2 + ζ ^ 3 + ζ ^ 4 = 0) (hw : 5 * w = 1) :
     (ofSection hζ hw).comp (toSection hζ) = AlgHom.id k _ := hom_ext fun j => by
   rw [AlgHom.comp_apply, toSection, lift_coord]
-  refine (map_ofFourier (ofSection hζ hw).toRingHom _ _ _ _ _ j).trans ?_
+  refine (map_ofFourier (A := ConeSection k) (B := BringRing k) (ofSection hζ hw).toRingHom _ _ _ _ _ j).trans ?_
   change ofFourier (ofSection hζ hw (algebraMap k _ ζ)) (ofSection hζ hw _)
     (ofSection hζ hw _) (ofSection hζ hw _) (ofSection hζ hw _) j = _
   rw [AlgHom.commutes, ofSection_entry, ofSection_entry, ofSection_entry, ofSection_entry,
@@ -145,20 +148,20 @@ theorem ofSection_toSection (hζ : 1 + ζ + ζ ^ 2 + ζ ^ 3 + ζ ^ 4 = 0) (hw : 
 
 theorem toSection_ofSection (hζ : 1 + ζ + ζ ^ 2 + ζ ^ 3 + ζ ^ 4 = 0) (hw : 5 * w = 1) :
     (toSection hζ).comp (ofSection hζ hw) = AlgHom.id k _ := by
-  refine Ideal.Quotient.algHom_ext k (classical_hom_ext fun i j => ?_)
+  refine Ideal.Quotient.algHom_ext k (classical_hom_ext (B := ConeSection k) fun i j => ?_)
   change toSection hζ (ofSection hζ hw (sectionEntry k i j)) = sectionEntry k i j
   have h5 := map_five (B := ConeSection k) hw
   rw [ofSection_entry, matrixCoord, map_mul, AlgHom.commutes]
   have h : toSection hζ (toFourier (algebraMap k _ ζ) (coord k) (finProdFinEquiv (i, j))) =
       5 * sectionEntry k i j := by
-    refine (map_toFourier (toSection hζ).toRingHom _ _ _).trans ?_
+    refine (map_toFourier (A := BringRing k) (B := ConeSection k) (toSection hζ).toRingHom _ _ _).trans ?_
     change toFourier (toSection hζ (algebraMap k _ ζ)) (fun j => toSection hζ (coord k j)) _ = _
     have e : (fun j => toSection hζ (coord k j)) = ofFourier (algebraMap k _ ζ)
         (sectionEntry k 0 0) (sectionEntry k 0 1) (sectionEntry k 1 0) (sectionEntry k 1 1) :=
       funext fun j => lift_coord _ _ _ _ j
     rw [AlgHom.commutes, e, toFourier_ofFourier (map_zeta hζ)]
     fin_cases i <;> fin_cases j <;> rfl
-  rw [h, ← mul_assoc, mul_comm _ (5 : ConeSection k), h5, one_mul]
+  rw [h, ← mul_assoc (G := ConeSection k), mul_comm _ (5 : ConeSection k), h5]; exact one_mul (M := ConeSection k) _
 
 /-- **Bring's canonical ring is the cubic section of the determinant cone.** -/
 noncomputable def equivConeSection (hζ : 1 + ζ + ζ ^ 2 + ζ ^ 3 + ζ ^ 4 = 0) (hw : 5 * w = 1) :

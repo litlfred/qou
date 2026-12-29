@@ -36,8 +36,7 @@ theorem eq_zero_of_sq_eq_five {x y : ℤ} (h : x ^ 2 = 5 * y ^ 2) : y = 0 := by
     (Int.finiteMultiplicity_iff.2 ⟨by norm_num, hy⟩).emultiplicity_eq_multiplicity,
     (Int.finiteMultiplicity_iff.2 ⟨by norm_num, by norm_num⟩ : FiniteMultiplicity (5 : ℤ) 5).emultiplicity_eq_multiplicity,
     multiplicity_self] at h1
-  norm_cast at h1
-  omega
+  all_goals first | (norm_cast at h1; omega) | exact Int.finiteMultiplicity_iff.2 ⟨by norm_num, by norm_num⟩
 
 variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 

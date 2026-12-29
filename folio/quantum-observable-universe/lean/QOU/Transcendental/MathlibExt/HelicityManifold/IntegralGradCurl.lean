@@ -36,9 +36,9 @@ theorem setIntegral_grad_curl {U K : Set V3} (hU : IsOpen U) (hK : IsCompact K) 
   rw [← setIntegral_curl_pair hU hK hKU ha hb hb0]
   refine setIntegral_congr_fun hU.measurableSet fun x hx => ?_
   have hx2 : ContDiffAt ℝ 2 h x := hh.contDiffAt (hU.mem_nhds hx)
-  have db : DifferentiableAt ℝ b x := (hb.contDiffAt (hU.mem_nhds hx)).differentiableAt le_rfl
+  have db : DifferentiableAt ℝ b x := (hb.contDiffAt (hU.mem_nhds hx)).differentiableAt one_ne_zero
   have dD : DifferentiableAt ℝ (fderiv ℝ h) x :=
-    (hD.contDiffAt (hU.mem_nhds hx)).differentiableAt le_rfl
+    (hD.contDiffAt (hU.mem_nhds hx)).differentiableAt one_ne_zero
   have hpd : ∀ j k, pd b j k x = fderiv ℝ (fderiv ℝ h) x (ee j) (ee k) := fun j k => by
     rw [pd, ← fderiv_coord db k]
     simp only [hbi]

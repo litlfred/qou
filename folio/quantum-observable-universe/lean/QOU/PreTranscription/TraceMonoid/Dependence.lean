@@ -90,7 +90,7 @@ theorem filter_mem_take [DecidableEq α] {L : List α} (hL : L.Nodup) (k : ℕ) 
 
 end Lists
 
-variable [DecidableEq E] [IsSymm E I] [IsIrrefl E I]
+variable [DecidableEq E] [Std.Symm I] [Std.Irrefl I]
 
 open Trace in
 /-- The trace of the letters of `l` at the positions in `S`. -/
@@ -101,7 +101,7 @@ noncomputable def restr (l : List E) (S : Finset (Fin l.length)) : Trace I :=
 def occ (l : List E) (s t : E) : List (Fin l.length) :=
   (List.finRange l.length).filter fun i => decide (l.get i = s ∨ l.get i = t)
 
-omit [IsSymm E I] [IsIrrefl E I] in
+omit [Std.Symm I] [Std.Irrefl I] in
 theorem mem_occ {l : List E} {s t : E} {i : Fin l.length} :
     i ∈ occ l s t ↔ l.get i = s ∨ l.get i = t := by simp [occ]
 
@@ -111,14 +111,14 @@ theorem occ_sorted (l : List E) (s t : E) : (occ l s t).Pairwise (· < ·) :=
 theorem occ_nodup (l : List E) (s t : E) : (occ l s t).Nodup :=
   (occ_sorted l s t).imp fun h => h.ne
 
-omit [IsIrrefl E I] in
+omit [Std.Irrefl I] in
 open Trace in
 theorem pr_mk_occ {s t : E} (h : ¬ I s t) (l : List E) :
     pr h (mk l : Trace I) = (occ l s t).map l.get := by
-  conv_lhs => rw [pr_mk, ← List.finRange_map_get l]
+  conv_lhs => rw [pr_mk, ← (List.ofFn_eq_map.symm.trans (List.ofFn_get l) : (List.finRange l.length).map l.get = l)]
   rw [proj, List.filter_map]; rfl
 
-omit [IsIrrefl E I] in
+omit [Std.Irrefl I] in
 open Trace in
 theorem pr_restr {s t : E} (h : ¬ I s t) (l : List E) (S : Finset (Fin l.length)) :
     pr h (restr l S : Trace I) = ((occ l s t).filter (· ∈ S)).map l.get := by
@@ -185,7 +185,7 @@ theorem exists_restr {l : List E} {u : Trace I} (hu : u ≤ mk l) :
       simp only [List.get_eq_getElem, or_self, Bool.decide_or, Bool.and_eq_left_iff_imp,
         decide_eq_true_eq, Bool.or_eq_true]
       intro hj
-      rw [hj]; exact hast
+      rw [hj]; (try exact hast)
     have e2 : T.filter (fun j => decide (l.get j = a)) <+: occ l a a := by
       rw [← e1]; exact (List.take_prefix _ _).filter _
     have e3 : (T.filter (fun j => decide (l.get j = a))).length = (pr haa u).length := by
@@ -222,10 +222,10 @@ theorem exists_restr {l : List E} {u : Trace I} (hu : u ≤ mk l) :
     refine List.filter_congr fun i hi => ?_
     simp only [key s t h i hi]
 
-omit [DecidableEq E] [IsSymm E I] [IsIrrefl E I] in
+omit [DecidableEq E] [Std.Symm I] [Std.Irrefl I] in
 open Trace in
 theorem restr_univ (l : List E) : (restr l Finset.univ : Trace I) = mk l := by
-  simp [restr, List.finRange_map_get]
+  simp [restr, ← List.ofFn_eq_map, List.ofFn_get]
 
 instance (l : List E) : Finite (DepPoset I l) := inferInstanceAs (Finite (Fin l.length))
 
@@ -233,11 +233,11 @@ instance (l : List E) : Finite (DepPoset I l) := inferInstanceAs (Finite (Fin l.
 noncomputable def positions {l : List E} (S : LowerSet (DepPoset I l)) : Finset (Fin l.length) :=
   (Set.toFinite (α := Fin l.length) S.carrier).toFinset
 
-omit [DecidableEq E] [IsSymm E I] [IsIrrefl E I] in
+omit [DecidableEq E] [Std.Symm I] [Std.Irrefl I] in
 theorem mem_positions {l : List E} {S : LowerSet (DepPoset I l)} {i : Fin l.length} :
     i ∈ positions S ↔ (show DepPoset I l from i) ∈ S := Set.Finite.mem_toFinset _
 
-omit [DecidableEq E] [IsSymm E I] [IsIrrefl E I] in
+omit [DecidableEq E] [Std.Symm I] [Std.Irrefl I] in
 theorem closed_positions {l : List E} (S : LowerSet (DepPoset I l)) :
     ∀ i j, Dep I l i j → j ∈ positions S → i ∈ positions S := fun _ _ hij hj =>
   mem_positions.2 (S.lower (dep_le hij) (mem_positions.1 hj))

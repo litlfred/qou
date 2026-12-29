@@ -40,7 +40,7 @@ lemma random_rung_point {r : ℝ} (hr : 1 ≤ r) : ∃ C : ℝ≥0∞, C ≠ ⊤
         · rw [indicator_of_mem hm, indicator_of_mem]
           rw [mem_closedBall_zero_iff] at hm ⊢
           linarith [norm_sub_le m q]
-        · rw [indicator_of_notMem hm]; exact zero_le _
+        · rw [indicator_of_notMem hm]; exact zero_le
     _ = ∫⁻ t in Icc (0 : ℝ) 1, ∫⁻ w in Metric.closedBall (0 : E3) (2 * r), rungU E v w t :=
         lintegral_lintegral_swap hU.aemeasurable
     _ = (∫⁻ t in Icc (0 : ℝ) 1, ∫⁻ w in Metric.closedBall (0 : E3) (2 * r),
@@ -65,10 +65,10 @@ lemma random_rung_point {r : ℝ} (hr : 1 ≤ r) : ∃ C : ℝ≥0∞, C ≠ ⊤
           m2.lintegral_prod_right']
     _ ≤ C * ENNReal.ofReal (‖E ⨯₃ v‖ / ‖E‖ ^ 2) +
           ENNReal.ofReal ‖v‖ * (D * ENNReal.ofReal (√‖E‖)⁻¹) :=
-        add_le_add (h1 E v hE) (mul_le_mul_left' (h2 E hE) _)
+        add_le_add (h1 E v hE) (mul_le_mul_right (h2 E hE) _)
     _ ≤ _ := by
         rw [turnJ, mul_add, mul_left_comm]
-        exact add_le_add (mul_le_mul_right' le_self_add _) (mul_le_mul_right' le_add_self _)
+        exact add_le_add (mul_le_mul_left le_self_add _) (mul_le_mul_left le_add_self _)
 
 end
 

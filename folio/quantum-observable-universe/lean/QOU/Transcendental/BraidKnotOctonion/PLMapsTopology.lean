@@ -89,7 +89,7 @@ theorem IsPL.of_leftInverse [FiniteDimensional ℝ E] {f g : E → E} (hf : IsPL
     have h1 : t • v = 0 := by
       have := hfinj heq
       rwa [add_eq_left] at this
-    exact (smul_eq_zero.mp h1).resolve_left ht.ne'
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero h1).resolve_left ht.ne'
   let Linv : ∀ i, (interior (K i)).Nonempty → E →ₗ[ℝ] E := fun i hi =>
     (LinearEquiv.ofInjectiveEndo (A i).linear (hinj i hi)).symm.toLinearMap
   have hLinv1 : ∀ i hi (y : E), (A i).linear (Linv i hi y) = y := fun i hi y =>
@@ -129,7 +129,7 @@ theorem simplicialNbhd_mem_nhdsWithin {K L : SimplicialComplex ℝ E} (hK : K.fa
   set Z := ⋃ s ∈ {s | s ∈ K.faces ∧ convexHull ℝ (s : Set E) ∩ L.space = ∅},
     convexHull ℝ (s : Set E) with hZ
   have hZc : IsClosed Z := (hK.subset fun s hs => hs.1).isClosed_biUnion fun s _ =>
-    s.finite_toSet.isCompact_convexHull.isClosed
+    (s.finite_toSet.isCompact_convexHull ℝ).isClosed
   have hxZ : x ∉ Z := by
     rw [hZ, mem_iUnion₂]
     rintro ⟨s, hs, hxs⟩

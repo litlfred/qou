@@ -36,7 +36,7 @@ instance : IsDomain (LaurentPolynomial ℤ) := inferInstance
 theorem T_one_sub_ne : (T 1 - T (-1) : LaurentPolynomial ℤ) ≠ 0 := by
   intro h
   have h2 : (T 1 : LaurentPolynomial ℤ) = T (-1) := sub_eq_zero.1 h
-  have := congrArg (fun p : LaurentPolynomial ℤ => p 1) h2
+  have := congrArg (fun p : LaurentPolynomial ℤ => p.coeff 1) h2
   simp [LaurentPolynomial.T, - LaurentPolynomial.single_eq_C_mul_T, Finsupp.single_apply] at this
 
 /-- Clebsch–Gordan for `sl₂`, character level: for `m ≤ n = m + d`,

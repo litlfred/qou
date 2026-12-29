@@ -74,7 +74,7 @@ theorem ocneanu_ratio_N2_ne_N3 (hq : 1 < q) :
   have h3 : qb q 3 = 0 :=
     (ratio_eq_iff_qb_three_eq_zero q h0.isUnit (sub_ne_zero.mpr (q_sq_ne_one hq)).isUnit
       (qb_pos hq (by norm_num)).ne'.isUnit (qb_pos hq (by norm_num)).ne'.isUnit
-      (qb_pos hq (by norm_num)).ne'.isUnit).mp (by simpa only [Ring.inverse_eq_inv'] using h)
+      (qb_pos hq (by norm_num)).ne'.isUnit).mp (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using h)
   exact absurd h3 (ne_of_gt (qb_pos hq (by norm_num)))
 
 /-- **The exclusion at full strength.** For *every* `N`, the Ocneanu weight

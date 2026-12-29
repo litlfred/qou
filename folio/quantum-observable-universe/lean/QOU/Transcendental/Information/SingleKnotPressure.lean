@@ -1,5 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Quantum pressure of a single knot (bean `qou-2k68`, owner card P1, 2026-11-30)
 
@@ -28,8 +31,7 @@ theorem singleKnot_freeEnergy_hasDerivAt {T w V : ℝ} (hw : 0 < w) (hV : 0 < V)
     simpa using (hasDerivAt_id V).mul_const w
   have hlog := (Real.hasDerivAt_log (ne_of_gt (mul_pos hV hw))).comp V hlin
   have := hlog.const_mul (-T)
-  convert this using 1
-  field_simp
+  exact this.congr_deriv (by field_simp)
 
 
 end QOU.Transcendental.Information

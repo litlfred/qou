@@ -23,12 +23,12 @@ open QOU.Core.QPochhammerConvolution
 /-- A double series summed along antidiagonals. -/
 theorem tsum_antidiag {f : ℕ × ℕ → ℂ} (hf : Summable f) :
     ∑' x, f x = ∑' k, ∑ x ∈ antidiagonal k, f x := by
-  have hf' : Summable fun c => f (Finset.sigmaAntidiagonalEquivProd c) :=
-    Finset.sigmaAntidiagonalEquivProd.summable_iff.2 hf
-  rw [← Finset.sigmaAntidiagonalEquivProd.tsum_eq f, hf'.tsum_sigma']
+  have hf' : Summable fun c => f (Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd c) :=
+    Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd.summable_iff.2 hf
+  rw [← Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd.tsum_eq f, hf'.tsum_sigma']
   · refine tsum_congr fun k => ?_
     rw [tsum_fintype]
     exact Finset.sum_coe_sort (antidiagonal k) f
-  · exact fun k => summable_of_finite_support (Set.toFinite _)
+  · exact fun k => Summable.of_finite
 
 end QOU.QCalculus.GaroufalidisWheelerConnection

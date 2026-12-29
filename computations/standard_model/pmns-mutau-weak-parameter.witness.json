@@ -1,4 +1,5 @@
 {
+ "scriptFile": "pmns_mutau_weak_parameter_probe.py",
  "arms": {
   "C": {
    "checks": {

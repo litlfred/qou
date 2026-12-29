@@ -136,7 +136,7 @@ theorem closeR_cls {W : C} (x : A ⊗ W ⟶ A ⊗ W) :
 
 theorem pass_absorb {E : C} {b : E ⊗ E ⟶ E ⊗ E} {g : ∀ n, ℕ → End (tpow E (n + 1))}
     (hg : Cross (R := R) b g) {c : R} (n : ℕ) : ∀ {Z P : C} (x : Z ⟶ P ⊗ (E ⊗ tpow E n)),
-      (∀ i < n, x ≫ P ◁ (g n i : tpow E (n + 1) ⟶ tpow E (n + 1)) = c • x) →
+      (∀ i < n, x ≫ P ◁ ((g n i).asHom : tpow E (n + 1) ⟶ tpow E (n + 1)) = c • x) →
       x ≫ P ◁ pass b n = c ^ n • (x ≫ P ◁ (kap E n).hom) := by
   induction n with
   | zero => intro Z P x _; rw [pow_zero, one_smul]; rfl
@@ -148,7 +148,7 @@ theorem pass_absorb {E : C} {b : E ⊗ E ⟶ E ⊗ E} {g : ∀ n, ℕ → End (t
     have h1 := ih (P := P ⊗ E) (x ≫ (α_ P E (E ⊗ tpow E n)).inv) fun i hi => by
       have := hx (i + 1) (Nat.succ_lt_succ hi)
       rw [hg.succ] at this
-      change x ≫ P ◁ E ◁ (g n i : tpow E (n + 1) ⟶ tpow E (n + 1)) = c • x at this
+      change x ≫ P ◁ E ◁ ((g n i).asHom : tpow E (n + 1) ⟶ tpow E (n + 1)) = c • x at this
       rw [Category.assoc, ← associator_inv_naturality_right, reassoc_of% this, Linear.smul_comp]
     have e : pass b (n + 1) = hd b (tpow E n) ≫ E ◁ pass b n ≫ (α_ E (tpow E n) E).inv := by
       simp [pass, hd]
@@ -163,7 +163,7 @@ theorem pass_absorb {E : C} {b : E ⊗ E ⟶ E ⊗ E} {g : ∀ n, ℕ → End (t
 
 theorem absorb {E : C} {b : E ⊗ E ⟶ E ⊗ E} {g : ∀ n, ℕ → End (tpow E (n + 1))}
     (hg : Cross (R := R) b g) {c : R} (n : ℕ) (x : E ⊗ tpow E n ⟶ E ⊗ tpow E n)
-    (hx : ∀ i < n, x ≫ (g n i : tpow E (n + 1) ⟶ tpow E (n + 1)) = c • x) :
+    (hx : ∀ i < n, x ≫ ((g n i).asHom : tpow E (n + 1) ⟶ tpow E (n + 1)) = c • x) :
     x ≫ pass b n = c ^ n • (x ≫ (kap E n).hom) := by
   have h := pass_absorb hg n (P := 𝟙_ C) (x ≫ (λ_ _).inv) fun i hi => by
     rw [Category.assoc, ← leftUnitor_inv_naturality]

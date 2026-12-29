@@ -43,7 +43,7 @@ theorem fusion_from_simple_fundamental_object {R : Type u} [CommRing R] {C : Typ
     ∀ [Preadditive C] [Linear R C] [F.Additive] [F.Linear R],
       (∀ f g : X ⊗ X ⟶ X ⊗ X, F.map f = F.map g → f = g) →
       ∀ (d : Rˣ) (ev : X ⊗ X ⟶ 𝟙_ C) (coev : 𝟙_ C ⟶ X ⊗ X), coev ≫ ev = (d : R) • 𝟙 (𝟙_ C) →
-        ∃ φ : End (X ⊗ X) ≃ₐ[R] R × R, φ (ev ≫ coev : X ⊗ X ⟶ X ⊗ X) = ((d : R), 0) := by
+        ∃ φ : End (X ⊗ X) ≃ₐ[R] R × R, φ (End.of (ev ≫ coev)) = ((d : R), 0) := by
   have key : ∀ f, endCoeff b (pairImage F X f) = fibreCoeff F X b f := fun f => by
     funext x y
     rw [endCoeff, ← Module.Basis.tensorProduct_apply]

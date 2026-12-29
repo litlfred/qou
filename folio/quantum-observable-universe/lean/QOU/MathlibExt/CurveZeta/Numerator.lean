@@ -25,7 +25,7 @@ variable {K : Type*} [CommRing K]
 
 /-- `-X Q' = N Q`. -/
 def IsLogDeriv (Q N : PowerSeries K) : Prop :=
-  -(PowerSeries.X * PowerSeries.derivative K Q) = N * Q
+  -(PowerSeries.X * PowerSeries.derivative (R := K) Q) = N * Q
 
 theorem IsLogDeriv.mul {Q Q' N N' : PowerSeries K} (h : IsLogDeriv Q N) (h' : IsLogDeriv Q' N') :
     IsLogDeriv (Q * Q') (N + N') := by
@@ -56,7 +56,7 @@ theorem isLogDeriv_one_sub {d : ℕ} (hd : 0 < d) (a : K) :
     rw [mul_sub, mul_one, map_sub, mul_left_comm, PowerSeries.coeff_C_mul,
       PowerSeries.coeff_mul_X_pow']
     simp only [powSeries, PowerSeries.coeff_mk]
-  have h2 : PowerSeries.coeff n (-(PowerSeries.X * PowerSeries.derivative K
+  have h2 : PowerSeries.coeff n (-(PowerSeries.X * PowerSeries.derivative (R := K)
       (1 - PowerSeries.C a * PowerSeries.X ^ d))) = if n = d then (d : K) * a else 0 := by
     cases n with
     | zero => simp [hd.ne]
@@ -93,7 +93,7 @@ theorem isLogDeriv_multiset (s : Multiset K) :
   induction s using Multiset.induction_on with
   | empty =>
     convert isLogDeriv_one (K := K) using 1
-    ext n; simp
+    all_goals ext n; simp
   | cons a s ih =>
     rw [Multiset.map_cons, Multiset.prod_cons]
     have h1 := isLogDeriv_one_sub (K := K) one_pos a
@@ -129,7 +129,7 @@ theorem natDegree_reverse' {Q : ℤ[X]} (h0 : Q.coeff 0 = 1) : Q.reverse.natDegr
     Nat.sub_zero]
 
 theorem card_recipRoots {Q : ℤ[X]} (h0 : Q.coeff 0 = 1)
-    (hs : Splits (RingHom.id K) (Q.reverse.map (Int.castRingHom K))) :
+    (hs : (Q.reverse.map (Int.castRingHom K)).Splits) :
     Multiset.card (recipRoots K Q) = Q.natDegree := by
   rw [recipRoots, splits_iff_card_roots.1 hs, (reverse_monic h0).natDegree_map,
     natDegree_reverse' h0]
@@ -145,9 +145,9 @@ theorem reverse_prod_X_sub_C (s : Multiset K) :
     ext n
     rw [coeff_reverse, natDegree_X_sub_C]
     rcases n with _ | _ | n
-    · simp [revAt]
-    · simp [revAt, coeff_X, coeff_one]
-    · rw [revAt, Function.Embedding.coeFn_mk, if_neg (by omega)]
+    · simp [revAt_zero, coeff_X, coeff_one]
+    · rw [revAt_le le_rfl]; simp [coeff_X, coeff_one]
+    · rw [revAt_eq_self_of_lt (by omega)]
       simp [coeff_X, coeff_one]
 
 theorem reflect_reflect' {R : Type*} [Semiring R] (N : ℕ) (f : R[X]) :
@@ -156,10 +156,10 @@ theorem reflect_reflect' {R : Type*} [Semiring R] (N : ℕ) (f : R[X]) :
 
 /-- **`L = ∏ (1 - α X)`** over the reciprocal roots. -/
 theorem map_eq_prod_recipRoots {Q : ℤ[X]} (h0 : Q.coeff 0 = 1)
-    (hs : Splits (RingHom.id K) (Q.reverse.map (Int.castRingHom K))) :
+    (hs : (Q.reverse.map (Int.castRingHom K)).Splits) :
     Q.map (Int.castRingHom K) = ((recipRoots K Q).map fun a => 1 - C a * X).prod := by
   have hm : (Q.reverse.map (Int.castRingHom K)).Monic := (reverse_monic h0).map _
-  rw [recipRoots, ← reverse_prod_X_sub_C, ← eq_prod_roots_of_monic_of_splits_id hm hs, reverse,
+  rw [recipRoots, ← reverse_prod_X_sub_C, ← hs.eq_prod_roots_of_monic hm, reverse,
     (reverse_monic h0).natDegree_map, natDegree_reverse' h0, reflect_map, reverse, reflect_reflect']
 
 end roots
@@ -172,11 +172,11 @@ variable {K : Type*} [Field K]
 theorem recipRoots_symm {q : ℕ} (hq : (q : K) ≠ 0) {m : ℕ} {Q : ℤ[X]} (h0 : Q.coeff 0 = 1)
     (hdeg : Q.natDegree = 2 * m)
     (hsymm : ∀ n ≤ 2 * m, (q : ℤ) ^ n * Q.coeff (2 * m - n) = (q : ℤ) ^ m * Q.coeff n)
-    (hs : Splits (RingHom.id K) (Q.reverse.map (Int.castRingHom K))) :
+    (hs : (Q.reverse.map (Int.castRingHom K)).Splits) :
     (recipRoots K Q).map (fun a => (q : K) / a) = recipRoots K Q := by
   set s := recipRoots K Q with hsdef
   have hR : Q.reverse.map (Int.castRingHom K) = (s.map fun a => X - C a).prod :=
-    eq_prod_roots_of_monic_of_splits_id ((reverse_monic h0).map _) hs
+    hs.eq_prod_roots_of_monic ((reverse_monic h0).map _)
   have hL := map_eq_prod_recipRoots h0 hs
   have hrc : ∀ n, Q.reverse.coeff n = if n ≤ 2 * m then Q.coeff (2 * m - n) else 0 := fun n => by
     rw [coeff_reverse, hdeg]
@@ -241,7 +241,7 @@ variable {P : Type*} {deg : P → ℕ}
 /-- The logarithmic derivative of the numerator, from `X Z' = N Z`. -/
 theorem isLogDeriv_numer {q δ : ℕ} (hδ : 0 < δ) {Q : ℤ[X]}
     (hQ : (zetaDenom q δ : PowerSeries ℤ) * zetaSeries deg = (Q : PowerSeries ℤ))
-    (hN : PowerSeries.X * PowerSeries.derivative ℤ (zetaSeries deg) =
+    (hN : PowerSeries.X * PowerSeries.derivative (R := ℤ) (zetaSeries deg) =
       PowerSeries.mk (fun r => (pointCount deg r : ℤ)) * zetaSeries deg) :
     IsLogDeriv (Q : PowerSeries ℤ) (powSeries δ 1 + powSeries δ ((q : ℤ) ^ δ) +
       -PowerSeries.mk (fun r => (pointCount deg r : ℤ))) := by
@@ -258,9 +258,9 @@ theorem isLogDeriv_numer {q δ : ℕ} (hδ : 0 < δ) {Q : ℤ[X]}
 /-- **The point counts**: for `r > 0`,
 `N_r = [δ ∣ r] δ (1 + q ^ r) - ∑ α ^ r` over the reciprocal roots `α` of the numerator. -/
 theorem pointCount_eq_sum {K : Type*} [Field K] {q δ : ℕ} (hδ : 0 < δ) {Q : ℤ[X]}
-    (h0 : Q.coeff 0 = 1) (hs : Splits (RingHom.id K) (Q.reverse.map (Int.castRingHom K)))
+    (h0 : Q.coeff 0 = 1) (hs : (Q.reverse.map (Int.castRingHom K)).Splits)
     (hQ : (zetaDenom q δ : PowerSeries ℤ) * zetaSeries deg = (Q : PowerSeries ℤ))
-    (hN : PowerSeries.X * PowerSeries.derivative ℤ (zetaSeries deg) =
+    (hN : PowerSeries.X * PowerSeries.derivative (R := ℤ) (zetaSeries deg) =
       PowerSeries.mk (fun r => (pointCount deg r : ℤ)) * zetaSeries deg)
     {r : ℕ} (hr : 0 < r) :
     (pointCount deg r : K) = (if δ ∣ r then (δ : K) * (1 + (q : K) ^ r) else 0) -

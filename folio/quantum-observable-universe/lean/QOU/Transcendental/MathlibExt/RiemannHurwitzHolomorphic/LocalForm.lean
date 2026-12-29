@@ -124,7 +124,7 @@ theorem exists_local_form [IsManifold 𝓘(ℂ) 1 S] [IsManifold 𝓘(ℂ) 1 Y] 
       have hd' : HasDerivAt (fun w => (w - φ' z) ^ 2 • g w) 0 (φ' z) := by
         have := (((hasDerivAt_id (φ' z)).sub_const (φ' z)).pow 2).smul
           hg.differentiableAt.hasDerivAt
-        simpa using this
+        simpa [Function.comp_def, Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.smul_def] using this
       exact hd.unique (hd'.congr_of_eventuallyEq hgeq)
     · rw [Nat.cast_one, ENat.one_le_iff_ne_zero]
       exact analyticOrderAt_ne_zero.2 ⟨hG0, sub_self _⟩

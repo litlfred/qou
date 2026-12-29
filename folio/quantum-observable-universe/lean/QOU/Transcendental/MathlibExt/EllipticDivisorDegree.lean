@@ -2,6 +2,7 @@ import Mathlib.Analysis.Meromorphic.Divisor
 import Mathlib.Analysis.Meromorphic.Order
 import QOU.Transcendental.Nuclear.MeromorphicSameOrder
 import Mathlib.Analysis.Calculus.LogDeriv
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Algebra.Ring.Periodic

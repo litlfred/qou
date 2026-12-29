@@ -41,7 +41,7 @@ theorem zoneMean_geometric {l : (Fin 3 → ℝ) → ℝ} (hl : Continuous l) (hl
       (Filter.Eventually.of_forall fun _ => hgeo) (integrable_const _)
       (Filter.Eventually.of_forall fun k => by
         have := hasSum_geometric_of_norm_lt_one (hlt k)
-        dsimp only; rw [one_div]; simpa only [mul_pow, mul_comm] using this)
+        (try dsimp only); rw [one_div]; simpa only [mul_pow, mul_comm] using this)
     simp only [integral_mul_const] at h
     simp only [zoneMean]
     rw [← h.tsum_eq, ← tsum_mul_left]

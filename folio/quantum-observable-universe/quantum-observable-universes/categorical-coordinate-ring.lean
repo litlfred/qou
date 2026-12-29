@@ -75,9 +75,9 @@ theorem i_coord_sq_eq_neg_one : (i_coord R)^2 = -1 := by
   -- `AdjoinRoot.root` is a root of the defining polynomial `X^2 + 1`,
   -- so `root^2 + 1 = 0`, hence `root^2 = -1`.
   have h : (i_coord R)^2 + 1 = 0 := by
-    have hmap := AdjoinRoot.isRoot_root (iPoly R)
-    simpa [i_coord, iPoly, Polynomial.IsRoot, AdjoinRoot.aeval_eq,
-      map_add, map_pow] using hmap
+    have hm : AdjoinRoot.mk (iPoly R) (iPoly R) = 0 := AdjoinRoot.mk_self
+    conv_lhs at hm => arg 2; rw [iPoly]
+    simpa [i_coord, map_add, map_pow, map_one, AdjoinRoot.mk_X] using hm
   linear_combination h
 
 /-- The categorical coordinate `q` is a unit in `R[i, q^±¹]`.
@@ -117,9 +117,9 @@ theorem categorical_coordinate_ring_universal
         φ (q_coord R) = qS ∧ φ (i_coord R) = iS := by
   -- `LaurentR R →ₐ[R] S` sending `T 1 ↦ qS`.
   let F : Multiplicative ℤ →* S := (Units.coeHom S).comp (zpowersHom Sˣ qS)
-  let f₁ : LaurentR R →ₐ[R] S := AddMonoidAlgebra.lift R ℤ S F
+  let f₁ : LaurentR R →ₐ[R] S := AddMonoidAlgebra.lift R S ℤ F
   have hf1 : f₁ (T 1) = (qS : S) := by
-    show AddMonoidAlgebra.lift R ℤ S F (Finsupp.single 1 1) = (qS : S)
+    show AddMonoidAlgebra.lift R S ℤ F (AddMonoidAlgebra.single 1 1) = (qS : S)
     rw [AddMonoidAlgebra.lift_single, one_smul]
     simp [F, zpowersHom_apply]
   -- Make `S` a `LaurentR R`-algebra via `f₁`, then `AdjoinRoot.liftHom`.
@@ -128,14 +128,15 @@ theorem categorical_coordinate_ring_universal
     show (Polynomial.aeval iS) (Polynomial.X ^ 2 + 1) = 0
     rw [map_add, map_pow, Polynomial.aeval_X, map_one, hiS]; ring
   have halg : (algebraMap (LaurentR R) S) = f₁.toRingHom := rfl
-  let ψlift : AdjoinRoot (iPoly R) →ₐ[LaurentR R] S := AdjoinRoot.liftHom (iPoly R) iS haeval
+  let ψlift : AdjoinRoot (iPoly R) →ₐ[LaurentR R] S := AdjoinRoot.liftAlgHom (iPoly R) (Algebra.ofId (LaurentR R) S) iS
+    (by first | exact haeval | simpa [Polynomial.aeval_def] using haeval)
   let φ : CategoricalCoordinateRing R →ₐ[R] S := ψlift.restrictScalars R
   have hφq : φ (q_coord R) = (qS : S) := by
     show ψlift (algebraMap (LaurentR R) (CategoricalCoordinateRing R) (T 1)) = qS
     rw [AlgHom.commutes]; rw [halg]; exact hf1
   have hφi : φ (i_coord R) = iS := by
-    show AdjoinRoot.liftHom (iPoly R) iS haeval (AdjoinRoot.root (iPoly R)) = iS
-    exact AdjoinRoot.liftHom_root (f := iPoly R) (hfx := haeval)
+    show ψlift (AdjoinRoot.root (iPoly R)) = iS
+    exact AdjoinRoot.liftAlgHom_root _ _ _ _
   refine ⟨φ, ⟨hφq, hφi⟩, ?_⟩
   rintro ψ ⟨hψq, hψi⟩
   -- `ψ ∘ (algebraMap LaurentR CCR) = f₁`, as `R`-alg homs `LaurentR R → S`.
@@ -144,6 +145,7 @@ theorem categorical_coordinate_ring_universal
     apply MonoidHom.ext_mint
     show ψ (algebraMap (LaurentR R) (CategoricalCoordinateRing R) (T 1)) = f₁ (T 1)
     rw [hf1]; exact hψq
+    all_goals exact Subsingleton.elim _ _
   have hcommx : ∀ x : LaurentR R, ψ (algebraMap (LaurentR R) (CategoricalCoordinateRing R) x) = f₁ x :=
     fun x => DFunLike.congr_fun hcomm x
   -- View `ψ` as a `LaurentR R`-algebra hom, then apply `AdjoinRoot.algHom_ext`.
@@ -155,7 +157,7 @@ theorem categorical_coordinate_ring_universal
   have hψ'lift : ψ' = ψlift := by
     apply AdjoinRoot.algHom_ext
     have h2 : ψlift (AdjoinRoot.root (iPoly R)) = iS :=
-      AdjoinRoot.liftHom_root (f := iPoly R) (hfx := haeval)
+      AdjoinRoot.liftAlgHom_root _ _ _ _
     rw [h2]; exact hψi
   apply AlgHom.ext
   intro x

@@ -7,6 +7,9 @@ import QOU.Transcendental.BraidKnotOctonion.CechSphereComparison.SphereEquivMap
 import Mathlib.GroupTheory.QuotientGroup.Basic
 import QOU.Core.Cech.SimplicialCohomology
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `CechSimplicialComparison`, step 7 of 9: `cechH2EquivSimplicialH2_cechClass`
 

@@ -109,12 +109,14 @@ theorem exists_quaternion : ∃ u : ℍ[R], u ≠ 0 ∧ ∀ x : V R, u * imq x =
     have e1 : imq A * F q = F q * i := average_mul ab aa ki ii q
     have e2 : imq B * F q = F q * j := by
       have := average_mul bc bb ij jj q
-      simp only [F]
-      convert this using 3 <;> abel
+      have hF' : F q = q - (imq B * q * j + imq C * q * k + imq A * q * i) := by
+        simp only [F]; abel
+      rw [hF']; exact this
     have e3 : imq C * F q = F q * k := by
       have := average_mul ca cc jk kk q
-      simp only [F]
-      convert this using 3 <;> abel
+      have hF' : F q = q - (imq C * q * k + imq A * q * i + imq B * q * j) := by
+        simp only [F]; abel
+      rw [hF']; exact this
     have x1 : imq x = x 0 • i + x 1 • j + x 2 • k := by ext <;> simp [imq, i, j, k]
     have x2 : imq (ρ x) = x 0 • imq A + x 1 • imq B + x 2 • imq C := by
       conv_lhs => rw [exp3 x, map_add, map_add, map_smul, map_smul, map_smul]
