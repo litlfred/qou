@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:sm-term-completeness-by-formula</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-sm-term-completeness-by-formula",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:sm-term-completeness-by-formula",
+  "kind": "remark",
+  "title": "Formula by formula",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sm-pair-terms",
+    "papers/quantum-observable-universe/blocks/prop-sm-many-body-terms",
+    "papers/quantum-observable-universe/blocks/prop-sm-grid-terms",
+    "papers/quantum-observable-universe/blocks/rem-sm-fc-assumptions",
+    "papers/quantum-observable-universe/blocks/def-nuclear-isospin",
+    "papers/quantum-observable-universe/blocks/conj-proton-borromean-assembly",
+    "papers/quantum-observable-universe/blocks/rem-alpha-decay-gamow-tunneling",
+    "papers/quantum-observable-universe/blocks/conj-decay-energy-scale",
+    "papers/quantum-observable-universe/blocks/conj-alpha-em-two-loop-bloch-schwinger",
+    "papers/quantum-observable-universe/blocks/alg-tetrahedral-simplicial-nuclear-binding"
+  ],
+  "tags": [
+    "completeness",
+    "mass",
+    "binding",
+    "beta-decay",
+    "alpha-decay",
+    "fine-structure",
+    "running-coupling"
+  ],
+  "text": "sm-term-completeness-by-formula.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-sm-term-completeness-by-formula/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:sm-term-completeness-by-formula</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-sm-term-completeness-by-formula</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:sm-term-completeness-by-formula">en/quantum-observable-universe/#rem:sm-term-completeness-by-formula</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark C.129</span> <strong>Formula by formula.</strong> <strong>How to read the table.</strong> The three results above settle which terms can occur. They do not settle their size. For each formula the table gives the allowed terms, what the formula of this paper has, and what is open.</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Terms that are allowed</th>
+<th>What the formula has</th>
+<th>What is open</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mass of a word</td>
+<td>one term for each sector and each connected set of strands</td>
+<td>for a charged lepton, one pair of strands; for the proton, one term on all three strands, since every pair is unlinked</td>
+<td>the integer <code class="language-math math-inline">12</code> in the <a href="../../../../../en/quantum-observable-universe/#conj:proton-borromean-assembly">proton mass</a> is part of a hypothesis, and the list does not fix it</td>
+</tr>
+<tr>
+<td>Binding of a nucleus</td>
+<td>the electric term on pairs; colour gives no pair term between nucleons, because they are neutral; terms on larger clusters inside a sector</td>
+<td>electric repulsion on pairs, and <a href="../../../../../en/quantum-observable-universe/#alg:tetrahedral-simplicial-nuclear-binding">bonds, triangles, tetrahedra and hinges</a></td>
+<td>the bond uses a fourth label, see below; the cap on bonds for each nucleon couples a nucleon to all its neighbours, so it makes terms on larger clusters that are not listed or bounded</td>
+</tr>
+<tr>
+<td>Beta decay</td>
+<td>two weak steps, one on a quark and one on a lepton</td>
+<td>the <a href="../../../../../en/quantum-observable-universe/#conj:decay-energy-scale">difference of two masses</a> for the energy released</td>
+<td>the size of the weak coupling; along nuclei of equal mass number, the same open terms as binding</td>
+</tr>
+<tr>
+<td>Alpha decay</td>
+<td>the energy released is a difference of three bindings, so it has the terms of binding; outside the nucleus, the electric term on one pair</td>
+<td><a href="../../../../../en/quantum-observable-universe/#rem:alpha-decay-gamow-tunneling">both</a></td>
+<td>the open terms of binding</td>
+</tr>
+<tr>
+<td>Fine-structure constant <code class="language-math math-inline">\alpha</code></td>
+<td>the response of every charged particle, to every order in <code class="language-math math-inline">\alpha</code></td>
+<td><a href="../../../../../en/quantum-observable-universe/#conj:alpha-em-two-loop-bloch-schwinger">terms up to the second order</a></td>
+<td>no bound on the higher orders is known, and on the lattice of <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-named-choice-n64">N64</a> charged matter adds a term that depends on <code class="language-math math-inline">q</code> and that the formula does not have</td>
+</tr>
+<tr>
+<td>Running couplings, one loop</td>
+<td>the sums over the grid</td>
+<td>the <a href="../../../../../en/quantum-observable-universe/#prop:sm-grid-terms">three sums</a></td>
+<td>the weights are quoted from field theory; the grid does not decide the number of generations</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Binding needs a fourth label.</strong> The bond between two nucleons is read in the channels of <a href="../../../../../en/quantum-observable-universe/#def:nuclear-isospin">nuclear isospin</a>. That is the weight of a module <code class="language-math math-inline">F</code>, a second copy of the module of <code class="language-math math-inline">V</code> that is kept separate from it. <a href="../../../../../en/quantum-observable-universe/#rem:sm-fc-assumptions">The table of assumptions</a> says that there are no strands beyond <code class="language-math math-inline">L</code>, <code class="language-math math-inline">V</code> and <code class="language-math math-inline">W</code>. So the completeness of the three sectors does not reach the nuclear bond as it stands. There are two ways to close this. If <code class="language-math math-inline">F</code> is a strand of its own, independent of the other three, the argument for <a href="../../../../../en/quantum-observable-universe/#prop:sm-pair-terms">a pair</a> runs once more and gives one further factor. If <code class="language-math math-inline">F</code> is to be derived from the three strands, the bond must be shown to come from inside the colour-neutral nucleons, because their colour factor alone does nothing to each other. Which of the two holds is open.</p>
+<p><strong>What is assumed throughout.</strong></p>
+<ul>
+<li>The three strands and their independence, as in <a href="../../../../../en/quantum-observable-universe/#rem:sm-fc-assumptions">the table of assumptions</a>.</li>
+<li>For the many-body list, that the quantity adds up over the sectors and over bodies that are apart. For masses this is the named choice <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-named-choice-n18">N18</a>.</li>
+<li>For the pair, that each body is a product of one factor from each sector. A body that is a direct summand of a sum of such products is covered summand by summand, since the double braiding is natural.</li>
+</ul>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/sm-term-completeness-by-formula.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/sm-term-completeness-by-formula.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:sm-term-completeness-by-formula</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Formula by formula</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-sm-pair-terms</li><li>papers/quantum-observable-universe/blocks/prop-sm-many-body-terms</li><li>papers/quantum-observable-universe/blocks/prop-sm-grid-terms</li><li>papers/quantum-observable-universe/blocks/rem-sm-fc-assumptions</li><li>papers/quantum-observable-universe/blocks/def-nuclear-isospin</li><li>papers/quantum-observable-universe/blocks/conj-proton-borromean-assembly</li><li>papers/quantum-observable-universe/blocks/rem-alpha-decay-gamow-tunneling</li><li>papers/quantum-observable-universe/blocks/conj-decay-energy-scale</li><li>papers/quantum-observable-universe/blocks/conj-alpha-em-two-loop-bloch-schwinger</li><li>papers/quantum-observable-universe/blocks/alg-tetrahedral-simplicial-nuclear-binding</li></ul></dd>
+<dt>tags</dt><dd><ul><li>completeness</li><li>mass</li><li>binding</li><li>beta-decay</li><li>alpha-decay</li><li>fine-structure</li><li>running-coupling</li></ul></dd>
+<dt>text</dt><dd>sm-term-completeness-by-formula.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

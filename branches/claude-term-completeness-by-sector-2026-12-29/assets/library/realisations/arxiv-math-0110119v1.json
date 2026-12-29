@@ -1,0 +1,219 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0110119v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-math-0110119v1#lemma:4.1",
+   "kind": "lemma",
+   "number": "4.1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.OrientedSkein.OS.lukac_idempotent_meridian",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/OS/LukacIdempotent.lean",
+      "line": 127
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.OS.LukacIdempotent",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.OS.LukacIdempotent/QOU.OrientedSkein.OS.lukac_idempotent_meridian",
+     "description": {
+      "layer": "L2",
+      "text": "**Lukac's lemma on the closed idempotents.** Let `R` be a commutative ring with units `s` and\n`v`, and let `δ` be the value of a loop, so `(s - s⁻¹) δ = v⁻¹ - v`. For a Young diagram `λ` with at\nleast one cell, `Γ(Q_λ) = c_λ Q_λ`, with\n\n`c_λ = δ + v s⁻¹ ∑_{k=1}^{l(λ)} (s^{2(k - λ_k)} - s^{2k})`.\n\nIn the sum below, the row `k` of the source has the index `k - 1`. For the empty diagram `Q_λ` is\nthe empty picture, and `c_λ = δ` is `lukac_empty_meridian`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "4-6",
+   "section": "The skein C of the annulus",
+   "sectionFile": "sections/sec-003-4-the-skein-c-of-the-annulus.md",
+   "excerpt": {
+    "text": "For any Young diagram λ we have Γ(Qλ) = cλQλ in C+ with the scalar cλ = v−1 −v s −s−1 + vs−1 l(λ) X k=1 (s2(k−λk) −s2k).",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-math-0110119v1/lemma-4-1.png",
+    "page": 5,
+    "width": 914,
+    "height": 448,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
+   }
+  },
+  {
+   "claim": "arxiv-math-0110119v1#theorem:7.2",
+   "kind": "theorem",
+   "number": "7.2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.OrientedSkein.OS.lukac_meridian",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/OS/LukacMeridian.lean",
+      "line": 45
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.OS.LukacMeridian",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.OS.LukacMeridian/QOU.OrientedSkein.OS.lukac_meridian",
+     "description": {
+      "layer": "L2",
+      "text": "**Lukac's theorem on the meridian map.** Let `R` be a commutative ring with units `s` and `v`,\nand let `δ` be the value of a loop, so `(s - s⁻¹) δ = v⁻¹ - v`. Then `Γ(S_λ) = q_λ S_λ`, with\n\n`q_λ = δ + v s⁻¹ ∑_{k=1}^{l(λ)} (s^{2(k - λ_k)} - s^{2k})`.\n\nIn the sum below, the row `k` of the source has the index `k - 1`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "11-17",
+   "section": "Determinantal calculations in C′",
+   "sectionFile": "sections/sec-006-7-determinantal-calculations-in-c.md",
+   "excerpt": {
+    "text": "We have Γ(Sλ) = qλSλ in C+ with the scalar qλ = v−1 −v s −s−1 + vs−1 l(λ) X k=1 (s2(k−λk) −s2k). Proof For any elements α and β of the skein of the annulus C we have (αe)·(βe) = (αβ)e in C′ where e is the identity of C′. Hence Sλe = det(hλi+j−ie)1≤i,j≤l(λ). Similarly eSλ = det(ehλi+j−i)1≤i,j≤l(λ). We denote l(λ) by n from now on. We remark that the closure (eSλ)∧is equal to Sλ with a disjoint circ",
+    "truncated": true,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0110119v1#lemma:3.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2",
+    "pages": "3-4"
+   },
+   {
+    "claim": "arxiv-math-0110119v1#lemma:4.1",
+    "kind": "lemma",
+    "status": "proved",
+    "number": "4.1",
+    "pages": "4-6",
+    "lean": [
+     {
+      "name": "QOU.OrientedSkein.OS.lukac_idempotent_meridian",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.OS.LukacIdempotent/QOU.OrientedSkein.OS.lukac_idempotent_meridian"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0110119v1#lemma:4.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.2",
+    "pages": "4-6"
+   },
+   {
+    "claim": "arxiv-math-0110119v1#lemma:6.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.1",
+    "pages": "8-11"
+   },
+   {
+    "claim": "arxiv-math-0110119v1#lemma:6.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.2",
+    "pages": "8-11"
+   },
+   {
+    "claim": "arxiv-math-0110119v1#corollary:6.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6.3",
+    "pages": "8-11"
+   },
+   {
+    "claim": "arxiv-math-0110119v1#lemma:6.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.4",
+    "pages": "8-11"
+   },
+   {
+    "claim": "arxiv-math-0110119v1#theorem:7.2",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "7.2",
+    "pages": "11-17",
+    "lean": [
+     {
+      "name": "QOU.OrientedSkein.OS.lukac_meridian",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.OS.LukacMeridian/QOU.OrientedSkein.OS.lukac_meridian"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0110119v1#theorem:8.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.1",
+    "pages": "11-17"
+   },
+   {
+    "claim": "arxiv-math-0110119v1#theorem:8.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.1",
+    "pages": "11-17"
+   },
+   {
+    "claim": "arxiv-math-0110119v1#theorem:8.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.2",
+    "pages": "11-17"
+   }
+  ],
+  "tally": {
+   "proved": 2,
+   "none": 9
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 4,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/OS",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/0c24611e6b928dd397547ab9a8b644c75fdccfb1/folio/quantum-observable-universe/lean/BraidKnotOctonion/OS"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/0c24611e6b928dd397547ab9a8b644c75fdccfb1/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/0c24611e6b928dd397547ab9a8b644c75fdccfb1/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Idempotents of the Hecke algebra become Schur functions in the skein of the annulus",
+  "reference": "lukac-2001",
+  "authors": [
+   "Sascha G. Lukac"
+  ],
+  "issued": "2001",
+  "url": "https://arxiv.org/abs/math/0110119"
+ }
+}
