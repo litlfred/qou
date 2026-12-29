@@ -1,4 +1,4 @@
-The [definition of a quantum universe](#def:quantum-universe) takes the Haar integral $\int \colon A \to \mathbf{1}$ as part of the data. Nothing in the other axioms [produces one](#rem:axiom-independence). Before transcription there is no ground ring in which to ask whether a functional is normalised or invariant, so its existence is a hypothesis.
+The [axioms of a quantum universe](#def:quantum-universe) do not [produce](#rem:axiom-independence) an invariant integral $\int \colon A \to \varnothing$, so its existence is a hypothesis. It is part of [axiom W1](#def:quantum-observable-universe) of a quantum observable universe, which does not ask for $\int 1$ to be invertible. An integral with $\int 1 = 1$ is called a normalised or Haar integral.
 
 After transcription the question becomes classical. Let $A$ be a Hopf algebra over a field $k$.
 
@@ -7,4 +7,4 @@ After transcription the question becomes classical. Let $A$ be a Hopf algebra ov
 - For the deformed coordinate Hopf algebras constructed in the next chapter, away from roots of unity of the deformation parameter, $A$ is cosemisimple and the Haar functional exists \cite{klimyk-schmudgen1997}.
 - At a root of unity, the deformed coordinate algebra ceases to be cosemisimple: its comodules include non-split extensions, so there is no normalised Haar integral, and the projection onto the trivial summand is undefined.
 
-So the Haar integral, and the convolution action $\mathrm{act}_X$ built from it, are available away from roots of unity after transcription and fail at roots of unity. Statements that use $\int$ carry this hypothesis. The rules that tie the integral to time need no such hypothesis: for the deformed algebras they hold over every commutative ring, [for every map $A \to \mathbf{1}$](#prop:oq-su2-universal-frame). The [closed-diagram coinvariance](#cor:closed-diagram-frame-coinvariant) does not use it.
+So a normalised integral is available away from roots of unity after transcription and fails at roots of unity. Statements that need one carry this hypothesis. The rules for exchange and time need no such hypothesis: for the deformed algebras they hold over every commutative ring, [for every map $A \to \varnothing$](#prop:oq-su2-universal-frame). The [closed-diagram coinvariance](#cor:closed-diagram-frame-coinvariant) does not use it.

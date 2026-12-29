@@ -15,7 +15,8 @@
   "title": "A loop has one value",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
-    "papers/quantum-observable-universe/blocks/def-snake-identity"
+    "papers/quantum-observable-universe/blocks/def-snake-identity",
+    "papers/quantum-observable-universe/blocks/prop-strands-determine-aether"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-left-trace-equals-right-trace"

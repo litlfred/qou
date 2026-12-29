@@ -1,5 +1,5 @@
 import QOU.Core.GroupAlgebraQuantumUniverse
-import QOU.Core.UniverseFromStrands
+import QOU.Core.UniverseModels
 import MathlibExt.DualQuasiBialgebra.Balanced
 import MathlibExt.DualQuasiBialgebra.Split
 import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
@@ -403,7 +403,7 @@ theorem frame_mul (X Y : Cat R G) : (frame R G).app (X ⊗ Y) = ((frame R G).app
     change _ = (mulM R G).hom (e g ⊗ₜ[R] e k) ⊗ₜ[R] (x ⊗ₜ[R] y)
     rw [mulM_e])
 
-/-! ### The quantum universe and its model -/
+/-! ### The integral, the quantum universe and its model -/
 
 /-- The integral: the coefficient of the identity. -/
 noncomputable def integral : aether R G ⟶ 𝟙_ (Cat R G) := Comod.homMk (haarM R G).hom rfl
@@ -414,19 +414,22 @@ theorem integral_one : MonObj.one (X := aether R G) ≫ integral = 𝟙 (𝟙_ (
     rw [unitM_one, haarM_e, ite_eq_left rfl]))
 
 variable (R G) in
-/-- **Graded modules are a quantum universe**, with `T = 𝟙` and the coefficient of the identity as integral. -/
+/-- **Graded modules are a quantum universe**, with `T = 𝟙`. -/
 noncomputable def strandUniverse : StrandUniverse.{w + 1, w} where
   C := Cat R G
-  time_moves := fun _ => rfl
   A := aether R G
   frame := frame R G
   frame_universal := frame_universal
   frame_comul := frame_comul
   frame_counit := frame_counit
   frame_mul := frame_mul
-  integral := integral
-  integral_left := Comod.Hom.ext (congrArg ModuleCat.Hom.hom (hopfHaar (R := R) (G := G)).haar_left_invariant)
-  integral_unit := by rw [integral_one]; infer_instance
+
+/-- Time stands still, so it moves across every pairing. -/
+theorem time_moves : TimeMoves (Cat R G) := fun _ => rfl
+
+/-- The integral is left-invariant. -/
+theorem integral_left : MathlibExt.TimeSymmetric.LeftInvariant (integral (R := R) (G := G)) :=
+  Comod.Hom.ext (congrArg ModuleCat.Hom.hom (hopfHaar (R := R) (G := G)).haar_left_invariant)
 
 theorem mul_section : ((λ_ (aether R G)).inv ≫ MonObj.one ▷ aether R G) ≫ MonObj.mul = 𝟙 (aether R G) := by
   rw [Category.assoc, MonObj.one_mul, Iso.inv_hom_id]
@@ -443,25 +446,31 @@ noncomputable def unitEnd : R ≃+* End (𝟙_ (Cat R G)) where
     rw [Linear.smul_comp, Category.id_comp, smul_smul, mul_comm]
   map_add' a b := congrArg End.of (add_smul a b (𝟙 (𝟙_ (Cat R G))))
 
+theorem mul_section' : ((λ_ (aether R G)).inv ≫ @MonObj.one _ _ _ (aether R G) _ ▷ aether R G) ≫
+    aetherMul (𝟭 (Cat R G)) (aether R G) = 𝟙 (aether R G) := by
+  have h : aetherMul (𝟭 (Cat R G)) (aether R G) = @MonObj.mul _ _ _ (aether R G) _ := Category.id_comp _
+  rw [h]; exact mul_section
+
 variable (R G) in
 /-- The model over `R` whose transcription functor forgets the degree. -/
-noncomputable def model : QUModel.{w + 1, w, w + 1, w, w} R where
-  base := (strandUniverse R G).toThreeAxiom.toRingFree
+noncomputable def model : UniverseModel.{w + 1, w, w + 1, w, w} R where
+  base := strandUniverse R G
   D := Cat R G
   transcribe := 𝟭 (Cat R G)
   transcribeMonoidal := letI i : (𝟭 (Cat R G)).Monoidal := inferInstance; i
   fibre := Comod.forget (ofBialgebra R (MonoidAlgebra R G))
-  transcribedHopfHaar := (strandUniverse R G).toThreeAxiom.hopfHaar
-  transcribedObjIso := Iso.refl _
   unitEndEquiv := unitEnd R G
-  differentialForms := Comod.kernelFork _ _ mul_section
-  differentialForms_isLimit := Comod.kernelForkIsLimit _ _ mul_section
+  differentialForms := Comod.kernelFork _ _ mul_section'
+  differentialForms_isLimit := Comod.kernelForkIsLimit _ _ mul_section'
 
-theorem hasAugmentation [Nontrivial R] [Nontrivial G] : HasAugmentation (model R G).transcribedHopfHaar := by
+/-- The augmentation ideal is not zero: there is a map from the unit to the aether that the counit kills and that is
+not zero. -/
+theorem hasAugmentation [Nontrivial R] [Nontrivial G] :
+    ∃ d : 𝟙_ (Cat R G) ⟶ aether R G, d ≠ 0 ∧ d ≫ ComonObj.counit = 0 := by
   obtain ⟨g, hg⟩ := exists_ne (1 : G)
   let d : 𝟙_ (Cat R G) ⟶ aether R G := Comod.homMk (LinearMap.toSpanSingleton R (A R G) (e g - e 1)) rfl
   have hd : d.lin (1 : R) = (e g - e 1 : A R G) := one_smul R _
-  refine ⟨_, d, fun h => ?_, ?_⟩
+  refine ⟨d, fun h => ?_, ?_⟩
   · have h1 : (haarM R G).hom (d.lin (1 : R)) = (0 : R) := by rw [h]; exact map_zero _
     rw [hd, map_sub, haarM_e, haarM_e, ite_eq_right hg, ite_eq_left rfl] at h1
     exact one_ne_zero (neg_eq_zero.1 ((zero_sub (1 : R)).symm.trans h1))
@@ -470,18 +479,41 @@ theorem hasAugmentation [Nontrivial R] [Nontrivial G] : HasAugmentation (model R
     rw [hd, map_sub, counitM_e, counitM_e]
     exact sub_self (1 : R)
 
+/-- The aether is not the unit object. -/
+theorem not_iso_unit [Nontrivial R] [Nontrivial G] : IsEmpty (aether R G ≅ 𝟙_ (Cat R G)) := by
+  obtain ⟨d, hd, h0⟩ := hasAugmentation (R := R) (G := G)
+  refine ⟨fun i => hd ?_⟩
+  -- `ε ∘ i⁻¹` has the right inverse `i ∘ η`, and the endomorphisms of the unit object commute
+  let x : 𝟙_ (Cat R G) ⟶ 𝟙_ (Cat R G) := i.inv ≫ ComonObj.counit
+  let y : 𝟙_ (Cat R G) ⟶ 𝟙_ (Cat R G) := MonObj.one ≫ i.hom
+  have hyx : y ≫ x = 𝟙 _ := by
+    change (MonObj.one ≫ i.hom) ≫ i.inv ≫ ComonObj.counit = _
+    rw [Category.assoc, Iso.hom_inv_id_assoc, BimonObj.one_counit]
+  have hxy : x ≫ y = y ≫ x := by
+    have h := congrArg End.asHom ((unitEnd R G).symm.injective (a₁ := End.of x * End.of y) (a₂ := End.of y * End.of x) (by
+      rw [map_mul, map_mul, mul_comm]))
+    exact h.symm
+  rw [hyx] at hxy
+  have h1 : d ≫ i.hom ≫ x = 0 := by
+    change d ≫ i.hom ≫ i.inv ≫ ComonObj.counit = 0
+    rw [Iso.hom_inv_id_assoc, h0]
+  have h2 : d ≫ i.hom = 0 := by
+    rw [← Category.comp_id (d ≫ i.hom), ← hxy, Category.assoc, reassoc_of% h1, Limits.zero_comp]
+  rw [← Category.comp_id d, ← i.hom_inv_id, reassoc_of% h2, Limits.zero_comp]
+
 /-- **Quantum universes exist, with a model over every commutative ring.** The modules graded by a commutative group
-`G` are a quantum universe with aether `R[G]`, and the pair `(C, A)` is the one under the model `model R G`. If `R ≠ 0`
-and `G ≠ 1`, the aether has non-zero augmentation ideal and is not the unit. The causal condition on the model holds. -/
+`G` are a quantum universe with aether `R[G]`, under the model `model R G`. The coefficient of the identity is an
+invariant integral with value `1` on the unit, and time moves across every pairing. If `R ≠ 0` and `G ≠ 1`, the aether
+has non-zero augmentation ideal and is not the unit. The causal condition on the model holds. -/
 theorem exists_strand_universe (R : Type w) [CommRing R] (G : Type) [CommGroup G] [DecidableEq G] :
-    (∃ U : StrandUniverse.{w + 1, w}, U.toThreeAxiom.toRingFree = (model R G).base) ∧
-      (Nontrivial R → Nontrivial G → HasAugmentation (model R G).transcribedHopfHaar ∧
-        IsEmpty ((model R G).transcribedHopfHaar.obj ≅ 𝟙_ (model R G).D)) ∧
-      ∀ (α : Type) [DistribLattice α] [OrderBot α],
-        Nonempty (QUModel.CausalChirality.{w + 1, w, w + 1, w, w, 0, w} (model R G) α) :=
-  ⟨⟨strandUniverse R G, rfl⟩, fun _ _ => ⟨hasAugmentation, hasAugmentation.not_iso_unit fun a b => by
-    apply (unitEnd R G).symm.injective
-    rw [map_mul, map_mul, mul_comm]⟩, fun α _ _ => ⟨.ofRingGluing _ (constVacuum R α 0) fun _ _ _ _ xa _ hab =>
+    (model R G).base = strandUniverse R G ∧ TimeMoves (Cat R G) ∧
+      (∃ I : aether R G ⟶ 𝟙_ (Cat R G), MathlibExt.TimeSymmetric.LeftInvariant I ∧
+        MonObj.one (X := aether R G) ≫ I = 𝟙 (𝟙_ (Cat R G))) ∧
+      (Nontrivial R → Nontrivial G → (∃ d : 𝟙_ (Cat R G) ⟶ aether R G, d ≠ 0 ∧ d ≫ ComonObj.counit = 0) ∧
+        IsEmpty (aether R G ≅ 𝟙_ (Cat R G))) ∧
+      ∀ (α : Type) [DistribLattice α] [OrderBot α], Nonempty (CausalDescent.{0, w} α) :=
+  ⟨rfl, time_moves, ⟨integral, integral_left, integral_one⟩, fun _ _ => ⟨hasAugmentation, not_iso_unit⟩,
+    fun α _ _ => ⟨.ofRingGluing (constVacuum R α 0) fun _ _ _ _ xa _ hab =>
       ⟨xa, ⟨rfl, hab⟩, fun _ hy => hy.1⟩⟩⟩
 
 end QOU.GradedModules
