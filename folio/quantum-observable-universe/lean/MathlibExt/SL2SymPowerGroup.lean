@@ -178,21 +178,28 @@ theorem lin_surj : Function.Surjective lin := by
 set_option maxHeartbeats 1600000 in
 theorem integrates_one : SL2.Integrates (subF 1) (repF 1) := by
   have h2 : (C 2 : MvPolynomial (Fin 3) ℂ) = 2 := map_ofNat C 2
+  have hl : ∀ v, (lin v).1 = v 0 • X 0 + v 1 • X 1 + v 2 • X 2 := fun _ => rfl
+  have hE : ∀ x : Fm 1, ((repF 1).e x).1 = dE x.1 := fun _ => rfl
+  have hF : ∀ x : Fm 1, ((repF 1).f x).1 = dF x.1 := fun _ => rfl
+  have hH : ∀ x : Fm 1, ((repF 1).h x).1 = dH x.1 := fun _ => rfl
+  have hVe : (V 2).e = eV (R := ℂ) 2 := rfl
+  have hVf : (V 2).f = fV (R := ℂ) 2 := rfl
+  have hVh : (V 2).h = hV (R := ℂ) 2 := rfl
+  have hS : ∀ g (x : Fm 1), (subF 1 g x).1 = sub g x.1 := fun _ _ => rfl
   refine integrates_of_surjective (SL2.integrates_repV 2) (φ := lin) lin_surj ⟨?_, ?_, ?_⟩ fun g v => Subtype.ext ?_
   · refine LinearMap.ext fun v => Subtype.ext ?_
-    change (lin (eV 2 v)).1 = dE (v 0 • X 0 + v 1 • X 1 + v 2 • X 2)
-    simp [lin, eV_apply, dE, mkDerivation_X, MvPolynomial.smul_eq_C_mul]
+    rw [LinearMap.comp_apply, LinearMap.comp_apply, hE, hl, hl, hVe]
+    simp [eV_apply, dE, mkDerivation_X, MvPolynomial.smul_eq_C_mul]
     simp only [h2]; ring
   · refine LinearMap.ext fun v => Subtype.ext ?_
-    change (lin (fV 2 v)).1 = dF (v 0 • X 0 + v 1 • X 1 + v 2 • X 2)
-    simp [lin, fV_apply, dF, mkDerivation_X, MvPolynomial.smul_eq_C_mul]
+    rw [LinearMap.comp_apply, LinearMap.comp_apply, hF, hl, hl, hVf]
+    simp [fV_apply, dF, mkDerivation_X, MvPolynomial.smul_eq_C_mul]
     simp only [h2]; ring
   · refine LinearMap.ext fun v => Subtype.ext ?_
-    change (lin (hV 2 v)).1 = dH (v 0 • X 0 + v 1 • X 1 + v 2 • X 2)
-    simp [lin, hV_apply, dH, mkDerivation_X, MvPolynomial.smul_eq_C_mul]
+    rw [LinearMap.comp_apply, LinearMap.comp_apply, hH, hl, hl, hVh]
+    simp [hV_apply, dH, mkDerivation_X, MvPolynomial.smul_eq_C_mul]
     simp only [h2]; ring
-  · change (lin (SL2.repV 2 g v)).1 = sub g (v 0 • X 0 + v 1 • X 1 + v 2 • X 2)
-    rw [repV_two, map_add, map_add, map_smul, map_smul, map_smul, (sub_X g).1, (sub_X g).2.1, (sub_X g).2.2]
+  · rw [hl, hS, hl, repV_two, map_add, map_add, map_smul, map_smul, map_smul, (sub_X g).1, (sub_X g).2.1, (sub_X g).2.2]
     simp [lin, MvPolynomial.smul_eq_C_mul]; ring
 
 /-- Multiplication of forms. -/
