@@ -1,34 +1,9 @@
-import Mathlib.Tactic
+import MathlibContrib.Data.Core.PerLoopPlaneReebClass
 
 /-!
-# The Reeb-plane hypothesis class and its agreement with the fibre-line hypothesis
+# `QOU.Core.PerLoopPlaneReebClass` (import shim)
 
-Moved out of `QOU.Transcendental.MassTheory.PerLoopPlaneReeb` by the per-theorem strangler
-(names and namespace unchanged): the hypothesis class `PerLoopPlaneReeb` (two real equations,
-no instance) and the real-field fact that it meets the fibre-line weights only at `q = 1`.
+This module moved to `MathlibContrib.Data.Core.PerLoopPlaneReebClass` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Core.PerLoopPlaneReebClass` lines keep working.
 -/
-
-namespace QOU.Archimedean
-namespace PerLoopPlane
-
-/-- **Hypothesis (no instance).** The per-loop plane is a Reeb plane: its angular axis is the
-Reeb circle, which carries weight `1` in the corpus q-Laplacian, and its radial axis is not
-rescaled. -/
-class PerLoopPlaneReeb (wAngle wRadial : ℝ) : Prop where
-  angle_is_reeb_weight : wAngle = 1
-  radial_unrescaled : wRadial = 1
-
-/-- The two hypotheses agree only at `q = 1` (for `q > 0`). -/
-theorem reeb_fibreLine_agree_iff {q : ℝ} (hq : 0 < q) :
-    PerLoopPlaneReeb 1 (q⁻¹ ^ 2) ↔ q = 1 := by
-  constructor
-  · intro h
-    have h2 := h.radial_unrescaled
-    have : q ^ 2 = 1 := by
-      rw [inv_pow, inv_eq_one] at h2
-      exact h2
-    nlinarith [sq_nonneg (q - 1), sq_nonneg (q + 1)]
-  · rintro rfl; exact ⟨rfl, by norm_num⟩
-
-end PerLoopPlane
-end QOU.Archimedean

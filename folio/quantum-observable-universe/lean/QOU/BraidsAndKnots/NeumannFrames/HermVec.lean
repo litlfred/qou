@@ -1,15 +1,9 @@
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Fin.VecNotation
+import MathlibContrib.LowDimTopology.BraidsAndKnots.NeumannFrames.HermVec
 
 /-!
-# The Hermitian matrix of a point
+# `QOU.BraidsAndKnots.NeumannFrames.HermVec` (import shim)
+
+This module moved to `MathlibContrib.LowDimTopology.BraidsAndKnots.NeumannFrames.HermVec` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.BraidsAndKnots.NeumannFrames.HermVec` lines keep working.
 -/
-
-set_option autoImplicit false
-
-namespace QOU.HyperbolicVolume.Neumann
-
-/-- A point of the closed upper half space as a vector of the hyperboloid model. -/
-noncomputable def hermVec (p : Fin 3 → ℝ) : ℝ × ℂ × ℝ := (p 0 ^ 2 + p 1 ^ 2 + p 2 ^ 2, ⟨p 0, p 1⟩, 1)
-
-end QOU.HyperbolicVolume.Neumann

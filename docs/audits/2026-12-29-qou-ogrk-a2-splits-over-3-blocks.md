@@ -189,3 +189,120 @@ match blocks of equal weight, so they might reduce weight `w` to finitely many
 families. That has not been tried. A Lean version of the weight-2 certificate is
 possible but not started: the certificates are polynomial-coefficient checks, which
 `norm_num`/`positivity` can in principle replay.
+
+## Addendum 4 — weights 3 and 4, and the large-gap model for every weight
+
+Owner choice 2026-12-29: look for a general argument, literature first.
+
+**Literature.** No prior result on this ordering was found. Searched: the ingested
+library (`library/INDEX.md`, section and OCR text for abacus, 3-core, concave order,
+stochastic domination, majorisation) and the web (Plancherel measure on blocks, cores
+and quotients, Kerov's central limit theorem, core size under Plancherel). The nearest
+items concern the size of the core of a Plancherel-random partition (arXiv 2111.05970)
+and the Murnaghan–Nakayama rule for deflations (library `arxiv-1202.0067v3`); neither
+addresses dimensions within one block.
+
+**Weights 3 and 4 (exact closed form).** `covariance_kernel_a2_block_closed_form.py`
+gives the closed form of a block of any weight. Weight 3 (22 members) matches the exact
+data in all 45 blocks with `n ≤ 45` (V3). Concave order holds in every weight-3 block
+with gaps `x, y ≤ 600` (H9) and every weight-4 block with `x, y ≤ 150` (H10). The
+smallest slack is again on the edge `x = 1`. Negative weight sits on 3 to 5 members at
+weight 3 and on 8 to 13 members (20 different sets) at weight 4. The order of the
+dimensions against the signs takes 82 forms at weight 3, so the weight-2 certificate
+does not carry over cell by cell.
+
+**The large-gap model.** Put the runner tops at `s·(0, a, a + b)` and let `s → ∞`.
+Every linear factor of the closed form is a runner distance, and to leading order
+
+- `f ≈ binom(w; n) · f_{λ⁰} f_{λ¹} f_{λ²} · Π_r g_r^{n_r}`, with `g_r = 1/Π_{r'≠r} |p_r − p_{r'}|`;
+- `D ≈ Σ_r n_r u_r`, with `u_r = (p_r − p̄)²`;
+
+where `n_r = |λ^r|`. So the `f²`-weighted measure on the block becomes
+`Multinomial(w; π)`, `π_r ∝ g_r²`, times an independent Plancherel measure on each
+runner. This was checked against the closed form at `s = 10⁷` (relative error
+`4.5·10⁻⁷`, weight 3). With `P(t) = Π_r (t − p_r)`, `1/g_r = |P'(p_r)| = |3u_r − e|`,
+so the middle runner has the smallest `u` and the largest `g`, and the two outer
+runners have `u` and `1/g` in the same order. In words, a bead that sits further from
+the centre of the three runners both adds more to `D` and adds less to `f`.
+
+- **Weight 1** of the model is then Chebyshev's sum inequality: `u` and `g` are
+  oppositely ordered.
+- **H11** (preregistered): concave order holds strictly in the model for every weight
+  `1 ≤ w ≤ 8` and `a, b ≤ 15` (weight 9 was still running when this was written). On
+  interior rays of the exact blocks the normalised slack falls like `1/s`. That decay is
+  the near-tie of the lowest members inside one bead-count class, not a degenerate
+  inequality.
+- **H12** (preregistered) **FAILS.** Abel summation over the three runners reduces the
+  model to two one-runner statements: (A) beads on the lowest-`g` runner covary
+  negatively with `min(f, t)`, and (B) beads on the highest-`g` runner covary
+  positively. Both held in every case up to weight 3. They fail at weight 4 (6 cases,
+  gaps `(1, 11)` and `(1, 12)` and mirrors) and again at weight 8 with moderate gaps
+  `(7, 6)` and `(9, 11)`. They also fail rarely for arbitrary, non-geometric `g`. So the
+  inequality in the model depends on the `u` values themselves, not only on their
+  order, and this split is not a proof route. The stronger orderings
+  `c_lo ≤ c_mid ≤ c_hi` and "both outer runners `≤ 0`" fail more often (2.4 % and 13 %).
+
+**Still open.** A proof of the model for every weight, which would settle every block
+with both gaps large. The edges, where one gap stays bounded, form a separate limit (two
+runners at a finite gap, the third far away) and carry the smallest slack, which falls
+like `s^{−3w}` along `x = 1`. Probes: `covariance_kernel_a2_weight3_probe.py`,
+`covariance_kernel_a2_large_gap_limit_probe.py`.
+
+## Addendum 5 — an exact one-bead form of the large-gap model
+
+Probe: `covariance_kernel_a2_model_stein_identity_probe.py` (H13, preregistered, PASS:
+exact equality of rationals for `w ≤ 6`, `a, b ≤ 8`, every threshold).
+
+- **Two identities from the runner geometry.** Put `P(t) = Π_r (t − p_r)`. Then
+  `1/g_r = |P'(p_r)|`, `P'` is positive at the outer roots and negative at the middle one,
+  and `Σ_r 1/P'(p_r) = 0` (partial fractions of `1/P`). So **`g_mid = g_a + g_b`**.
+  Also `P'(p_r) = 3u_r − e`, so `D = (we + Y)/3` with `Y = n_a/g_a + n_b/g_b − n_mid/g_mid`.
+- **One-bead step.** The model measure is "beads i.i.d. on the runners with
+  `π_r ∝ g_r²`, then Plancherel growth on each runner". Size-biasing by one bead gives
+  `G(t) = Z_w · w/(3S) · E_{s∼μ_{w−1}}[A_a(s) + A_b(s) − A_mid(s)]`, where
+  `A_r(s) = Σ_L x_L · min(w f(s) x_L, t)` and `x_L = g_r · f_L / ((|λ^r|+1) f_{λ^r})`
+  runs over the Plancherel growth step on runner `r`, so `Σ_L x_L = g_r`.
+
+In words: **one Plancherel growth step on the middle runner must beat the two outer
+runners together**, on average over the weight-`(w−1)` state, and the total masses are
+equal because `g_mid = g_a + g_b`. Weight 1 is immediate, since each step has one
+outcome.
+
+**Why this is not yet a proof.** The map `x ↦ x · min(cx, t)` is superadditive, so
+the inequality would hold state by state if the middle step's masses were always coarser
+than the outer ones. They are not: an empty outer runner has one corner and a large
+middle partition has many, which breaks it. In the exploratory run it also failed with
+the bead counts held fixed, in about 5 to 7 % of (state, threshold) cells for
+`w = 2..5`. So a proof must use the multinomial average over how the beads split between
+runners, not only the Plancherel average. **Still open:** that averaging argument, and
+the edge regime.
+
+## Addendum 6 — weight 3: the edges are proved; the interior does not split into sectors
+
+Certificate: `covariance_kernel_a2_weight3_edge_certificate.py` (prints `CERTIFICATE
+PASSED`, under a minute, sympy).
+
+- **Proved.** Every weight-3 block with one runner gap `x0 ∈ {1, 2, 4, 5}` is in concave
+  order, whatever the other gap. For `y ≥ Y0` (`Y0 = 55, 134, 253, 179`) the order of the
+  22 dimensions and the signs of the 22 weights are fixed, and every inequality needed is
+  a polynomial in `t = y − Y0` with non-negative coefficients, as on the weight-2 edges.
+  The cases below `Y0` are in the exact check H9.
+- **So weight 3 now stands at:** concave order for every block with `min(x, y) ≤ 5` or
+  `max(x, y) ≤ 600`. **Open:** both gaps at least 7 and one above 600.
+- **Why the weight-2 method stops here.** For weight 2 one ordering held on each of two
+  sectors, so two two-variable certificates sufficed. For weight 3:
+  - at leading order (both gaps large, ratio `r = y/x` fixed) the 22 dimensions take only
+    13 distinct values, and the order between them changes at about 32 directions `r`;
+  - the ties are broken by lower-order terms, so a negative-weight member and a
+    positive-weight member change order along curves, not rays. Along `y = c·x` (`--scan`,
+    exact arithmetic) some pairs swap near a fixed `x` (13 to 16), which separate strips
+    `x = x0` could handle, but members 7/19 and 13/17 swap near `x ≈ 8c`, that is on the
+    parabola `y ≈ x²/8`;
+  - a two-variable certificate on the sector `y ≥ 50x`, keeping only what `G` needs (the
+    order of each negative member against each positive one, and free upper bounds for
+    the positive members), fails on exactly those pairs.
+  A complete certificate would need regions bounded by such curves, each with
+  certificates carrying multipliers for the curve constraints, and many more of them in
+  the middle cone. That is a large mechanical job with no new mathematics.
+- **What would make it short:** the averaging argument of Addendum 5 for the large-gap
+  model, plus an explicit error bound from the model to the exact block for large gaps.
