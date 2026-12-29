@@ -22,6 +22,7 @@
     "papers/unital-groebner-bases/blocks/def-admissible-system"
   ],
   "examples": [
+    "papers/quantum-observable-universe/blocks/rem-qou-axioms-notes",
     "papers/quantum-observable-universe/blocks/ex-qou-su2",
     "papers/quantum-observable-universe/blocks/ex-c-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/ex-c-quantum-universe",
