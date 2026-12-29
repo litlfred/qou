@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T20:14:07Z",
- "generatedBy": "preview-index.yml run 52604421944",
+ "generatedAt": "2026-12-29T20:17:03Z",
+ "generatedBy": "preview-index.yml run 52604488847",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,48 @@
  },
  "prs": [
   {
+   "number": 21598,
+   "title": "Target 5: one binding model for light and heavy nuclei (probe, negative)",
+   "stage": "ready",
+   "labels": [],
+   "head": "5d7dabc9797add17a3098912789055e63f621966",
+   "branch": "claude/project-thread-7376v6",
+   "updatedAt": "2026-12-29T20:16:02Z",
+   "createdAt": "2026-12-29T19:26:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu628GiG68GRoZvv4eEzDPhv"
+   }
+  },
+  {
+   "number": 21562,
+   "title": "Recast the N and F tables on the Standard Model axioms; Beyond the Standard Model table and W_R remark",
+   "stage": "draft",
+   "labels": [],
+   "head": "42ab36ff478dc44b935ce9216ee8bc365b7e808d",
+   "branch": "claude/recast-fn-tables-2026-12-29",
+   "updatedAt": "2026-12-29T20:15:04Z",
+   "createdAt": "2026-12-29T17:07:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPet9v896x9YmtucErs"
+   }
+  },
+  {
+   "number": 21601,
+   "title": "Lean split batch 5 + tidy MathlibContrib names with a naming QA audit",
+   "stage": "ready",
+   "labels": [],
+   "head": "265871b7b0c58e0bb2b4b1097ffb239932c1696d",
+   "branch": "claude/project-thread-uk39qm",
+   "updatedAt": "2026-12-29T20:14:14Z",
+   "createdAt": "2026-12-29T19:52:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21597,
    "title": "Isospin: the bond's q is q-isospin; q-Casimir in the bonds (slope not derived)",
    "stage": "merge",
@@ -139,48 +181,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
-   }
-  },
-  {
-   "number": 21601,
-   "title": "Lean split batch 5 + tidy MathlibContrib names with a naming QA audit",
-   "stage": "ready",
-   "labels": [],
-   "head": "65ff0902aa9407d55f151a897eaf2bd7d725ab32",
-   "branch": "claude/project-thread-uk39qm",
-   "updatedAt": "2026-12-29T20:03:27Z",
-   "createdAt": "2026-12-29T19:52:17Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21562,
-   "title": "Recast the N and F tables on the Standard Model axioms; Beyond the Standard Model table and W_R remark",
-   "stage": "draft",
-   "labels": [],
-   "head": "2c49ce5c15891531e8a01c39be3d462fa0af3298",
-   "branch": "claude/recast-fn-tables-2026-12-29",
-   "updatedAt": "2026-12-29T19:47:03Z",
-   "createdAt": "2026-12-29T17:07:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPet9v896x9YmtucErs"
-   }
-  },
-  {
-   "number": 21598,
-   "title": "Target 5: one binding model for light and heavy nuclei (probe, negative)",
-   "stage": "ready",
-   "labels": [],
-   "head": "d3b80500bf51438a16ff302b4b2536eabad6c2b1",
-   "branch": "claude/project-thread-7376v6",
-   "updatedAt": "2026-12-29T19:45:13Z",
-   "createdAt": "2026-12-29T19:26:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu628GiG68GRoZvv4eEzDPhv"
    }
   },
   {
