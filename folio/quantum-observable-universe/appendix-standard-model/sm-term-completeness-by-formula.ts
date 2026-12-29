@@ -8,7 +8,7 @@ export default remark({
     "prop:sm-pair-terms",
     "prop:sm-many-body-terms",
     "prop:sm-grid-terms",
-    "rem:sm-fc-assumptions",
+    "def:standard-model",
     "def:nuclear-isospin",
     "conj:proton-borromean-assembly",
     "conj:muon-lepton-relation",

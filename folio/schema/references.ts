@@ -2249,6 +2249,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Furey 2016 — SM from ℂ⊗𝕆 ──────────────────────────────────
   { id: "furey2016" },
+  { id: "furey2015" },
 
   // ── Hikami 2004 — colored Jones difference equation (torus knots) ──
   { id: "hikami2004torus" },
@@ -4609,6 +4610,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gonzalez-meneses-wiest2004" },
   { id: "birman-gebhardt-gonzalez-meneses2007" },
   { id: "georgi-glashow1974" },
+  { id: "glashow1961" },
+  { id: "bouchiat-iliopoulos-meyer1972" },
+  { id: "sudarshan-marshak1958" },
   { id: "fritzsch-minkowski1975" },
   { id: "slansky1981" },
   { id: "giveon-hall-sarid1991" },

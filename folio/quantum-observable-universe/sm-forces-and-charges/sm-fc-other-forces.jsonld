@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "Other possible forces",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-standard-model-sectors",
+    "papers/quantum-observable-universe/blocks/def-standard-model",
     "papers/quantum-observable-universe/blocks/def-strand-degree",
-    "papers/quantum-observable-universe/blocks/rem-sm-fc-assumptions"
+    "papers/quantum-observable-universe/blocks/rem-sm-axioms-account"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/def-standard-model-sectors",
+  "interprets": "papers/quantum-observable-universe/blocks/def-standard-model",
   "cites": [
     "references/pati-salam1974",
     "references/georgi-glashow1974"

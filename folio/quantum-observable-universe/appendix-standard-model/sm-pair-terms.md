@@ -1,4 +1,4 @@
-*Let $L$, $V$ and $W$ be strands whose [sectors are independent](#prop:sector-independence) in pairs, as for [the three sectors of the Standard Model](#def:standard-model-sectors). Let two bodies be products $X = A \otimes (B \otimes E)$ and $X' = A' \otimes (B' \otimes E')$ with $A, A'$ in $\langle L \rangle$, $B, B'$ in $\langle V \rangle$ and $E, E'$ in $\langle W \rangle$. Write $M(X, X')$ for the double braiding of $X$ with $X'$, that is, for what $X$ does to $X'$ when it goes around it once.*
+*Let $L$, $V$ and $W$ be strands whose [sectors are independent](#prop:sector-independence) in pairs, as for [the strands of the Standard Model](#def:standard-model). Let two bodies be products $X = A \otimes (B \otimes E)$ and $X' = A' \otimes (B' \otimes E')$ with $A, A'$ in $\langle L \rangle$, $B, B'$ in $\langle V \rangle$ and $E, E'$ in $\langle W \rangle$. Write $M(X, X')$ for the double braiding of $X$ with $X'$, that is, for what $X$ does to $X'$ when it goes around it once.*
 
 1. *One factor for each sector. After the factors are sorted by sector,*
 $$

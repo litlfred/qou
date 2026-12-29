@@ -1,6 +1,6 @@
 Let $\mathbf{C}$ be a [quantum observable universe](#def:quantum-observable-universe) in which $V$ and $W$ have [carriers](#def:strand-force). It is *the Standard Model* when it satisfies the following three axioms.
 
-- **S0** *(Strands)* Everything is built from three [independent](#def:independent-strands) strands: a fundamental strand $V$ of degree $2$, a fundamental strand $W$ bigger than $V$, and a line $L$. Each has only scalars as endomorphisms, and none of them comes back after finitely many full turns around itself: $M_{Y,Y}^{\,n} \neq \mathrm{id}$ for $Y = L, V, W$ and every $n \ge 1$.
+- **S0** *(Strands)* Everything is built from three [independent](#def:independent-strands) [elementary](#def:elementary-strand) strands: a fundamental strand $V$ of degree $2$, a fundamental strand $W$ bigger than $V$, and a line $L$.
 - **S1** *(Matter, after Furey)* A strand of $W$ carries $x$ units of $L$ and a strand of $V$ carries $y$ units, where the whole numbers $x$ and $y$ are not both zero. The left-handed matter of one generation is
 $$
   \Lambda^i W \otimes \Lambda^j V \otimes L^{\otimes (ix + jy)}, \qquad 0 \le i \le 3, \quad 0 \le j \le 2, \quad i + j \text{ even},

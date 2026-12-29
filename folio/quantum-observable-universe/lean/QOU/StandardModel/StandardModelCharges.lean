@@ -1,5 +1,6 @@
 import QOU.StandardModel.StrandGrid
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.TFAE
 import Mathlib.Tactic.FinCases
 import Mathlib.Algebra.BigOperators.Fin
 
@@ -14,6 +15,7 @@ charge `i a + j b`. Three `W` and two `V` together carry `3 a + 2 b`.
   when `3 a + 2 b = 0`.
 * `one_higgs_iff`: one doublet and its dual give all four mass pairs exactly when `3 a + 2 b = 0`.
 * `charges_of_neutral`: then `(a, b) = k (-2, 3)`.
+* `charges_fixed`: these conditions are equivalent.
 * `handedness`: every matter position has a partner in a mass pair, and in each pair exactly one of the
   two is a weak doublet. The only matter state that is its own antiparticle is the one at `(0, 0)`.
 -/
@@ -90,6 +92,23 @@ theorem one_higgs_iff (a b : ℤ) (hb : b ≠ 0) :
 /-- The charges are the hypercharges up to one whole number: `-1/3` and `1/2` in units of `1/6`. -/
 theorem charges_of_neutral {a b : ℤ} (h : 3 * a + 2 * b = 0) : ∃ k : ℤ, a = -2 * k ∧ b = 3 * k :=
   ⟨a + b, by omega, by omega⟩
+
+/-- **What fixes the charges.** The other half is the antimatter, three `W` and two `V` are neutral together, the
+charges of the sixteen states add up to zero, and the charges are `k (-2, 3)`: these four are equivalent. If `V`
+carries charge, one Higgs doublet is enough exactly then. -/
+theorem charges_fixed (a b : ℤ) :
+    List.TFAE [∀ p, Matter p → ∃ p', ¬ Matter p' ∧ kind a b p' = dualKind a b p,
+      3 * a + 2 * b = 0,
+      (∑ p : Position, if Matter p then (size p : ℤ) * charge a b p else 0) = 0,
+      ∃ k : ℤ, a = -2 * k ∧ b = 3 * k] ∧
+    (b ≠ 0 → ((∃ h : ℤ, ∀ p p' : Position, Matter p → Matter p' → ColourFree p p' → Doublet p p' →
+      charge a b p + charge a b p' = h ∨ charge a b p + charge a b p' = -h) ↔ 3 * a + 2 * b = 0)) := by
+  refine ⟨?_, one_higgs_iff a b⟩
+  tfae_have 1 ↔ 2 := antiparticles_iff a b
+  tfae_have 2 ↔ 3 := by rw [(anomalies a b).1]; omega
+  tfae_have 2 → 4 := charges_of_neutral
+  tfae_have 4 → 2 := by rintro ⟨k, rfl, rfl⟩; ring
+  tfae_finish
 
 /-- **Left and right.** Every matter position has a partner with which it forms a mass pair, and in every
 mass pair exactly one of the two is a weak doublet. If the charges are not zero, the only matter state whose

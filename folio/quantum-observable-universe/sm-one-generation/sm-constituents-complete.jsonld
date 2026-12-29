@@ -12,13 +12,16 @@
   ],
   "label": "prop:sm-constituents-complete",
   "kind": "proposition",
-  "title": "Completeness of the constituents, given the strands",
+  "title": "Completeness of the constituents of the Standard Model",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-standard-model-sectors",
+    "papers/quantum-observable-universe/blocks/def-standard-model",
     "papers/quantum-observable-universe/blocks/def-exterior-states",
     "papers/quantum-observable-universe/blocks/prop-phase-or-force",
     "papers/quantum-observable-universe/blocks/prop-sector-independence",
-    "papers/quantum-observable-universe/blocks/prop-raising-maps"
+    "papers/quantum-observable-universe/blocks/prop-raising-maps",
+    "papers/quantum-observable-universe/blocks/prop-sm-charge",
+    "papers/quantum-observable-universe/blocks/prop-elementary-strand-force",
+    "papers/quantum-observable-universe/blocks/prop-independent-strands-meet"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-sm-constituents-complete"
@@ -30,7 +33,7 @@
     "one-generation",
     "exterior-power"
   ],
-  "leanRef": "qou:QOU.StandardModel.StrandGrid.constituents_complete",
+  "leanRef": "qou:QOU.StandardModel.Axioms.complete",
   "text": "sm-constituents-complete.md",
   "provenance": "authored"
 }
