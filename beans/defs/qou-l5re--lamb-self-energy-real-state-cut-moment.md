@@ -2,7 +2,7 @@
 # qou-l5re
 $schema: bean/1.0.0
 title: "Conjecture conj:lamb-self-energy-real-state: prove or refute the real-state cut moment 768 K = pi (95 + 192 ln 2)"
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - compute-accuracy
     - conjecture-tracking
 created_at: 2026-12-27T16:40:00Z
-updated_at: 2026-12-27T16:40:00Z
+updated_at: 2026-12-29T18:38:48Z
 ---
 
 Tracks the open conjecture `conj:lamb-self-energy-real-state`
@@ -34,3 +34,6 @@ What would close it:
 Premises named, not derived: R-a on-shell states with two-body phase space, R-b Cutkosky cut rule,
 R-c analyticity of L in the virtuality with one subtraction, R-d the skeleton integral
 (EGS 2001 eqs. 66-67), R-e the S-state reduction at n = 2.
+
+## 2026-12-29 — moment of the literature cut proved exact (PR 21581, issue 21580)
+Thread "Close the Lamb shift and Balmer accuracy gap". The literature cut g_lit = -Im R(-t+i0)/pi has a closed form (arctangents, square roots, no logs), and Int (g_lit - (2/3)t/(1+t)) t^(-5/2) dt = pi(95 + 192 ln 2)/768 exactly (docs/audits/2026-12-29-lamb-real-state-moment-exact.md; stage5_exact_moment.py, allPassed). The conjecture now reduces to the pointwise identity g_real = g_lit, still numerical. Next: closed-form evaluation of the stage-3 two-body phase-space integrals. Stays open (rule 13a).
