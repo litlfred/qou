@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T22:13:23Z",
- "generatedBy": "preview-index.yml run 52624480377",
+ "generatedAt": "2026-12-29T22:18:12Z",
+ "generatedBy": "preview-index.yml run 52625686367",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,36 @@
  },
  "prs": [
   {
+   "number": 21618,
+   "title": "Exact error of the corrections to the electric strength after n orders",
+   "stage": "draft",
+   "labels": [],
+   "head": "150b12e9495c68315afced6eb59060b3bdeac82b",
+   "branch": "claude/fine-structure-error-formula-2026-12-29",
+   "updatedAt": "2026-12-29T22:15:42Z",
+   "createdAt": "2026-12-29T21:35:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM8N272mGdNrs6aRfjhEsmKA"
+   }
+  },
+  {
+   "number": 21627,
+   "title": "MEQOU split step 2: cut 108 uncited cross-volume uses links",
+   "stage": "ready",
+   "labels": [],
+   "head": "788ac1d3c496c34a6f9d7ee72757b4a7f8a70791",
+   "branch": "claude/meqou-detangle-2026-12-29",
+   "updatedAt": "2026-12-29T22:14:42Z",
+   "createdAt": "2026-12-29T22:14:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuCLUXQXrfzmVenvGHZmjakE"
+   }
+  },
+  {
    "number": 21624,
    "title": "RT-3 rank 3: split eight bundled results",
    "stage": "ready",
@@ -120,21 +150,6 @@
    "createdAt": "2026-12-29T22:03:31Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21618,
-   "title": "Exact error of the corrections to the electric strength after n orders",
-   "stage": "draft",
-   "labels": [],
-   "head": "b8eaae16bee729f23869f82370fe76f4d16c7a7a",
-   "branch": "claude/fine-structure-error-formula-2026-12-29",
-   "updatedAt": "2026-12-29T22:07:52Z",
-   "createdAt": "2026-12-29T21:35:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM8N272mGdNrs6aRfjhEsmKA"
-   }
   },
   {
    "number": 21606,
