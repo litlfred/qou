@@ -261,6 +261,8 @@ export default chapter({
         "sm-grid-terms-proof",
         "sm-isospin-from-strands",
         "sm-isospin-from-strands-proof",
+        "sm-isospin-from-colour",
+        "sm-isospin-from-colour-proof",
         "sm-term-completeness-by-formula",
       ],
     }),

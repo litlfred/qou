@@ -4,12 +4,12 @@ import Mathlib.Tactic.NoncommRing
 /-!
 # Isospin from colour alone
 
-Two quarks that carry the same colour strand cannot be told apart by colour. The operators on two such
-labels that respect the exchange of the labels commute with ordinary raising, which is the raising operator
-at `q = 1`.
+Colour cannot tell two flavours apart. A symmetry under all linear changes of the two flavours contains
+ordinary raising, which is the raising operator at `q = 1`. This file compares the bond with it.
 
 * `classical_leaves_two`: with ordinary raising, the charge-keeping operators are the multiples of the
-  identity plus multiples of the bond at `q = 1`, and that bond is one minus the exchange.
+  identity plus multiples of the bond at `q = 1`, and that bond is one minus the exchange of the two
+  nucleons.
 * `bond_classical_iff`: the bond at `q` commutes with ordinary raising exactly when `q = 1`.
 * `bond_split`: the bond at `q` is the bond at `1` plus a part on the diagonal, `q - 1` on `pn` and
   `q⁻¹ - 1` on `np`.
@@ -17,7 +17,8 @@ at `q = 1`.
   on the order, but the sum commutes with ordinary raising exactly when `(q - 1) ^ 2 = 0`.
 * `pair_twist`, `twist_invertible`: for one pair a change of basis of `pn` and `np` turns the bond at `q`
   into the bond at `1` times `[2] / 2`.
-* `no_common_twist`: for two bonds that share a nucleon no change of basis does this for both, unless
+* `row_relations`: two neighbouring bonds in a row of three nucleons satisfy `e e = [2] e` and `e e' e = e`.
+* `no_common_twist`: for two bonds with these relations no change of basis does this for both, unless
   `[2] ^ 2 = 4`.
 -/
 
@@ -31,7 +32,7 @@ open QOU.StandardModel.IsospinFromStrands
 
 variable {R : Type*} [CommRing R]
 
-/-- The exchange of the two labels. -/
+/-- The exchange of the two nucleons: it swaps `pn` and `np` and fixes `pp` and `nn`. -/
 def exchange (s t : Two) : R := if s = t.swap then 1 else 0
 
 /-- At `q = 1` the bond is one minus the exchange. -/
@@ -144,7 +145,7 @@ theorem twist_invertible {q u : R} (hu : u * (2 * (1 + q ^ 2)) = 1) (s t : Two) 
     | ring1
     | linear_combination hu
 
-/-- **Two bonds that share a nucleon.** Let `e₁, e₂` satisfy the relations of neighbouring bonds with loop
+/-- **Two neighbouring bonds.** Let `e₁, e₂` satisfy the relations of neighbouring bonds with loop
 value `d`, and `f₁, f₂` those with loop value `2`. If one invertible `T` carries both `f`s to the `e`s up to
 one factor `c`, then `d ^ 2 = 4`, as long as no nonzero scalar kills `e₁`. -/
 theorem no_common_twist {A : Type*} [Ring A] [Algebra R A] {d c : R} {e₁ e₂ f₁ f₂ T T' : A}
@@ -173,5 +174,70 @@ theorem no_common_twist {A : Type*} [Ring A] [Algebra R A] {d c : R} {e₁ e₂ 
   have a' : d - 2 * c = 0 := free _ (by rw [sub_smul, a, sub_self])
   have b' : 1 - c ^ 2 = 0 := free _ (by rw [sub_smul, one_smul, ← b, sub_self])
   linear_combination (d + 2 * c) * a' - 4 * b'
+
+/-- A state of three nucleons in a row. -/
+abbrev Three := Bool × Bool × Bool
+
+/-- The bond of the first two nucleons in a row of three. -/
+def bondLeft (q q' : R) (s t : Three) : R :=
+  if s.2.2 = t.2.2 then bond q q' (s.1, s.2.1) (t.1, t.2.1) else 0
+
+/-- The bond of the last two nucleons in a row of three. -/
+def bondRight (q q' : R) (s t : Three) : R := if s.1 = t.1 then bond q q' s.2 t.2 else 0
+
+/-- Composition of operators on three nucleons. -/
+def comp3 (k l : Three → Three → R) (s t : Three) : R := ∑ r, k s r * l r t
+
+set_option maxHeartbeats 1000000 in
+-- 64 entries, each a sum over 64 pairs of states
+/-- **The relations of neighbouring bonds in a row of three nucleons.** -/
+theorem row_relations {q q' : R} (hq : q * q' = 1) :
+    (∀ s t, comp3 (bondLeft q q') (bondLeft q q') s t = (q + q') * bondLeft q q' s t) ∧
+      ∀ s t, comp3 (comp3 (bondLeft q q') (bondRight q q')) (bondLeft q q') s t
+        = bondLeft q q' s t := by
+  have flat : ∀ g : Three → R, ∑ r, g r
+      = g (true, true, true) + g (true, true, false) + (g (true, false, true) + g (true, false, false))
+        + (g (false, true, true) + g (false, true, false)
+          + (g (false, false, true) + g (false, false, false))) := by
+    intro g; simp only [Fintype.sum_prod_type, Fintype.sum_bool]
+  constructor
+  · rintro ⟨_ | _, _ | _, _ | _⟩ ⟨_ | _, _ | _, _ | _⟩ <;>
+      simp only [comp3, flat, bondLeft, bond, ite_true, ite_false, reduceCtorEq] <;>
+      first
+        | ring1
+        | linear_combination hq
+        | linear_combination -hq
+  · rintro ⟨_ | _, _ | _, _ | _⟩ ⟨_ | _, _ | _, _ | _⟩ <;>
+      simp only [comp3, flat, bondLeft, bondRight, bond, ite_true, ite_false, reduceCtorEq] <;>
+      first
+        | ring1
+        | linear_combination hq
+        | linear_combination -hq
+        | linear_combination q * hq
+        | linear_combination q' * hq
+
+/-- **Isospin from colour, and the `q` of the bond.** Ordinary isospin leaves the identity and the exchange;
+the bond at `q` keeps it only at `q = 1`, and the bond added over both orders only when `(q - 1) ^ 2 = 0`;
+for one pair an invertible change of basis turns the bond at `q` into `[2] / 2` times the bond at `1`; for
+two neighbouring bonds in a row of three nucleons, whose relations are the last conjunct but one, there is
+none unless `[2] ^ 2 = 4`. -/
+theorem isospin_from_colour (h2 : IsLeftRegular ((1 : R) + 1)) {q q' : R} (hq : q * q' = 1) :
+    (∀ k : Two → Two → R, KeepsCharge k → (comp k (raise 1 1) = comp (raise 1 1) k ↔
+      ∃ a b : R, ∀ s t, k s t = (if s = t then a else 0) + b * exchange s t)) ∧
+    (comp (bond q q') (raise 1 1) = comp (raise 1 1) (bond q q') ↔ q = 1) ∧
+    (comp (bothOrders q q') (raise 1 1) = comp (raise 1 1) (bothOrders q q') ↔ (q - 1) ^ 2 = 0) ∧
+    ((∀ s t, 2 * comp (bond q q') (twist q) s t = (q + q') * comp (twist q) (bond 1 1) s t) ∧
+      ∀ u : R, u * (2 * (1 + q ^ 2)) = 1 →
+        ∀ s t, comp (twist q) (twistInv q u) s t = if s = t then 1 else 0) ∧
+    ((∀ s t, comp3 (bondLeft q q') (bondLeft q q') s t = (q + q') * bondLeft q q' s t) ∧
+      ∀ s t, comp3 (comp3 (bondLeft q q') (bondRight q q')) (bondLeft q q') s t
+        = bondLeft q q' s t) ∧
+    ∀ {A : Type*} [Ring A] [Algebra R A] {c : R} {e₁ e₂ f₁ f₂ T T' : A}, T' * T = 1 →
+      e₁ * e₁ = (q + q') • e₁ → e₁ * e₂ * e₁ = e₁ → f₁ * f₁ = (2 : R) • f₁ → f₁ * f₂ * f₁ = f₁ →
+      e₁ = c • (T * f₁ * T') → e₂ = c • (T * f₂ * T') → (∀ r : R, r • e₁ = 0 → r = 0) →
+        (q + q') ^ 2 = 4 :=
+  ⟨fun _ hk => classical_leaves_two h2 hk, bond_classical_iff hq, averaged_classical_iff hq,
+    ⟨pair_twist hq, fun _ hu => twist_invertible hu⟩, row_relations hq,
+    fun hT he he' hf hf' h₁ h₂ free => no_common_twist hT he he' hf hf' h₁ h₂ free⟩
 
 end QOU.StandardModel.IsospinFromColour
