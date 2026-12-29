@@ -2,7 +2,7 @@
 # qou-3eqp
 $schema: bean/1.0.0
 title: 'Leitner2005.Thesis DistWeakFamily and DistIntegration fail to build on main'
-status: todo
+status: in-progress
 type: bug
 priority: high
 tags:
@@ -24,3 +24,6 @@ The Leitner2005 lake cache cannot be seeded until these build.
 ## Done when
 
 `lake build` (or lean-direct with `-DautoImplicit=false`) of both modules exits 0 on main with no sorryAx, statements unchanged, and the lake-cache-refresh leitner2005 job seeds.
+
+## 2026-12-29 08:2xZ claimed
+Claimed by thread "Drain work items on epics" (session_01VQDpPgC7vfZYWKm3GpA2b3). Still failing on main: lake-cache-refresh run 52238607731 (06:20Z Dec 28), same errors plus DistIntegration.lean:703. Fix goes on a branch; Lean merges wait for the 4.35 port.
