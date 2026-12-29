@@ -68,6 +68,7 @@
 #   relink     (site) the papers' own links the page cannot serve: a block's
 #              .md -> its anchor, an image or simulator copied in, any other
 #              repository file -> GitHub at this commit (site-extras.py --relink).
+#              Then the figure pictures and the simulators' side panel (--figures).
 #   simulations (site) the double-slit simulation, /en/simulations/double-slit/:
 #              a page plus facts.json, the values it needs read from the
 #              library entry's tables (scripts/build-double-slit-sim.py); and
@@ -382,6 +383,9 @@ papers)
   ;;
 relink)
   python3 -I scripts/site-extras.py --relink "$DIR"
+  # The pictures of the figure blocks, and the simulators in a side panel
+  # (owner, 2026-12-27, issue #20815).
+  python3 -I scripts/site-extras.py --figures "$DIR"
   ;;
 rust-api)
   # Owner, 2026-12-03: the Rust library's API rendered and linked from the

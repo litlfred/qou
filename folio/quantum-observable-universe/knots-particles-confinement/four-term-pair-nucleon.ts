@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:four-term-pair-nucleon",
   renamedFrom: ["prop:four-term-pair-nucleon"],
-  lean: { ref: "qou:QOU.Confinement.four_term_pair_nucleon", validation: "not_checked" },
+  tracking: ["qou-0ho8"],
   title: "Nucleon derivation from 4-term photon pair production",
   tags: [
     "pair-production",
@@ -16,10 +16,17 @@ export default conjecture({
     "derivation",
   ],
   uses: [
+    "prop:nucleon-word-characters",
     "def:quark-antiquark-production",
     "prop:confinement-operator-selection",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-27",
+      body:
+        "The character values and the Lean reference moved to prop:nucleon-word-characters (owner card 2026-12-27 19:46Z, \"All three as proposed\"; bean qou-prop3b). This conjecture keeps the claim that three photon pair productions derive the proton and neutron words, with the flavours as input and chi_(2,1) open.",
+    },
     {
       kind: "status",
       date: "2026-12-19",

@@ -9,10 +9,11 @@ export default proposition({
   title: "Three colour strands from complex colour and a weak doublet",
   uses: ["prop:strand-count-from-bring", "prop:hypercharge-sign-is-bring-orientation"],
   lean: {
-    ref: "qou:QOU.StandardModel.ColourCount.colour_weak_split",
+    ref: "qou:QOU.StandardModel.ColourCount.colour_strand_count_every_item",
   },
   tags: ["appendix", "standard-model", "key-result"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.StandardModel.ColourCount.colour_strand_count_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21205." },
     {
       kind: "status",
       date: "2026-11-28",

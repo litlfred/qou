@@ -143,4 +143,35 @@ theorem maximum_principle (S : Subsemiring R) (c : V → V → R) (φ : V → R)
   rw [this]
   exact sum_mem fun y _ => mul_mem (hw y) (hM y)
 
+/-- **The variational principles of a network over a commutative ring.** A cone `S` is a
+subsemiring; no order is used.
+1. Tellegen's theorem, and the vanishing of the total power without sources.
+2. Thomson's principle: the energy splits, and the excess lies in a cone with the resistances and
+   the squares.
+3. Rayleigh's variation formula.
+4. The mean-value property, and the maximum principle for a cone with the weights. -/
+theorem vacuum_network_principles (c : V → V → R) (hc : ∀ x y, c y x = c x y) :
+    (∀ θ : V → V → R, (∀ x y, θ y x = -θ x y) → ∀ φ : V → R,
+      ∑ x, ∑ y, θ x y * (φ x - φ y) = 2 * ∑ x, φ x * div θ x ∧
+      ((∀ x, div θ x = 0) → ∑ x, ∑ y, θ x y * (φ x - φ y) = 0)) ∧
+    (∀ (r : V → V → R) (φ : V → R) (η : V → V → R), (∀ x y, η y x = -η x y) →
+      (∀ x, div η x = 0) → (∀ x y, r x y * c x y * η x y = η x y) →
+      energy r (fun x y => cur c φ x y + η x y) = energy r (cur c φ) + energy r η ∧
+      ∀ S : Subsemiring R, (∀ a : R, a ^ 2 ∈ S) → (∀ x y, r x y ∈ S) →
+        energy r (fun x y => cur c φ x y + η x y) - energy r (cur c φ) ∈ S) ∧
+    (∀ c' : V → V → R, (∀ x y, c' y x = c' x y) → ∀ φ φ' J : V → R,
+      (∀ x, lap c φ x = J x) → (∀ x, lap c' φ' x = J x) →
+      2 * (∑ x, φ' x * J x - ∑ x, φ x * J x)
+        = ∑ x, ∑ y, (c x y - c' x y) * (φ x - φ y) * (φ' x - φ' y)) ∧
+    ∀ (φ : V → R) (v : V) (d : R), (∑ y, c v y) * d = 1 → lap c φ v = 0 →
+      φ v = ∑ y, (c v y * d) * φ y ∧ ∑ y, c v y * d = 1 ∧
+      ∀ (S : Subsemiring R) (M : R), (∀ y, c v y * d ∈ S) → (∀ y, M - φ y ∈ S) →
+        M - φ v ∈ S :=
+  ⟨fun θ hθ φ => ⟨tellegen θ hθ φ, fun h => tellegen_closed θ hθ h φ⟩,
+    fun r φ η hη hdiv hrc => ⟨thomson_split c r φ η hη hdiv hrc, fun S hsq hr =>
+      thomson_min S hsq c r hr φ η hη hdiv hrc⟩,
+    fun c' hc' φ φ' J h h' => rayleigh_variation c c' hc hc' φ φ' J h h',
+    fun φ v d hd hv => ⟨(mean_value c φ v d hd hv).1, (mean_value c φ v d hd hv).2,
+      fun S M hw hM => maximum_principle S c φ v d M hd hv hw hM⟩⟩
+
 end MathlibExt.Electrical.VacuumPrinciples

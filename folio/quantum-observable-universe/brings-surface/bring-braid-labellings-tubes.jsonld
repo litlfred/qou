@@ -27,7 +27,7 @@
     "orbifold",
     "cabling"
   ],
-  "leanRef": "qou:QOU.BringsSurface.BringBraidLabellings.exists_nonabelian",
+  "leanRef": "qou:QOU.BringsSurface.BringBraidLabellings.bring_braid_labellings_tubes_every_item",
   "text": "bring-braid-labellings-tubes.md",
   "provenance": "authored"
 }

@@ -9,6 +9,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
+    "prop:diagram-fold-fixed-subgroup",
     "prop:type-b-folding-half-twist",
     "prop:cpt-d6-d7-d8-closure",
     "conj:c-from-color-flavor-swap",
@@ -25,6 +26,11 @@ export default conjecture({
     "lusztig2003",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-28",
+      body: "Bean qou-lodm: `TypeBFoldingCpt` has an instance, `TypeBFold.instTypeBFoldingCpt`: type A_{n-1}, any nonzero commutative ring, any h in T_i T_i = h T_i + 1, any n. The general fold is in `HeckeTemperleyLieb/DiagramFold.lean`: any Coxeter system, any symmetry of its diagram, unequal parameters; it permutes the basis T_w (`fold_Tw`), and an element is fixed exactly when its coordinates are constant on orbits (`fold_eq_self_iff`). The class does not state the C·P·T reading, so the block stays a conjecture.",
+    },
     {
       kind: "status",
       date: "2026-12-15",

@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-temperley-lieb-comodule-maps"
   ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLRectFibre.temperley_lieb_comodule_maps_every_item",
   "leanVerified": true,
   "text": "temperley-lieb-comodule-maps-proof.md",
   "provenance": "authored"

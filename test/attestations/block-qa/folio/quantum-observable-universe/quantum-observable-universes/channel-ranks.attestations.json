@@ -39,6 +39,38 @@
         },
         "reviewed_tree": "9e756c7864f884a71e14a8fb09b5fe76abdadb66",
         "evidence": "Items 1 to 3 and the example are unchanged and match channel_ranks. Only the sentence on every rank changed: it now links prop:fibre-functors-from-forms (exists_fibre_complex, exists_fibre_of_root) in place of a citation, and names the crossing of the Temperley-Lieb category."
+      },
+      {
+        "field_hash": {
+          "md": "f7bbcd673866",
+          "ts": "be9480cd628f",
+          "lean": "75975b69def0",
+          "lean_statement": "80bf3bf8e1ad"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:voice-restale-review-2026-12-27b",
+          "version": "v1"
+        },
+        "reviewed_tree": "47b0c70d40eef97ab31625736124e03038c8b75b",
+        "evidence": "Voice-only edit on top of current main text; statement, proof and Lean unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "f7bbcd673866",
+          "ts": "096694cbab66",
+          "lean": "19f259ee1a27",
+          "lean_statement": "7b5eb45b8077"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e70d73ba12093ec851a62b91bf966875cc2e914a",
+        "evidence": "Read the page, its proof and the Lean theorem named by lean.ref side by side on 2026-12-28 (issue 21150): the theorem is one conjunction with a conjunct for each item of the statement, under the hypotheses the page states; the proof in the text uses the same steps as the Lean proof. Axioms propext, Classical.choice, Quot.sound at most."
       }
     ]
   }

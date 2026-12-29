@@ -54,6 +54,38 @@
         },
         "reviewed_tree": "59749df80a21127d9d270b6860510c09164a5092",
         "evidence": "Item 1 names the two classes by their tetrahedra (link to prop:five-two-four-ideal-tetrahedra) instead of 'layered'; formulas unchanged and equal to five_two_comparison_statement: 2[theta]+2[eps] = 3[y]+2([y]+[1-y]), 6([y]+[1-y])=0; items 2, 3 unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "b698a8b85f71",
+          "ts": "f7453114681e",
+          "lean": "be27a328c1f8",
+          "lean_statement": "34506ec62290"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:voice-restale-review-2026-12-27b",
+          "version": "v1"
+        },
+        "reviewed_tree": "47b0c70d40eef97ab31625736124e03038c8b75b",
+        "evidence": "Voice-only edit on top of current main text; statement, proof and Lean unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "6f9bc1a87dad",
+          "ts": "e0a9f241ffc2",
+          "lean": "be27a328c1f8",
+          "lean_statement": "34506ec62290"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a59145a9d42920146d9b71a1e86aecd771cee3d0",
+        "evidence": "Read the Lean statement fiveTwo_complement and its cone against the page; compiled with lean-direct, standard axioms; the pairings of the four and three tetrahedra checked by a program and by hand"
       }
     ]
   }

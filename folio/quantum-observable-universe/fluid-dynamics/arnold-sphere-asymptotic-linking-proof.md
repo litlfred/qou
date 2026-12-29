@@ -38,5 +38,3 @@ In the chart $J\,dx$ is $v\,d\mu$. So the double integral is $\iint F\,d\mu\,d\m
  - *Short path against short path.* This part is bounded by assumption. For segments it is at most $\tfrac12$, as in the case of $\mathbb{R}^3$.
 
 After division by $ST$ these parts tend to zero in $L^1(\mu\otimes\mu)$. The construction of $\lambda_\xi$ uses only the flow in the chart and $\mu$. So $\lambda_\xi$ does not depend on the short paths, and the formula for the helicity holds for every potential $\beta$. $\square$
-
-In Lean: `MathlibExt.ArnoldSphere.arnold_sphere_paths`, and `arnold_sphere` for the segments. The steps are `divE_Zf`, `integral_comp_flow_weight`, `integral_sphere_comp_flow`, `volS_poleOrbit`, `area_apply`, `curl_pull`, `helicity_decay`, `Dominated.lintegral_seg_le` and `Track.asymptotic_linking`. By `exists_int_chartOrbit` the linking integrals of disjoint loops are integers.

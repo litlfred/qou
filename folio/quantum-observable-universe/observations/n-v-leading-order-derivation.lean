@@ -1,19 +1,19 @@
 /-
   # Leading-order N_v from Bring action + tower depth
 
-  Combines the two upstream conjectures:
-    conj:n-v-bring-action      (S_5 acts on H_n at EW slice)
+  Combines two open assumptions:
+    the prefactor 120 = |S_5|
     conj:n-v-tower-depth-ninety (depth from m_e to v = 90)
 
   to derive the leading-order closure
     N_v = |S_5| · q_0^90 = 120 · q_0^90
 
-  This is a CONDITIONAL theorem: derived from the two upstream
-  axioms, modulo the sub-leading correction (currently a separate
+  This is a CONDITIONAL theorem: derived from the two
+  assumptions, modulo the sub-leading correction (currently a separate
   conjecture for the residual 0.58%).
 
   Ref: [leitner2026] `conj:n-v-leading-order-derivation`,
-       [leitner2026] `conj:n-v-bring-action`,
+       [leitner2026] `prop:trace-fixing-symmetric-group-action`,
        [leitner2026] `conj:n-v-tower-depth-ninety`.
 -/
 
@@ -45,10 +45,9 @@ noncomputable def N_v (v m : ℝ) : ℝ := 3 * v / m
 
     for some sub-leading correction `|ε₁| ≤ 6/1000`.
 
-    The factor `40 = |S_5| / 3` is the intended contribution of the Bring
-    fibre functor: the `|S_5| = 120` Markov-trace rescaling at the EW slice
-    (`NVBringAction`) factors through the `3`-fold splitting
-    `N_v := 3 · v / m_e`. The exponent `90` is the intended Coxeter tower
+    The factor `40 = |S_5| / 3` is assumed: it is `|S_5| = 120` divided by the
+    `3` in `N_v := 3 · v / m_e`. The trace-fixing action of `S_5` on the Hecke
+    algebra does not select it (`TraceFixingAction.exists_traceFixing_action`). The exponent `90` is the intended Coxeter tower
     depth from `m_e` to `v` (`conj:n-v-tower-depth-ninety`), with each Hecke
     generation rescaling the mass scale by `q`.
 
@@ -78,8 +77,7 @@ noncomputable def N_v (v m : ℝ) : ℝ := 3 * v / m
     derivation of the `|S_5| / 3` Bring fibre-functor contribution.
 
     Ref: [leitner2026] `def:hecke-mass-element`,
-         `conj:mass-endomorphism`,
-         `conj:n-v-bring-action`,
+         `prop:trace-fixing-symmetric-group-action`,
          `conj:n-v-tower-depth-ninety`. -/
 def v_over_m_e_bridge (q v m : ℝ) : Prop :=
   ∃ ε₁ : ℝ, |ε₁| ≤ 6 / 1000 ∧ v / m = 40 * q ^ (90 : ℕ) * (1 + ε₁)
@@ -94,7 +92,7 @@ def v_over_m_e_bridge (q v m : ℝ) : Prop :=
 
     where `120 = 3 · 40 = |S_5|` recovers the full Bring-automorphism-group
     order from the explicit `3` in `N_v := 3 v / m_e`. Its meaning rests on
-    `NVBringAction` and `tower_depth_m_e_to_v_is_ninety`; its proof uses only
+    the prefactor and on `tower_depth_m_e_to_v_is_ninety`; its proof uses only
     the named hypothesis. -/
 theorem n_v_leading_order (q v m : ℝ) (h : v_over_m_e_bridge q v m) :
     ∃ ε : ℝ, |ε| ≤ 6 / 1000 ∧ N_v v m = 120 * q ^ (90 : ℕ) * (1 + ε) := by

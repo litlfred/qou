@@ -1,0 +1,36 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "tamii2011",
+  "type": "article-journal",
+  "title": "Complete electric dipole response and the neutron skin in ²⁰⁸Pb",
+  "author": [
+    {
+      "family": "Tamii",
+      "given": "A."
+    },
+    {
+      "family": "Poltoratska",
+      "given": "I."
+    },
+    {
+      "family": "von Neumann-Cosel",
+      "given": "P."
+    },
+    {
+      "literal": "others"
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "volume": "107",
+  "page": "062502",
+  "DOI": "10.1103/PhysRevLett.107.062502",
+  "URL": "https://arxiv.org/abs/1104.5431",
+  "note": "verified 2026-12-27 on the arXiv record 1104.5431 (title, 38-author list led by Tamii, journal-ref PRL 107:062502, DOI)."
+}

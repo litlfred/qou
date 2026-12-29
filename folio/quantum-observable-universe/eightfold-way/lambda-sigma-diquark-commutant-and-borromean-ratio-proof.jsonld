@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-lambda-sigma-diquark-commutant-and-borromean-ratio"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.LambdaSigmaTwoChannelBracketAndUSpinSynthesis.diquark_projectors_linear_independent",
+  "leanRef": "qou:QOU.EightfoldWay.LambdaSigmaTwoChannelBracketAndUSpinSynthesis.diquark_commutant_and_borromean_ratio",
   "text": "lambda-sigma-diquark-commutant-and-borromean-ratio-proof.md",
   "provenance": "authored"
 }

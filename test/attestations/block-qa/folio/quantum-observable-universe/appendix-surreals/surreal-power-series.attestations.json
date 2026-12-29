@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-surreals/surreal-power-series",
+    "path": "folio/quantum-observable-universe/appendix-surreals/surreal-power-series"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7f002b91d4ef",
+          "ts": "32ddbdf8279f",
+          "lean": "a9700eec716a",
+          "lean_statement": "dbced05db78e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "02f09f2f47c5f24aeb738dec39a5f690bd19f600",
+        "evidence": "AppendixSurreals.surreal_power_series",
+        "notes": "Parts 1 to 3 are the clauses of the Lean theorem; multiplication by omega^N there is division by epsilon^N here."
+      }
+    ]
+  }
+}

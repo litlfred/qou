@@ -9,6 +9,8 @@ export default example({
     "ex:topological-mass-trefoil",
     "rem:borromean-topological-confinement",
     "def:mass-identity",
+    "def:hadron",
+    "prop:hadron-exists",
   ],
   tags: ["crossing-energy", "trefoil", "example"],
 });

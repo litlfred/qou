@@ -67,8 +67,8 @@ HQET chromomagnetic scaling invariants:
 5. **§5 Concrete `ℤ` Non-Vacuity Witnesses & Bundled Wave-19 Capstone Theorem.**
 
 -- Ref: [sakharov1966] Ya. B. Zeldovich, A. D. Sakharov, Yad. Fiz. 4 (1966) 395 [Sov. J. Nucl. Phys. 4 (1967) 283]
--- Ref: [dgg1975] A. De Rújula, H. Georgi, S. L. Glashow, Phys. Rev. D 12 (1975) 147
--- Ref: [degrand1975] T. DeGrand, R. L. Jaffe, K. Johnson, J. Kiskis, Phys. Rev. D 12 (1975) 2060
+-- Ref: [derujula-georgi-glashow1975] A. De Rújula, H. Georgi, S. L. Glashow, Phys. Rev. D 12 (1975) 147
+-- Ref: [degrand-jaffe-johnson-kiskis1975] T. DeGrand, R. L. Jaffe, K. Johnson, J. Kiskis, Phys. Rev. D 12 (1975) 2060
 -- Ref: [federman1966] P. Federman, H. R. Rubinstein, I. Talmi, Phys. Lett. 22 (1966) 208
 -- Ref: [lipkin1978] H. J. Lipkin, Phys. Lett. B 74 (1978) 399; Phys. Rev. Lett. 41 (1978) 1629
 -- Ref: [eichten1990] E. Eichten, B. Hill, Phys. Lett. B 243 (1990) 427

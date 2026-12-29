@@ -191,6 +191,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d843350a4c1b",
+          "ts": "2e99917bf507",
+          "lean": "ebcd84b172cf",
+          "lean_statement": "ebe768f5586f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "395fb669f0ce3cc76412ba639574d9d80bc009ec",
+        "evidence": "QOU.Molecular.SelectionStatements.ch4_no_symmetric_ordering",
+        "notes": "Exchange s /= 1 with Phi invariant: no fixed ordering, no strict minimum, no equidistant triple, total 4 E0. Lean is over any strand type."
       }
     ],
     "proof-rater-strategy-clarity": [

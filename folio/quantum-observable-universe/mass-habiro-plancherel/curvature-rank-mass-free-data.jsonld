@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "What the stratified mass formula leaves free",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-unified-curvature-rank-mass-formula"
+    "papers/quantum-observable-universe/blocks/prop-unified-curvature-rank-mass-formula"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-unified-curvature-rank-mass-formula",
+  "interprets": "papers/quantum-observable-universe/blocks/prop-unified-curvature-rank-mass-formula",
   "tags": [
     "mass",
     "wedderburn-decomposition",

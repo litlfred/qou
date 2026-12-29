@@ -1,15 +1,16 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:q-gl-obstruction-calc",
-  proofs: ["prf:q-gl-obstruction-calc-sketch"],
-  renamedFrom: ["prop:q-gl-obstruction-calc"],
-  lean: { ref: "qou:QOU.InformationTheory.q_gl_obstruction_calc", validation: "not_checked" },
-  title: "Obstruction to $q$-flatness",
-  uses: ["def:q-flat-connection"],
-  cites: ["yekutieli2015", "frenkel2007"],
-  tags: ["geometric-langlands", "yekutieli", "obstruction"],
+export default proposition({
+  label: "prop:q-gl-obstruction-calc",
+  proofs: ["prf:q-gl-obstruction-calc"],
+  renamedFrom: ["conj:q-gl-obstruction-calc"],
+  lean: { ref: "qou:QOU.QGeometricLanglands.RankOne.perpetual_obstruction", validation: "leanok" },
+  title: "The degree of a rank-one $q$-local system blocks almost every level",
+  uses: ["def:q-local-system", "prop:q-gl-kummer-filtration"],
+  cites: ["baranovsky-ginzburg1996"],
+  tags: ["geometric-langlands", "kummer", "obstruction"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "Restated and proved in rank one (bean qou-skf0). The earlier conjecture took the obstruction class in H^2(S, G_m) and assumed that the trace of this group is an isomorphism onto the integers (H-tr); the group is zero for a smooth projective curve, so the hypothesis could not hold. The class is a degree, and prop:q-gl-kummer-filtration gives the divisibility without a hypothesis. The claim on the intrinsic curvature in HH^2(U_q, Ad) rested on (H-HKR) and is dropped." },
     {
       kind: "status",
       date: "2026-12-16",

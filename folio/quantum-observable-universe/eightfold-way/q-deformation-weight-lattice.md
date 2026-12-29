@@ -28,25 +28,21 @@ These are two different mathematical objects that coincide numerically
 at $q = 1$: one is a binomial coefficient, the other is a normalization
 constant.
 
-**What is $q$-independent — proved here.**
-The following are proved:
+**What is $q$-independent.**
+The following are proved here:
 
 - The off-diagonal entry $a_{12} = -1$ and the Serre exponent
   $1 - a_{12} = 2$.
-- The $q$-Serre coefficient $[2]_q$ genuinely *moves* with $q$ ---
+- The $q$-Serre coefficient $[2]_q$ moves with $q$, as
   witnessed at $q = 2$, where the framed binomial is $5$ and the framed
-  Cartan diagonal is $4$ --- while the
+  Cartan diagonal is $4$, while the
   Cartan datum does not.  The conjunction
-  of the two is the "two $2$s" separation
-, and it is the conjunction,
+  of the two is the "two $2$s" separation, and it is the conjunction,
   not either half alone, that carries the content: constancy of the Cartan
   datum is true *by construction* and is compatible with both sides
   being constant, which is exactly the confusion at issue.
-- For $(q-1)^2 \neq 0$ the two differ
-; they agree at $q = 1$
-.
-- The root-angle ratio $\cos\theta = a_{ij}/a_{ii} = -1/2$
-.
+- For $(q-1)^2 \neq 0$ the two differ; they agree at $q = 1$.
+- The root-angle ratio $\cos\theta = a_{ij}/a_{ii} = -1/2$.
 
 **The root datum and the weights.**
 The algebra $\mathcal{U}_q(\mathfrak{g})$ is built from the Cartan matrix, so the
@@ -87,8 +83,8 @@ The octet and decuplet patterns do not "bend" or become hyperbolic
 at $q = q_0$.  What changes is the *dynamics on* the lattice:
 transition amplitudes, mass splittings, and mixing angles all depend
 on $q_0$ through the Hecke algebra representations, while the
-classification pattern itself --- which states go where on the
-hexagon --- is $q$-independent.
+classification pattern itself, which states go where on the
+hexagon, is $q$-independent.
 
 The classification thus holds for any $q$, while the quantitative
 predictions (mass ratios, decay rates) are specific to $q = q_0$.

@@ -2,4 +2,4 @@ At an imaginary spectral parameter, the imaginary unit $i$ serves as the orienta
 
 1. **Wick rotation**: The rotation $t \mapsto it$ converting the Laplace half-plane to the Fourier half-plane flips upon $i \mapsto -i$.
 2. **CR complex structure**: The operator $J \colon H \to H$ secures the CR orientation.
-3. **Arrow of time**: The positive crossing $c_{V,V}$ defines forward time in the Hecke basis ordering, while $c_{V,V}^{-1}$ reverses it. At an imaginary parameter, negating $i$ [flips the crossing](#prop:categorical-wick-rotation); at a real parameter it leaves the crossing unchanged.
+3. **Direction of the clock**: Exchanging $c_{V,V}$ and $c_{V,V}^{-1}$ [inverts a full turn](#lem:full-turn-reversal), so it reverses the [clock](#def:categorical-time). It leaves the order of the letters alone, and with it the arrow of time. At an imaginary parameter, negating $i$ [flips the crossing](#prop:categorical-wick-rotation); at a real parameter it leaves the crossing unchanged.

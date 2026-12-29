@@ -1,4 +1,4 @@
-This catalogues the analytic error bounds from the main paper alongside their surreal $\ordw$-equivalents. The main paper expresses bounds in classical Big-O, little-o, and geometric-tail forms. They are translated using [Big-O via $\ordw$](#rem:conway-normal-form). The main paper stays in classical notation, and this catalog serves as a formal anchor.
+This remark catalogues the analytic error bounds from the main paper alongside their surreal $\ordw$-equivalents. The main paper expresses bounds in classical Big-O, little-o, and geometric-tail forms. They are translated using [Big-O via $\ordw$](#rem:conway-normal-form). The main paper stays in classical notation, and this catalog serves as a formal anchor.
 
 **Chapter: Braids and Knots**
 

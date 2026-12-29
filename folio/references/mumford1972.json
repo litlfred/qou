@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mumford1972",
+  "type": "article-journal",
+  "title": "An analytic construction of degenerating curves over complete local rings",
+  "author": [
+    {
+      "family": "Mumford",
+      "given": "David"
+    }
+  ],
+  "container-title": "Compositio Mathematica",
+  "issued": {
+    "date-parts": [
+      [
+        1972
+      ]
+    ]
+  },
+  "volume": "24",
+  "page": "129-174",
+  "issue": "2",
+  "note": "verified 2026-12-27 on the Numdam record CM_1972__24_2_129_0 (title, author, volume, issue, pages, 1972). No DOI was given there."
+}

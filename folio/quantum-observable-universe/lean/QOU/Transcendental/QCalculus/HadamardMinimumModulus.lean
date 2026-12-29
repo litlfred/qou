@@ -10,7 +10,8 @@ import Mathlib.Analysis.PSeries
 
 This file proves the analytic step of Hadamard's factorisation theorem that the rest of
 `QOU.Mathlib` left open: if `f` is entire of order `≤ ρ` and `f = exp(g) · P`, where `P` is
-the genus-`⌊ρ⌋₊` Weierstrass canonical product over a nonzero sequence `a` with
+the genus-`⌊ρ⌋₊` Weierstrass canonical product over a nonzero family `a` on a
+countable index type (infinite, finite or empty) with
 `∑ ‖aₙ‖^{-σ} < ∞` for every `σ > ρ`, and `g` is entire, then `g` is a polynomial of degree
 `≤ ⌊ρ⌋₊`.
 
@@ -53,12 +54,8 @@ the exclusion set chosen so that no Cartan/Boutroux lemma is needed.
   summability of `‖aₙ‖^{-σ}` (`σ > ρ`) as hypotheses. The summability hypothesis is the
   conclusion of `ExponentOfConvergence` stated for a divisor, not yet for an
   enumeration; that bridge is not built here.
-* Finitely many zeros (a polynomial factor) is not covered: `a` is an infinite sequence.
-  A finite zero set can be padded only by changing `P`, which this file does not do.
 * The class `HasHadamardFactorization` in `HadamardFactorization` is not
-  discharged by this file.
-  (Update 2026-11-20: `QOU.Mathlib.HadamardAssembly` generalises this argument to any
-  countable index, finite or empty, and instantiates the class.)
+  discharged by this file; `QOU.Mathlib.HadamardAssembly` instantiates it.
 * The constants are explicit and far from sharp; the classical `log ‖P‖ ≥ -K r^{ρ+ε}` off
   small discs (Cartan) is replaced by the weaker statement on a sequence of circles, which
   is all the degree bound needs.

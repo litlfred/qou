@@ -31,8 +31,9 @@ the categorical mass formula is
 
 $$\mathfrak{m}_{q, \mathcal{K}} = \mathrm{tr}_M(\rho(\beta_\mathcal{K})).$$
 
-The $|\cdot|$ is the modulus. For real $q$, $\mathrm{tr}_M$ is real
-and $|\cdot|$ is trivial (absolute value of a sign). For
+The number compared with a measured mass is the modulus
+$|\mathfrak{m}_{q, \mathcal{K}}|$. For real $q$, $\mathrm{tr}_M$ is real
+and $|\cdot|$ only drops its sign. For
 **complex** $q$, $\mathrm{tr}_M$ becomes complex and $|\cdot|$
 genuinely projects: $\mathrm{Im}(\mathrm{tr}_M)$ is discarded.
 
@@ -83,6 +84,6 @@ Quantitative consequences differ between the two mechanisms:
 
 - [Lusztig bar vs Hermitian-$\ast$](../mass-theory/lusztig-vs-hermitian-bar.md) — bar vs Hermitian * involutions; this remark interprets/refines its complex-q discussion
 - [The pre-Archimedean aether is polymorphic in its base ring](../mass-theory/q-zero-complex-extension.md) — aether polymorphism (admits complex q)
-- [Categorical mass as Markov trace](../mass-endomorphism/categorical-mass-markov.md) — modulus projection definition
+- [Categorical mass as Markov trace](../mass-endomorphism/categorical-mass-markov.md) — the mass as the Markov trace
 - [Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](../braids-and-knots/bar-involution.md) — bar projection definition
 - [Physical interpretation: strong binding and Coulomb repulsion](../observations/crossing-energy-interpretation.md) — $\sinh(\log q)$ = Coulomb channel identification

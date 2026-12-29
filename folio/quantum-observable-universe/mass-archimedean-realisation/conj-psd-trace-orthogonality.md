@@ -1,5 +1,9 @@
-*Decompose $H_{3A}(q)$ into Wedderburn blocks. The partitions maximising the Hecke Markov-trace weight $|y_\lambda(q_0)|$ are 1- or 2-row long-string partitions. The partitions minimising the PSD-cone scaling eigenvalue are 3+row multi-step tall-narrow partitions. No partition belongs to both classes.*
+*Let $R$, $q > 0$ and the weight $t \in [0,1]$ be as in the [definition of dominant blocks](#def:dominant-blocks), and let $x$ be the nuclear braid of $A \ge 1$ nucleons, in any order.*
 
-The two objectives of the operator-selection problem—maximising the Markov trace and minimising the PSD scaling penalty—pull the solution toward disjoint sectors of the Young lattice. The tension forces the optimal knot operator into compromise Wedderburn channels.
+*(a) There is a :refterm[trace-dominant]{#trace-dominant-block} block, and there is a block that is :refterm[PSD-dominant]{#psd-dominant-block} for $x$. The one-row partition $(3A)$ is trace-dominant, and no other partition is.*
 
-**Scope of the formal statement.** As currently formulated, the hypothesis is met vacuously: taking both shape families empty and the separation bound equal to $10^{2A-3}$ satisfies every condition, with no Hecke-algebra input. So the formulation records no content; a faithful version must define the two families from $|y_\lambda(q)|$ and the PSD obstruction.
+*(b) No block is both trace-dominant and PSD-dominant for $x$. More generally, this holds for every product $x$ of an odd number of weighted crossings in $H_n(q)$, $n \ge 2$.*
+
+*(c) For one proton and for one neutron, at every $q > 1$, the partition $(2,1)$ is PSD-dominant, and no other partition is.*
+
+The two selections therefore never meet. The trace selects the block on which every generator is the scalar $q$. The PSD selection avoids that block, because a product of an odd number of crossings is a negative scalar on the one-column block. By (c) a PSD-dominant block can have two rows, so tallness does not characterise it.

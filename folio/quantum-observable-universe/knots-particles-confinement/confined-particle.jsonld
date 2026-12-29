@@ -38,6 +38,5 @@
   ],
   "leanRef": "qou:QOU.BraidKnot.ConfinedParticle",
   "text": "confined-particle.md",
-  "leanSource": "confined-particle.lean",
   "provenance": "authored"
 }

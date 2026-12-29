@@ -1,4 +1,4 @@
-**Proof.** Every item comes down to moving a morphism on one tensor factor past a morphism on the other. Morphisms on different factors commute, by the interchange law $(1 \otimes f) \circ (h \otimes 1) = (h \otimes 1) \circ (1 \otimes f)$.
+Every item comes down to moving a morphism on one tensor factor past a morphism on the other. Morphisms on different factors commute, by the interchange law $(1 \otimes f) \circ (h \otimes 1) = (h \otimes 1) \circ (1 \otimes f)$.
 
 **Item 1.** Since whiskering is additive and $\varpi \circ \eta = 0$, one gets $(\varpi \otimes 1) \circ (\eta \otimes 1) = (\varpi \circ \eta) \otimes 1 = 0$. So subtracting $(\eta \otimes 1) \circ \lambda_X^{-1}$ from $\delta_X$ before applying $\varpi \otimes 1$ changes nothing.
 

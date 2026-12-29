@@ -5,14 +5,14 @@ export default definition({
   defines: ["reeb-thermal-circle"],
   title: "Thermal circle of the Reeb grading",
   lean: { ref: "qou:QOU.Core.ReebStepReadings.thermalStep", validation: "not_checked" },
-  uses: ["def:categorical-reeb-derivation", "def:quantum-gauge-group"],
+  uses: ["def:categorical-reeb-derivation", "def:quantum-gauge-group", "prop:haar-modular-automorphism-pivotal", "def:categorical-time"],
   tags: ["reeb", "wick-rotation", "kms", "modular-automorphism", "grading"],
   authorNotes: [
     {
       kind: "note",
       date: "2026-12-03",
       body:
-        "Split of the two Reeb readings requested by the owner (2026-12-03): Wick-rotated time is " +
+        "(The charge circle named here is def:reeb-time-loop since 2026-12-28.) Split of the two Reeb readings requested by the owner (2026-12-03): Wick-rotated time is " +
         "the thermal circle, kept apart from the charge circle (def:reeb-charge-circle). Both are " +
         "steps of the one weight grading; they differ in the unit u. Downstream pointer edits " +
         "wait for the owner to read these two definitions.",

@@ -29,7 +29,7 @@
     "jones-wenzl",
     "root-of-unity"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.AetherTLCell.aether_nondegenerate",
+  "leanRef": "qou:QOU.FluidDynamics.AetherTLCell.jones_trace_form_nondegenerate",
   "text": "jones-trace-form-nondegenerate.md",
   "provenance": "authored"
 }

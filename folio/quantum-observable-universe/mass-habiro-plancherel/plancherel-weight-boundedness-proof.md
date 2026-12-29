@@ -8,7 +8,7 @@ Dividing by $n!$ proves (2). Each term $(\mathrm{rank}\, V_\lambda)^2$ is a natu
 
 The count uses the splitting and nothing else about $q$. When the quantum integers $[1]_q, \dots, [n]_q$ are units the blocks are labelled by the partitions $\lambda \vdash n$, and $\mathrm{rank}\, V_\lambda = f^\lambda$ does not depend on $q$.
 
-**Conditional on the [unified mass formula](#conj:unified-curvature-rank-mass-formula).** The bound below concerns the defined strata sum only; it does not use, and does not establish, the conjectured decomposition of the mass into those strata.
+**Scope.** The bound below concerns the strata sums of the [curvature-rank mass](#prop:unified-curvature-rank-mass-formula) only.
 
 **Consequence for the :refterm[curvature-rank]{#curvature-rank} functionals.**
 *The strata-sum
@@ -17,7 +17,7 @@ $\mathfrak{m}^{(k)}_{q,\mathcal{K}}(\mathcal{T})
    w_\lambda \cdot \log\bigl|\!\int_{A_\lambda}\!\rho(\beta_\mathcal{K})
    \cdot \mathcal{T}\bigr|$
 of the unified mass formula
-([unified mass formula](#conj:unified-curvature-rank-mass-formula))
+([unified mass formula](#prop:unified-curvature-rank-mass-formula))
 is bounded by $\sup_{\lambda \in \Lambda_k} \bigl|\log
 \bigl|\!\int_{A_\lambda}\!\cdot\bigr|\bigr| \cdot \sum_{\lambda
 \in \Lambda_k} w_\lambda \leq \sup |\log|\!\int|\!|$, since

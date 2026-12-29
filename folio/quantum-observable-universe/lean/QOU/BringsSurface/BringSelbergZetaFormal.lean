@@ -127,4 +127,20 @@ theorem systole_q (φ ε εi : R) (hφ : φ ^ 2 = φ + 1) (hinv : ε * εi = 1)
 
 end Bring
 
+/-- **The formal part of Selberg's zeta function on Bring's surface**: the shift of the truncated
+Euler factor, its logarithm with divided powers, and the trace of the square of the systole. -/
+theorem bring_selberg_zeta_formal (R : Type*) [CommRing R] :
+    (∀ (q x : R) (K : ℕ), ∏ k ∈ range (K + 1), (1 - x * q ^ k) =
+      (1 - x) * ∏ k ∈ range K, (1 - q * x * q ^ k)) ∧
+    (∀ (I : Ideal R) (hI : DividedPowers I) (x : R), x ∈ I →
+      (∀ m : ℕ, 1 ≤ m → (m : R) * (((m - 1).factorial : R) * hI.dpow m x) = x ^ m) ∧
+      ∀ (q : R) (m K : ℕ), ∑ k ∈ range K, ((m - 1).factorial : R) * hI.dpow m (q ^ k * x) =
+        (∑ k ∈ range K, (q ^ m) ^ k) * (((m - 1).factorial : R) * hI.dpow m x)) ∧
+    ∀ (φ : R) (ε : Rˣ), φ ^ 2 = φ + 1 → (ε : R) ^ 2 = (2 + 5 * φ) * ε - 1 →
+      (ε : R) ^ 2 + ((ε⁻¹ : Rˣ) : R) ^ 2 = 27 + 45 * φ :=
+  ⟨fun q x K => eulerFactor_shift q x K,
+    fun _ hI _ hx => ⟨fun _ hm => logTerm_spec hI hm hx,
+      fun q m K => sum_logTerm_eulerFactor hI m K q hx⟩,
+    fun φ ε hφ hε => systole_q φ ε _ hφ ε.mul_inv hε⟩
+
 end QOU.BringSelbergZetaFormal

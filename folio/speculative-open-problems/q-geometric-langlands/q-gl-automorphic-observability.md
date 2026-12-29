@@ -1,4 +1,4 @@
-The [normalisation conjecture](#conj:q-gl-fiber-functor)
+The [normalisation](#prop:q-gl-fiber-functor)
 connects the $q$-Geometric Langlands correspondence to the
 observability axiom of the QOU
 ([quantum observable universe](#quantum-observable-universe:def:quantum-observable-universe)).

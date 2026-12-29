@@ -57,27 +57,19 @@ def _codata_mpf(name: str) -> tuple[mp.mpf, mp.mpf]:
     return mp.mpf(entry.value_str), mp.mpf(unc)
 
 
-def _solve_form_b_alpha_inv(q0: mp.mpf) -> tuple[mp.mpf, mp.mpf]:
-    """Solve QOU Form-B Bring-Schwinger cubic for alpha_q^{-1} at working precision."""
-    one = mp.mpf(1)
-    h = q0 - one / q0
-    q9 = (q0**9 - q0 ** (-9)) / h
-    q10 = (q0**10 - q0 ** (-10)) / h
-    q2 = (q0**2 - q0 ** (-2)) / h
-    t0_em = q0 * q9 * q10 + mp.mpf(2) / (mp.mpf(3) * mp.pi)
-    hab_norm = q2 / (mp.mpf(8) * mp.pi)
-
-    a_inv = t0_em
-    for _ in range(50):
-        f_val = a_inv**3 - t0_em * (a_inv**2) - hab_norm * a_inv + (h**2) * hab_norm
-        df_val = mp.mpf(3) * (a_inv**2) - mp.mpf(2) * t0_em * a_inv - hab_norm
-        step = f_val / df_val
-        a_inv -= step
-        if abs(step) < mp.mpf(10) ** (-90):
-            break
-    a_val = one / a_inv
-    fp_resid = abs(a_inv - (t0_em + hab_norm * a_val * (one - (h**2) * a_val)))
-    return a_inv, fp_resid
+def _solve_form_c_alpha_inv(q_val):
+    """Form C fine-structure cubic (canonical; moved from Form C on owner tap
+    "Move them all to Form C", 2026-12-27). Delegates to `computations/alpha_em_form_c.py`;
+    same return shape as the former Form C helper, computed at >= 95 dps."""
+    import sys as _sys
+    from pathlib import Path as _Path
+    _c = str(_Path(__file__).resolve().parent.parent)
+    if _c not in _sys.path:
+        _sys.path.insert(0, _c)
+    from alpha_em_form_c import alpha_inv_form_c_and_residual
+    import mpmath as _mpm
+    with _mpm.workdps(max(_mpm.mp.dps, 95)):
+        return alpha_inv_form_c_and_residual(q_val)
 
 
 def _hahn_exton_raw(nu: mp.mpf, x: mp.mpf, big_q: mp.mpf) -> mp.mpf:
@@ -311,7 +303,7 @@ def run_probe() -> tuple[dict[str, object], list[dict[str, object]]]:
         m_pi_mev = mp.mpf(M_PI_CHARGED_STR)
         lambda_bar_pi_fm = hbar_c_mev_fm / m_pi_mev
 
-        alpha_q_inv, alpha_fp_resid = _solve_form_b_alpha_inv(q0)
+        alpha_q_inv, alpha_fp_resid = _solve_form_c_alpha_inv(q0)
         alpha_q = one / alpha_q_inv
 
         f_qhankel = _compute_qhankel_0s_shape_factor(q0)
@@ -637,7 +629,7 @@ def run_probe() -> tuple[dict[str, object], list[dict[str, object]]]:
                 "m_pi_charged_MeV": fmt(m_pi_mev, OUT_DPS),
                 "hbar_c_MeV_fm": fmt(hbar_c_mev_fm, OUT_DPS),
                 "lambda_bar_pi_fm": fmt(lambda_bar_pi_fm, OUT_DPS),
-                "alpha_q_inv_form_b": fmt(alpha_q_inv, OUT_DPS),
+                "alpha_q_inv_form_c": fmt(alpha_q_inv, OUT_DPS),
                 "f_qhankel_0s_85dps": fmt(f_qhankel, OUT_DPS),
             },
             "exact_rational_identities": exact_fr,
@@ -689,7 +681,7 @@ def main() -> int:
     cal = data["calibration_inputs"]
     em = data["intra_nucleon_em_pion_compton_vs_fcc"]
     print(f"q0 (proton, 85 dps): {cal['q0_proton'][:36]}...")
-    print(f"alpha_q^-1 (Form B): {cal['alpha_q_inv_form_b'][:28]}...")
+    print(f"alpha_q^-1 (Form C): {cal['alpha_q_inv_form_c'][:28]}...")
     print(f"lambda_bar_pi (CAL-3): {cal['lambda_bar_pi_fm'][:20]} fm")
     print(f"f_qHankel (0s, 85 dps): {cal['f_qhankel_0s_85dps'][:24]}...")
     for l_key, l_row in em.items():

@@ -14,7 +14,7 @@ def V2(b): h = b - 1/b; return qn(2, b)**2/(qn(2, b)**2 + 4*h**2)
 # Inputs read from the producing witness (PR 13760), not copied as literals (qou-rlqb).
 _UP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "inner-gamma-w-radiative-box-beta-probe.witness.json")))["data"]
 _IG, _TM = _UP["inner_gamma_w_radiative_box"], _UP["free_neutron_lifetime_matrix"]
-a2pi = 1/(mp.mpf(_UP["calibration_and_electroweak_scales"]["alpha_em_inv_form_b"])*2*mp.pi)
+a2pi = 1/(mp.mpf(_UP["calibration_and_electroweak_scales"]["alpha_em_inv_form_c_bloch_b3"])*2*mp.pi)
 dR0 = mp.mpf(_IG["Delta_R_V_qou_pred"])
 tauR1 = {"5/3": mp.mpf(_TM["sym3_5_over_3_axial_arm"]["outer_plus_inner_plus_born_delta_rc_lambda"]["tau_n_pred_s"]),
          "sharedG": mp.mpf(_TM["shared_g_qcg_axial_arm"]["outer_plus_inner_plus_born_delta_rc_lambda"]["tau_n_pred_s"])}

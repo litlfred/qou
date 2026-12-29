@@ -10,8 +10,9 @@ tiling by eight tetrahedra of shape `i`, so the hyperbolic volume of `ℍ³/Γ` 
 with `G` Catalan's constant.
 
 `Γ` is the image of the group with one generator per strand and the relations `β(xᵢ) = xᵢ` of
-the braid `β = (σ₀σ₁⁻¹)³`. That this is the group of the complement of the closed braid is
-Artin's theorem, which is cited; that the holonomy is injective is not claimed.
+the braid `β = (σ₀σ₁⁻¹)³`. This is the group of the complement of the closed braid
+(`BraidKnotOctonion.ClosedBraidPlane.nonempty_fundamentalGroup_equiv_borromean`), and the holonomy is
+injective (`borromeanHolonomyOver_injective_free`).
 
 Archimedean step: T3 quotientVolume_borromean
 Ref: [thurston1978] Ch. 6

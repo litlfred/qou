@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-braiding-induced-ordering",
     "papers/quantum-observable-universe/blocks/def-braid-group"
   ],
+  "leanRef": "qou:QOU.Chronology.crossing_application_chains",
   "text": "crossing-application-chains-proof.md",
   "provenance": "authored"
 }

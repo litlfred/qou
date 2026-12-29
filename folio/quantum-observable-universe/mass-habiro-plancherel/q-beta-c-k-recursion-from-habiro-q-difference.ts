@@ -3,12 +3,13 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:q-beta-c-k-recursion-from-habiro-q-difference",
   title:
-    "$c_k$ precision-ladder recursion induced by the fibre-level Habiro $q$-difference equation — depth-$d$ linear recursion on $c_k$ from the $q$-shift kernel $R(q,\\xi)$ acting on $F(\\xi)$",
+    "$c_k$ precision-ladder recursion: the ladder as a finite sum of $q$-exponentials",
   lean: {
-    ref: "qou:QOU.QBeta.CKRecursion.CKRecursion",
+    ref: "qou:QOU.QBeta.CKRecursion.HabiroLadderRecursion",
     validation: "not_checked",
   },
   uses: [
+    "prop:ladder-recursion-from-q-difference",
     "lem:hahn-exton-second-order-qdifference",
     "prop:q-beta-over-e0-classical-vanishing",
     "prop:t-beta-markov-frobenius-collapse",
@@ -39,9 +40,14 @@ export default conjecture({
   ],
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-28",
+      body: "Restated (bean qou-xpmj). The conjecture asked for a recursion with constant coefficients for the c_k and derived it from a q-difference equation. That implication fails (`QDifferenceLadder.exists_ladder_without_recursion`). For a finite sum of q-exponentials the recursion holds for (q;q)_k c_k (`habiroLadderRecursion_heat`), with the sign (-1)^(j-1) in front of e_j, which the old text left out. What stays open is that the ladder is such a sum.",
+    },
+    {
       kind: "caveat",
       date: "2026-11-29",
-      body: "The Lean declaration CKRecursion is a structure holding a depth and a kernel; the existence of a depth-$d$ recursion for the $c_k$ from the $q$-difference equation of $F$ is not formalised.",
+      body: "The Lean reference HabiroLadderRecursion is a class: the statement of the recursion for a given ladder and kernel. An instance exists for finite sums of q-exponentials (habiroLadderRecursion_heat); none is claimed for the ladder of the paper.",
     },
     {
       kind: "status",

@@ -55,6 +55,22 @@
         },
         "reviewed_tree": "d91ed93b97696d7d4f56ebb8c4eee04e8ded07ed",
         "evidence": "Statement and Lean reference unchanged since the last review; the link to Iwahori's theorem for flags remains true, F_t is the case A = S = F_t."
+      },
+      {
+        "field_hash": {
+          "md": "4587a684c04b",
+          "ts": "18bb5fdc8cf1",
+          "lean": "f67fced1e9f5",
+          "lean_statement": "22e8a53c9caf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "6e9390e6879f4f4089a1a8820c86eb5209bcab10",
+        "evidence": "Read the Lean theorem named by lean.ref against the statement and the narrative proof. One theorem states every numbered item of the block with the same hypotheses, over a commutative ring where the page says so; the narrative proof follows the same steps. Compiled with exit 0, axioms propext, Classical.choice, Quot.sound only."
       }
     ]
   }

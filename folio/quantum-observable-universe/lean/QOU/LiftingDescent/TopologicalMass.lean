@@ -60,10 +60,9 @@ theorem qNumber_pos {q : ℝ} {n : ℕ} (hq : 0 < q) (hn : 0 < n) :
         linarith
       · linarith
 
-/-- **Topological Decomposition of Mass** (conjecture carrier).
-    LaTeX: `\label{conj:topological-mass}` (demoted from `thm:` 2026-11-20,
-    bean `qou-27ys`; the label in this docstring read `thm:` until bean
-    `qou-dx7g`).
+/-- **A total that is the sum of a baseline and of exceptional contributions**, as a hypothesis on free
+    reals. It is not a statement on the mass of `def:mass-identity`: how that mass splits along the tower,
+    and why traces do not compute it, is `prop:topological-mass`.
 
     **Vacuity status (bean `qou-dx7g`, 2026-11-20).**  `decomposition` carries
     the open equality `m = baseline + Σ exceptional` as a hypothesis, and every
@@ -71,18 +70,11 @@ theorem qNumber_pos {q : ℝ} {n : ℕ} (hq : 0 < q) (hn : 0 < n) :
     — is a free real supplied with the instance.  So `numBlowups := 0`,
     `totalMass = baselineHolonomy := 0` inhabits it (given any
     `ArchimedeanMassIdentity` / `BraneBoundary`), and the structure does not
-    say which mass decomposes.  The content block
-    (`mass-endomorphism/topological-mass.md`) states the intended objects:
-    `m(γ) = ‖tr(γ)‖`, `baseline = ‖tr_desc(γ)‖ = ‖tr(τγ)‖`, transient terms
-    `‖tr_trans(γ, pᵢ)‖`, and records why the equality is open — the idempotent
-    splitting makes the *traces* add (`idempotent_gives_mass_decomposition`),
-    not their norms.  Tying these reals to norms of traces of a vortex morphism
-    needs the trace on `End_𝒞(A_{n+1})` and the vortex `γ` as data of this
-    structure; neither is available on the bare type `M`, so the fields are
-    left as they are and the gap is recorded here rather than papered over.
+    say which mass decomposes.  The idempotent splitting makes *traces* add
+    (`idempotent_gives_mass_decomposition`), not their norms.
 
-    **Which trace (added 2026-11-21).**  The `‖tr(γ)‖` above is a single trace of
-    the vortex morphism.  The corpus's mass functional is the **two-term
+    **Which trace (added 2026-11-21).**  A trace `tr(γ)` of the vortex morphism is
+    a single trace.  The corpus's mass functional is the **two-term
     Lagrangian trace** `τ(ℒ_q) = τ(𝒟²) + τ(ψ*𝒟ψ)`
     (`QOU.CategoricalLagrangianTwoTermBridge.trace_lagrangian_two_term_split`,
     epic `qou-7xl8`), with `τ` the quantum trace `Tr(K^{⊗n} ·)/[2]_q^n` (owner ruling
@@ -223,7 +215,7 @@ theorem categorical_mass_pos_of_transient (cmd : CategoricalMassDecomposition)
 structure DimensionOneReduction (M : Type*) where
   dim : ℕ := 1
   holonomyAngle : M → ℝ
-  no_bosonic_modes : ∀ (b : Boson M), ¬ b.toQHarmonicForm.toReebDecomposition.isPurelyHorizontal → False
+  no_bosonic_modes : ∀ (b : Boson M), ¬ b.toReebDecomposition.isPurelyHorizontal → False
 
 /-- **Remark (Reduction at dimension 0).**
     LaTeX: `\label{rem:descent-reduction-zero}` -/

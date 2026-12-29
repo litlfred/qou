@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-twisted-induction-coinduction",
     "papers/quantum-observable-universe/blocks/prop-frobenius-dual-twisted-bimodule"
   ],
+  "leanRef": "qou:QOU.QuantumObservableUniverse.Nakayama.twisted_induction_coinduction",
   "text": "twisted-induction-coinduction-proof.md",
   "provenance": "authored"
 }

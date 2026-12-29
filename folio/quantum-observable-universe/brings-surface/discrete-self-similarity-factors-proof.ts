@@ -5,5 +5,5 @@ export default proof({
   of: "prop:discrete-self-similarity-factors",
   title: "Proof: The scaling factors of a discretely self-similar field",
   uses: ["prop:discrete-self-similarity-factors"],
-  lean: { ref: "qou:QOU.FluidDynamics.IsBackwardDSS.of_mul_eq_one" },
+  lean: { ref: "qou:QOU.FluidDynamics.discrete_self_similarity_factors" },
 });

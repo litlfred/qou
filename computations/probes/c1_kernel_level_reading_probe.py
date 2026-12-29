@@ -6,7 +6,7 @@
 tower r_n = (D^n X)(-2) across jet levels n, not as a t-shift operator on one
 jet.  (bean `qou-col1`; corrects the axis of #6582 / #6610)
 
-CONTEXT.  conj:qdifference-kernel-prolongation-symbol writes x = q^m with m the
+CONTEXT.  `qdifference-kernel-prolongation-symbol` (retired; record docs/audits/2026-10-11-retired-label-records.md §E) writes x = q^m with m the
 BODY ORDER, which prop:sw-period-residue-sum identifies with the JET DEGREE.
 So sigma: x -> qx is the level step and L_K = (q^2 x - 1) sigma^2 - (q-1) sigma
 - (q-1) is the second-order recurrence [n+2]_q r_{n+2} = r_{n+1} + r_n that the

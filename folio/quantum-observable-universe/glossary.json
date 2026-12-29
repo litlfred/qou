@@ -675,7 +675,7 @@
       "section": "Hadrons: mesons and baryons",
       "block": "def:categorical-meson",
       "kind": "definition",
-      "lean": "qou:QOU.Torsion.CategoricalMeson"
+      "lean": "qou:QOU.StandardModel.Particles.MesonPairState.state"
     },
     {
       "slug": "categorical-module-connection",
@@ -4584,11 +4584,11 @@
       "lean": "qou:QOU.ReebBundle"
     },
     {
-      "slug": "reeb-charge-circle",
+      "slug": "reeb-time-loop",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
       "section": "Quantum gauge group, $q$-steps, and the exceptional divisor",
-      "block": "def:reeb-charge-circle",
+      "block": "def:reeb-time-loop",
       "kind": "definition",
       "lean": "qou:QOU.Core.ReebStepReadings.chargeStep"
     },

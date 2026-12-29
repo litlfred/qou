@@ -15,9 +15,8 @@ and, for each face `g`, a signed path of edges in the dual graph whose coboundar
 `[g] − [0]`. The conditions are collected in `TriSurface.Valid`; for a concrete surface every
 field is closed by `decide +kernel`.
 
-This is the parametric form of `MathlibExt.CechGenus4Nerve` and `MathlibExt.CechGenus4Degree`,
-whose proofs never used the sizes `19, 75, 50`. The proofs here are theirs, with the facts
-checked there by the kernel taken from `Valid`.
+The sizes `nV`, `nE`, `nF` are free. The two surfaces used are `Genus4TriSurface` (19 vertices)
+and `BringTriSurface` (24 vertices).
 
 ## Results, all sorry-free, over any additive commutative group `A`
 

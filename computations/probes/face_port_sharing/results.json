@@ -1,0 +1,86 @@
+[
+ {
+  "nucleus": "2H",
+  "A": 2,
+  "triangles": 0,
+  "mixed": 0,
+  "face_mass_all": "0",
+  "face_mass_mixed": "0",
+  "face_mass_exceeds_T_max": false,
+  "T_max_R2": 0,
+  "R1_faces": 0,
+  "ratio_all_over_Tmax": null
+ },
+ {
+  "nucleus": "4He",
+  "A": 4,
+  "triangles": 4,
+  "mixed": 4,
+  "face_mass_all": "4.00000000000000",
+  "face_mass_mixed": "4.00000000000000",
+  "face_mass_exceeds_T_max": false,
+  "T_max_R2": 4,
+  "R1_faces": 0,
+  "ratio_all_over_Tmax": "1.00000"
+ },
+ {
+  "nucleus": "8Be",
+  "A": 8,
+  "triangles": 14,
+  "mixed": 14,
+  "face_mass_all": "8.82566886771936",
+  "face_mass_mixed": "8.82566886771936",
+  "face_mass_exceeds_T_max": true,
+  "T_max_R2": 5,
+  "R1_faces": 0,
+  "ratio_all_over_Tmax": "1.76513"
+ },
+ {
+  "nucleus": "12C",
+  "A": 12,
+  "triangles": 27,
+  "mixed": 27,
+  "face_mass_all": "14.1712350475696",
+  "face_mass_mixed": "14.1712350475696",
+  "face_mass_exceeds_T_max": true,
+  "T_max_R2": 8,
+  "R1_faces": 0,
+  "ratio_all_over_Tmax": "1.77140"
+ },
+ {
+  "nucleus": "16O",
+  "A": 16,
+  "triangles": 44,
+  "mixed": 44,
+  "face_mass_all": "20.4369128865783",
+  "face_mass_mixed": "20.4369128865783",
+  "face_mass_exceeds_T_max": true,
+  "T_max_R2": 9,
+  "R1_faces": 0,
+  "ratio_all_over_Tmax": "2.27077"
+ },
+ {
+  "nucleus": "20Ne",
+  "A": 20,
+  "triangles": 60,
+  "mixed": 60,
+  "face_mass_all": "26.0202225345884",
+  "face_mass_mixed": "26.0202225345884",
+  "face_mass_exceeds_T_max": true,
+  "T_max_R2": 14,
+  "R1_faces": 0,
+  "ratio_all_over_Tmax": "1.85859"
+ },
+ {
+  "nucleus": "40Ca",
+  "A": 40,
+  "triangles": 156,
+  "mixed": 156,
+  "face_mass_all": "58.2880630583092",
+  "face_mass_mixed": "58.2880630583092",
+  "face_mass_exceeds_T_max": true,
+  "T_max_R2": 40,
+  "R1_faces": 0,
+  "ratio_all_over_Tmax": "1.45720"
+ }
+]

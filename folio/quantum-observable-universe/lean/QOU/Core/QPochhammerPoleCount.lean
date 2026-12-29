@@ -3,16 +3,12 @@ import Mathlib.Data.Set.Card
 import Mathlib.Tactic
 
 /-!
-# The pole side of the pole-to-tetrahedron matching has exactly `n` points
+# The denominator `(x; q)_n` has exactly `n` zeros
 
-Clause (1) of `conj:algebraic-geometric-dilog-equivalence` matches the roots of
-the denominator `(x; q)_n = ∏_{k<n} (1 - x qᵏ)` with the `n` ideal tetrahedra
-of a triangulation. A bijection needs the algebraic side to have exactly `n`
-elements. The file `algebraic-geometric-dilog-equivalence.lean` proves only that
-each `q^{-k}` is a root (`denomPolyLocal_roots_explicit`); it proves neither
-that these are all the roots nor that they are distinct (bean `qou-mfdq`).
+The denominator is `(x; q)_n = ∏_{k<n} (1 - x qᵏ)`. Its zeros are not cusp conditions
+(`prop:q-product-zeros-not-cusps`); this file only counts them.
 
-This module closes that count, over any integral domain, with `q` a unit:
+The count holds over any integral domain, with `q` a unit:
 
 * `qDenom_eq_zero_iff` — `x` is a root iff `x qᵏ = 1` for some `k < n`
   (integral domain; no inverse appears);
@@ -23,10 +19,9 @@ This module closes that count, over any integral domain, with `q` a unit:
 * `qDenom_roots_ncard_lt_of_root_of_unity` — and fewer than `n` when `q^d = 1`
   for some `0 < d < n`, so the count fails exactly at those roots of unity.
 
-So the algebraic half of the matching is a set of exactly `n` points, for every
+So the zero set has exactly `n` points, for every
 `q` that is not a root of unity of order `< n` (in particular every real
-`q > 1`, which is a unit with no root-of-unity power). The geometric half, that a triangulation with `n` tetrahedra exists
-and that the roots seed its shapes, stays the open conjecture.
+`q > 1`, which is a unit with no root-of-unity power).
 -/
 
 namespace QOU.Core.QPochhammerPoleCount
