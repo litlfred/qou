@@ -1,0 +1,21 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/BraidKnotOctonion/IdentityBCentrality.lean",
+  "verdicts": {
+    "conj_eq_one_iff": {
+      "hash": "246f2b6cd62b",
+      "reuse": {
+        "result": "yes",
+        "route": "conj_eq_one_iff with a := g⁻¹ (inv_inv) (Mathlib/Algebra/Group/Basic.lean:718)",
+        "checked": "read",
+        "evidence": "Local statement `theorem conj_eq_one_iff {n : ℕ} (g σ : Equiv.Perm (Fin n)) : g⁻¹ * σ * g = 1 ↔ σ = 1` is Mathlib `conj_eq_one_iff` or a one-line instance of it at the pinned rev; read, not compiled."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

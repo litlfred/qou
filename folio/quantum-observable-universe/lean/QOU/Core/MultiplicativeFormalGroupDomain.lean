@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.Core.MultiplicativeFormalGroupDomain
+import MathlibContrib.Algebra.Order.MultiplicativeFormalGroupDomain
 
 /-!
 # `QOU.Core.MultiplicativeFormalGroupDomain` (import shim)
 
-This module moved to `MathlibContrib.Algebra.Core.MultiplicativeFormalGroupDomain` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.Order.MultiplicativeFormalGroupDomain` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Core.MultiplicativeFormalGroupDomain` lines keep working.
 -/

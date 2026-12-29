@@ -1,9 +1,9 @@
-import MathlibContrib.Analysis.Analytic.EuclideanCharts
+import MathlibContrib.Geometry.Manifold.EuclideanCharts
 
 /-!
 # `QOU.Transcendental.MathlibExt.EuclideanCharts` (import shim)
 
-This module moved to `MathlibContrib.Analysis.Analytic.EuclideanCharts` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Geometry.Manifold.EuclideanCharts` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Transcendental.MathlibExt.EuclideanCharts` lines keep working.
 -/

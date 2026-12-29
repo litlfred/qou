@@ -1,0 +1,188 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-29T20:22:28.177320+00:00",
+  "commitSha": "5d7dabc9797add17a3098912789055e63f621966",
+  "assertions": [
+    {
+      "name": "euler_characteristic_one_every_shape_every_t",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "V - E + F - T - O on the induced cell complex"
+    },
+    {
+      "name": "energy_exact_cubic_quasipolynomial",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "held-out t"
+    },
+    {
+      "name": "constant_term_shape_independent",
+      "computed": 0,
+      "expected": 0,
+      "passed": true,
+      "tolerance": 0,
+      "source": "verdict: 0 means the A^0 term is NOT topological"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 3,
+  "computation": "euler-constant-term",
+  "scriptFile": "euler_constant_term_probe.py",
+  "scriptHash": "20f9cfef6c37",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 60,
+    "output_dps": 60,
+    "guard_digits": 0,
+    "truncation_bound": "1e-60",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/euler_constant_term_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/euler_constant_term_probe.py"
+  },
+  "description": "Target 5 step 4b: is the A^0 term of the wave-2 strong energy topological (shape-independent)? Exact cell sums on five dilated FCC shapes; no measured value used.",
+  "contentBlock": "prop:tetrahedral-simplicial-network-saturation",
+  "parameters": {
+    "work_dps": 60,
+    "duration_ms": 30837
+  },
+  "data": {
+    "anti_fit_protocol": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "role": "derivation test; no AME value read"
+    },
+    "constant_term_by_shape": {
+      "OctH_t0mod2": {
+        "fit_t": [
+          6,
+          8,
+          10,
+          12
+        ],
+        "exact_on_checked_t_from": 4,
+        "C_E_MeV": "7.217630067",
+        "volume_coeff_MeV": "16.13451148"
+      },
+      "OctH_t1mod2": {
+        "fit_t": [
+          5,
+          7,
+          9,
+          11
+        ],
+        "exact_on_checked_t_from": 5,
+        "C_E_MeV": "7.217630067",
+        "volume_coeff_MeV": "16.13451148"
+      },
+      "OctS_t0mod2": {
+        "fit_t": [
+          4,
+          6,
+          8,
+          10
+        ],
+        "exact_on_checked_t_from": 4,
+        "C_E_MeV": "3.880044334",
+        "volume_coeff_MeV": "16.13451148"
+      },
+      "OctS_t1mod2": {
+        "fit_t": [
+          5,
+          7,
+          9,
+          11
+        ],
+        "exact_on_checked_t_from": 3,
+        "C_E_MeV": "3.880044334",
+        "volume_coeff_MeV": "16.13451148"
+      },
+      "CubeS_t0mod2": {
+        "fit_t": [
+          6,
+          8,
+          10,
+          12
+        ],
+        "exact_on_checked_t_from": 4,
+        "C_E_MeV": "-9.883286418",
+        "volume_coeff_MeV": "16.13451148"
+      },
+      "CubeS_t1mod2": {
+        "fit_t": [
+          7,
+          9,
+          11,
+          13
+        ],
+        "exact_on_checked_t_from": 3,
+        "C_E_MeV": "5.878655192",
+        "volume_coeff_MeV": "16.13451148"
+      },
+      "CuboS_t0mod2": {
+        "fit_t": [
+          6,
+          8,
+          10,
+          12
+        ],
+        "exact_on_checked_t_from": 4,
+        "C_E_MeV": "-12.12199453",
+        "volume_coeff_MeV": "16.13451148"
+      },
+      "CuboS_t1mod2": {
+        "fit_t": [
+          7,
+          9,
+          11,
+          13
+        ],
+        "exact_on_checked_t_from": 3,
+        "C_E_MeV": "-14.36591904",
+        "volume_coeff_MeV": "16.13451148"
+      },
+      "TetS_t0mod2": {
+        "fit_t": [
+          8,
+          10,
+          12,
+          14
+        ],
+        "exact_on_checked_t_from": 4,
+        "C_E_MeV": "-6.828323312",
+        "volume_coeff_MeV": "16.13451148"
+      },
+      "TetS_t1mod2": {
+        "fit_t": [
+          9,
+          11,
+          13,
+          15
+        ],
+        "exact_on_checked_t_from": 5,
+        "C_E_MeV": "-6.828323312",
+        "volume_coeff_MeV": "16.13451148"
+      }
+    },
+    "constant_term_spread_MeV": "21.5835491",
+    "lean": "QOU/Nuclear/LeptodermousConstantTerm.lean (cubic_inversion, cubic_constant_term, constant_coeff_eq)"
+  }
+}

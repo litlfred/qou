@@ -1,9 +1,9 @@
-import MathlibContrib.LinearAlgebra.DotCross
+import MathlibContrib.Algebra.BigOperators.DotCross
 
 /-!
 # `MathlibExt.DotCross` (import shim)
 
-This module moved to `MathlibContrib.LinearAlgebra.DotCross` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.BigOperators.DotCross` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import MathlibExt.DotCross` lines keep working.
 -/

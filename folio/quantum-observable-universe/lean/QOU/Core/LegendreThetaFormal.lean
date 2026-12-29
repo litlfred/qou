@@ -1,9 +1,9 @@
-import MathlibContrib.QSeries.Core.LegendreThetaFormal
+import MathlibContrib.QSeries.LegendreThetaFormal
 
 /-!
 # `QOU.Core.LegendreThetaFormal` (import shim)
 
-This module moved to `MathlibContrib.QSeries.Core.LegendreThetaFormal` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.QSeries.LegendreThetaFormal` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Core.LegendreThetaFormal` lines keep working.
 -/

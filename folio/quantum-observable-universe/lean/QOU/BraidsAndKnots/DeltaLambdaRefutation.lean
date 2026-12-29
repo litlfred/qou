@@ -1,9 +1,9 @@
-import MathlibContrib.LowDimTopology.BraidsAndKnots.DeltaLambdaRefutation
+import MathlibContrib.LowDimTopology.DeltaLambdaRefutation
 
 /-!
 # `QOU.BraidsAndKnots.DeltaLambdaRefutation` (import shim)
 
-This module moved to `MathlibContrib.LowDimTopology.BraidsAndKnots.DeltaLambdaRefutation` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.LowDimTopology.DeltaLambdaRefutation` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.BraidsAndKnots.DeltaLambdaRefutation` lines keep working.
 -/
