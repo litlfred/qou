@@ -105,6 +105,22 @@
         },
         "reviewed_tree": "dd70c4a92850f6e686ab1f0a3f498aec3e83df92",
         "evidence": "Independent reviews 2026-12-29 (three rounds, separate reviewing agents): earlier rounds FAILED it (W0 time clause missing from the proof, volume form not tied to the model in Lean); fixed. Last round PASS: comodule_universe_full gives the model with aether aObj s and integral haarC, and the observable universe with universal frame, fundamental object, volume form cap with its four values and turn s^3."
+      },
+      {
+        "field_hash": {
+          "md": "59c00b9ac586",
+          "ts": "ab315146d7c6",
+          "lean": "6ccc35cf346e",
+          "lean_statement": "870c7c2863c7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "d7c37b5e2ef8a5b359c15213a725e649a7f0bcb4",
+        "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md 96b7ae81841b) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29."
       }
     ]
   }

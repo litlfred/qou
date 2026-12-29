@@ -105,6 +105,22 @@
         },
         "reviewed_tree": "dd70c4a92850f6e686ab1f0a3f498aec3e83df92",
         "evidence": "Independent reviews 2026-12-29 (three rounds, separate reviewing agents): first round FAILED it for the undisclosed finite-rank structure; disclosed. Later round PASS: wenzl_bridge_aether states items 1 to 3 and its proof uses no Frobenius form, coevaluation or rigidity; Hecke relation, z and the examples checked."
+      },
+      {
+        "field_hash": {
+          "md": "d8759002706f",
+          "ts": "17526b93764c",
+          "lean": "36f5ce5f10a5",
+          "lean_statement": "209f85211c07"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "d7c37b5e2ef8a5b359c15213a725e649a7f0bcb4",
+        "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md cfbdcca330e0) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29."
       }
     ],
     "milnor-amalgamated-flow": [
