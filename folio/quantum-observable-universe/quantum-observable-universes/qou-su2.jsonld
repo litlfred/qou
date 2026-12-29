@@ -12,7 +12,7 @@
   ],
   "label": "ex:qou-su2",
   "kind": "example",
-  "title": "$\\mathrm{SU}(2)$ is observable",
+  "title": "$\\mathrm{SU}(2)$ satisfies every axiom except chirality",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/ex-quantum-universe-su2"

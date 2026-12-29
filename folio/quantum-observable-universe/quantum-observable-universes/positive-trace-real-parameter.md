@@ -9,7 +9,7 @@ So strict positivity excludes the roots of unity other than $\pm 1$. Item 1 is t
 
 **What positivity leaves open.** The conclusion that $q$ is real does not change when $q$ is replaced by $q^{-1}$ or by $-q$. So strict positivity selects neither a sign nor one of $q$ and $q^{-1}$, and it gives no value of $q$.
 
-**Positivity is a choice.** The conditions of a [quantum observable universe](#def:quantum-observable-universe) contain no involution and no positivity. Over $R = \mathbb{C}$ the [construction with a given loop value](#thm:universe-with-given-loop-value) gives a model of its axioms N0, N1, W0, W1 and W2 with $\delta = -(a^2 + a^{-2})$ for every $a \neq 0$, that is with $q = -a^2$ any nonzero complex number. So these conditions do not imply that $q$ is real. That the Markov trace is strictly positive is a further condition on the model.
+**Positivity is a choice.** The conditions of a [quantum observable universe](#def:quantum-observable-universe) contain no involution and no positivity. Over $R = \mathbb{C}$ the [construction with a given loop value](#thm:universe-with-given-loop-value) gives a model, with a chosen frame, of its axioms N0, N1, W0, W1 and W2 with $\delta = -(a^2 + a^{-2})$ for every $a \neq 0$, that is with $q = -a^2$ any nonzero complex number. So these conditions do not imply that $q$ is real. That the Markov trace is strictly positive is a further condition on the model.
 
 **Example.** For $q = e^{\pi i/3}$ we have $\delta = 1$ and $q^6 = 1$. On two strands $p = 1 - e_1$ satisfies $p^* p = p$ and $\mathrm{tr}(p) = 1 - \delta^{-1} = 0$.
 
