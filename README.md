@@ -218,9 +218,9 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| Models and Empirics of Quantum Observable Universes | Provable claims | 1764 | 1548 | **1548 sorry-free (87.8%)** |
+| Models and Empirics of Quantum Observable Universes | Provable claims | 1768 | 1551 | **1551 sorry-free (87.7%)** |
 | | Conjectures (open) | 253 | 189 | **138 class-axiomatised (54.5%)** |
-| | Definitions | 384 | 360 | — |
+| | Definitions | 395 | 361 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
 | | Definitions | 12 | 12 | — |
@@ -1483,6 +1483,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.StrandDuality` | `StrandDuality.lean` |
 | `MathlibExt.StrandMoves` | `StrandMoves.lean` |
 | `MathlibExt.StrandRootOfQ` | `StrandRootOfQ.lean` |
+| `MathlibExt.StrandsJoined` | `StrandsJoined.lean` |
 | `MathlibExt.StrandsSplit` | `StrandsSplit.lean` |
 | `MathlibExt.StrandsSplitSimple` | `StrandsSplitSimple.lean` |
 | `MathlibExt.StrandTowerTrace` | `StrandTowerTrace.lean` |

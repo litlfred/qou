@@ -8,8 +8,8 @@ collects the active choice IDs (every N-ID in the ID column outside the
   1. the stated count "There are **K** active choices" equals the active IDs,
      counted as the register's own opening sentence counts them: each pair
      named in "counting N1 and N2, ... each as one row" counts once, and an ID
-     marked "(convention)" in the ID column is not counted (it stays in the
-     baseline, so it still cannot be added silently);
+     marked "(convention)" or "(identification)" in the ID column is not
+     counted (it stays in the baseline, so it still cannot be added silently);
   2. no active ID is missing from the baseline (a new choice needs the
      owner's card and a `Strangler-admit:` line, then --update);
   3. the count never exceeds the baseline.
@@ -55,7 +55,8 @@ def counted(text, ids):
         if not line.startswith("|") or line.startswith("|---"):
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if len(cells) >= 4 and "(convention)" in cells[1]:
+        if len(cells) >= 4 and any(
+                k in cells[1] for k in ("(convention)", "(identification)")):
             conventions.update(f"N{n}" for n in re.findall(r"N(\d+)", cells[1]))
     pairs = []
     m = re.search(r"counting ((?:N\d+ and N\d+(?:, (?:and )?)?)+) each as one row", text)
@@ -82,14 +83,14 @@ def main():
     count, conv = counted(text, ids)
     if stated != count:
         errs.append(f"stated count {stated} != {count} counted choices "
-                    f"({len(ids)} active IDs {ids}; conventions {conv})")
+                    f"({len(ids)} active IDs {ids}; not counted {conv})")
     new = [i for i in ids if i not in bset]
     if new:
         errs.append(f"new active choices not in baseline: {new}")
     if len(ids) > len(bset):
         errs.append(f"active count grew: {len(ids)} > baseline {len(bset)}")
     print(f"named choices: {count} counted, {len(ids)} active IDs (baseline {len(bset)}): "
-          f"{' '.join(ids)}; conventions {conv}")
+          f"{' '.join(ids)}; not counted {conv}")
     drained = sorted(bset - set(ids), key=lambda s: int(s[1:]))
     if drained:
         print(f"drained since baseline: {drained} (run --update to lower the baseline)")
