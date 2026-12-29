@@ -10,6 +10,6 @@ Let $A$ be an algebra in $\mathcal{C}$ that is *connected*, $\dim \operatorname{
 | $E_6$ | $k = 10$ | $0, 6$ |
 | $E_8$ | $k = 28$ | $0, 10, 18, 28$ |
 
-The condition on the weights holds when $\mathcal{C}$ has a twist $\theta$ that acts on $L_j$ by $\zeta^{j(j+2)}$, for a primitive root of unity $\zeta$ of order $4(k+2)$, and $\theta_A = \mathrm{id}_A$.
+The condition on the weights holds when $\mathcal{C}$ has a time operator $T$ that acts on $L_j$ by $\zeta^{j(j+2)}$, for a primitive root of unity $\zeta$ of order $4(k+2)$, and $T_A = \mathrm{id}_A$.
 
 This is the list of Kirillov and Ostrik \cite{kirillov-ostrik2002}. It holds without assuming that $A$ is commutative. The proposition does not say that an algebra of each type exists. For type $A$ it is the unit object, type $D$ is [constructed next](#prop:type-d-algebra-level-k), and types $E_6$ and $E_8$ are [constructed after it](#prop:exceptional-algebras-level-k).
