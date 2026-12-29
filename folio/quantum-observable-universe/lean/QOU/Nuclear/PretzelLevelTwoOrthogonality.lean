@@ -37,7 +37,7 @@ values `h(k)` are numerical (the probe certifies them at two values of `q` to
 `10⁻³⁹`); they are not formalised here. The analytic statements, if
 formalised, belong in `QOU/Transcendental/`.
 
--- Ref: [ggm-2021] library/arxiv-2012.00062v3 eq (Wortho), Thm 1.3(c)
+-- Ref: [garoufalidis-gu-marino2023peacock] library/arxiv-2012.00062v3 eq (Wortho), Thm 1.3(c)
 -- Ref: [garoufalidis-zagier-2024] library/arxiv-2111.06645v3 §3.3, §5.1 eq (Orthogonality2)
 -/
 

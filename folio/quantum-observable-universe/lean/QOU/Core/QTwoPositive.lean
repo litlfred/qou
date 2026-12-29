@@ -1,22 +1,9 @@
-import Mathlib.Tactic
+import MathlibContrib.Data.Core.QTwoPositive
 
 /-!
-# `[2]_q = q + q⁻¹` is positive for `q > 0`
+# `QOU.Core.QTwoPositive` (import shim)
 
-Moved out of `QOU.Transcendental.MassTheory.HeatKernelQDeformations` by the per-theorem
-strangler (names and namespace unchanged).
+This module moved to `MathlibContrib.Data.Core.QTwoPositive` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Core.QTwoPositive` lines keep working.
 -/
-
-set_option autoImplicit false
-
-namespace QOU.Archimedean
-namespace HeatKernelQDeformations
-
-/-- `[2]_q = q + q⁻¹` over `ℝ`. -/
-noncomputable def qTwo (q : ℝ) : ℝ := q + q⁻¹
-
-theorem qTwo_pos {q : ℝ} (hq : 0 < q) : 0 < qTwo q := by
-  unfold qTwo; positivity
-
-end HeatKernelQDeformations
-end QOU.Archimedean

@@ -14,8 +14,7 @@
   "kind": "proposition",
   "title": "The residue spectral sum stops at the confinement level",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-graded-trace-block-sum",
-    "papers/quantum-observable-universe/blocks/conj-gs-residue-at-root-existence"
+    "papers/quantum-observable-universe/blocks/prop-graded-trace-block-sum"
   ],
   "tags": [
     "gs-filtration",

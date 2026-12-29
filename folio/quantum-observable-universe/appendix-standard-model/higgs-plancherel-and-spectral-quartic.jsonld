@@ -12,7 +12,7 @@
   ],
   "label": "thm:higgs-plancherel-and-spectral-quartic",
   "kind": "theorem",
-  "title": "Pre-fibre spin-one Plancherel Higgs ratio, spectral quartic trace, and near-critical boundary lock",
+  "title": "Identities for the quantum integer $[3]_q$, equal-entry power sums, a seven-term Lagrange identity, and a cleared quadratic relation",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-lagrangian",
     "papers/quantum-observable-universe/blocks/def-gauge-action-groupoid",

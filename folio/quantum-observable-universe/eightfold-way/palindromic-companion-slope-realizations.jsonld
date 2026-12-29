@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-palindromic-companion-slope-realizations",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:palindromic-companion-slope-realizations",
+  "kind": "proposition",
+  "title": "The palindromic profile $(0, -r, -r, 0)$ is realised at $r = 1, 2, 4$ by the unknot colour-shift, Borromean-step and figure-eight companions",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-rsz-three-slope-splitting",
+    "papers/quantum-observable-universe/blocks/rem-colour-tower-ladder",
+    "papers/quantum-observable-universe/blocks/thm-chiral-quark-b3-slots-and-jarlskog-cp"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-palindromic-companion-slope-realizations"
+  ],
+  "cites": [
+    "references/garoufalidis-le-2005"
+  ],
+  "tags": [
+    "eightfold-way",
+    "q-difference",
+    "coloured-jones",
+    "newton-polygon"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.palindromic_companion_slope_realizations_r1_r2_r4",
+  "text": "palindromic-companion-slope-realizations.md",
+  "provenance": "authored"
+}
