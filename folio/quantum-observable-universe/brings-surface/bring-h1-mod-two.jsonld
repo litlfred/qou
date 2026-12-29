@@ -27,7 +27,7 @@
     "characteristic-two",
     "symmetric-group"
   ],
-  "leanRef": "qou:QOU.BringsSurface.BringH1ModTwo.h1Equiv2_equivariant",
+  "leanRef": "qou:QOU.BringsSurface.BringH1ModTwo.bring_h1_mod_two_every_item",
   "text": "bring-h1-mod-two.md",
   "provenance": "authored"
 }

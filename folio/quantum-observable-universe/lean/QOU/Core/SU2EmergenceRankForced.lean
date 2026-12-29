@@ -9,26 +9,20 @@ corpus proof nor the Lean carries that claim:
 
 * `prf:su2-emergence` argues `G = SL(2) ∩ U(2) = SU(2)` from two lemmas whose
   conclusions are *stated* as `G ⊆ SL(2,ℂ)` and `G ⊆ U(2)`. The rank is an
-  **input** to both, not an output of either. `VolumeForm.lean`'s own §2
-  heading says so: "SU(2) from **rank-2** + dagger".
+  **input** to both, not an output of either.
 * The block's `lean.ref` resolves to `QOU.SU2Emergence`, a `structure` whose
   fields are `gaugeGroupType`, `ext_sq_action` and
   `det_one : ∀ g, ext_sq_action g = 𝟙 exteriorSquare`. It never mentions
   `SU(2)` and never mentions the rank.
-* The two supporting lemmas are `class SU2EmergenceVolumeDeterminant
-  (det_g : ℝ) : Prop where det_eq_one : det_g = 1` and its dagger twin —
-  each restating its own conclusion, with docstrings saying the witness is
-  "pending".
 
-So the block asserted a theorem the formalisation did not have.
+So that structure alone does not give the theorem of the block.
 
 ## What was already there, and what was missing
 
-Two things **were** proved, sorry-free, in `su2_emergence_volume_determinant.lean`
+Two things are proved in `su2_emergence_volume_determinant.lean`
 and `su2_emergence_dagger_unitarity.lean`: that `det g = 1` lifts `g` into
 `SL(2,ℂ)`, and (`su2_emergence_combined`) that `g * star g = 1` together with
-`det g = 1` puts `g` in `Matrix.specialUnitaryGroup (Fin 2) ℂ`. Those are real
-derivations, not restatements.
+`det g = 1` puts `g` in `Matrix.specialUnitaryGroup (Fin 2) ℂ`.
 
 What was missing is the **rank**, and it is now available:
 `exteriorSquareDim_eq_one_iff : exteriorSquareDim N = 1 ↔ N = 2`

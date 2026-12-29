@@ -183,4 +183,16 @@ theorem no_summand_of_rank_one [Nontrivial K] {n : ℕ} (hn : 2 ≤ n) (B : Modu
   have := Nat.le_of_dvd one_pos hd
   omega
 
+/-- **The summands of three strands under a fibre functor**, every item of `prop:fibre-functor-cube-no-singlet`, for every
+monoidal linear functor `F` from the Temperley–Lieb category over a nonzero commutative ring and any loop value: (1) the rank of
+a summand at a field over `K`, (2) no summand is free of rank one when one strand is free of rank `n ≥ 2`. -/
+theorem fibre_functor_cube_no_singlet [Nontrivial K] {L : Type*} [CommRing L] (hL : IsField L) [Algebra K L] :
+    (Module.Finite K (F.obj (obj δ 1)) → ∀ e : obj δ 3 ⟶ obj δ 3, e ≫ e = e →
+      ∃ r ≤ 2, Module.finrank L (L ⊗[K] LinearMap.range (F.map e).hom) = r * Module.finrank L (L ⊗[K] F.obj (obj δ 1)) ∨
+        Module.finrank L (L ⊗[K] LinearMap.range (F.map e).hom) + r * Module.finrank L (L ⊗[K] F.obj (obj δ 1)) =
+          Module.finrank L (L ⊗[K] F.obj (obj δ 1)) ^ 3) ∧
+    ∀ n : ℕ, 2 ≤ n → Nonempty (Module.Basis (Fin n) K (F.obj (obj δ 1))) → ∀ e : obj δ 3 ⟶ obj δ 3, e ≫ e = e →
+      IsEmpty (Module.Basis (Fin 1) K (LinearMap.range (F.map e).hom)) :=
+  ⟨fun _ _ he => rank_summand F he L hL, fun _ hn ⟨B⟩ _ he => ⟨no_summand_of_rank_one F hn B he⟩⟩
+
 end QOU.HeckeTemperleyLieb.FormFibre

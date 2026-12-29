@@ -9,7 +9,7 @@ export default conjecture({
   uses: [
     // The first is the condition in the `.md` banner (bean `qou-s3zd`). It is not
     // transitively reachable, so it is not redundant under `prune-transitive-deps.ts`.
-    "conj:gravity-spectral-prefactor",
+    "def:binding-scale-catalan",
     "rem:binding-alpha-shift-extension",
     "rem:strutinsky-from-graded-trace",
   ],

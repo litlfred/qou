@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "deligne-mumford1969",
+  "type": "article-journal",
+  "title": "The irreducibility of the space of curves of given genus",
+  "author": [
+    {
+      "family": "Deligne",
+      "given": "Pierre"
+    },
+    {
+      "family": "Mumford",
+      "given": "David"
+    }
+  ],
+  "container-title": "Publications Mathématiques de l'IHÉS",
+  "issued": {
+    "date-parts": [
+      [
+        1969
+      ]
+    ]
+  },
+  "volume": "36",
+  "page": "75-109",
+  "DOI": "10.1007/BF02684599",
+  "URL": "https://doi.org/10.1007/BF02684599",
+  "note": "verified 2026-12-27 on the Numdam BibTeX export PMIHES_1969__36__75_0 (title, authors, volume, pages, 1969, DOI)."
+}

@@ -10,7 +10,7 @@ export default proof({
     "prop:sl-n-color-framing",
   ],
   lean: {
-    ref: "qou:QOU.EightfoldWay.GarsideAmphichiralityAndTreeLevelStrongCpVanishing.ocneanuTraceLevelNCleared_gluonZPow_bar_even",
+    ref: "qou:QOU.EightfoldWay.GarsideAmphichiralityAndTreeLevelStrongCpVanishing.garside_amphichirality_and_bar_odd_trace",
     validation: "leanok",
   },
   authorNotes: [

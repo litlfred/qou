@@ -8,4 +8,4 @@ $$
 2. Let $r + s \neq 0$. For odd $n$ the winding form of $T(2,n)$ has $\alpha_{\neq 0} \neq 0$, for either orientation. For even $n$ it has $\alpha_{\neq 0} = 0$ exactly for the two antiparallel orientations.
 3. Let $r + s \neq 0$ and $m \ge 1$, and let $B$ be an operator on $V^{\otimes m}$ that preserves the weight and does not kill the highest weight vector. Then the trace over all labels $\sum_{c,d} B_{c,d} \prod_k t_{c(k)\,d(k)}$ has a part of non-zero weight.
 
-The [charge circle](#def:reeb-charge-circle) has $(r,s) = (0,1)$, so there the weight of $\alpha$ is the winding. The [thermal weight](#def:reeb-thermal-circle) is half the weight with $(r,s) = (1,1)$, and gives the winding too. By the third clause the orientation cannot be left out: a sum over all labels is never of weight zero.
+The [time loop](#def:reeb-time-loop) has $(r,s) = (0,1)$, so there the weight of $\alpha$ is the winding. The [thermal weight](#def:reeb-thermal-circle) is half the weight with $(r,s) = (1,1)$, and gives the winding too. By the third clause the orientation cannot be left out: a sum over all labels is never of weight zero.

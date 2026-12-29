@@ -1,0 +1,101 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "yako2005",
+  "type": "article-journal",
+  "title": "Determination of the Gamow–Teller quenching factor from charge exchange reactions on ⁹⁰Zr",
+  "author": [
+    {
+      "family": "Yako",
+      "given": "K."
+    },
+    {
+      "family": "Sakai",
+      "given": "H."
+    },
+    {
+      "family": "Greenfield",
+      "given": "M. B."
+    },
+    {
+      "family": "Hatanaka",
+      "given": "K."
+    },
+    {
+      "family": "Hatano",
+      "given": "M."
+    },
+    {
+      "family": "Kamiya",
+      "given": "J."
+    },
+    {
+      "family": "Kato",
+      "given": "H."
+    },
+    {
+      "family": "Kitamura",
+      "given": "Y."
+    },
+    {
+      "family": "Maeda",
+      "given": "Y."
+    },
+    {
+      "family": "Morris",
+      "given": "C. L."
+    },
+    {
+      "family": "Okamura",
+      "given": "H."
+    },
+    {
+      "family": "Rapaport",
+      "given": "J."
+    },
+    {
+      "family": "Saito",
+      "given": "T."
+    },
+    {
+      "family": "Sakemi",
+      "given": "Y."
+    },
+    {
+      "family": "Sekiguchi",
+      "given": "K."
+    },
+    {
+      "family": "Shimizu",
+      "given": "Y."
+    },
+    {
+      "family": "Suda",
+      "given": "K."
+    },
+    {
+      "family": "Tamii",
+      "given": "A."
+    },
+    {
+      "family": "Uchigashima",
+      "given": "N."
+    },
+    {
+      "family": "Wakasa",
+      "given": "T."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "volume": "615",
+  "page": "193-199",
+  "DOI": "10.1016/j.physletb.2005.04.032",
+  "URL": "https://arxiv.org/abs/nucl-ex/0411011",
+  "note": "verified 2026-12-27 on the arXiv record nucl-ex/0411011 (title, twenty authors, journal-ref Phys. Lett. B 615 (2005) 193-199, DOI)."
+}

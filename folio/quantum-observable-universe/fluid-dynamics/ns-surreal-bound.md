@@ -1,6 +1,6 @@
 Within the $q$-deformed model, the asymptotic competition between cascade growth and viscous damping as $q \to 1^+$ admits a formal rate comparison in the surreal extension.
 
-Let $\varepsilon \in \mathrm{Der}(A)$ be a positive infinitesimal parameterising $q = 1 + \varepsilon$. In the $q > 1$ regime, the gap scale $\Delta_q \asymp \varepsilon^3$ acts as an effective dissipation scale alongside the conjectured Kolmogorov-closure enstrophy ceiling of [the critical-exponent conjecture](#conj:critical-exponent).
+Let $\varepsilon$ be a positive infinitesimal, the [Reeb infinitesimal](#def:reeb-epsilon), parameterising $q = 1 + \varepsilon$. In the $q > 1$ regime, the gap scale $\Delta_q \asymp \varepsilon^3$ acts as an effective dissipation scale alongside the conjectured Kolmogorov-closure enstrophy ceiling of [the critical-exponent conjecture](#conj:critical-exponent).
 
 **The surreal rate comparison.** Near $\varepsilon = 0$, two formal rates are compared:
 - Dissipation gap $\Delta_q \asymp \varepsilon^3$ (damping scale of the unrescaled $q$-model)

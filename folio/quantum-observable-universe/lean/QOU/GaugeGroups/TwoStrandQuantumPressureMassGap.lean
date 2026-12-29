@@ -79,7 +79,7 @@ separates QOU's algebraic `q > 1` regime from continuum Yang–Mills dimensional
      `(1 + eps) * ((1 + eps)² * h_q) = (1 + eps)² * ((1 + eps)² - 1) = eps * (2 + eps) * (1 + eps)²`
      and `(1 + eps) * two_Delta_q = eps³ * (2 + eps)`.
 
--- Ref: [jaffe-witten2006] A. Jaffe & E. Witten, Quantum Yang–Mills Theory, Clay Mill. Probl. (2006)
+-- Ref: [jaffe2006] A. Jaffe & E. Witten, Quantum Yang–Mills Theory, Clay Mill. Probl. (2006)
 -- Ref: [madelung1927] E. Madelung, Z. Phys. 40 (1927), 322–326
 -- Ref: [bohm1952] D. Bohm, Phys. Rev. 85 (1952), 166–193
 -- Ref: [temperley-lieb1971] H. N. V. Temperley & E. H. Lieb, Proc. R. Soc. Lond. A 322 (1971), 251–280

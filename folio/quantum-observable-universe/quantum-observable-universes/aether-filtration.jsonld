@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-aether-filtration",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:aether-filtration",
+  "kind": "theorem",
+  "title": "The aether is a union of levels with compatible duals",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-comodule-universe",
+    "papers/quantum-observable-universe/blocks/prop-objects-with-duals",
+    "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-1"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-aether-filtration"
+  ],
+  "cites": [
+    "references/majid1995"
+  ],
+  "tags": [
+    "filtration",
+    "rigidity",
+    "dual",
+    "aether",
+    "peter-weyl"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.Transmutation.aether_filtration",
+  "text": "aether-filtration.md",
+  "provenance": "authored"
+}

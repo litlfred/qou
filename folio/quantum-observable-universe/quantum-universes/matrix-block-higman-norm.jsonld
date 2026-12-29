@@ -29,7 +29,7 @@
     "trace",
     "schur-element"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.schurWeightedNorm_eq_trace_smul_one",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.matrix_block_higman_norm",
   "text": "matrix-block-higman-norm.md",
   "provenance": "authored"
 }

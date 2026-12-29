@@ -5,5 +5,5 @@ export default proof({
   of: "prop:little-q-legendre-norm-recurrence",
   title: "Proof: Haar norms, recurrence and raising coupling of the little q-Legendre modes",
   uses: ["prop:little-q-legendre-norm-recurrence", "prop:weight-block-ladder-q-laplacian"],
-  lean: { ref: "qou:QOU.FluidDynamics.QLegendreNorm.H_eq_prod" },
+  lean: { ref: "qou:QOU.FluidDynamics.QLegendreRecurrence.little_q_legendre_norm_recurrence" },
 });

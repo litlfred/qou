@@ -269,6 +269,22 @@
         },
         "reviewed_tree": "a0869fa9953f6a6a87c4960152d528184d7b811b",
         "evidence": "(a), (b): core_levi_form. (c) dform_eq_curl, (d) wedge_dform, (e) curl_smul, over a commutative ring with three derivations; the bullets on the kernel are wedge_dform_smul, dform_smul_plane and dot_curl_smul. Only a sign remark in the proof of (c) changed since the last review."
+      },
+      {
+        "field_hash": {
+          "md": "4856121563a6",
+          "ts": "85580b09ed43",
+          "lean": "b8bd09c8acee",
+          "lean_statement": "51d5f051c31b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "4e14b230336cc0f8de01b59354330a694d6c5c54",
+        "evidence": "Read the page, its proof and the named *_every_item Lean theorem side by side: every item of the statement is a clause of the theorem over the stated ring with the stated hypotheses, and the narrative proof uses the same steps as the Lean proof (qou-elvi)."
       }
     ],
     "proof-rater-strategy-clarity": [

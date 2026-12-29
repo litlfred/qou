@@ -27,11 +27,9 @@ Two independent problems, both checkable:
    theorem's `\label`; but its fields are `gaugeGroupType : Type*`,
    `ext_sq_action`, and `det_one : ∀ g, ext_sq_action g = 𝟙 exteriorSquare`.
    It says a group acts trivially on the exterior square. It does not mention
-   `SU(2)`, and it does not mention the rank. The two supporting lemmas are
-   `class SU2EmergenceVolumeDeterminant (det_g : ℝ) where det_eq_one :
-   det_g = 1` and its dagger twin — restatements of their own conclusions,
-   with docstrings saying the witness is "pending the categorical determinant
-   formalisation in Mathlib".
+   `SU(2)`, and it does not mention the rank. The two supporting lemmas,
+   `QOU.StandardModel.su2_emergence_volume_determinant_of_preserves` and
+   `QOU.su2_emergence_dagger_unitarity`, are proved, and take the rank as given.
 
 So link 1 of the D-forcing chain rests on a citation, not a derivation, in
 both the prose and the formalisation.

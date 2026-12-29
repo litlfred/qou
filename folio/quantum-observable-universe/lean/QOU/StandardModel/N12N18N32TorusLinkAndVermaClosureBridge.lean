@@ -8,6 +8,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import MathlibExt.QuantumSixJ.QInt
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # `QOU.StandardModel.N12N18N32TorusLinkAndVermaClosureBridge`
@@ -121,12 +122,9 @@ private lemma pow_strict_mono_of_one_lt {r : R} (hr : 1 < r) {a b : ℕ} (hab : 
   rw [hexp] at h1
   exact h1
 
-private lemma inv_pos_of_pos {q qi : R} (hq : q * qi = 1) (hq0 : 0 < q) : 0 < qi :=
-  pos_of_mul_pos_right (by rw [hq]; exact zero_lt_one) hq0.le
-
 private lemma inv_lt_one_iff_one_lt {q qi : R} (hq : q * qi = 1) (hq0 : 0 < q) :
     qi < 1 ↔ 1 < q := by
-  have hqi0 : 0 < qi := inv_pos_of_pos hq hq0
+  have hqi0 : 0 < qi := UnitGtOneDichotomy.inv_pos_of_mul hq hq0
   constructor
   · intro hlt
     have hmul : q * (1 - qi) = q - 1 := by linear_combination -hq
@@ -361,7 +359,7 @@ theorem n12_plancherel_ladder_gap_and_convexity
         (q ^ 2 - 1) ^ 2 * (q ^ 4 + qi ^ 8) ∧
       2 * plancherelEven q qi 3 < plancherelEven q qi 2 + plancherelEven q qi 4) := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  have hqi0 : 0 < qi := inv_pos_of_pos hq hq0
+  have hqi0 : 0 < qi := UnitGtOneDichotomy.inv_pos_of_mul hq hq0
   have hqi1 : qi < 1 := (inv_lt_one_iff_one_lt hq hq0).2 hq1
   have hq2_gt1 : 1 < q ^ 2 := by nlinarith
   have hstep : ∀ m : ℕ,
@@ -490,7 +488,7 @@ theorem n18_simultaneous_s2_a1_unique_from_deck_and_unit_slope
         simp only [mul_one] at hfac
         have hqa_gt : q < q ^ a := by
           simpa using pow_strict_mono_of_one_lt hq1 (show 1 < a by omega)
-        have hqi0 : 0 < qi := inv_pos_of_pos hq hq0
+        have hqi0 : 0 < qi := UnitGtOneDichotomy.inv_pos_of_mul hq hq0
         have hqia_lt : qi ^ a < qi := by
           obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_lt (show 1 < a by omega)
           have hsub : qi ^ (d + 1) < 1 := pow_lt_one_of_pos_lt_one hqi0 hqi1 d
@@ -645,7 +643,7 @@ theorem n32_six_way_chirality_convergence_lock
     (1 < q ↔ ∀ m : ℕ, qi ^ (2 * (m + 1) + 1) < qi ^ (2 * m + 1)) ∧
     (1 < q ↔ ∀ M : ℕ, 1 ≤ M → vermaPosSum qi M < (M : S)) ∧
     (1 < q ↔ 1 < q ^ 6) := by
-  have hqi0 : 0 < qi := inv_pos_of_pos hq hq0
+  have hqi0 : 0 < qi := UnitGtOneDichotomy.inv_pos_of_mul hq hq0
   have h12 : 1 < q ↔ 0 < q - qi := by
     constructor
     · intro hgt
@@ -734,7 +732,7 @@ theorem n18_n32_convergence_ceiling_and_passivity
     (∀ (M : ℕ) (x : S), 1 ≤ M → 0 ≤ x → x < 1 →
       vermaEulerProd qi x M < vermaEulerProd qi 1 M) := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  have hqi0 : 0 < qi := inv_pos_of_pos hq hq0
+  have hqi0 : 0 < qi := UnitGtOneDichotomy.inv_pos_of_mul hq hq0
   have hqi1 : qi < 1 := (inv_lt_one_iff_one_lt hq hq0).2 hq1
   have hh_pos : 0 < q - qi := by linarith
   have hceil : ∀ M : ℕ, (q - qi) * vermaPosSum qi M < 1 := by

@@ -1,0 +1,27 @@
+facet n = 3
+facet n = 4
+facet n = 5
+facets done {'P1 n=3': True, 'P3 n=3': True, 'P2 n=3': True, 'P2 agree iff a=1/delta n=3': True, 'P4 n=3': True, 'P1 n=4': True, 'P3 n=4': True, 'P2 n=4': True, 'P2 agree iff a=1/delta n=4': True, 'P4 n=4': True, 'P1 n=5': True, 'P3 n=5': True, 'P2 n=5': True, 'P2 agree iff a=1/delta n=5': True, 'P4 n=5': True}
+  P6 at r=1, s=1: C = 144*q/(q**2 + 1)  ok
+  P6 at r=2, s=3: C = 144*q/(q**2 + 1)  ok
+  P6 at r=1/7, s=5: C = 144*q/(q**2 + 1)  ok
+P1 n=3                           PASS
+P3 n=3                           PASS
+P2 n=3                           PASS
+P2 agree iff a=1/delta n=3       PASS
+P4 n=3                           PASS
+P1 n=4                           PASS
+P3 n=4                           PASS
+P2 n=4                           PASS
+P2 agree iff a=1/delta n=4       PASS
+P4 n=4                           PASS
+P1 n=5                           PASS
+P3 n=5                           PASS
+P2 n=5                           PASS
+P2 agree iff a=1/delta n=5       PASS
+P4 n=5                           PASS
+P5                               PASS
+Bring counts (V,E,F)=(30,60,24)  PASS
+P6 C = 144/delta                 PASS
+P6 corner incidences = 120       PASS
+19/19 pass

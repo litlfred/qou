@@ -1,0 +1,20 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "oeis-A000111",
+  "type": "webpage",
+  "title": "Euler or up/down numbers: e.g.f. sec(x) + tan(x)",
+  "author": [
+    {
+      "literal": "OEIS Foundation"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "URL": "https://oeis.org/A000111",
+  "note": "verified 2026-12-27 on the OEIS page A000111 (sequence name). The year is the access year; OEIS entries are continually edited."
+}

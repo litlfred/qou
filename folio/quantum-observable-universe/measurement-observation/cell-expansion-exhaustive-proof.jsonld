@@ -21,6 +21,7 @@
     "mobius-inversion",
     "inclusion-exclusion"
   ],
+  "leanRef": "qou:QOU.Core.CellExpansion.cell_expansion_exhaustive",
   "text": "cell-expansion-exhaustive-proof.md",
   "provenance": "authored"
 }

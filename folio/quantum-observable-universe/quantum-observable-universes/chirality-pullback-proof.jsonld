@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-chirality-pullback"
   ],
+  "leanRef": "qou:QOU.PreTranscription.T2CausalChiralitySheaf.VacuumPresheaf.chirality_pullback",
   "text": "chirality-pullback-proof.md",
   "provenance": "authored"
 }

@@ -17,19 +17,13 @@ coordinate map is
 
 $$ \det = \frac{(q^2+1)\,(q^2-q+1)^3\,(q^2+q+1)^3}{q^7}, $$
 
-so the degeneracy locus is exactly the Wenzl genericity condition at
-rank 3: the hypotheses are $q \neq 0$, $q^2 + 1 \neq 0$ ($[2]$-type)
-and $q^4 + q^2 + 1 = (q^2+q+1)(q^2-q+1) \neq 0$ ($[3]$-type).  Over
-$\mathbb{R}$ all three hold for every $q \notin \{0, \pm 1\}$… indeed
-$q^2+1 > 0$ and $q^4+q^2+1 > 0$ always, so only $q \neq 0$ remains.
+so the map is invertible exactly when $q^2 + 1$ ($[2]$-type) and
+$q^4 + q^2 + 1 = (q^2+q+1)(q^2-q+1)$ ($[3]$-type) are units, $q$ being
+one.  These are the hypotheses.  Over $\mathbb{R}$ both hold for every
+$q \neq 0$, since $q^2+1 > 0$ and $q^4+q^2+1 > 0$.
 
-**Semisimplicity note (honest):** Mathlib currently lists
-`IsSemisimpleRing (Matrix ι ι R)` as `proof_wanted`
-(`RingTheory/SimpleModule/Basic.lean`), so the `IsSemisimpleRing`
-Prop for $H_3(q)$ cannot yet be obtained by transfer.  The explicit
-isomorphism below *is* the Wedderburn decomposition — strictly more
-informative — and the Prop-level corollary lands the day the Mathlib
-gap closes.
+`HeckeH3Semisimple` deduces `IsSemisimpleRing` for $H_3(q)$ from this
+isomorphism when $K$ is a semisimple ring.
 
 Base ring (§7c): generic `[CommRing K]` (owner, 2026-12-07: "No fractions").
 The inverses of `q`, `q^2+1` and `q^4+q^2+1` are `Ring.inverse`, under the
@@ -233,9 +227,8 @@ theorem blockOf_wedderburnInvV (q : K) (hq : IsUnit q)
     grind
 
 /-- **The rank-3 Wedderburn isomorphism (sorry-free):**
-    $H_3(q) \cong K \times K \times M_2(K)$ whenever $q \neq 0$,
-    $q^2+1 \neq 0$ and $q^4+q^2+1 \neq 0$ — exactly the Wenzl
-    genericity locus at rank 3, read off the determinant. -/
+    $H_3(q) \cong K \times K \times M_2(K)$ whenever $q$,
+    $q^2+1$ and $q^4+q^2+1$ are units of the commutative ring $K$. -/
 noncomputable def wedderburn₃ (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
     (h3 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     H3A K (q - Ring.inverse q) ≃ₐ[K] K × K × Matrix (Fin 2) (Fin 2) K :=

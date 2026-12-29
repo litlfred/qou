@@ -14,6 +14,7 @@ export default remark({
     "photon",
   ],
   uses: [
+    "rem:discrete-planck-step",
     "rem:reeb-exceptional-divisor",
     "rem:golden-ratio-degeneration",
   ],

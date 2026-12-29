@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "noumi2002",
+  "type": "article-journal",
+  "title": "Sigma-nucleus potential in A=28",
+  "author": [
+    {
+      "family": "Noumi",
+      "given": "H."
+    },
+    {
+      "family": "Saha",
+      "given": "P. K."
+    },
+    {
+      "family": "Abe",
+      "given": "D."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2002,
+        8
+      ]
+    ]
+  },
+  "volume": "89",
+  "issue": "7",
+  "page": "072301",
+  "DOI": "10.1103/PhysRevLett.89.072301",
+  "URL": "https://doi.org/10.1103/PhysRevLett.89.072301",
+  "note": "verified 2026-12-27 on the BVB library catalogue record (title, 36 authors, volume, issue, article 072301, Aug 2002, DOI). Only the first three of the 36 authors are transcribed."
+}

@@ -5,6 +5,7 @@ export default remark({
   label: "rem:vertex-operator-dictionary",
   title: "VOA--QOU dictionary",
   uses: [
+    "def:reeb-time-loop",
     "def:reeb-bundle",
     "def:vertex-operator",
     "rem:observation-fermion-action",

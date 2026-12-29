@@ -28,7 +28,7 @@
     "degree",
     "stokes"
   ],
-  "leanRef": "qou:QOU.QBeta.TetIndexTriality.tet_degree_bound_proved",
+  "leanRef": "qou:QOU.QBeta.TetIndexModule.tetrahedron_index_degree",
   "text": "tetrahedron-index-degree.md",
   "provenance": "authored"
 }

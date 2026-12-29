@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.Observations.MirrorConjugation.mirror_conjugation_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21214." },
     {
       kind: "status",
       date: "2026-12-15",
@@ -12,7 +13,7 @@ export default proposition({
   renamedFrom: ["conj:complex-chirality-rotation"],
   title: "On the unit circle, the mirror is complex conjugation",
   lean: {
-    ref: "qou:QOU.Observations.MirrorConjugation.eval_invert_unit_circle",
+    ref: "qou:QOU.Observations.MirrorConjugation.mirror_conjugation_every_item",
   },
   proofs: ["prf:mirror-conjugation-unit-circle"],
   uses: [
