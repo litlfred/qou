@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T08:42:30Z",
- "generatedBy": "preview-index.yml run 52483372188",
+ "generatedAt": "2026-12-29T08:46:57Z",
+ "generatedBy": "preview-index.yml run 52484493675",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,165 @@
   }
  },
  "prs": [
+  {
+   "number": 21486,
+   "title": "A charged strand does not supply the constant term of 1/\u03b1 (Lean and note)",
+   "stage": "ready",
+   "labels": [],
+   "head": "108491393d9d8e56706e9e516b8aac2f6a9879c6",
+   "branch": "claude/constant-term-response",
+   "updatedAt": "2026-12-29T08:46:19Z",
+   "createdAt": "2026-12-29T08:07:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 21346,
+   "title": "QA: per-Lean-block Mathlib reuse / contribute audit",
+   "stage": "ready",
+   "labels": [],
+   "head": "10192245299f11427b8c135415bfd5403c66888b",
+   "branch": "claude/project-thread-128ien",
+   "updatedAt": "2026-12-29T08:46:18Z",
+   "createdAt": "2026-12-28T17:10:42Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuBfUK8mVEsyjuqiK76Ku3oF"
+   }
+  },
+  {
+   "number": 21491,
+   "title": "Warn when a PR has no project-thread link",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "96f2bbdfc6d1c36e374d28d400b34d63c5f3eedf",
+   "branch": "claude/project-thread-48isw1",
+   "updatedAt": "2026-12-29T08:46:07Z",
+   "createdAt": "2026-12-29T08:21:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuRAX3YRAcaqmKJK6Ta6G4rY"
+   }
+  },
+  {
+   "number": 21421,
+   "title": "Muon gap: five leads tested, and no map joins the muon and tau words (Lean)",
+   "stage": "ready",
+   "labels": [],
+   "head": "5008e2179dba665cdc6b3b71685861812f139902",
+   "branch": "claude/muon-five-leads",
+   "updatedAt": "2026-12-29T08:45:50Z",
+   "createdAt": "2026-12-28T21:28:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 21496,
+   "title": "Publish \u03b1_s(M_Z) at 4 loops with the corpus's own charm and bottom thresholds",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "07fa12fb2cbc3455e5281752b15d7f665dcfe490",
+   "branch": "claude/alpha-s-corpus-thresholds-1798532773",
+   "updatedAt": "2026-12-29T08:45:41Z",
+   "createdAt": "2026-12-29T08:27:09Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21505,
+   "title": "Lean: spin-orbit operator squares to L\u00b2 \u2212 \u03c3\u00b7L; \u03ba\u00b2 = (j+\u00bd)\u00b2 (qou-zf1b)",
+   "stage": "ready",
+   "labels": [],
+   "head": "b0312f2efdb10e482b825077eb7c489a895cce6f",
+   "branch": "claude/project-thread-x9nkjb",
+   "updatedAt": "2026-12-29T08:45:21Z",
+   "createdAt": "2026-12-29T08:37:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21506,
+   "title": "The constant in the Chern\u2013Simons integral of the figure-eight knot: Lean proof",
+   "stage": "ready",
+   "labels": [],
+   "head": "aee9c9b17d7594ce6ef57ac2762ac80445485079",
+   "branch": "claude/project-thread-l8hf08",
+   "updatedAt": "2026-12-29T08:45:03Z",
+   "createdAt": "2026-12-29T08:44:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu4sVCNKHCzkWchXNx921E3h"
+   }
+  },
+  {
+   "number": 20390,
+   "title": "Linking-charge bridge: braid character, framing, linearity, named charge-reading premise",
+   "stage": "ready",
+   "labels": [],
+   "head": "12b5275303e243a5a803284d7366224dafffc7ad",
+   "branch": "claude/linking-charge-braid-character-2026-12-27",
+   "updatedAt": "2026-12-29T08:44:50Z",
+   "createdAt": "2026-12-27T03:14:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 20961,
+   "title": "Align five statements with the gluon, photon and electron definitions and with #20907",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "24c7c1dbb5df3ce2daa2fd565860123a08c93157",
+   "branch": "claude/defsync-conflicts-2026-12-27",
+   "updatedAt": "2026-12-29T08:44:44Z",
+   "createdAt": "2026-12-27T19:04:10Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21487,
+   "title": "CKM Hodge-dual premise: drop the redundant holomorphy clause",
+   "stage": "ready",
+   "labels": [],
+   "head": "9723b8628dc9332a1be052ee8451ccbf829ca30e",
+   "branch": "claude/ckm-premise-no-holomorphy-2026-12-29",
+   "updatedAt": "2026-12-29T08:44:38Z",
+   "createdAt": "2026-12-29T08:17:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 20426,
+   "title": "Braided exterior algebra of a self-dual object: ranks 1, n, 1, 0; N20 cites it",
+   "stage": "ready",
+   "labels": [],
+   "head": "72359e2e8698229f3fbf6ac2909fbcec972f9de3",
+   "branch": "claude/braided-exterior-self-dual-2026-12-27",
+   "updatedAt": "2026-12-29T08:43:02Z",
+   "createdAt": "2026-12-27T04:10:02Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21489,
    "title": "Replace the fold-realises-CPT conjecture with a proof that it fails",
@@ -220,18 +379,6 @@
    }
   },
   {
-   "number": 21505,
-   "title": "Lean: spin-orbit operator squares to L\u00b2 \u2212 \u03c3\u00b7L; \u03ba\u00b2 = (j+\u00bd)\u00b2 (qou-zf1b)",
-   "stage": "ready",
-   "labels": [],
-   "head": "b0312f2efdb10e482b825077eb7c489a895cce6f",
-   "branch": "claude/project-thread-x9nkjb",
-   "updatedAt": "2026-12-29T08:37:17Z",
-   "createdAt": "2026-12-29T08:37:17Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 19735,
    "title": "KG backfill: InformationTheory (qou-fbit): WeylCentre block, two remark refs, retire 4 P-vs-NP scaffolds",
    "stage": "ready",
@@ -255,20 +402,6 @@
    "branch": "claude/h1e0-quartet-share-criterion",
    "updatedAt": "2026-12-29T08:36:51Z",
    "createdAt": "2026-12-27T10:44:38Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21492,
-   "title": "Arakelov 1/\u03c0 from de Jong; retire the contentless horizon class",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c781c208a3fc0abcfe179b14d8bbd7bd7317c8f3",
-   "branch": "claude/project-thread-7h87pd",
-   "updatedAt": "2026-12-29T08:35:59Z",
-   "createdAt": "2026-12-29T08:23:44Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -420,36 +553,6 @@
    }
   },
   {
-   "number": 21487,
-   "title": "CKM Hodge-dual premise: drop the redundant holomorphy clause",
-   "stage": "ready",
-   "labels": [],
-   "head": "e6d1780c87bcf468e78dffd57e5a1c3a54754c11",
-   "branch": "claude/ckm-premise-no-holomorphy-2026-12-29",
-   "updatedAt": "2026-12-29T08:29:51Z",
-   "createdAt": "2026-12-29T08:17:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 21491,
-   "title": "Warn when a PR has no project-thread link",
-   "stage": "ready",
-   "labels": [],
-   "head": "96f2bbdfc6d1c36e374d28d400b34d63c5f3eedf",
-   "branch": "claude/project-thread-48isw1",
-   "updatedAt": "2026-12-29T08:29:42Z",
-   "createdAt": "2026-12-29T08:21:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuRAX3YRAcaqmKJK6Ta6G4rY"
-   }
-  },
-  {
    "number": 21499,
    "title": "math(mass-tower): exterior cube of the slot module vanishes at \u03bb = \u22121, every depth, generic q",
    "stage": "ready",
@@ -493,30 +596,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuVBYXQHLDX9KnMgpT6eTcWu"
    }
-  },
-  {
-   "number": 21496,
-   "title": "Publish \u03b1_s(M_Z) at 4 loops with the corpus's own charm and bottom thresholds",
-   "stage": "ready",
-   "labels": [],
-   "head": "07fa12fb2cbc3455e5281752b15d7f665dcfe490",
-   "branch": "claude/alpha-s-corpus-thresholds-1798532773",
-   "updatedAt": "2026-12-29T08:27:09Z",
-   "createdAt": "2026-12-29T08:27:09Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20426,
-   "title": "Braided exterior algebra of a self-dual object: ranks 1, n, 1, 0; N20 cites it",
-   "stage": "ready",
-   "labels": [],
-   "head": "f29d717f4cdb8a6aa9505883759314df78c6ceb9",
-   "branch": "claude/braided-exterior-self-dual-2026-12-27",
-   "updatedAt": "2026-12-29T08:25:21Z",
-   "createdAt": "2026-12-27T04:10:02Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21422,
@@ -595,36 +674,6 @@
     "qa": "",
     "build": "",
     "anyFail": false
-   }
-  },
-  {
-   "number": 21486,
-   "title": "A charged strand does not supply the constant term of 1/\u03b1 (Lean and note)",
-   "stage": "ready",
-   "labels": [],
-   "head": "093ef4b769c6e9146cebc99d04ff68d4dddafc14",
-   "branch": "claude/constant-term-response",
-   "updatedAt": "2026-12-29T08:19:51Z",
-   "createdAt": "2026-12-29T08:07:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
-   "number": 21346,
-   "title": "QA: per-Lean-block Mathlib reuse / contribute audit",
-   "stage": "ready",
-   "labels": [],
-   "head": "cdfe12253868f634cd074616ab87f4770d2dcd63",
-   "branch": "claude/project-thread-128ien",
-   "updatedAt": "2026-12-29T08:19:44Z",
-   "createdAt": "2026-12-28T17:10:42Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuBfUK8mVEsyjuqiK76Ku3oF"
    }
   },
   {
@@ -1010,21 +1059,6 @@
    "preview": "claude-volume-conjecture-connected-sums-five-two"
   },
   {
-   "number": 21421,
-   "title": "Muon gap: five leads tested, and no map joins the muon and tau words (Lean)",
-   "stage": "ready",
-   "labels": [],
-   "head": "9a2eae6d99d803781fd9bb0d7c2aeb24f3e8de6a",
-   "branch": "claude/muon-five-leads",
-   "updatedAt": "2026-12-28T21:28:16Z",
-   "createdAt": "2026-12-28T21:28:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
    "number": 21364,
    "title": "Two particles: interaction, the nucleon bond and the cost of joining",
    "stage": "draft",
@@ -1074,21 +1108,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgFwYju7JGVNMEnaA2u4B77T"
    },
    "preview": "claude-project-thread-l02lr3"
-  },
-  {
-   "number": 20390,
-   "title": "Linking-charge bridge: braid character, framing, linearity, named charge-reading premise",
-   "stage": "ready",
-   "labels": [],
-   "head": "d80c2722508e65f0a0008ce2bf99aa2ee1b1652e",
-   "branch": "claude/linking-charge-braid-character-2026-12-27",
-   "updatedAt": "2026-12-28T21:20:48Z",
-   "createdAt": "2026-12-27T03:14:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
   },
   {
    "number": 20476,
@@ -1838,24 +1857,6 @@
    "branch": "claude/defsync-isospin-statements-2026-12-27",
    "updatedAt": "2026-12-27T19:39:58Z",
    "createdAt": "2026-12-27T19:39:58Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20961,
-   "title": "Align five statements with the gluon, photon and electron definitions and with #20907",
-   "stage": "ready",
-   "labels": [],
-   "head": "ec19e4fe12fd7d8859640ae8d293cf1a85263c46",
-   "branch": "claude/defsync-conflicts-2026-12-27",
-   "updatedAt": "2026-12-27T19:04:10Z",
-   "createdAt": "2026-12-27T19:04:10Z",
    "author": "litlfred",
    "thread": {},
    "checks": {
