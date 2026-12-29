@@ -1,4 +1,4 @@
-This section uses [*Bring's Surface*](#chap:brings-surface).
+This section uses [*Bring's Surface*](#chap:brings-surface) and [*Mechanics of the Aether*](#chap:mechanics-of-the-aether).
 
 [The regularity-breakdown conjecture](#conj:regularity-breakdown) of the previous section needs a concrete candidate for loss of smoothness, and the anti-parallel vortex pair is the standard one. Even where [shell-tail collapse](#prop:qns-shell-tail-collapse) controls high wavenumbers at fixed $q > 1$, reaching $q \to 1^+$ needs compactness and lower bounds on colliding filaments. This section states these as conjectures and analyses the collision geometry.
 

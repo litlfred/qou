@@ -1,4 +1,4 @@
-This section uses [*Lifting and Descent*](#chap:torsion) and [*Bring's Surface*](#chap:brings-surface).
+This section uses [*Bring's Surface*](#chap:brings-surface) and [*Mechanics of the Aether*](#chap:mechanics-of-the-aether).
 
 The thermodynamic sections count operations; this section asks what one operation of the Reeb flow is, as a discrete dynamical system. The Reeb clock itself, with the [Planck time](#def:planck-time) and the [operational entropy](#def:operational-entropy) $\eta_q$, is set up in [The Reeb clock](#sec:aether-reeb-clock); here the flow is read on the :refterm[exceptional divisor]{#exceptional-divisor} and at the Big Bang.
 

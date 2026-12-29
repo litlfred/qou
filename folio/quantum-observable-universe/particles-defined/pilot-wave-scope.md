@@ -1,4 +1,4 @@
-This section uses [*Braids and Knots*](#chap:path-integrals-braiding).
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding) and [*Mechanics of the Aether*](#chap:mechanics-of-the-aether).
 
 Readers who know de Broglie–Bohm theory will recognise a two-layer structure here. This section says how far the resemblance goes.
 

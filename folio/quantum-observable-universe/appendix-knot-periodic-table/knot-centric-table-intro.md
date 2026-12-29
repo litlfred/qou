@@ -1,4 +1,4 @@
-This section uses [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement), [*Mass Analysis*](#chap:mass-theory) and [*Predicted Particle Spectra*](#chap:predicted-spectra).
+This section uses [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement) and [*Predicted Particle Spectra*](#chap:predicted-spectra).
 
 The [nuclide registry](#sec:knot-periodic-table) lists elements by atomic number $Z$, an ordering imposed from outside the objects it catalogues. Each element is a knot, a nuclear Borromean shell structure dressed by the electron level words $e_n = \sigma_0\sigma_1\sigma_0\sigma_2\cdots\sigma_n$ of its occupied shells, so it can instead be indexed by its own topological data. This section builds that [knot-centric periodic table](#rem:knot-centric-table).
 

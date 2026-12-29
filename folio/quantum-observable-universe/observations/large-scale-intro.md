@@ -1,5 +1,3 @@
-This section uses [*Lifting and Descent*](#chap:torsion) and [*Gravity and Spacetime Emergence*](#chap:gravity-spacetime-emergence).
-
 The $q$ that sets nuclear shells also acts at long wavelengths. This section collects what the model says at astrophysical and cosmological scales. The claims are readings, stated as remarks, and each is paired with the data that could test it.
 
 [The CMB data](#sec:cmb-torsion-data) are the Planck, WMAP, ACT and SPT maps. A non-uniform $q$-torsion on the genus-$4$ base curve would show in them as low-multipole anomalies.

@@ -1,4 +1,4 @@
-This section uses [*Lifting and Descent*](#chap:torsion).
+This section uses [*Lifting and Descent*](#chap:torsion) and [*Mechanics of the Aether*](#chap:mechanics-of-the-aether).
 
 The modular categories of [the previous section](#sec:observable-mtc-root-of-unity-braiding) approach $q = 1$ through roots of unity; this section approaches it along real $q > 1$ and states what should happen there. The $q$-Navier--Stokes system is expected, but not proved, to be well-posed for $q > 1$ ([conditional global regularity](#conj:q-ns-wellposedness)). The unit layers, shell-tail collapse and Leray profiles named in the title are developed in [$q$-Navier--Stokes and vortices](#sec:aether-q-navier-stokes).
 

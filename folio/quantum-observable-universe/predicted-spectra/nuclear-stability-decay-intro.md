@@ -1,4 +1,4 @@
-This section uses [*Particles*](#chap:particles-defined), [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement) and [*Nuclear Interactions and Binding*](#chap:nuclear-interactions).
+This section uses [*Particles*](#chap:particles-defined) and [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement).
 
 Isotopes off the valley decay toward it. In the skein calculus a $\beta$ decay is one crossing change on the normal form of the nuclear braid, and lepton number must be conserved. This section sets up that surgery and follows its two-strand consequence, the charged-lepton tower.
 

@@ -1,4 +1,4 @@
-This section uses [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement).
+This section uses [*$q$-Geometry*](#chap:q-geometry).
 
 The branching sections compute individual decay energies; stability needs them all at once. A nucleus is $\beta$-stable when both its $\beta^-$ and $\beta^+$ $Q$-values are negative, that is when it sits at the minimum of its isobaric mass parabola. This section builds the functional whose isobaric minima give that line and studies its symmetries.
 

@@ -1,4 +1,4 @@
-This section uses [*The Mass Endomorphism*](#chap:mass-endomorphism) and [*Nuclear Interactions and Binding*](#chap:nuclear-interactions).
+This section uses [*The Mass Endomorphism*](#chap:mass-endomorphism).
 
 The mass endomorphism of Volume I gives the leading-order mass of a nucleus as a :refterm[Markov trace]{#markov-trace} of its braid word. This section asks whether that trace can be computed reliably at $q_0$, and how its masses compare with measurement for the lightest nuclei $p, n, D, T, {}^3\mathrm{He}$.
 

@@ -1,4 +1,4 @@
-This section uses [*Braids and Knots*](#chap:path-integrals-braiding), [*Bring's Surface*](#chap:brings-surface), [*The Mass Endomorphism*](#chap:mass-endomorphism) and [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement).
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding), [*Bring's Surface*](#chap:brings-surface), [*The Mass Endomorphism*](#chap:mass-endomorphism) and [*Mass Analysis*](#chap:mass-theory).
 
 When the :refterm[Gröbner-Shirshov]{#groebner-shirshov-basis} :refterm[spectral sequence]{#spectral-sequence} of $H_n(q)$ collapses at generic $q$, the surviving Hochschild cohomology classes (classes of the dual of the complex that computes :refterm[Hochschild homology]{#hochschild-homology}) on the $E_\infty$ page partition into discrete curvature-rank strata. Pairing those strata against the :refterm[Frobenius]{#frobenius-pairing} co-dimension trace isolates a universal rational weight on each central idempotent.
 

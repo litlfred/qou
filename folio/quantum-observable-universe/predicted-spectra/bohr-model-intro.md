@@ -1,4 +1,4 @@
-This section uses [*Mass Analysis*](#chap:mass-theory).
+This section uses [*Mass Analysis*](#chap:mass-theory) and [*Molecular Construction from Nucleon Braids*](#chap:molecular-construction).
 
 Bohr's model of hydrogen \cite{bohr1913} has three parts: the levels $E_n = E_1/n^2$, the radii $r_n = n^2 a_0$, and the Rydberg formula for the lines between two levels. Each of them follows from one balance, a kinetic term of degree $-2$ in the scale against a Coulomb term of degree $-1$, once the kinetic coefficient carries the factor $n^2$. In this paper the factor $n^2$ is already derived: it is the exponent $4C + 1$ of the full twist on the one-row diagram $(n-1)$ ([full-twist exponent](#prop:rydberg-content-ladder)), and Pauli's two constraints are identities of the self-square ([scale balance](#prop:rydberg-scale-balance)).
 

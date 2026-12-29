@@ -1,4 +1,4 @@
-This section uses [*The Mass Endomorphism*](#chap:mass-endomorphism), [*Particles*](#chap:particles-defined), [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement) and [*Mass Analysis*](#chap:mass-theory).
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding), [*Particles*](#chap:particles-defined), [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement) and [*Mass Analysis*](#chap:mass-theory).
 
 With [the typed Garside element](#def:typed-garside-element) in hand, converting a neutron strand to a proton strand is a single insertion into a product of $2 \times 2$ transfer matrices along the braid word. This section computes the free-neutron case symbolically and separates what is algebraic from what depends on the archimedean realisation.
 

@@ -1,5 +1,3 @@
-This section uses [*Braids and Knots*](#chap:path-integrals-braiding).
-
 The previous chapters turn particles into closed braids and braids into elements of the :refterm[Iwahori–Hecke algebra]{#hecke-algebra}. This chapter asks how a closed braid determines a single scalar, its mass, and develops the algebra that computes it. Volume II reads these scalars as particle masses through the knot–particle dictionary ([*Knots, Particles, and Confinement*](#chap:knots-particles-confinement)) and its Eightfold Way multiplets ([*The Eightfold Way and Flavor Structure*](#chap:eightfold-way)). Three objects take part, and they are kept apart by name ([notation register](#prose:notation-collisions)):
 1. The **mass endomorphism** $\mathcal{M}(K) \in \mathrm{End}_{\mathbf{C}}(X_K)$, a categorical morphism on the :refterm[Reshetikhin–Turaev]{#reshetikhin-turaev-functor} long-knot object $X_K$.
 2. The **:refterm[Hecke mass element]{#hecke-mass-element}** $\Phi_{\mathrm{mass}}(\beta) \in H_n(R, q)$, the image of $\mathcal{M}(K)$ in the Hecke algebra, acting on $V^{\otimes n}$ by [quantum Schur–Weyl duality](#prop:quantum-schur-weyl-duality).

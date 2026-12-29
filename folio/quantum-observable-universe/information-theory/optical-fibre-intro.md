@@ -1,4 +1,4 @@
-This section uses [*Lifting and Descent*](#chap:torsion) and [*Gravity and Spacetime Emergence*](#chap:gravity-spacetime-emergence).
+This section uses [*Lifting and Descent*](#chap:torsion), [*Mechanics of the Aether*](#chap:mechanics-of-the-aether) and [*Gravity and Spacetime Emergence*](#chap:gravity-spacetime-emergence).
 
 The previous sections fix a light speed $c_q$ and a step $\hbar_q$; this section asks how they show up in the transmission of information along a physical channel. The channel itself, the [one-dimensional channel](#def:one-dim-qou-channel) carrying a braid word whose output is its :refterm[Markov trace]{#markov-trace}, the non-interaction of parallel fibres and the channel capacity, is set up in [Computation and channels](#sec:aether-computation). The physical "fibre" here is a waveguide, distinct from the fibre functor $\tau$.
 

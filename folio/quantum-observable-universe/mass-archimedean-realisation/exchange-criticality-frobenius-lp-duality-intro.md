@@ -1,4 +1,4 @@
-This section uses [*The Mass Endomorphism*](#chap:mass-endomorphism), [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement), [*Mass Analysis*](#chap:mass-theory) and [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel).
+This section uses [*The Mass Endomorphism*](#chap:mass-endomorphism), [*q-Hyperbolic Geometry*](#chap:climax-volume-mass), [*Mass Analysis*](#chap:mass-theory) and [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel).
 
 The derived light-isotope formula leaves a binding gap, and this section asks where the remaining coefficients of a mass formula come from. One fact about the two-body channel is proved: [deformed exchange criticality](#prop:reeb-pn-magnitude-criticality), the matrix identity $g^2(1 + [2]_v^2) = 1$ that characterises the pn-bond magnitude over any commutative ring. Its [linking normalisation](#conj:reeb-linking-cwf-normalization) and the reading of the [knot factor as a Frobenius self-pairing ratio](#conj:knot-factor-frobenius-pairing) are conjectures.
 

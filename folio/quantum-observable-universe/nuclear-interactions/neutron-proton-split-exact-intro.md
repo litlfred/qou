@@ -1,4 +1,4 @@
-This section uses [*Particles*](#chap:particles-defined).
+This section uses [*Particles*](#chap:particles-defined) and [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement).
 
 The strong force hardly tells a proton from a neutron, and the two masses differ by about a tenth of a percent. This section collects what the construction fixes about that difference before any scale is chosen. All statements are exact algebra. None of them gives the size of the split.
 

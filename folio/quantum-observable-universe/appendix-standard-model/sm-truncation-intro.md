@@ -1,4 +1,4 @@
-This section uses [*$q$-Geometry*](#chap:q-geometry), [*Bring's Surface*](#chap:brings-surface), [*Particles*](#chap:particles-defined) and [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement).
+This section uses [*$q$-Geometry*](#chap:q-geometry), [*Bring's Surface*](#chap:brings-surface) and [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement).
 
 The [Fermat-cubic proposition](#prop:hypercharge-fermat-cubic) says which hypercharges are admissible; this section asks what braid can carry them. The answer is a chain in which each step fixes one more piece of the charge assignment, ending with [five strands from Bring's surface](#prop:strand-count-from-bring) and the [hypercharge sign as Bring's orientation](#prop:hypercharge-sign-is-bring-orientation).
 

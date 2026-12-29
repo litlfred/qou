@@ -1,4 +1,4 @@
-This section uses [*The Mass Endomorphism*](#chap:mass-endomorphism) and [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement).
+This section uses [*Lifting and Descent*](#chap:torsion), [*The Mass Endomorphism*](#chap:mass-endomorphism), [*Mechanics of the Aether*](#chap:mechanics-of-the-aether) and [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement).
 
 The causal speed $c_q = 1/(q - 1)$ and the Planck bandwidth are fixed in [the causal cone and the energy–momentum relation](#sec:causal-cone-energy-momentum) and [the Reeb clock](#sec:aether-reeb-clock), and the Planck steps of [the previous section](#sec:golden-julia-dynamics) supply the ticks. With a speed available, the natural question is whether a braid class has a rest energy $\mathfrak{m}\,c_q^2$, and what that energy is not.
 

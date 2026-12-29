@@ -1,4 +1,4 @@
-This section uses [*Mechanics of the Aether*](#chap:mechanics-of-the-aether) and [*Particles*](#chap:particles-defined).
+This section uses [*Mechanics of the Aether*](#chap:mechanics-of-the-aether).
 
 The computational horizon of [the skein-complexity section](#sec:skein-complexity-cocenter-obstruction-hierarchy) lives on a single resolution tree. This section globalises it to spacetime. The :refterm[brane]{#brane} tower $A_0 \hookrightarrow A_1 \hookrightarrow A_2 \hookrightarrow \cdots$ stratifies every affine chart by jet order, and a horizon is a codimension-$1$ locus where the lowest floor $A_0$ vanishes while higher floors leak through. The goal is the decomposition of the observable part of the bundle category into aeons and the [adjacency](#def:aeon-adjacency) relation between them. The section consists of definitions and remarks; its proved statements about aeons are in [the next section](#sec:horizon-functors-graded-completeness-ccc).
 

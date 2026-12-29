@@ -1,4 +1,4 @@
-This section uses [*Bring's Surface*](#chap:brings-surface), [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement), [*Mass Analysis*](#chap:mass-theory) and [*Predicted Particle Spectra*](#chap:predicted-spectra).
+This section uses [*Particles*](#chap:particles-defined), [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement), [*Mass Analysis*](#chap:mass-theory) and [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel).
 
 The Master Tables of the [calibration section](#sec:master-atlas-calibration) stop at a few benchmark nuclides. This section extends the dictionary to every element. An atom with $Z$ protons and $N$ neutrons is the composite $Z\mathfrak{p} \oplus N\mathfrak{n} \oplus Z\,e^-$: the three-strand nucleon words Hopf-linked to $Z$ electron words. The central object is the [recursive atom-word atlas](#def:recursive-atom-atlas), which identifies each confined particle or atom with the Markov class of the closure of its canonical :refterm[Hecke]{#hecke-algebra} element and assembles composite entries from nucleon and $\alpha$-cluster constituents.
 

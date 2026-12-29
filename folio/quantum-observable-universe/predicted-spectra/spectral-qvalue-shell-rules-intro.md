@@ -1,4 +1,4 @@
-This section uses [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement) and [*Post-Wall Archimedean Period and Three-Calibration Realisation*](#chap:mass-archimedean-realisation).
+This section uses [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement), [*Mass Analysis*](#chap:mass-theory) and [*Post-Wall Archimedean Period and Three-Calibration Realisation*](#chap:mass-archimedean-realisation).
 
 The [sign of the Skein polynomial](#prop:skein-polynomial-sign) does not see individual decays. Resolving individual $\mathcal{Q}_q$-values needs a basis in which the transition operator is diagonal. The embeddable torus knots on $\Sigma_4$ provide one.
 

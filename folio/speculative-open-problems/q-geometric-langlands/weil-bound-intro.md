@@ -1,4 +1,4 @@
-This section uses the chapter [*Braids and Knots*](#quantum-observable-universe:chap:path-integrals-braiding) of the monograph \cite{leitner2026}.
+This section uses the chapters [*Braids and Knots*](#quantum-observable-universe:chap:path-integrals-braiding) and [*Mechanics of the Aether*](#quantum-observable-universe:chap:mechanics-of-the-aether) of the monograph \cite{leitner2026}.
 
 Throughout this section $q = |\mathbb{F}_q|$ denotes the cardinality of a finite field—a prime power, not the real deformation parameter of the archimedean chapters—so no continuous limit $q \to 1$ is taken here.
 

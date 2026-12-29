@@ -1,4 +1,4 @@
-This section uses [*Braids and Knots*](#chap:path-integrals-braiding), [*Particles*](#chap:particles-defined) and [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement).
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding) and [*Particles*](#chap:particles-defined).
 
 The chapter opener separates the $A_2$ of three strands from the $A_2$ of flavour. Before any multiplet is built one must know what the deformation parameter $q$ changes in the flavour root datum, and which quantum numbers the braid words can supply.
 

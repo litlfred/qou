@@ -1,4 +1,4 @@
-This section uses [*Particles*](#chap:particles-defined) and [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement).
+This section uses [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement).
 
 Which multi-nucleon words survive? A closure is stable when no single move lowers its action, and torus links are the natural candidates because their complements carry no hyperbolic volume. This section gives the criterion and its weak-interaction counterpart.
 

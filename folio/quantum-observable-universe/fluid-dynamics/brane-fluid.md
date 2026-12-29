@@ -1,4 +1,4 @@
-This section uses [*Bring's Surface*](#chap:brings-surface), [*Mechanics of the Aether*](#chap:mechanics-of-the-aether), [*Particles*](#chap:particles-defined) and [*Nuclear Interactions and Binding*](#chap:nuclear-interactions).
+This section uses [*Bring's Surface*](#chap:brings-surface), [*Mechanics of the Aether*](#chap:mechanics-of-the-aether) and [*Nuclear Interactions and Binding*](#chap:nuclear-interactions).
 
 The :refterm[brane]{#brane} of a [quantum observable universe](#def:quantum-observable-universe) carries a fluid dynamics. The [aether deformation parameter](#def:aether-parameter) $q$ sets the effective brane thickness. At $q = 1$, the brane is infinitely thin (classical vacuum). At $q > 1$, it acquires a finite transverse extent governed by the $q$-deformed contact geometry. The resulting dynamics inherits three features absent from classical Navier--Stokes theory:
 

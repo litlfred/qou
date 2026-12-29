@@ -1,4 +1,4 @@
-This section uses [*Braids and Knots*](#chap:path-integrals-braiding), [*The Mass Endomorphism*](#chap:mass-endomorphism) and [*Mass Analysis*](#chap:mass-theory).
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding), [*The Mass Endomorphism*](#chap:mass-endomorphism), [*Particles*](#chap:particles-defined) and [*Mass Analysis*](#chap:mass-theory).
 
 The nuclear sections take electrons and positrons as given strands. This section asks where they come from: pair creation $\gamma\gamma \to e^+e^-$. In the crystal limit two photons $\gamma(\varphi), \gamma(\psi) \in H_3(R, q)$, each of the form $1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\,\sigma_0\sigma_1^{-1}$, meet at a Type-B folded crystal fixed point. Its involutive symmetry projects onto the :refterm[electron]{#electron-knot} word $\sigma_0\sigma_1\sigma_0 \in B_3$ and its bar conjugate, the word of the :refterm[positron]{#positron-knot} ([antiparticle](#def:antiparticle)). Whether the fixed point also produces the dual strand weights is open.
 

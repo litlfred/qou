@@ -1,4 +1,4 @@
-This section uses [*Lifting and Descent*](#chap:torsion), [*Braids and Knots*](#chap:path-integrals-braiding), [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement) and [*Mass Analysis*](#chap:mass-theory).
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding), [*Particles*](#chap:particles-defined), [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement) and [*Mass Analysis*](#chap:mass-theory).
 
 The preceding chapters assign a braid to each nucleon and a mass functional to each braid. A theory of nuclear structure must then say how $A$ nucleon braids bind into a nucleus $\mathcal{N}(Z, N)$, why some counts $(Z, N)$ close shells, and what sets the energy released in $\beta$ and $\alpha$ decay. This chapter builds that theory on the :refterm[Iwahori–Hecke algebra]{#hecke-algebra} $H_A(q)$. Its algebraic statements are proved over $\mathbb{Q}(q)$ or over general commutative rings; evaluations at the calibrated $q_0$ against nuclear data are comparisons with measurement, and each section marks its conjectures as such.
 

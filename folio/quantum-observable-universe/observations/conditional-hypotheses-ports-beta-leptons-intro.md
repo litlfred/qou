@@ -1,4 +1,4 @@
-This section uses [*Particles*](#chap:particles-defined), [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement), [*Mass Analysis*](#chap:mass-theory) and [*Fluid Dynamics of the Brane*](#chap:fluid-dynamics).
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding), [*Particles*](#chap:particles-defined), [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement) and [*Fluid Dynamics of the Brane*](#chap:fluid-dynamics).
 
 The third group answers three questions: how a nucleon shares its bonds, how the β-decay functional is built, and how lepton and proton masses relate to volumes.
 

@@ -1,4 +1,4 @@
-This section uses [*The Mass Endomorphism*](#chap:mass-endomorphism), [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement), [*Mass Analysis*](#chap:mass-theory) and [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel).
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding), [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement), [*Mass Analysis*](#chap:mass-theory) and [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel).
 
 With the pre-archimedean chain assembled, the mass formula itself can be written down and its pieces graded by how much of each is proved. The central statement is the [unified mass formula](#conj:knot-mass-formula-unified), a conjecture: the mass of a vortex is the Markov tower term plus a :refterm[Frobenius]{#frobenius-pairing} co-Casimir correction. Its working form is the [six-term mass expression](#def:six-term-mass-expression), whose table lists the derivation source, the evaluation method and the status of each term.
 

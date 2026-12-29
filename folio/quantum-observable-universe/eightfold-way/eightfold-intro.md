@@ -1,4 +1,4 @@
-This section uses [*Braids and Knots*](#chap:path-integrals-braiding).
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding) and [*Particles*](#chap:particles-defined).
 
 The previous chapter established the knot-particle dictionary: each
 observable particle corresponds to a specific braid configuration in the

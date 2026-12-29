@@ -1,4 +1,4 @@
-This section uses [*Braids and Knots*](#chap:path-integrals-braiding) and [*Particles*](#chap:particles-defined).
+This section uses [*Particles*](#chap:particles-defined).
 
 Confined particles and collision transitions describe states one at a time. The passage from quarks to molecules is a sequence of foldings and dressings, and this section organises those operations into a category, then studies the elementary vertex from which the first rung of that sequence is built.
 

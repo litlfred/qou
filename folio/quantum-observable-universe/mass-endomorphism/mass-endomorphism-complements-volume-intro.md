@@ -1,4 +1,4 @@
-This section uses [*Braids and Knots*](#chap:path-integrals-braiding) and [*Bring's Surface*](#chap:brings-surface).
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding).
 
 These notes support the chapter's last four sections: the complex volume, the per-block character closed forms, and the Baer-$*$ chirality pairing. Most give derivations, prior art or physical readings beside the statements they serve, and they say where a reading goes beyond what is proved.
 

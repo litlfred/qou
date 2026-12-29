@@ -1,4 +1,4 @@
-This section uses [*Bring's Surface*](#chap:brings-surface), [*Nuclear Interactions and Binding*](#chap:nuclear-interactions), [*Fluid Dynamics of the Brane*](#chap:fluid-dynamics) and [*Information-Theoretic Perspectives*](#chap:info-theory).
+This section uses [*Fluid Dynamics of the Brane*](#chap:fluid-dynamics), [*Information-Theoretic Perspectives*](#chap:info-theory) and [*Measurement and Observation*](#chap:measurement-observation).
 
 In amorphous matter, thermal disorder averages local fluctuations of the Reeb phase away. In a pure single crystal, the lattice can add them up coherently. This section asks whether that makes a crystal a probe of the local value of $q$. It begins with the exact geometry of diffraction from the face-centred cubic lattice, [Bragg reflection from FCC](#prop:fcc-bragg-reflection), proved over a commutative ring with the cube edge left free.
 

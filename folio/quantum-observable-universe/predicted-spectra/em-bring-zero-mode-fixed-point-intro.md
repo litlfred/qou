@@ -1,4 +1,4 @@
-This section uses [*$q$-Geometry*](#chap:q-geometry), [*Bring's Surface*](#chap:brings-surface), [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement) and [*Mass Analysis*](#chap:mass-theory).
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding), [*$q$-Geometry*](#chap:q-geometry), [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement) and [*Mass Analysis*](#chap:mass-theory).
 
 The bare projection $q[9]_q[10]_q$ leaves a small infrared residual against the measured inverse coupling. This section asks where that residual could come from on Bring's surface, and how it could feed back into the coupling.
 

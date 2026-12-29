@@ -1,5 +1,3 @@
-This section uses [*$q$-Geometry*](#chap:q-geometry) and [*Mechanics of the Aether*](#chap:mechanics-of-the-aether).
-
 When one tick is one crossing application, any state monoid with a writhe homomorphism to $\mathbb{Z}$, the braid group $B_n$ in particular, is well-founded and has no closed causal chains ([crossing-application chains](#lem:crossing-application-chains), [no closed causal chains](#rem:no-goedel-closed-chains)). This section asks what such causal acyclicity does to self-reference: can an observer inside the universe decide statements about its own stage?
 
 The answer is [graded observational completeness](#thm:graded-observational-completeness-and-inner-outer-ca). A decoupled outer observer decides exactly, while an inner observer that predicts and counter-acts its own stage is blocked by Lawvere's diagonal theorem \cite{lawvere1969}. Delaying the feedback by one tick along a projective tower of stages gives a unique guarded jet fixed point, its degree-$0$ part vanishes, and stage $N + 1$ proves the consistency sentence $\mathrm{Con}_N$ of stage $N$ \cite{goedel1931}. Undecidability is thus moved from a fixed stage to the limit of the tower.

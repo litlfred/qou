@@ -1,4 +1,4 @@
-This section uses the chapters [*Lifting and Descent*](#quantum-observable-universe:chap:torsion), [*Braids and Knots*](#quantum-observable-universe:chap:path-integrals-braiding), [*Mechanics of the Aether*](#quantum-observable-universe:chap:mechanics-of-the-aether) and [*Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations*](#quantum-observable-universe:app:surreals) of the monograph \cite{leitner2026}.
+This section uses the chapters [*Lifting and Descent*](#quantum-observable-universe:chap:torsion), [*Braids and Knots*](#quantum-observable-universe:chap:path-integrals-braiding) and [*Mechanics of the Aether*](#quantum-observable-universe:chap:mechanics-of-the-aether) of the monograph \cite{leitner2026}.
 
 Nothing in the Quantum Observable Universe monograph \cite{leitner2026} or in this chapter proves the classical Riemann hypothesis, and no construction here reduces it to a categorical or geometric theorem. Separating the proved finite-field curve algebra from the speculative global assertions locates each gap explicitly:
 

@@ -1,4 +1,4 @@
-This section uses [*Bring's Surface*](#chap:brings-surface), [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement) and [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel).
+This section uses [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement) and [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel).
 
 The selection results so far hold at a fixed $q$. This subsection asks how they depend on $q$, states the macroscopic cluster chamber, and proves that the selected optimum is stable and strongly dual.
 

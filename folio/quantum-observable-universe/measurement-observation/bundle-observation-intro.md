@@ -1,4 +1,4 @@
-This section uses [*Particles*](#chap:particles-defined), [*Mass Analysis*](#chap:mass-theory) and [*Information-Theoretic Perspectives*](#chap:info-theory).
+This section uses [*Particles*](#chap:particles-defined).
 
 The knot-particle dictionary assigns a particle to each knot composite but says nothing about where those composites sit or how an observation reaches them. This section supplies that carrier, as the setting the next section's energy computation needs.
 

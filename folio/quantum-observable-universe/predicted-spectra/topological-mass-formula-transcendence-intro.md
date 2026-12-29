@@ -1,4 +1,4 @@
-This section uses [*Bring's Surface*](#chap:brings-surface) and [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement).
+This section uses [*Bring's Surface*](#chap:brings-surface) and [*Mass Analysis*](#chap:mass-theory).
 
 The [vacuum volume scale](#def:vacuum-volume-scale) of a hyperbolic link is the volume of its complement over $\hbar_q^2$, so ratios of vacuum volume scales are ratios of hyperbolic volumes. By Borel and Zagier these volumes are periods, and they are expected to be transcendental. This section collects the formulas and states what is conjectured about their arithmetic.
 

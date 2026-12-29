@@ -1,4 +1,4 @@
-This section uses [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement), [*Mass Analysis*](#chap:mass-theory), [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel) and [*Predicted Particle Spectra*](#chap:predicted-spectra).
+This section uses [*Particles*](#chap:particles-defined), [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement), [*Mass Analysis*](#chap:mass-theory) and [*Predicted Particle Spectra*](#chap:predicted-spectra).
 
 Neutron-star cores test the model at extreme density. Laboratory measurements test it at ordinary density and with far higher accuracy. This section collects three such tests.
 

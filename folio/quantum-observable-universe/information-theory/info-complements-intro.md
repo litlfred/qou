@@ -1,4 +1,4 @@
-This section uses [*Lifting and Descent*](#chap:torsion), [*Mechanics of the Aether*](#chap:mechanics-of-the-aether) and [*Particles*](#chap:particles-defined).
+This section uses [*Mechanics of the Aether*](#chap:mechanics-of-the-aether).
 
 These notes collect the readings, evaluations and comparisons that surround the chapter's results on Planck time and the computational horizon, kept apart so that the main sections state only their results. They fall into four groups.
 

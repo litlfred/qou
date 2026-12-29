@@ -1,4 +1,4 @@
-This section uses [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement), [*Mass Analysis*](#chap:mass-theory), [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel) and [*Predicted Particle Spectra*](#chap:predicted-spectra).
+This section uses [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement), [*Mass Analysis*](#chap:mass-theory) and [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel).
 
 The model has one free parameter, the aether deformation parameter $q$. If the model is right, every observable that depends on $q$ inverts to the same value. This section carries out that test.
 

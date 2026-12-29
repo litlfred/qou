@@ -1,4 +1,4 @@
-This section uses [*The Mass Endomorphism*](#chap:mass-endomorphism), [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement), [*Mass Analysis*](#chap:mass-theory) and [*Molecular Construction from Nucleon Braids*](#chap:molecular-construction).
+This section uses [*The Mass Endomorphism*](#chap:mass-endomorphism) and [*Mass Analysis*](#chap:mass-theory).
 
 With $\alpha_{\mathrm{EM}}$ and the electron mass unit $m_e$ fixed, atomic physics has its natural scales: the Hartree energy $E_h = \alpha_{\mathrm{EM}}^2 m_e c^2$ and the Bohr radius $a_0 = \hbar/(\alpha_{\mathrm{EM}} m_e c)$. This section asks whether both follow from the :refterm[Hecke]{#hecke-algebra} data without further input.
 

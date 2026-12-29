@@ -1,4 +1,4 @@
-This section uses [*Braids and Knots*](#chap:path-integrals-braiding), [*The Mass Endomorphism*](#chap:mass-endomorphism) and [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement).
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding) and [*The Mass Endomorphism*](#chap:mass-endomorphism).
 
 The mass endomorphism attaches an algebraic invariant to each braid closure, but a mass spectrum needs two further ingredients: an operator that carries local crossing weights around the closed braid, and a trace of that operator that does not depend on the level of the :refterm[brane]{#brane} tower at which the braid is read. This opening section sets up both objects and states how they produce masses.
 

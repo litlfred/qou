@@ -1,4 +1,4 @@
-This section uses [*Models of QOUs*](#chap:models-qou), [*Mechanics of the Aether*](#chap:mechanics-of-the-aether), [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel) and [*Gravity and Spacetime Emergence*](#chap:gravity-spacetime-emergence).
+This section uses [*Lifting and Descent*](#chap:torsion), [*Mechanics of the Aether*](#chap:mechanics-of-the-aether), [*Mass Analysis*](#chap:mass-theory) and [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel).
 
 The section consists of five remarks. [The properties remark](#rem:gravitational-constant-properties) gives the variational origin of $G_q$ and the area-scaling ansatz for $S_{\mathrm{cell}}$, which yields $S_{\mathrm{cell}} = (q-1)^2/q^3$. [The closed-form remark](#rem:g-q-closed-form) computes $G_q = q^2/(q-1)^4$ and the identity $G_q(\hbar_q/c_q)^2 = 1$ for every $q \neq 0, 1$; the identity is equivalent to the value of $S_{\mathrm{cell}}$ and adds no constraint beyond it, and the resulting Planck mass, length and time are rational in $q$.
 

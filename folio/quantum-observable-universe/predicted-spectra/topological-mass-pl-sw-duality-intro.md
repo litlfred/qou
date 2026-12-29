@@ -1,4 +1,4 @@
-This section uses [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel).
+This section uses [*Mass Analysis*](#chap:mass-theory) and [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel).
 
 The residue calculus of the :refterm[Markov trace]{#markov-trace} and the thimble decomposition of Seiberg–Witten theory describe the same periods from two sides. Each :refterm[Gröbner–Shirshov]{#groebner-shirshov-basis} reduction step is a Picard–Lefschetz transition, and each cyclotomic pole is a critical locus. This section uses that duality to bound where the aether deformation parameter can lie.
 

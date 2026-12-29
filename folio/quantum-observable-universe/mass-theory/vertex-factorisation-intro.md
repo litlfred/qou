@@ -1,4 +1,4 @@
-This section uses [*Braids and Knots*](#chap:path-integrals-braiding), [*Bring's Surface*](#chap:brings-surface), [*The Mass Endomorphism*](#chap:mass-endomorphism) and [*Particles*](#chap:particles-defined).
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding), [*Bring's Surface*](#chap:brings-surface) and [*The Mass Endomorphism*](#chap:mass-endomorphism).
 
 The opening section stated [level independence](#prop:transfer-matrix-level-independence): the :refterm[Markov trace]{#markov-trace} of an ordered word is the product of its constituent factors, and the normalised trace depends only on the closed link, not on how the braid was assembled. This section proves it, alongside the geometric picture that motivates it, namely that every Hecke generator acts on the :refterm[exceptional divisor]{#exceptional-divisor} $\mathcal{S}_p$ and every braid word is evaluated along the Reeb bundle $\mathcal{R}_p$.
 

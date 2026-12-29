@@ -1,4 +1,4 @@
-This section uses [*Bring's Surface*](#chap:brings-surface).
+This section uses [*$q$-Geometry*](#chap:q-geometry) and [*Bring's Surface*](#chap:brings-surface).
 
 The [photon](#def:photon) of the torus-knot section is a single element $\gamma = \mathbf{1} + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\sigma_0\sigma_1^{-1}$ of the three-strand :refterm[Hecke algebra]{#hecke-algebra} $H_3(q)$, whose three weights are its colour content. This section computes what happens when two photons meet with no crossing inserted between them: the product $\gamma_1\gamma_2$, reduced to the six-element normal-form basis of $H_3(q)$ indexed by $S_3$. It is a purely computational section, made of remarks and tables rather than theorems.
 

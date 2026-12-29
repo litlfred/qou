@@ -1,4 +1,4 @@
-This section uses [*Particles*](#chap:particles-defined) and [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement).
+This section uses [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement).
 
 The knots-and-confinement chapter of Volume II proves two counting theorems about braid words. One concerns the torus links that can carry the weak bosons and the Higgs, and the other concerns the Borromean pure braids that can carry a nucleon. This section asks how those exact counts compare with measured boson masses and with the nucleon.
 

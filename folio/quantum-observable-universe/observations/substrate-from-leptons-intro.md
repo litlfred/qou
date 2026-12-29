@@ -1,4 +1,4 @@
-This section uses [*The Mass Endomorphism*](#chap:mass-endomorphism), [*Particles*](#chap:particles-defined), [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement) and [*Mass Analysis*](#chap:mass-theory).
+This section uses [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement) and [*Mass Analysis*](#chap:mass-theory).
 
 Leptons carry no colour, so their mass ratios are the cleanest place to read the aether deformation parameter. This volume fixes $q_0$ by the proton pin. This section asks what the lepton sector says about the same parameter, and how far apart the two pins are.
 

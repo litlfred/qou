@@ -1,4 +1,4 @@
-This section uses [*Lifting and Descent*](#chap:torsion), [*Braids and Knots*](#chap:path-integrals-braiding), [*q-Hyperbolic Geometry*](#chap:climax-volume-mass) and [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement).
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding), [*q-Hyperbolic Geometry*](#chap:climax-volume-mass) and [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement).
 
 The previous section fixed the Markov weights and characters blockwise. What is still missing is a formula that turns a chain of typed crossings into a mass, and a way to tell which parts of that mass survive the mirror involution. The central result is the [three-invariant Wedderburn functional](#thm:wedderburn-mass-formula): for a chain of crossing elements in the one-crossing algebra, the chained $2 \times 2$ [transfer matrices](#def:transfer-matrix-operator) have the symmetric and alternating characters as eigenvalues, and three log-functionals $\Phi_1, \Phi_2, \Phi_3$ read off the :refterm[Markov trace]{#markov-trace}, the determinant and the eigenvalue ratio. The theorem holds over any commutative ring.
 

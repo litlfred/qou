@@ -1,4 +1,4 @@
-This section uses [*Post-Wall Archimedean Period and Three-Calibration Realisation*](#chap:mass-archimedean-realisation).
+This section uses [*Mass Analysis*](#chap:mass-theory) and [*Post-Wall Archimedean Period and Three-Calibration Realisation*](#chap:mass-archimedean-realisation).
 
 Volume II finds the [sign of the nuclear Skein polynomial](#prop:skein-polynomial-sign) in closed form: protons always contribute positive factors, and only a neutron with an odd number of nucleons after it can contribute a negative one. This section lists the data behind that result over $\mathbb{R}$.
 

@@ -1,4 +1,4 @@
-This section uses [*Particles*](#chap:particles-defined) and [*Mass Analysis*](#chap:mass-theory).
+This section uses [*Particles*](#chap:particles-defined), [*Mass Analysis*](#chap:mass-theory) and [*Computational and Dual-Certificate Algorithms*](#app:mass-binding-algorithms).
 
 The [algorithm chain](#sec:mba-canonical-chain) computes a nucleus by sweeping its Hecke element one generator at a time. Each step of that sweep is a single crossing between two knotted strands, and a crossing can be recorded by a fixed-size object: a $2 \times 2$ :refterm[transfer matrix]{#transfer-matrix-operator} indexed by the pair of knots $(K_1, K_2)$ that meet there. This section fixes that calculus, so that the nuclear computations of the following sections can be written as matrix products.
 

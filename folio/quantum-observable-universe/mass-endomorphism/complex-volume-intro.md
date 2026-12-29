@@ -1,4 +1,4 @@
-This section uses [*Lifting and Descent*](#chap:torsion), [*$q$-Geometry*](#chap:q-geometry) and [*Bring's Surface*](#chap:brings-surface).
+This section uses [*Lifting and Descent*](#chap:torsion) and [*$q$-Geometry*](#chap:q-geometry).
 
 The Markov-trace sections compute a real mass from the mass endomorphism $\mathcal{M}$. Over $\mathbb{C}$ the same endomorphism yields a complex number, and this section asks whether two nuclear quantities, binding energy and the $\beta$-decay $Q$-value, are its real and imaginary parts. The complex volume is $\mathfrak{V}(K) = \mathfrak{E}_0\,\mathrm{tr}_M\bigl((\Pi_{\text{free}} - \mathbf{1}) \circ \mathcal{M}\bigr)$, where $\Pi_{\text{free}}$ projects onto unlinked constituents; it is the analogue of the Neumann–Zagier complex volume $\mathrm{Vol}(K) + i\,\mathrm{CS}(K)$. The real part is bar-even and carries the factor $\cosh\lambda = (q + q^{-1})/2$; the imaginary part carries $q - q^{-1}$ and vanishes at $q = 1$. The complex structure lives at the fibre level: at the observable value $q_0$ both quantities are real, read through different archimedean evaluations.
 

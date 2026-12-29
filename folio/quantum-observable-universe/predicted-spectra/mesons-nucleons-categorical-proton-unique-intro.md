@@ -1,4 +1,4 @@
-This section uses [*Particles*](#chap:particles-defined), [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement) and [*Mass Analysis*](#chap:mass-theory).
+This section uses [*Particles*](#chap:particles-defined) and [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement).
 
 Existence of the proton leaves two questions open. Is its normal form forced, and how does the neutron differ from it? This section answers both, and then uses the same words to compare particles with antiparticles.
 

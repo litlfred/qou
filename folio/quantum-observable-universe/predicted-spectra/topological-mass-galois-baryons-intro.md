@@ -1,4 +1,4 @@
-This section uses [*Lifting and Descent*](#chap:torsion), [*The Mass Endomorphism*](#chap:mass-endomorphism), [*Mass Analysis*](#chap:mass-theory) and [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel).
+This section uses [*Bring's Surface*](#chap:brings-surface), [*The Mass Endomorphism*](#chap:mass-endomorphism), [*Mass Analysis*](#chap:mass-theory) and [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel).
 
 If the shape field of a link complement is a number field, Galois conjugation moves the period. This section asks what the transcendence status of the volumes would change, and finds two concrete algebraic structures.
 

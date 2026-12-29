@@ -1,4 +1,4 @@
-This section uses [*Braids and Knots*](#chap:path-integrals-braiding) and [*Bring's Surface*](#chap:brings-surface).
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding) and [*Particles*](#chap:particles-defined).
 
 The confinement category records how atoms arise from nucleons; this section studies the atom as an algebraic word and asks three things of it: whether every pair $(Z, N)$ is realised by a braid, how much a word determines, and whether stability can be decided. The [atom word](#def:atom-word), the [isotope word](#def:isotope-word) and the [stable atom](#def:stable-atom) are defined in the chapter on particles; here they are used.
 
