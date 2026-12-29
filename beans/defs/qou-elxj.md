@@ -17,7 +17,7 @@ Pages: recursive-brane-tower-su2.
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-28 at cd68b678a223, one clause open); owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-29 at 5b9919dede4c); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -37,3 +37,8 @@ One clause:
    isomorphisms must be natural in `B`. The proof uses `TangentGroup.pointsEquiv`, which is explicit. State the item with a family of
    isomorphisms that commutes with every algebra map `B -> B'`, and preferably that setting the dual number to 0 gives the point of `A_n`
    under `towerIncl`.
+
+Settled at 5b9919dede4c. Clause 1: the item now gives, for each `n`, one family of group isomorphisms for all `B`. The part without
+`epsilon` is the point composed with `towerIncl`, the `epsilon` part is the point composed with the universal derivation, and the family
+commutes with every algebra map `B -> B'`. So `A_{n+1}` represents the tangent group. Nothing else in the statement and no page changed
+since cd68b678a223. The theorem compiles here on `propext`, `Classical.choice`, `Quot.sound`.
