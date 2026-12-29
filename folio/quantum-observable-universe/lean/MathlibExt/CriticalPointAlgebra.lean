@@ -21,7 +21,7 @@ universe w v u
 
 namespace MathlibExt.CriticalPoint
 
-open CategoryTheory MonoidalCategory TensorProduct MathlibExt.VolumeFormRing
+open CategoryTheory MonoidalCategory TensorProduct FreeAlgebra.VolumeFormRing
 
 /-- The tensor power `W^{⊗(m+1)}`, bracketed to the left. -/
 def pow {C : Type u} [Category.{v} C] [MonoidalCategory C] (W : C) : ℕ → C

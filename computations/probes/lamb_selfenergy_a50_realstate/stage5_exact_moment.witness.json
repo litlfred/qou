@@ -1,0 +1,87 @@
+{
+ "probe": "lamb_selfenergy_a50_realstate/stage5_exact_moment",
+ "bean": "qou-l5re",
+ "conjecture": "conj:lamb-self-energy-real-state",
+ "claim": "Int_0^inf (g_lit - (2/3)t/(1+t)) t^(-5/2) dt = pi (95 + 192 ln 2)/768 exactly",
+ "scope": "moment of the LITERATURE cut; the pointwise identity g_real = g_lit stays numerical (stage 3)",
+ "step1_rows": [
+  {
+   "t": "0.01",
+   "g_lit_numeric": "0.0066435998961389839393",
+   "g_closed": "0.0066435998961389839393",
+   "rel_gap": "1.41e-23"
+  },
+  {
+   "t": "0.3",
+   "g_lit_numeric": "0.18467544997218697182",
+   "g_closed": "0.18467544997218697182",
+   "rel_gap": "1.01e-25"
+  },
+  {
+   "t": "1",
+   "g_lit_numeric": "0.57217936193106026466",
+   "g_closed": "0.57217936193106026466",
+   "rel_gap": "1.55e-26"
+  },
+  {
+   "t": "3.5",
+   "g_lit_numeric": "2.1289751307908232247",
+   "g_closed": "2.1289751307908232247",
+   "rel_gap": "1.74e-25"
+  },
+  {
+   "t": "4.5",
+   "g_lit_numeric": "-1.1006698162779485434",
+   "g_closed": "-1.1006698162779485434",
+   "rel_gap": "4.95e-27"
+  },
+  {
+   "t": "10",
+   "g_lit_numeric": "0.19596955107203118236",
+   "g_closed": "0.19596955107203118236",
+   "rel_gap": "1.18e-26"
+  },
+  {
+   "t": "100",
+   "g_lit_numeric": "0.32602729098491533498",
+   "g_closed": "0.32602729098491533498",
+   "rel_gap": "7.01e-28"
+  },
+  {
+   "t": "10000",
+   "g_lit_numeric": "0.33326495422356676289",
+   "g_closed": "0.33326495422356676289",
+   "rel_gap": "4.75e-25"
+  }
+ ],
+ "step1_worst_rel_gap": "1.41e-23",
+ "step3": {
+  "I1_constant": "7*pi/24",
+  "I2_constant": "pi*(-43 + log(18446744073709551616))/256",
+  "K_exact": "pi*(95/768 + log(2)/4)",
+  "equals_target": true,
+  "sub_integrals": {
+   "int_cos2": true,
+   "int_cos4": true,
+   "int_th_sin_cos": true,
+   "int_th_sin_cos3": true
+  }
+ },
+ "step4_K_quadrature": "0.933004988840262977487087747408984256762",
+ "step4_target": "0.9330049888402629774870877472306961613122",
+ "step4_rel_gap": "1.91e-28",
+ "checks": {
+  "closed_form_matches_literature_cut": true,
+  "I1_partial_fractions_exact": true,
+  "I1_primitive_A_exact": true,
+  "I1_remainder_exact": true,
+  "I2_theta_form_at_3_points_1e-35": true,
+  "exact_K_equals_target": true,
+  "sub_int_cos2": true,
+  "sub_int_cos4": true,
+  "sub_int_th_sin_cos": true,
+  "sub_int_th_sin_cos3": true,
+  "quadrature_matches_1e-25": true
+ },
+ "allPassed": true
+}

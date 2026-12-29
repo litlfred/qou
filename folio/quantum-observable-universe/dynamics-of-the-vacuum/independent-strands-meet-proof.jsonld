@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-independent-strands-meet",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:independent-strands-meet",
+  "kind": "proof",
+  "title": "Proof: Independent strands share only the vacuum and exert no force",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-independent-strands-meet",
+    "papers/quantum-observable-universe/blocks/def-independent-strands",
+    "papers/quantum-observable-universe/blocks/prop-strands-split",
+    "papers/quantum-observable-universe/blocks/def-strand-sector",
+    "papers/quantum-observable-universe/blocks/def-strand-force",
+    "papers/quantum-observable-universe/blocks/prop-phase-or-force",
+    "papers/quantum-observable-universe/blocks/prop-sector-independence"
+  ],
+  "leanRef": "qou:MathlibExt.StrandsSplit.separated_strands",
+  "leanVerified": true,
+  "text": "independent-strands-meet-proof.md",
+  "provenance": "authored"
+}

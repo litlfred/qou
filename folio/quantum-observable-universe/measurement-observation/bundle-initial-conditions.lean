@@ -49,7 +49,7 @@ structure Knot where
 
 /-- A localized knot: a knot type placed at a base point on `P(V)`
     (an affine-chart coordinate pair over `R_q`).
-    Honest in-file mirror; `def:localized-hadron` is the narrative source. -/
+    Honest in-file mirror; `def:localized-knot` is the narrative source. -/
 structure LocalizedKnot where
   /-- The knot type sitting at this position. -/
   knot : Knot

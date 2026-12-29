@@ -17,7 +17,7 @@ On three strands, over any commutative ring `R` with `q * qi = 1`:
   same mass, so the mirror word read at `q⁻¹` is a picture of the antiparticle. This is proved, not
   chosen.
 
-The general statement, in any braided category with a time, is `MathlibExt.DualTrace.loop_dualMap`.
+The general statement, in any braided category with a time, is `CategoryTheory.DualTrace.loop_dualMap`.
 No numerical value of `q` and no measured value enters.
 
 Ref: [leitner2026] `def:antiparticle`, `def:antiparticle-mass-readout`, `def:mass-identity`.

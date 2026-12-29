@@ -801,6 +801,8 @@ import CompactQuantumMetrics.UniverseModels
 import CompactQuantumMetrics.GradedModulesQuantumUniverse
 import CompactQuantumMetrics.OqSU2UniversalFrame
 import CompactQuantumMetrics.OqSU2StrandUniverse
+import CompactQuantumMetrics.NoetherUniverse
+import CompactQuantumMetrics.OqSU2NoetherAxioms
 import MathlibExt.TimeSymmetricPairing
 import CompactQuantumMetrics.OqSU2Regular
 import CompactQuantumMetrics.OqSU2Relations
@@ -1696,6 +1698,8 @@ import MathlibExt.ForceSector
 import MathlibExt.ExteriorStates
 import MathlibExt.GeneratedByStrands
 import MathlibExt.PairTerms
+import MathlibExt.StrandsSplit
+import MathlibExt.StrandsSplitSimple
 import MathlibExt.MultilinearBundleCore
 import MathlibExt.MultilinearValues
 import MathlibExt.MultipleZeta
@@ -3316,6 +3320,16 @@ import CompactQuantumMetrics.OqSLFundamentalMaps
 import CompactQuantumMetrics.OqSLGaugeRigid
 import MathlibExt.FundamentalComoduleMaps
 import MathlibExt.FundamentalStrand
+import MathlibExt.StrandAntisymmetriser
+import MathlibExt.StrandDimension
+import MathlibExt.ExteriorStatesOfASum
+import MathlibExt.StrandDuality
+import MathlibExt.HiddenCharge
+import MathlibExt.RegularRank
+import MathlibExt.ExactChain
+import MathlibExt.VolumeFormChain
+import MathlibExt.VolumeFormGrowth
+import MathlibExt.NoetherAxioms
 import MathlibExt.GaugeTerminal
 import MathlibExt.FreeComoduleMaps
 import MathlibExt.TensorBialgebra
@@ -3847,6 +3861,7 @@ import QOU.Core.GrothendieckPeriodConjecture
 import QOU.Core.GrothendieckPeriodDischargeAlgebra
 import QOU.Core.GrothendieckPeriodDownstreamConjectures
 import QOU.Core.GroupAlgebraObservableUniverse
+import CompactQuantumMetrics.WeightModelNoether
 import QOU.Core.GroupAlgebraQuantumUniverse
 import QOU.Core.GroupoidLoops
 import QOU.Core.GrowthExponentTrichotomy
@@ -4215,6 +4230,7 @@ import QOU.Core.StagedSurrealLawvereCut
 import QOU.Core.SternBrocotCut
 import QOU.Core.StrandRelation
 import QOU.Core.StrandUniverse
+import CompactQuantumMetrics.StrandUniverseNoether
 import QOU.Core.StrongCPWritheCancellationAndStringTension
 import QOU.Core.SubRealNonzero
 import QOU.Core.Suq2NetworkElectrodynamics
@@ -6862,6 +6878,8 @@ import QOU.StandardModel.StrandComponentLedger
 import QOU.StandardModel.StrandCountFromBring
 import QOU.StandardModel.StrandsAreBringEllipticQuotients
 import QOU.StandardModel.StrangeRatioFromKaonPionCore
+import QOU.StandardModel.IsospinFromColour
+import QOU.StandardModel.IsospinFromStrands
 import QOU.StandardModel.StrandGrid
 import QOU.StandardModel.TermAddresses
 import QOU.StandardModel.StrongCPAndEtaPrimeAnomalyBridge
