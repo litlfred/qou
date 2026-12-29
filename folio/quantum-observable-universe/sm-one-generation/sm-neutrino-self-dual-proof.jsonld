@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-sm-neutrino-self-dual",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sm-neutrino-self-dual",
+  "kind": "proof",
+  "title": "Proof that the right-handed neutrino is its own antiparticle",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sm-neutrino-self-dual",
+    "papers/quantum-observable-universe/blocks/prop-sm-charge",
+    "papers/quantum-observable-universe/blocks/def-independent-strands",
+    "papers/quantum-observable-universe/blocks/def-elementary-strand"
+  ],
+  "leanRef": "qou:QOU.NeutrinoFromStrands.neutrino",
+  "leanVerified": true,
+  "text": "sm-neutrino-self-dual-proof.md",
+  "provenance": "authored"
+}

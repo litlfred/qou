@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-sm-neutrino-self-dual",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sm-neutrino-self-dual",
+  "kind": "proposition",
+  "title": "The right-handed neutrino is its own antiparticle",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-sm-neutrino",
+    "papers/quantum-observable-universe/blocks/def-standard-model",
+    "papers/quantum-observable-universe/blocks/prop-sm-charge",
+    "papers/quantum-observable-universe/blocks/def-independent-strands",
+    "papers/quantum-observable-universe/blocks/def-elementary-strand"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-sm-neutrino-self-dual"
+  ],
+  "cites": [
+    "references/weinberg1979"
+  ],
+  "tags": [
+    "neutrino",
+    "majorana",
+    "antiparticle",
+    "one-generation",
+    "axioms"
+  ],
+  "leanRef": "qou:QOU.NeutrinoFromStrands.neutrino",
+  "text": "sm-neutrino-self-dual.md",
+  "provenance": "authored"
+}

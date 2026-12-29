@@ -1,6 +1,6 @@
 # The neutrino from three strands: its own antiparticle, and what stays open
 
-Beans `qou-8are`, `qou-sm3a`. Lean: `QOU/StandardModel/NeutrinoFromStrands.lean`, no `sorry`. "S0", "S1", "S2" are the axioms of `def:standard-model` on the branch `claude/standard-model-axioms-2026-12-29`. No measured value is used. No page, axiom or named choice is changed here.
+Beans `qou-8are`, `qou-sm3a`. Lean: `QOU/StandardModel/NeutrinoFromStrands.lean`, no `sorry`. "S0", "S1", "S2" are the axioms of `def:standard-model`. No measured value is used. Pages (owner tap 2026-12-29 17:17Z): `def:sm-neutrino`, `prop:sm-neutrino-self-dual`, `prop:sm-no-hidden-label`, `rem:sm-neutrino-scope`; no axiom or named choice is changed.
 
 ## 1. The statement
 
@@ -48,7 +48,7 @@ The axioms do not fix it. The coefficient of νν → ∅ can be any element of 
 - It fits one V strand, so it fits the doublet ℓ. But the electron is the other half of the same strand and has another word. So the word does not follow from S0 and S1. It stays a separate choice, N5.
 - "The antineutrino is the mirror, framing −1" also needs the convention N32 (read at 1/q). By W0 the dual keeps its time, so at the same q it has the same framing.
 
-## 7. Draft definition (for the owner to read; on no page)
+## 7. The definition (now `def:sm-neutrino`)
 
 > **Neutrino.** Let C be the Standard Model.
 > 1. The *right-handed neutrino*, written as a left-handed state, is the state at levels (0,0): the empty strand ∅.

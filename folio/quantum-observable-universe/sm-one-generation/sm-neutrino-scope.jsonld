@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-sm-neutrino-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:sm-neutrino-scope",
+  "kind": "remark",
+  "title": "What the axioms leave open about the neutrino",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-sm-neutrino",
+    "papers/quantum-observable-universe/blocks/prop-sm-neutrino-self-dual",
+    "papers/quantum-observable-universe/blocks/prop-sm-no-hidden-label",
+    "papers/quantum-observable-universe/blocks/def-neutrino-knot"
+  ],
+  "tags": [
+    "neutrino",
+    "majorana",
+    "dirac",
+    "scope"
+  ],
+  "text": "sm-neutrino-scope.md",
+  "provenance": "authored"
+}

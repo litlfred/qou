@@ -4,6 +4,8 @@ $$
   \nu =  K_{0_1} \qquad \text{(unknot, circle ○)}
 $$
 
+This is the word of the neutrino. The particle itself is [defined from the three strands](#def:sm-neutrino), and the word is a separate choice, :refterm[N5]{#named-choice-n5}: [it does not follow from the axioms](#rem:sm-neutrino-scope).
+
 The unknot has Seifert genus $0$, crossing number $0$, and a trivial Skein polynomial $J_\nu(q) = 1$. Its [vacuum volume scale](#def:vacuum-volume-scale) is $0$, and it carries no tree-level ring mass either (below).
 
 The neutrino is drawn as a simple circle.

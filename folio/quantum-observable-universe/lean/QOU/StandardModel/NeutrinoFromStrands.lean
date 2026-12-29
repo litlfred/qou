@@ -114,7 +114,7 @@ theorem frame_sees_label (h1 : 𝟙 (𝟙_ C) ≠ 0) (A : Graded C M) (δ : ∀ 
   have e₀ := congrArg Subtype.val (hg (line C 0))
   have hd : (line C m).deg ≠ 0 := h0
   have hz : (line C (0 : M)).deg = 0 := rfl
-  simp only [hd, hz, if_true, if_false, zero_val, id_val, comp_val, whiskerLeft_val,
+  simp only [hd, hz, ite_true, ite_false, zero_val, id_val, comp_val, whiskerLeft_val,
     whiskerRight_val, assoc_inv_val] at e₁ e₀
   rw [hm] at e₁
   have e : (0 : 𝟙_ C ⊗ 𝟙_ C ⟶ 𝟙_ C ⊗ 𝟙_ C) = 𝟙 _ := e₁.trans e₀.symm
@@ -331,5 +331,79 @@ theorem light_mass_free (mD m : Rˣ) : ∃! MR : Rˣ, MR * m = mD ^ 2 :=
   ⟨mD ^ 2 * m⁻¹, by simp, fun _ h => by rw [← h]; simp⟩
 
 end Size
+
+/-! ## The statements together -/
+
+section Main
+
+variable {C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C] [MonoidalPreadditive C]
+  [BraidedCategory C] {R : Type w} [CommRing R] [Linear R C]
+
+/-- The state at levels `(3, 1)` is one strand of `V` with `-y` units of `L`, when `3x + 2y = 0`. -/
+def doubletIso (G : Ladders C) (h : 3 * G.x + 2 * G.y = 0) :
+    G.state 3 1 ≅ G.lamV 1 ⊗ G.pow (-G.y) :=
+  (G.w3 ⊗ᵢ (Iso.refl _ ⊗ᵢ eqToIso (by push_cast; congr 1; linarith))) ≪≫ λ_ _
+
+omit [BraidedCategory C] in
+/-- **No hidden label**, the statements together: the unit with a label that no strand carries has a
+dual, is not built from the strands, and no universal frame looks at it as it looks at `𝟙`. -/
+theorem no_hidden_label {M : Type} [AddCommGroup M] [MonoidalPreadditive (Graded C M)]
+    (h1 : 𝟙 (𝟙_ C) ≠ 0) {m : M} (hm : m ≠ 0) :
+    Nonempty (ExactPairing (line C m) (line C (-m))) ∧
+    (∀ S : Graded C M → Prop, (∀ A, S A → A.deg = 0) → ¬ Generated S (line C m)) ∧
+    ∀ (A : Graded C M) (δ : ∀ X : Graded C M, X ⟶ A ⊗ X),
+      (∀ φ : ∀ X : Graded C M, 𝟙_ (Graded C M) ⊗ X ⟶ 𝟙_ (Graded C M) ⊗ X,
+        (∀ (X Y : Graded C M) (f : X ⟶ Y), φ X ≫ 𝟙_ _ ◁ f = 𝟙_ _ ◁ f ≫ φ Y) →
+        ∃ g : 𝟙_ (Graded C M) ⊗ A ⟶ 𝟙_ (Graded C M),
+          ∀ X, φ X = 𝟙_ _ ◁ δ X ≫ (α_ _ _ _).inv ≫ g ▷ X) →
+      (δ (line C m)).1 ≠ (δ (line C 0)).1 :=
+  ⟨(labelled_unit_not_generated h1 hm (S := fun _ => False) (fun _ h => h.elim)).1,
+    fun _ hS => (labelled_unit_not_generated h1 hm hS).2,
+    fun A δ hu h => hm (frame_sees_label h1 A δ m h hu)⟩
+
+/-- **The neutrino from three strands**, the statements together. `G` holds the two ladders and the
+powers of `L`, `vol` is the volume form of `V` and `vol3` that of `W`. -/
+theorem neutrino [RigidCategory C] [MonoidalLinear R C] [MathlibExt.BalancedCategory C]
+    (h1 : 𝟙 (𝟙_ C) ≠ 0) (hR : Function.Bijective fun r : R => r • 𝟙 (𝟙_ C)) (G : Ladders C)
+    (hy : G.y ≠ 0) (h : 3 * G.x + 2 * G.y = 0) (vol : G.lamV 1 ⊗ G.lamV 1 ⟶ 𝟙_ C) [Epi vol]
+    (vol3 : (G.lamW 1 ⊗ G.lamW 1) ⊗ G.lamW 1 ⟶ 𝟙_ C) (h3 : vol3 ≠ 0) :
+    -- 1. the right-handed neutrino
+    (Nonempty (G.nuR ≅ 𝟙_ C) ∧ Nonempty (ExactPairing G.nuR G.nuR) ∧
+      (∀ D : C, ExactPairing G.nuR D → Nonempty (D ≅ G.nuR)) ∧
+      MathlibExt.BalancedCategory.twist G.nuR = 𝟙 G.nuR) ∧
+    -- 2. its pair has one term for each scalar
+    (∃ e : R → (G.nuR ⊗ G.nuR ⟶ 𝟙_ C), Function.Bijective e ∧ e 0 = 0) ∧
+    -- 3. the lepton doublet and the Higgs doublet
+    (Nonempty (G.state 3 1 ≅ G.lamV 1 ⊗ G.pow (-G.y)) ∧
+      ∃ g : (G.lamV 1 ⊗ G.pow (-G.y)) ⊗ (G.lamV 1 ⊗ G.pow G.y) ⟶ 𝟙_ C,
+        Epi g ∧ (g ⊗ₘ g) ≫ (λ_ (𝟙_ C)).hom ≠ 0) ∧
+    -- 4. with an integer count of `L`, the doublet has no pair and there is no Higgs value
+    (∀ (Q : Charge C ℤ) (v l : ℤ), Q.carries v (G.lamV 1) → l ≠ 0 →
+      (∀ n, Q.carries (n * l) (G.pow n)) →
+      (∀ g : (G.lamV 1 ⊗ G.pow (-G.y)) ⊗ (G.lamV 1 ⊗ G.pow (-G.y)) ⟶ 𝟙_ C, g = 0) ∧
+      ∀ g : 𝟙_ C ⟶ G.lamV 1 ⊗ G.pow G.y, g = 0) ∧
+    -- 5. the two halves of the doublet
+    ((∀ r : R, r * r = r → r = 0 ∨ r = 1) →
+      (∀ f : G.lamV 1 ⟶ G.lamV 1, ∃ r : R, f = r • 𝟙 _) →
+      (∀ f : G.pow (-G.y) ⟶ G.pow (-G.y), ∃ r : R, f = r • 𝟙 _) →
+      Function.Surjective
+        (sideBySide R (G.lamV 1) (G.lamV 1) (G.pow (-G.y)) (G.pow (-G.y))) →
+      (∀ r : R, r • 𝟙 (G.lamV 1 ⊗ G.pow (-G.y)) = 0 → r = 0) →
+      ∀ p : G.lamV 1 ⊗ G.pow (-G.y) ⟶ G.lamV 1 ⊗ G.pow (-G.y), p ≫ p = p → p = 0 ∨ p = 𝟙 _) ∧
+    -- 6. five strands with their charges are neutral, for every grading
+    (∀ (A : Type) [AddCommGroup A] (Q : Charge C A) (v w l : A), Q.carries v (G.lamV 1) →
+      Q.carries w (G.lamW 1) → det (v + G.y • l) (w + G.x • l) = 0) := by
+  have hvol : vol ≠ 0 := fun h0 => h1 ((cancel_epi vol).1 (by rw [h0]; simp))
+  let e : G.pow (-G.y) ⊗ G.pow G.y ≅ 𝟙_ C := G.powAdd _ _ ≪≫ eqToIso (by simp) ≪≫ G.pow0
+  refine ⟨⟨⟨nuRIso G⟩, (nuR_self_dual G).1, (nuR_self_dual G).2, nuR_twist G⟩,
+    ⟨_, nuR_coefficient R G hR, by simp⟩,
+    ⟨⟨doubletIso G h⟩, doubletHiggs vol e, doublet_higgs_epi vol e, weinberg_ne_zero h1 vol e⟩,
+    fun Q v l hV hl hP => ⟨fun g => ?_, fun g => ?_⟩, fun hi hV hL hs hf p hp => ?_,
+    fun A _ Q v w l hV hW => joint_neutral Q hV hW vol hvol vol3 h3 l h⟩
+  · exact doublet_pair_eq_zero _ _ Q hV (hP _) vol hvol hl (neg_ne_zero.2 hy) g
+  · exact no_higgs_value _ _ Q hV (hP _) vol hvol hl hy g
+  · exact idempotent_trivial (scalar_end_tensor hV hL hs) hi hf p hp
+
+end Main
 
 end QOU.NeutrinoFromStrands

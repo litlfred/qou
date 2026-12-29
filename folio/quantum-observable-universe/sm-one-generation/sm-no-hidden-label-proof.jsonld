@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-sm-no-hidden-label",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sm-no-hidden-label",
+  "kind": "proof",
+  "title": "Proof that the neutrino carries no hidden label",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sm-no-hidden-label",
+    "papers/quantum-observable-universe/blocks/def-universal-frame"
+  ],
+  "leanRef": "qou:QOU.NeutrinoFromStrands.no_hidden_label",
+  "leanVerified": true,
+  "text": "sm-no-hidden-label-proof.md",
+  "provenance": "authored"
+}

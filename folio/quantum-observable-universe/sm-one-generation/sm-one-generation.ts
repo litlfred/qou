@@ -7,7 +7,8 @@ import { chapter, section } from "../../schema/builders";
  * only a passing acquaintance, as a tutorial in outline form that summarises
  * free courseware as a guide, not a rule, each item with a deep link
  *  (owner 2026-12-18: card tap "Yes, both chapters"; "the existing courseware is only a GUIDE, not a RULE ... conceptual guides around particles, forces, QED, QCD").
- * One statement block, the completeness of the constituents (owner 2026-12-29).
+ * Statement blocks: the completeness of the constituents, and the neutrino
+ * from three strands (owner 2026-12-29).
  */
 export default chapter({
   title: "One Generation",
@@ -32,6 +33,11 @@ export default chapter({
       title: "Nothing missing, nothing extra",
       label: "sec:sm-og-complete",
       blocks: ["sm-constituents-complete", "sm-constituents-complete-proof", "sm-constituents-scope"],
+    }),
+    section({
+      title: "The neutrino",
+      label: "sec:sm-og-neutrino",
+      blocks: ["sm-neutrino", "sm-neutrino-self-dual", "sm-neutrino-self-dual-proof", "sm-no-hidden-label", "sm-no-hidden-label-proof", "sm-neutrino-scope"],
     }),
     section({
       title: "In this paper",
