@@ -14,7 +14,6 @@
   "kind": "definition",
   "title": "The Standard Model",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-fundamental-strand-degree",
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/def-fundamental-object",
     "papers/quantum-observable-universe/blocks/def-flavoured-quantum-observable-universe",
