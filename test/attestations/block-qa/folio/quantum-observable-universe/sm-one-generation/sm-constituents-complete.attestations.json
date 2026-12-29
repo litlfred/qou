@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "13295b338de46e4508fbed338ef9acaf793c0f63",
         "evidence": "Each item matches a conjunct of Axioms.complete. The hypotheses the reviewer found missing on def:standard-model (linearity, crossings preserved) were added there."
+      },
+      {
+        "field_hash": {
+          "md": "f53414f94ad4",
+          "ts": "7fa744759a4b",
+          "lean": "b0420eda2d3b",
+          "lean_statement": "ea69326a75f9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "34927b0ca3c02479bd2caadf549c791bb314fa54",
+        "evidence": "Items and Lean unchanged since the independent review of 2026-12-29; only a sentence was added after the items that names the hypothesis behind the state count."
       }
     ]
   }

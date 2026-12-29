@@ -2,6 +2,8 @@
 
 **What the first sentence of the definition asks.** Forces and independence need sums and multiples of morphisms, so $\mathbf{C}$ is linear. The carriers of $V$ and $W$ exist, for example, when idempotents split and the loop values are units. A fundamental strand comes with a volume form $Y^{\otimes k} \to \varnothing$. That this is the last exterior power, with nothing antisymmetric above it, is asked separately, and it is what stops the ladders at $i = 3$ and $j = 2$.
 
+**What the count of sixteen uses.** S0 gives $W$ three states. That level two, $\Lambda^2 W$, also has three is a further hypothesis. It is expected when the crossing of $W$ with itself has, up to a factor, the two eigenvalues $q$ and $-q^{-1}$, and $[2]$ and $[3]$ are units, as for the vector strand of $\mathrm{SU}_q(3)$; this is not proved here. Without it the levels need not have $1, 3, 3, 1$ states. The forces, the charges and handedness do not use the count, but the anomaly sums do.
+
 **What the axioms leave out.** Two further assumptions are used elsewhere and are not part of the definition.
 
 - *Local phase (after Weyl).* The phase of $L$ may be chosen at every point of space. This gives the hypercharge field, and the photon is its mixture with the neutral weak field. The category $\mathbf{C}$ has no points of space, so this cannot be stated in it.
