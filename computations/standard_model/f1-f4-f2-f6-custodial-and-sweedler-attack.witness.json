@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-29T18:10:58.007501+00:00",
-  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
+  "computedAt": "2026-12-29T18:44:38.675675+00:00",
+  "commitSha": "7ec95de9dd9404483880eda6f6993777f043e75d",
   "assertions": [
     {
       "name": "sympy_f4_q3_bar_even_defect",
@@ -125,12 +125,20 @@
       "source": "F1F4F2F6CustodialQuarticAndSweedlerLockAttack.f2_sweedler_geometric_mean_and_e871_quartic_jump"
     },
     {
-      "name": "f2_f6_double_window_unique_pair_7_14_and_coincidence",
-      "computed": "0",
+      "name": "f2_f6_double_window_structural_clauses_7_14",
+      "computed": "1",
       "expected": "1",
-      "passed": false,
+      "passed": true,
       "tolerance": "0",
-      "source": "F1F4F2F6CustodialQuarticAndSweedlerLockAttack.f2_f6_unique_integer_rung_pair_7_14"
+      "source": "F1F4F2F6CustodialQuarticAndSweedlerLockAttack.f2_f6_unique_integer_rung_pair_7_14 (window clauses without the 0.01-dex coincidence)"
+    },
+    {
+      "name": "f2_f6_coincidence_0p01_dex_fails_at_pdg2024_scope_a_negative",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Scope-(a) negative: |log10 M_R(1110) - log10 Lambda_inst^3L| < 0.01 dex held only at the superseded sin^2 theta_W = 0.23122 (0.00717 dex); at PDG 2024 it is 0.0194986 dex, so the (7, 14) pair is not certified by this route (threshold not retuned)"
     },
     {
       "name": "f6_three_scale_custodial_tuv_formula_residual_85dps",
@@ -141,12 +149,12 @@
       "source": "F1F4F2F6CustodialQuarticAndSweedlerLockAttack.f6_three_scale_unification_beta_determinant_invariance"
     }
   ],
-  "allPassed": false,
-  "durationMs": 14,
+  "allPassed": true,
+  "durationMs": 10,
   "computation": "f1-f4-f2-f6-custodial-and-sweedler-attack",
   "scriptFile": "f1_f4_f2_f6_custodial_and_sweedler_attack_probe.py",
-  "scriptHash": "726701ac116f",
-  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
+  "scriptHash": "fae64f3ae279",
+  "scriptCommitSha": "840f7c6da953f94945605404474d6fd221c26915",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 85,
@@ -303,8 +311,21 @@
       "k14_minus_MR_1110_dex": "0.188603473839",
       "k15_minus_MR_1110_dex": "0.823017307998",
       "k14_minus_Lambda_inst_3L_dex": "0.169104830632",
-      "unique_integer_pair_7_14_certified": false
-    }
+      "unique_integer_pair_7_14_certified": false,
+      "double_window_structural_clauses_hold": true,
+      "coincidence_within_0p01_dex": false
+    },
+    "scope_a_negatives_pdg2024": [
+      {
+        "check": "f2_f6_double_window_unique_pair_7_14_and_coincidence",
+        "measured_dex": "0.0194986432064",
+        "threshold": "< 0.01 dex",
+        "held_at_superseded_input": "sin2_theta_W = 0.23122: 0.00717 dex, unique_integer_pair_7_14_certified = True",
+        "holds_at_pdg2024": false,
+        "verdict": "fails at PDG 2024 (held only at superseded 0.23122)",
+        "ruling": "owner 2026-12-29, keep PDG 2024 and record as scope-(a) negative; threshold not retuned"
+      }
+    ]
   },
   "comparison_boundary_experimental": {
     "pdg2024_m_p_GeV": "0.93827208943",
