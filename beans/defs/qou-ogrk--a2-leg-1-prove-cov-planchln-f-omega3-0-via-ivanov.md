@@ -116,3 +116,9 @@ Fails state by state and with the bead counts fixed (5-7%), so the multinomial a
 ## 2026-12-29 weight-3 certificates (PR 21561)
 - Proved: every weight-3 block with one gap in {1,2,4,5} (one-variable certificates); with H9, every block with min(x,y) <= 5 or max(x,y) <= 600.
 - Open: both gaps >= 7, one > 600. Sector certificates fail: negative and positive members swap along curves (e.g. y ~ x^2/8, pairs 7/19 and 13/17). The short route is still the model averaging argument (Addendum 5) plus a model-to-exact error bound. Bean stays open.
+
+## 2026-12-29 model averaging (PR 21564)
+- G = (1/3)(d_a + d_b - d_m) Psi_t, Psi_t = Sum_states F_t(f), F_t'(f) = f min(f, t); Psi_t is symmetric in (g_a, g_m, g_b).
+- H14 PASS: endpoint G(inf) <= 0 coefficientwise in (g_a, g_b) for w <= 18. The naive superadditivity argument fails (log C has a negative z^2 coefficient).
+- Exploratory (unregistered): conditioning the one-bead form on n_mid, outer diagrams, mid diagram or outer total all fail already at w = 2. Grouping states by permuting diagrams across runners fails too: a balanced triple (k,k,k) has Y > 0 by itself.
+- Next: a general proof of the endpoint, then finite t. Bean stays open.
