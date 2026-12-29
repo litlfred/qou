@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T09:37:25Z",
- "generatedBy": "preview-index.yml run 52492517219",
+ "generatedAt": "2026-12-29T10:03:30Z",
+ "generatedBy": "preview-index.yml run 52496718434",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,225 @@
  },
  "prs": [
   {
+   "number": 21512,
+   "title": "Audit which axioms each definition needs, and run the vacuum/aether check",
+   "stage": "ready",
+   "labels": [],
+   "head": "d284cbb575a4126798d70d8c4637e5339ea060bf",
+   "branch": "claude/axiom-level-audit-2026-12-29",
+   "updatedAt": "2026-12-29T10:02:50Z",
+   "createdAt": "2026-12-29T09:02:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMTfshMAFaEw1EqRmWj4x5TZ"
+   }
+  },
+  {
+   "number": 21522,
+   "title": "RT-3 rank 4: loop sign, Vol = v3\u00b7norm, Dipper\u2013James parameter, q-integers",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "33fd7ead7b8544663e0087ca2b842afdda47ccf4",
+   "branch": "claude/rt3-rank4-conventions-2026-12-29",
+   "updatedAt": "2026-12-29T10:02:03Z",
+   "createdAt": "2026-12-29T09:48:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21520,
+   "title": "Split the observability axioms: Noether N0, N1 and Wigner W0 to W3",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "68e2ad5da6f9bc00917a648d54072876969d30fa",
+   "branch": "claude/observability-axioms-wigner-labels-2026-12-29",
+   "updatedAt": "2026-12-29T10:01:43Z",
+   "createdAt": "2026-12-29T09:43:33Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMYXcy5aFCRrc6RyuCxYRYL9"
+   }
+  },
+  {
+   "number": 21168,
+   "title": "lean: move the 7 crossing-free paper modules into QOU/Electrical (qou-en17)",
+   "stage": "ready",
+   "labels": [],
+   "head": "4e215aca28080ce1e761f935d5c5f04c59b83b4e",
+   "branch": "claude/project-thread-ss4mbr",
+   "updatedAt": "2026-12-29T09:59:58Z",
+   "createdAt": "2026-12-28T04:09:26Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20814,
+   "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "cbdb40525625393525e1507e15d61c7e42133df0",
+   "branch": "claude/project-thread-ggi35j",
+   "updatedAt": "2026-12-29T09:59:07Z",
+   "createdAt": "2026-12-27T14:45:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
+   }
+  },
+  {
+   "number": 21095,
+   "title": "Probe: Lorenz (modular) knots, Markov-trace Jones vs hyperbolic volume (Bring tiling route)",
+   "stage": "ready",
+   "labels": [],
+   "head": "1ed169fc7d617feb5ff64abc01d64209ec1bb03a",
+   "branch": "claude/project-thread-f4zssc",
+   "updatedAt": "2026-12-29T09:57:10Z",
+   "createdAt": "2026-12-28T00:36:54Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu8PRkctqhpxLtkwexu37SZD"
+   }
+  },
+  {
+   "number": 20480,
+   "title": "Lean: move 15 algebraic theorems out of Transcendental, ring-first (batch 2)",
+   "stage": "ready",
+   "labels": [],
+   "head": "6bb8b04f54d1ea74ca9b2d33c816f1c31beeec5d",
+   "branch": "claude/transcendental-algebraic-batch2-2026-12-27",
+   "updatedAt": "2026-12-29T09:56:09Z",
+   "createdAt": "2026-12-27T06:11:35Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
+   }
+  },
+  {
+   "number": 20776,
+   "title": "Wire 2,942 unreached Lean modules into the QOU root (2,991 -> 47 outside)",
+   "stage": "ready",
+   "labels": [],
+   "head": "5382075decd5d92d055ae4525696f7c4b2ebd112",
+   "branch": "claude/project-thread-rx1xkx",
+   "updatedAt": "2026-12-29T09:55:15Z",
+   "createdAt": "2026-12-27T14:09:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
+   }
+  },
+  {
+   "number": 21524,
+   "title": "Citation audit: QOU and Speculations papers (qou-au9r)",
+   "stage": "draft",
+   "labels": [],
+   "head": "ae59bd6a7e4d576f9c7f3b77b005853970904e13",
+   "branch": "claude/citation-audit-1798537797",
+   "updatedAt": "2026-12-29T09:51:03Z",
+   "createdAt": "2026-12-29T09:51:03Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21499,
+   "title": "math(mass-tower): exterior cube of the slot module vanishes at \u03bb = \u22121, every depth, generic q",
+   "stage": "ready",
+   "labels": [],
+   "head": "366b82d4b30f435abe94a12fa060e92ca6d6a713",
+   "branch": "claude/verma-cube-lambda-minus-one-proof",
+   "updatedAt": "2026-12-29T09:44:39Z",
+   "createdAt": "2026-12-29T08:28:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+   }
+  },
+  {
+   "number": 20405,
+   "title": "audit(n18): Verma exterior cube vanishes at every depth for almost every weight; \u03bb = \u22121 exact to depth 40",
+   "stage": "ready",
+   "labels": [],
+   "head": "8cfaf8b8bb81700eb987a0ec7a33d46436d1c875",
+   "branch": "claude/verma-every-depth-generic",
+   "updatedAt": "2026-12-29T09:44:15Z",
+   "createdAt": "2026-12-27T03:29:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+   }
+  },
+  {
+   "number": 21521,
+   "title": "tnz6 b11: the Ohtsuki cubic's complex roots, by algebra on \u2102",
+   "stage": "ready",
+   "labels": [],
+   "head": "fabe4648716f72a695608b1d2597414963d06990",
+   "branch": "claude/strangle-tnz6-b11",
+   "updatedAt": "2026-12-29T09:44:10Z",
+   "createdAt": "2026-12-29T09:44:10Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21517,
+   "title": "Lean split: land the first 311 MathlibContrib files on Lean 4.35",
+   "stage": "draft",
+   "labels": [],
+   "head": "98c624976537f78458a0a3bf9ef31c4ef6231bbe",
+   "branch": "claude/project-thread-uk39qm",
+   "updatedAt": "2026-12-29T09:43:40Z",
+   "createdAt": "2026-12-29T09:37:13Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAwmKLv9xqSwTv24WgxeghS"
+   }
+  },
+  {
+   "number": 21334,
+   "title": "Use MathlibContrib for 268 more general Lean files",
+   "stage": "draft",
+   "labels": [],
+   "head": "ee10a07d7cde42b51b4d3bcf49ad3f37e51e4941",
+   "branch": "claude/project-thread-jap8e4-batch-2",
+   "updatedAt": "2026-12-29T09:37:21Z",
+   "createdAt": "2026-12-28T16:57:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBjZwD3Rh1JR6dvrE8twyRe"
+   }
+  },
+  {
+   "number": 21317,
+   "title": "Use MathlibContrib from the mathlib4 fork for 43 general Lean files",
+   "stage": "ready",
+   "labels": [],
+   "head": "42b6e7812bdaadbc8ffcb2950aac2309b1580075",
+   "branch": "claude/project-thread-jap8e4",
+   "updatedAt": "2026-12-29T09:37:21Z",
+   "createdAt": "2026-12-28T16:07:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBjZwD3Rh1JR6dvrE8twyRe"
+   }
+  },
+  {
    "number": 21516,
    "title": "Retire nine unused Confinement Lean modules to fsh-guts",
    "stage": "ready",
@@ -122,21 +341,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   }
-  },
-  {
-   "number": 21512,
-   "title": "Audit which axioms each definition needs, and run the vacuum/aether check",
-   "stage": "ready",
-   "labels": [],
-   "head": "65506c5b77f0fa97b255c0e94148d6b18820e77b",
-   "branch": "claude/axiom-level-audit-2026-12-29",
-   "updatedAt": "2026-12-29T09:33:47Z",
-   "createdAt": "2026-12-29T09:02:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMTfshMAFaEw1EqRmWj4x5TZ"
    }
   },
   {
@@ -305,21 +509,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
-   }
-  },
-  {
-   "number": 21095,
-   "title": "Probe: Lorenz (modular) knots, Markov-trace Jones vs hyperbolic volume (Bring tiling route)",
-   "stage": "ready",
-   "labels": [],
-   "head": "7f954a9a9066550dab5f12842336a29b0bfab88c",
-   "branch": "claude/project-thread-f4zssc",
-   "updatedAt": "2026-12-29T09:05:40Z",
-   "createdAt": "2026-12-28T00:36:54Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu8PRkctqhpxLtkwexu37SZD"
    }
   },
   {
@@ -589,20 +778,6 @@
    }
   },
   {
-   "number": 20961,
-   "title": "Align five statements with the gluon, photon and electron definitions and with #20907",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "24c7c1dbb5df3ce2daa2fd565860123a08c93157",
-   "branch": "claude/defsync-conflicts-2026-12-27",
-   "updatedAt": "2026-12-29T08:44:44Z",
-   "createdAt": "2026-12-27T19:04:10Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 20426,
    "title": "Braided exterior algebra of a self-dual object: ranks 1, n, 1, 0; N20 cites it",
    "stage": "ready",
@@ -791,21 +966,6 @@
    }
   },
   {
-   "number": 21499,
-   "title": "math(mass-tower): exterior cube of the slot module vanishes at \u03bb = \u22121, every depth, generic q",
-   "stage": "ready",
-   "labels": [],
-   "head": "870f4a77b3d156ae68796b96bab043508f5077ba",
-   "branch": "claude/verma-cube-lambda-minus-one-proof",
-   "updatedAt": "2026-12-29T08:28:20Z",
-   "createdAt": "2026-12-29T08:28:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   }
-  },
-  {
    "number": 21410,
    "title": "Define network resistance without a matrix, prove elimination in any order, and audit coordinates in definitions",
    "stage": "draft",
@@ -865,21 +1025,6 @@
    "createdAt": "2026-12-29T08:23:53Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20405,
-   "title": "audit(n18): Verma exterior cube vanishes at every depth for almost every weight; \u03bb = \u22121 exact to depth 40",
-   "stage": "ready",
-   "labels": [],
-   "head": "100497673a6b83e5c546d57fd630c6fa864eade5",
-   "branch": "claude/verma-every-depth-generic",
-   "updatedAt": "2026-12-29T08:23:58Z",
-   "createdAt": "2026-12-27T03:29:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   }
   },
   {
    "number": 21166,
@@ -1074,21 +1219,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt5fwec6HRwLSZcopGC"
-   }
-  },
-  {
-   "number": 20776,
-   "title": "Wire 2,942 unreached Lean modules into the QOU root (2,991 -> 47 outside)",
-   "stage": "ready",
-   "labels": [],
-   "head": "77bae4d8f08ed9b6392ad1fe2f6cbabde0c057b7",
-   "branch": "claude/project-thread-rx1xkx",
-   "updatedAt": "2026-12-28T22:44:08Z",
-   "createdAt": "2026-12-27T14:09:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
    }
   },
   {
@@ -1561,36 +1691,6 @@
    }
   },
   {
-   "number": 21334,
-   "title": "Use MathlibContrib for 268 more general Lean files",
-   "stage": "draft",
-   "labels": [],
-   "head": "ee10a07d7cde42b51b4d3bcf49ad3f37e51e4941",
-   "branch": "claude/project-thread-jap8e4-batch-2",
-   "updatedAt": "2026-12-28T19:14:08Z",
-   "createdAt": "2026-12-28T16:57:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBjZwD3Rh1JR6dvrE8twyRe"
-   }
-  },
-  {
-   "number": 21317,
-   "title": "Use MathlibContrib from the mathlib4 fork for 43 general Lean files",
-   "stage": "ready",
-   "labels": [],
-   "head": "42b6e7812bdaadbc8ffcb2950aac2309b1580075",
-   "branch": "claude/project-thread-jap8e4",
-   "updatedAt": "2026-12-28T18:55:51Z",
-   "createdAt": "2026-12-28T16:07:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBjZwD3Rh1JR6dvrE8twyRe"
-   }
-  },
-  {
    "number": 21368,
    "title": "Six pages: every item proved in one Lean theorem, meander determinant for every n",
    "stage": "merge",
@@ -1783,24 +1883,6 @@
    }
   },
   {
-   "number": 21168,
-   "title": "lean: move the 7 crossing-free paper modules into QOU/Electrical (qou-en17)",
-   "stage": "ready",
-   "labels": [],
-   "head": "a5a2feeab7c59b9f04c66110c7f2cc4651fc3cde",
-   "branch": "claude/project-thread-ss4mbr",
-   "updatedAt": "2026-12-28T05:25:54Z",
-   "createdAt": "2026-12-28T04:09:26Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 21032,
    "title": "references(qou-m8gh): add 214 citation keys checked against Crossref, zbMATH, OpenAlex, Numdam and arXiv",
    "stage": "ready",
@@ -1813,29 +1895,6 @@
    "thread": {},
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20814,
-   "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7a3f33c0828a6e480be7312da0743e06aaa1494b",
-   "branch": "claude/project-thread-ggi35j",
-   "updatedAt": "2026-12-28T00:16:35Z",
-   "createdAt": "2026-12-27T14:45:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
-   },
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false
@@ -2207,27 +2266,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20480,
-   "title": "Lean: move 15 algebraic theorems out of Transcendental, ring-first (batch 2)",
-   "stage": "ready",
-   "labels": [],
-   "head": "fa0cffce80d033159cd963c84e052f4d8770edfd",
-   "branch": "claude/transcendental-algebraic-batch2-2026-12-27",
-   "updatedAt": "2026-12-27T06:11:37Z",
-   "createdAt": "2026-12-27T06:11:35Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
    },
    "checks": {
     "preflight": "ok",
