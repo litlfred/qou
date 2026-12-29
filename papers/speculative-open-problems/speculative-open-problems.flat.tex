@@ -307,7 +307,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Leitner}
-\date{2026-12-29 (commit \href{https://github.com/litlfred/qou/commit/ac28c1fc3395c16bdf29cfb91ad6f29bfdf08f59}{\texttt{ac28c1fc3}})}
+\date{2026-12-29 (commit \href{https://github.com/litlfred/qou/commit/e5e3a81adededb33e520cabd3980266374a6327f}{\texttt{e5e3a81ad}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -326,7 +326,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-29 (commit \href{https://github.com/litlfred/qou/commit/ac28c1fc3395c16bdf29cfb91ad6f29bfdf08f59}{\texttt{ac28c1fc3}})}
+{\large 2026-12-29 (commit \href{https://github.com/litlfred/qou/commit/e5e3a81adededb33e520cabd3980266374a6327f}{\texttt{e5e3a81ad}})}
 \end{center}
 
 \vspace{0.8em}
@@ -362,7 +362,7 @@ This work is licensed under a \href{https://creativecommons.org/licenses/by/4.0/
 The shared machinery enters through three structural channels:
 
 \begin{itemize}
-  \item \textbf{Quantum invariants and hyperbolic volume asymptotics.} The Kashaev invariant and coloured Jones polynomials evaluated at roots of unity grow at rates governed by hyperbolic three-manifold volumes \cite{kashaev1997, murakami-murakami2001}, requiring the quantum dilogarithm and cyclotomic Habiro completions \cite{habiro2008}.
+  \item \textbf{Quantum invariants and hyperbolic volume asymptotics.} The Kashaev invariant and coloured Jones polynomials evaluated at roots of unity are conjectured to grow at rates governed by hyperbolic three-manifold volumes (the volume conjecture) \cite{kashaev1997, murakami-murakami2001}, requiring the quantum dilogarithm and cyclotomic Habiro completions \cite{habiro2008}.
   \item \textbf{Dilogarithms, polylogarithms, and motivic regulators.} Hyperbolic volumes evaluate the Bloch--Wigner dilogarithm, higher asymptotic orders invoke polylogarithms \cite{zagier-dilogarithm, lewin1981}, and special values at algebraic arguments compute Dedekind zeta and $L$-function regulators \cite{zagier1986, bloch2000}.
   \item \textbf{Iwahori--Hecke algebras, root-of-unity towers, and zeta functions.} The framework rests on Iwahori--Hecke algebras $H_n(q)$ and Laurent skein modules. Hecke algebras likewise underlie the Bost--Connes quantum statistical system whose partition function is $\zeta(\beta)$ \cite{bost-connes1995}, while finite-field curve zeta functions on Bring's curve share the same Frobenius eigenvalues and Jacobian factorisation.
 \end{itemize}
@@ -387,9 +387,11 @@ This companion paper organises the speculative formulations arising alongside th
   \item \textbf{Rung 1b — P versus NP (Chapter 3).} Refining unbounded halting to polynomial-rate extraction splits the Iwahori--Hecke algebra across two Hochschild axes: every cyclic trace ($\mathrm{tr}_M$, Jones, $K_0$, $\chi_{\mathrm{eu}} = -6$) and every witness-count or surreal birthday factors through the cocenter $HH_0(A) = A/[A,A]$ and is blind to quantifier alternation, establishing unconditional tree-bandwidth intractability ($3^{3n} \succ n^k$ at exponential transseries grade) while forcing any decision separator into root-of-unity outer derivations $HH^1(H_n(\zeta)) =\allowbreak{} \mathrm{Der}/\mathrm{Inn}$, blocked from classical complexity separation by the Toda and Valiant bipartite-permanent transfer barriers and an unfixed observation-cost identification.
   \item \textbf{Rung 2a — The Riemann hypothesis (Chapter 4).} The root-of-unity cyclotomic fibres $\zeta_N$ forced at Rung 1b assemble into a profinite tower over $\widehat{\mathbb{Z}}$. Because finite-level rational cohomology vanishes, global functional equations ascend to $H^1(\Gamma_4, \mathbb{Q}) \cong\allowbreak{} \mathbb{Q}^8$ and integral Kummer $\varprojlim^1 \cong\allowbreak{} \mathbb{Z}_p/\mathbb{Z}_{(p)}$, while Bring's curve separates $H^0$ ($\zeta(s)$) from $H^1$ ($L(E_{50\mathrm{a}1}, s)^4$). Finite-place Tate factors and $\mathrm{SL}_2(\widehat{\mathbb{Z}})$ divided-power Eisenstein cocycles are purely algebraic; the open wall is archimedean Gaussian self-duality and Weil fibre-functor polarisation positivity at the real place.
   \item \textbf{Rung 2b — The Birch and Swinnerton-Dyer conjecture (Chapter 5), figure-eight transcendence (Chapter 6), and $q$-geometric Langlands (Chapter 7).} Evaluating Rung 2a's Bring $H^1$ factor $L(E_{50\mathrm{a}1}, s)^4$ at the central point $s = 1$ specializes directly into BSD. Categorical observability forces representation-fibre rank $r_q =\allowbreak{} \mathrm{rank}\,\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, E_q) =\allowbreak{} 0$, and torsion Kummer classes $\mathbb{Z}/n\mathbb{Z}$ map trivially into free Mordell--Weil groups $\mathbb{Z}^r$; the open wall separates representation-fibre invariants from arithmetic Galois Selmer torsors $H^1(\mathbb{Q}, E)$ (where rank zero for Cremona $50\mathrm{a}1$ is a classical theorem of Gross--Zagier and Kolyvagin). Chapters 6 and 7 trace the companion weight-two Bloch-regulator period ladder for $\mathrm{Vol}(4_1)$ and conjectural $q$-difference Langlands dualities.
-  \item \textbf{Rung 3a — Yang--Mills existence and mass gap (Chapter 8).} It is the Clay Yang--Mills Millennium Problem \cite{jaffe2006} that stipulates $q \equiv 1$ ($P(1) = 0$, symmetric permutations $\sigma_i^2 = 1$, zero bare aether quantum pressure) on a translation-invariant flat $\mathbb{R}^4$ continuum as its classical premise, and then asks to prove that four-dimensional continuum loop renormalisation dynamically generates a mass scale $\Lambda_{\mathrm{YM}} > 0$ via dimensional transmutation for \emph{every} compact simple Lie group $G$. QOU does not postulate a mass gap; rather, QOU departs from the classical $q \equiv 1$ premise itself. Across any physical quantum-observable patch, the deformation parameter is a locally varying field $q(x) > 1$ ($q_0 \approx 1.10998$ locally in the ambient solar and galactic patch, rising in high-curvature gravitational cusps and approaching $1^+$ only at conformal horizon/aeon boundaries). Wherever $q(x) > 1$ and at least $n \ge 2$ strands interact, nonzero local Madelung bulk quantum pressure $P(q(x)) =\allowbreak{} (q(x) +\allowbreak{} q(x)^{-1}) -\allowbreak{} 2 >\allowbreak{} 0$ algebraically derives the positive position-dependent local gap $2\Delta_{q(x)} =\allowbreak{} q(x)\,h_{q(x)}\,P(q(x)) >\allowbreak{} 0$. QOU therefore does not solve Clay's problem because Clay requires the $q \equiv 1$ flat-$\mathbb{R}^4$ continuum premise across all compact simple $G$, separated from QOU's $n = 2$ local quantum-pressure theorem by four explicit continuum walls: signed-$n$-strand Hecke tower transport, physical $q(x) > 1$ patches versus $\mathbb{R}^4$ Wightman reconstruction (and $16$-fold naive Weyl doubling), Bichon coamenability ($\mathrm{TL}([2]_q)$ reconstructs $\mathrm{SU}_q(2)$ while QOU pins the Standard Model group via $W \oplus V$ rather than universal $G$), and continuum dimensional transmutation as $q(x) \to 1^+$.
+  \item \textbf{Rung 3a — Yang--Mills existence and mass gap (Chapter 8).} The Clay Yang--Mills Millennium Problem \cite{jaffe2006} asks for a quantum Yang--Mills theory on $\mathbb{R}^4$ with a mass gap for every compact simple $G$; read in the framework's terms, it takes $q \equiv 1$ ($P(1) = 0$, symmetric permutations $\sigma_i^2 = 1$, zero bare aether quantum pressure) on a translation-invariant flat $\mathbb{R}^4$ continuum as its classical premise, and then asks to prove that four-dimensional continuum loop renormalisation dynamically generates a mass scale $\Lambda_{\mathrm{YM}} > 0$ via dimensional transmutation for \emph{every} compact simple Lie group $G$. QOU does not postulate a mass gap; rather, QOU departs from the classical $q \equiv 1$ premise itself. Across any physical quantum-observable patch, the deformation parameter is a locally varying field $q(x) > 1$ ($q_0 \approx 1.10998$ locally in the ambient solar and galactic patch, rising in high-curvature gravitational cusps and approaching $1^+$ only at conformal horizon/aeon boundaries). Wherever $q(x) > 1$ and at least $n \ge 2$ strands interact, nonzero local Madelung bulk quantum pressure $P(q(x)) =\allowbreak{} (q(x) +\allowbreak{} q(x)^{-1}) -\allowbreak{} 2 >\allowbreak{} 0$ algebraically derives the positive position-dependent local gap $2\Delta_{q(x)} =\allowbreak{} q(x)\,h_{q(x)}\,P(q(x)) >\allowbreak{} 0$. QOU therefore does not solve Clay's problem because Clay requires the $q \equiv 1$ flat-$\mathbb{R}^4$ continuum premise across all compact simple $G$, separated from QOU's $n = 2$ local quantum-pressure theorem by four explicit continuum walls: signed-$n$-strand Hecke tower transport, physical $q(x) > 1$ patches versus $\mathbb{R}^4$ Wightman reconstruction (and $16$-fold naive Weyl doubling), Bichon coamenability ($\mathrm{TL}([2]_q)$ reconstructs $\mathrm{SU}_q(2)$, and coamenability is a property of that quantum group, not of $\mathrm{TL}([2]_q)$, while QOU pins the Standard Model group via $W \oplus V$ rather than universal $G$), and continuum dimensional transmutation as $q(x) \to 1^+$.
   \item \textbf{Rung 3b \& Capstone — Continuum degeneration bridge to $q$-Navier--Stokes and refutation of flat tables (Chapter 9).} The $q$-Navier--Stokes PDE chapter remains in the main monograph \cite{leitner2026}, coupled to Rung 3a across $\mathbb{G}_m$-torsion and Reeb quantum pressure, to Rung 1 via length-filtered observation systems, and back to Rung 2a via Galerkin monotonic-dimension vanishing of rational $\varprojlim^1 \otimes \mathbb{Q} =\allowbreak{} 0$, while separating aether inviscid degeneration $\nu_q = (q - 1)/(2q) \to 0$ from physical rescaled viscosity $\nu_{\mathrm{phys}} =\allowbreak{} 1/(2q) \to\allowbreak{} 1/2$. Chapter 9 places the positive six-rung relational poset ahead of the negative proofs showing why naive flat tables ($\delta^2\varepsilon^{-1} >\allowbreak{} \varepsilon^3$ and one-dimensional $HH^2 \cong k$ spoke transfer) fail.
 \end{enumerate}
+
+The three opening chapters of the monograph \cite{leitner2026}, \emph{Quantum Universes}, \emph{Dynamics of the Vacuum} and \emph{Quantum Observable Universes}, are the base for everything in this paper, so the sentence at the start of each section that names the chapters it uses leaves these three out.
 
 \section{Local deformation field conventions and cross-paper references}
 \label{sec:aether-parameter}
@@ -415,6 +417,8 @@ Every open problem treated in Chapters 2 through 9 asks whether a global propert
 \label{sec:collatz-framing}
 \sectionannot{sec:collatz-framing}
 \phantomsection\label{sec:collatz-intro}
+This section uses the chapters \emph{Mechanics of the Aether} and \emph{Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations} of the monograph \cite{leitner2026}.
+
 \textbf{Rung 1a position and scope.} Stepping up from Rung 0's \hyperref[rem:lacunary-qseries-logical-bridge]{finite-stage decidability and lacunary $q$-series dichotomy}, Rung 1a asks the simplest unbounded discrete orbit-reachability question on the zero-strand Laurent skein ring $\mathcal{S}(q) =\allowbreak{} \mathbb{Z}[q^{\pm 1}]$. Nothing in the Quantum Observable Universe monograph \cite{leitner2026} or in this chapter proves the classical Collatz conjecture \cite{collatz1937,lagarias2010}, and nothing here reduces classical Collatz to a simpler problem. The underlying algebraic system is a partial affine $[2]_q$-division map $\mathcal{C}_q$ on $\mathbb{Z}[q^{\pm 1}]$: for $[2]_q = q + 1$ and $[3]_q = q^2 + q + 1$,
 \[
 \mathcal{C}_q(P) =
@@ -446,11 +450,11 @@ undefined when $P(-1) \notin \{0, -1\}$. An element whose entire forward orbit s
   \label{conj:q-collatz}
   \blockannot[drafted]{conj:q-collatz}{QOU.Observations.collatz_syracuse_lift}{speculative-open-problems/collatz-framing/q-collatz-conjecture.md}
   \uses{sec:collatz-intro, rem:collatz-substrate-and-kummer-clearance, quantum-observable-universe:rem:aether-gm-torsion, quantum-observable-universe:def:reeb-bundle, quantum-observable-universe:prop:q-syracuse-lift, quantum-observable-universe:prop:balanced-holonomy-exclusion, quantum-observable-universe:conj:qou-obstruction-reduction}
-\emph{Every domain-stable nonzero element $P \in \mathbb{Z}[q^{\pm 1}]$ under the partial map $\mathcal{C}_q$ eventually reaches one of the periodic orbits $\{0\}$, $\{-q^{-2}\}$, or $\{q^{-1}, 1 + q^{-1}\}$ \cite{collatz1937,lagarias2010}.}
+\emph{Every domain-stable nonzero element $P \in \mathbb{Z}[q^{\pm 1}]$ under the partial map $\mathcal{C}_q$ eventually reaches one of the periodic orbits $\{0\}$, $\{-q^{-2}\}$, or $\{q^{-1}, 1 + q^{-1}\}$ (a $q$-analogue of the classical $3x+1$ conjecture \cite{collatz1937,lagarias2010}).}
 
 \textbf{Direction of implication with classical Collatz.} By the Syracuse-lift theorem of the main monograph, evaluating a domain-stable orbit at $q = 1$ produces the exact classical Syracuse trajectory of $n_0 = P(1)$, and eventual periodicity of that integer trajectory forces $P$ onto one of the three Laurent cycles above. Accordingly, classical Collatz convergence implies this conjecture on all domain-stable lifts with $P(1) > 0$, whereas proving this conjecture would yield classical convergence only for the sparse subset of integers $n_0$ that admit a domain-stable Laurent lift (\hyperref[sec:collatz-intro]{chapter introduction}).
 
-\textbf{Heuristic contraction and Kummer caveats.} Evaluating $[2]_q^2 - [3]_q = q$ at a real $q > 1$ motivates a heuristic contraction picture when halvings outnumber triplings, but because the parity sequence of a domain-stable orbit equals the classical parity sequence of $P(1)$ independently of $q$, the $q$-deformation does not alter the combinatorial parity problem. Similarly, vanishing of the level-$2$ Kummer class $-6 \bmod 2 = 0$ on Bring's surface is an arithmetic divisibility property of $\chi_{\mathrm{eu}} = -6$ that settles no orbit \cite{aaronsonwigderson2009,grochow2017,razborovrudich1997}.
+\textbf{Heuristic contraction and Kummer caveats.} Evaluating $[2]_q^2 - [3]_q = q$ at a real $q > 1$ motivates a heuristic contraction picture when halvings outnumber triplings, but because the parity sequence of a domain-stable orbit equals the classical parity sequence of $P(1)$ independently of $q$, the $q$-deformation does not alter the combinatorial parity problem. Similarly, vanishing of the level-$2$ Kummer class $-6 \bmod 2 = 0$ on Bring's surface is an arithmetic divisibility property of $\chi_{\mathrm{eu}} = -6$ that settles no orbit.
 \end{conjecture}
 
 \begin{definition}[{Orbit $[2]_q$-contact average and heuristic contact locus}]
@@ -470,6 +474,8 @@ where $v_{[2]}(R) =\allowbreak{} \max\{k \ge\allowbreak{} 0 : [2]_q^k \mid R\}$ 
 \label{sec:collatz-descent-and-cycle-walls}
 \sectionannot{sec:collatz-descent-and-cycle-walls}
 \phantomsection\label{sec:collatz-walls-intro}
+This section uses the chapter \emph{Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations} of the monograph \cite{leitner2026}.
+
 Once level-$2$ Kummer cohomology clears on Bring's surface, every algebraic attempt to prove \hyperref[conj:q-collatz]{$q$-Collatz convergence} on $D_\infty =\allowbreak{} \{P \in \mathbb{Z}[q^{\pm 1}] : P \text{ domain-stable},\ P(1) >\allowbreak{} 0\}$ confronts three concrete dynamical walls: why the $[2]_q$-adic valuation $v_{[2]}$ cannot serve as a Lyapunov descent measure on $D_\infty$, how cube-root Eisenstein norms constrain the backward preimage tree without bounding forward degrees, and why complete polynomial cycle classification in $\mathbb{Z}[q^{\pm 1}]$ leaves open the classical $q = 1$ balanced Steiner regime $2^k \approx 3^m$.
 
 \phantomsection\label{rem:collatz-vtwo-dinf-refutation}\phantomsection\label{rem:collatz-eisenstein-backward-tree}\phantomsection\label{rem:collatz-q-steiner-and-height-wall}\phantomsection\label{rem:q-collatz-interpretation}\phantomsection\label{rem:collatz-surreal-bound}\phantomsection\label{rem:collatz-hausdorff-comparison}\begin{table}[htbp]
@@ -501,6 +507,8 @@ Status & Proved contraction for $q > 3/4$ & Heuristic only; does not constrain p
 \label{sec:p-vs-np-framing}
 \sectionannot{sec:p-vs-np-framing}
 \phantomsection\label{sec:p-vs-np-boundary-intro}
+This section uses \hyperref[chap:collatz-framing]{\emph{Collatz Problem Framing (Rung 1a)}}, and the chapters \emph{Mechanics of the Aether} and \emph{Information-Theoretic Perspectives} of the monograph \cite{leitner2026}.
+
 \textbf{Rung 1b position and scope.} Refining Rung 1a's unbounded discrete orbit-halting question (\hyperref[conj:q-collatz]{$q$-Collatz}) by imposing a polynomial step budget against input filtration length ascends to Rung 1b of the obstruction hierarchy, rooted in Rung 0's \hyperref[rem:graded-godel-consistency-reflection]{stratified Gödel horizon} and \hyperref[rem:lacunary-qseries-logical-bridge]{lacunary $\Sigma_2$ $q$-series dichotomy}. Nothing in the Quantum Observable Universe monograph \cite{leitner2026} or in this chapter proves $\mathrm{P} \neq \mathrm{NP}$, and nothing here supplies evidence for either answer. Throughout, $\mathrm{P}$ and $\mathrm{NP}$ denote the classical complexity classes for deterministic and nondeterministic Turing machines \cite{cook1971}; wherever an abstract barrier theorem mentions $\mathrm{P}$, $\mathrm{NP}$, $\mathrm{FP}$, or $\#\mathrm{P}$, they enter as uninterpreted propositions so that the proved content consists strictly of commutative-ring algebra and propositional barrier logic.
 
 \textbf{Proved algebraic and bandwidth theorems (established in the main monograph).}
@@ -524,7 +532,7 @@ Status & Proved contraction for $q > 3/4$ & Heuristic only; does not constrain p
   \label{conj:p-vs-np-boundary}
   \blockannot[drafted]{conj:p-vs-np-boundary}{QOU.InformationTheory.PvsNPBoundary.boundary_dichotomy}{speculative-open-problems/p-vs-np-framing/p-vs-np-boundary.md}
   \uses{sec:p-vs-np-boundary-intro, quantum-observable-universe:conj:p-bandwidth-bound, quantum-observable-universe:def:polynomial-observable-subcategory, quantum-observable-universe:def:computational-boundary, quantum-observable-universe:rem:aether-gm-torsion}
-\emph{Let $L = \hat{\beta}$ be the closure of a braid $\beta$ encoding a decision instance \cite{cook1971,freedman2003}, and let $\mathcal{H}_c(L, q) =\allowbreak{} \overline{\mathcal{R}^\circ(L, q)} \setminus \mathcal{R}^\circ(L, q)$ denote the frontier of its polynomial observable skein-tree subcategory. The speculative boundary conjecture posits the dictionary correspondence}
+\emph{Let $L = \hat{\beta}$ be the closure of a braid $\beta$ encoding a decision instance \cite{cook1971} (cf. the topological model of quantum computation \cite{freedman2003}), and let $\mathcal{H}_c(L, q) =\allowbreak{} \overline{\mathcal{R}^\circ(L, q)} \setminus \mathcal{R}^\circ(L, q)$ denote the frontier of its polynomial observable skein-tree subcategory. The speculative boundary conjecture posits the dictionary correspondence}
 \[
   \mathrm{P} = \mathrm{NP} \Longleftrightarrow \mathcal{H}_c(L, q) = \varnothing \text{ for every NP link family } L,
 \]
@@ -611,6 +619,8 @@ $\geq 3$ & Higher jet strata & Higher-order path correlations \\
 \label{sec:pnp-hochschild-axes-and-barriers}
 \sectionannot{sec:pnp-hochschild-axes-and-barriers}
 \phantomsection\label{sec:pnp-hochschild-barriers-intro}
+This section uses the chapters \emph{Mechanics of the Aether}, \emph{Information-Theoretic Perspectives} and \emph{Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations} of the monograph \cite{leitner2026}.
+
 To connect skein-trace complexity honestly to classical decision complexity, Rung 1b separates two orthogonal algebraic axes on the Iwahori--Hecke tower $H_n(q)$: the \emph{magnitude axis} in Hochschild homology $HH_0(A) = A/[A, A]$, which carries all cyclic traces, witness counts, and surreal transseries grades, and the \emph{quantifier-alternation axis} in Hochschild cohomology $HH^1(H_n(\zeta)) =\allowbreak{} \mathrm{Der}/\mathrm{Inn}$, which vanishes at non-torsion parameters $q(x) > 1$ and survives only at root-of-unity fibres $\zeta$. This section records the cocenter blindness theorem, the Toda and Valiant counting-to-decision barriers, the valid exponential transseries grade separating $3^{3n}$ from $n^k$, and the explicit observation-cost identification.
 
 \phantomsection\label{rem:pnp-hochschild-two-axis-split}\phantomsection\label{rem:pnp-toda-valiant-counting-barriers}\phantomsection\label{rem:pnp-transseries-grade-vs-cancelled-surreal}\begin{identification}[{Observation-return cost-model identification: exact degree-zero trace oracle versus Born-rule sampling}]
@@ -631,7 +641,7 @@ Mapping internal QOU braid evaluation onto a classical or quantum complexity cla
   \uses{conj:p-vs-np-boundary, rem:pnp-hochschild-two-axis-split, rem:pnp-toda-valiant-counting-barriers, ident:pnp-cost-model-identification, quantum-observable-universe:conj:wigner-axiom, quantum-observable-universe:prop:jvw-tractable-orders, quantum-observable-universe:conj:qou-obstruction-reduction}
 \emph{Conditional on an unproved faithfulness postulate linking the resolution-tree residue $\mathrm{res}_{\mathcal{R}}(\chi(A))$ to the classical decision boundary, non-vanishing $\mathrm{res}_{\mathcal{R}}(\chi(A)) \neq\allowbreak{} 0$ at a non-torsion real parameter $q_0 > 1$ is proposed as a QOU-internal counterpart of $\mathrm{P} \neq \mathrm{NP}$ \cite{cook1971} (\hyperref[conj:p-vs-np-boundary]{boundary conjecture}).}
 
-\textbf{Cited complexity theorems versus speculative gaps.} For the Jones polynomial $V_L(t)$, exact evaluation is $\#\mathrm{P}$-hard outside eight roots of unity of orders $\{1, 2, 3, 4, 6\}$ \cite{jaeger1990,vertigan2005}, while additive approximation at primitive roots of unity of orders outside the tractable set is $\mathrm{BQP}$-complete \cite{freedman2003,aharonov2009}. Three structural gaps separate those theorems from the conjecture above:
+\textbf{Cited complexity theorems versus speculative gaps.} For the Jones polynomial $V_L(t)$, exact evaluation is $\#\mathrm{P}$-hard outside eight roots of unity of orders $\{1, 2, 3, 4, 6\}$ \cite{jaeger1990,vertigan2005}, while additive approximation of the Jones polynomial of the plat closure of a braid at a primitive root of unity $e^{2\pi i/k}$ with $k \ge 5$, $k \ne 6$, to within the additive error normalised as in \cite{aharonov2009}, is $\mathrm{BQP}$-complete \cite{freedman2003,aharonov2009}. Three structural gaps separate those theorems from the conjecture above:
 
 \begin{enumerate}
   \item \textbf{Mismatch with $n \mid 6$ Kummer divisibility.} Under $t = q$ the tractable orders of \cite{jaeger1990} are $\{1, 2, 3, 4, 6\}$, and under $t = q^{\pm 2}$ the orders of $q$ are $\{1, 2, 3, 4, 6, 8, 12\}$; neither set equals $\{n : n \mid 6\}$, so Kummer divisibility of $\chi_{\mathrm{eu}}(\Sigma_4) = -6$ does not match the Jaeger--Vertigan--Welsh tractable locus.
@@ -659,6 +669,8 @@ Mapping internal QOU braid evaluation onto a classical or quantum complexity cla
 \label{sec:riemann-hypothesis-framing}
 \sectionannot{sec:riemann-hypothesis-framing}
 \phantomsection\label{sec:rh-framing-intro}
+This section uses the chapters \emph{Lifting and Descent}, \emph{Braids and Knots} and \emph{Mechanics of the Aether} of the monograph \cite{leitner2026}.
+
 Nothing in the Quantum Observable Universe monograph \cite{leitner2026} or in this chapter proves the classical Riemann hypothesis, and no construction here reduces it to a categorical or geometric theorem. Separating the proved finite-field curve algebra from the speculative global assertions locates each gap explicitly:
 
 \begin{enumerate}
@@ -696,7 +708,7 @@ The statement is the classical Millennium Problem, which remains open. Neither t
 
 \textbf{Why the statement targets $L(E, s)$ rather than $\zeta(s)$.} At each good prime $p$, the local zeta numerator of Bring's curve is $(1 - a_p T + pT^2)^4$, and multiplying the local curve zeta functions over primes gives $\zeta(s)\zeta(s - 1)/L(E, s)^4$ up to bad Euler factors. The Frobenius traces $a_p$ enter only through $L(E, s) = \sum_{n \ge 1} a_n n^{-s}$. Concluding the \hyperref[conj:classical-riemann-hypothesis]{classical Riemann hypothesis} for $\zeta(s)$ from local exponent alignment fails because $\zeta(s)$ is the $H^0$ factor and shares no Frobenius data with the antecedent; on any aligned input such a statement reduces to asserting the classical Riemann hypothesis outright.
 
-\textbf{The implication carries the entire open distance.} The antecedent $a_p^2 \le 4p$ holds unconditionally at every prime by Hasse's theorem \cite{weil1948}, whereas the global Riemann hypothesis for $L(E, s)$ is open. Writing the statement as an implication displays the local input alongside the global conclusion; it does not bring the global conclusion closer to proof.
+\textbf{The implication carries the entire open distance.} The antecedent $a_p^2 \le 4p$ holds unconditionally at every prime by Hasse's theorem (a case of Weil's Riemann hypothesis for curves \cite{weil1948}), whereas the global Riemann hypothesis for $L(E, s)$ is open. Writing the statement as an implication displays the local input alongside the global conclusion; it does not bring the global conclusion closer to proof.
 \end{conjecture}
 
 \begin{conjecture}[{Conjectural equivalence between Chebyshev error bounds, critical-line zeros, and Reeb spectral alignment}]
@@ -738,6 +750,8 @@ Once the profinite congruence tower and its \hyperref[rem:rh-cech-patching]{Čec
 \label{sec:bsd-framing}
 \sectionannot{sec:bsd-framing}
 \phantomsection\label{sec:bsd-framing-intro}
+This section uses \hyperref[chap:riemann-hypothesis-framing]{\emph{Riemann Hypothesis Framing (Rung 2a)}}, and the chapters \emph{Braids and Knots}, \emph{Bring's Surface} and \emph{Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations} of the monograph \cite{leitner2026}.
+
 \textbf{Rung 2b position: central-point $s = 1$ specialisation of Rung 2a's $H^1$ factor.} In Rung 2a (Chapter 4), assembling the local curve zeta functions of Bring's genus-four curve $\mathcal{B}$ across good primes separates $H^0$ ($\zeta(s)$) from the eight-dimensional first cohomology $H^1(\Sigma_4; \mathbb{Q}) \cong\allowbreak{} \mathbb{Q}^8$ (\hyperref[rem:rh-cech-patching]{Čech patching on Bring's surface}), whose Jacobian factorisation $J(\mathcal{B}) \sim E^4$ produces four copies of the Hasse--Weil $L$-function $L(E, s)$ for Cremona $50\mathrm{a}1$ (Bring Frobenius traces, \hyperref[conj:adelic-critical-line-persistence]{adelic critical-line persistence}). Restricting that exact $H^1$ factor from the critical strip to its central symmetry point $s = 1$ passes directly from Rung 2a to Rung 2b: the classical Birch and Swinnerton-Dyer conjecture \cite{tate1974} equates $\mathrm{ord}_{s=1} L(E, s)$ to the arithmetic Mordell--Weil rank $\mathrm{rank}\,E(\mathbb{Q})$ and expresses the leading Taylor coefficient through the Néron--Tate regulator, real period, Tamagawa numbers, torsion order, and Tate--Shafarevich group $\mathrm{Sha}(E/\mathbb{Q})$.
 
 Nothing in the Quantum Observable Universe monograph \cite{leitner2026} or in this chapter proves or reduces any case of the classical conjecture. Three proved facts separate the commutative-ring representation-fibre algebra (categorical Mordell--Weil data, Descartes elliptic curve) from the arithmetic Selmer wall:
@@ -796,6 +810,8 @@ The speculative $q$-BSD dictionary compares three representation-theoretic const
 \label{sec:vol41-transcendence-framing}
 \sectionannot{sec:vol41-transcendence-framing}
 \phantomsection\label{sec:vol41-transcendence-intro}
+This section uses \hyperref[chap:riemann-hypothesis-framing]{\emph{Riemann Hypothesis Framing (Rung 2a)}}, and the chapters \emph{Post-Wall Archimedean Period and Three-Calibration Realisation} and \emph{Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations} of the monograph \cite{leitner2026}.
+
 Nothing in the Quantum Observable Universe monograph \cite{leitner2026} or in this chapter proves that $\mathrm{Vol}(4_1) =\allowbreak{} 2\,\mathrm{Cl}_2(\pi/3) =\allowbreak{} 6\Lambda(\pi/3) =\allowbreak{} \tfrac{3\sqrt3}{2}L(2,\chi_{-3}) \approx\allowbreak{} 2.0298832$ is transcendental, or even irrational. Both questions remain open, sitting alongside Rung 2a's \hyperref[rem:rh-braid-period-conjecture]{braid period conjecture} on the fibre-functor period side of the hierarchy. The strongest unconditional theorem is due to Calegari, Dimitrov and Tang \cite{calegari-dimitrov-tang2024}: $1$, $\pi^2$, and $L(2,\chi_{-3})$ are linearly independent over $\mathbb{Q}$, so $\sqrt3\,\mathrm{Vol}(4_1)$ is irrational; linear independence over $\mathbb{Q}(\sqrt3)$ would establish irrationality of $\mathrm{Vol}(4_1)$ itself.
 
 What the tower establishes unconditionally is the located-cut convergence to the volume (staged surreal Lawvere cuts, Kashaev volume conjecture). The figure-eight complement decomposes into two regular ideal tetrahedra, and the Kashaev state sum $\langle 4_1\rangle_N =\allowbreak{} \sum_{k<N}\prod_{j\le k}\vert 1-\allowbreak{}\zeta_N^j\vert ^2$ \cite{kashaev1997} is a positive sum of squares, one factor per tetrahedron. The asymptotic $(2\pi/N)\log\langle 4_1\rangle_N \to\allowbreak{} \mathrm{Vol}(4_1)$ \cite{andersen-hansen2006} holds with an explicit rational bracket at every level $N \ge 36$ of width $O(1/N)$. Because these brackets bound logarithms of algebraic integers rather than producing rational linear forms with small denominators, they carry no diophantine irrationality or transcendence measure on $\mathrm{Vol}(4_1)$.
@@ -812,6 +828,8 @@ This chapter separates the two motivic requirements any transcendence argument t
 \label{sec:q-gl-intro}
 \sectionannot{sec:q-gl-intro}
 \phantomsection\label{sec:q-gl-intro-prose}
+This section uses the chapter \emph{Lifting and Descent} of the monograph \cite{leitner2026}.
+
 The aether deformation parameter $q \in \mathbb{G}_m^{\mathrm{nt}}(k) =\allowbreak{} k^\times \setminus \mu_\infty$ (aether deformation parameter) endows the differential calculus of a quantum observable universe with a one-parameter deformation. Two consequences govern this chapter:
 
 \begin{enumerate}
@@ -824,7 +842,7 @@ These structures assemble into a $q$-deformed Geometric Langlands correspondence
 \textbf{Relation to the established correspondence.} Apart from the correspondence for a \hyperref[thm:q-gl-betti-torus]{torus}, which is elementary, nothing in this chapter is a proved Langlands result, and its main statement differs from the established theory in three places:
 
 \begin{itemize}
-  \item The quasi-coherent form of the spectral side is false already at $q = 1$: the correct target is ind-coherent sheaves with nilpotent singular support \cite{arinkin-gaitsgory2015}, and in that form the geometric Langlands conjecture has been proved \cite{gaitsgory-raskin2024-glc1}.
+  \item The quasi-coherent form of the spectral side is false already at $q = 1$: the correct target is ind-coherent sheaves with nilpotent singular support \cite{arinkin-gaitsgory2015}, and in that form the geometric Langlands conjecture has been proved (in the series beginning with \cite{gaitsgory-raskin2024-glc1}).
   \item $q \mapsto q^{-1}$ is not the duality of quantum geometric Langlands, since $U_q(\mathfrak{g}) \cong\allowbreak{} U_{q^{-1}}(\mathfrak{g})$; there the level $\kappa$ is exchanged with a shifted inverse level \cite{frenkel2007}, and in the formulation of \cite{aganagic2018} two parameters are exchanged.
   \item There is no moduli stack of bundles for a quantum group; in every established quantum version the group stays classical and the $\mathcal{D}$-modules are twisted.
 \end{itemize}
@@ -1110,11 +1128,11 @@ degenerates.  The obstruction
 (Kummer filtration)
 persists at all Kummer levels $n \nmid \chi(A)$.
   \item \textbf{Classical limit}: as $q \to 1$, $\mathbb{L}_q$ recovers the
-classical Geometric Langlands equivalence \cite{frenkel2007}.
+classical Geometric Langlands equivalence \cite{frenkel2007}, proved in the series beginning with \cite{gaitsgory-raskin2024-glc1}.
 \end{enumerate}
 
 \textbf{Relation to the quantum $q$-Langlands correspondence of Aganagic, Frenkel, and Okounkov.}
-Mina Aganagic, Edward Frenkel, and Andrei Okounkov \cite{aganagic2018} establish a \emph{quantum $q$-Langlands correspondence} on genus-zero curves ($\mathbb{P}^1$ and $\mathbb{C}^\times$ with tame ramification), relating conformal blocks of the quantum affine algebra $U_\hbar(\widehat{{}^L\mathfrak{g}})$ to deformed $\mathcal{W}_{q,t}(\mathfrak{g})$-algebra blocks across a \textbf{two-parameter} deformation $(q, t)$ whose $q \to 1$ limit (at fixed level parameter $\beta$ with $t = q^\beta$) recovers the quantum geometric Langlands correspondence. The conjecture stated above is a different single-parameter formulation rather than a special case of that theorem: it is posed on a compact higher-genus brane curve $X$ (principally Bring's curve of genus $g = 4$, which admits no global multiplicative shift $z \mapsto qz$), deforms the differential along the contact-Reeb splitting $d_q$ via the single aether deformation parameter $q \in \mathbb{G}_m^{\mathrm{nt}}$, and specializes directly at $q \to 1$ to the classical (non-quantum) geometric Langlands equivalence.
+Mina Aganagic, Edward Frenkel, and Andrei Okounkov \cite{aganagic2018} establish, for simply-laced $\mathfrak{g}$ and generic parameters, a \emph{quantum $q$-Langlands correspondence} on genus-zero curves ($\mathbb{P}^1$ and $\mathbb{C}^\times$ with tame ramification), relating conformal blocks of the quantum affine algebra $U_\hbar(\widehat{{}^L\mathfrak{g}})$ to deformed $\mathcal{W}_{q,t}(\mathfrak{g})$-algebra blocks across a \textbf{two-parameter} deformation $(q, t)$ whose $q \to 1$ limit (at fixed level parameter $\beta$ with $t = q^\beta$) recovers the quantum geometric Langlands correspondence. The conjecture stated above is a different single-parameter formulation rather than a special case of that theorem: it is posed on a compact higher-genus brane curve $X$ (principally Bring's curve of genus $g = 4$, which admits no global multiplicative shift $z \mapsto qz$), deforms the differential along the contact-Reeb splitting $d_q$ via the single aether deformation parameter $q \in \mathbb{G}_m^{\mathrm{nt}}$, and specializes directly at $q \to 1$ to the classical (non-quantum) geometric Langlands equivalence.
 \end{conjecture}
 
 \begin{proposition}[{The degree of a rank-one $q$-local system blocks almost every level}]
@@ -1130,7 +1148,7 @@ Let $q \in \mathbb{C}^\times$, and let $f$ be a \hyperref[def:q-local-system]{$q
 
 So a nonzero degree is an obstruction that persists: it blocks all but finitely many levels, and no system of nonzero degree lifts through the whole filtration.
 
-\textbf{Relation to the Euler number.} For $\vert q\vert  \neq 1$ the systems of rank one up to gauge equivalence are the line bundles on the elliptic curve $\mathbb{C}^\times/q^{\mathbb{Z}}$, and $k$ is the degree up to sign \cite{baranovsky-ginzburg1996}. The integer that has to be divided is thus a first Chern number, a class in $H^2(-, \mathbb{Z})$. It is not a class in $H^2(-, \mathbb{G}_m)$: this group is zero for a smooth projective curve over an algebraically closed field, by Tsen's theorem in the étale topology.
+\textbf{Relation to the Euler number.} For $\vert q\vert  \neq 1$ the systems of rank one up to gauge equivalence are the line bundles on the elliptic curve $\mathbb{C}^\times/q^{\mathbb{Z}}$ \cite[Prop.~1.3]{baranovsky-ginzburg1996}, and $k$ is the degree up to sign. The integer that has to be divided is thus a first Chern number, a class in $H^2(-, \mathbb{Z})$. It is not a class in $H^2(-, \mathbb{G}_m)$: this group is zero for a smooth projective curve over an algebraically closed field, by Tsen's theorem in the étale topology.
 \end{proposition}
 
 \begin{proof}[{Proof that a nonzero degree blocks almost every level}]
@@ -1156,7 +1174,7 @@ Let $q \in \mathbb{C}^\times$. Let $f$ be a $q$-local system of rank one: a holo
   \item Every system of level $n$ has level $m$ exactly when $m$ divides $n$. So the filtration is ordered by divisibility and not by size.
 \end{enumerate}
 
-The systems of rank one up to gauge equivalence are the line bundles on the elliptic curve $\mathbb{C}^\times/q^{\mathbb{Z}}$ when $\vert q\vert  \ne 1$, and the integer $k$ is the degree up to sign \cite{baranovsky-ginzburg1996}. Whether the equivalence of the \hyperref[conj:q-geometric-langlands]{$q$-geometric Langlands conjecture} respects levels in higher rank is part of that conjecture.
+The systems of rank one up to gauge equivalence are the line bundles on the elliptic curve $\mathbb{C}^\times/q^{\mathbb{Z}}$ when $\vert q\vert  \ne 1$ \cite[Prop.~1.3]{baranovsky-ginzburg1996}, and the integer $k$ is the degree up to sign. Whether the equivalence of the \hyperref[conj:q-geometric-langlands]{$q$-geometric Langlands conjecture} respects levels in higher rank is part of that conjecture.
 \end{proposition}
 
 \begin{proof}[{Proof of the Kummer filtration in rank one}]
@@ -1249,7 +1267,7 @@ Conversely let $P'$ be normalising. Both $o_P$ and $o_{P'}$ are equivalences, so
 \label{sec:q-opers}
 \sectionannot{sec:q-opers}
 \phantomsection\label{sec:q-opers-intro}
-This section turns to the spectral side of the conjecture and the canonical objects that realise it. It returns to the $q$-oper: a $\check{G}_q$-bundle on $X$, equipped with a reduction to the Borel subgroup and a $q$-flat connection in oper position. Given the conjectured equivalence, every closed point of the spectral side, and so every $q$-oper, gives a \hyperref[prop:q-oper-hecke]{simple $q$-Hecke eigensheaf} whose eigenvalue is read off at the point. Whereas the $(G, q)$-opers of Edward Frenkel and Nicolai Reshetikhin \cite{frenkel-reshetikhin1998}, Mina Aganagic, Edward Frenkel, and Andrei Okounkov \cite{aganagic2018}, and Peter Koroteev and Anton M. Zeitlin \cite{koroteev-zeitlin2022} are meromorphic $q$-difference connections with respect to a multiplicative shift $z \mapsto qz$ on $\mathbb{P}^1$ or $\mathbb{C}^\times$, the $q$-opers considered here replace that multiplicative shift by the contact-deformed differential $d_q$ so that the Borel transversality condition remains defined on a compact curve $X$ of genus $g \ge 2$.
+This section turns to the spectral side of the conjecture and the canonical objects that realise it. It returns to the $q$-oper: a $\check{G}_q$-bundle on $X$, equipped with a reduction to the Borel subgroup and a $q$-flat connection in oper position. Given the conjectured equivalence, every closed point of the spectral side, and so every $q$-oper, gives a \hyperref[prop:q-oper-hecke]{simple $q$-Hecke eigensheaf} whose eigenvalue is read off at the point. Whereas the $(G, q)$-opers of Peter Koroteev and Anton M. Zeitlin \cite{koroteev-zeitlin2022, frenkel2020} (cf. the $q$-difference Drinfeld--Sokolov reduction behind $\mathcal{W}_{q,t}$ of Edward Frenkel and Nicolai Reshetikhin \cite{frenkel-reshetikhin1998}) are meromorphic $q$-difference connections with respect to a multiplicative shift $z \mapsto qz$ on $\mathbb{P}^1$ or $\mathbb{C}^\times$, the $q$-opers considered here replace that multiplicative shift by the contact-deformed differential $d_q$ so that the Borel transversality condition remains defined on a compact curve $X$ of genus $g \ge 2$.
 
 \begin{proposition}[{Points of the spectral side give simple eigensheaves}]
   \label{prop:q-oper-hecke}
@@ -1291,6 +1309,8 @@ An equivalence transports every property that is stated in terms of maps. So eac
 \label{sec:q-gl-classical-limit}
 \sectionannot{sec:q-gl-classical-limit}
 \phantomsection\label{sec:q-gl-classical-limit-intro}
+This section uses the chapter \emph{Lifting and Descent} of the monograph \cite{leitner2026}.
+
 With the conjecture stated on the non-torsion locus, this section
 checks that the $q \to 1$ degeneration recovers familiar geometry and
 reads the resulting structure physically. For a torus the correspondence is a theorem for every
@@ -1503,7 +1523,7 @@ In two settings this is proved: on $\mathbb{P}^1$ \hyperref[prop:q-gl-torus-line
   \xrightarrow{ \sim }
   \mathrm{IndCoh}_{\mathrm{Nilp}}(\mathrm{LocSys}_{\check{G}}(X)),
 \]
-the equivalence of the geometric Langlands theorem \cite{gaitsgory-raskin2024-glc1}. For local systems instead of $\mathcal{D}$-modules, a $q$-version of the spectral side is known: it is glued from the representations of the quantum group of $\check{G}$ along $X$ \cite{benzvi-nadler2016-betti}. A functor to it has been constructed \cite{bogdanova2026-quantum-betti}, and it is expected to be an equivalence.
+the equivalence of the geometric Langlands theorem (proved in the series beginning with \cite{gaitsgory-raskin2024-glc1}). For local systems instead of $\mathcal{D}$-modules, a $q$-version of the spectral side is known: it is glued from the representations of the quantum group of $\check{G}$ along $X$ \cite{benzvi-nadler2016-betti}. A functor to it has been constructed \cite{bogdanova2026-quantum-betti}, and it is expected to be an equivalence.
 \end{enumerate}
 
 The degeneration has three parts:
@@ -1521,6 +1541,8 @@ These limits concern the ingredients one at a time. They do not show that the fa
 \label{sec:q-gl-spectral-trace-tannaka}
 \sectionannot{sec:q-gl-spectral-trace-tannaka}
 \phantomsection\label{sec:spectral-trace-preamble}
+This section uses the chapters \emph{Lifting and Descent} and \emph{Bring's Surface} of the monograph \cite{leitner2026}.
+
 Having identified the unit particle as a cohomological defect, these defects are counted across the spectral fiber. The maximal ideals of $\mathcal{O}_q(\mathcal{B})$ act as the primes of the quantum geometry. Counting them with appropriate weights yields $q$-analogs of classical arithmetic functions. Defect-counting on the geometric side is dual to spectral decomposition on the algebraic side.
 
 Tannaka--Krein duality bridges these two perspectives. The category of localized representations at defects is equivalent to the category of comodules over the Hopf algebra reconstructed from the Reeb spectrum. This equivalence converts the geometric sum over defects into a spectral trace over Reeb eigenvalues, providing the non-commutative analog of the classical explicit formula from prime number theory.
@@ -1594,7 +1616,7 @@ from the symmetry of the functional equation. Assembled, this expansion equates 
 to the spectral trace (over Reeb eigenvalues) — the Tannaka--Krein
 self-duality of the spectral-geometric space, realized as a discrete Fourier
 transform. This formula is the non-commutative analog of the classical
-explicit formula of prime number theory \cite{reshetikhin1991}.
+explicit formula of prime number theory \cite{weil1952}.
 
 The identity is stated for a single $q$-zeta datum --- the maximal ideals and the
 Reeb spectrum \emph{of one geometry}, together with its constants. That bundling is
@@ -1637,6 +1659,8 @@ specified summation order, not a list.
 \label{sec:q-gl-weil-bound-stability}
 \sectionannot{sec:q-gl-weil-bound-stability}
 \phantomsection\label{sec:weil-bound-preamble}
+This section uses the chapters \emph{Braids and Knots} and \emph{Mechanics of the Aether} of the monograph \cite{leitner2026}.
+
 Throughout this section $q = \vert \mathbb{F}_q\vert $ denotes the cardinality of a finite field—a prime power, not the real deformation parameter of the archimedean chapters—so no continuous limit $q \to 1$ is taken here.
 
 For a smooth projective curve of genus $g$ over $\mathbb{F}_q$, Weil (1948) proved that the Frobenius eigenvalues $\alpha_1, \dots, \alpha_{2g}$ on $H^1$ satisfy $\vert \alpha_i\vert ^2 = q$. Taking Weil's two structural inputs as named hypotheses—the functional-equation pairing $\alpha \mapsto q/\alpha$ and the Castelnuovo--Severi inequality $\vert \alpha\vert ^2 \le q$—the Hasse--Weil theorem of the main monograph derives equality $\vert \alpha_i\vert ^2 = q$ on the local $q$-zeta function, and its spectral-half-line corollary below rewrites that equality as $\mathrm{Re}(\rho_i) = 1/2$ under $\alpha_i = q^{\rho_i}$ (with the functional equation alone forcing $\sum_{i=1}^{2g} \mathrm{Re}(\rho_i) =\allowbreak{} g$).
@@ -1659,7 +1683,7 @@ For Bring's genus-four curve $\mathcal{B}$, the Jacobian is isogenous to $E^4$ f
   \item \emph{$\sum_{i=1}^{8} \mathrm{Re}(\rho_i) =\allowbreak{} 4 =\allowbreak{} g$, the genus of Bring's curve; this part uses the functional equation and not the Castelnuovo--Severi inequality.}
 \end{enumerate}
 
-The Reeb identification hypothesis is not established for the framework's Reeb derivation: no operator in the corpus is known to satisfy it (bean \texttt{qou-\allowbreak{}rsid}). It is consistent, because a diagonal operator built from any choice of exponents satisfies it. It cannot be satisfied by a periodic operator, one with $\xi_q^{\Omega} = 1$ for some integer $\Omega \ge 1$, when $q$ and one $\alpha_i$ are algebraic numbers, as they are for every curve over a finite field. Periodicity and item 1 force each $\rho_i$ to be a primitive sixth root of unity, which is algebraic and not real, and the Gelfond--Schneider theorem \cite{waldschmidt2009-auxiliary-functions-transcendence}, which is proved in Lean here (\texttt{Mathlib\allowbreak{}Ext.\allowbreak{}Gelfond\allowbreak{}Schneider.\allowbreak{}transcendental\_\allowbreak{}cpow}), then makes $q^{\rho_i}$ transcendental. So the corollary expresses the finite-field Weil bound in logarithmic spectral coordinates, and it says something about $\xi_q$ only once the identification is supplied. In an explicit-formula expansion with real $X > 0$, each mode then has amplitude $\vert X^{\rho_i}/[\rho_i]_q\vert  =\allowbreak{} X^{1/2}/\vert [\rho_i]_q\vert $, giving square-root scaling.
+The Reeb identification hypothesis is not established for the framework's Reeb derivation: no operator in the corpus is known to satisfy it (bean \texttt{qou-\allowbreak{}rsid}). It is consistent, because a diagonal operator built from any choice of exponents satisfies it. It cannot be satisfied by a periodic operator, one with $\xi_q^{\Omega} = 1$ for some integer $\Omega \ge 1$, when $q$ and one $\alpha_i$ are algebraic numbers, as they are for every curve over a finite field. Periodicity and item 1 force each $\rho_i$ to be a primitive sixth root of unity, which is algebraic and not real, and the Gelfond--Schneider theorem \cite{gelfond1934, schneider1935, waldschmidt2009-auxiliary-functions-transcendence}, which is proved in Lean here (\texttt{Mathlib\allowbreak{}Ext.\allowbreak{}Gelfond\allowbreak{}Schneider.\allowbreak{}transcendental\_\allowbreak{}cpow}), then makes $q^{\rho_i}$ transcendental. So the corollary expresses the finite-field Weil bound in logarithmic spectral coordinates, and it says something about $\xi_q$ only once the identification is supplied. In an explicit-formula expansion with real $X > 0$, each mode then has amplitude $\vert X^{\rho_i}/[\rho_i]_q\vert  =\allowbreak{} X^{1/2}/\vert [\rho_i]_q\vert $, giving square-root scaling.
 
 Item 2 is weaker than item 1. Real parts $\{0.3, 0.7\}$ satisfy the reflection symmetry behind it and violate the line. But it is weaker in a useful direction. It is a single real number, the real part of the trace of $\xi_q$ on the eight fundamental modes, and it does not depend on the Castelnuovo--Severi inequality. So it is a necessary condition against which a candidate $\xi_q$ can be tested before any of the harder machinery is invoked.
 \end{corollary}
@@ -1686,6 +1710,8 @@ The hypothesis is used exactly once in each item, to replace $\alpha_i$ by $q^{\
 \label{sec:q-geometric-langlands-orphan-reconnect}
 \sectionannot{sec:q-geometric-langlands-orphan-reconnect}
 \phantomsection\label{prose:intro-orphan-reconnect}
+This section uses the chapters \emph{Braids and Knots} and \emph{Post-Wall Archimedean Period and Three-Calibration Realisation} of the monograph \cite{leitner2026}.
+
 At the aether level, the spectral and automorphic sides of the
 Langlands correspondence are tied together by a single chain of
 constructions.  The mutant-Jones / Bloch-group bridge carries the
@@ -2010,7 +2036,7 @@ The Jones polynomial is blind to knot mutation: the Kinoshita–Terasaka and Con
   \label{conj:quantum-langlands-dual}
   \blockannot[drafted]{conj:quantum-langlands-dual}{QOU.Core.QuantumLanglandsDual}{speculative-open-problems/q-geometric-langlands/quantum-langlands-dual.md}
   \uses{quantum-observable-universe:prop:diagram-fold-fixed-subgroup, quantum-observable-universe:prop:reverse-crystal-bar-image}
-The Iwahori–Hecke algebra $H_n(q)$ admits a quantum Langlands dual $H_n(q^{-1})$ obtained by inverting the deformation parameter, in the sense of the deformed-$W$-algebra duality $W_{q,t}(\mathfrak{g}) =\allowbreak{} W_{t,q}({}^L\mathfrak{g})$ \cite{frenkel-reshetikhin1998}. Under Cartan-folding, this duality satisfies:
+The Iwahori–Hecke algebra $H_n(q)$ admits a quantum Langlands dual $H_n(q^{-1})$ obtained by inverting the deformation parameter, by analogy with the deformed-$W$-algebra duality $W_{q,t}(\mathfrak{g}) \simeq\allowbreak{} W_{t,q}(\mathfrak{g})$, which holds for simply-laced $\mathfrak{g}$, where ${}^L\mathfrak{g} = \mathfrak{g}$; for non-simply-laced $\mathfrak{g}$, $W_{q,t}(\mathfrak{g})$ is not isomorphic to $W_{t,q}({}^L\mathfrak{g})$ \cite[§1, §4.1]{frenkel-reshetikhin1998}. Under Cartan-folding, we conjecture that a duality of this kind satisfies:
 
 \begin{enumerate}
   \item It is distinct from the bar involution $\bar q = q^{-1}$. Langlands duality acts on the Hecke algebra structure at fixed generators, whereas the bar involution acts on the generator action at fixed root data.
@@ -2058,7 +2084,9 @@ function. No such computation is recorded here.
 \label{sec:yang-mills-framing}
 \sectionannot{sec:yang-mills-framing}
 \phantomsection\label{sec:yang-mills-framing-intro}
-\textbf{The classical $q \equiv 1$ premise of the Clay problem versus QOU's $q(x) > 1$ quantum-pressure aether.} It is the Clay Yang--Mills Millennium Problem \cite{jaffe2006} that stipulates $q \equiv 1$—symmetric permutations $\sigma_i^2 = 1$, vanishing aether Madelung pressure $P(1) = 0$, and classical conformal scale invariance—as its starting point on translation-invariant flat $\mathbb{R}^4$, and then asks to prove that four-dimensional continuum quantum loop renormalisation dynamically generates a single translation-invariant physical mass scale $\Lambda_{\mathrm{YM}} > 0$ via dimensional transmutation in a Wightman or Osterwalder--Schrader quantum field theory for \emph{every} compact simple Lie group $G$.
+This section uses the chapters \emph{Models of QOUs}, \emph{Lifting and Descent}, \emph{Mechanics of the Aether} and \emph{Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger} of the monograph \cite{leitner2026}.
+
+\textbf{The classical $q \equiv 1$ premise of the Clay problem versus QOU's $q(x) > 1$ quantum-pressure aether.} The Clay Yang--Mills Millennium Problem \cite{jaffe2006} asks for a quantum Yang--Mills theory on $\mathbb{R}^4$ with a mass gap $\Delta > 0$ for every compact simple $G$; read in the framework's terms, it takes $q \equiv 1$—symmetric permutations $\sigma_i^2 = 1$, vanishing aether Madelung pressure $P(1) = 0$, and classical conformal scale invariance—as its starting point on translation-invariant flat $\mathbb{R}^4$, and then asks to prove that four-dimensional continuum quantum loop renormalisation dynamically generates a single translation-invariant physical mass scale $\Lambda_{\mathrm{YM}} > 0$ via dimensional transmutation in a Wightman or Osterwalder--Schrader quantum field theory for \emph{every} compact simple Lie group $G$.
 
 Nothing in the Quantum Observable Universe monograph \cite{leitner2026} or in this chapter solves or claims to solve that Clay problem—not because QOU postulates a mass gap by fiat, \textbf{but because QOU departs from the classical $q \equiv 1$ premise itself}:
 
@@ -2107,7 +2135,7 @@ For item 4, substituting $(q -\allowbreak{} 1)^2 =\allowbreak{} q \cdot P_{\math
 Comparing QOU's local $q(x) > 1$ categorical kinematics against the classical four-dimensional Wightman formulation on flat $\mathbb{R}^4$ \cite{jaffe2006} rests on four interpretive identifications:
 
 \begin{itemize}
-  \item \textbf{Gauge group $G$:} Clay quantifies universally over every compact simple Lie group $G$, whereas QOU reconstructs $\mathrm{SU}_q(2)$ on the coamenable Temperley--Lieb sector and pins the specific Standard Model gauge group through Bring's $W \oplus V$ representation decomposition.
+  \item \textbf{Gauge group $G$:} Clay quantifies universally over every compact simple Lie group $G$, whereas QOU reconstructs the coamenable quantum group $\mathrm{SU}_q(2)$ from the Temperley--Lieb category (coamenability is a property of the quantum group, not of the category) and pins the specific Standard Model gauge group through Bring's $W \oplus V$ representation decomposition.
   \item \textbf{Spacetime and scale premise:} Clay works on translation-invariant flat $\mathbb{R}^4$ at $q \equiv 1$ ($P(1) = 0$), whereas QOU works over discrete braided contact patches carrying a locally varying deformation field $q(x) > 1$ ($q_0 \approx 1.10998$ in the local ambient patch).
   \item \textbf{Action and vacuum:} Clay's continuum Euclidean Yang--Mills functional $\tfrac{1}{4}\int_{\mathbb{R}^4} \mathrm{tr}(F \wedge \star F)$ and Wightman vacuum $\vert 0\rangle$ are compared to QOU's $q(x)$-weighted curvature--Levi functional $\mathfrak{S}_q[\nabla]$ and Haar-invariant state $\Omega_0$.
   \item \textbf{Mass gap mechanism:} Clay seeks a single translation-invariant scale $\Lambda_{\mathrm{YM}} > 0$ dynamically generated from $q \equiv 1$ by four-dimensional continuum dimensional transmutation, whereas QOU derives a position-dependent local gap $2\Delta_{q(x)} =\allowbreak{} q(x)\,h_{q(x)}\,P(q(x)) >\allowbreak{} 0$ directly from $n \ge 2$ Madelung bulk quantum pressure wherever $q(x) > 1$.
@@ -2162,6 +2190,8 @@ Lightest glueball mass & Categorical mass of a minimal closed vortex $\varrho \c
 \label{sec:ym-continuum-bridge-walls}
 \sectionannot{sec:ym-continuum-bridge-walls}
 \phantomsection\label{sec:ym-continuum-walls-intro}
+This section uses the chapter \emph{Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations} of the monograph \cite{leitner2026}.
+
 Separating QOU's proved $n \ge 2$ local quantum-pressure gap $2\Delta_{q(x)} =\allowbreak{} q(x)\,h_{q(x)}\,P(q(x)) >\allowbreak{} 0$ from the Clay Yang--Mills Millennium Problem isolates four concrete mathematical walls: signed-$n$-strand Hecke tower transport, physical $q(x) > 1$ aether patches versus flat-$\mathbb{R}^4$ continuum reconstruction (and $16$-fold naive Weyl fermion doubling), Bichon coamenability versus universal compact simple gauge groups $G$, and vanishing of the unrenormalised gap ratio $\Delta_{q(x)}/\hbar_{q(x)}^2 \to 0$ along conformal horizons $q(x) \to 1^+$. This section records the proved obstruction theorems behind each wall together with the shared $\mathbb{G}_m$-torsion coupling to Rung 3b ($q$-Navier--Stokes).
 
 \phantomsection\label{rem:ym-coamenability-and-continuum-walls}\phantomsection\label{rem:ym-ns-gm-torsion-coupling}\phantomsection\label{rem:yang-mills-surreal-bound}\phantomsection\label{rem:ym-open-bridge-problems}%
@@ -2174,12 +2204,16 @@ Separating QOU's proved $n \ge 2$ local quantum-pressure gap $2\Delta_{q(x)} =\a
 \label{sec:relational-obstruction-hierarchy}
 \sectionannot{sec:relational-obstruction-hierarchy}
 \phantomsection\label{sec:relational-hierarchy-intro}
+This section uses \hyperref[chap:collatz-framing]{\emph{Collatz Problem Framing (Rung 1a)}}, \hyperref[chap:p-vs-np-framing]{\emph{P versus NP Framing (Rung 1b)}}, \hyperref[chap:riemann-hypothesis-framing]{\emph{Riemann Hypothesis Framing (Rung 2a)}} and \hyperref[chap:yang-mills-framing]{\emph{Yang--Mills Mass Gap Framing (Rung 3a)}}.
+
 Treating the Collatz problem, $\mathrm{P}$ versus $\mathrm{NP}$, the Riemann hypothesis, Birch and Swinnerton-Dyer, Yang--Mills existence and mass gap, and Navier--Stokes regularity as six parallel spokes radiating from a single surreal monomial inequality or a single scalar generator in $HH^2 \cong k$ fails mathematically (Section 2 below). Once those flat collapses are discarded, the proved commutative-ring and cohomological theorems of Chapters 1 through 8 assemble the problems into a \textbf{strictly ordered six-rung relational obstruction poset}, graded simultaneously by functor boundary stage, Hochschild and profinite cohomological degree, and quantifier/continuum complexity, and closed at the top by the continuum degeneration bridge to the main monograph's $q$-Navier--Stokes chapter.
 
 \phantomsection\label{rem:six-rung-obstruction-hierarchy}\phantomsection\label{rem:six-rung-hierarchy-diagram}\phantomsection\label{rem:navier-stokes-continuum-and-tower-bridge}\section{Why naive flat tables fail: surreal monomial squeezes, $HH^2$ spoke collapse, and lacunary $q$-series}
 \label{sec:cross-problem-unification}
 \sectionannot{sec:cross-problem-unification}
 \phantomsection\label{sec:millennium-bounds-via-surreals-intro}
+This section uses \hyperref[chap:collatz-framing]{\emph{Collatz Problem Framing (Rung 1a)}}, \hyperref[chap:p-vs-np-framing]{\emph{P versus NP Framing (Rung 1b)}}, \hyperref[chap:riemann-hypothesis-framing]{\emph{Riemann Hypothesis Framing (Rung 2a)}} and \hyperref[chap:birch-swinnerton-dyer-framing]{\emph{Birch and Swinnerton-Dyer Framing (Rung 2b)}}.
+
 In contrast to \hyperref[rem:six-rung-obstruction-hierarchy]{the six-rung relational obstruction poset} of Section 1, three flat cross-problem comparison tables—a surreal $\omega$-order table built on $\delta^2\varepsilon^{-1} >\allowbreak{} \varepsilon^3$ \cite{conway1976}, a single-scalar Hochschild--Kummer table built on $HH^2 \cong k$, and a shared length-filtration record—do not link the truth values of the classical open problems or transfer a verdict from one problem to another:
 
 \begin{enumerate}
@@ -2369,7 +2403,7 @@ Tim~D. Cochran.
 \bibitem{collatz1937}
 Lothar Collatz.
 \newblock {On the motivation and origin of the $(3n+1)$-problem}.
-\newblock {\em Journal f{\"u}r die reine und angewandte Mathematik}, 1937.
+\newblock {\em J. Qufu Norm. Univ., Nat. Sci. Ed.}, 12(3):9--11, 1986.
 
 \bibitem{conway1976}
 John~H. Conway.
@@ -2393,6 +2427,11 @@ Edward Frenkel.
 \newblock {Lectures on the Langlands Program and Conformal Field Theory}.
 \newblock {\em Frontiers in Number Theory, Physics, and Geometry II}, pages
   387--533, 2007.
+
+\bibitem{frenkel2020}
+Edward Frenkel, Peter Koroteev, Daniel~S. Sage, and Anton~M. Zeitlin.
+\newblock {q-Opers, QQ-Systems, and Bethe Ansatz}.
+\newblock 2020.
 
 \bibitem{frenkel-reshetikhin1998}
 Edward Frenkel and Nikolai Reshetikhin.
@@ -2422,11 +2461,11 @@ Meinolf Geck and G{\"o}tz Pfeiffer.
 \newblock Number~21 in London Mathematical Society Monographs (New Series).
   Oxford University Press, 2000.
 
-\bibitem{grochow2017}
-J.~A. Grochow, M.~Kumar, M.~Saks, and S.~Saraf.
-\newblock {Towards an algebraic natural proofs barrier via polynomial identity
-  testing}.
-\newblock {\em arXiv preprint}, 2017.
+\bibitem{gelfond1934}
+A.~O. Gelfond.
+\newblock {Sur le septi{\`{e}}me probl{\`{e}}me de Hilbert}.
+\newblock {\em Bulletin de l'Acad{\'{e}}mie des Sciences de l'URSS, VII
+  s{\'{e}}rie}, (4):623--630, 1934.
 
 \bibitem{gueritaud2006}
 François Gu{\'{e}}ritaud.
@@ -2473,7 +2512,7 @@ Minhyong Kim.
 Peter Koroteev and Anton~M. Zeitlin.
 \newblock {q-Opers, QQ-systems, and Bethe Ansatz II: Generalized Minors}.
 \newblock {\em Journal f{\"u}r die reine und angewandte Mathematik (Crelle's
-  Journal)}, 2022.
+  Journal)}, 2023(795):271--296, 2023.
 
 \bibitem{lagarias2010}
 Jeffrey~C. Lagarias.
@@ -2517,10 +2556,12 @@ A.~A. Razborov and S.~Rudich.
 \newblock {Natural Proofs}.
 \newblock {\em Journal of Computer and System Sciences}, 55(1):24--35, 1997.
 
-\bibitem{reshetikhin1991}
-N.~Reshetikhin and V.~G. Turaev.
-\newblock {Invariants of 3-Manifolds via Link Polynomials and Quantum Groups}.
-\newblock {\em Inventiones Mathematicae}, 103(1):547--597, 1991.
+\bibitem{schneider1935}
+Theodor Schneider.
+\newblock {Transzendenzuntersuchungen periodischer Funktionen I. Transzendenz
+  von Potenzen}.
+\newblock {\em Journal f{\"u}r die reine und angewandte Mathematik},
+  172:65--69, 1935.
 
 \bibitem{tate1974}
 John Tate.
@@ -2548,11 +2589,17 @@ Andr{\'{e}} Weil.
   qui s'en d{\'{e}}duisent}}.
 \newblock Hermann, 1948.
 
+\bibitem{weil1952}
+Andr{\'{e}} Weil.
+\newblock {Sur les « formules explicites » de la th{\'{e}}orie des nombres
+  premiers}.
+\newblock {\em Communications du S{\'{e}}minaire Math{\'{e}}matique de
+  l'Universit{\'{e}} de Lund, tome suppl{\'{e}}mentaire}, pages 252--265, 1952.
+
 \bibitem{zagier1986}
 Don Zagier.
 \newblock {Hyperbolic Manifolds and Special Values of Dedekind Zeta-Functions}.
-\newblock In {\em Arbeitstagung Bonn 1984}, number 1111 in Lecture Notes in
-  Mathematics, pages 283--299. Springer, 1986.
+\newblock {\em Inventiones Mathematicae}, 83(2):285--301, 1986.
 
 \bibitem{zagier-dilogarithm}
 Don Zagier.
