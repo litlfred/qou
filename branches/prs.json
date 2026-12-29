@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T07:20:43Z",
- "generatedBy": "preview-index.yml run 52471694954",
+ "generatedAt": "2026-12-29T08:18:09Z",
+ "generatedBy": "preview-index.yml run 52480040226",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,238 @@
  },
  "prs": [
   {
+   "number": 21487,
+   "title": "CKM Hodge-dual premise: drop the redundant holomorphy clause",
+   "stage": "ready",
+   "labels": [],
+   "head": "0f92557be6f42d7a938b721c2ca31857f7c04bf2",
+   "branch": "claude/ckm-premise-no-holomorphy-2026-12-29",
+   "updatedAt": "2026-12-29T08:17:38Z",
+   "createdAt": "2026-12-29T08:17:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 21077,
+   "title": "Bring braids simulator: covering plane, thermal-tick layout, FCC loops, sphere views",
+   "stage": "ready",
+   "labels": [],
+   "head": "89fb8e3ca3670ee5322db3825d4095194e798b60",
+   "branch": "claude/project-thread-0b94ow",
+   "updatedAt": "2026-12-29T08:17:18Z",
+   "createdAt": "2026-12-27T23:28:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJxcH6DVRsrqebXpwZi"
+   }
+  },
+  {
+   "number": 21486,
+   "title": "A charged strand does not supply the constant term of 1/\u03b1 (Lean and note)",
+   "stage": "ready",
+   "labels": [],
+   "head": "e5e052f9e09e6603e1202acdd661088389f6984c",
+   "branch": "claude/constant-term-response",
+   "updatedAt": "2026-12-29T08:17:16Z",
+   "createdAt": "2026-12-29T08:07:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 20831,
+   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
+   "stage": "owner",
+   "labels": [
+    "needs-owner-merge"
+   ],
+   "head": "a9d939022ebca68bbaaeb54ffec344bffe135ef8",
+   "branch": "claude/project-thread-7rdrue",
+   "updatedAt": "2026-12-29T08:17:01Z",
+   "createdAt": "2026-12-27T15:11:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
+   }
+  },
+  {
+   "number": 21485,
+   "title": "Volume II one-line proofs: the muon pattern",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "15a73330d0d02ee0e2af7d184a663852e51acecf",
+   "branch": "claude/project-thread-gfuy0s",
+   "updatedAt": "2026-12-29T08:14:28Z",
+   "createdAt": "2026-12-29T08:06:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu4LimGEftzQiY4FmVZbMGDq"
+   }
+  },
+  {
+   "number": 21408,
+   "title": "beans: qou-sq52 loop invariants (Rogers-Ramanujan trace proof)",
+   "stage": "ready",
+   "labels": [],
+   "head": "f42f6a100831f81552b184e4dfeffc9c159c6380",
+   "branch": "claude/bean-sq52-trace-lemma-2026-12-28",
+   "updatedAt": "2026-12-29T08:09:31Z",
+   "createdAt": "2026-12-28T20:58:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   }
+  },
+  {
+   "number": 21091,
+   "title": "Lean placement: Lean themes first, LCC as a second index; papers classified",
+   "stage": "ready",
+   "labels": [],
+   "head": "558bd7272661a024120c66318605ddf22843fe9e",
+   "branch": "claude/project-thread-qyour9",
+   "updatedAt": "2026-12-29T08:05:51Z",
+   "createdAt": "2026-12-28T00:04:54Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
+   }
+  },
+  {
+   "number": 21484,
+   "title": "MathlibExt KG backfill batch 2: 16 reference blocks (qou-9ckr)",
+   "stage": "ready",
+   "labels": [],
+   "head": "9149f71ca2c00e94b2e39662dca665dd3bc1da82",
+   "branch": "claude/mathlibext-kg-backfill-2-2026-12-28",
+   "updatedAt": "2026-12-29T08:05:46Z",
+   "createdAt": "2026-12-29T08:05:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
+  },
+  {
+   "number": 19765,
+   "title": "audit: proton 12, the unit question (docs)",
+   "stage": "ready",
+   "labels": [],
+   "head": "3f5e8703051476fe414642c70267c6fd42fb7677",
+   "branch": "claude/proton-twelve-unit-question-20261226",
+   "updatedAt": "2026-12-29T08:04:47Z",
+   "createdAt": "2026-12-26T11:11:22Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20482,
+   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
+   "stage": "ready",
+   "labels": [],
+   "head": "1f2c61d86c720703fc1aadad515ebe58c9e48112",
+   "branch": "claude/lean-v4-35-verso-2026-12-11",
+   "updatedAt": "2026-12-29T08:04:17Z",
+   "createdAt": "2026-12-27T06:25:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
+   "number": 20370,
+   "title": "Layer spacing: the exact FCC layer ladder against conj:layer-spacing-law (qou-cojh)",
+   "stage": "ready",
+   "labels": [],
+   "head": "ff1359660b5386b7cf24b4b481ceaad54557313a",
+   "branch": "claude/h1e0-layer-spacing-cojh",
+   "updatedAt": "2026-12-29T08:04:13Z",
+   "createdAt": "2026-12-27T02:47:18Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21456,
+   "title": "Lean 4.35 port: split the Rad\u00f3 files, one analytic statement per file (on hold)",
+   "stage": "draft",
+   "labels": [],
+   "head": "f6c57b1843a9d5e44bdefbc00de24ea78fecdff9",
+   "branch": "claude/project-thread-jt2yt5",
+   "updatedAt": "2026-12-29T08:01:44Z",
+   "createdAt": "2026-12-28T23:22:34Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEquQHTY8jweB8TgKNF1LCK"
+   }
+  },
+  {
+   "number": 21482,
+   "title": "Conductor seven from an odd scalar power of the twist",
+   "stage": "ready",
+   "labels": [],
+   "head": "8632c493c42c4ce5ef6347a102d8e100f4aa4711",
+   "branch": "claude/conductor-seven-odd-2026-12-28",
+   "updatedAt": "2026-12-29T08:00:39Z",
+   "createdAt": "2026-12-29T08:00:39Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21481,
+   "title": "Area law for SU(3) at every coupling on a lattice of fixed width (Lean)",
+   "stage": "ready",
+   "labels": [],
+   "head": "18d639600c7c20e9fa129699a1e03e738d4afe68",
+   "branch": "claude/confinement-every-coupling-slab-2026-12-28",
+   "updatedAt": "2026-12-29T08:00:38Z",
+   "createdAt": "2026-12-29T08:00:38Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
+   }
+  },
+  {
+   "number": 21480,
+   "title": "The Haar state of SU_q(3) exists and is unique (Lean)",
+   "stage": "ready",
+   "labels": [],
+   "head": "a782d38e5699aea5cd7f5f58a7bf2a79e4bc9f9b",
+   "branch": "claude/confinement-suq3-haar-existence-2026-12-28",
+   "updatedAt": "2026-12-29T08:00:25Z",
+   "createdAt": "2026-12-29T08:00:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
+   }
+  },
+  {
+   "number": 21479,
+   "title": "StandardModel KG backfill, cluster C: 24 results, 35 modules internal",
+   "stage": "ready",
+   "labels": [],
+   "head": "1a99906ab2603f017012febe6f1cadfdad2fa72f",
+   "branch": "claude/sm-kg-backfill-c-2026-12-28",
+   "updatedAt": "2026-12-29T08:00:17Z",
+   "createdAt": "2026-12-29T08:00:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21460,
    "title": "Computation chapter closing Volume I: normal forms and confinement levels",
    "stage": "draft",
@@ -126,21 +358,6 @@
     "url": "https://claude.ai/code/session_01Qmmkt7yyA5EhkiubD1p18Q"
    },
    "preview": "claude-computation-chapter-2026-12-29"
-  },
-  {
-   "number": 20482,
-   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
-   "stage": "ready",
-   "labels": [],
-   "head": "1f2c61d86c720703fc1aadad515ebe58c9e48112",
-   "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-29T02:09:18Z",
-   "createdAt": "2026-12-27T06:25:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
-   }
   },
   {
    "number": 21360,
@@ -174,21 +391,6 @@
    "author": "litlfred",
    "thread": {},
    "preview": "claude-project-thread-0h1f1l"
-  },
-  {
-   "number": 21456,
-   "title": "Lean 4.35 port: split the Rad\u00f3 files, one analytic statement per file (on hold)",
-   "stage": "draft",
-   "labels": [],
-   "head": "f6c57b1843a9d5e44bdefbc00de24ea78fecdff9",
-   "branch": "claude/project-thread-jt2yt5",
-   "updatedAt": "2026-12-28T23:32:42Z",
-   "createdAt": "2026-12-28T23:22:34Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEquQHTY8jweB8TgKNF1LCK"
-   }
   },
   {
    "number": 21454,
@@ -275,23 +477,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgXU1abQTCsQYuWWw5aLzpDT"
-   }
-  },
-  {
-   "number": 21451,
-   "title": "lake-cache-refresh: fetch Mathlib oleans before the qou build, cap at 200 min",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "94787a0e9de40cbbde2bebb63ceddc50256a2cb8",
-   "branch": "claude/project-thread-b5ouqy",
-   "updatedAt": "2026-12-28T22:46:17Z",
-   "createdAt": "2026-12-28T22:46:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJyDxRyy1w45icFfNFC"
    }
   },
   {
@@ -515,18 +700,6 @@
    }
   },
   {
-   "number": 20370,
-   "title": "Layer spacing: the exact FCC layer ladder against conj:layer-spacing-law (qou-cojh)",
-   "stage": "ready",
-   "labels": [],
-   "head": "8b66ff781827a3c090a4280dc45520a1dafbb9ea",
-   "branch": "claude/h1e0-layer-spacing-cojh",
-   "updatedAt": "2026-12-28T21:29:51Z",
-   "createdAt": "2026-12-27T02:47:18Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21421,
    "title": "Muon gap: five leads tested, and no map joins the muon and tau words (Lean)",
    "stage": "ready",
@@ -640,21 +813,6 @@
    }
   },
   {
-   "number": 21408,
-   "title": "beans: qou-sq52 loop invariants (Rogers-Ramanujan trace proof)",
-   "stage": "ready",
-   "labels": [],
-   "head": "319a8976e9f7a75c5be94158566697680b79cab1",
-   "branch": "claude/bean-sq52-trace-lemma-2026-12-28",
-   "updatedAt": "2026-12-28T21:18:51Z",
-   "createdAt": "2026-12-28T20:58:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
-   }
-  },
-  {
    "number": 21374,
    "title": "Borromean word has least action among linking-free three-braids",
    "stage": "draft",
@@ -717,18 +875,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
    }
-  },
-  {
-   "number": 19765,
-   "title": "audit: proton 12, the unit question (docs)",
-   "stage": "ready",
-   "labels": [],
-   "head": "331f089761fbd99e19f3072f68ed4c1e1f485098",
-   "branch": "claude/proton-twelve-unit-question-20261226",
-   "updatedAt": "2026-12-28T21:05:24Z",
-   "createdAt": "2026-12-26T11:11:22Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21414,
@@ -1134,27 +1280,6 @@
    }
   },
   {
-   "number": 21091,
-   "title": "Lean placement: Lean themes first, LCC as a second index; papers classified",
-   "stage": "ready",
-   "labels": [],
-   "head": "666af4c3cca8c2f217d79040fb3aa00d83f9663b",
-   "branch": "claude/project-thread-qyour9",
-   "updatedAt": "2026-12-28T16:51:47Z",
-   "createdAt": "2026-12-28T00:04:54Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 21112,
    "title": "Prove that the Whitehead link complement is one regular ideal octahedron",
    "stage": "draft",
@@ -1263,50 +1388,6 @@
    "thread": {},
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20831,
-   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
-   "stage": "owner",
-   "labels": [
-    "needs-owner-merge"
-   ],
-   "head": "10479ef1fb4e9ceed08e661caf31f31d1997d8e9",
-   "branch": "claude/project-thread-7rdrue",
-   "updatedAt": "2026-12-28T04:28:52Z",
-   "createdAt": "2026-12-27T15:11:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21077,
-   "title": "Bring braids simulator: covering plane, thermal-tick layout, FCC loops, sphere views",
-   "stage": "ready",
-   "labels": [],
-   "head": "d0755699ef29470090ee5d2ca12dc99f531af966",
-   "branch": "claude/project-thread-0b94ow",
-   "updatedAt": "2026-12-28T04:13:27Z",
-   "createdAt": "2026-12-27T23:28:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJxcH6DVRsrqebXpwZi"
-   },
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false
