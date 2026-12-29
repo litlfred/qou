@@ -38,8 +38,8 @@ theorem mass_every_item [MeasurableSpace SU₂] [BorelSpace SU₂] (μ : Measure
     -- products of two characters; `V_{1/2} ⊗ V_{1/2}` is the case `m = n = 1`
     ∀ m n, (∀ u, χ m u * χ n u = ∑ k : Fin (min m n + 1), χ (m + n - 2 * k.val) u) ∧
       ∫ y, ∫ x, χ m (x * y) * χ n (x * y) ∂μ ∂μ = if m = n then 1 else 0 := by
-  have cv := (QOU.MathlibExt.CompactGroupCharacter.haar_character.{0, v} μ).2
-  obtain ⟨r, c⟩ := QOU.MathlibExt.CompactGroupCharacter.haar_character.{0, 0} μ
+  have cv := (MathlibExt.CompactGroupCharacter.haar_character.{0, v} μ).2
+  obtain ⟨r, c⟩ := MathlibExt.CompactGroupCharacter.haar_character.{0, 0} μ
   have r' : ∀ ϱ : SU₂ → ℂ, ∫ y, ∫ x, ϱ (x * y) ∂μ ∂μ = ∫ x, ϱ x ∂μ := fun ϱ => by simp only [r ϱ]; simp
   have cont : ∀ (n : ℕ) (φ : Module.Dual ℂ (Fin (n + 1) → ℂ)) (w), Continuous fun u => φ (spinRep n u w) := fun n φ w =>
     φ.continuous_of_finiteDimensional.comp (spinRep_continuous n w)

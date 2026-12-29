@@ -19,7 +19,7 @@ set_option autoImplicit false
 
 open MeasureTheory
 
-namespace QOU.MathlibExt.CompactGroupCharacter
+namespace MathlibExt.CompactGroupCharacter
 
 universe u v
 
@@ -52,4 +52,4 @@ theorem haar_character {G : Type u} [Group G] [TopologicalSpace G] [IsTopologica
       (by change ∫ _, (1 : ℂ) ∂μ = 1; simp) hπ fun h φ w _ => integral_mul_left_eq_self (fun g => φ (π g w)) h
     exact h inferInstance inferInstance
 
-end QOU.MathlibExt.CompactGroupCharacter
+end MathlibExt.CompactGroupCharacter

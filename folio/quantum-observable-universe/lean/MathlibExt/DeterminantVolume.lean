@@ -75,6 +75,8 @@ theorem det_plane (v : Fin 2 → Fin 2 → R) : (Pi.basisFun R (Fin 2)).det v = 
   rw [h1, one_smul] at h
   exact h.symm
 
+universe u
+
 /-- **The volume form of the plane, every item, over every commutative ring.** -/
 theorem plane_every_item (R : Type*) [CommRing R] :
     ∃ (B : (Fin 2 → R) →ₗ[R] (Fin 2 → R) →ₗ[R] R) (ε : ⋀[R]^2 (Fin 2 → R) ≃ₗ[R] R),
@@ -84,8 +86,12 @@ theorem plane_every_item (R : Type*) [CommRing R] :
       -- the factorisation, and the maps that preserve it
       (∀ v, ε (ιMulti R 2 v) = B (v 0) (v 1)) ∧
       (∀ (g : (Fin 2 → R) →ₗ[R] (Fin 2 → R)) (y : ⋀[R]^2 (Fin 2 → R)), ε (exteriorPower.map 2 g y) = LinearMap.det g * ε y) ∧
-      ∀ g : (Fin 2 → R) →ₗ[R] (Fin 2 → R),
-        ((∀ v w, B (g v) (g w) = B v w) ↔ LinearMap.det g = 1) ∧ ((∀ y, ε (exteriorPower.map 2 g y) = ε y) ↔ LinearMap.det g = 1) := by
+      (∀ g : (Fin 2 → R) →ₗ[R] (Fin 2 → R),
+        ((∀ v w, B (g v) (g w) = B v w) ↔ LinearMap.det g = 1) ∧ ((∀ y, ε (exteriorPower.map 2 g y) = ε y) ↔ LinearMap.det g = 1)) ∧
+      -- a free module of any rank
+      ∀ (M : Type u) [AddCommGroup M] [Module R M] (n : ℕ) (b : Basis (Fin n) R M),
+        ∃ ε : ⋀[R]^n M ≃ₗ[R] R, (∀ v, ε (ιMulti R n v) = b.det v) ∧
+          ∀ (g : M →ₗ[R] M) (y : ⋀[R]^n M), ε (exteriorPower.map n g y) = LinearMap.det g * ε y := by
   let B : (Fin 2 → R) →ₗ[R] (Fin 2 → R) →ₗ[R] R := LinearMap.mk₂ R (fun v w => v 0 * w 1 - v 1 * w 0)
     (fun u v w => by simp only [Pi.add_apply]; ring) (fun c v w => by simp only [Pi.smul_apply, smul_eq_mul]; ring)
     (fun u v w => by simp only [Pi.add_apply]; ring) (fun c v w => by simp only [Pi.smul_apply, smul_eq_mul]; ring)
@@ -94,7 +100,7 @@ theorem plane_every_item (R : Type*) [CommRing R] :
   have h1' : ∀ v, ε (ιMulti R 2 v) = B (v 0) (v 1) := fun v => by
     rw [h1, hB, det_plane]
   refine ⟨B, ε, hB, fun v => by rw [hB]; ring, fun v w => by rw [hB, hB]; ring, ⟨fun v w h => ?_, fun f => ?_⟩, ?_,
-    h1', h3, fun g => ⟨?_, h4 g⟩⟩
+    h1', h3, fun g => ⟨?_, h4 g⟩, fun M _ _ n b => ⟨vol b, vol_ιMulti b, vol_map b⟩⟩
   · have k0 := LinearMap.congr_fun h (Pi.single 0 1)
     have k1 := LinearMap.congr_fun h (Pi.single 1 1)
     simp only [hB, Pi.single_eq_same, Pi.single_apply, one_ne_zero, zero_ne_one, if_false, mul_one, mul_zero, sub_zero, zero_sub] at k0 k1
