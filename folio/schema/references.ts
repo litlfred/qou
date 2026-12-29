@@ -5108,6 +5108,17 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "demazure1974" },
   // 2026-12-29: dangling Lean -- Ref: keys batch 4 (check-citation-keys.py), bean qou-m8gh.
   { id: "livingston-moore-knotinfo" },
+  // 2026-12-29: related work for def:time-difference (rem:time-difference-related-work).
+  { id: "alekseev-faddeev1992" },
+  { id: "isaev-pyatov2009" },
+  { id: "faddeev-kashaev2002" },
+  { id: "majid1998-bicovariant" },
+  { id: "schupp-watts-zumino1993" },
+  { id: "lychagin1998" },
+  { id: "fiore2006" },
+  { id: "majid2012-wave" },
+  { id: "majid2005-time" },
+  { id: "ardizzoni-et-al2025" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
