@@ -29,6 +29,7 @@
     "root-of-unity",
     "pre-transcription"
   ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.HaarIntegral.haar_integral_every_item",
   "text": "haar-integral-hypotheses.md",
   "provenance": "authored"
 }
