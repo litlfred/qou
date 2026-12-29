@@ -110,8 +110,9 @@ theorem d₁_d₂ (ho : S.IsOrientation o) (z : S.T → R) : S.d₁ R o (S.d₂ 
   rw [sum_comm]
   rw [sum_congr rfl fun x _ => d₁_side R ho x v (z x.1), Fintype.sum_prod_type]
   refine sum_eq_zero fun i _ => ?_
-  simp only [side, Fin.sum_univ_three, Fin.isValue, zero_add, show (1 : Fin 3) + 1 = 2 from rfl, show (2 : Fin 3) + 1 = 0 from rfl]
-  ring
+  simp only [side, Fin.sum_univ_three, Fin.isValue, zero_add, Fin.reduceAdd]
+  by_cases h0 : S.tri i 0 = v <;> by_cases h1 : S.tri i 1 = v <;> by_cases h2 : S.tri i 2 = v <;>
+    simp [h0, h1, h2]
 
 /-- The coefficient of a side in the boundary of a 2-chain, up to sign. -/
 theorem d₂_edge (ho : S.IsOrientation o) {z : S.T → R} (hz : S.d₂ R o z = 0) (x : S.T × Fin 3) :
