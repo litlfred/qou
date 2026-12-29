@@ -1,14 +1,14 @@
 ---
 # qou-flgf
 title: "Iwahori's theorem as functions on GL(V): the translation that the page left out"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T12:05:00Z
-updated_at: 2026-12-27T12:05:00Z
+updated_at: 2026-12-29T23:26:04Z
 parent: qou-5vkl
 targets:
     - 'prop:hecke-algebra-of-flags'
@@ -40,3 +40,6 @@ Read at 9ec3556a74: items 6 and 7, their proofs, the changed scope sentence and 
 Independent check by a program in whole-number arithmetic, for GL(2, F_2), GL(2, F_3) and GL(3, F_2), with a flag that is not the standard one: every double coset of B is one C_w, all permutations occur, and the convolution of the characteristic functions of C_w and C_{s_i}, in this order, follows the rule of item 1 for every w and i.
 
 Advice, not a condition: one sentence could connect item 7 with the form in Iwahori's paper and most books, a sum over the whole group: when the order of B is invertible in R, (φ * ψ)(g) = |B|⁻¹ Σ_{h ∈ G} φ(h) ψ(h⁻¹g). The sum over cosets needs no division, so it works over every ring.
+
+## 2026-12-29 status-lag close (qou-y48h)
+Closed on verified merge of [PR #20692](https://github.com/litlfred/qou/pull/20692) (merge commit `034a1f54e19`, issue `#20638`, commits `4017d927d8e` and `cd21df0532f`). Verified live on `origin/main` @ `34ebbd0a6ca1`: `HeckeTemperleyLieb/FlagGroupFunctions.lean` (`iwahori_group_functions`) has 0 `sorry`, items 6 and 7 replace the scope note in `prop:hecke-algebra-of-flags` with agreement review recorded, and independent second-reader signoff was recorded on `2026-12-27`.

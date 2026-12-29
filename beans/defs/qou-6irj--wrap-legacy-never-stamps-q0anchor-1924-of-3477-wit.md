@@ -2,13 +2,13 @@
 # qou-6irj
 $schema: bean/1.0.0
 title: 'wrap_legacy never stamps q0Anchor: 1,924 of 3,477 witnesses (55.3%) are invisible to every q0-anchor audit; 384 of them carry a q0 value'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T03:21:09Z
-updated_at: 2026-12-27T19:34:12Z
+updated_at: 2026-12-29T23:26:04Z
 parent: qou-5vkl
 ---
 
@@ -208,3 +208,6 @@ Re-measured on branch claude/project-thread-ss4mbr: 5157 witnesses, 849 without 
 
 ## 2026-12-27 20:05Z done (PR #20785, a910447fdf)
 The title mechanism was already fixed on main (build() stamps from payload evidence, qou-aj91; wrap_legacy goes through build()). Of the 7 unstamped witnesses still carrying a q0 literal, 5 now declare their anchor in the producer and were re-run with no computed value moved: ksel2id-sw-identification and ksel2id-u1-promotion (comparison), probe-mup-dressing-attribution (comparison), delta-lambda-q-sweep-2row (proton), q-beta-complex-q-test1-phasea-v2 (muon, CAL-2 solved q0). Left: qbeta-decay-sdp-full-ck-derivation (producer refuses by design, C-frame input, qou-cds1) and qbeta-sp2-diagonal-crossing (producer crashes: Im u has no real solution at the proton pin now, im_vals[0][1] is None). 842 other unstamped witnesses carry no q0 literal; whether they depend on q0 is the q0 producer ratchet (qou-po7i) question, not this bean. Completed on merge of #20785.
+
+## 2026-12-29 status-lag close (qou-y48h)
+Closed on verified merge of [PR #20785](https://github.com/litlfred/qou/pull/20785) (merged `2026-12-28T02:57:08Z`, merge commit `8b6a3df1c0fbae39e49251c3901ac3041a4a32fc`), meeting the bean's recorded `Completed on merge of #20785` condition. Re-verified live on `origin/main` @ `34ebbd0a6ca1`: `WitnessBuilder.wrap_legacy` routes through `build()` / `resolve_q0_anchor_payload_first`, and across 5,197 witnesses (`856` without `q0Anchor`) all 5 runnable `q0`-literal witnesses from #20785 carry their declared `q0Anchor` stamp (only the 3 documented blocked/separate witnesses carry a `q0` literal without `q0Anchor`).

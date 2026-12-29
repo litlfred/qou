@@ -1,11 +1,11 @@
 ---
 # qou-5qgy
 title: Prove the Hecke representation premises PanelRankDecomposition and CrystalBasisCorrespondence
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-28T13:15:30Z
-updated_at: 2026-12-28T16:17:15Z
+updated_at: 2026-12-29T23:26:04Z
 parent: qou-5vkl
 ---
 
@@ -28,3 +28,6 @@ Close the bean when PR 21319 merges.
 
 ## 2026-12-28 16:17Z
 In litlfred/qou#21319, approved by the owner and with the merge manager. The panel-rank nesting is false on a spanning panel: a Lean counterexample is proved and the docstring corrected. The crystal-basis class relates undefined model quantities, so it stays a conjecture. Close this bean when the PR merges.
+
+## 2026-12-29 status-lag close (qou-y48h)
+Closed on verified merge of [PR #21319](https://github.com/litlfred/qou/pull/21319) (merged `2026-12-28T16:59:23Z`, merge commit `b6ad0797993b1b98f2c01fbdd91e53ad60846e58`), meeting the bean's recorded `Close this bean when the PR merges` condition under owner card tap `2026-12-28T15:52:36Z` (`Correct the docstring, note crystal`). Verified on `origin/main` @ `34ebbd0a6ca1` (`f90d169ef5e`, `069b73b5054`, subsequently promoted to `MathlibContrib` in `0d6c22569a8`).

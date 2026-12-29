@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T13:56:57Z
-updated_at: 2026-12-27T14:20:00Z
+updated_at: 2026-12-29T23:26:04Z
 parent: qou-5vkl
 ---
 
@@ -94,3 +94,6 @@ Claimed by thread "Drain stability beans, slice 5 of 5" (milestone qou-5vkl drai
 
 ## 2026-12-27 pass over the open children of milestone qou-5vkl (thread "Drain stability beans, slice 5 of 5", status-lag pass for qou-y48h)
 Scanned the last section of all 102 open children for a stated closing condition. Flipped three whose condition is met on main 801f7d798f: qou-wym2 (Biane Theorem 1 proved, audit says proved, #18582 merged; qou-0v3h, its Theorem 2 twin, was closed the same hour by slice 1), qou-zjfs (#18484 merged), qou-dr25 (#19846 merged). Also qou-vn63 (its last producer is current). Read and left open: qou-bxeb (stage 6 done, but stage 2 converse, Moise-Bing and transversality are still open math).
+
+## 2026-12-29 pass over open descendants of milestone qou-5vkl (Worker S2, qou-sw29)
+Read the full body and last section of all eligible open `qou-5vkl` descendants (`139` open before pass; respected `< 2h` single-writer lock and active sibling exclusions). Verified PR merge status via GitHub REST API and live `origin/main` @ `34ebbd0a6ca1` state + Rule-13a conjecture checks before flipping **9** completed beans (`139 -> 130` open `qou-5vkl` descendants): `qou-6irj` (#20785), `qou-5qgy` (#21319), `qou-yoqw` (#21323), `qou-f32q` (#21573/#21562), `qou-qrs1` (#18825), `qou-mbl2` (#20290), `qou-flgf` (#20692), `qou-vrtx` (#20749), and `qou-6qu2` (32/32 Group A-E PRs merged). Intentionally left open: `qou-qzvs` (18/18 children done, but cited by 10 `-- Ref: [leitner2026]` Lean conjecture classes under Rule 13a), `qou-lpc1` (still needs Lean cache reseed), `qou-s2gt` (patch not yet on `main`), `qou-9f1c` (#8010/#9104 still open under `qou-rlqb`), and beans whose closing PRs remain unmerged (`qou-vstf` cat-harness-tools#2756; `qou-ghum` cat-harness-tools#2750 + sci#373; `qou-lpf6` #20255; `qou-1bug` #20368; `qou-lei1` #21393; `qou-4jbd`/`qou-9hrk`/`qou-jv66`/`qou-kvok`/`qou-xcpn` #21410; `qou-aue6` #21414).

@@ -2,14 +2,14 @@
 # qou-qrs1
 $schema: bean/1.0.0
 title: 'The quotient of a compact Riemann surface by a finite group of biholomorphic maps is a compact Riemann surface'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-24T08:40:00Z
-updated_at: 2026-12-26T16:16:00Z
+updated_at: 2026-12-29T23:26:04Z
 parent: qou-5vkl
 ---
 
@@ -21,7 +21,7 @@ Held by "Prove cited information and knot results in Lean" (lane R5-N7).
 - [x] The quotient of a `CompactRiemannSurface` by a finite group of biholomorphic maps is constructed, with the holomorphic projection.
 - [x] Its field of functions is the field of invariant functions, and Proposition 4.1 uses it.
 - [x] An agent other than the author reads the statement and signs here (below).
-- [ ] Merged.
+- [x] Merged.
 
 2026-12-26: proved as `RiemannSurfaceQuotient.exists_quotient_surface` (no `sorry`; axioms propext, Classical.choice, Quot.sound), on the branch of pull request 18825. Waiting for the build on today's main, a second reader and the owner's card.
 
@@ -30,3 +30,6 @@ Read 2026-12-26 by "Prove cited formal-group results in Lean" (https://claude.ai
 Signed 2026-12-26 by "Prove cited formal-group results in Lean" (https://claude.ai/code/session_01Qmmkt822gyrRKyTarTKy9o), for the split version: `ExistsProjection.lean` (sha256 3c57f7499ff73d1a…), `ExistsIsCanonicalQuotient.lean` (9326d6f8f9d70461…), `ExistsQuotientSurface.lean` (03f2e5d11f1359e6…) and `FixesIff.lean` (d50557535c16ffa3…). `exists_projection` has no hypothesis except that `X` is a compact Riemann surface and `H` a finite group of biholomorphic maps, and its conclusion determines `(Y, π)` up to a unique biholomorphic map. The other two statements name their hypotheses on the function field, on `pt` and on `Ψ` in the docstring. The objection above is settled. Reading only: the files were not compiled here.
 
 2026-12-27: the owner approved the merge on a card (00:10 to 00:13 UTC); pull request #18825.
+
+## 2026-12-29 status-lag close (qou-y48h)
+Closed on verified merge of [PR #18825](https://github.com/litlfred/qou/pull/18825) (merged `2026-12-27T01:32:05Z`, merge commit `a612c180d70cada7453562c2d35d45144ae9aeca`), completing the final `Merged` `Done when` item after independent second-reader signoff (`2026-12-26`) and owner card approval (`2026-12-27`). Verified ancestry on `origin/main` @ `34ebbd0a6ca1`.

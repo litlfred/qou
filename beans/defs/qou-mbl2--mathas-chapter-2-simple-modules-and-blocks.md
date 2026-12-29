@@ -2,14 +2,14 @@
 # qou-mbl2
 $schema: bean/1.0.0
 title: 'Mathas, Chapter 2: homomorphisms, simple modules and blocks of a cellular algebra (2.10-2.13, 2.20, 2.21)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-26T18:05:00Z
-updated_at: 2026-12-26T18:05:00Z
+updated_at: 2026-12-29T23:26:04Z
 parent: qou-5vkl
 ---
 
@@ -28,7 +28,7 @@ All six compile, standard axioms only: `MathlibExt/CellularSimple.lean` (2.10, 2
 - [x] The six results compile without `sorry` or new axioms.
 - [x] The checks pass (1b06062782).
 - [x] An agent other than the author reads the statements against the source and signs here.
-- [ ] Merged (owner card).
+- [x] Merged (owner card).
 
 ## Second reading (2026-12-26)
 Read by the session of "Prove cited formal-group results in Lean" (https://claude.ai/code/session_01Qmmkt822gyrRKyTarTKy9o), which did not write the files. Files read: `CellularSimple.lean` a1cedfb6f7182b55, `CellularBlocks.lean` 643150bf32fadffa, `IdempotentHom.lean` 56b31e66642c946a, against library/hecke-alg/ocr/page-016.txt to page-021.txt. I compiled all three; every result uses propext, Classical.choice and Quot.sound only.
@@ -44,3 +44,6 @@ Read by the session of "Prove cited formal-group results in Lean" (https://claud
 For the merge: say in the docstring of 2.10 that the printed inequality is false, with the example of point 1, instead of "the library text reads". This is a request about wording, not a condition of the signature.
 
 2026-12-27: the owner approved the merge on a card (00:10 to 00:13 UTC); pull request #20290.
+
+## 2026-12-29 status-lag close (qou-y48h)
+Closed on verified merge of [PR #20290](https://github.com/litlfred/qou/pull/20290) (merged `2026-12-27T01:28:40Z`, merge commit `9511652d0037639f942f4711a2f358a677397f15`), completing the final `Merged (owner card)` `Done when` item after independent second-reader signoff (`2026-12-26`) and owner card approval (`2026-12-27`). Verified ancestry on `origin/main` @ `34ebbd0a6ca1`.

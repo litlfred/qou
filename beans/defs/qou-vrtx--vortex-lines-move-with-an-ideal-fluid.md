@@ -1,14 +1,14 @@
 ---
 # qou-vrtx
 title: "Vortex lines move with an ideal barotropic fluid: Cauchy, Helmholtz and Kelvin, from the Euler equation"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T12:40:00Z
-updated_at: 2026-12-27T12:40:00Z
+updated_at: 2026-12-29T23:26:04Z
 parent: qou-5vkl
 targets:
     - 'conj:helicity-conservation'
@@ -39,3 +39,6 @@ Advice, not conditions:
 - The sentence in `aether-qns-intro` says "a classical ideal fluid". The theorem needs the density to be constant or the pressure to depend on the density alone.
 
 **Condition settled, read at d50c4ab1c0.** The page now states the ambient isotopy as item 3, for every compact set of particles, with a complete proof: outside a large cube the velocity is replaced by its value at the nearest point of the cube. Lean proves it in every dimension (`link_isotopy`), and injectivity of the flow follows from it. The page text and the Lean statements agree. All thirteen Lean files compiled again: no errors, no `sorry`, only the three standard axioms. Two of the three pieces of advice are taken in. The page still assumes that the flow is twice continuously differentiable; this is correct, and a remark that it follows from the smoothness of v stays optional.
+
+## 2026-12-29 status-lag close (qou-y48h)
+Closed on verified merge of [PR #20749](https://github.com/litlfred/qou/pull/20749) (merge commit `2be00df6fc5`, issue `#20717`, commits `8e8c37c1543`, `e73d016bcdd`, `43162dac2e2`). Verified live on `origin/main` @ `34ebbd0a6ca1`: `QOU/Transcendental/FluidDynamics/FrozenVortex/*.lean` and `QOU/FluidDynamics/FrozenVorticityAlgebra*.lean` have 0 `sorry`, `prop:vortex-lines-move-with-the-fluid` is wired into `conj:helicity-conservation` (which carries its own external `cites[]`), and independent second-reader signoff was settled at `d50c4ab1c0`.

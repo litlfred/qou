@@ -1,14 +1,14 @@
 ---
 # qou-f32q
 title: 'F32: narrow the power q^-3 in the normaliser of the Borromean observable'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - named-choices
     - proton
 created_at: 2026-12-29T17:39:14Z
-updated_at: 2026-12-29T18:20:00Z
+updated_at: 2026-12-29T23:26:04Z
 parent: qou-x2v3
 ---
 
@@ -22,3 +22,6 @@ parent: qou-x2v3
 **Still chosen.** (1) The colour weight is a sum over the six orderings, not their average (the projector of the labelled mass trace). (2) hbar_q is read from the same crossing as that sum.
 
 **Next step.** #21573 was merged into the branch of #21562 on 2026-12-29, so it reaches `main` when #21562 does. Close this bean then.
+
+## 2026-12-29 status-lag close (qou-y48h)
+Closed on verified merge of [PR #21573](https://github.com/litlfred/qou/pull/21573) (`17bb967cf0f9e66233a0b0b89716966e19cf13da`) and [PR #21562](https://github.com/litlfred/qou/pull/21562) (merged `2026-12-29T21:54:42Z`, merge commit `5b4e317eaee9ca17b56be1068a6d8f43765c891c`), meeting `#21573 was merged into the branch of #21562 ... it reaches main when #21562 does. Close this bean then`. Verified live on `origin/main` @ `34ebbd0a6ca1`: `prop:singlet-sum-over-orderings` and `QOU.PreTranscription.SingletSumOverOrderings.sum_over_orderings` are present and wired in `knots-particles-confinement.ts` and `intro-named-choices.ts`.

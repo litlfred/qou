@@ -2,11 +2,11 @@
 # qou-6qu2
 $schema: bean/1.0.0
 title: Land the narrative-proof fix PRs (groups A–E) in a conflict-free order
-status: in-progress
+status: completed
 type: epic
 priority: high
 created_at: 2026-12-07T15:40:06Z
-updated_at: 2026-12-07T15:40:06Z
+updated_at: 2026-12-29T23:26:04Z
 parent: qou-5vkl
 ---
 
@@ -39,3 +39,6 @@ All open ones are drafts.
 - Still carrying construction history, outside A–E scope: markov-trace-product-proof.ts, spectral-sequence-collapse-proof.ts, and some uses[] code comments (e.g. explicit-central-idempotent.ts).
 - ctype coverage guard PR #12955 (qou-odkf) ready for the merge queue; computations/*.py only, independent of the proof PRs.
 - Accuracy-scorecard pre-publish gate passes on clean main 9c4af644b (re-checked by this thread).
+
+## 2026-12-29 status-lag close (qou-y48h)
+Verified via GitHub REST API against `origin/main` @ `34ebbd0a6ca1` that 32/32 (100%) of the tracked narrative-proof fix PRs across groups A-E (`#12903`, `#12909`, `#12911`-`#12915`, `#12917`, `#12918`, `#12920`-`#12930`, `#12933`, `#12935`-`#12941`, `#12946`, `#12949`, `#12950`, `#12955`) are merged (`merged == true`), with 0 open child beans and 0 conjecture-tracking references.
