@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-positive-trace-real-parameter",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],
+  "cites": [
+    "references/bunyakovsky1859"
+  ],
   "leanRef": "qou:QOU.MathlibExt.TemperleyLiebMarkov.positive_trace_and_real_parameter",
   "text": "positive-trace-real-parameter-proof.md",
   "provenance": "authored"

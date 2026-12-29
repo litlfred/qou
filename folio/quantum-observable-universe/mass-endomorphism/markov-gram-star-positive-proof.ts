@@ -2,6 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:markov-gram-star-positive",
+  cites: ["grcar2011"],
   title: "Proof that the Markov–Gram star form is positive semidefinite",
   uses: [
     "prop:markov-gram-star-positive",

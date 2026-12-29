@@ -17,6 +17,11 @@
     "papers/quantum-observable-universe/blocks/prop-r-matrix-braiding-structure"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-r-matrix-braiding-structure",
+  "cites": [
+    "references/mcguire1964",
+    "references/yang1967",
+    "references/baxter1972"
+  ],
   "tags": [
     "r-matrix",
     "yang-baxter",

@@ -56,7 +56,7 @@ Items (1) and (2), and the identification $z_{N+1} = q^{2N+1}/[N+1]_Q$ of the pa
 
 **The trace at level $N$ is the trace of the colour representation.** The weight family is the Markov
 trace on the Hecke tower at Markov parameter $z$; over a field with $q$ generic it
-is a Markov trace at every $z$. In HOMFLY variables, level $N$ is the point $a = q^N$.
+is a Markov trace at every $z$. In HOMFLY-PT variables, level $N$ is the point $a = q^N$.
 Let $H_n(q)$ act on $(K^N)^{\otimes n}$ through the Jimbo braiding, for a commutative ring $K$ in which $q$ and
 $[N]_Q$ are units. *Every Markov trace with parameter $z_N$ is the normalised weighted trace of this action, with weight
 $q^{2b}$ on the colour $b = 0, \dots, N-1$. So an element of $H_n(q)$ that acts as zero lies in the radical of

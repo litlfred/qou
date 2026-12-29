@@ -36,3 +36,5 @@ $T(2,6)$ consumes 2 sites per carbon. One remaining site bonds to hydrogen, and 
 
 **Aromaticity as threading.**
 Aromaticity corresponds to the existence of a threading link. For even $N$, the threading link is universally twice as efficient as pairwise bonding. The odd-$N$ case requires separate treatment.
+
+**Historical note.** That the ring is flat and hexagonal was shown by Kathleen Lonsdale in 1929, from X-ray diffraction by hexamethylbenzene \cite{lonsdale1929}.
