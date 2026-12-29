@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-12-29
 created_at: 2026-12-29T20:55:00Z
-updated_at: 2026-12-29T20:46:00Z
+updated_at: 2026-12-29T22:55:00Z
 parent: qou-5vkl
 related: [qou-v5c1, qou-estr, qou-es2v]
 ---
@@ -43,3 +43,5 @@ The Lean split thread moves library files into litlfred/mathlib4 and leaves one-
 - [ ] folio.ts, identity, site and PDF build for five papers; landing page
 - [ ] Lean: move content-block siblings, re-run lean-content-sweep on moved files
 - [ ] KG regenerate (`scripts/kg-update-check.sh --check`), validator clean on all five
+
+2026-12-29 22:55Z: detangle PR 21627 done through group 5. 108 uncited links cut, 51 blocks moved, 5 uses entries cut; forward links 198 -> 47 (5 from provable blocks), links into Empirics 3; 7 declared cross-paper dependencies (plan doc). Next: create the five paper folders (do not move lean/), codemod paper-dir:label links, Vol 1/2 intros.
