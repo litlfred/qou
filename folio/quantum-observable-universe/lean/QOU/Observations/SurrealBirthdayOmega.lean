@@ -103,7 +103,7 @@ theorem isCut_inv_omega : IsCut (omega.{u}⁻¹) (fun _ : PUnit.{u + 1} => 0) po
 
 theorem posInf_inv_omega : PosInf (omega.{u}⁻¹) := ⟨isCut_inv_omega.left_lt ⟨⟩, fun n => isCut_inv_omega.lt_right ⟨n⟩⟩
 
-theorem birthday_two_pow_inv (n : ℕ) : birthday ((2 : Surreal.{u}) ^ n)⁻¹ < ω := (birthday_inv_two_pow_le n).trans_lt (nat_lt_omega0 _)
+theorem birthday_two_pow_inv (n : ℕ) : birthday ((2 : Surreal.{u}) ^ n)⁻¹ < ω := (birthday_inv_two_pow_le n).trans_lt (natCast_lt_omega0 _)
 
 theorem birthday_inv_omega : birthday (omega.{u}⁻¹) = ω :=
   (isCut_inv_omega.birthday_le_of_lt (fun _ => by rw [birthday_zero]; exact omega0_pos) fun i => birthday_two_pow_inv _).antisymm
@@ -130,7 +130,7 @@ theorem isCut_dyadic_add {d : Surreal.{u}} (hd : birthday d < ω) :
     rw [sub_eq_add_neg]; exact birthday_add_lt_omega0 ha ((birthday_neg _).trans_lt hb)
   have p := posInf_inv_omega.{u}
   have e : d + omega⁻¹ = z := by
-    refine (hc.add isCut_inv_omega).eq_of hz ?_ ?_ (fun _ => lt_add_of_pos_right d p.1) fun i => add_lt_add_left (p.2 _) d
+    refine (hc.add isCut_inv_omega).eq_of hz ?_ ?_ (fun _ => lt_add_of_pos_right d p.1) fun i => add_lt_add_right (p.2 _) d
     · rintro (i | _)
       · have h := p.lt_dyadic (hs hd ((hL i).trans hd)) (sub_pos.2 (hc.left_lt i))
         exact (lt_sub_iff_add_lt'.1 h).trans (hz.left_lt ⟨⟩)
@@ -196,10 +196,10 @@ theorem birthday_two_mul : birthday (2 * omega.{u}⁻¹) = ω + 1 := by
   rw [birthday_inv_omega]; exact lt_add_one _
 
 theorem add_le_iff_of_isLimit' (o : Ordinal.{u}) : ω + ω ≤ o ↔ ∀ n : ℕ, ω + n ≤ o := by
-  refine ⟨fun h n => (add_le_add_left (nat_lt_omega0 n).le _).trans h, fun h => ?_⟩
+  refine ⟨fun h n => (add_le_add_right (natCast_lt_omega0 n).le _).trans h, fun h => ?_⟩
   refine not_lt.1 fun k => ?_
   rcases lt_or_ge o ω with h1 | h1
-  · exact absurd ((le_add_right ω _).trans (h 0)) (not_le.2 h1)
+  · exact absurd ((le_self_add (a := ω)).trans (h 0)) (not_le.2 h1)
   · obtain ⟨c, rfl⟩ := exists_add_of_le h1
     obtain ⟨n, rfl⟩ := lt_omega0.1 ((add_lt_add_iff_left _).1 k)
     have := h (n + 1)
@@ -258,7 +258,7 @@ theorem birthday_epsPow (n : ℕ) : birthday (epsPow.{u} n) = ω + n ∧ ∀ y, 
       rw [Nat.cast_succ, ← add_assoc]
       refine le_antisymm ((isCut_epsPow n).birthday_le_of_lt (fun _ => ?_) fun _ => ?_)
         (Order.add_one_le_of_lt (ih.2 _ (epsPow_pos _) l))
-      · rw [birthday_zero]; exact (omega0_pos.trans_le (le_add_right _ _)).trans (lt_add_one _)
+      · rw [birthday_zero]; exact (omega0_pos.trans_le le_self_add).trans (lt_add_one _)
       · rw [ih.1]; exact lt_add_one _
     refine ⟨b, fun y h0 h => ?_⟩
     rw [← b]
@@ -304,8 +304,8 @@ theorem birthday_sq : birthday (omega.{u}⁻¹ ^ 2) = ω * 2 := by
     ((birthday_epsPow n).2 _ (mul_pos p.1 p.1) (l n)).le)
   rw [e]
   refine hz.birthday_le_of_lt (fun _ => ?_) fun i => ?_
-  · rw [birthday_zero]; exact omega0_pos.trans_le (le_add_right _ _)
-  · rw [(birthday_epsPow _).1]; exact add_lt_add_left (nat_lt_omega0 _) _
+  · rw [birthday_zero]; exact omega0_pos.trans_le le_self_add
+  · rw [(birthday_epsPow _).1]; exact add_lt_add_right (natCast_lt_omega0 _) _
 
 /-- **The birthdays of some rational expressions in `ε` and `ω`** are larger than `ω`. -/
 theorem lt_birthday_parameters : ω < birthday (omega.{u}⁻¹ ^ 2) ∧ ω < birthday (omega.{u}⁻¹ / (1 + omega⁻¹)) ∧
@@ -337,48 +337,81 @@ theorem lt_birthday_parameters : ω < birthday (omega.{u}⁻¹ ^ 2) ∧ ω < bir
 /-- `ω m ♯ ω = ω (m + 1)`, as an upper bound. -/
 theorem nadd_omega_le (m : ℕ) : Ordinal.nadd ((ω : Ordinal.{u}) * m) ω ≤ ω * (m + 1 : ℕ) := by
   have step : ∀ (i j : ℕ), (ω : Ordinal.{u}) * i + j < ω * (i + 1 : ℕ) := fun i j => by
-    rw [Nat.cast_succ, mul_add, mul_one]; exact add_lt_add_left (nat_lt_omega0 j) _
+    rw [Nat.cast_succ, mul_add, mul_one]; exact add_lt_add_right (natCast_lt_omega0 j) _
   induction m using Nat.strong_induction_on with
   | h m ih =>
     refine nadd_le_iff.2 ⟨fun a ha => ?_, fun b hb => ?_⟩
-    · obtain ⟨i, hi⟩ := lt_omega0.1 ((div_lt omega0_ne_zero).2 (ha.trans (mul_lt_mul_of_pos_left (nat_lt_omega0 m) omega0_pos)))
+    · obtain ⟨i, hi⟩ := lt_omega0.1 ((lt_mul_iff_div_lt omega0_ne_zero).1 (ha.trans (mul_lt_mul_of_pos_left (natCast_lt_omega0 m) omega0_pos)))
       obtain ⟨j, hj⟩ := lt_omega0.1 (mod_lt a omega0_ne_zero)
       have e : a = ω * i + j := by rw [← hi, ← hj]; exact (div_add_mod a ω).symm
       have him : i < m := by
-        have h := (div_lt omega0_ne_zero).2 ha
+        have h := (lt_mul_iff_div_lt omega0_ne_zero).1 ha
         rw [hi] at h; exact_mod_cast h
-      calc Ordinal.nadd a ω ≤ Ordinal.nadd (Ordinal.nadd (ω * i) j) ω := by rw [e]; exact nadd_le_nadd_right (add_le_nadd _ _) _
-        _ = Ordinal.nadd (Ordinal.nadd (ω * i) ω) j := nadd_right_comm _ _ _
+      calc Ordinal.nadd a ω ≤ Ordinal.nadd (Ordinal.nadd (ω * i) j) ω := by rw [e]; exact nadd_le_nadd_right (nadd_nat _ _).ge _
+        _ = Ordinal.nadd (Ordinal.nadd (ω * i) ω) j := by rw [nadd_assoc, nadd_comm (j : Ordinal.{u}), ← nadd_assoc]
         _ ≤ Ordinal.nadd (ω * (i + 1 : ℕ)) j := nadd_le_nadd_right (ih i him) _
         _ = ω * (i + 1 : ℕ) + j := nadd_nat _ _
         _ < ω * (i + 1 + 1 : ℕ) := step _ _
-        _ ≤ ω * (m + 1 : ℕ) := mul_le_mul_left' (by exact_mod_cast Nat.succ_le_succ him) _
+        _ ≤ ω * (m + 1 : ℕ) := mul_le_mul_right (by exact_mod_cast Nat.succ_le_succ him) _
     · obtain ⟨n, rfl⟩ := lt_omega0.1 hb
       rw [nadd_nat]; exact step _ _
 
+/-- Natural (Hessenberg) multiplication of ordinals. Mathlib moved the natural operations to
+CombinatorialGames, where natural multiplication is the multiplication of `NatOrdinal`. -/
+noncomputable def _root_.Ordinal.nmul (a b : Ordinal.{u}) : Ordinal.{u} :=
+  NatOrdinal.val (NatOrdinal.of a * NatOrdinal.of b)
+
+/-- Natural addition is the addition of `NatOrdinal`. -/
+theorem nadd_eq_val_add (a b : Ordinal.{u}) :
+    Ordinal.nadd a b = NatOrdinal.val (NatOrdinal.of a + NatOrdinal.of b) := by
+  refine le_antisymm (nadd_le_iff.2 ⟨fun a' ha => ?_, fun b' hb => ?_⟩)
+    (NatOrdinal.add_le_iff.2 ⟨fun a' ha => ?_, fun b' hb => ?_⟩)
+  · rw [nadd_eq_val_add a' b]
+    exact add_lt_add_left (show NatOrdinal.of a' < NatOrdinal.of a from ha) _
+  · rw [nadd_eq_val_add a b']
+    exact add_lt_add_right (show NatOrdinal.of b' < NatOrdinal.of b from hb) _
+  · have e := nadd_eq_val_add (NatOrdinal.val a') b
+    change a' + NatOrdinal.of b < NatOrdinal.of (Ordinal.nadd a b)
+    rw [show a' + NatOrdinal.of b = NatOrdinal.of (Ordinal.nadd (NatOrdinal.val a') b) from e.symm]
+    exact nadd_lt_nadd_right (show NatOrdinal.val a' < a from ha) b
+  · have e := nadd_eq_val_add a (NatOrdinal.val b')
+    change NatOrdinal.of a + b' < NatOrdinal.of (Ordinal.nadd a b)
+    rw [show NatOrdinal.of a + b' = NatOrdinal.of (Ordinal.nadd a (NatOrdinal.val b')) from e.symm]
+    exact nadd_lt_nadd_left (show NatOrdinal.val b' < b from hb) a
+termination_by (a, b)
+
 theorem nat_nmul_omega_le (m : ℕ) : Ordinal.nmul (m : Ordinal.{u}) ω ≤ ω * m := by
   induction m with
-  | zero => rw [Nat.cast_zero, zero_nmul]; exact Ordinal.zero_le _
+  | zero => simp [Ordinal.nmul]
   | succ m ih =>
-    have e : ((m + 1 : ℕ) : Ordinal.{u}) = Ordinal.nadd m 1 := by
-      have h := nadd_nat (m : Ordinal.{u}) 1
-      push_cast at h ⊢; exact h.symm
-    calc Ordinal.nmul ((m + 1 : ℕ) : Ordinal.{u}) ω = Ordinal.nadd (Ordinal.nmul m ω) ω := by rw [e, nadd_nmul, one_nmul]
-      _ ≤ _ :=  (nadd_le_nadd_right ih _).trans (nadd_omega_le m)
+    have e : Ordinal.nmul ((m + 1 : ℕ) : Ordinal.{u}) ω = Ordinal.nadd (Ordinal.nmul m ω) ω := by
+      rw [nadd_eq_val_add]
+      change NatOrdinal.val (((m + 1 : ℕ) : NatOrdinal.{u}) * NatOrdinal.of ω) =
+        NatOrdinal.val ((m : NatOrdinal.{u}) * NatOrdinal.of ω + NatOrdinal.of ω)
+      push_cast; rw [add_mul, one_mul]
+    calc Ordinal.nmul ((m + 1 : ℕ) : Ordinal.{u}) ω = Ordinal.nadd (Ordinal.nmul m ω) ω := e
+      _ ≤ _ := (nadd_le_nadd_right ih _).trans (nadd_omega_le m)
 
 theorem nmul_omega : Ordinal.nmul (ω : Ordinal.{u}) ω = ω ^ 2 := by
   rw [pow_two]
-  refine le_antisymm (nmul_le_iff.2 fun a ha b hb => ?_) (mul_le_nmul _ _)
-  obtain ⟨m, rfl⟩ := lt_omega0.1 ha
-  obtain ⟨n, rfl⟩ := lt_omega0.1 hb
-  rw [nmul_comm ω, ← nadd_nmul, nadd_nat, ← Nat.cast_add]
-  exact ((nat_nmul_omega_le _).trans_lt (mul_lt_mul_of_pos_left (nat_lt_omega0 _) omega0_pos)).trans_le
-    ((le_add_right _ _).trans (add_le_nadd _ _))
+  refine le_antisymm ?_ (NatOrdinal.omul_le_mul' _ _)
+  change NatOrdinal.of ω * NatOrdinal.of ω ≤ NatOrdinal.of (ω * ω)
+  refine NatOrdinal.mul_le_iff.2 fun a ha b hb => ?_
+  obtain ⟨m, rfl⟩ := NatOrdinal.lt_omega0.1 ha
+  obtain ⟨n, rfl⟩ := NatOrdinal.lt_omega0.1 hb
+  have e : (m : NatOrdinal.{u}) * NatOrdinal.of ω + NatOrdinal.of ω * n =
+      NatOrdinal.of (Ordinal.nmul ((m + n : ℕ) : Ordinal.{u}) ω) := by
+    change _ = ((m + n : ℕ) : NatOrdinal.{u}) * NatOrdinal.of ω
+    push_cast; ring
+  rw [e]
+  refine lt_of_lt_of_le ?_ NatOrdinal.le_add_right
+  change Ordinal.nmul ((m + n : ℕ) : Ordinal.{u}) ω < ω * ω
+  exact (nat_nmul_omega_le _).trans_lt (mul_lt_mul_of_pos_left (natCast_lt_omega0 _) omega0_pos)
 
 /-- **`ω²` is born on day `ω²`.** -/
 theorem birthday_omega_sq : birthday (omega.{u} ^ 2) = ω ^ 2 := by
   have e : toSurreal (Ordinal.nmul (ω : Ordinal.{u}) ω) = omega * omega :=
-    Surreal.mk_eq_mk.2 (toPGame_nmul ω ω)
+    NatOrdinal.toSurreal_mul _ _
   rw [pow_two, ← e, birthday_toSurreal, nmul_omega]
 
 /-- **An infinite number `x` with `x² ≤ ω`**, for example the square root or the logarithm of `ω`, is born after all days `ω + n`. -/
@@ -397,7 +430,7 @@ theorem lt_birthday_four : ω < birthday (4 + 2 * omega.{u}⁻¹) := not_le.1 fu
   have b : birthday (4 : Surreal.{u}) < ω := by
     have h := birthday_natCast.{u} 4
     push_cast at h
-    rw [h]; exact_mod_cast nat_lt_omega0 4
+    rw [h]; exact_mod_cast natCast_lt_omega0 4
   have h := eq_dyadic_add b (by rw [add_sub_cancel_left, two_mul]; exact p.add p) hb
   linarith [p.1]
 
@@ -411,8 +444,8 @@ theorem birthday_stage_items (ι : Type u) :
       ∀ α β f g, f ∈ birthdayStage ι α → g ∈ birthdayStage ι β → f + g ∈ birthdayStage ι (Ordinal.nadd α β) := by
   refine ⟨fun α β h f hf i => (hf i).trans h, fun f => ⟨⨆ i, birthday (f i), fun i => Ordinal.le_iSup (fun i => birthday (f i)) i⟩,
     fun α i => ?_, fun α f hf i => (birthday_neg _).trans_le (hf i), fun α β f g hf hg i =>
-      (birthday_add_le _ _).trans (nadd_le_nadd (hf i) (hg i))⟩
+      (birthday_add_le _ _).trans ((nadd_le_nadd_left (hg i) _).trans (nadd_le_nadd_right (hf i) _))⟩
   change birthday (0 : Surreal.{u}) ≤ α
-  rw [birthday_zero]; exact Ordinal.zero_le _
+  rw [birthday_zero]; exact zero_le
 
 end QOU.AppendixSurreals

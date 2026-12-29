@@ -61,7 +61,7 @@ theorem gam_coaction : IsCoaction (gam : O R →ₐ[R] AddMonoidAlgebra (O R) �
   counit a := RingHom.congr_fun (ringHom_ext_x (f := aug.comp gam.toRingHom) (g := RingHom.id _)
     (fun r => (homogeneous_counit (Φ := gam.toRingHom) (gam_scalar r)).1)
     fun i => (homogeneous_counit (Φ := gam.toRingHom) (gam_x i)).1) a
-  coassoc a := RingHom.congr_fun (ringHom_ext_x (f := (AddMonoidAlgebra.mapRangeRingHom ℤ gam.toRingHom).comp gam.toRingHom)
+  coassoc a := RingHom.congr_fun (ringHom_ext_x (f := (AddMonoidAlgebra.mapRingHom ℤ gam.toRingHom).comp gam.toRingHom)
     (g := dia.comp gam.toRingHom) (fun r => (homogeneous_counit (Φ := gam.toRingHom) (gam_scalar r)).2)
     fun i => (homogeneous_counit (Φ := gam.toRingHom) (gam_x i)).2) a
 

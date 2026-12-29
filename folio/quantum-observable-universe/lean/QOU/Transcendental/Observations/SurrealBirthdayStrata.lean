@@ -159,7 +159,7 @@ theorem birthday_strata_every_item :
   · have h := bn 2
     change birthday (2 : Surreal.{u}) ≤ ω
     push_cast at h
-    rw [h]; exact (nat_lt_omega0 2).le
+    rw [h]; exact (natCast_lt_omega0 2).le
   · have h2 := bn 2
     have h3 := bn 3
     have h6 := bn 6

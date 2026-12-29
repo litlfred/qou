@@ -22,7 +22,7 @@ open QOU.QBeta.PhotonVertexEigenphase
 theorem vertex_eq_exp {h : ℝ} (B : HeckeBlock h) (hh : h ^ 2 < 1) :
     ∃ (θ : ℝ) (J : type_of% (vertex B)), J * J = -1 ∧ J.trace = 0 ∧ (θ • J).trace = 0 ∧ 0 ≤ θ ∧ θ ≤ Real.pi ∧
       (vertex B).trace = 2 * Real.cos θ ∧ vertex B = Real.cos θ • 1 + Real.sin θ • J ∧
-      vertex B = NormedSpace.exp ℝ (θ • J) := by
+      vertex B = NormedSpace.exp (θ • J) := by
   have ht := trace_vertex B
   have hCH0 := (QOU.MassTheory.Backing.PhotonVertexRoots.cayley B).1
   set V := vertex B

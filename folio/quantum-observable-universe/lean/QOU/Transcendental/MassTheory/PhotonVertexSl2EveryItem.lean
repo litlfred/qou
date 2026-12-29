@@ -40,12 +40,12 @@ theorem photon_vertex_sl2_every_item :
     (∀ {h : ℝ} (B : HeckeBlock h),
       (h ^ 2 < 1 → ∃ (θ : ℝ) (J : type_of% (vertex B)), J * J = -1 ∧ J.trace = 0 ∧ (θ • J).trace = 0 ∧
         (vertex B).trace = 2 * Real.cos θ ∧ vertex B = Real.cos θ • 1 + Real.sin θ • J ∧
-        vertex B = NormedSpace.exp ℝ (θ • J) ∧ (h = 0 → θ = 2 * Real.pi / 3 ∧ vertex B ^ 3 = 1)) ∧
+        vertex B = NormedSpace.exp (θ • J) ∧ (h = 0 → θ = 2 * Real.pi / 3 ∧ vertex B ^ 3 = 1)) ∧
       (h ^ 2 = 1 → (-vertex B - 1) * (-vertex B - 1) = 0) ∧ (1 < h ^ 2 → 2 < (-vertex B).trace)) ∧
     (∀ {q q' : ℝ} (hq : q * q' = 1), 1 ≤ (q - q') ^ 2 →
       vertex (PhotonVertexSl2.spechtBlock hq) ≠ -1 ∧
       ¬ ∃ X : type_of% (vertex (PhotonVertexSl2.spechtBlock hq)),
-        vertex (PhotonVertexSl2.spechtBlock hq) = NormedSpace.exp ℝ X) ∧
+        vertex (PhotonVertexSl2.spechtBlock hq) = NormedSpace.exp X) ∧
     ∃ t : ℝ → ℝ, (∀ (x : ℝ) (B : HeckeBlock (Real.exp x - Real.exp (-x))), (vertex B).trace = t x) ∧
       (∀ x, t x = 1 - 2 * Real.cosh (2 * x) ∧ t x = -1 - 4 * Real.sinh x ^ 2 ∧ t (-x) = t x) ∧
       HasDerivAt t 0 0 := by
@@ -70,7 +70,7 @@ theorem photon_vertex_sl2_every_item :
     rw [← h1]; noncomm_ring
   · rw [(vertex B).trace_neg, trace_vertex B]; linarith
   · rintro ⟨X, hX⟩
-    refine (PhotonVertexRoots.no_square_root (K := ℝ)).2 hq hh ⟨NormedSpace.exp ℝ ((2 : ℝ)⁻¹ • X), ?_⟩
+    refine (PhotonVertexRoots.no_square_root (K := ℝ)).2 hq hh ⟨NormedSpace.exp ((2 : ℝ)⁻¹ • X), ?_⟩
     rw [hX, ← ((2 : ℝ)⁻¹ • X).exp_add_of_commute ℝ _ (Commute.refl _), ← add_smul]
     norm_num
   · show _ = -1 - 4 * Real.sinh x ^ 2

@@ -41,7 +41,7 @@ theorem regular_representation_every_item :
           (q - qi) ^ 2 * a = -2 ∧ (q - qi) ^ 2 * b = 1 - 2 * coeff 1 e) ∧
         (∀ a b, IsLaurent P 1 a b → (q - qi) ^ 2 * b = 1) ∧
         (∀ e a b, (1 - X) * e = 1 → IsLaurent P e a b → (q - qi) ^ 2 * b = -1) ∧
-        (∀ e a b, constantCoeff e = 1 → (1 - X) * d⁄dX R (X * e) = 1 → IsLaurent P e a b → (q - qi) ^ 2 * b = 0) ∧
+        (∀ e a b, constantCoeff e = 1 → (1 - X) * d⁄dX (X * e) = 1 → IsLaurent P e a b → (q - qi) ^ 2 * b = 0) ∧
         (IsUnit ((q - qi) ^ 2) → ∀ half : R, 2 * half = 1 → ∀ r : R, ∃ e : R⟦X⟧, constantCoeff e = 1 ∧
           ∀ a b, IsLaurent P e a b → b = r)) ∧
       (IsUnit ((q - qi) ^ 2) → ∀ a b Z : R, a * (1 - q ^ 2) = q ^ 2 → b * (1 - qi ^ 2) = qi ^ 2 → a + b = -1 ∧
