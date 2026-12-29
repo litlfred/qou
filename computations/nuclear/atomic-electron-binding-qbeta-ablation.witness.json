@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-29T19:03:28.538909+00:00",
-  "commitSha": "6aeb2a416309427b4b863019ef4c5d9d8bc23d55",
+  "computedAt": "2026-12-29T19:39:53.153142+00:00",
+  "commitSha": "9b032d0897233969794e1ba0b5d7e80211586d1c",
   "assertions": [
     {
       "name": "P1_tfsd_reproduces_committed_production",
@@ -13,20 +13,20 @@
       "source": "relative difference 0.0"
     },
     {
-      "name": "P2_off_arm_computed",
+      "name": "P2_removing_term_raises_two_mass_median",
       "computed": 1,
       "expected": 1,
       "passed": true,
       "tolerance": 0,
-      "source": "median(off) - median(tfsd) reported"
+      "source": "median(off) - median(tfsd) = 0.17678967 percentage points"
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 7,
   "computation": "atomic-electron-binding-qbeta-ablation",
   "scriptFile": "atomic_electron_binding_qbeta_ablation_probe.py",
-  "scriptHash": "0edd92198b1e",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "2a5bf78ae2c4",
+  "scriptCommitSha": "9b032d0897233969794e1ba0b5d7e80211586d1c",
   "precisionMetadata": {
     "compute_dps": 110,
     "output_dps": 85,

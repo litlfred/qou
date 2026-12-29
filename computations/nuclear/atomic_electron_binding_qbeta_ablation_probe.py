@@ -170,7 +170,9 @@ def main() -> int:
     wb.add_data("decision", decision)
     wb.add_assertion("P1_tfsd_reproduces_committed_production", 1 if p1_rel < mp.mpf("1e-30") else 0, 1, 0,
                      source=f"relative difference {mp.nstr(p1_rel, 5)}")
-    wb.add_assertion("P2_off_arm_computed", 1, 1, 0, source="median(off) - median(tfsd) reported")
+    p2_delta = mp.mpf(deltas["qbeta_1009_two_mass_subtraction_median_pct"]["off_minus_tfsd_pp"])
+    wb.add_assertion("P2_removing_term_raises_two_mass_median", 1 if p2_delta > 0 else 0, 1, 0,
+                     source=f"median(off) - median(tfsd) = {mp.nstr(p2_delta, 8)} percentage points")
     out = wb.save()
     print(f"witness -> {out}")
     print(f"P1 rel = {mp.nstr(p1_rel, 5)}; decision: {decision}")
