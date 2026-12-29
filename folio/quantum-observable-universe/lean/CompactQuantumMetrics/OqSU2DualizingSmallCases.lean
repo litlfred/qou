@@ -282,18 +282,18 @@ theorem forms_left_invariant (g : SL2 R) (F : Forms R (O R) →+* Forms R (O R))
   have hg := arr_det g
   have k : ∀ (r : R) (a : O R), dF R (algebraMap R (O R) r * a) = algebraMap R (O R) r • dF R a := fun r a => by
     
-    rw [← Algebra.smul_def, dF, show dF R a = ExteriorAlgebra.ι (O R) (KaehlerDifferential.D R (O R) a) from rfl, ← map_smul,
-      algebraMap_smul]
-    exact congrArg _ ((KaehlerDifferential.D R (O R)).map_smul r a)
+    rw [← Algebra.smul_def, dF, show dF R a = ExteriorAlgebra.ι (O R) (KaehlerDifferential.D R (O R) a) from rfl, ← map_smul]
+    exact congrArg _ (((KaehlerDifferential.D R (O R)).map_smul r a).trans
+      (algebraMap_smul (O R) r (KaehlerDifferential.D R (O R) a)).symm)
   have b : ∀ i, bi g 1 (x i : O R) = biV g 1 i := fun i => lift_x _ _ _
   have e : ∀ i, biV g 1 i = ![algebraMap R (O R) (arr g 0) * x 0 + algebraMap R (O R) (arr g 1) * x 2,
       algebraMap R (O R) (arr g 0) * x 1 + algebraMap R (O R) (arr g 1) * x 3,
       algebraMap R (O R) (arr g 2) * x 0 + algebraMap R (O R) (arr g 3) * x 2,
       algebraMap R (O R) (arr g 2) * x 1 + algebraMap R (O R) (arr g 3) * x 3] i := fun i => by
     fin_cases i <;> simp [biV, mulC, arr]
-  have c : ∀ a b : O R, F (c0 a * dF R b) = bi g 1 a • dF R (bi g 1 b) := fun a b => by rw [map_mul, h0, hd, Algebra.smul_def]
+  have c : ∀ a b : O R, F (c0 a * dF R b) = bi g 1 a • dF R (bi g 1 b) := fun a b => by rw [map_mul, h0, hd, smul_eq_c0_mul]
   have m : ∀ y : Forms R (O R), (algebraMap R (O R) (arr g 0) * algebraMap R (O R) (arr g 3) -
-      algebraMap R (O R) (arr g 1) * algebraMap R (O R) (arr g 2)) • y = y := fun y => by rw [hg, one_smul]
+      algebraMap R (O R) (arr g 1) * algebraMap R (O R) (arr g 2)) • y = y := fun y => by rw [hg, one_smul_F]
   have hW : ∀ i, F (W R i) = W R i := fun i => by
     have h1 := m ((x 3 : O R) • dF R (x 0) - (x 1 : O R) • dF R (x 2))
     have h2 := m ((x 3 : O R) • dF R (x 1) - (x 1 : O R) • dF R (x 3))
