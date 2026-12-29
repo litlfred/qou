@@ -12,7 +12,7 @@
   ],
   "label": "rem:fundamental-strand-degree-scope",
   "kind": "remark",
-  "title": "Degree and rank are independent below rank three",
+  "title": "Below rank three the degree is not determined",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fundamental-strand-degree",
     "papers/quantum-observable-universe/blocks/def-fundamental-object"

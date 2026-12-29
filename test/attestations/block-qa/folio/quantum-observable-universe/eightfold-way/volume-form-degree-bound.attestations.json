@@ -37,6 +37,20 @@
         },
         "reviewed_tree": "5bf9abaf4937ba26e10c2014984bdf30c231d79f",
         "evidence": "Fresh reviewer compared the four items and the narrative proof with the four conjuncts of derivatives_bound_degree and its cone, 2026-12-29: quantifiers match, the counting inequality, the reduction to a residue field and the Serre relations check by hand. Its wording corrections were applied before recording."
+      },
+      {
+        "field_hash": {
+          "md": "e1a0a838e754",
+          "ts": "5a0919676f72"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "999d7611d7a3b08d38359371d510ef75aaef41eb",
+        "evidence": "Independent review 2026-12-29: statement, narrative proof and the Lean theorem in lean.ref have the same items."
       }
     ],
     "proof-substantive": [
@@ -69,6 +83,20 @@
         },
         "reviewed_tree": "5bf9abaf4937ba26e10c2014984bdf30c231d79f",
         "evidence": "Fresh reviewer compared the four items and the narrative proof with the four conjuncts of derivatives_bound_degree and its cone, 2026-12-29: quantifiers match, the counting inequality, the reduction to a residue field and the Serre relations check by hand. Its wording corrections were applied before recording."
+      },
+      {
+        "field_hash": {
+          "md": "e1a0a838e754",
+          "ts": "5a0919676f72"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "999d7611d7a3b08d38359371d510ef75aaef41eb",
+        "evidence": "Independent review 2026-12-29: the proof was recomputed step by step; no gap."
       }
     ]
   }
