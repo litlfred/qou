@@ -6835,6 +6835,7 @@ import QOU.StandardModel.StrandComponentLedger
 import QOU.StandardModel.StrandCountFromBring
 import QOU.StandardModel.StrandsAreBringEllipticQuotients
 import QOU.StandardModel.StrangeRatioFromKaonPionCore
+import QOU.StandardModel.IsospinFromStrands
 import QOU.StandardModel.StrandGrid
 import QOU.StandardModel.TermAddresses
 import QOU.StandardModel.StrongCPAndEtaPrimeAnomalyBridge
