@@ -1,8 +1,8 @@
 """N1: fraction of photon fields with negative Wilson determinant, two dimensions."""
 import numpy as np
 rng=np.random.default_rng(7)
-def dets(L,m,t,n,per):
-    # open: L x L sites, plaquette fluxes iid N(0,t); axial gauge. periodic: fluxes conditioned to total 0, uniform holonomies
+def dets(L,m,t,n,per,flux=0):
+    # open: L x L sites, plaquette fluxes iid N(0,t); axial gauge. periodic: total flux 2 pi * flux, uniform holonomies
     s=np.arange(L*L).reshape(L,L); N=2*L*L
     ax=np.zeros((n,L,L)); ay=np.zeros((n,L,L))      # link from (x,y) to x+1, y+1
     if per:
@@ -10,6 +10,7 @@ def dets(L,m,t,n,per):
         k=2*np.pi*np.fft.fftfreq(L); e=np.exp(1j*k)-1; dx,dy=e[:,None],e[None,:]
         l=abs(dx)**2+abs(dy)**2; l[0,0]=1; f=np.fft.fft2(F)/l   # F=dx ay-dy ax
         ay=np.fft.ifft2(dx.conj()*f).real+rng.uniform(0,2*np.pi,(n,1,1))/L; ax=np.fft.ifft2(-dy.conj()*f).real+rng.uniform(0,2*np.pi,(n,1,1))/L
+        B=2*np.pi*flux/L**2; ay=ay+B*np.arange(L)[None,:,None]; ax=ax.copy(); ax[:,L-1,:]-=B*L*np.arange(L)   # uniform field of that total flux
     else:
         F=rng.normal(0,t**.5,(n,L-1,L-1)); ay[:,1:,:-1]=np.cumsum(F,1)
     M=np.zeros((n,N,N),complex); M[:,range(N),range(N)]=m+2
