@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T08:35:43Z",
- "generatedBy": "preview-index.yml run 52482424506",
+ "generatedAt": "2026-12-29T08:39:13Z",
+ "generatedBy": "preview-index.yml run 52483304990",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,19 +110,162 @@
  },
  "prs": [
   {
-   "number": 21497,
-   "title": "Record the owner's ruling on the Rad\u00f3 split for the Lean 4.35 port",
+   "number": 21408,
+   "title": "beans: qou-sq52 loop invariants (Rogers-Ramanujan trace proof)",
    "stage": "ready",
    "labels": [],
-   "head": "e7028c9f8019324385b1c80482a10d8653e351d6",
-   "branch": "claude/project-thread-96wqkr",
-   "updatedAt": "2026-12-29T08:35:24Z",
-   "createdAt": "2026-12-29T08:27:30Z",
+   "head": "7bcd1783ffea14cd27a0b07d76bc3ef18638677d",
+   "branch": "claude/bean-sq52-trace-lemma-2026-12-28",
+   "updatedAt": "2026-12-29T08:38:51Z",
+   "createdAt": "2026-12-28T20:58:05Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuF1FSME9KgJW6KRGUn4JRD6"
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
    }
+  },
+  {
+   "number": 21494,
+   "title": "Conductor seven: the forced twist spectrum, and quadratic crossings ruled out",
+   "stage": "ready",
+   "labels": [],
+   "head": "9010121e6d4b93fb157dd4ba5fe634a633f140bd",
+   "branch": "claude/conductor-seven-spectrum-2026-12-29",
+   "updatedAt": "2026-12-29T08:38:42Z",
+   "createdAt": "2026-12-29T08:24:00Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20371,
+   "title": "Lean: six bonds on four strands sum to 3d at q = 1 (the quartet's half-bond share)",
+   "stage": "ready",
+   "labels": [],
+   "head": "2993cf1c4cf3266a0c739dd1962bb0b3523842dd",
+   "branch": "claude/h1e0-quartet-vs-isospin-only",
+   "updatedAt": "2026-12-29T08:38:36Z",
+   "createdAt": "2026-12-27T02:47:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21482,
+   "title": "Conductor seven from an odd scalar power of the twist",
+   "stage": "ready",
+   "labels": [],
+   "head": "2d78fa5e6dc7a09c303b92bbe8bd87480d5e1370",
+   "branch": "claude/conductor-seven-odd-2026-12-28",
+   "updatedAt": "2026-12-29T08:37:56Z",
+   "createdAt": "2026-12-29T08:00:39Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21406,
+   "title": "Quartet cell share exactly \u00bd: score and wire into the closed-loop rows",
+   "stage": "ready",
+   "labels": [],
+   "head": "1822a14a510cef53a23461019c41b941ab229708",
+   "branch": "claude/h1e0-quartet-half-score",
+   "updatedAt": "2026-12-29T08:37:53Z",
+   "createdAt": "2026-12-28T20:57:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPe44wk91h2BTDLJ3dd"
+   }
+  },
+  {
+   "number": 20391,
+   "title": "tnz6 b9: angle simplex and chord line over an ordered ring",
+   "stage": "ready",
+   "labels": [],
+   "head": "4fb18f6e21c3c6bdac6b3c882b8d28d286a2d572",
+   "branch": "claude/strangle-hyperbolic-volume-tnz6-b9",
+   "updatedAt": "2026-12-29T08:37:32Z",
+   "createdAt": "2026-12-27T03:14:57Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPeizkefEzYAHQFA3gA"
+   }
+  },
+  {
+   "number": 21505,
+   "title": "Lean: spin-orbit operator squares to L\u00b2 \u2212 \u03c3\u00b7L; \u03ba\u00b2 = (j+\u00bd)\u00b2 (qou-zf1b)",
+   "stage": "ready",
+   "labels": [],
+   "head": "b0312f2efdb10e482b825077eb7c489a895cce6f",
+   "branch": "claude/project-thread-x9nkjb",
+   "updatedAt": "2026-12-29T08:37:17Z",
+   "createdAt": "2026-12-29T08:37:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 19735,
+   "title": "KG backfill: InformationTheory (qou-fbit): WeylCentre block, two remark refs, retire 4 P-vs-NP scaffolds",
+   "stage": "ready",
+   "labels": [],
+   "head": "9fbe96cc6d46b4df375f19943e9f60a008396404",
+   "branch": "claude/info-theory-kg-backfill-2026-12-26",
+   "updatedAt": "2026-12-29T08:36:57Z",
+   "createdAt": "2026-12-26T10:17:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
+  },
+  {
+   "number": 20525,
+   "title": "Lean: the closed quartet's bond share is exactly 1/2 at every q (braid-invariant criterion)",
+   "stage": "ready",
+   "labels": [],
+   "head": "2b59c673c6ee586d89cf7b07398489f356046855",
+   "branch": "claude/h1e0-quartet-share-criterion",
+   "updatedAt": "2026-12-29T08:36:51Z",
+   "createdAt": "2026-12-27T10:44:38Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21492,
+   "title": "Arakelov 1/\u03c0 from de Jong; retire the contentless horizon class",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c781c208a3fc0abcfe179b14d8bbd7bd7317c8f3",
+   "branch": "claude/project-thread-7h87pd",
+   "updatedAt": "2026-12-29T08:35:59Z",
+   "createdAt": "2026-12-29T08:23:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20370,
+   "title": "Layer spacing: the exact FCC layer ladder against conj:layer-spacing-law (qou-cojh)",
+   "stage": "ready",
+   "labels": [],
+   "head": "85c26c74e3abe18422bae2e66afa399d5beac70b",
+   "branch": "claude/h1e0-layer-spacing-cojh",
+   "updatedAt": "2026-12-29T08:35:36Z",
+   "createdAt": "2026-12-27T02:47:18Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21503,
+   "title": "Regenerate ACCURACY.md (stale witness hashes block the site publish)",
+   "stage": "ready",
+   "labels": [],
+   "head": "4fbe1efd0d137f342dd82c9481f3df5c07f7f040",
+   "branch": "claude/accuracy-regen-1798533251",
+   "updatedAt": "2026-12-29T08:35:35Z",
+   "createdAt": "2026-12-29T08:34:32Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 21489,
@@ -172,18 +315,6 @@
    }
   },
   {
-   "number": 21503,
-   "title": "Regenerate ACCURACY.md (stale witness hashes block the site publish)",
-   "stage": "ready",
-   "labels": [],
-   "head": "4fbe1efd0d137f342dd82c9481f3df5c07f7f040",
-   "branch": "claude/accuracy-regen-1798533251",
-   "updatedAt": "2026-12-29T08:34:32Z",
-   "createdAt": "2026-12-29T08:34:32Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21502,
    "title": "Eightfold: rotation content of the rank-3 residual (qou-sof5, scope-a)",
    "stage": "merge",
@@ -196,21 +327,6 @@
    "createdAt": "2026-12-29T08:34:06Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21066,
-   "title": "Boards and visualizers follow the site light/dark switch",
-   "stage": "ready",
-   "labels": [],
-   "head": "09bdba8826b4a7c3b0f9d69d5b58233c0e236a66",
-   "branch": "claude/visualizer-theme-2026-12-27",
-   "updatedAt": "2026-12-29T08:33:45Z",
-   "createdAt": "2026-12-27T23:08:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu1yNzqsHFwAmnxJTnukzkZ5"
-   }
   },
   {
    "number": 20120,
@@ -367,21 +483,6 @@
    }
   },
   {
-   "number": 21408,
-   "title": "beans: qou-sq52 loop invariants (Rogers-Ramanujan trace proof)",
-   "stage": "ready",
-   "labels": [],
-   "head": "3674ea0fbae2e68d30a0c28d36625e2851b9b5b9",
-   "branch": "claude/bean-sq52-trace-lemma-2026-12-28",
-   "updatedAt": "2026-12-29T08:28:15Z",
-   "createdAt": "2026-12-28T20:58:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
-   }
-  },
-  {
    "number": 21496,
    "title": "Publish \u03b1_s(M_Z) at 4 loops with the corpus's own charm and bottom thresholds",
    "stage": "ready",
@@ -433,44 +534,6 @@
    "branch": "claude/fi1p-ruling-row-17985326111846",
    "updatedAt": "2026-12-29T08:24:30Z",
    "createdAt": "2026-12-29T08:23:53Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20370,
-   "title": "Layer spacing: the exact FCC layer ladder against conj:layer-spacing-law (qou-cojh)",
-   "stage": "ready",
-   "labels": [],
-   "head": "7b34f08829254359ad2bc0876d43f7c07ebe61d5",
-   "branch": "claude/h1e0-layer-spacing-cojh",
-   "updatedAt": "2026-12-29T08:24:03Z",
-   "createdAt": "2026-12-27T02:47:18Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21494,
-   "title": "Conductor seven: the forced twist spectrum, and quadratic crossings ruled out",
-   "stage": "ready",
-   "labels": [],
-   "head": "20872a6cd2fbe6727a76e874ff0c91a9c0b09537",
-   "branch": "claude/conductor-seven-spectrum-2026-12-29",
-   "updatedAt": "2026-12-29T08:24:00Z",
-   "createdAt": "2026-12-29T08:24:00Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21492,
-   "title": "Fix the Arakelov Green-function constant from de Jong (v_weak 1/\u03c0)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "725c20ad6e8d91b8a226d356753d496dca2d5978",
-   "branch": "claude/project-thread-7h87pd",
-   "updatedAt": "2026-12-29T08:24:00Z",
-   "createdAt": "2026-12-29T08:23:44Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -620,18 +683,6 @@
    "branch": "claude/proton-twelve-unit-question-20261226",
    "updatedAt": "2026-12-29T08:04:47Z",
    "createdAt": "2026-12-26T11:11:22Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21482,
-   "title": "Conductor seven from an odd scalar power of the twist",
-   "stage": "ready",
-   "labels": [],
-   "head": "8632c493c42c4ce5ef6347a102d8e100f4aa4711",
-   "branch": "claude/conductor-seven-odd-2026-12-28",
-   "updatedAt": "2026-12-29T08:00:39Z",
-   "createdAt": "2026-12-29T08:00:39Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -1068,21 +1119,6 @@
    "author": "litlfred",
    "thread": {},
    "preview": "claude-borromean-least-action-2026-12-28"
-  },
-  {
-   "number": 21406,
-   "title": "Quartet cell share exactly \u00bd: score and wire into the closed-loop rows",
-   "stage": "ready",
-   "labels": [],
-   "head": "2bddc8363488c85d7d7dca51f20d03a7f209a80a",
-   "branch": "claude/h1e0-quartet-half-score",
-   "updatedAt": "2026-12-28T21:14:11Z",
-   "createdAt": "2026-12-28T20:57:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPe44wk91h2BTDLJ3dd"
-   }
   },
   {
    "number": 21418,
@@ -2009,42 +2045,6 @@
    "thread": {}
   },
   {
-   "number": 20371,
-   "title": "Lean: six bonds on four strands sum to 3d at q = 1 (the quartet's half-bond share)",
-   "stage": "ready",
-   "labels": [],
-   "head": "fd31a8f46a43d69802a1bb75262a1b6b3bef3209",
-   "branch": "claude/h1e0-quartet-vs-isospin-only",
-   "updatedAt": "2026-12-27T10:45:57Z",
-   "createdAt": "2026-12-27T02:47:20Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20525,
-   "title": "Lean: the closed quartet's bond share is exactly 1/2 at every q (braid-invariant criterion)",
-   "stage": "ready",
-   "labels": [],
-   "head": "405f09da67455a51efa41d1c1342fd120cddefc6",
-   "branch": "claude/h1e0-quartet-share-criterion",
-   "updatedAt": "2026-12-27T10:44:38Z",
-   "createdAt": "2026-12-27T10:44:38Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20499,
    "title": "Regenerate the definition index (2,342 results)",
    "stage": "ready",
@@ -2267,27 +2267,6 @@
     "qa": "",
     "build": "",
     "anyFail": false
-   }
-  },
-  {
-   "number": 20391,
-   "title": "tnz6 b9: angle simplex and chord line over an ordered ring",
-   "stage": "ready",
-   "labels": [],
-   "head": "4fcd15b8a654505a6b0641dfd004a2161383f59d",
-   "branch": "claude/strangle-hyperbolic-volume-tnz6-b9",
-   "updatedAt": "2026-12-27T04:32:53Z",
-   "createdAt": "2026-12-27T03:14:57Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPeizkefEzYAHQFA3gA"
-   },
-   "checks": {
-    "preflight": "fail",
-    "qa": "",
-    "build": "",
-    "anyFail": true
    }
   },
   {
@@ -3829,27 +3808,6 @@
    },
    "checks": {
     "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 19735,
-   "title": "KG backfill: InformationTheory (qou-fbit): WeylCentre block, two remark refs, retire 4 P-vs-NP scaffolds",
-   "stage": "ready",
-   "labels": [],
-   "head": "eea802ec7f89b8b401754a33d7ee7e67dd1b2483",
-   "branch": "claude/info-theory-kg-backfill-2026-12-26",
-   "updatedAt": "2026-12-26T10:37:51Z",
-   "createdAt": "2026-12-26T10:17:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   },
-   "checks": {
-    "preflight": "ok",
     "qa": "",
     "build": "",
     "anyFail": false
