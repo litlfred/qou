@@ -17,7 +17,7 @@ Pages: reducible-reps.
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-29 at b68361b3fc6b, one clause open); owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-29 at 5bc7a8895282); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -51,3 +51,6 @@ the relation with a general scalar `c`. Clause 3 is settled on the page, but one
 Open: the last part of item 8, `[n]! x = e^n -> e^n = 0`, is for `x, e` in `B`, and `B` is a commutative ring in the theorem. Lusztig's
 form is not commutative, so the case that the page names is not covered. State it for every ring `B'` with `[Ring B'] [Algebra R B']`; the
 proof is the same.
+
+Settled at 5bc7a8895282: the last part of item 8 is now for every ring `B'` that is an `R`-algebra, commutative or not. The theorem
+compiles here on `propext`, `Classical.choice`, `Quot.sound`.

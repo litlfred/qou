@@ -17,7 +17,7 @@ Pages: finite-field-realisation, finite-fields-intro, braid-base-field.
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-29 at b68361b3fc6b, three clauses open); owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-29 at 5bc7a8895282); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -44,3 +44,8 @@ needs a perfect field and so does not apply to `F_p(t)` as it stands), and the i
 The files are `chapter-overview`, `witt-vector-lifting-intro` and `framing-arc-intro`. Two more claim it more strongly:
 `base-field-independence` ("the existence result holds over any commutative ring `R`, independent of ... finite-field realisations") and
 `categorical-fourier-transform-properties` (Peter-Weyl projection "functions identically over `F_p`"). Bring them into line.
+
+Settled at 5bc7a8895282, on the pages only. Clause 1: the first sentence speaks of the comodules of `O_q(SU(2))`, and the introduction of "a
+model of this kind". Clause 2: the square root of `q` is asked for. Clause 3: the five other pages are corrected; the perfect closure of
+`F_p(t)` is right, since `t` stays transcendental there. The two statements on the Haar integral over a general ring rest on item 1 of
+`p_adic_every_item` (bean qou-elxp). The theorem of this bean did not change.
