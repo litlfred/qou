@@ -1,4 +1,4 @@
-Let $Y$ be a strand with dual $Y^*$. The :defterm[sector]{#strand-sector} $\langle Y \rangle$ is the smallest full subcategory of $\mathbf{C}$ that contains $\mathbf{1}$, $Y$ and $Y^*$ and is closed under tensor products, finite sums and direct summands. It is braided, with the braiding of $\mathbf{C}$. Its type is the type of the force of $Y$.
+Let $\mathbf{C}$ be a preadditive braided monoidal category with biadditive tensor product, and let $Y$ be an object with dual $Y^*$. The :defterm[sector]{#strand-sector} $\langle Y \rangle$ is the smallest full subcategory of $\mathbf{C}$ that contains $\mathbf{1}$, $Y$ and $Y^*$ and is closed under tensor products, finite sums and direct summands. It is braided, with the braiding of $\mathbf{C}$. Its type is the type of the force of $Y$.
 
 Two sectors $\langle Y \rangle$ and $\langle Z \rangle$ are :defterm[independent]{#independent-sectors} when
 

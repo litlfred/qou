@@ -1,4 +1,4 @@
-**Colour and gluons.** Each quark contains the strand $W$ of degree three, and its three states are the three colours. The pair $W \otimes W^*$ has $3 \times 3 = 9$ states. One of them is the vacuum, the colourless combination, and the other eight are the carrier: the gluons,
+**Colour and gluons.** Each quark contains the strand $W$ of degree three. In this universe $W$ also has three states, the three colours. The pair $W \otimes W^*$ has $3 \times 3 = 9$ states. One of them is the vacuum, the colourless combination, and the other eight are the carrier: the gluons,
 
 $$
   9 = 1 + 8 .

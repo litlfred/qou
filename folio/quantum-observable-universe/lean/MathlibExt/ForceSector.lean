@@ -161,12 +161,17 @@ theorem independent_sectors {Y D Z E : C} [ExactPairing Y D] [ExactPairing Z E] 
     fun h π₂ π₃ _ _ => doubleBraiding_eq_id_of_volume_forms h π₂ π₃⟩
 
 /-- **Three independent strands**: a line, a strand of degree two and a strand of degree three, the
-last two with trivial determinant. The scalars `a`, `b` are the antisymmetry scalars of `V` and `W`. -/
+last two with trivial determinant. No power of the line is transparent to the line, and `V` and `W`
+do not meet themselves by a phase, so all three act. The scalars `a`, `b` are the antisymmetry
+scalars of `V` and `W`. -/
 structure ThreeStrands (a b : R) (L L' V V' W W' : C) [ExactPairing L L'] [ExactPairing V V']
     [ExactPairing W W'] : Prop where
   line : IsLine L
+  line_acts : ∀ n : ℕ, 0 < n → ¬ Transparent (copies L n) L
   two : HasTrivialDet a V 2
+  two_acts : ¬ ∃ χ : V ⟶ V, doubleBraiding V V = V ◁ χ
   three : HasTrivialDet b W 3
+  three_acts : ¬ ∃ χ : W ⟶ W, doubleBraiding W W = W ◁ χ
   line_two : Independent L L' V V'
   line_three : Independent L L' W W'
   two_three : Independent V V' W W'

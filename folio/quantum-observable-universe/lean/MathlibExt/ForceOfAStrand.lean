@@ -24,7 +24,7 @@ No fibre functor, basis, simple object or quantum group is used.
   to `X` exactly when the double braiding is a phase. `carrier_zero_iff`: there is no carrier exactly when
   the closing `D ⊗ Y ⟶ 𝟙` is an isomorphism.
 * `no_hidden_vacuum_iff`: the carrier has no invariant state exactly when every state of the pair is
-  a multiple of the vacuum. This is observability for one strand.
+  a multiple of the vacuum.
 * `force_self`: if the double crossing of `Y` with itself is `z (1 + h β)`, the force of `Y` on
   `Y` is `z h` times the closing of one crossing.
 * `doubleBraiding_eq_id_of_volume_forms`: if the double braiding of `V` and `W` is a scalar, and `V ⊗ V` and
@@ -268,7 +268,8 @@ theorem phase_or_force (c : Carrier Y D) :
     eq_phaseOp c, phaseOp_unit c, phaseOp_tensor c, carrier_zero_iff c⟩
 
 /-- **The carrier hides no vacuum** exactly when every state of the pair is a multiple of the vacuum.
-This is the observability condition `Hom(𝟙, Ad) = 0`, for one strand and before transcription. -/
+For a `Y` whose only endomorphisms are scalars this holds. It is a statement about one strand and is
+not equivalent to the vanishing of the invariants of the whole adjoint object. -/
 theorem no_hidden_vacuum_iff (c : Carrier Y D) :
     (∀ s : 𝟙_ C ⟶ c.G, s = 0) ↔ ∀ n : 𝟙_ C ⟶ D ⊗ Y, n = (n ≫ ε_ Y D) ≫ c.vac := by
   constructor

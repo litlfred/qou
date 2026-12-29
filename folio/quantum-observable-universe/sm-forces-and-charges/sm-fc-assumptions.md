@@ -3,11 +3,18 @@
 | What a force, a degree and a sector are | definitions in Volume I, before any transcription |
 | $V$ has rank two | derived from observability and chirality ([rank two](#prop:transcription-fibre-rank-two)) |
 | $\Lambda^2 V \cong \mathbf{1}$ | axiom of a quantum observable universe |
-| There is a second strand $W$, with $\Lambda^3 W \cong \mathbf{1}$ | axiom of a flavoured universe |
+| There is a second strand $W$ with three states and $\Lambda^3 W \cong \mathbf{1}$ | axiom of a flavoured universe |
+| $V$ and $W$ do not meet themselves by a phase, so their forces are not zero | assumed; it fails at $q^2 = 1$ |
 | $V$ and $W$ do not act on each other | [follows](#prop:sector-independence) if they meet by a scalar; that they do is assumed |
 | $\langle V \rangle$ and $\langle W \rangle$ share only the vacuum | assumed |
 | There is a charge line $L$, independent of both | assumed |
+| No power of $L$ is transparent to $L$, so hypercharge is a whole number of units | assumed |
+| The phase of $L$ may be chosen at every point of space, which gives the photon and hypercharge fields | the usual gauge argument, assumed |
 | There are no further strands | assumed |
+| Matter is built from exterior states of one $W$ ladder and one $V$ ladder, with $i + j$ even | assumed ([One Generation](#chap:sm-one-generation)) |
+| A colour strand carries hypercharge $-\tfrac13$ and a weak strand $+\tfrac12$ | the ratio follows if three of one and two of the other are neutral together; that they are, and the scale, are assumed |
+| There are three generations | assumed here |
+| Nothing further is built from these strands | [proved](#prop:sm-constituents-complete), given the lines above |
 | The weak force acts on left-handed particles only | assumed, by saying which particles contain $V$ |
 | The sizes of the three couplings and all masses | not decided by the sectors |
 

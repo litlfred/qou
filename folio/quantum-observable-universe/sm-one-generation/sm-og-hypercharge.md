@@ -1,4 +1,4 @@
-**Hypercharge from the position.** Besides colour and weak isospin, each state carries a *hypercharge* $Y$, the charge of the line $L$. [A charge grows with the level](#prop:raising-maps): if each $W$ strand carries $-\tfrac13$ and each $V$ strand $+\tfrac12$, the state at $(i, j)$ carries
+**Hypercharge from the position.** Besides colour and weak isospin, each state carries a *hypercharge* $Y$, the charge of the line $L$. [A charge grows with the level](#prop:raising-maps): if each colour strand carries $-\tfrac13$ and each weak strand $+\tfrac12$, the state at $(i, j)$ carries
 
 $$
   Y = -\frac{i}{3} + \frac{j}{2} .
@@ -9,7 +9,7 @@ $$
 | State | $\nu^c$ | $e^c$ | $(u, d)$ | $u^c$ | $d^c$ | $(\nu, e)$ |
 | $Y$ | $0$ | $1$ | $\tfrac16$ | $-\tfrac23$ | $\tfrac13$ | $-\tfrac12$ |
 
-A right-handed particle has the opposite hypercharge of the antiparticle in the table: $Y_{u_R} = \tfrac23$, $Y_{d_R} = -\tfrac13$, $Y_{e_R} = -1$. The two strand charges are chosen so that three $W$ and two $V$ together are neutral, $3 \cdot (-\tfrac13) + 2 \cdot \tfrac12 = 0$.
+A right-handed particle has the opposite hypercharge of the antiparticle in the table: $Y_{u_R} = \tfrac23$, $Y_{d_R} = -\tfrac13$, $Y_{e_R} = -1$. In units of $\tfrac16$ the strands are $W \otimes L^{-2}$ and $V \otimes L^{3}$. This assignment is an assumption. If three colour strands and two weak strands together are to be neutral, $3a + 2b = 0$, it is the only one up to scale.
 
 **Electric charge** is not a separate input. It is
 

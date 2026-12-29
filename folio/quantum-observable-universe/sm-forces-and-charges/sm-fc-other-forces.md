@@ -7,4 +7,4 @@ The definition of a force does not stop at degree three, so the Standard Model i
 - **Any degree $k$.** The vector module of $\mathrm{SU}_q(k)$ is an example for every $k \ge 2$.
 - **Strands without a degree.** The orthogonal and symplectic families have a crossing with three eigenvalues and need their own classification.
 
-**Gravity and the Higgs.** Neither is a force of this kind. The Higgs field lives in the vacuum part of a pair of strands, not in the carrier ([The Weak Force](#chap:sm-weak-force)). Exchanging a Higgs boson does produce an attraction proportional to mass, and that is not derived here. Gravity has no strand in this list.
+**Gravity and the Higgs.** Neither is a force of this kind. The Higgs boson and the vacuum value of its field lie in the vacuum part of a pair of strands, not in the carrier ([The Weak Force](#chap:sm-weak-force)). Exchanging a Higgs boson does produce an attraction proportional to mass, and that is not derived here. Gravity has no strand in this list.
