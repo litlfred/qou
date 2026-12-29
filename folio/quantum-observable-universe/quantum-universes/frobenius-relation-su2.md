@@ -1,9 +1,9 @@
 The [Frobenius relation](#prop:frobenius-relation) is checked here for $A = \mathcal{O}(\mathrm{SU}(2))$.
 
-**Setup.** $A$ carries pointwise multiplication $\mu(f \otimes g) = f \cdot g$. The comultiplication $\Delta_\mu$ dual to $\mu$ under the Haar [Frobenius pairing](#def:frobenius-pairing) $\langle f, g \rangle = \int_{\mathrm{SU}(2)} f g$ is the *diagonal* comultiplication, characterised by
+**Setup.** $A$ carries pointwise multiplication $\mu(f \otimes g) = f \cdot g$. The comultiplication $\Delta_\mu$ dual to $\mu$ under the Haar [Frobenius pairing](#def:frobenius-pairing) $\int f g = \int_{\mathrm{SU}(2)} f g$ is the *diagonal* comultiplication, characterised by
 
 $$
-\langle \Delta_\mu(f),\, g \otimes h \rangle = \langle f,\, g h \rangle = \int_{\mathrm{SU}(2)} f\, g\, h .
+\int_{\mathrm{SU}(2)^2} \Delta_\mu(f)(x, y)\, g(x)\, h(y) \;=\; \int_{\mathrm{SU}(2)} f\, g\, h .
 $$
 
 Equivalently $\Delta_\mu(f)(x, y) = f(x)\,\delta_{x = y}$: it is supported on the diagonal — a distribution for the continuous group, a genuine element of $A \otimes A$ for any finite group. Note that $\Delta_\mu$ is **not** the Hopf group-comultiplication $f \mapsto f(xy)$; that map is a bialgebra structure, not the Frobenius comultiplication dual to $\mu$.

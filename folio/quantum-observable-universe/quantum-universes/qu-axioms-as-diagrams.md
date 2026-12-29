@@ -1,5 +1,27 @@
 Strings run from bottom to top and the tensor product runs from left to right. A cap is the evaluation $\mathrm{ev}\colon V\otimes V^{*}\to \mathbf 1$ and a cup is the coevaluation $\mathrm{coev}\colon \mathbf 1\to V^{*}\otimes V$.
 
+**The Haar axiom.** The cap below is the pairing $\int ab$. Exchanging the two strands costs one turn $T$, and a turn slides from one leg of the cap to the other.
+
+```tex
+\begin{tikzpicture}[scale=0.9, line width=1.2pt, line cap=round]
+  \draw (1,.6) .. controls (1,1.1) and (0,1.1) .. (0,1.6);
+  \draw[white, line width=5pt] (0,.6) .. controls (0,1.1) and (1,1.1) .. (1,1.6);
+  \draw (0,.6) .. controls (0,1.1) and (1,1.1) .. (1,1.6);
+  \draw (0,1.6) arc[start angle=180,end angle=0,radius=.5];
+  \draw (0,-.2) -- (0,.6); \draw (1,-.2) -- (1,.6);
+  \node[draw,fill=white,inner sep=2pt] at (0,.3) {$T$};
+  \node at (1.8,.9) {$=$};
+  \draw (2.6,-.2) -- (2.6,1.6) arc[start angle=180,end angle=0,radius=.5] -- (3.6,-.2);
+  \begin{scope}[xshift=6cm]
+  \draw (0,-.2) -- (0,1.6) arc[start angle=180,end angle=0,radius=.5] -- (1,-.2);
+  \node[draw,fill=white,inner sep=2pt] at (0,.7) {$T$};
+  \node at (1.8,.9) {$=$};
+  \draw (2.6,-.2) -- (2.6,1.6) arc[start angle=180,end angle=0,radius=.5] -- (3.6,-.2);
+  \node[draw,fill=white,inner sep=2pt] at (3.6,.7) {$T$};
+  \end{scope}
+\end{tikzpicture}
+```
+
 **Rigidity.** The only axiom of duality is the snake (zigzag) equation: bending a string up, over and down gives the identity.
 
 ```tex
@@ -34,7 +56,7 @@ Strings run from bottom to top and the tensor product runs from left to right. A
 
 **The loop value.** With $e=\text{cup}\circ\text{cap}$ and $\sigma=\lambda\cdot\mathrm{id}-e$, the quadratic skein relation is equivalent to the loop relation $e^{2}=\delta\,e$, where $\delta=\lambda+\lambda^{-1}$ is the value of a closed loop, the categorical dimension of $V$.
 
-**Kink.** A positive kink on a closed strand is the twist $\theta=\lambda^{N}$ for $\sigma$ normalised with eigenvalues $\lambda,-\lambda^{-1}$ on $V^{\otimes 2}=\mathrm{Sym}^2\oplus\mathrm{Alt}^2$, and the loop value is $[N]$. So the Markov stabilisation factor is $z_N=\theta/[N]=\lambda^{N}/[N]$ and $z_N-h=\lambda^{-N}/[N]$. Both kink identities are conditional on the decomposition $V^{\otimes 2}=\mathrm{Sym}^2\oplus\mathrm{Alt}^2$.
+**Kink.** A positive kink on a closed strand is one turn of time, $T=\lambda^{N}$ for $\sigma$ normalised with eigenvalues $\lambda,-\lambda^{-1}$ on $V^{\otimes 2}=\mathrm{Sym}^2\oplus\mathrm{Alt}^2$, and the loop value is $[N]$. So the Markov stabilisation factor is $z_N=T/[N]=\lambda^{N}/[N]$ and $z_N-h=\lambda^{-N}/[N]$. Both kink identities are conditional on the decomposition $V^{\otimes 2}=\mathrm{Sym}^2\oplus\mathrm{Alt}^2$.
 
 **Naturality of the braiding.**
 
@@ -82,13 +104,13 @@ A \arrow[r,"\Delta"'] & A\otimes A
 \end{tikzpicture}
 ```
 
-**Markov stabilisation.** The closure $\hat\beta$ joins each top strand to the bottom strand around the right. Stabilisation adds a strand and one crossing: $\widehat{(\beta\otimes 1)\sigma_n}$ has the same closure as $\hat\beta$ up to a kink, so $\mathrm{tr}_M(\beta\sigma_n)=z\,\mathrm{tr}_M(\beta)$. The kink is the twist $\theta$ and the free strand is the loop value $[N]$, so $z_N=\theta/[N]$ (see above).
+**Markov stabilisation.** The closure $\hat\beta$ joins each top strand to the bottom strand around the right. Stabilisation adds a strand and one crossing: $\widehat{(\beta\otimes 1)\sigma_n}$ has the same closure as $\hat\beta$ up to a kink, so $\mathrm{tr}_M(\beta\sigma_n)=z\,\mathrm{tr}_M(\beta)$. The kink is one turn $T$ and the free strand is the loop value $[N]$, so $z_N=T/[N]$ (see above).
 
 ```tex
 \begin{tikzpicture}[scale=0.9, line width=1.2pt, line cap=round]
   \draw (0,0) .. controls (0,.8) and (1.6,.4) .. (1.6,1.2) .. controls (1.6,1.9) and (.9,1.9) .. (.9,1.3)
         .. controls (.9,.9) and (1.5,.8) .. (1.6,.6);
-  \node at (2.4,.8) {$=\;\theta$};
+  \node at (2.4,.8) {$=\;T$};
   \draw (3.6,0) -- (3.6,1.6);
 \end{tikzpicture}
 ```

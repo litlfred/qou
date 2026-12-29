@@ -16,4 +16,4 @@ $$
 
   in which $X$ and $Y$ go once around each other. For an integer $n$, $M_{X,Y}^{n}$ is the time of $n$ meetings.
 
-The circle is the classifying space of $\mathbb{Z}$, so a homomorphism from $\mathbb{Z}$ to the automorphisms of the identity functor is the same data as an action of the circle on the category $\mathbf{C}$. Neither part uses duals, a ring or an order. The direction in which time runs is separate data: in a quantum universe it is the well-founded order of the temporal-braiding axiom.
+The circle is the classifying space of $\mathbb{Z}$, so a homomorphism from $\mathbb{Z}$ to the automorphisms of the identity functor is the same data as an action of the circle on the category $\mathbf{C}$. Neither part uses duals, a ring or an order. The direction in which time runs is separate data, supplied by the [order on braid words](#prop:braiding-induced-ordering).

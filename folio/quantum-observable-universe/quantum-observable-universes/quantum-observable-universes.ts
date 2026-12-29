@@ -356,6 +356,8 @@ export default chapter({
         "comodule-universe-proof",
         "aether-filtration",
         "aether-filtration-proof",
+        "haar-pairing-time",
+        "haar-pairing-time-proof",
         "universe-with-given-loop-value",
         "universe-with-given-loop-value-proof",
         "positive-trace-real-parameter",
