@@ -14,5 +14,10 @@ $$
    - every $\omega' \in M^{\otimes k}$ with the same laws as $\omega$ is $c\,\omega$ with $c \in R$ and $c \ne 0$, so over a field a unit multiple;
    - no nonzero $t \in M^{\otimes (k+1)}$ has $t \in M^{\otimes i} \otimes P_2 \otimes M^{\otimes (k-1-i)}$ for all $0 \le i \le k - 1$.
 6. ***(It can fail without exactness.)*** On two letters $x, y$ over $\mathbb{Z}$, the forms $x \otimes x \otimes x + y \otimes y \otimes y$ and $x \otimes x \otimes x - y \otimes y \otimes y$ have the same laws, and neither is a multiple of the other.
+7. ***(The exact chain gives the condition.)*** Let $R$ be a field, $\omega \ne 0$, let $B_t$ be the part of degree $t$ of $\mathsf{T}(M)/(\partial_2\omega)$, and consider the chain with the maps
+$$
+  B_t \otimes \partial_{m+1}\omega \to B_{t+1} \otimes \partial_m\omega , \qquad b \otimes t \mapsto \sum_a b\, e_a \otimes \partial_a t .
+$$
+If it is exact in every positive total degree, then the condition in item 5 holds.
 
-For a [fundamental strand](#def:fundamental-object) $Y$ of degree $k$ with coform $\eta$, whose fibre $\tau(Y)$ is free of finite rank, take for $R$ a residue field $\kappa$ of the counting ring, $M = \tau(Y) \otimes \kappa$ and for $\omega$ the image of $\tau(\eta)$. The condition in item 5 is then the lowest-degree part of axiom N2, as the proof shows. So items 1 to 4 hold for every form, and over each residue field N2 is what makes the laws determine the action.
+For a [fundamental strand](#def:fundamental-object) $Y$ of degree $k$ with coform $\eta$, whose fibre $\tau(Y)$ is free of finite rank, take for $R$ a residue field $\kappa$ of the counting ring, $M = \tau(Y) \otimes \kappa$ and for $\omega$ the image of $\tau(\eta)$. Axiom N2 says that the chain in item 7 is exact, so the condition in item 5 holds. Items 1 to 4 hold for every form, and over each residue field N2 is what makes the laws determine the action.

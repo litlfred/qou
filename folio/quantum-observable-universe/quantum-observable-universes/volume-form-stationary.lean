@@ -1,4 +1,4 @@
-import MathlibExt.VolumeFormAction
+import MathlibExt.VolumeFormActionChain
 
 /-!
 # The volume form as a stationary action
@@ -21,10 +21,12 @@ many letters, and let `P ω k m` be spanned by its partials of length `m`, taken
 3. The laws do not change when `ω` is multiplied by a unit, and an invertible change of letters
    carries them to the laws of the new form.
 4. Every form gives one identity among its partials.
-5. If the chain of `ω ≠ 0` is exact in its lowest degree, then partials from the left
+5. If `ω ≠ 0` satisfies `ExactAt` at every length from 2 to `k`, then partials from the left
    suffice, the laws determine `ω` up to a nonzero scalar, and no form of degree `k + 1` obeys the
    laws in every two neighbouring slots.
-6. `x³ + y³` and `x³ - y³` have the same laws over `ℤ`, and neither is a multiple of the other. -/
+6. `x³ + y³` and `x³ - y³` have the same laws over `ℤ`, and neither is a multiple of the other.
+7. Over a field, if the chain `B_t ⊗ L (m + 1) → B_{t+1} ⊗ L m` of a form `η` is exact, then `η ≠ 0`
+   and the condition of item 5 holds. -/
 theorem volume_form_stationary {R X : Type*} [CommRing R] [Fintype X] [DecidableEq X]
     (ω : List X → R) {k : ℕ} (hk : 2 ≤ k) :
     (∀ {B : Type*} [Ring B] [Algebra R B] (x : X → B),
@@ -43,10 +45,14 @@ theorem volume_form_stationary {R X : Type*} [CommRing R] [Fintype X] [Decidable
       (∀ ω' : List X → R, Deg k ω' → P ω' k 2 = P ω k 2 → ∃ c : R, c ≠ 0 ∧ ω' = c • ω) ∧
       ∀ t : List X → R, Obeys (P ω k 2) (k + 1) t → t = 0) ∧
     (P (cubes (-1)) 3 2 = P (cubes 1) 3 2 ∧
-      (¬ ∃ c : ℤ, cubes (-1) = c • cubes 1) ∧ ¬ ∃ c : ℤ, cubes 1 = c • cubes (-1)) := by
+      (¬ ∃ c : ℤ, cubes (-1) = c • cubes 1) ∧ ¬ ∃ c : ℤ, cubes 1 = c • cubes (-1)) ∧
+    (∀ {K : Type*} [Field K] (η : List X → K), Deg k η →
+      (MathlibExt.RegularRank.formChain η k).Exact k →
+      η ≠ 0 ∧ ∀ m, 2 ≤ m → m ≤ k → ExactAt (L η k) m) := by
   refine ⟨fun x => ⟨fun m hm => holds_iff_stationary ω hm x, ?_, ?_, noether_identity x⟩,
     fun u m => P_smul_unit ω u k m, fun g h e e' m => P_chart e e' ω k m, ?_,
-    cubes_same_laws, cubes_not_multiple, cubes_not_multiple'⟩
+    ⟨cubes_same_laws, cubes_not_multiple, cubes_not_multiple'⟩,
+    fun η hd hE => ⟨ne_zero_of_exact hE, fun m h _ => exactAt_of_exact hd hE (by omega)⟩⟩
   · rw [tower_iff_holds ω x _ (by omega), show k - (k - 2) = 2 by omega]
   · exact (existsUnique_hom_iff_tower ω hk x).symm
   · intro hd h0 hE

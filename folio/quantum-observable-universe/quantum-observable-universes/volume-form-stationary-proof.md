@@ -27,8 +27,10 @@ The third statement is the case $n = k + 1$, where $\partial_{k+1}\omega = 0$.
 
 **Item 6.** The mixed partials of length two of $x \otimes x \otimes x \pm y \otimes y \otimes y$ span $x \otimes x$ and $y \otimes y$ for both signs. A common factor would have to be $1$ on $x \otimes x \otimes x$ and $-1$ on $y \otimes y \otimes y$.
 
-**Why N2 gives the hypothesis of item 5.** This step is not part of the Lean proof. Over a residue field let $B = \mathsf{T}(M)/(\partial_2\omega)$. For $2 \le m \le k$, the chain of the volume form contains, in total degree $m + 1$, the exact piece
+**Item 7.** For $2 \le m \le k$ the chain contains, in total degree $m + 1$, the exact piece
 $$
   \partial_{m+1}\omega \to M \otimes \partial_m\omega \to B_2 \otimes \partial_{m-1}\omega , \qquad B_2 = M^{\otimes 2}/\partial_2\omega .
 $$
-Over a field $B_2 \otimes \partial_{m-1}\omega$ embeds in $B_2 \otimes M^{\otimes (m-1)}$. So an element of $M \otimes \partial_m\omega$ goes to $0$ exactly when it lies in $\partial_2\omega \otimes M^{\otimes (m-1)}$, and by exactness exactly when it comes from $\partial_{m+1}\omega$. Also $\omega \ne 0$ if $M \ne 0$: otherwise all $\partial_m\omega$ are zero, and the chain is not exact at $B = \mathsf{T}(M)$. $\square$
+Here $B_0 = R$ and $B_1 = M$, because the relations of $\mathsf{T}(M)/(\partial_2\omega)$ start in degree two. The first map takes a tensor to itself, with its first factor split off. Over a field $B_2 \otimes \partial_{m-1}\omega$ embeds in $B_2 \otimes M^{\otimes (m-1)}$. So an element of $M \otimes \partial_m\omega$ goes to $0$ exactly when it lies in $\partial_2\omega \otimes M^{\otimes (m-1)}$, and by exactness exactly when it comes from $\partial_{m+1}\omega$.
+
+For a strand, $M \ne 0$: a fibre of rank $0$ would make $\tau(\beta_{Y_{\mathrm f},Y_{\mathrm f}})^2$ the identity, against W3. Hence $\omega \ne 0$: otherwise all $\partial_m\omega$ are zero, and the chain is not exact at $\mathsf{T}(M)$. $\square$
