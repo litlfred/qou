@@ -1,0 +1,26 @@
+---
+# qou-nurv
+$schema: bean/1.0.0
+title: 'Critical review of the neutrino probes (F2, F3, F10, N5, mass sum, double beta): findings to fix'
+status: todo
+type: task
+priority: normal
+tags:
+    - neutrino
+    - sm-26
+    - review
+created_at: 2026-12-29T17:20:00Z
+updated_at: 2026-12-29T17:20:00Z
+parent: qou-8lxd
+---
+
+Review done on main e9357679a. No probe, page or status was changed; every fix waits for the owner's tap.
+
+- [ ] `bring-a4-seesaw-pmns-conjecture` clause 2: a 1/3 second column forces sin^2 theta_12 >= 1/3 (0.341), which JUNO (arXiv:2609.37895, 0.3036 +- 0.0064) excludes at 5.8 sigma; the F10 branches also violate it.
+- [ ] ACCURACY note [75] scores the unrun seesaw scale (+0.80 %) that notes [27], [29], [60] call excluded (-34.4 % with running). Line 430 calls F2 a theorem; the register says Fit.
+- [ ] `juno-ordering-and-mass-triad` and `predictions-intro`: 16 tanh^2(ln q0) = 0.1729 is m2/m3; the splitting ratio is its square, 0.029907.
+- [ ] "Normal ordering: blind prediction" is an input (m1 = 0 and m2 < m3 are set by hand).
+- [ ] F10: two branches kept by matching the reactor angle; label as chosen with data in view.
+- [ ] Most assertions test arithmetic only: m3 = 500 meV and theta_13 = 24.5 degrees both pass.
+
+Related: qou-qydm, qou-mrsc.
