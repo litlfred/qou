@@ -16,7 +16,8 @@
     "papers/quantum-observable-universe/blocks/def-strand-force",
     "papers/quantum-observable-universe/blocks/def-strand-degree",
     "papers/quantum-observable-universe/blocks/def-strand-sector",
-    "papers/quantum-observable-universe/blocks/def-exterior-states"
+    "papers/quantum-observable-universe/blocks/def-exterior-states",
+    "papers/quantum-observable-universe/blocks/prop-strands-split"
   ],
   "text": "vacuum-forces-intro.md",
   "provenance": "authored"

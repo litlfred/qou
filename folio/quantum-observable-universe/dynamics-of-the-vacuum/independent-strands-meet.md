@@ -1,0 +1,7 @@
+*Let $\mathbf{C}$ be as in [the splitting theorem](#prop:strands-split), with finite sums, and let $V$ and $W$ be strands with duals that are [independent](#def:independent-strands). Write $M_{V,X}$ for the double braiding, in which $V$ goes once around $X$.*
+
+1. *An object that lies in both $\langle V \rangle$ and $\langle W \rangle$ is built from $\varnothing$ alone, by tensor products, finite sums and direct summands.*
+2. *Let every endomorphism of $V$ be a multiple of the identity by an element of $R$. Then for every $X$ in $\langle W \rangle$ there is a morphism $\chi \colon X \to X$ with $M_{V,X} = \mathrm{id}_V \otimes \chi$. If $V$ has a [carrier](#def:strand-force), its force on $X$ is zero.*
+3. *Let every endomorphism of $V$ and every endomorphism of $W$ be a multiple of the identity by an element of $R$. Then $M_{V,W} = r \cdot \mathrm{id}$ for some $r \in R$. If there are also morphisms $V \otimes V \to \varnothing$ and $W \otimes W \otimes W \to \varnothing$ that stay epimorphisms after tensoring on the left with $W$ and with $V$, respectively, then $M_{V,W} = \mathrm{id}$, and every object of $\langle V \rangle$ is transparent to every object of $\langle W \rangle$. So the two sectors are [independent sectors](#def:strand-sector).*
+
+So for strands whose only endomorphisms are the scalars, independence already rules out a force. What can remain is a phase, and volume forms of degree two and three remove that as well.
