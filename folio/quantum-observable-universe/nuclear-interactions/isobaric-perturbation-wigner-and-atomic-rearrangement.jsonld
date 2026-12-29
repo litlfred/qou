@@ -26,13 +26,15 @@
   ],
   "cites": [
     "references/wigner1937",
-    "references/thomas1927",
     "references/nilsson1955",
     "references/strutinsky1967",
     "references/bohr-mottelson-pines1958",
     "references/racah1943",
     "references/scott1952",
-    "references/moller1995"
+    "references/moller1995",
+    "references/thomas1927-tf",
+    "references/lipkin1960",
+    "references/nogami1964"
   ],
   "tags": [
     "beta-decay",

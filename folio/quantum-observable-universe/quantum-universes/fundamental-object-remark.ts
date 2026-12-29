@@ -6,5 +6,5 @@ export default remark({
   interprets: "def:fundamental-object",
   uses: ["def:fundamental-object", "rem:simple-objects-V"],
   tags: ["category-theory", "fundamental-object", "self-dual", "tannaka-krein"],
-  cites: ["deligne1990"],
+  cites: ["bichon2003"],
 });

@@ -10,7 +10,7 @@ export default definition({
     "rem:hopf-non-cocommutativity",
     "rem:berry-vortex-moduli",
   ],
-  cites: ["moore-seiberg1989", "kitaev2006"],
+  cites: ["andersen1992", "turaev1994", "kitaev2006"],
   authorNotes: [
     { kind: "note", date: "2026-12-27", body: "The endomorphism algebras of the tensor powers now link to prop:tilting-modules-tensor-powers, item 4 (Temperley–Lieb diagrams are a basis, over every commutative ring), instead of citing Turaev 1994, Ch. XII." },
     {

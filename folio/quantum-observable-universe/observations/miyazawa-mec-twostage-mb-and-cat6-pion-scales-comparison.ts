@@ -15,9 +15,12 @@ export default remark({
     "ericson-weise1988",
     "pendleton-ross1981",
     "chetyrkin-kniehl-steinhauser1997",
-    "borsanyi-et-al-2015",
     "pdg2024",
     "codata2022",
+    "hotqcd2019",
+    "chetyrkin1997-mass",
+    "vermaseren-larin-vanritbergen1997",
+    "dumbrajs1983",
   ],
   computation: {
     engine: "mpmath",

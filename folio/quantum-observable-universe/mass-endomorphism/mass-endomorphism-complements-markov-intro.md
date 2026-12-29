@@ -1,3 +1,5 @@
+This section uses [*Lifting and Descent*](#chap:torsion).
+
 These notes support the chapter's first five sections, from the definition of mass through the Markov-trace engine. They hold interpretations, sketches and checks that the main statements do not depend on, grouped by the result they serve.
 
 The first group surrounds [the mass](#def:mass-identity) itself. It reads [massless pairing fluctuations](#prop:pairing-gauge-fluctuation-massless) as candidates for the residual of the mass element, checks that the mass is well defined, reads it as geometric drag in the brane tower, and describes what descent to a base of dimension $0$, $1$, $2$ or $3$ would mean physically. The second surrounds the decomposition and the spectral sequence: a sketch of the [dilogarithm evaluation](#conj:topological-mass-dilogarithm), which remains a conjecture, the proposed match of the six mass terms with pages of [the length spectral sequence](#prop:gb-spectral-sequence), and the motivation and evidence for the shell-condensation conjecture of Volume II.

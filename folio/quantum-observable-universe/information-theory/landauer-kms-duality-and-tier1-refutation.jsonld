@@ -23,11 +23,10 @@
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-quantum-entropy",
   "cites": [
-    "references/landauer1970",
+    "references/landauer1961",
     "references/bennett1973",
     "references/pusz-woronowicz1978",
-    "references/jones1987",
-    "references/wenzl1988"
+    "references/jones1987"
   ],
   "tags": [
     "landauer-erasure",

@@ -32,9 +32,10 @@ export default theorem({
   cites: [
     "lawvere1973",
     "conway1976",
-    "mahler1932",
     "bugeaud2004",
     "bettin-drappeau2019",
+    "mahler1960",
+    "mahler1964",
   ],
   authorNotes: [
     {

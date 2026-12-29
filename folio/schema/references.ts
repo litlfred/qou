@@ -353,8 +353,8 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Nguyen–Tran 2021 — strong AJ conjecture proved for the figure-eight ──
   { id: "nguyen-tran-2021" },
 
-  // ── Koelink–Stokman 2003 — Askey-Wilson functions & quantum groups ──
-  { id: "koelink-stokman-2003" },
+  // ── Stokman 2005 — Askey-Wilson functions & quantum groups ──
+  { id: "stokman2005" },
 
   // ── Avrin 2012 — knots-on-a-torus elementary-particle model ──
   { id: "avrin-2012" },
@@ -825,8 +825,6 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Habiro 2008 (published 2008, circulated 2002) ──────────────
   { id: "habiro2002" },
 
-  { id: "habiro2004" },
-
   { id: "habiro2008" },
 
   { id: "habiro2004cyclotomic" },
@@ -908,6 +906,7 @@ const ORDER: Array<FileSlot | Reference> = [
     issue: "1",
     page: "102-163",
     issued: { "date-parts": [[1970]] },
+    DOI: "10.2307/1970699",
   }),
 
   // ── PRL: Christenson et al. 1964 (CP violation in kaons) ────────
@@ -1359,13 +1358,6 @@ const ORDER: Array<FileSlot | Reference> = [
   // → wenzl1988b.
   { id: "wenzl1988b" },
 
-  // ── Wenzl 1988c — added 2026-05-30 per Copilot DOI-mismatch audit.
-  // hoefsmit-binding-amplitude.lean, frobenius-lepton-meson-bridge.lean,
-  // pion-half-figure-eight.lean, c-equals-bar-iff-all-1dim.lean all cite
-  // DOI 10.1007/BF01388470 — distinct from wenzl1988 (BF01404457) and
-  // wenzl1988b (BF01393839). Keyed wenzl1988c until title/venue confirmed.
-  { id: "wenzl1988c" },
-
   // ── Neumann-Zagier 1985 (volumes of hyperbolic 3-manifolds) ───
   { id: "neumann-zagier1985" },
 
@@ -1639,7 +1631,7 @@ const ORDER: Array<FileSlot | Reference> = [
   //          fluid-dynamics/levi-degeneracy-conjecture.md (Q1 re-scope,
   //          owner 2026-10-13). Bibliographic data confirmed via secondary
   //          sources (docs/audits/2026-10-12-ns-v1-geometric-depletion.md §1);
-  //          primary texts not held in library/, DOI not verified, so omitted.
+  //          primary texts not held in library/; DOI confirmed 2026-12-29 (OpenAlex).
   ref({
     id: "constantin1993",
     type: "article-journal",
@@ -1654,6 +1646,7 @@ const ORDER: Array<FileSlot | Reference> = [
     volume: "42",
     issue: "3",
     page: "775-789",
+    DOI: "10.1512/iumj.1993.42.42034",
   }),
 
   ref({
@@ -1806,6 +1799,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gijswijt-schrijver-tanaka2006" },
   { id: "gatermann-parrilo2004" },
   { id: "verstichel-vanaggelen2009" },
+  { id: "mihailovic-rosina1975" },
   { id: "navascues-pironio-acin2007" },
   { id: "kazakov-zheng2022" },
   { id: "kazakov-zheng2023" },
@@ -5166,6 +5160,85 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "frenkel1957" },
   { id: "milnor1994" },
   { id: "demazure1974" },
+  // 2026-12-29: keys cited as [key] in the Electrical Networks volume (folio/lean-electrical-networks) with no entry.
+  { id: "dedekind1872" },
+  { id: "royden1952" },
+  { id: "soardi1994" },
+  { id: "cheeger1970" },
+  { id: "day1957" },
+  { id: "folner1955" },
+  { id: "banachiewicz1937" },
+  { id: "crabtree-haynsworth1969" },
+  { id: "kron1939" },
+  { id: "rayleigh1877" },
+  { id: "kigami2001" },
+  { id: "chaiken1982" },
+  { id: "kotani-sunada2000" },
+  { id: "kahler1962" },
+  { id: "becher-joos1982" },
+  { id: "rabin1982" },
+  { id: "thomas1927-tf" },
+  { id: "landauer1961" },
+  { id: "mahler1960" },
+  { id: "mahler1964" },
+  { id: "seifert1950" },
+  { id: "hotqcd2019" },
+  { id: "beeks2025-th229" },
+  { id: "buttiker1986-series" },
+  { id: "lee-yang1956-gparity" },
+  { id: "sachse1890" },
+  { id: "misra-miwa1990" },
+  { id: "elshowk-paulos2013" },
+  { id: "freedman-larsen-wang2002-universal" },
+  { id: "abel1826-mechanik" },
+  { id: "tran2013" },
+  { id: "tarski1951" },
+  { id: "jackson1910" },
+  { id: "estermann1961" },
+  { id: "deligne2010" },
+  { id: "habiro2002-sl2" },
+  { id: "wenzl1987-projections" },
+  { id: "elkies1999" },
+  { id: "cao-meyerhoff2001" },
+  { id: "rodriguez-gonzalez1986" },
+  { id: "chetyrkin1997-mass" },
+  { id: "vermaseren-larin-vanritbergen1997" },
+  { id: "schwinger1981" },
+  { id: "lipkin1960" },
+  { id: "nogami1964" },
+  { id: "pradhan-nogami-law1973" },
+  { id: "dumbrajs1983" },
+  { id: "vershik-kerov1977-plancherel" },
+  { id: "kohn-rossi1965" },
+  { id: "grothendieck1967-ega4-4" },
+  { id: "arbarello-cornalba-griffiths-harris1985" },
+  { id: "stanley1988-differential-posets" },
+  { id: "perelman2002" },
+  { id: "perelman2003-surgery" },
+  { id: "schubert1954" },
+  { id: "schmidt1990-eisenstein" },
+  { id: "stanley2011-ec1" },
+  { id: "stanley1979-invariants" },
+  { id: "abel1881-oeuvres" },
+  { id: "sturmfels1995-gbcp" },
+  { id: "biggs1997-potential" },
+  { id: "grothendieck1968-crystals" },
+  { id: "goldblatt1998" },
+  { id: "arnold-gusein-zade-varchenko1985" },
+  { id: "garcia-putinar2005" },
+  { id: "finster2016-continuum-limit" },
+  { id: "young1932" },
+  { id: "bonahon-wong2016" },
+  { id: "huybrechts2006-fourier-mukai" },
+  { id: "bondal-vandenbergh2003" },
+  { id: "reisz1988" },
+  { id: "gurevich1991" },
+  { id: "lichnerowicz1977" },
+  { id: "schneider1935" },
+  { id: "gelfond1934" },
+  { id: "cremona1997" },
+  { id: "kazhdan-lusztig1980" },
+  { id: "elias-williamson2014" },
   // 2026-12-29: dangling Lean -- Ref: keys batch 4 (check-citation-keys.py), bean qou-m8gh.
   { id: "livingston-moore-knotinfo" },
   // 2026-12-29: related work for def:time-difference (rem:time-difference-related-work).

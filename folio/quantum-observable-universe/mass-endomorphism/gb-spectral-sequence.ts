@@ -9,7 +9,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: ["def:hecke-normal-form", "prop:hecke-separable-quantum-integers"],
-  cites: ["geckpfeiffer2000", "weibel1994", "humphreys1990", "lux-szoke2003", "lux-pahlings2010"],
+  cites: ["geckpfeiffer2000", "weibel1994", "humphreys1990"],
   tags: [
     "spectral-sequence",
     "cohomology",

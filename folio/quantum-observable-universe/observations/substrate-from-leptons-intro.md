@@ -1,3 +1,5 @@
+This section uses [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement) and [*Mass Analysis*](#chap:mass-theory).
+
 Leptons carry no colour, so their mass ratios are the cleanest place to read the aether deformation parameter. This volume fixes $q_0$ by the proton pin. This section asks what the lepton sector says about the same parameter, and how far apart the two pins are.
 
 [The epistemic-status remark](#rem:epistemic-status-of-calibrations) says which calibrations are inputs and which are checks. [The $\mu$–$p$ residual](#rem:mu-p-residual-two-readings) records that the lepton pin and the proton pin do not meet, and states two readings of the gap. Neither reading is chosen by the size of its miss. [The skein mass relation](#rem:skein-mass-relation) separates two masses: the single-level mass is a :refterm[Markov trace]{#markov-trace} and obeys the linear skein relation, its absolute value satisfies only an inequality, and [a mass proportional to volume obeys no skein relation](#prop:no-skein-mass-relation), by one crossing of the figure-eight knot.

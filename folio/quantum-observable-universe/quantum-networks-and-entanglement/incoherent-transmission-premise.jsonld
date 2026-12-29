@@ -19,7 +19,7 @@
   "interprets": "papers/quantum-observable-universe/blocks/prop-incoherent-transmission-composition",
   "cites": [
     "references/landauer1970",
-    "references/buttiker1986",
+    "references/buttiker1986-series",
     "references/datta1995"
   ],
   "tags": [

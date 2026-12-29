@@ -14,6 +14,7 @@ export default remark({
     "faddeev1995",
     "andersen-kashaev2014",
     "dusenbury2025",
+    "kirillov-reshetikhin1990",
   ],
   authorNotes: [
     {

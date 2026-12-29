@@ -24,4 +24,4 @@ $$
 $$
 3. *(Riley's group) Let $\Gamma \subset \mathrm{SL}(2, \mathbb{C})$ be the image of [Riley's representation](#prop:ideal-gluing-presentation) of the figure-eight knot group. There is a quotient map $\mathbb{H}^3 \to S^3 \setminus K$ whose fibres are the orbits of $\Gamma$. The volume of $\mathbb{H}^3/\Gamma$ is $2\,\mathrm{Cl}_2(\pi/3)$.*
 
-The hyperbolic structure is due to Riley \cite{riley1972}, and the two tetrahedra to Thurston \cite{thurston1978}. In the paper $\mathrm{Vol}(4_1)$ is the volume in items 2 and 3.
+The parabolic representation is due to Riley \cite{riley1972} and its discreteness, hence the hyperbolic structure, to Riley \cite{riley1975}, and the two tetrahedra to Thurston \cite{thurston1978}. In the paper $\mathrm{Vol}(4_1)$ is the volume in items 2 and 3.

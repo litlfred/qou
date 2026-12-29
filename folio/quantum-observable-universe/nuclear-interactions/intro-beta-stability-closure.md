@@ -1,3 +1,5 @@
+This section uses [*$q$-Geometry*](#chap:q-geometry).
+
 The branching sections compute individual decay energies; stability needs them all at once. A nucleus is $\beta$-stable when both its $\beta^-$ and $\beta^+$ $Q$-values are negative, that is when it sits at the minimum of its isobaric mass parabola. This section builds the functional whose isobaric minima give that line and studies its symmetries.
 
 The [skein binding Lagrangian](#def:skein-binding-lagrangian) of a multi-nucleon link is derived in a remark from the categorical action. It supplies a Coulomb term but no asymmetry term, so [the stability-line proposition](#prop:beta-stability) is conditional on adding an asymmetry term of the semi-empirical shape; a remark discusses its derivation and limits. The two coefficients are assigned, and [neither is a product of hook quantum integers](#prop:coulomb-asymmetry-factors-not-hook-products), which closes one route to deriving them. With these coefficients [neutron excess raises the sensitivity of the asymmetry energy to $q$](#prop:neutron-excess-raises-q-sensitivity).

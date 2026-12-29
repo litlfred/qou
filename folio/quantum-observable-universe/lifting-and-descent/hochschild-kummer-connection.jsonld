@@ -19,9 +19,6 @@
     "papers/quantum-observable-universe/blocks/def-motivic-base-ring"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-quantum-characteristic-classes",
-  "cites": [
-    "references/yekutieli2010"
-  ],
   "tags": [
     "kummer",
     "hochschild",

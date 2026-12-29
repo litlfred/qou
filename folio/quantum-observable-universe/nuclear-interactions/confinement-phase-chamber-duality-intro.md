@@ -1,3 +1,5 @@
+This section uses [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement) and [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel).
+
 The selection results so far hold at a fixed $q$. This subsection asks how they depend on $q$, states the macroscopic cluster chamber, and proves that the selected optimum is stable and strongly dual.
 
 [The phase-stratification proposition](#prop:confinement-phase-stratification) proves that the confinement locus $\Omega(P)$ of a confined particle is open in $q > 1$ and that the active support is constant on a strictly complementary phase. A remark discusses the expected topology of $\Omega(P)$, [the phase-boundary conjecture](#conj:confinement-phase-boundaries) describes its walls, and a scope remark records that every confinement theorem holds on open strata only.

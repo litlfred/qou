@@ -22,10 +22,8 @@
     "papers/quantum-observable-universe/blocks/prf-alpha-em-specht-exclusion-and-two-loop-monotone"
   ],
   "cites": [
-    "references/dipper-james1986",
-    "references/jones1987",
-    "references/suslin1991",
-    "references/bloch2000"
+    "references/frame-robinson-thrall-1954",
+    "references/goncharov1995"
   ],
   "tags": [
     "alpha-em",

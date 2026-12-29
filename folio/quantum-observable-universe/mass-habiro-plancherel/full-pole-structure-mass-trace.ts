@@ -19,7 +19,7 @@ export default proposition({
     },
     { kind: "caveat", date: "2026-11-15", body: "The statement used to put tr_M(T_w) itself in the Habiro ring. That is false: tr_M(σ₁) = z = q³/(q²+1) and 1+q² vanishes at q = i. The Habiro expansion is of the cleared numerator (q²+1)^{n−1}·tr_M(T_w), which lies in ℤ[q^{±1}]. No number moves." },
     { kind: "note", date: "2026-12-11", body: "Lean: the formalisation (QOU/MassTheory/MarkovTracePoleStructure.lean) is over a commutative ring with the same $q$-data, with no archimedean specialisation; the earlier sibling file with a specialisation over $\\mathbb{R}$ is retired to fsh-guts." },
-    { kind: "note", date: "2026-11-24", body: "Bean qou-f13w: re-pointed the Habiro-ring definition citation to `habiro2004cyclotomic` (Publ. RIMS 40(4), 1127-1146, 2004) alongside `habiro2008` (Invent. Math. 171, 1-81, 2008) and anchored `jones1987` in prose; `habiro2004` remains registered as a legacy alias for Lean `-- Ref:` sites." },
+    { kind: "note", date: "2026-11-24", body: "Bean qou-f13w: re-pointed the Habiro-ring definition citation to `habiro2004cyclotomic` (Publ. RIMS 40(4), 1127-1146, 2004) alongside `habiro2008` (Invent. Math. 171, 1-81, 2008) and anchored `jones1987` in prose; the former alias key `habiro2004` was retired on 2026-12-29 (citation audit Q67); ring citations use `habiro2004cyclotomic`." },
   ],
   label: "prop:full-pole-structure-mass-trace",
   uses: ["thm:jones-markov-trace", "def:habiro-ring"],

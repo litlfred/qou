@@ -13,13 +13,7 @@ export default theorem({
     "thm:garside-amphichirality-and-strong-cp-vanishing",
     "thm:bring-genus-adams-cabling-three-generations",
   ],
-  cites: [
-    "garside1969",
-    "cabibbo1963",
-    "kobayashi-maskawa1973",
-    "jarlskog1985",
-    "bring1786",
-  ],
+  cites: ["garside1969", "cabibbo1963", "kobayashi-maskawa1973", "jarlskog1985", "edge1978", "braden-disney-hogg-2022"],
   computation: {
     engine: "mpmath",
     script:

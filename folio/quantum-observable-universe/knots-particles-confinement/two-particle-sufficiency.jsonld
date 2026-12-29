@@ -19,7 +19,9 @@
   "interprets": "papers/quantum-observable-universe/blocks/prop-pairwise-interaction-decomposition",
   "cites": [
     "references/kauffman1991",
-    "references/kleckner2013"
+    "references/kleckner2013",
+    "references/yang1967",
+    "references/zamolodchikov-zamolodchikov1979"
   ],
   "tags": [
     "braiding",

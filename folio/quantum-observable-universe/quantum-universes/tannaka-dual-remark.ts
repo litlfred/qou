@@ -6,5 +6,5 @@ export default remark({
   interprets: "def:tannaka-dual",
   uses: ["def:tannaka-dual"],
   tags: ["category-theory", "tannaka-krein", "gauge-group", "fibre-functor"],
-  cites: ["deligne1990"],
+  cites: ["saavedra-rivano1972", "deligne1990"],
 });

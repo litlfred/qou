@@ -22,7 +22,6 @@
     "papers/quantum-observable-universe/blocks/prf-pawlowski-leitner-inner-product"
   ],
   "cites": [
-    "references/leitnerpawloski2004",
     "references/okounkov-vershik1996",
     "references/kassel1995"
   ],

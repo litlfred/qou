@@ -7,7 +7,7 @@ export default definition({
   uses: ["def:quantum-universe"],
   defines: ["hochschild-homology"],
   foreshadows: ["def:chern-character", "rem:hkr-theorem", "rem:trace-ledger"],
-  cites: ["weibel1994"],
+  cites: ["weibel1994", "gerstenhaber1964"],
   tags: ["hochschild-homology", "homological-algebra", "trace", "cocenter"],
   authorNotes: [
     {

@@ -30,7 +30,7 @@ distinct multiplication tables are compatible with $e_0 = 1$ and $e_i^2 = -1$, a
 isomorphic as algebras but differing in which triples are quaternionic. Any statement
 that names a specific $e_i e_j = \pm e_k$ is convention-dependent and must carry this
 qualification; statements about $\mathbb{O}$ up to isomorphism, including
-$\mathrm{Aut}(\mathbb{O}) = G_2$, are not \cite{albuquerque-majid1999}.
+$\mathrm{Aut}(\mathbb{O}) = G_2$, are not \cite{baez2002}.
 
 **Base ring.** The product is realised over $\mathbb{Q}$ in exact rational
 arithmetic. Nothing archimedean is required: the structure constants are integers, and

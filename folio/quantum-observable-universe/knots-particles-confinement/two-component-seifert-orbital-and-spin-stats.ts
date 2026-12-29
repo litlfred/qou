@@ -36,9 +36,9 @@ export default theorem({
   cites: [
     "kassel2008",
     "bennequin1983",
+    "seifert1935",
     "reshetikhin-turaev1990",
     "kassel1995",
-    "morton-2001-skein-murphy",
   ],
   proofs: ["prf:two-component-seifert-orbital-and-spin-stats"],
   authorNotes: [

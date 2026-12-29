@@ -29,7 +29,7 @@ $$
 
 These are the cases $K = 4_1$ and $K = B_3$ of the
 [Kashaev–Murakami–Murakami volume conjecture](#conj:kashaev-volume-conjecture).
-Both limits are known: for $4_1$ by Andersen and Hansen \cite{andersen-hansen2006},
+Both limits are known: for $4_1$ by Ekholm, with the finer asymptotics by Andersen and Hansen \cite{andersen-hansen2006},
 for $B_3$ by Garoufalidis and Lê \cite{garoufalidis-le-2011} and by van der Veen
 \cite{vanderveen2008}. What is new here is the form of the proof.
 

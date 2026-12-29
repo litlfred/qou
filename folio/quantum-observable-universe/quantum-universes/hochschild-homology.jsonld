@@ -22,7 +22,8 @@
     "papers/quantum-observable-universe/blocks/rem-trace-ledger"
   ],
   "cites": [
-    "references/weibel1994"
+    "references/weibel1994",
+    "references/gerstenhaber1964"
   ],
   "tags": [
     "hochschild-homology",

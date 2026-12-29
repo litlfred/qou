@@ -28,7 +28,7 @@ and the higher c_k used for ppb-level fits were tuned against
 experiment (see conj:tau-M-asymptotic-rep-theory §Status). Only the
 a_m integrality is claimed here.
 
-Ref: [habiro2004] Habiro, "A unified Witten-Reshetikhin-Turaev invariant
+Ref: [habiro2008] Habiro, "A unified Witten-Reshetikhin-Turaev invariant
      for integral homology spheres", Invent. Math. 171 (2008), Thm 4.5:
      for a bottom knot T, J_T = sum_p a_p(T) sigma_p uniquely, with
      a_p(T) in Z[q, q^-1]. Rem 4.6 there: the string-knot form is the
@@ -86,10 +86,10 @@ noncomputable def HabiroExpansion.eval {R : Type*} [CommRing R]
 
     This faithfully states the md's "the series terminates (`M < ∞`)",
     replacing the prior placeholder `∃ M, True`.  (The source result is
-    [habiro2004] Thm 4.5, an expansion for a KNOT that is an infinite
+    [habiro2008] Thm 4.5, an expansion for a KNOT that is an infinite
     sum over p; it does not itself give a finite bound or cover links.
     Here we only record that the structure carries a finite bound.) -/
--- Ref: [habiro2004] Thm 4.5 (existence and uniqueness of the a_p)
+-- Ref: [habiro2008] Thm 4.5 (existence and uniqueness of the a_p)
 theorem habiro_terminates (h : HabiroExpansion) :
     (Finset.univ : Finset (Fin (h.M + 1))).card = h.M + 1 := by
   simp
@@ -144,7 +144,7 @@ theorem habiro_terminates (h : HabiroExpansion) :
     result stays in the image of `ℤ`, with the integer given by the
     ℤ-valued evaluation.  Over `ℚ[u]` coefficients the corresponding
     statement is false, which is the distinction the md is drawing. -/
--- Ref: [habiro2004] Thm 4.5 (a_p(T) in Z[q, q^-1])
+-- Ref: [habiro2008] Thm 4.5 (a_p(T) in Z[q, q^-1])
 -- Ref: [leitner2026] witness habiro-expansion-atomic-probe.witness.json
 theorem habiro_integral {R : Type*} [CommRing R]
     (h : HabiroExpansion) (m : Fin (h.M + 1)) (u₀ : ℤ) :
@@ -168,7 +168,7 @@ theorem habiro_integral {R : Type*} [CommRing R]
     `docs/audits/2026-05-28-mu-p-tension-substrate-floor.md`).  Only the
     determinacy/integrality/finiteness of the `a_m` is claimed.  Replaces the
     prior placeholder `True`. -/
--- Ref: [habiro2004] Thm 4.5 (a_p(T) in Z[q, q^-1])
+-- Ref: [habiro2008] Thm 4.5 (a_p(T) in Z[q, q^-1])
 theorem habiro_evaluation_determined {R : Type*} [CommRing R]
     (h₁ h₂ : HabiroExpansion) (u : R)
     (hM : h₁.M = h₂.M) (hc : HEq h₁.coeffs h₂.coeffs) :
@@ -221,7 +221,7 @@ opaque precisionLadderCoeff : ℕ → ℝ := fun _ => 0
 /-- Abstract Habiro Taylor coefficient: the exact Taylor coefficient,
     at substrate q₀, of the Habiro tr_M expansion. Opaque (its closed
     form is the open multi-block derivation). -/
--- Ref: [habiro2004] Thm 4.5 (a_p(T) in Z[q, q^-1])
+-- Ref: [habiro2008] Thm 4.5 (a_p(T) in Z[q, q^-1])
 opaque habiroTaylorCoeff : ℕ → ℝ := fun _ => 0
 
 /-- **§3b-cond bridge class.** Axiomatises the OPEN equivalence between

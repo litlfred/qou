@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "elshowk-paulos2013",
+  "type": "article-journal",
+  "title": "Bootstrapping Conformal Field Theories with the Extremal Functional Method",
+  "author": [
+    {
+      "family": "El-Showk",
+      "given": "Sheer"
+    },
+    {
+      "family": "Paulos",
+      "given": "Miguel F."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "111",
+  "issue": "24",
+  "page": "241601",
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevLett.111.241601",
+  "URL": "https://arxiv.org/abs/1211.2810",
+  "note": "arXiv:1211.2810. Bibliographic fields verified 2026-12-29 against the DOI record (OpenAlex) and the arXiv record."
+}

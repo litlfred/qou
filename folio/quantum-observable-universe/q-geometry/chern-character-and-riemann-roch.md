@@ -4,7 +4,7 @@ $$
   \operatorname{ch}(V) \;=\; r + c_1(V) \;\in\; H^0(M_0; \mathbb{Q}) \oplus H^2(M_0; \mathbb{Q}),
 $$
 
-with no higher terms because $M_0$ has real dimension two; integrating the degree-two part over $M_0$ gives $d$. The **Todd class** of the curve is $\operatorname{td}(M_0) = 1 + \tfrac{1}{2} c_1(TM_0)$, and $\int_{M_0} c_1(TM_0) = 2 - 2g$ is the Euler characteristic of the surface (Poincaré–Hopf). The Hirzebruch–Riemann–Roch theorem \cite{hartshorne-1977} computes the sheaf Euler characteristic of $V$ from these two classes:
+with no higher terms because $M_0$ has real dimension two; integrating the degree-two part over $M_0$ gives $d$. The **Todd class** of the curve is $\operatorname{td}(M_0) = 1 + \tfrac{1}{2} c_1(TM_0)$, and $\int_{M_0} c_1(TM_0) = 2 - 2g$ is the Euler characteristic of the surface (Poincaré–Hopf). The Hirzebruch–Riemann–Roch theorem \cite[App.~A, Thm.~4.1]{hartshorne-1977} computes the sheaf Euler characteristic of $V$ from these two classes:
 
 $$
   \chi(M_0, V) \;=\; h^0(M_0, V) - h^1(M_0, V) \;=\; \int_{M_0} \operatorname{ch}(V) \operatorname{td}(M_0) \;=\; d + r\,(1 - g).

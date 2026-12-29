@@ -4,7 +4,7 @@ $$
 $$
 at the [aether deformation parameter](#def:aether-parameter) $q \in R$, the following algebraic identities and ordered-ring bounds hold.
 
-1. *Two-pion $G$-parity selection, isoscalar conservation, and cross-ratio monotonicity.* Under $n$-pion $G$-parity $G(n\pi) = (-1)^n \in \mathbb{Z}$ \cite{siegert1937,miyazawa1951}, every even-pion state satisfies $G((2k)\pi) = +1 = G(J_\mu^{\mathrm{EM,IV}})$ and $G((2k)\pi) \neq -1 = G(A_\mu^{\mathrm{IV}})$. Replacing $G$ by $G + \delta G$ in $(M_p, M_n)$ while holding $G_{\mathrm{ax}} = G$ in $g_A(d, G_{\mathrm{ax}})$ preserves $M_p(S, G + \delta G) + M_n(S, G + \delta G) = M_p(S, G) + M_n(S, G) = 2S$ and satisfies
+1. *Two-pion $G$-parity selection, isoscalar conservation, and cross-ratio monotonicity.* Under $n$-pion $G$-parity $G(n\pi) = (-1)^n \in \mathbb{Z}$ \cite{lee-yang1956-gparity}, every even-pion state satisfies $G((2k)\pi) = +1 = G(J_\mu^{\mathrm{EM,IV}})$ and $G((2k)\pi) \neq -1 = G(A_\mu^{\mathrm{IV}})$. Replacing $G$ by $G + \delta G$ in $(M_p, M_n)$ while holding $G_{\mathrm{ax}} = G$ in $g_A(d, G_{\mathrm{ax}})$ preserves $M_p(S, G + \delta G) + M_n(S, G + \delta G) = M_p(S, G) + M_n(S, G) = 2S$ and satisfies
    $$
    M_p(1, G + \delta G)\,M_n(1, G) - M_p(1, G)\,M_n(1, G + \delta G) = 6\,\delta G .
    $$

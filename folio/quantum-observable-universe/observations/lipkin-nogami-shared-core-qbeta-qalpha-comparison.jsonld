@@ -33,10 +33,11 @@
     "references/nilsson1955",
     "references/strutinsky1967",
     "references/mayer1955",
-    "references/thomas1927",
     "references/nolen-schiffer1969",
     "references/davies-nix1976",
-    "references/froman1957"
+    "references/froman1957",
+    "references/thomas1927-tf",
+    "references/ame2020tables"
   ],
   "tags": [
     "lipkin-nogami",

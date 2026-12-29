@@ -15,7 +15,6 @@ export default conjecture({
   ],
   cites: [
     "martin-saleur1994",
-    "morrison-walker2012",
   ],
   computation: {
     engine: "mpmath",

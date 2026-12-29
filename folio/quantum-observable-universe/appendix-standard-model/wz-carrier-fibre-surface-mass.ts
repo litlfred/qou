@@ -11,7 +11,7 @@ export default conjecture({
     "ident:electroweak-higgs-torus-link-triplet",
     "prop:torus-link-t2n-genus",
   ],
-  cites: ["atiyah1988", "kassel2008", "turaev1994"],
+  cites: ["atiyah1988", "kassel2008", "turaev1994", "lickorish1997"],
   tags: [
     "appendix",
     "standard-model",

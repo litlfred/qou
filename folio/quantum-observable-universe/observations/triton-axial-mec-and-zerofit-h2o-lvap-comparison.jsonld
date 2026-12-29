@@ -25,7 +25,6 @@
     "references/baroni2016",
     "references/ericson-weise1988",
     "references/fujita-miyazawa1957",
-    "references/hall-post1967",
     "references/sirlin1967",
     "references/wilkinson1982",
     "references/slater1930",
@@ -37,7 +36,9 @@
     "references/ame2020",
     "references/codata2022",
     "references/pdg2024",
-    "references/ramirez-jimenez-etal2026"
+    "references/ramirez-jimenez-etal2026",
+    "references/ame2020tables",
+    "references/nubase2020"
   ],
   "tags": [
     "tritium",

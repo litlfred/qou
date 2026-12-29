@@ -32,7 +32,8 @@ numerator is $d^2 - 1$. The associated-Legendre order-ladder factor is
 $(n - \mu)(n + \mu + 1)$, and the toroidal harmonics — the separated
 eigenfunctions around a vortex ring \cite{lebedev1965} — are exactly the
 Legendre family at half-integer degree $\nu - \tfrac{1}{2}$
-\cite{whipple1917}. The proposition says the match between the two
+\cite{lebedev1965}, and Whipple's formula \cite{whipple1917} exchanges this
+degree with the order. The proposition says the match between the two
 structures admits no freedom: the degree shift $-\tfrac{1}{2}$ and the
 order $\tfrac{1}{2}$ are the unique solution.
 

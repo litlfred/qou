@@ -20,7 +20,7 @@ export default proposition({
     "thm:closed-braid-simplicial-volume",
     "prop:per-nucleon-shift-additive-linearity",
   ],
-  cites: ["inoue-kabaya2010", "frigerio-moraschini2021"],
+  cites: ["frigerio-moraschini2021", "thurston1978"],
   authorNotes: [
     { kind: "status", date: "2026-12-27", body: "Owner card tap 02:35:01Z 2026-12-27, verbatim option \"Restate and prove it\" on \"Restate the JSJ volume claim as a proved proposition about the branch mean?\". Restated from conj:jsj-decomposition-linearity (JSJ pieces, hyperbolic volume, assumed decomposition) to this proposition on the uniform branch mean of simplicial volume, proved in Lean by QOU.MassTheory.BranchMeanVolume.branch_mean_linkVol from MathlibExt.LinkVolume.linkVol_join. The axiom file QOU/BraidsAndKnots/LinearJSJVolume.lean is no longer referenced by this block and is left in place. Bean qou-jsjv." },
     { kind: "status", date: "2026-12-15", body: "Owner card tap 19:34:37Z 2026-12-15, verbatim option \"Add trace part, keep volume open\" on \"Restate the JSJ volume-linearity conjecture how?\" (thread \"Prove the nuclear pole-order pullbacks\"). Added the proved trace statement (the trace is a product over nucleons and bonds: Lean QOU.Mass.AtomTraceFactorisation.tr_atomWord, QOU.Mass.AtomTracePoleOrder) and the note that the production nucleon blocks contain averaged letters, so the atom word is not a braid. The volume claim stays a conjecture; bean qou-jsjv tracks it." },

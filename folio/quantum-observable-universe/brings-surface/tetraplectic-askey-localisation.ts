@@ -17,7 +17,7 @@ export default conjecture({
   title:
     "Local Askey-scheme approximation of the $S_5$-isotypic states on the Bring cone",
   uses: ["def:bring-cone-tetraplectic-structure"],
-  cites: ["askey1989qhermite", "foth2002"],
+  cites: ["foth2002", "koekoek-lesky-swarttouw2010"],
   tags: [
     "tetraplectic",
     "askey-scheme",

@@ -6,7 +6,7 @@ $$
   g_{(\mu\nu)} + g_{[\mu\nu]},
 $$
 
-with the symmetric part $g_{(\mu\nu)}$ carrying gravitation and the antisymmetric part $g_{[\mu\nu]}$ intended to carry the Maxwell field. The programme did not succeed: $g_{[\mu\nu]}$ never reproduced Maxwell's equations, and its modern descendant, Moffat's nonsymmetric gravitational theory \cite{moffat1995}, carries linearisation instabilities and ghost modes in the antisymmetric sector \cite{damour1993}.
+with the symmetric part $g_{(\mu\nu)}$ carrying gravitation and the antisymmetric part $g_{[\mu\nu]}$ intended to carry the Maxwell field. The programme did not succeed: $g_{[\mu\nu]}$ never reproduced Maxwell's equations, and the geometric nonsymmetric theories of this type, Einstein's included, violate ghost-freedom or degree-of-freedom continuity in the antisymmetric sector \cite{damour1993}; its modern descendant is Moffat's nonsymmetric gravitational theory \cite{moffat1995}.
 
 **Position of the QOU construction.**
 The QOU :refterm[aether]{#aether} carries a symmetric–antisymmetric decomposition with the same force assignment Einstein sought, but the decomposition is not carried by a metric. It is the eigenvalue decomposition of the braiding.

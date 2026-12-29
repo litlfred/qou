@@ -189,6 +189,6 @@ $$
   \approx 0.177 \text{ MeV}
 $$
 
-The measured ground-state $Q$-value is $\mathcal{Q}_{\mathrm{exp}} = 2.8228$ MeV \cite{ame2020}, so the error is $-94\%$. (The value $0.318$ MeV sometimes quoted is the endpoint of the dominant $\beta^-$ branch to an excited level of ${}^{60}$Ni, not the $Q$-value.)
+The measured ground-state $Q$-value is $\mathcal{Q}_{\mathrm{exp}} = 2.8228$ MeV \cite{ame2020tables}, so the error is $-94\%$. (The value $0.318$ MeV sometimes quoted is the endpoint of the dominant $\beta^-$ branch to an excited level of ${}^{60}$Ni, not the $Q$-value.)
 
 **Coverage.** The algorithm produces a definite number from $q$ and the observed magic numbers for any $(Z, N)$. Where the converting neutron leaves a completely filled shell (parent $N$ magic, as for ${}^{14}$C and ${}^{137}$Cs), the fourth case of the [corollary](#cor:spectral-decomposition-qvalue) is degenerate, so the number there is not backed by the corollary. The $-94\%$ error for ${}^{60}$Co shows that the shell correction (Step 4) and the bare term do not capture the structure. The conjectures (C1)–(C3) require verification. The magic number derivation (C1) from $q$ remains the key open problem.

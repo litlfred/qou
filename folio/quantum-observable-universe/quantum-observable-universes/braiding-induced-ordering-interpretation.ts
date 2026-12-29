@@ -22,6 +22,7 @@ export default remark({
     "garside1969",
     "kassel2008",
     "piron1976",
+    "finster2016-continuum-limit",
   ],
   tags: ["braiding", "arrow-of-time", "temporal", "reeb", "cpt"],
   authorNotes: [
