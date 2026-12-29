@@ -1,7 +1,7 @@
 # Results: two restatements of adelic least action (issue #21641, bean qou-0fgy)
 
-Preregistration: `PREREGISTRATION-restatements.md` (commit 1d4ff19927, made before the producer first
-ran). Producer: `adelic_restatements_probe.py`. Witness: `adelic-restatements.witness.json`. All
+Preregistration: `PREREGISTRATION-restatements.md`, committed before the producer first ran (local commit
+1d4ff19927; after the rebase onto main it is 9abe556333, with the file unchanged). Producer: `adelic_restatements_probe.py`. Witness: `adelic-restatements.witness.json`. All
 arithmetic is exact.
 
 ## Verdicts
