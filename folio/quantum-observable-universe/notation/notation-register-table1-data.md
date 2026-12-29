@@ -5,3 +5,6 @@
 | Representation-category constructor | roman, like $\mathrm{End}$ and $\mathrm{Hom}$ | $\mathrm{Rep}(\mathrm{SU}_q(2))$ |
 | :refterm[Vacuum monoid]{#vacuum-monoid} / :refterm[vacuum ring]{#vacuum-ring} of closed diagrams | roman, written out | $\mathrm{End}_{\mathbf{C}}(\mathbf{1})$ (never $E_0$, which is the hadronic energy scale); categorical trace $\operatorname{tr}(f)$ and dimension $d_X = \operatorname{tr}(\mathrm{id}_X)$ in it. |
 | Lie algebras | fraktur lc | $\mathfrak{su}(2)$, $\mathfrak{g}$ |
+| Time operator | plain italic | $T_X \colon X \to X$ — one turn of $X$, called the twist in the literature; $T_X^{n}$ is $n$ turns of the :refterm[clock]{#categorical-clock}. When it is a scalar, that scalar is the twist of $X$, written $\theta$ with the label of $X$. Distinct from the torus knots $T(p,q)$ and from time reversal. |
+| Double braiding (:refterm[meeting time]{#meeting-time}) | plain italic | $M_{X,Y} = \beta_{Y,X} \circ \beta_{X,Y}$, so that $T_{X \otimes Y} = M_{X,Y} \circ (T_X \otimes T_Y)$. |
+| :refterm[Time difference]{#time-difference} | plain italic + sub | $d_T(P) = T_Y \circ P - P$ for a process $P \colon X \to Y$. A plain $\mathrm{d}$ is a differential with values in one-forms. |

@@ -14,14 +14,18 @@
   "kind": "remark",
   "title": "Independence of the QU axioms",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-quantum-universe"
+    "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/prop-categorical-time-calculus",
+    "papers/quantum-observable-universe/blocks/rem-haar-integral-hypotheses"
+  ],
+  "foreshadows": [
+    "papers/quantum-observable-universe/blocks/prop-strands-determine-aether",
+    "papers/quantum-observable-universe/blocks/prop-quantum-universe-exists",
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-universal-frame"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-quantum-universe",
   "cites": [
-    "references/deligne1990",
-    "references/deligne2002-categories-tensorielles",
-    "references/woronowicz1988",
-    "references/woronowicz1989"
+    "references/woronowicz1988"
   ],
   "tags": [
     "axiom-independence",

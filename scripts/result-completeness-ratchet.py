@@ -60,6 +60,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FOLIO = ROOT / "folio"
+sys.path.insert(0, str(ROOT / "scripts/lib"))
+import mathlib_contrib_src as CONTRIB  # noqa: E402
 BASE = ROOT / "docs/audits/result-completeness-baseline.json"
 
 PROVABLE = ("theorem", "lemma", "proposition", "corollary")
@@ -140,6 +142,16 @@ class LeanIndex:
             for n in NAMESPACE_RE.findall(t):
                 ns.update(n.split("."))
             ns.update(f.with_suffix("").relative_to(FOLIO).parts)
+            for d in DECL_RE.findall(t):
+                parts = d.split(".")
+                self.by_last.setdefault(parts[-1], []).append((ns | set(parts[:-1]), d))
+        # Modules moved to MathlibContrib (epic qou-tcvs) leave only an import shim here.
+        for mod, f in CONTRIB.modules(ROOT).items():
+            self.modules.add(mod)
+            t = f.read_text(errors="ignore")
+            ns = set(mod.split("."))
+            for n in NAMESPACE_RE.findall(t):
+                ns.update(n.split("."))
             for d in DECL_RE.findall(t):
                 parts = d.split(".")
                 self.by_last.setdefault(parts[-1], []).append((ns | set(parts[:-1]), d))

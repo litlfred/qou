@@ -644,6 +644,38 @@
         "reviewed_at": "2026-12-22T16:38:36.354Z",
         "reviewed_sha": "63191e01e9c280664670a65a72d6d838552c2d84",
         "notes": "Independent agreement review on main 63191e01e9 (the reviewer wrote neither the block nor the Lean). Only change since the last pass: (C, A, tau) became (C, A). frobenius_relation_monoidal holds in any monoidal category for an associative mu and any copairing gamma, with Delta_mu defined by the displayed formula, so it covers the statement. Recompiled: no error, no sorry, axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "b230d9de3803",
+          "ts": "64ed599e9abc",
+          "lean": "320bf78eb916",
+          "lean_statement": "8ca6582a6a58"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f12f8bd19f3a13a7700af8e538166344e7a47e0b",
+        "evidence": "Independent review 2026-12-29 (read-only subagent, own calculation, Lean statement read): the hypothesis that ∫ab is perfect on A is now explicit, as the copairing in Lean's FrobeniusCopairingData is; proof passed."
+      },
+      {
+        "field_hash": {
+          "md": "ee2cdf6c19c6",
+          "ts": "64ed599e9abc",
+          "lean": "320bf78eb916",
+          "lean_statement": "8ca6582a6a58"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "dd70c4a92850f6e686ab1f0a3f498aec3e83df92",
+        "evidence": "Independent review 2026-12-29 (separate reviewing agent, sources read, not compiled by it): PASS. frobenius_relation_monoidal proves the displayed relation from associativity alone; the transpose description is cited."
       }
     ],
     "proof-rater-strategy-clarity": [

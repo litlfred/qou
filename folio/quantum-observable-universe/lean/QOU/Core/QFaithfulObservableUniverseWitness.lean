@@ -2394,7 +2394,7 @@ lemma detVC_antisym (u : Rˣ) :
   refine forall_fin2 ?_ ?_ <;> refine forall_fin2 ?_ ?_ <;>
     simp [wtV, lorentzForm, eb]
 
-/-! ### The coform and the vacuum algebra (condition 3(b)) -/
+/-! ### The coform and the vacuum algebra (axiom N0) -/
 
 /-- The coform `η = e₁ ⊗ e₀ − e₀ ⊗ e₁ : R → V ⊗ V`, adjoint to `detVL`. -/
 noncomputable def coformVL : R →ₗ[R] (Fin 2 → R) ⊗[R] (Fin 2 → R) :=
@@ -2596,7 +2596,7 @@ theorem braiding_not_symmetric_on_Vf {R : Type w} [CommRing R] (u : Rˣ)
   rw [smul_eq_mul, hsq] at heval
   exact hq2 heval
 
-/-- **Two-strand chirality of the finite model** (condition 5): for `u ^ 2 ≠ 1` the transcribed
+/-- **Two-strand chirality of the finite model** (axiom W3): for `u ^ 2 ≠ 1` the transcribed
 braiding on `V ⊗ V` differs from its inverse. -/
 theorem unitQOU_twoStrandChiral (R : Type w) [CommRing R] [IsNoetherianRing R] [Nontrivial R] (u : Rˣ)
     (hu : (u : R) ^ 2 ≠ 1) : (unitQOU R u).TwoStrandChiral := by
@@ -2842,7 +2842,7 @@ namespace QOU.Core
 
 /-- **Existence of a quantum observable universe.**  Over a commutative Noetherian ring `R` with a
 unit `q` such that `q ^ 2 ≠ 1`, the model `QOU.QFaithfulWitness.unitQOU R q` is a quantum observable
-universe with twist `q` on its fundamental object, and it is two-strand chiral (condition 5).
+universe with twist `q` on its fundamental object, and it is two-strand chiral (axiom W3).
 The model with an invariant Haar integral is `QOU.GroupAlgebraObservableUniverse.exists_qouModel`. -/
 theorem QuantumObservableUniverse.exists_instance
     (R : Type w) [CommRing R] [IsNoetherianRing R] (q : Rˣ) (hq : (q : R) ^ 2 ≠ 1) :

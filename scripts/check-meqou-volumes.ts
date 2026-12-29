@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 /**
  * Check the volume map against the paper (owner rulings 2026-11-28 and
- * 2026-12-18: front matter, then Volumes I Mechanics, II Elements, III
+ * 2026-12-18: front matter, then Volumes I Mechanics, II The Standard Model and Matter, III
  * Empirics).
  *
  *   bun scripts/check-meqou-volumes.ts            # report

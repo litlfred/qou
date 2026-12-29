@@ -22,7 +22,7 @@ On $a = t_X(\psi, x)$ the two sides of cocentrality are $\varphi(a_{(1)}) a_{(2)
 
 A natural endomorphism $\eta$ of $\mathrm{Id}_{\mathbf{C}}$ gives the natural endomorphism $(\tau(\eta_X))_X$ of $\tau$. Every $\tau(f)$ is a comodule map by (1), so the corresponding functional is cocentral. Conversely, let $\varphi$ be cocentral and suppose that $\mathbf{C}$ is recovered from its comodules. Then $\varphi_X = \tau(\eta_X)$ for a unique $\eta_X$. For $f \colon X \to Y$ the morphisms $\eta_Y f$ and $f \eta_X$ have the same image under $\tau$, because $(\varphi_X)$ is natural, so they are equal and $\eta$ is natural.
 
-**Item 2.** Let $\tau_\theta$ be the functional of $(\tau(\theta_X))_X$. It is cocentral by item 1. Convolution is composition, so the functional of $\theta^{-1}$ is its inverse.
+**Item 2.** Let $\tau_T$ be the functional of $(\tau(T_X))_X$. It is cocentral by item 1. Convolution is composition, so the functional of $T^{-1}$ is its inverse.
 
 **The universal form.** Formula (2) has a version for two strands. A functional $\Phi$ on $A_\tau \otimes A_\tau$ defines the operators $\Phi_{X,Y}$ on $\tau(X) \otimes \tau(Y)$ with
 $$(\psi \otimes \varphi)(\Phi_{X,Y}(x \otimes y)) = \Phi(t_X(\psi, x) \otimes t_Y(\varphi, y)) .$$
@@ -33,14 +33,14 @@ As before, $\Phi$ is determined by these operators, every natural family arises,
 
 **Item 3.** Compare three functionals on $A_\tau \otimes A_\tau$ with their operators on $\tau(X) \otimes \tau(Y) = \tau(X \otimes Y)$.
 
-- The functional $a \otimes b \mapsto \tau_\theta(ab)$ belongs to $\tau(\theta_{X \otimes Y})$, by the definition of the product.
-- The functional $a \otimes b \mapsto \tau_\theta(a)\, \tau_\theta(b)$ belongs to $\tau(\theta_X) \otimes \tau(\theta_Y)$.
+- The functional $a \otimes b \mapsto \tau_T(ab)$ belongs to $\tau(T_{X \otimes Y})$, by the definition of the product.
+- The functional $a \otimes b \mapsto \tau_T(a)\, \tau_T(b)$ belongs to $\tau(T_X) \otimes \tau(T_Y)$.
 - The form $r$ belongs to $P\, c_{X,Y}$, and $r_{21}(a, b) = r(b, a)$ belongs to $c_{Y,X}\, P$. So $r_{21} * r$ belongs to $c_{Y,X}\, P\, P\, c_{X,Y} = c_{Y,X}\, c_{X,Y}$.
 
-Hence $\tau_\theta(ab) = \bigl(r_{21} * r * (\tau_\theta \otimes \tau_\theta)\bigr)(a, b)$ for all $a$, $b$ exactly when $\tau(\theta_{X \otimes Y}) = \tau(c_{Y,X} c_{X,Y}(\theta_X \otimes \theta_Y))$ for all $X$, $Y$. Written out with the coproduct this is the displayed formula.
+Hence $\tau_T(ab) = \bigl(r_{21} * r * (\tau_T \otimes \tau_T)\bigr)(a, b)$ for all $a$, $b$ exactly when $\tau(T_{X \otimes Y}) = \tau(c_{Y,X} c_{X,Y}(T_X \otimes T_Y))$ for all $X$, $Y$. Written out with the coproduct this is the displayed formula.
 
-For duality, the definition of $S$ and (2) give $\tau_\theta(S\, t_X(\psi, x)) = \langle \tau(\theta_{X^{*}}) \psi, x \rangle$, while $\tau_\theta(t_X(\psi, x)) = \psi(\tau(\theta_X) x)$. The two agree for all $\psi$ and $x$ exactly when $\tau(\theta_{X^{*}})$ is the transpose of $\tau(\theta_X)$, which is $\tau((\theta_X)^{*})$. If $\tau$ is faithful, both equations hold already in $\mathbf{C}$.
+For duality, the definition of $S$ and (2) give $\tau_T(S\, t_X(\psi, x)) = \langle \tau(T_{X^{*}}) \psi, x \rangle$, while $\tau_T(t_X(\psi, x)) = \psi(\tau(T_X) x)$. The two agree for all $\psi$ and $x$ exactly when $\tau(T_{X^{*}})$ is the transpose of $\tau(T_X)$, which is $\tau((T_X)^{*})$. If $\tau$ is faithful, both equations hold already in $\mathbf{C}$.
 
-**Item 4.** The functionals $\tau_\theta$ and $\langle \cdot, w \rangle$ define the same operators on every $\tau(X)$, so they are equal by (2). A pairing of Hopf algebras sends the product of $U$ to convolution and the coproduct of $U$ to the product of $A_\tau$. So $\tau_\theta(ab) = \langle a \otimes b, \Delta(w) \rangle$, and $r_{21} * r * (\tau_\theta \otimes \tau_\theta)$ is the pairing with $\mathcal{R}_{21} \mathcal{R}\,(w \otimes w)$. The balancing formula of item 3 therefore says that $\Delta(w)$ and $\mathcal{R}_{21} \mathcal{R}\,(w \otimes w)$ define the same functional. In the same way $\tau_\theta \circ S = \langle \cdot, S(w) \rangle$, which gives duality.
+**Item 4.** The functionals $\tau_T$ and $\langle \cdot, w \rangle$ define the same operators on every $\tau(X)$, so they are equal by (2). A pairing of Hopf algebras sends the product of $U$ to convolution and the coproduct of $U$ to the product of $A_\tau$. So $\tau_T(ab) = \langle a \otimes b, \Delta(w) \rangle$, and $r_{21} * r * (\tau_T \otimes \tau_T)$ is the pairing with $\mathcal{R}_{21} \mathcal{R}\,(w \otimes w)$. The balancing formula of item 3 therefore says that $\Delta(w)$ and $\mathcal{R}_{21} \mathcal{R}\,(w \otimes w)$ define the same functional. In the same way $\tau_T \circ S = \langle \cdot, S(w) \rangle$, which gives duality.
 
 *The convention.* If $w$ is invertible, the two identities hold in $U$ and $\mathcal{R}$ is a universal $R$-matrix of $U$, then $\mathcal{R}_{21}\mathcal{R}$ commutes with every coproduct, so it commutes with $\Delta(w)$ and hence with $w \otimes w$. For $v = w^{-1}$ the two identities become $\Delta(v) = (\mathcal{R}_{21} \mathcal{R})^{-1}(v \otimes v)$ and $S(v) = v$, which are the conditions on a ribbon element in \cite{kassel1995}. $\square$

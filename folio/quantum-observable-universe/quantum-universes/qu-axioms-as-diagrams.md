@@ -1,4 +1,36 @@
-Strings run from bottom to top and the tensor product runs from left to right. A cap is the evaluation $\mathrm{ev}\colon V\otimes V^{*}\to \mathbf 1$ and a cup is the coevaluation $\mathrm{coev}\colon \mathbf 1\to V^{*}\otimes V$.
+Strings run from bottom to top and the tensor product runs from left to right. A cap is the evaluation $\mathrm{ev}\colon V\otimes V^{*}\to \varnothing$ and a cup is the coevaluation $\mathrm{coev}\colon \varnothing\to V^{*}\otimes V$.
+
+**The time axiom.** Two strands that turn together turn once each and go once around each other.
+
+```tex
+\begin{tikzcd}[column sep=5em]
+X\otimes Y \arrow[r,"T_X\otimes T_Y"] \arrow[rr,bend right=25,"T_{X\otimes Y}"'] & X\otimes Y \arrow[r,"\beta_{Y{,}X}\circ\beta_{X{,}Y}"] & X\otimes Y
+\end{tikzcd}
+```
+
+**The frame axiom** is the naturality square in the [definition](#def:quantum-universe), together with its universality.
+
+**Exchange and time.** The cap on the left is a pairing $f(ab)$ of two elements of the aether, for example $\int ab$. Exchanging the two strands costs one turn $T$, which [follows from the axioms](#prop:strands-determine-aether). The cap on the right pairs a strand with its antiparticle. That a turn slides from one leg to the other is part of [axiom W0](#def:quantum-observable-universe).
+
+```tex
+\begin{tikzpicture}[scale=0.9, line width=1.2pt, line cap=round]
+  \draw (1,.6) .. controls (1,1.1) and (0,1.1) .. (0,1.6);
+  \draw[white, line width=5pt] (0,.6) .. controls (0,1.1) and (1,1.1) .. (1,1.6);
+  \draw (0,.6) .. controls (0,1.1) and (1,1.1) .. (1,1.6);
+  \draw (0,1.6) arc[start angle=180,end angle=0,radius=.5];
+  \draw (0,-.2) -- (0,.6); \draw (1,-.2) -- (1,.6);
+  \node[draw,fill=white,inner sep=2pt] at (1,.3) {$T$};
+  \node at (1.8,.9) {$=$};
+  \draw (2.6,-.2) -- (2.6,1.6) arc[start angle=180,end angle=0,radius=.5] -- (3.6,-.2);
+  \begin{scope}[xshift=6cm]
+  \draw (0,-.2) -- (0,1.6) arc[start angle=180,end angle=0,radius=.5] -- (1,-.2);
+  \node[draw,fill=white,inner sep=2pt] at (0,.7) {$T$};
+  \node at (1.8,.9) {$=$};
+  \draw (2.6,-.2) -- (2.6,1.6) arc[start angle=180,end angle=0,radius=.5] -- (3.6,-.2);
+  \node[draw,fill=white,inner sep=2pt] at (3.6,.7) {$T$};
+  \end{scope}
+\end{tikzpicture}
+```
 
 **Rigidity.** The only axiom of duality is the snake (zigzag) equation: bending a string up, over and down gives the identity.
 
@@ -34,7 +66,7 @@ Strings run from bottom to top and the tensor product runs from left to right. A
 
 **The loop value.** With $e=\text{cup}\circ\text{cap}$ and $\sigma=\lambda\cdot\mathrm{id}-e$, the quadratic skein relation is equivalent to the loop relation $e^{2}=\delta\,e$, where $\delta=\lambda+\lambda^{-1}$ is the value of a closed loop, the categorical dimension of $V$.
 
-**Kink.** A positive kink on a closed strand is the twist $\theta=\lambda^{N}$ for $\sigma$ normalised with eigenvalues $\lambda,-\lambda^{-1}$ on $V^{\otimes 2}=\mathrm{Sym}^2\oplus\mathrm{Alt}^2$, and the loop value is $[N]$. So the Markov stabilisation factor is $z_N=\theta/[N]=\lambda^{N}/[N]$ and $z_N-h=\lambda^{-N}/[N]$. Both kink identities are conditional on the decomposition $V^{\otimes 2}=\mathrm{Sym}^2\oplus\mathrm{Alt}^2$.
+**Kink.** A positive kink on a closed strand is one turn of time, $T=\lambda^{N}$ for $\sigma$ normalised with eigenvalues $\lambda,-\lambda^{-1}$ on $V^{\otimes 2}=\mathrm{Sym}^2\oplus\mathrm{Alt}^2$, and the loop value is $[N]$. So the Markov stabilisation factor is $z_N=T/[N]=\lambda^{N}/[N]$ and $z_N-h=\lambda^{-N}/[N]$. Both kink identities are conditional on the decomposition $V^{\otimes 2}=\mathrm{Sym}^2\oplus\mathrm{Alt}^2$.
 
 **Naturality of the braiding.**
 
@@ -45,12 +77,12 @@ X'\otimes Y' \arrow[r,"c_{X'{,}Y'}"'] & Y'\otimes X'
 \end{tikzcd}
 ```
 
-**The Frobenius law** for the Frobenius--Hopf object $A$: $\Delta\circ m=(m\otimes 1)\circ(1\otimes\Delta)$.
+**The Frobenius law.** Where the pairing $\int ab$ is perfect on $A$, it turns the product $m$ into a second coproduct $\Delta_m$ ([Frobenius relation](#prop:frobenius-relation)), and $\Delta_m\circ m=(m\otimes 1)\circ(1\otimes\Delta_m)$. This is not the coproduct $\Delta$ of the Hopf object.
 
 ```tex
 \begin{tikzcd}
-A\otimes A \arrow[r,"1\otimes\Delta"] \arrow[d,"m"'] & A\otimes A\otimes A \arrow[d,"m\otimes 1"] \\
-A \arrow[r,"\Delta"'] & A\otimes A
+A\otimes A \arrow[r,"1\otimes\Delta_m"] \arrow[d,"m"'] & A\otimes A\otimes A \arrow[d,"m\otimes 1"] \\
+A \arrow[r,"\Delta_m"'] & A\otimes A
 \end{tikzcd}
 ```
 
@@ -63,7 +95,7 @@ A \arrow[r,"\Delta"'] & A\otimes A
 \end{tikzcd}
 ```
 
-**Schur--Weyl as Hom-duals.** Rigidity bends $\mathrm{End}(V^{\otimes n})$ to $\mathrm{Hom}(\mathbf 1,V^{\otimes 2n})$, which is spanned by cup and cap diagrams. For a rank-two generator these generate the Temperley--Lieb algebra $\mathrm{TL}_n([2])$, and the Jones--Wenzl projectors $P_k$ cut out the simple objects. The Pieri step $\tau(P_{k+1})=\tau(P_k)-\tau(P_k')$ and the rank recurrence $r_{k+2}+r_k=n\,r_{k+1}$ are conditional on the Wenzl partial-trace identity.
+**Schur--Weyl as Hom-duals.** Rigidity bends $\mathrm{End}(V^{\otimes n})$ to $\mathrm{Hom}(\varnothing,V^{\otimes 2n})$, which is spanned by cup and cap diagrams. For a rank-two generator these generate the Temperley--Lieb algebra $\mathrm{TL}_n([2])$, and the Jones--Wenzl projectors $P_k$ cut out the simple objects. The Pieri step $\tau(P_{k+1})=\tau(P_k)-\tau(P_k')$ and the rank recurrence $r_{k+2}+r_k=n\,r_{k+1}$ are conditional on the Wenzl partial-trace identity.
 
 **The antipode.** The antipode $S$ of the Hopf structure satisfies $m\circ(S\otimes 1)\circ\Delta=\eta\circ\varepsilon$.
 
@@ -82,13 +114,13 @@ A \arrow[r,"\Delta"'] & A\otimes A
 \end{tikzpicture}
 ```
 
-**Markov stabilisation.** The closure $\hat\beta$ joins each top strand to the bottom strand around the right. Stabilisation adds a strand and one crossing: $\widehat{(\beta\otimes 1)\sigma_n}$ has the same closure as $\hat\beta$ up to a kink, so $\mathrm{tr}_M(\beta\sigma_n)=z\,\mathrm{tr}_M(\beta)$. The kink is the twist $\theta$ and the free strand is the loop value $[N]$, so $z_N=\theta/[N]$ (see above).
+**Markov stabilisation.** The closure $\hat\beta$ joins each top strand to the bottom strand around the right. Stabilisation adds a strand and one crossing: $\widehat{(\beta\otimes 1)\sigma_n}$ has the same closure as $\hat\beta$ up to a kink, so $\mathrm{tr}_M(\beta\sigma_n)=z\,\mathrm{tr}_M(\beta)$. The kink is one turn $T$ and the free strand is the loop value $[N]$, so $z_N=T/[N]$ (see above).
 
 ```tex
 \begin{tikzpicture}[scale=0.9, line width=1.2pt, line cap=round]
   \draw (0,0) .. controls (0,.8) and (1.6,.4) .. (1.6,1.2) .. controls (1.6,1.9) and (.9,1.9) .. (.9,1.3)
         .. controls (.9,.9) and (1.5,.8) .. (1.6,.6);
-  \node at (2.4,.8) {$=\;\theta$};
+  \node at (2.4,.8) {$=\;T$};
   \draw (3.6,0) -- (3.6,1.6);
 \end{tikzpicture}
 ```
@@ -109,4 +141,4 @@ A \arrow[r,"\Delta"'] & A\otimes A
 \end{tikzpicture}
 ```
 
-The Pieri step is conditional, as stated above; the rank recurrence holds for every rank.
+The Pieri step and the rank recurrence are conditional, as stated above; the recurrence has the same form for every rank $n$.

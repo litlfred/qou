@@ -64,7 +64,7 @@ alternating cube is one-dimensional exactly at rank `3`.
   formalised — Mathlib has no exterior-power-of-an-object API to state it
   against.  Every declaration below is about `Nat.choose`, and none of them
   silently upgrades to an object-level claim.
-* anything about **which** degree the axioms supply.  Condition 5 of
+* anything about **which** degree the axioms supply.  Axiom W2 of
   `def:quantum-observable-universe` names `Λ²`.  Whether axioms 1–4 supply a
   second volume form of another degree — the natural candidate being the
   measurability axiom's `c₁(Ad(A)) = 0`, which in the usual reading *is* the

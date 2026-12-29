@@ -4,7 +4,7 @@ import Mathlib.Algebra.Module.Basic
 /-!
 # Equivariance forces the Wigner target out of `HH²` of the base
 
-The Wigner axiom (`conj:wigner-axiom`, clause W2) realises the generator of the
+The Wigner–Euler conjecture (`conj:wigner-axiom`, clause E2) realises the generator of the
 observable line by a class whose archimedean image is the Euler class
 `e(TM₀) ∈ H²(M₀; k)`. The question this file settles is *why the target is the
 degree-two cohomology of the base and not the degree-two Hochschild cohomology*

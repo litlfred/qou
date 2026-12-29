@@ -133,6 +133,9 @@ export default chapter({
       blocks: [
         "baryon-multiplets-intro",
         "flavoured-quantum-observable-universe",
+        "volume-form-degree-bound",
+        "volume-form-degree-bound-proof",
+        "volume-form-degree-scope",
         "sym2-gate-three-dim-object",
         "sym2-gate-three-dim-object-proof",
         "sym2-gate-self-dual-scope",
