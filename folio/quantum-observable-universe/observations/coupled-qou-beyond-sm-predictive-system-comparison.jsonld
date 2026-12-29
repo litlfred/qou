@@ -23,12 +23,13 @@
     "references/pendleton-ross1981",
     "references/chetyrkin-kniehl-steinhauser1997",
     "references/antusch-drees-kersten-lindner-ratz2001",
-    "references/thomas1927",
     "references/froman1957",
     "references/pdg2024",
     "references/esteban-nufit2024",
     "references/ame2020",
-    "references/nubase2020"
+    "references/nubase2020",
+    "references/thomas1927-tf",
+    "references/ame2020tables"
   ],
   "tags": [
     "benchmarks",

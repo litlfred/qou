@@ -21,7 +21,6 @@ export default remark({
     "wigner1937",
     "cottingham1963",
     "walker-loud-carlson-miller2012",
-    "thomas1927",
     "nilsson1955",
     "strutinsky1967",
     "gallagher-moszkowski1958",
@@ -32,6 +31,8 @@ export default remark({
     "davies-nix1976",
     "nolen-schiffer1969",
     "froman1957",
+    "thomas1927-tf",
+    "ame2020tables",
   ],
   computation: {
     engine: "mpmath",

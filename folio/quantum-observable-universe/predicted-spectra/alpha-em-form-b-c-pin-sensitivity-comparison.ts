@@ -12,8 +12,6 @@ export default remark({
   cites: [
     "dipper-james1986",
     "jones1987",
-    "suslin1991",
-    "bloch2000",
     "codata2022",
   ],
   computation: {

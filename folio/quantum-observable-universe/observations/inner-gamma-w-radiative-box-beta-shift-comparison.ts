@@ -22,6 +22,7 @@ export default remark({
     "cirigliano-et-al2022",
     "hardy-towner2020",
     "ame2020",
+    "ame2020tables",
   ],
   computation: {
     engine: "mpmath",

@@ -9,7 +9,7 @@ At the proton-anchored modulus $q_0 \approx {{ qou.computations.probes.borromean
 $$
 \Delta\mathfrak{m}_{\mathrm{strong}} := R_{\mathrm{Bor}}^{(4)}(q_0)\,\mathfrak{m}_p \approx +{{ qou.computations.probes.borromean-diquark-quadrupole-split-probe.data.borromean_diquark_quadrupole_split.delta_m_strong_diquark_MeV | precision: 6 }}\;\text{MeV}, \qquad \Delta\mathfrak{m}_{\mathrm{quad}} := (q_0^{-1/2} - 1)R_{\mathrm{Bor}}^{(4)}(q_0)\,\mathfrak{m}_p \approx {{ qou.computations.probes.borromean-diquark-quadrupole-split-probe.data.borromean_diquark_quadrupole_split.delta_m_quadrupole_shift_MeV | precision: 5 }}\;\text{MeV},
 $$
-reflecting the cleared negative pairwise and self-charge contrast $(-3)$ between neutron $(ddu)$ and proton $(uud)$ established in Item 3 and mirroring the positive-strong versus negative-electromagnetic competition established in continuum lattice QCD+QED \cite{borsanyi-et-al-2015,cottingham1963}.
+reflecting the cleared negative pairwise and self-charge contrast $(-3)$ between neutron $(ddu)$ and proton $(uud)$ established in Item 3 and mirroring the positive-strong versus negative-electromagnetic competition established in continuum lattice QCD+QED \cite{borsanyi-et-al-2015} and by the Cottingham formula \cite{cottingham1963}.
 
 **Empirical comparison against CODATA 2022 and conditional relation to the nucleon split scale**
 
