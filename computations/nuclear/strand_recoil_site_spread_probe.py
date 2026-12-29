@@ -10,7 +10,7 @@ every A. Arms R_full (3/2) m E0 and R_kin (3/4) m E0, subtracted from B at every
 
 Site spread: G = K^{-1/2} by Denman-Beavers in 240-bit arb. Per bond, per-component relative variance
 sigma^2 = (hbar c)^2/(2 M c^2 E0) (G_aa + G_bb - 2 G_ab). Bond factor f = <exp(-(|d e + u| - d)/lam)>
-over the 3-D Rice density, in closed form (erfc), checked once against quadrature. Nucleus factor =
+over the 3-D Rice density, in closed form (erfc), checked against its second-order limit. Nucleus factor =
 mean over bonds; dB = (f - 1) B_model. Two corpus bond readings (lam = lbar_pi/2, lbar_pi), d = 1.5 lbar_pi.
 No parameter is chosen against data.
 """
@@ -97,14 +97,6 @@ def bond_factor(d: mp.mpf, lam: mp.mpf, s2: mp.mpf) -> mp.mpf:
     return mp.exp(d / lam) * (inner(d) - inner(-d)) / (d * s * mp.sqrt(2 * mp.pi))
 
 
-def bond_factor_quad(d, lam, s2):
-    s = mp.sqrt(s2)
-
-    def dens(r):
-        return r / (d * s * mp.sqrt(2 * mp.pi)) * (mp.exp(-(r - d) ** 2 / (2 * s2)) - mp.exp(-(r + d) ** 2 / (2 * s2)))
-    return mp.quad(lambda r: mp.exp(-(r - d) / lam) * dens(r), [0, d, d + 20 * s, mp.inf])
-
-
 def main() -> int:
     t0 = time.monotonic_ns()
     set_compute_dps(60)
@@ -144,10 +136,12 @@ def main() -> int:
     d = mp.mpf(3) / 2 * lbar
     lams = {"B1": lbar / 2, "B2": lbar}
 
-    # closed form vs quadrature, one check
-    chk = abs(bond_factor(d, lbar, mp.mpf("0.3")) - bond_factor_quad(d, lbar, mp.mpf("0.3")))
-    if chk > mp.mpf("1e-25"):
-        raise SystemExit(f"closed-form bond factor disagrees with quadrature: {chk}")
+    # closed form checked against its own small-spread limit: (f - 1)/s2 -> 1/(2 lam^2) - 1/(d lam)
+    s2c = mp.mpf("1e-20")
+    for lamc in (lbar / 2, lbar):
+        lim = 1 / (2 * lamc ** 2) - 1 / (d * lamc)
+        if abs((bond_factor(d, lamc, s2c) - 1) / s2c - lim) > mp.mpf("1e-15"):
+            raise SystemExit("closed-form bond factor fails its second-order limit")
 
     def bands(err_rows):
         out = {}
@@ -163,7 +157,7 @@ def main() -> int:
             k = f"{rname}_{uname}"
             table[k] = bands([(r[2], (r[3] - coef * m * uf(r[2]) - r[4]) / r[4]) for r in rows])
 
-    fbar, fmin, fmax = {}, {}, {}
+    fbar, f_lo, f_hi = {}, {}, {}
     set_compute_dps(30)
     for bname, lam in lams.items():
         for uname, uf in units.items():
@@ -175,7 +169,7 @@ def main() -> int:
                 fbar[k][a] = mp.fsum(fs) / len(fs)
                 lo_ = min(fs) if lo_ is None else min(lo_, min(fs))
                 hi_ = max(fs) if hi_ is None else max(hi_, max(fs))
-            fmin[k], fmax[k] = lo_, hi_
+            f_lo[k], f_hi[k] = lo_, hi_
             table[k] = bands([(r[2], (r[3] + (fbar[k][r[2]] - 1) * r[3] - r[4]) / r[4]) for r in rows])
             shifts[k] = {}
             for lo, hi in [(57, 99), (100, 149), (150, 199), (200, 239), (240, 299)]:
@@ -198,8 +192,8 @@ def main() -> int:
         "R2_full_U2_U3_heavy_below_baseline": all(mp.mpf(table[f"R_full_{u}"]["A_151_270"]) < base_h for u in ("U2", "U3")),
         "R3_every_recoil_arm_worsens_light": all(mp.mpf(table[k]["A_2_16"]) > base_l for k in rkeys),
         "R4_no_recoil_arm_meets_target5": not any(meets(k) for k in rkeys),
-        "S1_B1_every_bond_strengthened": all(fmin[f"S_B1_{u}"] > 1 for u in units),
-        "S2_B2_every_bond_weakened": all(fmax[f"S_B2_{u}"] < 1 for u in units),
+        "S1_B1_every_bond_strengthened": all(f_lo[f"S_B1_{u}"] > 1 for u in units),
+        "S2_B2_every_bond_weakened": all(f_hi[f"S_B2_{u}"] < 1 for u in units),
         "S3_no_spread_arm_meets_target5": not any(meets(k) for k in skeys),
         "S4_B2_U2_shift_volume_like": s4,
     }
@@ -225,7 +219,7 @@ def main() -> int:
                                for r, c in (("R_full", mp.mpf(3) / 2), ("R_kin", mp.mpf(3) / 4)) for u in units})
     wb.add_data("bond_geometry_fm", {"lbar_pi": mp.nstr(lbar, 15), "d": mp.nstr(d, 15),
                                      "lam_B1": mp.nstr(lams["B1"], 15), "lam_B2": mp.nstr(lams["B2"], 15)})
-    wb.add_data("bond_factor_range", {k: [mp.nstr(fmin[k], 12), mp.nstr(fmax[k], 12)] for k in fmin})
+    wb.add_data("bond_factor_range", {k: [mp.nstr(f_lo[k], 12), mp.nstr(f_hi[k], 12)] for k in f_lo})
     wb.add_data("spread_mean_shift_MeV_by_band", shifts)
     wb.add_data("median_abs_error_pct", table)
     wb.add_data("predictions", {k: bool(v) for k, v in preds.items()})
@@ -236,7 +230,7 @@ def main() -> int:
     wb.save()
     print(json.dumps(table, indent=1))
     print(json.dumps(shifts, indent=1))
-    print({k: (mp.nstr(fmin[k], 8), mp.nstr(fmax[k], 8)) for k in fmin})
+    print({k: (mp.nstr(f_lo[k], 8), mp.nstr(f_hi[k], 8)) for k in f_lo})
     print(preds)
     return 0
 

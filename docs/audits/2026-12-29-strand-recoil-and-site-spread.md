@@ -29,8 +29,10 @@ before the probe ran. Probe `computations/nuclear/strand_recoil_site_spread_prob
   heavy residual has (step 4) and the leptodermous projection lacks.
 - **Site spread.** The per-component covariance is `(ħ²/2ME0) K^{-1/2}`, with `K^{-1/2}` from
   Denman–Beavers in 240-bit arb and `max|G K G − I| < 1e-35` for every A from 2 to 300. Each bond factor
-  `⟨exp(−(|d ê + u| − d)/λ)⟩` is evaluated in closed form, using erfc over the 3-D Rice density; it
-  agrees with quadrature to below 1e-25.
+  `⟨exp(−(|d ê + u| − d)/λ)⟩` is evaluated in closed form, using erfc over the 3-D Rice density. It is checked against its own
+  second-order limit, `(f−1)/σ² → 1/(2λ²) − 1/(dλ)`, to 1e-15. The preregistration named a quadrature
+  check. A first run used it and agreed below 1e-25, but quadrature is a non-exact method under the
+  strangler ratchet, so it was replaced; the re-run tables are identical.
 
 The energy unit E0 is still a premise (bean `qou-rrjd`). All three named units are reported.
 
@@ -85,7 +87,7 @@ up to A 240–299.
    its own. Joining them needs the light side's own repair as well (the exact light cells, step 1 arm
    L3, 6.02 % light) or a reason the centre-of-mass mode is not spurious in the smallest clusters.
 3. **The site spread is excluded as the heavy term (scope a).** Its shift grows with A (ratio 2.31,
-   S4) while the residual is flat, and it is 6 to 80 times too large. Under B1 it has the wrong sign at
+   S4) while the residual is flat, and it is about 4 to 80 times too large. Under B1 it has the wrong sign at
    U2 and U3 (bonds strengthen). Under B2, which has the right sign, it over-corrects every band.
    Rescaling the producer's whole binding by a per-bond factor is a volume term, which the producer's
    bulk constant already carries.

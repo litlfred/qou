@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-29T23:19:15.931364+00:00",
-  "commitSha": "8fa62cff68493f12c261629480ec717117c03264",
+  "computedAt": "2026-12-29T23:32:55.562717+00:00",
+  "commitSha": "51e3e551ee4c74043029eb880f2b23bcdfe31f04",
   "assertions": [
     {
       "name": "R1_uniform_is_eigenvector_all_A",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "strand-recoil-site-spread",
   "scriptFile": "strand_recoil_site_spread_probe.py",
-  "scriptHash": "88602d395b6a",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "2bf767edef43",
+  "scriptCommitSha": "51e3e551ee4c74043029eb880f2b23bcdfe31f04",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -100,7 +100,7 @@
   "parameters": {
     "work_dps": 60,
     "arb_prec_bits": 240,
-    "duration_ms": 2269849
+    "duration_ms": 147582
   },
   "data": {
     "preregistration": "computations/nuclear/PREREGISTRATION_strand_recoil_site_spread.md",
