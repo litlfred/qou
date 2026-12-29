@@ -7,4 +7,4 @@ Let $R$ be any commutative ring, $s \in R$ any unit and $q = s^2$. Let $\mathbf{
 
 So the category of comodules alone, with its braiding, fixes $A$ up to exactly one isomorphism, and with it the operations and the time of $A$: [the strands determine the aether](#prop:strands-determine-aether). If a two-sided invariant functional $h$ on $\mathcal{O}_q(\mathrm{SU}(2))$ with $h(1) = 1$ exists, it completes $(\mathbf{C}, A)$ to a [quantum universe](#def:quantum-universe).
 
-The time rules for [the Haar pairing](#prop:haar-pairing-time) are item 3 for the pairing $e = h \circ \mu$ and item 4 for $f = h$. They hold here without an integral, for every map of comodules $A \to R$.
+The rules for time of [the Haar pairing](#prop:haar-pairing-time) are item 3 for the pairing $e = h \circ \mu$ and item 4 for $f = h$. They hold here without an integral, for every map of comodules $A \to R$.

@@ -2,9 +2,9 @@ import QOU.Core.FunctorialQOUModelsAndNaturality
 import MathlibExt.TimeSymmetricPairing
 
 /-!
-# The quantum universe, by three axioms
+# The quantum universe with a chosen frame
 
-A quantum universe is a pair `(C, A)` with
+A quantum universe with a chosen frame is a pair `(C, A)` with
 
 1. **Time**: a braided monoidal category `C` with a time operator `T`, a natural automorphism of the identity
    satisfying the balancing law;
@@ -15,6 +15,9 @@ A quantum universe is a pair `(C, A)` with
 * `toRingFree`: right invariance, the antipode laws and `S ≫ ∫ = ∫` follow, so a quantum universe has all the
   data and laws of `RingFreeQuantumUniverse`.
 * `traces_eq`: on every truncation on which `∫ab` is perfect the left and right traces agree.
+
+If the frame is universal, the two rules of the integral with time are theorems: see `StrandUniverse` in
+`QOU/Core/UniverseFromStrands.lean`, the quantum universe of the paper.
 
 The group algebra is an example (`GroupAlgebraQuantumUniverse.lean`), and so are the comodules of `O_q(SU(2))`
 (`CompactQuantumMetrics/OqSU2TimeSymmetricHaar.lean`).
@@ -28,7 +31,7 @@ namespace QOU.Core.FunctorialModels
 
 universe u v
 
-/-- **Quantum universe**: the axioms Time, Frame and Haar. -/
+/-- **Quantum universe with a chosen frame**: time, a natural coaction, and an invariant integral that keeps time. -/
 structure ThreeAxiomUniverse where
   /-- The category of systems and processes. -/
   C : Type u

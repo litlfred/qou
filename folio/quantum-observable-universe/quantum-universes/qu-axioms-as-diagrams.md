@@ -8,9 +8,9 @@ X\otimes Y \arrow[r,"T_X\otimes T_Y"] \arrow[rr,bend right=25,"T_{X\otimes Y}"']
 \end{tikzcd}
 ```
 
-**The frame axiom** is the naturality square in the [definition](#def:quantum-universe).
+**The frame axiom** is the naturality square in the [definition](#def:quantum-universe), together with its universality.
 
-**The Haar axiom.** The cap below is the pairing $\int ab$. Exchanging the two strands costs one turn $T$, and a turn slides from one leg of the cap to the other.
+**The integral and time.** The cap below is the pairing $\int ab$. Exchanging the two strands costs one turn $T$, which [follows from the axioms](#prop:strands-determine-aether). A turn slides from one leg of the cap to the other, which is axiom Time. The second rule holds for every cap $X \otimes Y \to \mathbf{1}$.
 
 ```tex
 \begin{tikzpicture}[scale=0.9, line width=1.2pt, line cap=round]

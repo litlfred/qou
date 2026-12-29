@@ -2,7 +2,7 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:universe-with-given-loop-value",
-  title: "A quantum observable universe with the loop value of any unit",
+  title: "A universe with a chosen frame and the loop value of any unit",
   proofs: ["prf:universe-with-given-loop-value"],
   lean: { ref: "qou:QOU.QuantumObservableUniverses.universe_with_given_loop_value_items",
     validation: "not_checked",
@@ -17,6 +17,7 @@ export default theorem({
   cites: ["kauffman1987", "joyal1993"],
   tags: ["existence", "quantum-observable-universe", "temperley-lieb", "loop-value", "fundamental-object"],
   authorNotes: [
+    { kind: "status", date: "2026-12-29", body: "Statement now says \"with a chosen frame\", after the universal frame became part of def:quantum-universe (card cmsg_01CLiYvjTLE97k3bqmy2GDQMRh9EuXcigY4j4TRsEvuGeR). The mathematics is unchanged; the Lean structure does not ask for universality." },
     { kind: "caveat", date: "2026-12-28", body: "The Lean theorem and its example are about QOU.QuantumObservableUniverse, the structure for universes of finite rank with a Frobenius form. In Lean the example starts from the matrix model `QFaithfulWitness.qFaithfulQOU`; the page starts from the model of prop:quantum-observable-universe-exists, whose Hopf–Haar object has an invariant integral. The loop value depends only on a. The transfer of the invariant integral to the new universe is argued in Step 6 and is not stated in Lean." },
     { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.QuantumObservableUniverses.universe_with_given_loop_value_items. Axioms propext, Classical.choice, Quot.sound at most. Issue #21160." },
     {

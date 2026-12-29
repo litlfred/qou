@@ -2,22 +2,25 @@ import QOU.Core.QuantumUniverseThreeAxioms
 import MathlibExt.UniversalFrame
 
 /-!
-# A quantum universe from its strands
+# The quantum universe
 
-`StrandUniverse` is a quantum universe whose aether is not chosen: the frame `X ⟶ A ⊗ X` is universal among the
+`StrandUniverse` is the quantum universe of the paper. Its aether is not chosen: the frame `X ⟶ A ⊗ X` is universal among the
 natural families `B ⊗ X ⟶ D ⊗ X`. Its axioms are
 
 1. **Time**: a time operator, which can be moved across every pairing `X ⊗ Y ⟶ 𝟙`;
 2. **Frame**: a Hopf object `A` with a universal frame that is compatible with its operations;
 3. **Haar**: a left-invariant functional `A ⟶ 𝟙` with invertible value on the unit.
 
-* `toThreeAxiom`: the axioms Time, Frame and Haar of `ThreeAxiomUniverse` follow. Nothing about the integral
+* `toThreeAxiom`: it is a quantum universe with a chosen frame, `ThreeAxiomUniverse`. Nothing about the integral
   and time is assumed, since `UniversalFrame.exchange` proves the exchange rule.
 * `aether_unique`: any two such universes on the same category have isomorphic aethers, by exactly one
   isomorphism that carries one frame to the other.
 
-The comodules of `O_q(SU(2))` are an example over every commutative ring that has a Haar functional
+The graded modules of an abelian group are an example over every commutative ring
+(`QOU/Core/GradedModulesQuantumUniverse.lean`). The comodules of `O_q(SU(2))` are an example over every commutative ring that has a Haar functional
 (`CompactQuantumMetrics/OqSU2StrandUniverse.lean`).
+
+LaTeX: `def:quantum-universe`, `prop:strands-determine-aether`.
 -/
 
 set_option autoImplicit false
@@ -34,7 +37,7 @@ def TimeMoves (C : Type u) [Category.{v} C] [MonoidalCategory C] [BraidedCategor
   ∀ {X Y : C} (e : X ⊗ Y ⟶ 𝟙_ C), MathlibExt.BalancedCategory.twist X ▷ Y ≫ e =
     X ◁ MathlibExt.BalancedCategory.twist Y ≫ e
 
-/-- **A quantum universe from its strands**: the frame of the aether is universal. -/
+/-- **Quantum universe**: time, the universal frame, and an invariant integral. -/
 structure StrandUniverse where
   /-- The category of systems and processes. -/
   C : Type u
@@ -71,7 +74,7 @@ variable (U : StrandUniverse.{u, v})
 theorem exchange (f : U.A ⟶ 𝟙_ U.C) : Exchange (μ[U.A] ≫ f) :=
   MathlibExt.UniversalFrame.exchange U.frame_universal U.frame_mul (U.time_moves _)
 
-/-- **The three axioms follow.** -/
+/-- **Every quantum universe is one with a chosen frame**: the two rules of the integral with time follow. -/
 def toThreeAxiom : ThreeAxiomUniverse.{u, v} where
   C := U.C
   A := U.A

@@ -11,6 +11,6 @@ export default proposition({
   proofs: ["prf:strands-determine-aether"],
   tags: ["frame", "coend", "time-operator", "haar-integral", "braided"],
   authorNotes: [
-    { kind: "note", date: "2026-12-29", body: "Items 1 to 5 are reconstruction in the style of Majid and Lyubashenko, without duals. Item 6 turns the first time condition of axiom Haar of def:quantum-universe into a theorem. Lean: MathlibExt/UniversalFrame.lean, QOU/Core/UniverseFromStrands.lean; StrandUniverse.toThreeAxiom gives the three axioms of def:quantum-universe. Standard axioms only." },
+    { kind: "note", date: "2026-12-29", body: "Items 1 to 5 are reconstruction in the style of Majid and Lyubashenko, without duals. Item 6 makes the exchange rule for the integral a theorem. Lean: MathlibExt/UniversalFrame.lean, QOU/Core/UniverseFromStrands.lean; StrandUniverse is def:quantum-universe, and StrandUniverse.toThreeAxiom gives the version with a chosen frame. Standard axioms only." },
   ],
 });

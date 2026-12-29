@@ -15,4 +15,4 @@ Existence is shown by the finite model of the statement. The weights carry the p
 
 **Non-uniqueness (background, not part of the statement)**
 
-The ring $R$ and the unit $q$ do not determine the model. Every sufficiently large prime $p$ gives one, and the ranks $2p$ of their Hopf–Haar objects differ. The [comodule universe](#thm:comodule-universe) has a Hopf–Haar object of infinite rank. Tannaka–Krein reconstruction \cite{woronowicz1988} recovers a compact quantum group from its category of representations together with the fibre functor; it does not compare models with different categories. $\square$
+The ring $R$ and the unit $q$ do not determine a model with a chosen frame. Every sufficiently large prime $p$ gives one, and the ranks $2p$ of their Hopf–Haar objects differ. The [comodule universe](#thm:comodule-universe) has a Hopf–Haar object of infinite rank. Tannaka–Krein reconstruction \cite{woronowicz1988} recovers a compact quantum group from its category of representations together with the fibre functor; it does not compare models with different categories. $\square$

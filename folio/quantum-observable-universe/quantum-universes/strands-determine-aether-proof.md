@@ -38,4 +38,4 @@ $$
 $$
 This much holds for every time operator. Finally $f \circ \mu \circ \beta_{A,A}$ is itself a pairing $A \otimes A \to \mathbf{1}$, so by hypothesis $T$ may be moved to the other factor, which is the claim.
 
-*The last paragraph.* A frame is natural by definition, and item 2 says that $\delta$ is a coassociative, counital coaction of $A$. Item 6 with $f = \int$ is the first time condition, and the second, $\int (Ta)\, b = \int a\, (Tb)$, is the hypothesis on $T$ for the pairing $\int \circ\, \mu$. $\square$
+*The last paragraph.* A frame is natural by definition, and item 2 says that $\delta$ is a coassociative, counital coaction of $A$. Item 6 with $f = \int$ is the first rule for the integral, and the second, $\int (Ta)\, b = \int a\, (Tb)$, is the hypothesis on $T$ for the pairing $\int \circ\, \mu$. $\square$

@@ -1,13 +1,15 @@
 import QOU.Core.CategoricalFoundations
 import QOU.Core.TrivialWitness
 import QOU.Core.GroupAlgebraQuantumUniverse
+import QOU.Core.GradedModulesQuantumUniverse
 
 
 /-!
-# QOU.QuantumUniverse.exists_with_nontrivial — existence of a quantum universe
+# QOU.QuantumUniverse.exists_strand_universe — existence of a quantum universe
 
-Trivial witness: R-Mod with A = R (`exists_instance`). Non-trivial witness over every non-zero ring:
-R-Mod with A = R[G], G a finite group of order at least two.
+The `G`-graded `R`-modules, `G` abelian, with aether `R[G]`: a quantum universe with universal frame, over every
+commutative ring. Models whose frame is chosen and not universal: R-Mod with A = R (`exists_instance`) and
+R-Mod with A = R[G] (`exists_with_nontrivial`, `exists_three_axioms`).
 
 LaTeX: `\label{prop:quantum-universe-exists}`
 
@@ -66,8 +68,8 @@ theorem QuantumUniverse.exists_with_nontrivial (R : Type w) [CommRing R] :
   ⟨QuantumUniverse.exists_instance R, fun _ G => model_nontrivial R G⟩
 
 open CategoryTheory MonoidalCategory Core.FunctorialModels GroupAlgebraQuantumUniverse in
-/-- **Existence of a quantum universe with the axioms time, frame and Haar, and a model of it.** Over every
-    commutative ring `R` and for every group `G`, the group algebra `R[G]` satisfies the three axioms, and the pair
+/-- **Existence of a quantum universe with a chosen frame, and a model of it.** Over every
+    commutative ring `R` and for every group `G`, the group algebra `R[G]` satisfies the conditions, and the pair
     `(C, A)` is the one under the model `model R G`. For a finite group `G ≠ 1` over a non-zero ring its aether
     object has non-zero augmentation ideal and is not the unit, and the causal condition on the model holds. -/
 -- Ref: [leitner2026] §1-quantum-universes/quantum-universe-exists
@@ -79,5 +81,19 @@ theorem QuantumUniverse.exists_three_axioms (R : Type w) [CommRing R] (G : Type)
         ∀ (α : Type) [DistribLattice α] [OrderBot α],
           Nonempty (QUModel.CausalChirality.{w + 1, w, w + 1, w, w, 0, w} (model R G) α)) :=
   Core.FunctorialModels.exists_three_axioms R G
+
+open CategoryTheory MonoidalCategory Core.FunctorialModels GradedModules in
+/-- **Existence of a quantum universe, and a model of it.** Over every commutative ring `R` and for every abelian
+    group `G`, the `G`-graded `R`-modules with aether `R[G]`, whose frame reads the degree, are a quantum universe:
+    the frame is universal. The pair `(C, A)` is the one under the model `model R G`. If `R ≠ 0` and `G ≠ 1`, the
+    aether has non-zero augmentation ideal and is not the unit. The causal condition on the model holds. -/
+-- Ref: [leitner2026] §1-quantum-universes/quantum-universe-exists
+theorem QuantumUniverse.exists_strand_universe (R : Type w) [CommRing R] (G : Type) [CommGroup G] [DecidableEq G] :
+    (∃ U : StrandUniverse.{w + 1, w}, U.toThreeAxiom.toRingFree = (model R G).base) ∧
+      (Nontrivial R → Nontrivial G → GroupAlgebraQuantumUniverse.HasAugmentation (model R G).transcribedHopfHaar ∧
+        IsEmpty ((model R G).transcribedHopfHaar.obj ≅ 𝟙_ (model R G).D)) ∧
+      ∀ (α : Type) [DistribLattice α] [OrderBot α],
+        Nonempty (QUModel.CausalChirality.{w + 1, w, w + 1, w, w, 0, w} (model R G) α) :=
+  GradedModules.exists_strand_universe R G
 
 end QOU
