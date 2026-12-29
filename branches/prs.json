@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T08:18:09Z",
- "generatedBy": "preview-index.yml run 52480040226",
+ "generatedAt": "2026-12-29T08:26:58Z",
+ "generatedBy": "preview-index.yml run 52481422725",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,239 @@
  },
  "prs": [
   {
+   "number": 20482,
+   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
+   "stage": "ready",
+   "labels": [],
+   "head": "6a96cf50053d173b009b1c6c21dc8e0a3414db71",
+   "branch": "claude/lean-v4-35-verso-2026-12-11",
+   "updatedAt": "2026-12-29T08:26:41Z",
+   "createdAt": "2026-12-27T06:25:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
+   "number": 20426,
+   "title": "Braided exterior algebra of a self-dual object: ranks 1, n, 1, 0; N20 cites it",
+   "stage": "ready",
+   "labels": [],
+   "head": "f29d717f4cdb8a6aa9505883759314df78c6ceb9",
+   "branch": "claude/braided-exterior-self-dual-2026-12-27",
+   "updatedAt": "2026-12-29T08:25:21Z",
+   "createdAt": "2026-12-27T04:10:02Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21422,
+   "title": "document-intake: name the two paper paths in light and deep terms",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ab696488d5c4ed9eb7b7e3fd70e7e24a9c982b1c",
+   "branch": "claude/ingestion-depth-2026-12-28",
+   "updatedAt": "2026-12-29T08:25:18Z",
+   "createdAt": "2026-12-28T21:38:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMYFvJXWwBGdPcGPF5eXhAAM"
+   }
+  },
+  {
+   "number": 20831,
+   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
+   "stage": "owner",
+   "labels": [
+    "needs-owner-merge"
+   ],
+   "head": "a9d939022ebca68bbaaeb54ffec344bffe135ef8",
+   "branch": "claude/project-thread-7rdrue",
+   "updatedAt": "2026-12-29T08:24:48Z",
+   "createdAt": "2026-12-27T15:11:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
+   }
+  },
+  {
+   "number": 21493,
+   "title": "Record owner confirmation of the bondL writhe-sign flip (qou-fi1p)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "96cc77731275b1e13e318d6fe28b2b7b36a52d87",
+   "branch": "claude/fi1p-ruling-row-17985326111846",
+   "updatedAt": "2026-12-29T08:24:30Z",
+   "createdAt": "2026-12-29T08:23:53Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20370,
+   "title": "Layer spacing: the exact FCC layer ladder against conj:layer-spacing-law (qou-cojh)",
+   "stage": "ready",
+   "labels": [],
+   "head": "7b34f08829254359ad2bc0876d43f7c07ebe61d5",
+   "branch": "claude/h1e0-layer-spacing-cojh",
+   "updatedAt": "2026-12-29T08:24:03Z",
+   "createdAt": "2026-12-27T02:47:18Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21494,
+   "title": "Conductor seven: the forced twist spectrum, and quadratic crossings ruled out",
+   "stage": "ready",
+   "labels": [],
+   "head": "20872a6cd2fbe6727a76e874ff0c91a9c0b09537",
+   "branch": "claude/conductor-seven-spectrum-2026-12-29",
+   "updatedAt": "2026-12-29T08:24:00Z",
+   "createdAt": "2026-12-29T08:24:00Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21492,
+   "title": "Fix the Arakelov Green-function constant from de Jong (v_weak 1/\u03c0)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "725c20ad6e8d91b8a226d356753d496dca2d5978",
+   "branch": "claude/project-thread-7h87pd",
+   "updatedAt": "2026-12-29T08:24:00Z",
+   "createdAt": "2026-12-29T08:23:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20405,
+   "title": "audit(n18): Verma exterior cube vanishes at every depth for almost every weight; \u03bb = \u22121 exact to depth 40",
+   "stage": "ready",
+   "labels": [],
+   "head": "100497673a6b83e5c546d57fd630c6fa864eade5",
+   "branch": "claude/verma-every-depth-generic",
+   "updatedAt": "2026-12-29T08:23:58Z",
+   "createdAt": "2026-12-27T03:29:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+   }
+  },
+  {
+   "number": 21166,
+   "title": "Wick-step quantum pressure between linked components in the q-ILP",
+   "stage": "ready",
+   "labels": [],
+   "head": "44cdec2da2d01b35f4d95067c18360a6da7d75e8",
+   "branch": "claude/project-thread-lptahd",
+   "updatedAt": "2026-12-29T08:22:38Z",
+   "createdAt": "2026-12-28T04:08:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWdroj8UTDDPXVS1m3vgQKx"
+   }
+  },
+  {
+   "number": 21491,
+   "title": "Warn when a PR has no project-thread link",
+   "stage": "ready",
+   "labels": [],
+   "head": "5e0f8981161226f947a12b2879b370bbcd21067e",
+   "branch": "claude/project-thread-48isw1",
+   "updatedAt": "2026-12-29T08:21:16Z",
+   "createdAt": "2026-12-29T08:21:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuRAX3YRAcaqmKJK6Ta6G4rY"
+   }
+  },
+  {
+   "number": 20026,
+   "title": "Docstring label carriers: re-point 5 dead citations (gate back to 0)",
+   "stage": "ready",
+   "labels": [],
+   "head": "c690f55840f856570c1f90256ce535fb86ef5c57",
+   "branch": "claude/docstring-label-carriers-2026-12-26",
+   "updatedAt": "2026-12-29T08:20:58Z",
+   "createdAt": "2026-12-26T16:09:01Z",
+   "author": "litlfred",
+   "thread": {},
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
+  },
+  {
+   "number": 21489,
+   "title": "Replace the fold-realises-CPT conjecture with a proof that it fails",
+   "stage": "ready",
+   "labels": [],
+   "head": "451f10c8992c2dfae9ee4251702aca21d6aaa6fe",
+   "branch": "claude/project-thread-5k2om0",
+   "updatedAt": "2026-12-29T08:20:36Z",
+   "createdAt": "2026-12-29T08:20:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAdDpQMWZhsmLgxJpyj3mXw"
+   }
+  },
+  {
+   "number": 21486,
+   "title": "A charged strand does not supply the constant term of 1/\u03b1 (Lean and note)",
+   "stage": "ready",
+   "labels": [],
+   "head": "093ef4b769c6e9146cebc99d04ff68d4dddafc14",
+   "branch": "claude/constant-term-response",
+   "updatedAt": "2026-12-29T08:19:51Z",
+   "createdAt": "2026-12-29T08:07:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 21346,
+   "title": "QA: per-Lean-block Mathlib reuse / contribute audit",
+   "stage": "ready",
+   "labels": [],
+   "head": "cdfe12253868f634cd074616ab87f4770d2dcd63",
+   "branch": "claude/project-thread-128ien",
+   "updatedAt": "2026-12-29T08:19:44Z",
+   "createdAt": "2026-12-28T17:10:42Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuBfUK8mVEsyjuqiK76Ku3oF"
+   }
+  },
+  {
+   "number": 20886,
+   "title": "The curl of a crossing is the twist: pivotal structures are balancing twists",
+   "stage": "draft",
+   "labels": [],
+   "head": "fcf9df8eeb5cc040b31f82cb10493be018e30ce8",
+   "branch": "claude/curl-is-twist-g0novz",
+   "updatedAt": "2026-12-29T08:19:31Z",
+   "createdAt": "2026-12-27T16:48:43Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21487,
    "title": "CKM Hodge-dual premise: drop the redundant holomorphy clause",
    "stage": "ready",
@@ -137,38 +370,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_0151ZZJxcH6DVRsrqebXpwZi"
-   }
-  },
-  {
-   "number": 21486,
-   "title": "A charged strand does not supply the constant term of 1/\u03b1 (Lean and note)",
-   "stage": "ready",
-   "labels": [],
-   "head": "e5e052f9e09e6603e1202acdd661088389f6984c",
-   "branch": "claude/constant-term-response",
-   "updatedAt": "2026-12-29T08:17:16Z",
-   "createdAt": "2026-12-29T08:07:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
-   "number": 20831,
-   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
-   "stage": "owner",
-   "labels": [
-    "needs-owner-merge"
-   ],
-   "head": "a9d939022ebca68bbaaeb54ffec344bffe135ef8",
-   "branch": "claude/project-thread-7rdrue",
-   "updatedAt": "2026-12-29T08:17:01Z",
-   "createdAt": "2026-12-27T15:11:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
    }
   },
   {
@@ -244,48 +445,6 @@
    "createdAt": "2026-12-26T11:11:22Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20482,
-   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
-   "stage": "ready",
-   "labels": [],
-   "head": "1f2c61d86c720703fc1aadad515ebe58c9e48112",
-   "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-29T08:04:17Z",
-   "createdAt": "2026-12-27T06:25:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
-   }
-  },
-  {
-   "number": 20370,
-   "title": "Layer spacing: the exact FCC layer ladder against conj:layer-spacing-law (qou-cojh)",
-   "stage": "ready",
-   "labels": [],
-   "head": "ff1359660b5386b7cf24b4b481ceaad54557313a",
-   "branch": "claude/h1e0-layer-spacing-cojh",
-   "updatedAt": "2026-12-29T08:04:13Z",
-   "createdAt": "2026-12-27T02:47:18Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21456,
-   "title": "Lean 4.35 port: split the Rad\u00f3 files, one analytic statement per file (on hold)",
-   "stage": "draft",
-   "labels": [],
-   "head": "f6c57b1843a9d5e44bdefbc00de24ea78fecdff9",
-   "branch": "claude/project-thread-jt2yt5",
-   "updatedAt": "2026-12-29T08:01:44Z",
-   "createdAt": "2026-12-28T23:22:34Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEquQHTY8jweB8TgKNF1LCK"
-   }
   },
   {
    "number": 21482,
@@ -415,21 +574,6 @@
    "createdAt": "2026-12-28T22:28:05Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20405,
-   "title": "audit(n18): Verma exterior cube vanishes at every depth for almost every weight; \u03bb = \u22121 exact to depth 40",
-   "stage": "ready",
-   "labels": [],
-   "head": "73b6194c11427303a5482d8d943709c7a0c2d929",
-   "branch": "claude/verma-every-depth-generic",
-   "updatedAt": "2026-12-28T23:09:42Z",
-   "createdAt": "2026-12-27T03:29:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   }
   },
   {
    "number": 21452,
@@ -683,21 +827,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
    },
    "preview": "claude-volume-conjecture-connected-sums-five-two"
-  },
-  {
-   "number": 21422,
-   "title": "document-intake: name the two paper paths in light and deep terms",
-   "stage": "ready",
-   "labels": [],
-   "head": "ab696488d5c4ed9eb7b7e3fd70e7e24a9c982b1c",
-   "branch": "claude/ingestion-depth-2026-12-28",
-   "updatedAt": "2026-12-28T21:38:05Z",
-   "createdAt": "2026-12-28T21:38:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMYFvJXWwBGdPcGPF5eXhAAM"
-   }
   },
   {
    "number": 21421,
@@ -1250,21 +1379,6 @@
    }
   },
   {
-   "number": 21346,
-   "title": "QA: per-Lean-block Mathlib reuse / contribute audit",
-   "stage": "ready",
-   "labels": [],
-   "head": "24e6551d935d4649ea488cf0465f86ad73725a75",
-   "branch": "claude/project-thread-128ien",
-   "updatedAt": "2026-12-28T17:10:50Z",
-   "createdAt": "2026-12-28T17:10:42Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuBfUK8mVEsyjuqiK76Ku3oF"
-   }
-  },
-  {
    "number": 21333,
    "title": "Lean: particle words as loops of Bring's hidden coordinates, and the volume of a cell over the aether ring",
    "stage": "draft",
@@ -1352,27 +1466,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   }
-  },
-  {
-   "number": 21166,
-   "title": "Wick-step quantum pressure between linked components in the q-ILP",
-   "stage": "ready",
-   "labels": [],
-   "head": "dda6ea727ad2047aa0c731a839770668c28c4b03",
-   "branch": "claude/project-thread-lptahd",
-   "updatedAt": "2026-12-28T06:04:30Z",
-   "createdAt": "2026-12-28T04:08:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWdroj8UTDDPXVS1m3vgQKx"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
    }
   },
   {
@@ -1585,18 +1678,6 @@
    }
   },
   {
-   "number": 20886,
-   "title": "The curl of a crossing is the twist: pivotal structures are balancing twists",
-   "stage": "draft",
-   "labels": [],
-   "head": "fcf9df8eeb5cc040b31f82cb10493be018e30ce8",
-   "branch": "claude/curl-is-twist-g0novz",
-   "updatedAt": "2026-12-27T21:00:26Z",
-   "createdAt": "2026-12-27T16:48:43Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 20995,
    "title": "Proton rows: cite the proton relation, not the Borromean volume as mass",
    "stage": "ready",
@@ -1741,27 +1822,6 @@
    "createdAt": "2026-12-26T13:05:58Z",
    "author": "litlfred",
    "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20545,
-   "title": "Show open bugs on content blocks: site step + repin",
-   "stage": "ready",
-   "labels": [],
-   "head": "cbf4a46bedf8bc6ae7b778e511340a9c4ebe74d9",
-   "branch": "claude/project-thread-5rb7zr",
-   "updatedAt": "2026-12-27T11:20:14Z",
-   "createdAt": "2026-12-27T10:57:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJy7fBHYKp2ZZK9FM65"
-   },
    "checks": {
     "preflight": "",
     "qa": "",
@@ -2109,24 +2169,6 @@
     "qa": "",
     "build": "",
     "anyFail": false
-   }
-  },
-  {
-   "number": 20426,
-   "title": "Braided exterior algebra of a self-dual object: ranks 1, n, 1, 0; N20 cites it",
-   "stage": "ready",
-   "labels": [],
-   "head": "1a9fcd149b3d3c2c7684f2c2e5cb328460f0da9c",
-   "branch": "claude/braided-exterior-self-dual-2026-12-27",
-   "updatedAt": "2026-12-27T04:49:09Z",
-   "createdAt": "2026-12-27T04:10:02Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "fail",
-    "qa": "",
-    "build": "",
-    "anyFail": true
    }
   },
   {
@@ -2790,24 +2832,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
    },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20026,
-   "title": "Docstring label carriers: re-point 5 dead citations (gate back to 0)",
-   "stage": "ready",
-   "labels": [],
-   "head": "c690f55840f856570c1f90256ce535fb86ef5c57",
-   "branch": "claude/docstring-label-carriers-2026-12-26",
-   "updatedAt": "2026-12-26T16:16:23Z",
-   "createdAt": "2026-12-26T16:09:01Z",
-   "author": "litlfred",
-   "thread": {},
    "checks": {
     "preflight": "",
     "qa": "",
