@@ -5,7 +5,7 @@ title: 'Research: derive the inner gamma-W box (Delta_R^V) and axial delta_RC^la
 status: todo
 type: task
 created_at: 2026-12-04T13:38:29Z
-updated_at: 2026-12-05T10:20:00Z
+updated_at: 2026-12-29T19:15:00Z
 parent: qou-2tzh
 ---
 
@@ -38,3 +38,7 @@ Literature (Sirlin; Marciano-Sirlin 2006; Seng et al. 2018; Cirigliano et al. 20
 ## 2026-12-22 drain lane D3: re-measured, unchanged
 
 Checked on main 34df18fb90d: every PR this item cites is closed (merged or superseded), and nothing landed since its last entry that settles the open part. Status stays todo; no claim taken.
+
+## 2026-12-29 — bound on the missing axial piece (PR #21587, issue #21586)
+
+Probe `computations/probes/beta_em_radiative_bound/` (preregistered), audit `docs/audits/2026-12-29-beta-decay-em-radiative-corrections-inventory.md`. The corpus carries only the elastic Born part of δ_RC^λ (+0.30 %). Lifting λ to the band recorded from Cirigliano et al. 2022 (1.4–2.6 %) moves both scored inner-box τ_n rows by −1.8 % to −3.7 %, more than their residuals (+1.41 % on 5/3, −0.48 % on shared-G). Replacing the model Δ_R^V by the literature values moves τ_n by only −0.05 to −0.15 %. **Next item on this bean: the pion-induced δ_RC^λ, which is the largest unlisted τ_n term.** Comparison side only; nothing wired. Bean stays open.
