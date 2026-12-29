@@ -23,7 +23,7 @@ open ComplexConjugate
 
 theorem mem_iff : ∀ A, A ∈ SU 2 ↔ (star A * A = 1 ∧ A * star A = 1) ∧
     A 0 0 * A 1 1 - A 0 1 * A 1 0 = 1 := fun A =>
-  and_congr unitary.mem_iff (by rw [← A.det_fin_two]; rfl)
+  and_congr Unitary.mem_iff (by rw [← A.det_fin_two]; rfl)
 
 /-- The rows of an element of `SU(2)`. -/
 theorem row (p : SU 2) : p.1 1 1 = conj (p.1 0 0) ∧ p.1 1 0 = -conj (p.1 0 1) ∧

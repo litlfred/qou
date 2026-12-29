@@ -16,8 +16,6 @@ namespace TopCat
 
 variable {k : Type u} [Ring k] {m n l : ℕ}
 
-theorem sum_coord (x : simplex.{u} n) : ∑ i, coord x i = 1 := by
-  have h : ∑ i, x.down.1 i = 1 := x.down.2
-  simpa [coord] using congrArg NNReal.toReal h
+theorem sum_coord (x : simplex.{u} n) : ∑ i, coord x i = 1 := sum_coords x
 
 end TopCat

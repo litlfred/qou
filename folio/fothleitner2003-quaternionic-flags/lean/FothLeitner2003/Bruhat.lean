@@ -538,7 +538,7 @@ theorem bruhat_unique [Nontrivial K] {n : Type*} [Fintype n] [DecidableEq n] [Li
   ext a j
   have := congrFun (congrFun hH (w a)) j
   rw [DPV_apply hD, DPV_apply hD] at this
-  simp only [Equiv.Perm.inv_apply_self] at this
+  simp only [Equiv.Perm.inv_def, Equiv.symm_apply_apply] at this
   exact (hD.2 _).mul_left_cancel this
 
 /-- **Existence needs a division ring.** If every invertible `2 × 2` matrix over a ring has a

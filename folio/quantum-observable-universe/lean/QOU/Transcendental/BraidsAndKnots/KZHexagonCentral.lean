@@ -26,6 +26,11 @@ open QOU.KZ.FuchsianFormal QOU.KZ.FuchsianParam QOU.KZ.AssociatorKZ QOU.KZ.KZPen
 
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
 
+/-- `NormedSpace.exp` lemmas need a `ℚ`-algebra structure; restrict scalars from `ℂ`
+(Lean v4.35 port: Mathlib now states them over `ℚ`). -/
+noncomputable local instance (priority := 10) normedAlgebraRatOfCR : NormedAlgebra ℚ R :=
+  NormedAlgebra.restrictScalars ℚ ℂ R
+
 /-- `Φ(A, B)` commutes with anything commuting with `A` and `B`. -/
 theorem commute_Φ {c A B : R} (hA : NonResonant A) (hB : NonResonant B) (hcA : Commute c A)
     (hcB : Commute c B) : Commute c (Φ A B hA hB) :=
@@ -33,7 +38,7 @@ theorem commute_Φ {c A B : R} (hA : NonResonant A) (hB : NonResonant B) (hcA : 
 
 omit [CompleteSpace R] in
 theorem commute_eπ {c X : R} (h : Commute c X) : Commute c (eπ X) :=
-  Commute.exp_right ℂ (h.smul_right _)
+  Commute.exp_right (h.smul_right _)
 
 
 end QOU.KZ.KZHexagonCentral

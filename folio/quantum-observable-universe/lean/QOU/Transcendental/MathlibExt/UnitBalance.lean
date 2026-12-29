@@ -89,7 +89,7 @@ theorem exists_unit_smul_log_le : ∃ R : ℝ, ∀ x : mixedSpace K, mixedEmbedd
   -- the weighted sum of the `b w` is zero
   have hsum : ∑ w, (mult w : ℝ) * b w = 0 := by
     have e1 : Real.log (mixedEmbedding.norm z) = ∑ w, (mult w : ℝ) * b w := by
-      rw [mixedEmbedding.norm_apply, Real.log_prod _ _ fun w _ => pow_ne_zero _ (hnz w)]
+      rw [mixedEmbedding.norm_apply, Real.log_prod fun w _ => pow_ne_zero _ (hnz w)]
       exact Finset.sum_congr rfl fun w _ => Real.log_pow _ _
     rw [← e1, hNz, Real.log_one]
   -- each weighted term is at most `2 L`, since the multiplicities are one or two

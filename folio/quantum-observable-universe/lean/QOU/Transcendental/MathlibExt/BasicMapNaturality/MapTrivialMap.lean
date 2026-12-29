@@ -25,7 +25,7 @@ theorem map_trivialMap (h : ∀ γ, g * f (α γ) = f' γ * g) (n : ℕ)
     groupCohomology.restrict ℝ α F n (trivialMap f hf hA n β) = trivialMap f' hf' hA n β := by
   let i := coeffRepOneIso (F := F) f
   let i' := coeffRepOneIso (F := F) f'
-  have h₀ : (Action.res _ α).map i.hom ≫ groupCohomology.trivialRes ℝ α F =
+  have h₀ : (Rep.resFunctor α).map i.hom ≫ groupCohomology.trivialRes ℝ α F =
       SmoothAction.coeffMap (1 : Aˣ →* (F →L[ℝ] F)) h ≫ i'.hom :=
     res_coeffRepOneIso f f' h
   have h₁ := groupCohomology.map_square i.hom i'.hom _ _ h₀ n

@@ -3,6 +3,9 @@ import HeckeTemperleyLieb.JonesClosedBraidDerivative
 import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Jones 1985, Corollary 18, and the value `W_K(i)`
 

@@ -38,11 +38,11 @@ lemma ae_of_volume (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
   have hN0 : volume N = 0 := by rw [measure_toMeasurable]; exact hQ
   have hm := measurableSet_chart_preimage k r hN
   refine measure_mono_null (t := {x | u x ∈ k.source ∩ k ⁻¹' (N ∩ {z | nrm z ≤ r})}) (fun x hx =>
-    ⟨(hur x).1, subset_toMeasurable _ _ hx, (hur x).2⟩) (le_antisymm ?_ (zero_le _))
+    ⟨(hur x).1, subset_toMeasurable _ _ hx, (hur x).2⟩) (le_antisymm ?_ zero_le)
   refine (hc _ hm).trans ?_
   have h4 := h N hN
   rw [hN0, mul_zero] at h4
-  rw [le_antisymm h4 (zero_le _), mul_zero]
+  rw [le_antisymm h4 zero_le, mul_zero]
 
 end
 

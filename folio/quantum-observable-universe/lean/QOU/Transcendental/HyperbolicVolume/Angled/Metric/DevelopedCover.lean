@@ -31,7 +31,7 @@ theorem isCompleteAtlas_devAtlas {n : ℕ} [NeZero n] {D : PlacedIdealGluing n} 
   have hreach : ∀ h, IdealGluingCycles.Reach D.toGluing D.pair 0 0 h ↔ h ∈ D.pairGroup := fun h =>
     reach_iff_mem_closure hC.wellFormed hC.pair_partner hC.consistent hC.connected 0 h
   let d : DevSpace D ≃ₜ ↥(upperHalf : Set (Fin 3 → ℝ)) :=
-    (dev_isLocalHomeomorph D hE).1.toHomeomorph_of_bijective ((conditions_iff_bijective_dev hE).1 hC)
+    (dev_isLocalHomeomorph D hE).1.toHomeomorphOfBijective ((conditions_iff_bijective_dev hE).1 hC)
   have hd : ∀ x, d x = dev D x := fun _ => rfl
   have hsurj : Function.Surjective (devProj hE) := fun x => by
     obtain ⟨⟨i, p⟩, rfl⟩ := Quot.exists_rep x

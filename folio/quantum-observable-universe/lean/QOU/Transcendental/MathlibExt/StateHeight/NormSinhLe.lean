@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
@@ -21,7 +22,7 @@ theorem norm_sinh_le (v : ℂ) : ‖sinh v‖ ≤ ‖v‖ * Real.exp |v.re| := b
   have d : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivWithinAt (fun t : ℝ => sinh (t * v)) (cosh (t * v) * v) (Icc 0 1) t :=
     fun t _ => by
       have h : HasDerivAt (fun w : ℂ => sinh (w * v)) (cosh (t * v) * (1 * v)) t :=
-        ((hasDerivAt_id (t : ℂ)).mul_const v).csinh
+        HasDerivAt.csinh ((hasDerivAt_id (t : ℂ)).mul_const v)
       rw [one_mul] at h
       exact h.comp_ofReal.hasDerivWithinAt
   have b : ∀ t ∈ Ico (0 : ℝ) 1, ‖cosh (t * v) * v‖ ≤ ‖v‖ * Real.exp |v.re| := fun t ht => by

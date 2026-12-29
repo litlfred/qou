@@ -2,6 +2,8 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
+import Mathlib.Data.Fintype.Fin
 
 /-!
 # The invariant 3-form of `SL₂` on a product of two maps: algebra over a commutative ring
@@ -122,7 +124,7 @@ theorem tri_left {a b c d : R} (x y z w : Fin 3 → R) (h : a * d - b * c = 1) (
   have hp := congrFun hp
   have hq := congrFun hq
   have hr := congrFun hr
-  simp only at hp hq hr
+  try simp only at hp hq hr
   simp only [hp, hq, hr] at ex ey ⊢
   rw [ex 0, ex 1, ex 2, ey 0, ey 1, ey 2]
   ring

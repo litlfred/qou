@@ -89,14 +89,26 @@ theorem carrier_triple_bar_odd (h : HeckeScalars R) {s₁ s₃ s₅ : R}
           (s₅ ^ 8 - (s₅ - (h.q - h.qi)) ^ 8)) =
       (h.q ^ 4 - h.qi ^ 4) * (h.q ^ 6 - h.qi ^ 6) * (h.q ^ 8 - h.qi ^ 8) *
         ((2 * s₁ - (h.q - h.qi)) * (2 * s₃ - (h.q - h.qi)) * (2 * s₅ - (h.q - h.qi))) := by
-  have c1 := (carrier_bar_parts h h₁ 2).1
-  have c3 := (carrier_bar_parts h h₃ 3).1
-  have c5 := (carrier_bar_parts h h₅ 4).1
-  norm_num at c1 c3 c5
-  calc _ = ((h.q + h.qi) * (s₁ ^ 4 - (s₁ - (h.q - h.qi)) ^ 4)) *
-          ((h.q + h.qi) * (s₃ ^ 6 - (s₃ - (h.q - h.qi)) ^ 6)) *
-          ((h.q + h.qi) * (s₅ ^ 8 - (s₅ - (h.q - h.qi)) ^ 8)) := by ring
-    _ = _ := by rw [c1, c3, c5]; ring
+  have c1 : (h.q + h.qi) * (s₁ ^ 4 - (s₁ - (h.q - h.qi)) ^ 4) =
+      (h.q ^ 4 - h.qi ^ 4) * (2 * s₁ - (h.q - h.qi)) := by
+    simpa using (carrier_bar_parts h h₁ 2).1
+  have c3 : (h.q + h.qi) * (s₃ ^ 6 - (s₃ - (h.q - h.qi)) ^ 6) =
+      (h.q ^ 6 - h.qi ^ 6) * (2 * s₃ - (h.q - h.qi)) := by
+    simpa using (carrier_bar_parts h h₃ 3).1
+  have c5 : (h.q + h.qi) * (s₅ ^ 8 - (s₅ - (h.q - h.qi)) ^ 8) =
+      (h.q ^ 8 - h.qi ^ 8) * (2 * s₅ - (h.q - h.qi)) := by
+    simpa using (carrier_bar_parts h h₅ 4).1
+  generalize s₁ ^ 4 - (s₁ - (h.q - h.qi)) ^ 4 = D1 at c1 ⊢
+  generalize s₃ ^ 6 - (s₃ - (h.q - h.qi)) ^ 6 = D3 at c3 ⊢
+  generalize s₅ ^ 8 - (s₅ - (h.q - h.qi)) ^ 8 = D5 at c5 ⊢
+  generalize h.q ^ 4 - h.qi ^ 4 = b at c1 ⊢
+  generalize h.q ^ 6 - h.qi ^ 6 = c at c3 ⊢
+  generalize h.q ^ 8 - h.qi ^ 8 = d at c5 ⊢
+  generalize 2 * s₁ - (h.q - h.qi) = y at c1 ⊢
+  generalize 2 * s₃ - (h.q - h.qi) = z at c3 ⊢
+  generalize 2 * s₅ - (h.q - h.qi) = w at c5 ⊢
+  generalize h.q + h.qi = t at c1 c3 c5 ⊢
+  linear_combination c1 * (t * D3) * (t * D5) + c3 * (b * y) * (t * D5) + c5 * (b * y) * (c * z)
 
 /-! ## Ribbon-twist reading of the tree
 

@@ -63,7 +63,7 @@ theorem norm_sub_exp_le (Φ : ℕ → ℂ) (x : ℕ → ℝ) {n : ℕ} {A B : �
         have h1 := abs_one_sub_sub_exp_neg_le a0
         calc _ ≤ 1 * (x q ^ 2 / 2) := mul_le_mul hE1 h1 (abs_nonneg _) zero_le_one
           _ ≤ B * x q := by nlinarith
-      refine ((norm_add_le _ _).trans (add_le_add_right (norm_add_le _ _) _)).trans ?_
+      refine ((norm_add_le _ _).trans (add_le_add (norm_add_le _ _) le_rfl)).trans ?_
       refine (add_le_add (add_le_add b1 b2) b3).trans (le_of_eq ?_)
       ring
   obtain ⟨h1, h2⟩ := key n le_rfl

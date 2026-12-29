@@ -424,14 +424,14 @@ theorem aug_decomp (y : A) :
   suffices h : (LinearMap.id : A →ₗ[k] A) y =
       ((Algebra.linearMap k (A)).comp (S.ε).toLinearMap +
         ∑ j, (LinearMap.mulRight k (S.x j)).comp (D S j)) y by
-    simp only [LinearMap.id_apply, LinearMap.add_apply, LinearMap.comp_apply, LinearMap.coeFn_sum,
+    simp only [LinearMap.id_apply, LinearMap.add_apply, LinearMap.comp_apply, LinearMap.sum_apply, FunLike.coe_sum,
       Finset.sum_apply, LinearMap.mulRight_apply, AlgHom.toLinearMap_apply,
       Algebra.linearMap_apply] at h ⊢
     exact h
   suffices h : (LinearMap.id : A →ₗ[k] A) y =
       ((Algebra.linearMap k (A)).comp (S.ε).toLinearMap +
         ∑ j, (LinearMap.mulRight k (S.x j)).comp (D S j)) y by
-    simp only [LinearMap.id_apply, LinearMap.add_apply, LinearMap.comp_apply, LinearMap.coeFn_sum,
+    simp only [LinearMap.id_apply, LinearMap.add_apply, LinearMap.comp_apply, LinearMap.sum_apply, FunLike.coe_sum,
       Finset.sum_apply, LinearMap.mulRight_apply, AlgHom.toLinearMap_apply,
       Algebra.linearMap_apply] at h ⊢
     exact h
@@ -439,7 +439,7 @@ theorem aug_decomp (y : A) :
     (g := (Algebra.linearMap k (A)).comp (S.ε).toLinearMap +
       ∑ j, (LinearMap.mulRight k (S.x j)).comp (D S j))
     (fun v => ?_) y
-  simp only [LinearMap.id_apply, LinearMap.add_apply, LinearMap.comp_apply, LinearMap.coeFn_sum,
+  simp only [LinearMap.id_apply, LinearMap.add_apply, LinearMap.comp_apply, LinearMap.sum_apply, FunLike.coe_sum,
     Finset.sum_apply, LinearMap.mulRight_apply, AlgHom.toLinearMap_apply, Algebra.linearMap_apply,
     D_B]
   rw [show S.ε (S.B v) = if v.1 = [] then 1 else 0 by

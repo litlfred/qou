@@ -25,7 +25,7 @@ variable (𝕜 : Type u) [CommRing 𝕜] {n : ℕ} (β : BraidClosure n) (lw mw 
 abbrev Coords := MvPolynomial (Fin n × Fin 4) 𝕜
 
 /-- determinant one -/
-def detIdeal : Ideal (Coords 𝕜 (n := n)) :=
+noncomputable def detIdeal : Ideal (Coords 𝕜 (n := n)) :=
   Ideal.span (Set.range fun i : Fin n => X (i, 0) * X (i, 3) - X (i, 1) * X (i, 2) - 1)
 
 /-- the coordinate ring of `SL₂ⁿ` -/
@@ -41,7 +41,7 @@ noncomputable def gen (i : Fin n) : SL2 (B0 𝕜 (n := n)) :=
 noncomputable def U : FreeGroup (Fin n) →* SL2 (B0 𝕜 (n := n)) := FreeGroup.lift (gen 𝕜)
 
 /-- the relations of the knot group and the upper triangular shape of the two elements -/
-def relIdeal : Ideal (B0 𝕜 (n := n)) :=
+noncomputable def relIdeal : Ideal (B0 𝕜 (n := n)) :=
   Ideal.span ({x | ∃ r ∈ β.rels, x = (U 𝕜 r).a - 1 ∨ x = (U 𝕜 r).b ∨ x = (U 𝕜 r).c ∨ x = (U 𝕜 r).d - 1} ∪
     {(U 𝕜 lw).c, (U 𝕜 mw).c})
 

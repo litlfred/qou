@@ -43,7 +43,7 @@ theorem concave_bound {φ φ₁ φ₂ : ℝ → ℝ} {κ : ℝ} (hκ : 0 ≤ κ)
     have b1 : ∀ v ∈ Icc (0 : ℝ) 1, φ v ≤ φ 0 - κ / 2 * v ^ 2 := fun v hv => by
       have m : AntitoneOn (fun v => φ v + κ / 2 * v ^ 2) (Icc 0 1) := by
         have d : ∀ v, HasDerivAt (fun v => φ v + κ / 2 * v ^ 2) (φ₁ v + κ / 2 * (2 * v)) v := fun v => by
-          simpa using (h1 v).add ((hasDerivAt_pow 2 v).const_mul (κ / 2))
+          simpa using (h1 v).fun_add ((hasDerivAt_pow 2 v).const_mul (κ / 2))
         refine antitoneOn_of_deriv_nonpos (convex_Icc 0 1) (fun v _ => (d v).continuousAt.continuousWithinAt)
           (fun v _ => (d v).differentiableAt.differentiableWithinAt) fun v hv => ?_
         rw [interior_Icc] at hv

@@ -25,9 +25,9 @@ theorem hasDerivAt_ray {G : ℂ → ℂ} (hG : RayDecay G) (a p : ℝ) {β : ℝ
   obtain ⟨r, hr, hball⟩ := Metric.eventually_nhds_iff_ball.1 (h.and hs)
   obtain ⟨K, -, hK⟩ := intg_bound hG (a - 1) (p - 1) hβ hc hc1 (‖w₀‖ + r)
   have key := (hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := volume) (x₀ := w₀)
-    (ε := r) (F := fun w (x : ℝ) => intg G a p w (x + β * I))
+    (s := Metric.ball w₀ r) (F := fun w (x : ℝ) => intg G a p w (x + β * I))
     (F' := fun w (x : ℝ) => -p * intg G (a - 1) (p - 1) w (x + β * I))
-    (bound := fun x => ‖(p : ℂ)‖ * (K * (1 + |x|) ^ (-2 : ℝ))) hr ?_
+    (bound := fun x => ‖(p : ℂ)‖ * (K * (1 + |x|) ^ (-2 : ℝ))) (Metric.ball_mem_nhds w₀ hr) ?_
     (integrable_intg hG a p hβ hw) ?_ ?_ ?_ ?_).2
   · rw [integral_const_mul] at key
     exact key

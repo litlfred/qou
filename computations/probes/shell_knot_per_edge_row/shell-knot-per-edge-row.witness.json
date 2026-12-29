@@ -1,4 +1,5 @@
 {
+ "scriptFile": "shell_knot_per_edge_row_probe.py",
  "R1": {
   "closure_hits": 0,
   "control_hits": 0,

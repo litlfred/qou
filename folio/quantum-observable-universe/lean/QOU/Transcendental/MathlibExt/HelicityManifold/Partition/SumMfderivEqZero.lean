@@ -28,7 +28,9 @@ lemma sum_mfderiv_eq_zero {ι : Type*} {F : Finset ι} {ρ : ι → M → ℝ}
   have hs : ∀ G : Finset ι, HasMFDerivAt I 𝓘(ℝ, ℝ) (fun y => ∑ i ∈ G, ρ i y) x
       (∑ i ∈ G, θ i x : TangentSpace I x →L[ℝ] ℝ) := fun G => by
     induction G using Finset.cons_induction_on with
-    | empty => simpa using hasMFDerivAt_const (I := I) (I' := 𝓘(ℝ, ℝ)) (0 : ℝ) x
+    | empty =>
+      simp only [Finset.sum_empty]
+      exact hasMFDerivAt_const (I := I) (I' := 𝓘(ℝ, ℝ)) (0 : ℝ) x
     | cons i G hi ih =>
       have e : (fun y => ∑ j ∈ Finset.cons i G hi, ρ j y) = ρ i + fun y => ∑ j ∈ G, ρ j y :=
         funext fun y => Finset.sum_cons hi

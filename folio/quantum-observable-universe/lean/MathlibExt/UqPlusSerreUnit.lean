@@ -281,7 +281,7 @@ theorem isUnit_of_isNoetherianRing {m : ℕ} (hm : 3 ≤ m) (h : IsNoetherianRin
     IsUnit (q ^ 2 + 1) := by
   by_contra hu
   haveI : Nontrivial (K q) :=
-    Ideal.Quotient.nontrivial (by rwa [Ne, Ideal.span_singleton_eq_top])
+    Ideal.Quotient.nontrivial_iff.2 (by rwa [Ne, Ideal.span_singleton_eq_top])
   have h0 : (⟨0, by omega⟩ : Fin m).val = 0 := rfl
   have h1 : (⟨1, by omega⟩ : Fin m).val = 1 := rfl
   have h2 : (⟨2, by omega⟩ : Fin m).val = 2 := rfl

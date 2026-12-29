@@ -1,6 +1,9 @@
 import MathlibExt.AlternatingConfigurations
 import MathlibExt.CentralKill
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The long exact sequences of the complex of configurations
 
@@ -61,16 +64,15 @@ end Sequence
 section Unit
 
 /-- The map `k → Z_0`. -/
-def unit {x₀ : Fin 0 → V} (hx₀ : x₀ ∈ X.S 0) : Rep.trivial k G k ⟶ X.Z k 0 where
-  hom := ModuleCat.ofHom (LinearMap.toSpanSingleton k (X.cycles k 0) ⟨wedge k x₀, wedge_mem k hx₀, by
+def unit {x₀ : Fin 0 → V} (hx₀ : x₀ ∈ X.S 0) : Rep.trivial k G k ⟶ X.Z k 0 :=
+  Rep.ofHom ⟨(LinearMap.toSpanSingleton k (X.cycles k 0) ⟨wedge k x₀, wedge_mem k hx₀, by
     change bd k (wedge k x₀) = 0
-    rw [wedge_zero, bd_one]⟩)
-  comm g := ModuleCat.hom_ext (LinearMap.ext_ring (Subtype.ext (by
+    rw [wedge_zero, bd_one]⟩), fun g => (LinearMap.ext_ring (Subtype.ext (by
     change (1 : k) • wedge k x₀ = rep k G V g ((1 : k) • wedge k x₀)
-    rw [one_smul, rep_wedge, wedge_zero, wedge_zero])))
+    rw [one_smul, rep_wedge, wedge_zero, wedge_zero])))⟩
 
 theorem unit_bijective {x₀ : Fin 0 → V} (hx₀ : x₀ ∈ X.S 0) (q : ℕ) : Function.Bijective (hmap (unit k hx₀) q) := by
-  have hb : Function.Bijective (unit k hx₀).hom.hom := by
+  have hb : Function.Bijective (unit k hx₀).hom := by
     constructor
     · intro a b hab
       have h : a • wedge k x₀ = b • wedge k x₀ := congrArg (fun z : X.cycles k 0 => z.1) hab
@@ -85,8 +87,7 @@ theorem unit_bijective {x₀ : Fin 0 → V} (hx₀ : x₀ ∈ X.S 0) (q : ℕ) :
       refine ⟨c, Subtype.ext ?_⟩
       change c • wedge k x₀ = z
       rw [wedge_zero, hc]
-  have h : IsIso (unit k hx₀).hom := (ConcreteCategory.isIso_iff_bijective _).2 hb
-  have : IsIso (unit k hx₀) := Action.isIso_of_hom_isIso _
+  have : IsIso (unit k hx₀) := (ConcreteCategory.isIso_iff_bijective _).2 hb
   exact ConcreteCategory.bijective_of_isIso ((functor k G q).map (unit k hx₀))
 
 end Unit

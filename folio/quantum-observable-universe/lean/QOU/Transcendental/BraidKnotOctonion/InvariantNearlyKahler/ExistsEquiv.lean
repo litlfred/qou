@@ -25,7 +25,8 @@ theorem exists_equiv {u : E6} (hu : u ∈ C.φ.target) :
     by_contra hne
     obtain ⟨h, -, h1⟩ := D.exists_dChartSymm C.base hu
     have h2 := chart_comp (C.base : C.Space) hu v
-    rw [h1, ContinuousLinearMap.comp_apply, hv, map_zero, map_zero] at h2
+    rw [h1, ContinuousLinearMap.comp_apply, hv, map_zero] at h2
+    erw [map_zero] at h2
     exact hne h2.symm
   exact ⟨(LinearEquiv.ofInjectiveEndo (D.Θ u).toLinearMap hinj).toContinuousLinearEquiv,
     ContinuousLinearMap.ext fun v => rfl⟩

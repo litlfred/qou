@@ -56,21 +56,21 @@ theorem mul_section : ((λ_ (aObj s)).inv ≫ MonObj.one ▷ aObj s) ≫ MonObj.
 
 /-- The scalars are the endomorphisms of the unit object. -/
 noncomputable def unitEnd : R ≃+* End (𝟙_ (Cat s)) where
-  toFun c := c • 𝟙 _
-  invFun f := f.lin (1 : R)
+  toFun c := End.of (c • 𝟙 (𝟙_ (Cat s)))
+  invFun f := f.asHom.lin (1 : R)
   left_inv c := mul_one c
-  right_inv f := Comod.Hom.ext (LinearMap.ext_ring (mul_one _))
+  right_inv f := congrArg End.of (Comod.Hom.ext (LinearMap.ext_ring (mul_one _)))
   map_mul' a b := by
-    change (a * b) • 𝟙 (𝟙_ (Cat s)) = (b • 𝟙 (𝟙_ (Cat s))) ≫ (a • 𝟙 (𝟙_ (Cat s)))
+    refine congrArg End.of (?_ : (a * b) • 𝟙 (𝟙_ (Cat s)) = (b • 𝟙 (𝟙_ (Cat s))) ≫ (a • 𝟙 (𝟙_ (Cat s))))
     rw [Linear.smul_comp, Category.id_comp, smul_smul, mul_comm]
-  map_add' a b := add_smul a b _
+  map_add' a b := congrArg End.of (add_smul a b (𝟙 (𝟙_ (Cat s))))
 
 /-- **The comodules of `O_q(SU(2))` are a quantum universe.** -/
 noncomputable def quModel (hh : IsHaar s h) : QUModel.{u + 1, u, u + 1, u, u} R where
   base := ringFree hh
   D := Cat s
   transcribe := 𝟭 (Cat s)
-  transcribeMonoidal := inferInstanceAs (𝟭 (Cat s)).Monoidal
+  transcribeMonoidal := letI i : (𝟭 (Cat s)).Monoidal := inferInstance; i
   fibre := Comod.forget (ofBialgebra R (SU2 s))
   transcribedHopfHaar := hopfHaar hh
   transcribedObjIso := Iso.refl _

@@ -137,7 +137,7 @@ private theorem pin_cont (V : ℝ) : ContinuousOn (protonPin V) (Set.Ioi 1) := b
   · intro q h
     have h' : (1 : ℝ) < q := h
     have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ h'
-    exact pow_ne_zero _ (by linarith)
+    exact pow_ne_zero _ (by intro h0; simp only [Pi.sub_apply] at h0; linarith)
   · have := continuousOn_id.sub hi
     exact (((continuousOn_const.add (this.pow 2)).sub (continuousOn_const.mul (this.pow 4))).sub
       (this.pow 6))

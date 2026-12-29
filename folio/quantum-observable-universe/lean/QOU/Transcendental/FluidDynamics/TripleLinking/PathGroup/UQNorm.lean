@@ -20,7 +20,7 @@ open scoped Quaternion
 namespace QOU.TripleLinking
 
 lemma UQ.norm (q : UQ) : ‖(q : ℍ[ℝ])‖ = 1 := by
-  have h := unitary.coe_star_mul_self q
+  have h := Unitary.coe_star_mul_self q
   have : ‖star (q : ℍ[ℝ]) * q‖ = ‖(1 : ℍ[ℝ])‖ := congrArg _ h
   rw [norm_mul, norm_star, norm_one] at this
   nlinarith [norm_nonneg (q : ℍ[ℝ])]

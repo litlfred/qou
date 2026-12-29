@@ -6,6 +6,7 @@ import MathlibExt.UnitGtOneDichotomy
 import Mathlib.Algebra.Ring.Prod
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
+import Mathlib.Data.Fintype.Basic
 
 /-!
 # The two open sign bits reduce to conventions and one relative bit

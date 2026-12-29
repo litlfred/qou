@@ -7,6 +7,7 @@ import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.RingTheory.PowerSeries.Trunc
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.Tactic.NoncommRing
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # Bialgebras with a divided power basis
@@ -45,7 +46,7 @@ lemma coeff_pow_char (f : A⟦X⟧) (n : ℕ) :
   have h1 : coeff n (f ^ p) = coeff n ((trunc (n + 1) f : A⟦X⟧) ^ p) := by
     rw [← sub_eq_zero, ← map_sub, ← sub_pow_char]
     exact X_pow_dvd_iff.mp (hdiv.trans (dvd_pow_self _ hp.out.ne_zero)) n n.lt_succ_self
-  rw [h1, ← Polynomial.coe_pow, Polynomial.coeff_coe, ← Polynomial.expand_char p,
+  rw [h1, ← Polynomial.coe_pow, Polynomial.coeff_coe, ← Polynomial.map_frobenius_expand p,
     Polynomial.coeff_map, Polynomial.coeff_expand hp.out.pos]
   split_ifs with h
   · rw [coeff_trunc, if_pos (Nat.lt_succ_of_le (Nat.div_le_self _ _))]; rfl
@@ -356,7 +357,7 @@ lemma exists_of_coderivation (E : D →ₗ[R] D)
       rw [act_basis, act_basis]
       congr 1
       refine Finset.sum_congr rfl fun q hq => ?_
-      have := Finset.antidiagonal.fst_le hq
+      have := Finset.HasAntidiagonal.antidiagonal.fst_le hq
       rw [huniq (n + 1) (q.1 + 1) q.1 (by omega) (by omega)]
     exact LinearMap.congr_fun this x
   intro N
@@ -423,7 +424,7 @@ lemma exists_of_coderivation (E : D →ₗ[R] D)
     · rw [hθ n h, act_basis]
       congr 1
       refine Finset.sum_congr rfl fun q hq => ?_
-      have := Finset.antidiagonal.fst_le hq
+      have := Finset.HasAntidiagonal.antidiagonal.fst_le hq
       rw [if_neg (by omega)]
     · rw [sub_eq_iff_eq_add] at hr
       rw [hr, hWb, ← Finset.add_sum_erase _ _ (show (n, 0) ∈ antidiagonal n by simp),
@@ -533,7 +534,7 @@ lemma exists_char_of_one (h : ∃ n, b 1 * b n ≠ b n * b 1) :
   have hχ0 : χ 0 = 1 := by
     have h2 := congrArg (fun z => b.repr z 1) (hr (b 0))
     rw [act_basis] at h2
-    simp only [h0, one_mul, Finset.antidiagonal_zero, Finset.sum_singleton, mul_smul_comm,
+    simp only [h0, one_mul, Finset.HasAntidiagonal.antidiagonal_zero, Finset.sum_singleton, mul_smul_comm,
       mul_one, map_smul, Module.Basis.repr_self, Finsupp.smul_apply, Finsupp.single_eq_same,
       smul_eq_mul] at h2
     exact h2.symm
@@ -583,7 +584,7 @@ lemma exists_char_of_min {m : ℕ} (hm : 2 ≤ m) (hc : ∀ i < m, ∀ x, b i * 
   have hθ0 : θ 0 = 0 := by
     have h2 := congrArg (fun z => b.repr z 1) (hθ' (b 0))
     rw [act_basis] at h2
-    simp only [h0, one_mul, Finset.antidiagonal_zero, Finset.sum_singleton, mul_smul_comm,
+    simp only [h0, one_mul, Finset.HasAntidiagonal.antidiagonal_zero, Finset.sum_singleton, mul_smul_comm,
       mul_one, sub_self, map_zero, map_smul, Module.Basis.repr_self, Finsupp.smul_apply,
       Finsupp.single_eq_same, smul_eq_mul, Finsupp.coe_zero, Pi.zero_apply] at h2
     exact h2.symm

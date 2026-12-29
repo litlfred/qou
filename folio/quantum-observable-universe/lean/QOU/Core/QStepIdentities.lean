@@ -1,6 +1,6 @@
 import QOU.Core.DenominatorFreeCommRingFormulations
 import Mathlib.Data.ZMod.Basic
-import Mathlib.Combinatorics.Enumerative.Catalan
+import Mathlib.Combinatorics.Enumerative.Catalan.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity

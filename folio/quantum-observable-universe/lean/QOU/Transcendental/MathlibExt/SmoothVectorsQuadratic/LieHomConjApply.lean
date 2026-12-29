@@ -19,7 +19,7 @@ variable {A H : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A] [N
   [NormedSpace ℝ H] (π : Aˣ →* (H →L[ℝ] H))
 
 /-- The conjugation by a unit. -/
-def conj (g : Aˣ) : A →ₗ[ℝ] A :=
+noncomputable def conj (g : Aˣ) : A →ₗ[ℝ] A :=
   LinearMap.mulRight ℝ (↑g⁻¹ : A) ∘ₗ LinearMap.mulLeft ℝ (g : A)
 
 /-- The action of the group on the smooth vectors. -/

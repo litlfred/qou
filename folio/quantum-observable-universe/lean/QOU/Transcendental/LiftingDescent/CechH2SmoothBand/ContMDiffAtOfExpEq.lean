@@ -32,7 +32,7 @@ theorem contMDiffAt_of_exp_eq {𝕜 F H M : Type*} [NontriviallyNormedField 𝕜
   have hlog : ContDiffAt 𝕜 n (fun z : ℂ => L x + Complex.log (z / f x)) (f x) := by
     refine contDiffAt_const.add (ContDiffAt.comp (𝕜 := 𝕜) (f x)
       (g := Complex.log) (f := fun z => z / f x) ?_ (contDiffAt_id.div_const _))
-    rw [show (fun z : ℂ => z / f x) (f x) = 1 from div_self h0]
+    rw [div_self h0]
     exact (Complex.contDiffAt_log Complex.one_mem_slitPlane).restrict_scalars 𝕜
   refine (hlog.contMDiffAt.comp x hf).congr_of_eventuallyEq ?_
   have him : ∀ᶠ y in 𝓝 x, |(L y - L x).im| < Real.pi := by

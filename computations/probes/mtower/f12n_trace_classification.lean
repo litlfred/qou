@@ -566,7 +566,7 @@ q with [2]_q < 4 forces **n = 2** (`unitary_rank_two`); q₀ qualifies (`q0_qtwo
 theorem n_le_sum_of_prod_one {n : ℕ} (x : Fin n → ℝ) (hx : ∀ i, 0 < x i)
     (hp : ∏ i, x i = 1) : (n : ℝ) ≤ ∑ i, x i := by
   have hlog : ∑ i, Real.log (x i) = 0 := by
-    rw [← Real.log_prod Finset.univ x (fun i _ => (hx i).ne'), hp, Real.log_one]
+    rw [← Real.log_prod (fun i _ => (hx i).ne'), hp, Real.log_one]
   have : ∑ i, Real.log (x i) ≤ ∑ i, (x i - 1) :=
     Finset.sum_le_sum fun i _ => Real.log_le_sub_one_of_pos (hx i)
   rw [hlog, Finset.sum_sub_distrib] at this

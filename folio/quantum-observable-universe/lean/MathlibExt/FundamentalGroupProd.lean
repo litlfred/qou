@@ -28,14 +28,14 @@ its projections. -/
 noncomputable def fundamentalGroupProd (x : X) (y : Y) :
     FundamentalGroup (X × Y) (x, y) ≃* FundamentalGroup X x × FundamentalGroup Y y :=
   MulEquiv.symm
-  { toFun := fun p => (Groupoid.isoEquivHom _ _).symm (Path.Homotopic.prod p.1.hom p.2.hom)
-    invFun := fun p => ((Groupoid.isoEquivHom _ _).symm (Path.Homotopic.projLeft p.hom),
-      (Groupoid.isoEquivHom _ _).symm (Path.Homotopic.projRight p.hom))
-    left_inv := fun _ => Prod.ext (Iso.ext (Path.Homotopic.projLeft_prod _ _))
-      (Iso.ext (Path.Homotopic.projRight_prod _ _))
-    right_inv := fun p => Iso.ext (Path.Homotopic.prod_projLeft_projRight p.hom)
-    map_mul' := fun p q => Iso.ext
-      (Path.Homotopic.comp_prod_eq_prod_comp q.1.hom q.2.hom p.1.hom p.2.hom).symm }
+  { toFun := fun p => End.of (Path.Homotopic.prod p.1.asHom p.2.asHom)
+    invFun := fun p => (End.of (Path.Homotopic.projLeft p.asHom),
+      End.of (Path.Homotopic.projRight p.asHom))
+    left_inv := fun _ => Prod.ext (End.ext (Path.Homotopic.projLeft_prod _ _))
+      (End.ext (Path.Homotopic.projRight_prod _ _))
+    right_inv := fun p => End.ext (Path.Homotopic.prod_projLeft_projRight p.asHom)
+    map_mul' := fun p q => End.ext
+      (Path.Homotopic.comp_prod_eq_prod_comp q.1.asHom q.2.asHom p.1.asHom p.2.asHom).symm }
 
 /-- **The fundamental group of a product.** If `X` and `Y` are path-connected, then `π₁(X × Y)` is
 isomorphic to `π₁(X) × π₁(Y)`, for every choice of base points.

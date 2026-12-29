@@ -79,7 +79,7 @@ theorem index_eq_of_compBlk_eq (c : Composition (n + 1)) (i : Fin n)
     c.index i.castSucc = c.index i.succ := by
   unfold compBlk at h
   rw [dif_pos (by omega), dif_pos (by omega)] at h
-  exact Fin.ext (by simpa [Fin.castSucc, Fin.succ] using h)
+  exact Fin.ext (by first | simpa [Fin.castSucc, Fin.succ, Fin.castAdd, Fin.castLE] using h | convert h using 3)
 
 /-- **`x_c` acts by zero on the seminormal module `S(μ)`** when, for some `j`, the first `j`
 blocks of `c` hold more labels than the first `j` columns of `μ` hold cells, that is unless

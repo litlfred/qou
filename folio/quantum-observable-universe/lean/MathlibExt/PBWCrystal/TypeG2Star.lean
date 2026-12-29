@@ -421,7 +421,7 @@ theorem saito : ∃ M : Dat → Dat, Function.Involutive M ∧ IsCrystalPair S q
   have hc : ∀ c, cls S q (fun i => (k i).f) 1 (B' q c) = cls S q (fun i => (k i).f) 1 (B q (M c)) := fun c =>
     cls_eq_iff.2 (e1 ▸ hM1 c)
   have hbij' : Set.BijOn (fun c => cls S q (fun i => (k i).f) 1 (B' q c)) Set.univ (Binf S q (fun i => (k i).f) 1) := by
-    have := hbij.comp (f := M) (s := Set.univ) (Set.bijective_iff_bijOn_univ.1 hinv.bijective)
+    have := hbij.comp (f := M) (s := Set.univ) (Set.bijOn_univ.2 hinv.bijective)
     exact this.congr fun c _ => (hc c).symm
   refine ⟨M, hinv, e1, e2.trans e1, hbij, hbij', ?_⟩
   rintro b - c c' h h'

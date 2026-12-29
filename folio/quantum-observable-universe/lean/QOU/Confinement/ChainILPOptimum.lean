@@ -187,7 +187,7 @@ theorem alt_isChain : ∀ L, List.IsChain bondPair (alt L)
   | L + 4 => by
       have ih := alt_isChain (L + 2)
       show List.IsChain bondPair (1 :: 2 :: alt (L + 2))
-      rw [List.isChain_cons_cons, List.isChain_cons']
+      rw [List.isChain_cons_cons, List.isChain_cons]
       refine ⟨Or.inr rfl, ?_, ih⟩
       intro y hy
       left; rfl

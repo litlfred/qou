@@ -6,6 +6,7 @@ import MathlibExt.JetModuleSplitting
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Algebra.Polynomial.Derivative
 
+
 /-!
 # The jet module `(S ⊗ S)/I²` does not inherit a bialgebra structure
 
@@ -138,9 +139,11 @@ theorem derivFunctional_eq_zero_of_mem_sq (D : S →ₗ[R] S)
   · intro m hm n hn
     have hm' : LinearMap.mul' R S m = 0 := by
       have := (RingHom.mem_ker).mp hm
+      rw [← Algebra.TensorProduct.lmul'_toLinearMap]
       simpa using this
     have hn' : LinearMap.mul' R S n = 0 := by
       have := (RingHom.mem_ker).mp hn
+      rw [← Algebra.TensorProduct.lmul'_toLinearMap]
       simpa using this
     rw [derivFunctional_mul D hD, hm', hn']; ring
   · intro a b ha hb; rw [map_add, ha, hb, add_zero]
