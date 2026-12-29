@@ -21,6 +21,8 @@ open Finset LieAlgebra LieModule LieAlgebra.IsKilling Module
 
 namespace CasimirRoots
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 variable {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L] [FiniteDimensional K L] [IsKilling K L]
   {H : LieSubalgebra K L} [H.IsCartanSubalgebra] [IsTriangularizable K H L]
 
@@ -39,9 +41,9 @@ theorem rootVectors_of_isKilling [DecidableEq (Dual K H)] {E : Type*} [Ring E] [
   have hbr : ∀ a b : L, ρ a * ρ b - ρ b * ρ a = ρ ⁅a, b⁆ := fun a b => by rw [LieHom.map_lie, Ring.lie_def]
   have hinv : ∀ a b c : L, killingForm K L ⁅a, b⁆ c = killingForm K L a ⁅b, c⁆ := fun a b c => traceForm_apply_lie_apply K L L a b c
   have hcomm : ∀ a b : L, killingForm K L a b = killingForm K L b a := fun a b => traceForm_comm K L L a b
-  refine ⟨hneg, h00, fun v hv => by rw [h0 v hv, LieHom.map_zero], fun v _ => hbr _ _, fun v hv w hw hne => ?_, fun v w u => Algebra.commutes _ _,
+  refine ⟨hneg, h00, fun v hv => by rw [h0 v hv, map_zero], fun v _ => hbr _ _, fun v hv w hw hne => ?_, fun v w u => Algebra.commutes _ _,
     fun v hv w hw hs => ?_, fun v hv => ?_⟩
-  · rw [hbr, ← Algebra.smul_def, ← LieHom.map_smul]
+  · rw [hbr, ← Algebra.smul_def, ← map_smul]
     congr 1
     have hm : ⁅x v, x w⁆ ∈ rootSpace H ((v + w : Dual K H) : H → K) := lie_mem_genWeightSpace_of_mem_genWeightSpace (hx v hv) (hx w hw)
     by_cases hs : v + w ∈ Φ
@@ -78,8 +80,8 @@ theorem rootVectors_of_isKilling [DecidableEq (Dual K H)] {E : Type*} [Ring E] [
     rw [h5]
     have f1 := hbr y (x α.toLinear)
     have f2 := hbr y (x (-α.toLinear))
-    rw [e1, LieHom.map_smul] at f1
-    rw [e2, LieHom.map_neg, LieHom.map_smul] at f2
+    rw [e1, map_smul] at f1
+    rw [e2, map_neg, map_smul] at f2
     refine sub_eq_zero.1 ?_
     calc _ = (ρ y * ρ (x α.toLinear) - ρ (x α.toLinear) * ρ y) * ρ (x (-α.toLinear)) +
           ρ (x α.toLinear) * (ρ y * ρ (x (-α.toLinear)) - ρ (x (-α.toLinear)) * ρ y) := by noncomm_ring
@@ -98,7 +100,7 @@ theorem isPositive_of_isKilling [DecidableEq (Dual K H)] {Φ P : Finset (Dual K 
     have e : α.toLinear = (-(m⁻¹ * n)) • β.toLinear := by
       have := congrArg (m⁻¹ • ·) h
       simp only [smul_add, smul_smul, inv_mul_cancel₀ hm, one_smul, smul_zero] at this
-      rw [neg_smul]; exact eq_neg_of_add_eq_zero_left this
+      exact (eq_neg_of_add_eq_zero_left this).trans (neg_smul _ _).symm
     rcases eq_neg_or_eq_of_eq_smul β α a1 _ (funext fun y => LinearMap.congr_fun e y) with h4 | h4
     · exact h3 _ hw (by rw [← Weight.toLinear_neg, ← h4]; exact hv)
     · exact hne (by rw [h4])
@@ -119,7 +121,9 @@ theorem exists_rootVectors [DecidableEq (Dual K H)] : ∃ (Φ P : Finset (Dual K
   have h00 : ∀ v ∈ hfin.toFinset, v ≠ 0 := fun v hv h => by
     obtain ⟨α, h2, h3⟩ := (hΦ v).1 hv
     exact h2 (Weight.coe_toLinear_eq_zero_iff.1 (h3.trans h))
-  obtain ⟨P, p1, p2, p3⟩ := exists_half hfin.toFinset hneg fun v hv h => h00 v hv ((self_eq_neg K _).1 h.symm)
+  obtain ⟨P, p1, p2, p3⟩ := exists_half hfin.toFinset hneg fun v hv h => h00 v hv (by
+    have h2 : (2 : K) • v = 0 := by rw [two_smul]; nth_rw 1 [← h]; exact neg_add_cancel v
+    exact (smul_eq_zero.1 h2).resolve_left two_ne_zero)
   have key : ∀ v ∈ hfin.toFinset, ∃ e f : L, e ∈ rootSpace H v ∧ f ∈ rootSpace H (-v : Dual K H) ∧ killingForm K L e f = 1 := fun v hv => by
     obtain ⟨α, h2, rfl⟩ := (hΦ v).1 hv
     obtain ⟨e, he, he0⟩ := α.exists_ne_zero

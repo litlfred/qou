@@ -127,8 +127,11 @@ theorem brd_cons_cons (v : Tensor R d (n + 2)) (a : Fin n → Fin d) (x y : Fin 
         Fin.cons_succ]
       · exact fun h => by have := congrArg Fin.val h; simp at this
       · exact fun h => by have := congrArg Fin.val h; simp at this
-  change (if h : 0 + 1 < n + 2 then _ else _) = _
-  rw [dif_pos (by omega), h3]
+  have e : ∀ c : Fin (n + 2) → Fin d, brd q qi (n + 2) 0 v c = jimboDiag q qi (c ⟨0, by omega⟩) (c ⟨0 + 1, by omega⟩) * v c +
+      if c ⟨0, by omega⟩ = c ⟨0 + 1, by omega⟩ then 0 else v (c ∘ Equiv.swap ⟨0, by omega⟩ ⟨0 + 1, by omega⟩) := fun _ =>
+    rfl
+  refine (e _).trans ?_
+  rw [h3]
   rfl
 
 /-! ## Operators on one word -/

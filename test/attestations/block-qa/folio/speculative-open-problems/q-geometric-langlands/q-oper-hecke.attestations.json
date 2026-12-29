@@ -578,6 +578,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f1a672ff4247",
+          "ts": "a87136e15e45",
+          "lean": "6bb19c05b669",
+          "lean_statement": "e04115436be9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "39d3dafbcfe93d259740a0be94c341f5321750d3",
+        "evidence": "MathlibExt/CategoryTheory/EigenobjectSkyscraper.lean skyscraper_eigenobject",
+        "notes": "Items 1 to 3 are the three conjuncts, with the same proofs. The application is not in Lean."
       }
     ],
     "proof-statement-integrity": [

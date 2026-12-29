@@ -28,7 +28,7 @@
     "arithmetic-group",
     "selberg-trace"
   ],
-  "leanRef": "qou:QOU.BringLengthSpectrum.systole_trace_min",
+  "leanRef": "qou:QOU.BringLengthSpectrum.bring_length_spectrum_traces",
   "text": "bring-length-spectrum-traces.md",
   "provenance": "authored"
 }

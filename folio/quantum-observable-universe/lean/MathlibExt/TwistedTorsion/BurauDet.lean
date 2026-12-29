@@ -89,7 +89,7 @@ variable {n : ℕ}
 theorem det_stepLin_true (i : Fin n) (X : Fin (n + 1) → (Module.End R A)ˣ) :
     LinearMap.det (stepLin (i, true) X) =
       (-1) ^ Module.finrank R A * LinearMap.det (X i.castSucc : Module.End R A) := by
-  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ _).ne
+  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := _)).ne
   set Y : Module.End R A := ((X i.castSucc * X i.succ * (X i.castSucc)⁻¹ : (Module.End R A)ˣ) : Module.End R A) with hY
   have h : stepLin (i, true) X =
       coordMap i.succ i.castSucc (-LinearMap.id) 0 ∘ₗ coordMap i.castSucc i.succ LinearMap.id LinearMap.id ∘ₗ

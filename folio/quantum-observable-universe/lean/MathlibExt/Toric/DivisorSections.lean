@@ -94,7 +94,7 @@ theorem isFractionRing_chart (hσ : IsCone u σ) :
 the functional of the ray is at least `n` on all its exponents. -/
 theorem orderGE_rayIdeal (hσ : IsCone u σ) {ρ : ι} (hρ : ρ ∈ σ) (n : ℤ) (g : AddMonoidAlgebra k M) :
     OrderGE (rayIdeal k u σ hρ) n (algebraMap _ (FunctionField k M) g) ↔
-      ∀ m ∈ g.support, n ≤ u ρ m := by
+      ∀ m ∈ g.coeff.support, n ≤ u ρ m := by
   obtain ⟨e, he, h1⟩ := hσ.exists_eq_one hρ
   have ht := (isParameter_rayIdeal (k := k) hσ hρ (e := ⟨e, he⟩) h1).isUniformizer
   rw [orderGE_iff ht]
@@ -118,7 +118,7 @@ theorem orderGE_rayIdeal (hσ : IsCone u σ) {ρ : ι} (hρ : ρ ∈ σ) (n : �
   · intro h
     obtain ⟨w, hw, hw'⟩ := hσ.face ρ hρ
     obtain ⟨N, hN⟩ := exists_shift u (σ.erase ρ)
-      (fun τ hτ => hw' τ (mem_of_mem_erase hτ) (ne_of_mem_erase hτ)) (g.support.image (· - n • e))
+      (fun τ hτ => hw' τ (mem_of_mem_erase hτ) (ne_of_mem_erase hτ)) (g.coeff.support.image (· - n • e))
     have hwS : N • w ∈ dualCone u σ := by
       refine AddSubmonoid.nsmul_mem _ (mem_dualCone.2 fun τ hτ => ?_) N
       by_cases h : τ = ρ
@@ -159,7 +159,7 @@ variable [UniqueFactorizationMonoid k]
 polynomials with exponents in the polyhedron of `D`. -/
 theorem isGlobalSection_iff (Δ : Fan M ι) (a : ι → ℤ) (f : FunctionField k M) :
     IsGlobalSection Δ a f ↔ ∃ g : AddMonoidAlgebra k M,
-      algebraMap _ (FunctionField k M) g = f ∧ ∀ m ∈ g.support, ∀ ρ, -a ρ ≤ Δ.u ρ m := by
+      algebraMap _ (FunctionField k M) g = f ∧ ∀ m ∈ g.coeff.support, ∀ ρ, -a ρ ≤ Δ.u ρ m := by
   have hufd : UniqueFactorizationMonoid (AddMonoidAlgebra k M) :=
     uniqueFactorizationMonoid_addMonoidAlgebra
   have hinj := IsFractionRing.injective (AddMonoidAlgebra k M) (FunctionField k M)
@@ -227,11 +227,11 @@ def globalSections (k : Type*) [CommRing k] [IsDomain k] [UniqueFactorizationMon
     obtain ⟨g, rfl, h⟩ := (isGlobalSection_iff Δ a f).1 hf
     obtain ⟨g', rfl, h'⟩ := (isGlobalSection_iff Δ a f').1 hf'
     refine (isGlobalSection_iff Δ a _).2 ⟨g + g', map_add _ _ _, fun m hm => ?_⟩
-    rcases Finset.mem_union.1 (Finsupp.support_add hm) with h1 | h1
+    rcases Finset.mem_union.1 (Finsupp.support_add (g₁ := g.coeff) (g₂ := g'.coeff) hm) with h1 | h1
     exacts [h m h1, h' m h1]
   smul_mem' := fun c f hf => by
     obtain ⟨g, rfl, h⟩ := (isGlobalSection_iff Δ a f).1 hf
-    refine (isGlobalSection_iff Δ a _).2 ⟨c • g, ?_, fun m hm => h m (Finsupp.support_smul hm)⟩
+    refine (isGlobalSection_iff Δ a _).2 ⟨c • g, ?_, fun m hm => h m (Finsupp.support_smul (g := g.coeff) hm)⟩
     exact map_smul (IsScalarTower.toAlgHom k (AddMonoidAlgebra k M) (FunctionField k M)) c g
 
 theorem mem_globalSections {Δ : Fan M ι} {a : ι → ℤ} {f : FunctionField k M} :
@@ -252,18 +252,19 @@ noncomputable def globalSectionsBasis (k : Type*) [CommRing k] [IsDomain k]
   · refine LinearIndependent.of_comp (globalSections k Δ a).subtype ?_
     have h1 : LinearIndependent k fun m : M => character k m := by
       have h := (Finsupp.basisSingleOne (R := k) (ι := M)).linearIndependent
-      rwa [Finsupp.coe_basisSingleOne] at h
+      rw [Finsupp.coe_basisSingleOne] at h
+      exact LinearIndependent.of_comp (AddMonoidAlgebra.coeffLinearEquiv k).toLinearMap h
     exact (h1.comp ((↑) : latticePoints Δ a → M) Subtype.val_injective).map' φ
       (LinearMap.ker_eq_bot.2 (IsFractionRing.injective _ _))
   · rintro ⟨f, hf⟩ -
     obtain ⟨g, rfl, h⟩ := (isGlobalSection_iff Δ a f).1 hf
-    have : (⟨_, hf⟩ : globalSections k Δ a) = ∑ m ∈ g.support.attach, g m • v ⟨m, h m m.2⟩ := by
+    have : (⟨_, hf⟩ : globalSections k Δ a) = ∑ m ∈ g.coeff.support.attach, g.coeff m • v ⟨m, h m m.2⟩ := by
       apply Subtype.ext
       rw [AddSubmonoidClass.coe_finset_sum]
-      refine Eq.trans ?_ (sum_attach g.support fun m => g m • φ (character k m)).symm
+      refine Eq.trans ?_ (sum_attach g.coeff.support fun m => g.coeff m • φ (character k m)).symm
       simp only [← map_smul, ← map_sum]
       refine congrArg φ ?_
-      conv_lhs => rw [← Finsupp.sum_single g]
+      conv_lhs => rw [← AddMonoidAlgebra.sum_coeff_single g]
       refine sum_congr rfl fun m _ => ?_
       simp [character]
     rw [this]

@@ -4,6 +4,9 @@ Copyright (c) 2026 litlfred. All rights reserved.
 import BraidKnotOctonion.AnnulusRowEigen
 import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -95,11 +98,13 @@ noncomputable abbrev pairA (R : Type r) [CommRing R] [Linear R C] [MonoidalLinea
   coevaluation_evaluation' := by
     have h := congrArg (incl (R := R)).map (ExactPairing.coevaluation_evaluation F E)
     rw [incl_whiskerLeft, incl_whiskerRight]
-    simpa only [Functor.map_comp] using h
+    simp only [Functor.map_comp] at h
+    exact h
   evaluation_coevaluation' := by
     have h := congrArg (incl (R := R)).map (ExactPairing.evaluation_coevaluation F E)
     rw [incl_whiskerLeft, incl_whiskerRight]
-    simpa only [Functor.map_comp] using h
+    simp only [Functor.map_comp] at h
+    exact h
 
 /-- **The turn of `F` bends to the inverse of the turn of `E`.** -/
 theorem turn_bend :

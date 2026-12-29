@@ -24,7 +24,7 @@
     "multiplicative-group",
     "power-series"
   ],
-  "leanRef": "qou:FormalGroups.multiplicativePt_iso",
+  "leanRef": "qou:FormalGroups.gm_formal_group_law",
   "text": "gm-formal-group-law.md",
   "provenance": "authored"
 }

@@ -1,4 +1,5 @@
 import MathlibExt.ModularBranching.AffineAction
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Contents along the rows of a vector

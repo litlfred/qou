@@ -1,9 +1,9 @@
 **Connection to the wider framework**
 
-The two ingredients each acquired a categorical home elsewhere in the
-framework after the initial derivation:
+Each of the two ingredients has a categorical home elsewhere in the
+framework:
 
-- **Step 1 (the polynomial form `χ^{(2,1)}(β_Bor) = 2 − 3h⁴ − h⁶`)**
+- **Step 1 (the polynomial form $\chi^{(2,1)}(\beta_{\mathrm{Bor}}) = 2 - 3h^4 - h^6$)**
   shares its Wedderburn partition-indexed framework with the
   [q-heat-kernel Peter–Weyl
   decomposition](../mechanics-of-the-aether/q-heat-kernel-peter-weyl.md)
@@ -21,7 +21,7 @@ framework after the initial derivation:
   the Cayley–Hamilton block reduction of polynomials in a Hecke
   generator.
 
-- **Step 2 (the Markov normalisation `y_{(2,1)}(q=1) = 1/4`)**
+- **Step 2 (the Markov normalisation $y_{(2,1)}(q=1) = 1/4$)**
   is the $q = 1$ evaluation of the exact closed-form Wenzl weight
   $y_{(2,1)}(q) = 1/[2]_q^2$ established in
   [Closed-form Jones/Temperley–Lieb weights on $H_3(q)$ (Borromean Jones polynomial)](../mass-endomorphism/h3-markov-wenzl-weights.md).
@@ -32,20 +32,20 @@ framework after the initial derivation:
   Jones-normalised trace is chiral, so no bar-involution uniformity
   applies.
 
-Concretely, the R-matrix derivation in **Step 1** of this proof can
+Concretely, the R-matrix derivation in **Step 1** of the proof can
 be reformulated equivalently as: extract the $\mathbf{e}_-$ component
 of $\sigma_1^{-1}\sigma_2$ on $V_{1/2}^{\otimes 3}$, take the $h^4$
 coefficient of its trace.  The $\mathbf{e}_-$ idempotent is the
 categorical replacement for the explicit $8 \times 8$ R-matrix
-computation; both lead to the same
-`χ^{(2,1)}(β_Bor) = 2 − 3h⁴ − h⁶` identity.
+computation; both lead to the same identity
+$\chi^{(2,1)}(\beta_{\mathrm{Bor}}) = 2 - 3h^4 - h^6$.
 
 **Significance**
 
-The Borromean $h^4 = -3/4$ — the *first topological invariant* of the
-Borromean linking, the part of the Jones polynomial that distinguishes
-$\mathcal{B}_3$ from the trivial 3-component unlink — is now derived
-*from first principles* within $\mathrm{H}_3(q)$. The chain is:
+The Borromean $h^4 = -3/4$ is the *first topological invariant* of the
+Borromean linking: the part of the Jones polynomial that distinguishes
+$\mathcal{B}_3$ from the trivial 3-component unlink. It is derived
+within $\mathrm{H}_3(q)$. The chain is:
 
 | Step | Source | Result |
 |---|---|---|
@@ -53,7 +53,7 @@ $\mathcal{B}_3$ from the trivial 3-component unlink — is now derived
 | 2 | Markov normalisation for $c = 3$ link closure | $y_{(2,1)}(q=1) = 1/4 = 1/[2]_q^2|_{q=1}$ |
 | 3 | Combined Frobenius expansion | $h^4(\mathrm{tr}_M) = (-3) \cdot (1/4) = -3/4$ |
 
-The derivation is purely categorical — no empirical fitting, no
+The derivation is purely categorical: no empirical fitting, no
 free parameters. Each ingredient ($\check{R}$, the Hecke relation, the
 Schur–Weyl decomposition, the Markov normalisation $[2]_q^{c-1}$) is a
 standard categorical / topological object whose form is determined by

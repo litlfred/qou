@@ -5,7 +5,7 @@ A **Reeb step** is a morphism $\varphi_u \colon A \to A$ such that:
 1. **Algebra automorphism:** $\varphi_u \circ \mu = \mu \circ (\varphi_u \otimes \varphi_u)$, $\varphi_u \circ \eta = \eta$, and $\varphi_u$ is invertible.
 2. **Normalization:** the step preserves the contact form, $\varTheta \circ \varphi_u = \varTheta$.
 
-The subscript $u$ names the unit by which the step acts on the weight grading: on a weight-$n$ element, $\varphi_u$ multiplies by $u^{n}$. No periodicity is required. The two definitions that follow name two specialisations: the thermal step $\varphi_{q^{-2}}$, which is never periodic on a charged element when $q > 1$, and the charge step $\varphi_\zeta$ with $\zeta$ of finite order $\Omega$, for which $\varphi_\zeta^{\Omega} = \mathrm{id}_A$.
+The subscript $u$ names the unit by which the step acts on the weight grading: on a weight-$n$ element, $\varphi_u$ multiplies by $u^{n}$. No periodicity is required. The two definitions that follow name two specialisations: the thermal step $\varphi_{q^{-2}}$, which is never periodic on a nonzero element of nonzero weight when $q > 1$, and the loop step $\varphi_\zeta$ with $\zeta$ of finite order $\Omega$, for which $\varphi_\zeta^{\Omega} = \mathrm{id}_A$. They use different weight gradings of $A$. The steps act on $A$, so they belong to the picture after transcription; the [clock](#def:categorical-time) of the category is the twist and needs neither $A$ nor a grading.
 
 When $\mathbf{C}$ is preadditive and $\otimes$ is additive in each variable, the **:defterm[categorical Reeb derivation]{#categorical-reeb-derivation}** of $\varphi_u$ is the difference
 $$

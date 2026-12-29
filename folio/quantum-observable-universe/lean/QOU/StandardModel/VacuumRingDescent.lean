@@ -30,10 +30,13 @@
 -/
 import QOU.StandardModel.HeckeRelationsFromBraiding
 import Mathlib.Algebra.BigOperators.Intervals
+import MathlibExt.QStep
 
 set_option autoImplicit false
 
 namespace QOU.StandardModel.VacuumRingDescent
+
+open QStep (qIntSym)
 
 open QOU.Mass.BorromeanPhotonFactorisation (HeckeH3Rel vertex vertex_cubic_factor)
 
@@ -67,15 +70,21 @@ theorem chebU_cassini (δ : k) (n : ℕ) :
 variable {K : Type*} [CommRing K] [Algebra k K]
 variable {δ : k} {q q' : K}
 
-/-- The balanced q-integer `[n]_q = Σ_{i<n} q^{n−1−i} q⁻ⁱ`. -/
-def qint (q q' : K) (n : ℕ) : K := ∑ i ∈ Finset.range n, q ^ (n - 1 - i) * q' ^ i
-
 theorem qint_succ_succ (q q' : K) (hq : q * q' = 1) (m : ℕ) :
-    qint q q' (m + 2) = (q + q') * qint q q' (m + 1) - qint q q' m := by
+    qIntSym q q' (m + 2) = (q + q') * qIntSym q q' (m + 1) - qIntSym q q' m := by
   -- `[m+2] = q[m+1] + q'^(m+1)` and `[m+1] = q'[m] + q^m`, and `q q' = 1`.
-  have hA : ∀ n, qint q q' (n + 1) = q * qint q q' n + q' ^ n := by
+  have hA : ∀ n, qIntSym q q' (n + 1) = q * qIntSym q q' n + q' ^ n := by
     intro n
-    unfold qint
+    unfold qIntSym
+    rw [Finset.sum_range_succ', Finset.mul_sum]
+    congr 1
+    · refine Finset.sum_congr rfl fun i hi => ?_
+      have : n + 1 - 1 - (i + 1) = n - 1 - i := by omega
+      rw [this, pow_succ]; ring
+    · simp
+  have hB : ∀ n, qIntSym q q' (n + 1) = q' * qIntSym q q' n + q ^ n := by
+    intro n
+    unfold qIntSym
     rw [Finset.sum_range_succ, Finset.mul_sum]
     congr 1
     · refine Finset.sum_congr rfl fun i hi => ?_
@@ -83,17 +92,8 @@ theorem qint_succ_succ (q q' : K) (hq : q * q' = 1) (m : ℕ) :
         have := Finset.mem_range.mp hi; omega
       rw [this, pow_succ]; ring
     · simp
-  have hB : ∀ n, qint q q' (n + 1) = q' * qint q q' n + q ^ n := by
-    intro n
-    unfold qint
-    rw [Finset.sum_range_succ', Finset.mul_sum]
-    congr 1
-    · refine Finset.sum_congr rfl fun i hi => ?_
-      have : n + 1 - 1 - (i + 1) = n - 1 - i := by omega
-      rw [this, pow_succ]; ring
-    · simp
   rw [hA (m + 1), hB m]
-  linear_combination q' * (hB m) - q' * (hA m) - qint q q' m * hq
+  linear_combination q' * (hB m) - q' * (hA m) - qIntSym q q' m * hq
 
 section
 variable (hq : q * q' = 1) (hδ : q + q' = algebraMap k K δ)
@@ -126,12 +126,12 @@ theorem pow_sub_pow_eq (n : ℕ) : q ^ n - q' ^ n = (q - q') * algebraMap k K (c
       linear_combination (q + q') * h1 - h0 - (q ^ m - q' ^ m) * hq
 
 /-- **The q-integers are values of the vacuum ring:** `[n]_q = u_n(δ)`. -/
-theorem qint_eq (n : ℕ) : qint q q' n = algebraMap k K (chebU δ n) := by
+theorem qint_eq (n : ℕ) : qIntSym q q' n = algebraMap k K (chebU δ n) := by
   induction n using Nat.strong_induction_on with
   | _ n ih =>
     match n, ih with
-    | 0, _ => simp [qint, chebU]
-    | 1, _ => simp [qint, chebU]
+    | 0, _ => simp [qIntSym, chebU]
+    | 1, _ => simp [qIntSym, chebU]
     | m + 2, ih =>
       rw [qint_succ_succ q q' hq, ih (m + 1) (by omega), ih m (by omega), hδ]
       simp [chebU, map_sub, map_mul]
@@ -173,7 +173,7 @@ open HeckeRelationsFromBraiding
 /-- **In `k′ = k[x]/(x² − δx + 1)`, every q-integer lies in the vacuum ring:**
 `[n]_q = u_n(δ)` with `q` the class of `x` and `q⁻¹ = δ − q`. -/
 theorem quadExt_qint_eq (δ : k) (n : ℕ) :
-    qint (qRoot δ) (algebraMap k (QuadExt δ) δ - qRoot δ) n
+    qIntSym (qRoot δ) (algebraMap k (QuadExt δ) δ - qRoot δ) n
       = algebraMap k (QuadExt δ) (chebU δ n) :=
   qint_eq (qRoot_mul_inv δ) (by ring) n
 

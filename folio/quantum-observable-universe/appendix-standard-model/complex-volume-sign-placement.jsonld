@@ -23,7 +23,7 @@
     "brings-surface",
     "chirality"
   ],
-  "leanRef": "qou:QOU.StandardModel.ComplexVolumeSign.mirror_flips_readout",
+  "leanRef": "qou:QOU.StandardModel.ComplexVolumeSign.complex_volume_sign_placement",
   "text": "complex-volume-sign-placement.md",
   "provenance": "authored"
 }

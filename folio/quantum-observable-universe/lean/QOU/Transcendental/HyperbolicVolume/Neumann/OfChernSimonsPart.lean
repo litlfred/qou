@@ -4,7 +4,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Statement
 # Neumann's Theorem 1 follows from its Chern–Simons part
 
 The real part of the formula is `Surgery.volume`. So the constant is `α = α₀ + i a`, where `α₀` is the
-constant of the real part and `a` is the constant of the Chern–Simons part.
+constant of the real part and `a` is the constant of the Chern–Simons part. `chernSimons_formula` proves that part.
 
 -- Ref: [neumann-cspaper] Neumann, *Combinatorics of triangulations and the Chern–Simons invariant for
 --   hyperbolic 3-manifolds*, Theorem 1 and §3.
@@ -20,7 +20,7 @@ open QOU.Core.IdealGluingCombinatorics QOU.Core.AngledGluing Complex Finset
 
 variable {n : ℕ} {G : Gluing n} {h : G.WellFormed} {ι : Type*} [Fintype ι] {B : Cusps h ι}
 
-/-- **The Chern–Simons part is all that is missing.** -/
+/-- **Theorem 1 follows from its Chern–Simons part.** -/
 theorem neumannTheorem1_of (M : Surgery B) (H : ChernSimonsPart M) : NeumannTheorem1 M := by
   intro h0 c' c'' hc
   obtain ⟨a, h1, h2⟩ := H h0 c' c'' hc

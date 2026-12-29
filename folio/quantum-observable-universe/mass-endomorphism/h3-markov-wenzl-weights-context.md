@@ -1,7 +1,7 @@
 **Scope — which trace, in which channel**
 
 This proposition concerns the **Jones / Temperley–Lieb** normalisation of the
-$\mathrm{H}_3(q)$ Markov trace — the trace at Ocneanu parameter $z = q^3/(q^2+1)$ whose value on a braid closure is the
+$\mathrm{H}_3(q)$ Markov trace, the trace at Ocneanu parameter $z = q^3/(q^2+1)$ whose value on a braid closure is the
 **Jones polynomial**. Its defining feature is $y_{(1^3)} \equiv 0$: the
 Temperley–Lieb quotient annihilates the three-row partition.
 
@@ -43,7 +43,7 @@ A bar-involution argument would suggest $y_{(3)} = y_{(1^3)}$ (the
 transpose pair). It fails: the transpose symmetry $\lambda
 \leftrightarrow \lambda^T$ is induced by the sign-twist automorphism
 $\sigma_i \mapsto -q\,\sigma_i^{-1}$, and the Jones-normalised Markov
-trace is **not invariant** under this automorphism — it is chiral,
+trace is **not invariant** under this automorphism: it is chiral,
 weighting the $\sigma$- and $\sigma^{-1}$-eigenchannels asymmetrically.
 The extreme expression of this asymmetry is $y_{(1^3)} \equiv 0$
 against $y_{(3)}(1) = 1/2$.

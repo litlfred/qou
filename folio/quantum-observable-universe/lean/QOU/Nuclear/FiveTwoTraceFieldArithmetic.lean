@@ -41,7 +41,7 @@ theorem saddleCubic_no_rat_root (x : ℚ) : x ^ 3 - 2 * x ^ 2 + 3 * x - 1 ≠ 0 
     have : ((n ^ 3 - 2 * n ^ 2 + 3 * n - 1 : ℤ) : ℚ) = 0 := by
       push_cast; simpa using h
     exact_mod_cast this
-  have hu : IsUnit n := isUnit_of_mul_eq_one n (n ^ 2 - 2 * n + 3) (by linear_combination hz)
+  have hu : IsUnit n := IsUnit.of_mul_eq_one (a := n) (n ^ 2 - 2 * n + 3) (by linear_combination hz)
   rcases Int.isUnit_iff.mp hu with rfl | rfl <;> norm_num at hz
 
 /-- **Irreducibility over `ℚ`.** A monic factor of degree strictly between `0` and

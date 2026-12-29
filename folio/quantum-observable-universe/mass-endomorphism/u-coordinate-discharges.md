@@ -1,18 +1,18 @@
-**Macdonald coordinate $u = q^2$ substantive discharges for $H_3 / V_{(2,1)}$ scalar invariants.**
+**The Macdonald coordinate $u = q^2$ for the scalar invariants of $H_3$ and $V_{(2,1)}$.**
 
-Many scalar invariants in the Hecke and Wenzl-bridge algebras are rational in the Macdonald coordinate $u = q^2$, even when their defining formulas involve square roots in $q$. This Macdonald substitution eliminates the square roots.
+Many scalar invariants in the Hecke and Wenzl-bridge algebras are rational in the Macdonald coordinate $u = q^2$, even when their defining formulas involve square roots in $q$. The substitution removes the square roots.
 
-**Substantive identities**
+**Identities**
 
 See [Table](#tbl:u-coordinate-discharges-table-data).
 
 Because the substitution removes square roots, each identity reduces to an equality of rational functions in $u$, verified by clearing denominators, with no further input.
 
-**Significance**
+**Why the coordinate helps**
 
-An explicit-residual discharge that only records that a residual evaluates to $0$ is abstractly trivial: no concrete computation connects it to the underlying aether arithmetic. The $u$-coordinate identities express the underlying scalars as rational functions in a single variable $u$, so each equality becomes a mechanically checkable identity of rational functions.
+A check that only records that a residual evaluates to $0$ says nothing about why it vanishes. In the coordinate $u$ each scalar is a rational function of one variable, so each equality is an identity of rational functions that can be checked by hand.
 
-For example, the Hecke quadratic relation for every generator of $H_3(q)$ requires a residual to vanish. The substantive reason for this vanishing is the relation $q \cdot (q - q^{-1}) = u - 1$, a non-trivial rational identity.
+For example, the Hecke quadratic relation for every generator of $H_3(q)$ requires a residual to vanish. The reason it vanishes is the relation $q \cdot (q - q^{-1}) = u - 1$.
 
 **Downstream dependencies**
 

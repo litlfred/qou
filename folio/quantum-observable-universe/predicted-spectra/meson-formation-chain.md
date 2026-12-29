@@ -32,7 +32,7 @@ $$
   \mathfrak{M}_+ = \sigma_0^2
 $$
 
-The bound pair is the Hopf link itself: two linked components, one for the quark and one for the antiquark ([meson](#def:categorical-meson)).
+The bound pair is a [meson](#def:categorical-meson), a quark and an antiquark in the colour singlet. Its mass word closes to the Hopf link: two linked components, one for the quark and one for the antiquark.
 
 **Summary chain.**
 
@@ -46,7 +46,7 @@ $$
   \mathfrak{M}
 $$
 
-Each arrow is a morphism in the Iwahori--Hecke algebra. Breit--Wheeler multiplies by $\sigma_0^2$. Quark creation left-multiplies by $L_+ = \sigma_0\sigma_1$. The meson is the Hopf class $\sigma_0^2$, and the Hecke relation gives its normal form:
+Each arrow is a morphism in the Iwahori--Hecke algebra. Breit--Wheeler multiplies by $\sigma_0^2$. Quark creation left-multiplies by $L_+ = \sigma_0\sigma_1$. The mass word of the meson is the Hopf class $\sigma_0^2$, and the Hecke relation gives its normal form:
 
 $$
   \mathrm{NF}(\mathfrak{M}_+) = \mathbf{1} + h\,\sigma_0 \approx \mathbf{1} + 0.209\,\sigma_0

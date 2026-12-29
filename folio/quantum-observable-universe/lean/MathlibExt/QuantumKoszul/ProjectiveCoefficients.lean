@@ -39,7 +39,7 @@ theorem LeftRegular.finsupp {m : R} {b c a : E} (h : LeftRegular m b c a) (ι : 
   reg₃ x y z hx := by
     obtain ⟨g, h0, hg⟩ := exists_coeff (A := E) (B := E × E) (fun u z => u = b * z.1 + c * z.2)
       (by change (0 : E) = b * 0 + c * 0; rw [mul_zero, mul_zero, add_zero])
-    refine ⟨x.mapRange (fun u => (g u).1) (by dsimp only; rw [h0]; rfl), x.mapRange (fun u => (g u).2) (by dsimp only; rw [h0]; rfl),
+    refine ⟨x.mapRange (fun u => (g u).1) (by (try dsimp only); rw [h0]; rfl), x.mapRange (fun u => (g u).2) (by (try dsimp only); rw [h0]; rfl),
       Finsupp.ext fun i => ?_⟩
     obtain ⟨y', z', e⟩ := h.reg₃ _ _ _ (DFunLike.congr_fun hx i)
     exact hg _ ⟨(y', z'), e⟩

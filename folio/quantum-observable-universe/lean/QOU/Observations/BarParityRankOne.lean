@@ -121,6 +121,7 @@ import Mathlib.Algebra.GroupWithZero.Commute
 import Mathlib.Algebra.Ring.Basic
 import Mathlib.RingTheory.Ideal.Basic
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 namespace QOU.Observations.BarParityRankOne
 

@@ -73,8 +73,9 @@ What rule A says, read structurally: L(1) = 0 means the bond is classically the 
   - [Lean] The closed forms of the (3,3), (3,2) and (5) characters are now derived in the Hecke algebra (`QOU/Nuclear/BondWordB10Characters.lean`), and the thresholds are exact roots of explicit integer polynomials in q² (`QOU/Nuclear/BondWordB10Threshold.lean`, `b10_window`, `b10rev_window`). They lie between 1.107134 and 1.107135 (B10) and between 1.104127 and 1.104128 (reverse).
   - [Lean] The (5) block at level 5 is the same for both words and is negative above the root of `q⁶ − 3q⁴ + 2q² − 2`, between 1.587885 and 1.587886. So neither word passes there.
   - [Lean] The root for the reverse word is the only one in 1 ≤ q ≤ 3/2. [exact] It is not the largest real root: its polynomial has another at q ≈ 1.517971.
-  - [numeric, from exact] The reverse word already fails above q ≈ 1.4267, from the (3,1) block at level 4.
-  - Not in Lean: that every other character is non-negative inside the window.
+  - [Lean] The reverse word already fails above a lower end point, set by the (3,1) block at level 4. It is the root of an explicit integer polynomial in q², between 1.426743 and 1.426744 (`nc31_root_bracket` in `QOU/Nuclear/BondWordB10Signs.lean`).
+  - [Lean] Every other character is non-negative inside the window, so reading 3 holds there **exactly**. For q ≥ 1, `b10_reading3_iff` and `b10rev_reading3_iff` (`QOU/Nuclear/BondWordB10Window.lean`) state all fifteen characters. B10 passes if and only if q lies between the (3,3) root and the (5) root. The reverse passes if and only if q lies between the (3,2) root and the (3,1) root.
+  - [Lean] `b10_passes` and `b10rev_passes` give the same with rational end points: B10 passes for 1.107135 ≤ q ≤ 1.587885, and the reverse for 1.104128 ≤ q ≤ 1.426743.
 - The proton pin q₀ = 1.1099785828 lies just 0.0028 (B10) and 0.0058 (reverse) above these thresholds.
 - [exact] The mirror partners `V(1)²V(2)V(1)²V(2)` and its reverse have `r₂(q) = r₂(B10)(q⁻¹)`, and they fail reading 3 at q₀ on four or five blocks. So B10 survives only for one chirality, and only above a threshold near the pin.
 
@@ -113,6 +114,6 @@ The choice between "γγ grammar" (B) and "binds classically" (A, or D outside t
 
 1. *Lean: the one-strand law in the qou package.* Move or port `markovTrace_disjointProduct` so that `OneStrandLaw` stops being a hypothesis.
 2. *Lean: the two-row seminormal H₆ trace.* Discharge the closed forms in §3 and §4 (the T_z (2,2) character, the B10 (3,3) character, and r₂(B10)) from a formal representation, not from the script. *2026-12-27: done for the B10 (3,3) character; the T_z character and r₂(B10) remain.*
-3. *B10 reading-3 window as a theorem.* Prove the threshold by Sturm or interval arithmetic: B10 fails on (1, 1.1071) and passes above it, in Lean. *2026-12-27: the failing side is done, below and above; passing for all other characters remains.*
+3. *B10 reading-3 window as a theorem.* Prove the threshold by Sturm or interval arithmetic: B10 fails on (1, 1.1071) and passes above it, in Lean. *Done 2026-12-27 for q ≥ 1, for B10 and its reverse (`QOU/Nuclear/BondWordB10Window.lean`).*
 4. *Reading 3 near q = 1 for non-trivial γγ words.* The words that pass marginally at q = 1 (minimum character 0) all fail just above q = 1 (§3). Is the passing set for q ∈ (1, 1.107) empty at every length, not only for length ≤ 6?
 5. *Owner decision.* The bond letter among A, B, C and D, and for A the splice tie-breaker. Present it on a card. Do not pick by data.

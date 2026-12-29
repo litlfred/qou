@@ -22,8 +22,8 @@ $$
 This involution descends from three interlocking structures on Bring's surface:
 
 1. **The $\dagger$-involution** on $\mathbf{C}$. The positive-definite contravariant endofunctor $f \mapsto f^{\dagger}$ defines observability. Every morphism carries a sign under $\dagger$. The electromagnetic coupling is the component of the Skein pairing that is odd under this involution.
-2. **The complex structure** on the color elliptic curve $\mathcal{E}_z$. The embedding $\Sigma_4 \hookrightarrow \mathbb{P}^4$ induces a Kähler structure on Bring's surface. The complex structure $J$ satisfies $J^2 = -1$ and determines the phase of the crossing energy. Electromagnetic charge is the winding number of this phase around the $\mathrm{U}(1)$ fiber of the Hopf map $\mathrm{SU}(2) \to \mathbb{CP}^1$.
-3. **The symplectic pairing** on the :refterm[color tube coordinates]{#color-tube-coordinates}. The T-duality involution $\iota \colon (X, z) \mapsto (z, X)$ on the symmetric cubic $F(X, z) = F(z, X)$ exchanges color and spacetime degrees of freedom. The symplectic form $\omega = dX \wedge dz$ is invariant under $\iota$. The Coulomb interaction is the component of the crossing energy that transforms as a $(1,1)$-form under the complex structure.
+2. **The complex structure** on the color elliptic curve $\mathcal{E}_z$. The embedding $\Sigma_4 \hookrightarrow \mathbb{P}^4$ induces a Kähler structure on Bring's surface. The complex structure $J$ satisfies $J^2 = -1$ and determines the phase of the crossing energy. The winding number of this phase around the $\mathrm{U}(1)$ fiber of the Hopf map $\mathrm{SU}(2) \to \mathbb{CP}^1$ is the weight along the [time loop](#def:reeb-time-loop). It is not read as electric charge, whose place in the fiber picture is open.
+3. **The symplectic pairing** on the :refterm[color tube coordinates]{#color-tube-coordinates}. The T-duality involution $\iota \colon (X, z) \mapsto (z, X)$ on the symmetric cubic $F(X, z) = F(z, X)$ exchanges the color coordinate and the pair ratio. The symplectic form $\omega = dX \wedge dz$ is invariant under $\iota$. The Coulomb interaction is the component of the crossing energy that transforms as a $(1,1)$-form under the complex structure.
 
 Electromagnetism is intrinsic to any knot. Every charged particle (knot with nonzero antisymmetric crossing energy) automatically couples electromagnetically. This structure yields three consequences:
 - **Universality**. All charged particles interact, regardless of knot type or genus.
@@ -38,7 +38,7 @@ The knot $T_{2,9}$, the three-fold cover of the trefoil, carries the strong inte
 | Winding | $9 = 3 \times 3$ | Interpolates 3 color copies of $T_{2,3}$ |
 | Genus | $4$ (saturating) | Maximal topological complexity |
 | Crossings | $9$ (all same sign) | Three crossing triples, one per :refterm[color tube]{#color-tube-fibers} |
-| Hyperbolic volume | $0$ | Massless carrier (gluon) |
+| Hyperbolic volume | $0$ | Massless carrier |
 | Meridional strands | $m = 2$ | Same winding family as leptons/quarks |
 
 The strong force binds by interpolation. The knot $T_{2,9}$ wraps through all three color fibers in a single closed curve. This provides the topological rigidity that confines quarks into baryons. The three $S_3$ subgroups of the automorphism group $S_5$ of Bring's surface are the subgroups that leave one of the three $T_{2,3}$ periods of $T_{2,9}$ invariant.
@@ -55,7 +55,7 @@ The knot $T_{3,5}$ carries the weak interaction. It is the cross-family generato
 | Winding | $(3, 5)$ | Bridges $m = 3$ (quark) and $n = 5$ (second generation) |
 | Genus | $4$ (saturating) | Near-boundary of embeddability |
 | Crossings | $10$ | High complexity $\to$ weak coupling |
-| Hyperbolic volume | $0$ | Zero topological mass from volume; mass from crossings |
+| Hyperbolic volume | $0$ | Vacuum volume scale $0$; mass from crossings |
 | Knot group | $\langle x, y \mid x^3 = y^5 \rangle$ | Intertwines 3-color and 5-fold winding |
 
 The torus knot $T_{3,5}$ uniquely combines winding numbers from both families: $m = 3$ from the quark sector, and $n = 5$ from the $T_{2,5}$ column. This cross-link drives flavor-changing processes. The weak interaction transmutes quarks between generations and converts quarks to leptons because $T_{3,5}$ topologically connects both sectors.

@@ -1,4 +1,4 @@
-One verifies the [Quantum lifting condition](#def:yekutieli-lifting-condition) for line bundles on $\mathbb{CP}^1 \cong \mathrm{SU}(2)/\mathrm{U}(1)$, the base of the Hopf fibration of [SU(2) as a QOU](#ex:qou-su2).
+This example verifies the [Quantum lifting condition](#def:yekutieli-lifting-condition) for line bundles on $\mathbb{CP}^1 \cong \mathrm{SU}(2)/\mathrm{U}(1)$, the base of the Hopf fibration of [SU(2) as a QOU](#ex:qou-su2).
 
 **The site.** Let $\mathcal{S} = \mathbb{CP}^1$ with the analytic topology.
 

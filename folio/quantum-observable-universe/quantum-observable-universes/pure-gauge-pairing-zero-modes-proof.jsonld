@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-pure-gauge-pairing-zero-modes"
   ],
+  "leanRef": "qou:QOU.Variational.pure_gauge_zero_modes",
   "text": "pure-gauge-pairing-zero-modes-proof.md",
   "provenance": "authored"
 }

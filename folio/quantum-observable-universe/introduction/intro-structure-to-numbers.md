@@ -22,7 +22,7 @@ algorithm ([derivation chain](#prose:pre-archimedean-derivation-chain)).
    $n$, exactly as $\mathbb{C}[S_n]$ does at $q = 1$. On each block
    the trace is an ordinary matrix trace, the character $\chi_\lambda$,
    so the Markov trace becomes a finite weighted sum
-   $\mathrm{tr}_M = \sum_\lambda y_\lambda \chi_\lambda$ — the Fourier
+   $\mathrm{tr}_M = \sum_\lambda y_\lambda \chi_\lambda$, the Fourier
    decomposition of the trace over the irreducible blocks
    ([Wedderburn decomposition](#prop:wedderburn-as-noncomm-fourier)).
 
@@ -71,7 +71,7 @@ algorithm ([derivation chain](#prose:pre-archimedean-derivation-chain)).
 > route. Every value above is obtained by exact rational arithmetic in
 > $\mathbb{Q}(q)$ specialised at $q_0$.
 
-The order matters. The categorical steps fix *shapes* — which knots,
-which blocks, which weights — without reference to any measurement;
+The order matters. The categorical steps fix *shapes* (which knots,
+which blocks, which weights) without reference to any measurement;
 the measured world enters only at step five, in the three numbers
 described next.

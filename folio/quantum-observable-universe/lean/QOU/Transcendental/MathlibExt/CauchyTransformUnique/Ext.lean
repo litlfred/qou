@@ -73,7 +73,7 @@ theorem ext_of_cauchyTransform {P Q : Measure ℝ} [IsFiniteMeasure P] [IsFinite
         · rw [← integral_sub (hint R f) (hint R g)]
           simpa using (f - g).norm_integral_le_mul_norm R
         · have := (continuous_const.mul (continuous_id.sub continuous_const).norm : Continuous fun f => R.real Set.univ * ‖id f - g‖).tendsto g
-          simpa using this
+          simpa [Function.comp_def, Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.smul_def] using this
       have hN : IsClosed (N : Set (ℝ →ᵇ ℂ)) := isClosed_eq (hcont P) (hcont Q)
       refine Submodule.topologicalClosure_minimal _ (Submodule.span_le.2 ?_) hN
       rintro _ ⟨z, hz, rfl⟩

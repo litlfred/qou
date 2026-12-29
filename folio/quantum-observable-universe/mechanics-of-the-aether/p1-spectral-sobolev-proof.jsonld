@@ -5,19 +5,17 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-q-spectral-sobolev-sketch",
+  "@id": "papers/quantum-observable-universe/blocks/prf-covariant-laplacian-multiplicity",
   "@type": [
     "folio-assistant-sci:Proof",
     "doco:Section"
   ],
-  "label": "prf:q-spectral-sobolev-sketch",
+  "label": "prf:covariant-laplacian-multiplicity",
   "kind": "proof",
-  "title": "Spectral theory and Sobolev embedding of the $q$-Laplacian on $\\Omega^1(A)$",
+  "title": "Proof that a left-covariant operator has high multiplicities",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-q-spectral-sobolev",
-    "papers/quantum-observable-universe/blocks/prop-q-integer-square-bounds"
+    "papers/quantum-observable-universe/blocks/prop-covariant-laplacian-multiplicity"
   ],
-  "proofSketch": true,
   "text": "p1-spectral-sobolev-proof.md",
   "provenance": "authored"
 }

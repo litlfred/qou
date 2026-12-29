@@ -12,7 +12,7 @@
   algebraic step proved here over any (R, σ) is that a σ-fixed element has zero
   bar-odd part, and (§6) that amphichirality forces CS to be 0 or half its
   period. Which of the two holds for 4_1 is Neumann's computed value
-  CS(4_1) = 0 (cited [neumann2004], not formalised here).
+  CS(4_1) = 0, proved in `QOU.HyperbolicVolume.Neumann.figureEight_chernSimons`.
 
   This is the (R,σ)-generalization the literature's ℂ-results need (owner's
   "not just ℂ"): bar-involution σ replaces complex conjugation; the elementary
@@ -49,7 +49,7 @@ theorem barEven_add_barOdd (V : R) : barEven σ V + barOdd σ V = 2 * V := by
 /-- **Self-duality kills the imaginary face.** A σ-fixed (amphichiral /
     self-dual) element — the figure-eight 4_1 / Higgs — has zero bar-ODD part.
     This is the algebraic step behind CS(4_1) = 0; the value itself is
-    Neumann's computation (cited, not formalised). -/
+    the computation in `QOU.HyperbolicVolume.Neumann.figureEight_chernSimons`. -/
 theorem selfDual_barOdd_zero (V : R) (hV : σ V = V) : barOdd σ V = 0 := by
   simp only [barOdd, hV, sub_self]
 
@@ -137,13 +137,13 @@ noncomputable def laurentBar : LaurentPolynomial ℤ →+* LaurentPolynomial ℤ
 theorem laurentBar_T (k : ℤ) :
     laurentBar (T k : LaurentPolynomial ℤ) = (T (-k) : LaurentPolynomial ℤ) := by
   unfold laurentBar T
-  exact AddMonoidAlgebra.domCongr_single ℤ ℤ negIntAddEquiv k (1 : ℤ)
+  exact AddMonoidAlgebra.domCongr_single (R := ℤ) (A := ℤ) negIntAddEquiv k (1 : ℤ)
 
 /-- Evaluating `T k : LaurentPolynomial ℤ` at exponent `m : ℤ` gives `if k = m then 1 else 0`. -/
 theorem coeff_T (k m : ℤ) :
-    (T k : LaurentPolynomial ℤ) m = if k = m then 1 else 0 := by
+    (T k : LaurentPolynomial ℤ).coeff m = if k = m then 1 else 0 := by
   unfold T
-  exact Finsupp.single_apply
+  exact AddMonoidAlgebra.coeff_single_apply
 
 /-- The Jones polynomial of the figure-eight knot `4₁` in `ℤ[q, q⁻¹]`:
 `J(4₁; q) = q² - q + 1 - q⁻¹ + q⁻²`. -/
@@ -180,16 +180,18 @@ theorem laurentBar_jonesTrefoil_ne :
     barOdd laurentBar jonesTrefoil ≠ 0 := by
   have hne : laurentBar jonesTrefoil ≠ jonesTrefoil := by
     intro h
-    have hcoeff : (laurentBar jonesTrefoil) 1 = jonesTrefoil 1 :=
-      congrArg (fun p : LaurentPolynomial ℤ => p 1) h
-    have hL : (laurentBar jonesTrefoil) 1 = 0 := by
+    have hcoeff : (laurentBar jonesTrefoil).coeff 1 = jonesTrefoil.coeff 1 :=
+      congrArg (fun p : LaurentPolynomial ℤ => p.coeff 1) h
+    have hL : (laurentBar jonesTrefoil).coeff 1 = 0 := by
       unfold jonesTrefoil
       rw [map_sub, map_add, laurentBar_T, laurentBar_T, laurentBar_T,
+        AddMonoidAlgebra.coeff_sub, AddMonoidAlgebra.coeff_add,
         Finsupp.sub_apply, Finsupp.add_apply, coeff_T, coeff_T, coeff_T]
       decide
-    have hR : jonesTrefoil 1 = 1 := by
+    have hR : jonesTrefoil.coeff 1 = 1 := by
       unfold jonesTrefoil
-      rw [Finsupp.sub_apply, Finsupp.add_apply, coeff_T, coeff_T, coeff_T]
+      rw [AddMonoidAlgebra.coeff_sub, AddMonoidAlgebra.coeff_add,
+        Finsupp.sub_apply, Finsupp.add_apply, coeff_T, coeff_T, coeff_T]
       decide
     rw [hL, hR] at hcoeff
     exact zero_ne_one hcoeff
@@ -349,7 +351,7 @@ Orientation reversal negates the Chern–Simons invariant modulo its period
 isometric to its own reverse, so `CS ≡ −CS`, i.e. `2·CS` is a multiple of the
 period. This section proves the arithmetic consequence: `CS` is a multiple of
 half the period, so modulo the period it is `0` or `p/2`. Which of the two
-holds for `4₁` is Neumann's computed value `CS(4₁) = 0` (cited, not formalised). -/
+holds for `4₁` is the value `CS(4₁) = 0` of `QOU.HyperbolicVolume.Neumann.figureEight_chernSimons`. -/
 
 /-- If `cs ≡ −cs` modulo `p`, then `cs` is an integer multiple of `p/2`. -/
 theorem cs_half_period_of_amphichiral (cs p : ℝ) (h : ∃ k : ℤ, cs + cs = k * p) :
@@ -371,7 +373,7 @@ self-dual Higgs statement: the `4₁` braid word is carried to its mirror by
 rotation and the diagram flip; its Jones polynomial is bar-fixed with zero
 bar-odd part; the trefoil's is not (so bar-fixedness detects chirality); and an
 amphichiral Chern–Simons value is `0` or half the period modulo the period.
-That `CS(4₁)` is the `0` branch is Neumann's cited value. -/
+That `CS(4₁)` is the `0` branch is `QOU.HyperbolicVolume.Neumann.figureEight_chernSimons`. -/
 theorem figure_eight_self_dual_real_volume :
     ((mirrorBraidWord figureEightBraidWord = [-1, 2, -1, 2] ∧
       (mirrorBraidWord figureEightBraidWord).rotate 1 =

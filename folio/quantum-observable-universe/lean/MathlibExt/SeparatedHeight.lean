@@ -66,11 +66,11 @@ theorem sumElim_eq_mapDomain_add (i : σ →₀ ℕ) (j : τ →₀ ℕ) :
   ext x
   cases x with
   | inl a =>
-    rw [Finsupp.add_apply, Finsupp.mapDomain_apply Sum.inl_injective,
+    rw [Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective Sum.inl_injective,
       Finsupp.mapDomain_notin_range (f := Sum.inr) j (Sum.inl a) (by simp),
       Finsupp.sumElim_inl, add_zero]
   | inr b =>
-    rw [Finsupp.add_apply, Finsupp.mapDomain_apply Sum.inr_injective,
+    rw [Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective Sum.inr_injective,
       Finsupp.mapDomain_notin_range (f := Sum.inl) i (Sum.inr b) (by simp),
       Finsupp.sumElim_inr, zero_add]
 
@@ -87,7 +87,7 @@ theorem eq_sumElim (n : (σ ⊕ τ) →₀ ℕ) :
 /-- **The identity this module rests on.**  For disjoint variable groups the coefficients of a
 product are *exactly* the products of the coefficients:
 
-    coeff (i ⊞ j) (U · V) = coeff i U * coeff j V
+    (U · V).coeff (i ⊞ j) = coeff i U * coeff j V
 
 `coeff_mul` sums over the antidiagonal of `i ⊞ j`, but a summand can be non-zero only if its
 first component is supported on `σ` and its second on `τ` — and there is exactly one such
@@ -97,12 +97,11 @@ Stated over any `CommRing`; no domain hypothesis, because the vanishing of the o
 established factor-by-factor rather than through `mul_ne_zero_iff`. -/
 theorem coeff_sumElim_rename_mul (u : MvPolynomial σ R) (v : MvPolynomial τ R)
     (i : σ →₀ ℕ) (j : τ →₀ ℕ) :
-    coeff (Finsupp.sumElim i j)
-        ((rename Sum.inl u : MvPolynomial (σ ⊕ τ) R) * rename Sum.inr v)
-      = coeff i u * coeff j v := by
+    ((rename Sum.inl u : MvPolynomial (σ ⊕ τ) R) * rename Sum.inr v).coeff (Finsupp.sumElim i j)
+      = u.coeff i * v.coeff j := by
   have hexp : (rename Sum.inl u : MvPolynomial (σ ⊕ τ) R) * rename Sum.inr v =
       ∑ a ∈ u.support, ∑ b ∈ v.support,
-        monomial (Finsupp.sumElim a b) (coeff a u * coeff b v) := by
+        monomial (Finsupp.sumElim a b) (u.coeff a * v.coeff b) := by
     conv_lhs => rw [u.as_sum, v.as_sum, map_sum, map_sum, Finset.sum_mul]
     refine Finset.sum_congr rfl fun a _ => ?_
     rw [Finset.mul_sum]
@@ -124,7 +123,7 @@ theorem coeff_sumElim_rename_mul (u : MvPolynomial σ R) (v : MvPolynomial τ R)
     · exact Finsupp.single_eq_same
     · intro b _ hbj
       have hnot : Finsupp.sumElim i j ∉
-          (monomial (Finsupp.sumElim i b) (coeff i u * coeff b v)).support := by
+          (monomial (Finsupp.sumElim i b) (u.coeff i * v.coeff b)).support := by
         intro hm
         exact hbj (hsumElim_inj (Finset.mem_singleton.mp (support_monomial_subset hm)).symm).2
       exact notMem_support_iff.mp hnot
@@ -134,7 +133,7 @@ theorem coeff_sumElim_rename_mul (u : MvPolynomial σ R) (v : MvPolynomial τ R)
     rw [coeff_sum]
     exact Finset.sum_eq_zero fun b _ => by
       have hnot : Finsupp.sumElim i j ∉
-          (monomial (Finsupp.sumElim a b) (coeff a u * coeff b v)).support := by
+          (monomial (Finsupp.sumElim a b) (u.coeff a * v.coeff b)).support := by
         intro hm
         exact hai (hsumElim_inj (Finset.mem_singleton.mp (support_monomial_subset hm)).symm).1
       exact notMem_support_iff.mp hnot
@@ -145,8 +144,8 @@ theorem coeff_sumElim_rename_mul (u : MvPolynomial σ R) (v : MvPolynomial τ R)
 
 Immediate from the identity: every coefficient of the product is a single product `uᵢvⱼ`. -/
 theorem abs_coeff_mul_separated_le {u : MvPolynomial σ ℤ} {v : MvPolynomial τ ℤ} {Bu Bv : ℤ}
-    (hu : ∀ i, |coeff i u| ≤ Bu) (hv : ∀ j, |coeff j v| ≤ Bv) (n : (σ ⊕ τ) →₀ ℕ) :
-    |coeff n ((rename Sum.inl u : MvPolynomial (σ ⊕ τ) ℤ) * rename Sum.inr v)| ≤ Bu * Bv := by
+    (hu : ∀ i, |u.coeff i| ≤ Bu) (hv : ∀ j, |v.coeff j| ≤ Bv) (n : (σ ⊕ τ) →₀ ℕ) :
+    |((rename Sum.inl u : MvPolynomial (σ ⊕ τ) ℤ) * rename Sum.inr v).coeff n| ≤ Bu * Bv := by
   have hBu : (0 : ℤ) ≤ Bu := le_trans (abs_nonneg _) (hu 0)
   rw [eq_sumElim n, coeff_sumElim_rename_mul, abs_mul]
   exact mul_le_mul (hu _) (hv _) (abs_nonneg _) hBu
@@ -158,24 +157,24 @@ Gelfond's inequality.
 It requires nothing of the kind.  Choose any `j` in the support of `V`; then `coeff j V` is a
 non-zero integer, so `1 ≤ |coeff j V|`, and
 
-    |coeff i U|  ≤  |coeff i U| · |coeff j V|  =  |coeff (i ⊞ j) (U · V)|  ≤  B.
+    |coeff i U|  ≤  |coeff i U| · |coeff j V|  =  |(U · V).coeff (i ⊞ j)|  ≤  B.
 
 The middle step is the identity, not an estimate.  Gelfond bounds the heights of factors of a
 product in *shared* variables, where the coefficients genuinely mix; in disjoint variables
 they do not mix, and the bound is free. -/
 theorem abs_coeff_le_of_mul_separated {u : MvPolynomial σ ℤ} {v : MvPolynomial τ ℤ}
     (hv : v ≠ 0) {B : ℤ}
-    (hB : ∀ n, |coeff n ((rename Sum.inl u : MvPolynomial (σ ⊕ τ) ℤ) * rename Sum.inr v)| ≤ B)
-    (i : σ →₀ ℕ) : |coeff i u| ≤ B := by
+    (hB : ∀ n, |((rename Sum.inl u : MvPolynomial (σ ⊕ τ) ℤ) * rename Sum.inr v).coeff n| ≤ B)
+    (i : σ →₀ ℕ) : |u.coeff i| ≤ B := by
   obtain ⟨j, hj⟩ : v.support.Nonempty :=
     Finset.nonempty_iff_ne_empty.mpr (fun h => hv (support_eq_empty.mp h))
-  have hvj : coeff j v ≠ 0 := mem_support_iff.mp hj
-  have h1 : (1 : ℤ) ≤ |coeff j v| := Int.one_le_abs (by omega)
-  calc |coeff i u| ≤ |coeff i u| * |coeff j v| :=
+  have hvj : v.coeff j ≠ 0 := mem_support_iff.mp hj
+  have h1 : (1 : ℤ) ≤ |v.coeff j| := Int.one_le_abs (by omega)
+  calc |u.coeff i| ≤ |u.coeff i| * |v.coeff j| :=
         le_mul_of_one_le_right (abs_nonneg _) h1
-    _ = |coeff i u * coeff j v| := (abs_mul _ _).symm
-    _ = |coeff (Finsupp.sumElim i j)
-          ((rename Sum.inl u : MvPolynomial (σ ⊕ τ) ℤ) * rename Sum.inr v)| := by
+    _ = |u.coeff i * v.coeff j| := (abs_mul _ _).symm
+    _ = |((rename Sum.inl u : MvPolynomial (σ ⊕ τ) ℤ) * rename Sum.inr v).coeff
+          (Finsupp.sumElim i j)| := by
         rw [coeff_sumElim_rename_mul]
     _ ≤ B := hB _
 
@@ -187,17 +186,17 @@ it.  The induction step of Roth's lemma calls for it: it bounds *both* factors o
 separated Wronskian, not just the first. -/
 theorem abs_coeff_le_of_mul_separated_right {u : MvPolynomial σ ℤ} {v : MvPolynomial τ ℤ}
     (hu : u ≠ 0) {B : ℤ}
-    (hB : ∀ n, |coeff n ((rename Sum.inl u : MvPolynomial (σ ⊕ τ) ℤ) * rename Sum.inr v)| ≤ B)
-    (j : τ →₀ ℕ) : |coeff j v| ≤ B := by
+    (hB : ∀ n, |((rename Sum.inl u : MvPolynomial (σ ⊕ τ) ℤ) * rename Sum.inr v).coeff n| ≤ B)
+    (j : τ →₀ ℕ) : |v.coeff j| ≤ B := by
   obtain ⟨i, hi⟩ : u.support.Nonempty :=
     Finset.nonempty_iff_ne_empty.mpr (fun h => hu (support_eq_empty.mp h))
-  have hui : coeff i u ≠ 0 := mem_support_iff.mp hi
-  have h1 : (1 : ℤ) ≤ |coeff i u| := Int.one_le_abs (by omega)
-  calc |coeff j v| ≤ |coeff i u| * |coeff j v| :=
+  have hui : u.coeff i ≠ 0 := mem_support_iff.mp hi
+  have h1 : (1 : ℤ) ≤ |u.coeff i| := Int.one_le_abs (by omega)
+  calc |v.coeff j| ≤ |u.coeff i| * |v.coeff j| :=
         le_mul_of_one_le_left (abs_nonneg _) h1
-    _ = |coeff i u * coeff j v| := (abs_mul _ _).symm
-    _ = |coeff (Finsupp.sumElim i j)
-          ((rename Sum.inl u : MvPolynomial (σ ⊕ τ) ℤ) * rename Sum.inr v)| := by
+    _ = |u.coeff i * v.coeff j| := (abs_mul _ _).symm
+    _ = |((rename Sum.inl u : MvPolynomial (σ ⊕ τ) ℤ) * rename Sum.inr v).coeff
+          (Finsupp.sumElim i j)| := by
         rw [coeff_sumElim_rename_mul]
     _ ≤ B := hB _
 
@@ -208,17 +207,17 @@ true statement about a different coefficient.  These two examples pin it down ag
 computed by hand: `(3x²)·(5y)` has coefficient `15` at `x²y` and `0` at `x¹y`. -/
 
 example :
-    coeff (Finsupp.sumElim (Finsupp.single () 2) (Finsupp.single () 1))
-      ((rename Sum.inl (C 3 * X () ^ 2 : MvPolynomial Unit ℤ) : MvPolynomial (Unit ⊕ Unit) ℤ)
-        * rename Sum.inr (C 5 * X () : MvPolynomial Unit ℤ)) = 15 := by
+    ((rename Sum.inl (C 3 * X () ^ 2 : MvPolynomial Unit ℤ) : MvPolynomial (Unit ⊕ Unit) ℤ)
+        * rename Sum.inr (C 5 * X () : MvPolynomial Unit ℤ)).coeff
+      (Finsupp.sumElim (Finsupp.single () 2) (Finsupp.single () 1)) = 15 := by
   rw [coeff_sumElim_rename_mul, coeff_C_mul, coeff_X_pow, if_pos rfl, mul_one,
     coeff_C_mul, coeff_X', if_pos rfl, mul_one]
   norm_num
 
 example :
-    coeff (Finsupp.sumElim (Finsupp.single () 1) (Finsupp.single () 1))
-      ((rename Sum.inl (C 3 * X () ^ 2 : MvPolynomial Unit ℤ) : MvPolynomial (Unit ⊕ Unit) ℤ)
-        * rename Sum.inr (C 5 * X () : MvPolynomial Unit ℤ)) = 0 := by
+    ((rename Sum.inl (C 3 * X () ^ 2 : MvPolynomial Unit ℤ) : MvPolynomial (Unit ⊕ Unit) ℤ)
+        * rename Sum.inr (C 5 * X () : MvPolynomial Unit ℤ)).coeff
+      (Finsupp.sumElim (Finsupp.single () 1) (Finsupp.single () 1)) = 0 := by
   rw [coeff_sumElim_rename_mul, coeff_C_mul, coeff_X_pow, if_neg (by simp), mul_zero, zero_mul]
 
 /-! ### Next

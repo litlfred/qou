@@ -102,6 +102,15 @@ for `q_0`:
 - **2927** witness files carry `1.10997858275138…`, the frozen pin that the
   owner ruling retired. Only 194 carry the live value.
 
+  > **Correction (2026-12-27, bean `qou-a28x`).** `1.10997858275138…` is not a
+  > retired pin. It is the **proton** pin, the compute default (owner rulings
+  > 2026-08-07, 2026-08-15 R2); the retired frozen muon pin is
+  > `1.1099785955573347`. The owner then ruled (card 2026-12-27 15:07Z) that a
+  > bare $q_0$ means the proton pin and the muon pin is written $q_0^{(\mu)}$.
+  > `folio/values/constant-sources.json` now has two rows: `q_0` reads
+  > `computations/q0-proton-pin-50-digit.witness.json`, `q_0_mu` reads
+  > `q-pinning-50-digit.derived_50_digit.q`.
+
 Both round to `1.10998` at six digits, so the prototype is unaffected. But a
 ten-digit quote taken from a downstream witness would publish the retired value
 through a reference that validates. **The source of a shared constant must be

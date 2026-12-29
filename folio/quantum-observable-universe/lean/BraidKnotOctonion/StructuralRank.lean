@@ -29,16 +29,16 @@ Two structural ingredients enter as **class hypotheses** (per
 §3b-cond conditional-class pattern):
 
 1. **Within-μ nesting (max over ν).** For fixed μ, the column spaces
-   of the (μ, ν)-blocks vary with ν as a *nested chain*, not a
-   direct sum.  Joint column-span rank = `max_ν rank(block μ ν)`.
-   Closest published precedent: the Mackey filtration on induced
-   modules for cyclotomic Hecke algebras
-   ([Mathas 2004](https://doi.org/10.1016/S0021-8693(02)00075-3))
-   and its graded refinement
-   ([Hu–Mathas 2012](https://arxiv.org/abs/1008.1462)).  Neither
-   states the column-span / fitting-matrix rank consequence
-   explicitly, but both establish the underlying nested-filtration
-   structure.
+   of the (μ, ν)-blocks of the probe's test panel vary with ν as a
+   *nested chain*, not a direct sum, so the joint column-span rank is
+   `max_ν rank(block μ ν)`.  This is a property of that particular
+   test panel, observed at λ = [7, 2]; it is **not** a theorem about
+   Hecke algebras.  On a panel that spans the Hecke algebra the
+   blocks are spans of matrix coefficients of different irreducibles
+   and are not nested: `no_panelImageStructure_trivial_sign` below
+   gives the smallest counterexample, `H_1 ⊗ H_2 ⊂ H_3` at
+   λ = (2,1).  The Mackey filtration (Mathas 2004; Hu–Mathas 2012)
+   does not imply it.
 
 2. **Across-μ independence (sum over μ).** Different μ-blocks
    contribute orthogonal column spaces, so total rank = `Σ_μ` of
@@ -76,15 +76,12 @@ open scoped DirectSum
     (a) within-μ nesting (joint = max), and
     (b) across-μ independence (total = sum of joints).
 
-    Conjectural status: §3b-cond.  The within-μ nesting field is
-    the Mackey-filtration / Specht-filtration nesting (Mathas 2004;
-    Hu–Mathas 2012), specialized to test-panel column spaces.  Not
-    explicitly stated in the published literature for the
-    fitting-matrix / column-rank shape used here, but mechanically
-    a corollary of those filtration results once the column spaces
-    are identified with Specht-filtration layers. -/
--- Ref: [mathas2004mackey] Filtrations on the Mackey decomposition for cyclotomic Hecke algebras
--- Ref: [hu-mathas2012graded] Graded induction for Specht modules
+    Status: hypothesis about a given test panel.  The across-μ field
+    holds for a spanning panel by Wedderburn's theorem (Geck–Pfeiffer
+    §8–9).  The within-μ field does not hold in general: it fails on
+    a spanning panel (`no_panelImageStructure_trivial_sign`), so it is
+    a property of the probe's panel at λ = [7, 2], not a consequence
+    of the Mackey or Specht filtrations. -/
 -- Ref: [geckpfeiffer2000] Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras §8-9
 class PanelRankDecomposition
     (μIdx : Type) [Fintype μIdx]
@@ -92,8 +89,8 @@ class PanelRankDecomposition
     (blockRank : (μ : μIdx) → νIdx μ → ℕ)
     (jointRankMu : μIdx → ℕ)
     (totalRank : ℕ) : Prop where
-  /-- **Within-μ nesting** (Mackey/Specht filtration; cf. Mathas
-      2004, Hu–Mathas 2012).  The joint column-span rank across
+  /-- **Within-μ nesting** (a property of the test panel; false on a
+      spanning panel, see `no_panelImageStructure_trivial_sign`).  The joint column-span rank across
       all ν-blocks for a fixed μ equals the maximum of the
       individual ν-block ranks — column spaces vary as a nested
       chain in ν, not as a direct sum. -/
@@ -217,8 +214,6 @@ universe u v
        `W μ ν ≤ W μ (νStar μ)` for all ν (within-μ chain).
     2. The per-μ joint sub-spaces `W μ (νStar μ)` are
        complete-lattice-independent (across-μ orthogonality). -/
--- Ref: [mathas2004mackey] Mackey filtration on cyclotomic Hecke induction
--- Ref: [hu-mathas2012graded] Graded induction for Specht modules
 class PanelImageStructure
     {K : Type u} [CommRing K]
     {V : Type v} [AddCommGroup V] [Module K V]
@@ -380,5 +375,63 @@ def toRankDecomposition
     exact finrank_iSup_eq_sum_of_iSupIndep P.independent
 
 end PanelImageStructure
+
+/-! ## The within-μ nesting is not a theorem about Hecke algebras
+
+With a test panel that spans the Hecke algebra, the column spaces of different ν-blocks are
+spans of matrix coefficients of different irreducibles, and they are not nested. The smallest
+case is `H_1 ⊗ H_2 ⊂ H_3` with `λ = (2,1)`, `μ = (1)`: the two ν-blocks are the trivial and
+sign representations of `H_2 = ⟨T | (T - q)(T + 1) = 0⟩`, with `T ↦ q` and `T ↦ -1`. On the
+spanning panel `{1, T}` their coefficient vectors are `(1, q)` and `(1, -1)`. Neither lies in
+the span of the other unless `q = -1`, so no `νStar` dominates both blocks, the joint rank is
+`2`, and `max_ν` is `1`. The nesting used for `λ = [7, 2]` is therefore a property of the
+particular test panel of the probe, not a consequence of the Mackey filtration or of
+Wedderburn's theorem. -/
+
+/-- Coefficient vector of the trivial representation `T ↦ q` on the panel `{1, T}`. -/
+def trivCoeff {R : Type u} [CommRing R] (q : R) : Fin 2 → R := ![1, q]
+
+/-- Coefficient vector of the sign representation `T ↦ -1` on the panel `{1, T}`. -/
+def signCoeff {R : Type u} [CommRing R] : Fin 2 → R := ![1, -1]
+
+/-- **The sign block is not in the trivial block (standard).** -/
+theorem signCoeff_not_mem_span_trivCoeff {R : Type u} [CommRing R] (q : R) (hq : q ≠ -1) :
+    signCoeff ∉ Submodule.span R {trivCoeff q} := by
+  intro h
+  obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp h
+  have h0 := congrFun hc 0
+  have h1 := congrFun hc 1
+  simp [trivCoeff, signCoeff] at h0 h1
+  subst h0
+  exact hq (by simpa using h1)
+
+/-- **The trivial block is not in the sign block (standard).** -/
+theorem trivCoeff_not_mem_span_signCoeff {R : Type u} [CommRing R] (q : R) (hq : q ≠ -1) :
+    trivCoeff q ∉ Submodule.span R {(signCoeff : Fin 2 → R)} := by
+  intro h
+  obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp h
+  have h0 := congrFun hc 0
+  have h1 := congrFun hc 1
+  simp [trivCoeff, signCoeff] at h0 h1
+  subst h0
+  exact hq (by simpa using h1.symm)
+
+/-- **No within-μ nesting on a spanning panel (standard).** For `q ≠ -1` there is no
+`PanelImageStructure` on the two ν-blocks spanned by the trivial and sign coefficient vectors:
+neither block contains the other, so no `νStar` exists. -/
+theorem no_panelImageStructure_trivial_sign {R : Type u} [CommRing R] (q : R) (hq : q ≠ -1) :
+    IsEmpty (PanelImageStructure (K := R) (V := Fin 2 → R) Unit (fun _ => Bool)
+      (fun _ b => if b then Submodule.span R {trivCoeff q} else Submodule.span R {signCoeff})) := by
+  refine ⟨fun P => ?_⟩
+  have h := P.νStar_max ()
+  cases hs : P.νStar () with
+  | false =>
+    have := h true; rw [hs] at this
+    exact trivCoeff_not_mem_span_signCoeff q hq
+      (this (Submodule.subset_span (by simp)))
+  | true =>
+    have := h false; rw [hs] at this
+    exact signCoeff_not_mem_span_trivCoeff q hq
+      (this (Submodule.subset_span (by simp)))
 
 end QOU.BraidKnot

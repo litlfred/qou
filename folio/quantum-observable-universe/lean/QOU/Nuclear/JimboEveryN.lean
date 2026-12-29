@@ -6,6 +6,9 @@ import Mathlib.LinearAlgebra.Lagrange
 import QOU.Nuclear.SpectralDualityTransfer
 import QOU.Core.TwoBlockUnits
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Jucys–Murphy = Casimir difference on `V^{⊗n}`, every `n`
 

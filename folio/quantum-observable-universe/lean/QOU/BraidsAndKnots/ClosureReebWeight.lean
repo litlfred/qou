@@ -7,7 +7,7 @@ import QOU.BraidsAndKnots.ComponentCountSelectivity
 /-!
 # QOU.BraidsAndKnots.ClosureReebWeight — the torus weight of a closed braid
 
-`conj:fermion-boson-weight` says that `T(2,n)` is a fermion (non-zero torus weight) for odd `n`
+`rem:fermion-boson-weight` says that `T(2,n)` is a fermion (non-zero torus weight) for odd `n`
 and a boson (weight zero) for even `n`. The weight of a closure depends on how a form is attached
 to it. This file computes it for the two readings that the paper names.
 

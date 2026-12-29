@@ -1,5 +1,6 @@
 import Mathlib.LinearAlgebra.Charpoly.Basic
 import Mathlib.Algebra.Polynomial.Monic
+import QOU.MassTheory.Backing.BindingRecurrenceNotConstant
 
 /-!
 # Backing for `prop:prolonged-periods-fixed-depth`
@@ -16,6 +17,10 @@ and `a_D⁽ⁿ⁾ = φ(Mⁿ v₀)`.
   `n`, with the same `c`.
 * `prolonged_periods_fixed_depth` — applying `φ(· v₀)`: the periods satisfy
   `a_D^{(n+d)} = Σ_{j<d} c_j a_D^{(n+j)}`, an `n`-independent depth-`d` recurrence.
+* `binding_terms_not_periods` — **`prop:binding-terms-not-prolonged-periods`.** The binding terms,
+  normalised or not, are not periods `φ(Mⁿ v₀)` of an endomorphism of a finitely generated module,
+  not even from some index on. Here the ground ring is an Archimedean ordered ring.
+* `every_sequence_is_period` — without finite generation every sequence has this form.
 
 Base ring: generic `[CommRing R]` with `[Nontrivial R]` (so that the rank is defined);
 no ordering, no division.
@@ -67,7 +72,71 @@ theorem prolonged_periods_fixed_depth [Nontrivial R] [Module.Free R V] [Module.F
     φ ((M ^ (n + finrank R V)) v₀)
       = ∑ j : Fin (finrank R V), kernel M j * φ ((M ^ (n + (j : ℕ))) v₀) := by
   rw [operator_recurrence M _ (kernel M) (exists_fixed_depth M) n]
-  simp only [LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smul_apply, map_sum, map_smul,
+  simp only [LinearMap.sum_apply, LinearMap.smul_apply, map_sum, map_smul,
     smul_eq_mul]
 
+/-! ## The binding terms are not prolonged periods -/
+
+section Binding
+
+open BindingRecurrenceNotConstant
+
+/-- Periods of an endomorphism of a finitely generated module satisfy a relation with constant
+coefficients. -/
+theorem periods_const_rel {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {W : Type*} [AddCommGroup W] [Module K W] [Module.Finite K W] (M : Module.End K W)
+    (φ : W →ₗ[K] K) (v₀ : W) {x : ℕ → K} {N : ℕ} (hx : ∀ n ≥ N, x n = φ ((M ^ n) v₀)) :
+    HasConstRel x := by
+  obtain ⟨p, hp, h0⟩ := LinearMap.exists_monic_and_aeval_eq_zero K M
+  refine ⟨p.natDegree, p.coeff, ⟨p.natDegree, le_rfl, by
+    rw [hp.coeff_natDegree]; exact one_ne_zero⟩, N, fun n hn => ?_⟩
+  have h1 : φ ((M ^ n) (aeval M p v₀)) = 0 := by rw [h0]; simp
+  rw [aeval_eq_sum_range, LinearMap.sum_apply, map_sum, map_sum] at h1
+  rw [← h1]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [hx (n + j) (by omega), pow_add, LinearMap.smul_apply, map_smul, map_smul, smul_eq_mul,
+    Module.End.mul_apply]
+
+/-- **`prop:binding-terms-not-prolonged-periods`.** Let `w` be the `q`-integers for `q ≥ 1`, in
+either convention. Let `b` be positive with `w (m+2) b (m+2) = b (m+1) + b m`, let `f` be positive
+with `f (m+2) = f (m+1) + w (m+1) f m`, and let `B` be the body terms at `q = 1`. None of the three
+sequences agrees from some index on with the periods `φ(Mⁿ v₀)` of an endomorphism `M` of a finitely
+generated module. -/
+theorem binding_terms_not_periods {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    [Archimedean K] {W : Type*} [AddCommGroup W] [Module K W] [Module.Finite K W]
+    (M : Module.End K W) (φ : W →ₗ[K] K) (v₀ : W) (N : ℕ) {q p : K} (hq : 1 ≤ q) (hp0 : 0 ≤ p)
+    (hp1 : p ≤ 1) (hqp : 2 ≤ q + p) {w : ℕ → K} (h0 : w 0 = 0)
+    (hw : ∀ m, w (m + 1) = q * w m + p ^ m) :
+    (∀ b : ℕ → K, (∀ m, 0 < b m) → (∀ m, w (m + 2) * b (m + 2) = b (m + 1) + b m) →
+      ¬ ∀ n ≥ N, b n = φ ((M ^ n) v₀)) ∧
+    (∀ f : ℕ → K, (∀ m, 0 < f m) → (∀ m, f (m + 2) = f (m + 1) + w (m + 1) * f m) →
+      ¬ ∀ n ≥ N, f n = φ ((M ^ n) v₀)) ∧
+    (∀ f B : ℕ → K, (∀ m, 0 < f m) →
+      (∀ m : ℕ, f (m + 2) = f (m + 1) + ((m + 1 : ℕ) : K) * f m) → 0 < B 0 →
+      (∀ n : ℕ, 1 ≤ n → (n : K) * B n = f n) → ¬ ∀ n ≥ N, B n = φ ((M ^ n) v₀)) :=
+  ⟨fun _ hb h hx => normalised_no_const_rel h0.ge (qInteger_step hq hp0 hp1 hqp h0 hw) hb h
+      (periods_const_rel M φ v₀ hx),
+    fun _ hf h hx => raw_no_const_rel h0.ge (qInteger_step hq hp0 hp1 hqp h0 hw) hf h
+      (periods_const_rel M φ v₀ hx),
+    fun _ _ hf h hB0 hB hx => body_no_const_rel hf h hB0 hB (periods_const_rel M φ v₀ hx)⟩
+
+/-- **Without finite generation there is no condition.** Every sequence consists of the periods of
+one endomorphism, the shift of sequences, with evaluation at `0`. -/
+theorem every_sequence_is_period (x : ℕ → R) :
+    x = fun n => LinearMap.proj (R := R) (φ := fun _ : ℕ => R) 0
+      (((LinearMap.funLeft R R Nat.succ) ^ n) x) := by
+  have : ∀ n (y : ℕ → R) k, ((LinearMap.funLeft R R Nat.succ) ^ n) y k = y (k + n) := by
+    intro n
+    induction n with
+    | zero => intro y k; rfl
+    | succ n ih =>
+      intro y k
+      rw [pow_succ, Module.End.mul_apply, ih]
+      exact congrArg y (by omega)
+  funext n
+  rw [LinearMap.proj_apply, this, Nat.zero_add]
+
+end Binding
+
 end QOU.MassTheory.Backing.ProlongedPeriodsFixedDepth
+

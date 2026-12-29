@@ -319,7 +319,6 @@ theorem IsTower.deltaEquiv {s : ℝ} (hs : s * s = 1) {k k' : Fin n → ℕ} {p 
           have : (b 2 - a 2) • (pr x - pr a) = (b 2 - a 2) • (θ • (pr b - pr a)) := by
             rw [e', smul_smul, hθ, mul_div_cancel₀ _ hba]
           have := smul_right_injective _ hba this
-          simp only at this
           rw [← this]; module
         rw [← above_pr x, e2, ← above_pr (a + θ • (b - a))]
         congr 1

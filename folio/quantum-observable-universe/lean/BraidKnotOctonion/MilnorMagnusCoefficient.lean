@@ -45,15 +45,15 @@ negative and this positive result are two sides of one fact:
 > element** (the `(0,A)` Magnus coordinate `= ±1`); it is the *cyclic trace*
 > that annihilates it, **not** the coefficient that vanishes.
 
-This does **NOT** discharge `MilnorExactOrderConjecture` (#4471, the QOU
-**Markov-trace** deficit `D_A`'s leading coefficient being nonzero).  Identifying
+This is not the proof of the exact order law (#4471, the QOU **Markov-trace**
+deficit `D_A`'s leading coefficient being nonzero), which is
+`MilnorOrderLawGeneral.milnor_exact_order`, proved at ring level from q = 1.  Identifying
 the surviving off-diagonal Magnus coefficient `±1` with the *Markov-trace*
 deficit's leading coefficient is the Bar-Natan / Habegger–Masbaum
 Milnor = leading-Vassiliev bridge (`BrunnianVassilievBridge`, stated
 instance-less in the Vassiliev scaffold), which Mathlib does not have.  The
 trace-normalised leading-coefficient sequence `μ̄_A = (3/4)·(−2)^{A−3}` (#4480)
-stays **MEASURED**.  `MilnorExactOrderConjecture` is left **instance-less**
-(the honest open state) — no instance is fabricated here.
+stays **MEASURED**: its exact value is not derived.
 
 ## Epistemic status — VISIBLE IN THE TYPES
 
@@ -62,10 +62,10 @@ stays **MEASURED**.  `MilnorExactOrderConjecture` is left **instance-less**
 | `iterCommTower magnusGen n = (−1)ⁿ • E_{0,n+1}` | **PROVED** (0 free params) |
 | length-A Magnus coeff `μ̄(12…A) = ±1 ≠ 0` (off-diagonal `(0,A)` coordinate) | **PROVED** (`milnorMagnusCoeff_ne_zero`) |
 | cyclic **trace** of the realized tower `= 0` (agrees with #4480 Route B) | **PROVED** (`trace_magnusGen_realization_eq_zero`) |
-| QOU **Markov-trace** deficit `D_A` leading coeff `≠ 0` (⇒ exact order law) | **OPEN** — `MilnorExactOrderConjecture` (#4471), no instance; needs the Milnor = leading-Vassiliev bridge (cited, Mathlib-inaccessible) |
+| QOU **Markov-trace** deficit `D_A` leading coeff `≠ 0` (⇒ exact order law) | **PROVED** at ring level — `MilnorOrderLawGeneral.milnor_exact_order` |
 | trace-normalised `μ̄_A = (3/4)·(−2)^{A−3}` | **MEASURED** (#4480), not derived here |
 
--- Ref: [leitner2026] folio/quantum-observable-universe/lean/QOU/MassTheory/MilnorOrderLawGeneral.lean (#4471; iterCommTower + MilnorExactOrderConjecture)
+-- Ref: [leitner2026] folio/quantum-observable-universe/lean/QOU/MassTheory/MilnorOrderLawGeneral.lean (#4471; iterCommTower + milnor_exact_order)
 -- Ref: [leitner2026] folio/quantum-observable-universe/lean/QOU/MassTheory/MilnorExactCoefficient.lean (#4480; Route-B cyclic-trace wall)
 -- Ref: [leitner2026] folio/quantum-observable-universe/lean/QOU/MassTheory/MilnorVassilievGrading.lean (DD-1; grading crux, μ̄ Vassiliev degree A−1)
 -- Ref: [barnatan1995] https://doi.org/10.1016/0040-9383(95)93237-2
@@ -175,8 +175,8 @@ theorem milnorMagnusCoeff_eq (N n : ℕ) (hn : n + 1 < N) :
 
 /-- **The length-A Milnor/Magnus coefficient is nonzero for every `A ≥ 2`.**  The
 honest sub-target *"leading coefficient ≠ 0"* at the Magnus level — the
-topological content `μ̄(12…A) = ±1 ≠ 0`.  (Does **not** discharge
-`MilnorExactOrderConjecture`; see the module docstring.) -/
+topological content `μ̄(12…A) = ±1 ≠ 0`.  (The exact order law is
+`MilnorOrderLawGeneral.milnor_exact_order`; see the module docstring.) -/
 theorem milnorMagnusCoeff_ne_zero (N n : ℕ) (hn : n + 1 < N) [Nontrivial R] :
     milnorMagnusCoeff (R := R) N n hn ≠ 0 := by
   rw [milnorMagnusCoeff_eq]

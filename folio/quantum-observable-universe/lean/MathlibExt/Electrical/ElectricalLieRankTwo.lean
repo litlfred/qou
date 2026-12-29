@@ -7,6 +7,11 @@ import Mathlib.RingTheory.FiniteType
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-!
 # Electrical Lie algebras of types `B₂` and `G₂` (Lam–Pylyavskyy, Lemmas 5.4 and 5.5)
 
@@ -287,8 +292,8 @@ theorem gl2_hom_apply {S : Type*} [CommRing S] [Algebra R S] (φ : Module.End R 
           (LinearMap.inl R R R).comp (LinearMap.snd R R R)⁆ := by
     ext <;> simp [Ring.lie_def]
   conv_lhs => rw [hT]
-  rw [LieHom.map_add, LieHom.map_add, LieHom.map_add, LieHom.map_smul, LieHom.map_smul,
-    LieHom.map_smul, LieHom.map_smul, h12, h21, h22]
+  rw [map_add, map_add, map_add, map_smul, map_smul,
+    map_smul, map_smul, h12, h21, h22]
   simp
 
 /-- Lemma 5.4 needs `2` to be invertible: the electrical Lie algebra of type `B₂` over a commutative
@@ -300,7 +305,7 @@ theorem nonempty_equiv_gl2_iff :
   refine ⟨fun ⟨e⟩ => ?_, fun hu => ⟨equivGl2 hu⟩⟩
   by_contra hu
   let S := R ⧸ Ideal.span {(2 : R)}
-  have hS : Nontrivial S := Ideal.Quotient.nontrivial
+  have hS : Nontrivial S := Ideal.Quotient.nontrivial_iff.mpr
     fun h => hu (Ideal.span_singleton_eq_top.mp h)
   have h2 : (2 : S) = 0 :=
     (Ideal.Quotient.eq_zero_iff_mem (a := (2 : R))).mpr (Ideal.mem_span_singleton_self 2)

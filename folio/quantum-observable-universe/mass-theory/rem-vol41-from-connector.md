@@ -1,4 +1,5 @@
-The $\mathrm{Cal}_q$ relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^{2}$
+The muon relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^{2}$, the alternative
+pin for $\mathrm{Cal}_q$, which is on hold
 ([calibration inputs](#rem:calibration-inputs)) contains the hyperbolic
 volume of the figure-eight knot complement. This remark explains where
 that volume comes from, and separates the parts that are proved from the

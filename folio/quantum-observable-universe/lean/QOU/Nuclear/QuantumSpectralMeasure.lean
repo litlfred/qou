@@ -1,3 +1,4 @@
+import HeckeTemperleyLieb.QIntPolyBasic
 import Mathlib.Tactic
 import Mathlib.Algebra.Ring.GeomSum
 
@@ -10,7 +11,7 @@ Audit of `conj:linear-spectral-measure` (thread "Critically audit and narrow the
 (`SpectralLoopCurrentBridge.cubic_casimir_generating_series`). The weight `k²` is a classical
 count. This file replaces it by quantum integers and records what changes.
 
-* **Base `x` quantum integers** `[k]_x = 1 + x + ⋯ + x^{k-1}` (`qnat`):
+* **Base `x` quantum integers** `[k]_x = 1 + x + ⋯ + x^{k-1}` (`qIntPoly`):
   `(1 − x)(1 − x²)(1 − x³) ∑_{k=1}^{N} [k]_x² x^{k-1} = (1 + x²) − tail_N(x)` with an explicit
   tail (`quantum_casimir_generating_series`), so for `|x| < 1` the quantum multiplier is
   `ℳ₁^q(x) = (1 + x²)/((1 − x)(1 − x²)(1 − x³))`: the pole `(1 − x)³` becomes the
@@ -28,17 +29,14 @@ commutative ring, stated division-free.
 
 namespace QOU.Nuclear.QuantumSpectralMeasure
 
+open QOU.Mass.QHookDimensionBalanced (qIntPoly qIntPoly_at_one one_sub_mul_qIntPoly pow_le_qIntPoly)
+
 open Finset
 
 variable {R : Type*} [CommRing R]
 
-/-- The quantum integer `[k]_x = ∑_{i<k} x^i`. At `x = 1` it is `k`. -/
-def qnat (x : R) (k : ℕ) : R := ∑ i ∈ range k, x ^ i
-
-theorem qnat_one (k : ℕ) : qnat (1 : R) k = k := by simp [qnat]
-
 /-- Truncated quantum Casimir series `∑_{k=1}^{N} [k]_x² x^{k-1}`. -/
-def qCasimirTrunc (x : R) (N : ℕ) : R := ∑ k ∈ range N, qnat x (k + 1) ^ 2 * x ^ k
+def qCasimirTrunc (x : R) (N : ℕ) : R := ∑ k ∈ range N, qIntPoly x (k + 1) ^ 2 * x ^ k
 
 /-- Tail of the truncated quantum series, written in `y = x^N`. -/
 def qTail (x : R) (N : ℕ) : R :=
@@ -51,17 +49,17 @@ theorem quantum_casimir_generating_series (x : R) (N : ℕ) :
   induction N with
   | zero => simp [qCasimirTrunc, qTail]; ring
   | succ n ih =>
-    have h : (1 - x) * qnat x (n + 1) = 1 - x ^ (n + 1) := mul_neg_geom_sum x (n + 1)
+    have h : (1 - x) * qIntPoly x (n + 1) = 1 - x ^ (n + 1) := one_sub_mul_qIntPoly x (n + 1)
     rw [qCasimirTrunc, sum_range_succ, ← qCasimirTrunc, mul_add, ih]
     unfold qTail
     linear_combination
       (1 + x) * (1 + x + x ^ 2) * (1 - x) * x ^ n *
-        ((1 - x) * qnat x (n + 1) + (1 - x ^ (n + 1))) * h
+        ((1 - x) * qIntPoly x (n + 1) + (1 - x ^ (n + 1))) * h
 
 /-- At `x = 1` the quantum weight is the classical `k²`. -/
 theorem qCasimirTrunc_one (N : ℕ) :
     qCasimirTrunc (1 : R) N = ∑ k ∈ range N, ((k : R) + 1) ^ 2 := by
-  simp [qCasimirTrunc, qnat_one]
+  simp [qCasimirTrunc, qIntPoly_at_one]
 
 section Cleared
 
@@ -94,22 +92,15 @@ theorem quantumM1_lt_classical {x M Q : R} (h0 : 0 < x) (h1 : x < 1) (hu : IsUni
   have hD0 : 0 < (1 + x) ^ 2 * (1 + x + x ^ 2) := by positivity
   nlinarith [mul_le_mul_of_nonneg_right hle hD0.le, mul_lt_mul_of_pos_left hD hMpos]
 
-/-- The top summand bounds a quantum integer with base `≥ 1`. -/
-theorem pow_le_qnat {y : R} (hy : 1 ≤ y) (k : ℕ) (hk : 1 ≤ k) : y ^ (k - 1) ≤ qnat y k := by
-  obtain ⟨m, rfl⟩ : ∃ m, k = m + 1 := ⟨k - 1, by omega⟩
-  simp only [qnat, Nat.add_sub_cancel, sum_range_succ]
-  have : 0 ≤ ∑ i ∈ range m, y ^ i := sum_nonneg fun i _ => pow_nonneg (by linarith) i
-  linarith
-
 /-- **Divergence at the linear argument.** Let `s = [k]_q` be the symmetric quantum integer,
 `s·q^{k-1} = ∑_{i<k} q^{2i}`, and `t = [k]_q²·q^{-(k-1)}` the `k`-th term of the series at
 `x = q⁻¹`, `t·q^{k-1} = s²`. For `q ≥ 1` every such term is at least `1`. -/
 theorem one_le_symTerm {q s t : R} (hq : 1 ≤ q) (k : ℕ) (hk : 1 ≤ k)
-    (hs : s * q ^ (k - 1) = qnat (q ^ 2) k) (ht : t * q ^ (k - 1) = s ^ 2) : 1 ≤ t := by
+    (hs : s * q ^ (k - 1) = qIntPoly (q ^ 2) k) (ht : t * q ^ (k - 1) = s ^ 2) : 1 ≤ t := by
   have hq0 : 0 < q := by linarith
   have hp : 0 < q ^ (k - 1) := pow_pos hq0 _
   have h1 : 1 ≤ q ^ (k - 1) := one_le_pow₀ hq
-  have hb : (q ^ 2) ^ (k - 1) ≤ qnat (q ^ 2) k := pow_le_qnat (one_le_pow₀ hq) k hk
+  have hb : (q ^ 2) ^ (k - 1) ≤ qIntPoly (q ^ 2) k := pow_le_qIntPoly (sq_nonneg q) hk
   have hsq : q ^ (k - 1) * q ^ (k - 1) = (q ^ 2) ^ (k - 1) := by
     rw [← pow_mul, mul_comm 2, pow_mul]; ring
   have hs' : q ^ (k - 1) ≤ s := by
@@ -123,7 +114,7 @@ theorem one_le_symTerm {q s t : R} (hq : 1 ≤ q) (k : ℕ) (hk : 1 ≤ k)
 
 /-- Hence the partial sums of the symmetric series grow at least linearly. -/
 theorem le_sum_symTerm {q : R} (hq : 1 ≤ q) (s t : ℕ → R)
-    (hs : ∀ k, s k * q ^ k = qnat (q ^ 2) (k + 1)) (ht : ∀ k, t k * q ^ k = s k ^ 2) (N : ℕ) :
+    (hs : ∀ k, s k * q ^ k = qIntPoly (q ^ 2) (k + 1)) (ht : ∀ k, t k * q ^ k = s k ^ 2) (N : ℕ) :
     (N : R) ≤ ∑ k ∈ range N, t k := by
   calc (N : R) = ∑ _k ∈ range N, (1 : R) := by simp
     _ ≤ _ := sum_le_sum fun k _ =>

@@ -122,8 +122,8 @@ theorem blockTrace_eq (W : SnWedderburnSpectralData R n) :
 theorem sumSq_dim_eq (W : SnWedderburnSpectralData R n) :
     ∑ i, (W.d i : R) ^ 2 = (n.factorial : R) := by
   have hM : Module.finrank R (MonoidAlgebra R (Equiv.Perm (Fin n))) = n.factorial := by
-    unfold MonoidAlgebra
-    rw [Module.finrank_finsupp_self, Fintype.card_perm, Fintype.card_fin]
+    rw [(MonoidAlgebra.coeffLinearEquiv R).finrank_eq, Module.finrank_finsupp_self,
+      Fintype.card_perm, Fintype.card_fin]
   have h := congrArg (LinearMap.trace R (MonoidAlgebra R (Equiv.Perm (Fin n)))) W.complete
   rw [map_sum, LinearMap.trace_id, hM] at h
   rw [← h]
@@ -180,8 +180,8 @@ noncomputable def spectralData_zero : SnWedderburnSpectralData R 0 where
   isProj := fun _ => ⟨fun _ => Submodule.mem_top, fun _ _ => rfl⟩
   rank := fun _ => by
     have h1 : Module.finrank R (MonoidAlgebra R (Equiv.Perm (Fin 0))) = 1 := by
-      unfold MonoidAlgebra
-      rw [Module.finrank_finsupp_self, Fintype.card_perm, Fintype.card_fin, Nat.factorial_zero]
+      rw [(MonoidAlgebra.coeffLinearEquiv R).finrank_eq, Module.finrank_finsupp_self,
+        Fintype.card_perm, Fintype.card_fin, Nat.factorial_zero]
     rw [finrank_top, h1, one_pow]
   decomp := by
     rw [show centralC2 (R := R) 0 = 0 from by simp [centralC2], LinearMap.mulLeft_zero_eq_zero]

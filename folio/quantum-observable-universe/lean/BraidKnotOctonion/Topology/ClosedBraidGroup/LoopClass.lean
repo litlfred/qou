@@ -38,9 +38,8 @@ theorem loopCls_eq {p q : Path x x} (h : p.Homotopic q) : loopCls p = loopCls q 
 /-- Two loops have the same class if and only if they are homotopic. -/
 theorem loopCls_eq_iff {p q : Path x x} : loopCls p = loopCls q ↔ p.Homotopic q := by
   refine ⟨fun h => ?_, loopCls_eq⟩
-  have h := inv_injective h
-  simp only [VanKampen.ofLoop] at h
-  exact Quotient.exact ((CategoryTheory.Groupoid.isoEquivHom _ _).symm.injective h)
+  have h := congrArg CategoryTheory.End.asHom (inv_injective h)
+  exact Quotient.exact h
 
 /-- Every element of the fundamental group is the class of a loop. -/
 theorem loopCls_surjective (g : FundamentalGroup X x) : ∃ p : Path x x, loopCls p = g := by

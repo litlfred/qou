@@ -112,7 +112,7 @@ theorem exists_joins_of_tendsto {P Q : ℕ → ℝ → ℂ} {Φ : ℕ → ℂ �
     exact (h3 n z hz).trans_lt hn
   have hlim : ∀ {r : ℕ → ℂ} {a : ℂ}, (∀ n, ‖r n - a‖ ≤ ε n) → Tendsto r atTop (𝓝 a) := fun hr =>
     tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero (fun _ => norm_nonneg _) hr hε)
-  refine ⟨F, ⟨h6.continuousOn (Eventually.of_forall fun n => (h n).cont), ?_, ?_, fun t => ?_, fun t => ?_⟩⟩
+  refine ⟨F, ⟨h6.continuousOn (Eventually.of_forall fun n => (h n).cont).frequently, ?_, ?_, fun t => ?_, fun t => ?_⟩⟩
   · exact (h6.mono (preimage_mono Ioo_subset_Icc_self)).tendstoLocallyUniformlyOn.differentiableOn
       (Eventually.of_forall fun n => (h n).diff) (isOpen_Ioo.preimage continuous_im)
   · obtain ⟨C, hC⟩ := (h 0).bdd

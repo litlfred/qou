@@ -251,7 +251,7 @@ lemma finite_words (hv : ρ.P lam v = v) (ht : (I → ℤ) →+ ℤ) (hht : ∀ 
   obtain ⟨N, hN⟩ : ∃ N : ℕ, ∀ μ ∈ ρ.S, ht lam - ht μ ≤ N := by
     refine ⟨ρ.S.sup fun μ => (ht lam - ht μ).toNat, fun μ hμ => ?_⟩
     have := Finset.le_sup (f := fun μ => (ht lam - ht μ).toNat) hμ
-    dsimp only at this
+    (try dsimp only at this)
     omega
   have hlen : ∀ w : List I, (w.length : ℤ) ≤ ht lam - ht (wtOf a lam w) := by
     intro w
@@ -519,7 +519,6 @@ theorem exists_lattice [IsPrincipalIdealRing A]
   have h1 : ∀ t, hb.equiv (((latticeRep hv).P μ).baseChange K t) = ρ.P μ (hb.equiv t) := by
     intro t
     induction t with
-    | zero => simp
     | add s t hs ht => simp only [map_add, hs, ht]
     | tmul c x =>
       rw [LinearMap.baseChange_tmul, IsBaseChange.equiv_tmul, IsBaseChange.equiv_tmul, map_smul]

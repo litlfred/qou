@@ -15,7 +15,8 @@
   "title": "The $\\mathrm{Cal}_q$ carrier $\\mathrm{Vol}(4_1)/\\hbar_q^{2}$ and the Stokes form $\\mathrm{Vol}(4_1)\\,q/(\\ln q)^{2}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-calibration-inputs",
-    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-log-mass-slope-not-volume"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/rem-calibration-inputs",
   "tags": [

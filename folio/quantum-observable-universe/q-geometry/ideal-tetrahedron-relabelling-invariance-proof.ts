@@ -7,5 +7,5 @@ export default proof({
     "prop:ideal-tetrahedron-relabelling-invariance",
     "thm:kummer-bloch-wigner-identity",
   ],
-  cites: ["thurston1978", "milnor1982"],
+  cites: ["thurston1978"],
 });

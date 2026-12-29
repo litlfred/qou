@@ -1,6 +1,9 @@
 import HeckeTemperleyLieb.TLRectFibreFull
 import Mathlib.CategoryTheory.Idempotents.Karoubi
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Temperley–Lieb category is the category of tensor powers of `K²` as comodules (M9a)
 

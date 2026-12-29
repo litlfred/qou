@@ -49,12 +49,12 @@ theorem convergent_solution_iff {q : Kˣ} (hq : 1 < ‖(q : K)‖) {δ : ℕ} (h
         zpow_zero, Units.val_one, ContinuousLinearMap.one_apply]
     have h4 := smul_eq_zero_of_sum_root hζ (fun j => ∑' m, borelTerm ζ t L U j m)
       (min N N' - δ) (fun r hr => h1 _ (by rw [mem_range] at hr; omega)) hi
-    exact (smul_eq_zero.1 h4).resolve_left hδK
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero h4).resolve_left hδK
   · intro h
     obtain ⟨F, hF, hF'⟩ := exists_convergent_solution (N := N) hq hδ ht ht0 L hU fun n hn => by
       have h2 := sum_borel_values hq hδ ht hζ L hU hN hn
       rw [sum_eq_zero fun j hj => by rw [h j hj, map_zero, smul_zero]] at h2
-      exact (smul_eq_zero.1 h2.symm).resolve_left hδK
+      exact (eq_zero_or_eq_zero_of_smul_eq_zero h2.symm).resolve_left hδK
     exact ⟨F, hF, (hrec F).2 hF'⟩
 
 end MathlibExt.QBorelLevel

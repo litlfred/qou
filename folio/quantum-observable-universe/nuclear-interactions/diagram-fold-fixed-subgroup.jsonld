@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-diagram-fold-fixed-subgroup",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:diagram-fold-fixed-subgroup",
+  "kind": "proposition",
+  "title": "The subgroup fixed by a diagram involution is a Coxeter group, of type $\\mathrm{B}$ for $S_n$",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-diagram-fold-fixed-subgroup"
+  ],
+  "cites": [
+    "references/lusztig2003"
+  ],
+  "tags": [
+    "type-b-folding",
+    "coxeter-group",
+    "weight-function"
+  ],
+  "leanRef": "qou:QOU.IwahoriHecke.Generic.fixed_subgroup_of_diagram_involution",
+  "text": "diagram-fold-fixed-subgroup.md",
+  "provenance": "authored"
+}

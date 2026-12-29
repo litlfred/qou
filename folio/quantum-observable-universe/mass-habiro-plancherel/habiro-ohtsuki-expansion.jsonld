@@ -31,7 +31,7 @@
     "cyclotomic-expansion",
     "ring-generic"
   ],
-  "leanRef": "qou:QCalculus.HabiroSeries.ohtsuki_series_apply",
+  "leanRef": "qou:QCalculus.HabiroSeries.habiro_ohtsuki_expansion",
   "text": "habiro-ohtsuki-expansion.md",
   "provenance": "authored"
 }

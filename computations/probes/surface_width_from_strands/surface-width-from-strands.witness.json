@@ -1,4 +1,5 @@
 {
+ "scriptFile": "surface_width_probe.py",
  "id": "surface-width-from-strands",
  "prereg": "PREREGISTRATION.md",
  "q0": "1.10997858275138080759166909561",

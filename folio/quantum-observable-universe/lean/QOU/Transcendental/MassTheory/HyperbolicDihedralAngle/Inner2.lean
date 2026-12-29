@@ -1,6 +1,9 @@
 import QOU.Transcendental.MassTheory.GeodesicFaceH3
 import QOU.Transcendental.MassTheory.GeodesicFaceH3.NormHemisphereNormal
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `HyperbolicDihedralAngle`, step 1 of 8: `inner2`
 
@@ -17,7 +20,7 @@ open RealInnerProductSpace
 /-! ### 2D inner-product helpers -/
 
 /-- An explicit horizontal Euclidean 2-vector. -/
-noncomputable def v2 (a b : ℝ) : EuclideanSpace ℝ (Fin 2) := ![a, b]
+noncomputable def v2 (a b : ℝ) : EuclideanSpace ℝ (Fin 2) := !₂[a, b]
 
 /-- Embed a base direction `n : ℝ²` as a horizontal Euclidean 2-vector. -/
 noncomputable def embN (n : ℝ × ℝ) : EuclideanSpace ℝ (Fin 2) := v2 n.1 n.2

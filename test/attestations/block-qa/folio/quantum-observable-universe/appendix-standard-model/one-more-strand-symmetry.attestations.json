@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/one-more-strand-symmetry",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/one-more-strand-symmetry"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0e28e441e644",
+          "ts": "4d4d4341d67e",
+          "lean": "8ae947cd34de",
+          "lean_statement": "d72f99217c45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "blind-agreement-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "fcb6d0c7951943fbbb7b8a8f76407bbcd20d27a3",
+        "evidence": "Blind review redid the algebra, enumerated all 108 mixing permutations and compared all items with one_more_symmetry; second round passed after corrections",
+        "notes": "Last sentence of item 3 (36 a unit) and the closing paragraph on couplings are short consequences without Lean counterpart"
+      }
+    ]
+  }
+}

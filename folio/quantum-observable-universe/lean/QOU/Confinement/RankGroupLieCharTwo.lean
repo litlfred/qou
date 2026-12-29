@@ -28,6 +28,8 @@ Tier: proved.
 
 namespace QOU.Atomicity.RankGroupLieCharTwo
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 universe u
 
 open Module LieAlgebra QOU.Atomicity.LieRankSlEnd QOU.Atomicity.RankGroupLieEnd Cardinal
@@ -41,7 +43,7 @@ theorem trace_eq_sum_coord {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis
     (f : Module.End K V) : LinearMap.trace K V f = ∑ i, b.coord i (f (b i)) := by
   have hf : f = ∑ i, (b.coord i).smulRight (f (b i)) := by
     refine b.ext fun j => ?_
-    simp only [LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smulRight_apply,
+    simp only [LinearMap.sum_apply, FunLike.coe_sum, Finset.sum_apply, LinearMap.smulRight_apply,
       Basis.coord_apply, Basis.repr_self, Finsupp.single_apply]
     rw [Finset.sum_eq_single j (fun i _ hij => by simp [Ne.symm hij]) (by simp)]
     simp

@@ -60,7 +60,7 @@ theorem rowInsert_snd_none_of_le : ∀ (r : List ℕ) (x' : ℕ), (∀ a ∈ r, 
 /-- **Row bumping, weak case.** Insert `x`, then `x' ≥ x`, into a weakly increasing row. If the
 first insertion did not bump, neither does the second; if it bumped `y`, the second bumps nothing
 or a value `≥ y`. -/
-theorem rowInsert_pair_le : ∀ (r : List ℕ), r.Sorted (· ≤ ·) → ∀ {x x' : ℕ}, x ≤ x' →
+theorem rowInsert_pair_le : ∀ (r : List ℕ), r.Pairwise (· ≤ ·) → ∀ {x x' : ℕ}, x ≤ x' →
     ((rowInsert r x).2 = none → (rowInsert (rowInsert r x).1 x').2 = none) ∧
     (∀ y y', (rowInsert r x).2 = some y → (rowInsert (rowInsert r x).1 x').2 = some y' → y ≤ y')
   | [], _, x, x', h => by
@@ -69,7 +69,7 @@ theorem rowInsert_pair_le : ∀ (r : List ℕ), r.Sorted (· ≤ ·) → ∀ {x 
       rw [rowInsert_cons, if_neg (not_lt.mpr h)]
       rfl
   | a :: r, hs, x, x', h => by
-      rw [List.sorted_cons] at hs
+      rw [List.pairwise_cons] at hs
       by_cases hxa : x < a
       · rw [rowInsert_cons, if_pos hxa]
         refine ⟨fun h0 => by simp at h0, fun y y' hy hy' => ?_⟩
@@ -105,12 +105,12 @@ theorem rowInsert_pair_lt : ∀ (r : List ℕ) {x x' : ℕ}, x' < x →
 theorem newRowIndex_insert_le : ∀ (T : List (List ℕ)), RowsSorted T → ∀ {x x' : ℕ}, x ≤ x' →
     newRowIndex (insert T x) x' ≤ newRowIndex T x
   | [], _, x, x', h => by
-      have := (rowInsert_pair_le [] List.sorted_nil h).1 rfl
+      have := (rowInsert_pair_le [] List.Pairwise.nil h).1 rfl
       simp only [insert, newRowIndex]
       simp only [rowInsert_nil] at this
       rw [this]
   | row :: rest, hT, x, x', h => by
-      have hrow : row.Sorted (· ≤ ·) := hT row (List.mem_cons_self ..)
+      have hrow : row.Pairwise (· ≤ ·) := hT row (List.mem_cons_self ..)
       have hrest : RowsSorted rest := fun r hr => hT r (List.mem_cons_of_mem _ hr)
       have hp := rowInsert_pair_le row hrow h
       cases hb : (rowInsert row x).2 with

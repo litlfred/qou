@@ -15,4 +15,4 @@ $$
 
 *The sum has $\lfloor n/2 \rfloor + 1$ terms.*
 
-The reading of this identity inside a quantum observable universe, and the single-level mass as $|\mathrm{tr}_M|$, are recorded in [the weight and mass readings](#rem:feynman-weight-and-mass-readings).
+The reading of this identity inside a quantum observable universe, and the single-level mass as $\mathrm{tr}_M(\rho(\beta))$, are recorded in [the weight and mass readings](#rem:feynman-weight-and-mass-readings).

@@ -30,7 +30,7 @@ theorem neg_two_satisfies_both :
     intro x hx
     rw [show (-2 : ℝ) = ((-2 : ℤ) : ℝ) by norm_num, Real.rpow_intCast]
     simp
-    norm_cast
+    try norm_cast
   intro d da db hd hda hdb
   have hq : (0:ℝ) < d / (da * db) := by positivity
   simp only [hrpow _ hq, hrpow _ hd]

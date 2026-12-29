@@ -22,8 +22,8 @@
             form, matches PR #1890 Lean precedent; sympy probes
             implement the multiplicative variant per PR #1899)
 
-  The §4(b) bar-even invariant is the Q_β CommRing R structural
-  identity (PR #1875) and works for any kernel; cited externally.
+  The §4(b) bar-even invariant is a separate condition on the kernel. It
+  does not hold for every kernel, and it does not follow from these gates.
 
   Per Gemini review on PR #1921: the per-gate classes only carry the
   parameters they USE (no unused `w` in anchor / direction gates).
@@ -209,8 +209,8 @@ theorem mass_direction_sanity_reject
     Mirrors the decay-side `BarEvenKernel` typeclass; uses the
     `extends` pattern for cleaner downstream composition.
 
-    The §4(b) bar-even invariant is automatic for substrate-derived
-    candidates via the Q_β CommRing R lemma (PR #1875). -/
+    The §4(b) bar-even invariant is not part of the bundle and does not
+    follow from it. -/
 -- Ref: [leitner2026] def:mass-side-kernel-formalize-first-gates
 class MassSideKernel
     (w : ℝ → ℝ) (swing : ℝ) (anchor : Option ℝ) (target magnitude : ℝ)
@@ -262,9 +262,9 @@ theorem mass_side_kernel_implies_q_one_shadow
     to build the bundle — was never stated, so the block's actual claim, an
     equivalence, had no Lean. It does now.
 
-    §4(b), the bar-even invariant, is deliberately not a parent class here (it
-    is the Q_β `CommRing R` structural identity and holds for any kernel), so
-    "all four gates" is these three plus that external one. -/
+    §4(b), the bar-even invariant, is deliberately not a parent class here: it
+    is a separate condition that not every kernel satisfies, so "all four
+    gates" is these three plus that external one. -/
 -- Ref: [leitner2026] def:mass-side-kernel-formalize-first-gates
 theorem massSideKernel_iff
     (w : ℝ → ℝ) (swing : ℝ) (anchor : Option ℝ) (target magnitude : ℝ) :

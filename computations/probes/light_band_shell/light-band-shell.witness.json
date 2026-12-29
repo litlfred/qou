@@ -1,4 +1,5 @@
 {
+ "scriptFile": "light_band_shell_probe.py",
  "population": 95,
  "eps_F_MeV": "35.01963902",
  "points": {
