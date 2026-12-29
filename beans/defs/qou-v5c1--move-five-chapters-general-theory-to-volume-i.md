@@ -2,17 +2,19 @@
 # qou-v5c1
 $schema: bean/1.0.0
 title: Move the general theory of five Volume II chapters to Volume I
-status: in-progress
+status: todo
 type: feature
 priority: high
 tags:
     - reorg-2026-12-29
 created_at: 2026-12-29T16:38:00Z
-updated_at: 2026-12-29T19:08:00Z
+updated_at: 2026-12-29T20:20:00Z
 related: [qou-es2v]
 ---
 
-**Status 2026-12-29 19:08Z: step 1 is PR 21590 (open, waits for the owner).** The axiom PRs are in main. The large moves are held.
+**Status 2026-12-29 20:20Z: handed over; nobody is working on this now** (owner, 20:18Z: "agent taking over. stand down."). Step 1 is done: PR 21590 merged to main at 19:23Z. No branch or PR is open. The large moves have not started; they wait for the notation PR (see Waits on).
+
+**To pick up:** read the plan linked below, then re-run the dependency check on the new main. The per-block data predates PR 21590 and the axiom PRs. Keep `def:braid-inertial-mass` valid as a label: PR 21562 points row N74 of the named choices at it. When rewording, write `\emptystrand` for the unit and `\unknot` for the unknot, and say "the vacuum loop". The project-file scripts read a scratch path (`/tmp/plan`), so copy them there first.
 
 Chapters: gravity-spacetime, fluid-dynamics, stochastic-mechanics, information-theory, measurement-observation. 290 of 384 blocks move to Volume I; 94 go to the matching Volume II chapters.
 
@@ -23,12 +25,12 @@ Chapters: gravity-spacetime, fluid-dynamics, stochastic-mechanics, information-t
 
 ## Waits on
 
-- PRs 21572, 21578, 21579, 21562, 21590 and the PR for 21541, 21544 and 21559; then the notation PR (branch claude/empty-strand-notation-2026-12-29, thread "Unify the time operator notion"), which goes before the moves and will message the thread.
+- PRs 21572, 21578, 21579, 21562 and the PR for 21541, 21544 and 21559; then the notation PR (branch claude/empty-strand-notation-2026-12-29, thread "Unify the time operator notion"), which goes before the moves and will message the thread.
 - **Overlap with qou-es2v (found after the approval, not in the plan).** Draft PRs 21452 and 21460 already move part of information-theory into new Volume I chapters `information` and `computation`, under an owner approval of 2026-12-28. Build the information step on those chapters; do not make a second one. PR 21448 also edits information-theory. Recompute the allocation after they land.
 
 ## Steps, one PR each
 
-- [x] PR 21590: cut 7 unused `uses` links (3 more are cut by 21452 and 21460) and change the 2 definitions (`bundle-initial-conditions`, `bundle-isotopy-equivalence`: hadron becomes `def:localized-knot`)
+- [x] PR 21590 (merged): cut 7 unused `uses` links (3 more are cut by 21452 and 21460) and change the 2 definitions (`bundle-initial-conditions`, `bundle-isotopy-equivalence`: hadron becomes `def:localized-knot`)
 - [ ] Re-run the dependency check on the new main
 - [ ] Move the 94 blocks into their Volume II chapters
 - [ ] Move the general results that movers cite up from later chapters
