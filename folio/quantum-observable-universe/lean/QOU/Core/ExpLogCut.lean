@@ -112,7 +112,7 @@ theorem coeff_zero_Pn (M n : ℕ) : (Pn (M + 1) n).coeff 0 = 1 := by
     have h : X ^ (k + 1) ∣ sPoly n ^ (k + 1) := pow_dvd_pow_of_dvd (X_dvd_sPoly n) _
     rw [coeff_C_mul, X_pow_dvd_iff.mp h 0 (by omega), mul_zero]
   rw [sum_eq_zero h0, zero_add]
-  exact γ.dpow_zero Submodule.mem_top
+  exact γ.dpow_zero trivial
 
 /-- The target coefficients `1, 2, 2, 2, …` of `(1 + X)/(1 − X)`. -/
 def f (j : ℕ) : ℚ := if j = 0 then 1 else 2

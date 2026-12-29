@@ -42,9 +42,9 @@ inverse `hi`), the Laurent quotient `qIntBal q n` is `u_n(q + qi)`. -/
 theorem qIntBal_eq_chebU {q qi hi : K} (hq : q * qi = 1) (hh : (q - qi) * hi = 1) (n : ℕ) :
     QOU.QInteger.qIntBal q n = chebU (q + qi) n := by
   have e1 : Ring.inverse q = qi := by
-    simpa using Ring.inverse_unit (Units.mkOfMulEqOne q qi hq)
+    exact Ring.inverse_unit (Units.mkOfMulEqOne q qi hq)
   have e2 : Ring.inverse (q - qi) = hi := by
-    simpa using Ring.inverse_unit (Units.mkOfMulEqOne (q - qi) hi hh)
+    exact Ring.inverse_unit (Units.mkOfMulEqOne (q - qi) hi hh)
   have hp := (cheb_pullback_specialization hq n).2.2
   show (q ^ n - Ring.inverse q ^ n) * Ring.inverse (q - Ring.inverse q) = chebU (q + qi) n
   rw [e1, e2, ← hp]

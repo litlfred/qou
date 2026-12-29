@@ -1,5 +1,4 @@
 import QOU.FluidDynamics.q_ns_triad_derivation
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NoncommRing
 
 /-!
@@ -17,7 +16,7 @@ trace (`h(ab) = h(b σ(a))` with the modular automorphism `σ = nuAlgEquiv`,
 ## Result: neither commutativity nor traciality is needed
 
 Let `φ : A → K` be **any** linear functional on an associative, possibly
-noncommutative, algebra `A`. Let `X : A → A` be linear, satisfy the untwisted
+noncommutative, algebra `A` over a commutative ring `K`. Let `X : A → A` be linear, satisfy the untwisted
 Leibniz rule `X(fg) = X f · g + f · X g`, and satisfy `φ ∘ X = 0`. Then:
 
 * `φ(u · X u) + φ(X u · u) = φ(X(u²)) = 0` (`transport_skew_nc`). So the
@@ -75,12 +74,12 @@ namespace QOU.FluidDynamics.ModalTriad
 
 open Finset
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 variable {A : Type*} [Ring A] [Algebra K A]
 
 /-- The symmetrised bilinear form `B(f, g) = (φ(fg) + φ(gf)) / 2`. -/
-def symForm (φ : A →ₗ[K] K) (f g : A) : K :=
-  (φ (f * g) + φ (g * f)) / 2
+noncomputable def symForm (φ : A →ₗ[K] K) (f g : A) : K :=
+  (φ (f * g) + φ (g * f)) * Ring.inverse 2
 
 theorem symForm_comm (φ : A →ₗ[K] K) (f g : A) : symForm φ f g = symForm φ g f := by
   unfold symForm; ring
@@ -116,26 +115,27 @@ theorem symForm_skew (X : A →ₗ[K] A)
 
 /-- Modal couplings against the symmetrised form:
     `Dₙₚᵣ = B(eₙ, Xₚ eᵣ) / B(eₙ, eₙ)`. -/
-def modalDnc (φ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ → A →ₗ[K] A)
+noncomputable def modalDnc (φ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ → A →ₗ[K] A)
     (n p r : ℕ) : K :=
-  symForm φ (e n) (X p (e r)) / φ (e n * e n)
+  symForm φ (e n) (X p (e r)) * Ring.inverse (φ (e n * e n))
 
 theorem modalDnc_skew (φ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ → A →ₗ[K] A)
     (hleib : ∀ p f g, X p (f * g) = X p f * g + f * X p g)
     (hdiv : ∀ p f, φ (X p f) = 0)
-    (hw : ∀ n, φ (e n * e n) ≠ 0) (n p r : ℕ) :
+    (hw : ∀ n, IsUnit (φ (e n * e n))) (n p r : ℕ) :
     φ (e n * e n) * modalDnc φ e X n p r + φ (e r * e r) * modalDnc φ e X r p n = 0 := by
   unfold modalDnc
-  rw [mul_div_cancel₀ _ (hw n), mul_div_cancel₀ _ (hw r)]
-  exact symForm_skew (X p) (hleib p) φ (hdiv p) (e n) (e r)
+  linear_combination symForm_skew (X p) (hleib p) φ (hdiv p) (e n) (e r) +
+    symForm φ (e n) (X p (e r)) * Ring.mul_inverse_cancel _ (hw n) +
+    symForm φ (e r) (X p (e n)) * Ring.mul_inverse_cancel _ (hw r)
 
 /-- **The triad system of a divergence-free advection on a noncommutative
     algebra.** The conservation field is proved from the untwisted Leibniz rule;
     no trace property of `φ` is used. -/
-def advectionTriadNc (φ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ → A →ₗ[K] A)
+noncomputable def advectionTriadNc (φ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ → A →ₗ[K] A)
     (hleib : ∀ p f g, X p (f * g) = X p f * g + f * X p g)
     (hdiv : ∀ p f, φ (X p f) = 0)
-    (hw : ∀ n, φ (e n * e n) ≠ 0)
+    (hw : ∀ n, IsUnit (φ (e n * e n)))
     (hsel : ∀ n p r, ¬ FusionTriad n p r → symForm φ (e n) (X p (e r)) = 0) :
     TriadCoeff K :=
   ofTransportSkew (fun n => φ (e n * e n)) (modalDnc φ e X)
@@ -143,7 +143,7 @@ def advectionTriadNc (φ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ → A →ₗ[
     (modalDnc_skew φ e X hleib hdiv hw)
 
 /-- `φ(u²)` only sees the symmetrised form. -/
-theorem phi_sq_eq_symForm (φ : A →ₗ[K] K) (h2 : (2 : K) ≠ 0) (S : Finset ℕ) (a : ℕ → K)
+theorem phi_sq_eq_symForm (φ : A →ₗ[K] K) (h2 : IsUnit (2 : K)) (S : Finset ℕ) (a : ℕ → K)
     (e : ℕ → A) :
     φ ((∑ n ∈ S, a n • e n) * (∑ n ∈ S, a n • e n)) =
       ∑ m ∈ S, ∑ n ∈ S, a m * a n * symForm φ (e m) (e n) := by
@@ -158,25 +158,25 @@ theorem phi_sq_eq_symForm (φ : A →ₗ[K] K) (h2 : (2 : K) ≠ 0) (S : Finset 
     ring
   have h3 : (∑ m ∈ S, ∑ n ∈ S, a m * a n * symForm φ (e m) (e n)) =
       ((∑ m ∈ S, ∑ n ∈ S, a m * a n * φ (e m * e n)) +
-        ∑ m ∈ S, ∑ n ∈ S, a m * a n * φ (e n * e m)) / 2 := by
-    rw [← sum_add_distrib, sum_div]
+        ∑ m ∈ S, ∑ n ∈ S, a m * a n * φ (e n * e m)) * Ring.inverse 2 := by
+    rw [← sum_add_distrib, sum_mul]
     refine sum_congr rfl fun m _ => ?_
-    rw [← sum_add_distrib, sum_div]
+    rw [← sum_add_distrib, sum_mul]
     refine sum_congr rfl fun n _ => ?_
     unfold symForm; ring
-  rw [h3, ← h2', h1, ← two_mul, mul_div_cancel_left₀ _ h2]
+  rw [h3, ← h2', h1, ← mul_two, Ring.mul_inverse_cancel_right _ _ h2]
 
 /-- **Parseval** for modes orthogonal under the symmetrised form:
     `φ(u²) = ∑ wₙ aₙ²`, with `wₙ = φ(eₙ²)`. -/
 theorem parsevalNc (φ : A →ₗ[K] K) (e : ℕ → A)
-    (h2 : (2 : K) ≠ 0)
+    (h2 : IsUnit (2 : K))
     (horth : ∀ m n, m ≠ n → symForm φ (e m) (e n) = 0) (S : Finset ℕ) (a : ℕ → K) :
     φ ((∑ n ∈ S, a n • e n) * (∑ n ∈ S, a n • e n)) =
       ∑ n ∈ S, φ (e n * e n) * a n ^ 2 := by
   rw [phi_sq_eq_symForm φ h2]
   refine sum_congr rfl fun m _ => ?_
   rw [sum_eq_single m]
-  · unfold symForm; rw [← two_mul, mul_div_cancel_left₀ _ h2]; ring
+  · unfold symForm; rw [← mul_two, Ring.mul_inverse_cancel_right _ _ h2]; ring
   · intro n _ hnm; rw [horth m n (Ne.symm hnm)]; ring
   · intro hm; exact absurd ‹m ∈ S› hm
 
@@ -187,20 +187,20 @@ theorem parsevalNc (φ : A →ₗ[K] K) (e : ℕ → A)
 theorem transfer_eq_advection_nc (φ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ → A →ₗ[K] A)
     (hleib : ∀ p f g, X p (f * g) = X p f * g + f * X p g)
     (hdiv : ∀ p f, φ (X p f) = 0)
-    (hw : ∀ n, φ (e n * e n) ≠ 0)
+    (hw : ∀ n, IsUnit (φ (e n * e n)))
     (hsel : ∀ n p r, ¬ FusionTriad n p r → symForm φ (e n) (X p (e r)) = 0)
-    (h2 : (2 : K) ≠ 0) (S : Finset ℕ) (a : ℕ → K) (n : ℕ) :
-    symForm φ (e n) ((∑ p ∈ S, a p • X p) (∑ r ∈ S, a r • e r)) / φ (e n * e n) =
+    (h2 : IsUnit (2 : K)) (S : Finset ℕ) (a : ℕ → K) (n : ℕ) :
+    symForm φ (e n) ((∑ p ∈ S, a p • X p) (∑ r ∈ S, a r • e r)) * Ring.inverse (φ (e n * e n)) =
       transfer (advectionTriadNc φ e X hleib hdiv hw hsel) S a n := by
-  have hB : ∀ g : A, symForm φ (e n) g = (φ (e n * g) + φ (g * e n)) / 2 := fun _ => rfl
+  have hB : ∀ g : A, symForm φ (e n) g = (φ (e n * g) + φ (g * e n)) * Ring.inverse 2 := fun _ => rfl
   have hlhs : symForm φ (e n) ((∑ p ∈ S, a p • X p) (∑ r ∈ S, a r • e r)) =
       ∑ p ∈ S, ∑ r ∈ S, a p * a r * symForm φ (e n) (X p (e r)) := by
     simp only [hB, LinearMap.sum_apply, LinearMap.smul_apply, map_sum, map_smul,
       mul_sum, sum_mul, mul_smul_comm, smul_mul_assoc, smul_eq_mul]
     conv_rhs => rw [Finset.sum_comm]
-    rw [← sum_add_distrib, sum_div]
+    rw [← sum_add_distrib, sum_mul]
     refine sum_congr rfl fun p _ => ?_
-    rw [← sum_add_distrib, sum_div]
+    rw [← sum_add_distrib, sum_mul]
     refine sum_congr rfl fun r _ => ?_
     ring
   have hsym : (∑ p ∈ S, ∑ r ∈ S, modalDnc φ e X n r p * a p * a r) =
@@ -209,18 +209,18 @@ theorem transfer_eq_advection_nc (φ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ �
     refine sum_congr rfl fun p _ => sum_congr rfl fun r _ => ?_
     ring
   have hsplit : (∑ p ∈ S, ∑ r ∈ S,
-      (modalDnc φ e X n p r + modalDnc φ e X n r p) / 2 * a p * a r) =
+      (modalDnc φ e X n p r + modalDnc φ e X n r p) * Ring.inverse 2 * a p * a r) =
       ((∑ p ∈ S, ∑ r ∈ S, modalDnc φ e X n p r * a p * a r) +
-        ∑ p ∈ S, ∑ r ∈ S, modalDnc φ e X n r p * a p * a r) / 2 := by
-    rw [← sum_add_distrib, sum_div]
+        ∑ p ∈ S, ∑ r ∈ S, modalDnc φ e X n r p * a p * a r) * Ring.inverse 2 := by
+    rw [← sum_add_distrib, sum_mul]
     refine sum_congr rfl fun p _ => ?_
-    rw [← sum_add_distrib, sum_div]
+    rw [← sum_add_distrib, sum_mul]
     refine sum_congr rfl fun r _ => ?_
     ring
   simp only [transfer, advectionTriadNc, ofTransportSkew]
-  rw [hlhs, hsplit, hsym, ← two_mul, mul_div_cancel_left₀ _ h2, sum_div]
+  rw [hlhs, hsplit, hsym, ← mul_two, Ring.mul_inverse_cancel_right _ _ h2, sum_mul]
   refine sum_congr rfl fun p _ => ?_
-  rw [sum_div]
+  rw [sum_mul]
   refine sum_congr rfl fun r _ => ?_
   simp only [modalDnc]
   ring
@@ -247,5 +247,39 @@ theorem innerDer_div_free_of_kms (φ : A →ₗ[K] K) (σ : A → A)
     φ (innerDer (K := K) c f) = 0 := by
   simp only [innerDer, LinearMap.coe_mk, AddHom.coe_mk, map_sub]
   rw [hkms c f, hc, sub_self]
+
+/-- **Transport by derivations conserves energy within each triad.** `φ` is a linear functional and
+the `X p` are derivations with `φ ∘ X p = 0`; no commutativity of `A` or of `φ` is used.
+1. `φ (u · X u) + φ (X u · u) = 0`.
+2. The couplings `D` are pairwise skew for the weights `φ (e n · e n)`.
+3. If the couplings obey the fusion rule, their symmetrisation `C` is symmetric, vanishes off the
+   fusion triads and satisfies the cyclic identity; the advection of a finite sum of modes has the
+   Galerkin transfer as its coordinates; and the total energy is conserved when `3` is not a zero
+   divisor. -/
+theorem derivation_transport_triad_conservation (φ : A →ₗ[K] K) (e : ℕ → A)
+    (X : ℕ → A →ₗ[K] A) (hleib : ∀ p f g, X p (f * g) = X p f * g + f * X p g)
+    (hdiv : ∀ p f, φ (X p f) = 0) (hw : ∀ n, IsUnit (φ (e n * e n))) (h2 : IsUnit (2 : K)) :
+    (∀ p u, φ (u * X p u) + φ (X p u * u) = 0) ∧
+    (∀ n p r, φ (e n * e n) * modalDnc φ e X n p r + φ (e r * e r) * modalDnc φ e X r p n = 0) ∧
+    ((∀ n p r, ¬ FusionTriad n p r → symForm φ (e n) (X p (e r)) = 0) →
+      ∃ C : ℕ → ℕ → ℕ → K,
+        (∀ n p r, 2 * C n p r = modalDnc φ e X n p r + modalDnc φ e X n r p) ∧
+        (∀ n p r, C n p r = C n r p) ∧ (∀ n p r, ¬ FusionTriad n p r → C n p r = 0) ∧
+        (∀ n p r, φ (e n * e n) * C n p r + φ (e p * e p) * C p r n
+          + φ (e r * e r) * C r n p = 0) ∧
+        ∀ (S : Finset ℕ) (a : ℕ → K),
+          (∀ n, symForm φ (e n) ((∑ p ∈ S, a p • X p) (∑ r ∈ S, a r • e r))
+              * Ring.inverse (φ (e n * e n)) = ∑ p ∈ S, ∑ r ∈ S, C n p r * a p * a r) ∧
+          ((3 : K) ∈ nonZeroDivisors K →
+            ∑ n ∈ S, φ (e n * e n) * a n * ∑ p ∈ S, ∑ r ∈ S, C n p r * a p * a r = 0)) := by
+  refine ⟨fun p u => transport_skew_nc (X p) (hleib p) φ (hdiv p) u,
+    modalDnc_skew φ e X hleib hdiv hw, fun hsel => ?_⟩
+  let T := advectionTriadNc φ e X hleib hdiv hw hsel
+  have h2' : (2 : K) * Ring.inverse 2 = 1 := Ring.mul_inverse_cancel _ h2
+  refine ⟨T.C, fun n p r => ?_, T.symm, T.supp, T.conserve, fun S a => ⟨fun n =>
+    transfer_eq_advection_nc φ e X hleib hdiv hw hsel h2 S a n,
+    fun h3 => galerkin_energy_conservation T S a h3⟩⟩
+  simp only [T, advectionTriadNc, ofTransportSkew]
+  linear_combination (modalDnc φ e X n p r + modalDnc φ e X n r p) * h2'
 
 end QOU.FluidDynamics.ModalTriad

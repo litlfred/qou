@@ -7,4 +7,4 @@ Applying the additive composition rule tracks the angular positions $\psi^{(s)}$
 Evaluating at the output boundary $\phi = \pi$ yields the net color-twist accumulated by each sector:
 $\Delta\psi^{(r)} = +2q\pi/3$, $\Delta\psi^{(g)} = -q\pi/3$, and $\Delta\psi^{(b)} = -q\pi/3$. The green sector acts as the displacement carrier between the red and blue swap. The three-sector centre of mass $\Delta\psi^{(r)} + \Delta\psi^{(g)} + \Delta\psi^{(b)}$ sums to zero, confirming the transposition signature.
 
-The flow equation $\dot\psi = k\,q$ represents a piecewise-affine ODE. The formal-algebraic solution demonstrates that the Garside trajectory crosses both Heegaard tori, confirming its non-Seifert JSJ verdict and positive volume.
+The flow equation $\dot\psi = k\,q$ represents a piecewise-affine ODE. The formal-algebraic solution demonstrates that the Garside trajectory crosses both Heegaard tori, although its closure is the Hopf link, whose complement is Seifert-fibered with volume zero.

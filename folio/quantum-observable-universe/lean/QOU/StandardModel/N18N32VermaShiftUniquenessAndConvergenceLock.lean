@@ -7,6 +7,8 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.QuantumSixJ.QInt
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Active N-Table Attack (`N18` & `N32`) — Verma Shift-Invariance Uniqueness, Convergence-Side Dichotomy, & Finite-Level Passivity
@@ -50,18 +52,13 @@ set_option autoImplicit false
 
 namespace QOU.StandardModel.N18N32VermaShiftUniquenessAndConvergenceLock
 
+open MathlibExt.QuantumSixJ (qInt sub_mul_qInt)
+
 /-! ## §0. Constructive Helpers & Recursive Verma Sequences -/
 
 section Definitions
 
 variable {R : Type*} [CommRing R]
-
-/-- Quantum integer `[k]_q = ∑_{j=0}^{k-1} q^{k - 1 - 2j}` defined recursively so that
-`(q - qi) * qInt q qi k = q^k - qi^k` over every `[CommRing R]` with `q * qi = 1`. -/
-def qInt (q qi : R) : ℕ → R
-  | 0 => 0
-  | 1 => 1
-  | n + 2 => (q + qi) * qInt q qi (n + 1) - qInt q qi n
 
 /-- Positive-side (`q > 1`) finite `N18` Verma slot geometric sum:
 `vermaGeomSum qi M = ∑_{m=0}^{M-1} qi^(2m + 1)`. -/
@@ -90,43 +87,18 @@ def vermaMirrorProd (x q : R) : ℕ → R
 /-- Deck involution on an inverse pair `(q, qi)` (`q * qi = 1`): exchanges `q ↔ qi`. -/
 def deckSwap (p : R × R) : R × R := (p.2, p.1)
 
-/-- Exact cleared identity `(q - qi) * qInt q qi k = q^k - qi^k` for every `k : ℕ`. -/
-theorem h_mul_qInt_eq (q qi : R) (hinv : q * qi = 1) :
-    ∀ k : ℕ, (q - qi) * qInt q qi k = q ^ k - qi ^ k
-  | 0 => by simp [qInt]
-  | 1 => by simp [qInt]
-  | n + 2 => by
-      have ih1 := h_mul_qInt_eq q qi hinv (n + 1)
-      have ih0 := h_mul_qInt_eq q qi hinv n
-      simp only [qInt]
-      calc
-        (q - qi) * ((q + qi) * qInt q qi (n + 1) - qInt q qi n)
-            = (q + qi) * ((q - qi) * qInt q qi (n + 1)) - (q - qi) * qInt q qi n := by ring
-        _ = (q + qi) * (q ^ (n + 1) - qi ^ (n + 1)) - (q ^ n - qi ^ n) := by rw [ih1, ih0]
-        _ = q ^ (n + 2) - qi ^ (n + 2) + (q * qi - 1) * (q ^ n - qi ^ n) := by ring
-        _ = q ^ (n + 2) - qi ^ (n + 2) := by rw [hinv]; ring
-
-/-- Quantum integers are strictly invariant under the `N32` deck involution `q ↔ qi`. -/
-theorem qInt_deck_invariant (q qi : R) :
-    ∀ k : ℕ, qInt qi q k = qInt q qi k
-  | 0 => rfl
-  | 1 => rfl
-  | n + 2 => by
-      simp only [qInt, qInt_deck_invariant q qi (n + 1), qInt_deck_invariant q qi n]
-      ring
-
 /-- Exact cleared factorization of the `N18` shift denominator:
-`q^(2k) - 1 = q^k * (q - qi) * qInt q qi k` for every `k : ℕ`. -/
+`q^(2k) - 1 = q^k * (q - qi) * qInt (q + qi) k` for every `k : ℕ`. -/
 theorem shift_denom_factor_qInt (q qi : R) (hinv : q * qi = 1) (k : ℕ) :
-    q ^ (2 * k) - 1 = q ^ k * (q - qi) * qInt q qi k := by
+    q ^ (2 * k) - 1 = q ^ k * (q - qi) * qInt (q + qi) k := by
   have hqqi : (q * qi) ^ k = 1 := by rw [hinv, one_pow]
   have hmul : q ^ k * qi ^ k = 1 := by rw [← mul_pow, hinv, one_pow]
   calc
     q ^ (2 * k) - 1 = q ^ k * q ^ k - q ^ k * qi ^ k := by
       rw [hmul, ← pow_add, two_mul]
     _ = q ^ k * (q ^ k - qi ^ k) := by ring
-    _ = q ^ k * ((q - qi) * qInt q qi k) := by rw [h_mul_qInt_eq q qi hinv k]
-    _ = q ^ k * (q - qi) * qInt q qi k := by ring
+    _ = q ^ k * ((q - qi) * qInt (q + qi) k) := by rw [sub_mul_qInt q qi hinv k]
+    _ = q ^ k * (q - qi) * qInt (q + qi) k := by ring
 
 /-- Exact finite-truncation Verma shift telescope identity over every `[CommRing R]`:
 `P_M(x; q) * (1 + x * qi^(2M + 1)) = (1 + x * qi) * P_M(x * qi^2; q)`. -/
@@ -245,24 +217,6 @@ section OrderedHelpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma inv_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  rcases le_or_gt qi 0 with hle | hpos
-  · have h1 : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hinv] at h1
-    exact False.elim (not_lt_of_ge h1 zero_lt_one)
-  · exact hpos
-
-private lemma inv_lt_one_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : qi < 1 := by
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hmul : qi * 1 < qi * q := mul_lt_mul_of_pos_left hq1 hqipos
-  rw [mul_one, mul_comm, hinv] at hmul
-  exact hmul
-
-private lemma h_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < q - qi := by
-  have hqi1 : qi < 1 := inv_lt_one_of_gt_one hinv hq1
-  linarith
-
 private lemma pow_gt_one_of_gt_one {q : R} (hq1 : 1 < q) : ∀ n : ℕ, 0 < n → 1 < q ^ n
   | 0, h => False.elim (Nat.lt_irrefl 0 h)
   | 1, _ => by simpa using hq1
@@ -295,12 +249,6 @@ private lemma mul_left_cancel_of_pos {a x y : R} (ha : 0 < a) (hxy : a * x = a *
   · have := mul_lt_mul_of_pos_left hgt ha
     exact False.elim (ne_of_gt this hxy)
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact False.elim (not_lt_of_ge h1 hax)
-  · exact hpos
-
 /-- Constructive Bernoulli inequality over every strictly ordered commutative ring:
 for `1 < q` and every `k : ℕ`, `1 + k * (q - 1) ≤ q^k`. -/
 theorem bernoulli_pow_ge_linear {q : R} (hq1 : 1 < q) :
@@ -320,18 +268,18 @@ theorem bernoulli_pow_ge_linear {q : R} (hq1 : 1 < q) :
 
 /-- Strict positivity of quantum integers `[k]_q > 0` for all `k ≥ 1` and `q > 1`. -/
 theorem qInt_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q)
-    (k : ℕ) (hk : 0 < k) : 0 < qInt q qi k := by
-  have hh : 0 < q - qi := h_pos_of_gt_one hinv hq1
+    (k : ℕ) (hk : 0 < k) : 0 < qInt (q + qi) k := by
+  have hh : 0 < q - qi := UnitGtOneDichotomy.sub_pos_of_one_lt hinv hq1
   have hqk : 1 < q ^ k := pow_gt_one_of_gt_one hq1 k hk
-  have hqik_pos : 0 < qi ^ k := pow_pos_of_pos (inv_pos_of_gt_one hinv hq1) k
+  have hqik_pos : 0 < qi ^ k := pow_pos_of_pos (UnitGtOneDichotomy.pos_of_one_lt hinv hq1) k
   have hmul : q ^ k * qi ^ k = 1 := by rw [← mul_pow, hinv, one_pow]
   have hqik_lt : qi ^ k < 1 := by
     have hlt : qi ^ k * 1 < qi ^ k * q ^ k := mul_lt_mul_of_pos_left hqk hqik_pos
     rw [mul_one, mul_comm, hmul] at hlt
     exact hlt
   have hdiff : 0 < q ^ k - qi ^ k := by linarith
-  rw [← h_mul_qInt_eq q qi hinv k] at hdiff
-  exact pos_of_mul_pos_left hh hdiff
+  rw [← sub_mul_qInt q qi hinv k] at hdiff
+  exact pos_of_mul_pos_right hdiff hh.le
 
 /-! ## §2. Theorem 1 — `N18` Single-Step Verma Shift-Invariance Uniqueness -/
 
@@ -353,12 +301,12 @@ theorem n18_verma_shift_additive_uniqueness
     (hshift' : ∀ k : ℕ, 0 < k →
       (k : R) * (q ^ (2 * k) - 1) * c' k = (-1 : R) ^ (k - 1) * q ^ k * (q - qi)) :
     (∀ k : ℕ, c k = c' k) ∧
-    (∀ k : ℕ, 0 < k → (k : R) * qInt q qi k * c k = (-1 : R) ^ (k - 1)) ∧
+    (∀ k : ℕ, 0 < k → (k : R) * qInt (q + qi) k * c k = (-1 : R) ^ (k - 1)) ∧
     c 1 = 1 ∧
     2 * (q + qi) * c 2 = -1 ∧
     3 * (q ^ 2 + 1 + qi ^ 2) * c 3 = 1 := by
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hhpos : 0 < q - qi := h_pos_of_gt_one hinv hq1
+  have hhpos : 0 < q - qi := UnitGtOneDichotomy.sub_pos_of_one_lt hinv hq1
   have huniq : ∀ k : ℕ, c k = c' k := by
     intro k
     cases k with
@@ -372,15 +320,15 @@ theorem n18_verma_shift_additive_uniqueness
           linarith
         apply mul_left_cancel_of_pos hden
         rw [hshift (m + 1) hk, hshift' (m + 1) hk]
-  have hqint_id : ∀ k : ℕ, 0 < k → (k : R) * qInt q qi k * c k = (-1 : R) ^ (k - 1) := by
+  have hqint_id : ∀ k : ℕ, 0 < k → (k : R) * qInt (q + qi) k * c k = (-1 : R) ^ (k - 1) := by
     intro k hk
     have hfac : 0 < q ^ k * (q - qi) := mul_pos (pow_pos_of_pos hqpos k) hhpos
     apply mul_left_cancel_of_pos hfac
     have h1 := hshift k hk
     have h2 := shift_denom_factor_qInt q qi hinv k
     calc
-      (q ^ k * (q - qi)) * ((k : R) * qInt q qi k * c k)
-          = (k : R) * (q ^ k * (q - qi) * qInt q qi k) * c k := by ring
+      (q ^ k * (q - qi)) * ((k : R) * qInt (q + qi) k * c k)
+          = (k : R) * (q ^ k * (q - qi) * qInt (q + qi) k) * c k := by ring
       _ = (k : R) * (q ^ (2 * k) - 1) * c k := by rw [← h2]
       _ = (-1 : R) ^ (k - 1) * q ^ k * (q - qi) := h1
       _ = (q ^ k * (q - qi)) * (-1 : R) ^ (k - 1) := by ring
@@ -389,12 +337,12 @@ theorem n18_verma_shift_additive_uniqueness
     simpa [qInt] using h1
   have hc2 : 2 * (q + qi) * c 2 = -1 := by
     have h2 := hqint_id 2 (by decide)
-    have hq2 : qInt q qi 2 = q + qi := by simp [qInt]
+    have hq2 : qInt (q + qi) 2 = q + qi := by simp [qInt]
     rw [hq2] at h2
     simpa using h2
   have hc3 : 3 * (q ^ 2 + 1 + qi ^ 2) * c 3 = 1 := by
     have h3 := hqint_id 3 (by decide)
-    have hq3 : qInt q qi 3 = q ^ 2 + 1 + qi ^ 2 := by
+    have hq3 : qInt (q + qi) 3 = q ^ 2 + 1 + qi ^ 2 := by
       simp only [qInt]
       linear_combination 2 * hinv
     rw [hq3] at h3
@@ -442,7 +390,7 @@ theorem n18_verma_euler_product_recurrence_unique
           rw [hrecA (m + 1) (Nat.succ_pos m)]
           simp only [Nat.add_sub_cancel]
           exact mul_pos hqpos ih
-        exact pos_of_mul_pos_left hden hprod
+        exact pos_of_mul_pos_right hprod hden.le
   have ha1 : (q - qi) * a 1 = 1 := by
     apply mul_left_cancel_of_pos hqpos
     have h1 := hrecA 1 (by decide)
@@ -480,7 +428,7 @@ theorem n18_shift_invariance_eliminates_non_verma_alternatives
     -- (1) Pure linear (c_2 = 0) fails
     (2 * (q + qi) * (0 : R) ≠ -1) ∧
     -- (2) Pure quadratic / power-law α ≥ 2 (c_1 = 0) fails
-    ((1 : R) * qInt q qi 1 * (0 : R) ≠ 1) ∧
+    ((1 : R) * qInt (q + qi) 1 * (0 : R) ≠ 1) ∧
     -- (3) Saturating x/(1+x) (c_2 = -1) fails strictly: 2(q+qi)(-1) < -1
     (2 * (q + qi) * (-1 : R) < -1) ∧
     -- (4) Rescaled weight r ≠ 1 fails unit linear slope
@@ -492,7 +440,7 @@ theorem n18_shift_invariance_eliminates_non_verma_alternatives
   have hdelta_gt2 : 2 < q + qi := by
     have hsq : 0 < (q - 1) ^ 2 := sq_pos_of_pos (sub_pos.mpr hq1)
     have hmul : q * (q + qi - 2) = (q - 1) ^ 2 := by linear_combination hinv
-    have hpos : 0 < q + qi - 2 := pos_of_mul_pos_left hqpos (by rw [hmul]; exact hsq)
+    have hpos : 0 < q + qi - 2 := pos_of_mul_pos_right (by rw [hmul]; exact hsq) hqpos.le
     linarith
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · -- (1)
@@ -561,8 +509,8 @@ theorem n18_positive_side_uniformly_bounded
     (q - qi) * vermaGeomSum qi M < 1 ∧
     vermaGeomSum qi M < vermaGeomSum qi (M + 1) ∧
     (∀ x : R, 0 < x → (q - qi) * (x * vermaGeomSum qi M) < x) := by
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hqi1 : qi < 1 := inv_lt_one_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
+  have hqi1 : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv hq1
   have hpow_pos : 0 < qi ^ (2 * M) := pow_pos_of_pos hqipos (2 * M)
   have hpow_le1 : qi ^ (2 * M) ≤ 1 := by
     clear hpow_pos
@@ -644,7 +592,7 @@ theorem n32_mirror_side_unbounded_divergence
       1 + x * vermaMirrorSum q M ≤ vermaMirrorProd x q M ∧
       1 + (M : R) * (x * q) ≤ vermaMirrorProd x q M ∧
       ((2 * M : ℕ) : R) * x * (q - 1) ≤ (q - qi) * (vermaMirrorProd x q M - 1)) := by
-  have hhpos : 0 < q - qi := h_pos_of_gt_one hinv hq1
+  have hhpos : 0 < q - qi := UnitGtOneDichotomy.sub_pos_of_one_lt hinv hq1
   have hbern : ((2 * M : ℕ) : R) * (q - 1) ≤ (q - qi) * vermaMirrorSum q M := by
     rw [h_mul_vermaMirrorSum_eq q qi hinv M]
     have hb := bernoulli_pow_ge_linear hq1 (2 * M)
@@ -684,8 +632,8 @@ theorem n18_n32_convergence_dichotomy_and_cpt_reconciliation
     0 < qi ^ 6 ∧ qi ^ 6 < 1 ∧ 1 < q ^ 6 ∧
     q ^ 6 * qi ^ 6 = 1 ∧
     deckSwap (deckSwap (q, qi)) = (q, qi) := by
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hqi1 : qi < 1 := inv_lt_one_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
+  have hqi1 : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv hq1
   have hqM : 1 < q ^ M := pow_gt_one_of_gt_one hq1 M hM
   have hqiM_pos : 0 < qi ^ M := pow_pos_of_pos hqipos M
   have hmulM : q ^ M * qi ^ M = 1 := by rw [← mul_pow, hinv, one_pow]
@@ -731,8 +679,8 @@ theorem n18_n24_finite_level_passivity_and_monotonicity
         0 < (q - qi) * (L (vermaEulerProd 1 qi M) - L (vermaEulerProd x qi M)) ∧
         (q - qi) * (L (vermaEulerProd 1 qi M) - L (vermaEulerProd y qi M)) <
           (q - qi) * (L (vermaEulerProd 1 qi M) - L (vermaEulerProd x qi M))) := by
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hhpos : 0 < q - qi := h_pos_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
+  have hhpos : 0 < q - qi := UnitGtOneDichotomy.sub_pos_of_one_lt hinv hq1
   have hge1 : ∀ M : ℕ, ∀ x : R, 0 ≤ x → 1 ≤ vermaEulerProd x qi M := by
     intro M x hx
     induction M with
@@ -826,8 +774,8 @@ of `q` is needed. (The size of the gap at a particular numerical `q` is a probe 
 theorem n32_naive_cp_q6_ne_qi6
     {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) :
     qi ^ 6 < q ^ 6 ∧ q ^ 6 ≠ qi ^ 6 := by
-  have hqi_pos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hqi_lt1 : qi < 1 := inv_lt_one_of_gt_one hinv hq1
+  have hqi_pos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
+  have hqi_lt1 : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv hq1
   have hlt : qi < q := lt_trans hqi_lt1 hq1
   have h6 : qi ^ 6 < q ^ 6 := pow_lt_pow_left₀ hlt (le_of_lt hqi_pos) (by decide)
   exact ⟨h6, ne_of_gt h6⟩

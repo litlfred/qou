@@ -40,16 +40,16 @@ theorem mon_pow (a b c : ℤ) (n : ℕ) : mon a b c ^ n = mon (n * a) (n * b) (n
   | succ n ih => rw [pow_succ, ih, mon_mul]; push_cast; congr 1 <;> ring
 
 /-- The constant term. -/
-def ct (p : Laurent) : ℤ := p 0
+def ct (p : Laurent) : ℤ := p.coeff 0
 
-theorem ct_sum {ι : Type*} (s : Finset ι) (f : ι → Laurent) : ct (∑ i ∈ s, f i) = ∑ i ∈ s, ct (f i) :=
-  Finsupp.finset_sum_apply _ _ _
+theorem ct_sum {ι : Type*} (s : Finset ι) (f : ι → Laurent) : ct (∑ i ∈ s, f i) = ∑ i ∈ s, ct (f i) := by
+  simp only [ct, AddMonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply]
 
 theorem ct_intCast_mul (r : ℤ) (p : Laurent) : ct (r * p) = r * ct p := by
-  rw [← zsmul_eq_mul]; exact (Finsupp.smul_apply _ _ _).trans (smul_eq_mul _ _)
+  rw [show (r : Laurent) * p = r • p by rw [zsmul_eq_mul]]; simp only [ct, AddMonoidAlgebra.coeff_smul, Finsupp.smul_apply, smul_eq_mul]
 
 theorem ct_mon (a b c : ℤ) : ct (mon a b c) = if a = 0 ∧ b = 0 ∧ c = 0 then 1 else 0 := by
-  rw [ct, mon, single_apply]
+  rw [ct, mon, AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
   refine if_congr ⟨fun h => ⟨congrFun h 0, congrFun h 1, congrFun h 2⟩, fun ⟨h0, h1, h2⟩ => ?_⟩ rfl rfl
   subst h0 h1 h2; ext i; fin_cases i <;> rfl
 

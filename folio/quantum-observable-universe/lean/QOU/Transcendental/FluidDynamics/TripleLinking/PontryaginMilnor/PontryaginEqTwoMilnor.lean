@@ -27,7 +27,8 @@ variable {D : (E3 → ℍ[ℝ]) → ℤ}
 Milnor's numbers `μ`, `μ'` exist and are unique in `ℤ/d`, `d = gcd (p, q, r)`, and the numbers `n` with `ν(g_L, g_L') = n` are exactly those congruent to
 `2 (μ - μ')` modulo `2 d`.
 
-Cited result: deturck-melvin-gluck-komendarczyk-shonkwiler-2008-triple-lin#theorem:A -/
+Cited result: deturck-melvin-gluck-komendarczyk-shonkwiler-2008-triple-lin#theorem:A
+Cited result: deturck-melvin-gluck-komendarczyk-shonkwiler-2008-triple-lin#remark:1 -/
 theorem pontryagin_eq_two_milnor (L L' : Link3) (p q r : ℤ) (hL : L.HasLinking p q r) (hL' : L'.HasLinking p q r) :
     let d := Int.gcd p (Int.gcd q r)
     (∃! m : ZMod d, L.IsMilnor d m) ∧

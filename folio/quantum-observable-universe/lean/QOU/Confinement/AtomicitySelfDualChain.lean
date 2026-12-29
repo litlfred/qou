@@ -26,14 +26,14 @@ classical rank of the symplectic group and `dim V = 2`, the free tensor-generati
 the fundamental weight monoid `Fin (rank G) → ℕ` is total. -/
 theorem self_dual_gives_jetTowerChain {dimV rankG : ℕ} {rankSp : ℕ → ℕ}
     (hEmbed : rankG ≤ rankSp dimV) (hRankSp : ∀ m, rankSp (2 * m) = m)
-    (hDim : dimV = 2) : IsTotal (Fin rankG → ℕ) genLe :=
+    (hDim : dimV = 2) : Std.Total (α := Fin rankG → ℕ) genLe :=
   singleGenerator_forces_genTotal (atomicity_subsingleton_of_self_dual hEmbed hRankSp hDim)
 
 /-- The same chain from the volume-form arithmetic directly: `C(dim V, 2) = 1` replaces
 `dim V = 2` (T0 + T2 together). -/
 theorem volume_form_gives_jetTowerChain {dimV rankG : ℕ} {rankSp : ℕ → ℕ}
     (hEmbed : rankG ≤ rankSp dimV) (hRankSp : ∀ m, rankSp (2 * m) = m)
-    (hVol : dimV.choose 2 = 1) : IsTotal (Fin rankG → ℕ) genLe :=
+    (hVol : dimV.choose 2 = 1) : Std.Total (α := Fin rankG → ℕ) genLe :=
   self_dual_gives_jetTowerChain hEmbed hRankSp (dim_two_of_choose_two_eq_one hVol)
 
 end QOU.Atomicity

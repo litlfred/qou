@@ -73,7 +73,16 @@ def summary(rows, B):
                 dip_Z=bz[0] - bz[4], dip_N=bn[0] - bn[4], residual_Pb208=res[pb])
 
 
+REGISTERED_INPUTS = "dcc4beeb4d1a3ab4322fff5c4effe9e5e5990d0e"  # commit of the registered run (owner ruling 2026-12-27)
+
+
 def main():
+    P.pin_inputs(REGISTERED_INPUTS)
+    global T, coulomb_energy_mev
+    import pinned_inputs  # noqa: E402  (on sys.path after P.pin_inputs)
+    T = pinned_inputs.module_at(REGISTERED_INPUTS, "computations/tetrahedral_3d_simplicial_binding.py",
+                                "tetrahedral_3d_simplicial_binding_pinned")
+    coulomb_energy_mev = P.ce.coulomb_energy_mev
     comp = Path(P.__file__).resolve().parents[2]
     mt = json.loads((comp / "mass-table-comprehensive.witness.json").read_text())
     mp_pred = mp.mpf(mt["data"]["summary"]["m_p_pred_MeV"])
@@ -97,9 +106,9 @@ def main():
                       "fold (removing the shell double count); diagnostic, nothing wired.")
     for k, v in P._fmt(out).items():
         w.add_data(k, v)
-    for k, v in preds.items():
-        w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0,
-                        source="PREREGISTRATION.md addendum D14")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from preregistered_outcome import record_predictions  # noqa: E402
+    record_predictions(w, preds, Path(__file__).resolve().parent / "PREREGISTRATION.md", source="PREREGISTRATION.md addendum D14")
     w.save()
 
 

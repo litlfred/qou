@@ -14,7 +14,7 @@ export default identification({
     "rem:photon-channel-wedderburn-chain",
     "def:quantum-bloch-group",
     "rem:mass-endomorphism-jet-tower",
-    "conj:quantum-dilogarithm",
+    "def:quantum-dilogarithm-disambiguation",
   ],
   computation: {
     engine: "mpmath",

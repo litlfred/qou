@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-triangle-surface-one-dimensional-representations",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:triangle-surface-one-dimensional-representations",
+  "kind": "proof",
+  "title": "Proof of the area bound for one-dimensional representations",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-courant-two-nodal-domains"
+  ],
+  "cites": [
+    "references/fortierbourque2023",
+    "references/bourbaki1968"
+  ],
+  "tags": [
+    "spectral-geometry",
+    "triangle-groups",
+    "nodal-domains"
+  ],
+  "text": "triangle-surface-one-dimensional-representations-proof.md",
+  "provenance": "authored"
+}

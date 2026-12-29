@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:aether-shunt-forced",
   lean: {
-    ref: "qou:QOU.FluidDynamics.AetherNetworkShunt.shunt_unique",
+    ref: "qou:QOU.FluidDynamics.AetherFusionCited.aether_shunt_forced_every_item",
     validation: "not_checked",
   },
   title: "On a fusion graph the shunt to ground is forced: $m^2 = d_X - \\deg$",
@@ -14,6 +14,7 @@ export default proposition({
   cites: ["lyons-peres2016", "kenyon2002", "jones1985"],
   tags: ["quantum-pressure", "fluid-dynamics", "electrical-network", "fusion-graph", "aether"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.FluidDynamics.AetherFusionCited.aether_shunt_forced_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21185." },
     {
       kind: "note",
       date: "2026-12-07",

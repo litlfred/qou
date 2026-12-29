@@ -211,12 +211,12 @@ theorem tetZ_eq_tet {δ : R} (hu : ∀ n : ℕ, IsUnit (qInt δ (n + 1))) (e01 e
   · exact (tet_eq_zero (by unfold Adm; omega)).symm
 
 /-- The weight of a face without its denominator `[s + 1]!`. -/
-def triNum (δ : R) (a b c : ℤ) : R :=
+def signedTriNum (δ : R) (a b c : ℤ) : R :=
   (-1) ^ ((a + b + c) / 2).toNat *
     (zFact δ ((a + b - c) / 2) * zFact δ ((b + c - a) / 2) * zFact δ ((a + c - b) / 2))
 
-theorem map_triNum {S : Type*} [CommRing S] (f : R →+* S) (δ : R) (a b c : ℤ) :
-    f (triNum δ a b c) = triNum (f δ) a b c := by simp [triNum, zFact_map]
+theorem map_signedTriNum {S : Type*} [CommRing S] (f : R →+* S) (δ : R) (a b c : ℤ) :
+    f (signedTriNum δ a b c) = signedTriNum (f δ) a b c := by simp [signedTriNum, zFact_map]
 
 /-- Exchange of the last two vertices. -/
 theorem tetZ_swap (δ : R) (e01 e02 e03 e12 e13 e23 : ℤ) :
@@ -416,24 +416,24 @@ theorem tri_mul_tetZ {a b c s : ℤ} (hs : a + b + c = 2 * s) (hg : Good r a b c
     (h : ∀ {K : Type} [CommRing K] {d : K}, (∀ n : ℕ, IsUnit (qInt d (n + 1))) →
       ∀ f : ℤ[X] →+* K, f X = d → tri d a b c * tet d e01 e02 e03 e12 e13 e23 = f v) :
     tri δ a b c * tetZ δ e01 e02 e03 e12 e13 e23 = specialize δ v := by
-  have cl : triNum δ a b c * tetZ δ e01 e02 e03 e12 e13 e23
+  have cl : signedTriNum δ a b c * tetZ δ e01 e02 e03 e12 e13 e23
       = specialize δ v * zFact δ (s + 1) := by
-    have k := eq_of_universal δ (p := triNum X a b c * tetZ X e01 e02 e03 e12 e13 e23)
+    have k := eq_of_universal δ (p := signedTriNum X a b c * tetZ X e01 e02 e03 e12 e13 e23)
       (q := v * zFact X (s + 1)) (by
         have hU := isUnit_qInt_universal
         have e := h hU (algebraMap ℤ[X] (FractionRing ℤ[X])) rfl
-        simp only [map_mul, map_triNum, map_tetZ, zFact_map, tetZ_eq_tet hU]
+        simp only [map_mul, map_signedTriNum, map_tetZ, zFact_map, tetZ_eq_tet hU]
         have e1 := zFact_mul_rFact hU (n := s + 1) (by omega)
-        rw [← e, tri, show (a + b + c) / 2 + 1 = s + 1 by omega, triNum]
+        rw [← e, tri, show (a + b + c) / 2 + 1 = s + 1 by omega, signedTriNum]
         linear_combination -((-1) ^ ((a + b + c) / 2).toNat *
           (zFact (algebraMap ℤ[X] (FractionRing ℤ[X]) X) ((a + b - c) / 2) *
             zFact (algebraMap ℤ[X] (FractionRing ℤ[X]) X) ((b + c - a) / 2) *
             zFact (algebraMap ℤ[X] (FractionRing ℤ[X]) X) ((a + c - b) / 2)) *
           tet (algebraMap ℤ[X] (FractionRing ℤ[X]) X) e01 e02 e03 e12 e13 e23) * e1)
-    simpa only [map_mul, map_triNum, map_tetZ, zFact_map, specialize_X] using k
+    simpa only [map_mul, map_signedTriNum, map_tetZ, zFact_map, specialize_X] using k
   have e1 := zFact_mul_rFact' hu (n := s + 1) (by omega) (by omega)
-  have e2 : tri δ a b c = triNum δ a b c * rFact δ (s + 1) := by
-    rw [tri, show (a + b + c) / 2 + 1 = s + 1 by omega, triNum]
+  have e2 : tri δ a b c = signedTriNum δ a b c * rFact δ (s + 1) := by
+    rw [tri, show (a + b + c) / 2 + 1 = s + 1 by omega, signedTriNum]
   rw [e2]
   linear_combination rFact δ (s + 1) * cl + specialize δ v * e1
 

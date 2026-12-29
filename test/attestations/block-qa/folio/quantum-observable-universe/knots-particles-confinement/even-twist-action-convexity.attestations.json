@@ -43,6 +43,22 @@
         "reviewed_sha": "b62da73b189aae61c3199fdd2370df6e9d40ec16",
         "evidence": "Items 1-7 match QOU.ParticleInteractions.EvenTwistActionConvexity at b62da73b18 (R comm ring, q*qi=1, A R-algebra, T*T=(q-qi)•T+1, tr : A ->l[R] R, f k = tr(T^(2k))): 1 sq_hecke_quadratic; 2 even_twist_trace_recurrence (all k : N); 3 even_twist_trace_second_difference; 4 even_twist_triple_excess (lean.ref); 5 even_twist_triple_excess_pos over R (q != qi with q*qi=1 iff q != +-1; f 3 > 0); 6 even_twist_trace_strictMono (qi < q, tr 1 > 0, tr T > 0 => forall k, 0 < f k and f k < f (k+1)); 7 bring_budget_three_slots (omega) and ew_triple_unique_maximiser (<= and equality => (1,2,3)) with k = g+1. Narrative proof hand-checked: both sides of item 1 equal (h^3+2h)T + h^2+1; item 6 d(0) = (q-qi) tr T, d(k+1) = d(k) + h^2 f(k+1) induction, same as Lean. Reviewer compiled with lean-direct (exit 0), #print axioms on all 8 theorems = [propext, Classical.choice, Quot.sound], no sorry. Non-vacuous: A = R, T = q, tr = id, q = 2.",
         "notes": "Non-blocking: the Lean module docstring lists results only through even_twist_triple_excess_pos (not strictMono, bring_budget_three_slots, ew_triple_unique_maximiser); proof paragraph 5 restates item 5 as a (3,3,3) minimisation, interpretive but correct."
+      },
+      {
+        "field_hash": {
+          "md": "837189519ff8",
+          "ts": "79a1d676c174",
+          "lean": "e81aba087126",
+          "lean_statement": "73e431d8be4e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ebdfd3bceb0debcd0acbca149413e1779e8a720",
+        "evidence": "Read the statement and proof against the Lean theorem named in lean.ref: every item of the page is a conjunct of that theorem, compiled with no sorry and standard axioms only (2026-12-27, bean qou-evtw)."
       }
     ]
   }

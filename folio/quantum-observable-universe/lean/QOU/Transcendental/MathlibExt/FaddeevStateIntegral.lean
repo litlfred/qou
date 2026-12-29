@@ -53,12 +53,12 @@ theorem extension_mul_extension (hb : 0 < b.re) (h : ∀ m n : ℕ, w * b ≠ -(
     (((countable_range _).union (countable_range _)).isPathConnected_compl_of_one_lt_rank
       (by rw [rank_real_complex]; norm_num)).isConnected.isPreconnected
   have ha : ∀ v, (∀ m n : ℕ, v * b ≠ -(m + n * (b * b))) → AnalyticAt ℂ (extension b) v :=
-    fun v hv => AnalyticAt.comp' (g := fun p : ℂ × ℂ => extension p.2 p.1) (f := fun v => (v, b))
+    fun v hv => AnalyticAt.comp (g := fun p : ℂ × ℂ => extension p.2 p.1) (f := fun v => (v, b))
       (analyticAt_extension hb hv) (analyticAt_id.prod analyticAt_const)
   have hF : AnalyticOnNhd ℂ (fun v => extension b v * extension b (b + b⁻¹ - v)) (Z ∪ Z')ᶜ := by
     intro v hv
     obtain ⟨h1, h2⟩ := (hmem v).1 hv
-    exact (ha v h1).mul (AnalyticAt.comp' (f := fun v => b + b⁻¹ - v) (ha _ h2)
+    exact (ha v h1).mul (AnalyticAt.comp (f := fun v => b + b⁻¹ - v) (ha _ h2)
       (analyticAt_const.sub analyticAt_id))
   have hG : AnalyticOnNhd ℂ (gauss b) (Z ∪ Z')ᶜ := fun v _ => by
     unfold gauss

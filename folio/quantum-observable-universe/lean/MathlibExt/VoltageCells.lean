@@ -121,8 +121,8 @@ theorem hol_eq_top (e₀ : E) (h : numComp (s.lift .P) (s.lift .T) = 1) :
   rw [numComp, Nat.card_eq_one_iff_unique] at h
   have hrel : compRel (s.lift .P) (s.lift .T) ((g, e₀) : Lift G E) ((1, e₀) : Lift G E) :=
     Quotient.exact (h.1.elim (Quotient.mk _ _) (Quotient.mk _ _))
-  rw [MulAction.orbitRel_apply, MulAction.mem_orbit_iff] at hrel
-  obtain ⟨⟨γ, hγ⟩, hγe⟩ := hrel
+  erw [MulAction.orbitRel_apply] at hrel
+  obtain ⟨⟨γ, hγ⟩, hγe⟩ := MulAction.mem_orbit_iff.mp hrel
   exact ⟨γ, hγ, hγe⟩
 
 end Sys

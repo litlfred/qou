@@ -1,8 +1,8 @@
-The three $q$-deformed kinematic quantities—$q$-momentum ([q-momentum](#def:q-momentum)), $q$-angular momentum ([q-angular momentum](#def:q-angular-momentum)), and $q$-energy ([q-energy](#def:q-energy))—form a **$q$-deformed Noether dictionary**. Each arises from a symmetry of the categorical action $\mathfrak{S}_q$ ([categorical action](#def:categorical-action)) through the variational equations ([variational equations](#prop:variational-equations)), extending Noether's theorem directly.
+The three $q$-deformed kinematic quantities, $q$-momentum ([q-momentum](#def:q-momentum)), $q$-angular momentum ([q-angular momentum](#def:q-angular-momentum)) and $q$-energy ([q-energy](#def:q-energy)), form a **$q$-deformed Noether dictionary**. Each arises from a symmetry of the categorical action $\mathfrak{S}_q$ ([categorical action](#def:categorical-action)) through the [variational equations](#prop:variational-equations), as in Noether's theorem.
 
 | Symmetry | Generator | Conserved quantity ($q = 1$) | $q$-Deformed quantity | Source |
 |----------|-----------|-------|---------|--------|
-| Time translation | Reeb flow $\xi_R$ | Energy $E$ | $\mathfrak{E}_q(K)$ | Categorical action $\mathfrak{S}_q$ |
+| Time translation ([clock](#def:categorical-time)) | Reeb flow $\xi_R$, after transcription | Energy $E$ | $\mathfrak{E}_q(K)$ | Categorical action $\mathfrak{S}_q$ |
 | Spatial translation | Braid stabilisation | Momentum $p$ | $p_q(\beta)$ (writhe) | Markov II shift |
 | Rotation | $\mathrm{SU}(2)$ action | Angular momentum $J^2$ | $J_q^2 = [j]_q[j+1]_q$ | $\mathrm{SU}_q(2)$ Casimir |
 | Gauge | :refterm[Quantum gauge group]{#quantum-gauge-group} $G_q$ | Charge | :refterm[Coulomb charge]{#coulomb-charge} $Q(K)$ | Tannaka–Krein reconstruction |

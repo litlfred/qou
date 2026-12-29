@@ -48,7 +48,7 @@ theorem repEquivalent_iff_conj [Nontrivial C] (hC : IsUnit (n.factorial : C))
     {H : Unipotent k n → Type} [∀ x, AddCommGroup (H x)] [∀ x, Module C (H x)]
     (ρ : ∀ x, Representation C (Perm (Fin n)) (H x))
     (h : ∀ (μ : YoungDiagram) (hμ : nOf μ = n) (x : Unipotent k n), HasJordanType x μ →
-      RepEquivalent (ρ x) (spechtRepAt (k := C) hμ)) (x y : Unipotent k n) :
+      RepEquivalent (W := SpechtSubmodule (k := C) μ) (ρ x) (spechtRepAt (k := C) hμ)) (x y : Unipotent k n) :
     RepEquivalent (ρ x) (ρ y) ↔ ∃ g, conjU g x = y := by
   obtain ⟨μ, hμ⟩ := exists_hasJordanType x
   obtain ⟨a, ha⟩ := h μ hμ.1 x hμ
@@ -70,7 +70,7 @@ theorem repEquivalent_iff_conj [Nontrivial C] (hC : IsUnit (n.factorial : C))
 
 lemma isoToSpecht_iff {V : Type} [AddCommGroup V] [Module C V]
     (ρ : Representation C (Perm (Fin n)) V) {μ : YoungDiagram} (h : nOf μ = n) :
-    IsoToSpecht ρ μ h.symm ↔ RepEquivalent ρ (spechtRepAt (k := C) h) :=
+    IsoToSpecht ρ μ h.symm ↔ RepEquivalent (W := SpechtSubmodule (k := C) μ) ρ (spechtRepAt (k := C) h) :=
   exists_congr fun _ => forall_congr' fun _ => forall_congr' fun _ =>
     ⟨fun h => Subtype.ext h, fun h => congrArg Subtype.val h⟩
 
@@ -83,7 +83,7 @@ theorem springerThm21_of_iso [IsAlgClosed k] {C : Type} [Field C] [IsAlgClosed C
   have hC : IsUnit (n.factorial : C) :=
     isUnit_iff_ne_zero.2 (Nat.cast_ne_zero.2 n.factorial_ne_zero)
   have h' : ∀ (μ : YoungDiagram) (hμ : nOf μ = n) (x : Unipotent k n), HasJordanType x μ →
-      RepEquivalent (S.top x) (spechtRepAt (k := C) hμ) := fun μ hμ x hx =>
+      RepEquivalent (W := SpechtSubmodule (k := C) μ) (S.top x) (spechtRepAt (k := C) hμ) := fun μ hμ x hx =>
     (isoToSpecht_iff _ hμ).1 (h μ hμ.symm x hx)
   refine ⟨fun x => ?_, repEquivalent_iff_conj hC _ h', fun V _ _ _ ρ hρ => ?_, h⟩
   · obtain ⟨μ, hμ⟩ := exists_hasJordanType x
@@ -99,7 +99,8 @@ theorem springerThm21_of_iso [IsAlgClosed k] {C : Type} [Field C] [IsAlgClosed C
     have hran : LinearMap.range θ = ⊤ := (spechtRepAt_stable (k := C) hμ _ (by
       rintro g _ ⟨u, rfl⟩; exact ⟨ρ g u, hθ g u⟩)).resolve_left fun hb =>
         hθv (LinearMap.congr_fun (LinearMap.range_eq_bot.1 hb) v)
-    let e := LinearEquiv.ofBijective θ ⟨LinearMap.ker_eq_bot.1 hker, LinearMap.range_eq_top.1 hran⟩
+    let e := LinearEquiv.ofBijective θ ⟨(injective_iff_map_eq_zero θ).2 fun u hu =>
+      (Submodule.eq_bot_iff _).1 hker u (LinearMap.mem_ker.2 hu), LinearMap.range_eq_top.1 hran⟩
     refine ⟨x, e.trans a.symm, fun g u => ?_⟩
     rw [LinearEquiv.trans_apply, LinearEquiv.trans_apply, LinearEquiv.symm_apply_eq, ha,
       LinearEquiv.apply_symm_apply]
@@ -120,21 +121,22 @@ lemma act_kap_dual {V : Type} [AddCommGroup V] [Module R V]
   rw [act_kap, act_kap, map_sum, LinearMap.sum_apply]
   refine Finset.sum_equiv (Equiv.inv _) (fun π => ?_) fun π _ => ?_
   · simp only [Finset.mem_filter, Finset.mem_univ, true_and, Equiv.inv_apply]
-    exact ⟨fun h i => by rw [← h (π⁻¹ i), Equiv.Perm.apply_inv_self],
-      fun h i => by rw [← h (π i), Equiv.Perm.inv_apply_self]⟩
+    exact ⟨fun h i => by rw [← h (π⁻¹ i), Equiv.Perm.inv_def, Equiv.apply_symm_apply],
+      fun h i => by rw [← h (π i), Equiv.Perm.inv_def, Equiv.symm_apply_apply]⟩
   · rw [LinearMap.smul_apply, map_zsmul, Equiv.inv_apply, Equiv.Perm.sign_inv]
     rfl
 
 /-- **The dual of a Specht module is the Specht module**, over any non-zero commutative ring in
 which `n!` is a unit. -/
 theorem dual_specht [Nontrivial R] (hR : IsUnit (n.factorial : R)) (h : nOf μ = n) :
-    RepEquivalent (spechtRepAt (k := R) h).dual (spechtRepAt (k := R) h) := by
+    RepEquivalent (V := Module.Dual R (SpechtSubmodule (k := R) μ)) (W := SpechtSubmodule (k := R) μ)
+      (spechtRepAt (k := R) h).dual (spechtRepAt (k := R) h) := by
   obtain ⟨t, _⟩ := exists_tableau h
   obtain ⟨u, hu⟩ := isUnit_card_colStab hR h t
   -- the form `⟨e_t, ·⟩`
   let v : Dual R (SpechtSubmodule (k := R) μ) :=
     bilinM (k := R) μ (polytabloid t) ∘ₗ (SpechtSubmodule (k := R) μ).subtype
-  have hv : v ∈ signVec (spechtRepAt (k := R) h).dual (colFn h t) := by
+  have hv : v ∈ signVec (V := Module.Dual R (SpechtSubmodule (k := R) μ)) (spechtRepAt (k := R) h).dual (colFn h t) := by
     have hp := polytabloid_mem_signVec (k := R) h t
     subst h
     intro π hπ
@@ -152,9 +154,9 @@ theorem dual_specht [Nontrivial R] (hR : IsUnit (n.factorial : R)) (h : nOf μ =
     rw [bilinM_polytabloid_self, ← hu, Units.inv_mul]
   have hd : finrank R (SpechtSubmodule (k := R) μ) =
       finrank R (Dual R (SpechtSubmodule (k := R) μ)) :=
-    (Module.finrank_linearMap_self R R _).symm
+    (Module.finrank_linearMap_self R R (SpechtSubmodule (k := R) μ)).symm
   have h2 : ∀ (ν : YoungDiagram) (hν : nOf ν = n) (s : Tableau ν), ν ≠ μ → partitionDom μ ν →
-      signVec (spechtRepAt (k := R) h).dual (colFn hν s) = ⊥ := by
+      signVec (V := Module.Dual R (SpechtSubmodule (k := R) μ)) (spechtRepAt (k := R) h).dual (colFn hν s) = ⊥ := by
     refine fun ν hν s hne hdom => (Submodule.eq_bot_iff _).2 fun φ hφ => LinearMap.ext fun x => ?_
     -- a sign vector for `ν` in the dual kills `κ x`, which is a sign vector for `ν` in `S^μ`
     have h1 : act (spechtRepAt (k := R) h) (kap (colFn hν s)) x = 0 := by
@@ -215,7 +217,7 @@ noncomputable abbrev gpTop (R : Type) [CommRing R] (x : Unipotent k n) :
 every non-zero commutative ring. -/
 theorem gpTop_dual (R : Type) [CommRing R] [Nontrivial R] {x : Unipotent k n} {μ : YoungDiagram}
     (hx : HasJordanType x μ) (h : nOf μ = n) :
-    RepEquivalent (gpTop R x) (spechtRepAt (k := R) h).dual := by
+    RepEquivalent (W := Module.Dual R (SpechtSubmodule (k := R) μ)) (gpTop R x) (spechtRepAt (k := R) h).dual := by
   unfold gpTop
   rw [gpDim_eq hx, cols_eq hx]
   clear hx x
@@ -227,7 +229,7 @@ theorem gpTop_dual (R : Type) [CommRing R] [Nontrivial R] {x : Unipotent k n} {�
 non-zero commutative ring in which `n!` is a unit. -/
 theorem gpTop_specht {R : Type} [CommRing R] [Nontrivial R] (hR : IsUnit (n.factorial : R))
     (μ : YoungDiagram) (h : nOf μ = n) (x : Unipotent k n) (hx : HasJordanType x μ) :
-    RepEquivalent (gpTop R x) (spechtRepAt (k := R) h) := by
+    RepEquivalent (W := SpechtSubmodule (k := R) μ) (gpTop R x) (spechtRepAt (k := R) h) := by
   obtain ⟨a, ha⟩ := gpTop_dual R hx h
   obtain ⟨b, hb⟩ := dual_specht hR h
   exact ⟨a.trans b, fun σ v => by rw [LinearEquiv.trans_apply, ha, hb]; rfl⟩
@@ -313,7 +315,10 @@ noncomputable def gpData (ell : ℕ) (h1 : ell.Prime) (h2 : ringChar k ≠ ell) 
   top_nontrivial x := by
     rw [coh_two_mul]
     haveI := GP.finite_deg (R := C) (isCols_cols x) (gpDim x)
-    exact Module.nontrivial_of_finrank_pos (GP.finrank_top_pos (isCols_cols x))
+    refine Submodule.nontrivial_iff_ne_bot.2 fun h0 => ?_
+    have hp := GP.finrank_top_pos (R := C) (isCols_cols x)
+    rw [show GP.deg C (cols x) (GP.top n (cols x)) = ⊥ from h0, finrank_bot] at hp
+    exact lt_irrefl _ hp
   dim_conj g x := by rw [gpDim, cols_conj]; rfl
   conj g x i := cohRep_congr C (cols_conj g x).symm i
   dim_one := by

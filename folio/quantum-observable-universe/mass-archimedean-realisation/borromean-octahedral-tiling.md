@@ -1,4 +1,4 @@
-The Borromean rings are the closure of the braid $\beta = (\sigma_0\sigma_1^{-1})^3$. By Artin's theorem \cite{birman1974} the group of their complement has one generator $x_j$ for each strand and the relations $\beta(x_j) = x_j$, where $\beta$ acts on the free group on $x_0, x_1, x_2$ by [Artin's automorphisms](#prop:artin-faithful-action).
+The Borromean rings are the closure of the braid $\beta = (\sigma_0\sigma_1^{-1})^3$. By Artin's theorem, which is proved in Lean as `nonempty_fundamentalGroup_equiv_borromean`, the group of their complement has one generator $x_j$ for each strand and the relations $\beta(x_j) = x_j$, where $\beta$ acts on the free group on $x_0, x_1, x_2$ by [Artin's automorphisms](#prop:artin-faithful-action).
 
 *Let*
 
@@ -20,4 +20,4 @@ $$
 
 *where $D$ is the Bloch--Wigner function and $G$ is Catalan's constant.*
 
-The decomposition of the complement into two regular ideal octahedra is Thurston's \cite[§3.4]{thurston1978}. Since the representation is injective, $\Gamma$ is the Borromean group itself and not a proper quotient of it. That $\mathbb{H}^3/\Gamma$ is homeomorphic to the complement of the rings is part of Thurston's result and is cited; items 1 to 3 do not use it.
+The decomposition of the complement into two regular ideal octahedra is Thurston's \cite[§3.4]{thurston1978}. Since the representation is injective, $\Gamma$ is the Borromean group itself and not a proper quotient of it. The quotient $\mathbb{H}^3/\Gamma$ is [homeomorphic to the complement of the rings](#thm:borromean-complement); items 1 to 3 do not use this.

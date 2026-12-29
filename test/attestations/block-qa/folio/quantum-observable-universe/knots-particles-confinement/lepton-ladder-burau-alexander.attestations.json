@@ -74,6 +74,20 @@
           "id": "agent:lane2-2026-12-23",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "7ec383c67525",
+          "ts": "ffb1fb5b7784"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "395f8f7ca12f4c6599703c96b08fff677c113d66",
+        "evidence": "Only change since the last pass: the citation of Artin's theorem on the group of a closed braid is replaced by the note that Lean proves it; statement, proof and the block's Lean are unchanged. Checked that the group of the ladder words is the presentation of thm:closed-braid-alexander, to which nonempty_fundamentalGroup_equiv_artin (BraidKnotOctonion/Topology/ClosedBraidGroup/Presentations.lean) applies. The sentence stays outside the proof, as before."
       }
     ]
   }

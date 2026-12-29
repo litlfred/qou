@@ -28,14 +28,20 @@ from averaged_strong_readout_probe import (  # noqa: E402
 from ground_state_check import Cells  # noqa: E402
 from qou_substrate.witness import atomic_write_json, q0_stamped  # noqa: E402
 
-TIME_LIMIT = 300.0
+# Deterministic node limit (PREREGISTRATION.md, preregistration 2026-12-26): one thread, fixed seed,
+# no time limit, so a rerun gives the same rows on any machine.
+MIP_MAX_NODES = 1757
+THREADS = 1
+RANDOM_SEED = 0
 
 
 def solve(C: Cells, z: int):
     """Return (is_p from the IP, HiGHS status string, dual bound as decimal string)."""
     h = highspy.Highs()
     h.setOptionValue("output_flag", False)
-    h.setOptionValue("time_limit", TIME_LIMIT)
+    h.setOptionValue("mip_max_nodes", MIP_MAX_NODES)
+    h.setOptionValue("threads", THREADS)
+    h.setOptionValue("random_seed", RANDOM_SEED)
     inf = highspy.kHighsInf
     a = C.a
     # Build columns with objective coefficients given as decimal strings converted by HiGHS
@@ -158,9 +164,10 @@ def main():
               f"opt={optimal_swap} {time.time()-t0:.0f}s", flush=True)
     out = {
         "schema": "ground-state-exact-maximum/v1",
-        "preregistration": "computations/probes/averaged_strong_readout_budget/PREREGISTRATION.md (Addendum 4)",
+        "preregistration": "computations/probes/averaged_strong_readout_budget/PREREGISTRATION.md (Addendum 4; node limit per preregistration 2026-12-26)",
         "solver": f"HiGHS {highspy.Highs().version() if hasattr(highspy.Highs(), 'version') else ''}".strip(),
-        "time_limit_s": TIME_LIMIT,
+        "time_limit_s": None,
+        "mip_max_nodes": MIP_MAX_NODES, "threads": THREADS, "random_seed": RANDOM_SEED,
         "certificate_note": "dual bound is floating point with HiGHS default tolerances; S values are exact",
         "n_swap_optimal": sum(1 for r in out_rows if r["swap_search_optimal"]),
         "rows": out_rows,

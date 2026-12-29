@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-shape-field-is-invariant-trace-field",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:shape-field-is-invariant-trace-field",
+  "kind": "proposition",
+  "title": "The shapes of an ideal triangulation generate the invariant trace field",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-shape-field-is-invariant-trace-field"
+  ],
+  "cites": [
+    "references/neumann-reid"
+  ],
+  "tags": [
+    "shape-field",
+    "invariant-trace-field",
+    "ideal-triangulation",
+    "cross-ratio",
+    "figure-eight-knot",
+    "five-two"
+  ],
+  "leanRef": "qou:MathlibExt.InvariantTraceField.shape_field_is_invariant_trace_field",
+  "text": "shape-field-is-invariant-trace-field.md",
+  "provenance": "authored"
+}

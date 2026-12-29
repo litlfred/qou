@@ -26,7 +26,7 @@
     "operator-selection",
     "wedderburn-channels"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.ConfinementNfStructureForcing",
+  "leanRef": "qou:QOU.BraidKnot.ConfinementNfStructureForcing",
   "text": "confinement-nf-structure-forcing.md",
   "provenance": "authored"
 }

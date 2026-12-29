@@ -61,12 +61,15 @@ namespace QOU.EightfoldWay.NeutralLeptonFixesCharges
 
 open QOU.StandardModel.Su3Su2U1Z6GroupAndCommutant
 
-variable {K : Type*} [Field K]
+section RingLevel
 
-/-- The weights of `Q(α) = T₃ + α·Y₀` on the `5`. -/
-theorem qWeight5_apply (α : K) :
+variable {K : Type*} [CommRing K] [Invertible (2 : K)]
+
+/-- The weights of `Q(α) = T₃ + α·Y₀` on the `5`, over any commutative ring in which `2` is
+invertible. -/
+theorem qWeight5_apply_invOf (α : K) :
     qWeight5 α 0 = -2 * α ∧ qWeight5 α 1 = -2 * α ∧ qWeight5 α 2 = -2 * α ∧
-      qWeight5 α 3 = 1 / 2 + 3 * α ∧ qWeight5 α 4 = -(1 / 2) + 3 * α := by
+      qWeight5 α 3 = ⅟(2 : K) + 3 * α ∧ qWeight5 α 4 = -⅟(2 : K) + 3 * α := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
     simp [qWeight5, Q5, T3, Y0, Matrix.add_apply, Matrix.smul_apply] <;> ring
 
@@ -76,12 +79,12 @@ def qWeight5bar (α : K) (i : Fin 5) : K := -qWeight5 α i
 /-- The charge of the wedge `e_i ∧ e_j` of `10 = Λ²5`. -/
 def qWeight10 (α : K) (i j : Fin 5) : K := qWeight5 α i + qWeight5 α j
 
-/-- **Bridge to the division-free form.** Six times the field weight of `Q(α)` is the cleared
-weight `6Q(a) = 6T₃ + a·Y₀` at `a = 6α`. -/
-theorem six_mul_qWeight5 [CharZero K] (α : K) (i : Fin 5) :
+/-- **Bridge to the division-free form.** Six times the weight of `Q(α)` is the cleared weight
+`6Q(a) = 6T₃ + a·Y₀` at `a = 6α`. -/
+theorem six_mul_qWeight5 (α : K) (i : Fin 5) :
     6 * qWeight5 α i = NeutralLeptonFixesChargesCleared.q6 (6 * α) i := by
-  obtain ⟨h0, h1, h2, h3, h4⟩ := qWeight5_apply α
-  have hh : (2 : K) * (1 / 2) = 1 := mul_one_div_cancel two_ne_zero
+  obtain ⟨h0, h1, h2, h3, h4⟩ := qWeight5_apply_invOf α
+  have hh : ⅟(2 : K) * 2 = 1 := invOf_mul_self _
   fin_cases i <;>
     simp only [NeutralLeptonFixesChargesCleared.q6, NeutralLeptonFixesChargesCleared.t3x6,
       NeutralLeptonFixesChargesCleared.y0, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
@@ -91,6 +94,44 @@ theorem six_mul_qWeight5 [CharZero K] (α : K) (i : Fin 5) :
   · ring
   · linear_combination 3 * hh
   · linear_combination -3 * hh
+
+/-- The swap of the two isospin indices. -/
+def isoSwap : Equiv.Perm (Fin 5) := Equiv.swap 3 4
+
+/-- **The other root is charge conjugation.** `Q(−α)` is `−Q(α)` with the two isospin indices
+exchanged, so `α = −1/6` reproduces the `α = 1/6` table up to relabelling the doublet and
+reversing every charge. -/
+theorem qWeight5_neg (α : K) (i : Fin 5) : qWeight5 (-α) i = -qWeight5 α (isoSwap i) := by
+  obtain ⟨a0, a1, a2, a3, a4⟩ := qWeight5_apply_invOf α
+  obtain ⟨b0, b1, b2, b3, b4⟩ := qWeight5_apply_invOf (-α)
+  fin_cases i
+  · have : isoSwap (0 : Fin 5) = 0 := by decide
+    simp only [Fin.zero_eta, this, a0, b0]; ring
+  · have : isoSwap (1 : Fin 5) = 1 := by decide
+    simp only [Fin.mk_one, this, a1, b1]; ring
+  · have : isoSwap (2 : Fin 5) = 2 := by decide
+    simp only [Fin.reduceFinMk, this, a2, b2]; ring
+  · have : isoSwap (3 : Fin 5) = 4 := by decide
+    simp only [Fin.reduceFinMk, this, a4, b3]; ring
+  · have : isoSwap (4 : Fin 5) = 3 := by decide
+    simp only [Fin.reduceFinMk, this, a3, b4]; ring
+
+end RingLevel
+
+/-! ### Field forms
+
+The statements below name the fractions `1/2`, `1/3` and `1/6`, so they are stated over a
+field. -/
+
+section FieldForms
+
+variable {K : Type*} [Field K]
+
+/-- The weights of `Q(α) = T₃ + α·Y₀` on the `5`. -/
+theorem qWeight5_apply [Invertible (2 : K)] (α : K) :
+    qWeight5 α 0 = -2 * α ∧ qWeight5 α 1 = -2 * α ∧ qWeight5 α 2 = -2 * α ∧
+      qWeight5 α 3 = 1 / 2 + 3 * α ∧ qWeight5 α 4 = -(1 / 2) + 3 * α := by
+  simpa only [invOf_eq_inv, one_div] using qWeight5_apply_invOf α
 
 /-- The field neutral-lepton condition is the cleared one at `a = 6α`. -/
 theorem neutral_lepton_iff_cleared [CharZero K] (α : K) :
@@ -160,27 +201,6 @@ theorem charges_at_one_sixth [CharZero K] :
   · intro i hi; simp only [qWeight10, hc i hi, h4]; ring
   · simp only [qWeight10, h3, h4]; ring
 
-/-- The swap of the two isospin indices. -/
-def isoSwap : Equiv.Perm (Fin 5) := Equiv.swap 3 4
-
-/-- **The other root is charge conjugation.** `Q(−α)` is `−Q(α)` with the two isospin indices
-exchanged, so `α = −1/6` reproduces the `α = 1/6` table up to relabelling the doublet and
-reversing every charge. -/
-theorem qWeight5_neg (α : K) (i : Fin 5) : qWeight5 (-α) i = -qWeight5 α (isoSwap i) := by
-  obtain ⟨a0, a1, a2, a3, a4⟩ := qWeight5_apply α
-  obtain ⟨b0, b1, b2, b3, b4⟩ := qWeight5_apply (-α)
-  fin_cases i
-  · have : isoSwap (0 : Fin 5) = 0 := by decide
-    simp only [Fin.zero_eta, this, a0, b0]; ring
-  · have : isoSwap (1 : Fin 5) = 1 := by decide
-    simp only [Fin.mk_one, this, a1, b1]; ring
-  · have : isoSwap (2 : Fin 5) = 2 := by decide
-    simp only [Fin.reduceFinMk, this, a2, b2]; ring
-  · have : isoSwap (3 : Fin 5) = 4 := by decide
-    simp only [Fin.reduceFinMk, this, a4, b3]; ring
-  · have : isoSwap (4 : Fin 5) = 3 := by decide
-    simp only [Fin.reduceFinMk, this, a3, b4]; ring
-
 /-- **Charge quantisation.** At `α = ±1/6` the colour-singlet weights (the `5̄` doublet and the
 isospin wedge `3 ∧ 4` of `10`) are integers, and every coloured weight of the `5` is `∓1/3`. -/
 theorem colourSinglet_charges_integer [CharZero K] (α : K) (hα : α = 1 / 6 ∨ α = -(1 / 6)) :
@@ -223,5 +243,7 @@ theorem antiUp_ne_down_by_labels [CharZero K] :
   intro h
   have : (1 : K) = 0 := by linear_combination -3 * h
   exact one_ne_zero this
+
+end FieldForms
 
 end QOU.EightfoldWay.NeutralLeptonFixesCharges

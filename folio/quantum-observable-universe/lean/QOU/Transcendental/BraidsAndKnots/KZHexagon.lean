@@ -53,6 +53,7 @@ theorem exists_reference {Ω Ω' : ℂ → R} {D : Set ℂ} {c : ℂ} (hD : IsOp
     · have h1 := ((hΩ y hy).hasFDerivAt.restrictScalars ℝ)
       have h2 := smulCLM.hasFDerivAt.comp y h1
       convert h2 using 1
+      all_goals try first | (funext xx; rfl) | rfl | (ext; simp [hω'])
     · exact (continuous_const.clm_comp smulCLM.continuous).comp_continuousOn hΩ'
     · simp only [hω, hω', ContinuousLinearMap.comp_apply, smulCLM_apply, smul_smul,
         smul_mul_smul_comm, mul_comm a b, sub_self]
@@ -194,8 +195,7 @@ theorem mem_T_rho2 {z : ℂ} (hz : 0 < z.im) (h1 : 1 < Complex.normSq (1 - z))
     rw [Complex.inv_im]
     have : -(1 - z).im = z.im := by simp
     rw [this]; exact div_pos hz hm
-  · show ‖(1 - z)⁻¹ - 0‖ < 1
-    rw [sub_zero, norm_inv]; exact inv_lt_one_of_one_lt₀ (one_lt_norm_of_normSq h1)
+  · rw [Metric.mem_ball, dist_zero_right, norm_inv]; exact inv_lt_one_of_one_lt₀ (one_lt_norm_of_normSq h1)
   · show ((1 - z)⁻¹).re < 1 / 2
     rw [Complex.inv_re, div_lt_iff₀ hm]
     rw [normSq_one_sub]; rw [Complex.normSq_apply] at h2; simp; nlinarith
@@ -206,8 +206,7 @@ theorem mem_L_rho2 {z : ℂ} (hz : 0 < z.im) (h1 : 1 < Complex.normSq (1 - z))
   rw [rho_rho_eq (ne_zero_of_im_pos hz).isUnit
     (sub_ne_zero.mpr (Ne.symm (ne_one_of_im_pos hz))).isUnit, Ring.inverse_eq_inv']
   refine ⟨?_, ?_⟩
-  · show ‖(1 - z)⁻¹ - 0‖ < 1
-    rw [sub_zero, norm_inv]; exact inv_lt_one_of_one_lt₀ (one_lt_norm_of_normSq h1)
+  · rw [Metric.mem_ball, dist_zero_right, norm_inv]; exact inv_lt_one_of_one_lt₀ (one_lt_norm_of_normSq h1)
   · show dist (1 - z)⁻¹ 1 < 1
     have : (1 - z)⁻¹ - 1 = z / (1 - z) := by field_simp; ring
     rw [dist_eq_norm, this, norm_div, div_lt_one (norm_pos_iff.mpr h1z)]
@@ -220,7 +219,7 @@ end Geometry
 section Hexagon
 
 /-- `e^{−iπX}`. -/
-noncomputable def eπ (X : R) : R := NormedSpace.exp ℂ ((-(Real.pi * Complex.I)) • X)
+noncomputable def eπ (X : R) : R := NormedSpace.exp ((-(Real.pi * Complex.I)) • X)
 
 theorem convex_lin_gt (a b c : ℝ) : Convex ℝ {z : ℂ | c < a * z.re + b * z.im} :=
   convex_halfSpace_gt (f := fun z : ℂ => a * z.re + b * z.im)

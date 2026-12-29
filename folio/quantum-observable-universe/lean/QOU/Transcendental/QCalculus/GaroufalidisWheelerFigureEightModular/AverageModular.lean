@@ -3,6 +3,9 @@ import QOU.Core.CosetAverageInvariant
 import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
 import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `GaroufalidisWheelerFigureEightModular`, step 3 of 5: `avM21_modular`
 

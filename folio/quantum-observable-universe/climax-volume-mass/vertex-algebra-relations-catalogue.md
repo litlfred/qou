@@ -380,7 +380,7 @@ Thus $d_q^2 = 0$ if and only if $q = 1$ (classical limit) or $\mathrm{wr}(\alpha
 
 **C-3: Hodge star and Poincaré duality**
 
-The categorical Hodge star ([categorical Hodge star](#def:categorical-hodge-star)) $\star\colon \Omega^k(A) \to \Omega^{n-k}(A)$ satisfies $\star^2 = \mathrm{id}$. In knot coordinates, $\star$ acts on modes via the antipode:
+The categorical Hodge star ([categorical Hodge star](#def:categorical-hodge-star)) $\star\colon \Omega^k(A) \to \Omega^{n-k}(A)$ has the square computed in [the square of the Hodge star](#prop:quantum-hodge-square). In knot coordinates, $\star$ acts on modes via the antipode:
 
 $$
   \star(a_m)
@@ -521,7 +521,7 @@ $$
   [\sigma_i, \sigma_j].
 $$
 
-The curvature is invariant under the combined antipode-conjugation. It is **self-adjoint** in the Frobenius inner product.
+The curvature is invariant under the combined antipode-conjugation. It is **self-adjoint** in the Frobenius inner product. Self-duality $\star_q F_\nabla = F_\nabla$ needs $\star_q^2 = 1$ on $F_\nabla$; by [the square of the Hodge star](#prop:quantum-hodge-square) this is a condition on the metric and is not automatic.
 
 **Bogomolny bound** (C-7a): The instanton number equals $c_2(A)$:
 

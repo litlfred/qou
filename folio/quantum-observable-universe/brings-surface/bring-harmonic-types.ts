@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:bring-harmonic-types",
   title: "The harmonics of Bring's surface by S5 type, exhaustively",
   lean: { ref: "qou:QOU.Brings.HarmonicTypes.class_function_expansion" },
-  uses: ["lem:bring-map-euler-characteristic", "lem:brings-riemann-hurwitz"],
+  uses: ["lem:bring-map-euler-characteristic", "lem:brings-riemann-hurwitz", "prop:bring-quotient-genus"],
   cites: ["fulton-harris1991", "edge1978", "sunada1985"],
   tags: ["brings-surface", "harmonics", "representation-theory", "maass", "spectral-geometry", "combinatorial-map"],
   proofs: ["prf:bring-harmonic-types"],

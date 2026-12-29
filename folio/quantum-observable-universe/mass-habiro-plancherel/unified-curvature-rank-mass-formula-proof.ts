@@ -1,13 +1,11 @@
 import { proof } from "../../schema/builders";
 
 export default proof({
-  label: "prf:unified-curvature-rank-mass-formula-sketch",
-  sketch: true,
-  of: "conj:unified-curvature-rank-mass-formula",
-  renamedFrom: ["prf:unified-curvature-rank-mass-formula", "rem:unified-curvature-rank-mass-formula-sketch"],
-  title: "Sketch towards the unified curvature-rank mass formula",
-  uses: ["conj:unified-curvature-rank-mass-formula"],
+  label: "prf:unified-curvature-rank-mass-formula",
+  renamedFrom: ["prf:unified-curvature-rank-mass-formula-sketch", "rem:unified-curvature-rank-mass-formula-sketch"],
+  title: "Proof that the curvature-rank mass is not the trace mass",
+  uses: ["prop:unified-curvature-rank-mass-formula", "prop:curvature-rank-no-gb-stratification"],
   authorNotes: [
-    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ([rem:confinement-curvature-rank](#rem:confinement-curvature-rank))" },
+    { kind: "note", date: "2026-12-28", body: "Lean: `lean/QOU/MassTheory/StratifiedMass.lean`. The former sketch quoted a share of the binding energy of helium-4 for the chirality part; that comparison is in rem:chirality-residue-mass-term-comparison and is not part of a proof." },
   ],
 });

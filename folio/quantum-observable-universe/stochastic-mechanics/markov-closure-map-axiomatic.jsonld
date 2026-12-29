@@ -12,11 +12,7 @@
   ],
   "label": "rem:markov-closure-map-axiomatic",
   "kind": "remark",
-  "title": "Two-axiom factorisation of the three-strand Markov closure to the Hopf link",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/rem-F3-eps6-leading-eq-neg-2b-cubed"
-  ],
-  "interprets": "papers/quantum-observable-universe/blocks/rem-q-beta-c3-hopf-three-fold-markov",
+  "title": "The closure of $\\sigma_1^2$ is the Hopf link, with Jones value $-2$ at $q = 1$",
   "cites": [
     "references/jones1985"
   ],

@@ -12,5 +12,6 @@ export default remark({
   ],
   authorNotes: [
     { kind: "status", date: "2026-12-25", body: "Split from def:crossing-energy (bean cldt, clarity-defn-tight): the Morton-Franks-Williams relation to the crossing sum, the sign convention and the physical reading, unchanged." },
+    { kind: "status", date: "2026-12-26", body: "The equality for homogeneous words with both signs is `QOU.StandardModel.MFWBraidedTraceDegree.homogeneous_top` with `homogeneous_sharp` (`QOU/StandardModel/MFWHomogeneousColumns.lean`), over any commutative ring with the stated filtration; Cromwell is named for the history." },
   ],
 });

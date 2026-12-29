@@ -13,7 +13,7 @@ The normaliser is asserted, not derived. Every normaliser $q^k [3]_q!$ equals $|
 
 At $z = q^3/(q^2+1)$, the sign block weight is $y_{(1^3)} = 0$, while this normaliser is that block's Schur element. That tension is open. The Markov weight of the trivial partition is $y_{(3)} = (q^4+1)/(q^2+1)^2$, so $q^3/[3]_q!$ is not $y_{(3)}$. Relabelling the root $q \mapsto -q^{-1}$ swaps the trivial and sign characters, and only in that relabelled frame is $q^3/[3]_q!$ attached to the trivial partition.
 
-A modified-trace reading of the factor $q^{-3}$, as a derivative in an integral, bar-invariant coordinate, is recorded with its negative result in [the Kazhdan–Lusztig coordinate conjecture](proton-normaliser-kl-coordinate.md); it does not derive the normaliser.
+Bar-invariance does not produce it either: [the bar-invariant generator of the sign line has square constant $[3]_q!$](#prop:sign-line-bar-normaliser), so it selects $k = 0$.
 
 Every coefficient of $F_{\mathrm{Bor}}$ in the variable $h = q - q^{-1}$ is an exact rational number:
 $$

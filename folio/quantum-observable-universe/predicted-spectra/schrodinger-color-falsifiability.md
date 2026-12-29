@@ -1,4 +1,4 @@
-The categorical [$q$-chromaticity construction](#rem:q-chromaticity) yields a falsifiable prediction regarding human color perception. This challenges the Riemannian paradigm \cite{schrodinger1920color} and aligns with the modern psychophysical results of Bujack et al. \cite{bujack2022}.
+The categorical [$q$-chromaticity construction](#rem:q-chromaticity) gives a falsifiable prediction about human color perception. This challenges the Riemannian paradigm \cite{schrodinger1920color} and aligns with the modern psychophysical results of Bujack et al. \cite{bujack2022}.
 
 **The empirical result (Bujack et al., 2022).**
 
@@ -26,7 +26,7 @@ Here $d$ denotes the Riemannian chord length, and $\Delta E_{\mathrm{perc}}$ den
 
 See [Table 1](#tbl:schrodinger-color-falsifiability-table1-data).
 
-The large-$d$ logarithmic asymptote precisely matches the second-order Weber–Fechner law suggested by \cite{bujack2022}. The empirical power-law exponent of $\approx 0.5$ captures the intermediate-$d$ behavior of $\mathrm{arsinh}(\eta d)/\eta$, mapping the transition between the linear and logarithmic regimes.
+The large-$d$ logarithmic asymptote matches the second-order Weber–Fechner law suggested by \cite{bujack2022}. The empirical power-law exponent of $\approx 0.5$ captures the intermediate-$d$ behavior of $\mathrm{arsinh}(\eta d)/\eta$, mapping the transition between the linear and logarithmic regimes.
 
 **Numerical prediction from the :refterm[aether deformation parameter]{#aether-parameter}.**
 

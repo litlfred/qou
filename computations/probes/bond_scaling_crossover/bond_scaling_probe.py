@@ -136,5 +136,7 @@ out["P6"] = {"max_ratio_for_positive_k": nstr(bound, 5), "g_needed_ratio": nstr(
 res["P6_bound_excludes"] = bool(N60(ratio - bound) > 0)
 
 out["results"] = {k: bool(v) for k, v in res.items()}
+from qou_substrate.witness import q0_stamped
+out = q0_stamped(out, "independent", "FCC shell geometry and bond counts only; no q is read (qou-po7i)")
 json.dump(out, open(os.path.join(HERE, "result.json"), "w"), indent=1, default=str)
 print(json.dumps(out, indent=1, default=str))

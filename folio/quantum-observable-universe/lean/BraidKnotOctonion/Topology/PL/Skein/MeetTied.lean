@@ -68,8 +68,8 @@ include A hX hi
 
 /-- The hull of the crossing between two close half-planes meets no other piece. -/
 lemma Meets.eventually_clear : ∀ᶠ τ in 𝓝 (0 : ℝ), ∀ (p : Fin (n + 1)) (k : Fin M), ¬ NearPass M σ s t p k →
-    Disjoint (convexHull ℝ {pt (angVert d D s 0) (angVert d D (σ.symm s) (M - 1))
-          (cutAt τ (D s 0) (D (σ.symm s) (M - 1))),
+    Disjoint (convexHull ℝ {(pt (angVert d D s 0) (angVert d D (σ.symm s) (M - 1))
+          (cutAt τ (D s 0) (D (σ.symm s) (M - 1)))),
         pt (angVert d D s 0) (angVert d D s 1) (cutAt τ (D s 0) (D s 1)),
         pt (angVert d D t 0) (angVert d D (σ.symm t) (M - 1)) (cutAt τ (D t 0) (D (σ.symm t) (M - 1))),
         pt (angVert d D t 0) (angVert d D t 1) (cutAt τ (D t 0) (D t 1)),

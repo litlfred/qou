@@ -5,6 +5,7 @@ import json, os
 import sympy as sp
 from mpmath import mp, mpf
 from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
+from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (reference-literal ratchet)
 
 q = sp.symbols("q", positive=True)
 qi = 1 / q
@@ -32,7 +33,7 @@ out["P2"] = {
 }
 # consistency: same rule on the EM tree q[9][10] -> q[2]/2 [9][10]
 with mp.workdps(60):
-    q0 = mpf("1.10997858275138080759166909561076887987449912187357873607281")
+    q0 = q_at(mp.dps)
     qn = lambda n: (q0**n - q0**-n) / (q0 - 1 / q0)
     em_published = q0 * qn(9) * qn(10)
     em_with_rule = q0 * qn(2) / 2 * qn(9) * qn(10)
@@ -46,4 +47,4 @@ with mp.workdps(60):
     }
 path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "probe.out.json")
 json.dump(out, open(path, "w"), indent=1, sort_keys=True, default=_mpf_strict_json_default)
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))

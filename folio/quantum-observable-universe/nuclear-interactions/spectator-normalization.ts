@@ -14,7 +14,7 @@ export default definition({
     "fermionic",
     "factorization",
   ],
-  lean: { ref: "qou:QOU.Confinement.SpectatorNormalization",
+  lean: { ref: "qou:QOU.ParticleInteractions.SpectatorNormalization",
     validation: "leanok",
   },
   uses: [

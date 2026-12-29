@@ -27,6 +27,8 @@ open Rep
 open QOU.KZ.AssociatorLaws (multiples)
 open HeckeTemperleyLieb.HeckeBraidedMonoidalCategory (TensorSpace)
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 variable {k V : Type u} [CommRing k] [Algebra ℚ k] [AddCommGroup V] [Module k V] [Module.Free k V]
   [Module.Finite k V] [Algebra ℚ (UniversalEnvelopingAlgebra k (Module.End k V))]
   [IsScalarTower ℚ k (UniversalEnvelopingAlgebra k (Module.End k V))] {d : ℕ}

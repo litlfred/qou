@@ -54,8 +54,8 @@ def prodδ (α β : R) : R := 2 * (23 * (155 * α + 388) * β + 92 * (97 * α + 
 /-- **Proposition 3.6, the two other points.** If `δ + δ' = S` and `δ δ' = m`, the points
 `P₃₄₅` and `P'₃₄₅` lie on Bring's curve and on the osculating plane at `W₃₄₅`.
 
-Cited result: s40879-023-00706-0#proposition:3.6 (part; missing: the holomorphic differential and
-the meromorphic function as divisors on the function field of the curve) -/
+Cited result: s40879-023-00706-0#proposition:3.6 (part; the holomorphic differential and the
+meromorphic function are in `QOU/MathlibExt/RiemannHurwitz/BringOsculatingDivisor.lean`) -/
 theorem onCurve_P345 (ha : α ^ 3 + 2 * α ^ 2 + 3 * α + 4 = 0)
     (hb : β ^ 2 + (α + 2) * β + (α ^ 2 + 2 * α + 3) = 0) {δ δ' : R}
     (hd : δ + δ' = sumδ α β) (hdd : δ * δ' = prodδ α β) :

@@ -1,11 +1,13 @@
 import QOU.Transcendental.MassTheory.JetOrderIndependence.NotBoundOfShadowNeZero
+import QOU.Transcendental.MassTheory.VolumeIndependenceAudit.NotBorelZagierQOU
 
 /-!
 # QOU.Archimedean.JetOrderIndependence — the gap-closing reduction
 
-**§3b-cond conditional theorem** for content block
-[`conj:three-knot-jet-order-independence`](../../../quantum-observable-universe/predicted-spectra/three-knot-jet-order-independence.md):
-*Jet-order algebraic independence (QOU-attackable reduction)*.
+**§3b-cond conditional theorem.** No content block of the paper rests on it: algebraic
+independence of the truncated series fails at every order
+(`prop:truncated-invariants-not-independent`), and full rank of the coefficient matrix is
+a linear statement.
 
 This file formalises the **reduction** that closes the deep
 algebraic-independence conjecture
@@ -24,7 +26,7 @@ algebraic-independence conjecture
    shadow, uniformly in the jet order.
 
 The reduction `hyperbolicVolumeIndependence_of_reduction` derives
-`HyperbolicVolumeIndependence` from these two *plus the bridge step*
+`VolumeTripleAlgebraicallyIndependent` from these two *plus the bridge step*
 `JetTransportImpliesIndependence` (the Nesterenko-type transfer from
 finite jet data to the infinite-order polynomial statement), each
 conjectural per §3b-cond. It does NOT prove the deep conjecture; it
@@ -106,36 +108,26 @@ end SurrealParallelTransportBound
     jet data + vanishing fibre shadow to the infinite-order polynomial
     statement is the bridge's mathematical content; it is recorded as a
     conjectural class so the conditional structure is visible at every
-    call site (per §3b-cond).
-
-    **History (2026-06-10).**  An earlier version "derived"
-    `HyperbolicVolumeIndependence` here as a 5-line `def` — but only
-    against a vacuous placeholder shape of that class
-    (`residual = 0`), which made the reduction appear Lean-verified
-    while carrying no mathematical content.  With the real class
-    (`no_relation`, declared in `HyperbolicVolumeTranscendence` §7)
-    the bridge step is honestly conjectural. -/
+    call site (per §3b-cond). -/
 class JetTransportImpliesIndependence (E : TransportErrorData)
     [JetOrderIndependence] [SurrealParallelTransportBound E] : Prop where
   /-- The independence witness produced by the bridge. -/
-  nonempty_independence : Nonempty HyperbolicVolumeIndependence
+  independence : VolumeTripleAlgebraicallyIndependent
 
 /-- **Gap-closing reduction (§3b-cond conditional form).**
 
-    The deep algebraic-independence conjecture `HyperbolicVolumeIndependence`
+    The deep algebraic-independence conjecture `VolumeTripleAlgebraicallyIndependent`
     follows from the two QOU-native inputs — finite jet-order independence
     (`full_rank`) and the surreal parallel-transport bound (reduced to its
     two named physical inputs (I2)+(I3), with (I1) + composition proved as
     `transport_shadow_vanishes`) — *modulo the bridge step*
-    `JetTransportImpliesIndependence`.  It is a `def` (not an `instance`)
-    to avoid competing with the standalone conjectural witness in
-    `HyperbolicVolumeIndependence`. -/
-noncomputable def hyperbolicVolumeIndependence_of_reduction
+    `JetTransportImpliesIndependence`. -/
+def hyperbolicVolumeIndependence_of_reduction
     (E : TransportErrorData)
     [JetOrderIndependence] [SurrealParallelTransportBound E]
     [R : JetTransportImpliesIndependence E] :
-    HyperbolicVolumeIndependence :=
-  R.nonempty_independence.some
+    VolumeTripleAlgebraicallyIndependent :=
+  R.independence
 
 /-! ### GB-elimination certificate (discharging `JetOrderIndependence`)
 

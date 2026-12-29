@@ -11,7 +11,7 @@ The Biot–Savart operator on a compact `Ω` has norm at most `N(R)` on `L²(Ω)
 radius of a ball of the volume of `Ω`. The estimate is `lintegral_sq_biotSavartM_le`; here it is
 written with the `L²` norms.
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, §13, Thm 7.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, §13, Thm 7.
 
 Archimedean step: T3 `deTurckGluckS3H3`
 -/
@@ -38,6 +38,6 @@ theorem deTurckGluckS3H3 : DeTurckGluckS3H3 X := by
       (Eventually.of_forall fun x => by positivity)]
     refine le_of_eq (lintegral_congr fun x => ?_)
     rw [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
-  · rw [l2sq, integral_undef hi, ENNReal.ofReal_zero]; exact zero_le _
+  · rw [l2sq, integral_undef hi, ENNReal.ofReal_zero]; exact zero_le
 
 end QOU.FluidDynamics.DeTurckGluck

@@ -30,7 +30,7 @@
   "defines": [
     "typed-garside-element"
   ],
-  "leanRef": "qou:QOU.MassTheory.TypedGarsideElement",
+  "leanRef": "qou:QOU.Archimedean.TypedGarsideElement",
   "text": "typed-garside-element.md",
   "leanSource": "typed-garside-element.lean",
   "provenance": "authored"

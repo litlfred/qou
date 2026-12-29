@@ -1,0 +1,36 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "riley2019",
+  "title": "A NICER view of PSR J0030+0451: millisecond pulsar parameter estimation",
+  "author": [
+    {
+      "family": "Riley",
+      "given": "Thomas E."
+    },
+    {
+      "family": "Watts",
+      "given": "Anna L."
+    },
+    {
+      "family": "Bogdanov",
+      "given": "Slavko"
+    },
+    {
+      "literal": "et al."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "volume": "887",
+  "page": "L21",
+  "DOI": "10.3847/2041-8213/ab481c",
+  "type": "article-journal",
+  "URL": "https://doi.org/10.3847/2041-8213/ab481c",
+  "container-title": "The Astrophysical Journal Letters",
+  "note": "verified 2026-12-27 on the arXiv API record 1912.05702 (title, authors, journal_ref, DOI)."
+}

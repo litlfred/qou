@@ -797,14 +797,9 @@ The theorem that stood here,
 
 was a tautology — the inner clause is reflexive for every `vol`, and the witness was the
 constant-zero function — kept, by its own docstring, "to maintain audit visibility of the
-dependency point". It is **retired rather than upgraded**, because the honest carrier of the
-Volume-Conjecture content it stood in for **already exists**:
-`QOU.MassEndomorphism.VolumeBridge` (§3b-cond, non-degenerate, deliberately **no instance**)
-axiomatises exactly the archimedean bridge `volTerm = descTrace + transient` at `q₀` — the open
-Step 3 of `conj:mass-endomorphism` — and *derives* the manuscript's identities from it. Adding a
-second carrier for the same conjecture here would be the overload trap AGENTS.md warns about
-("attributes do not transfer across overloaded symbols"); the 2026-07-12 audit's §G6 request to
-"upgrade" this tautology is discharged by pointing at `VolumeBridge`, not by building a twin.
+dependency point". It is **retired rather than upgraded**. The bridge it stood in for, the mass
+plus a transient trace equal to `Vol / ħ ^ 2`, is false as an identity of functions of `q`:
+`QOU.Torsion.NoVolumeMassElement.mass_add_trace_ne`.
 
 Nothing in `content/` consumed the retired name: the only references were two dated audit docs
 (2026-06-01 §"surface-boundary", 2026-07-12 §G6). The Kashaev-asymptotic form of the same

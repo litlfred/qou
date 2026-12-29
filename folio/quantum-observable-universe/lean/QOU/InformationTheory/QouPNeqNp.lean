@@ -31,7 +31,7 @@ commutative ring **`[CommRing R]`** (`0 Real.*`, `0 ℝ`, `0 [Field]`, `0 field_
 3. **Formalization of the structural boundaries in `qou-p-neq-np.md`:**
    - **Clause 1 (Jaeger–Vertigan–Welsh vs Kummer `n ∣ 6` mismatch):**
      `jvw_orders_mismatch_kummer_six` proves that neither the `t = q` tractable
-     order set `{1, 2, 3, 4}` nor the `t = q^±2` order set `{1, 2, 3, 4, 6, 8}`
+     order set `{1, 2, 3, 4, 6}` nor the `t = q^±2` order set `{1, 2, 3, 4, 6, 8, 12}`
      equals the positive Kummer divisor set `{1, 2, 3, 6}` of `-6`.
    - **Clause 3 (Proved counting hardness vs open decision faithfulness):**
      `counting_family_pNeqNpInQOU_of_physical_point` proves unconditionally
@@ -122,11 +122,11 @@ section KummerVsJaegerVertiganWelsh
 /-- Positive Kummer divisibility orders `{n ∈ ℕ⁺ : n ∣ 6} = {1, 2, 3, 6}` of `chiResidual = -6`. -/
 def kummerDivisorsSix : Finset ℕ := {1, 2, 3, 6}
 
-/-- Jaeger–Vertigan–Welsh tractable root-of-unity orders `{1, 2, 3, 4}` under `t = q`. -/
-def jvwOrdersTeqQ : Finset ℕ := {1, 2, 3, 4}
+/-- Jaeger–Vertigan–Welsh tractable root-of-unity orders `{1, 2, 3, 4, 6}` under `t = q`. -/
+def jvwOrdersTeqQ : Finset ℕ := {1, 2, 3, 4, 6}
 
-/-- Jaeger–Vertigan–Welsh tractable root-of-unity orders `{1, 2, 3, 4, 6, 8}` under `t = q^±2`. -/
-def jvwOrdersTeqQ2 : Finset ℕ := {1, 2, 3, 4, 6, 8}
+/-- Jaeger–Vertigan–Welsh tractable root-of-unity orders `{1, 2, 3, 4, 6, 8, 12}` under `t = q^±2`. -/
+def jvwOrdersTeqQ2 : Finset ℕ := {1, 2, 3, 4, 6, 8, 12}
 
 /-- Over `ℤ`, divisibility of `chiResidual = -6` coincides with divisibility of `6`. -/
 theorem chiResidual_int_dvd_iff (n : ℤ) : n ∣ (chiResidual : ℤ) ↔ n ∣ 6 := by
@@ -134,16 +134,15 @@ theorem chiResidual_int_dvd_iff (n : ℤ) : n ∣ (chiResidual : ℤ) ↔ n ∣ 
   exact dvd_neg
 
 /-- **Jaeger–Vertigan–Welsh vs Kummer `n ∣ 6` Locus Mismatch (`qou-p-neq-np.md` Clause 1):**
-    Neither `jvwOrdersTeqQ` (`{1, 2, 3, 4}`, witnessed at `4` and `6`) nor
-    `jvwOrdersTeqQ2` (`{1, 2, 3, 4, 6, 8}`, witnessed at `4` and `8`) equals
+    Neither `jvwOrdersTeqQ` (`{1, 2, 3, 4, 6}`, witnessed at `4`) nor
+    `jvwOrdersTeqQ2` (`{1, 2, 3, 4, 6, 8, 12}`, witnessed at `4` and `8`) equals
     `kummerDivisorsSix` (`{1, 2, 3, 6}`). -/
 theorem jvw_orders_mismatch_kummer_six :
     4 ∈ jvwOrdersTeqQ ∧ 4 ∉ kummerDivisorsSix ∧
-      6 ∈ kummerDivisorsSix ∧ 6 ∉ jvwOrdersTeqQ ∧
       jvwOrdersTeqQ ≠ kummerDivisorsSix ∧
       8 ∈ jvwOrdersTeqQ2 ∧ 8 ∉ kummerDivisorsSix ∧
       jvwOrdersTeqQ2 ≠ kummerDivisorsSix := by
-  refine ⟨by decide, by decide, by decide, by decide, ?_, by decide, by decide, ?_⟩
+  refine ⟨by decide, by decide, ?_, by decide, by decide, ?_⟩
   · intro h
     have h4 : 4 ∈ kummerDivisorsSix := h ▸ (by decide : 4 ∈ jvwOrdersTeqQ)
     exact (by decide : 4 ∉ kummerDivisorsSix) h4

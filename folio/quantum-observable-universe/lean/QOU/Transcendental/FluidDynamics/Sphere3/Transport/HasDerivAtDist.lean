@@ -10,7 +10,7 @@ Part of `QOU.Transcendental.FluidDynamics.Sphere3.Transport`.
 
 Archimedean step: T3 `hasDerivAt_dist`
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in
 --   hyperbolic 3-space*.
 -/
 
@@ -36,6 +36,7 @@ theorem hasDerivAt_dist {γ : ℝ → S3} {u : T3} {s : ℝ} (h : FrameVel γ u 
     rw [h] at hsq; nlinarith [pow_pos hs 2]
   rw [e]
   convert (hasDerivAt_arccos n1 n2).comp s h1 using 1
+  · rfl
   rw [hsq, sqrt_sq hs.le, gradDist, if_neg n1, real_inner_smul_left, inner_comp, inner_neg_left,
     one_div]
   ring

@@ -22,7 +22,8 @@ from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
 from qou_substrate.witness import q0_stamped  # noqa: E402
 from alpha_decay_n126_qalpha_probe import (  # noqa: E402
     AME_JSON_PATH, M_PI_CHARGED_MEV, NUBASE2020_ALPHA_EMITTERS, gamow_wkb_half_life_s,
-    load_ame2020_by_za, solve_form_b_alpha_inv)
+    load_ame2020_by_za, solve_form_c_alpha_inv)
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 DPS = 80
 set_compute_dps(DPS)
@@ -45,7 +46,7 @@ def main() -> int:
     with mp.workdps(DPS):
         one, two = mp.mpf(1), mp.mpf(2)
         q0 = q_at(dps=DPS)
-        alpha = one / solve_form_b_alpha_inv(q0)
+        alpha = one / solve_form_c_alpha_inv(q0)
         c = codata("speed of light in vacuum").value
         hbar = codata("Planck constant").value / (two * mp.pi)
         hc = hbar * c / (codata("elementary charge").value * mp.mpf("1e6")) * mp.mpf("1e15")
@@ -99,13 +100,18 @@ def main() -> int:
                 "S_required_flat": t_f / t_exp, "speed_ratio": kin / k,
                 "well_depth_MeV": depth})
         po = next(x for x in rows if x["nuclide"] == "210Po")
+        # The Mayer-Jensen joint rule's 210Po error, read from the alpha-decay probe that computed it.
+        po_mj_dex_err = mp.mpf(json.loads((_ROOT / "computations" / "probes" / "alpha_decay_n126_and_derived_qalpha"
+                                           / "alpha_decay_n126_qalpha_probe.witness.json").read_text(encoding="utf-8"))
+                               ["data"]["part_b_n126_preformation_mechanisms"]["mayer_jensen_combinatorial"]
+                               ["Po210_T_half_S_MJ_joint_dex_err"])
         checks = {
             "A1_shorter_by_half_dex": all(x["dex_before"] - x["dex_flat"] >= mp.mpf("0.5") for x in rows),
             "A2_all_S_below_one": all(x["S_required_flat"] < 1 for x in rows),
             "A3_arms_within_0.15_dex": all(
                 abs(x["dex_flat"] - x["dex_oscillator"]) <= mp.mpf("0.15") for x in rows),
             "A4_po210_rule_worse_by_0.4_dex":
-                abs(po["dex_flat"] + mp.log10(20)) - abs(mp.mpf("0.0437312660073277")) > mp.mpf("0.4"),
+                abs(po["dex_flat"] + mp.log10(20)) - abs(po_mj_dex_err) > mp.mpf("0.4"),
         }
         out = {"bean": "qou-pw9z", "preregistration": "PREREGISTRATION.md", "dps": DPS,
                "po210_with_S_one_twentieth_dex": fmt(po["dex_flat"] + mp.log10(20), dps=12),
@@ -115,8 +121,8 @@ def main() -> int:
     out = q0_stamped(out, "proton")
     out["q0AnchorReason"] = "reads q_0 through qou_substrate.constants.q_at(), the proton pin"
     Path(__file__).with_name("alpha-assault-speed.witness.json").write_text(
-        json.dumps(out, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(out, indent=1))
+        json.dumps(out, indent=2, default=_mpf_strict_json_default) + "\n", encoding="utf-8")
+    print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
     return 0
 
 

@@ -18,13 +18,13 @@ The :refterm[electron]{#electron-knot} mass is a physical scale input fixing the
 
 *Hadrons (from pair Skein masses).*
 
-The :refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron} rows derive from the LO $\rho_K$ assembly. This assembly consumes $m_p$ and $m_n$ as CODATA inputs. It is tautological by construction. The $|\mathrm{tr}_M|$ factor cancels in $\rho_K^{\mathrm{LO}} \cdot m_e \cdot |\mathrm{tr}_M|$, reducing the output to $Z m_p + N m_n$. The FULL framework prediction requires the unified knot mass formula $M(\mathfrak{H}) = \rho \cdot [|\mathrm{tr}_M(T_w)| + \mathrm{tower}(T_w) + \mathrm{tr}_M(C_{\dim_q})]$. This formula does not yet extend to the nucleon scale. The $n$–$p$ splitting emerges as a consequence of the FULL $\mathfrak{Q}_\beta$ chain ($\mathfrak{Q}_\beta + m_e \approx {{ qou.computations.master-atlas-80dps.data.observables.delta_m_np_MeV.pred | precision: 4 }}\;\text{MeV}$ on the scored $T^3$ weight-trace split at $z = q_0^3/(q_0^2+1)$, or $0.9601\;\text{MeV}$ on the historical $\Delta$ base, against CODATA ${{ folio-assistant-sci.library.codata-2022.neutron-proton-mass-difference-energy-equivalent-in-mev | precision: 5 }}\;\text{MeV}$).
+The :refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron} rows derive from the LO $\rho_K$ assembly. This assembly consumes $m_p$ and $m_n$ as CODATA inputs. It is tautological by construction. The $|\mathrm{tr}_M|$ factor cancels in $\rho_K^{\mathrm{LO}} \cdot m_e \cdot |\mathrm{tr}_M|$, reducing the output to $Z m_p + N m_n$. The full framework prediction requires the unified knot mass formula $M(\mathfrak{H}) = \rho \cdot [|\mathrm{tr}_M(T_w)| + \mathrm{tower}(T_w) + \mathrm{tr}_M(C_{\dim_q})]$. This formula does not yet extend to the nucleon scale. The $n$–$p$ splitting emerges as a consequence of the full $\mathfrak{Q}_\beta$ chain ($\mathfrak{Q}_\beta + m_e \approx {{ qou.computations.master-atlas-80dps.data.observables.delta_m_np_MeV.pred | precision: 4 }}\;\text{MeV}$ on the scored $T^3$ weight-trace split at $z = q_0^3/(q_0^2+1)$, or $0.9601\;\text{MeV}$ on the historical $\Delta$ base, against CODATA ${{ folio-assistant-sci.library.codata-2022.neutron-proton-mass-difference-energy-equivalent-in-mev | precision: 5 }}\;\text{MeV}$).
 
 See [Table 2](#tbl:mass-comparison-table-table2-data).
 
 † **Tautological under the LO chain.** The proton, neutron, and $n$-$p$ split rows return the CODATA inputs because the LO formula collapses to $Z m_p + N m_n$ (no binding correction).
 
-**FULL $\mathfrak{Q}_\beta$ prediction (framework, no CODATA mass injection)**
+**Full $\mathfrak{Q}_\beta$ prediction (framework, no CODATA mass injection)**
 
 Per [Symbolic $Q$-value of free neutron decay](../nuclear-interactions/neutron-qvalue-symbolic.md), the framework evaluates the $\beta$-decay Q-value from the electron scale $m_e$ and proton-anchored $q_0$ alone:
 
@@ -42,15 +42,15 @@ The scored evaluation applies the $T^3$ weight split of the $z = q_0^3/(q_0^2+1)
 
 *Light nuclei (from multi-body Skein).* 
 
-All rows below come from the LO $\rho_K$ assembly using CODATA $m_p, m_n$ inputs. The $\Delta$ column equals the CODATA binding energy by construction. The FULL multi-body unified knot mass formula at $H_{3A}$ remains intractable beyond $A = 1$. Binding-energy predictions require resolving the open $\Delta_\lambda$ research question (see [Recomputed low-isotope mass table](../observations/recomputed-low-isotope-mass-table.md)).
+All rows below come from the LO $\rho_K$ assembly using CODATA $m_p, m_n$ inputs. The $\Delta$ column equals the CODATA binding energy by construction. The full multi-body unified knot mass formula at $H_{3A}$ remains intractable beyond $A = 1$. Binding-energy predictions require resolving the open $\Delta_\lambda$ research question (see [Recomputed low-isotope mass table](../observations/recomputed-low-isotope-mass-table.md)).
 
 See [Table 3](#tbl:mass-comparison-table-table3-data).
 
 † **LO output is constituent sum only.** The full prediction (beyond the constituent sum) is not yet available.
 
-**Notes.** The proton--electron mass ratio fixes the aether deformation parameter $q_0$. Hadronic masses follow from the pair Skein formula once the two dressed quark masses are given; that map is invertible, so the formula alone does not predict them ([nucleon masses under the pair Skein formula](#prop:terminal-resolution)). Nuclear binding follows from the Hopf-junction Skein change $\Delta E = \Delta\mathcal{S}$. Evaluate the multi-body Skein polynomials up to ${}^4\mathrm{He}$. Polynomials beyond $A = 4$ are computable in principle ([embeddability closure](#thm:embeddability-closure)) but remain unevaluated.
+**Notes.** The proton--electron mass ratio fixes the aether deformation parameter $q_0$. Hadronic masses follow from the pair Skein formula once the two dressed quark masses are given; that map is invertible, so the formula alone does not predict them ([nucleon masses under the pair Skein formula](#prop:terminal-resolution)). Nuclear binding follows from the Hopf-junction Skein change $\Delta E = \Delta\mathcal{S}$. The multi-body Skein polynomials are evaluated up to ${}^4\mathrm{He}$. Polynomials beyond $A = 4$ are computable in principle ([embeddability closure](#thm:embeddability-closure)) but remain unevaluated.
 
-**Sources and scope.** The proton and neutron entries use CODATA 2022 values directly. The nuclear entries use AME2020 \cite{ame2020} binding energies. These entries recombine observed constants. The parameter $q$ predicts mass ratios ($m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$), Q-values ($\Delta\mathrm{net} \times E_0$), and half-life ratios via $\log_q(ft)$ spectroscopy. The single external scaling ruler is $m_e = {{ folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev | precision: 6 }}\;\text{MeV}$ (CODATA 2022 input). This ruler converts dimensionless $q$-ratios to physical MeV. 
+**Sources and scope.** The proton and neutron entries use CODATA 2022 values directly. The nuclear entries use AME2020 \cite{ame2020} binding energies. These entries recombine observed constants. The parameter $q$ gives mass ratios ($m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$, :refterm[conditional]{#estimate-status-conditional} on the [lepton relation](#conj:muon-lepton-relation)), Q-values ($\Delta\mathrm{net} \times E_0$), and half-life ratios via $\log_q(ft)$ spectroscopy. The single external scaling ruler is $m_e = {{ folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev | precision: 6 }}\;\text{MeV}$ (CODATA 2022 input). This ruler converts dimensionless $q$-ratios to physical MeV. 
 
 *Isotope-level data (hecke-engine certificates, $A \leq 14$).*
 

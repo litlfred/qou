@@ -24,7 +24,7 @@
     "generating-function",
     "shell-capacity"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.ReebSpectralTransform.symbol_eq",
+  "leanRef": "qou:QOU.FluidDynamics.ValenceShellCapacity.reeb_lattice_symbol",
   "text": "reeb-lattice-symbol.md",
   "provenance": "authored"
 }

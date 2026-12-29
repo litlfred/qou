@@ -4,7 +4,7 @@ The computation reported here is the following. Let the nucleon be $V^m$ with $m
 
 **Why the inverse electron word is excluded**
 
-An earlier selection took the minimum-crossing knot from a list of knots and obtained the inverse electron word $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1} \in B_3$, whose closure is the negative Hopf link (not a trefoil). Every $\gamma\gamma$ word has even length, since each vertex contributes two letters, and this word has three. So it is not a $\gamma\gamma$ word and cannot be the bond word under the one rule.
+Selecting the minimum-crossing knot from a list of knots gives the inverse electron word $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1} \in B_3$, whose closure is the negative Hopf link (not a trefoil). Every $\gamma\gamma$ word has even length, since each vertex contributes two letters, and this word has three. So it is not a $\gamma\gamma$ word and cannot be the bond word under the one rule.
 
 **Scope**
 
@@ -14,7 +14,7 @@ The hypothesis on the electron carries the uniqueness. If the electron is a $\ga
 
 **Remark: the electron $\sigma_0\sigma_1\sigma_0$ and the photon's term alphabet**
 
-The electron is now the word $E = \sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the Hopf link, and the photon is $\gamma = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\sigma_0\sigma_1^{-1}$. Neither changes the result: with $E$ in place of $V^k$, the powers $V_s^k$ ($k = 1, 2, 3$) reproduce the rows above exactly, and only $V_s^3$ passes.
+The electron is the word $E = \sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the Hopf link, and the photon is $\gamma = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\sigma_0\sigma_1^{-1}$. Neither changes the result: with $E$ in place of $V^k$, the powers $V_s^k$ ($k = 1, 2, 3$) reproduce the rows above exactly, and only $V_s^3$ passes.
 
 The photon, however, offers more bond letters than the powers of $V_s$. A photon absorbed at a junction window contributes one non-identity term of $\gamma_s$, so the letters at the windows $s \in \{4, 5\}$ are $\sigma_4, \sigma_5, \sigma_6, V_4, V_5$. A computation fixed in advance tested every product of one, two or three of these letters, 155 bonds in all, each monomial on its own so that no value of $\varphi$ is chosen. Its findings, at $q_0$ with nucleons $V^3$ and $V^6$ and both atom orders:
 
@@ -27,4 +27,4 @@ The selection rule as it stands does not choose among the passing bonds. A rule 
 
 **Trace**
 
-The Markov trace of the bonded word over the bare word is reported, not used for selection: $0.9984$ to $0.9986$ for every $V^3$ bond above. The binding energy formerly quoted for $H_2$ was computed on the inverse trefoil word and does not carry over to the $\gamma\gamma$ bond.
+The Markov trace of the bonded word over the bare word is reported, not used for selection: $0.9984$ to $0.9986$ for every $V^3$ bond above. A binding energy for $H_2$ computed on the inverse trefoil word does not carry over to the $\gamma\gamma$ bond.

@@ -588,6 +588,38 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0b4cc259ec70",
+          "ts": "ad52b51f7979",
+          "lean": "2457f142651a",
+          "lean_statement": "b20483dacc42"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "50d779609424429d93642880de44d147e650656c",
+        "evidence": "Citations replaced by links to proved statements; the statements of the block are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "2ac1889a8cfc",
+          "ts": "22115ad473f9",
+          "lean": "2457f142651a",
+          "lean_statement": "b20483dacc42"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "fea6053743dba8a0082519cabade0d73477409d4",
+        "evidence": "Page read against the Lean statement after the second reading on 2026-12-27; the proved claim is a bijection of components, value up to sign"
       }
     ],
     "proof-statement-integrity": [

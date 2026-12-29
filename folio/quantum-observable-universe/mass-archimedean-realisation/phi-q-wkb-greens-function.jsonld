@@ -17,14 +17,13 @@
     "papers/quantum-observable-universe/blocks/def-q-pochhammer-partial-product",
     "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
     "papers/quantum-observable-universe/blocks/thm-dilogarithm-archimedean-limit",
-    "papers/quantum-observable-universe/blocks/conj-algebraic-geometric-dilog-equivalence",
     "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor",
     "papers/quantum-observable-universe/blocks/rem-kashaev-as-archimedean-realization",
     "papers/quantum-observable-universe/blocks/def-categorical-instanton",
     "papers/quantum-observable-universe/blocks/def-adelic-base-ring",
     "papers/quantum-observable-universe/blocks/rem-chern-simons-as-knot-invariant",
     "papers/quantum-observable-universe/blocks/def-phi-q-piece",
-    "papers/quantum-observable-universe/blocks/conj-reeb-u1-chart-swap"
+    "papers/quantum-observable-universe/blocks/prop-reeb-u1-chart-swap"
   ],
   "cites": [
     "references/faddeev1994",

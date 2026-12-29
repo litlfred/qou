@@ -8,7 +8,7 @@ import Mathlib.Tactic.LinearCombination
 # QOU.ColorTubeCoordinates
 
 Color tube coordinates: shifted spectral coordinates r = w₂ − z,
-g = w₃ − z, b = w₄ − z, and space-like shift σ = w₁ − z on Bring's
+g = w₃ − z, b = w₄ − z, and longitudinal shift σ = w₁ − z on Bring's
 surface, with color vector c⃗ = (r, g, b).
 
 LaTeX label: `def:color-tube-coordinates`
@@ -18,13 +18,13 @@ namespace QOU.Brings
 
 /-- **Color tube coordinates**: shifted spectral coordinates on Bring's surface.
 
-    Given the spacetime ratio z = x₀/x₁ and Lagrange resolvents w₁, …, w₄,
+    Given the pair ratio z = x₀/x₁ and Lagrange resolvents w₁, …, w₄,
     the color tube coordinates are the shifts r = w₂ − z, g = w₃ − z,
-    b = w₄ − z, together with the space-like shift σ = w₁ − z.
+    b = w₄ − z, together with the longitudinal shift σ = w₁ − z.
 
     Ref: [leitner2026] Chapter 5, §Color tube coordinates -/
 structure ColorTubeCoordinates (R : Type*) [Ring R] where
-  /-- Spacetime ratio z = x₀/x₁. -/
+  /-- Pair ratio z = x₀/x₁. -/
   z : R
   /-- Lagrange resolvent w₁. -/
   w₁ : R
@@ -98,9 +98,9 @@ def ColorTubeCoordinates.h3 {R : Type*} [CommRing R]
     (c : ColorTubeCoordinates R) : R :=
   c.σ ^ 2 * c.g + c.b ^ 2 * c.r + c.r ^ 2 * c.σ + c.g ^ 2 * c.b
 
-/-- **Spacetime recovery** (`eq:spacetime-recovery`). The Lagrange `z = S/D`
+/-- **Weak-ratio recovery** (`eq:weak-ratio-recovery`). The Lagrange `z = S/D`
     relation `z·(χ_ζ − z) = p₁(c) + 4z` rearranges to the quadratic
-    `z² − (χ_ζ − 4)·z + p₁(c) = 0` determining the spacetime coordinate. -/
+    `z² − (χ_ζ − 4)·z + p₁(c) = 0` determining the pair ratio. -/
 -- Ref: [leitner2026] Chapter 5, §Color tube constraints
 theorem spacetime_recovery {R : Type*} [CommRing R]
     (c : ColorTubeCoordinates R) (χ : R)

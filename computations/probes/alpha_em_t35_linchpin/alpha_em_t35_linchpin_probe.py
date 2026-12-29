@@ -580,20 +580,26 @@ def main() -> int:
         )
 
         # ── PART C: Hadron Charge-Line 2 ln t = -alpha_EM(q_0), c_em & E(Q)^conn Positivity ──
-        t_hadron_0 = mp.exp(-alpha_form_b / two)
+        # alpha_EM(q_0) here is the production Form C cut (owner tap 2026-12-27, "Move them all to
+        # Form C"); Part B above stays on Form B, which is the base its preregistered c_2 search
+        # was written against.
+        from tetrahedral_3d_simplicial_binding import solve_form_c_alpha  # noqa: E402
+
+        alpha_em_q0 = solve_form_c_alpha(q0)
+        t_hadron_0 = mp.exp(-alpha_em_q0 / two)
         two_log_t_0 = two * mp.log(t_hadron_0)
-        log_bridge_err = abs(two_log_t_0 - (-alpha_form_b))
+        log_bridge_err = abs(two_log_t_0 - (-alpha_em_q0))
 
         one_minus_t_sq = one - (t_hadron_0 ** 2)
-        jet2_lower = alpha_form_b - (alpha_form_b ** 2) / two
-        jet3_upper = jet2_lower + (alpha_form_b ** 3) / mp.mpf(6)
+        jet2_lower = alpha_em_q0 - (alpha_em_q0 ** 2) / two
+        jet3_upper = jet2_lower + (alpha_em_q0 ** 3) / mp.mpf(6)
         jet_lower_slack = one_minus_t_sq - jet2_lower
         jet_upper_slack = jet3_upper - one_minus_t_sq
 
         # Three zero-parameter c_em normalizations
-        c_em_n1_mon = alpha_form_b
+        c_em_n1_mon = alpha_em_q0
         c_em_n2_jet = one_minus_t_sq
-        c_em_n3_lag = alpha_form_b / hbar0
+        c_em_n3_lag = alpha_em_q0 / hbar0
 
         # Weak-vertex two-term evaluations
         qp_unif = (-one / nine, -one / nine, -one / nine)

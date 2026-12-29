@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Convolution
+import Mathlib.Analysis.Calculus.ContDiff.Convolution
 
 /-!
 # Integrals that depend smoothly on a parameter: `contDiffOn_integral`

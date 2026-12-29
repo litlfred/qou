@@ -122,6 +122,54 @@
         "reviewed_at": "2026-12-26T11:56:49.617682Z",
         "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
         "evidence": "lean.ref now folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FiveTwoVolumeConstant/FiveTwoVolumeConstantItems.lean:28 five_two_volume_constant, recompiled in a rebuilt overlay (exit 0), axioms [propext, Classical.choice, Quot.sound]. Conjuncts: y1 root of X^3-2X^2+3X-1 with Im>0; item 1 angle form (Lob of tetAngle1..3 = arg z, arg 1/(1-z), arg(1-1/z), matching the md) and dilog form via cLiTwoExt (the integral continuation, unique by eqOn_cLiTwoExt_of_eqOn_ball); item 2 angle sum pi and law of sines; item 3 shapes y1, 1/(1-y1), y1 and triangulation volume VOL_5_2; item 4 the three edge equations as in md:21-23. The r2 fail (ref stated item 1 only) is resolved. Inline proof explains each item."
+      },
+      {
+        "field_hash": {
+          "md": "b7b917f2e663",
+          "ts": "0fb817f546f3",
+          "lean": "a08387a9eddd",
+          "lean_statement": "170deda5c010"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "59749df80a21127d9d270b6860510c09164a5092",
+        "evidence": "Statement and Lean unchanged; the closing remark now says that the volume of H3 modulo Riley's group is proved (quotientVolume_fiveTwo_proved, standard axioms) and keeps the identification with the complement cited."
+      },
+      {
+        "field_hash": {
+          "md": "b7b917f2e663",
+          "ts": "333a232e07ce",
+          "lean": "a08387a9eddd",
+          "lean_statement": "170deda5c010"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "49effed3605a29059780389478f3b0467f2a3289",
+        "evidence": "Statement and Lean unchanged; the closing remark says that the volume of the quotient by Riley's group is proved, and that its identification with the knot complement is cited."
+      },
+      {
+        "field_hash": {
+          "md": "81a0ce29846b",
+          "ts": "256bcbdb7306",
+          "lean": "a08387a9eddd",
+          "lean_statement": "170deda5c010"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a59145a9d42920146d9b71a1e86aecd771cee3d0",
+        "evidence": "Read the Lean statement fiveTwo_complement and its cone against the page; compiled with lean-direct, standard axioms; the pairings of the four and three tetrahedra checked by a program and by hand"
       }
     ]
   }

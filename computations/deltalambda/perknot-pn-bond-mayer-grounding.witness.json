@@ -12,7 +12,7 @@
     },
     {
       "name": "split_matches_target_under_5pct",
-      "detail": "|rel err| = 28.33% (gate: < 5%; pred 1.75438 vs 1.36707)",
+      "detail": "|rel err| = 27.36% (gate: < 5%; pred 1.75438 vs 1.37753)",
       "passed": false
     },
     {
@@ -46,21 +46,21 @@
     "split_pred": "1.754378632162053774758004384760302263403",
     "structural_reduction": "(tr_p/tr_n)^2",
     "structural_reduction_exact": true,
-    "target_mu_ratio": "1.367066471600697764024473361369026964559",
-    "rel_err_pct": "28.3316",
-    "true_exponent": "1.1124675",
+    "target_mu_ratio": "1.377528900862235333898525461467236501897",
+    "rel_err_pct": "27.3569",
+    "true_exponent": "1.1395938",
     "model_exponent": 2,
     "categorical_home": "Mayer/ideal-gas normalization 1/(Z_a Z_b) of the pair correlation g2=tr(ab)/(tr(a)tr(b))-1; tr_M = Plancherel-weighted partition sum Sum_lambda y_lambda chi_lambda. b2 (pairwise) level of B/m_e = Sum_k b_k.",
     "physics": "tr_n<tr_p => w(nn)>w(pp) => nn binds more => 3He less bound; correct Coulomb/isospin sign (AME B(T)=8.482 > B(3He)=7.718).",
     "honest_bounds": "b2/pairwise object. Main's Ursell frame: pairwise b2 is the SATURATED ceiling; the OPEN magnitude gap is the CONNECTED b4. Grounds the p!=n isospin discriminator but is ORTHOGONAL to the extensivity magnitude closure (does not reproduce full non-monotone mu_ext; 4He not max).",
-    "anti_numerology_flag": "true exponent 1.112 (model exactly 2). On the retired convention-C traces it read 2.184 (live targets) and 2.097 (stale targets). Never fit it (Ursell-doc guardrail, Rule-14 hidden DOF).",
-    "verdict": "STRUCTURE GROUNDED, MAGNITUDE NOT REPRODUCED: the inverse-product weight is the Mayer b2 normalization and the T/3He split reduces exactly to (tr_p/tr_n)^2 with correct Coulomb sign; on the canonical traces (borromean, D, proton) its magnitude misses the target by 28.33%. The earlier -2.61% held only on retired convention-C traces. Scope-(a) negative for the magnitude; ORTHOGONAL to the open connected-b4 extensivity gap. No wiring; gate not widened."
+    "anti_numerology_flag": "true exponent 1.14 (model exactly 2). On the retired convention-C traces it read 2.184 (live targets) and 2.097 (stale targets). Never fit it (Ursell-doc guardrail, Rule-14 hidden DOF).",
+    "verdict": "STRUCTURE GROUNDED, MAGNITUDE NOT REPRODUCED: the inverse-product weight is the Mayer b2 normalization and the T/3He split reduces exactly to (tr_p/tr_n)^2 with correct Coulomb sign; on the canonical traces (borromean, D, proton) its magnitude misses the target by 27.36%. The earlier -2.61% held only on retired convention-C traces. Scope-(a) negative for the magnitude; ORTHOGONAL to the open connected-b4 extensivity gap. No wiring; gate not widened."
   },
   "scriptFile": "perknot_pn_bond_mayer_grounding_probe.py",
   "scriptHash": "ae74b0c9216c",
-  "scriptCommitSha": "338c2a5960827238d62c0594c337e0f664b28bbd",
-  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
-  "computedAt": "2026-12-20T21:48:49.931776+00:00",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+  "commitSha": "2e2e464a20c47cdf48d7b7e6611ab3b1859757d7",
+  "computedAt": "2026-12-27T18:09:03.703106+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

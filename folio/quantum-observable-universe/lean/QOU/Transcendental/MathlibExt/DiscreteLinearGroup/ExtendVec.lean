@@ -35,7 +35,6 @@ theorem extend_vec (i : ι) (g : (κ → R) →ₗ[R] κ → R) (v : κ → R) :
   ext l
   rw [sum_coord]
   simp only [vec, PiLp.smul_apply, Finset.sum_apply, map_sum, Pi.smul_apply, smul_eq_mul, map_mul]
-  rfl
 
 end GeneralLinear
 

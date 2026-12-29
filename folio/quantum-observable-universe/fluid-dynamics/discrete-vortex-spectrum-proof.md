@@ -8,7 +8,7 @@ $$
 
 so it is enough to know $C$ on the string.
 
-**The top vector.** Since $Ew = 0$ and $K^{\pm1} w = q^{\pm 2j} w$, we get $C w = (q^{2j+1} + q^{-2j-1})\, w$.
+**The top vector.** Since $Ew = 0$ and $K^{\pm1} w = q^{\pm 2j} w$, one gets $C w = (q^{2j+1} + q^{-2j-1})\, w$.
 
 **The string.** $C$ commutes with $F$: moving $F$ past $FE$ produces $F(K - K^{-1})/(q - q^{-1})$, and this cancels the change of $qK + q^{-1}K^{-1}$, because $KF = q^{-2}FK$. Hence $C F^l w = F^l C w = (q^{2j+1} + q^{-2j-1})\, F^l w$ for every $l$.
 

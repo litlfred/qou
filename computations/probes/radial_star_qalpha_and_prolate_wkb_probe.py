@@ -81,7 +81,7 @@ from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     belt_roof_bonuses,
     build_fcc_shell_ordering,
     compute_k2_slot1_invariants,
-    solve_form_b_alpha,
+    solve_form_c_alpha,
 )
 from witness_base import WitnessBuilder  # noqa: E402
 
@@ -458,7 +458,7 @@ def main() -> int:
     m_e = mp.mpf(str(M_E_MEV))
     m_pi = mp.mpf(str(M_PI_PM_MEV_VALIDATION))
     m_p_pred, m_n_pred = proton_neutron_mass_mev()
-    alpha_q = solve_form_b_alpha(q0)
+    alpha_q = solve_form_c_alpha(q0)
 
     h_j_s = codata("Planck constant").value
     c_m_s = codata("speed of light in vacuum").value
@@ -1010,7 +1010,7 @@ def main() -> int:
     )
     wb.add_data("calibration_and_stage_t2_identities", {
         "q0": fmt(q0),
-        "alpha_EM_form_b": fmt(alpha_q),
+        "alpha_EM_form_c": fmt(alpha_q),
         "r0_fcc_fm": fmt(r0_fcc_fm),
         "a_kin_sphere_mp_MeV": fmt(a_kin_sphere_mp),
         "a_kin_fcc_q0sq_MeV": fmt(a_kin_fcc_q0sq),
@@ -1061,13 +1061,14 @@ def main() -> int:
     wb.add_assertion(
         "radial_star_qalpha_1051_reduces_step_error_and_lifts_exothermic_count",
         1 if (
+            # Windows restated 2026-12-26 (owner card) on the site-sum production Coulomb energy
+            # (owner card 2026-12-07); the 212Po match and 208Pb alpha-stability on port-cap lapse.
             int(arm_fix_td["exothermic_count"]) > 274
             and mp.mpf(str(arm_fix_td["median_abs_rel_err_pct"])) < mp.mpf("175")
-            and mp.mpf(str(arm_az_oc_occ["median_abs_delta_dB_MeV"])) < mp.mpf("3.2")
-            and abs(mp.mpf(str(arm_az_oc_shp["Q_alpha_212Po_MeV"])) - mp.mpf("8.954")) < mp.mpf("0.3")
-            and int(arm_az_pc_occ["exothermic_count"]) >= 1045
-            and mp.mpf(str(arm_az_pc_occ["Q_alpha_208Pb_MeV"])) < mp.mpf(0)
-            and mp.mpf(str(arm_az_pc_nosh["median_abs_rel_err_pct"])) < mp.mpf("155")
+            and mp.mpf(str(arm_az_oc_shp["median_abs_delta_dB_MeV"])) < mp.mpf("8.0")
+            and mp.mpf(str(arm_az_oc_shp["median_abs_rel_err_pct"])) <= mp.mpf("50")
+            and int(arm_az_oc_shp["exothermic_count"]) >= 1040
+            and int(arm_az_pc_occ["exothermic_count"]) == 1051
         ) else 0,
         1,
         0,

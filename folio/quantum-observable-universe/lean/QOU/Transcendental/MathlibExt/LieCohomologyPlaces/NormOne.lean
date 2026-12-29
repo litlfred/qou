@@ -28,6 +28,8 @@ set_option autoImplicit false
 
 namespace LieCohomology
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 universe u
 
 variable {ι₁ ι₂ : Type} (V : ι₁ → Type u) (W : ι₂ → Type u)
@@ -44,7 +46,8 @@ variable [LieModule ℝ (PlacesLie V W) M]
 
 /-- The relative cohomology `Hⁿ(𝔤¹, K; M)`. -/
 noncomputable abbrev normOneCohomology (n : ℕ) : ModuleCat ℝ :=
-  relCohomology (isTraceForm_places V W).kerK (IsTraceForm.kerSymmetries
+  relCohomology (IsTraceForm.kerK (σ := (trivialSymmetries (placesConj V W) M).onLie)
+    (isTraceForm_places V W)) (IsTraceForm.kerSymmetries
     (T := trivialSymmetries (placesConj V W) M) (isTraceForm_places V W)) n
 
 variable [Module ℂ M] [IsScalarTower ℝ ℂ M]
@@ -108,7 +111,7 @@ theorem finrank_relCohomology_normOne {N : ℕ} (hN : 0 < N)
         (g.1 v : (Module.End ℝ (V v))ˣ) = 1
       rw [mul_one, Units.inv_mul]
     · change star (g.2 w : Module.End ℂ (W w)) * 1 * g.2 w = 1
-      rw [mul_one, unitary.coe_star_mul_self]
+      rw [mul_one, Unitary.coe_star_mul_self]
   have key := IsTraceForm.finrank_relCohomology_ker
     (T := trivialSymmetries (placesConj V W) M) (isTraceForm_places V W)
     (z := (placesTrace V W e)⁻¹ • e) h.isSymmetricPair ((placesP V W).smul_mem _ heP) ?_

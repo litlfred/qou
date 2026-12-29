@@ -9,7 +9,8 @@ import QOU.Core.ArchimedeanEval
 
 **Proposition** ([`prop:reeb-operations-per-planck`](../../../quantum-observable-universe/information-theory/reeb-operations-per-planck.md)).
 
-Let `q ∈ k^× ∖ {1}` and `t_P(q) = q/(q − 1)` the Planck time. The number
+Let `q ∈ k^× ∖ {1}` and `t_P(q) = q/(q − 1)` the Planck time (a pure number, the
+steps in one circuit, not a duration). The number
 of discrete `f_q`-iterations composing one Reeb circuit is
 
 `n_R(q) = t_P(q) = q/(q − 1) = 1/ℏ_q`,  with  `ℏ_q = (q − 1)/q`.
@@ -22,8 +23,8 @@ one jet-prolongation step, advancing the phase by `ℏ_q` of a full circuit.
 - **Derived arithmetic, not assumed.** The headline chain
   `n_R = t_P = q/(q−1) = 1/ℏ_q` is *derived* from the definitions
   `ℏ_q = (q − 1)/q`, `t_P = q/(q − 1)`, and `n_R = t_P` (the iteration
-  count equals the Planck time, from the Reeb-time coordinate
-  `t = ℏ_q · 𝒯`). The non-trivial step `t_P = 1/ℏ_q` is `field_simp`
+  count equals the Planck time, from the phase
+  `s = ℏ_q · 𝒯`). The non-trivial step `t_P = 1/ℏ_q` is `field_simp`
   + `ring`. The phase-increment bound `0 < ℏ_q < 1` is likewise
   *derived* from `ℏ_q = (q − 1)/q` with `q > 1`.
 - The per-iteration counts (`n_connection_apps = 1`, `n_R_matrix_evals
@@ -75,7 +76,7 @@ class ReebOperationsPerPlanckContext extends QOU.Shared.ArchimedeanEval where
   t_P_eq : t_P = toArchimedeanEval.q_real / (toArchimedeanEval.q_real - 1)
   /-- Number of iterations per Reeb circuit `n_R(q)`. -/
   n_R : ℝ
-  /-- **Definition (Reeb-time coordinate `t = ℏ_q · 𝒯`):** the iteration
+  /-- **Definition (phase `s = ℏ_q · 𝒯`):** the iteration
       count composing one circuit equals the Planck time. -/
   n_R_eq_t_P : n_R = t_P
   /-- Number of `∇_q` connection applications per iteration. -/
@@ -128,7 +129,7 @@ theorem reeb_operations_per_planck_count {R : Type*} [CommRing R] (q qinv : R)
     (hqinv : q * qinv = 1) (hq1 : IsUnit (q - 1)) (n : R) (hn : n * ((q - 1) * qinv) = 1) :
     IsUnit ((q - 1) * qinv) ∧ n * (q - 1) = q ∧ n = q * Ring.inverse (q - 1) ∧
       n = Ring.inverse ((q - 1) * qinv) := by
-  have hh : IsUnit ((q - 1) * qinv) := isUnit_of_mul_eq_one_right _ _ hn
+  have hh : IsUnit ((q - 1) * qinv) := IsUnit.of_mul_eq_one_right _ hn
   have h1 : n * (q - 1) = q := by
     calc n * (q - 1) = n * ((q - 1) * qinv) * q := by
           rw [mul_assoc n, mul_assoc, mul_comm qinv q, hqinv, mul_one]

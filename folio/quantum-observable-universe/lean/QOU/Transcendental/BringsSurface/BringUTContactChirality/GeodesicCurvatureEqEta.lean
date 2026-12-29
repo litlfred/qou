@@ -2,6 +2,7 @@ import QOU.Transcendental.BringsSurface.BringUTContactChirality.LegendrianDualit
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import BraidKnotOctonion.BringConeLinkEulerNumber
 import QOU.Core.UTContactForm
+import QOU.BringsSurface.BringUTContactResidue
 
 /-!
 # `BringUTContactChirality`, step 6 of 7: `geodesic_curvature_eq_eta`
@@ -42,8 +43,8 @@ energy that depends on the residue (`SegmentCollisionDatum` Part G).
 -- Ref: Seifert-fibred spaces, `H₁` and the torsion linking form: Scott (1983) §3; Hopf link
    sign convention as in `BringConeLinkEulerNumber.hopf_link_euler`. -/
 
-/-- The torsion linking residue of the fibre class: `−1/e`. -/
-def fibreLinkingResidue (e : ℚ) : ℚ := -1 / e
+/-! The torsion linking residue of the fibre class, `fibreLinkingResidue e = −1/e`, and its
+chirality are in `QOU.BringsSurface.BringUTContactResidue` (statements over `ℚ`). -/
 
 /-! ## 8. Owner refinement 2026-10-12: free strands follow geodesics; the convolution adds fibre rotation
 
@@ -82,6 +83,6 @@ linking residue is therefore `−1/6 ∈ ℚ/ℤ` (`canonicalResidue`). It is ch
 (`canonicalResidue_chiral`, i.e. `geodesic_residue_chiral`). §6's `+1/6` is its mirror, kept as the
 record of the superseded orientation. -/
 
-/-- The canonical fibre linking residue under the 2026-10-12 geodesic ruling: `−1/6`. -/
-def canonicalResidue : ℚ := fibreLinkingResidue 6
+/-! The canonical residue `canonicalResidue = fibreLinkingResidue 6 = −1/6` is defined in
+`QOU.BringsSurface.BringUTContactResidue`. -/
 end QOU.Brings.UTContactChirality

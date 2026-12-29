@@ -15,6 +15,7 @@ export default proposition({
   cites: ["suslin1991", "zagier-dilogarithm", "garoufalidis-scholze-wheeler-zagier2024"],
   tags: ["bloch-group", "habiro-ring", "figure-eight-knot", "pre-archimedean", "dilogarithm"],
   authorNotes: [
+    { kind: "note", date: "2026-12-27", body: "The two regular ideal tetrahedra of the figure-eight complement now link to thm:figure-eight-complement, which is proved." },
     { kind: "note", date: "2026-12-08", body: "The Lean reference figure_eight_bloch_class_statement conjoins habiro41_succ (item 1), nahm41_iff_phi6 (item 2), nahm41_mem_blochGroup with δ[X] = 0 from delta_gen_of_phi6 (item 3) and fig8Class_cyclotomic (item 4). It is stated over a nontrivial commutative ring with X a unit; over a field that is the statement with X ≠ 0." },
     {
       kind: "status",

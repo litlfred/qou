@@ -6,6 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import QOU.Core.BetaPhaseSpaceSymbolic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # Exact Closed-Form Tree-Level Neutron Beta-Decay Phase-Space Integral `f₀(cosh η₀)`
