@@ -38,9 +38,9 @@ The former reading split bar into three factors:
 
 | Acts on | Symbol map | Former reading | Adopted reading |
 |---------|------------|----------------|------------------------------------|
-| Hecke generator chirality only | $\sigma_i \mapsto \sigma_i^{-1}$, $q$ fixed | $P$ | $P$, the word part of the antiparticle |
+| Hecke generator chirality only | $\sigma_i \mapsto \sigma_i^{-1}$, $q$ fixed | $P$ | $P$, the word part of the antiparticle's mirror picture |
 | Color sheets only | flavor $u \leftrightarrow \bar u$ | $C$ | $C$, the dual weights |
-| Markov trace cyclicity only | braid word reversal | $T$ | orientation reversal; composed with crossing reversal it gives $T$ = braid inversion |
+| Markov trace cyclicity only | braid word reversal | $T$ | orientation reversal; composed with crossing reversal it gives braid inversion $PT$ |
 
 The mirror (this proposition) is the first row. It fixes $q$, fixes color-sheet flavors, and fixes trace cyclicity; it only mirrors the diagram. It does not preserve the Markov trace at fixed $q$: it carries the trace at $q$ to the trace at $q^{-1}$ (see the last section), which is why the mirror picture of an antiparticle is read at $q^{-1}$ ([antiparticle mass readout](#def:antiparticle-mass-readout)). At the letter level the bar-involution keeps both eigenlines (see the next section), so the factorisation bar $= P \cdot C \cdot T$ is not supported.
 
