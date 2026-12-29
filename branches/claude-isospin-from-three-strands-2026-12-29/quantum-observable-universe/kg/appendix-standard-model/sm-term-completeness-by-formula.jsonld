@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-sm-term-completeness-by-formula",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:sm-term-completeness-by-formula",
+  "kind": "remark",
+  "title": "Formula by formula",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sm-pair-terms",
+    "papers/quantum-observable-universe/blocks/prop-sm-many-body-terms",
+    "papers/quantum-observable-universe/blocks/prop-sm-grid-terms",
+    "papers/quantum-observable-universe/blocks/rem-sm-fc-assumptions",
+    "papers/quantum-observable-universe/blocks/def-nuclear-isospin",
+    "papers/quantum-observable-universe/blocks/prop-sm-isospin-from-strands",
+    "papers/quantum-observable-universe/blocks/conj-proton-borromean-assembly",
+    "papers/quantum-observable-universe/blocks/conj-muon-lepton-relation",
+    "papers/quantum-observable-universe/blocks/rem-alpha-decay-gamow-tunneling",
+    "papers/quantum-observable-universe/blocks/conj-decay-energy-scale",
+    "papers/quantum-observable-universe/blocks/conj-alpha-em-two-loop-bloch-schwinger",
+    "papers/quantum-observable-universe/blocks/alg-tetrahedral-simplicial-nuclear-binding"
+  ],
+  "tags": [
+    "completeness",
+    "mass",
+    "binding",
+    "beta-decay",
+    "alpha-decay",
+    "fine-structure",
+    "running-coupling"
+  ],
+  "text": "sm-term-completeness-by-formula.md",
+  "provenance": "authored"
+}

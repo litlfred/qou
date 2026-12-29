@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-sector-independence",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sector-independence",
+  "kind": "proposition",
+  "title": "Independence is decided on the strands",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-strand-sector",
+    "papers/quantum-observable-universe/blocks/def-strand-degree",
+    "papers/quantum-observable-universe/blocks/prop-phase-or-force"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-sector-independence"
+  ],
+  "tags": [
+    "sector",
+    "transparency",
+    "determinant",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:MathlibExt.ForceOfAStrand.independent_sectors",
+  "text": "sector-independence.md",
+  "provenance": "authored"
+}
