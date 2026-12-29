@@ -57,7 +57,7 @@ In every case `P ≤ X_ν < X`: the photon damps the loops, as for spinless stra
 
 At `t = 4π/136.8` the dressing lowers the one-loop value by about 2 percent on these tori. If the same held on the infinite lattice, the spin-1/2 response at `q₀` would lie below `C = 0.443`.
 
-**A caution for the fixed observed gap (qou-afb6).** All of this is at a fixed **bare** gap; the damping is mostly the photon raising the gap. In the continuum, at fixed physical mass, the two-loop vacuum polarisation adds to the one-loop log with the same sign, for spin 1/2 and spin 0 alike (positive two-loop coefficient of the QED β-function). So a one-loop ceiling at a fixed observed gap should be expected to fail at second order, for either spin. Not checked on the lattice.
+**Two different ceilings; keep them apart.** `X_ν ≤ X` (bare gap, the open spin-1/2 question above) is not the same claim as `P ≤ X(observed gap)`, the one-loop value at the gap the photon leaves. In the continuum the two-loop vacuum polarisation at fixed physical mass adds to the one-loop log with the same sign, for spin 1/2 and spin 0 (positive two-loop coefficient of the QED β-function), so a ceiling of the second kind should be expected to fail at second order. Neither has been shown on the lattice. `P ≤ X_ν` itself is proved in PR #21622 whenever the loop weights are absolutely summable; for spin 1/2 on A₄* at `q₀` the walk-by-walk sum is not (section 2), so there it needs the loops grouped first, as in the hypercubic `X₁` argument of PR #21611.
 
 ## What this does and does not give
 
