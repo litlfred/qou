@@ -1,7 +1,9 @@
 *In Seiberg–Witten theory \cite{seiberg-witten1994b} the masses of BPS states
-and the binding matrix elements are integrals over a $4$-manifold, and path
-integrals over :refterm[instanton]{#categorical-instanton} moduli localize \cite{nekrasov2002} at fixed points
-classified by tuples of Young tableaux. The Bring cone is a $4$-manifold whose
+are proportional to $|Z|$, with the central charge $Z$ given by periods of the
+Seiberg–Witten differential over $1$-cycles of a Riemann surface, the
+Seiberg–Witten curve, and path integrals over
+:refterm[instanton]{#categorical-instanton} moduli on $\mathbb{R}^4$ localize
+\cite{nekrasov2002} at fixed points classified by tuples of Young tableaux. The Bring cone is a $4$-manifold whose
 invariant measure already resolves
 $\mathcal{H} = L^2(M, \Omega)$ into components indexed by partitions of $5$.*
 

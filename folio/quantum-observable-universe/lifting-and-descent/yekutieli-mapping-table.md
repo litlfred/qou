@@ -32,7 +32,7 @@ Global gluing of $\mathcal{A}_\infty$
   & \cite[Thm.~0.10.1]{yekutieli2015-twisted-dq} \\[6pt]
 Vacuum State $\tau$
   (Prop.~\ref{prop:vacuum-state})
-  & Unique MC element in the pronilpotent DG Lie algebra
+  & MC element of the pronilpotent DG Lie algebra, up to gauge equivalence
   & \cite{yekutieli2009} \\[6pt]
 Mass Identity (Def.~\ref{def:mass-identity})
   & Nonabelian multiplicative integral; 2D nonabelian Stokes theorem
