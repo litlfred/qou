@@ -18,7 +18,7 @@ The experiment of Chien-Shiung Wu and her collaborators \cite{wu1957parity} foun
 
 **Connection to the $\mathbb{Z}/2$ of beta decay.**
 
-The involution $q \leftrightarrow q^{-1}$ exchanges $\beta^- \leftrightarrow \beta^+$. It acts as the combined $\widehat{CP}$ operation. It applies parity $\mathcal{P}$ by mirroring all crossings. On the electron word $e^- = \sigma_0\sigma_1\sigma_0$ it returns the mirror $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$, the word of the :refterm[positron]{#positron-knot}. The involution does not act on strand weights; the dual weights are the $\hat{C}$ part of the [antiparticle](#def:antiparticle), which is the CP image by definition.
+The involution $q \leftrightarrow q^{-1}$ exchanges $\beta^- \leftrightarrow \beta^+$. It acts as the combined $\widehat{CP}$ operation. It applies parity $\mathcal{P}$ by mirroring all crossings. On the electron word $e^- = \sigma_0\sigma_1\sigma_0$ it returns the mirror $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$, the word of the :refterm[positron]{#positron-knot}. The involution does not act on strand weights; the dual weights are the $\hat{C}$ part of the CP image, which is the mirror picture of the [antiparticle](#def:antiparticle).
 
 - $\mathcal{P}$ alone is violated because $q \neq q^{-1}$.
 - $\hat{C}$ alone cannot be read off here: the dual weights leave every weighted Markov trace, and the mass, unchanged.

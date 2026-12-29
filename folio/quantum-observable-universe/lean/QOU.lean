@@ -203,6 +203,7 @@ import BraidKnotOctonion.OS.LukacIdempotent
 import BraidKnotOctonion.HabiroReducedJones
 import MathlibExt.CoxeterChamber.Tits
 import MathlibExt.CoxeterChamber.TwoInvolutions
+import MathlibExt.DualTrace
 import MathlibExt.HyperbolicReflection.Wall
 import MathlibExt.HyperbolicReflection.Triangle
 import MathlibExt.CrossedGroupoidDefinitions
@@ -6281,6 +6282,7 @@ import QOU.StandardModel.AnnularLabelUniversalTrace
 import QOU.StandardModel.AnomalousMomentSumRule
 import QOU.StandardModel.AnomalyFreeHyperchargeUniqueness
 import QOU.StandardModel.AnomalyInvertibleClassLeptonNumber
+import QOU.StandardModel.AntiparticleDual
 import QOU.StandardModel.AtomicParityViolationMollerAndWeakRunningBridge
 import QOU.StandardModel.AxialVectorCoincidence
 import QOU.StandardModel.BBNFreezeoutDeuteriumBottleneckAndHelium4Bridge
