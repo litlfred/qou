@@ -19,8 +19,7 @@
   ],
   "cites": [
     "references/jones1987",
-    "references/reshetikhin-turaev1990",
-    "references/kassel1995"
+    "references/reshetikhin-turaev1990"
   ],
   "tags": [
     "markov-trace",

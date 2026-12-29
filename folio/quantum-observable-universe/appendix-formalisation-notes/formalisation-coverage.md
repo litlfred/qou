@@ -1,3 +1,5 @@
+This section uses [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel).
+
 Every proof in this paper has a corresponding Lean 4 formalisation, except where explicitly citing external references for large prior results. **1086 of 1101 (98.6%) provable claims** (theorems, lemmas, propositions, corollaries) carry **full Lean proofs**; the remainder bear the `sorry` marker against an explicit bibliographic reference. The paper poses **191 primary open conjectures** of its own, of which **111 (58.1%) are class-axiomatised in Lean** using the conditional-class convention; famous external open problems it connects to, and conjectures conditional on those primaries, are tallied separately. Downstream results then remain fully verified conditional theorems. The Lean sources reside at [https://github.com/litlfred/qou](https://github.com/litlfred/qou). The Lean modules that no part of this paper names are listed, by subject, at [https://litlfred.github.io/qou/en/lean/without-blocks/](https://litlfred.github.io/qou/en/lean/without-blocks/).
 
 **Four-tier knowledge-graph directed acyclic graph**

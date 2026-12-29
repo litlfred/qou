@@ -7,7 +7,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["prop:lagrangian-dual-function"],
-  cites: ["doyle-snell1984", "foster1924", "bovier-eckhoff-gayrard-klein2002", "bovier-eckhoff-gayrard-klein2004"],
+  cites: ["doyle-snell1984", "bovier-eckhoff-gayrard-klein2002", "bovier-eckhoff-gayrard-klein2004"],
   proofs: ["prf:canonical-exact-penalty-and-resistance-sandwich"],
   tags: ["exact-penalty", "lp-dual", "ordered-field", "effective-resistance", "minimax", "binomial-count"],
   authorNotes: [

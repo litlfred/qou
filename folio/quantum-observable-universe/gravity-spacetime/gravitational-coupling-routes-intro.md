@@ -1,3 +1,5 @@
+This section uses [*Models of QOUs*](#chap:models-qou) and [*Mechanics of the Aether*](#chap:mechanics-of-the-aether).
+
 [The Lorentzian lift](#prose:cr-structure-lorentzian-lift) gives Lorentzian kinematics with no free parameter, but no field equation of the paper carries a gravitational coupling. This section turns that gap into a precise open problem and assesses the ways it might be closed.
 
 The goal is [the gravitational-coupling conjecture](#conj:gravitational-coupling-fefferman): a CR-natural functional on the contact form and a coupling in $\mathbb{Q}(q)^\times$ whose joint variation with the categorical action gives the Einstein equation on the Fefferman metric. The conjecture carries a fibre-coupled source term, and the block explains why it is forced: on the null generator of the circle fibre the Ricci side is positive while the pulled-back matter stress vanishes.

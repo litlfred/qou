@@ -19,4 +19,4 @@ whose terms lie in $J_{<w}$. If they overlap or one contains the other, the diff
 
 *Conclusion.* If a composition with word $w$ reduces to zero, it is the sum of the terms $c\,a\,s\,b$ subtracted on the way. The two leading terms of the composition cancel, so all its words are below $w$, and so are those of the subtracted terms: the composition is trivial modulo $w$. Conversely, if all compositions are trivial, every element has a unique normal form, so elements of $J_{<w}$ reduce to zero, and the compositions among them. This is the first claim. The second follows: a Gröbner--Shirshov basis has trivial compositions, hence unique normal forms. $\square$
 
-In the one-object case this is the composition--diamond lemma of Bokut, Chen and Li \cite{bokutchenli2011}, Thm. 4.4. It is the uniqueness statement behind the completed Hecke rewriting system of [Hecke normal form](#def:hecke-normal-form).
+In the one-object case and over a field, this is the composition--diamond lemma of Bokut, Chen and Li \cite{bokutchenli2011}, Thm. 4.4. It is the uniqueness statement behind the completed Hecke rewriting system of [Hecke normal form](#def:hecke-normal-form).

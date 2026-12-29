@@ -1,3 +1,5 @@
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding) and [*The Mass Endomorphism*](#chap:mass-endomorphism).
+
 A product ladder $\prod_k (1 + c_k u^k)$ for $\mathfrak{Q}_\beta$ fixes its coefficients $c_k$ one rung at a time. This section looks for structure that would generate them, testing two candidate sources and proving what each can and cannot deliver.
 
 The first source is a change of variables. [Toroidal harmonics](#prop:toroidal-harmonics-delta-lambda) carries the half-integer toroidal Legendre equation onto an algebraic equation in $w$ and shows that the bar-invariant combination $w = z z_-$ of the two loop values has toroidal coordinate $\cosh 2\eta$, while $w = z^2$ has no toroidal reading; whether $w$ is the variable of the ladder recursion is left open. The second is the classical point. The ratio $S = \mathfrak{Q}_\beta/E_0$ [vanishes at $q = 1$](#prop:q-beta-over-e0-classical-vanishing) over any commutative ring, because $E_0$ has a pole there, and the ladder remark shows that this makes a naive Taylor reading of $c_k$ degenerate.

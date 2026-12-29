@@ -3,8 +3,8 @@ import { conjecture } from "../../schema/builders";
 /**
  * Conjectural bridge: evaluate a tetraplectic matrix element combinatorially.
  *
- * In Seiberg–Witten theory the masses of BPS states and binding matrix
- * elements are integrals over the 4-manifold, and instanton path integrals
+ * In Seiberg–Witten theory the masses of BPS states come from periods over
+ * 1-cycles of the Seiberg–Witten curve, and instanton path integrals on R⁴
  * localize (Nekrasov) at fixed points classified by tuples of Young tableaux.
  * The Bring cone is a 4-manifold whose invariant measure already resolves
  * L²(M, Ω) into S₅ isotypic pieces indexed by partitions of 5.

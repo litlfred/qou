@@ -27,6 +27,8 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 
 import mpmath as mp  # noqa: E402
+import _path_bridge  # noqa: E402, F401
+from _precision import set_compute_dps  # noqa: E402
 
 import canted_isovector_rmf_2548_binding_collapse_probe as C  # noqa: E402
 import heavy_residual_shape_diagnostic as H  # noqa: E402
@@ -78,7 +80,7 @@ def main() -> int:
     ns["LH_ARMS"] = H.ARMS
     ns["main"]()
     w = ns["DUMP"]["w"]
-    mp.mp.dps = 60
+    set_compute_dps(60)
     w = {k: mp.mpf(str(v)) for k, v in w.items()}
     q0 = mp.mpf(str(ns["q_at"]()))
     one = mp.mpf(1)

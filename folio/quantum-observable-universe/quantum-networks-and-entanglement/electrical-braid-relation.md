@@ -12,7 +12,7 @@ and put $u_e(a) = 1 + a\,e$ and $u_f(b) = 1 + b\,f$ for $a, b \in k$. Let $a, b,
    $$
 2. *Two-port form.* In $2 \times 2$ matrices over $k$, the matrix units $e = \left(\begin{smallmatrix} 0 & 1 \\ 0 & 0 \end{smallmatrix}\right)$ and $f = \left(\begin{smallmatrix} 0 & 0 \\ 1 & 0 \end{smallmatrix}\right)$ satisfy these relations, so item 1 holds for the transfer matrices $u_e(a)$ of a series element and $u_f(b)$ of a shunt element.
 
-3. *Deformed family* \cite{lam-pylyavskyy2015}. Let $t \in k$, and replace $efe = e$, $fef = f$ by $efe = t\,e$, $fef = t\,f$. If $S_t = a + c + t\,abc$ is a unit, then
+3. *Deformed family* (the family of \cite[Rem.~4.1]{lam-pylyavskyy2015}, realised there in a different presentation). Let $t \in k$, and replace $efe = e$, $fef = f$ by $efe = t\,e$, $fef = t\,f$. If $S_t = a + c + t\,abc$ is a unit, then
    $$
    u_e(a)\,u_f(b)\,u_e(c) = u_f\!\bigl(bc\,S_t^{-1}\bigr)\,u_e(S_t)\,u_f\!\bigl(ab\,S_t^{-1}\bigr).
    $$

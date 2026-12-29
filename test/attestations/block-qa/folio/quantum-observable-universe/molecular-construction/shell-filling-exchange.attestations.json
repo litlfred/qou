@@ -45,6 +45,22 @@
         "reviewed_at": "2026-12-15T17:04:33.392Z",
         "reviewed_sha": "1bed0cec627fcb53dc52412a6f0efb8aee8c9461",
         "notes": "Re-review after the character restatement (owner 2026-12-15): clause 2 now indexes shells by a partially ordered set; Lean CostSeparation/inner_full take any Preorder, which covers it. Clauses 1 and 3, the narrative proof and non-vacuity unchanged from the independent review of the previous revision."
+      },
+      {
+        "field_hash": {
+          "md": "b139f0677b7a",
+          "ts": "989f276ec7bf",
+          "lean": "d7a6a3b98747",
+          "lean_statement": "c4a5b2481362"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank3",
+          "version": "v1"
+        },
+        "reviewed_tree": "b70acfa4d88dea2725640bb9ca65095812c75ece",
+        "evidence": "Banner states items 2 and 3 conditional on the two shell-filling conjecture classes the Lean takes as instances; item 1 unconditional, as in the Lean."
       }
     ]
   }

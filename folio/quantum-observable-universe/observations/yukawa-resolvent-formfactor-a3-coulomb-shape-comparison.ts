@@ -14,8 +14,7 @@ export default remark({
     "nolen-schiffer1969",
     "koelink-swarttouw-1994",
     "ame2020",
-    "codata2022",
-    "pdg2024",
+    "angeli-marinova2013",
   ],
   tags: [
     "mirror-nuclei",

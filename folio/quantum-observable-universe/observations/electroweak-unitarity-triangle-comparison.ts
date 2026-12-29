@@ -21,6 +21,7 @@ export default remark({
     "hardy-towner2020",
     "flag2024",
     "pdg2024",
+    "cirigliano-et-al2022",
   ],
   computation: {
     engine: "mpmath",

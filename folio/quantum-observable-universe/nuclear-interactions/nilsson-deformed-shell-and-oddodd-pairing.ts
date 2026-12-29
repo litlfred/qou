@@ -4,7 +4,7 @@ export default theorem({
   label: "thm:nilsson-deformed-shell-and-oddodd-pairing",
   lean: {
     ref: "qou:QOU.Nuclear.NilssonDeformedShellAndOddOddPairing.nilsson_oddodd_and_translead_cliff_package",
-    validation: "leanok",
+    validation: "trivial",
   },
   title:
     "Nilsson quadrupole subshell trace-zero open-shell gain, Gallagher--Moszkowski odd-odd residual pairing $\\alpha$-invariance, and trans-magic closed-shell cliff asymmetry",
@@ -43,6 +43,7 @@ export default theorem({
     "alpha-decay",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-29", body: "Several conjuncts of the Lean `nilsson_oddodd_and_translead_cliff_package` restate its hypotheses (`0 < 2Δ − δ` and `2Δ − δ < 2Δ` restate `hnp_pos` and `hnp_lt`; the asymmetry conjunct restates `hasym`); the rest is a finite trace-zero sum, a parity-case evaluation, and `linarith` on the smeared-envelope relation `w a = s`. Marked trivial under the owner ruling of 2026-12-22 (RT-3 rank 3, owner card 2026-12-29); bean qou-da6d." },
     {
       kind: "status",
       date: "2026-12-09",

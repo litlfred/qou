@@ -28,7 +28,7 @@
   the MeV unit live downstream.
 
   -- Ref: [jones1987] https://doi.org/10.2307/1971403
-  -- Ref: [wenzl1988c] https://doi.org/10.1007/BF01388470
+  -- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457
 -/
 
 import Mathlib.Tactic

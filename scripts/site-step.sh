@@ -25,6 +25,8 @@
 #              the LaTeX PDF (scripts/build-paper-pdf.sh; pandoc PDF is not
 #              used for this paper, see that script's header) and the Word
 #              .docx (document-export.ts docx), plus an index.html listing them.
+#              When scripts/site-pdf-prebuild.sh already built them (build-site.sh
+#              starts it concurrently with the render), this only waits and copies.
 #   accuracy   (site) the 80-dps accuracy scorecard QA gate + HTML, /en/accuracy/
 #              (no redirect from /accuracy/: owner, 2026-11-28, a clean break).
 #   beans      (site) the work plan, /en/beans/ (no redirect from /beans/: owner,
@@ -105,6 +107,9 @@ set -euo pipefail
 STEP=${1:?step}
 if [ "$STEP" = qa-fetch ]; then
   ROOT=$(git rev-parse --show-toplevel); cd "$ROOT"
+  # publish-main-local.sh fetches once BEFORE it starts the QA writers beside
+  # the site build, so the fetch never races the writers over test/results.
+  if [ "${QOU_QA_FETCHED:-0}" = 1 ]; then echo "== site-step qa-fetch: already fetched before the QA writers started"; exit 0; fi
   . scripts/lib/platform-root.sh
   PLAT=$(qou_platform_root "$ROOT") || { echo "::warning::site-step qa-fetch: no platform mounted; QA pages will say not published"; exit 0; }
   TMP=$(mktemp -d)
@@ -248,6 +253,12 @@ export)
     # build in $PDFDIR, a local LaTeX build when latexmk exists, or the copy
     # paper-pdf.yml published on GitHub Pages (papers/<slug>/<slug>.pdf).
     mkdir -p "$PDFDIR"
+    # A concurrent prebuild (scripts/site-pdf-prebuild.sh, started by
+    # build-site.sh before the render) holds <slug>.pending while it works on
+    # this paper: wait for it rather than start a second LaTeX run.
+    waited=0
+    while [ -f "$PDFDIR/$s.pending" ] && [ "$waited" -lt "${QOU_PDF_WAIT:-7200}" ]; do sleep 10; waited=$((waited + 10)); done
+    [ "$waited" -gt 0 ] && echo "== site-step export: waited ${waited}s for the concurrent PDF build of $s"
     if [ ! -f "$PDFDIR/$s.pdf" ] && command -v latexmk >/dev/null 2>&1; then
       echo "== site-step export: LaTeX PDF for $s"
       if bash scripts/build-paper-pdf.sh --paper "$s" --out-dir "$PDFDIR/$s" >"$PDFDIR.$s.log" 2>&1; then
@@ -268,7 +279,9 @@ export)
     # The Word file is document-export's editing copy (`docx`; Track Changes on, one
     # bookmark per block). Its `release` review copy needs LibreOffice for its PDF,
     # which this paper does not use (the PDF is LaTeX).
-    if bun run --preload ./scripts/preload-registry.ts "$PLAT/folio-assistant-core/scripts/document-export.ts" docx --document "$s" --repo "$ROOT" \
+    if [ -f "$PDFDIR/docx-$s/$s-offline-latest.docx" ]; then
+      cp "$PDFDIR/docx-$s/$s-offline-latest.docx" "$out/$docx"
+    elif bun run --preload ./scripts/preload-registry.ts "$PLAT/folio-assistant-core/scripts/document-export.ts" docx --document "$s" --repo "$ROOT" \
       --out "$PDFDIR/docx-$s" --allow-dirty >"$PDFDIR.$s.docx.log" 2>&1; then
       cp "$PDFDIR/docx-$s/$s-offline-latest.docx" "$out/$docx"
     else

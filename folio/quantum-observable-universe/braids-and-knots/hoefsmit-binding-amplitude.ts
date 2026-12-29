@@ -32,7 +32,7 @@ export default proposition({
     },
   ],
   cites: [
-    "wenzl1988c",
+    "wenzl1988",
   ],
   tags: [
     "hoefsmit",

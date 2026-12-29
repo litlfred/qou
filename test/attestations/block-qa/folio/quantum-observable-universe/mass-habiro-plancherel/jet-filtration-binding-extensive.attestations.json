@@ -50,6 +50,22 @@
         "reviewed_at": "2026-12-07T23:38:55.575Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "evidence": "jetBinding_mono (monotone in A under me, aD, w >= 0, sum over Icc 2 A by sum_le_sum_of_subset_of_nonneg) and jetBinding_lt_succ (strict step when 2 <= A+1 and the new term > 0) are exactly the two claims and the narrative's Steps 2 and 3. The scope list (inputs 1-3) is not asserted."
+      },
+      {
+        "field_hash": {
+          "md": "988727c1e993",
+          "ts": "def3fc5fc33b",
+          "lean": "dad471d6a141",
+          "lean_statement": "a251785da2c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank3",
+          "version": "v1"
+        },
+        "reviewed_tree": "b70acfa4d88dea2725640bb9ca65095812c75ece",
+        "evidence": "Statement is now monotonicity in the body-order cutoff M, which is what the Lean proves; the extensivity claim the Lean does not prove is dropped."
       }
     ],
     "proof-statement-integrity": [

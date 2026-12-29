@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-beyond-standard-model-evidence",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:beyond-standard-model-evidence",
+  "kind": "remark",
+  "title": "Evidence on the rows beyond the Standard Model",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-beyond-standard-model",
+    "papers/quantum-observable-universe/blocks/rem-w-r-searches",
+    "papers/quantum-observable-universe/blocks/rem-left-right-one-coupling-comparison",
+    "papers/quantum-observable-universe/blocks/prose-proton-decay-and-rare-fcnc-falsifiers"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/rem-beyond-standard-model",
+  "cites": [
+    "references/pdg2024"
+  ],
+  "tags": [
+    "comparison",
+    "left-right"
+  ],
+  "text": "beyond-sm-evidence.md",
+  "provenance": "authored"
+}

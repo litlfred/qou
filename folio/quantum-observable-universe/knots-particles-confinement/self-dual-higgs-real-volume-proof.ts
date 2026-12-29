@@ -6,7 +6,7 @@ export default proof({
   of: "prop:self-dual-higgs-real-volume",
   uses: ["prop:self-dual-higgs-real-volume", "thm:figure-eight-complement", "prop:shape-field-is-invariant-trace-field", "prop:figure-eight-chern-simons-zero", "prop:chern-simons-orientation"],
   cites: [
-    "murakami-murakami2001",
+    "masbaum2003",
     "neumann-reid",
   ],
   lean: {

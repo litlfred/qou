@@ -22,7 +22,9 @@
   "interprets": "papers/quantum-observable-universe/blocks/def-crossing-energy",
   "cites": [
     "references/satula1997",
-    "references/ame2020"
+    "references/ame2020",
+    "references/nolen-schiffer1969",
+    "references/miller-nefkens-slaus1990"
   ],
   "tags": [
     "branch-phase",

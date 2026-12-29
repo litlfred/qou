@@ -13,6 +13,7 @@ export default remark({
     "hafstad-teller1938",
     "ame2020",
     "pdg2024",
+    "ame2020tables",
   ],
   tags: [
     "nuclear-binding",

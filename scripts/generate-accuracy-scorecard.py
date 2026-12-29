@@ -252,7 +252,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/lamb-higher-order-terms.witness.json", "§3.3a, §4 (H Lamb shift, all orders: derived chain + recoil, (Z alpha)^6, two-loop, finite size; cited CODATA 2010 coefficients, conditional on CitedClosedFormCoefficients and TabulatedLambCoefficients)"),
     ("computations/standard_model/quantum-metrology-and-alpha-recoil-bridge.witness.json", "§3.3a, §4 (zero-fit SI-2019 quantum metrology ladder Z_0 / m_e / mu_N within 0.16 sigma CODATA-22 & 4-experiment alpha-recoil discriminator disfavouring Berkeley Cs-2018 at 4.73 sigma, selected = none, conditional)"),
     ("computations/probes/alpha_arm_spread_vs_recoil/alpha-arm-spread-vs-recoil.witness.json", "§3.3a (spread of 1/alpha over the four two-loop slots on record, 0.42 ppb structural uncertainty; Rb-vs-Cs preference is slot-dependent)"),
-    ("computations/standard_model/higgs-vacuum-stability-and-rge-bridge.witness.json", "§3.1a, §4 (zero-fit 2L/3L SM RGE Higgs metastability scale log10(Lambda_inst) = 10.80 coinciding with custodial LR breaking scale M_R to -0.0066 dex, selected = none, conditional)"),
+    ("computations/standard_model/higgs-vacuum-stability-and-rge-bridge.witness.json", "§3.1a, §4 (zero-fit 2L/3L SM RGE Higgs metastability scale log10(Lambda_inst) = 10.80 within the 0.25-dex window of custodial LR breaking scale M_R (-0.0127 dex; the <0.01-dex coincidence held only at superseded sin2_theta_W = 0.23122), selected = none, conditional)"),
     ("computations/standard_model/hadron-octet-decuplet-spectrum-bridge.witness.json", "§3.1a, §4 (zero-fit baryon octet & decuplet mass spectrum 0.838% mean error across 7 predicted baryons, bag hyperfine bracketing Delta - N, & Lipkin sum-rule -0.53%, selected = none, conditional)"),
     ("computations/standard_model/nucleon-polarizabilities-sigma-piN-gp.witness.json", "§3.3a, §4 (zero-fit PCAC + Cloudy Bag induced pseudoscalar g_P +0.088 sigma vs MuCap, nucleon EM polarizabilities on R_Bor (Conditional on F20) alpha_E1^p -0.857 sigma & beta_M1^p +0.630 sigma, & sigma_piN, Form-C alpha, conditional)"),
     ("computations/standard_model/strong-cp-and-eta-prime-anomaly-bridge.witness.json", "§3.1a, §4 (zero-fit exact Strong-CP deck protection theta_bar = 0, FKS Witten-Veneziano m_eta' +0.32%, & Leutwyler quark-mass ellipse Q +0.73 sigma vs FLAG-24, selected = none, conditional)"),
@@ -2993,7 +2993,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"upward 2L/3L RGE from QOU $(m_H, m_t, v_{{\\mathrm{{weak}}}}, \\alpha_s)$ gives $\\log_{{10}}\\Lambda_{{\\mathrm{{inst}}}}^{{\\mathrm{{2L}}}} = {_fmt_fixed(_m(hvst['rge_integration_results_85dps']['arm_upward_as_0_11795']['log10_Lambda_inst_2L_GeV']), 3)}$, "
             f"$\\log_{{10}}\\Lambda_{{\\mathrm{{inst}}}}^{{\\mathrm{{3L}}}} = {_fmt_fixed(_m(hvst['rge_integration_results_85dps']['arm_upward_as_0_11795']['log10_Lambda_inst_3L_NNLO_est_GeV']), 3)}$, "
             f"$\\lambda(M_{{\\mathrm{{Pl}}}}) = {_fmt_fixed(_m(hvst['rge_integration_results_85dps']['arm_upward_as_0_11795']['lambda_at_M_Pl_2L']), 4)}$ (metastable SM window), "
-            f"coinciding with the custodial LR breaking scale $M_R$ to **`{_fmt_fixed(_m(hvst['custodial_lr_scale_coincidence_85dps']['log10_MR_1110_minus_log10_L_3L_est_cks_dex']), 4, signed=True)} dex`** |"
+            f"within the `0.25`-dex window of the custodial LR breaking scale $M_R$ (**`{_fmt_fixed(_m(hvst['custodial_lr_scale_coincidence_85dps']['log10_MR_1110_minus_log10_L_3L_est_cks_dex']), 4, signed=True)} dex`**); "
+            f"the $< 0.01$-dex coincidence held only at the superseded $\\sin^2\\theta_W(M_Z) = 0.23122$ |"
         ),
         (
             f"| Baryon octet & decuplet mass spectrum (`7` predicted baryons, Sakharov–Zeldovich + Lipkin) | "
@@ -6233,7 +6234,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Electroweak Cartan neutral-current projection $\\sin^2\\theta_W$ | "
             f"$\\sin^2\\theta_W(0) = 3/8 = {_fmt_fixed(s2w_0, 5)}$ on post-$\\tau$ module trace $\\operatorname{{tr}}_R$ | "
             f"$\\sin^2\\theta_W(M_Z)_{{\\overline{{\\mathrm{{MS}}}}}} = {_fmt_fixed(s2w_mz, 5)} ± {_fmt_fixed(s2w_unc, 5)}$ (PDG 2024) | "
-            f"Unification boundary `0.375` vs $M_Z$ `0.23122` (RG shift $-{_fmt_fixed(s2w_shift, 5)}$) | "
+            f"Unification boundary `0.375` vs $M_Z$ `0.23129` (RG shift $-{_fmt_fixed(s2w_shift, 5)}$) | "
             f"{_st('ew_cartan_sin2tw_boundary')} ($\\sin^2\\theta_W(0)=3/8$ boundary), continuous pull {_ag('ew_cartan_sin2tw_boundary', None)}; **Potential Prediction (Open: the threshold $M_R$/$M_U$ is not derived)**. One-loop running from $3/8$ at each candidate period gives $\\sin^2\\theta_W(M_Z)$: {s2w_cand_txt}; `selected = none` |"
         ),
     ]
@@ -6974,7 +6975,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| Triton $\\beta^-$ half-life, $D$-state & $\\Delta(1232)$ axial exchange ($10^8\\;\\mathrm{{s}}$) | ${_fmt_fixed(tr_t_pred / mpf('1e8'), 4)}$ | "
-            f"${_fmt_fixed(tr_t_exp / mpf('1e8'), 4)}${_src('ame2020')} | {_pct(tr_t_rel, 2)}{_sig(tr_t_pull)} | "
+            f"${_fmt_fixed(tr_t_exp / mpf('1e8'), 4)}${_src('nubase2020')} | {_pct(tr_t_rel, 2)}{_sig(tr_t_pull)} | "
             f"{_ref('conditional', 'conditional')} on [triton-axial-mec-and-zerofit-h2o-lvap-hypothesis](#conj:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis) | {_agree(None, tr_t_pull)} |"
         ),
         (
@@ -6984,7 +6985,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| Differential-$q$ Hecke-minus-Rydberg redshift lever arm | $+{_fmt_fixed(jw_lev, 4)}$ | "
-            f"$\\lvert\\Delta\\alpha/\\alpha\\rvert < 10^{{-5}}${_src('pdg2024')} | $\\delta z_{{\\mathrm{{H}}}}/\\delta z_{{\\mathrm{{B}}}} = {_fmt_fixed(jw_slope, 4)}$ | "
+            f"$\\lvert\\Delta\\alpha/\\alpha\\rvert < 10^{{-5}}$ \\cite[Sec.~3.4]{{uzan2011}} | $\\delta z_{{\\mathrm{{H}}}}/\\delta z_{{\\mathrm{{B}}}} = {_fmt_fixed(jw_slope, 4)}$ | "
             f"{_ref('conditional', 'conditional')} on [three-phase-balmer-cutoff](#conj:three-phase-balmer-cutoff) | {_ref('not compared', 'not-compared')} |"
         ),
         (
@@ -7024,7 +7025,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| Coupled 3-stage $M_{{H_2}}^{{(k_H=2)}} + M_{{4C}}^{{(k_U=7)}} + M_R^{{(k_R=14)}}$ $\\sin^2\\theta_W$, $\\overline{{m}}_b$ & $\\sqrt{{\\Delta m_{{31}}^2}}$ | ${_fmt_fixed(cb_s2w, 6)}$; ${_fmt_fixed(cb_mb, 4)}\\;\\mathrm{{GeV}}$; ${_fmt_fixed(cb_dm, 2)}\\;\\mathrm{{meV}}$ | "
-            f"$0.23122$; $4.183\\;\\mathrm{{GeV}}$; $50.13\\;\\mathrm{{meV}}${_src('pdg2024')} | $-0.13\\%$; $-0.17\\%$ ($1.0\\sigma$); $+2.24\\%$ | "
+            f"$0.23129$; $4.183\\;\\mathrm{{GeV}}$; $50.13\\;\\mathrm{{meV}}${_src('pdg2024')} | $-0.13\\%$; $-0.17\\%$ ($1.0\\sigma$); $+2.24\\%$ | "
             # Owner card 2026-12-26 22:48Z ("Free integer, scan 1 to k_R"): k_H = 2 is a display row, not
             # a selected rung (label only, numbers unchanged).
             f"display row $k_H = 2$ of the free named integer $1 \\le k_H \\le k_R$, not selected ([second-doublet rung remark](#rem:second-doublet-rung-not-fixed)); {_ref('conditional', 'conditional')} on [two-stage-weinberg-chiral-threshold-rg](#ident:two-stage-weinberg-chiral-threshold-rg), [miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture](#conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture) | {_agree(None, cb_mb_pull)} |"

@@ -19,7 +19,6 @@ export default remark({
     "antusch-drees-kersten-lindner-ratz2001",
     "dashen1969",
     "weinberg1977-quark-masses",
-    "gasser-leutwyler1982",
     "kaplan-manohar1986",
     "edge1978",
     "codata2022",
@@ -28,6 +27,8 @@ export default remark({
     "osipov2024-cubic",
     "basak-milc2019-em",
     "leutwyler2009-light-quark-masses",
+    "esteban-nufit2024",
+    "gasser-leutwyler-1985",
   ],
   computation: {
     engine: "mpmath",

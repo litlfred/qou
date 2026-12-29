@@ -14,8 +14,6 @@ export default theorem({
   ],
   cites: [
     "bozejko-speicher1991",
-    "nolen-schiffer1969",
-    "koelink-swarttouw-1994",
   ],
   computation: {
     engine: "mpmath",

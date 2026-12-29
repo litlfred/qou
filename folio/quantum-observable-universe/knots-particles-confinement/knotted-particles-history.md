@@ -77,7 +77,7 @@ unbroken symmetry $SU(3)_c \times U(1)_{\mathrm{em}}$ \cite{gresnigt2018}.
 Chester, Arsiwalla and Kauffman mapped the twists of the same states
 onto the weight lattice of $SU(3)_c \times U(1)_{\mathrm{em}}$ and the
 crossings onto chirality through the homomorphism
-$B_3 \to PSL(2,\mathbb{Z})$, and observed that the model captures only
+$B_3 \to SL(2,\mathbb{Z})$, and observed that the model captures only
 that unbroken sector \cite{chester-arsiwalla-kauffman-2025}. In these
 programmes the braid acts through a group, and a deformation parameter,
 where one appears, sits beside the braiding rather than in it: in

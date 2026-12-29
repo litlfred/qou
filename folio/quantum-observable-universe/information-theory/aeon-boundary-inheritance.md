@@ -14,4 +14,4 @@ $$
 
 *Along a chain $\ldots, \mathcal{A}_{-1}, \mathcal{A}_0, \mathcal{A}_1, \ldots$ of adjacent aeons, part (1) applies at every shared boundary where its hypothesis holds.*
 
-Part (1) is the inheritance condition CCC-2 of a conformal cyclic cosmology \cite{penrose2010}, with the condition under which it is true: the degree $\geq 1$ data that survives the terminal horizon of one aeon is the seed of the next, provided that no such data is lost or created in the limit at the horizon. If $X$ and $X'$ are not isomorphic in part (3), then by part (1) the algebra $A_1$ is not continuous along both approaches.
+Part (1) is the inheritance condition labelled here CCC-2, the counterpart of the matching across the crossover surface in conformal cyclic cosmology \cite{penrose2010}, with the condition under which it is true: the degree $\geq 1$ data that survives the terminal horizon of one aeon is the seed of the next, provided that no such data is lost or created in the limit at the horizon. If $X$ and $X'$ are not isomorphic in part (3), then by part (1) the algebra $A_1$ is not continuous along both approaches.

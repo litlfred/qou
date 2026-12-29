@@ -426,8 +426,8 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     v_us_pdg_sig = mp.mpf("0.00085")
     v_ud_pdg = mp.mpf("0.97373")
     v_ud_pdg_sig = mp.mpf("0.00031")
-    ft_ht2020_s = mp.mpf("3072.27")
-    ft_ht2020_sig_s = mp.mpf("0.72")
+    ft_ht2020_s = mp.mpf("3072.24")
+    ft_ht2020_sig_s = mp.mpf("1.85")
     tau_n_pdg_s = mp.mpf("878.4")
     tau_n_pdg_sig_s = mp.mpf("0.5")
     g_a_flag = mp.mpf("1.263")
@@ -687,7 +687,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "expected": "0",
             "tolerance": "0.15",
             "passed": abs(ratio_miy_rel_pct) < mp.mpf("0.15"),
-            "source": "CODATA 2022 mu_p/mu_n = -1.45989804 (-0.0937% vs -2.262% Table 3.4a [16]; 24.15x reduction)",
+            "source": "CODATA 2022 mu_p/mu_n = -1.45989802 (-0.0937% vs -2.262% Table 3.4a [16]; 24.15x reduction)",
         },
         {
             "name": "h3_diquark_pure_q_mu_p_over_mu_n_within_0p2pct_codata",

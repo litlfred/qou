@@ -1,6 +1,6 @@
 Let $R$ be a commutative ring in a :refterm[quantum observable universe]{#quantum-observable-universe} ([Quantum Observable Universe](#def:quantum-observable-universe)):
 
-1. *Division-free $3 \times 3$ skew-Cayley CKM unitarity, $\mathrm{SO}(3)$ determinant, and nearest-neighbor Artin cascade.* For any three skew-generator parameters $a, b, c \in R$ representing $S = \bigl(\begin{smallmatrix} 0 & -a & -b \\ a & 0 & -c \\ b & c & 0 \end{smallmatrix}\bigr)$, define the cleared determinant $D(a, b, c) := 1 + a^2 + b^2 + c^2$ and the nine cleared cofactor-product numerators of $M(a, b, c) := D(a, b, c)I - 2S + 2S^2$:
+1. *Division-free $3 \times 3$ skew-Cayley CKM \cite{kobayashi-maskawa1973} unitarity, $\mathrm{SO}(3)$ determinant, and nearest-neighbor Artin cascade.* For any three skew-generator parameters $a, b, c \in R$ representing $S = \bigl(\begin{smallmatrix} 0 & -a & -b \\ a & 0 & -c \\ b & c & 0 \end{smallmatrix}\bigr)$, define the cleared determinant $D(a, b, c) := 1 + a^2 + b^2 + c^2$ and the nine cleared cofactor-product numerators of $M(a, b, c) := D(a, b, c)I - 2S + 2S^2$:
 $$
 \begin{aligned}
 (N_{ud}, N_{us}, N_{ub}) &:= \bigl(1 - a^2 - b^2 + c^2,\; 2(a - bc),\; 2(b + ac)\bigr), \\
@@ -8,7 +8,7 @@ $$
 (N_{td}, N_{ts}, N_{tb}) &:= \bigl(-2(b - ac),\; -2(c + ab),\; 1 + a^2 - b^2 - c^2\bigr).
 \end{aligned}
 $$
-Then over $R$ \cite{kobayashi-maskawa1973}:
+Then over $R$:
 $$
 N_{ud}^2 + N_{us}^2 + N_{ub}^2 = D(a, b, c)^2, \qquad N_{ud}N_{cd} + N_{us}N_{cs} + N_{ub}N_{cb} = 0, \qquad \det M(a, b, c) = D(a, b, c)^3,
 $$
@@ -27,7 +27,7 @@ $$
 B_1(N_g, N_H) - B_2(N_g, N_H) = 220 - 2 N_H, \qquad 5\,B_1(3, 1) + 3\,B_2(3, 1) = 330,
 $$
 cancelling the generation multiplicity $N_g$ identically.
-4. *Projective two-coupling Georgi--Quinn--Weinberg identity and minimal-SM coupling-triangle invariant.* For any unified inverse coupling $u_U \in R$, slope parameters $b_1, b_2 \in R$, and logarithmic scale step $L, t \in R$, the projective numerator $\mathcal{N}_W := 3 u_U + 3 b_2 L$ and denominator $\mathcal{D}_W := 8 u_U + (5 b_1 + 3 b_2)L$ satisfy \cite{georgi-quinn-weinberg1974,sirlin1980}
+4. *Projective two-coupling Georgi--Quinn--Weinberg identity and minimal-SM coupling-triangle invariant.* For any unified inverse coupling $u_U \in R$, slope parameters $b_1, b_2 \in R$, and logarithmic scale step $L, t \in R$, the projective numerator $\mathcal{N}_W := 3 u_U + 3 b_2 L$ and denominator $\mathcal{D}_W := 8 u_U + (5 b_1 + 3 b_2)L$ satisfy \cite{georgi-quinn-weinberg1974}
 $$
 8\,\mathcal{N}_W - 3\,\mathcal{D}_W = -15(b_1 - b_2)L, \qquad 115(u_U + 123 t) - 333(u_U - 95 t) + 218(u_U - 210 t) = 0,
 $$

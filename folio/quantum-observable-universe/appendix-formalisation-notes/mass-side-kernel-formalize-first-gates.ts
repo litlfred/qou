@@ -13,7 +13,7 @@ export default definition({
   uses: [
     "prop:q-beta-bar-even-kernel-invariant",
   ],
-  cites: ["jones1987", "wenzl1988", "habiro2004"],
+  cites: ["jones1987", "wenzl1988", "habiro2004cyclotomic"],
   tags: [
     "mass-theory",
     "linking-weight",

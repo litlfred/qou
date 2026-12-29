@@ -19,6 +19,7 @@ export default proposition({
     "lohitsiri-tong2020-hypercharge-flt",
     "minkowski1977",
     "babu-leung-pantaleone1993",
+    "weinberg1979",
   ],
   computation: {
     engine: "mpmath",

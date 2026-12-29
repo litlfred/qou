@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "schwinger1981",
+  "type": "article-journal",
+  "title": "Thomas-Fermi model: The second correction",
+  "author": [
+    {
+      "family": "Schwinger",
+      "given": "Julian"
+    }
+  ],
+  "container-title": "Physical Review A",
+  "volume": "24",
+  "issue": "5",
+  "page": "2353-2361",
+  "issued": {
+    "date-parts": [
+      [
+        1981
+      ]
+    ]
+  },
+  "DOI": "10.1103/physreva.24.2353",
+  "note": "Bibliographic fields verified 2026-12-29 against the DOI record (doi.org CSL-JSON)."
+}

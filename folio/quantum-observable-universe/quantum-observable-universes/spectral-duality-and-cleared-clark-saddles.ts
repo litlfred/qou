@@ -18,6 +18,7 @@ export default theorem({
     "cima-matheson-ross2006",
     "cima-ross-wogen2008",
     "cima-garcia-ross-wogen2010",
+    "garcia-putinar2005",
   ],
   proofs: ["prf:spectral-duality-and-cleared-clark-saddles"],
   tags: [

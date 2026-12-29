@@ -16,10 +16,10 @@ export default proposition({
   ],
   cites: [
     "kauffman-lins1994",
-    "wenzl1988",
     "mayer1949",
     "haxel-jensen-suess1949",
     "turaev-viro1992",
+    "wenzl1987-projections",
   ],
   proofs: ["prf:framing-spin-orbit-belt-scale"],
   computation: {

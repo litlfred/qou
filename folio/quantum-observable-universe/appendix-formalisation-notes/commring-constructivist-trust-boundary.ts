@@ -29,10 +29,8 @@ export default remark({
     "littelmann1995",
     "kostant1999",
     "bruguieres2000",
-    "bressler-nest-tsygan2002a",
     "bichon2003",
     "habiro2004cyclotomic",
-    "habiro2002",
     "bressler-gorokhovsky-nest-tsygan2007",
     "bruguieres-virelizier2008",
     "goswami2009",
@@ -42,6 +40,7 @@ export default remark({
     "ame2020",
     "codata2022",
     "pdg2024",
+    "habiro2002-sl2",
   ],
   tags: [
     "lean-infrastructure",

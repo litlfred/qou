@@ -14,11 +14,10 @@ export default remark({
     "prop:weak-kms-passivity-and-neutron-lifetime",
   ],
   cites: [
-    "landauer1970",
+    "landauer1961",
     "bennett1973",
     "pusz-woronowicz1978",
     "jones1987",
-    "wenzl1988",
   ],
   tags: [
     "landauer-erasure",

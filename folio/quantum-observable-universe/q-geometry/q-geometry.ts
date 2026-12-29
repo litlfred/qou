@@ -41,6 +41,7 @@ export default chapter({
       blocks: [
         "q-cell-fcc-deficit-closed-form",
         "q-cell-fcc-deficit-closed-form-proof",
+        "facet-lids",
         "high-energy-impact-folding-rebound",
         "high-energy-impact-folding-rebound-proof",
         "tetrahedron-plaquette-hinge-spectral-bridge",

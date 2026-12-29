@@ -16,6 +16,9 @@ two-loop solution, and proved enclosures of the solutions of those approximate e
 Usage: python3 computations/standard_model/higgs_pair_scale_probe.py
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 from fractions import Fraction
 from pathlib import Path
@@ -28,7 +31,7 @@ W_DIR = Path(__file__).resolve().parent
 OUT_DPS = 15
 # Measured inputs, Particle Data Group 2024: comparison only.
 MEASURED = {
-    "alpha_em_inv_MZ": "127.951", "alpha_s_MZ": "0.1180", "sin2_thetaW_MSbar_MZ": "0.23122", "M_Z_GeV": "91.1876",
+    "alpha_em_inv_MZ": "127.951", "alpha_s_MZ": "0.1180", "sin2_thetaW_MSbar_MZ": _NI.str("SIN2_THETA_W_MSBAR_PDG2024"), "M_Z_GeV": _NI.str("M_Z_GEV_PDG2024"),
     "sigma_m_t_GeV": "0.29", "sigma_m_H_GeV": "0.11", "sigma_alpha_s": "0.0009",
 }
 

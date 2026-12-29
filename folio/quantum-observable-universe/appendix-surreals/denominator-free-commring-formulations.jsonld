@@ -18,10 +18,10 @@
     "papers/quantum-observable-universe/blocks/thm-garoufalidis-zagier-torsion-denominators"
   ],
   "cites": [
-    "references/grothendieck1966",
     "references/habiro2008",
     "references/garoufalidis-zagier2023",
-    "references/zagier-dilogarithm"
+    "references/berthelot1974",
+    "references/grothendieck1968-crystals"
   ],
   "tags": [
     "surreals",

@@ -28,7 +28,7 @@ export default proposition({
     ref: "qou:QOU.MassTheory.Backing.AlphaClusterActivationGate.alpha_cluster_activation_gate",
     validation: "not_checked",
   },
-  cites: ["ame2020"],
+  cites: ["ame2020", "ame2020tables"],
   uses: ["prop:milnor-triple-number"],
   proofs: ["prf:alpha-cluster-activation-gate"],
   tags: [

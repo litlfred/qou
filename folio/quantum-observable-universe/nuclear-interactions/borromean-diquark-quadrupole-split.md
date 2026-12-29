@@ -4,7 +4,7 @@ Let $R$ be a commutative ring, let $q, q_{1/2} \in R^\times$ be invertible units
 $$
 V^3 - 1 = -h^4\cdot 1 - h^3(h^2 + 1)\sigma_0 + h^3\sigma_1 + h^2(h^2 + 1)\sigma_0\sigma_1 - h^2\sigma_1\sigma_0.
 $$
-The multiplicative Jucys--Murphy elements $J_2 := \sigma_0^2$ and $J_3 := \sigma_1\sigma_0^2\sigma_1$ commute ($J_2 J_3 = J_3 J_2$), and for $C_{\mathrm{JM}} := J_2 + J_3$ the denominator-free central $(2,1)$ Wedderburn element \cite{hoefsmit1974,wenzl1988}
+The multiplicative Jucys--Murphy elements $J_2 := \sigma_0^2$ and $J_3 := \sigma_1\sigma_0^2\sigma_1$ commute ($J_2 J_3 = J_3 J_2$), and for $C_{\mathrm{JM}} := J_2 + J_3$ the denominator-free central $(2,1)$ Wedderburn element (cf. the seminormal representations of \cite{hoefsmit1974,wenzl1988})
 $$
 E_{(2,1)}(h) := C_{\mathrm{JM}}^2 - (h^4 + 5h^2 + 4)C_{\mathrm{JM}} + (h^2 + 4)\cdot 1 \in H_3^{\mathrm{NF}}(R, h)
 $$

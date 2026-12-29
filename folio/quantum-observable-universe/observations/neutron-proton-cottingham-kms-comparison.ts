@@ -15,6 +15,7 @@ export default remark({
     "borsanyi-et-al-2015",
     "geer-patureau-mirand-turaev-2009",
     "codata2022",
+    "gasser-leutwyler-rusetsky-2020-epjc",
   ],
   computation: {
     engine: "mpmath",

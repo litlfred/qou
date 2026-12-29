@@ -1,3 +1,5 @@
+**Items (2) and (3) are conditional on :ref[conj:shell-filling-cost-separation] and :ref[conj:shell-filling-pairing-gap] respectively; item (1) is unconditional.**
+
 *Let the electron-assignment problem of :ref[prop:shell-filling-rule] carry at most one electron per site: an occupation $x$ satisfies $0 \le x_s \le 1$ at every site $s$ and $\sum_s x_s = Z$, and it is optimal when no such occupation has a smaller total $\sum_s \Phi_1^{(s)} x_s$. At an optimum:*
 
 1. *(exchange) a site strictly cheaper than an occupied site is full: if $\Phi_1^{(s)} < \Phi_1^{(t)}$ and $x_t > 0$, then $x_s = 1$;*

@@ -9,5 +9,5 @@ export default remark({
     "def:q-harmonic-form",
     "rem:c-aether-via-levi",
   ],
-  cites: ["dragomir-tomassini2006"],
+  cites: ["dragomir-tomassini2006", "kohn-rossi1965"],
 });

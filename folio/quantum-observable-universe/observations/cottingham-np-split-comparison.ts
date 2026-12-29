@@ -20,6 +20,8 @@ export default remark({
     "walker-loud-2019",
     "borsanyi-et-al-2015",
     "codata2022",
+    "gasser-leutwyler-rusetsky-2020-epjc",
+    "gasser-leutwyler-rusetsky2021-plb",
   ],
   computation: {
     engine: "mpmath",

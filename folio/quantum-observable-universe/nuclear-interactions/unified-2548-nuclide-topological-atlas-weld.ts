@@ -17,7 +17,6 @@ export default theorem({
     "def:Q-value-transition",
   ],
   cites: [
-    "wigner1937",
     "ikeda-takigawa-horiuchi1968",
     "saito1969",
     "murphy1992",

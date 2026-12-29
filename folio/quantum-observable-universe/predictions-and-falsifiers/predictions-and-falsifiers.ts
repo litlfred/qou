@@ -52,6 +52,11 @@ export default chapter({
       ],
     }),
     section({
+      title: "Beyond the Standard Model: Evidence",
+      label: "sec:predictions-beyond-sm",
+      blocks: ["testing-relations", "beyond-sm-evidence", "w-r-searches"],
+    }),
+    section({
       title: "Epistemic Boundary and Falsification Summary",
       label: "sec:predictions-provenance-ledger",
       blocks: ["predictions-falsification-summary"],

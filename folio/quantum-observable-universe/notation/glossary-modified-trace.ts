@@ -5,6 +5,6 @@ export default remark({
   title: "Modified trace",
   tags: ["glossary", "category-theory"],
   uses: [],
-  cites: ["geer-patureau-mirand-turaev-2009"],
+  cites: ["geer-patureau-mirand-turaev-2009", "geer-patureau-mirand-virelizier2011"],
   defines: ["modified-trace"],
 });

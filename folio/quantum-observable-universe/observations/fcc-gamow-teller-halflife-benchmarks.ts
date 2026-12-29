@@ -24,6 +24,8 @@ export default remark({
     "gysbers-etal2019",
     "xu-etal2026",
     "zhou-wang-sun2025",
+    "ame2020tables",
+    "nubase2020",
   ],
   tags: [
     "beta-decay",

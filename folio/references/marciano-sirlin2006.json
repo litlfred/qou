@@ -5,7 +5,12 @@
   "title": "Improved calculation of electroweak radiative corrections and the value of $V_{ud}$",
   "author": [
     {
-      "literal": "Marciano, Sirlin"
+      "family": "Marciano",
+      "given": "W. J."
+    },
+    {
+      "family": "Sirlin",
+      "given": "A."
     }
   ],
   "container-title": "Physical Review Letters",
@@ -18,5 +23,7 @@
   },
   "volume": "96",
   "page": "032002",
-  "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. Title and fields from memory, unverified. Cited in tau-n-rc-ga-matrix."
+  "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. Bibliographic fields verified 2026-12-29 against Crossref (DOI 10.1103/PhysRevLett.96.032002): PRL 96(3) 032002 (2006), authors W. J. Marciano, A. Sirlin. Cited in tau-n-rc-ga-matrix.",
+  "issue": "3",
+  "DOI": "10.1103/PhysRevLett.96.032002"
 }
