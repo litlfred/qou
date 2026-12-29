@@ -12,9 +12,10 @@
   ],
   "label": "rem:birthday-grading-archimedean",
   "kind": "remark",
-  "title": "Birthday grading as a depth gauge and its archimedean sub-category",
+  "title": "Birthday grading as a depth gauge and the rings of coefficients that replace it",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-birthday-grading"
+    "papers/quantum-observable-universe/blocks/def-birthday-grading",
+    "papers/quantum-observable-universe/blocks/rem-birthday-grading-remark"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-birthday-grading",
   "tags": [
@@ -24,6 +25,7 @@
     "grading",
     "filtration"
   ],
+  "leanRef": "qou:QOU.AppendixSurreals.birthday_strata_every_item",
   "text": "birthday-grading-archimedean.md",
   "provenance": "authored"
 }

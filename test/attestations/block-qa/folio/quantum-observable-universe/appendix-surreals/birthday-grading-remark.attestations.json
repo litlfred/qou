@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-surreals/birthday-grading-remark",
+    "path": "folio/quantum-observable-universe/appendix-surreals/birthday-grading-remark"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "366949ee1fc3",
+          "ts": "5495255f3631",
+          "lean": "adf07e60395a",
+          "lean_statement": "5cd2b1f54366"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e6582566e0b0fee1b89fa59b8f3fee487a2ba8c9",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}
