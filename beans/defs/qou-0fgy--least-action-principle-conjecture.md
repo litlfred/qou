@@ -22,3 +22,6 @@ Known: positive words, deg_q tr_M(T_w) = crossing count (511/511 words, length �
 
 ## 2026-12-23 — thread "Narrow the open N-table derivation gaps" (https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB)
 Theorem on the photon vertex, thm:photon-vertex-least-action (PR for issue 18371; owner card tap 2026-12-23 "Theorem with the action"): on three strands with exponent sum 0 the dequantised action is -2 on the conjugates of sigma_0 sigma_1^-1 and at least 0 on every other braid. With exponent sum 3 the muon word has action 1 and the electron word 3, so word length and action order these two differently. The conjecture itself stays open.
+
+## 2026-12-29 — no order needed; adelic form (PR #21642, issue #21641)
+Owner card "A + B". (A) The degree lemma and max-plus composition now take a positive cone instead of an ordered ring. The order was only the no-cancellation hypothesis. Positive integers form a cone in any char-0 ring (Q_p, C, adeles of Q). (B) New conj:adelic-least-action: least action -v_P(tr) at every non-cancelling place P of Q(q). At infinity this is this conjecture. Untested at finite places. Next test: evaluate the selected positive words' traces at q=0, q^2+1 (Phi_4, a pole of z) and other Phi_n; the least-action-families "roots of unity" items are the natural cases.
