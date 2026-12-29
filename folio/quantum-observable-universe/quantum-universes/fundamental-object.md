@@ -1,11 +1,23 @@
-Let $\mathbf{C}$ be an $R$-linear :refterm[monoidal category]{#monoidal-category}. A **:defterm[fundamental object]{#fundamental-object}** is an object $V \in \mathbf{C}$ equipped with a volume form
-$$
-  \epsilon \colon V \otimes V \longrightarrow \mathbf{1}
-$$
-— the categorical determinant $\Lambda^2 V \to \mathbf{1}$ — together with an adjoint coform $\eta \colon \mathbf{1} \to V \otimes V$ satisfying the two snake identities.
+Let $Y$ be an object of an $R$-linear :refterm[monoidal category]{#monoidal-category} with unit $\varnothing$. A **:defterm[volume form of degree $k$]{#volume-form-of-degree}** on $Y$, for $k \ge 2$, consists of
+- an epimorphism $\pi \colon Y^{\otimes k} \twoheadrightarrow \Lambda^k Y$ and an isomorphism $\Lambda^k Y \cong \varnothing$;
+- a coform $\eta \colon \varnothing \to Y^{\otimes k}$.
 
-The **:defterm[vacuum algebra]{#vacuum-algebra}** $\mathrm{Vac}(V)$ of a fundamental object is the graded algebra cut out by its coform: in degree $k$,
+In degree two, $\eta$ and the composite $\epsilon \colon Y \otimes Y \twoheadrightarrow \Lambda^2 Y \cong \varnothing$ are required to satisfy the two [snake identities](#def:snake-identity). An object with a volume form of degree two is called a **:defterm[fundamental object]{#fundamental-object}**.
+
+**Vacuum rings.** Let $\tau$ be a strong monoidal functor to $R$-modules, and write $T(Y)$ for the tensor algebra of $\tau(Y)$. The **:defterm[vacuum rings]{#vacuum-ring-of-a-strand}** of $Y$ with its volume form are
+- $T(Y)/(\tau(c))$, for every pairing $e \colon Y \otimes Y \to \varnothing$ and coform $c \colon \varnothing \to Y \otimes Y$ that satisfy the snake identities;
+- $T(Y)/(\partial\eta)$, where $\partial\eta \subseteq \tau(Y)^{\otimes (k-1)}$ consists of the first derivatives of $\eta$, the contractions of the first factor of $\tau(\eta)$ with the functionals on $\tau(Y)$.
+
+**Fundamental strands.** Let $(\mathbf{C}, A, \tau)$ be a [model of a quantum universe](#def:quantum-universe-model) over $R$, with $\tau_{\mathcal D} \colon \mathbf{C} \to \mathcal{D}_R$. Let $Y_{\mathrm f}$ be an object of $\mathbf{C}$ with image $Y = \tau_{\mathcal D}(Y_{\mathrm f})$. It is a **:defterm[fundamental strand]{#fundamental-strand}** of degree $k$ if $Y$ carries a volume form of degree $k$ with the following three properties.
+
+- **N0** *(Noether's vacuum axiom)* The vacuum rings of $Y$ are Noetherian.
+- **W2** *(Antisymmetry)* One turn of $Y$ in time is a unit, $T_Y = s \cdot \mathrm{id}_Y$ with $s \in R^{\times}$, and every crossing of two neighbouring strands of $Y^{\otimes k}$ acts on $\pi$ by one scalar $c \in R$ with $(-c)^{k-1} s = 1$. For $k \ge 3$, also $1 - c$ is not a zero divisor.
+- **W3** *(Chirality)* One strand carried once around another is not the identity: $\tau(\beta_{Y_{\mathrm f},Y_{\mathrm f}})^2 \neq \mathrm{id}$.
+
+In degree two, W2 reads $\pi \circ \beta_{Y,Y} = -s^{-1}\,\pi$.
+
+**The vacuum algebra.** The coform of a fundamental object $V$ also gives an algebra before transcription. The **:defterm[vacuum algebra]{#vacuum-algebra}** $\mathrm{Vac}(V)$ is the graded algebra with
 $$
-  \mathrm{Vac}_k(V) = \operatorname{coker}\Big(\bigoplus_{i=0}^{k-2} V^{\otimes i} \otimes \eta \otimes V^{\otimes (k-2-i)} \colon \bigoplus_{i=0}^{k-2} V^{\otimes (k-2)} \longrightarrow V^{\otimes k}\Big),
+  \mathrm{Vac}_k(V) = \operatorname{coker}\Big(\bigoplus_{i=0}^{k-2} V^{\otimes i} \otimes \eta \otimes V^{\otimes (k-2-i)} \colon \bigoplus_{i=0}^{k-2} V^{\otimes (k-2)} \longrightarrow V^{\otimes k}\Big)
 $$
-with multiplication induced by $V^{\otimes j} \otimes V^{\otimes k} = V^{\otimes (j+k)}$, so that $\mathrm{Vac}(V) = T(V)/(\eta)$ in any additive completion of $\mathbf C$ in which these cokernels exist. It is defined before transcription, from the duality data alone. Its degree-zero piece is the unit $\mathbf 1$, whose endomorphisms form the [vacuum ring](#cor:vacuum-ring) $\mathrm{End}_{\mathbf C}(\mathbf 1)$, and every hom-group between its graded pieces is a module over that ring. A strong monoidal functor that preserves these cokernels sends it to the quadratic algebra $R\langle \tau(V)\rangle/(\tau(\eta))$, whose single relation is the transcribed coform.
+in degree $k$, and multiplication induced by $V^{\otimes j} \otimes V^{\otimes k} = V^{\otimes (j+k)}$, so that $\mathrm{Vac}(V)$ is the tensor algebra of $V$ modulo $\eta$ in any additive completion in which these cokernels exist. Its degree-zero piece is the unit $\varnothing$, whose endomorphisms form the [vacuum ring](#cor:vacuum-ring) $\mathrm{End}(\varnothing)$. A strong monoidal functor that preserves these cokernels sends it to $R\langle \tau(V)\rangle/(\tau(\eta))$, the first of the vacuum rings above.

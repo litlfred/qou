@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-volume-form-degree-bound",
     "papers/quantum-observable-universe/blocks/def-flavoured-quantum-observable-universe",
-    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
+    "papers/quantum-observable-universe/blocks/def-fundamental-object",
+    "papers/quantum-observable-universe/blocks/prop-fundamental-strand-degree"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-volume-form-degree-bound",
   "cites": [
