@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-jones-prime-power-level",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:jones-prime-power-level",
+  "kind": "proof",
+  "title": "Proof that the Jones polynomial is not zero at odd prime power levels",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-jones-prime-power-level"
+  ],
+  "cites": [
+    "references/jones1985",
+    "references/mroczkowski2021"
+  ],
+  "leanRef": "qou:QOU.LinkCarrier.jones_prime_power_level",
+  "leanVerified": true,
+  "text": "jones-prime-power-level-proof.md",
+  "provenance": "authored"
+}

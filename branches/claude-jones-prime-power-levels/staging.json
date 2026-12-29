@@ -1,0 +1,32 @@
+{
+  "branch": "claude/jones-prime-power-levels",
+  "sha": "ce4fc32",
+  "built": "2026-12-29T00:03:21Z (built locally by an agent)",
+  "pr": "21448",
+  "prUrl": "https://github.com/litlfred/qou/pull/21448",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/jones-prime-power-levels",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/ce4fc32d62ddb9194f3c4192e7cf9835f928ebbe",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "attestation/block-qa/folio/quantum-observable-universe/information-theory/jones-prime-power-level-proof.html",
+    "attestation/block-qa/folio/quantum-observable-universe/information-theory/jones-prime-power-level.html",
+    "attestation/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/link-complement-first-homology.html",
+    "en/beans/qou-es2v/index.html",
+    "en/beans/qou-f96s/index.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/information-theory/jones-prime-power-level-proof.attestations/index.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/information-theory/jones-prime-power-level.attestations/index.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/link-complement-first-homology.attestations/index.html",
+    "en/folio-assistant-core/bibliography/references/mroczkowski2021/index.html",
+    "folio-assistant-core/bibliography/references/mroczkowski2021/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prf-jones-prime-power-level/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prf-link-complement-first-homology/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prop-jones-prime-power-level/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prop-link-complement-first-homology/index.html",
+    "v0/references/mroczkowski2021/index.html"
+  ]
+}
