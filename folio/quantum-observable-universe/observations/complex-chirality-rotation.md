@@ -13,4 +13,4 @@ Two consequences for a crossing-energy discriminant of the form $\delta = (|f(z)
 - On the unit circle, $\delta = 0$ exactly, not just to first order in $\theta$.
 - Off the unit circle, $\delta$ is in general not zero. For the trefoil's crossing energy, $3q$, at $q = 2$ it equals $(6 - 3/2)/(6 + 3/2) = 3/5$.
 
-So an asymmetry between a word and its mirror cannot come from the phase of $q$ on the unit circle. It needs $|q| \ne 1$, or a source that is not symmetric under $q \mapsto q^{-1}$. It is not an asymmetry between a particle and its antiparticle: the antiparticle has the particle's value $f(q)$ at the same $q$.
+So an asymmetry between a word and its mirror cannot come from the phase of $q$ on the unit circle. It needs $|q| \ne 1$, or a source that is not symmetric under $q \mapsto q^{-1}$. An asymmetry between a word and its mirror is not one between a particle and its antiparticle: the antiparticle has the particle's value $f(q)$ at the same $q$.

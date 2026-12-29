@@ -62,7 +62,7 @@ as bar-anti-symmetric, consistent: the bar-involution and the mirror both revers
 
 **The mirror is a map on braid words, not on $H_n(q)$.** The mirror is defined by $\sigma_i \mapsto \sigma_i^{-1}$ with $q$ held fixed. On the braid group $B_n$ this is an involution. It does not descend to the Hecke algebra: an algebra map of $H_n(q)$ that is linear over the scalars and sends a generator to its inverse forces $2(q - q^{-1}) = 0$, so it exists only when $q^2 = 1$ in characteristic other than $2$. The reason is that $\sigma_i^{-1}$ satisfies the Hecke relation at the parameter $q^{-1}$, not at $q$.
 
-**What does descend.** Let $P_+$ and $P_-$ be the idempotents of $\sigma_i$ for its eigenvalues $q$ and $-q^{-1}$, and let $e^- = \sigma_0\sigma_1\sigma_0$ with mirror $e^-_T = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$, the word of the positron, which also carries the dual weights. Three involutions send a letter to a letter, and they form a Klein four-group.
+**What does descend.** Let $P_+$ and $P_-$ be the idempotents of $\sigma_i$ for its eigenvalues $q$ and $-q^{-1}$, and let $e^- = \sigma_0\sigma_1\sigma_0$ with mirror $e^-_T = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$, the word in the mirror picture of the positron, which also carries the dual weights. Three involutions send a letter to a letter, and they form a Klein four-group.
 
 - **The mirror $\sigma_i \mapsto \sigma_i^{-1}$ together with $q \mapsto q^{-1}$** is the bar involution on a letter. It keeps $P_+$ and $P_-$ and sends $e^-$ to $e^-_T$. It does not act on strand weights, so it is not $C$.
 - **The map $\sigma_i \mapsto -\sigma_i^{-1}$** keeps $q$, exchanges $P_+$ and $P_-$, and sends $e^-$ to $-e^-_T$. Its profile is that of $PT$.
@@ -70,7 +70,7 @@ as bar-anti-symmetric, consistent: the bar-involution and the mirror both revers
 
 **The bar involution as composite $CPT$.** At the letter level the bar involution keeps both eigenlines. A map with the profile of $CPT$ would exchange them, as $P$ does. So the former factorisation bar $= P \cdot C \cdot T$ is not supported at the letter level, where bar has the profile of $T$.
 
-**Item 1 below.** Multiplying $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$ by $\sigma_i^{-2}$ gives $(\sigma_i^{-1})^2 = (q^{-1} - q)\,\sigma_i^{-1} + 1$, which is the Hecke relation at $q^{-1}$. The quadratic at $q$ is therefore not preserved by the mirror with $q$ fixed.
+**Why the quadratic is not preserved.** Multiplying $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$ by $\sigma_i^{-2}$ gives $(\sigma_i^{-1})^2 = (q^{-1} - q)\,\sigma_i^{-1} + 1$, which is the Hecke relation at $q^{-1}$. The quadratic at $q$ is therefore not preserved by the mirror with $q$ fixed.
 
 **Consumers / downstream**
 
