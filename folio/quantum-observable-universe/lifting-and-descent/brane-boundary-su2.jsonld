@@ -23,6 +23,7 @@
     "brane-boundary",
     "subobjects"
   ],
+  "leanRef": "qou:QOU.BraidKnot.SL2Coordinate.boundary_every_item",
   "text": "brane-boundary-su2.md",
   "provenance": "authored"
 }

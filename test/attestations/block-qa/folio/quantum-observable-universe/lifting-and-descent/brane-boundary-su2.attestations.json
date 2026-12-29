@@ -670,6 +670,24 @@
         "evidence": "Prose fine.",
         "notes": "Non-trap flags: (1) 'properly matching the vortex' - sweep-adverb pattern; (2) partial dS_0 = (U(1)xS^2) sqcup (U(1)xS^2) is called 'a disjoint union of two solid tori boundaries' - a solid-torus boundary is T^2 = U(1)xU(1), while U(1)xS^2 is 3-dimensional; label and space disagree. Math-adjacent, not edited."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "db331655502c",
+          "ts": "e2bf53827692",
+          "lean": "4f3a3ca05428",
+          "lean_statement": "0ad4dbc7ae64"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a41e30271f0033a362790cc4a83c02d0f4149302",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

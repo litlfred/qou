@@ -23,6 +23,7 @@
     "tannaka-krein",
     "gauge-group"
   ],
+  "leanRef": "qou:QOU.BraidKnot.SU2Tannaka.tannaka_dual_every_item",
   "text": "tannaka-dual-su2.md",
   "provenance": "authored"
 }
