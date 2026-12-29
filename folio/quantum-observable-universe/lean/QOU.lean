@@ -18039,6 +18039,10 @@ import HeckeTemperleyLieb.TruncatedRootSummary
 import QOU.Transcendental.HeckeTemperleyLieb.DeformationParameterSU2
 import BraidKnotOctonion.SL2LeftTranslations
 import QOU.Transcendental.BraidKnotOctonion.DirectLimitAlgebraSU2
+import QOU.Transcendental.MathlibExt.HilbertCompletion
+import BraidKnotOctonion.HeckeStarStructure
+import BraidKnotOctonion.HeckeStarComplex
+import QOU.Transcendental.BraidKnotOctonion.MarkovHilbertSpace
 import QOU.Transcendental.MathlibExt.UnitarianTrick
 import BraidKnotOctonion.TrefoilOperatorUnitary
 import QOU.Transcendental.BraidKnotOctonion.PositiveDaggerEveryItem

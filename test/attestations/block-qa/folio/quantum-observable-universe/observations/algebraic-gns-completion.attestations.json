@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/observations/algebraic-gns-completion",
+    "path": "folio/quantum-observable-universe/observations/algebraic-gns-completion"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "001e9c877152",
+          "ts": "2743f10aa7f8",
+          "lean": "69b62c3e60d3",
+          "lean_statement": "b7b3994a1ad1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a2eba75aa0c8a48f3a42f8b8fd0ce283552f817d",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}
