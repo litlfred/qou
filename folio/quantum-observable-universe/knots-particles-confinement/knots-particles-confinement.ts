@@ -461,6 +461,8 @@ export default chapter({
       blocks: [
         "categorical-hadrons-intro",
         "lepton-number-categorical",
+        "lepton-number-additive",
+        "lepton-number-additive-proof",
         "gluon-stabiliser-ledger",
         "gluon-candidate-trace-order",
         "gluon-candidate-trace-order-proof",

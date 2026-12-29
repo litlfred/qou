@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/lepton-number-additive",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/lepton-number-additive"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4f1a3dc2706e",
+          "ts": "2e44f5a90893",
+          "lean": "5abbe431aefc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f66ec2a6e9452b385f1e46043c574852090ec439",
+        "evidence": "Read the proposition page, the proof page and the Lean sibling of def:lepton-number-categorical term by term. Item 1 = leptonNumber_add and leptonNumber_bar (with leptonCharge_bar); item 2 = leptonNumber_beta (hadrons are Particle.other, one lepton l and one antilepton l' of any kinds) and leptonNumber_emit; item 3 = leptonNumber_path (induction on the number of steps). lean -DautoImplicit=false exit 0; axioms: propext, Quot.sound.",
+        "notes": "Author's own reading; no second reader yet."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "field_hash": {
+          "md": "4f1a3dc2706e",
+          "ts": "2e44f5a90893",
+          "lean": "5abbe431aefc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f66ec2a6e9452b385f1e46043c574852090ec439",
+        "evidence": "Read the proposition page, the proof page and the Lean sibling of def:lepton-number-categorical term by term. Item 1 = leptonNumber_add and leptonNumber_bar (with leptonCharge_bar); item 2 = leptonNumber_beta (hadrons are Particle.other, one lepton l and one antilepton l' of any kinds) and leptonNumber_emit; item 3 = leptonNumber_path (induction on the number of steps). lean -DautoImplicit=false exit 0; axioms: propext, Quot.sound.",
+        "notes": "Author's own reading; no second reader yet."
+      }
+    ]
+  }
+}

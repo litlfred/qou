@@ -15,6 +15,7 @@
   "title": "Conservation, $\\mathbb{Z}$-grading, and the $\\chi = -6$ constraint on lepton number",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-lepton-number-categorical",
+    "papers/quantum-observable-universe/blocks/prop-lepton-number-additive",
     "papers/quantum-observable-universe/blocks/def-beta-decay-skein",
     "papers/quantum-observable-universe/blocks/prop-torus-knot-generators",
     "papers/quantum-observable-universe/blocks/prop-even-strand-generation"

@@ -441,13 +441,6 @@
   "reason": "the Casimir element does not depend on the basis that writes it",
   "verdict": "sound"
  },
- "def:lepton-number-categorical": {
-  "counts": {
-   "normal-form": 2
-  },
-  "reason": "counts the steps of a chosen sequence of crossing changes on a normal form",
-  "verdict": "depends"
- },
  "def:local-cohomology-group": {
   "counts": {
    "chart": 1

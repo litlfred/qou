@@ -1,6 +1,6 @@
 The categorical :refterm[lepton number]{#lepton-number-categorical} has several structural properties.
 
-Each :refterm[beta decay]{#beta-decay-skein} applies the Skein relation at one crossing. This produces a smoothing $L_0^{\pm}$. It contains exactly one lepton–antilepton pair. Lepton number counts these smoothings.
+Each :refterm[beta decay]{#beta-decay-skein} applies the Skein relation at one crossing. This produces a smoothing $L_0^{\pm}$. It contains exactly one lepton and one antilepton, so it leaves the sum of lepton charges unchanged ([lepton number is additive](#prop:lepton-number-additive)).
 
 Each smoothing $L_0^{\pm}$ contributes:
 - One charged lepton ($e^- = \sigma_0\sigma_1\sigma_0$, or $e^+$, its mirror word with dual strand weights by [antiparticle](#def:antiparticle)) with lepton number $\pm 1$.
@@ -11,7 +11,7 @@ The net lepton number of each $L_0^{\pm}$ pair is zero.
 **Conservation.**
 Lepton number is conserved by construction:
 
-1. Skein smoothings produce lepton pairs with net lepton number $0$. The nuclear sector loses one crossing. Hadrons carry lepton number $0$. The total is $\Delta L = 0$.
+1. Skein smoothings produce lepton pairs with net lepton number $0$ ([item 2](#prop:lepton-number-additive)). The nuclear sector loses one crossing. Hadrons carry lepton number $0$. The total is $\Delta L = 0$.
 2. Gröbner–Shirshov re-reduction acts within the Iwahori–Hecke algebra. It produces no smoothings. The total is $\Delta L = 0$.
 3. Markov moves change the braid representative but not the :refterm[link type]{#link-type}. The total is $\Delta L = 0$.
 

@@ -12,17 +12,17 @@
   ],
   "label": "def:lepton-number-categorical",
   "kind": "definition",
-  "title": "Categorical Lepton Number",
+  "title": "Lepton number",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-beta-decay-skein"
+    "papers/quantum-observable-universe/blocks/def-lepton",
+    "papers/quantum-observable-universe/blocks/def-antiparticle"
   ],
   "tags": [
     "lepton-number",
-    "skein-relation",
-    "smoothing",
     "conservation-law",
     "categorical",
-    "weak-force"
+    "weak-force",
+    "coordinate-free"
   ],
   "defines": [
     "lepton-number-categorical"

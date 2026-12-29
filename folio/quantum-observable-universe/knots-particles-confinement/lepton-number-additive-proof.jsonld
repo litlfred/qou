@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-lepton-number-additive",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:lepton-number-additive",
+  "kind": "proof",
+  "title": "Proof that lepton number is additive and is kept by beta decay",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-lepton-number-additive",
+    "papers/quantum-observable-universe/blocks/def-lepton-number-categorical",
+    "papers/quantum-observable-universe/blocks/def-antiparticle",
+    "papers/quantum-observable-universe/blocks/def-beta-decay-skein"
+  ],
+  "text": "lepton-number-additive-proof.md",
+  "provenance": "authored"
+}

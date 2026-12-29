@@ -196,9 +196,6 @@
  "def:kz-connection-sl2": {
   "basis": 1
  },
- "def:lepton-number-categorical": {
-  "normal-form": 2
- },
  "def:local-cohomology-group": {
   "chart": 1
  },
