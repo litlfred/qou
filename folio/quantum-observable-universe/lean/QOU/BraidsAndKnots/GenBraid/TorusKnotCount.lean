@@ -98,7 +98,7 @@ theorem ncard_torusTypes (N : ℕ) : (torusTypes N).Finite ∧ (torusTypes N).nc
   rw [torusTypes_eq]
   have hf := (pairs N).finite_toSet.image fun x : ℕ × ℕ => torusType x.1 x.2
   refine ⟨hf.insert _, ?_⟩
-  rw [Set.ncard_insert_of_notMem ?_ hf, Set.ncard_image_of_injOn ?_, Set.ncard_coe_finset]
+  rw [Set.ncard_insert_of_notMem ?_ hf, Set.InjOn.ncard_image ?_, Set.ncard_coe_finset]
   · rintro ⟨m, n⟩ h ⟨m', n'⟩ h' e
     obtain ⟨h1, h2, h3, -⟩ := mem_pairs.1 h
     obtain ⟨h1', h2', h3', -⟩ := mem_pairs.1 h'

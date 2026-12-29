@@ -45,8 +45,8 @@ theorem strandMap_comp {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) :
     ∀ n : ℕ, strandMap (f ≫ g) n = strandMap f n ≫ strandMap g n
   | 0 => (Category.comp_id _).symm
   | n + 1 => by
-      rw [strandMap_succ, strandMap_succ, strandMap_succ, strandMap_comp f g n,
-        tensorHom_comp_tensorHom]
+      rw [strandMap_succ, strandMap_succ, strandMap_succ, strandMap_comp f g n]
+      exact (tensorHom_comp_tensorHom _ _ _ _).symm
 
 section Braided
 
@@ -75,7 +75,7 @@ theorem cross_natural {X Y : C} (f : X ⟶ Y) : ∀ (n : ℕ) (i : Fin n),
 
 /-- **`f^{⊗(n+1)}` intertwines the actions of every braid.** -/
 theorem braidAut_natural {X Y : C} (f : X ⟶ Y) (n : ℕ) (b : BraidGroup n) :
-    (braidAut X n b).hom ≫ strandMap f (n + 1) = strandMap f (n + 1) ≫ (braidAut Y n b).hom := by
+    (braidAut X n b).asIso.hom ≫ strandMap f (n + 1) = strandMap f (n + 1) ≫ (braidAut Y n b).asIso.hom := by
   have hb : b ∈ Subgroup.closure (Set.range (σ : Fin n → BraidGroup n)) := by
     have := PresentedGroup.closure_range_of (braidRelators n)
     exact this ▸ Subgroup.mem_top b
@@ -89,18 +89,18 @@ theorem braidAut_natural {X Y : C} (f : X ⟶ Y) (n : ℕ) (b : BraidGroup n) :
     exact (Category.id_comp _).trans (Category.comp_id _).symm
   | mul a b _ _ ha hb =>
     rw [map_mul, map_mul]
-    change ((braidAut X n b).hom ≫ (braidAut X n a).hom) ≫ _ =
-      _ ≫ (braidAut Y n b).hom ≫ (braidAut Y n a).hom
+    change ((braidAut X n b).asIso.hom ≫ (braidAut X n a).asIso.hom) ≫ _ =
+      _ ≫ (braidAut Y n b).asIso.hom ≫ (braidAut Y n a).asIso.hom
     rw [Category.assoc, ha, ← Category.assoc, hb, Category.assoc]
   | inv a _ ha =>
     rw [map_inv, map_inv]
-    change (braidAut X n a).inv ≫ _ = _ ≫ (braidAut Y n a).inv
+    change (braidAut X n a).asIso.inv ≫ _ = _ ≫ (braidAut Y n a).asIso.inv
     rw [Iso.inv_comp_eq, ← Category.assoc, ha, Category.assoc, Iso.hom_inv_id, Category.comp_id]
 
 theorem braidAut_retract {X Y : C} (l : X ⟶ Y) (r : Y ⟶ X) (h : l ≫ r = 𝟙 X) (n : ℕ)
     (b : BraidGroup n) :
     strandMap l (n + 1) ≫ strandMap r (n + 1) = 𝟙 _ ∧
-      (braidAut X n b).hom = strandMap l (n + 1) ≫ (braidAut Y n b).hom ≫ strandMap r (n + 1) := by
+      (braidAut X n b).asIso.hom = strandMap l (n + 1) ≫ (braidAut Y n b).asIso.hom ≫ strandMap r (n + 1) := by
   have h1 : strandMap l (n + 1) ≫ strandMap r (n + 1) = 𝟙 _ := by
     rw [← strandMap_comp, h, strandMap_id]
   refine ⟨h1, ?_⟩
@@ -130,7 +130,7 @@ theorem jointly_epi [∀ W : C, PreservesColimit F (tensorLeft W)]
       rw [whiskerLeft_id] at this
       exact (Category.id_comp g).symm.trans (this.trans (Category.id_comp h))
   | n + 1, W, Z, g, h, H => by
-      rw [← cancel_epi (α_ W c.pt (strandPow c.pt n)).hom]
+      refine (cancel_epi (α_ W c.pt (strandPow c.pt n)).hom).1 ?_
       have hc' := isColimitOfPreserves (tensorRight (strandPow c.pt n))
         (isColimitOfPreserves (tensorLeft W) hc)
       refine hc'.hom_ext fun i => ?_
@@ -147,11 +147,18 @@ theorem jointly_epi [∀ W : C, PreservesColimit F (tensorLeft W)]
               strandMap (F.map (IsFiltered.rightToMax i j)) n) ≫
             W ◁ strandMap (leg c (IsFiltered.max i j)) (n + 1) =
             W ◁ (leg c i ⊗ₘ strandMap (leg c j) n) := by
-          rw [← whiskerLeft_comp, strandMap_succ, tensorHom_comp_tensorHom, ← strandMap_comp,
-            map_leg, map_leg]
-        rw [reassoc_of% e, tensorHom_def', whiskerLeft_comp]
-        simp
-      rw [key g, key h, H]
+          erw [← whiskerLeft_comp, strandMap_succ, tensorHom_comp_tensorHom, ← strandMap_comp,
+            map_leg, map_leg]; rfl
+        have e2 : (W ⊗ F.obj i) ◁ strandMap (leg c j) n ≫ (W ◁ leg c i) ▷ strandPow c.pt n ≫
+            (α_ W c.pt (strandPow c.pt n)).hom =
+            (α_ W (F.obj i) (strandPow (F.obj j) n)).hom ≫
+              W ◁ (leg c i ⊗ₘ strandMap (leg c j) n) := by
+          rw [tensorHom_def', whiskerLeft_comp, associator_naturality_middle,
+            ← Category.assoc, associator_naturality_right, Category.assoc]
+        erw [reassoc_of% e]
+        exact (reassoc_of% e2) g
+      rw [key g, key h]
+      exact congrArg _ (congrArg _ (H _))
 
 /-- A morphism out of `A^{⊗n}` is determined by its composites with the maps from the
 `X_j^{⊗n}`. -/
@@ -188,20 +195,20 @@ category.
 theorem braid_lifting_every_item [BraidedCategory C] {R : Type*} [CommRing R] :
     (∀ {X Y : C} (f : X ⟶ Y), (β_ X X).hom ≫ (f ⊗ₘ f) = (f ⊗ₘ f) ≫ (β_ Y Y).hom) ∧
     (∀ {X Y : C} (f : X ⟶ Y) (n : ℕ) (b : BraidGroup n),
-      (braidAut X n b).hom ≫ strandMap f (n + 1) = strandMap f (n + 1) ≫ (braidAut Y n b).hom) ∧
+      (braidAut X n b).asIso.hom ≫ strandMap f (n + 1) = strandMap f (n + 1) ≫ (braidAut Y n b).asIso.hom) ∧
     (∀ {X Y : C} (l : X ⟶ Y) (r : Y ⟶ X), l ≫ r = 𝟙 X → ∀ (n : ℕ) (b : BraidGroup n),
       strandMap l (n + 1) ≫ strandMap r (n + 1) = 𝟙 _ ∧
-        (braidAut X n b).hom =
-          strandMap l (n + 1) ≫ (braidAut Y n b).hom ≫ strandMap r (n + 1)) ∧
+        (braidAut X n b).asIso.hom =
+          strandMap l (n + 1) ≫ (braidAut Y n b).asIso.hom ≫ strandMap r (n + 1)) ∧
     (∀ {J : Type} [SmallCategory J] {F : J ⥤ C} (c : Cocone F), IsColimit c →
       (∀ (j : J) (n : ℕ) (b : BraidGroup n),
-        (braidAut (F.obj j) n b).hom ≫ strandMap (leg c j) (n + 1) =
-          strandMap (leg c j) (n + 1) ≫ (braidAut c.pt n b).hom) ∧
+        (braidAut (F.obj j) n b).asIso.hom ≫ strandMap (leg c j) (n + 1) =
+          strandMap (leg c j) (n + 1) ≫ (braidAut c.pt n b).asIso.hom) ∧
       (IsFiltered J → (∀ W : C, PreservesColimitsOfShape J (tensorLeft W)) →
         (∀ W : C, PreservesColimitsOfShape J (tensorRight W)) →
         ∀ (n : ℕ) (b : BraidGroup n) (φ : strandPow c.pt (n + 1) ⟶ strandPow c.pt (n + 1)),
-          (∀ j, (braidAut (F.obj j) n b).hom ≫ strandMap (leg c j) (n + 1) =
-            strandMap (leg c j) (n + 1) ≫ φ) → φ = (braidAut c.pt n b).hom)) ∧
+          (∀ j, (braidAut (F.obj j) n b).asIso.hom ≫ strandMap (leg c j) (n + 1) =
+            strandMap (leg c j) (n + 1) ≫ φ) → φ = (braidAut c.pt n b).asIso.hom)) ∧
     ∀ (J : Type) [SmallCategory J] (W : ModuleCat R),
       PreservesColimitsOfShape J (tensorLeft W) ∧ PreservesColimitsOfShape J (tensorRight W) :=
   ⟨fun f => (BraidedCategory.braiding_naturality f f).symm, braidAut_natural, braidAut_retract,

@@ -46,20 +46,20 @@ theorem slN_framing_every_item {R : Type u} [CommRing R] (q : Rˣ) (m : ℕ) :
     -- item 5: the pure braid of `V` around `Λ^N V`
     (∀ c r : R, (∀ v : P R (m + 1) (m + 2),
         ((crossing (n := m + 1) (q : R) (↑q⁻¹ : R) q.mul_inv).heckeAction (m + 1)
-          (around (fun i => c • sg (q : R) (↑q⁻¹ : R) (m + 1) i) (m + 1))).hom
+          (around (fun i => c • sg (q : R) (↑q⁻¹ : R) (m + 1) i) (m + 1))).asHom.hom
         (((crossing (n := m + 1) (q : R) (↑q⁻¹ : R) q.mul_inv).heckeAction (m + 1)
-          (heckeIncl R (q : R) (↑q⁻¹ : R) m (antisymm (q : R) (↑q⁻¹ : R) m))).hom v)
+          (heckeIncl R (q : R) (↑q⁻¹ : R) m (antisymm (q : R) (↑q⁻¹ : R) m))).asHom.hom v)
         = r • ((crossing (n := m + 1) (q : R) (↑q⁻¹ : R) q.mul_inv).heckeAction (m + 1)
-          (heckeIncl R (q : R) (↑q⁻¹ : R) m (antisymm (q : R) (↑q⁻¹ : R) m))).hom v) ↔
+          (heckeIncl R (q : R) (↑q⁻¹ : R) m (antisymm (q : R) (↑q⁻¹ : R) m))).asHom.hom v) ↔
       r = c ^ (2 * (m + 1)) * (q : R) ^ 2) ∧
     ∀ [LinearOrder R] [IsStrictOrderedRing R] (c x : R), 0 < c → 0 < x → x ^ (m + 1) = q →
       ((∀ v : P R (m + 1) (m + 2),
         ((crossing (n := m + 1) (q : R) (↑q⁻¹ : R) q.mul_inv).heckeAction (m + 1)
-          (around (fun i => c • sg (q : R) (↑q⁻¹ : R) (m + 1) i) (m + 1))).hom
+          (around (fun i => c • sg (q : R) (↑q⁻¹ : R) (m + 1) i) (m + 1))).asHom.hom
         (((crossing (n := m + 1) (q : R) (↑q⁻¹ : R) q.mul_inv).heckeAction (m + 1)
-          (heckeIncl R (q : R) (↑q⁻¹ : R) m (antisymm (q : R) (↑q⁻¹ : R) m))).hom v)
+          (heckeIncl R (q : R) (↑q⁻¹ : R) m (antisymm (q : R) (↑q⁻¹ : R) m))).asHom.hom v)
         = ((crossing (n := m + 1) (q : R) (↑q⁻¹ : R) q.mul_inv).heckeAction (m + 1)
-          (heckeIncl R (q : R) (↑q⁻¹ : R) m (antisymm (q : R) (↑q⁻¹ : R) m))).hom v) ↔ c * x = 1) := by
+          (heckeIncl R (q : R) (↑q⁻¹ : R) m (antisymm (q : R) (↑q⁻¹ : R) m))).asHom.hom v) ↔ c * x = 1) := by
   refine ⟨fun hu => ?_, fun ν half cS cA CF hν h2 hS hA hF => ?_, fun x hx i j => ?_,
     fun c r => monodromy_eq_iff q.mul_inv m c r,
     fun c x hc hx hq => forced_framing_eq_inv q.mul_inv m hc hx hq⟩

@@ -332,7 +332,7 @@ theorem exists_dual_equiv (h : nOf hook = 3) :
   rw [hookEquiv_equivariant, hF, hF]
   show ∑ i, x (g⁻¹ i) * (hookEquiv R h y).1 i = ∑ i, x i * (hookEquiv R h y).1 ((g⁻¹)⁻¹ i)
   rw [inv_inv, ← Equiv.sum_comp g]
-  exact Finset.sum_congr rfl fun i _ => by rw [Perm.inv_apply_self]
+  exact Finset.sum_congr rfl fun i _ => by rw [Perm.inv_def, Equiv.symm_apply_apply]
 
 /-- Modulo `3` the module `S^(2,1)` contains the invariant vector `(1,1,1) = (1,1,-2)`, and it is
 not zero there unless `3` is invertible. -/

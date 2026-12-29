@@ -1,3 +1,4 @@
+import Mathlib.GroupTheory.Commutator.Basic
 import QOU.MassTheory.Backing.PhotonVertexLieInvisible
 import HeckeTemperleyLieb.MalcevQuillenAndJucysMurphyDeformation
 
@@ -15,7 +16,13 @@ set_option autoImplicit false
 namespace HeckeTemperleyLieb.PhotonVertexAugmentation
 
 open HeckeTemperleyLieb.MalcevQuillenAndJucysMurphy QOU.MathlibExt.Braid
-open QOU.MassTheory.Backing.PhotonVertexLieInvisible
+open QOU.MassTheory.Backing.PhotonVertexLieInvisible Subgroup
+open scoped commutatorElement
+
+/-- `lowerCentralSeries G n`: the lower central series of `G` (Mathlib 4.35 spells it
+`(⊤ : Subgroup G).lowerCentralSeries n`; this keeps the earlier spelling). -/
+local macro "lowerCentralSeries " G:term:max n:term:max : term =>
+  `(Subgroup.lowerCentralSeries (⊤ : Subgroup $G) $n)
 
 universe u v
 
@@ -48,7 +55,7 @@ theorem of_sub_one_mem_pow (R : Type u) [CommRing R] {G : Type v} [Group G] (n :
     exact of_sub_one_mem_augIdeal R G g
   | succ n ih =>
     have h : lowerCentralSeries G (n + 1) ≤ congruence R G (augIdeal R G ^ (n + 1 + 1)) := by
-      rw [lowerCentralSeries_succ, Subgroup.closure_le]
+      rw [Subgroup.lowerCentralSeries_succ, Subgroup.commutator_def, Subgroup.closure_le]
       rintro _ ⟨g, hg, h, -, rfl⟩
       have h1 := ih g hg
       have h2 := of_sub_one_mem_augIdeal R G h
@@ -69,7 +76,7 @@ theorem of_sub_one_mem_pow (R : Type u) [CommRing R] {G : Type v} [Group G] (n :
         rw [map_mul _ g h, map_mul _ h g]
         noncomm_ring
       show _ ∈ augIdeal R G ^ (n + 1 + 1)
-      rw [e]
+      rw [commutatorElement_def, e]
       refine Ideal.mul_mem_right _ _ (Ideal.sub_mem _ ?_ ?_)
       · rw [Submodule.pow_succ]; exact Ideal.mul_mem_mul h1 h2
       · rw [Ideal.IsTwoSided.pow_succ]; exact Ideal.mul_mem_mul h2 h1
@@ -88,7 +95,7 @@ theorem lcs_eq_ker_writhe (n : ℕ) :
       exact (lcs_one_eq_two_of_braid braid3_rel braid3_closure).symm
   rw [hstep]
   refine le_antisymm ?_ fun g hg => ?_
-  · rw [lowerCentralSeries_one]
+  · rw [Subgroup.top_lowerCentralSeries_one]
     exact Abelianization.commutator_subset_ker _
   · set N := lowerCentralSeries (BraidGroup 2) 1
     have h01 : (QuotientGroup.mk' N) (σ 0) = QuotientGroup.mk' N (σ 1) := by
@@ -97,7 +104,7 @@ theorem lcs_eq_ker_writhe (n : ℕ) :
         rw [← commutatorElement_eq_one_iff_commute, ← map_commutatorElement, QuotientGroup.mk'_apply,
           QuotientGroup.eq_one_iff]
         show _ ∈ lowerCentralSeries (BraidGroup 2) 1
-        rw [lowerCentralSeries_one, commutator_def]
+        rw [Subgroup.top_lowerCentralSeries_one, commutator_def]
         exact Subgroup.commutator_mem_commutator (Subgroup.mem_top _) (Subgroup.mem_top _)
       simp only [map_mul] at hr
       rw [hc.eq, mul_assoc, mul_assoc] at hr
@@ -146,12 +153,12 @@ theorem photon_vertex_lie_invisible_every_item :
       fun {H} _ _ f g => ?_⟩,
     fun {R} _ a b c => ?_⟩
   · rw [map_zpow, exponentSum_σ, ← ofAdd_zsmul, smul_eq_mul, mul_one, ofAdd_toAdd]
-  · obtain ⟨n, hn⟩ := nilpotent_iff_lowerCentralSeries.1 (inferInstanceAs (Group.IsNilpotent H))
+  · obtain ⟨n, hn⟩ := (nilpotent_iff_lowerCentralSeries (G := H)).1 inferInstance
     have hk : ∀ x ∈ (exponentSum 2).ker, f x = 1 := fun x hx => by
       rw [← lcs_eq_ker_writhe n] at hx
       have h1 : f x ∈ lowerCentralSeries H (n + 1) :=
         lowerCentralSeries.map f (n + 1) (Subgroup.mem_map_of_mem f hx)
-      have h2 := lowerCentralSeries_antitone (Nat.le_succ n) h1
+      have h2 := lowerCentralSeries_antitone ⊤ (Nat.le_succ n) h1
       rwa [hn, Subgroup.mem_bot] at h2
     have h := hk (g * (σ 0 ^ Multiplicative.toAdd (exponentSum 2 g))⁻¹) (by
       rw [MonoidHom.mem_ker, map_mul, map_inv, map_zpow, exponentSum_σ, ← ofAdd_zsmul, smul_eq_mul, mul_one,
