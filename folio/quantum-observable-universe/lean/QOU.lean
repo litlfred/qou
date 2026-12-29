@@ -1350,6 +1350,7 @@ import MathlibExt.LineHomology
 import MathlibExt.LineStabilizer
 import MathlibExt.ManyUnits
 import MathlibExt.StableBlochMap
+import MathlibExt.StrandRootOfQ
 import MathlibExt.SuslinTheorem
 import MathlibExt.LinIndepScalarMember
 import MathlibExt.PrimitiveDecomposable

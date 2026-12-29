@@ -1,8 +1,8 @@
-The Skein relation assigns positive crossings a weight of $q$ and negative crossings a weight of $q^{-1}$:
+A positive crossing $\sigma$ carries the weight $q$, its symmetric eigenvalue, and a negative crossing $\sigma^{-1}$ carries the weight $q^{-1}$. The Skein relation is $\sigma - \sigma^{-1} = q - q^{-1}$:
 
 $$
-  q  L_+ -  q^{-1} L_-
-  =  (q^{1/2} - q^{-1/2}) L_0.
+  L_+ - L_-
+  =  (q - q^{-1}) L_0.
 $$
 
 For $q > 1$, the per-crossing repulsive Coulomb correction relative to a mixed-charge baseline evaluates to:

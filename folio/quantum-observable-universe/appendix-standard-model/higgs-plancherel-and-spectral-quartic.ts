@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:higgs-plancherel-and-spectral-quartic",
   title:
-    "Pre-fibre spin-one Plancherel Higgs ratio, spectral quartic trace, and near-critical boundary lock",
+    "Identities for the quantum integer $[3]_q$, equal-entry power sums, a seven-term Lagrange identity, and a cleared quadratic relation",
   lean: {
     ref: "qou:QOU.StandardModel.HiggsPlancherelAndSpectralTrace.higgs_plancherel_and_spectral_quartic_package",
     validation: "leanok",
@@ -39,6 +39,7 @@ export default theorem({
     requires: ["mpmath", "sympy"],
   },
   authorNotes: [
+    { kind: "caveat", date: "2026-12-29", body: "Retitled and restated to its mathematical content (RT-3 rank 3, owner card 2026-12-29; bean qou-da6d). The Lean `higgs_plancherel_and_spectral_quartic_package` proves ring identities in a commutative ring with $q q^{-1} = 1$; the Higgs, colour, Yukawa and spectral-action names are now a reading after the statement. The label and the Lean declaration names are kept; the class `HiggsPlancherelAndCriticalityClass` is not used by the package." },
     { kind: "note", date: "2026-12-11", body: "Owner card 2026-12-11, verbatim \"Extend the Dec 7 rule to all\": the cited Lean is restated symbolic in q (and in the masses); its q0-window, decimal-q0 and measured-mass enclosures are retired to fsh-guts (retired-lean/q0-windows-2026-12-11). The evaluation at q_0 stays in prose (Evaluation at q0), with no Lean." },
     {
       kind: "status",

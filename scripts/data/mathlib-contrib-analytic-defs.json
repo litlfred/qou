@@ -1,0 +1,60 @@
+{
+ "QOU/Transcendental/MathlibExt/CauchyHeine/Defs.lean": [
+  "Complex.CauchyHeine.Sectors",
+  "Complex.CauchyHeine.dom",
+  "Complex.CauchyHeine.sectorBdry",
+  "Complex.CauchyHeine.bdry"
+ ],
+ "QOU/Transcendental/MathlibExt/ChartCellNhds.lean": [
+  "MathlibExt.ChartCellNhds.chartCells"
+ ],
+ "QOU/Transcendental/MathlibExt/ConvergentSeries/Conv.lean": [
+  "ConvergentSeries.Conv"
+ ],
+ "QOU/Transcendental/MathlibExt/FibreRestrictTrivial.lean": [
+  "MathlibExt.FibreRestrictTrivial.restrict"
+ ],
+ "QOU/Transcendental/MathlibExt/LevyContinuity/TrigPolyApprox.lean": [
+  "TrigPoly.eval"
+ ],
+ "QOU/Transcendental/MathlibExt/OsgoodLemma/Defs.lean": [
+  "Complex.CircleParam",
+  "Complex.isFiniteMeasure_circleParam",
+  "Complex.isFiniteMeasure_circleParam_prod",
+  "Complex.circleKernel",
+  "Complex.torusPairing"
+ ],
+ "QOU/Transcendental/MathlibExt/PathGeneration/UnitIntervalSeg.lean": [
+  "unitInterval.seg"
+ ],
+ "QOU/Transcendental/MathlibExt/PoincareSphere/RootOfUnity.lean": [
+  "MathlibExt.PoincareSphere.root"
+ ],
+ "QOU/Transcendental/MathlibExt/PuncturedSphere.lean": [
+  "MathlibExt.PuncturedSphere.radial",
+  "MathlibExt.PuncturedSphere.incl",
+  "MathlibExt.PuncturedSphere.homotopyEquiv"
+ ],
+ "QOU/Transcendental/MathlibExt/RamanujanMaster/Defs.lean": [
+  "Complex.RamanujanMaster.Admissible",
+  "Complex.RamanujanMaster.angle",
+  "Complex.RamanujanMaster.R",
+  "Complex.RamanujanMaster.cG",
+  "Complex.RamanujanMaster.M"
+ ],
+ "QOU/Transcendental/MathlibExt/ResidueTheorem/PrincipalPart.lean": [
+  "Complex.ResidueTheorem.IsResidue"
+ ],
+ "QOU/Transcendental/MathlibExt/StarConvexRadial.lean": [
+  "MathlibExt.StarConvexRadial.scale",
+  "MathlibExt.StarConvexRadial.ray",
+  "MathlibExt.StarConvexRadial.complEquiv"
+ ],
+ "QOU/Transcendental/MathlibExt/TypeThree/Transport.lean": [
+  "TypeThree.Eig",
+  "TypeThree.IsProj",
+  "TypeThree.IsPair",
+  "TypeThree.Indep",
+  "TypeThree.IsFamily"
+ ]
+}

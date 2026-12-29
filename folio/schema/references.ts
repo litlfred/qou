@@ -5105,6 +5105,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "frenkel1957" },
   { id: "milnor1994" },
   { id: "demazure1974" },
+  // 2026-12-29: dangling Lean -- Ref: keys batch 4 (check-citation-keys.py), bean qou-m8gh.
+  { id: "livingston-moore-knotinfo" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
