@@ -29,3 +29,27 @@ Every term on the right is given by section 1. The shift of the inverse strength
 `dP/dt = -(⟨a²Q⟩ - ⟨a²⟩⟨Q⟩)` (Lean: `response_deriv`). Repeating this (by hand), the `n`th derivative is `(-1)^n κ_t(a²; Q, …, Q)`, the joint cumulant with `n` copies of `Q`, for the weights `c_j exp(-tQ_j)/Z(t)`. So
 
     P(t) - Σ_{m<n} p_m t^m = ((-t)^n / (n-1)!) ∫₀¹ (1-u)^(n-1) κ_{ut}(a²; Q, …, Q) du.
+
+The slope is proved in Lean. The step to every `n` is by hand and is an open item.
+
+## 4. Volume
+
+- **The averaged weight:** no. `Q_j^n` grows like a power of the volume, and so does the error.
+- **The ratio formula:** the exact right side is as uniform as the response itself, but taking absolute values term by term is not. For `N` independent copies of the 3x3 lattice, with the background in one of them, the response does not change, while the size bound (n = 2, t = 0.1, relative to P(0)) grows: 2.29e-3, 2.95e-3, 3.63e-3 for N = 1, 2, 3.
+- **The cumulant formula:** independent parts drop out exactly, since a joint cumulant of independent variables is zero. This is the form in which to look for a uniform bound.
+- **What is proved.** For n = 1 and spinless strands, with one-loop value `X`: `-X ≤ P - X ≤ 0` in every volume (upper side in Lean, PR 21611).
+- **Open.** For n ≥ 2 a bound on the cumulant uniform in the volume. Independence is exact only for separate parts; the photon has long range and couples all of them, so a linked-cluster estimate is needed.
+
+## 5. Test on exactly solved lattices
+
+Rules: `computations/probes/fine_structure_bound/error-formula-rules.md`, written before the run. Spin 1/2, 3x3 square and 2x2x2 cube, t = 0.1, 1, 5, n = 1 to 5: 30 cases.
+
+- Double precision (`error_formula_check.py`): 29 of 30 pass the 1e-9 rule. **One misses:** the cube at t = 0.1, n = 5, relative difference 4e-8. The error there is 7e-9 of P(0), so the difference is about 3e-16 of P(0), the rounding level of the subtraction.
+- Checked afterwards with 50 digits and the same weights (`error_formula_highprec.py`, ratio formula only): all 30 agree, the worst relative difference being below 1e-42.
+- The cumulant formula was compared for n = 1, 2, 3 in double precision and passes in all 18 cases.
+
+At t = 5 the error after n orders is as large as the response or larger, for n = 2 to 5 on both lattices: more orders do not help there.
+
+## 6. Limits
+
+Finite lattices, bare gap fixed, one charged strand, a Gaussian photon added. No measured value enters, and nothing here is a statement about the value of α.
