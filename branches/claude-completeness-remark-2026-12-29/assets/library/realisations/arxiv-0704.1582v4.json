@@ -1,0 +1,146 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-0704.1582v4",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-0704.1582v4#theorem:4.3",
+   "kind": "theorem",
+   "number": "4.3",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CompactQuantumGroup.coamenable_tfae",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/Kesten/CoamenableCriteria.lean",
+      "line": 53
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MathlibExt.Kesten.CoamenableCriteria",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.Kesten.CoamenableCriteria/MathlibExt.CompactQuantumGroup.coamenable_tfae",
+     "description": {
+      "layer": "L2",
+      "text": "**Kyed, Theorem 4.3.** Coamenability of a compact quantum group with C*-algebra `B`: the counit\nextends to the reduced C*-algebra; the Haar state is faithful on `B` and the counit is bounded on\n`B`; the universal and the reduced C*-algebra agree. For a compact matrix quantum group also: the\ndimension of the fundamental corepresentation is in the spectrum of the real part of its character."
+     },
+     "usedBy": []
+    }
+   ],
+   "section": "§4",
+   "excerpt": {
+    "text": "For a compact quantum group these are equivalent: it is coamenable (the counit extends to the reduced C*-algebra); the Haar state is faithful and the counit is bounded; the map from the universal to the reduced C*-algebra is an isomorphism. For a compact matrix quantum group also: the dimension of the fundamental corepresentation is in the spectrum of the real part of its character.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-0704.1582v4#theorem:4.4",
+   "kind": "theorem",
+   "number": "4.4",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CompactQuantumGroup.isCoamenable_iff_mem_spectrum",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/Kesten/CoamenableSpectrum.lean",
+      "line": 50
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MathlibExt.Kesten.CoamenableSpectrum",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.Kesten.CoamenableSpectrum/MathlibExt.CompactQuantumGroup.isCoamenable_iff_mem_spectrum",
+     "description": {
+      "layer": "L2",
+      "text": "**Kyed, Theorem 4.4**, with the equivalent condition that the full and the reduced norm agree\n(Theorem 4.3, (i) and (iii)). A compact quantum group is coamenable if and only if, for every\nfinite-dimensional unitary corepresentation `u`, its dimension is in the spectrum of `Re χ(u)` in\nthe reduced C*-algebra."
+     },
+     "usedBy": []
+    }
+   ],
+   "section": "§4",
+   "excerpt": {
+    "text": "A compact quantum group is coamenable if and only if, for every finite-dimensional unitary corepresentation, its dimension is in the spectrum of the real part of its character in the reduced C*-algebra.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-0704.1582v4#theorem:4.3",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "4.3",
+    "lean": [
+     {
+      "name": "MathlibExt.CompactQuantumGroup.coamenable_tfae",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.Kesten.CoamenableCriteria/MathlibExt.CompactQuantumGroup.coamenable_tfae"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-0704.1582v4#theorem:4.4",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "4.4",
+    "lean": [
+     {
+      "name": "MathlibExt.CompactQuantumGroup.isCoamenable_iff_mem_spectrum",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.Kesten.CoamenableSpectrum/MathlibExt.CompactQuantumGroup.isCoamenable_iff_mem_spectrum"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "proved": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 15,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/Kesten",
+     "files": 9,
+     "href": "https://github.com/litlfred/qou/tree/ae772fc895811cc1ddf5b46be4188e8e4a3cc4fb/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/Kesten"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/ae772fc895811cc1ddf5b46be4188e8e4a3cc4fb/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/CompactQuantum",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/ae772fc895811cc1ddf5b46be4188e8e4a3cc4fb/folio/quantum-observable-universe/lean/MathlibExt/CompactQuantum"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/ae772fc895811cc1ddf5b46be4188e8e4a3cc4fb/folio/quantum-observable-universe/lean/QOU/Core"
+    },
+    {
+     "path": "folio/quantum-observable-universe/quantum-observable-universes",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/ae772fc895811cc1ddf5b46be4188e8e4a3cc4fb/folio/quantum-observable-universe/quantum-observable-universes"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "$L^2$-Betti numbers of coamenable quantum groups",
+  "reference": "kyed2008",
+  "authors": [
+   "David Kyed"
+  ],
+  "issued": "2008",
+  "url": "https://arxiv.org/abs/0704.1582"
+ }
+}

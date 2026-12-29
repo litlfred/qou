@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:standard-part-of-universe</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-standard-part-of-universe",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:standard-part-of-universe",
+  "kind": "proposition",
+  "title": "The standard part of a surreal universe",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quantum-observable-universe-exists",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-standard-part-functor",
+    "papers/quantum-observable-universe/blocks/prop-infinitesimal-relaxations-collapse"
+  ],
+  "cites": [
+    "references/robinson1966"
+  ],
+  "tags": [
+    "surreal-numbers",
+    "standard-part",
+    "categorical",
+    "braiding",
+    "chirality"
+  ],
+  "leanRef": "qou:QOU.StandardPartOfUniverse.standard_part_of_universe",
+  "text": "standard-part-of-a-universe.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-standard-part-of-universe/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:standard-part-of-universe</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-standard-part-of-universe</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:standard-part-of-universe">en/quantum-observable-universe/#prop:standard-part-of-universe</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition D.37</span> <strong>The standard part of a surreal universe.</strong> Let <code class="language-math math-inline">\mathbf{No}</code> be the field of surreal numbers and <code class="language-math math-inline">\mathrm{st}</code> the <a href="../../../../../en/quantum-observable-universe/#def:standard-part-functor">standard part</a> of its finite elements. For a unit <code class="language-math math-inline">q</code> of a commutative ring <code class="language-math math-inline">F</code> let <code class="language-math math-inline">M_F(q)</code> be the finite model of the <a href="../../../../../en/quantum-observable-universe/#prop:quantum-observable-universe-exists">existence theorem</a>, with fundamental doublet <code class="language-math math-inline">V</code> and braiding <code class="language-math math-inline">\beta</code>. That model uses an odd prime <code class="language-math math-inline">p</code>; take the same one, for example <code class="language-math math-inline">p = 3</code>, for all rings here. Its formulas make sense for every unit <code class="language-math math-inline">q</code>, and over a field of characteristic <code class="language-math math-inline">0</code> it satisfies the axioms when <code class="language-math math-inline">q^2 \neq 1</code>. Its braiding and twist act on homogeneous vectors by powers of <code class="language-math math-inline">q</code>, and its other structure maps have integer entries in the standard bases. For a finite <code class="language-math math-inline">q \in \mathbf{No}</code> whose standard part <code class="language-math math-inline">r</code> is not <code class="language-math math-inline">0</code>, the <em>standard part</em> of <code class="language-math math-inline">M_{\mathbf{No}}(q)</code> is the model obtained by taking the standard part of every entry.</p>
+<ol>
+<li><em>(Standard part.) The powers <code class="language-math math-inline">q^n</code>, <code class="language-math math-inline">n \in \mathbb{Z}</code>, are finite with <code class="language-math math-inline">\mathrm{st}(q^n) = r^n</code>. So the standard part of <code class="language-math math-inline">M_{\mathbf{No}}(q)</code> is <code class="language-math math-inline">M_{\mathbb{R}}(r)</code>.</em></li>
+<li><em>(Braiding.) Over every commutative ring, <code class="language-math math-inline">\beta_{V,V}^2 = \mathrm{id}</code> exactly when <code class="language-math math-inline">q^2 = 1</code>. In that case <code class="language-math math-inline">\beta_{Y,X} \circ \beta_{X,Y} = \mathrm{id}</code> for any two objects <code class="language-math math-inline">X</code> and <code class="language-math math-inline">Y</code>.</em></li>
+<li><em>(Near <code class="language-math math-inline">q = 1</code> the axioms are lost.) For every infinitesimal <code class="language-math math-inline">\varepsilon \neq 0</code> there is a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> over <code class="language-math math-inline">\mathbf{No}</code> at <code class="language-math math-inline">q = 1 + \varepsilon</code>, namely <code class="language-math math-inline">M_{\mathbf{No}}(1 + \varepsilon)</code>, with <code class="language-math math-inline">\beta_{V,V}^2 \neq \mathrm{id}</code>. Its standard part <code class="language-math math-inline">M_{\mathbb{R}}(1)</code> has a symmetric braiding, so it violates two-strand chirality and is not a quantum observable universe.</em></li>
+<li><em>(Away from <code class="language-math math-inline">q = \pm 1</code> they are kept.) Let <code class="language-math math-inline">r \neq 0</code> be real with <code class="language-math math-inline">r^2 \neq 1</code>. Then <code class="language-math math-inline">M_{\mathbb{R}}(r)</code> is a quantum observable universe over <code class="language-math math-inline">\mathbb{R}</code>. It is the standard part of <code class="language-math math-inline">M_{\mathbf{No}}(r + \delta)</code> for every infinitesimal <code class="language-math math-inline">\delta</code>, and each of these is a quantum observable universe over <code class="language-math math-inline">\mathbf{No}</code>.</em></li>
+</ol>
+<p>"Quantum observable universe" means here one <a href="../../../../../en/quantum-observable-universe/#prop:quantum-observable-universe-exists">with a chosen frame</a>: axioms N0, N1 and W0 to W3 hold, and the frame of the finite model is not universal.</p>
+<p>By part 3 the standard part does not map surreal universes to real ones. The chirality axiom says that two maps are different, and two different maps can have the same standard part. This happens at <code class="language-math math-inline">q = 1 + \varepsilon</code>, the value at which the surreal numbers are meant to replace the limit <code class="language-math math-inline">q \to 1</code>: the limit of the universes exists as a braided category, and it is no longer a universe. In this family only chirality is lost: the proof of the existence theorem uses <code class="language-math math-inline">q^2 \neq 1</code> only for W3 and to know that the ring is not zero, so <code class="language-math math-inline">M_{\mathbb{R}}(1)</code> still satisfies N0, N1 and W0 to W2. In general an axiom that is an equation between maps passes to the standard part, but one that says that something is not zero, or is detected, need not. An axiom relaxed by an infinitesimal error is <a href="../../../../../en/quantum-observable-universe/#prop:infinitesimal-relaxations-collapse">already the strict axiom</a>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/standard-part-of-a-universe.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/standard-part-of-a-universe.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:standard-part-of-universe</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The standard part of a surreal universe</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-quantum-observable-universe-exists</li><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/def-standard-part-functor</li><li>papers/quantum-observable-universe/blocks/prop-infinitesimal-relaxations-collapse</li></ul></dd>
+<dt>cites</dt><dd>references/robinson1966</dd>
+<dt>tags</dt><dd><ul><li>surreal-numbers</li><li>standard-part</li><li>categorical</li><li>braiding</li><li>chirality</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardPartOfUniverse.standard_part_of_universe</dd>
+<dt>text</dt><dd>standard-part-of-a-universe.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
