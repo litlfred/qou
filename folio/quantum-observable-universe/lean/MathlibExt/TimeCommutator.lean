@@ -15,7 +15,8 @@ For a product `m : A ⊗ A ⟶ A` and a generalised element `a : X ⟶ A`, the *
   `[T, ab] = [T, a] b + a [T, b]`.
 * `mul_comp_twist`: `T (a b)` is the product of `T a` and `T b` taken after one meeting.
 * `timeComm_eq_iff`: `[T, a] b = d_T(a) T(b)` for all `a` exactly when the product does not see
-  the meeting. Then `timeDiff_mul` is the twisted Leibniz rule `leibniz_iff`.
+  the meeting. Then `timeDiff_mul` is the Leibniz rule with the turn on the second
+  factor (`timeDiff_mul_of_meeting`).
 
 `commutator_statement` collects the items of `prop:time-commutator`.
 -/
@@ -95,6 +96,15 @@ theorem timeComm_eq_iff [MonoidalPreadditive C] {A : C} (m : A ⊗ A ⟶ A) :
     rw [e, timeComm, sub_left_inj, Category.assoc, h, ← tensorHom_id,
       tensorHom_comp_tensorHom_assoc, Category.id_comp]
 
+/-- When the product does not see the meeting, the product rule is the Leibniz rule with the turn
+on the second factor. -/
+theorem timeDiff_mul_of_meeting [MonoidalPreadditive C] {A : C} (m : A ⊗ A ⟶ A)
+    (h : meeting A A ≫ m = m) {X Y : C} (a : X ⟶ A) (b : Y ⟶ A) :
+    timeDiff ((a ⊗ₘ b) ≫ m)
+      = (timeDiff a ⊗ₘ (b ≫ twist A)) ≫ m + (a ⊗ₘ timeDiff b) ≫ m := by
+  rw [timeDiff_mul, (timeComm_eq_iff m).2 h, ← id_tensorHom, tensorHom_comp_tensorHom_assoc,
+    Category.id_comp]
+
 /-- All items of `prop:time-commutator`. -/
 theorem commutator_statement [MonoidalPreadditive C] {A : C} (m : A ⊗ A ⟶ A) :
     (∀ {X Y : C} (a : X ⟶ A) (b : Y ⟶ A),
@@ -106,7 +116,10 @@ theorem commutator_statement [MonoidalPreadditive C] {A : C} (m : A ⊗ A ⟶ A)
     (∀ {X Y : C} (a : X ⟶ A) (b : Y ⟶ A), ((a ⊗ₘ b) ≫ m) ≫ twist A
       = ((a ≫ twist A) ⊗ₘ (b ≫ twist A)) ≫ meeting A A ≫ m) ∧
     ((∀ {X : C} (a : X ⟶ A), timeComm m a = (timeDiff a ⊗ₘ twist A) ≫ m)
-      ↔ meeting A A ≫ m = m) :=
-  ⟨timeDiff_mul m, fun hm _ _ => timeComm_mul m hm, mul_comp_twist m, timeComm_eq_iff m⟩
+      ↔ meeting A A ≫ m = m) ∧
+    (meeting A A ≫ m = m → ∀ {X Y : C} (a : X ⟶ A) (b : Y ⟶ A), timeDiff ((a ⊗ₘ b) ≫ m)
+      = (timeDiff a ⊗ₘ (b ≫ twist A)) ≫ m + (a ⊗ₘ timeDiff b) ≫ m) :=
+  ⟨timeDiff_mul m, fun hm _ _ => timeComm_mul m hm, mul_comp_twist m, timeComm_eq_iff m,
+    fun h _ _ => timeDiff_mul_of_meeting m h⟩
 
 end MathlibExt.TimeDifference

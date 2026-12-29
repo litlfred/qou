@@ -1,4 +1,4 @@
-Items 1 and 2 are the algebra of commutators and use nothing about $T$ except that it is a morphism. Items 3 and 4 use that a turn of a pair is a turn of each part and one meeting, and this is the only place where the braiding enters.
+Items 1 and 2 are the algebra of commutators and use nothing about $T$ except that it is a morphism. Items 3 and 4 use that $T$ is natural and invertible, and that a turn of a pair is a turn of each part and one meeting. The meeting is the only place where the braiding enters.
 
 *Item 1.* Both sides are differences of products. On the right,
 $$
@@ -14,4 +14,6 @@ where $a\,T(bc)$ has been subtracted and added. The left side is $[T, L_{ab}](c)
 
 *Item 3.* By naturality of $T$ the turn moves from the product to the pair, $T_A \circ \mu = \mu \circ T_{A \otimes A}$. By the [balancing law](#prop:categorical-time-calculus) $T_{A \otimes A} = M_{A,A} \circ (T_A \otimes T_A)$. Composing with $a \otimes b$ gives the formula.
 
-*Item 4.* Expanding the difference, $d_T(a)\,T(b) = T(a)\,T(b) - a\,T(b)$. The term $a\,T(b)$ also stands in $[T, L_a](b)$, so the formula says exactly that $T(ab) = T(a)\,T(b)$. If $\mu \circ M_{A,A} = \mu$, this is item 3. Conversely, take $a = b = \mathrm{id}_A$. Then $T_A \circ \mu = \mu \circ (T_A \otimes T_A)$, while item 3 gives $T_A \circ \mu = \mu \circ M_{A,A} \circ (T_A \otimes T_A)$. Since $T_A \otimes T_A$ is invertible, $\mu \circ M_{A,A} = \mu$. $\square$
+*Item 4.* Expanding the difference, $d_T(a)\,T(b) = T(a)\,T(b) - a\,T(b)$. The term $a\,T(b)$ also stands in $[T, L_a](b)$, so the formula says exactly that $T(ab) = T(a)\,T(b)$. If $\mu \circ M_{A,A} = \mu$, this is item 3. Conversely, take $a = b = \mathrm{id}_A$. Then $T_A \circ \mu = \mu \circ (T_A \otimes T_A)$, while item 3 gives $T_A \circ \mu = \mu \circ M_{A,A} \circ (T_A \otimes T_A)$. Since $T_A \otimes T_A$ is invertible, $\mu \circ M_{A,A} = \mu$.
+
+Putting the formula into item 1 gives $d_T(ab) = d_T(a)\,T(b) + a\,d_T(b)$. Both this and $d_T(a)\,b + T(a)\,d_T(b)$ telescope to $T(a)\,T(b) - ab$, so the turn may stand on either factor. $\square$
