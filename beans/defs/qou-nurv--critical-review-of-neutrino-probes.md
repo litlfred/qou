@@ -2,7 +2,7 @@
 # qou-nurv
 $schema: bean/1.0.0
 title: 'Critical review of the neutrino probes (F2, F3, F10, N5, mass sum, double beta): findings to fix'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -14,7 +14,7 @@ updated_at: 2026-12-29T17:20:00Z
 parent: qou-8lxd
 ---
 
-Review done on main e9357679a. No probe, page or status was changed; every fix waits for the owner's tap.
+Review done on main e9357679a. Owner tapped "Fix all the page errors" 2026-12-29 17:11Z. PR #21565 does the page and scorecard items; they are ticked here once it merges. Still open after it: the F3 and F10 rows of the named-choices table (wait for PR #21562), checks that test only arithmetic, and the label on `neutrino_unknot_sweedler_lift_probe.py`.
 
 - [ ] `bring-a4-seesaw-pmns-conjecture` clause 2: a 1/3 second column forces sin^2 theta_12 >= 1/3 (0.341), which JUNO (arXiv:2609.37895, 0.3036 +- 0.0064) excludes at 5.8 sigma; the F10 branches also violate it.
 - [ ] ACCURACY note [75] scores the unrun seesaw scale (+0.80 %) that notes [27], [29], [60] call excluded (-34.4 % with running). Line 430 calls F2 a theorem; the register says Fit.
