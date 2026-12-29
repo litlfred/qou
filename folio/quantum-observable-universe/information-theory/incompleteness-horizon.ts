@@ -17,11 +17,8 @@ export default remark({
   ],
   uses: [
     "prop:incompleteness-implies-horizon",
-    "prop:q-game-of-life",
-    "prop:flip-amplitude-and-part",
     "prop:reeb-turing-completeness-classical",
     "prop:flw-jones-wenzl-density",
-    "rem:aether-computation",
     "def:computational-horizon",
     "thm:geometry-of-incompleteness",
   ],
