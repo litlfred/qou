@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T19:41:59Z",
- "generatedBy": "preview-index.yml run 52598595174",
+ "generatedAt": "2026-12-29T19:44:42Z",
+ "generatedBy": "preview-index.yml run 52598918128",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,36 @@
  },
  "prs": [
   {
+   "number": 21598,
+   "title": "Target 5: one binding model for light and heavy nuclei (probe, negative)",
+   "stage": "ready",
+   "labels": [],
+   "head": "e884cf117fce7502f2038aa2f264bbc9cbc9ec3d",
+   "branch": "claude/project-thread-7376v6",
+   "updatedAt": "2026-12-29T19:44:07Z",
+   "createdAt": "2026-12-29T19:26:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu628GiG68GRoZvv4eEzDPhv"
+   }
+  },
+  {
+   "number": 21579,
+   "title": "The volume form as a stationary action",
+   "stage": "ready",
+   "labels": [],
+   "head": "b6c6ba97f72382f44d6db5dae0384bbf74828f2a",
+   "branch": "claude/volume-form-action-2026-12-29",
+   "updatedAt": "2026-12-29T19:43:44Z",
+   "createdAt": "2026-12-29T18:33:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVwixb1cPopVNFPYASttHCh"
+   }
+  },
+  {
    "number": 21599,
    "title": "Chain of a volume form over rings: no field left",
    "stage": "merge",
@@ -124,21 +154,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM21Kn1sLeJwzp2u2jv9s3zE"
-   }
-  },
-  {
-   "number": 21598,
-   "title": "Target 5: one binding model for light and heavy nuclei (probe, negative)",
-   "stage": "ready",
-   "labels": [],
-   "head": "973ce1bbd8d8c02bab535a763cdaad7a8383e958",
-   "branch": "claude/project-thread-7376v6",
-   "updatedAt": "2026-12-29T19:41:08Z",
-   "createdAt": "2026-12-29T19:26:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu628GiG68GRoZvv4eEzDPhv"
    }
   },
   {
@@ -201,21 +216,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuRYBFo8uDMWfqtuSGubR14H"
-   }
-  },
-  {
-   "number": 21579,
-   "title": "The volume form as a stationary action",
-   "stage": "draft",
-   "labels": [],
-   "head": "aca17b1051919cf7dd71f336e8d08320287bf994",
-   "branch": "claude/volume-form-action-2026-12-29",
-   "updatedAt": "2026-12-29T19:12:23Z",
-   "createdAt": "2026-12-29T18:33:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVwixb1cPopVNFPYASttHCh"
    }
   },
   {
