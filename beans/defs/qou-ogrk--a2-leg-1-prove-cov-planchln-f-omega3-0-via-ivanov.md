@@ -93,3 +93,9 @@ Open: weight >= 2 blocks. Leads: Scopes [w:k] pairs / Chuang-Rouquier derived eq
 - Weight-2 blocks in closed form: gaps x, y of the 3-core (x = y mod 3, 3 not dividing x), f_i = 1/P_i with P_i products of x, y, x+y shifted by 0, ±3 (A2 root pattern). Validated on all 43 blocks n <= 40. H8: concave order at every x, y <= 2000.
 - Next: prove weight 2. Generic region x, y >= 4 (ordering of f_i via polynomial inequalities), then the edges x or y in {1, 2}. The thinnest margin is on x = 1.
 - Still open; do not close.
+
+## 2026-12-29 (evening): weight 2 proved (PR 21528, head 61ee4e8705)
+
+- Every weight-2 3-block is in concave order, for every n. The proof is computer-assisted: computations/probes/covariance_kernel_a2_weight2_concave_order_certificate.py (sympy, about 65 s) plus the exact H8 check for x, y <= 2000. See audit addendum 3.
+- With weight 0 (term 0) and weight 1 (proved earlier), no block of weight <= 2 contributes positively to Cov_Planch(ln f, omega_3).
+- OPEN: weight >= 3. Options: repeat closed form + certificates per weight; use Scopes/Chuang-Rouquier to reduce to finitely many families; a Lean replay of the weight-2 certificate. Do not close.
