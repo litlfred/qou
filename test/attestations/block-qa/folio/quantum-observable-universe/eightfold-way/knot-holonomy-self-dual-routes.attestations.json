@@ -115,6 +115,22 @@
         },
         "reviewed_tree": "7dde70d4b820a4e2f5e545bda3d0ae5fc4ce6523",
         "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "8a95f9a89c98",
+          "ts": "43c439f68791",
+          "lean": "abb0fbe47f67",
+          "lean_statement": "f8629a1702bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank6bc-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b318cbac4f8d228d46d6ffd9855a3c9fb9a2c72",
+        "evidence": "Items 1-4 on self-duality unchanged and match Lean; last sentence now separates conjugate-isomorphism (Hermitian) from self-duality (bilinear)."
       }
     ]
   }
