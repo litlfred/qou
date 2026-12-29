@@ -87,7 +87,7 @@ theorem hecke_markov_transition_every_item {R : Type*} [CommRing R] [Nontrivial 
       T.tr (T.g 0 * T.g 1 * T.g 0) = (q - qi) * T.z ^ 2 + T.z ∧
       (C (q - qi) * X ^ 2 + X : R[X]) ≠ X ^ 3 := by
   have hu : IsUnit ((q ^ 2 * c₂) ^ 2 * c₂) :=
-    isUnit_of_mul_eq_one _ (qi ^ 4 * (q ^ 2 + 1) ^ 3) (by
+    IsUnit.of_mul_eq_one (qi ^ 4 * (q ^ 2 + 1) ^ 3) (by
       have h4 : q ^ 4 * qi ^ 4 = 1 := by rw [← mul_pow, hq, one_pow]
       have h3 : c₂ ^ 3 * (q ^ 2 + 1) ^ 3 = 1 := by rw [← mul_pow, hc₂, one_pow]
       linear_combination c₂ ^ 3 * (q ^ 2 + 1) ^ 3 * h4 + h3)

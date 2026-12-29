@@ -26,6 +26,11 @@ namespace MathlibExt.GradedDifferentialForms
 
 open DirectSum AddMonoidAlgebra
 
+/-- Coefficient access `y m := y.coeff m`. Mathlib made `AddMonoidAlgebra` a structure and dropped
+this coercion; restoring it locally keeps the statements below in their original form. -/
+noncomputable instance instCoeFunCoeff (S Γ : Type*) [Semiring S] : CoeFun (AddMonoidAlgebra S Γ) (fun _ => Γ → S) :=
+  ⟨fun y => ⇑y.coeff⟩
+
 section Coact
 
 variable {R S Γ : Type*} [CommRing R] [Ring S] [Algebra R S] [DecidableEq Γ] [AddCommMonoid Γ]
@@ -46,7 +51,7 @@ theorem coact_apply (x : S) (m : Γ) : coact 𝒢 x m = decompose 𝒢 x m := by
   induction x using DirectSum.Decomposition.inductionOn 𝒢 with
   | zero => simp
   | @homogeneous i x =>
-    rw [coact_of_mem 𝒢 x.2, decompose_coe, single_apply]
+    rw [coact_of_mem 𝒢 x.2, decompose_coe, coeff_single_apply]
     split_ifs with h
     · subst h; rw [of_eq_same]
     · rw [of_eq_of_ne _ _ _ (Ne.symm h)]; rfl
@@ -55,7 +60,7 @@ theorem coact_apply (x : S) (m : Γ) : coact 𝒢 x m = decompose 𝒢 x m := by
 theorem mem_iff (x : S) (m : Γ) : x ∈ 𝒢 m ↔ coact 𝒢 x = single m x := by
   refine ⟨coact_of_mem 𝒢, fun h => ?_⟩
   have := coact_apply 𝒢 x m
-  rw [h, single_apply, if_pos rfl] at this
+  rw [h, coeff_single_apply, if_pos rfl] at this
   rw [this]; exact Submodule.coe_mem _
 
 end Coact
@@ -91,15 +96,17 @@ theorem dia_single (m : Γ) (b : S) : dia (single m b : AddMonoidAlgebra S Γ) =
 
 theorem dia_apply (y : AddMonoidAlgebra S Γ) (m : Γ) :
     (dia y : AddMonoidAlgebra (AddMonoidAlgebra S Γ) Γ) m = single m (y m) := by
-  induction y using Finsupp.induction_linear with
+  induction y using AddMonoidAlgebra.induction_linear with
   | zero => rw [map_zero]; exact (single_zero m).symm
-  | add y z hy hz => rw [map_add, Finsupp.add_apply, hy, hz, Finsupp.add_apply]; exact (single_add ..).symm
+  | add y z hy hz =>
+    rw [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hy, hz, AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+    exact (single_add ..).symm
   | single n b =>
-    rw [show dia (Finsupp.single n b) = _ from dia_single n b]
+    rw [dia_single n b]
     by_cases h : m = n
     · subst h
-      exact Finsupp.single_eq_same.trans (congrArg (single m) (Finsupp.single_eq_same (a := m) (b := b)).symm)
-    · exact (Finsupp.single_eq_of_ne h).trans ((congrArg (single m) (Finsupp.single_eq_of_ne h)).trans (single_zero m)).symm
+      simp
+    · simp [AddMonoidAlgebra.coeff_single_apply, Ne.symm h]
 
 variable (Φ : S →+* AddMonoidAlgebra S Γ)
 
@@ -107,7 +114,7 @@ variable (Φ : S →+* AddMonoidAlgebra S Γ)
 structure IsCoaction (R : Type*) [CommRing R] [Algebra R S] : Prop where
   scalar (r : R) : Φ (algebraMap R S r) = single 0 (algebraMap R S r)
   counit (x : S) : aug (Φ x) = x
-  coassoc (x : S) : mapRangeRingHom Γ Φ (Φ x) = dia (Φ x)
+  coassoc (x : S) : mapRingHom Γ Φ (Φ x) = dia (Φ x)
 
 variable {Φ}
 
@@ -133,8 +140,7 @@ instance (h : IsCoaction Φ R) : SetLike.GradedMonoid h.deg where
 
 theorem IsCoaction.coef_mem (h : IsCoaction Φ R) (x : S) (m : Γ) : Φ x m ∈ h.deg m := by
   have h := congrArg (fun z : AddMonoidAlgebra (AddMonoidAlgebra S Γ) Γ => z m) (h.coassoc x)
-  dsimp only at h
-  rw [dia_apply, mapRangeRingHom_apply] at h
+  rw [dia_apply, coeff_mapRingHom] at h
   exact h
 
 variable [DecidableEq Γ]
@@ -142,28 +148,28 @@ variable [DecidableEq Γ]
 theorem IsCoaction.apply_coe (h : IsCoaction Φ R) (y : ⨁ m, h.deg m) (m : Γ) : Φ (DirectSum.coeAddMonoidHom h.deg y) m = y m := by
   induction y using DirectSum.induction_on with
   | zero => rw [map_zero, map_zero]; rfl
-  | add y z hy hz => rw [map_add, map_add, Finsupp.add_apply, hy, hz, DirectSum.add_apply, Submodule.coe_add]
+  | add y z hy hz => rw [map_add, map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hy, hz, DirectSum.add_apply, Submodule.coe_add]
   | of n y =>
-    rw [coeAddMonoidHom_of, h.mem_deg.1 y.2, single_apply]
+    rw [coeAddMonoidHom_of, h.mem_deg.1 y.2, coeff_single_apply]
     split_ifs with h
     · subst h; rw [of_eq_same]
     · rw [of_eq_of_ne _ _ _ (Ne.symm h)]; rfl
 
 /-- **The grading of a coaction.** -/
 noncomputable instance IsCoaction.graded (h : IsCoaction Φ R) : GradedAlgebra h.deg where
-  decompose' x := DirectSum.mk (fun m => h.deg m) (Φ x).support fun m => ⟨Φ x m, h.coef_mem x m⟩
+  decompose' x := DirectSum.mk (fun m => h.deg m) (Φ x).coeff.support fun m => ⟨Φ x m, h.coef_mem x m⟩
   left_inv x := by
     have e : Φ (DirectSum.coeAddMonoidHom h.deg
-        (DirectSum.mk (fun m => h.deg m) (Φ x).support fun m => ⟨Φ x m, h.coef_mem x m⟩)) = Φ x := by
-      ext1 m
+        (DirectSum.mk (fun m => h.deg m) (Φ x).coeff.support fun m => ⟨Φ x m, h.coef_mem x m⟩)) = Φ x := by
+      ext m
       rw [h.apply_coe]
-      by_cases k : m ∈ (Φ x).support
+      by_cases k : m ∈ (Φ x).coeff.support
       · rw [DirectSum.mk_apply_of_mem k]
       · rw [DirectSum.mk_apply_of_notMem k]; exact (Finsupp.notMem_support_iff.1 k).symm
     exact (h.counit _).symm.trans ((congrArg aug e).trans (h.counit x))
   right_inv y := by
     ext m
-    by_cases k : m ∈ (Φ (DirectSum.coeAddMonoidHom h.deg y)).support
+    by_cases k : m ∈ (Φ (DirectSum.coeAddMonoidHom h.deg y)).coeff.support
     · rw [DirectSum.mk_apply_of_mem k]; exact h.apply_coe y m
     · rw [DirectSum.mk_apply_of_notMem k, ← h.apply_coe y m]; exact (Finsupp.notMem_support_iff.1 k).symm
 
@@ -175,11 +181,11 @@ theorem IsCoaction.coact_eq (h : IsCoaction Φ R) : coact h.deg = Φ := by
 
 /-- The two conditions on `Φ` hold for `x` when `x` is homogeneous. -/
 theorem homogeneous_counit {x : S} {m : Γ} (h : Φ x = single m x) :
-    aug (Φ x) = x ∧ mapRangeRingHom Γ Φ (Φ x) = dia (Φ x) := by
+    aug (Φ x) = x ∧ mapRingHom Γ Φ (Φ x) = dia (Φ x) := by
   refine ⟨by rw [h, aug_single], ?_⟩
   rw [h, dia_single]
-  ext1 k
-  rw [mapRangeRingHom_apply, single_apply, single_apply]
+  refine AddMonoidAlgebra.ext (Finsupp.ext fun k => ?_)
+  rw [coeff_mapRingHom, coeff_single_apply, coeff_single_apply]
   split_ifs
   · exact h
   · exact map_zero _
@@ -214,12 +220,12 @@ theorem dF_mul (a b : A) : dF R (a * b) = algebraMap A (Forms R A) a * dF R b + 
   rw [dF, Derivation.leibniz, map_add, map_smul, map_smul, Algebra.smul_def, Algebra.smul_def]; rfl
 
 /-- `a ↦ ∑ a_m T^m`, with values in `Λ[Γ]`. -/
-noncomputable def rho : A →+* AddMonoidAlgebra (Forms R A) Γ := (mapRangeRingHom Γ (algebraMap A (Forms R A))).comp (coact 𝒜)
+noncomputable def rho : A →+* AddMonoidAlgebra (Forms R A) Γ := (mapRingHom Γ (algebraMap A (Forms R A))).comp (coact 𝒜)
 
 theorem rho_of_mem {a : A} {m : Γ} (h : a ∈ 𝒜 m) : rho 𝒜 a = single m (algebraMap A (Forms R A) a) := by
   rw [rho, RingHom.comp_apply, coact_of_mem 𝒜 h]
   ext k
-  rw [mapRangeRingHom_apply, single_apply, single_apply]
+  rw [coeff_mapRingHom, coeff_single_apply, coeff_single_apply]
   split_ifs <;> simp
 
 theorem rho_comm (a : A) (y : AddMonoidAlgebra (Forms R A) Γ) : rho 𝒜 a * y = y * rho 𝒜 a := by
@@ -227,7 +233,7 @@ theorem rho_comm (a : A) (y : AddMonoidAlgebra (Forms R A) Γ) : rho 𝒜 a * y 
   | zero => simp
   | homogeneous a =>
     rw [rho_of_mem 𝒜 a.2]
-    induction y using Finsupp.induction_linear with
+    induction y using AddMonoidAlgebra.induction_linear with
     | zero => simp
     | add y z hy hz => rw [mul_add, add_mul, hy, hz]
     | single k b => exact (single_mul_single ..).trans (by rw [Algebra.commutes, add_comm]; exact (single_mul_single ..).symm)
@@ -257,12 +263,15 @@ noncomputable def dHom : A →+ Forms R A where
   map_add' a b := by simp [dF]
 
 /-- `∑ d(a_m) T^m`. -/
-noncomputable def dTw : A →+ Tw 𝒜 := (Finsupp.mapRange.addMonoidHom (dHom R A)).comp (coact 𝒜).toAddMonoidHom
+noncomputable def dTw : A →+ Tw 𝒜 :=
+  ({ toFun := AddMonoidAlgebra.map (dHom R A), map_zero' := AddMonoidAlgebra.map_zero _,
+      map_add' := AddMonoidAlgebra.map_add _ } : AddMonoidAlgebra A Γ →+ AddMonoidAlgebra (Forms R A) Γ).comp
+    (coact 𝒜).toAddMonoidHom
 
 theorem dTw_of_mem {a : A} {m : Γ} (h : a ∈ 𝒜 m) : dTw 𝒜 a = (single m (dF R a) : AddMonoidAlgebra (Forms R A) Γ) := by
-  change Finsupp.mapRange (dHom R A) (map_zero _) (coact 𝒜 a) = _
+  change AddMonoidAlgebra.map (dHom R A) (coact 𝒜 a) = _
   rw [coact_of_mem 𝒜 h]
-  exact Finsupp.mapRange_single ..
+  exact AddMonoidAlgebra.map_single ..
 
 theorem dTw_mul (a b : A) : dTw 𝒜 (a * b) = a • dTw 𝒜 b + b • dTw 𝒜 a := by
   induction a using DirectSum.Decomposition.inductionOn 𝒜 with
@@ -295,7 +304,7 @@ noncomputable def der : Derivation R A (Tw 𝒜) :=
 /-! ### The coaction on the forms -/
 
 /-- The sums of one-forms times powers of `T`. -/
-def oneF : AddSubgroup (Tw 𝒜) :=
+noncomputable def oneF : AddSubgroup (Tw 𝒜) :=
   AddSubgroup.closure (Set.range fun p : Γ × Ω[A⁄R] => (single p.1 (ExteriorAlgebra.ι A p.2) : AddMonoidAlgebra (Forms R A) Γ))
 
 omit [DecidableEq Γ] [GradedAlgebra 𝒜] in
@@ -309,6 +318,7 @@ theorem smul_mem (a : A) {y : Tw 𝒜} (hy : y ∈ oneF 𝒜) : a • y ∈ oneF
   | neg y _ hy => rw [smul_neg]; exact neg_mem hy
   | mem y hy =>
     obtain ⟨⟨m, w⟩, rfl⟩ := hy
+    change a • (show Tw 𝒜 from single m (ExteriorAlgebra.ι A w)) ∈ oneF 𝒜
     induction a using DirectSum.Decomposition.inductionOn 𝒜 with
     | zero => rw [zero_smul]; exact zero_mem _
     | add a b ha hb => rw [add_smul]; exact add_mem ha hb
@@ -347,8 +357,9 @@ theorem anti {y z : Tw 𝒜} (hy : y ∈ oneF 𝒜) (hz : z ∈ oneF 𝒜) : y *
   | neg y _ hy => rw [neg_mul, mul_neg, ← neg_add, hy, neg_zero]
   | mem y hy =>
     obtain ⟨⟨m, w⟩, rfl⟩ := hy
+    change (show Tw 𝒜 from single m (ExteriorAlgebra.ι A w)) * z + z * (show Tw 𝒜 from single m (ExteriorAlgebra.ι A w)) = 0
     induction hz using AddSubgroup.closure_induction with
-    | zero => simp
+    | zero => rw [mul_zero, zero_mul, add_zero]
     | add x y _ _ hx hy => rw [add_mul, mul_add, add_add_add_comm, hx, hy, add_zero]
     | neg y _ hy => rw [neg_mul, mul_neg, ← neg_add, hy, neg_zero]
     | mem z hz =>
@@ -424,7 +435,7 @@ theorem isCoaction : IsCoaction (Phi 𝒜) R where
   scalar r := by rw [IsScalarTower.algebraMap_apply R A]; exact Phi_alg 𝒜 (SetLike.algebraMap_mem_graded 𝒜 r)
   counit x := RingHom.congr_fun (ring_ext 𝒜 (f := aug.comp (Phi 𝒜)) (g := RingHom.id _) fun _ _ h =>
     ⟨(homogeneous_counit (Phi_alg 𝒜 h)).1, (homogeneous_counit (Phi_d 𝒜 h)).1⟩) x
-  coassoc x := RingHom.congr_fun (ring_ext 𝒜 (f := (mapRangeRingHom Γ (Phi 𝒜)).comp (Phi 𝒜)) (g := dia.comp (Phi 𝒜)) fun _ _ h =>
+  coassoc x := RingHom.congr_fun (ring_ext 𝒜 (f := (mapRingHom Γ (Phi 𝒜)).comp (Phi 𝒜)) (g := dia.comp (Phi 𝒜)) fun _ _ h =>
     ⟨(homogeneous_counit (Phi_alg 𝒜 h)).2, (homogeneous_counit (Phi_d 𝒜 h)).2⟩) x
 
 /-- **The grading of the forms.** -/
@@ -455,7 +466,7 @@ theorem Phi_pow (k : ℕ) (x : Forms R A) (hx : x ∈ ⋀[A]^k (Ω[A⁄R])) (m :
       obtain ⟨⟨n, w⟩, rfl⟩ := hy
       intro m
       dsimp only
-      rw [single_apply]
+      rw [coeff_single_apply]
       split_ifs
       · exact ⟨w, rfl⟩
       · exact zero_mem _
@@ -475,7 +486,7 @@ theorem Phi_pow (k : ℕ) (x : Forms R A) (hx : x ∈ ⋀[A]^k (Ω[A⁄R])) (m :
     | add a b ha hb => intro m; rw [map_add, map_add]; exact add_mem (ha m) (hb m)
     | homogeneous a =>
       intro m
-      rw [Phi_alg 𝒜 a.2, single_apply]
+      rw [Phi_alg 𝒜 a.2, coeff_single_apply]
       split_ifs
       · exact Submodule.algebraMap_mem _
       · exact zero_mem _

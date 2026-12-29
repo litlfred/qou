@@ -92,7 +92,7 @@ theorem of_isField (hK : IsField K) : (∀ N : K, 0 < N → ∃ δ : K, 0 < δ �
     have h0 : r ^ 2 - hbarQ q ^ 2 ≠ 0 := by
       rw [factor]; exact mul_ne_zero (sub_ne_zero.2 hne) (by linarith : (0 : K) < r + |hbarQ q|).ne'
     obtain ⟨d, hd⟩ := hK.mul_inv_cancel h0
-    exact isUnit_of_mul_eq_one _ d hd
+    exact IsUnit.of_mul_eq_one d hd
 
 /-- **The q-deformed kernel, every item.** Let `q ≠ 0, 1` lie in a linearly ordered commutative ring with
 arbitrarily small positive elements, and assume the kernel hypothesis (K): the two-point kernel of the filament
