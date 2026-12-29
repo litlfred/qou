@@ -264,3 +264,37 @@ closures are not a dilation family (step 4 found a 50–58 MeV scatter).
 question already open in bean qou-o16c), from which C_E follows exactly by the proved
 formula, or a weight structure that makes the cell sum an Euler combination. Neither is in
 the corpus.
+
+## Step 5: smoothing the radial fill (backup option, preregistered)
+
+Preregistration `computations/nuclear/PREREGISTRATION_smoothed_constant_term.md` (commit
+07d9c02a52, pushed before the run). Probe `smoothed_constant_term_probe.py`, witness
+`smoothed-constant-term.witness.json`. The six channel sums were evaluated exactly at every
+filling A = 68 … 340 of the production radial fill and fitted per nucleon on
+`1, −A^{-1/3}, A^{-2/3}, A^{-1}`. The least squares is over the model's own sums, never over
+AME. Metric note: the band figures are medians of |error|, the same metric as steps 1–3. The
+preregistration says "mean" for P2, P3 and P5, but its reference values (8.29, 0.508) are
+those medians, so the thresholds were applied to medians.
+
+| arm | A 2–16 | 17–56 | 57–150 | 151–270 | all (median) | bound |
+|---|---|---|---|---|---|---|
+| L1 reference (no recoil) | 8.29 | 1.01 | 0.645 | 0.390 | 0.508 | 2542 |
+| S1 smoothed, four-term | 164.5 | 6.84 | 0.854 | 0.343 | 0.607 | 2492 |
+| S2 smoothed, three-term (control) | 5.75 | 2.22 | 0.757 | 0.460 | 0.586 | 2542 |
+| S3 closures only, four-term (control) | 518 | 33.1 | 0.862 | 0.373 | 0.660 | 2542 |
+
+Total constant term (uniform isospin): S1 −769 MeV; with the window moved to [44, 340],
+−892 MeV; to [68, 300], +949 MeV; closures only, +1944 MeV.
+
+**Predictions:** P1 to P5 all failed. **Reading (scope a):** smoothing over every filling
+does not make the constant identifiable. Over A^{1/3} from 4.1 to 7.0, the A^0 and A^{1/3}
+basis functions are nearly collinear. The fit trades hundreds of MeV between them, and a 6 MeV
+constant cannot be resolved. The light band also breaks, because a large constant extrapolated
+down to A = 5 dominates there. The one by-product is that the three-term smoothed fit (S2,
+curvature with no constant) gives the best light band of any arm so far (5.75 %), at a heavy
+cost (0.46 %). This trade is the same one the step-1 three-term arms showed.
+
+**What remains.** The constant is a shape property (step 4b) that no smoothing of the
+production fill can pin down. The only route left with no free choice is to derive the shape:
+a placement rule (bean qou-o16c), from which the proved formula of
+`QOU/Nuclear/LeptodermousConstantTerm.lean` gives the constant exactly.
