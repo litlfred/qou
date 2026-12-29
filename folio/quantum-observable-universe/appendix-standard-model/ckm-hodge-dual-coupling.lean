@@ -121,8 +121,9 @@ theorem conj_ckm_hodge_dual_coupling_bridge_two {R : Type*} [CommRing R] (s u r 
     CkmVacuumMirrorDeck.multJ_pulls_to_deck s u r hus⟩
 
 /-- **The premise as stated (no holomorphy) and what it gives** (owner card 2026-12-29). The block's
-premise is `VacuumOrientationReversalPremise`. It gives the CKM phase shape, the earlier premise
-implies it, and it is strictly weaker. -/
+premise is `VacuumOrientationReversalPremise`, and it gives the CKM phase shape. That the earlier
+premise implies it, that it is strictly weaker, that the flip is antidiagonal and that the cup's null
+lines are the axes are proved in `QOU.StandardModel.CkmMirrorNullLine`. -/
 theorem conj_ckm_hodge_dual_coupling_orientation_reversal {R : Type*} [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] (s : R) (X : PlaneEndo R) (cu12 cu23 yd12 yd23 phid : R)
     (w12 w23 z12 z23 : CkmGauss R)

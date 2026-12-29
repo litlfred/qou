@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/ckm-hodge-dual-coupling",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/ckm-hodge-dual-coupling"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "99dfa1dfeaf2",
+          "ts": "ab32a24da1f3",
+          "lean": "29be2ff750aa",
+          "lean_statement": "23c1442f7d50"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ckm-no-holomorphy-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "d04aafd749f6eddb41c9c0b4a3baff85da361788",
+        "evidence": "Lean is sound and non-vacuous (witness X=(0,2;1,0) checks), but the narrative claims the no-holomorphy premise is equivalent to the orientation-odd (holomorphic) premise that the Lean proves strictly stronger, and states a non-zero mu that VacuumOrientationReversalPremise does not contain; the block Lean header still names the holomorphic premise as the conjecture."
+      },
+      {
+        "field_hash": {
+          "md": "621c7c18357f",
+          "ts": "ab32a24da1f3",
+          "lean": "26ed6d68bbb1",
+          "lean_statement": "23c1442f7d50"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-ckm-no-holomorphy-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "595d9ab3b19fdd79d57da9d5af211f17fdfa7d3f",
+        "evidence": "All four prior findings are fixed: the premise (q>0, q!=1, mu!=0, X21 c12>0, no holomorphy) matches VacuumOrientationReversalPremise exactly; hand-checked X^T E_s X = ((1-s)ac, ad-sbc; bc-sad, (1-s)bd), the antidiagonal and null-axis conclusions, and the non-holomorphic witness X=(0,2;1,0), mu=2. Non-blocking nits: the block theorem docstring says 'the earlier premise implies it, and it is strictly weaker' but only states the phase shape, and one sentence still says 'for q != ±1' where the Lean uses 0<s!=1."
+      }
+    ]
+  }
+}
