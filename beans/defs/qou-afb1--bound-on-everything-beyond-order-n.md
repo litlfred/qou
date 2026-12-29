@@ -20,4 +20,4 @@ Before a pull request: ChargedLoopBound.lean has per-theorem debt 14 (scripts/tr
 ## 2026-12-29, exact error formula (draft PR https://github.com/litlfred/qou/pull/21618)
 Owner, 21:32Z: "make a new PR to track... exact formula for error bound?" Branch claude/fine-structure-error-formula-2026-12-29, write-up docs/audits/2026-12-29-fine-structure-error-formula.md.
 Done: exact error of the averaged weight (order_n_error_exact) and of the response, a ratio (ratio_error), both in Lean; test on two solved spin 1/2 lattices (30 cases; one missed the preregistered rule in double precision by rounding, all agree with 50 digits).
-Volume: only the cumulant form lets independent parts drop out. Open: that form at every order in Lean, and a bound uniform in the volume for n >= 2 (linked-cluster estimate). Spinless n = 1 is uniform.
+Volume: only the cumulant form lets independent parts drop out. That form is in Lean at every order (response_error_exact, kap_independent). Open: a bound uniform in the volume for n >= 2 (linked-cluster estimate). Spinless n = 1 is uniform.
