@@ -13,12 +13,13 @@ image of `log Φ_KZ` as `Γ(1 − u)Γ(1 − v)/Γ(1 − u − v)`; the Γ-funct
 is studied by Enriquez (2006, arXiv math/0502084; cited, not consulted from the sandbox). Two facts about these series are the braid-side
 origin of the two standard relations among values of `Γ`:
 
-* **Hexagon ⇒ reflection.** The 2-cycle and hexagon relations force the even depth-one values,
-  `z (2k) = −B_{2k} μ^{2k} / (2 (2k)!)` for `k ≥ 1`, and leave the odd ones free. This is the
+* **Hexagon ⇒ reflection.** For associators (2-cycle, hexagon and pentagon) the even depth-one
+  values are `z (2k) = −B_{2k} μ^{2k} / (2 (2k)!)` for `k ≥ 1` (Enriquez 2006, Cor. 0.4); that the
+  2-cycle and hexagon alone force them and leave the odd ones free is conjectural. This is the
   hypothesis `IsDepthOneHexagon μ z` below, stated in the factorial-multiplied (divided-power)
   form `2 · (2k)! · z (2k) = −B_{2k} μ^{2k}`, which is the same condition because `(2k)!` is a
   unit in any `ℚ`-algebra. For associators over `ℚ` with `μ = 1` it is derived from the
-  hexagon in `QOU.BraidsAndKnots.HAdicDrinfeld.DepthOneHexagon` (Drinfeld 1991; Enriquez 2006),
+  hexagon, with the pentagon on commuting arguments, in `QOU.BraidsAndKnots.HAdicDrinfeld.DepthOneHexagon` (Drinfeld 1991; Enriquez 2006),
   for every `k`. The probe
   `computations/probes/associator_depth_one_hexagon_probe.py` solves the 2-cycle and hexagon
   equations (no pentagon) for a general group-like `Φ` in exact arithmetic and finds the
