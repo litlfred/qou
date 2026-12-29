@@ -247,3 +247,32 @@ with both gaps large. The edges, where one gap stays bounded, form a separate li
 runners at a finite gap, the third far away) and carry the smallest slack, which falls
 like `s^{−3w}` along `x = 1`. Probes: `covariance_kernel_a2_weight3_probe.py`,
 `covariance_kernel_a2_large_gap_limit_probe.py`.
+
+## Addendum 5 — an exact one-bead form of the large-gap model
+
+Probe: `covariance_kernel_a2_model_stein_identity_probe.py` (H13, preregistered, PASS:
+exact equality of rationals for `w ≤ 6`, `a, b ≤ 8`, every threshold).
+
+- **Two identities from the runner geometry.** Put `P(t) = Π_r (t − p_r)`. Then
+  `1/g_r = |P'(p_r)|`, `P'` is positive at the outer roots and negative at the middle one,
+  and `Σ_r 1/P'(p_r) = 0` (partial fractions of `1/P`). So **`g_mid = g_a + g_b`**.
+  Also `P'(p_r) = 3u_r − e`, so `D = (we + Y)/3` with `Y = n_a/g_a + n_b/g_b − n_mid/g_mid`.
+- **One-bead step.** The model measure is "beads i.i.d. on the runners with
+  `π_r ∝ g_r²`, then Plancherel growth on each runner". Size-biasing by one bead gives
+  `G(t) = Z_w · w/(3S) · E_{s∼μ_{w−1}}[A_a(s) + A_b(s) − A_mid(s)]`, where
+  `A_r(s) = Σ_L x_L · min(w f(s) x_L, t)` and `x_L = g_r · f_L / ((|λ^r|+1) f_{λ^r})`
+  runs over the Plancherel growth step on runner `r`, so `Σ_L x_L = g_r`.
+
+In words: **one Plancherel growth step on the middle runner must beat the two outer
+runners together**, on average over the weight-`(w−1)` state, and the total masses are
+equal because `g_mid = g_a + g_b`. Weight 1 is immediate, since each step has one
+outcome.
+
+**Why this is not yet a proof.** The map `x ↦ x · min(cx, t)` is superadditive, so
+the inequality would hold state by state if the middle step's masses were always coarser
+than the outer ones. They are not: an empty outer runner has one corner and a large
+middle partition has many, which breaks it. In the exploratory run it also failed with
+the bead counts held fixed, in about 5 to 7 % of (state, threshold) cells for
+`w = 2..5`. So a proof must use the multinomial average over how the beads split between
+runners, not only the Plancherel average. **Still open:** that averaging argument, and
+the edge regime.

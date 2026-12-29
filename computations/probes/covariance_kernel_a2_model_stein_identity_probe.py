@@ -32,6 +32,7 @@ n is needed, not only the Plancherel average.
 H13 (PREREGISTERED; committed before the run): the identity above holds exactly (as
 rationals, not only in sign) for every 2 <= w <= 6, a, b in 1..8 and every threshold t in
 the set of weight-w dimensions. Expectation: PASS.
+  RESULT: H13 PASS (exact equality of rationals in every case).
 """
 import sys
 from fractions import Fraction as Fr
