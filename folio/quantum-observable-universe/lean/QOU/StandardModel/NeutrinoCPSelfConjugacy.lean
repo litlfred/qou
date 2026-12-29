@@ -152,7 +152,7 @@ theorem strandSum_stab {Λ : Type*} [AddCommMonoid Λ] (n : ℕ) (e : Bool) (a :
 /-! ## §4 The exterior model `Λ•K⁵` -/
 
 /-- Dualisation `S ↦ Sᶜ` has no fixed point (five is odd). -/
-theorem compl_ne_self : ∀ S : Finset (Fin 5), Sᶜ ≠ S := by decide
+theorem compl_ne_self : ∀ S : Finset (Fin 5), Sᶜ ≠ S := fun _ => _root_.compl_ne_self
 
 /-- The central weight `X = 5 − 2|S|`. -/
 def X (S : Finset (Fin 5)) : ℤ := 5 - 2 * S.card

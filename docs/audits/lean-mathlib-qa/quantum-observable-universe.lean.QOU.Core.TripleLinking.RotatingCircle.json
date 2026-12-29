@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/Core/TripleLinking/RotatingCircle.lean",
+  "verdicts": {
+    "one_sub_mul": {
+      "hash": "861845588cc8",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `one_sub_mul` (Mathlib/Algebra/Ring/Defs.lean:339); the statements differ: local `lemma one_sub_mul {u v : ℍ[R]} (hu : u * u = -1) (hv : v * v = -1) : (1 - v * u) * u = v * (1 - v * u)`. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}
