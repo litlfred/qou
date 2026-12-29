@@ -1,22 +1,9 @@
-import QOU.Transcendental.FluidDynamics.FiniteRankFlow.ContDiffQNS
+import MathlibContrib.Analysis.Analytic.FluidDynamics.FiniteRankFlow.InnerQNSLe
 
 /-!
-# Viscosity only removes energy
+# `QOU.Transcendental.FluidDynamics.FiniteRankFlow.InnerQNSLe` (import shim)
+
+This module moved to `MathlibContrib.Analysis.Analytic.FluidDynamics.FiniteRankFlow.InnerQNSLe` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.FluidDynamics.FiniteRankFlow.InnerQNSLe` lines keep working.
 -/
-
-open Set
-open scoped RealInnerProductSpace
-
-namespace QOU.FluidDynamics.FiniteRankFlow
-
-variable {E E' : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-  [NormedAddCommGroup E'] [NormedSpace ℝ E']
-
-variable (β : E' →L[ℝ] E →L[ℝ] E) (D : E →L[ℝ] E') (L : E →L[ℝ] E) {ν : ℝ}
-
-lemma inner_qNS_le (hν : 0 ≤ ν) (hL : ∀ x, 0 ≤ ⟪L x, x⟫) (x : E) :
-    ⟪qNS β D L ν x, x⟫ ≤ ⟪β (D x) x, x⟫ := by
-  rw [qNS, inner_sub_left, real_inner_smul_left]
-  linarith [mul_nonneg hν (hL x)]
-
-end QOU.FluidDynamics.FiniteRankFlow

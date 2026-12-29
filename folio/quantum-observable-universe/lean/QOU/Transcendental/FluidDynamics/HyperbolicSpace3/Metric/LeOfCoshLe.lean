@@ -1,27 +1,9 @@
-import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric.InstDist
+import MathlibContrib.LowDimTopology.Analytic.FluidDynamics.HyperbolicSpace3.Metric.LeOfCoshLe
 
 /-!
-# Hyperbolic 3-space, upper half-space model: `le_of_cosh_le`
+# `QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric.LeOfCoshLe` (import shim)
 
-Part of `QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric`.
-
-Archimedean step: T3 `le_of_cosh_le`
-
--- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in
---   hyperbolic 3-space*.
+This module moved to `MathlibContrib.LowDimTopology.Analytic.FluidDynamics.HyperbolicSpace3.Metric.LeOfCoshLe` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric.LeOfCoshLe` lines keep working.
 -/
-
-set_option autoImplicit false
-
-open UpperHalfPlane Topology Set
-
-namespace QOU.FluidDynamics
-
-namespace H3
-
-lemma le_of_cosh_le {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (h : Real.cosh a ≤ Real.cosh b) : a ≤ b := by
-  rwa [Real.cosh_le_cosh, abs_of_nonneg ha, abs_of_nonneg hb] at h
-
-end H3
-
-end QOU.FluidDynamics

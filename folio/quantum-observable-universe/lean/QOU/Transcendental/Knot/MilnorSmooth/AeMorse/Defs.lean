@@ -1,28 +1,9 @@
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.Topology.UniformSpace.HeineCantor
+import MathlibContrib.LowDimTopology.Analytic.Knot.MilnorSmooth.AeMorse.Defs
 
 /-!
-# Almost every height function on a smooth closed curve is Morse: definitions
+# `QOU.Transcendental.Knot.MilnorSmooth.AeMorse.Defs` (import shim)
 
-Part of `QOU.Transcendental.Knot.MilnorSmooth.AeMorse`.
-
--- Ref: [milnor1950] J. Milnor, On the total curvature of knots, Ann. of Math. 52 (1950) 248–257.
+This module moved to `MathlibContrib.LowDimTopology.Analytic.Knot.MilnorSmooth.AeMorse.Defs` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.Knot.MilnorSmooth.AeMorse.Defs` lines keep working.
 -/
-
-set_option autoImplicit false
-
-open MeasureTheory Set
-
-namespace QOU.Transcendental.Knot.MilnorSmooth
-
-variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-local notation "⟪" x ", " y "⟫" => inner ℝ x y
-
-/-- The height function of velocity `⟪u, v⟫` has only nondegenerate critical points. -/
-def Morse (v : ℝ → V) (u : V) : Prop := ∀ t, ⟪u, v t⟫ = 0 → ⟪u, deriv v t⟫ ≠ 0
-
-end QOU.Transcendental.Knot.MilnorSmooth

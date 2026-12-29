@@ -1,27 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Fintype.Card
-import Mathlib.Tactic.Ring
-
-set_option autoImplicit false
+import MathlibContrib.LowDimTopology.Analytic.HeckeTemperleyLieb.ForcedLinkBondCounting
 
 /-!
-# `ForcedLinkBondCounting` — Uniform Normalised Bond-Counting Sum (`(A - 1) · E₀ · (-ln w)`)
+# `QOU.Transcendental.HeckeTemperleyLieb.ForcedLinkBondCounting` (import shim)
 
-Split from `QOU.Transcendental.HeckeTemperleyLieb.ForcedLinkNormalisation` per the
-one-archimedean-step-per-file discipline (`qou-dk7p` / `qou-tnz0`).
-
-Archimedean step: T3 bondCounting_of_uniform
+This module moved to `MathlibContrib.LowDimTopology.Analytic.HeckeTemperleyLieb.ForcedLinkBondCounting` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.HeckeTemperleyLieb.ForcedLinkBondCounting` lines keep working.
 -/
-
-namespace QOU.MathlibExt.ForcedLinkNormalisation
-
-/-- **Pure bond counting.** If every one of the `A − 1` bond letters has the same normalised
-weight `w`, the additive law `B = E₀ · Σ_bonds (−ln w_k)` equals `(A − 1) · E₀ · (−ln w)`. -/
-theorem bondCounting_of_uniform (E₀ w : ℝ) (A : ℕ) (wk : Fin (A - 1) → ℝ)
-    (huni : ∀ k, wk k = w) :
-    E₀ * ∑ k, -Real.log (wk k) = ((A - 1 : ℕ) : ℝ) * (E₀ * -Real.log w) := by
-  simp [huni, Finset.sum_const, Finset.card_univ, Fintype.card_fin]
-  ring
-
-end QOU.MathlibExt.ForcedLinkNormalisation

@@ -1,83 +1,9 @@
-import Mathlib.Tactic
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+import MathlibContrib.Analysis.Analytic.FluidDynamics.burgers_core_strain_cap
 
 /-!
-# QOU.FluidDynamics.burgers_core_strain_cap
+# `QOU.Transcendental.FluidDynamics.burgers_core_strain_cap` (import shim)
 
-**The finite-core strain cap** — deriving the two-regime model's phase-2
-saturation *value* `α = Γ/(πV₁)` from the Gaussian vortex profile
-(bean `qou-zuz0`, sub-item U4 of the model-to-PDE decomposition,
-[`2026-08-14-qns-model-to-pde-uniformity-decomposition.md`](../../../../../docs/audits/2026-08-14-qns-model-to-pde-uniformity-decomposition.md)).
-
-A singular point vortex of circulation `Γ` exerts co-rotation strain
-`Γ/(2πr²)` at distance `r` — **unbounded** as `r → 0`
-(`pointStrain_unbounded`).  A finite Gaussian core of variance `a²`
-(the profile of both the Lamb–Oseen and the steady Burgers vortex, both
-exact NS solutions) exerts
-
-  `coreStrain = Γ/(2πr²) · (1 − exp(−r²/(2a²)))`,
-
-and the elementary inequality `1 − e^{−x} ≤ x` gives the **uniform cap**
-
-  `coreStrain ≤ Γ/(4πa²)`  for every `r > 0`  (`coreStrain_le_cap`),
-
-attained in the limit `r → 0`.  This is the regularization mechanism of
-the overlap regime, *derived*: however close the approach, a finite core
-cannot exert more than `Γ/(4πa²)` strain.  Under the model's stretching
-normalization `V₁ = 4a²` the cap reads `Γ/(π·V₁)` — **the phase-2
-saturation value of `rem:hyperbolic-overlap-saturation`, now derived
-from the exact-solution profile up to the `V₁` normalization
-convention** (`cap_eq_model_saturation`).
-
-**Scope (honest).**  Derived: the cap inequality for the Gaussian
-profile, and its identity with the model's saturation under the stated
-`V₁` convention.  Named conventions/hypotheses, not derived here: the
-choice `V₁ = 4a²` (the model's stretching coordinate is pinned to core
-variance by this dictionary); applying the *single-vortex* profile to
-the two-vortex hyperbolic overlap geometry (the same per-core
-localization hypothesis as the rest of the two-regime model).  The
-steady Burgers balance `γ = 4ν/a²` (strain that holds the core steady)
-is noted in the audit; not needed for the cap.  This file is
-archimedean (`ℝ`) by §7c necessity: `Real.exp` and `Real.pi` are the
-statement.
-
-Archimedean step: T3 `pointStrain_unbounded`. The remaining 2 statement(s) of this file are one per module in the `burgers_core_strain_cap/` chain; import `QOU.Transcendental.FluidDynamics.burgers_core_strain_cap.CapEqModelSaturation` for all of them.
-
+This module moved to `MathlibContrib.Analysis.Analytic.FluidDynamics.burgers_core_strain_cap` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.FluidDynamics.burgers_core_strain_cap` lines keep working.
 -/
-
-namespace QOU.FluidDynamics.BurgersStrainCap
-
-open Real
-
-/-- Co-rotation strain of a singular point vortex at distance `r`:
-    `Γ/(2πr²)`. -/
-noncomputable def pointStrain (Γ r : ℝ) : ℝ := Γ / (2 * π * r ^ 2)
-
-/-- Co-rotation strain of a Gaussian-core vortex (Lamb–Oseen / Burgers
-    profile, core variance `a²`) at distance `r`:
-    `Γ/(2πr²)·(1 − exp(−r²/(2a²)))`. -/
-noncomputable def coreStrain (Γ a2 r : ℝ) : ℝ :=
-  Γ / (2 * π * r ^ 2) * (1 - Real.exp (-(r ^ 2 / (2 * a2))))
-
-/-- **The singular vortex's strain is unbounded on approach**: for every
-    level `M > 0` there is a positive distance at which the point-vortex
-    strain exceeds it (namely `r = √(Γ/(4πM))`, where the strain is
-    exactly `2M`). -/
-theorem pointStrain_unbounded (Γ M : ℝ) (hΓ : 0 < Γ) (hM : 0 < M) :
-    ∃ r : ℝ, 0 < r ∧ M < pointStrain Γ r := by
-  have hπ := Real.pi_pos
-  have harg : 0 < Γ / (4 * π * M) := by positivity
-  refine ⟨Real.sqrt (Γ / (4 * π * M)), Real.sqrt_pos.mpr harg, ?_⟩
-  unfold pointStrain
-  rw [Real.sq_sqrt (le_of_lt harg)]
-  have hden : 2 * π * (Γ / (4 * π * M)) = Γ / (2 * M) := by
-    field_simp
-    ring
-  rw [hden]
-  rw [div_div_eq_mul_div, lt_div_iff₀ (by positivity : (0 : ℝ) < Γ)]
-  nlinarith
-
-
-end QOU.FluidDynamics.BurgersStrainCap

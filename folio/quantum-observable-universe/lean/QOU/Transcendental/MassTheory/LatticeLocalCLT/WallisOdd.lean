@@ -1,28 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import MathlibContrib.Analysis.Analytic.MassTheory.LatticeLocalCLT.WallisOdd
 
 /-!
-# `LatticeLocalCLT`, step 7 of 11: Wallis, odd powers
+# `QOU.Transcendental.MassTheory.LatticeLocalCLT.WallisOdd` (import shim)
 
-The overview is in `LatticeLocalCLT.lean`.
-
-The same reduction formula with `W(1) = ∫_{−π}^{π} cos = 0` gives `W(2j+1) = 0`.
-
-Archimedean step: T3 wallis_odd
+This module moved to `MathlibContrib.Analysis.Analytic.MassTheory.LatticeLocalCLT.WallisOdd` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MassTheory.LatticeLocalCLT.WallisOdd` lines keep working.
 -/
-
-set_option autoImplicit false
-namespace QOU.Archimedean
-namespace LatticeLocalCLT
-
-open Real
-
-/-- **Wallis, odd powers.** `∫_{−π}^{π} cos^{2j+1} = 0`. -/
-theorem wallis_odd (j : ℕ) : ∫ k in (-π)..π, cos k ^ (2 * j + 1) = 0 := by
-  induction j with
-  | zero => simp
-  | succ j ih =>
-    rw [show 2 * (j + 1) + 1 = (2 * j + 1) + 2 by ring, integral_cos_pow, ih]
-    simp
-
-end LatticeLocalCLT
-end QOU.Archimedean

@@ -1,22 +1,9 @@
-import Mathlib.Analysis.Complex.HasPrimitives
+import MathlibContrib.Analysis.Analytic.GaussianSaddle.Primitive
 
 /-!
-# `GaussianSaddle`: an entire function has a primitive
+# `QOU.Transcendental.MathlibExt.GaussianSaddle.Primitive` (import shim)
 
-One step of `QOU.Transcendental.MathlibExt.GaussianSaddle`; the overview is in that file.
-
-Archimedean step: T3 exists_primitive
+This module moved to `MathlibContrib.Analysis.Analytic.GaussianSaddle.Primitive` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.GaussianSaddle.Primitive` lines keep working.
 -/
-
-namespace GaussianSaddle
-
-open Filter Topology MeasureTheory Set Complex
-
-/-- An entire function has a primitive: its wedge integral from `0`. -/
-theorem exists_primitive {f : ℂ → ℂ} (hf : Differentiable ℂ f) :
-    ∃ F : ℂ → ℂ, ∀ z, HasDerivAt F (f z) z := by
-  refine ⟨fun z => wedgeIntegral 0 z f, fun z => ?_⟩
-  have hz : z ∈ Metric.ball (0 : ℂ) (‖z‖ + 1) := by simp
-  exact (hf.differentiableOn.isConservativeOn).hasDerivAt_wedgeIntegral hf.continuous.continuousOn hz
-
-end GaussianSaddle

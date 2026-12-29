@@ -1,39 +1,9 @@
-import QOU.MathlibExt.CurveZeta.WeightedMultisets
-import Mathlib.RingTheory.PowerSeries.PiTopology
+import MathlibContrib.ArithmeticGeometry.Analytic.CurveZeta.EulerProduct
 
 /-!
-# The Euler product of the zeta series of weighted points
+# `QOU.Transcendental.CurveZeta.EulerProduct` (import shim)
 
-`Z = ∏ p, (1 - X ^ deg p)⁻¹` for weighted points, convergent coefficientwise (the product topology on power series).
-Split from `QOU.MathlibExt.CurveZeta` because a convergent product is topology: it lives behind
-the transcendental boundary.
+This module moved to `MathlibContrib.ArithmeticGeometry.Analytic.CurveZeta.EulerProduct` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.CurveZeta.EulerProduct` lines keep working.
 -/
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
-
-open Finset PowerSeries
-
-namespace RiemannRoch
-
-section finite
-
-variable {P : Type*} {deg : P → ℕ}
-variable (hpos : ∀ p, 0 < deg p) (hfin : ∀ n, {p | deg p = n}.Finite)
-
-open scoped PowerSeries.WithPiTopology in
-include hpos hfin in
-/-- **The Euler product**: `Z = ∏ p, (1 - X ^ deg p)⁻¹`, coefficientwise convergent. -/
-theorem hasProd_zetaSeries [DecidableEq P] : HasProd (fun p => eulerFactor (deg p)) (zetaSeries deg) := by
-  unfold HasProd
-  rw [PowerSeries.WithPiTopology.tendsto_iff_coeff_tendsto]
-  intro n
-  refine tendsto_const_nhds.congr' ?_
-  filter_upwards [Filter.eventually_ge_atTop (finite_deg_le hfin n).toFinset] with s hs
-  rw [prod_congr rfl fun p _ => eulerFactor_eq (hpos p), zetaSeries, coeff_mk,
-    coeff_prod_geomSeries hpos fun p hp => hs (by simpa using hp)]
-
-end finite
-
-
-end RiemannRoch

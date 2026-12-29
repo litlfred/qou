@@ -1,25 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import MathlibContrib.LowDimTopology.Analytic.MassTheory.LobachevskyDerivativeAnalytic.AnalyticAtRealSin
 
 /-!
-# `LobachevskyDerivativeAnalytic`, step 1 of 4: `analyticAt_real_sin`
+# `QOU.Transcendental.MassTheory.LobachevskyDerivativeAnalytic.AnalyticAtRealSin` (import shim)
 
-Split from `QOU.Transcendental.MassTheory.LobachevskyDerivativeAnalytic` so that each module carries one archimedean step
-(issue #12834). The file's overview is in `LobachevskyDerivativeAnalytic.lean`.
-
-Archimedean step: T1 analyticAt_real_sin
+This module moved to `MathlibContrib.LowDimTopology.Analytic.MassTheory.LobachevskyDerivativeAnalytic.AnalyticAtRealSin` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MassTheory.LobachevskyDerivativeAnalytic.AnalyticAtRealSin` lines keep working.
 -/
-
-namespace QOU.Archimedean
-
-open Real Set
-
-/-- **`Real.sin` is real-analytic at every point.**  The complex `sin` is
-entire (`Complex.analyticAt_sin`); its restriction to the reals along
-`ofReal`, read off by the real part, is `Real.sin` (`Complex.sin_ofReal_re`).
-Mathlib proves the ℂ side but names no ℝ-side lemma, so this fills the gap. -/
-theorem analyticAt_real_sin (x : ℝ) : AnalyticAt ℝ Real.sin x := by
-  have h : AnalyticAt ℂ Complex.sin (x : ℂ) := Complex.analyticAt_sin
-  simpa [Complex.sin_ofReal_re] using h.re_ofReal
-
-end QOU.Archimedean
