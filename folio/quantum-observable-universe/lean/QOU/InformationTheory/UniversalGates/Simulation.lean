@@ -62,10 +62,14 @@ def withTwo (σ : Fin l ↪ Fin n) : Fin (l + 2) ↪ Fin (n + 2) where
       rw [(Fin.natAdd_injective _ _ h)]
 
 lemma withTwo_left (σ : Fin l ↪ Fin n) (i : Fin l) :
-    withTwo σ (Fin.castAdd 2 i) = Fin.castAdd 2 (σ i) := by simp [withTwo]
+    withTwo σ (Fin.castAdd 2 i) = Fin.castAdd 2 (σ i) := by
+  change Fin.addCases (motive := fun _ => Fin (n + 2)) (fun i => Fin.castAdd 2 (σ i)) (Fin.natAdd n) (Fin.castAdd 2 i) = _
+  exact Fin.addCases_left (motive := fun _ => Fin (n + 2)) i
 
 lemma withTwo_right (σ : Fin l ↪ Fin n) (i : Fin 2) :
-    withTwo σ (Fin.natAdd l i) = Fin.natAdd n i := by simp [withTwo]
+    withTwo σ (Fin.natAdd l i) = Fin.natAdd n i := by
+  change Fin.addCases (motive := fun _ => Fin (n + 2)) (fun i => Fin.castAdd 2 (σ i)) (Fin.natAdd n) (Fin.natAdd l i) = _
+  exact Fin.addCases_right (motive := fun _ => Fin (n + 2)) i
 
 lemma tensor_glue (σ : Fin l ↪ Fin n) (Φ : RealQState R n) (Ψ : RealQState R 2)
     (x : BitVec (n + 2)) (y : BitVec (l + 2)) :
@@ -189,9 +193,8 @@ lemma simulated_gmul {G : Set (RealGate R)} {S T : Bool → Bool → R}
   obtain ⟨C, hC⟩ := hS
   obtain ⟨D, hD⟩ := hT
   refine ⟨(show Circuit G (1 + 2) from D) ++ (show Circuit G (1 + 2) from C), fun Φ => ?_⟩
-  rw [Circuit.eval_append]
-  have h1 := hD Φ
-  rw [h1]
+  refine (Circuit.eval_append (n := 1 + 2) D C _).trans ?_
+  refine (congrArg (Circuit.eval C) (hD Φ)).trans ?_
   refine (hC _).trans ?_
   congr 1
   funext x

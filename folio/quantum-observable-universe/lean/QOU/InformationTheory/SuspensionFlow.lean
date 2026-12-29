@@ -51,7 +51,8 @@ instance : AddAction ℤ (SuspensionCover R F) where
   vadd n p := ((F ^ n) p.1, p.2 - n)
   zero_vadd p := by
     change ((F ^ (0 : ℤ)) p.1, p.2 - ((0 : ℤ) : R)) = p
-    simp
+    simp only [zpow_zero, Equiv.Perm.coe_one, id_eq, Int.cast_zero, sub_zero]
+    rfl
   add_vadd m n p := by
     change ((F ^ (m + n)) p.1, p.2 - ((m + n : ℤ) : R)) =
       ((F ^ m) ((F ^ n) p.1), p.2 - n - m)

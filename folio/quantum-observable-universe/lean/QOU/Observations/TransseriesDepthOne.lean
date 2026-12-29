@@ -133,7 +133,9 @@ theorem leadingCoeff_mul [IsOrderedAddMonoid V] [Ring R] [NoZeroDivisors R] (x y
   by_cases hxy : x.leadingCoeff * y.leadingCoeff = 0
   · rcases mul_eq_zero.mp hxy with h | h <;>
       simp [leadingCoeff_eq_zero.mp h]
-  · rw [leadingCoeff_eq, order_mul_of_nonzero hxy, coeff_mul_order_add_order]
+  · have hx : x ≠ 0 := fun h => hxy (by simp [h])
+    have hy : y ≠ 0 := fun h => hxy (by simp [h])
+    rw [leadingCoeff_eq, HahnSeries.order_mul hx hy, coeff_mul_order_add_order]
 
 universe u v
 

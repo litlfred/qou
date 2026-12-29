@@ -120,7 +120,6 @@ theorem induction_of_le_one : ∀ (N : ℕ) (μ : Fin d → ℕ), ∑ x : Fin d,
     have hz0 : μ z = 0 := by have := h1 z; omega
     have ha : Adj y z := Or.inr hyz
     have hm := sum_move (fun x => (x : ℕ)) ha.ne (by omega : 0 < μ y)
-    simp only at hm
     refine hG μ y z ha hz0 (by omega) hs (ih _ (by omega) _ rfl (fun x => ?_)
       ((sum_move_one ha.ne (by omega)).trans hs))
     unfold move

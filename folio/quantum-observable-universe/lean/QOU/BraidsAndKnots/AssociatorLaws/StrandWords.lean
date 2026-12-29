@@ -127,9 +127,10 @@ theorem head_smul {X : C} [MonoidalPreadditive C] (s : ℚ) (f : X ⊗ X ⟶ X �
 
 /-- `t_{X, X^{⊗n}}` is the word `residue`. -/
 theorem residue_eq {X : C} (s : ℚ) (e : X ⊗ X ⟶ X ⊗ X)
-    (ht : (I.t X X : X ⊗ X ⟶ X ⊗ X) = (β_ X X).hom - s • e) : ∀ n : ℕ,
+    (ht : (I.t X X).asHom = (β_ X X).hom - s • e) : ∀ n : ℕ,
     (show End (strandPow X (n + 1)) from I.t X (strandPow X n)) =
-      residue s n (A := End (strandPow X (n + 1))) (strand (β_ X X).hom n) (strand e n)
+      residue s n (A := End (strandPow X (n + 1))) (fun i => End.of (strand (β_ X X).hom n i))
+        (fun i => End.of (strand e n i))
   | 0 => I.t_unit_right X
   | n + 1 => by
     have h1 : (show End (strandPow X (n + 2)) from I.t X (strandPow X (n + 1))) =
@@ -137,31 +138,36 @@ theorem residue_eq {X : C} (s : ℚ) (e : X ⊗ X ⟶ X ⊗ X)
       rw [← I.t_right, conj_conj, Iso.symm_self_id]
       simp [conj]; rfl
     have h2 : conj (α_ X X (strandPow X n)).symm (I.t12 X X (strandPow X n)) =
-        head (β_ X X).hom (strandPow X n) - s • head e (strandPow X n) := by
+        End.of (head (β_ X X).hom (strandPow X n)) - s • End.of (head e (strandPow X n)) := by
+      refine End.ext ?_
+      change _ = head (β_ X X).hom (strandPow X n) - s • head e (strandPow X n)
       rw [← head_smul, ← head_sub, ← ht]; rfl
     have h3 : conj (α_ X X (strandPow X n)).symm (I.t13 X X (strandPow X n)) =
-        head (β_ X X).hom (strandPow X n) ≫ X ◁ I.t X (strandPow X n) ≫
-          head (β_ X X).hom (strandPow X n) := by
+        End.of (head (β_ X X).hom (strandPow X n) ≫ X ◁ (I.t X (strandPow X n)).asHom ≫
+          head (β_ X X).hom (strandPow X n)) := by
       rw [InfBraiding.t13, conj_conj]
+      refine End.ext ?_
       simp only [conj, head, Iso.trans_hom, Iso.trans_inv, Iso.symm_hom, Iso.symm_inv,
         whiskerRightIso_hom, whiskerRightIso_inv, Category.assoc,
         SymmetricCategory.braiding_swap_eq_inv_braiding]
     rw [h1, conj_add, h2, h3]
     have ih := residue_eq s e ht n
-    have h4 : (show End (strandPow X (n + 2)) from X ◁ I.t X (strandPow X n)) =
-        residue s n (A := End (strandPow X (n + 2))) (fun i => strand (β_ X X).hom (n + 1) i.succ)
-          (fun i => strand e (n + 1) i.succ) :=
+    have h4 : (show End (strandPow X (n + 2)) from End.of (X ◁ (I.t X (strandPow X n)).asHom)) =
+        residue s n (A := End (strandPow X (n + 2))) (fun i => End.of (strand (β_ X X).hom (n + 1) i.succ))
+          (fun i => End.of (strand e (n + 1) i.succ)) :=
       (congrArg (whiskerLeftHom X (strandPow X (n + 1))) ih).trans
         (map_residue (whiskerLeftHom X (strandPow X (n + 1))).toRatAlgHom s n _ _)
     rw [residue, ← h4]
+    refine End.ext ?_
+    change _ + _ = _ + _ ≫ _ ≫ _
     rfl
 
 /-- The word for `t_{X, X^{⊗n}}` on the last `n + 1` of `n + 2` strands. -/
 theorem residue_succ {X : C} (s : ℚ) (e : X ⊗ X ⟶ X ⊗ X)
-    (ht : (I.t X X : X ⊗ X ⟶ X ⊗ X) = (β_ X X).hom - s • e) (n : ℕ) :
-    (show End (strandPow X (n + 2)) from X ◁ I.t X (strandPow X n)) =
-      residue s n (A := End (strandPow X (n + 2))) (fun i => strand (β_ X X).hom (n + 1) i.succ)
-        (fun i => strand e (n + 1) i.succ) :=
+    (ht : (I.t X X).asHom = (β_ X X).hom - s • e) (n : ℕ) :
+    (show End (strandPow X (n + 2)) from End.of (X ◁ (I.t X (strandPow X n)).asHom)) =
+      residue s n (A := End (strandPow X (n + 2))) (fun i => End.of (strand (β_ X X).hom (n + 1) i.succ))
+        (fun i => End.of (strand e (n + 1) i.succ)) :=
   (congrArg (whiskerLeftHom X (strandPow X (n + 1))) (residue_eq I s e ht n)).trans
     (map_residue (whiskerLeftHom X (strandPow X (n + 1))).toRatAlgHom s n _ _)
 
@@ -193,37 +199,40 @@ theorem conj_eval {Y Z : C} (i : Y ≅ Z) (a b : End Z) (p : FreeAlgebra ℚ (Fi
     conj i (eval a b p) = eval (conj i a) (conj i b) p := by
   have h := eval_comp i.hom (A := conj i a) (B := conj i b) (A' := a) (B' := b) (by simp [conj])
     (by simp [conj]) p
-  change i.hom ≫ (show Z ⟶ Z from eval a b p) ≫ i.inv = _
+  refine End.ext ?_
+  change i.hom ≫ (eval a b p).asHom ≫ i.inv = _
   rw [← Category.assoc, ← h, Category.assoc, i.hom_inv_id, Category.comp_id]
 
 /-- **A strand map of the deformed category is a strand map of `C`, conjugated by the associator.** -/
 theorem strand_deformed {X : C} (s : ℚ) (e : X ⊗ X ⟶ X ⊗ X)
-    (ht : (I.t X X : X ⊗ X ⟶ X ⊗ X) = (β_ X X).hom - s • e) (c : X ⊗ X ⟶ X ⊗ X) :
+    (ht : (I.t X X).asHom = (β_ X X).hom - s • e) (c : X ⊗ X ⟶ X ⊗ X) :
     ∀ (n : ℕ) (i : Fin n),
-      (show End (strandPow X (n + 1)) from deformedStrand (drinfeld hE hΦ I hN) c n i) =
-      deformedAt Φ s (h • (1 : End (strandPow X (n + 1)))) n (strand c n) (strand (β_ X X).hom n)
-        (strand e n) i
+      End.of (deformedStrand (drinfeld hE hΦ I hN) c n i) =
+      deformedAt Φ s (h • (1 : End (strandPow X (n + 1)))) n (fun i => End.of (strand c n i))
+        (fun i => End.of (strand (β_ X X).hom n i)) (fun i => End.of (strand e n i)) i
   | 0, i => i.elim0
   | n + 1, i => by
     refine Fin.cases ?_ (fun i => ?_) i
     · let Y := strandPow X n
       let F := drinfeld hE hΦ I hN
       have ha : conj (α_ X X Y).symm ((I.scale h).t12 X X Y) =
-          h • (1 : End (strandPow X (n + 2))) * ((show End (strandPow X (n + 2)) from strand (β_ X X).hom (n + 1) 0) -
-              s • (show End (strandPow X (n + 2)) from strand e (n + 1) 0)) := by
+          h • (1 : End (strandPow X (n + 2))) * ((End.of (strand (β_ X X).hom (n + 1) 0) : End (strandPow X (n + 2))) -
+              s • (End.of (strand e (n + 1) 0) : End (strandPow X (n + 2)))) := by
         rw [smul_mul_assoc, one_mul]
-        change (α_ X X Y).inv ≫ (h • (I.t X X : X ⊗ X ⟶ X ⊗ X)) ▷ Y ≫ (α_ X X Y).hom =
+        refine End.ext ?_
+        change (α_ X X Y).inv ≫ (h • (I.t X X).asHom) ▷ Y ≫ (α_ X X Y).hom =
           h • (head (β_ X X).hom Y - s • head e Y)
         rw [← head_smul, ← head_sub, ← ht, MonoidalLinear.smul_whiskerRight, Linear.smul_comp,
           Linear.comp_smul]
         rfl
       have hb : conj (α_ X X Y).symm ((I.scale h).t23 X X Y) =
           h • (1 : End (strandPow X (n + 2))) *
-            residue s n (A := End (strandPow X (n + 2))) (fun i => strand (β_ X X).hom (n + 1) i.succ)
-              (fun i => strand e (n + 1) i.succ) := by
+            residue s n (A := End (strandPow X (n + 2))) (fun i => End.of (strand (β_ X X).hom (n + 1) i.succ))
+              (fun i => End.of (strand e (n + 1) i.succ)) := by
         rw [smul_mul_assoc, one_mul, ← residue_succ I s e ht n, InfBraiding.t23, conj_conj,
           Iso.symm_self_id]
-        change 𝟙 _ ≫ X ◁ (h • (I.t X Y : X ⊗ Y ⟶ X ⊗ Y)) ≫ 𝟙 _ = h • X ◁ I.t X Y
+        refine End.ext ?_
+        change 𝟙 _ ≫ X ◁ (h • (I.t X Y).asHom) ≫ 𝟙 _ = h • X ◁ (I.t X Y).asHom
         rw [MonoidalLinear.whiskerLeft_smul, Category.id_comp, Category.comp_id]
       have h1 := conj_eval (α_ X X Y).symm ((I.scale h).t12 X X Y) ((I.scale h).t23 X X Y) Φ
       have h2 := conj_eval (α_ X X Y).symm ((I.scale h).t23 X X Y) ((I.scale h).t12 X X Y) Φ
@@ -231,7 +240,8 @@ theorem strand_deformed {X : C} (s : ℚ) (e : X ⊗ X ⟶ X ⊗ X)
       rw [deformedStrand_zero]
       refine Eq.trans ?_ (congrArg₂
         (fun x y : End (strandPow X (n + 2)) =>
-          x * (show End (strandPow X (n + 2)) from head c Y) * y) h1 h2)
+          x * (End.of (head c Y) : End (strandPow X (n + 2))) * y) h1 h2)
+      refine End.ext ?_
       change ((α_ X X Y).inv ≫ _) ≫ c ▷ Y ≫ (_ ≫ (α_ X X Y).hom) =
         ((α_ X X Y).inv ≫ _ ≫ (α_ X X Y).hom) ≫ ((α_ X X Y).inv ≫ c ▷ Y ≫ (α_ X X Y).hom) ≫
           ((α_ X X Y).inv ≫ _ ≫ (α_ X X Y).hom)
@@ -239,18 +249,20 @@ theorem strand_deformed {X : C} (s : ℚ) (e : X ⊗ X ⟶ X ⊗ X)
       rfl
     · have h1 : whiskerLeftHom X (strandPow X (n + 1)) (h • (1 : End (strandPow X (n + 1)))) =
           h • (1 : End (strandPow X (n + 2))) := by
+        refine End.ext ?_
         change X ◁ (h • 𝟙 _) = h • 𝟙 _
         rw [MonoidalLinear.whiskerLeft_smul, MonoidalCategory.whiskerLeft_id]; rfl
       have h2 := map_deformedAt (whiskerLeftHom X (strandPow X (n + 1))).toRatAlgHom Φ s
-        (h • (1 : End (strandPow X (n + 1)))) n (strand c n) (strand (β_ X X).hom n) (strand e n) i
+        (h • (1 : End (strandPow X (n + 1)))) n (fun i => End.of (strand c n i))
+        (fun i => End.of (strand (β_ X X).hom n i)) (fun i => End.of (strand e n i)) i
       rw [show (whiskerLeftHom X (strandPow X (n + 1))).toRatAlgHom
         (h • (1 : End (strandPow X (n + 1)))) = _ from h1] at h2
       have h3 := (congrArg (whiskerLeftHom X (strandPow X (n + 1)))
         (strand_deformed s e ht c n i)).trans h2
       rw [deformedStrand_succ]
       change _ = deformedAt Φ s (h • (1 : End (strandPow X (n + 2)))) n
-        (fun i => strand c (n + 1) i.succ) (fun i => strand (β_ X X).hom (n + 1) i.succ)
-        (fun i => strand e (n + 1) i.succ) i
+        (fun i => End.of (strand c (n + 1) i.succ)) (fun i => End.of (strand (β_ X X).hom (n + 1) i.succ))
+        (fun i => End.of (strand e (n + 1) i.succ)) i
       exact h3
 
 omit [Linear ℚ C] [SymmetricCategory C] in
@@ -271,54 +283,57 @@ theorem strand_linear {X : C} (a : K) (f g : X ⊗ X ⟶ X ⊗ X) : ∀ (n : ℕ
 /-- `f ↦ f` on the strands `i`, `i + 1`, as a ring homomorphism. -/
 def strandHom (X : C) (n : ℕ) (i : Fin n) : End (X ⊗ X) →ₐ[K] End (strandPow X (n + 1)) :=
   AlgHom.ofLinearMap
-    { toFun := fun f => strand f n i
-      map_add' := fun f g => by
-        have := strand_linear (K := K) (C := C) 1 (show X ⊗ X ⟶ X ⊗ X from f) g n i
-        rwa [one_smul, one_smul] at this
-      map_smul' := fun a f => by
+    { toFun := fun f => End.of (strand f.asHom n i)
+      map_add' := fun f g => End.ext <| by
+        have := strand_linear (K := K) (C := C) 1 f.asHom g.asHom n i
+        rw [one_smul, one_smul] at this
+        exact this
+      map_smul' := fun a f => End.ext <| by
         have h0 : strand (0 : X ⊗ X ⟶ X ⊗ X) n i = 0 := by
           have h1 := strand_linear (K := K) (-1) (0 : X ⊗ X ⟶ X ⊗ X) 0 n i
           rw [neg_one_smul, neg_one_smul, neg_zero, add_zero, add_neg_cancel] at h1
           exact h1
-        have := strand_linear (K := K) (C := C) a (0 : X ⊗ X ⟶ X ⊗ X) f n i
-        rwa [zero_add, h0, zero_add] at this }
-    (strand_id X n i) (fun f g => (strand_comp g f n i).symm)
+        have := strand_linear (K := K) (C := C) a (0 : X ⊗ X ⟶ X ⊗ X) f.asHom n i
+        rw [zero_add, h0, zero_add] at this
+        exact this }
+    (End.ext (strand_id X n i)) (fun f g => End.ext (strand_comp g.asHom f.asHom n i).symm)
 
 omit [SymmetricCategory C] in
 /-- `h (f − s g)` on the strands `i`, `i + 1`. -/
 theorem strand_scale_sub {X : C} (a : K) (s : ℚ) (f g : X ⊗ X ⟶ X ⊗ X) (n : ℕ) (j : Fin n) :
-    (show End (strandPow X (n + 1)) from strand (a • (f - s • g)) n j) =
+    (End.of (strand (a • (f - s • g)) n j) : End (strandPow X (n + 1))) =
       a • (1 : End (strandPow X (n + 1))) *
-        ((show End (strandPow X (n + 1)) from strand f n j) -
-          s • (show End (strandPow X (n + 1)) from strand g n j)) := by
+        ((End.of (strand f n j) : End (strandPow X (n + 1))) -
+          s • (End.of (strand g n j) : End (strandPow X (n + 1)))) := by
   let ψ := (strandHom (K := K) X n j).toRingHom.toRatAlgHom
   rw [smul_mul_assoc, one_mul]
-  refine (map_smul (strandHom (K := K) X n j) a (show End (X ⊗ X) from f - s • g)).trans
+  refine (map_smul (strandHom (K := K) X n j) a (End.of (f - s • g))).trans
     (congrArg (a • ·) ?_)
-  exact (map_sub ψ (show End (X ⊗ X) from f) (s • (show End (X ⊗ X) from g))).trans
+  exact (map_sub ψ (End.of f) (s • End.of g)).trans
     (by rw [map_smul]; rfl)
 
 /-- **The crossings of the deformed category are the words `crossingWord`** in the crossings, cups and
 caps of `C`. -/
 theorem crossing_deformed {X : C} (s : ℚ) (e : X ⊗ X ⟶ X ⊗ X)
-    (ht : (I.t X X : X ⊗ X ⟶ X ⊗ X) = (β_ X X).hom - s • e) (n : ℕ) (i : Fin n) :
-    (show End (strandPow X (n + 1)) from
-        deformedStrand (drinfeld hE hΦ I hN) ((drinfeld hE hΦ I hN).braid X X).hom n i) =
-      crossingWord E Φ s (h • (1 : End (strandPow X (n + 1)))) n (strand (β_ X X).hom n)
-        (strand e n) i := by
+    (ht : (I.t X X).asHom = (β_ X X).hom - s • e) (n : ℕ) (i : Fin n) :
+    (End.of (deformedStrand (drinfeld hE hΦ I hN)
+      ((drinfeld hE hΦ I hN).braid X X).hom n i) : End (strandPow X (n + 1))) =
+      crossingWord E Φ s (h • (1 : End (strandPow X (n + 1)))) n
+        (fun i => End.of (strand (β_ X X).hom n i)) (fun i => End.of (strand e n i)) i := by
   rw [crossingWord, strand_deformed hE hΦ I hN s e ht]
   congr 1
   funext j
   let ψ := (strandHom (K := K) X n j).toRingHom.toRatAlgHom
-  have hψ : ∀ f, ψ f = strand f n j := fun _ => rfl
-  have h1 := map_eval ψ (h • (I.t X X : End (X ⊗ X))) 0 E
-  have h2 : ψ (h • (I.t X X : End (X ⊗ X))) = h • (1 : End (strandPow X (n + 1))) *
-      ((show End (strandPow X (n + 1)) from strand (β_ X X).hom n j) -
-        s • (show End (strandPow X (n + 1)) from strand e n j)) := by
+  have hψ : ∀ f, ψ f = End.of (strand f.asHom n j) := fun _ => rfl
+  have h1 := map_eval ψ (h • I.t X X) 0 E
+  have h2 : ψ (h • I.t X X) = h • (1 : End (strandPow X (n + 1))) *
+      ((End.of (strand (β_ X X).hom n j) : End (strandPow X (n + 1))) -
+        s • (End.of (strand e n j) : End (strandPow X (n + 1)))) := by
     rw [← strand_scale_sub, ← ht]; rfl
   rw [h2, map_zero] at h1
   rw [drinfeld_braid]
-  exact (strand_comp _ _ n j).symm.trans (congrArg (· ≫ strand (β_ X X).hom n j) h1)
+  exact End.ext ((strand_comp _ _ n j).symm.trans
+    (congrArg (fun x => x.asHom ≫ strand (β_ X X).hom n j) h1))
 
 end Category
 

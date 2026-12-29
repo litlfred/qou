@@ -2,6 +2,7 @@ import Mathlib.Algebra.Quaternion
 import Mathlib.Data.Matrix.Mul
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Data.Real.Basic
 
 /-!

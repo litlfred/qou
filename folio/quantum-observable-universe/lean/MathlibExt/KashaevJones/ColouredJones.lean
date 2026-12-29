@@ -77,10 +77,10 @@ theorem tU_zpow (k : ℤ) : zp tU k = T k := by
 theorem tU_injective : Function.Injective (zp tU) := by
   intro a b h
   rw [tU_zpow, tU_zpow] at h
-  exact Finsupp.single_left_injective one_ne_zero h
+  exact Finsupp.single_left_injective one_ne_zero (congrArg AddMonoidAlgebra.coeff h)
 
 theorem tU_regular (n : ℕ) : IsRegular (sFact tU n) := by
-  refine isRegular_of_ne_zero (prod_ne_zero_iff.mpr fun k _ h => ?_)
+  refine IsRegular.of_ne_zero (prod_ne_zero_iff.mpr fun k _ h => ?_)
   have := tU_injective (sub_eq_zero.mp h)
   omega
 
@@ -127,7 +127,7 @@ noncomputable def jonesPoly (b : Σ n, BraidGroup n) : ℤ[T;T⁻¹] :=
 theorem jonesGen_openInv (n : ℕ) (b : BraidGroup n) : (jonesGen N).openInv n b = jonesPoly N ⟨n, b⟩ • 1 := by
   obtain ⟨c, hc⟩ := jonesGen_scalar N n b
   have h : jonesPoly N ⟨n, b⟩ = c := by
-    rw [jonesPoly, hc, LinearMap.smul_apply, Module.End.one_apply, Finsupp.smul_apply, smul_eq_mul]
+    rw [jonesPoly, hc]
     exact (congrArg (c * ·) Finsupp.single_eq_same).trans (mul_one c)
   rw [h, hc]
 
@@ -147,7 +147,6 @@ theorem tr_jonesMu : tr (tens (jonesMu tU N) 1) = ∑ i : Fin N, zp tU (2 * (2 *
   refine (Fintype.sum_unique (ι := PUnit) _).trans (sum_congr rfl fun i _ => ?_)
   have h2 := ampR_single (J := Strand (Fin N) 0) (jonesMu tU N) PUnit.unit i
   refine (congrArg (fun v : Strand (Fin N) 0 × Fin N →₀ ℤ[T;T⁻¹] => v (PUnit.unit, i)) h2).trans ?_
-  dsimp only
   rw [jonesMu, linearCombination_single, one_smul, Finsupp.mapDomain_single, Finsupp.single_eq_same]
 
 /-- `tr μ_J ≠ 0` over `ℤ[T, T⁻¹]`: at `T = 1` it is `N`. -/

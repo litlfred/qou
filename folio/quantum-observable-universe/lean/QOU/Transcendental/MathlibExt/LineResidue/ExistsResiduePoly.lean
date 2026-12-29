@@ -58,9 +58,9 @@ theorem exists_residue_poly (α β : ℂ) (i : ℕ) : ∃ q : ℂ[X], q.natDegre
   set E₀ : ℂ → ℂ := fun u => ∑ b ∈ Finset.range (i + 1), e b * (k * u ^ 2) ^ b with hE₀
   set H₀ : ℂ → ℂ := fun u => ∑ j ∈ Finset.range (i + 1), h j * (k * u) ^ j with hH₀
   have aS : AnalyticAt ℂ (fun u : ℂ => S (k * u ^ 2)) 0 :=
-    AnalyticAt.comp' (f := fun u : ℂ => (k:ℂ) * u ^ 2) (by simpa using hS) (by fun_prop)
+    AnalyticAt.comp (f := fun u : ℂ => (k:ℂ) * u ^ 2) (by simpa using hS) (by fun_prop)
   have aR : AnalyticAt ℂ (fun u : ℂ => R (k * u)) 0 :=
-    AnalyticAt.comp' (f := fun u : ℂ => (k:ℂ) * u) (by simpa using hR) (by fun_prop)
+    AnalyticAt.comp (f := fun u : ℂ => (k:ℂ) * u) (by simpa using hR) (by fun_prop)
   have aE₀ : AnalyticAt ℂ E₀ 0 := by rw [hE₀]; fun_prop
   have aH₀ : AnalyticAt ℂ H₀ 0 := by rw [hH₀]; fun_prop
   have hrem : HasPolarPart (fun u => (k : ℂ)⁻¹ * (E₀ u * (k ^ (i + 1) * R (k * u)) + k ^ (i + 1) * u ^ (i + 1) * S (k * u ^ 2) * (H₀ u + (k * u) ^ (i + 1) * R (k * u)))) 0 0 := by

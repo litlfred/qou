@@ -265,7 +265,7 @@ theorem halfStep_mem_range_iff :
     rw [toHalfStep_apply] at hu
     have h2 := congrArg AetherExt.snd hu
     simp [qRoot] at h2
-    exact isUnit_of_mul_eq_one_right _ _ h2
+    exact IsUnit.of_mul_eq_one_right (b := _) _ h2
   · rintro ⟨e, rfl⟩
     refine ⟨⟨(e⁻¹ : Kˣ), (e⁻¹ : Kˣ)⟩, ?_⟩
     rw [toHalfStep_apply]

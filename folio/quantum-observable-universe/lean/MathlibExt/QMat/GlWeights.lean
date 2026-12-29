@@ -1,4 +1,5 @@
 import MathlibExt.QMat.GlOperators
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # The row operators and the weights

@@ -55,7 +55,7 @@ def partsLE : ℕ → ℕ → ℕ → List (List ℕ)
 /-- Every member of `partsLE f m n` is weakly decreasing, has positive parts `≤ m`, and sums
 to `n`. -/
 theorem partsLE_sound : ∀ (f m n : ℕ) (l : List ℕ), l ∈ partsLE f m n →
-    l.Sorted (· ≥ ·) ∧ (∀ x ∈ l, 0 < x ∧ x ≤ m) ∧ l.sum = n
+    l.Pairwise (· ≥ ·) ∧ (∀ x ∈ l, 0 < x ∧ x ≤ m) ∧ l.sum = n
   | 0, m, n, l, hl => by
     by_cases hn : n = 0
     · simp only [partsLE, hn, if_true, List.mem_singleton] at hl
@@ -68,7 +68,7 @@ theorem partsLE_sound : ∀ (f m n : ℕ) (l : List ℕ), l ∈ partsLE f m n �
     · simp only [partsLE, hn, if_false, List.mem_flatMap, List.mem_range, List.mem_map] at hl
       obtain ⟨i, hi, l', hl', rfl⟩ := hl
       obtain ⟨hs, hb, hsum⟩ := partsLE_sound f (i + 1) (n - (i + 1)) l' hl'
-      refine ⟨List.sorted_cons.2 ⟨fun b hb' => (hb b hb').2, hs⟩, ?_, ?_⟩
+      refine ⟨List.pairwise_cons.2 ⟨fun b hb' => (hb b hb').2, hs⟩, ?_, ?_⟩
       · intro x hx
         rcases List.mem_cons.1 hx with rfl | hx
         · omega
@@ -77,7 +77,7 @@ theorem partsLE_sound : ∀ (f m n : ℕ) (l : List ℕ), l ∈ partsLE f m n �
 
 /-- Every weakly decreasing list of positive integers `≤ m` with sum `n ≤ f` is in
 `partsLE f m n`. -/
-theorem mem_partsLE : ∀ (f m n : ℕ) (l : List ℕ), n ≤ f → l.Sorted (· ≥ ·) →
+theorem mem_partsLE : ∀ (f m n : ℕ) (l : List ℕ), n ≤ f → l.Pairwise (· ≥ ·) →
     (∀ x ∈ l, 0 < x) → (∀ x ∈ l, x ≤ m) → l.sum = n → l ∈ partsLE f m n
   | 0, m, n, l, hn, _, hpos, _, hs => by
     cases l with
@@ -97,7 +97,7 @@ theorem mem_partsLE : ∀ (f m n : ℕ) (l : List ℕ), n ≤ f → l.Sorted (·
       have ha := hpos a (by simp)
       have ham := hle a (by simp)
       simp only [List.sum_cons] at hs
-      rw [List.sorted_cons] at hsort
+      rw [List.pairwise_cons] at hsort
       have hn0 : n ≠ 0 := by omega
       simp only [partsLE, hn0, if_false, List.mem_flatMap, List.mem_range, List.mem_map]
       refine ⟨a - 1, by omega, l, ?_, by rw [show a - 1 + 1 = a by omega]⟩
@@ -107,13 +107,13 @@ theorem mem_partsLE : ∀ (f m n : ℕ) (l : List ℕ), n ≤ f → l.Sorted (·
 
 /-- The diagram with row lengths `l` (and `⊥` when `l` is not weakly decreasing). -/
 noncomputable def diag (l : List ℕ) : YoungDiagram :=
-  if h : l.Sorted (· ≥ ·) then YoungDiagram.ofRowLens l h else ⊥
+  if h : l.Pairwise (· ≥ ·) then YoungDiagram.ofRowLens l h.sortedGE else ⊥
 
-theorem diag_eq (l : List ℕ) (h : l.Sorted (· ≥ ·)) : diag l = YoungDiagram.ofRowLens l h :=
+theorem diag_eq (l : List ℕ) (h : l.Pairwise (· ≥ ·)) : diag l = YoungDiagram.ofRowLens l h.sortedGE :=
   dif_pos h
 
 theorem diag_rowLens (μ : YoungDiagram) : diag μ.rowLens = μ := by
-  rw [diag_eq _ μ.rowLens_sorted, YoungDiagram.ofRowLens_to_rowLens_eq_self]
+  rw [diag_eq _ μ.rowLens_sorted.pairwise, YoungDiagram.ofRowLens_to_rowLens_eq_self]
 
 /-- **A sum over the diagrams with `n` cells is a sum over `partsLE n n n`.** -/
 theorem sum_cards_eq {M : Type*} [AddCommMonoid M] (n : ℕ) (g : YoungDiagram → M) :
@@ -126,7 +126,7 @@ theorem sum_cards_eq {M : Type*} [AddCommMonoid M] (n : ℕ) (g : YoungDiagram �
   · intro μ _
     have hsum : μ.1.rowLens.sum = n := by
       rw [← QOU.Mathlib.card_cells_eq_rowLens_sum, μ.2]
-    exact List.mem_toFinset.2 (mem_partsLE n n n _ le_rfl μ.1.rowLens_sorted
+    exact List.mem_toFinset.2 (mem_partsLE n n n _ le_rfl μ.1.rowLens_sorted.pairwise
       (fun x hx => μ.1.pos_of_mem_rowLens x hx)
       (fun x hx => hsum ▸ List.le_sum_of_mem hx) hsum)
   · intro l _; exact Finset.mem_univ _
@@ -161,7 +161,7 @@ theorem one_le_of_mem_hooks {l : List ℕ} {x : ℕ} (hx : x ∈ QOU.Mass.hooks 
   simp [QOU.Mass.hookAt]
 
 /-- **The hook-length formula determines `dim_bal(λ)` in `ℤ[T, T⁻¹]`.** -/
-theorem dimBal_uT_eq (l : List ℕ) (hl : l.Sorted (· ≥ ·)) (X : LaurentPolynomial ℤ)
+theorem dimBal_uT_eq (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) (X : LaurentPolynomial ℤ)
     (hX : X * ((QOU.Mass.hooks l).map (qIntL uT)).prod = ∏ m ∈ range l.sum, qIntL uT (m + 1)) :
     dimBal uT (diag l) = X := by
   have hne : ((QOU.Mass.hooks l).map (qIntL uT)).prod ≠ 0 := by
@@ -169,7 +169,7 @@ theorem dimBal_uT_eq (l : List ℕ) (hl : l.Sorted (· ≥ ·)) (X : LaurentPoly
     obtain ⟨x, hx, hx0⟩ := List.mem_map.1 h0
     exact qIntL_uT_ne_zero x (one_le_of_mem_hooks hx) hx0
   have h := dimBal_mul_hook uT (diag l)
-  rw [diag_eq l hl, ← QOU.Mass.QHookDiagram.hooks_prod_eq _ l hl,
+  rw [diag_eq l hl, ← QOU.Mass.QHookDiagram.hooks_prod_eq _ l hl.sortedGE,
     QOU.Mathlib.card_cells_ofRowLens] at h
   rw [diag_eq l hl]
   exact mul_right_cancel₀ hne (h.trans hX.symm)

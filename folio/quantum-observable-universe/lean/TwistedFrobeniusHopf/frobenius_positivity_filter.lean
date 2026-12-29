@@ -7,6 +7,9 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.DeriveFintype
 import Mathlib.Tactic.Ring
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.ParticleInteractions.frobenius_positivity_filter
 
@@ -153,7 +156,7 @@ theorem parity_odd_card (A : ℕ) (hA : 1 ≤ A) :
       rw [Fin.sum_univ_succ] at hs'
       simp only [Fin.tail]
       exact (eq_sub_of_add_eq hs').symm
-    dsimp only
+    (try dsimp only)
     rw [hhead, Fin.cons_self_tail]
   · -- right inverse: `tail (cons h t) = t`
     intro t _
@@ -211,7 +214,7 @@ theorem parity_even_card (A : ℕ) (hA : 1 ≤ A) :
       rw [Fin.sum_univ_succ] at hs'
       simp only [Fin.tail]
       exact neg_eq_of_add_eq_zero_left hs'
-    dsimp only
+    (try dsimp only)
     rw [hhead, Fin.cons_self_tail]
   · intro t _
     exact Fin.tail_cons _ _

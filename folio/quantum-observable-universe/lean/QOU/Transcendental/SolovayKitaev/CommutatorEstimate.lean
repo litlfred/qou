@@ -16,6 +16,8 @@ Archimedean step: T3 `norm_commutator_sub_le`
 
 namespace QOU.InformationTheory
 
+open scoped commutatorElement
+
 /-- If `v` and `w` are unitaries with first-order parts `p` and `q`, then the group commutator of `v`
 and `w` is `1 + (p q - q p)` up to an explicit error of third order. -/
 theorem norm_commutator_sub_le {𝓡 : Type*} [NormedRing 𝓡] [StarRing 𝓡] [CStarRing 𝓡] [Nontrivial 𝓡]

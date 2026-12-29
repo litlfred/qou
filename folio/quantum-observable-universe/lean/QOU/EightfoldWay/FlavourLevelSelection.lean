@@ -91,11 +91,12 @@ theorem closure_ne_top_of_commute {G : Type*} [Group G] {x y : G} (hxy : Commute
     · rw [Set.mem_singleton_iff.mp hb]; exact hxy
     · rw [Set.mem_singleton_iff.mp ha]; exact hxy.symm
     · rw [Set.mem_singleton_iff.mp ha, Set.mem_singleton_iff.mp hb]
-  letI := Subgroup.closureCommGroupOfComm hc
+  have hcomm := Subgroup.isMulCommutative_closure (k := ({x, y} : Set G))
+    fun a ha b hb _ => hc a ha b hb
   have hg : g ∈ Subgroup.closure ({x, y} : Set G) := htop ▸ Subgroup.mem_top g
   have hh : h ∈ Subgroup.closure ({x, y} : Set G) := htop ▸ Subgroup.mem_top h
   apply hgh
-  have := mul_comm (⟨g, hg⟩ : Subgroup.closure ({x, y} : Set G)) ⟨h, hh⟩
+  have := hcomm.is_comm.comm (⟨g, hg⟩ : Subgroup.closure ({x, y} : Set G)) ⟨h, hh⟩
   exact congrArg Subtype.val this
 
 /-! ## Hessian quotients: one central involution -/

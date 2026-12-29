@@ -65,11 +65,9 @@ theorem not_hyperbolic_of_weighted_homogeneous {f : ℂ × ℂ → ℂ} (hf : Co
   · refine Subtype.ext (Subtype.ext ?_)
     change WithLp.toLp 2 ((Circle.exp (a * 0) : ℂ) * _, (Circle.exp (b * 0) : ℂ) * _) = _
     rw [mul_zero, mul_zero, Circle.exp_zero, Circle.coe_one, one_mul, one_mul]
-    rfl
   · refine Subtype.ext (Subtype.ext ?_)
     change WithLp.toLp 2 ((Circle.exp (a * (2 * Real.pi)) : ℂ) * _, (Circle.exp (b * (2 * Real.pi)) : ℂ) * _) = _
     rw [hfull, hfull, Circle.coe_one, one_mul, one_mul]
-    rfl
   · refine Circle.ext ?_
     change f (WithLp.ofLp (R t x.1.1)) / ‖f (WithLp.ofLp (R t x.1.1))‖ = (Circle.exp (d * t) : ℂ) * (_ / _)
     rw [hR, norm_mul, Circle.norm_coe, one_mul, mul_div_assoc]

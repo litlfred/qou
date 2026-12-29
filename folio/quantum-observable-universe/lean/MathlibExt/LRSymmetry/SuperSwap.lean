@@ -224,7 +224,7 @@ theorem card_split {α : Type*} [DecidableEq α] (R : Finset α) (p q : α → P
     rw [disjoint_filter]; intro c hc hp hq; exact hpq c hc ⟨hp, hq⟩
   have hor : R.filter (fun c => p c ∨ q c) = R.filter p ∪ R.filter q := filter_or _ _ _
   have e1 := card_union_of_disjoint hdis
-  have e2 := filter_card_add_filter_neg_card_eq_card (s := R) (fun c => p c ∨ q c)
+  have e2 := Finset.card_filter_add_card_filter_not (s := R) (fun c => p c ∨ q c)
   rw [hor, e1] at e2
   have e3 : (R.filter fun c => ¬ (p c ∨ q c)) = R.filter fun c => ¬ p c ∧ ¬ q c := by
     ext c; simp only [mem_filter, not_or]
@@ -237,10 +237,10 @@ theorem card_SW_NE {R : Finset (SkewCell nu la)} (h : NoCorner R) :
   have e2 := card_split R (hasL R) (hasD R) h.2
   have e3 : (R.filter (hasR R)).card = (R.filter (hasL R)).card :=
     by
-    convert card_adj R Hor (fun _ _ _ => Hor.inj_right) (fun _ _ _ => Hor.inj_left)
+    convert card_adj R Hor (fun _ _ _ => Hor.inj_right) (fun _ _ _ => Hor.inj_left) <;> first | rfl | simp only [hasR, hasL, hasU, hasD]
   have e4 : (R.filter (hasD R)).card = (R.filter (hasU R)).card :=
     by
-    convert card_adj R Ver (fun _ _ _ => Ver.inj_right) (fun _ _ _ => Ver.inj_left)
+    convert card_adj R Ver (fun _ _ _ => Ver.inj_right) (fun _ _ _ => Ver.inj_left) <;> first | rfl | simp only [hasR, hasL, hasU, hasD]
   have hNE : NE R = R.filter fun c => ¬ hasR R c ∧ ¬ hasU R c := by
     unfold NE; congr 1
   have hSW : SW R = R.filter fun c => ¬ hasL R c ∧ ¬ hasD R c := by

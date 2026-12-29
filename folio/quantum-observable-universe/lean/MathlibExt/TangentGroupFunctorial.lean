@@ -42,7 +42,6 @@ noncomputable def comap (φ : A →ₐc[R] A') : Pts R A' B →* Pts R A B where
     rw [← CoalgHomClass.map_comp_comul_apply]
     generalize comul (R := R) a = t
     induction t with
-    | zero => simp only [map_zero]
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul x y => rfl
 
@@ -163,7 +162,6 @@ theorem convL_averageL (g : A →ₐ[R] B) (f : ∀ i, A →ₗ[R] C i) :
   simp only [convL, LinearMap.comp_apply]
   generalize comul (R := R) a = t
   induction t with
-  | zero => simp only [map_zero]; exact (map_zero P).symm
   | add x y hx hy => simp only [map_add, hx, hy]; exact (map_add P _ _).symm
   | tmul x y => exact (hP _ _).symm
 
@@ -175,7 +173,6 @@ theorem averageL_convL (g : A →ₐ[R] B) (f : ∀ i, A →ₗ[R] C i) :
   simp only [convL, LinearMap.comp_apply]
   generalize comul (R := R) a = t
   induction t with
-  | zero => simp only [map_zero]; exact (map_zero P).symm
   | add x y hx hy => simp only [map_add, hx, hy]; exact (map_add P _ _).symm
   | tmul x y =>
     refine (mul_comm _ _).trans ((hP _ _).symm.trans (congrArg P (funext fun i => mul_comm _ _)))

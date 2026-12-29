@@ -1,6 +1,9 @@
 import CompactQuantumMetrics.OqSU2PeterWeylUnitary
 import Mathlib.Analysis.InnerProductSpace.l2Space
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Peter–Weyl basis of `L²(O_q(SU(2)))`
 
@@ -72,7 +75,7 @@ noncomputable def haarCore : InnerProductSpace.Core ℝ (HaarPre Q) where
     exact (haarState_star_mul_self_pos Q.q Q.generic (x := (x : OqSU2 ℝ Q.q)) hx).ne' h
 
 noncomputable instance : NormedAddCommGroup (HaarPre Q) := (haarCore Q).toNormedAddCommGroup
-noncomputable instance : InnerProductSpace ℝ (HaarPre Q) := InnerProductSpace.ofCore (haarCore Q)
+noncomputable instance : InnerProductSpace ℝ (HaarPre Q) := InnerProductSpace.ofCore (haarCore Q).toCore
 
 /-- `√m_i`, the inverse length of the `i`-th basis vector of `V_n` (and `1` for `i > n`). -/
 noncomputable def len (n i : ℕ) : ℝˣ :=

@@ -1,6 +1,6 @@
 import QOU.Transcendental.MathlibExt.QDiffSummation.HasSumLaurentComplex
 import QOU.Transcendental.MathlibExt.QDiffSummation.LaurentCoeffComp
-import Mathlib.Analysis.NormedSpace.HahnBanach.Extension
+import Mathlib.Analysis.Normed.Module.HahnBanach
 
 /-!
 # The Laurent expansion of a function with values in a Banach space
@@ -25,7 +25,7 @@ theorem hasSum_laurent {f : ℂ → E} (hf : DifferentiableOn ℂ f {0}ᶜ) {z :
     rw [norm_smul, norm_zpow, mul_comm]
   obtain ⟨s, hs⟩ := hs
   suffices s = f z from this ▸ hs
-  refine (NormedSpace.eq_iff_forall_dual_eq ℂ).2 fun ℓ => ?_
+  refine (SeparatingDual.eq_iff_forall_dual_eq (R := ℂ)).2 fun ℓ => ?_
   refine (ℓ.hasSum hs).unique ((hasSum_laurent_complex (f := fun w => ℓ (f w))
     (ℓ.differentiable.comp_differentiableOn hf) hz).congr_fun fun n => ?_)
   rw [laurentCoeff_comp ℓ hf, map_smul, smul_eq_mul]

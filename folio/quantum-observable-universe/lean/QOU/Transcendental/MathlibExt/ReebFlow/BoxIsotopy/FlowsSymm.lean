@@ -26,7 +26,7 @@ theorem Flows.symm {h : ℝ × ℝ → ℝ} {p q : ℝ × ℝ} (H : Flows M h p 
   have := h3.scomp t ((hasDerivAt_id t).const_sub 1)
   refine ⟨?_, h4⟩
   rw [field_neg]
-  simpa using this
+  simpa [Function.comp_def] using this
 
 end MathlibExt.BoxIsotopy
 

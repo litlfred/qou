@@ -46,6 +46,7 @@
 -/
 
 import Mathlib.LinearAlgebra.CrossProduct
+import Mathlib.Tactic.LinearCombination
 
 namespace QOU.FluidDynamics
 

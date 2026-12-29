@@ -66,7 +66,7 @@ theorem summable_norm_fredholmMinor (b : HilbertBasis ι 𝕜 E) (T : E →L[�
           ‖(WithLp.toLp 2 fun i : S => ⟪b i, T (b j)⟫_𝕜 : EuclideanSpace 𝕜 S)‖ :=
           norm_det_le_prod_norm _ _
       _ ≤ ∏ j : S, ‖T (b j)‖ :=
-          Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun j _ => hcol S j
+          Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun j _ => hcol S j
       _ = ∏ j ∈ S, ‖T (b j)‖ := Finset.prod_coe_sort S (fun j => ‖T (b j)‖)
   obtain ⟨hs, hle⟩ := summable_prod_finset (fun j => norm_nonneg (T (b j))) hT
   have hsum : Summable (fun S : Finset ι => ‖fredholmMinor b T S‖) :=

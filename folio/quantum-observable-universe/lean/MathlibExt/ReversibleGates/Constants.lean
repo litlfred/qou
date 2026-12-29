@@ -48,7 +48,7 @@ def Computed (κ : Type*) [DecidableEq κ] : Subgroup (Perm (κ → Bool)) where
   mul_mem' := fun ⟨G, mG, eG⟩ ⟨H, mH, eH⟩ =>
     ⟨G * H, mul_mem mG mH, fun x => by rw [Perm.mul_apply, eH, eG, Perm.mul_apply]⟩
   inv_mem' := fun ⟨G, mG, eG⟩ =>
-    ⟨G⁻¹, inv_mem mG, fun x => by rw [Perm.inv_eq_iff_eq, eG, Perm.apply_inv_self]⟩
+    ⟨G⁻¹, inv_mem mG, fun x => by rw [Perm.inv_eq_iff_eq, eG, Equiv.Perm.inv_def, Equiv.apply_symm_apply]⟩
 
 theorem circuits_le : Circuits κ ≤ Computed κ :=
   (Subgroup.closure_le _).2 fun _ ⟨_, _, tS, _, e⟩ => e ▸ gate_pad tS

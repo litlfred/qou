@@ -22,13 +22,13 @@ The framework models single-tick evolution as a generic endofunctor. By analogy 
 | **Category theory** | Point morphism $p : \mathrm{pt} \to M$ | Endofunctor $F$, flow $p \circ F$ |
 | **Algebraic / knot theory** | State-space braiding | $R$-matrix operator $\check{R}$, Markov trace |
 | **Conformal field theory** | Exceptional divisor $\mathcal{S}_p$ | Vertex operator $Y(a, z)$, OPE singularity |
-| **Information theory** | Computational spacetime | Discrete Planck operation, evaluation step |
+| **Information theory** | Step count | Discrete Planck operation, evaluation step |
 
 Read this dictionary as a proposed correspondence: the computational time-step functor acting on point morphisms would be instantiated by the $R$-matrix operator on the state space, which in turn evaluates as a vertex-operator insertion on Bring's surface.
 
-**Bring's surface and the emergence of spacetime**
+**Bring's surface and computational distance**
 
-The relationship between time, algebraic distance, and computational cost is carried by the first two coordinates of [Bring's surface](#def:brings-surface). Bring's surface has $2$ complex dimensions; under the action of the natural involution these supply the $4$ real dimensions interpreted as physical spacetime. The first two coordinates of Bring's surface map into the computational spacetime metric.
+The first two coordinates $x_0, x_1$ of [Bring's surface](#def:brings-surface) are its pair coordinates, and the other three are its color coordinates ([the split](#rem:brings-qou-4tuple)). The pair coordinates label points of the base; they are neither positions nor times. Distance is read off from step counts instead.
 
 **Relative distance as computational cost.**
 On this reading, physical distance is relative computational time: the separation between two events is the number of discrete lattice applications of the $R$-matrix (dependent on the local aether deformation parameter $q$) required to connect their state spaces. While this computational distance is relative to the observer, it remains consistent across observers: the algebraic consistency of the state space (the Yang--Baxter equations on the $R$-matrix) makes the computational distance agree across observers, so macroscopic symmetries such as Lorentz covariance would emerge as information-theoretic agreement. This recovery of Lorentz covariance is an interpretive expectation, not a derivation.

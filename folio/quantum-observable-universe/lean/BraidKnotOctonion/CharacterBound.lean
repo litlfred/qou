@@ -53,14 +53,14 @@ theorem trace_inv_eq_star_trace (M : G →* Matrix n n ℂ) (h : G) :
       (fun _ _ ha hb => ha.add hb) PosSemidef.zero
       (fun g _ => posSemidef_conjTranspose_mul_self (M g))
   have hP : P.PosDef := by
-    refine ⟨hPsd.1, fun x hx => ?_⟩
+    refine PosDef.of_dotProduct_mulVec_pos hPsd.1 fun x hx => ?_
     have hsum : star x ⬝ᵥ (P *ᵥ x) = ∑ g : G, star x ⬝ᵥ (((M g)ᴴ * M g) *ᵥ x) := by
       rw [hPdef, sum_mulVec, dotProduct_sum]
     rw [hsum]
-    refine Finset.sum_pos' (fun g _ => (posSemidef_conjTranspose_mul_self (M g)).2 x) ?_
+    refine Finset.sum_pos' (fun g _ => (posSemidef_conjTranspose_mul_self (M g)).dotProduct_mulVec_nonneg x) ?_
     refine ⟨(1 : G), Finset.mem_univ _, ?_⟩
     simp only [map_one, conjTranspose_one, mul_one]
-    exact PosDef.one.2 x hx
+    exact PosDef.one.dotProduct_mulVec_pos hx
   have hPu : IsUnit P.det := (Matrix.isUnit_iff_isUnit_det P).mp hP.isUnit
   have hPM : P * M h⁻¹ = (M h)ᴴ * P := by
     calc P * M h⁻¹ = (M h)ᴴ * P * M h * M h⁻¹ := by rw [key]
@@ -100,8 +100,10 @@ theorem sum_normSq_character (V : FDRep ℂ G) [CategoryTheory.Simple V] :
   have horth := FDRep.char_orthonormal V V
   rw [if_pos ⟨CategoryTheory.Iso.refl V⟩] at horth
   have hsum : (∑ g, V.character g * V.character g⁻¹) = (Fintype.card G : ℂ) := by
-    have := congrArg (fun z => (Fintype.card G : ℂ) • z) horth
-    simpa only [smul_eq_mul, ← mul_assoc, mul_invOf_self, one_mul, mul_one] using this
+    have hc : (Nat.card G : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr Nat.card_pos.ne'
+    have := congrArg (fun z => (Nat.card G : ℂ) * z) horth
+    simp only [← mul_assoc, mul_inv_cancel₀ hc, one_mul, mul_one] at this
+    rw [this, Nat.card_eq_fintype_card]
   have : ((∑ g, Complex.normSq (V.character g) : ℝ) : ℂ) = ((Fintype.card G : ℝ) : ℂ) := by
     rw [Complex.ofReal_sum]
     simp only [← Complex.mul_conj, ← Complex.star_def, ← character_inv_eq_conj]

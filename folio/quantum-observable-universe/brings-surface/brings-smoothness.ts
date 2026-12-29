@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   interprets: "prop:brings-smoothness-resolution",
   label: "rem:brings-smoothness",
-  title: "Smoothness of Bring's surface and resolution of spacetime defects",
+  title: "Smoothness of Bring's surface and resolution of its branch points",
   uses: ["prop:brings-smoothness-resolution"],
   cites: ["cook2021"],
   authorNotes: [

@@ -74,7 +74,7 @@ lemma Triangles.near_openTri {S : Type} [Fintype S] (Q : Triangles S) {t : S} {x
         rw [← Set.image_univ, ← Set.image_univ, Set.ncard_image_of_injective _ (Q.injective u),
           Set.ncard_image_of_injective _ (Q.injective t)]) (Set.finite_range _)
       rw [h3]; exact Filter.Eventually.of_forall fun _ h => h
-    · filter_upwards [((Set.finite_range (Q.P u)).isClosed_convexHull).isOpen_compl.mem_nhds hu] with y h1 h2
+    · filter_upwards [((Set.finite_range (Q.P u)).isClosed_convexHull ℝ).isOpen_compl.mem_nhds hu] with y h1 h2
       exact absurd h2 h1
   filter_upwards [Filter.eventually_all.2 h1] with y hy h
   obtain ⟨u, -, hu⟩ := Set.mem_iUnion₂.1 h

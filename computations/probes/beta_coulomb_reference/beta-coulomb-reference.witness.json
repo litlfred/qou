@@ -1,4 +1,5 @@
 {
+  "scriptFile": "beta_coulomb_reference_probe.py",
   "description": "Comparison columns: Coulomb references swapped into B_pred; nothing wired.",
   "allPassed": true,
   "checks": {

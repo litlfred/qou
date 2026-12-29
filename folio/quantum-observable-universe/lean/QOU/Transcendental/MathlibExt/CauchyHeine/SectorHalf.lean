@@ -117,7 +117,7 @@ theorem sectorBdry_half {r t C : ℝ} {gL : ℂ → ℂ} (ht : 0 < t) (htr : t <
         exact mul_le_mul_of_nonneg_right
           (hC _ (p0 ρ hρ θ) ((pn ρ hρ θ).le.trans hρ.2) (reL ρ hρ θ hθ)) (norm_nonneg _)
       rw [← intervalIntegral.integral_const_mul, ← intervalIntegral.integral_sub i1
-        ((continuous_const.mul c1).intervalIntegrable _ _)]
+        ((c1.intervalIntegrable _ _).const_mul _)]
       refine intervalIntegral.integral_congr fun ρ _ => ?_
       rw [ds _ (axis _ hu ρ)]; ring
     have carc : ∫ θ in (Real.pi / 2)..(3 * Real.pi / 2),
@@ -140,7 +140,7 @@ theorem sectorBdry_half {r t C : ℝ} {gL : ℂ → ℂ} (ht : 0 < t) (htr : t <
           (f := fun θ : ℝ => (r : ℂ) * exp (θ * I)) (x := θ) (by fun_prop)
         exact ((h1.div (by fun_prop) (n1 θ)).mul (by fun_prop)).continuousWithinAt
       rw [← intervalIntegral.integral_const_mul, ← intervalIntegral.integral_sub
-        c2.intervalIntegrable ((continuous_const.mul c1).intervalIntegrable _ _)]
+        c2.intervalIntegrable ((c1.intervalIntegrable _ _).const_mul _)]
       refine intervalIntegral.integral_congr fun θ _ => ?_
       rw [ds _ (arc θ)]; ring
     simp only [sectorBdry]

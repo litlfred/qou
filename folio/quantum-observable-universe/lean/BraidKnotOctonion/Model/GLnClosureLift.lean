@@ -4,6 +4,9 @@ Copyright (c) 2026 litlfred. All rights reserved.
 import BraidKnotOctonion.Model.GLnClosure
 import BraidKnotOctonion.Model.GLnLift
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `QOU.OrientedSkein.Model.GLnClosureLift` — the closure in `OS(z, t)`, mapped to `R^n`
 

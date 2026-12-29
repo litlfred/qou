@@ -25,9 +25,8 @@ link ranks start at the smallest neighbour) and every fact is re-checked here by
 
 So the combinatorial half of `deg c₁(T) = χ = −6` holds on this triangulation of Bring's
 surface.
-The identification of the triangulated surface with Bring's curve is cited in
-`BringLiftedTriangulation` (uniqueness of the genus-4 surface with an `A₅`-action of signature
-`(2, 5, 5)`), not proved.
+The triangulated surface is homeomorphic to Bring's curve:
+`QOU.Brings.CurveChambers.bring_curve_homeo`.
 
 No `sorry`, no axiom, no empirical input.
 

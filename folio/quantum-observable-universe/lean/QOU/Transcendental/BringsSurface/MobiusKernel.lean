@@ -1,6 +1,10 @@
 import Mathlib.Tactic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import QOU.Core.MobiusKernel
+
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # QOU.Geometry.MobiusKernel — the classical Möbius-energy integrand: the archimedean step

@@ -29,7 +29,7 @@ theorem coord_centre (v : Fin (m + 1) → simplex.{u} n) (i : Fin (n + 1)) :
   have h : ((m : ℝ) + 1) ≠ 0 := by positivity
   rw [centre, coord_comb, Finset.mul_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
-  change ((m : ℝ) + 1) * ((((m : NNReal) + 1)⁻¹ : NNReal) * coord (v j) i) = _
-  rw [NNReal.coe_inv, NNReal.coe_add, NNReal.coe_natCast, NNReal.coe_one, mul_inv_cancel_left₀ h]
+  change ((m : ℝ) + 1) * (((m : ℝ) + 1)⁻¹ * coord (v j) i) = _
+  rw [mul_inv_cancel_left₀ h]
 
 end TopCat

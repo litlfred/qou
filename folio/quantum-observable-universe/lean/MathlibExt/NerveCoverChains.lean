@@ -42,7 +42,7 @@ variable (π : P →* Q)
 
 /-- The nerve of the kernel in the covering. -/
 def ofKer : nerve (SingleObj π.ker) ⟶ nerveCover π where
-  app m x := ⟨⟨(nerveMap (SingleObj.mapHom _ P π.ker.subtype)).app m x, fun _ => 1⟩, fun i j h => by
+  app m := TypeCat.ofHom fun x => ⟨⟨(nerveMap (SingleObj.mapHom _ P π.ker.subtype)).app m x, fun _ => 1⟩, fun i j h => by
     rw [mul_one]
     exact (nerveArrow x h).2.symm⟩
   naturality _ _ _ := rfl
@@ -53,8 +53,8 @@ variable {π} (σ : Q → P) (hσ : ∀ q, π (σ q) = q)
 def twist {m : SimplexCategoryᵒᵖ} (z : (nerveCover π).obj m) (c : Fin (m.unop.len + 1) → P) :
     (nerveCover π).obj m :=
   ⟨⟨nerveMk m (fun i j h => (c j)⁻¹ * nerveArrow z.1.1 h * c i)
-      (fun i => by dsimp only; rw [nerveArrow_self]; group)
-      (fun i j l h h' => by dsimp only; rw [nerveArrow_trans _ h h']; group),
+      (fun i => by rw [nerveArrow_self]; group)
+      (fun i j l h h' => by rw [nerveArrow_trans _ h h']; group),
     fun i => (π (c i))⁻¹ * z.1.2 i⟩, fun i j h => by
     change (π (c j))⁻¹ * z.1.2 j = π ((c j)⁻¹ * nerveArrow z.1.1 h * c i) * ((π (c i))⁻¹ * z.1.2 i)
     rw [z.2 i j h, map_mul, map_mul, map_inv]; group⟩
@@ -84,17 +84,18 @@ theorem twist_label {m : SimplexCategoryᵒᵖ} (z : (nerveCover π).obj m) (i :
 
 /-- The retraction to the nerve of the kernel. -/
 def retract : nerveCover π ⟶ nerve (SingleObj π.ker) where
-  app _ z := toKer (twist z fun i => σ (z.1.2 i)) (twist_label σ hσ z)
+  app _ := TypeCat.ofHom fun z => toKer (twist z fun i => σ (z.1.2 i)) (twist_label σ hσ z)
   naturality _ _ _ := rfl
 
 theorem ofKer_retract (h₁ : σ 1 = 1) : ofKer π ≫ retract σ hσ = 𝟙 _ := by
-  refine NatTrans.ext (funext fun m => funext fun x => nerve_ext fun i j h => Subtype.ext ?_)
+  refine NatTrans.ext (funext fun m => ConcreteCategory.hom_ext _ _ fun x => ?_)
+  refine nerve_ext fun i j h => Subtype.ext ?_
   change (σ 1)⁻¹ * ((nerveArrow x h : π.ker) : P) * σ 1 = nerveArrow x h
   rw [h₁]; group
 
 /-- The homotopy from the identity to the retraction. -/
 def homotopy : nerveCover π ⊗ Δ[1] ⟶ nerveCover π where
-  app _ w := twist w.1 fun i => if stdSimplex.asOrderHom w.2 i = 0 then σ (w.1.1.2 i) else 1
+  app _ := TypeCat.ofHom fun w => twist w.1 fun i => if stdSimplex.asOrderHom w.2 i = 0 then σ (w.1.1.2 i) else 1
   naturality _ _ _ := rfl
 
 variable {k : Type u} [Ring k]
@@ -102,10 +103,10 @@ variable {k : Type u} [Ring k]
 include hσ in
 theorem quasiIso_ofKer' (h₁ : σ 1 = 1) : QuasiIso ((chains k).map (ofKer π)) := by
   have e₀ : cylinderEnd (nerveCover π) 0 ≫ homotopy σ = retract σ hσ ≫ ofKer π := by
-    refine NatTrans.ext (funext fun m => funext fun z => ?_)
+    refine NatTrans.ext (funext fun m => ConcreteCategory.hom_ext _ _ fun z => ?_)
     refine Subtype.ext (Prod.ext rfl (funext fun i => twist_label σ hσ z i))
   have e₁ : cylinderEnd (nerveCover π) 1 ≫ homotopy σ = 𝟙 _ :=
-    NatTrans.ext (funext fun m => funext fun z => twist_one z)
+    NatTrans.ext (funext fun m => ConcreteCategory.hom_ext _ _ fun z => twist_one z)
   rw [quasiIso_iff]
   intro i
   rw [quasiIsoAt_iff_isIso_homologyMap]

@@ -30,7 +30,7 @@ has the leading monomial of `u · LM(g) · v`. -/
 theorem LM_mul_of_ne_zero (hord : IsMonomialOrdering b) {g : A} {i : ι} (hi : LM b g = i)
     (hu : IsUnit (b.repr g i)) (u v : ι) (hw : b u * b i * b v ≠ 0) :
     b u * g * b v ≠ 0 ∧ LM b (b u * g * b v) = LM b (b u * b i * b v) := by
-  have : WellFoundedLT ι := ⟨hord.wf⟩
+  have : WellFoundedLT ι := hord.wf
   have : Nontrivial k :=
     ⟨b.repr g i, 0, Finsupp.mem_support_iff.mp (NormalFormsRing.mem_support_of_LM b hi)⟩
   obtain ⟨μ, hμ⟩ := hu
@@ -77,7 +77,7 @@ theorem isGroebnerBasis_of_LM_divides (hord : IsMonomialOrdering b)
     (hLM : ∀ f ∈ I, f ≠ 0 → ∃ g ∈ G, ∃ i : ι,
       LM b g = (i : WithBot ι) ∧ ∃ u v : ι, LM b (b u * b i * b v) = LM b f) :
     idealOf b G = I ∧ IsGroebnerBasis b G := by
-  have : WellFoundedLT ι := ⟨hord.wf⟩
+  have : WellFoundedLT ι := hord.wf
   refine (isGroebnerBasis_iff_LM_of_unital b I hI G hGI hU).mpr fun f hf hf0 => ?_
   obtain ⟨g, hg, i, hi, u, v, huv⟩ := hLM f hf hf0
   have hw : b u * b i * b v ≠ 0 := by

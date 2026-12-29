@@ -215,7 +215,7 @@ private lemma circle_exp_inv (θ : ℝ) : (Circle.exp θ)⁻¹ = Circle.exp (-θ
 
 private lemma circle_exp_zpow (θ : ℝ) :
     ∀ k : ℤ, (Circle.exp θ) ^ k = Circle.exp ((k : ℝ) * θ)
-  | Int.ofNat n => by simp [circle_exp_npow]
+  | Int.ofNat n => by rw [Int.ofNat_eq_coe, zpow_natCast, circle_exp_npow, Int.cast_natCast]
   | Int.negSucc n => by
       rw [zpow_negSucc, circle_exp_npow, circle_exp_inv]
       push_cast

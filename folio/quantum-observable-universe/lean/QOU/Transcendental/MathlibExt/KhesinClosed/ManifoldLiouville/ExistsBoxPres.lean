@@ -42,7 +42,7 @@ lemma exists_box_pres [MeasurableSpace M] [BorelSpace M] {ν : Measure M} (h : I
       exact F.ball (hb p.2 hp.2 p.1 (abs_lt.2 hp.1)).2.2
     refine h1.congr fun p hp => ?_
     have := hb p.2 hp.2 p.1 (abs_lt.2 hp.1)
-    rw [← this.2.1, e.left_inv this.1]
+    exact (congrArg e.symm this.2.1.symm |>.trans (e.left_inv this.1)).symm
   · set B := Metric.ball (e x₀) r
     set m : Measure E3 := volume.withDensity fun x => ENNReal.ofReal (w x)
     -- the measure of a set in the chart

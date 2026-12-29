@@ -63,12 +63,12 @@ theorem isometry_eq_id [FiniteDimensional ℝ E] (hC : 0 < C)
       ht.eventually (eventually_norm_lt hg1.continuousAt hB2),
       eventually_norm_lt (F := E →L[ℝ] E →L[ℝ] E) hA hB3,
       eventually_norm_lt hh1.continuousAt hD] with u k1 k2 k3 k4 k5 k6 k7 k8 k9 k10 k11 k12
-    have y1 : HasFDerivAt h (fderiv ℝ h u) u := (k1.differentiableAt one_le_two).hasFDerivAt
+    have y1 : HasFDerivAt h (fderiv ℝ h u) u := (k1.differentiableAt two_ne_zero).hasFDerivAt
     have y2 : HasFDerivAt (fderiv ℝ h) (fderiv ℝ (fderiv ℝ h) u) u :=
-      ((k1.fderiv_right (m := 1) le_rfl).differentiableAt le_rfl).hasFDerivAt
-    have g1 : HasFDerivAt g (fderiv ℝ g u) u := (k3.differentiableAt one_le_two).hasFDerivAt
+      ((k1.fderiv_right (m := 1) le_rfl).differentiableAt one_ne_zero).hasFDerivAt
+    have g1 : HasFDerivAt g (fderiv ℝ g u) u := (k3.differentiableAt two_ne_zero).hasFDerivAt
     have g2 : HasFDerivAt g (fderiv ℝ g (h u)) (h u) :=
-      (k2.differentiableAt one_le_two).hasFDerivAt
+      (k2.differentiableAt two_ne_zero).hasFDerivAt
     refine ⟨(y1.sub (hasFDerivAt_id u)).prodMk (y2.sub_const _), ?_⟩
     have n1 := norm_fst_le (h u - u, fderiv ℝ h u - ContinuousLinearMap.id ℝ E)
     have n2 := norm_snd_le (h u - u, fderiv ℝ h u - ContinuousLinearMap.id ℝ E)

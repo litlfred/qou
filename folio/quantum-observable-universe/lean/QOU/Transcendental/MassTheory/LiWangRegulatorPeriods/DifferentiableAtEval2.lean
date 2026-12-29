@@ -23,7 +23,7 @@ theorem differentiableAt_eval2 (p : MvPolynomial (Fin 2) ℂ) {g h : ℂ → ℂ
     DifferentiableAt ℂ (fun w : ℂ => (MvPolynomial.eval (![g w, h w] : Fin 2 → ℂ) p : ℂ)) c := by
   induction p using MvPolynomial.induction_on with
   | C a => simpa using differentiableAt_const a
-  | add p q hp hq => simpa using hp.add hq
+  | add p q hp hq => simp only [map_add]; exact hp.add hq
   | mul_X p i hp =>
     simp only [map_mul, MvPolynomial.eval_X]
     refine hp.mul ?_

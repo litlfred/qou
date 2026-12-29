@@ -110,9 +110,9 @@ theorem filling_least {K : Type*} [AddCommGroup K] [LinearOrder K] [IsOrderedAdd
     rw [inter_comm] at h2
     rw [card_range] at h1
     omega
-  rw [← sum_inter_add_sum_diff (range S.card) S, ← sum_inter_add_sum_diff S (range S.card),
+  rw [← sum_inter_add_sum_sdiff (range S.card) S, ← sum_inter_add_sum_sdiff S (range S.card),
     inter_comm S]
-  refine add_le_add_left ?_ _
+  refine add_le_add le_rfl ?_
   calc ∑ i ∈ range S.card \ S, e i ≤ (range S.card \ S).card • e S.card :=
         sum_le_card_nsmul _ _ _ fun i hi => he (mem_range.mp (mem_sdiff.mp hi).1).le
     _ = (S \ range S.card).card • e S.card := by rw [hc]

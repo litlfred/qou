@@ -240,7 +240,7 @@ theorem coloredJones41_two {q : K} (hq : IsUnit q) :
 theorem map_coloredJones41 {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) {q : A}
     (hq : IsUnit q) (N : ℕ) : f (coloredJones41 q N) = coloredJones41 (f q) N := by
   have hi : ∀ m, f (Ring.inverse (q ^ m)) = Ring.inverse (f q ^ m) := fun m => by
-    rw [map_ringInverse f (hq.pow m), map_pow]
+    rw [map_ringInverse_of_isUnit f (hq.pow m), map_pow]
   simp only [coloredJones41, habiroTerm, map_sum, map_mul, map_prod, map_sub, map_one, map_pow, hi]
 
 end FigureEight
