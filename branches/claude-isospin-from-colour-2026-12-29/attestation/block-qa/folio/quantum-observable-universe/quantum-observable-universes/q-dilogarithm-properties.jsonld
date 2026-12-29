@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/q-dilogarithm-properties.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/isospin-from-colour-2026-12-29",
+    "sha": "cd4c88da4afbbfa08e244535abc4ab6764c9b88d",
+    "pr": "claude/isospin-from-colour-2026-12-29",
+    "run": "52545357026"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/q-dilogarithm-properties",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/q-dilogarithm-properties",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/q-dilogarithm-properties (folio/quantum-observable-universe/quantum-observable-universes/q-dilogarithm-properties), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/q-dilogarithm-properties.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}
