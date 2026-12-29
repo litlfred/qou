@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T22:00:58Z",
- "generatedBy": "preview-index.yml run 52622799563",
+ "generatedAt": "2026-12-29T22:07:58Z",
+ "generatedBy": "preview-index.yml run 52624024471",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,34 +110,58 @@
  },
  "prs": [
   {
-   "number": 21622,
-   "title": "Two-sided bound on the fine-structure response around the dressed one-loop value",
+   "number": 21606,
+   "title": "MEQOU split step 1: rulings and Vol 0-3 renumbering",
    "stage": "ready",
    "labels": [],
-   "head": "22fee9951e3368781496062af2a4f22e8635a605",
-   "branch": "claude/project-thread-q52meu",
-   "updatedAt": "2026-12-29T22:00:01Z",
-   "createdAt": "2026-12-29T21:44:26Z",
+   "head": "804734054971ad548e742be832604f048f32ed6d",
+   "branch": "claude/meqou-four-papers-2026-12-29",
+   "updatedAt": "2026-12-29T22:06:40Z",
+   "createdAt": "2026-12-29T20:46:09Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuC9ZDd8rycgCCRkFpZjLXdH"
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuCLUXQXrfzmVenvGHZmjakE"
    }
+  },
+  {
+   "number": 21625,
+   "title": "Site PDF and Word: rebuild only the paper that changed",
+   "stage": "ready",
+   "labels": [],
+   "head": "a62945dd5b21166279950d5b03294744ab77f304",
+   "branch": "claude/project-thread-ovsi98",
+   "updatedAt": "2026-12-29T22:04:53Z",
+   "createdAt": "2026-12-29T22:04:53Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 21618,
    "title": "Exact error of the corrections to the electric strength after n orders",
    "stage": "draft",
    "labels": [],
-   "head": "9885d96a4ddc8e9663d41a3372ea1bd0f06c072b",
+   "head": "e760d06290d4cd397a8e1f5392c0d96ab9ee186b",
    "branch": "claude/fine-structure-error-formula-2026-12-29",
-   "updatedAt": "2026-12-29T21:59:19Z",
+   "updatedAt": "2026-12-29T22:04:50Z",
    "createdAt": "2026-12-29T21:35:40Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM8N272mGdNrs6aRfjhEsmKA"
    }
+  },
+  {
+   "number": 21624,
+   "title": "RT-3 rank 3: split eight bundled results",
+   "stage": "ready",
+   "labels": [],
+   "head": "2798f2ef1856ab399bdc8e0bbaecc8fb38cd81a9",
+   "branch": "claude/rt3-rank3-splits-2026-12-29",
+   "updatedAt": "2026-12-29T22:03:31Z",
+   "createdAt": "2026-12-29T22:03:31Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 21602,
@@ -152,36 +176,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPet9v896x9YmtucErs"
-   }
-  },
-  {
-   "number": 21621,
-   "title": "Site build: declare the steps that run beside the render",
-   "stage": "draft",
-   "labels": [],
-   "head": "fe26af1793d806b91164dadcb00baaf4d97585f7",
-   "branch": "claude/project-thread-ssoiks",
-   "updatedAt": "2026-12-29T21:51:55Z",
-   "createdAt": "2026-12-29T21:41:56Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuHP7yBGDaDxr8crMKX9JYvW"
-   }
-  },
-  {
-   "number": 21623,
-   "title": "Spin 1/2 on the A4* lattice: one-loop number and why the sizes ceiling fails at q0",
-   "stage": "ready",
-   "labels": [],
-   "head": "47112ad700e24edc3daa38ff5d413025787eb49e",
-   "branch": "claude/project-thread-8ecij4",
-   "updatedAt": "2026-12-29T21:51:16Z",
-   "createdAt": "2026-12-29T21:51:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuW1VacG7a7D8PGFYP7J13Wk"
    }
   },
   {
@@ -207,36 +201,6 @@
    "createdAt": "2026-12-29T21:35:18Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21613,
-   "title": "Bond q from colour, and lists of terms for mass, binding and decay",
-   "stage": "ready",
-   "labels": [],
-   "head": "6ee56f1e5e798c6a6e8b88d7a2adb771f3c366d0",
-   "branch": "claude/bond-q-and-complete-lists-2026-12-29",
-   "updatedAt": "2026-12-29T21:34:06Z",
-   "createdAt": "2026-12-29T21:21:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
-   }
-  },
-  {
-   "number": 21606,
-   "title": "Record the MEQOU split rulings (Vol 0-3 and Annexes)",
-   "stage": "ready",
-   "labels": [],
-   "head": "373e1fd23414e99f39ab99a26c41933d7b002326",
-   "branch": "claude/meqou-four-papers-2026-12-29",
-   "updatedAt": "2026-12-29T20:48:53Z",
-   "createdAt": "2026-12-29T20:46:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuCLUXQXrfzmVenvGHZmjakE"
-   }
   },
   {
    "number": 21585,
