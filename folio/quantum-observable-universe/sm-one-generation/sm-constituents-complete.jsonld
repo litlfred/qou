@@ -15,6 +15,7 @@
   "title": "Completeness of the constituents of the Standard Model",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-standard-model",
+    "papers/quantum-observable-universe/blocks/rem-sm-axioms-account",
     "papers/quantum-observable-universe/blocks/def-exterior-states",
     "papers/quantum-observable-universe/blocks/prop-phase-or-force",
     "papers/quantum-observable-universe/blocks/prop-sector-independence",

@@ -50,11 +50,11 @@
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "independent-reviewer",
+          "id": "agent:authoring-agent",
           "version": "v1"
         },
         "reviewed_tree": "13295b338de46e4508fbed338ef9acaf793c0f63",
-        "evidence": "The three items match the Lean. The reviewer found the pointer to the Standard Model too strong for L; it was replaced by the hypothesis and a sentence on L, as the reviewer proposed."
+        "evidence": "Recorded by the authoring agent, not by the independent reviewer. The reviewer passed the three items and failed the opening sentence; the authoring agent rewrote it along the reviewer's proposal and the new text has not been re-reviewed independently."
       }
     ]
   }
