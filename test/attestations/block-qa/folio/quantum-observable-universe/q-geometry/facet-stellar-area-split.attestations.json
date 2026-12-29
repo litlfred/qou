@@ -59,6 +59,22 @@
         "reviewed_at": "2026-12-14T17:04:25.303Z",
         "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
         "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "a4e0535808de",
+          "ts": "391195afa057",
+          "lean": "b6d348a65fe4",
+          "lean_statement": "00098bfc3754"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank3",
+          "version": "v1"
+        },
+        "reviewed_tree": "b70acfa4d88dea2725640bb9ca65095812c75ece",
+        "evidence": "Item 4 and 6 restated with signed areas (orthocentre may lie outside), which is what the Lean proves for any centre."
       }
     ]
   }

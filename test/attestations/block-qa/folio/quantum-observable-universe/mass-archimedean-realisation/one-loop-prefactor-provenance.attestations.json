@@ -251,6 +251,22 @@
         },
         "reviewed_tree": "458fd12a24e92523706b04859b6266981576a849",
         "notes": "Re-read after the edit of 2026-12-27, which only says that the two saddle formulas of item 3 are hypotheses. Items 1-4 are the four conjuncts of OneLoopPrefactorInvariance.one_loop_prefactor_provenance, and item 3 has the same hypotheses there."
+      },
+      {
+        "field_hash": {
+          "md": "6de9be728749",
+          "ts": "cc2f95b55ae8",
+          "lean": "0542363fa777",
+          "lean_statement": "49e2def637f4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank3",
+          "version": "v1"
+        },
+        "reviewed_tree": "b70acfa4d88dea2725640bb9ca65095812c75ece",
+        "evidence": "Slope -1/2 is derived from the two assumed formulas and the saddle condition, as in the Lean; no power law or manifold property claimed; figure-eight case cited to prop:figure-eight-one-loop-asymptotics."
       }
     ]
   }
