@@ -127,6 +127,22 @@
         "reviewed_at": "2026-12-18T14:53:12.579293Z",
         "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
         "evidence": "Items 1-5 vs high-energy-impact-folding-rebound.lean QOU.QuantumNetworks.high_energy_impact_folding_rebound (conjunction over QOU/Core/ElectricalFoldingRebound.lean and MathlibExt/Electrical/TopologicalFoldingRebound.lean): Yekutieli hinge relation, wing frustration identity, Frobenius Stokes bound and positivity, Cayley closed form 128h^2/[2]^4 and q=1 vanishing, kite product, ring telescoping, unit-K4 Kron weights (3*dinv=1), apex bound 1/12, pleat Dirichlet pullback, connectivity/Liouville, effRes/effCond monotonicity, anisotropy values 8/3->4, 2->8/3, 2, chiral [2]_q closed forms and >3/2, peak-force iff, Hecke split, restitution arithmetic and staircase, tail invariance, relative tail transport, amphichiral offset, KCL with common phi_eq, bipyramid 3/[2], (3+[2])/[2], >5/3, lens holonomy. hingeFoldEnergy/apexFoldEnergy definitions match the md's 1/2 and 1/4 sums. Dynamic remark is marked a reading with proof pending. Narrative proof explains each item. Compiled clean 2026-12-18 (overlay rebuild of 7 stale deps), axioms propext/Classical.choice/Quot.sound. Minor: the Pachner Euler count is checked as bare integer arithmetic."
+      },
+      {
+        "field_hash": {
+          "md": "da998effdd27",
+          "ts": "aac2bc83b4bb",
+          "lean": "26f6de85c9cf",
+          "lean_statement": "71766292327a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-splits",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b2c2872590baef396e76254fc7e06147ccbf07c",
+        "evidence": "Narrowed to network pleating and fold-then-rebound; lean.ref pleating_stiffening_and_rebound_statement projects exactly these conjuncts (Hecke conjunct dropped from both); lean-direct exit 0, standard axioms."
       }
     ]
   }

@@ -2,9 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:kron-apex-fold-stokes",
-  lean: {
-    "ref": "qou:QOU.QuantumNetworks.kron_apex_fold_stokes_statement"
-  },
+  lean: { ref: "qou:QOU.QuantumNetworks.kron_apex_fold_stokes_statement" },
   title: "Kron apex folding of a tetrahedron: kite telescoping and the apex Stokes bound",
   uses: [
     "def:electrical-network",

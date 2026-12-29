@@ -7,8 +7,5 @@ export default proof({
   uses: [
     "prop:skew-cayley-ckm-cleared-unitarity"
   ],
-  lean: {
-    "ref": "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.skewCayley_ckm_cleared_statement",
-    "validation": "leanok"
-  },
+  lean: { ref: "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.skewCayley_ckm_cleared_statement", validation: "leanok" },
 });

@@ -117,6 +117,22 @@
         "reviewed_at": "2026-12-26T17:30:43.351355Z",
         "reviewed_sha": "1a7745707141db6be6199ce175ce0f1df9c8a8a1",
         "evidence": "/mnt/project-files/restale-2026-12-26/round3/progress-z1.md:4"
+      },
+      {
+        "field_hash": {
+          "md": "3ceaba3a08f1",
+          "ts": "43c53c5fe5ee",
+          "lean": "3563e3a1abd8",
+          "lean_statement": "dae6d9740751"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-splits",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b2c2872590baef396e76254fc7e06147ccbf07c",
+        "evidence": "Markov moves leave earlier slot ratios unchanged and append R+=[4]q^-3, R-=[4]q^3; mtower_markov_moves_slot_ratios states this with the bundle's proof; not lean-direct checked (Links12 and TowerUrsellConnected oleans missing)."
       }
     ],
     "proof-substantive": [

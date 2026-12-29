@@ -2,10 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:skew-cayley-ckm-cleared-unitarity",
-  lean: {
-    "ref": "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.skewCayley_ckm_cleared_statement",
-    "validation": "trivial"
-  },
+  lean: { ref: "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.skewCayley_ckm_cleared_statement", validation: "trivial" },
   title: "Cleared two-sector skew-Cayley unitarity, real determinant, and the $(0,2)$ entry",
   uses: [
     "thm:nearest-neighbor-complex-cayley-su3"

@@ -3,10 +3,7 @@ import { lemma } from "../../schema/builders";
 export default lemma({
   label: "lem:ursell-pair-regrouping",
   title: "Ursell regrouping of pair sums",
-  lean: {
-    "ref": "qou:QOU.MassTheory.Backing.MtowerMarkovMoves.ursell_regrouping",
-    "validation": "not_checked"
-  },
+  lean: { ref: "qou:QOU.MassTheory.Backing.MtowerMarkovMoves.ursell_regrouping", validation: "not_checked" },
   uses: [
     "def:mtower-slot-ratio"
   ],

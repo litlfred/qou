@@ -3,10 +3,7 @@ import { corollary } from "../../schema/builders";
 export default corollary({
   label: "cor:accuracy-brackets-separate-classes",
   title: "Disjoint rational brackets separate quotient classes",
-  lean: {
-    "ref": "qou:QOU.Core.OntologicalTranscriptionAndCountingTower.ObservableAccuracyTower.distinguishable_of_intervalsSeparatedAt",
-    "validation": "leanok"
-  },
+  lean: { ref: "qou:QOU.Core.OntologicalTranscriptionAndCountingTower.ObservableAccuracyTower.distinguishable_of_intervalsSeparatedAt", validation: "leanok" },
   uses: [
     "thm:ontological-transcription-counting-ring"
   ],

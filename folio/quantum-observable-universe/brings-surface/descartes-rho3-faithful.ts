@@ -2,10 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:descartes-rho3-faithful",
-  lean: {
-    "ref": "qou:QOU.Archimedean.descartes_rho3_faithful_statement",
-    "validation": "not_checked"
-  },
+  lean: { ref: "qou:QOU.Archimedean.descartes_rho3_faithful_statement", validation: "not_checked" },
   title: "Faithfulness of the braiding representation $\\rho_3$ of $B_3$ on $V^{\\otimes 3}$",
   uses: [
     "prop:braid-action-tensor",

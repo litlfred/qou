@@ -2,9 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   label: "lem:quintic-gauss-sum-sqrt5",
-  lean: {
-    "ref": "qou:QOU.BringChiralCinquefoil.quintic_gauss_sum_statement"
-  },
+  lean: { ref: "qou:QOU.BringChiralCinquefoil.quintic_gauss_sum_statement" },
   title: "The quadratic Gauss sum of $\\mathbb{Z}_5$ is $+\\sqrt5$",
   cites: [
     "washington1997"

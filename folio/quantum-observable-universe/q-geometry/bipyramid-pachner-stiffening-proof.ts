@@ -8,7 +8,5 @@ export default proof({
     "prop:bipyramid-pachner-stiffening",
     "prop:kron-apex-fold-stokes"
   ],
-  lean: {
-    "ref": "qou:QOU.QuantumNetworks.bipyramid_pachner_stiffening_statement"
-  },
+  lean: { ref: "qou:QOU.QuantumNetworks.bipyramid_pachner_stiffening_statement" },
 });

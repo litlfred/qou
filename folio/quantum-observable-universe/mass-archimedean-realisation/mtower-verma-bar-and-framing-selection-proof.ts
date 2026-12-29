@@ -7,7 +7,5 @@ export default proof({
   uses: [
     "prop:mtower-verma-bar-and-framing-selection"
   ],
-  lean: {
-    "ref": "qou:QOU.MTowerF10.RadialTraceLog.mtower_verma_bar_framing_statement"
-  },
+  lean: { ref: "qou:QOU.MTowerF10.RadialTraceLog.mtower_verma_bar_framing_statement" },
 });

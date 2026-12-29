@@ -3,10 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:markov-loop-product-inverse-square",
   title: "The product of the two Markov loop values is $1/[2]_q^2$",
-  lean: {
-    "ref": "qou:QOU.MassTheory.ChainTraceFactor.markovZ_mul_mirror",
-    "validation": "leanok"
-  },
+  lean: { ref: "qou:QOU.MassTheory.ChainTraceFactor.markovZ_mul_mirror", validation: "leanok" },
   uses: [
     "def:bar-involution"
   ],

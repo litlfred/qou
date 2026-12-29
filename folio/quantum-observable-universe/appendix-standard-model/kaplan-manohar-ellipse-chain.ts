@@ -2,10 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:kaplan-manohar-ellipse-chain",
-  lean: {
-    "ref": "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.kaplan_manohar_ellipse_statement",
-    "validation": "trivial"
-  },
+  lean: { ref: "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.kaplan_manohar_ellipse_statement", validation: "trivial" },
   title: "Cleared Kaplan--Manohar ellipse: factorisations and the strict chain $0 < m_u < m_d < m_s$",
   uses: [
     "lem:dashen-chiral-mass-extraction"

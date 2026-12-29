@@ -2,9 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:bipyramid-pachner-stiffening",
-  lean: {
-    "ref": "qou:QOU.QuantumNetworks.bipyramid_pachner_stiffening_statement"
-  },
+  lean: { ref: "qou:QOU.QuantumNetworks.bipyramid_pachner_stiffening_statement" },
   title: "Kite tails, the amphichiral bipyramid, and Pachner $2 \\to 3$ axial stiffening",
   uses: [
     "def:electrical-network",

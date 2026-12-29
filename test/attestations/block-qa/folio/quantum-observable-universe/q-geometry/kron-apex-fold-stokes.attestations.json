@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/q-geometry/kron-apex-fold-stokes",
+    "path": "folio/quantum-observable-universe/q-geometry/kron-apex-fold-stokes"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "15f4868dfcca",
+          "ts": "3253b7ca58b7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-splits",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b2c2872590baef396e76254fc7e06147ccbf07c",
+        "evidence": "Statement matches kron_apex_fold_stokes_statement; lean-direct exit 0, standard axioms."
+      }
+    ]
+  }
+}

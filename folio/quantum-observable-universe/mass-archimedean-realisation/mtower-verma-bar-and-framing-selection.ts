@@ -2,10 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:mtower-verma-bar-and-framing-selection",
-  lean: {
-    "ref": "qou:QOU.MTowerF10.RadialTraceLog.mtower_verma_bar_framing_statement",
-    "validation": "not_checked"
-  },
+  lean: { ref: "qou:QOU.MTowerF10.RadialTraceLog.mtower_verma_bar_framing_statement", validation: "not_checked" },
   title: "Selection of the Verma weight and of the framing by bar invariance and Markov stabilisation",
   uses: [
     "prop:mtower-radial-trace-log",

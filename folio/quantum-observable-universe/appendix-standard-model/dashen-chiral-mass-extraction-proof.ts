@@ -7,8 +7,5 @@ export default proof({
   uses: [
     "lem:dashen-chiral-mass-extraction"
   ],
-  lean: {
-    "ref": "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.weinberg_dashen_chiral_quark_extraction",
-    "validation": "leanok"
-  },
+  lean: { ref: "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.weinberg_dashen_chiral_quark_extraction", validation: "leanok" },
 });

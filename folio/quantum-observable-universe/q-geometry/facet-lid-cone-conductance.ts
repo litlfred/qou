@@ -2,9 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:facet-lid-cone-conductance",
-  lean: {
-    "ref": "qou:MathlibExt.Electrical.FacetLidCone.lidCone_effRes"
-  },
+  lean: { ref: "qou:MathlibExt.Electrical.FacetLidCone.lidCone_effRes" },
   title: "Lids over a polygonal facet: effective resistance and conductance between the lids",
   uses: [
     "def:electrical-network",

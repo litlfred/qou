@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/q-geometry/qtetrahedron-hinge-fold-stokes",
+    "path": "folio/quantum-observable-universe/q-geometry/qtetrahedron-hinge-fold-stokes"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fc5510ceb108",
+          "ts": "04731bb90612"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-splits",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b2c2872590baef396e76254fc7e06147ccbf07c",
+        "evidence": "Statement matches qtetrahedron_hinge_fold_stokes_statement (projection of the bundle conjuncts); lean-direct exit 0, standard axioms."
+      }
+    ]
+  }
+}

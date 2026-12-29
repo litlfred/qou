@@ -7,7 +7,5 @@ export default proof({
   uses: [
     "lem:quintic-gauss-sum-sqrt5"
   ],
-  lean: {
-    "ref": "qou:QOU.BringChiralCinquefoil.quintic_gauss_sum_statement"
-  },
+  lean: { ref: "qou:QOU.BringChiralCinquefoil.quintic_gauss_sum_statement" },
 });

@@ -3,10 +3,7 @@ import { corollary } from "../../schema/builders";
 export default corollary({
   label: "cor:mtower-two-slot-cumulant-vanishes",
   title: "The grouped two-slot cumulant vanishes",
-  lean: {
-    "ref": "qou:QOU.MassTheory.Backing.MtowerMarkovMoves.two_slot_cumulant",
-    "validation": "not_checked"
-  },
+  lean: { ref: "qou:QOU.MassTheory.Backing.MtowerMarkovMoves.two_slot_cumulant", validation: "not_checked" },
   uses: [
     "thm:markov-moves-trace-identities"
   ],

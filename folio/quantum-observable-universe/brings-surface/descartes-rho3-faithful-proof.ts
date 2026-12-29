@@ -9,7 +9,5 @@ export default proof({
     "rem:r-matrix-braiding",
     "prop:braid-action-tensor"
   ],
-  lean: {
-    "ref": "qou:QOU.Archimedean.descartes_rho3_faithful_statement"
-  },
+  lean: { ref: "qou:QOU.Archimedean.descartes_rho3_faithful_statement" },
 });

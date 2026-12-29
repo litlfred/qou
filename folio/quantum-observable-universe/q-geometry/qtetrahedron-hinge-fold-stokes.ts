@@ -2,9 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:qtetrahedron-hinge-fold-stokes",
-  lean: {
-    "ref": "qou:QOU.QuantumNetworks.qtetrahedron_hinge_fold_stokes_statement"
-  },
+  lean: { ref: "qou:QOU.QuantumNetworks.qtetrahedron_hinge_fold_stokes_statement" },
   title: "Hinge folding of a $q$-tetrahedron onto one facet: Yekutieli Stokes relation and folding cost",
   uses: [
     "def:electrical-network"

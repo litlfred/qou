@@ -3,10 +3,7 @@ import { example } from "../../schema/builders";
 export default example({
   label: "ex:dyadic-and-jet-blindness",
   title: "Dyadic and jet blindness of coarse counting rings",
-  lean: {
-    "ref": "qou:QOU.Core.OntologicalTranscriptionAndCountingTower.dyadic_and_jet_blindness",
-    "validation": "leanok"
-  },
+  lean: { ref: "qou:QOU.Core.OntologicalTranscriptionAndCountingTower.dyadic_and_jet_blindness", validation: "leanok" },
   uses: [
     "thm:ontological-transcription-counting-ring"
   ],

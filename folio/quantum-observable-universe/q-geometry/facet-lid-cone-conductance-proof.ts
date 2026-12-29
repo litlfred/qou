@@ -7,7 +7,5 @@ export default proof({
   uses: [
     "prop:facet-lid-cone-conductance"
   ],
-  lean: {
-    "ref": "qou:MathlibExt.Electrical.FacetLidCone.lidCone_effRes"
-  },
+  lean: { ref: "qou:MathlibExt.Electrical.FacetLidCone.lidCone_effRes" },
 });

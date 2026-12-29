@@ -7,8 +7,5 @@ export default proof({
   uses: [
     "prop:kaplan-manohar-ellipse-chain"
   ],
-  lean: {
-    "ref": "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.kaplan_manohar_ellipse_statement",
-    "validation": "leanok"
-  },
+  lean: { ref: "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.kaplan_manohar_ellipse_statement", validation: "leanok" },
 });

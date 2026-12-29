@@ -2,10 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   label: "lem:dashen-chiral-mass-extraction",
-  lean: {
-    "ref": "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.weinberg_dashen_chiral_quark_extraction",
-    "validation": "trivial"
-  },
+  lean: { ref: "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.weinberg_dashen_chiral_quark_extraction", validation: "trivial" },
   title: "Chiral quark-mass extraction with the electromagnetic shift cancelled",
   uses: [
     "thm:weinberg-dim5-rg-and-chiral-ckm-alpha"
