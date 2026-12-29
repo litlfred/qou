@@ -5,6 +5,10 @@ import Mathlib.LinearAlgebra.Quotient.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.RingTheory.Bialgebra.Basic
 import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
+
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The coend of a fibre functor
@@ -243,7 +247,6 @@ theorem mul_assoc' (a b c : Coend F) : mul (mul a b) c = mul a (mul b c) := by
     refine dual_ext_mu fun u z => ?_
     obtain ⟨u, rfl⟩ := (F.mu X Y).surjective u
     induction u with
-    | zero => simp
     | add u v hu hv => simp only [map_add, TensorProduct.add_tmul, hu, hv]
     | tmul x y => simp [F.assoc, _root_.mul_assoc]
   exact LinearMap.congr_fun (LinearMap.congr_fun₂ h a b) c
@@ -388,7 +391,6 @@ theorem comulLin_mul (a b : Coend F) : comulLin (a * b) = comulLin a * comulLin 
         Fintype.sum_prod_type]
     · obtain ⟨z, rfl⟩ := (F.mu X Y).surjective z
       induction z with
-      | zero => simp
       | add u v hu hv => simp only [map_add, add_smul, Finset.sum_add_distrib, hu, hv]
       | tmul x y =>
         simp only [dtens_mu, ← map_smul, ← map_sum]

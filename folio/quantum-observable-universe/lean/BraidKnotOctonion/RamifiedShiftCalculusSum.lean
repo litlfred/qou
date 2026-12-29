@@ -129,7 +129,7 @@ theorem sumOp_comm_mono_of_even (ks : Finset ℤ) (hks : ∀ k ∈ ks, Even k)
   have : sumOp ks c f = ∑ k ∈ ks, shiftOp k (c k) f := by funext e; simp [sumOp_apply, shiftOp]
   rw [this, mono_sum]
   funext e
-  simp only [sumOp_apply, sum_apply]
+  simp only [sumOp_apply, Finset.sum_apply]
   apply sum_congr rfl; intro k hk
   have := congrFun (shiftOp_comm_mono_of_even k (hks k hk) (c k) f) e
   simpa [shiftOp] using this
@@ -141,7 +141,7 @@ theorem sumOp_anticomm_mono_of_odd (ks : Finset ℤ) (hks : ∀ k ∈ ks, Odd k)
   have : sumOp ks c f = ∑ k ∈ ks, shiftOp k (c k) f := by funext e; simp [sumOp_apply, shiftOp]
   rw [this, mono_sum]
   funext e
-  simp only [sumOp_apply, Pi.neg_apply, sum_apply, ← sum_neg_distrib]
+  simp only [sumOp_apply, Pi.neg_apply, Finset.sum_apply, ← sum_neg_distrib]
   apply sum_congr rfl; intro k hk
   have := congrFun (shiftOp_anticomm_mono_of_odd k (hks k hk) (c k) f) e
   simpa [shiftOp] using this

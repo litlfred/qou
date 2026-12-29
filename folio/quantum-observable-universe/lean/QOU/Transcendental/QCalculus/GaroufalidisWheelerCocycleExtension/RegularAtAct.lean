@@ -32,19 +32,19 @@ theorem regularAt_act {entry : ι → ι → A → ℂ} {good mer : ℂ × P × 
     have hd : AnalyticAt ℂ (fun w : ℂ => w / jfac γ x.2.2) x.1 :=
       analyticAt_id.div analyticAt_const hj
     refine ⟨n, ((analyticAt_const (v := jfac γ x.2.2 ^ n)).smul
-      (AnalyticAt.comp' (f := fun w : ℂ => w / jfac γ x.2.2) hn hd)).congr
+      (AnalyticAt.comp (f := fun w : ℂ => w / jfac γ x.2.2) hn hd)).congr
         (Filter.Eventually.of_forall fun w => ?_)⟩
-    simp only [smul_eq_mul, Pi.mul_apply]
+    simp only [smul_eq_mul, Pi.mul_apply, Function.comp_apply]
     rw [← mul_assoc, ← mul_pow, actPt, ← sub_div, mul_div_cancel₀ _ hj]
     rfl
-  have aτ : AnalyticAt ℂ (fun y : ℂ × P × ℂ => y.2.2) x := analyticAt_snd.comp' analyticAt_snd
-  have au : AnalyticAt ℂ (fun y : ℂ × P × ℂ => y.2.1) x := analyticAt_fst.comp' analyticAt_snd
+  have aτ : AnalyticAt ℂ (fun y : ℂ × P × ℂ => y.2.2) x := analyticAt_snd.comp analyticAt_snd
+  have au : AnalyticAt ℂ (fun y : ℂ × P × ℂ => y.2.1) x := analyticAt_fst.comp analyticAt_snd
   have aj : AnalyticAt ℂ (fun y : ℂ × P × ℂ => jfac γ y.2.2) x :=
     (analyticAt_const.mul aτ).add analyticAt_const
   have an : AnalyticAt ℂ (fun y : ℂ × P × ℂ => nfac γ y.2.2) x :=
     (analyticAt_const.mul aτ).add analyticAt_const
   have h' : AnalyticAt ℂ (actPt (P := P) γ) x :=
     (analyticAt_fst.div aj hj).prod (((aj.inv hj).smul au).prod (an.div aj hj))
-  exact AnalyticAt.comp' (f := actPt γ) (hF.1 (hgood γ _ hj h) i k) h'
+  exact AnalyticAt.comp (f := actPt γ) (hF.1 (hgood γ _ hj h) i k) h'
 
 end QOU.QCalculus.GaroufalidisWheelerSlash

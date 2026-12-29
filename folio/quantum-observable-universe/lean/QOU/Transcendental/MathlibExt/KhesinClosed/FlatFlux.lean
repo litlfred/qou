@@ -45,6 +45,8 @@ theorem integral_flat_curl (hη : ClosedCurve 1 η) {A : R3 → R3} (hA : ContDi
       ((by fun_prop : Continuous fun z : Circle => (z : ℂ)).comp_aestronglyMeasurable
           hφ).aemeasurable).aestronglyMeasurable
   have hFb : ∃ C, ∀ x : R3, ‖defect η x‖ ≤ C := ⟨5, fun x => abs_cper_le _⟩
+  obtain ⟨c₁, hcb⟩ := hcb
+  obtain ⟨c₂, hFb⟩ := hFb
   have hJi : ∀ i, ContDiff ℝ 1 fun x => J x i := contDiff_pi.1 hJ
   have hsi : ∀ i, HasCompactSupport fun x => J x i := comp_supp hs
   have hgi : ∀ i, Integrable fun x => gfield η x (ax i) * J x i := fun i => by
@@ -53,13 +55,13 @@ theorem integral_flat_curl (hη : ClosedCurve 1 η) {A : R3 → R3} (hA : ContDi
     simp only [gfield_smul] at h
     exact h.congr (Eventually.of_forall fun x => mul_comm _ _)
   have i1 : ∀ i, Integrable fun x => (cdens (phase 1 η x) - 1) * gfield η x (ax i) * J x i :=
-    fun i => ((hgi i).bdd_mul hc hcb).congr (Eventually.of_forall fun x => (mul_assoc _ _ _).symm)
+    fun i => ((hgi i).bdd_mul hc (Eventually.of_forall hcb)).congr (Eventually.of_forall fun x => (mul_assoc _ _ _).symm)
   have i2 : ∀ i, Integrable fun x => defect η x * fderiv ℝ (fun x => J x i) x (ax i) := fun i =>
-    (((((hJi i).continuous_fderiv le_rfl).clm_apply
+    (((((hJi i).continuous_fderiv one_ne_zero).clm_apply
       continuous_const).integrable_of_hasCompactSupport ((hsi i).fderiv_apply (𝕜 := ℝ) _))).bdd_mul
-        hF hFb
+        hF (Eventually.of_forall hFb)
   have i3 : ∀ i, Integrable fun x => defect η x * J x i := fun i =>
-    ((hJi i).continuous.integrable_of_hasCompactSupport (hsi i)).bdd_mul hF hFb
+    ((hJi i).continuous.integrable_of_hasCompactSupport (hsi i)).bdd_mul hF (Eventually.of_forall hFb)
   have parts : ∀ i, ∫ x, (cdens (phase 1 η x) - 1) * gfield η x (ax i) * J x i =
       - ∫ x, defect η x * fderiv ℝ (fun x => J x i) x (ax i) := fun i => by
     refine integral_line_parts i (ae_off_curve hη i) (fun x hx => ?_) (hJi i) (i1 i) (i2 i) (i3 i)
@@ -89,7 +91,7 @@ theorem integral_flat_curl (hη : ClosedCurve 1 η) {A : R3 → R3} (hA : ContDi
     rw [← div_curl_zero hA hJ x, div]
     refine Finset.sum_congr rfl fun i _ => ?_
     exact congrArg (fun T => T (ax i))
-      (hasFDerivAt_pi'.1 (hJ.differentiable le_rfl x).hasFDerivAt i).fderiv
+      (hasFDerivAt_pi'.1 (hJ.differentiable one_ne_zero x).hasFDerivAt i).fderiv
   have z1 : Integrable (fun x => (cdens (phase 1 η x) - 1) * gfield η x (J x)) :=
     (integrable_finset_sum _ fun i _ => i1 i).congr (hlin.mono fun x hx => hx.symm)
   have z2 : ∫ x, (cdens (phase 1 η x) - 1) * gfield η x (J x) = 0 := by
@@ -106,8 +108,8 @@ theorem integral_flat_curl (hη : ClosedCurve 1 η) {A : R3 → R3} (hA : ContDi
   have hbs := contDiff_bs hJ hs
   have h5 := line_integral_eq_zero hη (B := fun y => bs J y - A y) (hbs.sub hA) fun y => by
     have h6 := curl_bs hJ hs (div_curl_zero hA hJ) y
-    have d1 := hbs.differentiable le_rfl y
-    have d2 := hA.differentiable le_rfl y
+    have d1 := hbs.differentiable one_ne_zero y
+    have d2 := hA.differentiable one_ne_zero y
     have h7 : curl (fun y => bs J y - A y) y = curl (bs J) y - curl A y := by
       have d3 : DifferentiableAt ℝ (fun y => bs J y - A y) y := d1.sub d2
       rw [curl_eq_classical d3, curl_eq_classical d1, curl_eq_classical d2,

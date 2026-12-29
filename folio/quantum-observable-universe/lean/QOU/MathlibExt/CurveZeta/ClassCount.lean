@@ -36,8 +36,11 @@ noncomputable def period : ℕ := (degHom k R₁ R₂).range.index
 variable {R₁ R₂}
 
 theorem period_dvd_iff (n : ℤ) : (period k R₁ R₂ : ℤ) ∣ n ↔ ∃ D : Divisor R₁ R₂, deg k D = n := by
-  obtain ⟨a, ha⟩ := Int.subgroup_cyclic (degHom k R₁ R₂).range
-  rw [← AddSubgroup.zmultiples_eq_closure] at ha
+  obtain ⟨a, ha⟩ : ∃ a : ℤ, (degHom k R₁ R₂).range = AddSubgroup.zmultiples a := by
+    obtain ⟨g, hg⟩ := (Int.subgroup_cyclic (degHom k R₁ R₂).range).exists_generator
+    refine ⟨g, le_antisymm (fun x hx => ?_) (AddSubgroup.zmultiples_le_of_mem g.2)⟩
+    obtain ⟨n, hn⟩ := hg ⟨x, hx⟩
+    exact ⟨n, by simpa using congrArg Subtype.val hn⟩
   have h1 : n ∈ (degHom k R₁ R₂).range ↔ ∃ D : Divisor R₁ R₂, deg k D = n := Iff.rfl
   rw [← h1, period, ha, Int.index_zmultiples, Int.mem_zmultiples_iff, Int.natAbs_dvd]
 

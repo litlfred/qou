@@ -4,6 +4,9 @@ import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Projection
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Schur–Weyl trace split on `V^{⊗r}`, and the standard modules `W_{r,j}`
 
@@ -70,8 +73,8 @@ theorem trace_eq_trace_ker_add {K V V' : Type*} [Field K] [AddCommGroup V] [Modu
     LinearMap.trace K V X
       = LinearMap.trace K (LinearMap.ker φ) (X.restrict hK) + LinearMap.trace K V' X' := by
   obtain ⟨C, hC⟩ := Submodule.exists_isCompl (LinearMap.ker φ)
-  set pK := (LinearMap.ker φ).linearProjOfIsCompl C hC
-  set pC := C.linearProjOfIsCompl (LinearMap.ker φ) hC.symm
+  set pK := (LinearMap.ker φ).projectionOnto C hC
+  set pC := C.projectionOnto (LinearMap.ker φ) hC.symm
   have hsum : ∀ v : V, ((pK v : V) + (pC v : V)) = v :=
     Submodule.IsCompl.projection_add_projection_eq_self hC
   have hid : (LinearMap.id : V →ₗ[K] V)
@@ -92,7 +95,7 @@ theorem trace_eq_trace_ker_add {K V V' : Type*} [Field K] [AddCommGroup V] [Modu
     ext v
     simp only [LinearMap.comp_apply, Submodule.coe_subtype, LinearMap.restrict_apply]
     have := Submodule.linearProjOfIsCompl_apply_left hC ⟨X v, hK v v.2⟩
-    rw [this]
+    exact congrArg Subtype.val this
   -- the complement block is conjugate to X'
   have hφker : ∀ v : V, φ (pC v) = φ v := by
     intro v
@@ -1369,7 +1372,7 @@ theorem rhoE_pow_apply (q : R) {n j : ℕ} {v : (Fin (n + 1) → Fin 2) → R} (
   by_cases ha : ones a = j
   · have hP := prod_wRot_weights (fun j => q ^ (n - j))
       (fun j => q ^ (j - 1) * Ring.inverse q ^ 2) (n + 1) a
-    simp only at hP
+    (try simp only at hP)
     rw [hP]
     have hS : lastOnes (n + 1) a = ones a := by
       have := lastOnes_mul a (rot_iterate_self a)
@@ -1468,7 +1471,7 @@ theorem fullTwistE_of_range (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 
       EpowE_eq, map_add, LinearMap.map_smul, pow_succ, Module.End.mul_apply]
   have h2 : EpowE q n (k + 2) y = 0 := by
     have h3 := congrArg (fun x => EmE q n x) h1
-    simp only at h3
+    (try simp only at h3)
     rw [map_add, ← EpowE_succ, LinearMap.map_smul, hE, smul_zero, zero_add,
       ← Module.End.mul_apply, ← gamE_pow_comm_EmE hq n (n + 1), Module.End.mul_apply, hE,
       LinearMap.map_zero] at h3

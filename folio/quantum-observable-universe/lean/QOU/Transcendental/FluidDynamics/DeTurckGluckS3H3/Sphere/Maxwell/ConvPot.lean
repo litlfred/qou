@@ -50,7 +50,7 @@ theorem conv_pot (h : CDiff 1 V) (y : S3) : pot V y = -(1 / (4 * π ^ 2)) * conv
   have i2 := integrable_apply integrable_Q hU
   have hr' := fun a => continuous_rot' hU (hW a) a
   have key := integral_sum (F := fun a z => re z * kJ (re z) * rot z (tr V y z) a) (F' := F') (v₀ := 0) (fun a => ?_) (fun a => ?_)
-    (fun a z hz => ?_) (by simpa only [e] using i1.sub i2) ?_
+    (fun a z hz => ?_) (by simpa only [e, Pi.sub_def] using i1.sub i2) ?_
   · simp only [e] at key
     rw [integral_sub i1 i2, neg_zero, sub_eq_zero] at key
     rw [pot_eq, key]; rfl

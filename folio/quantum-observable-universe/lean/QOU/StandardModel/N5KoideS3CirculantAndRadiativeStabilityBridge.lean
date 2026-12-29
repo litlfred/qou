@@ -504,8 +504,8 @@ private theorem int_sum_two_sq_eq_three_sq_zero :
     have hm3 : m % 3 = 0 ∧ s % 3 = 0 := by
       have hm_rng : 0 ≤ m % 3 ∧ m % 3 < 3 := ⟨Int.emod_nonneg m (by norm_num), Int.emod_lt_of_pos m (by norm_num)⟩
       have hs_rng : 0 ≤ s % 3 ∧ s % 3 < 3 := ⟨Int.emod_nonneg s (by norm_num), Int.emod_lt_of_pos s (by norm_num)⟩
-      have hm_div : m = 3 * (m / 3) + m % 3 := (Int.ediv_add_emod m 3).symm
-      have hs_div : s = 3 * (s / 3) + s % 3 := (Int.ediv_add_emod s 3).symm
+      have hm_div : m = 3 * (m / 3) + m % 3 := (Int.mul_ediv_add_emod m 3).symm
+      have hs_div : s = 3 * (s / 3) + s % 3 := (Int.mul_ediv_add_emod s 3).symm
       have hsq_mod : ((m % 3) ^ 2 + (s % 3) ^ 2) % 3 = 0 := by
         have hrel : m ^ 2 + s ^ 2 =
             3 * (3 * (m / 3) ^ 2 + 2 * (m / 3) * (m % 3) + 3 * (s / 3) ^ 2 + 2 * (s / 3) * (s % 3)) +
@@ -540,7 +540,7 @@ private theorem int_sum_two_sq_eq_three_sq_zero :
       linarith
     have ht3 : t % 3 = 0 := by
       have ht_rng : 0 ≤ t % 3 ∧ t % 3 < 3 := ⟨Int.emod_nonneg t (by norm_num), Int.emod_lt_of_pos t (by norm_num)⟩
-      have ht_div : t = 3 * (t / 3) + t % 3 := (Int.ediv_add_emod t 3).symm
+      have ht_div : t = 3 * (t / 3) + t % 3 := (Int.mul_ediv_add_emod t 3).symm
       have ht_mod : (t % 3) ^ 2 % 3 = 0 := by
         have hrel : t ^ 2 = 3 * (3 * (t / 3) ^ 2 + 2 * (t / 3) * (t % 3)) + (t % 3) ^ 2 := by
           calc t ^ 2 = (3 * (t / 3) + t % 3) ^ 2 := by conv_lhs => rw [ht_div]
@@ -587,7 +587,7 @@ theorem n5_koide_diophantine_irrationality_over_Z
     linarith
   have hk3 : k % 3 = 0 := by
     have hk_rng : 0 ≤ k % 3 ∧ k % 3 < 3 := ⟨Int.emod_nonneg k (by norm_num), Int.emod_lt_of_pos k (by norm_num)⟩
-    have hk_div : k = 3 * (k / 3) + k % 3 := (Int.ediv_add_emod k 3).symm
+    have hk_div : k = 3 * (k / 3) + k % 3 := (Int.mul_ediv_add_emod k 3).symm
     have hk_mod : (k % 3) ^ 2 % 3 = 0 := by
       have hrel : k ^ 2 = 3 * (3 * (k / 3) ^ 2 + 2 * (k / 3) * (k % 3)) + (k % 3) ^ 2 := by
         calc k ^ 2 = (3 * (k / 3) + k % 3) ^ 2 := by conv_lhs => rw [hk_div]
@@ -608,7 +608,7 @@ theorem n5_koide_diophantine_irrationality_over_Z
     linarith
   have hu3 : u % 3 = 0 := by
     have hu_rng : 0 ≤ u % 3 ∧ u % 3 < 3 := ⟨Int.emod_nonneg u (by norm_num), Int.emod_lt_of_pos u (by norm_num)⟩
-    have hu_div : u = 3 * (u / 3) + u % 3 := (Int.ediv_add_emod u 3).symm
+    have hu_div : u = 3 * (u / 3) + u % 3 := (Int.mul_ediv_add_emod u 3).symm
     have hu_mod : (u % 3) ^ 2 % 3 = 0 := by
       have hrel : u ^ 2 = 3 * (3 * (u / 3) ^ 2 + 2 * (u / 3) * (u % 3)) + (u % 3) ^ 2 := by
         calc u ^ 2 = (3 * (u / 3) + u % 3) ^ 2 := by conv_lhs => rw [hu_div]

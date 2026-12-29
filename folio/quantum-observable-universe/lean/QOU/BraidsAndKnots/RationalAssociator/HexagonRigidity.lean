@@ -1,5 +1,6 @@
 import QOU.BraidsAndKnots.RationalAssociator.GeneralStep
 import Mathlib.RingTheory.Nilpotent.Exp
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The hexagon fixes `R`: Bar-Natan's `R`-corrections are zero on horizontal chords
@@ -91,7 +92,7 @@ theorem eval_mem_ideal {I : Ideal B} {a b : B} (ha : a ∈ I) (hb : b ∈ I) {y 
   | smul c x _ hx => rw [map_smul, Algebra.smul_def]; exact I.mul_mem_left _ hx
 
 theorem isUnit_two : IsUnit (2 : B) := by
-  refine isUnit_of_mul_eq_one (2 : B) ((2 : ℚ)⁻¹ • (1 : B)) ?_
+  refine IsUnit.of_mul_eq_one (a := (2 : B)) ((2 : ℚ)⁻¹ • (1 : B)) ?_
   rw [mul_smul_comm, mul_one, show (2 : B) = (2 : ℚ) • (1 : B) by
     rw [two_smul, one_add_one_eq_two], smul_smul]
   norm_num
@@ -206,7 +207,7 @@ theorem hexagon_correction_rigid {m N : ℕ} (hm : 2 ≤ m) (hmN : m < N) {c : �
   have h2 : (2 : ℚ) ^ m - 2 ≠ 0 := by
     have : (2 : ℚ) ^ 2 ≤ 2 ^ m := pow_le_pow_right₀ (by norm_num) hm
     intro h0; nlinarith
-  rcases smul_eq_zero.1 key with h0 | h0
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero key with h0 | h0
   · exact (mul_eq_zero.1 h0).resolve_right h2
   · exact absurd h0 (sT_pow_ne_zero m)
 

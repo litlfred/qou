@@ -183,7 +183,8 @@ theorem isPos_condExp_sub_smul {lam : R} {t : L → R} {s : K → R} {w : K → 
         = ∑ i, algebraMap R C (d i) *
           condExp w' (fun p q => B i p * star (B i q)) p q := fun p q => by
       have := congrFun (congrFun hE p) q
-      simpa only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using this
+      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at this
+      exact this
     refine nonneg_of_mul_nonneg_right (a := c) ?_ hc
     have e : algebraMap R C c * ∑ p, ∑ q, star (y p) * y q *
           (condExp w' Z p q - algebraMap R C lam * Z p q)

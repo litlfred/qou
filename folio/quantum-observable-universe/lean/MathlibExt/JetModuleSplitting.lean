@@ -4,6 +4,9 @@ Released under Apache 2.0 license.
 -/
 import Mathlib.RingTheory.Kaehler.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The base object is a direct summand of the jet module (`lem:descent`, Step 1)
 

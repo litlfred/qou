@@ -24,6 +24,8 @@ Tier: proved.
 
 namespace QOU.Atomicity.SkewAdjointRankOdd
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 universe u
 
 open Module LieAlgebra LieSubalgebra Polynomial QOU.Atomicity.LieRankSlEnd
@@ -593,6 +595,7 @@ theorem oddForm_symm (x y : (l ⊕ l) ⊕ Unit → K) : oddForm K l y x = oddFor
   · ring
 
 theorem oddForm_nondegenerate : (oddForm K l).Nondegenerate := by
+  refine LinearMap.BilinForm.Nondegenerate.ofSeparatingLeft ?_
   intro x hx
   funext p
   rcases p with (i | i) | u

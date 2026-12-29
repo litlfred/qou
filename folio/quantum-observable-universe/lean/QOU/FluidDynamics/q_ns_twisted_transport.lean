@@ -2,6 +2,9 @@ import QOU.FluidDynamics.q_ns_triad_noncomm
 import CompactQuantumMetrics.OqSU2HaarState
 import CompactQuantumMetrics.HaarMomentKernel
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.FluidDynamics.q_ns_twisted_transport
 

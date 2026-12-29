@@ -2,6 +2,7 @@ import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Module
+import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 
 /-!
 # Root defects: `∏ᵢ (x − rᵢ)` in a noncommutative algebra

@@ -19,6 +19,15 @@ theorem isIntegral_of_recurrence {A M : Type*} [CommRing A] [AddCommGroup M] [Mo
     rw [pow_succ, pow_succ, pow_succ, Module.End.mul_apply, Module.End.mul_apply,
       Module.End.mul_apply, ← map_smul, ← h, map_add]
   have hper : ∀ k : ℕ, (T ^ (k + n)) v = (T ^ k) v := fun k => by rw [pow_add, hT, mul_one]
+  haveI : Nontrivial A := ⟨⟨1, 0, fun h01 => hv (by rw [← one_smul A v, h01, zero_smul])⟩⟩
+  haveI : NoZeroDivisors A := ⟨fun {a b} hab => by
+    have h1 : a • b • v = 0 := by rw [smul_smul, hab, zero_smul]
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero h1).imp_right fun h2 =>
+      (eq_zero_or_eq_zero_of_smul_eq_zero h2).resolve_right hv⟩
+  haveI : IsDomain A := NoZeroDivisors.to_isDomain A
+  haveI : Module.IsTorsionFree A M := ⟨fun r hr x y hxy => sub_eq_zero.1 <|
+    (eq_zero_or_eq_zero_of_smul_eq_zero ((smul_sub r x y).trans (sub_eq_zero.2 hxy))).resolve_left
+      hr.ne_zero⟩
   let N : Submodule ℤ M := Submodule.span ℤ (Set.range fun k : ℕ => (T ^ k) v)
   have hmem : ∀ k : ℕ, (T ^ k) v ∈ N := fun k => Submodule.subset_span ⟨k, rfl⟩
   refine isIntegral_of_smul_mem_submodule N (fun h0 => hv ?_) ?_ z fun x hx => ?_
@@ -65,7 +74,7 @@ theorem re_of_isIntegral {w : ℂ} {n : ℕ} (hn : 0 < n) (hw : w ^ n = 1)
     have : (y : ℂ) = algebraMap ℚ ℂ 2⁻¹ * (w + w ^ (n - 1)) := rfl
     rw [this, hinv, Complex.add_conj, eq_ratCast]; push_cast; ring
   have hyint : IsIntegral ℤ y := by
-    rw [← isIntegral_algebraMap_iff (A := ℚ⟮w⟯) (B := ℂ) (algebraMap ℚ⟮w⟯ ℂ).injective]
+    rw [← isIntegral_algebraMap_iff (A := ℚ⟮w⟯) (B := ℂ)]
     change IsIntegral ℤ (y : ℂ)
     rw [hy]; exact h
   have hle : ∀ σ : ℚ⟮w⟯ →ₐ[ℚ] ℂ, ‖σ y‖ ≤ 1 := by
@@ -102,7 +111,7 @@ theorem re_of_isIntegral {w : ℂ} {n : ℕ} (hn : 0 < n) (hw : w ^ n = 1)
   refine absurd h1 (not_le.2 ?_)
   have hpos : ∀ σ : ℚ⟮w⟯ →ₐ[ℚ] ℂ, 0 < ‖σ y‖ := fun σ =>
     norm_pos_iff.2 ((map_ne_zero σ).2 hy0)
-  exact (Finset.prod_lt_prod (g := fun _ => (1 : ℝ)) (fun σ _ => hpos σ) (fun σ _ => hle σ)
+  exact (Finset.prod_lt_prod₀ (g := fun _ => (1 : ℝ)) (fun σ _ => hpos σ) (fun σ _ => hle σ)
     ⟨ℚ⟮w⟯.val, Finset.mem_univ _, h3.trans_lt h2⟩).trans_eq Finset.prod_const_one
 
 end MathlibExt

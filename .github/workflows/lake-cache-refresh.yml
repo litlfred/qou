@@ -115,13 +115,15 @@ jobs:
             lake exe cache get
             lake build  # warms .lake/build/lib for the workspace root
           else
-            # A failed build still seeds what it built: Lake writes a trace for
-            # every module it finished, and the next run resumes from them.
-            # The final step fails the job, so a partial seed is never silent.
-            # GitHub kills a job at 6 h, and a killed job seeds nothing. Stop
-            # the build at 5 h 20 min so the push step still runs; the next
-            # run resumes from the traced modules.
-            timeout 320m lake build || { echo "::warning::lake build failed or hit the time cap; seeding the modules it built"; touch "$RUNNER_TEMP/partial-build"; }
+            # Fetch Mathlib's prebuilt oleans first. Without this, run
+            # 52208093316 built 3876 of its 5382 modules from Mathlib source,
+            # and the qou job never finished inside GitHub's 6 h limit.
+            lake exe cache get || echo "::warning::lake exe cache get failed; building dependencies from source"
+            # A failed or capped build still seeds what it built (Lake traces
+            # each finished module); the last step then fails the job, so a
+            # partial seed is never silent. The cap leaves time for the seed
+            # step: a runner died at 3 h 40 min in run 52343434101.
+            timeout 200m lake build || { echo "::warning::lake build failed or hit the time cap; seeding the modules it built"; touch "$RUNNER_TEMP/partial-build"; }
           fi
 
       # lake-cache.sh lives in the folio-assistant-sci platform layer, which

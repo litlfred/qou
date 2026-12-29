@@ -38,7 +38,7 @@ open Equiv LaurentPolynomial CombinatorialMapEuler MathlibExt.LinkDiagram
 variable {K : Type*} [CommRing K] (Φ : DegreeFiltration K)
 
 /-- The coefficients of `f` have degree at most `d`, and no power of `v` above the `j`-th occurs. -/
-def InWindow (d j : ℤ) (f : K[T;T⁻¹]) : Prop := CoeffIn Φ d f ∧ ∀ i, j < i → f i = 0
+def InWindow (d j : ℤ) (f : K[T;T⁻¹]) : Prop := CoeffIn Φ d f ∧ ∀ i, j < i → f.coeff i = 0
 
 variable {Φ} {d j : ℤ} {f g : K[T;T⁻¹]}
 
@@ -47,18 +47,18 @@ lemma InWindow.mono {d' j' : ℤ} (h : InWindow Φ d j f) (hd : d ≤ d') (hj : 
 
 lemma InWindow.add (hf : InWindow Φ d j f) (hg : InWindow Φ d j g) : InWindow Φ d j (f + g) :=
   ⟨hf.1.add hg.1, fun i hi => by
-    change f i + g i = 0; rw [hf.2 i hi, hg.2 i hi, add_zero]⟩
+    change f.coeff i + g.coeff i = 0; rw [hf.2 i hi, hg.2 i hi, add_zero]⟩
 
 lemma InWindow.neg (hf : InWindow Φ d j f) : InWindow Φ d j (-f) :=
   ⟨fun i => neg_mem (hf.1 i), fun i hi => by
-    change -f i = 0; rw [hf.2 i hi, neg_zero]⟩
+    change -f.coeff i = 0; rw [hf.2 i hi, neg_zero]⟩
 
 lemma InWindow.single_mul {e i : ℤ} {a : K} (ha : a ∈ Φ.F e) (hf : InWindow Φ d j f) :
     InWindow Φ (e + d) (i + j) (C a * T i * f) := by
-  have hs : C a * T i = (Finsupp.single i a : K[T;T⁻¹]) := (single_eq_C_mul_T a i).symm
+  have hs : C a * T i = (AddMonoidAlgebra.single i a : K[T;T⁻¹]) := (single_eq_C_mul_T a i).symm
   refine ⟨hs ▸ (coeffIn_single ha).mul hf.1, fun k hk => ?_⟩
-  have h1 : (C a * T i * f : K[T;T⁻¹]) k = a * f (-i + k) := by
-    rw [hs]; exact AddMonoidAlgebra.single_mul_apply f a i k
+  have h1 : (C a * T i * f : K[T;T⁻¹]).coeff k = a * f.coeff (-i + k) := by
+    rw [hs]; exact AddMonoidAlgebra.coeff_single_mul_eq_mul_coeff _ fun m _ => by omega
   rw [h1, hf.2 _ (by omega), mul_zero]
 
 variable {V X : Type*} [Fintype V] [DecidableEq V] [DecidableEq X]

@@ -33,22 +33,22 @@ variable {R : Type*} [CommRing R]
 /-! ### Part 1 — constant terms on Laurent polynomials -/
 
 /-- The constant-term functional `CT_z(Σ a_k z^k) = a_0`. -/
-def CT (f : R[T;T⁻¹]) : R := f 0
+def CT (f : R[T;T⁻¹]) : R := f.coeff 0
 
 theorem ct_T_neg_mul (n : ℕ) (p : R[X]) : CT (T (-(n:ℤ)) * toLaurent p : R[T;T⁻¹]) = p.coeff n := by
   unfold CT T
-  rw [AddMonoidAlgebra.single_mul_apply, one_mul, Polynomial.toLaurent_apply]
-  simp only [neg_neg, add_zero]
-  rw [Finsupp.mapDomain_apply Nat.cast_injective, Polynomial.toFinsupp_apply]
+  rw [AddMonoidAlgebra.coeff_single_mul_apply, one_mul]
+  simp only [neg_neg, add_zero, LaurentPolynomial.coeff_toLaurent]
+  exact Finsupp.mapDomain_apply_of_injective Nat.castEmbedding.injective _ n
 
 /-- The Euler derivative `ϑ_z(Σ a_k z^k) = Σ k a_k z^k`. -/
 noncomputable def euler (f : R[T;T⁻¹]) : R[T;T⁻¹] :=
-  Finsupp.ofSupportFinite (fun k => (k : R) * f k) (by
-    apply (f.support.finite_toSet).subset
+  AddMonoidAlgebra.ofCoeff <| Finsupp.ofSupportFinite (fun k => (k : R) * f.coeff k) (by
+    apply (f.coeff.support.finite_toSet).subset
     intro k hk; by_contra h; simp_all)
 
-theorem euler_apply (f : R[T;T⁻¹]) (k : ℤ) : euler f k = (k : R) * f k := by
-  simp [euler, Finsupp.ofSupportFinite_coe]
+theorem euler_apply (f : R[T;T⁻¹]) (k : ℤ) : (euler f).coeff k = (k : R) * f.coeff k := by
+  simp [euler, AddMonoidAlgebra.coeff_ofCoeff, Finsupp.ofSupportFinite_coe]
 
 theorem ct_euler (f : R[T;T⁻¹]) : CT (euler f) = 0 := by
   simp [CT, euler_apply]

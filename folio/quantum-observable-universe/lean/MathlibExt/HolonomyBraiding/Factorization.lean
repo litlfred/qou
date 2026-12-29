@@ -229,7 +229,7 @@ theorem exists_isDilog (hψ : ∀ j : ZMod N, j ≠ 0 → IsUnit (1 - (ψ j : R)
     refine w.isUnit.mul (isUnit_of_dvd_unit 
       (dvd_prod_of_mem (fun k => 1 - (z : R) * ψ k) (mem_univ k)) ?_)
     rw [prod_one_sub hψ]
-    exact isUnit_of_mul_eq_one_right _ _ h
+    exact IsUnit.of_mul_eq_one_right (b := _) _ h
   choose u hu using h1
   have h2 : ∏ k, u k = 1 := by
     apply Units.ext

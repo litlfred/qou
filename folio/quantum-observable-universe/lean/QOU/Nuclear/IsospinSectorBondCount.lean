@@ -62,7 +62,7 @@ theorem pair_ratio (n k N : ℕ) (hA : n + 2 = (k + 1) + N) :
     have hN : (N : ℤ) = n - j := by omega
     have a := succ_mul_paths n j
     have b := succ_mul_paths (n + 2) (j + 1)
-    have c := congrArg (Nat.cast : ℕ → ℤ) (Nat.succ_mul_choose_eq (n + 1) j)
+    have c := congrArg (Nat.cast : ℕ → ℤ) (Nat.add_one_mul_choose_eq (n + 1) j)
     have d := congrArg (Nat.cast : ℕ → ℤ) (Nat.choose_mul_succ_eq n j)
     push_cast [Nat.cast_sub hj] at a b c d
     have hne : ((j : ℤ) + 1) ≠ 0 := by omega

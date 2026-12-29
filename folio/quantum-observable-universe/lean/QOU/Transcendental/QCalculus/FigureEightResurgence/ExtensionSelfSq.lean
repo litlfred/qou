@@ -27,7 +27,7 @@ theorem extension_self_sq {b : ℂ} (hb : 0 < b.re) : Complex.Faddeev.extension 
   have hbi : 0 < b⁻¹.re := by rw [inv_re]; have := normSq_pos.2 hb0; positivity
   have an : ∀ β : ℂ, 0 < β.re → DifferentiableAt ℂ (fun w => Complex.Faddeev.extension b (w + β)) 0 := by
     intro β hβ
-    refine (AnalyticAt.comp' (g := fun q : ℂ × ℂ => Complex.Faddeev.extension q.2 q.1) (f := fun w : ℂ => (w + β, b))
+    refine (AnalyticAt.fun_comp (g := fun q : ℂ × ℂ => Complex.Faddeev.extension q.2 q.1) (f := fun w : ℂ => (w + β, b))
       (Complex.Faddeev.analyticAt_extension hb fun m n e => ?_)
       ((analyticAt_id.add analyticAt_const).prod analyticAt_const)).differentiableAt
     have e2 : β = -(m * b⁻¹ + n * b) := by

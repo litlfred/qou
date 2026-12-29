@@ -4,6 +4,9 @@ import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Data.Fintype.Perm
 import Mathlib.Tactic.Group
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The degree-1 symbol of a pure braid word is its linking numbers, every word length
 
@@ -163,7 +166,7 @@ theorem two_mul_coef_swap (b : List (BLetter n)) (x y : Fin (n + 2)) (hxy : x �
         · rfl
         · exact Equiv.swap_comm _ _
       rw [if_pos hs, if_pos hp, hfin]
-      have hab : i.castSucc < i.succ := Fin.castSucc_lt_succ i
+      have hab : i.castSucc < i.succ := Fin.castSucc_lt_succ (i := i)
       have hne : P i.castSucc ≠ P i.succ := fun h => hab.ne (P.injective h)
       rcases hp with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
         simp only [adj, Equiv.swap_apply_left, Equiv.swap_apply_right, gen, inv] <;>
@@ -196,7 +199,7 @@ theorem coef_eq_zero_of_not_swap (b : List (BLetter n)) (t : Equiv.Perm (Fin (n 
     show coef (gen i pos :: toWord b) t = 0
     simp only [coef]
     rw [show (gen (R := R) i pos).s = adj i from rfl]
-    have hts : t ≠ adj i := ht _ _ (Fin.castSucc_lt_succ i).ne
+    have hts : t ≠ adj i := ht _ _ (Fin.castSucc_lt_succ (i := i)).ne
     rw [if_neg hts, add_zero]
     apply ih
     intro x y hxy h

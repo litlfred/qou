@@ -42,15 +42,14 @@ theorem kinetic_marginal_iff (x : ℕ) :
 /-! ## Orders in `ε` -/
 
 /-- `f` has order at least `n` in `ε`: every coefficient below `n` vanishes. -/
-def OrderGE (n : ℤ) (f : R[T;T⁻¹]) : Prop := ∀ m < n, f m = 0
+def OrderGE (n : ℤ) (f : R[T;T⁻¹]) : Prop := ∀ m < n, f.coeff m = 0
 
 theorem OrderGE.mono {m n : ℤ} {f : R[T;T⁻¹]} (h : OrderGE n f) (hmn : m ≤ n) : OrderGE m f :=
   fun k hk => h k (lt_of_lt_of_le hk hmn)
 
-theorem coeff_mul_T (f : R[T;T⁻¹]) (d m : ℤ) : (f * T d : R[T;T⁻¹]) m = f (m - d) := by
-  have h := AddMonoidAlgebra.mul_single_apply f (1 : R) d m
-  rw [mul_one, ← sub_eq_add_neg] at h
-  exact h
+theorem coeff_mul_T (f : R[T;T⁻¹]) (d m : ℤ) : (f * T d : R[T;T⁻¹]).coeff m = f.coeff (m - d) := by
+  exact (AddMonoidAlgebra.coeff_mul_single_eq_coeff_mul (r := (1 : R)) (m - d)
+    fun k _ => eq_sub_iff_add_eq.symm).trans (mul_one _)
 
 theorem orderGE_mul_T_iff (f : R[T;T⁻¹]) (d n : ℤ) :
     OrderGE n (f * T d) ↔ OrderGE (n - d) f := by
@@ -62,9 +61,8 @@ theorem orderGE_mul_T_iff (f : R[T;T⁻¹]) (d n : ℤ) :
     rw [coeff_mul_T]
     exact h _ (by omega)
 
-theorem coeff_C (r : R) (m : ℤ) : (C r : R[T;T⁻¹]) m = if m = 0 then r else 0 := by
-  rw [← single_eq_C, Finsupp.single_apply]
-  simp [eq_comm]
+theorem coeff_C (r : R) (m : ℤ) : (C r : R[T;T⁻¹]).coeff m = if m = 0 then r else 0 :=
+  C_apply r m
 
 /-- A constant has order at least `n` exactly when `n ≤ 0` or it is zero. -/
 theorem orderGE_C_iff (r : R) (n : ℤ) : OrderGE n (C r) ↔ n ≤ 0 ∨ r = 0 := by
@@ -82,10 +80,10 @@ theorem orderGE_C_iff (r : R) (n : ℤ) : OrderGE n (C r) ↔ n ≤ 0 ∨ r = 0 
 theorem OrderGE.mul {m n : ℤ} {f g : R[T;T⁻¹]} (hf : OrderGE m f) (hg : OrderGE n g) :
     OrderGE (m + n) (f * g) := by
   intro k hk
-  have key := AddMonoidAlgebra.mul_apply f g k
+  have key := AddMonoidAlgebra.coeff_mul f g k
   rw [key]
   refine Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j _ => ?_
-  show (if i + j = k then f i * g j else 0) = 0
+  show (if i + j = k then f.coeff i * g.coeff j else 0) = 0
   split_ifs with hij
   · rcases lt_or_ge i m with hi | hi
     · rw [hf i hi, zero_mul]

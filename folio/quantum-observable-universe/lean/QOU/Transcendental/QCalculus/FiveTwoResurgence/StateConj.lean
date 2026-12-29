@@ -32,7 +32,7 @@ theorem state_conj {A D : ℕ} (hAD : A + D = 3) (hA : A ≠ 0) (hD : D ≠ 0) {
   have hbi : 0 < b⁻¹ := inv_pos.2 hb
   have Q : ((b : ℂ) + (b : ℂ)⁻¹).re = b + b⁻¹ := by rw [← ofReal_inv, add_re, ofReal_re, ofReal_re]
   have ana : ∀ {A D : ℕ} {G : ℂ → ℂ → ℂ}, IsPower A D G → ∀ z, AnalyticAt ℂ (fun z => G z b) z := fun hG z =>
-    AnalyticAt.comp' (f := fun z : ℂ => (z, (b : ℂ))) (hG.ana _ _ hbc hbn) (analyticAt_id.prod analyticAt_const)
+    AnalyticAt.fun_comp (f := fun z : ℂ => (z, (b : ℂ))) (hG.ana _ _ hbc hbn) (analyticAt_id.prod analyticAt_const)
   have d2 : Differentiable ℂ fun z => (starRingEnd ℂ) (nrm b ^ 3 * G' (-(starRingEnd ℂ) z) b) := by
     have e : (fun z => (starRingEnd ℂ) (nrm b ^ 3 * G' (-(starRingEnd ℂ) z) b)) =
         (starRingEnd ℂ) ∘ (fun z => nrm b ^ 3 * G' (-z) b) ∘ (starRingEnd ℂ) := rfl

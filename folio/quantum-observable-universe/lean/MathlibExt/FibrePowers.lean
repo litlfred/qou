@@ -4,6 +4,9 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Module.BigOperators
 import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Descent of homology along a surjective map of simplicial sets
 
@@ -30,31 +33,34 @@ variable {X Y : SSet.{u}} (p : X ⟶ Y)
 /-- The fibre product of `q + 1` copies of `X` over `Y`. -/
 def fibrePower (q : ℕ) : SSet.{u} where
   obj Δ := {z : Fin (q + 1) → X.obj Δ // ∀ i j, p.app Δ (z i) = p.app Δ (z j)}
-  map f z := ⟨fun i => X.map f (z.1 i), fun i j =>
-    (congrFun (p.naturality f) _).trans ((congrArg (Y.map f) (z.2 i j)).trans
-      (congrFun (p.naturality f) _).symm)⟩
-  map_id Δ := funext fun z => Subtype.ext (funext fun i => congrFun (X.map_id Δ) (z.1 i))
-  map_comp f g := funext fun z => Subtype.ext (funext fun i => congrFun (X.map_comp f g) (z.1 i))
+  map f := TypeCat.ofHom fun z => ⟨fun i => X.map f (z.1 i), fun i j =>
+    (types_congr_hom (p.naturality f) _).trans ((congrArg (Y.map f) (z.2 i j)).trans
+      (types_congr_hom (p.naturality f) _).symm)⟩
+  map_id Δ := by
+    ext; simp [TypeCat.ofHom_apply]
+  map_comp f g := by
+    ext; simp [TypeCat.ofHom_apply]
 
 /-- The map that omits the factor `i`. -/
 def omitFactor {q : ℕ} (i : Fin (q + 2)) : fibrePower p (q + 1) ⟶ fibrePower p q where
-  app _ z := ⟨fun j => z.1 (i.succAbove j), fun _ _ => z.2 _ _⟩
+  app _ := TypeCat.ofHom fun z => ⟨fun j => z.1 (i.succAbove j), fun _ _ => z.2 _ _⟩
 
 /-- The diagonal. -/
 def diagonal (q : ℕ) : X ⟶ fibrePower p q where
-  app _ z := ⟨fun _ => z, fun _ _ => rfl⟩
+  app _ := TypeCat.ofHom fun z => ⟨fun _ => z, fun _ _ => rfl⟩
 
 /-- The projection to `Y`. -/
 def fromFibrePower : fibrePower p 0 ⟶ Y where
-  app Δ z := p.app Δ (z.1 0)
-  naturality _ _ f := funext fun z => congrFun (p.naturality f) (z.1 0)
+  app Δ := TypeCat.ofHom fun z => p.app Δ (z.1 0)
+  naturality _ _ f := by ext z; exact types_congr_hom (p.naturality f) (z.1 0)
 
 theorem diagonal_omitFactor {q : ℕ} (i : Fin (q + 2)) :
     diagonal p (q + 1) ≫ omitFactor p i = diagonal p q := rfl
 
 theorem omitFactor_omitFactor {q : ℕ} {i j : Fin (q + 2)} (h : i ≤ j) :
     omitFactor p j.succ ≫ omitFactor p i = omitFactor p i.castSucc ≫ omitFactor p j := by
-  refine NatTrans.ext (funext fun Δ => funext fun z => Subtype.ext (funext fun l => ?_))
+  refine NatTrans.ext (funext fun Δ => ?_)
+  ext z; apply Subtype.ext; funext l
   exact congrArg z.1 (congrArg (fun f : ⦋q⦌ ⟶ ⦋q + 2⦌ => f.toOrderHom l)
     (SimplexCategory.δ_comp_δ h))
 
@@ -156,7 +162,7 @@ variable (p) in
 /-- The fibre products, as a simplicial object. -/
 def fibrePowers : SimplicialObject SSet.{u} where
   obj Δ := fibrePower p Δ.unop.len
-  map f := { app := fun _ z => ⟨fun j => z.1 (f.unop.toOrderHom j), fun _ _ => z.2 _ _⟩ }
+  map f := { app := fun _ => TypeCat.ofHom fun z => ⟨fun j => z.1 (f.unop.toOrderHom j), fun _ _ => z.2 _ _⟩ }
 
 variable (p) in
 theorem powerBoundary_comp (q : ℕ) : powerBoundary p k (q + 1) ≫ powerBoundary p k q = 0 :=
@@ -169,7 +175,7 @@ theorem powerBoundary_zero_comp :
   rw [powerBoundary, Fin.sum_univ_two, Fin.val_zero, Fin.val_one, pow_zero, pow_one, one_smul,
     neg_one_smul, Preadditive.add_comp, Preadditive.neg_comp, ← Functor.map_comp,
     ← Functor.map_comp, ← sub_eq_add_neg, sub_eq_zero]
-  exact congrArg _ (NatTrans.ext (funext fun Δ => funext fun z => z.2 _ _))
+  exact congrArg _ (NatTrans.ext (funext fun Δ => by ext z; exact z.2 _ _))
 
 variable (h : ∀ q m, Function.Bijective (homologyMap ((chains k).map (diagonal p q)) m))
 

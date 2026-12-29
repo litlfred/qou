@@ -19,7 +19,8 @@ namespace QOU.ParticleInteractions
     for the proof. -/
 -- Ref: [leitner2026] prop:n-equals-1-vacuous-magic
 theorem one_isAlgebraicallyPrime (q : ℝ) :
-    QOU.Interactions.AlgebraicPrimality.IsAlgebraicallyPrime 1 q :=
-  QOU.Interactions.AlgebraicPrimality.one_isAlgebraicallyPrime q
+    QOU.Interactions.AlgebraicPrimality.IsAlgebraicallyPrime
+      (QOU.Interactions.AlgebraicPrimality.tensorSpanAt q) 1 :=
+  QOU.Interactions.AlgebraicPrimality.one_isAlgebraicallyPrime _
 
 end QOU.ParticleInteractions

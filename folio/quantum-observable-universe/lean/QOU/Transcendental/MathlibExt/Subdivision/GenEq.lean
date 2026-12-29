@@ -1,5 +1,7 @@
 import QOU.Transcendental.MathlibExt.Subdivision.SdDegAffine
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Subdivision: `gen_eq`
 

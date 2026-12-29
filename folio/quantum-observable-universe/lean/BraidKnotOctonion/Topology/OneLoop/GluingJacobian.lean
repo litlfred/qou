@@ -152,7 +152,7 @@ theorem exists_det_signs : ∃ ε : ℤˣ, ∀ (R : Type*) [CommRing R],
       LinearMap.proj_apply, smul_eq_mul, LinearMap.id_apply]
     cases w.letter i.1 <;> simp [eps]
   have hu : IsUnit (LinearMap.det (signs ℤ w one p)) := by
-    refine isUnit_of_mul_eq_one _ (LinearMap.det (signs ℤ w one p)) ?_
+    refine IsUnit.of_mul_eq_one (a := _) (LinearMap.det (signs ℤ w one p)) ?_
     rw [← LinearMap.det_comp, h2, LinearMap.det_id]
   refine ⟨hu.unit, fun R _ => ?_⟩
   rw [IsUnit.unit_spec]
@@ -241,7 +241,7 @@ theorem exists_det_gluingJac (h : w.Mixed one p) (hk : w.diagram.IsKnot)
       have e1 : D (u : A) = ∑ j, (c j • ((x j.1 : A) • d j)) (u : A) := by
         have := congrFun (map_sum (Derivation.coeFnAddMonoidHom (R := k) (A := A) (M := A))
           (fun j => c j • ((x j.1 : A) • d j)) univ) (u : A)
-        rwa [sum_apply] at this
+        rwa [Finset.sum_apply] at this
       simp only [logD, e1, Derivation.smul_apply, smul_eq_mul, sum_mul, mul_assoc]
     have hDx : ∀ l : Seg one p, logD D (x l.1) = c l := fun l => by
       rw [hD, sum_eq_single l]

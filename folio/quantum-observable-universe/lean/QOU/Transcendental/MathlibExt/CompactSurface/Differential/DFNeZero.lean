@@ -24,10 +24,10 @@ noncomputable def quotMap (F : Mero X.X) : holomorphicForms X →ₗ[ℂ] Mero X
   { toFun := fun η => ⟨quot F η.1, quot_mem F η.2⟩
     map_add' := fun η η' => Subtype.ext (funext fun y => by
       change ((η.1 y + η'.1 y : ℂ →L[ℂ] ℂ) (1 : ℂ)) / _ = _ / _ + _ / _
-      rw [ContinuousLinearMap.add_apply, add_div])
+      exact add_div _ _ _)
     map_smul' := fun c η => Subtype.ext (funext fun y => by
       change ((c • (η.1 y) : ℂ →L[ℂ] ℂ) (1 : ℂ)) / _ = c * (_ / _)
-      rw [ContinuousLinearMap.smul_apply, smul_eq_mul, mul_div_assoc]) }
+      exact mul_div_assoc _ _ _) }
 
 /-- `dF` does not vanish near a point, outside the point. -/
 theorem dF_ne_zero {F : Mero X.X} (hF : F ∉ Set.range (algebraMap ℂ (Mero X.X))) (x : X.X) :

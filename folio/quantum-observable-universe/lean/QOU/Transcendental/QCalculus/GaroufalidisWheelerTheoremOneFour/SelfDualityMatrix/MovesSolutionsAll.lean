@@ -107,7 +107,7 @@ theorem movesSolutions_all {q : Rˣ} {t : K} (hσ : σ t = q • t) {a : Fin (n 
       congr 1
       convert this using 3
       · simp only [denPoly, inv_inv, Units.mul_inv_cancel_left]
-      · congr 2; funext i
+      · refine congrArg (fun f : Fin n → ℂ => (prodPoly (Fin.cons (ρ q) f)).coeff) (funext fun i => ?_)
         have hq2 : ρ q * ρ ↑q⁻¹ = 1 := by rw [← map_mul, Units.mul_inv, map_one]
         rw [map_mul, map_mul]
         linear_combination (-ρ (b i) - ρ q * ρ ↑q⁻¹ * ρ (b i)) * hq2
@@ -163,7 +163,7 @@ theorem movesSolutions_all {q : Rˣ} {t : K} (hσ : σ t = q • t) {a : Fin (n 
       (y := fun i => (∏ m, (1 - ρ (a m))) * ∑ l : Fin (n + 1),
         ψ (pairing q⁻¹ t (numPoly a).coeff (denPoly q⁻¹ b).coeff i l) *
         nodeSol (fun i => ρ q * ρ (a i)) (Fin.cons (ρ q) fun i => ρ q * (ρ q * ρ (b i))) (ρ q) j
-          (ρ q ^ (l : ℕ) * ψ t)) u3' u0 (fun i => ?_) i |> fun h => by simpa using h
+          (ρ q ^ (l : ℕ) * ψ t)) u3' u0 (fun i => ?_) i |> fun h => by simpa [Nat.le_of_lt_succ i.2] using h
     have hIi := hI i
     simp only [RingHom.comp_apply, RingHom.coe_coe, hσt] at hIi
     simp only [Fin.is_lt, dif_pos, Fin.eta]

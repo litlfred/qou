@@ -32,15 +32,15 @@ variable (R) in
 def toFour : OS.PA R →ₐ[R] PA R bsig := MonoidAlgebra.mapDomainAlgHom R R (FreeMonoid.map stepMap)
 
 theorem toFour_single (m : FreeMonoid OS.Step) (r : R) :
-    toFour R (Finsupp.single m r : OS.PA R) =
-      Finsupp.single (FreeMonoid.ofList (m.toList.map stepMap)) r := Finsupp.mapDomain_single
+    toFour R (MonoidAlgebra.single m r : OS.PA R) =
+      MonoidAlgebra.single (FreeMonoid.ofList (m.toList.map stepMap)) r := MonoidAlgebra.mapDomain_single
 
 theorem toFour_pth (π : List OS.Step) : toFour R (OS.pth π) = bp (π.map stepMap) :=
   toFour_single _ 1
 
 theorem toFour_whiskA (a b : List Bool) (f : OS.PA R) :
     toFour R (OS.whiskA a b f) = whiskA a b (toFour R f) := by
-  induction f using Finsupp.induction_linear with
+  induction f using MonoidAlgebra.induction_linear with
   | zero => simp
   | add f g hf hg => rw [map_add, map_add, map_add, map_add, hf, hg]
   | single m r =>
@@ -132,12 +132,14 @@ macro "str_mem" : tactic =>
       simp [side2, OS.sidewaysPath, OS.Step.src, OS.Step.tgt, dsig, OS.Gen.src, OS.Gen.tgt]))
 
 theorem img_mem (g : DGen) : img z t g ∈ OS.supp R (dsig.src g) (dsig.tgt g) := by
-  rcases g with ⟨_ | _, _ | _, _ | _⟩ | ⟨_ | _⟩ | ⟨_ | _⟩ <;>
-    first
-    | str_mem
-    | exact Submodule.smul_mem _ _ (by str_mem)
-    | exact Submodule.sub_mem _ (by str_mem) (Submodule.smul_mem _ _ (by str_mem))
-    | exact Submodule.add_mem _ (by str_mem) (Submodule.smul_mem _ _ (by str_mem))
+  match g with
+  | .X true true true | .X true false true | .X false true false | .X true false false
+  | .cup false | .cap true => str_mem
+  | .cup true | .cap false => exact Submodule.smul_mem _ _ (by str_mem)
+  | .X false true true | .X true true false | .X false false false =>
+    exact Submodule.sub_mem _ (by str_mem) (Submodule.smul_mem _ _ (by str_mem))
+  | .X false false true =>
+    exact Submodule.add_mem _ (by str_mem) (Submodule.smul_mem _ _ (by str_mem))
 
 /-- The assignment from diagrams to the presentation. -/
 def fromDgm : Assignment R dsig bsig where

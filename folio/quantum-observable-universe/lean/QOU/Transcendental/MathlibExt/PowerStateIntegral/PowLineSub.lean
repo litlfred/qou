@@ -32,7 +32,7 @@ theorem powLine_sub {A D : ℕ} (hAD : A + D = 3) {b ζ : ℂ} (hb : 0 < b.re) {
   have hN : DifferentiableOn ℂ (powNumer A D b ζ) U := by
     intro w hw
     have h1 : AnalyticAt ℂ (regExtension b) w :=
-      AnalyticAt.comp' (g := fun p : ℂ × ℂ => regExtension p.1 p.2) (f := fun w => (b, w))
+      AnalyticAt.fun_comp (g := fun p : ℂ × ℂ => regExtension p.1 p.2) (f := fun w => (b, w))
         (regExtension_analyticAt hb hw.1 hw.2) (analyticAt_const.prod analyticAt_id)
     have h2 : Differentiable ℂ fun w : ℂ => exp (-(A * (Real.pi * I * (w ^ 2 - (b + b⁻¹) * w)))) := by
       fun_prop
@@ -107,7 +107,7 @@ theorem powLine_sub {A D : ℕ} (hAD : A + D = 3) {b ζ : ℂ} (hb : 0 < b.re) {
       have mA : (A : ℝ) * ((b + b⁻¹).re / 2 - h₁) ≤ A * ((b + b⁻¹).re / 2 - s.re) := by gcongr
       have mD : (D : ℝ) * ((b + b⁻¹).re / 2 - h₁) ≤ D * ((b + b⁻¹).re / 2 - s.re) := by gcongr
       have := powKernel_le (A := A) (D := D) (b := b) (ζ := ζ) (C := C) (x := s.re) (y := s.im) (d := d)
-        ((min_le_left _ _).trans (add_le_add_right mA _)) ((min_le_right _ _).trans (sub_le_sub_right mD _))
+        ((min_le_left _ _).trans (add_le_add_left mA _)) ((min_le_right _ _).trans (sub_le_sub_right mD _))
         (by rwa [hs]) (by rwa [hs])
       rw [hs] at this
       refine this.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left ?_ (pow_nonneg hC.le _))
@@ -117,6 +117,6 @@ theorem powLine_sub {A D : ℕ} (hAD : A + D = 3) {b ζ : ℂ} (hb : 0 < b.re) {
       simp only [K, powConst, hm]
       gcongr)
     (int h₀ (by linarith) (goodLine_left hb l0 a1 a2)) (int h₁ le_rfl (goodLine_right hb l1))
-  simpa using key
+  simpa using! key
 
 end Complex.Faddeev

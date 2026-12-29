@@ -65,7 +65,7 @@ theorem closureForm_ne_zero [Nontrivial R] (π : Equiv.Perm (Fin m)) (c : Compon
   have h1 := torusRestrict_strandProd (R := R) (q := q) (ρ := 0) (hρ := by simp)
     (fun k => c (comp π k)) fun k => c (comp π (π k))
   rw [show strandProd R q _ _ = 0 from h, map_zero, if_pos (by simp only [comp_apply])] at h1
-  exact one_ne_zero (Finsupp.single_eq_zero.1 h1.symm)
+  exact one_ne_zero (AddMonoidAlgebra.single_eq_zero.1 h1.symm)
 
 /-- **The adjoint action is the only one that gives weight zero to every closed braid.** -/
 theorem closureForm_weight_zero_iff [Nontrivial R] :
@@ -110,14 +110,15 @@ theorem fullTrace_neZeroPart (B : (Fin m → Fin n) → (Fin m → Fin n) → R)
     simp only [map_sum, sum_sub_distrib]
   rw [hsum]
   intro h
-  let e : OqSL R q n →+ R := (Finsupp.applyAddHom (∑ k, τ (t k))).comp
+  let e : OqSL R q n →+ R := ((Finsupp.applyAddHom (∑ k, τ (t k))).comp
+    AddMonoidAlgebra.coeffAddEquiv.toAddMonoidHom).comp
     (torusRestrict R q τ hτ : OqSL R q n →+ AddMonoidAlgebra R ℤ)
   have he : ∀ c d, e (B c d • strandProd R q c d) = if c = d ∧ c = t then B c d else 0 := by
     intro c d
-    change (torusRestrict R q τ hτ (B c d • strandProd R q c d)) (∑ k, τ (t k)) = _
+    change (torusRestrict R q τ hτ (B c d • strandProd R q c d)).coeff (∑ k, τ (t k)) = _
     rw [map_smul, torusRestrict_strandProd]
     by_cases hcd : c = d
-    · rw [if_pos hcd, smul_single, single_apply, smul_eq_mul, mul_one]
+    · rw [if_pos hcd, AddMonoidAlgebra.smul_single, AddMonoidAlgebra.coeff_single, Finsupp.single_apply, smul_eq_mul, mul_one]
       exact if_congr ⟨fun h => ⟨hcd, ht c h⟩, fun h => by rw [h.2]⟩ rfl rfl
     · rw [if_neg hcd, if_neg fun h => hcd h.1, smul_zero]
       rfl
@@ -260,7 +261,8 @@ theorem weight_eq_zero {C : Type*} [Category C] [MonoidalCategory C] [Limits.Has
       rw [← (λ_ (𝟙_ C)).inv_hom_id, h, Limits.comp_zero])
     rwa [hω, add_eq_left] at h
   have h := (hω V V).symm.trans ((hmap _ _ ε hε).trans hu)
-  exact nsmul_right_injective two_ne_zero (by simpa only [two_nsmul, add_zero] using h)
+  exact (AddCommute.zero_right _).eq_of_nsmul_eq_nsmul two_ne_zero
+    (by simpa only [two_nsmul, add_zero] using h)
 
 /-- **No additive weight of braids gives the rule.** A homomorphism from a group to a torsion-free
 abelian group that vanishes on `σ²` vanishes on every power of `σ`. -/
@@ -268,7 +270,8 @@ theorem braid_weight_eq_zero {G A : Type*} [Group G] [AddCommGroup A] [IsAddTors
     (φ : Additive G →+ A) (σ : G) (h : φ (.ofMul (σ ^ 2)) = 0) (n : ℕ) :
     φ (.ofMul (σ ^ n)) = 0 := by
   rw [ofMul_pow, map_nsmul] at h ⊢
-  rw [show φ (.ofMul σ) = 0 from nsmul_right_injective two_ne_zero (h.trans (smul_zero 2).symm),
+  rw [show φ (.ofMul σ) = 0 from (AddCommute.all _ _).eq_of_nsmul_eq_nsmul two_ne_zero
+      (h.trans (smul_zero 2).symm),
     smul_zero]
 
 end NoGo

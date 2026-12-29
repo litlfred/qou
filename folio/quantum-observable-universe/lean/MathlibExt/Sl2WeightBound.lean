@@ -86,7 +86,7 @@ theorem weights [IsNoetherian K V] [NoZeroSMulDivisors K V] [IsSimpleOrder (LieS
   have hUL : UL = ⊤ := by
     rcases eq_bot_or_eq_top UL with h0 | h0
     · exfalso
-      have : m ∈ UL := by simpa [hψ] using hU 0 (Nat.zero_le n)
+      have : m ∈ UL := by have h := hU 0 (Nat.zero_le n); simp only [hψ] at h; exact h
       rw [h0, LieSubmodule.mem_bot] at this
       exact P.ne_zero this
     · exact h0

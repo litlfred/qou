@@ -110,8 +110,8 @@ theorem leviClass_surjective_of_subsingleton [Subsingleton E'] [DecidableEq (GL 
     (hn : IsUnit (n.factorial : k)) (hN : n ≤ N) : Function.Surjective (leviClass θ k hθ q) := by
   refine leviClass_surjective_of θ k hθ q hn hN ?_
   have hb : Function.Bijective (SemidirectProduct.inr : _ →* Para R E' n) :=
-    ⟨SemidirectProduct.inr_injective, fun p => ⟨p.right, SemidirectProduct.ext (LinearMap.ext fun x => by
-      rw [Subsingleton.elim x 0, map_zero, map_zero]) rfl⟩⟩
+    ⟨SemidirectProduct.inr_injective, fun p => ⟨p.right, SemidirectProduct.ext
+      (Subsingleton.elim (α := E' →ₗ[R] (Fin n → R)) _ _) rfl⟩⟩
   exact (homologyMap_equiv_bijective k (MulEquiv.ofBijective _ hb) q).2
 
 /-! ### Permutations of the lines -/
