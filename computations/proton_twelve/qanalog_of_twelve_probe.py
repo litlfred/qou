@@ -14,6 +14,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent)]
 import _path_bridge  # noqa: F401,E402
+from qou_substrate._witness_io import _mpf_strict_json_default  # noqa: E402
 from mpmath import mp, mpf  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
@@ -82,4 +83,4 @@ for k, v in cands.items():
     "inputs": {"m_p_over_m_e": MASS_RATIO_P_E_STR, "m_mu_over_m_e": MASS_RATIO_MU_E_STR,
                "source": "CODATA 2022 via qou_substrate", "dps": mp.dps},
     "q_mu": mp.nstr(q, 30), "c_star": mp.nstr(c0, 20), "sigma_c_star": mp.nstr(sig, 6),
-    "candidates": rows}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    "candidates": rows}, indent=1, ensure_ascii=False, default=_mpf_strict_json_default) + "\n", encoding="utf-8")

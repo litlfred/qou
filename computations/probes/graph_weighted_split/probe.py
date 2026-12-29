@@ -14,6 +14,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve()
 sys.path.insert(0, str(HERE.parents[2]))
+from qou_substrate._witness_io import _mpf_strict_json_default  # noqa: E402
 import binding_block_multiplicative as bbm  # noqa: E402
 from mpmath import mp  # noqa: E402
 
@@ -196,8 +197,8 @@ def main():
                                               for k, v in sorted(pairs.items())},
             }
         rows.append(row)
-        print(json.dumps(row), flush=True)
-        HERE.with_name("results.json").write_text(json.dumps(rows, indent=1) + "\n")
+        print(json.dumps(row, default=_mpf_strict_json_default), flush=True)
+        HERE.with_name("results.json").write_text(json.dumps(rows, indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":
