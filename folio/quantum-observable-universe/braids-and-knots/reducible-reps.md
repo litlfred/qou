@@ -8,8 +8,8 @@ The relations of $\mathcal{U}_q$ make sense over any commutative ring in which $
 $$
   F^{c}E^{a}K^{n}\cdot F^{c'}E^{a'}K^{n'} \equiv q^{2n(a'-c')}\,F^{c+c'}E^{a+a'}K^{n+n'}.
 $$
-So the associated graded algebra $\mathrm{gr}\,\mathcal{U}_q$ is commutative up to powers of $q^2$, and it is commutative exactly when $q^2=1$.
+So the associated graded algebra $\mathrm{gr}\,\mathcal{U}_q$ is commutative up to powers of $q^2$, but it is not commutative. These statements hold more generally for the algebra with the relation $EF-FE=c\,(K-K^{-1})$, for every unit $q$ and every scalar $c$. Its graded algebra is commutative exactly when $q^2=1$, which $\mathcal{U}_q$ excludes.
 
-If all quantum integers $[m]_q$, $m \geq 1$, are invertible, the basis agrees with the Lusztig divided-power monomials $F^{(c)}E^{(a)}K^{n}$ up to the units $[a]_q!\,[c]_q!$. If $[l]_q=0$ for some $l \geq 1$, then $\mathcal{U}_q$ contains no divided powers $E^{(m)}$, $F^{(m)}$ with $m \geq l$, and Lusztig's form is a different algebra.
+If all quantum integers $[m]_q$, $m \geq 1$, are invertible, the basis agrees with the Lusztig divided-power monomials $F^{(c)}E^{(a)}K^{n}$ up to the units $[a]_q!\,[c]_q!$. If $[l]_q=0$ for some $l \geq 1$, then $[m]_q!=0$ for every $m \geq l$, while $E^m$ and $F^m$ are not zero in $\mathcal{U}_q$. So $\mathcal{U}_q$ contains no divided powers $E^{(m)}$ with $[m]_q!\,E^{(m)}=E^m$, and in an algebra that contains them, such as Lusztig's form, $E^m=0$.
 
 A positive-characteristic analogue is the [integration theorem](#prop:skew-poisson-integration). Over a commutative ring of characteristic $p$, it takes a free algebra modulo the relations $\eta\zeta-\zeta\eta=\pi(\eta,\zeta)$ and the $p$-th power relations. When these relations form a Gröbner--Shirshov basis, the normal words are a PBW basis, and strong multiplicativity of $\pi$ is the condition for the comultiplication to descend to the quotient. That theorem concerns formal groups over the ring itself, not lifts.

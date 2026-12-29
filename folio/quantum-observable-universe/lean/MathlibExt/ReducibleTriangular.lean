@@ -16,8 +16,9 @@ of an element of `H`, so these are statements on the image of `H` in the project
 * `exists_characters`, over a commutative ring: in the triangular case the two diagonal entries are
   characters of `H`, equal to `1` on the commutator subgroup. An element of the commutator subgroup
   is unipotent, and any two of them commute.
-* `trefoil_pair`, over a commutative ring: if `t² − t + 1 = 0`, there are two triangular
-  automorphisms `x`, `y` with `x y x = y x y` and `x y ≠ y x`, and no basis makes both diagonal.
+* `trefoil_pair`, over a commutative ring: if `t² − t + 1 = 0`, the triangular automorphisms
+  `x (a, b) = (t a, b)` and `y (a, b) = (t a + b, b)` satisfy `x y x = y x y`, but `x y` is not a scalar
+  multiple of `y x`, and no basis makes both diagonal.
 * `no_fixed_iff_span`, over an algebraically closed field: there is no fixed line exactly when `H`
   spans all endomorphisms.
 -/
@@ -172,7 +173,8 @@ def aff (t : Kˣ) (s : K) : (Fin 2 → K) ≃ₗ[K] (Fin 2 → K) where
 theorem aff_apply (t : Kˣ) (s : K) (v : Fin 2 → K) : aff t s v = ![(t : K) * v 0 + s * v 1, v 1] := rfl
 
 theorem trefoil_pair [Nontrivial K] {t : K} (ht : t ^ 2 - t + 1 = 0) :
-    ∃ x y : (Fin 2 → K) ≃ₗ[K] (Fin 2 → K), x * y * x = y * x * y ∧ x * y ≠ y * x ∧
+    ∃ x y : (Fin 2 → K) ≃ₗ[K] (Fin 2 → K), (∀ v, x v = ![t * v 0, v 1]) ∧ (∀ v, y v = ![t * v 0 + v 1, v 1]) ∧
+      x * y * x = y * x * y ∧ (∀ r : K, ¬ ∀ v, x (y v) = r • y (x v)) ∧ x * y ≠ y * x ∧
       Triangular (Subgroup.closure {x, y}) (Pi.basisFun K (Fin 2)) ∧
       ∀ b : Module.Basis (Fin 2) K (Fin 2 → K), ¬ Diagonal (Subgroup.closure {x, y}) b := by
   let u : Kˣ := ⟨t, 1 - t, by linear_combination -ht, by linear_combination -ht⟩
@@ -183,7 +185,15 @@ theorem trefoil_pair [Nontrivial K] {t : K} (ht : t ^ 2 - t + 1 = 0) :
     simp at h1
     rw [h1] at ht
     exact one_ne_zero (by linear_combination ht : (1 : K) = 0)
-  refine ⟨aff u 0, aff u 1, ?_, hxy, ?_, fun b hb => hxy ?_⟩
+  have hr : ∀ r : K, ¬ ∀ v, aff u 0 (aff u 1 v) = r • aff u 1 (aff u 0 v) := fun r h => by
+    have h0 := congrFun (h ![0, 1]) 0
+    have h1 := congrFun (h ![0, 1]) 1
+    simp [aff_apply, hu] at h0 h1
+    rw [h0, ← h1] at ht
+    exact one_ne_zero (by linear_combination ht : (1 : K) = 0)
+  refine ⟨aff u 0, aff u 1, fun v => ?_, fun v => ?_, ?_, hr, hxy, ?_, fun b hb => hxy ?_⟩
+  · simp [aff_apply, hu]
+  · simp [aff_apply, hu]
   · refine LinearEquiv.ext fun v => ?_
     simp only [LinearEquiv.mul_apply, aff_apply, hu]
     funext i

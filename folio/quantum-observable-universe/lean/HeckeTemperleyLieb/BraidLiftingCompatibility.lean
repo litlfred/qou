@@ -1,6 +1,8 @@
 import HeckeTemperleyLieb.BraidedTensorPowerAction
 import Mathlib.CategoryTheory.Filtered.Basic
 import Mathlib.CategoryTheory.Limits.Preserves.Basic
+import Mathlib.Algebra.Category.ModuleCat.Monoidal.Closed
+import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
 /-!
 # The braid action along a tower of objects, and in the limit
@@ -163,6 +165,14 @@ theorem hom_ext_colimit [∀ W : C, PreservesColimit F (tensorLeft W)]
 
 end Colimit
 
+/-- The tensor product of modules over a commutative ring preserves all colimits in each variable. -/
+theorem module_tensor_preserves {R : Type*} [CommRing R] (J : Type) [SmallCategory J]
+    (W : ModuleCat R) :
+    PreservesColimitsOfShape J (tensorLeft W) ∧ PreservesColimitsOfShape J (tensorRight W) := by
+  haveI h := (ihom.adjunction W).leftAdjoint_preservesColimits
+  haveI : PreservesColimitsOfShape J (tensorLeft W) := inferInstance
+  exact ⟨this, preservesColimitsOfShape_of_natIso (BraidedCategory.tensorLeftIsoTensorRight W)⟩
+
 /-- **Every statement of the remark on the braid action and lifting.** Let `C` be a braided monoidal
 category.
 
@@ -173,8 +183,9 @@ category.
 4. Let `A` be the colimit of a diagram of objects `X_j`. The maps `X_j^{⊗(n+1)} ⟶ A^{⊗(n+1)}`
    intertwine the actions.
 5. If the diagram is filtered and the tensor product preserves such colimits in each variable, the
-   action on `A^{⊗(n+1)}` is the only one with this property. -/
-theorem braid_lifting_every_item [BraidedCategory C] :
+   action on `A^{⊗(n+1)}` is the only one with this property.
+6. The tensor product of modules over a commutative ring preserves colimits in each variable. -/
+theorem braid_lifting_every_item [BraidedCategory C] {R : Type*} [CommRing R] :
     (∀ {X Y : C} (f : X ⟶ Y), (β_ X X).hom ≫ (f ⊗ₘ f) = (f ⊗ₘ f) ≫ (β_ Y Y).hom) ∧
     (∀ {X Y : C} (f : X ⟶ Y) (n : ℕ) (b : BraidGroup n),
       (braidAut X n b).hom ≫ strandMap f (n + 1) = strandMap f (n + 1) ≫ (braidAut Y n b).hom) ∧
@@ -190,9 +201,12 @@ theorem braid_lifting_every_item [BraidedCategory C] :
         (∀ W : C, PreservesColimitsOfShape J (tensorRight W)) →
         ∀ (n : ℕ) (b : BraidGroup n) (φ : strandPow c.pt (n + 1) ⟶ strandPow c.pt (n + 1)),
           (∀ j, (braidAut (F.obj j) n b).hom ≫ strandMap (leg c j) (n + 1) =
-            strandMap (leg c j) (n + 1) ≫ φ) → φ = (braidAut c.pt n b).hom)) :=
+            strandMap (leg c j) (n + 1) ≫ φ) → φ = (braidAut c.pt n b).hom)) ∧
+    ∀ (J : Type) [SmallCategory J] (W : ModuleCat R),
+      PreservesColimitsOfShape J (tensorLeft W) ∧ PreservesColimitsOfShape J (tensorRight W) :=
   ⟨fun f => (BraidedCategory.braiding_naturality f f).symm, braidAut_natural, braidAut_retract,
     fun c hc => ⟨fun j => braidAut_natural (leg c j), fun _ _ _ n b φ h =>
-      hom_ext_colimit hc (n + 1) _ _ fun j => by rw [← h, braidAut_natural]⟩⟩
+      hom_ext_colimit hc (n + 1) _ _ fun j => by rw [← h, braidAut_natural]⟩,
+    module_tensor_preserves⟩
 
 end QOU.HeckeTemperleyLieb.BraidLifting
