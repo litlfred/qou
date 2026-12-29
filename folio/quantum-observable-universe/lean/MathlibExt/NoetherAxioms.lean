@@ -5,6 +5,7 @@ import Mathlib.RingTheory.Spectrum.Prime.Basic
 import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.RingTheory.TensorProduct.Free
+import MathlibExt.VacuumSnake
 
 /-!
 # The Noether axioms on a strand
@@ -122,22 +123,39 @@ theorem coefficients_two {x : Basis (Fin 2) R (F.obj Y)} {c : 𝟙_ C ⟶ Y ⊗ 
       rfl
     exact (h1 (a :: b :: d :: w).reverse (by simp) _).trans (by simp [pairForm])
 
-/-- **Two letters**: if every coform of a pairing is `u x₀ ⊗ x₁ + v x₁ ⊗ x₀` with `u`, `v` units, in one
-basis `x₀`, `x₁` of the fibre, then a volume form of degree two satisfies N0 and N2. -/
+/-- The coefficients of an antidiagonal coform of a pairing are units. -/
+theorem isUnit_of_snakes {x : Basis (Fin 2) R (F.obj Y)} {e : Y ⊗ Y ⟶ 𝟙_ C} {c : 𝟙_ C ⟶ Y ⊗ Y}
+    (hs : Snakes e c) {u v : R} (hc : (Functor.OplaxMonoidal.δ F Y Y).hom (transcribed F Y (m := 1) c) =
+      u • (x 0 ⊗ₜ[R] x 1) + v • (x 1 ⊗ₜ[R] x 0)) : IsUnit u ∧ IsUnit v := by
+  obtain ⟨E, hE⟩ := VacuumAlgebra.nondegenerate_of_snake x _ _ (FibreLoopScalar.snake_transport F c e hs.1)
+  have key : ∀ i j, VacuumAlgebra.coformCoeffs x ((Functor.LaxMonoidal.ε F ≫ F.map c ≫
+      Functor.OplaxMonoidal.δ F Y Y).hom (1 : R)) i j =
+        (if i = 0 ∧ j = 1 then u else 0) + (if i = 1 ∧ j = 0 then v else 0) := fun i j => by
+    change VacuumAlgebra.coformCoeffs x ((Functor.OplaxMonoidal.δ F Y Y).hom (transcribed F Y (m := 1) c)) i j = _
+    rw [hc]
+    fin_cases i <;> fin_cases j <;> simp [VacuumAlgebra.coformCoeffs, Basis.tensorProduct_repr_tmul_apply]
+  have h0 := hE 0 0
+  have h1 := hE 1 1
+  simp only [key, Fin.sum_univ_two] at h0 h1
+  exact ⟨IsUnit.of_mul_eq_one (E 1 0) (by simpa using h0), IsUnit.of_mul_eq_one (E 0 1) (by simpa using h1)⟩
+
+/-- **Two letters**: if every coform of a pairing is `u x₀ ⊗ x₁ + v x₁ ⊗ x₀` in one basis `x₀`, `x₁` of the
+fibre, then a volume form of degree two satisfies N0 and N2. -/
 theorem noetherAxioms_of_two_letters (S : VolumeForm Y) (h2 : S.degree = 2) (x : Basis (Fin 2) R (F.obj Y))
-    (hx : ∀ (e : Y ⊗ Y ⟶ 𝟙_ C) (c : 𝟙_ C ⟶ Y ⊗ Y), Snakes e c → ∃ u v : Rˣ,
+    (hx : ∀ (e : Y ⊗ Y ⟶ 𝟙_ C) (c : 𝟙_ C ⟶ Y ⊗ Y), Snakes e c → ∃ u v : R,
       (Functor.OplaxMonoidal.δ F Y Y).hom (transcribed F Y (m := 1) c) =
-        (u : R) • (x 0 ⊗ₜ[R] x 1) + (v : R) • (x 1 ⊗ₜ[R] x 0)) : NoetherAxioms F S := by
+        u • (x 0 ⊗ₜ[R] x 1) + v • (x 1 ⊗ₜ[R] x 0)) : NoetherAxioms F S := by
   intro p
   refine ⟨2, Algebra.TensorProduct.basis _ x, ?_⟩
-  have hu : ∀ u : Rˣ, algebraMap R p.asIdeal.ResidueField (u : R) ≠ 0 := fun u => (u.isUnit.map _).ne_zero
+  have hu : ∀ u : R, IsUnit u → algebraMap R p.asIdeal.ResidueField u ≠ 0 := fun u h => (h.map _).ne_zero
   have hp : ∀ (e : Y ⊗ Y ⟶ 𝟙_ C) (c : 𝟙_ C ⟶ Y ⊗ Y), Snakes e c →
       (formChain (coefficients F Y (m := 1) (Algebra.TensorProduct.basis p.asIdeal.ResidueField x) c) 2).Continuum ∧
       (formChain (coefficients F Y (m := 1) (Algebra.TensorProduct.basis p.asIdeal.ResidueField x) c) 2).Exact 2 :=
     fun e c hs => by
       obtain ⟨u, v, h⟩ := hx e c hs
+      obtain ⟨h1, h2⟩ := isUnit_of_snakes F hs h
       rw [coefficients_two F h]
-      exact ⟨continuum_two (hu u), formChain_exact_two (hu u) (hu v)⟩
+      exact ⟨continuum_two (hu u h1), formChain_exact_two (hu u h1) (hu v h2)⟩
   obtain ⟨i, T, π, hπ, vi, c, sn⟩ := S
   obtain rfl : i = 0 := by simpa [VolumeForm.degree] using h2
   exact ⟨(hp _ c sn).1, fun e c hs => (hp e c hs).1, (hp _ c sn).2⟩
@@ -152,6 +170,49 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
 closes to zero is zero, and the closing map is not a monomorphism, so there is a symmetry to be seen. -/
 def HiddenFree (Y : C) : Prop :=
   ∃ (D : C) (_ : ExactPairing D Y), HiddenCharge.NoHiddenCharge Y D (ε_ D Y) ∧ ¬ Mono (ε_ D Y)
+
+omit [Preadditive C] in
+/-- The closing maps of two duals agree along the isomorphism between the duals. -/
+theorem dualIso_closing {Y D D' : C} (p : ExactPairing D Y) (p' : ExactPairing D' Y) :
+    Y ◁ (leftDualIso p p').hom ≫ p'.evaluation = p.evaluation :=
+  (@leftAdjointMate_comp_evaluation C _ _ Y Y ⟨D'⟩ ⟨D⟩ (𝟙 Y)).trans (by
+    rw [id_whiskerRight, Category.id_comp]; rfl)
+
+/-- N1 does not depend on the dual. -/
+theorem noHiddenCharge_dual [MonoidalPreadditive C] {Y D D' : C} (p : ExactPairing D Y) (p' : ExactPairing D' Y)
+    (h : HiddenCharge.NoHiddenCharge Y D p.evaluation) : HiddenCharge.NoHiddenCharge Y D' p'.evaluation := by
+  intro s hs
+  have h1 := h (s ≫ Y ◁ (leftDualIso p' p).hom) (by rw [Category.assoc, dualIso_closing p' p, hs])
+  have h2 := congrArg (· ≫ Y ◁ (leftDualIso p' p).inv) h1
+  simpa [← MonoidalCategory.whiskerLeft_comp] using h2
+
+/-- **A state that closes to zero** refutes N1. -/
+theorem not_hiddenFree [MonoidalPreadditive C] {Y D : C} (p : ExactPairing D Y) (s : 𝟙_ C ⟶ Y ⊗ D) (h0 : s ≠ 0)
+    (hs : s ≫ p.evaluation = 0) : ¬ HiddenFree Y := fun ⟨_, p', h, _⟩ => h0 (noHiddenCharge_dual p' p h s hs)
+
+/-- **N1 for a strand with one state.** Let every state of `Y ⊗ Y` be a multiple of the coform `c` of a pairing `e`,
+let `e` be no monomorphism, and let `c ≫ e` be the scalar `d`. Then N1 holds exactly if `r d = 0` implies `r = 0`. -/
+theorem hiddenFree_iff_of_one_state [MonoidalPreadditive C] {R : Type w} [CommRing R] [Linear R C] {Y : C}
+    {e : Y ⊗ Y ⟶ 𝟙_ C} {c : 𝟙_ C ⟶ Y ⊗ Y} (hs : Snakes e c) (hc : ∀ s : 𝟙_ C ⟶ Y ⊗ Y, ∃ r : R, s = r • c)
+    (h0 : ∀ r : R, r • c = 0 → r = 0) (h1 : ∀ r : R, r • 𝟙 (𝟙_ C) = 0 → r = 0) {d : R}
+    (hd : c ≫ e = d • 𝟙 (𝟙_ C)) (he : ¬ Mono e) : HiddenFree Y ↔ ∀ r : R, r * d = 0 → r = 0 := by
+  let p : ExactPairing Y Y :=
+    { coevaluation' := c
+      evaluation' := e
+      coevaluation_evaluation' := by
+        rw [← cancel_epi (ρ_ Y).inv, ← cancel_mono (λ_ Y).hom]
+        simpa using hs.2
+      evaluation_coevaluation' := by
+        rw [← cancel_epi (λ_ Y).inv, ← cancel_mono (ρ_ Y).hom]
+        simpa using hs.1 }
+  have key : ∀ r : R, (r • c) ≫ e = (r * d) • 𝟙 (𝟙_ C) := fun r => by
+    rw [Linear.smul_comp, hd, smul_smul]
+  constructor
+  · rintro ⟨D, p', h, -⟩ r hr
+    exact h0 r (noHiddenCharge_dual p' p h (r • c) ((key r).trans (by rw [hr, zero_smul])))
+  · refine fun h => ⟨Y, p, fun s hs' => ?_, he⟩
+    obtain ⟨r, rfl⟩ := hc s
+    rw [h r (h1 _ ((key r).symm.trans hs')), zero_smul]
 
 end Hidden
 

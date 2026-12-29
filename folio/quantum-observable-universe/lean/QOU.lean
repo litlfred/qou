@@ -800,6 +800,8 @@ import CompactQuantumMetrics.UniverseModels
 import CompactQuantumMetrics.GradedModulesQuantumUniverse
 import CompactQuantumMetrics.OqSU2UniversalFrame
 import CompactQuantumMetrics.OqSU2StrandUniverse
+import CompactQuantumMetrics.NoetherUniverse
+import CompactQuantumMetrics.OqSU2NoetherAxioms
 import MathlibExt.TimeSymmetricPairing
 import CompactQuantumMetrics.OqSU2Regular
 import CompactQuantumMetrics.OqSU2Relations
@@ -3851,6 +3853,7 @@ import QOU.Core.GrothendieckPeriodConjecture
 import QOU.Core.GrothendieckPeriodDischargeAlgebra
 import QOU.Core.GrothendieckPeriodDownstreamConjectures
 import QOU.Core.GroupAlgebraObservableUniverse
+import QOU.Core.WeightModelNoether
 import QOU.Core.GroupAlgebraQuantumUniverse
 import QOU.Core.GroupoidLoops
 import QOU.Core.GrowthExponentTrichotomy
