@@ -336,7 +336,7 @@ def _audit_all_six_boson_permutations(q0: Any) -> dict[str, Any]:
 
     # PDG 2024 pole masses (exact rational strings, zero float64)
     m_w_pdg = mp.mpf("80.3692")
-    m_z_pdg = mp.mpf("91.1876")
+    m_z_pdg = mp.mpf("91.1880")
     m_h_pdg = mp.mpf("125.20")
     r_zw_pdg = m_z_pdg / m_w_pdg
 
@@ -700,7 +700,7 @@ def main() -> int:
                         "role": "experimental_comparison_target_only",
                     },
                     "m_Z_gev": {
-                        "value": "91.1876",
+                        "value": "91.1880",
                         "uncertainty": "0.0021",
                         "units": "GeV",
                         "dataset": "PDG 2024",

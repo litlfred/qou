@@ -1,3 +1,5 @@
+This section uses [*Bring's Surface*](#chap:brings-surface).
+
 The [diagonal-insertion expansion](#prop:diagonal-insertion-trace-expansion) produces binding as a series of jet coefficients, while nuclear binding is naturally organised by cluster size. This section conjectures that the binding is a series in which the two gradings agree, and proves what a $q$-difference equation for the resulting generating function would and would not allow.
 
 The comparison rests on a definition and a conjecture. The [jet-prefix block idempotents](#def:jet-prefix-block-idempotent) cut an atomic braid into prefixes by whole :refterm[Wedderburn blocks]{#wedderburn-decomposition} of the confinement filtration; the [many-body series](#conj:binding-manybody-eq-jet-filtration) writes the binding as a sum of body-order terms, each a residue of a prolonged Seiberg–Witten differential.

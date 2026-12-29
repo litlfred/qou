@@ -20,9 +20,6 @@ export default conjecture({
   cites: [
     "collatz1937",
     "lagarias2010",
-    "aaronsonwigderson2009",
-    "grochow2017",
-    "razborovrudich1997",
   ],
   tags: ["collatz", "laurent-polynomial", "syracuse", "conjecture"],
 });

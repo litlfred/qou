@@ -9,7 +9,7 @@ export default theorem({
     validation: "leanok",
   },
   uses: ["prop:subset-cumulant-recursion"],
-  cites: ["humphreys1990", "macdonald1995", "stanley1999", "wigner1937"],
+  cites: ["humphreys1990", "macdonald1995", "stanley2011-ec1", "wigner1937"],
   computation: {
     engine: "mpmath",
     script:

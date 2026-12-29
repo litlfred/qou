@@ -1,3 +1,5 @@
+This section uses [*Lifting and Descent*](#chap:torsion), [*The Mass Endomorphism*](#chap:mass-endomorphism), [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement) and [*Mass Analysis*](#chap:mass-theory).
+
 This volume compares the model with measurement. Volumes I and II work over a commutative ring $R$. The [aether deformation parameter](#def:aether-parameter) is an element of the vacuum ring, and its existence ([existence of the aether deformation parameter](#thm:aether-parameter-exists)) uses only the braiding. Masses are values of the [mass identity](#def:mass-identity) in that ring, so no step of Volumes I and II needs the real numbers. Volume III takes $R = \mathbb{R}$ for ease. Measurements are real numbers, and a comparison needs both sides in the same ring.
 
 Taking $R = \mathbb{R}$ means three choices, and each one is a cited definition.

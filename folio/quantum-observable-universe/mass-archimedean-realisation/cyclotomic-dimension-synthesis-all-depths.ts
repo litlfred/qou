@@ -21,7 +21,7 @@ export default conjecture({
         "lean.ref named a declaration that does not exist and is removed.",
     },
   ],
-  cites: ["bloch2000", "zagier1986", "kontsevich1995"],
+  cites: ["bloch2000", "zagier1986", "kontsevich-zagier2001"],
   tags: [
     "cyclotomic",
     "dimension-synthesis",

@@ -24,10 +24,10 @@
   "cites": [
     "references/cottingham1963",
     "references/walker-loud-carlson-miller2012",
-    "references/thomas1927",
     "references/wigner1937",
     "references/nilsson1955",
-    "references/bohr-wheeler1939"
+    "references/bohr-wheeler1939",
+    "references/thomas1927-tf"
   ],
   "tags": [
     "beta-decay",

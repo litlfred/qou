@@ -1,9 +1,9 @@
-import MathlibContrib.RingTheory.TorsionFreeDependence
+import MathlibContrib.Algebra.CharP.TorsionFreeDependence
 
 /-!
 # `MathlibExt.TorsionFreeDependence` (import shim)
 
-This module moved to `MathlibContrib.RingTheory.TorsionFreeDependence` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.CharP.TorsionFreeDependence` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import MathlibExt.TorsionFreeDependence` lines keep working.
 -/

@@ -21,7 +21,6 @@ export default conjecture({
   ],
   cites: [
     "minkowski1977",
-    "lohitsiri-tong2020-hypercharge-flt",
     "pdg2024",
     "bharathram-birman-brendle2026-burau4",
   ],

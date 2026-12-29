@@ -22,5 +22,6 @@ export default remark({
     "koornwinder2007aw3",
     "koornwinder1993",
     "podles1987",
+    "bonahon-wong2016",
   ],
 });

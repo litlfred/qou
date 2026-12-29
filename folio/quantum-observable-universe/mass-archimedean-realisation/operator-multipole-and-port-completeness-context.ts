@@ -10,7 +10,7 @@ export default remark({
     validation: "leanok",
   },
   uses: ["thm:operator-multipole-and-port-completeness"],
-  cites: ["humphreys1990", "macdonald1995", "stanley1999", "wigner1937"],
+  cites: ["humphreys1990", "macdonald1995", "stanley2011-ec1", "wigner1937"],
   computation: {
     engine: "mpmath",
     script:

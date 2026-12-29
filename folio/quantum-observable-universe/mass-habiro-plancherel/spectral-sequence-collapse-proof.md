@@ -31,8 +31,8 @@ the remaining terms of $dsf$, with the opposite sign because the arguments
 $x_j$ sit one place further to the right.
 
 So if $df = 0$ and $f$ has degree $k \geq 1$, then $f = d(sf)$, and
-$\mathrm{HH}^k(A, A) = 0$. This is Hochschild's vanishing theorem
-\cite{weibel1994}.
+$\mathrm{HH}^k(A, A) = 0$. This is the vanishing of Hochschild cohomology
+in positive degree for separable algebras \cite[§9.2]{weibel1994}.
 
 **Degree zero.** A $0$-cochain is an element $a \in A$ and
 $(da)(x) = xa - ax$. Hence $\mathrm{HH}^0(A, A) = Z(A)$.

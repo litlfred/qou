@@ -24,9 +24,12 @@
     "references/ericson-weise1988",
     "references/pendleton-ross1981",
     "references/chetyrkin-kniehl-steinhauser1997",
-    "references/borsanyi-et-al-2015",
     "references/pdg2024",
-    "references/codata2022"
+    "references/codata2022",
+    "references/hotqcd2019",
+    "references/chetyrkin1997-mass",
+    "references/vermaseren-larin-vanritbergen1997",
+    "references/dumbrajs1983"
   ],
   "tags": [
     "benchmarks",

@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/Core/AlgebraErrorFiltration.lean",
+  "verdicts": {
+    "mul_mem_right": {
+      "hash": "e2e7291cfeb0",
+      "reuse": {
+        "result": "no",
+        "evidence": "Only the last name component matches Mathlib `Ideal.mul_mem_right` (Mathlib/RingTheory/Ideal/Defs.lean:60); the statements are about different objects. Sampled to measure the mathlib-name signal's precision."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Tied to this file's own structures or already covered upstream; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

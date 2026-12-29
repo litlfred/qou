@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring with $q, q^{-1} \in R$, $q q^{-1} = 1$, and a ring involution $\overline{(\cdot)}$ of $R$ with $\overline{q} = q^{-1}$ ([bar involution](#def:bar-involution)). Put $[3]_q = q^2 + 1 + q^{-2}$ and let $g = -q^4[3]_q$ be the Georgi--Jarlskog double ratio of the second-generation vertex \cite{georgi-jarlskog1979}.
+Let $R$ be a commutative ring with $q, q^{-1} \in R$, $q q^{-1} = 1$, and a ring involution $\overline{(\cdot)}$ of $R$ with $\overline{q} = q^{-1}$ ([bar involution](#def:bar-involution)). Put $[3]_q = q^2 + 1 + q^{-2}$ and let $g = -q^4[3]_q$ be the $q$-analogue of the Georgi--Jarlskog factor $-3$ \cite{georgi-jarlskog1979} of the second-generation vertex.
 
 1. **Norm of the vertex.** $\overline{g} = -q^{-4}[3]_q$, the norm $g\,\overline{g} = [3]_q^2$ is bar-even, and
    $$

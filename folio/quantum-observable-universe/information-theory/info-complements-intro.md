@@ -1,3 +1,5 @@
+This section uses [*Mechanics of the Aether*](#chap:mechanics-of-the-aether).
+
 These notes collect the readings, evaluations and comparisons that surround the chapter's results on Planck time and the computational horizon, kept apart so that the main sections state only their results. They fall into four groups.
 
 The first group surrounds [the Reeb clock](#sec:aether-reeb-clock) and [the Julia dynamics section](#sec:golden-julia-dynamics). It relates the step count to the phase of the $q$-Reeb flow, with its discrete, coarse-grained and continuous regimes, and explains the passage to a continuous phase as an average over many steps. It also carries the golden-ratio parallel transport, the properties of the [operational entropy](#def:operational-entropy), finite-field and $p$-adic Planck dynamics, the golden threshold as a time marker, and the particle content resolvable at each Planck step, with the distinction between encodability and scattering.

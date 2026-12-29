@@ -1,3 +1,5 @@
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding) and [*Bring's Surface*](#chap:brings-surface).
+
 The [extensivity](#prop:jet-filtration-binding-extensive) of the previous section shows that body-order binding grows, but not how fast, and it leaves open which clusters contribute at all. This section answers both questions for the canonical atomic braid and assembles a conditional closed form for the binding.
 
 [Linear-chain bond count](#prop:linear-chain-bond-count) uses the fact that the canonical atomic braid is a linear chain of nucleon blocks: there are $A - n + 1$ consecutive $n$-nucleon sub-clusters, each with $n - 1$ bonds, so the aggregate bond-weighted count is the tetrahedral number $\binom{A+1}{3}$. The [α-cluster activation gate](#prop:alpha-cluster-activation-gate) decides which three-cluster channels can contribute. Milnor's triple linking is defined only modulo the gcd of the pairwise linkings, so the gate is open exactly in the Brunnian case. No chirality-odd coupling survives, and a channel of zero hyperbolic volume contributes nothing. Together these give a topological selection rule.

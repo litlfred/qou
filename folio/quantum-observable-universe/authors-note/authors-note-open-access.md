@@ -160,7 +160,6 @@
 | Springer Nature | Inventiones mathematicae | Casselman (1994), *Machine calculations in Weyl groups* | None recorded |
 | Springer Nature | Inventiones Mathematicae | Cooper & Long (1997), *A presentation for the image of Burau(4) tensor Z\_2* | None recorded |
 | Springer Nature | Inventiones Mathematicae | Kenyon (2002), *The Laplacian and Dirac operators on critical planar graphs* | arXiv:math-ph/0202018v1 |
-| Springer Nature | Inventiones Mathematicae | Habiro (2008), *A unified Witten-Reshetikhin-Turaev invariant for integral homology spheres* | arXiv:math/0605314v1 |
 | Springer Nature | Inventiones Mathematicae | Habiro (2008), *A unified Witten-Reshetikhin-Turaev invariant for integral homology spheres* | arXiv:math/0605314 |
 | Springer Nature | Inventiones Mathematicae | Brundan & Kleshchev (2009), *Blocks of cyclotomic Hecke algebras and Khovanov--Lauda algebras* | None recorded |
 | Springer Nature | Israel Journal of Mathematics | Ulbrich (1990), *On Hopf algebras and rigid monoidal categories* | None recorded |
@@ -412,6 +411,7 @@
 | Elsevier | Nuclear Physics | Bloch & Horowitz (1958), *Sur la détermination des premiers états d'un système de fermions dans le cas dégénéré* | None recorded |
 | Elsevier | Nuclear Physics A | Strutinsky (1967), *Shell effects in nuclear masses and deformation energies* | None recorded |
 | Elsevier | Nuclear Physics A | Behrens & Bühring (1971), *Nuclear beta decay* | None recorded |
+| Elsevier | Nuclear Physics A | Mihailovic & Rosina (1975), *The variational approach to the density matrix for light nuclei* | None recorded |
 | Elsevier | Nuclear Physics A | Wilkinson (1982), *Analysis of neutron beta-decay* | arXiv:1802.01804 |
 | Elsevier | Nuclear Physics A | Danielewicz (2003), *Surface symmetry energy* | arXiv:nucl-th/0301050 |
 | Elsevier | Nuclear Physics A | Xu et al. (2011), *Analytical relations between nuclear symmetry energy and single-nucleon potentials in isospin asymmetric nu...* | arXiv:1004.4403 |
@@ -527,13 +527,13 @@
 | American Physical Society (APS) | Physical Review | Sirlin (1967), *General properties of the electromagnetic corrections to the beta decay of a physical nucleon* | None recorded |
 | American Physical Society (APS) | Physical Review | Gell-Mann et al. (1968), *Behavior of Current Divergences under SU(3) x SU(3)* | None recorded |
 | American Physical Society (APS) | Physical Review | Dashen (1969), *Chiral SU(3) x SU(3) as a Symmetry of the Strong Interactions* | None recorded |
+| American Physical Society (APS) | Physical Review A | Verstichel et al. (2009), *Variational determination of the second-order density matrix for the isoelectronic series of beryllium, neo...* | arXiv:0909.0225 |
 | American Physical Society (APS) | Physical Review B | Wilson (1971), *Renormalization Group and Critical Phenomena. I. Renormalization Group and the Kadanoff Scaling Picture* | None recorded |
 | American Physical Society (APS) | Physical Review B | Levin & Wen (2005), *String-net condensation: A physical mechanism for topological phases* | arXiv:cond-mat/0404617v2 |
 | American Physical Society (APS) | Physical Review C | Vautherin & Brink (1972), *Hartree-Fock calculations with Skyrme's interaction. I. Spherical nuclei* | None recorded |
 | American Physical Society (APS) | Physical Review C | Davies & Nix (1976), *Calculation of moments, potentials, and energies for an arbitrarily shaped diffuse-surface nuclear density...* | None recorded |
 | American Physical Society (APS) | Physical Review C | Cook & Dallacasa (1987), *Face-centered-cubic solid-phase theory of the nucleus* | None recorded |
 | American Physical Society (APS) | Physical Review C | Schiavilla et al. (1998), *Weak capture of protons by protons* | None recorded |
-| American Physical Society (APS) | Physical Review C | Verstichel et al. (2009), *Variational determination of the two-particle density matrix as a quantum many-body technique* | arXiv:0906.0384 |
 | American Physical Society (APS) | Physical Review C | Baroni et al. (2016), *Tritium beta decay in chiral effective field theory* | None recorded |
 | American Physical Society (APS) | Physical Review C | Hardy, Towner (2020), *Superallowed 0+ to 0+ nuclear beta decays: 2020 critical survey, with implications for V\_(ud) and CKM unit...* | None recorded |
 | American Physical Society (APS) | Physical Review D | Bekenstein (1973), *Black holes and entropy* | None recorded |

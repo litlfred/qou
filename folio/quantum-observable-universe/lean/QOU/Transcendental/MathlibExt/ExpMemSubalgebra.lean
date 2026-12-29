@@ -1,26 +1,9 @@
-import Mathlib.Analysis.Normed.Algebra.Exponential
-import Mathlib.Topology.Algebra.Module.FiniteDimension
+import MathlibContrib.Topology.Algebra.ExpMemSubalgebra
 
 /-!
-# The exponential function on a subalgebra
+# `QOU.Transcendental.MathlibExt.ExpMemSubalgebra` (import shim)
 
-A subalgebra of an algebra of finite dimension is closed, so it contains the sum of the exponential
-series of each of its elements.
-
-Archimedean step: T3 `MathlibExt.exp_mem_subalgebra`
+This module moved to `MathlibContrib.Topology.Algebra.ExpMemSubalgebra` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.ExpMemSubalgebra` lines keep working.
 -/
-
-namespace MathlibExt
-
-open NormedSpace
-
-/-- **A subalgebra of an algebra of finite dimension contains `exp a` for each element `a`.** -/
-theorem exp_mem_subalgebra {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [FiniteDimensional ℝ 𝔸]
-    (S : Subalgebra ℝ 𝔸) {a : 𝔸} (ha : a ∈ S) : exp a ∈ S := by
-  haveI := FiniteDimensional.complete ℝ 𝔸
-  have hc : IsClosed (S : Set 𝔸) := (Subalgebra.toSubmodule S).closed_of_finiteDimensional
-  refine hc.mem_of_tendsto (exp_series_hasSum_exp' (𝕂 := ℝ) a)
-    (Filter.Eventually.of_forall fun s => ?_)
-  exact S.sum_mem fun n _ => S.smul_mem (S.pow_mem ha n) _
-
-end MathlibExt

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "day1957",
+  "type": "article-journal",
+  "title": "Amenable semigroups",
+  "author": [
+    {
+      "family": "Day",
+      "given": "Mahlon M."
+    }
+  ],
+  "container-title": "Illinois Journal of Mathematics",
+  "volume": "1",
+  "issue": "4",
+  "page": "509-544",
+  "issued": {
+    "date-parts": [
+      [
+        1957
+      ]
+    ]
+  },
+  "DOI": "10.1215/ijm/1255380675",
+  "note": "VERIFIED 2026-12-29 against the Crossref record for DOI 10.1215/ijm/1255380675 (title, author, Illinois J. Math. 1(4), 1957) and zbMATH Zbl 0078.29402 (pages 509-544). Cited in lean-electrical-networks/chapter-04-weighted-graphs.md, with Følner, for the circle of ideas around amenability and isoperimetric (Følner) conditions. Light ingest: metadata only."
+}

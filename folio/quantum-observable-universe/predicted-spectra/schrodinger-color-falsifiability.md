@@ -8,7 +8,7 @@ $$
   \Delta E(A, B) + \Delta E(B, C) > \Delta E(A, C).
 $$
 
-This diminishing-returns principle contradicts the assumptions of Riemann, Helmholtz, and Schrödinger \cite{schrodinger1920color}. A crowdsourced color-triad experiment ($75{,}896$ training trials across ten splits, $R^2 = 0.556$, $F(3, 60) = 25.00$, $p < 0.001$) yielded a negative average-difference coefficient ($\beta_{\bar d} = -0.005$, $t(60) = -5.566$, $p < 0.001$) \cite[Results, Table~1]{bujack2022}. Among the parameterized scaling candidates in \cite[Eq.~(18)]{bujack2022}, the logarithmic model $f_{\log}(\Delta\psi) = b\log(a\Delta\psi + 1)/\log(a + 1)$ matched the flexible monotonic spline in predictive accuracy, leading Bujack et al. to propose a second-order Weber–Fechner law in which perceived differences grow logarithmically at large stimulus separations \cite[Discussion]{bujack2022}. Prior psychophysical studies fit perceived color differences to a power law with an exponent near $0.5$.
+This diminishing-returns principle contradicts the assumptions of Riemann, Helmholtz, and Schrödinger \cite{schrodinger1920color}. In a crowdsourced color-triad experiment, a regression on the difference of differences ($R^2 = 0.556$, $F(3, 60) = 25.00$, $p < 0.001$) gave a negative average-difference coefficient ($\beta_{\bar d} = -0.005$, $t(60) = -5.566$, $p < 0.001$) \cite[Results, Table~1]{bujack2022}; the maximum-likelihood analysis used ten train/test splits, each training set holding $75{,}896$ trials. Among the parameterized scaling candidates in \cite[Eq.~(18)]{bujack2022}, the logarithmic model $f_{\log}(\Delta\psi) = b\log(a\Delta\psi + 1)/\log(a + 1)$ matched the flexible monotonic spline in predictive accuracy, leading Bujack et al. to propose a second-order Weber–Fechner law in which perceived differences grow logarithmically at large stimulus separations \cite[Discussion]{bujack2022}. Prior psychophysical studies fit perceived color differences to a power law with an exponent near $0.5$.
 
 **The categorical prediction.**
 
@@ -50,7 +50,7 @@ An inconsistent measurement falsifies the hypothesis that retinal $\Delta E$ dir
 
 **Sign and functional-form predictions.**
 
-The framework makes three qualitative predictions already confirmed by \cite{bujack2022}, independent of numerical fitting:
+The framework makes three qualitative predictions, independent of numerical fitting; the first two are confirmed by \cite{bujack2022} and the third matches the conjecture stated there:
 
 See [Table 3](#tbl:schrodinger-color-falsifiability-table3-data).
 

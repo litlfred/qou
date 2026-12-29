@@ -9,7 +9,7 @@ export default theorem({
     validation: "leanok",
   },
   uses: ["def:categorical-meson", "prop:meson-octet-decomposition"],
-  cites: ["dashen1969", "gellmann1962", "okubo1962", "jimbo1986"],
+  cites: ["dashen1969", "gellmann1962", "okubo1962"],
   computation: {
     engine: "mpmath",
     script:

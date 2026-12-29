@@ -8,15 +8,7 @@ export default proposition({
     ref: "qou:QOU.BringsSurface.ComplexifiedCartanModularDoubleHitchinBridge.complexified_cartan_statement",
     validation: "leanok",
   },
-  cites: [
-    "edge1978",
-    "riera-rodriguez-1992",
-    "kashaev1998",
-    "chekhov-fock1999",
-    "faddeev-kashaev-volkov2000",
-    "dimofte-gaiotto-gukov2013",
-    "verlinde1988",
-  ],
+  cites: ["edge1978", "riera-rodriguez-1992", "kashaev1998", "chekhov-fock1999", "faddeev-kashaev-volkov2000", "dimofte-gaiotto-gukov2013", "verlinde1988", "faddeev1995"],
   uses: ["def:brings-surface", "lem:brings-euler-characteristic"],
   proofs: ["prf:complexified-cartan-modular-double-hitchin"],
   computation: {

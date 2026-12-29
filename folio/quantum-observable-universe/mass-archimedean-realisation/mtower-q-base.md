@@ -1,4 +1,4 @@
-*Let $q > 1$, $h = q - q^{-1}$ and $[n]_q = (q^n - q^{-n})/(q - q^{-1})$.*
+*Let $q > 1$ be real (so $|q| > 1$ and the geometric series below converge), $h = q - q^{-1}$ and $[n]_q = (q^n - q^{-n})/(q - q^{-1})$.*
 
 1. *For $n \ge 1$,*
 $$

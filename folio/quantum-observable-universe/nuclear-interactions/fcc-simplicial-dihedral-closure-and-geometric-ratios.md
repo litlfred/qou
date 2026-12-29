@@ -8,7 +8,7 @@ $$
   2 s_4 \;<\; 1.
 $$
 
-2. *Five-class dihedral boundary-excess decomposition.* Partitioning the nearest-neighbour edges of any finite $D_3$ cluster by closed-cell count $k = t_e + o_e \in \{0, 1, 2, 3, 4\}$ with class pair-weight totals $W_0, W_1, W_2, W_3, W_4 \in R$ ($W_{\mathrm{tot}} := \sum_{k=0}^4 W_k$) \cite{ame2020}, the $[2]_q$-cleared edge energy decomposes into the bulk baseline $W_{\mathrm{tot}}$ plus a boundary framing excess supported purely on $0 \le k \le 3$ and vanishing identically on closed $k = 4$ interior edges:
+2. *Five-class dihedral boundary-excess decomposition.* Partitioning the nearest-neighbour edges of any finite $D_3$ cluster by closed-cell count $k = t_e + o_e \in \{0, 1, 2, 3, 4\}$ with class pair-weight totals $W_0, W_1, W_2, W_3, W_4 \in R$ ($W_{\mathrm{tot}} := \sum_{k=0}^4 W_k$), the $[2]_q$-cleared edge energy decomposes into the bulk baseline $W_{\mathrm{tot}}$ plus a boundary framing excess supported purely on $0 \le k \le 3$ and vanishing identically on closed $k = 4$ interior edges:
 
 $$
   [2]_q \sum_{k=0}^4 s_k W_k - W_{\mathrm{tot}}

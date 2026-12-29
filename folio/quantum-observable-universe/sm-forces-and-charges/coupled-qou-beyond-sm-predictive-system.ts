@@ -14,7 +14,8 @@ export default theorem({
     "pendleton-ross1981",
     "babu-leung-pantaleone1993",
     "antusch-drees-kersten-lindner-ratz2001",
-    "thomas1927",
+    "thomas1927-tf",
+    "scott1952",
   ],
   computation: {
     engine: "mpmath",

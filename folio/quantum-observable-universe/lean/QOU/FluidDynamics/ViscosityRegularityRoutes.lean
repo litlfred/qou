@@ -12,7 +12,7 @@ import Mathlib.Tactic.Ring
 Ref: [bredberg2011] Bredberg–Keeler–Lysov–Strominger, arXiv:1101.2451, §4 (pp. 5–7):
 in their setting, smoothness of the dual geometry at the cutoff forces the
 viscosity `η = r_c`. [bhattacharyya2008] arXiv:0712.2456 §4.5: horizon regularity
-fixes `η/s = 1/4π`. [habiro2004] Habiro, *Cyclotomic completions of polynomial
+fixes `η/s = 1/4π`. [habiro2004cyclotomic] Habiro, *Cyclotomic completions of polynomial
 rings*: an element of the Habiro ring evaluates at a primitive `n`-th root of
 unity `ζ` into `ℤ[ζ]`.
 

@@ -14,7 +14,7 @@ at `ζ_ℓ = exp(2πi/ℓ)`, `Filter.Tendsto · atTop (𝓝 ·)`, Cauchy circle-
 `(2πi)⁻¹ ∮_{|z - ζ| = ε} F`, and `HasSum`.
 
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/terms-2-6-higher-operations
--- Ref: [habiro2004] Habiro, "A unified Witten-Reshetikhin-Turaev invariant for integral homology spheres"
+-- Ref: [habiro2008] Habiro, "A unified Witten-Reshetikhin-Turaev invariant for integral homology spheres"
 
 Archimedean step: T3 `norm_cyclotomicRoot`. The remaining 4 statement(s) of this file are one per module in the `terms_2_6_higher_operationsReal/` chain; import `QOU.Transcendental.BraidKnotOctonion.terms_2_6_higher_operationsReal.NotConjOfDivergentReal` for all of them.
 

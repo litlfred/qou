@@ -6,7 +6,7 @@ $$
 $$
 and a power of which kills any given vector. Here $[n]_i$ is the quantum integer for $q_i = q^{d_i}$, with a positive integer $d_i$. Suppose that every $[n]_i$ with $n \ge 1$ is a unit, and write $F_i^{(n)} = F_i^n / [n]_i!$. No relation between different $i$ is used. A *bar involution* of $M$ is an additive bijection $\psi$ that commutes with every $E_i$ and $F_i$, maps each $M_\mu$ into itself and satisfies $\psi(rv) = \bar r\,\psi(v)$, where $r \mapsto \bar r$ is an automorphism of $R$ with $\bar q = q^{-1}$.
 
-The main example has $R = \mathbb{Q}(q)$. Let $U_q(\mathfrak{g})$ be the quantised enveloping algebra of a symmetrisable Kac--Moody algebra, with its bar involution $\bar q = q^{-1}$, $\bar E_i = E_i$, $\bar F_i = F_i$, $\bar K_i = K_i^{-1}$. For a dominant integral weight $\lambda$, let $M$ be the irreducible module $V(\lambda)$ with highest-weight vector $v_\lambda$. It carries the bar involution $\psi(u\,v_\lambda) = \bar u\,v_\lambda$ \cite{lusztig1990}, \cite{kashiwara1991}.
+The main example has $R = \mathbb{Q}(q)$. Let $U_q(\mathfrak{g})$ be the quantised enveloping algebra of a symmetrisable Kac--Moody algebra, with its bar involution $\bar q = q^{-1}$, $\bar E_i = E_i$, $\bar F_i = F_i$, $\bar K_i = K_i^{-1}$. For a dominant integral weight $\lambda$, let $M$ be the irreducible module $V(\lambda)$ with highest-weight vector $v_\lambda$. It carries the bar involution $\psi(u\,v_\lambda) = \bar u\,v_\lambda$ \cite{kashiwara1991} (for finite simply-laced type also \cite{lusztig1990}).
 
 **Lemma (string decomposition).** *Every $v \in M_\mu$ has exactly one expression $v = \sum_{n \ge 0} F_i^{(n)} u_n$, a finite sum with $u_n \in M_{\mu + n\alpha_i}$, $E_i u_n = 0$, and $u_n = 0$ whenever $F_i^{(n)} u_n = 0$.*
 

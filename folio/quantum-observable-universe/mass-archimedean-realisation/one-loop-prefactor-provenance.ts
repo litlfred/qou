@@ -52,6 +52,7 @@ export default proposition({
   },
   uses: [
     // conj:b1-hyperbolic-rows-theorem removed (qou-tm3c): the .md is about the DGLZ / van der Veen saddle point and never cites the depth correspondence.
+    "prop:figure-eight-one-loop-asymptotics",
   ],
   proofs: ["prf:one-loop-prefactor-provenance"],
   cites: [

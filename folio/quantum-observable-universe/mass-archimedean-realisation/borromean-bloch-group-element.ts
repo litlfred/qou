@@ -17,6 +17,8 @@ export default conjecture({
   ],
   cites: [
     "neumann2004",
+    "goncharov1999",
+    "thurston1978",
     "arxiv-2304.12545v1",
     "kirillov1995",
     "bloch2000",

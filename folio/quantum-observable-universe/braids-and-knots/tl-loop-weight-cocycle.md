@@ -17,4 +17,4 @@ $$
 
 For $K = \mathbb{C}$ and $\delta = q + q^{-1}$ the conditions of item 2 say that $q^2 \neq \pm 1$. If $q$ is not a root of unity, $TL_n(\delta)$ is semisimple, and every Hochschild 2-cocycle is a coboundary. So item 2 is about the roots of unity with $q^2$ of order at least $3$. The smallest example is $TL_3(1)$, which is one block and not semisimple.
 
-A preprint that has not been refereed reports more for $K = \mathbb{C}$: the class of $\Phi_\delta$ spans $HH^2(B)$ \cite{lopatkin2026}. This is not proved here.
+A preprint that has not been refereed reports more for $K = \mathbb{C}$: the class of $\Phi_\delta$ spans $HH^2(B)$ \cite[Thm.~1.2]{lopatkin2026}. This is not proved here.

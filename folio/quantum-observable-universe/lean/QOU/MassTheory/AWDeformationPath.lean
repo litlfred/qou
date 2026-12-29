@@ -1,9 +1,9 @@
-import MathlibContrib.Data.MassTheory.AWDeformationPath
+import MathlibContrib.Data.Complex.AWDeformationPath
 
 /-!
 # `QOU.MassTheory.AWDeformationPath` (import shim)
 
-This module moved to `MathlibContrib.Data.MassTheory.AWDeformationPath` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Data.Complex.AWDeformationPath` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.MassTheory.AWDeformationPath` lines keep working.
 -/

@@ -1,9 +1,9 @@
-import MathlibContrib.Data.MassTheory.DoorVParityNoIdentity
+import MathlibContrib.Data.Real.DoorVParityNoIdentity
 
 /-!
 # `QOU.MassTheory.DoorVParityNoIdentity` (import shim)
 
-This module moved to `MathlibContrib.Data.MassTheory.DoorVParityNoIdentity` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Data.Real.DoorVParityNoIdentity` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.MassTheory.DoorVParityNoIdentity` lines keep working.
 -/

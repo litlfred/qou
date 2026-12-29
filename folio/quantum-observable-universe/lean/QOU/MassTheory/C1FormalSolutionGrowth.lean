@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.MassTheory.C1FormalSolutionGrowth
+import MathlibContrib.Algebra.Polynomial.C1FormalSolutionGrowth
 
 /-!
 # `QOU.MassTheory.C1FormalSolutionGrowth` (import shim)
 
-This module moved to `MathlibContrib.Algebra.MassTheory.C1FormalSolutionGrowth` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.Polynomial.C1FormalSolutionGrowth` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.MassTheory.C1FormalSolutionGrowth` lines keep working.
 -/

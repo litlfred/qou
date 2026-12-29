@@ -39,7 +39,10 @@ export default theorem({
     "beukers1979",
     "nesterenko1996",
     "koelink-swarttouw-1994",
-    "askey1989qhermite",
+    "koekoek-lesky-swarttouw2010",
+    "gasper-rahman-2004",
+    "podles1987",
+    "schmidt1990-eisenstein",
   ],
   authorNotes: [
     { kind: "status", date: "2026-12-23", body: "The eigenvalue has the closed form $\\lambda_n(q) = q[n]_q[n+1]_q$. Lean: `jacobiEigenvalue_exact` in `QOU/Core/ExactJetRemainders.lean`, over a commutative ring and cleared of denominators." },

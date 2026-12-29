@@ -1,3 +1,5 @@
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding).
+
 The vertex and Feynman sections work over an arbitrary commutative ring, while physical evaluation happens at a single complex point. Before the chapter specialises, it must settle two structural questions: which involution plays the role of complex conjugation once $q$ leaves the real axis, and how the centre $Z(H_n(q))$, where the Markov weights live, is filtered by complexity.
 
 The first question is answered by two proved propositions. [Lusztig bar versus Hermitian star](#prop:lusztig-vs-hermitian-bar) shows that the bar map $q \mapsto q^{-1}$ and the Hermitian involution $q \mapsto \overline{q}^{-1}$ coincide on the parameter exactly when $q$ is real, so the bar-parity splitting of earlier sections is tied to the real axis. The [complex extension](#prop:q-zero-complex-extension) shows that every pre-Archimedean :refterm[aether]{#aether} identity, from the :refterm[Hecke]{#hecke-algebra} quadratic to the :refterm[Markov trace]{#markov-trace}, is stated over an arbitrary ring and so transfers verbatim to complex $q_0$ with $\lvert q_0\rvert > 1$, which remains uninstantiated.

@@ -1,3 +1,5 @@
+This section uses [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement).
+
 Total masses come from the atomic braid, but a decay endpoint concerns one active nucleon among $A - 1$ spectators. This section isolates that nucleon. Under the wreath-product branching $S_3^A \subset S_{3A}$ the composite trace factors into an active conversion channel times a normalised spectator background.
 
 The two definitions, the :refterm[per-nucleon channel decomposition]{#per-nucleon-channel-decomposition} and the :refterm[spectator normalisation]{#spectator-normalization}, each come with a worked example or remark on their origin and sign. [The factorisation proposition](#prop:branching-qvalue-factorization) proves that the branching $\mathcal{Q}_q$-value, a sum over $4^A$ channel configurations, factorises exactly. [The parity theorem](#thm:parity-regime-selection) proves that the parity of $A$ fixes the sign of the spectator factor; a remark uses it to state three prescriptions for a $Q$-value, none of which is derived. The $Q$-value itself is defined by [the energy balance of the decay](#def:Q-value-transition), whatever the parity of $A$.

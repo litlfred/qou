@@ -1,3 +1,5 @@
+This section uses [*Mechanics of the Aether*](#chap:mechanics-of-the-aether).
+
 A single stable gate is not yet a computer. This section asks what the Toffoli gate builds, what the three-strand braid of [the previous section](#sec:toffoli-reversible-automata-reeb-turing) builds when it is applied everywhere at once, and whether either reaches quantum universality.
 
 The starting point is classical. [Toffoli circuits compute every reversible function](#prop:toffoli-circuits-reversible-functions) of finitely many bits, with two further wires that hold $1$ and are returned unchanged. Without further wires, circuits of NOT, CNOT and Toffoli gates on four or more wires give exactly the even permutations.

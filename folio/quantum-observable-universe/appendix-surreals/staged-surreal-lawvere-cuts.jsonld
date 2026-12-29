@@ -20,9 +20,10 @@
   "cites": [
     "references/lawvere1973",
     "references/conway1976",
-    "references/mahler1932",
     "references/bugeaud2004",
-    "references/bettin-drappeau2019"
+    "references/bettin-drappeau2019",
+    "references/mahler1960",
+    "references/mahler1964"
   ],
   "tags": [
     "surreals",

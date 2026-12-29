@@ -5,7 +5,7 @@ export default proposition({
   title: "The muon and tau words are rungs of one ladder in $H_3(q)$",
   lean: { ref: "qou:QOU.ParticleSPolyRelations.lepton_ladder" },
   uses: ["def:muon", "def:tau-lepton", "def:photon", "def:hecke-normal-form"],
-  cites: ["kassel2008", "bokutchen2015pbw"],
+  cites: ["kassel2008", "kangleeleeoh2002"],
   tags: ["lepton", "muon", "tau", "hecke-algebra", "groebner-shirshov", "s-polynomial"],
   authorNotes: [
     {

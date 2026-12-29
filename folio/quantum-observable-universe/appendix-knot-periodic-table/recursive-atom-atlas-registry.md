@@ -87,7 +87,7 @@ This inventory lists hyperbolic-knot identifications and their methodology tags.
 | Row | Content |
 |--:|---|
 | Braid (NF) | $T_w = \mathbf{1} \in H_1(q_0)$. Closure $\widehat{T_w} = 0_1$ (unknot). |
-| Prediction | $m_\nu \approx 0$ MeV (CODATA \cite{codata2022} upper bound $\lesssim 1$ eV). Confinement at $q_0$: by definition Frobenius-PSD ($\Phi^* = \mathbf{1}$). |
+| Prediction | $m_\nu \approx 0$ MeV (PDG \cite{pdg2024} upper bound $\lesssim 1$ eV). Confinement at $q_0$: by definition Frobenius-PSD ($\Phi^* = \mathbf{1}$). |
 
 **Photon $\gamma$** (4 polarisation $\times$ chirality components)
 

@@ -58,6 +58,8 @@ Cohesive, specialized mathematical theories designed as standalone **Lean Reserv
 3. **Is it a small, general-purpose lemma fitting an existing `Mathlib.*` file?**
    - **Yes** → Curate under Tier-A `MathlibExt` with a `TODO upstream: Mathlib.<Module>` docstring tag (first verify via `lean_leansearch` / `lean_loogle` or `grep` in `.lake/packages/mathlib/Mathlib/` that Mathlib4 does not already have it!).
 
+The placement is re-checked per theorem afterwards by [`lean-mathlib-qa-audit`](lean-mathlib-qa-audit.md) (reuse and contribute verdicts, one ledger file per Lean file).
+
 ---
 
 ## 2a. Lean themes first, LCC as a second index (owner rulings 2026-12-27, 2026-12-28)
@@ -135,12 +137,31 @@ thematic areas. add LCC as secondary hierarchy. Support multiple."*
 
    Tracker: issue #21316, epic `qou-tcvs`; placement plan
    `docs/coordination/lean-placement-plan.json`.
-6. **No file moves follow from this section by themselves.** Moving modules
+6. **Module names are tidy and grouped by subject (owner 2026-12-29 17:07Z,
+   *"that should be a QA audit = tidy, organized names w/ approparite smenatic
+   grouping"*).** In `MathlibContrib` a module name says what the mathematics
+   is, the way a Mathlib name does:
+   - no folder named after a qou chapter or bucket (`MassTheory`, `Nuclear`,
+     `StandardModel`, `Core`, `Analytic`, `MathlibExt`, …);
+   - file names in UpperCamelCase, never snake_case, with no segment repeated;
+   - a file in a Mathlib area sits in the topic folder it builds on
+     (`Algebra/Polynomial/…`, `Data/Nat/…`), and a theme file in its keyword
+     family (`LowDimTopology/Knots/…`, `QuantumAlgebra/Hecke/…`);
+   - no physics words in a file name (mass, nucleon, quark, photon, …);
+     Bring's surface is a mathematical object and is allowed.
+   The check is `python3 scripts/mathlib-contrib-naming-audit.py`
+   (`MATHLIB_CONTRIB_SRC=<fork>/MathlibContrib` to point at a checkout). Its
+   baseline `docs/audits/mathlib-contrib-naming-baseline.json` only drains:
+   `--check` fails on a new finding. Names for a batch are proposed by
+   `python3 scripts/mathlib-contrib-tidy-names.py <fork>/MathlibContrib map.json`;
+   the move is `git mv` in the fork plus an import rewrite there and in the qou
+   shims. Declarations keep their namespaces; renaming them is a separate change.
+7. **No file moves follow from this section by themselves.** Moving modules
    is a refactor of the paper's Lean and waits for the owner's go-ahead
    (`ask-owner-before-changing`).
 
 Rulings: [`owner-rulings.md`](../../docs/coordination/owner-rulings.md), rows
-of 2026-12-27 and 2026-12-28; requirement node `req-lean-placement`.
+of 2026-12-27, 2026-12-28 and 2026-12-29; requirement node `req-lean-placement`.
 
 ---
 

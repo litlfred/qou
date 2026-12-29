@@ -16,6 +16,7 @@ export default conjecture({
     "kitaev2006",
     "nayak2008",
     "khovanovlauda2009",
+    "brundankleshchev2009",
   ],
   tags: [
     "tier:S",

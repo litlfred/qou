@@ -12,7 +12,7 @@ export default remark({
     "def:spatial-realization-functor",
     "rem:three-euler-characteristics",
   ],
-  cites: ["caldararu-willerton-2010", "orlov1997", "bondal-orlov2001"],
+  cites: ["caldararu-willerton-2010", "orlov1997", "bondal-orlov2001", "huybrechts2006-fourier-mukai", "bondal-vandenbergh2003"],
   tags: ["fourier-mukai", "derived-category", "orlov", "bondal-orlov", "hochschild-homology", "trace-map", "brings-surface", "open-direction"],
   authorNotes: [
     {

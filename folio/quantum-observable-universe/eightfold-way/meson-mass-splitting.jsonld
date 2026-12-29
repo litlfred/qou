@@ -22,7 +22,9 @@
   "cites": [
     "references/gellmann1962",
     "references/okubo1962",
-    "references/kleinkreisler1996"
+    "references/kleinkreisler1996",
+    "references/gavrilik2001",
+    "references/flag2024"
   ],
   "leanRef": "qou:QOU.Eightfold.GellMannOkuboIdentity.gmo_cannot_discriminate",
   "text": "meson-mass-splitting.md",

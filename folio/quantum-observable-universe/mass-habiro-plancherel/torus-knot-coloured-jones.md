@@ -21,4 +21,4 @@ $$
 $$
 and $[N]_{u^2}$ times this value is the numerator of the Rosso–Jones sum in [the cyclotomic expansion of the trefoil](#prop:habiro-trefoil-cyclotomic-expansion).
 
-Formula 1 is due to Rosso and Jones \cite{rosso-jones1993}, formula 2 to Morton \cite{morton1995}. Both are identities with integer coefficients, so they hold at every unit $u$ of every commutative ring. For $t = 3$ and $p = 2$ the coefficients $q^{-m(m+2)}$ of item 3 are those that [Habiro's theorem](#thm:knot-cyclotomic-expansion) \cite{habiro2008} provides for the trefoil.
+Formula 1 is due to Rosso and Jones \cite{rosso-jones1993}, formula 2 to Morton \cite{morton1995}. Both are identities with integer coefficients, so they hold at every unit $u$ of every commutative ring. For $t = 3$ and $p = 2$ the coefficients $q^{-m(m+2)}$ of item 3 are the trefoil's cyclotomic coefficients, whose existence [Habiro's theorem](#thm:knot-cyclotomic-expansion) \cite{habiro2008} guarantees.
