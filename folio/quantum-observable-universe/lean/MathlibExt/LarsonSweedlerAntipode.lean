@@ -34,7 +34,6 @@ theorem antipode_ro (h : Module.Dual R A) (a : A) :
   simp only [LinearMap.comp_apply]
   generalize comul (R := R) a = t
   induction t with
-  | zero => simp only [map_zero]
   | add u v hu hv => simp only [map_add, hu, hv]
   | tmul u v => simp
 
@@ -60,7 +59,6 @@ theorem pairing_antipode : ∃ E : leftIntegrals R A ⊗[R] A ≃ₗ[R] Module.D
   obtain ⟨E, hE⟩ := integralIso (R := R) (A := A)
   refine ⟨E, fun z => ?_⟩
   induction z with
-  | zero => simp only [map_zero]
   | add u v hu hv => simp only [map_add, hu, hv]
   | tmul h a => ext x; rw [LinearMap.lTensor_tmul, pairing_tmul, hE]
 

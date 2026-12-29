@@ -108,7 +108,7 @@ theorem tab_comm (b : Fin 4) (i j : Fin 4) (h : ¬ (i.val + 1 = j.val ∨ j.val 
 theorem coxeter_of {M : Type*} [Monoid M] (x : Fin 4 → M) (h1 : ∀ i, x i * x i = 1)
     (h2 : ∀ i j : Fin 4, (i.val + 1 = j.val ∨ j.val + 1 = i.val) → x i * x j * x i = x j * x i * x j)
     (h3 : ∀ i j : Fin 4, ¬ (i.val + 1 = j.val ∨ j.val + 1 = i.val) → x i * x j = x j * x i) (i j : Fin 4) :
-    (x i * x j) ^ (CoxeterMatrix.Aₙ 4 i j) = 1 := by
+    (x i * x j) ^ (CoxeterMatrix.A 4 i j) = 1 := by
   have sq2 : ∀ k l, x k * x l = x l * x k → (x k * x l) ^ 2 = 1 := fun k l h => by
     rw [sq]; nth_rewrite 2 [h]
     rw [mul_assoc, ← mul_assoc (x l), h1, one_mul, h1]
@@ -122,9 +122,11 @@ theorem coxeter_of {M : Type*} [Monoid M] (x : Fin 4 → M) (h1 : ∀ i, x i * x
   by_cases hij : i = j
   · subst hij; simp [h1]
   by_cases ha : i.val + 1 = j.val ∨ j.val + 1 = i.val
-  · have hm : CoxeterMatrix.Aₙ 4 i j = 3 := by revert i j; decide
+  · have hm : CoxeterMatrix.A 4 i j = 3 := by
+      fin_cases i <;> fin_cases j <;> simp_all [CoxeterMatrix.A]
     rw [hm]; exact cube _ _ (h2 i j ha)
-  · have hm : CoxeterMatrix.Aₙ 4 i j = 2 := by revert i j; decide
+  · have hm : CoxeterMatrix.A 4 i j = 2 := by
+      fin_cases i <;> fin_cases j <;> simp_all [CoxeterMatrix.A]
     rw [hm]; exact sq2 _ _ (h3 i j ha)
 
 section Reps
@@ -132,7 +134,7 @@ section Reps
 variable (k : Type*) [CommRing k]
 
 theorem op_coxeter (b i j : Fin 4) :
-    (op k (tab b i) * op k (tab b j)) ^ (CoxeterMatrix.Aₙ 4 i j) = 1 :=
+    (op k (tab b i) * op k (tab b j)) ^ (CoxeterMatrix.A 4 i j) = 1 :=
   coxeter_of (fun i => op k (tab b i)) (fun i => by rw [← op_tmul, tab_sq, op_tone])
     (fun i j h => by simp only [← op_tmul]; rw [tab_braid b i j h])
     (fun i j h => by simp only [← op_tmul]; rw [tab_comm b i j h]) i j
@@ -194,9 +196,12 @@ def twist (i : Fin 14) : G →* ℤ where
 /-- **The fourteen representations.** -/
 noncomputable def rep (i : Fin 14) : G →* Blk k (deg i) where
   toFun g := (twist i g : k) • base k (rbase i) g.1
-  map_one' := by simp
+  map_one' := by simp; rfl
   map_mul' g h := by
-    rw [map_mul, Prod.fst_mul, map_mul, Int.cast_mul, smul_mul_smul_comm]
+    rw [map_mul, Prod.fst_mul, map_mul, Int.cast_mul]
+    have key : ∀ (a b : k) (X Y : Blk k (bdim (rbase i))), (a * b) • (X * Y) = a • X * b • Y :=
+      fun a b X Y => by rw [Algebra.smul_mul_assoc, Algebra.mul_smul_comm, smul_smul]
+    exact key _ _ _ _
 
 end Reps
 
