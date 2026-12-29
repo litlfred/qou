@@ -17,11 +17,11 @@ parent: qou-x2v3
 
 **Rulings (owner's taps).** "Each fundamental strand", 2026-12-29T18:17:00Z: N1 speaks about each fundamental strand `Y`, `Ad(Y) = ker(ev)`. "Keep it", 18:18:45Z: also though the weight model of `prop:quantum-observable-universe-exists` then fails N1. The pages are written on `claude/strands-of-degree-k-2026-12-29`, not here.
 
-**Done in Lean.** `MathlibExt/HiddenCharge.lean` on branch `claude/model-v-w-l-2026-12-29`: `noHiddenCharge_iff`, `noHiddenCharge_of_scalars`, `stateOfLine_spec`, `stateOfLine_ne_unit`. No pull request: it needs the owner's own tap.
+**Done in Lean.** `MathlibExt/HiddenCharge.lean` on branch `claude/model-v-w-l-2026-12-29`: `noHiddenCharge_iff`, `noHiddenCharge_of_scalars`, `stateOfLine_spec`, `stateOfLine_ne_unit`. PR #21576, opened on the owner's tap of 18:23:48Z. The same tap pauses the open items below until the owner says continue.
 
 **Open.**
 1. Lean: product of Hopf algebras with crossing and time, and the lines.
 2. Lean: crossing form of `O_q(SL_3)`.
 3. Lean: a model of `MathlibExt.StrandsSplit.SplitStrands` with N0, N2, W2, W3 for its strands. The cheapest real check.
 4. Lean: universal frame and duals for the product.
-5. Lean: integral and complete reducibility for `O_q(SL_3)` (W1, "every object" in S0). Large.
+5. Lean: integral and complete reducibility for `O_q(SL_3)` (W1, "every object" in S0). Large. Start from PR #21480 (Haar state of SU_q(3)).
