@@ -15,6 +15,8 @@ set_option autoImplicit false
 open MeasureTheory
 open scoped TensorProduct
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 namespace QOU.BraidKnot.SU2Vacuum
 
 open SL2Coordinate hiding tower

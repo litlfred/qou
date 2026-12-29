@@ -22,6 +22,8 @@ set_option autoImplicit false
 
 open TensorProduct Coalgebra
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 namespace QOU.BraidKnot.SL2DirectLimit
 
 open SL2Coordinate hiding tower
@@ -56,9 +58,12 @@ theorem level_li (n : ℕ) : ∃ v : ℕ → (lev R).A n, LinearIndependent R v 
   have e : (⇑((lev R).p 0 ∘ₗ (lev R).i n) ∘ fun k => (lev R).p n ((lev R).i 0 (x 1 ^ k))) = fun k : ℕ => (x 1 : O R) ^ k :=
       funext fun k => by
     change (lev R).p 0 ((lev R).i n ((lev R).p n ((lev R).i 0 (x 1 ^ k)))) = _
-    obtain ⟨a, ha⟩ := i_mono (lev R) (Nat.zero_le n) ⟨_, rfl⟩
-    rw [← ha, p_i, ha, p_i]
-  rw [e]; exact pow_li
+    obtain ⟨a, ha⟩ := i_mono (lev R) (Nat.zero_le n) ⟨(x 1 ^ k : (lev R).A 0), rfl⟩
+    rw [← ha]
+    exact ((congrArg (fun z => (lev R).p 0 ((lev R).i n z)) (p_i (lev R) n a)).trans (congrArg ((lev R).p 0) ha)).trans
+      (p_i (lev R) 0 _)
+  have hp : LinearIndependent R fun k : ℕ => (x 1 : O R) ^ k := pow_li
+  convert hp using 1 <;> first | rfl | exact heq_of_eq e | exact HEq.rfl
 
 theorem end_li (n : ℕ) : ∃ v : ℕ → Module.End R ((lev R).A n), LinearIndependent R v := by
   obtain ⟨v, hv⟩ := level_li (R := R) n
@@ -167,7 +172,14 @@ noncomputable def rho {i t : R} (hi : i * i = -1) (ht : 2 * t = 1) : V3 R →ₗ
   toFun v := (dv i t v).toLinearMap
   map_add' v w := by have := dv_add_smul i t 1 v w; rw [one_smul, one_smul] at this; rw [this]; rfl
   map_smul' c v := by
-    have h0 : dv i t 0 = 0 := by have := dv_add_smul i t (-1) (0 : V3 R) 0; simpa using this
+    have h0 : dv i t 0 = 0 := by
+      have := dv_add_smul i t 1 (0 : V3 R) 0
+      rw [one_smul, one_smul] at this
+      ext f
+      have h := congrArg (fun D : Derivation R (O R) (O R) => D f) this
+      simp only [add_zero, Derivation.add_apply] at h
+      rw [Derivation.zero_apply]
+      linear_combination -h
     have := dv_add_smul i t c v 0
     rw [add_zero, h0, add_zero] at this; rw [this]; rfl
   map_lie' {v w} := by
@@ -215,7 +227,8 @@ theorem frame {i t : R} (hi : i * i = -1) (ht : 2 * t = 1) : IsFrame (fun a => d
     convert h using 2
     have hi' : algebraMap R (O R) i * algebraMap R _ i = -1 := by rw [← map_mul, hi, map_neg, map_one]
     have ht' : 2 * algebraMap R (O R) t = 1 := by rw [← map_ofNat (algebraMap R (O R)) 2, ← map_mul, ht, map_one]
-    simp only [Fin.sum_univ_three, tv, Matrix.cons_val, Algebra.smul_def, map_mul, map_neg, map_add, map_sub, map_ofNat]
+    have hs : ∀ (c : R) (y : O R), c • y = algebraMap R (O R) c * y := fun c y => Algebra.smul_def c y
+    simp only [Fin.sum_univ_three, tv, Matrix.cons_val, hs, map_mul, map_neg, map_add, map_sub, map_ofNat]
     generalize algebraMap R (O R) i = i' at *
     generalize algebraMap R (O R) t = t' at *
     generalize algebraMap R (O R) (jd 0 f) = c0 at *
@@ -244,6 +257,8 @@ theorem frame0 : IsFrame (R := R) (fun a => L (e a)) ![x 0 - 1, x 1, x 2] where
     rw [aug_eq]
     simpa only [Fin.sum_univ_three, Matrix.cons_val, Algebra.smul_def] using h
 
+theorem smulO (c : R) (y : O R) : c • y = algebraMap R (O R) c * y := Algebra.smul_def c y
+
 /-- Left translation is evaluation of the first factor of the comultiplication. -/
 theorem ltr_eq (g : SL2 R) (f : O R) : bi g 1 f = TensorProduct.lid R _ ((ev g).toLinearMap.rTensor (O R) (comul (R := R) f)) := by
   let F : O R →ₐ[R] O R := (Algebra.TensorProduct.lift ((Algebra.ofId R (O R)).comp (ev g)) (AlgHom.id R _) fun _ _ => .all _ _).comp
@@ -257,7 +272,7 @@ theorem ltr_eq (g : SL2 R) (f : O R) : bi g 1 f = TensorProduct.lid R _ ((ev g).
   have h : bi g 1 = F := SL2Coordinate.hom_ext fun j => by
     refine Eq.trans ?_ (k (comul (R := R) (x j))).symm
     rw [ comul_x, bi, lift_x]
-    fin_cases j <;> simp [biV, mulC, comulV, arr, ev, Algebra.smul_def]
+    fin_cases j <;> simp [biV, mulC, comulV, arr, ev, Algebra.smul_def, smulO]
   rw [h]; exact k _
 
 theorem comm_ltr {P : Module.End R (O R)} (hP : LeftInvariant (R := R) P) (g : SL2 R) (f : O R) : P (bi g 1 f) = bi g 1 (P f) := by
@@ -328,13 +343,16 @@ theorem invariant_operators_every_item (R : Type u) [CommRing R] (hu : ∀ n : �
   let y : Fin 3 → Φ.range := fun a => Ψ (gen (b3 R) a)
   have hy : ∀ a, (y a : Module.End R (O R)) = (dv i t (b3 R a)).toLinearMap := fun a => UniversalEnvelopingAlgebra.lift_ι_apply R _ _
   have hord : ∀ p, ord (R := R) y p = Ψ (ord (gen (b3 R)) p) := fun p => by
-    have e : ord (R := R) y = Ψ.toLinearMap ∘ₗ ord (gen (b3 R)) := Finsupp.lhom_ext' fun α => LinearMap.ext_ring (by
+    have e : ord (R := R) y = Ψ.toLinearMap ∘ₗ ord (gen (b3 R)) := (MvPolynomial.basisMonomials (Fin 3) R).ext fun α => (by
+      rw [MvPolynomial.coe_basisMonomials]
       change ord y (MvPolynomial.monomial α 1) = Ψ (ord (gen (b3 R)) (MvPolynomial.monomial α 1))
       rw [ord_monomial, ord_monomial, one_smul, one_smul, word, word, map_list_prod, List.map_map]; rfl)
     exact LinearMap.congr_fun e p
   have rel : ∀ a b c, cr (b3 R a) (b3 R b) = b3 R c → y a * y b - y b * y a = y c := fun a b c h => by
     change Ψ _ * Ψ _ - Ψ _ * Ψ _ = Ψ _
-    rw [← map_mul, ← map_mul, ← map_sub, gen, gen, gen, ← h]
+    rw [← map_mul, ← map_mul]
+    refine (map_sub Ψ _ _).symm.trans ?_
+    rw [gen, gen, gen, ← h]
     exact congrArg Ψ (LieHom.map_lie (UniversalEnvelopingAlgebra.ι R) (b3 R a) (b3 R b)).symm
   have b0 : b3 R 0 = ![1, 0, 0] := (Pi.basisFun_apply R (Fin 3) _).trans (by funext j; fin_cases j <;> simp)
   have b1 : b3 R 1 = ![0, 1, 0] := (Pi.basisFun_apply R (Fin 3) _).trans (by funext j; fin_cases j <;> simp)
