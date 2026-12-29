@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-haar-integral-facts",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:haar-integral-facts",
+  "kind": "proof",
+  "title": "Proof that one-sided invariance is enough",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-haar-integral-facts"
+  ],
+  "text": "haar-integral-facts-proof.md",
+  "provenance": "authored"
+}
