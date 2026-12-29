@@ -33,3 +33,9 @@ Owner card "A + B". (A) The degree lemma and max-plus composition now take a pos
 - Infinity and q^2+1 hold on a fresh H4 set; q^2+1 ties often; cone undetermined there (Q(i)).
 - Owner card "Restate as proposed": conj:adelic-least-action is now infinity (bar-paired with 0) plus non-cancelling cyclotomic places; "one positive cone up to a common unit".
 - Still OPEN: the conjecture itself. Next tests: the roots-of-unity families of rem:least-action-families at Phi_n; a feasible set where q^2+1 separates.
+
+## 2026-12-29 (night): root-of-unity and q^2+1 tests (PRs #21650 merged, #21652)
+
+- Volume family (positive 3-braids, L 9-11): V1 untested (no non-cancelling informative place); volume maximisers sit at MAX action at q^2+1 and Phi_8; every hyperbolic closure has a_Phi4 = 2. Stationarity family has no finite word set.
+- q^2+1 separating family S(n,c): separates on 5/7 sets, selected attain min, but cancels under ANY cone (residues on one real line, both signs): no test available. Phi_8 goes against fewest crossings wherever it separates.
+- Conjecture still OPEN; no non-cancelling informative finite place found yet.
