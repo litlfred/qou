@@ -9,7 +9,7 @@ set_option autoImplicit false
 # N28: the central Heckenberger–Schmüdgen metric is a braided q-determinant
 
 Setting (cited, not formalised here). `V` is the fundamental `U_q(sl₂)`-module with basis `e₀, e₁`.
-Axiom 5's volume form `ε : V ⊗ V → 𝟙` is, up to scale, `ε(e₀ ⊗ e₁) = −q`, `ε(e₁ ⊗ e₀) = 1`; the
+Axiom W2's volume form `ε : V ⊗ V → 𝟙` is, up to scale, `ε(e₀ ⊗ e₁) = −q`, `ε(e₁ ⊗ e₀) = 1`; the
 module map `φ : V* → V` is `φ(e⁰) = e₁`, `φ(e¹) = −q⁻¹ e₀`. On `V ⊗ V` the braiding `c` and its
 inverse act, in the basis `e₀e₀, e₀e₁, e₁e₀, e₁e₁`, by
 `c = [[q,0,0,0],[0,0,1,0],[0,1,q−q⁻¹,0],[0,0,0,q]]`,
@@ -41,7 +41,7 @@ open Finset
 
 variable {R : Type*} [CommRing R] (q p : R)
 
-/-- Axiom 5's volume form on `V ⊗ V`. -/
+/-- Axiom W2's volume form on `V ⊗ V`. -/
 def eps : Fin 2 → Fin 2 → R
   | 0, 1 => -q
   | 1, 0 => 1

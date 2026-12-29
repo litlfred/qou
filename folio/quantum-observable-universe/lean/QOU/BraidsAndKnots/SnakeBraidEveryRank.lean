@@ -19,7 +19,7 @@ On three strands the cup–cap `e = η ∘ ε` acts on the first two or the last
   so the braid relation holds exactly when `a² + a b δ + b² = 0` (given `e₁ ≠ e₂`, `b` regular).
 
 So the braid relation, and with it the R-matrix and the transfer matrices built from it, sits on the
-every-model side: it needs only rigidity (the snake identities), not condition 3(b). Noetherianity
+every-model side: it needs only rigidity (the snake identities), not axiom N0. Noetherianity
 enters only through fibre counts. Ring-first: `R` any commutative ring, no field, no `Matrix`.
 -/
 
