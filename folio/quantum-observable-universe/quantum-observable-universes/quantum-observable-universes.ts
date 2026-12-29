@@ -358,6 +358,8 @@ export default chapter({
         "aether-filtration-proof",
         "haar-pairing-time",
         "haar-pairing-time-proof",
+        "oq-su2-universal-frame",
+        "oq-su2-universal-frame-proof",
         "universe-with-given-loop-value",
         "universe-with-given-loop-value-proof",
         "positive-trace-real-parameter",

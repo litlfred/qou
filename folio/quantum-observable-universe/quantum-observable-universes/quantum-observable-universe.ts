@@ -5,7 +5,7 @@ export default definition({
   defines: ["quantum-observable-universe"],
   title: "Quantum Observable Universe",
   tags: ["quantum", "observable", "category-theory"],
-  lean: { ref: "qou:QOU.Core.FunctorialModels.QOUModel",
+  lean: { ref: "qou:QOU.Core.FunctorialModels.ObservableUniverse",
     validation: "not_checked",
   },
   // def:rigid-monoidal-category + def:snake-identity added 2026-08-14:
@@ -20,6 +20,7 @@ export default definition({
     "unital-groebner-bases:def:admissible-system",
   ],
   examples: ["rem:qou-axioms-notes", "ex:qou-su2", "ex:c-quantum-observable-universe", "ex:c-quantum-universe", "rem:yekutieli-stokes"],  authorNotes: [
+    { kind: "status", date: "2026-12-29", body: "W0 and W1 take over two conditions of def:quantum-universe. Owner card tap 2026-12-29 13:28:18Z, \"Move it into W1 Detectability\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMSptaEsovHymaVdv6NKc7gY), and owner message 13:31:15Z, \"Ok with 3.\" (cmsg_01CLiYvjTLE97k3bqmy2GDQM9gkcAMZGbTmWzJGYd3vjLx), on the coordinator option \"Move it to QOU beside W0, in the antiparticle form. QU\\'s time axiom is then only the pair rule.\" W1 read: \"If $\\int_{A_R} ab = 0$ for every $b$, then $a = 0$.\" The integral need not be normalisable any more, so W1 is weaker by that condition and the definition gains the time clause of W0 from the quantum universe. Lean: ObservableUniverse (CompactQuantumMetrics/UniverseModels.lean), with instance OqSU2.Transmutation.observableUniverse. QOUModel is the version with a chosen frame and a normalised integral." },
     { kind: "status", date: "2026-12-29", body: "Axioms split into the Noether axioms N0 and N1 and the Wigner axioms W0 to W3 (owner, 2026-12-29: \"I want the QOU observerbailiy axioms to be subtitled (Wigner) and labeled like W0, W1, W2....\"; \"plit the axioms is Wigner and Noethers axioms... W3 -> N0 = Noether's Vaccum axiom\"; card tap 09:17:48Z, option \"Adopt the whole list\"; \"put Noether before Wigner.   Any more apporiate for Neother?\"; card tap 09:49:22Z, option \"Move it to Noether as N1\"). Old number to new label: 1 = W0, 2 = W1, 3(a) = N1, 3(b) = N0, 5 = W2 (antisymmetric volume form) and W3 (two-strand chirality). Old axiom 4, \"(Measurability) The categorical Chern classes of the transcribed adjoint object vanish: c_1(Ad(A_R)) = 0 and c_2(Ad(A_R)) = 0\", is no longer an axiom: it is a condition on a bundle realisation, stated in lem:qou-exists-axiom-3, so the definition is weaker by exactly that clause. The Lean structure QOUModel never carried it. Earlier notes below, and most Lean comments, use the old numbers." },
     { kind: "status", date: "2026-12-28", body: "Condition 1 (owner card 2026-12-28 01:07Z, \"Limit rigidity to finite objects\"; bean qou-z3rb): it read \"Every object W has left and right duals\". With that wording no model over a nonzero ring has the fibre O_q(SU(2)) for its Hopf–Haar object (prop:objects-with-duals). lean.ref moved from QOU.QuantumObservableUniverse, whose Hopf object has a global coevaluation and so always finite rank, to QOU.Core.FunctorialModels.QOUModel, which states the condition as here and now also carries condition 3(b). Results in Lean about QOU.QuantumObservableUniverse are about the universes of finite rank." },
     {

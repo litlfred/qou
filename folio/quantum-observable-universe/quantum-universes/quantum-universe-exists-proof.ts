@@ -6,5 +6,6 @@ export default proof({
   uses: [
     "prop:quantum-universe-exists",
     "def:quantum-universe",
+    "def:universal-frame",
   ],
 });
