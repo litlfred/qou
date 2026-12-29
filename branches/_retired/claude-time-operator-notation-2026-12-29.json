@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-time-operator-notation-2026-12-29",
+  "branch": "claude/time-operator-notation-2026-12-29",
+  "pr": 21531,
+  "prClosedAt": "2026-12-29T11:15:16Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-29T12:20:56Z",
+    "commit": "05384aacf62ead54c5b88f45f4677f6ce0f3d16e",
+    "base": "a431aa7ebf258da878e44378075c3d4a2047dd6e",
+    "builder": "agent"
+  }
+}

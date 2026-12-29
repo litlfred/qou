@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-observability-axioms-wigner-labels-2026-12-29",
+  "branch": "claude/observability-axioms-wigner-labels-2026-12-29",
+  "pr": 21520,
+  "prClosedAt": "2026-12-29T10:33:34Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-29T12:22:32Z",
+    "commit": "f08b20e156cc802c89b2dcbb2797bd591a4b20ab",
+    "base": "a431aa7ebf258da878e44378075c3d4a2047dd6e",
+    "builder": "agent"
+  }
+}

@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T11:30:36Z",
- "generatedBy": "preview-index.yml run 52510968667",
+ "generatedAt": "2026-12-29T13:01:09Z",
+ "generatedBy": "preview-index.yml run 52525776515",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -13,9 +13,9 @@
  "mergeTrain": null,
  "previews": {
   "claude-term-completeness-by-sector-2026-12-29": {
-   "commit": "0c24611e6b928dd397547ab9a8b644c75fdccfb1",
-   "builtAt": "2026-12-29T11:27:16Z",
-   "newPages": 60
+   "commit": "9ad8a34be298feaaf04cacf4eaec50655b7c7b8b",
+   "builtAt": "2026-12-29T12:34:50Z",
+   "newPages": 47
   },
   "claude-project-thread-4gtp9r": {
    "commit": "e2441b845437c5390907ba267d62237b7bab3aac",
@@ -119,15 +119,27 @@
    "title": "More pages fully proved in Lean, with corrections (issues 21420\u201321478)",
    "stage": "ready",
    "labels": [],
-   "head": "d79c84cb67f12a5be9f9e637be1ffa2ed4dd65cd",
+   "head": "4227d1abea4d9c33ac86d966bad43ce38ae1d0bb",
    "branch": "claude/twenty-two-proved-pages-2026-12-29",
-   "updatedAt": "2026-12-29T11:26:13Z",
+   "updatedAt": "2026-12-29T12:57:55Z",
    "createdAt": "2026-12-29T08:32:25Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
    }
+  },
+  {
+   "number": 21524,
+   "title": "Citation audit: QOU and Speculations papers (qou-au9r)",
+   "stage": "draft",
+   "labels": [],
+   "head": "5ae60ba285f97f01c6267e68c22a307df2ed6190",
+   "branch": "claude/citation-audit-1798537797",
+   "updatedAt": "2026-12-29T12:55:39Z",
+   "createdAt": "2026-12-29T09:51:03Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 21537,
@@ -143,18 +155,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGiDxhvkBabqEo7HQvPdKmW"
    }
-  },
-  {
-   "number": 21524,
-   "title": "Citation audit: QOU and Speculations papers (qou-au9r)",
-   "stage": "draft",
-   "labels": [],
-   "head": "a354fe8d6e69b76515d1e285397478c212855ecb",
-   "branch": "claude/citation-audit-1798537797",
-   "updatedAt": "2026-12-29T11:21:05Z",
-   "createdAt": "2026-12-29T09:51:03Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21536,
@@ -1376,18 +1376,6 @@
    "author": "litlfred",
    "thread": {},
    "preview": "claude-project-thread-0h1f1l"
-  },
-  {
-   "number": 21454,
-   "title": "build-paper-pdf: split very long plain tables so the PDF builds",
-   "stage": "draft",
-   "labels": [],
-   "head": "6fcf96946cc020ce4c1e8a2c50b9f6dafe62b9b4",
-   "branch": "claude/pdf-split-long-tables-1228",
-   "updatedAt": "2026-12-28T23:18:37Z",
-   "createdAt": "2026-12-28T23:18:37Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21444,
