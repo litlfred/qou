@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T22:07:58Z",
- "generatedBy": "preview-index.yml run 52624024471",
+ "generatedAt": "2026-12-29T22:10:36Z",
+ "generatedBy": "preview-index.yml run 52624468416",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,21 @@
  },
  "prs": [
   {
+   "number": 21618,
+   "title": "Exact error of the corrections to the electric strength after n orders",
+   "stage": "draft",
+   "labels": [],
+   "head": "b8eaae16bee729f23869f82370fe76f4d16c7a7a",
+   "branch": "claude/fine-structure-error-formula-2026-12-29",
+   "updatedAt": "2026-12-29T22:07:52Z",
+   "createdAt": "2026-12-29T21:35:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM8N272mGdNrs6aRfjhEsmKA"
+   }
+  },
+  {
    "number": 21606,
    "title": "MEQOU split step 1: rulings and Vol 0-3 renumbering",
    "stage": "ready",
@@ -122,33 +137,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuCLUXQXrfzmVenvGHZmjakE"
-   }
-  },
-  {
-   "number": 21625,
-   "title": "Site PDF and Word: rebuild only the paper that changed",
-   "stage": "ready",
-   "labels": [],
-   "head": "a62945dd5b21166279950d5b03294744ab77f304",
-   "branch": "claude/project-thread-ovsi98",
-   "updatedAt": "2026-12-29T22:04:53Z",
-   "createdAt": "2026-12-29T22:04:53Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21618,
-   "title": "Exact error of the corrections to the electric strength after n orders",
-   "stage": "draft",
-   "labels": [],
-   "head": "e760d06290d4cd397a8e1f5392c0d96ab9ee186b",
-   "branch": "claude/fine-structure-error-formula-2026-12-29",
-   "updatedAt": "2026-12-29T22:04:50Z",
-   "createdAt": "2026-12-29T21:35:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM8N272mGdNrs6aRfjhEsmKA"
    }
   },
   {
