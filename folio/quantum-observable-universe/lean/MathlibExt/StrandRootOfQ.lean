@@ -17,8 +17,7 @@ and let the crossing of `X` act on basis letters by `b i ⊗ b j ↦ r • b j �
 * `cube_root`: degree three.
 * `eq_one_of_common_scalar`: one pair `(r, q)` cannot serve a degree two and a degree three strand,
   unless `q = 1`.
-* `sixth_root`: roots of the same `q` of degree two and three are the cube and the square of one
-  sixth root.
+* `sixth_root`: two units with `u² = w³` are the cube and the square of one unit.
 * `crossing_factor`: changing that sixth root by `ζ` with `ζ^6 = 1` changes a crossing of matter by
   `ζ^(n n')`, where `n = 3 j - 2 i` counts `i` colour and `j` weak strands.
 * `cubeRoot_iff`: when `K[x]/(x² - d x + 1)` contains a cube root of `x`.
@@ -176,15 +175,15 @@ theorem eq_one_of_common_scalar {q r : R} (h2 : r ^ 2 * q = 1) (h3 : r ^ 3 * q =
   have hr : r = 1 := by linear_combination h3 - r * h2
   exact ⟨hr, by rw [hr] at h2; simpa using h2⟩
 
-/-- A square root `u` and a cube root `w` of the same unit `q` are the cube and the square of the
-sixth root `u / w`, and of no other element. -/
-theorem sixth_root {q u w : Rˣ} (hu : u ^ 2 = q) (hw : w ^ 3 = q) :
-    (u / w) ^ 6 = q ∧ (u / w) ^ 3 = u ∧ (u / w) ^ 2 = w ∧
+/-- Two units with `u² = w³`, for example a square root and a cube root of the same unit, are the cube
+and the square of `u / w`, and of no other unit. -/
+theorem sixth_root {u w : Rˣ} (h : u ^ 2 = w ^ 3) :
+    (u / w) ^ 6 = u ^ 2 ∧ (u / w) ^ 3 = u ∧ (u / w) ^ 2 = w ∧
       ∀ t : Rˣ, t ^ 3 = u → t ^ 2 = w → t = u / w := by
-  have h3 : (u / w) ^ 3 = u := by rw [div_pow, hw, pow_succ, hu, mul_div_cancel_left]
-  have h2 : (u / w) ^ 2 = w := by rw [div_pow, hu, ← hw, pow_succ, mul_div_cancel_left]
+  have h3 : (u / w) ^ 3 = u := by rw [div_pow, ← h, pow_succ, mul_div_cancel_left]
+  have h2 : (u / w) ^ 2 = w := by rw [div_pow, h, pow_succ, mul_div_cancel_left]
   refine ⟨?_, h3, h2, fun t a b => ?_⟩
-  · rw [show 6 = 3 * 2 from rfl, pow_mul, h3, hu]
+  · rw [show 6 = 3 * 2 from rfl, pow_mul, h3]
   · rw [← a, ← b, pow_succ, mul_div_cancel_left]
 
 /-- **The sixth root and the hypercharge.** Replace `u, w` by `ζ³ u, ζ² w` with `ζ^6 = 1`. A
