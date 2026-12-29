@@ -128,13 +128,13 @@ lemma pr3_eq_sum (x : V3 A) : pr3 q x = ∑ i, lam q x i • symWord q i := by
   let g : V3 A →ₗ[A] block3 (A := A) q :=
     ∑ i, (LinearMap.toSpanSingleton A _ (symWord q i)) ∘ₗ (LinearMap.proj i ∘ₗ lam q)
   have h : pr3 q = g := e3_ext fun a b c => by
-    simp only [g, LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.comp_apply,
+    simp only [g, LinearMap.sum_apply, LinearMap.comp_apply,
       LinearMap.toSpanSingleton_apply, LinearMap.proj_apply, lam_e3, Pi.smul_apply, smul_eq_mul,
       Pi.single_apply, mul_ite, mul_one, mul_zero, ite_smul, zero_smul, Finset.sum_ite_eq',
       Finset.mem_univ, if_true]
     exact pr3_sort q a b c
   rw [h]
-  simp only [g, LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.comp_apply,
+  simp only [g, LinearMap.sum_apply, LinearMap.comp_apply,
     LinearMap.toSpanSingleton_apply, LinearMap.proj_apply]
 
 variable {q}
@@ -145,7 +145,7 @@ noncomputable def block3Basis (h : IsUnit (dsym q : A)) : Module.Basis (Fin 10) 
     ((h.unit⁻¹ : Aˣ).1 • (lam q ∘ₗ (block3 q).subtype))
     (∑ i, (LinearMap.toSpanSingleton A _ (symWord q i)) ∘ₗ LinearMap.proj i)
     (LinearMap.pi_ext' fun i => LinearMap.ext_ring (by
-      simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearMap.coeFn_sum, Finset.sum_apply,
+      simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearMap.sum_apply,
         LinearMap.single_apply, LinearMap.proj_apply, LinearMap.toSpanSingleton_apply,
         LinearMap.id_apply, Pi.single_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq',
         Finset.mem_univ, if_true, Submodule.subtype_apply, lam_symWord, smul_smul]
@@ -153,7 +153,7 @@ noncomputable def block3Basis (h : IsUnit (dsym q : A)) : Module.Basis (Fin 10) 
     (LinearMap.ext fun x => by
       have h1 := pr3_eq_sum q x.1
       have h2 : pr3 q x.1 = dsym q • x := Subtype.ext (ySym_block3 q x.2)
-      simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearMap.coeFn_sum, Finset.sum_apply,
+      simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearMap.sum_apply,
         LinearMap.proj_apply, LinearMap.toSpanSingleton_apply, LinearMap.id_apply, Pi.smul_apply,
         Submodule.subtype_apply, smul_assoc]
       rw [← Finset.smul_sum, ← h1, h2, smul_smul, IsUnit.val_inv_mul, one_smul]))
@@ -163,7 +163,7 @@ lemma block3Basis_apply (h : IsUnit (dsym q : A)) (i : Fin 10) :
   rw [block3Basis, Module.Basis.coe_ofEquivFun]
   change (∑ j, (LinearMap.toSpanSingleton A _ (symWord q j)) ∘ₗ LinearMap.proj j)
     (Pi.single i 1) = _
-  rw [LinearMap.coeFn_sum, Finset.sum_apply, Finset.sum_eq_single i (fun j _ hj => by
+  rw [LinearMap.sum_apply, Finset.sum_eq_single i (fun j _ hj => by
       rw [LinearMap.comp_apply, LinearMap.toSpanSingleton_apply, LinearMap.proj_apply,
         Pi.single_eq_of_ne hj, zero_smul]) (fun h => absurd (Finset.mem_univ i) h),
     LinearMap.comp_apply, LinearMap.toSpanSingleton_apply, LinearMap.proj_apply,
@@ -286,7 +286,7 @@ theorem symmetric_channel_two (hc : IsUnit ((1 + (q : A) ^ 2) * (1 + (q : A) ^ 2
       rw [h3]; exact Submodule.smul_mem _ _ (h1 x hx.2)
   refine ⟨(Module.Basis.span hli).map (LinearEquiv.ofEq _ _ hsp), fun i => ?_⟩
   rw [Module.Basis.map_apply]
-  exact Module.Basis.span_apply hli i
+  rw [LinearEquiv.coe_ofEq_apply, Module.Basis.span_apply]
 
 end TwoLetters
 

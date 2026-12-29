@@ -28,6 +28,12 @@ set_option linter.unusedSectionVars false
 
 open MonoidAlgebra
 
+/-- Coefficients of a group-algebra element, read as a function (Mathlib 4.35 made `MonoidAlgebra` a
+structure; this restores the earlier `x h` spelling). -/
+noncomputable instance instCoeFunCoeff (S W : Type*) [Semiring S] :
+    CoeFun (MonoidAlgebra S W) (fun _ => W → S) :=
+  ⟨fun f => ⇑f.coeff⟩
+
 variable {k : Type*} [CommRing k] {G : Type*} [Group G] [Fintype G] [DecidableEq G]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {d : ι → ℕ}
 
@@ -36,7 +42,7 @@ abbrev Blk (k : Type*) [CommRing k] (d : ℕ) := Module.End k (Fin d → k)
 
 /-- The map `k[G] → ∏_i End(k^{d_i})`. -/
 noncomputable def toBlocks (ρ : ∀ i, G →* Blk k (d i)) : MonoidAlgebra k G →ₐ[k] (∀ i, Blk k (d i)) :=
-  Pi.algHom _ _ fun i => MonoidAlgebra.lift k G _ (ρ i)
+  Pi.algHom _ _ fun i => MonoidAlgebra.lift k _ G (ρ i)
 
 omit [Fintype G] [DecidableEq G] [Fintype ι] [DecidableEq ι] in
 theorem toBlocks_single (ρ : ∀ i, G →* Blk k (d i)) (g : G) (c : k) (i : ι) :
@@ -62,13 +68,13 @@ theorem readCoeff_toBlocks (h : G) (x : MonoidAlgebra k G) :
     readCoeff ρ h (toBlocks ρ x) = (Fintype.card G : k) * x h := by
   induction x using MonoidAlgebra.induction_linear with
   | zero => simp
-  | add x y hx hy => rw [map_add, map_add, hx, hy, Finsupp.add_apply, mul_add]
+  | add x y hx hy => rw [map_add, map_add, hx, hy]; show _ = _ * (x + y).coeff h; rw [MonoidAlgebra.coeff_add, Finsupp.add_apply, mul_add]
   | single g c =>
     rw [readCoeff_apply]
     have e : ∀ i, (d i : k) * LinearMap.trace k (Fin (d i) → k) (toBlocks ρ (single g c) i * ρ i h⁻¹)
         = c * ((d i : k) * LinearMap.trace k (Fin (d i) → k) (ρ i (g * h⁻¹))) := fun i => by
       rw [toBlocks_single, smul_mul_assoc, map_smul, (ρ i).map_mul g h⁻¹, smul_eq_mul]; ring
-    rw [Finset.sum_congr rfl fun i _ => e i, ← Finset.mul_sum, hχ, Finsupp.single_apply]
+    rw [Finset.sum_congr rfl fun i _ => e i, ← Finset.mul_sum, hχ]; show _ = _ * (single g c).coeff h; rw [MonoidAlgebra.coeff_single_apply]
     by_cases hg : g = h
     · subst hg; simp [mul_comm]
     · rw [if_neg (fun e => hg (mul_inv_eq_one.1 e)), if_neg hg]; simp
@@ -87,8 +93,8 @@ theorem back_toBlocks (u : k) (hu : u * (Fintype.card G : k) = 1) (x : MonoidAlg
     rw [LinearMap.comp_apply, readCoeff_toBlocks ρ hχ, LinearMap.toSpanSingleton_apply, MonoidAlgebra.smul_single,
       smul_eq_mul, mul_one]
   rw [h1, Finset.smul_sum]
-  refine Finsupp.ext fun g => ?_
-  rw [Finsupp.finset_sum_apply]
+  refine MonoidAlgebra.ext (Finsupp.ext fun g => ?_)
+  rw [MonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply]
   rw [Finset.sum_eq_single g]
   · change (u • single g ((Fintype.card G : k) * x g)) g = x g
     rw [MonoidAlgebra.smul_single, smul_eq_mul, ← mul_assoc, hu, one_mul]
@@ -110,12 +116,12 @@ theorem bijective_of_characters (hG : IsUnit (Fintype.card G : k)) (hd : ∑ i, 
   · exact fun y => ⟨0, by haveI : Subsingleton (∀ i, Blk k (d i)) := Module.subsingleton k _; exact Subsingleton.elim _ _⟩
   have hfr : Module.finrank k (∀ i, Blk k (d i)) = Module.finrank k (MonoidAlgebra k G) := by
     rw [Module.finrank_pi_fintype]
-    have e2 : Module.finrank k (MonoidAlgebra k G) = Fintype.card G := Module.finrank_finsupp_self k
+    have e2 : Module.finrank k (MonoidAlgebra k G) = Fintype.card G := (MonoidAlgebra.coeffLinearEquiv k).finrank_eq.trans (Module.finrank_finsupp_self k)
     rw [e2, ← hd]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Module.finrank_linearMap, Module.finrank_fin_fun, sq]
-  haveI : Module.Free k (MonoidAlgebra k G) := inferInstanceAs (Module.Free k (G →₀ k))
-  haveI : Module.Finite k (MonoidAlgebra k G) := inferInstanceAs (Module.Finite k (G →₀ k))
+  haveI : Module.Free k (MonoidAlgebra k G) := Module.Free.of_equiv (MonoidAlgebra.coeffLinearEquiv k).symm
+  haveI : Module.Finite k (MonoidAlgebra k G) := Module.Finite.equiv (MonoidAlgebra.coeffLinearEquiv k).symm
   let e : (∀ i, Blk k (d i)) ≃ₗ[k] MonoidAlgebra k G := LinearEquiv.ofFinrankEq _ _ hfr
   have hs : Function.Surjective (back ρ u) := Function.LeftInverse.surjective hl
   have hinj : Function.Injective (e.symm.toLinearMap ∘ₗ back ρ u) :=

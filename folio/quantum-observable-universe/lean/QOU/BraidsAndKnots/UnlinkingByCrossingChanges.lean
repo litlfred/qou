@@ -78,7 +78,7 @@ theorem exists_crossings_unlink : ∀ (n : ℕ) (β : BraidGroup n),
     obtain ⟨α, hα⟩ := exists_incl
       ((braidPerm (n + 1) δ)⁻¹ * braidPerm (n + 1) β * braidPerm (n + 1) δ * s) (by
         have : s (Fin.last (n + 1)) = (Fin.last n).castSucc := swap_apply_right _ _
-        rw [Perm.mul_apply, this, Perm.mul_apply, Perm.mul_apply, h1, ← h2, Perm.inv_apply_self])
+        rw [Perm.mul_apply, this, Perm.mul_apply, Perm.mul_apply, h1, ← h2, Perm.inv_def, Equiv.symm_apply_apply])
     obtain ⟨c, γ, hγ, hc⟩ := exists_crossings_unlink n α
     have hγ' : braidPerm (n + 1) (incl n γ) = braidPerm (n + 1) (incl n α) := by
       have e := (crossings_iff_perm_eq _ _).1 hγ
@@ -151,14 +151,15 @@ theorem card_unlink (n : ℕ) : LinkClass.card ⟦closureLink ([] : BraidWord n)
   rw [LinkClass.card_mk, closureLink_k_eq_components, components_nil]
 
 private theorem crossing_words {m : ℕ} (x y : Braid m) (i : Fin m) (b : Bool) :
-    LinkClass.Crossing (braidLink m (x * QuotientGroup.mk (FreeGroup.mk [(i, b)]) * y))
-      (braidLink m (x * QuotientGroup.mk (FreeGroup.mk [(i, !b)]) * y)) := by
-  obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective x
-  obtain ⟨h, rfl⟩ := QuotientGroup.mk_surjective y
-  have key : ∀ s : Bool, (QuotientGroup.mk g * QuotientGroup.mk (FreeGroup.mk [(i, s)]) *
-      QuotientGroup.mk h : Braid m) =
-        QuotientGroup.mk (FreeGroup.mk (g.toWord ++ (i, s) :: h.toWord)) := fun s => by
-    rw [← QuotientGroup.mk_mul, ← QuotientGroup.mk_mul]
+    LinkClass.Crossing (braidLink m (x * PresentedGroup.mk (rels m) (FreeGroup.mk [(i, b)]) * y))
+      (braidLink m (x * PresentedGroup.mk (rels m) (FreeGroup.mk [(i, !b)]) * y)) := by
+  obtain ⟨g, rfl⟩ := PresentedGroup.mk_surjective (rels m) x
+  obtain ⟨h, rfl⟩ := PresentedGroup.mk_surjective (rels m) y
+  have key : ∀ s : Bool, PresentedGroup.mk (rels m) g *
+      PresentedGroup.mk (rels m) (FreeGroup.mk [(i, s)]) * PresentedGroup.mk (rels m) h =
+        (QuotientGroup.mk (FreeGroup.mk (g.toWord ++ (i, s) :: h.toWord)) : Braid m) := fun s => by
+    rw [← map_mul, ← map_mul]
+    show (QuotientGroup.mk (g * FreeGroup.mk [(i, s)] * h) : Braid m) = _
     conv_lhs => rw [← FreeGroup.mk_toWord (x := g), ← FreeGroup.mk_toWord (x := h)]
     rw [FreeGroup.mul_mk, FreeGroup.mul_mk, List.append_assoc]
     rfl
@@ -171,11 +172,11 @@ theorem crossing_linkOf {n : ℕ} {β γ : BraidGroup n} (h : UnknottingByCrossi
     LinkClass.Crossing (linkOf (UnknottingByCrossingChanges.close β))
       (linkOf (UnknottingByCrossingChanges.close γ)) := by
   have e : ∀ (x y : Braid n) (i : Fin n), libraryEquiv n x * QOU.MathlibExt.Braid.σ i * libraryEquiv n y
-      = libraryEquiv n (x * QuotientGroup.mk (FreeGroup.mk [(i, true)]) * y) := fun x y i => by
+      = libraryEquiv n (x * PresentedGroup.mk (rels n) (FreeGroup.mk [(i, true)]) * y) := fun x y i => by
     rw [map_mul, map_mul, ← libraryEquiv_σ]; rfl
   have e' : ∀ (x y : Braid n) (i : Fin n),
       libraryEquiv n x * (QOU.MathlibExt.Braid.σ i)⁻¹ * libraryEquiv n y
-        = libraryEquiv n (x * QuotientGroup.mk (FreeGroup.mk [(i, false)]) * y) := fun x y i => by
+        = libraryEquiv n (x * PresentedGroup.mk (rels n) (FreeGroup.mk [(i, false)]) * y) := fun x y i => by
     rw [map_mul, map_mul, ← libraryEquiv_σ, ← map_inv]; rfl
   cases h with
   | neg x y i =>
@@ -211,7 +212,7 @@ theorem link_reaches_unlink (L : PolygonalLink ℝ (Fin 3 → ℝ)) (hL : 0 < L.
   have hb' : braidLink m b = ⟦L⟧ := congrArg Subtype.val hb
   obtain ⟨γ, h, hc⟩ := braid_reaches_unlink (libraryEquiv m b)
   have h2 := h.lift (fun β => linkOf (UnknottingByCrossingChanges.close β)) fun _ _ => crossing_linkOf
-  beta_reduce at h2
+  simp only [Function.onFun] at h2
   rw [hc, linkOf_close, hb', LinkClass.card_mk] at h2
   exact h2
 
