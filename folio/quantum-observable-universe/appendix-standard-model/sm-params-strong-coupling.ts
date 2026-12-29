@@ -33,6 +33,12 @@ export default prose({
   authorNotes: [
     {
       kind: "status",
+      date: "2026-12-29",
+      body:
+        "Owner, 2026-12-29 ('go' on the card 'Which alpha_s(M_Z) arm should the scorecard publish?', option 1 'Corpus thresholds, 4 loops'; bean qou-as5z): the published arm is now `dressed_corpus_quark_thresholds`, the dressed anchor with the corpus's own m_c(m_c) = 1.2757 GeV and m_b(m_b) = 4.1758 GeV (both Selected rows) as thresholds, and the published value is the 4-loop run, not a 2L/4L bracket. alpha_s(M_Z) 0.11500-0.11673 -> 0.11824 (+0.27 sigma); alpha_s(m_tau) 0.3149 -> 0.3230. The pure-q_0 arm stays as a comparison arm. Evidence: computations/probes/alpha_s/PREREGISTRATION.md.",
+    },
+    {
+      kind: "status",
       date: "2026-12-25",
       body:
         "Owner card 2026-12-25 17:27Z ('One structural arm each'): the published alpha_s(M_Z) and alpha_s(m_tau) now come from one arm, `dressed_pure_q0_thresholds` (witness key `published_arm`): the reflection-dressed anchor, which the module identifies with Lambda_MSbar^(3), with the pure-q_0 thresholds m_tau(q_0) and [3]_{q_0} m_tau(q_0), so no measured quark mass enters. The arm is fixed structurally, not by its miss. alpha_s(M_Z) midpoint 0.11766 -> 0.11586; alpha_s(m_tau) 4L 0.3230 -> 0.3149. Still Selected: the Lambda_MSbar^(3) identification is a reading and the value is the 2L/4L midpoint.",

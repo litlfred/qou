@@ -147,7 +147,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json", "§3.3a, §4 (three-stage Left-Right Weinberg running, N_H = 2 only above M_H2 = M_Z (q_0^2-1)^{-k_H}, k_H a free named integer scanned over 1..k_R (owner tap 2026-12-26 22:48Z): one-loop sin^2 theta_W(M_Z) spread 0.22470-0.24427 over the 16 admissible (M_R, M_U) rows at the k_H = 2 display row, selected = none)"),
     ("computations/standard_model/sin2-thetaw-kappa-hat-dgg.witness.json", "§3.3a (MS-bar sin^2 theta_W(M_Z) from on-shell M_W/M_Z + full-SM kappa-hat, DGG 2015; conditional on conj:wz-carrier-fibre-surface-mass)"),
     ("computations/standard_model/strong-cp-su3-audit.witness.json", "§3.3a, §4 (nearest-neighbor skew-Cayley SU(3) Strong-CP theta_bar_tree = 0, |delta theta_bar_loop| = 2.25e-16, conditional)"),
-    ("computations/standard_model/strong-coupling-upward-rg-audit.witness.json", "§3.3a, §4 (upward Lambert-W_-1 QCD running, published arm dressed_pure_q0_thresholds: alpha_s(M_Z) 2L/4L bracket; midpoint = 0.11586 & alpha_s(m_tau) = 0.3149, no measured threshold, selected)"),
+    ("computations/standard_model/strong-coupling-upward-rg-audit.witness.json", "§3.3a, §4 (upward Lambert-W_-1 QCD running, published arm dressed_corpus_quark_thresholds: alpha_s(M_Z) = 0.11824 at 4 loops with the corpus m_c(m_c), m_b(m_b) thresholds & alpha_s(m_tau) = 0.3230, no measured threshold, selected)"),
     ("computations/standard_model/higgs-quartic-plancherel-rg.witness.json", "§3.1a, §4 (spin-1 Plancherel Higgs mass 124.90-125.25 GeV +0.43 sigma 1L midpoint / 125.12 GeV -0.69 sigma 2L H_3, conditional)"),
     ("computations/standard_model/heavy-quark-unification-rg.witness.json", "§3.1a, §4 (Pendleton-Ross 2L GBGS m_t^pole = 172.5135 GeV -0.033% -0.19 sigma & Georgi-Jarlskog m_c = 1.2757 GeV +0.21%, m_b = 4.0966 GeV -2.07%, conditional)"),
     ("computations/standard_model/ckm-full-3gen-jarlskog.witness.json", "§3.4a, §4 (common-2 GeV 3-gen skew-Cayley CKM, one framing (unframed arm) for all four: |V_ub| -3.41 sigma, |V_cb| +0.09 sigma, delta_CKM 64.18 deg, J_CP -1.65 sigma, selected)"),
@@ -4019,14 +4019,25 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     _uem = _m(w2st_cal["inv_alpha_EM_MZ_qou_internal_85dps"])
     _q0w = _m(w2st_cal["q0_proton_85dps"])
     _rung = mp.log(1 / (_q0w ** 2 - 1)) / (2 * mp.pi)
-    _as_mid_bt = _m(scur["published_arm"]["flow"]["perturbative_2loop_4loop_bracket_midpoint_at_MZ"]["alpha_s_MZ"])
+    _as_mid_bt = _m(scur["published_arm"]["published_alpha_s_MZ"]["alpha_s_MZ"])
     s2w_btest_k14 = mpf(1) / 4 + (1 / _as_mid_bt - 5 * 14 * _rung) / (3 * _uem)
     s2w_btest_rung = -5 * _rung / (3 * _uem)
     s2w_2st_exp = _m(w2st["comparison_boundary_inputs"]["pdg2024_sin2_msbar_mz"])
     s2w_2st_unc = _m(w2st["comparison_boundary_inputs"]["pdg2024_sin2_msbar_mz_unc"])
-    # Owner card 2026-12-25 17:27Z ("One structural arm each"): the row publishes the one arm with no
-    # measured input, `dressed_pure_q0_thresholds` (dressed Lambda_MSbar^(3) anchor, pure-q_0 thresholds).
+    # Owner, 2026-12-29 ("go" on the alpha_s card, option 1 "Corpus thresholds, 4 loops"): the row
+    # publishes the 4-loop run of the arm `dressed_corpus_quark_thresholds` (dressed Lambda_MSbar^(3)
+    # anchor, charm and bottom thresholds at the corpus's own m_c(m_c), m_b(m_b)); it replaces the
+    # 2L-4L bracket of the pure-q_0-threshold arm (owner cards 2026-12-25 and 2026-12-26).
     sc_dr = scur["published_arm"]["flow"]
+    as_pub = _m(scur["published_arm"]["published_alpha_s_MZ"]["alpha_s_MZ"])
+    as_pub_rel = _m(scur["published_arm"]["published_alpha_s_MZ"]["rel_err_pct_vs_pdg"]) / HUNDRED
+    as_pub_pull = _m(scur["published_arm"]["published_alpha_s_MZ"]["pull_sigma_vs_pdg"])
+    as_thr = scur["published_arm"]["threshold_sources"]
+    as_mc_thr = _m(as_thr["m_c_msbar_mc_mev"]) / 1000
+    as_mb_thr = _m(as_thr["m_b_msbar_mb_mev"]) / 1000
+    as_q0arm = scur["comparison_arm_pure_q0_thresholds"]["flow"]
+    as_q0_2l = _m(as_q0arm["pdg_2loop_anchor_plus_exact_lambertw_cks"]["cks_2loop_matching_at_MZ"]["alpha_s_MZ"])
+    as_q0_4l = _m(as_q0arm["closed_form_4loop_cks_rundec_msbar"]["cks_3loop_matching_at_MZ"]["alpha_s_MZ"])
     as_2l = _m(sc_dr["pdg_2loop_anchor_plus_exact_lambertw_cks"]["cks_2loop_matching_at_MZ"]["alpha_s_MZ"])
     as_mid = _m(sc_dr["perturbative_2loop_4loop_bracket_midpoint_at_MZ"]["alpha_s_MZ"])
     as_mid_rel = _m(sc_dr["perturbative_2loop_4loop_bracket_midpoint_at_MZ"]["rel_err_pct_vs_pdg"]) / HUNDRED
@@ -4065,7 +4076,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"The earlier single value `0.231142` at $(M_R^{{(k=14)}}, \\Lambda_{{\\mathrm{{EWB}}}})$ was the closest of the 96 two-stage rows (two doublets down to $M_Z$) to the measured value and is withdrawn as a selection; $k=14$ is itself fitted, named choice F2); "
             f"stated as conditional on [`ident:two-stage-weinberg-chiral-threshold-rg`](folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md) (`0` external $\\alpha_{{\\mathrm{{EM}}}}(M_Z)$). "
             f"Eliminating $M_U$ with QOU's own $\\alpha_s(M_Z)$ ([B-test](folio/quantum-observable-universe/appendix-standard-model/btest-weinberg-unification-scale-free.md)) gives, for this content, "
-            f"$\\sin^2\\theta_W = \\tfrac14 + (\\alpha_s^{{-1}} - 5L_R)/(3\\alpha_{{\\mathrm{{EM}}}}^{{-1}})$ with $L_R = \\ln(M_R/M_Z)/2\\pi$: `{_fmt_fixed(s2w_btest_k14, 4)}` at $k_R=14$ ($\\alpha_s(M_Z) = {_fmt_fixed(_as_mid_bt, 5)}$, the midpoint of the strong-coupling bracket below), and `{_fmt_fixed(s2w_btest_rung, 4, signed=True)}` per rung of $k_R$, so the rung, which no proved statement fixes, decides the value |"        ),
+            f"$\\sin^2\\theta_W = \\tfrac14 + (\\alpha_s^{{-1}} - 5L_R)/(3\\alpha_{{\\mathrm{{EM}}}}^{{-1}})$ with $L_R = \\ln(M_R/M_Z)/2\\pi$: `{_fmt_fixed(s2w_btest_k14, 4)}` at $k_R=14$ ($\\alpha_s(M_Z) = {_fmt_fixed(_as_mid_bt, 5)}$, the published value of the strong-coupling row below), and `{_fmt_fixed(s2w_btest_rung, 4, signed=True)}` per rung of $k_R$, so the rung, which no proved statement fixes, decides the value |"        ),
         (
             # Owner card 2026-12-18 15:49:59Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMFkdFeDykJdmCo2PLX7YhGb), option
             # "Promote, record t28 negative": the kappa-hat row, Conditional on three named premises.
@@ -4076,14 +4087,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"$\\hat s^2 = 1 - c^2_{{\\mathrm{{OS}}}}(1 - \\Delta\\hat\\rho)$ at full SM one loop with the Degrassi–Gambino–Giardino higher orders and PDG top decoupling, from QOU's $s^2_{{\\mathrm{{OS}}}} = {_fmt_fixed(kh_s2os, 6)}$, $\\hat\\kappa_Z = {_fmt_fixed(kh_kappa, 6)}$; "
             f"so $\\hat s^2$ is a corollary of $s^2_{{\\mathrm{{OS}}}}$ and carries no information beyond it. Theory error `±{_fmt_sci(kh_th, 2)}` (preregistered, omitted orders); "
             f"external input $\\Delta\\alpha_{{\\mathrm{{had}}}}^{{(5)}}(M_Z^2) = {_fmt_fixed(kh_da5, 5)}$ (PDG, not a QOU value; `{_fmt_sci(kh_da5_sens, 1)}` per $1\\sigma$). "
-            f"Other inputs are QOU rows: $M_t$ (top row, `{_fmt_sci(kh_mt_sens, 1)}` per GeV), $\\alpha_s(M_Z)$ (the dressed 2L/4L midpoint with measured charm and bottom thresholds, read by the $\\hat\\kappa$ producer; the strong-coupling row below now publishes the pure-$q_0$-threshold arm), $m_H$, $m_b$ |"
+            f"Other inputs are QOU rows: $M_t$ (top row, `{_fmt_sci(kh_mt_sens, 1)}` per GeV), $\\alpha_s(M_Z)$ (the dressed 2L/4L midpoint with measured charm and bottom thresholds, read by the $\\hat\\kappa$ producer; the strong-coupling row below publishes the 4-loop run with the corpus's own charm and bottom thresholds), $m_H$, $m_b$ |"
         ),
         (
-            f"| Strong coupling $\\alpha_s(M_Z)$ & $\\alpha_s(m_\\tau)$ (closed-form Lambert-$W_{{-1}}$ upward RG) | `{_fmt_fixed(as_2l, 6)} – {_fmt_fixed(as_4l, 6)}` (2L – 4L) | "
-            f"`{_fmt_fixed(as_exp, 4)} ± {_fmt_fixed(as_unc, 4)}` | `{_fmt_rel_human(as_2l_rel)}` to `{_fmt_rel_human(as_4l_rel)}` | "
-            f"`{_fmt_ppq(as_2l_rel)}` to `{_fmt_ppq(as_4l_rel)}` | **`{_fmt_fixed(as_2l_pull, 2, signed=True)}σ`** to **`{_fmt_fixed(as_4l_pull, 2, signed=True)}σ`** | "
-            f"**[Selected]({gl_rel})** (Selected; the free choices that remain are (S1) the reflection-dressed anchor, the bare $m_p/[3]_{{q_0}}$ being the other arm, (S2) its reading as $\\Lambda_{{\\overline{{\\mathrm{{MS}}}}}}^{{(3)}}$, and (S4) the thresholds $m_\\tau(q_0)$ and $[3]_{{q_0}} m_\\tau(q_0)$ for charm and bottom; also selected are $n_f = 3$ at the anchor (S3) and $m_\\tau(q_0)$ from the Koide relation (S5), for which no derived τ-word mass exists; no measured quark mass enters; the value shown is the two-loop to four-loop bracket at the derived $M_Z(q_0) = {_fmt_fixed(as_mz_gev, 4)}\\;\\mathrm{{GeV}}$, and no single value is selected): [`prop:exact-two-loop-qcd-upward-compression`](folio/quantum-observable-universe/appendix-standard-model/exact-two-loop-qcd-upward-compression.md) "
-            f"(Type-B gluon-reflection $\\Lambda_{{\\overline{{\\mathrm{{MS}}}}}}^{{(3)}} = 327.34\\;\\mathrm{{MeV}}$, $4.83\\times$ upward Fréchet compression: 2L–4L bracket `{_fmt_fixed(as_2l, 5)}–{_fmt_fixed(as_4l, 5)}`, $\\alpha_s(m_\\tau) = {_fmt_fixed(as_tau, 4)}$, **`{_fmt_fixed(as_tau_pull, 3, signed=True)}σ`** vs `0.325 ± 0.015`) |"
+            f"| Strong coupling $\\alpha_s(M_Z)$ & $\\alpha_s(m_\\tau)$ (closed-form Lambert-$W_{{-1}}$ upward RG, 4 loops) | `{_fmt_fixed(as_pub, 6)}` | "
+            f"`{_fmt_fixed(as_exp, 4)} ± {_fmt_fixed(as_unc, 4)}` | `{_fmt_rel_human(as_pub_rel)}` | "
+            f"`{_fmt_ppq(as_pub_rel)}` | **`{_fmt_fixed(as_pub_pull, 2, signed=True)}σ`** | "
+            f"**[Selected]({gl_rel})** (Selected; the free choices that remain are (S1) the reflection-dressed anchor, the bare $m_p/[3]_{{q_0}}$ being the other arm, (S2) its reading as $\\Lambda_{{\\overline{{\\mathrm{{MS}}}}}}^{{(3)}}$, (S3) $n_f = 3$ at the anchor and (S5) $m_\\tau(q_0)$ from the Koide relation, for which no derived τ-word mass exists; the charm and bottom thresholds are the paper's own $\\overline{{m}}_c(\\overline{{m}}_c) = {_fmt_fixed(as_mc_thr, 4)}$ and $\\overline{{m}}_b(\\overline{{m}}_b) = {_fmt_fixed(as_mb_thr, 4)}\\;\\mathrm{{GeV}}$, both Selected rows, so no measured quark mass enters; the value is the four-loop run with three-loop decoupling at the derived $M_Z(q_0) = {_fmt_fixed(as_mz_gev, 4)}\\;\\mathrm{{GeV}}$; the quark masses are themselves run with an $\\alpha_s$ value and the coupled system is not iterated): [`prop:exact-two-loop-qcd-upward-compression`](folio/quantum-observable-universe/appendix-standard-model/exact-two-loop-qcd-upward-compression.md) "
+            f"(Type-B gluon-reflection $\\Lambda_{{\\overline{{\\mathrm{{MS}}}}}}^{{(3)}} = 327.34\\;\\mathrm{{MeV}}$, $4.83\\times$ upward Fréchet compression; two loops on the same thresholds give `{_fmt_fixed(as_2l, 5)}` ({_fmt_fixed(as_2l_pull, 2, signed=True)}σ); $\\alpha_s(m_\\tau) = {_fmt_fixed(as_tau, 4)}$, **`{_fmt_fixed(as_tau_pull, 3, signed=True)}σ`** vs `0.325 ± 0.015`; the earlier thresholds $m_\\tau(q_0)$ and $[3]_{{q_0}} m_\\tau(q_0)$, which with these decoupling constants assert $\\overline{{m}}_c = 1.777$ and $\\overline{{m}}_b = 5.409\\;\\mathrm{{GeV}}$, give `{_fmt_fixed(as_q0_2l, 5)}–{_fmt_fixed(as_q0_4l, 5)}` (2L–4L) and are kept as a comparison arm) |"
         ),
         (
             f"| Strong-CP vacuum angle $\\bar\\theta$ (nearest-neighbour skew-Cayley $\\mathrm{{SU}}(3)$) | `0` tree (`2.25e-16` 3L) | "
