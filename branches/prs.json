@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T18:25:17Z",
- "generatedBy": "preview-index.yml run 52584533592",
+ "generatedAt": "2026-12-29T18:29:04Z",
+ "generatedBy": "preview-index.yml run 52585671744",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -135,6 +135,83 @@
  },
  "prs": [
   {
+   "number": 21577,
+   "title": "Antiparticle is the dual strand; N32 becomes a convention, N71 loses its weight clause (to main)",
+   "stage": "ready",
+   "labels": [],
+   "head": "eb48c915e7edbb14598748f7a932abb2e89ba9e8",
+   "branch": "claude/antiparticle-dual-to-main-2026-12-29",
+   "updatedAt": "2026-12-29T18:28:43Z",
+   "createdAt": "2026-12-29T18:28:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMTURxouGr3V5nuBoWnDLV6p"
+   }
+  },
+  {
+   "number": 21570,
+   "title": "N44 states a smaller choice: the ring of the end shares, and each cell lowers the share",
+   "stage": "ready",
+   "labels": [],
+   "head": "cd4e92854e274b31c74b8a598dec3bdb0437e094",
+   "branch": "claude/n44-narrowing-2026-12-29",
+   "updatedAt": "2026-12-29T18:28:26Z",
+   "createdAt": "2026-12-29T18:06:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJBEiW7tohKDd5t2eDTAb2q"
+   }
+  },
+  {
+   "number": 21572,
+   "title": "Three Noether axioms and strands of degree k",
+   "stage": "draft",
+   "labels": [],
+   "head": "114037ba44b8025863b5a7595e57d011d33cfab6",
+   "branch": "claude/strands-of-degree-k-2026-12-29",
+   "updatedAt": "2026-12-29T18:26:48Z",
+   "createdAt": "2026-12-29T18:10:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM21Kn1sLeJwzp2u2jv9s3zE"
+   }
+  },
+  {
+   "number": 21562,
+   "title": "Recast the N and F tables on the Standard Model axioms; Beyond the Standard Model table and W_R remark",
+   "stage": "draft",
+   "labels": [],
+   "head": "af7b573b661ec4d3f95308c9fd14bce741d8eb73",
+   "branch": "claude/recast-fn-tables-2026-12-29",
+   "updatedAt": "2026-12-29T18:26:45Z",
+   "createdAt": "2026-12-29T17:07:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPet9v896x9YmtucErs"
+   }
+  },
+  {
+   "number": 20814,
+   "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "800eb75d1c2920cd6f08a12037d448d89491dbb6",
+   "branch": "claude/project-thread-ggi35j",
+   "updatedAt": "2026-12-29T18:25:48Z",
+   "createdAt": "2026-12-27T14:45:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
+   }
+  },
+  {
    "number": 21566,
    "title": "beans: qou-f32q, narrow the q^-3 power in F32",
    "stage": "ready",
@@ -162,21 +239,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM15DETXEGtKU1a7w2276SpY"
-   }
-  },
-  {
-   "number": 21562,
-   "title": "Recast the N and F tables on the Standard Model axioms; Beyond the Standard Model table and W_R remark",
-   "stage": "ready",
-   "labels": [],
-   "head": "17bb967cf0f9e66233a0b0b89716966e19cf13da",
-   "branch": "claude/recast-fn-tables-2026-12-29",
-   "updatedAt": "2026-12-29T18:23:58Z",
-   "createdAt": "2026-12-29T17:07:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPet9v896x9YmtucErs"
    }
   },
   {
@@ -226,38 +288,6 @@
    }
   },
   {
-   "number": 21572,
-   "title": "Three Noether axioms and strands of degree k",
-   "stage": "ready",
-   "labels": [],
-   "head": "114037ba44b8025863b5a7595e57d011d33cfab6",
-   "branch": "claude/strands-of-degree-k-2026-12-29",
-   "updatedAt": "2026-12-29T18:20:19Z",
-   "createdAt": "2026-12-29T18:10:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM21Kn1sLeJwzp2u2jv9s3zE"
-   }
-  },
-  {
-   "number": 20814,
-   "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "0914465ec04a75fbc9a763d890fa70016cb4bdd7",
-   "branch": "claude/project-thread-ggi35j",
-   "updatedAt": "2026-12-29T18:18:11Z",
-   "createdAt": "2026-12-27T14:45:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
-   }
-  },
-  {
    "number": 21560,
    "title": "beans: recast the F and N tables on the Standard Model axioms (qou-f2dd)",
    "stage": "ready",
@@ -293,35 +323,6 @@
    "branch": "claude/rt3-rank5-6a-2026-12-29",
    "updatedAt": "2026-12-29T18:09:24Z",
    "createdAt": "2026-12-29T18:02:41Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21570,
-   "title": "N44 states a smaller choice: the ring of the end shares, and each cell lowers the share",
-   "stage": "ready",
-   "labels": [],
-   "head": "7c2d6dedbb1857832f7574216be9f2d79d30b859",
-   "branch": "claude/n44-narrowing-2026-12-29",
-   "updatedAt": "2026-12-29T18:06:39Z",
-   "createdAt": "2026-12-29T18:06:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJBEiW7tohKDd5t2eDTAb2q"
-   }
-  },
-  {
-   "number": 21496,
-   "title": "Publish \u03b1_s(M_Z) at 4 loops with the corpus's own charm and bottom thresholds",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b67c23b1a8c75c31621d53e4914956b825b850fe",
-   "branch": "claude/alpha-s-corpus-thresholds-1798532773",
-   "updatedAt": "2026-12-29T18:06:18Z",
-   "createdAt": "2026-12-29T08:27:09Z",
    "author": "litlfred",
    "thread": {}
   },
