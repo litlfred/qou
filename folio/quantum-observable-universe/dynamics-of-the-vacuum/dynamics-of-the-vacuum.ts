@@ -98,6 +98,8 @@ export default chapter({
         "two-eigenvalue-strand-proof",
         "strand-dimension-duality",
         "strand-dimension-duality-proof",
+        "strand-pair-endomorphisms",
+        "strand-pair-endomorphisms-proof",
         "exterior-states-of-a-sum",
         "exterior-states-of-a-sum-splitting",
         "exterior-states-of-a-sum-splitting-proof",
