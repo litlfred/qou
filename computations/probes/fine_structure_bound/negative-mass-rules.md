@@ -11,3 +11,7 @@ Wilson fermions, `r = 1`, one strand unless stated. `P = -E[d_b^2 det M]/E[det M
 No measured value enters. Passing proves nothing in general.
 - N6 (added after N1 to N5, before its run). Four dimensions, open boxes of side 3 to 5, `m` from -0.3 to -0.95, fields `F_12 = F_34 = B` constant: is there one with `det M < 0`? A search for an example, not a test of a claim.
 - N7 (added last). Cylinder of N2 with 5 sites and 24 steps: how many sampled fields have `det M < 0`, and does the sampled average agree with the exact `Z`? Checks that N2 covers signed weights.
+
+After an independent check (2026-12-29): the first version of N2, N3, N5 and N7 held the photon's angle along time at zero instead of integrating it. Outputs were replaced by runs with the integral (total charge zero), same rules. The spinors of N4 make `det M` a square, so N4 cannot see a signed weight; hence:
+
+- N8 (ceiling with a weight that is not positive). Three dimensions, two-component spinors, where `det M` is complex; axis `a` periodic, the others open; backgrounds at rest along `a`. Claim `t P <= 1`, refuted by more than five standard errors. The checker had run a test of this kind, with no violation, before this rule was written.

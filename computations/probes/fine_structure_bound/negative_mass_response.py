@@ -1,4 +1,5 @@
-"""N2, N3, N5: electric response of spin 1/2 strands from the positive transfer matrix, two dimensions."""
+"""N2, N3, N5: electric response of spin 1/2 strands from the positive transfer matrix, two dimensions.
+The photon's angle along time is integrated, which keeps total charge zero only."""
 import numpy as np, itertools
 def blocks(L,m):
     T=np.diag(np.ones(L-1),1); B=(m+2)*np.eye(L)-(T+T.T)/2; c=(T-T.T)/2; return B,c
@@ -24,6 +25,9 @@ def combine(o,t,nf):
     else: secs=[((qa[:,None]+qb[None]).reshape(-1,qa.shape[1]),np.kron(a,b)) for qa,a in o for qb,b in o]
     r=[]
     for q,S in secs:
+        z=abs(q.sum(1))<.5          # total charge zero
+        if not z.any(): continue
+        q,S=q[z],S[np.ix_(z,z)]
         E=np.cumsum(q[:,::-1],1)[:,:-1]; C=np.exp(-t/4*(E**2).sum(1)); X=q@np.arange(q.shape[1])
         r.append((C[:,None]*S*C[None],X))
     return r
@@ -35,19 +39,20 @@ def response(secs,N,L):
         for n in range(N): P+=np.cos(ks*n)*((w**n)@Y@(w**(N-n)))
     return ks,P/Z/(L-1),lo,Z*s**N
 def direct(L,N,m,t,K=61):
-    # direct photon average, L=2: one flux per time step; trapezoid rule
+    # direct photon average, L=2: one flux per time step, and the angle phi along time; trapezoid rule
     from itertools import product
     assert L==2
     x=np.linspace(-9,9,K)*t**.5; g=np.exp(-x*x/2/t); g/=g.sum(); T0=np.eye(N,k=1); tot=0
     g0,g1=np.diag([1.,-1]),np.array([[0,1.],[1,0]]); I=np.eye(2); n=2*N*L
     for idx in product(range(K),repeat=N):
+      for phi in 2*np.pi*np.arange(6)/6:
         M=np.zeros((n,n),complex); M[range(n),range(n)]=m+2; ix=lambda s,y:2*(s*L+y)
         for s in range(N):
             for y in range(L):
-                i,j=ix(s,y),ix((s+1)%N,y); u=np.exp(1j*x[idx[s]]*y)*(-1 if s==N-1 else 1)
+                i,j=ix(s,y),ix((s+1)%N,y); u=np.exp(1j*x[idx[s]]*y)*(-np.exp(1j*phi) if s==N-1 else 1)
                 M[i:i+2,j:j+2]-=u*(I-g0)/2; M[j:j+2,i:i+2]-=np.conj(u)*(I+g0)/2
             i,j=ix(s,0),ix(s,1); M[i:i+2,j:j+2]-=(I-g1)/2; M[j:j+2,i:i+2]-=(I+g1)/2
-        tot+=np.prod(g[list(idx)])*np.linalg.det(M)
+        tot+=np.prod(g[list(idx)])*np.linalg.det(M)/6
     return tot
 if __name__=="__main__":
     for m in (-.5,.3): 

@@ -16,11 +16,12 @@ where `C n` is the cosine of `n` steps of the wave. Only two facts about the wav
 
 * `wave_sum`: the sum over time in closed form, over any commutative ring.
 * `pair_nonneg`, `response_nonneg`: the response is never negative.
-* `response_antitone`: the response falls as the frequency rises (`c` is the cosine of the frequency).
-* `response_mul_monotone`: the response times `2 - 2 c` rises with the frequency.
+* `response_antitone`: the response does not rise with the frequency (`c < 1` is the cosine of the frequency).
+* `response_mul_monotone`: the response times `2 - 2 c` does not fall with the frequency.
 
-No probability law is used, so this applies to one spin 1/2 strand whose determinant changes sign. That the
-transfer matrix is positive for bare mass above `-1` is proved by hand in
+The levels form a finite set here. No probability law is used, so the argument applies to one spin 1/2 strand
+whose determinant changes sign. The passage to infinitely many levels, and that the transfer matrix is
+positive for bare mass above `-1`, are proved by hand in
 `docs/audits/2026-12-29-fine-structure-spin-half-negative-mass.md`.
 -/
 
@@ -124,7 +125,8 @@ theorem pair_nonneg (x y c : K) (hx : 0 ≤ x) (hy : 0 ≤ y) (hc : c ≤ 1) (N 
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The response to a wave of cosine `c` on `N` time steps, up to the positive factor `1 / ∑ (w i)^N`. -/
+/-- The response to a wave of cosine `c` on `N` time steps, up to positive factors: `1 / ∑ (w i)^N` and
+the size of the background. -/
 def response (w : ι → K) (Y : ι → ι → K) (c : K) (N : ℕ) : K :=
   ∑ i, ∑ j, Y i j * timeSum (w i) (w j) c N
 
