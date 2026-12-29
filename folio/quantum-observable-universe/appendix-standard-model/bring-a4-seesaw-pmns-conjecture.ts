@@ -8,6 +8,7 @@ export default identification({
     ref: "qou:QOU.StandardModel.BringA4SeesawPMNS.BringA4SeesawPMNSClass",
   },
   uses: [
+    "def:antiparticle",
     "thm:bring-a4-seesaw-pmns-weinberg-lock",
     "prop:even-strand-generation",
     "ident:electroweak-vev-fixed-point",
@@ -38,6 +39,7 @@ export default identification({
     "pmns-mixing",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-29", body: "Owner card tap 15:03:15Z 2026-12-29 (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMD1zs8bGbLQMYJQodbEwCQT), verbatim \"Keep it, state the extra assumption\": clause 1 reads the antineutrino's mirror picture at q itself, which is an assumption beyond def:antiparticle." },
     {
       kind: "status",
       date: "2026-12-09",

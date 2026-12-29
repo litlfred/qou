@@ -2,7 +2,7 @@ The electron is the word $e^- = \sigma_0\sigma_1\sigma_0$ ([electron](#def:elect
 
 **Where the chirality lives.** The closures are the positive and negative Hopf links. Unlike the trefoil (the backup electron, which is chiral as an unoriented knot), the Hopf link is amphichiral as an unoriented link: its mirror image is itself with one component reversed. So the electron and the positron cannot be told apart by the unoriented :refterm[link type]{#link-type} of their closures. They are told apart by the braid itself and by the orientation of the closure. The writhe, a well-defined invariant of the braid, is $+3$ for $e^-$ and $-3$ for $e^+$, so their words differ in $B_3$. The linking number of the oriented closure is $+1$ for $e^-$ and $-1$ for $e^+$. The positron differs from the electron in its weights as well.
 
-**Antiparticles as the CP image.**
+**Antiparticles in the mirror picture.**
 
 The antiproton is the mirror of the Borromean word with the dual strand weights ([antiparticle](#def:antiparticle)):
 

@@ -10,7 +10,7 @@ See [Table 1](#tbl:knot-notation-convention-table1-data).
 
 For amphichiral knots like $\mathfrak{K}_H = 4_1$, the sign is trivial since $K \cong K^{\sigma}$; these are the entries whose mirror column reads *(self)*. The muon carrier $\mathfrak{K}_\mu = T(2,4)$ (and its two-strand backup $T_{2,5}$) is **not** among them: oriented positive and negative torus links/knots are chiral mirrors ($T(2,4) \neq T(2,-4)$ and $T_{2,5} \neq T_{2,-5}$), so $\mu^-$ and $\mu^+$ carry mirror-distinct closures just as $e^-$ and $e^+$ do, and likewise for $\tau^-$ ($T(2,6) \neq T(2,-6)$) under oriented three-strand mirror inversion of $\sigma_0^6\sigma_1^{-1}$. The antileptons $\mu^+$, $\tau^+$, $e^+$ carry the mirror closures of their leptons, with dual weights.
 
-While the unknot $\mathfrak{K}_\nu$ is amphichiral unoriented, the left-handed :refterm[neutrino]{#neutrino-knot} $\nu_L$ and right-handed antineutrino $\nu_R^{\sigma}$ are distinguished by framing rather than knot type.
+While the unknot $\mathfrak{K}_\nu$ is amphichiral unoriented, the left-handed :refterm[neutrino]{#neutrino-knot} $\nu_L$ and right-handed antineutrino $\nu_R^{\sigma}$, drawn as mirror pictures of each other, are distinguished by framing rather than knot type.
 
 A :refterm[hadron]{#hadron} is written $[\mathfrak{K}_1, \mathfrak{K}_2, \mathfrak{K}_3]_p \oplus \mathcal{L}_H$, where the subscript designates colour-tube coupling and $\oplus$ denotes linking. The :refterm[proton]{#categorical-proton} is:
 $$

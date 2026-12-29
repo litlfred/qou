@@ -25,7 +25,7 @@ $$
   \quad (\text{in Skein units}).
 $$
 
-The :refterm[positron]{#positron-knot} is the mirror braid $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1} \in B_3$ (or $T_{2,3}^{\sigma}$ in the alternative model) with dual strand weights ([antiparticle](#def:antiparticle)). It has $3$ negative crossings, so at fixed $q$ its crossing energy is
+The :refterm[positron]{#positron-knot} is the mirror braid $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1} \in B_3$ (or $T_{2,3}^{\sigma}$ in the alternative model) with dual strand weights ([antiparticle](#def:antiparticle)). That is its mirror picture. The picture has $3$ negative crossings, so at fixed $q$ its crossing energy is
 
 $$
   \mathfrak{E}_{\mathrm{cross}}(e^+)
@@ -70,9 +70,9 @@ $$
    with total energy $E \geq 2m_e$ interact at the blow-up locus, they can resolve
    into an electron--positron pair: a word and its mirror, with dual weight labels.  The energy $2m_e$ is *not* the
    crossing energy gap — it is the mass-energy of the two particles
-   created, and that the positron's mass equals the electron's is the
-   [antiparticle mass readout](#def:antiparticle-mass-readout), :refterm[N32]{#named-choice-n32}.
-   At fixed $q$ the pair carries
+   created, and the positron's mass equals the electron's
+   ([antiparticle mass readout](#def:antiparticle-mass-readout)).
+   At fixed $q$ the electron word and the positron's mirror picture carry
 
    $$
      \mathfrak{E}_{\mathrm{cross}}(e^-) + \mathfrak{E}_{\mathrm{cross}}(e^+)
