@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T22:37:51Z",
- "generatedBy": "preview-index.yml run 52628872225",
+ "generatedAt": "2026-12-29T22:41:29Z",
+ "generatedBy": "preview-index.yml run 52629349891",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -114,37 +114,10 @@
    "title": "RT-3 rank 3: split eight bundled results",
    "stage": "ready",
    "labels": [],
-   "head": "82437748c43871c5b160ca3b83e6cb53085644c8",
+   "head": "ca7cfa4d1d175ca6947b807e30f18954036fee36",
    "branch": "claude/rt3-rank3-splits-2026-12-29",
-   "updatedAt": "2026-12-29T22:35:14Z",
+   "updatedAt": "2026-12-29T22:38:36Z",
    "createdAt": "2026-12-29T22:03:31Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21630,
-   "title": "Notation: the empty strand is \u2205 and the unknot is \u25ef",
-   "stage": "ready",
-   "labels": [],
-   "head": "7c0b40350e9a5dd89d57c17da1bc477cbf6ec73d",
-   "branch": "claude/empty-strand-notation-2026-12-29",
-   "updatedAt": "2026-12-29T22:34:01Z",
-   "createdAt": "2026-12-29T22:33:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
-   }
-  },
-  {
-   "number": 21628,
-   "title": "Site build: nothing beside the render under 24 GB",
-   "stage": "ready",
-   "labels": [],
-   "head": "53d476500b74b67707cbb96cdb6383f7103ca1f2",
-   "branch": "claude/project-thread-ovsi98",
-   "updatedAt": "2026-12-29T22:30:52Z",
-   "createdAt": "2026-12-29T22:30:52Z",
    "author": "litlfred",
    "thread": {}
   },
