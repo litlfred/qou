@@ -122,7 +122,7 @@ theorem exists_recurrence_mul {σ : A →+* A} (hσ : Function.Injective σ) {τ
   obtain ⟨k, hk⟩ := Function.ne_iff.1 hc0
   refine ⟨fun k => if hk : k < m * n + 1 then c ⟨k, hk⟩ * d k else 0,
     ⟨k, Nat.lt_succ_iff.1 k.2, ?_⟩, ?_⟩
-  · simpa using ⟨hk, hd k⟩
+  · simpa using ⟨Nat.lt_succ_iff.1 k.2, by simpa using hk, hd k⟩
   · rw [Finset.sum_range]
     simp only [Fin.is_lt, dite_true, Fin.eta, mul_smul, hr, Finset.smul_sum]
     rw [Finset.sum_comm]

@@ -122,7 +122,7 @@ theorem coeff_smul_unitOp_eq_zero {x : Hecke K q q⁻¹ m}
     have h1 := unitOp_rho_unitOp q hq hq2 m x lam b k l v
     have h2 : rho d q hq m x (unitOp q hq hq2 m d lam l b v) = 0 := h _ (rho_mem_hwAll q hq m _ hv)
     rw [h2, map_zero] at h1
-    exact (smul_eq_zero.mp h1.symm).resolve_left h0
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero h1.symm).resolve_left h0
 
 include hq2 in
 /-- **Step 1.** An element of `H` that kills every highest-weight vector acts as zero. -/
@@ -155,7 +155,7 @@ theorem braidEnd_apply_word {R : Type*} [CommRing R] {d m : ℕ} (q qi : R) (a :
       if w a.castSucc = w a.succ then q * v w
       else (if w a.castSucc < w a.succ then (q - qi) * v w else 0)
         + v (w ∘ Equiv.swap a.castSucc a.succ) := by
-  have hij : a.castSucc ≠ a.succ := (Fin.castSucc_lt_succ a).ne
+  have hij : a.castSucc ≠ a.succ := (Fin.castSucc_lt_succ (i := a)).ne
   have hw : Function.update (Function.update w a.castSucc (w a.castSucc)) a.succ (w a.succ) = w := by
     simp
   have hs : Function.update (Function.update w a.castSucc (w a.succ)) a.succ (w a.castSucc)
@@ -166,8 +166,8 @@ theorem braidEnd_apply_word {R : Type*} [CommRing R] {d m : ℕ} (q qi : R) (a :
     rcases eq_or_ne k a.castSucc with rfl | h2
     · simp [hij]
     · simp [h1, h2, Equiv.swap_apply_of_ne_of_ne h2 h1]
-  rw [QuantumGLRing.braidEnd, QuantumGLRing.endOf_apply,
-    sum_collapse hij w _ fun c hc => by
+  refine (QuantumGLRing.endOf_apply (strandBraid q qi a) v w).trans ?_
+  rw [sum_collapse hij w _ fun c hc => by
       rw [strandBraid, braidAt, embedPair_apply, if_neg hc, zero_mul]]
   simp only [strandBraid, braidAt, embedPair_apply_update hij, rCheckN_apply]
   have hside : (w a.castSucc, w a.succ) ≠ (w a.succ, w a.castSucc) →
@@ -211,7 +211,7 @@ theorem eq_zero_of_sorted {R : Type*} [CommRing R] {d m : ℕ} (q qi : R) {ι : 
     push_neg at hanti
     obtain ⟨a, ha⟩ := hanti
     set u := w ∘ Equiv.swap a.castSucc a.succ with hu
-    have hij : a.castSucc ≠ a.succ := (Fin.castSucc_lt_succ a).ne
+    have hij : a.castSucc ≠ a.succ := (Fin.castSucc_lt_succ (i := a)).ne
     have hlt : ∑ k : Fin (m + 1), (k : ℕ) * (u k : ℕ) < n := by
       rw [← hw]
       zify
@@ -501,7 +501,7 @@ theorem hwRes_unitComb_injective :
   have h1 := coeff_smul_unitOp_eq_zero q hq hq2 m (d := d) (x := unitComb q hq hq2 m a)
     (fun v _ => by rw [h0]; rfl) i.1.1 (baseTab m i.1.1) i.2.1 i.2.2
   rw [coeff_unitComb] at h1
-  exact (smul_eq_zero.mp h1).resolve_right fun h2 =>
+  exact (eq_zero_or_eq_zero_of_smul_eq_zero h1).resolve_right fun h2 =>
     mult_ne_bot_of_rows q hq hq2 m i.1.1 i.1.2 (LinearMap.range_eq_bot.mpr h2)
 
 include hq hq2 in
@@ -612,7 +612,7 @@ theorem exists_hwProj (μ : Fin d → ℕ) :
     refine rho_eq_zero_of_hw q hq hq2 m fun v hv => ?_
     refine Submodule.iSup_induction (motive := fun v => rho d q hq m (x * x - x) v = 0)
       (fun ν => hwSpaceOf q q⁻¹ m ν) hv (fun ν w hw => ?_) (map_zero _)
-      (fun a b ha hb => by simp only at ha hb ⊢; rw [map_add, ha, hb, add_zero])
+      (fun a b ha hb => by rw [map_add, ha, hb, add_zero])
     show rho d q hq m (x * x - x) w = 0
     rw [map_sub, map_mul, LinearMap.sub_apply, Module.End.mul_apply]
     by_cases hν : ν = μ

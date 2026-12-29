@@ -49,7 +49,7 @@ theorem c5_pow_apply (n : ℕ) (x : Fin 5) : (c5 ^ n) x = x + (n : Fin 5) := by
   | zero => simp
   | succ n ih =>
     rw [pow_succ, Perm.mul_apply, ih]
-    simp only [c5, finRotate_succ_apply, Nat.cast_succ]
+    simp only [c5, finRotate_apply, Nat.cast_succ]
     ring
 
 /-- A permutation that conjugates `c5` to `c5 ^ k` is affine with slope `k`. -/
@@ -58,8 +58,8 @@ theorem affine_of_conj {g : Perm (Fin 5)} {k : ℕ} (h : g * c5 * g⁻¹ = c5 ^ 
   have step : ∀ x : Fin 5, g (x + 1) = g x + (k : Fin 5) := by
     intro x
     have := congrArg (fun p : Perm (Fin 5) => p (g x)) h
-    simp only [Perm.mul_apply, Perm.inv_apply_self, c5_pow_apply] at this
-    simpa [c5, finRotate_succ_apply] using this
+    simp only [Perm.mul_apply, Perm.inv_def, Equiv.symm_apply_apply, c5_pow_apply] at this
+    simpa [c5, finRotate_apply] using this
   have hn : ∀ n : ℕ, g (n : Fin 5) = g 0 + (n : Fin 5) * (k : Fin 5) := by
     intro n
     induction n with

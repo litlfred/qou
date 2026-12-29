@@ -211,7 +211,7 @@ lemma bump_eq_zero {x : Fin 3 → ℝ} (h : 2 ≤ ‖x‖) : cubeBump x = 0 := b
 theorem exists_push {p q : Fin 3 → ℝ} {K : Set (Fin 3 → ℝ)} (hK : IsClosed K) (h : Disjoint (segment ℝ p q) K) :
     ∃ (F : ℝ → (Fin 3 → ℝ) ≃ (Fin 3 → ℝ)) (V : Set (Fin 3 → ℝ)), IsOpen V ∧ K ⊆ V ∧ IsFlow F V ∧
       ∀ᶠ x in 𝓝 p, F 1 x = x + (q - p) := by
-  have hs := (Set.toFinite {p, q}).isCompact_convexHull
+  have hs := (Set.toFinite {p, q}).isCompact_convexHull ℝ
   rw [convexHull_pair] at hs
   obtain ⟨δ, hδ, hd⟩ := h.exists_thickenings hs hK
   set V := Metric.thickening δ K with hV

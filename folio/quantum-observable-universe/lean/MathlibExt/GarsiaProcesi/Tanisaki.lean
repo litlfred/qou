@@ -286,7 +286,7 @@ lemma supported_insert_induction {A : Finset σ} {a : σ} {P : Submodule R (MvPo
   refine Submodule.sum_mem _ fun e he => ?_
   have he' : (e.support : Set σ) ⊆ ((insert a A : Finset σ) : Set σ) := fun i hi =>
     mem_supported.1 hp (mem_coe.2 (mem_vars i |>.2 ⟨e, he, hi⟩))
-  have h1 : monomial e (coeff e p) = X a ^ e a * monomial (e.erase a) (coeff e p) := by
+  have h1 : monomial e (p.coeff e) = X a ^ e a * monomial (e.erase a) (p.coeff e) := by
     rw [X_pow_eq_monomial, monomial_mul, one_mul, Finsupp.single_add_erase]
   rw [h1]
   refine h _ _ (mem_supported.2 fun i hi => ?_)

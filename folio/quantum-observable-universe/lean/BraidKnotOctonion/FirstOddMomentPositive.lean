@@ -2,6 +2,9 @@ import HeckeTemperleyLieb.PlancherelFirstMoment.Positivity
 import BraidKnotOctonion.HookSumClosedForm
 import BraidKnotOctonion.SecondMomentKernelVanishes
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The first odd hook moment is positive for every `n ≥ 3`
 
@@ -26,8 +29,8 @@ open QOU.PlancherelFirstMoment
 
 /-! ## The list encoding and Young diagrams -/
 
-theorem cells_ofRowLens (l : List ℕ) (hs : l.Sorted (· ≥ ·)) :
-    (YoungDiagram.ofRowLens l hs).cells = cells l := by
+theorem cells_ofRowLens (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) :
+    (YoungDiagram.ofRowLens l hs.sortedGE).cells = cells l := by
   ext ⟨i, j⟩
   rw [mem_cells, YoungDiagram.mem_cells, YoungDiagram.mem_ofRowLens]
   constructor
@@ -38,16 +41,16 @@ theorem cells_ofRowLens (l : List ℕ) (hs : l.Sorted (· ≥ ·)) :
     · exact ⟨hi, by simpa [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi] using h⟩
     · simp [List.getD_eq_getElem?_getD, List.getElem?_eq_none (not_lt.1 hi)] at h
 
-theorem rowLen_eq (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (i : ℕ) :
-    (YoungDiagram.ofRowLens l hs).rowLen i = l.getD i 0 := by
+theorem rowLen_eq (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) (i : ℕ) :
+    (YoungDiagram.ofRowLens l hs.sortedGE).rowLen i = l.getD i 0 := by
   refine QOU.Mathlib.rowLen_eq_of_mem_iff fun j => ?_
-  rw [← YoungDiagram.mem_cells, cells_ofRowLens, mem_cells]
+  rw [← YoungDiagram.mem_cells, cells_ofRowLens l hs, mem_cells]
 
-theorem colLen_eq (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (j : ℕ) :
-    (YoungDiagram.ofRowLens l hs).colLen j = (conj l).getD j 0 := by
+theorem colLen_eq (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) (j : ℕ) :
+    (YoungDiagram.ofRowLens l hs.sortedGE).colLen j = (conj l).getD j 0 := by
   rw [← YoungDiagram.rowLen_transpose]
   refine QOU.Mathlib.rowLen_eq_of_mem_iff fun i => ?_
-  rw [YoungDiagram.mem_transpose, Prod.swap, ← YoungDiagram.mem_cells, cells_ofRowLens, mem_cells,
+  rw [YoungDiagram.mem_transpose, Prod.swap, ← YoungDiagram.mem_cells, cells_ofRowLens l hs, mem_cells,
     conj_getD l hs, lt_countP_iff l hs]
 
 /-- `hookSum` as a sum over the cells. -/
@@ -70,29 +73,29 @@ theorem hookSum_eq_sum_cells (l : List ℕ) :
   rfl
 
 /-- **The hook sum is `Σ (i + j + 1)`.** -/
-theorem hookSum_eq_cellSum (l : List ℕ) (hs : l.Sorted (· ≥ ·)) :
-    (hookSum l : ℤ) = cellSum (YoungDiagram.ofRowLens l hs) := by
-  have h := QOU.BraidKnot.HookSum.sum_hookZ_eq (YoungDiagram.ofRowLens l hs)
-  have e : cellSum (YoungDiagram.ofRowLens l hs) = ∑ c ∈ (YoungDiagram.ofRowLens l hs).cells,
-      QOU.BraidKnot.PieceA.hookZ (YoungDiagram.ofRowLens l hs) c := by
+theorem hookSum_eq_cellSum (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) :
+    (hookSum l : ℤ) = cellSum (YoungDiagram.ofRowLens l hs.sortedGE) := by
+  have h := QOU.BraidKnot.HookSum.sum_hookZ_eq (YoungDiagram.ofRowLens l hs.sortedGE)
+  have e : cellSum (YoungDiagram.ofRowLens l hs.sortedGE) = ∑ c ∈ (YoungDiagram.ofRowLens l hs.sortedGE).cells,
+      QOU.BraidKnot.PieceA.hookZ (YoungDiagram.ofRowLens l hs.sortedGE) c := by
     rw [h, cellSum, sum_add_distrib, sum_add_distrib, sum_const, nsmul_eq_mul, mul_one]
     ring
-  rw [e, cells_ofRowLens, hookSum_eq_sum_cells]
+  rw [e, cells_ofRowLens l hs, hookSum_eq_sum_cells]
   refine sum_congr rfl fun p hp => ?_
-  have hmem : p ∈ YoungDiagram.ofRowLens l hs := by
-    rw [← YoungDiagram.mem_cells, cells_ofRowLens]; exact hp
+  have hmem : p ∈ YoungDiagram.ofRowLens l hs.sortedGE := by
+    rw [← YoungDiagram.mem_cells, cells_ofRowLens l hs]; exact hp
   have h1 := YoungDiagram.mem_iff_lt_rowLen.1
-    (show (p.1, p.2) ∈ YoungDiagram.ofRowLens l hs from hmem)
+    (show (p.1, p.2) ∈ YoungDiagram.ofRowLens l hs.sortedGE from hmem)
   have h2 := YoungDiagram.mem_iff_lt_colLen.1
-    (show (p.1, p.2) ∈ YoungDiagram.ofRowLens l hs from hmem)
+    (show (p.1, p.2) ∈ YoungDiagram.ofRowLens l hs.sortedGE from hmem)
   rw [QOU.BraidKnot.PieceA.hookZ, QOU.BraidKnot.PieceA.armZ, QOU.BraidKnot.PieceA.legZ]
-  rw [rowLen_eq] at h1 ⊢
-  rw [colLen_eq] at h2 ⊢
+  rw [rowLen_eq l hs] at h1 ⊢
+  rw [colLen_eq l hs] at h2 ⊢
   omega
 
-theorem contentSq_eq_sum_cont (l : List ℕ) (hs : l.Sorted (· ≥ ·)) :
-    contentSq l = ∑ x ∈ (YoungDiagram.ofRowLens l hs).cells, cont x ^ 2 := by
-  rw [cells_ofRowLens, contentSq_eq_csq]
+theorem contentSq_eq_sum_cont (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) :
+    contentSq l = ∑ x ∈ (YoungDiagram.ofRowLens l hs.sortedGE).cells, cont x ^ 2 := by
+  rw [cells_ofRowLens l hs, contentSq_eq_csq]
   rfl
 
 /-! ## The exact formula -/
@@ -111,8 +114,8 @@ theorem sum_partsOf (k : ℕ) (F : ℕ → ℤ → ℤ → ℤ) :
   refine Fintype.sum_equiv (QOU.BraidKnot.SpechtClassification.partitionEquivYoungIndex k) _ _
     fun p => ?_
   have h := PlancherelNormalisation.numSYT_diagram_eq_sytDim k p
-  rw [← h, hookSum_eq_cellSum _ (Multiset.sort_sorted _ _),
-    contentSq_eq_sum_cont _ (Multiset.sort_sorted _ _),
+  rw [← h, hookSum_eq_cellSum _ (Multiset.pairwise_sort _ _),
+    contentSq_eq_sum_cont _ (Multiset.pairwise_sort _ _),
     QOU.BraidKnot.SYTEncodingBridge.numSYT_eq_numStandardYoungTableaux]
   rfl
 

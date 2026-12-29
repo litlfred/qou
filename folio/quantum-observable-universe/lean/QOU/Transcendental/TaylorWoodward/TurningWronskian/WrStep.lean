@@ -31,7 +31,7 @@ theorem wr_step {u₀ u₁ u₂ a κ σ ω M : ℝ} {v₀ v₁ v₂ : ℂ} (hu :
     have t : |u₀| ≤ |u₂ + u₀ - 2 * a * u₁| + |u₂| + |2 * a * u₁| := by
       have e : u₀ = (u₂ + u₀ - 2 * a * u₁) - u₂ + 2 * a * u₁ := by ring
       calc |u₀| = |(u₂ + u₀ - 2 * a * u₁) - u₂ + 2 * a * u₁| := by rw [← e]
-        _ ≤ _ := (abs_add_le _ _).trans (add_le_add_right (abs_sub _ _) _)
+        _ ≤ _ := (abs_add_le _ _).trans (add_le_add_left (abs_sub _ _) _)
     have t2 : |2 * a * u₁| ≤ 4 * B := by
       rw [abs_mul, abs_mul, abs_two]
       have := mul_le_mul ha b1 (abs_nonneg _) (by norm_num)

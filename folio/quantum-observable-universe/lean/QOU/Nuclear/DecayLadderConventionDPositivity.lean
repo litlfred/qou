@@ -96,6 +96,7 @@
        computations/qbeta/qbeta_d_frame_ladder_structure_probe.py
 -/
 
+import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.FieldSimp

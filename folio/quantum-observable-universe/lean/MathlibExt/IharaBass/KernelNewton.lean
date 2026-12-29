@@ -69,7 +69,7 @@ theorem Intertwines.sum {κ : Type*} (s : Finset κ) {f : κ → Module.End S (�
     {f' : κ → Module.End S' (ι → S')} (hf : ∀ k, Intertwines φ (f k) (f' k)) :
     Intertwines φ (∑ k ∈ s, f k) (∑ k ∈ s, f' k) := by
   intro x; funext i
-  simp only [Function.comp_apply, LinearMap.coeFn_sum, Finset.sum_apply, map_sum]
+  simp only [Function.comp_apply, LinearMap.sum_apply, Finset.sum_apply, map_sum]
   exact Finset.sum_congr rfl fun k _ => congrFun (hf k x) i
 
 theorem smul_pow_end {M : Type*} [AddCommGroup M] [Module S M] (c : S) (f : Module.End S M)
@@ -111,21 +111,16 @@ theorem trace_intertwines {S S' : Type*} [CommRing S] [CommRing S'] {φ : S →+
   rw [hs, h]; rfl
 
 set_option maxHeartbeats 1000000 in
-/-- **Newton's identities, as a congruence.** With `P = det(1 − uK)` in `R[u]`,
-`P′ + P · Σ_{k ≤ m} tr(K^{k+1}) u^k ≡ 0 (mod u^{m+1})`. -/
-theorem kernel_newton_dvd (b : ι → ι → R) (m : ℕ) :
-    (X : R[X]) ^ (m + 1) ∣
-      derivative (LinearMap.det (1 - (X : R[X]) • kerEnd fun i j => C (b i j))) +
+/-- **Newton's identities in a ring in which `u^{m+1} = 0`.** With `P = det(1 − uK)` in `R[u]`,
+`P′ + P · Σ_{k ≤ m} tr(K^{k+1}) u^k` goes to zero under `π : R[u] → B` if `π u ^ (m + 1) = 0`. -/
+theorem map_kernel_newton_eq_zero (b : ι → ι → R) (m : ℕ) {B : Type*} [CommRing B] (π : R[X] →+* B)
+    (hπX : π X ^ (m + 1) = 0) :
+    π (derivative (LinearMap.det (1 - (X : R[X]) • kerEnd fun i j => C (b i j))) +
         LinearMap.det (1 - (X : R[X]) • kerEnd fun i j => C (b i j)) *
-          ∑ k ∈ Finset.range (m + 1), (X : R[X]) ^ k * C (LinearMap.trace R (ι → R) (kerEnd b ^ (k + 1))) := by
+          ∑ k ∈ Finset.range (m + 1), (X : R[X]) ^ k * C (LinearMap.trace R (ι → R) (kerEnd b ^ (k + 1)))) = 0 := by
   set T1 := kerEnd (fun i j => C (b i j)) with hT1
   set P := LinearMap.det (1 - (X : R[X]) • T1) with hP
   set Sw := ∑ k ∈ Finset.range (m + 1), (X : R[X]) ^ k * C (LinearMap.trace R (ι → R) (kerEnd b ^ (k + 1))) with hSw
-  -- the truncation ring
-  set I : Ideal R[X] := Ideal.span {(X : R[X]) ^ (m + 1)} with hI
-  set π : R[X] →+* R[X] ⧸ I := Ideal.Quotient.mk I with hπ
-  have hπX : π X ^ (m + 1) = 0 := by
-    rw [← map_pow, hπ, Ideal.Quotient.eq_zero_iff_mem]; exact Ideal.subset_span rfl
   -- Taylor shift `u ↦ u + Y`, in `R[u][Y]`
   set φ1 : R[X] →+* R[X][X] := (compRingHom (X + C X)).comp (mapRingHom C) with hφ1
   have hφ1X : φ1 X = (X : R[X][X]) + C (X : R[X]) := by simp [hφ1]
@@ -154,12 +149,12 @@ theorem kernel_newton_dvd (b : ι → ι → R) (m : ℕ) :
   set d := LinearMap.det U1 with hd
   have hdU : LinearMap.det U2 = C d := det_intertwines hU
   -- reduce modulo `u^{m+1}`
-  set PI : R[X][X] →+* (R[X] ⧸ I)[X] := mapRingHom π with hPI
+  set PI : R[X][X] →+* B[X] := mapRingHom π with hPI
   have hPIC : PI (C X) = C (π X) := by simp [hPI]
   have hPIX : PI X = X := by simp [hPI]
   set T3 := kerEnd (fun i j => C (π (C (b i j)))) with hT3
   have i23 : Intertwines PI T2 T3 := intertwines_kerEnd fun i j => by simp [hPI]
-  set a3 : Module.End (R[X] ⧸ I)[X] (ι → (R[X] ⧸ I)[X]) := C (π X) • T3 with ha3
+  set a3 : Module.End B[X] (ι → B[X]) := C (π X) • T3 with ha3
   set U3 := ∑ k ∈ Finset.range (m + 1), a3 ^ k with hU3
   have hia : Intertwines PI a a3 := by
     have := i23.smul (C (X : R[X])); rwa [hPIC] at this
@@ -171,16 +166,16 @@ theorem kernel_newton_dvd (b : ι → ι → R) (m : ℕ) :
     rw [ha3, smul_pow_end, ← map_pow, hπX, map_zero]; simp
   -- the constant operator over `R[u]/(u^{m+1})`
   set Tq := kerEnd (fun i j => π (C (b i j))) with hTq
-  have iq3 : Intertwines (C : R[X] ⧸ I →+* (R[X] ⧸ I)[X]) Tq T3 := intertwines_kerEnd fun i j => rfl
+  have iq3 : Intertwines (C : B →+* B[X]) Tq T3 := intertwines_kerEnd fun i j => rfl
   have i1q : Intertwines π T1 Tq := intertwines_kerEnd fun i j => rfl
   have ibq : Intertwines (π.comp C) (kerEnd b) Tq := intertwines_kerEnd fun i j => rfl
   set Uq := ∑ k ∈ Finset.range (m + 1), (π X • Tq) ^ k with hUq
-  have hUq3 : Intertwines (C : R[X] ⧸ I →+* (R[X] ⧸ I)[X]) Uq U3 :=
+  have hUq3 : Intertwines (C : B →+* B[X]) Uq U3 :=
     Intertwines.sum _ fun k => (iq3.smul (π X)).pow k
-  have hg : Intertwines (C : R[X] ⧸ I →+* (R[X] ⧸ I)[X]) (-(Tq * Uq)) (-(T3 * U3)) :=
+  have hg : Intertwines (C : B →+* B[X]) (-(Tq * Uq)) (-(T3 * U3)) :=
     (iq3.mul hUq3).neg
   have hcoef := coeff_det_one_add_X_smul_one_of_intertwines hg
-  have htr : LinearMap.trace (R[X] ⧸ I) (ι → R[X] ⧸ I) (-(Tq * Uq)) = π (-Sw) := by
+  have htr : LinearMap.trace (B) (ι → B) (-(Tq * Uq)) = π (-Sw) := by
     rw [hUq, hSw, Finset.mul_sum, map_neg, map_sum, map_neg, map_sum]
     congr 1
     refine Finset.sum_congr rfl fun k _ => ?_
@@ -188,7 +183,7 @@ theorem kernel_newton_dvd (b : ι → ι → R) (m : ℕ) :
       map_mul π, map_pow π]
     rfl
   have key : PI (φ1 P * C d) =
-      LinearMap.det (1 + (X : (R[X] ⧸ I)[X]) • -(T3 * U3)) := by
+      LinearMap.det (1 + (X : B[X]) • -(T3 * U3)) := by
     rw [← h1, ← hdU, ← map_mul, h2, ← det_intertwines h3, ha3z, hPIX, smul_neg, sub_zero,
       sub_eq_add_neg]
   have hA : π (derivative P * d) = π (-Sw) := by
@@ -203,18 +198,26 @@ theorem kernel_newton_dvd (b : ι → ι → R) (m : ℕ) :
     have hz : (π X • Tq) ^ (m + 1) = 0 := by
       rw [smul_pow_end, hπX]
       refine LinearMap.ext fun y => funext fun i => ?_
-      show (0 : R[X] ⧸ I) * _ = 0
+      show (0 : B) * _ = 0
       exact zero_mul _
     have h := det_intertwines hi
     rw [hz, sub_zero, map_one] at h
     rw [hP, hd, ← map_mul, e, ← h]
-  have hfin : π (derivative P + P * Sw) = 0 := by
-    have e1 : π (derivative P) = π (derivative P * d) * π P := by
-      rw [← map_mul, mul_assoc, mul_comm d, map_mul (π) (derivative P), hPd, mul_one]
-    rw [map_add, map_mul, e1, hA, map_neg]
-    ring
+  have e1 : π (derivative P) = π (derivative P * d) * π P := by
+    rw [← map_mul, mul_assoc, mul_comm d, map_mul (π) (derivative P), hPd, mul_one]
+  rw [map_add, map_mul, e1, hA, map_neg]
+  ring
+
+/-- **Newton's identities, as a congruence.** With `P = det(1 − uK)` in `R[u]`,
+`P′ + P · Σ_{k ≤ m} tr(K^{k+1}) u^k ≡ 0 (mod u^{m+1})`. -/
+theorem kernel_newton_dvd (b : ι → ι → R) (m : ℕ) :
+    (X : R[X]) ^ (m + 1) ∣
+      derivative (LinearMap.det (1 - (X : R[X]) • kerEnd fun i j => C (b i j))) +
+        LinearMap.det (1 - (X : R[X]) • kerEnd fun i j => C (b i j)) *
+          ∑ k ∈ Finset.range (m + 1), (X : R[X]) ^ k * C (LinearMap.trace R (ι → R) (kerEnd b ^ (k + 1))) := by
   rw [← Ideal.mem_span_singleton, ← Ideal.Quotient.eq_zero_iff_mem]
-  exact hfin
+  refine map_kernel_newton_eq_zero b m (Ideal.Quotient.mk _) ?_
+  rw [← map_pow, Ideal.Quotient.eq_zero_iff_mem]; exact Ideal.subset_span rfl
 
 /-- **Newton's identities for `det(1 − uK)`**: `m c_m + Σ_{k < m} c_{m−(k+1)} tr(K^{k+1}) = 0`. -/
 theorem kernel_newton (b : ι → ι → R) (m : ℕ) :

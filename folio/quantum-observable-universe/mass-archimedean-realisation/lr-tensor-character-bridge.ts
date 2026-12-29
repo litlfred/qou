@@ -26,9 +26,9 @@ export default corollary({
     {
       kind: "status",
       date: "2026-12-09",
-      body: "Parabolic restriction of $H_n(q)$-characters along $H_{n_1}(q) \\otimes \\cdots \\otimes H_{n_k}(q)$ with iterated Littlewood–Richardson multiplicities is cited (`provedIn`) to Geck–Pfeiffer Ch. 7 / Ch. 9 and Macdonald Ch. I, §9; `lr_tensor_character_bridge` derives the displayed product-of-characters sum from the parabolic restriction identity.",
+      body: "Parabolic restriction of $H_n(q)$-characters along $H_{n_1}(q) \\otimes \\cdots \\otimes H_{n_k}(q)$ with iterated Littlewood–Richardson multiplicities is cited (`provedIn`) to Geck–Pfeiffer Ch. 7 / Ch. 9 and Macdonald Ch. I, §9; `QOU.SchurWeyl.CharTableRing.char_parabolic` proves the displayed product-of-characters sum from the parabolic restriction identity.",
     },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The Lean sibling takes the sum-over-copies as its hypothesis and derives the displayed form, so the two claims are kept apart." },
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `lr_tensor_character_bridge` derives the displayed Littlewood–Richardson factorisation from the assumed sum-over-copies decomposition of the tensor character (a class field); that decomposition, the restriction of $V_\\nu$ along the parabolic chain, is not formalised." },
+    { kind: "caveat", date: "2026-11-29", body: "Superseded 2026-12-29: the block now cites `char_parabolic`, which is proved and uses no such class field. The earlier note read: the Lean declaration `lr_tensor_character_bridge` derives the displayed Littlewood–Richardson factorisation from the assumed sum-over-copies decomposition of the tensor character (a class field); that decomposition, the restriction of $V_\\nu$ along the parabolic chain, is not formalised." },
   ],
 });

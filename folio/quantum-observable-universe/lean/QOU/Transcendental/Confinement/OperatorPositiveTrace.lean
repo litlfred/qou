@@ -36,7 +36,9 @@ theorem isPositiveTrace_opTrace : IsPositiveTrace ℝ (opTrace (V := V)) := by
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [ContinuousLinearMap.star_eq_adjoint]
     simp only [ContinuousLinearMap.coe_mul, ContinuousLinearMap.coe_coe]
-    rw [Function.comp_apply, ContinuousLinearMap.adjoint_inner_right,
+    rw [Module.End.mul_apply]
+    simp only [ContinuousLinearMap.coe_coe]
+    rw [ContinuousLinearMap.adjoint_inner_right,
       real_inner_self_eq_norm_sq]
   refine ⟨fun x y => ?_, fun r x => ?_, fun x y => ?_, fun x => ?_, fun x hx => ?_⟩
   · simp [opTrace, map_add]

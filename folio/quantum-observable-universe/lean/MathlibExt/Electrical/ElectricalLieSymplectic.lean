@@ -35,6 +35,8 @@ namespace MathlibExt.Electrical
 
 open ExpBraid
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 variable {k V : Type*} [CommRing k] [AddCommGroup V] [Module k V] {ω : LinearMap.BilinForm k V}
 
 /-! ## Symmetric operators -/

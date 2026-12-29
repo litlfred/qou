@@ -57,7 +57,7 @@ def numComponents {n : ℕ} (W : List (Letter n)) : ℕ := (componentLengths W).
 
 theorem sum_componentLengths {n : ℕ} (W : List (Letter n)) :
     (componentLengths W).sum = n := by
-  simpa using (strandPerm W).partition.parts_sum
+  simpa [componentLengths] using (strandPerm W).partition.parts_sum
 
 /-- **The period is the lcm of the component lengths.** -/
 theorem lcm_componentLengths {n : ℕ} (W : List (Letter n)) :

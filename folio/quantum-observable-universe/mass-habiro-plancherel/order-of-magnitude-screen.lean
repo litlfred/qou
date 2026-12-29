@@ -258,7 +258,7 @@ theorem mul_pow_lt_of_lt {B t z : K} (hz0 : 0 ≤ z) (hz1 : z ≤ 1)
 theorem mul_prod_lt_of_lt {ι : Type*} (s : Finset ι) (f : ι → K)
     (hf0 : ∀ i ∈ s, 0 ≤ f i) (hf1 : ∀ i ∈ s, f i ≤ 1)
     {B t : K} (hB : 0 ≤ B) (hBt : B < t) : B * ∏ i ∈ s, f i < t := by
-  have : ∏ i ∈ s, f i ≤ 1 := Finset.prod_le_one hf0 hf1
+  have : ∏ i ∈ s, f i ≤ 1 := Finset.prod_le_one₀ hf0 hf1
   calc B * ∏ i ∈ s, f i ≤ B * 1 := mul_le_mul_of_nonneg_left this hB
     _ = B := mul_one B
     _ < t := hBt

@@ -21,7 +21,7 @@ theorem Q_geodV_pos (p q : H3) (s : unitInterval) : 0 < Q (geodV p q s) := by
   have h1 := unitInterval.le_one s
   have hA := (causal_hyp p).smul (sub_nonneg.2 h1)
   have hB := (causal_hyp q).smul h0
-  rcases lt_or_le (s : ℝ) 1 with hs | hs
+  rcases lt_or_ge (s : ℝ) 1 with hs | hs
   · have := Q_add_ge hA hB
     rw [Q_smul, Q_hyp, mul_one] at this
     exact lt_of_lt_of_le (pow_pos (by linarith) 2) this

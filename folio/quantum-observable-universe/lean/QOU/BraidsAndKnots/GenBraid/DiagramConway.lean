@@ -205,7 +205,7 @@ theorem exists_isConway_laurent : ∃ (E : Type) (_ : CommRing E) (φ : ℤ[T;T�
     · rw [zpow_natCast, h1]
     · rw [zpow_neg, zpow_natCast, ← inv_pow, h2]
   have hz : (T 1 - T (-1) : ℤ[T;T⁻¹]) ≠ 0 := fun h0 => by
-    have h1 : (T 1 : ℤ[T;T⁻¹]) 1 - (T (-1) : ℤ[T;T⁻¹]) 1 = 0 := congrArg (fun f : ℤ →₀ ℤ => f 1) h0
+    have h1 : (T 1 : ℤ[T;T⁻¹]).coeff 1 - (T (-1) : ℤ[T;T⁻¹]).coeff 1 = 0 := congrArg (fun f : ℤ[T;T⁻¹] => f.coeff 1) h0
     rw [T_apply, T_apply, if_pos rfl, if_neg (by norm_num), sub_zero] at h1
     exact one_ne_zero h1
   set s : Eˣ := Units.map φ.toMonoidHom q with hs
@@ -225,16 +225,15 @@ theorem colourDet_eq_eval {R : Type*} [CommRing R] {v₀ : V} (h₀ : ∀ x, D.r
   suffices h : ∃ m : ℤ, D.colourDet (T 1 : ℤ[T;T⁻¹]) (T (-1)) v₀ Finset.univ ε =
       T m * P.eval₂ (Int.castRingHom ℤ[T;T⁻¹]) (T 1 - T (-1)) by
     obtain ⟨m, h⟩ := h
-    let ψ : ℤ[T;T⁻¹] →+* R[T;T⁻¹] := AddMonoidAlgebra.mapRangeRingHom ℤ (Int.castRingHom R)
+    let ψ : ℤ[T;T⁻¹] →+* R[T;T⁻¹] := AddMonoidAlgebra.mapRingHom ℤ (Int.castRingHom R)
     have hT : ∀ n : ℤ, ψ (T n) = T n := fun n =>
-      (AddMonoidAlgebra.mapRangeRingHom_single _ n 1).trans (by rw [map_one]; rfl)
+      (AddMonoidAlgebra.mapRingHom_single _ n 1).trans (by rw [map_one]; rfl)
     refine ⟨m, ?_⟩
     have h1 := congrArg ψ h
     rw [colourDet_map, map_mul, hT, hT, hT, Polynomial.hom_eval₂, map_sub, hT, hT] at h1
     rw [h1]; congr 2; exact RingHom.ext_int _ _
   obtain ⟨E, _, φ, s, F, hinj, hF, s1, s2, h2⟩ := exists_isConway_laurent
   have h1 := colourDet_eq (D := D) (isConwayState hF) h₀ Finset.univ ε
-  simp only at h1
   rw [stateLink_type hf hL, hP E s _ hF, s1, s2, ← colourDet_map, ← map_sub] at h1
   have h5 : P.eval₂ (Int.castRingHom E) (φ (T 1 - T (-1))) = φ (P.eval₂ (Int.castRingHom ℤ[T;T⁻¹]) (T 1 - T (-1))) := by
     rw [Polynomial.hom_eval₂]; congr 1; exact RingHom.ext_int _ _

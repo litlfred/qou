@@ -86,7 +86,7 @@ theorem exists_normalization_general_isom {x y : E} (hx : x ∈ upperH) (hy : y 
       show (c • u) 1 = c * u 1 from by rw [PiLp.smul_apply, smul_eq_mul],
       show (c • u) 2 = 0 from by rw [PiLp.smul_apply, smul_eq_mul, hu2, mul_zero],
       hR2, hRsqdef]
-    nlinarith [hu01]
+    linear_combination c ^ 2 * hu01
   have hAne : zpt (x 2) ≠ (c - R) • u := by
     intro h; have : (zpt (x 2)) 2 = ((c - R) • u) 2 := by rw [h]
     rw [zpt_height, hξ2] at this; exact (ne_of_gt hapos) this
@@ -99,9 +99,11 @@ theorem exists_normalization_general_isom {x y : E} (hx : x ∈ upperH) (hy : y 
       show (c • u) 0 = c * u 0 from by rw [PiLp.smul_apply, smul_eq_mul],
       show (c • u) 1 = c * u 1 from by rw [PiLp.smul_apply, smul_eq_mul],
       show (c • u) 2 = 0 from by rw [PiLp.smul_apply, smul_eq_mul, hu2, mul_zero],
-      hu0, hu1, hR2, hRsqdef]
-    field_simp
-    nlinarith [hu01, hd2, h2dc, sq_nonneg (y 0 - x 0), sq_nonneg (y 1 - x 1)]
+      hR2, hRsqdef]
+    have e0 : y 0 - x 0 = d * u 0 := by rw [hu0, mul_div_cancel₀ _ hdne]
+    have e1 : y 1 - x 1 = d * u 1 := by rw [hu1, mul_div_cancel₀ _ hdne]
+    rw [e0, e1]
+    linear_combination (d - c) ^ 2 * hu01 + hd2 - h2dc
   have hBne : y + b1 ≠ (c - R) • u := by
     intro h; have : (y + b1) 2 = ((c - R) • u) 2 := by rw [h]
     rw [hBeq2, hξ2] at this; exact (ne_of_gt hbpos) this

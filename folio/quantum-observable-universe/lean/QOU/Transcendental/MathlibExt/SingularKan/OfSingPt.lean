@@ -24,7 +24,7 @@ instance : Subsingleton (simplex.{u} 0) :=
     (eq_bary t fun i j => by rw [Fin.subsingleton_one.elim i j]).symm⟩
 
 /-- The vertex of the singular simplicial set given by a point. -/
-def singVertex {Y : TopCat.{u}} (y : Y) : (toSSet.obj Y) _⦋0⦌ := mkSing (.const _ y)
+noncomputable def singVertex {Y : TopCat.{u}} (y : Y) : (toSSet.obj Y) _⦋0⦌ := mkSing (.const _ y)
 
 theorem ofSing_pt {Y : TopCat.{u}} (y : Y) (n : ℕ) (t : simplex.{u} n) :
     ofSing (pt (singVertex y) n) t = y := rfl

@@ -122,7 +122,7 @@ theorem isUnit_iff_of_norm {δ : K} {u : AetherExt K δ} {N : K}
     obtain ⟨w, hw⟩ := h.exists_right_inv
     have := congrArg AetherExt.fst hw
     simp [ofBase] at this
-    exact isUnit_of_mul_eq_one _ _ this
+    exact IsUnit.of_mul_eq_one _ this
   · intro h
     exact isUnit_of_mul_isUnit_left (hN ▸ h.map (ofBase K δ))
 
@@ -303,7 +303,7 @@ def IsExpansion (A C G : R⟦X⟧) : Prop := G * C = A
 exactly one expansion `t⁻¹ G`, and its residue is `A(0) v`. -/
 theorem simple_pole (A C : R⟦X⟧) (v : R) (hv : constantCoeff C * v = 1) :
     ∃ G, IsExpansion A C G ∧ res G = constantCoeff A * v ∧ ∀ G', IsExpansion A C G' → G' = G := by
-  have hC : IsUnit C := isUnit_iff_constantCoeff.mpr (isUnit_of_mul_eq_one _ _ hv)
+  have hC : IsUnit C := isUnit_iff_constantCoeff.mpr (IsUnit.of_mul_eq_one _ hv)
   obtain ⟨D, hD⟩ := hC.exists_right_inv
   have hc : constantCoeff D = v := by
     have h := congrArg (constantCoeff (R := R)) hD

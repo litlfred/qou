@@ -4,6 +4,9 @@ import MathlibExt.DGBimodule.GradedGrowth
 import MathlibExt.DGBimodule.GradedLift
 import Mathlib.Order.Zorn
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The torsion part of a graded injective module is injective
 

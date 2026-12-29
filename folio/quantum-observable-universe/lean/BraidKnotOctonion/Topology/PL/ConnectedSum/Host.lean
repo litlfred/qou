@@ -265,7 +265,7 @@ theorem carries_delta_iff {M : PolygonalLink ℝ E} {M₁ : ArcClass E} (h : IsD
   have hab' : (a, b) ∈ N'.dedges := by rw [h.eq]; exact Or.inl ⟨hab, hne⟩
   have hc : IsClosed (othersCarrier N a b ∪ (convexHull ℝ {c, d, e} ∪ othersCarrier N' a b)) :=
     (isClosed_othersCarrier N a b).union
-      ((((finite_singleton e).insert d).insert c).isCompact_convexHull.isClosed.union
+      (((((finite_singleton e).insert d).insert c).isCompact_convexHull (𝕜 := ℝ)).isClosed.union
         (isClosed_othersCarrier N' a b))
   obtain ⟨δ, hδ, hd⟩ := exists_ball_point hc (z := z) (by
     rintro (h1 | h1 | h1)

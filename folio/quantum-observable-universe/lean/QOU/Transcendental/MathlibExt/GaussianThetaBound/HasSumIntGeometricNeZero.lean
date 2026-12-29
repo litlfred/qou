@@ -53,7 +53,7 @@ theorem hasSum_int_geometric_ne_zero {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1) :
   have h := HasSum.of_nat_of_neg
     (f := fun m : ℤ => if m = 0 then (0 : ℝ) else q ^ m.natAbs) hpos hneg
   have hz : (fun m : ℤ => if m = 0 then (0 : ℝ) else q ^ m.natAbs) 0 = 0 := by simp
-  rw [hz] at h
+  rw [if_pos rfl] at h
   have hval : ((1 - q)⁻¹ - 1) + ((1 - q)⁻¹ - 1) - (0 : ℝ) = 2 * q / (1 - q) := by
     field_simp
     ring

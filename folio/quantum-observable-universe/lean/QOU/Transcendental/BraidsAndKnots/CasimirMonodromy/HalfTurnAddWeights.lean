@@ -30,7 +30,7 @@ variable (D : BraidedResidues m A) (κ : ℂ) {w : Fin (m + 1) → A}
 /-- The transport of the shifted connection is the transport of the original one times the
 exponential of the logarithms. -/
 theorem halfTurn_addWeights (h : D.Weights w) (j : Fin m) :
-    (((D.addWeights h).cocycle κ).halfTurn j : A) = NormedSpace.exp ℂ
+    (((D.addWeights h).cocycle κ).halfTurn j : A) = NormedSpace.exp
       (logSum κ w (basePt (adjSwap j)) - logSum κ w (basePt 1)) * (D.cocycle κ).halfTurn j := by
   obtain ⟨U, hU⟩ := exists_isFundSol (continuousOn_coeffOf κ D.fourT j)
   set v : Fin (m + 1) × Fin (m + 1) → A := fun p => w p.1 + w p.2 with hv
@@ -42,7 +42,7 @@ theorem halfTurn_addWeights (h : D.Weights w) (j : Fin m) :
       logSum κ w (genPath j t) - logSum κ w (genPath j 0) := fun t => by
     simp only [logSum, ← Finset.sum_sub_distrib, hc, hv, sub_smul]
   have hT : IsTransport (kzFormOf (D.addWeights h).Ω κ) (genPath j) (genPath' j)
-      (fun t => NormedSpace.exp ℂ (∑ p, c p t • v p) * U t) := by
+      (fun t => NormedSpace.exp (∑ p, c p t • v p) * U t) := by
     refine ⟨by simp [hc, hU.1], fun t ht => ?_⟩
     have hd := hasDerivWithinAt_exp_sum Finset.univ v hvv (c := c) (I := Icc 0 1) (t := t)
       (c' := fun p => κ * dlogPair (genPath j t) (genPath' j t) p.1 p.2) fun p =>
@@ -56,9 +56,9 @@ theorem halfTurn_addWeights (h : D.Weights w) (j : Fin m) :
       simp only [General.kzOpOf, addWeights, smul_add, Finset.sum_add_distrib, Finset.smul_sum,
         smul_smul, hv]
       abel
-    have hcomm : Commute (NormedSpace.exp ℂ (∑ p, c p t • v p))
+    have hcomm : Commute (NormedSpace.exp (∑ p, c p t • v p))
         (kzFormOf D.Ω κ (genPath j t) (genPath' j t)) := by
-      refine Commute.exp_left ℂ (Commute.sum_left _ _ _ fun p _ => Commute.smul_left ?_ _)
+      refine Commute.exp_left (Commute.sum_left _ _ _ fun p _ => Commute.smul_left ?_ _)
       rw [kzFormOf_apply]
       exact (Commute.sum_right _ _ _ fun a _ => Commute.sum_right _ _ _ fun b _ =>
         ((h.res p.1 a b).add_left (h.res p.2 a b)).smul_right _).smul_right _

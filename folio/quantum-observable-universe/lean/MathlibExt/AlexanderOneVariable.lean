@@ -105,7 +105,7 @@ theorem char_map {ι : Type*} (c : ι → Sˣ) (g : FreeGroup ι) :
 theorem fox_map {ι : Type*} [DecidableEq ι] (c : ι → Sˣ) (g : FreeGroup ι) (j : ι) :
     fox (fun i => Units.map φ.toMonoidHom (c i)) g j = φ (fox c g j) := by
   induction g using FreeGroup.induction_on with
-  | C1 => simp [fox_one]
+  | one => simp [fox_one]
   | of i => by_cases h : j = i <;> simp [fox_of, h]
   | inv_of i h =>
     simp only [fox_inv, Pi.neg_apply, Pi.smul_apply, Units.smul_def, smul_eq_mul, h, char_map, map_neg, map_mul,

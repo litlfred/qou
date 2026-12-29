@@ -88,9 +88,9 @@ instance : CompactSpace (SU V) := by
       ext A
       constructor
       · rintro ⟨U, rfl⟩
-        exact ⟨unitary.mem_iff.1 U.1.2, U.2⟩
+        exact ⟨Unitary.mem_iff.1 U.1.2, U.2⟩
       · rintro ⟨h, hd⟩
-        exact ⟨⟨⟨A, unitary.mem_iff.2 h⟩, hd⟩, rfl⟩
+        exact ⟨⟨⟨A, Unitary.mem_iff.2 h⟩, hd⟩, rfl⟩
     rw [this]
     exact ((isClosed_eq (continuous_star.mul continuous_id) continuous_const).inter
       (isClosed_eq (continuous_id.mul continuous_star) continuous_const)).inter
@@ -98,7 +98,7 @@ instance : CompactSpace (SU V) := by
   · rintro _ ⟨U, rfl⟩
     rw [mem_closedBall_zero_iff]
     exact ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by
-      rw [one_mul]; exact (unitary.norm_map U.1 v).le
+      rw [one_mul]; exact (Unitary.norm_map U.1 v).le
 
 /-- The real part of the trace. -/
 noncomputable def reTr (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
@@ -121,7 +121,7 @@ noncomputable def centre (h3 : Module.finrank ℂ V = 3) :
       hω.norm'_eq_one (by norm_num)]
     simp
   have hu : ∀ n : ℕ, (ω ^ n) • (1 : V →L[ℂ] V) ∈ unitary (V →L[ℂ] V) := fun n => by
-    rw [unitary.mem_iff, star_smul, star_one, smul_mul_smul_comm, smul_mul_smul_comm, mul_one]
+    rw [Unitary.mem_iff, star_smul, star_one, smul_mul_smul_comm, smul_mul_smul_comm, mul_one]
     change ((starRingEnd ℂ) (ω ^ n) * ω ^ n) • (1 : V →L[ℂ] V) = 1 ∧
       (ω ^ n * (starRingEnd ℂ) (ω ^ n)) • (1 : V →L[ℂ] V) = 1
     rw [mul_comm (ω ^ n), hn, one_smul]

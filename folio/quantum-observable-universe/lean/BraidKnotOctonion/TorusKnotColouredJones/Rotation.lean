@@ -135,7 +135,7 @@ theorem const_of_shift {n t : ℕ} (hc : t.Coprime (n + 1)) {f : Fin (n + 1) →
     | zero => intro j; rw [zero_mul, zero_smul, sub_zero]
     | succ m ih => intro j; rw [Nat.succ_mul, add_smul, ← sub_sub, ← ih j]; exact congrFun h _
   obtain ⟨m, hm⟩ : ∃ m : ℕ, m * t ≡ 1 [MOD n + 1 + 1] := by
-    obtain ⟨m, hm⟩ := Nat.exists_mul_emod_eq_one_of_coprime hc (by omega)
+    obtain ⟨m, -, hm⟩ := Nat.exists_mul_mod_eq_one_of_coprime hc (by omega)
     exact ⟨m, by rw [mul_comm, Nat.ModEq, hm, Nat.mod_eq_of_lt (by omega)]⟩
   have h2 : (m * t) • (1 : Fin (n + 1 + 1)) = 1 := by
     have e : ∀ x : ℕ, x • (1 : Fin (n + 1 + 1)) = (x % (n + 1 + 1)) • 1 := fun x => by
@@ -158,7 +158,9 @@ def wts (g : ι → ℤ) : (n : ℕ) → Strand ι n → ℤ
 theorem wts_eq (g : ι → ℤ) : ∀ (n : ℕ) (w : Strand ι n), wts g n w = ∑ j, g (stE n w j)
   | 0, _ => rfl
   | n + 1, (w, x) => by
-    rw [Fin.sum_univ_castSucc, stE_last, wts, wts_eq g n]
+    rw [Fin.sum_univ_castSucc, stE_last]
+    change wts g n w + g x = _
+    rw [wts_eq g n]
     congr 1
     exact sum_congr rfl fun j _ => by rw [stE_castSucc]
 

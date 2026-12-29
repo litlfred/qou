@@ -72,7 +72,7 @@ horizontal coordinates `0`, so it is `(0,0,·)` — the value `zpt ((·) 2)`.  L
 `zAxis` membership be fed to the z-axis uniqueness lemma, which is stated in terms
 of `zpt`. -/
 theorem zAxisPt_eq {v : E} (h : v ∈ zAxis) : v = zpt (v 2) := by
-  funext i
+  ext i
   fin_cases i
   · show v 0 = zpt (v 2) 0; rw [h.1, zpt_coord0]
   · show v 1 = zpt (v 2) 1; rw [h.2.1, zpt_coord1]

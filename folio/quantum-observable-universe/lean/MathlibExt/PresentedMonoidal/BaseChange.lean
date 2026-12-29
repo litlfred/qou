@@ -22,26 +22,26 @@ variable {R : Type*} [CommRing R] {A : Type*} {σ : Signature A}
 variable (K : Type*) [CommRing K] [Algebra R K]
 
 /-- Extension of scalars on combinations of strings. -/
-def scal : PA R σ →+* PA K σ := MonoidAlgebra.mapRangeRingHom _ (algebraMap R K)
+def scal : PA R σ →+* PA K σ := MonoidAlgebra.mapRingHom _ (algebraMap R K)
 
 theorem scal_single (m : FreeMonoid (Step σ)) (r : R) :
-    scal K (Finsupp.single m r : PA R σ) = Finsupp.single m (algebraMap R K r) :=
-  MonoidAlgebra.mapRangeRingHom_single _ _ _
+    scal K (MonoidAlgebra.single m r : PA R σ) = MonoidAlgebra.single m (algebraMap R K r) :=
+  MonoidAlgebra.mapRingHom_single _ _ _
 
 theorem scal_pth (π : List (Step σ)) : scal K (pth π : PA R σ) = pth π := by
   rw [pth, scal_single, map_one]; rfl
 
 theorem scal_smul (r : R) (f : PA R σ) : scal K (r • f) = algebraMap R K r • scal K f := by
-  induction f using Finsupp.induction_linear with
+  induction f using MonoidAlgebra.induction_linear with
   | zero => simp
   | add f g hf hg => rw [smul_add, map_add, hf, hg, map_add, smul_add]
   | single m c =>
-    rw [Finsupp.smul_single, scal_single, scal_single, Finsupp.smul_single, smul_eq_mul, map_mul]
+    rw [MonoidAlgebra.smul_single, scal_single, scal_single, MonoidAlgebra.smul_single, smul_eq_mul, map_mul]
     rfl
 
 theorem scal_whiskA (a b : List A) (f : PA R σ) :
     scal K (whiskA a b f) = whiskA a b (scal K f) := by
-  induction f using Finsupp.induction_linear with
+  induction f using MonoidAlgebra.induction_linear with
   | zero => simp
   | add f g hf hg => simp only [map_add, hf, hg]
   | single m c => rw [whiskA_single, scal_single, scal_single, whiskA_single]
@@ -66,17 +66,20 @@ def Relations.scal (P : Relations R σ) : Relations K σ where
 variable {K}
 
 /-- A linear retraction, coefficient by coefficient. -/
-def retr (r : K →ₗ[R] R) : PA K σ →ₗ[R] PA R σ := Finsupp.mapRange.linearMap r
+def retr (r : K →ₗ[R] R) : PA K σ →ₗ[R] PA R σ :=
+  (MonoidAlgebra.coeffLinearEquiv R).symm.toLinearMap ∘ₗ Finsupp.mapRange.linearMap r ∘ₗ
+    (MonoidAlgebra.coeffLinearEquiv R).toLinearMap
 
 theorem retr_smul_scal (r : K →ₗ[R] R) (c : K) (f : PA R σ) :
     retr r (c • scal K f) = r c • f := by
-  induction f using Finsupp.induction_linear with
+  induction f using MonoidAlgebra.induction_linear with
   | zero => simp
   | add f g hf hg => rw [map_add, smul_add, map_add, hf, hg, smul_add]
   | single m d =>
-    rw [scal_single, Finsupp.smul_single, Finsupp.smul_single]
-    refine (Finsupp.mapRange_single (f := r) (hf := map_zero r)).trans ?_
+    rw [scal_single, MonoidAlgebra.smul_single, MonoidAlgebra.smul_single]
+    refine (congrArg MonoidAlgebra.ofCoeff (Finsupp.mapRange_single (f := r) (hf := map_zero r))).trans ?_
     rw [smul_eq_mul, smul_eq_mul, mul_comm c, ← Algebra.smul_def, map_smul, smul_eq_mul, mul_comm]
+    rfl
 
 /-- **Descent of relations** along an extension of scalars with a linear retraction. -/
 theorem mem_rels_of_scal (r : K →ₗ[R] R) (hr : r 1 = 1) {P : Relations R σ} {x y : List A}

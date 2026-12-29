@@ -79,7 +79,7 @@ theorem d_altH : ∀ {n : ℕ} (c : C R X (n + 1)), d R X (n + 1) (altH R X (n +
     have h0 : d R X (n + 1) (alt R X (n + 1 + 1) (single s 1) - (n + 1 + 1).factorial • single s 1 -
         (n + 1 + 1) • altH R X (n + 1) (d R X (n + 1) (single s 1))) = 0 := by
       rw [map_sub, map_sub, map_nsmul, map_nsmul, ih, d_d, map_zero, smul_zero, sub_zero, d_alt,
-        Nat.factorial_succ (n + 1), mul_smul, ← smul_sub, ← smul_sub, sub_self, smul_zero]
+        Nat.factorial_succ (n + 1), mul_smul, nsmul_sub, sub_self]
     rw [altH_single, d_K, h0, map_zero, sub_zero]
 
 /-- The homotopy commutes with maps of points. -/

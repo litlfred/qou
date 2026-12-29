@@ -73,7 +73,7 @@ theorem bohr_radius_of_dirac (m c ħ α u : K) (hħ : IsUnit ħ) (hc : IsUnit c)
     m * α * c * bohrRadius (u * c ^ 2 * ħ ^ 2) (α * ħ * c) 1 = ħ
       ∧ 2 * bohrLevel (u * c ^ 2 * ħ ^ 2) (α * ħ * c) 1 = -α ^ 2 * m * c ^ 2 := by
   have hτ : IsUnit (u * c ^ 2 * ħ ^ 2) :=
-    ((isUnit_of_mul_eq_one u _ hu).mul (hc.pow 2)).mul (hħ.pow 2)
+    ((IsUnit.of_mul_eq_one (a := u) _ hu).mul (hc.pow 2)).mul (hħ.pow 2)
   have hκ : IsUnit (α * ħ * c) := (hα.mul hħ).mul hc
   have h := bohr_physical_reading (bohrScaleHypotheses_of_dirac m c ħ α u hħ hu) h2 hτ hκ
   exact ⟨h.2, h.1⟩

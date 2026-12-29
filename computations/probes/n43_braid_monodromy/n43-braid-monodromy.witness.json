@@ -1,4 +1,5 @@
 {
+ "scriptFile": "n43_braid_monodromy_probe.py",
  "l=1": {
   "eigenvalues": {
    "s**4": 4,

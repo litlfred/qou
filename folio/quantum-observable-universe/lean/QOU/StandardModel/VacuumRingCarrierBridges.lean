@@ -146,17 +146,7 @@ open Polynomial HeckeRelationsFromBraiding in
 /-- **The coordinate-pair aether ring is `AdjoinRoot (X² − δX + 1)`.** -/
 noncomputable def aetherExtEquivQuadExt (δ : K) :
     T2VacuumAetherHypothesisStrata.AetherExt K δ ≃+* QuadExt δ :=
-  RingEquiv.ofHomInv (aetherExtToQuadExt δ) (quadExtToAetherExt δ)
-    (by
-      ext u
-      · simp [aetherExtToQuadExt, quadExtToAetherExt,
-          T2VacuumAetherHypothesisStrata.AetherExt.liftAetherExt,
-          T2VacuumAetherHypothesisStrata.AetherExt.ofBase,
-          T2VacuumAetherHypothesisStrata.AetherExt.qRoot, AdjoinRoot.algebraMap_eq]
-      · simp [aetherExtToQuadExt, quadExtToAetherExt,
-          T2VacuumAetherHypothesisStrata.AetherExt.liftAetherExt,
-          T2VacuumAetherHypothesisStrata.AetherExt.ofBase,
-          T2VacuumAetherHypothesisStrata.AetherExt.qRoot, AdjoinRoot.algebraMap_eq])
+  RingEquiv.ofRingHom (aetherExtToQuadExt δ) (quadExtToAetherExt δ)
     (by
       apply Ideal.Quotient.ringHom_ext
       apply Polynomial.ringHom_ext
@@ -170,6 +160,16 @@ noncomputable def aetherExtEquivQuadExt (δ : K) :
           = AdjoinRoot.mk _ X
         simp [aetherExtToQuadExt, quadExtToAetherExt,
           T2VacuumAetherHypothesisStrata.AetherExt.liftAetherExt,
+          T2VacuumAetherHypothesisStrata.AetherExt.qRoot, AdjoinRoot.algebraMap_eq])
+    (by
+      ext u
+      · simp [aetherExtToQuadExt, quadExtToAetherExt,
+          T2VacuumAetherHypothesisStrata.AetherExt.liftAetherExt,
+          T2VacuumAetherHypothesisStrata.AetherExt.ofBase,
+          T2VacuumAetherHypothesisStrata.AetherExt.qRoot, AdjoinRoot.algebraMap_eq]
+      · simp [aetherExtToQuadExt, quadExtToAetherExt,
+          T2VacuumAetherHypothesisStrata.AetherExt.liftAetherExt,
+          T2VacuumAetherHypothesisStrata.AetherExt.ofBase,
           T2VacuumAetherHypothesisStrata.AetherExt.qRoot, AdjoinRoot.algebraMap_eq])
 
 end QOU.StandardModel.VacuumRingCarrierBridges

@@ -1,4 +1,5 @@
 {
+ "scriptFile": "probe.py",
  "description": "Conditional comparison column: production binding with bond share 1 on every A<=4 edge (cap3Strand occupancy at degree <= 3, unpolarised pair weight); scored rows and the bulk 1/2 unchanged",
  "row_id": "binding_light_full_bond_share",
  "prereg": "PREREGISTRATION.md",

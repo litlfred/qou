@@ -59,7 +59,7 @@ theorem one_sub_prod_le_sum {f : ℕ → ℚ} (h0 : ∀ k, 0 ≤ f k) (h1 : ∀ 
   | succ m hm ih =>
     rw [Finset.prod_Ico_succ_top hm, Finset.sum_Ico_succ_top hm]
     have hP0 : 0 ≤ ∏ k ∈ Ico n m, f k := Finset.prod_nonneg fun k _ => h0 k
-    have hP1 : ∏ k ∈ Ico n m, f k ≤ 1 := Finset.prod_le_one (fun k _ => h0 k) fun k _ => h1 k
+    have hP1 : ∏ k ∈ Ico n m, f k ≤ 1 := Finset.prod_le_one₀ (fun k _ => h0 k) fun k _ => h1 k
     nlinarith [h0 m, h1 m]
 
 /-! ## The factors and partial products -/
@@ -123,7 +123,7 @@ theorem P_nonneg {a : ℚ} (h0 : 0 < q) (h1 : q < 1) (ha0 : 0 ≤ a) (haq : a �
 
 theorem P_le_one {a : ℚ} (h0 : 0 < q) (h1 : q < 1) (ha0 : 0 ≤ a) (haq : a ≤ q) (n : ℕ) :
     P q a n ≤ 1 :=
-  Finset.prod_le_one (fun k _ => fac_nonneg h0 h1 ha0 haq k) fun k _ => fac_le_one h0 h1 ha0 haq k
+  Finset.prod_le_one₀ (fun k _ => fac_nonneg h0 h1 ha0 haq k) fun k _ => fac_le_one h0 h1 ha0 haq k
 
 theorem abs_P_sub_le {a : ℚ} (h0 : 0 < q) (h1 : q < 1) (ha0 : 0 ≤ a) (haq : a ≤ q) {n m : ℕ}
     (hnm : n ≤ m) : |P q a m - P q a n| ≤ gRate q n := by
@@ -132,7 +132,7 @@ theorem abs_P_sub_le {a : ℚ} (h0 : 0 < q) (h1 : q < 1) (ha0 : 0 ≤ a) (haq : 
   set T := ∏ k ∈ Ico n m, fac q a k
   have hT0 : 0 ≤ T := Finset.prod_nonneg fun k _ => fac_nonneg h0 h1 ha0 haq k
   have hT1 : T ≤ 1 :=
-    Finset.prod_le_one (fun k _ => fac_nonneg h0 h1 ha0 haq k) fun k _ => fac_le_one h0 h1 ha0 haq k
+    Finset.prod_le_one₀ (fun k _ => fac_nonneg h0 h1 ha0 haq k) fun k _ => fac_le_one h0 h1 ha0 haq k
   have hP0 := P_nonneg h0 h1 ha0 haq n
   have hP1 := P_le_one h0 h1 ha0 haq n
   have hq : 0 < 1 - q := by linarith

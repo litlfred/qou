@@ -25,6 +25,8 @@ import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Data.Fintype.Card
 import Mathlib.Tactic.DeriveFintype
 
+set_option backward.isDefEq.respectTransparency false
+
 namespace QOU.BraidsAndKnots
 
 /-- Predicate: `q : R` is a root of unity in `R` (used to state the

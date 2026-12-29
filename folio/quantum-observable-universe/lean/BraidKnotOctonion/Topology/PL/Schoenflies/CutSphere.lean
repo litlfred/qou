@@ -4,7 +4,7 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.Topology.PL.Schoenflies.ClosedCut
 import BraidKnotOctonion.Topology.PL.Schoenflies.GlueDisc
-import Mathlib.Analysis.NormedSpace.HahnBanach.Separation
+import Mathlib.Analysis.LocallyConvex.Separation
 
 set_option autoImplicit false
 
@@ -40,7 +40,7 @@ lemma exists_tri_of_openSegment (Q : Triangles S) {X : Finset S} {x y : Fin 3 �
     by_cases hx : x ∈ convexHull ℝ (Set.range (Q.P u))
     · exact ⟨0, 0, fun h => absurd hx h⟩
     · obtain ⟨g, c, h1, h2⟩ := geometric_hahn_banach_point_closed (convex_convexHull ℝ (Set.range (Q.P u)))
-        ((Set.finite_range (Q.P u)).isCompact_convexHull).isClosed hx
+        ((Set.finite_range (Q.P u)).isCompact_convexHull ℝ).isClosed hx
       exact ⟨g, c, fun _ => ⟨h1, h2⟩⟩
   choose g c hg using hsep
   let ρ : S → ℝ := fun u => if g u x < c u then (c u - g u x) / (|g u y - g u x| + 1) else 1
@@ -313,7 +313,7 @@ structure IsCut (φ : (Fin 3 → ℝ) →ₗ[ℝ] ℝ) (c : ℝ) (X Y D : Set (F
 
 omit [Fintype S] [DecidableEq S] in
 lemma isClosed_area (Q : Triangles S) (X : Finset S) : IsClosed (area ℝ Q.P X) :=
-  X.finite_toSet.isClosed_biUnion fun u _ => ((Set.finite_range (Q.P u)).isCompact_convexHull).isClosed
+  X.finite_toSet.isClosed_biUnion fun u _ => ((Set.finite_range (Q.P u)).isCompact_convexHull ℝ).isClosed
 
 /-- **Cutting a sphere along a plane.** A plane that meets a triangulated sphere and contains none of its
 vertices cuts off a disc: there are two spheres `X ∪ D` and `Y ∪ D`, and if both are standard then so is

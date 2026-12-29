@@ -73,7 +73,7 @@ theorem contentSum_eq_finset (l : List ℕ) :
 
 /-- **Column form of `contentSum`** (via `cell_fubini`): the row-indexed cell sum equals the
 column-indexed one, `Σ_i Σ_{j<λ_i} c(i,j) = Σ_j Σ_{i<colLen j} c(i,j)`. -/
-theorem contentSum_col (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+theorem contentSum_col (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
     contentSum l = ∑ j ∈ Finset.range (l.headD 0),
       ∑ i ∈ Finset.range (colLen l j), cellContent i j := by
   rw [contentSum_eq_finset]
@@ -94,7 +94,7 @@ theorem contentSum_conj_col (l : List ℕ) :
 (`cellContent_transpose_neg`: `c(r,c) = − c(c,r)`); the two column forms above index the *same* cell
 set, so the sum negates.  This is the signed companion of the corpus's `sumSqContents_conj` (squared,
 invariant), and the general statement behind the single `conjugate_two_content_flip` instance. -/
-theorem contentSum_conj (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+theorem contentSum_conj (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
     contentSum (conj l) = - contentSum l := by
   rw [contentSum_conj_col l, contentSum_col l hl, ← Finset.sum_neg_distrib]
   apply Finset.sum_congr rfl
@@ -107,7 +107,7 @@ theorem contentSum_conj (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
 
 /-- **`C2` on the canonical `Partition.conjugate`.**  Bridge `contentSum_conj` (stated on the merged
 `conj`) to the `QPartitionCombinatorics` conjugate via `conjugate_eq_conj`. -/
-theorem contentSum_conjugate (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+theorem contentSum_conjugate (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
     contentSum (Partition.conjugate l) = - contentSum l := by
   rw [conjugate_eq_conj l hl]; exact contentSum_conj l hl
 
@@ -125,7 +125,7 @@ def theta (q : R) (l : List ℕ) : R := q ^ (contentSum l)
 The transpose negates the content sum (`contentSum_conjugate`), and `q^{−c(λ)} = (q^{c(λ)})⁻¹`
 (`zpow_neg`, valid in any `GroupWithZero`).  Complements the `S`-matrix's `qDim_conj`
 (`d_q(λ') = d_q(λ)`): the `S`-datum is transpose-INVARIANT, the `T`-datum transpose-INVERTS. -/
-theorem theta_conjugate (q : R) (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+theorem theta_conjugate (q : R) (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
     theta q (Partition.conjugate l) = (theta q l)⁻¹ := by
   unfold theta
   rw [contentSum_conjugate l hl, zpow_neg]
@@ -184,7 +184,7 @@ the content flip).  Mirrors `heckeVerlindeData`, but needs **no** `1 < q` hypoth
 the algebraic half of the modular data.  Given the (owner-gated) category identification, this is the
 `T`-matrix of the keystone MTC, alongside `heckeVerlindeData`'s `S`-matrix. -/
 def heckeTwistData (q : R) (P : Finset (List ℕ))
-    (hsorted : ∀ l ∈ P, l.Sorted (· ≥ ·))
+    (hsorted : ∀ l ∈ P, l.Pairwise (· ≥ ·))
     (hconj : ∀ l ∈ P, Partition.conjugate l ∈ P) :
     ModularTwistData R where
   Part := List ℕ

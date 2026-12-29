@@ -98,7 +98,7 @@ theorem isHigherDerivation_iff {m : ℕ∞} {D : ℕ → B →+ R} :
       rw [hA i hi this, zero_mul]
     · exact fun h => absurd (mem_antidiagonal.2 (zero_add k)) h
   · rintro ⟨h1, hL, hs, hb⟩
-    have hz : ((0 : ℕ) : ℕ∞) ≤ m := by simp
+    have hz : ((0 : ℕ) : ℕ∞) ≤ m := by first | simp | exact zero_le | exact bot_le | (rw [Nat.cast_zero]; exact zero_le)
     refine ⟨⟨AlgHom.mk ⟨⟨⟨D 0, h1⟩, fun x y => ?_⟩, map_zero _, map_add _⟩ fun a => ?_,
       fun _ => rfl⟩, fun i hi hm a => ?_, hL, hb⟩
     · simpa using hL 0 hz x y
