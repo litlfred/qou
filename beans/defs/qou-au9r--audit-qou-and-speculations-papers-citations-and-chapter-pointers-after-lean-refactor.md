@@ -2,7 +2,7 @@
 # qou-au9r
 $schema: bean/1.0.0
 title: 'Audit the QOU and Speculations papers: citations right, and each relevant section points to its library chapters'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -29,3 +29,6 @@ Done when:
   `folio/lean-electrical-networks/chapter-NN-*.md`;
 - the sixteen citation keys the Electrical Networks volume still lacks are added (listed in qou
   commits 4661444691 and 3822988433).
+
+## 2026-12-29 10:3xZ claimed (part)
+Thread "Drain work items on epics" (session_01VQDpPgC7vfZYWKm3GpA2b3). Unblocked: qou #21091 merged 09:29Z. Item 3 done in PR litlfred/qou#21526 (16 references). Items 1 (citation round-trip QA of both papers) and 2 (section pointers to library chapters) are next; item 2 changes paper text, so it needs an owner card before a PR.
