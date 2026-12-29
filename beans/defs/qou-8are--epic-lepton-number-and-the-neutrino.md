@@ -9,7 +9,7 @@ tags:
     - sm-8fold-open
     - stability
 created_at: 2026-12-04T15:55:00Z
-updated_at: 2026-12-25T14:10:00Z
+updated_at: 2026-12-29T17:30:00Z
 parent: qou-0uga
 targets:
     - 'def:neutrino-knot'
@@ -31,3 +31,10 @@ Rules: no empirical values in formal proofs; no fitting; literature first; axiom
 
 - 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Moved under qou-0uga.
 - 2026-12-25 (S4 thread): PR #15493 (merged) adds `NeutrinoCPSelfConjugacy.lean`. Fork found: def:antiparticle dualising (T₃,B,Y) fixes ν^c (Majorana allowed); dualising the Λ•K⁵ label S↦Sᶜ (prop:even-strand-generation) makes L a CP-odd weight (Dirac unless B−L breaks). Owner card (weights vs label) open; Carl's 2026-12-18 'Hecke H2, keep Majorana' presupposes weights. Block inconsistencies in rem:lepton-number-categorical-properties (e⁺ row, ν = K_{0_1} vs ruled σ₁, '−1' prose) still on main 2026-12-25. Notes: /mnt/project-files/n12-electroweak-attack-2026-12-18/followon-lepton-number-qou-8are.md.
+- 2026-12-29 (thread "Prove the neutrino is its own antiparticle", owner tap 16:54Z; no PR, no page or axiom change). Branch `claude/neutrino-from-strands-2026-12-29` (4a38121063, stacked on `claude/standard-model-axioms-2026-12-29`): Lean `QOU/StandardModel/NeutrinoFromStrands.lean` (compiles, no sorry; not yet imported in `QOU.lean`) and `docs/audits/2026-12-29-neutrino-from-strands.md`.
+  - [x] By S1 the right-handed neutrino is ∅, so it is its own antiparticle and a Majorana term is allowed. The doublet is not self-dual. S0 excludes the hidden label. The coefficient may be any scalar, 0 (Dirac) included.
+  - [x] Given S0 and S1 the clause added to N34 (PR 20374) is a theorem. Not edited.
+  - [x] Volume I axioms alone do not exclude the label: the universal frame sees it, and A ⊗ R[M] passes N0 to W3 (by hand).
+  - [x] M_R is not fixed by the axioms.
+  - [ ] Owner decision: put the result and the neutrino definition (section 7 of the audit note) on a page, or not. Next step after that: import in `QOU.lean`, blocks, PR once the axioms branch has landed.
+  - [ ] Lean model with V, W and L together (`qou-sm3a`).
