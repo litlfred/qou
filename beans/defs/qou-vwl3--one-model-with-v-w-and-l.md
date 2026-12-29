@@ -13,16 +13,16 @@ parent: qou-x2v3
 
 **Asked by** the owner, "Both A and B", 2026-12-29T18:05:47Z.
 
-**Done (by hand, not in Lean).** All comodules of `O_q(SU(2)) ⊗ O_q(SU(3)) ⊗ Q[z, 1/z]` at `q = 64`, with charges `m`, `n` crossing by `2^(mn)`, satisfy Time, Frame, N0, N2, W0 to W3, S0, S1 and S2. N1 depends on its reading.
+**Done (by hand, not in Lean).** All comodules of `O_q(SU(2)) ⊗ O_q(SU(3)) ⊗ Q[z, 1/z]` at `q = 64`, with charges `m`, `n` crossing by `2^(mn)`, satisfy Time, Frame, N0, N2, W0 to W3, S0, S1 and S2. N1 holds as the owner settled it (rulings below).
 
 **Rulings (owner's taps).** "Each fundamental strand", 2026-12-29T18:17:00Z: N1 speaks about each fundamental strand `Y`, `Ad(Y) = ker(ev)`. "Keep it", 18:18:45Z: also though the weight model of `prop:quantum-observable-universe-exists` then fails N1. The pages are written on `claude/strands-of-degree-k-2026-12-29`, not here.
 
 **Done in Lean.** `MathlibExt/HiddenCharge.lean` on branch `claude/model-v-w-l-2026-12-29`: `noHiddenCharge_iff`, `noHiddenCharge_of_scalars`, `stateOfLine_spec`, `stateOfLine_ne_unit`. PR #21576, merged into main 2026-12-29T18:51Z, opened on the owner's tap of 18:23:48Z. The same tap pauses the open items below until the owner says continue.
 
 **State at handover (2026-12-29T20:20Z).** Paused, and handed to the next agent on the owner's word ("agent taking over. stand down", 20:18:48Z).
-- In main: `MathlibExt/HiddenCharge.lean` (PR #21576). Nothing is left unpushed.
+- In main: `MathlibExt/HiddenCharge.lean` (PR #21576). Since then it moved to `MathlibContrib.CategoryTheory.HiddenCharge` in litlfred/mathlib4, and the old name re-exports it. Nothing is left unpushed.
 - Not proved in Lean: the joint model with `V`, `W` and `L`. It is a hand check only, copied below.
-- The page text of the new N1 and the Lean for N0, N1, N2 on a fundamental strand are in PR #21572, not here.
+- The page text of the new N1 came with PR #21572, also merged.
 - **Next step, when the owner says continue:** item 2 below, the crossing form of `O_q(SL_3)`.
 
 **Open.**
