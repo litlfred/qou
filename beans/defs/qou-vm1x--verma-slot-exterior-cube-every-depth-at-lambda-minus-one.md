@@ -57,3 +57,6 @@ Next routes:
   - At depth 5, the factor q⁶+q⁵−q⁴−q³−q²+q+1 (real root ≈ 1.5560) gives Λ³_σ M(−1) ≠ 0 (exact mod p, 3 primes). Depth 7 has further roots ≈ 1.4452 and 1.6635.
   - Corrected statement: vanishing at every depth holds iff q ∉ Z, a countable set of algebraic numbers.
   - OPEN item: is q₀ ∉ Z? The block is nonzero at q₀ for depths ≤ 23 (numerical, 60 digits). Settling it depends on the arithmetic nature of q₀.
+
+## 2026-12-29 status
+Carl tapped "Paper and Lean PR" (08:00Z). PR #21499 (stacked on #20405, ready): prop:verma-cube-lambda-minus-one, proof, remark on fixed-q exceptions. Lean: AskeyWilsonTridiagonal (tridiagonality), QRacahJacobiData (q-Racah data solve both AW recursions, reflection symmetry, recurrence uniqueness). Two independent reviews, all fixes applied, verdict recorded. Main (Lean 4.35) merged into #20394, #20405, #21499; all Lean compiles on 4.35; gates pass. Open: q₀ ∉ Z (exact full rank to depth 23 at the 16-digit value). Next: merge manager lands #20405 then #21499.
