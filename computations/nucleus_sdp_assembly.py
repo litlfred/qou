@@ -31,6 +31,7 @@ Design notes:
 from __future__ import annotations
 
 import json
+from fractions import Fraction
 import math
 from dataclasses import dataclass
 from pathlib import Path
@@ -79,6 +80,26 @@ def pkey(part) -> str:
     return "(" + inner + ("," if len(part) == 1 else "") + ")"
 
 
+
+def _to_exact(v):
+    """One entry at its own precision: str / Fraction / int / mpf -> mpf, float stays float."""
+    if isinstance(v, float) or isinstance(v, np.floating):
+        return float(v)
+    import mpmath
+    if isinstance(v, Fraction):
+        return mpmath.mpf(v.numerator) / v.denominator
+    return mpmath.mpf(v)
+
+
+def _exact_array(a) -> np.ndarray:
+    """Array whose entries keep their precision. All-float input gives a float64
+    array, as before; any mpf / str / Fraction entry gives an object array of mpf."""
+    arr = np.asarray(a, dtype=object)
+    flat = arr.reshape(-1)
+    if all(isinstance(x, (float, np.floating)) for x in flat):
+        return arr.astype(float)
+    return np.vectorize(_to_exact, otypes=[object])(arr) if arr.size else arr
+
 @dataclass
 class CostGram:
     """Real per-nucleus SDP cost + Frobenius Gram, assembled from y_λ and χ^λ."""
@@ -120,16 +141,18 @@ def cost_gram_from_arrays(
     `nucleus_real_sdp.load_cost`. `build_cost_gram` is the dict-based front
     that delegates here.
     """
-    y = np.asarray(y, dtype=float)
-    chi_v = np.asarray(chi, dtype=float)
+    # Keep each entry at its own precision: a float64 cast here capped every
+    # downstream LP/SDP at ~1e-16 (bean qou-lpf6). Float inputs stay float.
+    y = _exact_array(y)
+    chi_v = _exact_array(chi)
     dims_list = [int(d) for d in dims]
     if n is not None:
         assert sum(d * d for d in dims_list) == math.factorial(n), (
             f"irrep dims do not close to {n}!"
         )
     t = y * chi_v
-    frob_diag = y * np.array(dims_list, dtype=float)
-    tr_M = float(t.sum())
+    frob_diag = y * np.array(dims_list, dtype=object if y.dtype == object else float)
+    tr_M = t.sum()
     if tr_M_check is not None:
         rel = abs(tr_M - tr_M_check) / abs(tr_M_check)
         assert rel < 1e-9, f"tr_M mismatch vs witness: {rel:.2e}"
@@ -158,8 +181,8 @@ def build_cost_gram(
     keys = list(y_lambda.keys())
     parts = [parse_partition(k) for k in keys]
     dims = [dim_specht(p) for p in parts]
-    y = np.array([y_lambda[k] for k in keys], dtype=float)
-    chi_v = np.array([chi[k] for k in keys], dtype=float)
+    y = [y_lambda[k] for k in keys]
+    chi_v = [chi[k] for k in keys]
     return cost_gram_from_arrays(keys, parts, dims, y, chi_v, n=n, tr_M_check=tr_M_check)
 
 
@@ -168,8 +191,8 @@ def solve_real_sdp_arrays(t, G, n_target: float) -> dict:
     the canonical dual-emitting entry point. Returns `{'lp': ..., 'sdp': ...}`
     with primal + dual + gap (AGENTS.md §LP/SDP duals — always emit BOTH)."""
     solve_lp, solve_sdp = _solver()
-    t = np.asarray(t, dtype=float)
-    G = np.asarray(G, dtype=float)
+    t = _exact_array(t)
+    G = _exact_array(G)
     lp = solve_lp(t, G, n_target)
     sdp = solve_sdp(t, G, n_target)
     return {"lp": lp.to_dict(), "sdp": sdp.to_dict()}
@@ -200,7 +223,7 @@ def tr_M_from_cache(
     def _collect(o):
         if isinstance(o, dict):
             if o.get("partition") and "y_at_q0_50dps" in o and sum(o["partition"]) == n:
-                y_nu[pkey(o["partition"])] = float(o["y_at_q0_50dps"])
+                y_nu[pkey(o["partition"])] = _to_exact(o["y_at_q0_50dps"])
             for v in o.values():
                 _collect(v)
         elif isinstance(o, list):

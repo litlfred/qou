@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T22:11:55.451157+00:00",
-  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+  "computedAt": "2026-12-29T09:52:13.762420+00:00",
+  "commitSha": "a6d8f4f46743f567b8b08f77e36a5992a30b0e90",
   "assertions": [
     {
       "name": "lr_convolution_validated_two_ways",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "phase-b-lr-branching-constraint",
   "scriptFile": "phase_b_lr_branching_constraint_probe.py",
   "scriptHash": "52497e80cffd",
-  "scriptCommitSha": "1709294dd4aedb17893f6127348e6fb87bb3384f",
+  "scriptCommitSha": "de7bdedfde59fcffd04e6a9af6f60e08b01d5481",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -81,7 +81,10 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "cvxpy": "absent"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -243,14 +246,14 @@
         "n": 15,
         "blocks": 176,
         "lr_entries": 2659,
-        "build_s": "0.097"
+        "build_s": "0.061"
       },
       {
         "A": 6,
         "n": 18,
         "blocks": 385,
         "lr_entries": 7646,
-        "build_s": "0.295"
+        "build_s": "0.251"
       }
     ],
     "ordering_independence_max_deviation": "8.882e-15",

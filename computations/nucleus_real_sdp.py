@@ -42,6 +42,7 @@ import json
 import math
 from pathlib import Path
 
+import mpmath as mp
 import numpy as np
 
 HERE = Path(__file__).parent
@@ -53,6 +54,9 @@ sys.path.insert(0, str(HERE.parent.parent / "tools" / "pyhecke" / "python"))
 from pyhecke.lp_dual_solver import solve_operator_selection_lp  # noqa: E402
 from murnaghan_nakayama import dim_specht  # noqa: E402
 from nucleus_sdp_assembly import cost_gram_from_arrays  # noqa: E402
+from _precision import set_compute_dps, fmt as _fmt  # noqa: E402
+
+set_compute_dps()
 
 # ── Nucleus registry ────────────────────────────────────────────────────
 # A nucleus is (Z, N); strand count n = 3·A = 3·(Z+N). The cost has two
@@ -98,6 +102,10 @@ def sanitize_nan(val):
         return [sanitize_nan(x) for x in val]
     if isinstance(val, float) and not math.isfinite(val):
         return None
+    if isinstance(val, mp.mpf):
+        # Kept a JSON number for existing readers; the full-precision value
+        # rides alongside as a `<key>_str` field (bean qou-lpf6).
+        return float(val)
     return val
 
 
@@ -117,7 +125,7 @@ def extract_chi(data: dict) -> dict[tuple, float]:
     nuclei drop in without a per-atom loader branch.
     """
     if "chi_lambda_beta_D_at_q0" in data:
-        return {_norm(k): float(v) for k, v in data["chi_lambda_beta_D_at_q0"].items()}
+        return {_norm(k): mp.mpf(v) for k, v in data["chi_lambda_beta_D_at_q0"].items()}
     for container in ("by_partition", "per_partition_chi_lambda", "per_partition"):
         if container in data and isinstance(data[container], list):
             out = {}
@@ -126,7 +134,7 @@ def extract_chi(data: dict) -> dict[tuple, float]:
                 # chi field name varies across schemas
                 for ck in ("chi_lambda", "chi_lambda_he4", "chi", "chi_lambda_at_q0"):
                     if ck in e:
-                        out[p] = float(e[ck])
+                        out[p] = mp.mpf(e[ck])
                         break
             if out:
                 return out
@@ -145,13 +153,13 @@ def resolve_y_lambda(parts: list[tuple], n: int, chi_data: dict) -> dict[tuple, 
     """
     # (1) inline
     if "y_lambda_at_q0" in chi_data:
-        ydict = {_norm(k): float(v) for k, v in chi_data["y_lambda_at_q0"].items()}
+        ydict = {_norm(k): mp.mpf(v) for k, v in chi_data["y_lambda_at_q0"].items()}
         if all(p in ydict for p in parts):
             return ydict
     for container in ("by_partition", "per_partition"):
         if container in chi_data and isinstance(chi_data[container], list) \
                 and all("y_lambda" in e for e in chi_data[container]):
-            ydict = {_norm(e["partition"]): float(e["y_lambda"])
+            ydict = {_norm(e["partition"]): mp.mpf(e["y_lambda"])
                      for e in chi_data[container]}
             if all(p in ydict for p in parts):
                 return ydict
@@ -161,7 +169,7 @@ def resolve_y_lambda(parts: list[tuple], n: int, chi_data: dict) -> dict[tuple, 
         wdata = json.loads((HERE / src).read_text())
         wdata = wdata.get("data", wdata)
         wlist = wdata.get("per_partition", [])
-        ydict = {_norm(e["partition"]): float(e["y_lambda"]) for e in wlist}
+        ydict = {_norm(e["partition"]): mp.mpf(e["y_lambda"]) for e in wlist}
         if all(p in ydict for p in parts):
             return ydict
     raise KeyError(
@@ -182,8 +190,8 @@ def load_cost(atom: str):
     parts = sorted(chi_map.keys(), key=lambda p: (-sum(p), p))
     y_map = resolve_y_lambda(parts, n, data)
 
-    chi = np.array([chi_map[p] for p in parts])
-    y = np.array([y_map[p] for p in parts])
+    chi = np.array([chi_map[p] for p in parts], dtype=object)
+    y = np.array([y_map[p] for p in parts], dtype=object)
     dims = [dim_specht(p) for p in parts]
 
     # full table = all p(n) partitions present?  (completeness, not the old
@@ -254,7 +262,7 @@ def main() -> int:
     pos_keys = [keys[i] for i in pos]
     t_pos = t[pos]
     G_pos = np.diag(frob_diag[pos])
-    n_target_pos = float(t_pos.sum())
+    n_target_pos = t_pos.sum()
     # Pinned, not `auto`: `auto` picks clarabel-MPFR or scipy-f64 by whether
     # the Rust binary happens to be built, so the same script yields different
     # numbers on different boxes. Bean `qou/ftuv`.
@@ -284,6 +292,7 @@ def main() -> int:
             "partial_character_table": meta["partial"],
             "conjugates_all_present": conjugates_present,
             "tr_M": tr_M,
+            "tr_M_str": _fmt(tr_M),
             # bar-fold symmetry
             "negative_norm_blocks": [keys[i] for i, g in enumerate(frob_diag) if g < 0],
             "self_conjugate_blocks": self_conj,
@@ -294,6 +303,7 @@ def main() -> int:
             # bounded subspace solve (primal + dual)
             "positive_norm_subspace_solve": {
                 "n_target": n_target_pos,
+                "n_target_str": _fmt(n_target_pos),
                 "bounded": bounded,
                 "strong_duality_holds": bounded,
                 "active_blocks": active,
