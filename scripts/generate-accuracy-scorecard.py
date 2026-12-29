@@ -6205,7 +6205,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Electroweak Cartan neutral-current projection $\\sin^2\\theta_W$ | "
             f"$\\sin^2\\theta_W(0) = 3/8 = {_fmt_fixed(s2w_0, 5)}$ on post-$\\tau$ module trace $\\operatorname{{tr}}_R$ | "
             f"$\\sin^2\\theta_W(M_Z)_{{\\overline{{\\mathrm{{MS}}}}}} = {_fmt_fixed(s2w_mz, 5)} ± {_fmt_fixed(s2w_unc, 5)}$ (PDG 2024) | "
-            f"Unification boundary `0.375` vs $M_Z$ `0.23122` (RG shift $-{_fmt_fixed(s2w_shift, 5)}$) | "
+            f"Unification boundary `0.375` vs $M_Z$ `0.23129` (RG shift $-{_fmt_fixed(s2w_shift, 5)}$) | "
             f"{_st('ew_cartan_sin2tw_boundary')} ($\\sin^2\\theta_W(0)=3/8$ boundary), continuous pull {_ag('ew_cartan_sin2tw_boundary', None)}; **Potential Prediction (Open: the threshold $M_R$/$M_U$ is not derived)**. One-loop running from $3/8$ at each candidate period gives $\\sin^2\\theta_W(M_Z)$: {s2w_cand_txt}; `selected = none` |"
         ),
     ]
@@ -6989,7 +6989,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| Coupled 3-stage $M_{{H_2}}^{{(k_H=2)}} + M_{{4C}}^{{(k_U=7)}} + M_R^{{(k_R=14)}}$ $\\sin^2\\theta_W$, $\\overline{{m}}_b$ & $\\sqrt{{\\Delta m_{{31}}^2}}$ | ${_fmt_fixed(cb_s2w, 6)}$; ${_fmt_fixed(cb_mb, 4)}\\;\\mathrm{{GeV}}$; ${_fmt_fixed(cb_dm, 2)}\\;\\mathrm{{meV}}$ | "
-            f"$0.23122$; $4.183\\;\\mathrm{{GeV}}$; $50.13\\;\\mathrm{{meV}}${_src('pdg2024')} | $-0.13\\%$; $-0.17\\%$ ($1.0\\sigma$); $+2.24\\%$ | "
+            f"$0.23129$; $4.183\\;\\mathrm{{GeV}}$; $50.13\\;\\mathrm{{meV}}${_src('pdg2024')} | $-0.13\\%$; $-0.17\\%$ ($1.0\\sigma$); $+2.24\\%$ | "
             # Owner card 2026-12-26 22:48Z ("Free integer, scan 1 to k_R"): k_H = 2 is a display row, not
             # a selected rung (label only, numbers unchanged).
             f"display row $k_H = 2$ of the free named integer $1 \\le k_H \\le k_R$, not selected ([second-doublet rung remark](#rem:second-doublet-rung-not-fixed)); {_ref('conditional', 'conditional')} on [two-stage-weinberg-chiral-threshold-rg](#ident:two-stage-weinberg-chiral-threshold-rg), [miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture](#conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture) | {_agree(None, cb_mb_pull)} |"

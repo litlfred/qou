@@ -40,6 +40,9 @@ identities and predictions formalized in
      PDG `125.20 ± 0.11 GeV` window under the parameter-free 1-loop / Bring zero-mode factors.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import os
 import sys
@@ -101,8 +104,8 @@ def main() -> None:
     v_exp = mpf(1) / mp.sqrt(mp.sqrt(mpf(2)) * G_F_exp)
     v_sig = v_exp * G_F_sig / (mpf(2) * G_F_exp)
 
-    m_Z_exp = mpf("91.1876")            # GeV (PDG 2024)
-    m_Z_sig = mpf("0.0021")             # GeV (23.0 ppm)
+    m_Z_exp = mpf(_NI.str("M_Z_GEV_PDG2024"))            # GeV (PDG 2024)
+    m_Z_sig = mpf(_NI.uncertainty("M_Z_GEV_PDG2024"))             # GeV (21.9 ppm)
     m_W_exp = mpf("80.3692")            # GeV (PDG 2024 world average)
     m_W_sig = mpf("0.0133")             # GeV (165.5 ppm)
     m_H_exp = mpf("125.20")             # GeV (PDG 2024)

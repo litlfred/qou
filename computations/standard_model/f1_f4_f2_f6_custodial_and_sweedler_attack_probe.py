@@ -20,6 +20,9 @@ F-Table Deep Frontier Attack #10 (`F1`, `F4`, `F2`, `F6`):
 Zero fitted parameters (`fitted_parameters = 0`, `selected = "none"`, `q0Anchor = "proton"`).
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import argparse
 import os
@@ -70,9 +73,9 @@ COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, Any] = {
     "pdg2024_G_F_unc_GeV_m2": "6e-12",
     "pdg2024_m_H_GeV": "125.20",
     "pdg2024_m_H_unc_GeV": "0.11",
-    "pdg2024_M_Z_GeV": "91.1876",
+    "pdg2024_M_Z_GeV": _NI.str("M_Z_GEV_PDG2024"),
     "pdg2024_alpha_em_inv_MZ": "127.951",
-    "pdg2024_sin2_theta_W_MZ": "0.23122",
+    "pdg2024_sin2_theta_W_MZ": _NI.str("SIN2_THETA_W_MSBAR_PDG2024"),
     "pdg2024_alpha_s_MZ": "0.1180",
     "bnl_e871_KL_mue_M4C_conservative_GeV": "1.5e6",
     "valencia_willenbrock_e871_M4C_GeV": "2.35e6",
