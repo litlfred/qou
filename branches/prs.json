@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T18:53:49Z",
- "generatedBy": "preview-index.yml run 52590150884",
+ "generatedAt": "2026-12-29T18:56:57Z",
+ "generatedBy": "preview-index.yml run 52590311396",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,50 @@
   }
  },
  "prs": [
+  {
+   "number": 21510,
+   "title": "Clear the 10 self-stale witnesses blocking the accuracy check",
+   "stage": "owner",
+   "labels": [
+    "needs-owner-merge"
+   ],
+   "head": "89834dc4a624246548c7dcff9bae52b7b0a75c26",
+   "branch": "claude/project-thread-7rdrue",
+   "updatedAt": "2026-12-29T18:56:01Z",
+   "createdAt": "2026-12-29T08:59:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21585,
+   "title": "beans: qou-nurv, tick the merged neutrino page fixes",
+   "stage": "ready",
+   "labels": [],
+   "head": "c1e7d3812c2b03b3aa9bb3227f63e5e8c7de3666",
+   "branch": "claude/bean-nurv-fixes-merged-2026-12-29",
+   "updatedAt": "2026-12-29T18:54:57Z",
+   "createdAt": "2026-12-29T18:54:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXpgmgSzZ3qTmyTuZkfY4Nm"
+   }
+  },
+  {
+   "number": 21584,
+   "title": "ACCURACY.md: restate \u00a71b and \u00a75.1 on the production arm",
+   "stage": "ready",
+   "labels": [],
+   "head": "6d7d07379680faa8d82dd3591f04f5487dcbc366",
+   "branch": "claude/project-thread-rap0if",
+   "updatedAt": "2026-12-29T18:54:07Z",
+   "createdAt": "2026-12-29T18:54:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWVVctRyQ186mBj669KMSmh"
+   }
+  },
   {
    "number": 21572,
    "title": "Three Noether axioms and strands of degree k",
@@ -559,20 +603,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
    }
-  },
-  {
-   "number": 21510,
-   "title": "Clear the 10 self-stale witnesses blocking the accuracy check",
-   "stage": "owner",
-   "labels": [
-    "needs-owner-merge"
-   ],
-   "head": "ae280b5ed44ffe015ce56fdff71e92e10132373c",
-   "branch": "claude/project-thread-7rdrue",
-   "updatedAt": "2026-12-29T10:09:35Z",
-   "createdAt": "2026-12-29T08:59:08Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 20394,
