@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "caveat", date: "2026-12-29", body: "Statement restated to what the Lean `orbit_sum_all_depths` proves: an integral domain with a primitive $N$-th root of unity and an arbitrary $N$-dilation-invariant linear evaluation `DirichletEval`, quantified over $N$. The real Clausen-series form, previously the statement, now follows it as the motivating specialisation, which the narrative proof carries out (RT-3 rank 3, owner card 2026-12-29; bean qou-da6d)." },
     {
       kind: "note",
       date: "2026-12-07",
@@ -17,7 +18,7 @@ export default proposition({
   label: "prop:cyclotomic-orbit-sum-all-depths",
   uses: ["prop:jonquiere-cyclotomic-tate-rationality", "prop:cyclotomic-cl3-orbit-sum-general"],
   title:
-    "General orbit-sum at every depth: $\\sum_k \\mathrm{Cl}_n(2\\pi k/N) = (N^{1-n} - 1)\\zeta(n)$ for $n$ odd, $0$ for $n$ even",
+    "Orbit sum at every depth for an $N$-dilation-invariant evaluation: $(N^{1-n} - 1)\\,Z(n)$ for $n$ odd, $0$ for $n$ even",
   lean: {
     ref: "qou:QOU.BraidKnot.CyclotomicOrbitSumAllDepths.orbit_sum_all_depths",
     validation: "not_checked",

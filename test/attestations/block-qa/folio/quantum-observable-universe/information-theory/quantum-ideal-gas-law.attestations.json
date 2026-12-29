@@ -139,6 +139,22 @@
         "reviewed_at": "2026-12-09T23:26:55.863Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "Verified 1-to-1 against QOU.Information.IdealGasSiteCounting.pV_eq_NT, freeEnergy_scaling, and freeGas_anomaly_iff (QOU/Transcendental/Information/IdealGasFreeEnergy.lean:48,67,80, sorry-free): site-counting free energy satisfies F(U2) - F(U1) = -NT(log U2 - log U1), -x F\\x27(x) = NT, and zero anomaly on the free knot gas."
+      },
+      {
+        "field_hash": {
+          "md": "785810a71f0b",
+          "ts": "cae17888beed",
+          "lean": "789fe134777c",
+          "lean_statement": "7ef538e6d148"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae3284ad9381e27d718eedbad7366880e45e0604",
+        "notes": "Statement and narrative match SiteCountPowerLaw.lean (coeff_X_mul_derivative, eq_natCast_of_coeff_ne_zero, power_law, correction_natCast, free_gas); edited blocks now link the obstruction and keep the correction conjectural."
       }
     ],
     "proof-statement-integrity": [

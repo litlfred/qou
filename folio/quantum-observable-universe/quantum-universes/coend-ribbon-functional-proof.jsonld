@@ -12,13 +12,14 @@
   ],
   "label": "prf:coend-ribbon-functional",
   "kind": "proof",
-  "title": "Proof of the ribbon twist as a cocentral functional",
+  "title": "Proof of the time operator as a cocentral functional",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-coend-ribbon-functional"
   ],
   "cites": [
     "references/kassel1995"
   ],
+  "leanRef": "qou:QOU.CoendRibbon.coend_ribbon_functional_every_item",
   "text": "coend-ribbon-functional-proof.md",
   "provenance": "authored"
 }

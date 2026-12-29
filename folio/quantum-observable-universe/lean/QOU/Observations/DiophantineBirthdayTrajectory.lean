@@ -454,8 +454,8 @@ open SurrealField in
 5. given Thue–Siegel–Roth (`RothExponent`, a hypothesis), `LiouvilleWith 3` fails on every
    algebraic irrational and holds on `liouvilleNumber 2`. -/
 theorem diophantine_birthday_trajectory (K : Type*) [BirthdayField K] :
-    (∀ a b : ℝ, birthday (ofReal a : K) = birthday (ofReal b : K) →
-      ∀ P : Ordinal → Prop, P (birthday (ofReal a : K)) ↔ P (birthday (ofReal b : K))) ∧
+    (∀ a b : ℝ, birthday (ofReal (K := K) a) = birthday (ofReal (K := K) b) →
+      ∀ P : Ordinal → Prop, P (birthday (ofReal (K := K) a)) ↔ P (birthday (ofReal (K := K) b))) ∧
     (∀ (p x : ℝ) (r : ℚ), LiouvilleWith p (x + r) ↔ LiouvilleWith p x) ∧
     (∃ x y : ℝ, LiouvilleWith 2 x ∧ ¬ LiouvilleWith 2 y) ∧
     (∀ x : ℝ, (∀ p : ℝ, LiouvilleWith p x) → Transcendental ℤ x) ∧

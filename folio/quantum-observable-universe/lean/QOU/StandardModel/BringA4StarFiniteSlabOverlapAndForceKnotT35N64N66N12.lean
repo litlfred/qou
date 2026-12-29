@@ -10,6 +10,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 set_option autoImplicit false
 
@@ -103,23 +104,6 @@ def slabOverlapDirac {A : Type*} [Ring A] (Γ S : A) : A :=
 def slabOverlapDiracMinus {A : Type*} [Ring A] (Γ S : A) : A :=
   1 - Γ * S
 
-/-- Helper: deduce `0 < qi` and `qi < 1` from `q * qi = 1` and `1 < q` in `[IsStrictOrderedRing R]`. -/
-lemma unit_inv_pos_lt_one {R : Type*} [CommRing R] [LinearOrder R]
-    [IsStrictOrderedRing R] {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) :
-    0 < qi ∧ qi < 1 := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hqipos : 0 < qi := by
-    by_contra hle
-    push_neg at hle
-    have hmul : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hq] at hmul
-    exact not_lt_of_ge hmul zero_lt_one
-  have hqilt1 : qi < 1 := by
-    have hpos : 0 < (q - 1) * qi := mul_pos (sub_pos.mpr hq1) hqipos
-    have hexp : (q - 1) * qi = 1 - qi := by linear_combination hq
-    linarith
-  exact ⟨hqipos, hqilt1⟩
-
 /-- Helper: `a^k < 1` for `0 ≤ a`, `a < 1`, and `1 ≤ k` over any `[IsStrictOrderedRing R]`. -/
 lemma pow_lt_one_ordered {R : Type*} [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] {a : R} (ha0 : 0 ≤ a) (ha1 : a < 1) :
@@ -153,7 +137,7 @@ theorem finite_slab_mobius_reflection_residual_and_strict_decay
         4 * qi ^ (2 * Ls) * (1 - qi ^ 2) * (1 - qi ^ (4 * Ls + 2)) ∧
       clearedSlabResidual qi (Ls + 1) * (slabDen qi Ls) ^ 2 <
         clearedSlabResidual qi Ls * (slabDen qi (Ls + 1)) ^ 2 := by
-  obtain ⟨hqipos, hqilt1⟩ := unit_inv_pos_lt_one hq hq1
+  obtain ⟨hqipos, hqilt1⟩ := UnitGtOneDichotomy.pos_and_lt_one hq hq1
   have hid : ∀ m : ℕ, clearedSlabResidual qi m = 4 * qi ^ (2 * m) := by
     intro m
     unfold clearedSlabResidual slabDen slabNum

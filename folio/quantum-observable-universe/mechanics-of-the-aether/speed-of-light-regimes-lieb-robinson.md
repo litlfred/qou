@@ -27,8 +27,8 @@ coupling strength $q^{-1}$.
 **Physical meaning.**
 In each discrete $f_q$-iteration:
 
-* The Reeb flow advances the fibre phase by $\hbar_q$ (temporal
- information: one tick of the internal clock).
+* The Reeb flow advances the fibre phase by $\hbar_q$ of a circuit
+ (temporal information: one step of the step count).
 * The $q$-connection correlates the current fibre with adjacent
  fibres at coupling $q^{-1}$ (spatial information: one step of
  horizontal propagation).
@@ -70,7 +70,8 @@ coupling) emerges. This is the Newtonian limit. To recover finite
 $c$ in SI units, one rescales by the :refterm[Planck time]{#planck-time}
 $t_P^{\mathrm{SI}} = \sqrt{\hbar G / c_{\mathrm{SI}}^5}$, which
 absorbs the divergence into the ratio of human-scale seconds to
-Reeb ticks.
+Reeb ticks. This is the gravitational Planck time in seconds, which is
+not the count $t_P(q)$.
 
 **Connection to the :refterm[contact affine chart]{#contact-affine-chart}.**
 The light cone of an affine chart
@@ -103,7 +104,7 @@ units of base-manifold distance.
 
 | Result | Bound | QOU analog |
 | ------------------------ | --------------------------------------- | --------------------------------------------------------- |
-| Margolus--Levitin (1998) | $\leq 2E/\pi\hbar$ ops/sec | $n_R(q) = 1/\hbar_q$ ops per Planck time |
-| Bremermann (1962) | $\leq mc^2/h$ bits/sec/kg | $\mathfrak{B}(q) = q\eta_q / (q-1)^2$ bits per Planck time |
+| Margolus--Levitin (1998) | $\leq 2E/\pi\hbar$ ops/sec | $n_R(q) = 1/\hbar_q$ steps per circuit |
+| Bremermann (1962) | $\leq mc^2/h$ bits/sec/kg | $\mathfrak{B}(q) = q\eta_q / (q-1)^2$ bits per circuit |
 | Bekenstein (1981) | $S \leq 2\pi RE / \hbar c$ | Fibre entropy $\leq \eta_q$ per operation |
 | Pawlowski (2009) | No-signaling from information causality | Lieb--Robinson decay outside $\lvert Z\rvert = c_q$ cone |

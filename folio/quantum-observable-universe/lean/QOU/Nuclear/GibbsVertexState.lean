@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Ring.Basic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
+import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
@@ -325,7 +326,7 @@ theorem block_factor_eq_product_times_correction (q qi si t2 t3 : R) (h2 : 2 * t
     + (-(q ^ 2 + 1 + qi ^ 2) * t3 * qi ^ 2 * (4 * t2 ^ 2) * (1 + (q + qi) * si)) * hsi
 
 /-- **Conjecture (flat classical limit of the weak fibre; no instance).** The fibre has dimension `n`, and at `q = 1` the braiding is
-the flip, so the antisymmetric channel has rank `n(n-1)/2`; axiom 5 (`Λ²V = 1`) makes that rank `1`. The content is the rank count
+the flip, so the antisymmetric channel has rank `n(n-1)/2`; axiom W2 (`Λ²V = 1`) makes that rank `1`. The content is the rank count
 `n(n-1) = 2`, carried as a hypothesis. Without flatness an `n = 3` fibre with a rank-1 antisymmetric channel exists (PR 12550). -/
 class FlatDoubletPremise (n : ℕ) : Prop where
   antisymRank : n * (n - 1) = 2

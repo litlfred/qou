@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-triad-weight-selection-twisted-skew"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.HaarTriadWeight.coupling_plus_skew_on_support",
+  "leanRef": "qou:QOU.FluidDynamics.HaarTriadWeight.triad_weight_selection",
   "text": "triad-weight-selection-twisted-skew-proof.md",
   "provenance": "authored"
 }

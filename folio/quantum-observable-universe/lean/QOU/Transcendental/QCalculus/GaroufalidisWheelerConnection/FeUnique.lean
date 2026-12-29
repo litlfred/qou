@@ -66,7 +66,7 @@ theorem fe_unique (hr0 : r ≠ 0) (hr : ‖r‖ < 1) {f g : ℂ → ℂ} {ξ : �
         exact (mul_le_of_le_one_left (by positivity) this).trans b1
       have a4 := norm_sub_le (1 : ℂ) (r ^ 6 * (r ^ (2 * n) * ξ) ^ 2)
       rw [norm_one] at a4
-      dsimp only
+      try dsimp only
       linarith)
     (by
       have := (cf.tendsto.comp ht).sub (cg.tendsto.comp ht)

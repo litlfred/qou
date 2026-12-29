@@ -170,16 +170,16 @@ lemma sig_braid : sig2 (A := A) q * (sig1 q * sig2 q) = sig1 q * (sig2 q * sig1 
 /-! ### The action on basis vectors -/
 
 lemma act3_E (i : Fin 2) (a b c : Fin 3) : (act3 q).E i (e3 (A := A) a b c) =
-    (if a = i.succ then ((kap q i b * kap q i c : Aˣ) : A) • e3 i.castSucc b c else 0) +
-      (if b = i.succ then ((kap q i c : Aˣ) : A) • e3 a i.castSucc c else 0) +
+    (if a = i.succ then ((vecKap q i b * vecKap q i c : Aˣ) : A) • e3 i.castSucc b c else 0) +
+      (if b = i.succ then ((vecKap q i c : Aˣ) : A) • e3 a i.castSucc c else 0) +
         if c = i.succ then e3 a b i.castSucc else 0 := by
   rw [e3, tensor_E, vv_E, vec_E_ve, vec_Kz_ve, zpow_one]
   split_ifs <;> simp [e3, add_tmul, smul_tmul', tmul_smul, smul_smul, mul_comm]
 
 lemma act3_F (i : Fin 2) (a b c : Fin 3) : (act3 q).F i (e3 (A := A) a b c) =
     (if a = i.castSucc then e3 i.succ b c else 0) +
-      (if b = i.castSucc then (((kap q i a)⁻¹ : Aˣ) : A) • e3 a i.succ c else 0) +
-        if c = i.castSucc then (((kap q i a)⁻¹ * (kap q i b)⁻¹ : Aˣ) : A) • e3 a b i.succ else 0 := by
+      (if b = i.castSucc then (((vecKap q i a)⁻¹ : Aˣ) : A) • e3 a i.succ c else 0) +
+        if c = i.castSucc then (((vecKap q i a)⁻¹ * (vecKap q i b)⁻¹ : Aˣ) : A) • e3 a b i.succ else 0 := by
   rw [e3, tensor_F, vv_F, vec_F_ve, Kz_tmul, vec_Kz_ve, vec_Kz_ve, zpow_neg_one, zpow_neg_one]
   split_ifs <;> simp [e3, add_tmul, smul_tmul', tmul_smul, smul_smul, mul_comm]
 
@@ -247,11 +247,11 @@ theorem intertwines_det : Intertwines (act3 q) (triv 2 q) (det (A := A) q) := by
   have hE : ∀ i a b c, det q ((act3 q).E i (e3 a b c)) = 0 := fun i a b c => by
     rw [act3_E]
     simp only [LinearMap.map_add, apply_ite (det q), LinearMap.map_smul, LinearMap.map_zero, det_e3]
-    fin_cases i <;> fin_cases a <;> fin_cases b <;> fin_cases c <;> simp [detv, kap, vwt] <;> ring1
+    fin_cases i <;> fin_cases a <;> fin_cases b <;> fin_cases c <;> simp [detv, vecKap, vwt] <;> ring1
   have hF : ∀ i a b c, det q ((act3 q).F i (e3 a b c)) = 0 := fun i a b c => by
     rw [act3_F]
     simp only [LinearMap.map_add, apply_ite (det q), LinearMap.map_smul, LinearMap.map_zero, det_e3]
-    fin_cases i <;> fin_cases a <;> fin_cases b <;> fin_cases c <;> simp [detv, kap, vwt] <;> ring1
+    fin_cases i <;> fin_cases a <;> fin_cases b <;> fin_cases c <;> simp [detv, vecKap, vwt] <;> ring1
   refine ⟨fun i => LinearMap.congr_fun (f := det q ∘ₗ (act3 q).E i) (g := 0) (e3_ext (hE i)),
     fun i => LinearMap.congr_fun (f := det q ∘ₗ (act3 q).F i) (g := 0) (e3_ext (hF i)),
     fun μ => LinearMap.congr_fun (f := det q ∘ₗ (act3 q).P μ) (g := (triv 2 q).P μ ∘ₗ det q)
@@ -283,7 +283,7 @@ theorem eq_smul_det {φ : V3 A →ₗ[A] A} (hφ : Intertwines (act3 q) (triv 2 
   have r5 := hF 1 1 1 0
   have hq : (q : A) * ((q⁻¹ : Aˣ) : A) = 1 := q.mul_inv
   rw [act3_F] at r1 r2 r3 r4 r5
-  simp [kap, vwt] at r1 r2 r3 r4 r5
+  simp [vecKap, vwt] at r1 r2 r3 r4 r5
   have d1 : φ (e3 1 0 2) = φ (e3 0 1 2) * -((q⁻¹ : Aˣ) : A) := by linear_combination r1
   have d2 : φ (e3 0 2 1) = φ (e3 0 1 2) * -((q⁻¹ : Aˣ) : A) := by linear_combination r2
   have d3 : φ (e3 2 0 1) = φ (e3 0 1 2) * ((q⁻¹ : Aˣ) : A) ^ 2 := by linear_combination r3 - ((q⁻¹ : Aˣ) : A) * r1

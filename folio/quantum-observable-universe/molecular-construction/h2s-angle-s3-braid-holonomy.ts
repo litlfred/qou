@@ -62,7 +62,7 @@ export default conjecture({
   },
   uses: [
     "prop:symmetric-block-domain-weight",
-    "conj:chirality-residue-mass-term",
+    "prop:chirality-residue-mass-term",
     "def:bar-involution",
     "prop:bring-trefoil-cinquefoil-channel",
   ],

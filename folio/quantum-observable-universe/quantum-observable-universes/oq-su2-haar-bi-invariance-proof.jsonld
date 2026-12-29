@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-oq-su2-haar-bi-invariance"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.HaarCoproductInvariance.haarState_leftInvOp",
+  "leanRef": "qou:QOU.FluidDynamics.HaarCoproductInvariance.haar_bi_invariance",
   "text": "oq-su2-haar-bi-invariance-proof.md",
   "provenance": "authored"
 }

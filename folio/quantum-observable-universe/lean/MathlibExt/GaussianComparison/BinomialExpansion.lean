@@ -79,7 +79,7 @@ theorem expansion_apply (S : Finset (ι → ℕ)) (a : (ι → ℕ) → ℚ) {s 
       have h3 : range (e j + 1) ⊆ range (M + 1) := range_subset_range.2 (by
         have := hM e he j; omega)
       rw [← sum_subset h3 (fun k _ hk => by
-        rw [hs0 _ _ (by simpa [Nat.lt_iff_add_one_le] using hk), map_zero, zero_mul])]
+        rw [hs0 _ _ (by rw [Finset.mem_range] at hk; omega), map_zero, zero_mul])]
       refine sum_congr rfl fun k _ => ?_
       rw [← smul_eq_C_mul, map_smul, Algebra.smul_def]
     simp_rw [h2]

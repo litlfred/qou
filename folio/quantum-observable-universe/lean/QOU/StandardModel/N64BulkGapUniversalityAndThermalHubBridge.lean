@@ -6,6 +6,7 @@ import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # `N64` Bulk-Gap Universality — Uniqueness of `|Q| = q + q⁻¹ - 2`, Six-Sector Thermal-Step Hub, Competing-Gap No-Go & Honest `§3b-cond` Premise
@@ -77,18 +78,6 @@ private lemma pos_mul_cancel_left {a x y : R} (ha : 0 < a) (h : a * x = a * y) :
     calc a * (x - y) = a * x - a * y := by ring
       _ = 0 := by rw [h]; ring
   have hxy := eq_zero_of_pos_mul_eq_zero ha h0
-  linarith
-
-private lemma inv_pos_of_gt_one {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
-  have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  exact pos_of_mul_pos_right (by rw [hq]; exact zero_lt_one) hq0.le
-
-private lemma inv_lt_one_of_gt_one {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) : qi < 1 := by
-  have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  have hmul : q * (1 - qi) = q - 1 := by
-    calc q * (1 - qi) = q - q * qi := by ring
-      _ = q - 1 := by rw [hq]
-  have hpos : 0 < 1 - qi := pos_of_mul_pos_right (by rw [hmul]; linarith) hq0.le
   linarith
 
 end Helpers
@@ -197,10 +186,10 @@ theorem n64_bulk_gap_strict_positivity_and_monotonicity
      4 * bulkGap q1 qi1 < (q1 - qi1) ^ 2) ∧
     (bulkGap q1 qi1 < bulkGap q2 qi2) := by
   have hq1_pos : 0 < q1 := lt_trans zero_lt_one hq1
-  have hqi1_pos : 0 < qi1 := inv_pos_of_gt_one hq1_inv hq1
-  have hqi1_lt1 : qi1 < 1 := inv_lt_one_of_gt_one hq1_inv hq1
+  have hqi1_pos : 0 < qi1 := UnitGtOneDichotomy.pos_of_one_lt hq1_inv hq1
+  have hqi1_lt1 : qi1 < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hq1_inv hq1
   have hq2 : 1 < q2 := lt_trans hq1 hq12
-  have hqi2_pos : 0 < qi2 := inv_pos_of_gt_one hq2_inv hq2
+  have hqi2_pos : 0 < qi2 := UnitGtOneDichotomy.pos_of_one_lt hq2_inv hq2
   have hQ_eq : bulkGap q1 qi1 = (q1 - 1) ^ 2 * qi1 := by
     unfold bulkGap
     calc q1 + qi1 - 2 = (q1 - 1) ^ 2 * qi1 + (q1 - 2) * (1 - q1 * qi1) := by ring
@@ -227,7 +216,7 @@ theorem n64_bulk_gap_strict_positivity_and_monotonicity
           = (q2 - q1) * (1 - qi1 * qi2) + qi1 * (q1 * qi2 - qi2 * q1) +
               qi1 * (q2 * qi2 - 1) - qi2 * (q1 * qi1 - 1) := by ring
         _ = (q2 - q1) * (1 - qi1 * qi2) := by rw [hq1_inv, hq2_inv]; ring
-    have hqi2_lt1 : qi2 < 1 := inv_lt_one_of_gt_one hq2_inv hq2
+    have hqi2_lt1 : qi2 < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hq2_inv hq2
     have hprod_lt1 : qi1 * qi2 < 1 := by
       calc qi1 * qi2 < 1 * 1 := mul_lt_mul'' hqi1_lt1 hqi2_lt1 (le_of_lt hqi1_pos) (le_of_lt hqi2_pos)
         _ = 1 := by ring
@@ -443,8 +432,8 @@ theorem n64_competing_spectral_gap_strict_separation
       26 * (c * Q) ≠ 26 * Q) := by
   intro Q Sc h2
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  have hqi0 : 0 < qi := inv_pos_of_gt_one hq hq1
-  have hqi1 : qi < 1 := inv_lt_one_of_gt_one hq hq1
+  have hqi0 : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hq hq1
+  have hqi1 : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hq hq1
   have hqi2_pos : 0 < qi ^ 2 := pow_pos hqi0 2
   have hqi2_lt1 : qi ^ 2 < 1 := by
     calc qi ^ 2 = qi * qi := by ring

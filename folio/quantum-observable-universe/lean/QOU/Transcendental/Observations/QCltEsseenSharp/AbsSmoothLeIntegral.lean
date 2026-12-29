@@ -79,7 +79,6 @@ theorem abs_smooth_le_integral (hT : 0 < T) [IsProbabilityMeasure ν] (hν : Int
     have hg : charFun (gaussianReal 0 1) (-t) = (Real.exp (-t ^ 2 / 2) : ℂ) := by
       rw [charFun_gaussianReal]; push_cast; ring_nf
     have hb := hψ t htT.le
-    simp only [neg_sq] at hb
     rw [← norm_neg, neg_sub] at hb
     rw [norm_mul, norm_mul, norm_mul, norm_div, hg]
     have h2 : ‖(2 * π : ℂ)⁻¹‖ = (2 * π)⁻¹ := by

@@ -41,7 +41,7 @@ theorem relCpx_d_mk (P T : SubCpx k Y) (j : ℕ) (y : T.N (j + 1)) :
     (relCpx P T).d (j + 1) j (Submodule.Quotient.mk (p := relN P T (j + 1)) y) =
       Submodule.Quotient.mk (p := relN P T j) (restr T j y) :=
   ConcreteCategory.congr_hom (ChainComplex.of_d (fun n => ModuleCat.of k (T.N n ⧸ relN P T n))
-    (fun n => ModuleCat.ofHom (relD P T n)) _ j) (Submodule.Quotient.mk (p := relN P T (j + 1)) y)
+    (fun n => ModuleCat.ofHom (relD P T n)) j) (Submodule.Quotient.mk (p := relN P T (j + 1)) y)
 
 /-- If `y` represents a relative cycle over `P₀ ≤ P`, the class it gives over `P` lifts. -/
 theorem lift_of_mk {P₀ : SubCpx k Y} (h₀ : Le P₀ P) {i j : ℕ}
@@ -56,7 +56,7 @@ theorem lift_of_mk {P₀ : SubCpx k Y} (h₀ : Le P₀ P) {i j : ℕ}
   congr 1
   refine (ModuleCat.mono_iff_injective ((relCpx P T).iCycles i)).1 inferInstance ?_
   rw [← ConcreteCategory.comp_apply, HomologicalComplex.cyclesMap_i, ConcreteCategory.comp_apply,
-    hz₀, hy, relMap, ChainComplex.ofHom_f]
+    hz₀, hy, relMap]
   rfl
 
 /-- **A relative class lifts to any smaller subcomplex containing its boundary.** For a class `α` of

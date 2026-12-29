@@ -55,7 +55,7 @@ theorem qDelta2E_single (q qi : R) (i : Fin 2) (b : JS3) :
       (if b.2.2 = i.succ then (kK q qi i b.1 b.1 * kK q qi i b.2.1 b.2.1) •
         jev (b.1, b.2.1, i.castSucc) else 0) := by
   rw [qDelta2E, jev, jkerEnd_col]
-  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ i).ne
+  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := i)).ne
   have hne' : i.succ ≠ i.castSucc := hne.symm
   obtain ⟨b1, b2, b3⟩ := b
   funext ⟨a1, a2, a3⟩
@@ -75,7 +75,7 @@ theorem qDelta2F_single (q qi : R) (i : Fin 2) (b : JS3) :
       (if b.2.1 = i.castSucc then kK qi q i b.2.2 b.2.2 • jev (b.1, i.succ, b.2.2) else 0) +
       (if b.2.2 = i.castSucc then jev (b.1, b.2.1, i.succ) else 0) := by
   rw [qDelta2F, jev, jkerEnd_col]
-  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ i).ne
+  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := i)).ne
   have hne' : i.succ ≠ i.castSucc := hne.symm
   obtain ⟨b1, b2, b3⟩ := b
   funext ⟨a1, a2, a3⟩
@@ -95,7 +95,7 @@ def jcnt (c : Fin 3) (b : JS3) : ℕ :=
 
 theorem jkK_diag (q qi : R) (i : Fin 2) (c : Fin 3) :
     kK q qi i c c = q ^ (if c = i.castSucc then 1 else 0) * qi ^ (if c = i.succ then 1 else 0) := by
-  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ i).ne
+  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := i)).ne
   unfold kK
   by_cases h1 : c = i.castSucc
   · subst h1; simp [hne]
@@ -256,8 +256,8 @@ theorem jimbo_schurWeyl_commutant (hq : q * qi = 1)
     (hpow : ∀ n : ℕ, 0 < n → n ≤ 3 → ∀ r : R, (q ^ n - 1) * r = 0 → r = 0)
     (T : Module.End R (JS3 → R)) (hT : JimboCommutes q qi T) :
     T ∈ Algebra.adjoin R {rc1End q qi, rc2End q qi} := by
-  have hU : IsUnit q := isUnit_of_mul_eq_one q qi hq
-  have hUi : IsUnit qi := isUnit_of_mul_eq_one qi q (by rw [mul_comm, hq])
+  have hU : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hq
+  have hUi : IsUnit qi := IsUnit.of_mul_eq_one (a := qi) q (by rw [mul_comm, hq])
   set A := Algebra.adjoin R {rc1End q qi, rc2End q qi} with hA
   have hs1 : rc1End q qi ∈ A := Algebra.subset_adjoin (Set.mem_insert _ _)
   have hs2 : rc2End q qi ∈ A :=

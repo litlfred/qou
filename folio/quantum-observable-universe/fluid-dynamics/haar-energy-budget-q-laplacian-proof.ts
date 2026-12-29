@@ -5,5 +5,5 @@ export default proof({
   of: "prop:haar-energy-budget-q-laplacian",
   title: "Proof: The energy budget of the q-Laplacian on O_q(SU(2))",
   uses: ["prop:haar-energy-budget-q-laplacian", "prop:oq-su2-haar-positive"],
-  lean: { ref: "qou:QOU.FluidDynamics.HaarBudgetFull.haarState_budget_full" },
+  lean: { ref: "qou:QOU.FluidDynamics.HaarBudgetFull.haar_energy_budget" },
 });

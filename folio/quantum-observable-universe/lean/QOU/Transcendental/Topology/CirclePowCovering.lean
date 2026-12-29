@@ -1,6 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.Topology.Covering
+import Mathlib.Topology.Covering.Basic
 import Mathlib.Topology.Homeomorph.Lemmas
 
 /-!
@@ -47,7 +47,7 @@ noncomputable def rootsEquivFin (d : ℕ) (hd : 0 < d) : Roots d ≃ Fin d :=
   haveI : NeZero d := ⟨hd.ne'⟩
   ((Equiv.subtypeEquivRight fun _ => (Polynomial.mem_nthRoots hd).symm).trans
     (rootsOfUnityEquivNthRoots ℂ d).symm).trans
-    (Fintype.equivFinOfCardEq (Complex.card_rootsOfUnity d))
+    (Finite.equivFinOfCardEq (Complex.card_rootsOfUnity d))
 
 instance (d : ℕ) [NeZero d] : Finite (Roots d) :=
   Finite.of_equiv _ (rootsEquivFin d (Nat.pos_of_neZero d)).symm

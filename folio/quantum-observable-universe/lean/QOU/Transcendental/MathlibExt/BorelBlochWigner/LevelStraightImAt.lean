@@ -1,6 +1,6 @@
 import QOU.Transcendental.MathlibExt.StraightComparison
 import MathlibExt.DepthTwoRationalK
-import Mathlib.NumberTheory.Cyclotomic.Embeddings
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Embeddings
 
 /-!
 # Borel's regulator on K₃ is the Bloch–Wigner function, step 1 of 8: `levelStraight_imAt`

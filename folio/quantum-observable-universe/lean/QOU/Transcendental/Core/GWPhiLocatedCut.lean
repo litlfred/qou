@@ -116,14 +116,14 @@ theorem phi_convergesTo {m m' : ℕ} (A : Fin m → ℂ) (B : Fin m' → ℂ) {q
   have hnum : ‖∏ i, (1 - A i * q ^ k)‖ ≤ (1 + η) ^ m := by
     rw [norm_prod]
     calc ∏ i, ‖1 - A i * q ^ k‖ ≤ ∏ _i : Fin m, (1 + η) :=
-          Finset.prod_le_prod (fun i _ => norm_nonneg _) (fun i _ => hnumA i)
+          Finset.prod_le_prod₀ (fun i _ => norm_nonneg _) (fun i _ => hnumA i)
       _ = (1 + η) ^ m := by simp
   have hden : (1 - η) ^ m' * (1 - η) ≤ ‖(∏ i, (1 - B i * q ^ k)) * (1 - q * q ^ k)‖ := by
     rw [norm_mul, norm_prod]
     have : (1 - η) ^ m' ≤ ∏ i, ‖1 - B i * q ^ k‖ := by
       calc (1 - η) ^ m' = ∏ _i : Fin m', (1 - η) := by simp
         _ ≤ ∏ i, ‖1 - B i * q ^ k‖ :=
-          Finset.prod_le_prod (fun i _ => h1η.le) (fun i _ => hdenB i)
+          Finset.prod_le_prod₀ (fun i _ => h1η.le) (fun i _ => hdenB i)
     exact mul_le_mul this hdenQ h1η.le (Finset.prod_nonneg fun i _ => norm_nonneg _)
   have hden0 : 0 < (1 - η) ^ m' * (1 - η) := mul_pos (pow_pos h1η m') h1η
   -- `(1+η)^m ≤ 1/(1−η)^m` and Bernoulli

@@ -64,7 +64,7 @@ theorem sum_choose_smul (a : R) (n : ℕ) :
       have h1 : ((n + 1).choose (k + 1) : ℚ) = n.choose k + n.choose (k + 1) := by
         exact_mod_cast Nat.choose_succ_succ n k
       have h2 : ((n + 1 : ℕ) : ℚ) * n.choose k = (n + 1).choose (k + 1) * ((k + 1 : ℕ) : ℚ) := by
-        exact_mod_cast Nat.succ_mul_choose_eq n k
+        exact_mod_cast Nat.add_one_mul_choose_eq n k
       have hk : ((k + 1 : ℕ) : ℚ) ≠ 0 := by positivity
       have hn : ((n + 1 : ℕ) : ℚ) ≠ 0 := by positivity
       have h3 : ((n + 1 : ℕ) : ℚ)⁻¹ * ((n + 1).choose (k + 1) : ℚ)
@@ -95,7 +95,7 @@ theorem coeff_Li_two_subst (a : R) (n : ℕ) :
       congr 1
       obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
       have h2 : ((m + 1 : ℕ) : ℚ) * m.choose k = (m + 1).choose (k + 1) * ((k + 1 : ℕ) : ℚ) := by
-        exact_mod_cast Nat.succ_mul_choose_eq m k
+        exact_mod_cast Nat.add_one_mul_choose_eq m k
       have hk : ((k + 1 : ℕ) : ℚ) ≠ 0 := by positivity
       have hn : ((m + 1 : ℕ) : ℚ) ≠ 0 := by positivity
       rw [Nat.add_sub_cancel, eq_inv_mul_iff_mul_eq₀ hn, mul_left_comm, h2, sq, mul_inv]

@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import QOU.Core.FunctorialQOUModelsAndNaturality
 import QOU.Core.TrivialWitness
 import QOU.Core.QUModelCausalChirality
+import QOU.Core.QuantumUniverseThreeAxioms
 import Mathlib.Algebra.MonoidAlgebra.Basic
 
 /-!
@@ -49,7 +50,7 @@ noncomputable def e (g : G) : A R G := MonoidAlgebra.single g 1
 
 /-- The linear map out of `R[G]` with given values on the basis. -/
 noncomputable def lift {M : Type w} [AddCommGroup M] [Module R M] (f : G → M) : A R G →ₗ[R] M :=
-  Finsupp.lift M R G f
+  Finsupp.lift M R G f ∘ₗ (MonoidAlgebra.coeffLinearEquiv R).toLinearMap
 
 variable {R G}
 
@@ -68,7 +69,7 @@ theorem e_mul (g k : G) : (e g * e k : A R G) = e (g * k) := by
 omit [Group G] [DecidableEq G] in
 theorem hom_ext₁ {M : Type w} [AddCommGroup M] [Module R M] {f f' : A R G →ₗ[R] M}
     (h : ∀ g, f (e g) = f' (e g)) : f = f' :=
-  Finsupp.lhom_ext' fun g => LinearMap.ext_ring (h g)
+  MonoidAlgebra.lhom_ext' fun g => LinearMap.ext_ring (h g)
 
 omit [Group G] [DecidableEq G] in
 theorem hom_ext₂ {M : Type w} [AddCommGroup M] [Module R M] {f f' : A R G ⊗[R] A R G →ₗ[R] M}
@@ -185,7 +186,7 @@ noncomputable def hopfHaar : HopfHaarData (ModuleCat.{w} R) where
   mul_assoc := mor_ext₃ fun g k l => by
     change (mulM R G).hom ((mulM R G).hom (e g ⊗ₜ[R] e k) ⊗ₜ[R] e l) =
       (mulM R G).hom (e g ⊗ₜ[R] (mulM R G).hom (e k ⊗ₜ[R] e l))
-    erw [mulM_e, mulM_e, mulM_e, mulM_e, mul_assoc]
+    rw [mulM_e, mulM_e, mulM_e, mulM_e, mul_assoc]
   counit_comul := mor_ext₁ fun g => by
     change ((counitM R G) ▷ Ob R G).hom ((comulM R G).hom (e g)) = (1 : R) ⊗ₜ[R] e g
     rw [comulM_e]
@@ -305,7 +306,7 @@ noncomputable def model : QUModel.{w + 1, w, w + 1, w, w} R :=
   { base := base R G
     D := ModuleCat.{w} R
     transcribe := 𝟭 (ModuleCat.{w} R)
-    transcribeMonoidal := inferInstanceAs (𝟭 (ModuleCat.{w} R)).Monoidal
+    transcribeMonoidal := (inferInstance : (𝟭 (ModuleCat.{w} R)).Monoidal)
     fibre := 𝟭 (ModuleCat.{w} R)
     transcribedHopfHaar := hopfHaar
     transcribedObjIso := Iso.refl (Ob R G)
@@ -504,12 +505,12 @@ theorem isIso_counit_of_iso_unit {C : Type*} [Category C] [MonoidalCategory C]
       _ = (H.comul ≫ H.counit ▷ H.obj) ≫ 𝟙_ C ◁ φ.hom ≫ (λ_ (𝟙_ C)).hom := by
           rw [Category.assoc, whisker_exchange_assoc, unitors_equal]
       _ = φ.hom := by rw [H.counit_comul, leftUnitor_naturality, Iso.inv_hom_id_assoc]
-  let a : End (𝟙_ C) := φ.inv ≫ t ≫ φ.hom
-  let b : End (𝟙_ C) := φ.inv ≫ H.counit
+  let a : 𝟙_ C ⟶ 𝟙_ C := φ.inv ≫ t ≫ φ.hom
+  let b : 𝟙_ C ⟶ 𝟙_ C := φ.inv ≫ H.counit
   have hab : a ≫ b = 𝟙 _ := by simp [a, b, ht]
   have hba : b ≫ a = 𝟙 _ := by
-    have := hcomm a b
-    simp only [End.mul_def] at this
+    have := congrArg End.asHom (hcomm (End.of a) (End.of b))
+    simp only [End.mul_asHom] at this
     rw [this, hab]
   have hb : IsIso b := ⟨a, hba, hab⟩
   have : H.counit = φ.hom ≫ b := by simp [b]
@@ -557,7 +558,7 @@ def constVacuum (α : Type) [DistribLattice α] [OrderBot α] (δ : R) :
   res_δ _ := rfl
 
 /-- The constant presheaf glues over joins, so the model satisfies the causal axioms. -/
-def causal (α : Type) [DistribLattice α] [OrderBot α] (δ : R) :
+noncomputable def causal (α : Type) [DistribLattice α] [OrderBot α] (δ : R) :
     QUModel.CausalChirality.{w + 1, w, w + 1, w, w, 0, w} (model R G) α :=
   .ofRingGluing _ (constVacuum R α δ) fun _ _ _ _ xa _ hab =>
     ⟨xa, ⟨rfl, hab⟩, fun _ hy => hy.1⟩
@@ -579,3 +580,114 @@ theorem model_nontrivial [Nontrivial R] [Fintype G] [Nontrivial G] :
   rw [map_mul, map_mul, mul_comm]
 
 end QOU.GroupAlgebraQuantumUniverse
+
+namespace QOU.Core.FunctorialModels
+
+universe w
+
+/-! ### The group algebra -/
+
+section GroupAlgebra
+
+open QOU.GroupAlgebraQuantumUniverse MonObj ComonObj HopfObj
+
+variable (R : Type w) [CommRing R] (G : Type) [Group G] [DecidableEq G]
+
+/-- The group algebra is a Hopf object of `R`-modules. -/
+noncomputable instance hopfObjGroupAlgebra : HopfObj (Ob R G) where
+  one := unitM R G
+  mul := mulM R G
+  one_mul := (hopfHaar (R := R) (G := G)).one_mul
+  mul_one := (hopfHaar (R := R) (G := G)).mul_one
+  mul_assoc := (hopfHaar (R := R) (G := G)).mul_assoc
+  counit := counitM R G
+  comul := comulM R G
+  counit_comul := (hopfHaar (R := R) (G := G)).counit_comul
+  comul_counit := (hopfHaar (R := R) (G := G)).comul_counit
+  comul_assoc := (hopfHaar (R := R) (G := G)).comul_assoc
+  mul_comul := mor_ext₂ fun g k => by
+    change (comulM R G).hom ((mulM R G).hom (e g ⊗ₜ[R] e k)) = _
+    rw [mulM_e, comulM_e]
+    change _ = (mulM R G ⊗ₘ mulM R G).hom ((tensorμ (Ob R G) (Ob R G) (Ob R G) (Ob R G)).hom
+      ((comulM R G).hom (e g) ⊗ₜ[R] (comulM R G).hom (e k)))
+    rw [comulM_e, comulM_e]
+    change _ = (mulM R G).hom (e g ⊗ₜ[R] e k) ⊗ₜ[R] (mulM R G).hom (e g ⊗ₜ[R] e k)
+    rw [mulM_e]
+  one_comul := by
+    apply ModuleCat.hom_ext
+    apply LinearMap.ext_ring
+    change (comulM R G).hom ((unitM R G).hom (1 : R)) = (unitM R G).hom (1 : R) ⊗ₜ[R] (unitM R G).hom (1 : R)
+    rw [unitM_one, comulM_e]
+  mul_counit := mor_ext₂ fun g k => by
+    change (counitM R G).hom ((mulM R G).hom (e g ⊗ₜ[R] e k)) =
+      (λ_ (𝟙_ (ModuleCat.{w} R))).hom.hom ((counitM R G).hom (e g) ⊗ₜ[R] (counitM R G).hom (e k))
+    rw [mulM_e, counitM_e, counitM_e, counitM_e]
+    exact (one_smul R (1 : R)).symm
+  one_counit := by
+    apply ModuleCat.hom_ext
+    apply LinearMap.ext_ring
+    change (counitM R G).hom ((unitM R G).hom (1 : R)) = (1 : R)
+    rw [unitM_one, counitM_e]
+  antipode := antipodeM R G
+  antipode_left := mor_ext₁ fun g => by
+    change (mulM R G).hom ((antipodeM R G ▷ Ob R G).hom ((comulM R G).hom (e g))) =
+      (unitM R G).hom ((counitM R G).hom (e g))
+    rw [comulM_e, counitM_e, unitM_one]
+    change (mulM R G).hom ((antipodeM R G).hom (e g) ⊗ₜ[R] e g) = _
+    rw [antipodeM_e, mulM_e, inv_mul_cancel]
+  antipode_right := mor_ext₁ fun g => by
+    change (mulM R G).hom ((Ob R G ◁ antipodeM R G).hom ((comulM R G).hom (e g))) =
+      (unitM R G).hom ((counitM R G).hom (e g))
+    rw [comulM_e, counitM_e, unitM_one]
+    change (mulM R G).hom (e g ⊗ₜ[R] (antipodeM R G).hom (e g)) = _
+    rw [antipodeM_e, mulM_e, mul_inv_cancel]
+
+theorem braiding_haar : (β_ (Ob R G) (Ob R G)).hom ≫ mulM R G ≫ haarM R G = mulM R G ≫ haarM R G := by
+  refine mor_ext₂ fun g k => ?_
+  change (haarM R G).hom ((mulM R G).hom (e k ⊗ₜ[R] e g)) = (haarM R G).hom ((mulM R G).hom (e g ⊗ₜ[R] e k))
+  exact haar_comm R G (e k) (e g)
+
+theorem unitCoaction_coassoc (X : ModuleCat.{w} R) :
+    (RingFreeQuantumUniverse.unitCoaction (Ob R G) (unitM R G)).app X ≫
+        Ob R G ◁ (RingFreeQuantumUniverse.unitCoaction (Ob R G) (unitM R G)).app X =
+      (RingFreeQuantumUniverse.unitCoaction (Ob R G) (unitM R G)).app X ≫ comulM R G ▷ X ≫
+        (α_ (Ob R G) (Ob R G) X).hom :=
+  (base R G).coaction_coassoc X
+
+theorem unitCoaction_counit (X : ModuleCat.{w} R) :
+    (RingFreeQuantumUniverse.unitCoaction (Ob R G) (unitM R G)).app X ≫ counitM R G ▷ X ≫ (λ_ X).hom = 𝟙 X :=
+  (base R G).coaction_counit X
+
+/-- **The group algebra satisfies the three axioms**, with `T = 𝟙`. -/
+noncomputable def groupAlgebra : ThreeAxiomUniverse.{w + 1, w} :=
+  letI : MathlibExt.BalancedCategory (ModuleCat.{w} R) := MathlibExt.BalancedCategory.ofSymmetric (ModuleCat.{w} R)
+  { C := ModuleCat.{w} R
+    A := Ob R G
+    frame := RingFreeQuantumUniverse.unitCoaction (Ob R G) (unitM R G)
+    frame_coassoc := unitCoaction_coassoc R G
+    frame_counit := unitCoaction_counit R G
+    integral := haarM R G
+    integral_left := (hopfHaar (R := R) (G := G)).haar_left_invariant
+    integral_unit := (hopfHaar (R := R) (G := G)).haar_normalisable
+    exchange := by
+      change 𝟙 (Ob R G) ▷ Ob R G ≫ (β_ (Ob R G) (Ob R G)).hom ≫ mulM R G ≫ haarM R G = mulM R G ≫ haarM R G
+      rw [id_whiskerRight, Category.id_comp, braiding_haar]
+    selfAdjoint := rfl }
+
+/-- **Quantum universes exist, with a model over every commutative ring.** The group algebra `R[G]` of any group
+satisfies the three axioms, and the pair `(C, A)` is the one under the model `model R G` over `R`. For a finite
+group `G ≠ 1` over a non-zero ring the aether object is not the unit, and the causal conditions on the model hold. -/
+theorem exists_three_axioms (G : Type) [Group G] [DecidableEq G] :
+    (∃ U : ThreeAxiomUniverse.{w + 1, w}, U.toRingFree = (model R G).base) ∧
+      (Nontrivial R → Finite G → Nontrivial G →
+        HasAugmentation (model R G).transcribedHopfHaar ∧
+        IsEmpty ((model R G).transcribedHopfHaar.obj ≅ 𝟙_ (model R G).D) ∧
+        ∀ (α : Type) [DistribLattice α] [OrderBot α],
+          Nonempty (QUModel.CausalChirality.{w + 1, w, w + 1, w, w, 0, w} (model R G) α)) :=
+  ⟨⟨groupAlgebra R G, rfl⟩, fun _ _ _ => by
+    have : Fintype G := Fintype.ofFinite G
+    exact ⟨(model_nontrivial R G).1, (model_nontrivial R G).2.1, (model_nontrivial R G).2.2.2⟩⟩
+
+end GroupAlgebra
+
+end QOU.Core.FunctorialModels

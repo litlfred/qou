@@ -9,7 +9,7 @@ import QOU.MassTheory.ArchimedeanMassFormula
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
-import Mathlib.RingTheory.Real.Irrational
+import Mathlib.NumberTheory.Real.Irrational
 import QOU.MassTheory.SingleVolumeIrrationality
 import BraidKnotOctonion.BringFigureEightDepth2Witness
 import BraidKnotOctonion.BringTrilogDepth3Witness
@@ -24,7 +24,7 @@ import QOU.Observations.Conjectures
 
 Fulfils the owner directive (*"formalize Grothendieck's Period Conjecture in QOU; downstream are
 existing conjectures we can make contingent on it"*) and drains epic `qou-cv7z` (`cj21f`, `cj2d5`,
-`cj27e`, `cj3fb`, `cj4df`, `conj:hyperbolic-volume-transcendence`, `conj:kashaev-surreal`) with
+`cj27e`, `cj3fb`, `cj4df`, `conj:hyperbolic-volume-transcendence`, `prop:kashaev-standard-part`) with
 `0 sorry`, **zero `axiom` declarations**, and **zero global instances** (`AGENTS.md` §3b-tax).
 
 ## Summary of Downstream Conditional & Unconditional Discharges (`0 sorry`)
@@ -60,7 +60,7 @@ existing conjectures we can make contingent on it"*) and drains epic `qou-cv7z` 
      `LinearIndependent ℚ ![W.cl3_2pi5, W.cl3_4pi5]`, and
      **`QouInfraDischargesGoncharovZeta5 ℝ ![W.cl3_2pi5, W.cl3_4pi5, W.cl3_4pi5, W.cl3_2pi5]`**.
 
-5. **`conj:kashaev-surreal` (`KashaevSurreal`) + GPC & `SchanuelConjecture` Torsion Logarithm:**
+5. **`prop:kashaev-standard-part` (`KashaevSurreal`) + GPC & `SchanuelConjecture` Torsion Logarithm:**
    - `kashaevSurreal_volume_transcendental_of_gpc`: under `[KashaevSurreal K KnotType kashaevLogModulus vol]`
      and GPC, the surreal standard-part Kashaev volumes at `k41` and `k52` are transcendental and
      irrational over `ℚ`.
@@ -124,7 +124,7 @@ theorem linearIndependent_of_algebraicIndependent
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
   have hP0 : P = 0 := (algebraicIndependent_iff.mp halg) P hP_eval
-  have hcoeff := congrArg (MvPolynomial.coeff (Finsupp.single i₀ 1)) hP0
+  have hcoeff := congrArg (fun p : MvPolynomial ι ℚ => p.coeff (Finsupp.single i₀ 1)) hP0
   simp only [P, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X',
     MvPolynomial.coeff_zero] at hcoeff
   rw [Finset.sum_eq_single i₀] at hcoeff
@@ -134,7 +134,7 @@ theorem linearIndependent_of_algebraicIndependent
       intro heq
       have h1 := Finsupp.ext_iff.mp heq j
       simp [hji₀] at h1
-    have hz : MvPolynomial.coeff (Finsupp.single i₀ 1) (MvPolynomial.X j : MvPolynomial ι ℚ) = 0 := by
+    have hz : (MvPolynomial.X j : MvPolynomial ι ℚ).coeff (Finsupp.single i₀ 1) = 0 := by
       rw [← MvPolynomial.notMem_support_iff, MvPolynomial.support_X]
       simpa using hne.symm
     rw [hz, mul_zero]

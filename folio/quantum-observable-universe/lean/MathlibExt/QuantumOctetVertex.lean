@@ -240,8 +240,8 @@ lemma vec_F_ve (i : Fin n) (a : Fin (n + 1)) :
     (vec n q).F i (ve a) = if a = i.castSucc then ve (A := A) i.succ else 0 := shift_ve _ _ _
 
 lemma vec_Kz_ve (i : Fin n) (z : ℤ) (a : Fin (n + 1)) :
-    (vec n q).Kz i z (ve a) = ((kap q i a ^ z : Aˣ) : A) • ve (A := A) a := by
-  rw [Kz_weight _ i z (vec_P_ve a), pow_one, kap, ← zpow_mul, mul_comm]
+    (vec n q).Kz i z (ve a) = ((vecKap q i a ^ z : Aˣ) : A) • ve (A := A) a := by
+  rw [Kz_weight _ i z (vec_P_ve a), pow_one, vecKap, ← zpow_mul, mul_comm]
 
 /-- The basis of `V`. -/
 noncomputable def vb (n : ℕ) (A : Type*) [CommRing A] : Module.Basis (Fin (n + 1)) A (Vn n A) := Pi.basisFun A _

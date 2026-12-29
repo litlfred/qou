@@ -27,6 +27,8 @@ variable {d : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {Y : Type*} [TopologicalSpace Y] {g : Geom d V Y} [MeasurableSpace Y] [BorelSpace Y]
   {ν : Measure Y} {M : Type*} [TopologicalSpace M] {p : C(Y, M)}
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 /-- **The volume cochain of a quotient.** For every set `A ⊆ M` there is a real cochain whose value
 on a simplex of `M` is the signed volume, over `A`, of the straightening of any lift. -/
 theorem Geom.Quot.exists_cochain (h : g.Quot ν p) :

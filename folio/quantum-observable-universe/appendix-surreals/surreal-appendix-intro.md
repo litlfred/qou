@@ -41,7 +41,7 @@ Four distinct uses motivate the lift:
    surreals.
 
 4. **Infinitesimal axioms.** Strict equalities in the QOU axioms
-   (:refterm[Frobenius pairing]{#frobenius-pairing} $= \mathrm{id}$; [observability cohomology](#def:quantum-observable-universe) (the invariant states of the adjoint object, axiom 3)
+   (:refterm[Frobenius pairing]{#frobenius-pairing} $= \mathrm{id}$; [observability cohomology](#def:quantum-observable-universe) (the invariant states of the adjoint object, axiom N1)
    $= 0$; vacuum $= 0$) can be relaxed to hold *up to an
    infinitesimal*. The archimedean theory is recovered by taking
    standard parts, and the surreal theory would carry, in addition,
@@ -81,10 +81,9 @@ This appendix does **not**:
 - claim a physical interpretation of non-archimedean values (the
   work is purely mathematical);
 - replace any main-text proof (the paper's results stand without it);
-- solve the Kashaev–Murakami–Murakami volume conjecture (though it offers a
-  reformulation that separates the algebraic from the
-  transcendental parts; see the [Kashaev surreal
-  reformulation](#conj:kashaev-surreal));
+- solve the Kashaev–Murakami–Murakami volume conjecture (its form as
+  [an identity at infinite indices](#prop:kashaev-standard-part)
+  is equivalent to the limit form);
 - construct a canonical Lebesgue-like measure on $\mathbf{No}$
   (it has none; the appendix sidesteps this rather than
   solving it).

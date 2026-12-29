@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/def-quantum-universe-model",
     "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category"
   ],
+  "foreshadows": [
+    "papers/quantum-observable-universe/blocks/prop-frobenius-relation"
+  ],
   "interprets": "papers/quantum-observable-universe/blocks/def-quantum-universe",
   "tags": [
     "diagram",

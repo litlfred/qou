@@ -51,7 +51,7 @@
   its height.
 -/
 import Mathlib.Analysis.Polynomial.MahlerMeasure
-import Mathlib.Analysis.SpecialFunctions.Integrals.PosLogEqCircleAverage
+import Mathlib.Analysis.SpecialFunctions.Integrals.PosLog
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.RingTheory.Polynomial.Vieta
 import Mathlib.Data.Nat.Choose.Bounds
@@ -67,7 +67,7 @@ namespace Polynomial
 
 This is Jensen's formula for a single root.  Mathlib supplies the analytic content
 (`circleAverage_log_norm_sub_const_eq_posLog`) but does not connect it to `mahlerMeasure`. -/
-theorem mahlerMeasure_X_sub_C (a : ℂ) :
+theorem mahlerMeasure_X_sub_C' (a : ℂ) :
     (X - C a : ℂ[X]).mahlerMeasure = max 1 ‖a‖ := by
   have hne : (X - C a : ℂ[X]) ≠ 0 := X_sub_C_ne_zero a
   have hpos : (0 : ℝ) < max 1 ‖a‖ := lt_of_lt_of_le one_pos (le_max_left _ _)

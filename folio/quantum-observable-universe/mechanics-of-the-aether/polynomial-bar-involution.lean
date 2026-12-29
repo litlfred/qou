@@ -215,6 +215,37 @@ theorem barPoly_fixed_iff (h2 : ∀ r : R, 2 * r = 0 → r = 0) (p : R[X]) :
 theorem zmod2_X_bar_fixed : barPoly (X : (ZMod 2)[X]) = X := by
   rw [barPoly_X]; ext n; simp only [coeff_neg]; exact ZModModule.neg_eq_self _
 
+/-! ## Every item of the proposition in one statement -/
+
+/-- **Every item of `prop:polynomial-bar-involution`**, over a commutative ring. `p(X) ↦ p(-X)` is a ring automorphism of order two.
+It negates `X`, fixes the constants and the even powers of `X`, and negates the odd powers. It fixes every polynomial `f(X²)`; if `2`
+is not a zero divisor, it fixes no others. Over `𝔽₂` it fixes `X`, which is not of the form `f(X²)`. -/
+theorem polynomial_bar_involution_every_item :
+    (∃ e : R[X] ≃+* R[X], (∀ p, e p = p.comp (-X)) ∧ ∀ p, e (e p) = p) ∧
+    barPoly (X : R[X]) = -X ∧ (∀ c : R, barPoly (C c) = C c) ∧
+    (∀ n : ℕ, barPoly ((X : R[X]) ^ (2 * n)) = X ^ (2 * n)) ∧ (∀ n : ℕ, barPoly ((X : R[X]) ^ (2 * n + 1)) = -X ^ (2 * n + 1)) ∧
+    (∀ f : R[X], barPoly (f.comp (X ^ 2)) = f.comp (X ^ 2)) ∧
+    ((∀ r : R, 2 * r = 0 → r = 0) → ∀ p : R[X], barPoly p = p ↔ ∃ f : R[X], p = f.comp (X ^ 2)) ∧
+    barPoly (X : (ZMod 2)[X]) = X ∧ ¬ ∃ f : (ZMod 2)[X], X = f.comp (X ^ 2) := by
+  have fx : ∀ f : R[X], barPoly (f.comp (X ^ 2)) = f.comp (X ^ 2) := fun f => by
+    unfold barPoly
+    rw [comp_assoc, X_pow_comp, neg_sq]
+  refine ⟨⟨⟨⟨barPoly, barPoly, barPoly_involutive, barPoly_involutive⟩, barPoly_mul, barPoly_add⟩, fun _ => rfl, barPoly_involutive⟩,
+    barPoly_X, barPoly_C, barPoly_X_pow_even, barPoly_X_pow_odd, fx, fun h2 p => ⟨fun h => ⟨contract 2 p, ?_⟩, ?_⟩, zmod2_X_bar_fixed, ?_⟩
+  · have o := (barPoly_fixed_iff h2 p).1 h
+    rw [← expand_eq_comp_X_pow]
+    ext n
+    rw [coeff_expand two_pos]
+    split_ifs with d
+    · rw [coeff_contract two_ne_zero, Nat.div_mul_cancel d]
+    · exact o n (Nat.not_even_iff_odd.1 fun e => d e.two_dvd)
+  · rintro ⟨f, rfl⟩
+    exact fx f
+  · rintro ⟨f, h⟩
+    rw [← expand_eq_comp_X_pow] at h
+    have := congrArg (fun p => p.coeff 1) h
+    simp [coeff_expand two_pos] at this
+
 end QOU.BraidKnot.PolynomialBarInvolution
 /-! ## Arbitrary-degree even-polynomial bar-symmetry
 

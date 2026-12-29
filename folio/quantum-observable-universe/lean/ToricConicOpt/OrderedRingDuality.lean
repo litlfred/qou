@@ -339,4 +339,41 @@ theorem dual_feasible_of_bounded (hR : ∀ r : R, 0 < r → ∃ r' : R, r' * r =
       fun j hj => by rw [hd, ← sc]; exact mul_le_mul_of_nonneg_left (hl.le j hj) hr0.le,
       fun j hj => by rw [hd, ← sc, hl.eq j hj]⟩
 
+/-- **Linear programming duality over an ordered ring**, every item of `prop:lp-duality-ordered-ring`: (1) Tucker's
+theorem, (2) strong duality and strict complementarity with a common denominator, (3) the same with denominator one, with
+both points optimal, and a feasible dual for a bounded feasible primal, when positive elements are invertible. -/
+theorem lp_duality_ordered_ring :
+    (∀ (K : ι → ι → R), (∀ i j, K i j = -K j i) → ∀ F : Finset ι,
+      ∃ z : ι → R, (∀ j, j ∉ F → 0 ≤ z j) ∧ (∀ j, j ∉ F → 0 ≤ dot (K j) z) ∧
+        (∀ j ∈ F, dot (K j) z = 0) ∧ ∀ j, j ∉ F → 0 < z j + dot (K j) z) ∧
+    ∀ (A : κ → ι → R) (a : κ → R) (c : ι → R) (F : Finset ι) (E : Finset κ),
+      ((∃ s₀ x₀, 0 < s₀ ∧ Primal A a F E s₀ x₀) → (∃ t₀ l₀, 0 < t₀ ∧ Dual A c F E t₀ l₀) →
+        ∃ (s : R) (x : ι → R) (l : κ → R), 0 < s ∧ Primal A a F E s x ∧ Dual A c F E s l ∧ dot c x = dot l a ∧
+          (∀ j, j ∉ F → 0 < x j ∧ s * c j - (dot l fun i => A i j) = 0 ∨
+            x j = 0 ∧ 0 < s * c j - dot l fun i => A i j) ∧
+          ∀ i, i ∉ E → 0 < l i ∧ dot (A i) x - s * a i = 0 ∨ l i = 0 ∧ 0 < dot (A i) x - s * a i) ∧
+      ((∀ r : R, 0 < r → ∃ r' : R, r' * r = 1) → (∃ x₀, Primal A a F E 1 x₀) →
+        ((∃ l₀, Dual A c F E 1 l₀) →
+          ∃ (x : ι → R) (l : κ → R), Primal A a F E 1 x ∧ Dual A c F E 1 l ∧ dot c x = dot l a ∧
+            (∀ x', Primal A a F E 1 x' → dot c x ≤ dot c x') ∧ (∀ l', Dual A c F E 1 l' → dot l' a ≤ dot l a) ∧
+            (∀ j, j ∉ F → 0 < x j ∧ c j - (dot l fun i => A i j) = 0 ∨
+              x j = 0 ∧ 0 < c j - dot l fun i => A i j) ∧
+            ∀ i, i ∉ E → 0 < l i ∧ dot (A i) x - a i = 0 ∨ l i = 0 ∧ 0 < dot (A i) x - a i) ∧
+        ((∃ v, ∀ x, Primal A a F E 1 x → v ≤ dot c x) → ∃ l, Dual A c F E 1 l)) := by
+  have split : ∀ {u v : R}, 0 < u + v ∧ u * v = 0 → 0 < u ∧ v = 0 ∨ u = 0 ∧ 0 < v := fun {u v} ⟨h, h0⟩ => by
+    rcases mul_eq_zero.1 h0 with rfl | rfl
+    · exact .inr ⟨rfl, by simpa using h⟩
+    · exact .inl ⟨by simpa using h, rfl⟩
+  refine ⟨tucker, fun A a c F E => ⟨?_, ?_⟩⟩
+  · rintro ⟨s₀, x₀, hs₀, hx₀⟩ ⟨t₀, l₀, ht₀, hl₀⟩
+    obtain ⟨s, x, l, hs, hx, hl, he, h1, h2⟩ := strong_duality hs₀ ht₀ hx₀ hl₀
+    exact ⟨s, x, l, hs, hx, hl, he, fun j hj => split (h1 j hj), fun i hi => split (h2 i hi)⟩
+  · rintro hR ⟨x₀, hx₀⟩
+    refine ⟨?_, fun ⟨v, hv⟩ => dual_feasible_of_bounded hR hx₀ hv⟩
+    rintro ⟨l₀, hl₀⟩
+    obtain ⟨x, l, hx, hl, he, h1, h2⟩ := strong_duality_of_inv hR hx₀ hl₀
+    refine ⟨x, l, hx, hl, he, fun x' hx' => ?_, fun l' hl' => ?_, fun j hj => split (h1 j hj), fun i hi => split (h2 i hi)⟩
+    · simpa [he] using weak_duality hx' hl
+    · simpa [← he] using weak_duality hx hl'
+
 end ToricConicOpt.OrderedRing

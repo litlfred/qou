@@ -46,6 +46,7 @@ stays phase-4.
 -- Ref: [jones1987] https://doi.org/10.2307/1971403
 -/
 import HeckeTemperleyLieb.HeckeTauAssignmentCanonicity
+import Mathlib.Data.Fintype.Basic
 
 namespace QOU.Machinery.CoxeterParabolic
 
@@ -160,15 +161,16 @@ def flipA3 : Fin 3 ≃ Fin 3 where
   right_inv := by decide
 
 /-- The A₃ matrix is flip-symmetric. -/
-lemma flipA3_symm : ∀ a b, (Aₙ 3) (flipA3 a) (flipA3 b) = (Aₙ 3) a b := by
-  decide
+lemma flipA3_symm : ∀ a b, (CoxeterMatrix.A 3) (flipA3 a) (flipA3 b) = (CoxeterMatrix.A 3) a b := by
+  intro a b
+  fin_cases a <;> fin_cases b <;> rfl
 
 /-- **The flip edge at A₃**: the `(2,1)`-assignment is the pullback of
 the `(0,1)`-assignment along the flip automorphism — the two braid
 pairs of the A₃ diagram carry coherently-identified assignments, even
 though (by `tauAssignment_pair_dependent`) the assignments themselves
 are distinct functions. -/
-theorem tauAssignment_flip_coherent (v : (Aₙ 3).Group → ℂ) :
+theorem tauAssignment_flip_coherent (v : (CoxeterMatrix.A 3).Group → ℂ) :
     (tauAssignmentAtRank csA3 (flipA3 0) (flipA3 1) (by decide)
         (simple_ne_map csA3 flipA3 simple_ne_A3_01)).toFun v
       = (tauAssignmentAtRank csA3 0 1 (by decide) simple_ne_A3_01).toFun

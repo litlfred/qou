@@ -83,7 +83,7 @@ theorem qPoch_dvd_of_le {N M : ℕ} (h : N ≤ M) : qPoch N ∣ qPoch M :=
   Finset.prod_dvd_prod_of_subset _ _ _ (Finset.range_subset_range.mpr h)
 
 /-- The level-`N` ideal `((q;q)_N) ⊆ ℤ[q]`. -/
-abbrev qPochIdeal (N : ℕ) : Ideal ℤ[X] :=
+noncomputable abbrev qPochIdeal (N : ℕ) : Ideal ℤ[X] :=
   Ideal.span {qPoch N}
 
 /-- The ideals descend: `((q;q)_M) ≤ ((q;q)_N)` for `N ≤ M`. -/
@@ -150,10 +150,11 @@ theorem project_apply (n : ℕ) (hn : n ≠ 0) (x : Habiro) :
   rfl
 
 /-- The constant threads: `p ↦ (N ↦ p mod (q;q)_N)`. -/
-def ofPoly : ℤ[X] →+* Habiro :=
+noncomputable def ofPoly : ℤ[X] →+* Habiro :=
   RingHom.codRestrict (Pi.ringHom fun N => Ideal.Quotient.mk (qPochIdeal N)) Habiro
     (fun p N M h => by
-      simp only [Pi.ringHom_apply, bond, Ideal.Quotient.factor_mk])
+      simp only [Pi.ringHom_apply, bond]
+      exact Ideal.Quotient.factor_mk _ _)
 
 @[simp] theorem ofPoly_apply (p : ℤ[X]) (N : ℕ) :
     ((ofPoly p : Habiro) : ∀ N, ℤ[X] ⧸ qPochIdeal N) N = Ideal.Quotient.mk (qPochIdeal N) p :=

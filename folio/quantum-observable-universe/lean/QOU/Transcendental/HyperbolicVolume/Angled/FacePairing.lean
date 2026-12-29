@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Complex.Polynomial.Basic
 import QOU.Core.MobiusDivisionRing
 import QOU.Core.GluingSigns
 import QOU.Transcendental.HyperbolicVolume.Angled.VertexBracket

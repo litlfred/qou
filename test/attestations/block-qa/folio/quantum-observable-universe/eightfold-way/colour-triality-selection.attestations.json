@@ -38,6 +38,22 @@
         },
         "reviewed_tree": "59749df80a21127d9d270b6860510c09164a5092",
         "evidence": "The four items are unchanged and match TrialitySelectionRule. Only the sentence on the singlet criterion changed: it links prop:singlet-criterion (exists_specialUnitary_invariant_iff with N = 3) in place of a citation."
+      },
+      {
+        "field_hash": {
+          "md": "a3f5d7f0286d",
+          "ts": "31810fc96eb9",
+          "lean": "62a1a2efd93f",
+          "lean_statement": "77e827e700fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "89af11ab449ff4cbb24a8304e5cd226571e8f957",
+        "evidence": "Read page, proof page and Lean statement side by side on 2026-12-28: the theorem named by lean.ref states every numbered item under the hypotheses of the page, and the narrative proof follows the same steps as the lemmas it combines"
       }
     ]
   }

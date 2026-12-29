@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of Braid words of a degree-one element have non-hyperbolic closures",
   "uses": [
-    "papers/quantum-observable-universe/blocks/lem-degree-one-braid-trivial-volume"
+    "papers/quantum-observable-universe/blocks/lem-degree-one-braid-trivial-volume",
+    "papers/quantum-observable-universe/blocks/thm-closed-braid-simplicial-volume"
   ],
   "text": "degree-one-braid-trivial-volume-proof.md",
   "provenance": "authored"

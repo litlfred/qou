@@ -128,7 +128,7 @@ theorem faceEnergy_le_choose {A : ℕ} (G : SimpleGraph (Fin A)) [DecidableRel G
 /-- At four cells the cap is six. -/
 theorem faceEnergy_four_le_six (G : SimpleGraph (Fin 4)) [DecidableRel G.Adj]
     {ε : K} (hε : 0 ≤ ε) : faceEnergy G ε ≤ 6 * ε := by
-  simpa using faceEnergy_le_choose G hε
+  simpa [show Nat.choose 4 2 = 6 from rfl] using faceEnergy_le_choose G hε
 
 end Cap
 

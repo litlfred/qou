@@ -1,4 +1,5 @@
 {
+ "scriptFile": "chordal_probe.py",
  "tri3": {
   "A": 3,
   "kind": "2tree",

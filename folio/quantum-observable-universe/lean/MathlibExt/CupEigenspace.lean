@@ -12,7 +12,7 @@ import Mathlib.RingTheory.Noetherian.Basic
 # The cup eigenspace of the snake braiding is the line `R·η`, at every rank
 
 Owner 2026-12-18 19:52Z: "prove all assertions in lean". The coordinator's spectral reading of
-condition 3(b) was: the cup relation fills one eigenspace of the quadratic braiding exactly when
+axiom N0 was: the cup relation fills one eigenspace of the quadratic braiding exactly when
 `n = 2`. For the braiding the axioms give this is **false as stated**, and this file proves the
 corrected statements.
 
@@ -224,7 +224,7 @@ theorem finrank_ker_eq [Nontrivial R] (η : M) (ε : M →ₗ[R] R) {δ : R} (h�
   haveI : Module.Finite R (R ∙ η) := Module.Finite.equiv eη
   haveI : Module.Finite R M := Module.Finite.equiv e.symm
   haveI : Module.Finite R (LinearMap.ker ε) :=
-    Module.Finite.of_surjective (Submodule.linearProjOfIsCompl _ _ hc.symm)
+    Module.Finite.of_surjective (Submodule.projectionOnto _ _ hc.symm)
       (Submodule.linearProjOfIsCompl_surjective _)
   have h1 : Module.finrank R (R ∙ η) = 1 := by
     rw [← eη.finrank_eq, Module.finrank_self]

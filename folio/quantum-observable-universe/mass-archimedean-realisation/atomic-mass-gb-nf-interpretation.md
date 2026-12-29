@@ -20,8 +20,8 @@ not an independent absolute-mass prediction.
 
 By the categorical-mass identity
 ([categorical mass = Markov](#prop:categorical-mass-markov)):
-$\mathfrak{m}_{q,K} = \lvert\!\mathrm{tr}_M(\rho(\mathcal{B}_K))\!\rvert$
-provides the dimensionless mass ratio. To obtain MeV, one multiplies
+$\mathfrak{m}_{q,K} = \mathrm{tr}_M(\rho(\mathcal{B}_K))$,
+and its absolute value provides the dimensionless mass ratio. To obtain MeV, one multiplies
 by a calibration factor with the dimensions of energy. The
 **categorical density** $\rho_K$ packages this calibration as a
 braid-class invariant:

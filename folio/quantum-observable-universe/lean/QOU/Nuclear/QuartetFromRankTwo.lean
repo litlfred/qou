@@ -3,7 +3,7 @@ import Mathlib.Tactic
 /-!
 # Only a complete quartet closes when each fibre has rank two
 
-Bean `qou-h1e0`. Audit `docs/audits/2026-12-18-quartet-from-rank-two.md`. Builds on the observability axiom 3(b)
+Bean `qou-h1e0`. Audit `docs/audits/2026-12-18-quartet-from-rank-two.md`. Builds on the observability axiom N0
 (the vacuum ring `R⟨τ(V)⟩/(τ(coev))` is Noetherian, equivalently fibre rank `n = 2`; PR 15560,
 `VacuumRingCupHilbert.gkFinite_iff_eq_two`).
 

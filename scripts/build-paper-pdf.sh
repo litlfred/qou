@@ -570,6 +570,47 @@ for f in pathlib.Path(sys.argv[1]).glob("*.tex"):
 print(f"==> {n} tall table(s) set as longtable")
 PY8
 
+# A table of plain l/c/r columns (no p{...}, so the longtable pass above leaves
+# it alone) can also pass \maxdimen when it has hundreds of rows: the index of
+# propositions in notation.md reached about 1,400 rows on 2026-12-28 and
+# pdflatex aborted with "Dimension too large" then "TeX capacity exceeded" at
+# its \end{adjustbox}. Such a table is one row per line, so split it into boxes
+# of CHUNK rows, each repeating the header, which keeps its look and its width
+# scaling. A table whose body is not one row per line is left alone.
+python3 -I - "$OUT/chapters" <<'PY9'
+import pathlib, re, sys
+pat = re.compile(
+    r"\\begin\{adjustbox\}\{max width=\\linewidth\}\n"
+    r"\\begin\{tabular\}\{([lcr ]+)\}\n"
+    r"(.*?)\\end\{tabular\}\n\\end\{adjustbox\}",
+    re.S,
+)
+CHUNK = 150
+n = 0
+for f in pathlib.Path(sys.argv[1]).glob("*.tex"):
+    s = f.read_text(encoding="utf-8")
+    def sub(m):
+        global n
+        lines = m.group(2).rstrip("\n").split("\n")
+        if "\\midrule" not in lines or lines[-1].strip() != "\\bottomrule":
+            return m.group(0)
+        h = lines.index("\\midrule")
+        head, body = lines[:h + 1], lines[h + 1:-1]
+        if len(body) <= CHUNK or not all(l.rstrip().endswith("\\\\") for l in body):
+            return m.group(0)
+        n += 1
+        out = []
+        for i in range(0, len(body), CHUNK):
+            out.append("\\begin{adjustbox}{max width=\\linewidth}\n\\begin{tabular}{" + m.group(1) + "}\n"
+                       + "\n".join(head + body[i:i + CHUNK] + ["\\bottomrule"])
+                       + "\n\\end{tabular}\n\\end{adjustbox}")
+        return "\n\n".join(out)
+    t = pat.sub(sub, s)
+    if t != s:
+        f.write_text(t, encoding="utf-8")
+print(f"==> {n} very long plain table(s) split into boxes")
+PY9
+
 # A sentence that continues after display math ("... the composites $$...$$
 # and its mirror equal id") is written in markdown with a blank line after the
 # display, which LaTeX reads as a new, indented paragraph. Fold the blank line

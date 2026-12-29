@@ -1,4 +1,4 @@
-Let $R \neq 0$ be a commutative ring. Let $Q$ be a model over $R$ that satisfies the rigidity, Haar-integration, observability and volume-constraint conditions of a [quantum observable universe](#def:quantum-observable-universe). Let $\mathcal{D}$ be its transcribed category, with a faithful $R$-linear monoidal functor $\tau$ to the $R$-modules, Hopf–Haar object $A$ and reduced adjoint object $\mathrm{Ad}(A)$. Let $a \in R$ be a unit, and put
+Let $R \neq 0$ be a commutative ring. Let $Q$ be a model over $R$ that satisfies axioms N0, N1, W0, W1 and W2 of a [quantum observable universe](#def:quantum-observable-universe). Let $\mathcal{D}$ be its transcribed category, with a faithful $R$-linear monoidal functor $\tau$ to the $R$-modules, Hopf–Haar object $A$ and reduced adjoint object $\mathrm{Ad}(A)$. Let $a \in R$ be a unit, and put
 $$
   \delta = -(a^2 + a^{-2}) .
 $$
@@ -8,7 +8,7 @@ $$
 $$
 Compositions, tensor products, crossings, balancing twists and duals are formed in each member of the pair.
 
-1. The category $\mathcal{T} \boxtimes \mathcal{D}$ has a faithful $R$-linear monoidal functor to the $R$-modules. With the Hopf–Haar object $(0, A)$, the reduced adjoint object $(0, \mathrm{Ad}(A))$ and the fundamental object $V_{\mathrm f} = (1, \mathbf{1})$ it is a model $Q_a$ over $R$ that satisfies the same four conditions. The volume form and the coform are the cap and the cup.
+1. The category $\mathcal{T} \boxtimes \mathcal{D}$ has a faithful $R$-linear monoidal functor to the $R$-modules. With the Hopf–Haar object $(0, A)$, the reduced adjoint object $(0, \mathrm{Ad}(A))$ and the fundamental object $V_{\mathrm f} = (1, \mathbf{1})$ it is a model $Q_a$ over $R$ that satisfies the same axioms. The volume form and the coform are the cap and the cup.
 2. The fibre of $V_{\mathrm f}$ is free of rank two. The loop value of $Q_a$ is $\delta$, and the balancing twist on $V_{\mathrm f}$ is $a^3$.
 3. The two crossings $\beta_{V_{\mathrm f},V_{\mathrm f}}$ and $\beta_{V_{\mathrm f},V_{\mathrm f}}^{-1}$ are different exactly if $a^2 \neq 1$.
 4. One has $\delta^2 - 4 = a^{-4}(a^4 - 1)^2$. So $\delta^2 - 4$ is not a zero divisor exactly if $a^4 - 1$ is not a zero divisor.
@@ -22,4 +22,4 @@ The crossing in $\mathcal{T}$ is the one of the Kauffman bracket \cite{kauffman1
 
 **Example.** Let $R = \mathbb{Q}$, let $Q$ be the model of the existence proposition for $q = 2$, and let $a = 2$. Then $Q_a$ has two different crossings, the loop value $\delta = -\frac{17}{4}$ and $\delta^2 - 4 = \frac{225}{16}$.
 
-**Remark.** The following is not part of the proved statement. The measurability condition $c_1 = c_2 = 0$ is a condition on the reduced adjoint object. By item 5 this object and its morphisms are the same in $Q$ and in $Q_a$.
+**Remark.** The following is not part of the proved statement. The measurability condition $c_1 = c_2 = 0$ is a condition on a bundle realisation of the reduced adjoint object, not an axiom. By item 5 this object and its morphisms are the same in $Q$ and in $Q_a$.

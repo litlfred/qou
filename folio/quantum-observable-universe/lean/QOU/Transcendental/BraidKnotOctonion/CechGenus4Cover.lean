@@ -1,6 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.CechGenus4Cover.DegSOne
 import QOU.Transcendental.BraidKnotOctonion.CechGenus4Space
-import QOU.Core.Cech.Genus4DegreeLinear
 
 /-!
 # `H²` of the open-star cover of a triangulated surface (route R3, step S2b)
@@ -26,8 +25,7 @@ Bean `qou-skn4`.
 
 -- Ref: [leitner2026] lifting-and-descent, route R3, surface step S2
 
-The linear algebra of the degree (`deg_sub`, `V2_map`, `deg_map`) now lives in
-`QOU.Core.Cech.Genus4DegreeLinear` (same names; strangler bean `qou-tnz4`).
+The linear algebra of the degree (`deg_sub`, `V2_map`, `deg_map`) is in `QOU.Core.Cech.TriSurface`.
 -/
 
 open CategoryTheory Opposite TopologicalSpace

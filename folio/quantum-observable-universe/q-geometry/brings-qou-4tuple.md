@@ -1,18 +1,18 @@
-The archimedean :refterm[quantum observable universe]{#quantum-observable-universe} ([$\mathbb{C}$-quantum observable universe](#ex:c-quantum-observable-universe)) is constructed explicitly for Bring's surface. The five homogeneous coordinates $x_j$, $j\in\{0,\dots,4\}$, split into *spacetime* and *color* degrees of freedom:
+The archimedean :refterm[quantum observable universe]{#quantum-observable-universe} ([$\mathbb{C}$-quantum observable universe](#ex:c-quantum-observable-universe)) is constructed explicitly for Bring's surface. The five homogeneous coordinates $x_j$, $j\in\{0,\dots,4\}$, split into two *pair coordinates* and three *color coordinates*:
 
 $$
-  \underbrace{x_0, x_1}_{\text{spacetime}}
+  \underbrace{x_0, x_1}_{\text{pair}}
   \qquad
   \underbrace{x_2, x_3, x_4}_{\text{color}}.
 $$
 
-The projective ratio $z = x_0/x_1 \in \mathbb{P}^1(\mathbb{C})$ parametrises the spacetime base.
+The projective ratio $z = x_0/x_1 \in \mathbb{P}^1(\mathbb{C})$ is the coordinate on the base. The pair coordinates are named for their number: they are not positions or times.
 
 **1. CR manifold $M_S$.**
 Let $S$ denote Bring's surface ([Bring's surface](#def:brings-surface)). Because $S$ is a Riemann surface (real dimension $2$), it does not itself carry a contact form. The CR manifold is the unit circle bundle $M_S = \{(p,\eta) \in T^*S : \lvert\eta\rvert_{g_S} = 1\}$, where $g_S$ is the Fubini–Study metric restricted to $S$. The Liouville $1$-form $\lambda = \eta\,dz$ on $T^*S$ restricts to a contact form $\varTheta = \lambda\big|_{M_S}$ \cite{blair2010}, making $M_S$ a $3$-dimensional strictly pseudoconvex CR manifold \cite{dragomir-tomassini2006}.
 
 **2. Principal bundle $P$.**
-The branched covering $\pi\colon S \to \mathbb{P}^1(\mathbb{C})$ (degree $3$, six branch points) lifts to a principal $\mathrm{SU}(2)$-bundle $P \to M_S$. In the spacetime coordinate $z$, the transition functions of $P$ are the $\mathrm{SU}(2)$ holonomy matrices $H_1,H_2$ around the branch cuts. In the color coordinates $(x_2,x_3,x_4)$, the $S_3$ permutation of the three sheets yields the $\mathrm{SO}(3)$ holonomy representation ([SU(2) generators](#def:su2-generators)–[SO(3) generators](#def:so3-generators)).
+The branched covering $\pi\colon S \to \mathbb{P}^1(\mathbb{C})$ (degree $3$, six branch points) lifts to a principal $\mathrm{SU}(2)$-bundle $P \to M_S$. In the pair ratio $z$, the transition functions of $P$ are the $\mathrm{SU}(2)$ holonomy matrices $H_1,H_2$ around the branch cuts. In the color coordinates $(x_2,x_3,x_4)$, the $S_3$ permutation of the three sheets yields the $\mathrm{SO}(3)$ holonomy representation ([SU(2) generators](#def:su2-generators)–[SO(3) generators](#def:so3-generators)).
 
 **3. State bundle $\mathcal{S}$.**
 The associated state bundle is $\mathcal{S} = P \times_G \mathbb{P}^1(\mathbb{C})$. Its fibre at each point of $M_S$ is the color $\mathbb{P}^1(\mathbb{C})$ parametrised by the three roots of the elliptic cubic.
@@ -35,4 +35,4 @@ $$
 It couples the color curvature to the contact geometry. At the six branch points (where color sheets merge), $\lVert F_A^+\rVert$ is maximal and $q \to \infty$ (deep-quantum regime). Away from the defects, $q \to 1$ (classicality).
 
 **Summary.**
-The contact form $\varTheta$, the gauge group $G = \mathrm{SU}(2)$ and the state bundle $\mathcal{S}$ make Bring's surface a Descartes universe ($\chi(\mathcal{S}) = -6$) ([Bring's surface](#ex:brings-surface)). Every QOU structure (contact form, Reeb field, Levi form, aether deformation parameter, $q$-deformed operators) is determined by the spacetime coordinate $z = x_0/x_1$ and the color coordinates $(x_2, x_3, x_4)$.
+The contact form $\varTheta$, the gauge group $G = \mathrm{SU}(2)$ and the state bundle $\mathcal{S}$ make Bring's surface a Descartes universe ($\chi(\mathcal{S}) = -6$) ([Bring's surface](#ex:brings-surface)). Every QOU structure (contact form, Reeb field, Levi form, aether deformation parameter, $q$-deformed operators) is determined by the pair ratio $z = x_0/x_1$ and the color coordinates $(x_2, x_3, x_4)$.

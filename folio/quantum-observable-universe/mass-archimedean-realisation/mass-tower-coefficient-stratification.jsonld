@@ -5,34 +5,29 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-mass-tower-coefficient-stratification",
+  "@id": "papers/quantum-observable-universe/blocks/prop-mass-tower-coefficient-stratification",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:mass-tower-coefficient-stratification",
-  "kind": "conjecture",
-  "title": "Mass-tower coefficients $(\\lambda_V, \\lambda_S, \\lambda_{\\mathrm{pair}}, \\alpha_k)$ as Wedderburn-block projections",
+  "label": "prop:mass-tower-coefficient-stratification",
+  "kind": "proposition",
+  "title": "Each mass-tower coefficient is read off on its own stratum, and every value occurs",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-unified-curvature-rank-mass-formula",
-    "papers/quantum-observable-universe/blocks/prop-knot-factor-spectral-form",
+    "papers/quantum-observable-universe/blocks/prop-unified-curvature-rank-mass-formula",
     "papers/quantum-observable-universe/blocks/prop-plancherel-weight-boundedness"
   ],
   "proofs": [
-    "papers/quantum-observable-universe/blocks/prf-mass-tower-coefficient-stratification-sketch"
+    "papers/quantum-observable-universe/blocks/prf-mass-tower-coefficient-stratification"
   ],
   "tags": [
     "mass-tower",
     "bethe-weizsacker",
-    "lambda-V",
-    "lambda-S",
-    "lambda-pair",
     "alpha-k",
     "wedderburn",
-    "stratification",
-    "coordination"
+    "stratification"
   ],
-  "leanRef": "qou:QOU.BraidKnot.mass_tower_coefficient_stratification",
+  "leanRef": "qou:QOU.MassTheory.StratifiedMass.mass_tower_coefficient_stratification",
   "text": "mass-tower-coefficient-stratification.md",
   "leanSource": "mass-tower-coefficient-stratification.lean",
   "provenance": "authored"

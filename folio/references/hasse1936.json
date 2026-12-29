@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hasse1936",
+  "type": "article-journal",
+  "title": "Theorie der höheren Differentiale in einem algebraischen Funktionenkörper",
+  "author": [
+    {
+      "family": "Hasse",
+      "given": "Helmut"
+    }
+  ],
+  "container-title": "Journal für die reine und angewandte Mathematik",
+  "issued": {
+    "date-parts": [
+      [
+        1936
+      ]
+    ]
+  },
+  "volume": "175",
+  "page": "50-54",
+  "note": "verified 2026-12-27 on the EuDML record 149955 (author, journal, volume, pages, 1936). The title is given as on the Lean site; EuDML shows a longer title beginning with these words, which was not transcribed in full."
+}

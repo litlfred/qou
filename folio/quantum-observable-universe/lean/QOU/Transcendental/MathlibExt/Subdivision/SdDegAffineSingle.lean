@@ -1,5 +1,7 @@
 import QOU.Transcendental.MathlibExt.Subdivision.AffineMap2
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Subdivision: `sdDeg_affine_single`
 

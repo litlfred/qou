@@ -19,7 +19,7 @@ variable {Γ : Subgroup SL2C}
 theorem contDiff_mirror : ContDiff ℝ (⊤ : ℕ∞) mirror := by
   refine contDiff_pi.2 fun i => ?_
   fin_cases i
-  exacts [contDiff_apply ℝ ℝ 0, (contDiff_apply ℝ ℝ 1).neg, contDiff_apply ℝ ℝ 2]
+  exacts [contDiff_apply ℝ (fun _ => ℝ) 0, (contDiff_apply ℝ (fun _ => ℝ) 1).neg, contDiff_apply ℝ (fun _ => ℝ) 2]
 
 theorem mirror_injective : Function.Injective mirror := fun p q h => by rw [← mirror_mirror p, h, mirror_mirror]
 
