@@ -2394,7 +2394,7 @@
 | [ex:q-torsion-leaf](#ex:q-torsion-leaf) | $q$-Torsion leaf | Ch 4 | [`QOU.QTorsionLeaf`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.Particles/QOU.QTorsionLeaf) |
 | [ex:aether-parameter-su2](#ex:aether-parameter-su2) | Aether deformation parameter for $\mathrm{SU}(2)$ | Ch 4 | [`QOU.HeckeTemperleyLieb.DeformationParameterSU2.deformation_parameter_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.HeckeTemperleyLieb.DeformationParameterSU2/QOU.HeckeTemperleyLieb.DeformationParameterSU2.deformation_parameter_every_item) |
 | [ex:ale](#ex:ale) | ALE links | Ch 5 | — |
-| [ex:threading-link-alexander](#ex:threading-link-alexander) | Alexander and reduced Alexander polynomial of the threading link $T(2,N)$ | Ch 27 | — |
+| [ex:threading-link-alexander](#ex:threading-link-alexander) | Alexander and reduced Alexander polynomial of the threading link $T(2,N)$ | Ch 27 | [`QOU.LinkCarrier.threading_link_alexander_every_item`](https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.ConwayLinking/QOU.LinkCarrier.threading_link_alexander_every_item) |
 | [ex:brane-tower-levels](#ex:brane-tower-levels) | Archimedean realisation of the brane tower | Ch 6 | — |
 | [ex:c-quantum-observable-universe](#ex:c-quantum-observable-universe) | Archimedean realisation: quantum observable universe | Ch 4 | [`QOU.CQuantumObservableUniverse`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.CRRealisation/QOU.CQuantumObservableUniverse) |
 | [ex:c-quantum-universe](#ex:c-quantum-universe) | Archimedean realisation: quantum universe | Ch 4 | [`QOU.CRManifoldData`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.CRRealisation/QOU.CRManifoldData) |
