@@ -9,7 +9,7 @@ tags:
     - standard-model
     - n-table
 created_at: 2026-12-29T16:38:35Z
-updated_at: 2026-12-29T20:20:00Z
+updated_at: 2026-12-29T21:55:00Z
 parent: qou-x2v3
 ---
 
@@ -31,14 +31,6 @@ parent: qou-x2v3
 
 **Added 18:1xZ (owner 17:47:30Z "formalize and write up").** Volume II: `rem:beyond-by-relation`, `prop:strands-joined`, `rem:joined-strands-su5`, `prop:further-line`. Volume III: `rem:testing-relations`. Lean `MathlibExt.StrandsJoined`, no sorry.
 
-**State 2026-12-29 20:20Z. Stopped; the owner hands over to another agent** (20:18:48Z "agent taking over. stand down."). PR #21562 is a draft on `main`, mergeable, head 46d8d44b7. `main` with the Standard Model axioms is merged in, 12 rows are counted, F32 is a sum over orderings (#21573), `mathlibContrib` is pinned to c4620056a4. S0 says that the crossings of V and W have two eigenvalues, so "not elliptic" is a consequence; the elliptic colour row stays.
-- Passed: named-choices ratchet, references.bib, graph check (one small merge before this head).
-- Not run on this head: paper preflight, strangler ratchet, Lean build with the new pin.
+**Merged.** PR #21562 is in `main` since 2026-12-29 21:54Z (merge commit 5b4e317eae), with the six row splits the owner approved and F32 as a sum over orderings (#21573). S0 says that the crossings of V and W have two eigenvalues, so "not elliptic" is a consequence; the elliptic colour row stays.
 
-**Next step.**
-1. Add the six row splits the owner approved. Apply commit cdb09a3cec (branch `claude/named-choices-splits-2026-12-29`) to #21562 at head 46d8d44b7. The steps are in the project memory note `n26-n12-force-strands-dec29`.
-2. Run the three checks above. Keep the committed indices: `gen-volume-indices.ts` without the mathlib4 fork drops 187 Lean links.
-3. An independent check of `prop:strands-joined` and `prop:further-line` against `MathlibExt.StrandsJoined`; so far only the author's.
-4. The owner reads the pages.
-
-**Waits on.** The owner's approval to merge #21562. The PRs before it are in `main`.
+**Next step.** An independent check of the text of `prop:strands-joined` and `prop:further-line` against `MathlibExt.StrandsJoined`. When this was written, only the author's own check was known. Close this bean when that is done.
