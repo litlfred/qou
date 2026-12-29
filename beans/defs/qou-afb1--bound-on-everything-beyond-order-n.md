@@ -23,3 +23,5 @@ Done: exact error of the averaged weight (order_n_error_exact) and of the respon
 Volume: only the cumulant form lets independent parts drop out. That form is in Lean at every order (response_error_exact, kap_independent). Open: a bound uniform in the volume for n >= 2 (linked-cluster estimate). Spinless n = 1 is uniform.
 
 After two orders the error is at most t² (g³ + 5/2 g β + δ/8)/(1 - t g)² in every volume (docs/audits/2026-12-29-fine-structure-uniform-bound.md, PR 21618). By hand with Brascamp-Lieb; Lean UniformLoopBound.lean has the elementary steps. Open: order three and up.
+
+All orders: |P - D_t| <= 3 s g/(1-s), s = t g < 1, D_t = loops damped by their own photon, uniform in the volume (docs/audits/2026-12-29-fine-structure-dressed-bound.md, Lean DressedLoopBound.lean, independently checked by an agent). At q0 as bare gap, spinless: error -0.10% to +0.21% of D_t.
