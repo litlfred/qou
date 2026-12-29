@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T23:04:04Z",
- "generatedBy": "preview-index.yml run 52632959346",
+ "generatedAt": "2026-12-29T23:06:57Z",
+ "generatedBy": "preview-index.yml run 52632969702",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,21 @@
  },
  "prs": [
   {
+   "number": 21638,
+   "title": "Spin 1/2 at bare mass zero or negative: the observed strength stays between 0 and the bare one",
+   "stage": "draft",
+   "labels": [],
+   "head": "5226ca5f7ef06ca68fae166b1b7a7faed85f8987",
+   "branch": "claude/fine-structure-spin-half-negative-mass-2026-12-29",
+   "updatedAt": "2026-12-29T23:05:49Z",
+   "createdAt": "2026-12-29T22:56:23Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9g5EQ79ercrzuSuHihRkFi"
+   }
+  },
+  {
    "number": 21640,
    "title": "Move the fluid dynamics chapter to Volume 1",
    "stage": "draft",
@@ -122,21 +137,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
-   }
-  },
-  {
-   "number": 21638,
-   "title": "Spin 1/2 at bare mass zero or negative: the observed strength stays between 0 and the bare one",
-   "stage": "draft",
-   "labels": [],
-   "head": "2aa2a0b416709853490fcf8457613fde578e8f33",
-   "branch": "claude/fine-structure-spin-half-negative-mass-2026-12-29",
-   "updatedAt": "2026-12-29T22:56:24Z",
-   "createdAt": "2026-12-29T22:56:23Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9g5EQ79ercrzuSuHihRkFi"
    }
   },
   {
