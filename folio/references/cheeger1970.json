@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cheeger1970",
+  "type": "chapter",
+  "title": "A lower bound for the smallest eigenvalue of the Laplacian",
+  "author": [
+    {
+      "family": "Cheeger",
+      "given": "Jeff"
+    }
+  ],
+  "publisher": "Princeton University Press",
+  "publisher-place": "Princeton, NJ",
+  "container-title": "Problems in Analysis: A Symposium in Honor of Salomon Bochner",
+  "page": "195-199",
+  "DOI": "10.1515/9781400869312-013",
+  "note": "Edited by R. C. Gunning. De Gruyter lists the chapter as pages 195-200 with a 1971 date.",
+  "issued": {
+    "date-parts": [
+      [
+        1970
+      ]
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kigami2001",
+  "type": "book",
+  "title": "Analysis on Fractals",
+  "author": [
+    {
+      "family": "Kigami",
+      "given": "Jun"
+    }
+  ],
+  "publisher": "Cambridge University Press",
+  "publisher-place": "Cambridge",
+  "collection-title": "Cambridge Tracts in Mathematics",
+  "collection-number": "143",
+  "DOI": "10.1017/CBO9780511470943",
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  }
+}

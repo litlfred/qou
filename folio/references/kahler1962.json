@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kahler1962",
+  "type": "article-journal",
+  "title": "Der innere Differentialkalkül",
+  "author": [
+    {
+      "family": "Kähler",
+      "given": "Erich"
+    }
+  ],
+  "container-title": "Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg",
+  "volume": "25",
+  "issue": "3",
+  "page": "192-205",
+  "DOI": "10.1007/BF02992927",
+  "note": "A longer paper with the same title appeared in Rendiconti di Matematica e delle sue Applicazioni (5) 21 (1962).",
+  "issued": {
+    "date-parts": [
+      [
+        1962
+      ]
+    ]
+  }
+}

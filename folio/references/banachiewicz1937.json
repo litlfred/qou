@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "banachiewicz1937",
+  "type": "article-journal",
+  "title": "Zur Berechnung der Determinanten, wie auch der Inversen, und zur darauf basierten Auflösung der Systeme linearer Gleichungen",
+  "author": [
+    {
+      "family": "Banachiewicz",
+      "given": "Tadeusz"
+    }
+  ],
+  "container-title": "Acta Astronomica, Série C",
+  "volume": "3",
+  "page": "41-67",
+  "note": "Block (Schur-complement) inversion formula.",
+  "issued": {
+    "date-parts": [
+      [
+        1937
+      ]
+    ]
+  }
+}

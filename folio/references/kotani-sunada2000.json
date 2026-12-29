@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kotani-sunada2000",
+  "type": "article-journal",
+  "title": "Zeta functions of finite graphs",
+  "author": [
+    {
+      "family": "Kotani",
+      "given": "Motoko"
+    },
+    {
+      "family": "Sunada",
+      "given": "Toshikazu"
+    }
+  ],
+  "URL": "https://www.ms.u-tokyo.ac.jp/journal/abstract/jms070102.html",
+  "container-title": "Journal of Mathematical Sciences, the University of Tokyo",
+  "volume": "7",
+  "issue": "1",
+  "page": "7-25",
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  }
+}

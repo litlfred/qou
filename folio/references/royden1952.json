@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "royden1952",
+  "type": "article-journal",
+  "title": "Harmonic functions on open Riemann surfaces",
+  "author": [
+    {
+      "family": "Royden",
+      "given": "H. L."
+    }
+  ],
+  "container-title": "Transactions of the American Mathematical Society",
+  "volume": "73",
+  "issue": "1",
+  "page": "40-94",
+  "DOI": "10.2307/1990823",
+  "issued": {
+    "date-parts": [
+      [
+        1952
+      ]
+    ]
+  }
+}

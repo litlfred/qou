@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "soardi1994",
+  "type": "book",
+  "title": "Potential Theory on Infinite Networks",
+  "author": [
+    {
+      "family": "Soardi",
+      "given": "Paolo M."
+    }
+  ],
+  "publisher": "Springer",
+  "publisher-place": "Berlin",
+  "collection-title": "Lecture Notes in Mathematics",
+  "collection-number": "1590",
+  "DOI": "10.1007/BFb0073995",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  }
+}

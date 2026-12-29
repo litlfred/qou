@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "rayleigh1877",
+  "type": "book",
+  "title": "The Theory of Sound, Volume I",
+  "author": [
+    {
+      "family": "Strutt",
+      "given": "John William"
+    }
+  ],
+  "publisher": "Macmillan",
+  "publisher-place": "London",
+  "note": "Published under the name Lord Rayleigh (John William Strutt, 3rd Baron Rayleigh).",
+  "issued": {
+    "date-parts": [
+      [
+        1877
+      ]
+    ]
+  }
+}

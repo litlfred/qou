@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dedekind1872",
+  "type": "book",
+  "title": "Stetigkeit und irrationale Zahlen",
+  "author": [
+    {
+      "family": "Dedekind",
+      "given": "Richard"
+    }
+  ],
+  "publisher": "Friedrich Vieweg und Sohn",
+  "publisher-place": "Braunschweig",
+  "issued": {
+    "date-parts": [
+      [
+        1872
+      ]
+    ]
+  }
+}

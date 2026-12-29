@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "folner1955",
+  "type": "article-journal",
+  "title": "On groups with full Banach mean value",
+  "author": [
+    {
+      "family": "Følner",
+      "given": "Erling"
+    }
+  ],
+  "URL": "http://eudml.org/doc/165592",
+  "container-title": "Mathematica Scandinavica",
+  "volume": "3",
+  "page": "243-254",
+  "issued": {
+    "date-parts": [
+      [
+        1955
+      ]
+    ]
+  }
+}

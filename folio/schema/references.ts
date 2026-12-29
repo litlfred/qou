@@ -5105,6 +5105,23 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "frenkel1957" },
   { id: "milnor1994" },
   { id: "demazure1974" },
+  // 2026-12-29: the sixteen keys the Electrical Networks volume cited without an entry, bean qou-au9r.
+  { id: "dedekind1872" },
+  { id: "royden1952" },
+  { id: "soardi1994" },
+  { id: "cheeger1970" },
+  { id: "day1957" },
+  { id: "folner1955" },
+  { id: "banachiewicz1937" },
+  { id: "crabtree-haynsworth1969" },
+  { id: "kron1939" },
+  { id: "rayleigh1877" },
+  { id: "kigami2001" },
+  { id: "chaiken1982" },
+  { id: "kotani-sunada2000" },
+  { id: "kahler1962" },
+  { id: "becher-joos1982" },
+  { id: "rabin1982" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

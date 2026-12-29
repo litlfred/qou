@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "rabin1982",
+  "type": "article-journal",
+  "title": "Homology theory of lattice fermion doubling",
+  "author": [
+    {
+      "family": "Rabin",
+      "given": "Jeffrey M."
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "volume": "201",
+  "page": "315",
+  "issued": {
+    "date-parts": [
+      [
+        1982
+      ]
+    ]
+  }
+}

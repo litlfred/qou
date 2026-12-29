@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kron1939",
+  "type": "book",
+  "title": "Tensor Analysis of Networks",
+  "author": [
+    {
+      "family": "Kron",
+      "given": "Gabriel"
+    }
+  ],
+  "publisher": "John Wiley & Sons",
+  "publisher-place": "New York",
+  "issued": {
+    "date-parts": [
+      [
+        1939
+      ]
+    ]
+  }
+}
