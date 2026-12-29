@@ -19,7 +19,7 @@ related: [qou-es2v]
 Chapters: gravity-spacetime, fluid-dynamics, stochastic-mechanics, information-theory, measurement-observation. 290 of 384 blocks move to Volume I; 94 go to the matching Volume II chapters.
 
 - **Plan:** https://claude.ai/artifact/UTopJnQH21z3V6DJCeM88r
-- **Per-block data:** project files, `volume-reorg-2026-12-29/allocation.json` (destination per block, links to cut, blocks to reword), computed on main 3394c30066.
+- **Per-block data:** `beans/notes/qou-v5c1-allocation.json` on this branch, copied from project files `volume-reorg-2026-12-29/allocation.json` (destination per block, links to cut, blocks to reword), computed on main 3394c30066.
 - **Owner approval:** 2026-12-29 16:06:49Z, card cmsg_01CLiYvjTLE97k3bqmy2GDQMXZ2H6a4wnk6VpQMHgfkan8, option "Yes, with both definitions". Covers the whole plan and two definition changes. Each PR goes to the owner before it merges; this is no merge grant.
 - **Thread:** https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMC7pjtPu4BsHyxGdBJ8FDgh
 
