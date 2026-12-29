@@ -30,6 +30,8 @@ export default chapter({
         "box-braid-irreducibility-proof",
         "crystal-reduction-readings",
         "crystal-reduction-readings-proof",
+        "sigma-power-connector-monodromy",
+        "sigma-power-connector-monodromy-proof",
       ],
     }),
     section({

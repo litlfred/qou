@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof that the lepton connectors share one conjugator",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-lepton-connector-monodromy"
+    "papers/quantum-observable-universe/blocks/prop-lepton-connector-monodromy",
+    "papers/quantum-observable-universe/blocks/prop-sigma-power-connector-monodromy"
   ],
   "leanRef": "qou:QOU.Observations.TauConnectorMonodromy.connector_conj",
   "text": "lepton-connector-monodromy-proof.md",
