@@ -12,7 +12,7 @@
   ],
   "label": "rem:markov-curl-twist",
   "kind": "remark",
-  "title": "The curl is the twist in a ribbon category",
+  "title": "The curl is the time operator in a ribbon category",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-markov-moves-trace-identities",
     "papers/quantum-observable-universe/blocks/thm-curl-is-twist"

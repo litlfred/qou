@@ -218,9 +218,9 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1722 | 1702 | **1702 sorry-free (98.8%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1728 | 1708 | **1708 sorry-free (98.8%)** |
 | | Conjectures (open) | 253 | 216 | **170 class-axiomatised (67.2%)** |
-| | Definitions | 374 | 368 | — |
+| | Definitions | 375 | 369 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
 | | Definitions | 12 | 12 | — |
@@ -1556,7 +1556,9 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.ThreeSymmetricUnique` | `ThreeSymmetricUnique.lean` |
 | `MathlibExt.ThreeTermForm` | `ThreeTermForm.lean` |
 | `MathlibExt.TiltDerivativeCovariance` | `TiltDerivativeCovariance.lean` |
+| `MathlibExt.TimeDifference` | `TimeDifference.lean` |
 | `MathlibExt.TimeSlots` | `TimeSlots.lean` |
+| `MathlibExt.TimeSymmetricPairing` | `TimeSymmetricPairing.lean` |
 | `MathlibExt.TopologicalSimplexMaps` | `TopologicalSimplexMaps.lean` |
 | `MathlibExt.TorsionFreeCoordinates` | `TorsionFreeCoordinates.lean` |
 | `MathlibExt.TorsionFreeDependence` | `TorsionFreeDependence.lean` |

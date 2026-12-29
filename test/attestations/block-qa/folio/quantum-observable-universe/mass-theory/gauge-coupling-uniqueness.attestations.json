@@ -151,6 +151,38 @@
         "reviewed_at": "2026-12-21T22:06:46.676Z",
         "reviewed_sha": "5eebdfbed4d39e13140a75a8feeb1c2e69a9315a",
         "notes": "Independent review of PR 16965 head 5eebdfbed4 (read gauge-coupling-uniqueness.md/.ts, -proof.md, gauge-coupling-uniqueness.lean, rem-em-spectral-singlet-unit-object, T2SingletUnitObject.lean). The statement is still conditional: it assumes V- ~ 1 so that tr_tau(e-) is a unit; the change only replaces '(not proved in this paper)' by '(which holds when the self-duality pairing of A is the volume pairing of condition 5; see the singlet remark)', a conditional justification backed by trace_singlet_eq_one. QOU.Archimedean.gauge_coupling_uniqueness takes exactly the narrative's inputs as hypotheses: span (every x = alpha e+ + beta e-, item 1 of thm:em-spectral-completeness), phi R-linear with phi e+ = 0, reference psi R-linear with psi e+ = 0 and IsUnit (psi e-) (the narrative's psi(alpha e+ + beta e-) = beta tr(e-) with tr(e-) a unit), and concludes ExistsUnique lam, phi = lam psi pointwise; the narrative proof (coordinates, vanishing kills the e+ term, lam = phi(e-) tr(e-)^-1, uniqueness by evaluating at e-) is the human version of the Lean's two linear_combination steps. Lean is mildly more general (any psi of that shape), not weaker. Non-vacuous: E = R x R, ep=(1,0), em=(0,1), psi = second projection satisfies all hypotheses. No measured values, no sorry. Lean not compiled by this reviewer (no toolchain in container)."
+      },
+      {
+        "field_hash": {
+          "md": "9cb1bed8fbbb",
+          "ts": "e31cd2c8bc7f",
+          "lean": "c6a56601076a",
+          "lean_statement": "51d33442a0de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "9fc9fd337b1e3c1c89fce2e51a77486be84f67a8",
+        "evidence": "Re-checked 2026-12-29 by the agent that made the edit, by diff against the text of the last pass. Not an independent re-review. The only change is the name of a cited axiom of def:quantum-observable-universe. (condition 5 is now axiom W3). Mathematical statement, narrative proof and Lean theorem are unchanged, so the last verdict carries over."
+      },
+      {
+        "field_hash": {
+          "md": "9cd8e2567e63",
+          "ts": "e31cd2c8bc7f",
+          "lean": "c6a56601076a",
+          "lean_statement": "51d33442a0de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ad7e08483d9ccc94fce983144a7d85d9b346c613",
+        "evidence": "The label of the cited axiom of def:quantum-observable-universe changed (N1, W2, W3). Statement, proof and Lean theorem are otherwise unchanged. Self-check 2026-12-29 by the agent that made the edit, by diff after an independent read-only review of the previous version; the edited text itself was not independently re-reviewed."
       }
     ],
     "milnor-amalgamated-flow": [

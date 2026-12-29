@@ -54,6 +54,22 @@
         },
         "reviewed_tree": "010ad14da477a5da45d0c960b5bd37d77c7fd027",
         "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "a149aca6902c",
+          "ts": "386dd5f4500c",
+          "lean": "d222d57ecd02",
+          "lean_statement": "e42331f7c7dc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "372ce15a3e6307b4b6bc5d455f1f72cc68fc4f57",
+        "evidence": "Independent review by a reviewer agent that did not write the change, 2026-12-29: Only the edge transports T_xy and d_T of item (f) were renamed W_xy and d_W; item (f) matches covCobound and trace_wilson."
       }
     ]
   }

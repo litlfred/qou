@@ -6,7 +6,7 @@ import MathlibExt.VolumeCharge
 /-!
 # One joint volume form in place of two: what survives and what it allows
 
-Ref: [leitner2026] `def:quantum-observable-universe` (condition 5, `Λ²V ≅ 𝟙`),
+Ref: [leitner2026] `def:quantum-observable-universe` (axiom W2, `Λ²V ≅ 𝟙`),
 `prop:fusion-rule-semisimple` (the cup–cap and its quadratic relation) and
 `def:flavoured-quantum-observable-universe` (`Λ³W ≅ 𝟙`). `EightfoldWay.ChargeVersusVolumeForms` shows
 that the two separate forms allow no charge with a neutral neutron and a charged proton.

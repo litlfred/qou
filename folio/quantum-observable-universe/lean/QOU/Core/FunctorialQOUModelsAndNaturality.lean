@@ -744,9 +744,12 @@ def toQUModelFromLegacy {R : Type w} [CommRing R]
 /-! ## §3 Clean, Light `QOUModel R` & Canonical Two-Layer Readout (`closedEval` + `fibreTrace`) -/
 
 /-- **Clean, Light Model of a Quantum Observable Universe (`QOUModel R`):**
-Extends `QUModel R` with rigidity on `D_R`, non-degenerate Haar pairing `ker τ(ev_A)^♭ = 0`,
-reduced-adjoint observability, a Noetherian vacuum algebra, antisymmetric rank-2 exterior volume
-`Λ²_R τ(V₀) ≅ 𝟙_ D`, and local 2-strand chirality `τ(β_{V₀,V₀}) ≠ τ(β_{V₀,V₀}⁻¹)`. Contains **zero**
+Extends `QUModel R` with the Wigner axioms W0 rigidity on `D_R` (`rigid`), W1 non-degenerate Haar
+pairing `ker τ(ev_A)^♭ = 0` (`haarPairing_nondeg`), W2 the volume form
+`Λ²_R τ(V₀) ≅ 𝟙_ D` with the crossing acting by `-s⁻¹` (`volumeIso`, `exteriorSquare_antisym`),
+W3 local 2-strand chirality `τ(β_{V₀,V₀}) ≠ τ(β_{V₀,V₀}⁻¹)` (`two_strand_chirality`), and the Noether
+axioms N0, a Noetherian vacuum algebra (`vacuumNoetherian`), and N1, no invariant state in the reduced
+adjoint (`adjoint_vanishing`). Contains **zero**
 Hilbert-space, dagger, or unitarity assumptions!
 
 Rigidity is asked of the objects whose fibre is finitely generated and projective. No other object can
@@ -794,7 +797,7 @@ structure QOUModel (R : Type w) [CommRing R]
     (ρ_ (transcribe.obj fundamentalSource)).inv ≫ transcribe.obj fundamentalSource ◁ coform ≫
       (α_ _ _ _).inv ≫ (exteriorSquareProj ≫ volumeIso.hom) ▷ transcribe.obj fundamentalSource ≫
       (λ_ (transcribe.obj fundamentalSource)).hom = 𝟙 (transcribe.obj fundamentalSource)
-  /-- **Observability (b):** the transcribed vacuum algebra `R⟨τ(V)⟩/(τ(η))` is Noetherian. -/
+  /-- **N0 (Noether):** the transcribed vacuum algebra `R⟨τ(V)⟩/(τ(η))` is Noetherian. -/
   vacuumNoetherian :
     MathlibExt.VacuumAlgebra.IsNoetherianAlg
       (MathlibExt.VacuumAlgebra.Vac R (MathlibExt.VacuumAlgebra.transcribedCoform fibre coform))

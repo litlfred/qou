@@ -13,7 +13,7 @@ the category consists of weight-graded finite free modules with an action of the
 order `2p`, and the Hopf–Haar object is the group algebra `R[G]` with conjugation.
 
 `R` must be Noetherian because it is the degree-zero quotient of the vacuum algebra, which
-observability (b) asks to be Noetherian.  This also gives the prime `p` that is not a zero divisor.
+axiom N0 asks to be Noetherian.  This also gives the prime `p` that is not a zero divisor.
 The condition `q² ≠ 1` gives `R ≠ 0` and the chirality of the braiding on the fundamental object; `q`
 may be a root of unity of order at least 3.
 

@@ -104,6 +104,22 @@
         },
         "reviewed_tree": "9faaebf42f7c69c19d61edc72092895636d54892",
         "evidence": "Compared statement, proof and Lean (T0PivotalTwist, T0CharacterTwist) item by item; both files compile, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "5517318b8070",
+          "ts": "91590577d4ec",
+          "lean": "a04fe0dd46f1",
+          "lean_statement": "e7c292a3bfb6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "372ce15a3e6307b4b6bc5d455f1f72cc68fc4f57",
+        "evidence": "Independent review by a reviewer agent that did not write the change, 2026-12-29: notation only (twist written T, double braiding M); identical to the earlier text after renaming. The numbered items are untouched; the lean.ref covers item 3, items 2 and 4 are curl_hecke and curl_rescaled in the same file, as before."
       }
     ],
     "proof-substantive": [

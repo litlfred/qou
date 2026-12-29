@@ -38,6 +38,22 @@
         },
         "reviewed_tree": "257c916ba1735a7bdb34bcebee26d67927debcce",
         "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "9cbb935a5434",
+          "ts": "14a3d7d11cac",
+          "lean": "1f7556eca8c7",
+          "lean_statement": "5d5f52cff01a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "372ce15a3e6307b4b6bc5d455f1f72cc68fc4f57",
+        "evidence": "Independent review by a reviewer agent that did not write the change, 2026-12-29: notation only (twist written T, double braiding M); identical to the earlier text after renaming. The second display is full_twist_on_hom and the first full_twist_eq_twists; operator T_X and scalar theta_X are now kept apart."
       }
     ],
     "proof-substantive": [

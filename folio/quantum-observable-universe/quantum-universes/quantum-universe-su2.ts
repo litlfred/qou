@@ -10,9 +10,10 @@ export default example({
     "def:frobenius-pairing",
     "ex:rigid-monoidal-vect",
   ],
-  foreshadows: ["prop:braiding-induced-ordering", "ex:su2-characters-and-quantum-dimension"],
+  foreshadows: ["prop:haar-pairing-time", "ex:su2-characters-and-quantum-dimension"],
   cites: ["kassel1995"],
   authorNotes: [
+    { kind: "status", date: "2026-12-29", body: "Item (v) checks the three axioms time, frame, Haar (owner card tap 2026-12-29 10:16:52Z). The remark of 2026-12-28 on axiom 1 (well-founded order) concerns the former definition." },
     {
       kind: "status",
       date: "2026-12-28",

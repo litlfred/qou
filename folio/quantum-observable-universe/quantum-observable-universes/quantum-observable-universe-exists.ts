@@ -10,7 +10,6 @@ export default proposition({
     "def:quantum-observable-universe",
     "def:quantum-universe",
     "lem:qou-exists-axiom-3",
-    "prop:braiding-induced-ordering",
     "prop:component-vacuum-sheaf",
     "ex:qou-su2",
     "ex:c-quantum-observable-universe",

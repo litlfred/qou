@@ -12,24 +12,24 @@
   ],
   "label": "rem:axiom-independence",
   "kind": "remark",
-  "title": "Which QU axioms are restrictions",
+  "title": "Independence of the QU axioms",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
-    "papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether",
-    "papers/quantum-observable-universe/blocks/def-snake-identity"
+    "papers/quantum-observable-universe/blocks/prop-categorical-time-calculus",
+    "papers/quantum-observable-universe/blocks/rem-haar-integral-hypotheses"
+  ],
+  "foreshadows": [
+    "papers/quantum-observable-universe/blocks/thm-comodule-universe",
+    "papers/quantum-observable-universe/blocks/prop-haar-pairing-time"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-quantum-universe",
   "cites": [
-    "references/deligne1990",
-    "references/deligne2002-categories-tensorielles",
-    "references/woronowicz1988",
-    "references/woronowicz1989"
+    "references/woronowicz1988"
   ],
   "tags": [
     "axiom-independence",
     "pedagogy"
   ],
-  "leanRef": "qou:TwistedFrobeniusHopf.AxiomIndependence.axiom_independence_every_item",
   "text": "axiom-independence.md",
   "provenance": "authored"
 }

@@ -26,7 +26,7 @@ theorem RankNaturality.antisym_rank {n s r : ℕ} (h : RankNaturality n s r) :
   have hs : (s : ℤ) + r = (n : ℤ) ^ 2 := by exact_mod_cast h.span
   linear_combination hs - h.signed
 
-/-- Under (N), antisymmetric rank 1 (axiom 5) forces fibre dimension 2. -/
+/-- Under (N), antisymmetric rank 1 (axiom W2) forces fibre dimension 2. -/
 theorem RankNaturality.dim_eq_two {n s : ℕ} (h : RankNaturality n s 1) : n = 2 := by
   have h1 := h.antisym_rank
   push_cast at h1

@@ -211,6 +211,54 @@
         },
         "reviewed_tree": "10d0ff2093aeb2fe503177e87ade0b2a1369d6b4",
         "notes": "Independent reading of the statement, proof, notes and intro against exists_qouModel in QOU/Core/GroupAlgebraObservableUniverse.lean. First pass asked for the non-zero adjoint object, the perfect pairing and its coevaluation, a corrected non-uniqueness paragraph and an author note on universe-with-given-loop-value; second pass: no faults remain."
+      },
+      {
+        "field_hash": {
+          "md": "99f44de934c2",
+          "ts": "66e4bc6b8a31",
+          "lean": "5a1f74758882",
+          "lean_statement": "862c1dfe94c7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "9fc9fd337b1e3c1c89fce2e51a77486be84f67a8",
+        "evidence": "Re-checked 2026-12-29 by the agent that made the edit, by diff against the text of the last pass. Not an independent re-review. The only change is the name of a cited axiom of def:quantum-observable-universe. (axiom 3 is now the measurability condition, in a remark marked as not part of the statement). Mathematical statement, narrative proof and Lean theorem are unchanged, so the last verdict carries over."
+      },
+      {
+        "field_hash": {
+          "md": "bf3629b67a96",
+          "ts": "66e4bc6b8a31",
+          "lean": "9a14c4b04709",
+          "lean_statement": "862c1dfe94c7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ad7e08483d9ccc94fce983144a7d85d9b346c613",
+        "evidence": "The named conditions became axioms N0, N1 and W0 to W3, each proved in the narrative and a field of the Lean model. Statement, proof and Lean theorem are otherwise unchanged. Self-check 2026-12-29 by the agent that made the edit, by diff after an independent read-only review of the previous version; the edited text itself was not independently re-reviewed."
+      },
+      {
+        "field_hash": {
+          "md": "2ad68087f3dd",
+          "ts": "8bd0009b7f8c",
+          "lean": "9a14c4b04709",
+          "lean_statement": "862c1dfe94c7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f12f8bd19f3a13a7700af8e538166344e7a47e0b",
+        "evidence": "Independent review 2026-12-29 (read-only subagent, own calculation, Lean statement read): time operator for twist in item 3, and the first remark checks the time conditions on R[G]; passed against the Lean statement."
       }
     ],
     "voice-branch-jargon": [

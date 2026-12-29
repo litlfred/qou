@@ -6,7 +6,7 @@ import Mathlib.LinearAlgebra.Dual.Defs
 /-!
 # QOU.FrobeniusHopfData.frobeniusForm_exists — existence of the (non-degenerate) Frobenius pairing
 
-Every quantum universe `(𝐂, A, τ)` admits the Frobenius pairing
+Every quantum universe whose aether object carries Frobenius–Hopf data admits the Frobenius pairing
 `⟨·,·⟩ = ∫_A ∘ μ : A ⊗ A → 𝟙` *as a morphism in* `𝐂`, and this pairing
 is **non-degenerate**: a coevaluation `η̃ : 𝟙 → A ⊗ A` exists for which
 both snake identities hold (equivalently, the induced map `A → A∨` is an
@@ -124,11 +124,11 @@ def pairing (ε : A →ₗ[R] R) : A →ₗ[R] Module.Dual R A :=
 
 /-- **The Frobenius pairing exists and is non-degenerate.** Given the Frobenius
     form `ε` and copairing `γ` with both snake identities
-    (`∑ ε(a γ'ᵢ) γ''ᵢ = a` and `∑ ε(γ'ᵢ b) γ''ᵢ = b`), the adjoint
+    (`∑ ε(a γ'ᵢ) γ''ᵢ = a` and `∑ γ'ᵢ ε(γ''ᵢ b) = b`), the adjoint
     `A → A^∨` of `⟨a, b⟩ = ε(a b)` is bijective, so `A ≅ A^∨`. -/
 theorem pairing_bijective [F : FrobeniusCopairingData R A]
     (snake2 : ∀ b : A,
-      TensorProduct.lid R A (LinearMap.rTensor A (F.ε ∘ₗ LinearMap.mulRight R b) F.γ) = b) :
+      TensorProduct.rid R A (LinearMap.lTensor A (F.ε ∘ₗ LinearMap.mulRight R b) F.γ) = b) :
     Function.Bijective (pairing (R := R) (A := A) F.ε) := by
   constructor
   · intro a a' h
@@ -136,7 +136,7 @@ theorem pairing_bijective [F : FrobeniusCopairingData R A]
       intro x; ext b; simp [pairing]
     rw [← F.snake a, ← F.snake a', ← key, ← key, h]
   · intro φ
-    refine ⟨TensorProduct.rid R A (LinearMap.lTensor A φ F.γ), ?_⟩
+    refine ⟨TensorProduct.lid R A (LinearMap.rTensor A φ F.γ), ?_⟩
     ext b
     conv_rhs => rw [← snake2 b]
     simp only [pairing, LinearMap.compr₂_apply, LinearMap.mul_apply']

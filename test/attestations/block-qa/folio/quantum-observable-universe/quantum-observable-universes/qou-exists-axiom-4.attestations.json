@@ -340,6 +340,38 @@
         "reviewed_sha": "3fbbb60411f00c0dd8706b0658cf681c11a6a6ec",
         "evidence": "Read the statement, the narrative proof and qou-exists-axiom-4.lean side by side.",
         "notes": "Only the remark changed: its q-case is now prop:quantum-volume-form instead of a citation. The proved statement (alternating, normalised, SL2(R)-invariant over any commutative ring) is exists_axiom_4_volume_statement, conjunct by conjunct, and the proof is unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "c3ade490a701",
+          "ts": "952f7239a273",
+          "lean": "a2de57d15227",
+          "lean_statement": "82047659b2dc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "9fc9fd337b1e3c1c89fce2e51a77486be84f67a8",
+        "evidence": "Re-checked 2026-12-29 by the agent that made the edit, by diff against the text of the last pass. Not an independent re-review. The only change is the name of a cited axiom of def:quantum-observable-universe. (condition (5) is now axiom W3, in a gloss). Mathematical statement, narrative proof and Lean theorem are unchanged, so the last verdict carries over."
+      },
+      {
+        "field_hash": {
+          "md": "ef609273ba67",
+          "ts": "41c58abbf6c4",
+          "lean": "4dbda64ae1a9",
+          "lean_statement": "82047659b2dc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ad7e08483d9ccc94fce983144a7d85d9b346c613",
+        "evidence": "The closing sentence now calls the invariance a consequence for the volume form of axiom W2, as the review asked; Lean docstring updated. Statement, proof and Lean theorem are otherwise unchanged. Self-check 2026-12-29 by the agent that made the edit, by diff after an independent read-only review of the previous version; the edited text itself was not independently re-reviewed."
       }
     ],
     "proof-rater-strategy-clarity": [
