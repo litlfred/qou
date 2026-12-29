@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-29T00:42:34Z",
+  "prov:generatedAtTime": "2026-12-29T01:19:25Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,40 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-project-thread-0h1f1l/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-0h1f1l/_build-record.json"
+      },
+      "slug": "claude-project-thread-0h1f1l",
+      "branch": "claude/project-thread-0h1f1l",
+      "commit": "3423bc82035033f61a900baf5c5cc47589f17159",
+      "builtAt": "2026-12-29T01:15:23Z",
+      "newPages": 151,
+      "pr": 21365,
+      "title": "New chapter: two photons make a particle pair"
+    },
+    {
+      "@id": "./claude-project-thread-4gtp9r/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-4gtp9r/_build-record.json"
+      },
+      "slug": "claude-project-thread-4gtp9r",
+      "branch": "claude/project-thread-4gtp9r",
+      "commit": "fb75c1696c5b2635841fc1d5bb4f2ecca7d06a44",
+      "builtAt": "2026-12-29T01:05:08Z",
+      "newPages": 97,
+      "pr": 21360,
+      "title": "The pairing of two particles, and the observation chapter"
+    },
     {
       "@id": "./claude-project-thread-wzqxy9/",
       "@type": [
@@ -71,23 +105,6 @@
       "title": "Prove that the Jones polynomial is not zero at odd prime power levels"
     },
     {
-      "@id": "./claude-project-thread-0h1f1l/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-0h1f1l/_build-record.json"
-      },
-      "slug": "claude-project-thread-0h1f1l",
-      "branch": "claude/project-thread-0h1f1l",
-      "commit": "d7896a75845f20ec6755f9f2ee207df6c02bcab5",
-      "builtAt": "2026-12-28T23:36:54Z",
-      "newPages": 131,
-      "pr": 21365,
-      "title": "New chapter: two photons make a particle pair"
-    },
-    {
       "@id": "./claude-volume-conjecture-statement/",
       "@type": [
         "prov:Entity",
@@ -103,23 +120,6 @@
       "newPages": 16,
       "pr": 21442,
       "title": "Volume conjecture: a Lean statement with both sides defined, proved for the Borromean rings"
-    },
-    {
-      "@id": "./claude-project-thread-4gtp9r/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-4gtp9r/_build-record.json"
-      },
-      "slug": "claude-project-thread-4gtp9r",
-      "branch": "claude/project-thread-4gtp9r",
-      "commit": "794d09f9d17c67a139acfc2e30be741b00c01451",
-      "builtAt": "2026-12-28T23:33:43Z",
-      "newPages": 77,
-      "pr": 21360,
-      "title": "The pairing of two particles, and the observation chapter"
     },
     {
       "@id": "./claude-volume-conjecture-connected-sums-five-two/",
