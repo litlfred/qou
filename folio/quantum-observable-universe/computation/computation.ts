@@ -36,6 +36,8 @@ export default chapter({
         "hecke-word-length-functional-proof",
         "ordered-word-trace-factorisation",
         "ordered-word-trace-factorisation-proof",
+        "hecke-normal-word-basis",
+        "hecke-normal-word-basis-proof",
       ],
     }),
     section({

@@ -24,5 +24,5 @@ export default proposition({
   ],
   lean: { ref: "qou:QOU.SchurWeyl.HeckeGS.normalWords_basis_card" },
   cites: ["kangleeleeoh2002", "bokut2001"],
-  uses: ["prop:skein-polynomial-transfer-matrix"],
+  uses: ["prop:skein-polynomial-transfer-matrix", "prop:hecke-normal-word-basis"],
 });
