@@ -1,4 +1,5 @@
 {
+ "scriptFile": "factor_half_probe.py",
  "control_unprojected_matches": true,
  "C1_residual_components": [
   "b*m*(-a*x*Derivative(f0(x, y, z), x) + I*a*x*Derivative(f0(x, y, z), y) - a*x*Derivative(f1(x, y, z), z) - I*a*y*Derivative(f0(x, y, z), x) - a*y*Derivative(f0(x, y, z), y) + I*a*y*Derivative(f1(x, y,",
