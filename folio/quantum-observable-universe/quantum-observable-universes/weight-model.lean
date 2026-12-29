@@ -1,5 +1,5 @@
 import QOU.Core.GroupAlgebraObservableUniverse
-import QOU.Core.WeightModelNoether
+import CompactQuantumMetrics.WeightModelNoether
 
 set_option autoImplicit false
 

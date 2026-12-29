@@ -41,7 +41,7 @@ open CategoryTheory MonoidalCategory TensorProduct CriticalPoint Module RegularR
 section Coefficients
 
 variable {R : Type w} [CommRing R] {C : Type u} [Category.{v} C] [MonoidalCategory C]
-  (F : C ⥤ ModuleCat.{w} R) [F.Monoidal] (Y : C) {κ : Type w} [Field κ] [Algebra R κ] {X : Type*}
+  (F : C ⥤ ModuleCat.{w} R) [F.Monoidal] (Y : C) {κ : Type w} [CommRing κ] [Algebra R κ] {X : Type*}
 
 /-- The coefficient of a reversed word in an element of `F (Y^{⊗(m+1)})`, for `κ`-valued coordinates `φ` of
 the letters. -/
@@ -86,7 +86,7 @@ end Coefficients
 section DegreeTwo
 
 variable {R : Type w} [CommRing R] {C : Type u} [Category.{v} C] [MonoidalCategory C]
-  (F : C ⥤ ModuleCat.{w} R) [F.Monoidal] {Y : C} {κ : Type w} [Field κ] [Algebra R κ]
+  (F : C ⥤ ModuleCat.{w} R) [F.Monoidal] {Y : C} {κ : Type w} [CommRing κ] [Algebra R κ]
 
 omit [F.Monoidal] in
 theorem glue_zero (g : F.obj Y →ₗ[R] κ) :
@@ -346,7 +346,7 @@ theorem nontrivial : Nontrivial R := by
   exact Subsingleton.elim _ _
 
 /-- The size of the fibre is the same over every residue field. -/
-theorem letters_eq {n m : ℕ} (b : Basis (Fin n) R (F.obj (G.obj Y))) {κ : Type w} [Field κ] [Algebra R κ]
+theorem letters_eq {n m : ℕ} (b : Basis (Fin n) R (F.obj (G.obj Y))) {κ : Type w} [CommRing κ] [Nontrivial κ] [Algebra R κ]
     (b' : Basis (Fin m) κ (κ ⊗[R] F.obj (G.obj Y))) : m = n := by
   have h := finrank_eq_card_basis b'
   rw [finrank_eq_card_basis (Algebra.TensorProduct.basis κ b)] at h

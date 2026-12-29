@@ -1,6 +1,6 @@
 import QOU.Core.QFaithfulObservableUniverseWitness
 import QOU.Core.StrandUniverse
-import QOU.Core.StrandUniverseNoether
+import CompactQuantumMetrics.StrandUniverseNoether
 
 /-!
 # A quantum observable universe with the loop value of any unit

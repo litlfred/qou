@@ -3861,7 +3861,7 @@ import QOU.Core.GrothendieckPeriodConjecture
 import QOU.Core.GrothendieckPeriodDischargeAlgebra
 import QOU.Core.GrothendieckPeriodDownstreamConjectures
 import QOU.Core.GroupAlgebraObservableUniverse
-import QOU.Core.WeightModelNoether
+import CompactQuantumMetrics.WeightModelNoether
 import QOU.Core.GroupAlgebraQuantumUniverse
 import QOU.Core.GroupoidLoops
 import QOU.Core.GrowthExponentTrichotomy
@@ -4230,7 +4230,7 @@ import QOU.Core.StagedSurrealLawvereCut
 import QOU.Core.SternBrocotCut
 import QOU.Core.StrandRelation
 import QOU.Core.StrandUniverse
-import QOU.Core.StrandUniverseNoether
+import CompactQuantumMetrics.StrandUniverseNoether
 import QOU.Core.StrongCPWritheCancellationAndStringTension
 import QOU.Core.SubRealNonzero
 import QOU.Core.Suq2NetworkElectrodynamics
