@@ -12,6 +12,7 @@ export default remark({
   uses: [
     "rem:categorical-lichnerowicz-dolbeault",
     "conj:categorical-lichnerowicz",
+    "prop:twisted-dolbeault-square",
   ],
   cites: ["lawson-michelsohn1989", "huybrechts2005-complex-geometry"],
   tags: ["lichnerowicz", "dolbeault", "spin-c", "brings-surface", "u1-twist"],

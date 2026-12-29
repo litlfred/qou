@@ -24,7 +24,7 @@ export default theorem({
     ref: "qou:QOU.MassTheory.Backing.GluingEquationsDoNotDetectHyperbolicity.flat_solution_not_hyperbolic",
     validation: "leanok",
   },
-  uses: ["thm:flat-tetrahedron-zero-volume", "prop:torus-links-not-hyperbolic"],
+  uses: ["thm:flat-tetrahedron-zero-volume", "prop:torus-links-not-hyperbolic", "prop:gluing-criterion"],
   proofs: ["prf:gluing-equations-do-not-detect-hyperbolicity"],
   authorNotes: [
     {
@@ -53,5 +53,5 @@ export default theorem({
         "needs $\\operatorname{Im} z_i > 0$), not a gratuitous $\\mathbb{R}$.",
     },
   ],
-  cites: ["neumann-zagier1985", "martelli2016"],
+  cites: ["neumann-zagier1985"],
 });

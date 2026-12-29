@@ -1,4 +1,5 @@
 import QOU.MassTheory.MTower.ColourWeightFromTrace
+import MathlibExt.QStep
 
 /-!
 # The chart of a chain glued along colour-`k` cables
@@ -46,6 +47,8 @@ All statements are division-free; `tr(P)`, `μ`, `[2]` appear multiplied out.
 set_option autoImplicit false
 
 namespace QOU.MassTheory.MTower.ColourCableChart
+
+open QStep (qIntSym)
 
 open QOU.MathlibExt.OcneanuTrace QOU.MathlibExt.OcneanuExpectationLadder
   QOU.MathlibExt.HeckeSandwichReduces QOU.MathlibExt.DisjointBlockTrace
@@ -130,7 +133,7 @@ cable of `k + 2` strands:
 Where `c_{k+1} tr(P)` is regular this is `[2]^{k+2} R(x) = [k+3] R(x₀) R(x₁)`. -/
 theorem colour_chart_cut_conventionD [BraidedTower T] (OE : OcneanuExpectation T) (q qi h : R)
     (hqq : q * qi = 1) (hq : ∀ m, T.g m * T.g m = h • T.g m + 1) (hqh : q * h + 1 = q * q)
-    (hz : qint q qi 2 * T.z = q ^ 2) (b k j : ℕ)
+    (hz : qIntSym q qi 2 * T.z = q ^ 2) (b k j : ℕ)
     (a₀ b₀ : A) (ha₀ : a₀ ∈ shiftedUpTo T 0 (b + k)) (hb₀ : b₀ ∈ shiftedUpTo T 0 (b + k))
     (a₁ b₁ : A) (ha₁ : a₁ ∈ shiftedUpTo T b (b + k + j)) (hb₁ : b₁ ∈ shiftedUpTo T b (b + k + j))
     (r₀ r₁ : R)
@@ -139,14 +142,14 @@ theorem colour_chart_cut_conventionD [BraidedTower T] (OE : OcneanuExpectation T
     (hr₁ : r₁ * T.tr (Sym T q b (k + 1) * a₁) ^ 2
       = T.tr ((b₁ * Sym T q b (k + 1)) * (Sym T q b (k + 1) * a₁))) :
     symScalar q (k + 1) * T.tr (Sym T q b (k + 1)) *
-      (qint q qi (k + 3) * (r₀ * r₁ * T.tr (a₀ * Sym T q b (k + 1) * a₁) ^ 2)
-        - qint q qi 2 ^ (k + 2)
+      (qIntSym q qi (k + 3) * (r₀ * r₁ * T.tr (a₀ * Sym T q b (k + 1) * a₁) ^ 2)
+        - qIntSym q qi 2 ^ (k + 2)
           * T.tr ((b₁ * Sym T q b (k + 1) * b₀) * (a₀ * Sym T q b (k + 1) * a₁))) = 0 := by
   have hc := colour_chart_cut OE q h hq hqh b k j a₀ b₀ ha₀ hb₀ a₁ b₁ ha₁ hb₁ r₀ r₁ hr₀ hr₁
   have hD := tr_sym_conventionD q qi h hqq hq hqh hz b (k + 1)
   -- hD : [2]^{k+2} tr(P) = [k+3] c_{k+1}
   linear_combination (-(r₀ * r₁ * T.tr (a₀ * Sym T q b (k + 1) * a₁) ^ 2
-    * T.tr (Sym T q b (k + 1)))) * hD + qint q qi 2 ^ (k + 2) * hc
+    * T.tr (Sym T q b (k + 1)))) * hD + qIntSym q qi 2 ^ (k + 2) * hc
 
 open Finset in
 /-- The reversed (paired) chain: `X̃ 0 = b 0`, `X̃ (m+1) = b (m+1) · P m · X̃ m`. -/

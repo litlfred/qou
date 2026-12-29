@@ -234,7 +234,7 @@ theorem parity_split (f₀ f₁ : Fin 7 → ℚ) (i : Fin 7) :
       combo (fun r => pairQ g r / 120) i / 2 := by
     intro g; simp only [combo]; ring
   rw [e1, e1]
-  constructor <;> simp only at hp hm <;> linarith
+  constructor <;> linarith
 
 /-- Uniqueness of the fourteen-type expansion. -/
 theorem parity_unique (a b : Fin 7 → ℚ)

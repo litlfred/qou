@@ -28,7 +28,7 @@
     "frobenius-pairing",
     "counterexample"
   ],
-  "leanRef": "qou:QOU.IndefinitePairing.neither_sign_positive",
+  "leanRef": "qou:QOU.IndefinitePairing.unitarity_does_not_fix_positivity_every_item",
   "text": "unitarity-does-not-fix-frobenius-positivity.md",
   "provenance": "authored"
 }

@@ -10,7 +10,7 @@ $$
 $$
 \mathrm{Ext}^3_{A^e}(A, N) \;\cong\; N \big/ \langle\, u\,n - n\,\nu(u) : u \in A,\ n \in N \,\rangle .
 $$
-5. Let $\omega$ be the bimodule $A$ with the actions $x \cdot w \cdot y = x\,w\,\nu^{-1}(y)$. For the outer action on $\omega \otimes_R \omega$ we have $\mathrm{Ext}^i_{A^e}(A, \omega \otimes_R \omega) = 0$ for $i \ne 3$, and $\mathrm{Ext}^3_{A^e}(A, \omega \otimes_R \omega) \cong \omega$ as bimodules, for the inner action.
+5. Let $\omega$ be the bimodule $A$ with the actions $x \cdot w \cdot y = x\,w\,\nu^{-1}(y)$. For the outer action on $\omega \otimes_R \omega$ one has $\mathrm{Ext}^i_{A^e}(A, \omega \otimes_R \omega) = 0$ for $i \ne 3$, and $\mathrm{Ext}^3_{A^e}(A, \omega \otimes_R \omega) \cong \omega$ as bimodules, for the inner action.
 
 By item 5, the complex $\omega[3]$, which is $\omega$ in degree $-3$, has a rigidifying isomorphism
 $$

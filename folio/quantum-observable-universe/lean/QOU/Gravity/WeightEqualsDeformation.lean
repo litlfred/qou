@@ -7,6 +7,7 @@ import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # Can the curvature weight be the deformation parameter of the ring?

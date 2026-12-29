@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "harris-mumford1982",
+  "type": "article-journal",
+  "title": "On the Kodaira dimension of the moduli space of curves",
+  "author": [
+    {
+      "family": "Harris",
+      "given": "Joe"
+    },
+    {
+      "family": "Mumford",
+      "given": "David"
+    }
+  ],
+  "container-title": "Inventiones mathematicae",
+  "issued": {
+    "date-parts": [
+      [
+        1982
+      ]
+    ]
+  },
+  "volume": "67",
+  "page": "23-86",
+  "note": "verified 2026-12-27 on the Geodesic (mathdoc) BibTeX export IM_1982__67_142898 (title, authors, volume, pages, 1982). No DOI was given there."
+}

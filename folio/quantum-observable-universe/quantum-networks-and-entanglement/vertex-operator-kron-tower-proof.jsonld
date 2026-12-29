@@ -18,7 +18,7 @@
     "papers/quantum-observable-universe/blocks/def-vertex-operator",
     "papers/quantum-observable-universe/blocks/prop-kron-reduction"
   ],
-  "leanRef": "qou:MathlibExt.Electrical.peeled_pivot_defect",
+  "leanRef": "qou:QOU.QuantumObservableUniverses.VertexOperatorTowerGraph.vertex_operator_kron_tower",
   "text": "vertex-operator-kron-tower-proof.md",
   "provenance": "authored"
 }

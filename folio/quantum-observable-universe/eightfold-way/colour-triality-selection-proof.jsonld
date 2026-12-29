@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-colour-triality-selection"
   ],
-  "leanRef": "qou:QOU.Eightfold.TrialitySelectionRule.identification_invisible_to_selection_rule",
+  "leanRef": "qou:QOU.Eightfold.TrialitySelectionRule.colour_triality_selection",
   "text": "colour-triality-selection-proof.md",
   "provenance": "authored"
 }

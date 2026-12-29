@@ -197,7 +197,7 @@ theorem qHeatKernel_reebLaplacian_block_eigenvalue {K : Type*} [Field K] [CharZe
     (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q)
     (hqq : q ≠ q⁻¹) (m : ℕ) (lam : Nat.Partition (m + 1)) :
     QOU.SchurWeyl.heckeWedderburn q hq0 hq2 m
-        (QOU.BraidKnot.Hecke.reebLaplacianB (QOU.BraidKnot.Hecke.heckeBelow q m hq0) (m + 1)) lam
+        (QOU.BraidKnot.Hecke.reebLaplacianB (QOU.BraidKnot.Hecke.heckeBelow q q⁻¹ m (mul_inv_cancel₀ hq0)) (m + 1)) lam
       = ((q - q⁻¹) ^ 2 * muLambda q (QOU.Mathlib.partitionShape lam)) • 1 := by
   rw [QOU.BraidKnot.Hecke.heckeWedderburn_reebLaplacianB q hq0 hq2 m lam]
   congr 1

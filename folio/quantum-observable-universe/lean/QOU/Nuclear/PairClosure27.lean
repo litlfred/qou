@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import MathlibExt.QStep
 
 /-!
 # QOU.Nuclear.PairClosure27 — the 27-channel pair-closure strength as a hypothesis class
@@ -25,28 +26,22 @@ The class carries the hypothesis `G·A = dimq27·ε`, not the gap; the gap is de
 
 namespace QOU.Nuclear.PairClosure27
 
+open QStep (qIntSym)
+
 variable {R : Type*} [CommRing R]
-
-/-- quantum integer `[n]_q = Σ_{i<n} qⁱ (q⁻¹)^(n-1-i)` (the Laurent form of `(qⁿ − q⁻ⁿ)/(q − q⁻¹)`). -/
-def qInt (q : Rˣ) (n : ℕ) : R :=
-  ∑ i ∈ Finset.range n, (q : R) ^ i * ((q⁻¹ : Rˣ) : R) ^ (n - 1 - i)
-
-/-- the cleared-denominator definition: `[n]·(q − q⁻¹) = qⁿ − q⁻ⁿ`. -/
-theorem qInt_mul_sub (q : Rˣ) (n : ℕ) :
-    qInt q n * ((q : R) - ((q⁻¹ : Rˣ) : R)) = (q : R) ^ n - ((q⁻¹ : Rˣ) : R) ^ n := by
-  unfold qInt
-  exact geom_sum₂_mul _ _ n
 
 /-- closed Laurent form of the quantum dimension of the `27`. -/
 def dimq27 (q : Rˣ) : R :=
   ((q : R) ^ 2 + 1 + ((q⁻¹ : Rˣ) : R) ^ 2) ^ 2 * ((q : R) ^ 4 + 1 + ((q⁻¹ : Rˣ) : R) ^ 4)
 
 /-- `[2]·dimq27 = [3]²[6]`: the Weyl formula `[3]²[6]/[2]` with the division cleared. -/
-theorem dimq27_eq (q : Rˣ) : qInt q 2 * dimq27 q = qInt q 3 ^ 2 * qInt q 6 := by
+theorem dimq27_eq (q : Rˣ) :
+    qIntSym (q : R) ((q⁻¹ : Rˣ) : R) 2 * dimq27 q =
+      qIntSym (q : R) ((q⁻¹ : Rˣ) : R) 3 ^ 2 * qIntSym (q : R) ((q⁻¹ : Rˣ) : R) 6 := by
   have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
   set u : R := ((q⁻¹ : Rˣ) : R) with hu
   set x : R := (q : R) with hx
-  unfold qInt dimq27
+  unfold qIntSym dimq27
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, ← hu, ← hx]
   norm_num
   linear_combination

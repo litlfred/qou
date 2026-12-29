@@ -23,9 +23,10 @@ Every quantity is defined from the geometry:
 * the Chern–Simons invariant is `IsChernSimons Γ`, from a special singular frame field.
 
 `Surgery.volume` proves the real part of the formula, equation (3.6). So Theorem 1 follows from its
-Chern–Simons part, `neumannTheorem1_of` in `Neumann.OfChernSimonsPart`. For that part the source uses two theorems that are not
-proved here: Yoshida's, that `Vol + i CS + (π/2) Σ λⱼ` is an analytic function of the deformation, and
-Dupont's description of `CS` by the Bloch group, for the rationality of `α`.
+Chern–Simons part, `neumannTheorem1_of` in `Neumann.OfChernSimonsPart`. `chernSimons_formula` proves that part, and
+`neumannTheorem1` in `Neumann.Theorem1` is the theorem. The source uses Yoshida's theorem, that `Vol + i CS + (π/2) Σ λⱼ` is an analytic
+function of the deformation, and Dupont's description of `CS` by the Bloch group. The proof here uses neither: it computes the
+invariant of each surgery from its triangulation.
 
 -- Ref: [neumann-cspaper] Neumann, *Combinatorics of triangulations and the Chern–Simons invariant for
 --   hyperbolic 3-manifolds*, Theorem 1 and §3.
@@ -110,8 +111,7 @@ noncomputable def Surgery.formula (M : Surgery B) (c' c'' : Fin n → ℂ) (α :
   α - Real.pi / 2 * ∑ j, M.lam j - I * simplicialSum c' c'' M.tiling.shape
 
 /-- **Neumann, Theorem 1.** `M` is the complete manifold, and `M'` is obtained by deforming it.
-Cited result: cspaper#theorem:1 (part; missing: the Chern–Simons part, by Yoshida's analyticity
-theorem and Dupont's theorem on the Bloch group) -/
+Cited result: cspaper#theorem:1 (proved: `neumannTheorem1`) -/
 def NeumannTheorem1 (M : Surgery B) : Prop :=
   (∀ j, M.lam j = 0) → ∀ c' c'' : Fin n → ℂ, IsSolution h B.l B.m c' c'' → ∃ α : ℂ,
     (∀ M' : Surgery B, JoinedIn (deformations G) M.tiling.shape M'.tiling.shape →

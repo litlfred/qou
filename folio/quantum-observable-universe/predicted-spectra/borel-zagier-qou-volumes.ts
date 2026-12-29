@@ -17,6 +17,11 @@ export default conjecture({
   uses: ["conj:single-volume-irrationality"],
   cites: ["borel1986", "borel1974"],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-27",
+      body: "Correction (owner card 2026-12-27): linear independence over ℚ does not imply that each volume is irrational, and so this statement is not known to be as hard as the irrationality of G, as the caveat of 2026-11-28 says. It only excludes two rational volumes (`LinearIndependent.not_two_algebraMap`). The class `BorelZagierQouVolumes` and `borelZagierQouVolumesOfGPC` are retired to fsh-guts at `retired-lean/borel-zagier-qou-volumes-2026-12-27/`.",
+    },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): QOU.Transcendental.Volumes.{FigureEightBorromeanLinIndep,QOUVolumesLinIndep,QOUVolumesLinIndep.twoVolumes}" },
     {
       kind: "note",

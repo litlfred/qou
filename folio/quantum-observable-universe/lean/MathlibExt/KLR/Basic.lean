@@ -151,22 +151,22 @@ noncomputable def y (r : ℕ) : KLRAlgebra Q S := mk Q S (y' r)
 noncomputable def ψ (r : ℕ) : KLRAlgebra Q S := mk Q S (ψ' r)
 
 theorem relations : Relations Q S (e Q S) (y Q S) (ψ Q S) where
-  e_mul_self w := by simpa using mk_rel (Rel.e_mul_self (Q := Q) (S := S) w)
-  e_mul_ne v w h := by simpa using mk_rel (Rel.e_mul_ne (Q := Q) (S := S) v w h)
-  e_eq_zero w h := by simpa using mk_rel (Rel.e_eq_zero (Q := Q) (S := S) w h)
-  sum_e := by simpa using mk_rel (Rel.sum_e (Q := Q) (S := S))
-  y_comm r s _ _ := by simpa using mk_rel (Rel.y_comm (Q := Q) (S := S) r s)
-  y_e r w _ := by simpa using mk_rel (Rel.y_e (Q := Q) (S := S) r w)
-  ψ_e r hr w := by simpa using mk_rel (Rel.ψ_e (Q := Q) (S := S) r hr w)
-  ψ_y_far r s _ _ h1 h2 := by simpa using mk_rel (Rel.ψ_y_far (Q := Q) (S := S) r s h1 h2)
-  ψ_ψ_far r s h _ := by simpa using mk_rel (Rel.ψ_ψ_far (Q := Q) (S := S) r s h)
+  e_mul_self w := by simpa [e, y, ψ] using mk_rel (Rel.e_mul_self (Q := Q) (S := S) w)
+  e_mul_ne v w h := by simpa [e, y, ψ] using mk_rel (Rel.e_mul_ne (Q := Q) (S := S) v w h)
+  e_eq_zero w h := by simpa [e, y, ψ] using mk_rel (Rel.e_eq_zero (Q := Q) (S := S) w h)
+  sum_e := by simpa [e, y, ψ] using mk_rel (Rel.sum_e (Q := Q) (S := S))
+  y_comm r s _ _ := by simpa [e, y, ψ] using mk_rel (Rel.y_comm (Q := Q) (S := S) r s)
+  y_e r w _ := by simpa [e, y, ψ] using mk_rel (Rel.y_e (Q := Q) (S := S) r w)
+  ψ_e r hr w := by simpa [e, y, ψ] using mk_rel (Rel.ψ_e (Q := Q) (S := S) r hr w)
+  ψ_y_far r s _ _ h1 h2 := by simpa [e, y, ψ] using mk_rel (Rel.ψ_y_far (Q := Q) (S := S) r s h1 h2)
+  ψ_ψ_far r s h _ := by simpa [e, y, ψ] using mk_rel (Rel.ψ_ψ_far (Q := Q) (S := S) r s h)
   ψ_y_succ r hr w := by
-    simpa [apply_ite (mk Q S)] using mk_rel (Rel.ψ_y_succ (Q := Q) (S := S) r hr w)
+    simpa [e, y, ψ, apply_ite (mk Q S)] using mk_rel (Rel.ψ_y_succ (Q := Q) (S := S) r hr w)
   y_succ_ψ r hr w := by
-    simpa [apply_ite (mk Q S)] using mk_rel (Rel.y_succ_ψ (Q := Q) (S := S) r hr w)
-  ψ_sq r hr w := by simpa [map_eval₂] using mk_rel (Rel.ψ_sq (Q := Q) (S := S) r hr w)
+    simpa [e, y, ψ, apply_ite (mk Q S)] using mk_rel (Rel.y_succ_ψ (Q := Q) (S := S) r hr w)
+  ψ_sq r hr w := by simpa [e, y, ψ, map_eval₂] using mk_rel (Rel.ψ_sq (Q := Q) (S := S) r hr w)
   ψ_braid r hr w := by
-    simpa [apply_ite (mk Q S), map_divDiff] using mk_rel (Rel.ψ_braid (Q := Q) (S := S) r hr w)
+    simpa [e, y, ψ, apply_ite (mk Q S), map_divDiff] using mk_rel (Rel.ψ_braid (Q := Q) (S := S) r hr w)
 
 /-- The generators, sent to given elements; dots and crossings that do not exist go to `0`. -/
 def genMap (e₁ : (Fin n → I) → A) (y₁ ψ₁ : ℕ → A) : Gen I n → A

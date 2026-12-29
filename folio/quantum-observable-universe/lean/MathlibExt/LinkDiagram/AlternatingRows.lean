@@ -45,8 +45,8 @@ lemma map_update_add_span (f : M [⋀^ι]→ₗ[R] N) (y : ι → M) (a : ι) (v
 theorem map_piecewise (f : M [⋀^ι]→ₗ[R] N) (x g : ι → M) (ρ : ι → ℕ) (S : Finset ι)
     (h : ∀ u ∈ S, x u - g u ∈ Submodule.span R (g '' {w | w ∈ S ∧ ρ w < ρ u})) : f x = f (S.piecewise g x) := by
   induction S using Finset.induction_on_max_value ρ with
-  | h0 => rw [piecewise_empty]
-  | step a s ha hmax ih =>
+  | empty => rw [piecewise_empty]
+  | insert a s ha hmax ih =>
     rw [ih fun u hu => ?_]
     · have hx : s.piecewise g x = update (s.piecewise g x) a (g a + (x a - g a)) := by
         rw [add_sub_cancel]

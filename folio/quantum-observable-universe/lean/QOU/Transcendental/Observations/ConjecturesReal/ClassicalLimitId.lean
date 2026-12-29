@@ -36,7 +36,7 @@ class ClassicalLimitIsStandardPart where
     ∀ (f : ℝ → ℝ) (F : K → K),
       Filter.Tendsto f (nhdsWithin 1 {1}ᶜ) (nhds (f 1)) →
       SurrealField.IsInfinitesimal
-        (F (1 + epsilonSurreal K) - SurrealField.ofReal (f 1)) →
+        (F (1 + epsilonSurreal K) - SurrealField.ofReal (K := K) (f 1)) →
       standardPart (F (1 + epsilonSurreal K)) = classicalLimit f 1
 
 instance ClassicalLimitIsStandardPart.instProvable :
@@ -45,12 +45,12 @@ instance ClassicalLimitIsStandardPart.instProvable :
   have hfin_ofReal : SurrealField.IsFinite (SurrealField.ofReal (K := K) (f 1)) :=
     ofReal_isFinite (f 1)
   have hfin_diff : SurrealField.IsFinite
-      (F (1 + epsilonSurreal K) - SurrealField.ofReal (f 1)) :=
+      (F (1 + epsilonSurreal K) - SurrealField.ofReal (K := K) (f 1)) :=
     hinf.isFinite
   have hfin_F : SurrealField.IsFinite (F (1 + epsilonSurreal K)) := by
     have hsum := hfin_ofReal.add hfin_diff
     have heq : SurrealField.ofReal (K := K) (f 1)
-                + (F (1 + epsilonSurreal K) - SurrealField.ofReal (f 1))
+                + (F (1 + epsilonSurreal K) - SurrealField.ofReal (K := K) (f 1))
                 = F (1 + epsilonSurreal K) := by ring
     rwa [heq] at hsum
   have hsp : standardPart (F (1 + epsilonSurreal K)) = f 1 := by

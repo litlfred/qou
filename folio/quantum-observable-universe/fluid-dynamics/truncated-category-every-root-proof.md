@@ -8,7 +8,7 @@ By induction every tensor power of $\mathbf{V}_1$ is a sum of the objects $\math
 $$\mathrm{Hom}(\mathbf{V}_{l+1} \otimes \mathbf{V}_1, \mathbf{V}_a) \cong \mathrm{Hom}(\mathbf{V}_{l+1}, \mathbf{V}_a \otimes \mathbf{V}_1).$$
 Splitting both sides gives
 $$h(l+2, a) \oplus h(l, a) \cong h(l+1, a+1) \oplus h(l+1, a-1),$$
-where the last term is absent for $a = 0$. We show $h(l, a) = 0$ for $l \neq a$ by induction on $d = |l - a|$. If $d$ is odd, there are no morphisms, because a Temperley--Lieb diagram joins its end points in pairs. Let $d \geq 2$ be even.
+where the last term is absent for $a = 0$. One shows $h(l, a) = 0$ for $l \neq a$ by induction on $d = |l - a|$. If $d$ is odd, there are no morphisms, because a Temperley--Lieb diagram joins its end points in pairs. Let $d \geq 2$ be even.
 
 - *Let $l > a$, and use induction on $a$.* Write the relation for $l - 2$ in place of $l$. The new term is $h(l, a)$. The terms $h(l - 2, a)$ and $h(l - 1, a + 1)$ have distance $d - 2$. They are both equal to the scalars if $d = 2$, and both $0$ if $d > 2$. The term $h(l - 1, a - 1)$ is $0$ by the induction on $a$, or absent. So $h(l, a)$ plus one or no copy of the scalars is isomorphic to the same number of copies of the scalars, and therefore $h(l, a) = 0$.
 - *Let $l < a$, and use induction on $a$ downwards.* It starts with $a = N - 1$, where $\mathbf{V}_a = 0$. In the relation, $h(l + 2, a)$ and $h(l + 1, a - 1)$ have distance $d - 2$ and cancel as before, and $h(l + 1, a + 1)$ is $0$ by the induction.

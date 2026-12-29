@@ -4,28 +4,13 @@ import Mathlib.Tactic.NormNum
 import HeckeTemperleyLieb.YoungDiagramCells
 
 /-!
-# QOU.BraidKnot.TwoFiltrationBridge — conjectural class (§3b)
+# The max-hook depth of a Young diagram
 
-**§3b class axiomatisation** for content block
-[`conj:two-filtration-bridge`](../../../quantum-observable-universe/mass-theory/two-filtration-bridge.md):
-*Two-filtration bridge: iterated-integral depth $\leftrightarrow$
-partition-cellular GB-depth via the central idempotents $e_\lambda$.*
+Content block:
+[`prop:cellular-depth-filtration`](../../mass-theory/cellular-depth-filtration.md).
 
-This is a **conjecture**: the class carries the conjecture's actual
-content as the `bridge` field (the depth-lift dichotomy); the
-`noncomputable instance`'s `sorry` represents the open conjecture itself
-(per AGENTS.md §3b), NOT a missing proof.
-
-**Mathlib-infra pass (2026-06-25, Tier 1).** Both partition-side objects
-are now *real*: the partition index is Mathlib `YoungDiagram` with the
-genuine conjugate involution `YoungDiagram.transpose` (self-conjugacy =
-`μ.transpose = μ`), and the **partition-cellular GB-depth is the concrete
-definition** `gbDepth` = max hook length over cells (built here from the
-real `rowLen`/`colLen`/`cells` API) — no longer an abstract `dGB` class
-field. Only the QOU-specific iterated-integral depth-lift `dII` and the
-chiral-pair predicate remain abstract (the open conjectural content). The
-faithful conditional form is
-`QOU.AlgebraicSubstrate.TwoFiltrationBridgeGeneral`.
+`gbDepth μ` is the largest hook length of a cell of `μ`. It is attained at the
+corner, and it is the number of different contents of the cells of `μ`.
 -/
 
 namespace QOU.BraidKnot
@@ -44,36 +29,6 @@ def TwoFiltrationBridge.hookLength (μ : YoungDiagram) (c : ℕ × ℕ) : ℕ :=
     depth `0`. -/
 def gbDepth (μ : YoungDiagram) : ℕ :=
   μ.cells.sup fun c => TwoFiltrationBridge.hookLength μ c
-
-/-- **Two-filtration bridge** (iterated-integral depth $\leftrightarrow$
-    partition-cellular GB-depth via $e_\lambda$).
-
-    Conjectural class — see
-    [`conj:two-filtration-bridge`](../../../quantum-observable-universe/mass-theory/two-filtration-bridge.md). -/
-class TwoFiltrationBridge where
-  /-- Iterated-integral depth-lift $d_{\mathrm{II}}(\lambda)$ of the
-      central idempotent $e_\lambda$ (the grouplike side). -/
-  dII : YoungDiagram → ℕ
-  /-- Predicate selecting the depth-3 chiral-pair period family. -/
-  isChiralPair : YoungDiagram → Prop
-  /-- **The conjecture** (depth-lift dichotomy, from the manuscript):
-      a self-conjugate cell ($\mu^\top = \mu$) lifts to depth $2$ (real /
-      Bloch–Wigner period), a chiral pair to depth $3$ (Tate-twisted
-      period), and every other cell's lift is bounded by its concrete
-      GB-depth `gbDepth μ` (max hook length). -/
-  bridge : ∀ μ : YoungDiagram,
-    (μ.transpose = μ → dII μ = 2) ∧
-    (isChiralPair μ → dII μ = 3) ∧
-    (μ.transpose ≠ μ → ¬ isChiralPair μ → dII μ ≤ gbDepth μ)
-
--- The conjecture itself.  The `sorry` represents the **open
--- conjecture** per §3b — not a missing proof.
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/two-filtration-bridge.ts
-
--- **No instance is provided — the honest open state** (AGENTS.md §3b-tax).
--- Previously: `axiom twoFiltrationBridge_conjecture` plus a global instance discharging `TwoFiltrationBridge` with it.
--- Consumers already declare `[TwoFiltrationBridge]`, so the global instance was silently
--- satisfying a hypothesis they had correctly written down.  Removed.
 
 /-! ### What `gbDepth` actually grades — bean `wpdb`
 
@@ -106,8 +61,10 @@ theorem gbDepth_eq_corner (μ : YoungDiagram) (h : μ.cells.Nonempty) :
   · obtain ⟨c, hc⟩ := h
     have hmem : ((0 : ℕ), (0 : ℕ)) ∈ μ.cells :=
       μ.up_left_mem (Nat.zero_le _) (Nat.zero_le _) hc
-    simpa [TwoFiltrationBridge.hookLength] using
-      Finset.le_sup (f := fun c => TwoFiltrationBridge.hookLength μ c) hmem
+    have hle := Finset.le_sup (f := fun c => TwoFiltrationBridge.hookLength μ c) hmem
+    simp only [TwoFiltrationBridge.hookLength] at hle
+    unfold gbDepth TwoFiltrationBridge.hookLength
+    omega
 
 /-- **The grading is blind to the interior.** Two diagrams sharing a first row
 and a first column have the same GB-depth however differently they are shaped
@@ -135,11 +92,11 @@ theorem four_le_card_of_mem_one_one (μ : YoungDiagram) (h : (1, 1) ∈ μ) :
 
 section H3
 
-private theorem colLen_ofRowLens {w : List ℕ} (hw : List.Sorted (· ≥ ·) w)
+private theorem colLen_ofRowLens {w : List ℕ} (hw : w.SortedGE)
     (hpos : ∀ x ∈ w, 0 < x) : (ofRowLens w hw).colLen 0 = w.length := by
   rw [← length_rowLens, rowLens_ofRowLens_eq_self hpos]
 
-private theorem rowLen_ofRowLens {w : List ℕ} (hw : List.Sorted (· ≥ ·) w)
+private theorem rowLen_ofRowLens {w : List ℕ} (hw : w.SortedGE)
     (hpos : ∀ x ∈ w, 0 < x) (h : 0 < w.length) :
     (ofRowLens w hw).rowLen 0 = w[0]'h := by
   have hl : (0 : ℕ) < (ofRowLens w hw).rowLens.length := by
@@ -148,7 +105,7 @@ private theorem rowLen_ofRowLens {w : List ℕ} (hw : List.Sorted (· ≥ ·) w)
   rw [← this]
   simp [rowLens_ofRowLens_eq_self hpos]
 
-private theorem cells_ne {w : List ℕ} (hw : List.Sorted (· ≥ ·) w)
+private theorem cells_ne {w : List ℕ} (hw : w.SortedGE)
     (hpos : ∀ x ∈ w, 0 < x) (h : 0 < w.length) :
     (ofRowLens w hw).cells.Nonempty := by
   refine ⟨(0, 0), ?_⟩

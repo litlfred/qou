@@ -6,9 +6,9 @@ $$
     \;=\;
     \underbrace{\bigl|\mathrm{tr}_M(T_w)\bigr|}_{\text{descended}}
     \;-\;
-    \underbrace{\sum_{i=0}^{n-2} \mathrm{Li}_2^q\bigl(-|\hat V_i^{\mathrm{full}}|\bigr)
-               - z^2 \sum_{0 \leq i < j \leq n-2}
-                  \mathrm{Li}_2^q\bigl(-|\hat V_i^{\mathrm{full}} \hat V_j^{\mathrm{full}}|\bigr)}_{\text{brane tower}}
+    \underbrace{\Bigl(\sum_{i=0}^{n-2} \mathrm{Li}_2^q\bigl(-|\hat V_i^{\mathrm{full}}|\bigr)
+               + z^2 \sum_{0 \leq i < j \leq n-2}
+                  \mathrm{Li}_2^q\bigl(-|\hat V_i^{\mathrm{full}} \hat V_j^{\mathrm{full}}|\bigr)\Bigr)}_{\text{brane tower}}
     \;+\;
     \underbrace{m_e \cdot \mathrm{tr}_M\bigl(C_{\dim_q}^{H_n(R, q)}\bigr)}_{\text{Frobenius co-Casimir}}
   }
@@ -18,4 +18,4 @@ $$
 
 The descended piece evaluates the basic topological trace. The :refterm[brane]{#brane} tower resolves the computational cost of the braid diagram. The Frobenius co-Casimir accounts for the :refterm[aether]{#aether}'s universal algebra representation overhead.
 
-The archimedean specialisation $\Phi_q(|\hat V_i|)$ breaks the exact Markov invariance of the algebraic trace. Replacing it with the rigorous Habiro-coefficient cyclotomic sum eliminates the isospin pathology at $q_0$.
+The terms $-\mathrm{Li}_2^q(-|\hat V_i|)$ contain an absolute value, so they are archimedean. The tower is [not invariant under conjugation or the Markov moves](#ident:mass-endomorphism-tower).

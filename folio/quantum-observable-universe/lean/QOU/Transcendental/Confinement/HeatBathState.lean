@@ -12,8 +12,9 @@ equilibrium at the link `l` for the weight `W` if it does not change when an obs
 by its average over `l` with weight `W` (`State.Balanced`).
 
 The set of links may be infinite. The weight of a finite set `Λ` of plaquettes is
-`W = ∏ p ∈ Λ, f (hol p U)`, with `f > 0` on a compact group and `r f a ≤ f b`. A plaquette has at
-most `s + 1` links and a link lies in at most `m` plaquettes. Put `α = m s (1 - r) / (1 + r)`.
+`W = ∏ p ∈ Λ, w p`, where the weights `w` form a `Coupling` with constant `c`: each common plaquette
+carries an influence of at most `c` from one link to another. A plaquette has at most `s + 1` links
+and a link lies in at most `m` plaquettes. Put `α = m s c`.
 Let `F` depend only on a finite set `S₀` of links, and by at most `D` on each. If the state `ν` is
 balanced for `W` at every link within `n` steps of `S₀`, then
 
@@ -50,30 +51,21 @@ def State.Balanced (ν : State E G) (M : LinkAverage E G) (W : C(E → G, ℝ)) 
 /-- **A state that is balanced near `F` is close to the finite-volume mean of `F`.** -/
 theorem state_decay (M : LinkAverage E G) {edges : P → Finset E} {star : E → Finset P}
     (hstar : ∀ k p, k ∈ edges p → p ∈ star k) {m s : ℕ} (hm : ∀ k, (star k).card ≤ m)
-    (hs : ∀ p, (edges p).card ≤ s + 1) {hol : P → (E → G) → G}
-    (hhol : ∀ p U U', (∀ j ∈ edges p, U j = U' j) → hol p U = hol p U') {f : G → ℝ} {r : ℝ}
-    (hf : ∀ a, 0 < f a) (hr0 : 0 < r) (hr1 : r ≤ 1) (hr : ∀ a b, r * f a ≤ f b)
-    (hα : (1 - r) / (1 + r) * (m * s) < 1) {w : P → C(E → G, ℝ)}
-    (hw : ∀ p U, w p U = f (hol p U)) {F : C(E → G, ℝ)} {S₀ : Finset E} {D : ℝ} (hD : 0 ≤ D)
+    (hs : ∀ p, (edges p).card ≤ s + 1) {w : P → C(E → G, ℝ)} {c : ℝ} (B : Coupling M edges w c)
+    (hα : c * (m * s) < 1) {F : C(E → G, ℝ)} {S₀ : Finset E} {D : ℝ} (hD : 0 ≤ D)
     (hF0 : ∀ U U', (∀ j ∈ S₀, U j = U' j) → F U = F U')
     (hF : ∀ k U U', (∀ j, j ≠ k → U j = U' j) → |F U - F U'| ≤ D) (n : ℕ) (Λ : Finset P)
     (ν : State E G) (hν : ∀ l ∈ grow star edges S₀ n, ν.Balanced M (∏ p ∈ Λ, w p) l) :
     |M.I.mean ((∏ p ∈ Λ, w p) * F) / M.I.mean (∏ p ∈ Λ, w p) - ν.φ F| ≤
-      S₀.card * D * (((1 - r) / (1 + r) * (m * s)) ^ n / (1 - (1 - r) / (1 + r) * (m * s))) := by
-  set c := (1 - r) / (1 + r) with hcdef
-  have hc : 0 ≤ c := div_nonneg (by linarith) (by linarith)
+      S₀.card * D * ((c * (m * s)) ^ n / (1 - c * (m * s))) := by
+  have hc : 0 ≤ c := B.nonneg
   set α := c * (m * s) with hαdef
   have hα0 : 0 ≤ α := by positivity
   set W : C(E → G, ℝ) := ∏ p ∈ Λ, w p with hWdef
-  have prodv : ∀ (A : Finset P) U, (∏ p ∈ A, w p) U = ∏ p ∈ A, f (hol p U) := fun A U => by
-    rw [ContinuousMap.coe_prod, Finset.prod_apply]; exact prod_congr rfl fun p _ => hw p U
-  have hW : ∀ U, W U = ∏ p : Λ, f (hol p.1 U) := fun U => by
-    rw [prodv, ← prod_coe_sort Λ fun p => f (hol p U)]
-  have hWpos : ∀ U, 0 < W U := fun U => by rw [prodv]; exact prod_pos fun p _ => hf _
+  have prodv : ∀ (A : Finset P) U, (∏ p ∈ A, w p) U = ∏ p ∈ A, w p U := fun A U => by
+    rw [ContinuousMap.coe_prod, Finset.prod_apply]
+  have hWpos : ∀ U, 0 < W U := fun U => by rw [prodv]; exact prod_pos fun p _ => B.pos p U
   let N : E → Λ → ℕ := fun k p => if k ∈ edges p.1 then 1 else 0
-  have hN : Uses N fun p : Λ => hol p.1 := fun k p h U U' hU => hhol _ _ _ fun j hj => hU j fun e => by
-    subst e; simp [N, hj] at h
-  let B := bath M hN hf hr0 hr1 hr W hW
   let S : Finset E := S₀ ∪ Λ.biUnion edges
   let C : E → E → ℝ := fun k l => if k = l then 0 else common N k l * c
   have hC : ∀ k l, 0 ≤ C k l := fun k l => by
@@ -158,14 +150,14 @@ theorem state_decay (M : LinkAverage E G) {edges : P → Finset E} {star : E →
   have hWS : ∀ U U', (∀ j ∈ S, U j = U' j) → W U = W U' := fun U U' hU => by
     rw [prodv, prodv]
     exact prod_congr rfl fun p hp => by
-      rw [hhol p U U' fun j hj => hU j (mem_union_right _ (mem_biUnion.2 ⟨p, hp, hj⟩))]
+      rw [B.loc p U U' fun j hj => hU j (mem_union_right _ (mem_biUnion.2 ⟨p, hp, hj⟩))]
   let R : C(E → G, ℝ) → (E → ℝ) → Prop := fun K d =>
     (∀ k, 0 ≤ d k) ∧ (∀ k U U', (∀ j, j ≠ k → U j = U' j) → |K U - K U'| ≤ d k) ∧
       ∀ U U', (∀ j ∈ S, U j = U' j) → K U = K U'
   have main := gap_le (S := S) (C := C) hα hα0 hcol (b := fun l => if h l < n then 0 else 1)
     (ψ := fun k => 1 / (1 - α) * α ^ (n - h k)) (potential hC hα hα0 hcol h n hlip)
     (fun k => mul_nonneg (div_nonneg zero_le_one (by linarith)) (pow_nonneg hα0 _))
-    (fun K => |μ K - ν.φ K|) R B.Q (fun K d h => h.1) ?_ ?_ ?_
+    (fun K => |μ K - ν.φ K|) R (B.bath Λ).Q (fun K d h => h.1) ?_ ?_ ?_
     (f := F) (d := fun k => if k ∈ S₀ then D else 0) ?_
   · refine main.trans (le_of_eq ?_)
     have e : ∀ k ∈ S, 1 / (1 - α) * α ^ (n - h k) * (if k ∈ S₀ then D else 0) =
@@ -179,21 +171,21 @@ theorem state_decay (M : LinkAverage E G) {edges : P → Finset E} {star : E →
     ring
   · -- one average
     intro K d l _ hK
-    have e1 : μ (B.Q l K) = μ K := by
-      have := B.proj l K 1 fun _ _ _ => rfl
+    have e1 : μ ((B.bath Λ).Q l K) = μ K := by
+      have := (B.bath Λ).proj l K 1 fun _ _ _ => rfl
       rw [mul_one, mul_one] at this
       change M.I.mean _ / _ = M.I.mean _ / _
       rw [this]
-    have e2 : |ν.φ K - ν.φ (B.Q l K)| ≤ (if h l < n then 0 else 1) * d l := by
+    have e2 : |ν.φ K - ν.φ ((B.bath Λ).Q l K)| ≤ (if h l < n then 0 else 1) * d l := by
       split_ifs with hl
-      · rw [hν l (mem_of_level_lt star edges hl) K (B.Q l K) fun U => by
-          rw [B.Q_apply, div_mul_cancel₀ _ (M.m_pos _ fun g => hWpos _).ne'], sub_self, abs_zero,
+      · rw [hν l (mem_of_level_lt star edges hl) K ((B.bath Λ).Q l K) fun U => by
+          rw [(B.bath Λ).Q_apply, div_mul_cancel₀ _ (M.m_pos _ fun g => hWpos _).ne'], sub_self, abs_zero,
           zero_mul]
       · rw [one_mul]
-        exact closeν _ _ _ (B.dist l K _ (hK.2.1 l))
-    change |μ K - ν.φ K| ≤ _ + |μ (B.Q l K) - ν.φ (B.Q l K)|
+        exact closeν _ _ _ ((B.bath Λ).dist l K _ (hK.2.1 l))
+    change |μ K - ν.φ K| ≤ _ + |μ ((B.bath Λ).Q l K) - ν.φ ((B.bath Λ).Q l K)|
     rw [e1, add_comm]
-    refine (abs_sub_le _ (ν.φ (B.Q l K)) _).trans (add_le_add le_rfl ?_)
+    refine (abs_sub_le _ (ν.φ ((B.bath Λ).Q l K)) _).trans (add_le_add le_rfl ?_)
     rw [abs_sub_comm]; exact e2
   · -- the dependence on each link after one average
     intro K d l _ hK
@@ -201,15 +193,15 @@ theorem state_decay (M : LinkAverage E G) {edges : P → Finset E} {star : E →
       (mul_nonneg (hC k l) (hK.1 l)), fun k U U' hU => ?_, fun U U' hU => ?_⟩
     · by_cases hk : k = l
       · subst hk
-        rw [B.ind k K U U' hU, sub_self, abs_zero]
+        rw [(B.bath Λ).ind k K U U' hU, sub_self, abs_zero]
         exact add_nonneg (by rw [if_pos rfl]) (mul_nonneg (hC k k) (hK.1 k))
-      · refine (B.infl K d hK.1 hK.2.1 k l hk U U' hU).trans (le_of_eq ?_)
+      · refine ((B.bath Λ).infl K d hK.1 hK.2.1 k l hk U U' hU).trans (le_of_eq ?_)
         simp only [C, if_neg hk]; rfl
     · have e : ∀ X : C(E → G, ℝ), (∀ U U', (∀ j ∈ S, U j = U' j) → X U = X U') →
           slice l U X = slice l U' X := fun X hX => by
         ext g
         exact hX _ _ fun j hj => by rw [upd, upd, hU j hj]
-      rw [B.Q_apply, B.Q_apply, e W hWS, e (W * K) fun U U' hU => by
+      rw [(B.bath Λ).Q_apply, (B.bath Λ).Q_apply, e W hWS, e (W * K) fun U U' hU => by
         change W U * K U = W U' * K U'
         rw [hWS U U' hU, hK.2.2 U U' hU]]
   · -- the total variation bounds the gap

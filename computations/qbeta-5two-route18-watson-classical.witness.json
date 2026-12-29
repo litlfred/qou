@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qbeta_5two_route18_watson_classical_probe.py",
   "probe": "qbeta_5two_route18_watson_classical",
   "beans": [
     "qou-fivt",

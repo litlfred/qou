@@ -3,15 +3,16 @@
 
   Sibling .lean for the `prop:q-beta-bar-even-kernel-invariant` block.
   The bar-involution `q ↦ q⁻¹` acts on the local coordinate `t := q - 1`
-  as `t ↦ -t + O(t²)`.  Since `u = b · ℏ_q²` has a *double zero* at q=1
-  (leading order b(1)·t²), the leading term of u is invariant under
-  `t ↦ -t`.  A power series in u with INTEGER powers of u therefore
-  absorbs only EVEN-in-t Taylor content of R; ODD-in-t content forces a
-  √u branch (the PR #1840 obstruction).
+  as `t ↦ -t + O(t²)`.  The variable `u = b · ℏ_q²` has a double zero at
+  q=1, but it is not invariant: the involution sends u to q²·u.  So an
+  expansion in integer powers of u does not detect bar-evenness.  With
+  coefficients independent of q, a kernel that has such an expansion and
+  is bar-even is constant; the variable that does detect bar-evenness is
+  q·u (`QOU.MassTheory.BarEvenLadderVariable`).
 
-  The N=2 instance is the structural prototype: (1 - u²) = (1 - b²·ℏ_q⁴)
-  is even in u² hence even in t to leading order.  This is the bar-even
-  template that PR #1786's c_2 = -1 inherits.
+  The N=2 instance shows it: (1 - u²) = (1 - b²·ℏ_q⁴) has only even powers
+  of u and is even in t to leading order only; it is not bar-even
+  (`bar_even_test_n2`).
 
   This file provides the bar-even discriminant LEMMA in CommRing R:
 
@@ -21,9 +22,8 @@
 
     2. `bar_even_invariant_pure_uk_term` — for any (a : R) and (b hbar : R),
        and any even k = 2m, the candidate factor (1 + a · u^k) =
-       (1 + a · (b·hbar²)^(2m)) is the EVEN-in-t prototype: it only
-       contributes even-in-t content under the leading-order
-       q ↦ q⁻¹ Taylor expansion.
+       (1 + a · (b·hbar²)^(2m)) has only even powers of u.  Its leading
+       term is even in t; its higher terms are not.
 
     3. `bar_even_test_n2` — the bar-even invariant test (R(q,ξ) -
        R(q⁻¹,ξ⁻¹) = 0) applied to the N=2 candidate using formal
@@ -57,10 +57,9 @@ universe u
     Setting $u := b \cdot \hbar^2$, the N=2 categorical correction
     factor $(1 - b^2 \cdot \hbar^4)$ is identically $(1 - u^2)$ — a
     polynomial in $u$ with only the constant and $u^2$ terms (no
-    $u^1$ or $u^3$, etc.).  This is the bar-even prototype: only
-    EVEN powers of $u$ appear, which under the leading-order
-    Taylor expansion of $u \sim b(1) \cdot t^2$ at $q = 1$
-    corresponds to only even powers of $t = q - 1$.
+    $u^1$ or $u^3$, etc.).  Its leading term $b(1)^2 t^4$ at $q = 1$ is
+    even in $t = q - 1$, but the factor itself is not even: it has a
+    $t^5$ term.
 
     Pure ring identity in any commutative ring. -/
 theorem bar_even_quadratic_term_in_t_squared {R : Type u} [CommRing R]
@@ -68,14 +67,13 @@ theorem bar_even_quadratic_term_in_t_squared {R : Type u} [CommRing R]
     (1 : R) - b^2 * hbar^4 = 1 - (b * hbar^2)^2 := by
   ring
 
-/-- **Generic even-$k$ ladder factor is bar-even at the Taylor level.**
+/-- **Generic even-$k$ ladder factor.**
 
     For any coefficient $a$ and any natural $m$, the ladder factor
     $(1 + a \cdot u^{2m})$ with $u = b \cdot \hbar^2$ equals
     $(1 + a \cdot (u^m)^2)$ — only even powers of $u$ appear, so the
-    Taylor expansion in $t = q - 1$ contributes only at orders
-    $t^{4m}, t^{4m+1}, \ldots$ (with the leading $t^{4m}$ term EVEN
-    in $t$).
+    Taylor expansion in $t = q - 1$ starts at order $t^{4m}$. The
+    leading term is even in $t$; the later terms need not be.
 
     This generalises `bar_even_quadratic_term_in_t_squared` from
     $m = 1$ (the N=2 factor) to arbitrary even ladder rungs.  Proved

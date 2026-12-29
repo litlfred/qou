@@ -11,6 +11,7 @@ from q_parameter import q_at
 from codata_constants import M_E_MEV
 from qou_substrate.witness import atomic_write_json
 import composite_beta_error_split_probe as P
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 mpf = mp.mpf
 rows, qn = P.load(); meas, bame = P.measured_set(); dqn = qn - P.QN_EXP
 summ = json.load(open(os.path.join(COMPD, "mass-table-comprehensive.witness.json")))["data"]["summary"]
@@ -39,5 +40,5 @@ for i, (A, Z) in enumerate(sorted(need)):
     if i % 100 == 0: print(i, len(need), f"{time.time()-t0:.0f}s", flush=True)
 dump = dict(description="Cap sums of the faces, tetrahedra and hinges of the committed complex per A, and the mixed-class cap sums per nuclide (mirror rule z_lab = min(Z,N)), for the parents and daughters of the 1009 beta- transitions. Same counting as strong_contact_budget_mev. Emission only; model untouched.",
             w_face_MeV=mp.nstr(ev.b_pair_mev * ev.rho_q1, 25), w_tet_MeV=mp.nstr(ev.b_pair_mev * ev.rho_q1 ** 2, 25), w_hinge_MeV=mp.nstr(ev.w_hinge, 25), per_A=per_a, per_nuclide=cells)
-json.dump(dump, open(os.path.join(HERE, "cell-counts-per-nuclide.json"), "w"), indent=0)
+json.dump(dump, open(os.path.join(HERE, "cell-counts-per-nuclide.json"), "w"), indent=0, default=_mpf_strict_json_default)
 print("wrote", len(cells), len(per_a))

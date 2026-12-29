@@ -593,6 +593,21 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b9fa838688ed",
+          "ts": "9518976e58cd",
+          "lean": "e0ab1e58d4d3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "091aed2dafba3bd29f59da6a6ee4bf3bd64cc4de",
+        "notes": "Notation-only change: the derived atom is written A^der(Z,N) on H_{3A+Z}(q); statements and proofs are otherwise unchanged and agree with their Lean as before."
       }
     ],
     "milnor-amalgamated-flow": [

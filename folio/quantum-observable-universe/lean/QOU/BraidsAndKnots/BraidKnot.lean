@@ -223,7 +223,6 @@ import BraidKnotOctonion.CrossingEnergyBarParity
 import HeckeTemperleyLieb.H3HeckeIdempotents
 import HeckeTemperleyLieb.HoefsmitV21CosSymmetrization
 import QOU.BraidsAndKnots.QBetaCategoricalPrecisionLadder
-import QOU.BraidsAndKnots.QBetaCnAtSilver
 import QOU.BraidsAndKnots.QBetaCKRecursionKernelConstraints
 import QOU.BraidsAndKnots.QBetaPreArchHeatDepthOneKernel
 import BraidKnotOctonion.F3_eps6_leading_eq_neg_2b_cubed

@@ -5,6 +5,8 @@ import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
 import QOU.Transcendental.MassTheory.BlochWignerMathlibFiller
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
 import QOU.Transcendental.BraidKnotOctonion.CatalanValueBounds
+import QOU.Transcendental.MassTheory.Cl2PentagonUnitCircle
+import QOU.Transcendental.MassTheory.ClausenDoubleAngleSeries
 
 
 /-!
@@ -23,9 +25,8 @@ one sorry-free Lean file:
     `: True` marker; the real quotient lives in
     `QOU.Archimedean.ThreeSubstantiveMathlibFillers`).
 (E) Pentagon-identity surrogate for `BlochWigner_unit_circle`
-    (Cl_2 form) — sketched as a class hypothesis pending Mathlib's
-    Fourier-series infrastructure for full Cl_2 functional
-    equations.
+    (Cl_2 form) — a class with an instance: on the unit circle the
+    five-term relation is the duplication formula of Cl_2.
 
 Base ring (§7c). (A)–(D) are substrate-side: (A) is over `ℕ` and (C) is now generic over a
 `CommRing` ground ring (it used to be typed `ℝ → ℝ`, which mislabelled
@@ -41,7 +42,7 @@ provides a concrete Lean handle for downstream usage.
 
 -- Ref: [leitner2026] prop:crystal-basis-resolves-mass-tower-open-problems
 -- Ref: [leitner2026] conj:shell-correction-term-seven
--- Ref: [leitner2026] conj:kazhdan-lusztig-classical-limit
+-- Ref: [leitner2026] prop:lusztig-canonical-basis-q-eq-1
 -- Ref: [leitner2026] prop:archimedean-functor-uniqueness
 -- Ref: [leitner2026] AGENTS.md §7b "Symmetric-crystal techniques"
 -- Ref: [borel1974], [bloch2000], [suslin1991]
@@ -95,7 +96,7 @@ it needs a crystal structure, which Mathlib lacks. Recorded in bean
     `Real.*`. It was previously typed `ℝ → ℝ`, which mislabelled a
     substrate-side operation as archimedean; `CommRing` is the §7c
     class for the intended instance `ℤ[q, q⁻¹]`. -/
--- Ref: [leitner2026] conj:kazhdan-lusztig-classical-limit
+-- Ref: [leitner2026] prop:lusztig-canonical-basis-q-eq-1
 def KLClassicalLimit {R : Type*} [CommRing R] (f : R → R) : R := f 1
 
 /-- Trivial property of the classical-limit functor: applied to
@@ -107,8 +108,7 @@ def KLClassicalLimit {R : Type*} [CommRing R] (f : R → R) : R := f 1
 
 /-! **Removed 2026-11-15: `HasBlochGroupQuotient`.** Both fields were
 `True`. Its only user was the `bloch_group_quotient` field of
-`DeeperMathlibFillers`, a class with no instance (see
-`not_deeperMathlibFillers`), so the field was removed there too. A real
+`DeeperMathlibFillers`, so the field was removed there too. A real
 Bloch group quotient and regulator map live in
 `QOU.Archimedean.ThreeSubstantiveMathlibFillers` (`HasPentagonRelation`,
 `HasBlochGroup`). Borel's regulator theorem stays open; recorded in bean
@@ -119,74 +119,54 @@ Bloch group quotient and regulator map live in
 
 /-! ## (E) Pentagon-identity surrogate for Cl_2 -/
 
-/-- The **5-term pentagon identity** for the Bloch-Wigner
-    dilogarithm restricted to the unit circle (`Cl_2` form):
+/-- The **five-term identity for `Cl_2`** on the unit circle: for five angles that close a pentagon
+    (`cl2PentagonClosure`: the five points of the circle are the arguments
+    `x, y, y/x, (1 − x⁻¹)/(1 − y⁻¹), (1 − x)/(1 − y)`), the alternating sum vanishes.
 
-      Cl_2(α) - Cl_2(β) + Cl_2(β - α)
-        - Cl_2(α - γ) + Cl_2(β - γ)  =  0     (modulo 2π).
-
-    This is the trigonometric form of the standard pentagon, valid
-    when all five arguments lie in the standard fundamental domain.
-    Full proof needs Mathlib's `Real.sin` / Fourier-series
-    identities at the `tsum` level. We axiomatise it as a
-    typeclass with a single field. -/
+    Until 2026-12-28 the field asked for
+    `Cl_2 α − Cl_2 β + Cl_2 (β − α) − Cl_2 (α − γ) + Cl_2 (β − γ) = 0` for all real `α β γ`, which
+    is false (`not_three_angle_pentagon`). With the closure condition it holds:
+    `instCl_2_PentagonIdentity`. -/
 -- Ref: [zagier1986], [bloch2000]
 class Cl_2_PentagonIdentity : Prop where
-  /-- The 5-term pentagon, restricted to the unit-circle `Cl_2` form:
-      for arguments `α, β, γ` in the standard fundamental domain the
-      alternating five-term sum vanishes.  Encoding the genuine
-      functional equation (not a `True` placeholder); an instance is the
-      conjectural input pending Mathlib's `Real.sin` / Fourier-series
-      `tsum` identities. -/
-  pentagon_holds_modulo_2pi :
-    ∀ α β γ : ℝ,
-      Cl_2 α - Cl_2 β + Cl_2 (β - α) - Cl_2 (α - γ) + Cl_2 (β - γ) = 0
+  /-- The five-term sum vanishes for five angles that close a pentagon. -/
+  pentagon_holds :
+    ∀ c : Fin 5 → ℝ, SubstantiveFillers.cl2PentagonClosure c →
+      Cl_2 (c 0) - Cl_2 (c 1) + Cl_2 (c 2) - Cl_2 (c 3) + Cl_2 (c 4) = 0
 
-/-- **Synthesis: assembled deeper-filler typeclass.**
+/-- **The identity holds**: on the unit circle the five-term sum is the defect of the duplication
+    formula of `Cl_2`, which is zero. -/
+-- Ref: [leitner2026] prop:cl2-pentagon-unit-circle
+instance instCl_2_PentagonIdentity : Cl_2_PentagonIdentity where
+  pentagon_holds c hc := by
+    rw [Cl2PentagonUnitCircle.pentagonSum_eq hc, ClausenDoubleAngleSeries.Cl_2_double_angle]
+    ring
 
-    A type carrying all deeper-filler instances simultaneously.
-    Inhabiting this class collects (E) — the three
-    Mathlib-pending structural hypotheses — and is the natural
-    next §3b-cond hook for full BlochSuslinUniqueness closure. -/
+/-- **Synthesis: assembled deeper-filler typeclass.** It collects (E), the five-term identity. -/
 class DeeperMathlibFillers
     (F : Type*) : Prop where
   pentagon_identity : Cl_2_PentagonIdentity
 
-/-- **Conditional theorem: with the deeper fillers, `Cl_2(0) = 0`
-    is consistent with pentagon identity at the trivial point.**
+/-- The assembled class has an instance for every `F`. -/
+instance instDeeperMathlibFillers (F : Type*) : DeeperMathlibFillers F :=
+  ⟨instCl_2_PentagonIdentity⟩
 
-    Trivial — `Cl_2(0) = 0` already proved unconditionally — but
-    serves as a sanity-check that the deeper-filler typeclass is
-    non-trivially inhabitable in the trivial case. -/
+/-- **Boundary value.** `Cl_2(0) = 0`; the fillers are not used. -/
 theorem Cl_2_zero_consistent_with_pentagon
     (F : Type*) [DeeperMathlibFillers F] :
     Cl_2 0 = 0 := Cl_2_zero
 
-/-- **`Cl_2_PentagonIdentity` is FALSE, so the class has no instance.**
-
-    Its field quantifies over *all* `α β γ : ℝ`.  At `α = π/2`, `β = γ = 0`
-    the five terms are `Cl₂(π/2) − 0 + Cl₂(−π/2) − Cl₂(π/2) + 0 = Cl₂(−π/2)`,
-    and `Cl₂(−π/2) = −Cl₂(π/2) = −G < 0` (oddness, `Cl_2_neg`; positivity of
-    Catalan's constant, `Cl_2_pi_div_two_pos`).  The genuine five-term
-    relation holds only on the pentagon closure locus, which the field omits
-    (compare `Cl_2_PentagonHolds.closure` in
-    `QOU.Archimedean.ThreeSubstantiveMathlibFillers`).
-
-    Recorded 2026-11-15 (bean `qou-6qbv`).  The class is left as it stands:
-    restating it is a change to the remark's content and waits for the owner. -/
-theorem not_cl_2_pentagonIdentity : ¬ Cl_2_PentagonIdentity := by
+/-- **The five-term identity fails for arbitrary angles.** At `α = π/2`, `β = γ = 0` the five terms
+    are `Cl₂(π/2) − 0 + Cl₂(−π/2) − Cl₂(π/2) + 0 = −Cl₂(π/2)`, and `Cl₂(π/2) > 0` is Catalan's
+    constant. -/
+theorem not_three_angle_pentagon :
+    ¬ ∀ α β γ : ℝ,
+      Cl_2 α - Cl_2 β + Cl_2 (β - α) - Cl_2 (α - γ) + Cl_2 (β - γ) = 0 := by
   intro h
-  have e := h.pentagon_holds_modulo_2pi (Real.pi / 2) 0 0
+  have e := h (Real.pi / 2) 0 0
   have hneg := BlochWignerLobachevsky.Cl_2_neg (Real.pi / 2)
   have hpos := QOU.Knot.Cl_2_pi_div_two_pos
   simp only [sub_zero, zero_sub, Cl_2_zero] at e
   linarith
-
-/-- Consequently `DeeperMathlibFillers F` has no instance for any `F`, and
-    every theorem with a `[DeeperMathlibFillers F]` hypothesis (here
-    `Cl_2_zero_consistent_with_pentagon`) is vacuously true, not evidence
-    that the fillers are consistent. -/
-theorem not_deeperMathlibFillers (F : Type*) : ¬ DeeperMathlibFillers F :=
-  fun h => not_cl_2_pentagonIdentity h.pentagon_identity
 
 end QOU.Archimedean.DeeperFillers

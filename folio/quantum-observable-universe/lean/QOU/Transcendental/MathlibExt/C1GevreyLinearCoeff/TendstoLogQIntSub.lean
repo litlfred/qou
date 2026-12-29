@@ -36,7 +36,7 @@ theorem tendsto_log_qInt_sub (hq : 1 < q) :
     have hc : ContinuousAt Real.log (1 - 0) := by
       apply Real.continuousAt_log; norm_num
     have := hc.tendsto.comp (tendsto_const_nhds.sub hsmall)
-    simpa using this
+    simpa [Function.comp_def] using this
   refine (hlog1.sub_const (Real.log (q - q⁻¹))).congr' ?_ |>.trans (by simp)
   · filter_upwards [eventually_ge_atTop 1] with n hn
     have hn0 : n ≠ 0 := by omega

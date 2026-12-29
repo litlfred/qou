@@ -785,7 +785,7 @@ charge in the corpus" to "the two natural candidates provably do not force." -/
 
 /-- Pairwise linking number of the even-twist carrier `T(2,2k)`: the two strands
 of the `(2,2k)` torus link wind `k` times, so `lk(T(2,2k)) = k`. Models the
-categorical linking operation `Lk_R` (`conj:categorical-linking-operation`). -/
+categorical linking operation `Lk_R` (`prop:categorical-linking-operation`). -/
 def evenTwistLinkingNumber (k : ℕ) : ℤ := k
 
 /-- Milnor triple linking number `μ̄(123)` of the even-twist carrier. `T(2,2k)` is

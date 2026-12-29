@@ -40,7 +40,7 @@ section Coinvariants
 variable (S : Subgroup G)
 
 /-- The restriction of a representation of `G` to a subgroup `S`. -/
-abbrev resSub (V : Rep k G) : Rep k S := (Action.res _ S.subtype).obj V
+abbrev resSub (V : Rep k G) : Rep k S := (Rep.res S.subtype V)
 
 /-- The class in `V_S` of `g⁻¹ v`, which depends only on the coset `g S`. -/
 def cosetTranslate (V : Rep k G) (q : G ⧸ S) :
@@ -71,16 +71,17 @@ variable (k)
 /-- The transfer on coinvariants, `V_G → V_S`, sending the class of `v` to the sum of the classes
 of `g⁻¹ v` over the cosets `g S`. -/
 def coinvariantsTransfer [S.FiniteIndex] :
-    coinvariantsFunctor k G ⟶ Action.res _ S.subtype ⋙ coinvariantsFunctor k S where
+    coinvariantsFunctor k G ⟶ Rep.resFunctor S.subtype ⋙ coinvariantsFunctor k S where
   app V := ModuleCat.ofHom <| Coinvariants.lift V.ρ (∑ q : G ⧸ S, cosetTranslate S V q) fun g =>
     LinearMap.ext fun v => by
-      simp only [LinearMap.comp_apply, LinearMap.sum_apply, cosetTranslate_ρ]
-      exact Fintype.sum_equiv (MulAction.toPerm (α := G) (β := G ⧸ S) g⁻¹) _ _ fun _ => rfl
+      simp only [LinearMap.comp_apply, LinearMap.sum_apply]
+      exact Fintype.sum_equiv (MulAction.toPerm (α := G) (β := G ⧸ S) g⁻¹) _ _ fun q =>
+        cosetTranslate_ρ S V g q v
   naturality V W f := by
     refine coinvariantsFunctor_hom_ext <| ModuleCat.hom_ext <| LinearMap.ext fun v => ?_
     simp only [ModuleCat.hom_comp, LinearMap.comp_apply]
     change (∑ q : G ⧸ S, cosetTranslate S W q) (f.hom v) =
-      ((coinvariantsFunctor k S).map ((Action.res _ S.subtype).map f)).hom
+      ((coinvariantsFunctor k S).map ((Rep.resFunctor S.subtype).map f)).hom
         ((∑ q : G ⧸ S, cosetTranslate S V q) v)
     simp only [LinearMap.sum_apply, map_sum]
     refine Finset.sum_congr rfl fun q _ => ?_
@@ -100,7 +101,7 @@ def projLinear (V : Rep k G) : (resSub S V).ρ.Coinvariants →ₗ[k] V.ρ.Coinv
   · exact mk_comp_resSub k S V
 
 /-- The projection `V_S → V_G`. -/
-def coinvariantsProj : Action.res _ S.subtype ⋙ coinvariantsFunctor k S ⟶
+def coinvariantsProj : Rep.resFunctor S.subtype ⋙ coinvariantsFunctor k S ⟶
     coinvariantsFunctor k G where
   app V := ModuleCat.ofHom (projLinear k S V)
   naturality _ _ _ :=
@@ -127,52 +128,83 @@ variable (k) [DecidableEq G] (S : Subgroup G)
 
 /-- The map of free modules underlying `barMap`. -/
 def barMapX (n : ℕ) : Rep.free k S (Fin n → S) ⟶ resSub S (Rep.free k G (Fin n → G)) :=
-  freeLift _ fun x => single (fun i => (x i : G)) (single 1 1)
+  Rep.freeLift k S _ fun x => single (fun i => (x i : G)) (.single 1 1)
 
 theorem barMapX_single (n : ℕ) (x : Fin n → S) (s : S) (r : k) :
-    (barMapX k S n).hom (single x (single s r)) = single (fun i => (x i : G)) (single (s : G) r) := by
-  refine (freeLift_hom_single_single _ _ _ _).trans ?_
-  change r • (Representation.free k G (Fin n → G)) (s : G) (single _ (single 1 1)) = _
+    (barMapX k S n).hom (single x (.single s r)) = single (fun i => (x i : G)) (.single (s : G) r) := by
+  have h : (barMapX k S n).hom (single x (.single s r)) =
+      r • (resSub S (Rep.free k G (Fin n → G))).ρ s
+        (single (fun i => (x i : G)) (.single 1 1)) :=
+    Representation.freeLift_single_single (resSub S (Rep.free k G (Fin n → G))).ρ x s r
+      fun x : Fin n → S => (single (fun i => (x i : G)) (MonoidAlgebra.single 1 1) :
+        (Fin n → G) →₀ MonoidAlgebra k G)
+  rw [h]
+  change r • (Representation.free k G (Fin n → G)) (s : G) (single _ (.single 1 1)) = _
   simp
 
-theorem barMapX_d (n : ℕ) : barMapX k S (n + 1) ≫ (Action.res _ S.subtype).map
+theorem barMapX_d (n : ℕ) : barMapX k S (n + 1) ≫ (Rep.resFunctor S.subtype).map
     (barComplex.d k G n) = barComplex.d k S n ≫ barMapX k S n := by
-  refine free_ext _ _ fun x => ?_
-  change (barComplex.d k G n).hom ((barMapX k S (n + 1)).hom (single x (single 1 1))) =
-    (barMapX k S n).hom ((barComplex.d k S n).hom (single x (single 1 1)))
+  refine Rep.free_ext _ _ _ _ _ fun x => ?_
+  change (barComplex.d k G n).hom ((barMapX k S (n + 1)).hom (single x (.single 1 1))) =
+    (barMapX k S n).hom ((barComplex.d k S n).hom (single x (.single 1 1)))
   rw [barMapX_single, barComplex.d_single, map_add, map_sum, barMapX_single, OneMemClass.coe_one,
     barComplex.d_single]
   refine congrArg _ (Finset.sum_congr rfl fun j _ => ?_)
   rw [barMapX_single]
-  exact congrArg (single · (single (1 : G) ((-1 : k) ^ ((j : ℕ) + 1))))
+  exact congrArg (single · (MonoidAlgebra.single (1 : G) ((-1 : k) ^ ((j : ℕ) + 1))))
     (Fin.comp_contractNth (· * ·) (· * ·) (f := S.subtype) (fun _ _ => rfl) j x).symm
 
 /-- The bar resolution of `S` maps to that of `G`, over `S`. -/
-def barMap : barComplex k S ⟶ ((Action.res _ S.subtype).mapHomologicalComplex _).obj
+def barMap : barComplex k S ⟶ ((Rep.resFunctor S.subtype).mapHomologicalComplex _).obj
     (barComplex k G) where
   f n := barMapX k S n
   comm' i j h := by
     obtain rfl : j + 1 = i := h
     rw [barComplex.d_def]
     refine Eq.trans ?_ (barMapX_d k S j)
-    exact congrArg (fun φ => barMapX k S (j + 1) ≫ (Action.res _ S.subtype).map φ)
+    exact congrArg (fun φ => barMapX k S (j + 1) ≫ (Rep.resFunctor S.subtype).map φ)
       (barComplex.d_def (k := k) (G := G) (n := j))
 
+set_option backward.isDefEq.respectTransparency false in
+theorem diagonalSuccIsoFree_inv_hom_single_single (m : ℕ) (f : Fin m → G) (g : G) (r : k) :
+    (diagonalSuccIsoFree k G m).inv.hom (single f (.single g r)) =
+      MonoidAlgebra.single (g • Fin.partialProd f) r := by
+  simp only [diagonalSuccIsoFree, diagonalSuccIsoTensorTrivial, Iso.trans_inv, Rep.hom_comp,
+    Representation.IntertwiningMap.comp_apply]
+  have h : (Hom.hom (leftRegularTensorTrivialIsoFree k G (Fin m → G)).inv)
+      (single f (.single g r)) = .single g 1 ⊗ₜ[k] .single f r :=
+    Representation.leftRegularTensorTrivialIsoFree_symm_apply_single_single f g r
+  rw [h]
+  simp only [mkIso_inv, Representation.linearizeOfMulActionIso, Representation.Equiv.mk_symm,
+    LinearEquiv.refl_symm, ConcreteCategory.hom_ofHom, Action.tensorObj_V, Action.trivial_V,
+    Functor.mapIso_inv, tensor_V, tensor_ρ, Iso.symm_inv, Functor.Monoidal.μIso_hom, μ_hom,
+    MonoidalCategory.tensorIso_inv, Representation.linearizeTrivialIso, hom_tensorHom,
+    Representation.IntertwiningMap.tensor_apply, Representation.Equiv.coe_toIntertwiningMap,
+    Representation.Equiv.mk_apply, LinearEquiv.refl_apply]
+  have key₁ := Representation.linearizeMap_single (k := k)
+    (Action.diagonalSuccIsoTensorTrivial G m).inv (g, f) ((1 : k) * r)
+  have key₂ := Representation.LinearizeMonoidal.μ_apply_single_single (k := k)
+    (X := Action.leftRegular G) (Y := Action.trivial G (Fin m → G)) g f 1 r
+  exact ((congrArg (fun z => (Representation.linearizeMap
+    (Action.diagonalSuccIsoTensorTrivial G m).inv) z) key₂).trans key₁).trans
+    ((congrArg (MonoidAlgebra.single _) (one_mul r)).trans
+      (congrArg (MonoidAlgebra.single · r) (Action.diagonalSuccIsoTensorTrivial_inv_hom_apply g f)))
+
 theorem barResolution_π_single (x : Fin 0 → G) :
-    ((barResolution k G).π.f 0).hom (single x (single 1 1)) = (1 : k) := by
+    ((barResolution k G).π.f 0).hom (single x (.single 1 1)) = (1 : k) := by
   change ((standardComplex.εToSingle₀ k G).f 0).hom
-    ((diagonalSuccIsoFree k G 0).inv.hom (single x (single 1 1))) = _
+    ((diagonalSuccIsoFree k G 0).inv.hom (single x (.single 1 1))) = _
   rw [diagonalSuccIsoFree_inv_hom_single_single]
   change (standardComplex.ε k G).hom _ = _
-  change Finsupp.linearCombination k (fun _ => (1 : k)) (single _ 1) = _
+  change Finsupp.linearCombination k (fun _ => (1 : k)) (MonoidAlgebra.single _ 1).coeff = _
   simp
 
-theorem barMap_π : barMap k S ≫ ((Action.res _ S.subtype).mapProjectiveResolution
+theorem barMap_π : barMap k S ≫ ((Rep.resFunctor S.subtype).mapProjectiveResolution
     (barResolution k G)).π = (barResolution k S).π := by
   refine HomologicalComplex.to_single_hom_ext ?_
-  refine free_ext _ _ fun x => ?_
+  refine Rep.free_ext _ _ _ _ _ fun x => ?_
   refine Eq.trans ?_ (barResolution_π_single k x).symm
-  change ((barResolution k G).π.f 0).hom ((barMapX k S 0).hom (single x (single 1 1))) = _
+  change ((barResolution k G).π.f 0).hom ((barMapX k S 0).hom (single x (.single 1 1))) = _
   rw [barMapX_single]
   exact barResolution_π_single k _
 
@@ -183,15 +215,15 @@ section Transfer
 variable (S : Subgroup G) [DecidableEq G] (A : Rep k G)
 
 /-- The bar resolution of `G`, restricted to `S`, as a projective resolution over `S`. -/
-abbrev resBar : ProjectiveResolution ((Action.res _ S.subtype).obj (Rep.trivial k G k)) :=
-  (Action.res _ S.subtype).mapProjectiveResolution (barResolution k G)
+abbrev resBar : ProjectiveResolution ((Rep.res S.subtype (Rep.trivial k G k))) :=
+  (Rep.resFunctor S.subtype).mapProjectiveResolution (barResolution k G)
 
 /-- `barMap` is homotopic to the comparison equivalence of projective resolutions. -/
 def barMapHomotopy : Homotopy (barMap k S)
     (ProjectiveResolution.homotopyEquiv (barResolution k S) (resBar (k := k) S)).hom :=
   ProjectiveResolution.liftHomotopy (𝟙 (Rep.trivial k S k)) (P := barResolution k S)
     (Q := resBar (k := k) S) _ _
-    ((barMap_π k S).trans (by simp))
+    ((barMap_π k S).trans (by simp; rfl))
     ((ProjectiveResolution.homotopyEquiv_hom_π _ _).trans (by simp))
 
 /-- The map `((Res A) ⊗ bar S)_S → ((Res A) ⊗ Res (bar G))_S` induced by `barMap`. -/
@@ -202,7 +234,7 @@ def compareChains : (barComplex k S).coinvariantsTensorObj (resSub S A) ⟶
 instance isIso_compareChains (n : ℕ) :
     IsIso (HomologicalComplex.homologyMap (compareChains S A) n) := by
   have h := ((coinvariantsTensor k S).obj (resSub S A)).mapHomotopy (barMapHomotopy S)
-  rw [compareChains, h.homologyMap_eq]
+  refine (congrArg (fun f => IsIso f) (h.homologyMap_eq n)).mpr ?_
   exact inferInstanceAs (IsIso ((((coinvariantsTensor k S).obj (resSub S A)).mapHomotopyEquiv
     (ProjectiveResolution.homotopyEquiv (barResolution k S) (resBar (k := k) S))).toHomologyIso
       n).hom)
@@ -227,7 +259,7 @@ theorem transferChains_projChains [S.FiniteIndex] :
 theorem inhomogeneousChainsIso_single {H : Type u} [Group H] [DecidableEq H] (B : Rep k H) (n : ℕ)
     (x : Fin n → H) (b : B) :
     ((inhomogeneousChainsIso B).hom.f n).hom (single x b) =
-      coinvariantsTensorMk B (Rep.free k H (Fin n → H)) b (single x (single 1 1)) :=
+      coinvariantsTensorMk B (Rep.free k H (Fin n → H)) b (single x (.single 1 1)) :=
   finsuppToCoinvariantsTensorFree_single x b
 
 theorem chainsMap_comp_iso :
@@ -242,7 +274,7 @@ theorem chainsMap_comp_iso :
   rw [inhomogeneousChainsIso_single]
   refine (congrArg _ (chainsMap_f_single S.subtype (𝟙 (resSub S A)) n x a)).trans ?_
   refine (inhomogeneousChainsIso_single A n _ _).trans ?_
-  change _ = Coinvariants.mk _ (a ⊗ₜ[k] (barMapX k S n).hom (single x (single 1 1)))
+  change _ = Coinvariants.mk _ (a ⊗ₜ[k] (barMapX k S n).hom (single x (.single 1 1)))
   rw [barMapX_single]
   rfl
 

@@ -1,5 +1,8 @@
 import Mathlib.Analysis.Complex.CauchyIntegral
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The residue theorem on a circle, for a function given by its principal parts
 
@@ -49,7 +52,7 @@ theorem circleIntegral_principal_parts {c : ℂ} {R : ℝ} (hR : 0 < R) (g : ℂ
       simp only [mem_sphere, abs_of_pos hR]
       exact hP p hp
     have := hi.const_smul (a := a p k)
-    simpa [smul_eq_mul] using this
+    exact this
   -- each pole term's integral
   have hval : ∀ p ∈ P, ∀ k : ℕ,
       (∮ z in C(c, R), a p k * (z - p) ^ (-((k : ℤ) + 1))) =

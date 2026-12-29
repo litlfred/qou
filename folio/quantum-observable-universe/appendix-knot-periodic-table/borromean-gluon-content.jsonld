@@ -12,7 +12,7 @@
   ],
   "label": "rem:borromean-gluon-content",
   "kind": "remark",
-  "title": "Gluon content and color neutrality of the Borromean braid $B_3$",
+  "title": "Coxeter-step content and color neutrality of the Borromean braid $B_3$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-particle-nf-table",
     "papers/quantum-observable-universe/blocks/rem-hecke-operations"

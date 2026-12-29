@@ -50,7 +50,7 @@ theorem rho_ne_one [Nontrivial R] (v : R) (hv : IsUnit v) : rho v ≠ 1 := by
   exact zero_ne_one this
 
 theorem ring_inverse_eq_of_mul_eq_one {a b : R} (h : a * b = 1) : Ring.inverse a = b := by
-  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
+  have ha : IsUnit a := IsUnit.of_mul_eq_one (a := a) b h
   calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [h, mul_one]
     _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel a ha, one_mul]
 

@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:vacuum-ring-sqrt-q-criterion",
   title: "When the aether ring contains a square root of $q$",
   lean: {
-    ref: "qou:QOU.Observations.VacuumRingSqrtQCriterion.exists_mul_self_eq_qRoot_iff",
+    ref: "qou:QOU.Observations.VacuumRingSqrtQCriterion.vacuum_ring_root_criterion",
     validation: "leanok",
   },
   uses: ["def:aether-parameter", "cor:vacuum-ring"],
@@ -13,6 +13,7 @@ export default proposition({
   tracking: ["qou-6fmd"],
   tags: ["vacuum-ring", "aether-ring", "ribbon", "square-root", "kauffman-bracket"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "Bean qou-tnpg. lean.ref now names one theorem that states every item; no sorry, standard axioms only." },
     {
       kind: "status",
       date: "2026-12-22",

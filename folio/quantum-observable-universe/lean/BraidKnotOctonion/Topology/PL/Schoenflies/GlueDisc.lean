@@ -103,20 +103,21 @@ lemma Triangles.exists_orient [DecidableEq T] (Δ : Triangles T) {D : Finset T}
       exact Prod.ext g1 ((by decide : ∀ k l : Fin 3, -(k + 1) = -(l + 1) → k = l) k l g2)
   · exact ⟨Δ, fun _ => rfl, h, hc, he, hf⟩
 
-/-- **Two discs with the same boundary form a sphere.** -/
-theorem Triangles.exists_glue (Q : Triangles S) (Δ : Triangles T) {X : Finset S} {D : Finset T}
+/-- **Two discs with the same boundary form a sphere.** An edge of both discs is in the boundary. -/
+theorem Triangles.exists_glue_of_edge (Q : Triangles S) (Δ : Triangles T) {X : Finset S} {D : Finset T}
     {C : Finset ((Fin 3 → ℝ) × (Fin 3 → ℝ))} (hC : IsLoop C) (hbX : bd Q.P X = C)
     (hcX : Conn Q.P X) (heX : eul Q.P X = 2) (hfX : ∀ v, FanOn Q.P X v)
     (hbD : bd Δ.P D = C ∨ bd Δ.P D = C.image Prod.swap) (hcD : Conn Δ.P D) (heD : eul Δ.P D = 2)
     (hfD : ∀ v, FanOn Δ.P D v)
     (hv : ∀ v ∈ verts Q.P X, v ∈ verts Δ.P D → v ∈ C.image Prod.fst)
-    (hedge : ∀ a b, (a, b) ∈ dirs Q.P X → a ∈ C.image Prod.fst → b ∈ C.image Prod.fst → (a, b) ∈ C)
+    (hedge : ∀ a b, (a, b) ∈ dirs Q.P X → (a, b) ∈ dirs Δ.P D ∨ (b, a) ∈ dirs Δ.P D → (a, b) ∈ C)
     (hmeet : ∀ s ∈ X, ∀ t ∈ D, ∀ x, x ∈ convexHull ℝ (Set.range (Q.P s)) →
       x ∈ convexHull ℝ (Set.range (Δ.P t)) → x ∈ convexHull ℝ (Set.range (Q.P s) ∩ Set.range (Δ.P t)))
     (hne : ∀ s ∈ X, ∀ t ∈ D, Set.range (Q.P s) ≠ Set.range (Δ.P t)) :
     ∃ Q' : Triangles ({s // s ∈ X} ⊕ {t // t ∈ D}), Q'.TriSphere ∧
       area ℝ Q'.P univ = area ℝ Q.P X ∪ area ℝ Δ.P D ∧
-        area ℝ Q.P X ∩ area ℝ Δ.P D ⊆ edgeUnion ℝ C := by
+        area ℝ Q.P X ∩ area ℝ Δ.P D ⊆ edgeUnion ℝ C ∧
+        (∀ s, Set.range (Q'.P (.inl s)) = Set.range (Q.P s)) ∧ ∀ t, Set.range (Q'.P (.inr t)) = Set.range (Δ.P t) := by
   obtain ⟨Δ', hr, hb, hc, he, hf⟩ := Δ.exists_orient hbD hcD heD hfD
   have hvD : verts Δ'.P D = verts Δ.P D := by
     ext v
@@ -127,9 +128,15 @@ theorem Triangles.exists_glue (Q : Triangles S) (Δ : Triangles T) {X : Finset S
       (Q.P s k, Q.P s (k + 1)) ≠ (Δ'.P t l, Δ'.P t (l + 1)) := by
     intro s k t l h
     obtain ⟨e1, e2⟩ := Prod.ext_iff.1 h
-    have g : ∀ {k l}, Q.P s k = Δ'.P t l → Q.P s k ∈ C.image Prod.fst := fun {k l} h =>
-      hv _ (mem_verts.2 ⟨s, s.2, k, rfl⟩) (by rw [← hvD, h]; exact mem_verts.2 ⟨t, t.2, l, rfl⟩)
-    have h1 := hedge _ _ (mem_dirs.2 ⟨s, s.2, k, rfl⟩) (g e1) (g e2)
+    have h1 := hedge _ _ (mem_dirs.2 ⟨s, s.2, k, rfl⟩) (by
+      obtain ⟨i, hi⟩ : Q.P s k ∈ Set.range (Δ.P t) := by rw [← hr]; exact ⟨l, e1.symm⟩
+      obtain ⟨j, hj⟩ : Q.P s (k + 1) ∈ Set.range (Δ.P t) := by rw [← hr]; exact ⟨l + 1, e2.symm⟩
+      have hij : i ≠ j := by
+        rintro rfl
+        exact absurd (Q.injective s (hi.symm.trans hj)) ((by decide : ∀ k : Fin 3, k ≠ k + 1) k)
+      rw [← hi, ← hj]
+      rcases (by decide : ∀ i j : Fin 3, i ≠ j → j = i + 1 ∨ i = j + 1) i j hij with rfl | rfl
+      exacts [Or.inl (mem_dirs.2 ⟨t, t.2, _, rfl⟩), Or.inr (mem_dirs.2 ⟨t, t.2, _, rfl⟩)])
     have h2 : (Q.P s (k + 1), Q.P s k) ∈ bd Δ'.P D := by rw [hb]; exact mem_image_swap.2 h1
     exact (mem_bd.1 h2).2 (mem_dirs.2 ⟨t, t.2, l, h.symm⟩)
   have hco : Function.Injective fun x : ({s // s ∈ X} ⊕ {t // t ∈ D}) × Fin 3 =>
@@ -252,7 +259,7 @@ theorem Triangles.exists_glue (Q : Triangles S) (Δ : Triangles T) {X : Finset S
       exact ⟨.inr ⟨t, ht⟩, mem_image_of_mem _ (mem_univ _), by rw [← hr] at h; exact h⟩
   have hBA : B = univ \ A := by
     rw [← hun, union_sdiff_cancel_left dis]
-  refine ⟨Q', ⟨hcn, h0, ?_, fun v => ?_, hsi⟩, ?_, ?_⟩
+  refine ⟨Q', ⟨hcn, h0, ?_, fun v => ?_, hsi⟩, ?_, ?_, fun s => rfl, fun t => hr t⟩
   · change eul P univ = 4
     rw [← hun, eul_glue hco dis bA.ge bB hC hvv, uA, uB]; norm_num
   · change FanOn P univ v
@@ -268,5 +275,32 @@ theorem Triangles.exists_glue (Q : Triangles S) (Δ : Triangles T) {X : Finset S
         rw [← hBA, hvv, bA])
     change area ℝ P A ∩ area ℝ P (univ \ A) ⊆ edgeUnion ℝ (bd P A) at this
     rwa [← hBA, aA, aB, bA] at this
+
+/-- **Two discs with the same boundary form a sphere.** -/
+theorem Triangles.exists_glue (Q : Triangles S) (Δ : Triangles T) {X : Finset S} {D : Finset T}
+    {C : Finset ((Fin 3 → ℝ) × (Fin 3 → ℝ))} (hC : IsLoop C) (hbX : bd Q.P X = C)
+    (hcX : Conn Q.P X) (heX : eul Q.P X = 2) (hfX : ∀ v, FanOn Q.P X v)
+    (hbD : bd Δ.P D = C ∨ bd Δ.P D = C.image Prod.swap) (hcD : Conn Δ.P D) (heD : eul Δ.P D = 2)
+    (hfD : ∀ v, FanOn Δ.P D v)
+    (hv : ∀ v ∈ verts Q.P X, v ∈ verts Δ.P D → v ∈ C.image Prod.fst)
+    (hedge : ∀ a b, (a, b) ∈ dirs Q.P X → a ∈ C.image Prod.fst → b ∈ C.image Prod.fst → (a, b) ∈ C)
+    (hmeet : ∀ s ∈ X, ∀ t ∈ D, ∀ x, x ∈ convexHull ℝ (Set.range (Q.P s)) →
+      x ∈ convexHull ℝ (Set.range (Δ.P t)) → x ∈ convexHull ℝ (Set.range (Q.P s) ∩ Set.range (Δ.P t)))
+    (hne : ∀ s ∈ X, ∀ t ∈ D, Set.range (Q.P s) ≠ Set.range (Δ.P t)) :
+    ∃ Q' : Triangles ({s // s ∈ X} ⊕ {t // t ∈ D}), Q'.TriSphere ∧
+      area ℝ Q'.P univ = area ℝ Q.P X ∪ area ℝ Δ.P D ∧
+        area ℝ Q.P X ∩ area ℝ Δ.P D ⊆ edgeUnion ℝ C := by
+  have e : ∀ {x y}, (x, y) ∈ dirs Δ.P D → x ∈ verts Δ.P D ∧ y ∈ verts Δ.P D := fun h => by
+    obtain ⟨t, ht, k, hk⟩ := mem_dirs.1 h
+    obtain ⟨h1, h2⟩ := Prod.ext_iff.1 hk
+    exact ⟨mem_verts.2 ⟨t, ht, k, h1⟩, mem_verts.2 ⟨t, ht, k + 1, h2⟩⟩
+  have hedge' : ∀ a b, (a, b) ∈ dirs Q.P X → (a, b) ∈ dirs Δ.P D ∨ (b, a) ∈ dirs Δ.P D → (a, b) ∈ C := by
+    intro a b h h'
+    obtain ⟨s, hs, k, hk⟩ := mem_dirs.1 h
+    obtain ⟨h1, h2⟩ := Prod.ext_iff.1 hk
+    have g : a ∈ verts Δ.P D ∧ b ∈ verts Δ.P D := h'.elim e fun h => (e h).symm
+    exact hedge a b h (hv a (mem_verts.2 ⟨s, hs, k, h1⟩) g.1) (hv b (mem_verts.2 ⟨s, hs, k + 1, h2⟩) g.2)
+  obtain ⟨Q', h1, h2, h3, -⟩ := Q.exists_glue_of_edge Δ hC hbX hcX heX hfX hbD hcD heD hfD hv hedge' hmeet hne
+  exact ⟨Q', h1, h2, h3⟩
 
 end QOU.MathlibExt.PL

@@ -953,4 +953,48 @@ structure TauWordK5VsK7SelectionPremise (R : Type*) [CommRing R] where
   wordSelector : List B3Letter → Bool
   separates_k5_k7 : wordSelector tauK5Word ≠ wordSelector tauK7Word
 
+/-- **Every item of the plaquette page.** `W 0 X = 1`, `W (T+1) X = s X * W T X` with `s 0 = 1`,
+`s (X+1) = u * s X`; then (1) `W T X = u^(T X)`, multiplicative along either side; (2) Creutz's
+identity without division, with difference `0` at `u = 1`; (3) the strict inequality for
+`0 < u < 1`; (4) the two plaquette weights built from `q > 1`. -/
+theorem plaquette_loop_every_item {R : Type*} [CommRing R] :
+    (∀ (u : R) (T X : ℕ), wilsonRectAreaExpectation u 0 X = 1 ∧
+      wilsonRectAreaExpectation u (T + 1) X = wilsonStrip u X * wilsonRectAreaExpectation u T X ∧
+      wilsonStrip u 0 = 1 ∧ wilsonStrip u (X + 1) = u * wilsonStrip u X ∧
+      ∀ v c : R, wilsonDressedLoop u v c T X =
+        c * v ^ (2 * (T + X)) * wilsonRectAreaExpectation u T X) ∧
+    (∀ (u : R) (T X : ℕ), wilsonRectAreaExpectation u T X = u ^ (T * X)) ∧
+    (∀ (u : R) (T T' X X' : ℕ),
+      wilsonRectAreaExpectation u (T + T') X =
+        wilsonRectAreaExpectation u T X * wilsonRectAreaExpectation u T' X ∧
+      wilsonRectAreaExpectation u T (X + X') =
+        wilsonRectAreaExpectation u T X * wilsonRectAreaExpectation u T X') ∧
+    (∀ (u v c : R) (T X : ℕ),
+      wilsonDressedLoop u v c (T + 1) (X + 1) * wilsonDressedLoop u v c T X =
+        u * (wilsonDressedLoop u v c (T + 1) X * wilsonDressedLoop u v c T (X + 1)) ∧
+      wilsonDressedLoop 1 v c (T + 1) (X + 1) * wilsonDressedLoop 1 v c T X -
+        wilsonDressedLoop 1 v c (T + 1) X * wilsonDressedLoop 1 v c T (X + 1) = 0) ∧
+    (∀ [LinearOrder R] [IsStrictOrderedRing R],
+      (∀ u v c : R, 0 < u → u < 1 → 0 < v → 0 < c → ∀ T X : ℕ,
+        0 < wilsonDressedLoop u v c (T + 1) (X + 1) * wilsonDressedLoop u v c T X ∧
+        wilsonDressedLoop u v c (T + 1) (X + 1) * wilsonDressedLoop u v c T X <
+          wilsonDressedLoop u v c (T + 1) X * wilsonDressedLoop u v c T (X + 1)) ∧
+      ∀ q qi : R, q * qi = 1 → 1 < q →
+        (∀ u : R, (q + qi) * u = 2 →
+          (q + qi) * (1 - u) = (q - 1) * (1 - qi) ∧ 0 < (q - 1) * (1 - qi) ∧ 0 < u ∧ u < 1) ∧
+        ∀ a b ua ub : R, 0 < a → a < b → (1 + a * ((q - 1) * (1 - qi))) * ua = 1 →
+          (1 + b * ((q - 1) * (1 - qi))) * ub = 1 → 0 < ub ∧ ub < ua ∧ ua < 1) := by
+  refine ⟨fun u T X => ⟨rfl, rfl, rfl, rfl, fun _ _ => rfl⟩,
+    fun u T X => wilsonRectAreaExpectation_eq_pow_area u T X,
+    fun u T T' X X' => ⟨wilsonRectAreaExpectation_add_time u T T' X,
+      wilsonRectAreaExpectation_add_space u T X X'⟩,
+    fun u v c T X => creutz_ratio_cleared_isolates_uPlaq u v c T X, ?_⟩
+  intro _ _
+  refine ⟨fun u v c hu hu1 hv hc T X => creutz_ratio_strict_area_decay hu hu1 hv hc T X,
+    fun q qi hq h1 => ?_⟩
+  have hP : (q - 1) * (1 - qi) = qPressure q qi := rfl
+  rw [hP]
+  exact ⟨fun u hu => hecke_loop_plaquette_strict_unit_interval hq h1 hu,
+    fun a b ua ub ha hab h2 h3 => casimir_resolvent_plaquette_ordering hq h1 ha hab h2 h3⟩
+
 end QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading

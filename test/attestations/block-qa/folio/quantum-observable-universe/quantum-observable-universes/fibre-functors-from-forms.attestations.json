@@ -1,0 +1,77 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/fibre-functors-from-forms",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/fibre-functors-from-forms"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "528f987f4aa7",
+          "ts": "278822fc4179",
+          "lean": "6f7e6b1b859b",
+          "lean_statement": "3869ae34646d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "9e756c7864f884a71e14a8fb09b5fe76abdadb66",
+        "evidence": "Item 1 is formFunctor (Additive, Linear, Monoidal) with formFunctor_cap_cup for a form and coform with both snake identities and loop sum X_ab E_ab = Tr(E^-1 E^T), any commutative ring, a nonempty index type. Item 2 is exists_fibre_three_le (rank n+3, every delta). Item 3 is exists_fibre_of_root (rank n+2, q^2+(delta-n)q+1=0, faithful), exists_fibre_complex, exists_fibre_real (delta <= n-2 for rank n+2). Item 4 is card_sq_le_normSq_loop. The proof page follows Linear, Functor, Monoidal and Existence. The classification in the last sentence is marked as Bichon's."
+      },
+      {
+        "field_hash": {
+          "md": "712382db6008",
+          "ts": "278822fc4179",
+          "lean": "6f7e6b1b859b",
+          "lean_statement": "3869ae34646d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "434a7f54488afa8ee54b53bb6fc0a546eec6998d",
+        "evidence": "Items 1 to 3 as in the reading of the same day: formFunctor with its instances and formFunctor_cap_cup, exists_fibre_three_le, exists_fibre_of_root, exists_fibre_complex, exists_fibre_real. Item 4 is card_sq_le_normSq_loop, which takes only a form and a coform with one snake identity and the loop sum, so it covers every monoidal functor through its values on the cap and the cup, as the new clause says. The proof page is unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "712382db6008",
+          "ts": "1d9161909cff",
+          "lean": "21e1ce9c70c8",
+          "lean_statement": "b8f5eb8425bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "6e9390e6879f4f4089a1a8820c86eb5209bcab10",
+        "evidence": "Read the Lean theorem named by lean.ref against the statement and the narrative proof. One theorem states every numbered item of the block with the same hypotheses, over a commutative ring where the page says so; the narrative proof follows the same steps. Compiled with exit 0, axioms propext, Classical.choice, Quot.sound only."
+      },
+      {
+        "field_hash": {
+          "md": "712382db6008",
+          "ts": "1d9161909cff",
+          "lean": "8ce20320db92",
+          "lean_statement": "e0a92370bff1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "de71260396c7f947a37388af46df1aa3ac134f1a",
+        "evidence": "fibre_functors_from_forms_every_item: item 1 now gives a monoidal functor and a basis of the image of one strand in which its form is E and its coform is X (formOf, coformOf, read through the tensor structure); items 2 to 4 as before; the narrative proof gives the same steps."
+      }
+    ]
+  }
+}

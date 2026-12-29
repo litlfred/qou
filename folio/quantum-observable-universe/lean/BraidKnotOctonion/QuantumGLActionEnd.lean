@@ -274,7 +274,7 @@ theorem braidAtE_commute_siteOpE (hij : (j : ℕ) = i + 1) (u v : Fin d) (w : Fi
   intro b
   rw [show (δ b : (Fin n → Fin d) → R) = emb2 b i j (δ (b i, b j)) by rw [emb2_δ, put2_self]]
   generalize (δ (b i, b j) : Fin d × Fin d → R) = x
-  simp only [Module.End.mul_apply, hR, siteOpE, LinearMap.coeFn_sum, Finset.sum_apply, map_sum]
+  simp only [Module.End.mul_apply, hR, siteOpE, LinearMap.sum_apply, Finset.sum_apply, map_sum]
   have hjm : j ∈ (Finset.univ : Finset (Fin n)).erase i := by simp [Ne.symm hne]
   rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i), ← Finset.add_sum_erase _ _ hjm,
     ← Finset.add_sum_erase _ _ (Finset.mem_univ i), ← Finset.add_sum_erase _ _ hjm,
@@ -400,7 +400,7 @@ theorem toMatrix'_siteTermE_apply (u v : Fin d) (w : Fin d → R) (s : Fin n)
         (if a s = v ∧ b s = u then 1 else 0) * ∏ k ∈ Finset.Ioi s, w (b k)
       else 0 := by
   rw [LinearMap.toMatrix'_apply,
-    show (fun x => if x = b then (1 : R) else 0) = δ b from by
+    show (Pi.single b (1 : R)) = δ b from by
       funext x; simp [δ, Pi.single_apply],
     siteTermE_δ]
   by_cases hb : b s = u <;> by_cases hag : ∀ k, k ≠ s → a k = b k <;> by_cases has : a s = v <;>

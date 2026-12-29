@@ -49,7 +49,7 @@ theorem HTmap_eq_of_finConj {F F' : G →* H} (h : FinConj F F') :
   HT_hom_ext fun n x => by rw [HTmap_ι, HTmap_ι, Hmap_eq_of_finConj k h]
 
 theorem nmap_comp (f : G →* H) (g : H →* K) : nmap (g.comp f) = nmap f ≫ nmap g := by
-  refine NatTrans.ext (funext fun ⟨m⟩ => funext fun x => ?_)
+  refine NatTrans.ext (funext fun ⟨m⟩ => ConcreteCategory.hom_ext _ _ fun x => ?_)
   induction m using SimplexCategory.rec with
   | _ m =>
   refine bar_injective ?_
@@ -58,7 +58,7 @@ theorem nmap_comp (f : G →* H) (g : H →* K) : nmap (g.comp f) = nmap f ≫ n
   rfl
 
 theorem nmap_id : nmap (MonoidHom.id G) = 𝟙 (N G) := by
-  refine NatTrans.ext (funext fun ⟨m⟩ => funext fun x => ?_)
+  refine NatTrans.ext (funext fun ⟨m⟩ => ConcreteCategory.hom_ext _ _ fun x => ?_)
   induction m using SimplexCategory.rec with
   | _ m =>
   refine bar_injective ?_
@@ -85,7 +85,7 @@ theorem nmap_one_app (n : ℕ) (x : (N G) _⦋n⦌) :
   exact congrArg (pt · n) (Subsingleton.elim _ _)
 
 theorem atRight_eq : atRight (N G) (vertex H) = nmap (MonoidHom.inl G H) ≫ prodNerve G H := by
-  refine NatTrans.ext (funext fun ⟨m⟩ => funext fun x => ?_)
+  refine NatTrans.ext (funext fun ⟨m⟩ => ConcreteCategory.hom_ext _ _ fun x => ?_)
   induction m using SimplexCategory.rec with
   | _ m =>
   refine Prod.ext ?_ ?_
@@ -95,7 +95,7 @@ theorem atRight_eq : atRight (N G) (vertex H) = nmap (MonoidHom.inl G H) ≫ pro
       (nmap_comp (MonoidHom.inl G H) (MonoidHom.snd G H)).symm).trans (nmap_one_app m x)).symm
 
 theorem atLeft_eq : atLeft (N H) (vertex G) = nmap (MonoidHom.inr G H) ≫ prodNerve G H := by
-  refine NatTrans.ext (funext fun ⟨m⟩ => funext fun x => ?_)
+  refine NatTrans.ext (funext fun ⟨m⟩ => ConcreteCategory.hom_ext _ _ fun x => ?_)
   induction m using SimplexCategory.rec with
   | _ m =>
   refine Prod.ext ?_ ?_
@@ -121,7 +121,7 @@ def assocHom (G : Type u) [Group G] : (G × G) × G →* G × (G × G) := MulEqu
 
 theorem prodNerve_assoc : prodNerve (G × G) G ≫ (prodNerve G G ⊗ₘ 𝟙 _) ≫ prodAssoc _ _ _ =
     nmap (assocHom G) ≫ prodNerve G (G × G) ≫ (𝟙 _ ⊗ₘ prodNerve G G) := by
-  refine NatTrans.ext (funext fun ⟨m⟩ => funext fun x => ?_)
+  refine NatTrans.ext (funext fun ⟨m⟩ => ConcreteCategory.hom_ext _ _ fun x => ?_)
   induction m using SimplexCategory.rec with
   | _ m =>
   have h₁ : (nmap (MonoidHom.fst G (G × G))).app _ ((nmap (assocHom G)).app _ x) =
@@ -302,10 +302,12 @@ theorem coe_mul (x y : Γ) : B.coe (B.mul (x, y)) =
 theorem coe_mul_left (a b c : Γ) : B.coe (B.mul (B.mul (a, b), c)) =
     blockSum R injective_leftBlocks ![B.coe a, B.coe b, B.coe c] := by
   rw [coe_mul, coe_mul, blockSum_three, MonoidHom.map_mul, pushGL_comp, pushGL_comp]
+  rfl
 
 theorem coe_mul_right (a b c : Γ) : B.coe (B.mul (a, B.mul (b, c))) =
     blockSum R injective_rightBlocks ![B.coe a, B.coe b, B.coe c] := by
   rw [coe_mul, coe_mul, blockSum_three, MonoidHom.map_mul, pushGL_comp, pushGL_comp, ← mul_assoc]
+  rfl
 
 /-- Homomorphisms to `Γ` that are conjugate in `GL(R)` by an elementary matrix on every finite
 set are conjugate in `Γ`. -/

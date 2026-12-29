@@ -172,12 +172,12 @@ noncomputable def kksBracketBilin (br : σ → σ → MvPolynomial σ k) :
 
 theorem skewedBracketBilin_apply (br : σ → σ → MvPolynomial σ k) (a b : MvPolynomial σ k) :
     skewedBracketBilin br a b = skewedBracket br a b := by
-  simp only [skewedBracketBilin, skewedBracket, LinearMap.coeFn_sum, Finset.sum_apply]
+  simp only [skewedBracketBilin, skewedBracket, LinearMap.coe_sum, Finset.sum_apply]
   refine Finset.sum_congr rfl fun α _ => Finset.sum_congr rfl fun β _ => ?_
   split_ifs <;> simp [mul_assoc]
 
 theorem kksBracketBilin_apply (br : σ → σ → MvPolynomial σ k) (a b : MvPolynomial σ k) :
     kksBracketBilin br a b = kksBracket br a b := by
-  simp [kksBracketBilin, kksBracket, LinearMap.coeFn_sum, Finset.sum_apply, mul_assoc]
+  simp [kksBracketBilin, kksBracket, LinearMap.coe_sum, Finset.sum_apply, mul_assoc]
 
 end PoissonAlgebra

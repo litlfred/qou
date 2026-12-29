@@ -27,9 +27,8 @@ This file proves the pure algebra, over any commutative ring `K`:
 * `bond_quadratic`: the bond block of `σ = q·T` satisfies the corpus quadratic
   relation.
 * `bond_det_neg`: over an ordered ring the bond block of `T` has determinant
-  `−q⁻² < 0`. A `2×2` stochastic matrix with negative determinant is not `exp(tG)`
-  of any generator (Kingman 1962; not formalised here), so `T` is an intrinsically
-  discrete tick.
+  `−q⁻² < 0`. So it is not the square of a matrix (`bondT_ne_mul_self`). The time-`t` map
+  `exp(tG)` of a process with constant rates is a square, so `T` is a discrete tick.
 * `exchangeStep`: the same step for sites whose states lie in any linearly ordered
   set `Ω`, acting on functions of the state, with any `p ∈ K` in place of `q⁻²`.
   `exchangeStep_quadratic`, `exchangeStep_braid`, `exchangeStep_add_swap` and
@@ -271,5 +270,93 @@ theorem gap_ne_zero [IsReduced K] (q : Kˣ) (h2 : IsUnit (2 : K))
     (h1 : IsUnit ((q : K) ^ 2 + 1)) (hq : (q : K) ≠ 1) :
     ((q : K) - 1) ^ 2 * Ring.inverse (2 * (q : K) * ((q : K) ^ 2 + 1)) ≠ 0 := fun h =>
   hq (sub_eq_zero.1 (IsNilpotent.eq_zero ⟨2, (gap_eq_zero_iff q h2 h1).1 h⟩))
+
+/-! ### The whole statement -/
+
+/-- A step with `0 ≤ p ≤ 1` keeps nonnegative functions nonnegative. -/
+theorem exchangeStep_nonneg {Ω : Type*} [LinearOrder Ω] [LinearOrder K] [IsStrictOrderedRing K]
+    {p : K} (h0 : 0 ≤ p) (h1 : p ≤ 1) {f : Ω → Ω → K} (hf : ∀ a b, 0 ≤ f a b) (a b : Ω) :
+    0 ≤ exchangeStep p f a b := by
+  simp only [exchangeStep]
+  split_ifs
+  · exact hf b a
+  · exact add_nonneg (mul_nonneg h0 (hf b a)) (mul_nonneg (sub_nonneg.2 h1) (hf a b))
+  · exact hf a b
+
+/-- For a unit `q ≥ 1` of an ordered ring, `0 ≤ q⁻² ≤ 1`. -/
+theorem inv_sq_mem_unit_interval [LinearOrder K] [IsStrictOrderedRing K] (q : Kˣ)
+    (hq : 1 ≤ (q : K)) : 0 ≤ (↑q⁻¹ : K) ^ 2 ∧ (↑q⁻¹ : K) ^ 2 ≤ 1 := by
+  have e : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  have h0 : 0 ≤ (↑q⁻¹ : K) := by
+    by_contra! h
+    exact absurd (mul_neg_of_pos_of_neg (zero_lt_one.trans_le hq) h) (by rw [e]; exact zero_le_one.not_gt)
+  have h1 : (↑q⁻¹ : K) ≤ 1 := by
+    calc (↑q⁻¹ : K) = 1 * ↑q⁻¹ := (one_mul _).symm
+      _ ≤ q * ↑q⁻¹ := mul_le_mul_of_nonneg_right hq h0
+      _ = 1 := e
+  exact ⟨sq_nonneg _, pow_le_one₀ h0 h1⟩
+
+/-- Over an ordered ring the bond block of `T` is not a square, because its determinant is
+negative. So `T` is not the time-`t` map of a process with constant rates, which is the square of
+the time-`t/2` map. -/
+theorem bondT_ne_mul_self [LinearOrder K] [IsStrictOrderedRing K] (q : Kˣ) :
+    ∀ S, S * S ≠ bondT q := fun S h => by
+  have h1 := bond_det_neg q
+  have h2 : (S * S).det = S.det * S.det := by simp
+  rw [← h, h2] at h1
+  exact (mul_self_nonneg S.det).not_gt h1
+
+/-- **The Hecke crossing as one step of an exclusion process**, for sites whose states lie in any
+linearly ordered set `Ω`, over any commutative ring `K` with a unit `q`. -/
+theorem hecke_crossing_stochastic_tick (q : Kˣ) :
+    -- the block on one particle at two sites
+    ((bondT q 0 0 + bondT q 1 0 = 1 ∧ bondT q 0 1 + bondT q 1 1 = 1) ∧
+      (bondT q).det = -((↑q⁻¹ : K) ^ 2) ∧
+      ((q : K) • bondT q) * ((q : K) • bondT q) =
+        ((q : K) - ↑q⁻¹) • ((q : K) • bondT q) + 1 ∧
+      ∀ [LinearOrder K] [IsStrictOrderedRing K], ∀ S, S * S ≠ bondT q) ∧
+    -- the step for any set of states
+    (∀ {Ω : Type*} [LinearOrder Ω],
+      (∀ c : K, exchangeStep ((↑q⁻¹ : K) ^ 2) (fun _ _ : Ω => c) = fun _ _ => c) ∧
+      (∀ [LinearOrder K] [IsStrictOrderedRing K], 1 ≤ (q : K) → ∀ f : Ω → Ω → K,
+        (∀ a b, 0 ≤ f a b) → ∀ a b, 0 ≤ exchangeStep ((↑q⁻¹ : K) ^ 2) f a b) ∧
+      (∀ (f : Ω → Ω → K) (a b : Ω),
+        (q : K) * exchangeStep ((↑q⁻¹ : K) ^ 2)
+            (fun c d => (q : K) * exchangeStep ((↑q⁻¹ : K) ^ 2) f c d) a b =
+          ((q : K) - ↑q⁻¹) * ((q : K) * exchangeStep ((↑q⁻¹ : K) ^ 2) f a b) + f a b) ∧
+      (∀ (f : Ω → Ω → Ω → K) (a b c : Ω),
+        let T₁ : (Ω → Ω → Ω → K) → Ω → Ω → Ω → K :=
+          fun g a b c => exchangeStep ((↑q⁻¹ : K) ^ 2) (fun x y => g x y c) a b
+        let T₂ : (Ω → Ω → Ω → K) → Ω → Ω → Ω → K :=
+          fun g a => exchangeStep ((↑q⁻¹ : K) ^ 2) (g a)
+        T₁ (T₂ (T₁ f)) a b c = T₂ (T₁ (T₂ f)) a b c) ∧
+      (∀ (f : Ω → Ω → K) (a b : Ω),
+        exchangeStep ((↑q⁻¹ : K) ^ 2) f a b +
+            exchangeStep ((↑q⁻¹ : K) ^ 2) (fun x y => f y x) b a =
+          (1 - (↑q⁻¹ : K) ^ 2) * f a b + (1 + (↑q⁻¹ : K) ^ 2) * f b a) ∧
+      ∀ {Ω' : Type*} [LinearOrder Ω'] (π : Ω → Ω'), Monotone π → ∀ (f : Ω' → Ω' → K) (a b : Ω),
+        exchangeStep ((↑q⁻¹ : K) ^ 2) (fun x y => f (π x) (π y)) a b =
+          exchangeStep ((↑q⁻¹ : K) ^ 2) f (π a) (π b)) ∧
+    -- with two states it is the block above
+    (∀ f : Fin 2 → Fin 2 → K,
+      exchangeStep ((↑q⁻¹ : K) ^ 2) f 1 0 = bondT q 0 0 * f 1 0 + bondT q 1 0 * f 0 1 ∧
+        exchangeStep ((↑q⁻¹ : K) ^ 2) f 0 1 = bondT q 0 1 * f 1 0 + bondT q 1 1 * f 0 1) ∧
+    -- the two numbers
+    (IsUnit (2 : K) → IsUnit ((q : K) ^ 2 + 1) →
+      Ring.inverse (1 - (-((↑q⁻¹ : K) ^ 2))) - Ring.inverse 2 =
+          ((q : K) ^ 2 - 1) * Ring.inverse (2 * ((q : K) ^ 2 + 1)) ∧
+        ((q : K) ^ 2 - 1) * Ring.inverse (2 * ((q : K) ^ 2 + 1)) -
+            ((q : K) - 1) * Ring.inverse (2 * (q : K)) =
+          ((q : K) - 1) ^ 2 * Ring.inverse (2 * (q : K) * ((q : K) ^ 2 + 1)) ∧
+        (((q : K) - 1) ^ 2 * Ring.inverse (2 * (q : K) * ((q : K) ^ 2 + 1)) = 0 ↔
+          ((q : K) - 1) ^ 2 = 0)) :=
+  ⟨⟨bondT_col_sums q, bond_det q, bond_quadratic q, bondT_ne_mul_self q⟩,
+    fun {_} _ => ⟨fun c => exchangeStep_const _ c,
+      fun hq _ hf => exchangeStep_nonneg (inv_sq_mem_unit_interval q hq).1
+        (inv_sq_mem_unit_interval q hq).2 hf,
+      exchangeStep_quadratic q, exchangeStep_braid _, exchangeStep_add_swap _,
+      fun _ hπ f => exchangeStep_comp_monotone _ hπ f⟩,
+    exchangeStep_eq_bondT q, fun h2 h1 => ⟨bgk_R2 q h2 h1, gap_bgk_R2 q h2 h1,
+      gap_eq_zero_iff q h2 h1⟩⟩
 
 end QOU.FluidDynamics.HeckeStochasticTick

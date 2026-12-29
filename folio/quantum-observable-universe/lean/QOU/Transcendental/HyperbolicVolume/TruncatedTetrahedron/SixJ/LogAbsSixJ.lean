@@ -41,9 +41,9 @@ theorem log_absSixJ {n : ℕ} (hn : 3 ≤ n) {c : Fin 6 → ℕ}
   have p4 := Finset.prod_pos fun i (_ : i ∈ Finset.univ) => div_pos (p3 i) (p2 i)
   rw [absSixJ, ← hsin, log_div (by positivity) (by positivity), log_mul (by positivity)
     (by positivity), log_mul (by positivity) p4.ne', log_pow, log_pow, log_pow,
-    log_prod _ _ fun i _ => (div_pos (p3 i) (p2 i)).ne',
+    log_prod fun i _ => (div_pos (p3 i) (p2 i)).ne',
     Finset.sum_congr rfl fun i _ => by
-      rw [log_div (p3 i).ne' (p2 i).ne', log_prod _ _ fun j _ => (p1 i j).ne']]
+      rw [log_div (p3 i).ne' (p2 i).ne', log_prod fun j _ => (p1 i j).ne']]
   simp only [← Finset.mul_sum, ← mul_sub]
   push_cast
   ring

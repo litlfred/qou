@@ -6,7 +6,7 @@ export default proposition({
   lean: { ref: "qou:QCalculus.HabiroTrefoilUniversal.cleared",
     validation: "not_checked",
   },
-  uses: ["prop:habiro-coloured-jones-root-value"],
+  uses: ["prop:habiro-coloured-jones-root-value", "thm:knot-cyclotomic-expansion"],
   cites: ["rosso-jones1993", "habiro2008"],
   proofs: ["prf:habiro-trefoil-cyclotomic-expansion"],
   tags: ["habiro-ring", "cyclotomic-expansion", "coloured-jones", "trefoil", "creative-telescoping", "q-difference-equation", "commutative-ring"],

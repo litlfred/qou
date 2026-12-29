@@ -15,7 +15,8 @@
   "title": "Separated supports do not split",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-inductive-gb-reduction",
-    "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction"
+    "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction",
+    "papers/quantum-observable-universe/blocks/prop-separated-support-count"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-inductive-gb-reduction",
   "cites": [

@@ -206,7 +206,7 @@ theorem IsMinimalIdempotent.mul_eq_zero {lam mu : Nat.Partition (n + 1)} {P Q : 
     · rw [hP.other ν h, zero_mul]
   have hz' : SeminormalRep.seminormalRep q hq0 hq2 n (partitionShape_card_succ ν) (P * Q) = 0 :=
     LinearMap.toMatrixAlgEquiv'.symm.injective (hz.trans (map_zero _).symm)
-  rw [Ψ_apply, hz']; simp
+  rw [Ψ_apply, hz']; rfl
 
 theorem IsMinimalIdempotent.char_eq [DecidableEq (Nat.Partition (n + 1))]
     {lam : Nat.Partition (n + 1)} {P : Hecke K q q⁻¹ n}
@@ -339,18 +339,18 @@ section Torus
 open QOU.BraidKnot.TorusFullTwist
 
 theorem gamma_eq_cox (q : K) (n : ℕ) : gamma q n = cox (zσ q n) n := by
-  have : ∀ k, delta (heckeBraidFamily q n) k = cox (zσ q n) k := fun k => by
+  have : ∀ k, QOU.SchurWeyl.BraidMonoidTwist.asc (zσ q n) k = cox (zσ q n) k := fun k => by
     induction k with
     | zero => rfl
-    | succ k ih => rw [delta, cox, ih]; rfl
+    | succ k ih => rw [cox, ← ih]; rfl
   exact this n
 
 theorem zσ_family {q : K} (hq0 : q ≠ 0) (n : ℕ) : HeckeFamily n (q - q⁻¹) 1 (zσ q n) where
   quad i hi := by
     rw [zσ, dif_pos hi, one_smul]
     exact (σ_quadratic_qou K q q⁻¹ n (mul_inv_cancel₀ hq0) ⟨i, hi⟩)
-  braid i _ := (heckeBraidFamily q n).braid i
-  comm i j h _ := (heckeBraidFamily q n).far i j (by omega)
+  braid i h := zσ_braid q n i h
+  comm i j h hj := (zσ_far q n j i (by omega) hj).symm
 
 theorem zσ_markov {q z : K} (T : HeckeCoset.MarkovTraceFamily K q q⁻¹ z) (n k : ℕ) (hk : k < n) :
     ∀ x ∈ Algebra.adjoin K (zσ q n '' Set.Iio k), T.tr n (x * zσ q n k) = z * T.tr n x := by

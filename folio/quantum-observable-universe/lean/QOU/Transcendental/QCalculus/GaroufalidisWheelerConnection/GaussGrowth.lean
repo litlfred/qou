@@ -48,7 +48,7 @@ theorem gauss_growth {ρ C A R : ℝ} (h0 : 0 < ρ) (h1 : ρ < 1) (hC : 0 ≤ C)
       _ ≤ C * A ^ k * ρ ^ (((k : ℤ) - m).natAbs ^ 2) * R ^ k := by gcongr
       _ = C * ρ ^ (((k : ℤ) - m).natAbs ^ 2) * (A * R) ^ k := by rw [mul_pow]; ring
       _ ≤ C * ρ ^ (((k : ℤ) - m).natAbs ^ 2) * (A * R) ^ (m + ((k : ℤ) - m).natAbs) := by
-          gcongr; exact hAR
+          gcongr; try exact hAR
       _ = _ := by rw [pow_add]; simp only [hg]; ring
   have hs' : Summable fun k => ‖a k * y ^ k‖ * ρ ^ (m ^ 2) :=
     Summable.of_nonneg_of_le (fun k => by positivity) hterm (hgs.mul_left _)

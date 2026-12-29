@@ -20,6 +20,7 @@ import mpmath as mp
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import bethe as b  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 Q = b.Q
 def _ref():
@@ -88,8 +89,8 @@ def main():
                    [6, 5, 4] + [3] * 7, [5, 4] + [3] * 8, [5, 4] + [3] * 7)],
                "independent_electrons_alpha_equals_beta": [indep_alpha_equals_beta(s) for s in (
                    [(4, 2)] * 3, [(4, 2)] * 5)]}
-        print(json.dumps(out, indent=1))
-        json.dump(out, open(os.path.join(HERE, "select-v2-diagnostics.json"), "w"), indent=1)
+        print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+        json.dump(out, open(os.path.join(HERE, "select-v2-diagnostics.json"), "w"), indent=1, default=_mpf_strict_json_default)
 
 if __name__ == "__main__":
     main()

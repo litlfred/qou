@@ -22,6 +22,6 @@ Two manifolds are commensurable if they share a finite-sheeted cover. The three 
 
 The Borel regulator maps $K_3(\overline{\mathbb{Q}}) \to \mathbb{R}$. Volumes of hyperbolic 3-manifolds lie in its image. The conjecture equates to the statement that the Borel regulator acts injectively (modulo torsion) on the $K_3$-elements corresponding to these three complements.
 
-Linear independence is strictly weaker than [algebraic independence](#conj:hyperbolic-volume-transcendence) but strictly stronger than [irrationality](#conj:single-volume-irrationality).
+Linear independence is weaker than [algebraic independence](#conj:hyperbolic-volume-transcendence). It does not imply the [irrationality](#conj:single-volume-irrationality) of each volume: it only excludes two rational volumes.
 
-The general claim that pairwise non-commensurable manifolds have $\mathbb{Q}$-independent volumes is not a standard conjecture in that form; the claim here is a specific open transcendence statement, at least as hard as the irrationality of $G$.
+The general claim that pairwise non-commensurable manifolds have $\mathbb{Q}$-independent volumes is not a standard conjecture in that form; the claim here is a specific open statement.

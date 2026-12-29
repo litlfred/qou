@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certified 85-dps Dual FLINT+mpmath Probe: F11 Premise A (`conj:y-to-yukawa-eigenvalue`)
+"""Certified 85-dps Dual FLINT+mpmath Probe: F11 Premise A (`y-to-yukawa-eigenvalue` (retired; record docs/audits/2026-10-11-retired-label-records.md §E))
 Obstructions & Sector Cancellation + Top-Down Electron Yukawa y_e(q) Audit.
 
 Companion Stage-T2 Lean 4 module (pure [CommRing R] / [IsStrictOrderedRing R], 0 sorry,

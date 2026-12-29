@@ -59,7 +59,7 @@ class AnnularLabelGraded (label : ℕ → Word → MvPolynomial AnnVar ℤ) : Pr
 theorem mesonAnnular_weight : IsWeightedHomogeneous wt mesonAnnular 2 := by
   unfold mesonAnnular
   refine IsWeightedHomogeneous.add ?_ ?_
-  · simpa using (isWeightedHomogeneous_X ℤ wt AnnVar.A1).pow 2
+  · simpa [wt] using (isWeightedHomogeneous_X ℤ wt AnnVar.A1).pow 2
   · simpa [wt] using (isWeightedHomogeneous_X ℤ wt AnnVar.h).mul (isWeightedHomogeneous_X ℤ wt AnnVar.A2)
 
 theorem electronAnnular_weight : IsWeightedHomogeneous wt electronAnnular 3 := by

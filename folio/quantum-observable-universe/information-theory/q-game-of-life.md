@@ -9,34 +9,32 @@ $$
   \mathcal{U}_{\mathrm{q\text{-}GoL}}
   |\Psi(t)\rangle.
 $$
-The operator $\mathcal{U}_{\mathrm{q\text{-}GoL}}$ is constructed entirely from $q$-deformed Toffoli gates acting on :refterm[Reeb bundle]{#reeb-bundle} fibres of neighbour sites. The construction requires five properties:
+The operator $\mathcal{U}_{\mathrm{q\text{-}GoL}}$ is constructed entirely from one local gate $\mathrm{Toff}_q$ on three sites, acting on :refterm[Reeb bundle]{#reeb-bundle} fibres of neighbour sites. The construction requires five properties:
 
-1. **Building block.** The transition operator is the $q$-AND gate:
+1. **Building block.** For $q \neq 1$ the local gate $\mathrm{Toff}_q$ is the three-strand $q$-Toffoli braid of [the transfer matrix](#prop:toffoli-transfer-matrix). At $q = 1$ it is the ordinary Toffoli gate
 $$
-  \mathrm{Toff}_q
+  \mathrm{Toff}_1
   \colon  |c_1, c_2, t\rangle
   \longmapsto
-  |c_1, c_2,  t \oplus_q (c_1 \wedge_q c_2)\rangle.
+  |c_1, c_2,  t \oplus (c_1 \wedge c_2)\rangle.
 $$
-The symbol $\wedge_q$ denotes the Hecke-algebra q-AND amplitude $P_{7,6}(q)$, given under **Well-definedness condition** below. Each $\mathrm{Toff}_q$ executes in three Planck steps.
+The gate at $q = 1$ is part of the definition and not a limit: as $q \to 1$ the braid tends to the exchange of two strands, and [no braid of strand types is a Toffoli gate](#prop:flip-amplitude-and-part) at any $q$. Each $\mathrm{Toff}_q$ with $q \neq 1$ has three crossings and takes three Planck steps. Its flip amplitude with two proton controls is $P_{7,6}(q)$, given under **Well-definedness condition** below.
 
-No control-independent factor $\Phi(q)$ lies in the image of the three-strand Toffoli construction ([Toffoli transfer matrix](#prop:toffoli-transfer-matrix)); $\wedge_q$ is evaluated directly via $P_{7,6}(q)$.
-
-2. **Superposition.** Cell states admit superpositions $|\psi_i\rangle = \alpha_i|0\rangle + \beta_i|1\rangle$ via Hadamard rotations $H \in \mathrm{End}(\mathcal{S}_{p_i})$. At $q = 1$, where $\mathrm{Toff}_q$ is the ordinary Toffoli gate, the set $\{\mathrm{Toff}_q, H\}$ is universal for **reversible** computation in the sense of Bennett. For $q \neq 1$ the gate is invertible (item 4) and its target-flip amplitude $P_{7,6}(q)$ is non-zero, but reversible universality of $\{\mathrm{Toff}_q, H\}$ is not asserted there.
+2. **Superposition.** Cell states admit superpositions $|\psi_i\rangle = \alpha_i|0\rangle + \beta_i|1\rangle$ via Hadamard rotations $H \in \mathrm{End}(\mathcal{S}_{p_i})$. At $q = 1$, where $\mathrm{Toff}_q$ is the ordinary Toffoli gate, the set $\{\mathrm{Toff}_q, H\}$ is universal for **reversible** computation in the following sense: [circuits of Toffoli gates compute every reversible function](#prop:toffoli-circuits-reversible-functions) of finitely many bits, with two further wires that hold $1$ and are returned unchanged. For $q \neq 1$ the gate is invertible (item 4) and its target-flip amplitude $P_{7,6}(q)$ is non-zero, but reversible universality of $\{\mathrm{Toff}_q, H\}$ is not asserted there. The braids alone conserve the number of cells in state $|1\rangle$, so without $H$ they do not compute even NOT.
 
 **Scope of universality.** The standard Toffoli-plus-Hadamard quantum universality theorem applies to unitary gates, whereas $\mathrm{Toff}_q$ is provably **not** unitary for $q \neq 1$. Whether a non-unitary invertible gate set can be universal, in the reversible or the quantum sense, is unsettled, so item 2 states universality only at $q = 1$.
 
-3. **Conway's rules as Toffoli circuits.** Survival ($k = 2, 3$) and birth ($k = 3$) at site $i$ with neighbourhood $N(i)$ are enacted by the composite operator
+3. **Conway's rules as Toffoli circuits.** At $q = 1$, survival ($k = 2, 3$) and birth ($k = 3$) at site $i$ with neighbourhood $N(i)$ are enacted by circuits of Toffoli gates, whose pair step is the composite operator
 $$
   \mathcal{U}_i^{\mathrm{rule}}
    = 
   \prod_{\{j_1, j_2\} \subset N(i)}
-  \mathrm{Toff}_q
+  \mathrm{Toff}_1
   \!\left(
     |\psi_{j_1}\rangle,  |\psi_{j_2}\rangle;  |\psi_i\rangle
   \right).
 $$
-Ancilla qubits encode the neighbour sum. A ripple-carry adder of $O(|N(i)|)$ Toffoli gates computes the binary count $k$.
+Ancilla qubits encode the neighbour sum. A ripple-carry adder of $O(|N(i)|)$ Toffoli gates computes the binary count $k$. For $q \neq 1$ the same schedule with $\mathrm{Toff}_q$ in place of $\mathrm{Toff}_1$ is an invertible operator, and it does not carry out Conway's rules.
 
 4. **Reversibility.** Each $\mathrm{Toff}_q$ is invertible, with
 $$
@@ -55,7 +53,7 @@ $$
   \frac{q \eta_q}{3  (q - 1)^2  |\mathcal{L}|}.
 $$
 
-**Well-definedness condition.** The evolution is well-defined only when the Toffoli diagonal $P_{7,7}(q)$ is positive and the q-AND amplitude $P_{7,6}(q)$ is **non-zero**. With Markov parameter $z = q^3/(q^2+1)$, the two amplitudes are
+**Well-definedness condition.** The evolution by braids is well-defined only when the Toffoli diagonal $P_{7,7}(q)$ is positive and the flip amplitude $P_{7,6}(q)$ is **non-zero**. With Markov parameter $z = q^3/(q^2+1)$, the two amplitudes are
 
 $$
   P_{7,7}(q) \,=\, \frac{q^{3}\bigl(q^{4}+1\bigr)}{\bigl(q^{2}+1\bigr)^{2}},
@@ -65,7 +63,7 @@ $$
 
 For $q > 0$ the first is strictly positive, having no positive root. The second vanishes exactly at $q = 1$: the factor $(q+1)$ is positive there, and the sextic $q^{6}+q^{4}+2q^{2}+1$ has no positive real root, so the whole zero set on $q > 0$ is carried by $(q-1)$. The condition therefore holds on $q \neq 1$, which contains the aether value $q_0 \approx 1.110$.
 
-**Non-vanishing, not positivity.** The criterion is that the q-AND does not degenerate, not that it carry a particular sign. This is the same condition the universality argument of [Toffoli q-AND](#rem:toffoli-q-and) uses — it turns on $P_{7,6}(q) \neq 0$ — and it is what invertibility of the tick requires. At $q = 1$ the q-AND vanishes and the braiding ceases to act: that is the classical limit, where the $q$-Toffoli degenerates to the ordinary Toffoli, and it is the one point the condition excludes.
+**Non-vanishing, not positivity.** The criterion is that the flip amplitude does not vanish, not that it carry a particular sign. Invertibility of the tick (item 4) does not depend on it. At $q = 1$ every flip amplitude vanishes and the braid is an exchange of two strands. That is the one point the condition excludes, and there the automaton uses the ordinary Toffoli gate (item 1).
 
 Strict positivity would be a different and stronger requirement: at $z = q^3/(q^2+1)$ it holds only on $0 < q < 1$, since $P_{7,6}(q_0) \approx -0.1438$, and would place the aether outside the well-defined regime. It is not the criterion in force here.
 

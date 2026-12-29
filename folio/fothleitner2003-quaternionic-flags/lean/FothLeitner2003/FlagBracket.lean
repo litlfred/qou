@@ -28,6 +28,8 @@ open Matrix (diagonal)
 open scoped Manifold ContDiff
 
 attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
+attribute [-instance] instTopologicalSpaceMatrix
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 /-- The derivative of a quadratic map on a space of finite dimension. -/
 lemma quad_deriv {M : Type*} [NormedAddCommGroup M] [NormedSpace ℝ M] [FiniteDimensional ℝ M]
@@ -50,9 +52,8 @@ def dMat (n : ℕ) : Mat ℝ n := diagonal fun i => (((i : ℕ) : ℝ) : ℍ[ℝ
 /-- `(a, b) ↦ a* D b`. -/
 noncomputable def bMat (n : ℕ) : Mat ℝ n →ₗ[ℝ] Mat ℝ n →ₗ[ℝ] Mat ℝ n :=
   LinearMap.mk₂ ℝ (fun a b => star a * dMat n * b)
-    (fun a a' b => by dsimp only; rw [star_add, add_mul, add_mul])
+    (fun a a' b => by rw [star_add, add_mul, add_mul])
     (fun r a b => by
-      dsimp only
       rw [Matrix.star_eq_conjTranspose, SpLieGroup.conjTranspose_smul', SpLieGroup.smul_mul', SpLieGroup.smul_mul']
       rfl)
     (fun a b b' => mul_add _ _ _) (fun r a b => SpLieGroup.mul_smul' _ _ _)
@@ -88,7 +89,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {HG : Type*} [To
 omit [FiniteDimensional ℝ E] in
 lemma dir_leftField (hρ : ContMDiff J 𝓘(ℝ, Mat ℝ n) ∞ ρ) (v : GroupLieAlgebra J G) :
     dir J ρ (leftField J G v) = fun g => ρ g * dρ J ρ 1 v := funext fun g => by
-  have h := dρ_dL hρ g 1 v
+  have h := dρ_dL (E := E) hρ g 1 v
   rw [mul_one] at h
   exact h
 
@@ -111,7 +112,7 @@ omit [FiniteDimensional ℝ E] in
 lemma dρ_lie [CompleteSpace E] [J.Boundaryless] (hρ : ContMDiff J 𝓘(ℝ, Mat ℝ n) ∞ ρ)
     (v w : GroupLieAlgebra J G) :
     dρ J ρ 1 (⁅v, w⁆ : GroupLieAlgebra J G) = ⁅dρ J ρ 1 v, dρ J ρ 1 w⁆ := by
-  haveI : IsManifold J 2 G := .of_le (n := ∞) (WithTop.coe_le_coe.2 (le_top : (2 : ℕ∞) ≤ ⊤))
+  have : IsManifold J 2 G := .of_le (n := ∞) (WithTop.coe_le_coe.2 (le_top : (2 : ℕ∞) ≤ ⊤))
   have h1 := mfderiv_mlieBracket (I := J) (f := ρ) (x₀ := (1 : G))
     (hρ.contMDiffAt.of_le (WithTop.coe_le_coe.2 (le_top : (2 : ℕ∞) ≤ ⊤)))
     ((leftField J G v).md 1) ((leftField J G w).md 1)
@@ -270,8 +271,8 @@ lemma injective_mfderiv_F [FiniteDimensional ℝ V] (hρ : IsSp J n ρ)
     obtain ⟨v, hv⟩ := (hρ.range_deriv (val' y)).2 (hs y)
     refine ⟨(show E →L[ℝ] V from mfderiv J I π h) (dR J h 1 v), ?_⟩
     refine (mfderiv_F hπ hF hFπ hρ h _).trans ?_
-    rw [trR_dR hρ]
-    exact congrArg (fun X : Mat ℝ n => star (ρ h) * (dMat n * X - X * dMat n) * ρ h) hv
+    exact congrArg (fun X : Mat ℝ n => star (ρ h) * (dMat n * X - X * dMat n) * ρ h)
+      ((trR_dR hρ h v).trans hv)
   have h1 := Submodule.finrank_mono hr
   rw [LinearMap.finrank_range_of_inj hΘ, ← hV] at h1
   have h2 := L.finrank_range_add_finrank_ker
@@ -320,13 +321,22 @@ lemma alephBracket_eq_zero (hρ : IsSp J n ρ) {Ω : ExteriorAlgebra ℝ (GroupL
     have a2 : C ∘ₗ (dR J h 1).toLinearMap = (dρ J ρ 1).toLinearMap := LinearMap.ext (trR_dR hρ h)
     have a3 : map C (map (dL J h 1).toLinearMap (Ω : ExteriorAlgebra ℝ E)) =
         map (Ad (ρ h)) (sch n (Lam ℝ n) (Lam ℝ n)) := by
-      rw [← AlgHom.comp_apply, map_comp_map, a1, ← map_comp_map, AlgHom.comp_apply, hΩ]
+      have key : ∀ x : ExteriorAlgebra ℝ E,
+          map C (map (dL J h 1).toLinearMap x) = map (Ad (ρ h)) (map (dρ J ρ 1).toLinearMap x) :=
+        fun x => by rw [← AlgHom.comp_apply, map_comp_map, a1, ← map_comp_map, AlgHom.comp_apply]
+      exact (key Ω).trans (congrArg (map (Ad (ρ h))) hΩ)
     have a4 : map C (map (dR J h 1).toLinearMap (Ω : ExteriorAlgebra ℝ E)) =
         sch n (Lam ℝ n) (Lam ℝ n) := by
-      rw [← AlgHom.comp_apply, map_comp_map, a2, hΩ]
+      have key : ∀ x : ExteriorAlgebra ℝ E,
+          map C (map (dR J h 1).toLinearMap x) = map (dρ J ρ 1).toLinearMap x :=
+        fun x => by rw [← AlgHom.comp_apply, map_comp_map, a2]
+      exact (key Ω).trans hΩ
     exact (map_sub (map C) _ _).trans (congrArg₂ (· - ·) a3 a4)
-  rw [alephBracket, ← h1, ← AlgHom.comp_apply, map_comp_map, ← hU, ← map_comp_map,
-    AlgHom.comp_apply, h0, map_zero]
+  have key : ∀ x : ExteriorAlgebra ℝ E, map C x = kappaBracketR (ρ h) → map S x = 0 →
+      alephBracket (ρ h) = 0 := fun x hx hx0 => by
+    rw [alephBracket, ← hx, ← AlgHom.comp_apply, map_comp_map, ← hU, ← map_comp_map,
+      AlgHom.comp_apply, hx0, map_zero]
+  exact key _ h1 h0
 
 omit [FiniteDimensional ℝ E] in
 /-- **`ℵ` is not a quatrisson structure for `n ≥ 3`.** -/
@@ -369,6 +379,7 @@ open Matrix (diagonal)
 open scoped Manifold ContDiff
 
 attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
+attribute [-instance] instTopologicalSpaceMatrix
 
 section Generic
 
@@ -439,7 +450,7 @@ lemma prop_5_1_aux [CompleteSpace E] [CompleteSpace V] [J.Boundaryless] [I.Bound
   · refine ⟨Z, hZ, hZ', evalAt_br_eq_zero (hV.trans_lt ?_) hZ⟩
     interval_cases n
     · exact (Module.finrank_zero_of_subsingleton (M := OffDiag 0)).trans_lt (by norm_num)
-    · haveI : Subsingleton (OffDiag 1) := ⟨fun x y => Subtype.ext (Subtype.ext (Matrix.ext fun i j => by
+    · have : Subsingleton (OffDiag 1) := ⟨fun x y => Subtype.ext (Subtype.ext (Matrix.ext fun i j => by
         rw [Subsingleton.elim j i]
         exact (mem_OffDiag.1 x.2 i).trans (mem_OffDiag.1 y.2 i).symm))⟩
       exact (Module.finrank_zero_of_subsingleton (M := OffDiag 1)).trans_lt (by norm_num)

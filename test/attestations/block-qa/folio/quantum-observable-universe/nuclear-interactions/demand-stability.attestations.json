@@ -277,6 +277,22 @@
         "reviewed_at": "2026-12-11T15:36:53.904Z",
         "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
         "evidence": "demand_stability_general (demand_stability.lean, new 1b): over any Fintype basis, shell-closed iff demand magnitude 0, and the one-channel comparison; clauses 1,3 are definitions as the statement says. Axioms standard."
+      },
+      {
+        "field_hash": {
+          "md": "120550efb17b",
+          "ts": "c69bf5575a64",
+          "lean": "4f9f6687c574",
+          "lean_statement": "4cce3a9a5231"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "091aed2dafba3bd29f59da6a6ee4bf3bd64cc4de",
+        "notes": "Notation-only change: the derived atom is written A^der(Z,N) on H_{3A+Z}(q); statements and proofs are otherwise unchanged and agree with their Lean as before."
       }
     ],
     "proof-rater-strategy-clarity": [

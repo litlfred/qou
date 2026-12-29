@@ -2,6 +2,9 @@ import HeckeTemperleyLieb.RingAroundStrands
 import HeckeTemperleyLieb.TLRectBraided
 import Mathlib.Algebra.Polynomial.AlgebraMap
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The spectrum of a ring around `n` strands
 
@@ -27,6 +30,15 @@ open RTL RTL.Assoc RingAround
 universe u
 
 variable {K : Type u} [CommRing K] {δ : K}
+
+/-- The two zigzag identities with the coherence composition, in any monoidal category. -/
+theorem zigOf {C : Type*} [Category C] [MonoidalCategory C] (X Y : C) [ExactPairing X Y] :
+    Y ◁ η_ X Y ⊗≫ ε_ X Y ▷ Y = (ρ_ Y).hom ≫ (λ_ Y).inv := by
+  rw [← ExactPairing.coevaluation_evaluation X Y]; monoidal
+
+theorem zagOf {C : Type*} [Category C] [MonoidalCategory C] (X Y : C) [ExactPairing X Y] :
+    η_ X Y ▷ X ⊗≫ X ◁ ε_ X Y = (λ_ X).hom ≫ (ρ_ X).inv := by
+  rw [← ExactPairing.evaluation_coevaluation X Y]; monoidal
 
 /-- The endomorphisms of `n` strands that are sums of morphisms through `n - 2` strands. -/
 def low (δ : K) (n : ℕ) : Submodule K (obj δ n ⟶ obj δ n) :=
@@ -91,10 +103,14 @@ theorem kauf_eq : kauf δ A = (A : K) • 𝟙 (obj δ 1 ⊗ obj δ 1) + ((A⁻�
   rw [h]; rfl
 
 theorem zig : obj δ 1 ◁ cupU ⊗≫ capU ▷ obj δ 1 = (ρ_ (obj δ 1)).hom ≫ (λ_ (obj δ 1)).inv := by
-  rw [← ExactPairing.coevaluation_evaluation (obj δ 1) (obj δ 1)]; monoidal
+  have h := ExactPairing.coevaluation_evaluation (obj δ 1) (obj δ 1)
+  rw [assoc_inv_comp] at h
+  have e : (𝟙 (obj δ 1) ▷ (obj δ 1 ⊗ obj δ 1)) ≫ (capU ▷ obj δ 1) = (capU ▷ obj δ 1 : obj δ 3 ⟶ _) :=
+    (congrArg (· ≫ _) (id_whiskerRight _ _)).trans (Category.id_comp _)
+  exact (congrArg (obj δ 1 ◁ cupU ≫ ·) e).trans h
 
-theorem zag : cupU ▷ obj δ 1 ⊗≫ obj δ 1 ◁ capU = (λ_ (obj δ 1)).hom ≫ (ρ_ (obj δ 1)).inv := by
-  rw [← ExactPairing.evaluation_coevaluation (obj δ 1) (obj δ 1)]; monoidal
+theorem zag : cupU ▷ obj δ 1 ⊗≫ obj δ 1 ◁ capU = (λ_ (obj δ 1)).hom ≫ (ρ_ (obj δ 1)).inv :=
+  zagOf (obj δ 1) (obj δ 1)
 
 theorem ring_succ (n : ℕ) : ring A hδ (n + 1) =
     (1 - (A : K) ^ 4) • dbl A hδ n + ((A⁻¹ : Kˣ) : K) ^ 2 • (ring A hδ n ▷ obj δ 1 : obj δ (n + 1) ⟶ obj δ (n + 1)) := by
@@ -103,7 +119,8 @@ theorem ring_succ (n : ℕ) : ring A hδ (n + 1) =
   have hσ : (β_ (obj δ 1) (obj δ 1)).hom = (A : K) • 𝟙 (obj δ 1 ⊗ obj δ 1) + ((A⁻¹ : Kˣ) : K) • (capU ≫ cupU) :=
     (kaufBraided_one_one A hδ).trans (kauf_eq A)
   have hl : (cupU ≫ capU : 𝟙_ (TLCat K δ) ⟶ 𝟙_ (TLCat K δ)) = δ • 𝟙 (𝟙_ (TLCat K δ)) := cupH_capH 0
-  have h := ringAt_tensor (K := K) hl zig zag hσ (obj δ n)
+  have h := ringAt_tensor (K := K) (η := cupU) (ε := capU) hl
+    (zigOf (obj δ 1) (obj δ 1)) (zagOf (obj δ 1) (obj δ 1)) hσ (obj δ n)
   have e1 : (A : K) * A * δ + 2 * ((A : K) * ((A⁻¹ : Kˣ) : K)) = 1 - (A : K) ^ 4 := by
     rw [hδ]; linear_combination (-(A : K) * ((A⁻¹ : Kˣ) : K) + 1) * hab
   rw [e1, ← sq] at h
@@ -193,23 +210,25 @@ theorem ring_sub_mem : ∀ n, ring A hδ n - sVal A n • 𝟙 _ ∈ low δ n
 /-! ## The product that vanishes -/
 
 /-- The ring as an element of the endomorphism algebra. -/
-noncomputable def ringE (n : ℕ) : End (obj δ n) := ring A hδ n
+noncomputable def ringE (n : ℕ) : End (obj δ n) := End.of (ring A hδ n)
 
 /-- Every polynomial in the ring slides along every morphism. -/
 theorem aeval_natural {n m : ℕ} (p : K[X]) (f : obj δ n ⟶ obj δ m) :
-    (f ≫ (aeval (ringE A hδ m) p : End (obj δ m)) : obj δ n ⟶ obj δ m) = (aeval (ringE A hδ n) p : End (obj δ n)) ≫ f := by
+    f ≫ (aeval (ringE A hδ m) p).asHom = (aeval (ringE A hδ n) p).asHom ≫ f := by
   induction p using Polynomial.induction_on' with
   | add p q hp hq =>
     rw [map_add, map_add]
     refine Eq.trans (Preadditive.comp_add _ _ _ f _ _) (Eq.trans ?_ (Preadditive.add_comp _ _ _ _ _ f).symm)
-    rw [hp, hq]
+    exact congrArg₂ (· + ·) hp hq
   | monomial k c =>
     rw [← C_mul_X_pow_eq_monomial, ← smul_eq_C_mul, map_smul, map_smul, map_pow, map_pow, aeval_X, aeval_X]
     refine Eq.trans (Linear.comp_smul _ _ _ f c _) (Eq.trans (congrArg (c • ·) ?_) (Linear.smul_comp _ _ _ c _ f).symm)
     induction k with
     | zero => rw [pow_zero, pow_zero]; exact (Category.comp_id f).trans (Category.id_comp f).symm
     | succ k ih =>
-      rw [pow_succ, pow_succ, End.mul_def, End.mul_def, Category.assoc, ← ih, ← Category.assoc, ← Category.assoc]
+      have ih' : f ≫ (ringE A hδ m ^ k).asHom = (ringE A hδ n ^ k).asHom ≫ f := ih
+      change f ≫ (ringE A hδ m ^ (k + 1)).asHom = (ringE A hδ n ^ (k + 1)).asHom ≫ f
+      rw [pow_succ, pow_succ, End.mul_asHom, End.mul_asHom, Category.assoc, ← ih', ← Category.assoc, ← Category.assoc]
       exact congrArg (· ≫ _) (ring_natural A hδ f)
 
 /-- `∏ (X - s_k)` over `k = n, n - 2, …`. -/
@@ -220,7 +239,7 @@ noncomputable def ann : ℕ → K[X]
 
 theorem aeval_low {n : ℕ} {p : K[X]} (hp : (aeval (ringE A hδ n) p : End (obj δ n)) = 0)
     {f : obj δ (n + 2) ⟶ obj δ (n + 2)} (hf : f ∈ low δ (n + 2)) :
-    f ≫ (aeval (ringE A hδ (n + 2)) p : End (obj δ (n + 2))) = 0 := by
+    f ≫ (aeval (ringE A hδ (n + 2)) p).asHom = 0 := by
   induction hf using Submodule.span_induction with
   | mem x hx =>
     obtain ⟨k, hk, u, v, rfl⟩ := hx
@@ -238,15 +257,15 @@ theorem aeval_ring_eq_zero : ∀ n, (aeval (ringE A hδ n) (ann A n) : End (obj 
     have : low δ 0 = ⊥ := by
       rw [low, Submodule.span_eq_bot]; rintro x ⟨k, hk, -⟩; omega
     rw [this, Submodule.mem_bot] at h
-    rw [ann, map_sub, aeval_X, aeval_C, Algebra.algebraMap_eq_smul_one]; exact h
+    rw [ann, map_sub, aeval_X, aeval_C, Algebra.algebraMap_eq_smul_one]; exact End.ext h
   | 1 => by
     have h := ring_sub_mem A hδ 1
     have : low δ 1 = ⊥ := by
       rw [low, Submodule.span_eq_bot]; rintro x ⟨k, hk, -⟩; omega
     rw [this, Submodule.mem_bot] at h
-    rw [ann, map_sub, aeval_X, aeval_C, Algebra.algebraMap_eq_smul_one]; exact h
+    rw [ann, map_sub, aeval_X, aeval_C, Algebra.algebraMap_eq_smul_one]; exact End.ext h
   | n + 2 => by
     have h := aeval_low A hδ (aeval_ring_eq_zero n) (ring_sub_mem A hδ (n + 2))
-    rw [ann, map_mul, map_sub, aeval_X, aeval_C, Algebra.algebraMap_eq_smul_one, End.mul_def]; exact h
+    rw [ann, map_mul, map_sub, aeval_X, aeval_C, Algebra.algebraMap_eq_smul_one]; exact End.ext h
 
 end QOU.HeckeTemperleyLieb.TLRect

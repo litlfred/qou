@@ -69,7 +69,7 @@ theorem exists_multiple : ∃ ε > 0, ∀ (a : (Kᶜ : Set E3)) (γ : Path a a),
   have yb : ∀ s, y s ∈ S ∧ ‖z (y s)‖ < t.r₀ := fun s => by
     refine hb ?_
     show (γ.extend _ : E3) ∈ _
-    rw [γ.extend_extends (t := Int.fract s) ⟨Int.fract_nonneg _, (Int.fract_lt_one _).le⟩]; exact hγ _
+    rw [γ.extend_apply (t := Int.fract s) ⟨Int.fract_nonneg _, (Int.fract_lt_one _).le⟩]; exact hγ _
   have yK : ∀ s, z (y s) ≠ 0 := fun s e => by
     have h1 := rc _ (yb s).1
     rw [e] at h1
@@ -94,7 +94,7 @@ theorem exists_multiple : ∃ ε > 0, ∀ (a : (Kᶜ : Set E3)) (γ : Path a a),
   let e : ℝ → E3 := fun s => Pi.single 0 s
   have ce : Continuous e := continuous_pi fun i => by
     rcases eq_or_ne i 0 with rfl | h
-    · simpa [e] using continuous_id
+    · simpa [e] using continuous_id'
     · simpa [e, h] using continuous_const
   let θ : ℝ → ℝ := fun s => 2 * π * k 0 * s + ψ (e s)
   have cθ : Continuous θ := by have := cψ.comp ce; fun_prop

@@ -59,7 +59,7 @@ remaining active N-table roots (`N70` and `N47`) after Closure Batch #3 (`10` co
      independently of `d = (3/2) λ̄_π`.
 
 -- Ref: [bring1786] E. S. Bring (1786); F. Klein (1884), Bring's genus-4 S_5 algebraic curve.
--- Ref: [riera-rodriguez1992] G. Riera & R. E. Rodríguez, Pacific J. Math. 154 (1992) 179–200.
+-- Ref: [riera-rodriguez-1992] G. Riera & R. E. Rodríguez, Pacific J. Math. 154 (1992) 179–200.
 -- Ref: [braden-northover2012] H. W. Braden & T. P. Northover, J. Algebra 371 (2012) 169–196.
 -- Ref: [walecka1974] J. D. Walecka, Ann. Phys. (N.Y.) 83 (1974) 491–529.
 -- Ref: [serot-walecka1986] B. D. Serot & J. D. Walecka, Adv. Nucl. Phys. 16 (1986) 1–327.
