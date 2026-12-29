@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T23:32:02Z",
- "generatedBy": "preview-index.yml run 52637090703",
+ "generatedAt": "2026-12-29T23:34:57Z",
+ "generatedBy": "preview-index.yml run 52637744228",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,18 @@
  },
  "prs": [
   {
+   "number": 21624,
+   "title": "RT-3 rank 3: split eight bundled results",
+   "stage": "ready",
+   "labels": [],
+   "head": "72dd65030b69106780202074e674c1eec1408245",
+   "branch": "claude/rt3-rank3-splits-2026-12-29",
+   "updatedAt": "2026-12-29T23:32:16Z",
+   "createdAt": "2026-12-29T22:03:31Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21647,
    "title": "qa(sm3f): independent cold reviews of prop:sm-pair-terms and prop:sm-constituents-complete",
    "stage": "merge",
@@ -125,18 +137,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
    }
-  },
-  {
-   "number": 21643,
-   "title": "RT-3 rank 4 leftovers: corpus skein relation and geometric q-integer labels",
-   "stage": "ready",
-   "labels": [],
-   "head": "a91f47b6c43ae91d3dd25d2ef38316d054cb3f2a",
-   "branch": "claude/rt3-rank4-leftovers-2026-12-29",
-   "updatedAt": "2026-12-29T23:27:02Z",
-   "createdAt": "2026-12-29T23:14:50Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21645,
@@ -196,18 +196,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuCLUXQXrfzmVenvGHZmjakE"
    }
-  },
-  {
-   "number": 21624,
-   "title": "RT-3 rank 3: split eight bundled results",
-   "stage": "ready",
-   "labels": [],
-   "head": "ca7cfa4d1d175ca6947b807e30f18954036fee36",
-   "branch": "claude/rt3-rank3-splits-2026-12-29",
-   "updatedAt": "2026-12-29T22:38:36Z",
-   "createdAt": "2026-12-29T22:03:31Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21606,
