@@ -41,7 +41,7 @@ theorem not_mellinConvergent_of_three_quarters :
     rw [h1]
     exact mul_le_mul_of_nonneg_left (neg_le_abs _) (by positivity)
   · intro x
-    have h := NormedSpace.expSeries_div_hasSum_exp ℂ (-(exp (a * I) * x))
+    have h := NormedSpace.expSeries_div_hasSum_exp (-(exp (a * I) * x))
     rw [← exp_eq_exp_ℂ] at h
     convert h using 2 with k
     show exp (a * I * k) * (-(x : ℂ)) ^ k / _ = _

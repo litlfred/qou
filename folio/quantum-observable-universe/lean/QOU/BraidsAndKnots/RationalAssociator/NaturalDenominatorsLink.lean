@@ -111,7 +111,7 @@ open TensorProduct Friedrichs Natural QOU.Torsion.ChenMultiplicativeIntegralBrid
 
 /-- The coefficient of the word `w`. -/
 noncomputable def coeffW (w : List (Fin 2)) (p : F2) : ℚ :=
-  (FreeAlgebra.equivMonoidAlgebraFreeMonoid p : MonoidAlgebra ℚ (FreeMonoid (Fin 2)))
+  (FreeAlgebra.equivMonoidAlgebraFreeMonoid p : MonoidAlgebra ℚ (FreeMonoid (Fin 2))).coeff
     (FreeMonoid.ofList w)
 
 theorem coeffW_add (w : List (Fin 2)) (p q : F2) :
@@ -282,7 +282,8 @@ theorem pairW_cop (p : F2) (u v : List (Fin 2)) :
   | hadd p q hp hq =>
     rw [map_add, map_add, hp, hq, ← shuffleEval_add]; congr 1; funext t; rw [coeffW_add]
   | hsmul r p hp =>
-    rw [map_smul, map_rat_smul, hp, smul_eq_mul, ← shuffleEval_const_mul]
+    rw [map_smul, show (pairW u v) (r • cop p) = r • pairW u v (cop p) from
+      map_rat_smul (pairW u v) r (cop p), hp, smul_eq_mul, ← shuffleEval_const_mul]
     congr 1; funext t; rw [coeffW_smul]
 
 theorem length_of_mem_shuffles : ∀ (u v t : List (Fin 2)), t ∈ shuffles u v →

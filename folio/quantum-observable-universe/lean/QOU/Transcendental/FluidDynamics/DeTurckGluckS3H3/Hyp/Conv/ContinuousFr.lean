@@ -28,6 +28,7 @@ lemma continuous_fr (a : Fin 3) : Continuous (fr a) := by
   have h : fr a = fun x => !₂[fr a x 0, fr a x 1, fr a x 2] := funext fun x => by ext i; fin_cases i <;> rfl
   rw [h]
   refine (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i => ?_)
-  fin_cases a <;> fin_cases i <;> simp [fr] <;> fun_prop
+  fin_cases a <;> fin_cases i <;> simp [fr] <;>
+    first | exact continuous_const | exact h4.sub h3 | exact h1 | exact h2
 
 end QOU.FluidDynamics.H3

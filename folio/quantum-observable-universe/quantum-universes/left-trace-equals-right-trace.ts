@@ -1,0 +1,16 @@
+import { proposition } from "../../schema/builders";
+
+export default proposition({
+  label: "prop:left-trace-equals-right-trace",
+  title: "A loop has one value",
+  lean: { ref: "qou:QOU.Core.FunctorialModels.ThreeAxiomUniverse.traces_eq",
+    validation: "leanok",
+  },
+  uses: ["def:quantum-universe", "def:snake-identity"],
+  cites: ["pareigis1971"],
+  proofs: ["prf:left-trace-equals-right-trace"],
+  tags: ["trace", "time-operator", "haar-integral", "frobenius"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-29", body: "Replaces the former axiom 3 (symmetric Frobenius truncations) of def:quantum-universe, now a consequence of the axiom Haar. The categorical statement for any pairing with the two time conditions is MathlibExt.TimeSymmetric.traces_eq; the conditions pass to subobjects by exchange_restrict and selfAdjoint_restrict. Compatible with TwistedFrobeniusHopf.NakayamaTrace.leftLoop_eq_rightLoop_sq, tr_L(f) = tr_R(ν² f) for every linear f: on morphisms f of C the two traces agree." },
+  ],
+});

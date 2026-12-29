@@ -3,6 +3,7 @@ import QOU.Transcendental.MathlibExt.ArgumentPrincipleAnnulus
 import QOU.Transcendental.MathlibExt.ArgumentPrincipleAnnulus.ArgumentPrincipleAnnulus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.Analysis.Calculus.LogDeriv
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.CompMul
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 

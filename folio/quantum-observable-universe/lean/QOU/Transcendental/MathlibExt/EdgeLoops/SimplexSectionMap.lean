@@ -38,8 +38,6 @@ theorem simplexSection_map {b : FundamentalGroupoid Z}
     ← mapClass_comp (along φ x) (vertices n 0) (vertices n (θ.toOrderHom 0)) (push θ t),
     mapClass_along_map, mapClass_congr (along φ x) (push_vertices θ 0) rfl,
     ← vertexSection_congr φ W₀ (vert_map θ x 0).symm, ← vertexSection_edge φ W₀ edge x]
-  simp only [edgeClass, Category.assoc, eqToHom_trans, eqToHom_trans_assoc, eqToHom_refl,
-    Category.comp_id]
-  exact congrArg (_ ≫ _ ≫ _ ≫ ·) (Category.id_comp _)
+  exact comp_eqToHom_collect_two _ _ _ _ _ _ _ _ _ _ _ _
 
 end SSet

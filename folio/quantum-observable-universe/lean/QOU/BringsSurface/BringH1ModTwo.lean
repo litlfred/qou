@@ -146,7 +146,7 @@ theorem pair_face_cocycle {z : Dart → R} (hz : ∀ g, faceSum z g = 0) {w : Da
   have h4 := shift_inv hw (fun y => z (y * F * F * F))
   have h0 : ∑ g, w g * faceSum z g = 0 := by simp [hz]
   simp only [faceSum, mul_add, Finset.sum_add_distrib] at h0
-  simp only at h2' h3 h4
+  (try simp only at h2' h3 h4)
   rw [h4, h3, h2', h1] at h0
   linear_combination h0 - 2 * (∑ g, w g * z g) * h2
 
@@ -498,7 +498,7 @@ theorem bring_h1_mod_two_every_item {R : Type*} [CommRing R] (h2 : (2 : R) = 0) 
       (if c = k.castSucc then 1 else if c = Fin.last 4 then -1 else 0)) * h1Equiv2 h2 x (a, k) = _
     have e : ∀ c : Fin 5, (∑ b : Fin 5, (if b = j.castSucc then (1 : R) else 0) * (if σ c = b then 1 else 0)) =
         if c = σ⁻¹ j.castSucc then 1 else 0 := fun c => by
-      simp [Equiv.Perm.eq_inv_iff_eq]
+      simp [Equiv.Perm.eq_inv_iff_eq, Equiv.Perm.inv_def, Equiv.eq_symm_apply]
     simp only [e]
     simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
     generalize σ⁻¹ j.castSucc = c

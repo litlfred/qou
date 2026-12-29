@@ -50,21 +50,30 @@ theorem row_em (R c s ε : ℝ) (hc : 0 < c) (hcR : c < R) (hs : 0 < s) :
       rw [hqdef]
       have := (((hasDerivAt_id w).const_mul s).add_const ε).pow 2
       have h2 := this.const_add (c ^ 2)
-      convert h2 using 1; simp; ring
+      convert h2 using 1
+      all_goals try (funext xx; rfl)
+      simp [id]; ring
     have hsd : ∀ w, HasDerivAt (fun w => Real.sqrt (Q w)) (s * (s * w + ε) / Real.sqrt (Q w)) w :=
       fun w => by
         have := (hqd w).sqrt (hq w).ne'
-        convert this using 1; field_simp
+        convert this using 1
+        all_goals try (funext xx; rfl)
+        field_simp
     have hsqq : ∀ w, Real.sqrt (Q w) * Real.sqrt (Q w) = Q w := fun w =>
       Real.mul_self_sqrt (hq w).le
     refine ⟨?_, ?_, ?_⟩
     · have := (hsd w).const_sub R
-      convert this using 1; ring
+      convert this using 1
+      all_goals try (funext xx; rfl)
+      ring
     · have hn : HasDerivAt (fun w => -(s * (s * w + ε))) (-(s * s)) w := by
         have := (((hasDerivAt_id w).const_mul s).add_const ε).const_mul s
-        convert this.neg using 1; simp
+        convert this.neg using 1
+        all_goals try (funext xx; rfl)
+        simp
       have := hn.div (hsd w) (hsq w).ne'
       convert this using 1
+      all_goals try (funext xx; rfl)
       have hpos := hsq w
       have h2 : Q w = Real.sqrt (Q w) ^ 2 := (Real.sq_sqrt (hq w).le).symm
       generalize Real.sqrt (Q w) = S at hpos h2 ⊢
@@ -95,10 +104,11 @@ theorem row_em (R c s ε : ℝ) (hc : 0 < c) (hcR : c < R) (hs : 0 < s) :
   have ii_Pk_mul : ∀ (k : ℕ) (G : ℝ → ℝ) (hc : Continuous G) (a b : ℝ), IntervalIntegrable (fun x => Pk k x * G x) volume a b := by
     intro k G hc a b
     obtain ⟨C, hC⟩ := abs_Pk_le k
-    have hb : ∃ C, ∀ x, ‖Pk k x‖ ≤ C := ⟨C, fun x => by rw [Real.norm_eq_abs]; exact hC x⟩
+    have hb : ∀ᵐ x ∂(volume : MeasureTheory.Measure ℝ), ‖Pk k x‖ ≤ C :=
+      Filter.Eventually.of_forall fun x => by rw [Real.norm_eq_abs]; exact hC x
     have h := hc.intervalIntegrable (μ := volume) a b
-    exact ⟨h.1.bdd_mul (measurable_Pk k).aestronglyMeasurable hb,
-      h.2.bdd_mul (measurable_Pk k).aestronglyMeasurable hb⟩
+    exact ⟨h.1.bdd_mul (measurable_Pk k).aestronglyMeasurable (ae_restrict_of_ae hb),
+      h.2.bdd_mul (measurable_Pk k).aestronglyMeasurable (ae_restrict_of_ae hb)⟩
   set X := Real.sqrt (R ^ 2 - c ^ 2) with hX
   have hR : 0 < R := hc.trans hcR
   have hX0 : 0 ≤ X := Real.sqrt_nonneg _

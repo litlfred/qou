@@ -107,11 +107,11 @@ theorem AngData.eventually_word (h : AngData M σ d D) (hG : AngRead.Generic M �
     by_cases hsw : Swaps M σ D k p q
     · have hne := det2_ne_zero_of_swaps h.slab k.2 hsw
       have c3 := eventually_lt_iff (x₀ := AngData.coords M D) continuous_const hdet
-        (by simp only [hd, hn]; exact hne.symm)
+        (by simp only [hd, hn, Pi.sub_apply, Pi.mul_apply]; exact hne.symm)
       filter_upwards [c1, c2, c3] with x h1 h2 h3
       refine ⟨by rw [hd, hd] at h1; exact h1, by rw [hn, hn] at h2; exact h2, fun _ => ?_⟩
       unfold innerOver
-      simp only [hd, hn] at h3
+      simp only [hd, hn, Pi.sub_apply, Pi.mul_apply] at h3
       exact decide_eq_decide.2 h3
     · filter_upwards [c1, c2] with x h1 h2
       exact ⟨by rw [hd, hd] at h1; exact h1, by rw [hn, hn] at h2; exact h2, fun hs => (hsw hs).elim⟩

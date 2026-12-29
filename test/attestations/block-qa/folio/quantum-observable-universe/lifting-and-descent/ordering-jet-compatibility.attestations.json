@@ -189,6 +189,38 @@
         "reviewed_sha": "a8a9a9fdce783f67a1710472311f263e369dda7d",
         "evidence": "The statement is now about words in the alphabets X_n with the degree-lexicographic order, the inclusion of W_n in W_{n+1}, and the free algebra on words. lean.ref ordering_jet_compatibility_items proves, for words over N and a strictly monotone relabelling (an inclusion placing new letters last is one): extension, two-sided compatibility, well-foundedness on each level, and leading monomial (exists, unique, level-independent) with termination as accessibility. The link with a basis of T(A_n) is stated as open.",
         "notes": "Text changed after an independent review of PR #17497. Written by the author of that text change."
+      },
+      {
+        "field_hash": {
+          "md": "48fbf4b5abdb",
+          "ts": "5aea24343477",
+          "lean": "4fec0495d994",
+          "lean_statement": "e37ba8cc3f1d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "9fc9fd337b1e3c1c89fce2e51a77486be84f67a8",
+        "evidence": "Re-checked 2026-12-29 by the agent that made the edit, by diff against the text of the last pass. Not an independent re-review. Only a citation changed: temporal braiding is axiom (1) of def:quantum-universe, not an axiom of the observable universe. One Lean comment was corrected in the same way. Mathematical statement, narrative proof and Lean theorem are unchanged, so the last verdict carries over."
+      },
+      {
+        "field_hash": {
+          "md": "f016bdecba55",
+          "ts": "5aea24343477",
+          "lean": "4fec0495d994",
+          "lean_statement": "e37ba8cc3f1d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f12f8bd19f3a13a7700af8e538166344e7a47e0b",
+        "evidence": "Independent review 2026-12-29 (read-only subagent, own calculation, Lean statement read): only the reference for the order on braid words changed; passed, mathematics and Lean unchanged."
       }
     ],
     "proof-statement-integrity": [

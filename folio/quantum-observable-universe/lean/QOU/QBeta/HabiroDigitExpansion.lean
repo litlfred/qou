@@ -91,7 +91,7 @@ theorem eq_digit_sum (m : ℕ → R[X]) (hm : ∀ n, (m n).Monic) (f : R[X]) (N 
   | zero => simp [radixProd, rest]
   | succ N ih =>
     rw [sum_range_succ, radixProd_succ]
-    have h := modByMonic_add_div (rest m f N) (hm N)
+    have h := modByMonic_add_div (rest m f N) (m N)
     calc f = ∑ n ∈ range N, digit m f n * radixProd m n + radixProd m N * rest m f N := ih
       _ = ∑ n ∈ range N, digit m f n * radixProd m n +
             radixProd m N * (rest m f N %ₘ m N + m N * (rest m f N /ₘ m N)) := by rw [h]
@@ -319,7 +319,7 @@ theorem habiro_expansion_unique (f : ℕ → R[X]) (hf : ∀ N, qPochPoly N ∣ 
       rw [← hterm, ← dvd_iff]; exact hc'f N)
     funext n
     have hn := congrFun this n
-    simp only at hn ⊢
+    try simp only at hn ⊢
     rw [← hn, ← mul_assoc, ← pow_add, ← two_mul, pow_mul]; simp
 
 /-! ## The completion is a ring, and `q` is a unit in it -/
@@ -373,7 +373,7 @@ theorem qInv_spec (N : ℕ) : radixProd habiroMod N ∣ X * (qInv N : R[X]) - 1 
     rw [show (X ^ L - 1 : R[X]) - -1 = X ^ L by ring] at h1
     exact dvd_trans (dvd_pow_self X (by omega)) h1
   have hv : p = X * (p /ₘ X) := by
-    have h := modByMonic_add_div p (monic_X (R := R))
+    have h := modByMonic_add_div p (X : R[X])
     rw [(modByMonic_eq_zero_iff_dvd monic_X).mpr hXp, zero_add] at h
     exact h.symm
   have hs : ((-1 : R[X]) ^ N) * (-1) ^ N = 1 := by

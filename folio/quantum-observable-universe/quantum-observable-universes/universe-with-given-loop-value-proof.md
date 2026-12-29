@@ -8,11 +8,11 @@ $$
 $$
 The product of the two is $\mathrm{id} + (a^2 + a^{-2} + \delta)\,\cup \circ \cap = \mathrm{id}$, by the choice of $\delta$. The crossing of $n$ strands with $m$ strands is built from it, and the diagrams slide through it, so $\mathcal{T}$ is braided. One strand is its own dual by the cup and the cap, so $n$ strands are their own dual.
 
-*There is a balancing twist $\theta$ with $\theta_1 = a^3$.* It has to satisfy $\theta_{X \otimes Y} = (\theta_X \otimes \theta_Y) \circ \beta_{Y,X} \circ \beta_{X,Y}$. One defines $\theta_n$ by this rule, one strand at a time, starting with $\theta_0 = 1$ and $\theta_1 = a^3$. The rule then holds for all $X$ and $Y$. This is an induction on the number of strands in $Y$. In the step both sides are the same product of two double crossings, by the hexagon identities. It remains to see that $\theta$ is natural. The naturality passes to tensor products and compositions, and all diagrams are built from identities, cups and caps. For the cap one computes with (1):
+*There is a time operator $T$ with $T_1 = a^3$.* It has to satisfy $T_{X \otimes Y} = (T_X \otimes T_Y) \circ \beta_{Y,X} \circ \beta_{X,Y}$. One defines $T_n$ by this rule, one strand at a time, starting with $T_0 = 1$ and $T_1 = a^3$. The rule then holds for all $X$ and $Y$. This is an induction on the number of strands in $Y$. In the step both sides are the same product of two double crossings, by the hexagon identities. It remains to see that $T$ is natural. The naturality passes to tensor products and compositions, and all diagrams are built from identities, cups and caps. For the cap one computes with (1):
 $$
   \cap \circ \beta = (a + a^{-1}\delta)\,\cap = -a^{-3}\,\cap . \tag{2}
 $$
-So $\cap \circ \theta_2 = a^3 \cdot a^3 \cdot (-a^{-3})^2\,\cap = \cap = \theta_0 \circ \cap$. The cup is treated in the same way.
+So $\cap \circ T_2 = a^3 \cdot a^3 \cdot (-a^{-3})^2\,\cap = \cap = T_0 \circ \cap$. The cup is treated in the same way.
 
 **Step 2: the structure on the pairs.** All operations on $\mathcal{T} \boxtimes \mathcal{D}$ are given on the morphisms $f \boxtimes g$ and extended linearly. This is possible because the operations of $\mathcal{T}$ and of $\mathcal{D}$ are linear in each morphism. An identity between the operations is checked on the morphisms $f \boxtimes g$, and there it is the pair of the two identities in $\mathcal{T}$ and in $\mathcal{D}$. So $\mathcal{T} \boxtimes \mathcal{D}$ is a balanced braided $R$-linear monoidal category in which $(n, X)$ has duals whenever $X$ has them.
 
@@ -42,24 +42,24 @@ The $i \circ D$ are again a basis of a module of morphisms of $\mathcal{T}$. So 
 
 **Step 6: item 1, the Hopf–Haar object and the adjoint object.** All structure maps of $(0, A)$ are those of $A$, with a structure isomorphism of the unit object $0$ in front. The equations between them are pairs of an equation between structure isomorphisms of $0$, which holds by coherence, and the equation for $A$. In $\mathcal{T}$ the crossing of $0$ with $0$ is the identity, so the equations for the antipode hold too. By Step 5 every endomorphism of $(0, A)$ comes from one of $A$, so the left and the right trace of every endomorphism agree. Also $\operatorname{End}(0, \mathbf{1}) = \operatorname{End}_{\mathcal{D}}(\mathbf{1}) = R$. The multiplication of $(0, A)$ has a kernel by Step 4.
 
-The inclusion of $(0, \mathrm{Ad}(A))$ into $(0, A)$ is a monomorphism by Step 4. It is not zero, and its composition with the counit is zero, by Step 5. The maps from the unit object to $(0, \mathrm{Ad}(A))$ are those from $\mathbf{1}$ to $\mathrm{Ad}(A)$, so they are zero. This is observability (a).
+The inclusion of $(0, \mathrm{Ad}(A))$ into $(0, A)$ is a monomorphism by Step 4. It is not zero, and its composition with the counit is zero, by Step 5. The maps from the unit object to $(0, \mathrm{Ad}(A))$ are those from $\mathbf{1}$ to $\mathrm{Ad}(A)$, so they are zero. This is axiom N1. The module $P(0, A) = \rho(0) \otimes_R \tau(A) \cong \tau(A)$ carries the pairing of $A$, so its left radical is zero, which is axiom W1.
 
 **Step 7: item 1, the fundamental object.** The cap gives a morphism $\epsilon \colon V_{\mathrm f} \otimes V_{\mathrm f} \to \mathbf{1}$ and the cup a morphism $\eta$ in the other direction, and they satisfy both snake identities. One takes $\Lambda^2 V_{\mathrm f} = \mathbf{1}$ with the quotient map $\epsilon$. By (2) and Step 1,
 $$
-  \epsilon \circ \beta_{V_{\mathrm f},V_{\mathrm f}} = -s^{-1}\,\epsilon, \qquad \theta_{V_{\mathrm f}} = s \cdot \mathrm{id}, \qquad s = a^3 .
+  \epsilon \circ \beta_{V_{\mathrm f},V_{\mathrm f}} = -s^{-1}\,\epsilon, \qquad T_{V_{\mathrm f}} = s \cdot \mathrm{id}, \qquad s = a^3 .
 $$
-This is the condition on the exterior square.
+This is axiom W2.
 
 The module $P(V_{\mathrm f}) = R^2 \otimes_R \tau(\mathbf{1})$ is free of rank two. In a basis $e_0, e_1$ of it let $\eta(1) = \sum c_{ij}\,e_i \otimes e_j$. The snake identity says
 $$
   \sum_j c_{ij}\,\epsilon(e_j \otimes e_k) = \begin{cases} 1 & \text{if } i = k, \\ 0 & \text{if } i \neq k. \end{cases} \tag{4}
 $$
-For $i = k$ this shows that $P(\epsilon)$ is surjective. Since $P$ is faithful, $\epsilon$ is an epimorphism. Equation (4) also shows that $\eta(1)$ is non-degenerate. So the vacuum algebra of $P(V_{\mathrm f})$ is [Noetherian](#prop:transcription-fibre-rank-two), if $R$ is Noetherian. But $R$ is the quotient of the vacuum algebra of $Q$ by the elements of positive degree, and that algebra is Noetherian. So $R$ is Noetherian. This is observability (b), and item 1 is proved.
+For $i = k$ this shows that $P(\epsilon)$ is surjective. Since $P$ is faithful, $\epsilon$ is an epimorphism. Equation (4) also shows that $\eta(1)$ is non-degenerate. So the vacuum algebra of $P(V_{\mathrm f})$ is [Noetherian](#prop:transcription-fibre-rank-two), if $R$ is Noetherian. But $R$ is the quotient of the vacuum algebra of $Q$ by the elements of positive degree, and that algebra is Noetherian. So $R$ is Noetherian. This is axiom N0, and item 1 is proved.
 
-**Step 8: items 2, 3 and 4.** The rank and the twist were found in Step 7. The loop $\epsilon \circ \eta$ is $\cap \circ \cup = \delta$.
+**Step 8: items 2, 3 and 4.** The rank and the time operator were found in Step 7. The loop $\epsilon \circ \eta$ is $\cap \circ \cup = \delta$.
 
 By (1), the difference of the two crossings of a strand in $\mathcal{T}$ is $(a - a^{-1})(\mathrm{id} - \cup \circ \cap)$. The two diagrams $\mathrm{id}$ and $\cup \circ \cap$ are part of a basis. So the crossings are equal exactly if $a = a^{-1}$, that is, $a^2 = 1$. In $\mathcal{T} \boxtimes \mathcal{D}$ the crossings of $V_{\mathrm f}$ are the pairs of these crossings with the identity of $\mathbf{1} \otimes \mathbf{1}$. The functor $P$ sends them to $\rho(\beta^{\pm 1}) \otimes \mathrm{id}$ on $\rho(2) \otimes_R \tau(\mathbf{1} \otimes \mathbf{1})$, and the second module is isomorphic to $R$. Since $\rho$ is faithful, they are equal exactly if the crossings in $\mathcal{T}$ are. This is item 3.
 
 Finally $\delta^2 - 4 = (a^2 + a^{-2})^2 - 4 = (a^2 - a^{-2})^2 = a^{-4}(a^4 - 1)^2$. A product is not a zero divisor exactly if none of its factors is one. This is item 4.
 
-**The example.** For $R = \mathbb{Q}$ and $q = 2$ the conditions of the [existence proposition](#prop:quantum-observable-universe-exists) hold: $2^k \neq 1$ for $k \ge 2$, and $2 - \frac12$ and $6$ are invertible. For $a = 2$ one has $\delta = -(4 + \frac14) = -\frac{17}{4}$ and $\delta^2 - 4 = \frac{289}{16} - 4 = \frac{225}{16}$.
+**The example.** For $R = \mathbb{Q}$ and $q = 2$ the conditions of the [existence proposition](#prop:quantum-observable-universe-exists) hold: $\mathbb{Q}$ is Noetherian and $2^2 \neq 1$. For $a = 2$ one has $\delta = -(4 + \frac14) = -\frac{17}{4}$ and $\delta^2 - 4 = \frac{289}{16} - 4 = \frac{225}{16}$.

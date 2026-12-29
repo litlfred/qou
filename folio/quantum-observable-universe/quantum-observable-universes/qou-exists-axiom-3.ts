@@ -8,7 +8,7 @@ export default lemma({
   lean: { ref: "qou:QOU.QuantumObservableUniverse.Axiom3.exists_axiom_3_chern",
     validation: "not_checked",
   },
-  title: "Axiom 3 — vanishing categorical Chern classes for the adjoint bundle",
+  title: "Vanishing categorical Chern classes for the adjoint bundle",
   tags: ["chern-class", "modular-tensor-category", "level", "tilting"],
   uses: [],
   proofs: ["prf:qou-exists-axiom-3"],

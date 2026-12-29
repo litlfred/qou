@@ -76,7 +76,7 @@ theorem filling_partial_count (P : Finset Site) (hF : ∀ x ∈ P, IsFcc x) (N :
     refine ⟨hlt 0 (by simp [IsFcc]) ?_, by simp [hg, hr0]⟩
     have : ((0 : ℤ) : ℝ) < N := by simpa using hNpos
     simpa [normSq] using (by exact_mod_cast this : (0 : ℤ) < N)
-  have hsplit := Finset.filter_card_add_filter_neg_card_eq_card
+  have hsplit := Finset.card_filter_add_card_filter_not
     (s := P.filter (fun a => g a ≤ r)) (fun a : Site => a ≠ 0)
   have hone : ((P.filter (fun a => g a ≤ r)).filter (fun a : Site => ¬ a ≠ 0)) = {0} := by
     ext p; simp only [Finset.mem_filter, not_not, Finset.mem_singleton]

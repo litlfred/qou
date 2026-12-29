@@ -4,8 +4,11 @@ Model strong part only; AME is comparison boundary. Nothing fitted/wired. mpmath
 from qou_substrate.witness import q0_stamped
 import sys
 from pathlib import Path
+import os
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import smooth_curvature_oes_probe as D
+# Registered on this commit's inputs (owner ruling 2026-12-27); set before D reads them.
+os.environ.setdefault("LIGHT_BAND_INPUT_SHA", "a6d45354f0f451a55f1b5fce96302d91b692b632")
+import smooth_curvature_oes_probe as D  # noqa: E402
 from mpmath import mp, mpf, sqrt
 from qou_substrate.precision import fmt
 from qou_substrate.witness import WitnessBuilder
@@ -61,8 +64,9 @@ def main():
     w.set_description("D20: model second differences near vs far from N=Z, A 17-56; nothing wired.")
     w.add_data("summary", {k: (v if isinstance(v, int) else fmt(v, 12)) for k, v in row.items()})
     w.add_data("profile", {k: [v[0], fmt(v[1], 8), fmt(v[2], 8)] for k, v in prof.items()})
-    for k, v in chk.items():
-        w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0, source="PREREGISTRATION_FAR.md")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from preregistered_outcome import record_predictions  # noqa: E402
+    record_predictions(w, chk, Path(__file__).resolve().parent / "PREREGISTRATION_FAR.md", source="PREREGISTRATION_FAR.md")
     w.save(q0_stamped({}, "proton"))
 
 if __name__ == "__main__":

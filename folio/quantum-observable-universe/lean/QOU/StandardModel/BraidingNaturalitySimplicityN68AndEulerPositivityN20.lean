@@ -42,11 +42,11 @@ literals) establishing three results for N-Table Tier 2B:
      `c₁ ∘ (M ⊗ id_V) = (id_V ⊗ M) ∘ c₁` identically for **every** `2 × 2` endomorphism
      `M = ⟨a, b, c, d⟩ : FibEnd2 R` with zero constraints on `(a, b, c, d)`
      (`classical_flip_commutes_with_all_end2`).
-   - Constructs the explicit rank-2 classical symmetric (`q = 1`, Axiom 5b dropped) witness with
-     snake evaluation/coevaluation rigidity (Axiom 1), trivial left radical (Axiom 2), order-3
+   - Constructs the explicit rank-2 classical symmetric (`q = 1`, axiom W3 dropped) witness with
+     snake evaluation/coevaluation rigidity (axiom W0), trivial left radical (axiom W1), order-3
      `C₃ ⊂ SL₂(R)` rotation gauge invariance with trivial fixed-point radical and zero rank-free
-     Chern obstructions (Axioms 3–4), and surjective `SL₂`-invariant antisymmetric volume form
-     (Axiom 5a), while exhibiting explicit non-scalar braided endomorphisms (`M_unip = ⟨1, 1, 0, 1⟩`
+     Chern obstructions (axiom N1 and the measurability condition), and surjective `SL₂`-invariant antisymmetric volume form
+     (axiom W2), while exhibiting explicit non-scalar braided endomorphisms (`M_unip = ⟨1, 1, 0, 1⟩`
      preserving `volFormQ`, `M_c3 = ⟨0, -1, 1, -1⟩` preserving `volFormQ`, and `M_proj = ⟨1, 0, 0, 0⟩`),
      together with the product-ring zero-divisor sharpness witness on `R × R` at `q' = (q, 1)`
      (`n68_classical_five_axiom_independence_witness`).
@@ -468,19 +468,19 @@ theorem classical_flip_commutes_with_all_end2 {R : Type*} [CommRing R]
   · refine FibVec4.ext ?_ ?_ ?_ ?_ <;> simp [djBraiding]
 
 /-- **Theorem (`n68_classical_five_axiom_independence_witness`, `N68` Part 2).**
-Explicit classical (`q = 1`, Axiom 5b dropped) and product-ring (`R × R`) sharpness witnesses:
-1. **Axiom 1 (Rigidity snake identities):**
+Explicit classical (`q = 1`, axiom W3 dropped) and product-ring (`R × R`) sharpness witnesses:
+1. **Axiom W0 (Rigidity snake identities):**
    `(ev₁ ⊗ id) ∘ (id ⊗ coev₁) = id_V` and `(id ⊗ ev₁) ∘ (coev₁ ⊗ id) = id_V`;
-2. **Axiom 2 (Non-degenerate pairing / trivial radical):**
+2. **Axiom W1 (Non-degenerate pairing / trivial radical):**
    If `ev₁(u ⊗ v) = 0` for all `v : FibVec2 R`, then `u = ⟨0, 0⟩`;
-3. **Axioms 3–4 (`C₃ ⊂ SL₂(R)` gauge observability & rank-free `c₁ = c₂ = 0`):**
+3. **Axiom N1 and the measurability condition (`C₃ ⊂ SL₂(R)` gauge observability & rank-free `c₁ = c₂ = 0`):**
    `g_{C₃}³ = id`, and every `g_{C₃}`-invariant vector `applyEnd2 g_{C₃} v = v` in `V` (when `3` is
    regular, or unconditionally on the reduced `C₃`-augmentation radical `(r₀, r₁, r₂)` with
    `r₀ + r₁ + r₂ = 0` and `(r₂, r₀, r₁) = (r₀, r₁, r₂)` when `3` is regular) vanishes `v = ⟨0, 0⟩`;
-4. **Axiom 5a (Surjective `SL₂`-invariant antisymmetric volume form):**
+4. **Axiom W2 (Surjective `SL₂`-invariant antisymmetric volume form):**
    `volFormQ 1` is surjective (`volFormQ 1 ⟨0, 1, 0, 0⟩ = 1`), antisymmetric (`volFormQ 1 ∘ c₁ = -volFormQ 1`),
    and preserved by both `g_{C₃}` and `M_unip` (`volFormQ 1 ((M ⊗ M) w) = volFormQ 1 w`);
-5. **Failure of `N68` without Axiom 5b (and under zero-divisor `q - qi` on `R × R`):**
+5. **Failure of `N68` without axiom W3 (and under zero-divisor `q - qi` on `R × R`):**
    Over `[Nontrivial R]`, `classicalUnipotentShear`, `classicalC3Gauge`, and
    `classicalSplitIdempotent` all commute naturally with `c₁` while none is of the form
    `scalarEnd2 r`; furthermore, on the product ring `R × R` at `q' = (q, 1)`, `qi' = (qi, 1)`

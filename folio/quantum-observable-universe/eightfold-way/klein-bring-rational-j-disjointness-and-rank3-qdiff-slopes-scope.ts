@@ -4,9 +4,12 @@ export default remark({
   label: "rem:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes-scope",
   title:
     "Refutation of rational modular $j$-pinning at local patch benchmark $q_0$ and scope of the rank-$3$ $q$-difference Stokes filtration",
-  interprets: "thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes",
+  interprets: "prop:split-tate-colour-curve-negative-j-disjointness",
   uses: [
     "thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes",
+    "prop:split-tate-colour-curve-negative-j-disjointness",
+    "prop:palindromic-companion-slope-realizations",
+    "prop:unipotent-stokes-commutant-dichotomy",
     "thm:bring-genus-adams-cabling-three-generations",
   ],
   cites: [

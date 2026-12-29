@@ -22,7 +22,7 @@ section pull
 variable {X Y : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [TopologicalSpace Y] [ChartedSpace ℂ Y]
 
 /-- A biholomorphic map gives an isomorphism of the fields of meromorphic functions. -/
-def MeroFun.pullEquiv [IsManifold 𝓘(ℂ) 1 X] [IsManifold 𝓘(ℂ) 1 Y] (φ : X ≃ₜ Y) (h1 : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) φ)
+noncomputable def MeroFun.pullEquiv [IsManifold 𝓘(ℂ) 1 X] [IsManifold 𝓘(ℂ) 1 Y] (φ : X ≃ₜ Y) (h1 : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) φ)
     (h2 : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) φ.symm) : MeroFun Y ≃ₐ[ℂ] MeroFun X :=
   AlgEquiv.ofAlgHom (MeroFun.pull φ h1) (MeroFun.pull φ.symm h2) (AlgHom.ext (MeroFun.pull_pull φ h1 h2))
     (AlgHom.ext (MeroFun.pull_pull φ.symm h2 h1))

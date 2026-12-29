@@ -38,7 +38,7 @@ theorem summable_prod_finset {ι : Type*} [DecidableEq ι] {a : ι → ℝ} (ha 
           exact mem_powerset.mpr (subset_biUnion_of_mem id hS)
       _ = ∏ j ∈ U, (1 + a j) := (prod_one_add U).symm
       _ ≤ ∏ j ∈ U, Real.exp (a j) :=
-          prod_le_prod (fun j _ => by linarith [ha j]) fun j _ => by
+          prod_le_prod₀ (fun j _ => by linarith [ha j]) fun j _ => by
             linarith [Real.add_one_le_exp (a j)]
       _ = Real.exp (∑ j ∈ U, a j) := (Real.exp_sum U a).symm
       _ ≤ Real.exp (∑' i, a i) := Real.exp_le_exp.mpr (hs.sum_le_tsum U fun i _ => ha i)

@@ -70,6 +70,7 @@ theorem hasDerivAt_cosFactor (A x : ℝ) :
     simpa using ((hasDerivAt_id x).div_const 2).const_sub A
   have := (Real.hasDerivAt_cos (A - x / 2)).comp x hin
   convert this using 1
+  · rfl
   ring
 
 /-- The normalised quadratic (Taylor) coefficient of the model: the second

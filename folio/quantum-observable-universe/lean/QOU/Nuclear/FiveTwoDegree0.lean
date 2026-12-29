@@ -17,7 +17,7 @@ namespace QOU.QBeta.FiveTwoIndex
 
 open QOU.QBeta.TetIndexDegree
 
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 20000000 in
 theorem fdeg_quad0 (a b e : ℤ) : a ^ 2 + b ^ 2 + e ^ 2 ≤ 12 * fdeg 0 e a b := by
   unfold fdeg
   rcases deg2_cases (b - 0) (e - a) with ⟨p1, p2, d1⟩ | ⟨p1, p2, d1⟩ | ⟨p1, p2, d1⟩ <;>

@@ -33,6 +33,6 @@ $$
 $$
 
 **Relation to the clock.**
-The [clock](#def:categorical-time) of the category counts whole turns, the twist $\theta_X$ of an object, and needs neither $q$ nor steps. The share $\hbar_q$ belongs to the circuit of the fibre, after transcription. No result here derives the number of steps in a circuit from the twist.
+The [clock](#def:categorical-time) of the category counts whole turns, the time operator $T_X$ of an object, and needs neither $q$ nor steps. The share $\hbar_q$ belongs to the circuit of the fibre, after transcription. No result here derives the number of steps in a circuit from the time operator.
 
 't Hooft \cite{thooft2016} takes a tick at the Planck scale as the elementary step of a deterministic cellular automaton. The Planck step plays that part here, with its share of a circuit fixed by $q$.

@@ -28,11 +28,11 @@ open Finset Equiv
 theorem exists_diagram (s : Multiset ℕ) : ∃ lam : YoungDiagram,
     (Multiset.range (lam.colLen 0)).map lam.rowLen = s.filter (0 < ·) := by
   let w := (s.filter (0 < ·)).sort (· ≥ ·)
-  have hw : w.Sorted (· ≥ ·) := Multiset.sort_sorted _ _
+  have hw : w.Pairwise (· ≥ ·) := Multiset.pairwise_sort _ _
   have hp : ∀ x ∈ w, 0 < x := fun x hx =>
     (Multiset.mem_filter.1 ((Multiset.mem_sort _).1 hx)).2
-  refine ⟨YoungDiagram.ofRowLens w hw, ?_⟩
-  have h := YoungDiagram.rowLens_ofRowLens_eq_self (hw := hw) (hpos := hp)
+  refine ⟨YoungDiagram.ofRowLens w (List.sortedGE_iff_pairwise.2 hw), ?_⟩
+  have h := YoungDiagram.rowLens_ofRowLens_eq_self (hw := List.sortedGE_iff_pairwise.2 hw) (hpos := hp)
   have h1 := congrArg (fun l : List ℕ => (l : Multiset ℕ)) h
   exact h1.trans (Multiset.sort_eq _ _)
 

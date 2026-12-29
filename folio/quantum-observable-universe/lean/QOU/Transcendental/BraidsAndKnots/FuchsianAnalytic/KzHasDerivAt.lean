@@ -32,6 +32,7 @@ theorem kz_hasDerivAt (A B : R) (H : ℕ → R) (h0 : H 0 = 1) (hH : IsFormalGau
   have h := hasDerivAt_solution (boundedOn_kzM0 A B) (boundedOn_kz_solution A B H h0 hH) hH
     ht0 ht1
   convert h using 1
+  · rfl
   rw [series_kzM0 A B (by rw [abs_of_pos ht0]; exact ht1), ← smul_mul_assoc]
   congr 1
   have h1 : (1 - t) ≠ 0 := by linarith

@@ -59,6 +59,6 @@ theorem even_series_unique {d : ℕ → ℂ} {r : ℝ} (hr : 0 < r) (h : ∀ s :
   have h5 := (h2.congr h4).eq_zero
   intro l
   have := congrArg (fun q : FormalMultilinearSeries ℂ ℂ ℂ => q.coeff l) h5
-  simpa using this
+  exact (by simpa using this : d l = (0 : FormalMultilinearSeries ℂ ℂ ℂ).coeff l).trans rfl
 
 end Complex.LineResidue

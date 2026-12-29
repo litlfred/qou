@@ -93,7 +93,7 @@ theorem tendsto_inner_left_zero (hy0 : 0 < y) (hy1 : y < 1) :
       · norm_num
     simpa using hc.tendsto.mono_left nhdsWithin_le_nhds
   · filter_upwards [mem_Ioo_nhdsWithin] with t ht
-    simpa only [div_eq_mul_inv] using inner_left_pos ht.1 ht.2 hy0 hy1
+    simpa only [div_eq_mul_inv, Set.mem_Ioi] using inner_left_pos ht.1 ht.2 hy0 hy1
       (mul_inv_cancel₀ (ne_of_gt (one_sub_mul_pos ht.1 ht.2 hy0 hy1)))
 
 
@@ -108,7 +108,8 @@ theorem tendsto_abelAux_zero (hy0 : 0 < y) (hy1 : y < 1) :
     (tendsto_inner_right_zero (y := y) hy0)
   simp only [Function.comp_def] at h5
   have := (((h1.add h2).sub h3).sub h4).sub h5
-  simpa [abelAux] using this
+  rw [show (0 : ℝ) + rogersL y - 0 - 0 - rogersL y = 0 by ring] at this
+  exact this
 
 /-! ### Abel's five-term relation -/
 

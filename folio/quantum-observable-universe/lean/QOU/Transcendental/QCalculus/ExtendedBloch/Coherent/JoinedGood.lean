@@ -1,5 +1,5 @@
 import QOU.Transcendental.QCalculus.ExtendedBloch.NeumannProposition25
-import Mathlib.Analysis.NormedSpace.Connected
+import Mathlib.Analysis.Normed.Module.Connected
 
 /-!
 # The configurations of the five-term relation are connected by paths

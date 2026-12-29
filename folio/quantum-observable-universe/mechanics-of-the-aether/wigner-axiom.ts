@@ -2,7 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:wigner-axiom",
-  title: "The Wigner axiom: a one-dimensional classical-limit obstruction",
+  title: "The Wigner–Euler conjecture: a one-dimensional classical-limit obstruction",
   lean: {
     ref: "qou:QOU.AlgebraicSubstrate.WignerAxiom",
     validation: "stub",
@@ -15,6 +15,7 @@ export default conjecture({
   cites: ["wigner1960", "cartan1956", "brown-zhang-2008", "hadfield-krahmer-2005"],
   tags: ["conjecture", "primary-conjecture", "classical-limit", "obstruction", "millennium-problem", "wigner"],
   authorNotes: [
+    { kind: "status", date: "2026-12-29", body: "Renamed from the Wigner axiom (owner card tap 2026-12-29 09:16:50Z, option 'Wigner–Euler conjecture'), because the observability axioms now carry the subtitle (Wigner) and the labels W0, W1, ... Clauses (W1), (W2) are now (E1), (E2). Label and Lean names keep the old identifier." },
     {
       kind: "status",
       date: "2026-12-04",

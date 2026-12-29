@@ -54,7 +54,7 @@ structure VolumeFormFactorisation (C : Type u) [Category.{v} C]
   /-- **Non-degeneracy**: `ε : Λ²V ⟶ 𝟙` is an isomorphism (`rank(Λ²V) = 1`). -/
   epsilon_iso : IsIso epsilon
 
-/-- Given a volume form factorisation, condition (iii) of the QOU
+/-- Given a volume form factorisation, axiom W2 of the QOU
     (non-degenerate volume form) is satisfied: `ε` is an epimorphism,
     derived from `epsilon_iso`. -/
 -- Ref: [leitner2026] §1

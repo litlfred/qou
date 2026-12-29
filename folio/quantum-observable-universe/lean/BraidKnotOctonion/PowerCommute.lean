@@ -272,7 +272,7 @@ theorem commute_gBraid_pw (q qi : R) {m : ℕ} (j : Fin m) (t : R) (μ : ℤ) :
 theorem gBraid_commute_siteEnd (hs : s * si = 1) {m k : ℕ} (j : Fin m) {ι : Fin k ↪ Fin (m + 1)}
     (h : ∀ t, ι t ≠ j.castSucc ∧ ι t ≠ j.succ) (Y : Module.End R (Tensor R 3 k)) :
     Commute (gBraid (d := 2) si (s ^ 2) (si ^ 2) j) (siteEnd ι Y) := by
-  have hd : Disj (one j.castSucc) (one j.succ) := fun _ _ => (Fin.castSucc_lt_succ _).ne
+  have hd : Disj (one j.castSucc) (one j.succ) := fun _ _ => (Fin.castSucc_lt_succ (i := _)).ne
   rw [gBraid_eq hs le_rfl j (ι := one j.castSucc) (ι' := one j.succ) rfl rfl hd]
   refine Commute.mul_left ?_ ?_
   · change _ * _ = _ * _
@@ -296,7 +296,7 @@ theorem com_gBraid (hu : IsUnit (s ^ 2 - si ^ 2)) : ∀ (n : ℕ) (j : Fin n),
   | 0, j => j.elim0
   | n + 1, j => by
     refine Fin.lastCases ?_ (fun j => ?_) j
-    · have hd : Disj (one (Fin.last n).castSucc) (one (Fin.last n).succ) := fun _ _ => (Fin.castSucc_lt_succ _).ne
+    · have hd : Disj (one (Fin.last n).castSucc) (one (Fin.last n).succ) := fun _ _ => (Fin.castSucc_lt_succ (i := _)).ne
       have hs := swap_blockR (ρ := ghostWt (R := R) hsi) hu ghostWt_nil (fun k hk => by
         obtain rfl : k = 0 := by omega
         simp [qfactOf, qintOf]) hd

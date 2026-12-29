@@ -37,7 +37,9 @@ theorem right_fiber (x x' : toTop.obj (copies Q (nerve (SingleObj A))))
   obtain ⟨y, hy⟩ := copies.exists_incl x
   obtain ⟨y', hy'⟩ := copies.exists_incl x'
   rw [← i] at hy'
-  let δ := PathConnectedSpace.somePath (X := classifyingSpace A) y y'
+  have : PathConnectedSpace (toTop.obj (nerve (SingleObj A))) :=
+    inferInstanceAs (PathConnectedSpace (classifyingSpace A))
+  let δ := PathConnectedSpace.somePath y y'
   exact ⟨(δ.map (toTop.map (copies.incl (copies.index Q _ x) _)).hom.continuous).cast
     hy.symm hy'.symm, fun t => (copies.map_toPoint_incl _ (δ t) y).trans (congrArg (right Q A) hy)⟩
 

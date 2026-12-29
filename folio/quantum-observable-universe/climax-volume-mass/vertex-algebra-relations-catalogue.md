@@ -257,7 +257,7 @@ $$
 
 The condition $\sigma_i w \sigma_i^{-1} = w$ is $\sigma_i w = w \sigma_i$. The generators $\sigma_1, \ldots, \sigma_{n-1}$ generate $H_n(R, q)$ as an algebra, so an element that commutes with each of them commutes with every product of them, and hence with all of $H_n(R, q)$; the converse is immediate. The centre is not just $R \cdot 1$. At generic $q$ the algebra $H_n(q)$ is split semisimple, with one Wedderburn block $\mathrm{End}(V_\lambda)$ for each partition $\lambda \vdash n$, and its centre is spanned by the central idempotents $e_\lambda$, so $\dim Z(H_n(q)) = p(n)$. Already for $n = 2$ the generator $\sigma_1$ is central in the commutative algebra $H_2(q)$ and is not a scalar. What observability gives is the block-wise statement: on each block $\mathrm{End}(V_\lambda)$ the images of the $\sigma_i$ generate the whole block, so by Schur's lemma an adjoint invariant acts there as a scalar. An adjoint invariant is therefore a combination $\sum_\lambda c_\lambda e_\lambda$, one scalar per block.
 
-**QUO-3: Measurability (anomaly freedom)**
+**QUO-3: Vanishing Chern classes (a condition on a bundle realisation, not an axiom)**
 
 The second Chern class $c_2(\mathrm{Ad}(A)) = 0$ translates via the fibre functor to the relation QUO-3b below.
 

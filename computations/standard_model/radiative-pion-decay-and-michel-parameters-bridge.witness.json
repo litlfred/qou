@@ -1,18 +1,9 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T17:33:17.944593+00:00",
-  "commitSha": "dad91a4f68927b6046b0ce8674a8201fa3ca8f54",
+  "computedAt": "2026-12-27T14:56:01.739770+00:00",
+  "commitSha": "b6b0ee8e1abaaaf2dec4db95dd017a76890a3d8f",
   "assertions": [
-    {
-      "name": "zero_fitted_parameters_and_no_arm_selection",
-      "computed": "0",
-      "expected": "0",
-      "passed": true,
-      "tolerance": "0",
-      "unit": "fitted_parameters",
-      "source": "Zero fitted parameters (fitted_parameters = 0) and transparent multi-arm reporting (selected = none)"
-    },
     {
       "name": "stage_t2_sympy_identities_exact",
       "computed": "0",
@@ -141,11 +132,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 11,
   "computation": "radiative-pion-decay-and-michel-parameters-bridge",
   "scriptFile": "radiative_pion_decay_and_michel_parameters_bridge_probe.py",
-  "scriptHash": "210c5194e93d",
-  "scriptCommitSha": "e2f38c5caf50efe904ece6d984e4ca488d23f9a9",
+  "scriptHash": "8312974b6589",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -154,14 +145,14 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [

@@ -30,7 +30,7 @@ The `q`-involution acts on these rational functions as follows.
 In the `h`-adic variable, the `k = 0` statement is an identity of power series. Let
 `B(h) = Σ B'_n hⁿ / n! = h eʰ / (eʰ − 1) = −h · Li₀(e^h)`. Then
 `B(−h) = B(h) − h` (`bar_bernoulli'Series`). Comparing odd coefficients gives
-`B'_{2m+1} = 0` for `m ≥ 1` (`bernoulli'_odd_eq_zero_of_bar`). Through
+`B'_{2m+1} = 0` for `m ≥ 1` (`bernoulli'_eq_zero_of_odd_of_bar`). Through
 `ζ(−j) = −B'_{j+1}/(j+1)` that is exactly `ζ(−2m) = 0`; the bridge is in
 `QOU.Transcendental.Zeta.IntegerFunctionalEquation`. The coefficient at `h¹` is the defect
 `−1`, which gives `B'_1 = 1/2`, i.e. `ζ(0) = −1/2`.
@@ -108,7 +108,7 @@ theorem bar_bernoulli'Series : evalNegHom bernoulli'Series = bernoulli'Series - 
 
 /-- **Odd Bernoulli numbers vanish, from the `q`-involution.** Comparing the coefficient of
 `hⁿ`, `n` odd, `n > 1`, in `B(−h) = B(h) − h` gives `−B'_n = B'_n`. -/
-theorem bernoulli'_odd_eq_zero_of_bar {n : ℕ} (hodd : Odd n) (h1 : 1 < n) :
+theorem bernoulli'_eq_zero_of_odd_of_bar {n : ℕ} (hodd : Odd n) (h1 : 1 < n) :
     bernoulli' n = 0 := by
   have e := congrArg (coeff n) bar_bernoulli'Series
   have hn1 : n ≠ 1 := by omega
@@ -155,7 +155,7 @@ theorem bar_bernoulli'Hurwitz (n : ℕ) :
   · rw [ho.neg_one_pow]
     by_cases hn : n = 1
     · subst hn; rw [if_pos rfl, bernoulli'_one_of_bar]; norm_num
-    · rw [if_neg hn, bernoulli'_odd_eq_zero_of_bar ho (by obtain ⟨k, rfl⟩ := ho; omega)]; ring
+    · rw [if_neg hn, bernoulli'_eq_zero_of_odd_of_bar ho (by obtain ⟨k, rfl⟩ := ho; omega)]; ring
 
 /-! ## The other half needs a period -/
 

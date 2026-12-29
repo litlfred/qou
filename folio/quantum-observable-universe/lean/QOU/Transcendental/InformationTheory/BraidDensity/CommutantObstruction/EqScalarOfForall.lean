@@ -37,7 +37,7 @@ theorem eq_scalar_of_forall {T : W →L[ℂ] W} (h : ∀ v, ∃ c : ℂ, T v = c
     linear_combination (norm := module) he
   by_cases hce : c = e
   · have h2 : (e - d) • w = 0 := by rw [← h1, hce, sub_self, zero_smul]
-    rcases smul_eq_zero.1 h2 with h3 | h3
+    rcases eq_zero_or_eq_zero_of_smul_eq_zero h2 with h3 | h3
     · rw [hd, hce, sub_eq_zero.1 h3]
     · rw [h3, map_zero, smul_zero]
   · have h2 : v = ((c - e)⁻¹ * (e - d)) • w := by

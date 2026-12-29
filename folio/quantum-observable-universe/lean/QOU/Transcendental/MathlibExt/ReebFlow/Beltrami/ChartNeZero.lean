@@ -49,7 +49,8 @@ theorem chart_ne_zero (b : Module.Basis (Fin 3) ℝ E) (hα : α.IsContactForm) 
     exact (extChartAt I x₀).map_target hz
   let b' : Module.Basis (Fin 3) ℝ (TangentSpace I y) :=
     b.map (e.continuousLinearEquivAt ℝ y hye).symm.toLinearEquiv
-  have hb' : ∀ i, b' i = e.symmL ℝ y (b i) := fun i => rfl
+  have hb' : ∀ i, b' i = e.symmL ℝ y (b i) := fun i =>
+    (b.map_apply _ i).trans (congrFun (Bundle.Trivialization.symm_continuousLinearEquivAt_eq (R := ℝ) e hye) (b i))
   have h1 : ReebVector.vol b (α.inChart x₀ z).toAlternatingMap
       (α.extDeriv.inChart x₀ z).toAlternatingMap = 0 := by
     rw [← ReebVector.oneForm_reebRaw]; exact (lin_apply (E := E) _ _).symm.trans h0

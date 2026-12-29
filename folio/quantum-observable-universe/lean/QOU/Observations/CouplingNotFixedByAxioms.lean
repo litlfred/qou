@@ -45,7 +45,8 @@ section ring
 
 variable (R : Type w) [CommRing R] [IsNoetherianRing R]
 
-/-- The units that the existence theorem accepts as deformation parameter. -/
+/-- Units for which the model `QOU.QFaithfulWitness.qFaithfulQOU` is built. The existence theorem itself needs
+only `s ^ 2 ≠ 1`. -/
 structure Admissible (s p : R) : Prop where
   mul_inv : s * p = 1
   sub_unit : IsUnit (s - p)

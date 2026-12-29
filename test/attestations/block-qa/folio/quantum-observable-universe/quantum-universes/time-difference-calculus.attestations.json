@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-universes/time-difference-calculus",
+    "path": "folio/quantum-observable-universe/quantum-universes/time-difference-calculus"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c0079322f313",
+          "ts": "c177588eee4d",
+          "lean": "149f0eaed72c",
+          "lean_statement": "e6c85767be56"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "372ce15a3e6307b4b6bc5d455f1f72cc68fc4f57",
+        "evidence": "Independent review (a reviewer agent that did not write the block), 2026-12-29: all five items match time_difference_statement in order, quantifiers, tensor side and signs; item 4 is an iff over all a and b; associativity is not assumed in either; telescoping and one-form steps re-derived by hand."
+      }
+    ]
+  }
+}

@@ -2,6 +2,7 @@
 import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.LinearAlgebra.Prod
 import MathlibExt.Hyperbolic.IdealShape
+import Mathlib.Tactic.Ring
 
 /-!
 # Brackets, cross-ratios and the fourth vertex, over a commutative ring
@@ -133,7 +134,7 @@ theorem det2_mul (f g : Module.End R (R × R)) : det2 (f * g) = det2 f * det2 g 
 
 /-- The determinant of a unit of `Module.End R (R × R)` is a unit. -/
 theorem isUnit_det2 (f : (Module.End R (R × R))ˣ) : IsUnit (det2 (f : Module.End R (R × R))) :=
-  isUnit_of_mul_eq_one _ (det2 ((f⁻¹ : (Module.End R (R × R))ˣ) : Module.End R (R × R))) (by
+  IsUnit.of_mul_eq_one (a := _) (det2 ((f⁻¹ : (Module.End R (R × R))ˣ) : Module.End R (R × R))) (by
     rw [← det2_mul, Units.mul_inv, det2_one])
 
 /-- The bracket with a fixed vector on the right, as a linear form. -/
@@ -162,7 +163,7 @@ theorem isUnit_of_isUnit_det2 (f : Module.End R (R × R)) (hf : IsUnit (det2 f))
   have hfg : f * g = 1 := by
     apply LinearMap.ext; intro v
     rw [Module.End.mul_apply, Module.End.one_apply, map_eq f (g v)]
-    simp only [g, LinearMap.smul_apply, LinearMap.prod_apply, Pi.prod, bracketRight,
+    simp only [g, LinearMap.smul_apply, LinearMap.prod_apply, Pi.prod, Function.prod, bracketRight,
       bracketLeft, LinearMap.coe_mk, AddHom.coe_mk, Prod.smul_fst, Prod.smul_snd, smul_eq_mul,
       bracket]
     ext
@@ -171,7 +172,7 @@ theorem isUnit_of_isUnit_det2 (f : Module.End R (R × R)) (hf : IsUnit (det2 f))
   have hgf : g * f = 1 := by
     apply LinearMap.ext; intro v
     rw [Module.End.mul_apply, Module.End.one_apply, map_eq f v]
-    simp only [g, LinearMap.smul_apply, LinearMap.prod_apply, Pi.prod, bracketRight,
+    simp only [g, LinearMap.smul_apply, LinearMap.prod_apply, Pi.prod, Function.prod, bracketRight,
       bracketLeft, LinearMap.coe_mk, AddHom.coe_mk, bracket, Prod.fst_add, Prod.snd_add,
       Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
     ext

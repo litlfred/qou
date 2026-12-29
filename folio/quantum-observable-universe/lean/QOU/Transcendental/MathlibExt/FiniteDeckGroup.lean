@@ -21,7 +21,7 @@ namespace IsLocalHomeomorph
 
 /-- **A local homeomorphism from a compact simply connected space is a finite quotient map.** -/
 theorem exists_finite_deck {E X : Type*} [TopologicalSpace E] [TopologicalSpace X]
-    [CompactSpace E] [T2Space E] [T2Space X] [SimplyConnectedSpace E] [LocPathConnectedSpace E]
+    [CompactSpace E] [T2Space E] [T2Space X] [SimplyConnectedSpace E] [LocallyPathConnectedSpace E]
     [ConnectedSpace X] {p : E → X} (hp : IsLocalHomeomorph p) :
     Function.Surjective p ∧ ∃ F : Set (E ≃ₜ E), F.Finite ∧ (∀ f ∈ F, ∀ y, p (f y) = p y) ∧
       ∀ a b, p a = p b → ∃ f ∈ F, f a = b := by

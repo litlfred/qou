@@ -367,7 +367,8 @@ theorem exists_not_mem_wspan (xs : ℕ → Fin N → R) {k : ℕ} (hk : k < N) :
     rw [← (Pi.basisFun L (Fin N)).span_eq, Submodule.span_le]
     rintro _ ⟨m, rfl⟩
     have := h (Pi.single m 1)
-    convert this using 1
+    rw [SetLike.mem_coe]
+    convert this using 2
     funext j
     by_cases hj : j = m <;> simp [kvec, Pi.single_apply, hj]
   have h1 := Submodule.finrank_mono htop

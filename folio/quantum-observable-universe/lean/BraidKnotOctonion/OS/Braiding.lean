@@ -3,6 +3,8 @@ Copyright (c) 2026 litlfred. All rights reserved.
 -/
 import BraidKnotOctonion.OS.Letters
 
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -254,7 +256,7 @@ theorem tensor_congr {U A : OSCat q qi t δ} {z z' : HalfBraiding A} (X : Center
     ((X ⊗ (⟨A, z⟩ : Center (OSCat q qi t δ))).2.β U).hom =
       ((X ⊗ (⟨A, z'⟩ : Center (OSCat q qi t δ))).2.β U).hom := by
   have : z.β U = z'.β U := Iso.ext h
-  simp only [Center.tensor_β, this]
+  (try simp only [Center.tensor_β, this])
 
 theorem cw_append (hg : Good q qi t ti δ) (w w' : Word) (U : OSCat q qi t δ) :
     ((cw hg (w ++ w')).β U).hom = ((cwo hg w ⊗ cwo hg w').2.β U).hom := by

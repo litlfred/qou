@@ -1,5 +1,8 @@
 import QOU.Transcendental.BraidsAndKnots.Flat2D.ExistsReference2IsSol2
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `Flat2D`, step 13 of 15: `hasDerivAt_inverse_mul`
 
@@ -24,7 +27,8 @@ theorem hasDerivAt_inverse_mul {f g : ℝ → R} {x : ℝ} {Ω : R}
   have hI : HasFDerivAt Ring.inverse (-ContinuousLinearMap.mulLeftRight ℝ R ↑u⁻¹ ↑u⁻¹) (f x) := by
     rw [← hu]; exact hasFDerivAt_ringInverse u
   have h := (hI.comp_hasDerivAt x hf).mul hg
-  convert h using 1
+  refine h.congr_deriv ?_
+  symm
   simp only [ContinuousLinearMap.neg_apply, ContinuousLinearMap.mulLeftRight_apply,
     Function.comp_apply, neg_mul]
   rw [← hu]
