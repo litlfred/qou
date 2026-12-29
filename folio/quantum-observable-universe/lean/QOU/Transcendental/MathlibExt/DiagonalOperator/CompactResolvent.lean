@@ -26,10 +26,11 @@ theorem compact_resolvent_diagOp [DecidableEq ι] {d : ι → ℝ} (hd : ∀ B :
       rw [Finset.sum_empty]; exact isCompactOperator_zero
     · show IsCompactOperator (⇑(∑ i ∈ insert i s, _ : L2 ι →L[ℂ] L2 ι))
       rw [Finset.sum_insert hi]
-      exact ((isCompactOperator_functional ((entryL i).comp R)).clm_comp _).add ih
+      exact ((isCompactOperator_functional ((entryL i).comp R)).clm_comp
+        (lp.singleContinuousLinearMap ℂ (fun _ : ι => ℂ) 2 i)).add ih
   have entry : ∀ s v j, F s v j = if j ∈ s then R v j else 0 := fun s v j => by
     have e : F s v = ∑ i ∈ s, (lp.single 2 i (R v i) : L2 ι) := by
-      simp only [F, ContinuousLinearMap.sum_apply]; rfl
+      simp only [F, sum_apply]; rfl
     rw [e, lp.coeFn_sum, Finset.sum_apply]
     have : ∀ i ∈ s, (lp.single 2 i (R v i) : L2 ι) j = if j = i then R v j else 0 := fun i _ => by
       by_cases h : j = i
