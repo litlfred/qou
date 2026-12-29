@@ -128,9 +128,9 @@ and shows `—` for a chapter that has not been published.
 | E | Formal Verification Architecture, MathlibExt, and Reservoir Libraries | [`appendix-formalisation-notes/`](folio/quantum-observable-universe/appendix-formalisation-notes/) | [appendix-formalisation-notes.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-formalisation-notes.pdf) |
 | F | Notation Register, Categorical Glossary, and Index of Definitions | [`notation/`](folio/quantum-observable-universe/notation/) | [notation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/notation.pdf) |
 | G | Classical Results Used by Reference | [`appendix-classical-results/`](folio/quantum-observable-universe/appendix-classical-results/) | [appendix-classical-results.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-classical-results.pdf) |
-| H | The $q$-Series Stokes Data of $4_1$ and $5_2$ | [`appendix-knot-stokes-data/`](folio/quantum-observable-universe/appendix-knot-stokes-data/) | — |
-| I | Finite Duality over Ordered Rings | [`appendix-finite-duality/`](folio/quantum-observable-universe/appendix-finite-duality/) | — |
-| J | Transfer Matrices, Interaction Matrices and Pauli Witnesses | [`appendix-transfer-matrices/`](folio/quantum-observable-universe/appendix-transfer-matrices/) | — |
+| H | The $q$-Series Stokes Data of $4_1$ and $5_2$ | [`appendix-knot-stokes-data/`](folio/quantum-observable-universe/appendix-knot-stokes-data/) | [appendix-knot-stokes-data.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-knot-stokes-data.pdf) |
+| I | Finite Duality over Ordered Rings | [`appendix-finite-duality/`](folio/quantum-observable-universe/appendix-finite-duality/) | [appendix-finite-duality.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-finite-duality.pdf) |
+| J | Transfer Matrices, Interaction Matrices and Pauli Witnesses | [`appendix-transfer-matrices/`](folio/quantum-observable-universe/appendix-transfer-matrices/) | [appendix-transfer-matrices.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-transfer-matrices.pdf) |
 
 ### Speculative Formulations of Classical Open Problems in the Quantum Observable Universe
 
