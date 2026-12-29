@@ -66,7 +66,7 @@ lemma specht_signVec_eq_zero (hn : ∀ r : R, (n.factorial : R) * r = 0 → r = 
 /-- `S^μ` satisfies the three hypotheses if `n!` is not a zero divisor. -/
 theorem recognised_specht (hn : ∀ r : R, (n.factorial : R) * r = 0 → r = 0)
     {μ : YoungDiagram} (h : nOf μ = n) (t : Tableau μ) :
-    Recognised (spechtRepAt (k := R) h) h t :=
+    Recognised (V := SpechtSubmodule (k := R) μ) (spechtRepAt (k := R) h) h t :=
   ⟨⟨poly R t, poly_mem h t, coef R t, coef_poly t⟩,
     fun _ hν s hne hd _ hv => specht_signVec_eq_zero hn h hν s hne hd hv,
     LinearMap.id, Function.surjective_id⟩
