@@ -78,6 +78,7 @@ theorem fixed_prod_rank (h30 : IsUnit (30 : R)) [Nontrivial R] [∀ r, Module.Fr
     simp [mul_add]
   · refine Finset.sum_congr rfl fun r _ => ?_
     rw [Fin.sum_univ_two, Module.finrank_pi_fintype, Module.finrank_pi_fintype]
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul]
     simp
 
 /-- **`prop:bring-reflection-parity`, every item**, for a module `E` with a linear action of `S₅ × {1, -1}` over a commutative ring `R` in
