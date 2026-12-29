@@ -40,3 +40,5 @@ the column of the table and the number `c` of the genus-four page can say "cross
 Remark, no clause, older text. The last table heads `T(2,9)` with "Isolated prime", but `9 = 3^2` is not prime and `T(2,3)`, `T(2,9)` are the
 tower `T(2,3^k)`. The same table puts `T(3,4)`, of genus 3, under matter, while the page calls it a force carrier, and the last sentence says
 that genus 4 separates matter from force. That is interpretation, so a change needs the owner's card.
+
+- 2026-12-29 02:31Z: at cf496fde45 the theorem `torus_prime_powers_every_item` also states the four-term Jones formula, and uses the crossing number over all regular projections. Ready for the second reading.

@@ -18,3 +18,5 @@ Pages: mass-identity-su2, categorical-point-su2, weight-decomposition-su2, weigh
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
 - [ ] Second reading; owner card (wording changes); merged.
+
+- 2026-12-29 02:31Z: all six proved and the pages rewritten at cf496fde45: MeanCharacter, CompactGroupCharacter, SU2Mass, GradedDifferentialForms, AlgebraicDeRham, SL2TorusWeights, SL2ContactForm, SL2IdentityCotangent, DeterminantVolume, TorusWeightProjector. KG-UPDATE PASS. Tests running. Ready for the second reading.

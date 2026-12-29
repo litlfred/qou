@@ -31,3 +31,5 @@ component, as the page says. The step to the three-sphere is stated apart and re
 Clause 1. "The Markov trace itself is not invariant under both moves" is false in one case. Over a commutative ring with `3 = 0` and `q = -1`
 one has `[2] = 1` and `z+ = z- = 1`, so there the trace itself is an invariant. This is the only case: for `q` and `[2]` units, `z+ = z- = 1` exactly
 when `q = -1` and `3 = 0` (proved here in a few lines from the hypotheses of item 6). Please state this and add it to the theorem.
+
+- 2026-12-29 02:31Z: at cf496fde45 the theorem also states the one case where the trace itself is invariant: 3 = 0 and q = -1. Ready for the second reading.
