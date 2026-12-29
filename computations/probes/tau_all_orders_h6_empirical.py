@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Empirical h⁶ test for conj:tau-all-orders-bridge.
+"""Empirical h⁶ test for `tau-all-orders-bridge` (retired; record docs/audits/2026-10-11-retired-label-records.md §F).
 
 Extends phi0_normalization_disproof.py (which showed the −64 normalization
 is an h²-only coincidence) to orders h⁶, h⁸ and asks the dichotomy of
-conj:tau-all-orders-bridge: is the fibre functor τ an order-mixing linear
+`tau-all-orders-bridge` (retired; record docs/audits/2026-10-11-retired-label-records.md §F): is the fibre functor τ an order-mixing linear
 map between the algebraic (Q₈ crossed-module) and Markov-trace (Borromean
 Jones) h-expansions, or are they distinct invariants sharing only h²?
 

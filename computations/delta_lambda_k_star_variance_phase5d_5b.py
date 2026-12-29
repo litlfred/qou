@@ -43,7 +43,7 @@ This script:
   4. Measure max/min variance across (D, T, ³He, ⁴He).
   5. Report the (K_1*, K_2*) pair minimising variance.
 
-  Ref: [manuscript] prop:depth-stratified-frobenius-reciprocity
+  Ref: [manuscript] `depth-stratified-frobenius-reciprocity` (retired; record docs/audits/2026-10-11-retired-label-records.md §F)
   Ref: [manuscript] def:knot-particle-correspondence
 """
 from __future__ import annotations

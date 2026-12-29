@@ -12,7 +12,7 @@ prefactor* ρ_F in
 
 — named there the "Kashaev density prefactor" — equals the joint-tower SDP
 Wedderburn multiplicity ν_SDP(K_w), a positive integer, and moreover
-ρ_F ∈ {1, 2} for every atom (prop:cpt-orbit-closure-density, Type-B
+ρ_F ∈ {1, 2} for every atom (`cpt-orbit-closure-density` (retired; record docs/audits/2026-10-11-retired-label-records.md §F), Type-B
 fold-orbit closure).
 
 The knot-theory literature identifies the *topological density selecting the

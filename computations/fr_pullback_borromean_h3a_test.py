@@ -12,8 +12,8 @@ per-λ Δ_λ content the un-weighted Markov re-decomposition provably
 lacks: PROBE 4 null ≤ 6.6e-7, docs/audits/2026-07-05-brane-tower-
 per-lambda-weight-delta-lambda-state.md).
 
-Mechanism (fr_pullback, per conj:depth-stratified-frobenius-
-reciprocity): within each depth-k stratum of λ ⊢ 3A, redistribute the
+Mechanism (fr_pullback, per `depth-stratified-frobenius-reciprocity`,
+retired; record docs/audits/2026-10-11-retired-label-records.md §F): within each depth-k stratum of λ ⊢ 3A, redistribute the
 uniform-Plancherel weight dim_q²(λ)/[3A]_q! proportionally to
 |χ^λ(e_{K*})| (proxied by |χ^λ(β_{K*} ⊂ H_{3A})|), preserving the
 stratum's total mass.  Binding is the depth-stratified functional
@@ -59,7 +59,7 @@ USAGE (long-compute logging discipline):
 
 Ref: docs/audits/2026-06-28-brane-tower-formalize-first-plan.md §7
 Ref: docs/audits/2026-07-05-gap9b-frprojector-unblock-and-kappa-asymptote.md
-Ref: conj:depth-stratified-frobenius-reciprocity
+Ref: `depth-stratified-frobenius-reciprocity` (retired; record docs/audits/2026-10-11-retired-label-records.md §F)
 Ref: `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E)
 """
 

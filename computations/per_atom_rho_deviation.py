@@ -17,7 +17,7 @@ through the α-cluster chain (`⁸Be, ¹²C, ¹⁶O, ²⁰Ne, ²⁴Mg, ⁴⁰Ca`
 second half of the script. Extending to a full mass-table-ppb sweep is
 a follow-up; this focused probe is enough to surface the
 +δρ = -([A]_q − A) / ρ_struct regularity that motivates the
-`conj:z-eq-n-rho-correction` block.
+`z-eq-n-rho-correction` (retired; record docs/audits/2026-10-11-retired-label-records.md §F) block.
 
 **No fitting.** All candidate forms for δρ are stated in advance from
 the substrate's standard q-anchors (η_q, ℏ_q, 1/c_q, d_H(q), low-order

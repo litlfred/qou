@@ -66,7 +66,7 @@ What the probe *does* deliver is a sharp, machine-checked strengthening of the
 QOU-native half of the reduction, and the exact degree at which it was
 verified.
 
-Ref: conj:three-knot-jet-order-independence
+Ref: `three-knot-jet-order-independence` (retired; record docs/audits/2026-10-11-retired-label-records.md §F)
 Ref: docs/audits/2026-08-09-surreal-squeeze-cannot-decide-algebraic-independence.md
 """
 

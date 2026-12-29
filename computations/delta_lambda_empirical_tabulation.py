@@ -49,7 +49,7 @@ ansätze:
     (a) **single-block** — Δ_λ ≠ 0 only for one λ*; sweep all
         partitions of 3A and report which yields the smallest |Δ|.
     (b) **shell-supported** — Δ_λ ≠ 0 only for the staircase
-        λ_shell ⊢ 3A (per `prop:sigma-shell-from-beta-chain-derivation`).
+        λ_shell ⊢ 3A (per `sigma-shell-from-beta-chain-derivation` (retired; record docs/audits/2026-10-11-retired-label-records.md §F)).
     (c) **Δ-monotonic via c(λ)** — Δ_λ = α · c(λ) (content sum,
         per the full-twist scalar action data from #548).
     (d) **Δ-isotypic via dim_q** — Δ_λ = α · dim_q(λ) / [n]_q!

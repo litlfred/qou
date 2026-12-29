@@ -28,7 +28,7 @@ Each variant is tested against the K_3* = 4_1 baseline (variance 1.551×
 from PR #826). Reports best variance + which variant.
 
   Ref: `alpha-cosh-h-z-step-correction`
-  Ref: prop:depth-stratified-frobenius-reciprocity
+  Ref: `depth-stratified-frobenius-reciprocity` (retired; record docs/audits/2026-10-11-retired-label-records.md §F)
   Ref: PR #826, PR #819 Phase 5b, PR #831 Phase 5f
 
 Retired-label note: a block named above with a backticked stem and no

@@ -3,7 +3,7 @@ fr_pullback_k1_k2_test.py — Phase 5f probe.
 
 Extends the FR-pullback test of `fr_pullback_k3_test.py` (PR #826) to
 curvature ranks k=1 and k=2. Per
-[`conj:depth-stratified-frobenius-reciprocity`](../../folio/quantum-observable-universe/braids-and-knots/depth-stratified-frobenius-reciprocity.md):
+[`depth-stratified-frobenius-reciprocity` (retired; record docs/audits/2026-10-11-retired-label-records.md §F)](../../folio/quantum-observable-universe/braids-and-knots/depth-stratified-frobenius-reciprocity.md):
 
   K_1*, K_2* are open structural questions; candidate sets are
   K_1* ∈ {4_1, 5_2}, K_2* ∈ {5_2, 6_1}, plus the unknot control
@@ -20,7 +20,7 @@ and S_uniform_at_depth-preserving weight normalization. It also
 inherits #826's KnotInfo cross-validation of canonical braid words
 via hyperbolic volume.
 
-  Ref: prop:depth-stratified-frobenius-reciprocity
+  Ref: `depth-stratified-frobenius-reciprocity` (retired; record docs/audits/2026-10-11-retired-label-records.md §F)
   Ref: PR #826 (fr_pullback_k3_test.py) — infrastructure source
   Ref: PR #819 Phase 5d.5 — torus-knot candidates
 """

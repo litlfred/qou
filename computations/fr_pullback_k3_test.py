@@ -6,7 +6,7 @@ Per `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-reti
 restricted Frobenius integral factors through specific hyperbolic-knot
 ideals (e.g. 6_1 at k=3, the chirality channel)."
 
-Per conj:depth-stratified-frobenius-reciprocity, the FR pullback
+Per `depth-stratified-frobenius-reciprocity` (retired; record docs/audits/2026-10-11-retired-label-records.md §F), the FR pullback
 modifies the Wedderburn weight at depth k via:
 
   ~w_λ^{(K_k*)} := dim_q²(λ) · |χ^λ(e_{K_k*})| /
@@ -31,7 +31,7 @@ knots K_3* ∈ {4_1, 5_2, 6_1} using the repo's canonical braid words
 from `_deprecated/hyperbolic_knot_db_extended.py`.
 
 Reference: `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E),
-           conj:depth-stratified-frobenius-reciprocity.
+           `depth-stratified-frobenius-reciprocity` (retired; record docs/audits/2026-10-11-retired-label-records.md §F).
 """
 
 from __future__ import annotations
