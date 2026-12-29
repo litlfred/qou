@@ -8,6 +8,6 @@ export default example({
   uses: ["def:tannaka-dual", "ex:fundamental-object-su2"],
   tags: ["su2", "tannaka-krein", "gauge-group"],
   authorNotes: [
-    { kind: "status", date: "2026-12-29", body: "Bean qou-elxx. Lean: QOU/Transcendental/BraidKnotOctonion/TannakaDualSU2.lean; BraidKnotOctonion/SU2TannakaDual.lean for the algebra; MathlibExt/TannakaFamilies.lean for every group and commutative ring. Without the unitarity condition the group is SL_2(C); the page now says so." },
+    { kind: "status", date: "2026-12-29", body: "Bean qou-elxx. Lean: QOU/Transcendental/BraidKnotOctonion/TannakaDualSU2.lean; BraidKnotOctonion/SU2TannakaDual.lean for the algebra; MathlibExt/TannakaFamilies.lean for every monoid and commutative ring; that statement is the last clause of the named theorem. Without the unitarity condition the group is SL_2(C); the page now says so." },
   ],
 });

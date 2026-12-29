@@ -12,8 +12,9 @@ import Mathlib.LinearAlgebra.Dimension.Free
 endomorphisms of the modules of the representations with `P`, compatible with tensor products and the identity on the trivial one:
 an endomorphism of the fibre functor as a monoidal functor.
 
-* `family_ext`: two families that agree on `V` agree on every finitely generated `W` whose matrix coefficients are polynomials in those of
-  `V`, and whose elements are separated by linear functionals. No invertibility is needed.
+* `family_ext`: let the class of representations contain `V`, the trivial one, the modules `Eⁿ` of the proof and their tensor products
+  `Eᵐ ⊗ Eⁿ`. Two families on the class that agree on `V` agree on every finitely generated `W` in it whose matrix coefficients are
+  polynomials in those of `V`, and whose elements are separated by linear functionals. No invertibility is needed.
 * `ofPoint`: an algebra homomorphism from the algebra of coefficients to `R` gives a family on the free modules of finite rank.
 
 *Proof.* Let `E` be the module of functions on `G` spanned by `1` and the coefficients of `V`, with right translation. A coefficient map

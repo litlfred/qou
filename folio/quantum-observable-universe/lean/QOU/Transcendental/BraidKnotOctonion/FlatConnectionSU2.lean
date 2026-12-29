@@ -164,7 +164,7 @@ theorem connection_every_item :
       · rintro ⟨r₀, r₁⟩ ⟨-, h⟩
         exact Prod.ext (funext fun t => (h t).2.1.1) (funext fun t => (h t).2.1.2)
   · intro x y
-    obtain ⟨-, -, hV, -, -, -, -, hx, -⟩ := SU2Tannaka.tannaka_dual_every_item
+    obtain ⟨-, -, hV, -, -, -, -, hx, -⟩ := SU2Tannaka.tannaka_dual_every_item.{0}.1
     obtain ⟨γ, hγ⟩ := hx (y⁻¹ * x)
     refine ⟨γ, hγ, fun h => ?_, fun h => by subst h; intro W _ _ ρ k; rw [hγ, inv_mul_cancel, map_one]⟩
     have e : SU2Tannaka.V quat (y⁻¹ * x) = 1 := (hγ _ _ hV).symm.trans (h _ _ hV)

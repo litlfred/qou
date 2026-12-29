@@ -6,7 +6,8 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 * `weight_projector_every_item`: for a polynomial function `f` on `SL₂(ℂ)` and an integer `m` the integral
   `(1/2π) ∫₀^{2π} e^{-imθ} f(g t_θ) dθ`, with `t_θ = diag(e^{iθ}, e^{-iθ})`, is the value at `g` of the part of `f` of weight `m`. The parts
-  sum to `f`, and the projections are orthogonal idempotents. The decomposition extends in exactly one way to the differential forms.
+  sum to `f`, and the projections are orthogonal idempotents. The decomposition extends in exactly one way to the differential forms, and
+  so does every grading of a commutative algebra.
 
 *Proof.* `f` is a finite sum of parts `f_k`, and `f_k(g t_θ) = e^{ikθ} f_k(g)`. The integral of `e^{i(k - m)θ}` is `2π` for `k = m` and
 `0` otherwise. The rest is the algebraic theorem `weight_decomposition_every_item`. ∎
@@ -22,9 +23,11 @@ namespace QOU.BraidKnot.SL2Coordinate
 
 open MathlibExt.GradedDifferentialForms
 
+universe u
+
 /-- **The projection to one weight as a Fourier integral, every item.** -/
 theorem weight_projector_every_item :
-    ∃ (𝒲 : ℤ → Submodule ℂ (O ℂ)) (_ : GradedAlgebra 𝒲),
+    (∃ (𝒲 : ℤ → Submodule ℂ (O ℂ)) (_ : GradedAlgebra 𝒲),
       ((x 0 : O ℂ) ∈ 𝒲 1 ∧ (x 1 : O ℂ) ∈ 𝒲 (-1) ∧ (x 2 : O ℂ) ∈ 𝒲 1 ∧ (x 3 : O ℂ) ∈ 𝒲 (-1)) ∧
       -- the Fourier integral
       (∀ (f : O ℂ) (g : SL2 ℂ) (m : ℤ),
@@ -36,7 +39,15 @@ theorem weight_projector_every_item :
         ∀ m n, (decompose 𝒲 (decompose 𝒲 f m : O ℂ) n : O ℂ) = if m = n then (decompose 𝒲 f m : O ℂ) else 0) ∧
       -- the forms
       ∃! 𝒢 : ℤ → Submodule ℂ (Forms ℂ (O ℂ)), Nonempty (GradedAlgebra 𝒢) ∧
-        ∀ m, ∀ a ∈ 𝒲 m, algebraMap _ (Forms ℂ (O ℂ)) a ∈ 𝒢 m ∧ dF ℂ a ∈ 𝒢 m := by
+        ∀ m, ∀ a ∈ 𝒲 m, algebraMap _ (Forms ℂ (O ℂ)) a ∈ 𝒢 m ∧ dF ℂ a ∈ 𝒢 m) ∧
+    -- a grading of any commutative algebra by a commutative monoid extends in exactly one way to its algebra of differential forms
+    ∀ (R A Γ : Type u) [CommRing R] [CommRing A] [Algebra R A] [DecidableEq Γ] [AddCommMonoid Γ] (𝒜 : Γ → Submodule R A)
+      [GradedAlgebra 𝒜], ∃! ℱ : Γ → Submodule R (Forms R A), Nonempty (GradedAlgebra ℱ) ∧
+        ∀ m, ∀ a ∈ 𝒜 m, algebraMap A (Forms R A) a ∈ ℱ m ∧ dF R a ∈ ℱ m := by
+  refine ⟨?_, fun R A Γ _ _ _ _ _ 𝒜 _ => ?_⟩
+  swap
+  · obtain ⟨ℱ, i, h1, -, h2⟩ := exists_unique_grading (R := R) 𝒜
+    exact ⟨ℱ, ⟨⟨i⟩, h1⟩, fun ℱ' h => h2 ℱ' h.1 h.2⟩
   refine ⟨wt ℂ, inferInstance, ⟨x_mem 0, x_mem 1, x_mem 2, x_mem 3⟩, fun f g m => ?_, fun f => ⟨?_, (projections (wt ℂ) f).2⟩, ?_⟩
   · obtain ⟨⟨s, h0, hs⟩, -⟩ := projections (wt ℂ) f
     have hu : ∀ θ : ℝ, Complex.exp (-(m * θ * Complex.I)) *

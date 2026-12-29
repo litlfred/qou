@@ -23,7 +23,7 @@
     "direct-limit",
     "differential-operators"
   ],
-  "leanRef": "qou:QOU.BraidKnot.SL2DirectLimit.direct_limit_algebra_every_item",
+  "leanRef": "qou:QOU.BraidKnot.SL2DirectLimit.direct_limit_algebra_su2_every_item",
   "text": "direct-limit-algebra-su2.md",
   "provenance": "authored"
 }
