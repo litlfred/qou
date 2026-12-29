@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/a2e371e9d9fd35cec7c368e35dfdb02bb044ec73",
-  "sourceCommitSha": "a2e371e9d9fd35cec7c368e35dfdb02bb044ec73",
-  "sourceTree": "177caf8d8d8fa3d1ca994dd2cecd328c2b41ffe5",
-  "sourceCommitAt": "2026-12-29T11:16:28-05:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/d9da879fe7cfacbad589e85bbd92713b5b740021",
+  "sourceCommitSha": "d9da879fe7cfacbad589e85bbd92713b5b740021",
+  "sourceTree": "66eb0d5915de7957e3531a2b183b9f856e6bfd0e",
+  "sourceCommitAt": "2026-12-29T18:08:56Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 88,
     "TranslationSource": 219,
     "GraphTypology": 26,
-    "QaAttestation": 5268,
+    "QaAttestation": 5274,
     "Subgraph": 29,
     "Asset": 14,
     "Tool": 482
@@ -21108,6 +21108,24 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/eightfold-way/palindromic-companion-slope-realizations",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/eightfold-way/palindromic-companion-slope-realizations",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/eightfold-way/palindromic-companion-slope-realizations (folio/quantum-observable-universe/eightfold-way/palindromic-companion-slope-realizations), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/palindromic-companion-slope-realizations.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/eightfold-way/patch-variation-obstruction-aether-extension",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/eightfold-way/patch-variation-obstruction-aether-extension",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/eightfold-way/patch-variation-obstruction-aether-extension (folio/quantum-observable-universe/eightfold-way/patch-variation-obstruction-aether-extension), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/patch-variation-obstruction-aether-extension.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/eightfold-way/primitive-braid-rep-conductor-seven-proof",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/eightfold-way/primitive-braid-rep-conductor-seven-proof",
@@ -21153,6 +21171,24 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/eightfold-way/rank3-companion-cayley-hamilton",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/eightfold-way/rank3-companion-cayley-hamilton",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/eightfold-way/rank3-companion-cayley-hamilton (folio/quantum-observable-universe/eightfold-way/rank3-companion-cayley-hamilton), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/rank3-companion-cayley-hamilton.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/eightfold-way/rsz-three-slope-splitting",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/eightfold-way/rsz-three-slope-splitting",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/eightfold-way/rsz-three-slope-splitting (folio/quantum-observable-universe/eightfold-way/rsz-three-slope-splitting), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/rsz-three-slope-splitting.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/eightfold-way/schur-weyl-eightfold",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/eightfold-way/schur-weyl-eightfold",
@@ -21177,6 +21213,15 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/eightfold-way/sl-n-color-framing (folio/quantum-observable-universe/eightfold-way/sl-n-color-framing), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/sl-n-color-framing.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/eightfold-way/split-tate-colour-curve-negative-j-disjointness",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/eightfold-way/split-tate-colour-curve-negative-j-disjointness",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/eightfold-way/split-tate-colour-curve-negative-j-disjointness (folio/quantum-observable-universe/eightfold-way/split-tate-colour-curve-negative-j-disjointness), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/split-tate-colour-curve-negative-j-disjointness.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -21240,6 +21285,15 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/eightfold-way/u-spin-coleman-glashow (folio/quantum-observable-universe/eightfold-way/u-spin-coleman-glashow), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/u-spin-coleman-glashow.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/eightfold-way/unipotent-stokes-commutant-dichotomy",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/eightfold-way/unipotent-stokes-commutant-dichotomy",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/eightfold-way/unipotent-stokes-commutant-dichotomy (folio/quantum-observable-universe/eightfold-way/unipotent-stokes-commutant-dichotomy), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/unipotent-stokes-commutant-dichotomy.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -54420,7 +54474,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 59339,
+      "fileCount": 59375,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -54486,7 +54540,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 17925,
+      "fileCount": 17928,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -54651,7 +54705,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 5268,
+      "fileCount": 5274,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {

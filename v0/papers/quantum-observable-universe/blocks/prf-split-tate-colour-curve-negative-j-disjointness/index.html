@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:split-tate-colour-curve-negative-j-disjointness</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-split-tate-colour-curve-negative-j-disjointness",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:split-tate-colour-curve-negative-j-disjointness",
+  "kind": "proof",
+  "title": "Proof of real split-nome Tate curves and the colour spectral curve are disjoint from every negative rational $j$-invariant",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-split-tate-colour-curve-negative-j-disjointness"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.split_tate_and_colour_curve_disjoint_from_negative_rational_j",
+  "text": "split-tate-colour-curve-negative-j-disjointness-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-split-tate-colour-curve-negative-j-disjointness/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:split-tate-colour-curve-negative-j-disjointness</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-split-tate-colour-curve-negative-j-disjointness</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:split-tate-colour-curve-negative-j-disjointness">en/quantum-observable-universe/#prf:split-tate-colour-curve-negative-j-disjointness</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>of real split-nome Tate curves and the colour spectral curve are disjoint from every negative rational <code class="language-math math-inline">j</code>-invariant.</strong> The idea is a sign separation: on each of the three families the cleared <code class="language-math math-inline">j</code>-numerator and the discriminant are both positive, so <code class="language-math math-inline">D_\Sigma \cdot(\text{numerator}) > 0 > N_\Sigma \cdot(\text{discriminant})</code> and the two can never be equal.</p>
+<p><em>Weierstrass models.</em> Tate's syzygy <code class="language-math math-inline">c_4^3 - c_6^2 = 1728\,\Delta</code> holds over any commutative ring. In an ordered ring <code class="language-math math-inline">c_6^2 \ge 0</code>, so <code class="language-math math-inline">\Delta > 0</code> gives <code class="language-math math-inline">c_4^3 = 1728\Delta + c_6^2 \ge 1728\Delta > 0</code>.</p>
+<p><em>Truncated Tate products.</em> For <code class="language-math math-inline">0 &#x3C; q_T &#x3C; 1</code> every power <code class="language-math math-inline">q_T^{m}</code> lies strictly between <code class="language-math math-inline">0</code> and <code class="language-math math-inline">1</code>, so each factor <code class="language-math math-inline">1 - q_T^{m}</code> is positive and <code class="language-math math-inline">\Delta_M(q_T)</code> is a product of positive terms; each summand <code class="language-math math-inline">240\,m^3 q_T^{m}</code> of <code class="language-math math-inline">E_{4,M}</code> is positive, so <code class="language-math math-inline">E_{4,M}(q_T) \ge 1 > 0</code>.</p>
+<p><em>The colour curve.</em> Expanding gives <code class="language-math math-inline">32\,P_4(s) = (8s^2 + 2s - 5)^2 + 3(2s - 1)^2 + 36 \ge 36</code>, so <code class="language-math math-inline">P_4(s) > 0</code> for every <code class="language-math math-inline">s</code>. For the discriminant,</p>
+<pre><code class="language-math math-display">  2N_{12}(s) \;=\; 2\,(4s^6 + 3s^5 - 9s^4 - 2s^3 + 9s^2 + 3s - 4)^2 \;+\; s^2(s^2 - 1)^2\bigl((2s^2 - 1)^2 + 3\bigr).</code></pre>
+<p>The second term is positive unless <code class="language-math math-inline">s = 0</code> or <code class="language-math math-inline">s^2 = 1</code>. At <code class="language-math math-inline">s = 0</code> the inner sextic is <code class="language-math math-inline">-4</code>; at <code class="language-math math-inline">s^2 = 1</code> its even part <code class="language-math math-inline">4s^6 - 9s^4 + 9s^2 - 4</code> vanishes and its odd part is <code class="language-math math-inline">4s</code>; in both cases the first term is <code class="language-math math-inline">32</code>. So <code class="language-math math-inline">N_{12}(s) > 0</code> everywhere.</p>
+<p>In each case the left side of the cleared equation is positive and the right side negative, which rules out equality.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/split-tate-colour-curve-negative-j-disjointness-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/split-tate-colour-curve-negative-j-disjointness-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:split-tate-colour-curve-negative-j-disjointness</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of real split-nome Tate curves and the colour spectral curve are disjoint from every negative rational $j$-invariant</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-split-tate-colour-curve-negative-j-disjointness</dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.split_tate_and_colour_curve_disjoint_from_negative_rational_j</dd>
+<dt>text</dt><dd>split-tate-colour-curve-negative-j-disjointness-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

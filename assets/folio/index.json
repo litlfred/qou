@@ -6716,8 +6716,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/balanced-writhe-neutral-state-low-strands.jsonld",
-          "bytes": 1271,
-          "size": "1.2 KB"
+          "bytes": 1103,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/balanced-writhe-neutral-state-low-strands.lean",
@@ -6726,13 +6726,13 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/balanced-writhe-neutral-state-low-strands.md",
-          "bytes": 1490,
-          "size": "1.5 KB"
+          "bytes": 1609,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/balanced-writhe-neutral-state-low-strands.ts",
-          "bytes": 2008,
-          "size": "2.0 KB"
+          "bytes": 2417,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/bar-even-vertex-conjugate-mass.jsonld",
@@ -7776,33 +7776,33 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/higgs-plancherel-and-spectral-quartic-proof.jsonld",
-          "bytes": 709,
-          "size": "709 B"
+          "bytes": 730,
+          "size": "730 B"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/higgs-plancherel-and-spectral-quartic-proof.md",
-          "bytes": 2063,
-          "size": "2.0 KB"
+          "bytes": 1911,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/higgs-plancherel-and-spectral-quartic-proof.ts",
-          "bytes": 312,
-          "size": "312 B"
+          "bytes": 333,
+          "size": "333 B"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/higgs-plancherel-and-spectral-quartic.jsonld",
-          "bytes": 1445,
+          "bytes": 1479,
           "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/higgs-plancherel-and-spectral-quartic.md",
-          "bytes": 3009,
-          "size": "2.9 KB"
+          "bytes": 2566,
+          "size": "2.5 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/higgs-plancherel-and-spectral-quartic.ts",
-          "bytes": 2142,
-          "size": "2.1 KB"
+          "bytes": 2672,
+          "size": "2.6 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/higgs-torus-link-choice-scope.jsonld",
@@ -28261,8 +28261,8 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/eightfold-way.ts",
-          "bytes": 9439,
-          "size": "9.2 KB"
+          "bytes": 10065,
+          "size": "9.8 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/fano-symmetries-lift-to-octonions-proof.jsonld",
@@ -28346,8 +28346,8 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/flavor-dictionary-open-problems-intro.md",
-          "bytes": 3062,
-          "size": "3.0 KB"
+          "bytes": 3209,
+          "size": "3.1 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/flavor-dictionary-open-problems-intro.ts",
@@ -28566,43 +28566,43 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes-proof.jsonld",
-          "bytes": 1223,
-          "size": "1.2 KB"
+          "bytes": 1027,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes-proof.md",
-          "bytes": 4932,
-          "size": "4.8 KB"
+          "bytes": 405,
+          "size": "405 B"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes-proof.ts",
-          "bytes": 1591,
-          "size": "1.6 KB"
+          "bytes": 1437,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes-scope.jsonld",
-          "bytes": 1364,
-          "size": "1.3 KB"
+          "bytes": 1642,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes-scope.md",
-          "bytes": 2552,
-          "size": "2.5 KB"
+          "bytes": 2645,
+          "size": "2.6 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes-scope.ts",
-          "bytes": 1244,
-          "size": "1.2 KB"
+          "bytes": 1396,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes.jsonld",
-          "bytes": 1862,
-          "size": "1.8 KB"
+          "bytes": 1309,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes.md",
-          "bytes": 4601,
-          "size": "4.5 KB"
+          "bytes": 1096,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes.qa.json",
@@ -28611,8 +28611,8 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes.ts",
-          "bytes": 3494,
-          "size": "3.4 KB"
+          "bytes": 3857,
+          "size": "3.8 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/knot-holonomy-ambient-involution-scope.jsonld",
@@ -29190,6 +29190,66 @@
           "size": "1.8 KB"
         },
         {
+          "path": "quantum-observable-universe/eightfold-way/palindromic-companion-slope-realizations-proof.jsonld",
+          "bytes": 975,
+          "size": "975 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/palindromic-companion-slope-realizations-proof.md",
+          "bytes": 1223,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/palindromic-companion-slope-realizations-proof.ts",
+          "bytes": 619,
+          "size": "619 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/palindromic-companion-slope-realizations.jsonld",
+          "bytes": 1319,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/palindromic-companion-slope-realizations.md",
+          "bytes": 977,
+          "size": "977 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/palindromic-companion-slope-realizations.ts",
+          "bytes": 1028,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/patch-variation-obstruction-aether-extension-proof.jsonld",
+          "bytes": 933,
+          "size": "933 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/patch-variation-obstruction-aether-extension-proof.md",
+          "bytes": 918,
+          "size": "918 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/patch-variation-obstruction-aether-extension-proof.ts",
+          "bytes": 619,
+          "size": "619 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/patch-variation-obstruction-aether-extension.jsonld",
+          "bytes": 1226,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/patch-variation-obstruction-aether-extension.md",
+          "bytes": 804,
+          "size": "804 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/patch-variation-obstruction-aether-extension.ts",
+          "bytes": 994,
+          "size": "994 B"
+        },
+        {
           "path": "quantum-observable-universe/eightfold-way/primitive-braid-rep-conductor-seven-proof.jsonld",
           "bytes": 682,
           "size": "682 B"
@@ -29295,6 +29355,36 @@
           "size": "5.3 KB"
         },
         {
+          "path": "quantum-observable-universe/eightfold-way/rank3-companion-cayley-hamilton-proof.jsonld",
+          "bytes": 817,
+          "size": "817 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/rank3-companion-cayley-hamilton-proof.md",
+          "bytes": 707,
+          "size": "707 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/rank3-companion-cayley-hamilton-proof.ts",
+          "bytes": 516,
+          "size": "516 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/rank3-companion-cayley-hamilton.jsonld",
+          "bytes": 1026,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/rank3-companion-cayley-hamilton.md",
+          "bytes": 695,
+          "size": "695 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/rank3-companion-cayley-hamilton.ts",
+          "bytes": 870,
+          "size": "870 B"
+        },
+        {
           "path": "quantum-observable-universe/eightfold-way/rendered/color-su3-from-g2-0.svg",
           "bytes": 19387,
           "size": "18.9 KB"
@@ -29313,6 +29403,36 @@
           "path": "quantum-observable-universe/eightfold-way/rendered/dictionary-flavor-layer-0.svg.hash",
           "bytes": 12,
           "size": "12 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/rsz-three-slope-splitting-proof.jsonld",
+          "bytes": 822,
+          "size": "822 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/rsz-three-slope-splitting-proof.md",
+          "bytes": 463,
+          "size": "463 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/rsz-three-slope-splitting-proof.ts",
+          "bytes": 527,
+          "size": "527 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/rsz-three-slope-splitting.jsonld",
+          "bytes": 1087,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/rsz-three-slope-splitting.md",
+          "bytes": 586,
+          "size": "586 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/rsz-three-slope-splitting.ts",
+          "bytes": 922,
+          "size": "922 B"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/schur-weyl-eightfold-proof.jsonld",
@@ -29455,6 +29575,36 @@
           "size": "2.6 KB"
         },
         {
+          "path": "quantum-observable-universe/eightfold-way/split-tate-colour-curve-negative-j-disjointness-proof.jsonld",
+          "bytes": 915,
+          "size": "915 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/split-tate-colour-curve-negative-j-disjointness-proof.md",
+          "bytes": 1383,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/split-tate-colour-curve-negative-j-disjointness-proof.ts",
+          "bytes": 598,
+          "size": "598 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/split-tate-colour-curve-negative-j-disjointness.jsonld",
+          "bytes": 1258,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/split-tate-colour-curve-negative-j-disjointness.md",
+          "bytes": 1229,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/split-tate-colour-curve-negative-j-disjointness.ts",
+          "bytes": 999,
+          "size": "999 B"
+        },
+        {
           "path": "quantum-observable-universe/eightfold-way/strange-down-ratio-no-word-proof.jsonld",
           "bytes": 709,
           "size": "709 B"
@@ -29536,13 +29686,13 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/su2-level-four-conformal-embedding.md",
-          "bytes": 1324,
-          "size": "1.3 KB"
+          "bytes": 1578,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/su2-level-four-conformal-embedding.ts",
-          "bytes": 992,
-          "size": "992 B"
+          "bytes": 1655,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/su2-level-four-local-modules-proof.jsonld",
@@ -29663,6 +29813,36 @@
           "path": "quantum-observable-universe/eightfold-way/u-spin-coleman-glashow.ts",
           "bytes": 3586,
           "size": "3.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/unipotent-stokes-commutant-dichotomy-proof.jsonld",
+          "bytes": 862,
+          "size": "862 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/unipotent-stokes-commutant-dichotomy-proof.md",
+          "bytes": 916,
+          "size": "916 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/unipotent-stokes-commutant-dichotomy-proof.ts",
+          "bytes": 556,
+          "size": "556 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/unipotent-stokes-commutant-dichotomy.jsonld",
+          "bytes": 1133,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/unipotent-stokes-commutant-dichotomy.md",
+          "bytes": 690,
+          "size": "690 B"
+        },
+        {
+          "path": "quantum-observable-universe/eightfold-way/unipotent-stokes-commutant-dichotomy.ts",
+          "bytes": 942,
+          "size": "942 B"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/uqsl3-colour-casimir-proof.jsonld",
@@ -30396,13 +30576,13 @@
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/half-twist-dihedral-framing-and-pion-sphere-ladder.md",
-          "bytes": 4556,
-          "size": "4.4 KB"
+          "bytes": 4657,
+          "size": "4.5 KB"
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/half-twist-dihedral-framing-and-pion-sphere-ladder.ts",
-          "bytes": 1994,
-          "size": "1.9 KB"
+          "bytes": 2327,
+          "size": "2.3 KB"
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/helicity-asymptotic-linking-proof.jsonld",
@@ -207091,18 +207271,18 @@
         },
         {
           "path": "quantum-observable-universe/mass-archimedean-realisation/cyclotomic-orbit-sum-all-depths.jsonld",
-          "bytes": 1143,
+          "bytes": 1138,
           "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/mass-archimedean-realisation/cyclotomic-orbit-sum-all-depths.md",
-          "bytes": 263,
-          "size": "263 B"
+          "bytes": 1407,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/mass-archimedean-realisation/cyclotomic-orbit-sum-all-depths.ts",
-          "bytes": 1827,
-          "size": "1.8 KB"
+          "bytes": 2291,
+          "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/mass-archimedean-realisation/cyclotomic-principal-part.jsonld",
@@ -215556,8 +215736,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/chirality-dual-space-derivation.ts",
-          "bytes": 697,
-          "size": "697 B"
+          "bytes": 1193,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/chirality-period-pairing.jsonld",
@@ -221966,18 +222146,18 @@
         },
         {
           "path": "quantum-observable-universe/mass-habiro-plancherel/graded-trace-residue-vanishing.jsonld",
-          "bytes": 912,
-          "size": "912 B"
+          "bytes": 829,
+          "size": "829 B"
         },
         {
           "path": "quantum-observable-universe/mass-habiro-plancherel/graded-trace-residue-vanishing.md",
-          "bytes": 906,
-          "size": "906 B"
+          "bytes": 1012,
+          "size": "1012 B"
         },
         {
           "path": "quantum-observable-universe/mass-habiro-plancherel/graded-trace-residue-vanishing.ts",
-          "bytes": 1188,
-          "size": "1.2 KB"
+          "bytes": 1615,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/mass-habiro-plancherel/gram-matrix-spectral-connection.jsonld",
@@ -224891,13 +225071,13 @@
         },
         {
           "path": "quantum-observable-universe/mass-habiro-plancherel/torus-knot-delta-q-writhe.md",
-          "bytes": 1466,
-          "size": "1.4 KB"
+          "bytes": 1695,
+          "size": "1.7 KB"
         },
         {
           "path": "quantum-observable-universe/mass-habiro-plancherel/torus-knot-delta-q-writhe.ts",
-          "bytes": 1343,
-          "size": "1.3 KB"
+          "bytes": 1794,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/mass-habiro-plancherel/torus-knot-top-channel-decoration-remark.jsonld",
@@ -233271,13 +233451,13 @@
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/two-vortex-channel-algebra.md",
-          "bytes": 1492,
-          "size": "1.5 KB"
+          "bytes": 1326,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/two-vortex-channel-algebra.ts",
-          "bytes": 2447,
-          "size": "2.4 KB"
+          "bytes": 2991,
+          "size": "2.9 KB"
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/viscosity-half-not-forced-proof.jsonld",
@@ -236466,8 +236646,8 @@
         },
         {
           "path": "quantum-observable-universe/notation/definition-index.md",
-          "bytes": 876506,
-          "size": "856.0 KB"
+          "bytes": 876478,
+          "size": "855.9 KB"
         },
         {
           "path": "quantum-observable-universe/notation/definition-index.ts",
@@ -245856,8 +246036,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/shell-closure-stability.ts",
-          "bytes": 3297,
-          "size": "3.2 KB"
+          "bytes": 3872,
+          "size": "3.8 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/shell-closure-tight-blocks.jsonld",
@@ -251911,8 +252091,8 @@
         },
         {
           "path": "quantum-observable-universe/observations/quartet-weight-not-port-share.ts",
-          "bytes": 778,
-          "size": "778 B"
+          "bytes": 1284,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/observations/qvalue-observation-table-data.jsonld",
