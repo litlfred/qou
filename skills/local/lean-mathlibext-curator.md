@@ -132,8 +132,10 @@ thematic areas. add LCC as secondary hierarchy. Support multiple."*
      builds the pinned commit's oleans for `lean`-direct
      (`lean -DautoImplicit=false -s 65536`); it needs the Mathlib oleans of
      the same toolchain (`lake-cache/mathlib-v4-35-0` for Lean 4.35).
-   - **Licence**: the files come from qou under CC BY 4.0; contributing one to
-     upstream Mathlib needs its author to release it under Apache 2.0.
+   - **Licence**: in the fork every file is Apache 2.0, the same licence as
+     Mathlib (owner choice 2026-12-29, litlfred/mathlib4#42); the qou copy keeps
+     the licence stated there. The batch script rewrites CC BY and MIT header
+     lines to the fork's form when it copies a file.
 
    Tracker: issue #21316, epic `qou-tcvs`; placement plan
    `docs/coordination/lean-placement-plan.json`.
@@ -152,10 +154,30 @@ thematic areas. add LCC as secondary hierarchy. Support multiple."*
    The check is `python3 scripts/mathlib-contrib-naming-audit.py`
    (`MATHLIB_CONTRIB_SRC=<fork>/MathlibContrib` to point at a checkout). Its
    baseline `docs/audits/mathlib-contrib-naming-baseline.json` only drains:
-   `--check` fails on a new finding. Names for a batch are proposed by
-   `python3 scripts/mathlib-contrib-tidy-names.py <fork>/MathlibContrib map.json`;
-   the move is `git mv` in the fork plus an import rewrite there and in the qou
-   shims. Declarations keep their namespaces; renaming them is a separate change.
+   `--check` fails on a new finding. Declarations keep their namespaces;
+   renaming them is a separate change.
+
+   **A batch, end to end** (batches of about 1,000, one owner approval each):
+   1. `python3 scripts/lean-placement-plan.py --write` on current qou main.
+   2. `python3 scripts/mathlib-contrib-batch.py --fork <mathlib4 checkout>
+      --names batch.json` (`--dry-run` lists the selection first). It takes the
+      next modules in dependency order, copies them into the fork, names them
+      with `mathlib-contrib-tidy-names.py --only <batch>`, writes the qou shims
+      and regenerates the fork's root import list. Only the file header counts
+      as imports: an indented `import` inside a docstring is text.
+   3. Regenerate the plan again (the batch script has already recorded the analytic
+      definitions of moved `QOU/Transcendental/` modules for the per-theorem
+      strangler), then build every fork module plus the root
+      with lean-direct, and compile every qou shim against that build.
+   4. One fork PR and one qou PR (re-pin `mathlibContrib` in the paper
+      lakefile and both manifests); run `scripts/kg-update-check.sh --check`,
+      `scripts/paper-preflight.sh` and the strangler diff; then ask the owner.
+
+   **The tidy script is not idempotent over the whole package**: a second
+   whole-package pass still proposes moves, because topic weights shift as
+   the package grows. Run it whole-package never again; batches use `--only`,
+   which keeps every other name fixed and suffixes a clashing new name with
+   its origin marker (`Analytic`).
 7. **No file moves follow from this section by themselves.** Moving modules
    is a refactor of the paper's Lean and waits for the owner's go-ahead
    (`ask-owner-before-changing`).

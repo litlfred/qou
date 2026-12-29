@@ -1,22 +1,9 @@
-import Mathlib.Analysis.Complex.Basic
+import MathlibContrib.ArithmeticGeometry.WeilForm.DistReflect
 
 /-!
-# Reflection in the critical line: distances
+# `QOU.Transcendental.MathlibExt.WeilForm.DistReflect` (import shim)
 
-Step of Weil's criterion, `QOU.Transcendental.Zeta.WeilPositivity.RhIffWeilPositivity`.
-
-Archimedean step: T3 dist_reflect
+This module moved to `MathlibContrib.ArithmeticGeometry.WeilForm.DistReflect` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.WeilForm.DistReflect` lines keep working.
 -/
-
-set_option autoImplicit false
-
-namespace WeilForm
-
-open Complex ComplexConjugate
-
-/-- Reflection in the line `Re s = 1/2` preserves the distance to `1/2`. -/
-theorem dist_reflect (ρ : ℂ) : ‖(1 - conj ρ) - 1 / 2‖ = ‖ρ - 1 / 2‖ := by
-  rw [show (1 - conj ρ) - 1 / 2 = -conj (ρ - 1 / 2) by
-    simp only [map_sub, map_div₀, map_one, map_ofNat]; ring, norm_neg, norm_conj]
-
-end WeilForm
