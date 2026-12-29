@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.Nuclear.QuasiSpinSeniorityStaggering.quasi_spin_pairing_gap_package",
   },
   uses: ["lem:quasi-spin-seniority-energy"],
-  cites: ["racah1943", "kerman1961", "bohr-mottelson-pines1958",
+  cites: ["racah1943", "kerman1961",
     "bohr-mottelson1969",
   ],
   tags: ["pairing", "seniority", "quasi-spin", "odd-even", "ring-first"],

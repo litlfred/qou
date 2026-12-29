@@ -23,6 +23,10 @@
   "examples": [
     "papers/quantum-observable-universe/blocks/rem-adjoint-trace"
   ],
+  "cites": [
+    "references/leitnerpawloski2004",
+    "references/kassel1995"
+  ],
   "tags": [
     "basis",
     "intertwiner",

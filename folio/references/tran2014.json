@@ -10,7 +10,7 @@
     "sections": 15,
     "arxiv": "1404.0331v1"
   },
-  "type": "article",
+  "type": "article-journal",
   "title": "The strong AJ conjecture for cables of torus knots",
   "author": [
     {
@@ -19,5 +19,17 @@
     }
   ],
   "URL": "https://arxiv.org/abs/1404.0331",
-  "note": "PDF library/arxiv-1404.0331v1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  "note": "PDF library/arxiv-1404.0331v1/ (arXiv preprint, 2014). Published in J. Knot Theory Ramifications 24(14), 1550072 (2015); verified 2026-12-29 against Crossref DOI 10.1142/S0218216515500728.",
+  "container-title": "Journal of Knot Theory and Its Ramifications",
+  "volume": "24",
+  "issue": "14",
+  "page": "1550072",
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "DOI": "10.1142/S0218216515500728"
 }
