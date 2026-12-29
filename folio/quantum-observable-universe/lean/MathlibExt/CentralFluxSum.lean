@@ -43,7 +43,7 @@ theorem sum_eq_zero_of_const (G : ι → ZMod p → K) (χ : ZMod p → K) (hχ 
     intro a
     refine (Fintype.sum_equiv (Equiv.addRight (Pi.single i a)) _ _ fun k => ?_).symm
     simp only [Equiv.coe_addRight, Pi.add_apply, sum_add_distrib, sum_pi_single', mem_univ,
-      if_true]
+      ite_true]
     congr 1
     refine prod_congr rfl fun j _ => ?_
     by_cases h : j = i
@@ -87,7 +87,7 @@ theorem sum_sub_const (F : ι → ZMod p → K) (m : ι → K) (χ : ZMod p → 
       rw [← mul_prod_erase univ _ (mem_univ i), ← mul_prod_erase univ _ (mem_univ i),
         ← mul_prod_erase univ (fun j => F j (k j) - if j ∈ s then m j else 0)
           (mem_univ i), prod_congr rfl hr, prod_congr rfl hr']
-      simp only [mem_insert_self, if_true, hi, if_false]
+      simp only [mem_insert_self, ite_true, hi, ite_false]
       ring
   simpa using key univ
 
@@ -106,7 +106,7 @@ theorem flux_sum_le (F : ι → ZMod p → K) (χ : ZMod p → K) {δ D : K}
   have hle : ∑ k : ι → ZMod p, ∏ j, (F j (k j) - F j (v j)) ≤
       (1 - δ) ^ Fintype.card ι * ∑ k : ι → ZMod p, ∏ j, F j (k j) := by
     rw [hsum fun j a => F j a - F j (v j), hsum, ← card_univ, ← prod_const, ← prod_mul_distrib]
-    refine prod_le_prod (fun j _ => sum_nonneg fun a _ => sub_nonneg.2 (hv j a)) fun j _ => ?_
+    refine prod_le_prod₀ (fun j _ => sum_nonneg fun a _ => sub_nonneg.2 (hv j a)) fun j _ => ?_
     have := sum_le_sum fun a (_ : a ∈ univ) => hδ j a (v j)
     rw [← mul_sum] at this
     rw [sum_sub_distrib]
@@ -172,7 +172,7 @@ theorem flux_area_bound {cell : Q → Option ι} {I : 𝒜 →+ K} {ev : X → �
     refine (mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one h.δ_nonneg h.δ_le_one (hn i))
       (prod_nonneg fun q _ => h.f_nonneg x q v)).trans ?_
     rw [← prod_const, ← prod_mul_distrib]
-    exact prod_le_prod (fun q _ => mul_nonneg h.δ_nonneg (h.f_nonneg x q v))
+    exact prod_le_prod₀ (fun q _ => mul_nonneg h.δ_nonneg (h.f_nonneg x q v))
       fun q _ => h.f_change x q v v'
   set B : K := D * (1 - δ ^ n) ^ Fintype.card ι with hB
   have hpt : ∀ x, |∑ k : ι → ZMod p, ev x (τ k ((∏ q, w q) * W))| ≤
