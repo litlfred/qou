@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-29T17:12:18Z",
+  "prov:generatedAtTime": "2026-12-29T17:41:22Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,57 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-completeness-remark-2026-12-29/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-completeness-remark-2026-12-29/_build-record.json"
+      },
+      "slug": "claude-completeness-remark-2026-12-29",
+      "branch": "claude/completeness-remark-2026-12-29",
+      "commit": "7880d14574cb49ecbcb543a6e51330c040b66147",
+      "builtAt": "2026-12-29T17:32:51Z",
+      "newPages": 72,
+      "pr": 21558,
+      "title": "What a new observation would change, given the three strands"
+    },
+    {
+      "@id": "./claude-degree-at-most-three-2026-12-29/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-degree-at-most-three-2026-12-29/_build-record.json"
+      },
+      "slug": "claude-degree-at-most-three-2026-12-29",
+      "branch": "claude/degree-at-most-three-2026-12-29",
+      "commit": "67dd683f9c2c531bb67958be5de54a185091e4ab",
+      "builtAt": "2026-12-29T17:31:14Z",
+      "newPages": 17,
+      "pr": 21546,
+      "title": "A volume form's first derivatives bound its degree by three"
+    },
+    {
+      "@id": "./claude-widen-credits-2026-12-29/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-widen-credits-2026-12-29/_build-record.json"
+      },
+      "slug": "claude-widen-credits-2026-12-29",
+      "branch": "claude/widen-credits-2026-12-29",
+      "commit": "7bed96edf955c1f5fff95c75e7c4cae42054bb1d",
+      "builtAt": "2026-12-29T17:23:46Z",
+      "newPages": 133,
+      "pr": 21555,
+      "title": "Credit people who did the same work: 40 names and notes, all volumes"
+    },
     {
       "@id": "./claude-term-completeness-by-sector-2026-12-29/",
       "@type": [
@@ -86,23 +137,6 @@
       "newPages": 35,
       "pr": 21547,
       "title": "Time difference: a product rule with the commutator, and related work"
-    },
-    {
-      "@id": "./claude-degree-at-most-three-2026-12-29/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-degree-at-most-three-2026-12-29/_build-record.json"
-      },
-      "slug": "claude-degree-at-most-three-2026-12-29",
-      "branch": "claude/degree-at-most-three-2026-12-29",
-      "commit": "4ce6196ead5d6511955eeb71e62e9c312a18197f",
-      "builtAt": "2026-12-29T16:02:12Z",
-      "newPages": 8,
-      "pr": 21546,
-      "title": "A volume form's first derivatives bound its degree by three"
     },
     {
       "@id": "./claude-isospin-from-three-strands-2026-12-29/",

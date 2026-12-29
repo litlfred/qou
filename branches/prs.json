@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T17:12:18Z",
- "generatedBy": "preview-index.yml run 52571391311",
+ "generatedAt": "2026-12-29T17:41:22Z",
+ "generatedBy": "preview-index.yml run 52577105117",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,21 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-completeness-remark-2026-12-29": {
+   "commit": "7880d14574cb49ecbcb543a6e51330c040b66147",
+   "builtAt": "2026-12-29T17:32:51Z",
+   "newPages": 72
+  },
+  "claude-degree-at-most-three-2026-12-29": {
+   "commit": "67dd683f9c2c531bb67958be5de54a185091e4ab",
+   "builtAt": "2026-12-29T17:31:14Z",
+   "newPages": 17
+  },
+  "claude-widen-credits-2026-12-29": {
+   "commit": "7bed96edf955c1f5fff95c75e7c4cae42054bb1d",
+   "builtAt": "2026-12-29T17:23:46Z",
+   "newPages": 133
+  },
   "claude-term-completeness-by-sector-2026-12-29": {
    "commit": "e75a3dfa440495d46bd161ebd65c2829d30caf97",
    "builtAt": "2026-12-29T16:51:37Z",
@@ -26,11 +41,6 @@
    "commit": "ef50d6de4d7bd6b491fa79a8dd1828ba0f958086",
    "builtAt": "2026-12-29T16:26:37Z",
    "newPages": 35
-  },
-  "claude-degree-at-most-three-2026-12-29": {
-   "commit": "4ce6196ead5d6511955eeb71e62e9c312a18197f",
-   "builtAt": "2026-12-29T16:02:12Z",
-   "newPages": 8
   },
   "claude-isospin-from-three-strands-2026-12-29": {
    "commit": "809406bd736f356920bda7d7707547b34d1f3b62",
@@ -135,31 +145,48 @@
  },
  "prs": [
   {
-   "number": 21524,
-   "title": "Citation audit: QOU and Speculations papers (qou-au9r)",
-   "stage": "draft",
-   "labels": [],
-   "head": "6fd093fcbef45dbedc37970f8d7184440912ed07",
-   "branch": "claude/citation-audit-1798537797",
-   "updatedAt": "2026-12-29T17:11:01Z",
-   "createdAt": "2026-12-29T09:51:03Z",
+   "number": 21565,
+   "title": "Correct the neutrino pages: squared splitting ratio, neutrino-side 1/3 column, JUNO comparison",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "c9fc45ea22e64381698fcad85e8004b137b64e71",
+   "branch": "claude/neutrino-page-errors-2026-12-29",
+   "updatedAt": "2026-12-29T17:30:09Z",
+   "createdAt": "2026-12-29T17:27:34Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXpgmgSzZ3qTmyTuZkfY4Nm"
+   }
   },
   {
    "number": 21563,
    "title": "beans: qou-nurv, critical review of the neutrino probes",
    "stage": "ready",
    "labels": [],
-   "head": "71bd900347a684c53ea5a133ebb2e5e22fb1bc06",
+   "head": "d5138f8683e0a966cb1b672bc6e46e319c9bb6ed",
    "branch": "claude/bean-neutrino-probe-review-2026-12-29",
-   "updatedAt": "2026-12-29T17:10:04Z",
+   "updatedAt": "2026-12-29T17:27:54Z",
    "createdAt": "2026-12-29T17:07:41Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXpgmgSzZ3qTmyTuZkfY4Nm"
    }
+  },
+  {
+   "number": 21524,
+   "title": "Citation audit: QOU and Speculations papers (qou-au9r)",
+   "stage": "draft",
+   "labels": [],
+   "head": "e86a48766f5dd2dbc57d22dfb30e557f484a647d",
+   "branch": "claude/citation-audit-1798537797",
+   "updatedAt": "2026-12-29T17:20:19Z",
+   "createdAt": "2026-12-29T09:51:03Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 21560,
@@ -200,7 +227,8 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBpNrDZwCVh1qC6r6aq4bo6"
-   }
+   },
+   "preview": "claude-widen-credits-2026-12-29"
   },
   {
    "number": 21559,
@@ -235,7 +263,8 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9zo8nCuSmv9YRBGzz3cYTC"
-   }
+   },
+   "preview": "claude-completeness-remark-2026-12-29"
   },
   {
    "number": 21557,
