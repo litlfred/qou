@@ -152,6 +152,8 @@ export default chapter({
       blocks: [
         "archimedean-condition-leptons-intro",
         "chirality-trefoil",
+        "descartes-rho3-faithful",
+        "descartes-rho3-faithful-proof",
         "descartes-braid-structure",
         "descartes-braid-structure-proof",
         "descartes-knot-eigenbasis",
