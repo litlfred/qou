@@ -71,6 +71,22 @@
         },
         "reviewed_tree": "fd489c4b81e2e7d19c009230d69197a47c55deef",
         "evidence": "Review of the change by the authoring thread, 2026-12-29 (not independent). The earlier review covers the statement; since then only the comment on the example changed (weight model). The statement and its Lean are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "b4e8ca27e699",
+          "ts": "e182fa1a5c7f",
+          "lean": "a3f392b6c09b",
+          "lean_statement": "96655df5a6ce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "761491dc39490442b3deb19891c0f3d6d2b5e278",
+        "evidence": "Carried over, not a fresh review. The pass by agent:authoring-thread-delta (md 459d4fbb8f87) stands: since then only notation changed, the empty strand to \\emptystrand and the unknot to \\unknot. A script checked that the text is otherwise identical after normalising those symbols. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29 13:44Z."
       }
     ]
   }
