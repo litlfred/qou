@@ -259,6 +259,8 @@ export default chapter({
         "sm-many-body-terms-proof",
         "sm-grid-terms",
         "sm-grid-terms-proof",
+        "sm-isospin-from-strands",
+        "sm-isospin-from-strands-proof",
         "sm-term-completeness-by-formula",
       ],
     }),
