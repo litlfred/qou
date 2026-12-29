@@ -24,7 +24,7 @@ parent: qou-x2v3
 - Lean since then: `StrandDimension`, `StrandDuality`, `ExteriorStatesOfASum`, `HiddenCharge`, `RegularRank` (all in `MathlibExt/`, standard axioms).
 
 **Open.**
-1. Follow-up PR #21599, ready: no field use in `ExactChain`, `VolumeFormChain`, `VolumeFormGrowth`; the three exceptions are deleted.
+1. (Done) Follow-up PR #21599, merged 2026-12-29 20:13Z: no field use in `ExactChain`, `VolumeFormChain`, `VolumeFormGrowth`; the three exceptions are deleted.
 2. The general form of item 4 of `prop:fundamental-strand-degree` (any non-degenerate coform on two letters) is cited, not proved in Lean.
 3. Volume duality between levels i and k - i for 1 < i < k - 1 (first case k = 4).
 4. n = k for k >= 4 without a two-eigenvalue crossing: not known here.
