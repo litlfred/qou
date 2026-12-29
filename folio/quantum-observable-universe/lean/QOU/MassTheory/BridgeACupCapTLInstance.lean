@@ -1,6 +1,9 @@
 import QOU.MassTheory.BridgeACupCapTL
 import HeckeTemperleyLieb.TLRectBraided
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The cup-cap TL theorem applied to the Temperley–Lieb category
 
@@ -47,14 +50,16 @@ theorem tl_cupCap : cupCap (obj δ 1) = Uh (δ := δ) 2 0 (by omega) := by
 
 /-- On three strands the first cup-cap is `U₀` and the second is `U₁`. -/
 theorem tl_E0 :
-    cupCapNE (obj δ 1) 1 0 = Uh (δ := δ) 3 0 (by omega) := by
+    cupCapNE (obj δ 1) 1 0 = End.of (Uh (δ := δ) 3 0 (by omega)) := by
+  refine congrArg End.of (?_ : cupCapN (obj δ 1) 1 0 = _)
   show (α_ (obj δ 1) (obj δ 1) (obj δ 1)).inv ≫ cupCap (obj δ 1) ▷ obj δ 1 ≫
     (α_ (obj δ 1) (obj δ 1) (obj δ 1)).hom = _
   rw [assoc_one_inv, assoc_one_hom, tl_cupCap, ← Uh_succ (N := 2) (i := 0) (by omega)]
   erw [Category.id_comp, Category.comp_id]
 
 theorem tl_E1 :
-    cupCapNE (obj δ 1) 1 1 = Uh (δ := δ) 3 1 (by omega) := by
+    cupCapNE (obj δ 1) 1 1 = End.of (Uh (δ := δ) 3 1 (by omega)) := by
+  refine congrArg End.of (?_ : cupCapN (obj δ 1) 1 1 = _)
   show obj δ 1 ◁ cupCap (obj δ 1) = _
   rw [Uh_eq_wl 1]
   rfl
@@ -64,10 +69,9 @@ theorem tl_faithful (k : K) :
     k • (cupCapNE (obj δ 1) 1 0 - cupCapNE (obj δ 1) 1 (0 + 1)) = 0 → k = 0 := by
   intro h
   rw [tl_E0, tl_E1] at h
-  have h0 := congrFun h (U 3 0 (by omega))
+  have h0 := congrFun (congrArg End.asHom h) (U 3 0 (by omega))
   have hne : U 3 0 (by omega) ≠ U 3 1 (by omega) := fun he => by
     have := congrArg (fun d => d.w) he
-    simp only at this
     revert this; decide
   change k * ((dg (δ := δ) (U 3 0 (by omega))) (U 3 0 (by omega)) -
     (dg (δ := δ) (U 3 1 (by omega))) (U 3 0 (by omega))) = 0 at h0
@@ -83,8 +87,9 @@ theorem tl_skein :
     letI := kaufBraided A hδ
     braidEnd (obj δ 1) = (A : K) • 1 + ((A⁻¹ : Kˣ) : K) • cupCapE (obj δ 1) := by
   letI := kaufBraided A hδ
-  show (β_ (obj δ 1) (obj δ 1)).hom = _
-  rw [kaufBraided_one_one, kauf, show cupCapE (obj δ 1) = Uh (δ := δ) 2 0 (by omega) from tl_cupCap]
+  show End.of (β_ (obj δ 1) (obj δ 1)).hom = _
+  rw [kaufBraided_one_one, kauf,
+    show cupCapE (obj δ 1) = End.of (Uh (δ := δ) 2 0 (by omega)) from congrArg End.of tl_cupCap]
   rfl
 
 /-- **The hypotheses of `loopValue_cupCap` hold in the TL category**, and it returns the

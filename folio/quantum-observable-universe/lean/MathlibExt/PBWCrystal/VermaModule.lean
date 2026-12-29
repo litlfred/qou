@@ -529,7 +529,8 @@ theorem isUq_gV (hC : Laced C) : IsUq (A := Module.End K (UqMinus C q)) C q r (g
   se := serre_eV r hC
   sf i j h := by
     have := congrArg (Algebra.lmul K U) (UqMinus.serre C q h)
-    simpa only [serreElt, QuantumWeight.serre, map_sum, map_smul, map_mul, map_pow, map_zero] using this
+    simp only [serreElt, QuantumWeight.serre, map_sum, map_smul, map_mul, map_pow, map_zero] at this
+    exact this
 
 variable (q) in
 /-- The Verma module. -/

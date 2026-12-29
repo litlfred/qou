@@ -22,7 +22,7 @@ theorem coef2_comp_mul {f : ℂ → ℂ} (c : ℂ) (hf : AnalyticAt ℂ f 0) :
       coef2 (fun s => f (c * s)) = c ^ 2 * coef2 f := by
   have d : ∀ s : ℂ, HasDerivAt (fun s => c * s) c s := fun s => by simpa using (hasDerivAt_id s).const_mul c
   have a : ∀ {g : ℂ → ℂ}, AnalyticAt ℂ g 0 → AnalyticAt ℂ (fun s => g (c * s)) 0 := fun h =>
-    AnalyticAt.comp' (by simpa using h) (analyticAt_const.fun_mul analyticAt_id)
+    AnalyticAt.fun_comp (by simpa using h) (analyticAt_const.fun_mul analyticAt_id)
   have t : Tendsto (fun s : ℂ => c * s) (𝓝 0) (𝓝 0) := by
     have : ContinuousAt (fun s : ℂ => c * s) 0 := by fun_prop
     simpa [ContinuousAt] using this

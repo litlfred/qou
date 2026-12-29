@@ -32,7 +32,7 @@ lemma volume_image_le' : ∃ D : ℝ≥0∞, D ≠ ⊤ ∧ ∀ (f : KhesinCorrec
     simpa using this
   rw [h3] at h2
   have h5 : volume s' = volume s := (PiLp.volume_preserving_toLp (Fin 3)).measure_preimage_emb
-    (EuclideanSpace.measurableEquiv (Fin 3)).symm.measurableEmbedding s
+    (MeasurableEquiv.toLp 2 (Fin 3 → ℝ)).measurableEmbedding s
   have h6 : (fun x : R3 => f (WithLp.toLp 2 x)) '' s' = f '' s := by
     ext y
     constructor

@@ -261,7 +261,7 @@ theorem exists_good {S : Subring K} (hS : AtZero S q) : ∃ r : I → K, Good C 
   have hp := fun i => hS.pow (C.d_pos i)
   have unit : ∀ i, ∀ y ∈ S, IsUnit (1 + ((q ^ C.d i : Kˣ) : K) * y) := fun i y hy => by
     obtain ⟨b, -, hb⟩ := (hp i).inv y hy
-    exact isUnit_of_mul_eq_one _ b hb
+    exact IsUnit.of_mul_eq_one (a := _) b hb
   have h : ∀ i, ∃ x : K, x * (((q ^ C.d i : Kˣ) : K) - (((q ^ C.d i)⁻¹ : Kˣ) : K)) = 1 := by
     intro i
     obtain ⟨b, -, hb⟩ := (hp i).inv (-((q ^ C.d i : Kˣ) : K)) (S.neg_mem (hp i).mem)

@@ -73,7 +73,7 @@ theorem exists_sdIter_mem (𝒰 : Set (Set X)) (hc : ∀ x, ∃ U ∈ 𝒰, x �
     obtain ⟨B, hB⟩ := hb
     refine ⟨max A B, fun N hN => ?_⟩
     have := add_mem (hA N ((le_max_left _ _).trans hN)) (hB N ((le_max_right _ _).trans hN))
-    rwa [← map_add] at this
+    exact (congrArg (· ∈ smallRange 𝒰 n) (map_add (((sdIter k N).app X).f n).hom a b)).mpr this
   | single s c =>
     obtain ⟨f⟩ := s
     change simplex n ⟶ X at f

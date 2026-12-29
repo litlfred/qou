@@ -98,7 +98,7 @@ theorem norm_log_le_rpow {L : ℂ → ℂ} {r σ₁ σ : ℝ} (hσ : r < σ) (h�
     rw [Real.mul_rpow (by linarith) (by linarith), mul_right_comm, ← Real.rpow_add (by linarith)]
     simp only [sub_add_cancel, Real.rpow_one]
     gcongr
-    exact hℓ
+    try exact hℓ
   · refine DifferentiableOn.diffContOnCl (hd.mono fun w hw => ?_)
     have : closure (verticalStrip l u) ⊆ verticalClosedStrip l u :=
       closure_minimal (preimage_mono Ioo_subset_Icc_self) (isClosed_Icc.preimage continuous_re)

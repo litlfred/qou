@@ -4,6 +4,7 @@ import Mathlib.Logic.Equiv.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # What an ordering of strands can select

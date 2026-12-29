@@ -2,6 +2,9 @@ import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 import Mathlib.Algebra.Homology.HomologySequenceLemmas
 import Mathlib.CategoryTheory.Abelian.Exact
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Acyclic resolutions compute cohomological functors
 
@@ -210,8 +213,8 @@ noncomputable def resolutionIso :
       (F.leftHomologyDataZero hC).homologyIso
   | n + 1 => (F.mapComplex C).homologyIsoSc' n (n + 1) (n + 2) (by simp) (by simp) ≪≫
       (F.leftHomologyDataSucc hC hT n).homologyIso ≪≫
-      (haveI := F.isIso_shift hC hT n 0 (n + 1) (zero_add_one_add n)
-       asIso (F.shift hC n 0 (n + 1) (zero_add_one_add n)))
+      @asIso _ _ _ _ (F.shift hC n 0 (n + 1) (zero_add_one_add n))
+        (F.isIso_shift hC hT n 0 (n + 1) (zero_add_one_add n))
 
 /-- The class in `Tⁿ(Z⁰)` of an element of `T⁰(Zⁿ)`, by iterated connecting maps. -/
 noncomputable def cyclesClass : ∀ n : ℕ,
@@ -247,9 +250,11 @@ theorem cyclesToHomology_resolutionIso (n : ℕ) :
     exact lift_homologyIso (by simp) (by simp) (F.leftHomologyDataZero hC)
   | succ n =>
     have h := lift_homologyIso (by simp) (by simp) (F.leftHomologyDataSucc hC hT n)
-    unfold cyclesToHomology resolutionIso cyclesClass
+    rw [cyclesToHomology, resolutionIso, cyclesClass]
+    have h2 := congrArg (· ≫ F.shift hC n 0 (n + 1) (zero_add_one_add n)) h
+    simp only [Category.assoc] at h2
     simp only [Iso.trans_hom, asIso_hom, Category.assoc]
-    exact (by simpa only [Category.assoc] using congrArg (· ≫ F.shift hC n 0 (n + 1) (zero_add_one_add n)) h)
+    exact h2
 
 include hC in
 theorem epi_cyclesToHomology (n : ℕ) : Epi (F.cyclesToHomology C n) := by

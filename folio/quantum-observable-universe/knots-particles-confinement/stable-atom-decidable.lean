@@ -7,6 +7,12 @@ import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Order.Interval.Finset.Nat
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
+-- The lakefile turns the profiler on; its timing messages would end up in the `#guard_msgs` checks below.
+set_option profiler false
+
 
 /-!
 # `prop:stable-atom-decidable` — stability is decidable from the normal-form data

@@ -26,7 +26,7 @@ lemma lintegral_scale_time {L : ℝ} (hL : 0 < L) (a b : ℝ) (F : ℝ → ℝ�
   have h2 : (volume : Measure ℝ).map φ = ENNReal.ofReal |L⁻¹| • volume := by
     have h3 : (φ : ℝ → ℝ) = (fun t => t + -(L * a)) ∘ fun t => L * t := rfl
     rw [h3, ← Measure.map_map (by fun_prop) (by fun_prop), Real.map_volume_mul_left hL.ne',
-      Measure.map_smul, (measurePreserving_add_right volume (-(L * a))).map_eq]
+      Measure.map_smul _ (by fun_prop), (measurePreserving_add_right volume (-(L * a))).map_eq]
   have h4 : (volume : Measure ℝ) = ENNReal.ofReal L • (volume : Measure ℝ).map φ := by
     rw [h2, smul_smul, ← ENNReal.ofReal_mul hL.le, abs_of_pos (inv_pos.2 hL),
       mul_inv_cancel₀ hL.ne', ENNReal.ofReal_one, one_smul]

@@ -13,12 +13,12 @@ identity between two expressions built from a unit `q`, its inverse and integers
 
 This turns a proof that clears denominators in a field into a statement over a commutative ring
 without redoing the computation. What has to be supplied is naturality: both sides must commute
-with ring homomorphisms on units. For the inverse this is `map_ringInverse`.
+with ring homomorphisms on units. For the inverse this is `map_ringInverse_of_isUnit`.
 
 * `LaurentAtUnit.atUnit u : ℤ[T;T⁻¹] →+* R` — evaluation at the unit `u`;
 * `LaurentAtUnit.isUnit_T` — the generic `q` is a unit;
 * `LaurentAtUnit.atUnit_eq_of_field` — equality in `Frac ℤ[T;T⁻¹]` gives equality at every unit;
-* `map_ringInverse` — a ring homomorphism commutes with `Ring.inverse` on units.
+* `map_ringInverse_of_isUnit` — a ring homomorphism commutes with `Ring.inverse` on units.
 -/
 
 namespace LaurentAtUnit
@@ -28,7 +28,7 @@ open LaurentPolynomial
 variable {R : Type*} [CommRing R]
 
 /-- A monoid homomorphism commutes with `Ring.inverse` on units. -/
-theorem _root_.map_ringInverse {A B F : Type*} [MonoidWithZero A] [MonoidWithZero B]
+theorem _root_.map_ringInverse_of_isUnit {A B F : Type*} [MonoidWithZero A] [MonoidWithZero B]
     [FunLike F A B] [MonoidHomClass F A B] (f : F) {a : A} (ha : IsUnit a) :
     f (Ring.inverse a) = Ring.inverse (f a) := by
   obtain ⟨u, rfl⟩ := ha

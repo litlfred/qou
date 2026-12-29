@@ -87,7 +87,7 @@ theorem lieHom_rep_ae_eq {y₀ : Y} {U : A → E}
           rw [zero_smul, add_zero]
           exact h₆
         have h₈ := h₇.comp_hasDerivAt (f := fun s : ℝ => 1 + s • x) 0 (hk x)
-        simpa using h₈
+        simpa [Function.comp_def] using h₈
       simpa using h₅.mul_const (a : A)
     have h₅ : HasFDerivAt U (fderiv ℝ U a) (Ring.inverse (1 + (0 : ℝ) • x) * (a : A)) := by
       rw [zero_smul, add_zero, Ring.inverse_one, one_mul]
@@ -99,7 +99,7 @@ theorem lieHom_rep_ae_eq {y₀ : Y} {U : A → E}
   have h₅ : ∀ᶠ n in Filter.atTop, IsUnit (1 + t n • x) := by
     have h₆ : Filter.Tendsto (fun n => 1 + t n • x) Filter.atTop (𝓝 (1 : A)) := by
       have := ((hk x).continuousAt.tendsto.comp (ht.mono_right nhdsWithin_le_nhds))
-      simpa using this
+      simpa [Function.comp_def] using this
     exact h₆.eventually ((isOpen_isUnit A).mem_nhds isUnit_one)
   filter_upwards [hns.tendsto_atTop.eventually h₅] with n hn
   rw [h₂ _ hn a ha]

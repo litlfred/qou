@@ -2,6 +2,8 @@ import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.Tactic
+import Mathlib.RingTheory.TensorProduct.Maps
+import Mathlib.LinearAlgebra.TensorProduct.Map
 
 /-!
 # A braid test that separates a Hopf counit from a Frobenius trace

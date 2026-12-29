@@ -201,7 +201,7 @@ theorem dq_squared_operator_converse [IsDomain R] {M : Type*} [AddCommGroup M] [
     apply hq
     have : ((q⁻¹ : Rˣ) : R) = 1 := (sub_eq_zero.mp h0).symm
     exact inv_eq_one.mp (Units.val_eq_one.mp this)
-  exact (smul_eq_zero.mp h).resolve_left hab
+  exact (eq_zero_or_eq_zero_of_smul_eq_zero h).resolve_left hab
 
 open MathlibExt.SymplecticLefschetz in
 /-- **Converse in low degree.** Suppose the horizontal covectors `V` have a Darboux

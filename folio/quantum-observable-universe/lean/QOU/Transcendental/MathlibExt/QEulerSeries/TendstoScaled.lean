@@ -30,7 +30,7 @@ theorem tendsto_scaled {q : A} (hq : ‖q‖ < 1) {a : ℕ → A} (ha : Summable
     · have h0 := ((tendsto_pow_atTop_nhds_zero_of_norm_lt_one hq).pow (n + 1)).mul_const (a (n + 1))
       simpa using h0
   · refine Eventually.of_forall fun N n => ?_
-    dsimp only
+    try dsimp only
     rw [← pow_mul]
     exact (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_right (hB ⟨N * n, rfl⟩) (norm_nonneg _))
 

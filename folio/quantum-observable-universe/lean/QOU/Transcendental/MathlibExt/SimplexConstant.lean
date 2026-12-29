@@ -1,3 +1,4 @@
+import MathlibExt.SimplexLift
 import QOU.Transcendental.MathlibExt.SingularAffine
 import Mathlib.Topology.Connected.TotallyDisconnected
 

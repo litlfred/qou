@@ -141,7 +141,9 @@ noncomputable def crossingGradedYMG (q : ℝ) (hq : 1 < q) (hq2 : q ≤ 2)
     crossing-graded model spectrum `crossingGradedTM`, not for the
     physical `End(Aₙ)` transfer matrix — the physical Yang–Mills mass gap
     remains open. -/
-instance instHasYangMillsMassGapCrossingGraded
+-- Port note (Lean v4.35): an `instance` with the non-inferable argument `hq2 : q ≤ 2` is
+-- rejected; it was never usable by instance search, so it is a reducible def (pass it explicitly).
+@[reducible] noncomputable def instHasYangMillsMassGapCrossingGraded
     (q : ℝ) (hq : 1 < q) (hq2 : q ≤ 2)
     (dla : DirectLimitAlgebra) (vac : VacuumState dla) :
     HasYangMillsMassGap q (crossingGradedTM q hq dla vac) where

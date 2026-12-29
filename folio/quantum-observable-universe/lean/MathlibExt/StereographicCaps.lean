@@ -41,7 +41,7 @@ theorem neg_ne (v : sphere (0 : E) 1) : -v ≠ v := by
     rw [two_smul]
     nth_rewrite 1 [← h']
     exact neg_add_cancel _
-  exact ne_zero_of_mem_unit_sphere v ((smul_eq_zero.1 h2).resolve_left two_ne_zero)
+  exact ne_zero_of_mem_unit_sphere v ((eq_zero_or_eq_zero_of_smul_eq_zero h2).resolve_left two_ne_zero)
 
 theorem neg_mem_source : -v ∈ (st v).source := by rw [st_source]; exact neg_ne v
 

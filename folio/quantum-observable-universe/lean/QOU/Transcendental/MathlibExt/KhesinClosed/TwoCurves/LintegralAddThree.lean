@@ -24,13 +24,13 @@ lemma lintegral_add_three (A : ℝ≥0∞) (S T : Set ℝ) {G₁ G₂ G₃ : ℝ
     have k1 : Measurable fun τ => G₁ (σ, τ) := h₁.comp measurable_prodMk_left
     have k2 : Measurable fun τ => G₂ (σ, τ) := h₂.comp measurable_prodMk_left
     have k3 : Measurable fun τ => G₃ (σ, τ) := h₃.comp measurable_prodMk_left
-    rw [lintegral_const_mul _ ((k1.add k2).add k3), lintegral_add_right _ k3,
-      lintegral_add_right _ k2]
+    refine (lintegral_const_mul A ((k1.add k2).add k3)).trans (congrArg (A * ·) ?_)
+    exact (lintegral_add_right _ k3).trans (congrArg (· + _) (lintegral_add_right _ k2))
   simp_rw [e]
   have j1 : Measurable fun σ => ∫⁻ τ in T, G₁ (σ, τ) := h₁.lintegral_prod_right'
   have j2 : Measurable fun σ => ∫⁻ τ in T, G₂ (σ, τ) := h₂.lintegral_prod_right'
   have j3 : Measurable fun σ => ∫⁻ τ in T, G₃ (σ, τ) := h₃.lintegral_prod_right'
-  rw [lintegral_const_mul _ ((j1.add j2).add j3), lintegral_add_right _ j3,
-    lintegral_add_right _ j2]
+  refine (lintegral_const_mul A ((j1.add j2).add j3)).trans (congrArg (A * ·) ?_)
+  exact (lintegral_add_right _ j3).trans (congrArg (· + _) (lintegral_add_right _ j2))
 
 end MathlibExt.KhesinClosed

@@ -41,7 +41,7 @@ theorem field_eq_zero [FiniteDimensional ℝ E] (hA : ContDiffAt ℝ 3 A (0, o))
   · rw [one_mul, ← Real.norm_eq_abs]
     exact ContinuousLinearMap.le_opNorm₂ h v w
   · filter_upwards [hnear, hinv, hg.eventually (by simp), h0.eventually_nhds] with u k1 k2 k3 k4 v w
-    have h := metric_invariant k1 k4 (k3.differentiableAt one_le_two) k2 a v w
+    have h := metric_invariant k1 k4 (k3.differentiableAt two_ne_zero) k2 a v w
     rw [← fderiv_field k1, ← fderiv_field k1] at h
     exact h
   · ext v

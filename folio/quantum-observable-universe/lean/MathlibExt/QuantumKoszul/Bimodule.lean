@@ -47,13 +47,12 @@ theorem augEnv_delta (x : A) : augEnv R A (envDelta R A x) = counit (R := R) x �
   have key : ∀ t : A ⊗[R] A, augEnv R A (Algebra.TensorProduct.map (AlgHom.id R A) (antipodeOp R A) t) =
       (show Env R A A from LinearMap.mul' R A (LinearMap.lTensor A (antipode R) t)) := fun t => by
     induction t with
-    | zero => rw [map_zero, map_zero, map_zero, map_zero]
     | tmul x y => exact augEnv_tmul x (antipode R y)
-    | add s t hs ht => rw [map_add, map_add, hs, ht, map_add, map_add]
+    | add s t hs ht => rw [map_add, map_add, hs, ht, map_add, map_add]; rfl
   refine (key (comul (R := R) x)).trans ?_
   rw [mul_antipode_lTensor_comul_apply]
   change (show Env R A A from algebraMap R A _) = _ • augEnv R A ((1 : A) ⊗ₜ op (1 : A))
-  rw [augEnv_tmul, mul_one, Algebra.algebraMap_eq_smul_one]
+  rw [augEnv_tmul, mul_one, Algebra.algebraMap_eq_smul_one]; rfl
 
 theorem augEnv_mul_delta (e : A ⊗[R] Aᵐᵒᵖ) (x : A) :
     augEnv R A (e * envDelta R A x) = counit (R := R) x • augEnv R A e := by
@@ -84,7 +83,6 @@ theorem resolved {ι : Type*} [DecidableEq ι] (bas : Module.Basis ι R A) (h : 
       have key : ∀ t : A ⊗[R] A, ∃ (v : _) (y : A), d₁ l (envDelta R A b) (envDelta R A c) (envDelta R A a) v =
           galoisRight R A t - (1 : A) ⊗ₜ op y ∧ augEnv R A (galoisRight R A t) = (show Env R A A from y) := fun t => by
         induction t with
-        | zero => exact ⟨0, 0, by rw [map_zero, map_zero, op_zero, tmul_zero, sub_zero], by rw [map_zero, map_zero]⟩
         | tmul x y =>
           obtain ⟨y', z', w', h'⟩ := hg.gen x
           refine ⟨((1 ⊗ₜ op y) * envDelta R A y', (1 ⊗ₜ op y) * envDelta R A z', (1 ⊗ₜ op y) * envDelta R A w'),
@@ -93,13 +91,13 @@ theorem resolved {ι : Type*} [DecidableEq ι] (bas : Module.Basis ι R A) (h : 
             rw [map_sub, AlgHom.commutes, map_add, map_add, map_mul, map_mul, map_mul, map_sub, AlgHom.commutes] at h2
             rw [d₁_apply, mul_assoc, mul_assoc, mul_assoc, ← mul_add, ← mul_add, ← h2, mul_sub, galoisRight_tmul,
               ← Algebra.commutes, ← Algebra.smul_def, op_smul, tmul_smul]
-          · rw [galoisRight_tmul, augEnv_mul_delta, augEnv_tmul, one_mul]
+          · rw [galoisRight_tmul, augEnv_mul_delta, augEnv_tmul, one_mul]; rfl
         | add s t hs ht =>
           obtain ⟨v, y, h1, h2⟩ := hs
           obtain ⟨v', y', h1', h2'⟩ := ht
           refine ⟨v + v', y + y', ?_, ?_⟩
           · rw [map_add, h1, h1', map_add, op_add, tmul_add]; abel
-          · rw [map_add, map_add, h2, h2']
+          · rw [map_add, map_add, h2, h2']; rfl
       obtain ⟨t, rfl⟩ := (galoisRight R A).surjective e
       obtain ⟨v, y, h1, h2⟩ := key t
       have hy : y = 0 := h2.symm.trans he
@@ -126,7 +124,6 @@ theorem twistMap_tmul (σ : A ≃ₐ[R] A) (x y : A) : twistMap σ (x ⊗ₜ op 
 theorem twistMap_mul (σ : A ≃ₐ[R] A) (e : A ⊗[R] Aᵐᵒᵖ) (u v : A) :
     twistMap σ (e * (u ⊗ₜ op v)) = v * twistMap σ e * σ u := by
   induction e with
-  | zero => rw [zero_mul, map_zero, mul_zero, zero_mul]
   | tmul x y =>
     obtain ⟨y, rfl⟩ := op_surjective y
     rw [Algebra.TensorProduct.tmul_mul_tmul, ← op_mul, twistMap_tmul, twistMap_tmul, map_mul, mul_assoc, mul_assoc,
@@ -150,14 +147,12 @@ variable {m : R} {χ : A →ₐ[R] R} {σ : A ≃ₐ[R] A}
 theorem Twisting.twistMap_delta_mul (h : Twisting m b c a χ σ) (x : A) (e : A ⊗[R] Aᵐᵒᵖ) :
     twistMap σ (envDelta R A x * e) = χ x • twistMap σ e := by
   induction e with
-  | zero => rw [mul_zero, map_zero, smul_zero]
   | tmul u v =>
     obtain ⟨v, rfl⟩ := op_surjective v
     have key : ∀ t : A ⊗[R] A, twistMap σ (Algebra.TensorProduct.map (AlgHom.id R A) (antipodeOp R A) t * (u ⊗ₜ op v)) =
         v * LinearMap.mul' R A (TensorProduct.map (antipode R) σ.toLinearMap (TensorProduct.comm R A A t)) * σ u :=
       fun t => by
         induction t with
-        | zero => simp only [map_zero, zero_mul, mul_zero]
         | tmul x y =>
           rw [Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.tmul_mul_tmul, antipodeOp_apply, ← op_mul,
             twistMap_tmul, TensorProduct.comm_tmul, TensorProduct.map_tmul, LinearMap.mul'_apply, AlgHom.id_apply,
@@ -177,8 +172,6 @@ theorem Twisting.twist_eq_zero (h : Twisting m b c a χ σ) (hT : IsCoAntipode T
     have key : ∀ t : A ⊗[R] A, ∃ (e₁ e₂ e₃ : _) (x : A), galoisLeft hT t - x ⊗ₜ (1 : Aᵐᵒᵖ) = envDelta R A b * e₁ +
         envDelta R A c * e₂ + (envDelta R A a - algebraMap R _ m) * e₃ ∧ twistMap σ (galoisLeft hT t) = σ x := fun t => by
       induction t with
-      | zero => exact ⟨0, 0, 0, 0, by simp only [map_zero, zero_tmul, mul_zero, sub_zero, add_zero],
-          by rw [map_zero, map_zero, map_zero]⟩
       | tmul x y =>
         obtain ⟨y', z', w', h'⟩ := h.gen x
         refine ⟨envDelta R A y' * (y ⊗ₜ 1), envDelta R A z' * (y ⊗ₜ 1), envDelta R A w' * (y ⊗ₜ 1), χ x • y, ?_, ?_⟩

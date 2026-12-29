@@ -65,7 +65,7 @@ theorem hopf_encircling (v : F) (hv : v ≠ 0) (a : ℤ) (b : ℕ) :
         (v ^ (2 * (a + b - 1 - 2 * k)) - v ^ (-(2 * (a + b - 1 - 2 * k)))) =
       theta v a * theta v b * (v ^ (2 * (a * b)) - v ^ (-(2 * (a * b)))) := by
   have h := telescope (fun e : ℤ => v ^ (e ^ 2 - 2)) (a + b) b
-  simp only at h
+  try simp only at h
   have hl : ∀ k ∈ Finset.range b,
       theta v (a + b - 1 - 2 * k) *
         (v ^ (2 * (a + b - 1 - 2 * k)) - v ^ (-(2 * (a + b - 1 - 2 * k)))) =
@@ -87,7 +87,7 @@ before dividing by `q − q⁻¹`. -/
 theorem charSum_mul (v : F) (hv : v ≠ 0) (a : ℤ) (b : ℕ) :
     (v ^ (2 * a) - v ^ (-(2 * a))) * charSum v a b = v ^ (2 * (a * b)) - v ^ (-(2 * (a * b))) := by
   have h := telescope (fun e : ℤ => v ^ (2 * a * e)) b b
-  simp only at h
+  try simp only at h
   unfold charSum
   rw [Finset.mul_sum]
   have hl : ∀ m ∈ Finset.range b,

@@ -136,9 +136,10 @@ theorem foldW_wordProd (hf : ∀ i j, M (f i) (f j) = M i j) (l : List B) :
 /-- The fold does not increase the length. -/
 theorem length_foldW_le (hf : ∀ i j, M (f i) (f j) = M i j) (x : W) :
     cs.length (foldW cs hf x) ≤ cs.length x := by
-  obtain ⟨l, hl, rfl⟩ := cs.exists_reduced_word x
+  obtain ⟨l, hl, rfl⟩ := cs.exists_isReduced x
+  have hl' : cs.length (cs.wordProd l) = l.length := hl
   rw [foldW_wordProd]
-  simpa [hl] using cs.length_wordProd_le (l.map f)
+  simpa [hl'] using cs.length_wordProd_le (l.map f)
 
 /-- The folds of `f` and of its inverse are inverse to each other. -/
 theorem foldW_symm_foldW (hf : ∀ i j, M (f i) (f j) = M i j)
@@ -168,8 +169,7 @@ theorem foldW_injective (hf : ∀ i j, M (f i) (f j) = M i j) :
 /-- **The fold permutes the elements `T_w`**: `T_w ↦ T_{f(w)}`. -/
 theorem fold_Tw (hf : IsDiagramSymmetry M a b f) (x : W) :
     fold hf (Tw cs a b x) = Tw cs a b (foldW cs hf.matrix x) := by
-  obtain ⟨l, hl, rfl⟩ := cs.exists_reduced_word x
-  have hr : cs.IsReduced l := hl.symm
+  obtain ⟨l, hr, rfl⟩ := cs.exists_isReduced x
   have hr' : cs.IsReduced (l.map f) := by
     rw [CoxeterSystem.IsReduced, ← foldW_wordProd hf.matrix, length_foldW, List.length_map]
     exact hr
@@ -192,7 +192,7 @@ theorem repr_fold (hf : IsDiagramSymmetry M a b f) (hab : ConjInvariant cs a b) 
         rw [Module.Basis.repr_self, Finsupp.mapDomain_single, basisTw_apply, fold_Tw,
           ← basisTw_apply hab, Module.Basis.repr_self]
     exact LinearMap.congr_fun hlin y
-  rw [h, Finsupp.mapDomain_apply (foldW_injective hf.matrix)]
+  rw [h]; exact Finsupp.mapDomain_apply_of_injective (foldW_injective hf.matrix) _ _
 
 /-- **The fixed elements.** An element is fixed by the fold exactly when its coordinates in the
 basis `T_w` are constant on the orbits of the fold on `W`. -/

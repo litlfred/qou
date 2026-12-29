@@ -112,7 +112,7 @@ theorem exists_isPSDDominant (hq : 0 < q) (x : QOU.Hecke.IwahoriHecke R (q ^ 2) 
   have trans : ∀ {p r s}, le p r → le r s → le p s := fun h k a b hb hp => k a b hb (h a b hb hp)
   haveI : IsTrans (Nat.Partition (n + 1)) fun p r => ¬ le r p :=
     ⟨fun p r s h k hs => h (trans ((total s r).resolve_left k |> fun hrs => hrs) hs)⟩
-  haveI : IsIrrefl (Nat.Partition (n + 1)) fun p r => ¬ le r p :=
+  haveI : Std.Irrefl (α := Nat.Partition (n + 1)) fun p r => ¬ le r p :=
     ⟨fun p h => h fun _ _ _ hp => hp⟩
   have wf : WellFounded fun p r : Nat.Partition (n + 1) => ¬ le r p :=
     Finite.wellFounded_of_trans_of_irrefl _
