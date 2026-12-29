@@ -122,10 +122,12 @@ theorem exists_model {inv30 : R} (h30 : (30 : R) * inv30 = 1) :
     (if d = k.castSucc then 1 else if d = Fin.last 4 then -1 else 0)) * h1Equiv inv30 h30 x (c, k) = _
   have e : ∀ d : Fin 5, (∑ b : Fin 5, (if b = j.castSucc then (1 : R) else 0) * (if σ d = b then 1 else 0)) =
       if d = σ⁻¹ j.castSucc then 1 else 0 := fun d => by
-    simp [Equiv.Perm.eq_inv_iff_eq]
+    simp only [Equiv.Perm.eq_inv_iff_eq, Finset.sum_ite_eq, Finset.mem_univ, ite_true, mul_ite, mul_one, mul_zero]
   simp only [e]
   simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-  simpa only [ite_mul, one_mul, zero_mul] using extend_eq (fun k => h1Equiv inv30 h30 x (c, k)) (σ⁻¹ j.castSucc)
+  have hx := extend_eq (fun k => h1Equiv inv30 h30 x (c, k)) (σ⁻¹ j.castSucc)
+  simp only [ite_mul, one_mul, zero_mul] at hx
+  exact hx
 
 /-! ## The three pieces -/
 

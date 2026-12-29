@@ -110,6 +110,6 @@ theorem sextic_irreducible : Irreducible sextic := by
 
 theorem sextic_six_roots : (sextic.rootSet (AlgebraicClosure ℚ)).ncard = 6 := by
   rw [← Nat.card_coe_set_eq, Nat.card_eq_fintype_card,
-    card_rootSet_eq_natDegree sextic_irreducible.separable (IsAlgClosed.splits_codomain _), sextic_natDegree]
+    card_rootSet_eq_natDegree sextic_irreducible.separable (IsAlgClosed.splits _), sextic_natDegree]
 
 end QOU.BraidKnot.ColourRatioBranch

@@ -26,9 +26,9 @@ theorem braid_action_every_item [BraidedCategory C] [HasKernels C] [Simple (𝟙
     (hsplit : ∀ {A B : C} (f : A ⟶ B) [Mono f], IsSplitMono f)
     {X Y : C} [ExactPairing X Y] (hX : 𝟙 X ≠ 0) :
     ∃ ρ : ∀ n : ℕ, BraidGroup n →* Aut (strandPow X (n + 1)),
-      (∀ n : ℕ, (ρ (n + 1) (σ 0)).hom =
+      (∀ n : ℕ, (ρ (n + 1) (σ 0)).asIso.hom =
         (α_ X X (strandPow X n)).inv ≫ (β_ X X).hom ▷ strandPow X n ≫ (α_ X X (strandPow X n)).hom) ∧
-      (∀ (n : ℕ) (j : Fin n), (ρ (n + 1) (σ j.succ)).hom = X ◁ (ρ n (σ j)).hom) ∧
+      (∀ (n : ℕ) (j : Fin n), (ρ (n + 1) (σ j.succ)).asIso.hom = X ◁ (ρ n (σ j)).asIso.hom) ∧
       (∀ n : ℕ, 0 < n → (β_ X X).hom ≫ (β_ X X).hom ≠ 𝟙 _ →
         ¬ ∃ φ : Equiv.Perm (Fin (n + 1)) →* Aut (strandPow X (n + 1)), ρ n = φ.comp (braidPerm n)) ∧
       ∀ n : ℕ, (β_ X X).hom ≫ (β_ X X).hom = 𝟙 _ →

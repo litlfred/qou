@@ -77,14 +77,14 @@ theorem rev_adjoin {x : Hecke (FractionRing U) q q⁻¹ n}
   have comm : ∀ a ∈ Set.range (qJM (FractionRing U) q q⁻¹ n), ∀ b ∈ Set.range (qJM (FractionRing U) q q⁻¹ n), a * b = b * a := by
     rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩
     exact qJM_commute_proved _ q q⁻¹ n i j
-  letI := Algebra.adjoinCommRingOfComm (FractionRing U) comm
   induction hx using Algebra.adjoin_induction with
   | mem x h => obtain ⟨k, rfl⟩ := h; exact rev_qJM q n k
   | algebraMap c => rw [Algebra.algebraMap_eq_smul_one, rev_smul, rev_one]
   | add x y _ _ hx hy => rw [rev_add, hx, hy]
   | mul x y mx my hx hy =>
     rw [rev_mul, hx, hy]
-    exact congrArg Subtype.val (mul_comm (⟨y, my⟩ : Algebra.adjoin (FractionRing U) (Set.range (qJM (FractionRing U) q q⁻¹ n))) ⟨x, mx⟩)
+    exact (Algebra.commute_of_mem_adjoin_of_forall_mem_commute mx fun c hc =>
+      (Algebra.commute_of_mem_adjoin_of_forall_mem_commute my fun d hd => comm c hc d hd).symm).eq
 
 include hq0 hq2 in
 theorem rev_centralIdem (lam : Nat.Partition (n + 1)) : rev (centralIdem q n lam) = centralIdem q n lam := by

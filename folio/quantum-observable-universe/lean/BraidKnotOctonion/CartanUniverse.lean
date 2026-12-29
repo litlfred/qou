@@ -78,7 +78,7 @@ theorem braiding_symmetric_on_Vf (q : Rˣ) (hq2 : (q : R) ^ 2 = 1) :
     have hi : q⁻¹ = q := inv_eq_of_mul_eq_one_left hu
     rcases hw i j with h | h <;> rcases hw j i with h' | h' <;> simp [h, h', hi, hu]
   let b := (Pi.basisFun R (Fin 2)).tensorProduct (Pi.basisFun R (Fin 2))
-  let β : (Fin 2 → R) ⊗[R] (Fin 2 → R) →ₗ[R] (Fin 2 → R) ⊗[R] (Fin 2 → R) := (braidRaw q (mkBasisObj q wtV) (mkBasisObj q wtV)).hom
+  let β : (Fin 2 → R) ⊗[R] (Fin 2 → R) →ₗ[R] (Fin 2 → R) ⊗[R] (Fin 2 → R) := (braidRaw q (mkBasisObj q wtV) (mkBasisObj q wtV)).hom.hom
   have hb : ∀ i j : Fin 2, β (eb i ⊗ₜ[R] eb j) = ((q ^ lorentzForm (wtV i) (wtV j) : Rˣ) : R) • (eb j ⊗ₜ[R] eb i) := fun i j =>
     braidRaw_eb_tmul q wtV wtV i j
   have key : β ∘ₗ β = LinearMap.id := b.ext fun ⟨i, j⟩ => by
@@ -87,7 +87,8 @@ theorem braiding_symmetric_on_Vf (q : Rˣ) (hq2 : (q : R) ^ 2 = 1) :
     rw [he, LinearMap.comp_apply, hb, map_smul, hb, smul_smul, ← Units.val_mul, mul_comm, hz, Units.val_one, one_smul, LinearMap.id_apply]
   apply CartanCat.hom_ext
   rw [CartanCat.comp_hom, CartanCat.braiding_hom_hom, CartanCat.id_hom]
-  exact ModuleCat.hom_ext key
+  ext1
+  apply ModuleCat.hom_ext; exact key
 
 /-- **The existence of a quantum observable universe, every item.** Let `R` be a nonzero commutative Noetherian ring
 and `q` a unit. `cartanUniverse R q` is a quantum observable universe over `R` such that:
@@ -135,7 +136,7 @@ theorem universe_exists_every_item [IsNoetherianRing R] [Nontrivial R] (q : Rˣ)
       fun X a => twistRaw_on_proj q X a, fun X => ⟨hasRightDualC X⟩⟩,
     ⟨rfl, rfl, fun _ _ => rfl, rfl, by
       change coformVL (R := R) 1 = _
-      rw [coformVL_apply, one_smul], rfl⟩,
+      rw [coformVL_apply, one_smul]; rfl, rfl⟩,
     ⟨rfl, rfl, by decide, mulAL_units, fun _ => rfl, fun _ => rfl, frobHopfM2_antipode_involutive q⟩,
     ⟨rfl, unit_to_adObj_subsingleton q⟩, braiding_not_symmetric_on_Vf q, fun h h2 => h (braiding_symmetric_on_Vf q h2)⟩
 

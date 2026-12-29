@@ -48,12 +48,12 @@ theorem isUnit_iff (x : finiteSubring (K := K)) : IsUnit x ↔ ¬ IsInfinitesima
     have := (mem_infinitesimals x).2 h
     exact (RingHom.ker_ne_top (standardPartRingHom (K := K))) (Ideal.eq_top_of_isUnit_mem _ this hu)
   · intro h
-    have h' : ∃ ε : ℝ, 0 < ε ∧ ofReal ε ≤ |(x : K)| := by
+    have h' : ∃ ε : ℝ, 0 < ε ∧ ofReal (K := K) ε ≤ |(x : K)| := by
       by_contra hc
       push_neg at hc
       exact h hc
     obtain ⟨ε, hε, hx⟩ := h'
-    have hε' : (0 : K) < ofReal ε := by rw [← map_zero (ofReal (K := K))]; exact ofReal_strictMono hε
+    have hε' : (0 : K) < ofReal (K := K) ε := by rw [← map_zero (ofReal (K := K))]; exact ofReal_strictMono hε
     have hx0 : (x : K) ≠ 0 := fun h0 => by rw [h0, abs_zero] at hx; exact absurd hx (not_le.2 hε')
     obtain ⟨n, hn⟩ := ofReal_isFinite (K := K) ε⁻¹
     have hf : IsFinite ((x : K)⁻¹) := ⟨n, by
@@ -66,13 +66,13 @@ theorem isUnit_iff (x : finiteSubring (K := K)) : IsUnit x ↔ ¬ IsInfinitesima
 /-- An element that is not finite has an infinitesimal inverse. -/
 theorem inv_of_not_finite {x : K} (h : ¬ IsFinite x) : IsInfinitesimal x⁻¹ := by
   intro ε hε
-  have hε' : (0 : K) < ofReal ε := by rw [← map_zero (ofReal (K := K))]; exact ofReal_strictMono hε
+  have hε' : (0 : K) < ofReal (K := K) ε := by rw [← map_zero (ofReal (K := K))]; exact ofReal_strictMono hε
   obtain ⟨n, hn⟩ := ofReal_isFinite (K := K) ε⁻¹
   have hx : (n : K) < |x| := lt_of_not_ge fun hc => h ⟨n, hc⟩
-  have hi : ofReal ε⁻¹ < |x| := ((le_abs_self _).trans hn).trans_lt hx
+  have hi : ofReal (K := K) ε⁻¹ < |x| := ((le_abs_self _).trans hn).trans_lt hx
   rw [map_inv₀] at hi
   rw [abs_inv]
-  have h0 : (0 : K) < (ofReal ε)⁻¹ := inv_pos.2 hε'
+  have h0 : (0 : K) < (ofReal (K := K) ε)⁻¹ := inv_pos.2 hε'
   exact (inv_lt_comm₀ (h0.trans hi) hε').2 hi
 
 /-- **The finite surreals: every statement of the page.** -/
@@ -87,7 +87,7 @@ theorem finite_surreals_every_item :
       -- the standard part is the quotient map onto the reals
       ∃ e : (finiteSubring (K := K)) ⧸ m ≃+* ℝ, ∀ x, e (Ideal.Quotient.mk m x) = standardPart (x : K)) ∧
     -- the standard part of `x` is the unique real infinitely close to `x`
-    (∀ x : K, IsFinite x → ∀ r : ℝ, (∀ n : ℕ, 0 < n → |x - ofReal r| * n < 1) ↔ r = standardPart x) ∧
+    (∀ x : K, IsFinite x → ∀ r : ℝ, (∀ n : ℕ, 0 < n → |x - ofReal (K := K) r| * n < 1) ↔ r = standardPart x) ∧
     (∃ x : K, x ∉ finiteSubring (K := K)) ∧
     -- the finite elements are not a small set when `K` has the interpolation property of the surreal numbers
     ((∀ (ι : Type u) (r : ι → K), (∀ i, 0 < r i) → ∃ x, 0 < x ∧ ∀ i, x < r i) → ¬ Small.{u} (finiteSubring (K := K))) := by
@@ -102,10 +102,10 @@ theorem finite_surreals_every_item :
       push_cast; exact lt_add_one _
     · rintro ⟨n, hn⟩; exact ⟨n, (abs_lt.2 hn).le⟩
   have hmax : (infinitesimals (K := K)).IsMaximal := RingHom.ker_isMaximal_of_surjective _ fun r =>
-    ⟨⟨ofReal r, ofReal_isFinite r⟩, standardPart_ofReal r⟩
+    ⟨⟨ofReal (K := K) r, ofReal_isFinite r⟩, standardPart_ofReal (K := K) r⟩
   refine ⟨hlt, fun x y z hx hz h1 h2 => ?_, hin, ?_, ⟨infinitesimals, mem_infinitesimals, hmax, fun m' hm' => ?_,
     RingHom.quotientKerEquivOfSurjective (f := standardPartRingHom (K := K))
-      fun r => ⟨⟨ofReal r, ofReal_isFinite r⟩, standardPart_ofReal r⟩,
+      fun r => ⟨⟨ofReal (K := K) r, ofReal_isFinite r⟩, standardPart_ofReal (K := K) r⟩,
     fun x => rfl⟩, fun x hx r => ⟨fun h => ?_, ?_⟩, ⟨omegaSurreal, ?_⟩, fun h hs => ?_⟩
   · obtain ⟨n, hn, -⟩ := (hlt x).1 hx
     obtain ⟨k, -, hk⟩ := (hlt z).1 hz
@@ -131,7 +131,7 @@ theorem finite_surreals_every_item :
     obtain ⟨n, hn⟩ := exists_nat_gt ε⁻¹
     have hn0 : (0 : ℝ) < n := (inv_pos.2 hε).trans hn
     have h1 := h n (by exact_mod_cast hn0)
-    have h2 : (1 : K) < ofReal ε * n := by
+    have h2 : (1 : K) < ofReal (K := K) ε * n := by
       rw [← map_one (ofReal (K := K)), ← map_natCast (ofReal (K := K)) n, ← map_mul]
       refine ofReal_strictMono ?_
       rwa [← inv_lt_iff_one_lt_mul₀' hε]
