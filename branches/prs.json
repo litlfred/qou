@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T02:33:36Z",
- "generatedBy": "preview-index.yml run 52433841189",
+ "generatedAt": "2026-12-29T03:28:06Z",
+ "generatedBy": "preview-index.yml run 52440947848",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,24 @@
  },
  "prs": [
   {
+   "number": 21460,
+   "title": "Computation chapter closing Volume I: normal forms and confinement levels",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "7f539ab0e8d272717eb769e432c1589229c47c89",
+   "branch": "claude/computation-chapter-2026-12-29",
+   "updatedAt": "2026-12-29T03:25:43Z",
+   "createdAt": "2026-12-29T00:23:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt7yyA5EhkiubD1p18Q"
+   },
+   "preview": "claude-computation-chapter-2026-12-29"
+  },
+  {
    "number": 20482,
    "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
    "stage": "ready",
@@ -123,24 +141,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
    }
-  },
-  {
-   "number": 21460,
-   "title": "Computation chapter closing Volume I: normal forms and confinement levels",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "7f539ab0e8d272717eb769e432c1589229c47c89",
-   "branch": "claude/computation-chapter-2026-12-29",
-   "updatedAt": "2026-12-29T01:04:50Z",
-   "createdAt": "2026-12-29T00:23:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt7yyA5EhkiubD1p18Q"
-   },
-   "preview": "claude-computation-chapter-2026-12-29"
   },
   {
    "number": 21360,
