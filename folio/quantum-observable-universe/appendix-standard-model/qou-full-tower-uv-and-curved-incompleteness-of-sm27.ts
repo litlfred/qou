@@ -19,7 +19,6 @@ export default proposition({
   ],
   cites: [
     "amaldi-deboer-furstenau1991",
-    "mohapatra-senjanovic1980",
   ],
   computation: {
     engine: "mpmath",

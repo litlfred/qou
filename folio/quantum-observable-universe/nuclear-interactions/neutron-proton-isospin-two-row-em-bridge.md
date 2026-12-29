@@ -9,7 +9,7 @@ vanishes identically on the single-wrap difference $\Delta_S(h)$ for every $h \i
 $$
 (q^2 + 1)^2\,\mathrm{tr}_M(z, h; v) = (q^4 + 1)\,\chi_{(3)}(q; v) + q^2\,\chi_{(2,1)}(h; v).
 $$
-Adjoining the Geer--Patureau-Mirand--Turaev modified-trace term of sign $\varepsilon \in R$ on the negligible $(1^3)$ ideal \cite{geer-patureau-mirand-turaev-2009} yields the three-block cleared Wedderburn identity
+Adjoining the Geer--Patureau-Mirand--Turaev modified-dimension term of sign $\varepsilon \in R$ on the negligible $(1^3)$ ideal \cite{geer-patureau-mirand-turaev-2009} yields the three-block cleared Wedderburn identity
 $$
 \begin{aligned}
 &(q^2 + 1)^2(q^4 + q^2 + 1)\,\mathrm{tr}_M(z, h; v) + \varepsilon\,(q^2 + 1)\,q^3\,\chi_{(3)}(-q^{-1}; v) \\
@@ -28,7 +28,7 @@ $$
 q^6\bigl(\chi_{(3)}(q; V^3) + \chi_{(2,1)}(h; V^3)\bigr) = -P(q), \qquad P(q) := q^{12} - 3 q^{10} + 3 q^8 - 5 q^6 + 3 q^4 - 3 q^2 + 1.
 $$
 Over any ordered commutative ring $S$ and any $q \in S$ with $q \ge 1$, the cleared tower-scaled linear $T^3$-split numerator satisfies $4\bigl(-(q + 1)P(q)\bigr) \le 3\,q^3(2q - 1)(q^2 + 1)^3$, whereas for any commutative ring $K$ and any multiplicative homomorphism $L \colon R^\times \to K$ ($L(x y) = L(x) + L(y)$) every invertible two-row spectator factor $w_{\mathrm{tr}} \in R^\times$ cancels identically from $L(q w_{\mathrm{tr}}) - L(q^{-1} w_{\mathrm{tr}}) = 2 L(q)$.
-4. *Intra-nucleon constituent charge splits, pion-Compton $\hbar c$ cancellation, and close-packed $D_3$ ratio.* Whenever $3 \cdot \mathrm{inv}_3 = 1$ in $R$, setting $q_u := 2\,\mathrm{inv}_3$ and $q_d := -\mathrm{inv}_3$ yields total charges $Q_{\mathrm{tot}}(u,u,d) = 1$ and $Q_{\mathrm{tot}}(u,d,d) = 0$, pairwise products $Q_{\mathrm{pair}}(q_1, q_2, q_3) := q_1 q_2 + q_1 q_3 + q_2 q_3$, and squared-charge sums $Q_{\mathrm{self}}(q_1, q_2, q_3) := q_1^2 + q_2^2 + q_3^2$ satisfying \cite{cottingham1963,borsanyi-et-al-2015}
+4. *Intra-nucleon constituent charge splits, pion-Compton $\hbar c$ cancellation, and close-packed $D_3$ ratio.* Whenever $3 \cdot \mathrm{inv}_3 = 1$ in $R$, setting $q_u := 2\,\mathrm{inv}_3$ and $q_d := -\mathrm{inv}_3$ (the quark charges entering the electromagnetic self-energy \cite{cottingham1963,borsanyi-et-al-2015}) yields total charges $Q_{\mathrm{tot}}(u,u,d) = 1$ and $Q_{\mathrm{tot}}(u,d,d) = 0$, pairwise products $Q_{\mathrm{pair}}(q_1, q_2, q_3) := q_1 q_2 + q_1 q_3 + q_2 q_3$, and squared-charge sums $Q_{\mathrm{self}}(q_1, q_2, q_3) := q_1^2 + q_2^2 + q_3^2$ satisfying
 $$
 Q_{\mathrm{tot}}(n)^2 - Q_{\mathrm{tot}}(p)^2 = -1, \qquad 3\bigl(Q_{\mathrm{pair}}(n) - Q_{\mathrm{pair}}(p)\bigr) = -1, \qquad 3\bigl(Q_{\mathrm{self}}(n) - Q_{\mathrm{self}}(p)\bigr) = -1.
 $$

@@ -19,7 +19,6 @@ export default remark({
     "pendleton-ross1981",
     "hill1981",
     "georgi-jarlskog1979",
-    "fritzsch1979",
     "koide1983plb",
     "sirlin1980",
     "pdg2024",

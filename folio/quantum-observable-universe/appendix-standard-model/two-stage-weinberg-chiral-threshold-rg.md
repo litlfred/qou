@@ -17,7 +17,7 @@ $$
 5\,B_1^{\mathrm{LR}} = 3\,B_2^{\mathrm{LR}} + 2\,B_{BL}^{\mathrm{LR}}, \qquad B_1^{\mathrm{LR}} - B_2^{\mathrm{LR}} = 88 - 4 N_\Phi + 4 N_\chi + 28 N_\Delta, \qquad B_1^{\mathrm{SM}} - B_2^{\mathrm{SM}} = 220 - 2 N_H,
 $$
 cancelling the generation multiplicity $N_g$ identically.
-3. *Two-stage minimal-SM coupling-triangle shift law.* For any $u_U, N_g, N_\Phi, N_\chi, N_\Delta, t_{\mathrm{UV}}, N_H, t_{\mathrm{IR}} \in R$, the minimal-SM linear form $\mathcal{T}_{\mathrm{SM1}}(u_1, u_2, u_3) := 115 u_1 - 333 u_2 + 218 u_3$ evaluated on $u_i = u_U + B_i^{\mathrm{LR}} t_{\mathrm{UV}} + B_i^{\mathrm{SM}} t_{\mathrm{IR}}$ ($i \in \{1, 2, 3\}$) satisfies \cite{amaldi-deboer-furstenau1991}
+3. *Two-stage minimal-SM coupling-triangle shift law.* For any $u_U, N_g, N_\Phi, N_\chi, N_\Delta, t_{\mathrm{UV}}, N_H, t_{\mathrm{IR}} \in R$, the minimal-SM linear form $\mathcal{T}_{\mathrm{SM1}}(u_1, u_2, u_3) := 115 u_1 - 333 u_2 + 218 u_3$ \cite{amaldi-deboer-furstenau1991} evaluated on $u_i = u_U + B_i^{\mathrm{LR}} t_{\mathrm{UV}} + B_i^{\mathrm{SM}} t_{\mathrm{IR}}$ ($i \in \{1, 2, 3\}$) satisfies
 $$
 \mathcal{T}_{\mathrm{SM1}}(u_1, u_2, u_3) = -\bigl(13860 + 2640 N_\Phi + 630 N_\chi + 1140 N_\Delta\bigr)\,t_{\mathrm{UV}} - 1320(N_H - 1)\,t_{\mathrm{IR}}.
 $$

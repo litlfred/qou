@@ -21,7 +21,6 @@ export default proposition({
     "jones1985",
     "jones1987",
     "wenzl1988",
-    "hoefsmit1974",
   ],
   tags: [
     "pair-production",

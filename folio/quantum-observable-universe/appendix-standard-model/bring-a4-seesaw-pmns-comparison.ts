@@ -22,6 +22,7 @@ export default remark({
     "antusch-maurer2011",
     "esteban-nufit2024",
     "pdg2024",
+    "mohapatra-senjanovic1980",
   ],
   computation: {
     engine: "mpmath",

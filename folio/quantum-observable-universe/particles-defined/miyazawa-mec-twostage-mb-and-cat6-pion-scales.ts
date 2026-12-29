@@ -10,10 +10,9 @@ export default theorem({
     "Two-pion $G$-parity isovector magnetic-moment monotonicity, two-stage Higgs-doublet bottom--tau anomalous-dimension interpolation, and Borromean Tait-network pion-scale enclosures",
   uses: ["def:aether-parameter", "def:borromean-baryon"],
   cites: [
-    "miyazawa1951",
-    "siegert1937",
     "ericson-weise1988",
     "pendleton-ross1981",
+    "lee-yang1956-gparity",
   ],
   computation: {
     engine: "mpmath",

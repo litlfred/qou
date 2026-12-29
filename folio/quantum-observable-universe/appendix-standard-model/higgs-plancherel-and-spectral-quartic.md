@@ -18,7 +18,7 @@ Let $R$ be a commutative ring and let $q, q^{-1} \in R$ satisfy $q q^{-1} = 1$, 
    7\bigl(3 y_t^4 + 3 y_b^4 + y_\tau^4\bigr) - \bigl(3 y_t^2 + 3 y_b^2 + y_\tau^2\bigr)^2 = 9\bigl(y_t^2 - y_b^2\bigr)^2 + 3\bigl(y_t^2 - y_\tau^2\bigr)^2 + 3\bigl(y_b^2 - y_\tau^2\bigr)^2.
    $$
 
-4. **Cleared Higgs Plancherel quartic and near-critical boundary curvature lock.** Comparing the spin-one Plancherel scalar relation $6 m_H = [3]_q v$ with the radiative quartic normalization $m_H^2 = (2\lambda) v^2$ of Coleman and Weinberg \cite{coleman-weinberg1973} and Degrassi, Di Vita, Elias-Miró, Espinosa, Giudice, Isidori, and Strumia \cite{degrassi2012} yields over $R$
+4. **Cleared Higgs Plancherel quartic and near-critical boundary curvature lock.** Comparing the spin-one Plancherel scalar relation $6 m_H = [3]_q v$ with the quartic normalization $m_H^2 = (2\lambda) v^2$ of Degrassi, Di Vita, Elias-Miró, Espinosa, Giudice, Isidori, and Strumia \cite{degrassi2012} (radiative mechanism: Coleman and Weinberg \cite{coleman-weinberg1973}) yields over $R$
    $$
    [3]_q^2 - 9 = (q - q^{-1})^2 \Bigl(6 + (q - q^{-1})^2\Bigr),
    $$

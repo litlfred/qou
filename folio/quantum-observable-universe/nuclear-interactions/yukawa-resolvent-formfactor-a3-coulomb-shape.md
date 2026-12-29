@@ -33,7 +33,7 @@ $$
   \qquad (k \ge 1).
 $$
 
-Then $f_{(1)}^2 = \tfrac{3}{8}$, $f_{(2)}^2 = \tfrac{75}{256}$, $f_{(3)}^2 = \tfrac{35721}{131072}$ (corresponding in $\mathbb{R}$ to $f_{(3)} = \tfrac{189\sqrt{2}}{512}$), $f_{(4)}^2 = \tfrac{552123}{2097152}$, and $f_{(5)}^2 = \tfrac{2216160375}{8589934592}$. Across all $k \ge 1$, the sequence obeys strict monotone descent in $R$ \cite{nolen-schiffer1969, koelink-swarttouw-1994}:
+Then $f_{(1)}^2 = \tfrac{3}{8}$, $f_{(2)}^2 = \tfrac{75}{256}$, $f_{(3)}^2 = \tfrac{35721}{131072}$ (corresponding in $\mathbb{R}$ to $f_{(3)} = \tfrac{189\sqrt{2}}{512}$), $f_{(4)}^2 = \tfrac{552123}{2097152}$, and $f_{(5)}^2 = \tfrac{2216160375}{8589934592}$. Across all $k \ge 1$, the sequence obeys strict monotone descent in $R$:
 
 $$
   f_{(k+1)}^2 \;<\; f_{(k)}^2,

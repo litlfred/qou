@@ -16,7 +16,6 @@ export default theorem({
     "hafstad-teller1938",
     "ikeda-takigawa-horiuchi1968",
     "cook-dallacasa1987",
-    "ame2020",
   ],
   computation: {
     engine: "mpmath",
