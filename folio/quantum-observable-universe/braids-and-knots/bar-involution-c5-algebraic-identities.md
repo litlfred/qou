@@ -2,7 +2,7 @@ Let $q$ be invertible, $h = q - q^{-1}$ and $[2]_q = q + q^{-1}$. The identities
 
 **Half-step factorisation.** The parameter $h$ factors into $h_{1/2} = q^{1/2} - q^{-1/2}$ and $q^{1/2} + q^{-1/2}$. The inversion $q^{1/2} \mapsto q^{-1/2}$ changes the sign of $h_{1/2}$ and fixes the second factor, so the bar-anti-symmetry of $h$ comes from $h_{1/2}$ alone.
 
-The second factor is not $1/z$. For the Markov parameter $z = q^3/(q^2+1)$ the reciprocal is $1/z = (q^2+1)/q^3 = [2]_q/q^2$. For real $q > 0$ it equals $q^{1/2} + q^{-1/2}$ only at $q = 1$. To see this, write $u = q^{1/2}$. The equation $u + u^{-1} = (u^2 + u^{-2})\,u^{-4}$ is $u^7 + u^5 - u^4 - 1 = 0$, that is
+The second factor is not $1/z$. For the Markov parameter $z = q^3/(q^2+1)$ the reciprocal is $1/z = (q^2+1)/q^3 = [2]_q/q^2$. For real $q > 0$ it equals the second factor only at $q = 1$. To see this, write the second factor as $u + u^{-1}$ with $u > 0$ and $u^2 = q$. The equation $u + u^{-1} = (u^2 + u^{-2})\,u^{-4}$ is $u^7 + u^5 - u^4 - 1 = 0$, that is
 
 $$
 (u - 1)(u^6 + u^5 + 2u^4 + u^3 + u^2 + u + 1) = 0,

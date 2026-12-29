@@ -10,7 +10,7 @@ It is symmetric and every object has a dual, `g⁻¹`.
 
 * `characterBalanced χ` — every homomorphism `χ : G →* U` is a balancing twist, `θ_g = χ g`.
 * `character_ribbon_iff` — it is ribbon at `g` exactly when `χ g * χ g = 1`.
-* `exists_balanced_not_ribbon` — so the identity of the infinite cyclic group gives a balancing
+* `exists_balanced_not_ribbon` — so the identity of the cyclic group of order three gives a balancing
   twist whose negative curl is not the inverse twist.
 * `pivotal_structures_are_twists` — the statement of the page: the bijection between pivotal
   structures and balancing twists, the two curls, the ribbon condition, and this example.
@@ -164,12 +164,12 @@ theorem character_ribbon_iff (χ : G →* U) (X : Graded G U) :
 /-- **The ribbon condition is not automatic**: there are a symmetric category with duals, a pivotal
 structure on it and an object at which the negative curl is not the inverse of the twist. -/
 theorem exists_balanced_not_ribbon :
-    ∃ (p : PivotalCategory (Graded (Multiplicative ℤ) (Multiplicative ℤ)))
-      (V : Graded (Multiplicative ℤ) (Multiplicative ℤ)),
+    ∃ (p : PivotalCategory (Graded (Multiplicative (Fin 3)) (Multiplicative (Fin 3))))
+      (V : Graded (Multiplicative (Fin 3)) (Multiplicative (Fin 3))),
       letI := p
       ptrRight (β_ V V).inv ≠ (pivotalTwist V).inv := by
-  let χ : Multiplicative ℤ →* Multiplicative ℤ := MonoidHom.id _
-  let V : Graded (Multiplicative ℤ) (Multiplicative ℤ) := ⟨Multiplicative.ofAdd 1⟩
+  let χ : Multiplicative (Fin 3) →* Multiplicative (Fin 3) := MonoidHom.id _
+  let V : Graded (Multiplicative (Fin 3)) (Multiplicative (Fin 3)) := ⟨Multiplicative.ofAdd 1⟩
   refine ⟨pivotalEquivBalanced.symm (characterBalanced χ), V, ?_⟩
   letI := pivotalEquivBalanced.symm (characterBalanced χ)
   have e : ∀ X, (pivotalTwist X).hom = (characterBalanced χ).twist X := fun X =>
@@ -203,8 +203,8 @@ theorem pivotal_structures_are_twists {C : Type u} [Category.{v} C] [MonoidalCat
       (∀ V : C, (ptrRight (β_ V V).inv)ᘁ = (pivotalTwist (Vᘁ)).inv) ∧
       (∀ V : C, ptrRight (β_ V V).inv = (pivotalTwist V).inv ↔
         (pivotalTwist (Vᘁ)).hom = (pivotalTwist V).homᘁ)) ∧
-    (∃ (p : PivotalCategory (Graded (Multiplicative ℤ) (Multiplicative ℤ)))
-      (V : Graded (Multiplicative ℤ) (Multiplicative ℤ)),
+    (∃ (p : PivotalCategory (Graded (Multiplicative (Fin 3)) (Multiplicative (Fin 3))))
+      (V : Graded (Multiplicative (Fin 3)) (Multiplicative (Fin 3))),
       letI := p
       ptrRight (β_ V V).inv ≠ (pivotalTwist V).inv) :=
   ⟨⟨pivotalEquivBalanced, fun _ _ => rfl, fun _ _ => rfl⟩,
