@@ -1,6 +1,6 @@
-Let $\mathbf{C}$ be a [quantum observable universe](#def:quantum-observable-universe) in which $V$ and $W$ have [carriers](#def:strand-force). It is *the Standard Model* when it satisfies the following three axioms.
+Let $\mathbf{C}$ be a [quantum observable universe](#def:quantum-observable-universe) in which the strands $V$ and $W$ named below have [carriers](#def:strand-force) and their volume forms are their [top exterior powers](#def:strand-degree). It is *the Standard Model* when it satisfies the following three axioms.
 
-- **S0** *(Strands)* Everything is built from three [independent](#def:independent-strands) [elementary](#def:elementary-strand) strands: a fundamental strand $V$ of degree $2$, a fundamental strand $W$ bigger than $V$, and a line $L$.
+- **S0** *(Strands)* Everything is built from three [independent](#def:independent-strands) [elementary](#def:elementary-strand) strands: a [fundamental strand](#def:fundamental-object) $V$ of degree two, a second fundamental strand $W$ [bigger than $V$](#def:flavoured-quantum-observable-universe), and a line $L$.
 - **S1** *(Matter, after Furey)* A strand of $W$ carries $x$ units of $L$ and a strand of $V$ carries $y$ units, where the whole numbers $x$ and $y$ are not both zero. The left-handed matter of one generation is
 $$
   \Lambda^i W \otimes \Lambda^j V \otimes L^{\otimes (ix + jy)}, \qquad 0 \le i \le 3, \quad 0 \le j \le 2, \quad i + j \text{ even},

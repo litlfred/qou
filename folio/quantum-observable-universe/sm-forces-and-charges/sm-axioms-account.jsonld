@@ -15,6 +15,7 @@
   "title": "What follows, and what the axioms leave out",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-standard-model",
+    "papers/quantum-observable-universe/blocks/prop-fundamental-strand-degree",
     "papers/quantum-observable-universe/blocks/prop-sm-charge",
     "papers/quantum-observable-universe/blocks/prop-sm-anomalies",
     "papers/quantum-observable-universe/blocks/prop-sm-handedness",

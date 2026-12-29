@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-elementary-strand",
     "papers/quantum-observable-universe/blocks/prop-elementary-strand-force",
-    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-fundamental-object",
     "papers/quantum-observable-universe/blocks/prop-quantum-observable-universe-exists"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-elementary-strand",
