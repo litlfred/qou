@@ -1,6 +1,6 @@
 # A cube root of `q` from the volume form of colour
 
-Date: 2026-12-29. Lean: `MathlibExt/StrandRootOfQ.lean` (no `sorry`, standard axioms). No page, axiom or named choice is changed.
+Date: 2026-12-29. Lean: `MathlibExt/StrandRootOfQ.lean` (no `sorry`, standard axioms). Page: `thm:volume-form-root-of-q`. No axiom or named choice is changed.
 
 ## 1. The root
 
@@ -57,5 +57,5 @@ N44 stays open. In its notation `s = u`, `r = t` and `r² = w`.
 | Each factor carries the `Z/3` grading | Partly. The automorphism `r ↦ ω r` of the closure is the change of the colour root. A crossing with a colour-neutral body (`i = 0` mod 3) does not change under it. That a single cell factor is such a crossing is still assumed |
 
 Two further points on the former closure.
-- The splits `(0, 6)` and `(6, 0)`, with factors `1` and `q⁻¹`, are also invariant under the colour change. The closure lists only `a, b ∈ {1, 2, 4, 5}`, so these need a separate reason to be excluded.
+- The splits `(0, 6)` and `(6, 0)`, with factors `1` and `q⁻¹`, are also invariant under the colour change. What excludes them is the condition that each cell strictly lowers the share, not the colour argument.
 - The chosen factor `u⁻¹` changes sign under `u ↦ -u`. So invariance can be asked for the colour root only, not for both roots.
