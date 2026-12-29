@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T09:32:34Z",
- "generatedBy": "preview-index.yml run 52491408666",
+ "generatedAt": "2026-12-29T09:37:25Z",
+ "generatedBy": "preview-index.yml run 52492517219",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,51 @@
  },
  "prs": [
   {
+   "number": 21516,
+   "title": "Retire nine unused Confinement Lean modules to fsh-guts",
+   "stage": "ready",
+   "labels": [],
+   "head": "5844d76d19dbe6bc5431904ecf5c807a18da5ea0",
+   "branch": "claude/confinement-retire-nine-2026-12-29",
+   "updatedAt": "2026-12-29T09:35:42Z",
+   "createdAt": "2026-12-29T09:35:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
+  },
+  {
+   "number": 21512,
+   "title": "Audit which axioms each definition needs, and run the vacuum/aether check",
+   "stage": "ready",
+   "labels": [],
+   "head": "65506c5b77f0fa97b255c0e94148d6b18820e77b",
+   "branch": "claude/axiom-level-audit-2026-12-29",
+   "updatedAt": "2026-12-29T09:33:47Z",
+   "createdAt": "2026-12-29T09:02:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMTfshMAFaEw1EqRmWj4x5TZ"
+   }
+  },
+  {
+   "number": 21515,
+   "title": "Forces, sectors and exterior states before transcription; the Standard Model in that language",
+   "stage": "ready",
+   "labels": [],
+   "head": "2bc14d439a076765de3f2af94abad8bbd4e7e680",
+   "branch": "claude/forces-and-sectors-2026-12-29",
+   "updatedAt": "2026-12-29T09:33:11Z",
+   "createdAt": "2026-12-29T09:31:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMTfshMAFaEw1EqRmWj4x5TZ"
+   }
+  },
+  {
    "number": 21501,
    "title": "More pages fully proved in Lean, with corrections (issues 21420\u201321478)",
    "stage": "ready",
@@ -122,21 +167,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
-   }
-  },
-  {
-   "number": 21515,
-   "title": "Forces, sectors and exterior states before transcription; the Standard Model in that language",
-   "stage": "ready",
-   "labels": [],
-   "head": "59d3c0a373b906945a39b2e27fc736d4d2464b5a",
-   "branch": "claude/forces-and-sectors-2026-12-29",
-   "updatedAt": "2026-12-29T09:31:54Z",
-   "createdAt": "2026-12-29T09:31:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMTfshMAFaEw1EqRmWj4x5TZ"
    }
   },
   {
@@ -172,20 +202,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
-  },
-  {
-   "number": 20995,
-   "title": "Proton rows: cite the proton relation, not the Borromean volume as mass",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "949d7594aa090c9a95bd91aa5d0e1154f66befb4",
-   "branch": "claude/defsync-proton-volume-2026-12-27",
-   "updatedAt": "2026-12-29T09:27:37Z",
-   "createdAt": "2026-12-27T20:13:40Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 20392,
@@ -259,21 +275,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu4LimGEftzQiY4FmVZbMGDq"
-   }
-  },
-  {
-   "number": 21512,
-   "title": "Audit which axioms each definition needs, and run the vacuum/aether check",
-   "stage": "ready",
-   "labels": [],
-   "head": "5ea1a5357b20903f8876a05de0af5d681c3e96ad",
-   "branch": "claude/axiom-level-audit-2026-12-29",
-   "updatedAt": "2026-12-29T09:08:48Z",
-   "createdAt": "2026-12-29T09:02:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMTfshMAFaEw1EqRmWj4x5TZ"
    }
   },
   {
