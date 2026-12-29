@@ -17,7 +17,7 @@ Pages: braid-lifting-compatibility.
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-29 at f2dac49ba7ae, one clause open); owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-29 at b68361b3fc6b); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -34,3 +34,6 @@ Open:
 1. "As the tensor product of modules does" is not in the theorem. It is true, and short: over a commutative ring `R`, `tensorLeft W` on
 `ModuleCat R` is a left adjoint (`ihom.adjunction W`), and `tensorRight W` is isomorphic to it by `BraidedCategory.tensorLeftIsoTensorRight`.
 Both statements compile here for diagrams over the natural numbers. Add them as an item.
+
+Settled at b68361b3fc6b. Clause 1: item 6 states, for modules over every commutative ring, that the tensor product preserves colimits in
+each variable, for the same small shapes as item 4. The theorem compiles here on `propext`, `Classical.choice`, `Quot.sound`.

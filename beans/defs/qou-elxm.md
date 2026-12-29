@@ -17,7 +17,7 @@ Pages: reducible-reps.
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-29 at f2dac49ba7ae, three clauses open); owner card (wording changes); merged.
+- [ ] Second reading (read 2026-12-29 at b68361b3fc6b, one clause open); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -43,3 +43,11 @@ zero ring, and "commutative exactly when `q^2 = 1`" is empty there. Say that `gr
 equivalence stays, say that it is for the relation `E F - F E = c (K - K^{-1})` with any scalar `c`, as in Lean.
 3. "Lusztig's form is a different algebra" is not in the theorem. Either drop it, or say and prove what it means: `E^l` is nonzero in
 `U_q`, but in Lusztig's form it is `[l]! E^{(l)} = 0`, so the natural map is not injective.
+
+Read again at b68361b3fc6b; the theorem compiles here on the standard axioms. Clause 1 is settled: item 4 names both maps and shows that
+`x y` is not a scalar multiple of `y x`. Clause 2 is settled: the page says that `gr U_q` is not commutative, and gives the equivalence for
+the relation with a general scalar `c`. Clause 3 is settled on the page, but one point is left in Lean:
+
+Open: the last part of item 8, `[n]! x = e^n -> e^n = 0`, is for `x, e` in `B`, and `B` is a commutative ring in the theorem. Lusztig's
+form is not commutative, so the case that the page names is not covered. State it for every ring `B'` with `[Ring B'] [Algebra R B']`; the
+proof is the same.

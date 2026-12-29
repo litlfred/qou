@@ -17,4 +17,28 @@ Pages: finite-field-realisation, finite-fields-intro, braid-base-field.
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading; owner card (wording changes); merged.
+- [ ] Second reading (read 2026-12-29 at b68361b3fc6b, three clauses open); owner card (wording changes); merged.
+
+## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
+
+Read at b68361b3fc6b, `finite-field-realisation` and the changed sentences on `finite-fields-intro`, `jones-polynomials`,
+`models-qou-zadachi-intro` and `braid-base-field`, against `characteristic_p_every_item`. The theorem compiles here and uses only
+`propext`, `Classical.choice`, `Quot.sound`.
+
+Agree: root of unity if and only if algebraic over the prime field; a normalised two-sided integral if and only if `q` is transcendental,
+with the case `q^2 = 1` covered by `[p] = p = 0`; the same for a direct sum of simple subcoalgebras, and the failure of semisimplicity
+of the comodules follows with the non-split subcoalgebra of bean qou-elxk; the model for `q = s^2` with `s` transcendental, which is
+`qouModel`, so the pairing, observability, the fundamental object and the twist `s^3` are those of `comodule-universe`; and `F_p(t)`.
+The correction of the old page is right.
+
+Open, all on the pages:
+1. `finite-field-realisation`, first sentence: "A quantum observable universe exists in characteristic `p`, but not over a finite field."
+The theorem excludes only the comodules of `O_q(SU(2))` with their Hopf-Haar object. It says nothing about other models over a finite
+field. Restrict the sentence to `O_q(SU(2))`. For the same reason, in `finite-fields-intro`, "A model in characteristic `p` needs a parameter
+that is transcendental" should say "A model of this kind".
+2. `jones-polynomials`: the comodules "over a finite field" carry the `R`-matrix. The braiding needs a square root `s` of `q` in the field,
+as `braid-base-field` now says. Add this.
+3. Other pages still claim the old model over finite fields: `chapter-overview` ("shows the axioms realised ... over finite fields"),
+`witt-vector-lifting-intro` ("The `F_p` realisation provides one over characteristic `p`", next to a passage by Witt vectors, which
+needs a perfect field and so does not apply to `F_p(t)` as it stands), and the introduction that lists "finite-field fusion categories".
+Bring them into line.
