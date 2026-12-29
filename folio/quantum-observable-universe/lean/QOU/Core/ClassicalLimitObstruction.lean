@@ -20,7 +20,7 @@ scalar `χ(A)`.
 > cohomology-to-homology with a Nakayama twist (Brown–Zhang), the
 > "unique deformation direction" is a class in `HH¹` not `HH²`, and at
 > `q = 1` Whitehead's lemma gives `HH²(U(𝔤), M) = 0`.  One-dimensionality is
-> now the hypothesis **(E1) of the Wigner axiom**
+> now the hypothesis **(E1) of the Wigner–Euler conjecture**
 > (`QOU.AlgebraicSubstrate.WignerAxiom`, `conj:wigner-axiom`), and the
 > scalar is `χ_eu(M₀) = 2 − 2g`, the Euler characteristic of the BASE
 > CURVE (formerly written `χ(A)`; the trace of the identity of `A` is a
@@ -52,7 +52,7 @@ structure ClassicalLimitObstruction (k : Type*) [CommRing k] where
   dim : ℕ
   /-- The Euler characteristic of the base curve, `χ_eu(M₀) = 2 − 2g`,
       to which the generator of the obstruction line pairs under the
-      Wigner axiom.  (This field read "`χ(A) = tr(id_A)`" until 2026-09-15;
+      Wigner–Euler conjecture.  (This field read "`χ(A) = tr(id_A)`" until 2026-09-15;
       `tr(id_A)` is the quantum dimension of `A`, a different object.) -/
   eulerChar : ℤ
 

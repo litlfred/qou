@@ -2,7 +2,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.Algebra.Module.Submodule.Range
 
 /-!
-# The Wigner axiom — `conj:wigner-axiom`
+# The Wigner–Euler conjecture — `conj:wigner-axiom`
 
 The content block `def:skein-resolution-obstruction` and the theorem
 `thm:qou-obstruction-reduction` need the classical-limit obstruction space of
@@ -64,7 +64,7 @@ namespace QOU.AlgebraicSubstrate
 
 open Module
 
-/-- **The Wigner axiom** (`conj:wigner-axiom`).  `Obs` is the classical-limit
+/-- **The Wigner–Euler conjecture** (`conj:wigner-axiom`).  `Obs` is the classical-limit
 obstruction space (`HH²(𝒰_q, Ad)` of `def:classical-limit-obstruction`) as a
 `k`-vector space, `H` is the archimedean receiving space (`H²(M₀; k)` for the
 base curve), `realise` is the tower comparison map and `euler` is the Euler
