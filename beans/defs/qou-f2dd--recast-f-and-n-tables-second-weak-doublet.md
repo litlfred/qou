@@ -9,7 +9,7 @@ tags:
     - standard-model
     - n-table
 created_at: 2026-12-29T16:38:35Z
-updated_at: 2026-12-29T17:08:16Z
+updated_at: 2026-12-29T20:20:00Z
 parent: qou-x2v3
 ---
 
@@ -31,9 +31,14 @@ parent: qou-x2v3
 
 **Added 18:1xZ (owner 17:47:30Z "formalize and write up").** Volume II: `rem:beyond-by-relation`, `prop:strands-joined`, `rem:joined-strands-su5`, `prop:further-line`. Volume III: `rem:testing-relations`. Lean `MathlibExt.StrandsJoined`, no sorry.
 
-**Next step.**
-0. The owner reads the new pages. N34 moved into S0, 16 counted (owner tap 18:09:24Z); the remainder is F40. The elliptic colour row is provisional: drop it if no crossing fits Volume I's axioms. Take the F32 row text when its PR exists.
-1. Keep #21562 mergeable; retarget it to `main` when the Standard Model axioms land.
-2. If wanted, move the Lean obstruction from the project file into `MathlibExt.ElementaryStrand` with a statement in the paper.
+**State 2026-12-29 20:20Z. Stopped; the owner hands over to another agent** (20:18:48Z "agent taking over. stand down."). PR #21562 is a draft on `main`, mergeable, head 46d8d44b7. `main` with the Standard Model axioms is merged in, 12 rows are counted, F32 is a sum over orderings (#21573), `mathlibContrib` is pinned to c4620056a4. S0 says that the crossings of V and W have two eigenvalues, so "not elliptic" is a consequence; the elliptic colour row stays.
+- Passed: named-choices ratchet, references.bib, graph check (one small merge before this head).
+- Not run on this head: paper preflight, strangler ratchet, Lean build with the new pin.
 
-**Waits on.** The owner's approval to merge #21562, and before it, by the merge steward: #21542, #21549, #21557 and the PR of the Standard Model axioms (not opened yet).
+**Next step.**
+1. Add the six row splits the owner approved. They are a patch in the project files, `n26-n12-force-strands-2026-12-29/splits-commit.patch`, not on the branch.
+2. Run the three checks above. Keep the committed indices: `gen-volume-indices.ts` without the mathlib4 fork drops 187 Lean links.
+3. An independent check of `prop:strands-joined` and `prop:further-line` against `MathlibExt.StrandsJoined`; so far only the author's.
+4. The owner reads the pages.
+
+**Waits on.** The owner's approval to merge #21562. The PRs before it are in `main`.
