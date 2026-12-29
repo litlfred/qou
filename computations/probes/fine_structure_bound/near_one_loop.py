@@ -75,7 +75,7 @@ def L5():
         print("L5 box",dims,*o,flush=True)
 def L6():
     for dims,n in (((4,)*3,1200),((6,)*3,80)):
-        X=Torus(dims); D=3; k=np.array(np.meshgrid(*[2*np.pi*np.fft.fftfreq(L) for L in dims],indexing="ij",sparse=False)); d=np.exp(1j*k)-1; l=(abs(d)**2).sum(0); l[0,0,0]=np.inf
+        X=Torus(dims); D=3; k=np.array(np.broadcast_arrays(*np.ix_(*[2*np.pi*np.fft.fftfreq(L) for L in dims]))); d=np.exp(1j*k)-1; l=(abs(d)**2).sum(0); l[0,0,0]=np.inf
         for m in (float(sys.argv[2]),):
             for t in (.1,.4):
                 b=wave(X,1.); z=np.zeros_like(b); l0=np.linalg.slogdet(wilson(X,z,m))[1]; lb=np.linalg.slogdet(wilson(X,b,m))[1]; v=[]
