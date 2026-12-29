@@ -9,7 +9,7 @@
 | $\langle V \rangle$ and $\langle W \rangle$ share only the vacuum | assumed |
 | There is a charge line $L$, independent of both | assumed |
 | No power of $L$ is transparent to $L$, so hypercharge is a whole number of units | assumed |
-| The phase of $L$ may be chosen at every point of space, which gives the photon and hypercharge fields | the usual gauge argument, assumed |
+| The phase of $L$ may be chosen at every point of space, which gives the hypercharge field; the photon is its mixture with the neutral weak field | the usual gauge argument, assumed |
 | $V$ and $W$ have carriers, for example because idempotents split and their loop values are units | assumed |
 | There are no further strands | assumed |
 | Matter is built from exterior states of one $W$ ladder and one $V$ ladder, with $i + j$ even | assumed ([One Generation](#chap:sm-one-generation)) |
