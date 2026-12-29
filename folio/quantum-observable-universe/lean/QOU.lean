@@ -6370,6 +6370,7 @@ import QOU.StandardModel.ChandrasekharLimitAndPolytropeStabilityBridge
 import QOU.StandardModel.CharacterCompletenessTable
 import QOU.StandardModel.ChargeFromStrandLabels
 import QOU.StandardModel.ChargedCurrentVertexFermionRowsAndBsmScales
+import QOU.StandardModel.ChargedLoopShift
 import QOU.StandardModel.CharmD0MixingDoubleGIMAndUSpinCPBridge
 import QOU.StandardModel.CharmStrangeLabelCollapse
 import QOU.StandardModel.ChiralFermionBraidWords
@@ -6891,6 +6892,7 @@ import QOU.StandardModel.StrandGrid
 import QOU.StandardModel.StandardModelCharges
 import QOU.StandardModel.StandardModelComplete
 import QOU.StandardModel.TermAddresses
+import QOU.StandardModel.TermLists
 import QOU.StandardModel.StrongCPAndEtaPrimeAnomalyBridge
 import QOU.StandardModel.StrongCPFluxPremise
 import QOU.StandardModel.StrongCPNearestNeighborSU3
@@ -16830,6 +16832,8 @@ import QOU.Transcendental.StandardModel.AlphaEmFormBIsZeroDefectFormC
 import QOU.Transcendental.StandardModel.AlphaEmFormBQedTwoLoopComparison
 import QOU.Transcendental.StandardModel.AlphaEmFormCDefectPositivity
 import QOU.Transcendental.StandardModel.AnomalousMomentIntegral
+import QOU.Transcendental.StandardModel.ChargedLoopBound
+import QOU.Transcendental.StandardModel.ChargedLoopTwoSided
 import QOU.Transcendental.StandardModel.ComptonHelicityAngular
 import QOU.Transcendental.StandardModel.CurrentSumError
 import QOU.Transcendental.StandardModel.DressedLoopBound
@@ -16881,6 +16885,7 @@ import QOU.Transcendental.StandardModel.QCDTwoLoopExactIntegralReal
 import QOU.Transcendental.StandardModel.QCDTwoLoopExactIntegralReal.BranchUnique
 import QOU.Transcendental.StandardModel.QuaternionicElectroweakReal
 import QOU.Transcendental.StandardModel.QuaternionicSpectralResolventsReal
+import QOU.Transcendental.StandardModel.SpinorLoopCeiling
 import QOU.Transcendental.StandardModel.StrongCPWritheCancellationAndStringTension
 import QOU.Transcendental.StandardModel.Su3Su2U1Z6ComplexGroupIso
 import QOU.Transcendental.StandardModel.UniformLoopBound
