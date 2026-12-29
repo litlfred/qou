@@ -25,3 +25,11 @@ Theorem on the photon vertex, thm:photon-vertex-least-action (PR for issue 18371
 
 ## 2026-12-29 — no order needed; adelic form (PR #21642, issue #21641)
 Owner card "A + B". (A) The degree lemma and max-plus composition now take a positive cone instead of an ordered ring. The order was only the no-cancellation hypothesis. Positive integers form a cone in any char-0 ring (Q_p, C, adeles of Q). (B) New conj:adelic-least-action: least action -v_P(tr) at every non-cancelling place P of Q(q). At infinity this is this conjecture. Untested at finite places. Next test: evaluate the selected positive words' traces at q=0, q^2+1 (Phi_4, a pole of z) and other Phi_n; the least-action-families "roots of unity" items are the natural cases.
+
+## 2026-12-29 (later): finite-place tests and restatement (PRs #21642, #21648, merged)
+
+- Original all-places form fails at q = 0 in the two `atom2 = ep` bond sets (sigma5^2 a0 = 0 vs -3).
+- Mirrored q = 0 equals the infinity statement: tr(T_wbar)(q) = tr(T_w)(1/q), 505/505 words, proved by T2N32MarkovMirror.markov_param_mirror.
+- Infinity and q^2+1 hold on a fresh H4 set; q^2+1 ties often; cone undetermined there (Q(i)).
+- Owner card "Restate as proposed": conj:adelic-least-action is now infinity (bar-paired with 0) plus non-cancelling cyclotomic places; "one positive cone up to a common unit".
+- Still OPEN: the conjecture itself. Next tests: the roots-of-unity families of rem:least-action-families at Phi_n; a feasible set where q^2+1 separates.
