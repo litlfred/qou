@@ -110,3 +110,7 @@ loaded ideal ckpt
 ideal pivots 48620
 weight-0 unknowns 6842
 resumed rank 6793 skip 6600
+x 6800 deg 12 rank 6803 / 6842 352s
+modular rank 6842 of 6842 rows 435653 in 363.2s
+(2,2) h(cS(c)) = 1/120393 predicted 1/120393
+(3,1) h(cS(c)) = 1/116025 predicted 1/116025
