@@ -6,11 +6,17 @@ These notes explain the axioms of a :refterm[quantum observable universe]{#quant
 
 **No hidden symmetry (N1).** The reduced adjoint object carries the generators of the symmetry. An invariant state in it would be a generator that every other one leaves unchanged. By the pattern of Noether's theorem it would be a conserved charge separate from the rest. N1 says that there is none. This reading is a guide, and nothing below uses it. N0 bounds the symmetry from above, and N1 leaves no part of it hidden.
 
-**Duals (W0).** The duals $W^{\vee}$ come with an evaluation $W \otimes W^{\vee} \to \mathbf{1}_R$ and a coevaluation $\mathbf{1}_R \to W^{\vee} \otimes W$ satisfying the [snake identities](#def:snake-identity). No other object can have a dual ([objects with duals](#prop:objects-with-duals)), so the Hopf--Haar object $A_R$ may have infinite rank.
+**Duals (W0).** The duals $W^{\vee}$ come with an evaluation $W \otimes W^{\vee} \to \varnothing_R$ and a coevaluation $\varnothing_R \to W^{\vee} \otimes W$ satisfying the [snake identities](#def:snake-identity). No other object can have a dual ([objects with duals](#prop:objects-with-duals)), so the Hopf--Haar object $A_R$ may have infinite rank.
 
-**The Haar pairing (W1).** The axiom says that the transcribed pairing $\tau(\mathrm{ev}_A) \colon \tau(A) \otimes_R \tau(A) \to R$, $(a, b) \mapsto \int_{A_R} ab$, has trivial left radical, $\ker \tau(\mathrm{ev}_A)^{\flat} = 0$. On a finite truncation where $\int ab$ is perfect, the [snake identities](#def:snake-identity) give the self-dual Frobenius isomorphism $A_{\le J} \xrightarrow{\sim} A_{\le J}^{\vee}$.
+**The time of an antiparticle (W0).** The rule $T_{X^{\vee}} = (T_X)^{\vee}$ says that one turn can be moved across the evaluation $\mathrm{ev} \colon X \otimes X^{\vee} \to \varnothing$. It does not matter whether the particle or the antiparticle makes it:
+$$
+  \mathrm{ev} \circ (T_X \otimes \mathrm{id}_{X^{\vee}}) \;=\; \mathrm{ev} \circ (\mathrm{id}_X \otimes T_{X^{\vee}}) .
+$$
+The axiom asks for this in $\mathbf{C}$, where the strands and the aether live. Every pairing $e \colon X \otimes Z \to \varnothing$ with an object $X$ that has a dual is $\mathrm{ev} \circ (\mathrm{id}_X \otimes g)$ for one map $g \colon Z \to X^{\vee}$, and $T$ is natural. So a turn can be moved across every such pairing, and in the same way when $X$ stands on the right. In particular $\int (Ta)\, b = \int a\, (Tb)$ when $a$ and $b$ lie on strands of the aether that have antiparticles, and there [a loop has one value](#prop:left-trace-equals-right-trace). In the literature a balanced category with duals and this rule is called a *ribbon* category \cite{reshetikhin-turaev1990}. The rule does not follow from the [axioms of a quantum universe](#rem:axiom-independence).
 
-**The volume form (W2).** Write $\epsilon \colon \Lambda^2 V \xrightarrow{\ \sim\ } \mathbf{1}_R$ for the isomorphism; by strong monoidality $\tau(\Lambda^2 V_{\mathrm f}) \cong \tau(\mathbf{1}) \cong R$. Every monoidal gauge automorphism $g$ preserves it, because $\epsilon$ is a morphism of $\mathcal{D}_R$, so $g$ is natural along it, and $g_{\mathbf{1}_R} = \mathrm{id}$:
+**The integral and its pairing (W1).** An integral is part of the axiom, since the [axioms of a quantum universe](#rem:haar-integral-hypotheses) do not provide one. Transcription is strong monoidal, so it carries $\int$ and $\mu$ to $A_R$. The axiom says that the transcribed pairing $\tau(\mathrm{ev}_A) \colon \tau(A) \otimes_R \tau(A) \to R$, $(a, b) \mapsto \int_{A_R} ab$, has trivial left radical, $\ker \tau(\mathrm{ev}_A)^{\flat} = 0$. On a finite truncation where $\int ab$ is perfect, the [snake identities](#def:snake-identity) give the self-dual Frobenius isomorphism $A_{\le J} \xrightarrow{\sim} A_{\le J}^{\vee}$.
+
+**The volume form (W2).** Write $\epsilon \colon \Lambda^2 V \xrightarrow{\ \sim\ } \varnothing_R$ for the isomorphism; by strong monoidality $\tau(\Lambda^2 V_{\mathrm f}) \cong \tau(\varnothing) \cong R$. Every monoidal gauge automorphism $g$ preserves it, because $\epsilon$ is a morphism of $\mathcal{D}_R$, so $g$ is natural along it, and $g_{\varnothing_R} = \mathrm{id}$:
 
 ```tex
 \begin{equation}\label{eq:categorical-volume-constraint}
@@ -19,13 +25,13 @@ These notes explain the axioms of a :refterm[quantum observable universe]{#quant
               \ar[d, "\epsilon"', two heads]
   & \Lambda^2 V \ar[d, "\epsilon", two heads]
   \\
-  \mathbf{1}_R \ar[r, "g_{\mathbf{1}_R} = \mathrm{id}"']
-  & \mathbf{1}_R
+  \varnothing_R \ar[r, "g_{\varnothing_R} = \mathrm{id}"']
+  & \varnothing_R
 \end{tikzcd}
 \end{equation}
 ```
 
-The scalar $-s^{-1}$ in W2 is one the balancing axiom allows: since $\Lambda^2 V \cong \mathbf{1}_R$ and $T_{\mathbf{1}_R} = \mathrm{id}$, balancing forces $s^2 c^2 = 1$ for any braiding scalar $c$ on the quotient, and the antisymmetric choice is $c = -s^{-1}$. The antisymmetry pin excludes the trivial choice $V = \mathbf{1}_R$, $\Lambda^2 V = \mathbf{1}_R \otimes \mathbf{1}_R$: there $c = s = 1$, so $\pi = -\pi$, which makes $\pi$ zero whenever $2$ is invertible in $R$.
+The scalar $-s^{-1}$ in W2 is one the balancing axiom allows: since $\Lambda^2 V \cong \varnothing_R$ and $T_{\varnothing_R} = \mathrm{id}$, balancing forces $s^2 c^2 = 1$ for any braiding scalar $c$ on the quotient, and the antisymmetric choice is $c = -s^{-1}$. The antisymmetry pin excludes the trivial choice $V = \varnothing_R$, $\Lambda^2 V = \varnothing_R \otimes \varnothing_R$: there $c = s = 1$, so $\pi = -\pi$, which makes $\pi$ zero whenever $2$ is invertible in $R$.
 
 W2 is a statement about any two fundamental strands. A volume form in degree two gives $\mathrm{SL}(2)$.
 
@@ -33,4 +39,4 @@ W2 is a statement about any two fundamental strands. A volume form in degree two
 
 Causal chirality descent is not an axiom here: it is condition (3) on [models of a quantum universe](#def:quantum-universe-model), and a model of a quantum observable universe inherits it. It is needed because components that are disconnected at one stage and joined at a later one cannot be merged by the forward inclusions alone: a ring map from $A_1 \times A_2$ to a domain kills a factor ([component gluing](#prop:component-chirality-gluing)).
 
-**Canonical two-layer scalar readout.** A model $(\mathbf{C}, A, \tau)$ of a quantum observable universe carries two canonical $R$-valued scalar readouts determined by the layer in which an operator lives: on closed pre-transcription diagrams $e \in \mathrm{End}_{\mathbf{C}}(\mathbf{1})$, unit coherence and unit simplicity evaluate $e$ directly in $R$ via $\mathrm{End}_{\mathbf{C}}(\mathbf{1}) \to \mathrm{End}_{\mathcal{D}_R}(\mathbf{1}_R) \xrightarrow{\sim} R$; on post-transcription module endomorphisms $T \in \mathrm{End}_R(\tau(W))$ of finite-rank free fibres $\tau(W) \cong R^n$, the standard module trace $\mathrm{tr}_R(T) \in R$ supplies the unique normalized tracial linear functional.
+**Canonical two-layer scalar readout.** A model $(\mathbf{C}, A, \tau)$ of a quantum observable universe carries two canonical $R$-valued scalar readouts determined by the layer in which an operator lives: on closed pre-transcription diagrams $e \in \mathrm{End}_{\mathbf{C}}(\varnothing)$, unit coherence and unit simplicity evaluate $e$ directly in $R$ via $\mathrm{End}_{\mathbf{C}}(\varnothing) \to \mathrm{End}_{\mathcal{D}_R}(\varnothing_R) \xrightarrow{\sim} R$; on post-transcription module endomorphisms $T \in \mathrm{End}_R(\tau(W))$ of finite-rank free fibres $\tau(W) \cong R^n$, the standard module trace $\mathrm{tr}_R(T) \in R$ supplies the unique normalized tracial linear functional.

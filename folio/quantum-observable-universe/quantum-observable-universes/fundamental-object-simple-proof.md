@@ -1,6 +1,6 @@
 An endomorphism of one strand slides through a crossing. In the chiral braiding $c_q$ the two basis vectors are treated differently, and only a scalar passes.
 
-**Step 1: the equation.** The braiding is natural, so $\beta_{V_0,V_0} \circ (f \otimes \mathrm{id}) = (\mathrm{id} \otimes f) \circ \beta_{V_0,V_0}$. Apply $\tau$, which is monoidal, and cancel the unit $r$. With $\varphi = \tau(f)$ this gives
+**Step 1: the equation.** The braiding is natural, so $\beta_{V_{\mathrm f},V_{\mathrm f}} \circ (f \otimes \mathrm{id}) = (\mathrm{id} \otimes f) \circ \beta_{V_{\mathrm f},V_{\mathrm f}}$. Apply $\tau$, which is monoidal, and cancel the unit $r$. With $\varphi = \tau(f)$ this gives
 $$
   c_q\,(\varphi \otimes \mathrm{id}) = (\mathrm{id} \otimes \varphi)\,c_q . \tag{1}
 $$
@@ -13,4 +13,4 @@ $$
 
 So $\varphi = \varphi_{00} \cdot \mathrm{id}_V$. The scalar is unique because $V$ is free of positive rank. This proves item 1.
 
-**Step 3: from $V$ to $V_0$.** Let $\tau(f) = s \cdot \mathrm{id}_V$. If $\tau$ is $R$-linear, then $\tau(s \cdot \mathrm{id}_{V_0}) = s \cdot \mathrm{id}_V = \tau(f)$, and injectivity gives $f = s \cdot \mathrm{id}_{V_0}$. If also $f = t \cdot \mathrm{id}_{V_0}$, then $\tau(f) = t \cdot \mathrm{id}_V$, and $t = s$ by item 1. This proves item 2.
+**Step 3: from $V$ to $V_{\mathrm f}$.** Let $\tau(f) = s \cdot \mathrm{id}_V$. If $\tau$ is $R$-linear, then $\tau(s \cdot \mathrm{id}_{V_{\mathrm f}}) = s \cdot \mathrm{id}_V = \tau(f)$, and injectivity gives $f = s \cdot \mathrm{id}_{V_{\mathrm f}}$. If also $f = t \cdot \mathrm{id}_{V_{\mathrm f}}$, then $\tau(f) = t \cdot \mathrm{id}_V$, and $t = s$ by item 1. This proves item 2.

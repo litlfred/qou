@@ -1,24 +1,24 @@
 The Frobenius pairing makes the finite truncations of $A$ self-dual. The motivating instance is the Haar pairing on the coordinate ring of $\mathrm{SU}(2)$ (see [example](#ex:frobenius-pairing-su2)). 
 
-Let $(\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) with multiplication $\mu \colon A \otimes A \to A$ and Haar integral $\int_A \colon A \to \mathbf{1}$. The **:defterm[Frobenius pairing]{#frobenius-pairing}** $\int ab$ is the composite:
+Let $(\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) with multiplication $\mu \colon A \otimes A \to A$ and an [invariant integral](#def:quantum-universe) $\int_A \colon A \to \varnothing$. The **:defterm[Frobenius pairing]{#frobenius-pairing}** $\int ab$ is the composite:
 
 ```tex
 \begin{equation}\label{eq:frobenius-pairing}
 \begin{tikzcd}[column sep=2.5em]
   A \otimes A \ar[r, "\mu"]
   & A \ar[r, "\int_A"]
-  & \mathbf{1}
+  & \varnothing
 \end{tikzcd}
 \end{equation}
 ```
 
-The Frobenius pairing is *non-degenerate*, or *perfect*, on $A$ when it induces an isomorphism $A \xrightarrow{ \sim } A^{\vee}$. Equivalently, the snake identities hold: there exists a coevaluation $\tilde{\eta} \colon \mathbf{1} \to A \otimes A$ such that the composites
+The Frobenius pairing is *non-degenerate*, or *perfect*, on $A$ when it induces an isomorphism $A \xrightarrow{ \sim } A^{\vee}$. Equivalently, the snake identities hold: there exists a coevaluation $\tilde{\eta} \colon \varnothing \to A \otimes A$ such that the composites
 
 $$
-A \xrightarrow{\rho^{-1}} A \otimes \mathbf{1}
+A \xrightarrow{\rho^{-1}} A \otimes \varnothing
   \xrightarrow{\mathrm{id} \otimes \tilde{\eta}} A \otimes A \otimes A
   \xrightarrow{\alpha^{-1}} (A \otimes A) \otimes A
-  \xrightarrow{(\int_A \circ \mu) \otimes \mathrm{id}} \mathbf{1} \otimes A
+  \xrightarrow{(\int_A \circ \mu) \otimes \mathrm{id}} \varnothing \otimes A
   \xrightarrow{\lambda_A} A
 $$
 

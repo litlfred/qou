@@ -33,7 +33,7 @@
   "defines": [
     "quantum-universe-model"
   ],
-  "leanRef": "qou:QOU.Core.FunctorialModels.QUModel",
+  "leanRef": "qou:QOU.Core.FunctorialModels.UniverseModel",
   "text": "quantum-universe-model.md",
   "provenance": "authored"
 }

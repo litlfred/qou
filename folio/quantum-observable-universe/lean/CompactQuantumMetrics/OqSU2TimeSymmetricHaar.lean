@@ -14,7 +14,8 @@ bi-invariant functional. The pairing `a ⊗ b ↦ h(a ·̲ b)` satisfies
 * `haar_time_selfAdjoint`: `h(T a ·̲ b) = h(a ·̲ T b)`;
 * `haar_time_exchange`: exchanging the two factors by the braiding costs one turn of `T`.
 
-So the comodules of `O_q(SU(2))` satisfy the three axioms of a quantum universe (`threeAxiomUniverse`).
+So the comodules of `O_q(SU(2))` are a quantum universe with a chosen frame (`threeAxiomUniverse`); the frame is universal by
+`OqSU2UniversalFrame.lean`.
 
 Both rest on `twist_antipode`: the balancing functional is invariant under the antipode. The second also
 uses `haar_exchange`, the rule `h(b a₁) r(a₃, S(a₂)) = r(a₁, S(a₂)) h(a₃ b)` for the unbraided product.
@@ -535,7 +536,7 @@ theorem haar_time_exchange (hh : IsHaar s h) :
     MathlibExt.BalancedCategory.twist (aObj s) ▷ aObj s ≫ (β_ (aObj s) (aObj s)).hom ≫ haarPairing hh = haarPairing hh :=
   Comod.Hom.ext (TensorProduct.ext' fun a b => pairing_exchange hh a b)
 
-/-- **The comodules of `O_q(SU(2))` satisfy the three axioms of a quantum universe**: time, frame and Haar. -/
+/-- **The comodules of `O_q(SU(2))` are a quantum universe with a chosen frame**. -/
 noncomputable def threeAxiomUniverse (hh : IsHaar s h) :
     QOU.Core.FunctorialModels.ThreeAxiomUniverse.{u + 1, u} where
   C := Cat s
