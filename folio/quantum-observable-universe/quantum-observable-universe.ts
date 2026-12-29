@@ -81,10 +81,13 @@ export default paper({
     "cancellation, and $27$ interaction terms matching the Standard Model with massive " +
     "neutrinos; the inputs these steps rest on are named in the text.  The numbers use three " +
     "measured calibrations and one fitted whole number, the $12$ in the proton identity that " +
-    "fixes $q$ at $q_0 \\approx 1.10998$.  With these, the tau-to-electron mass ratio is " +
-    "derived within its experimental error bar.  The fine-structure constant, the electroweak " +
-    "scale, the electron's magnetic anomaly $\\alpha/2\\pi$ and nuclear binding energies across " +
-    "the chart of nuclides follow conditionally on named premises.  For the fine-structure " +
+    "fixes $q$ at $q_0 \\approx 1.10998$.  No value on the accuracy scorecard is yet derived " +
+    "from these alone: each comparison with experiment rests on a named conjecture, an " +
+    "identification or a choice, and the scorecard is set out in those parts.  Conditionally " +
+    "on named conjectures, the tau-to-electron mass ratio falls within its experimental error " +
+    "bar, and the fine-structure constant, the electroweak scale, the electron's magnetic " +
+    "anomaly $\\alpha/2\\pi$ and nuclear binding energies across the chart of nuclides " +
+    "follow.  For the fine-structure " +
     "constant the conjectured form is the two-loop fixed-point equation $\\alpha^{-1} = " +
     "q[9]_q[10]_q + \\tfrac{2}{3\\pi} + \\alpha H_q(1 - h^2\\alpha) + c_2\\alpha^2$ on Bring's " +
     "surface, with $h = q - q^{-1}$, $H_q$ the Habiro norm and $c_2$ a weight-three Bloch " +
@@ -198,5 +201,6 @@ export default paper({
     chapterRef({ dir: "appendix-knot-stokes-data" }),          // Annex H: q-Series Stokes Data of 4_1 and 5_2 (companion to Annex A; qou-mba8 split, owner 2026-12-27)
     chapterRef({ dir: "appendix-finite-duality" }),            // Annex I: Finite Duality over Ordered Rings (qou-mba8 split)
     chapterRef({ dir: "appendix-transfer-matrices" }),         // Annex J: Transfer Matrices, Interaction Matrices and Pauli Witnesses (qou-mba8 split)
+    chapterRef({ dir: "appendix-closed-access-index" }),       // Annex K: Index of Closed-Access References (moved from the Author's Note, referee critique 2026-12-29)
   ],
 });
