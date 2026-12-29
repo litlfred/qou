@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-muon",
     "papers/quantum-observable-universe/blocks/def-tau-lepton",
-    "papers/quantum-observable-universe/blocks/rem-vol41-from-connector"
+    "papers/quantum-observable-universe/blocks/prop-sigma-power-connector-monodromy"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-lepton-connector-monodromy"

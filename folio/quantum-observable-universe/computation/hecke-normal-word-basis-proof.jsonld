@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hecke-normal-word-basis",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-normal-word-basis",
+  "kind": "proof",
+  "title": "Proof that the normal words are a basis",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-normal-word-basis",
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
+    "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction"
+  ],
+  "cites": [
+    "references/kangleeleeoh2002"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.HeckeGS.normalWords_basis_card",
+  "text": "hecke-normal-word-basis-proof.md",
+  "provenance": "authored"
+}

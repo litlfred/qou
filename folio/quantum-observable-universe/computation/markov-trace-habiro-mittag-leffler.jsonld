@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-markov-trace-habiro-mittag-leffler",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:markov-trace-habiro-mittag-leffler",
+  "kind": "proposition",
+  "title": "Two exact expansions of a Markov trace agree: cyclotomic and partial-fraction",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gb-residue-spectral-sum"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-markov-trace-habiro-mittag-leffler"
+  ],
+  "cites": [
+    "references/habiro2004",
+    "references/jones1987"
+  ],
+  "tags": [
+    "habiro-ring",
+    "cyclotomic-completion",
+    "markov-trace",
+    "residue",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.MassTheory.MarkovTracePoleStructure.habiro_residue_sum_equivalence",
+  "text": "markov-trace-habiro-mittag-leffler.md",
+  "provenance": "authored"
+}

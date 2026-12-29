@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.BraidKnot.shell_closure_stability_statement",
     validation: "not_checked",
   },
-  uses: ["def:dressed-particle", "prop:confinement-topological", "prop:confinement-sdp"],
+  uses: ["def:dressed-particle", "prop:confinement-topological", "prop:confinement-sdp", "prop:block-split-dual-lift"],
   computation: {
     engine: "mpmath",
     script: "computations/sigma_f_electron_shell_chain.py",

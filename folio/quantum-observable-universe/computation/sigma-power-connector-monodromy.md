@@ -1,0 +1,6 @@
+Let $e = \sigma_0\sigma_1\sigma_0$ be the half twist in $B_3$, and for each integer $n$ let $w_n = \sigma_0^n\sigma_1^{-1}$. Let $\rho \colon B_3 \to \mathrm{SL}_2(\mathbb{Z})$ send $\sigma_0 \mapsto R = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ and $\sigma_1 \mapsto L^{-1}$, $L = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$, the map of the [connector of the figure-eight knot](#rem:vol41-from-connector). Then:
+
+1. *One conjugator.* For every integer $n$, $\;\sigma_0^{-2}\,\bigl(w_n\,e^{-1}\bigr)\,\sigma_0^{2} = w_{n-3}$.
+2. *Images.* For every $k \ge 0$, $\rho(w_k) = R^kL = \begin{pmatrix} k+1 & k \\ 1 & 1 \end{pmatrix}$.
+3. *Even words.* Put $\ell_g = w_{2g}$. Then $\ell_{g+1} = \sigma_0^2\,\ell_g$, and for every $g \ge 0$ the word $\ell_{g+2}\,e^{-1}$ is conjugate by $\sigma_0^2$ to $w_{2g+1}$, with image $R^2\,(R^{2g+1}L)\,R^{-2}$.
+4. *Layers.* The Floyd–Hatcher layering of a word in $R$ and $L$ has one tetrahedron per letter, so the word $L^kR$ gives $k + 1$ tetrahedra. For $k = 3, 5, 7$ its closing map is $\begin{pmatrix} k+1 & k \\ 1 & 1 \end{pmatrix}$, the matrix of item 2; for $k = 3$ and $k = 5$ every edge of every tetrahedron is assigned to an edge of the complex and the face pairings match.

@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Hecke normal form of the sequential nuclear build",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-skein-polynomial-transfer-matrix"
+    "papers/quantum-observable-universe/blocks/prop-skein-polynomial-transfer-matrix",
+    "papers/quantum-observable-universe/blocks/prop-hecke-normal-word-basis"
   ],
   "cites": [
     "references/kangleeleeoh2002",

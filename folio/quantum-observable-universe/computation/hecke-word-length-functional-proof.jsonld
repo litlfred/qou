@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hecke-word-length-functional",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-word-length-functional",
+  "kind": "proof",
+  "title": "Proof of the word-length functional under reduction",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-word-length-functional",
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
+    "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction",
+    "papers/unital-groebner-bases/blocks/thm-ugb-main"
+  ],
+  "cites": [
+    "references/bergman1978"
+  ],
+  "leanRef": "qou:QOU.MassTheory.Archimedean.energyPathChange_completePath",
+  "text": "hecke-word-length-functional-proof.md",
+  "provenance": "authored"
+}

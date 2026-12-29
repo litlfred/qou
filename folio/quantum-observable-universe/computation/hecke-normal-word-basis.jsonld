@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hecke-normal-word-basis",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-normal-word-basis",
+  "kind": "proposition",
+  "title": "The normal words of $H_{m+1}(q)$ are a basis of $(m+1)!$ elements",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
+    "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction",
+    "papers/unital-groebner-bases/blocks/thm-ugb-main-theorem"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hecke-normal-word-basis"
+  ],
+  "cites": [
+    "references/kangleeleeoh2002",
+    "references/bokut2001"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "normal-form",
+    "groebner-basis",
+    "bruhat-order",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.HeckeGS.normalWords_basis_card",
+  "text": "hecke-normal-word-basis.md",
+  "provenance": "authored"
+}

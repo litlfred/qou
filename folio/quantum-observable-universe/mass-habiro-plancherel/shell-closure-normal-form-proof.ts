@@ -5,6 +5,7 @@ export default proof({
   title: "Proof of Shell closure as symmetric Poincaré distribution in the Hecke normal form",
   uses: [
     "prop:shell-closure-normal-form",
+    "prop:hecke-normal-word-basis",
     "def:hecke-normal-form",
     "prop:nuclear-groebner-reduction",
     "thm:groebner-shirshov-energy",

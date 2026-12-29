@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-generator-volume-decomposition",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
-    "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction"
+    "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction",
+    "papers/quantum-observable-universe/blocks/prop-ordered-word-trace-factorisation"
   ],
   "text": "generator-volume-decomposition-proof.md",
   "provenance": "authored"

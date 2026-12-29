@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-sigma-power-connector-monodromy",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sigma-power-connector-monodromy",
+  "kind": "proposition",
+  "title": "The words $\\sigma_0^n\\sigma_1^{-1}$ against the half twist: one conjugator, their images, and their layerings",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-vol41-from-connector"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-sigma-power-connector-monodromy"
+  ],
+  "tags": [
+    "braid-group",
+    "punctured-torus-bundle",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.Observations.TauConnectorMonodromy.connector_conj",
+  "text": "sigma-power-connector-monodromy.md",
+  "provenance": "authored"
+}

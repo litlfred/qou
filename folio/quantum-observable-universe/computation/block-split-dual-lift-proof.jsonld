@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-block-split-dual-lift",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:block-split-dual-lift",
+  "kind": "proof",
+  "title": "Proof of the dual lift",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-block-split-dual-lift"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.dual_lift_le_optimum",
+  "text": "block-split-dual-lift-proof.md",
+  "provenance": "authored"
+}

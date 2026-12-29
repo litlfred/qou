@@ -15,8 +15,10 @@
   "title": "Proof of Shell closure stability: monotone stability index and tight dual blocks at closures",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-shell-closure-stability",
-    "papers/quantum-observable-universe/blocks/prop-confinement-sdp"
+    "papers/quantum-observable-universe/blocks/prop-confinement-sdp",
+    "papers/quantum-observable-universe/blocks/prop-block-split-dual-lift"
   ],
+  "leanRef": "qou:QOU.BraidKnot.shell_closure_stability_statement",
   "text": "shell-closure-stability-proof.md",
   "provenance": "authored"
 }

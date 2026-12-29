@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-dressed-particle",
     "papers/quantum-observable-universe/blocks/prop-confinement-topological",
-    "papers/quantum-observable-universe/blocks/prop-confinement-sdp"
+    "papers/quantum-observable-universe/blocks/prop-confinement-sdp",
+    "papers/quantum-observable-universe/blocks/prop-block-split-dual-lift"
   ],
   "tags": [
     "stability",
