@@ -8,11 +8,11 @@ $$
 $$
 The product of the two is $\mathrm{id} + (a^2 + a^{-2} + \delta)\,\cup \circ \cap = \mathrm{id}$, by the choice of $\delta$. The crossing of $n$ strands with $m$ strands is built from it, and the diagrams slide through it, so $\mathcal{T}$ is braided. One strand is its own dual by the cup and the cap, so $n$ strands are their own dual.
 
-*There is a balancing twist $\theta$ with $\theta_1 = a^3$.* It has to satisfy $\theta_{X \otimes Y} = (\theta_X \otimes \theta_Y) \circ \beta_{Y,X} \circ \beta_{X,Y}$. One defines $\theta_n$ by this rule, one strand at a time, starting with $\theta_0 = 1$ and $\theta_1 = a^3$. The rule then holds for all $X$ and $Y$. This is an induction on the number of strands in $Y$. In the step both sides are the same product of two double crossings, by the hexagon identities. It remains to see that $\theta$ is natural. The naturality passes to tensor products and compositions, and all diagrams are built from identities, cups and caps. For the cap one computes with (1):
+*There is a time operator $T$ with $T_1 = a^3$.* It has to satisfy $T_{X \otimes Y} = (T_X \otimes T_Y) \circ \beta_{Y,X} \circ \beta_{X,Y}$. One defines $T_n$ by this rule, one strand at a time, starting with $T_0 = 1$ and $T_1 = a^3$. The rule then holds for all $X$ and $Y$. This is an induction on the number of strands in $Y$. In the step both sides are the same product of two double crossings, by the hexagon identities. It remains to see that $T$ is natural. The naturality passes to tensor products and compositions, and all diagrams are built from identities, cups and caps. For the cap one computes with (1):
 $$
   \cap \circ \beta = (a + a^{-1}\delta)\,\cap = -a^{-3}\,\cap . \tag{2}
 $$
-So $\cap \circ \theta_2 = a^3 \cdot a^3 \cdot (-a^{-3})^2\,\cap = \cap = \theta_0 \circ \cap$. The cup is treated in the same way.
+So $\cap \circ T_2 = a^3 \cdot a^3 \cdot (-a^{-3})^2\,\cap = \cap = T_0 \circ \cap$. The cup is treated in the same way.
 
 **Step 2: the structure on the pairs.** All operations on $\mathcal{T} \boxtimes \mathcal{D}$ are given on the morphisms $f \boxtimes g$ and extended linearly. This is possible because the operations of $\mathcal{T}$ and of $\mathcal{D}$ are linear in each morphism. An identity between the operations is checked on the morphisms $f \boxtimes g$, and there it is the pair of the two identities in $\mathcal{T}$ and in $\mathcal{D}$. So $\mathcal{T} \boxtimes \mathcal{D}$ is a balanced braided $R$-linear monoidal category in which $(n, X)$ has duals whenever $X$ has them.
 
@@ -46,7 +46,7 @@ The inclusion of $(0, \mathrm{Ad}(A))$ into $(0, A)$ is a monomorphism by Step 4
 
 **Step 7: item 1, the fundamental object.** The cap gives a morphism $\epsilon \colon V_{\mathrm f} \otimes V_{\mathrm f} \to \mathbf{1}$ and the cup a morphism $\eta$ in the other direction, and they satisfy both snake identities. One takes $\Lambda^2 V_{\mathrm f} = \mathbf{1}$ with the quotient map $\epsilon$. By (2) and Step 1,
 $$
-  \epsilon \circ \beta_{V_{\mathrm f},V_{\mathrm f}} = -s^{-1}\,\epsilon, \qquad \theta_{V_{\mathrm f}} = s \cdot \mathrm{id}, \qquad s = a^3 .
+  \epsilon \circ \beta_{V_{\mathrm f},V_{\mathrm f}} = -s^{-1}\,\epsilon, \qquad T_{V_{\mathrm f}} = s \cdot \mathrm{id}, \qquad s = a^3 .
 $$
 This is axiom W2.
 
@@ -56,7 +56,7 @@ $$
 $$
 For $i = k$ this shows that $P(\epsilon)$ is surjective. Since $P$ is faithful, $\epsilon$ is an epimorphism. Equation (4) also shows that $\eta(1)$ is non-degenerate. So the vacuum algebra of $P(V_{\mathrm f})$ is [Noetherian](#prop:transcription-fibre-rank-two), if $R$ is Noetherian. But $R$ is the quotient of the vacuum algebra of $Q$ by the elements of positive degree, and that algebra is Noetherian. So $R$ is Noetherian. This is axiom N0, and item 1 is proved.
 
-**Step 8: items 2, 3 and 4.** The rank and the twist were found in Step 7. The loop $\epsilon \circ \eta$ is $\cap \circ \cup = \delta$.
+**Step 8: items 2, 3 and 4.** The rank and the time operator were found in Step 7. The loop $\epsilon \circ \eta$ is $\cap \circ \cup = \delta$.
 
 By (1), the difference of the two crossings of a strand in $\mathcal{T}$ is $(a - a^{-1})(\mathrm{id} - \cup \circ \cap)$. The two diagrams $\mathrm{id}$ and $\cup \circ \cap$ are part of a basis. So the crossings are equal exactly if $a = a^{-1}$, that is, $a^2 = 1$. In $\mathcal{T} \boxtimes \mathcal{D}$ the crossings of $V_{\mathrm f}$ are the pairs of these crossings with the identity of $\mathbf{1} \otimes \mathbf{1}$. The functor $P$ sends them to $\rho(\beta^{\pm 1}) \otimes \mathrm{id}$ on $\rho(2) \otimes_R \tau(\mathbf{1} \otimes \mathbf{1})$, and the second module is isomorphic to $R$. Since $\rho$ is faithful, they are equal exactly if the crossings in $\mathcal{T}$ are. This is item 3.
 
