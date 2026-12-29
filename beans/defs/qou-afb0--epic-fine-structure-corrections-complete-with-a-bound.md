@@ -28,3 +28,6 @@ https://github.com/litlfred/qou/pull/21611 holds the bounds, spinless and spin 1
 
 ## 2026-12-29, 22:25Z, ready for the merge manager
 Both pull requests are marked ready. First https://github.com/litlfred/mathlib4/pull/49 (general lemmas), with a merge commit because qou pins its head. Then https://github.com/litlfred/qou/pull/21618 (all bounds and the exact error formula). Two exploratory number scripts were admitted by the owner's tap 22:23:22Z.
+
+## 2026-12-29, 22:43Z, both merged
+mathlib4 PR 49 (22:42Z, merge commit) and then qou PR 21618 (22:42:47Z) are merged; main pins the right commit. Still open: the steps listed under "Left open" in PR 21618. The light-strand part of spin 1/2 is worked on in its own thread.
