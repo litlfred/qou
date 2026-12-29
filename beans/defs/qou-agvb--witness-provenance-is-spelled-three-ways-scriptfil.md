@@ -239,3 +239,19 @@ From slice 4's ledger (/mnt/project-files/agvb-trace-2026-12-27/trace.tsv): scri
 - Not applied, still open: mu-lambda-content-casimir (slice 4's pick mu_lambda_probe.py READS it; the true producer is unknown); 2 _deprecated leray copies; cyclotomic-boundary-s1-scan (written by a C program); weak-isospin-t3-grading (written by a Lean file); 6 rows whose producers sit outside computations/.
 
 2026-12-29: PR #20831 merged (main 0d29dd84dd), which carries the slice-1 work above. The open items listed above stay open.
+
+## 2026-12-29 — consequence of 84a8adc2d2 (PR #21510, issue #21509)
+
+Adding `scriptFile` to a witness whose producer never stamps a `scriptHash` makes the
+accuracy scorecard judge it, and it then reads `self_unverifiable` = SELF-stale. Nine such
+witnesses blocked `generate-accuracy-scorecard.py --check` (site publish). Lesson: when a
+scriptFile is added, the producer must also call
+`WitnessBuilder.stamp_staleness_metadata(...)` and be re-run in the same PR.
+
+- 8 producers now stamp provenance (#21510).
+- `min-rule-simplex-cap`: producer cannot run on main (patches the source text of
+  `precompute_complex_for_a` that qou-sdx0 rewrote to exact radicals). Its scriptFile is
+  removed again. OPEN: rewrite the min-rule arm for the radical form, or retire it.
+- `one-density-three-radii`: its `coulomb_ball` arm called `coulomb_energy_mev(Z, A)`, whose
+  default became the FCC site sum on 2026-12-07, so the "ball" arm read the site sum scaled by
+  q0^2/c. Fixed with `cell="q0sq"` (E_C(208Pb) back at 556.02 MeV).
