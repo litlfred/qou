@@ -1,7 +1,6 @@
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Function.L1Space.HasFiniteIntegral
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
@@ -16,19 +15,17 @@ A spinless charged strand hops on a finite lattice whose bare gap is open. Its v
 field `A` is `exp (W A)`, where `W A = ∑ᵢ wᵢ cos (ℓᵢ A)` runs over the closed loops `i`; the weights
 `wᵢ` are nonnegative and `ℓᵢ A` is the phase picked up around the loop. The photon field is averaged over.
 
-* `site_elimination`: removing sites that do not touch each other leaves the factor `δ ^ m`, which does not
-  see the photon field. Everything the field does passes to the links between the sites that stay.
 * `order_n_envelope`: for a sum of loop weights damped by the photon, cutting the series in the coupling
   after `n` orders makes an error with a known sign, no larger than the next term.
 * `response_le_one_loop`: the cost of a background field lies between zero and its one-loop value. All
   higher orders together can only lower it, and the bound does not grow with the volume. The upper side
   (`one_loop_ceiling`) also holds for loops of either sign, with the sizes of the weights.
-* `shift_le`: the shift of the inverse strength that follows.
 * `formula_exceeds_ceiling`: the coefficients `2/(3π)` and `[2]_q/(8π)` do not fit that ceiling.
 
-No measured value enters.
+The algebra around it (removing sites, the shift of the inverse strength) is in
+`QOU.StandardModel.ChargedLoopShift`. No measured value enters.
 
-Archimedean step: the comparison of `cos` with its second order at zero, and one average over the field.
+Archimedean step: T3 response_le_one_loop
 -/
 
 set_option autoImplicit false
@@ -36,28 +33,6 @@ set_option autoImplicit false
 namespace QOU.StandardModel.ChargedLoopBound
 
 open MeasureTheory Finset
-
-section Elimination
-
-variable {R m n : Type*} [CommRing R] [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
-
-/-- **Removing sites that do not touch each other.** The removed block is `δ` times the identity whatever
-the phases on the links are, so it leaves `δ ^ m`. The phases sit in `B` and `C` and pass to the new links
-`δ⁻¹ C B` between the sites that stay. -/
-theorem site_elimination (δ : Rˣ) (B : Matrix m n R) (C : Matrix n m R) (D : Matrix n n R) :
-    (Matrix.fromBlocks ((δ : R) • (1 : Matrix m m R)) B C D).det
-      = (δ : R) ^ Fintype.card m * (D - ((δ⁻¹ : Rˣ) : R) • (C * B)).det := by
-  have h1 : ((δ : R) • (1 : Matrix m m R)) * (((δ⁻¹ : Rˣ) : R) • 1) = 1 := by
-    simp [smul_smul]
-  have h2 : (((δ⁻¹ : Rˣ) : R) • (1 : Matrix m m R)) * ((δ : R) • 1) = 1 := by
-    simp [smul_smul]
-  let _ : Invertible ((δ : R) • (1 : Matrix m m R)) := ⟨((δ⁻¹ : Rˣ) : R) • 1, h2, h1⟩
-  rw [Matrix.det_fromBlocks₁₁]
-  have h3 : ⅟((δ : R) • (1 : Matrix m m R)) = ((δ⁻¹ : Rˣ) : R) • 1 := rfl
-  rw [h3]
-  simp
-
-end Elimination
 
 section Envelope
 
@@ -356,21 +331,7 @@ theorem response_le_one_loop [Countable ι] {κ : Type*} (w β : ι → ℝ) (�
 
 end Ceiling
 
-section Shift
-
-/-- **The shift of the inverse strength.** With bare strength `t` and response `P` per unit of field
-energy, the strength seen from far away is `t (1 - t P)`, so its inverse is `1/t` plus `P / (1 - t P)`. -/
-theorem inverse_strength {t P : ℝ} (ht : t ≠ 0) (h : 1 - t * P ≠ 0) :
-    1 / (t * (1 - t * P)) = 1 / t + P / (1 - t * P) := by
-  field_simp
-  ring
-
-/-- If the response lies between zero and the one-loop value `X`, so does the shift, up to the factor
-`1 / (1 - t X)`. -/
-theorem shift_le {t P X : ℝ} (ht : 0 ≤ t) (hP : 0 ≤ P) (hPX : P ≤ X) (h : t * X < 1) :
-    0 ≤ P / (1 - t * P) ∧ P / (1 - t * P) ≤ X / (1 - t * X) := by
-  have h1 : t * P ≤ t * X := mul_le_mul_of_nonneg_left hPX ht
-  exact ⟨div_nonneg hP (by linarith), div_le_div₀ (hP.trans hPX) hPX (by linarith) (by linarith)⟩
+section Formula
 
 /-- **The two coefficients of the formula do not fit the ceiling.** A shift `C + C₁ α + …` below
 `C / (1 - α C) = C + C² α + …` needs `C₁ ≤ C²`. With `C = 2/(3π)` and `C₁ = [2]_q/(8π)` this fails for
@@ -387,6 +348,6 @@ theorem formula_exceeds_ceiling {q : ℝ} (hq : 0 < q) :
         nlinarith
     _ ≤ _ := div_le_div_of_nonneg_right h2 hp.le
 
-end Shift
+end Formula
 
 end QOU.StandardModel.ChargedLoopBound
