@@ -42,6 +42,8 @@
     <div class="row">
       <button id="tNet" aria-pressed="true">Electrical network</button>
       <button id="tLids" aria-pressed="true">Cap and cup lids</button>
+      <button id="tTile" aria-pressed="true">Two-colour tiling</button>
+      <button id="tChain" aria-pressed="true">Folding tetrahedron chain</button>
       <button id="tSpin" aria-pressed="false">Spin</button>
     </div>
     <div class="row key">
@@ -49,16 +51,19 @@
       <div><i style="background:var(--cap)"></i>network up into the cap half</div>
       <div><i style="background:var(--cup)"></i>network down into the cup half</div>
       <div><i style="background:#888;height:2px"></i>crossing node: joins the two strands where they cross</div>
+      <div><i style="background:#e08a2c"></i><i style="background:#3d6fb6;margin-left:-4px"></i>tiling and chain: the two orientations (chirality)</div>
     </div>
     <p class="note"><span class="tag d">corpus</span>Closing a braid puts a cup below each strand and a cap above it (rem:braid-closure-physical-reading). The black network in the tile has its cotangent conductances in the plane (prop:facet-stellar-area-split). A q-tetrahedron has edge conductances 1, q and q⁻¹ (prop:high-energy-impact-folding-rebound). In the Klein model the tile's sides are straight, so this regular pentagon is the tile itself, not an approximation of it.</p>
     <p class="note"><span class="tag c">choice</span>Sizes use corpus scales. The tile is the {5,4} pentagon of Bring's surface at its true hyperbolic size (circumradius 0.871, derived). Each crossing layer, the strand spacing and the gap to each apex are one q-tetrahedron edge, 2 ln q₀ ≈ 0.209 at the proton pin (add <code>?q=</code> to change q₀); that edge length is the corpus's hyperbolic q-tetrahedron reading, a conditional reading rather than a theorem. Still without a corpus scale: how the levels shrink towards the apexes (drawn linear) and the shape of each crossing. The conductances of the edges into the volume are not in the corpus yet. Each crossing cuts the solid at its own height (a smaller pentagon with its own flag spokes), so the tetrahedra stack one layer per crossing; that layering is a choice. Orange (cap half) and blue (cup half) mark the two halves as a bar pair: reflecting through the tile swaps cap and cup and mirrors every crossing, and the corpus pairs the mirror with q ↦ q⁻¹ (the Jones polynomial of the mirror is J(q⁻¹), lemma markov_cpt_eq_mirror in TwoTimeReversals). Giving the cap half weight q and the cup half q⁻¹ would be the matching choice; it is not drawn as numbers yet. Your proposal, chosen 2026-12-28; not yet in the paper.</p>
+    <p class="note"><span class="tag d">derived</span>Two-colour tiling: each split cuts a triangle into three corner pieces and one middle piece; the middle piece is the corner pieces turned half way round, so it has the opposite orientation. The tiling keeps the tile's 5-fold symmetry. The chain: tetrahedra stuck face to face, one per crossing; when every step folds to the same side they twist one way (the Boerdijk–Coxeter helix).</p>
+    <p class="note"><span class="tag c">choice</span>How many splitting levels to draw (1 up to 2 crossings, 2 up to 6, 3 beyond; <code>?level=</code> overrides). Which side each tetrahedron folds to is set by the sign of its letter, that is the R-matrix eigenvalue q versus −q⁻¹ at that Wick step; the corpus does not yet give this rule. The chain is allowed to leave the tile; nothing stops it running into itself yet. Its edge is one q-tetrahedron edge, 2 ln q₀.</p>
     <p class="note"><a href="bring_braids_3d.html">Back to the full Bring's surface simulator</a></p>
   </div>
 </div>
 <script>
 (() => {
   const cv = document.getElementById("cv"), g = cv.getContext("2d"), PI = Math.PI;
-  const S = { net: true, lids: true, spin: false, yaw: -1.05, pitch: 0.25, m: 3, word: [1, 2, 1] };
+  const S = { net: true, lids: true, spin: false, yaw: -1.05, pitch: 0.25, m: 3, word: [1, 2, 1] , tile: true, chain: true};
   // Corpus scales, in hyperbolic units. The tile is the {5,4} pentagon of Bring's surface: circumradius
   // acosh(cot(π/5)·cot(π/4)) (derived). Each crossing is a q-tetrahedron whose edge is 2 ln q₀ (the hyperbolic
   // q-tetrahedron reading); it sets the crossing layer thickness, the strand spacing and the apex gap.
@@ -126,6 +131,31 @@
       g.fillStyle = "rgba(130,130,130,0.16)"; g.beginPath(); q.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.fill();
     }
     for (let k = 0; k < 5; k++) add(V[k], V[(k + 1) % 5], "#111", 3, "edge");
+    const fill = (pts, col) => { const P = pts.map(rot); segs.push({ fill: P, a: P[0], b: P[P.length - 1], z: P.reduce((t, p) => t + p[2], 0) / P.length, col }); };
+    const C2 = ["rgba(224,138,44,0.4)", "rgba(61,111,182,0.4)"];
+    if (S.tile) {
+      const n = S.word.length, lev = +(new URLSearchParams(location.search).get("level")) || (n <= 2 ? 1 : n <= 6 ? 2 : 3);
+      let tris = [...Array(5).keys()].map((k) => [[O, V[k], V[(k + 1) % 5]], 1]);
+      const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0];
+      for (let l = 0; l < lev; l++) tris = tris.flatMap(([[a, b, c], o]) => { const ab = mid(a, b), bc = mid(b, c), ca = mid(c, a); return [[[a, ab, ca], o], [[ab, b, bc], o], [[ca, bc, c], o], [[bc, ca, ab], -o]]; });
+      for (const [t, o] of tris) { const gx = (t[0][0] + t[1][0] + t[2][0]) / 3, gy = (t[0][1] + t[1][1] + t[2][1]) / 3; fill(t.map((p) => [gx + 0.86 * (p[0] - gx), gy + 0.86 * (p[1] - gy), 0]), C2[o > 0 ? 0 : 1]); }
+    }
+    if (S.chain && S.word.length) {
+      const sub = (a, b) => a.map((x, i) => x - b[i]), dotp = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+      const crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+      const e = E, h = e * Math.sqrt(2 / 3), r0 = e / Math.sqrt(3), s0 = Math.sign(S.word[0]);
+      let v = [0, 1, 2].map((k) => [r0 * Math.cos(PI / 2 + (2 * PI * k) / 3), r0 * Math.sin(PI / 2 + (2 * PI * k) / 3), 0]);
+      v = [v[2], v[0], v[1], [0, 0, s0 * h]];
+      const tets = [[v.slice(), s0]];
+      for (const l of S.word.slice(1)) {
+        const sg = Math.sign(l), keep = sg > 0 ? [v[1], v[2], v[3]] : [v[0], v[2], v[3]], drop = sg > 0 ? v[0] : v[1];
+        const c = [0, 1, 2].map((i) => (keep[0][i] + keep[1][i] + keep[2][i]) / 3);
+        let nn = crs(sub(keep[1], keep[0]), sub(keep[2], keep[0])); const L = Math.hypot(...nn); nn = nn.map((x) => x / L);
+        const d = dotp(sub(drop, c), nn), nw = drop.map((x, i) => x - 2 * d * nn[i]);
+        v = [...keep, nw]; tets.push([v.slice(), sg]);
+      }
+      for (const [T4, sg] of tets) for (const f of [[0, 1, 2], [0, 1, 3], [0, 2, 3], [1, 2, 3]]) fill(f.map((i) => T4[i]), C2[sg > 0 ? 0 : 1]);
+    }
     if (S.net) {
       for (let k = 0; k < 5; k++) {
         add(O, V[k], "#222", 2.2, "net"); add(O, M[k], "#222", 1.4, "net");
@@ -155,9 +185,15 @@
         segs.push({ poly: P, a: P[0], b: P[P.length - 1], col: COL[k % COL.length], w: 9, kind: "strand" });
       }
     });
-    segs.sort((s, t) => s.a[2] + s.b[2] - (t.a[2] + t.b[2]));
+    const zk = (s) => (s.fill ? 2 * s.z : s.a[2] + s.b[2]);
+    segs.sort((s, t) => zk(s) - zk(t));
     g.lineCap = "round";
     for (const s of segs) {
+      if (s.fill) {
+        const P = s.fill.map(scr); g.beginPath(); P.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.closePath();
+        g.fillStyle = s.col; g.fill(); g.lineWidth = 1.2; g.strokeStyle = "rgba(0,0,0,0.55)"; g.stroke();
+        continue;
+      }
       if (s.poly) {
         const P = s.poly.map(scr), path = () => { g.beginPath(); P.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); };
         g.lineCap = "butt"; g.strokeStyle = "#fff"; g.lineWidth = s.w + 7; path(); g.stroke();
@@ -183,7 +219,7 @@
   });
   cv.addEventListener("pointerup", () => (drag = null));
   const press = (id, on) => document.getElementById(id).setAttribute("aria-pressed", on);
-  for (const [id, k] of [["tNet", "net"], ["tLids", "lids"], ["tSpin", "spin"]])
+  for (const [id, k] of [["tNet", "net"], ["tLids", "lids"], ["tTile", "tile"], ["tChain", "chain"], ["tSpin", "spin"]])
     document.getElementById(id).onclick = () => { S[k] = !S[k]; press(id, S[k]); draw(); };
   const parse = (v) => {
     const [m, w] = String(v).split(":"), n = Math.max(2, Math.min(6, +m || 2));
