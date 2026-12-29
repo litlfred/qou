@@ -2,6 +2,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.Ring.Hom.Defs
 import Mathlib.Algebra.GroupWithZero.Basic
 import Mathlib.Algebra.Group.Units.Hom
+import Mathlib.Tactic.Ring
 
 /-!
 # The vacuum volume scale, and why no element of the ground ring equals it

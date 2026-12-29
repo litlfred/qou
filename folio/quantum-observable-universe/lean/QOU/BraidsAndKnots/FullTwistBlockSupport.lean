@@ -93,7 +93,7 @@ theorem fullTwist_fixed_iff [Nontrivial R] (q : Rˣ) {d : ℤ → R}
   -- Hoefsmit's scalars already make `q^{2k} − 1` a unit for `k ≠ 0`: it cancels and is not `0`.
   have hgen : ∀ k : ℤ, k ≠ 0 → IsLeftRegular (((q ^ (2 * k) : Rˣ) : R) - 1) := by
     intro k hk
-    exact (isUnit_of_mul_eq_one _ _ (hd k hk)).isRegular.left
+    exact (IsUnit.of_mul_eq_one (a := _) _ (hd k hk)).isRegular.left
   have hne : ∀ k : ℤ, k ≠ 0 → ((q ^ (2 * k) : Rˣ) : R) ≠ 1 := by
     intro k hk h1
     have := hd k hk

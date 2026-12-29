@@ -118,7 +118,7 @@ theorem ser_add {n : ℕ} (f g : Ramified v n) : ser (f + g) = ser f + ser g := 
 theorem ser_zero {n : ℕ} : ser (0 : Ramified v n) = 0 := rfl
 
 /-- `ser` as an additive map. -/
-def serHom (n : ℕ) : Ramified v n →+ ConvLaurent v := AddMonoidHom.id _
+noncomputable def serHom (n : ℕ) : Ramified v n →+ ConvLaurent v := AddMonoidHom.id _
 
 theorem ser_sum {n : ℕ} {ι : Type*} (s : Finset ι) (f : ι → Ramified v n) :
     ser (∑ i ∈ s, f i) = ∑ i ∈ s, ser (f i) := map_sum (serHom n) f s

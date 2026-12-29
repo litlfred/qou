@@ -10,6 +10,7 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NoncommRing
+import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 
 /-!
 # The eigenvalue of a Murphy element from one row to the next

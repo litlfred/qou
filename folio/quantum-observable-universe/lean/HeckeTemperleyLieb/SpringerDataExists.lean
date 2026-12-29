@@ -1,5 +1,7 @@
 import HeckeTemperleyLieb.SpringerCorrespondenceProof
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Springer data with the right point counts exist
 
@@ -111,7 +113,7 @@ any non-zero commutative ring in which `n!` is a unit. -/
 theorem sign_specht (hR : IsUnit (n.factorial : R)) {x : Unipotent k n} {μ : YoungDiagram}
     (hx : HasJordanType x μ) (h : nOf μ = n) {ν : YoungDiagram} {f : Fin n → ℕ}
     (hν : ν.cells.card = n) (hf : Carries f ν) (hd : nStat μ ≤ nStat ν) :
-    Nonempty (signVec (spechtRepAt (k := R) h) f ≃ₗ[R]
+    Nonempty (signVec (V := SpechtSubmodule (k := R) μ) (spechtRepAt (k := R) h) f ≃ₗ[R]
       (Fin (flagCount (nil x) ⊤ ((List.range n).map ν.colLen)) → R)) := by
   have hc : μ.cells.card = n := hx.1
   obtain ⟨t, rfl⟩ := exists_tableau_colFn (hν : nOf ν = n) hf
@@ -127,11 +129,13 @@ theorem sign_specht (hR : IsUnit (n.factorial : R)) {x : Unipotent k n} {μ : Yo
       haveI : IsEmpty {l // IsStrictFlag (nil x) ⊤ ((List.range n).map ν.colLen) l} :=
         ⟨fun l => hne (eq_of_strictFlag hJ (by rw [finrank_fin_fun]; exact hν) hd hν l.2)⟩
       exact Nat.card_of_isEmpty
-    have h1 : signVec (spechtRepAt (k := R) h) (colFn hν t) = ⊥ :=
+    have h1 : signVec (V := SpechtSubmodule (k := R) μ) (spechtRepAt (k := R) h) (colFn hν t) = ⊥ :=
       (Submodule.eq_bot_iff _).2 fun v hv => by
         by_contra hv0
-        refine hne (eq_of_dom_of_nStat (hν.trans hc.symm) (dom_of_signVec hν h t hv ?_) hd).symm
-        rwa [← Nat.cast_smul_eq_nsmul R, Ne, hu.smul_eq_zero]
+        have h2 := dom_of_signVec hν h t hv
+        refine hne (eq_of_dom_of_nStat (hν.trans hc.symm) (h2 fun h3 => ?_) hd).symm
+        rw [← Nat.cast_smul_eq_nsmul R] at h3
+        exact hv0 (hu.smul_eq_zero.1 h3)
     rw [h0, h1]
     exact ⟨LinearEquiv.ofSubsingleton _ _⟩
 
@@ -187,8 +191,11 @@ end Ring
 variable (C : Type) [Field C] [CharZero C]
 
 /-- `S^μ` in degree `2 n(μ)`, `0` elsewhere. -/
-def Deg (μ : YoungDiagram) (i : ℕ) : Submodule C (SpechtSubmodule (k := C) μ) :=
+noncomputable def Deg (μ : YoungDiagram) (i : ℕ) : Submodule C (SpechtSubmodule (k := C) μ) :=
   if i = 2 * nStat μ then ⊤ else ⊥
+
+noncomputable instance instAddCommGroupDeg (μ : YoungDiagram) (i : ℕ) : AddCommGroup (Deg C μ i) :=
+  Submodule.addCommGroup (M := SpechtSubmodule (k := C) μ) (Deg C μ i)
 
 omit [CharZero C] in
 lemma deg_stable {μ : YoungDiagram} (h : nOf μ = n) (i : ℕ) (g : Perm (Fin n))
@@ -212,6 +219,12 @@ lemma degRep_top {μ : YoungDiagram} (h : nOf μ = n) :
       ∀ g v, e (degRep C h (2 * nStat μ) g v) = spechtRepAt (k := C) h g (e v) := by
   have ht : Deg C μ (2 * nStat μ) = ⊤ := if_pos rfl
   exact ⟨LinearEquiv.ofTop _ ht, fun _ _ => rfl⟩
+
+lemma signVec_degRep_top {μ : YoungDiagram} (h : nOf μ = n) (f : Fin n → ℕ) :
+    Nonempty (signVec (V := Deg C μ (2 * nStat μ)) (degRep C h (2 * nStat μ)) f ≃ₗ[C]
+      signVec (V := SpechtSubmodule (k := C) μ) (spechtRepAt (k := C) h) f) := by
+  obtain ⟨e, he⟩ := degRep_top C h
+  exact signVec_congr (V := Deg C μ (2 * nStat μ)) (W := SpechtSubmodule (k := C) μ) e he f
 
 omit [CharZero C] in
 lemma degRep_congr {μ ν : YoungDiagram} (hμ : nOf μ = n) (hν : nOf ν = n) (h : μ = ν) (i : ℕ) :
@@ -254,9 +267,7 @@ theorem modelData_pointCounts (ell : ℕ) (h1 : ell.Prime) (h2 : ringChar k ≠ 
     rw [hdim]
     exact hK F N hN
   sign x ν f hν hf hd := by
-    obtain ⟨e, he⟩ := degRep_top C (ty_spec x).1
-    obtain ⟨a⟩ := signVec_congr (ρ := (modelData (k := k) (n := n) C ell h1 h2).topData.top x)
-      (σ := spechtRepAt (k := C) (ty_spec x).1) e he f
+    obtain ⟨a⟩ := signVec_degRep_top C (ty_spec x).1 f
     obtain ⟨b⟩ := sign_specht (R := C)
       (isUnit_iff_ne_zero.2 (Nat.cast_ne_zero.2 n.factorial_ne_zero)) (ty_spec x) (ty_spec x).1
       hν hf hd

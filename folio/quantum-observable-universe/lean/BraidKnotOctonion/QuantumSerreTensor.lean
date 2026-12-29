@@ -102,7 +102,6 @@ lemma qSerre_reverse (u : Kˣ) (m : ℕ) (x y : A) :
     qSerre u m x y = qProd x (fun t => ((u ^ (1 - (m : ℤ) + 2 * t) : Kˣ) : K)) m y := by
   rw [qSerre, qProd_reflect]
   refine qProd_congr x y m fun t ht => ?_
-  dsimp only
   congr 2
   omega
 
@@ -132,7 +131,7 @@ lemma qSerre_three (u : Kˣ) (x y : A) :
   have h2 : ((u⁻¹ : Kˣ) : K) ^ 2 * (u : K) ^ 2 = 1 := by
     rw [← mul_pow, mul_comm, h, one_pow]
   have e0 : ((u ^ (((3 : ℕ) : ℤ) - 1 - 2 * ((0 : ℕ) : ℤ)) : Kˣ) : K) = (u : K) ^ 2 := by
-    norm_num; norm_cast
+    norm_num <;> norm_cast
   have e1 : ((u ^ (((3 : ℕ) : ℤ) - 1 - 2 * ((1 : ℕ) : ℤ)) : Kˣ) : K) = 1 := by norm_num
   have e2 : ((u ^ (((3 : ℕ) : ℤ) - 1 - 2 * ((2 : ℕ) : ℤ)) : Kˣ) : K) =
       ((u⁻¹ : Kˣ) : K) ^ 2 := by

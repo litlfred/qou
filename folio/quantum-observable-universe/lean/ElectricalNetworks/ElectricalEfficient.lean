@@ -362,7 +362,7 @@ theorem HasEnds.efficient_unique {S : Submodule K (Fin (2 * n + 1) → K)}
     obtain ⟨v, hv, h1, h2, -, -⟩ := exists_mem_ends h ⟨(u⁻¹ x : ℕ) / 2, by omega⟩
     have hb : botOf u ⟨(u⁻¹ x : ℕ) / 2, by omega⟩ = x := by
       rw [botOf, show (⟨2 * ((u⁻¹ x : ℕ) / 2), by omega⟩ : Fin (2 * n + 1)) = u⁻¹ x from
-        Fin.ext (by simp only; omega), Perm.apply_inv_self]
+        Fin.ext (by simp only; omega), Perm.inv_def, Equiv.apply_symm_apply]
     rw [hb] at h1 h2
     obtain ⟨j, hj⟩ := h'.exists_bot (botOf_injective u') (botOf_lt u') hv
       (nonZeroDivisors.ne_zero (h2 x rfl)) fun k hk => h1 k hk
@@ -417,7 +417,7 @@ theorem map_evalWord_injective {l : List (Fin (2 * n))} {w : Perm (Fin (2 * n + 
     have hj : topOf w j = i := by
       have h3 : 2 * (j : ℕ) + 1 = (w⁻¹ i.castSucc : ℕ) := by simp only [j]; omega
       rw [topOf, dif_pos (by omega), show (⟨2 * j + 1, by omega⟩ : Fin (2 * n + 1)) = w⁻¹ i.castSucc
-        from Fin.ext h3, Perm.apply_inv_self]; rfl
+        from Fin.ext h3, Perm.inv_def, Equiv.apply_symm_apply]; rfl
     have hi0 : 0 < (i : ℕ) := hj ▸ (Nat.zero_le _).trans_lt (hw.botOf_lt_topOf j)
     obtain ⟨v, hv, -, -, h3, h4⟩ := exists_mem_ends hS j
     rw [hj] at h3 h4

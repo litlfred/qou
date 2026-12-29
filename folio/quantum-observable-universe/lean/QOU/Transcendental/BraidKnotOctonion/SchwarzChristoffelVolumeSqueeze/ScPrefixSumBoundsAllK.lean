@@ -52,6 +52,7 @@ theorem sc_prefixSum_bounds_all_k {N k : ℕ} (hN : 6 ≤ N) (hkN : k ≤ N - 1)
       have hs : 0 < Real.sin θ := Real.sin_pos_of_pos_of_lt_pi h0 hπ
       have hd := (Real.hasDerivAt_cos θ).div (Real.hasDerivAt_sin θ) hs.ne'
       convert hd using 1
+      all_goals try (funext xx; (try simp only [Pi.div_apply, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.mul_apply, id_eq, Function.comp_apply]) <;> first | rfl | ring1)
       have hpyth := Real.sin_sq_add_cos_sq θ
       field_simp [hs.ne']
       linarith [hpyth]
@@ -63,6 +64,7 @@ theorem sc_prefixSum_bounds_all_k {N k : ℕ} (hN : 6 ≤ N) (hkN : k ≤ N - 1)
       have hinner : HasDerivAt (fun t : ℝ => 2 * Real.sin t) (2 * Real.cos θ) θ :=
         (Real.hasDerivAt_sin θ).const_mul 2
       convert hinner.log h2s using 1
+      all_goals try (funext xx; (try simp only [Pi.div_apply, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.mul_apply, id_eq, Function.comp_apply, scHalfLogChord]) <;> first | rfl | ring1)
       field_simp
     have hcont : ContinuousOn scHalfLogChord (Set.Ioo 0 π) := fun θ hθ =>
       (hasDerivAt_scHalfLogChord hθ.1 hθ.2).continuousAt.continuousWithinAt

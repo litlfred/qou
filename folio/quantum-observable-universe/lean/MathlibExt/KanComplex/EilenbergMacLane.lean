@@ -1,6 +1,8 @@
 import MathlibExt.KanComplex.SimplicialGroup
 import MathlibExt.SimplicialChains
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Eilenberg–MacLane complexes by cocycles
 
@@ -27,9 +29,9 @@ variable (A : Type u) [CommGroup A] (m : ℕ)
 /-- The simplicial group of cochains of degree `m` on the standard simplices. -/
 def Coch : SSet.{u} where
   obj Δ := (⦋m⦌ ⟶ Δ.unop) → A
-  map f c := fun t => c (t ≫ f.unop)
-  map_id _ := funext fun c => funext fun t => congrArg c (Category.comp_id t)
-  map_comp f g := funext fun c => funext fun t => congrArg c (Category.assoc t g.unop f.unop).symm
+  map f := TypeCat.ofHom fun c t => c (t ≫ f.unop)
+  map_id _ := ConcreteCategory.hom_ext _ _ fun c => funext fun t => congrArg c (Category.comp_id t)
+  map_comp f g := ConcreteCategory.hom_ext _ _ fun c => funext fun t => congrArg c (Category.assoc t g.unop f.unop).symm
 
 instance (Δ : SimplexCategoryᵒᵖ) : CommGroup ((Coch A m).obj Δ) :=
   inferInstanceAs (CommGroup ((⦋m⦌ ⟶ Δ.unop) → A))
@@ -56,7 +58,7 @@ theorem cod_cod {a : SimplexCategory} (c : (⦋m⦌ ⟶ a) → A) (s : ⦋m + 2�
   let e (x : Fin (m + 3) × Fin (m + 2)) : A :=
     c (SimplexCategory.δ x.2 ≫ SimplexCategory.δ x.1 ≫ s) ^ ((-1 : ℤ) ^ (x.2 : ℕ) * (-1) ^ (x.1 : ℕ))
   have key (p q : Fin (m + 2)) (h : p ≤ q) : e (q.succ, p) * e (p.castSucc, q) = 1 := by
-    simp only [e, Fin.val_succ, Fin.coe_castSucc]
+    simp only [e, Fin.val_succ, Fin.val_castSucc]
     rw [← Category.assoc, ← Category.assoc, SimplexCategory.δ_comp_δ h, ← zpow_add,
       pow_succ, mul_neg_one, mul_neg, mul_comm ((-1 : ℤ) ^ (q : ℕ)), neg_add_cancel, zpow_zero]
   have h₀ : cod (cod c) s = ∏ x, e x := by
@@ -203,8 +205,8 @@ instance : IsSimplicialAction (EM A m) (Coch A m) where
 variable (A m) in
 /-- The coboundary. -/
 def coboundary : Coch A m ⟶ EM A (m + 1) where
-  app _ c := ⟨cod c, cod_cod c⟩
-  naturality _ _ f := funext fun c => Subtype.ext (funext fun s => cod_comp f.unop c s)
+  app _ := TypeCat.ofHom fun c => ⟨cod c, cod_cod c⟩
+  naturality _ _ f := ConcreteCategory.hom_ext _ _ fun c => Subtype.ext (funext fun s => cod_comp f.unop c s)
 
 theorem smul_eq {Δ : SimplexCategoryᵒᵖ} (g : (EM A m).obj Δ) (c : (Coch A m).obj Δ) : g • c = g.1 * c := rfl
 

@@ -220,7 +220,6 @@ noncomputable def comeasuringComodule [SMulCommClass R A A] [IsScalarTower R A A
     rfl
   coaction_mul t := by
     induction t with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul x y =>
       refine (comeasuringCoaction_mul b _ (hc.trans Set.subset_union_right) x y).trans ?_
@@ -228,11 +227,9 @@ noncomputable def comeasuringComodule [SMulCommClass R A A] [IsScalarTower R A A
       generalize (comeasuringCoaction b (assocRel φ deg ∪ E)).ρ x = s
       generalize (comeasuringCoaction b (assocRel φ deg ∪ E)).ρ y = t
       induction s with
-      | zero => simp
       | add s s' h h' => simp only [add_mul, TensorProduct.add_tmul, map_add, h, h']
       | tmul a c =>
         induction t with
-        | zero => simp
         | add s s' h h' => simp only [mul_add, TensorProduct.tmul_add, map_add, h, h']
         | tmul a' c' => exact Algebra.TensorProduct.tmul_mul_tmul a a' c c'
   coaction_one := comeasuringCoaction_one b _ ho (hu.trans Set.subset_union_right)
@@ -280,7 +277,7 @@ noncomputable def diagonalEquiv (hc : comeasureRel (monomialConst u) ⊆ assocRe
     (hd : ∀ x y : G, x ≠ y → Presented.gen (assocRel φ id ∪ E) (x, y) = 0) :
     QuasiPresented φ id E ≃ₗ[R] MonoidAlgebra R G :=
   let g : MonoidAlgebra R G →ₗ[R] QuasiPresented φ id E :=
-    Finsupp.linearCombination R fun x => Presented.gen (assocRel φ id ∪ E) (x, x)
+    linExt fun x => Presented.gen (assocRel φ id ∪ E) (x, x)
   have hg : ∀ x, g (δ R x) = Presented.gen (assocRel φ id ∪ E) (x, x) := fun x =>
     linearCombination_δ _ x
   have hg' : IsAlg g := ⟨(hg 1).trans (unit_relation hu), fun a b => by

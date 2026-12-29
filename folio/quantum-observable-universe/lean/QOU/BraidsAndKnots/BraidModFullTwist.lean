@@ -111,9 +111,9 @@ theorem delta_sq_central (g : BraidGroup 2) : Commute (delta ^ 2) g := by
     rw [sq, mul_assoc, delta_mul_s1, ← mul_assoc, delta_mul_s0, mul_assoc]
   have : g ∈ Subgroup.centralizer {(delta ^ 2 : BraidGroup 2)} := by
     have ht : (⊤ : Subgroup (BraidGroup 2)) ≤ Subgroup.centralizer {delta ^ 2} := by
-      rw [← PresentedGroup.closure_range_of, Subgroup.closure_le]
+      erw [← PresentedGroup.closure_range_of, Subgroup.closure_le]
       rintro _ ⟨i, rfl⟩
-      rw [SetLike.mem_coe, Subgroup.mem_centralizer_singleton_iff]
+      erw [SetLike.mem_coe, Subgroup.mem_centralizer_singleton_iff]
       fin_cases i
       · exact h0.eq.symm
       · exact h1.eq.symm

@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qbeta_5two_route16_discriminant_vanishes_probe.py",
   "probe": "qbeta_5two_route16_discriminant_vanishes",
   "bean": "qou-trns",
   "roast_item": "qou-rstq item 2",

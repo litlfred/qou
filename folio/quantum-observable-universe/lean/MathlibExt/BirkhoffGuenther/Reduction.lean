@@ -181,7 +181,7 @@ theorem LevelRed.unique_normal (H : LevelRed σ μ B N) {U X V X' V' : ι → ι
         (fun i j => if μ j - μ i = D + 1 then V i j - V' i j else 0)
         (fun i j hij => by simp only [if_neg hij, and_self])
         (fun i j => by
-          simp only
+          try simp only
           split_ifs
           exacts [(N i j).sub_mem (hN i j) (hN' i j), (N i j).zero_mem]) fun i j hij => by
           have e1 : blockMul (fun i j => σ (if μ j - μ i = D + 1 then X i j - X' i j else 0)) B i

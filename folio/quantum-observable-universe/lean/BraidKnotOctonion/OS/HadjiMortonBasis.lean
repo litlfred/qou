@@ -36,14 +36,30 @@ variable {R : Type r} [CommRing R] {s v : Rˣ} {δ : R}
   {H : ∀ n, Hecke R (s : R) ((s⁻¹ : Rˣ) : R) n}
   (hH : RowIdempotents R (s : R) ((s⁻¹ : Rˣ) : R) s.mul_inv H)
 
+theorem h_zero : h hδ H 0 = 1 := by
+  letI := Letters.braided (good hδ)
+  unfold h hZ
+  exact (ext0_nat _ 0).trans (CategoryTheory.End.ext (hh_zero (rowM_zero (skein_E (good hδ)))))
+
+theorem h'_zero : h' hδ H 0 = 1 := by
+  letI := Letters.braided (good hδ)
+  unfold h' hZ
+  exact (ext0_nat _ 0).trans (CategoryTheory.End.ext (hh_zero (rowM_zero (skein_F (good hδ)))))
+
+theorem h_neg (n : ℤ) (hn : n < 0) : h hδ H n = 0 := by
+  unfold h hZ
+  exact ext0_neg _ hn
+
+theorem h'_neg (n : ℤ) (hn : n < 0) : h' hδ H n = 0 := by
+  unfold h' hZ
+  exact ext0_neg _ hn
+
 include hH
 
 /-- **The elements `Q_{λ,μ}` span the skein of the annulus.** -/
 theorem span_Q : Submodule.span R (Set.range fun p : YoungDiagram × YoungDiagram => Q hδ H p.1 p.2) = ⊤ := by
   letI := Letters.braided (good hδ)
-  have h0 : h hδ H 0 = 1 := (ext0_nat _ 0).trans (hh_zero (rowM_zero (skein_E (good hδ))))
-  have h0' : h' hδ H 0 = 1 := (ext0_nat _ 0).trans (hh_zero (rowM_zero (skein_F (good hδ))))
-  have key := span_pairDet (R := R) h0 h0' (fun n hn => ext0_neg _ hn) (fun n hn => ext0_neg _ hn)
+  have key := span_pairDet (R := R) (h := h hδ H) (hs := h' hδ H) (h_zero hδ) (h'_zero hδ) (h_neg hδ) (h'_neg hδ)
   rw [adjoin_rows hδ hH, Algebra.top_toSubmodule] at key
   exact top_le_iff.1 key
 

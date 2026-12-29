@@ -19,8 +19,8 @@ open UpperHalfPlane
 /-- The Laplacian of a composition with a holomorphic function. -/
 theorem laplacian_comp {f : ℂ → ℝ} {φ d : ℂ → ℂ} {d' z : ℂ} (hf : ContDiffAt ℝ 2 f (φ z))
     (hφ : ContDiffAt ℝ 2 φ z) (hd : ∀ᶠ w in nhds z, HasDerivAt φ (d w) w)
-    (hd' : HasDerivAt d d' z) : InnerProductSpace.laplacian (f ∘ φ) z =
-      Complex.normSq (d z) * InnerProductSpace.laplacian f (φ z) := by
+    (hd' : HasDerivAt d d' z) : Laplacian.laplacian (f ∘ φ) z =
+      Complex.normSq (d z) * Laplacian.laplacian f (φ z) := by
   let A : ℂ → ℂ →L[ℝ] ℂ := fun w => (ContinuousLinearMap.toSpanSingleton ℂ (d w)).restrictScalars ℝ
   have hA : ∀ᶠ w in nhds z, HasFDerivAt φ (A w) w := by
     filter_upwards [hd] with w hw

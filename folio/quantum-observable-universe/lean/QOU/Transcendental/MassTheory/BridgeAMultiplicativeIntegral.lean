@@ -251,7 +251,7 @@ theorem tendsto_scaledLetter (p : Fin m × Bool) :
     exact (NormedRing.inverse_continuousAt (kzUnit c κ j)).tendsto.comp h
   · have h := ((tendsto_eulerGen (perm2 m) κ c j).const_smul (sKZ c κ))
     rw [← kzUnit_val] at h
-    simpa only [scaledLetter, heckeLetter, ↓reduceIte] using h
+    simp only [scaledLetter, heckeLetter, ↓reduceIte]; exact h
 
 theorem tendsto_scaledMultInt (ℓ : List (Fin m × Bool)) :
     Tendsto (fun N => scaledMultInt c κ N ℓ) atTop (𝓝 (kzHeckeC m c κ (heckeWord κ ℓ))) := by
@@ -273,7 +273,7 @@ theorem tendsto_siteWeight_trace (hκ : GenericParameter.NotRootOfUnity (qC κ))
   have h := QOU.Mass.KohnoWeighted.siteWeight_trace_kz_eq_jimbo c κ hκ w (heckeWord κ ℓ)
   simp only [QOU.Mass.KohnoWeighted.kzEnd, QOU.Mass.KohnoWeighted.jimboEnd, AlgHom.comp_apply,
     AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe] at h
-  rw [QOU.Mass.KohnoWeighted.trace_toEnd_mul, QOU.Mass.KohnoWeighted.trace_toEnd_mul] at h
+  erw [QOU.Mass.KohnoWeighted.trace_toEnd_mul, QOU.Mass.KohnoWeighted.trace_toEnd_mul] at h
   rw [← h]
   exact ((continuous_trace_mul _).tendsto _).comp (tendsto_scaledMultInt c κ ℓ)
 
@@ -374,7 +374,7 @@ theorem tendsto_massClass (hκ : GenericParameter.NotRootOfUnity (qC κ))
   rw [QOU.Mass.KohnoWeightedClass.massClass_kz c κ hκ w wi hw h0 h1, ← heckeWord_eq]
   simp only [QOU.Mass.KohnoWeighted.kzEnd, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe,
     AlgHom.coe_coe]
-  rw [QOU.Mass.KohnoWeighted.trace_toEnd_mul]
+  erw [QOU.Mass.KohnoWeighted.trace_toEnd_mul]
   refine tendsto_const_nhds.mul (tendsto_const_nhds.mul ?_)
   exact ((continuous_trace_mul _).tendsto _).comp (tendsto_scaledMultInt c κ ℓ)
 

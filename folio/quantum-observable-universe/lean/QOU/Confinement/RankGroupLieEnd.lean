@@ -1,4 +1,5 @@
 import QOU.Confinement.AtomicityGroupRank
+import Mathlib.LinearAlgebra.Matrix.BilinearForm
 import QOU.Confinement.AtomicityTangentForm
 import QOU.Confinement.SkewAdjointRankHyperbolic
 
@@ -49,7 +50,7 @@ variable {K V : Type u} [Field K] [AddCommGroup V] [Module K V]
 
 variable (K V) in
 /-- `SL(V)`: units of `End(V)` of determinant one. -/
-def SLEnd : Subgroup (Module.End K V)ˣ :=
+noncomputable def SLEnd : Subgroup (Module.End K V)ˣ :=
   (Units.map (LinearMap.det : Module.End K V →* K)).ker
 
 /-- The isometry group of `B`: units of `End(V)` preserving `B`. -/
@@ -277,6 +278,7 @@ theorem hypForm_symm {c : K} (hc : c * c = 1) (x y : l ⊕ l → K) :
   linear_combination (-(x (Sum.inr i) * y (Sum.inl i))) * hc
 
 theorem hypForm_nondegenerate {c : K} (hc : c ≠ 0) : (hypForm K l c).Nondegenerate := by
+  refine LinearMap.BilinForm.Nondegenerate.ofSeparatingLeft ?_
   intro x hx
   funext p
   rcases p with i | i

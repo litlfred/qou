@@ -39,6 +39,14 @@ namespace QOU.MathlibExt.PL
 
 open Polygon
 
+private lemma finRotate_three_add (k : Fin 3) : finRotate 3 k = k + 1 := by fin_cases k <;> decide
+@[simp] private lemma finRotate_three_zero : finRotate 3 0 = 1 := by decide
+@[simp] private lemma finRotate_three_one : finRotate 3 1 = 2 := by decide
+@[simp] private lemma finRotate_three_two : finRotate 3 2 = 0 := by decide
+@[simp] private lemma finRotate_three_zero' : finRotate (2 + 1) 0 = 1 := by decide
+@[simp] private lemma finRotate_three_one' : finRotate (2 + 1) 1 = 2 := by decide
+@[simp] private lemma finRotate_three_two' : finRotate (2 + 1) 2 = 0 := by decide
+
 variable (𝕜 : Type*) [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 
 /-- The first component: a triangle in the plane `x₂ = 0`. -/
@@ -78,6 +86,7 @@ theorem hopf_lkCone : lkCone (hopfO 𝕜) (hopfP 𝕜) (hopfQ 𝕜) = 1 := by
     Matrix.cons_val_one, Matrix.cons_val_two]
   norm_num [sI]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **General position for the two cone points.** For every edge `pq` of `Q` and every edge `ab`
 of `P`, no four of `p, q, o, o', a, b` are coplanar (`GenPos6`): the 15 orientations are
 explicit nonzero rationals. In particular `o` alone is generic for the cone over `P`. -/
@@ -87,10 +96,13 @@ theorem hopf_genPos6 : ∀ (i j : Fin 3),
   have r0 : finRotate 3 0 = 1 := by decide
   have r1 : finRotate 3 1 = 2 := by decide
   have r2 : finRotate 3 2 = 0 := by decide
+  have r0' : finRotate (2 + 1) 0 = 1 := by decide
+  have r1' : finRotate (2 + 1) 1 = 2 := by decide
+  have r2' : finRotate (2 + 1) 2 = 0 := by decide
   intro i j
   fin_cases i <;> fin_cases j <;>
     simp only [GenPos6, Polygon.next, hopfP, hopfQ, hopfO, hopfO', det4, Fin.zero_eta, Fin.mk_one,
-      Fin.reduceFinMk, r0, r1, r2, Matrix.cons_val_zero, Matrix.cons_val_one, vec3_two, vec3_two'] <;>
+      Fin.reduceFinMk, r0, r1, r2, r0', r1', r2', finRotate_apply, Matrix.cons_val_zero, Matrix.cons_val_one, vec3_two, vec3_two'] <;>
     norm_num
 
 /-- The count from the second cone point, by cone-point independence. -/
@@ -109,6 +121,34 @@ private lemma coord_of_mem_segment {p q x : Fin 3 → 𝕜} (hx : x ∈ segment 
   obtain rfl : a = 1 - b := by linarith
   simp
 
+private lemma hopfP_next_v0 : (hopfP 𝕜).v ((hopfP 𝕜).next ⟨0, by change _ < 2 + 1; omega⟩) = ![4, 0, 0] := by
+  have : (hopfP 𝕜).next ⟨0, by change _ < 2 + 1; omega⟩ = ⟨1, by change _ < 2 + 1; omega⟩ := by first | rfl | decide | (ext; rfl) | (ext; simp [Polygon.next, hopfP])
+  rw [this]; rfl
+private lemma hopfP_next_v1 : (hopfP 𝕜).v ((hopfP 𝕜).next ⟨1, by change _ < 2 + 1; omega⟩) = ![0, 4, 0] := by
+  have : (hopfP 𝕜).next ⟨1, by change _ < 2 + 1; omega⟩ = ⟨2, by change _ < 2 + 1; omega⟩ := by first | rfl | decide | (ext; rfl) | (ext; simp [Polygon.next, hopfP])
+  rw [this]; rfl
+private lemma hopfP_next_v2 : (hopfP 𝕜).v ((hopfP 𝕜).next ⟨2, by change _ < 2 + 1; omega⟩) = ![0, 0, 0] := by
+  have : (hopfP 𝕜).next ⟨2, by change _ < 2 + 1; omega⟩ = ⟨0, by change _ < 2 + 1; omega⟩ := by first | rfl | decide | (ext; rfl) | (ext; simp [Polygon.next, hopfP])
+  rw [this]; rfl
+private lemma hopfP_next_vlast : (hopfP 𝕜).v ((hopfP 𝕜).next ⟨(hopfP 𝕜).n, Nat.lt_succ_self _⟩) = ![0, 0, 0] := by
+  have : (hopfP 𝕜).next ⟨(hopfP 𝕜).n, Nat.lt_succ_self _⟩ = ⟨0, by change _ < 2 + 1; omega⟩ := by
+    first | rfl | decide | (ext; rfl) | (ext; simp [Polygon.next, hopfP])
+  rw [this]; rfl
+
+private lemma hopfQ_next_v0 : (hopfQ 𝕜).v ((hopfQ 𝕜).next ⟨0, by change _ < 2 + 1; omega⟩) = ![1, 1, 2] := by
+  have : (hopfQ 𝕜).next ⟨0, by change _ < 2 + 1; omega⟩ = ⟨1, by change _ < 2 + 1; omega⟩ := by first | rfl | decide | (ext; rfl) | (ext; simp [Polygon.next, hopfQ])
+  rw [this]; rfl
+private lemma hopfQ_next_v1 : (hopfQ 𝕜).v ((hopfQ 𝕜).next ⟨1, by change _ < 2 + 1; omega⟩) = ![-3, -1, 1] := by
+  have : (hopfQ 𝕜).next ⟨1, by change _ < 2 + 1; omega⟩ = ⟨2, by change _ < 2 + 1; omega⟩ := by first | rfl | decide | (ext; rfl) | (ext; simp [Polygon.next, hopfQ])
+  rw [this]; rfl
+private lemma hopfQ_next_v2 : (hopfQ 𝕜).v ((hopfQ 𝕜).next ⟨2, by change _ < 2 + 1; omega⟩) = ![1, 1, -2] := by
+  have : (hopfQ 𝕜).next ⟨2, by change _ < 2 + 1; omega⟩ = ⟨0, by change _ < 2 + 1; omega⟩ := by first | rfl | decide | (ext; rfl) | (ext; simp [Polygon.next, hopfQ])
+  rw [this]; rfl
+private lemma hopfQ_next_vlast : (hopfQ 𝕜).v ((hopfQ 𝕜).next ⟨(hopfQ 𝕜).n, Nat.lt_succ_self _⟩) = ![1, 1, -2] := by
+  have : (hopfQ 𝕜).next ⟨(hopfQ 𝕜).n, Nat.lt_succ_self _⟩ = ⟨0, by change _ < 2 + 1; omega⟩ := by
+    first | rfl | decide | (ext; rfl) | (ext; simp [Polygon.next, hopfQ])
+  rw [this]; rfl
+
 theorem hopfP_isSimple : (hopfP 𝕜).IsSimple := by
   refine ⟨?_, fun i j hij => ?_⟩
   · intro i j hij
@@ -123,14 +163,16 @@ theorem hopfP_isSimple : (hopfP 𝕜).IsSimple := by
   · ext x
     simp only [Set.mem_inter_iff]
     fin_cases i <;> fin_cases j <;> simp only [ne_eq, not_true_eq_false] at hij <;>
-      simp [Polygon.next, Polygon.edge, hopfP] <;>
+      simp only [Polygon.edge, hopfP_next_v0, hopfP_next_v1, hopfP_next_v2, hopfP_next_vlast] <;>
+      simp [hopfP] <;>
       (constructor
        · rintro ⟨h1, h2⟩
+         try simp only [finRotate_three_add] at h1 h2
          obtain ⟨t, ht0, ht1, hx⟩ := coord_of_mem_segment h1
          obtain ⟨s, hs0, hs1, hy⟩ := coord_of_mem_segment h2
          have a0 := hx 0; have a1 := hx 1; have a2 := hx 2
          have b0 := hy 0; have b1 := hy 1; have b2 := hy 2
-         simp at a0 a1 a2 b0 b1 b2
+         simp [finRotate_apply_zero, Fin.isValue] at a0 a1 a2 b0 b1 b2
          funext k; fin_cases k <;> simp <;> linarith
        · rintro rfl
          first
@@ -151,14 +193,16 @@ theorem hopfQ_isSimple : (hopfQ 𝕜).IsSimple := by
   · ext x
     simp only [Set.mem_inter_iff]
     fin_cases i <;> fin_cases j <;> simp only [ne_eq, not_true_eq_false] at hij <;>
-      simp [Polygon.next, Polygon.edge, hopfQ] <;>
+      simp only [Polygon.edge, hopfQ_next_v0, hopfQ_next_v1, hopfQ_next_v2, hopfQ_next_vlast] <;>
+      simp [hopfQ] <;>
       (constructor
        · rintro ⟨h1, h2⟩
+         try simp only [finRotate_three_add] at h1 h2
          obtain ⟨t, ht0, ht1, hx⟩ := coord_of_mem_segment h1
          obtain ⟨s, hs0, hs1, hy⟩ := coord_of_mem_segment h2
          have a0 := hx 0; have a1 := hx 1; have a2 := hx 2
          have b0 := hy 0; have b1 := hy 1; have b2 := hy 2
-         simp at a0 a1 a2 b0 b1 b2
+         simp [finRotate_apply_zero, Fin.isValue] at a0 a1 a2 b0 b1 b2
          funext k; fin_cases k <;> simp <;> linarith
        · rintro rfl
          first
@@ -176,7 +220,9 @@ theorem hopf_disjoint : Disjoint (hopfP 𝕜).carrier (hopfQ 𝕜).carrier := by
   have a0 := hx 0; have a1 := hx 1; have a2 := hx 2
   have b0 := hy 0; have b1 := hy 1; have b2 := hy 2
   fin_cases i <;> fin_cases j <;>
-    simp [hopfP, hopfQ, Polygon.next] at a0 a1 a2 b0 b1 b2 <;> linarith
+    simp only [hopfP_next_v0, hopfP_next_v1, hopfP_next_v2, hopfP_next_vlast, hopfQ_next_v0,
+      hopfQ_next_v1, hopfQ_next_v2, hopfQ_next_vlast] at a0 a1 a2 b0 b1 b2 <;>
+    simp [hopfP, hopfQ] at a0 a1 a2 b0 b1 b2 <;> linarith
 
 /-- **The polygonal Hopf link**: components `hopfP` and `hopfQ`. -/
 def hopfLink : PolygonalLink 𝕜 (Fin 3 → 𝕜) where

@@ -105,7 +105,7 @@ theorem surjective_of_separates [Nonempty X] : Function.Surjective (algebraMap K
   have h3 := LinearMap.finrank_le_finrank_of_injective (f := φ.codRestrict _ hφm)
     (fun x y e => hφi (congrArg Subtype.val e))
   rw [Module.finrank_prod] at h3
-  rw [Finsupp.degree_add, Finsupp.degree_single] at h2
+  rw [map_add Finsupp.degree, Finsupp.degree_single] at h2
   omega
 
 /-- **Every point of the curve is a point of `X`.** -/

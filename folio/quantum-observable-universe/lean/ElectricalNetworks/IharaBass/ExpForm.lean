@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
+import Mathlib.RingTheory.PowerSeries.Exp
 import Mathlib.RingTheory.PowerSeries.WellKnown
 import ElectricalNetworks.IharaBass.EulerProduct
 import MathlibExt.PowerSeriesChainRule
@@ -35,7 +36,7 @@ theorem newton_exp (z : ℕ → R) (m : ℕ) :
       ∑ k ∈ Finset.range m, coeff (m - (k + 1)) ((exp R).subst (-logSeries z)) * z (k + 1) = 0 := by
   have h0 : constantCoeff (-logSeries z) = 0 := by
     rw [map_neg, ← coeff_zero_eq_constantCoeff_apply, logSeries, coeff_mk]; simp
-  have hd : d⁄dX R (exp R) = exp R := by
+  have hd : d⁄dX (exp R) = exp R := by
     ext n
     rw [coeff_derivative, coeff_exp, coeff_exp, ← map_natCast (algebraMap ℚ R), ← map_one (algebraMap ℚ R), ← map_add, ← map_mul]
     congr 1
@@ -43,7 +44,7 @@ theorem newton_exp (z : ℕ → R) (m : ℕ) :
     have h1 : (n.factorial : ℚ) ≠ 0 := by exact_mod_cast n.factorial_ne_zero
     have h2 : (n : ℚ) + 1 ≠ 0 := by positivity
     rw [one_div, one_div, mul_inv, mul_right_comm, inv_mul_cancel₀ h2, one_mul]
-  have h : X * d⁄dX R ((exp R).subst (-logSeries z)) + (exp R).subst (-logSeries z) * (X * d⁄dX R (logSeries z)) = 0 := by
+  have h : X * d⁄dX ((exp R).subst (-logSeries z)) + (exp R).subst (-logSeries z) * (X * d⁄dX (logSeries z)) = 0 := by
     rw [derivative_subst_eq h0, hd, map_neg]; ring
   rw [← newton_of_derivative h (by simp) m]
   refine congrArg _ (Finset.sum_congr rfl fun k _ => congrArg _ ?_)
@@ -81,7 +82,7 @@ theorem eq_exp_of_newton {q : R⟦X⟧} {z : ℕ → R} (h0 : coeff 0 q = 1)
 theorem detPoly_eq_exp (b : ι → ι → R) :
     (detPoly b : R⟦X⟧) = (exp R).subst (-logSeries fun k => LinearMap.trace R (ι → R) (kerEnd b ^ k)) :=
   eq_exp_of_newton (by rw [Polynomial.coeff_coe, detPoly_coeff_zero]) fun m => by
-    simpa only [Polynomial.coeff_coe] using kernel_newton b m
+    simpa only [detPoly, Polynomial.coeff_coe] using kernel_newton b m
 
 namespace Graph
 

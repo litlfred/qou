@@ -33,12 +33,12 @@ lemma hasFlow_cut (hg : Flows g) (a : ι) {χ₁ ρ₁ : G → ℝ} (hχ : HasFl
   by_cases hx : x = 1
   · subst hx
     have ht : Tendsto (fun s => g a s * 1) (𝓝 0) (𝓝 (1 : G)) := by
-      have := ((hg.cont a).mul (continuous_const (y := (1 : G)))).tendsto 0
+      have := ((hg.cont a).fun_mul (continuous_const (y := (1 : G)))).tendsto 0
       simpa [hg.zero] using this
     rw [h0.self_of_nhds, h0'.self_of_nhds, zero_smul, zero_mul, zero_smul, add_zero]
     exact (hasDerivAt_const (0 : ℝ) (0 : E)).congr_of_eventuallyEq
       ((ht.eventually h0).mono fun s hs => by simp only [hs, zero_smul])
-  · have := (hχ.deriv a x).smul (hd x hx)
+  · have := (hχ.deriv a x).fun_smul (hd x hx)
     simpa only [hg.zero, one_mul] using this
 
 end QOU.FluidDynamics.SingularGroup

@@ -30,7 +30,7 @@ theorem exists_isCritical_folded {m : ℕ} {w : Fin (m + 1) → Bool} (hR : ∃ 
     ∃ W : Fin m → ℝ, IsAngled (folded w) Real.pi (foldedAngle w (Real.pi / 2) W) ∧ IsCritical (folded w) (foldedAngle w (Real.pi / 2) W) := by
   set σ := finRotate (m + 1) with hσ'
   have hσ : ∀ i j : Fin (m + 1), Relation.ReflTransGen (fun a b => σ a = b) i j := finRotate_connected m
-  have hprev : ∀ i : Fin m, σ.symm i.succ = i.castSucc := fun i => by rw [Equiv.symm_apply_eq, hσ', finRotate_succ_apply, Fin.coeSucc_eq_succ]
+  have hprev : ∀ i : Fin m, σ.symm i.succ = i.castSucc := fun i => by rw [Equiv.symm_apply_eq, hσ', finRotate_apply, Fin.coeSucc_eq_succ]
   -- two different letters that follow each other
   obtain ⟨k, hk0, hk⟩ : ∃ k, k ≠ 0 ∧ w (σ.symm k) ≠ w k := by
     by_contra hall

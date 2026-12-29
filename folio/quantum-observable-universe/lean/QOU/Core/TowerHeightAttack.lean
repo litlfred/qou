@@ -5,7 +5,7 @@ import QOU.MassTheory.ArchimedeanMassFormula
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
-import Mathlib.RingTheory.Real.Irrational
+import Mathlib.NumberTheory.Real.Irrational
 import QOU.Core.GradedVolumeTowerFiltration
 import Mathlib.Analysis.SpecificLimits.Basic
 

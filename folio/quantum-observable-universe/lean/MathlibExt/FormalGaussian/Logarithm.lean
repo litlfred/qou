@@ -19,7 +19,7 @@ namespace MathlibExt.FormalGaussian
 
 variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
-theorem derivative_exp : d⁄dX K (exp K) = exp K := by
+theorem derivative_exp : d⁄dX (exp K) = exp K := by
   ext n
   rw [coeff_derivative, ← Nat.cast_succ, coeff_exp_succ]
 
@@ -32,7 +32,7 @@ theorem constantCoeff_exp_subst {S : K⟦X⟧} (h0 : constantCoeff S = 0) :
 
 omit [Algebra ℚ K] in
 /-- The recursion that determines a series from its logarithmic derivative. -/
-theorem newton_log {g S : K⟦X⟧} (h1 : constantCoeff g = 1) (h : d⁄dX K g = g * d⁄dX K S) (m : ℕ) :
+theorem newton_log {g S : K⟦X⟧} (h1 : constantCoeff g = 1) (h : d⁄dX g = g * d⁄dX S) (m : ℕ) :
     ((m + 1 : ℕ) : K) * coeff (m + 1) S = ((m + 1 : ℕ) : K) * coeff (m + 1) g -
       ∑ k ∈ range m, coeff (m - k) g * (((k + 1 : ℕ) : K) * coeff (k + 1) S) := by
   have h2 := congrArg (coeff m) h
@@ -55,7 +55,7 @@ theorem natCast_mul_cancel {a b : K} (m : ℕ) (h : ((m + 1 : ℕ) : K) * a = ((
     _ = b := by rw [h, ← mul_assoc, h1, one_mul]
 
 theorem derivative_exp_subst {S : K⟦X⟧} (h0 : constantCoeff S = 0) :
-    d⁄dX K ((exp K).subst S) = (exp K).subst S * d⁄dX K S := by
+    d⁄dX ((exp K).subst S) = (exp K).subst S * d⁄dX S := by
   rw [derivative_subst_eq h0, derivative_exp]
 
 /-- **Logarithms.** A series `g` with constant term `1` is the exponential of exactly one series `S`
@@ -63,10 +63,10 @@ without constant term. -/
 theorem existsUnique_log {g : K⟦X⟧} (hg : constantCoeff g = 1) :
     ∃! S : K⟦X⟧, constantCoeff S = 0 ∧ (exp K).subst S = g := by
   obtain ⟨u, hu⟩ : IsUnit g := isUnit_iff_constantCoeff.2 (by rw [hg]; exact isUnit_one)
-  obtain ⟨S, h0, hS⟩ : ∃ S : K⟦X⟧, constantCoeff S = 0 ∧ d⁄dX K g = g * d⁄dX K S := by
-    set r : K⟦X⟧ := (↑u⁻¹ : K⟦X⟧) * d⁄dX K g with hr
+  obtain ⟨S, h0, hS⟩ : ∃ S : K⟦X⟧, constantCoeff S = 0 ∧ d⁄dX g = g * d⁄dX S := by
+    set r : K⟦X⟧ := (↑u⁻¹ : K⟦X⟧) * d⁄dX g with hr
     refine ⟨X * mk fun n => algebraMap ℚ K (1 / (n + 1 : ℕ)) * coeff n r, by simp, ?_⟩
-    have h1 : d⁄dX K (X * mk fun n => algebraMap ℚ K (1 / (n + 1 : ℕ)) * coeff n r) = r := by
+    have h1 : d⁄dX (X * mk fun n => algebraMap ℚ K (1 / (n + 1 : ℕ)) * coeff n r) = r := by
       ext n
       rw [coeff_derivative, coeff_succ_X_mul, coeff_mk, mul_right_comm, ← Nat.cast_succ,
         ← map_natCast (algebraMap ℚ K), ← map_mul, one_div,
@@ -74,7 +74,7 @@ theorem existsUnique_log {g : K⟦X⟧} (hg : constantCoeff g = 1) :
     rw [h1, hr, ← mul_assoc, ← hu, Units.mul_inv, one_mul]
   -- a series is determined by its logarithmic derivative
   have huniq : ∀ {a b T : K⟦X⟧}, constantCoeff a = 1 → constantCoeff b = 1 →
-      d⁄dX K a = a * d⁄dX K T → d⁄dX K b = b * d⁄dX K T → a = b := by
+      d⁄dX a = a * d⁄dX T → d⁄dX b = b * d⁄dX T → a = b := by
     intro a b T ha hb hda hdb
     ext n
     induction n using Nat.strong_induction_on with

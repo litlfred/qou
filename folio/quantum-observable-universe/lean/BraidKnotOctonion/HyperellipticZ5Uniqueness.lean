@@ -80,7 +80,7 @@ theorem subst_isHomogeneous (a b c d : K) {n : ℕ} {F : MvPolynomial (Fin 2) K}
 /-- The coefficients of a binary form of degree `n`. -/
 theorem exists_coeff {n : ℕ} {F : MvPolynomial (Fin 2) K} (h : F.IsHomogeneous n) :
     ∃ c : ℕ → K, F = ∑ k ∈ Finset.range (n + 1), C (c k) * X 0 ^ k * X 1 ^ (n - k) := by
-  refine ⟨fun k => coeff (Finsupp.single 0 k + Finsupp.single 1 (n - k)) F, ?_⟩
+  refine ⟨fun k => F.coeff (Finsupp.single 0 k + Finsupp.single 1 (n - k)), ?_⟩
   have hmon : ∀ (r : K) (k : ℕ), C r * X 0 ^ k * X 1 ^ (n - k) =
       monomial (Finsupp.single (0 : Fin 2) k + Finsupp.single 1 (n - k)) r := by
     intro r k
@@ -241,7 +241,7 @@ theorem iso_of_exponents_zero_five {c₀ c₅ u e : K} (hu : IsUnit u) (he : IsU
   have E1 : (C u : MvPolynomial (Fin 2) K) ^ 5 = C (e ^ 2) * C c₅ := by
     rw [← C_pow, ← C_mul, h₅]
   have E2 : C (e ^ 2) * C c₀ = (-1 : MvPolynomial (Fin 2) K) := by
-    rw [← C_mul, h₀, C_neg, C_1]
+    rw [← C_mul, h₀, map_neg, C_1]
   simp only [bolza, map_sub, map_mul, map_pow, subst_X0, subst_X1, map_zero, map_one]
   rw [map_pow] at E1 E2
   linear_combination (X 0 ^ 5 * X 1) * E1 - X 1 ^ 6 * E2
@@ -255,7 +255,7 @@ theorem iso_of_exponents_one_six {c₁ c₆ u e : K} (hu : IsUnit u) (he : IsUni
   have E1 : (C u : MvPolynomial (Fin 2) K) ^ 5 = C (e ^ 2) * C c₁ := by
     rw [← C_pow, ← C_mul, h₁]
   have E2 : C (e ^ 2) * C c₆ = (-1 : MvPolynomial (Fin 2) K) := by
-    rw [← C_mul, h₆, C_neg, C_1]
+    rw [← C_mul, h₆, map_neg, C_1]
   simp only [bolza, map_sub, map_mul, map_pow, subst_X0, subst_X1, map_zero, map_one]
   rw [map_pow] at E1 E2
   linear_combination (X 0 * X 1 ^ 5) * E1 - X 0 ^ 6 * E2

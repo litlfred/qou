@@ -1,5 +1,8 @@
 import Mathlib.Tactic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option maxHeartbeats 1000000
 
 /-!
@@ -407,7 +410,7 @@ theorem sect_conj (q : R) (a b : ℤ) (c : R)
       ← Equiv.sum_comp flipJ (fun k => dsec q a k * rho q w k k)]
     refine Finset.sum_congr rfl fun k _ => ?_
     have hk := congrFun h k
-    simp only at hk
+    beta_reduce at hk
     simp only [kflip, hk, mul_assoc]
   have e2 : q ^ 6 * sect q b (rho q (w.map refl)) = q ^ 6 * sect q b (rho q w) := by
     set D := kdiag (dsec q b)

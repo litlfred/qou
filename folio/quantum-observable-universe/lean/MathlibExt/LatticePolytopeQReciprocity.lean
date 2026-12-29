@@ -154,11 +154,11 @@ theorem hasValue_total [Nontrivial R] (φ : AddMonoidAlgebra ℤ (Fin d → ℤ)
   have h := hasValue_coe φ (∑ x ∈ hfin.toFinset, mon x)
   have h1 : φ (∑ x ∈ hfin.toFinset, mon x) = total φ S := by
     rw [map_sum, total, ← finsum_mem_coe_finset, Set.Finite.coe_toFinset]
-  have h2 : (fun x => (∑ y ∈ hfin.toFinset, mon y : AddMonoidAlgebra ℤ (Fin d → ℤ)) x) =
+  have h2 : (fun x => (∑ y ∈ hfin.toFinset, mon y : AddMonoidAlgebra ℤ (Fin d → ℤ)).coeff x) =
       ind (· ∈ S) := by
     funext x
-    show (∑ y ∈ hfin.toFinset, Finsupp.single y (1 : ℤ)) x = _
-    rw [Finsupp.finset_sum_apply]
+    rw [AddMonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply]
+    show (∑ y ∈ hfin.toFinset, Finsupp.single y (1 : ℤ) x) = _
     simp only [Finsupp.single_apply, sum_ite_eq']
     by_cases hx : x ∈ S
     · rw [if_pos (hfin.mem_toFinset.2 hx), ind_of hx]
@@ -170,7 +170,9 @@ theorem hasValue_sign {A : Type*} [AddCommGroup A] (φ : AddMonoidAlgebra ℤ A 
     HasValue φ (fun x => (-1 : ℤ) ^ m * f x) ((-1) ^ m * ρ) := by
   rcases Nat.even_or_odd m with hm | hm
   · simpa only [hm.neg_one_pow, one_mul] using h
-  · simpa only [hm.neg_one_pow, neg_one_mul] using h.neg φ
+  · have h' := h.neg φ
+    simp only [hm.neg_one_pow, neg_one_mul] at h' ⊢
+    exact h'
 
 /-- The value of a translated cone. -/
 theorem hasValue_coneAt_add {φ : AddMonoidAlgebra ℤ (Fin d → ℤ) →+* R} {s : Fin n → Fin d → ℤ}

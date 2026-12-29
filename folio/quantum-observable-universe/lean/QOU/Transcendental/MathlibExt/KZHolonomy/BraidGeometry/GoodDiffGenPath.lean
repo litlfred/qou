@@ -10,7 +10,7 @@ variable {m : ℕ}
 lemma goodDiff_genPath (j : Fin m) {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) (x y : Fin (m + 1))
     (hxy : x ≠ y) (hrev : ¬ (x = j.succ ∧ y = j.castSucc)) :
     GoodDiff (genPath j t y - genPath j t x) := by
-  have hne : j.castSucc ≠ j.succ := (Fin.castSucc_lt_succ j).ne
+  have hne : j.castSucc ≠ j.succ := (Fin.castSucc_lt_succ (i := j)).ne
   have hcs : ((j.castSucc : Fin (m+1)) : ℕ) = j := rfl
   have hsu : ((j.succ : Fin (m+1)) : ℕ) = j + 1 := rfl
   by_cases hxm : x = j.castSucc ∨ x = j.succ <;> by_cases hym : y = j.castSucc ∨ y = j.succ

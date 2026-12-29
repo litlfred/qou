@@ -1,5 +1,8 @@
 import QOU.Transcendental.BraidKnotOctonion.SchwarzChristoffelVolumeSqueeze.BorromeanTermScSqueeze
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `SchwarzChristoffelVolumeSqueeze`, step 11 of 12: `tendsto_figureEight_via_scHermiteHadamard`
 
@@ -86,13 +89,13 @@ theorem tendsto_figureEight_via_scHermiteHadamard :
         (nhds (4 * (-(-ClausenFunctionMathlibFiller.Cl_2 (π / 3)) / 2) - 4 * 0)) :=
       (Filter.Tendsto.const_mul 4 ((hc.neg).div_const 2)).sub
         (Filter.Tendsto.const_mul 4 tendsto_scLowerSlack)
-    convert h1 using 2; ring
+    convert h1 using 2 <;> first | ring1 | rfl | (unfold scPrimitive; ring1)
   have hhi : Filter.Tendsto (fun N : ℕ => (2 * π / (N : ℝ)) * Real.log N +
       2 * ClausenFunctionMathlibFiller.Cl_2 (π / 3) + 4 * scUpperSlack N)
       Filter.atTop (nhds (2 * ClausenFunctionMathlibFiller.Cl_2 (π / 3))) := by
     have h1 := (hlogN.add (tendsto_const_nhds (x := 2 * ClausenFunctionMathlibFiller.Cl_2 (π / 3)))).add
       (Filter.Tendsto.const_mul 4 tendsto_scUpperSlack)
-    convert h1 using 2; ring
+    convert h1 using 2 <;> first | ring1 | rfl | (unfold scPrimitive; ring1)
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hcl hhi ?_ ?_
   · filter_upwards [Filter.eventually_ge_atTop 6] with N hN6
     set k := 5 * N / 6

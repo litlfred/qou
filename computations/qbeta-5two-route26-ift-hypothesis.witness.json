@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qbeta_5two_route26_ift_hypothesis_probe.py",
   "probe": "qbeta_5two_route26_ift_hypothesis",
   "bean": "qou-trns",
   "dps": 70,

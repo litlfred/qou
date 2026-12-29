@@ -206,7 +206,7 @@ theorem IsMinimalIdempotent.mul_eq_zero {lam mu : Nat.Partition (n + 1)} {P Q : 
     · rw [hP.other ν h, zero_mul]
   have hz' : SeminormalRep.seminormalRep q hq0 hq2 n (partitionShape_card_succ ν) (P * Q) = 0 :=
     LinearMap.toMatrixAlgEquiv'.symm.injective (hz.trans (map_zero _).symm)
-  rw [Ψ_apply, hz']; simp
+  rw [Ψ_apply, hz']; rfl
 
 theorem IsMinimalIdempotent.char_eq [DecidableEq (Nat.Partition (n + 1))]
     {lam : Nat.Partition (n + 1)} {P : Hecke K q q⁻¹ n}

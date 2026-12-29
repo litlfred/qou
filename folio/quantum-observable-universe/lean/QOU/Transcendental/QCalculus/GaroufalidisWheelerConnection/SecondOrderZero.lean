@@ -34,7 +34,7 @@ theorem second_order_zero (hq : ‖q‖ < 1) {w : ℕ → ℂ}
     have t0 : Tendsto (fun i => w (m0 + i)) atTop (𝓝 0) := by
       simpa [add_comm] using (tendsto_add_atTop_iff_nat m0).2 h0
     have t1 : Tendsto (fun i => w (m0 + i) - w (m0 + i + 1)) atTop (𝓝 0) := by
-      simpa using t0.sub ((tendsto_add_atTop_iff_nat 1).2 t0)
+      simpa [add_assoc] using t0.sub ((tendsto_add_atTop_iff_nat 1).2 t0)
     have d1 : ∀ i, ‖w (m0 + i) - w (m0 + i + 1)‖ ≤ S * ‖q‖ ^ m0 / (1 - ‖q‖) * ‖q‖ ^ i := by
       intro i
       have := dist_le_of_le_geometric_of_tendsto ‖q‖ (S * ‖q‖ ^ m0) hq (fun n => ?_) t1 i

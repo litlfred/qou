@@ -120,7 +120,7 @@ theorem prod_div_prod_eqR (a b : ι → R) (ha : ∀ i, IsUnit (a i))
           · compute_degree
           · simp
         rw [card_erase_of_mem (mem_univ j)] at hle
-        refine lt_of_le_of_lt (add_le_add_left hle 0) ?_
+        refine lt_of_le_of_lt (add_le_add_right hle 0) ?_
         rw [zero_add]
         exact_mod_cast Nat.sub_lt hpos one_pos
       exact lt_of_le_of_lt (degree_sub_le _ _) (max_lt h1 h2)

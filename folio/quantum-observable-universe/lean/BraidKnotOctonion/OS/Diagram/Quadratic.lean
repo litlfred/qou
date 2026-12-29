@@ -34,9 +34,11 @@ abbrev Quad := AdjoinRoot (quadPoly z)
 def qr : Quad z := AdjoinRoot.root (quadPoly z)
 
 theorem qr_mul : qr z * (qr z - algebraMap R (Quad z) z) = 1 := by
-  have h : AdjoinRoot.mk (quadPoly z) (quadPoly z) = 0 := AdjoinRoot.mk_self
+  have h : AdjoinRoot.mk (quadPoly z) (X ^ 2 + (C (-z) * X + C (-1))) = 0 := AdjoinRoot.mk_self
   have h2 : qr z ^ 2 + (-algebraMap R (Quad z) z * qr z + -1) = 0 := by
-    simpa [quadPoly, qr, AdjoinRoot.algebraMap_eq] using h
+    rw [map_add, map_add, map_mul, map_pow, AdjoinRoot.mk_X, AdjoinRoot.mk_C, AdjoinRoot.mk_C,
+      map_neg, map_neg, map_one] at h
+    exact h
   linear_combination h2
 
 /-- The constant term. -/

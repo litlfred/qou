@@ -1,4 +1,5 @@
 {
+ "scriptFile": "braid_word_doublet_least_action_probe.py",
  "preregistration": "docs/audits/2026-12-15-braid-word-per-chiral-fermion.md#part-4",
  "claims": {
   "A1": true,

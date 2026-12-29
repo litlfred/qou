@@ -27,7 +27,7 @@ theorem prod_near_exp_ge {N i M : ℕ} {L : ℝ} (hN : 0 < N) (hL : L = N + (i +
   have h1 : ∏ j ∈ Finset.range M, (9 / L ^ 2 *
       (|2 * ((j : ℝ) + 1) - (2 * i + 1)| * (2 * ((j : ℝ) + 1) + (2 * i + 1)))) ≤
       ∏ j ∈ Finset.range M, |fac ((i + 1 / 2) / (N + (i + 1 / 2))) N j| := by
-    refine Finset.prod_le_prod (fun _ _ => by positivity) fun j hj => ?_
+    refine Finset.prod_le_prod₀ (fun _ _ => by positivity) fun j hj => ?_
     have h2 : (j : ℝ) + 1 ≤ M := by exact_mod_cast Finset.mem_range.1 hj
     rw [fac_eq_sin hN (by positivity)]
     refine le_trans (le_of_eq ?_) (fac_near hN (by positivity) (by rw [← hL]; linarith))

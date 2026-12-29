@@ -58,7 +58,7 @@ variable {A K L : Type*} [CommRing A] [CommRing K] [Algebra A K] [CommRing L] [A
 
 /-- The map `A[ℚ/ℤ] → K` of a system of roots of unity. -/
 noncomputable def groupMap (A : Type*) [CommRing A] [Algebra A K] (φ : Multiplicative QmodZ →* K) :
-    AddMonoidAlgebra A QmodZ →ₐ[A] K := AddMonoidAlgebra.lift A QmodZ K φ
+    AddMonoidAlgebra A QmodZ →ₐ[A] K := AddMonoidAlgebra.lift A K QmodZ φ
 
 theorem groupMap_single (φ : Multiplicative QmodZ →* K) (γ : QmodZ) (a : A) :
     groupMap A φ (AddMonoidAlgebra.single γ a) = a • φ (Multiplicative.ofAdd γ) :=
@@ -74,7 +74,7 @@ theorem exists_polynomial (c : AddMonoidAlgebra A QmodZ) : ∃ (N : ℕ) (_ : 0 
   have hp : ∀ (γ : QmodZ) (n : ℕ), (AddMonoidAlgebra.single γ (1 : A)) ^ n =
       AddMonoidAlgebra.single (n • γ) 1 := fun γ n => by
     rw [AddMonoidAlgebra.single_pow, one_pow]
-  induction c using Finsupp.induction_linear with
+  induction c using AddMonoidAlgebra.induction_linear with
   | zero => exact ⟨1, one_pos, 0, (map_zero _).symm⟩
   | add f g hf hg =>
     obtain ⟨N, hN, P, hP⟩ := hf
@@ -104,12 +104,11 @@ theorem range_groupMap (φ : Multiplicative QmodZ →* K) :
   refine le_antisymm ?_ (Algebra.adjoin_le ?_)
   · rintro _ ⟨c, rfl⟩
     change groupMap A φ c ∈ _
-    induction c using Finsupp.induction_linear with
+    induction c using AddMonoidAlgebra.induction_linear with
     | zero => rw [map_zero]; exact zero_mem _
     | add f g hf hg => rw [map_add]; exact add_mem hf hg
     | single γ a =>
-      rw [show (Finsupp.single γ a : QmodZ →₀ A) = AddMonoidAlgebra.single γ a from rfl,
-        groupMap_single]
+      rw [groupMap_single]
       exact Subalgebra.smul_mem _ (Algebra.subset_adjoin (Set.mem_range_self _)) a
   · rintro _ ⟨γ, rfl⟩
     refine (AlgHom.mem_range _).2 ⟨AddMonoidAlgebra.single (Multiplicative.toAdd γ) 1, ?_⟩
@@ -148,7 +147,7 @@ theorem existsUnique_algHom {φ : Multiplicative QmodZ →* K} {ψ : Multiplicat
     obtain ⟨c, rfl⟩ := hsurj z
     rw [hρ]
     refine DFunLike.congr_fun (f := ρ'.comp (groupMap A φ).rangeRestrict) ?_ c
-    refine AddMonoidAlgebra.algHom_ext fun γ => ?_
+    refine AddMonoidAlgebra.algHom_ext (fun γ => ?_) (Subsingleton.elim _ _)
     rw [groupMap_single, one_smul, ← h, hval]; rfl
 
 /-- `existsUnique_algHom` for a subalgebra given in another way. -/

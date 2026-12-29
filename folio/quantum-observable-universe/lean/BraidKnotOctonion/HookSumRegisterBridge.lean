@@ -28,7 +28,7 @@ happen to agree.
 `rowLens_sorted'` and `rowLens_le_rowLen_zero` discharge (1)'s two hypotheses
 from `YoungDiagram.rowLen_anti` alone. Note that `rowLens_sorted'` does **not**
 go through `YoungDiagram.rowLens_sorted`: `rowLen_anti` gives the statement in
-the form `hookSum_eq` wants directly, without unpacking `List.Sorted`.
+the form `hookSum_eq` wants directly, without unpacking `List.Pairwise`.
 
 ## Where the work actually is
 

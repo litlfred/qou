@@ -53,7 +53,7 @@ lemma exists_approx {f : E3 → ℍ[ℝ]} (hf : Continuous f) (p : IsPer f) (h1 
     have := hn x; simp only [q]; linarith
   · have p' : IsPer (fderiv ℝ f) := fun y j => by
       rw [← fderiv_comp_add_right (𝕜 := ℝ) (f := f), funext fun y => p y j]
-    have hc' := hf1.continuous_fderiv le_rfl
+    have hc' := hf1.continuous_fderiv one_ne_zero
     obtain ⟨C, hC0, hC⟩ := p'.bounded hc'
     have hdN : ∀ y : ℍ[ℝ], y ≠ 0 → HasFDerivAt nrmQ (fderiv ℝ nrmQ y) y := fun y hy =>
       ((contDiffAt_nrmQ hy).differentiableAt (by norm_num)).hasFDerivAt
@@ -64,7 +64,7 @@ lemma exists_approx {f : E3 → ℍ[ℝ]} (hf : Continuous f) (p : IsPer f) (h1 
     refine ⟨fun x => ?_, ?_⟩
     · have hfx : f x ≠ 0 := norm_pos_iff.1 (by rw [h1]; exact one_pos)
       have e2 : fderiv ℝ f x = (fderiv ℝ nrmQ (f x)).comp (fderiv ℝ f x) := by
-        have := ((hdN _ hfx).comp x (hf1.differentiable le_rfl x).hasFDerivAt).fderiv
+        have := ((hdN _ hfx).comp x (hf1.differentiable one_ne_zero x).hasFDerivAt).fderiv
         rw [← this]; congr 1; ext1 y; exact (nrmQ_of_norm (h1 y)).symm
       have t : ∀ {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {g : E3 → F}, Continuous g → IsPer g →
           Tendsto (fun n => moll g (n + K) x) atTop (𝓝 (g x)) := fun hg pg => Metric.tendsto_nhds.2 fun ε hε => by

@@ -26,7 +26,7 @@ theorem summable_coeff {q : R} (hq1 : ‖q‖ < 1) (a : R) {M : ℝ} (hM : 0 ≤
     have h1 : Tendsto (fun k => 1 - c * q ^ k) atTop (𝓝 ((1 : Rˣ) : R)) := by
       simpa using (tendsto_const_nhds (x := (1 : R))).sub (hp.const_mul c)
     have := (NormedRing.inverse_continuousAt (1 : Rˣ)).tendsto.comp h1
-    simpa using this
+    simpa [Function.comp_def] using this
   have ht : Tendsto (fun k => ‖-(q ^ k) * (Ring.inverse (1 - q * a * q ^ k) *
       Ring.inverse (1 - q * q ^ k))‖ * M) atTop (𝓝 0) := by
     have := ((hp.neg.mul ((hinv (q * a)).mul (hinv q))).norm).mul_const M

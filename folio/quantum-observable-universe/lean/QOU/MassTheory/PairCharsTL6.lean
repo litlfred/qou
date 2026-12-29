@@ -2,6 +2,9 @@ import QOU.MassTheory.BondCubicTL6
 import QOU.MassTheory.PairOddFails
 import QOU.MassTheory.YoungTL6
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The `(4,2)` pair characters as traces, and odd pairs failing unconditionally
 

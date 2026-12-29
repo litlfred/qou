@@ -101,7 +101,7 @@ theorem exists_noResonance_branchPoint_scaling {x : ℝ} (hx0 : 0 < x) (hx1 : x 
     have hp : Tendsto (fun j => (base j, e j)) atTop (𝓝 (1 / x, 0)) :=
       hbase_lim.prodMk_nhds he_lim
     have := hcont.tendsto.comp hp
-    simpa [hq_def, Function.comp, Real.rpow_zero] using this
+    simpa [hq_def, Function.comp_def, Real.rpow_zero] using this
   -- no-resonance lower bound with c = x/L
   have hlb : ∀ j, (x / L) * (q j - 1) ≤ 1 - x * (q j) ^ (m j) := by
     intro j

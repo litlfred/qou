@@ -36,7 +36,7 @@ theorem hasDerivAt_radial {S : Set ℂ} (oS : IsOpen S) (sS : StarConvex ℝ 0 S
       (dc.comp (by fun_prop) fun t ht => mem t ht z hz)
   have sub : uIoc (0 : ℝ) 1 ⊆ Icc 0 1 := by rw [uIoc_of_le zero_le_one]; exact Ioc_subset_Icc_self
   have key := (intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := volume) (a := 0) (b := 1)
-    (F := fun w t => f (t * w)) (F' := fun w t => (t : ℂ) * deriv f (t * w)) (x₀ := z) (bound := fun _ => C) ε0 ?_ ?_ ?_ ?_ ?_
+    (F := fun w t => f (t * w)) (F' := fun w t => (t : ℂ) * deriv f (t * w)) (x₀ := z) (bound := fun _ => C) (Metric.ball_mem_nhds _ ε0) ?_ ?_ ?_ ?_ ?_
     ?_).2
   · refine ((hasDerivAt_id z).mul key).congr_deriv ?_
     have d : ∀ t ∈ uIcc (0 : ℝ) 1, HasDerivAt (fun t : ℝ => (t : ℂ) * f (t * z)) (f (t * z) + z * (t * deriv f (t * z))) t := by

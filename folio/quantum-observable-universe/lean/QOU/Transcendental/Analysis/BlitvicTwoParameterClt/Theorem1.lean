@@ -59,7 +59,7 @@ theorem blitvic_theorem_1 {A : Type*} [Ring A] [StarRing A] [Algebra ℂ A] [Sta
   have hone : (fun ω => s 0 1 ω ^ 2) = fun _ => 1 := by
     funext ω; rw [sq]; exact hsq 0 1 ω one_pos
   let ν := P.map (s 0 1)
-  haveI : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_map hm01
+  haveI : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_map_iff hm01 |>.mpr inferInstance
   have h1 : Integrable (fun x : ℝ => x) ν :=
     (integrable_map_measure aestronglyMeasurable_id hm01).2 hi1
   have h2 : Integrable (fun x : ℝ => x ^ 2) ν :=

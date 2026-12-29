@@ -180,7 +180,7 @@ theorem finite_quotient_ϖ (v : HeightOneSpectrum R) [Finite (R ⧸ v.asIdeal)] 
   haveI := v.isMaximal
   rw [← DedekindLocal.maximalIdeal_eq]
   exact Finite.of_equiv _
-    (equivQuotMaximalIdealOfIsLocalization v.asIdeal (DedekindLocal.O v)).toEquiv
+    (IsLocalization.AtPrime.equivQuotMaximalIdeal v.asIdeal (DedekindLocal.O v)).toEquiv
 
 /-- **Local congruence subgroups**: in a group fixing a standard lattice at `v`, the elements
 fixing every standard lattice at `v` contain a subgroup of finite index. -/
@@ -231,7 +231,7 @@ theorem commensurable_of_std [∀ v : HeightOneSpectrum R, Finite (R ⧸ v.asIde
     have hi : ((⨅ v, C v) ⊓ Γ₀ R ∅ (def0 N)).relIndex (Γ₀ R ∅ (def0 N)) ≠ 0 := by
       rw [Subgroup.inf_relIndex_right]
       exact Subgroup.relIndex_iInf_ne_zero fun v => (hC v).2.1
-    exact fun h => hi (Nat.eq_zero_of_zero_dvd (h ▸ Subgroup.relIndex_dvd_of_le_left _ hX))
+    exact ⟨fun h => hi (Nat.eq_zero_of_zero_dvd (h ▸ Subgroup.relIndex_dvd_of_le_left _ hX))⟩
   · have hL (v : HeightOneSpectrum R) := (hD.1 v).2 (hD.1 v).1.some_mem
     have hΓ (v : HeightOneSpectrum R) (g) (hg : g ∈ Γ₀ R ∅ D) :
         act (DedekindLocal.O v) g (std K N (DedekindLocal.ϖ v) (hL v).choose) =
@@ -250,7 +250,7 @@ theorem commensurable_of_std [∀ v : HeightOneSpectrum R, Finite (R ⧸ v.asIde
     have hi : ((⨅ v, C v) ⊓ Γ₀ R ∅ D).relIndex (Γ₀ R ∅ D) ≠ 0 := by
       rw [Subgroup.inf_relIndex_right]
       exact Subgroup.relIndex_iInf_ne_zero fun v => (hC v).2.1
-    exact fun h => hi (Nat.eq_zero_of_zero_dvd (h ▸ Subgroup.relIndex_dvd_of_le_left _ hX))
+    exact ⟨fun h => hi (Nat.eq_zero_of_zero_dvd (h ▸ Subgroup.relIndex_dvd_of_le_left _ hX))⟩
 
 /-- **The comparison statement from the stability of arithmetic groups.**  If inclusions between
 subgroups commensurable with `GL_N(R)` induce isomorphisms on `H_t(-; ℚ)` for `1 ≤ t ≤ m`, the
