@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-29T19:11:42.536245+00:00",
-  "commitSha": "06a89b40d13f891722f52d4ffc80313c499ae5ef",
+  "computedAt": "2026-12-29T19:33:05.608376+00:00",
+  "commitSha": "19b914df21563f826730a1dfb5d3eee5d4e922f7",
   "assertions": [
     {
       "name": "criteria_named_in_preregistration",
@@ -17,15 +17,13 @@
   "durationMs": 5,
   "computation": "beta-em-radiative-bound-probe",
   "scriptFile": "beta_em_radiative_bound_probe.py",
-  "scriptHash": "f950563b52f2",
-  "scriptCommitSha": "70a157dc8431d48cb7ee31a437bb43c976c61307",
+  "scriptHash": "9ac9ad616394",
+  "scriptCommitSha": "285ba1ab19e819a36de6a18ea220a0f47ab947b6",
   "precisionMetadata": {
-    "compute_dps": 50,
-    "output_dps": 50,
-    "guard_digits": 0,
-    "truncation_bound": "1e-50",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
@@ -45,7 +43,7 @@
   "description": "EXPLORATORY bound on EM and radiative corrections to free-neutron beta decay. Model values from inner-gamma-w-radiative-box-beta-probe; literature values size the pieces the corpus does not carry, comparison side only. Nothing wired.",
   "auditOnly": "docs/audits/2026-12-29-beta-decay-em-radiative-corrections-inventory.md",
   "parameters": {
-    "mp_dps": 50
+    "mp_dps": 70
   },
   "data": {
     "bounds": {

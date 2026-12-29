@@ -12,7 +12,7 @@ the rows. Literature numbers enter on the COMPARISON side only: they size the
 missing pieces; none is fed back into a model value, a Lean statement or a
 scored row. Nothing here is wired.
 
-Arithmetic: mpmath at 50 dps end to end; float() never used.
+Arithmetic: mpmath at the substrate compute precision (70 dps) end to end; float() never used.
 """
 from __future__ import annotations
 
@@ -31,7 +31,9 @@ from mpmath import log, mp, mpf, pi, sqrt  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from preregistered_outcome import record_outcomes  # noqa: E402
 
-mp.dps = 50
+from qou_substrate.precision import COMPUTE_DPS, set_compute_dps  # noqa: E402
+
+set_compute_dps()
 S = lambda x: mp.nstr(x, 12)  # noqa: E731
 
 SRC = COMP / "probes" / "inner-gamma-w-radiative-box-beta-probe.witness.json"
@@ -165,7 +167,7 @@ def main() -> int:
         "pieces the corpus does not carry, comparison side only. Nothing wired."
     )
     w.set_audit_only("docs/audits/2026-12-29-beta-decay-em-radiative-corrections-inventory.md")
-    w.add_parameter("mp_dps", 50)
+    w.add_parameter("mp_dps", COMPUTE_DPS)
     w.add_data("bounds", out)
     record_outcomes(w, outcomes, HERE / "PREREGISTRATION.md", ["1", "2", "3", "4"],
                     source="beta_em_radiative_bound_probe")
