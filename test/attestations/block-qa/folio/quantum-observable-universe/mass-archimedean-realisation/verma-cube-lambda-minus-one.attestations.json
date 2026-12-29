@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "d9cb73342024c63f3e94966c0ac9b43e46ea9e14",
         "evidence": "Independent review agent (2026-12-29) checked MathlibExt.AskeyWilsonTridiagonal.tridiagonal_at_endpoint by hand and tdPoly_factor by sympy: sound, non-vacuous (satisfiable hypotheses, real tridiagonality conclusion), standard axioms only; its rho = c^2(b-b^-1)^2 matches the narrative for c = (q-q^-1)^-2. Narrative explains the result (reduction to the even/odd block, q-Racah form from the Askey-Wilson relations, Sears reflection, transfer from Berenstein-Zwicknagl at lambda = n, Jacobi at odd depth). The review first returned fail on wording (an inaccurate sentence on the roots of P and the missing distinct-eigenvalue case, c undefined, Lean attribution claimed for the AW relation instead of the commutation, the recurrence match not marked as computed, an unargued countable-set sentence); all eight points were fixed after the review, and the reviewer's condition for pass was those fixes. Lean covers the AW-to-tridiagonal step only; the AW relation and recurrence match are computer-algebra checks and the Sears step, KLS orthogonality and Berenstein-Zwicknagl are cited."
+      },
+      {
+        "field_hash": {
+          "md": "e7e34d811c92",
+          "ts": "7feea9696eab",
+          "lean": "14d749b733b9",
+          "lean_statement": "287ed352df99"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "74f4c0a75a4664b4a39a10a979dd4acefb55ee3a",
+        "evidence": "Second independent review agent (2026-12-29, after the new Lean module MathlibExt.QRacahJacobiData was added): re-checked all 14 Eqv and polynomial theorems in sympy with the formal fraction Fr modelled exactly; every identity holds, no denominator is identically zero, parameters match KLS 14.2 (b=q^2, alpha=beta=b^(-lambda-1), gamma=b^(-n-1), delta=b^(n-1-2lambda)); aw_diagonal and aw_offdiagonal with the six term lemmas are exactly the (j,j) entries of the two Askey-Wilson relations in a basis where A is tridiagonal; recurrence_unique is non-vacuous. The review first returned fail on wording: the narrative inferred the entries of A from the q-Racah data satisfying the equations without stating uniqueness (which holds at generic t; the diagonal coefficient vanishes at j=0 for lambda=-1 and j=n for lambda=n), did not state tridiagonality at generic t, and did not state that the off-diagonal products are nonzero for the diagonal similarity; plus docstring and naming points. All were fixed after the review, which was the reviewer's condition for pass. Earlier review of AskeyWilsonTridiagonal stands."
       }
     ]
   }
