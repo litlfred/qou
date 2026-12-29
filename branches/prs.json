@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T19:39:07Z",
- "generatedBy": "preview-index.yml run 52598077444",
+ "generatedAt": "2026-12-29T19:41:59Z",
+ "generatedBy": "preview-index.yml run 52598595174",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,33 +110,65 @@
  },
  "prs": [
   {
+   "number": 21599,
+   "title": "Chain of a volume form over rings: no field left",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9c8db407e7a56f5654f858785d28ddf3a7fe40e1",
+   "branch": "claude/chain-over-a-ring-2026-12-29",
+   "updatedAt": "2026-12-29T19:41:20Z",
+   "createdAt": "2026-12-29T19:41:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM21Kn1sLeJwzp2u2jv9s3zE"
+   }
+  },
+  {
+   "number": 21598,
+   "title": "Target 5: one binding model for light and heavy nuclei (probe, negative)",
+   "stage": "ready",
+   "labels": [],
+   "head": "973ce1bbd8d8c02bab535a763cdaad7a8383e958",
+   "branch": "claude/project-thread-7376v6",
+   "updatedAt": "2026-12-29T19:41:08Z",
+   "createdAt": "2026-12-29T19:26:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu628GiG68GRoZvv4eEzDPhv"
+   }
+  },
+  {
+   "number": 21578,
+   "title": "The Standard Model by three axioms: Strands, Matter, Generations",
+   "stage": "draft",
+   "labels": [],
+   "head": "262242e1cabfc0bd659f5a851361c3aaf0a269e5",
+   "branch": "claude/standard-model-axioms-2026-12-29",
+   "updatedAt": "2026-12-29T19:40:25Z",
+   "createdAt": "2026-12-29T18:30:58Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMPzPaANN1kddmU7Gn3L1xAQ"
+   }
+  },
+  {
    "number": 21575,
    "title": "Move live electroweak inputs to PDG 2024 (sin^2 theta_W = 0.23129(4), M_Z = 91.1880(20) GeV)",
    "stage": "draft",
    "labels": [],
    "head": "5a20ca409e49b35742d02accf2cfb13867d79e29",
    "branch": "claude/ew-pdg2024-sweep-2026-12-29",
-   "updatedAt": "2026-12-29T19:38:45Z",
+   "updatedAt": "2026-12-29T19:39:01Z",
    "createdAt": "2026-12-29T18:22:52Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
-   }
-  },
-  {
-   "number": 21587,
-   "title": "audit(beta-em): inventory and bound EM/radiative corrections to free-neutron beta decay",
-   "stage": "ready",
-   "labels": [],
-   "head": "2ec621dd1e8601ef8c02fe9fa21a81cb3a9f9894",
-   "branch": "claude/project-thread-eaxvrq",
-   "updatedAt": "2026-12-29T19:38:36Z",
-   "createdAt": "2026-12-29T18:59:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuXNGbmHHpX3jrgdM3BCQ6xE"
    }
   },
   {
@@ -172,21 +204,6 @@
    }
   },
   {
-   "number": 21598,
-   "title": "Target 5: one binding model for light and heavy nuclei (probe, negative)",
-   "stage": "ready",
-   "labels": [],
-   "head": "b5aee1f6c70ca3cc74f686660debc860cf8bfa76",
-   "branch": "claude/project-thread-7376v6",
-   "updatedAt": "2026-12-29T19:26:42Z",
-   "createdAt": "2026-12-29T19:26:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu628GiG68GRoZvv4eEzDPhv"
-   }
-  },
-  {
    "number": 21579,
    "title": "The volume form as a stationary action",
    "stage": "draft",
@@ -202,21 +219,6 @@
    }
   },
   {
-   "number": 21595,
-   "title": "Measure the atomic electron-binding term in production \u03b2\u207b Q",
-   "stage": "ready",
-   "labels": [],
-   "head": "9b032d0897233969794e1ba0b5d7e80211586d1c",
-   "branch": "claude/project-thread-zgfuk6",
-   "updatedAt": "2026-12-29T19:11:55Z",
-   "createdAt": "2026-12-29T19:11:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu8PBMLoBnMpnxDxAyWdfcWq"
-   }
-  },
-  {
    "number": 21585,
    "title": "beans: qou-nurv, tick the merged neutrino page fixes",
    "stage": "ready",
@@ -229,21 +231,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXpgmgSzZ3qTmyTuZkfY4Nm"
-   }
-  },
-  {
-   "number": 21578,
-   "title": "The Standard Model by three axioms: Strands, Matter, Generations",
-   "stage": "draft",
-   "labels": [],
-   "head": "2a57842e36313655e6aaa8694f939868c6f8ab25",
-   "branch": "claude/standard-model-axioms-2026-12-29",
-   "updatedAt": "2026-12-29T18:41:13Z",
-   "createdAt": "2026-12-29T18:30:58Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMPzPaANN1kddmU7Gn3L1xAQ"
    }
   },
   {
