@@ -18041,6 +18041,10 @@ import QOU.Transcendental.MathlibExt.HilbertCompletion
 import BraidKnotOctonion.HeckeStarStructure
 import BraidKnotOctonion.HeckeStarComplex
 import QOU.Transcendental.BraidKnotOctonion.MarkovHilbertSpace
+import MathlibExt.AlgebraicDeRhamPullback
+import QOU.Observations.SurrealBirthdayOmega
+import QOU.Transcendental.Observations.SurrealBirthdayStrata
+import QOU.Observations.SurrealDifferenceQuotient
 import QOU.Transcendental.MathlibExt.UnitarianTrick
 import BraidKnotOctonion.TrefoilOperatorUnitary
 import QOU.Transcendental.BraidKnotOctonion.PositiveDaggerEveryItem

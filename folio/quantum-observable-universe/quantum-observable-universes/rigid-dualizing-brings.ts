@@ -3,7 +3,7 @@ import { example } from "../../schema/builders";
 export default example({
   lean: { ref: "qou:QOU.AlgebraicSubstrate.OqSU2.small_cases_every_item" },
   authorNotes: [
-    { kind: "status", date: "2026-12-29", body: "Bean qou-elxy. Lean: CompactQuantumMetrics/OqSU2DualizingSmallCases.lean, over every commutative ring and for every unit q; MathlibExt/QuantumKoszul/TwistedBimodules.lean for the isomorphisms and tensor products of twisted regular bimodules of any algebra. The page now states the exact conditions (1 - q^2 or 1 - q divides r; q^4 = 1)." },
+    { kind: "status", date: "2026-12-29", body: "Bean qou-elxy. Lean: CompactQuantumMetrics/OqSU2DualizingSmallCases.lean, over every commutative ring and for every unit q; BraidKnotOctonion/SL2BraneBoundary.lean and MathlibExt/AlgebraicDeRhamPullback.lean for the left translations of forms; MathlibExt/QuantumKoszul/TwistedBimodules.lean for the isomorphisms and tensor products of twisted regular bimodules of any algebra. The page now states the exact conditions (1 - q^2 or 1 - q divides r; q^4 = 1)." },
     {
       kind: "note",
       date: "2026-12-23",

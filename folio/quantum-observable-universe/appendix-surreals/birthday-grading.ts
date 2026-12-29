@@ -4,8 +4,7 @@ export default definition({
   label: "def:birthday-grading",
   defines: ["birthday-grading"],
   lean: {
-    ref: "qou:QOU.AppendixSurreals.BirthdayGrading",
-    validation: "not_checked",
+    ref: "qou:QOU.AppendixSurreals.birthdayStage",
   },
   title: "Birthday grading on a surreal-coefficient category",
   tags: [
