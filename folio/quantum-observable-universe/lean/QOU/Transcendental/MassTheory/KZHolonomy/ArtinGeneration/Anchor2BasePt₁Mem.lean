@@ -40,13 +40,13 @@ lemma anchor2_basePt₁_mem (hm : 0 < m) :
   refine region_path_mem (τ := 1) (j := ⟨0, hm⟩) _ (path_trans_mem
     (s := Subtype.val ⁻¹' region 1 (⟨0, hm⟩ : Fin m)) (fun t => ?_) (fun t => ?_)) ?_ ?_
   · show segMap (basePt (lexPerm (hatC hm (basePt₁ m)))⁻¹)
-      ((hatC hm (basePt₁ m) : confSet (m + 1)) : Fin (m + 1) → ℂ) (t : ℝ) ∈
+      ((hatC hm (basePt₁ m) : confSet (m + 1)) : Fin (m + 1) → ℂ) t ∈
       region 1 (⟨0, hm⟩ : Fin m)
     rw [hl, hh, inv_one, segMap_self]; exact hmem
   · show segMap ((hatC hm (basePt₁ m) : confSet (m + 1)) : Fin (m + 1) → ℂ)
-      ((basePt₁ m : confSet (m + 1)) : Fin (m + 1) → ℂ) (t : ℝ) ∈
+      ((basePt₁ m : confSet (m + 1)) : Fin (m + 1) → ℂ) t ∈
       region 1 (⟨0, hm⟩ : Fin m)
-    rw [hh]; show segMap (basePt 1) (basePt 1) (t : ℝ) ∈ region 1 (⟨0, hm⟩ : Fin m)
+    rw [hh]; show segMap (basePt 1) (basePt 1) t ∈ region 1 (⟨0, hm⟩ : Fin m)
     rw [segMap_self]; exact hmem
   · left; apply Subtype.ext
     show basePt (lexPerm (hatC hm (basePt₁ m)))⁻¹ = basePt (1 : Equiv.Perm (Fin (m + 1)))⁻¹

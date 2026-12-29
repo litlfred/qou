@@ -12,9 +12,9 @@ import Mathlib.Data.Fintype.Pigeonhole
 This file is split into a chain under `PLScaling/` (strangler ratchet
 `transcendental-per-theorem`): each chain module carries one archimedean step. This root
 holds the declarations other ratchets count and the ones on their dependency paths; the steps after it import it, so import the chain end for the whole file.
-Names and namespaces are unchanged. The algebraic lemmas on pieces, recession cones and the
-scaling family (`add_smul_mem_piece`, `smul_mem_rcone`, `scalFun_zero`, `scalFun_one`,
-`scalFun_of_ne`, `clamp01_zero`) live in `QOU.Core.PLScalingPieces`.
+Names and namespaces are unchanged. The algebraic lemmas on the scaling family
+(`scalFun_zero`, `scalFun_one`, `scalFun_of_ne`) and `clamp01_zero` live in
+`QOU.Core.PLScalingPieces`.
 
 Archimedean step: T3 linear_eq_of_rcone
 -/
@@ -28,6 +28,19 @@ variable {ι : Type} [Fintype ι] {κ : ι → Type} [∀ j, Fintype (κ j)]
   (φ : (j : ι) → κ j → E →ₗ[ℝ] ℝ) (r : (j : ι) → κ j → ℝ)
 
 variable {φ r}
+
+omit [Fintype ι] [∀ j, Fintype (κ j)] in
+lemma add_smul_mem_piece {j : ι} {y x : E} (hy : y ∈ piece φ r j) (hx : x ∈ rcone φ j)
+    {s : ℝ} (hs : 0 ≤ s) : y + s • x ∈ piece φ r j := fun i => by
+  have := mul_nonpos_of_nonneg_of_nonpos hs (hx i)
+  simp only [map_add, map_smul, smul_eq_mul]
+  linarith [hy i]
+
+omit [Fintype ι] [∀ j, Fintype (κ j)] in
+lemma smul_mem_rcone {j : ι} {x : E} (hx : x ∈ rcone φ j) {s : ℝ} (hs : 0 ≤ s) :
+    s • x ∈ rcone φ j := fun i => by
+  simp only [map_smul, smul_eq_mul]
+  exact mul_nonpos_of_nonneg_of_nonpos hs (hx i)
 
 omit [∀ j, Fintype (κ j)] in
 /-- **The recession cones of the nonempty pieces cover.** -/

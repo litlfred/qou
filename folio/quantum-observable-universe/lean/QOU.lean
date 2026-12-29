@@ -5215,7 +5215,6 @@ import QOU.MathlibExt.Bombieri.PoleOrders
 import QOU.MathlibExt.Bombieri.StepBound
 import QOU.MathlibExt.Bombieri.Twisted
 import QOU.MathlibExt.Bombieri.Vanishing
-import QOU.MathlibExt.BorelCoeff
 import QOU.MathlibExt.BorelRankFields
 import QOU.MathlibExt.BorelRankTheorem
 import QOU.MathlibExt.BringGenus.AutomorphismGroup

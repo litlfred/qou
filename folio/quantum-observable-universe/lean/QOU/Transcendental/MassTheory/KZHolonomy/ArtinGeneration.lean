@@ -33,7 +33,7 @@ discharges the hypothesis `hgen` of `kz_gauge_of_braid_conj` (`kz_gauge_of_braid
 No fibration of configuration spaces is used.
 
 The permutation lemma `mul_swap_swap` lives in `QOU.Core.KZConfRegionsOrder`, and the segment
-`segMap` with its endpoint lemmas (over any ring) in `QOU.Core.KZSegment`; the configuration
+`segMap` with its endpoint lemmas in `QOU.Core.KZSegment`; the configuration
 geometry over `ℂ` (continuity, balls, real-part orders) stays here.
 
 Archimedean step: T3 `continuous_segMap`. The remaining 20 statement(s) of this file are one per module in the `ArtinGeneration/` chain; import `QOU.Transcendental.MassTheory.KZHolonomy.ArtinGeneration.KzGaugeOfBraidConjPrime` for all of them.
@@ -61,8 +61,7 @@ lemma pathHom_eq {Y : Type*} [TopologicalSpace Y] {a b : Y} {p q : Path a b}
 /-! ### Segments -/
 
 
-lemma continuous_segMap (a b : Fin (m + 1) → ℂ) :
-    Continuous (segMap a b : ℝ → Fin (m + 1) → ℂ) := by
+lemma continuous_segMap (a b : Fin (m + 1) → ℂ) : Continuous (segMap a b) := by
   unfold segMap; fun_prop
 
 
@@ -80,7 +79,7 @@ noncomputable def segPathOf {a b : confSet (m + 1)}
 
 lemma segPathOf_apply {a b : confSet (m + 1)}
     (h : ∀ t ∈ Icc (0 : ℝ) 1, segMap (a : Fin (m + 1) → ℂ) b t ∈ confSet (m + 1))
-    (t : unitInterval) : (segPathOf h t : Fin (m + 1) → ℂ) = segMap (a : Fin (m + 1) → ℂ) b (t : ℝ) := rfl
+    (t : unitInterval) : (segPathOf h t : Fin (m + 1) → ℂ) = segMap a b t := rfl
 
 
 /-! ### Sorted configurations -/

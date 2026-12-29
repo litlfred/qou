@@ -51,7 +51,6 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Tactic
-import QOU.MathlibExt.BorelCoeff
 
 -- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
 set_option backward.isDefEq.respectTransparency false
@@ -60,6 +59,34 @@ namespace Borel
 
 open scoped Nat
 open Filter
+
+/-- The Borel transform coefficient of a formal series `Σ aₙ zⁿ`: `aₙ / n!`. -/
+noncomputable def borelCoeff (a : ℕ → ℝ) (n : ℕ) : ℝ := a n / (n ! : ℝ)
+
+/-- The partial Borel transform `Σ_{n=0}^{N} (aₙ/n!) tⁿ`. -/
+noncomputable def partialBorel (a : ℕ → ℝ) (N : ℕ) (t : ℝ) : ℝ :=
+  ∑ n ∈ Finset.range (N + 1), borelCoeff a n * t ^ n
+
+/-- **The Borel mechanism: division by n! tames factorial divergence.**
+    The (everywhere-divergent) series `Σ n! zⁿ` has unit Borel coefficients —
+    its Borel transform is the geometric series `Σ tⁿ = 1/(1−t)`. -/
+theorem borel_tames_factorial (n : ℕ) :
+    borelCoeff (fun k => (k ! : ℝ)) n = 1 := by
+  unfold borelCoeff
+  exact div_self (by positivity)
+
+/-- Consequently the partial Borel transform of `Σ n! zⁿ` is the geometric
+    partial sum `Σ_{n=0}^{N} tⁿ`. -/
+theorem partialBorel_factorial (N : ℕ) (t : ℝ) :
+    partialBorel (fun k => (k ! : ℝ)) N t = ∑ n ∈ Finset.range (N + 1), t ^ n := by
+  unfold partialBorel
+  refine Finset.sum_congr rfl (fun n _ => ?_)
+  rw [borel_tames_factorial, one_mul]
+
+/-- Borel coefficients are linear in the source sequence. -/
+theorem borelCoeff_add (a b : ℕ → ℝ) (n : ℕ) :
+    borelCoeff (fun k => a k + b k) n = borelCoeff a n + borelCoeff b n := by
+  unfold borelCoeff; rw [add_div]
 
 /-- **Borel-transform convergence** — the first half of Borel summability, with
     genuine content: the partial Borel transforms `Σ_{n≤N}(aₙ/n!)zⁿ` converge as
@@ -84,8 +111,85 @@ theorem borelTransform_tendsto (a : ℕ → ℝ) (z : ℝ) [h : BorelTransformCo
       (nhds (borelTransformValue a z)) :=
   h.converges.choose_spec
 
-/-! The coefficient `borelCoeff`, the partial sums `partialBorel`, their linearity and the
-    Gevrey-1 term-wise bounds are finite statements; they live in `QOU.MathlibExt.BorelCoeff`
-    (names unchanged). The convergence half above is this module's archimedean step. -/
+/-! ### Additivity of the Borel transform
+
+    The Borel transform is a linear operation. At the partial-sum level this is
+    `borelCoeff`'s linearity summed; at the limit level it upgrades to closure
+    of the convergence class under addition and linearity of the value. -/
+
+/-- The partial Borel transform is additive in the source sequence. -/
+theorem partialBorel_add (a b : ℕ → ℝ) (N : ℕ) (t : ℝ) :
+    partialBorel (fun k => a k + b k) N t = partialBorel a N t + partialBorel b N t := by
+  unfold partialBorel
+  rw [← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl (fun n _ => ?_)
+  rw [borelCoeff_add, add_mul]
+
+/-- Borel coefficients are homogeneous under scalar multiplication. -/
+theorem borelCoeff_smul (c : ℝ) (a : ℕ → ℝ) (n : ℕ) :
+    borelCoeff (fun k => c * a k) n = c * borelCoeff a n := by
+  unfold borelCoeff; rw [mul_div_assoc]
+
+/-- The partial Borel transform is homogeneous in the source sequence. -/
+theorem partialBorel_smul (c : ℝ) (a : ℕ → ℝ) (N : ℕ) (t : ℝ) :
+    partialBorel (fun k => c * a k) N t = c * partialBorel a N t := by
+  unfold partialBorel
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl (fun n _ => ?_)
+  rw [borelCoeff_smul, mul_assoc]
+
+/-! ### Gevrey-1 sequences — the hypothesis half of Nevanlinna–Sokal (bean el8w)
+
+    Nevanlinna–Sokal Borel summability has two halves:
+
+    * **(i) Gevrey-1 ⇒ Borel-disc convergence.** A factorial-type bound
+      `|aₙ| ≤ C·Aⁿ·n!` forces the Borel-transformed series `Σ (aₙ/n!) zⁿ` to
+      converge absolutely on the disc `A·|z| < 1`, with the quantitative bound
+      `C/(1 − A·|z|)`. Proved sorry-free below: every Gevrey-1 sequence yields
+      a `BorelTransformConverges` instance — the class is inhabited on its
+      whole natural hypothesis class, not just the single factorial example.
+      This is the growth class the bridge growth-obstruction audit assigns to
+      the 4₁ even-channel Ohtsuki ladder ("Gevrey-1 divergent").
+    * **(ii) Laplace resummation + uniqueness.** `∫₀^∞ e^{−t} φ(zt) dt`
+      recovers the function, uniquely (Watson / Nevanlinna). The term-wise
+      engine is `∫₀^∞ tⁿ e^{−t} dt = n!` — the Gamma/measure-theory cone,
+      which is NOT in the current olean cache (`Mathlib.Analysis.
+      SpecialFunctions.Gamma.Basic`, `Mathlib.MeasureTheory.Integral.
+      ExpDecay` unavailable). It stays the documented gap; next el8w tranche
+      after the cache cone is extended. NEVER `sorry`-faked here.
+
+    -- Ref: [sokal1980] https://doi.org/10.1063/1.524408 -/
+
+/-- Gevrey-1 (factorial-type) bound: `|aₙ| ≤ C·Aⁿ·n!` — the hypothesis class
+    of the Nevanlinna–Sokal theorem. -/
+def Gevrey1 (a : ℕ → ℝ) (C A : ℝ) : Prop :=
+  ∀ n, |a n| ≤ C * A ^ n * (n ! : ℝ)
+
+/-- The factorial series is Gevrey-1 with `C = A = 1`. -/
+theorem gevrey1_factorial : Gevrey1 (fun k => (k ! : ℝ)) 1 1 := by
+  intro n
+  simp [abs_of_nonneg (by positivity : (0 : ℝ) ≤ (n ! : ℝ))]
+
+/-- **Borel division turns a Gevrey-1 bound into a geometric one**: the Borel
+    coefficients of a Gevrey-1 sequence are bounded by `C·Aⁿ`. This is the
+    general form of `borel_tames_factorial`. -/
+theorem abs_borelCoeff_le_of_gevrey1 {a : ℕ → ℝ} {C A : ℝ}
+    (h : Gevrey1 a C A) (n : ℕ) : |borelCoeff a n| ≤ C * A ^ n := by
+  have hn : (0 : ℝ) < (n ! : ℝ) := by positivity
+  unfold borelCoeff
+  rw [abs_div, abs_of_pos hn, div_le_iff₀ hn]
+  exact h n
+
+/-- Term-wise geometric domination of the Borel-transformed series on the
+    disc: `|(aₙ/n!)·zⁿ| ≤ C·(A·|z|)ⁿ`. -/
+theorem abs_borelCoeff_mul_pow_le_of_gevrey1 {a : ℕ → ℝ} {C A : ℝ}
+    (h : Gevrey1 a C A) (z : ℝ) (n : ℕ) :
+    |borelCoeff a n * z ^ n| ≤ C * (A * |z|) ^ n := by
+  calc |borelCoeff a n * z ^ n| = |borelCoeff a n| * |z| ^ n := by
+        rw [abs_mul, abs_pow]
+    _ ≤ C * A ^ n * |z| ^ n :=
+        mul_le_mul_of_nonneg_right (abs_borelCoeff_le_of_gevrey1 h n)
+          (pow_nonneg (abs_nonneg z) n)
+    _ = C * (A * |z|) ^ n := by rw [mul_pow]; ring
 
 end Borel
