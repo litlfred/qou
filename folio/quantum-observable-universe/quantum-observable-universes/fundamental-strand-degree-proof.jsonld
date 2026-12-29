@@ -19,11 +19,9 @@
     "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two"
   ],
   "cites": [
-    "references/zhang1998",
-    "references/stephenson-zhang1997"
+    "references/zhang1998"
   ],
   "leanRef": "qou:MathlibExt.FundamentalStrand.degree_and_rank",
-  "leanVerified": true,
   "text": "fundamental-strand-degree-proof.md",
   "provenance": "authored"
 }
