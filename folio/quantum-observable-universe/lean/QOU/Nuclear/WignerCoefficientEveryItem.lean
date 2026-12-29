@@ -164,7 +164,7 @@ theorem equal_rows (hψ : IsNuclear lam h S T N ψ) (h1 : lam.rowLen 0 = lam.row
   have hA : A = 4 * lam.rowLen 3 := by rw [← h, size_rows h4]; omega
   have hc := four_mul_content h h4
   rw [hD] at hc
-  have : IsAddTorsionFree (X → R) := ⟨fun n hn a b h => funext fun x => by
+  have : IsAddTorsionFree (X → R) := ⟨fun n hn a b _ h => funext fun x => by
     have h1 := congrFun h x
     simp only [Pi.smul_apply, nsmul_eq_mul] at h1
     exact mul_left_cancel₀ (Nat.cast_ne_zero.2 hn) h1⟩
@@ -197,7 +197,7 @@ theorem defect_pair {m k : ℕ} (h0 : lam.rowLen 0 = m + k) (h1 : lam.rowLen 1 =
 
 theorem exists_diagram (m k : ℕ) : ∃ lam : YoungDiagram, nOf lam = 4 * m + 2 * k ∧ lam.colLen 0 ≤ 4 ∧
     lam.rowLen 0 = m + k ∧ lam.rowLen 1 = m + k ∧ lam.rowLen 2 = m ∧ lam.rowLen 3 = m := by
-  have hs : [m + k, m + k, m, m].Sorted (· ≥ ·) := by simp
+  have hs : [m + k, m + k, m, m].SortedGE := by simp [List.sortedGE_cons, List.sortedGE_nil]
   let lam := YoungDiagram.ofRowLens [m + k, m + k, m, m] hs
   have hr : ∀ i : Fin 4, lam.rowLen i = [m + k, m + k, m, m].get i := fun i =>
     YoungDiagram.rowLen_ofRowLens (w := [m + k, m + k, m, m]) (hw := hs) i
