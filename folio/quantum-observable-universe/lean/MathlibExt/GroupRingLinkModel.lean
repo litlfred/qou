@@ -34,7 +34,7 @@ variable {R K E G : Type*} [CommRing R] [CommRing K] [LinearOrder K] [IsStrictOr
 variable [Group G] [DecidableEq E] [DecidableEq (E → G)] {p : ℕ}
 
 /-- The sum of the absolute values of the coefficients. -/
-def size (v : AbsoluteValue R K) (f : MonoidAlgebra R (E → G)) : K := f.sum fun _ a => v a
+def size (v : AbsoluteValue R K) (f : MonoidAlgebra R (E → G)) : K := f.coeff.sum fun _ a => v a
 
 theorem size_nonneg (v : AbsoluteValue R K) (f : MonoidAlgebra R (E → G)) : 0 ≤ size v f :=
   sum_nonneg fun _ _ => v.nonneg _
@@ -44,11 +44,11 @@ theorem size_single (v : AbsoluteValue R K) (g : E → G) (a : R) :
 
 theorem size_add (v : AbsoluteValue R K) (f g : MonoidAlgebra R (E → G)) :
     size v (f + g) ≤ size v f + size v g := by
-  have h1 : ∀ h : MonoidAlgebra R (E → G), h.support ⊆ f.support ∪ g.support →
-      size v h = ∑ a ∈ f.support ∪ g.support, v (h a) := fun h hh =>
+  have h1 : ∀ h : MonoidAlgebra R (E → G), h.coeff.support ⊆ f.coeff.support ∪ g.coeff.support →
+      size v h = ∑ a ∈ f.coeff.support ∪ g.coeff.support, v (h.coeff a) := fun h hh =>
     sum_subset hh fun a _ ha => by
       rw [Finsupp.notMem_support_iff.1 ha]; exact v.map_zero
-  rw [h1 _ Finsupp.support_add, h1 f subset_union_left, h1 g subset_union_right,
+  rw [h1 _ (by rw [MonoidAlgebra.coeff_add]; exact Finsupp.support_add), h1 f subset_union_left, h1 g subset_union_right,
     ← sum_add_distrib]
   exact sum_le_sum fun a _ => v.add_le _ _
 
@@ -69,38 +69,38 @@ theorem size_mul (v : AbsoluteValue R K) (f g : MonoidAlgebra R (E → G)) :
 
 /-- The Haar functional: the coefficient of `1`. -/
 def haar : MonoidAlgebra R (E → G) →+ R where
-  toFun f := f 1
+  toFun f := f.coeff 1
   map_zero' := rfl
   map_add' _ _ := rfl
 
-theorem haar_apply (f : MonoidAlgebra R (E → G)) : haar f = f 1 := rfl
+theorem haar_apply (f : MonoidAlgebra R (E → G)) : haar f = f.coeff 1 := rfl
 
 theorem haar_le (v : AbsoluteValue R K) (f : MonoidAlgebra R (E → G)) :
     v (haar f) ≤ size v f := by
   rw [haar_apply]
-  by_cases h : (1 : E → G) ∈ f.support
-  · exact single_le_sum (f := fun g => v (f g)) (fun _ _ => v.nonneg _) h
+  by_cases h : (1 : E → G) ∈ f.coeff.support
+  · exact single_le_sum (f := fun g => v (f.coeff g)) (fun _ _ => v.nonneg _) h
   · rw [Finsupp.notMem_support_iff.1 h, v.map_zero]; exact size_nonneg v f
 
 theorem haar_mul (f g : MonoidAlgebra R (E → G)) :
-    haar (f * g) = ∑ a ∈ f.support, ∑ b ∈ g.support, haar (MonoidAlgebra.single (a * b)
-      (f a * g b)) := by
+    haar (f * g) = ∑ a ∈ f.coeff.support, ∑ b ∈ g.coeff.support, haar (MonoidAlgebra.single (a * b)
+      (f.coeff a * g.coeff b)) := by
   rw [MonoidAlgebra.mul_def, Finsupp.sum, map_sum]
   exact sum_congr rfl fun a _ => by rw [Finsupp.sum, map_sum]
 
 /-- The observables on the links `Y`. -/
 def obs (R : Type*) [CommRing R] (G : Type*) [Group G] (Y : Finset E) :
     Submonoid (MonoidAlgebra R (E → G)) where
-  carrier := {f | ∀ g, f g ≠ 0 → ∀ e ∉ Y, g e = 1}
+  carrier := {f | ∀ g, f.coeff g ≠ 0 → ∀ e ∉ Y, g e = 1}
   one_mem' g hg e _ := by
     by_contra h
     refine hg ?_
     rw [MonoidAlgebra.one_def]
     exact Finsupp.single_eq_of_ne fun h1 => h (by simp [h1])
   mul_mem' {f f'} hf hf' g hg e he := by
-    rw [MonoidAlgebra.mul_def, Finsupp.sum, Finsupp.finset_sum_apply] at hg
+    rw [MonoidAlgebra.mul_def, Finsupp.sum, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply] at hg
     obtain ⟨a, ha, h1⟩ := exists_ne_zero_of_sum_ne_zero hg
-    rw [Finsupp.sum, Finsupp.finset_sum_apply] at h1
+    rw [Finsupp.sum, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply] at h1
     obtain ⟨b, hb, h2⟩ := exists_ne_zero_of_sum_ne_zero h1
     have h3 : g = a * b := by
       by_contra hn
@@ -109,7 +109,7 @@ def obs (R : Type*) [CommRing R] (G : Type*) [Group G] (Y : Finset E) :
       hf' b (Finsupp.mem_support_iff.1 hb) e he, one_mul]
 
 theorem mem_obs {Y : Finset E} {f : MonoidAlgebra R (E → G)} :
-    f ∈ obs R G Y ↔ ∀ g, f g ≠ 0 → ∀ e ∉ Y, g e = 1 := Iff.rfl
+    f ∈ obs R G Y ↔ ∀ g, f.coeff g ≠ 0 → ∀ e ∉ Y, g e = 1 := Iff.rfl
 
 theorem obs_mono {Y Y' : Finset E} (h : Y ⊆ Y') : obs R G Y ≤ obs R G Y' :=
   fun _ hf g hg e he => hf g hg e fun h' => he (h h')
@@ -126,14 +126,14 @@ theorem obs_comm {Y Y' : Finset E} (h : Disjoint Y Y') (f : MonoidAlgebra R (E �
     by_cases he : e ∈ Y
     · rw [hf' b (Finsupp.mem_support_iff.1 hb) e (disjoint_left.1 h he), mul_one, one_mul]
     · rw [hf a (Finsupp.mem_support_iff.1 ha) e he, mul_one, one_mul]
-  rw [hab, mul_comm (f a)]
+  rw [hab, mul_comm (f.coeff a)]
 
 /-- Observables on disjoint sets of links are independent. -/
 theorem obs_indep {Y Y' : Finset E} (h : Disjoint Y Y') (f : MonoidAlgebra R (E → G))
     (hf : f ∈ obs R G Y) (f' : MonoidAlgebra R (E → G)) (hf' : f' ∈ obs R G Y') :
     haar (f * f') = haar f * haar f' := by
   rw [haar_mul]
-  have key : ∀ a ∈ f.support, ∀ b ∈ f'.support, a * b = 1 → a = 1 ∧ b = 1 := by
+  have key : ∀ a ∈ f.coeff.support, ∀ b ∈ f'.coeff.support, a * b = 1 → a = 1 ∧ b = 1 := by
     intro a ha b hb hab
     have ha' : a = 1 := by
       funext e
@@ -150,7 +150,7 @@ theorem obs_indep {Y Y' : Finset E} (h : Disjoint Y Y') (f : MonoidAlgebra R (E 
       rw [haar_apply, one_mul]
       exact Finsupp.single_eq_of_ne (Ne.symm hb1)
     · intro h1
-      rw [Finsupp.notMem_support_iff.1 h1, mul_zero, MonoidAlgebra.single, Finsupp.single_zero,
+      rw [Finsupp.notMem_support_iff.1 h1, mul_zero, MonoidAlgebra.single_zero,
         map_zero]
   · intro a ha ha1
     refine sum_eq_zero fun b hb => ?_
@@ -158,7 +158,7 @@ theorem obs_indep {Y Y' : Finset E} (h : Disjoint Y Y') (f : MonoidAlgebra R (E 
     exact Finsupp.single_eq_of_ne fun h1 => ha1 (key a ha b hb h1.symm).1
   · intro h1
     refine sum_eq_zero fun b _ => ?_
-    rw [Finsupp.notMem_support_iff.1 h1, zero_mul, MonoidAlgebra.single, Finsupp.single_zero,
+    rw [Finsupp.notMem_support_iff.1 h1, zero_mul, MonoidAlgebra.single_zero,
       map_zero]
 
 /-! ### The `ℤ/p` symmetry -/
@@ -171,7 +171,7 @@ def deg (Y₀ : Finset E) (d : G →* Multiplicative (ZMod p)) (c : E → ZMod p
 /-- Multiply the coefficient of `g` by `ψ (deg g)`. -/
 noncomputable def twist (Y₀ : Finset E) (ψ : AddChar (ZMod p) R) (d : G →* Multiplicative (ZMod p))
     (c : E → ZMod p) : MonoidAlgebra R (E → G) →+* MonoidAlgebra R (E → G) :=
-  (MonoidAlgebra.lift R (E → G) (MonoidAlgebra R (E → G))
+  (MonoidAlgebra.lift R (MonoidAlgebra R (E → G)) (E → G)
     { toFun := fun g => MonoidAlgebra.single g (ψ (deg Y₀ d c g))
       map_one' := by simp [deg, MonoidAlgebra.one_def]
       map_mul' := fun g h => by
@@ -181,12 +181,12 @@ noncomputable def twist (Y₀ : Finset E) (ψ : AddChar (ZMod p) R) (d : G →* 
 
 theorem twist_apply (Y₀ : Finset E) (ψ : AddChar (ZMod p) R) (d : G →* Multiplicative (ZMod p))
     (c : E → ZMod p) (f : MonoidAlgebra R (E → G)) (g : E → G) :
-    twist Y₀ ψ d c f g = f g * ψ (deg Y₀ d c g) := by
-  have h : twist Y₀ ψ d c f = f.sum fun a b => b • MonoidAlgebra.single a (ψ (deg Y₀ d c a)) :=
+    (twist Y₀ ψ d c f).coeff g = f.coeff g * ψ (deg Y₀ d c g) := by
+  have h : twist Y₀ ψ d c f = f.coeff.sum fun a b => b • MonoidAlgebra.single a (ψ (deg Y₀ d c a)) :=
     MonoidAlgebra.lift_apply _ _
-  rw [h, Finsupp.sum, Finsupp.finset_sum_apply]
-  have h2 : ∀ a ∈ f.support, (f a • MonoidAlgebra.single a (ψ (deg Y₀ d c a)) :
-      MonoidAlgebra R (E → G)) g = if a = g then f g * ψ (deg Y₀ d c g) else 0 := by
+  rw [h, Finsupp.sum, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+  have h2 : ∀ a ∈ f.coeff.support, (f.coeff a • MonoidAlgebra.single a (ψ (deg Y₀ d c a)) :
+      MonoidAlgebra R (E → G)).coeff g = if a = g then f.coeff g * ψ (deg Y₀ d c g) else 0 := by
     intro a _
     rw [MonoidAlgebra.smul_single]
     split_ifs with hag
@@ -222,7 +222,7 @@ theorem not_commute [Nontrivial R] {g h : E → G} {e : E} (hne : g e * h e ≠ 
   intro hc
   rw [Commute, SemiconjBy, MonoidAlgebra.single_mul_single, MonoidAlgebra.single_mul_single,
     one_mul] at hc
-  have := Finsupp.single_left_injective one_ne_zero hc
+  have := Finsupp.single_left_injective one_ne_zero (congrArg MonoidAlgebra.coeff hc)
   exact hne (congrFun this e)
 
 end GroupRingLink
@@ -240,8 +240,8 @@ noncomputable def LocalModel.groupRing (v : AbsoluteValue R K) (bd : P → E →
     (hr : ∀ q, r q ∈ obs R G (site q)) (hrx : ∀ q, size v (r q) ≤ x) (hW : W ∈ obs R G siteW)
     (hWD : size v W ≤ D) (hp : (p : R) ≠ 0) {ψ : AddChar (ZMod p) R} (hψ : ψ 1 ≠ 1)
     (d : G →* Multiplicative (ZMod p))
-    (hrd : ∀ q g, r q g ≠ 0 → ∃ n : ZMod p, ∀ e, (d (g e)).toAdd = n * bd q e)
-    (hWd : ∀ g, W g ≠ 0 → ∀ e, (d (g e)).toAdd = C e) :
+    (hrd : ∀ q g, (r q).coeff g ≠ 0 → ∃ n : ZMod p, ∀ e, (d (g e)).toAdd = n * bd q e)
+    (hWd : ∀ g, W.coeff g ≠ 0 → ∀ e, (d (g e)).toAdd = C e) :
     LocalModel v bd C haar site siteW r W x D where
   F := obs R G
   F_mono := obs_mono
@@ -264,19 +264,19 @@ noncomputable def LocalModel.groupRing (v : AbsoluteValue R K) (bd : P → E →
     rw [haar_apply, haar_apply, twist_apply]
     simp [deg]
   τ_r c q hc := by
-    refine Finsupp.ext fun g => ?_
+    refine MonoidAlgebra.ext (Finsupp.ext fun g => ?_)
     rw [twist_apply]
-    by_cases hg : r q g = 0
+    by_cases hg : (r q).coeff g = 0
     · rw [hg, zero_mul]
     · obtain ⟨n, hn⟩ := hrd q g hg
       rw [deg_eq_pair d c g n ((subset_biUnion_of_mem (fun q => (bd q).support)
         (mem_univ q)).trans subset_union_right) hn, hc, mul_zero, AddChar.map_zero_eq_one, mul_one]
   τ_W c hc := by
-    refine Finsupp.ext fun g => ?_
-    rw [Finsupp.finset_sum_apply]
+    refine MonoidAlgebra.ext (Finsupp.ext fun g => ?_)
+    rw [MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
     simp only [twist_apply]
     rw [← mul_sum]
-    by_cases hg : W g = 0
+    by_cases hg : W.coeff g = 0
     · rw [hg, zero_mul]; rfl
     · have h1 : ∀ j : ZMod p, deg (C.support ∪ univ.biUnion fun q => (bd q).support) d (fun e => j * c e) g = j * pair c C := fun j => by
         rw [deg_eq_pair d _ g 1 subset_union_left fun e => by rw [hWd g hg e, one_mul], one_mul,
