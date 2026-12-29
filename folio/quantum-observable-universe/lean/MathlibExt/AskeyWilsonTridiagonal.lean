@@ -21,15 +21,12 @@ The Askey–Wilson relation itself is checked by an exact computation in the PBW
 askey_wilson_relations_check.py`, with an independent matrix check beside it); here it enters as
 the hypothesis `h` of `tridiagonal_at_endpoint`.
 -/
-import Mathlib.Data.Matrix.Basic
 import Mathlib.Algebra.Group.Units.Basic
 import Mathlib.Algebra.GroupWithZero.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 namespace MathlibExt.AskeyWilsonTridiagonal
-
-open Matrix
 
 section Poly
 
@@ -58,18 +55,18 @@ theorem eig_diff (c u w v z : R) (hu : u * w = 1) (hv : v * z = 1) :
     u * v * (c * (u + w) - c * (v + z)) = c * ((u - v) * (u * v - 1)) := by
   linear_combination (c * v) * hu - (c * u) * hv
 
-/-- If a diagonal `B = diag θ` commutes with `B²A − βBAB + AB² + ρA`, then
-`(θ_j − θ_k)·P(θ_j, θ_k)·A_{jk} = 0` for all `j, k`. -/
-theorem td_entry {n : Type*} [Fintype n] [DecidableEq n] (θ : n → R) (A : Matrix n n R)
-    (β ρ : R)
-    (h : diagonal θ * (diagonal θ * diagonal θ * A - β • (diagonal θ * A * diagonal θ)
-            + A * diagonal θ * diagonal θ + ρ • A) =
-          (diagonal θ * diagonal θ * A - β • (diagonal θ * A * diagonal θ)
-            + A * diagonal θ * diagonal θ + ρ • A) * diagonal θ)
+/-- The `(j, k)` entry of `B²A − βBAB + AB² + ρA` when `B` is diagonal with eigenvalues `θ`
+(a square array `A : n → n → R` in the eigenbasis of `B`). -/
+def tdEntry {n : Type*} (θ : n → R) (A : n → n → R) (β ρ : R) (j k : n) : R :=
+  θ j * θ j * A j k - β * (θ j * A j k * θ k) + A j k * θ k * θ k + ρ * A j k
+
+/-- If `B = diag θ` commutes with `B²A − βBAB + AB² + ρA` (entrywise:
+`θ_j X_{jk} = X_{jk} θ_k`), then `(θ_j − θ_k)·P(θ_j, θ_k)·A_{jk} = 0`. -/
+theorem td_entry {n : Type*} (θ : n → R) (A : n → n → R) (β ρ : R)
+    (h : ∀ j k, θ j * tdEntry θ A β ρ j k = tdEntry θ A β ρ j k * θ k)
     (j k : n) : (θ j - θ k) * tdPoly β ρ (θ j) (θ k) * A j k = 0 := by
-  have e := congrFun (congrFun h j) k
-  simp only [diagonal_mul, mul_diagonal, diagonal_mul_diagonal, add_apply, sub_apply,
-    smul_apply, smul_eq_mul] at e
+  have e := h j k
+  unfold tdEntry at e
   unfold tdPoly
   linear_combination e
 
@@ -85,6 +82,13 @@ def upar (Q : Rˣ) (lam : ℤ) (j : ℕ) : Rˣ := Q ^ (2 * lam - 2 * (j : ℤ) +
 /-- The Casimir eigenvalue `θ_j = c(u_j + u_j⁻¹)`. -/
 def theta (c : R) (Q : Rˣ) (lam : ℤ) (j : ℕ) : R :=
   c * (((upar Q lam j : Rˣ) : R) + (((upar Q lam j)⁻¹ : Rˣ) : R))
+
+/-- `β = b + b⁻¹` with `b = Q²`. -/
+def awBeta (Q : Rˣ) : R := ((Q ^ (2 : ℤ) : Rˣ) : R) + ((Q ^ (-2 : ℤ) : Rˣ) : R)
+
+/-- `ρ = c²(b − b⁻¹)²` with `b = Q²`. -/
+def awRho (c : R) (Q : Rˣ) : R :=
+  c ^ 2 * (((Q ^ (2 : ℤ) : Rˣ) : R) - ((Q ^ (-2 : ℤ) : Rˣ) : R)) ^ 2
 
 omit [IsDomain R] in
 lemma exp_eq {Q : Rˣ} (hQ : ∀ m : ℤ, Q ^ m = 1 → m = 0) {a b : ℤ}
@@ -108,23 +112,21 @@ lemma one_eq_zpow_zero (Q : Rˣ) : (1 : R) = ((Q ^ (0 : ℤ) : Rˣ) : R) := by s
 
 /-- **Tridiagonality at the two endpoints.** Over a domain, with `Q` of infinite order, `c ≠ 0`,
 `b = Q²`, and `B = diag θ` the Casimir eigenvalues `θ_j = c(u_j + u_j⁻¹)`, `u_j = Q^{2λ−2j+1}`,
-`0 ≤ j ≤ n`: if `B` commutes with `B²A − βBAB + AB² + ρA` (the Askey–Wilson relation on the
-depth-`n` highest-weight space), then at `λ = −1` and at `λ = n` the matrix `A` is tridiagonal. -/
+`0 ≤ j ≤ n`: if `B` commutes with `B²A − βBAB + AB² + ρA` entrywise (the Askey–Wilson relation on the
+depth-`n` highest-weight space, written in the eigenbasis of `B`), then at `λ = −1` and at `λ = n` the matrix `A` is tridiagonal. -/
 theorem tridiagonal_at_endpoint (n : ℕ) (lam : ℤ) (hlam : lam = -1 ∨ lam = n)
     (c : R) (hc : c ≠ 0) (Q : Rˣ) (hQ : ∀ m : ℤ, Q ^ m = 1 → m = 0)
-    (A : Matrix (Fin (n + 1)) (Fin (n + 1)) R)
-    (h : let θ : Fin (n + 1) → R := fun j => theta c Q lam j
-         let β : R := ((Q ^ (2 : ℤ) : Rˣ) : R) + ((Q ^ (-2 : ℤ) : Rˣ) : R)
-         let ρ : R := c ^ 2 * (((Q ^ (2 : ℤ) : Rˣ) : R) - ((Q ^ (-2 : ℤ) : Rˣ) : R)) ^ 2
-         diagonal θ * (diagonal θ * diagonal θ * A - β • (diagonal θ * A * diagonal θ)
-            + A * diagonal θ * diagonal θ + ρ • A) =
-          (diagonal θ * diagonal θ * A - β • (diagonal θ * A * diagonal θ)
-            + A * diagonal θ * diagonal θ + ρ • A) * diagonal θ)
+    (A : Fin (n + 1) → Fin (n + 1) → R)
+    (h : ∀ j k : Fin (n + 1),
+      theta c Q lam j * tdEntry (fun i : Fin (n + 1) => theta c Q lam i) A (awBeta Q) (awRho c Q) j k =
+        tdEntry (fun i : Fin (n + 1) => theta c Q lam i) A (awBeta Q) (awRho c Q) j k *
+          theta c Q lam k)
     (j k : Fin (n + 1)) (hjk : 2 ≤ |((j : ℕ) : ℤ) - ((k : ℕ) : ℤ)|) : A j k = 0 := by
   have hj := j.isLt
   have hk := k.isLt
   have habs := le_abs.mp hjk
-  have e := td_entry _ A _ _ h j k
+  have e := td_entry (fun i : Fin (n + 1) => theta c Q lam i) A _ _ h j k
+  simp only [awBeta, awRho] at e
   -- names for the parameters
   set ej : ℤ := 2 * lam - 2 * ((j : ℕ) : ℤ) + 1 with hej
   set ek : ℤ := 2 * lam - 2 * ((k : ℕ) : ℤ) + 1 with hek

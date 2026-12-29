@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/verma-cube-lambda-minus-one",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/verma-cube-lambda-minus-one"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e7e34d811c92",
+          "ts": "09436acf26b2",
+          "lean": "14d749b733b9",
+          "lean_statement": "287ed352df99"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "d9cb73342024c63f3e94966c0ac9b43e46ea9e14",
+        "evidence": "Independent review agent (2026-12-29) checked MathlibExt.AskeyWilsonTridiagonal.tridiagonal_at_endpoint by hand and tdPoly_factor by sympy: sound, non-vacuous (satisfiable hypotheses, real tridiagonality conclusion), standard axioms only; its rho = c^2(b-b^-1)^2 matches the narrative for c = (q-q^-1)^-2. Narrative explains the result (reduction to the even/odd block, q-Racah form from the Askey-Wilson relations, Sears reflection, transfer from Berenstein-Zwicknagl at lambda = n, Jacobi at odd depth). The review first returned fail on wording (an inaccurate sentence on the roots of P and the missing distinct-eigenvalue case, c undefined, Lean attribution claimed for the AW relation instead of the commutation, the recurrence match not marked as computed, an unargued countable-set sentence); all eight points were fixed after the review, and the reviewer's condition for pass was those fixes. Lean covers the AW-to-tridiagonal step only; the AW relation and recurrence match are computer-algebra checks and the Sears step, KLS orthogonality and Berenstein-Zwicknagl are cited."
+      }
+    ]
+  }
+}
