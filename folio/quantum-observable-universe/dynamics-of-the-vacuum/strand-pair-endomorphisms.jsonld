@@ -29,6 +29,7 @@
     "hecke",
     "pre-transcription"
   ],
+  "leanRef": "qou:CategoryTheory.TensorSquare.halves_scalar",
   "text": "strand-pair-endomorphisms.md",
   "provenance": "authored"
 }

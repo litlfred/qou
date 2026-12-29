@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-strand-dimension-duality",
     "papers/quantum-observable-universe/blocks/prop-elementary-strand-force"
   ],
+  "leanVerified": true,
   "text": "strand-pair-endomorphisms-proof.md",
   "provenance": "authored"
 }
