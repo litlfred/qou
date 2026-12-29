@@ -42,7 +42,9 @@ PF=frozenset("""Analytic Core MassTheory Nuclear StandardModel BraidsAndKnots Br
 FluidDynamics PreTranscription EightfoldWay Confinement LiftingDescent Gravity
 QuantumObservableUniverses Molecular QBeta Probes Audit DiscussionReview Electromagnetism
 LeastAction MathlibExt Mathlib Chemistry Cosmology Leptons Spacetime Units Interactions
-Transcendental MathlibInfra BraidKnot Photon GaugeGroups""".split())
+Transcendental MathlibInfra BraidKnot Photon GaugeGroups
+BraidKnotOctonion HeckeTemperleyLieb QCalculus ToricConicOpt TwistedFrobeniusHopf
+CompactQuantumMetrics Electrical""".split())
 MATHAREAS={"Algebra","RingTheory","LinearAlgebra","GroupTheory","RepresentationTheory","FieldTheory","NumberTheory","Analysis","MeasureTheory","Probability","Topology","AlgebraicTopology","Geometry","AlgebraicGeometry","CategoryTheory","Combinatorics","Data","Order","Logic","SetTheory","Dynamics","Computability"}
 SKIPTOP={"Basic","Defs","Lemmas","Instances","Tactic","Notation"}
 mods={}
