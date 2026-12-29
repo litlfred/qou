@@ -15,10 +15,10 @@ of length `k` that starts with `p 0 = 1`. Exactness in each degree gives the rec
 
 * `rank_le_degree`: if `a` is bounded by a power of `t`, then `p 1 ≤ k`.
 * `ranks_of_eq`: if moreover `p 1 = k`, then `p j = k.choose j` for every `j`.
-* `rank_eq_of_degree_two`, `rank_eq_of_degree_three`: for `k = 2` and `k = 3`, with symmetric ranks,
-  `p 1 = k`.
+* `rank_eq_of_degree_two`, `rank_eq_of_degree_three`: for `k = 2` and `k = 3`, if `p k = 1`,
+  then `p 1 = k`.
 
-The exactness of the chain itself is the hypothesis `Recursion`.
+`MathlibExt.ExactChain` gets the recursion from an exact chain.
 -/
 
 set_option autoImplicit false
@@ -45,9 +45,9 @@ variable {k : ℕ} {p a : ℕ → ℕ}
 theorem coeff_char {i : ℕ} (hi : i ≤ k) : (char k p).coeff (k - i) = (-1 : ℂ) ^ i * p i := by
   unfold char
   rw [finsetSum_coeff, Finset.sum_eq_single i]
-  · rw [coeff_C_mul, coeff_X_pow, if_pos rfl, mul_one]
+  · rw [coeff_C_mul, coeff_X_pow, ite_eq_left rfl, mul_one]
   · intro j hj hne
-    rw [coeff_C_mul, coeff_X_pow, if_neg (by have := mem_range.1 hj; omega), mul_zero]
+    rw [coeff_C_mul, coeff_X_pow, ite_eq_right (by have := mem_range.1 hj; omega), mul_zero]
   · intro h; exact absurd (mem_range.2 (by omega)) h
 
 theorem natDegree_char_le : (char k p).natDegree ≤ k := by
@@ -200,9 +200,47 @@ theorem rank_eq_of_degree_two (h : Recursion 2 p a) (ha : PolynomialGrowth a) (h
   simp [Finset.Nat.antidiagonal_succ, h.zero, h2, p3] at c0 c1 c2 c3
   interval_cases hp : p 1 <;> simp_all <;> omega
 
+/-- **In degree three the ranks are symmetric**: all roots have absolute value one, so the inverse of a
+root is its conjugate. -/
+theorem symm_of_degree_three (h : Recursion 3 p a) (ha : PolynomialGrowth a) (h3 : p 3 = 1) :
+    p 2 = p 1 := by
+  obtain ⟨x, y, z, hr⟩ := Multiset.card_eq_three.1 (card_roots h)
+  have hn : ∀ w ∈ (char 3 p).roots, ‖w‖ ≤ 1 := fun w hw =>
+    norm_root_le_one h ha (isRoot_of_mem_roots hw)
+  have hx := hn x (by simp [hr]); have hy := hn y (by simp [hr]); have hz := hn z (by simp [hr])
+  have e : char 3 p = (X - C x) * ((X - C y) * (X - C z)) := by
+    rw [(IsAlgClosed.splits (char 3 p)).eq_prod_roots_of_monic (monic_char h), hr]; simp
+  have ev : ∀ w : ℂ, w ^ 3 - p 1 * w ^ 2 + p 2 * w - 1 = (w - x) * ((w - y) * (w - z)) := fun w => by
+    have := congrArg (eval w) e
+    simp [char, Finset.sum_range_succ, h.zero, h3] at this
+    linear_combination this
+  have e0 := ev 0; have e1 := ev 1; have e2 := ev (-1)
+  have s0 : x * y * z = 1 := by linear_combination e0
+  have s1 : (p 1 : ℂ) = x + y + z := by linear_combination -(e1 + e2) / 2 + e0
+  have s2 : (p 2 : ℂ) = x * y + y * z + z * x := by linear_combination (e1 - e2) / 2
+  have n0 : ‖x‖ * ‖y‖ * ‖z‖ = 1 := by rw [← norm_mul, ← norm_mul, s0, norm_one]
+  have px := norm_nonneg x; have py := norm_nonneg y; have pz := norm_nonneg z
+  have nxy : ‖x‖ * ‖y‖ ≤ 1 := mul_le_one₀ hx py hy
+  have nz : ‖z‖ = 1 := by nlinarith [mul_nonneg px py]
+  have nxy' : ‖x‖ * ‖y‖ = 1 := by rwa [nz, mul_one] at n0
+  have nx : ‖x‖ = 1 := by nlinarith
+  have ny : ‖y‖ = 1 := by rwa [nx, one_mul] at nxy'
+  have cj : ∀ w : ℂ, ‖w‖ = 1 → w * (starRingEnd ℂ) w = 1 := fun w hw => by
+    rw [Complex.mul_conj, Complex.normSq_eq_norm_sq, hw]; simp
+  have cx := cj x nx; have cy := cj y ny; have cz := cj z nz
+  have key : (p 2 : ℂ) = (starRingEnd ℂ) (p 1 : ℂ) := by
+    rw [s1, s2, map_add, map_add]
+    have a1 : x * y = (starRingEnd ℂ) z := by linear_combination (starRingEnd ℂ) z * s0 - x * y * cz
+    have a2 : y * z = (starRingEnd ℂ) x := by linear_combination (starRingEnd ℂ) x * s0 - y * z * cx
+    have a3 : z * x = (starRingEnd ℂ) y := by linear_combination (starRingEnd ℂ) y * s0 - z * x * cy
+    rw [a1, a2, a3]; ring
+  rw [Complex.conj_natCast] at key
+  exact_mod_cast key
+
 /-- **Degree three has rank three.** -/
 theorem rank_eq_of_degree_three (h : Recursion 3 p a) (ha : PolynomialGrowth a) (hg : Generated a)
-    (h2 : p 2 = p 1) (h3 : p 3 = 1) : p 1 = 3 := by
+    (h3 : p 3 = 1) : p 1 = 3 := by
+  have h2 := symm_of_degree_three h ha h3
   have hle := rank_le_degree h ha
   have c0 := h.count 0; have c1 := h.count 1; have c2 := h.count 2; have c3 := h.count 3
   have c4 := h.count 4; have c5 := h.count 5; have c6 := h.count 6

@@ -105,6 +105,22 @@
         },
         "reviewed_tree": "dd70c4a92850f6e686ab1f0a3f498aec3e83df92",
         "evidence": "Independent reviews 2026-12-29 (three rounds, separate reviewing agents): first round FAILED it for the undisclosed finite-rank structure; disclosed. Later round PASS: wenzl_bridge_aether states items 1 to 3 and its proof uses no Frobenius form, coevaluation or rigidity; Hecke relation, z and the examples checked."
+      },
+      {
+        "field_hash": {
+          "md": "a184c18a256b",
+          "ts": "17526b93764c",
+          "lean": "36f5ce5f10a5",
+          "lean_statement": "209f85211c07"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-thread-delta",
+          "version": "v1"
+        },
+        "reviewed_tree": "fd489c4b81e2e7d19c009230d69197a47c55deef",
+        "evidence": "Review of the change by the authoring thread, 2026-12-29 (not independent). The earlier review covers the statement; since then only the closing remark on the example changed: the model is named the weight model and does not satisfy N1. The statement and its Lean are unchanged."
       }
     ],
     "milnor-amalgamated-flow": [
