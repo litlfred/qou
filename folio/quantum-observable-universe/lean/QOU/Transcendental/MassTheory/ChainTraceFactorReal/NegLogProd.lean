@@ -6,6 +6,9 @@ import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
 import QOU.Core.ChainTraceFactorRealAlgebra
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `ChainTraceFactorReal`, step 1 of 2: `neg_log_prod`
 
@@ -25,6 +28,6 @@ open Finset
 factorisation of the trace over the chain, the canonical `L` is a sum over interfaces. -/
 theorem neg_log_prod {ι : Type*} (s : Finset ι) (f : ι → ℝ) (hf : ∀ i ∈ s, 0 < f i) :
     -Real.log (∏ i ∈ s, f i) = ∑ i ∈ s, -Real.log (f i) := by
-  rw [Real.log_prod s f (fun i hi => (hf i hi).ne'), Finset.sum_neg_distrib]
+  rw [Real.log_prod (fun i hi => (hf i hi).ne'), Finset.sum_neg_distrib]
 
 end QOU.Mass.ChainTraceFactor

@@ -271,7 +271,7 @@ theorem plane_eq {D D' : curvePoints k E →₀ ℤ} {v v' : Fin 5 → k} (h0 : 
   have h3 : move (φ π⁻¹) D = D' :=
     hφ.bring.effective_unique hc hK (move_effective h0 _) h0' h1 (by rw [← hw', wordClass_two hφ hf', h2])
   have h4 := hφ.section_move hK (a := v ∘ π) π⁻¹ (by
-    rwa [Function.comp_assoc, show (π : Fin 5 → Fin 5) ∘ (π⁻¹ : S5) = id from funext fun i => Perm.apply_inv_self π i, Function.comp_id])
+    rwa [Function.comp_assoc, show (π : Fin 5 → Fin 5) ∘ (π⁻¹ : S5) = id from funext fun i => π.apply_symm_apply i, Function.comp_id])
   rw [map_zsmul, h3] at h4
   exact hφ.bring.section_unique hD' h4
 

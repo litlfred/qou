@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-raising-coupling-range-near-one"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.QLegendreClassical.Rcz_bounds",
+  "leanRef": "qou:QOU.FluidDynamics.QLegendreClassical.raising_coupling_range",
   "text": "raising-coupling-range-near-one-proof.md",
   "provenance": "authored"
 }

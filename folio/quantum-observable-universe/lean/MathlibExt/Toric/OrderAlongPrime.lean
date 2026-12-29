@@ -3,6 +3,7 @@ import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.Ideal.Height
 import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Mathlib.RingTheory.Valuation.Discrete.Basic
+import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 
 /-!
 # The order of a rational function along a prime divisor
@@ -71,8 +72,7 @@ theorem IsParameter.height_eq_one [IsDomain A] [hP : P.IsPrime] (h : IsParameter
     obtain ⟨s', hs', b', e'⟩ := h.isUniformizer.2.2 x hx
     exact (hQ.mem_or_mem (e' ▸ Q.mul_mem_left b' ht : s' * x ∈ Q)).resolve_left
       fun k => hs' (hlt.le k)
-  · rw [Order.one_le_iff_pos, pos_iff_ne_zero, Ideal.height_eq_primeHeight, Ne,
-      Ideal.primeHeight_eq_zero_iff, IsDomain.minimalPrimes_eq_singleton_bot]
+  · rw [Order.one_le_iff_pos, pos_iff_ne_zero, Ne, Ideal.height_eq_zero_iff_eq_bot]
     rintro rfl
     exact h.ne_zero h.mem
 
@@ -82,8 +82,7 @@ theorem eq_of_height_eq_one [IsDomain A] [hP : P.IsPrime] (h : P.height = 1) {Q 
   by_contra hne
   have h1 := (Ideal.height_le_iff (p := P) (n := 1)).1 h.le Q hQ (lt_of_le_of_ne hle hne)
   have h2 : Q.height = 0 := by simpa [ENat.lt_one_iff_eq_zero] using h1
-  rw [Ideal.height_eq_primeHeight, Ideal.primeHeight_eq_zero_iff,
-    IsDomain.minimalPrimes_eq_singleton_bot] at h2
+  rw [Ideal.height_eq_zero_iff_eq_bot] at h2
   exact h0 h2
 
 /-- The local ring at a prime with a parameter is a discrete valuation ring. -/
@@ -132,7 +131,7 @@ theorem IsParameter.isDiscreteValuationRing [IsDomain A] [hP : P.IsPrime] (h : I
       (algebraMap A (Localization.AtPrime P) t) := by
     rw [pow_add]; nth_rw 3 [e]; exact hn.mul_mul hm
   obtain ⟨c, hc⟩ := h1.dvd
-  refine hnu (isUnit_of_mul_eq_one _ (algebraMap A _ t ^ (n + m) * c) ?_)
+  refine hnu (IsUnit.of_mul_eq_one (a := _) (algebraMap A _ t ^ (n + m) * c) ?_)
   refine mul_left_cancel₀ h0 (Eq.trans ?_ (hc.symm.trans (mul_one _).symm))
   ring
 
@@ -225,7 +224,7 @@ theorem orderGE_iff_valuation [IsDomain A] [hP : P.IsPrime]
       rw [← map_mul, ← map_mul, hy, map_one, map_one]
     refine le_antisymm h1 ?_
     calc (1 : WithZero (Multiplicative ℤ)) = _ := h3.symm
-      _ ≤ v (algebraMap Lₚ Kₚ x) * 1 := mul_le_mul_left' h2 _
+      _ ≤ v (algebraMap Lₚ Kₚ x) * 1 := mul_le_mul_right h2 _
       _ = _ := mul_one _
   have htK : algebraMap A Kₚ t ≠ 0 := (map_ne_zero_iff _ hinjK).2 ht.2.1
   have hv1 : ∀ r ∉ P, v (algebraMap A Kₚ r) = 1 := fun r hr => by
@@ -253,7 +252,7 @@ theorem orderGE_iff_valuation [IsDomain A] [hP : P.IsPrime]
   · intro h
     have h1 : v (f * algebraMap A Kₚ t ^ (-n)) ≤ 1 := by
       rw [map_mul, hvp, neg_neg]
-      calc _ ≤ WithZero.exp (-n) * WithZero.exp n := mul_le_mul_right' h _
+      calc _ ≤ WithZero.exp (-n) * WithZero.exp n := mul_le_mul_left h _
         _ = 1 := by rw [← WithZero.exp_add]; simp
     obtain ⟨x, hx⟩ := IsDiscreteValuationRing.exists_lift_of_le_one h1
     obtain ⟨⟨a, r⟩, ha⟩ := IsLocalization.surj P.primeCompl x

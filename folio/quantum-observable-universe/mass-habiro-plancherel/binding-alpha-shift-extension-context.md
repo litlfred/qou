@@ -2,7 +2,7 @@
 
 The binding-endomorphism analogy closes the deuteron via
 $B = m_e \cdot \mathrm{Vol}(\mathcal{B}_3) \cdot \Delta\mathrm{tr}$
-to a reported **+0.19 %**, but undershoots $A \ge 3$ by a reported 44–72 % (neither figure is reproduced by a script in the repository).  Proposed diagnosis:
+to a reported **+0.19 %**, but undershoots $A \ge 3$ by a reported 44–72 % (neither figure is reproduced here).  Proposed diagnosis:
 $\Delta\mathrm{tr}$ is the **linear truncation** of $\log(\mathrm{tr}) \sim \mathrm{Vol}$;
 the extensive observable lives in the **per-rep q-Reeb rotation
 phase** on the column-rich irrep of an aether-fixed force-carrier

@@ -101,9 +101,9 @@ variable (g) in
 /-- The presheaf of twisted sections. -/
 def twistedPresheaf : Cᵒᵖ ⥤ Type w where
   obj T := TwistedSection g T.unop
-  map f x := x.restrict f.unop
-  map_id _ := by funext x; refine TwistedSection.ext ?_; funext i V h a; exact x.val_congr i (by simp) rfl
-  map_comp _ _ := by funext x; refine TwistedSection.ext ?_; funext i V h a; exact x.val_congr i (by simp) rfl
+  map f := ↾fun x => x.restrict f.unop
+  map_id _ := by ext x i V h a; exact x.val_congr i (by simp) rfl
+  map_comp _ _ := by ext x i V h a; exact x.val_congr i (by simp) rfl
 
 @[simp]
 theorem twistedPresheaf_map_val {T T' : Cᵒᵖ} (f : T ⟶ T') (x : (twistedPresheaf g).obj T)
@@ -116,14 +116,14 @@ def twistedAction (hA : IsPresheafOfGroups A) : PresheafAction A (twistedPreshea
   smul T c x :=
     { val := fun i _ h a => x.val i h a * (A.map h.op c)⁻¹
       val_precomp := fun i _ _ φ h a => by
-        rw [hA.map_mul, hA.map_inv, x.val_precomp, ← FunctorToTypes.map_comp_apply]
+        rw [hA.map_mul, hA.map_inv, x.val_precomp, ← types_comp_apply, ← Functor.map_comp]
         rfl
       val_twist := fun i j _ h a b => by rw [x.val_twist i j h a b, mul_assoc] }
   map_smul f c x := by
     refine TwistedSection.ext ?_; funext i V h a
     change x.val i (h ≫ f.unop) a * (A.map (h ≫ f.unop).op c)⁻¹ =
       x.val i (h ≫ f.unop) a * (A.map h.op (A.map f c))⁻¹
-    rw [← FunctorToTypes.map_comp_apply]
+    rw [← types_comp_apply, ← Functor.map_comp]
     rfl
 
 theorem twistedAction_val (hA : IsPresheafOfGroups A) (T : Cᵒᵖ) (c : A.obj T)
@@ -191,6 +191,7 @@ theorem quotFamily_compatible (hA : IsPresheafOfGroups A) {T : C} (x y : Twisted
   rw [quotFamily_eq x y (φ ≫ h) _ i (φ ≫ a), quotFamily_eq x y h ⟨i, ⟨a⟩⟩ i a, hA.map_mul,
     hA.map_inv, x.val_precomp, y.val_precomp]
 
+set_option backward.isDefEq.respectTransparency false in
 theorem isPseudoTorsor_twistedAction (hA : IsPresheafOfGroups A) (hAs : Presheaf.IsSheaf J A)
     (hU : ∀ T : C, Sieve.ofObjects U T ∈ J T) : (twistedAction g hA).IsPseudoTorsor := by
   intro T x y
@@ -253,7 +254,7 @@ noncomputable def glueSection (hA : IsPresheafOfGroups A) (hAs : Presieve.IsShea
     intro W'' k hk
     have hk' : (S.pullback h).arrows (k ≫ φ) := by
       change S.arrows ((k ≫ φ) ≫ h); rw [Category.assoc]; exact hk
-    rw [← FunctorToTypes.map_comp_apply, ← op_comp, Presieve.IsSheafFor.valid_glue _ _ _ hk',
+    rw [← types_comp_apply, ← Functor.map_comp, ← op_comp, Presieve.IsSheafFor.valid_glue _ _ _ hk',
       Presieve.IsSheafFor.valid_glue _ _ _ hk]
     simp only [glueFamily]
     exact (family_val_congr x i _ _ (Category.assoc _ _ _) _ _).trans
@@ -281,7 +282,7 @@ theorem isSheaf_twistedPresheaf (hA : IsPresheafOfGroups A) (hAs : Presheaf.IsSh
     rw [t₁.val_precomp, t₂.val_precomp]
     have e1 := congrArg (fun z : TwistedSection g W' => z.val i (𝟙 W') (k ≫ a)) (h₁ (k ≫ h) hk)
     have e2 := congrArg (fun z : TwistedSection g W' => z.val i (𝟙 W') (k ≫ a)) (h₂ (k ≫ h) hk)
-    simp only [twistedPresheaf_map_val, Quiver.Hom.unop_op, Category.id_comp] at e1 e2
+    simp only [TypeCat.Fun.toFun_apply, TypeCat.ofHom_apply, twistedPresheaf_map_val, Quiver.Hom.unop_op, Category.id_comp] at e1 e2
     rw [e1, e2]
   · intro x hx
     refine ⟨glueSection hA hAs' hS hx, ?_⟩
@@ -291,10 +292,10 @@ theorem isSheaf_twistedPresheaf (hA : IsPresheafOfGroups A) (hAs : Presheaf.IsSh
       change S.arrows (𝟙 W ≫ h ≫ f); rw [Category.id_comp]; exact S.downward_closed hf h
     have e := (hAs' _ (J.pullback_stable (h ≫ f) hS)).valid_glue
       (glueFamily_compatible hx i (h ≫ f) a) (𝟙 W) hW
-    rw [op_id, FunctorToTypes.map_id_apply] at e
+    rw [op_id, CategoryTheory.Functor.map_id, types_id_apply] at e
     have e2 := congrArg (fun z : TwistedSection g W => z.val i (𝟙 W) a)
       (hx.to_sieveCompatible f h hf)
-    simp only [twistedPresheaf_map_val, Quiver.Hom.unop_op, Category.id_comp] at e2
+    simp only [TypeCat.Fun.toFun_apply, TypeCat.ofHom_apply, twistedPresheaf_map_val, Quiver.Hom.unop_op, Category.id_comp] at e2
     change (glueSection hA hAs' hS hx).val i (h ≫ f) a = (x f hf).val i h a
     refine e.trans ?_
     simp only [glueFamily]
@@ -319,6 +320,7 @@ noncomputable def cocycleTorsor (hA : IsPresheafOfGroups A) (hAs : Presheaf.IsSh
 def cocycleSection (g : TorsCocycle U A) (i : I) : (twistedPresheaf g).obj (op (U i)) :=
   localSection i (𝟙 (U i))
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **The glued torsor has cocycle `g`.** On any `V` with maps `a : V ⟶ U i`
 and `b : V ⟶ U j`, the restricted canonical sections satisfy
 `sᵢ|_V = gᵢⱼ(a, b) · sⱼ|_V` for the action `c · x = x c⁻¹`. -/
@@ -329,7 +331,7 @@ theorem cocycleSection_transition (hA : IsPresheafOfGroups A) (i j : I) {V : C}
         ((twistedPresheaf g).map b.op (cocycleSection g j)) := by
   refine TwistedSection.ext ?_; funext k W h c
   rw [twistedAction_val]
-  simp only [twistedPresheaf_map_val, Quiver.Hom.unop_op, cocycleSection, localSection_val,
+  simp only [TypeCat.Fun.toFun_apply, TypeCat.ofHom_apply, twistedPresheaf_map_val, Quiver.Hom.unop_op, cocycleSection, localSection_val,
     Category.comp_id]
   rw [g.ev_precomp, ← g.ev_trans k j i c (h ≫ b) (h ≫ a)]
   have hinv : g.ev j i (h ≫ b) (h ≫ a) = (g.ev i j (h ≫ a) (h ≫ b))⁻¹ := by

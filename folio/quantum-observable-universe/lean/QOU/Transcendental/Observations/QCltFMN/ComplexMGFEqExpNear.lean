@@ -47,7 +47,7 @@ theorem complexMGF_eq_exp_near [IsProbabilityMeasure μ] (h : HasMGFNearZero μ)
   rw [tendsto_nhdsWithin_iff] at hx_tendsto ⊢
   constructor
   · have := (Complex.continuous_ofReal.tendsto 0).comp hx_tendsto.1
-    simpa using this
+    first | exact this | simpa [Function.comp_def] using this | (convert this using 2 <;> simp [Function.comp_def])
   · simpa using hx_tendsto.2
 
 end QOU.Observations.QCltFMN

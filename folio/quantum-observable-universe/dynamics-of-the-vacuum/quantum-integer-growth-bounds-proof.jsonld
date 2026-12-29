@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-quantum-integer-growth-bounds",
     "papers/quantum-observable-universe/blocks/def-q-step"
   ],
+  "leanRef": "qou:QOU.Optimization.QIntGrowth.quantum_integer_growth_bounds",
   "text": "quantum-integer-growth-bounds-proof.md",
   "provenance": "authored"
 }

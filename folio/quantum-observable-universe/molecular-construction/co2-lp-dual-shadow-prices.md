@@ -1,11 +1,6 @@
-The LP dual of [LP dual selects linear $O{=}C{=}O$ geometry](#conj:co2-lp-dual-binding) has three shadow prices:
+In the program for the [bond orders of $CO_2$](#prop:co2-lp-dual-binding), two shadow prices are of interest:
 
-- *$y_{\sigma}$: value of each $\sigma$-bond shared pair*
-- *$y_{\pi}$: value of each $\pi$-bond shared pair*
-- *$y_{\mathrm{sym}}$: value of symmetric bond placement (equal bonds to both oxygens)*
+- $y_{\sigma}$: the value of one more $\sigma$-bond shared pair.
+- $y_{\pi}$: the value of one more $\pi$-bond shared pair.
 
-The symmetric double-bond configuration $(k_1, k_2) = (2, 2)$ wins over asymmetric alternatives $(3, 1)$ or $(1, 3)$ because:
-
-- Each double bond contributes 4 attractive crossings.
-- The symmetric arrangement minimises $O_1$-$O_2$ repulsion (protons are maximally separated).
-- The asymmetric $(3, 1)$ configuration wastes one of oxygen's valence sites and places more :refterm[electron]{#electron-knot} density on one side, increasing $e$-$e$ repulsion.
+The assignments $(k_1, k_2) = (3, 1)$ and $(1, 3)$ also use all four valences of carbon, but they are not allowed. They ask one oxygen for three covalent pairs, and its capacity is $2$. So the constraint that acts in $(2,2)$ is that of the two oxygens, and the capacity of carbon is met without being an extra restriction. Each double bond contributes 4 attractive crossings.

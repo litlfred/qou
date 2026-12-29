@@ -103,6 +103,7 @@ def superWt : Fin 2 → Wt := ![0, ((1, 0), 0)]
 /-- The object with one even and one odd basis vector. -/
 noncomputable abbrev superObj (R : Type u) [CommRing R] : CartanCat R (-1) := mkBasisObj (-1) superWt
 
+set_option backward.isDefEq.respectTransparency false in
 theorem superBraid (R : Type u) [CommRing R] (i j : Fin 2) :
     endMap (fibreFunctorC R (-1)) (superObj R) (β_ (superObj R) (superObj R)).hom (TensorProduct.tmul R (eb i) (eb j)) =
       (if i = 1 ∧ j = 1 then (-1 : R) else 1) • TensorProduct.tmul R (eb j) (eb i) := by
@@ -199,5 +200,35 @@ theorem channel_ranks_super (R : Type u) [CommRing R] (h2 : IsUnit (2 : R)) :
   refine ⟨⟨Pi.basisFun R (Fin 2)⟩, h3, h4, h5, fun h => ?_⟩
   have := h.signed
   norm_num at this
+
+open MassTheory.BridgeALoopValue in
+/-- **The channel ranks**, every item of `prop:channel-ranks`: items 1 and 2 for a self-dual object with a
+free fibre, and item 3 for the fundamental object of a quantum observable universe. -/
+theorem channel_ranks_items :
+    (∀ {R : Type u} [CommRing R] {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C] [BraidedCategory C]
+    (F : C ⥤ ModuleCat.{u} R) [F.Monoidal] (X : C) {n : ℕ} [NeZero n] (b : Basis (Fin n) R (F.obj X)) (coev : 𝟙_ C ⟶ X ⊗ X)
+    (ev : X ⊗ X ⟶ 𝟙_ C) (h : (λ_ X).inv ≫ coev ▷ X ≫ (α_ X X X).hom ≫ X ◁ ev ≫ (ρ_ X).hom = 𝟙 X),
+    (Nonempty (Basis (Fin (n ^ 2 - 1)) R (LinearMap.ker (formMap F X ev))) ∧
+      Nonempty (Basis (Fin 1) R (Submodule.span R {coformVec F X coev}))) ∧
+    ∀ a s δ : R, a * s = 1 → fibreEnd F X (β_ X X).hom = a • 𝟙 _ + s • fibreEnd F X (ev ≫ coev) →
+      formMap F X ev (coformVec F X coev) = δ →
+      LinearMap.ker (endMap F X (β_ X X).hom - a • LinearMap.id) = LinearMap.ker (formMap F X ev) ∧
+      (δ ∈ nonZeroDivisors R →
+        LinearMap.ker (endMap F X (β_ X X).hom - (a + s * δ) • LinearMap.id) = Submodule.span R {coformVec F X coev} ∧
+          LinearMap.ker (formMap F X ev) ⊓ Submodule.span R {coformVec F X coev} = ⊥) ∧
+      (LinearMap.ker (formMap F X ev) ⊔ Submodule.span R {coformVec F X coev} = ⊤ ↔ IsUnit δ)) ∧
+    (∀ {R : Type u} [CommRing R] (Q : QuantumObservableUniverse.{u₁, v₁, u} R) (hχ : Q.TwoStrandChiral) {n : ℕ}
+    (b : letI := Q.catInst; Basis (Fin n) R (Q.fibreFunctor.obj Q.fundamentalObj)),
+    letI := Q.catInst; letI := Q.monInst; letI := Q.braidedInst; letI := Q.fibreMonoidal
+    let e := formMap Q.fibreFunctor Q.fundamentalObj (Q.exteriorSquareProj ≫ Q.volumeIso.hom)
+    let w := coformVec Q.fibreFunctor Q.fundamentalObj Q.coform
+    let B := endMap Q.fibreFunctor Q.fundamentalObj (β_ Q.fundamentalObj Q.fundamentalObj).hom
+    n = 2 ∧ Nonempty (Basis (Fin 3) R (LinearMap.ker e)) ∧ Nonempty (Basis (Fin 1) R (Submodule.span R {w})) ∧
+      (Q.loopScalar ^ 2 - 4 ∈ nonZeroDivisors R → ∃ a s : R, a * s = 1 ∧
+        LinearMap.ker (B - a • LinearMap.id) = LinearMap.ker e ∧
+        (Q.loopScalar ∈ nonZeroDivisors R → LinearMap.ker (B - (-s ^ 3) • LinearMap.id) = Submodule.span R {w} ∧
+          LinearMap.ker e ⊓ Submodule.span R {w} = ⊥) ∧
+        (LinearMap.ker e ⊔ Submodule.span R {w} = ⊤ ↔ IsUnit Q.loopScalar))) :=
+  ⟨@channels_of_self_dual, @channel_ranks⟩
 
 end QOU.QuantumObservableUniverses

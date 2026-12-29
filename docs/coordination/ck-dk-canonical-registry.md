@@ -336,6 +336,11 @@ Tiers: `proved-lean` (unconditional Lean) · `symbolic-exact` (sympy-exact
 witness) · `conditional` (Lean implication; hypothesis named, NOT established)
 · `empirical` (data-derived) · `gate` (adopted screening requirement).
 
+**2026-12-28.** KC1–KC6 concern a recursion with constant coefficients for the `f_n` themselves.
+The conjecture is now a recursion for `(q;q)_n·f_n`. Its constraints are proved in
+`QOU.QBeta.LadderKernelConstraints.ladder_kernel_constraints`: one mode is excluded; two modes have
+the product `(1−q)(1−q²)` and the sum `−(1−q³)c₃`, and their rates are not both bar-odd.
+
 | id | constraint | tier | parity / q=1 shadow | source |
 |---|---|---|---|---|
 | KC1 | kernel depth ≥ 2 | proved-lean (`ck_recursion_depth_one_refuted`) | — | PR #1900 |

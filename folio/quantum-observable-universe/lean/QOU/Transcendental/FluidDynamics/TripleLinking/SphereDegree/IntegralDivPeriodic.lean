@@ -24,10 +24,10 @@ namespace QOU.TripleLinking
 lemma integral_div_periodic {W : Fin 3 → E3 → ℝ} (hW : ∀ i, ContDiff ℝ 1 (W i)) (hp : ∀ i, IsPer (W i)) :
     ∫ x in Icc (0 : E3) 1, ∑ i, pDer (W i) i x = 0 := by
   have hc : Continuous fun x => ∑ i, pDer (W i) i x :=
-    continuous_finset_sum _ fun i _ => ((hW i).continuous_fderiv le_rfl).clm_apply continuous_const
+    continuous_finset_sum _ fun i _ => ((hW i).continuous_fderiv one_ne_zero).clm_apply continuous_const
   have := integral_divergence_of_hasFDerivAt_off_countable' (0 : E3) 1 (zero_le_one) W (fun i x => fderiv ℝ (W i) x) ∅
     countable_empty (fun i => (hW i).continuous.continuousOn)
-    (fun x _ i => ((hW i).differentiable le_rfl x).hasFDerivAt) (hc.continuousOn.integrableOn_compact isCompact_Icc)
+    (fun x _ i => ((hW i).differentiable one_ne_zero x).hasFDerivAt) (hc.continuousOn.integrableOn_compact isCompact_Icc)
   refine this.trans (Finset.sum_eq_zero fun i _ => sub_eq_zero.2 ?_)
   refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
   show W i (i.insertNth ((1 : E3) i) y) = W i (i.insertNth ((0 : E3) i) y)

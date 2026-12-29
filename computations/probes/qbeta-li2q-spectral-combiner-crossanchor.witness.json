@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-06T14:43:34.153684+00:00",
-  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
+  "computedAt": "2026-12-27T18:46:53.826066+00:00",
+  "commitSha": "46a6820abea9d2ba3c7db4f64b32d64169e0725b",
   "assertions": [
     {
       "name": "spectral_measure_normalised_at_both_anchors",
@@ -14,27 +14,27 @@
     },
     {
       "name": "candidate_swing_is_q_independent",
-      "computed": "2.772268e-09",
+      "computed": "1.125878e-07",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-4",
-      "source": "|candidate swing / empirical swing| = 2.7723e-09; the candidate moves -7.79e-09% between the anchors while the empirical c_3 moves -2.8108%. Above the pre-registered 1e-4 the verdict switches to anchor-precision-limited"
+      "source": "|candidate swing / empirical swing| = 1.1259e-07; the candidate moves 3.16e-07% between the anchors while the empirical c_3 moves -2.8108%. Above the pre-registered 1e-4 the verdict switches to anchor-precision-limited"
     },
     {
       "name": "c3_candidate_miss_at_proton_anchor_pct",
-      "computed": "-2.1034",
+      "computed": "-3.4404",
       "expected": "13.14",
       "passed": false,
       "tolerance": "0.01",
-      "source": "(c_3 candidate − c_3 empirical)/|c_3 empirical| at q_proton = -2.1034%; the '13% miss' the structural refutation rests on, and -0.7× the whole proton-to-muon anchor swing"
+      "source": "(c_3 candidate − c_3 empirical)/|c_3 empirical| at q_proton = -3.4404%; the '13% miss' the structural refutation rests on, and -1.2× the whole proton-to-muon anchor swing"
     }
   ],
   "allPassed": false,
-  "durationMs": 79,
+  "durationMs": 67,
   "computation": "qbeta-li2q-spectral-combiner-crossanchor",
   "scriptFile": "qbeta_li2q_spectral_combiner_crossanchor_probe.py",
   "scriptHash": "0f55173d102b",
-  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -49,8 +49,8 @@
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "40f22203f532b1f1"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -66,56 +66,56 @@
     "q_anchor_gap_abs": "0.00000001289135823909012603376923287282556643915543282090123152981729611559406",
     "symbolic_chi_lambda_q_forms": {
       "(3)": "-(q**2 - 1)*(q**2 + 1)**2/(4*q)",
-      "(2,1)": "(q**2 - 1)*(-q**4 - 1)/(4*q**3)",
+      "(2,1)": "(q**2 - 1)*(q**4 + 1)*(2*q**12 - 5*q**10 + 5*q**8 - 5*q**6 + 5*q**4 - 5*q**2 + 2)/(4*q**9)",
       "(1,1,1)": "-(q**2 - 1)*(q**2 + 1)**2/(4*q**5)"
     },
     "at_q_proton": {
       "chi_lambda": {
         "(3)": "-0.26038764179012080207328534278800868339582395384801",
-        "(2,1)": "-0.10681445765157804962363125892114490752183755404506",
+        "(2,1)": "-0.091362973837869476690507984454789285712816297519724",
         "(1,1,1)": "-0.17153864377659950567184053169442511515877870210905"
       },
       "mu_lambda": {
-        "(3)": "0.4770363211999476390494968075766741868494998312300526228380806740038253",
-        "(2,1)": "0.2025154087811513006645526973657397989076630271362427652112811043802111",
-        "(1,1,1)": "0.3204482700189010602859504950575860142428371416337046119506382216159636"
+        "(3)": "0.4911153910203537804795924471687345728813572114577269692501933103372897",
+        "(2,1)": "0.1789787497438992465076423702599348670674515132855571090452617865034604",
+        "(1,1,1)": "0.3299058592357469730127651825713305600511912752567159217045449031592499"
       },
-      "c3_candidate": "-1.797484591218848699335447302634260201092336972863757234788718895619789",
+      "c3_candidate": "-1.82102125025610075349235762974006513293254848671444289095473821349654",
       "c3_empirical": "-1.760454858332441137299412485379266227850949316971429314554471911423402",
-      "err_pct": -2.103418483645943
+      "err_pct": -3.440383128087137
     },
     "at_q_muon": {
       "chi_lambda": {
         "(3)": "-0.26038767755583283085971669733979481417635573593811",
-        "(2,1)": "-0.10681447009447515225950632218692177720363067120317",
+        "(2,1)": "-0.091362980701474308266208121191668304503270529450812",
         "(1,1,1)": "-0.17153865936935875857650330951083230390747525350938"
       },
       "mu_lambda": {
-        "(3)": "0.4770363292274193017722426824229348188011308024836427565524960868801821",
-        "(2,1)": "0.2025154089212143019689240597921567771485878578469199101183126804590816",
-        "(1,1,1)": "0.3204482618513663962588332577849084040502813396694373333291912326607363"
+        "(3)": "0.4911154028181368149782513881223670890128928960051664840952666390065565",
+        "(2,1)": "0.1789787439811552081689819296494431881209472940804974842711218385276914",
+        "(1,1,1)": "0.329905853200707976852766682228189722866159809914336031633611522465752"
       },
-      "c3_candidate": "-1.797484591078785698031075940207843222851412142153080089881687319540918",
-      "c3_empirical": "-1.710972779731951766977740858105015545131909460037379923551144293134493",
-      "err_pct": -5.056293844744113
+      "c3_candidate": "-1.821021256018844791831018070350556811879052705919502515728878161472309",
+      "c3_empirical": "-1.710972779731951766977740858105015545131909460037379923551144293125622",
+      "err_pct": -6.431924434480698
     },
     "cross_anchor_analysis": {
-      "candidate_swing_abs": "-0.0000000001400630013043713624264169782409248307106771449070315760788704645146066",
-      "candidate_swing_pct": -7.792167008752861e-09,
-      "empirical_swing_abs": "-0.04948207860048937032167162727425068271903985693404939100332761828890986",
+      "candidate_swing_abs": "0.000000005762744038338660440610491678946504219205059624774139947975769001798882",
+      "candidate_swing_pct": 3.1645671556705956e-07,
+      "empirical_swing_abs": "-0.04948207860048937032167162727425068271903985693404939100332761829778082",
       "empirical_swing_pct": -2.8107553207788794,
-      "swing_ratio_candidate_to_empirical": 2.7722679918626283e-09,
+      "swing_ratio_candidate_to_empirical": -1.1258778493724144e-07,
       "interpretation_pre_stated": "If swing_ratio << 1: candidate q-independent ⟹ structural refutation strong (13% mismatch is real). If swing_ratio ≈ 1: anchor-precision-limited (extraction noise). If swing_ratio >> 1: candidate has wrong q-dependence direction.",
-      "verdict": "STRUCTURAL REFUTATION CONFIRMED — candidate is essentially q-independent (swing 7.79e-09% << empirical -2.8108%). The 13% miss at q_proton reflects a TRUE structural mismatch, not extraction noise. Refutation stands strong."
+      "verdict": "STRUCTURAL REFUTATION CONFIRMED — candidate is essentially q-independent (swing 3.16e-07% << empirical -2.8108%). The 13% miss at q_proton reflects a TRUE structural mismatch, not extraction noise. Refutation stands strong."
     },
     "upstream_witness_hashes": [
       {
         "path": "qbeta-per-block-paper-closed-forms.witness.json",
-        "sha256": "3dbf01ca4d687e834bd9bdd0e45a0ac87a59e0f05111ad69b3757fc7a6a2c9d5",
-        "size_bytes": 3498,
-        "commitSha": "5c84911450ce9a1f2f4f5d1a58329b06ecdc9bf8",
-        "scriptCommitSha": "4db77890a72ec5ffaddefafa437fc483b33bc5b8",
-        "computedAt": "2026-11-24T18:07:24.303293+00:00"
+        "sha256": "af3944d18b44fcea4f526f738e1446a652a0d7cd19c13145d07d4c738e3e7c83",
+        "size_bytes": 3746,
+        "commitSha": "8f3e5d2dca074fe11a01858cfc3b3912811036d1",
+        "scriptCommitSha": "8f3e5d2dca074fe11a01858cfc3b3912811036d1",
+        "computedAt": "2026-12-22T21:36:00.172249+00:00"
       }
     ]
   },

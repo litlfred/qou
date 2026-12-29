@@ -42,7 +42,7 @@ lemma cseries_Hc_neg {P : Equiv.Perm (Fin (m + 2)) →* A} (hΩ : ∀ a b, Ω a 
 noncomputable abbrev θk : ℂ := 2 * κ * (Real.pi * I)
 
 /-- The two-point transport `U(t) = exp(t · 2πiκ Ω₀₁)`. -/
-noncomputable def U2 (t : ℝ) : A := NormedSpace.exp ℂ ((t : ℂ) • (θk κ • Ω 0 1))
+noncomputable def U2 (t : ℝ) : A := NormedSpace.exp ((t : ℂ) • (θk κ • Ω 0 1))
 
 /-- The candidate transport `F(t) = H(e^{iπt}) · U(t)` along `γ₀`. -/
 noncomputable def Fsol (hNR : NonResonant (Mc Ω κ 0)) (t : ℝ) : A :=

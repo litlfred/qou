@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "rsz2013",
+  "type": "book",
+  "title": "Local analytic classification of q-difference equations",
+  "author": [
+    {
+      "family": "Ramis",
+      "given": "Jean-Pierre"
+    },
+    {
+      "family": "Sauloy",
+      "given": "Jacques"
+    },
+    {
+      "family": "Zhang",
+      "given": "Changgui"
+    }
+  ],
+  "publisher": "Société mathématique de France",
+  "collection-title": "Astérisque",
+  "collection-number": "355",
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "number-of-pages": "157",
+  "URL": "https://numdam.org/item/AST_2013__355__R1_0/",
+  "note": "verified 2026-12-27 on the Numdam record AST_2013__355__R1_0 (title, three authors, Astérisque no. 355, SMF, 2013, 157 pp.) and arXiv 0903.0853."
+}

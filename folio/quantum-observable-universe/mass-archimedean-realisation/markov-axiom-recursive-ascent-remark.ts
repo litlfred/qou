@@ -7,6 +7,6 @@ export default remark({
   uses: [
     "def:markov-axiom-recursive-ascent",
     "prop:markov-pair-z2",
-    "conj:topological-mass",
+    "prop:topological-mass",
   ],
 });

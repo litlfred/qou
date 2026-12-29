@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.Topology.PL.ConnectedSum.EdgeSystem
 import QOU.Transcendental.BraidKnotOctonion.PLPerturb.DeltaEquivOfPreconnected
+import Mathlib.Topology.LocallyConstant.Basic
 
 set_option autoImplicit false
 

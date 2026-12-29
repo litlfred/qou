@@ -57,14 +57,13 @@ at $k \geq 1$ they lie in the $k$-th commutator stratum. The chirality
 channel $D_q^2 = 0$ supplies the persistent gauge-invariant background
 analogous to the gluon condensate.*
 
-**Conditional on the [unified mass formula](#conj:unified-curvature-rank-mass-formula) (a conjecture) — predictive consequence.**
+**The curvature-rank mass as a sum over layers.**
 
-*The :refterm[hadron]{#hadron} mass formula
-([unified mass formula](#conj:unified-curvature-rank-mass-formula))
+*The [curvature-rank mass](#prop:unified-curvature-rank-mass-formula)
 $\mathfrak{m}_{q,\mathcal{K}} = \sum_k \alpha_k \cdot
 \mathfrak{m}^{(k)}_{q,\mathcal{K}}(1)$
-would be, if that conjecture holds, a sum over confinement
-layers. Term $k$ of the formula is the contribution of the
+is by definition a sum over the strata, which are read as confinement
+layers. It is not the trace mass. Term $k$ of the formula is the contribution of the
 curvature-rank-$k$ confinement stratum. The rank-3 chirality residue
 ($\mathrm{Vol}(6_1) \cdot |(q;q)_3|$) and the rank-$\geq 4$ universal
 Pochhammer tail in the structural $\mathfrak{Q}_\beta$ derivation

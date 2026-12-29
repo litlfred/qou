@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/photon-vertex-least-action",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/photon-vertex-least-action"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1b8bde69c07a",
+          "ts": "59d2584d2317",
+          "lean": "42c695301ef5",
+          "lean_statement": "4b83bd165897"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b7fb6d93148c95c1258817dae956ae05df39d110",
+        "evidence": "Parts 1-3 are the conjuncts of photon_electron_muon_action, stated there as degrees of the trace times (q^2+1)^2, so shifted by 4. The proof text follows trace_skein, trace_values and trace_unique; dual, reciprocal and chi_root; const_eq_one and dichotomy; reduced and isConj_of_trace_three; chi_of_inverts and trace_muon."
+      }
+    ]
+  }
+}

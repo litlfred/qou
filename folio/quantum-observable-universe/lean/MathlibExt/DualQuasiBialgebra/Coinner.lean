@@ -44,7 +44,6 @@ theorem functional_mul_apply (u v : Functional R C) (c : C) :
   rw [Convolution.mul_apply]
   generalize (comul (R := R) c) = t
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul a b => rfl
 
@@ -52,7 +51,6 @@ theorem mul_eq_actL (u v : Functional R C) (c : C) : (u * v) c = v (actL u c) :=
   rw [functional_mul_apply, actL_apply]
   generalize (comul (R := R) c) = t
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul a b => simp
 
@@ -60,7 +58,6 @@ theorem mul_eq_actR (u v : Functional R C) (c : C) : (u * v) c = u (actR v c) :=
   rw [functional_mul_apply, actR_apply]
   generalize (comul (R := R) c) = t
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul a b => simp [mul_comm]
 
@@ -135,7 +132,6 @@ theorem actR_mul (u v : Functional R C) (c : C) : actR (u * v) c = actR u (actR 
   rw [actR_apply u, comul_actR, actR_apply]
   generalize (comul (R := R) c) = t
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul a b => simp [mul_eq_actR]
 
@@ -143,7 +139,6 @@ theorem actL_mul (u v : Functional R C) (c : C) : actL (u * v) c = actL v (actL 
   rw [actL_apply v, comul_actL, actL_apply]
   generalize (comul (R := R) c) = t
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul a b => simp [mul_eq_actL]
 
@@ -151,7 +146,6 @@ theorem actL_actR (u v : Functional R C) (c : C) : actL u (actR v c) = actR v (a
   rw [actL_apply, comul_actR, actL_apply]
   generalize (comul (R := R) c) = t
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul a b => simp
 
@@ -167,7 +161,6 @@ def pull (g : C →ₗc[R] D) : Functional R D →* Functional R C where
     rw [functional_mul_apply, functional_mul_apply, ← CoalgHomClass.map_comp_comul_apply]
     generalize (comul (R := R) c) = t
     induction t with
-    | zero => simp
     | add a b ha hb => simp only [map_add, ha, hb]
     | tmul a b => rfl
 
@@ -182,7 +175,6 @@ theorem map_actR (g : C →ₗc[R] D) (u : Functional R D) (c : C) :
   rw [actR_apply, actR_apply, ← CoalgHomClass.map_comp_comul_apply]
   generalize (comul (R := R) c) = t
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul a b => simp
 
@@ -191,7 +183,6 @@ theorem map_actL (g : C →ₗc[R] D) (u : Functional R D) (c : C) :
   rw [actL_apply, actL_apply, ← CoalgHomClass.map_comp_comul_apply]
   generalize (comul (R := R) c) = t
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul a b => simp
 

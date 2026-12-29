@@ -6,7 +6,7 @@ $$
 $$
 Here $s_* = \hbar_{q_0} = (q_0 - 1)/q_0 \approx 0.0988$ is the canonical Reeb-time scale, and $\mu_\lambda(q_0)$ is the content-Casimir eigenvalue.
 
-**Equivalence to Perron--Frobenius.** This strictly corresponds to the Perron--Frobenius dominant-eigenvalue approximation:
+**Equivalence to Perron--Frobenius.** This is the Perron--Frobenius dominant-eigenvalue approximation:
 $$
   \ln\bigl|\mathrm{Tr}\,M_\lambda(\text{step})\bigr| \approx \ln d_q(\lambda) + N(\text{step}) \cdot \ln|\mu_\lambda|.
 $$
@@ -20,7 +20,7 @@ The approximation $\ln q_0 \approx 0.104$ agrees with $s_* = \hbar_{q_0} \approx
 $$
   \mathrm{tr}\,M_\lambda(W_N) \approx d_\lambda(q_0) \cdot G_{q_0}(N, \lambda_{\mathrm{centroid}}).
 $$
-The kernel $G_q$ is the Reeb-invariant $q$-Gaussian. Because $G_q$ is a classical Gaussian with rescaled variance $\sigma^2 = 2t/q^2$ per coordinate, it remains well-defined at $q_0 > 1$. The distribution simply narrows by a factor of $0.81$ relative to the classical case. No convergence obstruction manifests.
+The kernel $G_q$ is the Reeb-invariant $q$-Gaussian. Because $G_q$ is a classical Gaussian with rescaled variance $\sigma^2 = 2t/q^2$ per coordinate, it remains well-defined at $q_0 > 1$. The distribution narrows by a factor of $0.81$ relative to the classical case. No convergence obstruction manifests.
 
 **Computational protocol.** The numerical workflow proceeds in three stages:
 
@@ -30,4 +30,4 @@ The kernel $G_q$ is the Reeb-invariant $q$-Gaussian. Because $G_q$ is a classica
 
 Each stage truncates the Peter--Weyl sum systematically. Stage 2 isolates the dominant exponential mode. Stage 3 isolates the leading Gaussian envelope.
 
-**Relation to previous methods.** The Perron--Frobenius truncation exactly duplicates the stage-2 approximation. The previously discarded Bożejko--Speicher $q$-Gaussian restricted to $|q| \le 1$. The QOU $q$-heat-kernel Gaussian subsumes it, remaining valid at $q_0 > 1$ while reflecting the Peter--Weyl decomposition of the Reeb flow.
+**Relation to other methods.** The Perron--Frobenius truncation is the stage-2 approximation. The Bożejko--Speicher $q$-Gaussian is restricted to $|q| \le 1$. The QOU $q$-heat-kernel Gaussian subsumes it, remaining valid at $q_0 > 1$ while reflecting the Peter--Weyl decomposition of the Reeb flow.

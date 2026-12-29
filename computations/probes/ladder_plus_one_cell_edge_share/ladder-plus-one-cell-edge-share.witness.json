@@ -1,4 +1,5 @@
 {
+ "scriptFile": "ladder_plus_one_cell_edge_share_probe.py",
  "eps_F_MeV": "35.01963902",
  "coulomb": "coulomb_energy_mev default cell",
  "shell": "fixed per nucleus from the production witness (rows_cache)",

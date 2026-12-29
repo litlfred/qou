@@ -18,7 +18,7 @@ Corpus results used and not repeated: the site-sum limit (`prop:fcc-site-sum-bal
 * **Independent.** On every `2Z + 1 ≥ 3` sites some state and some potential break the law. The sites, the potential and the proton number do not give it.
 * **Two descriptions disagree at A = 3 and 4.** The site-centred ball averages over neighbours that need not touch. Its pair sum is strictly below the triangle's and the tetrahedron's for any potential that is smaller at the longer distances. Production already uses a separate rule for A ≤ 4; the conjecture is stated for every A.
 
-**Missing:** a reason for the spacing (N47, already a named choice), a reason for the charge to sit on the sites, and equal proton occupation of the sites.
+**Missing:** a reason for the spacing (N47, already a named choice), a reason for the charge to sit on the sites, and equal proton occupation of the sites. (2026-12-27: equal occupation follows at q = 1 for the even mixture over an isospin level; see [the later note](2026-12-27-charge-of-an-isospin-level.md).)
 
 ## 2. Uniform sphere (`conj:uniform-sphere-fcc-charge`)
 

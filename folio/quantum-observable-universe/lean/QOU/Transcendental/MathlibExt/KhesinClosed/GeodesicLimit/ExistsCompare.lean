@@ -88,7 +88,7 @@ theorem exists_compare (A B : R3) : ∃ K : ℝ≥0∞, K ≠ ⊤ ∧ ∀ T₁ T
   refine add_le_add ?_ ?_
   · have h6 : 2 * (K₁ * S + 1) ≤ 2 * (K₁ + 1) * S := by
       rw [mul_assoc, add_mul, one_mul]
-      exact mul_le_mul_left' (add_le_add le_rfl hS1) _
+      exact mul_le_mul_right (add_le_add le_rfl hS1) _
     refine (ENNReal.div_le_div_right h6 _).trans (le_of_eq ?_)
     rw [div_eq_mul_inv, div_eq_mul_inv, mul_right_comm]
   · rw [← ENNReal.ofReal_mul (Nat.cast_nonneg m)]

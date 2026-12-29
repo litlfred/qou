@@ -21,13 +21,17 @@ close.
 
 Writes into DIR:
   branches/index.jsonld            every live preview, newest first
-  branches/index.html              the same as a page, without JavaScript
+  branches/index.html              every OPEN PR (stage, thread, checks, preview),
+                                   readable without JavaScript (issue #20876)
+  branches/prs.json                the same rows as data, with the check snapshot
+  branches/dashboard.js            filters + live PR-list refresh in the browser
   branches/_retired/<slug>.json    one per preview retired by this run
 and one slug per line into FILE: the previews the caller must remove.
 """
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import html
 import json
 import pathlib
@@ -78,11 +82,362 @@ def pr_of_commit(repo: str, sha: str, slug: str) -> tuple[dict | None, dict | No
     return None, None
 
 
+# ── PR dashboard (issue #20876) ───────────────────────────────────────────
+# The page lists EVERY open PR, not only the previewed ones: stage, owning
+# thread, checks and preview. It is generated here (the static snapshot, with
+# the checks) and refreshed live in the browser from the public GitHub API
+# (the PR list only, ~2 unauthenticated calls), so state, labels and titles are
+# current on every load while the check badges are as of the last snapshot.
+
+OWNER_LABEL = re.compile(r"owner", re.I)
+THREAD_RE = re.compile(r"claude\.ai/code/project/(chan_\w+)\?thread=(cmsg_\w+)")
+SESSION_RE = re.compile(r"claude\.ai/code/(session_\w+)")
+
+
+def stage_of(p: dict) -> str:
+    labels = [l["name"] for l in p.get("labels", [])]
+    if p.get("draft"):
+        return "draft"
+    if any(OWNER_LABEL.search(l) for l in labels):
+        return "owner"
+    if "ready-to-merge" in labels:
+        return "merge"
+    return "ready"
+
+
+def thread_of(body: str) -> dict:
+    m = THREAD_RE.search(body or "")
+    if m:
+        return {"kind": "thread", "url": f"https://claude.ai/code/project/{m.group(1)}?thread={m.group(2)}"}
+    m = SESSION_RE.search(body or "")
+    if m:
+        return {"kind": "session", "url": f"https://claude.ai/code/{m.group(1)}"}
+    return {}
+
+
+def check_state(runs: list[dict], pick) -> str:
+    """'ok' | 'fail' | 'run' | 'skip' | '' (no such check) for the runs `pick` selects."""
+    mine = [r for r in runs if pick(r["name"])]
+    if not mine:
+        return ""
+    if any(r["status"] != "completed" for r in mine):
+        return "run"
+    concl = {r.get("conclusion") for r in mine}
+    if concl & {"failure", "timed_out", "cancelled", "action_required", "startup_failure"}:
+        return "fail"
+    if "success" in concl:
+        return "ok"
+    return "skip"
+
+
+def checks_of(repo: str, sha: str) -> dict:
+    try:
+        runs = gh(f"repos/{repo}/commits/{sha}/check-runs?per_page=100").get("check_runs", [])
+    except (RuntimeError, json.JSONDecodeError):
+        return {}
+    return {
+        "preflight": check_state(runs, lambda n: n == "preflight"),
+        "qa": check_state(runs, lambda n: n == "qa" or n.endswith("/ qa")),
+        "build": check_state(runs, lambda n: n == "publish / publish" or n.endswith("/ publish")),
+        "anyFail": check_state(runs, lambda n: True) == "fail",
+    }
+
+
+def previous_board(repo: str) -> dict:
+    """The prs.json already on gh-pages, or {} when there is none."""
+    try:
+        return gh(f"repos/{repo}/contents/branches/prs.json?ref=gh-pages", raw=True)
+    except (RuntimeError, json.JSONDecodeError):
+        return {}
+
+
+def previous_checks(old: dict) -> dict:
+    """{(number, head): checks} from the board already on gh-pages, for --no-checks."""
+    return {(r["number"], r["head"]): r["checks"] for r in old.get("prs", []) if r.get("checks")}
+
+
+def manager_claim(old: dict, name: str, session: str, since: str, now: str) -> dict | None:
+    """The active merge manager's claim shown on the board.
+
+    A run with --manager-session is the active merge manager refreshing: it
+    claims the board. activeSince is kept from the previous claim while the
+    same session holds it, and restarts when a new session takes over (or
+    is given with --active-since). A run without it (the workflow) keeps
+    the previous claim untouched, so the board still names the manager."""
+    prev = old.get("mergeManager") or None
+    if not session:
+        return prev
+    same = prev and prev.get("session") == session
+    return {
+        "name": name or (prev or {}).get("name", ""),
+        "session": session,
+        "activeSince": since or (prev["activeSince"] if same else now),
+        "lastRefresh": now,
+    }
+
+
+TRAIN_SCHEMA = pathlib.Path(__file__).resolve().parent.parent / "schemas/merge-train/merge-train.schema.json"
+BLOCKER_TEXT = {"owner-tap": "needs owner tap", "red-gate": "red gate", "repin": "needs repin",
+                "conflict": "merge conflict", "waiting": "waiting", "other": "blocked"}
+
+
+def load_train(path: pathlib.Path, repo: str, open_by_number: dict, now: str) -> dict:
+    """Read the merge manager's train file (qou-merge-train/v1), check it
+    against the schema, and add each PR's title, URL and state. A PR in
+    this repository comes from the open-PR list already fetched; one in
+    another repository costs one gh call, and when that repository is out
+    of the token's reach the entry keeps the title the file gave."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        import jsonschema
+        jsonschema.validate(data, json.loads(TRAIN_SCHEMA.read_text(encoding="utf-8")))
+    except ImportError:
+        if data.get("$schema") != "qou-merge-train/v1" or not isinstance(data.get("entries"), list):
+            raise SystemExit(f"preview-index: {path} is not a qou-merge-train/v1 file")
+    keys = [f'{x["repo"]}#{x["pr"]}' for x in data["entries"]]
+    if len(set(keys)) != len(keys):
+        raise SystemExit("preview-index: a PR appears twice in the merge train")
+    entries = []
+    for i, x in enumerate(data["entries"], 1):
+        key = f'{x["repo"]}#{x["pr"]}'
+        e_ = {"position": i, "key": key, "repo": x["repo"], "pr": x["pr"],
+              "url": f'https://github.com/{x["repo"]}/pull/{x["pr"]}',
+              "title": x.get("title", ""), "state": "",
+              "dependsOn": x.get("dependsOn", []), "blockers": x.get("blockers", []),
+              "note": x.get("note", "")}
+        p_ = open_by_number.get(x["pr"]) if x["repo"] == repo else None
+        if p_ is None:
+            try:
+                p_ = gh(f'repos/{x["repo"]}/pulls/{x["pr"]}')
+            except (RuntimeError, json.JSONDecodeError):
+                p_ = None
+        if p_:
+            e_["title"] = e_["title"] or p_.get("title", "")
+            e_["state"] = "merged" if p_.get("merged_at") else ("draft" if p_.get("draft") else p_.get("state", ""))
+        entries.append(e_)
+    for e_ in entries:
+        unknown = [d for d in e_["dependsOn"] if d not in keys]
+        e_["dependsOutside"] = unknown  # waits on a PR that is not itself in the train
+    return {"$schema": "qou-merge-train/v1", "note": data.get("note", ""), "updatedAt": now,
+            "entries": entries}
+
+
+def dashboard_rows(repo: str, prs: list[dict], live: list[dict], with_checks: bool, old: dict) -> list[dict]:
+    """One row per open PR. Without checks, a PR whose head has not moved keeps
+    the badges of the board already published, so a --no-checks run (the
+    workflow's) does not wipe the merge manager's snapshot."""
+    by_pr = {n["pr"]: n for n in live if "pr" in n}
+    carried = {} if with_checks else previous_checks(old)
+    rows = []
+    for p in prs:
+        st = stage_of(p)
+        row = {
+            "number": p["number"],
+            "title": p.get("title", ""),
+            "stage": st,
+            "labels": [l["name"] for l in p.get("labels", [])],
+            "head": p["head"]["sha"],
+            "branch": p["head"]["ref"],
+            "updatedAt": p.get("updated_at", ""),
+            "createdAt": p.get("created_at", ""),
+            "author": (p.get("user") or {}).get("login", ""),
+            "thread": thread_of(p.get("body") or ""),
+        }
+        n = by_pr.get(p["number"])
+        if n:
+            row["preview"] = n["slug"]
+        if with_checks and st != "draft":
+            row["checks"] = checks_of(repo, row["head"])
+        elif (p["number"], row["head"]) in carried:
+            row["checks"] = carried[(p["number"], row["head"])]
+        rows.append(row)
+    rows.sort(key=lambda r: r["updatedAt"], reverse=True)
+    return rows
+
+
+STAGES = [("owner", "Needs your tap"), ("merge", "Ready to merge"),
+          ("ready", "Ready, not yet checked"), ("draft", "Draft")]
+
+
+RAIL_SOURCE = "simulators/index.html"  # a folder page the site build gives the shared rail
+
+
+def rail_chrome(repo: str) -> tuple[str, str]:
+    """The site's left rail and page bar, copied from a railed gh-pages page.
+
+    branches/ is written straight onto gh-pages after the site build, so the
+    platform's rail pass never sees it. Reading the tags from a page that
+    pass did see keeps the hashed rail file names (rail-<hash>.js,
+    row-<hash>.js) right after every Site publish. Both pages sit one folder
+    deep, so their ../ prefixes carry over unchanged. Returns (head, body)
+    fragments, or two empty strings when the source page has no rail."""
+    try:
+        out = subprocess.run(["gh", "api", "-H", "Accept: application/vnd.github.raw",
+                              f"repos/{repo}/contents/{RAIL_SOURCE}?ref=gh-pages"],
+                             capture_output=True, text=True, timeout=120)
+    except (OSError, subprocess.TimeoutExpired):
+        return "", ""
+    src = out.stdout if out.returncode == 0 else ""
+    head = re.search(r'(<link rel="stylesheet" href="\.\./assets/css/navbar\.css">.*?)</head>', src, re.S)
+    body = re.search(r'<body[^>]*>(.*?)<main>', src, re.S)
+    if not head or not body or 'data-fa-rail="pending"' not in body.group(1):
+        print(f"preview-index: no rail found in gh-pages {RAIL_SOURCE}; board has no left rail",
+              file=sys.stderr)
+        return "", ""
+    here = "/" + RAIL_SOURCE.rsplit("/", 1)[0] + "/"
+    return head.group(1), body.group(1).replace(f'"here":"{here}"', '"here":"/branches/"')
+
+
+def train_html(train: dict | None) -> str:
+    """The merge train section: merge order, what each PR waits on, blockers."""
+    if not train or not train.get("entries"):
+        return ""
+    e = html.escape
+    pos = {t["key"]: t["position"] for t in train["entries"]}
+    out = []
+    for t in train["entries"]:
+        deps = []
+        for d in t["dependsOn"]:
+            url = "https://github.com/" + d.replace("#", "/pull/")
+            tag = f"#{pos[d]} " if d in pos else ""
+            deps.append(f'<a href="{e(url)}">{e(tag)}{e(d.split("/")[-1])}</a>')
+        blk = "".join(f'<span class="b fail">{e(BLOCKER_TEXT.get(b["kind"], b["kind"]))}'
+                      f'{": " + e(b["note"]) if b.get("note") else ""}</span>' for b in t["blockers"])
+        if not blk and not t["dependsOn"]:
+            blk = '<span class="b ok">clear</span>'
+        state = f' <span class="sub">({e(t["state"])})</span>' if t["state"] and t["state"] != "open" else ""
+        out.append(f'<tr id="train-{t["position"]}"><td>{t["position"]}</td>'
+                   f'<td><a href="{e(t["url"])}">{e(t["repo"].split("/")[-1])}#{t["pr"]}</a> '
+                   f'{e(t["title"])}{state}'
+                   f'{"<br><span class=sub>" + e(t["note"]) + "</span>" if t["note"] else ""}</td>'
+                   + (f'<td><span class="sub">waits on</span> {", ".join(deps)}</td>' if deps else "<td></td>")
+                   + f'<td>{blk}</td></tr>')
+    note = f'<p class="sub">{e(train["note"])}</p>' if train.get("note") else ""
+    return (f'<details id="train" open><summary>Merge train · {len(train["entries"])} PRs · '
+            f'updated {e(train["updatedAt"][:16].replace("T", " "))} UTC</summary>{note}'
+            '<table class="train"><thead><tr><th>#</th><th>Pull request</th><th>Waits on</th>'
+            f'<th>Blockers</th></tr></thead><tbody>{"".join(out)}</tbody></table></details>')
+
+
+def dashboard_html(repo: str, rows: list[dict], live: list[dict], generated: str, by: str,
+                   claim: dict | None = None, train: dict | None = None,
+                   chrome: tuple[str, str] = ("", "")) -> str:
+    e = html.escape
+    gh_url = f"https://github.com/{repo}"
+    previews = {n["slug"]: n for n in live}
+    counts = {k: sum(r["stage"] == k for r in rows) for k, _ in STAGES}
+    badge_txt = {"ok": "✓", "fail": "✗", "run": "running", "skip": "not run", "": "–"}
+
+    def badges(r):
+        c = r.get("checks")
+        if c is None:
+            return '<span class="sub">–</span>'
+        return "".join(f'<span class="b {c.get(k) or "none"}">{lbl} {badge_txt[c.get(k, "")]}</span>'
+                       for k, lbl in (("preflight", "Preflight"), ("qa", "QA"), ("build", "Build")))
+
+    def preview_cell(r):
+        slug = r.get("preview")
+        if not slug:
+            return '<span class="miss">no preview</span>'
+        n = previews[slug]
+        extra = f' · {n["newPages"]} new pages' if n.get("newPages") else ""
+        stale = ' <span class="miss">behind PR head</span>' if n["commit"] and n["commit"] != r["head"] else ""
+        return f'<a class="pv" href="{e(slug)}/">Open preview</a>{extra}{stale}'
+
+    def thread_cell(r):
+        t = r.get("thread") or {}
+        if not t:
+            return '<span class="miss">no thread</span>'
+        return f'<a href="{e(t["url"])}">{e(t["kind"])}</a>'
+
+    body = []
+    for key, label in STAGES:
+        group = [r for r in rows if r["stage"] == key]
+        body.append(f'<tbody data-stage="{key}"><tr class="gh"><td colspan="5"><span class="dot {key}"></span>'
+                    f'{e(label)} <span class="n">{len(group)}</span></td></tr>')
+        for r in group:
+            flags = " ".join(f for f, on in (("preview", "preview" in r), ("fail", (r.get("checks") or {}).get("anyFail")),
+                                              ("nothread", not r.get("thread"))) if on)
+            body.append(f'<tr data-flags="{flags}" data-updated="{e(r["updatedAt"])}">'
+                        f'<td><a href="{gh_url}/pull/{r["number"]}">#{r["number"]}</a> {e(r["title"])}</td>'
+                        f'<td>{thread_cell(r)}</td><td>{badges(r)}</td><td>{preview_cell(r)}</td>'
+                        f'<td class="sub">{e(r["updatedAt"][:16].replace("T", " "))}</td></tr>')
+        body.append("</tbody>")
+    tiles = "".join(f'<div class="tile {k}"><b>{counts[k]}</b>{e(l)}</div>' for k, l in STAGES)
+    tiles += f'<div class="tile"><b>{len(live)}</b>Previews live</div>'
+    by_txt = f" by {e(by)}" if by else ""
+    if claim:
+        mm = (f'<p class="mm" id="mm">Active merge manager: <a href="{e(claim["session"])}">'
+              f'{e(claim.get("name") or "session")}</a>, active since '
+              f'{e(claim["activeSince"][:16].replace("T", " "))} UTC, last refresh '
+              f'{e(claim["lastRefresh"][:16].replace("T", " "))} UTC.</p>')
+    else:
+        mm = '<p class="mm" id="mm">No merge manager has claimed this board yet.</p>'
+    mm += train_html(train)
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pull requests and previews</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<link rel="alternate" type="application/json" href="prs.json">
+<style>body{{font:15px/1.45 system-ui,sans-serif;color:#1a1a1a}}
+main.fa-board{{max-width:76rem;margin:1rem auto;padding:0 1rem}}
+h1{{font-size:1.4rem;margin:.2rem 0}} .sub{{color:#555;font-size:.85rem}}
+.tiles{{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}} .tile{{flex:1 1 9rem;border:1px solid #ccc;border-radius:8px;padding:.6rem .8rem}}
+.tile b{{font-size:1.6rem;display:block}} .tile.owner{{border-color:#d33}} .tile.merge{{border-color:#2a8}} .tile.ready{{border-color:#d90}}
+.mm{{border-left:4px solid #2a8;padding:.3rem .7rem;margin:.6rem 0}}
+#train summary,#filters summary{{cursor:pointer;min-height:44px;padding:.6rem 0;box-sizing:border-box;font-weight:600}}
+.controls{{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;margin:.5rem 0}} .controls label{{display:flex;flex-direction:column;font-size:.8rem;color:inherit}}
+.controls select,.controls input{{font:inherit;min-height:44px;padding:0 .4rem;border:1px solid #999;border-radius:6px;background:none;color:inherit;max-width:14rem}}
+.chips button{{font:inherit;border:1px solid #999;border-radius:1rem;padding:.25rem .8rem;margin:.2rem .3rem .2rem 0;background:none;color:inherit;min-height:44px}}
+.chips button[aria-pressed=true]{{background:#1a1a1a;color:#fff}}
+table{{border-collapse:collapse;width:100%;font-size:.9rem}} th{{text-align:left;border-bottom:2px solid #333;padding:.4rem}}
+td{{border-bottom:1px solid #e4e4e4;padding:.4rem;vertical-align:top;overflow-wrap:anywhere}}
+.gh td{{background:#f4f4f4;font-weight:600;padding-top:.7rem}} .n{{color:#666;font-weight:400}}
+.dot{{display:inline-block;width:.65rem;height:.65rem;border-radius:50%;margin-right:.4rem;background:#999}}
+.dot.owner{{background:#d33}} .dot.merge{{background:#2a8}} .dot.ready{{background:#d90}}
+.b{{display:inline-block;border-radius:4px;padding:0 .35rem;margin:1px 3px 1px 0;font-size:.78rem;color:#fff;background:#888;white-space:nowrap}}
+.b.ok{{background:#1f8a4c}} .b.fail{{background:#c62828}} .b.run{{background:#b8860b}}
+.miss{{color:#b00;font-size:.8rem}} .pv{{font-weight:600}} #live{{font-weight:600}}
+@media (max-width:760px){{thead{{display:none}} tr,td{{display:block}} td{{border:0;padding:.15rem .4rem}} tr{{border-bottom:1px solid #ddd;padding:.4rem 0}} .train td:first-child{{display:inline-block;font-weight:600}} .train td:nth-child(2){{display:inline}} .train td:empty{{display:none}}}}
+@media (prefers-color-scheme: dark){{body{{background:#111;color:#eee}} .sub,.n{{color:#aaa}} a{{color:#8bf}}
+ .gh td{{background:#222}} td{{border-color:#333}} th{{border-color:#ccc}} .chips button[aria-pressed=true]{{background:#eee;color:#111}} .miss{{color:#f88}}}}</style>
+{chrome[0]}</head><body>{chrome[1]}<main class="fa-board">
+<p><a href="../">← Main site</a> · <a href="../en/review/">Review page</a> · <a href="prs.json">data</a></p>
+<h1>Pull requests and previews</h1>
+<p class="sub"><span id="live">{len(rows)} open</span> · snapshot {e(generated[:16].replace("T", " "))} UTC{by_txt}.
+Stage, labels and titles refresh from GitHub when the page opens; check badges are from the snapshot.
+A preview is built when its pull request has the <code>preview</code> label.</p>
+{mm}
+<div class="tiles">{tiles}</div>
+<details id="filters" open><summary>Filters and sort <span id="nactive"></span></summary><div id="controls" class="controls"></div></details>
+<p class="sub" id="shown"></p>
+<table id="prs"><thead><tr><th style="width:42%">Pull request</th><th>Thread</th><th>Checks</th><th>Preview</th><th>Updated (UTC)</th></tr></thead>
+{"".join(body)}
+</table>
+<script src="dashboard.js" defer></script>
+</main></body></html>
+"""
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", required=True)
     ap.add_argument("--out", required=True, type=pathlib.Path)
     ap.add_argument("--retired", required=True, type=pathlib.Path)
+    ap.add_argument("--no-checks", action="store_true",
+                    help="skip the per-PR check-runs calls (one gh api call per ready PR)")
+    ap.add_argument("--by", default="",
+                    help="who generated the page, shown on it (e.g. the active merge manager's thread)")
+    ap.add_argument("--manager-session", default="",
+                    help="link to the active merge manager's session or thread; claims the board")
+    ap.add_argument("--manager-name", default="",
+                    help="name shown for the claim (defaults to --by)")
+    ap.add_argument("--active-since", default="",
+                    help="ISO time the merge manager became active (default: kept, or now on takeover)")
+    ap.add_argument("--train", type=pathlib.Path,
+                    help="merge train file (schemas/merge-train, qou-merge-train/v1); "
+                         "without it the train already on the board is kept")
     a = ap.parse_args()
 
     try:
@@ -92,7 +447,8 @@ def main() -> int:
         return 1
     slugs = sorted(e["name"] for e in listing if e.get("type") == "dir" and SLUG_OK.match(e["name"]))
 
-    open_by_slug = {slug_of(p["head"]["ref"]): p for p in pulls(a.repo, "open", 5)
+    all_open = pulls(a.repo, "open", 5)
+    open_by_slug = {slug_of(p["head"]["ref"]): p for p in all_open
                     if p["head"]["repo"] and p["head"]["repo"]["full_name"] == a.repo}
     # Closed PRs, most recently updated first: enough to cover any preview
     # still on gh-pages, since every close triggers this run.
@@ -140,6 +496,12 @@ def main() -> int:
             "commit": rec.get("commit", ""),
             "builtAt": rec.get("builtAt", ""),
         }
+        try:
+            st = gh(f"repos/{a.repo}/contents/branches/{slug}/staging.json?ref=gh-pages", raw=True)
+            if isinstance(st.get("newPages"), list):
+                node["newPages"] = len(st["newPages"])
+        except (RuntimeError, json.JSONDecodeError):
+            pass
         if pr:
             node["pr"] = pr["number"]
             node["title"] = pr.get("title", "")
@@ -148,38 +510,78 @@ def main() -> int:
 
     b = a.out / "branches"
     b.mkdir(parents=True, exist_ok=True)
-    (b / "index.jsonld").write_text(json.dumps({
-        "@context": {"prov": "http://www.w3.org/ns/prov#",
-                     "PreviewGraph": "https://litlfred.github.io/cat-harness/v0/ns/PreviewGraph"},
-        "@id": "./index.jsonld",
-        "@graph": live,
-    }, indent=2) + "\n", encoding="utf-8")
+    old = previous_board(a.repo)
+    rows = dashboard_rows(a.repo, all_open, live, with_checks=not a.no_checks, old=old)
+    generated = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    claim = manager_claim(old, a.manager_name or a.by, a.manager_session, a.active_since, generated)
+    train = (load_train(a.train, a.repo, {p["number"]: p for p in all_open}, generated)
+             if a.train else old.get("mergeTrain"))
 
-    e = html.escape
-    gh_url = f"https://github.com/{a.repo}"
-    rows = []
-    for n in live:
-        pr = f' · <a href="{gh_url}/pull/{n["pr"]}">PR #{n["pr"]}</a> {e(n.get("title", ""))}' if "pr" in n else ""
-        rows.append(f'<li><a class="btn" href="{e(n["slug"])}/">{e(n["branch"] or n["slug"])}</a>{pr}'
-                    f'<br><span class="sub"><code>{e(n["commit"][:7])}</code> · built {e(n["builtAt"][:16].replace("T", " "))} UTC</span></li>')
-    (b / "index.html").write_text(f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Staging previews</title>
-<link rel="alternate" type="application/ld+json" href="index.jsonld">
-<style>body{{font:1.05rem/1.5 system-ui,sans-serif;max-width:48rem;margin:1rem auto;padding:0 1rem}}
-li{{margin:.8rem 0;overflow-wrap:anywhere}} .btn{{display:inline-block;min-height:44px;line-height:44px;font-weight:600}}
-.sub{{font-size:.9em;color:#555}}
-@media (prefers-color-scheme: dark){{body{{background:#111;color:#eee}} .sub{{color:#aaa}} a{{color:#8bf}}}}</style>
-</head><body>
-<p><a href="../">← Main site</a> · <a href="../en/review/">Review page</a></p>
-<h1>Staging previews</h1>
-<p>{len(live)} live. A preview is built when its pull request has the <code>preview</code> label, and is removed when the pull request closes.</p>
-<ul>
-{chr(10).join(rows)}
-</ul>
-</body></html>
-""", encoding="utf-8")
+    # The claim goes on the graph document itself (not inside @graph, whose
+    # nodes are preview builds the review page reads): the board was
+    # generated by the active merge manager's refresh, an activity carried
+    # out by that agent since activeSince.
+    doc = {
+        "@context": {"prov": "http://www.w3.org/ns/prov#",
+                     "PreviewGraph": "https://litlfred.github.io/cat-harness/v0/ns/PreviewGraph",
+                     "MergeManager": "https://litlfred.github.io/cat-harness/v0/ns/MergeManager",
+                     "ns": "https://litlfred.github.io/cat-harness/v0/ns/",
+                     "MergeTrain": "ns:MergeTrain", "PullRequest": "ns:PullRequest",
+                     "entries": {"@id": "ns:trainEntries", "@container": "@list"},
+                     "position": "ns:trainPosition", "state": "ns:prState", "note": "ns:note",
+                     "kind": "ns:blockerKind",
+                     "dependsOn": {"@id": "ns:dependsOn", "@type": "@id"},
+                     "blockedBy": "ns:blockedBy"},
+        "@id": "./index.jsonld",
+        "prov:generatedAtTime": generated,  # equals the claim's lastRefresh on a manager run
+    }
+    if claim:
+        # PROV-O: startedAtTime belongs to an activity, not an agent, so the
+        # tenure is the activity and the session is the agent carrying it out.
+        doc["prov:wasGeneratedBy"] = {
+            "@type": ["prov:Activity", "MergeManager"],
+            "prov:label": "active merge manager",
+            "prov:startedAtTime": claim["activeSince"],
+            "prov:wasAssociatedWith": {
+                "@id": claim["session"],
+                "@type": "prov:SoftwareAgent",
+                "prov:label": claim.get("name") or "merge manager",
+            },
+        }
+    if train and train.get("entries"):
+        # The train as an ordered list of pull requests. dependsOn and
+        # blockedBy are the order constraints; position is the merge order.
+        doc["MergeTrain"] = {
+            "@type": "MergeTrain",
+            "prov:generatedAtTime": train["updatedAt"],
+            "note": train.get("note", ""),
+            "entries": {"@list": [{
+                "@id": t["url"],
+                "@type": "PullRequest",
+                "position": t["position"],
+                "prov:label": t["title"] or t["key"],
+                "state": t["state"],
+                "dependsOn": [{"@id": "https://github.com/" + d.replace("#", "/pull/")} for d in t["dependsOn"]],
+                "blockedBy": [{"kind": b["kind"], "note": b.get("note", "")} for b in t["blockers"]],
+            } for t in train["entries"]]},
+        }
+    doc["@graph"] = live
+    (b / "index.jsonld").write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
+    (b / "prs.json").write_text(json.dumps({
+        "$schema": "qou-pr-dashboard/v1",
+        "repo": a.repo,
+        "generatedAt": generated,
+        "generatedBy": a.by,
+        "checksIncluded": not a.no_checks,
+        "mergeManager": claim,
+        "mergeTrain": train,
+        "previews": {n["slug"]: {"commit": n["commit"], "builtAt": n["builtAt"],
+                                 "newPages": n.get("newPages")} for n in live},
+        "prs": rows,
+    }, indent=1) + "\n", encoding="utf-8")
+    js = pathlib.Path(__file__).with_name("preview-dashboard.js")
+    (b / "dashboard.js").write_text(js.read_text(encoding="utf-8"), encoding="utf-8")
+    (b / "index.html").write_text(dashboard_html(a.repo, rows, live, generated, a.by, claim, train, rail_chrome(a.repo)), encoding="utf-8")
 
     a.retired.write_text("".join(s + "\n" for s in retired), encoding="utf-8")
     print(f"preview-index: {len(live)} live, {len(retired)} retired: {' '.join(retired) or 'none'}")

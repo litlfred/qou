@@ -7,6 +7,7 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Algebra.Module.Pi
 import Mathlib.Algebra.GroupWithZero.Basic
 import Mathlib.Algebra.Ring.Basic
+import Mathlib.Data.Fintype.Basic
 
 set_option autoImplicit false
 

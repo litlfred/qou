@@ -22,11 +22,9 @@ This file names the resulting integer on two triangulations: `kappaZeroModel` on
 19-vertex genus-4 surface `Genus4.genus4`, and `kappaZeroBring` on Bring's 24-vertex,
 90-edge, 60-triangle surface `Bring.bring`. Both are `V − E + F = 2 − 2·4 = −6`, proved.
 
-What stays a citation, not a theorem: that `Bring.bring.Surf` is Bring's curve as a
-topological surface. `QOU.Brings.A5Action` proves that `A₅` acts on the triangulation with
-signature `(0; 2, 5, 5)`; that such a surface is Bring's curve (Riemann existence, and one class of
-`(2, 5, 5)` generating vectors under `Aut(A₅)`) is the named premise
-`BringCurveRealisesTriangulation`, which has no instance (bean `qou-mlo7`).
+`Bring.bring.Surf` is Bring's curve as a topological surface:
+`QOU.Brings.CurveChambers.bring_curve_homeo` gives a homeomorphism from it to every compact Riemann
+surface embedded in `ℙ⁴` with the equations `∑ zᵢ = ∑ zᵢ² = ∑ zᵢ³ = 0`.
 
 No `sorry`, no custom axiom, no empirical input.
 
@@ -42,24 +40,6 @@ open CategoryTheory Opposite TopologicalSpace
 namespace CentralExtension.Cech.TriSurface
 
 open CechGerbe
-
-/-- **Cited premise: the triangulation is Bring's curve.** `X` stands for the topological surface
-underlying Bring's curve; the class asserts that the realisation of the 24-vertex triangulation
-`Bring.bring` is homeomorphic to it.
-
-The supporting argument: `QOU.Brings.A5Action` proves by kernel computation that `A₅` acts on
-`Bring.bring`, preserving its oriented triangles, with signature `(0; 2, 5, 5)`. A compact
-Riemann surface with an `A₅`-action of that signature is determined by its generating vector
-(Riemann existence), and the generating vectors of type `(2, 5, 5)` in `A₅` form one class
-under `Aut(A₅) = S₅`, so the surface is Bring's curve. Those two steps are cited, not proved;
-no instance of this class is given.
-
--- Ref: [edge1978] W. L. Edge, Bring's curve, J. London Math. Soc. (2) 18 (1978)
--- Ref: [broughton1991] S. A. Broughton, Classifying finite group actions on surfaces of low
---   genus, J. Pure Appl. Algebra 69 (1991) -/
-class BringCurveRealisesTriangulation (X : Type*) [TopologicalSpace X] : Prop where
-  /-- The realisation of Bring's 24-vertex triangulation is homeomorphic to `X`. -/
-  homeo : Nonempty (Bring.bring.Surf ≃ₜ X)
 
 /-- `κ₀` on the genus-4 model: the degree of the Čech first Chern class of the tangent cocycle,
 i.e. of the obstruction to lifting it through `ℤ → ℝ → U(1)`. -/

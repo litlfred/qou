@@ -151,7 +151,7 @@ lemma id : IsPL 𝕜 (id : E → E) := by
 
 omit [IsStrictOrderedRing 𝕜] in
 lemma const (c : F) : IsPL 𝕜 (fun _ : E => c) := by
-  simpa using affine 𝕜 (AffineMap.const 𝕜 E c)
+  exact affine 𝕜 (AffineMap.const 𝕜 E c)
 
 omit [IsStrictOrderedRing 𝕜] in
 lemma fst : IsPL 𝕜 (Prod.fst : E × F → E) := by

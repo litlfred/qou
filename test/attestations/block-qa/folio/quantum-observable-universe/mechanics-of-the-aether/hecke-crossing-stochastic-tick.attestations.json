@@ -40,6 +40,22 @@
         "reviewed_tree": "a3a0d8215d8588240b124f719cc9bf0a9029b396",
         "evidence": "Statement and written proof read clause by clause against the Lean statements named in the block (main reference qou:QOU.FluidDynamics.HeckeStochasticTick.bond_quadratic) on 2026-12-27: same hypotheses (commutative ring, the listed units; ordered or field hypotheses only where the text says so) and same conclusions.",
         "notes": "Second cold reading by the session that wrote the restatement; not an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "88f2f0ed41ec",
+          "ts": "62b93200e27b",
+          "lean": "a3bb9eef01d4",
+          "lean_statement": "127b1a9b155b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e99540b4640a211e617ff50f2c31da4410bc376f",
+        "evidence": "The Lean reference names one theorem that states every part of the page; page, proof and Lean compared part by part"
       }
     ]
   }

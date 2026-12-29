@@ -203,4 +203,43 @@ theorem glue_sign_blind (ℓ : ZMod 60) (rev : Bool) (n : ZMod 30) :
   · simpa using (isotropic_neg_form_iff (qf ℓ) (diagFamily n)).trans
       ((isotropic_negY_iff ℓ n).symm.trans (isotropic_neg_form_iff (qf ℓ) _).symm)
 
+/-- **The hypercharge glue as a Witt class**, every item of `prop:hypercharge-glue-witt-class`.
+(1) For a unit `ℓ`, the diagonal `ℤ/6` is isotropic for some `n` iff `ℓ ≡ 1 (mod 12)`, and then iff
+`n = ±5`. (2) At `ℓ = 1`, `H^⊥` has 30 elements `k (0,0,12) + j (1,1,5)` and the form there is
+`2k²/5`; this form on `ℤ/5` is non-degenerate and anisotropic, and its double has a Lagrangian. (3)
+`Y ↦ -Y` is an additive involution and an isometry, reversal negates the form, and neither changes an
+isotropy condition. -/
+theorem hypercharge_glue_witt_class :
+    ((∀ n : ZMod 30, Function.Injective (diagFamily n)) ∧
+      ∀ ℓ : ZMod 60, IsUnit ℓ →
+        ((∃ n : ZMod 30, Isotropic (qf ℓ) (diagFamily n)) ↔ ℓ.val % 12 = 1) ∧
+        (ℓ.val % 12 = 1 → ∀ n : ZMod 30, Isotropic (qf ℓ) (diagFamily n) ↔ n = 5 ∨ n = -5)) ∧
+    (perp.card = 30 ∧
+      (∀ x : G, x ∈ perp ↔
+        ∃ k : Fin 5, ∃ j : Fin 6, x = (k : ℕ) • ((0, 0, 12) : G) + diagFamily 5 j) ∧
+      (∀ (k : Fin 5) (j : Fin 6), qf 1 ((k : ℕ) • ((0, 0, 12) : G) + diagFamily 5 j) =
+        12 * ((qSU5 (k : ℕ)).val : ZMod 60)) ∧
+      (∀ k, (∀ l, bil qSU5 k l = 0) → k = 0) ∧ (∀ k, qSU5 k = 0 → k = 0) ∧
+      Isotropic (fun x : ZMod 5 × ZMod 5 => qSU5 x.1 + qSU5 x.2)
+        (fun k : ZMod 5 => k • ((1, 2) : ZMod 5 × ZMod 5)) ∧
+      Function.Injective (fun k : ZMod 5 => k • ((1, 2) : ZMod 5 × ZMod 5))) ∧
+    (∀ x y : G, negY (x + y) = negY x + negY y) ∧ (∀ x : G, negY (negY x) = x) ∧
+    ∀ ℓ : ZMod 60, (∀ x : G, qf ℓ (negY x) = qf ℓ x) ∧
+      (∀ x y : G, bil (qf ℓ) (negY x) (negY y) = bil (qf ℓ) x y) ∧
+      (∀ {ι : Type*} (h : ι → G), (Isotropic (qf ℓ) (negY ∘ h) ↔ Isotropic (qf ℓ) h) ∧
+        (Isotropic (fun x => -qf ℓ x) h ↔ Isotropic (qf ℓ) h)) ∧
+      ∀ n : ZMod 30, Isotropic (qf ℓ) (diagFamily (-n)) ↔ Isotropic (qf ℓ) (diagFamily n) := by
+  have hadd : ∀ x y : G, negY (x + y) = negY x + negY y := fun x y => by
+    simp only [negY, Prod.fst_add, Prod.snd_add, neg_add, Prod.mk_add_mk]
+  have hlev : ∀ ℓ : ZMod 60, IsUnit ℓ →
+      (ℓ.val % 12 = 1 ↔ ℓ = 1 ∨ ℓ = 13 ∨ ℓ = 37 ∨ ℓ = 49) := by decide +kernel
+  refine ⟨⟨diagFamily_injective, fun ℓ hℓ => ⟨(glue_exists_iff_level ℓ hℓ).trans (hlev ℓ hℓ).symm,
+    fun h => glue_iff_of_level ℓ ((hlev ℓ hℓ).1 h)⟩⟩, ⟨perp_card, perp_eq_span, fun k j => ?_,
+    qSU5_nondegenerate, by decide, su5_witt_order_two⟩, hadd, fun x => ?_, fun ℓ =>
+    ⟨negY_isometry ℓ, fun x y => ?_, fun h => ⟨isotropic_comp_iff _ _ (negY_isometry ℓ) h,
+      isotropic_neg_form_iff _ h⟩, isotropic_negY_iff ℓ⟩⟩
+  · rw [quotient_form]; revert k; decide
+  · simp only [negY, neg_neg]
+  · simp only [bil, ← hadd, negY_isometry]
+
 end QOU.StandardModel.HyperchargeWitt

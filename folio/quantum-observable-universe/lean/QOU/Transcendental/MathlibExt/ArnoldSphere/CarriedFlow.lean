@@ -1,6 +1,9 @@
 import QOU.Transcendental.MathlibExt.ArnoldSphere.SphereFlow
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # A flow on a closed 3-manifold, carried to `S³`
 

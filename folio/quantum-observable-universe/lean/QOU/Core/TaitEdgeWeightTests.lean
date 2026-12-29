@@ -71,7 +71,7 @@ theorem labels_spec (n : ℕ) (es : List (ℕ × ℕ)) (hes : ∀ p ∈ es, p.1 
     have hl : labels n (es ++ [p]) = merge (labels n es) p := by simp [labels]
     have hmono : ∀ i j : Fin n, Relation.EqvGen (fun u v : Fin n => ((u : ℕ), (v : ℕ)) ∈ es) i j →
         Relation.EqvGen (fun u v : Fin n => ((u : ℕ), (v : ℕ)) ∈ es ++ [p]) i j :=
-      fun i j => Relation.EqvGen.mono fun _ _ h => by simp [h]
+      fun i j hij => Relation.EqvGen.mono (fun _ _ h => by simp [h]) i j hij
     have hnew : Relation.EqvGen (fun u v : Fin n => ((u : ℕ), (v : ℕ)) ∈ es ++ [p])
         ⟨p.1, ha⟩ ⟨p.2, hb⟩ := .rel _ _ (by simp)
     refine ⟨by rw [hl, merge_length, hlen], fun i j => ?_⟩

@@ -59,7 +59,7 @@ theorem mean_rung (j m : Fin K) (hjm : (κ m).source ⊆ chartCBall (l j) (ρ j)
     (hm2.const_add _).const_mul _, ?_, fun v hv => ?_⟩
   · rw [lintegral_const_mul _ (hm2.const_add _), lintegral_add_left measurable_const,
       lintegral_const, measure_univ, mul_one, mul_assoc]
-    refine mul_le_mul_left' ?_ _
+    refine mul_le_mul_right ?_ _
     have h3 : ∫⁻ v, rungB (κ m) r a q (coo (κ m) (ρ' m) (v m)) ∂(ranV ν x δ) ≤
         D * (C' * swing (κ m) r a q) := by
       have hm3 : Measurable fun y : M => rungB (κ m) r a q (coo (κ m) (ρ' m) y) :=
@@ -72,12 +72,12 @@ theorem mean_rung (j m : Fin K) (hjm : (κ m).source ⊆ chartCBall (l j) (ρ j)
             lintegral_mono' (h2 _ (rand_ball x δ m _ _ (N.κb m)) r hr') le_rfl
         _ = D * ∫⁻ z in Metric.closedBall 0 r, rungB (κ m) r a q z := by
             rw [lintegral_smul_measure, smul_eq_mul]
-        _ ≤ _ := mul_le_mul_left' hB _
+        _ ≤ _ := mul_le_mul_right hB _
     calc ENNReal.ofReal A + _ ≤ ENNReal.ofReal A + D * (C' * swing (κ m) r a q) :=
           add_le_add le_rfl h3
       _ ≤ (ENNReal.ofReal A + D * C') + (ENNReal.ofReal A + D * C') * swing (κ m) r a q := by
           refine add_le_add le_self_add ?_
-          rw [← mul_assoc]; exact mul_le_mul_right' le_add_self _
+          rw [← mul_assoc]; exact mul_le_mul_left le_add_self _
       _ = _ := by ring
   · have h3 := N.κb m (hv m)
     beta_reduce

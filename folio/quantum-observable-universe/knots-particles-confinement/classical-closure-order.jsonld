@@ -28,7 +28,7 @@
     "classical-limit",
     "twist-cost"
   ],
-  "leanRef": "qou:QOU.ClassicalClosureOrder.markov_pow_eq_one_iff",
+  "leanRef": "qou:QOU.ClassicalClosureOrder.classical_closure_order_every_item",
   "text": "classical-closure-order.md",
   "provenance": "authored"
 }

@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Matrix.Block
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Logarithmic derivatives of units, and triangular changes of variables
@@ -72,7 +73,7 @@ lemma logJac_single {n p : Type*} [Fintype p] [DecidableEq p] (d : p → Derivat
 lemma toMatrix'_eq_single {n p : Type*} [Fintype p] [DecidableEq p] (f : (p → A) →ₗ[A] n → A)
     (i : n) (j : p) : LinearMap.toMatrix' f i j = f (Pi.single j 1) i := by
   rw [LinearMap.toMatrix'_apply]
-  exact congrArg (fun v => f v i) (funext fun l => (Pi.single_apply j 1 l).symm)
+  (try exact congrArg (fun v => f v i) (funext fun l => (Pi.single_apply j 1 l).symm))
 
 variable {m : Type*} [Fintype m] [DecidableEq m] [LinearOrder m]
 

@@ -1,4 +1,5 @@
 {
+ "scriptFile": "all_bonds_test.py",
  "case": "deuteron all 9 bonds",
  "bonds": [
   [

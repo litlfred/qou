@@ -256,7 +256,7 @@ theorem liftS3_conj_cartan (σ : Perm (Fin 3)) (θ : Fin 3 → ℚ) :
   · simp [hk]
   · have h2 := two_le_idx (σ⁻¹ (inv k).1) (inv k).2
     have h3 : ∀ a p, ¬ (idx a p).val < 2 := fun a p => by have := two_le_idx a p; omega
-    simp only [hk, if_false, inv_idx, h3, inv_inv, Perm.apply_inv_self]
+    simp only [hk, if_false, inv_idx, h3, inv_inv, Equiv.Perm.coe_inv, Equiv.apply_symm_apply]
     have hs : sgnQ σ * sgnQ σ⁻¹ = 1 := by rw [← sgnQ_mul, mul_inv_cancel]; simp [sgnQ]
     split_ifs
     · linear_combination (-θ (σ⁻¹ (inv k).1) * x (idx (inv k).1 1)) * hs

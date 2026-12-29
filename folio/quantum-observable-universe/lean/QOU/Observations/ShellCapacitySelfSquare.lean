@@ -1,3 +1,4 @@
+import HeckeTemperleyLieb.QIntPolyBasic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -17,7 +18,7 @@ sub-shell multiplicity `2ℓ+1`, so the categorical self-square reduces to the
 elementary identity `∑_{ℓ<n} (2ℓ+1) = n²` (sum of the first `n` odd numbers),
 doubled by the spin factor `2`.  The file also proves the full `q`-deformed
 self-square in denominator-free form over any commutative ring
-(`qIntCleared_self_square`, bundled in `shell_capacity_q_self_square`), of which
+(`qIntPoly_self_square`, bundled in `shell_capacity_q_self_square`), of which
 the `q = 1` integer specialisation, on which the periodic-table shell capacities
 `[2, 8, 18, 32]` rest, is the value at `x = 1`.
 
@@ -33,6 +34,8 @@ formalised as an accepted input.
 -/
 
 namespace QOU.Molecular
+
+open QOU.Mass.QHookDimensionBalanced (qIntPoly qIntPoly_succ qIntPoly_add qIntPoly_at_one one_sub_mul_qIntPoly)
 
 /-- **Orbital count of principal shell `n` is `n²`.**  The number of orbital
     sub-states in shell `n` is the sum of the sub-shell multiplicities `2ℓ+1`
@@ -65,58 +68,26 @@ Write `x = q²` and `S x m = ∑_{j<m} x^j`, so that `q^{m-1} [m]_q = S x m`. Mu
 division and no inverse of `q`. At `x = 1` every `S x m` is `m`, which is
 `orbital_n_squared`. -/
 
-/-- The cleared `q`-integer `S x m = 1 + x + ⋯ + x^{m-1}` (`= q^{m-1}[m]_q` at `x = q²`). -/
-def qIntCleared {R : Type*} [CommRing R] (x : R) (m : ℕ) : R :=
-  ∑ j ∈ Finset.range m, x ^ j
-
-/-- `S x (m + 1) = S x m + x^m`. -/
-theorem qIntCleared_succ {R : Type*} [CommRing R] (x : R) (m : ℕ) :
-    qIntCleared x (m + 1) = qIntCleared x m + x ^ m := by
-  simp only [qIntCleared, Finset.sum_range_succ]
-
-/-- `(1 - x) · S x m = 1 - x^m`: the telescoping that replaces division by `q - q⁻¹`. -/
-theorem one_sub_mul_qIntCleared {R : Type*} [CommRing R] (x : R) (m : ℕ) :
-    (1 - x) * qIntCleared x m = 1 - x ^ m := by
-  induction m with
-  | zero => simp [qIntCleared]
-  | succ k ih =>
-    rw [qIntCleared_succ, mul_add, ih]
-    ring
-
-/-- `S x (a + b) = S x a + x^a · S x b`. -/
-theorem qIntCleared_add {R : Type*} [CommRing R] (x : R) (a b : ℕ) :
-    qIntCleared x (a + b) = qIntCleared x a + x ^ a * qIntCleared x b := by
-  induction b with
-  | zero => simp [qIntCleared]
-  | succ k ih =>
-    rw [← add_assoc, qIntCleared_succ, ih, qIntCleared_succ]
-    ring
-
 /-- **The `q`-Clebsch–Gordan self-square, cleared of denominators.** For every `x` in a
 commutative ring, `(S x n)² = ∑_{ℓ<n} x^{n-1-ℓ} · S x (2ℓ+1)`. At `x = q²` this is
 `q^{2(n-1)}` times `[n]_q² = ∑_{ℓ<n} [2ℓ+1]_q`. -/
-theorem qIntCleared_self_square {R : Type*} [CommRing R] (x : R) (n : ℕ) :
-    qIntCleared x n ^ 2 =
-      ∑ l ∈ Finset.range n, x ^ (n - 1 - l) * qIntCleared x (2 * l + 1) := by
+theorem qIntPoly_self_square {R : Type*} [CommRing R] (x : R) (n : ℕ) :
+    qIntPoly x n ^ 2 =
+      ∑ l ∈ Finset.range n, x ^ (n - 1 - l) * qIntPoly x (2 * l + 1) := by
   induction n with
-  | zero => simp [qIntCleared]
+  | zero => simp [qIntPoly]
   | succ k ih =>
     rw [Finset.sum_range_succ]
-    have hshift : ∑ l ∈ Finset.range k, x ^ (k + 1 - 1 - l) * qIntCleared x (2 * l + 1)
-        = x * ∑ l ∈ Finset.range k, x ^ (k - 1 - l) * qIntCleared x (2 * l + 1) := by
+    have hshift : ∑ l ∈ Finset.range k, x ^ (k + 1 - 1 - l) * qIntPoly x (2 * l + 1)
+        = x * ∑ l ∈ Finset.range k, x ^ (k - 1 - l) * qIntPoly x (2 * l + 1) := by
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun l hl => ?_
       have hlk : l < k := Finset.mem_range.mp hl
       rw [show k + 1 - 1 - l = (k - 1 - l) + 1 by omega, pow_succ]
       ring
     rw [hshift, ← ih, show k + 1 - 1 - k = 0 by omega, pow_zero, one_mul,
-      show 2 * k + 1 = k + (k + 1) by ring, qIntCleared_add x k (k + 1), qIntCleared_succ x k]
-    linear_combination (qIntCleared x k) * one_sub_mul_qIntCleared x k
-
-/-- At `x = 1` the cleared `q`-integer is `m`, so the self-square specialises to the
-orbital count `orbital_n_squared`. -/
-theorem qIntCleared_one {R : Type*} [CommRing R] (m : ℕ) : qIntCleared (1 : R) m = m := by
-  simp [qIntCleared]
+      show 2 * k + 1 = k + (k + 1) by ring, qIntPoly_add x k (k + 1), qIntPoly_succ x k]
+    linear_combination (qIntPoly x k) * one_sub_mul_qIntPoly x k
 
 /-- **`prop:shell-capacity-self-square`, bundled.** The orbital count `n²`, the capacity
 `2n²`, and the `q`-Clebsch–Gordan self-square in cleared form for every `x` of every
@@ -125,10 +96,10 @@ are the `q → 1` values of the third. -/
 theorem shell_capacity_q_self_square (n : ℕ) :
     (∑ l ∈ Finset.range n, (2 * l + 1) = n ^ 2)
       ∧ (∑ l ∈ Finset.range n, 2 * (2 * l + 1) = 2 * n ^ 2)
-      ∧ (∀ (R : Type) [CommRing R] (x : R), qIntCleared x n ^ 2 =
-          ∑ l ∈ Finset.range n, x ^ (n - 1 - l) * qIntCleared x (2 * l + 1))
-      ∧ (∀ (R : Type) [CommRing R] (m : ℕ), qIntCleared (1 : R) m = m) :=
+      ∧ (∀ (R : Type) [CommRing R] (x : R), qIntPoly x n ^ 2 =
+          ∑ l ∈ Finset.range n, x ^ (n - 1 - l) * qIntPoly x (2 * l + 1))
+      ∧ (∀ (R : Type) [CommRing R] (m : ℕ), qIntPoly (1 : R) m = m) :=
   ⟨orbital_n_squared n, shell_capacity_self_square n,
-    fun _ _ x => qIntCleared_self_square x n, fun _ _ m => qIntCleared_one m⟩
+    fun _ _ x => qIntPoly_self_square x n, fun _ _ m => qIntPoly_at_one m⟩
 
 end QOU.Molecular

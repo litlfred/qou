@@ -42,7 +42,7 @@ theorem hasDerivAt_tetAngle₂_ray (hφ0 : 0 < φ) (hφ1 : φ < π) (hr : 0 < r)
   -- take `-Im`
   have him : HasDerivAt (fun s : ℝ => (Complex.log (1 - ray φ s)).im)
       ((-Complex.exp ((φ : ℂ) * Complex.I) * (1 - ray φ r)⁻¹).im) r := by
-    simpa [Function.comp, mul_comm] using
+    simpa [Function.comp_def, mul_comm, Complex.imCLM_apply] using
       Complex.imCLM.hasFDerivAt.comp_hasDerivAt r hlog
   -- the two descriptions of `θ₂` agree on a NEIGHBOURHOOD of `r` (namely `Ioi 0`),
   -- which is all `HasDerivAt` needs — they do not agree globally

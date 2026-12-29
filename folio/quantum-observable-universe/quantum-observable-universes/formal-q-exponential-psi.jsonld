@@ -27,7 +27,7 @@
     "formal-power-series",
     "q-pochhammer"
   ],
-  "leanRef": "qou:QCalculus.QExponential.eq_const_mul_psi",
+  "leanRef": "qou:QCalculus.QExponential.formal_q_exponential_psi",
   "text": "formal-q-exponential-psi.md",
   "provenance": "authored"
 }

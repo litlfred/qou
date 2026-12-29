@@ -21,6 +21,7 @@ set_compute_dps()
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import certify_c54_levels as L  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 CACHE = HERE / "c54-levels.json"
 WIT = HERE / "h2plus-certified-c54.witness.json"
@@ -75,8 +76,8 @@ def assemble():
                           {"name": "exploratory_corrected_values_inside", "passed": all(inside.values())}]}
     out["allPassed"] = all(a["passed"] for a in out["assertions"])
     WIT.write_text(json.dumps(q0_stamped(out, "independent",
-        reason="reads no value of q0: certified H2+ relativistic/nonadiabatic residual cut in atomic units"), indent=2) + "\n")
-    print(json.dumps(out, indent=1))
+        reason="reads no value of q0: certified H2+ relativistic/nonadiabatic residual cut in atomic units"), indent=2, default=_mpf_strict_json_default) + "\n")
+    print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 
 
 if __name__ == "__main__":
@@ -90,7 +91,7 @@ if __name__ == "__main__":
             fcntl.flock(lk, fcntl.LOCK_EX)
             tab = json.loads(CACHE.read_text()) if CACHE.exists() else {}
             tab[N] = row
-            CACHE.write_text(json.dumps(tab, indent=1) + "\n")
+            CACHE.write_text(json.dumps(tab, indent=1, default=_mpf_strict_json_default) + "\n")
         print(N, row["seconds"], flush=True)
     else:
         assemble()

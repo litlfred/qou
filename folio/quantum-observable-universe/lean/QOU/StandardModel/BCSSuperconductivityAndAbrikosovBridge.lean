@@ -40,13 +40,6 @@ private lemma sq_lt_sq_of_pos {K : Type*} [CommRing K] [LinearOrder K] [IsStrict
   have hp : 0 < (b - a) * (b + a) := mul_pos (by linarith) (by linarith)
   linarith
 
-private lemma lt_of_sq_lt_sq_pos {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-    {a b : K} (ha : 0 < a) (hb : 0 < b) (hsq : a ^ 2 < b ^ 2) : a < b := by
-  have hdiff : (b - a) * (b + a) = b ^ 2 - a ^ 2 := by ring
-  have hsum : 0 < b + a := by linarith
-  have hpos : 0 < b - a := pos_of_mul_pos_left (by linarith : 0 < (b - a) * (b + a)) (le_of_lt hsum)
-  linarith
-
 private lemma eq_of_sq_eq_sq_pos {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {a b : K} (ha : 0 < a) (hb : 0 < b) (hsq : a ^ 2 = b ^ 2) : a = b := by
   have hmul : (a - b) * (a + b) = 0 := by linear_combination hsq
@@ -125,7 +118,7 @@ theorem gl_bogomolnyi_type_i_strict_criterion {K : Type*} [CommRing K] [LinearOr
   have hHc2_sq : Hc2 ^ 2 < Hc ^ 2 := by
     have hgap : 0 < (1 - 2 * kappa ^ 2) * Hc ^ 2 := mul_pos (by linarith) (by positivity)
     linarith
-  exact lt_of_sq_lt_sq_pos hHc2 hHc hHc2_sq
+  exact lt_of_pow_lt_pow_left₀ 2 hHc.le hHc2_sq
 
 /-- Theorem 7: Exact Bogomol'nyi self-dual threshold (`2 κ² = 1 ⟹ H_c2 = H_c`). -/
 theorem gl_bogomolnyi_self_dual_criticality {K : Type*} [CommRing K] [LinearOrder K]
@@ -145,7 +138,7 @@ theorem gl_bogomolnyi_type_ii_strict_criterion {K : Type*} [CommRing K] [LinearO
   have hHc2_sq : Hc ^ 2 < Hc2 ^ 2 := by
     have hgap : 0 < (2 * kappa ^ 2 - 1) * Hc ^ 2 := mul_pos (by linarith) (by positivity)
     linarith
-  exact lt_of_sq_lt_sq_pos hHc hHc2 hHc2_sq
+  exact lt_of_pow_lt_pow_left₀ 2 hHc2.le hHc2_sq
 
 /-- Theorem 9: Type-I converse (`H_c2 < H_c ⟹ 2 κ² < 1`). -/
 theorem gl_bogomolnyi_type_i_converse {K : Type*} [CommRing K] [LinearOrder K]
@@ -227,8 +220,8 @@ theorem abrikosov_triangular_vs_square_spacing_4_to_3 {K : Type*} [CommRing K] [
   have h2lt : asq ^ 2 < atri ^ 2 := by
     have h4eq1 : (asq ^ 2) ^ 2 = asq ^ 4 := by ring
     have h4eq2 : (atri ^ 2) ^ 2 = atri ^ 4 := by ring
-    exact lt_of_sq_lt_sq_pos (by positivity) (by positivity) (by linarith)
-  exact ⟨hrat, lt_of_sq_lt_sq_pos hasq hatri h2lt⟩
+    exact lt_of_pow_lt_pow_left₀ 2 (by positivity) (by linarith)
+  exact ⟨hrat, lt_of_pow_lt_pow_left₀ 2 hatri.le h2lt⟩
 
 /-- Theorem 15: Abrikosov triangular-lattice ground-state free-energy selection: in Type-II (`1 < 2 κ²`),
 `β_△ < β_□` strictly increases condensation energy gain `|ΔF_□| < |ΔF_△|` (strictly lowers free energy!). -/

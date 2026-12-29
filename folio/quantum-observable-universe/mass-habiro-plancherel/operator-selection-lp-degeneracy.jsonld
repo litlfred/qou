@@ -14,12 +14,10 @@
   "kind": "remark",
   "title": "The operator-selection program: degeneracy, strong duality and complementary slackness",
   "uses": [
+    "papers/quantum-observable-universe/blocks/thm-lp-duality-ordered-ring",
     "papers/quantum-observable-universe/blocks/prop-operator-selection-lp"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-operator-selection-lp",
-  "cites": [
-    "references/schrijver1986theory"
-  ],
   "tags": [
     "linear-programming",
     "lp-duality",

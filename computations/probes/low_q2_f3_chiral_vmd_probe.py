@@ -163,7 +163,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     pi_a = flint.arb.pi()
 
     q0_a = flint.arb(fmt(q0_mp, WORK_DPS))
-    alpha_a = one_a / flint.arb(sc["alpha_em_inv_form_b"])
+    alpha_a = one_a / flint.arb(sc["alpha_em_inv_form_c_bloch_b3"])
     alpha_s_mp_a = flint.arb(sc["alpha_s_2loop_at_mp"])
     lam_reeb_a = flint.arb(sc["Lambda_D_Reeb_GeV"])
     mp_gev_a = lam_reeb_a * q0_a

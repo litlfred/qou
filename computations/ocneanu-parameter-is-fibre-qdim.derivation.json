@@ -1,0 +1,38 @@
+{
+  "target": "Σ_{λ ⊢ n} f^λ · s_λ(1, q, …, q^{N−1}) = (1 + q + … + q^{N−1})^n",
+  "target_value": "Σ_λ f^λ s_λ(1, q, …, q^{N−1}) = [N]_q^n with [N]_q = 1 + q + … + q^{N−1}",
+  "target_tolerance": 0.0,
+  "description": "Chain for the symmetric-function identity the producer checks in exact Fraction arithmetic. It is the expansion p₁ⁿ = Σ_λ f^λ s_λ under the principal specialisation; the producer calls it 'dual Cauchy', which is a misnomer. [N]_q here is the unsymmetrised q-integer. Not covered by this chain: the producer's reading that the Ocneanu parameter N is the fibre's quantum dimension and that the Descartes condition fixes N = 2 (the producer itself states the Descartes condition is an input, not derived). The producer checks the identity only at five rational q for n ≤ 5, N ≤ 4; it holds identically by the cited theorem.",
+  "steps": [
+    {
+      "name": "p₁ⁿ in the Schur basis",
+      "operation": "p₁ⁿ = Σ_{λ ⊢ n} f^λ s_λ, where f^λ = χ^λ(1) is the number of standard tableaux; this is the Frobenius character formula at the identity class (equivalently Schur–Weyl duality for V^{⊗n}).",
+      "inputs": ["Schur", "Wedderburn"],
+      "output_name": "p1_power",
+      "output_value": "p₁ⁿ = Σ_λ f^λ s_λ",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "macdonald1995"
+    },
+    {
+      "name": "Principal specialisation",
+      "operation": "Evaluate at (x₁, …, x_N) = (1, q, …, q^{N−1}), x_k = 0 for k > N: p₁ becomes 1 + q + … + q^{N−1}, so Σ_λ f^λ s_λ(1, q, …, q^{N−1}) = (1 + q + … + q^{N−1})ⁿ; at q = 1 this is the dimension count Σ_λ f^λ dim V_λ = Nⁿ.",
+      "inputs": ["p1_power"],
+      "output_name": "specialised",
+      "output_value": "Σ_λ f^λ s_λ(1, …, q^{N−1}) = [N]_qⁿ",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "macdonald1995"
+    },
+    {
+      "name": "Exact checks",
+      "operation": "C1: the identity for n = 1..5, N = 2..4 at q ∈ {2, 3, 5/2, 11/10, 7/5}; C2: Σ (f^λ)² = n! from the hook-length formula; C3: the q = 1 shadow Σ f^λ dim V_λ = Nⁿ. Exact Fraction arithmetic.",
+      "inputs": ["specialised"],
+      "output_name": "checked",
+      "output_value": "all checks pass",
+      "trust_basis": "script-cited",
+      "jet_order": 0,
+      "notes": "script: computations/ocneanu_parameter_is_fibre_qdim.py; witness ocneanu-parameter-is-fibre-qdim.witness.json"
+    }
+  ]
+}

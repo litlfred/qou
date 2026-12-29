@@ -23,6 +23,38 @@
         },
         "reviewed_tree": "295dd5c4927ee27b9f4b7a9f3f7524a28bd8fdae",
         "evidence": "Independent agent review (thread Drain work items on epics, 2026-12-25) checked each part of the statement and each proof step against the Lean declaration named in lean.ref and the per-part declarations in the authorNotes; findings applied before this verdict."
+      },
+      {
+        "field_hash": {
+          "md": "4272ea9eaf10",
+          "ts": "192199b14cb3",
+          "lean": "fa771b8ba191",
+          "lean_statement": "6250d0090467"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:voice-restale-review-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "da0aaa013f86d701cf99c852e8a0730aaa89babc",
+        "evidence": "Re-review after a voice-only edit: the diff against the md that earned the previous agent pass changes only 'we' to impersonal wording (one to three phrases, none inside math); statement, proof steps and the Lean are unchanged, so the earlier agreement verdict still holds."
+      },
+      {
+        "field_hash": {
+          "md": "4272ea9eaf10",
+          "ts": "b1172aef8a77",
+          "lean": "a22b7f4fb6b6",
+          "lean_statement": "e38705c82183"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1912f6bb7d20f6f5f227ff99ad5309339f880201",
+        "evidence": "The named Lean theorem states every item of the block, with the page's hypotheses; compiled in this checkout; axioms propext, Classical.choice, Quot.sound at most (issue #21134)"
       }
     ]
   }

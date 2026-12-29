@@ -26,7 +26,7 @@ WHAT THE CONVOLUTION IS, from the corpus rather than from inference:
 
 On characters the Delta_q-mate is the tensor product of Specht modules, i.e.
 **Littlewood-Richardson fusion** — the same operation
-`conj:diagrammatic-double-magic-lr-fusion` conjectures is *rigid*
+`diagrammatic-double-magic-lr-fusion` (retired; record docs/audits/2026-10-11-retired-label-records.md §E) conjectures is *rigid*
 (multiplicity one, single self-conjugate nu) at doubly-magic (Z, N). The
 convolution and the magic-number conjecture are therefore the same object
 viewed from two sides, which is why stamping it here is worth doing.

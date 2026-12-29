@@ -27,10 +27,10 @@ Proof (assembled from the `TraceNilpotent` core):
 3. Nondegeneracy forces `x = 0`, so `Ring.jacobson A = ⊥`, i.e. `A` is
    semisimple (`isSemisimpleRing_iff_jacobson`).
 
-This discharges the *abstract* half of the criterion.  Instantiating it
-at the Iwahori–Hecke algebra with its Markov trace, and identifying
-nondegeneracy with `[n]_q! ≠ 0` (bricks `qou-t2ot`/`qou-8irr`), turns
-the cited `WenzlCriterion` class into a theorem.
+In characteristic `0` and for `q ≠ 0`, the regular trace form of the Iwahori–Hecke
+algebra `H_n(q)` is nondegenerate exactly when `[n]_q! ≠ 0`, which would give Wenzl's
+criterion there. The criterion in every characteristic is proved in
+`BraidKnotOctonion.HeckeSemisimpleCriterion`.
 -/
 
 namespace MathlibExt

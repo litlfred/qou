@@ -9,7 +9,7 @@ import QOU.Transcendental.MathlibExt.FaddeevIntegral.ExpNegIntegralInv
 import QOU.Transcendental.MathlibExt.FaddeevIntegral.ExistsLineBelow
 import QOU.Transcendental.MathlibExt.QPochhammerTheta.Reflection
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometricConnection.PochInfNeZeroOf
-import Mathlib.Analysis.NormedSpace.Connected
+import Mathlib.Analysis.Normed.Module.Connected
 
 set_option autoImplicit false
 

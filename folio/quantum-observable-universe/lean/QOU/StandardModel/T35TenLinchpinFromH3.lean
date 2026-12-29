@@ -5,6 +5,7 @@ import Mathlib.Data.Matrix.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic
 import HeckeTemperleyLieb.QIntegerCanonical
+import MathlibExt.QStep
 
 /-!
 # The `[10]_q` linchpin of `T(3,5)`, from the actual `H₃(q)` representations
@@ -36,6 +37,8 @@ open half of `qou-15sj`.  No measured value enters this file.
 -/
 
 namespace QOU.AlphaEM.T35Linchpin
+
+open QStep (qIntSym)
 
 open Matrix
 
@@ -109,42 +112,14 @@ theorem sym_char_T35 (q : K) : (q * q) ^ 5 = q ^ 10 := by ring
 theorem ext_char_T35 (q : K) : ((-ri q) * (-ri q)) ^ 5 = ri (q ^ 10) := by
   rw [neg_mul_neg, ← pow_two, ← pow_mul, Ring.inverse_pow]
 
-/-- `[n]_q = q^{n−1} + q^{n−3} + ⋯ + q^{1−n}`, written as a sum over `k < n`. -/
-noncomputable def qIntBal (n : ℕ) (q : K) : K := ∑ k ∈ Finset.range n, q ^ k * (ri q) ^ (n - 1 - k)
-
-/-- Telescoping identity `(q − q⁻¹) · qInt n q = qⁿ − q⁻ⁿ` for every `n : ℕ`. -/
+/-- Telescoping identity `(q − q⁻¹) · [n]_q = qⁿ − q⁻ⁿ` for every `n : ℕ`. -/
 theorem sub_inv_mul_qInt (n : ℕ) (q : K) :
-    (q - ri q) * qIntBal n q = q ^ n - ri q ^ n := by
-  induction n with
-  | zero => simp [qIntBal]
-  | succ m ih =>
-    rcases m with _ | m
-    · simp [qIntBal]
-    · have hstep : qIntBal (m + 2) q = ri q * qIntBal (m + 1) q + q ^ (m + 1) := by
-        unfold qIntBal
-        rw [Finset.sum_range_succ, Finset.mul_sum]
-        have hzero : m + 2 - 1 - (m + 1) = 0 := by omega
-        rw [hzero, pow_zero, mul_one]
-        congr 1
-        refine Finset.sum_congr rfl fun k hk => ?_
-        have hkm : k ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
-        have hexp : m + 2 - 1 - k = (m - k) + 1 := by omega
-        have hexp2 : m + 1 - 1 - k = m - k := by omega
-        rw [hexp, hexp2, pow_succ]
-        ring
-      calc
-        (q - ri q) * qIntBal (m + 2) q
-            = ri q * ((q - ri q) * qIntBal (m + 1) q) + (q - ri q) * q ^ (m + 1) := by
-              rw [hstep]; ring
-        _ = ri q * (q ^ (m + 1) - ri q ^ (m + 1)) + (q - ri q) * q ^ (m + 1) := by
-              rw [ih]
-        _ = q * q ^ (m + 1) - ri q * ri q ^ (m + 1) := by ring
-        _ = q ^ (m + 2) - ri q ^ (m + 2) := by
-              rw [pow_succ' q (m + 1), pow_succ' (ri q) (m + 1)]
+    (q - ri q) * qIntSym q (ri q) n = q ^ n - ri q ^ n := by
+  rw [mul_comm]; exact QStep.qIntSym_mul_stepTwo q (ri q) n
 
 /-- `(q − q⁻¹)·[10]_q = q¹⁰ − q⁻¹⁰`. -/
 theorem binomial_eq_qInt_ten (q : K) :
-    (q - ri q) * qIntBal 10 q = q ^ 10 - ri (q ^ 10) := by
+    (q - ri q) * qIntSym q (ri q) 10 = q ^ 10 - ri (q ^ 10) := by
   rw [sub_inv_mul_qInt 10 q, Ring.inverse_pow]
 
 end Hecke
@@ -154,9 +129,9 @@ section FieldBridge
 variable {K : Type*} [Field K]
 
 /-- **Bridge to the canonical balanced bracket** (`qou-qint`): off the singular locus
-`q - q⁻¹ = 0`, the homogeneous sum `qInt n q` equals `QOU.QInteger.qIntBal q n`. -/
+`q - q⁻¹ = 0`, the homogeneous sum `qIntSym q q⁻¹ n` equals `QOU.QInteger.qIntBal q n`. -/
 theorem qInt_eq_canonical (n : ℕ) (q : K) (hsing : q - q⁻¹ ≠ 0) :
-    qIntBal n q = QOU.QInteger.qIntBal q n := by
+    qIntSym q (Ring.inverse q) n = QOU.QInteger.qIntBal q n := by
   rw [QOU.QInteger.qIntBal_def, eq_div_iff hsing, mul_comm]
   simpa only [Ring.inverse_eq_inv'] using sub_inv_mul_qInt n q
 

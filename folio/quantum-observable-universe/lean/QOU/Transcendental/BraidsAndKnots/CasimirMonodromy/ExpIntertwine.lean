@@ -38,6 +38,6 @@ theorem exp_intertwine {V W : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDime
     rw [map_smul, map_smul]
     exact congrArg (fun v => _ • φ v) (hp r f)
   rw [map_sub, sub_eq_zero]
-  exact h1.unique (by simpa only [e] using h2)
+  exact h1.unique (by simp only [e]; exact h2)
 
 end KZHolonomy

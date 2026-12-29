@@ -28,7 +28,7 @@
   "defines": [
     "aeon"
   ],
-  "leanRef": "qou:QOU.Aeon",
+  "leanRef": "qou:QOU.AeonInheritance.Aeon",
   "text": "aeon.md",
   "leanSource": "aeon.lean",
   "provenance": "authored"

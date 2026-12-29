@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "What is proved about the Hecke image of braid words, and what the realization conjecture adds",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gauge-hecke-braid-three-faithful",
     "papers/quantum-observable-universe/blocks/conj-gauge-hecke-realization"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-gauge-hecke-realization",

@@ -28,6 +28,9 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 namespace QOU.Knot
 
 /-! Archimedean step: T3 `sinc_eventuallyEq`. The remaining 3 statement(s) of this file are one per module in the `SincDeriv/` chain; import `QOU.Transcendental.BraidKnotOctonion.SincDeriv.DifferentiableSinc` for all of them. -/

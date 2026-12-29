@@ -30,7 +30,8 @@ theorem functional_near_saddle_ge {u0 v0 h : ℝ} (hh0 : 0 ≤ h) (hh12 : h ≤ 
       have h2 := (QOU.Knot.hasDerivAt_clausen (θ := π + v) (by linarith) (by linarith)).comp v
         ((hasDerivAt_id v).const_add π)
       have := ((h1.const_mul 2).const_add (clausen π)).sub (h2.const_mul 2)
-      simpa [whiteheadFunctional2, Function.comp_def] using this
+      simp only [Function.comp_def] at this
+      first | exact this | simpa [whiteheadFunctional2, Function.comp_def] using this
     · intro v hv
       have hvr : π / 2 - 2 * h ≤ v ∧ v ≤ π / 2 + 2 * h := by
         rcases Set.mem_uIcc.mp hv with h' | h' <;> constructor <;> linarith [h'.1, h'.2]
@@ -48,7 +49,8 @@ theorem functional_near_saddle_ge {u0 v0 h : ℝ} (hh0 : 0 ≤ h) (hh12 : h ≤ 
       have h2 := (QOU.Knot.hasDerivAt_clausen (θ := u + v0) (by linarith) (by linarith)).comp u
         ((hasDerivAt_id u).add_const v0)
       have := (h1.add_const (2 * clausen v0)).sub (h2.const_mul 2)
-      simpa [whiteheadFunctional2, Function.comp_def] using this
+      simp only [Function.comp_def] at this
+      first | exact this | simpa [whiteheadFunctional2, Function.comp_def] using this
     · intro u hu
       have hur : π - 2 * h ≤ u ∧ u ≤ π + 2 * h := by
         rcases Set.mem_uIcc.mp hu with h' | h' <;> constructor <;> linarith [h'.1, h'.2]
