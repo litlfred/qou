@@ -19,6 +19,6 @@ parent: qou-x2v3
 - Theorem and proof: note `volume-form-action-2026-12-29/note.md` in the project files; Lean `VolumeFormAction.lean` beside it and on branch `claude/volume-form-action-2026-12-29` (Lean 4.35, no sorry). Tower of stages = all partials of length two; points = algebra maps out of the ring; scale and chart independence; Noether identities. With axiom N2: the laws determine the form up to a unit, left partials suffice, the chain ends. Counterexample without N2: x^3 + y^3 and x^3 - y^3. No lower bound in odd degree.
 - `prop:qou-canonical-action` is separate: not the volume form, and not built from it alone. The connection and the gravity summand are extra. N28 and the count do not change.
 
-**Waits on.** PR #21579 (owner tap 18:18Z), base `main`, a draft until #21572 is on `main`; then merge `main` in, rerun the checks and mark it ready. The outside merge manager merges. N2 gives the condition of item 5: proved in Lean, item 7, MathlibExt/VolumeFormActionChain.lean.
+**Waits on.** PR #21579 (owner tap 18:18Z), based on `main` (#21572 has landed), checks rerun, ready since 19:45Z. The outside merge manager merges. N2 gives the condition of item 5: proved in Lean, item 7, MathlibExt/VolumeFormActionChain.lean.
 
 **Open.** (1) Does the degree-four form on the frame of V and its dual come from the volume form of V? If so N28 could be reworded. (2) The volume form of a sum of independent strands gives both sets of laws and the crossing relations: expected.
