@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T23:06:57Z",
- "generatedBy": "preview-index.yml run 52632969702",
+ "generatedAt": "2026-12-29T23:23:14Z",
+ "generatedBy": "preview-index.yml run 52635904688",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,47 @@
  },
  "prs": [
   {
+   "number": 21645,
+   "title": "Stabilize witness provenance and q0-anchor producer ratchets (qou-7aum, qou-po7i)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "52ce122c0e7ca41b5198c4dba45d08db3ad5c9a6",
+   "branch": "claude/stabilize-provenance-q0-ratchets-2026-12-29",
+   "updatedAt": "2026-12-29T23:20:41Z",
+   "createdAt": "2026-12-29T23:20:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
+   }
+  },
+  {
+   "number": 21632,
+   "title": "Target 5 step 8: strand recoil mode and anisotropic site spread (preregistered)",
+   "stage": "draft",
+   "labels": [],
+   "head": "51e3e551ee4c74043029eb880f2b23bcdfe31f04",
+   "branch": "claude/project-thread-7376v6",
+   "updatedAt": "2026-12-29T23:20:07Z",
+   "createdAt": "2026-12-29T22:41:34Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21643,
+   "title": "RT-3 rank 4 leftovers: corpus skein relation and geometric q-integer labels",
+   "stage": "ready",
+   "labels": [],
+   "head": "a91f47b6c43ae91d3dd25d2ef38316d054cb3f2a",
+   "branch": "claude/rt3-rank4-leftovers-2026-12-29",
+   "updatedAt": "2026-12-29T23:14:50Z",
+   "createdAt": "2026-12-29T23:14:50Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21638,
    "title": "Spin 1/2 at bare mass zero or negative: the observed strength stays between 0 and the bare one",
    "stage": "draft",
@@ -153,18 +194,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuCLUXQXrfzmVenvGHZmjakE"
    }
-  },
-  {
-   "number": 21632,
-   "title": "Target 5 step 8: strand recoil mode and anisotropic site spread (preregistered)",
-   "stage": "draft",
-   "labels": [],
-   "head": "8fa62cff68493f12c261629480ec717117c03264",
-   "branch": "claude/project-thread-7376v6",
-   "updatedAt": "2026-12-29T22:41:34Z",
-   "createdAt": "2026-12-29T22:41:34Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21624,
