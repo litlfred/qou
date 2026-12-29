@@ -126,6 +126,23 @@
         },
         "reviewed_tree": "710112fea1e6150d69ff36662c9748d059a8a389",
         "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "daf5425d8cfc",
+          "ts": "aafb2a8d9d3c",
+          "lean": "1d8949545791",
+          "lean_statement": "5820a5cd2421"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "02f09f2f47c5f24aeb738dec39a5f690bd19f600",
+        "evidence": "adelic_reeb_order_additive",
+        "notes": "Only the setup sentence changed: the local order is taken with respect to a scalar. The Lean theorem is over an abstract value group."
       }
     ],
     "proof-statement-integrity": [
