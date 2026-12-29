@@ -446,6 +446,7 @@ export default chapter({
         "topological-vs-pl-link-type",
         "markov-trace-ambient-s3",
         "braid-closure-physical-reading",
+        "brings-surface-def",
         "removable-curls-force-a-disc",
         "removable-curls-force-a-disc-proof",
         "exclusion-forces-convention-d",

@@ -500,8 +500,6 @@ export default chapter({
         "type-b-fold-not-parity-proof",
         "bar-involution-plancherel",
         "bar-involution-plancherel-proof",
-        "bar-fixed-normal-forms",
-        "bar-fixed-normal-forms-proof",
         "mirror-baseline-cancellation",
         "mirror-baseline-cancellation-proof",
         "isovector-chiral-residue",

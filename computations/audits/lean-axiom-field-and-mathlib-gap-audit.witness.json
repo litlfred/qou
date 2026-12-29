@@ -37937,7 +37937,7 @@
    "name": "QOU.Brings.BringsSurface",
    "short": "BringsSurface",
    "kind": "structure",
-   "file": "folio/quantum-observable-universe/q-geometry/brings-surface-def.lean",
+   "file": "folio/quantum-observable-universe/braids-and-knots/brings-surface-def.lean",
    "line": 25,
    "prop_fields": 4,
    "fields": 8,
@@ -37946,7 +37946,7 @@
    "consumers": 10,
    "status": "inhabited",
    "evidence": [
-    "folio/quantum-observable-universe/q-geometry/brings-surface-def.lean:62 standardBringsSurface"
+    "folio/quantum-observable-universe/braids-and-knots/brings-surface-def.lean:62 standardBringsSurface"
    ]
   },
   {
@@ -37962,7 +37962,7 @@
    "consumers": 10,
    "status": "inhabited",
    "evidence": [
-    "folio/quantum-observable-universe/q-geometry/brings-surface-def.lean:62 standardBringsSurface"
+    "folio/quantum-observable-universe/braids-and-knots/brings-surface-def.lean:62 standardBringsSurface"
    ]
   },
   {

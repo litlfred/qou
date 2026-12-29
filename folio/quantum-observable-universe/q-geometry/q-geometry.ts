@@ -129,7 +129,6 @@ export default chapter({
       renamedFrom: ["sec:brings-surface-qou"],
       blocks: [
         "brings-surface-qou-intro",
-        "brings-surface-def",
         "brings-euler-characteristic",
         "brings-euler-characteristic-proof",
         "chern-character-and-riemann-roch",

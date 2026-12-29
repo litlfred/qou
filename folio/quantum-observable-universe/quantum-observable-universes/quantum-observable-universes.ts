@@ -328,6 +328,8 @@ export default chapter({
         "markov-trace-ring-level-unique-proof",
         "markov-axioms-primitive",
         "jones-markov-trace",
+        "hecke-separable-quantum-integers",
+        "hecke-separable-quantum-integers-proof",
         "jones-markov-trace-proof",
         "braid-closure-quantum-trace",
         "braid-closure-quantum-trace-proof",
