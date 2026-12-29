@@ -89,3 +89,14 @@ better read as a rename hint than a reuse hint.
 
 Nothing in any `.lean` file was changed. Each reuse "yes" is a proposal; a swap
 to the Mathlib lemma changes a proof and needs the owner's OK.
+
+## Lean 4.35 re-check, 2026-12-29
+
+After the merge of main (Lean v4.35.0, Mathlib 56a005855ea1), 2 of the 12
+swapped files had become MathlibContrib import shims, so those swaps now live
+only in litlfred/mathlib4. The other 10 were compiled with `lean`-direct on
+Lean v4.35.0 against the Mathlib v4.35 oleans, building each file's local and
+MathlibContrib cone from source: all 10 exit 0, none contains `sorry`. The five
+Mathlib lemmas used (`continuousOn_list_prod`, `map_mul_eq_one`,
+`sq_pos_of_pos`, `pow_mul_pow_eq_one`, `compl_ne_self`) exist unchanged and
+undeprecated at that pin.
