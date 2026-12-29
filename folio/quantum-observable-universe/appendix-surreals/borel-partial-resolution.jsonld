@@ -12,7 +12,7 @@
   ],
   "label": "prop:borel-partial-resolution",
   "kind": "proposition",
-  "title": "Borel's theorem partially discharges the depth correspondence's sharpness target — explicit dimensions",
+  "title": "Borel's theorem gives the $K$-group ranks of the Bring-natural fields, not the sharpness of the depth correspondence",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-borel-rank-theorem"
   ],
