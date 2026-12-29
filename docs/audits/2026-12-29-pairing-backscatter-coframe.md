@@ -140,3 +140,41 @@ The oscillator shell matters in light nuclei and not at all from A ≈ 40 on, wh
 mixes oscillator shells. So oscillator major shells are not the label the pn cup needs in heavy nuclei.
 The attraction in heavy nuclei is about 0.22 Δ whether or not the shells match, which points to a smooth,
 label-blind suppression rather than a matching rule. Open; not derived; nothing fitted.
+
+## Part 4: spin channel and spin-orbit j-shell labels
+
+Owner card (19:17Z) chose j-shell labels; the spin channel was run as the card's backup option under the
+standing rule of 2026-12-06. Preregistrations
+[`PREREGISTRATION_SPIN.md`](../../computations/probes/pairing_backscatter_coframe/PREREGISTRATION_SPIN.md) and
+[`PREREGISTRATION_JSHELL.md`](../../computations/probes/pairing_backscatter_coframe/PREREGISTRATION_JSHELL.md),
+both committed before the run. Probe `probe_spin_jshell.py`, witness
+`pairing-backscatter-coframe-spin-jshell.witness.json`.
+
+**Spin channel (T8, T9).** S1 (T = 0 pair as spin triplet, `w = ½[3]/[2]²`) predicts 0.743; S2 (cup in
+both spin and isospin, `w = ½/[2]²`) predicts 0.233. Measured 0.377, 0.327, 0.246, 0.218. S1 fails
+everywhere; S2 fails only in the A<40 band (off by 0.144) and is within 0.1 in the other three (off by
+0.094, 0.013, 0.015). Both are A-independent, so neither explains the fall with A. Caveat: in a nucleus a
+spin-singlet, isospin-singlet pair needs odd orbital motion; S2 is a statement about strands only.
+β Q with the S2 term (T9): median 11.93 % (C1 11.75 %, production 11.97 %); oo→ee 12.39 %, ee→oo 13.81 %.
+Fails the preregistered bar (must beat C1 on both), as predicted, but it is the only arm so far that
+improves ee→oo on production (14.17 → 13.81 %) without spoiling oo→ee.
+
+**j-shell labels (T10).** J1 (same spin-orbit major shell) and J3 (same j-subshell) both fail as
+predicted (all-or-nothing medians). The measured split by label:
+
+| Band | J1 same / different (median r/Δ) | J3 same / different |
+|---|---|---|
+| A<40 | 0.477 (33) / 0.215 (11) | 0.513 (18) / 0.281 (26) |
+| 40–100 | 0.373 (61) / 0.293 (56) | 0.437 (24) / 0.308 (93) |
+| 100–150 | 0.218 (58) / 0.283 (70) | 0.221 (1) / 0.248 (127) |
+| ≥150 | 0.138 (29) / 0.242 (168) | — (0) / 0.218 (197) |
+
+The preregistered side prediction (split ≤ 0.05 for A ≥ 100) **fails, the other way round**: in heavy
+nuclei sharing a spin-orbit shell goes with a *smaller* residual (0.138 against 0.242 at A ≥ 150). Below
+A ≈ 100, sharing a j-subshell raises it by about 0.13 to 0.23, the Nordheim/Brennan–Bernstein pattern.
+In heavy nuclei the odd p and odd n almost never share a j-subshell (1 of 325), yet the residual stays at
+about 0.22 Δ. So the heavy-nucleus attraction is not carried by any shell-label match. Open.
+
+**Summary of the pn attraction so far.** The isospin cup gives the sign and the N = Z rise. Its size is
+right only for a spin-and-isospin cup (S2) in nuclei above A ≈ 40, and nothing tested here gives the
+larger value in light nuclei except shell matching, which fails as a rule because it is all-or-nothing.
