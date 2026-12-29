@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T21:37:11Z",
- "generatedBy": "preview-index.yml run 52618848359",
+ "generatedAt": "2026-12-29T21:55:58Z",
+ "generatedBy": "preview-index.yml run 52622031537",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,96 @@
  },
  "prs": [
   {
+   "number": 21602,
+   "title": "Bean qou-f2dd: tables merged, one check left",
+   "stage": "ready",
+   "labels": [],
+   "head": "98ea402999f6146f86f6cb5b8d41090a334c02fc",
+   "branch": "claude/bean-recast-handover-2026-12-29",
+   "updatedAt": "2026-12-29T21:55:11Z",
+   "createdAt": "2026-12-29T20:19:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPet9v896x9YmtucErs"
+   }
+  },
+  {
+   "number": 21618,
+   "title": "Exact error of the corrections to the electric strength after n orders",
+   "stage": "draft",
+   "labels": [],
+   "head": "8efa5d3c78a12b9f514f1b95078351c27cfea8f1",
+   "branch": "claude/fine-structure-error-formula-2026-12-29",
+   "updatedAt": "2026-12-29T21:55:07Z",
+   "createdAt": "2026-12-29T21:35:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM8N272mGdNrs6aRfjhEsmKA"
+   }
+  },
+  {
+   "number": 21611,
+   "title": "Bound on all higher corrections to the electric strength: spinless strands, and a first bound for spin 1/2",
+   "stage": "ready",
+   "labels": [],
+   "head": "cb5b62aee30759c8e8f6ba8408a4f06ee3cf7e04",
+   "branch": "claude/fine-structure-remainder-bound-2026-12-29",
+   "updatedAt": "2026-12-29T21:52:46Z",
+   "createdAt": "2026-12-29T21:21:01Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuW1VacG7a7D8PGFYP7J13Wk"
+   }
+  },
+  {
+   "number": 21621,
+   "title": "Site build: declare the steps that run beside the render",
+   "stage": "draft",
+   "labels": [],
+   "head": "fe26af1793d806b91164dadcb00baaf4d97585f7",
+   "branch": "claude/project-thread-ssoiks",
+   "updatedAt": "2026-12-29T21:51:55Z",
+   "createdAt": "2026-12-29T21:41:56Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuHP7yBGDaDxr8crMKX9JYvW"
+   }
+  },
+  {
+   "number": 21623,
+   "title": "Spin 1/2 on the A4* lattice: one-loop number and why the sizes ceiling fails at q0",
+   "stage": "ready",
+   "labels": [],
+   "head": "47112ad700e24edc3daa38ff5d413025787eb49e",
+   "branch": "claude/project-thread-8ecij4",
+   "updatedAt": "2026-12-29T21:51:16Z",
+   "createdAt": "2026-12-29T21:51:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuW1VacG7a7D8PGFYP7J13Wk"
+   }
+  },
+  {
+   "number": 21622,
+   "title": "Two-sided bound on the fine-structure response around the dressed one-loop value",
+   "stage": "ready",
+   "labels": [],
+   "head": "f8452c9c6b47f9fffd35a6e68e9505744b7cf5bb",
+   "branch": "claude/project-thread-q52meu",
+   "updatedAt": "2026-12-29T21:46:31Z",
+   "createdAt": "2026-12-29T21:44:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuC9ZDd8rycgCCRkFpZjLXdH"
+   }
+  },
+  {
    "number": 21620,
    "title": "Target 5 step 7: strand-harmonic zero-point energy of the bond network",
    "stage": "draft",
@@ -120,21 +210,6 @@
    "createdAt": "2026-12-29T21:36:34Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21618,
-   "title": "Exact error of the corrections to the electric strength after n orders",
-   "stage": "draft",
-   "labels": [],
-   "head": "73b5dbe61aa303d9c8baae83d9438b2bddc1093b",
-   "branch": "claude/fine-structure-error-formula-2026-12-29",
-   "updatedAt": "2026-12-29T21:36:24Z",
-   "createdAt": "2026-12-29T21:35:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM8N272mGdNrs6aRfjhEsmKA"
-   }
   },
   {
    "number": 21617,
@@ -164,36 +239,6 @@
    }
   },
   {
-   "number": 21562,
-   "title": "Recast the N and F tables on the Standard Model axioms; Beyond the Standard Model table and W_R remark",
-   "stage": "ready",
-   "labels": [],
-   "head": "90856114e7718bb2f049e9b6d57f73677ec8d23e",
-   "branch": "claude/recast-fn-tables-2026-12-29",
-   "updatedAt": "2026-12-29T21:34:05Z",
-   "createdAt": "2026-12-29T17:07:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPet9v896x9YmtucErs"
-   }
-  },
-  {
-   "number": 21611,
-   "title": "Bound on all higher corrections to the electric strength: spinless strands, and a first bound for spin 1/2",
-   "stage": "ready",
-   "labels": [],
-   "head": "cb5b62aee30759c8e8f6ba8408a4f06ee3cf7e04",
-   "branch": "claude/fine-structure-remainder-bound-2026-12-29",
-   "updatedAt": "2026-12-29T21:32:37Z",
-   "createdAt": "2026-12-29T21:21:01Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuW1VacG7a7D8PGFYP7J13Wk"
-   }
-  },
-  {
    "number": 21606,
    "title": "Record the MEQOU split rulings (Vol 0-3 and Annexes)",
    "stage": "ready",
@@ -207,18 +252,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuCLUXQXrfzmVenvGHZmjakE"
    }
-  },
-  {
-   "number": 21602,
-   "title": "Bean qou-f2dd: state and next step at the handover",
-   "stage": "ready",
-   "labels": [],
-   "head": "961cc797760795bf1da726fb8bc4961f8c85e55f",
-   "branch": "claude/bean-recast-handover-2026-12-29",
-   "updatedAt": "2026-12-29T20:20:06Z",
-   "createdAt": "2026-12-29T20:19:51Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21585,
