@@ -41,4 +41,6 @@ as `braid-base-field` now says. Add this.
 3. Other pages still claim the old model over finite fields: `chapter-overview` ("shows the axioms realised ... over finite fields"),
 `witt-vector-lifting-intro` ("The `F_p` realisation provides one over characteristic `p`", next to a passage by Witt vectors, which
 needs a perfect field and so does not apply to `F_p(t)` as it stands), and the introduction that lists "finite-field fusion categories".
-Bring them into line.
+The files are `chapter-overview`, `witt-vector-lifting-intro` and `framing-arc-intro`. Two more claim it more strongly:
+`base-field-independence` ("the existence result holds over any commutative ring `R`, independent of ... finite-field realisations") and
+`categorical-fourier-transform-properties` (Peter-Weyl projection "functions identically over `F_p`"). Bring them into line.
