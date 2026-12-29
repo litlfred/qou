@@ -99,7 +99,8 @@ theorem DualsKeepTime.moves (h : DualsKeepTime C) {Z X Y : C} [ExactPairing X Y]
 
 end Duals
 
-/-- **Model of a quantum universe** over a commutative ring `R`. -/
+/-- **Model of a quantum universe** over a commutative ring `R`: transcription, unit simplicity and the first-order
+calculus. Causal chirality descent, the third condition on a model, is the separate structure `CausalDescent`. -/
 structure UniverseModel (R : Type w) [CommRing R] where
   /-- The quantum universe. -/
   base : StrandUniverse.{u, v}
@@ -120,8 +121,9 @@ structure UniverseModel (R : Type w) [CommRing R] where
   [fibreFaithful : fibre.Faithful]
   [fibreAdditive : fibre.Additive]
   [fibreLinear : fibre.Linear R]
-  /-- Unit simplicity. -/
+  /-- Unit simplicity: every endomorphism of the unit object is a scalar, and in one way. -/
   unitEndEquiv : R ≃+* End (𝟙_ D)
+  unitEndEquiv_apply : ∀ r, (unitEndEquiv r).asHom = r • 𝟙 (𝟙_ D)
   /-- The first-order differentials: the kernel of the product of the transcribed aether. -/
   differentialForms : Limits.KernelFork (aetherMul transcribe base.A)
   differentialForms_isLimit : Limits.IsLimit differentialForms

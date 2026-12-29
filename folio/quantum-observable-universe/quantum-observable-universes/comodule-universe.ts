@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:comodule-universe",
   title: "The comodules of $\\mathcal{O}_q(\\mathrm{SU}(2))$ form a quantum observable universe",
-  lean: { ref: "qou:QOU.AlgebraicSubstrate.OqSU2.Transmutation.comodule_universe",
+  lean: { ref: "qou:QOU.AlgebraicSubstrate.OqSU2.Transmutation.comodule_universe_full",
     validation: "leanok",
   },
   uses: [
@@ -21,7 +21,7 @@ export default theorem({
   proofs: ["prf:comodule-universe"],
   tags: ["existence", "quantum-observable-universe", "braided-group", "transmutation", "comodule", "haar-state"],
   authorNotes: [
-    { kind: "status", date: "2026-12-29", body: "The structure ObservableUniverse, with universal frame, the time clause of W0 and the integral in W1, has the instance OqSU2.Transmutation.observableUniverse (theorem observable_universe, CompactQuantumMetrics/OqSU2StrandUniverse.lean), under the hypotheses of item 2." },
+    { kind: "status", date: "2026-12-29", body: "The structure ObservableUniverse, with universal frame, the time clause of W0 and the integral in W1, has the instance OqSU2.Transmutation.observableUniverse (theorems observable_universe and comodule_universe_full, CompactQuantumMetrics/OqSU2StrandUniverse.lean), under the hypotheses of item 2." },
     { kind: "status", date: "2026-12-29", body: "Lean: qouModel does not record that the frame is universal; that is OqSU2.Transmutation.strandUniverse (prop:oq-su2-universal-frame), on the same category and Hopf object." },
     {
       kind: "status",

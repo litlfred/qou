@@ -11,7 +11,7 @@ export default definition({
   uses: ["def:quantum-universe"],
   cites: ["lawvere1963", "lack2004", "birkhoff1937", "johnstone2002", "cooper-long1997", "bigelow1999", "milne2013"],
   authorNotes: [
-    { kind: "status", date: "2026-12-29", body: "Lean: UniverseModel (QOU/Core/UniverseModels.lean) is the model of a quantum universe with universal frame and no integral; condition (3) is the separate structure CausalDescent. QUModel is the version with a chosen frame and a normalised integral." },
+    { kind: "status", date: "2026-12-29", body: "Lean: UniverseModel (CompactQuantumMetrics/UniverseModels.lean) is the model of a quantum universe with universal frame and no integral; condition (3) is the separate structure CausalDescent. QUModel is the version with a chosen frame and a normalised integral." },
     { kind: "status", date: "2026-12-29", body: "Condition (3) now carries the presheaf of closed diagrams, moved here from the former axiom (4) of def:quantum-universe (owner card tap 2026-12-29 10:16:52Z, \"Three axioms: time, frame, Haar\"). The conditions on a model are unchanged. The Lean structure QUModel keeps the underlying pair as a RingFreeQuantumUniverse; that the pair satisfies the three axioms is proved separately for the group algebra (exists_three_axioms) and for the comodules of O_q(SU(2)) (three_axioms)." },
     {
       kind: "note",

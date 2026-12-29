@@ -2,7 +2,7 @@ The [axioms of a quantum universe](#def:quantum-universe) do not [produce](#rem:
 
 After transcription the question becomes classical. Let $A$ be a Hopf algebra over a field $k$.
 
-- If $A$ is finite-dimensional, a nonzero integral exists, and it is unique up to scalar \cite{larson-sweedler1969}.
+- If $A$ is finite-dimensional, a nonzero left invariant functional exists, and it is unique up to scalar \cite{larson-sweedler1969}. It need not be right invariant.
 - A normalised two-sided integral, $\int_A 1 = 1$, exists exactly when $A$ is cosemisimple, that is, a direct sum of simple subcoalgebras \cite{sweedler1969}. For a coordinate algebra this is the Peter–Weyl decomposition $A \cong \bigoplus_j V_j^{*} \otimes V_j$. The Haar integral is then the projection onto the summand of the trivial comodule.
 - For the deformed coordinate Hopf algebras constructed in the next chapter, away from roots of unity of the deformation parameter, $A$ is cosemisimple and the Haar functional exists \cite{klimyk-schmudgen1997}.
 - At a root of unity, the deformed coordinate algebra ceases to be cosemisimple: its comodules include non-split extensions, so there is no normalised Haar integral, and the projection onto the trivial summand is undefined.

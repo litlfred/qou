@@ -18,7 +18,7 @@ $$
 $$
 is one, and with the old coproduct, unit and counit and with a corresponding antipode it makes $A$ a Hopf algebra inside the braided category $\mathbf{C}$ \cite{majid1995}. Each identity is checked on the entries $a = C_{ij}$, $b = D_{kl}$ of two matrices of coefficients. That is enough, since the entries of the tensor powers of $(u_{ij})$ span $\mathcal{O}_q(\mathrm{SU}(2))$, and it turns each identity into a finite sum in which the rules for $r$ and the antipode law apply term by term.
 
-The coproduct has not changed, so $h$ stays invariant on both sides. It is also a map of comodules $A \to \mathbf{1}$. Indeed, invariance gives $a_{(1)} \otimes h(a_{(2)}) \otimes a_{(3)} = h(a)\, 1 \otimes 1$, and applying $S$ to the first factor and multiplying gives $h(a_{(2)})\, S(a_{(1)})\, a_{(3)} = h(a)\, 1$.
+The coproduct has not changed, so $h$ stays invariant on both sides. It is also a map of comodules $A \to \varnothing$. Indeed, invariance gives $a_{(1)} \otimes h(a_{(2)}) \otimes a_{(3)} = h(a)\, 1 \otimes 1$, and applying $S$ to the first factor and multiplying gives $h(a_{(2)})\, S(a_{(1)})\, a_{(3)} = h(a)\, 1$.
 
 **The coaction of $A$ on every object.** The coaction of a comodule $X$, read as a map $X \to X \otimes A$ with the adjoint coaction on $A$, is a map of comodules: the factors $x_{(1)}\, S(x_{(2)})$ that appear between the two sides cancel. Every map of comodules commutes with it, so it is natural in $X$. The braiding $X \otimes A \to A \otimes X$ followed by the antipode turns it into a left coaction of the Hopf object $A$. The forgetful functor $\tau$ is faithful, linear and monoidal, and the endomorphisms of the unit comodule are the scalars. The unit of $A$ gives the section $a \mapsto a \otimes 1$ of the product, which is a map of comodules, so the kernel of the product is a direct summand of $A \otimes A$ and a subcomodule. This proves item 1.
 
@@ -26,7 +26,7 @@ The coproduct has not changed, so $h$ stays invariant on both sides. It is also 
 $$
   f \longmapsto \sum_k x_k^* \otimes S\bigl(f(x_{k(0)})\, x_{k(1)}\bigr),
 $$
-makes the evaluation and $\sum_k x_k \otimes x_k^*$ maps of comodules, by the two antipode laws. So $X$ has a right dual, and by the braiding also a left one. The object $A$ has infinite rank and [has no dual](#prop:objects-with-duals), and none is required.
+makes the evaluation and $\sum_k x_k \otimes x_k^*$ maps of comodules, by the two antipode laws. So $X$ has a right dual, and by the braiding also a left one. An antiparticle keeps the time of its particle: the time operator acts by one functional $t$, $Tx = t(x_{(1)})\, x_{(0)}$. On the dual this is the action of $t \circ S$, and $t \circ S = t$, as shown in the [proof for the Haar pairing](#prf:haar-pairing-time) from the balancing identity alone. The object $A$ has infinite rank and [has no dual](#prop:objects-with-duals), and none is required.
 
 **The Haar pairing (axiom W1).** When every $q^n - 1$ is a unit, $h$ exists and the pairing $(a, b) \mapsto h(ab)$ of the ordinary product is perfect on every Peter–Weyl truncation ([axiom W1](#lem:qou-exists-axiom-1)). The truncations exhaust the algebra, so the pairing has trivial radical \cite{woronowicz1988}. The pairing of the transmuted product differs from it by an injective change of the first variable. By invariance, $h(a\, b_{(2)})\, b_{(1)} = S(a_{(1)})\, h(a_{(2)}\, b)$, which moves the $r$-form in (1) from $b$ to $a$:
 $$
