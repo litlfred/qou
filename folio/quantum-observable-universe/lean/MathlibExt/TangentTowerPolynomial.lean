@@ -89,39 +89,40 @@ theorem lift_par (i : ι) (w : Ω[B⁄R]) : (par b i).liftKaehlerDifferential w 
   rw [h]; rfl
 
 /-- The four values that make the family triangular. -/
-theorem forms_dual [DecidableEq ι] (i j : ι) :
+theorem forms_dual (i j : ι) :
     (D 0 (par b i)).liftKaehlerDifferential (forms b (Sum.inl j)) = 0 ∧
-    (D 0 (par b i)).liftKaehlerDifferential (forms b (Sum.inr j)) = (if j = i then 1 else 0) ∧
-    (D (par b i) 0).liftKaehlerDifferential (forms b (Sum.inl j)) = (if j = i then 1 else 0) := by
-  have h : ∀ i j : ι, incl R (b.repr (b j) i) = (if j = i then 1 else 0 : TangentAlgebra R B) := fun i j => by
-    rw [b.repr_self, Finsupp.single_apply]; split_ifs <;> simp
+    (D 0 (par b i)).liftKaehlerDifferential (forms b (Sum.inr j)) = incl R (b.repr (b j) i) ∧
+    (D (par b i) 0).liftKaehlerDifferential (forms b (Sum.inl j)) = incl R (b.repr (b j) i) := by
   refine ⟨?_, ?_, ?_⟩
   · rw [forms, Sum.elim_inl, lift_pull]
     have : (0 : Derivation R B B).liftKaehlerDifferential = 0 :=
       Derivation.liftKaehlerDifferential_unique _ _ (by ext a; simp)
     rw [this, LinearMap.zero_apply, map_zero]
-  · rw [forms, Sum.elim_inr, Derivation.liftKaehlerDifferential_comp_D, om, D_zero_ι, lift_par, h]
-  · rw [forms, Sum.elim_inl, lift_pull, lift_par, h]
+  · rw [forms, Sum.elim_inr, Derivation.liftKaehlerDifferential_comp_D, om, D_zero_ι, lift_par]
+  · rw [forms, Sum.elim_inl, lift_pull, lift_par]
+
+theorem dual_same (i : ι) : incl R (b.repr (b i) i) = 1 := by rw [b.repr_self, Finsupp.single_eq_same, map_one]
+
+theorem dual_ne {i j : ι} (h : i ≠ j) : incl R (b.repr (b j) i) = 0 := by rw [b.repr_self, Finsupp.single_eq_of_ne h, map_zero]
 
 theorem forms_li : LinearIndependent (TangentAlgebra R B) (forms b) := by
-  haveI : DecidableEq ι := Classical.decEq ι
   rw [linearIndependent_iff']
   intro s g hg
   have h1 : ∀ i, Sum.inr i ∈ s → g (Sum.inr i) = 0 := fun i hi => by
     have h := congrArg (D 0 (par b i)).liftKaehlerDifferential hg
     rw [map_sum, map_zero, Finset.sum_eq_single (Sum.inr i) (fun x _ hx => ?_) (fun h => absurd hi h)] at h
-    · rw [map_smul, (forms_dual b i i).2.1, if_pos rfl, smul_eq_mul, mul_one] at h; exact h
+    · rw [map_smul, (forms_dual b i i).2.1, dual_same, smul_eq_mul, mul_one] at h; exact h
     · rw [map_smul]
       rcases x with j | j
       · rw [(forms_dual b i j).1, smul_zero]
-      · rw [(forms_dual b i j).2.1, if_neg fun e => hx (by rw [e]), smul_zero]
+      · rw [(forms_dual b i j).2.1, dual_ne b fun e => hx (by rw [e]), smul_zero]
   rintro (i | i) hi
   · have h := congrArg (D (par b i) 0).liftKaehlerDifferential hg
     rw [map_sum, map_zero, Finset.sum_eq_single (Sum.inl i) (fun x hxs hx => ?_) (fun h => absurd hi h)] at h
-    · rw [map_smul, (forms_dual b i i).2.2, if_pos rfl, smul_eq_mul, mul_one] at h; exact h
+    · rw [map_smul, (forms_dual b i i).2.2, dual_same, smul_eq_mul, mul_one] at h; exact h
     · rw [map_smul]
       rcases x with j | j
-      · rw [(forms_dual b i j).2.2, if_neg fun e => hx (by rw [e]), smul_zero]
+      · rw [(forms_dual b i j).2.2, dual_ne b fun e => hx (by rw [e]), smul_zero]
       · rw [h1 j hxs, zero_smul]
   · exact h1 i hi
 
