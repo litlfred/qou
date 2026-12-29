@@ -3,12 +3,12 @@
   "file": "folio/quantum-observable-universe/lean/QOU/MassTheory/MuonProtonGapTriangulationAndRadiativeBridge.lean",
   "verdicts": {
     "sq_pos_of_pos": {
-      "hash": "1e370012c55a",
+      "hash": "96f5c620085c",
       "reuse": {
-        "result": "yes",
+        "result": "done",
         "route": "sq_pos_of_pos (or pow_pos) (Mathlib/Algebra/Order/GroupWithZero/Unbundled/Basic.lean:510)",
-        "checked": "read",
-        "evidence": "Local statement `private lemma sq_pos_of_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {x : R} (hx : 0 < x) : 0 < x ^ 2` is Mathlib `sq_pos_of_pos` or a one-line instance of it at the pinned rev; read, not compiled."
+        "checked": "lean",
+        "evidence": "Proof body replaced by `_root_.sq_pos_of_pos` (local name and statement kept so call sites are unchanged); lean-direct exit 0, sorry-free, 2026-12-29. Owner chose 'Only the exact copies' on the card of 2026-12-29 08:20Z."
       },
       "contribute": {
         "result": "no",

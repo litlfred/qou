@@ -33,9 +33,8 @@ namespace QOU.BringsSurface
 /-- Modular exponent reduction for any `n`-th root of unity `ζ ^ n = 1` in a
 commutative ring `R`. -/
 lemma pow_eq_pow_mod {R : Type*} [CommRing R] {ζ : R} {n : ℕ}
-    (hζ : ζ ^ n = 1) (a : ℕ) : ζ ^ a = ζ ^ (a % n) := by
-  conv_lhs => rw [← Nat.div_add_mod a n]
-  rw [pow_add, pow_mul, hζ, one_pow, one_mul]
+    (hζ : ζ ^ n = 1) (a : ℕ) : ζ ^ a = ζ ^ (a % n) :=
+  _root_.pow_eq_pow_mod a hζ
 
 /-- The algebraic Lagrange resolvent transform `(x_j) ↦ (w_k)` on `Fin n → R`,
 parameterised by normalization scalar `s : R` and `n`-th root of unity `ζ : R`. -/

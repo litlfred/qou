@@ -68,9 +68,8 @@ open scoped BigOperators
 
 /-- Exact division-free relation `(n + 1) * C_n = C(2n, n)` in `ℕ`. -/
 theorem succ_mul_catalan_eq_centralBinom (n : ℕ) :
-    (n + 1) * catalan n = n.centralBinom := by
-  rw [catalan_eq_centralBinom_div]
-  exact Nat.mul_div_cancel' (Nat.succ_dvd_centralBinom n)
+    (n + 1) * catalan n = n.centralBinom :=
+  _root_.succ_mul_catalan_eq_centralBinom n
 
 /-- Fundamental step identity `C(2n + 2, n + 1) + 2 C_n = 4 C(2n, n)` in `ℕ`, encoding
 `(1 - 4X) B(X) = 1 - 2X C(X)` without subtraction or division. -/

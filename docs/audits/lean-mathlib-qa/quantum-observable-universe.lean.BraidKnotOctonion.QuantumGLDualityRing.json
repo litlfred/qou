@@ -3,12 +3,12 @@
   "file": "folio/quantum-observable-universe/lean/BraidKnotOctonion/QuantumGLDualityRing.lean",
   "verdicts": {
     "map_mul_eq_one": {
-      "hash": "1568e99ae693",
+      "hash": "5d07cbee8fc1",
       "reuse": {
-        "result": "yes",
+        "result": "done",
         "route": "map_mul_eq_one φ hqi (Mathlib/Algebra/Group/Hom/Defs.lean:415)",
-        "checked": "read",
-        "evidence": "Local statement `theorem map_mul_eq_one {q qi : R} (hqi : q * qi = 1) : φ q * φ qi = 1` is Mathlib `map_mul_eq_one` or a one-line instance of it at the pinned rev; read, not compiled."
+        "checked": "lean",
+        "evidence": "Proof body replaced by `_root_.map_mul_eq_one` (local name and statement kept so call sites are unchanged); lean-direct exit 0, sorry-free, 2026-12-29. Owner chose 'Only the exact copies' on the card of 2026-12-29 08:20Z."
       },
       "contribute": {
         "result": "no",
