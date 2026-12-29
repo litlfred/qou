@@ -60,7 +60,7 @@ theorem det_mem_integral (h : (Fin N → K) →ₗ[K] (Fin N → K))
   have e : (fun j' => if j' = j then (1 : K) else 0) = Pi.single j 1 := by
     funext j'; simp [Pi.single_apply]
   simp [RingHom.mapMatrix_apply, LinearMap.toMatrix'_apply, e, h₀, ← hcs, Finset.sum_apply,
-    LinearMap.coeFn_sum]
+    FunLike.coe_sum, _root_.sum_apply, Pi.single_apply, apply_ite (algebraMap O K)]
 
 /-- An automorphism that maps the standard basis into `O^N`, and whose inverse does too, has
 determinant the image of a unit of `O`, when `O → K` is injective. -/
@@ -172,7 +172,7 @@ theorem eq_zero_of_zpow_eq (hϖ : ¬IsUnit ϖ) (hinj : Function.Injective (algeb
         ← zpow_add, ← hm, add_neg_cancel, zpow_zero, Units.val_one]
     rw [h, ← map_mul, ← map_one (algebraMap O K)] at h1
     have h2 := hinj h1
-    exact absurd ((isUnit_pow_iff (by omega)).1 (isUnit_of_mul_eq_one_right _ _ h2)) hϖ
+    exact absurd ((isUnit_pow_iff (by omega)).1 (IsUnit.of_mul_eq_one_right (b := _) _ h2)) hϖ
   · exact hd
   · obtain ⟨m, hm⟩ : ∃ m : ℕ, d = (m + 1 : ℕ) := ⟨(d - 1).toNat, by omega⟩
     rw [hm, zpow_natCast, Units.val_pow_eq_pow_val, coe_u, ← map_pow] at h

@@ -47,13 +47,13 @@ noncomputable def setIntegralCLM [IsFiniteMeasure ν] (s : Set Y) : Lp E p ν �
         ENNReal.rpow_ne_top_of_nonneg hexp (measure_ne_top _ _)
       have h₂ : ‖∫ y in s, F y ∂ν‖ ≤ (eLpNorm F 1 ν).toReal := by
         rw [← toReal_enorm]
-        refine ENNReal.toReal_mono (((Lp.memLp F).mono_exponent Fact.out).2.ne) ?_
+        refine ENNReal.toReal_mono (((Lp.memLp F).mono_exponent Fact.out).eLpNorm_lt_top.ne) ?_
         refine (enorm_integral_le_lintegral_enorm _).trans ?_
-        rw [eLpNorm_one_eq_lintegral_enorm]
+        rw [eLpNorm_one_eq_lintegral_enorm (Lp.aestronglyMeasurable F)]
         exact setLIntegral_le_lintegral _ _
       refine h₂.trans ?_
       rw [Lp.norm_def, ← ENNReal.toReal_mul, mul_comm]
-      exact ENNReal.toReal_mono (ENNReal.mul_ne_top (Lp.memLp F).2.ne hC) h₁
+      exact ENNReal.toReal_mono (ENNReal.mul_ne_top (Lp.memLp F).eLpNorm_lt_top.ne hC) h₁
 
 theorem setIntegralCLM_apply [IsFiniteMeasure ν] (s : Set Y) (F : Lp E p ν) :
     setIntegralCLM E ν p s F = ∫ y in s, F y ∂ν := rfl

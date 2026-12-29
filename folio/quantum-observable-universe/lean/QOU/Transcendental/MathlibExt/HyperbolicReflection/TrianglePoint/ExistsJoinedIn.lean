@@ -58,7 +58,7 @@ theorem exists_joinedIn {ι : Type*} (n : ι → Form) {Ω : Set ℍ} (hΩ : IsO
     exact (UpperHalfPlane.continuous_re.pow 2).add (UpperHalfPlane.continuous_im.pow 2)
   have hs : Continuous fun p : I × ℍ => (p.1 : ℝ) := continuous_subtype_val.comp continuous_fst
   have hΦ : Continuous Φ := by
-    refine Continuous.subtype_mk ?_ _
+    refine UpperHalfPlane.isEmbedding_coe.continuous_iff.mpr ?_
     have c1 : Continuous fun p : I × ℍ => (1 - p.1 : ℝ) * qa t + p.1 * qa p.2 := by fun_prop
     have c2 : Continuous fun p : I × ℍ => (1 - p.1 : ℝ) * qb t + p.1 * qb p.2 := by fun_prop
     have c3 : Continuous fun p : I × ℍ => (1 - p.1 : ℝ) * qc t + p.1 * qc p.2 := by fun_prop

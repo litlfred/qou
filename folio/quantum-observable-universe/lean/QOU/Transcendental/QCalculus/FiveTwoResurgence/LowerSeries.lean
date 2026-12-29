@@ -28,7 +28,7 @@ theorem lower_series {A D : ℕ} (hAD : A + D = 3) (hA : A ≠ 0) (hD : D ≠ 0)
     ⟨min b.re b⁻¹.re / 2, by positivity, by have := min_le_left b.re b⁻¹.re; linarith,
       by have := min_le_right b.re b⁻¹.re; linarith⟩
   have aG : ∀ z, AnalyticAt ℂ (fun z => G z b) z := fun z =>
-    AnalyticAt.comp' (g := fun p : ℂ × ℂ => G p.1 p.2) (f := fun z : ℂ => (z, b)) (hG.ana _ _ hr hb)
+    AnalyticAt.fun_comp (g := fun p : ℂ × ℂ => G p.1 p.2) (f := fun z : ℂ => (z, b)) (hG.ana _ _ hr hb)
       (analyticAt_id.prod analyticAt_const)
   have aS : ∀ z, AnalyticAt ℂ (fun z => 2 * Real.pi * coef2 (resFun A D b⁻¹ z)) z := fun z =>
     analyticAt_const.mul (coef2_resFun_analyticAt (b := fun _ => b⁻¹) (ζ := fun z => z) hA hD analyticAt_const

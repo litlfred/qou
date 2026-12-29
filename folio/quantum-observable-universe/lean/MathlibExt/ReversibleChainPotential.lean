@@ -303,7 +303,7 @@ theorem IsMeanTime.sum_survival_le (hP : IsChain P) (hJ : J.Nonempty) (hw : IsMe
         rw [sum_comm]
         exact sum_congr rfl fun k _ => by rw [survival_succ, if_neg hx, step]
       rw [h0, h1, add_comm]
-      exact add_le_add_left (hP.step_mono ih x) 1
+      exact add_le_add_right (hP.step_mono ih x) 1
 
 /-- The survival probability decays at least like the inverse of the time. -/
 theorem IsMeanTime.nsmul_survival_le (hP : IsChain P) (hJ : J.Nonempty) (hw : IsMeanTime P J w)

@@ -1,4 +1,5 @@
 {
+ "scriptFile": "lamb_onshell.py",
  "probe": "lamb_onshell",
  "date": "2026-12-22",
  "preregistration": "computations/probes/lamb_onshell/PREREGISTRATION.md",

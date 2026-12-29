@@ -29,7 +29,7 @@ theorem hasFPowerSeriesOnBall {a : ℕ → ℂ}
   r_pos := one_pos
   hasSum := fun {y} hy => by
     have hy' : ‖y‖ < 1 := by
-      rw [EMetric.mem_ball, edist_zero_right] at hy
+      rw [Metric.mem_eball, edist_zero_right] at hy
       exact_mod_cast (by simpa [enorm] using hy : ‖y‖₊ < 1)
     rw [zero_add]
     refine (h y hy').congr_fun fun n => ?_

@@ -67,8 +67,9 @@ def main():
                       "C = -(q0-1), -(q0-1)/2 and 0; AME2020 comparison only; nothing wired.")
     w.add_data("G_MeV", flat)
     w.add_data("C_arms", {k: P._fmt(mp.mpf(repr(v))) for k, v in arms.items()})
-    for k, v in preds.items():
-        w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0, source="PREREGISTRATION.md addendum D20")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from preregistered_outcome import record_predictions  # noqa: E402
+    record_predictions(w, preds, Path(__file__).resolve().parent / "PREREGISTRATION.md", "PREREGISTRATION.md addendum D20")
     w.save()
 
 

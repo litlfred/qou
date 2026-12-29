@@ -50,6 +50,6 @@ lemma mean_inv_sq (r : ℝ) : ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ (E : E3) (t 
   have hm : Measurable fun w : E3 => ENNReal.ofReal (AsymptoticLinking.ker (w - t⁻¹ • E)) :=
     (measurable_ker.comp (measurable_id.sub_const _)).ennreal_ofReal
   rw [lintegral_const_mul _ (hm.const_mul _), lintegral_const_mul _ hm]
-  exact mul_le_mul_left' (mul_le_mul_left' (lintegral_ker_le _ _) _) _
+  exact mul_le_mul_right (mul_le_mul_right (lintegral_ker_le _ _) _) _
 
 end MathlibExt.KhesinClosed

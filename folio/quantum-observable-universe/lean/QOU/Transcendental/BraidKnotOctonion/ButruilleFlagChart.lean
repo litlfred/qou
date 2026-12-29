@@ -42,7 +42,7 @@ noncomputable def chartM : OpenPartialHomeomorph FlagM E6 where
     rw [toC_ofC]; exact mk_sect_coordC hg _ _
   right_inv' u _ := by
     change ofC (coordC (sectM (toC u))) = u
-    rw [sectM, coordC_sect, ofC_toC]
+    rw [sectM]; erw [coordC_sect]; rw [ofC_toC]
   open_source := isOpen_cellM
   open_target := isOpen_univ
   continuousOn_toFun := continuousOn_coordM

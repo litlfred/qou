@@ -8,6 +8,9 @@ import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 import Mathlib.RingTheory.Bialgebra.Hom
 import MathlibExt.HopfAntipodeAntimul
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The tangent algebra of a commutative Hopf algebra is a Hopf algebra
 
@@ -151,11 +154,9 @@ variable {R A}
 lemma diff₂_mul (x y : A ⊗[R] A) :
     diff₂ R A (x * y) = incl₂ R A x * diff₂ R A y + incl₂ R A y * diff₂ R A x := by
   induction x with
-  | zero => simp
   | add x₁ x₂ h₁ h₂ => simp only [add_mul, map_add, h₁, h₂, mul_add]; abel
   | tmul a b =>
     induction y with
-    | zero => simp
     | add y₁ y₂ h₁ h₂ => simp only [add_mul, map_add, h₁, h₂, mul_add]; abel
     | tmul c d =>
       simp only [Algebra.TensorProduct.tmul_mul_tmul, diff₂_tmul, incl₂_tmul, diff_mul, map_mul,
@@ -208,20 +209,18 @@ noncomputable def diff₃ : A ⊗[R] (A ⊗[R] A) →ₗ[R] T ⊗[R] (T ⊗[R] T
 
 set_option synthInstance.maxHeartbeats 100000 in
 lemma assoc_incl₂_tmul (x : A ⊗[R] A) (b : A) :
-    Algebra.TensorProduct.assoc R R T T T (incl₂ R A x ⊗ₜ[R] incl R b) =
+    Algebra.TensorProduct.assoc R R R T T T (incl₂ R A x ⊗ₜ[R] incl R b) =
       incl₃ (TensorProduct.assoc R A A A (x ⊗ₜ b)) := by
   induction x with
-  | zero => simp only [map_zero, zero_tmul]
   | add x y hx hy => simp only [map_add, add_tmul, hx, hy]
   | tmul a c => simp
 
 set_option synthInstance.maxHeartbeats 100000 in
 lemma assoc_diff₂_tmul (x : A ⊗[R] A) (b : A) :
-    Algebra.TensorProduct.assoc R R T T T
+    Algebra.TensorProduct.assoc R R R T T T
         (diff₂ R A x ⊗ₜ[R] incl R b + incl₂ R A x ⊗ₜ[R] diff R b) =
       diff₃ (TensorProduct.assoc R A A A (x ⊗ₜ b)) := by
   induction x with
-  | zero => simp only [map_zero, zero_tmul, add_zero]
   | add x y hx hy =>
     simp only [map_add, add_tmul] at hx hy ⊢
     rw [← hx, ← hy]; abel
@@ -229,21 +228,19 @@ lemma assoc_diff₂_tmul (x : A ⊗[R] A) (b : A) :
 
 set_option synthInstance.maxHeartbeats 100000 in
 lemma assoc_map_comulHom_incl₂ (t : A ⊗[R] A) :
-    Algebra.TensorProduct.assoc R R T T T
+    Algebra.TensorProduct.assoc R R R T T T
         (Algebra.TensorProduct.map (comulHom R A) (.id R T) (incl₂ R A t)) =
       incl₃ (TensorProduct.assoc R A A A (comul.rTensor A t)) := by
   induction t with
-  | zero => simp only [map_zero]
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a b => simpa using assoc_incl₂_tmul (R := R) (comul a) b
 
 set_option synthInstance.maxHeartbeats 100000 in
 lemma assoc_map_comulHom_diff₂ (t : A ⊗[R] A) :
-    Algebra.TensorProduct.assoc R R T T T
+    Algebra.TensorProduct.assoc R R R T T T
         (Algebra.TensorProduct.map (comulHom R A) (.id R T) (diff₂ R A t)) =
       diff₃ (TensorProduct.assoc R A A A (comul.rTensor A t)) := by
   induction t with
-  | zero => simp only [map_zero]
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a b => simpa using assoc_diff₂_tmul (R := R) (comul a) b
 
@@ -252,7 +249,6 @@ lemma map_id_comulHom_incl₂ (t : A ⊗[R] A) :
     Algebra.TensorProduct.map (.id R T) (comulHom R A) (incl₂ R A t) =
       incl₃ (comul.lTensor A t) := by
   induction t with
-  | zero => simp only [map_zero]
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a b => simp
 
@@ -261,12 +257,11 @@ lemma map_id_comulHom_diff₂ (t : A ⊗[R] A) :
     Algebra.TensorProduct.map (.id R T) (comulHom R A) (diff₂ R A t) =
       diff₃ (comul.lTensor A t) := by
   induction t with
-  | zero => simp only [map_zero]
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a b => simp
 
 theorem comulHom_coassoc :
-    (Algebra.TensorProduct.assoc R R T T T).toAlgHom.comp
+    (Algebra.TensorProduct.assoc R R R T T T).toAlgHom.comp
         ((Algebra.TensorProduct.map (comulHom R A) (.id R T)).comp (comulHom R A)) =
       (Algebra.TensorProduct.map (.id R T) (comulHom R A)).comp (comulHom R A) := by
   refine hom_ext (R := R) (A := A) (C := T ⊗[R] (T ⊗[R] T)) (fun a => ?_) (fun a => ?_)
@@ -281,7 +276,6 @@ lemma map_counitHom_id_incl₂ (t : A ⊗[R] A) :
     Algebra.TensorProduct.map (counitHom R A) (.id R T) (incl₂ R A t) =
       (incl R).toLinearMap.lTensor R (counit.rTensor A t) := by
   induction t with
-  | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a b => simp
 
@@ -289,7 +283,6 @@ lemma map_counitHom_id_diff₂ (t : A ⊗[R] A) :
     Algebra.TensorProduct.map (counitHom R A) (.id R T) (diff₂ R A t) =
       (diff R).lTensor R (counit.rTensor A t) := by
   induction t with
-  | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a b => simp
 
@@ -297,7 +290,6 @@ lemma map_id_counitHom_incl₂ (t : A ⊗[R] A) :
     Algebra.TensorProduct.map (.id R T) (counitHom R A) (incl₂ R A t) =
       (incl R).toLinearMap.rTensor R (counit.lTensor A t) := by
   induction t with
-  | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a b => simp
 
@@ -305,7 +297,6 @@ lemma map_id_counitHom_diff₂ (t : A ⊗[R] A) :
     Algebra.TensorProduct.map (.id R T) (counitHom R A) (diff₂ R A t) =
       (diff R).rTensor R (counit.lTensor A t) := by
   induction t with
-  | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a b => simp
 
@@ -361,7 +352,6 @@ lemma lift_antipodeT_id (t : A ⊗[R] A) :
       Algebra.TensorProduct.lift (antipodeT R A) (.id R T) (fun _ => .all _) (diff₂ R A t) =
         diff R (LinearMap.mul' R A ((HopfAlgebra.antipode R).rTensor A t)) := by
   induction t with
-  | zero => simp
   | add x y hx hy => simp only [map_add, hx.1, hx.2, hy.1, hy.2, and_self]
   | tmul a b => constructor <;> simp [diff_mul, mul_comm, add_comm]
 
@@ -371,7 +361,6 @@ lemma lift_id_antipodeT (t : A ⊗[R] A) :
       Algebra.TensorProduct.lift (.id R T) (antipodeT R A) (fun _ _ => .all _ _) (diff₂ R A t) =
         diff R (LinearMap.mul' R A ((HopfAlgebra.antipode R).lTensor A t)) := by
   induction t with
-  | zero => simp
   | add x y hx hy => simp only [map_add, hx.1, hx.2, hy.1, hy.2, and_self]
   | tmul a b => constructor <;> simp [diff_mul, mul_comm, add_comm]
 
@@ -411,14 +400,12 @@ lemma antipode_diff (a : A) : HopfAlgebra.antipode R (diff R a) =
 lemma map_retr_incl₂ (t : A ⊗[R] A) :
     Algebra.TensorProduct.map (retr R) (retr R) (incl₂ R A t) = t := by
   induction t with
-  | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a b => simp
 
 lemma map_retr_diff₂ (t : A ⊗[R] A) :
     Algebra.TensorProduct.map (retr R) (retr R) (diff₂ R A t) = 0 := by
   induction t with
-  | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy, add_zero]
   | tmul a b => simp
 

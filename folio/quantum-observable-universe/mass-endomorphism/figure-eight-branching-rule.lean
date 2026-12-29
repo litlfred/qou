@@ -254,7 +254,7 @@ character of the word in `ρ_μ`. The proof sorts the standard tableaux of shape
 -- Ref: [hoefsmit1974]; [sagan2001] Proposition 3.7.1
 theorem figure_eight_hbranch_seminormal {R : Type*} [Field R] {q : R} (hq : q ≠ 0)
     (h4 : q ^ 4 ≠ 1) (lambda : List ℕ) (hlam : lambda.Pairwise (· ≥ ·))
-    (hn : 3 ≤ (YoungDiagram.ofRowLens lambda hlam).cells.card) :
+    (hn : 3 ≤ (YoungDiagram.ofRowLens lambda (List.sortedGE_iff_pairwise.mpr hlam)).cells.card) :
     fig8Trace q hn = (skewSYTCount [3] lambda : R) * fig8Char1 q q
       + (skewSYTCount [1, 1, 1] lambda : R) * fig8Char1 q (-q⁻¹)
       + (skewSYTCount [2, 1] lambda : R) * fig8CharStd q := by
@@ -274,7 +274,7 @@ representation: `tr ρ_λ((σ₁σ₂⁻¹)²) = (f^{λ/[3]} + f^{λ/[1³]} - f^
 -- Ref: [hoefsmit1974]; [leitner2026] §5.11
 theorem figure_eight_branching_rule_seminormal {R : Type*} [Field R] {q : R} (hq : q ≠ 0)
     (h4 : q ^ 4 ≠ 1) (lambda : List ℕ) (hlam : lambda.Pairwise (· ≥ ·))
-    (hn : 3 ≤ (YoungDiagram.ofRowLens lambda hlam).cells.card) :
+    (hn : 3 ≤ (YoungDiagram.ofRowLens lambda (List.sortedGE_iff_pairwise.mpr hlam)).cells.card) :
     fig8Trace q hn = ((skewSYTCount [3] lambda : R) + (skewSYTCount [1, 1, 1] lambda : R)
           - (skewSYTCount [2, 1] lambda : R))
         + (skewSYTCount [2, 1] lambda : R) * (2 * heckeH q ^ 2 + heckeH q ^ 4) :=

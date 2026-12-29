@@ -34,7 +34,7 @@ theorem exists_tendsto_bav₂ {ψ : Ω → Ω} (hφ : MeasurePreserving φ μ μ
       (atTop ×ˢ atTop) (𝓝 0) := by
     have hs := (hPl.comp tendsto_snd).add (hQl.comp (tendsto_fst (f := atTop) (g := atTop)))
     rw [add_zero] at hs
-    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hs (fun _ => zero_le _)
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hs (fun _ => zero_le)
       fun p => ?_
     refine (n1_triangle (h := bav φ p.1 P)
       (integrable_bav hφ (integrable_bav hψ hf _) _).1 (integrable_bav hφ hP _).1).trans ?_

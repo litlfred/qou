@@ -286,7 +286,7 @@ theorem map_inverse_two_of_isUnit (τ : R →+* S) (h2 : IsUnit (2 : R)) :
     τ (Ring.inverse 2) = Ring.inverse 2 := by
   have hm : (2 : S) * τ (Ring.inverse 2) = 1 := by
     rw [← map_ofNat τ 2, ← map_mul, Ring.mul_inverse_cancel _ h2, map_one]
-  have hS : IsUnit (2 : S) := isUnit_of_mul_eq_one _ _ hm
+  have hS : IsUnit (2 : S) := IsUnit.of_mul_eq_one (a := _) _ hm
   calc τ (Ring.inverse 2) = Ring.inverse 2 * (2 * τ (Ring.inverse 2)) := by
         rw [← mul_assoc, Ring.inverse_mul_cancel _ hS, one_mul]
     _ = Ring.inverse 2 := by rw [hm, mul_one]

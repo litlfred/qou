@@ -30,6 +30,7 @@ theorem lambda_invariant (b0 b1 : ℝ) (hb0 : b0 ≠ 0) (u : ℝ → ℝ)
     have hc := (hasDerivAt_F b0 b1 (u s) hb0 (hw s)).comp s (hflow s)
     have := hc.sub (hasDerivAt_id s)
     convert this using 1
+    all_goals try (funext t; rfl)
     rw [hstr s]
     simp
   have hdiff : Differentiable ℝ (fun s => F b0 b1 (u s) - s) :=

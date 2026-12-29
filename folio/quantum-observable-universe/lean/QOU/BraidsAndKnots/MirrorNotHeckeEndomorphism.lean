@@ -62,7 +62,7 @@ theorem symmetric_mirror_forces (c Q t : K) (hc : c * Q = Q * Q - 1)
   -- multiply `h3` by `Q²` and use `t·Q = 1`
   have : (t * Q) * (t * Q) = (c * Q) * (t * Q) + Q * Q := by
     have := congrArg (fun x => x * (Q * Q)) h3
-    simp only at this
+    try simp only at this
     calc (t * Q) * (t * Q) = (t * t) * (Q * Q) := by ring
       _ = (c * t + 1) * (Q * Q) := this
       _ = (c * Q) * (t * Q) + Q * Q := by ring

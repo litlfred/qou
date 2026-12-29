@@ -20,6 +20,6 @@ variable {q : ℂ}
 theorem phi_differentiableAt (hq : 1 < ‖q‖) {ξ : ℂ} (h : ∀ n : ℕ, ξ ≠ q ^ n) :
     DifferentiableAt ℂ (phi q) ξ := by
   have := differentiableAt_sub hq Set.univ (ξ₀ := ξ) fun n _ => h n
-  simpa only [Set.indicator_univ] using this
+  simp only [Set.indicator_univ] at this; exact this
 
 end MathlibExt.TwoLevel

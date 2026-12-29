@@ -29,7 +29,7 @@ theorem HasPolarPart.comp_affine {c d q : ℂ} (hc : c ≠ 0) (hq : c * q + d = 
     HasPolarPart (fun z => f (c * z + d)) q (A.comp (C c⁻¹ * X)) := by
   obtain ⟨u, hu, he⟩ := hf
   refine ⟨fun z => u (c * z + d), ?_, ?_⟩
-  · exact AnalyticAt.comp' (by rw [hq]; exact hu) (by fun_prop)
+  · exact AnalyticAt.comp (by rw [hq]; exact hu) (by fun_prop)
   · have ht : Tendsto (fun z => c * z + d) (𝓝[≠] q) (𝓝[≠] p) := by
       refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
       · rw [← hq]; exact ((by fun_prop : Continuous fun z => c * z + d).tendsto q).mono_left nhdsWithin_le_nhds

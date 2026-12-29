@@ -101,9 +101,9 @@ theorem dvd_rankAtStalk {S M : Type*} [CommRing S] [AddCommGroup M] [Module S M]
       rw [← Module.End.one_apply (R := S) a, ← Module.End.one_apply (R := S) b, h2]; rfl⟩
     rw [rankAtStalk_eq_zero_of_subsingleton]; exact dvd_zero _
   · obtain ⟨N, N', hc, ⟨f⟩⟩ := e.exists_pow_equiv
-    have : Projective S N := Projective.of_split N.subtype (N.linearProjOfIsCompl N' hc)
+    have : Projective S N := Projective.of_split N.subtype (N.projectionOnto N' hc)
       (LinearMap.ext fun x => Submodule.linearProjOfIsCompl_apply_left hc x)
-    have : Module.Finite S N := Module.Finite.of_surjective (N.linearProjOfIsCompl N' hc)
+    have : Module.Finite S N := Module.Finite.of_surjective (N.projectionOnto N' hc)
       (LinearMap.range_eq_top.1 (Submodule.linearProjOfIsCompl_range hc))
     rw [rankAtStalk_eq_of_equiv f, rankAtStalk_pi, finsum_eq_sum_of_fintype, Finset.sum_const,
       Finset.card_univ, smul_eq_mul]
@@ -145,7 +145,7 @@ theorem nonempty_iff_dvd :
     let e : (Fin m → Fin k → S) ≃ₗ[S] (Fin (k * m) → S) :=
       (LinearEquiv.curry S S (Fin m) (Fin k)).symm.trans
         (LinearEquiv.funCongrLeft S S ((finProdFinEquiv.symm).trans (Equiv.prodComm _ _)))
-    exact ⟨(e.algConj S).toAlgHom.comp d⟩
+    exact ⟨(e.conjAlgEquiv S).toAlgHom.comp d⟩
 
 end Rings
 
@@ -160,24 +160,28 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
 /-- The matrix units of the sum of copies of an object: project to the place `j`, include at `i`. -/
 noncomputable def biproductUnits {ι : Type} [Fintype ι] [DecidableEq ι] (X : C)
     [HasBiproduct fun _ : ι => X] : MatrixUnits ι (CategoryTheory.End (⨁ fun _ : ι => X)) where
-  u i j := biproduct.π (fun _ : ι => X) j ≫ biproduct.ι (fun _ : ι => X) i
+  u i j := .of (biproduct.π (fun _ : ι => X) j ≫ biproduct.ι (fun _ : ι => X) i)
   mul i j k l := by
-    rw [End.mul_def]
+    ext1
+    rw [End.mul_asHom]
     by_cases h : j = k
     · subst h; simp
     · simp [h, Ne.symm h]
-  sum := biproduct.total
+  sum := by
+    ext1
+    rw [End.sum_asHom]
+    exact biproduct.total
 
 variable {S : Type*} [CommRing S] [Linear S C]
 
 /-- Endomorphisms of `Y` act linearly on the morphisms from `X` to `Y`. -/
 def postComp (S : Type*) [CommRing S] [Linear S C] (X Y : C) :
     CategoryTheory.End Y →+* Module.End S (X ⟶ Y) where
-  toFun f := Linear.rightComp S X f
+  toFun f := Linear.rightComp S X f.asHom
   map_one' := by ext g; exact Category.comp_id g
-  map_mul' f g := by ext h; exact (Category.assoc h g f).symm
+  map_mul' f g := by ext h; exact (Category.assoc h g.asHom f.asHom).symm
   map_zero' := by ext g; exact comp_zero
-  map_add' f g := by ext h; exact Preadditive.comp_add _ _ _ h f g
+  map_add' f g := by ext h; exact Preadditive.comp_add _ _ _ h f.asHom g.asHom
 
 /-- If the endomorphisms of `X` are the scalars, the morphisms from `X` to `X^κ` have a basis with
 one element for each copy. -/

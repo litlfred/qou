@@ -36,7 +36,7 @@ theorem tendsto_center {F : ι → ℂ → ℂ} {c : ℂ} {R M : ℝ} (hR : 0 < 
     have := hb z hz
     have := hb c (mem_ball_self hR)
     linarith
-  have h1 := Complex.dist_le_div_mul_dist_of_mapsTo_ball hd hmaps hhR
+  have h1 := Complex.dist_le_div_mul_dist_of_mapsTo_ball hd (hmaps.mono_right Metric.ball_subset_closedBall) hhR
   have h2 : 3 * M / R * dist h c < ε / 2 := by
     have := lt_of_lt_of_le hhc (min_le_right _ _)
     calc 3 * M / R * dist h c < 3 * M / R * (ε * R / (6 * M)) := by gcongr

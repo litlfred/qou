@@ -56,6 +56,10 @@ import Mathlib.Tactic.Group
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
+
 set_option autoImplicit false
 
 namespace QOU.BraidsAndKnots.CitedBorromeanConnectedSumAndCoendRibbon
@@ -560,7 +564,7 @@ theorem ascRun_mul_σ {n : ℕ} :
         show (ascRun n (k + 1) hk1 * σ ⟨k + 1, hk⟩) * σ ⟨i, by omega⟩ =
           σ ⟨i + 1, by omega⟩ * (ascRun n (k + 1) hk1 * σ ⟨k + 1, hk⟩)
         have hcomm : σ ⟨k + 1, hk⟩ * σ ⟨i, by omega⟩ = σ ⟨i, by omega⟩ * σ ⟨k + 1, hk⟩ :=
-          (artin_σ_comm ⟨i, by omega⟩ ⟨k + 1, hk⟩ (by simpa using hik)).symm
+          (artin_σ_comm ⟨i, by omega⟩ ⟨k + 1, hk⟩ (by simpa using Nat.succ_le_of_lt hik)).symm
         calc (ascRun n (k + 1) hk1 * σ ⟨k + 1, hk⟩) * σ ⟨i, by omega⟩
             = ascRun n (k + 1) hk1 * (σ ⟨k + 1, hk⟩ * σ ⟨i, by omega⟩) := by group
           _ = (ascRun n (k + 1) hk1 * σ ⟨i, by omega⟩) * σ ⟨k + 1, hk⟩ := by
@@ -649,7 +653,7 @@ theorem fullCycle_inv_conj_σ0 :
               inclLeft (m + 1) 1 (fullCycle (m + 1)) =
             Aprev * sMid * Aprev⁻¹ := by
         have hmap := congrArg (inclLeft (m + 1) 1) ih
-        simpa only [map_mul, map_inv, inclLeft_σ, Aprev, sMid] using hmap
+        simpa only [map_mul, map_inv, inclLeft_σ, Fin.castAdd_mk, Aprev, sMid] using hmap
       have hAprev_eq : Aprev = ascRun (m + 2) m (by omega) := by
         unfold Aprev fullCycle
         rw [inclLeft_ascRun m m (le_refl m), hinc m (Nat.le_succ m)]

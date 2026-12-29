@@ -82,7 +82,7 @@ theorem sub_one_not_mem_span_p_pow {k : ℕ} (hk : 2 ≤ k) :
         = d' * (X - 1) ^ ((k - 2) + 1 + 1) := by ring
       _ = X - 1 := by rw [← hk']; exact hm
       _ = (X - 1) * 1 := (mul_one _).symm
-  have hdeg := natDegree_eq_zero_of_isUnit (isUnit_of_mul_eq_one _ _ hunit)
+  have hdeg := natDegree_eq_zero_of_isUnit (IsUnit.of_mul_eq_one (a := _) _ hunit)
   rw [← C_1, natDegree_X_sub_C] at hdeg
   exact one_ne_zero hdeg
 

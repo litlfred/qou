@@ -343,7 +343,7 @@ theorem coord_periodic_of_nonneg (hε : IsSkew m ε) (hc : OfType c r) (hij : i 
   obtain ⟨a, ha, hA⟩ := matSeq_row hij hc.add_two h0 h1 hp li lj
   refine window_periodic hc hP hu hrel hcomm ha (W := fun n => x n l) fun n hn => ?_
   have hn' : n < coxeterNumber c + 2 := by simp only [period] at hn; omega
-  dsimp only
+  (try dsimp only)
   rw [(h n hn').other l (ne_alt li lj n), (hA n).1, hQ, hz, hv]
 
 /-- The commutation relation of the two coordinates at which one mutates. -/
@@ -537,7 +537,7 @@ theorem quantum_seed_periodic (hε : IsSkew m ε) (hij : i ≠ j) (hc : c ≤ 3)
         obtain ⟨k, hk⟩ : ∃ k, T - n = k + 1 := ⟨T - n - 1, by omega⟩
         have := (h k (by omega)).symm
         rw [matSeq_reverse ε i j n hn.le, alt_reverse i j n hn.le]
-        dsimp only
+        (try dsimp only)
         rw [hk, show T + 1 - n = k + 2 by omega, show T - (n + 1) = k by omega, alt_add_two]
         exact this) σi σj σl
   rw [closing_reverse, hT] at X

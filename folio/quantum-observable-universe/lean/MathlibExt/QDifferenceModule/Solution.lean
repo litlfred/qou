@@ -160,7 +160,7 @@ theorem exists_solution (hk : IsField k) (m : ℕ) (B : ℕ → PowerSeries k) (
   · ext j
     rw [map_sum, map_zero]
     simp only [PowerSeries.coeff_mul, PowerSeries.coeff_mk]
-    have hre : ∀ i, ∑ p ∈ Finset.antidiagonal j,
+    have hre : ∀ i, ∑ p ∈ Finset.HasAntidiagonal.antidiagonal j,
         PowerSeries.coeff p.1 (B i) * (r ^ (i * p.2) * y p.2) =
         ∑ l ∈ Finset.range (j + 1), PowerSeries.coeff (j - l) (B i) * (r ^ (i * l) * y l) :=
             fun i => by

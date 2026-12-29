@@ -1,4 +1,7 @@
-import Mathlib.Algebra.GeomSum
+import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Algebra.Field.GeomSum
+import Mathlib.Algebra.Order.Ring.GeomSum
+import Mathlib.Algebra.Order.Field.GeomSum
 
 /-!
 # The q-volume denominator identity

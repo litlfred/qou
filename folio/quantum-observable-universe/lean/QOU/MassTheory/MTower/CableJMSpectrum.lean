@@ -142,7 +142,7 @@ theorem isUnit_h : IsUnit (T.q - T.qi) := by
   rw [ev_one] at h1
   have : T.q - T.qi = T.qi * (T.q ^ 2 - 1) := by linear_combination (-T.q) * T.hq
   rw [this]
-  exact (isUnit_of_mul_eq_one_right _ _ T.hq).mul h1
+  exact (IsUnit.of_mul_eq_one_right (b := _) _ T.hq).mul h1
 
 /-- A simple-root annihilator makes a generalised eigenvector honest. -/
 theorem sub_mul_eq_zero_of_sq' {N : Finset ℤ} {L y : B} {c : ℤ}
@@ -177,7 +177,7 @@ theorem isUnit_h' : IsUnit (T.q + T.qi) := by
   rw [e2, show T.q ^ 2 * T.q ^ 2 - 1 = (T.q ^ 2 + 1) * (T.q ^ 2 - 1) by ring] at h2
   have : T.q + T.qi = T.qi * (T.q ^ 2 + 1) := by linear_combination (-T.q) * T.hq
   rw [this]
-  exact (isUnit_of_mul_eq_one_right _ _ T.hq).mul (isUnit_of_mul_isUnit_left h2)
+  exact (IsUnit.of_mul_eq_one_right (b := _) _ T.hq).mul (isUnit_of_mul_isUnit_left h2)
 
 omit hgen in
 theorem JE_mono {m m' : ℕ} {w : ℕ → ℤ} {x : B} (hx : T.JE m w x) (h : m' ≤ m) : T.JE m' w x :=

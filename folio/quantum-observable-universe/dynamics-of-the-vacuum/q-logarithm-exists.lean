@@ -346,8 +346,8 @@ theorem qInt_three (q : Rˣ) : qInt q 3 = qInt q 2 ^ 2 - 1 := by
   have e1 : ((q ^ 2 : Rˣ) : R) = (q : R) ^ 2 := by push_cast; ring
   have e2 : (((q ^ 2)⁻¹ : Rˣ) : R) = ((q⁻¹ : Rˣ) : R) ^ 2 := by
     rw [← inv_pow]; push_cast; ring
-  simp only [zpow_ofNat]
-  rw [e1, e2]
+  (try simp only [zpow_ofNat])
+  (try rw [e1, e2])
   linear_combination (-2:R) * h
 
 /-- Substituting into the constant `1` gives `1`. -/

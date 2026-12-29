@@ -35,7 +35,7 @@ theorem quotient_series {A E : PowerSeries ℤ} (h1 : PowerSeries.constantCoeff 
   have p0 : 0 < ‖κ₀‖ / 2 := half_pos (norm_pos_iff.2 h0)
   have d0 : PowerSeries.coeff 0 (T A) ≠ 0 := by
     rw [co, PowerSeries.coeff_zero_eq_constantCoeff_apply, h1]; simp
-  obtain ⟨r, r0, rl, un⟩ := exists_isUnit p0 ⟨T A, by simpa only [← co] using nA⟩ d0
+  obtain ⟨r, r0, rl, un⟩ := exists_isUnit p0 ⟨T A, by simp only [← co] at nA; exact nA⟩ d0
   obtain ⟨j, hj⟩ := un.exists_right_inv
   have hj' : T A * j.1 = 1 := congrArg Subtype.val hj
   have m := congrArg T (mul_quot h1 E)

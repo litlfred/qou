@@ -174,8 +174,8 @@ theorem sum_strictColourings (r : Fin m → Fin m → Prop) [DecidableRel r] (q 
   · intro σ hσ
     obtain ⟨h1, h2⟩ := mem_strictColourings.1 hσ
     refine mem_strictPartitions.2 ⟨fun x => ?_, fun x y h hne => ?_⟩
-    · have := h1 x; simp only; omega
-    · have := h2 y x h hne.symm; have := h1 y; simp only; omega
+    · have := h1 x; omega
+    · have := h2 y x h hne.symm; have := h1 y; omega
   · intro σ _; ext x; simp
   · intro σ hσ
     ext x

@@ -26,7 +26,7 @@ lemma Reg.smul {χ : ℝ → ℝ} (hχ : ContDiff ℝ 1 χ) (h : Reg a η) : Reg
   refine ⟨hχ.continuous.continuousOn.smul h1, C, hC, A * B + A' * D, fun t ht => ?_⟩
   obtain ⟨d1, b1⟩ := hB t ht
   have hti := Ioo_subset_Icc_self ht.1
-  have h3 := ((hχ.differentiable le_rfl) t).hasDerivAt.smul d1.hasDerivAt
+  have h3 := ((hχ.differentiable (by simp)) t).hasDerivAt.smul d1.hasDerivAt
   refine ⟨h3.differentiableAt, h3.deriv ▸ (norm_add_le _ _).trans (add_le_add ?_ ?_)⟩
   · rw [norm_smul]
     exact mul_le_mul (hA t hti) b1 (norm_nonneg _) ((norm_nonneg _).trans (hA t hti))

@@ -2,6 +2,7 @@ import Mathlib.Algebra.Algebra.Defs
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Ring
 
 /-!
 # `QOU.Nuclear.SpinIsospinEdgeChannelSplit` — the like and pn edge classes split by spin–isospin channel
@@ -92,8 +93,7 @@ theorem fixCount_prodMap {X Y : Type*} [Fintype X] [DecidableEq X] [Fintype Y] [
   unfold fixCount
   rw [← Finset.card_product, ← Finset.filter_product, Finset.univ_product_univ]
   congr 1
-  ext ⟨x, y⟩
-  simp [Prod.ext_iff]
+  try (ext ⟨x, y⟩; simp [Prod.ext_iff])
 
 theorem fixCount_id {X : Type*} [Fintype X] [DecidableEq X] :
     fixCount (id : X → X) = Fintype.card X := by

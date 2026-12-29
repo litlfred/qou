@@ -77,23 +77,23 @@ lemma Net.mean_ladder_pol {𝒜 : Set (ℝ → M)} (h𝒜 : Loops I 𝒜) (R : F
     refine Finset.sum_le_sum fun j _ => ?_
     rw [lintegral_const_mul _ (hm j), lintegral_add_right _ (m₃ j), lintegral_add_right _ (m₂ j),
       lintegral_add_right _ (m₁ j), lintegral_const, measure_univ, mul_one, mul_assoc]
-    refine mul_le_mul_left' ?_ _
+    refine mul_le_mul_right ?_ _
     set X := turning l κ R r a b with hX
     have x1 : P j ≤ 1 * (1 + X) := by
       rw [one_mul]
       refine le_trans ?_ le_add_self
-      exact (Finset.single_le_sum (f := P) (fun _ _ => zero_le _) (Finset.mem_univ j)).trans
+      exact (Finset.single_le_sum (f := P) (fun _ _ => zero_le) (Finset.mem_univ j)).trans
         le_self_add
     have x2 : ∀ m, swing (κ m) r a (κ m (b (grid K m))) ≤ X := fun m =>
       (Finset.single_le_sum (f := fun m : Fin K => swing (κ m) r a (κ m (b (grid K m))))
-        (fun _ _ => zero_le _) (Finset.mem_univ m)).trans le_add_self
+        (fun _ _ => zero_le) (Finset.mem_univ m)).trans le_add_self
     have x3 : ∫⁻ v, F₂ j v ∂(ranV ν x δ) ≤ C₂ j * (1 + X) :=
-      (i₂ j).trans (le_mul_of_one_le_right (zero_le _) le_self_add)
+      (i₂ j).trans (le_mul_of_one_le_right zero_le le_self_add)
     rw [add_mul, add_mul, add_mul]
     exact add_le_add (add_le_add (add_le_add x1 ((i₁ j).trans
-      (mul_le_mul_left' (add_le_add le_rfl (x2 _)) _))) x3)
-        ((i₃ j).trans (mul_le_mul_left' (add_le_add le_rfl (x2 _)) _))
-  · refine Finset.sum_le_sum fun j _ => mul_le_mul_left' (add_le_add (add_le_add (add_le_add
+      (mul_le_mul_right (add_le_add le_rfl (x2 _)) _))) x3)
+        ((i₃ j).trans (mul_le_mul_right (add_le_add le_rfl (x2 _)) _))
+  · refine Finset.sum_le_sum fun j _ => mul_le_mul_right (add_le_add (add_le_add (add_le_add
       le_rfl ?_) ?_) ?_) _
     · rw [rungP, N.pol_grid hv]; exact b₁ j v hv
     · rw [absGauss_congr_right (N.pol_piece hv j)]; exact b₂ j v

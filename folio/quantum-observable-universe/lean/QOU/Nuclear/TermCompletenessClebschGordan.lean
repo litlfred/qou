@@ -155,7 +155,7 @@ theorem trace_eq_sum (X : Module.End R (n → R)) : LinearMap.trace R _ X = ∑ 
   refine Finset.sum_congr rfl fun i _ => ?_
   have hs : (fun j' => if j' = i then (1 : R) else 0) = Pi.single i 1 := by
     funext j; simp [Pi.single_apply]
-  rw [LinearMap.toMatrix'_apply, ent, hs]
+  rw [LinearMap.toMatrix'_apply, ent]
 
 /-! ### Tensor product of operators -/
 
@@ -1286,16 +1286,15 @@ private theorem qLaurent_zpow_val {R : Type*} [CommRing R] (z : ℤ) :
       rw [← LaurentPolynomial.T_add]
 
 private theorem laurent_T_apply {R : Type*} [CommRing R] (z k : ℤ) :
-    (LaurentPolynomial.T z : LaurentPolynomial R) k = if z = k then 1 else 0 := by
-  change (Finsupp.single z (1 : R)) k = _
-  exact Finsupp.single_apply
+    (LaurentPolynomial.T z : LaurentPolynomial R).coeff k = if z = k then 1 else 0 :=
+  LaurentPolynomial.T_apply k z
 
 /-- Leading-monomial triangularity of `ch_V m (qLaurent R)`:
 coefficient `(m : ℤ)` is `1`, and every coefficient `k > m` vanishes. -/
 theorem ch_V_laurent_coeff_top {R : Type*} [CommRing R] (m : ℕ) :
-    (ch_V m (qLaurent R)) (m : ℤ) = 1 := by
+    (ch_V m (qLaurent R)).coeff (m : ℤ) = 1 := by
   unfold ch_V
-  rw [Finsupp.finset_sum_apply]
+  rw [AddMonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply]
   rw [sum_eq_single 0]
   · simp only [Nat.cast_zero, mul_zero, sub_zero]
     rw [qLaurent_zpow_val, laurent_T_apply, if_pos rfl]
@@ -1305,9 +1304,9 @@ theorem ch_V_laurent_coeff_top {R : Type*} [CommRing R] (m : ℕ) :
   · simp
 
 theorem ch_V_laurent_coeff_gt {R : Type*} [CommRing R] (m : ℕ) {k : ℤ} (hk : (m : ℤ) < k) :
-    (ch_V m (qLaurent R)) k = 0 := by
+    (ch_V m (qLaurent R)).coeff k = 0 := by
   unfold ch_V
-  rw [Finsupp.finset_sum_apply]
+  rw [AddMonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply]
   refine sum_eq_zero fun j _ => ?_
   rw [qLaurent_zpow_val, laurent_T_apply, if_neg]
   omega
@@ -1319,21 +1318,21 @@ theorem ch_V_sum_eq_zero_imp_zero {R : Type*} [CommRing R] (c : ℕ → R) :
   | 0, hsum, m, hm => by
     have hm0 : m = 0 := by omega
     subst hm0
-    have h0 : (∑ m ∈ range 1, c m • ch_V m (qLaurent R)) ((0 : ℕ) : ℤ) =
-        (0 : LaurentPolynomial R) ((0 : ℕ) : ℤ) := congrArg (fun p => p ((0 : ℕ) : ℤ)) hsum
-    rw [sum_range_one, Finsupp.smul_apply, ch_V_laurent_coeff_top 0, smul_eq_mul, mul_one,
-      Finsupp.coe_zero, Pi.zero_apply] at h0
+    have h0 : (∑ m ∈ range 1, c m • ch_V m (qLaurent R)).coeff ((0 : ℕ) : ℤ) =
+        (0 : LaurentPolynomial R).coeff ((0 : ℕ) : ℤ) := congrArg (fun p => p.coeff ((0 : ℕ) : ℤ)) hsum
+    rw [sum_range_one, AddMonoidAlgebra.coeff_smul_apply, ch_V_laurent_coeff_top 0, smul_eq_mul, mul_one] at h0
     exact h0
   | N + 1, hsum, m, hm => by
-    have htop : (∑ j ∈ range (N + 1 + 1), c j • ch_V j (qLaurent R)) ((N + 1 : ℕ) : ℤ) =
-        (0 : LaurentPolynomial R) ((N + 1 : ℕ) : ℤ) :=
-      congrArg (fun p => p ((N + 1 : ℕ) : ℤ)) hsum
-    rw [sum_range_succ, Finsupp.add_apply, Finsupp.smul_apply, Finsupp.finset_sum_apply,
-      ch_V_laurent_coeff_top, smul_eq_mul, mul_one, Finsupp.coe_zero, Pi.zero_apply] at htop
-    have hlow : ∑ j ∈ range (N + 1), (c j • ch_V j (qLaurent R)) ((N + 1 : ℕ) : ℤ) = 0 := by
+    have htop : (∑ j ∈ range (N + 1 + 1), c j • ch_V j (qLaurent R)).coeff ((N + 1 : ℕ) : ℤ) =
+        (0 : LaurentPolynomial R).coeff ((N + 1 : ℕ) : ℤ) :=
+      congrArg (fun p => p.coeff ((N + 1 : ℕ) : ℤ)) hsum
+    rw [sum_range_succ, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
+      AddMonoidAlgebra.coeff_smul_apply, AddMonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply,
+      ch_V_laurent_coeff_top, smul_eq_mul, mul_one] at htop
+    have hlow : ∑ j ∈ range (N + 1), (c j • ch_V j (qLaurent R)).coeff ((N + 1 : ℕ) : ℤ) = 0 := by
       refine sum_eq_zero fun j hj => ?_
       have hj_lt : j < N + 1 := mem_range.mp hj
-      rw [Finsupp.smul_apply, ch_V_laurent_coeff_gt j (by omega), smul_zero]
+      rw [AddMonoidAlgebra.coeff_smul_apply, ch_V_laurent_coeff_gt j (by omega), smul_zero]
     rw [hlow, zero_add] at htop
     have hcN1 : c (N + 1) = 0 := htop
     rw [sum_range_succ, hcN1, zero_smul, add_zero] at hsum
@@ -1351,28 +1350,28 @@ theorem ch_V_even_sum_unique {R : Type*} [CommRing R] (c d : ℕ → R) :
   | 0, heq, r, hr => by
     have hr0 : r = 0 := by omega
     subst hr0
-    have h0 : (∑ r ∈ range 1, c r • ch_V (2 * r) (qLaurent R)) ((0 : ℕ) : ℤ) =
-        (∑ r ∈ range 1, d r • ch_V (2 * r) (qLaurent R)) ((0 : ℕ) : ℤ) :=
-      congrArg (fun p => p ((0 : ℕ) : ℤ)) heq
-    rw [sum_range_one, sum_range_one, mul_zero, Finsupp.smul_apply, Finsupp.smul_apply,
+    have h0 : (∑ r ∈ range 1, c r • ch_V (2 * r) (qLaurent R)).coeff ((0 : ℕ) : ℤ) =
+        (∑ r ∈ range 1, d r • ch_V (2 * r) (qLaurent R)).coeff ((0 : ℕ) : ℤ) :=
+      congrArg (fun p => p.coeff ((0 : ℕ) : ℤ)) heq
+    rw [sum_range_one, sum_range_one, mul_zero, AddMonoidAlgebra.coeff_smul_apply, AddMonoidAlgebra.coeff_smul_apply,
       ch_V_laurent_coeff_top 0, smul_eq_mul, smul_eq_mul, mul_one, mul_one] at h0
     exact h0
   | N + 1, heq, r, hr => by
     have hdiff : ∑ j ∈ range (N + 1 + 1), (c j - d j) • ch_V (2 * j) (qLaurent R) = 0 := by
       simp only [sub_smul, sum_sub_distrib, heq, sub_self]
     have htop :
-        (∑ j ∈ range (N + 1 + 1), (c j - d j) • ch_V (2 * j) (qLaurent R))
-          ((2 * (N + 1) : ℕ) : ℤ) =
-          (0 : LaurentPolynomial R) ((2 * (N + 1) : ℕ) : ℤ) :=
-      congrArg (fun p => p ((2 * (N + 1) : ℕ) : ℤ)) hdiff
-    rw [sum_range_succ, Finsupp.add_apply, Finsupp.smul_apply, Finsupp.finset_sum_apply,
-      ch_V_laurent_coeff_top, smul_eq_mul, mul_one, Finsupp.coe_zero, Pi.zero_apply] at htop
+        (∑ j ∈ range (N + 1 + 1), (c j - d j) • ch_V (2 * j) (qLaurent R)).coeff ((2 * (N + 1) : ℕ) : ℤ) =
+          (0 : LaurentPolynomial R).coeff ((2 * (N + 1) : ℕ) : ℤ) :=
+      congrArg (fun p => p.coeff ((2 * (N + 1) : ℕ) : ℤ)) hdiff
+    rw [sum_range_succ, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
+      AddMonoidAlgebra.coeff_smul_apply, AddMonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply,
+      ch_V_laurent_coeff_top, smul_eq_mul, mul_one] at htop
     have hlow :
-        ∑ j ∈ range (N + 1), ((c j - d j) • ch_V (2 * j) (qLaurent R)) ((2 * (N + 1) : ℕ) : ℤ) =
+        ∑ j ∈ range (N + 1), ((c j - d j) • ch_V (2 * j) (qLaurent R)).coeff ((2 * (N + 1) : ℕ) : ℤ) =
           0 := by
       refine sum_eq_zero fun j hj => ?_
       have hj_lt : j < N + 1 := mem_range.mp hj
-      rw [Finsupp.smul_apply, ch_V_laurent_coeff_gt (2 * j) (by omega), smul_zero]
+      rw [AddMonoidAlgebra.coeff_smul_apply, ch_V_laurent_coeff_gt (2 * j) (by omega), smul_zero]
     rw [hlow, zero_add] at htop
     have hcN1 : c (N + 1) = d (N + 1) := sub_eq_zero.mp htop
     nth_rw 1 [sum_range_succ] at heq

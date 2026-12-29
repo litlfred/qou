@@ -16,7 +16,7 @@ open MeasureTheory Set
 open scoped ENNReal
 
 theorem measurable_ray : Measurable halfRay := by
-  refine measurable_pi_lambda _ fun i => ?_
+  refine Measurable.of_eval fun i => ?_
   fin_cases i
   · exact measurable_const
   · exact (measurable_fst.norm.pow_const 2).add (measurable_snd.pow_const 2)

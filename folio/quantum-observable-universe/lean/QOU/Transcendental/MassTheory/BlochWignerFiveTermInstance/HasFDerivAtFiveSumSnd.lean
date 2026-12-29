@@ -31,6 +31,7 @@ theorem hasFDerivAt_fiveSum_snd : HasFDerivAt (fun w => fiveSum x w) (0 : â„‚ â†
     ((((hasDerivAt_id' y).const_sub 1).inv hB1).const_mul (1 - x))
   have h := ((((hasFDerivAt_const (blochD x) y).sub d2).add d3).sub d4).add d5
   convert h using 1
+  all_goals try (funext w; first | rfl | (simp only [fiveSum, Pi.add_apply, Pi.sub_apply, div_eq_mul_inv]; done))
   ext v
   have g := gradY_zero hx0 hx1 hy0 hy1 hxy
   simp only [ContinuousLinearMap.zero_apply, ContinuousLinearMap.add_apply,

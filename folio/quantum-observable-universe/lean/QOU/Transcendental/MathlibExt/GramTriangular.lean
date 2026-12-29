@@ -57,7 +57,8 @@ theorem exists_triangular (T : (Op 𝕜 N)ˣ) :
   have hTe {j : ℕ} (hj : j < N) : (T : Op 𝕜 N) (stdVec 𝕜 N j) =
       ∑ i ∈ Finset.range (j + 1), b i j • u i := by
     have h₁ : (T : Op 𝕜 N) (stdVec 𝕜 N j) = G j + ∑ i ∈ Finset.range j,
-        coef (gs v i) (v j) • G i := congrArg (WithLp.toLp 2) (v_eq v j)
+        coef (gs v i) (v j) • G i := by
+      ext1 i; exact (congrFun (v_eq v j) i).trans (by simp [G, Finset.sum_apply])
     rw [h₁, Finset.sum_range_succ, hbb hj, ← hGu hj, add_comm]
     refine congrArg (· + _) (Finset.sum_congr rfl fun i hi => ?_)
     have hi := (Finset.mem_range.1 hi).trans hj
@@ -77,7 +78,7 @@ theorem exists_triangular (T : (Op 𝕜 N)ˣ) :
     have h₁ : ‖u k‖ ^ 2 = 1 := by exact_mod_cast h.symm
     exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 h₁
   have hstd₁ {k : ℕ} (hk : k < N) : ‖stdVec 𝕜 N k‖ = 1 := by
-    rw [stdVec, dif_pos hk, EuclideanSpace.norm_single, norm_one]
+    rw [stdVec, dif_pos hk, PiLp.norm_single, norm_one]
   have hlen {m : ℕ} (hm : m < N) : star (b m m) * b m m =
       len (stdVec 𝕜 N) (normSq T) m := by
     rw [normSq, len_star_mul hT hm, hbb hm]
@@ -108,6 +109,7 @@ theorem exists_triangular (T : (Op 𝕜 N)ˣ) :
       refine eq_sub_of_add_eq ?_
       refine Eq.trans ?_ (congrArg (WithLp.toLp 2) ha).symm
       rw [add_comm]
+      simp only [G, v, WithLp.toLp_add, WithLp.toLp_sum, WithLp.toLp_smul]
       rfl
     have h₂ : (↑T⁻¹ : Op 𝕜 N) (G m) =
         stdVec 𝕜 N m - ∑ l ∈ Finset.range m, a l • stdVec 𝕜 N l := by

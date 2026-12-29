@@ -1,4 +1,5 @@
 {
+  "scriptFile": "chirality_psl2z_probe.py",
   "schema": "qcd-chirality-psl2z/v1",
   "prereg": "PREREG.md",
   "q0Anchor": "independent",

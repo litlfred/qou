@@ -52,7 +52,7 @@ theorem chartIdeal_le (E : HeightOneSpectrum R →₀ ℤ) (v : HeightOneSpectru
     chartIdeal (K := K) E ≤ chartIdeal (E + Finsupp.single v 1) := by
   rw [chartIdeal_eq_mul E v]
   calc (v.asIdeal : FractionalIdeal R⁰ K) * chartIdeal (E + Finsupp.single v 1)
-      ≤ 1 * chartIdeal (E + Finsupp.single v 1) := mul_le_mul_right' FractionalIdeal.coeIdeal_le_one _
+      ≤ 1 * chartIdeal (E + Finsupp.single v 1) := mul_le_mul_left FractionalIdeal.coeIdeal_le_one _
     _ = _ := one_mul _
 
 /-- Raising `E` at `v` by one adds a copy of `R ⧸ v` (as `R`-modules). -/

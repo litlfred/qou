@@ -24,11 +24,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E
 
 /-- If `A` differs from an operator of finite rank by one of norm less than 1, the range of `1 + A`
 has finite codimension. -/
-theorem finite_quotient (A F : E →L[ℂ] E) (hF : FiniteDimensional ℂ (LinearMap.range F))
+theorem finite_quotient (A F : E →L[ℂ] E) (hF : FiniteDimensional ℂ (LinearMap.range (F : E →ₗ[ℂ] E)))
     (h : ‖F - A‖ < 1) :
-    FiniteDimensional ℂ (E ⧸ LinearMap.range ((1 : E →L[ℂ] E) + A)) := by
+    FiniteDimensional ℂ (E ⧸ LinearMap.range (((1 : E →L[ℂ] E) + A : E →L[ℂ] E) : E →ₗ[ℂ] E)) := by
   obtain ⟨S, hS⟩ : IsUnit (1 - (F - A)) := isUnit_one_sub_of_norm_lt_one h
-  let W : Submodule ℂ E := LinearMap.ker F
+  let W : Submodule ℂ E := LinearMap.ker (F : E →ₗ[ℂ] E)
   haveI : Module.Finite ℂ (LinearMap.range (F : E →ₗ[ℂ] E)) := hF
   haveI : FiniteDimensional ℂ (E ⧸ W) :=
     Module.Finite.equiv (F : E →ₗ[ℂ] E).quotKerEquivRange.symm
@@ -36,7 +36,7 @@ theorem finite_quotient (A F : E →L[ℂ] E) (hF : FiniteDimensional ℂ (Linea
   have hT : Function.Surjective T := fun y => ⟨(↑S⁻¹ : E →L[ℂ] E) y, by
     change ((S : E →L[ℂ] E) * (↑S⁻¹ : E →L[ℂ] E)) y = y
     rw [Units.mul_inv]; rfl⟩
-  let R := LinearMap.range ((1 : E →L[ℂ] E) + A)
+  let R := LinearMap.range (((1 : E →L[ℂ] E) + A : E →L[ℂ] E) : E →ₗ[ℂ] E)
   have hW : W ≤ (R.comap T) := fun x hx => by
     refine ⟨x, ?_⟩
     have hx' : F x = 0 := hx
