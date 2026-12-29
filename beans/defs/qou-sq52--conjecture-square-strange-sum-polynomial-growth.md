@@ -242,3 +242,24 @@ L(x) = ∏_{k<N} [[b(qᵏx), c(qᵏx)], [1, 0]] is the loop matrix around μ_N, 
   Garoufalidis–Kashaev (evaluation of state integrals at rational points) express such integrals at rational b² through finite cyclic sums.
   If S is one of those sums, for a matching (A, B) whose potential has no hyperbolic critical point (volume 0, so polynomial size),
   the analytic step could be cited from them. To do: identify (A, B) and match S exactly.
+
+## Dec 29: state-integral match: S matches (A,B) = (0,2), outside the theorem's hypotheses
+
+Garoufalidis–Kashaev, "Evaluation of state integrals at rational points" (arXiv 1411.6062, CNTP 9 (2015)):
+I_{A,B}(b) = ∫_{ℝ+iε} Φ_b(x)^B e^{−Aπix²} dx, with natural numbers **B > A > 0**. The state sum is
+G⁺_N(x) = Σ_{k<N} (−x)^{Ak} q^{A k(k+1)/2}/(qx;q)_k^B, with q = ζ_N, and the critical set is g(z) = (−z)^A(1−z)^{−B} = 1.
+Corollary 1.2 (b² = 1/N) evaluates I_{A,B} as Σ_{w∈𝒮}(…)·G⁺_N(θ₊), where θ₊ = z^{1/N} and z runs over the critical set.
+
+- **Exact match.** Take A = 0 and B = 2. The reflection identity a_k·conj(a_{N−1−k}) = N (on main) gives
+  G⁺_N(1) = Σ 1/(ζ;ζ)_k² = conj(S_N)/N², i.e. F(1). (Also checked numerically to 1e-13 for N = 3, 5, 7, 12, 24.)
+  So A and B are fixed by the summand: there is no Gaussian, and the Pochhammer power is 2.
+- **Critical points.** With A = 0, g(z) = 1 becomes (1−z)² = 1, so z ∈ {0, 2}. Both are real, so the Bloch–Wigner D vanishes:
+  there is no hyperbolic critical point (volume 0), consistent with polynomial growth. Compare 4₁, (A,B) = (1,2): −z = (1−z)² gives z = e^{±iπ/3}, with volume 2.0299.
+- **Why the cited theorem does not apply (two independent breaks):**
+  1. Hypothesis A > 0 fails. With A = 0 there is no Gaussian factor, Φ_b(x) → 1 at one end of the contour,
+     and I_{0,2} diverges. The paper does not treat or regularize A = 0.
+  2. Even formally, Cor. 1.2 evaluates G⁺_N at θ₊ = z^{1/N} with z a critical point, i.e. at θ₊ = 2^{1/N} or 0,
+     never at θ₊ = 1, which is where S sits. (Similarly, x = 1 for the 4₁ data is not a critical point.)
+- **Conclusion.** No cited analytic step comes from this route either. What would be needed is a new statement:
+  a regularized (A = 0) state integral, whose rational evaluation reaches the point x = 1. That is research, not a citation.
+  qou-sq52 stays a named hypothesis. The exact facts worth keeping are: S ↔ (A,B) = (0,2), with real critical points {0, 2} and volume 0.
