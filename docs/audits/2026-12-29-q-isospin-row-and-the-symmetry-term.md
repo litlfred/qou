@@ -91,3 +91,23 @@ Corpus check first; the route is already largely worked, and what it settles is 
   nothing about how the coefficient scales with A. The `1/A` has to come from how often two
   strands meet, which is the contact graph (the card's backup option), not from the Casimir.
 - **Nothing is wired.** No new number, no new compute row.
+
+## Addendum: the contact-graph route (backup option, preregistered)
+
+- **Lean, sorry-free:** `QOU/Nuclear/SymmetrisedBondSum.lean`. Averaged over strand
+  relabellings, a bond sum on any edge set `E` equals `|E|/|offDiag|` times the complete-graph
+  sum, and the complete-graph sum is relabelling-invariant (`symmetrised_bond_sum'`; axioms
+  propext, Classical.choice, Quot.sound only). With the isospin exchange on each bond, the
+  complete-graph sum is the Jucys–Murphy sum, so the averaged bond sum carries
+  `g·2|E|/(A(A−1))` on `T(T+1)`. A bounded-degree graph (`2|E| = kA`) gives `g·k/(A−1)`.
+  **This is the first route in the corpus that produces the classical `T(T+1)/A` law**, and it
+  needs no q-deformation: the `1/A` is the edge density of a saturating graph.
+- **The inputs are choices, flagged as such:** the averaging over relabellings, the graph
+  (degree `k = 12`, FCC), the bond energy `g = κ = 2α ln q₀`, and the sign.
+- **Preregistered test** (`computations/probes/contact_graph_symmetry_term/`, preregistration
+  committed before the run): `a_pred = g·k/4 = 2.344` MeV against the cited SEMF `a_A ≈ 23` MeV,
+  short by **9.81×**. Pass band (11.5–46 MeV) missed: **scope-(a) negative.** These inputs,
+  alone, give the right law and about a tenth of the size. No input was adjusted after the run.
+- **Reading:** the shortfall sits in `g`, the per-bond exchange energy, which is the same
+  order-h⁰ bond gap the corpus records elsewhere (deuteron and ¹⁴N gaps). The slope stays
+  not derived. Nothing is wired.
