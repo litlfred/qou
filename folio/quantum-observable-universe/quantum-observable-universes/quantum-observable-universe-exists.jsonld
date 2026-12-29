@@ -12,7 +12,7 @@
   ],
   "label": "prop:quantum-observable-universe-exists",
   "kind": "proposition",
-  "title": "Existence of quantum observable universes",
+  "title": "Existence of quantum observable universes with a chosen frame",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
@@ -42,7 +42,7 @@
     "reshetikhin-turaev",
     "woronowicz"
   ],
-  "leanRef": "qou:QOU.GroupAlgebraObservableUniverse.exists_qouModel",
+  "leanRef": "qou:QOU.GroupAlgebraObservableUniverse.exists_qouModel_timeMoves",
   "text": "quantum-observable-universe-exists.md",
   "leanSource": "quantum-observable-universe-exists.lean",
   "provenance": "authored"

@@ -12,9 +12,11 @@
   ],
   "label": "def:fundamental-object",
   "kind": "definition",
-  "title": "Fundamental object",
+  "title": "Volume form and fundamental strand",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category"
+    "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category",
+    "papers/quantum-observable-universe/blocks/def-snake-identity",
+    "papers/quantum-observable-universe/blocks/def-quantum-universe-model"
   ],
   "examples": [
     "papers/quantum-observable-universe/blocks/ex-fundamental-object-su2",
@@ -32,9 +34,12 @@
   ],
   "defines": [
     "fundamental-object",
+    "fundamental-strand",
+    "volume-form-of-degree",
+    "vacuum-ring-of-a-strand",
     "vacuum-algebra"
   ],
-  "leanRef": "qou:QOU.FundamentalObject",
+  "leanRef": "qou:MathlibExt.FundamentalStrand",
   "text": "fundamental-object.md",
   "leanSource": "fundamental-object.lean",
   "provenance": "authored"

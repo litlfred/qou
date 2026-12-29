@@ -16,6 +16,9 @@
     "papers/quantum-observable-universe/blocks/prop-high-energy-impact-folding-rebound",
     "papers/quantum-observable-universe/blocks/prop-q-cell-fcc-deficit-closed-form"
   ],
+  "cites": [
+    "references/rashed1990"
+  ],
   "text": "huygens-q-geodesic-belt-folding-intro.md",
   "provenance": "authored"
 }

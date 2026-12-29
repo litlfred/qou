@@ -1,6 +1,10 @@
 Swapping the two strands of a loop costs one turn of time when they are joined at the top and gives it back when they are joined at the bottom. The two turns cancel, because $f$ commutes with time. Write $T = T_B$ and $\beta = \beta_{B,B}$.
 
-*The conditions pass to $B$.* The braiding and $T$ are natural, so $j$ moves through them, and the two time conditions on $\int ab$ give
+*The rule for exchange passes to $B$.* By [item 6 of the strands determine the aether](#prop:strands-determine-aether), $\lambda \circ \mu \circ \beta_{A,A} \circ (\mathrm{id} \otimes T_A) = \lambda \circ \mu$. The braiding and $T$ are natural, so $j$ moves through them, and $k \circ \beta \circ (\mathrm{id} \otimes T) = k$. By naturality of the braiding and hypothesis 2,
+$$
+  k \circ \beta \circ (T \otimes \mathrm{id}) = k \circ (\mathrm{id} \otimes T) \circ \beta = k \circ (T \otimes \mathrm{id}) \circ \beta = k \circ \beta \circ (\mathrm{id} \otimes T) = k .
+$$
+So
 $$
   k \circ \beta \circ (T \otimes \mathrm{id}) = k, \qquad k \circ (T \otimes \mathrm{id}) = k \circ (\mathrm{id} \otimes T). \tag{1}
 $$
@@ -21,4 +25,6 @@ $$
    = k \circ (\mathrm{id} \otimes f) \circ c .
 \end{aligned}
 $$
-The last step is naturality of $T$: $T f = f\, T$. $\square$
+The last step is naturality of $T$: $T f = f\, T$.
+
+*Axiom W0.* Let $k$ be perfect. Then $B$ is its own dual, with evaluation $k$, and that $T_{B^{\vee}} = (T_B)^{\vee}$ says exactly that $k \circ (T \otimes \mathrm{id}) = k \circ (\mathrm{id} \otimes T)$. $\square$

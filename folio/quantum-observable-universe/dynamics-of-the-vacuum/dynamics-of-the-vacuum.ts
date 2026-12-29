@@ -61,6 +61,37 @@ export default chapter({
       ],
     }),
 
+    // Owner Carl 2026-12-29: one definition of force for every strand, before
+    // transcription and names no force.
+    section({
+      title: "Forces, sectors and exterior states",
+      label: "sec:vacuum-forces",
+      blocks: [
+        "vacuum-forces-intro",
+        "strand-force",
+        "phase-or-force",
+        "phase-or-force-proof",
+        "strand-degree",
+        "strand-degree-properties",
+        "strand-degree-properties-proof",
+        "strand-sector",
+        "sector-independence",
+        "sector-independence-proof",
+        "independent-strands",
+        "strands-split",
+        "strands-split-proof",
+        "independent-strands-meet",
+        "independent-strands-meet-proof",
+        "simple-strands-split",
+        "simple-strands-split-proof",
+        "strands-split-scope",
+        "exterior-states",
+        "raising-maps",
+        "raising-maps-proof",
+        "strand-forces-scope",
+      ],
+    }),
+
     section({
       title: "Transfer elements",
       label: "sec:vacuum-transfer",

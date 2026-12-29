@@ -12,7 +12,7 @@
   ],
   "label": "thm:universe-with-given-loop-value",
   "kind": "theorem",
-  "title": "A quantum observable universe with the loop value of any unit",
+  "title": "A universe with a chosen frame and the loop value of any unit",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/prop-quantum-observable-universe-exists",

@@ -7,7 +7,9 @@ import { chapter, section } from "../../schema/builders";
  * only a passing acquaintance, as a tutorial in outline form that summarises
  * free courseware as a guide, not a rule, each item with a deep link
  *  (owner 2026-12-18: card tap "Yes, both chapters"; "the existing courseware is only a GUIDE, not a RULE ... conceptual guides around particles, forces, QED, QCD").
- * Prose only: no statement block is added or changed.
+ * Owner, 2026-12-29: "use this language to simplify Vol 2 exposition, rewrite SM in
+ * terms of this". The guides use the strands, degrees and sectors of Volume I
+ * (sec:vacuum-forces); def:standard-model-sectors names the three sectors.
  */
 export default chapter({
   title: "Forces and Charges",
@@ -19,9 +21,9 @@ export default chapter({
       blocks: ["sm-fc-intro"],
     }),
     section({
-      title: "Carriers",
+      title: "Three strands",
       label: "sec:sm-fc-forces",
-      blocks: ["sm-fc-forces"],
+      blocks: ["sm-fc-forces", "standard-model-sectors"],
     }),
     section({
       title: "Charges",
@@ -32,6 +34,11 @@ export default chapter({
       title: "Left and right",
       label: "sec:sm-fc-handedness",
       blocks: ["sm-fc-handedness"],
+    }),
+    section({
+      title: "Assumptions and other forces",
+      label: "sec:sm-fc-assumptions",
+      blocks: ["sm-fc-assumptions", "sm-fc-other-forces"],
     }),
     section({
       title: "In this paper",

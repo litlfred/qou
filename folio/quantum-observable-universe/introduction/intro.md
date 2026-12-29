@@ -89,11 +89,11 @@ it has no state of rest and does not push anything around. It is what
 lets many observers watch one world and agree about it. In the
 mathematics the aether is a single object of a kind called a *Hopf
 algebra*: its *comultiplication* records how two moves combine, its
-*antipode* records stepping back, each vantage point looking through it
-is a *coaction*,
-and the part every observer agrees on is its *Haar integral*. The processes
+*antipode* records stepping back, and each vantage point looking through it
+is a *coaction*. The processes
 together with their aether make up a
-:refterm[quantum universe]{#quantum-universe}.
+:refterm[quantum universe]{#quantum-universe}. To observe it one also needs
+an *integral* on the aether, the part every observer agrees on.
 
 One assumption is deliberately left out: that the constants of nature
 are constant. A physical theory usually takes its constants as fixed

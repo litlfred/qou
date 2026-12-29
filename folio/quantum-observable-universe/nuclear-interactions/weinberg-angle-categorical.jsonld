@@ -18,6 +18,10 @@
     "papers/quantum-observable-universe/blocks/rem-flavor-charge-assignments",
     "papers/quantum-observable-universe/blocks/def-nuclear-isospin"
   ],
+  "cites": [
+    "references/glashow1961",
+    "references/weinberg1967"
+  ],
   "tags": [
     "tier:E",
     "weinberg-angle",

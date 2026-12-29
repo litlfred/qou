@@ -19,7 +19,8 @@
     "papers/quantum-observable-universe/blocks/prop-hecke-standard-basis"
   ],
   "cites": [
-    "references/dipper-james1986"
+    "references/dipper-james1986",
+    "references/azumaya1951"
   ],
   "leanVerified": true,
   "text": "hecke-simple-modules-restricted-proof.md",

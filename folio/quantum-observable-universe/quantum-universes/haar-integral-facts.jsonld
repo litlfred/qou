@@ -12,7 +12,7 @@
   ],
   "label": "prop:haar-integral-facts",
   "kind": "proposition",
-  "title": "One-sided invariance of the Haar integral is enough",
+  "title": "One-sided invariance of an integral is enough",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category",
     "papers/quantum-observable-universe/blocks/def-quantum-universe"

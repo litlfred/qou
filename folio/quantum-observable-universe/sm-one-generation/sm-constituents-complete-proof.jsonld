@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-sm-constituents-complete",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sm-constituents-complete",
+  "kind": "proof",
+  "title": "Proof that the list of constituents is complete",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sm-constituents-complete",
+    "papers/quantum-observable-universe/blocks/prop-phase-or-force",
+    "papers/quantum-observable-universe/blocks/prop-sector-independence",
+    "papers/quantum-observable-universe/blocks/def-strand-degree"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StrandGrid.constituents_complete",
+  "leanVerified": true,
+  "text": "sm-constituents-complete-proof.md",
+  "provenance": "authored"
+}

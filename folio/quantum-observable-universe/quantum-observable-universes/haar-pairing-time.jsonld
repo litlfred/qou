@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/thm-comodule-universe",
     "papers/quantum-observable-universe/blocks/prop-left-trace-equals-right-trace"
   ],
+  "foreshadows": [
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-universal-frame"
+  ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-haar-pairing-time"
   ],
