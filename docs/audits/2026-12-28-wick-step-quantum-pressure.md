@@ -287,3 +287,21 @@ Not done: the character of each stabiliser on its 1-dimensional H⁰(θ). That n
 stabiliser to θ and the explicit tritangent planes (Edge 1978); it would say whether a sector's
 zero mode is charged under its stabiliser. Not in Lean: the rank check is trivial; the theta-null
 criterion and Hitchin's formula are cited, not formalised.
+
+### 11.1 How each stabiliser acts on its zero mode (2026-12-29, "keep going, try derive")
+
+Preregistered: `computations/probes/bring_twisted_dirac/PREREGISTRATION.md`; results `RESULTS.md`.
+Exact throughout.
+
+Derived:
+- Stabilisers: each 20-orbit has S3 on three points; the 60-orbit has one transposition.
+- The 20-orbit tritangent planes are x4 + t·x5 = 0 with 16s³ − 24s² − 13s − 2 = 0, s = t + 1/t. The
+  cubic is irreducible with Galois group S3 (discriminant −80000), so the three 20-orbits are Galois
+  conjugate; complex conjugation fixes one and swaps two.
+- H⁰(K) = linear forms ⊗ sign (Poincaré residue), so the stabiliser acts on the plane's differential
+  by χ = sign·λ, and on the zero mode by ψ with ψ² = χ⁻¹. Here λ = 1 in all four orbits, so every
+  transposition acts on the zero mode with order 4 (±i, spinorial) and every 3-cycle trivially.
+
+Reading: the charge is the same in every orbit and is forced by the geometry (a rotation by π on a
+spinor). It does not separate sectors. The only separating datum found is arithmetic, the Galois
+triple with its 1 + 2 real split. Assigning sectors to it is a choice.
