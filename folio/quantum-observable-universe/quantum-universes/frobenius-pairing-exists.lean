@@ -6,7 +6,7 @@ import Mathlib.LinearAlgebra.Dual.Defs
 /-!
 # QOU.FrobeniusHopfData.frobeniusForm_exists — existence of the (non-degenerate) Frobenius pairing
 
-Every quantum universe `(𝐂, A, τ)` admits the Frobenius pairing
+Every quantum universe whose aether object carries Frobenius–Hopf data admits the Frobenius pairing
 `⟨·,·⟩ = ∫_A ∘ μ : A ⊗ A → 𝟙` *as a morphism in* `𝐂`, and this pairing
 is **non-degenerate**: a coevaluation `η̃ : 𝟙 → A ⊗ A` exists for which
 both snake identities hold (equivalently, the induced map `A → A∨` is an

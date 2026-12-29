@@ -6,7 +6,7 @@ $$
 \int_{\mathrm{SU}(2)^2} \Delta_\mu(f)(x, y)\, g(x)\, h(y) \;=\; \int_{\mathrm{SU}(2)} f\, g\, h .
 $$
 
-Equivalently $\Delta_\mu(f)(x, y) = f(x)\,\delta_{x = y}$: it is supported on the diagonal — a distribution for the continuous group, a genuine element of $A \otimes A$ for any finite group. Note that $\Delta_\mu$ is **not** the Hopf group-comultiplication $f \mapsto f(xy)$; that map is a bialgebra structure, not the Frobenius comultiplication dual to $\mu$.
+Equivalently $\Delta_\mu(f)(x, y) = f(x)\,\delta_{x = y}$, where $\delta_{x = y}$ is the unit mass on the diagonal for the normalised integral (on a finite group, $|G|$ when $x = y$ and $0$ otherwise): it is supported on the diagonal — a distribution for the continuous group, a genuine element of $A \otimes A$ for any finite group. Note that $\Delta_\mu$ is **not** the Hopf group-comultiplication $f \mapsto f(xy)$; that map is a bialgebra structure, not the Frobenius comultiplication dual to $\mu$.
 
 **Concrete verification.** Evaluate both sides of $(\mu \otimes \mathrm{id}) \circ (\mathrm{id} \otimes \Delta_\mu) = \Delta_\mu \circ \mu$ on $f, h \in A$.
 
