@@ -14,3 +14,5 @@ g = norm of Σ|w| JJᵀ, β = norm of Σ|w| |J|² JJᵀ, δ = norm of Σ|w| |J|�
 At q0 (numbers only): the ratio of D_t to X in the long-wave limit, from the walks of `q0_numbers.py`.
 
 **Test 4b** (added after Test 4, before its run). In Test 4 the couplings t = s/g are so large on small lattices that both sides are nearly zero, so it says little. The same claim with s = 0.0005, 0.002, 0.01, where t is of order one. Same pass rule.
+
+**Test 5** (written before its run). Spin 1/2 at small mass, constants taken as suprema over fields and not as sums over loops: G = sup_A ‖Hess V(A)‖, B = sup_A trace norm of the second derivative of A -> b·Hess V(A) b. Claim for s = t G < 1, e = s/(2(1-s)): |P - D_t| ≤ t e (1 + e/2) B + s G/(1-s). Suprema read off on the Fourier grid (lower estimates of the true ones, so a pass is only a consistency check, and a failure would first be rechecked on a finer grid). Open squares 2x2 to 2x4, m = 0.02, 0.1, 0.3, s = 0.01, 0.1, 0.5, b = the eigenvectors of H_0 with largest and smallest eigenvalue. Sites 2x2 to 2x4, grid 64, 48, 32.

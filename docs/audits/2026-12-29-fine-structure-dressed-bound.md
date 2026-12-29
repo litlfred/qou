@@ -23,21 +23,24 @@ In `D_t` every loop is damped by the photon it exchanges with itself. That dampi
 
 Assembly in Lean: `dressed_loop_bound`, with the conclusions of steps 1 and 2 as hypotheses. The error is of size `t g²`, two loops exchanging one photon, and is not multiplied by the length of the loops. That is the gain over cutting the series in `t`.
 
-For spin 1/2 the result needs `g` finite, which we have only for `m > 1.25` in four dimensions.
+For spin 1/2 the result needs `g` finite, which we have only for `m > 1.25` in four dimensions. For every `m > 0` see `2026-12-29-fine-structure-spin-half-small-mass.md`.
 
 **Relation to [PR 21622](https://github.com/litlfred/qou/pull/21622)** (another project). It proves `P ≤ X_ν` in Lean, `X_ν = Σ w_J (J·b)² <cos J·A>`, and has a lower side whose constant grows with the loops. Step 1 gives a lower side without that growth, `X_ν - s g/(1-s) ≤ P`, and steps 2 and 3 replace `X_ν` by the explicit `D_t`.
 
 ## 3. Numbers at q₀, spinless, q₀ setting the bare gap
 
-`q0_dressed.py`, long-wave limit, `t g = 0.00069`:
+`q0_dressed.py`, `q0_numbers.py`, background in the long-wave limit, `t g = 0.00069`.
 
-| quantity | value |
-|---|---|
-| one-loop value `X` | 0.00754(7) |
-| damped loops `D_t` | 0.00501(3) |
-| proved error, all orders | between -0.10% and +0.21% of `D_t` |
+| quantity | value | status |
+|---|---|---|
+| the inequality of section 2 | | proved by hand, partly in Lean |
+| `t` | 0.09184 | taken from the project's formula for α at q₀, an input here |
+| one-loop value `X` | 0.00754(7) | sampled loops; 0.00748 at the smallest momentum of a 48⁴ grid |
+| `g = X` | | largest at long wave on that grid; not proved |
+| damped loops `D_t` | 0.00501(3) | sampled loops only |
+| error, all orders | -0.10% to +0.21% of `D_t` | the inequality, with the sampled `g` put in |
 
-The sampling error of `D_t` itself, 0.6%, is now the larger one. Cutting the series after two orders left 91% of `X`. This is one spinless strand on a hypercubic lattice: it is not a value for the fine-structure constant.
+So no number in this table is rigorous. The error percentages scale with `g`, and would stay below half a percent if the sampled `g` were 50% too small. The sampling error of `D_t`, 0.6%, is larger than the proved error. Cutting the series after two orders left 91% of `X`. This is one spinless strand on a hypercubic lattice: it is not a value for the fine-structure constant.
 
 ## 4. The first-order shift of the gap is finite, d ≥ 4
 
