@@ -29,12 +29,11 @@ conjugate to `β` by the half twist `Δ = σ₀σ₁σ₀` (braid relation), and
 (weight preserving), so the trace is unchanged.
 
 Consequence for the register: the dual weights are inert on the weighted trace, so they cannot
-compensate the mirror. Under the CP image the mass of the antiparticle at `q` is the particle's
+compensate the mirror. The mass of the CP image at `q` is the particle's
 mass at `q⁻¹` (`QOU.StandardModel.AntiparticleCPImageMass.massCP_eq_bar`), and for a word with a
-chiral closure, such as the electron, the two differ at every real `q ≠ ±1`. So "every
-antiparticle has its particle's mass" is not a theorem: it is the named choice N32, the readout of
-an antiparticle at `q⁻¹` (`QOU.MassTheory.InvariantsBeyondMassTrace.AntiparticleReadout`). Until
-2026-12-07 this paragraph read N32 as retired, which held only for the Route A map.
+chiral closure, such as the electron, the two differ at every real `q ≠ ±1`. So the CP image
+read at `q` does not have the particle's mass; read at `q⁻¹` it does. From 2026-12-07 to 2026-12-29
+the CP image was the definition of the antiparticle, and that reading was the named choice N32.
 
 Since the owner card of 2026-12-29 the antiparticle is the dual process and the CP image is its
 mirror picture; the equality of masses is proved in `QOU.StandardModel.AntiparticleDual`.

@@ -1,4 +1,4 @@
-*Let $f \in \mathbb{Z}[q, q^{-1}]$ be the Markov-trace value of a braid word, and let the mirror of the word, which is the word of its [antiparticle](#def:antiparticle), have value $f(q^{-1})$. Let $z$ be a unit of a commutative ring with an involutive ring automorphism $x \mapsto \bar x$ (one that respects sums and products) such that $\bar z = z^{-1}$, for example a complex number on the unit circle, $z = e^{i\theta}$. Then*
+*Let $f \in \mathbb{Z}[q, q^{-1}]$ be the Markov-trace value of a braid word, and let the mirror of the word, the word in the mirror picture of its [antiparticle](#def:antiparticle), have value $f(q^{-1})$. Let $z$ be a unit of a commutative ring with an involutive ring automorphism $x \mapsto \bar x$ (one that respects sums and products) such that $\bar z = z^{-1}$, for example a complex number on the unit circle, $z = e^{i\theta}$. Then*
 
 $$
   f(z^{-1}) \;=\; \overline{f(z)}, \qquad\text{and so}\qquad f(z^{-1})\,\overline{f(z^{-1})} \;=\; f(z)\,\overline{f(z)} .
@@ -13,4 +13,4 @@ Two consequences for a crossing-energy discriminant of the form $\delta = (|f(z)
 - On the unit circle, $\delta = 0$ exactly, not just to first order in $\theta$.
 - Off the unit circle, $\delta$ is in general not zero. For the trefoil's crossing energy, $3q$, at $q = 2$ it equals $(6 - 3/2)/(6 + 3/2) = 3/5$.
 
-So a matter–antimatter asymmetry cannot come from the phase of $q$ on the unit circle. It needs $|q| \ne 1$, or a source that is not symmetric under $q \mapsto q^{-1}$.
+So an asymmetry between a word and its mirror cannot come from the phase of $q$ on the unit circle. It needs $|q| \ne 1$, or a source that is not symmetric under $q \mapsto q^{-1}$. It is not an asymmetry between a particle and its antiparticle: the antiparticle has the particle's value $f(q)$ at the same $q$.

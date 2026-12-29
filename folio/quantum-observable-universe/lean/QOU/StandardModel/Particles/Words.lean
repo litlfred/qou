@@ -40,7 +40,7 @@ open QOU.BraidKnot QOU.Knot.BraidClosure
 
 /-- **Crossing reversal** (the mirror). Reverse every crossing and keep the letters in order: `σᵢ ↦ σᵢ⁻¹`,
 `σᵢ⁻¹ ↦ σᵢ`. This sends a word to its mirror, and the mirror is parity `P` (owner ruling
-2026-12-07): it is the word part of the antiparticle map `antiparticleCP`, whose weight part is the
+2026-12-07): it is the word part of the CP image `antiparticleCP`, the mirror picture of the antiparticle, whose weight part is the
 dual weight (`C`). Time reversal `T` is the reversal of the word, which leaves every Markov trace
 unchanged, and braid inversion `β ↦ β⁻¹` is `PT` (owner rulings 2026-12-07;
 `QOU.BraidsAndKnots.TwoTimeReversals`). Until 2026-12-05
@@ -269,7 +269,7 @@ the antiparticle (`QOU.StandardModel.AntiparticleDual.massDual_eq_mirror_at_inve
 def antiparticleCP {n : ℕ} (x : WeightedWord n) : WeightedWord n :=
   ⟨crossingReversal x.word, fun i => -x.weight i⟩
 
-/-- The antiparticle's word is the mirror word. -/
+/-- The CP image has the mirror word. -/
 @[simp] theorem antiparticleCP_word {n : ℕ} (x : WeightedWord n) :
     (antiparticleCP x).word = crossingReversal x.word := rfl
 
@@ -280,23 +280,24 @@ def antiparticleCP {n : ℕ} (x : WeightedWord n) : WeightedWord n :=
 theorem antiparticleCP_eq {n : ℕ} (x : WeightedWord n) :
     antiparticleCP x = antiparticle ⟨crossingReversal x.word, x.weight⟩ := rfl
 
-/-- Taking the antiparticle twice gives the particle back. -/
+/-- The CP image is an involution. -/
 theorem antiparticleCP_antiparticleCP {n : ℕ} (x : WeightedWord n) :
     antiparticleCP (antiparticleCP x) = x := by
   cases x
   simp only [antiparticleCP, crossingReversal_crossingReversal, StrandWeight.neg_neg]
 
-/-- The antiparticle has the negated writhe: the mirror negates the framing. -/
+/-- The CP image has the negated writhe: the mirror negates the framing. The antiparticle itself
+keeps the writhe (`writhe_antiparticleDual`). -/
 theorem writhe_antiparticleCP {n : ℕ} (x : WeightedWord n) :
     BraidWord.writhe (antiparticleCP x).word = - BraidWord.writhe x.word :=
   writhe_crossingReversal x.word
 
-/-- The antiparticle closes to the same number of components (the mirror closure). -/
+/-- The CP image closes to the same number of components (the mirror closure). -/
 theorem components_antiparticleCP {n : ℕ} (x : WeightedWord n) :
     components (antiparticleCP x).word = components x.word :=
   components_crossingReversal x.word
 
-/-- The antiparticle has the opposite total charge. -/
+/-- The CP image has the opposite total charge. -/
 theorem charge_antiparticleCP {n : ℕ} (x : WeightedWord n) :
     (antiparticleCP x).charge = - x.charge := by
   simp [WeightedWord.charge, StrandWeight.charge_neg, Finset.sum_neg_distrib]
@@ -352,7 +353,7 @@ def muonWord : BraidWord 3 :=
 def tauWord : BraidWord 3 :=
   [⟨0, true⟩, ⟨0, true⟩, ⟨0, true⟩, ⟨0, true⟩, ⟨0, true⟩, ⟨0, true⟩, ⟨1, false⟩]
 
-/-- **W boson** `W⁺`: the word `σ₀⁴ ∈ B₂`, closure `T(2,4)`; `W⁻` is its antiparticle, the mirror word
+/-- **W boson** `W⁺`: the word `σ₀⁴ ∈ B₂`, closure `T(2,4)`; `W⁻` is its antiparticle, with mirror picture
 `σ₀⁻⁴` with dual weights (`antiparticleCP`). -/
 def wBosonWord : BraidWord 2 := torusWord2 4 true
 
@@ -366,7 +367,7 @@ different object. -/
 def higgsBosonWord : BraidWord 2 := torusWord2 8 true
 
 /-- **Pion** `π⁺`: the meson word `σ₀² ∈ B₂` (`def:categorical-meson`); `π⁻` is its antiparticle,
-the mirror word `σ₀⁻²` with dual weights (`antiparticleCP`). -/
+with mirror picture `σ₀⁻²` with dual weights (`antiparticleCP`). -/
 def pionPlusWord : BraidWord 2 := torusWord2 2 true
 
 /-- The mirror pion word `σ₀⁻²`. Until 2026-12-05 this was called `pionMinusWord`. Under the CP
@@ -393,7 +394,7 @@ def chargedLeptonWord : Fin 3 → BraidWord 3
 neutrino: the closure of `σ₁ ∈ B₂`, the unknot with framing `+1` (named choice N8, owner ruling
 2026-12-07). `B₂` has one generator, which `BraidWord 2` indexes as `0`; the paper's N8 names it
 `σ₁`. Until 2026-12-07 the neutrino was the empty word on one strand. The neutrino carries no generation: its
-flavour is open (owner ruling 2026-11-29, option F). Antileptons are their antiparticles: the mirror
+flavour is open (owner ruling 2026-11-29, option F). Antileptons are their antiparticles, drawn as the mirror
 words with dual weights (`antiparticleCP`). -/
 inductive Lepton
   | charged (g : Fin 3)
@@ -411,7 +412,7 @@ def Lepton.word : (l : Lepton) → BraidWord l.strands
   | .charged g => chargedLeptonWord g
   | .neutrino => torusWord2 1 true
 
-/-- The positron's word `σ₀⁻¹σ₁⁻¹σ₀⁻¹`: the CP image of the electron, its mirror word with dual
+/-- The word `σ₀⁻¹σ₁⁻¹σ₀⁻¹` of the positron's mirror picture: the CP image of the electron, its mirror word with dual
 weights (owner rulings 2026-12-07). The same word as `electronTimeReversedWord`, under the name the
 blocks cite. -/
 def positronWord : BraidWord 3 := electronTimeReversedWord
