@@ -84,10 +84,9 @@ theorem Dv_om (X Y : Fin 3 → R) (i : Fin 3) :
   · linear_combination algebraMap R T (Y 2) * h + algebraMap R T (X 2) * k
 
 theorem Dv_bracket (X Y X' Y' : Fin 3 → R) : ⁅Dv X Y, Dv X' Y'⁆ = Dv (br X X') (br X Y' - br X' Y) := by
-  have e : L (br X Y' - br X' Y) = L (br X Y') - L (br X' Y) := by
-    have := L_add_smul (-1 : R) (br X' Y) (br X Y')
-    rw [neg_one_smul, neg_one_smul] at this
-    rw [sub_eq_neg_add, this, sub_eq_neg_add]
+  have e : L (br X Y' - br X' Y) = L (br X Y') - L (br X' Y) := der_ext fun i => by
+    rw [Derivation.sub_apply, L_x, L_x, L_x]
+    fin_cases i <;> simp [act, br] <;> ring
   rw [Dv, Dv, D_bracket, L_bracket, L_bracket, L_bracket, Dv, e]
 
 theorem Dv_injective {X Y X' Y' : Fin 3 → R} (h : Dv X Y = Dv X' Y') : X = X' ∧ Y = Y' :=
@@ -114,8 +113,9 @@ def e (i : Fin 3) : Fin 3 → R := Pi.single i 1
 
 /-- `T(A) → A[X₀, X₁, X₂]`, with `da ↦ ∑ (L_{eᵢ} a) Xᵢ`. -/
 noncomputable def toPoly : TangentAlgebra R (O R) →ₐ[R] MvPolynomial (Fin 3) (O R) :=
-  TangentAlgebra.lift (IsScalarTower.toAlgHom R (O R) _)
-    (∑ i, (LinearMap.mulRight R (MvPolynomial.X i)) ∘ₗ (IsScalarTower.toAlgHom R (O R) _).toLinearMap ∘ₗ (L (e i)).toLinearMap)
+  TangentAlgebra.lift (C := MvPolynomial (Fin 3) (O R)) (IsScalarTower.toAlgHom R (O R) (MvPolynomial (Fin 3) (O R)))
+    (∑ i, (LinearMap.mulRight R (MvPolynomial.X i : MvPolynomial (Fin 3) (O R))) ∘ₗ
+      (IsScalarTower.toAlgHom R (O R) (MvPolynomial (Fin 3) (O R))).toLinearMap ∘ₗ (L (e i)).toLinearMap)
     fun a b => by
       simp only [LinearMap.sum_apply, LinearMap.comp_apply, Finset.mul_sum, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun i _ => ?_
@@ -132,7 +132,10 @@ theorem toPoly_diff (a : O R) : toPoly (diff R a) = ∑ i, MvPolynomial.C (L (e 
 theorem toPoly_om (i : Fin 3) : toPoly (om i : T) = MvPolynomial.X i := by
   have h : (MvPolynomial.C (x 0) : MvPolynomial (Fin 3) (O R)) * MvPolynomial.C (x 3) -
       MvPolynomial.C (x 1) * MvPolynomial.C (x 2) = 1 := by
-    rw [← map_mul, ← map_mul, ← map_sub, det, map_one]
+    have h0 := congrArg (MvPolynomial.C : O R → MvPolynomial (Fin 3) (O R)) (det (R := R))
+    rw [map_one] at h0
+    rw [← map_mul, ← map_mul]
+    exact (map_sub _ _ _).symm.trans h0
   fin_cases i <;>
     simp only [om, y, dx, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val, map_sub, map_mul, toPoly_incl, toPoly_diff,
       Fin.sum_univ_three, L_x, act, e] <;>
