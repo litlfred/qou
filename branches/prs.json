@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T23:23:14Z",
- "generatedBy": "preview-index.yml run 52635904688",
+ "generatedAt": "2026-12-29T23:28:57Z",
+ "generatedBy": "preview-index.yml run 52636825127",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,30 @@
  },
  "prs": [
   {
+   "number": 21643,
+   "title": "RT-3 rank 4 leftovers: corpus skein relation and geometric q-integer labels",
+   "stage": "ready",
+   "labels": [],
+   "head": "a91f47b6c43ae91d3dd25d2ef38316d054cb3f2a",
+   "branch": "claude/rt3-rank4-leftovers-2026-12-29",
+   "updatedAt": "2026-12-29T23:27:02Z",
+   "createdAt": "2026-12-29T23:14:50Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21617,
+   "title": "Lean split batch 6: 1,000 modules now live in MathlibContrib",
+   "stage": "ready",
+   "labels": [],
+   "head": "55e0ddeea5eaf400b3a1c26ecab085ed911db8c1",
+   "branch": "claude/project-thread-uk39qm",
+   "updatedAt": "2026-12-29T23:24:56Z",
+   "createdAt": "2026-12-29T21:35:18Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21645,
    "title": "Stabilize witness provenance and q0-anchor producer ratchets (qou-7aum, qou-po7i)",
    "stage": "merge",
@@ -137,33 +161,6 @@
    "createdAt": "2026-12-29T22:41:34Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21643,
-   "title": "RT-3 rank 4 leftovers: corpus skein relation and geometric q-integer labels",
-   "stage": "ready",
-   "labels": [],
-   "head": "a91f47b6c43ae91d3dd25d2ef38316d054cb3f2a",
-   "branch": "claude/rt3-rank4-leftovers-2026-12-29",
-   "updatedAt": "2026-12-29T23:14:50Z",
-   "createdAt": "2026-12-29T23:14:50Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21638,
-   "title": "Spin 1/2 at bare mass zero or negative: the observed strength stays between 0 and the bare one",
-   "stage": "draft",
-   "labels": [],
-   "head": "5226ca5f7ef06ca68fae166b1b7a7faed85f8987",
-   "branch": "claude/fine-structure-spin-half-negative-mass-2026-12-29",
-   "updatedAt": "2026-12-29T23:05:49Z",
-   "createdAt": "2026-12-29T22:56:23Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9g5EQ79ercrzuSuHihRkFi"
-   }
   },
   {
    "number": 21640,
@@ -236,18 +233,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPet9v896x9YmtucErs"
    }
-  },
-  {
-   "number": 21617,
-   "title": "Lean split batch 6: 1,000 modules now live in MathlibContrib",
-   "stage": "ready",
-   "labels": [],
-   "head": "8d623620a9dc3a65798951706bec2a6ecba520b8",
-   "branch": "claude/project-thread-uk39qm",
-   "updatedAt": "2026-12-29T21:35:18Z",
-   "createdAt": "2026-12-29T21:35:18Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21585,
