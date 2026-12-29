@@ -70,7 +70,7 @@ theorem p_span {m k : ℕ} (f : obj δ k ⟶ obj δ m) : ∃ x : Arc m k → K, 
       (by rw [hpp]; exact hq') rfl
     rw [hpp] at h2
     obtain ⟨n, rfl⟩ : ∃ n, k = n + 1 := ⟨k - 1, by omega⟩
-    change f d • (toEnd δ n (jw δ n) ≫ dg d) = 0
+    change f d • ((toEnd δ n (jw δ n)).asHom ≫ dg d) = 0
     rw [KaroubiTLSemisimple.jw_comp_cap δ (by omega) (hgB hg n) d (by omega) h3, smul_zero]
   conv_lhs => rw [eq_sum_dg δ f, Preadditive.comp_sum]
   simp only [Linear.comp_smul]
