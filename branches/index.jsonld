@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-29T01:27:07Z",
+  "prov:generatedAtTime": "2026-12-29T02:33:36Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,40 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-project-thread-4gtp9r/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-4gtp9r/_build-record.json"
+      },
+      "slug": "claude-project-thread-4gtp9r",
+      "branch": "claude/project-thread-4gtp9r",
+      "commit": "e2441b845437c5390907ba267d62237b7bab3aac",
+      "builtAt": "2026-12-29T02:12:58Z",
+      "newPages": 95,
+      "pr": 21360,
+      "title": "The pairing of two particles, and the observation chapter"
+    },
+    {
+      "@id": "./claude-computation-chapter-2026-12-29/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-computation-chapter-2026-12-29/_build-record.json"
+      },
+      "slug": "claude-computation-chapter-2026-12-29",
+      "branch": "claude/computation-chapter-2026-12-29",
+      "commit": "0b3ee4fce1f949c0e131d38393e0f86f8aa584c9",
+      "builtAt": "2026-12-29T01:35:11Z",
+      "newPages": 190,
+      "pr": 21460,
+      "title": "Computation chapter closing Volume I: normal forms and confinement levels"
+    },
     {
       "@id": "./claude-project-thread-0h1f1l/",
       "@type": [
@@ -52,23 +86,6 @@
       "newPages": 151,
       "pr": 21365,
       "title": "New chapter: two photons make a particle pair"
-    },
-    {
-      "@id": "./claude-project-thread-4gtp9r/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-4gtp9r/_build-record.json"
-      },
-      "slug": "claude-project-thread-4gtp9r",
-      "branch": "claude/project-thread-4gtp9r",
-      "commit": "fb75c1696c5b2635841fc1d5bb4f2ecca7d06a44",
-      "builtAt": "2026-12-29T01:05:08Z",
-      "newPages": 97,
-      "pr": 21360,
-      "title": "The pairing of two particles, and the observation chapter"
     },
     {
       "@id": "./claude-project-thread-wzqxy9/",
