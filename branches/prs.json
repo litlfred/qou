@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T08:32:44Z",
- "generatedBy": "preview-index.yml run 52482087947",
+ "generatedAt": "2026-12-29T08:35:43Z",
+ "generatedBy": "preview-index.yml run 52482424506",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,188 @@
  },
  "prs": [
   {
+   "number": 21497,
+   "title": "Record the owner's ruling on the Rad\u00f3 split for the Lean 4.35 port",
+   "stage": "ready",
+   "labels": [],
+   "head": "e7028c9f8019324385b1c80482a10d8653e351d6",
+   "branch": "claude/project-thread-96wqkr",
+   "updatedAt": "2026-12-29T08:35:24Z",
+   "createdAt": "2026-12-29T08:27:30Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuF1FSME9KgJW6KRGUn4JRD6"
+   }
+  },
+  {
+   "number": 21489,
+   "title": "Replace the fold-realises-CPT conjecture with a proof that it fails",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4e00a226f4a69efac85b8c553b292434a9f5aa54",
+   "branch": "claude/project-thread-5k2om0",
+   "updatedAt": "2026-12-29T08:35:23Z",
+   "createdAt": "2026-12-29T08:20:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAdDpQMWZhsmLgxJpyj3mXw"
+   }
+  },
+  {
+   "number": 20170,
+   "title": "Retire duplicate Kohno Lean file; block for Kohno Thm 1.2.8 type A (qou-whlc)",
+   "stage": "ready",
+   "labels": [],
+   "head": "120e6c5ef1427233092ddc6bbafd422132ea09ed",
+   "branch": "claude/kohno-128-block-2026-12-26",
+   "updatedAt": "2026-12-29T08:35:15Z",
+   "createdAt": "2026-12-26T21:47:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
+  },
+  {
+   "number": 21091,
+   "title": "Lean placement: Lean themes first, LCC as a second index; papers classified",
+   "stage": "ready",
+   "labels": [],
+   "head": "102e6b9c512f47311becea04b5a87a9483015b27",
+   "branch": "claude/project-thread-qyour9",
+   "updatedAt": "2026-12-29T08:34:49Z",
+   "createdAt": "2026-12-28T00:04:54Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
+   }
+  },
+  {
+   "number": 21503,
+   "title": "Regenerate ACCURACY.md (stale witness hashes block the site publish)",
+   "stage": "ready",
+   "labels": [],
+   "head": "4fbe1efd0d137f342dd82c9481f3df5c07f7f040",
+   "branch": "claude/accuracy-regen-1798533251",
+   "updatedAt": "2026-12-29T08:34:32Z",
+   "createdAt": "2026-12-29T08:34:32Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21502,
+   "title": "Eightfold: rotation content of the rank-3 residual (qou-sof5, scope-a)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9c30f548293e9c7aa3940ed962254e4689a306b1",
+   "branch": "claude/eightfold-lorentz-1798533228",
+   "updatedAt": "2026-12-29T08:34:24Z",
+   "createdAt": "2026-12-29T08:34:06Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21066,
+   "title": "Boards and visualizers follow the site light/dark switch",
+   "stage": "ready",
+   "labels": [],
+   "head": "09bdba8826b4a7c3b0f9d69d5b58233c0e236a66",
+   "branch": "claude/visualizer-theme-2026-12-27",
+   "updatedAt": "2026-12-29T08:33:45Z",
+   "createdAt": "2026-12-27T23:08:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu1yNzqsHFwAmnxJTnukzkZ5"
+   }
+  },
+  {
+   "number": 20120,
+   "title": "Core backfill follow-ups: stale Lean docstrings and links (qou-whlc)",
+   "stage": "ready",
+   "labels": [],
+   "head": "db2a19c4eaa810bb7d0acb8694021cca5dc51aae",
+   "branch": "claude/core-backfill-followups-2026-12-26",
+   "updatedAt": "2026-12-29T08:33:01Z",
+   "createdAt": "2026-12-26T20:48:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
+  },
+  {
+   "number": 21423,
+   "title": "Correct wrong claims on six pages, each fully proved in Lean",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "72ecac2c4dcc67aa987ad3a5e204a533b5e0452e",
+   "branch": "claude/correct-six-pages-fully-proved-g0novz",
+   "updatedAt": "2026-12-29T08:32:34Z",
+   "createdAt": "2026-12-28T21:43:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21403,
+   "title": "Fifteen pages fully proved: Specht modules, Frobenius dual, regular representation, trace expansions, lifting",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "47229cfd8dda2650e1334d1acbf876682e51c658",
+   "branch": "claude/fifteen-pages-traces-duals-g0novz",
+   "updatedAt": "2026-12-29T08:32:34Z",
+   "createdAt": "2026-12-28T20:51:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21501,
+   "title": "More pages fully proved in Lean, with corrections (issues 21420\u201321478)",
+   "stage": "ready",
+   "labels": [],
+   "head": "bfef6b6dfa794bf1a6d0843939b9ffcc756e8e2f",
+   "branch": "claude/twenty-two-proved-pages-2026-12-29",
+   "updatedAt": "2026-12-29T08:32:33Z",
+   "createdAt": "2026-12-29T08:32:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
+   }
+  },
+  {
+   "number": 21433,
+   "title": "Link three proved cited results to their theorems (qou-im0j)",
+   "stage": "ready",
+   "labels": [],
+   "head": "523138f361700b099e88b80b35a634dc229eb20c",
+   "branch": "claude/cited-results-proved-links-2026-12-28",
+   "updatedAt": "2026-12-29T08:32:33Z",
+   "createdAt": "2026-12-28T22:09:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
+  },
+  {
    "number": 21487,
    "title": "CKM Hodge-dual premise: drop the redundant holomorphy clause",
    "stage": "ready",
@@ -137,23 +319,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuRAX3YRAcaqmKJK6Ta6G4rY"
-   }
-  },
-  {
-   "number": 21423,
-   "title": "Correct wrong claims on six pages, each fully proved in Lean",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "72ecac2c4dcc67aa987ad3a5e204a533b5e0452e",
-   "branch": "claude/correct-six-pages-fully-proved-g0novz",
-   "updatedAt": "2026-12-29T08:29:32Z",
-   "createdAt": "2026-12-28T21:43:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
   },
   {
@@ -214,53 +379,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
-   }
-  },
-  {
-   "number": 21403,
-   "title": "Fifteen pages fully proved: Specht modules, Frobenius dual, regular representation, trace expansions, lifting",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "47229cfd8dda2650e1334d1acbf876682e51c658",
-   "branch": "claude/fifteen-pages-traces-duals-g0novz",
-   "updatedAt": "2026-12-29T08:27:55Z",
-   "createdAt": "2026-12-28T20:51:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21489,
-   "title": "Replace the fold-realises-CPT conjecture with a proof that it fails",
-   "stage": "ready",
-   "labels": [],
-   "head": "4e00a226f4a69efac85b8c553b292434a9f5aa54",
-   "branch": "claude/project-thread-5k2om0",
-   "updatedAt": "2026-12-29T08:27:44Z",
-   "createdAt": "2026-12-29T08:20:31Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAdDpQMWZhsmLgxJpyj3mXw"
-   }
-  },
-  {
-   "number": 21497,
-   "title": "Record the owner's ruling on the Rad\u00f3 split for the Lean 4.35 port",
-   "stage": "ready",
-   "labels": [],
-   "head": "b44f6450a9389dbba6aae05524021931609b35ab",
-   "branch": "claude/project-thread-96wqkr",
-   "updatedAt": "2026-12-29T08:27:39Z",
-   "createdAt": "2026-12-29T08:27:30Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuF1FSME9KgJW6KRGUn4JRD6"
    }
   },
   {
@@ -476,21 +594,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu4LimGEftzQiY4FmVZbMGDq"
-   }
-  },
-  {
-   "number": 21091,
-   "title": "Lean placement: Lean themes first, LCC as a second index; papers classified",
-   "stage": "ready",
-   "labels": [],
-   "head": "558bd7272661a024120c66318605ddf22843fe9e",
-   "branch": "claude/project-thread-qyour9",
-   "updatedAt": "2026-12-29T08:05:51Z",
-   "createdAt": "2026-12-28T00:04:54Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
    }
   },
   {
@@ -799,21 +902,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
    },
    "preview": "claude-retire-four-settled-conjectures"
-  },
-  {
-   "number": 21433,
-   "title": "Link three proved cited results to their theorems (qou-im0j)",
-   "stage": "ready",
-   "labels": [],
-   "head": "620d420e39c01d0295dc5673d9ef0b717299b38c",
-   "branch": "claude/cited-results-proved-links-2026-12-28",
-   "updatedAt": "2026-12-28T22:09:37Z",
-   "createdAt": "2026-12-28T22:09:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   }
   },
   {
    "number": 21431,
@@ -1595,21 +1683,6 @@
    }
   },
   {
-   "number": 21066,
-   "title": "Boards and visualizers follow the site light/dark switch",
-   "stage": "draft",
-   "labels": [],
-   "head": "392b08c483a84528ba50410a3a4103a89b1c6d35",
-   "branch": "claude/visualizer-theme-2026-12-27",
-   "updatedAt": "2026-12-27T23:08:42Z",
-   "createdAt": "2026-12-27T23:08:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu1yNzqsHFwAmnxJTnukzkZ5"
-   }
-  },
-  {
    "number": 21063,
    "title": "preview index: keep a preview built after its branch's PR closed",
    "stage": "ready",
@@ -1680,27 +1753,6 @@
    "createdAt": "2026-12-27T22:37:20Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20994,
-   "title": "frobenius_repose: exact and mpmath solves instead of float64",
-   "stage": "ready",
-   "labels": [],
-   "head": "ac112899aed26fc581e57f8487f1f2343a8c8c02",
-   "branch": "claude/frobenius-repose-exact-2026-12-27",
-   "updatedAt": "2026-12-27T22:06:04Z",
-   "createdAt": "2026-12-27T20:10:02Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
   },
   {
    "number": 20994,
@@ -2664,27 +2716,6 @@
    }
   },
   {
-   "number": 20170,
-   "title": "Retire duplicate Kohno Lean file; block for Kohno Thm 1.2.8 type A (qou-whlc)",
-   "stage": "ready",
-   "labels": [],
-   "head": "79dc2a482461c6ce26234d341878b9deb318d48a",
-   "branch": "claude/kohno-128-block-2026-12-26",
-   "updatedAt": "2026-12-26T21:47:31Z",
-   "createdAt": "2026-12-26T21:47:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20129,
    "title": "Core KG backfill shards 4-6: 7 blocks (qou-whlc)",
    "stage": "ready",
@@ -2797,27 +2828,6 @@
    "createdAt": "2026-12-26T21:09:07Z",
    "author": "litlfred",
    "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20120,
-   "title": "Core backfill follow-ups: stale Lean docstrings and links (qou-whlc)",
-   "stage": "ready",
-   "labels": [],
-   "head": "fa2a5139fb327573aeb75cfccf6dc965a5f082f6",
-   "branch": "claude/core-backfill-followups-2026-12-26",
-   "updatedAt": "2026-12-26T20:48:39Z",
-   "createdAt": "2026-12-26T20:48:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   },
    "checks": {
     "preflight": "ok",
     "qa": "",
