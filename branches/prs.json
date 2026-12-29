@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T11:19:19Z",
- "generatedBy": "preview-index.yml run 52509014074",
+ "generatedAt": "2026-12-29T11:21:53Z",
+ "generatedBy": "preview-index.yml run 52509500541",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,33 @@
  },
  "prs": [
   {
+   "number": 21524,
+   "title": "Citation audit: QOU and Speculations papers (qou-au9r)",
+   "stage": "draft",
+   "labels": [],
+   "head": "a354fe8d6e69b76515d1e285397478c212855ecb",
+   "branch": "claude/citation-audit-1798537797",
+   "updatedAt": "2026-12-29T11:21:05Z",
+   "createdAt": "2026-12-29T09:51:03Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21501,
+   "title": "More pages fully proved in Lean, with corrections (issues 21420\u201321478)",
+   "stage": "ready",
+   "labels": [],
+   "head": "5224f0fdf409094a7f2ee763e8f77ff14168e8cc",
+   "branch": "claude/twenty-two-proved-pages-2026-12-29",
+   "updatedAt": "2026-12-29T11:21:05Z",
+   "createdAt": "2026-12-29T08:32:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
+   }
+  },
+  {
    "number": 21536,
    "title": "Fix main on Lean 4.35: drop two no-op simp in ZeroNetDualH3",
    "stage": "merge",
@@ -122,36 +149,6 @@
    "createdAt": "2026-12-29T11:17:00Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21501,
-   "title": "More pages fully proved in Lean, with corrections (issues 21420\u201321478)",
-   "stage": "ready",
-   "labels": [],
-   "head": "8cf07e15058d695e81f407d411b3d5741af65a8f",
-   "branch": "claude/twenty-two-proved-pages-2026-12-29",
-   "updatedAt": "2026-12-29T11:16:32Z",
-   "createdAt": "2026-12-29T08:32:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
-   }
-  },
-  {
-   "number": 21534,
-   "title": "Quantum universe: three axioms (time, frame, Haar) and \u222bab",
-   "stage": "ready",
-   "labels": [],
-   "head": "2393cd5636e64085b4d9eafe6cf163ae47934050",
-   "branch": "claude/quantum-universe-three-axioms-2026-12-29",
-   "updatedAt": "2026-12-29T11:15:42Z",
-   "createdAt": "2026-12-29T11:13:34Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMYXcy5aFCRrc6RyuCxYRYL9"
-   }
   },
   {
    "number": 21528,
@@ -533,18 +530,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
    }
-  },
-  {
-   "number": 21524,
-   "title": "Citation audit: QOU and Speculations papers (qou-au9r)",
-   "stage": "draft",
-   "labels": [],
-   "head": "ae59bd6a7e4d576f9c7f3b77b005853970904e13",
-   "branch": "claude/citation-audit-1798537797",
-   "updatedAt": "2026-12-29T09:51:03Z",
-   "createdAt": "2026-12-29T09:51:03Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 20405,
