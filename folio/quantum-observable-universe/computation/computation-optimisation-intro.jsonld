@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-computation-optimisation-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:computation-optimisation-intro",
+  "kind": "prose",
+  "title": "Confinement as an optimisation problem, introduction",
+  "text": "computation-optimisation-intro.md",
+  "provenance": "authored"
+}

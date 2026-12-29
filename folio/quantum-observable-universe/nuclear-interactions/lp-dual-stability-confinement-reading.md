@@ -12,7 +12,7 @@ $$
 $$
 
   Linear-programming duality alone does not bound dual shadow prices $|y_i^*|$ by $\kappa_{\mathrm{quot}}(G)\,\|t\|$; any norm bound on $y^*$ requires an explicit conditioning bound on the optimal active basis.
-- **Sub-braid positivity versus normal-form demand.** Under $z = q^3/(q^2+1)$, the channel vector $Gx$ is strictly positive in all six channels, and hence :refterm[LP-stable]{#lp-stable}, for every $q > 0$ on the individual quark crossings $\sigma_0$ and $\sigma_0^{-1} = \sigma_0 - \hbar_\times$, on the single Borromean unit $\sigma_0\sigma_1^{-1}$, and on the Hopf link $\sigma_0^2$, as well as on both nine-crossing confined nucleons at $q_0$, where $\hbar_\times = q - q^{-1}$. Specifically,
+- **Sub-braid positivity versus normal-form demand.** Under $z = q^3/(q^2+1)$, the channel vector $Gx$ is strictly positive in all six channels, and hence :refterm[LP-stable]{#lp-stable}, for every $q > 0$ on the individual quark crossings $\sigma_0$ and $\sigma_0^{-1} = \sigma_0 - \hbar_\times$, on the single Borromean unit $\sigma_0\sigma_1^{-1}$, and on the Hopf link $\sigma_0^2$, as well as on both nine-crossing confined nucleons at $q_0$ ([table](#tbl:lp-dual-stability-table-data)), where $\hbar_\times = q - q^{-1}$. Specifically,
 
 $$
   G(q)\cdot(\sigma_0\sigma_1^{-1})

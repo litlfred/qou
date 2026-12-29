@@ -3,8 +3,8 @@ import { chapter, section } from "../../schema/builders";
 /**
  * Annex B: Computational and Dual-Certificate Algorithms.
  *
- * The compact nine-block L_0..L_4 computational and rationalized dual-certificate
- * algorithms (qou-mba8). Finite duality, transfer matrices and the 4_1 / 5_2 Stokes
+ * The compact L_0..L_4 computational and rationalized dual-certificate
+ * algorithms (qou-mba8). The general algorithms are in the Computation chapter of Volume I. Finite duality, transfer matrices and the 4_1 / 5_2 Stokes
  * data moved to Annexes I, J and H (owner card 2026-12-27 "Split into four appendices").
  */
 export default chapter({
@@ -18,13 +18,10 @@ export default chapter({
       blocks: [
         "mba-intro",
         "appendix-mass-binding-algorithms-chapter-thread",
-        "ecat-radical-shadow-price",
         "confinement-tower-chamber-gs",
         "substrate-period-mass-resolvent",
         "tetrahedral-simplicial-nuclear-binding",
         "q-beta-chirality-jet-evaluation",
-        "rationalized-dual-slack-certificate",
-        "collision-height-sdp-certificate",
         "lp-sdp-bootstrap-prior-art",
       ],
     }),

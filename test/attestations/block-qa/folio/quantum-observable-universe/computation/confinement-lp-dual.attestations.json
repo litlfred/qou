@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/computation/confinement-lp-dual",
+    "path": "folio/quantum-observable-universe/computation/confinement-lp-dual"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "37b1deb44b2f",
+          "ts": "83c81310cfb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "407a2b68ff57512d0400abd2c2314627ebd27546",
+        "evidence": "The only change replaces a textbook citation for linear programming duality by a link to the proved theorem lp-duality-ordered-ring (strong_duality_of_inv, dual_feasible_of_bounded) or to the proved weak duality and Farkas propositions; the mathematics and the Lean reference of this block are unchanged."
+      }
+    ]
+  }
+}

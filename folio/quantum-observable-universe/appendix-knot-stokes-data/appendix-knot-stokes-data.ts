@@ -32,7 +32,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Unimodular Stokes matrices, level-seven transport, and collision-height certificates",
+      title: "Unimodular Stokes matrices and level-seven transport",
       label: "sec:fivetwo-stokes-and-collision-sdp",
       renamedFrom: ["sec:collision-height-sdp"],
       blocks: [

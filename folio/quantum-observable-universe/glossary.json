@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T00:13:17.705Z",
+  "generated": "2026-12-29T00:31:05.629Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -2857,9 +2857,9 @@
     },
     {
       "slug": "lp-confined",
-      "chapter": "nuclear-interactions",
-      "chapterTitle": "Nuclear Interactions and Binding",
-      "section": "Phase stratification, physical cluster chambers, and LP duality",
+      "chapter": "computation",
+      "chapterTitle": "Computation",
+      "section": "Confinement as an optimisation problem",
       "block": "def:lp-confined",
       "kind": "definition",
       "lean": "qou:QOU.ParticleInteractions.LPConfined"
@@ -2875,9 +2875,9 @@
     },
     {
       "slug": "lp-stable",
-      "chapter": "nuclear-interactions",
-      "chapterTitle": "Nuclear Interactions and Binding",
-      "section": "Phase stratification, physical cluster chambers, and LP duality",
+      "chapter": "computation",
+      "chapterTitle": "Computation",
+      "section": "Confinement as an optimisation problem",
       "block": "def:lp-stable",
       "kind": "definition",
       "lean": "qou:QOU.ParticleInteractions.LPStable"

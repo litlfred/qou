@@ -1,4 +1,6 @@
-*This proposition is the formal justification for a default-coarse computational strategy across the full :refterm[confinement category]{#confinement-category}. The hierarchy has at least four relevant levels:*
+An unfolding morphism $\uparrow_\ell : P \to P^{\uparrow}$ of the :refterm[confinement category]{#confinement-category} replaces the class $[K]_M$ on $n_0$ strands by $[\iota(K)]_M$ on $n_1 \ge n_0$ strands. [Level sufficiency](#prop:level-sufficiency) applied to $K$ gives $\mathrm{tr}_M(\iota K) = \mathrm{tr}_M(K)$, so every trace-class invariant takes the same value on $P$ and $P^{\uparrow}$. The coarsest admissible level is the least $n$ at which the witnessed partition truncation satisfies $k_{\max}(P, q, n) \le n$; this condition says which level is admissible and is not used by the trace equality.
+
+*The proposition is the formal justification for a default-coarse computational strategy across the full confinement category. The hierarchy has at least four relevant levels:*
 
 | *Level $\ell$* | *:refterm[Confined particle]{#confined-particle}* | *Default strand count $n_0$* |
 |---|---|---|
