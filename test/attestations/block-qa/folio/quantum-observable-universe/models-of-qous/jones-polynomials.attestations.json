@@ -671,6 +671,22 @@
         "reviewed_sha": "7d96aea0b53afe6b5264a2df531cde7d94f4cbc1",
         "evidence": "Full read (prose section, ~1.3kB). Sec 7a respected throughout: J_K(q) in Z[q^{+-1/2}], Markov trace, no V_K(t). Reshetikhin-Turaev normalisation is named rather than assumed. Nine categories clean; trap-thesis-restatement recorded separately. One soft overclaim ('Thus J_K(q) is a polynomial of degree bounded by the crossing number' - the crossing-number bound on the Jones polynomial is the Kauffman-Murasugi-Thistlethwaite span theorem, not a consequence of counting R-matrix applications in a braid word, whose length is the word length rather than the knot's crossing number) is reported as an anomaly."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "677d88a12319",
+          "ts": "0e7ae37cc6f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e16b469f4a3b5492065a4fa89f18c19456faa07c",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

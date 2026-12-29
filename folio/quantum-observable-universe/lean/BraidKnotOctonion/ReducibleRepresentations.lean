@@ -97,18 +97,23 @@ theorem divided_basis (h : ∀ n, IsUnit (qfact q n)) :
   rw [Module.Basis.unitsSMul_apply, basis_apply, ← hu, ← hu, ← Units.val_mul, Units.smul_def,
     smul_smul, Units.mul_inv, one_smul]
 
+theorem qfact_zero {l n : ℕ} (hl : 0 < l) (hn : l ≤ n)
+    (h : qintOf (q : R) ((q⁻¹ : Rˣ) : R) l = 0) : qfact q n = 0 :=
+  Finset.prod_eq_zero (Finset.mem_range.2 (show l - 1 < n by omega))
+    (by rw [Nat.sub_add_cancel hl]; exact h)
+
+theorem E_pow_ne_zero [Nontrivial R] (n : ℕ) : E q c ^ n ≠ 0 := fun e =>
+  (independent q c).ne_zero (0, n, 0) (by simpa [mon, Kz] using e)
+
+theorem F_pow_ne_zero [Nontrivial R] (n : ℕ) : F q c ^ n ≠ 0 := fun e =>
+  (independent q c).ne_zero (n, 0, 0) (by simpa [mon, Kz] using e)
+
 /-- If `[l] = 0`, no element of `U` is a divided power `E^n / [n]!` or `F^n / [n]!` for `n ≥ l`. -/
 theorem no_divided_power [Nontrivial R] {l n : ℕ} (hl : 0 < l) (hn : l ≤ n)
     (h : qintOf (q : R) ((q⁻¹ : Rˣ) : R) l = 0) (x : Uq q c) :
     qfact q n • x ≠ E q c ^ n ∧ qfact q n • x ≠ F q c ^ n := by
-  have h0 : qfact q n = 0 :=
-    Finset.prod_eq_zero (Finset.mem_range.2 (show l - 1 < n by omega))
-      (by rw [Nat.sub_add_cancel hl]; exact h)
-  rw [h0, zero_smul]
-  have h1 : mon q c (0, n, 0) = E q c ^ n := by simp [mon, Kz]
-  have h2 : mon q c (n, 0, 0) = F q c ^ n := by simp [mon, Kz]
-  exact ⟨fun e => (independent q c).ne_zero (0, n, 0) (h1.trans e.symm),
-    fun e => (independent q c).ne_zero (n, 0, 0) (h2.trans e.symm)⟩
+  rw [qfact_zero q hl hn h, zero_smul]
+  exact ⟨(E_pow_ne_zero q c n).symm, (F_pow_ne_zero q c n).symm⟩
 
 end Uq
 
@@ -119,15 +124,17 @@ end Uq
 2. It fixes two lines exactly when its elements are diagonal in one basis.
 3. Over a commutative ring, the diagonal entries of a triangular `H` are characters, equal to `1` on
    the commutator subgroup, and the commutator subgroup is commutative.
-4. If `t² − t + 1 = 0`, there are triangular `x`, `y` with `x y x = y x y`, the relation of the
-   trefoil group, that do not commute; no basis makes both diagonal.
+4. If `t² − t + 1 = 0`, the maps `x (a, b) = (t a, b)` and `y (a, b) = (t a + b, b)`, which are
+   `z ↦ t z` and `z ↦ t z + 1` on `z = a / b`, satisfy `x y x = y x y`, the relation of the trefoil group.
+   They do not commute, even up to a scalar; no basis makes both diagonal.
 5. Over an algebraically closed field, `H` fixes no line exactly when it spans all endomorphisms.
 6. The monomials `F^i E^j Kⁿ` are a basis of `U_q(sl₂)` over every commutative ring, for every unit
    `q` and every `c`.
 7. The product of two monomials is a power of `q²` times the monomial with added exponents, up to
    lower degree; the graded algebra is commutative exactly when `q² = 1`.
-8. If all `[n]!` are units, the monomials in the divided powers are a basis; if `[l] = 0`, there are no
-   divided powers of order `n ≥ l` in `U_q(sl₂)`.
+8. If all `[n]!` are units, the monomials in the divided powers are a basis. If `[l] = 0`, then `[n]! = 0`
+   for `n ≥ l`, but `Eⁿ` and `Fⁿ` are not zero, so `U_q(sl₂)` has no divided powers of order `n`. In an
+   algebra that has one, the power itself is zero.
 9. If `c (q − q⁻¹) = 1`, every algebra map to a commutative algebra kills `E` and `F` and sends `K²`
    to `1`, and `U_q(sl₂)` maps onto the endomorphisms of its two-dimensional module. -/
 theorem reducible_every_item {k V : Type*} [CommRing k] [AddCommGroup V] [Module k V]
@@ -142,7 +149,8 @@ theorem reducible_every_item {k V : Type*} [CommRing k] [AddCommGroup V] [Module
       (∀ h ∈ commutator H, χ₀ h = 1 ∧ χ₁ h = 1) ∧
       ∀ g ∈ commutator H, ∀ h ∈ commutator H, g * h = h * g) ∧
     (Nontrivial k → ∀ t : k, t ^ 2 - t + 1 = 0 →
-      ∃ x y : (Fin 2 → k) ≃ₗ[k] (Fin 2 → k), x * y * x = y * x * y ∧ x * y ≠ y * x ∧
+      ∃ x y : (Fin 2 → k) ≃ₗ[k] (Fin 2 → k), (∀ v, x v = ![t * v 0, v 1]) ∧ (∀ v, y v = ![t * v 0 + v 1, v 1]) ∧
+        x * y * x = y * x * y ∧ (∀ r : k, ¬ ∀ v, x (y v) = r • y (x v)) ∧ x * y ≠ y * x ∧
         Triangular (Subgroup.closure {x, y}) (Pi.basisFun k (Fin 2)) ∧
         ∀ b : Module.Basis (Fin 2) k (Fin 2 → k), ¬ Diagonal (Subgroup.closure {x, y}) b) ∧
     (∀ hK : IsField k, @IsAlgClosed k hK.toField →
@@ -158,7 +166,9 @@ theorem reducible_every_item {k V : Type*} [CommRing k] [AddCommGroup V] [Module
     (((∀ n, IsUnit (qfact q n)) → ∃ P : Module.Basis Idx R (Uq q c), ∀ x : Idx,
         (qfact q x.1 * qfact q x.2.1) • P x = mon q c x) ∧
       (Nontrivial R → ∀ l n : ℕ, 0 < l → l ≤ n → qintOf (q : R) ((q⁻¹ : Rˣ) : R) l = 0 →
-        ∀ x : Uq q c, qfact q n • x ≠ E q c ^ n ∧ qfact q n • x ≠ F q c ^ n)) ∧
+        qfact q n = 0 ∧ E q c ^ n ≠ 0 ∧ F q c ^ n ≠ 0 ∧
+          (∀ x : Uq q c, qfact q n • x ≠ E q c ^ n ∧ qfact q n • x ≠ F q c ^ n) ∧
+          ∀ x e : B, qfact q n • x = e ^ n → e ^ n = 0)) ∧
     (∀ hc : c * ((q : R) - ((q⁻¹ : Rˣ) : R)) = 1,
       (∀ ψ : Uq q c →ₐ[R] B,
         ψ (E q c) = 0 ∧ ψ (F q c) = 0 ∧ ψ (K q c) ^ 2 = 1) ∧
@@ -169,7 +179,10 @@ theorem reducible_every_item {k V : Type*} [CommRing k] [AddCommGroup V] [Module
     fun hK hc => no_fixed_iff_span hK hc b₀ H,
     ⟨basis q c, basis_apply q c⟩,
     ⟨mon_mul q c, graded_commutative_iff q c⟩,
-    ⟨divided_basis q c, fun _ _ _ hl hn h => no_divided_power q c hl hn h⟩,
+    ⟨divided_basis q c, fun _ _ _ hl hn h =>
+      have h0 := qfact_zero q hl hn h
+      ⟨h0, E_pow_ne_zero q c _, F_pow_ne_zero q c _, no_divided_power q c hl hn h, fun x e he => by
+        rw [← he, h0, zero_smul]⟩⟩,
     fun hc => ⟨fun ψ => commutative_image q c hc ψ, act_one_surjective q c hc⟩⟩
 
 end
