@@ -15,7 +15,6 @@
   "title": "Proof of inner versus outer cellular-automaton decidability and graded Gödel completeness",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-graded-observational-completeness-and-inner-outer-ca",
-    "papers/quantum-observable-universe/blocks/prop-q-game-of-life",
     "papers/quantum-observable-universe/blocks/thm-geometry-of-incompleteness",
     "papers/quantum-observable-universe/blocks/def-jet-horizon"
   ],
