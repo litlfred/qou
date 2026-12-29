@@ -42,7 +42,7 @@ def pull (R V W : Type*) [CommRing R] [AddCommGroup V] [Module R V] [AddCommGrou
     ∀ n : ℕ, MultilinearMap R (fun _ : Fin n => V ⊗[R] W) (Pow R V n ⊗[R] Pow R W n)
   | 0 => MultilinearMap.constOfIsEmpty R _ (tprod R Fin.elim0 ⊗ₜ tprod R Fin.elim0)
   | n + 1 => LinearMap.uncurryLeft
-      { toFun := fun z => (TensorProduct.homTensorHomMap R (Pow R V n) (Pow R W n) (Pow R V (n + 1))
+      { toFun := fun z => (TensorProduct.homTensorHomMap (RingHom.id R) (Pow R V n) (Pow R W n) (Pow R V (n + 1))
           (Pow R W (n + 1)) (TensorProduct.map (consMap R V n) (consMap R W n)
             z)).compMultilinearMap (pull R V W n)
         map_add' := fun x y => by

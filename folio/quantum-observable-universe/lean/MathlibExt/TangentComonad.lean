@@ -2,8 +2,11 @@
 Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import Mathlib.Algebra.TrivSqZeroExt
+import Mathlib.Algebra.TrivSqZeroExt.Basic
 import MathlibExt.TangentHopfAlgebra
+
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Simplicial structure on the iterated tangent algebras
@@ -162,7 +165,6 @@ lemma map_lift₂_incl₂ (t : A ⊗[R] A) :
     Algebra.TensorProduct.map (lift₂ R A) (lift₂ R A) (incl₂ R A t) =
       incl₂ R (TangentAlgebra R A) (incl₂ R A t) := by
   induction t with
-  | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a b => simp
 
@@ -170,7 +172,6 @@ lemma map_lift₂_diff₂ (t : A ⊗[R] A) :
     Algebra.TensorProduct.map (lift₂ R A) (lift₂ R A) (diff₂ R A t) =
       diff₂ R (TangentAlgebra R A) (incl₂ R A t) + incl₂ R (TangentAlgebra R A) (diff₂ R A t) := by
   induction t with
-  | zero => simp
   | add x y hx hy =>
     simp only [map_add, hx, hy]
     exact add_add_add_comm _ _ _ _

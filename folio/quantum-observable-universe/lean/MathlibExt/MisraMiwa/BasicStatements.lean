@@ -80,7 +80,7 @@ theorem basic_module_crystal_base (he : e ≠ 1) (ht : (t : R) = q)
         let g := (fock_integrable he fun _ => units' ht hr le_rfl).eT (signs he).isInternal i
         (∃ l', Low l' i l ∧ g (Finsupp.single l 1) - Finsupp.single l' 1 ∈ tL t (L Rows A)) ∨
           (∀ l', ¬ Low l' i l) ∧ g (Finsupp.single l 1) ∈ tL t (L Rows A)) ∧
-    (Integrable q (fun _ => 1) (signs he).α (signs he).h
+    (Integrable (M := (signs he).cyc q (fun _ => 1) empty) q (fun _ => 1) (signs he).α (signs he).h
         (fun μ => ((signs he).V R μ).comap (basic q he).subtype)
         (fun i => ((signs he).E q (fun _ => 1) i).restrict fun _ =>
           cyc_E ((signs he).integrable q _ fun _ => units' ht hr le_rfl) (raise_empty he)

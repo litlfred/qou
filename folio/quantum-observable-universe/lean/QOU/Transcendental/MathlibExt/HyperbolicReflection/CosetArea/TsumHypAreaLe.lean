@@ -50,14 +50,14 @@ theorem IsWallSystem.tsum_hypArea_le [MeasurableSpace ℍ] [BorelSpace ℍ] [Cou
     rw [Set.image_inter (MulAction.injective (g : M.Group)), Set.image_image, Set.image_image]
     congr 1
     · simp
-    · exact Set.image_congr fun z _ => MulAction.mul_smul _ _ _
+    · exact Set.image_congr fun z _ => mul_smul _ _ _
   have e2 : Pairwise (Function.onFun Disjoint S) := by
     intro g k hgk
     rw [Function.onFun, Set.disjoint_left]
     rintro z ⟨⟨a, ha, h2⟩, -⟩ ⟨⟨b, hb, h3⟩, -⟩
     dsimp only at h2 h3
     have h4 : ((k : M.Group) * (g : M.Group)⁻¹) • a = b := by
-      rw [MulAction.mul_smul, h2, ← h3, smul_inv_smul]
+      rw [mul_smul, h2, ← h3, smul_inv_smul]
     have h5 := hL _ (mul_mem k.2 (inv_mem g.2)) a ha (by rw [h4]; exact hb)
     exact hgk (Subtype.ext (mul_inv_eq_one.1 h5).symm)
   have hdisj : hypArea (⋃ i, S i) = ∑' i, hypArea (S i) := by

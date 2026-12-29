@@ -3,6 +3,9 @@ import QOU.BraidsAndKnots.HAdicDrinfeld.Hexagon
 import QOU.BraidsAndKnots.RationalAssociator.NilpotentUnits
 import Mathlib.CategoryTheory.Iso
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The braiding on representations modulo `h^N`
 

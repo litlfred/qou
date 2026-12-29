@@ -135,7 +135,7 @@ theorem log_topProd {b y : ℝ} (h : TopAngle b y) (hirr : Irrational (2 * Real.
   refine hsum.congr' ?_
   filter_upwards [hne, hpmem, eventually_gt_atTop 0] with N h1 h2 hN
   have hN' : (0 : ℝ) < N := by exact_mod_cast hN
-  rw [hprod, Finset.abs_prod, Real.log_prod _ _ fun j hj => abs_ne_zero.2 (h1 j hj),
+  rw [hprod, Finset.abs_prod, Real.log_prod fun j hj => abs_ne_zero.2 (h1 j hj),
     ← Finset.add_sum_erase _ _ h2]
   set S := ∑ j ∈ (Finset.Icc 1 (K N)).erase (p N), Real.log |cosF b (j * s N)|
   have : s N * S / θ = S / N := by simp only [hs]; field_simp

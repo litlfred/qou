@@ -50,8 +50,7 @@ theorem exists_level (n : ℕ) {M : Type*} [AddCommGroup M] [Module k M]
     (fun m x hx => ?_) fun m n' h x => ⟨_, ?_, mono h x⟩
   · obtain ⟨N, z, rfl⟩ := exists_homologyMap_subtype_eq k (levelInStable_directed R) (iSup_levelInStable R) n y
     refine ⟨N, homologyMap k ((stableGL R).subtype.subgroupComap (levelGL R N)) n z, ?_⟩
-    rw [← homologyMap_comp]
-    rfl
+    exact (homologyMap_comp k ((stableGL R).subtype.subgroupComap (levelGL R N)) (inStable R N) n z).symm
   · let e : levelGL R m →* levelInStable R m := (inStable R m).codRestrict _ fun g => g.2
     obtain ⟨j, h, hj⟩ := exists_homologyMap_inclusion_eq_zero k (levelInStable_directed R) (iSup_levelInStable R) n
       (homologyMap k e n x) (by rw [← homologyMap_comp]; exact hx)
@@ -71,8 +70,7 @@ theorem exists_inStable (y : groupHomology (Rep.trivial k (stableGL R) k) n) :
     ∃ N x, homologyMap k (inStable R N) n x = y := by
   obtain ⟨N, z, rfl⟩ := exists_homologyMap_subtype_eq k (levelInStable_directed R) (iSup_levelInStable R) n y
   refine ⟨N, homologyMap k ((stableGL R).subtype.subgroupComap (levelGL R N)) n z, ?_⟩
-  rw [← homologyMap_comp]
-  rfl
+  exact (homologyMap_comp k ((stableGL R).subtype.subgroupComap (levelGL R N)) (inStable R N) n z).symm
 
 variable {R} in
 /-- Every class of `H_n(GL(R) × GL(R); k)` comes from some `GL_N(R) × GL_N(R)`. -/

@@ -61,7 +61,9 @@ theorem fderiv_coordChange_comp_eq_id [IsManifold I 1 M] (x₀ : M) {y : E}
   have hτ : fderiv 𝕜 (extChartAt I x₀ ∘ (extChartAt I p).symm) (extChartAt I p p) =
       (mfderiv I 𝓘(𝕜, E) (extChartAt I x₀) p).comp
         (mfderiv 𝓘(𝕜, E) I (extChartAt I p).symm (extChartAt I p p)) := by
-    rw [← mfderiv_eq_fderiv, mfderiv_comp _ hg hf, hp']
+    have h := mfderiv_comp _ hg hf
+    rw [mfderiv_eq_fderiv, hp'] at h
+    exact h
   have hBC := mfderivWithin_extChartAt_symm_comp_mfderiv_extChartAt' (I := I) (x := p)
     (mem_extChartAt_source (I := I) p)
   have hAD := mfderiv_extChartAt_comp_mfderivWithin_extChartAt_symm (I := I) hy

@@ -115,7 +115,7 @@ theorem powLine_eq {A D : ℕ} (hAD : A + D = 3) (hA : A ≠ 0) (hD : D ≠ 0) {
     have t0 : t ≠ 0 := by rintro rfl; simp [S] at ht
     obtain ⟨g1, g2, g3, g4⟩ := good t ht.1
     have base : AnalyticAt ℂ (fun s => powLine A D (H t) s (Z s)) t :=
-      AnalyticAt.comp' (g := fun p : ℂ × ℂ => powLine A D (H t) p.2 p.1) (f := fun s => (Z s, s))
+      AnalyticAt.fun_comp (g := fun p : ℂ × ℂ => powLine A D (H t) p.2 p.1) (f := fun s => (Z s, s))
         (powLine_analyticAt ht.1 (goodLine_right ht.1 g1) g4) ((aZ t t0).prod analyticAt_id)
     refine base.congr ?_
     have c1 : ContinuousAt (fun s : ℂ => s⁻¹) t := continuousAt_inv₀ t0
@@ -142,7 +142,7 @@ theorem powLine_eq {A D : ℕ} (hAD : A + D = 3) (hA : A ≠ 0) (hD : D ≠ 0) {
     filter_upwards [Real.continuous_cos.continuousAt.eventually (lt_mem_nhds (Real.cos_pi_div_four ▸ p : (0 : ℝ) < Real.cos (Real.pi / 4))),
       Real.continuous_sin.continuousAt.eventually (lt_mem_nhds (Real.sin_pi_div_four ▸ p : (0 : ℝ) < Real.sin (Real.pi / 4))),
       (Real.continuous_cos.mul Real.continuous_sin).continuousAt.eventually (lt_mem_nhds (by
-        dsimp only; rw [Real.cos_pi_div_four, Real.sin_pi_div_four]; nlinarith : (2 / 5 : ℝ) < _))] with x a b c
+        rw [Pi.mul_apply, Real.cos_pi_div_four, Real.sin_pi_div_four]; nlinarith : (2 / 5 : ℝ) < _))] with x a b c
     exact ⟨by rwa [fr], by rwa [fi], by rw [fr, fi, add_comm]; exact Real.sin_sq_add_cos_sq x, by rwa [fr, fi]⟩
   have hf : Tendsto f (𝓝[>] (Real.pi / 4)) (𝓝[≠] (f (Real.pi / 4))) := by
     refine tendsto_nhdsWithin_iff.2 ⟨((by fun_prop : Continuous f).tendsto _).mono_left nhdsWithin_le_nhds, ?_⟩

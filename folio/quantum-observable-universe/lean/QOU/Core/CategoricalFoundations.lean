@@ -6,6 +6,7 @@ import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 import BraidKnotOctonion.KeystoneBalancedRibbon
 import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 import Mathlib.CategoryTheory.Functor.Basic
+import Mathlib.CategoryTheory.Types.Basic
 import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
 import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 import Mathlib.CategoryTheory.Preadditive.Basic
@@ -45,16 +46,12 @@ open _root_.MathlibExt
 
 universe u v w
 
-/-- The standard category structure on `Type w`, with morphisms as functions.
-    Defined locally because `Mathlib.CategoryTheory.Types` does not exist
-    at the pinned Mathlib commit (f897ebcf). -/
-instance : CategoryTheory.Category.{w} (Type w) where
-  Hom X Y := X → Y
-  id _ := _root_.id
-  comp f g := g ∘ f
-  id_comp _ := rfl
-  comp_id _ := rfl
-  assoc _ _ _ := rfl
+-- The category structure on `Type w` is Mathlib's `CategoryTheory.types`
+-- (`Mathlib.CategoryTheory.Types.Basic`). A local duplicate instance used to sit here,
+-- justified as "`Mathlib.CategoryTheory.Types` does not exist at f897ebcf"; it did exist
+-- (`Mathlib/CategoryTheory/Types.lean`). The duplicate was definitionally equal to
+-- Mathlib's only while Mathlib's morphisms were bare functions; from v4.35 they are
+-- `TypeCat.Hom`, so the duplicate split `Type` into two categories.
 
 /-- **Frobenius–Hopf data** in a monoidal category.
 
@@ -622,11 +619,11 @@ def QuantumUniverse.gaugeGroup {R : Type w} [CommRing R]
   letI := QU.catInst
   letI := QU.monInst
   letI := QU.fibreMonoidal
-  { carrier := {e | CategoryTheory.NatTrans.IsMonoidal e.hom}
+  { carrier := {e | CategoryTheory.NatTrans.IsMonoidal e.asIso.hom}
     mul_mem' := by
       intro a b ha hb
       simp only [Set.mem_setOf_eq] at ha hb ⊢
-      change CategoryTheory.NatTrans.IsMonoidal (b.hom ≫ a.hom)
+      change CategoryTheory.NatTrans.IsMonoidal (b.asIso.hom ≫ a.asIso.hom)
       infer_instance
     one_mem' := by
       change CategoryTheory.NatTrans.IsMonoidal (𝟙 QU.fibreFunctor)
@@ -634,7 +631,7 @@ def QuantumUniverse.gaugeGroup {R : Type w} [CommRing R]
     inv_mem' := by
       intro a ha
       simp only [Set.mem_setOf_eq] at ha ⊢
-      change CategoryTheory.NatTrans.IsMonoidal a.inv
+      change CategoryTheory.NatTrans.IsMonoidal a.asIso.inv
       infer_instance }
 
 /-! ### Nakayama-twisted & pivotal Frobenius–Hopf generalizations (`TN-1`, `TN-2`)
@@ -844,7 +841,7 @@ noncomputable def QuantumUniverse.toTwisted {R : Type*} [CommRing R]
     fibreLinear := QU.fibreLinear
     frobenius_nakayama_twisted := fun f => by
       change QU.frobHopf.leftTrace f = QU.frobHopf.rightTrace (𝟙 QU.frobHopf.obj ≫ f)
-      rw [CategoryTheory.Category.id_comp]
+      erw [CategoryTheory.Category.id_comp]
       exact QU.frobenius_symmetric f
     unitEndEquiv := QU.unitEndEquiv
     differentialForms := QU.differentialForms

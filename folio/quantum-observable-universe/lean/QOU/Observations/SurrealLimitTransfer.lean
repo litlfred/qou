@@ -1,6 +1,7 @@
 import QOU.Observations.StandardPart
 import QOU.Core.CutLimit
 
+
 /-!
 # QOU.AppendixSurreals.SurrealLimitTransfer — limits as surreal equalities
 
@@ -75,7 +76,7 @@ class SurrealLimitTransfer (K : Type u) [SurrealBase K] where
   /-- Evaluation of a real sequence at the surreal `ω`. -/
   evalOmega : (ℕ → ℝ) → K
   /-- Constant sequences evaluate to the embedded real. -/
-  evalOmega_const : ∀ r : ℝ, evalOmega (fun _ => r) = ofReal r
+  evalOmega_const : ∀ r : ℝ, evalOmega (fun _ => r) = ofReal (K := K) r
   /-- Additivity. -/
   evalOmega_add : ∀ a b : ℕ → ℝ,
     evalOmega (fun n => a n + b n) = evalOmega a + evalOmega b
@@ -88,7 +89,7 @@ class SurrealLimitTransfer (K : Type u) [SurrealBase K] where
   /-- A convergent sequence evaluates infinitesimally close to its
       limit: the limit statement as a surreal equality-up-to-ε. -/
   evalOmega_isClose_of_tendstoReal : ∀ (a : ℕ → ℝ) (L : ℝ),
-    TendstoReal a L → IsClose (evalOmega a) (ofReal L)
+    TendstoReal a L → IsClose (evalOmega a) (ofReal (K := K) L)
 
 namespace SurrealLimitTransfer
 
@@ -98,12 +99,12 @@ variable [SurrealLimitTransfer K]
 theorem evalOmega_isFinite_of_tendstoReal (a : ℕ → ℝ) (L : ℝ)
     (h : TendstoReal a L) :
     IsFinite (evalOmega (K := K) a) := by
-  have hc : IsClose (evalOmega (K := K) a) (ofReal L) :=
+  have hc : IsClose (evalOmega (K := K) a) (ofReal (K := K) L) :=
     evalOmega_isClose_of_tendstoReal a L h
-  have hinf : IsInfinitesimal (evalOmega (K := K) a - ofReal L) := hc
-  have hfin : IsFinite (evalOmega (K := K) a - ofReal L) := hinf.isFinite
+  have hinf : IsInfinitesimal (evalOmega (K := K) a - ofReal (K := K) L) := hc
+  have hfin : IsFinite (evalOmega (K := K) a - ofReal (K := K) L) := hinf.isFinite
   have heq : evalOmega (K := K) a
-      = (evalOmega (K := K) a - ofReal L) + ofReal L := by ring
+      = (evalOmega (K := K) a - ofReal (K := K) L) + ofReal (K := K) L := by ring
   rw [heq]
   exact hfin.add (ofReal_isFinite L)
 
@@ -112,7 +113,7 @@ theorem evalOmega_isFinite_of_tendstoReal (a : ℕ → ℝ) (L : ℝ)
 theorem standardPart_evalOmega_of_tendstoReal (a : ℕ → ℝ) (L : ℝ)
     (h : TendstoReal a L) :
     standardPart (evalOmega (K := K) a) = L := by
-  have hc : IsClose (evalOmega (K := K) a) (ofReal L) :=
+  have hc : IsClose (evalOmega (K := K) a) (ofReal (K := K) L) :=
     evalOmega_isClose_of_tendstoReal a L h
   have hfin := evalOmega_isFinite_of_tendstoReal (K := K) a L h
   have hst := standardPart_eq_of_isClose hfin (ofReal_isFinite L) hc
@@ -161,11 +162,11 @@ yet, so at `𝐍𝐨` the statement stays a conjecture. -/
 
 /-- The six transfer properties of one ω-evaluation map `ev`. -/
 def IsLimitTransfer (ev : (ℕ → ℝ) → K) : Prop :=
-  (∀ r : ℝ, ev (fun _ => r) = ofReal r) ∧
+  (∀ r : ℝ, ev (fun _ => r) = ofReal (K := K) r) ∧
   (∀ a b : ℕ → ℝ, ev (fun n => a n + b n) = ev a + ev b) ∧
   (∀ a b : ℕ → ℝ, ev (fun n => a n * b n) = ev a * ev b) ∧
   (∀ a b : ℕ → ℝ, EventuallyLE a b → ev a ≤ ev b) ∧
-  (∀ (a : ℕ → ℝ) (L : ℝ), TendstoReal a L → IsClose (ev a) (ofReal L))
+  (∀ (a : ℕ → ℝ) (L : ℝ), TendstoReal a L → IsClose (ev a) (ofReal (K := K) L))
 
 /-- **Conjecture (surreal limit transfer), typed.** Some ω-evaluation of
     real sequences into `K` has the transfer properties. -/

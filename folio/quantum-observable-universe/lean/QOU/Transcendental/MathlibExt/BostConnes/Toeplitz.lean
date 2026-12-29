@@ -1,3 +1,4 @@
+import MathlibExt.IsometryMonomials
 import QOU.Transcendental.MathlibExt.BostConnes.TypeOne
 
 /-!
@@ -19,7 +20,7 @@ set_option autoImplicit false
 
 namespace BostConnes
 
-open Complex Enveloping Env
+open Complex Enveloping Env MathlibExt.IsometryMonomials
 open scoped ENNReal ComplexConjugate ComplexOrder
 
 /-! ### The shift -/
@@ -300,70 +301,23 @@ theorem shiftR_mem : shiftR ∈ Toep :=
 /-- The generator. -/
 noncomputable def toepS : Toep := ⟨shiftR, shiftR_mem⟩
 
-/-- The product of two monomials of an isometry. -/
-theorem iso_mon_mul {R : Type*} [Monoid R] [StarMul R] {S : R} (h : star S * S = 1) (i j k l : ℕ) :
-    S ^ i * star S ^ j * (S ^ k * star S ^ l) = S ^ (i + (k - j)) * star S ^ (l + (j - k)) := by
-  have h1 : ∀ n, star S ^ n * S ^ n = 1 := fun n => by
-    induction n with
-    | zero => rw [pow_zero, pow_zero, one_mul]
-    | succ n ih => rw [pow_succ, pow_succ', mul_assoc, ← mul_assoc (star S), h, one_mul, ih]
-  rcases le_total j k with hjk | hjk
-  · obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hjk
-    rw [Nat.add_sub_cancel_left, Nat.sub_eq_zero_of_le hjk, add_zero, pow_add S j, mul_assoc,
-      ← mul_assoc (star S ^ j), ← mul_assoc (star S ^ j), h1, one_mul, ← mul_assoc, ← pow_add]
-  · obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hjk
-    rw [Nat.add_sub_cancel_left, Nat.sub_eq_zero_of_le hjk, add_zero, add_comm k m, pow_add (star S), mul_assoc,
-      mul_assoc, ← mul_assoc (star S ^ k), h1, one_mul, ← pow_add, add_comm m l]
-
-/-- The span of the monomials of an isometry is a star subalgebra. -/
-noncomputable def monAlg {R : Type*} [Ring R] [StarRing R] [Algebra ℂ R] [StarModule ℂ R] {S : R}
-    (h : star S * S = 1) : StarSubalgebra ℂ R where
-  carrier := Submodule.span ℂ (Set.range fun ij : ℕ × ℕ => S ^ ij.1 * star S ^ ij.2)
-  mul_mem' := fun {x y} hx hy => by
-    have h1 := Submodule.mul_mem_mul hx hy
-    rw [Submodule.span_mul_span] at h1
-    refine Submodule.span_le.2 ?_ h1
-    rintro _ ⟨_, ⟨a, rfl⟩, _, ⟨b, rfl⟩, rfl⟩
-    exact Submodule.subset_span ⟨(_, _), (iso_mon_mul h _ _ _ _).symm⟩
-  add_mem' := fun hx hy => Submodule.add_mem _ hx hy
-  algebraMap_mem' := fun c => by
-    rw [Algebra.algebraMap_eq_smul_one]
-    exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨(0, 0), by
-      show S ^ 0 * star S ^ 0 = 1
-      rw [pow_zero, pow_zero, one_mul]⟩)
-  star_mem' := fun {x} hx => by
-    show star x ∈ Submodule.span ℂ _
-    induction hx using Submodule.span_induction with
-    | mem x hx =>
-      obtain ⟨ij, rfl⟩ := hx
-      exact Submodule.subset_span ⟨(ij.2, ij.1), by
-        show _ = star (S ^ ij.1 * star S ^ ij.2)
-        rw [star_mul, star_pow, star_pow, star_star]⟩
-    | zero => rw [star_zero]; exact zero_mem _
-    | add x y _ _ hx hy => rw [star_add]; exact add_mem hx hy
-    | smul c x _ hx => rw [star_smul]; exact Submodule.smul_mem _ _ hx
-
-theorem isGen_toepS : IsGen toepS where
-  iso := Subtype.ext (by
-    show star shiftR * shiftR = 1
-    rw [star_shiftR, shiftL_mul_shiftR])
-  dense := by
-    have hi : star shiftR * shiftR = 1 := by rw [star_shiftR, shiftL_mul_shiftR]
-    have h1 : StarAlgebra.adjoin ℂ {shiftR} ≤ monAlg hi := StarAlgebra.adjoin_le (by
-      rintro _ rfl
-      exact Submodule.subset_span ⟨(1, 0), by
-        show shiftR ^ 1 * star shiftR ^ 0 = shiftR
-        rw [pow_one, pow_zero, mul_one]⟩)
-    intro x
+theorem isGen_toepS : IsGen toepS := by
+  -- the statement for any C*-algebra; the unifier is slow on `Fock →L[ℂ] Fock` itself
+  have key : ∀ {B : Type} [CStarAlgebra B] {S : B} (_ : star S * S = 1) (T : StarSubalgebra ℂ B)
+      [IsClosed (T : Set B)] (hS : S ∈ T),
+      T ≤ (StarAlgebra.adjoin ℂ {S}).topologicalClosure → IsGen (⟨S, hS⟩ : T) := by
+    intro B _ S h T _ hS hT
+    refine ⟨Subtype.ext h, fun x => ?_⟩
     rw [Metric.mem_closure_iff]
     intro ε hε
-    obtain ⟨y, hy, hxy⟩ := Metric.mem_closure_iff.1 x.2 ε hε
-    have h2 : y ∈ (Submodule.span ℂ (Set.range fun ij : ℕ × ℕ => toepS ^ ij.1 * star toepS ^ ij.2)).map
-        Toep.toSubmodule.subtype := by
-      rw [Submodule.map_span, ← Set.range_comp]
-      exact h1 hy
+    obtain ⟨y, hy, hxy⟩ := Metric.mem_closure_iff.1 (hT x.2) ε hε
+    have h2 := mem_span_of_mem_adjoin h hy
+    have e : (fun ij : ℕ × ℕ => S ^ ij.1 * star S ^ ij.2) =
+        T.toSubmodule.subtype ∘ fun ij => (⟨S, hS⟩ : T) ^ ij.1 * star ⟨S, hS⟩ ^ ij.2 := rfl
+    rw [e, Set.range_comp, ← Submodule.map_span] at h2
     obtain ⟨z, hz, rfl⟩ := h2
     exact ⟨z, hz, hxy⟩
+  exact key (by rw [star_shiftR, shiftL_mul_shiftR]) Toep shiftR_mem le_rfl
 
 /-- Conjugation by a unitary. -/
 noncomputable def conjBy {R : Type*} [Ring R] [StarRing R] [Algebra ℂ R] (W : R) (h1 : star W * W = 1)

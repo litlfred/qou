@@ -1,5 +1,8 @@
 import QOU.Transcendental.BraidKnotOctonion.LogSincNearZero.AbsLogSincLe
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `LogSincNearZero`, step 4 of 12: `sin_sub_mul_cos_pos_of_le_one`
 
@@ -22,8 +25,8 @@ theorem sin_sub_mul_cos_pos_of_le_one {x : ℝ} (hx : 0 < x) (hx1 : x ≤ 1) :
     intro y
     have h := (Real.hasDerivAt_sin y).sub
       ((hasDerivAt_id y).mul (Real.hasDerivAt_cos y))
-    convert h using 1
-    simp only [id_eq]
+    refine h.congr_deriv ?_
+    simp only [id]
     ring
   have hmono : StrictMonoOn (fun z : ℝ => Real.sin z - z * Real.cos z)
       (Set.Icc 0 1) := by

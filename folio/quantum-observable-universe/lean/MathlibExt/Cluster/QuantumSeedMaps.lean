@@ -242,7 +242,6 @@ theorem gen_single (s : QSeed F) (i : I) (a : ℤ) :
   refine eq_of_recursion (fun _ => coord q s i)
     (f := fun a => gen q s.form (Finsupp.single i a)) (g := fun a => coord q s i ^ a) ?_ step
     (fun a => zpow_add_one _ _) a
-  dsimp only
   rw [Finsupp.single_zero, (gen_uTorus q s.form).zero, zpow_zero]
 
 /-- A binomial `1 + c X_k` is not zero. -/

@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   authorNotes: [
+    { kind: "status", date: "2026-12-27", body: "Nuclear isospin split (owner card 2026-12-27, \"Draft all seven in one PR\"; PR #20898 made F and I_3 separate from V and T_3). The strand charge was T_3 + B/2 and the nucleon-block exchange was named the weak neutral exchange g^2 T_3T_3' + g'^2 YY'. It is now f + B/2, the split is stated for the Cartan-shape form g^2 I_3I_3' + g'^2 (B/2)(B'/2), and its identification with the weak exchange is stated to hold only on all-left-handed blocks (N71). The cited Lean (NeutralExchangeSplit, CoulombNeedsZRemoval) is generic algebra in a field and unchanged; its docstrings still say T_3." },
     { kind: "status", date: "2026-12-25", body: "Hypercharge convention (owner card 2026-12-25, \"Q = T₃ + Y everywhere\"; docs/audits/2026-12-25-hypercharge-pdg-convention.md). Neutral exchange was g^2 T_3T_3' + g'^2 (Y/2)(Y'/2); now g'^2 YY' with Q = T_3 + Y (Lean QOU/Nuclear/NeutralExchangeSplit.lean rescaled). 'Y = 2(Q - I_3)' is the Gell-Mann–Nishijima strong hypercharge, now written Y_s." },
     {
       kind: "refined-framing",
@@ -31,5 +32,6 @@ export default definition({
   },
   uses: [
     "def:crossing-energy",
+    "def:nuclear-isospin",
   ],
 });

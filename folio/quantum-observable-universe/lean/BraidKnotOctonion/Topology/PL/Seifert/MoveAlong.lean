@@ -31,7 +31,7 @@ lemma SubdividedBy.exists_piece {L K : PolygonalLink ℝ (Fin 3 → ℝ)} (h : S
     have h1 : (τ - τ') • (b - a) = 0 := by
       have : (τ - τ') • (b - a) = pt a b τ - pt a b τ' := by unfold pt; module
       rw [this, e, sub_self]
-    exact sub_eq_zero.1 ((smul_eq_zero.1 h1).resolve_right (sub_ne_zero.2 (PolygonalLink.dedges_ne hab).symm))
+    exact sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero h1).resolve_right (sub_ne_zero.2 (PolygonalLink.dedges_ne hab).symm))
   have next : ∀ {τ : ℝ}, 0 ≤ τ → τ < 1 → pt a b τ ∈ vset K → ∃ τ', τ < τ' ∧ τ' ≤ 1 ∧ (pt a b τ, pt a b τ') ∈ K.dedges := by
     rintro τ t0 t1 ⟨⟨x, y⟩, hxy, rfl⟩
     obtain ⟨a', b', hab', κ, κ', h0, h1, h2, e1, e2⟩ := h.edge _ hxy
@@ -44,7 +44,7 @@ lemma SubdividedBy.exists_piece {L K : PolygonalLink ℝ (Fin 3 → ℝ)} (h : S
         have h5 : (1 - κ) • (b' - a') = 0 := by
           have : b' - pt a' b' κ = (1 - κ) • (b' - a') := by unfold pt; module
           rw [← this, h4, sub_self]
-        have h6 : b' = a' := sub_eq_zero.1 ((smul_eq_zero.1 h5).resolve_left (by linarith))
+        have h6 : b' = a' := sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero h5).resolve_left (by linarith))
         exact PolygonalLink.dedges_ne hab' h6.symm
     obtain ⟨rfl, rfl⟩ := Prod.ext_iff.1 hee
     exact ⟨κ', by rw [inj e1]; exact h1, h2, e2 ▸ hxy⟩

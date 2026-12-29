@@ -154,7 +154,7 @@ theorem levelGLEquiv_mul_blockVec (x : levelGL R N × levelGL R N) (v w : Fin N 
   have h₀ : ∀ i j, evenOdd 0 i ≠ evenOdd 1 j := fun i j => by simp [evenOdd]; omega
   have h₁ : ∀ i j, evenOdd 1 i ≠ evenOdd 0 j := fun i j => by simp [evenOdd]; omega
   have hin (k : Fin 2) (v : ℕ →₀ R) (i : ℕ) : blockIn R (evenOdd k) v (evenOdd k i) = v i :=
-    Finsupp.mapDomain_apply (injective_block injective_evenOdd k) v i
+    Finsupp.mapDomain_apply_of_injective (injective_block injective_evenOdd k) v i
   have hin' {k l : Fin 2} (h : ∀ i j, evenOdd k i ≠ evenOdd l j) (v : ℕ →₀ R) (i : ℕ) :
       blockIn R (evenOdd l) v (evenOdd k i) = 0 :=
     Finsupp.mapDomain_notin_range v _ fun ⟨j, hj⟩ => h i j hj.symm

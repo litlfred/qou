@@ -24,11 +24,13 @@ theorem hasDerivAt_ell {y : ℂ} (hy : |y.im| < Real.pi / 2) :
       simpa using ((Complex.hasDerivAt_exp y).const_mul I).const_sub 1
     have := hn.div hd h1
     convert this using 1
+    all_goals try (funext w; rfl)
     field_simp
     ring_nf
   have hslit : gq y ∈ slitPlane := mem_slitPlane_of_im_pos (gq_im_pos hy)
   have := hg.clog hslit
   convert this using 1
+  all_goals try (funext w; rfl)
   unfold gq sch
   have e2 : exp (2 * y) = exp y * exp y := by rw [two_mul, Complex.exp_add]
   rw [e2]

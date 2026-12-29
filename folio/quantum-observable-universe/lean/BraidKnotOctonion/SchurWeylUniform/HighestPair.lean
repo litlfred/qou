@@ -78,7 +78,7 @@ theorem sorted_strictMono {D : YoungDiagram} {w : Fin (m + 1) → Fin d}
   rw [Prod.Lex.toLex_lt_toLex]
   have h1 := sorted_row_eq hs h a.castSucc
   have h2 := sorted_row_eq hs h a.succ
-  have h3 : w a.succ ≤ w a.castSucc := hs.1 (Fin.castSucc_lt_succ a).le
+  have h3 : w a.succ ≤ w a.castSucc := hs.1 (Fin.castSucc_lt_succ (i := a)).le
   have h4 := (w a.castSucc).isLt
   rcases h3.lt_or_eq with h5 | h5
   · have := Fin.lt_iff_val_lt_val.1 h5
@@ -172,7 +172,7 @@ theorem exists_depth_eq (hd : (partitionShape lam).colLen 0 ≤ d) :
       simp only [w] at h1
       have h2 := hrow a.castSucc
       have h3 := hrow a.succ
-      rcases hlt (Fin.castSucc_lt_succ a) with h | h
+      rcases hlt (Fin.castSucc_lt_succ (i := a)) with h | h
       · omega
       · exact h.2
   refine ⟨⟨(w, ⟨T, hT⟩), hs⟩, ?_⟩

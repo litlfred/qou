@@ -19,7 +19,7 @@ export default conjecture({
     "open-problem",
     "tier-a",
   ],
-  uses: ["def:coulomb-charge", "rem:flavor-charge-assignments"],
+  uses: ["def:coulomb-charge", "rem:flavor-charge-assignments", "def:nuclear-isospin"],
   authorNotes: [
     { kind: "status", date: "2026-12-25", body: "Hypercharge convention (owner card 2026-12-25, \"Q = T₃ + Y everywhere\"; docs/audits/2026-12-25-hypercharge-pdg-convention.md). Neutral exchange was g'^2 (Y/2)(Y'/2) with Q = T_3 + Y/2; now g'^2 YY' with Q = T_3 + Y." },
     { kind: "status", date: "2026-12-15", body: "Braid side proved in Lean (PR #14954, issue #14953): `trB_eq_q4_trW` and `collapse_of_sym` in weinberg-angle-categorical.lean show that for symmetric projectors c·(σ + q⁻¹) of single generators, tr_M(e_B σ₅⁸) = q⁴ tr_M(e_W σ₁⁴), so the definition collapses to cot θ_W = q⁻⁴ for every q. The block stays retired; the collapse is the formal reason the evaluation is q⁻⁴ and cannot be tuned without changing the projectors." },

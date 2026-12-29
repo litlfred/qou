@@ -7,6 +7,7 @@ import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Algebra.BigOperators.Ring.List
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.LinearCombination
+import Mathlib.LinearAlgebra.TensorProduct.Map
 
 /-!
 # The symbol of an iterated integral, and equality modulo products
@@ -136,8 +137,8 @@ theorem letter_mul {a b : R} (ha : IsUnit a) (hb : IsUnit b) :
 
 /-- The letter of an inverse: if `a * b = 1` then `letter b = -letter a`. -/
 theorem letter_inv_of_mul {a b : R} (h : a * b = 1) : letter b = -letter a := by
-  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
-  have hb : IsUnit b := isUnit_of_mul_eq_one_right a b h
+  have ha : IsUnit a := IsUnit.of_mul_eq_one (a := a) b h
+  have hb : IsUnit b := IsUnit.of_mul_eq_one_right (b := b) a h
   have := letter_mul ha hb
   rw [h, letter_one] at this
   exact eq_neg_of_add_eq_zero_right this.symm

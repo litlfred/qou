@@ -23,7 +23,7 @@ theorem commensurable_units (κ : Type*) [Finite κ] :
   let _ := ComplexHoms.field R K
   have := ComplexHoms.numberField R K
   obtain ⟨n, hn, h⟩ := exists_nat_mul_mem (R := R) (S := 𝓞 K) (K := K)
-  have : IsAddTorsionFree K := ⟨fun n hn x y h => by
+  have : IsAddTorsionFree K := ⟨fun n hn x y _ h => by
     change n • x = n • y at h
     rw [nsmul_eq_mul, nsmul_eq_mul] at h
     exact mul_left_cancel₀ (Nat.cast_ne_zero.2 hn) h⟩

@@ -52,7 +52,7 @@ theorem integral_vertical_sub_eq_residue {h : ℂ → ℂ} {a b p : ℝ} {U : Se
         - h p * ∫ y in (-T)..T, (((c - p : ℝ) : ℂ) + y * I)⁻¹ := by
     intro c hc hi T
     rw [← intervalIntegral.integral_const_mul, ← intervalIntegral.integral_sub hi.intervalIntegrable
-      ((continuous_const.mul (Continuous.inv₀ (f := fun y : ℝ => ((c - p : ℝ) : ℂ) + y * I) (by fun_prop)
+      ((continuous_const.fun_mul (Continuous.fun_inv₀ (f := fun y : ℝ => ((c - p : ℝ) : ℂ) + y * I) (by fun_prop)
         fun y h => sub_ne_zero.2 hc (by simpa using congrArg re h))).intervalIntegrable _ _)]
     exact integral_congr fun y _ => hline c hc y
   -- the rectangle identity

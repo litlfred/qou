@@ -290,7 +290,6 @@ theorem Triangles.TriSphere.isStandard_of_germs (hQ : Q.TriSphere) (he : φ e = 
     (hQ.exists_layer_down he hG') haz
   obtain ⟨g, hg, hgg⟩ : ∃ g : ℕ → ℝ, StrictMono g ∧ ∀ k ≤ N, g k = g' k := by
     refine ⟨fun k => if k ≤ N then g' k else g' N + (k - N : ℝ), strictMono_nat_of_lt_succ fun k => ?_, fun k hk => if_pos hk⟩
-    dsimp only
     rcases lt_trichotomy k N with h | rfl | h
     · rw [if_pos h.le, if_pos (by omega)]; exact (hg' k h).1
     · rw [if_pos le_rfl, if_neg (by omega)]; push_cast; linarith

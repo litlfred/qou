@@ -37,13 +37,13 @@ theorem linIndep_of_noRelationDeg_one (h : Fig8NoRelationDeg 1) : Fig8LinIndep :
     simpa [Rat.smul_def, eq_ratCast] using this
   have hp0 := h p hdeg hz
   have c0 : g 0 = 0 := by
-    have := congrArg (coeff 0) hp0
+    have := congrArg (fun q : MvPolynomial (Option Unit) ℚ => q.coeff 0) hp0
     simpa [hp, coeff_C, coeff_C_mul, coeff_X'] using this
   have c1 : g 1 = 0 := by
-    have := congrArg (coeff (Finsupp.single (some ()) 1)) hp0
+    have := congrArg (fun q : MvPolynomial (Option Unit) ℚ => q.coeff (Finsupp.single (some ()) 1)) hp0
     simpa [hp, coeff_C, coeff_C_mul, coeff_X', Finsupp.single_eq_single_iff, c0] using this
   have c2 : g 2 = 0 := by
-    have := congrArg (coeff (Finsupp.single none 1)) hp0
+    have := congrArg (fun q : MvPolynomial (Option Unit) ℚ => q.coeff (Finsupp.single none 1)) hp0
     simpa [hp, coeff_C, coeff_C_mul, coeff_X', Finsupp.single_eq_single_iff, c0] using this
   intro i
   fin_cases i

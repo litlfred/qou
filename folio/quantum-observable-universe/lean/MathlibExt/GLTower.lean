@@ -124,7 +124,7 @@ section Tower
 variable {K : Type} [CommRing K] [Nontrivial K] (U : Subgroup Kˣ)
 
 /-- The automorphisms of `K^N` with determinant in `U`. -/
-def detGroup (N : ℕ) : Subgroup ((Fin N → K) ≃ₗ[K] (Fin N → K)) := U.comap LinearEquiv.det
+noncomputable def detGroup (N : ℕ) : Subgroup ((Fin N → K) ≃ₗ[K] (Fin N → K)) := U.comap LinearEquiv.det
 
 /-- `D N U → GL_N(K) ≤ GL(K)`. -/
 noncomputable def towerι (N : ℕ) : detGroup U N →* levelInStable K N :=

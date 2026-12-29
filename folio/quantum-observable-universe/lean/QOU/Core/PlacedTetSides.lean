@@ -203,7 +203,7 @@ theorem faceStep (g g' γ : SL2C) (p1 p2 p3 q1 q2 q3 : ℂ)
     have h := hpair m hm
     rw [h0, zero_smul] at h
     have h1 := linSL_eq_zero γ h
-    rcases smul_eq_zero.mp h1 with h2 | h2
+    rcases eq_zero_or_eq_zero_of_smul_eq_zero h1 with h2 | h2
     · exact hκ m h2
     · exact stdV_ne_zero p1 p2 p3 m (linSL_eq_zero g h2)
   -- the face forms are positive multiples of the side functions

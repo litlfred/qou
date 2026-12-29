@@ -1,4 +1,4 @@
-import Mathlib.Analysis.NormedSpace.MultipliableUniformlyOn
+import Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn
 import Mathlib.Analysis.Calculus.LogDerivUniformlyOn
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
@@ -36,7 +36,7 @@ theorem hasDerivAt_tprod {g : ℕ → ℂ → ℂ} {u : ℕ → ℝ} {s : Set �
     exact Summable.of_nonneg_of_le (fun i => norm_nonneg _) (fun i => hb i x hx) hu
   have ld : ∀ i, logDeriv (fun y => 1 + g i y) x = deriv (g i) x / (1 + g i x) := fun i => by
     rw [logDeriv_apply, deriv_const_add]
-  have h := logDeriv_tprod_eq_tsum (s := s) hs (x := ⟨x, hx⟩) (f := fun i y => 1 + g i y) nz
+  have h := logDeriv_tprod_eq_tsum (s := s) hs hx (f := fun i y => 1 + g i y) nz
     (fun i => (hg i).const_add 1) (by simpa only [ld] using sm) mu ne
   simp only [ld] at h
   rw [logDeriv_apply] at h

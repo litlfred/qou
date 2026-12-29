@@ -84,7 +84,7 @@ theorem exists_auxiliary {K : Type*} [Field K] [NumberField K] (α β γ : K) (h
     refine (mul_eq_zero.1 (?_ : (D : K) ^ (k + 2 * (q * m)) * _ = 0)).resolve_left (pow_ne_zero _ hDK)
     rw [mul_sum, ← h3]
     refine sum_congr rfl fun i _ => ?_
-    rw [map_mul]
+    refine Eq.trans ?_ (map_mul (algebraMap (𝓞 K) K) _ _).symm
     change _ = ((D : K) ^ (k + 2 * (q * m)) * term α β γ k l i) * (ξ i : K)
     ring
   have hex : ∃ r, ∃ l < m, ∑ i, (ξ i : K) * term α β γ r l i ≠ 0 := by
@@ -94,7 +94,7 @@ theorem exists_auxiliary {K : Type*} [Field K] [NumberField K] (α β γ : K) (h
     have h4 := MathlibExt.PowerSumInjective.eq_zero_of_sum_pow (c := fun i => (ξ i : K)) (w := fun i : Fin q × Fin q => ((i.1 : ℕ) : K) + ((i.2 : ℕ) : K) * β)
       (fun i j hij => ?_) (fun k => ?_) i
     · exact RingOfIntegers.ext h4
-    · refine (isRegular_of_ne_zero (sub_ne_zero.2 fun e => hij ?_)).left
+    · refine (IsRegular.of_ne_zero (sub_ne_zero.2 fun e => hij ?_)).left
       replace e : ((i.1 : ℕ) : K) + ((i.2 : ℕ) : K) * β = ((j.1 : ℕ) : K) + ((j.2 : ℕ) : K) * β := e
       by_cases h5 : (i.2 : ℕ) = j.2
       · rw [h5] at e

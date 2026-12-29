@@ -38,6 +38,8 @@ namespace MathlibExt.FreeLie
 
 open MathlibExt.Polylog.Symbol (shuffles)
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 variable {R X : Type*} [CommRing R]
 
 /-! ## Brackets of Lyndon words -/
@@ -187,7 +189,7 @@ theorem isLyndon_of_min {M : Type*} [AddCommMonoid M] [IsAddTorsionFree M] {S : 
   obtain ⟨u, v, rfl, hu, hv, hsuf⟩ := exists_factor hw0 hL
   obtain ⟨n, hn, h1⟩ := exists_sum_map_eq_nsmul (S := S) (append_mem_shuffles u v) fun t ht hne =>
     hmin t (lt_of_le_of_ne (le_append_of_mem_shuffles u v hsuf t ht) hne)
-  exact hw ((IsAddTorsionFree.nsmul_eq_zero_iff hn).1 (h1.symm.trans (h u v hu hv)))
+  exact hw ((nsmul_eq_zero_iff_right hn).1 (h1.symm.trans (h u v hu hv)))
 
 /-- A primitive polynomial whose words lie in a finite set `U`, closed under passing to larger
 rearrangements, is a Lie polynomial. -/
@@ -347,7 +349,7 @@ theorem isAddTorsionFree_of_ree [Nonempty X]
       have hlt : m < p * m := by nlinarith [hp.two_le, Nat.pos_of_ne_zero hm]
       refine ih m hlt hm r (eq_zero_of_smul_pow_mem hp.two_le (x := x) (h _ ?_))
       exact isPrimitive_smul_pow hp (by rw [← mul_smul]; exact hr) x
-  refine ⟨fun n hn a b hab => sub_eq_zero.1 (key n hn (a - b) ?_)⟩
+  refine ⟨fun n hn a b _ hab => sub_eq_zero.1 (key n hn (a - b) ?_)⟩
   rw [smul_sub]; exact sub_eq_zero.2 hab
 
 /-- Ree's theorem holds for the ring `R` and a nonempty set of variables exactly when `R` has no

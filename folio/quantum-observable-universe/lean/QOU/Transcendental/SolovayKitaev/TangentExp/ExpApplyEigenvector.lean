@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDim
 
 /-- The exponential of an operator on an eigenvector. -/
 theorem exp_apply_eigenvector (T : E →L[ℂ] E) {v : E} {z : ℂ} (h : T v = z • v) :
-    (NormedSpace.exp ℂ T) v = Complex.exp z • v := by
+    (NormedSpace.exp T) v = Complex.exp z • v := by
   have : CompleteSpace E := FiniteDimensional.complete ℂ E
   have hpow : ∀ n : ℕ, (T ^ n) v = z ^ n • v := by
     intro n

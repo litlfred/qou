@@ -33,7 +33,7 @@ theorem lie_eq_zero_of_dep {x y : L} (h : ¬ LinearIndependent k ![x, y]) : ⁅x
   by_cases hy : y = 0
   · rw [hy, lie_zero]
   obtain ⟨d, c, hd, h1⟩ := Commutant.exists_smul_of_not_li hy h
-  refine (smul_eq_zero.1 (?_ : d • ⁅x, y⁆ = 0)).resolve_left hd
+  refine (eq_zero_or_eq_zero_of_smul_eq_zero (?_ : d • ⁅x, y⁆ = 0)).resolve_left hd
   rw [← smul_lie, h1, smul_lie, lie_self, smul_zero]
 
 omit [NoZeroSMulDivisors k L] in
@@ -58,7 +58,7 @@ theorem lie_eq_zero_of_family (hL : Module.rank k L < Cardinal.aleph0) (H : Subm
   have h2 : d • y = ∑ i, c i • (e i : L) := by
     have := congrArg Subtype.val h1
     simpa only [Submodule.coe_sum, Submodule.coe_smul] using this
-  refine (smul_eq_zero.1 (?_ : d • ⁅x, y⁆ = 0)).resolve_left hd
+  refine (eq_zero_or_eq_zero_of_smul_eq_zero (?_ : d • ⁅x, y⁆ = 0)).resolve_left hd
   rw [← lie_smul, h2, lie_sum]
   exact Finset.sum_eq_zero fun i _ => by rw [lie_smul, h, smul_zero]
 
@@ -265,6 +265,8 @@ end invariant
 section su3
 
 open Commutant
+
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 variable {R K : Type*} [CommRing R] [CommRing K] [Algebra R K] [StarRing K] [IsDomain K]
 
