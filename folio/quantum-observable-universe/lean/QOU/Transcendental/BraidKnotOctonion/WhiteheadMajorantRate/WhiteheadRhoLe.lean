@@ -34,6 +34,7 @@ theorem whiteheadRho_le {c : ℝ} (h0 : 0 ≤ c) (h2 : c ≤ π) :
     have hd2 := hasDerivAt_clausen (θ := t) ht.1 (by linarith [ht.2])
     have hcomb := (hd1.const_mul (4:ℝ)).sub hd2
     convert hcomb using 1
+    all_goals try (funext xx; (try simp only [Pi.sub_apply, Pi.mul_apply, Function.comp_apply, hρdef]) <;> first | rfl | ring1)
     rw [show t / 2 / 2 = t / 4 by ring]
     ring
   have hmono : MonotoneOn ρ (Set.Icc 0 π) := by

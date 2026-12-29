@@ -25,10 +25,10 @@ lemma one_le_three : (1 : WithTop ℕ∞) ≤ minSmoothness ℝ 3 :=
   le_trans (by simp) le_minSmoothness
 
 lemma mdiff_mul_left (g h : G) : MDifferentiableAt J J (g * ·) h :=
-  (contMDiff_mul_left (I := J) (n := minSmoothness ℝ 3)).mdifferentiableAt one_le_three
+  (contMDiff_mul_left (I := J) (n := minSmoothness ℝ 3)).mdifferentiableAt (zero_lt_one.trans_le one_le_three).ne'
 
 lemma mdiff_mul_right (g h : G) : MDifferentiableAt J J (· * g) h :=
-  (contMDiff_mul_right (I := J) (n := minSmoothness ℝ 3)).mdifferentiableAt one_le_three
+  (contMDiff_mul_right (I := J) (n := minSmoothness ℝ 3)).mdifferentiableAt (zero_lt_one.trans_le one_le_three).ne'
 
 /-- Left translation carries the left-invariant vector field to itself. -/
 lemma mfderiv_mul_left_invariant (X : GroupLieAlgebra J G) (g h : G) :
@@ -48,7 +48,7 @@ lemma translate {X : GroupLieAlgebra J G} {c : ℝ → G} {s : Set ℝ}
   intro t ht
   have h := (mdiff_mul_left (J := J) g (c t)).hasMFDerivAt.comp_hasMFDerivWithinAt t (hc t ht)
   refine h.congr_mfderiv ?_
-  refine ContinuousLinearMap.ext fun a => ?_
+  refine ContinuousLinearMap.ext fun (a : ℝ) => ?_
   change mfderiv J J (g * ·) (c t) (a • mulInvariantVectorField X (c t)) =
     a • mulInvariantVectorField X (g * c t)
   rw [map_smul, mfderiv_mul_left_invariant]

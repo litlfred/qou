@@ -109,7 +109,8 @@ include h
 
 theorem IsCompactBracket.self (x : V) : br x x = 0 := by
   have := h.anti x x
-  exact (self_eq_neg ℝ V).1 this
+  have h2 : (2 : ℝ) • br x x = 0 := by rw [two_smul]; nth_rw 1 [this]; exact neg_add_cancel _
+  exact (smul_eq_zero.mp h2).resolve_left two_ne_zero
 
 omit [FiniteDimensional ℝ V] in
 /-- The centralizer of `x` acts on its orthogonal complement. -/

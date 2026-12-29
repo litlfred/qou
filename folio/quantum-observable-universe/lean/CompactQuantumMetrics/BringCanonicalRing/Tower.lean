@@ -56,15 +56,17 @@ theorem r₀_rel : r₀ u v ^ 3 + ι₁ u v (u + v) * r₀ u v ^ 2 +
     ι₁ u v (u ^ 3 + u ^ 2 * v + u * v ^ 2 + v ^ 3) = 0 := by
   have := AdjoinRoot.mk_self (f := cubic u v)
   conv at this => lhs; arg 2; unfold cubic
-  simpa only [map_add (AdjoinRoot.mk _), map_mul (AdjoinRoot.mk _), map_pow (AdjoinRoot.mk _),
-    AdjoinRoot.mk_C, AdjoinRoot.mk_X] using this
+  simp only [map_add (AdjoinRoot.mk _), map_mul (AdjoinRoot.mk _), map_pow (AdjoinRoot.mk _),
+    AdjoinRoot.mk_C, AdjoinRoot.mk_X] at this
+  exact this
 
 theorem r₁_rel : r₁ u v ^ 2 + ι₂ u v (r₀ u v + ι₁ u v (u + v)) * r₁ u v +
     ι₂ u v (r₀ u v ^ 2 + ι₁ u v (u + v) * r₀ u v + ι₁ u v (u ^ 2 + u * v + v ^ 2)) = 0 := by
   have := AdjoinRoot.mk_self (f := quadratic u v)
   conv at this => lhs; arg 2; unfold quadratic
-  simpa only [map_add (AdjoinRoot.mk _), map_mul (AdjoinRoot.mk _), map_pow (AdjoinRoot.mk _),
-    AdjoinRoot.mk_C, AdjoinRoot.mk_X] using this
+  simp only [map_add (AdjoinRoot.mk _), map_mul (AdjoinRoot.mk _), map_pow (AdjoinRoot.mk _),
+    AdjoinRoot.mk_C, AdjoinRoot.mk_X] at this
+  exact this
 
 /-- The coefficient of `x₀²`. -/
 noncomputable def top₁ : Step₁ u v →+ A := rootCoeff (monic_cubic u v) 2

@@ -259,8 +259,8 @@ theorem h1_nontrivial_iff (ht : t ∈ nonZeroDivisors A) [Module.Injective A E] 
 /-- Finitely many elements of `A[1/t]/A` are killed by one power of `t`. -/
 theorem exists_pow_smul_eq_zero (ht : t ∈ nonZeroDivisors A) (S : Submodule A (AwayQuot t)) (hS : S.FG) :
     ∃ n : ℕ, ∀ y ∈ S, t ^ n • y = 0 := by
-  refine Submodule.fg_induction A _ (fun S => ∃ n : ℕ, ∀ y ∈ S, t ^ n • y = 0) (fun x => ?_)
-    (fun S T hS hT => ?_) S hS
+  refine Submodule.fg_induction (motive := fun S _ => ∃ n : ℕ, ∀ y ∈ S, t ^ n • y = 0) (fun x => ?_)
+    (fun S T _ _ hS hT => ?_) S hS
   · obtain ⟨n, a, rfl⟩ := frac_surjective x
     refine ⟨n, fun y hy => ?_⟩
     obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.1 hy

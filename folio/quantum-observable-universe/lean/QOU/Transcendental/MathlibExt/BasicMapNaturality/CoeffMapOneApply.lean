@@ -18,7 +18,7 @@ variable {Γ Γ' A F : Type} [Group Γ] [Group Γ'] [NormedRing A] [NormedAddCom
   [NormedSpace ℝ F] (f : Γ →* Aˣ) (f' : Γ' →* Aˣ) {α : Γ' →* Γ} {g : Aˣ}
 
 theorem coeffMap_one_apply (h : ∀ γ, g * f (α γ) = f' γ * g) (v : F) :
-    (SmoothAction.coeffMap (1 : Aˣ →* (F →L[ℝ] F)) h).hom.hom v = v := rfl
+    (SmoothAction.coeffMap (1 : Aˣ →* (F →L[ℝ] F)) h).hom v = v := rfl
 
 end Coefficients
 

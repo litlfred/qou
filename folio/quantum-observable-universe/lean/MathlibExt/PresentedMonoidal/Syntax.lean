@@ -130,7 +130,7 @@ abbrev PA (σ : Signature A) := MonoidAlgebra R (FreeMonoid (Step σ))
 variable {R}
 
 /-- The basis element of `PA R σ` attached to a list of layers. -/
-noncomputable def pth (π : List (Step σ)) : PA R σ := Finsupp.single (FreeMonoid.ofList π) 1
+noncomputable def pth (π : List (Step σ)) : PA R σ := MonoidAlgebra.single (FreeMonoid.ofList π) 1
 
 theorem pth_mul (π π' : List (Step σ)) : (pth π : PA R σ) * pth π' = pth (π ++ π') := by
   simp [pth, MonoidAlgebra.single_mul_single, FreeMonoid.ofList_append]
@@ -141,8 +141,8 @@ variable (R)
 
 /-- The `R`-submodule of `PA R σ` supported on valid strings from `x` to `y`: the hom-module
 `x ⟶ y` of the free linear monoidal category on the four generators. -/
-def supp (σ : Signature A) (x y : List A) : Submodule R (PA R σ) :=
-  Finsupp.supported R R {m : FreeMonoid (Step σ) | Valid x (FreeMonoid.toList m) y}
+noncomputable def supp (σ : Signature A) (x y : List A) : Submodule R (PA R σ) :=
+  MonoidAlgebra.supported R R {m : FreeMonoid (Step σ) | Valid x (FreeMonoid.toList m) y}
 
 variable {R}
 
@@ -152,12 +152,12 @@ theorem pth_mem_supp {x y : List A} {π : List (Step σ)} (h : Valid x π y) :
 
 /-- Whiskering on the path algebra, by `a` on the left and `b` on the right. -/
 noncomputable def whiskA (a b : List A) : PA R σ →ₗ[R] PA R σ :=
-  Finsupp.lmapDomain R R (FreeMonoid.map (Step.whisk a b))
+  MonoidAlgebra.mapDomainLinearMap R R (FreeMonoid.map (Step.whisk a b))
 
 theorem whiskA_single (a b : List A) (m : FreeMonoid (Step σ)) (r : R) :
-    whiskA a b (Finsupp.single m r : PA R σ) =
-      Finsupp.single (FreeMonoid.ofList (m.toList.map (Step.whisk a b))) r :=
-  Finsupp.mapDomain_single
+    whiskA a b (MonoidAlgebra.single m r : PA R σ) =
+      MonoidAlgebra.single (FreeMonoid.ofList (m.toList.map (Step.whisk a b))) r :=
+  MonoidAlgebra.mapDomainLinearMap_single _ _ _
 
 theorem whiskA_pth (a b : List A) (π : List (Step σ)) :
     whiskA a b (pth π : PA R σ) = pth (π.map (Step.whisk a b)) :=
@@ -172,7 +172,7 @@ theorem whiskA_one (a b : List A) : whiskA a b (1 : PA R σ) = 1 := by
 
 theorem whiskA_whiskA (a b c d : List A) (f : PA R σ) :
     whiskA c d (whiskA a b f) = whiskA (c ++ a) (b ++ d) f := by
-  induction f using Finsupp.induction_linear with
+  induction f using MonoidAlgebra.induction_linear with
   | zero => simp
   | add f g hf hg => rw [map_add, map_add, map_add, hf, hg]
   | single m r =>
@@ -181,7 +181,7 @@ theorem whiskA_whiskA (a b c d : List A) (f : PA R σ) :
       simp [List.map_map, Step.whisk_comp]
 
 theorem whiskA_nil (f : PA R σ) : whiskA [] [] f = f := by
-  induction f using Finsupp.induction_linear with
+  induction f using MonoidAlgebra.induction_linear with
   | zero => simp
   | add f g hf hg => rw [map_add, hf, hg]
   | single m r =>
@@ -191,8 +191,8 @@ theorem whiskA_nil (f : PA R σ) : whiskA [] [] f = f := by
 /-- Whiskering maps `supp x y` into `supp (a ++ (x ++ b)) (a ++ (y ++ b))`. -/
 theorem whiskA_mem_supp (a b : List A) {x y : List A} {f : PA R σ} (hf : f ∈ supp R σ x y) :
     whiskA a b f ∈ supp R σ (a ++ (x ++ b)) (a ++ (y ++ b)) := by
-  rw [supp, Finsupp.mem_supported] at hf
-  rw [← Finsupp.sum_single f, Finsupp.sum, map_sum]
+  rw [supp, MonoidAlgebra.mem_supported] at hf
+  rw [← MonoidAlgebra.sum_coeff_single f, Finsupp.sum, map_sum]
   refine Submodule.sum_mem _ fun m hm => ?_
   rw [whiskA_single]
   exact Finsupp.single_mem_supported R _ (Valid.whisk a b (hf hm))

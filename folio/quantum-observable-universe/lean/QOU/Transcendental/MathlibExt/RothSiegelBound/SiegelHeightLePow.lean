@@ -16,7 +16,6 @@ namespace MvPolynomial
 
 variable {K : Type*} [Field K] [NumberField K] {m : ℕ}
 
-open private c c_nonneg from Mathlib.NumberTheory.NumberField.House in
 /-- **The auxiliary polynomial's height, explicitly.**  Combining the exponent bound with the two
 size estimates: `siegelHeight ≤ 2^{Σr}·max(1, c(K)·(2B)^{Σr})`. -/
 theorem siegelHeight_le_pow [DecidableEq (K →+* ℂ)]
@@ -25,11 +24,11 @@ theorem siegelHeight_le_pow [DecidableEq (K →+* ℂ)]
     (hE : 2 * Fintype.card ({i // i ∈ (idxBoxF r).filter (fun i => idxWeight r i ≤ μ)}
             × Module.Free.ChooseBasisIndex ℤ (𝓞 K))
           ≤ Fintype.card {n // n ∈ idxBoxF r}) :
-    siegelHeight r α μ ≤ (2 : ℝ) ^ (∑ h, r h) * max 1 (c K * (2 * B) ^ (∑ h, r h)) := by
+    siegelHeight r α μ ≤ (2 : ℝ) ^ (∑ h, r h) * max 1 (houseReprConst K * (2 * B) ^ (∑ h, r h)) := by
   refine le_trans (siegelHeight_le_base r α μ hE) ?_
   have h1 : (Fintype.card {n // n ∈ idxBoxF r} : ℝ) ≤ (2 : ℝ) ^ (∑ h, r h) := by
     exact_mod_cast card_idxBoxF_le_two_pow r
-  have h2 : max 1 ‖auxMatrixInt r α μ‖ ≤ max 1 (c K * (2 * B) ^ (∑ h, r h)) :=
+  have h2 : max 1 ‖auxMatrixInt r α μ‖ ≤ max 1 (houseReprConst K * (2 * B) ^ (∑ h, r h)) :=
     max_le_max le_rfl (norm_auxMatrixInt_le_house r α μ hB1 hα)
   have h3 : (0 : ℝ) ≤ max 1 ‖auxMatrixInt r α μ‖ := le_trans zero_le_one (le_max_left _ _)
   have h4 : (0 : ℝ) ≤ (2 : ℝ) ^ (∑ h, r h) := by positivity

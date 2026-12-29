@@ -236,7 +236,7 @@ theorem sum_regroup {M : Type*} [AddCommGroup M] (g : List ℕ → M) (P : FSym)
   | cons t P ih =>
     rw [List.map_cons, List.sum_cons, ih fun s hs => hW s (by simp [hs])]
     have ht : t.2 ∈ W := hW t (by simp)
-    rw [Finset.sum_eq_add_sum_diff_singleton ht, Finset.sum_eq_add_sum_diff_singleton ht]
+    rw [Finset.sum_eq_add_sum_sdiff_singleton_of_mem ht, Finset.sum_eq_add_sum_sdiff_singleton_of_mem ht]
     simp only [List.filter_cons, decide_true, if_true]
     rw [List.map_cons, List.sum_cons, add_smul, add_assoc]
     congr 2
@@ -262,8 +262,8 @@ theorem digit_bound (X : ℤ) (hX : 1 < X) (a : ℕ → ℤ) :
       2 * |∑ i ∈ s, a i * X ^ i| < X ^ m := by
   intro s
   induction s using Finset.induction_on_max with
-  | h0 => intro m _ _; simp [pow_pos (by omega : (0 : ℤ) < X)]
-  | step j s hs ih =>
+  | empty => intro m _ _; simp [pow_pos (by omega : (0 : ℤ) < X)]
+  | insert j s hs ih =>
     intro m hm ha
     have hj : j < m := hm j (by simp)
     have hsj := ih j (fun i hi => hs i hi) (fun i hi => ha i (by simp [hi]))
@@ -286,8 +286,8 @@ theorem digits_zero (X : ℤ) (hX : 1 < X) (a : ℕ → ℤ) :
     ∀ s : Finset ℕ, (∀ i ∈ s, 2 * |a i| < X) → ∑ i ∈ s, a i * X ^ i = 0 → ∀ i ∈ s, a i = 0 := by
   intro s
   induction s using Finset.induction_on_max with
-  | h0 => simp
-  | step j s hs ih =>
+  | empty => simp
+  | insert j s hs ih =>
     intro ha h0
     have hjs : j ∉ s := fun h => lt_irrefl _ (hs j h)
     rw [Finset.sum_insert hjs] at h0
@@ -410,8 +410,8 @@ theorem evalS_split {R : Type*} [CommRing R] (b : ℕ → Letters R) (m : ℕ) (
     obtain _ | ⟨a', w⟩ := u
     · simp at ha
     obtain rfl : a' = a := by simpa using ha
-    rw [Finset.sum_eq_add_sum_diff_singleton (Finset.mem_range.2 ham),
-      Finset.sum_eq_add_sum_diff_singleton (Finset.mem_range.2 ham), ← add_assoc]
+    rw [Finset.sum_eq_add_sum_sdiff_singleton_of_mem (Finset.mem_range.2 ham),
+      Finset.sum_eq_add_sum_sdiff_singleton_of_mem (Finset.mem_range.2 ham), ← add_assoc]
     congr 1
     · rw [show tailsAt a' ((c, a' :: w) :: P) = (c, w) :: tailsAt a' P by simp [tailsAt],
         evalS_cons, mul_add]

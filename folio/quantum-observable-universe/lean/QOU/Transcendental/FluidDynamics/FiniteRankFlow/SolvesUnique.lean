@@ -3,6 +3,7 @@ import QOU.Transcendental.FluidDynamics.FiniteRankFlow.SolvesCongrField
 import QOU.Transcendental.FluidDynamics.FiniteRankFlow.SolvesRight
 import QOU.Transcendental.FluidDynamics.FiniteRankFlow.ExistsCutoff
 import Mathlib.Analysis.ODE.Gronwall
+import Mathlib.Analysis.ODE.ExistUnique
 
 /-!
 # Uniqueness for a `C¹` field

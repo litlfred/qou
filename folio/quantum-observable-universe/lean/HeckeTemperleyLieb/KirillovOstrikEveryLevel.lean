@@ -63,7 +63,7 @@ theorem kirillovOstrik_list {L : ℕ → C} {k : ℕ} (hk : 1 ≤ k) (hL : Level
     have := finrank_adj K (tensorRightAdjunction (L j) (L j)) (𝟙_ C) A
     exact this.symm.trans (finrank_congr_left K (λ_ (L j)))
   letI := hL.dual 1 hk
-  have hR : ∀ (M : Mod_ C A) (X : C), finrank K (M ⟶ (right A (L 1)).obj ((free A).obj X)) =
+  have hR : ∀ (M : Mod C A) (X : C), finrank K (M ⟶ (right A (L 1)).obj ((free A).obj X)) =
       finrank K (M ⟶ (free A).obj (X ⊗ L 1)) := fun M X =>
     finrank_congr_right K (rightFree A (L 1) X)
   obtain ⟨n, X, o, hlev, hmult⟩ := (hA.regular hC).exists_level (K := K) (right A (L 1))
@@ -74,7 +74,7 @@ theorem kirillovOstrik_list {L : ℕ → C} {k : ℕ} (hk : 1 ≤ k) (hL : Level
       exact finrank_congr_right K ((free A).mapIso (whiskerRightIso hL.unit (L 1) ≪≫ λ_ (L 1))))
     (fun M j hj => by
       rw [hR, ((hL.step j (by omega)).map (free A)).finrank_to K]
-      simp)
+      rfl)
     (fun M => by
       have : Subsingleton (M ⟶ (free A).obj (L (k + 1))) := subsingleton_of_forall_eq 0 fun f => by
         rw [← Category.comp_id f, ← (free A).map_id, hL.top, (free A).map_zero, Limits.comp_zero]
@@ -117,7 +117,7 @@ theorem kirillovOstrik_list_of_twist {L : ℕ → C} {k : ℕ} (hk : 1 ≤ k) (h
   rw [hθA, hθ j hj, Category.comp_id, Linear.smul_comp] at e1
   replace e1 : f = ζ ^ (j * (j + 2)) • f := e1.trans (congrArg _ (Category.id_comp f))
   have e2 : (ζ ^ (j * (j + 2)) - 1) • f = 0 := by rw [sub_smul, one_smul, ← e1, sub_self]
-  exact hζ.dvd_of_pow_eq_one _ (sub_eq_zero.mp ((smul_eq_zero.mp e2).resolve_right hf))
+  exact hζ.dvd_of_pow_eq_one _ (sub_eq_zero.mp ((smul_eq_zero.1 e2).resolve_right hf))
 
 /-- **Every item of the list of Kirillov and Ostrik.** For a connected separable algebra `A` in a category
 with the fusion rules of quantum `SU(2)` at level `k ≥ 1`: if `L j` occurs in `A` only when

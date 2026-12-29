@@ -6,6 +6,7 @@ import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # The isospin energy of one braid word does not give the cell weights

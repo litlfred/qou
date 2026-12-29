@@ -62,8 +62,8 @@ instance toKaroubiPairing (X X' : C) [ExactPairing X X'] :
 
 /-- The endomorphism ring of the unit object is unchanged by the Karoubi envelope. -/
 def unitEndEquiv [Preadditive C] : End (𝟙_ (Karoubi C)) ≃+* End (𝟙_ C) where
-  toFun f := f.f
-  invFun f := ⟨f, by simp⟩
+  toFun f := End.of f.asHom.f
+  invFun f := End.of ⟨f.asHom, by simp⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_mul' _ _ := rfl

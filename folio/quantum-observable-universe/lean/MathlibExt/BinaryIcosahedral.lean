@@ -404,7 +404,7 @@ def quatMap {R S : Type*} [CommRing R] [CommRing S] (τ : R →+* S) :
     Quaternion R →* Quaternion S where
   toFun p := ⟨τ p.re, τ p.imI, τ p.imJ, τ p.imK⟩
   map_one' := by ext <;> simp
-  map_mul' p q := by ext <;> simp
+  map_mul' p q := by ext <;> simp <;> ring
 
 omit [Nontrivial R] [Nontrivial S] in
 theorem quatMap_val {τ : R →+* S} (hh : τ d.h = e.h) (hφ : τ d.φ = e.φ) (p : Coord) :

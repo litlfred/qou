@@ -53,7 +53,6 @@ theorem rid_rTensor {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N]
     (f : M →ₗ[R] N) (t : M ⊗[R] R) :
     TensorProduct.rid R N (f.rTensor R t) = f (TensorProduct.rid R M t) := by
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul x r => simp
 
@@ -62,11 +61,9 @@ theorem rid_mulMap {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] 
     TensorProduct.rid R _ (FGComodule.mulMap M N R (t ⊗ₜ s)) =
       TensorProduct.rid R M t ⊗ₜ TensorProduct.rid R N s := by
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, ha, hb]
   | tmul x r =>
     induction s with
-    | zero => simp
     | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, ha, hb]
     | tmul y r' =>
       simp only [FGComodule.mulMap_tmul, TensorProduct.rid_tmul, TensorProduct.smul_tmul_smul]
@@ -78,7 +75,7 @@ noncomputable def IsoOver.natIso (c : IsoOver (ofFunctor T) (ofFunctor T') R) : 
     fun {X Y} f => ModuleCat.hom_ext <| LinearMap.ext fun x => by
       change TensorProduct.rid R _ (c.θ Y ((ofFunctor T').map f x)) =
         (ofFunctor T).map f (TensorProduct.rid R _ (c.θ X x))
-      rw [c.nat, rid_rTensor]
+      erw [c.nat]; rw [rid_rTensor]
 
 theorem IsoOver.natIso_isMonoidal (c : IsoOver (ofFunctor T) (ofFunctor T') R) :
     NatTrans.IsMonoidal c.natIso.hom where
@@ -88,7 +85,7 @@ theorem IsoOver.natIso_isMonoidal (c : IsoOver (ofFunctor T) (ofFunctor T') R) :
   tensor X Y := ModuleCat.hom_ext <| TensorProduct.ext' fun x y => by
     change TensorProduct.rid R _ (c.θ (X ⊗ Y) ((ofFunctor T').mu X Y (x ⊗ₜ y))) =
       (ofFunctor T).mu X Y (TensorProduct.rid R _ (c.θ X x) ⊗ₜ TensorProduct.rid R _ (c.θ Y y))
-    rw [c.tens, rid_rTensor, rid_mulMap]; rfl
+    erw [c.tens]; rw [rid_rTensor, rid_mulMap]; rfl
 
 end iso
 

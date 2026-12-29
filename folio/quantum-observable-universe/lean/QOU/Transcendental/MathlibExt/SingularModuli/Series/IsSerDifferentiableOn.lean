@@ -21,7 +21,7 @@ theorem IsSer.differentiableOn (hf : IsSer A f) : DifferentiableOn ℂ f (Metric
   obtain ⟨a, -, h⟩ := hf
   have := (hasFPowerSeriesOnBall h).differentiableOn
   refine this.mono fun z hz => ?_
-  rw [EMetric.mem_ball, edist_zero_right]
+  rw [Metric.mem_eball, edist_zero_right]
   rw [mem_ball_zero_iff] at hz
   simpa [enorm] using (by exact_mod_cast hz : ‖z‖₊ < 1)
 

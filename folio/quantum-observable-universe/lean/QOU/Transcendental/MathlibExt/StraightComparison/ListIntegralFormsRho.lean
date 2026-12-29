@@ -25,9 +25,12 @@ theorem listIntegral_formsρ (hA : Convex ℝ (squares A)) (f : Γ →* Aˣ) (g 
       pull (sandwich ((f g⁻¹ : Aˣ) : A) (star ((f g⁻¹ : Aˣ) : A))) ((action A).contDiffOn (f g⁻¹))
         ((action A).mapsTo (f g⁻¹)) η := by
     refine SmoothForms.ext fun x hx => ?_
-    rw [SmoothAction.formsρ_apply _ _ _ _ hx, pull_apply _ _ _ hx]
-    rfl
-  rw [e, listIntegral_pull hA hA, List.map_map, List.map_map]
+    rw [SmoothAction.formsρ_apply _ _ _ _ hx]
+    exact (pull_apply _ _ _ hx).symm
+  rw [e]
+  refine (listIntegral_pull hA hA (sandwich ((f g⁻¹ : Aˣ) : A) (star ((f g⁻¹ : Aˣ) : A)))
+    ((action A).mapsTo (f g⁻¹)) q η _).trans ?_
+  rw [List.map_map, List.map_map]
   exact congrArg _ (List.map_congr_left fun γ _ => (orbitPt_smul f g⁻¹ γ).symm)
 
 end MathlibExt.HermitianSquares

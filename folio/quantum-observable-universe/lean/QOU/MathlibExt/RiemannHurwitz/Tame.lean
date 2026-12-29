@@ -92,9 +92,9 @@ theorem not_pow_dvd_differentIdeal_of_tame
     [Algebra.IsSeparable (FractionRing A) (FractionRing B)]
     {p : Ideal A} [p.IsMaximal] (hp : p ≠ ⊥) (P : Ideal B) [P.IsMaximal] [P.LiesOver p]
     [Algebra.IsSeparable (A ⧸ p) (B ⧸ P)]
-    (he : ((ramificationIdx (algebraMap A B) p P : ℕ) : A ⧸ p) ≠ 0) :
-    ¬ P ^ ramificationIdx (algebraMap A B) p P ∣ differentIdeal A B := by
-  set e := ramificationIdx (algebraMap A B) p P with he_def
+    (he : ((ramificationIdx' p P : ℕ) : A ⧸ p) ≠ 0) :
+    ¬ P ^ ramificationIdx' p P ∣ differentIdeal A B := by
+  set e := ramificationIdx' p P with he_def
   have hpB : p.map (algebraMap A B) ≠ ⊥ :=
     (Ideal.map_eq_bot_iff_of_injective (FaithfulSMul.algebraMap_injective A B)).not.mpr hp
   have he0 : e ≠ 0 := fun h => he (by rw [h, Nat.cast_zero])
@@ -102,13 +102,13 @@ theorem not_pow_dvd_differentIdeal_of_tame
     rintro rfl
     apply he0
     rw [he_def]
-    exact ramificationIdx_of_not_le fun h => hpB (le_bot_iff.1 h)
-  obtain ⟨Q, hQ⟩ : P ^ e ∣ p.map (algebraMap A B) := Ideal.dvd_iff_le.2 le_pow_ramificationIdx
+    exact ramificationIdx'_of_not_le fun h => hpB (le_bot_iff.1 h)
+  obtain ⟨Q, hQ⟩ : P ^ e ∣ p.map (algebraMap A B) := Ideal.dvd_iff_le.2 le_pow_ramificationIdx'
   have hfin : FiniteMultiplicity P (p.map (algebraMap A B)) :=
-    FiniteMultiplicity.of_not_isUnit (by rw [Ideal.isUnit_iff]; exact IsMaximal.ne_top ‹_›) hpB
+    FiniteMultiplicity.of_not_isUnit (by rw [Ideal.isUnit_iff]; exact Ideal.IsMaximal.ne_top ‹P.IsMaximal›) hpB
   have hnot : ¬ P ^ (e + 1) ∣ p.map (algebraMap A B) :=
     hfin.not_pow_dvd_of_multiplicity_lt (by
-      rw [← IsDedekindDomain.ramificationIdx_eq_multiplicity hpB inferInstance]; omega)
+      rw [← IsDedekindDomain.ramificationIdx'_eq_multiplicity hpB inferInstance]; omega)
   have hQP : ¬ Q ≤ P := fun h => hnot (by
     rw [hQ, pow_succ, mul_comm (P ^ e) P, mul_comm (P ^ e) Q]
     exact mul_dvd_mul_right (Ideal.dvd_iff_le.2 h) _)
@@ -119,9 +119,9 @@ theorem not_pow_dvd_differentIdeal_of_tame
     have h2 := ‹P.IsMaximal›.eq_of_le h le_sup_left
     exact hQP (h2 ▸ le_sup_right)
   letI : Algebra (A ⧸ p) (B ⧸ Q) := Ideal.Quotient.algebraQuotientOfLEComap (by
-      rw [← Ideal.map_le_iff_le_comap, hQ]; exact Ideal.mul_le_left)
-  letI : Algebra (A ⧸ p) (B ⧸ P ^ e) := Ideal.Quotient.algebraQuotientOfLEComap (by
       rw [← Ideal.map_le_iff_le_comap, hQ]; exact Ideal.mul_le_right)
+  letI : Algebra (A ⧸ p) (B ⧸ P ^ e) := Ideal.Quotient.algebraQuotientOfLEComap (by
+      rw [← Ideal.map_le_iff_le_comap, hQ]; exact Ideal.mul_le_left)
   haveI : IsScalarTower A (A ⧸ p) (B ⧸ Q) := .of_algebraMap_eq' rfl
   haveI : IsScalarTower A (A ⧸ p) (B ⧸ P ^ e) := .of_algebraMap_eq' rfl
   haveI : Module.Finite (A ⧸ p) (B ⧸ Q) :=
@@ -144,7 +144,8 @@ theorem not_pow_dvd_differentIdeal_of_tame
   obtain ⟨t, ht⟩ := exists_trace_ne_zero_of_nilpotent_ker π hπ hN e hdim he
   obtain ⟨y, hy⟩ := Ideal.Quotient.mk_surjective (eqv.symm (t, 0))
   refine not_dvd_differentIdeal_of_intTrace_not_mem A (P ^ e) Q hQ.symm y ?_ ?_
-  · simpa [eqv, Ideal.Quotient.eq_zero_iff_mem] using congr((eqv $hy).2)
+  · rw [← Ideal.Quotient.eq_zero_iff_mem]
+    exact congrArg Prod.snd ((congrArg eqv hy).trans (eqv.apply_symm_apply (t, 0)))
   · rw [← Ideal.Quotient.eq_zero_iff_mem, ← Algebra.trace_quotient_eq_of_isDedekindDomain,
       hy, Algebra.trace_eq_of_algEquiv, Algebra.trace_prod_apply]
     simpa
@@ -178,12 +179,12 @@ theorem pow_dvd_iff_le_divOfIdeal {R : Type*} [CommRing R] [IsDedekindDomain R] 
 theorem le_divOfIdeal_differentIdeal
     [Algebra.IsSeparable (FractionRing A) (FractionRing B)]
     (v : HeightOneSpectrum A) (P : HeightOneSpectrum B) :
-    (ramificationIdx (algebraMap A B) v.asIdeal P.asIdeal : ℤ) - 1 ≤
+    (ramificationIdx' v.asIdeal P.asIdeal : ℤ) - 1 ≤
       divOfIdeal (differentIdeal A B) P := by
   haveI := v.isMaximal
   have h := pow_sub_one_dvd_differentIdeal A (p := v.asIdeal) P.asIdeal
-    (ramificationIdx (algebraMap A B) v.asIdeal P.asIdeal) v.ne_bot
-    (Ideal.dvd_iff_le.2 le_pow_ramificationIdx)
+    (ramificationIdx' v.asIdeal P.asIdeal) v.ne_bot
+    (Ideal.dvd_iff_le.2 le_pow_ramificationIdx')
   have h2 := (pow_dvd_iff_le_divOfIdeal differentIdeal_ne_bot P _).1 h
   have h3 := divOfIdeal_nonneg (differentIdeal A B) P
   simp only [Finsupp.coe_zero, Pi.zero_apply] at h3
@@ -196,9 +197,9 @@ theorem divOfIdeal_differentIdeal_of_tame
     [Algebra.IsSeparable (FractionRing A) (FractionRing B)]
     (v : HeightOneSpectrum A) (P : HeightOneSpectrum B) [P.asIdeal.LiesOver v.asIdeal]
     [Algebra.IsSeparable (A ⧸ v.asIdeal) (B ⧸ P.asIdeal)]
-    (he : ((ramificationIdx (algebraMap A B) v.asIdeal P.asIdeal : ℕ) : A ⧸ v.asIdeal) ≠ 0) :
+    (he : ((ramificationIdx' v.asIdeal P.asIdeal : ℕ) : A ⧸ v.asIdeal) ≠ 0) :
     divOfIdeal (differentIdeal A B) P =
-      (ramificationIdx (algebraMap A B) v.asIdeal P.asIdeal : ℤ) - 1 := by
+      (ramificationIdx' v.asIdeal P.asIdeal : ℤ) - 1 := by
   haveI := v.isMaximal
   haveI : P.asIdeal.IsMaximal := P.isMaximal
   have h1 := le_divOfIdeal_differentIdeal v P

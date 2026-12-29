@@ -2,6 +2,7 @@ import QOU.Core.SlopeRelation
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import QOU.Transcendental.SimplexGluing.PillowTopology
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # SimplexGluing: the pillowcase times an interval, with one end collapsed, is a star-shaped body

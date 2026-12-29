@@ -68,7 +68,10 @@ theorem eq_weightedTrace_of_algEquiv (E : A ≃ₐ[K] ∀ i, Matrix (J i) (J i) 
     (t : A →ₗ[K] K) (ht : ∀ x y : A, t (x * y) = t (y * x)) (a : ∀ i, J i) (x : A) :
     t x = weightedTrace (traceWeight E t a) (E x) := by
   have h := eq_weightedTrace (t.comp E.symm.toLinearMap) (comp_symm_mul_comm E t ht) a (E x)
-  simpa [traceWeight] using h
+  have hw : traceWeight E t a = fun i => (t.comp E.symm.toLinearMap) (blockUnit i (a i) (a i)) :=
+    rfl
+  rw [hw]
+  simpa using h
 
 /-- **A vanishing block weight puts a whole block in the radical.**
 

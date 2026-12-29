@@ -24,7 +24,7 @@ variable {C : Fin (n + 1) → Fin (n + 1) → ℝ} {k : Fin (n + 1)}
 theorem hasDerivAt_insertNth (k i : Fin (n + 1)) (y : Fin n → ℝ) (t : ℝ) :
     HasDerivAt (fun t : ℝ => (k.insertNth t y : Fin (n + 1) → ℝ) i) (if i = k then 1 else 0) t := by
   rcases Fin.eq_self_or_eq_succAbove k i with rfl | ⟨j, rfl⟩
-  · simpa using hasDerivAt_id t
+  · simpa using hasDerivAt_id' t
   · simpa [Fin.succAbove_ne] using hasDerivAt_const t (y j)
 
 end parts

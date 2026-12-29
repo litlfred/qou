@@ -45,7 +45,7 @@ theorem esymm_cons (a : R) (s : Multiset R) (d : ℕ) :
 theorem elemSymmPrefix_eq_esymm (f : ℕ → R) :
     ∀ m d : ℕ, elemSymmPrefix f m d = ((Multiset.range m).map f).esymm d
   | m, 0 => by cases m <;> simp [elemSymmPrefix, Multiset.esymm]
-  | 0, d + 1 => by simp [elemSymmPrefix, Multiset.esymm]
+  | 0, d + 1 => by simp [elemSymmPrefix, Multiset.esymm]; rfl
   | m + 1, d + 1 => by
       rw [elemSymmPrefix, elemSymmPrefix_eq_esymm f m, elemSymmPrefix_eq_esymm f m,
         Multiset.range_succ, Multiset.map_cons, esymm_cons, mul_comm]

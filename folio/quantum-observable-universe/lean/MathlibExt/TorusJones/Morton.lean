@@ -124,7 +124,7 @@ theorem sub_one_mul_torusJones {N : ℕ} (hN : 0 < N) :
       ∑ j ∈ range N, ((T (exp₁ s t N j) : ℤ[T;T⁻¹]) - T (exp₂ s t N j)) := by
   have hmon : (X ^ N - 1 : ℤ[X]).Monic := by simpa using monic_X_pow_sub_C (1 : ℤ) hN.ne'
   have h1 : (X ^ N - 1) * (mortonPoly s t N /ₘ (X ^ N - 1)) = mortonPoly s t N := by
-    have := modByMonic_add_div (mortonPoly s t N) hmon
+    have := modByMonic_add_div (mortonPoly s t N) (X ^ N - 1)
     rwa [(modByMonic_eq_zero_iff_dvd hmon).2 (h.dvd_mortonPoly hN), zero_add] at this
   have h2 := congrArg toLaurent h1
   rw [map_mul, map_sub, map_one, toLaurent_X_pow] at h2

@@ -79,6 +79,6 @@ theorem trace_moments (h3 : Module.finrank ℂ V = 3) {m : C(SU V, ℝ) →+ ℝ
   · have : ∀ i, (reTrMul V B * reTrMul V B) (γ i * g) =
         ((opTrace h3).τ (d.h i * (op g * B))).re ^ 2 := fun i => by rw [sq, ← sh]; rfl
     rw [sum_congr rfl fun i _ => this i, d.sum_re_sq,
-      (opTrace h3).hs_unitary_mul (show star (op g) * op g = 1 from (unitary.mem_iff.1 g.1.2).1)]
+      (opTrace h3).hs_unitary_mul (show star (op g) * op g = 1 from (Unitary.mem_iff.1 g.1.2).1)]
 
 end QOU.Transcendental.Confinement.SU3WilsonAreaLaw

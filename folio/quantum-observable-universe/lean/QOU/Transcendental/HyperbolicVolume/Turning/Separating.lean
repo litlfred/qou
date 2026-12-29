@@ -1,5 +1,5 @@
 import Mathlib.Analysis.LocallyConvex.WithSeminorms
-import Mathlib.Analysis.NormedSpace.HahnBanach.Separation
+import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.Complex.Basic
 
 /-!

@@ -52,7 +52,7 @@ theorem Phi_diag_bound (hn : 3 ≤ n) (p : Fin n → ℕ) (hp : ∀ j, p j ≠ 0
   · have hre : ((1 + I) * (x : ℂ)).re = x := by simp
     rw [Phi, norm_mul, norm_mul, norm_inv, norm_pow, norm_prod]
     have h3 : ∏ j, ‖sinh ((1 + I) * x / p j)‖ ≤ Real.exp (n * |x|) := by
-      refine (Finset.prod_le_prod (fun _ _ => norm_nonneg _) (g := fun _ => Real.exp |x|) fun j _ => (norm_sinh_le _).trans
+      refine (Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) (g := fun _ => Real.exp |x|) fun j _ => (norm_sinh_le _).trans
         (Real.exp_le_exp.2 ?_)).trans (by rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, ← Real.exp_nat_mul])
       have hpj : (1 : ℝ) ≤ p j := by exact_mod_cast Nat.pos_of_ne_zero (hp j)
       rw [div_natCast_re, abs_div, abs_of_nonneg (by linarith : (0:ℝ) ≤ p j), hre]

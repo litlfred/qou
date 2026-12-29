@@ -5,6 +5,8 @@ import MathlibExt.UnitScalars
 import QOU.Core.LeibnizConnectionCurvature
 import QOU.Core.AntipodeDetermined
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.CategoricalConnection.UniversalCalculus — the universal first-order calculus
 
@@ -190,7 +192,8 @@ noncomputable def omegaBimod : Bimod A A where
 
 /-- **Leibniz rule for `d`**: `d(ab) = a·db + da·b` in `Ω¹_u(A)`. -/
 theorem isDerivation_d : IsDerivation A (omegaBimod A) (d A) := by
-  rw [IsDerivation, ← cancel_mono (ι A)]
+  unfold IsDerivation
+  rw [← cancel_mono (ι A)]
   simp only [Category.assoc, Preadditive.add_comp, omegaBimod_actLeft, omegaBimod_actRight,
     actL_ι, actR_ι, d_ι]
   rw [← whiskerLeft_comp_assoc, ← comp_whiskerRight_assoc, d_ι]

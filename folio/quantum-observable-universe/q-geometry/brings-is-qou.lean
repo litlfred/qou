@@ -136,7 +136,7 @@ theorem brings_jacobian_smoothness {K : Type*} [CommRing K] [IsDomain K]
     let S : Finset (Fin 5) := Finset.univ.filter (fun k => x k = a)
     let T : Finset (Fin 5) := Finset.univ.filter (fun k => ¬ x k = a)
     have hcard_sum : S.card + T.card = 5 := by
-      have h := Finset.filter_card_add_filter_neg_card_eq_card (s := Finset.univ)
+      have h := Finset.card_filter_add_card_filter_not (s := Finset.univ)
         (fun k : Fin 5 => x k = a)
       simpa [S, T] using h
     have h0S : (0 : Fin 5) ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
@@ -194,7 +194,7 @@ theorem brings_jacobian_smoothness {K : Type*} [CommRing K] [IsDomain K]
         push_cast; rw [h4]; exact h2.mul h2
     have h5T_ne : (5 * (T.card : K)) ≠ 0 := (h5.mul hT_unit).ne_zero
     have hb2 : b ^ 2 = 0 := (mul_eq_zero.mp hkey).resolve_left h5T_ne
-    have hb0 : b = 0 := pow_eq_zero hb2
+    have hb0 : b = 0 := eq_zero_of_pow_eq_zero hb2
     rw [hb0, mul_zero, add_zero] at hs1
     have hS_unit : IsUnit (S.card : K) := by
       interval_cases hsc : S.card
@@ -293,7 +293,7 @@ theorem quantum_schur_all_positive_spins {K : Type*} [CommRing K] [LinearOrder K
       obtain ⟨hn_ge, hn_step⟩ := ih
       have hn1_ge : ((n + 1 : ℕ) : K) ≤ qNat q qinv (n + 1) := by
         push_cast
-        exact le_trans (add_le_add_right hn_ge 1) hn_step
+        exact le_trans (add_le_add_left hn_ge 1) hn_step
       have hn1_nonneg : 0 ≤ qNat q qinv (n + 1) :=
         le_trans (Nat.cast_nonneg _) hn1_ge
       refine ⟨hn1_ge, ?_⟩

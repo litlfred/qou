@@ -41,14 +41,11 @@ instance : Module (A ⊗[R] Aᵐᵒᵖ) (Env R A M) :=
 
 variable {R A M}
 
-theorem env_smul (x : A) (y : Aᵐᵒᵖ) (m : M) :
-    (x ⊗ₜ[R] y : A ⊗[R] Aᵐᵒᵖ) • (show Env R A M from m) = (show Env R A M from x • y • m) := rfl
+theorem env_smul (x : A) (y : Aᵐᵒᵖ) (m : Env R A M) :
+    (x ⊗ₜ[R] y : A ⊗[R] Aᵐᵒᵖ) • m = (show Env R A M from x • y • (show M from m)) := rfl
 
 instance : IsScalarTower R (A ⊗[R] Aᵐᵒᵖ) (Env R A M) := ⟨fun r z m => by
   induction z with
-  | zero =>
-    have h : (0 : A ⊗[R] Aᵐᵒᵖ) • m = 0 := mzero_smul m
-    exact (congrArg (· • m) (smul_zero r)).trans (h.trans ((congrArg (r • ·) h).trans (smul_zero r)).symm)
   | tmul x y =>
     rw [smul_tmul']
     exact smul_assoc r x (show M from y • (show M from m))
@@ -78,15 +75,15 @@ instance : Module (A ⊗[R] Aᵐᵒᵖ) (Outer R W A) :=
 
 variable {R A W}
 
-theorem outer_smul (x y : A) (z : W ⊗[R] W) : (x ⊗ₜ[R] op y : A ⊗[R] Aᵐᵒᵖ) • (show Outer R W A from z) =
+theorem outer_smul (x y : A) (z : Outer R W A) : (x ⊗ₜ[R] op y : A ⊗[R] Aᵐᵒᵖ) • z =
     (show Outer R W A from (lact R W x).rTensor W ((ract R W y).lTensor W z)) := by
-  change outerHom R A W (x ⊗ₜ op y) z = _
-  rw [← LinearMap.comp_apply, LinearMap.rTensor_comp_lTensor]
+  change outerHom R A W (x ⊗ₜ op y) z = (lact R W x).rTensor W ((ract R W y).lTensor W z)
+  refine Eq.trans ?_ (LinearMap.congr_fun (LinearMap.rTensor_comp_lTensor (f := lact R W x) (g := ract R W y)) z).symm
   rfl
 
 instance : IsScalarTower R (A ⊗[R] Aᵐᵒᵖ) (Outer R W A) := ⟨fun r s z => by
   change outerHom R A W (r • s) z = r • outerHom R A W s z
-  rw [map_smul, LinearMap.smul_apply]⟩
+  rw [map_smul]; rfl⟩
 
 variable (R A W) in
 /-- **The outer centre is `Hom (A, W ⊗ W)` over the enveloping algebra.** -/
@@ -94,7 +91,7 @@ def homOuter : (Env R A A →ₗ[A ⊗[R] Aᵐᵒᵖ] Outer R W A) ≃+ outerCen
   toFun φ := ⟨φ (show Env R A A from (1 : A)), fun a => by
     have h1 : (a ⊗ₜ[R] op 1 : A ⊗[R] Aᵐᵒᵖ) • (show Env R A A from (1 : A)) =
         (1 ⊗ₜ[R] op a : A ⊗[R] Aᵐᵒᵖ) • (show Env R A A from (1 : A)) := by
-      rw [env_smul, env_smul]; simp
+      rw [env_smul, env_smul]; simp; rfl
     have h2 := congrArg φ h1
     rw [map_smul, map_smul, outer_smul, outer_smul] at h2
     have e1 : ract R W (1 : A) = LinearMap.id := LinearMap.ext fun w => one_smul Aᵐᵒᵖ w
@@ -110,12 +107,6 @@ def homOuter : (Env R A A →ₗ[A ⊗[R] Aᵐᵒᵖ] Outer R W A) ≃+ outerCen
         rw [this, LinearMap.rTensor_add]; rfl
       map_smul' := fun s a => by
         induction s with
-        | zero =>
-          refine Eq.trans ?_ (mzero_smul (S := A ⊗[R] Aᵐᵒᵖ) (N := Outer R W A) _).symm
-          have h : (0 : A ⊗[R] Aᵐᵒᵖ) • a = 0 := mzero_smul a
-          refine (congrArg (fun c : A => (Algebra.lsmul R R W c).rTensor W z.1) h).trans ?_
-          change (Algebra.lsmul R R W (0 : A)).rTensor W z.1 = _
-          rw [map_zero, LinearMap.rTensor_zero]; rfl
         | add s t hs ht =>
           rw [add_smul, RingHom.id_apply, add_smul]
           rw [RingHom.id_apply] at hs ht
@@ -138,7 +129,7 @@ def homOuter : (Env R A A →ₗ[A ⊗[R] Aᵐᵒᵖ] Outer R W A) ≃+ outerCen
             LinearMap.lTensor_comp_rTensor] }
   left_inv φ := LinearMap.ext fun a => by
     have h1 : (show Env R A A from a) = ((show A from a) ⊗ₜ[R] op 1 : A ⊗[R] Aᵐᵒᵖ) • (show Env R A A from (1 : A)) := by
-      rw [env_smul]; simp
+      rw [env_smul]; simp; exact (mul_one (show A from a)).symm
     conv_rhs => rw [h1, map_smul, outer_smul]
     have e1 : ract R W (1 : A) = LinearMap.id := LinearMap.ext fun w => one_smul Aᵐᵒᵖ w
     have e2 : ∀ z : W ⊗[R] W, (ract R W (1 : A)).lTensor W z = z := fun z => by
@@ -168,31 +159,26 @@ theorem exists_outerOmega : ∃ e : Outer R (Omega R A) A ≃ₗ[A ⊗[R] Aᵐ�
       (fun f f' g => by
         refine LinearMap.ext fun t => ?_
         induction t with
-        | zero => simp
-        | add t t' h h' => rw [map_add, h, h', map_add]
+        | add t t' h h' => rw [map_add, h, h']; exact (map_add _ _ _).symm
         | tmul a b => exact add_mul (f a) (f' a) (g b.unop))
       (fun r f g => by
         refine LinearMap.ext fun t => ?_
         induction t with
-        | zero => simp
-        | add t t' h h' => rw [map_add, h, h', map_add]
+        | add t t' h h' => rw [map_add, h, h']; exact (map_add _ _ _).symm
         | tmul a b => exact mul_assoc r (f a) (g b.unop))
       (fun f g g' => by
         refine LinearMap.ext fun t => ?_
         induction t with
-        | zero => simp
-        | add t t' h h' => rw [map_add, h, h', map_add]
+        | add t t' h h' => rw [map_add, h, h']; exact (map_add _ _ _).symm
         | tmul a b => exact mul_add (f a) (g b.unop) (g' b.unop))
       (fun r f g => by
         refine LinearMap.ext fun t => ?_
         induction t with
-        | zero => simp
-        | add t t' h h' => rw [map_add, h, h', map_add]
+        | add t t' h h' => rw [map_add, h, h']; exact (map_add _ _ _).symm
         | tmul a b => exact mul_left_comm (f a) r (g b.unop)))
   have hd : ∀ (f g : Omega R A) (a b : A), d (f ⊗ₜ g) (a ⊗ₜ op b) = f a * g b := fun f g a b => rfl
   have hev : ∀ (z : Omega R A ⊗[R] Omega R A) (a b : A), d z (a ⊗ₜ op b) = evl (ev a) z b := fun z a b => by
     induction z with
-    | zero => simp
     | add z z' h h' => rw [map_add, map_add, Omega.add_apply, Omega.add_apply, h, h']
     | tmul f g => rw [hd, evl_tmul, Omega.smul_apply, ev_apply]
   have hinj : Function.Injective d := fun z z' h => ext_ev fun a => Omega.ext fun b => by
@@ -203,8 +189,8 @@ theorem exists_outerOmega : ∃ e : Outer R (Omega R A) A ≃ₗ[A ⊗[R] Aᵐ�
       (show A ⊗[R] Aᵐᵒᵖ →ₗ[R] R from h) ∘ₗ TensorProduct.mk R A Aᵐᵒᵖ (e i) ∘ₗ
         (opLinearEquiv R (M := A)).toLinearMap), LinearMap.ext fun t => ?_⟩
     induction t with
-    | zero => rw [map_zero, map_zero]
-    | add t t' h h' => rw [map_add, h, h', map_add]
+    | add t t' h h' =>
+      exact (map_add _ _ _).trans ((congrArg₂ (· + ·) h h').trans (map_add _ _ _).symm)
     | tmul a b =>
       obtain ⟨b⟩ := b
       change d _ (a ⊗ₜ op b) = h (a ⊗ₜ op b)
@@ -212,14 +198,11 @@ theorem exists_outerOmega : ∃ e : Outer R (Omega R A) A ≃ₗ[A ⊗[R] Aᵐ�
       rw [hev, map_sum]
       simp only [evl_tmul, ev_apply]
       refine (map_sum (ev b) _ _).trans (Finset.sum_congr rfl fun i _ => ?_)
-      rw [← smul_tmul', map_smul]
+      rw [← smul_tmul']
       exact (LinearMap.map_smul (show A ⊗[R] Aᵐᵒᵖ →ₗ[R] R from h) (e' i a) (e i ⊗ₜ op b)).symm
   have hlin : ∀ (s : A ⊗[R] Aᵐᵒᵖ) (z : Outer R (Omega R A) A), d (show Omega R A ⊗[R] Omega R A from s • z) =
       s • d (show Omega R A ⊗[R] Omega R A from z) := fun s z => by
     induction s with
-    | zero =>
-      have h : (0 : A ⊗[R] Aᵐᵒᵖ) • z = 0 := mzero_smul z
-      exact (congrArg d h).trans ((map_zero d).trans (mzero_smul (S := A ⊗[R] Aᵐᵒᵖ) (N := Omega R (A ⊗[R] Aᵐᵒᵖ)) _).symm)
     | add s t hs ht =>
       have h : (s + t) • z = s • z + t • z := add_smul s t z
       exact (congrArg d h).trans ((map_add d _ _).trans ((congrArg₂ (· + ·) hs ht).trans (add_smul s t _).symm))
@@ -227,13 +210,16 @@ theorem exists_outerOmega : ∃ e : Outer R (Omega R A) A ≃ₗ[A ⊗[R] Aᵐ�
       obtain ⟨y⟩ := y
       refine (congrArg d (outer_smul x y z)).trans (LinearMap.ext fun t => ?_)
       induction t with
-      | zero => rw [map_zero, map_zero]
-      | add t t' h h' => rw [map_add, h, h', map_add]
+      | add t t' h h' =>
+        exact (map_add _ _ _).trans ((congrArg₂ (· + ·) h h').trans (map_add _ _ _).symm)
       | tmul a b =>
         obtain ⟨b⟩ := b
-        change d _ (a ⊗ₜ op b) = d _ ((a ⊗ₜ op b) * (x ⊗ₜ[R] op y))
-        rw [Algebra.TensorProduct.tmul_mul_tmul, ← op_mul, hev, hev, evl_rTensor, evl_lTensor]
-        rfl
+        change d ((lact R (Omega R A) x).rTensor _ ((ract R (Omega R A) y).lTensor _ z)) (a ⊗ₜ op b) =
+          d z ((a ⊗ₜ op b) * (x ⊗ₜ[R] op y))
+        rw [Algebra.TensorProduct.tmul_mul_tmul, ← op_mul, hev]
+        refine Eq.trans ?_ (hev z _ _).symm
+        rw [evl_rTensor]
+        exact congrArg (fun F : Omega R A => F b) (evl_lTensor _ _ _)
   exact ⟨LinearEquiv.ofBijective
     (show Outer R (Omega R A) A →ₗ[A ⊗[R] Aᵐᵒᵖ] Omega R (A ⊗[R] Aᵐᵒᵖ) from { toFun := d, map_add' := map_add d, map_smul' := hlin }) ⟨hinj, hsurj⟩, hd⟩
 

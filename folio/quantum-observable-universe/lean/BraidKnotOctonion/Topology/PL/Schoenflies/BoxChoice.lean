@@ -44,7 +44,7 @@ theorem exists_generic_form (F : Finset (Fin 3 → ℝ)) (hF : ∀ w ∈ F, w �
     let π : (Fin 3 → ℝ) →ₗ[ℝ] ℝ := LinearMap.proj i
     obtain ⟨r, hr⟩ := exists_avoid (κ := {u // u ∈ insert w F}) (fun u => π u.1) (fun u => φ u.1) fun u => by
       rcases mem_insert.1 u.2 with h | h
-      · exact Or.inl (by dsimp only; rw [h]; exact hi)
+      · exact Or.inl (by rw [h]; exact hi)
       · exact Or.inr (hφ _ h)
     refine ⟨φ + r • π, fun u hu => ?_⟩
     have := hr ⟨u, hu⟩
@@ -161,7 +161,7 @@ theorem Triangles.TriSphere.exists_star_near {ι : Type} [Fintype ι] {θ : ι �
   have ht₀ : t₀ ∈ Q.starAt v := Triangles.mem_starAt.2 ⟨k₀, h0⟩
   have hclosed : IsClosed (edgeUnion ℝ (bd Q.P (Q.starAt v))) :=
     (Finset.finite_toSet _).isClosed_biUnion fun e _ => by
-      rw [← convexHull_pair]; exact (Set.toFinite _).isClosed_convexHull
+      rw [← convexHull_pair]; exact (Set.toFinite _).isClosed_convexHull ℝ
   obtain ⟨ε₀, h1, h2⟩ := exists_gauge_small hb (v := v) (p := fun x => x ∉ area ℝ Q.P (univ \ Q.starAt v) ∧
       x ∉ edgeUnion ℝ (bd Q.P (Q.starAt v))) (by
     refine Filter.Eventually.and ?_ ?_

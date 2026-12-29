@@ -67,7 +67,7 @@ theorem costin_garoufalidis_torus_knot (h1 : 1 < s) (h2 : s < t) (hst : s.Coprim
       rw [Units.val_zpow_eq_zpow_val, Units.val_mk0, ← exp_int_mul]
     rw [← hΦ α.den α.den_pos _ (isPrimitiveRoot_rat α), h4, ← mul_assoc, ← exp_add] at h3
     convert radial_of_vertical hf hb hα h3 using 3
-    rw [preExp, preExp]; push_cast; ring
+    all_goals first | rfl | (rw [preExp, preExp]; push_cast; ring)
   refine ⟨⟨borelFn (2 * s * t) (4 * s * t) (halfChi s t), ?_, ?_⟩,
     fun x => partialTheta (halfChi s t) (toUpper (4 * s * t) x), fun x hx => ?_,
     hf.analytic_right hb, fun r => ?_, fun x₀ hx₀ E hE => ?_, hval⟩

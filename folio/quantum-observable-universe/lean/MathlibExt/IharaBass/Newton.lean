@@ -57,7 +57,8 @@ theorem ihara_newton_dvd (m : ℕ) :
           ∑ k ∈ Finset.range (m + 1), (X : R[X]) ^ k * (G.walkCount (k + 1) : R[X]) := by
   have h := kernel_newton_dvd (fun e f => if G.Follows e f then (1 : R) else 0) m
   rw [← G.hashimoto_eq_kerEnd, ← G.hashimoto_eq_kerEnd'] at h
-  simpa only [trace_hashimoto_pow, map_natCast] using h
+  simp only [trace_hashimoto_pow, map_natCast] at h
+  exact h
 
 omit [Fintype V] in
 /-- **Newton's identities for the Ihara determinant.** With `c_j` the coefficients of

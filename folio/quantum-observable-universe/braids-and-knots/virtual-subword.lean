@@ -420,8 +420,8 @@ theorem connected_eq_zero_of_bonds (F : Finset ι → R) (g : ι → R) (E : Fin
         + ∑ e ∈ E, if e ⊆ U then b e else 0) :
     connected F T = 0 := by
   rw [connected_congr hF]
-  change connected ((fun U => ∑ a ∈ T, (if {a} ⊆ U then g a else 0))
-      + (fun U => ∑ e ∈ E, if e ⊆ U then b e else 0)) T = 0
+  change connected ((fun U : Finset ι => ∑ a ∈ T, (if {a} ⊆ U then g a else 0))
+      + (fun U : Finset ι => ∑ e ∈ E, if e ⊆ U then b e else 0)) T = 0
   rw [connected_add, connected_finset_sum, connected_finset_sum]
   simp only [connected_weighted_contains]
   have h1 : ∀ a ∈ T, ({a} : Finset ι) ≠ T := fun a _ h => by

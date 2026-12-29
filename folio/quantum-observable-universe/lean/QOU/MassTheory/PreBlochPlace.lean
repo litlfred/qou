@@ -1,4 +1,5 @@
 import QOU.MassTheory.PreBlochSymmetry
+import Mathlib.Tactic.FinCases
 
 /-!
 # Additive maps on the pre-Bloch group from a place
@@ -244,8 +245,8 @@ theorem five [Nontrivial k] {x y t u : F} (h : Admissible x y) (ht : t * x = y)
     obtain ⟨d', fd, hd'⟩ := (fx.sub fy).inv hd (sub_ne_zero.2 hab)
     have fu := ((o1.sub fx).mul fq).congr eu.symm rfl
     rw [hV.fin (ft.mul fu), hV.fin fx, hV.fin fy, hV.fin ft, hV.fin fu]
-    exact G.five (isUnit_of_mul_eq_one _ _ ha') (isUnit_of_mul_eq_one _ _ hc')
-      (isUnit_of_mul_eq_one _ _ hb') (isUnit_of_mul_eq_one _ _ hc) (isUnit_of_mul_eq_one _ _ hd')
+    exact G.five (IsUnit.of_mul_eq_one (a := _) _ ha') (IsUnit.of_mul_eq_one (a := _) _ hc')
+      (IsUnit.of_mul_eq_one (a := _) _ hb') (IsUnit.of_mul_eq_one (a := _) _ hc) (IsUnit.of_mul_eq_one (a := _) _ hd')
       (by linear_combination b * ha') (by linear_combination (1 - a) * hc)
   · obtain ⟨a, fx⟩ : ∃ a, P.Fin x a := ⟨_, Place.Fin.of mx⟩
     have fY := Place.inv_of_not_mem hY my
@@ -366,7 +367,8 @@ def modTwo : FiveTermFunction (ZMod 2) (ZMod 3) where
   zero := rfl
   one := rfl
   three := by decide
-  inv {a b} := by revert a b; decide
+  inv {a b} h := by
+    fin_cases a <;> fin_cases b <;> first | (exfalso; revert h; decide) | decide
   refl := by decide
   five {a b t u} h1 h2 _ _ _ _ _ :=
     ((by decide : ∀ a : ZMod 2, a ≠ 0 → 1 - a ≠ 0 → False) a h1.ne_zero h2.ne_zero).elim
@@ -378,7 +380,8 @@ def modFive : FiveTermFunction (ZMod 5) (ZMod 3) where
   zero := rfl
   one := rfl
   three := by decide
-  inv {a b} := by revert a b; decide
+  inv {a b} h := by
+    fin_cases a <;> fin_cases b <;> first | (exfalso; revert h; decide) | decide
   refl := by decide
   five {a b t u} h1 h2 h3 h4 h5 := by
     have : Fact (1 < 5) := ⟨by decide⟩
