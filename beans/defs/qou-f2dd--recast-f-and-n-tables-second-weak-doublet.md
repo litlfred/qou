@@ -29,7 +29,10 @@ parent: qou-x2v3
 - F5: c = 1 needs [2]²; the pair gives 2[2], so c = 1/2 to first order. Its retirement rests on the weights q, 1/q as a premise.
 - F6: needs a right-handed force. (F19 needs SU(4).)
 
+**Added 18:1xZ (owner 17:47:30Z "formalize and write up").** Volume II: `rem:beyond-by-relation`, `prop:strands-joined`, `rem:joined-strands-su5`, `prop:further-line`. Volume III: `rem:testing-relations`. Lean `MathlibExt.StrandsJoined`, no sorry.
+
 **Next step.**
+0. The owner reads the new pages. When the axioms branch states degree 3 in S0 (owner tap 17:36:31Z), ask the owner whether N34 leaves the count (17 to 16).
 1. Keep #21562 mergeable; retarget it to `main` when the Standard Model axioms land.
 2. If wanted, move the Lean obstruction from the project file into `MathlibExt.ElementaryStrand` with a statement in the paper.
 
