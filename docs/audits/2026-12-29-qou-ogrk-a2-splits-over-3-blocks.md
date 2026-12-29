@@ -151,3 +151,41 @@ The thinnest margin is on the edge `x = 1` (and by symmetry `y = 1`), so a proof
 splits into the generic region `x, y ≥ 4`, where the ordering of the `f_i` is
 governed by polynomial inequalities, and the one-parameter edges `x` or `y ∈ {1, 2}`.
 This is still a finite check; weight 2 is not proved.
+
+## Addendum 3: weight-2 blocks are in concave order — proved, computer-assisted
+
+Certificate: `computations/probes/covariance_kernel_a2_weight2_concave_order_certificate.py`
+(needs `sympy`; exits non-zero if any step fails). It checks a proof and tests no
+hypothesis. Its docstring has the full argument; in short:
+
+1. **Closed form.** Telescoping `f = n!·Δ(β)/∏ βᵢ!` over the abacus of the 3-core gives
+   the table of Addendum 2 exactly, for both residue classes, as a symbolic identity in
+   the gaps (not only at sample points).
+2. **Generic region `x, y ≥ 4`.** With `y ≥ x` (the other case is the mirror image):
+   `w₁, w₄ ≤ 0` and every other weight is `≥ 0`; the dimensions are ordered
+   `f₂, f₃, f₅, f₇, f₈ ≤ f₁ ≤ f₄ ≤ f₆`; `Σ w f ≤ 0`; and `G(f₀) ≤ 0`, where
+   `G(t) = Σ wᵢ min(fᵢ, t)`. After substituting `x = 4 + u`, `y = x + s`, each of these
+   is a polynomial in `u, s ≥ 0` whose coefficients are all non-negative, so it holds on
+   the whole region. Together they give `G ≤ 0` everywhere. Below `f₁` only positive
+   weights have passed, so `G` is decreasing. Above `f₄` only positive weights remain,
+   so `G` is increasing up to `Σ w f ≤ 0`. On `[f₁, f₄]` the only member that can lie
+   strictly inside is `f₀`, so an interior maximum can only sit there.
+3. **Edges `x` or `y ∈ {1, 2}`.** These are one-variable families. From `y = 13`
+   (`x = 1`) or `y = 17` (`x = 2`) on, and in the mirror cases, the order of the `fᵢ` and
+   the signs of the `wᵢ` are fixed. Every order relation, sign and `G(f_j) ≤ 0` is then a
+   polynomial in `y − Y₀` with non-negative coefficients.
+4. **Small cases.** Everything else lies inside the exact check H8 (`x, y ≤ 2000`).
+
+**Result.** Every 3-block of weight `≤ 2` is in concave order, so its block term is
+`≤ 0`. Weight 0 gives 0 (`χ(3-cycle) = 0` on a 3-core). Weight 1 was proved earlier.
+Hence `Cov_Planch(ln f, ω₃)` receives no positive contribution from blocks of weight
+`≤ 2`, for every `n`.
+
+**Still open (bean `qou-ogrk`).** Blocks of weight `≥ 3`. The weight-2 method
+(closed form, then polynomial certificates) generalises in principle, with one
+variable pair per core and `k(3, w)` members per block, but the number of order cells
+grows. Scopes and Chuang–Rouquier equivalences were not needed for weight 2. They
+match blocks of equal weight, so they might reduce weight `w` to finitely many
+families. That has not been tried. A Lean version of the weight-2 certificate is
+possible but not started: the certificates are polynomial-coefficient checks, which
+`norm_num`/`positivity` can in principle replay.
