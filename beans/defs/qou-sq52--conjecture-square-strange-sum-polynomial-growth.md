@@ -228,3 +228,17 @@ L(x) = ∏_{k<N} [[b(qᵏx), c(qᵏx)], [1, 0]] is the loop matrix around μ_N, 
   The same mechanism is at work in the 5₂ sum itself. Bettin–Drappeau's 4₁ reciprocity concerns the untwisted sum, so it does not apply.
 - Hence there is no cited analytic step to record. Using this route would require proving a new theorem: quantum modularity, or a reciprocity
   formula, for the twisted 4₁ sum. That is research, not a citation.
+
+## Dec 29: the Bettin–Drappeau template breaks at the positivity step
+
+- Their 4₁ argument: J_{4₁}(q) = Σ|(q;q)_r|² is a sum of POSITIVE terms, so J is the largest term up to polynomial factors.
+  The reciprocity of the modulus |(e(h/k); e(h/k))_r| (their Thm 7, a cotangent-sum / Sudler-product estimate) then gives reciprocity for J.
+- The twisted sum S = Σ(−1)^n ζ^{n(n+1)/2}|(ζ;ζ)_n|² has the SAME termwise moduli. So that step only yields |S| ≤ J_{4₁} ~ e^{N·Vol(4₁)/2π}.
+  The true size, N², comes from cancellation between terms, and a modulus estimate cannot see it. The template breaks at
+  "sum ≈ largest term": positivity fails. Stopped here as instructed.
+- Candidate replacement, not checked: one-dimensional state integrals ∫Φ_b(x)^A e^{πiBx²} dx (Faddeev dilogarithm Φ_b).
+  The quadratic twist is exactly the Gaussian factor, by the inversion Φ_b(x)Φ_b(−x) ∝ e^{πix²}.
+  A state integral is analytic in b and symmetric under b ↔ 1/b, which is the N ↔ 1/N mechanism.
+  Garoufalidis–Kashaev (evaluation of state integrals at rational points) express such integrals at rational b² through finite cyclic sums.
+  If S is one of those sums, for a matching (A, B) whose potential has no hyperbolic critical point (volume 0, so polynomial size),
+  the analytic step could be cited from them. To do: identify (A, B) and match S exactly.
