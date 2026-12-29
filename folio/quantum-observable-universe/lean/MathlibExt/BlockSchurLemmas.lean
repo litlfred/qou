@@ -67,7 +67,7 @@ theorem hom_eq_smul (hs : Function.Surjective (toBlocks ρ)) {i : ι} (hd : 0 < 
 /-- The action of the product on a representation. -/
 noncomputable def blockAct (hb : Function.Bijective (toBlocks ρ)) (σ : G →* Module.End k M) :
     (∀ i, Blk k (d i)) →ₐ[k] Module.End k M :=
-  (MonoidAlgebra.lift k G _ σ).comp (AlgEquiv.ofBijective (toBlocks ρ) hb).symm.toAlgHom
+  (MonoidAlgebra.lift k _ G σ).comp (AlgEquiv.ofBijective (toBlocks ρ) hb).symm.toAlgHom
 
 theorem blockAct_rho (hb : Function.Bijective (toBlocks ρ)) (σ : G →* Module.End k M) (g : G) :
     blockAct ρ hb σ (fun i => ρ i g) = σ g := by
@@ -76,7 +76,7 @@ theorem blockAct_rho (hb : Function.Bijective (toBlocks ρ)) (σ : G →* Module
     change _ = toBlocks ρ (single g 1) i
     rw [toBlocks_single, one_smul]
   rw [h1]
-  change (MonoidAlgebra.lift k G _ σ) ((AlgEquiv.ofBijective (toBlocks ρ) hb).symm _) = _
+  change (MonoidAlgebra.lift k _ G σ) ((AlgEquiv.ofBijective (toBlocks ρ) hb).symm _) = _
   rw [AlgEquiv.symm_apply_apply, MonoidAlgebra.lift_single, one_smul]
 
 /-- **Every representation is `∏_i N_i^{d_i}`**, with the block `i` acting by the matrices of `ρ_i`. -/

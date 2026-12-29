@@ -51,9 +51,12 @@ theorem frobenius_relation_every_item [MeasurableSpace S3] [BorelSpace S3] (μ :
   refine ⟨?_, fun R _ X _ _ w hw f => finite_group X w hw f⟩
   obtain ⟨H, h1, h2, h3, P, hP⟩ := haar_mean μ
   have nd : ∀ f, (∀ g, H.int (f * g) = 0) → f = 0 := fun f hf => fn_injective <| (h3 (fn f) f.2 fun φ hφ => by
-    have := hf ⟨φ, hφ⟩
-    rw [mul_comm, Mean.int_apply, map_mul] at this
-    exact this).trans (map_zero fn).symm
+    let g : CoordRing quat := ⟨φ, hφ⟩
+    have := hf g
+    rw [Mean.int_apply] at this
+    have e : ∀ p, fn (f * g) p = φ p * fn f p := fun p => by
+      erw [map_mul]; exact mul_comm _ _
+    exact (MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun p => (e p).symm)).trans this).trans (map_zero fn).symm
   refine ⟨H.int, fun f => rfl, fun f g k => ⟨rfl, ?_⟩, fun D hD f => unique H.int D hD f, two_tmul, Δ_two H,
     fun f k s => frobenius' H.int f k s, nd, fun f g k => by rw [mul_assoc],
     not_representable H.int nd (not_finite_coordRing P quat_mem quat_surj hP H), Δ_ne_group (P 0) quat_mem quat_surj (hP 0) H⟩

@@ -27,6 +27,8 @@ variable {R : Type*} [CommRing R] {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra R �
 
 local notation "U" => UniversalEnvelopingAlgebra R 𝔤
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 /-- The basis, in the enveloping algebra. -/
 noncomputable def gen (i : Fin d) : U := UniversalEnvelopingAlgebra.ι R (b i)
 
@@ -130,7 +132,8 @@ theorem enveloping_every_item {A : Type*} [CommRing A] [Bialgebra R A] {L : Fin 
   have hg : ∀ i, UniversalEnvelopingAlgebra.lift R ρ (gen b i) = op L i := fun i => by
     rw [gen, UniversalEnvelopingAlgebra.lift_ι_apply, hρ]; rfl
   have key : ∀ p, UniversalEnvelopingAlgebra.lift R ρ (ord (gen b) p) = S L p := fun p => by
-    have e : (UniversalEnvelopingAlgebra.lift R ρ).toLinearMap ∘ₗ ord (gen b) = S L := Finsupp.lhom_ext' fun α => LinearMap.ext_ring (by
+    have e : (UniversalEnvelopingAlgebra.lift R ρ).toLinearMap ∘ₗ ord (gen b) = S L := (MvPolynomial.basisMonomials (Fin d) R).ext fun α => (by
+      rw [MvPolynomial.coe_basisMonomials]
       change UniversalEnvelopingAlgebra.lift R ρ (ord (gen b) (monomial α 1)) = S L (monomial α 1)
       rw [S, ord_monomial, ord_monomial, one_smul, one_smul, word, word, map_list_prod, List.map_map]
       exact congrArg (fun f => ((wd α).map f).prod) (funext hg))

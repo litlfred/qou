@@ -75,21 +75,18 @@ theorem exists_dual_id [Module.Finite R A] [Module.Projective R A] : ∃ t : Mod
 theorem comul_rid (f : Module.Dual R A) (r : A ⊗[R] A) : comul (R := R) (TensorProduct.rid R A (f.lTensor A r)) =
     TensorProduct.rid R (A ⊗[R] A) (f.lTensor _ (comul.rTensor A r)) := by
   induction r with
-  | zero => simp
   | add u v hu hv => simp only [map_add, hu, hv]
   | tmul u v => simp only [LinearMap.lTensor_tmul, LinearMap.rTensor_tmul, TensorProduct.rid_tmul, map_smul]
 
 theorem lo_lTensor_aux (f : Module.Dual R A) (u : A) (w : A ⊗[R] A) : u ⊗ₜ TensorProduct.rid R A (f.lTensor A w) =
     TensorProduct.rid R (A ⊗[R] A) (f.lTensor _ ((TensorProduct.assoc R A A A).symm (u ⊗ₜ w))) := by
   induction w with
-  | zero => simp only [map_zero, tmul_zero]
   | add p q hp hq => simp only [map_add, tmul_add, hp, hq]
   | tmul p q => simp only [LinearMap.lTensor_tmul, TensorProduct.rid_tmul, TensorProduct.assoc_symm_tmul, tmul_smul]
 
 theorem lo_lTensor (f : Module.Dual R A) (r : A ⊗[R] A) : (lo f).lTensor A r =
     TensorProduct.rid R (A ⊗[R] A) (f.lTensor _ ((TensorProduct.assoc R A A A).symm (comul.lTensor A r))) := by
   induction r with
-  | zero => simp only [map_zero]
   | add u v hu hv => simp only [map_add, hu, hv]
   | tmul u v => exact lo_lTensor_aux f u (comul v)
 
@@ -98,7 +95,6 @@ theorem K₁_dact (f : Module.Dual R A) (a x : A) : K₁ f (x ⊗ₜ a) = lo (da
     TensorProduct.rid R A ((dact (f ⊗ₜ a)).lTensor A (comul x))
   generalize comul (R := R) x = r
   induction r with
-  | zero => simp only [zero_mul, map_zero]
   | add u v hu hv => simp only [map_add, add_mul, hu, hv]
   | tmul u v => simp only [Algebra.TensorProduct.tmul_mul_tmul, mul_one, LinearMap.lTensor_tmul, TensorProduct.rid_tmul, dact_tmul]
 
@@ -108,7 +104,6 @@ theorem K₂_eq (f : Module.Dual R A) (a x : A) : K₂ f (x ⊗ₜ a) =
       ((TensorProduct.assoc R A A A).symm (x ⊗ₜ comul a))) = _
   generalize comul (R := R) a = r
   induction r with
-  | zero => simp only [tmul_zero, map_zero]
   | add u v hu hv => simp only [map_add, tmul_add, hu, hv]
   | tmul u v => rfl
 
@@ -135,7 +130,6 @@ theorem dth_inj {N : Type*} [AddCommGroup N] [Module R N] {s s' : Module.Dual R 
 theorem dth_drho (f : Module.Dual R A) : dualTensorHom R A A (drho t f) = lo f := by
   have h : ∀ s : Module.Dual R A ⊗[R] A, dualTensorHom R A A ((lo f).lTensor _ s) = lo f ∘ₗ dualTensorHom R A A s := fun s => by
     induction s with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy, LinearMap.comp_add]
     | tmul x y => ext a; simp
   change dualTensorHom R A A ((lo f).lTensor _ t) = _
@@ -146,26 +140,22 @@ theorem dual_coassoc (f : Module.Dual R A) : TensorProduct.assoc R _ A A ((drho 
   have h1 : ∀ s : Module.Dual R A ⊗[R] A, dualTensorHom R A (A ⊗[R] A) (TensorProduct.assoc R _ A A ((drho t).rTensor A s)) x =
       (dualTensorHom R A A s).lTensor A (comul x) := fun s => by
     induction s with
-    | zero => simp
     | add x y hx hy => simp only [map_add, LinearMap.add_apply, LinearMap.lTensor_add, hx, hy]
     | tmul g a =>
       have h2 : ∀ r : Module.Dual R A ⊗[R] A, dualTensorHom R A (A ⊗[R] A) (TensorProduct.assoc R _ A A (r ⊗ₜ a)) x =
           dualTensorHom R A A r x ⊗ₜ a := fun r => by
         induction r with
-        | zero => simp
         | add u v hu hv => simp only [map_add, add_tmul, LinearMap.add_apply, hu, hv]
         | tmul u v => simp [smul_tmul']
       rw [LinearMap.rTensor_tmul, h2, dth_drho ht]
       change TensorProduct.rid R A (g.lTensor A (comul x)) ⊗ₜ a = _
       generalize comul (R := R) x = r
       induction r with
-      | zero => simp
       | add u v hu hv => simp only [map_add, add_tmul, hu, hv]
       | tmul u v => simp [smul_tmul]
   have h3 : ∀ s : Module.Dual R A ⊗[R] A, dualTensorHom R A (A ⊗[R] A) (comul.lTensor _ s) x = comul (dualTensorHom R A A s x) :=
       fun s => by
     induction s with
-    | zero => simp
     | add x y hx hy => simp only [map_add, LinearMap.add_apply, hx, hy]
     | tmul g a => simp
   rw [h1, h3, dth_drho ht]
@@ -177,13 +167,11 @@ theorem dual_counit (f : Module.Dual R A) : TensorProduct.rid R _ (counit.lTenso
   have h1 : ∀ s : Module.Dual R A ⊗[R] A, TensorProduct.rid R _ (counit.lTensor _ s) x = counit (R := R) (dualTensorHom R A A s x) :=
       fun s => by
     induction s with
-    | zero => simp
     | add x y hx hy => simp only [map_add, LinearMap.add_apply, hx, hy]
     | tmul g a => simp [mul_comm]
   have h2 : ∀ r : A ⊗[R] A, counit (R := R) (TensorProduct.rid R A (f.lTensor A r)) = f (TensorProduct.lid R A (counit.rTensor A r)) :=
       fun r => by
     induction r with
-    | zero => simp
     | add u v hu hv => simp only [map_add, hu, hv]
     | tmul u v => simp [mul_comm]
   rw [h1, dth_drho ht]
@@ -196,11 +184,9 @@ theorem dual_compat (f : Module.Dual R A) (a : A) : drho t (dact (f ⊗ₜ a)) =
   have h1 : ∀ (s : Module.Dual R A ⊗[R] A) (w : A ⊗[R] A), dualTensorHom R A A (both dact (s ⊗ₜ w)) x =
       LinearMap.mul' R A ((dualTensorHom R A A s ∘ₗ LinearMap.mulLeft R x ∘ₗ HopfAlgebra.antipode R).rTensor A w) := fun s w => by
     induction w with
-    | zero => simp
     | add u v hu hv => simp only [map_add, tmul_add, LinearMap.add_apply, hu, hv]
     | tmul b c =>
       induction s with
-      | zero => simp
       | add u v hu hv => simp only [map_add, add_tmul, LinearMap.add_apply, hu, hv, LinearMap.add_comp, LinearMap.rTensor_add]
       | tmul g d => rw [both_tmul]; simp [dact_tmul]
   rw [h1, dth_drho ht]

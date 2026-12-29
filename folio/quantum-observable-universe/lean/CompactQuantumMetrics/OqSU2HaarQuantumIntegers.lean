@@ -49,11 +49,11 @@ theorem gradeQuad : IsOqSU2Quadruple (R := K) q (AddMonoidAlgebra.single u (α (
   det_left := by
     rw [AddMonoidAlgebra.single_mul_single, AddMonoidAlgebra.single_mul_single, AddMonoidAlgebra.smul_single, add_neg_cancel,
         add_neg_cancel]
-    exact (Finsupp.single_sub _ _ _).symm.trans (congrArg (AddMonoidAlgebra.single (0 : G)) (rel_det_left q))
+    exact (AddMonoidAlgebra.single_sub _ _ _).symm.trans (congrArg (AddMonoidAlgebra.single (0 : G)) (rel_det_left q))
   det_right := by
     rw [AddMonoidAlgebra.single_mul_single, AddMonoidAlgebra.single_mul_single, AddMonoidAlgebra.smul_single, neg_add_cancel,
         add_neg_cancel]
-    exact (Finsupp.single_sub _ _ _).symm.trans (congrArg (AddMonoidAlgebra.single (0 : G)) (rel_det_right q))
+    exact (AddMonoidAlgebra.single_sub _ _ _).symm.trans (congrArg (AddMonoidAlgebra.single (0 : G)) (rel_det_right q))
 
 /-- The grading by `G`. -/
 noncomputable def grade : OqSU2 K q →ₐ[K] AddMonoidAlgebra (OqSU2 K q) G := liftQuadruple q _ _ _ _ (gradeQuad q u v)
@@ -97,13 +97,14 @@ theorem wt_mono (i : MonoIdx) : pbwMono (R := K) q i ∈ Wt q u v (i.1 • u + (
     rwa [show b • v + c • -v = ((b : ℤ) - c) • v by rw [sub_smul, natCast_zsmul, natCast_zsmul, smul_neg, sub_eq_add_neg]] at this
   rcases Int.eq_nat_or_neg a with ⟨n, rfl | rfl⟩
   · rw [pbwMono_nat]
-    simpa using wt_mul (wt_pow ha n) hy
+    simpa [monoA] using wt_mul (wt_pow ha n) hy
   · rw [pbwMono_neg_nat]
-    simpa using wt_mul (wt_pow hd n) hy
+    simpa [monoD] using wt_mul (wt_pow hd n) hy
 
 /-- **The Haar state vanishes on every nonzero weight.** -/
 theorem haar_wt {w : G} (hw : w ≠ 0) {x : OqSU2 K q} (hx : x ∈ Wt q u v w) : haarState q x = 0 := by
-  let e : AddMonoidAlgebra (OqSU2 K q) G →ₗ[K] OqSU2 K q := Finsupp.lapply 0
+  let e : AddMonoidAlgebra (OqSU2 K q) G →ₗ[K] OqSU2 K q :=
+    Finsupp.lapply 0 ∘ₗ (AddMonoidAlgebra.coeffLinearEquiv K).toLinearMap
   have key : haarState q ∘ₗ e ∘ₗ (grade q u v).toLinearMap = haarState q := (pbwBasis q).ext fun i => by
     rw [pbwBasis_apply]
     change haarState q (e (grade q u v (pbwMono q i))) = _
@@ -160,9 +161,9 @@ theorem shift_mono {X : OqSU2 K q →ₗ[K] OqSU2 K q} {s : G} (hX : ∀ x y, X 
     rwa [show b • v + c • -v = ((b : ℤ) - c) • v by rw [sub_smul, natCast_zsmul, natCast_zsmul, smul_neg, sub_eq_add_neg]] at this
   rcases Int.eq_nat_or_neg a with ⟨n, rfl | rfl⟩
   · rw [pbwMono_nat]
-    simpa using (pm (pp n pa) hy).2.2
+    simpa [monoA] using (pm (pp n pa) hy).2.2
   · rw [pbwMono_neg_nat]
-    simpa using (pm (pp n pd) hy).2.2
+    simpa [monoD] using (pm (pp n pd) hy).2.2
 
 end Shift
 
@@ -260,11 +261,9 @@ theorem coprod_right_weight (b c : ℕ) :
       (Wt q (1 : ℤ) (-1) n).subtype.lTensor (OqSU2 K q) s * (Wt q (1 : ℤ) (-1) m).subtype.lTensor (OqSU2 K q) t ∈ B (n + m) :=
           fun {n m} s t => by
     induction s with
-    | zero => rw [map_zero, zero_mul]; exact zero_mem _
     | add a b ha hb => rw [map_add, add_mul]; exact add_mem ha hb
     | tmul a b =>
       induction t with
-      | zero => rw [map_zero, mul_zero]; exact zero_mem _
       | add c d hc hd => rw [map_add, mul_add]; exact add_mem hc hd
       | tmul c d =>
         rw [LinearMap.lTensor_tmul, LinearMap.lTensor_tmul, Algebra.TensorProduct.tmul_mul_tmul]
@@ -297,7 +296,6 @@ theorem haar_leftInvOp (x : OqSU2 K q) : leftInvOp q (haarState q) x = haarState
       rw [← ht]
       generalize t = s
       induction s with
-      | zero => simp
       | add a b ha hb => simp only [map_add]; exact add_mem ha hb
       | tmul a b => simpa using Submodule.smul_mem _ (f a) b.2
   have g1 : g 1 = f 1 := by simp [hg, leftConv_one, haarState_one]
