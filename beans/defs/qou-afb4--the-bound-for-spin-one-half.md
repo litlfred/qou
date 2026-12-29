@@ -14,3 +14,9 @@ Branch claude/fine-structure-remainder-bound-2026-12-29. Thread "Bound the fine-
 
 ## 2026-12-29
 Upper side proved for loops of either sign, with the sum of the sizes of the loops (one_loop_ceiling); weaker than one loop. Open: choose the lattice form of the spin 1/2 strand, compute that sum, and prove a lower side.
+
+Owner tap 2026-12-29 21:20Z: "Not yet, do spin 1/2 first" (no PR before this).
+
+Result: a finite ceiling X1(m, d) holds for the Wilson form in every order and every volume on open hypercubic boxes (proof in the audit, by hand; Lean for its inputs: gap_in_every_field, hop_norm, average_ceiling). It has no numerical use at q0. On a finite lattice the series for the averaged weight converges, with a proved error (order_n_error). It replaces the sum of sizes, not shown finite at a small gap.
+
+Open: whether the averaged response stays below the one-loop value. It fails field by field on a ring (ring_exceeds_one_loop), and held in 80 exact cases after averaging. Also open: the lower side (reflection positivity), and A4*.
