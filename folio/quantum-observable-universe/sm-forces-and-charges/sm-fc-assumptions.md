@@ -11,4 +11,4 @@
 | The weak force acts on left-handed particles only | assumed, by saying which particles contain $V$ |
 | The sizes of the three couplings and all masses | not decided by the sectors |
 
-Every line marked as an axiom or as assumed is a place where a different universe could differ from ours.
+Every line marked as an axiom or as assumed is a place where another universe could be different.
