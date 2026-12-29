@@ -4,7 +4,7 @@ Follows `2026-12-29-fine-structure-error-formula.md`. Owner's go-ahead: 2026-12-
 
 ## Setting
 
-An open box of any size in `d` dimensions; one charged strand with weight `exp(-V(A))`, `V(A) = -Σ_J w_J cos(J·A)` up to a constant, `w_J` the loop weights; a Gaussian photon of strength `t = 4πα`. Coordinates are chosen so that the photon has covariance `t·1`. In them the length of a background `b` is its field strength, and `J·b` is the flux through `J`. The response to `b` is `P = b·H_t b`, and `X = b·H_0 b` is its one-loop value. The bare gap is held fixed.
+An open box of any size in `d` dimensions; one charged strand with weight `exp(-V(A))`, `V(A) = -Σ_J w_J cos(J·A)` up to a constant, `w_J` the loop weights; a Gaussian photon of strength `t = 4πα`. Coordinates are chosen so that the photon has covariance `t·1`. In them the length of a background `b` is its field strength, and `J·b` is the flux through `J`. The response to `b` is `P = b·H_t b`, and `X = b·H_0 b` is its one-loop value. The bare gap is held fixed. `P` is the full connected response, `-∂² log Z`. Every site has the same diagonal entry, also at the boundary, and in three dimensions the spin 1/2 strand has four components, so that `V` contains cosines only.
 
     g = ‖Σ_J |w_J| J Jᵀ‖,   β = ‖Σ_J |w_J| |J|² J Jᵀ‖,   δ = ‖Σ_J |w_J| |J|⁴ J Jᵀ‖,   s = t g.
 
@@ -17,7 +17,7 @@ A closed walk of length `l` bounds a surface of at most `a(l) = (1 - 1/d) l²/4`
 
 ## 2. The error after two orders
 
-**Result.** If `s < 1`, then in every box
+**Result.** If `g`, `β`, `δ` are finite and `s < 1`, then in every box
 
     | P - X + t ( ½ Σ_J w_J |J|² (J·b)² + |H_0 b|² ) |  ≤  t² ( g³ + (5/2) g β + δ/8 ) / (1-s)²    for |b| = 1.
 
@@ -25,7 +25,7 @@ A closed walk of length `l` bounds a surface of at most `a(l) = (1 - 1/d) l²/4`
 
 1. *Second moments.* The covariance of `A` is `t - t² H_t`, and it lies between `t/(1+s)` and `t/(1-s)` (one test direction below, Brascamp-Lieb above). So `‖H_t‖ ≤ g/(1-s)`, and `<(J·A)²>` differs from `t|J|²` by at most `t² g |J|²/(1-s)`.
 2. *First term.* `|1 - cos x - x²/2| ≤ x⁴/24` (Lean: `quartic`), and `<(J·A)⁴> ≤ 3 t² |J|⁴/(1-s)²` by Brascamp-Lieb. So the first term is `X - ½ t Σ w_J |J|² (J·b)²` up to `t² ( gβ/(2(1-s)) + δ/(8(1-s)²) )`.
-3. *Variance, from above.* Brascamp-Lieb: `Var f ≤ t/(1-s) <|∇f|²>` with `∇f = Hess V b = H_0 b - N b`, where the averaged loss obeys `<N̄> ≤ ½ t β/(1-s)`. So `Var ≤ t|H_0 b|² + t² ( g³/(1-s) + 2gβ/(1-s)² )`.
+3. *Variance, from above.* Brascamp-Lieb: `Var f ≤ t/(1-s) <|∇f|²>` with `∇f = Hess V b = H_0 b - N b`, where the averaged loss obeys `<N̄> ≤ ½ t β/(1-s)`. Here `N̄ = Σ|w_J| (1 - cos J·A) J Jᵀ`, and `|N b|² ≤ ‖N̄‖ b·N̄ b ≤ 2g b·N̄ b`, so `<|N b|²>` and the cross term are each at most `t g β/(1-s)`. So `Var ≤ t|H_0 b|² + t² ( g³/(1-s) + 2gβ/(1-s)² )`.
 4. *Variance, from below.* One test direction `h = H_0 b`: `Var f ≥ (h·<∇f>)²/(h·<Hess U> h)`, `U` the full exponent. So `Var ≥ t|h|² - t² ( gβ/(1-s) + g³ )` (Lean: `test_direction`).
 
 Adding up is `second_order_bound` in Lean. Steps 1, 3 and 4 use the Brascamp-Lieb inequality and integration by parts, which are not in Lean here; the Lean statement takes their conclusions as hypotheses. ∎
@@ -40,7 +40,7 @@ Claim to test: `H_t ≤ H_0`, that is `P ≤ X` for every background.
 
 **Proved for a heavy strand.** For Wilson spin 1/2 there is `m_0(d)` so that for `m ≥ m_0`, in every box and for every `t` with `t g ≤ ½`, `P ≤ X` for every background.
 
-*Why.* A variance is not negative, so `X - P ≥ Σ_J w_J (J·b)² (1 - <cos J·A>)`. Plaquettes carry a positive weight `w_1`, of order `m^-4`; all longer loops together are of order `m^-6`. A loop filled by `n` plaquettes satisfies `1 - cos(J·A) ≤ n Σ_p (1 - cos(A_p))`, `A_p` the flux through `p` (Lean: `one_sub_cos_sum_le`). So what the long loops take off is bounded by what the plaquettes give, at the same places (Lean: `long_loops_le_plaquettes`), provided the averages `u_p = <1 - cos A_p>` are comparable from place to place. They are: the density of `A_p` alone is log-concave with convexity between `(1-s)/(t|p|²)` and `(1+s)/(t|p|²)`, and `1/(2(d-1)) ≤ |p|² ≤ 1`, so for `s ≤ ½` the ratio of largest to smallest `u_p` is at most `3.47/(1 - exp(-1/(3(d-1))))`. ∎
+*Why.* A variance is not negative, so `X - P ≥ Σ_J w_J (J·b)² (1 - <cos J·A>)`. Plaquettes carry a positive weight `w_1`, of order `m^-4`; all longer loops together are of order `m^-6`. A loop filled by `n` plaquettes satisfies `1 - cos(J·A) ≤ n Σ_p (1 - cos(A_p))`, `A_p` the flux through `p` (Lean: `one_sub_cos_sum_le`). So what the long loops take off is bounded by what the plaquettes give, at the same places (Lean: `long_loops_le_plaquettes`), provided the averages `u_p = <1 - cos A_p>` are comparable from place to place. They are: the density of `A_p` alone is log-concave with convexity between `(1-s)/(t|p|²)` and `(1+s)/(t|p|²)`, and `1/(2(d-1)) ≤ |p|² ≤ 1`, so for `s ≤ ½` the ratio of largest to smallest `u_p` is at most `2√3/(1 - exp(-1/(3(d-1))))`. In detail: `u_p ≥ √((1-s)/(1+s)) (1 - exp(-t|p|²/(2(1+s))))` by comparing densities, `u_p ≤ min(2,t)`, and the ratio is worst at `t = 2`. The lower bound on `|p|²` comes from the field of one edge of `p`, which has flux `±1` through at most `2(d-1)` plaquettes. ∎
 
 The crude count (`heavy_mass.py`) gives `m_0 = 734, 6043, 20921` in 2, 3, 4 dimensions. This is far above any mass of interest. It shows that the ceiling is not an accident of small boxes, and nothing more.
 
@@ -51,9 +51,45 @@ The crude count (`heavy_mass.py`) gives `m_0 = 734, 6043, 20921` in 2, 3, 4 dime
 
 The obstruction to a proof: long loops of spin 1/2 carry both signs, and for a light strand they are not small against the plaquettes. The statement is about the bare gap held fixed. With the observed gap held fixed it is a different statement, not studied here (qou-afb6).
 
+## 3a. The observed gap held fixed (spinless)
+
+Let `M` be the bare decay rate of the strand, `4 sinh²(M/2) = m²`, and `M_obs` its decay rate with the photon, read off the propagator in Feynman gauge in infinite volume. (Changing to another covariant gauge should alter only end-point factors, not the rate; not proved here.) A walk `ω` with free ends gets the factor
+
+    F(ω) = <cos(ω·A)> = exp(-t|ω|²/2) <cosh(t J·ω)>_J,    so    exp(-t|ω|²/2) ≤ F(ω) ≤ 1,
+
+because the current weights of a spinless strand are positive. This includes all closed loops. Let `σ(M) = limsup E|ω|²/(2n)`, the average over bare walks from `0` to `n e_1`. Jensen's inequality gives, to all orders,
+
+    M ≤ M_obs ≤ M + t σ(M).
+
+`tσ` is the first-order shift, so that shift is also the ceiling. Put `M_- = inf{ M > 0 : M + tσ(M) ≥ M_obs }`. Since `X`, `g`, `β` decrease with the gap, for `t g(M_-) < 1`
+
+    X(M_obs) - t ( ½β(M_-) + g(M_-)²/(1 - t g(M_-)) )  ≤  P  ≤  X(M_-).
+
+Both sides are stated with the observed gap and do not see the volume. The width is of order `t`. **It says nothing when `M_- = 0`.** For a massless strand the shift of `m²` is `(d-1) G(0) t = 0.465 t` in four dimensions (`G(0) = 0.1549`), so the bound needs an observed `m²` above about `0.465 t`.
+
+This section has not been checked independently. That `σ` is finite, and equal to the usual first-order formula, is taken from perturbation theory. It covers one order only.
+
+## 3b. Numbers at q₀, spinless, infinite lattice
+
+`m² = 0.02179`, `t = 0.09184` (`q0_numbers.py`, conventions in `q0-rules.md`). The constants are long-wave values from sampled walks. On a momentum grid `g` is largest there; for `β` and `δ` this is assumed.
+
+| quantity | value |
+|---|---|
+| one-loop `X`, equal to `g` | 0.00754(7) |
+| `β` | 0.114(3) |
+| `δ` | 6.5(2) |
+| `t g` | 0.0007 |
+| first correction, relative to `X` | -70% |
+| bound on the error after two orders, relative to `X` | 91% |
+| shift of `m²` by the photon, first order | 0.0432, twice `m²` |
+
+So the bound applies at q₀ and is not sharp there. The reason is visible in the last line: with the bare gap at q₀'s value the photon triples `m²`. With the observed gap at q₀'s value, `m²` lies below the threshold `0.465 t = 0.0427`, so the bare `m²` would have to be negative and section 3a gives nothing. At first order, holding the observed gap fixed removes about three quarters of the correction: the coefficient of the shift of `1/(4πt)` goes from -0.057 to about -0.014.
+
 ## 4. Tests
 
 Rules: `computations/probes/fine_structure_bound/uniform-rules.md`; Tests 1 and 2 were fixed before any run, Test 3 after seeing Tests 1 and 2 and before its own run. Test 1: 60 cases of the bound in section 2, no violation; the true error is between 0.5% and 34% of the bound.
+
+**Independent check.** A separate reader rederived sections 1 to 3 (not 3a, 3b, nor the Lean files) and found no wrong step and no wrong constant. It asked for the arguments and conventions now added in the setting, step 3 and section 3. Its own test on 300 random two-dimensional models, with weights of both signs and `s` from 0.02 to 0.9, gave no violation. The reader was another AI agent, not a person.
 
 ## 5. Literature
 
