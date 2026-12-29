@@ -1,0 +1,12 @@
+import { proposition } from "../../schema/builders";
+
+export default proposition({
+  label: "prop:exterior-states-of-a-sum",
+  title: "The exterior states of a sum split",
+  tags: ["exterior-power", "ladder", "charge", "pre-transcription"],
+  proofs: ["prf:exterior-states-of-a-sum"],
+  uses: ["def:exterior-states-of-a-sum", "prop:raising-maps", "def:strand-degree"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-29", body: "General theory of strands of degree k. Owner card tap 2026-12-29 17:26:30Z, option \"Plan and prove\"; owner message 17:34:33Z, \"go ahead and make the changes assume all lean works\". Proved by hand; the Lean proof is open work. That independence gives scalar endomorphisms of the product is on the branch of PR 21559 (def:independent-strands)." },
+  ],
+});

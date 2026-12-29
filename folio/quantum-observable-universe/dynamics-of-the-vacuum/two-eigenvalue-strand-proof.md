@@ -1,0 +1,11 @@
+The recursion is the usual one for the $q$-antisymmetriser. What has to be seen is that its next step is antisymmetric even when $\langle j+1 \rangle$ is not a unit, because this is what gives item 3.
+
+*Item 1.* We argue by induction on $j$. Write $P = \mathrm{id} \otimes p_j$ and $y = a^j P - \langle j \rangle P \beta_1 P$. The crossings $\beta_2, \dots, \beta_j$ multiply $P$ by $-b$ on both sides by induction, so they multiply $y$ by $-b$. For $\beta_1$, put $Q = \mathrm{id} \otimes \mathrm{id} \otimes p_{j-1}$. It commutes with $\beta_1$, because it does not touch the first two strands, and $PQ = QP = P$. The recursion one step earlier says $\langle j \rangle P = a^{j-1} Q - \langle j-1 \rangle Q \beta_2 Q$. Multiplying by $\beta_1 P$ on the right gives
+$$
+  y = a^j P - a^{j-1} \beta_1 P + \langle j-1 \rangle\, Q\, \beta_2 \beta_1 P .
+$$
+Apply $\beta_1$ from the left. In the first two terms the quadratic equation gives $a^j \beta_1 P - a^{j-1}\big((a-b)\beta_1 P + ab P\big) = -b\,(a^j P - a^{j-1}\beta_1 P)$. In the third term $\beta_1 \beta_2 \beta_1 P = \beta_2 \beta_1 \beta_2 P = -b\, \beta_2 \beta_1 P$ by the braid relation. So $\beta_1 y = -b\,y$, and the other side is the mirror image. If $f$ is antisymmetric, then $f P = f$ by induction and $f y = (a^j + b \langle j \rangle) f = \langle j+1 \rangle f$. Division by $\langle j+1 \rangle$ gives item 1.
+
+*Item 2.* By item 1 the morphism $p_k$ is antisymmetric, so it factors through the universal antisymmetric quotient $\pi \colon Y^{\otimes k} \to \Lambda^k Y$ as $p_k = \iota \pi$. Then $\pi \iota \pi = \pi p_k = \pi$, and since maps out of $\Lambda^k Y$ are determined by their composites with $\pi$, we get $\pi \iota = \mathrm{id}$. With the isomorphism $\Lambda^k Y \cong \varnothing$ this is $\omega \omega^* = \mathrm{id}$ and $\omega^* \omega = p_k$. The crossings multiply $\omega^*$ by $-b$ because they do so for $p_k$.
+
+*Item 3.* In the proof of item 1 the element $y$ on $k + 1$ strands is antisymmetric without any condition on $\langle k+1 \rangle$. By assumption it is zero, so $a^k P = \langle k \rangle P \beta_1 P$ with $P = \mathrm{id} \otimes p_k$. Compose with $\mathrm{id} \otimes \omega$ and $\mathrm{id} \otimes \omega^*$ and use $\omega p_k = \omega$ and $p_k \omega^* = \omega^*$. $\square$
