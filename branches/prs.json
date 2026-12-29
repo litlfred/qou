@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T22:18:12Z",
- "generatedBy": "preview-index.yml run 52625686367",
+ "generatedAt": "2026-12-29T22:37:51Z",
+ "generatedBy": "preview-index.yml run 52628872225",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,13 +110,52 @@
  },
  "prs": [
   {
-   "number": 21618,
-   "title": "Exact error of the corrections to the electric strength after n orders",
-   "stage": "draft",
+   "number": 21624,
+   "title": "RT-3 rank 3: split eight bundled results",
+   "stage": "ready",
    "labels": [],
-   "head": "150b12e9495c68315afced6eb59060b3bdeac82b",
+   "head": "82437748c43871c5b160ca3b83e6cb53085644c8",
+   "branch": "claude/rt3-rank3-splits-2026-12-29",
+   "updatedAt": "2026-12-29T22:35:14Z",
+   "createdAt": "2026-12-29T22:03:31Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21630,
+   "title": "Notation: the empty strand is \u2205 and the unknot is \u25ef",
+   "stage": "ready",
+   "labels": [],
+   "head": "7c0b40350e9a5dd89d57c17da1bc477cbf6ec73d",
+   "branch": "claude/empty-strand-notation-2026-12-29",
+   "updatedAt": "2026-12-29T22:34:01Z",
+   "createdAt": "2026-12-29T22:33:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
+   }
+  },
+  {
+   "number": 21628,
+   "title": "Site build: nothing beside the render under 24 GB",
+   "stage": "ready",
+   "labels": [],
+   "head": "53d476500b74b67707cbb96cdb6383f7103ca1f2",
+   "branch": "claude/project-thread-ovsi98",
+   "updatedAt": "2026-12-29T22:30:52Z",
+   "createdAt": "2026-12-29T22:30:52Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21618,
+   "title": "Exact error and volume-independent bounds for the corrections to the electric strength",
+   "stage": "ready",
+   "labels": [],
+   "head": "ac11d7946b1aec1fc9643dc4dd6fab18dc2d4a6e",
    "branch": "claude/fine-structure-error-formula-2026-12-29",
-   "updatedAt": "2026-12-29T22:15:42Z",
+   "updatedAt": "2026-12-29T22:25:19Z",
    "createdAt": "2026-12-29T21:35:40Z",
    "author": "litlfred",
    "thread": {
@@ -129,27 +168,15 @@
    "title": "MEQOU split step 2: cut 108 uncited cross-volume uses links",
    "stage": "ready",
    "labels": [],
-   "head": "788ac1d3c496c34a6f9d7ee72757b4a7f8a70791",
+   "head": "2b1049831ba33106911d625be0dab75ef211d573",
    "branch": "claude/meqou-detangle-2026-12-29",
-   "updatedAt": "2026-12-29T22:14:42Z",
+   "updatedAt": "2026-12-29T22:21:49Z",
    "createdAt": "2026-12-29T22:14:16Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuCLUXQXrfzmVenvGHZmjakE"
    }
-  },
-  {
-   "number": 21624,
-   "title": "RT-3 rank 3: split eight bundled results",
-   "stage": "ready",
-   "labels": [],
-   "head": "2798f2ef1856ab399bdc8e0bbaecc8fb38cd81a9",
-   "branch": "claude/rt3-rank3-splits-2026-12-29",
-   "updatedAt": "2026-12-29T22:10:38Z",
-   "createdAt": "2026-12-29T22:03:31Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21606,
@@ -180,18 +207,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPet9v896x9YmtucErs"
    }
-  },
-  {
-   "number": 21620,
-   "title": "Target 5 step 7: strand-harmonic zero-point energy of the bond network",
-   "stage": "draft",
-   "labels": [],
-   "head": "b1fe4ffddb25ea07999f65c57c9543ba350830d6",
-   "branch": "claude/project-thread-7376v6",
-   "updatedAt": "2026-12-29T21:36:34Z",
-   "createdAt": "2026-12-29T21:36:34Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21617,
