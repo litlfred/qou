@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Colour-tube monodromy commutes with the colour braiding",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-color-tube-fibers",
     "papers/quantum-observable-universe/blocks/def-colour-tube-casimir-monodromy",
     "papers/quantum-observable-universe/blocks/prop-drinfeld-kohno-theorem",
     "papers/quantum-observable-universe/blocks/prop-colour-tube-monodromy-quantum-weyl",

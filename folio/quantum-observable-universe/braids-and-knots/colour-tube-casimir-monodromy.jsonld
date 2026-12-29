@@ -14,8 +14,7 @@
   "kind": "definition",
   "title": "Branch-point monodromy of the colour tube",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-color-tube-fibers",
-    "papers/quantum-observable-universe/blocks/rem-color-tube-cubic"
+    "papers/quantum-observable-universe/blocks/def-color-tube-fibers"
   ],
   "cites": [
     "references/toledano-laredo2000"

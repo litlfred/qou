@@ -14,8 +14,7 @@
   "kind": "remark",
   "title": "The Frobenius–Hopf contact structure is a universal computer",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-reeb-flow-bridge",
-    "papers/quantum-observable-universe/blocks/rem-reeb-turing-completeness"
+    "papers/quantum-observable-universe/blocks/rem-reeb-flow-bridge"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation",
   "cites": [

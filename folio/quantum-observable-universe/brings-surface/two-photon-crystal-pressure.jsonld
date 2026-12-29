@@ -15,7 +15,6 @@
   "title": "Задача: two photons at one point and their quantum pressure",
   "uses": [
     "papers/quantum-observable-universe/blocks/ex-electron-photon-crystal-pressure",
-    "papers/quantum-observable-universe/blocks/def-photon",
     "papers/quantum-observable-universe/blocks/def-quantum-pressure",
     "papers/quantum-observable-universe/blocks/prop-crystal-photon-collision-invariant",
     "papers/quantum-observable-universe/blocks/prop-relational-quantum-pressure-gradient",

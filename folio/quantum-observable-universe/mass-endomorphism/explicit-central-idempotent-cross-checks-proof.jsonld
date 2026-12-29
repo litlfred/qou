@@ -15,7 +15,6 @@
   "title": "Proof of The Murphy–Lagrange elements $e_\\lambda$ are the central primitive idempotents of $H_n(q)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-explicit-central-idempotent-cross-checks",
-    "papers/quantum-observable-universe/blocks/prop-jucys-murphy-central-elements-qou",
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
   "text": "explicit-central-idempotent-cross-checks-proof.md",

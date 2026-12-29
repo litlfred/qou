@@ -14,8 +14,7 @@
   "kind": "remark",
   "title": "Colour-tube sheets and the ordered colour basis",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-colour-relabel-singlet",
-    "papers/quantum-observable-universe/blocks/def-color-tube-fibers"
+    "papers/quantum-observable-universe/blocks/prop-colour-relabel-singlet"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-colour-relabel-singlet",
   "tags": [

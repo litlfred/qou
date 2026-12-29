@@ -16,9 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-logarithm",
     "papers/quantum-observable-universe/blocks/rem-q-exp-finite-field-obstruction",
-    "papers/quantum-observable-universe/blocks/rem-q-exp-p-adic",
-    "papers/quantum-observable-universe/blocks/def-habiro-ring",
-    "papers/quantum-observable-universe/blocks/prop-q-exponential-taylor"
+    "papers/quantum-observable-universe/blocks/rem-q-exp-p-adic"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-q-logarithm",
   "tags": [

@@ -13,10 +13,6 @@
   "label": "def:f-bor-borromean-observable",
   "kind": "definition",
   "title": "Borromean categorical observable",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/prop-borromean-markov-trace-closed-form",
-    "papers/quantum-observable-universe/blocks/prop-y-lambda-closed-form-wenzl-bridge"
-  ],
   "tags": [
     "borromean",
     "categorical-observable",

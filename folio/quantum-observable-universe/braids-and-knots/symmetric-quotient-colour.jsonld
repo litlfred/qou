@@ -14,8 +14,7 @@
   "kind": "remark",
   "title": "The symmetric quotient and colour sectors",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-braid-action-tensor",
-    "papers/quantum-observable-universe/blocks/def-color-sector-coords"
+    "papers/quantum-observable-universe/blocks/prop-braid-action-tensor"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-braid-action-tensor",
   "tags": [

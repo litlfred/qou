@@ -19,8 +19,7 @@
     "papers/quantum-observable-universe/blocks/prop-gluing-criterion",
     "papers/quantum-observable-universe/blocks/prop-five-two-volume-constant",
     "papers/quantum-observable-universe/blocks/prop-five-two-four-ideal-tetrahedra",
-    "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-volume",
-    "papers/quantum-observable-universe/blocks/prop-ideal-gluing-presentation"
+    "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-volume"
   ],
   "text": "five-two-complement-proof.md",
   "provenance": "authored"

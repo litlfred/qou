@@ -15,7 +15,6 @@
   "title": "The gluing equations do not detect hyperbolicity: the trefoil's flat shapes satisfy them exactly",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-flat-tetrahedron-zero-volume",
-    "papers/quantum-observable-universe/blocks/prop-torus-links-not-hyperbolic",
     "papers/quantum-observable-universe/blocks/prop-gluing-criterion"
   ],
   "proofs": [

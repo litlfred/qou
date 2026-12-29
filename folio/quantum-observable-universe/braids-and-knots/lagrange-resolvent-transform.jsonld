@@ -13,9 +13,6 @@
   "label": "prop:lagrange-resolvent-transform",
   "kind": "proposition",
   "title": "Discrete Fourier transform diagonalises $C_5$ on the Bring's surface",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/def-brings-surface"
-  ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-lagrange-resolvent-transform"
   ],

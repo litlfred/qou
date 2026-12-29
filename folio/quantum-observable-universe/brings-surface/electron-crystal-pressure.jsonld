@@ -14,8 +14,6 @@
   "kind": "example",
   "title": "Задача: the quantum pressure of one electron on the three-site crystal",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-electron-knot",
-    "papers/quantum-observable-universe/blocks/def-photon",
     "papers/quantum-observable-universe/blocks/prop-crystal-photon-collision-invariant",
     "papers/quantum-observable-universe/blocks/prop-relational-quantum-pressure-gradient",
     "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure"

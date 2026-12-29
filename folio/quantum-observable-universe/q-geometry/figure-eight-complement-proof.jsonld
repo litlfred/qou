@@ -16,8 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-figure-eight-complement",
     "papers/quantum-observable-universe/blocks/prop-gluing-criterion",
-    "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-volume",
-    "papers/quantum-observable-universe/blocks/prop-ideal-gluing-presentation"
+    "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-volume"
   ],
   "text": "figure-eight-complement-proof.md",
   "provenance": "authored"

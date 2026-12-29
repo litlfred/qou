@@ -14,9 +14,7 @@
   "kind": "remark",
   "title": "Geometric content of the weight-$(-1)$ identification",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-x5-bring-weight-identification",
-    "papers/quantum-observable-universe/blocks/rem-u1-phase-tube",
-    "papers/quantum-observable-universe/blocks/rem-x5-bring-prym-jacobian"
+    "papers/quantum-observable-universe/blocks/prop-x5-bring-weight-identification"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-x5-bring-weight-identification",
   "text": "x5-bring-weight-geometric-content.md",

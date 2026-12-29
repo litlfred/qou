@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Colour shape $\\lambda$ pairs with flavour shape $\\lambda'$ in the $q$-exterior states",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-explicit-central-idempotent",
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
   "proofs": [

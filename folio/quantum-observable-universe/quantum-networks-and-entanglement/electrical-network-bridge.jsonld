@@ -16,8 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-kron-reduction",
     "papers/quantum-observable-universe/blocks/prop-kron-tower-resistance",
-    "papers/quantum-observable-universe/blocks/rem-colour-tower-ladder",
-    "papers/quantum-observable-universe/blocks/prop-bring-discrete-sunset"
+    "papers/quantum-observable-universe/blocks/rem-colour-tower-ladder"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-kron-reduction",
   "cites": [

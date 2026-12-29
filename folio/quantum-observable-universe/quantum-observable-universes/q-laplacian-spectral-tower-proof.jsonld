@@ -15,8 +15,7 @@
   "title": "Proof of the q-Laplacian spectral tower and its root-of-unity truncation",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-laplacian-spectral-tower",
-    "papers/quantum-observable-universe/blocks/def-q-harmonic-form",
-    "papers/quantum-observable-universe/blocks/prop-kelvin-dispersion-derivation"
+    "papers/quantum-observable-universe/blocks/def-q-harmonic-form"
   ],
   "text": "q-laplacian-spectral-tower-proof.md",
   "provenance": "authored"

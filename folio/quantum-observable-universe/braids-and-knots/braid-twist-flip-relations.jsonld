@@ -15,8 +15,7 @@
   "title": "Relations satisfied by twist, flip and rotation",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-braid-twist-flip",
-    "papers/quantum-observable-universe/blocks/def-su2-generators",
-    "papers/quantum-observable-universe/blocks/rem-braid-group-action"
+    "papers/quantum-observable-universe/blocks/def-su2-generators"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-braid-twist-flip",
   "tags": [

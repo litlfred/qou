@@ -13,9 +13,6 @@
   "label": "rem:force-carrier-channels-generic-q",
   "kind": "remark",
   "title": "The force carriers $T_{2,9}$ and $T_{3,5}$ on four strands meet every Wedderburn block",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/conj-e-hartree-categorical-derivation"
-  ],
   "tags": [
     "force-carrier",
     "wedderburn-channel",

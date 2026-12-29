@@ -15,7 +15,6 @@
   "title": "Proof that colour shapes pair with transposed flavour shapes",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-quantum-skew-howe-duality",
-    "papers/quantum-observable-universe/blocks/prop-explicit-central-idempotent",
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
   "text": "quantum-skew-howe-duality-proof.md",

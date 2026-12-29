@@ -13,10 +13,6 @@
   "label": "ex:aether-parameter-brings",
   "kind": "example",
   "title": "Constructive extraction of $q$ on Bring's surface",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/ex-brings-surface-concrete",
-    "papers/quantum-observable-universe/blocks/rem-skein-mass-relation"
-  ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-aether-parameter-exists",
   "tags": [
     "brings-surface",

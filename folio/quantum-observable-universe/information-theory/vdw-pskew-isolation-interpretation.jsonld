@@ -20,7 +20,6 @@
     "papers/quantum-observable-universe/blocks/rem-im-q-vs-p-skew",
     "papers/quantum-observable-universe/blocks/thm-em-spectral-completeness",
     "papers/quantum-observable-universe/blocks/cor-gauge-coupling-uniqueness",
-    "papers/quantum-observable-universe/blocks/prop-alpha-em-categorical-trace-ratio",
     "papers/quantum-observable-universe/blocks/prop-alpha-em-habiro-bar-involution"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-vdw-pskew-isolation",

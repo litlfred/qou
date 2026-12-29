@@ -15,7 +15,6 @@
   "title": "Задача: an electron and one photon on the three-site crystal",
   "uses": [
     "papers/quantum-observable-universe/blocks/ex-electron-crystal-pressure",
-    "papers/quantum-observable-universe/blocks/def-electron-knot",
     "papers/quantum-observable-universe/blocks/def-photon",
     "papers/quantum-observable-universe/blocks/prop-photon-gauge-blind-readout",
     "papers/quantum-observable-universe/blocks/prop-crystal-photon-collision-invariant",
