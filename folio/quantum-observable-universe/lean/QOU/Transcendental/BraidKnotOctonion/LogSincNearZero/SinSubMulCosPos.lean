@@ -4,12 +4,12 @@ import QOU.Transcendental.BraidKnotOctonion.LogSincNearZero.AbsLogSincLe
 set_option backward.isDefEq.respectTransparency false
 
 /-!
-# `LogSincNearZero`, step 4 of 12: `sin_sub_mul_cos_pos`
+# `LogSincNearZero`, step 4 of 12: `sin_sub_mul_cos_pos_of_le_one`
 
 Split from `QOU.Transcendental.BraidKnotOctonion.LogSincNearZero` so that each module carries one archimedean step
 (issue #12834). The file's overview is in `LogSincNearZero.lean`.
 
-Archimedean step: T3 sin_sub_mul_cos_pos
+Archimedean step: T3 sin_sub_mul_cos_pos_of_le_one
 -/
 
 namespace QOU.Knot.FigureEightVolume
@@ -18,7 +18,7 @@ open Real
 /-! ### The derivative bound `|logSinc′ x| ≤ x` on `(0,1]` -/
 
 /-- `sin x − x·cos x > 0` on `(0,1]`.  From `u(0) = 0` and `u′ = x·sin x > 0`. -/
-theorem sin_sub_mul_cos_pos {x : ℝ} (hx : 0 < x) (hx1 : x ≤ 1) :
+theorem sin_sub_mul_cos_pos_of_le_one {x : ℝ} (hx : 0 < x) (hx1 : x ≤ 1) :
     0 < Real.sin x - x * Real.cos x := by
   have hderiv : ∀ y : ℝ, HasDerivAt (fun z : ℝ => Real.sin z - z * Real.cos z)
       (y * Real.sin y) y := by

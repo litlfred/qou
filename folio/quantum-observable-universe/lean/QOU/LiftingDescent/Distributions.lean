@@ -456,8 +456,6 @@ lemma blk_disjoint {m : ℕ} {k l : Fin m} (h : k ≠ l) (x y : ι) : blk k x �
 /-- `μ ⊠ ν` as a distribution in the variables `Fin 2 × ι`. -/
 def tensor2 (μ ν : Dist R ι) : Dist R (Fin 2 × ι) := tensor (blk 0) (blk 1) μ ν
 
-lemma FormalGroupLaw.hasSubst_F : HasSubst G.F := hasSubst_of_constantCoeff_zero G.noConst
-
 /-- **Convolution** on `Dist(G)`: `⟨μ * ν, f⟩ = ⟨μ ⊠ ν, f(F(X, Y))⟩`. -/
 def conv (μ ν : Dist R ι) : Dist R ι := pullback G.hasSubst_F (tensor2 μ ν)
 

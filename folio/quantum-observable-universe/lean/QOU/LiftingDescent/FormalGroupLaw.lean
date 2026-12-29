@@ -314,6 +314,11 @@ theorem IsLift.isComm {S : Type*} [CommRing S] {φ : R →+* S} {G : FormalGroup
   simp only [IsLift] at h
   rwa [h] at this
 
+/-- The group law is a valid substitution: its series have no constant term.
+Shared by `Distributions` (convolution) and `FormalGroupLawComul` (the comultiplication). -/
+theorem hasSubst_F (G : FormalGroupLaw R ι) : HasSubst G.F :=
+  hasSubst_of_constantCoeff_zero G.noConst
+
 end FormalGroupLaw
 end
 end FormalGroups

@@ -49,8 +49,6 @@ namespace FormalGroupLaw
 
 variable (G : FormalGroupLaw R ι)
 
-theorem hasSubst_F : HasSubst G.F := hasSubst_of_constantCoeff_zero G.noConst
-
 /-- **The comultiplication** `Δ f = f(F(X ⊗ 1, 1 ⊗ X))`, into the completed tensor product. -/
 def comul : MvPowerSeries ι R →ₐ[R] MvPowerSeries (Fin 2 × ι) R :=
   substAlgHom G.hasSubst_F
