@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T23:45:12Z",
- "generatedBy": "preview-index.yml run 52639264935",
+ "generatedAt": "2026-12-29T23:48:13Z",
+ "generatedBy": "preview-index.yml run 52639570983",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,16 +110,19 @@
  },
  "prs": [
   {
-   "number": 21624,
-   "title": "RT-3 rank 3: split eight bundled results",
+   "number": 21632,
+   "title": "Target 5 step 8: strand recoil mode and anisotropic site spread (preregistered)",
    "stage": "ready",
    "labels": [],
-   "head": "72dd65030b69106780202074e674c1eec1408245",
-   "branch": "claude/rt3-rank3-splits-2026-12-29",
-   "updatedAt": "2026-12-29T23:32:16Z",
-   "createdAt": "2026-12-29T22:03:31Z",
+   "head": "18a588f4e44c182729cd5e9de105035690f52c07",
+   "branch": "claude/project-thread-7376v6",
+   "updatedAt": "2026-12-29T23:45:30Z",
+   "createdAt": "2026-12-29T22:41:34Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJyEJ2UuvgWAFQEchBV"
+   }
   },
   {
    "number": 21647,
@@ -154,18 +157,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
    }
-  },
-  {
-   "number": 21632,
-   "title": "Target 5 step 8: strand recoil mode and anisotropic site spread (preregistered)",
-   "stage": "draft",
-   "labels": [],
-   "head": "51e3e551ee4c74043029eb880f2b23bcdfe31f04",
-   "branch": "claude/project-thread-7376v6",
-   "updatedAt": "2026-12-29T23:20:07Z",
-   "createdAt": "2026-12-29T22:41:34Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21640,
