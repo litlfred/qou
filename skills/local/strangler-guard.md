@@ -82,7 +82,14 @@ the backstop either way.
   See `qou-lean-rules` §7e. A statement is archimedean when it uses an analytic token,
   names an analytic definition, raises to a real or complex exponent (`x ^ y` with
   y : ℝ/ℂ, `Real.rpow`, `cpow`) or takes a norm `‖·‖` (owner card 2026-12-14, "Teach the
-  audit real powers"); `x ^ n` with n : ℕ/ℤ and `|x|` stay algebraic. Debt is
+  audit real powers"); `x ^ n` with n : ℕ/ℤ and `|x|` stay algebraic. A name counts as
+  Lean resolves it (2026-12-29): bare `ball` / `sphere` under `open Metric`, `Integrable`
+  under `open MeasureTheory`, `Eventually` under `open Filter` count as their qualified
+  spelling; `closure`, `interior`, `Dense`, `Measurable`, `PartialHomeomorph` count as
+  topology or measure; and a one-letter definition (`d.D`, `(d m).γ`, `α m` inside
+  `namespace Fan`) is followed to its own body through field notation or the current and
+  opened namespaces. A structure field, a bound variable or a definition that unfolds to
+  ring arithmetic stays algebraic. Debt is
   algebraic + analytic-proof + (archimedean − 1), so a module with several archimedean
   statements still owes the split. `--selftest` runs the fixtures.
   Grown modules (owner 2026-12-11, card "Core moves, then split per
