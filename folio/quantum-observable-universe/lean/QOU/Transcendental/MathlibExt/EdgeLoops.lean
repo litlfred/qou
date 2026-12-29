@@ -34,7 +34,9 @@ theorem exists_section (h₀ : Subsingleton (K _⦋0⦌)) (x₀ : K _⦋0⦌)
   obtain ⟨w, -, hw⟩ := exists_extension φ
     (fun v => eqToHom (fg_congr (congrArg (fun v => φ (vertexPoint v)) (h₀.elim x₀ v)))) fun x => by
       obtain ⟨h, e⟩ := edge x
-      simp [edgeClass, e]
+      rw [edgeClass, e]
+      exact (congrArg (eqToHom _ ≫ ·) ((congrArg (eqToHom _ ≫ ·) (eqToHom_trans _ _)).trans
+        (eqToHom_trans _ _))).trans (eqToHom_trans _ _)
   exact ⟨w, hw⟩
 
 end SSet

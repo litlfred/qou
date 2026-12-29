@@ -28,7 +28,7 @@ theorem mixed_mul_inv_mul (e : (α → ℝ) × (β → ℂ)) : e * e⁻¹ * e = 
 /-- A non-unit of `ℝ^α × ℂ^β` is a zero divisor. -/
 theorem exists_mul_eq_zero {e : (α → ℝ) × (β → ℂ)} (h : ¬IsUnit e) :
     ∃ f : (α → ℝ) × (β → ℂ), f ≠ 0 ∧ f * e = 0 := by
-  refine ⟨1 - e * e⁻¹, fun h0 => h (isUnit_of_mul_eq_one e e⁻¹ (sub_eq_zero.mp h0).symm), ?_⟩
+  refine ⟨1 - e * e⁻¹, fun h0 => h (IsUnit.of_mul_eq_one (a := e) e⁻¹ (sub_eq_zero.mp h0).symm), ?_⟩
   rw [sub_mul, one_mul, mixed_mul_inv_mul, sub_self]
 
 /-- The form `⟪y, y⟫` on `n → ℝ^α × ℂ^β` vanishes only at `0`. -/

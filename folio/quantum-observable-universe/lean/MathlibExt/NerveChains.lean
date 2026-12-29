@@ -3,6 +3,9 @@ import Mathlib.AlgebraicTopology.SimplicialSet.Nerve
 import Mathlib.CategoryTheory.SingleObj
 import Mathlib.RepresentationTheory.Homological.GroupHomology.Functoriality
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The chains of the nerve of a group
 
@@ -31,7 +34,7 @@ theorem edge_mul (x : (nerve (SingleObj G)) _⦋n⦌) {i j l : Fin (n + 1)} (h :
 
 /-- The bar notation of a simplex. -/
 def bar (x : (nerve (SingleObj G)) _⦋n⦌) (i : Fin n) : G :=
-  edge x i.castSucc i.succ (Fin.castSucc_lt_succ i).le
+  edge x i.castSucc i.succ (Fin.castSucc_lt_succ (i := i)).le
 
 theorem edge_self (x : (nerve (SingleObj G)) _⦋n⦌) (i : Fin (n + 1)) : edge x i i le_rfl = 1 := by
   have := edge_mul x (le_refl i) (le_refl i)
@@ -50,7 +53,7 @@ theorem edge_eq_of_bar_eq {x y : (nerve (SingleObj G)) _⦋n⦌} (h : bar x = ba
     have hd : (l.castSucc : ℕ) = i + d := by
       rw [Fin.val_succ] at e; rw [Fin.coe_castSucc]; omega
     have hl : i ≤ l.castSucc := Fin.le_def.mpr (by omega)
-    rw [← edge_mul x hl (Fin.castSucc_lt_succ l).le, ← edge_mul y hl (Fin.castSucc_lt_succ l).le,
+    rw [← edge_mul x hl (Fin.castSucc_lt_succ (i := l)).le, ← edge_mul y hl (Fin.castSucc_lt_succ (i := l)).le,
       edge_eq_of_bar_eq h d i _ hl hd]
     exact congrArg _ (congrFun h l)
 
@@ -77,7 +80,7 @@ noncomputable def barEquiv (G : Type u) [Group G] (n : ℕ) :
 theorem bar_δ (x : (nerve (SingleObj G)) _⦋n + 1⦌) (i : Fin (n + 2)) (j : Fin n) :
     bar ((nerve (SingleObj G)).δ i x) j =
       edge x (i.succAbove j.castSucc) (i.succAbove j.succ)
-        ((Fin.strictMono_succAbove i).monotone (Fin.castSucc_lt_succ j).le) := rfl
+        ((Fin.strictMono_succAbove i).monotone (Fin.castSucc_lt_succ (i := j)).le) := rfl
 
 theorem edge_congr (x : (nerve (SingleObj G)) _⦋n⦌) {i j i' j' : Fin (n + 1)} (h : i ≤ j)
     (hi : i = i') (hj : j = j') : edge x i j h = edge x i' j' (hi ▸ hj ▸ h) := by
@@ -100,7 +103,7 @@ theorem bar_δ_succ (x : (nerve (SingleObj G)) _⦋n + 1⦌) (i : Fin (n + 1)) :
   · rw [Fin.contractNth_apply_of_eq _ _ _ _ h, bar, bar]
     refine (edge_congr x _ (Fin.succAbove_of_castSucc_lt _ _ (by simp [Fin.lt_def]; omega))
       (Fin.succAbove_of_le_castSucc _ _ (by simp [Fin.le_def]; omega))).trans ?_
-    exact (edge_mul x (Fin.castSucc_lt_succ _).le (Fin.castSucc_lt_succ j.succ).le).symm
+    exact (edge_mul x (Fin.castSucc_lt_succ (i := _)).le (Fin.castSucc_lt_succ (i := j.succ)).le).symm
   · rw [Fin.contractNth_apply_of_gt _ _ _ _ h]
     exact edge_congr x _ (Fin.succAbove_of_le_castSucc _ _ (by simp [Fin.le_def]; omega))
       (Fin.succAbove_of_le_castSucc _ _ (by simp [Fin.le_def]; omega))
@@ -140,7 +143,7 @@ variable {k : Type u} [CommRing k] {G H : Type u} [Group G] [Group H]
 
 /-- The map of trivial representations over a homomorphism. -/
 noncomputable abbrev trivialMap (k : Type u) [CommRing k] (f : G →* H) :
-    Rep.trivial k G k ⟶ (Action.res _ f).obj (Rep.trivial k H k) := 𝟙 _
+    Rep.trivial k G k ⟶ (Rep.res f (Rep.trivial k H k)) := 𝟙 _
 
 theorem nerveIso_naturality (f : G →* H) :
     (SSet.chains k).map (nerveMap (SingleObj.mapHom G H f)) ≫ (nerveIso k H).hom =

@@ -124,19 +124,19 @@ theorem Model.eval_row (M : Model s v m ψ) {E : T s v δ}
     (hd : letI := Letters.braided (good hδ); letI := Letters.rigid (good hδ);
       letI := Letters.ribbon (good hδ); dimR E = δ • 𝟙 _) (n : ℕ) :
     letI := Letters.braided (good hδ)
-    (∏ i ∈ Finset.range n, cc (svar k : Laurent k) (i + 1)) * M.eval hδ (hh R (rowM hE H) n) =
+    (∏ i ∈ Finset.range n, cc (svar k : Laurent k) (i + 1)) * M.eval hδ (End.of (hh R (rowM hE H) n)) =
       ∏ i ∈ Finset.range n, (ψ δ + svar k * (((svar k) ^ (2 * m))⁻¹ : (Laurent k)ˣ) *
         cc (svar k : Laurent k) i) := by
   letI := Letters.braided (good hδ); letI := Letters.rigid (good hδ); letI := Letters.ribbon (good hδ)
   obtain ⟨T⟩ := Tower.ofPos hE hH
   have h1 := trR_row_prod (rowM_zero hE) T ht hd n
-  have h2 : plane R (OS.T s v δ) (hh R (rowM hE H) n) = trR (rowM hE H n) := plane_clos _
-  have h4 := M.eval_smul hδ (∏ i ∈ Finset.range n, cc (s : R) (i + 1)) (hh R (rowM hE H) n)
+  have h2 : plane R (OS.T s v δ) (End.of (hh R (rowM hE H) n)) = End.of (trR (rowM hE H n)) := plane_clos _
+  have h4 := M.eval_smul hδ (∏ i ∈ Finset.range n, cc (s : R) (i + 1)) (End.of (hh R (rowM hE H) n))
   rw [map_prod] at h4
   simp only [map_cc, M.hs] at h4
-  have h5 : plane R (OS.T s v δ) ((∏ i ∈ Finset.range n, cc (s : R) (i + 1)) • hh R (rowM hE H) n) =
+  have h5 : plane R (OS.T s v δ) ((∏ i ∈ Finset.range n, cc (s : R) (i + 1)) • End.of (hh R (rowM hE H) n)) =
       plane R (OS.T s v δ) ((∏ i ∈ Finset.range n, (δ + s * ((v⁻¹ : Rˣ) : R) * cc (s : R) i)) • 1) := by
-    rw [map_smul, map_smul, map_one, h2]; exact h1
+    rw [map_smul, map_smul, map_one, h2]; exact End.ext h1
   have h6 := M.eval_smul hδ (∏ i ∈ Finset.range n, (δ + s * ((v⁻¹ : Rˣ) : R) * cc (s : R) i)) 1
   rw [map_one, mul_one, map_prod] at h6
   simp only [map_add, map_mul, map_cc, M.hs, M.hv'] at h6
@@ -152,8 +152,8 @@ theorem Model.eval_A (M : Model s v m ψ) (lam mu : YoungDiagram) (k' l : ℕ)
   letI := Letters.braided (good hδ); letI := Letters.rigid (good hδ); letI := Letters.ribbon (good hδ)
   have hc := M.eval_row hδ hH (skein_E (good hδ)) (twist_E (good hδ)) (dim_E (good hδ))
   have hc' := M.eval_row hδ hH (skein_F (good hδ)) (Letters.th_single (good hδ) false) (dim_F (good hδ))
-  have he : (fun n => M.eval hδ (hh R (rowM (skein_F (good hδ)) H) n)) =
-      fun n => M.eval hδ (hh R (rowM (skein_E (good hδ)) H) n) :=
+  have he : (fun n => M.eval hδ (End.of (hh R (rowM (skein_F (good hδ)) H) n))) =
+      fun n => M.eval hδ (End.of (hh R (rowM (skein_E (good hδ)) H) n)) :=
     funext fun n => (unit_cc n).mul_left_cancel ((hc' n).trans (hc n).symm)
   obtain ⟨g, hg, hg'⟩ := plane_value (2 * m) (M.hd hδ) hc
   obtain ⟨E, x, a, ha, hx⟩ := index_leading lam mu k' l (2 * m) hm hg hg'

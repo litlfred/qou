@@ -101,13 +101,11 @@ theorem logU_mul_comm {x y : R} (hn : IsNilpotent x) (hm : IsNilpotent y) :
     have h1 : g * w = g₁ := by linear_combination (-(g * w)) * ha' + g₁ * hc'
     have h2 : g * v = g₂ := by linear_combination (-(g * v)) * hb' + g₂ * hc'
     linear_combination derivative v * h1 + derivative w * h2
-  haveI : NoZeroSMulDivisors ℕ R := ⟨fun {m r} h => by
-    by_contra hcon
-    rw [not_or] at hcon
-    have h3 : (m : ℚ) • r = 0 := by rw [Algebra.smul_def, map_natCast, ← nsmul_eq_mul, h]
-    refine hcon.2 ?_
-    rw [← one_smul ℚ r, ← inv_mul_cancel₀ (Nat.cast_ne_zero.2 hcon.1 : (m : ℚ) ≠ 0), mul_smul, h3,
-      smul_zero]⟩
+  have : HasUniqueDiv R := ⟨fun m hm a b h => by
+    have h3 : (m : ℚ) • a = (m : ℚ) • b := by
+      simpa only [Algebra.smul_def, map_natCast, ← nsmul_eq_mul] using h
+    rw [← one_smul ℚ a, ← one_smul ℚ b, ← inv_mul_cancel₀ (Nat.cast_ne_zero.2 hm : (m : ℚ) ≠ 0),
+      mul_smul, mul_smul, h3]⟩
   have hc0 := natDegree_eq_zero_of_derivative_eq_zero hL
   obtain ⟨r, hr⟩ := natDegree_eq_zero.1 hc0
   have e : ∀ t : R, eval t L = logU k ((1 + t * x) * (1 + t * y)) - logU k (1 + t * x) -
@@ -129,9 +127,10 @@ theorem logU_mul {A : Type*} [Ring A] [Algebra ℚ A] {u v : A} (h : Commute u v
     (hu : IsNilpotent (u - 1)) (hv : IsNilpotent (v - 1)) :
     ∃ N, ∀ k, N ≤ k → logU k (u * v) = logU k u + logU k v := by
   let S : Subalgebra ℚ A := Algebra.adjoin ℚ {u, v}
-  letI : CommRing S := Algebra.adjoinCommRingOfComm ℚ (by
-    rintro a (rfl | rfl) b (rfl | rfl)
-    exacts [rfl, h.eq, h.symm.eq, rfl])
+  have hS : IsMulCommutative S := Algebra.isMulCommutative_adjoin ℚ (by
+    rintro a (rfl | rfl) b (rfl | rfl) _
+    exacts [.refl _, h, h.symm, .refl _])
+  let _ : CommRing S := { (inferInstance : Ring S) with mul_comm := hS.is_comm.comm }
   have hSu : u ∈ S := Algebra.subset_adjoin (Or.inl rfl)
   have hSv : v ∈ S := Algebra.subset_adjoin (Or.inr rfl)
   have nil : ∀ x : S, IsNilpotent (x : A) → IsNilpotent x := fun x ⟨n, hn⟩ =>

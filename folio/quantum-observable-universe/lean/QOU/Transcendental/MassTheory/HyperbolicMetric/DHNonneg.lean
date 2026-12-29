@@ -29,7 +29,7 @@ open MeasureTheory Set
 open scoped ENNReal
 
 /-- The distance is nonnegative — automatic in `ℝ≥0∞`, recorded for readers. -/
-theorem dH_nonneg (x y : E) : 0 ≤ dH x y := zero_le _
+theorem dH_nonneg (x y : E) : 0 ≤ dH x y := zero_le ..
 
 
 end QOU.Archimedean.HyperbolicMetric

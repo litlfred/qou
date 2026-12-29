@@ -213,7 +213,7 @@ theorem exists_moved : ∃ δ > 0, ∀ g : S.V → Fin 3 → ℝ, (∀ v, ‖g v
   refine EdgeSystem.deltaEquiv_of_straight (fun x (q : {q : S.T × Fin 3 // S.Bd q.1 q.2}) => G x (S.tri q.1.1 q.1.2))
     (fun x q => G x (S.tri q.1.1 (q.1.2 + 1))) (fun q => ⟨_, _, fun x => rfl⟩) (fun q => ⟨_, _, fun x => rfl⟩)
     (fun x => S.edgeSystem (good _ (hG x))) ?_ ?_
-  · dsimp only
+  · (try dsimp only)
     rw [G0]
     ext e
     rw [S.boundary]
@@ -222,7 +222,7 @@ theorem exists_moved : ∃ δ > 0, ∀ g : S.V → Fin 3 → ℝ, (∀ v, ‖g v
       exact ⟨⟨(T, k), fun T' l h' => h T' l (Prod.ext h'.1 h'.2)⟩, rfl⟩
     · rintro ⟨⟨⟨T, k⟩, h⟩, rfl⟩
       exact ⟨T, k, rfl, fun T' l e => h T' l ⟨congrArg Prod.fst e, congrArg Prod.snd e⟩⟩
-  · dsimp only; rw [G1]; exact hL'
+  · (try dsimp only); rw [G1]; exact hL'
 
 /-- **Every connected Seifert surface with boundary can be moved to general position.** -/
 theorem exists_generic (hc : S.Connected) (hL : L.dedges.Nonempty) : ∃ (L' : PolygonalLink ℝ (Fin 3 → ℝ)) (S' : SeifertSurface L'),

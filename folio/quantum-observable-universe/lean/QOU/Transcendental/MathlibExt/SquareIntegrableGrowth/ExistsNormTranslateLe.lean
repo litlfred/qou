@@ -47,7 +47,7 @@ theorem exists_norm_translate_le {S : Set Aˣ} {H : S → ℝ} (hH : ∀ g, 1 �
       simp only [translate, star_one]
       have h₄ (y : Herm A) : sandwich (1 : A) 1 y = y := by
         have h := congrArg (fun L : Herm A →L[ℝ] Herm A => L y) (sandwich_one_eq (A := A))
-        simpa only [star_one] using h
+        simpa only [star_one] using h.trans (ContinuousLinearMap.one_apply y)
       simp only [h₄]
     rw [h₃]
     refine (ContinuousAlternatingMap.le_opNorm _ _).trans

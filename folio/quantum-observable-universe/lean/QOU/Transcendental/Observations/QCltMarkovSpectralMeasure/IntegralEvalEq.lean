@@ -27,7 +27,7 @@ theorem integral_eval_eq (μ : Measure ℝ) (hint : ∀ k : ℕ, Integrable (fun
     Integrable (fun x => f.eval x) μ ∧ ∫ x, f.eval x ∂μ = φ (aeval s f) := by
   induction f using Polynomial.induction_on' with
   | add p q hp hq =>
-    refine ⟨by simpa [eval_add] using hp.1.add hq.1, ?_⟩
+    refine ⟨by simpa [eval_add, Pi.add_def] using hp.1.add hq.1, ?_⟩
     simp only [eval_add, map_add]
     rw [integral_add hp.1 hq.1, hp.2, hq.2]
   | monomial k a =>

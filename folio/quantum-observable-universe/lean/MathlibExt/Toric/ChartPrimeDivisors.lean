@@ -45,81 +45,83 @@ theorem character_pow (m : M) (n : ℕ) : character k m ^ n = character k (n •
 
 omit [DecidableEq M] in
 theorem isUnit_character (m : M) : IsUnit (character k m) :=
-  isUnit_of_mul_eq_one _ (character k (-m)) (by rw [character_mul, add_neg_cancel, character_zero])
+  IsUnit.of_mul_eq_one (a := _) (character k (-m)) (by rw [character_mul, add_neg_cancel, character_zero])
 
 /-- The exponents of a product are sums of exponents. -/
 theorem exists_add_of_mem_support_mul {f g : AddMonoidAlgebra k M} {m : M}
-    (h : m ∈ (f * g).support) : ∃ a ∈ f.support, ∃ b ∈ g.support, a + b = m := by
-  exact Finset.mem_add.1 (support_mul f g h)
+    (h : m ∈ (f * g).coeff.support) : ∃ a ∈ f.coeff.support, ∃ b ∈ g.coeff.support, a + b = m := by
+  exact Finset.mem_add.1 (support_coeff_mul_subset f g h)
 
 omit [AddCommGroup M] [DecidableEq M] in
 theorem mem_support_character [Nontrivial k] {m n : M} :
-    m ∈ (character k n).support ↔ m = n := by
+    m ∈ (character k n).coeff.support ↔ m = n := by
   simp [character, Finsupp.support_single_ne_zero]
 
 omit [AddCommGroup M] [DecidableEq M] in
-theorem eq_of_mem_support_character {m n : M} (h : m ∈ (character k n).support) : m = n := by
+theorem eq_of_mem_support_character {m n : M} (h : m ∈ (character k n).coeff.support) : m = n := by
   simpa using Finsupp.support_single_subset h
 
 theorem exists_of_mem_support_mul_character {f : AddMonoidAlgebra k M} {n m : M}
-    (h : m ∈ (f * character k n).support) : ∃ a ∈ f.support, a + n = m := by
+    (h : m ∈ (f * character k n).coeff.support) : ∃ a ∈ f.coeff.support, a + n = m := by
   obtain ⟨a, ha, b, hb, e⟩ := exists_add_of_mem_support_mul h
   exact ⟨a, ha, by rw [← e, eq_of_mem_support_character hb]⟩
 
 omit [DecidableEq M] in
-theorem mem_support_mul_character {f : AddMonoidAlgebra k M} {n a : M} (h : a ∈ f.support) :
-    a + n ∈ (f * character k n).support := by
+theorem mem_support_mul_character {f : AddMonoidAlgebra k M} {n a : M} (h : a ∈ f.coeff.support) :
+    a + n ∈ (f * character k n).coeff.support := by
   rw [Finsupp.mem_support_iff] at h ⊢
-  rwa [character, mul_single_apply_aux (m₁ := a + n) (m₂ := a) (fun b _ => by simp), mul_one]
+  rwa [character, coeff_mul_single_eq_coeff_mul (m₁ := a + n) a (fun b _ => by simp), mul_one]
 
 /-- The least values of a functional on the exponents add up in a product. -/
 theorem exists_min_mul [IsDomain (AddMonoidAlgebra k M)] (v : M →+ ℤ) {f g : AddMonoidAlgebra k M}
-    {d e : ℤ} (hf : ∀ m ∈ f.support, d ≤ v m) (hg : ∀ m ∈ g.support, e ≤ v m)
-    (hf' : ∃ m ∈ f.support, v m = d) (hg' : ∃ m ∈ g.support, v m = e) :
-    ∃ m ∈ (f * g).support, v m = d + e := by
-  let f₀ : AddMonoidAlgebra k M := Finsupp.filter (fun m => v m = d) f
-  let f₁ : AddMonoidAlgebra k M := Finsupp.filter (fun m => ¬ v m = d) f
-  let g₀ : AddMonoidAlgebra k M := Finsupp.filter (fun m => v m = e) g
-  let g₁ : AddMonoidAlgebra k M := Finsupp.filter (fun m => ¬ v m = e) g
-  have ef : f₀ + f₁ = f := Finsupp.filter_pos_add_filter_neg f _
-  have eg : g₀ + g₁ = g := Finsupp.filter_pos_add_filter_neg g _
-  have s0 : ∀ m ∈ f₀.support, v m = d := fun m hm => by
-    rw [Finsupp.support_filter, mem_filter] at hm; exact hm.2
-  have s1 : ∀ m ∈ f₁.support, d < v m := fun m hm => by
-    rw [Finsupp.support_filter, mem_filter] at hm
+    {d e : ℤ} (hf : ∀ m ∈ f.coeff.support, d ≤ v m) (hg : ∀ m ∈ g.coeff.support, e ≤ v m)
+    (hf' : ∃ m ∈ f.coeff.support, v m = d) (hg' : ∃ m ∈ g.coeff.support, v m = e) :
+    ∃ m ∈ (f * g).coeff.support, v m = d + e := by
+  let f₀ : AddMonoidAlgebra k M := ofCoeff (Finsupp.filter (fun m => v m = d) f.coeff)
+  let f₁ : AddMonoidAlgebra k M := ofCoeff (Finsupp.filter (fun m => ¬ v m = d) f.coeff)
+  let g₀ : AddMonoidAlgebra k M := ofCoeff (Finsupp.filter (fun m => v m = e) g.coeff)
+  let g₁ : AddMonoidAlgebra k M := ofCoeff (Finsupp.filter (fun m => ¬ v m = e) g.coeff)
+  have ef : f₀ + f₁ = f :=
+    AddMonoidAlgebra.ext (Finsupp.filter_pos_add_filter_neg f.coeff _)
+  have eg : g₀ + g₁ = g :=
+    AddMonoidAlgebra.ext (Finsupp.filter_pos_add_filter_neg g.coeff _)
+  have s0 : ∀ m ∈ f₀.coeff.support, v m = d := fun m hm => by
+    rw [coeff_ofCoeff, Finsupp.support_filter, mem_filter] at hm; exact hm.2
+  have s1 : ∀ m ∈ f₁.coeff.support, d < v m := fun m hm => by
+    rw [coeff_ofCoeff, Finsupp.support_filter, mem_filter] at hm
     exact lt_of_le_of_ne (hf m hm.1) (Ne.symm hm.2)
-  have t0 : ∀ m ∈ g₀.support, v m = e := fun m hm => by
-    rw [Finsupp.support_filter, mem_filter] at hm; exact hm.2
-  have t1 : ∀ m ∈ g₁.support, e < v m := fun m hm => by
-    rw [Finsupp.support_filter, mem_filter] at hm
+  have t0 : ∀ m ∈ g₀.coeff.support, v m = e := fun m hm => by
+    rw [coeff_ofCoeff, Finsupp.support_filter, mem_filter] at hm; exact hm.2
+  have t1 : ∀ m ∈ g₁.coeff.support, e < v m := fun m hm => by
+    rw [coeff_ofCoeff, Finsupp.support_filter, mem_filter] at hm
     exact lt_of_le_of_ne (hg m hm.1) (Ne.symm hm.2)
   have nf : f₀ ≠ 0 := by
     obtain ⟨m, hm, h⟩ := hf'
-    exact Finsupp.support_nonempty_iff.1
-      ⟨m, by rw [Finsupp.support_filter, mem_filter]; exact ⟨hm, h⟩⟩
+    refine coeff_eq_zero.not.1 <| Finsupp.support_nonempty_iff.1
+      ⟨m, by rw [coeff_ofCoeff, Finsupp.support_filter, mem_filter]; exact ⟨hm, h⟩⟩
   have ng : g₀ ≠ 0 := by
     obtain ⟨m, hm, h⟩ := hg'
-    exact Finsupp.support_nonempty_iff.1
-      ⟨m, by rw [Finsupp.support_filter, mem_filter]; exact ⟨hm, h⟩⟩
+    refine coeff_eq_zero.not.1 <| Finsupp.support_nonempty_iff.1
+      ⟨m, by rw [coeff_ofCoeff, Finsupp.support_filter, mem_filter]; exact ⟨hm, h⟩⟩
   have nfg : f₀ * g₀ ≠ 0 := mul_ne_zero nf ng
-  obtain ⟨m, hm⟩ := Finsupp.support_nonempty_iff.2 nfg
+  obtain ⟨m, hm⟩ := Finsupp.support_nonempty_iff.2 (coeff_eq_zero.not.2 nfg)
   have hv : v m = d + e := by
     obtain ⟨a, ha, b, hb, rfl⟩ := exists_add_of_mem_support_mul hm
     rw [map_add, s0 a ha, t0 b hb]
   refine ⟨m, ?_, hv⟩
-  have z1 : (f₀ * g₁ : AddMonoidAlgebra k M) m = 0 := by
+  have z1 : (f₀ * g₁ : AddMonoidAlgebra k M).coeff m = 0 := by
     by_contra h
     obtain ⟨a, ha, b, hb, rfl⟩ := exists_add_of_mem_support_mul (Finsupp.mem_support_iff.2 h)
     have := s0 a ha; have := t1 b hb; rw [map_add] at hv; omega
-  have z2 : (f₁ * g : AddMonoidAlgebra k M) m = 0 := by
+  have z2 : (f₁ * g : AddMonoidAlgebra k M).coeff m = 0 := by
     by_contra h
     obtain ⟨a, ha, b, hb, rfl⟩ := exists_add_of_mem_support_mul (Finsupp.mem_support_iff.2 h)
     have := s1 a ha; have := hg b hb; rw [map_add] at hv; omega
   have ex : f * g = f₀ * g₀ + f₀ * g₁ + f₁ * g := by
     nth_rw 1 [← ef]; rw [add_mul]; nth_rw 1 [← eg]; rw [mul_add]
   rw [Finsupp.mem_support_iff] at hm ⊢
-  have : (f * g) m = (f₀ * g₀ : AddMonoidAlgebra k M) m + (f₀ * g₁ : AddMonoidAlgebra k M) m
-      + (f₁ * g : AddMonoidAlgebra k M) m := by
+  have : (f * g).coeff m = (f₀ * g₀ : AddMonoidAlgebra k M).coeff m + (f₀ * g₁ : AddMonoidAlgebra k M).coeff m
+      + (f₁ * g : AddMonoidAlgebra k M).coeff m := by
     rw [ex]; rfl
   rwa [this, z1, z2, add_zero, add_zero]
 
@@ -136,7 +138,7 @@ theorem mem_dualCone {u : ι → M →+ ℤ} {σ : Finset ι} {m : M} :
 
 /-- The Laurent polynomials with exponents in the submonoid `S`. -/
 def chart (k : Type*) [CommRing k] (S : AddSubmonoid M) : Subalgebra k (AddMonoidAlgebra k M) where
-  carrier := {f | ∀ m ∈ f.support, m ∈ S}
+  carrier := {f | ∀ m ∈ f.coeff.support, m ∈ S}
   mul_mem' := fun {f g} hf hg m hm => by
     obtain ⟨a, ha, b, hb, rfl⟩ := exists_add_of_mem_support_mul hm
     exact S.add_mem (hf a ha) (hg b hb)
@@ -148,7 +150,7 @@ def chart (k : Type*) [CommRing k] (S : AddSubmonoid M) : Subalgebra k (AddMonoi
     exact this ▸ S.zero_mem
 
 theorem mem_chart {S : AddSubmonoid M} {f : AddMonoidAlgebra k M} :
-    f ∈ chart k S ↔ ∀ m ∈ f.support, m ∈ S := Iff.rfl
+    f ∈ chart k S ↔ ∀ m ∈ f.coeff.support, m ∈ S := Iff.rfl
 
 theorem character_mem_chart {S : AddSubmonoid M} {m : M} (h : m ∈ S) : character k m ∈ chart k S :=
   fun _ hn => eq_of_mem_support_character hn ▸ h
@@ -206,7 +208,7 @@ theorem IsCone.exists_pos (h : IsCone u σ) : ∃ w, ∀ ρ ∈ σ, 0 < u ρ w :
 the ray `ρ`. -/
 def rayIdeal (k : Type*) [CommRing k] (u : ι → M →+ ℤ) (σ : Finset ι) {ρ : ι} (hρ : ρ ∈ σ) :
     Ideal (chart k (dualCone u σ)) where
-  carrier := {f | ∀ m ∈ (f : AddMonoidAlgebra k M).support, 0 < u ρ m}
+  carrier := {f | ∀ m ∈ (f : AddMonoidAlgebra k M).coeff.support, 0 < u ρ m}
   zero_mem' := fun m hm => by simp at hm
   add_mem' := fun {f g} hf hg m hm => by
     rcases Finset.mem_union.1 (Finsupp.support_add hm) with h | h
@@ -218,7 +220,7 @@ def rayIdeal (k : Type*) [CommRing k] (u : ι → M →+ ℤ) (σ : Finset ι) {
 
 omit [DecidableEq ι] in
 theorem mem_rayIdeal {ρ : ι} (hρ : ρ ∈ σ) {f : chart k (dualCone u σ)} :
-    f ∈ rayIdeal k u σ hρ ↔ ∀ m ∈ (f : AddMonoidAlgebra k M).support, 0 < u ρ m := Iff.rfl
+    f ∈ rayIdeal k u σ hρ ↔ ∀ m ∈ (f : AddMonoidAlgebra k M).coeff.support, 0 < u ρ m := Iff.rfl
 
 /-- The character of an exponent of the chart, as a function on the chart. -/
 noncomputable def chartCharacter (k : Type*) [CommRing k] {S : AddSubmonoid M} (m : S) :
@@ -232,7 +234,7 @@ theorem chartCharacter_mem_rayIdeal [Nontrivial k] {ρ : ι} (hρ : ρ ∈ σ) (
 
 omit [DecidableEq ι] in
 theorem not_mem_rayIdeal {ρ : ι} (hρ : ρ ∈ σ) {f : chart k (dualCone u σ)} :
-    f ∉ rayIdeal k u σ hρ ↔ ∃ m ∈ (f : AddMonoidAlgebra k M).support, u ρ m = 0 := by
+    f ∉ rayIdeal k u σ hρ ↔ ∃ m ∈ (f : AddMonoidAlgebra k M).coeff.support, u ρ m = 0 := by
   rw [mem_rayIdeal]
   push_neg
   exact exists_congr fun m => and_congr_right fun hm => ⟨fun h => le_antisymm h (f.2 m hm ρ hρ),
@@ -260,14 +262,14 @@ theorem isParameter_rayIdeal (hσ : IsCone u σ) {ρ : ι} (hρ : ρ ∈ σ) {e 
     (he : u ρ e = 1) : IsParameter (rayIdeal k u σ hρ) (chartCharacter k e) := by
   refine ⟨(chartCharacter_mem_rayIdeal hρ e).2 (by omega), fun h => ?_, fun a ha => ?_⟩
   · exact (isUnit_character (k := k) (e : M)).ne_zero (congrArg Subtype.val h)
-  have hne : (a : AddMonoidAlgebra k M).support.Nonempty :=
-    Finsupp.support_nonempty_iff.2 fun h => ha (Subtype.ext h)
+  have hne : (a : AddMonoidAlgebra k M).coeff.support.Nonempty :=
+    Finsupp.support_nonempty_iff.2 fun h => ha (Subtype.ext (AddMonoidAlgebra.ext h))
   obtain ⟨m₀, hm₀, hmin⟩ := exists_min_image _ (u ρ) hne
   obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le (a.2 m₀ hm₀ ρ hρ)
   obtain ⟨w, hw, hw'⟩ := hσ.face ρ hρ
   obtain ⟨N, hN⟩ := exists_shift u (σ.erase ρ)
     (fun τ hτ => hw' τ (mem_of_mem_erase hτ) (ne_of_mem_erase hτ))
-    ((a : AddMonoidAlgebra k M).support.image (· - n • (e : M)))
+    ((a : AddMonoidAlgebra k M).coeff.support.image (· - n • (e : M)))
   have hwS : N • w ∈ dualCone u σ := by
     refine AddSubmonoid.nsmul_mem _ (mem_dualCone.2 fun τ hτ => ?_) N
     by_cases h : τ = ρ
@@ -360,14 +362,14 @@ theorem eq_rayIdeal_or (hσ : IsCone u σ) (P : Ideal (chart k (dualCone u σ)))
       have h2 := isParameter_rayIdeal (k := k) hσ hρ (e := ⟨e, he⟩) h1
       exact fun h => h2.ne_zero (by simpa [h] using h2.mem)
     · intro f hf
-      have key : f = ∑ m ∈ (f : AddMonoidAlgebra k M).support.attach,
-          algebraMap k _ ((f : AddMonoidAlgebra k M) m)
+      have key : f = ∑ m ∈ (f : AddMonoidAlgebra k M).coeff.support.attach,
+          algebraMap k _ ((f : AddMonoidAlgebra k M).coeff m)
             * chartCharacter k (⟨m, f.2 m m.2⟩ : dualCone u σ) := by
         apply Subtype.ext
         rw [AddSubmonoidClass.coe_finset_sum]
         refine Eq.trans ?_ (sum_attach _ fun m =>
-          algebraMap k (AddMonoidAlgebra k M) ((f : AddMonoidAlgebra k M) m) * character k m).symm
-        conv_lhs => rw [← Finsupp.sum_single (f : AddMonoidAlgebra k M)]
+          algebraMap k (AddMonoidAlgebra k M) ((f : AddMonoidAlgebra k M).coeff m) * character k m).symm
+        conv_lhs => rw [← sum_coeff_single (f : AddMonoidAlgebra k M)]
         refine sum_congr rfl fun m _ => ?_
         change _ = (single 0 _ : AddMonoidAlgebra k M) * single m 1
         rw [single_mul_single, zero_add, mul_one]; rfl
@@ -379,7 +381,7 @@ theorem eq_rayIdeal_or (hσ : IsCone u σ) (P : Ideal (chart k (dualCone u σ)))
 /-! ## Prime divisors that meet the torus -/
 
 /-- The prime of the chart that a Laurent polynomial cuts out on the torus. -/
-def torusIdeal (S : AddSubmonoid M) (p : AddMonoidAlgebra k M) : Ideal (chart k S) :=
+noncomputable def torusIdeal (S : AddSubmonoid M) (p : AddMonoidAlgebra k M) : Ideal (chart k S) :=
   (Ideal.span {p}).comap (chart k S).val
 
 omit [IsDomain k] [Module.Free ℤ M] in
@@ -390,7 +392,7 @@ omit [DecidableEq ι] [IsDomain k] [Module.Free ℤ M] in
 /-- Every Laurent polynomial times a character is a function on the chart. -/
 theorem exists_mul_character_mem {w : M} (hw : ∀ ρ ∈ σ, 0 < u ρ w) (f : AddMonoidAlgebra k M) :
     ∃ N : ℕ, f * character k (N • w) ∈ chart k (dualCone u σ) := by
-  obtain ⟨N, hN⟩ := exists_shift u σ hw f.support
+  obtain ⟨N, hN⟩ := exists_shift u σ hw f.coeff.support
   refine ⟨N, fun m hm => ?_⟩
   obtain ⟨a, ha, rfl⟩ := exists_of_mem_support_mul_character hm
   exact hN a ha

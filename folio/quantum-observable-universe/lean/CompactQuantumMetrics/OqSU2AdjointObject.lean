@@ -82,16 +82,16 @@ theorem coefInv_fund (i j : Fin 2) : coefInv s (uS s i j) =
   simp only [pbwBasis_apply] at h
   fin_cases i <;> fin_cases j
   · refine .trans (congrArg (coefInv s) ?_) ((h (1, 0, 0)).trans ?_)
-    · simp [pbwMono, monoA, monoY, uS, fund]
+    · simp [pbwMono, monoA, monoY, uS, fund]; rfl
     · simp
   · refine .trans (congrArg (coefInv s) ?_) ((h (0, 1, 0)).trans ?_)
-    · simp [pbwMono, monoA, monoY, uS, fund]
+    · simp [pbwMono, monoA, monoY, uS, fund]; rfl
     · simp
   · refine .trans (congrArg (coefInv s) ?_) ((h (0, 0, 1)).trans ?_)
-    · simp [pbwMono, monoA, monoY, uS, fund]
+    · simp [pbwMono, monoA, monoY, uS, fund]; rfl
     · simp
   · refine .trans (congrArg (coefInv s) ?_) ((h (-1, 0, 0)).trans ?_)
-    · simp [pbwMono, monoD, monoY, uS, fund]
+    · simp [pbwMono, monoD, monoY, uS, fund]; rfl
     · simp
 
 theorem coefInv_coefL : coefInv s ∘ₗ coefL s = .id := ext_bv₂ fun i j => by

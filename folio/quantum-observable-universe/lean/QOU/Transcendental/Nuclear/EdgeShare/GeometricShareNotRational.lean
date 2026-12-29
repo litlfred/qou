@@ -1,4 +1,4 @@
-import Mathlib.RingTheory.Real.Irrational
+import Mathlib.NumberTheory.Real.Irrational
 import QOU.Transcendental.Nuclear.EdgeShare.ExponentIntegrality
 
 /-!

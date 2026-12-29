@@ -1,4 +1,6 @@
 import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
+
 
 /-!
 # Quasitriangular algebras satisfy the Yang–Baxter equation
@@ -89,7 +91,7 @@ theorem yang_baxter {Δ : A →ₐ[K] A ⊗[K] A} {R : A ⊗[K] A} (h : IsQuasit
         map (Algebra.TensorProduct.comm K A A).toAlgHom (AlgHom.id K A)
           (map Δ (AlgHom.id K A) y) := fun y => by
     induction y using TensorProduct.induction_on with
-    | zero => simp
+    | zero => (try simp)
     | tmul a b => simp
     | add x y hx hy => rw [map_add, map_add, map_add, hx, hy]
   rw [mul_assoc, ← h.comul_left, r12_mul_map_comul h.conj, hc, h.comul_left, map_mul,

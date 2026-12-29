@@ -34,6 +34,6 @@ theorem bijOn_toIcoMod (hP : Function.Periodic P p) (hp : 0 < p) (a b : α) :
 theorem ncard_Ico (hP : Function.Periodic P p) (hp : 0 < p) (a b : α) :
     {t | t ∈ Ico a (a + p) ∧ P t}.ncard = {t | t ∈ Ico b (b + p) ∧ P t}.ncard :=
   have h := hP.bijOn_toIcoMod hp a b
-  h.image_eq ▸ (ncard_image_of_injOn h.injOn).symm
+  h.image_eq ▸ (Set.InjOn.ncard_image h.injOn).symm
 
 end Function.Periodic

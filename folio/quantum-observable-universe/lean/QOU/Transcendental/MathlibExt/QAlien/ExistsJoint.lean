@@ -91,7 +91,9 @@ theorem exists_joint_summation {q : ℂ} (hq : 1 < ‖q‖) {Θ : ℂ → ℂ}
         have h1 : Joint D fun c _ => σ.w c⁻¹ := Joint.w σ (Joint.ofLeft
           (differentiableOn_id.inv fun c hc h => h0 (h ▸ hc))) fun c hc _ _ h =>
             h0 (inv_eq_zero.1 h ▸ hc)
-        exact ((h1.comp hB).comp (Joint.ofLeft (differentiableOn_const G'))).clm (-degL σ δ)
+        let L : (A.E →L[ℂ] A.E) →L[ℂ] degSub σ δ := -degL σ δ
+        exact Joint.clm (F := degSub σ δ) L
+          ((h1.comp hB).comp (Joint.ofLeft (differentiableOn_const G')))
       obtain ⟨D', hD', hDo', hcD', h0', p₁, Z, hp₁, hZ, hZe, hpr₁, hpe₁⟩ :=
         exists_joint_solution hq M hδ.ne' hc₀ hDo hcD hV
       have hZup : ∀ c z, Up σ σ δ (Z c z).1 := fun c z => by

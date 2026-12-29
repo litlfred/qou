@@ -2,8 +2,12 @@ import BraidKnotOctonion.QuantumPairHighest
 import BraidKnotOctonion.QuantumPairNorm
 import MathlibExt.ContravariantForm
 import Mathlib.Algebra.Order.Antidiag.Pi
+import Mathlib.RingTheory.PowerSeries.Exp
 import Mathlib.RingTheory.PowerSeries.Inverse
 import Mathlib.RingTheory.PowerSeries.WellKnown
+
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The tensor product of two quantum symmetric powers is a direct sum of highest weight modules
@@ -78,25 +82,38 @@ theorem lowSpan_weight {ν : Fin (n + 1) → ℕ} {v : Fock R n ⊗[R] Fock R n}
     rw [List.map_cons, List.prod_cons, Module.End.mul_apply]
     exact colActF_wtSpace (by omega) h
 
+/-- One step for `E` and `F` that commute up to a scalar on `w`. -/
+theorem map_map_mem_of_sub_eq_smul {M : Type*} [AddCommGroup M] [Module R M] {E F : Module.End R M} {V : Submodule R M}
+    (hF : V ≤ V.comap F) {w : M} {c : R} (e : E (F w) - F (E w) = c • w) (hw : w ∈ V)
+    (ih : E w ∈ V) : E (F w) ∈ V := by
+  rw [sub_eq_iff_eq_add.1 e]
+  exact V.add_mem (V.smul_mem c hw) (hF ih)
+
+/-- One step for `E` and `F` that commute. -/
+theorem map_map_mem_of_commute {M : Type*} [AddCommGroup M] [Module R M] {E F : Module.End R M} {V : Submodule R M}
+    (hF : V ≤ V.comap F) {w : M} (e : E * F = F * E) (ih : E w ∈ V) : E (F w) ∈ V := by
+  rw [← Module.End.mul_apply, e]
+  exact hF ih
+
 theorem lowSpan_E (hq : q * qi = 1) {ν : Fin (n + 1) → ℕ} {v : Fock R n ⊗[R] Fock R n}
     (hv : v ∈ wtSpace R ν) (hE : ∀ p, p + 1 < n + 1 → colActE q qi n p v = 0) (p : Fin n) :
     ∀ L : List (Fin n),
-      colActE q qi n p ((L.map fun p : Fin n => colActF q qi n p).prod v) ∈ lowSpan q qi n v
-  | [] => by
+      colActE q qi n p ((L.map fun p : Fin n => colActF q qi n p).prod v) ∈ lowSpan q qi n v := by
+  intro L
+  induction L with
+  | nil =>
     rw [List.map_nil, List.prod_nil, Module.End.one_apply, hE p (by omega)]
     exact Submodule.zero_mem _
-  | r :: L => by
-    have ih := lowSpan_E hq hv hE p L
+  | cons r L ih =>
     obtain ⟨ν', h⟩ := lowSpan_weight (q := q) (qi := qi) hv L
     rw [List.map_cons, List.prod_cons, Module.End.mul_apply]
     by_cases hpr : p = r
     · subst hpr
-      rw [sub_eq_iff_eq_add.1 (commutator_weight hq (by omega) h)]
-      exact Submodule.add_mem _ (Submodule.smul_mem _ _ (Submodule.subset_span ⟨L, rfl⟩))
-        (lowSpan_F v p ih)
-    · rw [← Module.End.mul_apply, colActE_colActF_of_ne hq (by omega) (by omega)
-        fun h => hpr (Fin.ext h), Module.End.mul_apply]
-      exact lowSpan_F v r ih
+      exact map_map_mem_of_sub_eq_smul (lowSpan_F v p)
+        (commutator_weight hq (Nat.succ_lt_succ p.2) h) (Submodule.subset_span ⟨L, rfl⟩) ih
+    · exact map_map_mem_of_commute (lowSpan_F v r)
+        (colActE_colActF_of_ne hq (Nat.succ_lt_succ p.2) (Nat.succ_lt_succ r.2)
+          fun h => hpr (Fin.ext h)) ih
 
 theorem stable_lowSpan (hq : q * qi = 1) {ν : Fin (n + 1) → ℕ} {v : Fock R n ⊗[R] Fock R n}
     (hv : v ∈ wtSpace R ν) (hE : ∀ p, p + 1 < n + 1 → colActE q qi n p v = 0) :
@@ -382,7 +399,7 @@ theorem pair_decomposition (hq : q * qi = 1) (hu : ∀ r, IsUnit (qintOf q qi (r
 that every `q^r - 1`, `r ≥ 1`, is a unit. -/
 theorem pair_units_pow (hq : q * qi = 1) (hu : ∀ r, IsUnit (q ^ (r + 1) - 1)) :
     (∀ r, IsUnit (qintOf q qi (r + 1))) ∧ ∀ s t : ℕ, s ≠ t → IsUnit (q ^ s - q ^ t) := by
-  have hqu : IsUnit q := isUnit_of_mul_eq_one _ _ hq
+  have hqu : IsUnit q := IsUnit.of_mul_eq_one _ hq
   refine ⟨fun r => ?_, fun s t h => ?_⟩
   · have h : q ^ (r + 1) * (qintOf q qi (r + 1) * (q - qi)) = q ^ (2 * r + 1 + 1) - 1 := by
       rw [qintOf_mul_sub]

@@ -99,7 +99,7 @@ theorem bilin_toMatrix_det_reindex {ι' : Type*} [Fintype ι'] [DecidableEq ι']
 This is what upgrades the square in `bilin_toMatrix_det_basis_change` from "some factor" to "a
 factor that cannot vanish" — without it the transport says nothing about non-vanishing. -/
 theorem isUnit_det_basis_toMatrix (b c : Module.Basis ι K M) : IsUnit (b.toMatrix c).det :=
-  isUnit_of_mul_eq_one _ _ (by
+  IsUnit.of_mul_eq_one _ (by
     rw [← Matrix.det_mul, Module.Basis.toMatrix_mul_toMatrix_flip, Matrix.det_one])
 
 end BasisChange

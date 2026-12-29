@@ -58,13 +58,13 @@ theorem isSymmetric (u : E → V →ₗ[ℂ] V) : (k.op u).IsSymmetric := fun x 
 /-- The quadratic form does not see the link `l` on vectors that vanish at its end. -/
 theorem inner_op_eq {u u' : E → V →ₗ[ℂ] V} {l : E} (h : ∀ j, j ≠ l → u j = u' j) {x : H}
     (hx : ∀ a, adjoint (k.Y l a) x = 0) : inner ℂ (k.op u' x) x = inner ℂ (k.op u x) x := by
-  simp only [op, add_apply, LinearMap.sum_apply, inner_add_left, sum_inner]
+  simp only [op, LinearMap.add_apply, LinearMap.sum_apply, inner_add_left, sum_inner]
   congr 1
   refine sum_congr rfl fun j _ => sum_congr rfl fun a _ => ?_
   by_cases hj : j = l
   · subst hj
     have z : ∀ A : V →ₗ[ℂ] V, inner ℂ (k.hop j a A x) x = 0 := fun A => by
-      simp only [hop, add_apply, comp_apply, hx, map_zero, zero_add]
+      simp only [hop, LinearMap.add_apply, comp_apply, hx, map_zero, zero_add]
       rw [← adjoint_inner_right, hx, inner_zero_right]
     rw [z, z]
   · rw [h j hj]

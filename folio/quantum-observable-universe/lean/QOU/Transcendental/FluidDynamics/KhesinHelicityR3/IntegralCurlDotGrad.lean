@@ -20,7 +20,7 @@ noncomputable def grad (g : E3 → ℝ) (y : E3) : E3 := fun i => fderiv ℝ g y
 theorem integral_curl_dot_grad {A : E3 → E3} {g : E3 → ℝ} (hA : ContDiff ℝ 1 A)
     (hg : ContDiff ℝ 2 g) (hs : HasCompactSupport g) :
     ∫ y, curl A y ⬝ᵥ grad g y = 0 := by
-  have hAd : Differentiable ℝ A := hA.differentiable le_rfl
+  have hAd : Differentiable ℝ A := hA.differentiable (by simp)
   have hDg : ContDiff ℝ 1 (fderiv ℝ g) := hg.fderiv_right (by norm_num)
   let G : Fin 3 → E3 → ℝ := fun i y => fderiv ℝ g y (e i)
   let a : Fin 3 → E3 → ℝ := fun k y => A y k
@@ -30,9 +30,9 @@ theorem integral_curl_dot_grad {A : E3 → E3} {g : E3 → ℝ} (hA : ContDiff �
   have hG's : ∀ i j, HasCompactSupport fun y => fderiv ℝ (G i) y (e j) := fun i j =>
     (hGs i).fderiv_apply (𝕜 := ℝ) (e j)
   have hG'c : ∀ i j, Continuous fun y => fderiv ℝ (G i) y (e j) := fun i j =>
-    ((hG i).continuous_fderiv le_rfl).clm_apply continuous_const
+    ((hG i).continuous_fderiv (by simp)).clm_apply continuous_const
   have ha'c : ∀ k j, Continuous fun y => fderiv ℝ (a k) y (e j) := fun k j =>
-    ((ha k).continuous_fderiv le_rfl).clm_apply continuous_const
+    ((ha k).continuous_fderiv (by simp)).clm_apply continuous_const
   have i1 : ∀ i j k, Integrable fun y => G i y * fderiv ℝ (a k) y (e j) := fun i j k =>
     ((hG i).continuous.mul (ha'c k j)).integrable_of_hasCompactSupport (hGs i).mul_right
   have i2 : ∀ i j k, Integrable fun y => fderiv ℝ (G i) y (e j) * a k y := fun i j k =>
@@ -42,12 +42,12 @@ theorem integral_curl_dot_grad {A : E3 → E3} {g : E3 → ℝ} (hA : ContDiff �
     integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable (i2 i j k) (i1 i j k)
       (((hG i).continuous.mul (ha k).continuous).integrable_of_hasCompactSupport
         (hGs i).mul_right)
-      ((hG i).differentiable le_rfl) ((ha k).differentiable le_rfl)
+      (fun x _ => (hG i).differentiable (by simp) x) (fun x _ => (ha k).differentiable (by simp) x)
   have symm : ∀ i j y, fderiv ℝ (G i) y (e j) = fderiv ℝ (G j) y (e i) := by
     intro i j y
     have h : ∀ i, fderiv ℝ (G i) y = (fderiv ℝ (fderiv ℝ g) y).flip (e i) := by
       intro i
-      have := ((hDg.differentiable le_rfl y).hasFDerivAt.clm_apply
+      have := ((hDg.differentiable (by simp) y).hasFDerivAt.clm_apply
         (hasFDerivAt_const (e i) y)).fderiv
       rw [this]; simp
     rw [h, h]

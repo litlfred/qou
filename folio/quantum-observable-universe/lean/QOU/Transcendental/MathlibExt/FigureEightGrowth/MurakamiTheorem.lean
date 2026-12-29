@@ -84,10 +84,7 @@ theorem murakami_theorem_1_4 (hu : 0 < u) (hu1 : u < Real.log ((3 + √5) / 2)) 
   have hs : ∀ N : ℕ, 0 < N → (√N : ℂ) ≠ 0 := fun N hN => by
     have : 0 < √(N : ℝ) := Real.sqrt_pos.2 (by exact_mod_cast hN)
     exact_mod_cast this.ne'
-  refine isEquivalent_of_tendsto_one ?_ ?_
-  · filter_upwards [eventually_gt_atTop 0] with N hN h0
-    rw [hform N hN] at h0
-    exact absurd h0 (mul_ne_zero (mul_ne_zero hD0 (hs N hN)) (inv_ne_zero (exp_ne_zero _)))
+  refine isEquivalent_of_tendsto_one ?_
   · have h1 := h.div_const D
     rw [div_self hD0] at h1
     refine h1.congr' ?_

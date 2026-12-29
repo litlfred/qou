@@ -30,10 +30,10 @@ theorem IsInv.const (hf : IsInv f) (hb : ∃ C R : ℝ, ∀ τ : ℂ, 0 < τ.im 
   have hB : IsBoundedAtImInfty fun τ : ℍ => f τ := by
     obtain ⟨C, R, hb⟩ := hb
     exact isBoundedAtImInfty_iff.2 ⟨C, R, fun τ h => hb τ τ.2 h⟩
-  let F : ModularForm Γ(1) 0 :=
+  let F : ModularForm 𝒮ℒ 0 :=
     { toFun := fun τ => f τ
       slash_action_eq' := by
-        rintro _ ⟨γ, -, rfl⟩
+        rintro _ ⟨γ, rfl⟩
         exact hs γ
       holo' := by
         rw [UpperHalfPlane.mdifferentiable_iff]

@@ -38,7 +38,7 @@ theorem exists_step (hN : 1 ≤ N) (lo hi : ℤ) (hlh : lo < hi) {n : ℕ} {z : 
       exact max_le (by omega) (by omega)⟩)
     (fun x hx y _ hxy => ⟨hxy.1.trans (le_max_left _ _), max_le hxy.2 (by have := hx.1; omega)⟩)
     (fun x hx y _ hxy => ⟨max_le_max hxy.1 le_rfl, by
-      dsimp only
+      (try dsimp only)
       have := hx.1; have := hxy.1; have := hxy.2
       have := le_max_left x (lo + 1); have := le_max_right x (lo + 1)
       refine max_le ?_ ?_ <;> omega⟩)

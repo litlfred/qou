@@ -72,8 +72,8 @@ theorem e0Tower_mul_sub_oneR (q qi : R) (hq : q * qi = 1) (hq1 : IsUnit (q - 1))
     (h2 : IsUnit (2 * q - 1)) :
     e0TowerOverMeR q qi * (q - 1) = q * Ring.inverse (2 * q - 1) := by
   have hT : 1 - (1 - qi) ^ 2 = qi ^ 2 * (2 * q - 1) := by linear_combination (-2 * qi) * hq
-  have hqi : IsUnit qi := isUnit_of_mul_eq_one_right q qi hq
-  have hqU : IsUnit q := isUnit_of_mul_eq_one q qi hq
+  have hqi : IsUnit qi := IsUnit.of_mul_eq_one_right (b := qi) q hq
+  have hqU : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hq
   have eA := Ring.mul_inverse_cancel _ (hqU.mul hq1)
   have eB := Ring.mul_inverse_cancel _ ((hqi.pow 2).mul h2)
   have eC := Ring.mul_inverse_cancel _ h2

@@ -144,12 +144,12 @@ theorem bozejko_speicher_two_particle_fock_positivity_iff {R : Type*}
         have hlt : 1 - q < 0 := lt_of_not_ge hnot
         exact not_lt_of_ge h_minus (mul_neg_of_pos_of_neg (by norm_num) hlt)
       have h_ge_neg1 : -1 ≤ q := by
-        have h0 : -1 + 0 ≤ -1 + (1 + q) := add_le_add_left h1q (-1)
+        have h0 : -1 + 0 ≤ -1 + (1 + q) := add_le_add_right h1q (-1)
         simpa using h0
       exact ⟨h_ge_neg1, sub_nonneg.mp h1mq⟩
     · rintro ⟨h_lo, h_hi⟩ a b
       have h1q : 0 ≤ 1 + q := by
-        have h0 : (1 : R) + (-1) ≤ 1 + q := add_le_add_left h_lo 1
+        have h0 : (1 : R) + (-1) ≤ 1 + q := add_le_add_right h_lo 1
         simpa using h0
       have h1mq : 0 ≤ 1 - q := sub_nonneg.mpr h_hi
       have h2pos : 0 ≤ 2 * qFockTwoParticleNorm q a b := by
@@ -174,7 +174,7 @@ private theorem geomQInt_nonneg {R : Type*} [CommRing R] [LinearOrder R] [IsStri
 private theorem geomQInt_ge_top_pow {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {q : R} (hq : 0 ≤ q) (k : ℕ) : q ^ k ≤ geomQInt q (k + 1) := by
   simp only [geomQInt]
-  have h0 : 0 + q ^ k ≤ geomQInt q k + q ^ k := add_le_add_right (geomQInt_nonneg hq k) (q ^ k)
+  have h0 : 0 + q ^ k ≤ geomQInt q k + q ^ k := add_le_add_left (geomQInt_nonneg hq k) (q ^ k)
   simpa using h0
 
 private theorem geomQInt_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
@@ -229,7 +229,7 @@ private theorem qHermiteWalk_down_step_ge {R : Type*}
       simp only [qHermiteWalk]
       have h0 : 0 + geomQInt q (k + 2) * qHermiteWalk q t (k + 2) ≤
           qHermiteWalk q t k + geomQInt q (k + 2) * qHermiteWalk q t (k + 2) :=
-        add_le_add_right (qHermiteWalk_nonneg hq t k) _
+        add_le_add_left (qHermiteWalk_nonneg hq t k) _
       simpa using h0
 
 private theorem geomQFact_nonneg {R : Type*}

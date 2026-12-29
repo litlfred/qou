@@ -29,8 +29,8 @@ theorem sphereEquiv_cechClass [HemiComputesCech G] (c : TwoCocycle hemi (contPre
   have : cechClass (Cov := SupForm.IsOpenCover (X := S2)) (tetCover hemi) hemi_isOpenCover c =
       H2.toCech (tetCover hemi) hemi_isOpenCover c.class := rfl
   rw [this]
-  simp only [sphereEquiv, Equiv.trans_apply]
-  rw [Equiv.ofBijective_symm_apply_apply]
+  simp only [sphereEquiv]
+  erw [Equiv.trans_apply, Equiv.ofBijective_symm_apply_apply]
   rfl
 
 

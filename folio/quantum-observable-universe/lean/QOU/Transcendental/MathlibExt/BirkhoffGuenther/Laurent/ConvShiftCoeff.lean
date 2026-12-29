@@ -17,7 +17,7 @@ open HahnSeries
 variable {R : Type*} [NormedCommRing R]
 
 /-- The `q`-shift on convergent Laurent series. -/
-def convShift (q : Rˣ) : convLaurent R →+* convLaurent R :=
+noncomputable def convShift (q : Rˣ) : convLaurent R →+* convLaurent R :=
   (qShift q).restrict _ _ fun _ => qShift_convergent q
 
 theorem convShift_coeff (q : Rˣ) (f : convLaurent R) (n : ℤ) :

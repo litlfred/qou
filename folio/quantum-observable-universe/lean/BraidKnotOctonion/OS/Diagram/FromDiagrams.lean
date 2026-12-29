@@ -3,6 +3,9 @@ Copyright (c) 2026 litlfred. All rights reserved.
 -/
 import BraidKnotOctonion.OS.Diagram.Strings
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # From diagrams to the presentation, for `z = q - q⁻¹`
 

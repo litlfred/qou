@@ -18,6 +18,8 @@ namespace MathlibExt.ThreeSymmetric.Commutant
 
 open Module Domain
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 section entry
 
 variable {K : Type*} [CommRing K]
@@ -231,7 +233,8 @@ theorem finrank_su3 : finrank R (su3 R K hR) = 8 := by
 
 include hfix hstar h2 in
 /-- Maps in `𝔰𝔲(3)` that are independent over `R` are independent over `K`. -/
-theorem isRealForm_su3 (h3 : (3 : K) ≠ 0) : IsRealForm (R := R) tr (su3 R K hR).toSubmodule where
+theorem isRealForm_su3 (h3 : (3 : K) ≠ 0) : IsRealForm (R := R) (K := K) (V := Fin 3 → K) tr
+    (su3 R K hR).toSubmodule where
   one_ne_zero := by
     have h1 : ∀ i, entry i i (1 : End K (Fin 3 → K)) = 1 := fun i => by
       change (Pi.single i 1 : Fin 3 → K) i = 1

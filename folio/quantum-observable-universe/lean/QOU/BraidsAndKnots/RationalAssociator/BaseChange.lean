@@ -14,9 +14,10 @@ def evK (a b : S) : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2) →ₐ[K] S :=
   Algebra.TensorProduct.lift (Algebra.ofId K S) (eval a b)
     (fun k _ => Algebra.commute_algebraMap_left k _)
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp] theorem evK_tmul (a b : S) (k : K) (p : FreeAlgebra ℚ (Fin 2)) :
     evK a b (k ⊗ₜ p) = algebraMap K S k * eval a b p := by
-  simp [evK]
+  simp [evK, Algebra.TensorProduct.lift_tmul]
 
 @[simp] theorem evK_one_tmul (a b : S) (p : FreeAlgebra ℚ (Fin 2)) :
     evK a b ((1 : K) ⊗ₜ p) = eval a b p := by
