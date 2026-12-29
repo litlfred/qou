@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T15:57:04Z",
- "generatedBy": "preview-index.yml run 52557614841",
+ "generatedAt": "2026-12-29T16:18:10Z",
+ "generatedBy": "preview-index.yml run 52561675550",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,11 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-degree-at-most-three-2026-12-29": {
+   "commit": "4ce6196ead5d6511955eeb71e62e9c312a18197f",
+   "builtAt": "2026-12-29T16:02:12Z",
+   "newPages": 8
+  },
   "claude-isospin-from-three-strands-2026-12-29": {
    "commit": "809406bd736f356920bda7d7707547b34d1f3b62",
    "builtAt": "2026-12-29T15:05:06Z",
@@ -120,6 +125,83 @@
  },
  "prs": [
   {
+   "number": 21550,
+   "title": "RT-3 rank 3: fix twelve results that overclaim their Lean",
+   "stage": "ready",
+   "labels": [],
+   "head": "a0710d49ba548b860c745754b001030fad7e6617",
+   "branch": "claude/rt3-rank3-overclaims-2026-12-29",
+   "updatedAt": "2026-12-29T16:16:39Z",
+   "createdAt": "2026-12-29T15:31:02Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21555,
+   "title": "Credit people who did the same work: 32 names and notes, all volumes",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "7bed96edf955c1f5fff95c75e7c4cae42054bb1d",
+   "branch": "claude/widen-credits-2026-12-29",
+   "updatedAt": "2026-12-29T16:16:23Z",
+   "createdAt": "2026-12-29T16:16:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBpNrDZwCVh1qC6r6aq4bo6"
+   }
+  },
+  {
+   "number": 21515,
+   "title": "Forces, sectors and exterior states before transcription; the Standard Model in that language",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9cf74087d7a2290096370a0f1cfb739761e6183e",
+   "branch": "claude/forces-and-sectors-2026-12-29",
+   "updatedAt": "2026-12-29T16:00:16Z",
+   "createdAt": "2026-12-29T09:31:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMTfshMAFaEw1EqRmWj4x5TZ"
+   }
+  },
+  {
+   "number": 21546,
+   "title": "A volume form's first derivatives bound its degree by three",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "67dd683f9c2c531bb67958be5de54a185091e4ab",
+   "branch": "claude/degree-at-most-three-2026-12-29",
+   "updatedAt": "2026-12-29T16:00:15Z",
+   "createdAt": "2026-12-29T14:54:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9zo8nCuSmv9YRBGzz3cYTC"
+   },
+   "preview": "claude-degree-at-most-three-2026-12-29"
+  },
+  {
+   "number": 21524,
+   "title": "Citation audit: QOU and Speculations papers (qou-au9r)",
+   "stage": "draft",
+   "labels": [],
+   "head": "e22c480450cd8705cc550f9f637527c6790f056f",
+   "branch": "claude/citation-audit-1798537797",
+   "updatedAt": "2026-12-29T15:59:34Z",
+   "createdAt": "2026-12-29T09:51:03Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21525,
    "title": "Which terms a formula can have: sector by cluster, for pairs, many bodies and the grid",
    "stage": "ready",
@@ -138,18 +220,6 @@
    "preview": "claude-term-completeness-by-sector-2026-12-29"
   },
   {
-   "number": 21550,
-   "title": "RT-3 rank 3: fix twelve results that overclaim their Lean",
-   "stage": "ready",
-   "labels": [],
-   "head": "7efbea8aca7a2afede5eb775a2192af7e9edf281",
-   "branch": "claude/rt3-rank3-overclaims-2026-12-29",
-   "updatedAt": "2026-12-29T15:38:11Z",
-   "createdAt": "2026-12-29T15:31:02Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21549,
    "title": "Antiparticle is the dual strand; N32 becomes a convention, N71 loses its weight clause",
    "stage": "ready",
@@ -162,35 +232,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMTURxouGr3V5nuBoWnDLV6p"
-   }
-  },
-  {
-   "number": 21524,
-   "title": "Citation audit: QOU and Speculations papers (qou-au9r)",
-   "stage": "draft",
-   "labels": [],
-   "head": "60baca37709f14160946f721d5305d5d7b057ea0",
-   "branch": "claude/citation-audit-1798537797",
-   "updatedAt": "2026-12-29T15:11:45Z",
-   "createdAt": "2026-12-29T09:51:03Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21546,
-   "title": "A volume form's first derivatives bound its degree by three",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "64f464eb3e08a3bb670176f059a76fef47dd0430",
-   "branch": "claude/degree-at-most-three-2026-12-29",
-   "updatedAt": "2026-12-29T15:07:25Z",
-   "createdAt": "2026-12-29T14:54:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9zo8nCuSmv9YRBGzz3cYTC"
    }
   },
   {
@@ -306,21 +347,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
-   }
-  },
-  {
-   "number": 21515,
-   "title": "Forces, sectors and exterior states before transcription; the Standard Model in that language",
-   "stage": "ready",
-   "labels": [],
-   "head": "9cf74087d7a2290096370a0f1cfb739761e6183e",
-   "branch": "claude/forces-and-sectors-2026-12-29",
-   "updatedAt": "2026-12-29T13:43:47Z",
-   "createdAt": "2026-12-29T09:31:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMTfshMAFaEw1EqRmWj4x5TZ"
    }
   },
   {

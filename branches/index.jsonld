@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-29T15:57:04Z",
+  "prov:generatedAtTime": "2026-12-29T16:18:10Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,23 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-degree-at-most-three-2026-12-29/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-degree-at-most-three-2026-12-29/_build-record.json"
+      },
+      "slug": "claude-degree-at-most-three-2026-12-29",
+      "branch": "claude/degree-at-most-three-2026-12-29",
+      "commit": "4ce6196ead5d6511955eeb71e62e9c312a18197f",
+      "builtAt": "2026-12-29T16:02:12Z",
+      "newPages": 8,
+      "pr": 21546,
+      "title": "A volume form's first derivatives bound its degree by three"
+    },
     {
       "@id": "./claude-isospin-from-three-strands-2026-12-29/",
       "@type": [
