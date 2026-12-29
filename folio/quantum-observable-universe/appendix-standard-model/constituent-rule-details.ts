@@ -6,6 +6,7 @@ export default remark({
   uses: [
     "def:braid-depth",
     "def:strand-force",
+    "def:held-by-a-force",
     "def:elementary-strand",
     "def:independent-strands",
     "prop:independent-strands-meet",

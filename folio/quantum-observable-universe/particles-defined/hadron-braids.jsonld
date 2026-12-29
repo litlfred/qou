@@ -15,6 +15,9 @@
   "title": "The braids of a charged meson and of a baryon",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-hadron",
+    "papers/quantum-observable-universe/blocks/def-bodies-by-turns",
+    "papers/quantum-observable-universe/blocks/def-held-by-a-force",
+    "papers/quantum-observable-universe/blocks/def-categorical-proton",
     "papers/quantum-observable-universe/blocks/def-braid-depth",
     "papers/quantum-observable-universe/blocks/prop-photon-vertex-cube-commutator",
     "papers/quantum-observable-universe/blocks/def-standard-model",

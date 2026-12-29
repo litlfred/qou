@@ -174,6 +174,7 @@ export default chapter({
         "pd-hadrons-guide",
         "hadron",
         "hadron-braids",
+        "charged-lepton-braids",
         "pd-mesons-guide",
         "categorical-meson",
         "annular-particle-label",
