@@ -1,6 +1,7 @@
 import BraidKnotOctonion.SL2RightTranslation
 import BraidKnotOctonion.SL2TangentDescent
 import MathlibExt.GradedDifferentialForms
+import Mathlib.Algebra.MvPolynomial.CommRing
 
 /-!
 # The weights of the diagonal torus on the coordinate algebra of `SL₂` and on its differential forms
@@ -49,8 +50,9 @@ def wtv : Fin 4 → ℤ := ![1, -1, 1, -1]
 /-- `xᵢ ↦ xᵢ T^{±1}`. -/
 noncomputable def gam : O R →ₐ[R] AddMonoidAlgebra (O R) ℤ :=
   lift (fun i => AddMonoidAlgebra.single (wtv i) (x i)) (by
-    rw [AddMonoidAlgebra.single_mul_single, AddMonoidAlgebra.single_mul_single]
-    exact (Finsupp.single_sub (0 : ℤ) (x 0 * x 3 : O R) (x 1 * x 2)).symm.trans (by rw [det]; rfl))
+    rw [AddMonoidAlgebra.single_mul_single, AddMonoidAlgebra.single_mul_single, show wtv 0 + wtv 3 = 0 by simp [wtv],
+      show wtv 1 + wtv 2 = 0 by simp [wtv], ← AddMonoidAlgebra.single_sub, det]
+    rfl)
 
 theorem gam_x (i : Fin 4) : gam (x i : O R) = AddMonoidAlgebra.single (wtv i) (x i) := lift_x _ _ i
 
@@ -93,19 +95,19 @@ theorem rtr_of_mem (u : Rˣ) {m : ℤ} {f : O R} (hf : f ∈ wt R m) : rtr (tor 
 
 /-- The derivation `f ↦ ∑ m f_m`. -/
 noncomputable def euler : Derivation R (O R) (O R) :=
-  have key : ∀ {m : ℤ} {f : O R}, f ∈ wt R m → (gam f).sum (fun m f => m • f) = m • f := fun {m f} h => by
+  have key : ∀ {m : ℤ} {f : O R}, f ∈ wt R m → (gam f).coeff.sum (fun m f => m • f) = m • f := fun {m f} h => by
     rw [show gam f = _ from h]; exact Finsupp.sum_single_index (smul_zero m)
-  have hadd : ∀ f g : O R, (gam (f + g)).sum (fun m f => m • f) = (gam f).sum (fun m f => m • f) + (gam g).sum (fun m f => m • f) :=
+  have hadd : ∀ f g : O R, (gam (f + g)).coeff.sum (fun m f => m • f) = (gam f).coeff.sum (fun m f => m • f) + (gam g).coeff.sum (fun m f => m • f) :=
     fun f g => by rw [map_add]; exact Finsupp.sum_add_index' (fun m => smul_zero m) fun m => smul_add m
   Derivation.mk'
-    { toFun := fun f => (gam f).sum fun m f => m • f
+    { toFun := fun f => (gam f).coeff.sum fun m f => m • f
       map_add' := hadd
       map_smul' := fun r f => by
         rw [map_smul, RingHom.id_apply, Finsupp.smul_sum]
         refine (Finsupp.sum_smul_index' (fun m => smul_zero m)).trans ?_
-        simp only [smul_comm r] }
+        simp only [smul_comm r]; rfl }
     fun f g => by
-      change (gam (f * g)).sum (fun m f => m • f) = f * (gam g).sum (fun m f => m • f) + g * (gam f).sum (fun m f => m • f)
+      change (gam (f * g)).coeff.sum (fun m f => m • f) = f * (gam g).coeff.sum (fun m f => m • f) + g * (gam f).coeff.sum (fun m f => m • f)
       induction f using DirectSum.Decomposition.inductionOn (wt R) with
       | zero => simp
       | add a b ha hb => rw [add_mul, hadd, hadd, ha, hb]; ring
@@ -118,7 +120,7 @@ noncomputable def euler : Derivation R (O R) (O R) :=
           simp only [zsmul_eq_mul, Int.cast_add]; ring
 
 theorem euler_of_mem {m : ℤ} {f : O R} (h : f ∈ wt R m) : euler f = m • f := by
-  change (gam f).sum (fun m f => m • f) = _
+  change (gam f).coeff.sum (fun m f => m • f) = _
   rw [show gam f = _ from h]; exact Finsupp.sum_single_index (smul_zero m)
 
 /-- The derivation of `diag(1, -1)` is `m` in weight `m`. -/
@@ -186,7 +188,7 @@ theorem wt_zero : wt R 0 = Subalgebra.toSubmodule (base R) := by
             r • (x 0 ^ s 0 * x 1 ^ s 1 * x 2 ^ s 2 * x 3 ^ s 3 : O R) := by
           rw [MvPolynomial.monomial_eq, Finsupp.prod_fintype _ _ (fun _ => pow_zero _), Fin.prod_univ_four, map_mul]
           simp only [map_mul, map_pow]
-          rw [Algebra.smul_def]; rfl
+          exact (Algebra.smul_def r (x 0 ^ s 0 * x 1 ^ s 1 * x 2 ^ s 2 * x 3 ^ s 3 : O R)).symm
         rw [hs]
         have hm := (wt R _).smul_mem r (mono_wt (R := R) (s 0) (s 1) (s 2) (s 3))
         by_cases h : (s 0 : ℤ) - s 1 + s 2 - s 3 = 0
@@ -219,7 +221,8 @@ noncomputable def W (i : Fin 3) : Forms R (O R) := ExteriorAlgebra.ι (O R) (w i
 theorem W_mem (i : Fin 3) : W R i ∈ formDeg (wt R) (wtw i) := by
   have h : ∀ i j : Fin 4, ExteriorAlgebra.ι (O R) ((x i : O R) • KaehlerDifferential.D R (O R) (x j)) ∈
       formDeg (wt R) (wtv i + wtv j) := fun i j => by
-    rw [map_smul, Algebra.smul_def]
+    rw [map_smul]
+    refine (Algebra.smul_def (x i : O R) (ExteriorAlgebra.ι (O R) (KaehlerDifferential.D R (O R) (x j)))).symm ▸ ?_
     exact SetLike.mul_mem_graded (alg_mem (wt R) (x_mem i)) (d_mem (wt R) (x_mem j))
   fin_cases i <;> simp only [W, w, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val, map_sub]
   · exact sub_mem (h 3 0) (h 1 2)
@@ -249,7 +252,8 @@ theorem form_part (f : Fin 3 → O R) (m : ℤ) :
   exact this.trans (by rw [alg_part])
 
 theorem smul_alg (r : R) (a : O R) : r • algebraMap _ (Forms R (O R)) a = algebraMap _ _ (r • a) := by
-  rw [Algebra.smul_def, Algebra.smul_def, map_mul, ← IsScalarTower.algebraMap_apply]
+  rw [smul_O, map_mul, ← IsScalarTower.algebraMap_apply]
+  exact Algebra.smul_def r _
 
 theorem smul_dF (r : R) (a : O R) : r • dF R a = dF R (r • a) := by
   rw [Algebra.smul_def r a, dF_mul, show dF R (algebraMap R (O R) r) = 0 by rw [dF, Derivation.map_algebraMap, map_zero], mul_zero,
@@ -279,12 +283,12 @@ theorem torus_action (u : Rˣ) : ∃! Θ : Forms R (O R) →+* Forms R (O R),
 theorem projections {S : Type*} [Ring S] [Algebra R S] (𝒢 : ℤ → Submodule R S) [GradedAlgebra 𝒢] (y : S) :
     (∃ s : Finset ℤ, (∀ m ∉ s, (decompose 𝒢 y m : S) = 0) ∧ ∑ m ∈ s, (decompose 𝒢 y m : S) = y) ∧
       ∀ m n, (decompose 𝒢 (decompose 𝒢 y m : S) n : S) = if m = n then (decompose 𝒢 y m : S) else 0 := by
-  refine ⟨⟨(coact 𝒢 y).support, fun m hm => ?_, ?_⟩, fun m n => ?_⟩
+  refine ⟨⟨(coact 𝒢 y).coeff.support, fun m hm => ?_, ?_⟩, fun m n => ?_⟩
   · rw [← coact_apply]; exact Finsupp.notMem_support_iff.1 hm
-  · have h1 : ∀ z : AddMonoidAlgebra S ℤ, aug z = z.sum fun _ x => x := fun z => by
-      induction z using Finsupp.induction_linear with
-      | zero => rw [map_zero, Finsupp.sum_zero_index]
-      | add y z hy hz => rw [map_add, hy, hz, Finsupp.sum_add_index' (fun _ => rfl) fun _ _ _ => rfl]
+  · have h1 : ∀ z : AddMonoidAlgebra S ℤ, aug z = z.coeff.sum fun _ x => x := fun z => by
+      induction z using AddMonoidAlgebra.induction_linear with
+      | zero => rw [map_zero, AddMonoidAlgebra.coeff_zero, Finsupp.sum_zero_index]
+      | add y z hy hz => rw [map_add, hy, hz, AddMonoidAlgebra.coeff_add, Finsupp.sum_add_index' (fun _ => rfl) fun _ _ _ => rfl]
       | single m x => exact (aug_single m x).trans (Finsupp.sum_single_index (h := fun _ (x : S) => x) rfl).symm
     have h2 : aug (coact 𝒢 y) = y := by
       induction y using DirectSum.Decomposition.inductionOn 𝒢 with
@@ -313,10 +317,10 @@ theorem constant_part (c : Fin 3 → R) : (decompose (formDeg (wt R)) (∑ i, c 
 /-- If `n p` is a multiple of the relation `x₀ x₃ - x₁ x₂ - 1`, then the factor is a multiple of `n`: the constant term of the relation is a
 unit, so the coefficients of the factor are fixed one after the other. -/
 theorem dvd_factor {n : R} {p q : MvPolynomial (Fin 4) R} (h : MvPolynomial.C n * p = rel R * q) :
-    ∀ (k : ℕ) (m : Fin 4 →₀ ℕ), m.degree < k → n ∣ MvPolynomial.coeff m q
+    ∀ (k : ℕ) (m : Fin 4 →₀ ℕ), m.degree < k → n ∣ q.coeff m
   | 0, m, hm => absurd hm (Nat.not_lt_zero _)
   | k + 1, m, hm => by
-    have two : ∀ i j : Fin 4, n ∣ MvPolynomial.coeff m (MvPolynomial.X i * (MvPolynomial.X j * q)) := fun i j => by
+    have two : ∀ i j : Fin 4, n ∣ (MvPolynomial.X i * (MvPolynomial.X j * q)).coeff m := fun i j => by
       rw [MvPolynomial.coeff_X_mul']
       split_ifs with h1
       · rw [MvPolynomial.coeff_X_mul']
@@ -324,10 +328,10 @@ theorem dvd_factor {n : R} {p q : MvPolynomial (Fin 4) R} (h : MvPolynomial.C n 
         · refine dvd_factor h k _ ?_
           have e1 : m.degree = (m - Finsupp.single i 1).degree + 1 := by
             conv_lhs => rw [← tsub_add_cancel_of_le (Finsupp.single_le_iff.2 (Nat.one_le_iff_ne_zero.2 (Finsupp.mem_support_iff.1 h1)))]
-            rw [Finsupp.degree_add, Finsupp.degree_single]
+            rw [map_add, Finsupp.degree_single]
           have e2 : (m - Finsupp.single i 1).degree = (m - Finsupp.single i 1 - Finsupp.single j 1).degree + 1 := by
             conv_lhs => rw [← tsub_add_cancel_of_le (Finsupp.single_le_iff.2 (Nat.one_le_iff_ne_zero.2 (Finsupp.mem_support_iff.1 h2)))]
-            rw [Finsupp.degree_add, Finsupp.degree_single]
+            rw [map_add, Finsupp.degree_single]
           omega
         · exact dvd_zero _
       · exact dvd_zero _
@@ -340,12 +344,12 @@ theorem dvd_factor {n : R} {p q : MvPolynomial (Fin 4) R} (h : MvPolynomial.C n 
 theorem smul_eq_zero_O {n : R} (hn : ∀ r : R, n * r = 0 → r = 0) {f : O R} (h : n • f = 0) : f = 0 := by
   obtain ⟨p, rfl⟩ := Ideal.Quotient.mk_surjective f
   have h1 : (Ideal.Quotient.mk (Ideal.span {rel R})) (MvPolynomial.C n * p) = 0 := by
-    rw [map_mul]; rw [Algebra.smul_def] at h; exact h
+    rw [map_mul]; rw [smul_O] at h; exact h
   obtain ⟨q, hq⟩ := Ideal.mem_span_singleton.1 (Ideal.Quotient.eq_zero_iff_mem.1 h1)
   obtain ⟨q', rfl⟩ := (MvPolynomial.C_dvd_iff_dvd_coeff n q).2 fun m => dvd_factor hq _ m m.degree.lt_succ_self
   refine Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton.2 ⟨q', ?_⟩)
   ext m
-  have h2 := congrArg (MvPolynomial.coeff m) hq
+  have h2 := congrArg (fun z : MvPolynomial (Fin 4) R => z.coeff m) hq
   rw [show rel R * (MvPolynomial.C n * q') = MvPolynomial.C n * (rel R * q') by ring, MvPolynomial.coeff_C_mul,
       MvPolynomial.coeff_C_mul] at h2
   exact sub_eq_zero.1 (hn _ (by rw [mul_sub, h2, sub_self]))
