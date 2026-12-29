@@ -27,7 +27,8 @@
     "references/cms2020-dijet",
     "references/atlas2019-dilepton",
     "references/janot-jadach2020",
-    "references/kamlandzen2024"
+    "references/kamlandzen2024",
+    "references/pdg2024"
   ],
   "tags": [
     "comparison",
