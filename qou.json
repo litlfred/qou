@@ -672,5 +672,30 @@
     ]
   },
   "_qa_comment": "The integrated QA page (cat-harness-tools scripts/qa-page.ts, schemas/sdlc/qa-axis.ts) draws one section per axis from what the writers above publish to the qa-reports branch. Each `run` is executed from the index checkout by layer-qa-publish.yml (INSTANCE=qou, QA_HOME=qou/test/results) and from qou's root by scripts/qa-publish-local.sh; scripts/qa-writer.sh resolves both. Owner decision 2026-11-24 (\"4y\").",
-  "_platform_scope_comment": "LOAD-BEARING since 2026-10-04: the pin moved to 26c5d37b9 (platform main), which reads this file through readDeclaration. The 2026-09-26 note that it was inert applied to the old pin df28d02."
+  "_platform_scope_comment": "LOAD-BEARING since 2026-10-04: the pin moved to 26c5d37b9 (platform main), which reads this file through readDeclaration. The 2026-09-26 note that it was inert applied to the old pin df28d02.",
+  "_taskIo_comment": "What each site step that runs beside the render reads, so the site build puts its output back from the derive cache when none of it changed (cat-harness-tools#2773, owner 2026-12-29: \"don't need full site rebuilds all the time\"). The key is these files, the files the step's command runs (scripts/site-step.sh and what it names in package.json), the command, and the runner's commit. A step NOT listed always runs: the lean lane reads the Lean sub-KG the build writes outside the checkout, and accuracy, beans, qa and realisations read mounted branches or the platform, which these paths cannot name. A reused lane is evidence, not proof: a shell script's reads are not audited, so a missing path here makes a stale page. SITE_LANE_REUSE=0 turns reuse off.",
+  "taskIo": {
+    "site:repo-files": {
+      "inputs": [
+        "LICENSE",
+        "CONTRIBUTING.md",
+        "scripts/site-extras.py",
+        "scripts/lib/platform-root.sh",
+        "qou.json"
+      ],
+      "because": "site-step.sh repo-files: cp LICENSE; site-extras.py --contributing CONTRIBUTING.md (it reads qou.json for the repository)."
+    },
+    "site:simulations": {
+      "inputs": [
+        "simulators",
+        "library/arxiv-1210.6243v1",
+        "computations/*.json",
+        "scripts/build-double-slit-sim.py",
+        "scripts/site-extras.py",
+        "scripts/lib/platform-root.sh",
+        "qou.json"
+      ],
+      "because": "site-step.sh simulations: build-double-slit-sim.py reads library/arxiv-1210.6243v1 only; site-extras.py --simulators copies git ls-files simulators and the ../computations/*.json each top-level page fetches, and reads qou.json."
+    }
+  }
 }
