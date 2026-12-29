@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T19:36:21Z",
- "generatedBy": "preview-index.yml run 52597805951",
+ "generatedAt": "2026-12-29T19:39:07Z",
+ "generatedBy": "preview-index.yml run 52598077444",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,18 +110,18 @@
  },
  "prs": [
   {
-   "number": 21562,
-   "title": "Recast the N and F tables on the Standard Model axioms; Beyond the Standard Model table and W_R remark",
+   "number": 21575,
+   "title": "Move live electroweak inputs to PDG 2024 (sin^2 theta_W = 0.23129(4), M_Z = 91.1880(20) GeV)",
    "stage": "draft",
    "labels": [],
-   "head": "d619f541f3587aed43bee5a42a4c7f0003799b2b",
-   "branch": "claude/recast-fn-tables-2026-12-29",
-   "updatedAt": "2026-12-29T19:35:55Z",
-   "createdAt": "2026-12-29T17:07:19Z",
+   "head": "5a20ca409e49b35742d02accf2cfb13867d79e29",
+   "branch": "claude/ew-pdg2024-sweep-2026-12-29",
+   "updatedAt": "2026-12-29T19:38:45Z",
+   "createdAt": "2026-12-29T18:22:52Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPet9v896x9YmtucErs"
+    "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
    }
   },
   {
@@ -131,7 +131,7 @@
    "labels": [],
    "head": "2ec621dd1e8601ef8c02fe9fa21a81cb3a9f9894",
    "branch": "claude/project-thread-eaxvrq",
-   "updatedAt": "2026-12-29T19:33:50Z",
+   "updatedAt": "2026-12-29T19:38:36Z",
    "createdAt": "2026-12-29T18:59:22Z",
    "author": "litlfred",
    "thread": {
@@ -140,20 +140,18 @@
    }
   },
   {
-   "number": 21572,
-   "title": "Three Noether axioms and strands of degree k",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "9320cea9ddbd3f04dc0fd2e4aa07b5a586d2de0b",
-   "branch": "claude/strands-of-degree-k-2026-12-29",
-   "updatedAt": "2026-12-29T19:33:26Z",
-   "createdAt": "2026-12-29T18:10:39Z",
+   "number": 21562,
+   "title": "Recast the N and F tables on the Standard Model axioms; Beyond the Standard Model table and W_R remark",
+   "stage": "draft",
+   "labels": [],
+   "head": "edd598e5c2954c1343b64dea37bf328f6cabcfff",
+   "branch": "claude/recast-fn-tables-2026-12-29",
+   "updatedAt": "2026-12-29T19:37:11Z",
+   "createdAt": "2026-12-29T17:07:19Z",
    "author": "litlfred",
    "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM21Kn1sLeJwzp2u2jv9s3zE"
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPet9v896x9YmtucErs"
    }
   },
   {
@@ -186,21 +184,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu628GiG68GRoZvv4eEzDPhv"
-   }
-  },
-  {
-   "number": 21575,
-   "title": "Move live electroweak inputs to PDG 2024 (sin^2 theta_W = 0.23129(4), M_Z = 91.1880(20) GeV)",
-   "stage": "draft",
-   "labels": [],
-   "head": "8f3e1a0d2a80bd051cdff746e742aa18f179ed51",
-   "branch": "claude/ew-pdg2024-sweep-2026-12-29",
-   "updatedAt": "2026-12-29T19:15:02Z",
-   "createdAt": "2026-12-29T18:22:52Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
    }
   },
   {
