@@ -5,7 +5,7 @@ export default theorem({
   title: "The lantern relation: many strands turn as singles and pairs",
   tags: ["category-theory", "braid", "twist", "time", "dehn-twist", "pre-transcription"],
   lean: {
-    ref: "qou:MathlibExt.LanternRelation.lantern_statement",
+    ref: "qou:CategoryTheory.LanternRelation.lantern_statement",
     validation: "not_checked",
   },
   uses: ["def:quantum-universe", "def:categorical-time"],
