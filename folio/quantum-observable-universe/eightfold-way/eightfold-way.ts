@@ -102,6 +102,8 @@ export default chapter({
         "complexified-octonion-ladder-operators-proof",
         "sl-n-color-framing",
         "sl-n-color-framing-proof",
+        "strand-pair-submodules",
+        "strand-pair-submodules-proof",
         "sl-n-color-frame-scope",
         "uqsl3-colour-ribbon-twist",
         "uqsl3-colour-ribbon-twist-proof",

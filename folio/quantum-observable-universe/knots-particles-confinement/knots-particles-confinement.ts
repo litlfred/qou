@@ -172,6 +172,8 @@ export default chapter({
             "closed-braid-alexander-proof",
             "one-variable-alexander-torus-links",
             "one-variable-alexander-torus-links-proof",
+            "framed-q-integer-torus-alexander",
+            "framed-q-integer-torus-alexander-proof",
             "lepton-ladder-burau-alexander",
             "lepton-ladder-confinement-chirality",
             "cohomological-embedding-hadron-remark",

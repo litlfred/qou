@@ -292,6 +292,8 @@ export default chapter({
         "canonical-braid-interface-composition-table1-data",
         "cell-depth-truncation",
         "cell-depth-truncation-proof",
+        "dilogarithm-truncation-fails",
+        "dilogarithm-truncation-fails-proof",
         "qz-bicompletion",
         "q-pochhammer-partial-product",
         "faddeev-kashaev-pentagon-quantum-plane",

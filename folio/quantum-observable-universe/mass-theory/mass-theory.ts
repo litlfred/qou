@@ -60,6 +60,8 @@ export default chapter({
         "no-free-scale-proof",
         "three-parameters-wedderburn",
         "three-parameters-wedderburn-proof",
+        "vertex-sum-is-weighted-character-sum",
+        "vertex-sum-is-weighted-character-sum-proof",
         "three-parameters-wedderburn-context",
         "three-calibration-inputs-context",
       ],

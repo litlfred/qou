@@ -43,8 +43,6 @@ export default chapter({
         "log-mass-slope-not-volume-proof",
         "mass-not-multiple-of-q-minus-one",
         "mass-not-multiple-of-q-minus-one-proof",
-        "trace-energy-rule",
-        "trace-energy-rule-proof",
       ],
     }),
     section({
@@ -220,8 +218,6 @@ export default chapter({
         "t-beta-markov-frobenius-collapse-general-proof",
         "explicit-alpha-k-h4",
         "explicit-alpha-k-h4-full-proof",
-        "dilogarithm-truncation-fails",
-        "dilogarithm-truncation-fails-proof",
         "finite-q-product-shift-and-weyl-square",
         "finite-q-product-shift-and-weyl-square-proof",
         "light-nuclei-a2-bond-tail",
