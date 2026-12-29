@@ -369,8 +369,8 @@ def _evaluate_at_anchor(qv: mp.mpf, me_gev: mp.mpf, mpi_gev: mp.mpf) -> dict:
             "selected_rg_period": "none (all domain-intrinsic topological log-periods reported side-by-side)",
             "minimal_single_step_3coupling_triangle_diagnostic": {
                 "sin2_thetaW_at_PDG_alpha_s_0p1180": fmt(sin2_min_su5_1loop, OUT_DPS),
-                "implied_alpha_3_inv_at_PDG_sin2_0p23122": fmt(inv_alpha3_if_unif_at_pdg_sin2, OUT_DPS),
-                "implied_alpha_s_at_PDG_sin2_0p23122": fmt(one / inv_alpha3_if_unif_at_pdg_sin2, OUT_DPS),
+                "implied_alpha_3_inv_at_PDG_sin2_0p23129": fmt(inv_alpha3_if_unif_at_pdg_sin2, OUT_DPS),
+                "implied_alpha_s_at_PDG_sin2_0p23129": fmt(one / inv_alpha3_if_unif_at_pdg_sin2, OUT_DPS),
             },
             "onshell_torus_plancherel_comparison": {
                 "sin2_thetaW_plancherel": fmt(sin2_planch_onshell, OUT_DPS),

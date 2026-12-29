@@ -443,7 +443,7 @@ def main() -> int:
                     "sin2_thetaW_q0": fmt50(sin2),
                     "in_physical_window_0_1": physical,
                     "diff_vs_CODATA_onshell_0p22305": fmt50(sin2 - sin2_codata_onshell),
-                    "diff_vs_PDG_MSbar_0p23122": fmt50(sin2 - sin2_pdg_msbar),
+                    "diff_vs_PDG_MSbar_0p23129": fmt50(sin2 - sin2_pdg_msbar),
                 }
                 weinberg_rows.append(row)
                 print(
