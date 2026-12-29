@@ -53,10 +53,10 @@ def Rec (a : ℕ → R) : Prop :=
 
 /-- The recursion as a differential equation for the generating function. -/
 theorem generating {a : ℕ → R} (h : Rec a) (h1 : a 1 = 0) :
-    (4 + 6 * X + 2 * X ^ 2) * derivative R (mk a) + X * mk a = 0 := by
+    (4 + 6 * X + 2 * X ^ 2) * derivative (mk a) + X * mk a = 0 := by
   have c : ∀ (r : R) (f : R⟦X⟧) (n : ℕ), coeff n (C r * f) = r * coeff n f := fun r f n => coeff_C_mul n f r
-  have e : (4 + 6 * X + 2 * X ^ 2) * derivative R (mk a) + X * mk a =
-      C 4 * derivative R (mk a) + X * (C 6 * derivative R (mk a) + X * (C 2 * derivative R (mk a)) + mk a) := by
+  have e : (4 + 6 * X + 2 * X ^ 2) * derivative (mk a) + X * mk a =
+      C 4 * derivative (mk a) + X * (C 6 * derivative (mk a) + X * (C 2 * derivative (mk a)) + mk a) := by
     simp only [map_ofNat]; ring
   rw [e]
   ext n
@@ -79,8 +79,8 @@ theorem generating {a : ℕ → R} (h : Rec a) (h1 : a 1 = 0) :
 theorem square [IsDomain R] [CharZero R] {a : ℕ → R} (h : Rec a) (h0 : 2 * a 0 = 1) (h1 : a 1 = 0) :
     (2 + X) ^ 2 * mk a ^ 2 = 1 + X := by
   have g := generating h h1
-  have d : (1 + X) * derivative R ((2 + X) ^ 2 * mk a ^ 2) = (2 + X) ^ 2 * mk a ^ 2 := by
-    have d2 : derivative R (2 : R⟦X⟧) = 0 := by rw [show (2 : R⟦X⟧) = C 2 by rw [map_ofNat], derivative_C]
+  have d : (1 + X) * derivative ((2 + X) ^ 2 * mk a ^ 2) = (2 + X) ^ 2 * mk a ^ 2 := by
+    have d2 : derivative (2 : R⟦X⟧) = 0 := by rw [show (2 : R⟦X⟧) = C 2 by rw [map_ofNat], derivative_C]
     rw [Derivation.leibniz, Derivation.leibniz_pow, Derivation.leibniz_pow, map_add, d2, derivative_X]
     simp only [smul_eq_mul, nsmul_eq_mul, Nat.add_one_sub_one, pow_one]
     push_cast

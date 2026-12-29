@@ -16,6 +16,11 @@ set_option autoImplicit false
 
 namespace MathlibExt.DegreeFiltration
 
+/-- Coefficient access `f w := f.coeff w`. Mathlib made `MonoidAlgebra` a structure and dropped this coercion;
+restoring it keeps the statements below in their original form. -/
+noncomputable instance instCoeFunCoeff (S W : Type*) [Semiring S] : CoeFun (MonoidAlgebra S W) (fun _ => W → S) :=
+  ⟨fun f => ⇑f.coeff⟩
+
 universe u v
 
 variable (R : Type u) [CommRing R] {W : Type v} [Monoid W] (deg : W →* Multiplicative ℕ)
@@ -29,7 +34,7 @@ theorem mul_apply_eq_zero {R : Type u} [CommRing R] {P Q T : W → Prop} (h : �
       zero_mem' := rfl
       add_mem' := fun {x y} hx hy => by
         show (x + y) w = 0
-        rw [Finsupp.add_apply, show x w = 0 from hx, show y w = 0 from hy, add_zero] }
+        rw [MonoidAlgebra.coeff_add, Finsupp.add_apply, show x w = 0 from hx, show y w = 0 from hy, add_zero] }
   show f * g ∈ S
   rw [MonoidAlgebra.mul_def]
   refine S.sum_mem fun a ha => S.sum_mem fun b hb => ?_
@@ -47,7 +52,7 @@ def degGE (k : ℕ) : Ideal (MonoidAlgebra R W) where
   zero_mem' _ _ := rfl
   add_mem' {f g} hf hg w hw := by
     show (f + g) w = 0
-    rw [Finsupp.add_apply, hf w hw, hg w hw, add_zero]
+    rw [MonoidAlgebra.coeff_add, Finsupp.add_apply, hf w hw, hg w hw, add_zero]
   smul_mem' f g hg w hw := by
     refine mul_apply_eq_zero (P := fun _ => True) (Q := fun w => k ≤ Multiplicative.toAdd (deg w))
       (T := fun w => k ≤ Multiplicative.toAdd (deg w)) (fun a b _ hb => ?_) (fun w h => absurd trivial h)
@@ -88,10 +93,10 @@ def Homog (R : Type u) [CommRing R] (deg : W →* Multiplicative ℕ) (n : ℕ) 
   zero_mem' _ _ := rfl
   add_mem' {f g} hf hg w hw := by
     show (f + g) w = 0
-    rw [Finsupp.add_apply, hf w hw, hg w hw, add_zero]
+    rw [MonoidAlgebra.coeff_add, Finsupp.add_apply, hf w hw, hg w hw, add_zero]
   smul_mem' r f hf w hw := by
     show (r • f) w = 0
-    rw [Finsupp.smul_apply, hf w hw, smul_zero]
+    rw [MonoidAlgebra.coeff_smul, Finsupp.smul_apply, hf w hw, smul_zero]
 
 theorem of_mem_homog {w : W} {n : ℕ} (h : Multiplicative.toAdd (deg w) = n) :
     MonoidAlgebra.of R W w ∈ Homog R deg n :=
@@ -109,17 +114,17 @@ theorem homog_le {n : ℕ} {f : MonoidAlgebra R W} (hf : f ∈ Homog R deg n) : 
 
 /-- A homogeneous element of degree `n` with no term of degree `n` is zero. -/
 theorem homog_eq_zero {n : ℕ} {f : MonoidAlgebra R W} (hf : f ∈ Homog R deg n) (h : f ∈ degGE R deg (n + 1)) :
-    f = 0 := Finsupp.ext fun w => by
+    f = 0 := MonoidAlgebra.ext <| Finsupp.ext fun w => by
   by_cases hw : Multiplicative.toAdd (deg w) = n
   · exact h w (by omega)
   · exact hf w hw
 
 /-- The truncation `R[W] / degGE (m + 1)`. -/
-abbrev Trunc (R : Type u) [CommRing R] (deg : W →* Multiplicative ℕ) (m : ℕ) : Type _ :=
+noncomputable abbrev Trunc (R : Type u) [CommRing R] (deg : W →* Multiplicative ℕ) (m : ℕ) : Type _ :=
   MonoidAlgebra R W ⧸ degGE R deg (m + 1)
 
 /-- The quotient map as an algebra homomorphism. -/
-abbrev toTrunc (R : Type u) [CommRing R] (deg : W →* Multiplicative ℕ) (m : ℕ) : MonoidAlgebra R W →ₐ[R] Trunc R deg m :=
+noncomputable abbrev toTrunc (R : Type u) [CommRing R] (deg : W →* Multiplicative ℕ) (m : ℕ) : MonoidAlgebra R W →ₐ[R] Trunc R deg m :=
   Ideal.Quotient.mkₐ R (degGE R deg (m + 1))
 
 theorem toTrunc_eq_zero {m : ℕ} {f : MonoidAlgebra R W} : toTrunc R deg m f = 0 ↔ f ∈ degGE R deg (m + 1) :=

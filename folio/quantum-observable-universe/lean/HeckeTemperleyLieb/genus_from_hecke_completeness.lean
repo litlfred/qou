@@ -179,8 +179,8 @@ theorem genus_from_hecke_every_item :
   have mem : ∀ g r s : ℕ, (r, s) ∈ embeddableTorusKnots g ↔
       (r = 2 ∨ r = 3) ∧ r < s ∧ Nat.gcd r s = 1 ∧ (r - 1) * (s - 1) ≤ 2 * g := by
     intro g r s
-    simp only [embeddableTorusKnots, torusKnotGenus, Finset.mem_filter, Finset.mem_product,
-      Finset.mem_Icc]
+    rw [embeddableTorusKnots, Finset.mem_filter, Finset.mem_product, Finset.mem_Icc, Finset.mem_Icc]
+    simp only [torusKnotGenus]
     constructor
     · rintro ⟨⟨⟨h1, h2⟩, h3, h4⟩, h5, h6, h7⟩
       obtain rfl | rfl : r = 2 ∨ r = 3 := by omega

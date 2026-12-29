@@ -14,6 +14,11 @@ set_option autoImplicit false
 
 namespace MathlibExt.AugmentedMassSplit
 
+/-- Coefficient access `y m := y.coeff m`. Mathlib made `AddMonoidAlgebra` (hence `LaurentPolynomial`)
+a structure and dropped this coercion; restoring it keeps the statements below in their original form. -/
+noncomputable instance instCoeFunCoeff (S Γ : Type*) [Semiring S] : CoeFun (AddMonoidAlgebra S Γ) (fun _ => Γ → S) :=
+  ⟨fun y => ⇑y.coeff⟩
+
 /-- The basis `1, ε` of `A ⊕ A ε` with `ε² = 0`. -/
 noncomputable def pairBasis (A : Type*) [CommRing A] : Module.Basis (Fin 2) A (TrivSqZeroExt A A) :=
   Module.Basis.ofEquivFun
@@ -106,9 +111,9 @@ theorem topological_mass_every_item :
     have coef : ∀ f : LaurentPolynomial R,
         (∀ n : ℤ, (f * LaurentPolynomial.T (-n) : LaurentPolynomial R) 0 = 0) → f = 0 := by
       intro f hf
-      refine Finsupp.ext fun n => ?_
+      refine AddMonoidAlgebra.ext (Finsupp.ext fun n => ?_)
       have h : (f * (AddMonoidAlgebra.single (-n) (1 : R) : LaurentPolynomial R)) 0 = 0 := hf n
-      rw [AddMonoidAlgebra.mul_single_apply, mul_one, zero_add, neg_neg] at h
+      rw [AddMonoidAlgebra.coeff_mul_single_apply, mul_one, zero_add, neg_neg] at h
       exact h
     have h1 : x.fst = 0 := coef _ fun n => by
       have h := hx (TrivSqZeroExt.inr (LaurentPolynomial.T (-n)))
@@ -120,7 +125,7 @@ theorem topological_mass_every_item :
         op_smul_eq_mul] at h
     exact TrivSqZeroExt.ext h1 h2
   · rw [one_mul, TrivSqZeroExt.snd_inr]
-    exact Finsupp.single_eq_same
+    exact Finsupp.single_eq_same (a := (0 : ℤ)) (b := (1 : R))
   · rw [repr_mul_self (pair_raises _)]
     exact TrivSqZeroExt.fst_inr _ 1
 
