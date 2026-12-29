@@ -6,7 +6,7 @@ Every structure, state and particle word in the paper falls into one of three cl
 |---|---|---|---|
 | The category $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$ and its spin labels | the axioms of a quantum observable universe | forced | [spin labels](#prop:spin-labels) |
 | Rank two of the transcription functor $\tau$ | The [Noetherian vacuum algebra](#def:quantum-observable-universe) (axiom N0, former :refterm[N46]{#named-choice-n46}) | derived from an axiom | [rank two](#prop:transcription-fibre-rank-two), item 3 |
-| Pivotal structure and quantum dimension | rigidity and the balancing twist | forced | [classification of states](#prop:mass-states-classification), item 2 |
+| Pivotal structure and quantum dimension | rigidity and the time operator | forced | [classification of states](#prop:mass-states-classification), item 2 |
 | The symmetrising trace $\tau_0$ on $H_n(q)$ | the Markov property and $\tau_0(T_i) = 0$; the [Frobenius axioms](#prop:mass-states-classification) alone admit a family | forced, given positivity of the slot product | [classification of states](#prop:mass-states-classification), item 4 |
 
 **States.** A scalar observable is a state applied to the [mass with values in the representation ring](#def:mass-tower-su-q2-valued).

@@ -50,7 +50,7 @@ without torsion on $\mathrm{Hom}(\mathbf{1}, W \otimes W)$, non-self-duality hol
 the degree-2 volume form forces $\omega^2 = 1$, so a central phase never separates $V$ from its
 dual; degree 3 is the first degree whose volume form admits a separating phase. This is a
 reduction of the datum (the phase is the $N$-ality of $\mathrm{SU}(3)$), not a derivation of $W$:
-the object and the phase are still supplied. The balancing twist does not provide the phase,
+the object and the phase are still supplied. The time operator does not provide the phase,
 because it is natural but not monoidal. These statements hold over a generic commutative ring.
 
 **The octonions supply the phase, but only after adjoining $\sqrt 3$.** The complex structure
