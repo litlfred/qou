@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-closed-access-reference-index",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:closed-access-reference-index",
+  "kind": "prose",
+  "title": "Closed-access references by publisher and venue",
+  "tags": [
+    "appendix",
+    "references",
+    "open-access",
+    "bibliography"
+  ],
+  "text": "closed-access-reference-index.md",
+  "provenance": "authored"
+}

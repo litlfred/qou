@@ -193,5 +193,6 @@ export default paper({
     chapterRef({ dir: "appendix-knot-stokes-data" }),          // Annex H: q-Series Stokes Data of 4_1 and 5_2 (companion to Annex A; qou-mba8 split, owner 2026-12-27)
     chapterRef({ dir: "appendix-finite-duality" }),            // Annex I: Finite Duality over Ordered Rings (qou-mba8 split)
     chapterRef({ dir: "appendix-transfer-matrices" }),         // Annex J: Transfer Matrices, Interaction Matrices and Pauli Witnesses (qou-mba8 split)
+    chapterRef({ dir: "appendix-closed-access-index" }),       // Annex K: Index of Closed-Access References (moved from the Author's Note, referee critique 2026-12-29)
   ],
 });
