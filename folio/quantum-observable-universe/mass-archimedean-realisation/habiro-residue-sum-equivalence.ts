@@ -62,7 +62,7 @@ export default proposition({
     ref: "qou:QOU.MassTheory.MarkovTracePoleStructure.habiro_residue_sum_equivalence",
     validation: "not_checked",
   },
-  uses: ["prop:full-pole-structure-mass-trace", "prop:gb-residue-spectral-sum"],
+  uses: ["prop:full-pole-structure-mass-trace", "prop:gb-residue-spectral-sum", "prop:markov-trace-habiro-mittag-leffler"],
   proofs: ["prf:habiro-residue-sum-equivalence"],
   cites: ["habiro2004", "jones1987"],
   tags: [

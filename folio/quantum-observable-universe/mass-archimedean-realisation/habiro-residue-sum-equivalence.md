@@ -1,38 +1,6 @@
-*Let $T_w \in H_n(q)$ be a closed braid word, let $u = q^{1/2}$, and let
-$f_w(u) = \mathrm{tr}_M(T_w)\big|_{q = u^2} \in \mathbb{Q}(u)$ be its Markov
-trace at $z = q^3/(q^2+1)$. Then $f_w = \widetilde N / D$ with
-$\widetilde N \in \mathbb{Z}[u]$ and $D(u) = u^{e}(u^4+1)^{n-1}$ for some $e \ge 0$, and
-$\widetilde N$ has two exact rewritings:*
+*For each light atomic braid $T_w$ (the proton, neutron, deuteron, triton and helium-3), the Markov trace at $z = q^3/(q^2+1)$ has the two exact expansions of the [cyclotomic and partial-fraction proposition](#prop:markov-trace-habiro-mittag-leffler): the cyclotomic (Habiro) expansion, the image in the :refterm[Habiro ring]{#habiro-ring} of the [Habiro completion](#prop:full-pole-structure-mass-trace), and the partial-fraction split of the [residue spectral sum](#prop:gb-residue-spectral-sum). At every $q_0 > 0$ the two give the same value.*
 
-1. *the **cyclotomic (Habiro) expansion** $\widetilde N = \sum_{m<M} a_m(u)\,(u;u)_m$,
-   a finite sum with $a_m \in \mathbb{Z}[u]$ and $\deg a_m \le m$, the image of
-   $\widetilde N$ in the :refterm[Habiro ring]{#habiro-ring} under the embedding
-   $\mathbb{Z}[u] \hookrightarrow \widehat{\mathbb{Z}[u]}$ of the
-   [Habiro completion](#prop:full-pole-structure-mass-trace); and*
-
-2. *the **partial-fraction (Mittag-Leffler) decomposition**
-   $f_w = P(u) + A(u)\,u^{-e} + B(u)/(u^4+1)^{n-1}$ with $P, A, B \in \mathbb{Z}[u]$,
-   $\deg A < e$, $\deg B < 4(n-1)$: the entire part, the principal part at $u = 0$, and the
-   cyclotomic part of the [residue spectral sum](#prop:gb-residue-spectral-sum).*
-
-*For every $q_0 > 0$, with $u_0 = q_0^{1/2}$, the two values agree:*
-
-$$
-  \frac{\sum_{m<M} a_m(u_0)\,(u_0;u_0)_m}{D(u_0)}
-  \;=\; f_w(u_0) \;=\;
-  P(u_0) + \frac{A(u_0)}{u_0^{e}} + \frac{B(u_0)}{(u_0^4+1)^{n-1}} .
-$$
-
-The identification of the cyclotomic part with the stratum residues of the
-Gröbner--Shirshov residue spectral sum in its formal reading, where they carry the
-quantum dilogarithm $\Phi_q$ and a formal Cauchy kernel, is not part of this
-proposition. At $q_0 = 0$ neither side is defined.
-
-Through the
-[archimedean realization functor](#def:archimedean-realization-functor),
-which on the image of $\mathbb{Z}[u]$ is evaluation, this equality equates the
-cyclotomic-coefficient expansion on the Habiro side with the Mittag-Leffler polar
-decomposition into entire, origin-polar and cyclotomic parts on the residue-sum side.
+Through the [archimedean realization functor](#def:archimedean-realization-functor), which on the image of $\mathbb{Z}[u]$ is evaluation, this equates the Habiro side with the residue side. The identification of the cyclotomic part with the stratum residues of the residue spectral sum in its formal reading is not part of this proposition.
 
 **Numerical cross-validation.** Under the level-$2$ Wenzl Markov parameter
 $z_0 = q_0^3 / (q_0^2 + 1)$ evaluated at the calibrated

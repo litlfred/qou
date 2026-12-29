@@ -7,6 +7,7 @@ export default proof({
     "prop:habiro-residue-sum-equivalence",
     "prop:full-pole-structure-mass-trace",
     "prop:gb-residue-spectral-sum",
+    "prop:markov-trace-habiro-mittag-leffler",
   ],
   cites: ["habiro2004", "jones1987"],
 });

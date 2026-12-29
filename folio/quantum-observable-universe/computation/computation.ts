@@ -64,6 +64,8 @@ export default chapter({
         "graded-markov-trace-from-gs-filtration-proof",
         "gb-residue-spectral-sum",
         "gb-residue-spectral-sum-proof",
+        "markov-trace-habiro-mittag-leffler",
+        "markov-trace-habiro-mittag-leffler-proof",
         "cemetery-group",
         "cemetery-group-remark",
         "cemetery-group-emergence",
