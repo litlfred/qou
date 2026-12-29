@@ -201,3 +201,6 @@ The from-scratch rebuild of chi-helium-3-h9 / chi-tritium-h9 was stopped with th
 
 ## 2026-12-28T05:31:23Z — PR #20804 merged (thread "Drain public release and backlog epics")
 My commits for this bean are on main.
+
+## 2026-12-29 note (slice 4)
+witness_provenance_audit --strict is red on main fad554921d with 1 NOT_A_PRODUCER: probes/markov-trace-two-row-tower.witness.json -> markov_trace_two_row_tower_probe.py, which writes only to --out (no witness name in source). Options: scriptFile to the collect script plus a witness-name mention, or a declared multi-run producer. Not changed here.
