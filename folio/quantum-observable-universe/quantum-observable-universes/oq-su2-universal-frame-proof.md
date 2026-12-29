@@ -38,7 +38,7 @@ The antipode of a Hopf object reverses products, $\underline{S} \circ \mu = \mu 
 $$
   \delta_{X \otimes Y} \circ \beta_{Y,X} \;=\; (\mathrm{id}_A \otimes \beta_{Y,X}) \circ \delta_{Y \otimes X} .
 $$
-In $\delta_{Y \otimes X}$ the antipode puts the aether of $X$ in front of the aether of $Y$, which is the order needed for $X \otimes Y$. Both the right side and the formula of item 2 composed with $\beta_{Y,X}$ are then $\rho_Y \otimes \rho_X$, followed by one and the same braid, by $\underline{S} \otimes \underline{S}$ and by $\mu$. The braids agree because the crossing of the pair $Y \otimes A$ with the pair $X \otimes A$ can be made one strand at a time. Cancel $\beta_{Y,X}$.
+In $\delta_{Y \otimes X}$ the antipode puts the aether of $X$ in front of the aether of $Y$, which is the order needed for $X \otimes Y$. Both the right side and the formula of item 2 composed with $\beta_{Y,X}$ are then $\rho_Y \otimes \rho_X$, followed by one and the same braid, by $\underline{S} \otimes \underline{S}$ and by $\mu$. The braids agree because the crossing of the pair $Y \otimes A$ with the pair $X \otimes A$ can be made one strand at a time, and $\beta_{Y,X}$ can then be moved past the crossing of $X \otimes Y$ with $A \otimes A$ by naturality. Cancel $\beta_{Y,X}$.
 
 **Item 3.** Let $e \colon X \otimes Y \to R$ be a map of comodules: $e(x_{(0)} \otimes y_{(0)})\, x_{(1)} y_{(1)} = e(x \otimes y)\, 1$. Put $y_{(0)} \otimes S(y_{(1)})$ in place of $y$ and multiply. Since $y_{(1)}\, S(y_{(2)}) = \varepsilon(y_{(1)})\, 1$,
 $$
