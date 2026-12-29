@@ -339,8 +339,8 @@ points with `b ≠ 0` have the same image if and only if one of the permutations
 `1, (0 1)(2 3), (0 2)(1 3), (0 3)(1 2)` takes one to the other.
 
 Cited result: pjm-v154-n1-p09-s#theorem:2 (part; missing: that the period matrix of Bring's curve is
-`τ₀P` with `j` of the lattices of `τ₀` and `5τ₀` equal to these two values, and that the values
-determine `τ₀` modulo `Γ₀(5)`) -/
+`τ₀P` with `j(τ₀) = -5·29³/2⁵` and `j(5τ₀) = -25/2`, which the source prints in the opposite order;
+the two values determine `τ₀` modulo `Γ₀(5)` by `BringPeriodUnique.period_unique`) -/
 theorem toB_eq_iff (h30 : (30 : K) ≠ 0) (h : OnCurve x) (h' : OnCurve x') (h4 : x 4 = -1)
     (h4' : x' 4 = -1) {c c' : K} (hc : cb x * c = 1) (hc' : cb x' * c' = 1) :
     (-100 * c' ^ 2 = -100 * c ^ 2 ∧ 400 * cy x' * c' ^ 2 = 400 * cy x * c ^ 2) ↔

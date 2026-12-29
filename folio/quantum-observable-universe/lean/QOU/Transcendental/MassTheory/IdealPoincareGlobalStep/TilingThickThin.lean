@@ -41,7 +41,7 @@ open Topology
 
 /-- **Thick part compact up to symmetry, sections on the thin part: the tiles tile `X`.** -/
 theorem devMap_bijective_of_thick_thin {X J G : Type*} [TopologicalSpace X]
-    [SimplyConnectedSpace X] [LocPathConnectedSpace X]
+    [SimplyConnectedSpace X] [LocallyPathConnectedSpace X]
     [TopologicalSpace J] [DiscreteTopology J] [Group G] [MulAction G J] [MulAction G X]
     (τ : J → Set X) (R : X → J → J → Prop)
     (hRsymm : ∀ y k k', R y k k' → R y k' k)

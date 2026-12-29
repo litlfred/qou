@@ -25,7 +25,7 @@
     "iterated-integrals",
     "holonomy"
   ],
-  "leanRef": "qou:QOU.Torsion.ChenMultiplicativeIntegralBridge.IsShuffleGroupLike.chenSigMul",
+  "leanRef": "qou:QOU.Torsion.ChenMultiplicativeIntegralBridge.chen_signature_group_like",
   "text": "chen-signature-group-like.md",
   "provenance": "authored"
 }

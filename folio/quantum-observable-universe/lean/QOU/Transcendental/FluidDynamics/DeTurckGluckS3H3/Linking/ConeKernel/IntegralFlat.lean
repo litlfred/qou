@@ -70,7 +70,7 @@ lemma integral_flat {w : ℝ} (hw : 0 < w) :
       have : ContinuousAt (fun ρ : ℝ => 2 * ρ - 1) 1 := by fun_prop
       have h2 := this.tendsto.mono_left (nhdsWithin_le_nhds (s := Iio 1))
       norm_num at h2; exact h2
-    simpa only [div_eq_mul_inv] using h1.pos_mul_atTop one_pos
+    simpa only [div_eq_mul_inv, Pi.inv_apply] using h1.pos_mul_atTop one_pos
       (m0 1 (Or.inr rfl) _ nhdsWithin_le_nhds (Ioo_mem_nhdsLT zero_lt_one)).inv_tendsto_nhdsGT_zero
   have t0 : Tendsto (fun ρ => arctan ((2 * ρ - 1) / (2 * ρ * (1 - ρ) * w))) (𝓝[>] 0) (𝓝 (-(π / 2))) := by
     refine (tendsto_nhds_of_tendsto_nhdsWithin tendsto_arctan_atBot).comp ?_
@@ -78,7 +78,7 @@ lemma integral_flat {w : ℝ} (hw : 0 < w) :
       have : ContinuousAt (fun ρ : ℝ => 2 * ρ - 1) 0 := by fun_prop
       have h2 := this.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi 0))
       norm_num at h2; exact h2
-    simpa only [div_eq_mul_inv] using h1.neg_mul_atTop (by norm_num)
+    simpa only [div_eq_mul_inv, Pi.inv_apply] using h1.neg_mul_atTop (by norm_num)
       (m0 0 (Or.inl rfl) _ nhdsWithin_le_nhds (Ioo_mem_nhdsGT zero_lt_one)).inv_tendsto_nhdsGT_zero
   have hd := fun ρ (hρ : ρ ∈ Ioo (0 : ℝ) 1) => (hr ρ).add ((ha ρ hρ).const_mul (1 / (2 * w ^ 3)))
   simp only [sub_add_cancel] at hd

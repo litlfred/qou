@@ -86,25 +86,28 @@ theorem end0_eq_smul (f : obj δ 0 ⟶ obj δ 0) : f = f (TLDiagram.id 0) • �
 
 /-- **`End` of the empty object is `K`**, in the Karoubi envelope: the value on the empty diagram. -/
 noncomputable def endT0Equiv : End (T δ 0) ≃+* K where
-  toFun g := g.f (TLDiagram.id 0)
-  invFun c := ⟨c • 𝟙 (obj δ 0), by simp⟩
+  toFun g := g.asHom.f (TLDiagram.id 0)
+  invFun c := End.of ⟨c • 𝟙 (obj δ 0), by simp⟩
   left_inv g := by
+    apply End.ext
     apply Karoubi.hom_ext
-    exact (end0_eq_smul g.f).symm
+    exact (end0_eq_smul g.asHom.f).symm
   right_inv c := by
     show (c • 𝟙 (obj δ 0)) (TLDiagram.id 0) = c
     rw [hom_smul_apply, id_eq_dg]
     simp [dg]
   map_mul' g h := by
-    show (h ≫ g).f (TLDiagram.id 0) = g.f (TLDiagram.id 0) * h.f (TLDiagram.id 0)
-    rw [Karoubi.comp_f, end0_eq_smul h.f, end0_eq_smul g.f, Linear.smul_comp, Linear.comp_smul]
+    show (h.asHom ≫ g.asHom).f (TLDiagram.id 0) =
+      g.asHom.f (TLDiagram.id 0) * h.asHom.f (TLDiagram.id 0)
+    rw [Karoubi.comp_f, end0_eq_smul h.asHom.f, end0_eq_smul g.asHom.f, Linear.smul_comp,
+      Linear.comp_smul]
     have hid : (dg (TLDiagram.id 0) ≫ dg (TLDiagram.id 0) : obj δ 0 ⟶ obj δ 0) =
         dg (TLDiagram.id 0) := by
       rw [← id_eq_dg]; exact Category.comp_id _
     simp only [hom_smul_apply, id_eq_dg, hid, dg, if_true, mul_one]
     ring
   map_add' g h := by
-    show (g + h).f (TLDiagram.id 0) = g.f (TLDiagram.id 0) + h.f (TLDiagram.id 0)
+    show (g + h).asHom.f (TLDiagram.id 0) = g.asHom.f (TLDiagram.id 0) + h.asHom.f (TLDiagram.id 0)
     rfl
 
 end End0
@@ -122,24 +125,36 @@ noncomputable def endS : ∀ t, End (S hg t) ≃+* K
 
 variable {hg}
 
+omit [CommRing K] in
+theorem endOf_zero' {C : Type*} [Category C] [Preadditive C] {X : C} :
+    End.of (0 : X ⟶ X) = 0 := rfl
+
+omit [CommRing K] in
+theorem endOf_add' {C : Type*} [Category C] [Preadditive C] {X : C} (f g : X ⟶ X) :
+    End.of (f + g) = End.of f + End.of g := rfl
+
+omit [CommRing K] in
+theorem endOf_comp' {C : Type*} [Category C] {X : C} (f g : X ⟶ X) :
+    End.of (f ≫ g) = End.of g * End.of f := rfl
+
 /-- The scalar of a morphism between simple objects: zero between different simple objects,
 and the `End(S b) ≃+* K` value between equal ones. -/
 noncomputable def coef {a b : ℕ} (g : S hg a ⟶ S hg b) : K :=
-  if h : a = b then endS hg b (eqToHom (congrArg (S hg) h).symm ≫ g) else 0
+  if h : a = b then endS hg b (End.of (eqToHom (congrArg (S hg) h).symm ≫ g)) else 0
 
-theorem coef_self {a : ℕ} (g : S hg a ⟶ S hg a) : coef g = endS hg a g := by
+theorem coef_self {a : ℕ} (g : S hg a ⟶ S hg a) : coef g = endS hg a (End.of g) := by
   simp [coef]
 
 theorem coef_zero {a b : ℕ} : coef (0 : S hg a ⟶ S hg b) = 0 := by
   unfold coef
   split_ifs with h
-  · subst h; simp only [eqToHom_refl, Category.id_comp, map_zero]
+  · subst h; simp only [eqToHom_refl, Category.id_comp, endOf_zero', map_zero]
   · rfl
 
 theorem coef_add {a b : ℕ} (g g' : S hg a ⟶ S hg b) : coef (g + g') = coef g + coef g' := by
   unfold coef
   split_ifs with h
-  · subst h; simp only [eqToHom_refl, Category.id_comp, map_add]
+  · subst h; simp only [eqToHom_refl, Category.id_comp, endOf_add', map_add]
   · simp
 
 theorem coef_id (a : ℕ) : coef (𝟙 (S hg a)) = 1 := by
@@ -152,7 +167,7 @@ theorem coef_comp {a b c : ℕ} (g : S hg a ⟶ S hg b) (g' : S hg b ⟶ S hg c)
   · subst hab
     by_cases hbc : a = c
     · subst hbc
-      rw [coef_self, coef_self, coef_self, ← End.mul_def, map_mul, mul_comm]
+      rw [coef_self, coef_self, coef_self, endOf_comp', map_mul, mul_comm]
     · rw [hom_S_eq_zero hg hbc g', Limits.comp_zero, coef_zero, mul_zero]
   · rw [hom_S_eq_zero hg hab g, Limits.zero_comp, coef_zero, coef_zero, zero_mul]
 
@@ -164,18 +179,19 @@ noncomputable def coefHom (a b : ℕ) : (S hg a ⟶ S hg b) →+ K where
 
 /-- The morphism with a given scalar: `c` on `End(S a)` transported to `S b` if `a = b`, else `0`. -/
 noncomputable def lift (a b : ℕ) (c : K) : S hg a ⟶ S hg b :=
-  if h : a = b then (endS hg a).symm c ≫ eqToHom (congrArg (S hg) h) else 0
+  if h : a = b then ((endS hg a).symm c).asHom ≫ eqToHom (congrArg (S hg) h) else 0
 
 theorem coef_lift (a b : ℕ) (c : K) (h : a = b) : coef (lift (hg := hg) a b c) = c := by
   subst h
-  simp [lift, coef_self]
+  simp only [lift, coef_self, dite_true, eqToHom_refl, Category.comp_id]
+  exact (endS hg a).apply_symm_apply c
 
 /-- `coef` is injective. -/
 theorem eq_of_coef_eq {a b : ℕ} (g g' : S hg a ⟶ S hg b) (h : coef g = coef g') : g = g' := by
   by_cases hab : a = b
   · subst hab
     rw [coef_self, coef_self] at h
-    exact (endS hg a).injective h
+    exact congrArg End.asHom ((endS hg a).injective h)
   · rw [hom_S_eq_zero hg hab g, hom_S_eq_zero hg hab g']
 
 theorem coef_sum {a b : ℕ} {ι : Type*} (s : Finset ι) (g : ι → (S hg a ⟶ S hg b)) :
@@ -226,7 +242,7 @@ theorem Decomp.sum_comp_ι_π (l : D.J) {Y : Karoubi (TLCat K δ)} (u : ∀ j, Y
   · intro h; exact absurd (Finset.mem_univ l) h
 
 /-- The scalar of `ιⱼ ≫ f ≫ πᵢ`: how `f` sends the `j`-th summand into the `i`-th. -/
-noncomputable def Decomp.entry (f : End X) (i j : D.J) : K := coef (D.ι j ≫ f ≫ D.π i)
+noncomputable def Decomp.entry (f : End X) (i j : D.J) : K := coef (D.ι j ≫ f.asHom ≫ D.π i)
 
 theorem Decomp.entry_one (i j : D.J) : D.entry 1 i j = if i = j then 1 else 0 := by
   show coef (D.ι j ≫ 𝟙 X ≫ D.π i) = _
@@ -237,9 +253,10 @@ theorem Decomp.entry_one (i j : D.J) : D.entry 1 i j = if i = j then 1 else 0 :=
 
 theorem Decomp.entry_mul (f g : End X) (i k : D.J) :
     D.entry (f * g) i k = ∑ j, D.entry f i j * D.entry g j k := by
-  show coef (D.ι k ≫ (g ≫ f) ≫ D.π i) = _
-  have h : D.ι k ≫ (g ≫ f) ≫ D.π i = ∑ j, (D.ι k ≫ g ≫ D.π j) ≫ (D.ι j ≫ f ≫ D.π i) := by
-    conv_lhs => rw [Category.assoc, ← D.sum_π_ι_comp (f ≫ D.π i)]
+  show coef (D.ι k ≫ (g.asHom ≫ f.asHom) ≫ D.π i) = _
+  have h : D.ι k ≫ (g.asHom ≫ f.asHom) ≫ D.π i =
+      ∑ j, (D.ι k ≫ g.asHom ≫ D.π j) ≫ (D.ι j ≫ f.asHom ≫ D.π i) := by
+    conv_lhs => rw [Category.assoc, ← D.sum_π_ι_comp (f.asHom ≫ D.π i)]
     simp only [Preadditive.comp_sum, Category.assoc]
   rw [h, coef_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
@@ -248,7 +265,7 @@ theorem Decomp.entry_mul (f g : End X) (i k : D.J) :
 
 theorem Decomp.entry_add (f g : End X) (i j : D.J) :
     D.entry (f + g) i j = D.entry f i j + D.entry g i j := by
-  show coef (D.ι j ≫ (f + g) ≫ D.π i) = _
+  show coef (D.ι j ≫ (f.asHom + g.asHom) ≫ D.π i) = _
   rw [Preadditive.add_comp, Preadditive.comp_add, coef_add]
   rfl
 
@@ -258,7 +275,7 @@ theorem Decomp.entry_zero (i j : D.J) : D.entry (0 : End X) i j = 0 := by
 
 /-- Entries between different simple objects vanish. -/
 theorem Decomp.entry_eq_zero (f : End X) {i j : D.J} (h : D.s i ≠ D.s j) : D.entry f i j = 0 := by
-  rw [Decomp.entry, hom_S_eq_zero hg (Ne.symm h) (D.ι j ≫ f ≫ D.π i), coef_zero]
+  rw [Decomp.entry, hom_S_eq_zero hg (Ne.symm h) (D.ι j ≫ f.asHom ≫ D.π i), coef_zero]
 
 /-- Every endomorphism is the sum of its pieces `πⱼ ≫ (ιⱼ ≫ f ≫ πᵢ) ≫ ιᵢ`. -/
 theorem Decomp.eq_sum_pieces (f : X ⟶ X) :
@@ -273,15 +290,17 @@ theorem Decomp.eq_sum_pieces (f : X ⟶ X) :
 /-- **The entries determine the endomorphism.** -/
 theorem Decomp.eq_of_entry_eq {f g : End X} (h : ∀ i j, D.entry f i j = D.entry g i j) :
     f = g := by
-  have hp : ∀ i j, D.ι j ≫ f ≫ D.π i = D.ι j ≫ g ≫ D.π i := fun i j =>
+  have hp : ∀ i j, D.ι j ≫ f.asHom ≫ D.π i = D.ι j ≫ g.asHom ≫ D.π i := fun i j =>
     eq_of_coef_eq _ _ (h i j)
-  rw [D.eq_sum_pieces f, D.eq_sum_pieces g]
+  apply End.ext
+  rw [D.eq_sum_pieces f.asHom, D.eq_sum_pieces g.asHom]
   simp_rw [hp]
 
 /-- **Every block-diagonal array of scalars is reached.** -/
 theorem Decomp.exists_entry_eq (e : D.J → D.J → K) (he : ∀ i j, D.s i ≠ D.s j → e i j = 0) :
     ∃ f : End X, ∀ i j, D.entry f i j = e i j := by
-  refine ⟨∑ i, ∑ j, D.π j ≫ lift (hg := hg) (D.s j) (D.s i) (e i j) ≫ D.ι i, fun l k => ?_⟩
+  refine ⟨End.of (∑ i, ∑ j, D.π j ≫ lift (hg := hg) (D.s j) (D.s i) (e i j) ≫ D.ι i),
+    fun l k => ?_⟩
   show coef (D.ι k ≫ (∑ i, ∑ j, D.π j ≫ lift (hg := hg) (D.s j) (D.s i) (e i j) ≫ D.ι i) ≫
     D.π l) = e l k
   rw [Preadditive.sum_comp, Preadditive.comp_sum]
@@ -442,7 +461,7 @@ variable (hg : ∀ k, IsUnit (qint δ (k + 1)))
 /-- `End` in `TLCat` and in its Karoubi envelope agree for the identity idempotent. -/
 noncomputable def endToKaroubi (N : ℕ) : End (obj δ N) ≃+* End (T δ N) :=
   { (Functor.FullyFaithful.ofFullyFaithful (toKaroubi (TLCat K δ))).mulEquivEnd (obj δ N) with
-    map_add' := fun _ _ => (toKaroubi (TLCat K δ)).map_add }
+    map_add' := fun _ _ => End.ext (toKaroubi (TLCat K δ)).map_add }
 
 /-- **Wedderburn decomposition of `TL_{n+1}(δ)` at generic `q`**, over every commutative ring in
 which the quantum integers are units: a product, over the simple objects with `t` strands occurring

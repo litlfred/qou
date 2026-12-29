@@ -75,7 +75,7 @@ from shared_alpha_octupole_and_gm_spin_qbeta_probe import (  # noqa: E402
 )
 from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     compute_k2_slot1_invariants,
-    solve_form_b_alpha,
+    solve_form_c_alpha,
 )
 from unified_bstarstar_joint_probe import (  # noqa: E402
     build_tfcg_oct_complex,
@@ -782,7 +782,7 @@ def _evaluate_neutral_atomic_comparison_boundary(q0: mp.mpf) -> dict[str, Any]:
 
     hbar_c_mev_fm = ce.HBAR_C_MEV_FM
     lam_pi_fm = hbar_c_mev_fm / m_pi
-    alpha_q = solve_form_b_alpha(q0)
+    alpha_q = solve_form_c_alpha(q0)
     e2_mev_fm = alpha_q * hbar_c_mev_fm
     e_hartree_mev = m_e_codata * (alpha_q ** 2)
     e_hartree_ev = e_hartree_mev * million

@@ -134,7 +134,7 @@ theorem sympl_nondegenerate : (sympl n).Nondegenerate := by
       simpa [sympl_apply, Pi.single_apply] using this
     · have := ha (Pi.single i 1, 0)
       simpa [sympl_apply, Pi.single_apply] using this
-  exact fun a ha => key a ha
+  exact ⟨fun a ha => key a ha, fun b hb => key b fun a => by rw [sympl_swap, hb a, neg_zero]⟩
 
 /-- An isotropic subspace of dimension `n` is its own orthogonal space. -/
 theorem mem_range_of_orthogonal {L : (Fin n → ℚ) →ₗ[ℚ] (Fin n → ℚ) × (Fin n → ℚ)}
@@ -142,7 +142,7 @@ theorem mem_range_of_orthogonal {L : (Fin n → ℚ) →ₗ[ℚ] (Fin n → ℚ)
     {v : (Fin n → ℚ) × (Fin n → ℚ)} (hv : ∀ a, sympl n (L a) v = 0) : ∃ a, L a = v := by
   have h1 : Module.finrank ℚ (LinearMap.range L) = n := by
     rw [LinearMap.finrank_range_of_inj hL, Module.finrank_fin_fun]
-  have h2 := LinearMap.BilinForm.finrank_orthogonal sympl_nondegenerate sympl_isRefl
+  have h2 := LinearMap.BilinForm.finrank_orthogonal sympl_nondegenerate
     (LinearMap.range L)
   have h3 : LinearMap.range L ≤ (sympl n).orthogonal (LinearMap.range L) := by
     rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩

@@ -145,15 +145,17 @@ def main():
 
     # Load symbolic y_λ for n=3
     import json
-    witness_path = HERE / "y-lambda-wenzl-bridge-symbolic-witness.json"
+    # The y_lambda witness stays in computations/; this script moved to phase5/.
+    # A missing file must stop the run: skipping every partition gave tr_M = 0
+    # and a red lean_form_match that was a path bug, not a finding (bean qou-ad4t).
+    witness_path = HERE.parent / "y-lambda-wenzl-bridge-symbolic-witness.json"
     y_sym_map = {}
-    if witness_path.exists():
-        doc = json.load(open(witness_path))
-        tables = doc.get("tables_by_n", doc.get("data", {}).get("tables_by_n", {}))
-        n3 = tables.get("3", {})
-        for w in n3.get("weights", []):
-            part = tuple(w["partition"])
-            y_sym_map[part] = sp.sympify(w["y_lambda_symbolic"], locals={"q": q})
+    doc = json.load(open(witness_path))
+    tables = doc.get("tables_by_n", doc.get("data", {}).get("tables_by_n", {}))
+    n3 = tables.get("3", {})
+    for w in n3.get("weights", []):
+        part = tuple(w["partition"])
+        y_sym_map[part] = sp.sympify(w["y_lambda_symbolic"], locals={"q": q})
 
     # Compute per-partition
     shapes = [(3,), (2, 1), (1, 1, 1)]

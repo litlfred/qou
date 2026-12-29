@@ -15,6 +15,7 @@
   "title": "Planck steps as jet orders: Taylor approximation of $E$ at the Big Bang",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-discrete-planck-step",
+    "papers/quantum-observable-universe/blocks/def-information-theoretic-time",
     "papers/quantum-observable-universe/blocks/prop-jet-prolongation",
     "papers/quantum-observable-universe/blocks/def-recursive-brane-tower",
     "papers/quantum-observable-universe/blocks/prop-color-elliptic",

@@ -402,6 +402,22 @@
         "reviewed_at": "2026-11-21T15:41:19.000Z",
         "reviewed_sha": "b4462291792db2960aeddb6ad2c5595c8a0af760",
         "evidence": "Lean docstring updated in b44622917: 'selected', L± closing to the unknot, witness stated as absent, Ref lines on nuclear-interactions/. Narrative and Lean now agree; lean-direct exit 0."
+      },
+      {
+        "field_hash": {
+          "md": "5d757b1ffb6f",
+          "ts": "49935c506389",
+          "lean": "ecc5700bd10a",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "97bf05d9e4100d327b7d7914442ab2c9ae687c80",
+        "notes": "Narrative matches He4NormalForm.he4_demand; one sentence corrected"
       }
     ],
     "proof-rater-strategy-clarity": [

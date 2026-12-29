@@ -3,8 +3,9 @@ import Mathlib.Algebra.Order.Ring.Abs
 /-!
 # QOU.Molecular.h2_lp_dual_binding
 
-**Conjecture (conditional on [`conj:q-integer-mass-formula`])**
-([`conj:h2-lp-dual-binding`](../../../quantum-observable-universe/molecular-construction/h2-lp-dual-binding.md)):
+**Conditional form.** The paper's statement `prop:h2-lp-dual-binding` is
+`QOU.Molecular.SelectionStatements.h2_interleaved_least`, which needs no selection hypothesis. This file
+keeps the consequences of an assumed selection:
 *The LP dual of the H₂ molecular braid selects the interleaved ordering `[𝔭₁, e₂, 𝔭₂, e₁]`
 as the ground state, with molecular volume `Φ₁^{H₂} = Σ_{i=0..2} logMag |V̂ᵢ^{H₂}|` and
 non-negative binding shadow price `y_cov* = Φ₁^sep − Φ₁^{H₂} ≥ 0`.*

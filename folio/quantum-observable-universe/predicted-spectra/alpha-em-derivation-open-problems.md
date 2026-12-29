@@ -5,7 +5,7 @@ $$
   \;\approx\; 136.823 \quad \text{at}\;\; q = q_0.
 $$
 
-This agrees with the CODATA-2022 \cite{codata2022} value $137.035999177(21)$ to within $-0.155\%$. The bare formula reproduces the fine-structure constant to three significant figures with no free parameters. A relative gap of $1.55 \times 10^{-3}$ remains. Two prior attempts to close this gap are open conjectures:
+This agrees with the CODATA-2022 \cite{codata2022} value $137.035999177(21)$ to within $-0.155\%$. The bare formula reproduces the fine-structure constant to three significant figures with no free parameters. A relative gap of $1.55 \times 10^{-3}$ remains. Two candidate closures of this gap are open conjectures:
 
 | Form | Statement | Residual at $q_0$ | Status |
 |------|-----------|-------------------|--------|
@@ -15,7 +15,7 @@ This agrees with the CODATA-2022 \cite{codata2022} value $137.035999177(21)$ to 
 
 *Anchor and truncation sensitivity.* The rows above evaluate at the proton-anchored $q_0$ with the geometric tower resummed in closed form, matching [the Chern-Simons block](#rem:em-coupling-chern-simons). Evaluated instead at the lepton-anchored $q$ under the second-order truncation $1 + \delta_{CS} + \delta_{CS}^2\kappa$, Form A gives a residual of $-4.0\times 10^{-7}$ ($-399.53$ ppb) with exact-match parameter $\kappa \approx 1.888$ ($1.8880423$), while Form B evaluated at the lepton-anchored $q$ against CODATA-2018 \cite{codata2018} gives $+6.7\times 10^{-9}$ ($6.672$ ppb).
 
-**Why both prior attempts fail**
+**Why both candidate forms fail**
 
 **Form A's $\kappa$ is incorrect.** The Witten-1988 Gram-determinant identification gives $\kappa \approx 1.722$. Matching CODATA at the proton-pinned $q_0$, with the tower resummed, requires $\kappa \approx 1.9153$. The discrepancy is $11.2\%$ and cannot be quadrature error: resummation is worth $11.06$ ppb against a $468$ ppb gap, about one part in forty. The identification $\kappa \approx 1.722$ was never proved.
 
@@ -50,7 +50,7 @@ at $7.4 \times 10^{-4}$ relative residual. This structure relates to $\mathrm{Vo
 A natural ansatz deforms the Gram matrix by a framing correction $\mathcal{A}$ induced by a chiral anomaly on Bring's surface, $G_{\mathrm{CS},n}' = G_{\mathrm{CS},n} \otimes \mathcal{A}$. Every $G$ in this section is a **Chern--Simons** pairing Gram on Bring's surface, indexed by jet level $n$; none of them is the Markov--Gram $\mathrm{tr}_M(b_i b_j)$ of the $H_3(q)$ normal-form basis ([Frobenius Gram matrix](#prop:frobenius-gram-matrix)), whose own determinants appear elsewhere in the corpus under the same glyph and whose $q$-dependence runs through the Markov parameter $z$, which never enters here. There are two sub-cases:
 
 1. **Scalar $\mathcal{A} \in R$.** For an $N \times N$ Gram matrix, $\det G_{\mathrm{CS},n}' = \mathcal{A}^N \det G_{\mathrm{CS},n}$. The determinant ratio $\kappa = \det G_{\mathrm{CS},n} / \det G_{\mathrm{CS},n-1}$ becomes $\kappa' = \mathcal{A}^{\dim G_{\mathrm{CS},n} - \dim G_{\mathrm{CS},n-1}} \cdot \kappa_{\text{Witten}}$. This is a fixed power of $\mathcal{A}$ multiplying the Witten value. The corrected $1/\alpha_{EM}$ takes the multiplicative form $q[9]_q[10]_q \cdot (1 + \delta_{CS} + \mathcal{A}^{\Delta\dim}\kappa_{\text{Witten}}\delta_{CS}^2)$.
-2. **Block-diagonal $2{\times}2$ $\mathcal{A}$**. This acts on the two Hecke eigenchannels $V_{(2)}, V_{(1,1)}$. The determinant of $G_{\mathrm{CS},n}'$ factors as a product of per-channel scalar powers. Again, $\kappa'$ is a multiplicative perturbation of $\kappa_{\text{Witten}}$. This "old derivation" route yielded $\kappa \approx 1.722$. It agrees with the Wedderburn-block Plancherel sum but falls short of the CODATA value.
+2. **Block-diagonal $2{\times}2$ $\mathcal{A}$**. This acts on the two Hecke eigenchannels $V_{(2)}, V_{(1,1)}$. The determinant of $G_{\mathrm{CS},n}'$ factors as a product of per-channel scalar powers. Again, $\kappa'$ is a multiplicative perturbation of $\kappa_{\text{Witten}}$. This route yields $\kappa \approx 1.722$. It agrees with the Wedderburn-block Plancherel sum but falls short of the CODATA value.
 
 Both sub-cases live in the multiplicative $q$-rational family. The 100-dps PSLQ scan over the 54-element basis ruled out this family. Any Gram deformation preserving block-diagonal structure on $V_{(2)} \oplus V_{(1,1)}$ cannot close the gap.
 

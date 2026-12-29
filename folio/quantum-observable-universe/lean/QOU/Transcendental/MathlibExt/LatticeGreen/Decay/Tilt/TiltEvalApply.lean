@@ -21,11 +21,11 @@ variable {ι : Type*} [Fintype ι]
 
 /-- The value of a Laurent polynomial at the tilted point. -/
 noncomputable def tiltEval (l θ : ι → ℝ) : AddMonoidAlgebra ℂ (ι → ℤ) →ₐ[ℂ] ℂ :=
-  AddMonoidAlgebra.lift ℂ (ι → ℤ) ℂ (tiltChar l θ)
+  AddMonoidAlgebra.lift ℂ ℂ (ι → ℤ) (tiltChar l θ)
 
 theorem tiltEval_apply (l θ : ι → ℝ) (p : AddMonoidAlgebra ℂ (ι → ℤ)) :
     tiltEval l θ p =
-      ∑ y ∈ p.support, p y * Complex.exp ((dot y l : ℝ) + (dot y θ : ℝ) * Complex.I) :=
+      ∑ y ∈ p.coeff.support, p.coeff y * Complex.exp ((dot y l : ℝ) + (dot y θ : ℝ) * Complex.I) :=
   (AddMonoidAlgebra.lift_apply (tiltChar l θ) p).trans (Finset.sum_congr rfl fun _ _ => rfl)
 
 end LatticeWalk.Decay

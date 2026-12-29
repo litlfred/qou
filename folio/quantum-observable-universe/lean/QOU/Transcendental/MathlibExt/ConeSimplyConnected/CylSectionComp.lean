@@ -53,7 +53,7 @@ theorem cylSection_comp {z z' : X × I} (δ : Path z z') :
     rw [h₂]
     change _ ≫ (_ ≫ mapClass (column f g (δ u).1) (0 * (δ u).2) (1 * (δ u).2) ≫ _) ≫ _ = _
     rw [mapClass_congr (column f g (δ u).1) (zero_mul _) (one_mul _)]
-    simp
+    exact SSet.eqToHom_comp_collect _ _ _ _ _ _ _
   have hsq := (mapClass_comp G (0, 0) (1, 0) (1, 1)).trans (mapClass_comp G (0, 0) (0, 1) (1, 1)).symm
   have right := mapClass_eq G ((Path.refl 1).prod (seg 0 1))
   rw [pathClass_congr (γ' := δ.map (cyl f g).hom.continuous) (fun t => by
@@ -72,11 +72,6 @@ theorem cylSection_comp {z z' : X × I} (δ : Path z z') :
   rw [cylSection, cylSection, ← hγ]
   simp only [Category.assoc]
   refine congrArg (W (f z.1) ≫ ·) ?_
-  have e₀ : G (0, 0) = incl f g (f z.1) := by
-    change cyl f g _ = _; rw [zero_mul, δ.source, cyl_zero_apply]
-  have e₁ : cyl f g z' = G (1, 1) := by
-    change _ = cyl f g _; rw [one_mul, δ.target]
-  rw [← cancel_epi (eqToHom (fg_congr e₀)), ← cancel_mono (eqToHom (fg_congr e₁))]
-  simpa using hsq
+  exact SSet.eqToHom_square hsq _ _
 
 end TopCat.doubleCylinder

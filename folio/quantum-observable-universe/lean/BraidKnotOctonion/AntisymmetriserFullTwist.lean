@@ -133,7 +133,8 @@ theorem antisymm_mul_descSum (m : ℕ) : antisymm q qi (m + 1)
   refine (Fintype.sum_prod_type (fun p : cosetIndex m × Fin (m + 2) =>
     (-qi) ^ cosetLen (m + 1) p • cosetFam (K := R) (q := q) (qi := qi) (m + 1) p)).trans ?_
   refine Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun j _ => ?_
-  rw [cosetFam_succ, map_smul, smul_mul_smul_comm, ← pow_add]
+  erw [cosetFam_succ]
+  rw [map_smul, smul_mul_smul_comm, ← pow_add]
   rfl
 
 variable {q qi}
@@ -221,11 +222,11 @@ variable {R : Type u} [CommRing R] {q qi : R}
 `q²`; if every crossing is multiplied by `c`, it is multiplication by `c^{2N} q²`. -/
 theorem action_monodromy (h : q * qi = 1) (m : ℕ) (c : R) (v : P R (m + 1) (m + 2)) :
     ((crossing (n := m + 1) q qi h).heckeAction (m + 1)
-        (around (fun i => c • sg q qi (m + 1) i) (m + 1))).hom
+        (around (fun i => c • sg q qi (m + 1) i) (m + 1))).asHom.hom
       (((crossing (n := m + 1) q qi h).heckeAction (m + 1)
-        (heckeIncl R q qi m (antisymm q qi m))).hom v)
+        (heckeIncl R q qi m (antisymm q qi m))).asHom.hom v)
       = (c ^ (2 * (m + 1)) * q ^ 2) • ((crossing (n := m + 1) q qi h).heckeAction (m + 1)
-        (heckeIncl R q qi m (antisymm q qi m))).hom v := by
+        (heckeIncl R q qi m (antisymm q qi m))).asHom.hom v := by
   have hcom : qJM R q qi (m + 1) (m + 1) * heckeIncl R q qi m (antisymm q qi m)
       = heckeIncl R q qi m (antisymm q qi m) * qJM R q qi (m + 1) (m + 1) := by
     rw [QOU.SchurWeyl.HeckeSeparable.qJM_eq q qi h, add_mul, mul_add, one_mul, mul_one, smul_mul_assoc,
@@ -252,7 +253,7 @@ noncomputable def app (b : Fin n) : (k : ℕ) → (P R n k →ₗ[R] P R n (k + 
 theorem app_tvec (b : Fin n) : ∀ (k : ℕ) (a : Fin k → Fin n),
     app R b k (tvec k a) = tvec (k + 1) (Fin.snoc (α := fun _ => Fin n) a b)
   | 0, a => by
-    refine (LinearMap.toSpanSingleton_one R (P R n 1) _).trans (congrArg (tvec 1) ?_)
+    refine ((LinearMap.toSpanSingleton_apply R (P R n 1) _ 1).trans (one_smul R _)).trans (congrArg (tvec 1) ?_)
     funext i
     rw [Subsingleton.elim i (Fin.last 0), Fin.snoc_last]
   | k + 1, a => by
@@ -318,9 +319,9 @@ theorem gen_app (h : q * qi = 1) (m : ℕ) (i : Fin m) (b : Fin n) (v : P R n (m
 
 /-- The Hecke algebra of the first strands commutes with `- ⊗ e_b`. -/
 theorem action_app (h : q * qi = 1) (m : ℕ) (b : Fin n) (x : Hecke R q qi m) :
-    ∀ v : P R n (m + 1), ((crossing (n := n) q qi h).heckeAction (m + 1) (heckeIncl R q qi m x)).hom
+    ∀ v : P R n (m + 1), ((crossing (n := n) q qi h).heckeAction (m + 1) (heckeIncl R q qi m x)).asHom.hom
         (app R b (m + 1) v)
-      = app R b (m + 1) (((crossing (n := n) q qi h).heckeAction m x).hom v) := by
+      = app R b (m + 1) (((crossing (n := n) q qi h).heckeAction m x).asHom.hom v) := by
   have hx : x ∈ Algebra.adjoin R (Set.range (Hecke.σ R q qi m)) := by
     rw [adjoin_range_σ_eq_top]; trivial
   induction hx using Algebra.adjoin_induction with
@@ -347,10 +348,10 @@ letter, has coefficient `1` on that word. -/
 theorem coord_action_antisymm (h : q * qi = 1) {m : ℕ} (d : Fin (m + 1) → Fin n) (hd : StrictAnti d)
     (b : Fin n) :
     coord (m + 2) (Fin.snoc (α := fun _ => Fin n) d b)
-      (((crossing (n := n) q qi h).heckeAction (m + 1) (heckeIncl R q qi m (antisymm q qi m))).hom
+      (((crossing (n := n) q qi h).heckeAction (m + 1) (heckeIncl R q qi m (antisymm q qi m))).asHom.hom
         (tvec (m + 2) (Fin.snoc (α := fun _ => Fin n) d b))) = 1 := by
   let evalV : End (P R n (m + 1)) →ₗ[R] P R n (m + 1) :=
-    { toFun := fun f => f.hom (tvec (m + 1) d)
+    { toFun := fun f => f.asHom.hom (tvec (m + 1) d)
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
   have hev : ∀ w, evalV ((crossing (n := n) q qi h).heckeAction m
@@ -374,11 +375,11 @@ end Append
 `c^{2N} q² = 1`. -/
 theorem monodromy_eq_iff (h : q * qi = 1) (m : ℕ) (c r : R) :
     (∀ v : P R (m + 1) (m + 2), ((crossing (n := m + 1) q qi h).heckeAction (m + 1)
-        (around (fun i => c • sg q qi (m + 1) i) (m + 1))).hom
+        (around (fun i => c • sg q qi (m + 1) i) (m + 1))).asHom.hom
       (((crossing (n := m + 1) q qi h).heckeAction (m + 1)
-        (heckeIncl R q qi m (antisymm q qi m))).hom v)
+        (heckeIncl R q qi m (antisymm q qi m))).asHom.hom v)
       = r • ((crossing (n := m + 1) q qi h).heckeAction (m + 1)
-        (heckeIncl R q qi m (antisymm q qi m))).hom v) ↔ r = c ^ (2 * (m + 1)) * q ^ 2 := by
+        (heckeIncl R q qi m (antisymm q qi m))).asHom.hom v) ↔ r = c ^ (2 * (m + 1)) * q ^ 2 := by
   refine ⟨fun hr => ?_, fun hr v => hr ▸ action_monodromy h m c v⟩
   have hd := strictAnti_decWord (m := m) (n := m + 1) le_rfl
   have h1 := (hr (tvec (m + 2) (Fin.snoc (α := fun _ => Fin (m + 1)) (decWord le_rfl) 0))).symm.trans
@@ -398,11 +399,11 @@ that is `c = q^{-1/N}`. -/
 theorem monodromy_trivial_iff (h : q * qi = 1) (m : ℕ) {c x : R} (hc : 0 < c) (hx : 0 < x)
     (hq : x ^ (m + 1) = q) :
     (∀ v : P R (m + 1) (m + 2), ((crossing (n := m + 1) q qi h).heckeAction (m + 1)
-        (around (fun i => c • sg q qi (m + 1) i) (m + 1))).hom
+        (around (fun i => c • sg q qi (m + 1) i) (m + 1))).asHom.hom
       (((crossing (n := m + 1) q qi h).heckeAction (m + 1)
-        (heckeIncl R q qi m (antisymm q qi m))).hom v)
+        (heckeIncl R q qi m (antisymm q qi m))).asHom.hom v)
       = ((crossing (n := m + 1) q qi h).heckeAction (m + 1)
-        (heckeIncl R q qi m (antisymm q qi m))).hom v) ↔ c * x = 1 := by
+        (heckeIncl R q qi m (antisymm q qi m))).asHom.hom v) ↔ c * x = 1 := by
   have h1 := monodromy_eq_iff h m c 1
   simp only [one_smul] at h1
   have h2 : c ^ (2 * (m + 1)) * q ^ 2 = (c * x) ^ (2 * (m + 1)) := by

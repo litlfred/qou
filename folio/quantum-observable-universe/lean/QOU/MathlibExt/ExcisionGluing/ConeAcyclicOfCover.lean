@@ -1,5 +1,7 @@
 import QOU.Transcendental.MathlibExt.ExcisionGluing.IsGluingSmall
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # ExcisionGluing: `smallMap`
 
@@ -22,14 +24,15 @@ variable {k : Type u} [Ring k] {X Y : TopCat.{u}}
 /-- The map of small simplices of a map of spaces. -/
 noncomputable def smallMap (f : X ⟶ Y) (V₁ V₂ : Set Y) :
     (small {f ⁻¹' V₁, f ⁻¹' V₂}).toSSet ⟶ (small {V₁, V₂}).toSSet where
-  app m s := ⟨(toSSet.map f).app m s.1, by
+  app m := TypeCat.ofHom fun s => ⟨(toSSet.map f).app m s.1, by
     obtain ⟨s, W, hW, h⟩ := s
     rcases hW with rfl | rfl
     · exact ⟨V₁, Or.inl rfl, by rintro _ ⟨p, rfl⟩; exact h ⟨p, rfl⟩⟩
     · exact ⟨V₂, Or.inr rfl, by rintro _ ⟨p, rfl⟩; exact h ⟨p, rfl⟩⟩⟩
   naturality m m' θ := by
-    funext s
-    exact Subtype.ext (congrFun ((toSSet.map f).naturality θ) s.1)
+    refine ConcreteCategory.hom_ext _ _ fun s => ?_
+    apply Subtype.ext
+    exact ConcreteCategory.congr_hom ((toSSet.map f).naturality θ) s.1
 
 /-- **Gluing over a cover.** If `f` is an isomorphism on homology over two sets whose interiors cover
 `Y`, and over their intersection, then it is an isomorphism on homology. -/
@@ -52,8 +55,10 @@ theorem coneAcyclic_of_cover (f : X ⟶ Y) (V₁ V₂ : Set Y) (hc : interior V�
     refine ConeAcyclic.glue (isGluing_small (f ⁻¹' V₁) (f ⁻¹' V₂)) (isGluing_small V₁ V₂)
       (φ₀ := (chains k).map (restrict f (V₁ ∩ V₂))) (φ₁ := (chains k).map (restrict f V₁))
       (φ₂ := (chains k).map (restrict f V₂)) ?_ ?_ ?_ ?_ h₀ h₁ h₂
-    · rw [← Functor.map_comp, ← Functor.map_comp]; rfl
-    · rw [← Functor.map_comp, ← Functor.map_comp]; rfl
+    · exact ((chains k).map_comp _ _).symm.trans
+        ((chains k).map_comp (restrict f (V₁ ∩ V₂)) (subMap Set.inter_subset_left))
+    · exact ((chains k).map_comp _ _).symm.trans
+        ((chains k).map_comp (restrict f (V₁ ∩ V₂)) (subMap Set.inter_subset_right))
     · refine ((SSet.chains k).map_comp _ _).symm.trans (Eq.trans ?_ ((SSet.chains k).map_comp _ _))
       rfl
     · refine ((SSet.chains k).map_comp _ _).symm.trans (Eq.trans ?_ ((SSet.chains k).map_comp _ _))

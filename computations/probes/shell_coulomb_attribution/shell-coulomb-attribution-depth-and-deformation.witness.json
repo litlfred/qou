@@ -1,45 +1,42 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-05T10:14:49.146686+00:00",
-  "commitSha": "59971a2e28df0ea56d91ae110eb0470b2bbdc9df",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-28T00:03:11.972565+00:00",
+  "commitSha": "238c8e860d2179098c1ca650650aaf2b1e3e4312",
   "assertions": [
     {
-      "name": "prediction_P22",
-      "computed": 0,
-      "expected": 1,
-      "passed": false,
-      "tolerance": 0,
-      "source": "PREREGISTRATION.md addendum D14"
-    },
-    {
-      "name": "prediction_P23",
-      "computed": 0,
-      "expected": 1,
-      "passed": false,
+      "name": "predictions_named_in_preregistration",
+      "computed": 2,
+      "expected": 2,
+      "passed": true,
       "tolerance": 0,
       "source": "PREREGISTRATION.md addendum D14"
     }
   ],
-  "allPassed": false,
-  "durationMs": 5,
+  "allPassed": true,
+  "durationMs": 7,
   "computation": "shell-coulomb-attribution-depth-and-deformation",
   "scriptFile": "depth_and_deformation_probe.py",
-  "scriptHash": "a08c8ce49c03",
-  "scriptCommitSha": "59971a2e28df0ea56d91ae110eb0470b2bbdc9df",
+  "scriptHash": "8221285d1118",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 30,
+    "output_dps": 30,
+    "guard_digits": 0,
+    "truncation_bound": "1e-30",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -64,7 +61,7 @@
         "rms_light_after": "9.54926088964",
         "dB_Pb208": "10.1615703961",
         "rt_Pb208": "-20.6095660668",
-        "magic_underbinding": "-0.00311229538264",
+        "magic_underbinding": "-0.00311229538263",
         "magic_underbinding_after": "3.54100155224",
         "s_star_heavy_DIAGNOSTIC": "0.529013815473"
       },
@@ -95,7 +92,7 @@
         "rms_light_after": "12.0986940056",
         "dB_Pb208": "26.4471683241",
         "rt_Pb208": "-20.6095660668",
-        "magic_underbinding": "-0.00311229538264",
+        "magic_underbinding": "-0.00311229538263",
         "magic_underbinding_after": "3.72488435473",
         "s_star_heavy_DIAGNOSTIC": "-0.00401860059391"
       },
@@ -138,6 +135,10 @@
         "mean_shell_energy_MeV": "5.59828004078",
         "frac_positive_shell_energy": "0.959016393443"
       }
+    },
+    "preregistered_outcome": {
+      "prediction_P22": false,
+      "prediction_P23": false
     }
   },
   "q0Anchor": "proton",

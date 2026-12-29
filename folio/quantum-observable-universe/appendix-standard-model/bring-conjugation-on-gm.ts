@@ -9,10 +9,11 @@ export default proposition({
   title: "Bring's complex conjugation on the multiplicative group",
   uses: ["prop:hypercharge-sign-is-bring-orientation", "prop:braid-chirality-blind-to-hypercharge-sign"],
   lean: {
-    ref: "qou:QOU.StandardModel.BringConjGm.conj_eq_inv_of_normSq_one",
+    ref: "qou:QOU.StandardModel.BringConjGm.bring_conjugation_on_gm",
   },
   tags: ["appendix", "standard-model", "brings-surface"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.StandardModel.BringConjGm.bring_conjugation_on_gm. Axioms propext, Classical.choice, Quot.sound at most. Issue #21147." },
     {
       kind: "status",
       date: "2026-11-28",

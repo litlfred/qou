@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qbeta_lepton_coupling_configurations_probe.py",
   "schema": "witness/v1",
   "probe": "qbeta_lepton_coupling_configurations_probe",
   "issue": 10846,

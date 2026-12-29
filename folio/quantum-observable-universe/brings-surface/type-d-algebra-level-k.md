@@ -2,7 +2,7 @@ Let $K$ be a field in which $2 \neq 0$, and let $\mathcal{C}$ be a $K$-linear br
 
 1. The objects are simple and pairwise different, $\dim \operatorname{Hom}(L_i, L_j) = \delta_{ij}$, and the evaluation $\varphi : L_k \otimes L_k \to \mathbf{1}$ is an isomorphism.
 2. If $c_{L_k, L_k} = \mathrm{id}$, then $A = L_0 \oplus L_k$, with the multiplication given by $\varphi$ on $L_k \otimes L_k$ and by the unit constraints elsewhere, is a commutative separable algebra with $\dim \operatorname{Hom}(\mathbf{1}, A) = 1$.
-3. We have $c_{L_k, L_k} = \mathrm{id}$ as soon as $L_k$ has a pairing and a copairing for which its quantum dimension is $1$ and the partial trace of $c_{L_k, L_k}$ is the identity.
+3. One has $c_{L_k, L_k} = \mathrm{id}$ as soon as $L_k$ has a pairing and a copairing for which its quantum dimension is $1$ and the partial trace of $c_{L_k, L_k}$ is the identity.
 
 More generally, let $R$ be a commutative ring in which $2$ is invertible, let $\mathcal{C}$ be any $R$-linear braided monoidal category, and let $\varphi : g \otimes g \to \mathbf{1}$ be an isomorphism with $c_{g,g} = \mathrm{id}$. If $\mathcal{C}$ contains the direct sum $\mathbf{1} \oplus g$, then this sum is a commutative separable algebra. If the condition on $c_{g,g}$ is replaced by associativity of $\varphi$, the sum is still a separable algebra, and it is commutative exactly when $c_{g,g} = \mathrm{id}$.
 

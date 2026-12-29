@@ -29,7 +29,7 @@ theorem gamma_im {φ : ℂ → ℝ} (hφ : ContDiffOn ℝ (⊤ : ℕ∞) φ {0, 
     (h0 : z ≠ 0) (h1 : z ≠ 1) : (gamma φ z).im = 0 := by
   have hs : IsSymmSndFDerivAt ℝ φ z :=
     (hφ.contDiffAt (isOpen_U.mem_nhds (mem_compl_zero_one.2 ⟨h0, h1⟩))).isSymmSndFDerivAt
-      (by simp; exact WithTop.coe_le_coe.2 (le_top : ((2 : ℕ∞)) ≤ ⊤))
+      (by simp; (try exact WithTop.coe_le_coe.2 (le_top : ((2 : ℕ∞)) ≤ ⊤)))
   have := hs I 1
   rw [gamma, (hasFDerivAt_omega hφ h0 h1).fderiv]
   simp [this]

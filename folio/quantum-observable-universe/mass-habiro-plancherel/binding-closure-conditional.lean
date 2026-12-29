@@ -13,7 +13,7 @@ class instance.
 
 The class `BindingClosureInput` bundles the two structural inputs:
 * `body_is_series` — obligation **(C)**, the binding is a finite body-order
-  series (open, assumed here; `conj:bond-order-eq-jet-degree` is about the
+  series (open, assumed here; the cluster expansion of the trace is about the
   trace, not the binding, and does not supply it);
 * `term_id` — obligation **(B)**, the per-term mass identity
   `B_n = m_e · a_D^{(n)}` (the open input).

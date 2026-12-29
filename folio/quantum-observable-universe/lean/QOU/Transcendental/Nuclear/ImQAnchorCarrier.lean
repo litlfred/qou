@@ -2,6 +2,9 @@ import QOU.Transcendental.Nuclear.ArgUPhaseBranchSelection
 import QOU.Transcendental.Nuclear.ArgUPhaseBranchSelection.PhaseSensitivityTimesFrozenDisplacement
 import QOU.Core.ImQAnchorCarrier
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Im(q) reframe of the c₃ anchor-swing, tested against #4293's proved `∂S/∂φ`
 — a single global `Im(q₀)` cannot carry the swing; per-anchor `Im(q)` fits anything
@@ -51,7 +54,7 @@ knob with no derived scale.
 This is exactly the honesty guardrail's purpose: it keeps "q₀ varies" from being
 laundered into a c₃ closure. `S`'s value stays measurement-limited
 (`no_anchor_invariant_realizes_swing`, `MeasurementLimitedFloor`);
-`conj:algebraic-geometric-dilog-equivalence` stays OPEN. **No `c_k` value is
+`rem:faddeev-function-decay-phase` stays OPEN. **No `c_k` value is
 produced; NO residual is inverted to define `Im(q)`; nothing is wired.**
 
 Base ring `ℝ` (archimedean side, matching #4293: `Real.log`, ordering, the observable
@@ -67,7 +70,7 @@ derivative.
 
 -- Ref: [leitner2026] docs/audits/2026-07-26-q0-varies-imq-c3.md
 -- Ref: [leitner2026] docs/audits/2026-07-25-c3-categorical-exclusion-capstone.md
--- Ref: [leitner2026] conj:algebraic-geometric-dilog-equivalence
+-- Ref: [leitner2026] rem:faddeev-function-decay-phase
 -- Ref: [leitner2026] conj:im-q-physical-role
 -/
 
@@ -81,6 +84,8 @@ proportionality at both anchors (this is the "good news" of the reframe, and exa
 why a single `Im(q₀)` cannot explain a *swing*: the proportionality does not change
 between the anchors). -/
 theorem phaseResponse_hasDerivAt (k ε : ℝ) : HasDerivAt (phaseResponse k) k ε := by
-  simpa [phaseResponse] using (hasDerivAt_id ε).const_mul k
+  have h := (hasDerivAt_id ε).const_mul k
+  rw [mul_one] at h
+  exact h
 
 end QOU.QBeta.ImQAnchorCarrier

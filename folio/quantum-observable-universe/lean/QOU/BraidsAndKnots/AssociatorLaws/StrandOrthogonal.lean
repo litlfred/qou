@@ -202,10 +202,10 @@ omit [Algebra ℚ K] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinea
   [SymmetricCategory C] in
 /-- An eigenvector of `A` is an eigenvector of `E(A)`. -/
 theorem comp_eval_of_eigen [Algebra ℚ K] {Y Z : C} (f : Y ⟶ Z) {A : End Z} {c : K}
-    (hf : f ≫ (show Z ⟶ Z from A) = c • f) (p : FreeAlgebra ℚ (Fin 2)) :
-    f ≫ (show Z ⟶ Z from eval A 0 p) = eval c 0 p • f := by
+    (hf : f ≫ A.asHom = c • f) (p : FreeAlgebra ℚ (Fin 2)) :
+    f ≫ (eval A 0 p).asHom = eval c 0 p • f := by
   have h1 := eval_comp f (A := c • (1 : End Y)) (B := 0) (A' := A) (B' := 0)
-    (by rw [hf]; exact (Linear.smul_comp _ _ _ _ _ _).trans (by rw [show (1 : End Y) = 𝟙 Y from rfl,
+    (by rw [hf]; exact (Linear.smul_comp _ _ _ _ _ _).trans (by rw [show End.addEquiv.toFun (1 : End Y) = 𝟙 Y from rfl,
       Category.id_comp]))
     (by exact (Limits.zero_comp).trans (Limits.comp_zero).symm) p
   have h2 := map_eval (algebraMap K (End Y)).toRatAlgHom c 0 p
@@ -213,19 +213,20 @@ theorem comp_eval_of_eigen [Algebra ℚ K] {Y Z : C} (f : Y ⟶ Z) {A : End Z} {
     rw [Algebra.smul_def, Algebra.smul_def, mul_one, mul_one]
     exact ((h2.trans (by rw [map_zero]; rfl)).symm)
   rw [← h1, h3]
-  exact (Linear.smul_comp _ _ _ _ _ _).trans (by rw [show (1 : End Y) = 𝟙 Y from rfl,
+  exact (Linear.smul_comp _ _ _ _ _ _).trans (by rw [show End.addEquiv.toFun (1 : End Y) = 𝟙 Y from rfl,
     Category.id_comp])
 
 /-- **The cup is an eigenvector of the deformed braiding.** -/
 theorem drinfeld_cup (hη : η_ X X ≫ (β_ X X).hom = s • η_ X X)
     (hδ : η_ X X ≫ ε_ X X = δ₀ • 𝟙 (𝟙_ C))
-    (ht : (I.t X X : X ⊗ X ⟶ X ⊗ X) = l • ((β_ X X).hom - s • (ε_ X X ≫ η_ X X))) :
+    (ht : (I.t X X).asHom = l • ((β_ X X).hom - s • (ε_ X X ≫ η_ X X))) :
     η_ X X ≫ ((drinfeld hE hΦ I hN).braid X X).hom =
       (s * eval (h * (l * (s * (1 - δ₀)))) 0 E) • η_ X X := by
-  have h1 : η_ X X ≫ (show X ⊗ X ⟶ X ⊗ X from h • (I.t X X : End (X ⊗ X))) =
+  have h1 : η_ X X ≫ (h • I.t X X).asHom =
       (h * (l * (s * (1 - δ₀)))) • η_ X X := by
     refine (Linear.comp_smul _ _ _ _ _ _).trans ?_
-    rw [ht, Linear.comp_smul, Preadditive.comp_sub, hη, Linear.comp_smul, ← Category.assoc, hδ,
+    rw [show End.addEquiv.toFun (I.t X X) = (I.t X X).asHom from rfl, ht, Linear.comp_smul,
+      Preadditive.comp_sub, hη, Linear.comp_smul, ← Category.assoc, hδ,
       Linear.smul_comp, Category.id_comp]
     module
   rw [drinfeld_braid, ← Category.assoc, comp_eval_of_eigen _ h1, Linear.smul_comp, hη, smul_smul,
@@ -235,47 +236,51 @@ theorem drinfeld_cup (hη : η_ X X ≫ (β_ X X).hom = s • η_ X X)
 theorem drinfeld_skein (hη : η_ X X ≫ (β_ X X).hom = s • η_ X X)
     (hε : (β_ X X).hom ≫ ε_ X X = s • ε_ X X)
     (hδ : η_ X X ≫ ε_ X X = δ₀ • 𝟙 (𝟙_ C)) (hu : IsUnit δ₀)
-    (ht : (I.t X X : X ⊗ X ⟶ X ⊗ X) = l • ((β_ X X).hom - s • (ε_ X X ≫ η_ X X))) :
+    (ht : (I.t X X).asHom = l • ((β_ X X).hom - s • (ε_ X X ≫ η_ X X))) :
     ∃ a : K, ((drinfeld hE hΦ I hN).braid X X).hom - ((drinfeld hE hΦ I hN).braid X X).inv =
       (eval (h * l) 0 E - eval (-(h * l)) 0 E) • 𝟙 (X ⊗ X) + a • (ε_ X X ≫ η_ X X) := by
   obtain ⟨d, hd⟩ := hu.exists_left_inv
-  let P : End (X ⊗ X) := (β_ X X).hom
-  let p : End (X ⊗ X) := d • (ε_ X X ≫ η_ X X)
-  have hP : P * P = 1 := SymmetricCategory.symmetry X X
+  let P : End (X ⊗ X) := End.of (β_ X X).hom
+  let p : End (X ⊗ X) := End.of (d • (ε_ X X ≫ η_ X X))
+  have hP : P * P = 1 := End.ext (SymmetricCategory.symmetry X X)
   have hQ : (ε_ X X ≫ η_ X X) ≫ (ε_ X X ≫ η_ X X) = δ₀ • (ε_ X X ≫ η_ X X) := by
     rw [Category.assoc, ← Category.assoc (η_ X X), hδ, Linear.smul_comp, Category.id_comp,
       Linear.comp_smul]
   have hp : p * p = p := by
+    refine End.ext ?_
     change (d • _) ≫ (d • _) = d • _
     rw [Linear.smul_comp, Linear.comp_smul, hQ, smul_smul d δ₀, hd, one_smul]
   have h1 : P * p = s • p := by
+    refine End.ext ?_
     change (d • _) ≫ _ = s • d • _
     rw [Linear.smul_comp, Category.assoc, hη, Linear.comp_smul, smul_comm]
   have h2 : p * P = s • p := by
+    refine End.ext ?_
     change _ ≫ (d • _) = s • d • _
     rw [Linear.comp_smul, ← Category.assoc, hε, Linear.smul_comp, smul_comm]
   have e : h • (I.t X X : End (X ⊗ X)) = (h * l) • (P - (s * δ₀) • p) := by
-    have : (s * δ₀) • p = (s • (ε_ X X ≫ η_ X X) : X ⊗ X ⟶ X ⊗ X) := by
+    have : (s * δ₀) • p = End.of (s • (ε_ X X ≫ η_ X X)) := by
+      refine End.ext ?_
       change (s * δ₀) • d • _ = _
       rw [smul_smul, mul_assoc, mul_comm δ₀, hd, mul_one]
     rw [this, mul_smul]
-    exact congrArg (h • ·) ht
+    exact congrArg (h • ·) (End.ext ht)
   have key := brauer_exp_skein hP hp h1 h2 E (h * l) δ₀
   rw [← e] at key
   have hinv : ((drinfeld hE hΦ I hN).braid X X).inv =
-      (β_ X X).hom ≫ (show X ⊗ X ⟶ X ⊗ X from eval (-(h • (I.t X X : End (X ⊗ X)))) 0 E) := by
+      (β_ X X).hom ≫ (eval (-(h • I.t X X)) 0 E).asHom := by
     rw [SymmetricCategory.braiding_swap_eq_inv_braiding]
     rfl
   refine ⟨(s * eval (h * l * (s * (1 - δ₀))) 0 E - s * eval (-(h * l * (s * (1 - δ₀)))) 0 E -
     (eval (h * l) 0 E - eval (-(h * l)) 0 E)) * d, ?_⟩
   rw [mul_smul, drinfeld_braid, hinv]
-  exact key
+  exact congrArg End.asHom key
 
 /-- The relations of `isBMWRep_drinfeld` for the self-duality `dualPairing` of `X`. -/
 theorem isBMWRep_dualPairing (hs : s * s = 1) (hη : η_ X X ≫ (β_ X X).hom = s • η_ X X)
     (hδ : η_ X X ≫ ε_ X X = δ₀ • 𝟙 (𝟙_ C)) (hu : IsUnit δ₀) (hu' : IsUnit (1 + δ₀))
     (hK : ∀ f : 𝟙_ C ⟶ 𝟙_ C, ∃ c : K, f = c • 𝟙 _)
-    (ht : (I.t X X : X ⊗ X ⟶ X ⊗ X) = l • ((β_ X X).hom - s • (ε_ X X ≫ η_ X X))) :
+    (ht : (I.t X X).asHom = l • ((β_ X X).hom - s • (ε_ X X ≫ η_ X X))) :
     ∃ (r : Kˣ) (δ : K),
       (r : K) = s * eval (h * (l * (s * (1 - δ₀)))) 0 E ∧ δ - δ₀ ∈ multiples K h ∧
       ∀ n : ℕ, IsBMWRep (K := K)
@@ -319,7 +324,7 @@ The parameters are `z = E(hλ) − E(−hλ)`, `r = s E(hλ s (1 − δ₀))`, a
 theorem isBMWRep_drinfeld (hs : s * s = 1) (hη : η_ X X ≫ (β_ X X).hom = s • η_ X X)
     (hδ : η_ X X ≫ ε_ X X = δ₀ • 𝟙 (𝟙_ C)) (hu : IsUnit δ₀) (hu' : IsUnit (1 + δ₀))
     (hK : ∀ f : 𝟙_ C ⟶ 𝟙_ C, ∃ c : K, f = c • 𝟙 _)
-    (ht : (I.t X X : X ⊗ X ⟶ X ⊗ X) = l • ((β_ X X).hom - s • (ε_ X X ≫ η_ X X))) :
+    (ht : (I.t X X).asHom = l • ((β_ X X).hom - s • (ε_ X X ≫ η_ X X))) :
     ∃ (P : ExactPairing (C := Deformed (drinfeld hE hΦ I hN)) X X) (r : Kˣ) (δ : K),
       (r : K) = s * eval (h * (l * (s * (1 - δ₀)))) 0 E ∧ δ - δ₀ ∈ multiples K h ∧
       (show 𝟙_ C ⟶ X ⊗ X from P.coevaluation') = η_ X X ∧

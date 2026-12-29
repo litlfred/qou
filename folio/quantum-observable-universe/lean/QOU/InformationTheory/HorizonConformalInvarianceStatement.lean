@@ -23,9 +23,9 @@ namespace QOU
 /-- Rescaling a unit-stable additive subgroup by a unit leaves it unchanged. -/
 theorem addSubgroup_map_unit_smul_eq {G M : Type*} [Group G] [AddCommGroup M]
     [DistribMulAction G M] (N : AddSubgroup M) (hN : ∀ (g : G) (x : M), x ∈ N → g • x ∈ N)
-    (g : G) : N.map (DistribMulAction.toAddMonoidHom M g) = N := by
+    (g : G) : N.map (DistribSMul.toAddMonoidHom M g) = N := by
   ext x
-  simp only [AddSubgroup.mem_map, DistribMulAction.toAddMonoidHom_apply]
+  simp only [AddSubgroup.mem_map, DistribSMul.toAddMonoidHom_apply]
   constructor
   · rintro ⟨y, hy, rfl⟩
     exact hN g y hy
@@ -40,8 +40,8 @@ theorem addSubgroup_map_unit_smul_eq {G M : Type*} [Group G] [AddCommGroup M]
 theorem horizon_conformal_invariance_statement {G M : Type*} [Group G] [AddCommGroup M]
     [DistribMulAction G M] (N : AddSubgroup M) (hN : ∀ (g : G) (x : M), x ∈ N → g • x ∈ N)
     (g : G) :
-    N.map (DistribMulAction.toAddMonoidHom M g) = N ∧
-      (M ⧸ N.map (DistribMulAction.toAddMonoidHom M g)) = (M ⧸ N) ∧
+    N.map (DistribSMul.toAddMonoidHom M g) = N ∧
+      (M ⧸ N.map (DistribSMul.toAddMonoidHom M g)) = (M ⧸ N) ∧
       (∀ x : M, g • x ∈ N ↔ x ∈ N) ∧
       (∀ (R X : Type) [CommRing R] (lam s : X → R), IsUnit lam → ∀ x : X,
         (lam * s) x = 0 ↔ s x = 0) := by
@@ -67,7 +67,7 @@ theorem horizon_conformal_invariance_statement {G M : Type*} [Group G] [AddCommG
 theorem qou_is_ccc_statement {G M : Type*} [Group G] [AddCommGroup M]
     [DistribMulAction G M] (N : AddSubgroup M) (hN : ∀ (g : G) (x : M), x ∈ N → g • x ∈ N)
     (g : G) :
-    N.map (DistribMulAction.toAddMonoidHom M g) = N ∧
+    N.map (DistribSMul.toAddMonoidHom M g) = N ∧
       (∀ x ∈ N, (QuotientAddGroup.mk x : M ⧸ N) = 0) ∧
       (∀ x y : M, (QuotientAddGroup.mk x : M ⧸ N) = QuotientAddGroup.mk y ↔ -x + y ∈ N) :=
   ⟨addSubgroup_map_unit_smul_eq N hN g,

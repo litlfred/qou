@@ -21,22 +21,26 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 1,
+  "candidates": 3,
   "by_kind": {
-   "theorem": 1
+   "theorem": 1,
+   "definition": 1,
+   "lemma": 1
   },
-  "formalization_candidates": 1,
+  "formalization_candidates": 3,
   "by_domain": {
-   "math": 1
+   "math": 3
   },
   "by_evidence_kind": {
-   "deductive-proof": 1
+   "deductive-proof": 2,
+   "definition": 1
   },
   "by_evidence_location": {
-   "in-paper": 1
+   "in-paper": 3
   },
   "by_lean_status": {
-   "doc-cited-in-lean-unlinked-claim": 1
+   "doc-cited-in-lean-unlinked-claim": 1,
+   "proved-here": 2
   },
   "needs_lean_proof": 1
  },
@@ -71,6 +75,61 @@
     "folio/quantum-observable-universe/lean/QOU/ArchimedeanMassFormula.lean:ArchimedeanMassFormula"
    ],
    "needs_lean_proof": true
+  },
+  {
+   "kind": "definition",
+   "source_kind": "definition",
+   "number": "4.4.12",
+   "name": "Good and bad indices",
+   "claim_id": "arxiv-1007.1250v4#definition:4.4.12",
+   "statement": "An index i of the k-th division of a nondegenerate kite is good if the forms alpha and beta are smooth on the plane part Z_i of the kite, and bad otherwise.",
+   "claim_domain": "math",
+   "evidence_kind": "definition",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "section_file": "sections/sec-004-4-multiplicative-integration-in-dimension-two.md",
+   "section_title": "Multiplicative Integration in Dimension Two",
+   "pages": "51-71",
+   "formalization_candidate": true,
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PiecewiseSmooth/BadIndices.lean:good",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PiecewiseSmooth/BadIndices.lean:bad",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PiecewiseSmooth/BadIndices.lean:exists_ncard_bad_le"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "A form is smooth on Z_i when its pullback to the square is smooth (`SmoothOn`).",
+   "lean_updated": "2026-12-28 qou-nzd1 (session_01Qmmkt7GhxfXaiusooQkKNJ)"
+  },
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "4.4.13",
+   "name": "The number of bad indices",
+   "claim_id": "arxiv-1007.1250v4#lemma:4.4.13",
+   "statement": "For a 2-dimensional subpolyhedron Z there are constants a_0 and a_1 such that every nondegenerate kite inside Z has at most a_0 + a_1 2^k bad indices in the k-th division.",
+   "claim_domain": "math",
+   "evidence_kind": "deductive-proof",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "section_file": "sections/sec-004-4-multiplicative-integration-in-dimension-two.md",
+   "section_title": "Multiplicative Integration in Dimension Two",
+   "pages": "51-71",
+   "formalization_candidate": true,
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PiecewiseSmooth/BadIndices.lean:exists_ncard_bad_le",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PiecewiseSmooth/BadCells.lean:ncard_not_smoothOn_le"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved with a_0 = 0 and a_1 = 3 l, with l the number of segments of the divisions on which the two forms are smooth. The constants in the proof of the source, 2m and twice the total length, are too small for small kites (errata table of docs/audits/2026-11-29-cited-results-errata.md).",
+   "lean_updated": "2026-12-28 qou-nzd1 (session_01Qmmkt7GhxfXaiusooQkKNJ)"
   }
  ]
 }

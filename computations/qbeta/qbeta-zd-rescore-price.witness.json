@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-22T19:37:06.457086+00:00",
-  "commitSha": "cf3e0e16144acca6cc0295709ffa9890343ab610",
+  "computedAt": "2026-12-27T18:08:38.248823+00:00",
+  "commitSha": "df04f57807e26865c8ee650378cc2d741fc79776",
   "assertions": [
     {
       "name": "dashboard carries an admissibility annotation",
@@ -11,7 +11,7 @@
       "passed": true
     },
     {
-      "name": "m_n / Delta_pn reproduce from Q_beta within 10x -- ratios 0.9999 / 0.9999",
+      "name": "m_n / Delta_pn reproduce from Q_beta within 10x -- ratios 1.0 / 1.0",
       "computed": "true",
       "expected": "true",
       "passed": true
@@ -47,18 +47,18 @@
       "passed": true
     },
     {
-      "name": "dashboard Q_beta row is the priced z_D figure -- dashboard 5.84e+8 ppb vs priced 4.3157176e+8 ppb",
+      "name": "dashboard Q_beta row is the priced z_D figure -- dashboard 5.528e+8 ppb vs priced 4.3157176e+8 ppb",
       "computed": "false",
       "expected": "true",
       "passed": false
     }
   ],
   "allPassed": false,
-  "durationMs": 261,
+  "durationMs": 3,
   "computation": "qbeta-zd-rescore-price",
   "scriptFile": "qbeta_zd_rescore_price_probe.py",
-  "scriptHash": "8b6e4c2126f1",
-  "scriptCommitSha": "9c3306a5322d34eab6c3cbff9c709c6955b1eea7",
+  "scriptHash": "cb33756cb866",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -70,8 +70,11 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -112,26 +115,26 @@
     },
     "dashboard_current": {
       "Q_beta": {
-        "err_ppb": "5.840e+8",
-        "miss_factor": "1.202e+8"
+        "err_ppb": "5.528e+8",
+        "miss_factor": "1.138e+8"
       },
       "m_n": {
-        "err_ppb": "4.863e+5",
-        "miss_factor": "9.519e+7"
+        "err_ppb": "4.603e+5",
+        "miss_factor": "9.009e+7"
       },
       "Delta_pn": {
-        "err_ppb": "3.533e+8",
-        "miss_factor": "8.147e+7"
+        "err_ppb": "3.344e+8",
+        "miss_factor": "7.711e+7"
       }
     },
     "calibration_ratios": {
-      "m_n": "0.999938",
-      "Delta_pn": "0.999887"
+      "m_n": "0.999981",
+      "Delta_pn": "0.999962"
     },
     "ruled_cell_is_worse_admissible": true,
     "producer_current_with_ruling": true,
     "rescore_landed_in_dashboard": false,
-    "dashboard_Q_beta_err_ppb_after_rescore": "5.840e+8",
+    "dashboard_Q_beta_err_ppb_after_rescore": "5.528e+8",
     "followup_second_rescore_bean": "qou-iagg",
     "ladder_on_zD_base_exists": false
   },

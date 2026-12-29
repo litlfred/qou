@@ -14,7 +14,8 @@
   "kind": "table",
   "title": "Placement of knot-indexed trace and character operations in the $(n, K)$ bi-filtration grid",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-knot-indexed-convolution-grid"
+    "papers/quantum-observable-universe/blocks/prop-knot-indexed-convolution-grid",
+    "papers/quantum-observable-universe/blocks/prop-chern-simons-orientation"
   ],
   "tags": [
     "extracted-table"

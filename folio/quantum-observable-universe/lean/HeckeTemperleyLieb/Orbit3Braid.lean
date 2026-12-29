@@ -199,7 +199,7 @@ theorem hrel_col (q x : R) (hq : IsUnit q) (hx : IsUnit (1 - x))
   have e := Ring.mul_inverse_cancel q hq
   have h : (-Ring.inverse q) * (-q) = 1 := by linear_combination e
   have hi := QOU.Core.RingInverse.inverse_eq_of_mul_eq_one h
-  have key := hrel_row (-Ring.inverse q) x (isUnit_of_mul_eq_one _ _ h) hx (by rwa [neg_sq])
+  have key := hrel_row (-Ring.inverse q) x (IsUnit.of_mul_eq_one (a := _) _ h) hx (by rwa [neg_sq])
   rw [hi, neg_sq] at key
   linear_combination key
 

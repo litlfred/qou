@@ -10,7 +10,7 @@ export default remark({
     "def:atomic-braid",
     "def:categorical-proton",
     "def:categorical-neutron",
-    "conj:binding-scale-catalan",
+    "def:binding-scale-catalan",
     "prop:frobenius-s-classification",
     "cor:commutative-chirality-vanishes",
     "def:atomic-mass-gb-nf",

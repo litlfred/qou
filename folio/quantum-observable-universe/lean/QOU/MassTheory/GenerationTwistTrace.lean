@@ -91,6 +91,32 @@ theorem twist_step_trace_det {q qi : K} (hq : q * qi = 1) :
   · linear_combination -2 * hq
   · ring
 
+/-- **The generation twist acts on traces by a recurrence**, every item of
+`prop:generation-twist-trace`, over any commutative ring `K` with `q q⁻¹ = 1`, `h = q - q⁻¹`.
+(1) `X² - hX - 1 = (X - q)(X + q⁻¹)`, and `σ²` is a root of `(Y - q²)(Y - q⁻²)` in every commutative
+`K`-algebra where `σ² = hσ + 1`. (2) The recurrence for every trace weight. (3) One twist step, with the
+trace and the determinant of its table of coefficients `(h² + 1, h; h, 1)`. -/
+theorem generation_twist_trace {q qi : K} (hq : q * qi = 1) :
+    (∀ (B : Type*) [CommRing B] [Algebra K B],
+      (∀ X : B, X ^ 2 - algebraMap K B (q - qi) * X - 1 =
+        (X - algebraMap K B q) * (X + algebraMap K B qi)) ∧
+      ∀ s : B, s ^ 2 = algebraMap K B (q - qi) * s + 1 →
+        (s ^ 2 - algebraMap K B (q ^ 2)) * (s ^ 2 - algebraMap K B (qi ^ 2)) = 0) ∧
+    (∀ s : A, s ^ 2 = algebraMap K A (q - qi) * s + 1 → ∀ tr : A →+ K,
+      (∀ (c : K) (y : A), tr (algebraMap K A c * y) = c * tr y) → ∀ x : A,
+        (∀ k : ℕ, tr (s ^ (k + 2) * x) = (q - qi) * tr (s ^ (k + 1) * x) + tr (s ^ k * x)) ∧
+        tr (s ^ 3 * x) = ((q - qi) ^ 2 + 1) * tr (s * x) + (q - qi) * tr x ∧
+        tr (s ^ 2 * x) = (q - qi) * tr (s * x) + tr x) ∧
+    ((q - qi) ^ 2 + 1) + 1 = (q - qi) ^ 2 + 2 ∧ (q - qi) ^ 2 + 2 = q ^ 2 + qi ^ 2 ∧
+    ((q - qi) ^ 2 + 1) * 1 - (q - qi) * (q - qi) = 1 := by
+  refine ⟨fun B _ _ => ?_, fun s hs tr htr x => ?_, by ring, by linear_combination -2 * hq, by ring⟩
+  · have hB : algebraMap K B q * algebraMap K B qi = 1 := by rw [← map_mul, hq, map_one]
+    refine ⟨fun X => ?_, fun s hs => ?_⟩
+    · rw [map_sub]; exact hecke_char_factor hB X
+    · rw [map_pow, map_pow]; rw [map_sub] at hs; exact twist_eigen hB hs
+  · rw [pow_two] at hs
+    exact ⟨fun k => trace_step tr htr hs k x, trace_twist_step tr htr hs x⟩
+
 end Trace
 
 section Tower

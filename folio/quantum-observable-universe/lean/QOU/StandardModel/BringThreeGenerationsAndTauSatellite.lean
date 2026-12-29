@@ -45,7 +45,7 @@ decimal literals, zero `sorry`, zero custom `axiom`s) the structural unification
 ## References
 
 - [braden-disney-hogg-2022] Braden & Disney-Hogg, Eur. J. Math. 10 (2024) 3, arXiv:2208.13692
-- [rolfsen1976] Rolfsen, Knots and Links (1976)
+- [rolfsen] Rolfsen, Knots and Links (1976)
 - [koide1983prd] Koide, Phys. Rev. D 28 (1983) 252–254
 -/
 

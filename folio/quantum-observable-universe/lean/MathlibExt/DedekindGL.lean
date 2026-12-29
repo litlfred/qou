@@ -223,6 +223,8 @@ theorem incl_lift {g : V ≃ₗ[K] V} (hg : ∀ j i, ∃ r : R, g (Pi.single j 1
       exact funext fun i => (hg j i).choose_spec.symm
   exact LinearMap.congr_fun h w
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 omit [IsDomain R] [IsDedekindDomain R] in
 /-- **An automorphism of `K^N` whose entries and whose inverse's entries are in `R` comes from
 `GL_N(R)`.** -/
@@ -240,8 +242,8 @@ theorem exists_baseLvl_eq {g : V ≃ₗ[K] V}
   refine ⟨(Subgroup.subgroupOfEquivOfLe (le_iSup (levelGL R) N)).symm
     ((levelGLEquiv R N).symm u), ?_⟩
   have hu : toGL ((Subgroup.subgroupOfEquivOfLe (le_iSup (levelGL R) N)).symm
-      ((levelGLEquiv R N).symm u)) = u := by
-    rw [toGL, MulEquiv.apply_symm_apply, MulEquiv.apply_symm_apply]
+      ((levelGLEquiv R N).symm u)) = u :=
+    (congrArg (levelGLEquiv R N) (MulEquiv.apply_symm_apply _ _)).trans (MulEquiv.apply_symm_apply _ _)
   refine LinearEquiv.toLinearMap_injective ((Pi.basisFun K (Fin N)).ext fun j => ?_)
   change baseLvl R N _ (Pi.basisFun K (Fin N) j) = g (Pi.basisFun K (Fin N) j)
   rw [Pi.basisFun_apply, ← incl_single, baseLvl_incl, hu]

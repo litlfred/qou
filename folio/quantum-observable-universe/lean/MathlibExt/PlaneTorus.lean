@@ -193,6 +193,8 @@ theorem push_line {S : Type u} [CommRing S] (φ : S →+* R) : push φ ∘ line 
   refine (push_span φ _).trans (congrArg (R ∙ ·) ?_)
   exact vecMap_single φ 0
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 /-- **The class of a line comes from the diagonal matrices** after a change of the base ring. -/
 theorem exists_torusClass {S : Type u} [CommRing S] [DecidableEq (GL S (Fin 2 → S))] (q : ℕ)
     (w : groupHomology ((lines S (Fin 2 → S) 2).C k 1) q) : ∃ t : groupHomology (Rep.trivial k (Sˣ × Sˣ) k) q,

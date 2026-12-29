@@ -17,7 +17,7 @@ namespace QOU.Nuclear.FccBallCoulombLimit.Newton
 theorem integral_radial_newton (x : E3) {f : ℝ → ℝ} (hf : Measurable f) :
     ∫ y : E3, f ‖y‖ * (1 / ‖x - y‖) = ∫ r in Ioi 0, f r * shellWeight ‖x‖ r := by
   have h := congrArg (fun μ => ∫ r, f r ∂μ) (map_norm_newton x)
-  simp only at h
+  try simp only at h
   rw [integral_map measurable_norm.aemeasurable hf.aestronglyMeasurable,
     integral_withDensity_eq_integral_toReal_smul (measurable_newton x).ennreal_ofReal
       (.of_forall fun _ => ENNReal.ofReal_lt_top),

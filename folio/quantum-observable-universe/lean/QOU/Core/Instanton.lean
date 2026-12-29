@@ -62,6 +62,16 @@ def proj_H {C : Type u}
     (cqd : CategoricalQExtDeriv C) : cqd.frobHopf.obj ⟶ cqd.frobHopf.obj :=
   𝟙 _ - cqd.proj_V
 
+/-- The horizontal projection `π_H = id − π_V`, complementary to `π_V`.
+    Moved here 2026-12-27 from the content-block copy
+    `dynamics-of-the-vacuum/categorical-q-ext-deriv.lean` (owner card
+    2026-12-27, one definition per name). -/
+def CategoricalQExtDeriv.proj_H {C : Type u}
+    [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
+    [CategoryTheory.Preadditive C]
+    (cqd : CategoricalQExtDeriv C) : cqd.frobHopf.obj ⟶ cqd.frobHopf.obj :=
+  𝟙 _ - cqd.proj_V
+
 /-- The q-deformed derivative `d_q` as a morphism, in the paper's order:
     `d_q = q⁻¹ d + (1 − q⁻¹) π_V ∘ d`, written diagrammatically as
     `qinv • d + (1 − qinv) • (d ≫ π_V)` — `π_V` projects the *output* of `d`.

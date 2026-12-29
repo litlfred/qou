@@ -6,6 +6,9 @@ import Mathlib.CategoryTheory.SingleObj
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 import Mathlib.Topology.Category.TopCat.Limits.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The plus construction and the spaces `BGL(R)⁺`
 
@@ -37,7 +40,7 @@ noncomputable def vertex (K : SSet.{u}) (v : K _⦋0⦌) : toTop.obj K :=
 
 theorem map_vertex {K L : SSet.{u}} (f : K ⟶ L) (v : K _⦋0⦌) :
     toTop.map f (vertex K v) = vertex L (f.app _ v) := by
-  have h := congrFun (congrArg (fun g => NatTrans.app g (op ⦋0⦌)) (sSetTopAdj.unit.naturality f)) v
+  have h := ConcreteCategory.congr_hom (NatTrans.congr_app (sSetTopAdj.unit.naturality f) (op ⦋0⦌)) v
   exact (congrArg (fun s => TopCat.toSSetObjEquiv _ (op ⦋0⦌) s default) h).symm
 
 end SSet
@@ -52,7 +55,7 @@ variable {G H K : Type u} [Group G] [Group H] [Group K]
 
 /-- The base point. -/
 noncomputable def pt (G : Type u) [Group G] : classifyingSpace G :=
-  SSet.vertex _ ((nerveEquiv (SingleObj G)).symm (SingleObj.star G))
+  SSet.vertex _ ((nerveEquiv (C := SingleObj G)).symm (SingleObj.star G))
 
 /-- The map of classifying spaces of a homomorphism. -/
 noncomputable def map (f : G →* H) : classifyingSpace G ⟶ classifyingSpace H :=
@@ -114,7 +117,7 @@ noncomputable def map {f : X ⟶ Y} {g : X ⟶ V} {f' : X' ⟶ Y'} {g' : X' ⟶ 
 theorem incl_map {f : X ⟶ Y} {g : X ⟶ V} {f' : X' ⟶ Y'} {g' : X' ⟶ V'} (a : X ⟶ X')
     (b : Y ⟶ Y') (c : V ⟶ V') (h : a ≫ f' = f ≫ b) (h' : a ≫ g' = g ≫ c) :
     incl f g ≫ map a b c h h' = b ≫ incl f' g' := by
-  simp [incl, map]
+  simp [incl, map, pushout.map]
 
 theorem map_id (f : X ⟶ Y) (g : X ⟶ V) :
     map (𝟙 X) (𝟙 Y) (𝟙 V) (by simp) (by simp) = 𝟙 (doubleCylinder f g) := by

@@ -2,6 +2,7 @@ import Mathlib.Tactic
 import MathlibExt.HomogeneousCoordinates
 import HeckeTemperleyLieb.QHookDimensionBalanced
 import HeckeTemperleyLieb.QIntegerCanonical
+import MathlibExt.QStep
 
 /-!
 # The two q-integer conventions are two charts of one binary form
@@ -10,7 +11,7 @@ Issue #9083, part 2. `QOU.MathlibExt.QIntegerCanonical` keeps two named conventi
 the balanced `qIntBal` and the geometric `qIntGeo`, and warns that mixing them is a
 recurring bug (bean `qou-lksc`). Both are restrictions of the binary form
 
-  `qIntHom z w n = h_{n-1}(z, w) = ∑_{i<n} zⁱ w^{n-1-i}`
+  `qIntSym z w n = h_{n-1}(z, w) = ∑_{i<n} zⁱ w^{n-1-i}`
 
 of `HomogeneousCoordinates`:
 
@@ -29,25 +30,27 @@ Everything holds over a commutative ring, with `q` and `q² − 1` units where t
 
 namespace QOU.Mass.QIntegerHomogeneous
 
+open QStep (qIntSym)
+
 open HomogeneousCoordinates
 
 variable {R : Type*} [CommRing R]
 
 /-- The geometric convention is the chart `w = 1`. -/
 theorem qIntGeo_eq_qIntHom (Q : R) (n : ℕ) :
-    QOU.QInteger.qIntGeo Q n = qIntHom Q 1 n := by
+    QOU.QInteger.qIntGeo Q n = qIntSym Q 1 n := by
   rw [qIntHom_one]; rfl
 
 /-- The balanced convention is the binary form at `(q, q⁻¹)`. -/
 theorem qIntBal_eq_qIntHom {q : R} (h : IsUnit (q - Ring.inverse q)) (n : ℕ) :
-    QOU.QInteger.qIntBal q n = qIntHom q (Ring.inverse q) n :=
+    QOU.QInteger.qIntBal q n = qIntSym q (Ring.inverse q) n :=
   h.mul_left_cancel <| by
     rw [sub_mul_qIntHom]
     exact QOU.Mass.QHookDimensionBalanced.sub_inverse_mul_qIntBal q n h
 
 /-- Homogeneity at `(q, q⁻¹) = q⁻¹ · (q², 1)`. -/
 theorem qIntHom_inv_twist {q : R} (hq : IsUnit q) (n : ℕ) :
-    qIntHom q (Ring.inverse q) n = Ring.inverse q ^ (n - 1) * qIntHom (q ^ 2) 1 n := by
+    qIntSym q (Ring.inverse q) n = Ring.inverse q ^ (n - 1) * qIntSym (q ^ 2) 1 n := by
   rw [← qIntHom_smul]
   congr 1
   · linear_combination -q * Ring.mul_inverse_cancel q hq

@@ -18,7 +18,7 @@ export default proposition({
   uses: [
     "conj:q-integer-mass-formula",
     "def:co-molecular-braid",
-    "conj:h2-lp-dual-binding",
+    "prop:h2-lp-dual-binding",
   ],
   tags: ["CO", "LP-dual", "triple-bond", "optimal"],
   authorNotes: [

@@ -7,9 +7,9 @@ condition whose surface carries a faithful action of the symmetric
 group $S_5$, the surface is always Bring's curve of genus four, whose
 automorphism group is $S_5$
 ([Descartes theorem](#thm:descartes);
-[Bring's surface](#def:brings-surface)). That the Bring universe is
-then the terminal one is conditional: it assumes that Bring's curve
-really gives a quantum observable universe
+[Bring's surface](#def:brings-surface)). The Bring universe is
+then the terminal one. It exists over every nonzero Noetherian ring in
+which $q$ is a square and all $q^n - 1$ are units
 ([Bring's surface as a QOU](#rem:brings-is-qou-passage)).
 
 Particles are modelled as knots and links in this setting. The
@@ -46,8 +46,8 @@ Bilson-Thompson, Jonathan Hackett, and Louis H. Kauffman
 \cite{bilson-thompson-hackett-kauffman2009}, and in Joel Avrin's band
 model, where the unknot and the trefoil bound the surfaces that model
 the elementary fermions \cite{avrin-2012}. This paper keeps the
-combinatorics of that lineage — knot and braid types and the algebra of
-their crossings — rather than the ether or ribbon-twist preon
+combinatorics of that lineage (knot and braid types and the algebra of
+their crossings) rather than the ether or ribbon-twist preon
 assignments; the chapter on knots and particles gives a fuller account
 ([Knots, Particles, and Confinement](#chap:knots-particles-confinement)).
 

@@ -22,7 +22,7 @@
     "hecke",
     "fermi-statistics"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.HeckeSignChannelIsFermi.sign_iff",
+  "leanRef": "qou:QOU.EightfoldWay.HeckeSignChannelIsFermi.hecke_sign_channel_is_fermi",
   "text": "hecke-sign-channel-is-fermi.md",
   "provenance": "authored"
 }

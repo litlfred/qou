@@ -36,9 +36,6 @@ $\operatorname{Li}_2(1/(xy))$. Hence $2\pi\operatorname{Re}\zeta = 3D(y)$. The s
 $D(\bar z) = -D(z)$ and $D(1/z) = -D(z)$, and $V = 3D(\bar{y}^{-1})$ by (2). $\square$
 
 Hypothesis (1) is the leading term of Ohtsuki's asymptotic expansion of the Kashaev invariant of
-the knot $5_2$; hypothesis (1) is Ohtsuki's published expansion, cited \cite{ohtsuki2016} and carried as a hypothesis; hypothesis (2) is the three-tetrahedron triangulation of the $5_2$ complement, of
-volume $3D$ at the [volume constant](#prop:five-two-volume-constant). Neither is proved in this
-corpus, and the statement does not assert that either holds. In particular the theorem is not a proof of the
-volume conjecture for $5_2$: it shows that, given (1) and (2), the conjectured limit follows with
-no further input, and it fixes which two inputs, one analytic and one geometric, a proof of that conjecture would have to
-supply. The sequence $K_N$ is arbitrary in the statement; it is the Kashaev invariant of $5_2$ \cite{kashaev1997} only when (1) is read for that knot.
+the knot $5_2$. It is cited \cite{ohtsuki2016} and not proved here. Hypothesis (2) holds when $V$ is the hyperbolic volume of the complement of
+$5_2$: that volume is $3\,D(\bar{y}^{-1})$ by [the triangulation by three ideal tetrahedra](#thm:five-two-complement). So the theorem is not a
+proof of the volume conjecture for $5_2$. It shows that, given (1), the conjectured limit follows with no further input. The sequence $K_N$ is arbitrary in the statement; it is the Kashaev invariant of $5_2$ \cite{kashaev1997} only when (1) is read for that knot.

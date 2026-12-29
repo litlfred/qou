@@ -1,11 +1,7 @@
-The closed-form quantum dilogarithm
+The [symmetric q-dilogarithm](#def:quantum-dilogarithm-disambiguation)
 
 $$
-  \Phi_q(z) \;=\; \prod_{k \geq 1}(1 - q^{-k} z)^{-1}
+  \mathrm{Li}_2^q(z) \;=\; \sum_{n \geq 1} \frac{z^n}{n\,[n]_q}
 $$
 
-appears to introduce a non-trace transcendental species into the six-term mass formula. It does not. The $\Phi_q$ resummation strictly factors through Markov traces of the identical per-generator subwords used by the baseline term.
-
-Using the expansion $\Phi_q(z) = \exp\!\bigl[\sum_{k \geq 1} z^k / (k(1 - q^k))\bigr]$, each evaluation unpacks into a series of Plancherel-weighted Markov traces. The transient summands represent the Kähler differentials of $\mathrm{tr}_M$ in the :refterm[aether deformation parameter]{#aether-parameter} $q$. The entire tower generates from symbolic differentiation of the descended trace.
-
-The $\Phi_q$ resummation provides exact computational convenience, yet the underlying algebraic engine remains the canonical Jones-Markov trace applied to atomic braids and their derivatives.
+enters the six-term mass formula only at arguments built from Markov traces of the same per-generator subwords that the baseline term uses. For $q > 1$ and $|V| < q$ the term $-\mathrm{Li}_2^q(-|V|)$ is the series $\sum_{n \geq 1} (-1)^{n-1} |V|^n / (n\,[n]_q)$ in powers of $|V|$, with coefficients in $\mathbb{Q}(q)$. By [the product formula](#prop:symmetric-dilogarithm-log-product) it is also $-(q - q^{-1}) \log \Phi_{q^2}(-q|V|)$. The value need not be in $\mathbb{Q}(q)$.

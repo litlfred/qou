@@ -90,7 +90,7 @@ theorem hMinClosed_le_sum_level (s : Finset (ℕ × ℕ)) :
           intro k hk; simp only [mem_filter, mem_range] at hk ⊢; exact hk.2
       _ = level c := card_range _
   refine le_trans (sum_le_sum fun k _ => ?_) step1
-  have hsplit := filter_card_add_filter_neg_card_eq_card (s := s) (fun c => k < level c)
+  have hsplit := card_filter_add_card_filter_not (s := s) (fun c => k < level c)
   have hle : (s.filter fun c => ¬ k < level c).card ≤ tri k := by
     rw [← card_cellsLE k]
     apply card_le_card
@@ -119,7 +119,7 @@ theorem sum_level_eq (s : Finset (ℕ × ℕ)) (h1 : ∀ c ∈ s, level c ≤ s.
   rw [← step1, hMinClosed]
   apply sum_congr rfl
   intro k hk
-  have hsplit := filter_card_add_filter_neg_card_eq_card (s := s) (fun c => k < level c)
+  have hsplit := card_filter_add_card_filter_not (s := s) (fun c => k < level c)
   have hk' := h2 k (mem_range.1 hk)
   have : (s.filter fun c => ¬ k < level c) = s.filter fun c => level c ≤ k := by
     ext c; simp

@@ -33,8 +33,7 @@ Combined with `prop:wenzl-bridge-jimbo-model` (`wenzl_bridge_jimbo_model`, whose
 Markov trace family at Wenzl's parameter `wenzlZR q d`) the uniqueness clause gives: if
 `θ δ⁻¹ = wenzlZR q d`, the ribbon trace of `A` is the Jimbo trace and hence Wenzl's trace.
 
-What this does not say: that the QOU aether's fundamental object satisfies these hypotheses with
-`θ δ⁻¹ = q³/(q²+1)`.  That is what `conj:wenzl-bridge-applicability-qou` keeps open.
+For the fundamental object of a quantum observable universe see `prop:wenzl-bridge-applicability-qou`.
 
 -- Ref: [jones1987] V. F. R. Jones, Ann. of Math. 126 (1987) 335–388, §5 (Markov trace via the
 --   conditional expectation of a tower).
@@ -120,64 +119,68 @@ def tpow (A : C) : ℕ → C
 variable (R) in
 /-- Adding a strand on the right, `f ↦ f ▷ Y`, as an algebra map. -/
 noncomputable def whiskerRightAlgHom (X Y : C) : End X →ₐ[R] End (X ⊗ Y) where
-  toFun f := f ▷ Y
-  map_one' := id_whiskerRight X Y
-  map_mul' f g := comp_whiskerRight g f Y
-  map_zero' := MonoidalPreadditive.zero_whiskerRight
-  map_add' f g := MonoidalPreadditive.add_whiskerRight f g
+  toFun f := .of (f.asHom ▷ Y)
+  map_one' := End.ext (id_whiskerRight X Y)
+  map_mul' f g := End.ext (comp_whiskerRight g.asHom f.asHom Y)
+  map_zero' := End.ext MonoidalPreadditive.zero_whiskerRight
+  map_add' f g := End.ext (MonoidalPreadditive.add_whiskerRight f.asHom g.asHom)
   commutes' r := by
+    refine End.ext ?_
     show (r • 𝟙 X) ▷ Y = r • 𝟙 (X ⊗ Y)
     rw [MonoidalLinear.smul_whiskerRight, id_whiskerRight]
 
 /-- The crossing of the last two strands of `(X ⊗ A) ⊗ A`. -/
 noncomputable def cross (A X : C) : End ((X ⊗ A) ⊗ A) :=
-  (α_ X A A).hom ≫ X ◁ (β_ A A).hom ≫ (α_ X A A).inv
+  .of ((α_ X A A).hom ≫ X ◁ (β_ A A).hom ≫ (α_ X A A).inv)
 
 /-- The generators: `σ_i` crosses strands `i+1` and `i+2` of `tpow A (n+1)`. -/
 noncomputable def gens (A : C) : (n : ℕ) → Fin n → End (tpow A (n + 1))
   | 0 => Fin.elim0
-  | n + 1 => Fin.lastCases (cross A (tpow A n)) (fun j => gens A n j ▷ A)
+  | n + 1 => Fin.lastCases (cross A (tpow A n)) (fun j => .of ((gens A n j).asHom ▷ A))
 
+set_option backward.isDefEq.respectTransparency false in
 omit [RightRigidCategory C] [RibbonCategory C] [Preadditive C] [MonoidalPreadditive C] in
 theorem gens_last (A : C) (n : ℕ) : gens A (n + 1) (Fin.last n) = cross A (tpow A n) := by
   simp only [gens, Fin.lastCases_last]
 
+set_option backward.isDefEq.respectTransparency false in
 omit [RightRigidCategory C] [RibbonCategory C] [Preadditive C] [MonoidalPreadditive C] in
 theorem gens_castSucc (A : C) (n : ℕ) (j : Fin n) :
-    gens A (n + 1) j.castSucc = gens A n j ▷ A := by
+    gens A (n + 1) j.castSucc = .of ((gens A n j).asHom ▷ A) := by
   simp only [gens, Fin.lastCases_castSucc]
 
 omit [BraidedCategory C] [RightRigidCategory C] [RibbonCategory C] [Preadditive C]
     [MonoidalPreadditive C] in
 theorem whisker_mul {X : C} (f g : End X) (Y : C) :
-    (f * g) ▷ Y = (show End (X ⊗ Y) from f ▷ Y) * (show End (X ⊗ Y) from g ▷ Y) :=
-  comp_whiskerRight g f Y
+    End.of ((f * g).asHom ▷ Y) = End.of (f.asHom ▷ Y) * End.of (g.asHom ▷ Y) :=
+  End.ext (comp_whiskerRight g.asHom f.asHom Y)
 
 omit [BraidedCategory C] [RightRigidCategory C] [RibbonCategory C] in
 theorem whiskerRightAlgHom_apply (X Y : C) (f : End X) :
-    whiskerRightAlgHom R X Y f = f ▷ Y := rfl
+    whiskerRightAlgHom R X Y f = .of (f.asHom ▷ Y) := rfl
 
 omit [RightRigidCategory C] [RibbonCategory C] in
 /-- The quadratic relation for one crossing. -/
 theorem cross_quadratic (A X : C) {q qi : R}
     (hβ : (β_ A A).hom ≫ (β_ A A).hom = (q - qi) • (β_ A A).hom + (q * qi) • 𝟙 (A ⊗ A)) :
     cross A X * cross A X = (q - qi) • cross A X + (q * qi) • (1 : End ((X ⊗ A) ⊗ A)) := by
-  have h : cross A X * cross A X = (α_ X A A).hom ≫ X ◁ ((β_ A A).hom ≫ (β_ A A).hom) ≫
+  have h : (cross A X * cross A X).asHom = (α_ X A A).hom ≫ X ◁ ((β_ A A).hom ≫ (β_ A A).hom) ≫
       (α_ X A A).inv := by
-    simp only [End.mul_def, cross, Category.assoc, Iso.inv_hom_id_assoc,
+    simp only [End.mul_asHom, cross, Category.assoc, Iso.inv_hom_id_assoc,
       MonoidalCategory.whiskerLeft_comp]
+  refine End.ext ?_
   rw [h, hβ, MonoidalPreadditive.whiskerLeft_add, MonoidalLinear.whiskerLeft_smul,
     MonoidalLinear.whiskerLeft_smul, MonoidalCategory.whiskerLeft_id, Preadditive.add_comp,
     Preadditive.comp_add, Linear.smul_comp, Linear.comp_smul, Linear.smul_comp, Linear.comp_smul,
-    Category.id_comp, Iso.hom_inv_id, End.one_def]
+    Category.id_comp, Iso.hom_inv_id]
   rfl
 
 omit [RightRigidCategory C] [RibbonCategory C] [Preadditive C] [MonoidalPreadditive C] in
 /-- The braid relation for two consecutive crossings, from the Yang–Baxter equation. -/
 theorem cross_braid (A X : C) :
-    (cross A X ▷ A) ≫ cross A (X ⊗ A) ≫ (cross A X ▷ A)
-      = cross A (X ⊗ A) ≫ (cross A X ▷ A) ≫ cross A (X ⊗ A) := by
-  calc (cross A X ▷ A) ≫ cross A (X ⊗ A) ≫ (cross A X ▷ A)
+    ((cross A X).asHom ▷ A) ≫ (cross A (X ⊗ A)).asHom ≫ ((cross A X).asHom ▷ A)
+      = (cross A (X ⊗ A)).asHom ≫ ((cross A X).asHom ▷ A) ≫ (cross A (X ⊗ A)).asHom := by
+  calc ((cross A X).asHom ▷ A) ≫ (cross A (X ⊗ A)).asHom ≫ ((cross A X).asHom ▷ A)
       = 𝟙 _ ⊗≫ X ◁ ((β_ A A).hom ▷ A ⊗≫ A ◁ (β_ A A).hom ⊗≫ (β_ A A).hom ▷ A) ⊗≫ 𝟙 _ := by
         simp only [cross, comp_whiskerRight]; monoidal
     _ = 𝟙 _ ⊗≫ X ◁ (𝟙 _ ⊗≫ (A ◁ (β_ A A).hom ⊗≫ (β_ A A).hom ▷ A ⊗≫ A ◁ (β_ A A).hom) ⊗≫
@@ -187,7 +190,7 @@ theorem cross_braid (A X : C) :
 omit [RightRigidCategory C] [RibbonCategory C] [Preadditive C] [MonoidalPreadditive C] in
 /-- Crossings far apart commute. -/
 theorem cross_comm (A Y : C) (g : End Y) :
-    ((g ▷ A) ▷ A) ≫ cross A Y = cross A Y ≫ ((g ▷ A) ▷ A) := by
+    ((g.asHom ▷ A) ▷ A) ≫ (cross A Y).asHom = (cross A Y).asHom ≫ ((g.asHom ▷ A) ▷ A) := by
   simp only [cross]
   rw [associator_naturality_left_assoc, ← whisker_exchange_assoc,
     associator_inv_naturality_left]
@@ -226,8 +229,7 @@ theorem gens_braid (A : C) :
       have h' : (j : ℕ) + 1 < n := by simpa using h
       have e2 : (⟨(j.castSucc : ℕ) + 1, hi⟩ : Fin (n + 1)) = (⟨(j : ℕ) + 1, h'⟩ : Fin n).castSucc :=
         Fin.ext rfl
-      have hb := congrArg (· ▷ A) (ih j h')
-      dsimp only at hb
+      have hb := congrArg (fun x => End.of (x.asHom ▷ A)) (ih j h')
       rw [whisker_mul, whisker_mul, whisker_mul, whisker_mul] at hb
       rw [e2, gens_castSucc, gens_castSucc]
       exact hb
@@ -240,7 +242,8 @@ theorem gens_braid (A : C) :
         have e2 : (⟨((Fin.last m).castSucc : ℕ) + 1, hi⟩ : Fin (m + 2)) = Fin.last (m + 1) :=
           Fin.ext (by simp)
         rw [e2, gens_castSucc, gens_last, gens_last]
-        simp only [End.mul_def]
+        refine End.ext ?_
+        simp only [End.mul_asHom]
         exact cross_braid A (tpow A m)
 
 omit [RightRigidCategory C] [RibbonCategory C] [Preadditive C] [MonoidalPreadditive C] in
@@ -260,13 +263,13 @@ theorem gens_comm (A : C) :
         obtain ⟨j, rfl⟩ : ∃ j' : Fin m, j = j'.castSucc.castSucc :=
           ⟨⟨j, by simp at hij; omega⟩, Fin.ext rfl⟩
         rw [gens_castSucc, gens_castSucc, gens_last]
-        simp only [End.mul_def]
+        refine End.ext ?_
+        simp only [End.mul_asHom]
         exact cross_comm A (tpow A (m + 1)) (gens A m j)
     | cast i =>
       simp only [Fin.coe_castSucc] at hij
       obtain ⟨j, rfl⟩ : ∃ j' : Fin n, j = j'.castSucc := ⟨⟨j, by omega⟩, Fin.ext rfl⟩
-      have hc := congrArg (· ▷ A) (ih i j (by simpa using hij))
-      dsimp only at hc
+      have hc := congrArg (fun x => End.of (x.asHom ▷ A)) (ih i j (by simpa using hij))
       rw [whisker_mul, whisker_mul] at hc
       rw [gens_castSucc, gens_castSucc]
       exact hc
@@ -277,6 +280,7 @@ noncomputable def heckeRep (A : C) {q qi : R}
     (n : ℕ) : Hecke R q qi n →ₐ[R] End (tpow A (n + 1)) :=
   Hecke.lift R q qi n (gens A n) (gens_quadratic A hβ n) (gens_braid A n) (gens_comm A n)
 
+set_option backward.isDefEq.respectTransparency false in
 omit [RightRigidCategory C] [RibbonCategory C] in
 theorem heckeRep_incl (A : C) {q qi : R}
     (hβ : (β_ A A).hom ≫ (β_ A A).hom = (q - qi) • (β_ A A).hom + (q * qi) • 𝟙 (A ⊗ A))
@@ -293,6 +297,7 @@ theorem heckeRep_incl (A : C) {q qi : R}
     simp only [heckeRep, Hecke.lift_σ, gens_castSucc]
   exact AlgHom.congr_fun h x
 
+set_option backward.isDefEq.respectTransparency false in
 omit [RightRigidCategory C] [RibbonCategory C] in
 theorem heckeRep_last (A : C) {q qi : R}
     (hβ : (β_ A A).hom ≫ (β_ A A).hom = (q - qi) • (β_ A A).hom + (q * qi) • 𝟙 (A ⊗ A))
@@ -301,7 +306,7 @@ theorem heckeRep_last (A : C) {q qi : R}
 
 omit [Preadditive C] [MonoidalPreadditive C] in
 /-- Closing the last strand of a crossing on `(X ⊗ A) ⊗ A` gives the twist on the middle strand. -/
-theorem ptrR_cross (A X : C) : ptrR (cross A X) = X ◁ twist A := by
+theorem ptrR_cross (A X : C) : ptrR (cross A X).asHom = X ◁ twist A := by
   rw [← ptrR_braiding A]
   simp only [cross, ptrR]
   monoidal
@@ -320,18 +325,19 @@ theorem trR_smul {X : C} (r : R) (f : X ⟶ X) : trR (r • f) = r • trR f := 
 
 /-- The ribbon trace as an `R`-linear map. -/
 noncomputable def trRLin (X : C) : End X →ₗ[R] (𝟙_ C ⟶ 𝟙_ C) where
-  toFun f := trR f
-  map_add' f g := trR_add f g
-  map_smul' r f := trR_smul r f
+  toFun f := trR f.asHom
+  map_add' f g := trR_add f.asHom g.asHom
+  map_smul' r f := trR_smul r f.asHom
 
 /-- The partial trace over the last strand as an `R`-linear map. -/
 noncomputable def ptrRLin (X A : C) : End (X ⊗ A) →ₗ[R] End X where
-  toFun f := ptrR f
-  map_add' f g := ptrR_add f g
-  map_smul' r f := ptrR_smul r f
+  toFun f := .of (ptrR f.asHom)
+  map_add' f g := End.ext (ptrR_add f.asHom g.asHom)
+  map_smul' r f := End.ext (ptrR_smul r f.asHom)
 
 /-- **The normalised ribbon trace of a Hecke-type braiding is the Markov trace.**
 
+set_option backward.isDefEq.respectTransparency false in
 For an object `A` of an `R`-linear ribbon category whose self-braiding satisfies the Hecke relation,
 whose twist is `θ` and whose quantum dimension is a unit `δ` (inverse `δi`), the normalised ribbon
 trace `x ↦ δi^(n+1) · ev(trR(ρₙ x))` is a normalised Markov trace family on the Hecke tower with
@@ -341,34 +347,193 @@ theorem wenzl_bridge_ribbon_trace (A : C) {q qi θ δ δi : R}
     (hθ : twist A = θ • 𝟙 A) (hd : dimR A = δ • 𝟙 (𝟙_ C)) (hδ : δ * δi = 1)
     (ev : (𝟙_ C ⟶ 𝟙_ C) →ₗ[R] R) (hev : ev (𝟙 (𝟙_ C)) = 1) :
     (∃ M : MarkovTraceFamily R q qi (θ * δi),
-        ∀ n (x : Hecke R q qi n), M.tr n x = δi ^ (n + 1) * ev (trR (heckeRep A hβ n x))) ∧
+        ∀ n (x : Hecke R q qi n), M.tr n x = δi ^ (n + 1) * ev (trR (heckeRep A hβ n x).asHom)) ∧
       ∀ M : MarkovTraceFamily R q qi (θ * δi),
-        ∀ n (x : Hecke R q qi n), M.tr n x = δi ^ (n + 1) * ev (trR (heckeRep A hβ n x)) := by
+        ∀ n (x : Hecke R q qi n), M.tr n x = δi ^ (n + 1) * ev (trR (heckeRep A hβ n x).asHom) := by
   have hex : ∃ M : MarkovTraceFamily R q qi (θ * δi),
       M.tr = towerTrace (heckeRep A hβ) (fun n => ev ∘ₗ trRLin (tpow A (n + 1))) δi := by
     refine tower_markov (E := fun n => End (tpow A (n + 1))) (heckeRep A hβ)
       (fun n => whiskerRightAlgHom R (tpow A (n + 1)) A) (fun n => ptrRLin (tpow A (n + 1)) A)
       (fun n => ev ∘ₗ trRLin (tpow A (n + 1))) δ δi θ (heckeRep_incl A hβ) ?_ ?_ ?_ ?_ ?_ ?_ hδ
     · intro n a y
-      exact ptrR_whiskerRight_comp a y
+      exact End.ext (ptrR_whiskerRight_comp a.asHom y.asHom)
     · intro n
-      exact ptrR_id_smul (tpow A (n + 1)) A hd
+      exact End.ext (ptrR_id_smul (tpow A (n + 1)) A hd)
     · intro n
-      show ptrR (heckeRep A hβ (n + 1) (σ R q qi (n + 1) (Fin.last n))) = θ • 𝟙 _
-      rw [heckeRep_last, ptrR_cross, hθ, MonoidalLinear.whiskerLeft_smul,
+      refine End.ext ?_
+      show ptrR (heckeRep A hβ (n + 1) (σ R q qi (n + 1) (Fin.last n))).asHom = θ • 𝟙 _
+      rw [heckeRep_last]
+      refine (ptrR_cross A (tpow A n)).trans ?_
+      rw [hθ, MonoidalLinear.whiskerLeft_smul,
         MonoidalCategory.whiskerLeft_id]
       rfl
     · intro n a b
-      show ev (trR (b ≫ a)) = ev (trR (a ≫ b))
+      show ev (trR (b.asHom ≫ a.asHom)) = ev (trR (a.asHom ≫ b.asHom))
       rw [trR_comp_comm]
     · intro n y
-      show ev (trR y) = ev (trR (ptrR y))
-      rw [trR_ptrR]
+      show ev (trR y.asHom) = ev (trR (ptrR y.asHom))
+      exact congrArg ev (trR_ptrR y.asHom).symm
     · show ev (trR (𝟙 (𝟙_ C ⊗ A))) = δ
       rw [← trR_ptrR, ptrR_id_smul (𝟙_ C) A hd, trR_smul, ← dimR, dimR_tensorUnit, map_smul,
         hev, smul_eq_mul, mul_one]
   obtain ⟨M, hM⟩ := hex
-  have hval : ∀ n (x : Hecke R q qi n), M.tr n x = δi ^ (n + 1) * ev (trR (heckeRep A hβ n x)) := by
+  have hval : ∀ n (x : Hecke R q qi n), M.tr n x = δi ^ (n + 1) * ev (trR (heckeRep A hβ n x).asHom) := by
+    intro n x
+    rw [hM]
+    rfl
+  exact ⟨⟨M, hval⟩, fun M' n x => (markovTrace_unique M' M n x).trans (hval n x)⟩
+
+/-! ## Part 3: a braiding that is Hecke after a scalar rescaling
+
+The Kauffman normalisation of a self-dual rank-two object makes `β_{A,A}` a scalar multiple of a
+Hecke generator, not a Hecke generator (`QOU.BraidsAndKnots.KauffmanTLReduction`). The rescaled
+crossings `c • σ_i` still satisfy the braid and far-commutation relations, so the argument above
+goes through with Markov parameter `c θ δ⁻¹`. -/
+
+omit [RightRigidCategory C] [RibbonCategory C] in
+/-- The quadratic relation for one rescaled crossing. -/
+theorem cross_quadratic_scaled (A X : C) {c q qi : R}
+    (hβ : (c • (β_ A A).hom) ≫ (c • (β_ A A).hom)
+      = (q - qi) • (c • (β_ A A).hom) + (q * qi) • 𝟙 (A ⊗ A)) :
+    (c • cross A X) * (c • cross A X)
+      = (q - qi) • (c • cross A X) + (q * qi) • (1 : End ((X ⊗ A) ⊗ A)) := by
+  have h0 : (cross A X * cross A X).asHom = (α_ X A A).hom ≫ X ◁ ((β_ A A).hom ≫ (β_ A A).hom) ≫
+      (α_ X A A).inv := by
+    simp only [End.mul_asHom, cross, Category.assoc, Iso.inv_hom_id_assoc,
+      MonoidalCategory.whiskerLeft_comp]
+  have hβ2 : (c * c) • ((β_ A A).hom ≫ (β_ A A).hom)
+      = (q - qi) • (c • (β_ A A).hom) + (q * qi) • 𝟙 (A ⊗ A) := by
+    rw [← hβ, Linear.smul_comp, Linear.comp_smul, smul_smul]
+  have h : ((c • cross A X) * (c • cross A X)).asHom = (α_ X A A).hom ≫
+      X ◁ ((c * c) • ((β_ A A).hom ≫ (β_ A A).hom)) ≫ (α_ X A A).inv := by
+    rw [smul_mul_smul_comm, End.smul_asHom, h0, MonoidalLinear.whiskerLeft_smul, Linear.smul_comp,
+      Linear.comp_smul]
+  refine End.ext ?_
+  rw [h, hβ2, MonoidalPreadditive.whiskerLeft_add, MonoidalLinear.whiskerLeft_smul,
+    MonoidalLinear.whiskerLeft_smul, MonoidalLinear.whiskerLeft_smul,
+    MonoidalCategory.whiskerLeft_id, Preadditive.add_comp,
+    Preadditive.comp_add, Linear.smul_comp, Linear.comp_smul, Linear.smul_comp, Linear.comp_smul,
+    Linear.smul_comp, Linear.comp_smul, Category.id_comp, Iso.hom_inv_id]
+  rfl
+
+omit [RightRigidCategory C] [RibbonCategory C] in
+theorem gens_quadratic_scaled (A : C) {c q qi : R}
+    (hβ : (c • (β_ A A).hom) ≫ (c • (β_ A A).hom)
+      = (q - qi) • (c • (β_ A A).hom) + (q * qi) • 𝟙 (A ⊗ A)) :
+    ∀ n (i : Fin n), (c • gens A n i) * (c • gens A n i)
+      = (q - qi) • (c • gens A n i) + (q * qi) • 1 := by
+  intro n
+  induction n with
+  | zero => exact fun i => i.elim0
+  | succ n ih =>
+    intro i
+    induction i using Fin.lastCases with
+    | last => rw [gens_last]; exact cross_quadratic_scaled A (tpow A n) hβ
+    | cast j =>
+      have h := congrArg (whiskerRightAlgHom R (tpow A (n + 1)) A) (ih j)
+      simp only [map_mul, map_add, map_smul, map_one] at h
+      rw [gens_castSucc]
+      exact h
+
+omit [RightRigidCategory C] [RibbonCategory C] [MonoidalPreadditive C] [MonoidalLinear R C] in
+theorem gens_braid_scaled (A : C) (c : R) :
+    ∀ n (i : Fin n) (hi : (i : ℕ) + 1 < n),
+      (c • gens A n i) * (c • gens A n ⟨(i : ℕ) + 1, hi⟩) * (c • gens A n i)
+        = (c • gens A n ⟨(i : ℕ) + 1, hi⟩) * (c • gens A n i)
+          * (c • gens A n ⟨(i : ℕ) + 1, hi⟩) := by
+  intro n i hi
+  simp only [smul_mul_smul_comm, gens_braid A n i hi]
+
+omit [RightRigidCategory C] [RibbonCategory C] [MonoidalPreadditive C] [MonoidalLinear R C] in
+theorem gens_comm_scaled (A : C) (c : R) :
+    ∀ n (i j : Fin n), (j : ℕ) + 2 ≤ (i : ℕ) →
+      (c • gens A n i) * (c • gens A n j) = (c • gens A n j) * (c • gens A n i) := by
+  intro n i j hij
+  simp only [smul_mul_smul_comm, gens_comm A n i j hij]
+
+/-- **The Hecke action of a rescaled Hecke-type braiding** on `tpow A (n+1)`. -/
+noncomputable def heckeRepScaled (A : C) {c q qi : R}
+    (hβ : (c • (β_ A A).hom) ≫ (c • (β_ A A).hom)
+      = (q - qi) • (c • (β_ A A).hom) + (q * qi) • 𝟙 (A ⊗ A))
+    (n : ℕ) : Hecke R q qi n →ₐ[R] End (tpow A (n + 1)) :=
+  Hecke.lift R q qi n (fun i => c • gens A n i) (gens_quadratic_scaled A hβ n)
+    (gens_braid_scaled A c n) (gens_comm_scaled A c n)
+
+set_option backward.isDefEq.respectTransparency false in
+omit [RightRigidCategory C] [RibbonCategory C] in
+theorem heckeRepScaled_incl (A : C) {c q qi : R}
+    (hβ : (c • (β_ A A).hom) ≫ (c • (β_ A A).hom)
+      = (q - qi) • (c • (β_ A A).hom) + (q * qi) • 𝟙 (A ⊗ A))
+    (n : ℕ) (x : Hecke R q qi n) :
+    heckeRepScaled A hβ (n + 1) (heckeIncl R q qi n x)
+      = whiskerRightAlgHom R (tpow A (n + 1)) A (heckeRepScaled A hβ n x) := by
+  have h : (heckeRepScaled A hβ (n + 1)).comp (heckeIncl R q qi n)
+      = (whiskerRightAlgHom R (tpow A (n + 1)) A).comp (heckeRepScaled A hβ n) := by
+    apply Hecke.hom_ext
+    intro i
+    show heckeRepScaled A hβ (n + 1) (heckeIncl R q qi n (σ R q qi n i))
+      = whiskerRightAlgHom R (tpow A (n + 1)) A (heckeRepScaled A hβ n (σ R q qi n i))
+    rw [heckeIncl_σ]
+    simp only [heckeRepScaled, Hecke.lift_σ, map_smul, gens_castSucc, whiskerRightAlgHom_apply]
+  exact AlgHom.congr_fun h x
+
+set_option backward.isDefEq.respectTransparency false in
+omit [RightRigidCategory C] [RibbonCategory C] in
+theorem heckeRepScaled_last (A : C) {c q qi : R}
+    (hβ : (c • (β_ A A).hom) ≫ (c • (β_ A A).hom)
+      = (q - qi) • (c • (β_ A A).hom) + (q * qi) • 𝟙 (A ⊗ A))
+    (n : ℕ) : heckeRepScaled A hβ (n + 1) (σ R q qi (n + 1) (Fin.last n))
+      = c • cross A (tpow A n) := by
+  simp only [heckeRepScaled, Hecke.lift_σ, gens_last]
+
+/-- **The normalised ribbon trace of a rescaled Hecke-type braiding is the Markov trace.**
+
+set_option backward.isDefEq.respectTransparency false in
+As `wenzl_bridge_ribbon_trace`, but only `c • β_{A,A}` is assumed to satisfy the Hecke relation;
+the Markov parameter becomes `c θ δ⁻¹`. -/
+theorem wenzl_bridge_ribbon_trace_scaled (A : C) {c q qi θ δ δi : R}
+    (hβ : (c • (β_ A A).hom) ≫ (c • (β_ A A).hom)
+      = (q - qi) • (c • (β_ A A).hom) + (q * qi) • 𝟙 (A ⊗ A))
+    (hθ : twist A = θ • 𝟙 A) (hd : dimR A = δ • 𝟙 (𝟙_ C)) (hδ : δ * δi = 1)
+    (ev : (𝟙_ C ⟶ 𝟙_ C) →ₗ[R] R) (hev : ev (𝟙 (𝟙_ C)) = 1) :
+    (∃ M : MarkovTraceFamily R q qi (c * θ * δi),
+        ∀ n (x : Hecke R q qi n),
+          M.tr n x = δi ^ (n + 1) * ev (trR (heckeRepScaled A hβ n x).asHom)) ∧
+      ∀ M : MarkovTraceFamily R q qi (c * θ * δi),
+        ∀ n (x : Hecke R q qi n),
+          M.tr n x = δi ^ (n + 1) * ev (trR (heckeRepScaled A hβ n x).asHom) := by
+  have hex : ∃ M : MarkovTraceFamily R q qi (c * θ * δi),
+      M.tr = towerTrace (heckeRepScaled A hβ) (fun n => ev ∘ₗ trRLin (tpow A (n + 1))) δi := by
+    refine tower_markov (E := fun n => End (tpow A (n + 1))) (heckeRepScaled A hβ)
+      (fun n => whiskerRightAlgHom R (tpow A (n + 1)) A) (fun n => ptrRLin (tpow A (n + 1)) A)
+      (fun n => ev ∘ₗ trRLin (tpow A (n + 1))) δ δi (c * θ) (heckeRepScaled_incl A hβ)
+      ?_ ?_ ?_ ?_ ?_ ?_ hδ
+    · intro n a y
+      exact End.ext (ptrR_whiskerRight_comp a.asHom y.asHom)
+    · intro n
+      exact End.ext (ptrR_id_smul (tpow A (n + 1)) A hd)
+    · intro n
+      refine End.ext ?_
+      show ptrR (heckeRepScaled A hβ (n + 1) (σ R q qi (n + 1) (Fin.last n))).asHom = (c * θ) • 𝟙 _
+      rw [heckeRepScaled_last]
+      refine ((ptrR_smul c (cross A (tpow A n)).asHom).trans
+        (congrArg (c • ·) (ptrR_cross A (tpow A n)))).trans ?_
+      beta_reduce
+      rw [hθ, MonoidalLinear.whiskerLeft_smul,
+        MonoidalCategory.whiskerLeft_id, smul_smul]
+      rfl
+    · intro n a b
+      show ev (trR (b.asHom ≫ a.asHom)) = ev (trR (a.asHom ≫ b.asHom))
+      rw [trR_comp_comm]
+    · intro n y
+      show ev (trR y.asHom) = ev (trR (ptrR y.asHom))
+      exact congrArg ev (trR_ptrR y.asHom).symm
+    · show ev (trR (𝟙 (𝟙_ C ⊗ A))) = δ
+      rw [← trR_ptrR, ptrR_id_smul (𝟙_ C) A hd, trR_smul, ← dimR, dimR_tensorUnit, map_smul,
+        hev, smul_eq_mul, mul_one]
+  obtain ⟨M, hM⟩ := hex
+  have hval : ∀ n (x : Hecke R q qi n),
+      M.tr n x = δi ^ (n + 1) * ev (trR (heckeRepScaled A hβ n x).asHom) := by
     intro n x
     rw [hM]
     rfl

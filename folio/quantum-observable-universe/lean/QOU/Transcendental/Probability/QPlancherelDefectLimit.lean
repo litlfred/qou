@@ -32,7 +32,7 @@ theorem tendsto_defectMean_div_sqrt {q : ℝ} (h0 : 0 < q) (h1 : q < 1) :
     simp [Real.sqrt_eq_rpow]
   have hs : Tendsto (fun n : ℕ => (√n)⁻¹) atTop (𝓝 0) := by
     simpa [Real.sqrt_inv, Function.comp_def] using
-      (Real.continuous_sqrt.tendsto 0).comp tendsto_inverse_atTop_nhds_zero_nat
+      (Real.continuous_sqrt.tendsto 0).comp tendsto_inv_atTop_nhds_zero_nat
   have hU := ((hl.mul_const (Real.log q⁻¹)⁻¹).add (hs.const_mul (1 + (1 - q)⁻¹))).const_mul
     (q * (1 - q)⁻¹ ^ 3)
   simp only [zero_mul, mul_zero, add_zero] at hU

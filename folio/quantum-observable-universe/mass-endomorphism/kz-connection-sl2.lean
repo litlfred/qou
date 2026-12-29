@@ -313,8 +313,7 @@ theorem omegaAt_hasDerivAt (z u v : Fin 3 → 𝕜) (i j : Fin 3) (h : z i ≠ z
       (-(u i - u j) * (v i - v j) / (z i - z j) ^ 2) 0 := by
   have hd : z i - z j ≠ 0 := sub_ne_zero.2 h
   have hlin : HasDerivAt (fun t : 𝕜 => (z i - z j) + t * (u i - u j)) (u i - u j) 0 := by
-    have := ((hasDerivAt_id (0 : 𝕜)).mul_const (u i - u j)).const_add (z i - z j)
-    simpa only [id, one_mul] using this
+    exact (hasDerivAt_mul_const (u i - u j)).const_add (z i - z j)
   have hinv := hlin.inv (by simpa using hd)
   have hf : (fun t : 𝕜 => omegaAt (z + t • u) v i j) =
       fun t => (v i - v j) * ((z i - z j) + t * (u i - u j))⁻¹ := by

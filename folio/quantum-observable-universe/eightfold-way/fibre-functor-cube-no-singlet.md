@@ -1,14 +1,8 @@
-*Suppose the single-fibre category has the Clebsch–Gordan fusion rules $V \otimes V_j \cong V_{j+1/2} \oplus V_{j-1/2}$
-(with $V \otimes V_0 \cong V_{1/2}$), and let $\tau'$ be a fibre functor with $\dim \tau'(V) = n \ge 2$. Then no simple summand of
-$V^{\otimes 3}$ has one-dimensional image under $\tau'$. In particular the image of $V^{\otimes 3}$ is never
-$\mathbf{10} \oplus \mathbf 8 \oplus \mathbf 8 \oplus \mathbf 1$.*
+Let $R$ be a nonzero commutative ring and $\delta \in R$. Let $\mathcal{T}_\delta$ be the Temperley–Lieb category over $R$ with loop value $\delta$, and let $V$ be one strand. Let $\tau'$ be an $R$-linear monoidal functor from $\mathcal{T}_\delta$ to the $R$-modules.
 
-The summands of $V^{\otimes 3}$ are $V_{3/2} \oplus V_{1/2} \oplus V_{1/2}$. Their dimensions under $\tau'$ are
-$n^3 - 2n$, $n$ and $n$, which add up to $n^3$. At $n = 3$ this is $21 + 3 + 3$. The spin-$0$ object, the only simple whose image is
-one-dimensional, does not occur at all, by the parity of $2j$. So the totally antisymmetric singlet of the
-eightfold baryon decomposition cannot come from any fibre functor of one fibre. Changing $\tau'$ changes $n$, and only
-$n$. The fusion rules belong to the category, and they are what exclude the singlet.
+1. *Let $\tau'(V)$ be finitely generated, let $e$ be an idempotent of $\operatorname{End}(V^{\otimes 3})$, and let $L$ be a field with a ring map $R \to L$. Put $n = \dim_L L \otimes \tau'(V)$. Then the dimension of $L \otimes \operatorname{im} \tau'(e)$ is $r n$ or $n^3 - r n$ with $r \in \{0, 1, 2\}$.*
+2. *Let $\tau'(V)$ be free of rank $n \ge 2$. Then no direct summand of $V^{\otimes 3}$ has an image that is free of rank one. In particular the summands of $V^{\otimes 3}$ never give the decomposition $\mathbf{10} \oplus \mathbf 8 \oplus \mathbf 8 \oplus \mathbf 1$.*
 
-Two inputs are cited and not formalised: that the single-fibre category has these fusion rules at the generic
-substrate $q_0$, and that a monoidal exact fibre functor preserves the decomposition. Fibre functors exist in
-every dimension $n \ge 2$ \cite{bichon2003}, so the statement is not vacuous.
+There is no condition on $\delta$, and the fusion rules are not used. When they hold, $V^{\otimes 3} \cong V_{3/2} \oplus V_{1/2} \oplus V_{1/2}$, and the images of the three summands have the ranks $n^3 - 2n$, $n$ and $n$. At $n = 3$ this is $21 + 3 + 3$.
+
+The statement is not vacuous: [functors of every rank $n \ge 3$](#prop:fibre-functors-from-forms) exist over every $R$ and for every $\delta$. So the totally antisymmetric singlet of the eightfold baryon decomposition cannot come from a fibre functor of one fibre. A different $\tau'$ changes $n$, and only $n$. The planar diagrams on three strands belong to the category, and they are what excludes the singlet.

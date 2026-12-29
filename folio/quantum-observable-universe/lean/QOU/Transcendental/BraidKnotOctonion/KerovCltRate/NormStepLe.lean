@@ -39,7 +39,7 @@ theorem norm_step_le (q : ℕ) (s : ℝ) {ε : ℝ} (hε : 0 < ε) :
   refine ((norm_sum_le _ _).trans (sum_le_sum fun μ _ => norm_term_le q s hε μ)).trans ?_
   rw [sum_add_distrib, ← mul_sum, ← mul_sum, h5]
   have h6 : 0 ≤ s ^ 4 / ε / 12 := by positivity
-  refine (add_le_add_left (mul_le_mul_of_nonneg_left h4 h6) _).trans (le_of_eq ?_)
+  refine (add_le_add_right (mul_le_mul_of_nonneg_left h4 h6) _).trans (le_of_eq ?_)
   rw [Nat.factorial_succ]; push_cast; ring
 
 end QOU.BraidKnot.PlancherelContentMoments

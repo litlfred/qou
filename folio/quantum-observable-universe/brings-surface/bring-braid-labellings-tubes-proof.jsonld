@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-bring-braid-labellings-tubes",
     "papers/quantum-observable-universe/blocks/prop-artin-faithful-action"
   ],
+  "leanRef": "qou:QOU.BringsSurface.BringBraidLabellings.bring_braid_labellings_tubes_every_item",
   "text": "bring-braid-labellings-tubes-proof.md",
   "provenance": "authored"
 }

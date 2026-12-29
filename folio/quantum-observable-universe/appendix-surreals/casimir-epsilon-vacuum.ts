@@ -10,9 +10,9 @@ export default conjecture({
   },
   uses: [
     "conj:vacuum-epsilon",
-    "conj:archimedean-stpart",
+    "prop:standard-part-of-universe",
     "def:standard-part-functor",
-    "conj:hoefsmit-scattering-pipeline",
+    "rem:hoefsmit-scattering-pipeline",
     "def:quantum-planck-constant",
     "conj:root-of-unity-truncation",
     "prop:discrete-quantum-pressure",

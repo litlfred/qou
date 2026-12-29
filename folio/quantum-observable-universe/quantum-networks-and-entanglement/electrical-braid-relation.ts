@@ -2,13 +2,14 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:electrical-braid-relation",
-  lean: { ref: "qou:MathlibExt.Electrical.electrical_braid" },
+  lean: { ref: "qou:MathlibExt.Electrical.electrical_braid_relation" },
   title: "The electrical braid relation: a T-section equals a Π-section",
   uses: ["def:electrical-network", "prop:ohm-local-yang-baxter"],
   cites: ["lam-pylyavskyy2015", "kennelly1899"],
   proofs: ["prf:electrical-braid-relation"],
   tags: ["electrical-network", "braid-relation", "kennelly", "star-mesh", "two-port"],
   authorNotes: [
+    { kind: "status", date: "2026-12-27", body: "Bean qou-evtw. lean.ref now names one theorem that states every item, in lean/MathlibExt/Electrical/ElectricalBraidStatements.lean; no sorry, standard axioms only." },
     {
       kind: "status",
       date: "2026-12-18",

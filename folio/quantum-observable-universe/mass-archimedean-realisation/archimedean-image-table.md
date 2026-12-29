@@ -52,18 +52,16 @@ physically deepest entries are:
   the operator-selection LP is already central to the mass formula:
   $y^*$ are the binding-energy shadow prices, and strong duality
   guarantees that $\sum t_i x_i^* = n_{\mathrm{target}} \cdot y_0^*$.
-  The duality here is *self-contained* — both sides live at the
-  same $q_0$ — whereas rows 2 and 5 are dualities that pair
+  The duality here is *self-contained*: both sides live at the
+  same $q_0$, whereas rows 2 and 5 are dualities that pair
   *different physical states* (proton/neutron, particle/antiparticle).
 
 Row 5 (HOMFLYPT) is the highest-value open infrastructure target:
 it gives the **entire** $N$-indexed family in a single computation,
 where the current pipeline accesses only the $N = 2$ slice. The
 polynomial coefficients are integers ($q$-independent), so they
-sit on the *correct axis* for structural derivations that the
-reframing in 
-identified: constants from :refterm[aether]{#aether}, not $q$-dependent
-coincidences.
+sit on the *correct axis* for structural derivations: constants from
+:refterm[aether]{#aether}, not $q$-dependent coincidences.
 
 **The HOMFLYPT specialisation family.** For a braid closure
 $\hat\beta$ with HOMFLYPT polynomial
@@ -81,5 +79,5 @@ See [Table 2](#tbl:archimedean-image-table-table2-data).
 Each row is a *different functor image* of the same categorical
 object $P(K)$, evaluated at a different representation-theoretic
 point. The mass tower may use different $N$-slices for different
-particles — this is not constrained by the current pipeline, which
+particles; this is not constrained by the current pipeline, which
 accesses only $N = 2$.

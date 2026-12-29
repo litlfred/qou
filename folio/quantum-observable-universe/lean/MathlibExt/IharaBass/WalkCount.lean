@@ -11,8 +11,8 @@ last edge is `w 0` again, the turn from `w (n-1)` back to `w 0` is non-backtrack
 `n ≥ 1` such walks are exactly the based *tailless* closed non-backtracking walks.
 
 `trace_hashimoto_pow`: `tr(Bⁿ) = #{closed non-backtracking walks of length n}`, over any commutative
-ring. Together with the (unformalised) identity `log det(1 − uB)⁻¹ = Σ tr(Bⁿ) uⁿ / n` over a
-`ℚ`-algebra, this ties `det(1 − uB)` to the walk counts that define the Ihara zeta function.
+ring. With `ihara_exp` (`ExpForm.lean`) and `ihara_euler_product` (`EulerProduct.lean`) this ties `det(1 − uB)` to the walk counts and to the
+primitive walks that define the Ihara zeta function.
 -/
 
 namespace IharaBass

@@ -4,6 +4,7 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Geometry.Manifold.ChartedSpace
 import Mathlib.LinearAlgebra.TensorProduct.Basic
+import Mathlib.LinearAlgebra.TensorProduct.Map
 
 /-!
 # `LiWangRegulatorPeriods`: units and Steinberg symbols on a Riemann surface

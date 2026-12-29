@@ -26,7 +26,7 @@
     "differentials",
     "residue"
   ],
-  "leanRef": "qou:QOU.BringCanonicalRing.serre_duality",
+  "leanRef": "qou:QOU.BringCanonicalRing.bring_canonical_ring_serre_duality",
   "text": "bring-canonical-ring-serre-duality.md",
   "provenance": "authored"
 }

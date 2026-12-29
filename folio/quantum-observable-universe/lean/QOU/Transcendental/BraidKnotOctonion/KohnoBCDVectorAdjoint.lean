@@ -32,7 +32,7 @@ theorem exists_adjoint_vecRep {N : ℕ} {q q' : ℂ} {d : Fin N → ℂˣ} {ε :
       rw [LinearEquiv.symm_apply_eq]
       ext j
       change _ = (powBasis ℂ N (n + 2)).repr (powBasis ℂ N (n + 2) i) j
-      rw [Module.Basis.repr_self, EuclideanSpace.basisFun_apply, EuclideanSpace.single_apply,
+      rw [Module.Basis.repr_self, EuclideanSpace.basisFun_apply, PiLp.single_apply,
         Finsupp.single_apply]
       exact if_congr eq_comm rfl rfl
     have hab (i j) : opE N (n + 2) a (b i) j =
