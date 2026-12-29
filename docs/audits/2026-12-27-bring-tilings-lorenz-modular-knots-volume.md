@@ -55,10 +55,45 @@ The Jones polynomial is computed exactly as the Markov (Ocneanu) trace on the Te
 
 **Bring remark.** All six Bring-embeddable torus knots occur as Lorenz knots by n = 11, the last being T(2,9) at n = 11. So do torus knots of genus above 4: T(3,7), T(4,5), T(3,8), T(4,7), T(5,6). The modular family therefore does not single out Bring's genus. That is expected, since every torus knot is Lorenz. Scope (a): this family, this range.
 
+## 5b. Canonical-lift volumes: Vol(S³ ∖ (K ∪ T)), bean qou-lz8b (added 2026-12-29)
+
+**What is measured.** For each Lorenz word w, the complement of K_w together with the trefoil T. By Ghys, S³ ∖ T is the unit tangent bundle of the modular orbifold, so this is the complement of the closed geodesic's canonical lift, and it is hyperbolic for every geodesic (Foulon and Hasselblatt). Preregistration: [`PREREGISTRATION_canonical_lift.md`](../../computations/probes/lorenz_modular_knots/PREREGISTRATION_canonical_lift.md), committed before the code.
+
+**Literature read first.** Brandts, Pinsky and Silberman (arXiv 1705.04760) give the template picture and compute these volumes for class-group families. Pinsky, Purcell and Rodríguez-Migueles (arXiv 2307.09409, Pacific J. Math. 327, 2023) prove that the LR lift complement is the Whitehead link complement and that the links LR ∪ L²R² ∪ … of their Theorem 5.3 are built from regular ideal octahedra. Hui and Rodríguez-Migueles (arXiv 2308.12847) give the upper bound used in Q3.
+
+**Construction.** The template is drawn as 3D polygons (two ears round holes at (±1, 0), x-strands over y-strands on return), T threads both holes upward and returns through a three-half-twist region outside all orbits. The diagram is read off as a PD code and passed to SnapPy (high-precision volumes). Script: [`canonical_lift_probe.py`](../../computations/probes/lorenz_modular_knots/canonical_lift_probe.py); scoring: [`analyze_canonical_lift.py`](../../computations/probes/lorenz_modular_knots/analyze_canonical_lift.py); log: [`analysis_canonical_lift.log`](../../computations/probes/lorenz_modular_knots/analysis_canonical_lift.log).
+
+**Gates.**
+
+| gate | preregistered test | result |
+|---|---|---|
+| V0 | T has the writhe sign of the Lorenz trefoil drawn by the same code | **failed as stated.** It picks the twist handedness that gives Vol(LR ∪ T) = 6.13814 (L7a3), not the Whitehead complement. The assumption "T and the Lorenz knots have the same chirality" was mine, not the literature's, and is wrong. |
+| V1 | LR ∪ T is the Whitehead link complement | **passes for the other handedness only**: 3.66386237670888, identified as m129 = L5a1 = ooct01. This handedness is used throughout. |
+| V1b | added after V0 failed: the PPR Theorem 5.3 links | LR ∪ L²R² ∪ T = 7.32772475341775 = 2·v_oct (ooct02); both four-component links = 10.9915871301266 = 3·v_oct (ooct03). Matches the theorem's octahedral decomposition. |
+| V2 | lk(K, T) = ±(#L − #R), one sign | passes on all 410: lk = #R − #L. |
+| V3 | L ∪ T and R ∪ T are not hyperbolic | passes: 5 crossings, an unknot with lk ±1 on the trefoil, SnapPy finds only degenerate solutions. |
+
+Because V0 failed, the handedness was fixed by the literature anchor (V1) and confirmed by two further anchors (V1b) that were not used to choose it. This is a deviation from the preregistration and is stated here rather than hidden.
+
+**Predictions (410 words, n = 2 … 11; run time 15 s).**
+
+| | prediction | result |
+|---|---|---|
+| Q1 | every word with both letters gives a hyperbolic complement | **pass**: 410 of 410 positively oriented solutions |
+| Q2 | Vol(S³ ∖ K) < Vol(S³ ∖ (K ∪ T)) for hyperbolic Lorenz K | **pass**: 47 of 47 hyperbolic rows, strict (e.g. 12n242: 2.828 against 9.138 to 13.63) |
+| Q3 | no violation of Vol ≤ 12·v_tet·(p² + 3p + 2) | **pass**: largest ratio 0.150 |
+| Q4 | xᵃyᵇ with a + b ≤ 11 has Vol < 7.33 | **fails**: 55 words, maximum 10.9485 at (5,6). The 7.33 was my guess at the Brandts–Pinsky–Silberman bounding constant; their theorem says bounded, not bounded by 7.33. Boundedness itself is consistent with the table (each row and column levels off). |
+| Q5 | Spearman(geodesic length, Vol) > 0.5 | **pass**: 0.632 (period alone: 0.385) |
+| Q6 | exploratory matches to the corpus volumes 4₁, Borromean, 8₁₈ (8 digits) | **none**. The only exact octahedral multiple among single words is LR = v_oct. |
+
+**Other measured facts (exploratory, scope (a): this range).** 155 distinct volumes. The smallest is the Whitehead value 3.66386 (the shortest geodesic, as PPR state), and the smallest volume at each length n is always x·yⁿ⁻¹, rising slowly: 5.2367 at n = 11, 5.2860 at n = 16, 5.3150 at n = 26. That approach is consistent with a limit at the magic-manifold volume 5.33349 with a 1/b² rate, as Dehn filling would give, but this is a fit by eye on three points and is not claimed.
+
+**What this means for the volume-conjecture link.** The canonical lift complement is a two-cusped manifold whose volume grows with geodesic length, while the knots K themselves are almost never hyperbolic (section 5). So if a Markov-trace / Jones object is to see hyperbolic volume along this family, it has to be an invariant of the two-component link K ∪ T (a coloured Jones or Kashaev invariant of a link), not of K alone. None of these volumes equals a corpus volume, so nothing here is wired to the paper.
+
 ## 6. What this does not do, and the honest next steps
 
 - **No Kashaev invariant or coloured Jones growth was computed** for the four hyperbolic Lorenz knots. The 8₁₈ result shows that term-wise positivity of the Habiro sum can fail, so each knot needs its own check.
-- **The canonical-lift link K ∪ trefoil, whose complement is the dynamically natural one, was not built.**
+- The canonical-lift link K ∪ trefoil is now built and measured (section 5b). Its link invariants (Jones of the two-component link, Kashaev at the second component) are not computed.
 - **The Bring analogue (route 1) was not attempted.** The ambient manifold there is not S³, so the Jones polynomial must be replaced by WRT-type invariants of that manifold.
 
 All three are open and filed as beans (see the PR).
@@ -70,3 +105,9 @@ reset; cd ~/space_cats/qou && git fetch && git switch claude/project-thread-f4zs
 ```
 
 The n = 2 … 9 run takes about 1 minute and the n = 10, 11 run about 14 minutes, both single-threaded.
+
+Canonical-lift volumes (section 5b), about 20 seconds:
+
+```bash
+reset; cd ~/space_cats/qou && git fetch && git switch claude/project-thread-f4zssc && git pull && python3 computations/probes/lorenz_modular_knots/canonical_lift_probe.py 11 && python3 computations/probes/lorenz_modular_knots/analyze_canonical_lift.py
+```
