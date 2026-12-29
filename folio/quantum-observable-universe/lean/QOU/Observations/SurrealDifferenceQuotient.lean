@@ -29,13 +29,13 @@ universe u
 variable {K : Type u} [SurrealBase K]
 
 theorem polySurrealEval_finite (p : ℝ[X]) (r : ℝ) {h : K} (hh : IsInfinitesimal h) :
-    IsFinite (polySurrealEval p (ofReal r + h)) := by
+    IsFinite (polySurrealEval p (ofReal (K := K) r + h)) := by
   have k := (polySurrealEval_witness_at (K := K) p r hh).isFinite.add (ofReal_isFinite (K := K) (p.eval r))
   rwa [sub_add_cancel] at k
 
 theorem difference_quotient (p : ℝ[X]) (r : ℝ) {h : K} (hh : IsInfinitesimal h) (h0 : h ≠ 0) :
-    IsFinite ((polySurrealEval p (ofReal r + h) - polySurrealEval p (ofReal r)) / h) ∧
-      standardPart ((polySurrealEval p (ofReal r + h) - polySurrealEval p (ofReal r)) / h) = p.derivative.eval r := by
+    IsFinite ((polySurrealEval p (ofReal (K := K) r + h) - polySurrealEval p (ofReal (K := K) r)) / h) ∧
+      standardPart ((polySurrealEval p (ofReal (K := K) r + h) - polySurrealEval p (ofReal (K := K) r)) / h) = p.derivative.eval r := by
   induction p using Polynomial.induction_on with
   | C a =>
     simp only [polySurrealEval, eval₂_C, sub_self, zero_div, derivative_C, eval_zero]
@@ -49,11 +49,11 @@ theorem difference_quotient (p : ℝ[X]) (r : ℝ) {h : K} (hh : IsInfinitesimal
     generalize (C a * X ^ n : ℝ[X]) = p at ih ⊢
     have e : ∀ x : K, polySurrealEval (p * X) x = polySurrealEval p x * x := fun x => by
       rw [polySurrealEval, eval₂_mul_X]; rfl
-    have k : (polySurrealEval (p * X) (ofReal r + h) - polySurrealEval (p * X) (ofReal r)) / h =
-        (polySurrealEval p (ofReal r + h) - polySurrealEval p (ofReal r)) / h * (ofReal r + h) + polySurrealEval p (ofReal r) := by
+    have k : (polySurrealEval (p * X) (ofReal (K := K) r + h) - polySurrealEval (p * X) (ofReal (K := K) r)) / h =
+        (polySurrealEval p (ofReal (K := K) r + h) - polySurrealEval p (ofReal (K := K) r)) / h * (ofReal (K := K) r + h) + polySurrealEval p (ofReal (K := K) r) := by
       rw [e, e, div_mul_eq_mul_div, div_add' _ _ _ h0]; congr 1; ring
-    have f1 : IsFinite (ofReal r + h : K) := (ofReal_isFinite r).add hh.isFinite
-    have f2 : IsFinite (polySurrealEval p (ofReal r) : K) := by rw [polySurrealEval_ofReal]; exact ofReal_isFinite _
+    have f1 : IsFinite (ofReal (K := K) r + h : K) := (ofReal_isFinite r).add hh.isFinite
+    have f2 : IsFinite (polySurrealEval p (ofReal (K := K) r) : K) := by rw [polySurrealEval_ofReal]; exact ofReal_isFinite _
     rw [k]
     refine ⟨(ih.1.mul f1).add f2, ?_⟩
     rw [standardPart_add (ih.1.mul f1) f2, standardPart_mul ih.1 f1, ih.2, standardPart_add (ofReal_isFinite r) hh.isFinite,
@@ -64,13 +64,13 @@ theorem difference_quotient (p : ℝ[X]) (r : ℝ) {h : K} (hh : IsInfinitesimal
 theorem inv_finite {x : K} (hx : IsFinite x) (h0 : standardPart x ≠ 0) : IsFinite x⁻¹ := by
   have ht : 0 < |standardPart x| := abs_pos.2 h0
   have h1 := standardPart_spec hx (|standardPart x| / 2) (by linarith)
-  have h2 : (ofReal (|standardPart x| / 2) : K) < |x| := by
-    have e : (ofReal (|standardPart x|) : K) = ofReal (|standardPart x| / 2) + ofReal (|standardPart x| / 2) := by
+  have h2 : (ofReal (K := K) (|standardPart x| / 2) : K) < |x| := by
+    have e : (ofReal (K := K) (|standardPart x|) : K) = ofReal (K := K) (|standardPart x| / 2) + ofReal (K := K) (|standardPart x| / 2) := by
       rw [← map_add, add_halves]
-    have := abs_sub_abs_le_abs_sub (ofReal (standardPart x) : K) x
+    have := abs_sub_abs_le_abs_sub (ofReal (K := K) (standardPart x) : K) x
     rw [abs_sub_comm, ofReal_abs, e] at this
     linarith
-  have h3 : (0 : K) < ofReal (|standardPart x| / 2) := by
+  have h3 : (0 : K) < ofReal (K := K) (|standardPart x| / 2) := by
     rw [← map_zero (ofReal (K := K))]; exact ofReal_strictMono (by linarith)
   obtain ⟨n, hn⟩ := ofReal_isFinite (K := K) (|standardPart x| / 2)⁻¹
   refine ⟨n, ?_⟩
@@ -82,25 +82,25 @@ theorem inv_finite {x : K} (hx : IsFinite x) (h0 : standardPart x ≠ 0) : IsFin
 theorem difference_quotient_every_item (p : ℝ[X]) (r : ℝ) :
     -- the difference quotient
     (∀ h : K, IsInfinitesimal h → h ≠ 0 →
-      IsFinite ((polySurrealEval p (ofReal r + h) - polySurrealEval p (ofReal r)) / h) ∧
-      standardPart ((polySurrealEval p (ofReal r + h) - polySurrealEval p (ofReal r)) / h) = p.derivative.eval r) ∧
+      IsFinite ((polySurrealEval p (ofReal (K := K) r + h) - polySurrealEval p (ofReal (K := K) r)) / h) ∧
+      standardPart ((polySurrealEval p (ofReal (K := K) r + h) - polySurrealEval p (ofReal (K := K) r)) / h) = p.derivative.eval r) ∧
     -- the Jackson derivative at `q = 1 + ε`
     (r ≠ 0 → ∀ ε : K, IsInfinitesimal ε → ε ≠ 0 → ∀ q : K, q = 1 + ε →
-      IsFinite ((polySurrealEval p (q * ofReal r) - polySurrealEval p (ofReal r)) / ((q - 1) * ofReal r)) ∧
-      standardPart ((polySurrealEval p (q * ofReal r) - polySurrealEval p (ofReal r)) / ((q - 1) * ofReal r)) = p.derivative.eval r) ∧
+      IsFinite ((polySurrealEval p (q * ofReal (K := K) r) - polySurrealEval p (ofReal (K := K) r)) / ((q - 1) * ofReal (K := K) r)) ∧
+      standardPart ((polySurrealEval p (q * ofReal (K := K) r) - polySurrealEval p (ofReal (K := K) r)) / ((q - 1) * ofReal (K := K) r)) = p.derivative.eval r) ∧
     -- rational functions that are regular at `r`
-    ∀ s : ℝ[X], s.eval r ≠ 0 → ∀ h : K, IsInfinitesimal h → polySurrealEval s (ofReal r + h) ≠ 0 ∧
-      IsFinite (polySurrealEval p (ofReal r + h) / polySurrealEval s (ofReal r + h)) ∧
-      standardPart (polySurrealEval p (ofReal r + h) / polySurrealEval s (ofReal r + h)) = p.eval r / s.eval r := by
+    ∀ s : ℝ[X], s.eval r ≠ 0 → ∀ h : K, IsInfinitesimal h → polySurrealEval s (ofReal (K := K) r + h) ≠ 0 ∧
+      IsFinite (polySurrealEval p (ofReal (K := K) r + h) / polySurrealEval s (ofReal (K := K) r + h)) ∧
+      standardPart (polySurrealEval p (ofReal (K := K) r + h) / polySurrealEval s (ofReal (K := K) r + h)) = p.eval r / s.eval r := by
   refine ⟨fun h => difference_quotient p r, fun hr ε hε ε0 q hq => ?_, fun s hs h hh => ?_⟩
-  · have r0 : (ofReal r : K) ≠ 0 := (_root_.map_ne_zero _).2 hr
-    have k := difference_quotient p r (h := ε * ofReal r) (hε.mul_finite (ofReal_isFinite r)) (mul_ne_zero ε0 r0)
+  · have r0 : (ofReal (K := K) r : K) ≠ 0 := (_root_.map_ne_zero _).2 hr
+    have k := difference_quotient p r (h := ε * ofReal (K := K) r) (hε.mul_finite (ofReal_isFinite r)) (mul_ne_zero ε0 r0)
     rw [hq, add_sub_cancel_left, add_mul, one_mul]
     exact k
   · have fp := polySurrealEval_finite p r hh
     have fs := polySurrealEval_finite s r hh
     have es := standardPart_polySurrealEval s r hh
-    have n0 : polySurrealEval s (ofReal r + h) ≠ 0 := fun h => hs (by rw [← es, h, standardPart_zero])
+    have n0 : polySurrealEval s (ofReal (K := K) r + h) ≠ 0 := fun h => hs (by rw [← es, h, standardPart_zero])
     have fi := inv_finite fs (es ▸ hs)
     have k := standardPart_mul fi fs
     rw [inv_mul_cancel₀ n0, standardPart_one, es] at k

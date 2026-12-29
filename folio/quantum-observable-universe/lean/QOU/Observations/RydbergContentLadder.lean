@@ -500,7 +500,7 @@ theorem content_ladder_every_item :
       letI := hF.toField
       ∀ (q : F) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q)
         (a b n : ℕ) (hab : b ≤ a), a + b = n + 1 →
-        ∃ hN : (YoungDiagram.ofRowLens [a, b] (by simpa using hab)).cells.card = n + 1,
+        ∃ hN : (YoungDiagram.ofRowLens [a, b] (List.sortedGE_iff_pairwise.mpr (by simpa using hab))).cells.card = n + 1,
         (QOU.SchurWeyl.qJM F q q⁻¹ n 0 = 1 ∧ ∀ i : Fin n, QOU.SchurWeyl.qJM F q q⁻¹ n (i + 1) =
           QOU.SchurWeyl.Hecke.σ F q q⁻¹ n i * QOU.SchurWeyl.qJM F q q⁻¹ n i *
             QOU.SchurWeyl.Hecke.σ F q q⁻¹ n i) ∧
@@ -515,7 +515,7 @@ theorem content_ladder_every_item :
   refine ⟨fun {F} _ hF => ?_, fun a b => ⟨rfl, four_contentSum_two_row a b⟩, fun m hm => ?_⟩
   · letI := hF.toField
     intro q hq0 hq2 a b n hab h
-    have hN : (YoungDiagram.ofRowLens [a, b] (by simpa using hab)).cells.card = n + 1 := by
+    have hN : (YoungDiagram.ofRowLens [a, b] (List.sortedGE_iff_pairwise.mpr (by simpa using hab))).cells.card = n + 1 := by
       have h0 := QOU.SchurWeyl.MurphyTwoRow.sum_cellsOfRowLens [a, b] 0
       have h1 := QOU.SchurWeyl.MurphyTwoRow.sum_cellsOfRowLens [a, b] 1
       simp [List.mapIdx_cons, Finset.sum_sub_distrib] at h0 h1

@@ -1,4 +1,5 @@
 import QOU.PreTranscription.T0PivotalTwist
+import Mathlib.Algebra.Group.Fin.Basic
 
 /-!
 # Stage `T0`: a balanced category that is not ribbon

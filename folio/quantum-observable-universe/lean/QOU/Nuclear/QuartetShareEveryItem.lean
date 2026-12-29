@@ -29,7 +29,6 @@ theorem quartet_share_every_item {R : Type*} [CommRing R] [LinearOrder R] [IsStr
       fun w4 h4 h => quartet_reallocation_lt_w4 hb h h4⟩⟩
   have h1 := reallocation_gain_le univ s (fun i : Fin 12 => if i.val < 8 then b else w * b)
     (fun i _ => hs i) (fun i _ => by
-      dsimp only
       split_ifs
       · exact le_rfl
       · exact mul_le_of_le_one_left hb.le hw) hb.le hsum

@@ -1,3 +1,4 @@
+import Mathlib.Tactic.LinearCombination
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 import Mathlib.RingTheory.TensorProduct.Basic
@@ -62,11 +63,9 @@ theorem frobenius' (f k : A) (s : A ⊗[R] A) :
 /-- `μ ⊗ id` after `f ⊗ −` on elements is multiplication by `f ⊗ 1`, and it is dual to itself. -/
 theorem pair₂_mul (f : A) (t s : A ⊗[R] A) : pair₂ h ((f ⊗ₜ[R] 1) * t) s = pair₂ h t ((f ⊗ₜ[R] 1) * s) := by
   induction t with
-  | zero => simp
   | add x y hx hy => rw [mul_add, map_add, map_add, LinearMap.add_apply, LinearMap.add_apply, hx, hy]
   | tmul a b =>
     induction s with
-    | zero => simp
     | add x y hx hy => rw [mul_add, map_add, map_add, hx, hy]
     | tmul g k =>
       rw [Algebra.TensorProduct.tmul_mul_tmul, Algebra.TensorProduct.tmul_mul_tmul, pair₂_tmul, pair₂_tmul, one_mul, one_mul]
