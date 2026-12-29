@@ -102,3 +102,46 @@ written in that form, so before any arm here could become a Conditional row its
 terms would need to be read as cluster terms (volume, surface, curvature of the
 FCC ball). The same PR says the bond is isospin-symmetric only at q = 1, which
 bears on the symmetry term `kin`, not on the recoil diagnosis above.
+
+## Step 2: the recoil derived for every A (owner choice 2026-12-29)
+
+Preregistration `computations/nuclear/PREREGISTRATION_oscillator_recoil_every_a.md`
+(pushed before the probe). Lean
+`folio/quantum-observable-universe/lean/QOU/Nuclear/OscillatorRecoilShellSum.lean`:
+closed-shell identities `3A(K) = 2K(K+1)(K+2)`, `2S(K) = K(K+1)²(K+2)`, sorry-free
+(lean-direct exit 0 on Lean 4.35.0 against the `mathlib-v4-35-0` cache; axioms
+`propext`, `Classical.choice`, `Quot.sound`); class `OscillatorRecoil` (virial plus
+`4E_cm = 3ħω`) has no instance. Probe `oscillator_recoil_every_a_probe.py`, witness
+`oscillator-recoil-every-a.witness.json`.
+
+**Derivation.** The producer's `ħω = hw_bm_pref·A^{-1/3}` is the large-A limit of the
+oscillator virial relation `ħω·A·⟨r²⟩ = (ħ²/m)·S(A)`, `S(A)` the summed quanta of A
+nucleons in filled shells; the probe checks the limit (ratio 1.0132 at A = 208 equals
+S/S_asym). Lab reading uses S, intrinsic reading S − 3/2. Both are applied at every
+A ≥ 2, exact rows included; the shell term keeps its ħω.
+
+| arm | A 2–16 | A 17–56 | A 57–150 | A 151–270 | all | B(2H) | B(4He) |
+|---|---|---|---|---|---|---|---|
+| R0 no recoil | 8.29 | 1.011 | 0.645 | 0.390 | 0.508 | 2.653 | 28.44 |
+| R1 lab, every A | 32.69 | 2.468 | 0.128 | 0.0771 | 0.116 | −33.03 | 5.96 |
+| R2 intrinsic, every A | 31.70 | 2.419 | 0.127 | 0.0773 | 0.116 | −15.19 | 11.58 |
+| R3 R2 + three-term projection | 21.02 | 3.136 | 1.238 | 0.307 | 0.956 | −15.19 | 11.58 |
+| arm 2 (reference) | 29.55 | 2.342 | 0.121 | 0.0762 | 0.115 | 2.653 | 28.44 |
+
+AME2020 at the comparison boundary: B(2H) 2.2246, B(4He) 28.296 MeV.
+
+All six preregistered predictions hold (Q0–Q5): the derived recoil is the size the
+producer assumed at light A (intrinsic ratio 0.95–1.06 at A 5–16), it leaves the light
+band above 25 %, it reproduces arm 2's heavy band to 0.002 pt, no arm meets target 5,
+and applied consistently it unbinds the deuteron (−15.2 MeV) and cuts 4He to 11.6 MeV.
+
+**Reading.** An oscillator recoil is the spurious centre-of-mass part of a mean-field
+kinetic energy. The bond model has no mean-field kinetic energy for it to be removed
+from: its strong part is contact energies, and its small-A rows, which carry no kinetic
+term, come out right (2H +19 %, 4He +0.5 %). A recoil derived for every A is therefore
+not a term this model can carry, and the producer's use of it at A ≥ 5 only is a
+second rule, not a derivation. Arm 2's heavy gain is real as a number, but the term
+that produces it, about `−32.4·A^{-1/3}` MeV, is standing in for something the
+recoil-free model lacks at heavy A (heavy band 0.39 % without it). Scope (a): this
+excludes the oscillator recoil as the way to join the bands in this model; it does
+not exclude a centre-of-mass correction in a model that has a kinetic term.
