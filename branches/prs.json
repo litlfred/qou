@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T08:39:13Z",
- "generatedBy": "preview-index.yml run 52483304990",
+ "generatedAt": "2026-12-29T08:42:30Z",
+ "generatedBy": "preview-index.yml run 52483372188",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,35 @@
   }
  },
  "prs": [
+  {
+   "number": 21489,
+   "title": "Replace the fold-realises-CPT conjecture with a proof that it fails",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "800911653e9b8c9669fd93e4905ea3ddb31c4ae5",
+   "branch": "claude/project-thread-5k2om0",
+   "updatedAt": "2026-12-29T08:39:38Z",
+   "createdAt": "2026-12-29T08:20:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAdDpQMWZhsmLgxJpyj3mXw"
+   }
+  },
+  {
+   "number": 21479,
+   "title": "StandardModel KG backfill, cluster C: 24 results, 35 modules internal",
+   "stage": "ready",
+   "labels": [],
+   "head": "4c12fbd24db64693643d8e3f6384fc40336b1a13",
+   "branch": "claude/sm-kg-backfill-c-2026-12-28",
+   "updatedAt": "2026-12-29T08:39:15Z",
+   "createdAt": "2026-12-29T08:00:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21408,
    "title": "beans: qou-sq52 loop invariants (Rogers-Ramanujan trace proof)",
@@ -266,23 +295,6 @@
    "createdAt": "2026-12-29T08:34:32Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21489,
-   "title": "Replace the fold-realises-CPT conjecture with a proof that it fails",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4e00a226f4a69efac85b8c553b292434a9f5aa54",
-   "branch": "claude/project-thread-5k2om0",
-   "updatedAt": "2026-12-29T08:35:23Z",
-   "createdAt": "2026-12-29T08:20:31Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAdDpQMWZhsmLgxJpyj3mXw"
-   }
   },
   {
    "number": 20170,
@@ -715,18 +727,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
    }
-  },
-  {
-   "number": 21479,
-   "title": "StandardModel KG backfill, cluster C: 24 results, 35 modules internal",
-   "stage": "ready",
-   "labels": [],
-   "head": "1a99906ab2603f017012febe6f1cadfdad2fa72f",
-   "branch": "claude/sm-kg-backfill-c-2026-12-28",
-   "updatedAt": "2026-12-29T08:00:17Z",
-   "createdAt": "2026-12-29T08:00:17Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21460,
