@@ -1,7 +1,7 @@
 import { chapter, section } from "../../schema/builders";
 
 /**
- * Chapter: Particles. Opens Volume II, Elements.
+ * Chapter: Particles. Opens Volume II, The Standard Model and Matter.
  *
  * Owner ruling 2026-12-18 (17:31Z): "Vol II section begins with section that
  * is essentially definitions... photon, hadron, electron, neutron, etc...";

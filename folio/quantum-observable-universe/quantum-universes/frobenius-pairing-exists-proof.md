@@ -1,6 +1,6 @@
 The pairing is the composite $\int_A \circ \mu \colon A \otimes A \to \emptystrand$, and its non-degeneracy means that it is the evaluation of a self-duality of $A$: a coevaluation satisfies the snake identities with it. Existence and non-degeneracy have different sources: the first is composition of morphisms, the second is the coevaluation.
 
-*Existence.* The multiplication $\mu$ and the integral $\int_A$ are part of the data of a [quantum universe](#def:quantum-universe), so their composite $\int_A \circ \mu$ is a morphism of $\mathbf{C}$.
+*Existence.* The multiplication $\mu$ of the [quantum universe](#def:quantum-universe) and the integral $\int_A$ are morphisms of $\mathbf{C}$, so their composite $\int_A \circ \mu$ is a morphism of $\mathbf{C}$.
 
 *Non-degeneracy.* A :refterm[quantum universe]{#quantum-universe} is not assumed rigid: $\mathbf{C}$ carries no duality functor, so there is no ambient dual $A^\vee$ and no ambient snake identities to invoke. The role of the dual is filled by the coevaluation $\tilde\eta \colon \emptystrand \to A \otimes A$ and its two [snake identities](#def:snake-identity) for the evaluation $\mathrm{ev} = \int_A \circ \mu$. These identities exhibit $A$ as its own dual, with $\mathrm{ev}$ and $\tilde\eta$ as evaluation and coevaluation. They are a hypothesis on $A$, and not a consequence of a rigid structure on $\mathbf{C}$.
 

@@ -1,6 +1,6 @@
 The Frobenius pairing makes the finite truncations of $A$ self-dual. The motivating instance is the Haar pairing on the coordinate ring of $\mathrm{SU}(2)$ (see [example](#ex:frobenius-pairing-su2)). 
 
-Let $(\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) with multiplication $\mu \colon A \otimes A \to A$ and Haar integral $\int_A \colon A \to \emptystrand$. The **:defterm[Frobenius pairing]{#frobenius-pairing}** $\int ab$ is the composite:
+Let $(\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) with multiplication $\mu \colon A \otimes A \to A$ and an [invariant integral](#def:quantum-universe) $\int_A \colon A \to \emptystrand$. The **:defterm[Frobenius pairing]{#frobenius-pairing}** $\int ab$ is the composite:
 
 ```tex
 \begin{equation}\label{eq:frobenius-pairing}

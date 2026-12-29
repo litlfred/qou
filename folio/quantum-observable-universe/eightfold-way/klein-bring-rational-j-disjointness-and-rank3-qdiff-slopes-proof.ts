@@ -4,14 +4,13 @@ export default proof({
   label: "prf:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes",
   of: "thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes",
   title:
-    "Division-free Tate Weierstrass syzygy, quartic sum-of-squares positivity, three-point quadratic root bound, $3 \\times 3$ companion polynomial algebra, and Newton-polygon convex-hull differences",
+    "Division-free Tate Weierstrass syzygy and the four Klein and Bring invariants",
   uses: [
     "thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes",
     "thm:bring-genus-adams-cabling-three-generations",
-    "rem:colour-tower-ladder",
   ],
   lean: {
-    ref: "qou:QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.rsz_newton_three_slope_sum_and_scalar_vs_companion_splitting",
+    ref: "qou:QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.klein_and_bring_elliptic_quotients_negative_rational_j",
     validation: "leanok",
   },
   authorNotes: [

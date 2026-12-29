@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/def-beta-decay-skein"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-parity-violation-skein",
+  "cites": [
+    "references/wu1957parity"
+  ],
   "text": "parity-violation-skein-interpretation.md",
   "provenance": "authored"
 }

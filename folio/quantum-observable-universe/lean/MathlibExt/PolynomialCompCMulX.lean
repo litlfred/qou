@@ -1,21 +1,9 @@
-/-
-Copyright (c) 2026 Frederick Leitner. All rights reserved.
-Released under CC BY 4.0 as described in the repository LICENSE.
--/
-import Mathlib.Algebra.Polynomial.Eval.Degree
+import MathlibContrib.Algebra.PolynomialCompCMulX
 
 /-!
-# Seifert homology spheres: the surgery sum and its expansion
+# `MathlibExt.PolynomialCompCMulX` (import shim)
+
+This module moved to `MathlibContrib.Algebra.PolynomialCompCMulX` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import MathlibExt.PolynomialCompCMulX` lines keep working.
 -/
-
-set_option autoImplicit false
-
-open Polynomial
-
-namespace Complex.LineResidue
-
-/-- The coefficient of `X` after the substitution `X ↦ cX`. -/
-theorem coeff_one_comp {R : Type*} [CommSemiring R] (c : R) (A : R[X]) : (A.comp (C c * X)).coeff 1 = c * A.coeff 1 := by
-  rw [comp_C_mul_X_coeff, pow_one, mul_comm]
-
-end Complex.LineResidue

@@ -26,7 +26,7 @@
       },
       {
         "field_hash": {
-          "md": "664111975b0e",
+          "md": "7364f7eac413",
           "ts": "8bba94ac5fea",
           "lean": "317915238d2c",
           "lean_statement": "75ded0085a4f"
@@ -34,11 +34,11 @@
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:notation-carry-over-2026-12-29",
+          "id": "agent:rt3-rank4-review-2026-12-29",
           "version": "v1"
         },
-        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
-        "evidence": "Carried over, not a fresh review. The pass of agent:independent-review-2026-12-23 at 2026-12-23T18:30:01Z (md d0e28e7bb307) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+        "reviewed_tree": "372506caa9074a12148e7191535a3808346bf10b",
+        "evidence": "Added loop cap.cup=1+q^-2=q^-1[2]_q, checked from stated cup/cap; statement unchanged."
       }
     ]
   }

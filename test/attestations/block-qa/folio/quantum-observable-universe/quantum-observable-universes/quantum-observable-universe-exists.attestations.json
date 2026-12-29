@@ -259,6 +259,22 @@
         },
         "reviewed_tree": "f12f8bd19f3a13a7700af8e538166344e7a47e0b",
         "evidence": "Independent review 2026-12-29 (read-only subagent, own calculation, Lean statement read): time operator for twist in item 3, and the first remark checks the time conditions on R[G]; passed against the Lean statement."
+      },
+      {
+        "field_hash": {
+          "md": "2eb781da8de1",
+          "ts": "5dd36f259342",
+          "lean": "9a14c4b04709",
+          "lean_statement": "862c1dfe94c7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "dd70c4a92850f6e686ab1f0a3f498aec3e83df92",
+        "evidence": "Independent review 2026-12-29 (separate reviewing agent, sources read, not compiled by it): PASS, after an earlier FAIL for the missing time clause. exists_qouModel_timeMoves gives a QOUModel with twist q and TimeMoves, the truncation and the causal axioms; that items 1 to 3 are read off qouModel is disclosed."
       }
     ],
     "voice-branch-jargon": [

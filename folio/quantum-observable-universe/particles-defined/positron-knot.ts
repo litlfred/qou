@@ -10,6 +10,7 @@ export default definition({
   },
   uses: ["def:antiparticle", "def:up-quark", "def:antiparticle-mass-readout"],
   authorNotes: [
+    { kind: "status", date: "2026-12-29", body: "Owner card tap 14:54:08Z 2026-12-29 (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMDrDaBBfx86uSHyo8Kgi2W6), verbatim \"Dual, mirror word as its picture\". The positron is the electron's word on dual strands; positronWord is the word of its mirror picture. Record: docs/audits/2026-12-29-antiparticle-is-the-dual.md." },
     { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): Mass at $q^{-1}$: `QOU.StandardModel.AntiparticleCPImageMass.massCP_eq_bar`; ratio $q^6$: `electron_cp_ratio`." },
     { kind: "note", date: "2026-12-14", body: "Lean now points at `QOU.StandardModel.Particles.positronWord` (owner card 2026-12-14, verbatim \"StandardModel.Particles only\"). The former target `QOU.Archimedean.Positron` and this block's sibling `.lean` are in fsh-guts at `retired-lean/particle-knots/2026-12-14/`." },
     { kind: "status", date: "2026-12-07", body: "Owner card 18:18:57Z 2026-12-07 (thread 'Finish the N-table named choices'), verbatim \"Flip to −1\": QOU.Archimedean.Positron now has orientation −1 (every crossing of the electron word reversed). positron_opposite_orientation added; the Route A form is kept as PositronRouteA with positronRouteA_same_orientation (old name a deprecated alias). Lean sibling compiles lean-direct." },

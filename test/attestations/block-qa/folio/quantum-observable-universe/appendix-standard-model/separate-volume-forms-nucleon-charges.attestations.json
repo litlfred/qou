@@ -57,19 +57,33 @@
       },
       {
         "field_hash": {
-          "md": "30a205c291f8",
-          "ts": "75bcf4cee923",
-          "lean": "5e67fe3bc878",
-          "lean_statement": "8c62b47db551"
+          "md": "d0b99a07028d",
+          "ts": "b4dd55fe3b02"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:notation-carry-over-2026-12-29",
+          "id": "agent:independent-reviewer",
           "version": "v1"
         },
-        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
-        "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md 5815c3a44dc2) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+        "reviewed_tree": "999d7611d7a3b08d38359371d510ef75aaef41eb",
+        "evidence": "Independent review 2026-12-29: statement, narrative proof and the Lean theorem in lean.ref have the same items."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "d0b99a07028d",
+          "ts": "b4dd55fe3b02"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "999d7611d7a3b08d38359371d510ef75aaef41eb",
+        "evidence": "Independent review 2026-12-29: the proof was recomputed step by step; no gap."
       }
     ]
   }

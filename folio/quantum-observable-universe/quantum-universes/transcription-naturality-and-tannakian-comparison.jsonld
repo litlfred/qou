@@ -33,7 +33,7 @@
     "quantum",
     "tannaka-krein"
   ],
-  "leanRef": "qou:QOU.Core.FunctorialModels.tannakian_gauge_and_baseChange_naturality",
+  "leanRef": "qou:QOU.Core.FunctorialModels.transcription_naturality_items",
   "text": "transcription-naturality-and-tannakian-comparison.md",
   "leanSource": "transcription-naturality-and-tannakian-comparison.lean",
   "provenance": "authored"
