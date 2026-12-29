@@ -551,7 +551,7 @@ Before:
 After:
 
 ```text
-*Item 3.* By the theorem of Murakami and Murakami \cite[§§3--4]{murakami-murakami2001} Kashaev's $R$-matrix is, at such an $r$, conjugate by a change of basis to the one that defines $J_N$, up to a scalar factor. Conjugation does not change the number by which the partly closed braid acts, and the scalar factor, raised to the writhe $w$, is removed by the framing correction $u^{-(\nu^2-1)w}$ above, so that number is unchanged. $\square$
+*Item 3.* By the theorem of Murakami and Murakami \cite[§§3--4]{murakami-murakami2001} Kashaev's $R$-matrix is, at such an $r$, conjugate by a change of basis to the one that defines $J_N$, up to a scalar factor. Conjugation does not change the number by which the partly closed braid acts, and Murakami and Murakami compensate the scalar factor by the framing normalisation, so that number is unchanged. $\square$
 ```
 
 Reason: Replaces 'twist', which is not the source's notion.
