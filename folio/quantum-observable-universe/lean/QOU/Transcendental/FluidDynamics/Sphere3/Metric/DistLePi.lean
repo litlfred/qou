@@ -1,29 +1,9 @@
-import QOU.Transcendental.FluidDynamics.Sphere3.Metric.InstDist
+import MathlibContrib.Analysis.Sphere3.Metric.DistLePi
 
 /-!
-# The unit 3-sphere with its geodesic distance: `dist_le_pi`
+# `QOU.Transcendental.FluidDynamics.Sphere3.Metric.DistLePi` (import shim)
 
-Part of `QOU.Transcendental.FluidDynamics.Sphere3.Metric`.
-
-Archimedean step: T3 `dist_le_pi`
-
--- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in
---   hyperbolic 3-space*.
+This module moved to `MathlibContrib.Analysis.Sphere3.Metric.DistLePi` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.FluidDynamics.Sphere3.Metric.DistLePi` lines keep working.
 -/
-
-set_option autoImplicit false
-
-open Topology Set InnerProductGeometry Real
-
-namespace QOU.FluidDynamics
-
-local notation "⟪" x ", " y "⟫" => inner ℝ x y
-
-namespace S3
-
-/-- There are no larger distances than `π`. -/
-theorem dist_le_pi (p q : S3) : dist p q ≤ π := angle_le_pi _ _
-
-end S3
-
-end QOU.FluidDynamics
