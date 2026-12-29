@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-29T18:11:31.291399+00:00",
-  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
+  "computedAt": "2026-12-29T18:45:43.681760+00:00",
+  "commitSha": "02afc77b629a93b8832f8a1adc039ef98aa5e04f",
   "assertions": [
     {
       "name": "sympy_all_4_algebraic_theorem_groups_exact",
@@ -61,12 +61,20 @@
       "source": "Theorem 4: r_step = w^(-65/44) > 8 enforces tau_p(14) / tau_p(15) > 4096 (actual ~5860x)"
     },
     {
-      "name": "partA_k15_excluded_by_SuperK_over_5x_while_k14_safe_over_600x",
-      "computed": "0",
+      "name": "partA_k15_excluded_by_SuperK_over_5x",
+      "computed": "1",
       "expected": "1",
-      "passed": false,
+      "passed": true,
       "tolerance": "0",
-      "source": "2-loop Machacek-Vaughn (1,1,1,0): k_R = 15 excluded by 5.5x (SU5) / 8.9x (SO10) vs Super-K 2020; k_R = 14 survives >1000x"
+      "source": "2-loop Machacek-Vaughn (1,1,1,0): k_R = 15 excluded by 6.228x (SU5) / 10.11x (SO10) vs Super-K 2020 at PDG 2024"
+    },
+    {
+      "name": "partA_k14_SuperK_margin_over_1000x_fails_at_pdg2024_scope_a_negative",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Scope-(a) negative: tau_p(k_R = 14, SU5)/tau_SK > 1000 held only at the superseded sin^2 theta_W = 0.23122 (1063.6x); at PDG 2024 it is 940.316x (threshold not retuned)"
     },
     {
       "name": "partA_unique_survivor_k14_both_with_and_without_even_parity",
@@ -85,12 +93,12 @@
       "source": "Theorem 8: k_R = 14 is the ONLY rung where alpha_s^1L (0.1124) < 0.1180 < alpha_s^2L (0.1243)"
     },
     {
-      "name": "partA_1L_2L_exact_unification_midpoint_within_0p01_of_k14",
-      "computed": "0",
+      "name": "partA_1L_2L_midpoint_within_0p01_of_k14_fails_at_pdg2024_scope_a_negative",
+      "computed": "1",
       "expected": "1",
-      "passed": false,
+      "passed": true,
       "tolerance": "0",
-      "source": "Exact 1-loop (13.722) & 2-loop (14.272) continuous unification midpoint = 13.997"
+      "source": "Scope-(a) negative: the exact 1-loop/2-loop continuous unification midpoint was 13.99701 (1L 13.72214, 2L 14.27189) at the superseded sin^2 theta_W = 0.23122, within 0.01 of 14; at PDG 2024 it is 13.97763 (1L 13.70271, 2L 14.25255), outside 0.01 (threshold not retuned)"
     },
     {
       "name": "partB_k14_strictly_straddled_by_1878_and_1922_no_integer_kU",
@@ -133,12 +141,12 @@
       "source": "Dual FLINT (arb, 115 dps) vs mpmath (with mp.workdps(115)) agreement including 2-loop RK4"
     }
   ],
-  "allPassed": false,
-  "durationMs": 14,
+  "allPassed": true,
+  "durationMs": 13,
   "computation": "f2-lr-rung-uniqueness-and-scale-id",
   "scriptFile": "f2_lr_rung_uniqueness_and_scale_id_probe.py",
-  "scriptHash": "e8620c06248e",
-  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
+  "scriptHash": "9c10e4d521f9",
+  "scriptCommitSha": "840f7c6da953f94945605404474d6fd221c26915",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,
@@ -201,6 +209,7 @@
       "k14_alpha_s_2L": "0.1238393867",
       "k15_SuperK_exclusion_factor_SU5": "6.2282254",
       "k15_SuperK_exclusion_factor_SO10": "10.114233",
+      "k14_SuperK_survival_factor_SU5": "940.31583",
       "rungs": [
         {
           "k_R": 1,
@@ -811,6 +820,26 @@
         }
       ]
     },
+    "scope_a_negatives_pdg2024": [
+      {
+        "check": "partA_k15_excluded_by_SuperK_over_5x_while_k14_safe_over_600x (k_R = 14 clause)",
+        "measured": "940.3158253",
+        "threshold": "tau_p(14, SU5)/tau_SK > 1000",
+        "held_at_superseded_input": "sin2_theta_W = 0.23122: 1063.6 (2.55264e37 yr / 2.4e34 yr)",
+        "holds_at_pdg2024": false,
+        "verdict": "fails at PDG 2024 (held only at superseded 0.23122)",
+        "ruling": "owner 2026-12-29, keep PDG 2024 and record as scope-(a) negative; threshold not retuned"
+      },
+      {
+        "check": "partA_1L_2L_exact_unification_midpoint_within_0p01_of_k14",
+        "measured": "13.97763215",
+        "threshold": "|midpoint - 14| < 0.01",
+        "held_at_superseded_input": "sin2_theta_W = 0.23122: 13.99701469",
+        "holds_at_pdg2024": false,
+        "verdict": "fails at PDG 2024 (held only at superseded 0.23122)",
+        "ruling": "owner 2026-12-29, keep PDG 2024 and record as scope-(a) negative; threshold not retuned"
+      }
+    ],
     "honest_scope_boundary": {
       "fake_retirements": 0,
       "f2_status": "narrowed_to_unique_survivor_kR_eq_14_both_pure_substrate_and_2loop_phenomenology_remains_conditional_on_index_and_scale_id",
@@ -818,9 +847,9 @@
       "unconditionally_proved": [
         "Exact 1-loop (1,1,1,0) per-rung shift laws: 88 u_3 = 288 u_2 - 75 u_EM + 571 L_IR, 44 Delta L_UV = -109 dL_S, 44 Delta L_tot = -65 dL_S, 88 Delta u_3 = +571 dL_S, 264 Delta u_U = -1017 dL_S.",
         "Exact Landau-pole cutoff (u_3 <= 0, eliminating k_R = 1..8) and desert-overflow cutoff (L_UV <= 0, eliminating k_R = 18..20).",
-        "Quartic gauge-boson proton-decay cliff: every integer rung step slashes tau_p by > 4096x (~5860x at q_0), excluding k_R >= 15 by > 5.5x (SU5) / > 8.9x (SO10) vs Super-Kamiokande 2020 while k_R = 14 survives > 1000x.",
+        "Quartic gauge-boson proton-decay cliff: every integer rung step slashes tau_p by > 4096x (~5860x at q_0), excluding k_R >= 15 by > 6.2x (SU5) / > 10.1x (SO10) vs Super-Kamiokande 2020 at PDG 2024. The k_R = 14 survival margin > 1000x held (1063.6x) only at the superseded sin^2 theta_W = 0.23122 and is 940.3x at PDG 2024 (scope-(a) negative, owner ruling 2026-12-29).",
         "d=5 doublet-seesaw Davidson-Ibarra floor: M_NR(12) < M_DI < M_NR(13) < M_NR(14), excluding all k_R <= 12.",
-        "Exact N70 Bring ceiling 0 < D_k <=> k <= 15 and unique survivor k_R = 14 (k_4C = 7) across ALL k_R in 1..20 (uniquely straddling PDG 2024 alpha_s between 1-loop 0.1124 and 2-loop 0.1243, with 1L/2L unification midpoint 13.997).",
+        "Exact N70 Bring ceiling 0 < D_k <=> k <= 15 and unique survivor k_R = 14 (k_4C = 7) across ALL k_R in 1..20 (uniquely straddling PDG 2024 alpha_s between 1-loop 0.1124 and 2-loop 0.1243, with 1L/2L unification midpoint 13.997 at the superseded sin^2 theta_W = 0.23122; at PDG 2024 the midpoint is 13.978, outside the 0.01 check, a scope-(a) negative, owner ruling 2026-12-29).",
         "Part B exact Diophantine no-go: 109 L_IR + 44 L_UV = (65 k_R + 44 k_U) dL_S strictly straddles 109 t_F at k_R = 14 (1878 dL_S < 109 t_F < 1922 dL_S), proving NO integer UV Sweedler rung k_U hits 109 t_F (k_U^cont = 22.40505...); M_U is fixed dynamically by gauge-coupling intersection rather than a discrete Sweedler rung."
       ],
       "stays_conditional": [
@@ -921,7 +950,7 @@
       "max_rel_diff": "2.08844797313e-109",
       "max_arb_radius": "5.628630762e-112",
       "rk4_step_doubling_diff_k14": "9.200629972e-12",
-      "elapsed_ms": 1255
+      "elapsed_ms": 1206
     }
   },
   "caveats": [
