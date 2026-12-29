@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hashimoto-trace-walk-count",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hashimoto-trace-walk-count",
+  "kind": "proposition",
+  "title": "Traces of the Hashimoto operator count closed non-backtracking walks",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-ihara-bass-formula"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hashimoto-trace-walk-count"
+  ],
+  "cites": [
+    "references/ihara1966",
+    "references/bass1992"
+  ],
+  "tags": [
+    "brings-surface",
+    "ihara-zeta",
+    "graph-spectrum",
+    "non-backtracking",
+    "trace"
+  ],
+  "leanRef": "qou:IharaBass.Graph.trace_hashimoto_pow",
+  "text": "hashimoto-trace-walk-count.md",
+  "provenance": "authored"
+}

@@ -17,11 +17,13 @@ $$
 $\mathrm{Re}\bigl(\mathrm{tr}(\hat{\tau}_n(\alpha))\,\overline{\mathrm{tr}(\alpha - \hat{\tau}_n(\alpha))}\bigr) = 0$, then*
 
 $$
-  \mathfrak{m}(\varrho)^2
+  \bigl\lVert \mathrm{tr}(\alpha) \bigr\rVert^2
   =
   \bigl\lVert \mathrm{tr}(\hat{\tau}_n(\alpha)) \bigr\rVert^2
   +
   \bigl\lVert \mathrm{tr}(\alpha - \hat{\tau}_n(\alpha)) \bigr\rVert^2.
 $$
+
+*The number $\mathrm{tr}(\alpha)$ is the categorical trace of the integrand, which is in general not the mass $\mathfrak{m}(\varrho)$ of [the mass identity](#def:mass-identity).*
 
 *(Orthogonality in $\mathrm{End}_{\mathbf{C}}(A_{n+1})$ alone does not give the second identity: the trace values are scalars, and scalars add in quadrature only when they are orthogonal as elements of $\mathbb{C} \cong \mathbb{R}^2$.)*

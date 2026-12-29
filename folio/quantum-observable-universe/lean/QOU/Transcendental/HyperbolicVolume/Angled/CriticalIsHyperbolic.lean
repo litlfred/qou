@@ -21,7 +21,7 @@ open QOU.Core.SimplexGluing QOU.Archimedean.IdealPoincareGlobalStep
 structures of a connected gluing has a critical point, then the glued tetrahedra without their
 vertices have a complete hyperbolic structure of finite volume.
 Cited result: angled-survey#theorem:1.2 (part; missing: the converse, that the angles of a complete
-metric are a critical point, which is in `isCritical_iff_complete`) -/
+metric are a critical point; the whole theorem is `isCritical_iff_exists_cover`) -/
 theorem isHyperbolic_of_isCritical {n : ℕ} [NeZero n] {G : Gluing n} (h : G.WellFormed)
     (hc : ∀ i j : Fin n, Relation.ReflTransGen (fun a b => ∃ k, (G.partner a k).1 = b) i j)
     (hr : NoReversedEdge G) {p : Fin n × Fin 3 → ℝ} (hp : IsAngled G Real.pi p)

@@ -45,7 +45,7 @@ theorem sq_units (hs : s * si = 1) (hq : ∀ r : ℕ, 0 < r → IsUnit ((s ^ 2) 
     have h1 : (s ^ 2) ^ r - (si ^ 2) ^ r = (si ^ 2) ^ r * ((s ^ 2) ^ (2 * r) - 1) := by
       rw [mul_sub, mul_one, two_mul, pow_add, ← mul_assoc, ← mul_pow, hqq, one_pow, one_mul]
     rw [h1]
-    exact (IsUnit.pow r (isUnit_of_mul_eq_one _ _ hqq)).mul (hq _ (by omega))
+    exact (IsUnit.pow r (IsUnit.of_mul_eq_one (a := _) _ hqq)).mul (hq _ (by omega))
   refine ⟨by have := hne 1 one_pos; rwa [pow_one, pow_one] at this, fun r => isUnit_of_mul_isUnit_left (y := s ^ 2 - si ^ 2) ?_⟩
   rw [qintOf_mul_sub]; exact hne (r + 1) r.succ_pos
 

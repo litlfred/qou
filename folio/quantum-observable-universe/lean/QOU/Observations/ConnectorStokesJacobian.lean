@@ -6,6 +6,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import QOU.Core.QStep
+import QOU.Core.RingInverse
 
 /-!
 # Algebraic Core of the Stokes–Jacobian `1/12` Squeeze, Cancellation, & `Â²` Factorisation
@@ -40,10 +41,6 @@ noncomputable def hbarQAlg {K : Type*} [CommRing K] (q : K) : K :=
 /-- Over a field, `ℏ_q = 1 − 1/q`. -/
 theorem hbarQAlg_eq_one_sub_div {K : Type*} [Field K] (q : K) : hbarQAlg q = 1 - 1 / q := by
   simp [hbarQAlg, QStep.stepBwd, Ring.inverse_eq_inv']
-
-/-- `Ring.inverse a = b` once `a * b = 1`. -/
-private lemma inv_eq {R : Type*} [CommRing R] {a b : R} (h : a * b = 1) : Ring.inverse a = b :=
-  Ring.inverse_unit (⟨a, b, h, by rw [mul_comm]; exact h⟩ : Rˣ)
 
 /-- Degree-4 Taylor polynomial of `eˣ − 1` over `[Field K]`. -/
 def taylor4 {K : Type*} [Field K] (x : K) : K :=
@@ -245,10 +242,10 @@ theorem inv_one_sub_sq_eq_ahat_sq_alg {K : Type*} [CommRing K] {u t : K}
   set i2 := Ring.inverse (2 : K)
   set di := Ring.inverse (u - ui)
   clear_value ui ti i2 di
-  rw [inv_eq (b := (u * di) ^ 2) (by
+  rw [QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (b := (u * di) ^ 2) (by
         linear_combination (u * (1 - ui ^ 2) * di + 1) * hd'
           - (u * (1 - ui ^ 2) * di + 1) * ui * di * hu'),
-      inv_eq (b := di * 2) (by linear_combination di * (u - ui) * h2' + hd')]
+      QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (b := di * 2) (by linear_combination di * (u - ui) * h2' + hd')]
   linear_combination (-4 * di ^ 2 * i2 ^ 2 * u ^ 2 * (t * ti + 1)) * ht'
     + (-di ^ 2 * u ^ 2 * (2 * i2 + 1)) * h2'
 

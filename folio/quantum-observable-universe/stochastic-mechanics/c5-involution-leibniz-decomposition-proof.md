@@ -13,5 +13,3 @@ $$
 **The silver ratio.** At $q = 1 + \sqrt2$, $q^{-1} = \sqrt2 - 1$, so $[2]_q = 2\sqrt2$ and $[2]_q^2 = 8$. Step 1 gives $b^2 = 7/8$, so the pure-$\sigma$ part is $-7/8$, and Step 2 gives $c_5^{\mathrm{dec}} = -11/8$. At $q = 1$, $[2]_q = 2$ and $c_5^{\mathrm{dec}} = -5/4$.
 
 Since $[2]_q^2 = h^2 + 4$ with $h = q - q^{-1}$, the closed form is also $-\tfrac32 + 1/(h^2 + 4)$: an even function of $h$, so unchanged by the bar involution $h \mapsto -h$, lying in $(-\tfrac32, -\tfrac54]$ for real $h$ with its maximum at $h = 0$.
-
-Nothing here identifies $c_5^{\mathrm{dec}}$ with the ladder coefficient $c_5$; the statement does not claim it.

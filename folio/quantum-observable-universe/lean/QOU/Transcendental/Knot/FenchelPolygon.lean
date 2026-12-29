@@ -291,7 +291,7 @@ smallest example is the degenerate two-gon `0 → 1 → 0` on the real line, who
 turn by `π` twice: its total curvature is exactly `2π`, so the bound is sharp. -/
 
 theorem twoGon_hyp : ∀ i, (![0, 1] : Fin 2 → ℝ) (finRotate 2 i) ≠ (![0, 1] : Fin 2 → ℝ) i := by
-  intro i; fin_cases i <;> simp [finRotate_succ_apply]
+  intro i; fin_cases i <;> simp [finRotate_apply]
 
 theorem two_pi_le_twoGon : 2 * π ≤ polygonCurv (![0, 1] : Fin 2 → ℝ) :=
   two_pi_le_polygonCurv _ twoGon_hyp

@@ -1,6 +1,9 @@
 import Mathlib.Topology.Homotopy.HomotopyGroup
 import Mathlib.Tactic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # HomotopyGroupFunctor — `π_n` of a map
 
@@ -167,6 +170,7 @@ def homotopyGroupHom (f : C(X, Y)) (hf : f x = y) :
         rcases ‹Nonempty N› with ⟨i⟩
         simp only [HomotopyGroup.mul_spec (i := i), homotopyGroupMap_mk,
           genLoopMap_transAt]
+        (try rfl)
 
 @[simp] theorem homotopyGroupHom_apply (f : C(X, Y)) (hf : f x = y) (q : HomotopyGroup N X x) :
     homotopyGroupHom f hf q = homotopyGroupMap f hf q :=
@@ -178,7 +182,11 @@ def homotopyGroupHom (f : C(X, Y)) (hf : f x = y) :
 theorem homotopyGroupHom_const :
     homotopyGroupHom (N := N) (x := x) (ContinuousMap.const X y) rfl = 1 := by
   ext q
-  simpa using (one_eq_const_mk (N := N) (x := y)).symm
+  rw [homotopyGroupHom_apply, homotopyGroupMap_const, MonoidHom.one_apply]
+  first
+    | exact (one_eq_const_mk (N := N) (x := y)).symm
+    | rfl
+    | exact HomotopyGroup.one_def.symm
 
 end Group
 

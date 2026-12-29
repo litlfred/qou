@@ -96,8 +96,9 @@ theorem local_zero : IsZero (relHS k E {x}ᶜ 0) := by
     inferInstance
   have := HomologicalComplex.epi_homologyMap_of_epi_of_not_rel
     (tripleSC (le_pt k x x₀ hx) (onSet_le_top (inS ({x}ᶜ : Set E)))).g 0 (by simp)
-  exact IsZero.of_epi (HomologicalComplex.homologyMap
-    (tripleSC (le_pt k x x₀ hx) (onSet_le_top (inS ({x}ᶜ : Set E)))).g 0) (acyclic_point k x₀ 0)
+  exact @IsZero.of_epi _ _ _ _ _ (HomologicalComplex.homologyMap
+    (tripleSC (le_pt k x x₀ hx) (onSet_le_top (inS ({x}ᶜ : Set E)))).g 0) this
+    (acyclic_point k x₀ 0)
 
 end step
 

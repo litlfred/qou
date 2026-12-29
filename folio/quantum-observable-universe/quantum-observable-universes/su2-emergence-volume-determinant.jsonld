@@ -14,8 +14,8 @@
   "kind": "lemma",
   "title": "Volume constraint forces $\\det(g_V) = 1$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality",
-    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/thm-channel-ranks",
     "papers/quantum-observable-universe/blocks/thm-su2-emergence"
   ],
   "proofs": [

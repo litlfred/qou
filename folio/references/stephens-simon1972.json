@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "stephens-simon1972",
+  "title": "Coriolis effects in the yrast states",
+  "author": [
+    {
+      "family": "Stephens",
+      "given": "F. S."
+    },
+    {
+      "family": "Simon",
+      "given": "R. S."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1972
+      ]
+    ]
+  },
+  "volume": "183",
+  "issue": "2",
+  "page": "257-284",
+  "DOI": "10.1016/0375-9474(72)90658-6",
+  "type": "article-journal",
+  "URL": "https://doi.org/10.1016/0375-9474(72)90658-6",
+  "container-title": "Nuclear Physics A",
+  "note": "verified 2026-12-27 on the Scilit record (title, authors, volume, issue, pages, 1 Mar 1972, DOI)."
+}

@@ -11,7 +11,7 @@ van der Put–Reversat, Prop. 1.3 (3), over an algebraically closed field.
 * `unique_of_iso`, `dim_of_iso`: an isomorphism fixes `n`, `t` and the class of `cⁿ` modulo `q^ℤ`,
   by comparing `Φⁿ` on the image of the first basis vector.
 
--- Ref: [afst-2007-6-16-3-665-0] van der Put, Reversat, *Galois theory of q-difference
+-- Ref: [vanderput-reversat2007] van der Put, Reversat, *Galois theory of q-difference
 --   equations*, Ann. Fac. Sci. Toulouse Math. (6) XVI:3 (2007) 665–718, Prop. 1.3 (§1.4, p. 670).
 -/
 
@@ -95,8 +95,8 @@ theorem exists_iso [IsAlgClosed K] [DecidableEq K] [Module.Finite (KhatR K) M] [
   refine ⟨n, hn, t, c, hg, fun k => ?_⟩
   refine iso_of_family D hirr hq hn hg (hp n hn) (fun N => V (N + k)) (fun N m => ?_)
     (fun N => ?_) ⟨N0 - k, by simpa using hN0⟩
-  · simp only; rw [← hV]; congr 1; ring
-  · simp only
+  · (try simp only); rw [← hV]; congr 1; ring
+  · (try simp only)
     rw [hΦ, show N + k + t = N + t + k by ring]
     congr 3
     rw [mul_assoc, ← zpow_add, add_comm k]
@@ -148,7 +148,7 @@ theorem unique_of_iso {n : ℕ} (hn : n ≠ 0) {t t' : ℤ} {p c c' : Kˣ} (hp :
       fun t a f => by
         conv_lhs => rw [show m = (m - t) + t by ring, monoR, coeff_single_mul_add]
     simpa only [ea, phiR_iter_coeff] using h3
-  have hord : (v j).coeff (v j).order ≠ 0 := coeff_order_ne_zero hj
+  have hord : (v j).coeff (v j).order ≠ 0 := HahnSeries.coeff_order_eq_zero.not.2 hj
   have ht : t = t' := by
     rcases lt_trichotomy t t' with h | h | h
     · exfalso

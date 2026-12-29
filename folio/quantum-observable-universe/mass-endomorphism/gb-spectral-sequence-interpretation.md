@@ -2,7 +2,7 @@
 
 Standard Hochschild-complex theory yields $d \circ d = 0$ and $E_\infty$ convergence. The open requirements are:
 
-1. Term-by-term identification of $E_\infty^{p, *}$ with the six mass-formula components. For $p \geq 1$, identifying $\Phi_q$ poles and chirality demands explicit page computation.
+1. Term-by-term identification of $E_\infty^{p, *}$ with the six mass-formula components. For $p \geq 1$, identifying the tower terms and chirality demands explicit page computation.
 2. Explicit $E_1$ page computation for $H_3(R, q)$. Burciu and Scheimbauer (2019) establish that $\dim H^k(H_n(R, q), H_n(R, q))$ grows via a specific partition generating function. The pairing with $\mathrm{tr}_M$ isolates the cyclic part. Matching this to the six terms requires a computational derivation.
 
 The Hochschild complex guarantees the existence of the spectral sequence. Matching its pages to the mass-formula terms remains open.
@@ -14,9 +14,9 @@ A rigorous derivation requires four steps:
 - Construct the Hochschild cochain complex $C^*(H_n(R, q), H_n(R, q))$ with the filtration induced by $J^\bullet(q)$.
 - Prove $\mathrm{tr}_M$ forms a Hochschild cocycle, exploiting the cyclicity of the Markov trace.
 - Compute the spectral sequence pages $E_r$ explicitly for $n = 3$ and verify the decomposition.
-- Match each page to the corresponding mass term via $\Phi_q$ poles, Frobenius invariants, and chirality components.
+- Match each page to the corresponding mass term via the tower terms, Frobenius invariants, and chirality components.
 
-This represents a research-level project in cohomological algebra and deformation theory. One flags the target; the work remains open.
+This represents a research-level project in cohomological algebra and deformation theory. The work remains open.
 
 **Structural value**
 

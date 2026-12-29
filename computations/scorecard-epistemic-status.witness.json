@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T22:10:35.181011+00:00",
-  "commitSha": "fea15507fab3c525a9cf0020f4ff6cb8c2abad72",
+  "computedAt": "2026-12-28T00:46:09.610138+00:00",
+  "commitSha": "00f9498d0544473be2c577b93380d87e58750e14",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "516f01985ba9",
-  "scriptCommitSha": "fea15507fab3c525a9cf0020f4ff6cb8c2abad72",
+  "scriptHash": "3d0631c67f3e",
+  "scriptCommitSha": "690c9005ae730d92bd7f83c4a172f0d028433c77",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -36,7 +36,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -500,6 +500,16 @@
         "basis_excerpt": "class DeformedLevelPairingShell",
         "gloss": "production core with its shell and pairing replaced by Strutinsky shell plus ladder-referenced Lipkin-Nogami pairing on the Delta N <= 2 deformed oscillator levels (D_Thomas), minimised over a deformation grid containing the sphere; uses production's selected pairing constants (1/sqrt(A) strength 3 w_tet/sqrt(A) and the LN window; LN solved at its fixed point); stated as conditional on conj:deformed-level-pairing-shell",
         "name": "binding with pairing on deformed levels"
+      },
+      "q_alpha_he4_pairing_dropped": {
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/QuasiSpinSeniorityStaggering.lean",
+        "basis_excerpt": "def pairingEnergy (G Ω v : R) (k : ℕ) : R",
+        "gloss": "production arm_4 Q_alpha with the (3/4) w_tet pairing term removed from He-4 only, on the labelled premise that the He-4 like edge is the one-slot pair interaction (issue 18788); every other nucleus keeps production's selected pairing constants",
+        "depends_on": [],
+        "name": "alpha-decay Q-values, helium-4 pairing term dropped"
       },
       "q_alpha_deformed_level_pairing": {
         "status": "Selected",
@@ -1736,6 +1746,46 @@
         ],
         "name": "helium-3 to tritium Coulomb split, FCC discrete Poisson"
       },
+      "h_lamb_all_orders": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/LambHigherOrderTerms.lean",
+        "basis_excerpt": "class TabulatedLambCoefficients",
+        "gloss": "derived chain plus recoil, (Z alpha)^6 self-energy and vacuum polarisation, two-loop and finite size (model r_E^p); closed-form and tabulated coefficients cited from CODATA 2010, conditional on CitedClosedFormCoefficients and TabulatedLambCoefficients",
+        "conjectures": [
+          {
+            "label": "conj:lamb-higher-order-terms",
+            "md": "folio/quantum-observable-universe/observations/lamb-higher-order-terms.md",
+            "lean_ref": "qou:QOU.StandardModel.LambHigherOrderTerms.CitedClosedFormCoefficients",
+            "title": "The higher-order terms of the hydrogen Lamb shift"
+          },
+          {
+            "label": "conj:lamb-self-energy-real-state",
+            "md": "folio/quantum-observable-universe/observations/lamb-self-energy-real-state.md",
+            "lean_ref": "qou:QOU.StandardModel.LambSelfEnergyRealState.RealStateCutMoment",
+            "title": "The Lamb self-energy term from real states"
+          }
+        ],
+        "name": "hydrogen Lamb shift, all orders"
+      },
+      "h_lamb_derived_chain": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/LambSelfEnergyRealState.lean",
+        "basis_excerpt": "class RealStateCutMoment",
+        "gloss": "leading-order Bethe term plus the alpha(Z alpha)^5 vacuum-polarisation 5 pi/48 (Uehling premises U-a..U-d) and self-energy (139/32 - 2 ln 2) pi; conditional on RealStateCutMoment; higher orders not added",
+        "conjectures": [
+          {
+            "label": "conj:lamb-self-energy-real-state",
+            "md": "folio/quantum-observable-universe/observations/lamb-self-energy-real-state.md",
+            "lean_ref": "qou:QOU.StandardModel.LambSelfEnergyRealState.RealStateCutMoment",
+            "title": "The Lamb self-energy term from real states"
+          }
+        ],
+        "name": "hydrogen Lamb shift, derived chain"
+      },
       "mirror_coulomb": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -2508,9 +2558,9 @@
             "note": "the Coulomb-phase-space lifetime divided by the outer correction"
           },
           {
-            "row": "alpha_form_b",
-            "verified": false,
-            "note": "the basis says 'the model alpha' without naming the form"
+            "row": "alpha_form_c",
+            "verified": true,
+            "note": "outer correction uses the Form C alpha (moved from Form B, owner tap 2026-12-26)"
           }
         ],
         "name": "neutron lifetime with outer correction"
@@ -2599,9 +2649,9 @@
             "note": "Cabibbo matrix element at the base point"
           },
           {
-            "row": "alpha_form_b",
-            "verified": false,
-            "note": "Dirac-Coulomb phase space uses the one-loop Form B alpha"
+            "row": "alpha_form_c",
+            "verified": true,
+            "note": "Dirac-Coulomb phase space uses the Form C alpha (moved from Form B, owner tap 2026-12-26)"
           }
         ]
       },
@@ -2649,9 +2699,9 @@
             "note": "Cabibbo matrix element at the base point"
           },
           {
-            "row": "alpha_form_b",
-            "verified": false,
-            "note": "Behrens-Buhring 1u Dirac-Coulomb phase space uses the one-loop Form B alpha"
+            "row": "alpha_form_c",
+            "verified": true,
+            "note": "Behrens-Buhring 1u Dirac-Coulomb phase space uses the Form C alpha (moved from Form B, owner tap 2026-12-26)"
           }
         ]
       },
@@ -2790,9 +2840,9 @@
         ],
         "depends_on": [
           {
-            "row": "alpha_form_b",
+            "row": "alpha_form_c",
             "verified": true,
-            "note": "uses the Form B fine-structure constant"
+            "note": "uses the Form C fine-structure constant (moved from Form B, owner tap 2026-12-26)"
           }
         ],
         "name": "beryllium-8 width"
@@ -2831,8 +2881,8 @@
     "counts": {
       "Calibration": 3,
       "Derived": 0,
-      "Selected": 14,
-      "Conditional": 74,
+      "Selected": 15,
+      "Conditional": 76,
       "Identification": 1,
       "Unclassified": 6
     },

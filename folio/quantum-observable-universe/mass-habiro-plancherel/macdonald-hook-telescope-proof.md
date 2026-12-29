@@ -28,11 +28,11 @@ $$
 Z_{n+1} = \sum_{\nu \vdash n+1} f^\nu s_{\nu, Q^r}(Q) = \sum_{\mu \vdash n} f^\mu \sum_{\nu = \mu + \square} s_{\nu, Q^r}(Q) = [r]_Q\, Z_n .
 $$
 
-Since $Z_0 = 1$, we get $Z_n = [r]_Q^{\,n} = \bigl((1 - Q^r)/(1 - Q)\bigr)^n$. This is the principal specialisation of the classical identity $\sum_{\mu \vdash n} f^\mu s_\mu = p_1^{\,n}$ \cite{stanley1999}.
+Since $Z_0 = 1$, one gets $Z_n = [r]_Q^{\,n} = \bigl((1 - Q^r)/(1 - Q)\bigr)^n$. This is the principal specialisation of the classical identity $\sum_{\mu \vdash n} f^\mu s_\mu = p_1^{\,n}$ \cite{stanley1999}.
 
 **Step 4: from the values $Q^r$ to all $X$, and to every ring.** The box in row $i$ and column $j$ contributes $Q^{i-1}(1 - X Q^{j-i}) = Q^{i-1} - X Q^{j-1}$ to the numerator, so $Z_n$ is a polynomial in $X$ of degree at most $n$ over $\mathbb{Q}(Q)$, and so is $\bigl((1 - X)/(1 - Q)\bigr)^n$. By Step 3 they agree at $X = Q^r$ for every $r \ge 1$. These values are pairwise distinct, so the two polynomials are equal. The identity therefore holds in the ring obtained from $\mathbb{Z}[Q, X]$ by inverting $1 - Q^h$ for $1 \le h \le n$, which is a subring of $\mathbb{Q}(Q, X)$. For $K$, $Q$, $X$ as in the statement there is a ring map from it to $K$ that carries $Q$ to $Q$ and $X$ to $X$, and the identity passes along this map.
 
-**Step 5: the closed form for $y_\lambda$.** The [closed form](#prop:y-lambda-closed-form-wenzl-bridge) says $y_\lambda = s_{\lambda, X}(Q)/Z_n$. From $X(1 - Q + qz) = qz$ we get $(1 - X)(1 - Q + qz) = 1 - Q$, which is a unit, so $1 - X$ is a unit. By Step 4, $Z_n$ is then invertible with inverse $(1 - Q)^n/(1 - X)^n$, and
+**Step 5: the closed form for $y_\lambda$.** The [closed form](#prop:y-lambda-closed-form-wenzl-bridge) says $y_\lambda = s_{\lambda, X}(Q)/Z_n$. From $X(1 - Q + qz) = qz$ one gets $(1 - X)(1 - Q + qz) = 1 - Q$, which is a unit, so $1 - X$ is a unit. By Step 4, $Z_n$ is then invertible with inverse $(1 - Q)^n/(1 - X)^n$, and
 
 $$
 y_\lambda = Q^{n(\lambda)} \cdot \frac{(1 - Q)^n}{(1 - X)^n} \cdot \prod_{x \in \lambda} \frac{1 - X Q^{c(x)}}{1 - Q^{h(x)}} .

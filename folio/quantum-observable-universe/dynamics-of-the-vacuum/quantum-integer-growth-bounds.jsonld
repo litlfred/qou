@@ -12,7 +12,7 @@
   ],
   "label": "prop:quantum-integer-growth-bounds",
   "kind": "proposition",
-  "title": "Growth bounds for the symmetric $q$-integer at real $q$",
+  "title": "Growth bounds for the symmetric $q$-integer at positive $q$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-step"
   ],
@@ -26,7 +26,7 @@
     "inequality",
     "plancherel-volume"
   ],
-  "leanRef": "qou:QOU.Optimization.QIntGrowth.qint_ge_n",
+  "leanRef": "qou:QOU.Optimization.QIntGrowth.quantum_integer_growth_bounds",
   "text": "quantum-integer-growth-bounds.md",
   "provenance": "authored"
 }

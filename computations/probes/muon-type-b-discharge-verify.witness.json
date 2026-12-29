@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T21:44:24.909030+00:00",
-  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-27T14:36:59.651277+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "exact_rational_type_b_21_reflection_and_h3_borromean_factorization",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 7,
   "computation": "muon-type-b-discharge-verify",
   "scriptFile": "muon_type_b_discharge_verify.py",
   "scriptHash": "c7d119f1cfc7",
-  "scriptCommitSha": "e4c27f22c5fcd6984341efbc998448fc686472c6",
+  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -50,15 +50,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

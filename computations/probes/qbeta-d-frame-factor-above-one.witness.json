@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qbeta_d_frame_factor_above_one_probe.py",
   "kind": "probe-witness",
   "id": "qbeta-d-frame-factor-above-one",
   "bean": "qou-cds1",

@@ -12,7 +12,7 @@
   ],
   "label": "prop:knot-holonomy-self-dual-routes",
   "kind": "proposition",
-  "title": "The symmetric square of a knot holonomy cannot supply a complex three-dimensional object",
+  "title": "The symmetric square of a knot holonomy fails the symmetric-square gate",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-color-su3-from-g2"
   ],
@@ -22,7 +22,7 @@
     "frobenius-schur",
     "higher-teichmuller"
   ],
-  "leanRef": "qou:QOU.Eightfold.KnotHolonomySelfDualRoutes.knot_holonomy_self_dual_routes",
+  "leanRef": "qou:MathlibExt.SymSq.knot_holonomy_self_dual_routes_every_item",
   "text": "knot-holonomy-self-dual-routes.md",
   "provenance": "authored"
 }

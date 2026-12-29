@@ -23,6 +23,7 @@ The conjecture contains two claims, and they have different answers.
    every `n` it is a braid representation in which each half-twist is an algebra image of the one
    two-body crossing (`BridgeAHeckeNStrand`, already on main). New: the Lagrangian, inserted on
    every strand of `A^{⊗n}`, commutes with the whole monodromy. This uses only the braiding.
+   This is locality of the *braiding*, not of an energy: see "Which operator this is about" in §2.
 2. **The Hecke relation: not a consequence of the axioms.** The tower the masses use needs the
    crossing `B = β_{V,V}` of the fundamental object to have two eigenvalues. The `q`-faithful
    quantum observable universe already in the repository satisfies every axiom of the Lean
@@ -35,9 +36,10 @@ The Hecke relation follows from one equation:
 It suffices over any commutative ring.
 
 3. **That equation follows from the loop value: proved.** Let `δ` be the loop value of `V`, the
-   scalar `ε ∘ η`. Over a domain, for a chiral universe with free fibre:
+   scalar `ε ∘ η`. Over any commutative ring, for a chiral universe with free fibre:
 
-> a Hecke crossing with `p⁴ ≠ 1` exists **if and only if** `δ² ≠ 4`.
+> a Hecke crossing with `p⁴ − 1` not a zero divisor exists **if and only if** `δ² − 4` is not a zero
+> divisor. Over a domain: `p⁴ ≠ 1` and `δ² ≠ 4`.
 
 So the missing premise is one scalar inequality. In the paper the aether parameter `q` is a root
 of `x² − δx + 1` (`def:aether-parameter`), so `δ² ≠ 4` says `q ≠ q⁻¹`. The counterexample of item 2
@@ -57,10 +59,11 @@ has `δ² = 4`: its twist parameter is generic, but it is not a root of the loop
 | in the same model the braiding of `A`, where `ℒ_q` lives, is an involution | `braiding_objA_sq` |
 | the `ℤ/2` model has a Hecke crossing, at `p = 1` | `z2_heckeCrossing` |
 | the missing equation suffices, and is necessary under the conditions above | `heckeCrossing_of_span`, `heckeCrossing_iff_span` |
-| a rank-two crossing that slides past a form of loop value `δ² ≠ 4` is `a + b (c ⊗ d)` with `ab = 1`, over any domain | `RankTwoCrossing.exists_eq_kauffman` |
+| a rank-two crossing that slides past a form, with `δ² − 4` not a zero divisor, is `a + b (c ⊗ d)` with `ab = 1`, over any commutative ring | `RankTwoCrossing.exists_eq_kauffman` |
 | so the missing equation holds, and with it the Hecke relation | `crossingInSpan_of_loopScalar`, `heckeCrossing_of_loopScalar` |
-| the equivalence with `δ² ≠ 4` | `heckeCrossing_iff_loopScalar` |
-| the counterexample has `δ² = 4`, for every admissible `q` | `qFaithful_loopScalar_sq` |
+| the equivalence with `δ² − 4` not a zero divisor | `heckeCrossing_iff_loopScalar` |
+| the counterexample has `δ = −2`, for every admissible `q` | `qFaithful_loopScalar`, `qFaithful_loopScalar_sq` |
+| the same for any object of a braided category with fibre of rank two; in the paper: `thm:crossing-from-loop-value` | `QuantumSL2.exists_fibreEnd_braiding_eq` |
 
 **How the third result goes.** Chirality and condition 3(b) make the fibre of rank two. A strand
 slides past the volume form, which says that turning the crossing by a quarter gives its inverse,
@@ -68,7 +71,8 @@ and turning the inverse gives the crossing back. In a basis of two isotropic vec
 `d(e₀, e₁) = x` and `d(e₁, e₀) = y`, a half turn multiplies each coefficient that changes the
 number of `e₁` strands by a ratio of `x²` and `y²`. So these coefficients vanish when `x² ≠ y²`,
 which is `δ² ≠ 4`. The volume form being an eigenvector fixes the rest up to two parameters. The
-isotropic basis needs an algebraic closure; the two coefficients are then shown to lie in `R`. The
+isotropic basis exists over a larger ring (a localisation of `R[X]` with a root adjoined); the two
+coefficients are then shown to lie in `R`. The
 braid relation is not used, and nothing is assumed about the endomorphisms of `V` or `V ⊗ V`.
 
 This closes the point left open on 2026-12-21, where the diagonal crossing was known to pass the
@@ -77,6 +81,24 @@ coform and volume conditions but had not been checked against the remaining axio
 **Why the Lagrangian does not decide it.** `ℒ_q` is an endomorphism of `A`, while the masses use
 the crossing of `V`. In the `q`-faithful model the crossing of `A` is an involution and the crossing
 of `V` is not, so the sector built on `A` is not the tower built on `V`.
+
+**Which operator this is about** (added 2026-12-26). `lagrangian_flat` is about the sum of
+one-strand copies of `ℒ_q`, an endomorphism of `A` alone. By construction that sum has no interaction
+between strands. It is not the operator obtained from the frame coaction `δ`. For a particle with
+strands `X` that operator is `P_X = (χ ⊗ 1) ∘ δ_X`, with `χ : A → 1` a contraction, and the
+interaction of two groups of strands is `P_{X⊗Y} − P_X ⊗ 1 − 1 ⊗ P_Y`.
+
+* For the calculus of least dimension, with `d` the loop value, `P` has a two-strand term
+  proportional to `d − 2`. On three strands of top spin the pair terms leave a remainder
+  proportional to `(d − 2)²(d² + d − 1)`. Where this is not zero, `P` on `X^{⊗n}` is not the sum of
+  its one-strand and two-strand terms.
+* This does not contradict the table. There, "local" means that the half-twist `σ_i` is the image of
+  the one two-body crossing on strands `i, i + 1`. `P` is natural, so it too commutes with every
+  braid, although it is not a sum of local terms.
+* So no theorem here says that an energy, or the interaction in the action, is a sum over pairs.
+
+The statements about `P` have Lean proofs that are not yet on main; the value on each spin also uses
+the standard eigenvalues of the double braiding, which are not proved there.
 
 ## 3. A simple fundamental object is not enough, and not needed
 
@@ -110,7 +132,8 @@ the model of §1 the crossing has three eigenvalues, so the rank is at least thr
 * §3 is about operators on the fibre. The category of `N`-modules, and an object `A` in it
   satisfying the axioms, are not built.
 * The action's `n`-body sector is still a reading, not a definition in the paper: the text defines
-  `ℒ_q` on one object only.
+  `ℒ_q` on one object only. The reading used here, one copy of `ℒ_q` per strand, leaves out the
+  interaction that the frame coaction gives (§2).
 
 ## 5. Consequence for the scorecard
 

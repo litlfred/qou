@@ -9,17 +9,20 @@ import QOU.Observations.ConwayBirthday
 import QOU.Core.LawvereCut
 import Mathlib.RingTheory.PowerSeries.Inverse
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Valuation-Ring Units, Constructive `ω⁻¹` Models & Falsification Non-Rigidity of `LocalInfinitesimalField`, `[CommRing R]` Formal Jets, and Universal Limit-Transfer Converse No-Go (`cj52`, `hypr`)
 
-This module advances both [`conj:local-infinitesimal-field`](../../../appendix-surreals/local-infinitesimal-field.md)
+This module advances both [`prop:infinitesimal-relaxations-collapse`](../../../appendix-surreals/infinitesimal-relaxations-collapse.md)
 (`cj52`) and the birthday-free / Conway-birthday algebraic layer of
 [`conj:surreal-limit-transfer`](../../../appendix-surreals/surreal-limit-transfer.md) (`hypr`)
 with `0 sorry`, `0` custom axioms, zero `[Field]` / `field_simp` binders, and zero
 `QOU/Transcendental/` or analytic imports, while strictly preserving `AGENTS.md` §3b-tax
 (`0` global instances on `LocalInfinitesimalField` or `SurrealLimitTransfer`):
 
-1. **§1 Valuation-Subring Units & Maximal Infinitesimal Ideal (`Steps 1–2` of `local-infinitesimal-field.md`):**
+1. **§1 Valuation-Subring Units & Maximal Infinitesimal Ideal (`Steps 1–2`):**
    - Proves over any `[SurrealBase K]` (`isFinite_inv_of_not_isInfinitesimal` and
      `finiteSubring_isUnit_iff_not_isInfinitesimal`) that $u \in \mathcal{O}_K = \mathrm{finiteSubring}(K)$
      is a unit in $\mathcal{O}_K$ **if and only if** $\neg\,\mathrm{IsInfinitesimal}(u)$
@@ -36,7 +39,7 @@ with `0 sorry`, `0` custom axioms, zero `[Field]` / `field_simp` binders, and ze
      global `instance`) for $\varepsilon_\delta(x) = (q_0 - 1)\omega^{-1} + \delta(x)\omega^{-2}$
      whenever $\delta : X \to \mathbb{R}$ is non-constant.
    - Proves **`falsification_infinite_family_without_rigidity`**: directly realizes the second half
-     of `local-infinitesimal-field.md`'s **Falsification path** ("infinitely many such sections
+     of the falsification path ("infinitely many such sections
      exist without rigidity"): over any `[SurrealBase K]` and `q₀ : ℝ`, there is an injective
      `ℕ`-indexed family of sections $\varepsilon_n : \mathrm{Bool} \to K$, all satisfying
      `LocalInfinitesimalField Bool K (ε_n) omegaInvLeadingCoeff q₀` with identical `st = 0` and
@@ -87,7 +90,7 @@ theorem isFinite_inv_of_not_isInfinitesimal {u : K} (hnot : ¬ IsInfinitesimal u
   unfold IsInfinitesimal at hnot
   push_neg at hnot
   obtain ⟨ε, hε_pos, hε_le⟩ := hnot
-  have hofε_pos : (0 : K) < ofReal ε := by
+  have hofε_pos : (0 : K) < ofReal (K := K) ε := by
     have h := ofReal_strictMono (K := K) hε_pos
     rwa [map_zero] at h
   have hu_abs_pos : (0 : K) < |u| := lt_of_lt_of_le hofε_pos hε_le
@@ -98,14 +101,14 @@ theorem isFinite_inv_of_not_isInfinitesimal {u : K} (hnot : ¬ IsInfinitesimal u
   have h1n_lt_ε : 1 / (n : ℝ) < ε := (div_lt_iff₀ hn_pos_real).mpr <| by
     have hmul := (div_lt_iff₀ hε_pos).mp hn
     linarith
-  have hof1n_lt : (ofReal (1 / (n : ℝ)) : K) < ofReal ε := ofReal_strictMono h1n_lt_ε
-  have hof1n_pos : (0 : K) < ofReal (1 / (n : ℝ)) := by
+  have hof1n_lt : (ofReal (K := K) (1 / (n : ℝ)) : K) < ofReal (K := K) ε := ofReal_strictMono h1n_lt_ε
+  have hof1n_pos : (0 : K) < ofReal (K := K) (1 / (n : ℝ)) := by
     have h := ofReal_strictMono (K := K) h1n_pos_real
     rwa [map_zero] at h
-  have h1n_lt_u : (ofReal (1 / (n : ℝ)) : K) < |u| := lt_of_lt_of_le hof1n_lt hε_le
-  have hinv_le : |u|⁻¹ ≤ (ofReal (1 / (n : ℝ)) : K)⁻¹ :=
+  have h1n_lt_u : (ofReal (K := K) (1 / (n : ℝ)) : K) < |u| := lt_of_lt_of_le hof1n_lt hε_le
+  have hinv_le : |u|⁻¹ ≤ (ofReal (K := K) (1 / (n : ℝ)) : K)⁻¹ :=
     (inv_le_inv₀ hu_abs_pos hof1n_pos).mpr h1n_lt_u.le
-  have hof_inv : (ofReal (1 / (n : ℝ)) : K)⁻¹ = (n : K) := by
+  have hof_inv : (ofReal (K := K) (1 / (n : ℝ)) : K)⁻¹ = (n : K) := by
     have hn_ne : (n : ℝ) ≠ 0 := ne_of_gt hn_pos_real
     have h1 : (1 / (n : ℝ)) * (n : ℝ) = 1 := one_div_mul_cancel hn_ne
     have hmap := congrArg (ofReal (K := K)) h1
@@ -182,12 +185,12 @@ noncomputable def omegaInvLeadingCoeff (z : K) : ℝ :=
 /-- Canonical `ω⁻²` second-order fluctuation functional relative to leading slope `q₀ - 1`:
 $$\mathrm{omegaInvSqSecondCoeff}_{q_0}(z) := \mathrm{st}\!\big((z - (q_0 - 1)\omega^{-1})\cdot \omega^2\big).$$ -/
 noncomputable def omegaInvSqSecondCoeff (q₀ : ℝ) (z : K) : ℝ :=
-  standardPart ((z - ofReal (q₀ - 1) * epsilonSurreal K) * (omegaSurreal K) ^ 2)
+  standardPart ((z - ofReal (K := K) (q₀ - 1) * epsilonSurreal K) * (omegaSurreal K) ^ 2)
 
 /-- Two-term `ω⁻¹ + ω⁻²` local infinitesimal section over an index type `X`:
 $$\varepsilon_\delta(x) := (q_0 - 1)\,\omega^{-1} + \delta(x)\,\omega^{-2}.$$ -/
 noncomputable def localSectionOmega2 {X : Type v} (q₀ : ℝ) (δ : X → ℝ) (x : X) : K :=
-  ofReal (q₀ - 1) * epsilonSurreal K + ofReal (δ x) * (epsilonSurreal K) ^ 2
+  ofReal (K := K) (q₀ - 1) * epsilonSurreal K + ofReal (K := K) (δ x) * (epsilonSurreal K) ^ 2
 
 theorem ofReal_mul_epsilonSurreal_isInfinitesimal (r : ℝ) :
     IsInfinitesimal (ofReal (K := K) r * epsilonSurreal K) := by
@@ -277,7 +280,7 @@ theorem localInfinitesimalField_omegaInv_model {X : Type v} (q₀ : ℝ) (δ : X
 def indexedFluctuation (n : ℕ) (b : Bool) : ℝ :=
   if b then (n : ℝ) else (n : ℝ) + 1
 
-/-- **Falsification-Path Non-Rigidity Theorem (`local-infinitesimal-field.md` Falsification Path):**
+/-- **Falsification-Path Non-Rigidity Theorem (`prop:infinitesimal-relaxations-collapse`, part 3):**
 Over **every** `[SurrealBase K]` and for every `q₀ : ℝ`, there exist infinitely many (`ℕ`-indexed,
 pairwise distinct) sections `ε_n : Bool → K` that **all** satisfy
 `LocalInfinitesimalField Bool K (ε_n) omegaInvLeadingCoeff q₀` — sharing `standardPart = 0` and
@@ -381,7 +384,7 @@ theorem evalOmega_rat_brackets_le_and_close {K : Type u} [SurrealBase K] [Surrea
       ⟨0, fun N _ => Rat.cast_le.mpr (hle N)⟩, ?_⟩
   have hclose0 : IsClose
       (SurrealLimitTransfer.evalOmega (K := K) (fun N => ((hi N : ℝ) - (lo N : ℝ))))
-      (ofReal 0) := by
+      (ofReal (K := K) 0) := by
     have heq : (fun N => ((hi N : ℝ) - (lo N : ℝ))) =
         (fun N => ((hi N - lo N : ℚ) : ℝ)) := by
       ext N; push_cast; rfl
@@ -415,8 +418,8 @@ theorem not_tendstoReal_altSeq (L : ℝ) : ¬ TendstoReal altSeq L := by
 /-- In **every** `[SurrealBase K] [SurrealLimitTransfer K]`, `evalOmega altSeq` is an idempotent
 of the field `K`, hence equals either `0 = ofReal 0` or `1 = ofReal 1`. -/
 theorem evalOmega_altSeq_eq_zero_or_one (K : Type u) [SurrealBase K] [SurrealLimitTransfer K] :
-    SurrealLimitTransfer.evalOmega (K := K) altSeq = ofReal 0 ∨
-      SurrealLimitTransfer.evalOmega (K := K) altSeq = ofReal 1 := by
+    SurrealLimitTransfer.evalOmega (K := K) altSeq = ofReal (K := K) 0 ∨
+      SurrealLimitTransfer.evalOmega (K := K) altSeq = ofReal (K := K) 1 := by
   have hprod :
       SurrealLimitTransfer.evalOmega (K := K) altSeq *
         (1 - SurrealLimitTransfer.evalOmega (K := K) altSeq) = 0 := by
@@ -441,7 +444,7 @@ and a real `L : ℝ` such that `IsClose (evalOmega a) (ofReal L)` AND
 Hence a single ω-evaluation `st (evalOmega a) = L` **never** certifies `TendstoReal a L`. -/
 theorem converse_evalOmega_isClose_false (K : Type u) [SurrealBase K] [SurrealLimitTransfer K] :
     ∃ (a : ℕ → ℝ) (L : ℝ),
-      IsClose (SurrealLimitTransfer.evalOmega (K := K) a) (ofReal L) ∧
+      IsClose (SurrealLimitTransfer.evalOmega (K := K) a) (ofReal (K := K) L) ∧
         standardPart (SurrealLimitTransfer.evalOmega (K := K) a) = L ∧
         ¬ TendstoReal a L := by
   rcases evalOmega_altSeq_eq_zero_or_one K with h0 | h1

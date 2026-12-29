@@ -139,4 +139,28 @@ theorem active_of_mem_cell {c : ι → K} {x : ι → Fin m → K} {i : ι} {ν 
   · rw [hji]
   · exact (h j hji).le
 
+/-- **The Lagrangian dual function**, every item of `prop:lagrangian-dual-function`: (1) lower bound and an active index,
+(2) concavity, (3) the supergradient and its two consequences, (4) the Polyak-type step, (5) an index is active on its
+cell, and no other index is. -/
+theorem lagrangian_dual_function (c : ι → K) (x : ι → Fin m → K) :
+    (∀ μ, (∀ i, dual c x μ ≤ c i - μ ⬝ᵥ x i) ∧ ∃ i, dual c x μ = c i - μ ⬝ᵥ x i) ∧
+    (∀ (μ ν : Fin m → K) (a b : K), 0 ≤ a → 0 ≤ b → a + b = 1 →
+      a * dual c x μ + b * dual c x ν ≤ dual c x (a • μ + b • ν)) ∧
+    (∀ (μ : Fin m → K) (i : ι), Active c x μ i →
+      (∀ ν, dual c x ν ≤ dual c x μ + (ν - μ) ⬝ᵥ (-x i)) ∧
+      ∀ μs, dual c x μs - dual c x μ ≤ (μs - μ) ⬝ᵥ (-x i) ∧
+        (dual c x μ < dual c x μs → 0 < (μs - μ) ⬝ᵥ (-x i))) ∧
+    (∀ (μ : Fin m → K) (i : ι), Active c x μ i → ∀ (μs : Fin m → K) (s : K), 0 < s →
+      s * ((-x i) ⬝ᵥ (-x i)) < 2 * (dual c x μs - dual c x μ) →
+      (μ + s • (-x i) - μs) ⬝ᵥ (μ + s • (-x i) - μs) < (μ - μs) ⬝ᵥ (μ - μs)) ∧
+    ∀ (i : ι) (ν : Fin m → K), ν ∈ cell c x i → ∀ j, Active c x ν j ↔ j = i := by
+  refine ⟨fun μ => ⟨dual_le c x μ, exists_active c x μ⟩, fun μ ν a b => dual_concave c x μ ν,
+    fun μ i hi => ⟨isSupergradient hi, fun μs => ⟨incidence_points_to_optimum hi μs, incidence_points_strictly hi⟩⟩,
+    fun μ i hi μs s => step_shrinks_distance hi μs, fun i ν h j => ⟨fun hj => ?_, ?_⟩⟩
+  · by_contra hne
+    have h1 : dual c x ν = c j - ν ⬝ᵥ x j := hj
+    exact absurd (dual_le c x ν i) (not_le.2 (h1 ▸ h j hne))
+  · rintro rfl
+    exact active_of_mem_cell h
+
 end QOU.Optimization.LagrangianCollisionFlow

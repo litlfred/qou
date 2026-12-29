@@ -52,7 +52,7 @@ export default proposition({
         "at `√q₀` with the decimal `2.1225825095` read from a Python witness, " +
         "i.e. it put a witness-certified number into a formal premise. The " +
         "proton identity " +
-        "stays open in `conj:gs-archimedean-agreement-residue` (no instance); " +
+        "is not claimed (its conjecture block was retired on 2026-12-27); " +
         "the cross-pipeline numerical agreement stays in this block's table.",
     },
   ],

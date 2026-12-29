@@ -1,0 +1,100 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2583",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "Rewrite three SU(2) examples with the tangent group",
+  "decides": "Rewrite three SU(2) examples whose dimension counts are wrong?",
+  "statement": "The endomorphism space of the first level is infinite-dimensional; the 6 = 3 + 3 count belongs to the Lie algebra of the tangent group T SU(2). The three descent examples for SU(2) are restated there. Merge after an independent reading.",
+  "topics": [
+    "decision-cards",
+    "descent"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:platform-chores-thread",
+      "name": "Stabilization platform chores thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Rewrite with the tangent group",
+      "chosen": true
+    },
+    {
+      "label": "Only remove the wrong counts",
+      "chosen": false
+    },
+    {
+      "label": "Move the three to the bin",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4xPcEZZmgt8NVMZrw4ZmVC"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lifting-and-descent/descent-involution-su2.md"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lifting-and-descent/descent-lemma-su2.md"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lifting-and-descent/descent-eigenspaces-su2.md"
+    }
+  ],
+  "decidedAt": "2026-12-24",
+  "raisedAt": "2026-12-24",
+  "history": [
+    {
+      "at": "2026-12-24",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Rewrite three SU(2) examples with the tangent group",
+  "createdAt": "2026-12-24",
+  "priority": "high",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "platform-chores-thread",
+        "displayName": "Stabilization platform chores thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

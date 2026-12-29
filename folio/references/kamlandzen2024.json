@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kamlandzen2024",
+  "type": "article-journal",
+  "title": "Search for Majorana neutrinos with the complete KamLAND-Zen dataset",
+  "author": [
+    {
+      "family": "Abe",
+      "given": "S."
+    },
+    {
+      "family": "Araki",
+      "given": "T."
+    },
+    {
+      "family": "Chiba",
+      "given": "K."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "volume": "135",
+  "page": "262501",
+  "note": "verified 2026-12-27 on the arXiv API record 2406.11438 (title, journal reference Phys. Rev. Lett. 135, 262501 (2025)). First 3 authors transcribed (KamLAND-Zen Collaboration); no DOI given there; the key's year is the arXiv year."
+}

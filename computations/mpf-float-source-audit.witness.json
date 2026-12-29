@@ -244,7 +244,7 @@
       },
       {
         "file": "computations/witness_float64_padding_audit.py",
-        "line": 143,
+        "line": 154,
         "class": "advisory-cast",
         "arg": "float(...)",
         "source": "if abs(x - mpf(float(x))) / abs(x) >= F64_GAP:",
@@ -326,10 +326,10 @@
   },
   "scriptFile": "mpf_float_source_audit.py",
   "scriptHash": "a095bb87977e",
-  "scriptCommitSha": "229bb63c7703645b1412368d376d1360c909ded3",
-  "commitSha": "777763c19efcd0f933e28bf76a571c63e9c9a0b3",
+  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
+  "commitSha": "e6496f58a40c1e8a86b12bbae210912eb7252643",
   "engine": "python",
-  "computedAt": "2026-12-26T22:24:26.350707+00:00",
+  "computedAt": "2026-12-27T23:47:47.329063+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

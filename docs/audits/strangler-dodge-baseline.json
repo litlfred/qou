@@ -3,10 +3,10 @@
  "owner": "2026-12-13 add QA to check for open audit dodging",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "alias": 26,
+  "alias": 25,
   "export": 0,
-  "open-hide": 734,
-  "location": 943
+  "open-hide": 567,
+  "location": 940
  },
  "files": {
   "lean/BraidKnotOctonion/BondChiralitySixStrand/Core.lean": {
@@ -14,12 +14,6 @@
   },
   "lean/BraidKnotOctonion/ClosureUnseen.lean": {
    "open-hide": 2
-  },
-  "lean/BraidKnotOctonion/ColourStructureConstantCommutator.lean": {
-   "open-hide": 3
-  },
-  "lean/BraidKnotOctonion/ColourTwistMarkov.lean": {
-   "open-hide": 117
   },
   "lean/BraidKnotOctonion/JimboImageTower.lean": {
    "alias": 1
@@ -32,9 +26,6 @@
   },
   "lean/BraidKnotOctonion/KirbyPlumbingTree.lean": {
    "open-hide": 2
-  },
-  "lean/BraidKnotOctonion/KohnoUqCommute.lean": {
-   "open-hide": 24
   },
   "lean/BraidKnotOctonion/QSchurDividedPower.lean": {
    "open-hide": 2
@@ -59,9 +50,6 @@
   },
   "lean/BraidKnotOctonion/TLKernelThresholdThree.lean": {
    "alias": 1
-  },
-  "lean/BraidKnotOctonion/TensorSchurWeyl.lean": {
-   "open-hide": 1
   },
   "lean/BraidKnotOctonion/Topology/Surface/SeifertMatrix.lean": {
    "alias": 1
@@ -226,9 +214,6 @@
   "lean/QOU/MassTheory/MTower/LogDetSubmodular.lean": {
    "open-hide": 2
   },
-  "lean/QOU/MassTheory/PhotonCartanSplit.lean": {
-   "open-hide": 8
-  },
   "lean/QOU/MassTheory/RaLDeterminant.lean": {
    "open-hide": 4
   },
@@ -295,13 +280,7 @@
   "lean/QOU/Observations/ConnectorObstructions.lean": {
    "open-hide": 8
   },
-  "lean/QOU/Observations/CrystalPhotonCollision.lean": {
-   "open-hide": 14
-  },
   "lean/QOU/Observations/RingMassLinkingThreeStrand.lean": {
-   "alias": 1
-  },
-  "lean/QOU/StandardModel/AntiparticleDualWeightTrace.lean": {
    "alias": 1
   },
   "lean/QOU/StandardModel/CSGramKappaAlgebraic.lean": {
@@ -1531,13 +1510,7 @@
   "lean/QOU/Transcendental/MassTheory/FormCTwoLoopIndependence.lean": {
    "location": 1
   },
-  "lean/QOU/Transcendental/MassTheory/HadronicMassData/MassSumRule.lean": {
-   "location": 1
-  },
   "lean/QOU/Transcendental/MassTheory/HadronicMassData/PairSkeinDenomHypothesisFalse.lean": {
-   "location": 1
-  },
-  "lean/QOU/Transcendental/MassTheory/HadronicMassData/Row4BindingFromSkein.lean": {
    "location": 1
   },
   "lean/QOU/Transcendental/MassTheory/HbarDerivativeCarrier.lean": {
@@ -2885,9 +2858,6 @@
    "location": 1
   },
   "lean/QOU/Transcendental/QCalculus/ModularDoubleShiftCocycle.lean": {
-   "location": 1
-  },
-  "lean/QOU/Transcendental/Realisation/BoseFromQSymmetric.lean": {
    "location": 1
   },
   "lean/QOU/Transcendental/Representations/SU2Group.lean": {

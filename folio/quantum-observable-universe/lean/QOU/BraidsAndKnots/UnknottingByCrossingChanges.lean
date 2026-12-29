@@ -53,7 +53,7 @@ theorem Crossing.perm_eq {n : ℕ} {β γ : BraidGroup n} (h : Crossing β γ) :
 
 theorem crossings_symm {n : ℕ} {β γ : BraidGroup n} (h : ReflTransGen Crossing β γ) :
     ReflTransGen Crossing γ β :=
-  ReflTransGen.symmetric (fun _ _ => Crossing.symm) h
+  @Std.Symm.symm _ _ (@ReflTransGen.stdSymm _ Crossing ⟨fun _ _ => Crossing.symm⟩) _ _ h
 
 /-- The squares of the generators. -/
 def squares (n : ℕ) : Set (BraidGroup n) := Set.range fun i => σ i * σ i
@@ -126,7 +126,7 @@ theorem oneComponent_iff_sameCycle {n : ℕ} (β : BraidGroup n) :
       | succ k ih => intro x; rw [zpow_add_one, Equiv.Perm.mul_apply, ih, hf]
       | pred k ih =>
         intro x
-        rw [zpow_sub_one, Equiv.Perm.mul_apply, ih, ← hf, Equiv.Perm.apply_inv_self]
+        rw [zpow_sub_one, Equiv.Perm.mul_apply, ih, ← hf, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
     exact (hz k x).symm
 
 theorem oneComponent_conj {n : ℕ} (β γ : BraidGroup n) :
@@ -156,7 +156,7 @@ theorem braidPerm_incl {n : ℕ} (β : BraidGroup n) :
         · simp only [map_mul, Equiv.Perm.mul_apply, hb.2, ha.2]
       inv_mem' := fun {a} ha => by
         refine ⟨fun x => ?_, ?_⟩
-        · rw [map_inv, map_inv, map_inv, Equiv.Perm.inv_eq_iff_eq, ha.1, Equiv.Perm.apply_inv_self]
+        · rw [map_inv, map_inv, map_inv, Equiv.Perm.inv_eq_iff_eq, ha.1, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
         · rw [map_inv, map_inv, Equiv.Perm.inv_eq_iff_eq, ha.2] }
   have hgen : ∀ i : Fin n, σ i ∈ S := by
     intro i
@@ -166,7 +166,8 @@ theorem braidPerm_incl {n : ℕ} (β : BraidGroup n) :
     · rw [incl_σ, braidPerm_σ, Fin.succ_castSucc]
       exact Equiv.swap_apply_of_ne_of_ne (Fin.castSucc_lt_last _).ne' (Fin.castSucc_lt_last _).ne'
   have htop : S = ⊤ := by
-    rw [eq_top_iff, ← PresentedGroup.closure_range_of, Subgroup.closure_le]
+    refine eq_top_iff.mpr (le_trans (PresentedGroup.closure_range_of (braidRelators n)).ge ?_)
+    refine (Subgroup.closure_le _).mpr ?_
     rintro _ ⟨i, rfl⟩
     exact hgen i
   have hβ : β ∈ S := by rw [htop]; trivial
@@ -314,7 +315,7 @@ exactly when a finite sequence of crossing changes leads to it from the unknot. 
 theorem isKnot_iff_reachable (K : Link) :
     IsKnot K ↔ ReflTransGen LinkCrossing unknot K := by
   constructor
-  · exact fun h => ReflTransGen.symmetric (fun _ _ => LinkCrossing.symm) h.unknots
+  · exact fun h => @Std.Symm.symm _ _ (@ReflTransGen.stdSymm _ LinkCrossing ⟨fun _ _ => LinkCrossing.symm⟩) _ _ h.unknots
   · intro h
     induction h with
     | refl => exact oneComponent_staircase 0

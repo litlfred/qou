@@ -94,7 +94,7 @@ from simplicial_regime_topological_splice_probe import (  # noqa: E402
 from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     TetrahedralSimplicialEvaluator,
     compute_k2_slot1_invariants,
-    solve_form_b_alpha,
+    solve_form_c_alpha,
 )
 from unified_bstarstar_joint_probe import (  # noqa: E402
     build_tfcg_oct_complex,
@@ -194,7 +194,7 @@ def main() -> int:
 
     hbar_c_mev_fm = ce.HBAR_C_MEV_FM
     lam_pi_fm = hbar_c_mev_fm / m_pi
-    alpha_q = solve_form_b_alpha(q0)
+    alpha_q = solve_form_c_alpha(q0)
     e2_mev_fm = alpha_q * hbar_c_mev_fm
 
     cott = cottingham_wl_reeb_qn_85dps(q0, alpha_q, m_e_codata, r_pe_codata)
@@ -1055,6 +1055,13 @@ def main() -> int:
         (HERE / "lipkin-nogami-shared-core-qbeta-qalpha.witness.json").read_text(encoding="utf-8"),
         parse_float=str,
     )["data"]["ablation_arms"]["arm_4_combined_ln_shared_hf_pauli_y1"]
+    # Comparison basis (owner card 2026-12-27, "Two arms: production + old basis", issue #20862):
+    # the arm_4 scores this probe's own arm_4 copy was written to reproduce (2026-12-11 .. 12-15).
+    cmp_w = json.loads(
+        (HERE.parent / "probes" / "comparison_bases" / "ln-arm4-2026-12-11-pre-variational-floor.json")
+        .read_text(encoding="utf-8"),
+        parse_float=str,
+    )["arm_4"]
 
     band_emitters = [
         t for t in emitters_1051
@@ -1353,11 +1360,19 @@ def main() -> int:
     c1b_out, c1b_raw = score("c1b")
     c1ap_out, c1ap_raw = score("c1aP")
     c1bp_out, c1bp_raw = score("c1bP")
-    ref_resid = max(
-        abs(arm4_raw["qa"] - mp.mpf(prod_w["qalpha_1051_median_pct"])),
-        abs(arm4_raw["b"] - mp.mpf(prod_w["binding_2548_median_pct"])),
-        abs(arm4_raw["q150_209"] - mp.mpf(prod_w["qalpha_midheavy_150_to_209_median_pct"])),
-    )
+    def _arm4_resid(ref: dict[str, str]) -> mp.mpf:
+        return max(
+            abs(arm4_raw["qa"] - mp.mpf(ref["qalpha_1051_median_pct"])),
+            abs(arm4_raw["b"] - mp.mpf(ref["binding_2548_median_pct"])),
+            abs(arm4_raw["q150_209"] - mp.mpf(ref["qalpha_midheavy_150_to_209_median_pct"])),
+        )
+
+    # Production arm: residual of this probe's arm_4 copy against the CURRENT production witness.
+    # Reported, not gated: the copy predates the 2026-12-15 variational floor and the 2026-12-26
+    # LN fixed point, so a non-zero value says the copy is behind production (issue #20862).
+    ref_resid = _arm4_resid(prod_w)
+    # Comparison arm: the same residual against the 2026-12-11 arm_4 it was written to reproduce.
+    ref_resid_cmp = _arm4_resid(cmp_w)
 
     on_boundary = 0
     deformed = 0
@@ -1457,12 +1472,14 @@ def main() -> int:
         "rows_restored_from_restart_checkpoint": n_from_ck,
     })
     wb.add_data("diagnostics", {
+        # float64-intentional: measuring -- a unit-check residual of a numpy float64 eigensolve (eigvalsh) against float64 centroids; its size is the float64 floor
         "g0_spectrum_equals_arm4_centroids_resid": fmt(u2_resid),
         "convergence_max_de_Nmax_vs_Nmax_minus_1_hw": fmt(trunc_max),
         "convergence_max_de_Nmax_vs_Nmax_minus_1_keV_at_A_min_S": fmt(trunc_max_kev),
         "A_min_S": a_min_s,
         "eigenvalue_bound_hw": mp.nstr(mp.mpf(repr(bound_max)), 6),
         "arm4_reference_vs_production_witness_resid": fmt(ref_resid),
+        "arm4_reference_vs_2026_12_11_comparison_basis_resid": fmt(ref_resid_cmp),
         "S_nuclides": len(s_set),
         "S_emitters": len(band_emitters),
         "S_deformed_A_lt_150": deformed_lt150,
@@ -1503,11 +1520,26 @@ def main() -> int:
     wb.add_assertion(
         "ln_all_finite", 1 if ln_finite else 0, 1, 0, source="pairing_corrections over 174 grid points",
     )
-    wb.add_assertion(
-        "arm4_reference_reproduces_production_witness",
-        1 if ref_resid < mp.mpf(10) ** (-60) else 0,
-        1, 0, source="lipkin-nogami-shared-core-qbeta-qalpha.witness.json arm_4",
-    )
+    # Owner card 2026-12-27 ("Two arms: production + old basis", issue #20862). This probe's own
+    # arm_4 copy no longer reproduces either reference exactly, so neither residual is gated: a
+    # tolerance sized to either miss would be a fit. Both are recorded with what is known of them.
+    wb.add_data("arm4_reference_two_arms", {
+        "production_ln_arm4_resid": fmt(ref_resid),
+        "production_note": (
+            "The copy predates the spherical variational floor (06f07ca3fd, 2026-12-15) and LN at its "
+            "fixed point (42a734d853, owner card 2026-12-26); production moved, the copy did not."
+        ),
+        "comparison_2026_12_11_ln_arm4_resid": fmt(ref_resid_cmp),
+        "comparison_basis": "probes/comparison_bases/ln-arm4-2026-12-11-pre-variational-floor.json",
+        "comparison_note": (
+            "Exact (4.5e-84) when written on 2026-12-11. Measured 2026-12-27: Form C alpha (this "
+            "probe, PR #20840) accounts for all but 6.04e-13; with Form B patched in, and with fresh "
+            "level and deformation caches, the residual is 6.04e-13 (qalpha_150_to_209 +6.0e-13, "
+            "binding_2548 -1.4e-14). That remainder is the AME2020 vendor fix 844606cc65 (2026-12-20, "
+            "qou-515v), which moved 640 binding_energy_total_keV values by at most 1e-10 keV: with Form B "
+            "and the 2026-12-11 ame2020.json both patched in, the residual is 4.5e-84 again."
+        ),
+    })
     # Preregistered outcome, recorded (not required): the witness stays green on a negative result.
     wb.add_data("preregistered_outcome", {
         "c1a_band_180_209_below_arm4": bool(c1a_raw["q180"] < arm4_raw["q180"]),
@@ -1532,7 +1564,7 @@ def main() -> int:
             f"signed180={d['qalpha_180_to_209_signed_median_MeV'][:7]} MeV class={d['qalpha_180_to_209_by_parent_class_median_pct']}"
         )
     print(f"  u_P={up_max:.3g} ln_resid max={ln_resid_max:.3g} med={ln_resid_median:.3g} P1={p1_rows} P2 {mp.nstr(p2_c1b, 5)} -> {mp.nstr(p2_c1bp, 5)} c1bP deformed={deformed_p} boundary={on_boundary_p}")
-    print(f"  S={len(s_set)} deformed={deformed} boundary={on_boundary} conv={mp.nstr(trunc_max_kev, 4)} keV ref_resid={mp.nstr(ref_resid, 3)}")
+    print(f"  S={len(s_set)} deformed={deformed} boundary={on_boundary} conv={mp.nstr(trunc_max_kev, 4)} keV ref_resid(prod)={mp.nstr(ref_resid, 3)} ref_resid(cmp 12-11)={mp.nstr(ref_resid_cmp, 3)}")
     return 0 if all(a.passed for a in wb.assertions) else 1
 
 

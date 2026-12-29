@@ -249,14 +249,14 @@ noncomputable def helium_nf : H3_NF := helium_step3
 theorem helium_slot0_zero : helium_nf 0 = 0 := by
   unfold helium_nf helium_step3 helium_step2 helium_step1
   unfold h3_mul_s1 h3_add h3_smul h3_mul_s0 h2_to_h3 h2_nuc_e_Z2 HA q q_inv
-  ring
+  simp only [mul_zero, zero_mul, neg_zero, add_zero, zero_add]
 
 /-- Helium NF has zero σ₀-coefficient (slot 1). -/
 -- Ref: [iwahori1964] Iwahori, "On the structure of a Hecke ring of a Chevalley group over a finite field," J. Fac. Sci. Univ. Tokyo 10 (1964)
 theorem helium_slot1_zero : helium_nf 1 = 0 := by
   unfold helium_nf helium_step3 helium_step2 helium_step1
   unfold h3_mul_s1 h3_add h3_smul h3_mul_s0 h2_to_h3 h2_nuc_e_Z2 HA q q_inv
-  ring
+  simp only [mul_zero, zero_mul, neg_zero, add_zero, zero_add]
 
 /-- Helium NF has nonzero σ₁-coefficient (slot 2).
     This is 4·(q⁴ − q² + 1)/q² = 4·T(2) − 4 + 4·T(−2). -/
@@ -267,6 +267,7 @@ theorem helium_slot2_nonzero : helium_nf 2 ≠ 0 := by
   have hval : helium_nf 2 = 4 * (HA ^ 2 + 1) := by
     unfold helium_nf helium_step3 helium_step2 helium_step1
     unfold h3_mul_s1 h3_add h3_smul h3_mul_s0 h2_to_h3 h2_nuc_e_Z2
+    simp only [mul_zero, zero_mul, neg_zero, add_zero, zero_add, sub_zero]
     ring
   rw [hval]
   exact mul_ne_zero four_ne_zero_Rq ha_sq_add_one_ne_zero
@@ -280,6 +281,7 @@ theorem helium_slot3_nonzero : helium_nf 3 ≠ 0 := by
   have hval : helium_nf 3 = -(4 * HA) := by
     unfold helium_nf helium_step3 helium_step2 helium_step1
     unfold h3_mul_s1 h3_add h3_smul h3_mul_s0 h2_to_h3 h2_nuc_e_Z2
+    simp only [mul_zero, zero_mul, neg_zero, add_zero, zero_add, sub_zero]
     ring
   rw [hval]
   exact neg_ne_zero.mpr (mul_ne_zero four_ne_zero_Rq ha_ne_zero)
@@ -289,14 +291,14 @@ theorem helium_slot3_nonzero : helium_nf 3 ≠ 0 := by
 theorem helium_slot4_zero : helium_nf 4 = 0 := by
   unfold helium_nf helium_step3 helium_step2 helium_step1
   unfold h3_mul_s1 h3_add h3_smul h3_mul_s0 h2_to_h3 h2_nuc_e_Z2 HA q q_inv
-  ring
+  simp only [mul_zero, zero_mul, neg_zero, add_zero, zero_add]
 
 /-- Helium NF has zero σ₀σ₁σ₀-coefficient (slot 5). -/
 -- Ref: [iwahori1964] Iwahori, "On the structure of a Hecke ring of a Chevalley group over a finite field," J. Fac. Sci. Univ. Tokyo 10 (1964)
 theorem helium_slot5_zero : helium_nf 5 = 0 := by
   unfold helium_nf helium_step3 helium_step2 helium_step1
   unfold h3_mul_s1 h3_add h3_smul h3_mul_s0 h2_to_h3 h2_nuc_e_Z2 HA q q_inv
-  ring
+  simp only [mul_zero, zero_mul, neg_zero, add_zero, zero_add]
 
 /-- **Shell closure theorem for helium (Z=2).**
 

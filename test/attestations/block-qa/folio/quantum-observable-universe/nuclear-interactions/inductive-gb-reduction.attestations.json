@@ -409,6 +409,22 @@
         "reviewed_at": "2026-12-11T15:36:55.265Z",
         "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
         "evidence": "inductive_gb_reduction_bound (inductiveGBReduction.lean:142): hstep encodes the no-splitting hypothesis now stated in the statement; bound min(6*12^(k-1), n!). Separation argument moved to rem (humphreys1990). Axioms standard."
+      },
+      {
+        "field_hash": {
+          "md": "26c1a965dcc6",
+          "ts": "3822d33c7ae0",
+          "lean": "403b8d2d1012",
+          "lean_statement": "0681f1b75ad4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b4d1719279220f71b81478b41ac01989908b3954",
+        "notes": "Statement and narrative match SeparatedSupportCount.lean (len_mul_of_preserves, len_left_swap, len_left_swap_right, len_left_right, T_mul_T_mul_T, word_injOn, elt_mul_elt_mul_elt, support_subset_image, card_support_le, card_support_eq, groupAlgebra); edited blocks link the proved count."
       }
     ],
     "proof-rater-strategy-clarity": [

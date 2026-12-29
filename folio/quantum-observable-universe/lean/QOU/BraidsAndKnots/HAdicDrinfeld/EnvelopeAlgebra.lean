@@ -13,6 +13,8 @@ Base ring (§7c): a commutative ring.
 
 namespace QOU.BraidsAndKnots.HAdicDrinfeld
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 section Lie
 
 variable (k L : Type*) [CommRing k] [LieRing L] [LieAlgebra k L]
@@ -32,8 +34,8 @@ theorem mem_of_ι (S : Subalgebra k U) (h : ∀ x : L, UniversalEnvelopingAlgebr
     a ∈ S := by
   let f : L →ₗ⁅k⁆ S :=
     { toFun := fun x => ⟨UniversalEnvelopingAlgebra.ι k x, h x⟩
-      map_add' := fun x y => Subtype.ext (LieHom.map_add (UniversalEnvelopingAlgebra.ι k) x y)
-      map_smul' := fun r x => Subtype.ext (LieHom.map_smul (UniversalEnvelopingAlgebra.ι k) r x)
+      map_add' := fun x y => Subtype.ext (map_add (UniversalEnvelopingAlgebra.ι k) x y)
+      map_smul' := fun r x => Subtype.ext (map_smul (UniversalEnvelopingAlgebra.ι k) r x)
       map_lie' := fun {x y} => Subtype.ext (LieHom.map_lie (UniversalEnvelopingAlgebra.ι k) x y) }
   have e : S.val.comp (UniversalEnvelopingAlgebra.lift k f) = AlgHom.id k U :=
     UniversalEnvelopingAlgebra.hom_ext k (LieHom.ext fun x =>
@@ -53,7 +55,9 @@ theorem commute_of_ι {B : Type*} [Ring B] [Algebra k B] (f : U →ₐ[k] B) {t 
     (h : ∀ x : L, Commute t (f (UniversalEnvelopingAlgebra.ι k x))) (a : U) : Commute t (f a) := by
   have := mem_of_ι ((Subalgebra.centralizer k ({t} : Set B)).comap f) (fun x => by
     simpa [-UniversalEnvelopingAlgebra.ι_apply, Subalgebra.mem_centralizer_iff] using (h x).eq) a
-  simpa [Subalgebra.mem_centralizer_iff] using this
+  simp only [Subalgebra.mem_comap, Subalgebra.mem_centralizer_iff, Set.mem_singleton_iff,
+    forall_eq] at this
+  exact this
 
 end Lie
 

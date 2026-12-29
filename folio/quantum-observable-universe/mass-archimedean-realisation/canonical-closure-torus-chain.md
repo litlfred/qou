@@ -2,20 +2,15 @@
 [interface composition](#def:canonical-braid-interface-composition) of the
 [atomic braid](#def:atomic-braid) on $3A$ strands, $A \ge 1$, and resolve all
 of its averaged letters to the same crossing sign (the $\sigma$ branch or the
-$\sigma^{-1}$ branch). Then its closure $L$ is a* **chain of nucleon links**:
+$\sigma^{-1}$ branch). By the [chain decomposition](#prop:canonical-closure-nucleon-chain)
+its closure is a connected sum $L = N_0 \# N_1 \# \cdots \# N_{A-1}$ of the
+closures of its nucleon blocks. On the $\sigma$ branch a proton block closes to
+the hyperbolic link $L9n10$ and a neutron block to $L11a252$; on the
+$\sigma^{-1}$ branch to $L9a21$ and $L11n202$. Each $N_k$ has bridge number
+$3$, and*
 
 $$
-  L \;=\; N_0 \,\#\, N_1 \,\#\, \cdots \,\#\, N_{A-1},
-$$
-
-*the connected sum, each along one component, of the closures $N_k$ of the
-$A$ nucleon blocks. On the $\sigma$ branch a proton block closes to the
-hyperbolic link $L9n10$ and a neutron block to $L11a252$; on the $\sigma^{-1}$
-branch to $L9a21$ and $L11n202$. Each $N_k$ has two components and bridge
-number $3$. Consequently*
-
-$$
-  \mu = A+1,\qquad b(L) = 2A+1,
+  b(L) = 2A+1,
   \qquad \inf_{\text{isotopy class}} \int \kappa\, ds \;=\; 2\pi\,(2A+1).
 $$
 

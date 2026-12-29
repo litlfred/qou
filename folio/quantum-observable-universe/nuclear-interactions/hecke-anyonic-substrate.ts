@@ -5,7 +5,7 @@ export default conjecture({
   renamedFrom: ["conj:hecke-anyonic-substrate"],
   title:
     "Iwahori–Hecke algebra is the anyon algebra: every QOU particle is anyonic before observation",
-  lean: { ref: "qou:QOU.BraidsAndKnots.HeckeAnyonicSubstrate", validation: "stub" },
+  lean: { ref: "qou:QOU.BraidKnot.HeckeAnyonicSubstrate", validation: "stub" },
   uses: [
     "prop:hecke-braid-generators-generate",
     "def:hecke-normal-form",

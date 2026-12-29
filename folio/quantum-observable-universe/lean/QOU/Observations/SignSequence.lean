@@ -169,7 +169,7 @@ theorem gonshor_minus_minus : gonshor [Sign.minus, Sign.minus] = -2 := by
     Relaxed from `[SurrealField K]` to `[SurrealBase K]` (`bday` audit): embedding a
     dyadic rational uses only `ofReal`, never `birthday` or Conway simplicity. -/
 noncomputable def gonshorIn (K : Type u) [SurrealBase K] (s : List Sign) : K :=
-  SurrealField.ofReal ((gonshor s : ℚ) : ℝ)
+  SurrealField.ofReal (K := K) ((gonshor s : ℚ) : ℝ)
 
 /-- Transported Gonshor at the empty list is zero. -/
 @[simp]

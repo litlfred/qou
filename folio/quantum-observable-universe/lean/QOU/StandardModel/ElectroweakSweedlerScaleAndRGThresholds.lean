@@ -5,6 +5,7 @@ import QOU.StandardModel.ElectroweakBringSchwingerBridge
 import QOU.StandardModel.ElectroweakVevGaps
 import QOU.BraidsAndKnots.HiggsCategoricalMassFormula
 import QOU.Core.CategoricalHiggsIdempotent
+import QOU.Core.RingInverse
 
 /-!
 # QOU.StandardModel.ElectroweakSweedlerScaleAndRGThresholds — Sweedler `(q² - 1)^k` EWSB Scale
@@ -314,14 +315,6 @@ theorem ewGaugeMassForm_orthogonal_split {R : Type*} [CommRing R]
       (g2 ^ 2 + gY ^ 2) * (W3 ^ 2 + B ^ 2) := by
   exact ⟨by ring, by ring⟩
 
-/-- `Ring.inverse x = y` as soon as `x * y = 1`. -/
-private theorem ringInverse_eq_of_mul_eq_one {K : Type*} [CommRing K] {x y : K}
-    (h : x * y = 1) : Ring.inverse x = y := by
-  have hu : IsUnit x := isUnit_of_mul_eq_one x y h
-  calc Ring.inverse x = Ring.inverse x * (x * y) := by rw [h, mul_one]
-    _ = (Ring.inverse x * x) * y := by ring
-    _ = y := by rw [Ring.inverse_mul_cancel x hu, one_mul]
-
 /-- **Tree-level custodial `M_W² / M_Z² = cos²θ_W` and `1 / e² = 1 / g₂² + 1 / g_Y²` identities:**
 With `mW_sq = g2² vSq / 4`, `mZ_sq = (g2² + gY²) vSq / 4`, `cosSq = g2² / (g2² + gY²)`,
 `sinSq = gY² / (g2² + gY²)`, and `eSq = g2² gY² / (g2² + gY²)`, over any commutative ring in which
@@ -347,7 +340,7 @@ theorem ew_tree_weinberg_cos_sin_identities {K : Type*} [CommRing K]
   refine ⟨?_, ?_, ?_⟩
   · have hZ : Ring.inverse ((g2 ^ 2 + gY ^ 2) * vSq * Ring.inverse 4) =
         4 * Ring.inverse vSq * Ring.inverse (g2 ^ 2 + gY ^ 2) := by
-      apply ringInverse_eq_of_mul_eq_one
+      apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
       linear_combination (4 * Ring.inverse 4 * vSq * Ring.inverse vSq) * eS +
         (4 * Ring.inverse 4) * ev + e4
     rw [hZ]
@@ -356,7 +349,7 @@ theorem ew_tree_weinberg_cos_sin_identities {K : Type*} [CommRing K]
   · linear_combination eS
   · have hE : Ring.inverse (g2 ^ 2 * gY ^ 2 * Ring.inverse (g2 ^ 2 + gY ^ 2)) =
         (g2 ^ 2 + gY ^ 2) * Ring.inverse (g2 ^ 2) * Ring.inverse (gY ^ 2) := by
-      apply ringInverse_eq_of_mul_eq_one
+      apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
       linear_combination (g2 ^ 2 * Ring.inverse (g2 ^ 2) * gY ^ 2 * Ring.inverse (gY ^ 2)) * eS +
         (gY ^ 2 * Ring.inverse (gY ^ 2)) * eg + eY
     rw [hE]
@@ -715,7 +708,7 @@ theorem sm_twoLoop_matrix_three_gen :
     smTwoLoopBeta (3 : K) 1 2 0 = 11 * ⅟(2 : K) * ⅟(5 : K) ∧
     smTwoLoopBeta (3 : K) 1 2 1 = 9 * ⅟(2 : K) ∧
     smTwoLoopBeta (3 : K) 1 2 2 = -26 := by
-  dsimp only [smTwoLoopBeta, smTwoLoopTerm, smC2Adjoint, smKron, smQL, smURc, smDRc, smLL, smERc,
+  simp only [smTwoLoopBeta, smTwoLoopTerm, smC2Adjoint, smKron, smQL, smURc, smDRc, smLL, smERc,
     smHiggs, multipletS2, multipletC2, s2U1, s2SU2, s2SU3, c2U1]
   have e2 : (2 : K) * ⅟(2 : K) = 1 := mul_invOf_self _
   have e3 : (3 : K) * ⅟(3 : K) = 1 := mul_invOf_self _

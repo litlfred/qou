@@ -15,7 +15,7 @@
   "title": "Categorical exterior-unit $\\mathrm{SU}_q(2)$ trace pin, cubic Gelfand--Kirillov growth of the matrix-coefficient aether coend, and scale-chart separation of Convention U-1 from $E_0$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
-    "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality",
+    "papers/quantum-observable-universe/blocks/thm-channel-ranks",
     "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth",
     "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two",
     "papers/quantum-observable-universe/blocks/thm-aether-as-observer-colimit"

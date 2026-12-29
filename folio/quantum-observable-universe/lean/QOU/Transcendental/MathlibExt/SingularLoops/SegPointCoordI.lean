@@ -22,6 +22,6 @@ theorem segPoint_coordI (t : simplex.{u} 1) : segPoint (coordI 0 t) = t := hom_e
   have h := coord_one_dim t
   fin_cases i
   · rfl
-  · exact Subtype.ext (sub_eq_iff_eq_add'.mpr h.symm)
+  · exact sub_eq_iff_eq_add'.mpr h.symm
 
 end TopCat

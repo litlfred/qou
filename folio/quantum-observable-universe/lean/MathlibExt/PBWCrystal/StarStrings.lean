@@ -530,7 +530,7 @@ theorem strings {S : Subring K} (hS : AtZero S p) : ∃ f e, Strings p (G p h) (
   refine exists_strings_of_nil (isUnit_qInt hS) comm fun x => ⟨((b h).repr x).support.sup (fun y => y.1.1 + y.1.2) + 1, ?_⟩
   refine (data hS).E_nil _ x fun c hc => ?_
   have := Finset.le_sup (f := fun y : J h => y.1.1 + y.1.2) (Finsupp.mem_support_iff.2 hc)
-  simp only at this; omega
+  omega
 
 end Two
 

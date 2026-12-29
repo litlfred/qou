@@ -8,7 +8,7 @@ export default definition({
     "aeon", "jet-horizon", "affine-chart",
     "light-cone", "cyclic-cosmology",
   ],
-  lean: { ref: "qou:QOU.Aeon",
+  lean: { ref: "qou:QOU.AeonInheritance.Aeon",
     validation: "leanok",
   },
   uses: [

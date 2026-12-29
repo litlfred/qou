@@ -1,6 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.LinearAlgebra.BilinearForm.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Basic
+import Mathlib.LinearAlgebra.TensorProduct.Map
 
 /-!
 # The canonical tensor of a bilinear form

@@ -1,6 +1,9 @@
 import QOU.Transcendental.MassTheory.KZMonodromyTowerInstance
 import BraidKnotOctonion.JimboImageTowerPermShadow
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # A KZ monodromy tower with a classical shadow: the coupling as a variable
 

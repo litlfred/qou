@@ -26,7 +26,7 @@ lemma pt_injective {a b : Fin 3 → ℝ} (hne : a ≠ b) {τ τ' : ℝ} (e : pt 
   have h1 : (τ - τ') • (b - a) = 0 := by
     have : (τ - τ') • (b - a) = pt a b τ - pt a b τ' := by unfold pt; module
     rw [this, e, sub_self]
-  exact sub_eq_zero.1 ((smul_eq_zero.1 h1).resolve_right (sub_ne_zero.2 hne.symm))
+  exact sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero h1).resolve_right (sub_ne_zero.2 hne.symm))
 
 /-- After the insertion of a vertex of the refinement, it is still a refinement. -/
 lemma SubdividedBy.insert_step (h : SubdividedBy L K) {M : PolygonalLink ℝ (Fin 3 → ℝ)}
@@ -134,9 +134,9 @@ lemma edge_eq_of_mem {e f : (Fin 3 → ℝ) × (Fin 3 → ℝ)} (he : e ∈ L.de
       apply he'
       rcases hx' with h | h
       · have : (1 / 2 : ℝ) • (e.2 - e.1) = 0 := by rw [h] at hx; rw [← sub_eq_zero.2 hx.symm]; module
-        exact (sub_eq_zero.1 ((smul_eq_zero.1 this).resolve_left (by norm_num))).symm
+        exact (sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero this).resolve_left (by norm_num))).symm
       · have : (1 / 2 : ℝ) • (e.1 - e.2) = 0 := by rw [h] at hx; rw [← sub_eq_zero.2 hx.symm]; module
-        exact sub_eq_zero.1 ((smul_eq_zero.1 this).resolve_left (by norm_num))
+        exact sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero this).resolve_left (by norm_num))
     rcases dedges_meet he hf hne hs hs' with ⟨h, -⟩ | ⟨h, -⟩
     exacts [mid rfl (Or.inr h), mid rfl (Or.inl h)]
   · exact he' g'.symm

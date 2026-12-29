@@ -12,7 +12,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-26",
-      body: "KG backfill, bean `qou-gr5j`. Lean, sorry-free, over any field: `CompactQuantumMetrics/OqSU2TwistedDerivations.lean` (`twistedDerivation_rels`, `epsSubChar_twisted`, `twistedDerivation_ext`, `twistedDerivation_cartan_unique`; at the pivotal twist `epsSubChar_pivotal_alpha`).",
+      body: "KG backfill, bean `qou-gr5j`. Lean, sorry-free, over any commutative ring: `CompactQuantumMetrics/OqSU2TwistedDerivations.lean` (`twistedDerivation_rels`, `epsSubChar_twisted`, `twistedDerivation_ext`, `twistedDerivation_cartan_unique`; at the pivotal twist `epsSubChar_pivotal_alpha`).",
     },
   ],
 });

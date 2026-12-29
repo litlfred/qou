@@ -4,6 +4,9 @@ Copyright (c) 2026 litlfred. All rights reserved.
 import BraidKnotOctonion.OS.Ribbon
 import MathlibExt.AnnulusOneStrand
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -263,7 +266,7 @@ theorem keeps_incl (hS : (β_ 𝐄 𝐄).hom = OSCat.gen .S) (hT : (β_ 𝐅 �
 
 /-- turning the outer strand -/
 theorem keeps_turn (a : (⟨𝐄⟩ : 𝐇) ⟶ ⟨𝐄⟩)
-    (ha : ((𝟙_ 𝐇 ◁ a : 𝟙_ 𝐇 ⊗ ⟨𝐄⟩ ⟶ _) : End (Strand.U (⟨𝐄⟩ : 𝐇) 1)) ∈ H.strand.tower.P 1)
+    (ha : (End.of (𝟙_ 𝐇 ◁ a : 𝟙_ 𝐇 ⊗ ⟨𝐄⟩ ⟶ _) : End (Strand.U (⟨𝐄⟩ : 𝐇) 1)) ∈ H.strand.tower.P 1)
     (z : Word) : Keeps H (X := ⟨𝐄 ⊗ ⟨z⟩⟩) (Y := ⟨𝐄 ⊗ ⟨z⟩⟩) (a ▷ (⟨⟨z⟩⟩ : 𝐇)) := by
   intro n f hf
   have h1 : (⟨𝐄⟩ : 𝐇) ◁ (J (R := R) ⟨⟨z⟩⟩).hom ≫ a ▷ (⟨⟨z⟩⟩ : 𝐇) ≫ (⟨𝐄⟩ : 𝐇) ◁ (J (R := R) ⟨⟨z⟩⟩).inv =
@@ -350,7 +353,7 @@ theorem keeps_all (hd : ∀ w : Word, Σ' v : Word, ExactPairing (⟨w⟩ : OSCa
 /-- every element of the algebra lies in the affine algebra on one strand -/
 theorem mem_affine (hd : ∀ w : Word, Σ' v : Word, ExactPairing (⟨w⟩ : OSCat q qi t δ) ⟨v⟩)
     (x : (⟨𝐄⟩ : 𝐇) ⟶ ⟨𝐄⟩) :
-    ((𝟙_ 𝐇 ◁ x : 𝟙_ 𝐇 ⊗ ⟨𝐄⟩ ⟶ _) : End (Strand.U (⟨𝐄⟩ : 𝐇) 1)) ∈ H.strand.tower.P 1 := by
+    (End.of (𝟙_ 𝐇 ◁ x : 𝟙_ 𝐇 ⊗ ⟨𝐄⟩ ⟶ _) : End (Strand.U (⟨𝐄⟩ : 𝐇) 1)) ∈ H.strand.tower.P 1 := by
   have h0 : Strand.Q H.moves [true] 1 0 (𝟙_ 𝐇 ◁ (ρ_ (⟨𝐄⟩ : 𝐇)).inv) := by
     have : ((𝟙_ 𝐇 ◁ (ρ_ (⟨𝐄⟩ : 𝐇)).inv) ≫ (α_ (𝟙_ 𝐇) ⟨𝐄⟩ (𝟙_ 𝐇)).inv) ≫ (ρ_ (𝟙_ 𝐇 ⊗ ⟨𝐄⟩)).hom = 𝟙 _ := by
       simp
@@ -365,19 +368,43 @@ theorem mem_affine (hd : ∀ w : Word, Σ' v : Word, ExactPairing (⟨w⟩ : OSC
     exact squeeze _ _ _ h1 h2
   exact Strand.InP.self (Eq.mp (congrArg (H.strand.InP 1 1) e) h)
 
+/-- every element of the skein of the annulus lies in the algebra of the closed turns -/
+theorem mem_zero (hd : ∀ w : Word, Σ' v : Word, ExactPairing (⟨w⟩ : OSCat q qi t δ) ⟨v⟩)
+    (x : 𝟙_ 𝐇 ⟶ 𝟙_ 𝐇) : (End.of x : End (Strand.U (⟨𝐄⟩ : 𝐇) 0)) ∈ H.strand.tower.P 0 := by
+  have h0 : Strand.Q H.moves [] 0 0 (ρ_ (𝟙_ 𝐇)).inv :=
+    Eq.mpr (congrArg (H.strand.InP 0 0) (Iso.inv_hom_id (ρ_ (𝟙_ 𝐇)))) (.mk (one_mem _))
+  have h := keeps_all hS hT hd x 0 _ h0
+  have h1 : (J (R := R) (𝟙_ 𝐇)).hom = 𝟙 _ := rfl
+  have h2 : (J (R := R) (𝟙_ 𝐇)).inv = 𝟙 _ := rfl
+  have e : ((ρ_ (𝟙_ 𝐇)).inv ≫ 𝟙_ 𝐇 ◁ ((J (R := R) (𝟙_ 𝐇)).hom ≫ x ≫ (J (R := R) (𝟙_ 𝐇)).inv)) ≫
+      (ρ_ (𝟙_ 𝐇)).hom = x := by
+    rw [h1, h2]
+    exact (congrArg (fun f => ((ρ_ (𝟙_ 𝐇)).inv ≫ 𝟙_ 𝐇 ◁ f) ≫ (ρ_ (𝟙_ 𝐇)).hom)
+      ((Category.id_comp _).trans (Category.comp_id x))).trans (by
+        rw [Category.assoc, ← unitors_equal, leftUnitor_naturality, ← unitors_inv_equal, Iso.inv_hom_id_assoc])
+  exact Strand.InP.self (Eq.mp (congrArg (H.strand.InP 0 0) e) h)
+
 end
 
 end Annulus
 
-open Annulus in
-/-- **Morton 2001, Theorem 4.1: the algebra `𝒜` is commutative.** -/
-theorem morton_annulus_comm (hg : Good q qi t ti δ)
-    (x y : End (⟨OSCat.E q qi t δ⟩ : _root_.MathlibExt.HTr R (OSCat q qi t δ))) : x * y = y * x := by
+section Good
+
+variable (hg : Good q qi t ti δ)
+
+/-- the pairing of the two strands in the other order -/
+@[reducible] def pairEF : ExactPairing (OSCat.E q qi t δ) (OSCat.F q qi t δ) :=
   letI := Letters.braided hg
-  letI : ExactPairing (OSCat.E q qi t δ) (OSCat.F q qi t δ) :=
-    @exactPairing_swap _ _ _ (reverseBraiding (OSCat q qi t δ)) (OSCat.F q qi t δ) (OSCat.E q qi t δ) _
+  @exactPairing_swap _ _ _ (reverseBraiding (OSCat q qi t δ)) (OSCat.F q qi t δ) (OSCat.E q qi t δ) _
+
+/-- the strand in the annulus -/
+def annulusStrand :
+    letI := Letters.braided hg
+    letI := pairEF hg
+    AnnulusStrand R (OSCat.E q qi t δ) (OSCat.F q qi t δ) :=
+  letI := Letters.braided hg
+  letI := pairEF hg
   have hS : (β_ (OSCat.E q qi t δ) (OSCat.E q qi t δ)).hom = OSCat.gen .S := Letters.br_EE hg
-  have hT : (β_ (OSCat.F q qi t δ) (OSCat.E q qi t δ)).hom = OSCat.gen .T := Letters.br_FE hg
   have quad : (β_ (OSCat.E q qi t δ) (OSCat.E q qi t δ)).hom =
       (β_ (OSCat.E q qi t δ) (OSCat.E q qi t δ)).inv + (q - qi) • 𝟙 _ := by
     have e : (β_ (OSCat.E q qi t δ) (OSCat.E q qi t δ)) = Letters.SIso hg := Iso.ext hS
@@ -397,16 +424,41 @@ theorem morton_annulus_comm (hg : Good q qi t ti δ)
     conv_rhs => rw [← h3]
     rw [Linear.comp_smul, smul_smul, Iso.inv_hom_id_assoc,
       show ti * ti * (t * t) = 1 by linear_combination (t * ti + 1) * hg.ht, one_smul]
-  have H : AnnulusStrand R (OSCat.E q qi t δ) (OSCat.F q qi t δ) :=
-    { z := q - qi
-      θ := ti * ti
-      quad := quad
-      coev := rfl
-      ev := rfl
-      curl := curl }
-  have hd : ∀ w : Word, Σ' v : Word, ExactPairing (⟨w⟩ : OSCat q qi t δ) ⟨v⟩ :=
-    fun w => ⟨_, Letters.pairW hg w⟩
-  exact H.comm y x (mem_affine hS hT hd y) (mem_affine hS hT hd x)
+  { z := q - qi
+    θ := ti * ti
+    quad := quad
+    coev := rfl
+    ev := rfl
+    curl := curl }
+
+/-- every word has a dual word -/
+def dualW (w : Word) : Σ' v : Word, ExactPairing (⟨w⟩ : OSCat q qi t δ) ⟨v⟩ :=
+  ⟨_, Letters.pairW hg w⟩
+
+include hg in
+/-- **Morton 2001, Theorem 4.1: the algebra `𝒜` is commutative.**
+
+Cited result: arxiv-math-0102098v1#theorem:4.1 -/
+theorem morton_annulus_comm
+    (x y : End (⟨OSCat.E q qi t δ⟩ : _root_.MathlibExt.HTr R (OSCat q qi t δ))) : x * y = y * x := by
+  letI := Letters.braided hg
+  letI := pairEF hg
+  exact End.ext ((annulusStrand hg).comm y.asHom x.asHom
+    (Annulus.mem_affine (Letters.br_EE hg) (Letters.br_FE hg) (dualW hg) y.asHom)
+    (Annulus.mem_affine (Letters.br_EE hg) (Letters.br_FE hg) (dualW hg) x.asHom))
+
+/-- **The skein of the annulus is generated by the closed turns** of one strand. -/
+theorem annulus_mem_zero :
+    letI := Letters.braided hg
+    letI := pairEF hg
+    ∀ x : 𝟙_ (_root_.MathlibExt.HTr R (OSCat q qi t δ)) ⟶ 𝟙_ (_root_.MathlibExt.HTr R (OSCat q qi t δ)),
+      (End.of x : End (Strand.U (⟨OSCat.E q qi t δ⟩ : _root_.MathlibExt.HTr R (OSCat q qi t δ)) 0)) ∈
+        (annulusStrand hg).strand.tower.P 0 := by
+  letI := Letters.braided hg
+  letI := pairEF hg
+  exact Annulus.mem_zero (Letters.br_EE hg) (Letters.br_FE hg) (dualW hg)
+
+end Good
 
 end
 

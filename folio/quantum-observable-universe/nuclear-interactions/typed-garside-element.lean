@@ -12,14 +12,10 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Tactic
+import QOU.MassTheory.TransferMatrix
 
 namespace QOU.Archimedean
 
-/-- Nucleon type: proton or neutron. -/
-inductive NucleonType where
-  | proton : NucleonType
-  | neutron : NucleonType
-  deriving DecidableEq, Repr
 
 /-- Typed crossing coefficient d(f_i, f_j) for the Hecke algebra.
     pp → 0, nn → -h, pn/np → -h/2 where h = q - q⁻¹. -/
@@ -99,11 +95,14 @@ theorem pure_proton_garside_is_standard (q : ℝ) :
   unfold typedCrossingCoeff
   rfl
 
-/-- Top-level Prop alias matching the manifest `lean.ref`
-    `qou:QOU.Archimedean.TypedGarsideElement`. The named claim is the
+/-- The claim this file proves, as one `Prop`. It used to be named
+    `TypedGarsideElement`, the same full name as the library structure in
+    `QOU/MassTheory/TypedGarsideElement.lean`, and so it shadowed it for the block's `lean.ref`. Renamed
+    2026-12-27 (owner ruling "One definition, best form wins"); the block now
+    resolves to the library structure. The named claim is the
     pure-proton collapse: the `pp` typed crossing coefficient vanishes. -/
 -- Ref: [leitner2026] Definition def:typed-garside-element
-def TypedGarsideElement : Prop :=
+def pureProtonCollapseClaim : Prop :=
   ∀ q : ℝ, typedCrossingCoeff q .proton .proton = 0
 
 end QOU.Archimedean

@@ -35,9 +35,8 @@ the volume conjecture.
 `QOU/Transcendental/BraidKnotOctonion/WhiteheadLemma1DerivedKashaev.lean`, shows that the trace
 side tends to `whiteheadLinkKashaev N` as `σ` approaches any square root of `e^{πi/N}`.
 
-**What is not formalised.** That the quantum trace of the composed tangle operators is the
-coloured Jones polynomial of the closed link is the Reshetikhin–Turaev functor applied to van
-der Veen's tangle decomposition of `W_{a,b,c,d}`; it is not proved here.
+**The link.** That the quantum trace of the composed tangle operators is the coloured Jones
+polynomial of the diagram of `W_{a,b,c,d}` is proved in `WhiteheadChainLink`.
 
 -- Ref: [vanderveen2008] van der Veen, AGT 8 (2008) 603–624, Lemma 1 and its proof
 -/

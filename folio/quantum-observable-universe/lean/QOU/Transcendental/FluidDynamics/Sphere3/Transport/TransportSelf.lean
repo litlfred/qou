@@ -7,7 +7,7 @@ Part of `QOU.Transcendental.FluidDynamics.Sphere3.Transport`.
 
 Archimedean step: T3 `transport_self`
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in
 --   hyperbolic 3-space*.
 -/
 
@@ -21,7 +21,9 @@ local notation "⟪" x ", " y "⟫" => inner ℝ x y
 
 theorem transport_self (x : S3) : transport x x = LinearIsometryEquiv.refl ℝ T3 := by
   have h : x.v ≠ -x.v := fun h => by
-    have h1 : x.v = 0 := (self_eq_neg ℝ E4).1 h
+    have h1 : x.v = 0 := by
+      rw [← sub_eq_zero, sub_neg_eq_add, ← two_smul ℝ] at h
+      exact (smul_eq_zero.mp h).resolve_left two_ne_zero
     have := x.norm_v
     rw [h1, norm_zero] at this; exact zero_ne_one this
   ext1 a

@@ -580,9 +580,9 @@ theorem aPolynomial_eq_zero_iff (hK : IsField K) (p : ℤ) (l : K) (m : Kˣ) (hm
       TwistRel p (f (merA p)) (f (merB p)) := by
     intro Γ _ f
     refine TwistRel.map f ?_
-    have h := PresentedGroup.one_of_mem (rels := ({FreeGroup.of 0 *
+    have h := PresentedGroup.one_of_mem (rels := ({(FreeGroup.of 0 *
       wordW (FreeGroup.of 0) (FreeGroup.of 1) ^ (-p)
-        * (wordW (FreeGroup.of 0) (FreeGroup.of 1) ^ (-p) * FreeGroup.of 1)⁻¹} :
+        * (wordW (FreeGroup.of 0) (FreeGroup.of 1) ^ (-p) * FreeGroup.of 1)⁻¹)} :
           Set (FreeGroup (Fin 2)))) rfl
     rw [map_mul, map_inv, mul_inv_eq_one] at h
     simpa [TwistRel, map_wordW, merA, merB, PresentedGroup.of] using h
@@ -676,7 +676,7 @@ theorem aPolynomial_eq_zero_iff (hK : IsField K) (p : ℤ) (l : K) (m : Kˣ) (hm
         mul_inv_cancel, LinearEquiv.coe_one, id, map_smul, he, map_smul, hlam] at h4
       have h5 : (c * (l - l')) • v = 0 := by
         rw [mul_sub, sub_smul, mul_smul, mul_smul, h4, smul_comm, sub_self]
-      rcases smul_eq_zero.1 h5 with h | h
+      rcases eq_zero_or_eq_zero_of_smul_eq_zero h5 with h | h
       · rcases mul_eq_zero.1 h with h | h
         · exact absurd h hc
         · exact (sub_eq_zero.1 h).symm

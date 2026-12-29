@@ -31,7 +31,7 @@
     "green-function",
     "ring-level"
   ],
-  "leanRef": "qou:MathlibExt.DiracPropagator.oddPropagator_two_sided",
+  "leanRef": "qou:MathlibExt.DiracPropagator.dirac_propagator",
   "text": "dirac-propagator.md",
   "provenance": "authored"
 }

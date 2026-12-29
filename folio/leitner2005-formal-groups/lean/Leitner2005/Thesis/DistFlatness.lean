@@ -290,7 +290,7 @@ words. -/
 theorem affine_blam_not_flat : ¬ Module.Flat (PowerSeries R) (BLam (affine (R := R)) p) := by
   classical
   intro h
-  have h5 := ((blam_flat_tfae p (affine_isOneGeometric (R := R)) conv_mulAdd_comm).out 3 4).mp h
+  have h5 := ((blam_flat_tfae p (affine_isOneGeometric (R := R)) conv_mulAdd_comm).out 4 5).mp h
   refine affine_torsion_not_mem (R := R) p ⟨0, ?_⟩
   rw [smul_zero]
   exact h5 _ (affine_torsion p)
@@ -304,7 +304,7 @@ theorem affine_isGS_and_not_isGS [DecidableEq R] [DecidableEq (PowerSeries R)] :
         (famData (PowerSeries R) (affine (R := R)) p PowerSeries.X).ord
         (famData (PowerSeries R) (affine (R := R)) p PowerSeries.X).sys :=
   ⟨(dist_presentation affine p).2.1, fun h => affine_blam_not_flat (R := R) p
-    (((blam_flat_tfae p (affine_isOneGeometric (R := R)) conv_mulAdd_comm).out 0 3).mp h)⟩
+    (((blam_flat_tfae p (affine_isOneGeometric (R := R)) conv_mulAdd_comm).out 1 4).mp h)⟩
 
 end Affine
 

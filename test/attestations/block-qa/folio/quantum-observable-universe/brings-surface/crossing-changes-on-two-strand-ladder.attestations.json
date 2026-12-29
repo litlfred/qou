@@ -55,6 +55,22 @@
         },
         "reviewed_tree": "a0c7b498ecd3e185fd3bc1d56f99b1c4bf837f8f",
         "evidence": "Item 1 = torusLinkBraid_unknots_in_g_steps and torusKnotBraid_unknots_in_g_steps; item 2 = torusLinkBraid_exact_minimum_steps. Statement and proof unchanged since the independent review; only the scope note changed, to cite crossingChanges_reach_unlinkWord and its iff form."
+      },
+      {
+        "field_hash": {
+          "md": "85eb523ffeab",
+          "ts": "575df0ec08b1",
+          "lean": "f7623875d104",
+          "lean_statement": "8680a15db3f2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e99540b4640a211e617ff50f2c31da4410bc376f",
+        "evidence": "The Lean reference names one theorem that states every part of the page; page, proof and Lean compared part by part"
       }
     ]
   }

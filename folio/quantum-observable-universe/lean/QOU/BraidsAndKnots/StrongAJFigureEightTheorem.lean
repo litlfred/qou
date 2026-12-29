@@ -46,14 +46,15 @@ variable [IsDomain k]
 
 theorem cA_ne (a b : k) (n : ℤ) : cA k ≠ C a * T n + C b * T (-n) := by
   intro h
-  have e (c : k) (n m : ℤ) : (C c * T n : k[T;T⁻¹]) m = if n = m then c else 0 := by
-    rw [← single_eq_C_mul_T]; exact Finsupp.single_apply
-  have h2 (m : ℤ) : (2 : k[T;T⁻¹]) m = if 0 = m then 2 else 0 := by
+  have e (c : k) (n m : ℤ) : (C c * T n : k[T;T⁻¹]).coeff m = if n = m then c else 0 := by
+    rw [← single_eq_C_mul_T, AddMonoidAlgebra.coeff_single]; exact Finsupp.single_apply
+  have h2 (m : ℤ) : (2 : k[T;T⁻¹]).coeff m = if 0 = m then 2 else 0 := by
     rw [← map_ofNat C 2, ← mul_one (C _), ← T_zero, e]
-  have key (m : ℤ) := congrArg (fun f : k[T;T⁻¹] => f m) h
+  have key (m : ℤ) := congrArg (fun f : k[T;T⁻¹] => f.coeff m) h
   have h4 := key 4
   have h5 := key 2
   simp only [cA] at h4 h5
+  simp only [AddMonoidAlgebra.coeff_sub, AddMonoidAlgebra.coeff_add] at h4 h5
   erw [Finsupp.sub_apply, Finsupp.sub_apply, Finsupp.sub_apply, Finsupp.add_apply, Finsupp.add_apply,
     T_apply, T_apply, T_apply, T_apply, h2, e, e] at h4 h5
   norm_num at h4 h5
@@ -64,8 +65,8 @@ theorem cA_ne (a b : k) (n : ℤ) : cA k ≠ C a * T n + C b * T (-n) := by
 theorem epsM_h₀_ne_zero : epsM (h₀ k) ≠ 0 := by
   intro h
   rw [epsM_h₀] at h
-  have := congrArg (fun f : k[T;T⁻¹] => f 5) h
-  simp only [two_mul] at this
+  have := congrArg (fun f : k[T;T⁻¹] => f.coeff 5) h
+  simp only [two_mul, AddMonoidAlgebra.coeff_sub, AddMonoidAlgebra.coeff_add] at this
   erw [Finsupp.sub_apply, Finsupp.add_apply, Finsupp.add_apply, Finsupp.add_apply, Finsupp.add_apply,
     Finsupp.add_apply, T_apply, T_apply, T_apply, T_apply, T_apply, T_apply] at this
   simp at this
@@ -88,8 +89,8 @@ theorem independent_jones {α β γ : Coef k} (N₁ : ℕ)
     have h1 : (T 1 + T 0 : Rt k) = 0 := by
       have := congrArg (eval₂ (RingHom.id (Rt k)) 1) h
       rwa [eval₂_C, map_zero, RingHom.id_apply, ← T_zero] at this
-    have h2 := congrArg (fun f : Rt k => f 1) h1
-    simp only at h2
+    have h2 := congrArg (fun f : Rt k => f.coeff 1) h1
+    simp only [AddMonoidAlgebra.coeff_add] at h2
     erw [Finsupp.add_apply, T_apply, T_apply] at h2
     simp at h2
   exact ShiftRecurrence.independent (σ := σ) (ε := epsM) (π := C (T 1 + 1))

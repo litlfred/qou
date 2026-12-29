@@ -17,7 +17,7 @@ export default definition({
     "normal-form",
     "staircase",
   ],
-  lean: { ref: "qou:QOU.MassTheory.TypedGarsideElement",
+  lean: { ref: "qou:QOU.Archimedean.TypedGarsideElement",
     validation: "leanok",
   },
   uses: [

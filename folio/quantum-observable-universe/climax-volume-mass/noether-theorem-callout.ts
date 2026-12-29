@@ -18,6 +18,7 @@ export default remark({
     "gauge",
   ],
   uses: [
+    "def:categorical-time",
     "prop:variational-equations",
     "def:q-energy",
     "def:categorical-q-reeb-flow",

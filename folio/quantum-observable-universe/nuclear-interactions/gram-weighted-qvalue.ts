@@ -17,7 +17,7 @@ export default remark({
     "hecke-algebra",
     "adjoint-character",
   ],
-  lean: { ref: "qou:QOU.MassTheory.gram_weighted_qvalue",
+  lean: { ref: "qou:QOU.Archimedean.gram_weighted_qvalue",
     validation: "leanok",
   },
   uses: ["def:typed-garside-element", "prop:frobenius-gram-matrix", "def:transfer-matrix-operator"],

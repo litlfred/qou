@@ -2,6 +2,7 @@ import Mathlib.Algebra.Algebra.Spectrum.Quasispectrum
 import Mathlib.RingTheory.Nilpotent.Basic
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.LinearCombination
+import MathlibExt.QStep
 
 /-!
 # Stage `T2`: axioms of a quantum universe at jet order 0, 1, 2, 3 (scope (a), nothing wired)
@@ -23,6 +24,8 @@ No `sorry`.
 set_option autoImplicit false
 
 namespace QOU.PreTranscription.T2JetOrderAxioms
+
+open QStep (qIntSym)
 
 open Finset
 
@@ -64,17 +67,10 @@ section QInt
 
 variable {R : Type*} [CommRing R]
 
-/-- Quantum integer `[n] = ∑_{i<n} q^i q̄^{n-1-i}` (bar variable `q̄` kept separate). -/
-def qint (q qi : R) (n : ℕ) : R := ∑ i ∈ range n, q ^ i * qi ^ (n - 1 - i)
-
 /-- Bar-evenness: `[n]` is symmetric under swapping `q` and `q̄`. -/
-theorem qint_symm (q qi : R) (n : ℕ) : qint q qi n = qint qi q n := by
-  unfold qint
-  rw [← Finset.sum_range_reflect]
-  refine Finset.sum_congr rfl fun i hi => ?_
-  have hi' : i < n := Finset.mem_range.mp hi
-  have : n - 1 - (n - 1 - i) = i := by omega
-  rw [this, mul_comm]
+theorem qint_symm (q qi : R) (n : ℕ) : qIntSym q qi n = qIntSym qi q n := by
+  simp only [qIntSym]
+  exact geom_sum₂_comm q qi n
 
 variable (x a b : R)
 
@@ -88,16 +84,16 @@ theorem E_mul_Ei (hx : x ^ 4 = 0) (h2 : 2 * a = 1) : E x a b * Ei x a b = 1 := b
   linear_combination x ^ 2 * h2 + (a ^ 2 - 2 * b - b ^ 2 * x ^ 2) * hx
 
 /-- `[2] = 2 + ħ²` through order 3 (orders 1 and 3 vanish). -/
-theorem qint_two_jet (h2 : 2 * a = 1) : qint (E x a b) (Ei x a b) 2 = 2 + x ^ 2 := by
-  unfold qint E Ei
+theorem qint_two_jet (h2 : 2 * a = 1) : qIntSym (E x a b) (Ei x a b) 2 = 2 + x ^ 2 := by
+  unfold qIntSym E Ei
   simp [Finset.sum_range_succ]
   linear_combination x ^ 2 * h2
 
 /-- `[3] = 3 + 4ħ²` through order 3 (orders 1 and 3 vanish; `(27-3)/6 = 4`). -/
 theorem qint_three_jet (hx : x ^ 4 = 0) (h2 : 2 * a = 1) :
-    qint (E x a b) (Ei x a b) 3 = 3 + 4 * x ^ 2 := by
+    qIntSym (E x a b) (Ei x a b) 3 = 3 + 4 * x ^ 2 := by
   have hp := E_mul_Ei x a b hx h2
-  unfold qint
+  unfold qIntSym
   simp [Finset.sum_range_succ]
   unfold E Ei at *
   linear_combination hp + 2 * x ^ 2 * h2 + (4 * b + 2 * a ^ 2 + 2 * b ^ 2 * x ^ 2) * hx

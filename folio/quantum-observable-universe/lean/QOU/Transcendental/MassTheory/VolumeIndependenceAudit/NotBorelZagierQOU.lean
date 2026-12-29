@@ -45,5 +45,15 @@ def VolumeTripleAlgebraicallyIndependent : Prop :=
     AlgebraicIndependent ℚ
       ![2 * Cl_2 (Real.pi / 3), 3 * BlochWigner_lob z, 8 * catalan_G]
 
+/-- **Tower-noncollapse → independence — typeclass.**
+
+    Conjectural Nesterenko-type bridge: any Yekutieli lifting
+    condition implies algebraic independence of hyperbolic volumes.
+    Bound to a specific Yekutieli witness so the conjectural
+    content is visible at the call site. -/
+class TowerNoncollapseImpliesIndependence
+    (_ylc : QOU.Torsion.YekutieliLiftingCondition ℝ) : Prop where
+  /-- The independence witness produced by the bridge. -/
+  independence : VolumeTripleAlgebraicallyIndependent
 
 end QOU.Archimedean

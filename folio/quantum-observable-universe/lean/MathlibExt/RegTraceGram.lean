@@ -21,12 +21,12 @@ condition**:
 > `H` is semisimple ⟸ the Gram matrix of the regular trace form has
 > nonzero determinant.
 
-For the Iwahori–Hecke algebra `H_n(q)` in its `T_w` basis that
-determinant is `[n]_q!` (up to a unit) — the Schur-element / Poincaré
-identity.  Supplying that value (which needs the `n!`-dim `T_w` basis,
-brick `qou-lrz1`) is the only remaining step to discharge
-`WenzlCriterion`; the packaging + the `nondegenerate ⇒ semisimple`
-direction are proven here, sorry-free.
+For the Iwahori–Hecke algebra `H_2(q)` the determinant is `[2]_q²`
+(`H2TraceForm`). In characteristic `p` the determinant vanishes as soon as `p`
+divides the degree of a block, so this route does not give Wenzl's criterion in
+every characteristic. The criterion is proved in
+`BraidKnotOctonion.HeckeSemisimpleCriterion`. The packaging and the
+`nondegenerate ⇒ semisimple` direction are proven here, sorry-free.
 -/
 
 namespace MathlibExt
@@ -51,12 +51,16 @@ variable {K A}
     (sorry-free).**  Restates the B3d keystone through `regTraceBilin`,
     so that Mathlib's `nondegenerate_iff_det_ne_zero` — applied to
     `regTraceBilin` — turns semisimplicity into a Gram-determinant
-    condition on any chosen basis. -/
+    condition on any chosen basis.
+
+    Port note (Mathlib 56a0058): `BilinForm.Nondegenerate` now means left- *and*
+    right-separating; the hypothesis used to be the left-separating condition alone, so it
+    is now spelled `SeparatingLeft` to keep the statement unchanged. -/
 theorem isSemisimpleRing_of_regTraceBilin_nondegenerate
     [IsArtinianRing K] [IsReduced K] [Module.Finite K A]
     (h : (regTraceBilin K A).Nondegenerate) : IsSemisimpleRing A :=
   isSemisimpleRing_of_regTraceForm_nondegenerate fun x hx =>
-    h x fun y => (regTraceBilin_apply x y).trans (hx y)
+    h.1 x fun y => (regTraceBilin_apply x y).trans (hx y)
 
 /-- **A Gram determinant that is not a zero divisor gives a nondegenerate form**, for any
     bilinear form over any commutative ring: `B(x, b_j) = 0` for all `j` says the coordinate
@@ -65,8 +69,22 @@ theorem isSemisimpleRing_of_regTraceBilin_nondegenerate
 theorem bilin_nondegenerate_of_det_mem_nonZeroDivisors {M : Type*} [AddCommGroup M] [Module K M]
     {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι K M) {B : LinearMap.BilinForm K M}
     (h : (BilinForm.toMatrix b B).det ∈ nonZeroDivisors K) : B.Nondegenerate := by
-  intro x hx
   let G := BilinForm.toMatrix b B
+  have hadj' : ∀ i k, ∑ j, G.adjugate i j * G j k = if i = k then G.det else 0 := fun i k =>
+    (congrFun₂ G.adjugate_mul i k).trans (by by_cases hik : i = k <;> simp [hik])
+  refine ⟨fun x hx => ?_, fun y hy => ?_⟩
+  swap
+  · have hv : ∀ i, ∑ j, G i j * b.repr y j = 0 := fun i => by
+      rw [← hy (b i)]
+      simpa only [G, BilinForm.toMatrix_apply, map_sum, map_smul, smul_eq_mul, mul_comm] using
+        congrArg (fun z => B (b i) z) (b.sum_repr y)
+    refine b.repr.injective (Finsupp.ext fun k => ?_)
+    rw [map_zero, Finsupp.zero_apply, ← mul_right_mem_nonZeroDivisors_eq_zero_iff h]
+    calc b.repr y k * G.det = ∑ j, (∑ i, G.adjugate k i * G i j) * b.repr y j := by
+          simp_rw [hadj']; simp [mul_comm]
+      _ = ∑ i, G.adjugate k i * ∑ j, G i j * b.repr y j := by
+          simp only [Finset.mul_sum, Finset.sum_mul, mul_assoc]; exact Finset.sum_comm
+      _ = 0 := by simp [hv]
   have hv : ∀ j, ∑ i, b.repr x i * G i j = 0 := fun j => by
     rw [← hx (b j)]
     simpa only [G, BilinForm.toMatrix_apply, map_sum, map_smul, LinearMap.sum_apply,

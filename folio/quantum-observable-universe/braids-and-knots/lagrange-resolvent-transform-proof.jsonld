@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-lagrange-resolvent-transform"
   ],
-  "leanRef": "qou:BraidKnotOctonion.lagrange_resolvent_transform",
+  "leanRef": "qou:QOU.BringsSurface.lagrange_resolvent_transform",
   "text": "lagrange-resolvent-transform-proof.md",
   "provenance": "authored"
 }

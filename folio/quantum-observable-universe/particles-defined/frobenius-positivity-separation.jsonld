@@ -25,7 +25,7 @@
     "frobenius-positivity",
     "idempotent"
   ],
-  "leanRef": "qou:QOU.ParticleInteractions.coordPos_imp_frobPos_iff_entriesNonneg",
+  "leanRef": "qou:QOU.ParticleInteractions.frobenius_positivity_separation",
   "text": "frobenius-positivity-separation.md",
   "provenance": "authored"
 }

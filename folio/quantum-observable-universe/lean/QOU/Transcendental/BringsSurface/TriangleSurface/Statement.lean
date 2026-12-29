@@ -70,7 +70,7 @@ def IsFundamentalSet (Λ : Subgroup SL(2, ℝ)) (D : Set ℍ) : Prop :=
 def IsEigenfunction (Λ : Subgroup SL(2, ℝ)) (l : ℝ) (f : ℍ → ℝ) : Prop :=
   f ≠ 0 ∧ (∀ g ∈ Λ, ∀ z, f (g • z) = f z) ∧
     ContDiffOn ℝ 2 (fun z : ℂ => f (ofComplex z)) {z | 0 < z.im} ∧
-    ∀ z : ℍ, -(z.im ^ 2) * InnerProductSpace.laplacian (fun w : ℂ => f (ofComplex w)) (z : ℂ) =
+    ∀ z : ℍ, -(z.im ^ 2) * Laplacian.laplacian (fun w : ℂ => f (ofComplex w)) (z : ℂ) =
       l * f z
 
 /-- `l` is **the first positive eigenvalue** `λ₁` of `Λ \ ℍ`. -/
@@ -85,6 +85,6 @@ def NoOneDimensionalRep : Prop :=
       ENNReal.ofReal (6 * Real.pi * r * (1 - 1 / p - 1 / q - 1 / r)) ≤ area D →
         ∀ l : ℝ, IsFirstEigenvalue Λ l →
           ¬ ∃ f, IsEigenfunction Λ l f ∧
-            ∀ g ∈ Λ.normalizer, ∃ c : ℝ, ∀ z, f (g • z) = c * f z
+            ∀ g ∈ Subgroup.normalizer (Λ : Set SL(2, ℝ)), ∃ c : ℝ, ∀ z, f (g • z) = c * f z
 
 end QOU.BringsSurface.TriangleSurface

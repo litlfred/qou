@@ -26,10 +26,12 @@ $$
 **Why this is a theorem and not a definition**
 
 Writing $\Delta_\lambda = (-1)^{n(\lambda)}\dim V_\lambda$ by itself asserts nothing — it names
-a product of a sign and a dimension. The content is that **neither factor is free**:
+a product of a sign and a dimension. The content is in how each factor is read:
 
-- the magnitude is forced as an **Euler characteristic**, an alternating sum over the graded
-  pieces, rather than being posited as the Wedderburn dimension;
+- the magnitude is the **Euler characteristic** of the graded object that places $V_\lambda$ in
+  the single degree $n(\lambda)$. That placement is an input: the a-function supplies the degree
+  $n(\lambda)$ but does not force the concentration, since a valuation and a total dimension do
+  not determine an Euler characteristic ([the degree-blindness remark](#rem:a-function-degree-blindness));
 - the sign is forced as a **geometric** invariant — the longest-element sign of the associated
   Weyl-group datum — rather than being posited as the jet-order parity.
 

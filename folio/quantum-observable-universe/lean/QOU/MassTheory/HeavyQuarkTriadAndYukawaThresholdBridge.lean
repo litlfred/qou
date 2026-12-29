@@ -42,29 +42,6 @@ private theorem pos_mul_cancel_left
   · exact heq
   · exact absurd h.symm (ne_of_lt (mul_lt_mul_of_pos_left hgt ha))
 
-/-- Constructive positivity of the right factor when `0 < a` and `0 < a * b`. -/
-private theorem pos_of_mul_pos_left
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_trichotomy b 0 with hneg | hzero | hpos
-  · have hmul : a * b < a * 0 := mul_lt_mul_of_pos_left hneg ha
-    rw [mul_zero] at hmul
-    exact absurd hab (not_lt_of_ge (le_of_lt hmul))
-  · rw [hzero, mul_zero] at hab
-    exact absurd hab (lt_irrefl 0)
-  · exact hpos
-
-/-- Constructive `a < b` from `0 < a`, `0 < b`, and `a^2 < b^2`. -/
-private theorem lt_of_sq_lt_sq_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hb : 0 < b) (hsq : a ^ 2 < b ^ 2) : a < b := by
-  have hsum : 0 < b + a := add_pos hb ha
-  have hfac : 0 < (b + a) * (b - a) := by
-    have heq : (b + a) * (b - a) = b ^ 2 - a ^ 2 := by ring
-    linarith
-  have hdiff : 0 < b - a := pos_of_mul_pos_left hsum hfac
-  linarith
-
 /-- Balanced quantum integer `[3]_q = q^2 + 1 + qi^2`. -/
 def qInt3 {R : Type*} [CommRing R] (q qi : R) : R := q ^ 2 + 1 + qi ^ 2
 
@@ -125,12 +102,12 @@ theorem heavy_quark_f11_c10_lift_and_h5_jm_lock
   have hq0 : 0 < q := by linarith
   have hqi_pos : 0 < qi := by
     have hmul : 0 < q * qi := by rw [hinv]; norm_num
-    exact pos_of_mul_pos_left hq0 hmul
+    exact pos_of_mul_pos_right hmul hq0.le
   have hqi_lt1 : qi < 1 := by
     have hmul : 0 < q * (1 - qi) := by
       have e : q * (1 - qi) = q - q * qi := by ring
       rw [e, hinv]; linarith
-    have hdiff := pos_of_mul_pos_left hq0 hmul
+    have hdiff := pos_of_mul_pos_right hmul hq0.le
     linarith
   have hh_pos : 0 < h := by dsimp only [h]; linarith
   have hh2_pos : 0 < h ^ 2 := by
@@ -208,7 +185,7 @@ theorem heavy_quark_f11_c10_lift_and_h5_jm_lock
       have e2 : c10Norm q qi * ymu ^ 2 * yt - 9 * ymu ^ 2 * yt =
           (c10Norm q qi - 9) * (ymu ^ 2 * yt) := by ring
       linarith
-    have hdiff := pos_of_mul_pos_left h9ytau2 hmul
+    have hdiff := pos_of_mul_pos_right hmul h9ytau2.le
     linarith
   exact ⟨⟨hq3_eq, hc10_eq, hc10_gt9⟩, ⟨hjm1, hjm12, hjm23, hjm_lock⟩, hcharm_lock, hcharm_lift⟩
 
@@ -252,13 +229,13 @@ theorem qcd_mass_anomalous_dimension_and_b_tau_amplification
   refine ⟨⟨fun h => ?_, fun h => ?_⟩, ⟨fun h => ?_, fun h => ?_⟩⟩
   · have hp : 0 < ms * (c10 * ms * mt - mb ^ 2) := by
       rw [← e1]; exact mul_pos hmb2 (by linarith)
-    linarith [pos_of_mul_pos_left hms hp]
+    linarith [pos_of_mul_pos_right hp hms.le]
   · have hp : 0 < mb ^ 2 * (mc - ms) := by rw [e1]; exact mul_pos hms (by linarith)
-    linarith [pos_of_mul_pos_left hmb2 hp]
+    linarith [pos_of_mul_pos_right hp hmb2.le]
   · have hp : 0 < mb ^ 2 * (mb - mc) := mul_pos hmb2 (by linarith)
     linarith
   · have hp : 0 < mb ^ 2 * (mb - mc) := by rw [e2]; linarith
-    linarith [pos_of_mul_pos_left hmb2 hp]
+    linarith [pos_of_mul_pos_right hp hmb2.le]
 
 end Pillar1_HeavyQuarkLocksAndQCDRG
 
@@ -325,7 +302,7 @@ theorem top_yukawa_jacobian_and_perturbative_ir_band
     have hmul : F * (uIR1 - uIR2) = u01 - u02 := by
       have e : F * (uIR1 - uIR2) = F * uIR1 - F * uIR2 := by ring
       rw [e, h1, h2]; ring
-    have hpos : 0 < uIR1 - uIR2 := pos_of_mul_pos_left hFpos (by rw [hmul]; linarith)
+    have hpos : 0 < uIR1 - uIR2 := pos_of_mul_pos_right (by rw [hmul]; linarith) hFpos.le
     have hlt : uIR1 - uIR2 < u01 - u02 := by
       have hp : 0 < (F - 1) * (uIR1 - uIR2) := mul_pos (by linarith) hpos
       have e : (u01 - u02) - (uIR1 - uIR2) = (F - 1) * (uIR1 - uIR2) := by
@@ -346,7 +323,7 @@ theorem top_yukawa_jacobian_and_perturbative_ir_band
     have hmul : 0 < v ^ 2 * (2 - yt ^ 2) := by
       have e : v ^ 2 * (2 - yt ^ 2) = 2 * v ^ 2 - yt ^ 2 * v ^ 2 := by ring
       rw [e, hrel]; linarith
-    have hdiff := pos_of_mul_pos_left hv2 hmul
+    have hdiff := pos_of_mul_pos_right hmul hv2.le
     exact ⟨by linarith, by linarith⟩
   have hfp :
       0 < g3 →
@@ -535,7 +512,7 @@ theorem georgi_jarlskog_down_quark_koide_sign
       0 < (u3 - 1) * (4 * u3 * st - (3 * se + sm) - u3 * (se + sm))) ∧
     (0 < koideDefect3 (3 * se) sm (u3 * st) ↔ u3 * se < sm) ∧
     (koideDefect3 (3 * se) sm (u3 * st) = 0 ↔ sm = u3 * se) := by
-  have hu1 : 1 < u3 := lt_of_sq_lt_sq_pos zero_lt_one hu3_pos (by rw [hu3_sq]; norm_num)
+  have hu1 : 1 < u3 := lt_of_pow_lt_pow_left₀ 2 hu3_pos.le (by rw [hu3_sq]; norm_num)
   have hid : koideDefect3 (3 * se) sm (u3 * st) =
       (sm - u3 * se) * ((u3 - 1) * (4 * u3 * st - (3 * se + sm) - u3 * (se + sm))) := by
     unfold koideDefect3 at hkoide ⊢
@@ -548,7 +525,7 @@ theorem georgi_jarlskog_down_quark_koide_sign
     exact mul_pos (by linarith) (by linarith)
   refine ⟨⟨hid, hfac⟩, ⟨fun h => ?_, fun h => ?_⟩, ⟨fun h => ?_, fun h => ?_⟩⟩
   · rw [hid, mul_comm] at h
-    linarith [pos_of_mul_pos_left hfac h]
+    linarith [pos_of_mul_pos_right h hfac.le]
   · rw [hid]; exact mul_pos (by linarith) hfac
   · rw [hid, mul_comm] at h
     have h0 : sm - u3 * se = 0 := pos_mul_cancel_left hfac (by rw [h, mul_zero])
@@ -656,7 +633,7 @@ theorem heavyQuarkTriadThresholdPremise_nonempty
   have hc : 9 < c10Norm q qi := (heavy_quark_f11_c10_lift_and_h5_jm_lock
     (yt := 0) (ytau := 0) (ymu := 0) (yb := 0) (ys := 0) (yc := 0) (yc_cl := 0)
     hinv hq1).1.2.2
-  have hr1 : 1 < r := lt_of_sq_lt_sq_pos zero_lt_one hr0 (by rw [hr]; norm_num)
+  have hr1 : 1 < r := lt_of_pow_lt_pow_left₀ 2 hr0.le (by rw [hr]; norm_num)
   have hc0 : 0 < c10Norm q qi := by linarith
   have hc2 : 0 < c10Norm q qi ^ 2 := by rw [sq]; exact mul_pos hc0 hc0
   exact ⟨{

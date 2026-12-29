@@ -8,6 +8,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 set_option autoImplicit false
 
@@ -193,14 +194,6 @@ private theorem neg_of_pos_mul_neg {R : Type*} [CommRing R] [LinearOrder R]
   · rw [hb, mul_zero] at hab; exact absurd hab (lt_irrefl 0)
   · exact absurd (lt_trans hab (mul_pos ha hb)) (lt_irrefl (a * b))
 
-/-- Constructive positivity of `b` from `0 < a` and `0 < a * b`. -/
-private theorem pos_of_pos_mul_pos {R : Type*} [CommRing R] [LinearOrder R]
-    [IsStrictOrderedRing R] {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_trichotomy b 0 with hb | hb | hb
-  · exact absurd (lt_trans (mul_neg_of_pos_of_neg ha hb) hab) (lt_irrefl (a * b))
-  · rw [hb, mul_zero] at hab; exact absurd hab (lt_irrefl 0)
-  · exact hb
-
 /-- **Exact cleared muon carrier jet identity (`[CommRing R]`):**
 Differentiating `(q - 1)² * M_μ = V * q²` in `Jet R` with constant `V` and coordinate jet `(q, 1)`
 eliminates `V` identically, yielding `(q - 1) * ((q - 1) * (q * dM_μ) + 2 * M_μ) = 0`. -/
@@ -317,18 +310,6 @@ def alphaTreeLogDeriv {R : Type*} [CommRing R] (q qi : R) : R :=
     q * qInt9LogDeriv q qi * qInt10 q qi +
     q * qInt9 q qi * qInt10LogDeriv q qi
 
-/-- For `1 < q` and `q * qi = 1`, we have `0 < qi < 1 < q`. -/
-theorem qi_pos_and_lt_one {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    (q qi : R) (hq : 1 < q) (hinv : q * qi = 1) :
-    0 < qi ∧ qi < 1 := by
-  have hq0 : 0 < q := lt_trans zero_lt_one hq
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq0 (by rw [hinv]; exact zero_lt_one)
-  have hdiff : 0 < q * (1 - qi) := by
-    have : q * (1 - qi) = q - 1 := by linear_combination -hinv
-    rw [this]; exact sub_pos.mpr hq
-  have h1m : 0 < 1 - qi := pos_of_pos_mul_pos hq0 hdiff
-  exact ⟨hqi_pos, sub_pos.mp h1m⟩
-
 /-- Strictly positive symmetric power pair `q^k + qi^k > 0` for `0 < q, 0 < qi`. -/
 theorem qSymPair_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (q qi : R) (hq : 0 < q) (hqi : 0 < qi) (k : ℕ) :
@@ -341,7 +322,7 @@ theorem qi_pow_lt_q_pow {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrdere
     (q qi : R) (hq : 1 < q) (hinv : q * qi = 1) :
     ∀ k : ℕ, 0 < k → qi ^ k < q ^ k := by
   intro k hk
-  rcases qi_pos_and_lt_one q qi hq hinv with ⟨hqi_pos, hqi_lt⟩
+  rcases UnitGtOneDichotomy.pos_and_lt_one hinv hq with ⟨hqi_pos, hqi_lt⟩
   have hlt : qi < q := lt_trans hqi_lt hq
   induction k with
   | zero => exact absurd hk (lt_irrefl 0)
@@ -372,7 +353,7 @@ theorem alpha_tree_slope_gt_self {R : Type*} [CommRing R] [LinearOrder R] [IsStr
     (q qi : R) (hq : 1 < q) (hinv : q * qi = 1) :
     0 < alphaTree q qi ∧ alphaTree q qi < alphaTreeLogDeriv q qi := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq
-  have hqi0 : 0 < qi := (qi_pos_and_lt_one q qi hq hinv).1
+  have hqi0 : 0 < qi := (UnitGtOneDichotomy.pos_and_lt_one hinv hq).1
   have h9 : 0 < qInt9 q qi := by
     unfold qInt9
     have p2 := qSymPair_pos q qi hq0 hqi0 2
@@ -566,7 +547,7 @@ theorem route_I_amplification_exceeds_route_II {R : Type*} [CommRing R] [LinearO
       have : (-E_mu) * dalphaII = E_alpha * (-dmu) := by linear_combination -hII
       rw [this]
       exact mul_pos hEa (neg_pos.mpr hdmu_neg)
-    exact pos_of_pos_mul_pos hnegEmu hprod
+    exact pos_of_mul_pos_right hprod hnegEmu.le
   have hdI_neg : dalphaI < 0 := by
     have hprod : (-E_F) * dalphaI < 0 := by
       have : (-E_F) * dalphaI = E_alpha * dmu := by linear_combination -hI
@@ -578,7 +559,7 @@ theorem route_I_amplification_exceeds_route_II {R : Type*} [CommRing R] [LinearO
     have h2 : (-E_F) * (-dalphaI - dalphaII) = (E_F - E_mu) * dalphaII := by linear_combination h1
     rw [h2]
     exact mul_pos (sub_pos.mpr hEmu_lt_EF) hdII_pos
-  have hsub : 0 < -dalphaI - dalphaII := pos_of_pos_mul_pos hnegEF hcmp
+  have hsub : 0 < -dalphaI - dalphaII := pos_of_mul_pos_right hcmp hnegEF.le
   exact ⟨hdII_pos, sub_pos.mp hsub⟩
 
 /-- **Route III uniqueness (Zero `1/α` drift locks `δ_q = 0`, `δk = 0`, and `δ_rad = δ_μ`):**
@@ -817,7 +798,7 @@ theorem koide_pivotal_strictly_below_two_thirds {R : Type*} [CommRing R] [Linear
     [IsStrictOrderedRing R] (q qi : R) (hq : 1 < q) (hinv : q * qi = 1) :
     let h : R := q - qi
     0 < h ∧ h ^ 2 + 4 < 2 * (h ^ 2 + 2) ∧ (q ^ 2 + 1) ^ 2 < 2 * (q ^ 4 + 1) := by
-  have hqi_lt : qi < 1 := (qi_pos_and_lt_one q qi hq hinv).2
+  have hqi_lt : qi < 1 := (UnitGtOneDichotomy.pos_and_lt_one hinv hq).2
   have hh : 0 < q - qi := sub_pos.mpr (lt_trans hqi_lt hq)
   have hq0 : 0 < q := lt_trans zero_lt_one hq
   rcases koide_pivotal_h_sq_identity q qi hinv with ⟨_, _, hd1, hd2⟩

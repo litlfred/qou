@@ -85,3 +85,37 @@ Question: does the classical limit `q → 1` decide which factor of the T4 pair
   classical premise is incompatible with the pair in BOTH orientations, so the limit does not decide
   the orientation; it only says that, under this pair, one cell type is invisible at first order.
 - No binding energy, AME value or error is used.
+
+## Addendum T6 (preregistered 2026-12-27, before computing, after T5 was reported)
+
+Question: does bar invariance decide which factor of the T4 pair `{[2]²/[4], [4]/(q[2]²)}` is the
+tetrahedron's?
+
+- Premise, from the literature and not derived here: every local weight of the Turaev–Viro state
+  sum in its symmetric normalisation (edge weight `(−1)^{2j}[2j+1]`, the symmetric quantum 6j
+  symbol of Kirillov–Reshetikhin, and the vertex weight) is a signed ratio of products of quantum
+  integers `[n]`. Each `[n]` is fixed by the bar involution `q ↦ q⁻¹`, so every such weight, and
+  every product of them, is fixed too. Braiding eigenvalues (`q`, `−q⁻¹`) and ribbon twists are not
+  fixed; they enter Reshetikhin–Turaev but cancel out of Turaev–Viro.
+- Test: compute `bar(T) − T` and `bar(O) − O` exactly for both members of the pair.
+- Prediction: `[2]²/[4]` is bar-invariant and `[4]/(q[2]²)` is not: its bar image is
+  `q[4]/[2]² = q²·([4]/(q[2]²))`. So only `[2]²/[4]` can be a Turaev–Viro weight, and if the
+  tetrahedron's factor is a Turaev–Viro weight it is `[2]²/[4]`. The other factor is then
+  `q⁻¹` times the bar-invariant `[4]/[2]²`, which is a braiding-type factor, not a TV weight.
+- What this does not settle: whether the tetrahedron's factor must be a TV weight at all (open item
+  2), and the energy reading (open item 3). If the prediction holds, the orientation becomes
+  conditional on that premise rather than open.
+- Also checked: whether either member equals a symmetric quantum 6j symbol with spins ≤ 3/2. This
+  is reported, not used to orient.
+- No binding energy, AME value or error is used.
+
+## Addendum T7 (2026-12-27, written before computing)
+
+Question: does [2]^2/[4] arise as a standard SU(2)_q link-invariant ratio, so that it has a place inside a Turaev–Viro / Reshetikhin–Turaev state sum?
+
+Candidate (literature: Kirillov–Reshetikhin 1989; Turaev 1994 ch. II; TV = |RT|^2, Turaev–Walker): the modular S-matrix of SU(2)_q has S_{jk} proportional to [(2j+1)(2k+1)], so the unknot is S_{0,1/2}/S_{00} = [2] and the spin-1/2 Hopf link is S_{1/2,1/2}/S_{00} = [4].
+
+Predictions:
+- P7a: [2]^2/[4] = S_{0,1/2}^2/(S_{00} S_{1/2,1/2}) = <unknot>^2/<Hopf> exactly, as rational functions of q. This is the inverse of the normalised spin-1/2 linking factor.
+- P7b: the partner [4]/(q[2]^2) is q^{-1} times the inverse ratio, so it carries one unbalanced framing-type factor q^{-1}. A full twist on a spin-1/2 strand gives theta_{1/2} = q^{3/2}, not q^{-1}, so P7b predicts no framing factor explains it. That would leave the partner outside RT/TV weights, consistent with T6.
+- P7c (kill test): if P7a fails, the S-matrix reading is dead. If it holds, the result is an identification only. It does not explain why N44's tetrahedron should carry a Hopf-link normalisation. The bean stays open.

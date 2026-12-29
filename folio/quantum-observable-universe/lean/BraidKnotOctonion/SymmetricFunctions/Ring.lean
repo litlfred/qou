@@ -164,8 +164,9 @@ theorem eps_top_mul_eq_zero {N : ℕ} {p : MvPolynomial (Fin N) R}
     have := congrArg (fun t => (-1 : MvPolynomial (Fin N) R) ^ N * t) h
     simpa [← mul_assoc, ← mul_pow] using this
   refine MvPolynomial.ext _ _ fun m => ?_
-  have h4 := congrArg (MvPolynomial.coeff ((Finsupp.equivFunOnFinite.symm fun _ : Fin N => 1) + m)) h3
-  simpa [MvPolynomial.coeff_monomial_mul] using h4
+  have h4 := congrArg (fun t : MvPolynomial (Fin N) R =>
+    t.coeff ((Finsupp.equivFunOnFinite.symm fun _ : Fin N => 1) + m)) h3
+  simpa [MvPolynomial.coeff_monomial_mul, MvPolynomial.coeff_zero] using h4
 
 variable (R) in
 /-- `X i ↦ ε_{N−i}`. -/

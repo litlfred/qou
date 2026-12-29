@@ -1,5 +1,7 @@
 import QOU.Transcendental.MathlibExt.JacobiTripleProductAnalytic.TendstoCentral
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `JacobiTripleProductAnalytic`, step 5 of 6: `prod_eq_tsum`
 

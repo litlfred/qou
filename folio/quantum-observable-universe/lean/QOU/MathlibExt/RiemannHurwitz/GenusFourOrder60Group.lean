@@ -444,9 +444,9 @@ theorem exists_card_twelve : ∃ H : Subgroup G, Nat.card H = 12 := by
     smul_eq_mul] at h1
   obtain ⟨P⟩ : Nonempty (Sylow 2 G) := inferInstance
   have h5 : Nat.card (Sylow 2 G) = 5 := by rw [Nat.card_eq_fintype_card]; omega
-  have h7 := card_mul_index (P : Subgroup G).normalizer
+  have h7 := card_mul_index (Subgroup.normalizer (P : Set G))
   rw [← P.card_eq_index_normalizer, h5, h.card] at h7
-  exact ⟨(P : Subgroup G).normalizer, by omega⟩
+  exact ⟨Subgroup.normalizer (P : Set G), by omega⟩
 
 /-- **A subgroup of order 12 that misses a stabiliser of order 2.** -/
 theorem exists_subgroup_twelve : ∃ H : Subgroup G, Nat.card H = 12 ∧

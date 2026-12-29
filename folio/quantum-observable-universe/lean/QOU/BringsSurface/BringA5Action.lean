@@ -39,13 +39,7 @@ So the quotient is a sphere with three cone points: one of order 2 (the midpoint
 flipped edges) and two of order 5 (the two vertex orbits). This is the `A₅`-action of signature
 `(0; 2, 5, 5)`.
 
-## What is not proved here
-
-A compact genus-4 surface with an `A₅`-action of signature `(0; 2, 5, 5)` is Bring's curve:
-Riemann existence makes the surface determined by its generating vector, and the generating
-vectors of type `(2, 5, 5)` in `A₅` form one class under `Aut(A₅) = S₅` (checked numerically by
-the probe above). That identification is the cited premise
-`CentralExtension.Cech.TriSurface.BringCurveRealisesTriangulation`.
+The triangulated surface is Bring's curve: `QOU.Brings.CurveChambers.bring_curve_homeo` gives a homeomorphism.
 
 No `sorry`, no axiom, no empirical input.
 

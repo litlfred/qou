@@ -2,6 +2,7 @@ import HeckeTemperleyLieb.KaroubiTLJW
 import BraidKnotOctonion.TLKernelThreshold
 import QOU.MassTheory.MTower.ColourWalkSortedWords
 import QOU.MassTheory.MTower.CableSymmetriserEq
+import MathlibExt.QStep
 
 /-!
 # The Markov trace of the Jones–Wenzl projector: `[2]ᵏ · tr(p_k) = [k+1]`
@@ -41,6 +42,8 @@ strands is `jw δ n`, and `[k+1] = qint δ (n + 2)`.
 set_option autoImplicit false
 
 namespace QOU.MassTheory.MTower.TauJWSl2
+
+open QStep (qIntSym)
 
 open Finset QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 
@@ -99,9 +102,9 @@ variable {T : MarkovTrace R A}
 symmetriser `[2]ᵏ · tr(Sym_k) = Π_{m<k} q^{m+1} [m+3]`. -/
 theorem tr_sym_sl2 [BraidedTower T] (q qi h : R) (hqq : q * qi = 1)
     (hq : ∀ m, T.g m * T.g m = h • T.g m + 1) (hqh : q * h + 1 = q * q)
-    (hz : CableSymmetriser.qint q qi 2 * T.z = q ^ 2) (b k : ℕ) :
-    CableSymmetriser.qint q qi 2 ^ k * T.tr (Sym T q b k)
-      = ∏ m ∈ range k, q ^ (m + 1) * CableSymmetriser.qint q qi (m + 3) := by
+    (hz : qIntSym q qi 2 * T.z = q ^ 2) (b k : ℕ) :
+    qIntSym q qi 2 ^ k * T.tr (Sym T q b k)
+      = ∏ m ∈ range k, q ^ (m + 1) * qIntSym q qi (m + 3) := by
   rw [tr_sym_slN q qi h hqq hq hqh 2 hz b k]
   exact prod_congr rfl fun m _ => by rw [show 2 + m + 1 = m + 3 by omega]
 

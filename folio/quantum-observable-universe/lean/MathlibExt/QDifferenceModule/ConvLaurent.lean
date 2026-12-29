@@ -72,7 +72,7 @@ theorem IsConv.mul [IsDomain k] {f g : PowerSeries k} (hf : IsConv v f) (hg : Is
   rw [PowerSeries.coeff_mul]
   refine (v.sum_le _ _).trans ?_
   refine (Finset.sum_le_card_nsmul _ _ (C * C' * (R * R') ^ n) fun p hp => ?_).trans ?_
-  · have hp' := Finset.mem_antidiagonal.1 hp
+  · have hp' := Finset.HasAntidiagonal.mem_antidiagonal.1 hp
     rw [v.map_mul]
     calc v (PowerSeries.coeff p.1 f) * v (PowerSeries.coeff p.2 g)
         ≤ (C * R ^ p.1) * (C' * R' ^ p.2) :=
@@ -128,7 +128,7 @@ theorem IsConv.exists_mul_eq_one [IsDomain k] {f : PowerSeries k} (hf : IsConv v
   refine (bound_of_majorant (fun n => v (PowerSeries.coeff n g)) (A := v u * C) (R := R)
     (by positivity) (by positivity) (v.nonneg _) (fun n hn => ?_) n).trans
     (by gcongr; exact le_max_right _ _)
-  have h1 : ∑ p ∈ Finset.antidiagonal n, PowerSeries.coeff p.1 f * PowerSeries.coeff p.2 g = 0 := by
+  have h1 : ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, PowerSeries.coeff p.1 f * PowerSeries.coeff p.2 g = 0 := by
     rw [← PowerSeries.coeff_mul, hg, PowerSeries.coeff_one, if_neg hn.ne']
   rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk, ← Finset.sum_range_reflect,
     Finset.sum_range_succ] at h1

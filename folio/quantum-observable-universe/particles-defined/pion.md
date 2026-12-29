@@ -1,1 +1,5 @@
-The **:defterm[pion]{#pion}** $\pi^+$ is the two-strand meson word $\sigma_0^2 \in B_2$ with an up quark on one strand and an anti-down quark on the other. $\pi^-$ is its [antiparticle](#def:antiparticle): the mirror word $\sigma_0^{-2}$ with the dual weights, a down quark and an anti-up quark. The closure of $\pi^+$ is the positive Hopf link, with linking number $+1$, and that of $\pi^-$ is the negative Hopf link, with linking number $-1$.
+A **:defterm[pion]{#pion}** is a [meson](#def:categorical-meson) with both strands of generation $1$ and the pair in the isospin triplet of $V \otimes V$. $\pi^+$ is the piece of charge $+1$, an up quark and an anti-down quark. $\pi^-$ is the piece of charge $-1$, a down quark and an anti-up quark, and is the [antiparticle](#def:antiparticle) of $\pi^+$. $\pi^0$ is the neutral piece.
+
+The [mass word](#def:categorical-meson) of $\pi^+$ is $\sigma_0^2$, whose closure is the positive Hopf link, with linking number $+1$. That of $\pi^-$ is $\sigma_0^{-2}$, whose closure is the negative Hopf link, with linking number $-1$.
+
+A pion and a [$W$ boson](#def:w-boson) are different objects. A pion is made of a quark strand and an antiquark strand. A strand labelled as a $W$ carries no colour ([labelled mass](#def:labelled-mass-trace)).

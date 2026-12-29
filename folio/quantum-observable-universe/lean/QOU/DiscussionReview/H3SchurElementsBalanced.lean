@@ -15,12 +15,13 @@
   This file proves only the two identities, over any commutative ring with `q`, `q² + 1`, `q⁴ + q² + 1` units. It does not formalise the Hecke
   algebra or the definition of a Schur element.
 
-  -- Ref: [geck-pfeiffer2000] M. Geck, G. Pfeiffer, Characters of Finite Coxeter Groups and
+  -- Ref: [geckpfeiffer2000] M. Geck, G. Pfeiffer, Characters of Finite Coxeter Groups and
   Iwahori–Hecke Algebras, Thm. 7.2.6 and §8.1.
 -/
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.GroupWithZero.Commute
 import Mathlib.Tactic.Ring
+import QOU.Core.RingInverse
 
 namespace QOU.DiscussionReview
 
@@ -28,10 +29,6 @@ variable {K : Type*} [CommRing K]
 
 /-! Over a commutative ring, `x⁻¹` is `Ring.inverse x` and `a / b` is `a * Ring.inverse b`; over a
 field these are the usual inverse and quotient. -/
-
-/-- `Ring.inverse a = b` as soon as `a * b = 1`. -/
-theorem inverse_eq_of_mul_eq_one {a b : K} (h : a * b = 1) : Ring.inverse a = b :=
-  Ring.inverse_unit (⟨a, b, h, by rw [mul_comm]; exact h⟩ : Kˣ)
 
 /-- `[2]_q = q + q⁻¹`. -/
 noncomputable def qInt2 (q : K) : K := q + Ring.inverse q
@@ -57,13 +54,13 @@ theorem schur_sum_eq_one (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
   have hB : (q ^ 4 + q ^ 2 + 1) * Ring.inverse (q ^ 4 + q ^ 2 + 1) = 1 :=
     Ring.mul_inverse_cancel _ h3
   have e2 : Ring.inverse (qInt2 q) = q * Ring.inverse (q ^ 2 + 1) := by
-    apply inverse_eq_of_mul_eq_one; unfold qInt2
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one; unfold qInt2
     linear_combination ((Ring.inverse (q ^ 2 + 1))) * h1 + (1) * hA
   have e3 : Ring.inverse (qInt3 q) = q ^ 2 * Ring.inverse (q ^ 4 + q ^ 2 + 1) := by
-    apply inverse_eq_of_mul_eq_one; unfold qInt3
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one; unfold qInt3
     linear_combination ((Ring.inverse (q ^ 4 + q ^ 2 + 1))*(Ring.inverse q)*q + (Ring.inverse (q ^ 4 + q ^ 2 + 1))) * h1 + (1) * hB
   have e1 : Ring.inverse (Ring.inverse q ^ 3) = q ^ 3 := by
-    apply inverse_eq_of_mul_eq_one
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
     linear_combination ((Ring.inverse q)^2*q^2 + (Ring.inverse q)*q + 1) * h1
   simp only [Ring.mul_inverse_rev, e1, e2, e3, ← Ring.inverse_pow]
   linear_combination ((Ring.inverse (q ^ 2 + 1))*(Ring.inverse (q ^ 4 + q ^ 2 + 1))*(Ring.inverse q)^2*q^2 + (Ring.inverse (q ^ 2 + 1))*(Ring.inverse (q ^ 4 + q ^ 2 + 1))*(Ring.inverse q)*q + (Ring.inverse (q ^ 2 + 1))*(Ring.inverse (q ^ 4 + q ^ 2 + 1))) * h1 + ((Ring.inverse (q ^ 4 + q ^ 2 + 1))*q^4 - (Ring.inverse (q ^ 4 + q ^ 2 + 1))*q^2 + (Ring.inverse (q ^ 4 + q ^ 2 + 1))) * hA + (1) * hB

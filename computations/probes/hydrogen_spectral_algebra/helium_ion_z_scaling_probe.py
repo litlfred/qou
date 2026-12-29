@@ -9,9 +9,11 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 sys.path.insert(0, os.path.join(ROOT, "tools", "qou-substrate", "python"))
 from qou_substrate.precision import set_compute_dps
 from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 set_compute_dps()
 S = lambda x: mp.nstr(x, 6)
 Lc = {"s": 0, "p": 1, "d": 2, "f": 3, "g": 4, "h": 5, "i": 6, "k": 7}
+# reference-literal-intentional: framework Form-B value of 1/alpha (Conditional row, as preregistered), not a CODATA copy.
 ALPHA = 1 / mp.mpf("137.035999127")          # Form B, Conditional row (same as the H probe)
 M_P = mp.mpf(_codata_value("proton-electron mass ratio"))  # m_p/m_e, CODATA 2022
 M_A = mp.mpf("7294.29954171")                # m_alpha/m_e, CODATA 2022
@@ -74,5 +76,5 @@ out = {"caveat": "all NIST He II values are QED theory, not measurement", "n_lev
               "held": bool(abs(ratio / pred - 1) < mp.mpf("0.03") and abs(ratio / pure - 1) > mp.mpf("0.10"))},
        "Z4": {"n3L": [S(v) for v in n3], "max_rel_dev": S(max(abs(v / mean - 1) for v in n3)), "slope": S(slope),
               "held": bool(max(abs(v / mean - 1) for v in n3) < mp.mpf("0.01") and mp.mpf(-3) <= slope <= mp.mpf("-2.98"))}}
-json.dump(out, open(os.path.splitext(os.path.abspath(__file__))[0] + ".out.json", "w"), indent=1)
-print(json.dumps({k: ({kk: vv for kk, vv in v.items() if kk != "rows"} if isinstance(v, dict) else v) for k, v in out.items()}, indent=1))
+json.dump(out, open(os.path.splitext(os.path.abspath(__file__))[0] + ".out.json", "w"), indent=1, default=_mpf_strict_json_default)
+print(json.dumps({k: ({kk: vv for kk, vv in v.items() if kk != "rows"} if isinstance(v, dict) else v) for k, v in out.items()}, indent=1, default=_mpf_strict_json_default))

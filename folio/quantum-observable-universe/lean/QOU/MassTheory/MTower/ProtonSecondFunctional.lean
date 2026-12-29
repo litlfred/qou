@@ -283,7 +283,7 @@ theorem identity_ne_paired_tower_mass {q qi t v me C U m m₁ m₂ : K} (hqi : q
       me * (2 * v * (|t| * (q ^ 2 + 1 + qi ^ 2) * (q + qi) * qi ^ 3) - 12 * (1 - qi) ^ 2) := by
   intro heq
   have hu : IsUnit q := ⟨⟨q, qi, hqi, by rw [mul_comm]; exact hqi⟩, rfl⟩
-  have hinv : Ring.inverse q = qi := inverse_eq_of_mul_eq_one hqi
+  have hinv : Ring.inverse q = qi := QOU.Core.RingInverse.inverse_eq_of_mul_eq_one hqi
   have hb := tower_paired_mass_le hq hu hm hp hC hme s s' hlo hhi hlo' hhi' n n' hU0 hU h1 h2
     hpair
   rw [hinv] at hb

@@ -3,7 +3,7 @@
  "epic": "qou-4ljd",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "tactic": 354,
+  "tactic": 353,
   "open": 86,
   "constant": 61
  },
@@ -161,9 +161,6 @@
   "lean/BraidKnotOctonion/RossoJonesTorusLink.lean": {
    "tactic": 8
   },
-  "lean/BraidKnotOctonion/SeminormalContentCasimir.lean": {
-   "tactic": 1
-  },
   "lean/BraidKnotOctonion/SpechtWedderburnLe12.lean": {
    "tactic": 1
   },
@@ -309,10 +306,10 @@
    "tactic": 4,
    "constant": 7
   },
-  "lean/MathlibExt/Electrical/BraidMoveSpectrum.lean": {
+  "lean/ElectricalNetworks/BraidMoveSpectrum.lean": {
    "tactic": 1
   },
-  "lean/MathlibExt/Electrical/Kirchhoff.lean": {
+  "lean/ElectricalNetworks/Kirchhoff.lean": {
    "open": 1
   },
   "lean/MathlibExt/EndSemisimpleGeneral.lean": {

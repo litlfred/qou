@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Brane-tower depth from $m_e$ to $v$ equals $90$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-mass-endomorphism"
+    "papers/quantum-observable-universe/blocks/def-hecke-mass-element"
   ],
   "tags": [
     "tier:E",

@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hugenholtz-vanhove1958",
+  "type": "article-journal",
+  "title": "A theorem on the single particle energy in a Fermi gas with interaction",
+  "author": [
+    {
+      "family": "Hugenholtz",
+      "given": "N. M."
+    },
+    {
+      "family": "Van Hove",
+      "given": "L."
+    }
+  ],
+  "container-title": "Physica",
+  "issued": {
+    "date-parts": [
+      [
+        1958
+      ]
+    ]
+  },
+  "volume": "24",
+  "page": "363-376",
+  "issue": "1-5",
+  "DOI": "10.1016/S0031-8914(58)95281-9",
+  "URL": "https://doi.org/10.1016/S0031-8914(58)95281-9",
+  "note": "verified 2026-12-27 on the Scilit record (title, authors, volume, issue, pages, 1958, DOI)."
+}

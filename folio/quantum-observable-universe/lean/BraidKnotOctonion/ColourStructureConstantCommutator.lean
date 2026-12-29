@@ -152,7 +152,7 @@ theorem trace_eq_sum (X : Module.End R (n → R)) : LinearMap.trace R _ X = ∑ 
   refine Finset.sum_congr rfl fun i _ => ?_
   have hs : (fun j' => if j' = i then (1 : R) else 0) = Pi.single i 1 := by
     funext j; simp [Pi.single_apply]
-  rw [LinearMap.toMatrix'_apply, ent, hs]
+  rw [LinearMap.toMatrix'_apply, ent]
 
 theorem ent_sum {ι : Type*} (s : Finset ι) (X : ι → (n → R) →ₗ[R] (m → R)) (i : m) (j : n) :
     ent (∑ e ∈ s, X e) i j = ∑ e ∈ s, ent (X e) i j := by
@@ -206,9 +206,11 @@ theorem permOp_mul (σ τ : Equiv.Perm Idx3) :
   refine ext_ent fun x y => ?_
   simp only [permOp, ent_mul, ent_kop, mul_ite, mul_one, mul_zero, Equiv.Perm.mul_apply]
   rw [Finset.sum_ite_eq']; simp
+  try congr
 
 theorem permOp_one : (permOp 1 : Module.End R (Idx3 → R)) = 1 := by
   refine ext_ent fun x y => ?_; simp [permOp, ent_kop, ent_one]
+  try congr
 
 end Perm
 
@@ -266,11 +268,11 @@ theorem fierz (i r : K) (hi : i ^ 2 = -1) (h2 : IsUnit (2 : K)) (hr : 3 * r ^ 2 
       = Ring.inverse (2 : K) * ((if a = d ∧ c = b then 1 else 0) - Ring.inverse (3 : K) * (if a = b ∧ c = d then 1 else 0)) := by
   have e2 := Ring.mul_inverse_cancel (2 : K) h2
   have e3 : Ring.inverse (3 : K) = r ^ 2 := by
-    rw [← Ring.mul_inverse_cancel_left _ (r ^ 2) (isUnit_of_mul_eq_one _ _ hr)]
+    rw [← Ring.mul_inverse_cancel_left _ (r ^ 2) (IsUnit.of_mul_eq_one (a := _) _ hr)]
     linear_combination -Ring.inverse (3 : K) * hr
   simp only [Fin.sum_univ_eight, gellMann, e3]
   generalize Ring.inverse (2 : K) = h at e2
-  have hu : IsUnit (12 : K) := isUnit_of_mul_eq_one _ (h ^ 2 * r ^ 2) (by
+  have hu : IsUnit (12 : K) := IsUnit.of_mul_eq_one (a := _) (h ^ 2 * r ^ 2) (by
     linear_combination 3 * r ^ 2 * (2 * h + 1) * e2 + hr)
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;> simp [ent_smul, ent_kop] <;>
     refine hu.mul_left_cancel ?_ <;> grind
@@ -683,13 +685,13 @@ theorem hs_fOp_permOp_swap23 : hs fOp (permOp swap23 : Module.End K (Idx3 → K)
   rw [hs_fOp]; refine mul_eq_zero_of_right _ ?_
   simp only [mulVec_bvec, Fintype.sum_prod_type, Fin.sum_univ_three]
   simp [permOp, ent_kop, swap12, swap23]
-  ring
+  try ring
 
 theorem hs_fOp_permOp_swap13 : hs fOp (permOp swap13 : Module.End K (Idx3 → K)) = 0 := by
   rw [hs_fOp]; refine mul_eq_zero_of_right _ ?_
   simp only [mulVec_bvec, Fintype.sum_prod_type, Fin.sum_univ_three]
   simp [permOp, ent_kop, swap12, swap23, swap13]
-  ring
+  try ring
 
 theorem hs_fOp_cyc_add_cyc_sq :
     hs fOp (permOp (swap12 * swap23) + permOp ((swap12 * swap23) * (swap12 * swap23)) :

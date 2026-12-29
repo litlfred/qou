@@ -1,5 +1,6 @@
 import QOU.FluidDynamics.q_ns_triad_core
 import Mathlib.RingTheory.Derivation.Basic
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 
 /-!
 # QOU.FluidDynamics.q_ns_triad_derivation
@@ -67,23 +68,23 @@ namespace QOU.FluidDynamics.ModalTriad
 
 open Finset
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-! ### Pairwise skewness implies Kraichnan conservation -/
 
 /-- Couplings that are pairwise skew in the (output, advected) slots give a
     triad system once symmetrised in the pair. -/
-def ofTransportSkew (w : ℕ → K) (D : ℕ → ℕ → ℕ → K)
+noncomputable def ofTransportSkew (w : ℕ → K) (D : ℕ → ℕ → ℕ → K)
     (hsel : ∀ n p r, ¬ FusionTriad n p r → D n p r = 0)
     (hskew : ∀ n p r, w n * D n p r + w r * D r p n = 0) : TriadCoeff K where
   w := w
-  C n p r := (D n p r + D n r p) / 2
+  C n p r := (D n p r + D n r p) * Ring.inverse 2
   supp n p r h := by
     have h' : ¬ FusionTriad n r p := fun h' => h h'.swap
     rw [hsel n p r h, hsel n r p h']; ring
   symm n p r := by ring
   conserve n p r := by
-    linear_combination (hskew n p r + hskew n r p + hskew p n r) / 2
+    linear_combination (hskew n p r + hskew n r p + hskew p n r) * Ring.inverse 2
 
 /-- A bilinear form vanishing on the diagonal of a finite mode set is skew. -/
 theorem skew_of_diag (w : ℕ → K) (D : ℕ → ℕ → ℕ → K)
@@ -108,38 +109,37 @@ variable {A : Type*} [CommRing A] [Algebra K A]
 /-- **Transport skewness.** A divergence-free derivation does no work:
     `τ(u · X u) = 0`. -/
 theorem transport_skew (X : Derivation K A A) (τ : A →ₗ[K] K)
-    (hdiv : ∀ f, τ (X f) = 0) (h2 : (2 : K) ≠ 0) (u : A) :
+    (hdiv : ∀ f, τ (X f) = 0) (h2 : (2 : K) ∈ nonZeroDivisors K) (u : A) :
     τ (u * X u) = 0 := by
   have hL : X (u * u) = u * X u + u * X u := by
     rw [X.leibniz]; simp only [smul_eq_mul]
   have h0 := hdiv (u * u)
   rw [hL, map_add] at h0
   have : (2 : K) * τ (u * X u) = 0 := by rw [two_mul]; exact h0
-  exact (mul_eq_zero.mp this).resolve_left h2
+  exact (mul_left_mem_nonZeroDivisors_eq_zero_iff h2).1 this
 
-/-- **Polarised transport skewness**: `τ(f · X g) + τ(g · X f) = 0`. -/
+/-- **Polarised transport skewness**: `τ(f · X g) + τ(g · X f) = 0`, in every
+    commutative ring of scalars. -/
 theorem transport_skew_pair (X : Derivation K A A) (τ : A →ₗ[K] K)
-    (hdiv : ∀ f, τ (X f) = 0) (h2 : (2 : K) ≠ 0) (f g : A) :
+    (hdiv : ∀ f, τ (X f) = 0) (f g : A) :
     τ (f * X g) + τ (g * X f) = 0 := by
-  have hfg := transport_skew X τ hdiv h2 (f + g)
-  have hf := transport_skew X τ hdiv h2 f
-  have hg := transport_skew X τ hdiv h2 g
-  simp only [map_add, add_mul, mul_add] at hfg
-  linear_combination hfg - hf - hg
+  have h := hdiv (f * g)
+  rwa [X.leibniz, smul_eq_mul, smul_eq_mul, map_add] at h
 
 /-- **The corpus q-connection field is a derivation**:
     `q⁻¹ X + (1 − q⁻¹) θ ξ`, with `X` the connection field, `ξ` the Reeb
     derivation and `θ = Θ(X)` the contact component. A derivation by
     construction. -/
-def qField (q : K) (X ξ : Derivation K A A) (θ : A) : Derivation K A A :=
-  q⁻¹ • X + (1 - q⁻¹) • (θ • ξ)
+def qField (q : Kˣ) (X ξ : Derivation K A A) (θ : A) : Derivation K A A :=
+  (↑q⁻¹ : K) • X + (1 - (↑q⁻¹ : K)) • (θ • ξ)
 
-theorem qField_apply (q : K) (X ξ : Derivation K A A) (θ f : A) :
-    qField q X ξ θ f = q⁻¹ • X f + (1 - q⁻¹) • (θ * ξ f) := by
+theorem qField_apply (q : Kˣ) (X ξ : Derivation K A A) (θ f : A) :
+    qField q X ξ θ f =
+      (↑q⁻¹ : K) • X f + (1 - (↑q⁻¹ : K)) • (θ * ξ f) := by
   simp [qField, smul_eq_mul]
 
 /-- `qField` is divergence-free when both of its parts are. -/
-theorem qField_div_free (q : K) (X ξ : Derivation K A A) (θ : A) (τ : A →ₗ[K] K)
+theorem qField_div_free (q : Kˣ) (X ξ : Derivation K A A) (θ : A) (τ : A →ₗ[K] K)
     (hX : ∀ f, τ (X f) = 0) (hξ : ∀ f, τ (θ * ξ f) = 0) (f : A) :
     τ (qField q X ξ θ f) = 0 := by
   rw [qField_apply, map_add, map_smul, map_smul, hX, hξ]; simp
@@ -147,30 +147,31 @@ theorem qField_div_free (q : K) (X ξ : Derivation K A A) (θ : A) (τ : A →�
 /-! ### Modal couplings of an advection -/
 
 /-- Modal couplings `Dₙₚᵣ = τ(eₙ · Xₚ eᵣ) / τ(eₙ²)`. -/
-def modalD (τ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ → Derivation K A A)
+noncomputable def modalD (τ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ → Derivation K A A)
     (n p r : ℕ) : K :=
-  τ (e n * X p (e r)) / τ (e n * e n)
+  τ (e n * X p (e r)) * Ring.inverse (τ (e n * e n))
 
 /-- Parseval weights `wₙ = τ(eₙ²)`. -/
 def modalW (τ : A →ₗ[K] K) (e : ℕ → A) (n : ℕ) : K := τ (e n * e n)
 
 theorem modalD_skew (τ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ → Derivation K A A)
-    (hdiv : ∀ p f, τ (X p f) = 0) (h2 : (2 : K) ≠ 0)
-    (hw : ∀ n, modalW τ e n ≠ 0) (n p r : ℕ) :
+    (hdiv : ∀ p f, τ (X p f) = 0)
+    (hw : ∀ n, IsUnit (modalW τ e n)) (n p r : ℕ) :
     modalW τ e n * modalD τ e X n p r + modalW τ e r * modalD τ e X r p n = 0 := by
   unfold modalD modalW at *
-  rw [mul_div_cancel₀ _ (hw n), mul_div_cancel₀ _ (hw r)]
-  exact transport_skew_pair (X p) τ (hdiv p) h2 (e n) (e r)
+  linear_combination transport_skew_pair (X p) τ (hdiv p) (e n) (e r) +
+    τ (e n * X p (e r)) * Ring.mul_inverse_cancel _ (hw n) +
+    τ (e r * X p (e n)) * Ring.mul_inverse_cancel _ (hw r)
 
 /-- **The triad system of a divergence-free advection.** The conservation field
     is proved from the Leibniz rule; only the selection rule is assumed. -/
-def advectionTriad (τ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ → Derivation K A A)
-    (hdiv : ∀ p f, τ (X p f) = 0) (h2 : (2 : K) ≠ 0)
-    (hw : ∀ n, modalW τ e n ≠ 0)
+noncomputable def advectionTriad (τ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ → Derivation K A A)
+    (hdiv : ∀ p f, τ (X p f) = 0)
+    (hw : ∀ n, IsUnit (modalW τ e n))
     (hsel : ∀ n p r, ¬ FusionTriad n p r → τ (e n * X p (e r)) = 0) : TriadCoeff K :=
   ofTransportSkew (modalW τ e) (modalD τ e X)
     (fun n p r h => by simp [modalD, hsel n p r h])
-    (modalD_skew τ e X hdiv h2 hw)
+    (modalD_skew τ e X hdiv hw)
 
 /-- **Parseval** for `τ`-orthogonal modes: `τ(u²) = ∑ wₙ aₙ²`. -/
 theorem parseval (τ : A →ₗ[K] K) (e : ℕ → A)
@@ -188,12 +189,12 @@ theorem parseval (τ : A →ₗ[K] K) (e : ℕ → A)
     `n`-th modal coordinate of `X_v u`, with `X_v = ∑ₚ aₚ Xₚ` and
     `u = ∑ᵣ aᵣ eᵣ`, is the transfer of `advectionTriad`. -/
 theorem transfer_eq_advection (τ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ → Derivation K A A)
-    (hdiv : ∀ p f, τ (X p f) = 0) (h2 : (2 : K) ≠ 0)
-    (hw : ∀ n, modalW τ e n ≠ 0)
+    (hdiv : ∀ p f, τ (X p f) = 0) (h2 : IsUnit (2 : K))
+    (hw : ∀ n, IsUnit (modalW τ e n))
     (hsel : ∀ n p r, ¬ FusionTriad n p r → τ (e n * X p (e r)) = 0)
     (S : Finset ℕ) (a : ℕ → K) (n : ℕ) :
-    τ (e n * (∑ p ∈ S, a p • X p) (∑ r ∈ S, a r • e r)) / modalW τ e n =
-      transfer (advectionTriad τ e X hdiv h2 hw hsel) S a n := by
+    τ (e n * (∑ p ∈ S, a p • X p) (∑ r ∈ S, a r • e r)) * Ring.inverse (modalW τ e n) =
+      transfer (advectionTriad τ e X hdiv hw hsel) S a n := by
   have hX : ∀ g : A, (∑ p ∈ S, a p • X p) g = ∑ p ∈ S, a p • X p g := by
     intro g
     induction S using Finset.induction_on with
@@ -214,18 +215,18 @@ theorem transfer_eq_advection (τ : A →ₗ[K] K) (e : ℕ → A) (X : ℕ → 
     refine sum_congr rfl fun p _ => sum_congr rfl fun r _ => ?_
     ring
   have hsplit : (∑ p ∈ S, ∑ r ∈ S,
-      (modalD τ e X n p r + modalD τ e X n r p) / 2 * a p * a r) =
+      (modalD τ e X n p r + modalD τ e X n r p) * Ring.inverse 2 * a p * a r) =
       ((∑ p ∈ S, ∑ r ∈ S, modalD τ e X n p r * a p * a r) +
-        ∑ p ∈ S, ∑ r ∈ S, modalD τ e X n r p * a p * a r) / 2 := by
-    rw [← sum_add_distrib, sum_div]
+        ∑ p ∈ S, ∑ r ∈ S, modalD τ e X n r p * a p * a r) * Ring.inverse 2 := by
+    rw [← sum_add_distrib, sum_mul]
     refine sum_congr rfl fun p _ => ?_
-    rw [← sum_add_distrib, sum_div]
+    rw [← sum_add_distrib, sum_mul]
     refine sum_congr rfl fun r _ => ?_
     ring
   simp only [transfer, advectionTriad, ofTransportSkew]
-  rw [hlhs, hsplit, hsym, ← two_mul, mul_div_cancel_left₀ _ h2, sum_div]
+  rw [hlhs, hsplit, hsym, ← mul_two, Ring.mul_inverse_cancel_right _ _ h2, sum_mul]
   refine sum_congr rfl fun p _ => ?_
-  rw [sum_div]
+  rw [sum_mul]
   refine sum_congr rfl fun r _ => ?_
   simp only [modalD, modalW]
   ring

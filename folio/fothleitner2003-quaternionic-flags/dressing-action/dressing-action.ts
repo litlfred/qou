@@ -7,7 +7,7 @@ export default chapter({
     section({
       title: "Dressing action",
       label: "sec:fl-dressing-action",
-      blocks: ["fl-dressing-action", "fl-dressing-goal", "fl-leaves-are-dressing-orbits", "fl-leaves-are-dressing-orbits-proof", "fl-dressing-remarks"],
+      blocks: ["fl-dressing-action", "fl-dressing-goal", "fl-leaves-are-dressing-orbits", "fl-dressing-remarks"],
     }),
   ],
 });

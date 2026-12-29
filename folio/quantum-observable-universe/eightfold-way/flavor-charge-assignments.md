@@ -53,7 +53,7 @@ where $T(t)/3$ is the colour-tube charge quantum of the quark picture
 (the helon-model normalisation of Sundance O. Bilson-Thompson \cite{bilson-thompson2005}; in the braided-ribbon-graph formulation of Sundance O. Bilson-Thompson, Fotini Markopoulou, and Lee Smolin \cite[§I, §V]{bilsonthompson2007}, strand twists define noiseless $U(1)$-charged subsystems conserved under local evolution moves, without claiming to derive the Standard Model interactions).  The
 Gell-Mann--Nishijima relation holds by construction *if and only if*
 $Q_{\mathrm{twist}} = Q$ against an independently derived electric charge
-$Q$ --- a falsifiable consistency condition. The halved
+$Q$, a falsifiable consistency condition. The halved
 writhe of [the Coulomb-charge definition](#def:coulomb-charge) cannot play
 that role, since it is not the electric charge, so the condition has no
 derived right-hand side yet.
@@ -121,8 +121,7 @@ $c(\lambda) = \sum_{(i,j) \in \lambda} (j - i)$, a derived per-block
 integer. Taking $Q = c(\lambda)/3$ is parameter-free. It does not work: at
 $n = 3$ the content sums are $\{3, 0, -3\}$, giving the *integer*
 charges $\{+1, 0, -1\}$ with no third-integer charge at all, and no
-$n \le 8$ yields both quark charges $\{+2/3, -1/3\}$
-. This is a route-specific negative for
+$n \le 8$ yields both quark charges $\{+2/3, -1/3\}$. This is a route-specific negative for
 the plain content-sum reading, not an exclusion of the ribbon route: other
 normalisations remain untested.
 
@@ -130,7 +129,7 @@ normalisations remain untested.
 On the nucleon doublet :refterm[lepton number]{#lepton-number-categorical} vanishes, so the Gell-Mann--Nishijima
 hypercharge equals the baryon number, $Y_s = B = 1$ for both proton and
 neutron. Per strand this is $B = \tfrac{1}{3}$, and the strand charge
-$Q = T_3 + B/2$ gives $u \mapsto \tfrac{2}{3}$, $d \mapsto -\tfrac{1}{3}$
+$Q = f + B/2$ of [nuclear isospin](#def:nuclear-isospin), with $f$ the flavour weight, gives $u \mapsto \tfrac{2}{3}$, $d \mapsto -\tfrac{1}{3}$
 and a three-strand block with $a$ up strands the charge $a - 1$. So on the
 baryon sector the content of $Y_s$ is a derived reading of $B$; the
 non-strange identification $Y_s = B$ with the Milnor triple linking number of
@@ -139,14 +138,20 @@ sector further needs a lepton number for the weak hypercharge of the left-handed
 
 Hypercharge alone does not give a Coulomb pair term. The exchange of the
 unbroken neutral bosons between two particles has charge factor
-$g^2\,T_3T_3' + g'^2\,YY'$ (weak hypercharge, $Q = T_3 + Y$), with no $T_3 \otimes Y$ cross term. On two
-three-quark blocks ($Y = \tfrac{1}{2}$, $T_3 = \pm\tfrac{1}{2}$) it takes the same value
+$g^2\,T_3T_3' + g'^2\,YY'$ (weak hypercharge, $Q = T_3 + Y$), with no $T_3 \otimes Y$ cross term.
+A nucleon block carries the nuclear isospin $I_3 = \pm\tfrac{1}{2}$ and the baryon
+term $B/2 = \tfrac{1}{2}$. When all its strands are left-handed, named choice
+:refterm[N71]{#named-choice-n71} gives $T_3 = f$ on each strand, so the block has
+$T_3 = I_3$ and $Y = B/2$; a right-handed strand has $T_3 = 0$ and keeps its $f$, so on a
+general block the weak values depend on the handedness of the strands. The statements
+below are made for the form $g^2\,I_3I_3' + g'^2\,(B/2)(B'/2)$ on nuclear isospin, which is the
+unbroken neutral exchange on all-left-handed blocks. On two nucleon blocks it takes the same value
 on the proton pair and the neutron pair: it is an isospin coupling with no
 Coulomb part. It splits identically as
 
 $$
-  g^2\,T_3T_3' + g'^2\,YY'
-  = e^2\,QQ' + g_Z^2\,(T_3 - s^2 Q)(T_3' - s^2 Q'),
+  g^2\,I_3I_3' + g'^2\,\tfrac{B}{2}\tfrac{B'}{2}
+  = e^2\,QQ' + g_Z^2\,(I_3 - s^2 Q)(I_3' - s^2 Q'),
 $$
 
 with $e^2 = g^2g'^2/(g^2+g'^2)$, $s^2 = g'^2/(g^2+g'^2)$ and
@@ -154,9 +159,10 @@ $g_Z^2 = g^2+g'^2$. The first term is the Coulomb factor, zero whenever a
 neutron is involved. On nucleon blocks the exchange with a fraction
 $\lambda$ of the second term kept has the Coulomb form if and only if
 $\lambda = 0$, and the remaining coefficient $e^2$ vanishes exactly when
-$g'^2 = 0$. Coulomb is therefore the unbroken $W^3 + B$ exchange minus the
-$Z$ exchange, and it needs, besides $Y$: the mixing $s^2 = \sin^2\theta_W$,
-and a $Z$ mass scale that removes the second term at nuclear distance.
+$g'^2 = 0$. On all-left-handed blocks Coulomb is therefore the unbroken $W^3 + B$
+exchange minus the $Z$ exchange, and it needs, besides $Y$: the mixing $s^2 = \sin^2\theta_W$,
+and a $Z$ mass scale that removes the second term at nuclear distance. That the
+exchange between nucleon blocks of mixed handedness is this form is not derived.
 Neither is derived in this framework: the electroweak torus-link triplet
 of [the electroweak identification](#ident:electroweak-higgs-torus-link-triplet)
 orders $m_W < m_Z < m_H$ by crossing number but fixes no absolute scale.

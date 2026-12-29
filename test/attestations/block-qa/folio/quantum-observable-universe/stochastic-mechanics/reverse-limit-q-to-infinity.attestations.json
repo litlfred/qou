@@ -168,6 +168,24 @@
         "reviewed_tree": "3ddc86bed36acff17a432373c3bcebdcd27336b4",
         "evidence": "lean/MathlibExt/CrystalBase.lean",
         "notes": "Only the opening cross-reference changed (crystal-graph conjecture to prop:hecke-simple-modules-restricted); the statement and its match with QuantumStrings.reverse_crystal are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "ede8b3f36203",
+          "ts": "d1bc0d5e3a82",
+          "lean": "d34cdf99ad06",
+          "lean_statement": "2b8f8e7ee978"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T14:08:23.000Z",
+        "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
+        "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QuantumStrings.reverse_crystal (declared in folio/quantum-observable-universe/lean/MathlibExt/CrystalBase.lean; lean hash is the sibling .lean). Lean: a crystal base maps under the bar involution sigma to a crystal base of the bar lattice, bijectively on the base, intertwining the Kashiwara operators via psi and preserving weight spaces. The edit rewords the opening ('Below, that counterpart is defined and shown to be a crystal with the same graph'); same claim.",
+        "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
       }
     ],
     "voice-scholarly-default": [

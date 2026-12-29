@@ -148,7 +148,7 @@ def main():
     # What is θ exactly?
     r41 = eigenvalue_phase_on_standard([(1,0,0),(1,-1,1),(1,0,0),(1,-1,1)], q)
     theta = r41["max_abs_phase"]
-    VOL_41 = _NI.VOL_4_1_10DP
+    vol41 = _NI.VOL_4_1_10DP
 
     # θ = arg(eigenvalue) of (σ₁σ₂⁻¹)² on V_(2,1)
     # Can we express θ in terms of q₀?

@@ -28,7 +28,7 @@
     "pairing",
     "duality"
   ],
-  "leanRef": "qou:QOU.Variational.contractionAction_massless",
+  "leanRef": "qou:QOU.Variational.pure_gauge_zero_modes",
   "text": "pure-gauge-pairing-zero-modes.md",
   "provenance": "authored"
 }

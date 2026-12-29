@@ -4,13 +4,10 @@
 between the anchors a fact, or a convention?
 
 `folio/quantum-observable-universe/mass-archimedean-realisation/rem-qstar-decay-sector-q0.md`
-states of the S-channel-zero landmark:
-
-    "It lies ~80.3% of the way from the proton anchor toward the muon anchor."
-
-That sentence places `q*` INSIDE the `[proton, muon]` interval, which is
-`1.281e-8` wide. This probe asks whether the placement survives the canonical
-convention.
+states that the S-channel-zero landmark `q*` lies outside the `[proton, muon]`
+anchor interval for both choices of the weight `z`: about 5.44 anchor gaps below
+the proton anchor for `z = 1/(sqrt q + 1/sqrt q)`, and about 19,783 gaps above
+the muon anchor for `z = q^3/(q^2+1)`. This probe reproduces both rows.
 
 WHERE THE CONVENTION ENTERS. The canonical chain is
 
@@ -39,22 +36,14 @@ and the same objection applies here. A genuine D-frame `q*` needs the ladder
 re-derived, which is bean `qou-cds1`.
 
 What the D column IS: evidence that the landmark's position is convention-
-dependent, and by how much. That is enough to scope the block's sentence, which
-is the point.
+dependent, and by how much.
 
-RETRACTION (2026-08-19, same day). An earlier version of this probe drew
-`Q_codata` from `experimental_constants.Q_NEUTRON_MEV` while the block's own
-producer uses `substrate.codata_constants.Q_BETA_MEV`. The two differ by
-`8.8e-10` relative; at `dq*/dQ_β = -0.539` that is a `3.7e-10` shift in `q*`,
-which is **2.9% of the 1.281e-8 anchor interval**. On that basis this probe
-reported that the block's stated `q*` and its "80.3%" were STALE. **They are
-not.** Running the block's cited producer reproduces `q* =
-1.109978593031523...` and `79.744% muon-ward`, matching the block. The retracted
-finding was an artifact of my constant choice — and it is, ironically, a
-demonstration of the very hypersensitivity the block itself warns about.
-
-The convention finding below is unaffected: the C→D displacement is `2.55e-4`,
-some `690,000×` larger than the constant-choice artifact.
+INPUT SENSITIVITY. `q*` depends on the measured neutron Q-value with
+`dq*/dQ_beta = -0.539 per MeV`. At the superseded value 0.78233341 MeV the
+C-frame landmark was 1.10997859303152 (79.7% of the interval); at the
+CODATA-2022 value used here it is below the proton anchor. The probe reads
+`substrate.codata_constants.Q_BETA_MEV`, the constant the block's own producer
+uses, so that both move together.
 
 NO FLOAT64: mpmath end to end at 50 dps; `float()` appears nowhere.
 
@@ -108,7 +97,7 @@ Q_PROTON = q_at(85)
 Q_MUON = mp.mpf(Q_MUON_LIVE_STR)
 # The value the content block states.
 # reference-literal-intentional: quoted 15-digit q* landmark from rem-qstar-decay-sector-q0.md (not q0_muon); tested against c3_target_at.
-Q_STAR_BLOCK = mp.mpf("1.10997859303152")
+Q_STAR_BLOCK = mp.mpf("1.10997851255862")
 
 VOL41 = 2 * mp.clsin(2, mp.pi / 3)
 
@@ -117,12 +106,8 @@ def _codata():
     """The constants the block's OWN producer uses.
 
     `qbeta_c3_imq_qstar_ladder_amplification_probe` takes
-    `substrate.codata_constants.Q_BETA_MEV`, NOT `experimental_constants.
-    Q_NEUTRON_MEV`. The two differ by `8.8e-10` relative, and with
-    `dq*/dQ_β = -0.539` that is a `3.7e-10` shift in `q*` — about 2.9% of the
-    `1.281e-8` anchor interval. An earlier version of this probe used the wrong
-    one and reported the block's figure as stale; it is not. See the RETRACTION
-    in the docstring.
+    `substrate.codata_constants.Q_BETA_MEV`, not `experimental_constants.
+    Q_NEUTRON_MEV`; see INPUT SENSITIVITY in the module docstring.
     """
     from substrate import codata_constants as C
     return mp.mpf(str(C.Q_BETA_MEV)), mp.mpf(str(C.M_E_MEV))
@@ -178,19 +163,12 @@ def main() -> int:
     print(f"  relative difference           = "
           f"{mp.nstr(abs(qs_canon - Q_STAR_BLOCK) / Q_STAR_BLOCK, 6)}")
     print(f"  position in anchor interval   = {mp.nstr(frac_canon * 100, 6)} %")
-    # With the producer's own constants this now MATCHES the block to 1e-14.
     check(abs(qs_canon - Q_STAR_BLOCK) / Q_STAR_BLOCK < mp.mpf("1e-13"),
-          f"the canonical producer is further than 1e-9 from the block's q* "
+          f"the canonical producer is further than 1e-13 from the block's q* "
           f"({mp.nstr(abs(qs_canon - Q_STAR_BLOCK) / Q_STAR_BLOCK, 6)} rel)")
-    check(0 <= frac_canon <= 1,
-          f"the canonical landmark is not inside the anchor interval "
-          f"({mp.nstr(frac_canon * 100, 6)}%)")
-    print()
-    print("  RETRACTED: an earlier run of this probe used Q_NEUTRON_MEV instead of")
-    print("  the producer's Q_BETA_MEV (8.8e-10 apart) and reported the block's")
-    print("  figure as stale. It is not. What that error DID show is the block's")
-    print("  own point: at dq*/dQ_beta = -0.539, a 8.8e-10 change in Q_beta moves")
-    print("  the landmark by ~3 percentage points of the anchor interval.")
+    check(abs(frac_canon + mp.mpf("5.44")) < mp.mpf("0.01"),
+          f"the canonical landmark is not 5.44 gaps below the proton anchor "
+          f"({mp.nstr(frac_canon, 6)} gaps)")
 
     print()
     print("=" * 74)
@@ -213,15 +191,17 @@ def main() -> int:
         outside = (qs - Q_MUON) / gap
         out[conv] = (qs, frac, outside)
         pos = f"{mp.nstr(frac * 100, 8)} %"
-        ob = "inside" if 0 <= frac <= 1 else f"{mp.nstr(outside, 6)} gaps"
+        ob = ("inside" if 0 <= frac <= 1 else
+              f"{mp.nstr(-frac, 6)} gaps below" if frac < 0 else
+              f"{mp.nstr(outside, 6)} gaps above")
         print(f"  {conv:<6s} {mp.nstr(qs, 22):<26s} {pos:<24s} {ob}")
 
     qsC, fracC, _ = out["C"]
     qsD, fracD, outD = out["D"]
     check(abs(qsC - qs_canon) / qs_canon < mp.mpf("1e-30"),
           "the C column does not reproduce the shipped chain")
-    check(0 <= fracC <= 1, "the C landmark is not inside the anchor interval")
-    check(fracD > 1, "the D landmark is NOT outside the interval — the finding fails")
+    check(fracC < 0, "the C landmark is not below the proton anchor")
+    check(abs(outD - 19783) < 1, "the D landmark is not 19,783 gaps above the muon anchor")
 
     print()
     print(f"  anchor interval width            : {mp.nstr(gap, 6)}")
@@ -230,20 +210,12 @@ def main() -> int:
 
     print()
     print("=" * 74)
-    print("VERDICT (scope-(a): about ONE SENTENCE of one content block)")
+    print("VERDICT (scope-(a): about the parameter table of one content block)")
     print("=" * 74)
-    print("  rem-qstar-decay-sector-q0.md says the landmark 'lies ~80.3% of the")
-    print("  way from the proton anchor toward the muon anchor'. That placement")
-    print("  is CONVENTION-C-FRAME. Swap only the Markov parameter for its")
-    print("  convention-D value and the landmark leaves the interval by four")
-    print("  orders of magnitude.")
-    print()
-    print("  NOT A REFUTATION OF THE BLOCK'S ARGUMENT. The block's point is that")
-    print("  the 80.3% is 'a reading of Vol(4_1)'s own value' -- every constant")
-    print("  in a window of width 0.0491 places a zero between the anchors -- so")
-    print("  the position was never evidence. Under D it is not even in the")
-    print("  window, which STRENGTHENS that conclusion. The sentence needs")
-    print("  scoping; the reasoning around it stands.")
+    print("  Both rows of the table in rem-qstar-decay-sector-q0.md reproduce.")
+    print("  The landmark lies outside the anchor interval for either z: below")
+    print("  the proton anchor in the C frame, far above the muon anchor when")
+    print("  only z is changed to its convention-D value.")
     print()
     print("  NOT A D-FRAME VALUE OF q*. Substituting z_D into a C-frame relation")
     print("  is the move AGENTS.md forbids for the c_k ladder, and the objection")

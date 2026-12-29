@@ -27,6 +27,5 @@
   ],
   "leanRef": "qou:QOU.QExponential",
   "text": "q-exponential.md",
-  "leanSource": "q-exponential.lean",
   "provenance": "authored"
 }

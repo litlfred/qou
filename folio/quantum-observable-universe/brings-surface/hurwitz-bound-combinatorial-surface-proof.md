@@ -8,7 +8,7 @@ $$
 
 where $m_1, m_2, \dots$ are the stabiliser orders, at least $2$, of the vertex orbits with non-trivial stabiliser. Each $m_i$ divides $N$, because it is the order of a subgroup. Orbits with trivial stabiliser contribute $N - N = 0$ and are dropped.
 
-*Step 2a: all signatures other than three branch points over the sphere.* Each term satisfies $N/2 \le N - N/m_i \le N - 1$, and $N - N/m_i \ge 2N/3$ when $m_i \ge 3$. Assume $g \ge 2$ and that we are not in the case $h = 0$ with exactly three $m_i$.
+*Step 2a: all signatures other than three branch points over the sphere.* Each term satisfies $N/2 \le N - N/m_i \le N - 1$, and $N - N/m_i \ge 2N/3$ when $m_i \ge 3$. Assume $g \ge 2$ and that the case is not $h = 0$ with exactly three $m_i$.
 
 - If $h \ge 2$, the right side is at least $4N + 2$, so $N \le g - 1$.
 - If $h = 1$, there is at least one branch term, since otherwise $g = 1$. That term is at least $N/2$, so $2g - 2 \ge N/2$ and $N \le 4(g - 1)$.

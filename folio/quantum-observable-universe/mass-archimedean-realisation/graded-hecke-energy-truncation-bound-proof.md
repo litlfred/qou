@@ -1,4 +1,4 @@
-The grading of $\mathfrak{M}_K$ is preserved by the whole algebra, not only by its part of degree $0$, because the algebra has no other part. This is what makes the bound so strong.
+The grading of $\mathfrak{M}_K$ is preserved by the whole algebra, not only by its part of degree $0$, because the algebra has no other part.
 
 *The pieces are submodules.* The generators of $\mathcal{R}_{c(\lambda)}$ are the $e(\boldsymbol{i})$, of degree $0$, the dots, of degree $2$, and the crossings $\psi_r e(\boldsymbol{i})$, of degree $0$, $1$ or $-2$. By [the level-one theorem](#thm:hecke-level-one-klr) every generator of nonzero degree is $0$. So each homogeneous piece $(\mathfrak{M}_K)_d$ is carried to itself by all generators, and is a submodule.
 

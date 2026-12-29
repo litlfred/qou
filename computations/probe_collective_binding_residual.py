@@ -75,7 +75,7 @@ def B_sym(alpha, Lbond, Z, N):
 
 def main():
     mp.mp.dps = DPS
-    me, q0, alpha, g8 = _constants()
+    me, q0, alpha = _constants()
     alpha = mp.mpf(str(alpha))
     ame = _ame_table()
     Lbond = {k: mp.mpf(str(v)) for k, v in _bond_type_L().items()}

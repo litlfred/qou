@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under CC BY 4.0 as described in the repository LICENSE.
 -/
 import Mathlib.Tactic
+import QOU.Core.RingInverse
 
 /-!
 # Anomaly freedom forces the hypercharge ratios on one generation
@@ -79,9 +80,6 @@ Reference: the classical uniqueness of Standard Model hypercharge from anomaly c
 namespace QOU.StandardModel.AnomalyFreeHypercharge
 
 variable {K : Type*} [CommRing K]
-
-private theorem inverse_eq_of_mul_eq_one {a b : K} (h : a * b = 1) : Ring.inverse a = b :=
-  Ring.inverse_unit (⟨a, b, h, by rw [mul_comm]; exact h⟩ : Kˣ)
 
 /-- Five independent abelian charges on one generation of `SU(3) × SU(2)` Weyl multiplets. -/
 structure Charges (K : Type*) where
@@ -309,7 +307,7 @@ theorem weakTraceRatio_eq (h2 : IsUnit (2 : K)) (c : Charges K) (hc : IsChiralSo
   rw [trace_T3_sq h2, trace_charge_sq h2, trace_Y_sq c hc]
   have hi : Ring.inverse (2 + 120 * c.yQ ^ 2) =
       Ring.inverse 2 * Ring.inverse (1 + 60 * c.yQ ^ 2) := by
-    apply inverse_eq_of_mul_eq_one
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
     linear_combination ((1 + 60 * c.yQ ^ 2) * Ring.inverse (1 + 60 * c.yQ ^ 2)) * e2 + eD
   rw [hi]
   linear_combination Ring.inverse (1 + 60 * c.yQ ^ 2) * e2
@@ -332,7 +330,7 @@ theorem neutral_lepton_iff (h6 : IsUnit (6 : K)) (c : Charges K) (hc : IsChiralS
   unfold HasNeutralLepton charge
   constructor
   · rintro ⟨i, hi⟩
-    fin_cases i <;> simp only [twoT3, hyp, hL] at hi
+    fin_cases i <;> simp only [twoT3, hyp, hL, Fin.zero_eta, Fin.mk_one, Fin.isValue] at hi
     · left
       linear_combination -2 * Ring.inverse (6 : K) * hi + Ring.inverse (6 : K) * e2 - c.yQ * e6
     · right
@@ -352,18 +350,18 @@ theorem neutral_lepton_iff_three_eighths [CharZero K] [NoZeroDivisors K] (h6 : I
         Ring.inverse (∑ s : State, charge c s ^ 2) = 3 * Ring.inverse 8 := by
   obtain ⟨e2, -, e6⟩ := six_units h6
   have h8 : IsUnit (8 : K) := by
-    have := ((isUnit_of_mul_eq_one _ _ e2).mul (isUnit_of_mul_eq_one _ _ e2)).mul
-      (isUnit_of_mul_eq_one _ _ e2)
+    have := ((IsUnit.of_mul_eq_one _ e2).mul (IsUnit.of_mul_eq_one _ e2)).mul
+      (IsUnit.of_mul_eq_one _ e2)
     rwa [show (2 : K) * 2 * 2 = 8 by norm_num] at this
   have e8 := Ring.mul_inverse_cancel _ h8
   have eD := Ring.mul_inverse_cancel _ hden
-  rw [neutral_lepton_iff h6 c hc, weakTraceRatio_eq (isUnit_of_mul_eq_one _ _ e2) c hc hden]
+  rw [neutral_lepton_iff h6 c hc, weakTraceRatio_eq (IsUnit.of_mul_eq_one _ e2) c hc hden]
   constructor
   · rintro (h | h) <;> rw [h]
-    · rw [inverse_eq_of_mul_eq_one (b := 3 * Ring.inverse (8 : K)) (by
+    · rw [QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (b := 3 * Ring.inverse (8 : K)) (by
         linear_combination 5 * Ring.inverse (8 : K) * (6 * Ring.inverse (6 : K) + 1) * e6 + e8)]
       ring
-    · rw [inverse_eq_of_mul_eq_one (b := 3 * Ring.inverse (8 : K)) (by
+    · rw [QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (b := 3 * Ring.inverse (8 : K)) (by
         linear_combination 5 * Ring.inverse (8 : K) * (6 * Ring.inverse (6 : K) + 1) * e6 + e8)]
       ring
   · intro h
@@ -419,12 +417,12 @@ theorem anomalyFree_neutral_forces_hypercharge [CharZero K] [NoZeroDivisors K]
       fin_cases i <;> simp [charge, twoT3, hyp, hL, hi2] at hi
   have hscale := (neutral_lepton_iff h6 c hch).mp hn
   have h8 : IsUnit (8 : K) := by
-    have := ((isUnit_of_mul_eq_one _ _ e2).mul (isUnit_of_mul_eq_one _ _ e2)).mul
-      (isUnit_of_mul_eq_one _ _ e2)
+    have := ((IsUnit.of_mul_eq_one _ e2).mul (IsUnit.of_mul_eq_one _ e2)).mul
+      (IsUnit.of_mul_eq_one _ e2)
     rwa [show (2 : K) * 2 * 2 = 8 by norm_num] at this
   have e8 := Ring.mul_inverse_cancel _ h8
   have hden : IsUnit (1 + 60 * c.yQ ^ 2) := by
-    refine isUnit_of_mul_eq_one _ (3 * Ring.inverse 8) ?_
+    refine IsUnit.of_mul_eq_one (3 * Ring.inverse 8) ?_
     rcases hscale with h | h <;> rw [h] <;>
       linear_combination 5 * Ring.inverse (8 : K) * (6 * Ring.inverse (6 : K) + 1) * e6 + e8
   exact ⟨hch, hscale, (neutral_lepton_iff_three_eighths h6 c hch hden).mp hn⟩

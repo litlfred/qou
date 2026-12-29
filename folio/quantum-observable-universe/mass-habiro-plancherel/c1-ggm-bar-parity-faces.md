@@ -1,7 +1,7 @@
 Let $\mathcal{K}$ be the rank-$2$ $q$-difference module of the binding $q$-lift
 recurrence
 $[m+2]_q\,b_{m+2}=b_{m+1}+b_m$
-([The q-difference kernel R is the jet-prolongation symbol, carried by the binding q-lift module](#conj:qdifference-kernel-prolongation-symbol)),
+([the binding generating function](#prop:binding-genfun-qdifference)),
 and let $\mathcal{G}$ be the module of
 $$
 y_{m+2}-(2-q^{m+1})\,y_{m+1}+y_m \;=\; 0,
@@ -37,7 +37,7 @@ without a sign twist, and the twist is forced rather than fitted.
 
 **Conjectural content** is the positive half — that after the $(-1)^{m}$ twist
 the agreement is *exact*, so that the parity is the whole difference and not
-merely a difference. Items 1--3 are established at probe level; the
+merely a difference. Items 1--3 are checked numerically; the
 exact-coefficient identity is open.
 
 **One reading of the positive half is excluded.** The twist inverts *every*

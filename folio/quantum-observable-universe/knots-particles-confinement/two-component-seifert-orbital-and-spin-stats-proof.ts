@@ -24,4 +24,5 @@ export default proof({
       body: "Companion proof narrative for QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats, including the explicit scope comparison between two-strand T(2,k) component parity, raw permutation sign (-1)^{s-r}, and matter-spinor ribbon twist (-1)^{m_matter}.",
     },
   ],
+  citedSteps: [{ cite: "kassel1995" }],
 });
