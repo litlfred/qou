@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T15:18:29Z",
- "generatedBy": "preview-index.yml run 52550386195",
+ "generatedAt": "2026-12-29T15:54:03Z",
+ "generatedBy": "preview-index.yml run 52557140840",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -119,6 +119,63 @@
   }
  },
  "prs": [
+  {
+   "number": 21525,
+   "title": "Which terms a formula can have: sector by cluster, for pairs, many bodies and the grid",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "e75a3dfa440495d46bd161ebd65c2829d30caf97",
+   "branch": "claude/term-completeness-by-sector-2026-12-29",
+   "updatedAt": "2026-12-29T15:45:59Z",
+   "createdAt": "2026-12-29T10:05:13Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM7464RVkeCxGyvWbzq9JH2g"
+   },
+   "preview": "claude-term-completeness-by-sector-2026-12-29"
+  },
+  {
+   "number": 21550,
+   "title": "RT-3 rank 3: fix twelve results that overclaim their Lean",
+   "stage": "ready",
+   "labels": [],
+   "head": "7efbea8aca7a2afede5eb775a2192af7e9edf281",
+   "branch": "claude/rt3-rank3-overclaims-2026-12-29",
+   "updatedAt": "2026-12-29T15:38:11Z",
+   "createdAt": "2026-12-29T15:31:02Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21552,
+   "title": "qou-ogrk: A2 weights 3, 4 and a large-gap model for every weight",
+   "stage": "ready",
+   "labels": [],
+   "head": "9a16a365f6fae53a445fb13c1e96bd66f38215f3",
+   "branch": "claude/a2-weight3-2026-12-29",
+   "updatedAt": "2026-12-29T15:36:02Z",
+   "createdAt": "2026-12-29T15:35:10Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21549,
+   "title": "Antiparticle is the dual strand; N32 becomes a convention, N71 loses its weight clause",
+   "stage": "ready",
+   "labels": [],
+   "head": "b15ec8a5567daba213367e832cd290607ff3977a",
+   "branch": "claude/antiparticle-is-the-dual-2026-12-29",
+   "updatedAt": "2026-12-29T15:21:53Z",
+   "createdAt": "2026-12-29T15:21:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMTURxouGr3V5nuBoWnDLV6p"
+   }
+  },
   {
    "number": 21524,
    "title": "Citation audit: QOU and Speculations papers (qou-au9r)",
@@ -527,24 +584,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
    }
-  },
-  {
-   "number": 21525,
-   "title": "Which terms a formula can have: sector by cluster, for pairs, many bodies and the grid",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "9ad8a34be298feaaf04cacf4eaec50655b7c7b8b",
-   "branch": "claude/term-completeness-by-sector-2026-12-29",
-   "updatedAt": "2026-12-29T10:12:06Z",
-   "createdAt": "2026-12-29T10:05:13Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM7464RVkeCxGyvWbzq9JH2g"
-   },
-   "preview": "claude-term-completeness-by-sector-2026-12-29"
   },
   {
    "number": 21526,
