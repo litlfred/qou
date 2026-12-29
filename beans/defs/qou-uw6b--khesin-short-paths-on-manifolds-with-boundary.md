@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T18:41:59Z
-updated_at: 2026-12-29T10:12:30Z
+updated_at: 2026-12-29T18:25:58Z
 parent: qou-5vkl
 ---
 
@@ -172,3 +172,6 @@ InteriorSimplyConnected.lean: simplyConnectedSpace_interiorOpens_of_halfSpace, n
 
 ## 2026-12-29 10:45Z: combinators generalised
 Fam2.comp/jn/rev landed (Fam.* kept as one-measure corollaries; cone rebuilds clean). Note: Scatter I nu0 nu a already has two measures, so Fam.scatter generalises directly. Remaining Fam consumers: Fam.off (Off nu m), mean_kap / mean_dbl (integrate over nu, IsFiniteMeasure, global hI; apply on interiorOpens with nu0 = nu.restrict S), fam_cone_leg, CellMean, CellDom, ClassDom, BrkEq, EdgeFam, LinkGrid, Cones, EndLoops, FixedLoop, Families, TwoFamilies. Pattern: change the statement to Fam2 I nu0 nu, keep a Fam.* wrapper theorem (an alias breaks field notation), then rebuild the cone (~8 min).
+
+## 2026-12-29 20:00Z: two-measure consumers, kernel means need no compactness
+Pushed (PR 20814): Off2 + Fam2.off, Fam2.scatter, lintegral_kap_comp_le2, lintegral_comp_off_le2, mean_kap2, mean_dbl_of2, mean_dbl2. The old names are one-measure wrappers. The full ShortPathsClosed cone rebuilds with 0 errors after each step. Finding: exists_kap_le, mean_kap and mean_dbl never used CompactSpace M (an unused section instance, now dropped), so the kernel-mean chain runs on interiorOpens as is. 153 cone files carry [CompactSpace M]; files that actually use compactness are about 17 (Legs, Families, GeodesicUniform, LinkLe, SmoothApproximation, TwoFamilies, IsGaugeField, ExistsChartRadius, ExistsGaugeLeLen, ExistsNetChart, ExistsFill, ExistsUniformBox, ExistsInChartBall, KernelCover), and most already have Boundary/*On compact-set variants. Next: route Families/TwoFamilies/Legs through the On variants with nu0 = nu.restrict S.
