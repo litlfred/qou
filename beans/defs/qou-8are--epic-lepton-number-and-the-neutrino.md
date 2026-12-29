@@ -36,5 +36,6 @@ Rules: no empirical values in formal proofs; no fitting; literature first; axiom
   - [x] Given S0 and S1 the clause added to N34 (PR 20374) is a theorem. Not edited.
   - [x] Volume I axioms alone do not exclude the label: the universal frame sees it, and A ⊗ R[M] passes N0 to W3 (by hand).
   - [x] M_R is not fixed by the axioms.
-  - [ ] Owner decision: put the result and the neutrino definition (section 7 of the audit note) on a page, or not. Next step after that: import in `QOU.lean`, blocks, PR once the axioms branch has landed.
+  - [x] Owner tap 2026-12-29 17:17Z "Yes, prepare the page and a PR" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMSxo3gFK1tsHqQ7gKW9e978). Pages written in 18f504a95: `def:sm-neutrino`, `prop:sm-neutrino-self-dual`, `prop:sm-no-hidden-label`, `rem:sm-neutrino-scope`; `def:neutrino-knot` keeps the word and is retitled. Lean imported in `QOU.lean`. KG check and paper preflight pass; strangler diff shows only the two missing agreement reviews.
+  - [ ] Next, once the axioms PR (`qou-sm3a`) has landed: merge main, regenerate, independent agreement review of the two propositions (not done yet), open ONE PR (covered by the tap). The owner reads it before any merge.
   - [ ] Lean model with V, W and L together (`qou-sm3a`).
