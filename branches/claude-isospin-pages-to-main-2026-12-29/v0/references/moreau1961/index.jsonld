@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/moreau1961",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Constantes d'un îlot tourbillonnaire en fluide parfait barotrope",
+  "dcterms:creator": [
+    "Moreau, Jean-Jacques"
+  ],
+  "dcterms:issued": "1961",
+  "dcterms:isPartOf": "Comptes Rendus hebdomadaires des séances de l'Académie des Sciences",
+  "bibo:volume": "252",
+  "bibo:pages": "2810-2812",
+  "dcterms:identifier": "https://comptes-rendus.academie-sciences.fr/mecanique/articles/10.1016/j.crme.2017.12.006/"
+}

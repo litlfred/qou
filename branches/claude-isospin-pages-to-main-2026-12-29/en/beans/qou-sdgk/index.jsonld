@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sdgk",
+  "dcterms:title": "Strands of degree k and the three Noether axioms (N0 Continuum, N1, N2 One volume)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-29T18:05:00Z",
+  "dcterms:modified": "2026-12-29T18:50:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-x2v3/",
+    "dcterms:identifier": "qou-x2v3",
+    "dcterms:title": "Epic: coordinate-free definitions, charts only for computation"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sdgk--strands-of-degree-k-and-the-three-noether-axioms.md"
+  },
+  "dcterms:description": "**Pull request.** PR #21572 (branch `claude/strands-of-degree-k-2026-12-29`, base main; contains #21515 and #21557). Draft: five results have a step proved by hand, listed in its text. No merge grant.\n\n**Owner rulings** (rows in `docs/coordination/owner-rulings.md` on the branch): \"Say it in S0\" 17:36:31Z, \"Noetherian\" 17:37:59Z (the length-two ring), \"Yes, use these three\" 17:57:18Z, N1 for \"Each fundamental strand\" 18:17:00Z, \"Keep it\" 18:18:45Z (existence rests on quantum SU(2)), weight model \"in rmk.\" 18:19:53Z.\n\n**Done.**\n- Pages: `def:fundamental-object` (mixed partials, chain, N0, N2), `prop:fundamental-strand-degree` (n <= k; n = k for k = 2, 3), `def:flavoured-quantum-observable-universe` (W of degree three), the N0 wording across the paper.\n- New in `sec:vacuum-forces`: `prop:two-eigenvalue-strand`, `prop:strand-dimension-duality`, `def:` and `prop:exterior-states-of-a-sum`.\n- Lean: `MathlibExt/StrandAntisymmetriser.lean`, `MathlibExt/MixedPartialRing.lean`, `FundamentalStrand.lean` on the length-two ring.\n\n- Lean since then: `StrandDimension`, `StrandDuality`, `ExteriorStatesOfASum`, `HiddenCharge`, `RegularRank` (all in `MathlibExt/`, standard axioms).\n\n**Open.**\n1. Lean: exact chain gives the recursion of `RegularRank`; N0, N1, N2 as fields of a fundamental strand in place of the Noetherian condition; the same for quantum SU(2) (`thm:comodule-universe`, `prop:quantum-observable-universe-exists`).\n2. Lean: N1 fails for `prop:weight-model`; N1 for `thm:universe-with-given-loop-value`.\n3. Volume duality between levels i and k - i for 1 < i < k - 1 (first case k = 4).\n4. n = k for k >= 4 without a two-eigenvalue crossing: not known here."
+}

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:sm-fc-assumptions</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-sm-fc-assumptions",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:sm-fc-assumptions",
+  "kind": "remark",
+  "title": "What is assumed",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-standard-model-sectors",
+    "papers/quantum-observable-universe/blocks/prop-sector-independence",
+    "papers/quantum-observable-universe/blocks/prop-fundamental-strand-degree"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-standard-model-sectors",
+  "tags": [
+    "assumptions",
+    "scope",
+    "sector"
+  ],
+  "text": "sm-fc-assumptions.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-sm-fc-assumptions/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:sm-fc-assumptions</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-sm-fc-assumptions</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:sm-fc-assumptions">en/quantum-observable-universe/#rem:sm-fc-assumptions</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark II.2.2</span> <strong>What is assumed.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What a force, a degree and a sector are</td>
+<td>definitions in Volume I, before any transcription</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">V</code> is a <a href="../../../../../en/quantum-observable-universe/#def:fundamental-object">fundamental strand</a> of degree two, so <code class="language-math math-inline">\Lambda^2 V \cong \mathbf{1}</code></td>
+<td>axiom of a quantum observable universe</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">V</code> has rank two</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:fundamental-strand-degree">derived</a> from the axiom above</td>
+</tr>
+<tr>
+<td>There is a second fundamental strand <code class="language-math math-inline">W</code>, bigger than <code class="language-math math-inline">V</code></td>
+<td>axiom of a flavoured universe</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">W</code> has three states, <code class="language-math math-inline">\Lambda^3 W \cong \mathbf{1}</code>, and <code class="language-math math-inline">W</code> is not its own antistrand</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:fundamental-strand-degree">derived</a> from the two axioms above</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">V</code> and <code class="language-math math-inline">W</code> do not meet themselves by a phase, so their forces are not zero</td>
+<td>assumed; it fails at <code class="language-math math-inline">q^2 = 1</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">V</code> and <code class="language-math math-inline">W</code> do not act on each other</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:sector-independence">follows</a> if they meet by a scalar; that they do is assumed</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\langle V \rangle</code> and <code class="language-math math-inline">\langle W \rangle</code> share only the vacuum</td>
+<td>assumed</td>
+</tr>
+<tr>
+<td>There is a charge line <code class="language-math math-inline">L</code>, independent of both</td>
+<td>assumed</td>
+</tr>
+<tr>
+<td>No power of <code class="language-math math-inline">L</code> is transparent to <code class="language-math math-inline">L</code>, so hypercharge is a whole number of units</td>
+<td>assumed</td>
+</tr>
+<tr>
+<td>The phase of <code class="language-math math-inline">L</code> may be chosen at every point of space, which gives the hypercharge field; the photon is its mixture with the neutral weak field</td>
+<td>the usual gauge argument, assumed</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">V</code> and <code class="language-math math-inline">W</code> have carriers, for example because idempotents split and their loop values are units</td>
+<td>assumed</td>
+</tr>
+<tr>
+<td>There are no further strands</td>
+<td>assumed</td>
+</tr>
+<tr>
+<td>Matter is built from exterior states of one <code class="language-math math-inline">W</code> ladder and one <code class="language-math math-inline">V</code> ladder, with <code class="language-math math-inline">i + j</code> even</td>
+<td>assumed (<a href="../../../../../en/quantum-observable-universe/#chap:sm-one-generation">One Generation</a>)</td>
+</tr>
+<tr>
+<td>A colour strand carries hypercharge <code class="language-math math-inline">-\tfrac13</code> and a weak strand <code class="language-math math-inline">+\tfrac12</code></td>
+<td>the ratio follows if three of one and two of the other are neutral together; that they are, and the scale, are assumed</td>
+</tr>
+<tr>
+<td>There are three generations</td>
+<td>assumed here</td>
+</tr>
+<tr>
+<td>Everything built from these strands is made of products from the three sectors, and matter is the sixteen states</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:sm-constituents-complete">proved</a>, given the lines above</td>
+</tr>
+<tr>
+<td>The weak force acts on left-handed particles only</td>
+<td>assumed, by saying which particles contain <code class="language-math math-inline">V</code></td>
+</tr>
+<tr>
+<td>The sizes of the three couplings and all masses</td>
+<td>not decided by the sectors</td>
+</tr>
+</tbody>
+</table>
+<p>Every line marked as an axiom or as assumed is a place where another universe could be different.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/sm-forces-and-charges/sm-fc-assumptions.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/sm-forces-and-charges/sm-fc-assumptions.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:sm-fc-assumptions</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>What is assumed</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-standard-model-sectors</li><li>papers/quantum-observable-universe/blocks/prop-sector-independence</li><li>papers/quantum-observable-universe/blocks/prop-fundamental-strand-degree</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-standard-model-sectors</dd>
+<dt>tags</dt><dd><ul><li>assumptions</li><li>scope</li><li>sector</li></ul></dd>
+<dt>text</dt><dd>sm-fc-assumptions.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

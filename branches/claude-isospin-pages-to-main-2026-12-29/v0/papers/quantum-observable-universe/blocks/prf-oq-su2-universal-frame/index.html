@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:oq-su2-universal-frame</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-oq-su2-universal-frame",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:oq-su2-universal-frame",
+  "kind": "proof",
+  "title": "Proof that the comodules determine $\\mathcal{O}_q(\\mathrm{SU}(2))$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-universal-frame",
+    "papers/quantum-observable-universe/blocks/prop-strands-determine-aether",
+    "papers/quantum-observable-universe/blocks/prf-comodule-universe",
+    "papers/quantum-observable-universe/blocks/prf-haar-pairing-time"
+  ],
+  "cites": [
+    "references/majid1995"
+  ],
+  "text": "oq-su2-universal-frame-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-oq-su2-universal-frame/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:oq-su2-universal-frame</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-oq-su2-universal-frame</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:oq-su2-universal-frame">en/quantum-observable-universe/#prf:oq-su2-universal-frame</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that the comodules determine <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code>.</strong> A natural family is known once it is known on one comodule, namely <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code> itself, because every comodule <code class="language-math math-inline">X</code> embeds into <code class="language-math math-inline">X \otimes \mathcal{O}_q(\mathrm{SU}(2))</code> by its own coaction, and the counit undoes the embedding. This gives the universal property for the coaction written on the right. The crossing and the braided antipode, which is invertible, carry it to the left. Everything else follows from the coaction being compatible with products and pairings.</p>
+<p><strong>Notation.</strong> Write <code class="language-math math-inline">\mathcal{O} = \mathcal{O}_q(\mathrm{SU}(2))</code>, <code class="language-math math-inline">\rho_X(x) = x_{(0)} \otimes x_{(1)}</code> for the coaction of <code class="language-math math-inline">X</code>, <code class="language-math math-inline">S</code> for the antipode of <code class="language-math math-inline">\mathcal{O}</code> and <code class="language-math math-inline">\underline{S}</code> for the antipode of the Hopf object <code class="language-math math-inline">A</code>. Seen as a map <code class="language-math math-inline">X \to X \otimes A</code>, <code class="language-math math-inline">\rho_X</code> is a map of comodules when <code class="language-math math-inline">A</code> carries the adjoint coaction <code class="language-math math-inline">a \mapsto a_{(2)} \otimes S(a_{(1)})\, a_{(3)}</code>. The frame is <code class="language-math math-inline">\delta_X = (\underline{S} \otimes \mathrm{id}_X) \circ \beta_{X,A} \circ \rho_X</code>. Let <code class="language-math math-inline">r</code> be the form that defines the braiding, <code class="language-math math-inline">\beta(x \otimes y) = r(x_{(1)}, y_{(1)})\, y_{(0)} \otimes x_{(0)}</code>.</p>
+<p><strong>The universal property on the right.</strong> Let <code class="language-math math-inline">\varphi_X \colon X \otimes B \to X \otimes D</code> be natural in <code class="language-math math-inline">X</code>. Let <code class="language-math math-inline">\mathcal{O}</code> also stand for the comodule with coaction <code class="language-math math-inline">\Delta</code>, and put</p>
+<pre><code class="language-math math-display">  g(a \otimes b) \;=\; (\varepsilon \otimes \mathrm{id}_D)\, \varphi_{\mathcal{O}}(a \otimes b) .</code></pre>
+<p>Give <code class="language-math math-inline">X \otimes \mathcal{O}</code> the coaction on the second factor only. Two kinds of maps of comodules into it are needed: <code class="language-math math-inline">\mathcal{O} \to X \otimes \mathcal{O}</code>, <code class="language-math math-inline">a \mapsto x \otimes a</code> for each <code class="language-math math-inline">x \in X</code>, and <code class="language-math math-inline">X \to X \otimes \mathcal{O}</code>, <code class="language-math math-inline">x \mapsto \rho_X(x)</code>. Naturality for the first kind computes <code class="language-math math-inline">\varphi_{X \otimes \mathcal{O}}</code> from <code class="language-math math-inline">\varphi_{\mathcal{O}}</code>. Naturality for the second then gives <code class="language-math math-inline">(\rho_X \otimes \mathrm{id}_D)\, \varphi_X(x \otimes b) = x_{(0)} \otimes \varphi_{\mathcal{O}}(x_{(1)} \otimes b)</code>. Apply <code class="language-math math-inline">\varepsilon</code> to the factor <code class="language-math math-inline">\mathcal{O}</code>:</p>
+<pre><code class="language-math math-display">  \varphi_X(x \otimes b) \;=\; x_{(0)} \otimes g(x_{(1)} \otimes b) . \tag{1}</code></pre>
+<p>So the family is given by <code class="language-math math-inline">g</code>. Conversely, if (1) holds for some <code class="language-math math-inline">g</code>, then its case <code class="language-math math-inline">X = \mathcal{O}</code> with <code class="language-math math-inline">\varepsilon</code> applied returns <code class="language-math math-inline">g</code>, so <code class="language-math math-inline">g</code> is unique.</p>
+<p>It remains that <code class="language-math math-inline">g</code> is a map of comodules on <code class="language-math math-inline">A \otimes B</code>, with the adjoint coaction on <code class="language-math math-inline">A</code>. By (1), <code class="language-math math-inline">\varphi_{\mathcal{O}}(a \otimes b) = a_{(1)} \otimes g(a_{(2)} \otimes b)</code>. That <code class="language-math math-inline">\varphi_{\mathcal{O}}</code> is a map of comodules says, with <code class="language-math math-inline">g = g_{(0)} \otimes g_{(1)}</code> for the coaction of <code class="language-math math-inline">D</code>,</p>
+<pre><code class="language-math math-display">  a_{(1)} \otimes g(a_{(3)} \otimes b)_{(0)} \otimes a_{(2)}\, g(a_{(3)} \otimes b)_{(1)} \;=\; a_{(1)} \otimes g(a_{(2)} \otimes b_{(0)}) \otimes a_{(3)}\, b_{(1)} .</code></pre>
+<p>Multiply the last factor on the left by <code class="language-math math-inline">S</code> of the first. On the left side <code class="language-math math-inline">S(a_{(1)})\, a_{(2)}</code> cancels, and what remains is</p>
+<pre><code class="language-math math-display">  \rho_D\bigl(g(a \otimes b)\bigr) \;=\; g(a_{(2)} \otimes b_{(0)}) \otimes S(a_{(1)})\, a_{(3)}\, b_{(1)} ,</code></pre>
+<p>which is the claim.</p>
+<p><strong>The braided antipode is invertible.</strong> Let <code class="language-math math-inline">c = (c_{ij})</code> be the coefficients of a comodule with a finite basis. The definition of <code class="language-math math-inline">\underline{S}</code> writes each <code class="language-math math-inline">\underline{S}(c_{ij})</code> as a combination of the <code class="language-math math-inline">S(c_{kl})</code>, with coefficients that are values of <code class="language-math math-inline">r</code>, and those coefficients can be inverted, again by values of <code class="language-math math-inline">r</code>. So each <code class="language-math math-inline">S(c_{kl})</code> is a combination of the <code class="language-math math-inline">\underline{S}(c_{ij})</code>. Since <code class="language-math math-inline">S</code> is bijective and the coefficients of the tensor powers of <code class="language-math math-inline">V = R^2</code>, the comodule with coefficients <code class="language-math math-inline">u_{ij}</code>, span <code class="language-math math-inline">\mathcal{O}</code>, <code class="language-math math-inline">\underline{S}</code> is surjective. The same formulas show that <code class="language-math math-inline">S^{-1} \circ \underline{S}</code> carries the span of the words of each length in the generators onto itself. Each such span is a finitely generated module, so is a sum of finitely many of them, and every element of <code class="language-math math-inline">\mathcal{O}</code> lies in such a sum. A surjective endomorphism of a finitely generated module over a commutative ring is injective. So <code class="language-math math-inline">S^{-1} \circ \underline{S}</code>, and with it <code class="language-math math-inline">\underline{S}</code>, is injective.</p>
+<p><strong>Item 1.</strong> A family <code class="language-math math-inline">\varphi_X \colon B \otimes X \to D \otimes X</code> and the family <code class="language-math math-inline">\beta_{X,D}^{-1} \circ \varphi_X \circ \beta_{X,B} \colon X \otimes B \to X \otimes D</code> determine each other. Let <code class="language-math math-inline">g</code> be the map of the second family. Pulling the crossings through, the family <code class="language-math math-inline">(g' \otimes \mathrm{id}_X) \circ (\mathrm{id}_B \otimes \delta_X)</code> of a map <code class="language-math math-inline">g' \colon B \otimes A \to D</code> corresponds in this way to the map <code class="language-math math-inline">g' \circ (\mathrm{id}_B \otimes \underline{S}) \circ \beta_{A,B}</code>. Since <code class="language-math math-inline">\underline{S}</code> and <code class="language-math math-inline">\beta_{A,B}</code> are invertible, exactly one <code class="language-math math-inline">g'</code> gives <code class="language-math math-inline">g</code>.</p>
+<p><strong>Item 2.</strong> The laws for <code class="language-math math-inline">\Delta</code> and <code class="language-math math-inline">\varepsilon</code> are the coassociativity and counit laws of <code class="language-math math-inline">\rho_X</code>, carried to the left by the crossing and <code class="language-math math-inline">\underline{S}</code>, which reverses the coproduct. For the product, the coaction on <code class="language-math math-inline">X \otimes Y</code> is <code class="language-math math-inline">x_{(0)} \otimes y_{(0)} \otimes x_{(1)} y_{(1)}</code>, with the ordinary product. The product of <code class="language-math math-inline">A</code> was made to absorb the crossing of <code class="language-math math-inline">x_{(1)}</code>, which carries the adjoint coaction, with the strand <code class="language-math math-inline">y_{(0)}</code>:</p>
+<pre><code class="language-math math-display">  r\bigl(S(a_{(1)})\, a_{(3)},\, b_{(1)}\bigr)\; a_{(2)} \mathbin{\underline{\cdot}} b_{(2)} \;=\; a\, b . \tag{2}</code></pre>
+<p>This is the definition of the braided product solved for the ordinary one <span class="cite" data-keys="majid1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/majid1995/">Majid 1995</a>]</span>. By (2),</p>
+<pre><code class="language-math math-display">  \rho_{X \otimes Y} \;=\; (\mathrm{id}_{X \otimes Y} \otimes \mu) \circ (\mathrm{id}_X \otimes \beta_{A,Y} \otimes \mathrm{id}_A) \circ (\rho_X \otimes \rho_Y) .</code></pre>
+<p>The antipode of a Hopf object reverses products, <code class="language-math math-inline">\underline{S} \circ \mu = \mu \circ \beta_{A,A} \circ (\underline{S} \otimes \underline{S})</code>. So exchange the strands before moving <code class="language-math math-inline">A</code> to the left. Naturality of <code class="language-math math-inline">\delta</code> on <code class="language-math math-inline">\beta_{Y,X}</code> says</p>
+<pre><code class="language-math math-display">  \delta_{X \otimes Y} \circ \beta_{Y,X} \;=\; (\mathrm{id}_A \otimes \beta_{Y,X}) \circ \delta_{Y \otimes X} .</code></pre>
+<p>In <code class="language-math math-inline">\delta_{Y \otimes X}</code> the antipode puts the aether of <code class="language-math math-inline">X</code> in front of the aether of <code class="language-math math-inline">Y</code>, which is the order needed for <code class="language-math math-inline">X \otimes Y</code>. Both the right side and the formula of item 2 composed with <code class="language-math math-inline">\beta_{Y,X}</code> are then <code class="language-math math-inline">\rho_Y \otimes \rho_X</code>, followed by one and the same braid, by <code class="language-math math-inline">\underline{S} \otimes \underline{S}</code> and by <code class="language-math math-inline">\mu</code>. The braids agree because the crossing of the pair <code class="language-math math-inline">Y \otimes A</code> with the pair <code class="language-math math-inline">X \otimes A</code> can be made one strand at a time, and <code class="language-math math-inline">\beta_{Y,X}</code> can then be moved past the crossing of <code class="language-math math-inline">X \otimes Y</code> with <code class="language-math math-inline">A \otimes A</code> by naturality. Cancel <code class="language-math math-inline">\beta_{Y,X}</code>.</p>
+<p><strong>Item 3.</strong> Let <code class="language-math math-inline">e \colon X \otimes Y \to R</code> be a map of comodules: <code class="language-math math-inline">e(x_{(0)} \otimes y_{(0)})\, x_{(1)} y_{(1)} = e(x \otimes y)\, 1</code>. Put <code class="language-math math-inline">y_{(0)} \otimes S(y_{(1)})</code> in place of <code class="language-math math-inline">y</code> and multiply. Since <code class="language-math math-inline">y_{(1)}\, S(y_{(2)}) = \varepsilon(y_{(1)})\, 1</code>,</p>
+<pre><code class="language-math math-display">  e(x_{(0)} \otimes y)\, x_{(1)} \;=\; e(x \otimes y_{(0)})\, S(y_{(1)}) .</code></pre>
+<p>The time operator acts by one functional <code class="language-math math-inline">t</code>, <code class="language-math math-inline">Tx = t(x_{(1)})\, x_{(0)}</code>, and <code class="language-math math-inline">t \circ S = t</code> by the <a href="../../../../../en/quantum-observable-universe/#prf:haar-pairing-time">proof for the Haar pairing</a>. Apply <code class="language-math math-inline">t</code> to both sides.</p>
+<p><strong>Item 4.</strong> By item 6 of <a href="../../../../../en/quantum-observable-universe/#prop:strands-determine-aether">the strands determine the aether</a>, whose hypotheses are items 1 and 2, <code class="language-math math-inline">f \circ \mu \circ \beta_{A,A} \circ (\mathrm{id}_A \otimes T_A) = f \circ \mu</code>. By item 3 a turn can be moved across <code class="language-math math-inline">f \circ \mu</code>, so <a href="../../../../../en/quantum-observable-universe/#prf:strands-determine-aether">the first factor can pay instead of the second</a>.</p>
+<p><strong>The last statement.</strong> The category <code class="language-math math-inline">\mathbf{C}</code> is balanced, and <code class="language-math math-inline">A</code> is a Hopf object of it, by the <a href="../../../../../en/quantum-observable-universe/#prf:comodule-universe">proof of the theorem on the comodule universe</a>. Items 1 and 2 are axiom Frame.</p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/oq-su2-universal-frame-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/oq-su2-universal-frame-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:oq-su2-universal-frame</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the comodules determine $\mathcal{O}_q(\mathrm{SU}(2))$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-oq-su2-universal-frame</li><li>papers/quantum-observable-universe/blocks/prop-strands-determine-aether</li><li>papers/quantum-observable-universe/blocks/prf-comodule-universe</li><li>papers/quantum-observable-universe/blocks/prf-haar-pairing-time</li></ul></dd>
+<dt>cites</dt><dd>references/majid1995</dd>
+<dt>text</dt><dd>oq-su2-universal-frame-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
