@@ -8,7 +8,7 @@ priority: high
 tags:
     - needs-owner-ok
 created_at: 2026-11-23T21:31:08Z
-updated_at: 2026-12-27T18:15:00Z
+updated_at: 2026-12-29T08:40:00Z
 parent: qou-s028
 ---
 
@@ -75,3 +75,6 @@ Pass: literature (LQG puncture area, Kaul–Majumdar, Carlip) first, preregistra
 
 ## 2026-12-27 19:00Z — result, thread "Define horizon area for the entropy conjecture" (PR #20935, issue #20934)
 Scope-(a) negative, class now has content. `QOU/Core/HorizonCorpusArea.lean` (sorry-free): `LCQHorizonCorpusAreaConjecture` fixes the area N·a₀ first and uses corpus ħ_q, c_q, G_q; it holds iff a₀ = 4qs (corpusConjecture_iff). Five pre-registered corpus areas (q⁻², q⁻¹ħ_q, 1, q⁻¹, q) are all ≤ q for q > 1, so with 4s > 1 (s = ln 2) none passes at any q > 1 (corpusArea_candidates_refuted); an N² area never passes. Probe: needed s is 0.03–0.36 of ln 2. Prereg bafa157ac4. Five papers ingested. Open: a corpus area > q per puncture; retiring the old empty class needs owner consent. PR waits on owner OK (math PR). Stays open (conjecture open).
+
+## 2026-12-29T08:40Z — old class retired (owner card 08:24Z "Retire old class to fsh-guts")
+LCQHorizonPunctureAreaConjecture and bekenstein_hawking_and_puncture_lock_of_lcq are removed from QOU/Core/ReebLengthTimeAndLightConeEntropy.lean. The bin copy is fsh-guts/retired-lean/core/ReebLengthTimeAndLightConeEntropy.lean (fsh-guts ad686e2c2c2). Lean-direct exit 0 on both edited files. Ships on PR #21492. Still open (Rule 13a): a corpus area larger than q per puncture, for LCQHorizonCorpusAreaConjecture.
