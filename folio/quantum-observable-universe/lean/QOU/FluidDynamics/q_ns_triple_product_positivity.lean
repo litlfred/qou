@@ -12,7 +12,8 @@ blocking lemma of the eigenvalue cut (#11367).
 
 ## Statement
 
-`haar_triple_nonneg`: over an ordered field, for `0 < q` with `q² ≠ 1`, and all `k, m, n`,
+`haar_triple_nonneg`: over an ordered commutative ring in which every `[n]_{q²}`, `n ≥ 1`, is a
+unit, for `0 < q`, and all `k, m, n`,
 
   `h(p_k · p_m p_n) ≥ 0`,
 
@@ -36,7 +37,7 @@ the diagonal coefficients as the reason. That sign is not the reason.)
 This route avoids the full q-Clebsch–Gordan decomposition. It is a weight-zero shadow of it.
 
 1. **Chains** (`q_ns_spin_chain`). `E = fieldPlus` and `F = fieldMinus` satisfy
-   `(1 − q⁻²)(EF − q² FE) = 1 − k²`. If `L p = λ p` with `L = EF`, then
+   `(1 − q⁻²)(EF − q² FE) = 1 − k²`, and `EF − q² FE` kills `K[ζ]`. If `L p = λ p` with `L = EF`, then
    `E F^{i+1} p = μ_i F^i p` and `F E^{i+1} p = ν_i E^i p`, with
    `μ_i = q^{2i}(λ − λ_i)` and `ν_i = q^{−2i−2}(λ − λ_i)`.
 2. **The weight-zero chain.** Put `u⁺_i = F^i p_m · E^i p_n` and `u⁻_i = E^i p_m · F^i p_n`.
@@ -44,9 +45,9 @@ This route avoids the full q-Clebsch–Gordan decomposition. It is a weight-zero
    `u⁻_{s+1}, u⁻_s, …, u⁻_1, p_m p_n, u⁺_1, …, u⁺_s, u⁺_{s+1}` (`lap_wN`). Here
    `s = min(m, n)`, so `λ_m = λ_s` or `λ_n = λ_s`. That makes the tail
    `span {u^±_i : i > s}` `L`-invariant (`lap_Ytail`).
-3. **The counit kills the tail.** A torus weight argument gives `ε(u^±_i) = 0` for `i ≥ 1`
+3. **The counit kills the tail.** The explicit form of the chains gives `ε(u^±_i) = 0` for `i ≥ 1`
    (`counit_Ytail`), while `ε(p_m p_n) = p_m(0) p_n(0)`.
-4. **The square** (`q_ns_lagrange_square`). For `0 < q`, `q² ≠ 1`, `λ` is strictly increasing
+4. **The square** (`q_ns_lagrange_square`). For `0 < q`, `λ` is strictly increasing
    (`lam_strictMono`), so the off-diagonal products of the tridiagonal matrix `T` are positive.
    Then `T` is symmetric for a positive weight, and `(g(T)²)_{ss} ≥ 0` for every polynomial
    `g`. So `ε(g(L)²(p_m p_n)) = p_m(0) p_n(0) · t` with `t ≥ 0` (`counit_aeval_sq`).
@@ -73,7 +74,7 @@ open QOU.AlgebraicSubstrate QOU.AlgebraicSubstrate.OqSU2
 open QOU.FluidDynamics.SpinChain QOU.FluidDynamics.LagrangeSquare
 open QOU.FluidDynamics.TriadRaising
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 local notation "PP" => ((q : K) * q)
 
@@ -108,7 +109,7 @@ theorem aeval_jacobiPoly (g : K[X]) (k : ℕ) :
     rw [this, smul_smul]
 
 /-- `h(A · g(Lp) B) = h(g(Lp) A · B)`. -/
-theorem haar_aeval_symm (hq : ∀ n, qSqNum q n ≠ 0) (g : K[X]) (A B : K[X]) :
+theorem haar_aeval_symm (hq : ∀ n, IsUnit (qSqNum q n)) (g : K[X]) (A B : K[X]) :
     haarState q (ev q A * ev q (aeval (Lp q) g B)) =
       haarState q (ev q (aeval (Lp q) g A) * ev q B) := by
   have hpow : ∀ n (A B : K[X]), haarState q (ev q A * ev q ((Lp q ^ n) B)) =
@@ -119,7 +120,7 @@ theorem haar_aeval_symm (hq : ∀ n, qSqNum q n ≠ 0) (g : K[X]) (A B : K[X]) :
     | succ n ih =>
       intro A B
       rw [pow_succ', Module.End.mul_apply, ev_Lp,
-        haarState_poly_lap_symm q (fun n => IsUnit.mk0 _ (hq n)), ← ev_Lp, ev_comm,
+        haarState_poly_lap_symm q hq, ← ev_Lp, ev_comm,
         ih, ← pow_succ', pow_succ, Module.End.mul_apply]
   induction g using Polynomial.induction_on' with
   | add f g hf hg => simp only [map_add, LinearMap.add_apply, mul_add, add_mul, hf, hg]
@@ -215,36 +216,24 @@ theorem tri_col_sum {M : Type*} [AddCommGroup M] [Module K M] (N : ℕ) (d U W :
 
 section Order
 
-variable [LinearOrder K] [IsStrictOrderedRing K] (hq0 : 0 < (q : K)) (hq1 : (q : K) * q ≠ 1)
-include hq0 hq1
+variable [LinearOrder K] [IsStrictOrderedRing K] (hq0 : 0 < (q : K))
+include hq0
 
 theorem lam_lt_succ (i : ℕ) : lam q i < lam q (i + 1) := by
-  have hp := QLegendreRecurrence.hp_of_pos_ne_one q hq0 hq1
   have hP0 : 0 < PP := mul_pos hq0 hq0
-  have hz : 0 < PP ^ i := pow_pos hP0 i
-  have e : PP ^ 2 * (PP ^ i) ^ 2 = (PP ^ (i + 1)) ^ 2 := by ring
-  rw [← sub_pos, QLegendreNorm.lam_succ_sub q hp i, e]
-  rcases lt_or_gt_of_ne hq1 with h | h
-  · apply div_pos_of_neg_of_neg
-    · rw [sub_neg]
-      exact pow_lt_one₀ (by positivity) (pow_lt_one₀ hP0.le h (by omega)) (by omega)
-    · exact mul_neg_of_neg_of_pos (sub_neg.mpr h) hz
-  · apply div_pos
-    · rw [sub_pos]
-      exact one_lt_pow₀ (one_lt_pow₀ h (by omega)) (by omega)
-    · exact mul_pos (sub_pos.mpr h) hz
+  have h := QLegendreNorm.pow_mul_lam_succ_sub q i
+  exact sub_pos.1 ((mul_pos_iff_of_pos_left (pow_pos hP0 i)).1 (h ▸ QLegendreNorm.jk_pos hP0 (2 * i + 1)))
 
-theorem lam_strictMono : StrictMono (lam q) := strictMono_nat_of_lt_succ (lam_lt_succ q hq0 hq1)
+theorem lam_strictMono : StrictMono (lam q) := strictMono_nat_of_lt_succ (lam_lt_succ q hq0)
 
-omit hq1 in
 theorem qi_pos : 0 < qi := by
-  rw [Units.val_inv_eq_inv_val]; exact inv_pos.mpr hq0
+  have h1 : (q : K) * qi = 1 := q.mul_inv
+  exact pos_of_mul_pos_right (h1 ▸ one_pos) hq0.le
 
-omit hq0 hq1 in
+omit hq0 in
 theorem jk_pos {x : K} (hx : 0 < x) (n : ℕ) : 0 < jk x (n + 1) :=
   sum_pos (fun i _ => pow_pos hx i) nonempty_range_add_one
 
-omit hq1 in
 theorem subd_pos (j : ℕ) : 0 < subd q j := by
   have hr := qi_pos q hq0
   exact mul_pos (jk_pos (mul_pos hr hr) _)
@@ -257,7 +246,7 @@ theorem coeff_jacobiPoly_pos (n : ℕ) : ∀ d, d ≤ n → 0 < (jacobiPoly q n)
   | zero =>
     intro _
     rw [Nat.sub_zero, coeff_jacobiPoly]
-    exact prod_pos fun k hk => sub_pos.mpr (lam_strictMono q hq0 hq1 (mem_range.mp hk))
+    exact prod_pos fun k hk => sub_pos.mpr (lam_strictMono q hq0 (mem_range.mp hk))
   | succ d ih =>
     intro hd
     have ih' := ih (by omega)
@@ -266,20 +255,19 @@ theorem coeff_jacobiPoly_pos (n : ℕ) : ∀ d, d ≤ n → 0 < (jacobiPoly q n)
     rw [hj1] at ih'
     have e := congrArg (fun P => P.coeff j) (Lp_jacobiPoly q n)
     simp only [QLegendreNorm.coeff_Lp, coeff_smul, smul_eq_mul] at e
-    have hlt : 0 < lam q n - lam q j := sub_pos.mpr (lam_strictMono q hq0 hq1 (by omega))
-    have : (jacobiPoly q n).coeff j = subd q j * (jacobiPoly q n).coeff (j + 1) /
-        (lam q n - lam q j) := eq_div_of_mul_eq hlt.ne' (by linear_combination -e)
-    rw [this]
-    exact div_pos (mul_pos (subd_pos q hq0 j) ih') hlt
+    have hlt : 0 < lam q n - lam q j := sub_pos.mpr (lam_strictMono q hq0 (by omega))
+    have h : (lam q n - lam q j) * (jacobiPoly q n).coeff j =
+        subd q j * (jacobiPoly q n).coeff (j + 1) := by linear_combination -e
+    exact (mul_pos_iff_of_pos_left hlt).1 (h ▸ mul_pos (subd_pos q hq0 j) ih')
 
 theorem eval_zero_jacobiPoly_pos (n : ℕ) : 0 < (jacobiPoly q n).eval 0 := by
   rw [← coeff_zero_eq_eval_zero]
-  simpa using coeff_jacobiPoly_pos q hq0 hq1 n n le_rfl
+  simpa using coeff_jacobiPoly_pos q hq0 n n le_rfl
 
 end Order
 
-variable (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1)
-include hp
+variable (hu : ∀ n : ℕ, IsUnit (jk ((q : K) * q) (n + 1)))
+include hu
 
 /-- An eigenvector of `Lp` for `λ_k` with no `ζ^k` term is zero. -/
 theorem eigen_eq_zero (k : ℕ) {R : K[X]} (hR : Lp q R = lam q k • R) (hk : R.coeff k = 0) :
@@ -296,12 +284,12 @@ theorem eigen_eq_zero (k : ℕ) {R : K[X]} (hR : Lp q R = lam q k • R) (hk : R
       · have e := congrArg (fun P => P.coeff d) hR
         simp only [QLegendreNorm.coeff_Lp, coeff_smul, smul_eq_mul,
           QLegendreNorm.coeff_eq_zero_of_mem hd (le_refl (d + 1)), mul_zero, zero_add] at e
-        have hne : lam q d - lam q k ≠ 0 := by
+        have hne : IsUnit (lam q d - lam q k) := by
           rcases Nat.lt_or_gt_of_ne hdk with h | h
-          · exact sub_ne_zero.mpr (lam_injective_of_not_root q hp h).symm
-          · exact sub_ne_zero.mpr (lam_injective_of_not_root q hp h)
+          · rw [← neg_sub]; exact (lam_sub_isUnit_of_jk q hu h).neg
+          · exact lam_sub_isUnit_of_jk q hu h
         have : (lam q d - lam q k) * R.coeff d = 0 := by linear_combination e
-        exact (mul_eq_zero.mp this).resolve_left hne
+        exact hne.mul_right_eq_zero.1 this
     rw [mem_degreeLT, degree_lt_iff_coeff_zero]
     intro m hm
     have hm' : d ≤ m := by exact_mod_cast hm
@@ -311,31 +299,33 @@ theorem eigen_eq_zero (k : ℕ) {R : K[X]} (hR : Lp q R = lam q k • R) (hk : R
 
 /-- An eigenvector of `Lp` for `λ_k` is a multiple of `p_k`. -/
 theorem eigen_eq_smul (k : ℕ) {Q : K[X]} (hQ : Lp q Q = lam q k • Q) :
-    Q = (Q.coeff k / (jacobiPoly q k).coeff k) • jacobiPoly q k := by
-  have hc := coeff_jacobiPoly_ne_zero q hp k
-  set a := Q.coeff k / (jacobiPoly q k).coeff k
+    Q = (Q.coeff k * Ring.inverse ((jacobiPoly q k).coeff k)) • jacobiPoly q k := by
+  have hc := coeff_jacobiPoly_isUnit q hu k
+  set a := Q.coeff k * Ring.inverse ((jacobiPoly q k).coeff k) with ha
   have hR : Lp q (Q - a • jacobiPoly q k) = lam q k • (Q - a • jacobiPoly q k) := by
     rw [map_sub, map_smul, hQ, Lp_jacobiPoly, smul_sub, smul_comm]
   have hk : (Q - a • jacobiPoly q k).coeff k = 0 := by
-    rw [coeff_sub, coeff_smul, smul_eq_mul, div_mul_cancel₀ _ hc, sub_self]
+    rw [coeff_sub, coeff_smul, smul_eq_mul, ha, mul_assoc, Ring.inverse_mul_cancel _ hc, mul_one, sub_self]
   have hmem : Q - a • jacobiPoly q k ∈ degreeLT K (Q.natDegree + k + 1) := by
     refine Submodule.sub_mem _ ?_ (Submodule.smul_mem _ _
       (QLegendreNorm.mem_of_le (jacobiPoly_mem q k) (by omega)))
     rw [mem_degreeLT]
     exact (degree_le_natDegree).trans_lt (by exact_mod_cast (by omega : Q.natDegree < _))
-  have := eigen_eq_zero q hp k hR hk _ hmem
+  have := eigen_eq_zero q hu k hR hk _ hmem
   exact (sub_eq_zero.mp this)
 
 /-! ## `L` on the weight-zero chain -/
 
 section Chain
 
-variable (a b : OqSU2 K q) (la lb : K)
-  (hka : torusScaleAlgHom q q⁻¹ q⁻¹⁻¹ a = a) (hkb : torusScaleAlgHom q q⁻¹ q⁻¹⁻¹ b = b)
-  (hLa : fieldPlus q (fieldMinus q a) = la • a) (hLb : fieldPlus q (fieldMinus q b) = lb • b)
-include hka hkb hLa hLb
+omit hu
 
-omit hp hka in
+variable (a b : OqSU2 K q) (la lb : K)
+  (hka : commD q a = 0) (hDb : commD q b = 0) (hkb : torusScaleAlgHom q q⁻¹ q⁻¹⁻¹ b = b)
+  (hLa : fieldPlus q (fieldMinus q a) = la • a) (hLb : fieldPlus q (fieldMinus q b) = lb • b)
+include hka hDb hkb hLa hLb
+
+omit hka hDb in
 theorem lap_uP_zero :
     fieldPlus q (fieldMinus q (uP q a b 0)) =
       (la + lb) • uP q a b 0 + uP q a b 1 + PP • uM q a b 1 := by
@@ -351,9 +341,9 @@ theorem lap_uP_succ (j : ℕ) :
         (PP * (qi * qi) ^ (j + 1) * muC q la j * nuC q lb j) • uP q a b j := by
   have e := lap_mul_of_weight q (chainF q a (j + 1)) (chainE q b (j + 1)) _
     (tw_chainE q b hkb (j + 1))
-  have h1 := fieldPlus_chainF q hp a hka la hLa (j + 1)
-  have h2 := fieldPlus_chainF q hp a hka la hLa j
-  have h3 := fieldMinus_chainE q hp b hkb lb hLb j
+  have h1 := fieldPlus_chainF q a hka la hLa (j + 1)
+  have h2 := fieldPlus_chainF q a hka la hLa j
+  have h3 := fieldMinus_chainE q b hDb lb hLb j
   rw [uP, e, ← chainF_succ, h1, h2, h3, map_smul, ← chainE_succ, ← chainE_succ]
   simp only [uP, smul_mul_assoc, mul_smul_comm, smul_smul]
   module
@@ -365,22 +355,22 @@ theorem lap_uM_succ (j : ℕ) :
           (PP * PP ^ (j + 1)) • uM q a b (j + 1 + 1) := by
   have e := lap_mul_of_weight q (chainE q a (j + 1)) (chainF q b (j + 1)) _
     (tw_chainF q b hkb (j + 1))
-  have h1 := fieldMinus_chainE q hp a hka la hLa j
-  have h2 := fieldPlus_chainF q hp b hkb lb hLb j
-  have h3 := fieldPlus_chainF q hp b hkb lb hLb (j + 1)
+  have h1 := fieldMinus_chainE q a hka la hLa j
+  have h2 := fieldPlus_chainF q b hDb lb hLb j
+  have h3 := fieldPlus_chainF q b hDb lb hLb (j + 1)
   rw [uM, e, h1, map_smul, ← chainE_succ, ← chainE_succ, h2, ← chainF_succ, h3]
   simp only [uM, smul_mul_assoc, mul_smul_comm, smul_smul]
   module
 
-omit hp hka hkb hLa hLb in
+omit hka hDb hkb hLa hLb in
 theorem wN_le {s i : ℕ} (h : i ≤ s) : wN q a b s i = uM q a b (s + 1 - i) := by
   simp only [wN, if_pos h]
 
-omit hp hka hkb hLa hLb in
+omit hka hDb hkb hLa hLb in
 theorem wN_gt {s i : ℕ} (h : s < i) : wN q a b s i = uP q a b (i - (s + 1)) := by
   simp only [wN, if_neg (not_le.mpr h)]
 
-omit hp hka hkb hLa hLb in
+omit hka hDb hkb hLa hLb in
 theorem uM_zero : uM q a b 0 = uP q a b 0 := by
   simp only [uM, uP, chainE_zero, chainF_zero]
 
@@ -406,7 +396,7 @@ theorem lap_wN (s i : ℕ) (hi : 1 ≤ i) :
     have w1 : WN q la lb s i = PP * PP ^ (j + 1) := by
       simp only [WN, if_pos (show i ≤ s + 1 by omega), show s + 1 - i = j + 1 by omega]
     rw [e1, e2, e3, d1, u1, w1]
-    exact lap_uM_succ q hp a b la lb hka hkb hLa hLb j
+    exact lap_uM_succ q a b la lb hka hDb hkb hLa hLb j
   · subst h
     have e1 : wN q a b s (s + 1) = uP q a b 0 := by rw [wN_gt q a b (by omega), Nat.sub_self]
     have e2 : wN q a b s (s + 1 + 1) = uP q a b 1 := by
@@ -433,13 +423,13 @@ theorem lap_wN (s i : ℕ) (hi : 1 ≤ i) :
     have w1 : WN q la lb s i = PP * (qi * qi) ^ (j + 1) * muC q la j * nuC q lb j := by
       simp only [WN, if_neg (show ¬ i ≤ s + 1 by omega), show i - (s + 1) = j + 1 by omega, hj]
     rw [e1, e2, e3, d1, u1, w1]
-    exact lap_uP_succ q hp a b la lb hka hkb hLa hLb j
+    exact lap_uP_succ q a b la lb hka hDb hkb hLa hLb j
 
-omit hka hkb hLa hLb hp in
+omit hka hDb hkb hLa hLb in
 theorem uP_mem_Ytail {s i : ℕ} (h : s < i) : uP q a b i ∈ Ytail q a b s :=
   Submodule.subset_span ⟨i, h, Or.inl rfl⟩
 
-omit hka hkb hLa hLb hp in
+omit hka hDb hkb hLa hLb in
 theorem uM_mem_Ytail {s i : ℕ} (h : s < i) : uM q a b i ∈ Ytail q a b s :=
   Submodule.subset_span ⟨i, h, Or.inr rfl⟩
 
@@ -451,7 +441,7 @@ theorem lap_Ytail (s : ℕ) (hs : (la - lam q s) * (lb - lam q s) = 0) :
     rintro x ⟨i, hi, rfl | rfl⟩
     · obtain ⟨j, rfl⟩ : ∃ j, i = j + 1 := ⟨i - 1, by omega⟩
       simp only [SetLike.mem_coe, Submodule.mem_comap, lap_apply]
-      rw [lap_uP_succ q hp a b la lb hka hkb hLa hLb j]
+      rw [lap_uP_succ q a b la lb hka hDb hkb hLa hLb j]
       refine add_mem (add_mem (Submodule.smul_mem _ _ (uP_mem_Ytail q a b hi))
         (Submodule.smul_mem _ _ (uP_mem_Ytail q a b (by omega)))) ?_
       rcases lt_or_eq_of_le (show s ≤ j by omega) with h | h
@@ -463,7 +453,7 @@ theorem lap_Ytail (s : ℕ) (hs : (la - lam q s) * (lb - lam q s) = 0) :
         rw [this, zero_smul]; exact zero_mem _
     · obtain ⟨j, rfl⟩ : ∃ j, i = j + 1 := ⟨i - 1, by omega⟩
       simp only [SetLike.mem_coe, Submodule.mem_comap, lap_apply]
-      rw [lap_uM_succ q hp a b la lb hka hkb hLa hLb j]
+      rw [lap_uM_succ q a b la lb hka hDb hkb hLa hLb j]
       refine add_mem (add_mem (Submodule.smul_mem _ _ (uM_mem_Ytail q a b hi)) ?_)
         (Submodule.smul_mem _ _ (uM_mem_Ytail q a b (by omega)))
       rcases lt_or_eq_of_le (show s ≤ j by omega) with h | h
@@ -482,57 +472,63 @@ end Chain
 
 section Assembly
 
-variable (a b : OqSU2 K q) (la lb : K)
-  (hka : torusScaleAlgHom q q⁻¹ q⁻¹⁻¹ a = a) (hkb : torusScaleAlgHom q q⁻¹ q⁻¹⁻¹ b = b)
-  (hLa : fieldPlus q (fieldMinus q a) = la • a) (hLb : fieldPlus q (fieldMinus q b) = lb • b)
-  (hθa : torusScaleAlgHom q 1 q a = a) (hθb : torusScaleAlgHom q 1 q b = b)
+omit hu
 
-include hθa in
+variable (A B : K[X]) (la lb : K)
+  (hLa : fieldPlus q (fieldMinus q (ev q A)) = la • ev q A)
+  (hLb : fieldPlus q (fieldMinus q (ev q B)) = lb • ev q B)
+
 /-- The counit kills the tail. -/
-theorem counit_Ytail (s : ℕ) : ∀ y ∈ Ytail q a b s, counit q y = 0 := by
-  have hle : Ytail q a b s ≤ LinearMap.ker (counit q).toLinearMap := by
+theorem counit_Ytail (s : ℕ) : ∀ y ∈ Ytail q (ev q A) (ev q B) s, counit q y = 0 := by
+  have hle : Ytail q (ev q A) (ev q B) s ≤ LinearMap.ker (counit q).toLinearMap := by
     refine Submodule.span_le.mpr ?_
     rintro x ⟨i, hi, rfl | rfl⟩
     · obtain ⟨j, rfl⟩ : ∃ j, i = j + 1 := ⟨i - 1, by omega⟩
       simp only [SetLike.mem_coe, LinearMap.mem_ker, AlgHom.toLinearMap_apply]
-      rw [uP, map_mul, counit_chainF q a hθa hp, zero_mul]
+      rw [uP, map_mul, counit_chainF q A, zero_mul]
     · obtain ⟨j, rfl⟩ : ∃ j, i = j + 1 := ⟨i - 1, by omega⟩
       simp only [SetLike.mem_coe, LinearMap.mem_ker, AlgHom.toLinearMap_apply]
-      rw [uM, map_mul, counit_chainE q a hθa hp, zero_mul]
+      rw [uM, map_mul, counit_chainE q A, zero_mul]
   intro y hy; exact hle hy
 
-include hθa in
-theorem counit_wN (s i : ℕ) (hi : i ≠ s + 1) : counit q (wN q a b s i) = 0 := by
+theorem counit_wN (s i : ℕ) (hi : i ≠ s + 1) : counit q (wN q (ev q A) (ev q B) s i) = 0 := by
   rcases lt_or_gt_of_ne hi with h | h
-  · rw [wN_le q a b (by omega), show s + 1 - i = (s - i) + 1 by omega, uM, map_mul,
-      counit_chainE q a hθa hp, zero_mul]
-  · rw [wN_gt q a b (by omega), show i - (s + 1) = (i - (s + 2)) + 1 by omega, uP, map_mul,
-      counit_chainF q a hθa hp, zero_mul]
+  · rw [wN_le q _ _ (by omega), show s + 1 - i = (s - i) + 1 by omega, uM, map_mul,
+      counit_chainE q A, zero_mul]
+  · rw [wN_gt q _ _ (by omega), show i - (s + 1) = (i - (s + 2)) + 1 by omega, uP, map_mul,
+      counit_chainF q A, zero_mul]
 
 variable [LinearOrder K] [IsStrictOrderedRing K]
 
-include hka hkb hLa hLb hθa in
-/-- **The counit of a Lagrange square is a nonnegative multiple of `ε(a) ε(b)`.** If `a`, `b`
-are `k`-invariant, `θ`-invariant Casimir eigenvectors with `λ_a, λ_b > λ_i` for `i < s` and
+include hLa hLb in
+/-- **The counit of a Lagrange square is a nonnegative multiple of `ε(a) ε(b)`.** If `a = A(ζ)`, `b = B(ζ)`
+are Casimir eigenvectors with `λ_a, λ_b > λ_i` for `i < s` and
 `λ_a = λ_s` or `λ_b = λ_s`, then `ε(g(L)² (a b)) = ε(a) ε(b) t` with `t ≥ 0`. -/
 theorem counit_aeval_sq (hq0 : 0 < (q : K)) (s : ℕ) (hs : (la - lam q s) * (lb - lam q s) = 0)
-    (hla : ∀ i < s, lam q i < la) (hlb : ∀ i < s, lam q i < lb) (g : K[X]) :
+    (hla : ∀ i < s, lam q i < la) (hlb : ∀ i < s, lam q i < lb)
+    (hua : ∀ i < s, IsUnit (la - lam q i)) (hub : ∀ i < s, IsUnit (lb - lam q i)) (g : K[X]) :
     ∃ t : K, 0 ≤ t ∧
-      counit q (aeval (lap q) (g * g) (a * b)) = counit q a * counit q b * t := by
+      counit q (aeval (lap q) (g * g) (ev q A * ev q B)) =
+        counit q (ev q A) * counit q (ev q B) * t := by
+  set a := ev q A with ha
+  set b := ev q B with hb
+  have hka : commD q a = 0 := commD_ev q A
+  have hDb : commD q b = 0 := commD_ev q B
+  have hkb : torusScaleAlgHom q q⁻¹ q⁻¹⁻¹ b = b := torus_ev q _ _ B
   set N := 2 * s + 1 with hN
   set d' : ℕ → K := fun j => dN q la lb s (j + 1)
   set U' : ℕ → K := fun j => UN q la lb s (j + 1)
   set W' : ℕ → K := fun j => WN q la lb s (j + 1)
   set T := tri N d' U' W'
   set w : Fin N → OqSU2 K q := fun i => wN q a b s (i + 1)
-  have hY := lap_Ytail q hp a b la lb hka hkb hLa hLb s hs
+  have hY := lap_Ytail q a b la lb hka hDb hkb hLa hLb s hs
   have hw0 : wN q a b s 0 ∈ Ytail q a b s := by
     rw [wN_le q a b (Nat.zero_le s)]; exact uM_mem_Ytail q a b (by omega)
   have hT : ∀ j : Fin N, lap q (w j) - ∑ i, T i j • w i ∈ Ytail q a b s := by
     intro j
     have hc := tri_col_sum N d' U' W' (fun i => wN q a b s (i + 1)) j
     simp only [w, T, hc, lap_apply]
-    rw [lap_wN q hp a b la lb hka hkb hLa hLb s (j + 1) (by omega), Nat.add_sub_cancel]
+    rw [lap_wN q a b la lb hka hDb hkb hLa hLb s (j + 1) (by omega), Nat.add_sub_cancel]
     by_cases h1 : (j : ℕ) + 1 < N <;> by_cases h2 : 1 ≤ (j : ℕ)
     · rw [if_pos h1, if_pos h2, show (j : ℕ) - 1 + 1 = j by omega, sub_self]
       exact zero_mem _
@@ -551,7 +547,7 @@ theorem counit_aeval_sq (hq0 : 0 < (q : K)) (s : ℕ) (hs : (la - lam q s) * (lb
       rw [hj0] at hy ⊢
       convert add_mem (Submodule.smul_mem _ (U' 0) hy) (Submodule.smul_mem _ (W' 0) hw0) using 1
       simp only [d', U', W', zero_add]; abel
-  have hφY : ∀ y ∈ Ytail q a b s, (counit q).toLinearMap y = 0 := counit_Ytail q hp a b hθa s
+  have hφY : ∀ y ∈ Ytail q a b s, (counit q).toLinearMap y = 0 := counit_Ytail q A B s
   set i₀ : Fin N := ⟨s, by omega⟩
   have hwi₀ : w i₀ = a * b := by
     simp only [w, i₀]
@@ -561,7 +557,7 @@ theorem counit_aeval_sq (hq0 : 0 < (q : K)) (s : ℕ) (hs : (la - lam q s) * (lb
     by_cases h : i = i₀
     · rw [if_pos h, h, hwi₀]; rfl
     · rw [if_neg h]
-      exact counit_wN q hp a b hθa s (i + 1) (fun h' => h (Fin.ext (by simp [i₀]; omega)))
+      exact counit_wN q A B s (i + 1) (fun h' => h (Fin.ext (by simp [i₀]; omega)))
   have key := phi_aeval_chain hY hT (counit q).toLinearMap hφY i₀ (counit q (a * b)) hφw (g * g)
   rw [hwi₀, AlgHom.toLinearMap_apply, map_mul (aeval T)] at key
   -- positivity of the couplings
@@ -582,8 +578,15 @@ theorem counit_aeval_sq (hq0 : 0 < (q : K)) (s : ℕ) (hs : (la - lam q s) * (lb
       exact mul_pos (pow_pos hr0 _) (mul_pos (mul_pos (mul_pos hP0 (pow_pos hr0 _))
         (hmu_a _ (by omega))) (hnu_b _ (by omega)))
   have hU : ∀ k, k + 1 < N → IsUnit (U' k) := by
-    intro k hk; refine IsUnit.mk0 _ fun h0 => ?_
-    have := hpos k hk; rw [h0, zero_mul] at this; exact lt_irrefl _ this
+    intro k hk
+    have hPu : IsUnit PP := q.isUnit.mul q.isUnit
+    have hqu : IsUnit (qi * qi) := (q⁻¹).isUnit.mul (q⁻¹).isUnit
+    simp only [U', UN]
+    by_cases h : k + 1 ≤ s
+    · rw [if_pos h]
+      exact ((hPu.pow _).mul ((hqu.pow _).mul (hua _ (by omega)))).mul
+        ((hPu.pow _).mul (hub _ (by omega)))
+    · rw [if_neg h]; exact hqu.pow _
   set ω : Fin N → K := fun i => triWeight U' W' i
   have hω : ∀ i, 0 < ω i := fun i => triWeight_pos hpos hU i i.isLt
   have hsym : ∀ i j, ω i * T i j = ω j * T j i := fun i j => tri_symm d' hU i j
@@ -598,30 +601,21 @@ section Main
 
 variable [LinearOrder K] [IsStrictOrderedRing K]
 
-omit hp in
 /-- `h(p_k²) > 0`. -/
-theorem haar_jacobiPoly_sq_pos (hq0 : 0 < (q : K)) (hq1 : (q : K) * q ≠ 1) (k : ℕ) :
-    0 < haarState q (ev q (jacobiPoly q k) * ev q (jacobiPoly q k)) := by
-  have hp := QLegendreRecurrence.hp_of_pos_ne_one q hq0 hq1
-  have hc := coeff_jacobiPoly_ne_zero q hp k
-  have e : jacobiPoly q k = (jacobiPoly q k).coeff k • QLegendreNorm.mp q k := by
-    rw [QLegendreNorm.mp, smul_smul, mul_inv_cancel₀ hc, one_smul]
-  have h1 := QLegendreNorm.haar_mp_mul_top q hp (jacobiPoly_mem q k)
-  nth_rw 1 [e]
-  rw [map_smul, smul_mul_assoc, map_smul, smul_eq_mul, h1, ← mul_assoc]
-  exact mul_pos (mul_self_pos.mpr hc) (QLegendreRecurrence.H_pos_of_pos_ne_one q hq0 hq1 k)
+theorem haar_jacobiPoly_sq_pos (hq0 : 0 < (q : K)) (k : ℕ) :
+    0 < haarState q (ev q (jacobiPoly q k) * ev q (jacobiPoly q k)) :=
+  QLegendreNorm.haarState_jacobiPoly_sq_pos q hu hq0 k
 
-omit hp in
-/-- **Triple-product positivity.** For `0 < q` with `q² ≠ 1` in an ordered field, the Haar
-state of a product of three little q-Jacobi polynomials of the Cartan block is nonnegative:
+/-- **Triple-product positivity.** Over an ordered commutative ring with `0 < q` in which every
+`[n]_{q²}`, `n ≥ 1`, is a unit (`q² = 1` is allowed), the Haar state of a product of three little
+q-Jacobi polynomials of the Cartan block is nonnegative:
 `h(p_k · p_m p_n) ≥ 0` for all `k, m, n`. -/
-theorem haar_triple_nonneg (hq0 : 0 < (q : K)) (hq1 : (q : K) * q ≠ 1) (k m n : ℕ) :
+theorem haar_triple_nonneg (hq0 : 0 < (q : K)) (k m n : ℕ) :
     0 ≤ haarState q (ev q (jacobiPoly q k) * ev q (jacobiPoly q m * jacobiPoly q n)) := by
-  have hp := QLegendreRecurrence.hp_of_pos_ne_one q hq0 hq1
-  have hq : ∀ n, qSqNum q n ≠ 0 := qSqNum_ne_zero_of_not_root q hp
-  have hmono := lam_strictMono q hq0 hq1
+  have hq : ∀ n, IsUnit (qSqNum q n) := fun n => by rw [qSqNum_eq_jk]; exact hu n
+  have hmono := lam_strictMono q hq0
   rcases lt_or_ge (m + n) k with hk | hk
-  · rw [map_mul (ev q), TriadEigenSigns.haarState_triple_eq_zero q hp hk]
+  · rw [map_mul (ev q), TriadEigenSigns.haarState_triple_eq_zero q hu hk]
   -- the Lagrange square `ℓ²`, `ℓ = Π_{j ≤ m+n, j ≠ k} (X − λ_j)`
   set ℓ : K[X] := ∏ j ∈ (range (m + n + 1)).erase k, (X - C (lam q j)) with hℓ
   set P := jacobiPoly q m * jacobiPoly q n
@@ -637,8 +631,8 @@ theorem haar_triple_nonneg (hq0 : 0 < (q : K)) (hq1 : (q : K) * q ≠ 1) (k m n 
       rw [hchar, map_mul (aeval (Lp q)), Module.End.mul_apply, h0, map_zero]
     rw [map_mul (aeval (Lp q)), Module.End.mul_apply, aeval_X_sub_C_apply] at e
     exact sub_eq_zero.mp e
-  have hQs := eigen_eq_smul q hp k hQ
-  set A := Qp.coeff k / (jacobiPoly q k).coeff k
+  have hQs := eigen_eq_smul q hu k hQ
+  set A := Qp.coeff k * Ring.inverse ((jacobiPoly q k).coeff k)
   -- the counit: `ε(ℓ²(L)(p_m p_n)) = p_m(0) p_n(0) t`, `t ≥ 0`
   set a := ev q (jacobiPoly q m)
   set b := ev q (jacobiPoly q n)
@@ -650,10 +644,12 @@ theorem haar_triple_nonneg (hq0 : 0 < (q : K)) (hq1 : (q : K) * q ≠ 1) (k m n 
     rcases le_total m n with h | h
     · rw [show s = m from min_eq_left h, sub_self, zero_mul]
     · rw [show s = n from min_eq_right h, sub_self, mul_zero]
-  obtain ⟨t, ht, hct⟩ := counit_aeval_sq q hp a b (lam q m) (lam q n) (torus_ev q _ _ _)
-    (torus_ev q _ _ _) (hL m) (hL n) (torus_ev q _ _ _) hq0 s hs
+  obtain ⟨t, ht, hct⟩ := counit_aeval_sq q (jacobiPoly q m) (jacobiPoly q n) (lam q m) (lam q n)
+    (hL m) (hL n) hq0 s hs
     (fun i hi => hmono (lt_of_lt_of_le hi (min_le_left m n)))
-    (fun i hi => hmono (lt_of_lt_of_le hi (min_le_right m n))) ℓ
+    (fun i hi => hmono (lt_of_lt_of_le hi (min_le_right m n)))
+    (fun i hi => lam_sub_isUnit_of_jk q hu (lt_of_lt_of_le hi (min_le_left m n)))
+    (fun i hi => lam_sub_isUnit_of_jk q hu (lt_of_lt_of_le hi (min_le_right m n))) ℓ
   have hev : ev q Qp = aeval (lap q) (ℓ * ℓ) (a * b) := by rw [ev_aeval, show ev q P = a * b from map_mul (ev q) _ _]
   have hA : 0 ≤ A := by
     have e1 : counit q (ev q Qp) = A * (jacobiPoly q k).eval 0 := by
@@ -661,9 +657,9 @@ theorem haar_triple_nonneg (hq0 : 0 < (q : K)) (hq1 : (q : K) * q ≠ 1) (k m n 
     rw [hev, hct, counit_ev, counit_ev] at e1
     have h0 : 0 ≤ A * (jacobiPoly q k).eval 0 := by
       rw [← e1]
-      exact mul_nonneg (mul_nonneg (eval_zero_jacobiPoly_pos q hq0 hq1 m).le
-        (eval_zero_jacobiPoly_pos q hq0 hq1 n).le) ht
-    exact (mul_nonneg_iff_of_pos_right (eval_zero_jacobiPoly_pos q hq0 hq1 k)).mp h0
+      exact mul_nonneg (mul_nonneg (eval_zero_jacobiPoly_pos q hq0 m).le
+        (eval_zero_jacobiPoly_pos q hq0 n).le) ht
+    exact (mul_nonneg_iff_of_pos_right (eval_zero_jacobiPoly_pos q hq0 k)).mp h0
   -- the Haar side: `ℓ(λ_k)² h(p_k p_m p_n) = A h(p_k²)`
   have hh := haar_aeval_symm q hq (ℓ * ℓ) (jacobiPoly q k) P
   rw [aeval_jacobiPoly, map_smul, smul_mul_assoc, map_smul, smul_eq_mul] at hh
@@ -678,7 +674,7 @@ theorem haar_triple_nonneg (hq0 : 0 < (q : K)) (hq1 : (q : K) * q ≠ 1) (k m n 
     rw [eval_mul]; exact mul_self_pos.mpr hℓ0
   have h0 : 0 ≤ (ℓ * ℓ).eval (lam q k) *
       haarState q (ev q (jacobiPoly q k) * ev q P) := by
-    rw [← hh]; exact mul_nonneg hA (haar_jacobiPoly_sq_pos q hq0 hq1 k).le
+    rw [← hh]; exact mul_nonneg hA (haar_jacobiPoly_sq_pos q hu hq0 k).le
   exact (mul_nonneg_iff_of_pos_left hE).mp h0
 
 end Main

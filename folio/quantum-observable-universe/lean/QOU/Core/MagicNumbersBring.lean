@@ -3,8 +3,10 @@ import Mathlib.Tactic
 /-!
 # QOU.Conjectures.MagicNumbersBring — magic numbers as S₅-stable lattice ranks
 
-Conjectural axiomatisation of `conj:magic-numbers-bring`
-(`folio/quantum-observable-universe/observations/magic-numbers-bring.md`).
+The list `magicNumbers`, and the carrier of a former conjecture that `prop:bring-lattice-ranks`
+rules out: an `S₅`-stable sublattice of `H₁(𝓑, ℤ)^k` has rank divisible by 4
+(`QOU.BringsSurface.RieraRodriguez.four_dvd_finrank_of_stable`), and 2, 50, 82 and 126 are not.
+The class below records only the ranks, not the lattices, so it does not see this.
 
 The seven observed nuclear magic numbers
 `𝔐 = {2, 8, 20, 28, 50, 82, 126}` are the ranks of seven distinguished
@@ -14,14 +16,7 @@ homology `H₁(𝓑, ℤ)` of Bring's genus-4 curve.  The conjecture asserts a
 of such lattices: for each magic `n` there is a lattice `L n` whose
 `ℤ`-rank is exactly `n`.
 
-The conjecture itself is encoded as a `class` (AGENTS.md §3b / §3b-tax);
-its field carries the genuine rank-equality content, not a bare `True`.
-An unproved primary conjecture is honestly represented by a
-content-bearing class with **no instance** (the open state); the Phase-2
-period-lattice computation that would provide an instance is deferred
-(workplan P1.4).
-
-LaTeX label: `conj:magic-numbers-bring`
+Settled by: `prop:bring-lattice-ranks`
 
 ## References
 
@@ -29,7 +24,7 @@ LaTeX label: `conj:magic-numbers-bring`
 - [klein1884ikosaeder] Klein, *Ikosaeder* II.3 §10 (pp. 210–212): Bring's curve on the
   principal surface, irreducible of genus 4, carried into itself by the 60 even
   collineations (A₅); as a symmetric-function curve it is invariant under all of S₅. Klein does not classify S₅-stable period sub-lattices.
-- [riera-rodriguez-1992] the S₅ action on H₁(Bring, ℤ) is twice a 6-dimensional
+- [riera-rodriguez-1992] the S₅ action on H₁(Bring, ℤ) is twice a 4-dimensional
   irreducible (`QOU.BringsSurface.RieraRodriguez`).
 -/
 
@@ -38,7 +33,7 @@ namespace QOU.Conjectures
 /-- The seven observed nuclear magic numbers `{2, 8, 20, 28, 50, 82, 126}`. -/
 def magicNumbers : List ℕ := [2, 8, 20, 28, 50, 82, 126]
 
-/-- **Conjecture class** (`conj:magic-numbers-bring`).
+/-- **Carrier of the former conjecture** (ruled out by `prop:bring-lattice-ranks`).
 
 An instance asserts a rank-`n` integer lattice `magicLattice n` (a
 distinguished `S₅`-stable, `τ̂`-stable period sub-lattice of a power of
@@ -58,7 +53,7 @@ class MagicNumbersBring where
       rank-preserving bijection `𝔐 ↔ {Lₙ}`. -/
   rank_eq_magic : ∀ n ∈ magicNumbers, magicLattice n = n
 
--- No instance: this is an OPEN primary conjecture (AGENTS.md §3b-tax).
+-- No instance: the conjecture it encoded is ruled out by `prop:bring-lattice-ranks`.
 -- The identity model (`magicLattice n := n`) discharges `rank_eq_magic`
 -- by `rfl` for ANY set of naturals — it constructs no actual
 -- S₅-stable period sub-lattice of Bring's curve, so it captures none of

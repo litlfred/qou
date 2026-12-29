@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import QOU.Core.RingInverse
 
 set_option autoImplicit false
 
@@ -40,13 +41,10 @@ inverse of a unit, and `y ≠ 0` reads `IsUnit y`. -/
 
 variable {K : Type*} [CommRing K]
 
-private theorem inverse_eq_of_mul_eq_one {a b : K} (h : a * b = 1) : Ring.inverse a = b :=
-  Ring.inverse_unit (⟨a, b, h, by rw [mul_comm]; exact h⟩ : Kˣ)
-
 /-- `Ring.inverse (−y) = −Ring.inverse y`. -/
 theorem inverse_neg (y : K) : Ring.inverse (-y) = -Ring.inverse y := by
   by_cases h : IsUnit y
-  · exact inverse_eq_of_mul_eq_one (by rw [neg_mul_neg]; exact Ring.mul_inverse_cancel _ h)
+  · exact QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by rw [neg_mul_neg]; exact Ring.mul_inverse_cancel _ h)
   · rw [Ring.inverse_non_unit _ (fun h' => h (by simpa using h'.neg)), Ring.inverse_non_unit _ h,
       neg_zero]
 

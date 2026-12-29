@@ -16,7 +16,7 @@
   "uses": [
     "papers/fothleitner2003-quaternionic-flags/blocks/fl-spheroid-and-flag",
     "papers/fothleitner2003-quaternionic-flags/blocks/fl-matrix-subgroups",
-    "papers/fothleitner2003-quaternionic-flags/blocks/thm-fl-leaves-are-cells"
+    "papers/fothleitner2003-quaternionic-flags/blocks/rem-fl-leaves-are-cells-withdrawn"
   ],
   "proofs": [
     "papers/fothleitner2003-quaternionic-flags/blocks/prf-fl-leaves-are-cells-corrected"

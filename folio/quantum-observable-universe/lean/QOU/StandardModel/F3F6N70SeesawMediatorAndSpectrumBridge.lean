@@ -211,12 +211,6 @@ section OrderedMediatorAndSpectrum
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma pos_of_mul_pos_left {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  by_contra hle
-  push_neg at hle
-  have hnp : a * b ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-  linarith only [hab, hnp]
-
 private lemma pow_pos_of_pos {x : R} (hx : 0 < x) : ∀ n : ℕ, 0 < x ^ n
   | 0 => by simp
   | n + 1 => by rw [pow_succ]; exact mul_pos (pow_pos_of_pos hx n) hx
@@ -275,7 +269,7 @@ theorem n70_bring_pole_ceiling_at_15 {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q)
     have e : (q ^ 2 - 1) * q ^ 15 = q ^ 15 * (q ^ 2 - 1) := by ring
     rw [e]; linarith only [hw16]
   -- Monotonicity of bringDenom q qi k in k
-  have hqi_pos : 0 < qi := pos_of_mul_pos_left hq0 (by linarith only [hq])
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by linarith only [hq]) hq0.le
   have hqi_lt1 : qi < 1 := by
     by_contra h
     push_neg at h
@@ -333,7 +327,7 @@ theorem sweedler_ladder_strict_monotonicity_and_di_window
     (mDI < mNR ↔ mDI * lamMed < c5 * vR ^ 2) ∧
     (mDI < lam 13 ↔ mDI * w ^ 13 < MZ) := by
   have hpos : ∀ k : ℕ, 0 < lam k := fun k =>
-    pos_of_mul_pos_left (pow_pos_of_pos hw0 k) (by rw [hlam k]; exact hMZ)
+    pos_of_mul_pos_right (by rw [hlam k]; exact hMZ) (le_of_lt (pow_pos_of_pos hw0 k))
   have hstep : ∀ k : ℕ, lam k < lam (k + 1) := by
     intro k
     have hk := hlam k
@@ -368,7 +362,7 @@ theorem sweedler_ladder_strict_monotonicity_and_di_window
       linarith only [hd5, this]
     · intro h
       have hd : lamMed * (mNR - mDI) = c5 * vR ^ 2 - mDI * lamMed := by linarith only [hd5]
-      have hp : 0 < mNR - mDI := pos_of_mul_pos_left hMedPos (by linarith only [hd, h])
+      have hp : 0 < mNR - mDI := pos_of_mul_pos_right (by linarith only [hd, h]) hMedPos.le
       linarith only [hp]
   have hdi13 : mDI < lam 13 ↔ mDI * w ^ 13 < MZ := by
     have hw13 : 0 < w ^ 13 := pow_pos_of_pos hw0 13
@@ -379,7 +373,7 @@ theorem sweedler_ladder_strict_monotonicity_and_di_window
       linarith only [h13, this]
     · intro h
       have hd : w ^ 13 * (lam 13 - mDI) = MZ - mDI * w ^ 13 := by linarith only [h13]
-      have hp : 0 < lam 13 - mDI := pos_of_mul_pos_left hw13 (by linarith only [hd, h])
+      have hp : 0 < lam 13 - mDI := pos_of_mul_pos_right (by linarith only [hd, h]) hw13.le
       linarith only [hp]
   exact ⟨hpos, hmono, hdi1, hdi13⟩
 
@@ -397,14 +391,14 @@ theorem f3_r_inv_half_bound_from_h_sq {q qi rInv : R} (hq : q * qi = 1)
       (q + qi) ^ 2 = 4 * (q * qi) + (q - qi) ^ 2 := by ring
       _ = 4 + (q - qi) ^ 2 := by rw [hq]; ring
   have hq2pos : 0 < qInt2 q qi ^ 2 := by linarith only [hq2h, hh2_pos]
-  have hrpos : 0 < rInv := pos_of_mul_pos_left hq2pos (by linarith only [hr, hh2_pos])
+  have hrpos : 0 < rInv := pos_of_mul_pos_right (by linarith only [hr, hh2_pos]) hq2pos.le
   have hhalf : 2 * rInv < 1 := by
     have hd : qInt2 q qi ^ 2 * (1 - 2 * rInv) = 4 - 31 * skeinH q qi ^ 2 := by
       calc
         qInt2 q qi ^ 2 * (1 - 2 * rInv) = qInt2 q qi ^ 2 - 2 * (qInt2 q qi ^ 2 * rInv) := by ring
         _ = (4 + skeinH q qi ^ 2) - 2 * (16 * skeinH q qi ^ 2) := by rw [hr, hq2h]
         _ = 4 - 31 * skeinH q qi ^ 2 := by ring
-    have hp : 0 < 1 - 2 * rInv := pos_of_mul_pos_left hq2pos (by linarith only [hd, hh2_lt])
+    have hp : 0 < 1 - 2 * rInv := pos_of_mul_pos_right (by linarith only [hd, hh2_lt]) hq2pos.le
     linarith only [hp]
   exact ⟨hrpos, hhalf, by linarith only [hhalf]⟩
 
@@ -450,9 +444,9 @@ theorem f3_no_vs_io_spectrum_ordering_and_majorana_envelopes
     linarith only [hd, hp]
   have hm2_lt_m1 : m2NO < m1IO := by
     have hsum : 0 < m1IO + m2NO := by linarith only [hm1IO, hm2NO]
-    have hdiff : 0 < m1IO - m2NO := pos_of_mul_pos_left hsum (by
+    have hdiff : 0 < m1IO - m2NO := pos_of_mul_pos_right (by
       have hcomm : (m1IO + m2NO) * (m1IO - m2NO) = m1IO ^ 2 - m2NO ^ 2 := by ring
-      linarith only [hcomm, hlt_sq1])
+      linarith only [hcomm, hlt_sq1]) hsum.le
     linarith only [hdiff]
   have hlt_sq2 : m1IO ^ 2 < mAtm ^ 2 := by
     have hd : mAtm ^ 2 - m1IO ^ 2 = rInv ^ 2 * mAtm ^ 2 := by rw [hm1Sq]; ring
@@ -460,9 +454,9 @@ theorem f3_no_vs_io_spectrum_ordering_and_majorana_envelopes
     linarith only [hd, hp]
   have hm1_lt_atm : m1IO < mAtm := by
     have hsum : 0 < mAtm + m1IO := by linarith only [hmAtm, hm1IO]
-    have hdiff : 0 < mAtm - m1IO := pos_of_mul_pos_left hsum (by
+    have hdiff : 0 < mAtm - m1IO := pos_of_mul_pos_right (by
       have hcomm : (mAtm + m1IO) * (mAtm - m1IO) = mAtm ^ 2 - m1IO ^ 2 := by ring
-      linarith only [hcomm, hlt_sq2])
+      linarith only [hcomm, hlt_sq2]) hsum.le
     linarith only [hdiff]
   have hu2_lt1 : u2 < 1 := by linarith only [hu1, hu3, hunit]
   have hu3_lt1 : u3 < 1 := by linarith only [hu1, hu2, hunit]
@@ -570,7 +564,7 @@ theorem f3_f6_n70_conditional_seesaw_closure_capstone {R : Type*} [CommRing R] [
     have hle : P.kMed ≤ 15 := by
       rcases le_or_gt P.kMed 15 with h | h
       · exact h
-      · have hqi_pos : 0 < P.qi := pos_of_mul_pos_left hq0 (by linarith only [P.hq])
+      · have hqi_pos : 0 < P.qi := pos_of_mul_pos_right (by linarith only [P.hq]) hq0.le
         have hqi_lt1 : P.qi < 1 := by
           have : 1 * P.qi < P.q * P.qi := mul_lt_mul_of_pos_right hq1 hqi_pos
           linarith only [this, P.hq]
@@ -588,13 +582,13 @@ theorem f3_f6_n70_conditional_seesaw_closure_capstone {R : Type*} [CommRing R] [
     nlinarith only [P.hh_window, hq2_gt, sq_nonneg (P.q ^ 2 - 2)]
   have hlad := sweedler_ladder_strict_monotonicity_and_di_window
     (c5 := P.lam 13 * P.lam 15) (vR := 1) (mDI := P.mDI) P.lam hw0 hw1 P.hMZ P.hlam
-    (pos_of_mul_pos_left (pow_pos_of_pos hw0 15) (by rw [P.hlam 15]; exact P.hMZ))
+    (pos_of_mul_pos_right (by rw [P.hlam 15]; exact P.hMZ) (le_of_lt (pow_pos_of_pos hw0 15)))
     (by ring : P.lam 13 * P.lam 15 = (P.lam 13 * P.lam 15) * (1 : R) ^ 2)
   have h1314 : P.lam 13 < P.lam 14 := hlad.2.1 13 14 (by norm_num)
   have h1415 : P.lam 14 < P.lam 15 := hlad.2.1 14 15 (by norm_num)
   have hdi : P.mDI < P.lam 13 := hlad.2.2.2.mpr P.hDI_clear
   -- Derive 0 < h^2 and 31 * h^2 < 4 unconditionally from the proton bracket!
-  have hqi0 : 0 < P.qi := pos_of_mul_pos_left hq0 (by linarith only [P.hq])
+  have hqi0 : 0 < P.qi := pos_of_mul_pos_right (by linarith only [P.hq]) hq0.le
   have hqi_lt1 : P.qi < 1 := by
     by_contra h; push_neg at h
     have : 1 < P.q * P.qi := by nlinarith only [hq1, h]

@@ -41,7 +41,7 @@ theorem mdifferentiable_pointMap : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) φ := fun
       (nhdsWithin_le_nhds (s := {chartAt ℂ P P}ᶜ))) hc]
     exact hc0
   have hs : HasStrictDerivAt g (deriv g (chartAt ℂ P P)) (chartAt ℂ P P) :=
-    (hga.contDiffAt (n := 1)).hasStrictDerivAt le_rfl
+    (hga.contDiffAt (n := 1)).hasStrictDerivAt one_ne_zero
   have hPs := mem_chart_source ℂ P
   have hc : ContinuousAt φ x := (continuous_pointMap h).continuousAt
   have hgP : g (chartAt ℂ P P) = regular (σ H) x := by

@@ -371,20 +371,24 @@ def coendMkBil (F : LocalObserverFrame C R_N) (X : C) :
         map_add' := fun x₁ x₂ => by
           unfold coendMk
           rw [TensorProduct.add_tmul, map_add, map_add]
+          rfl
         map_smul' := fun r x => by
           unfold coendMk
           rw [TensorProduct.smul_tmul, TensorProduct.tmul_smul, map_smul, map_smul,
-            RingHom.id_apply] }
+            RingHom.id_apply]
+          rfl }
     map_add' := fun φ₁ φ₂ => by
       ext x
       simp only [LinearMap.coe_mk, AddHom.coe_mk, LinearMap.add_apply]
       unfold coendMk
       rw [TensorProduct.tmul_add, map_add, map_add]
+      rfl
     map_smul' := fun r φ => by
       ext x
       simp only [LinearMap.coe_mk, AddHom.coe_mk, LinearMap.smul_apply, RingHom.id_apply]
       unfold coendMk
-      rw [TensorProduct.tmul_smul, map_smul, map_smul] }
+      rw [TensorProduct.tmul_smul, map_smul, map_smul]
+      rfl }
 
 /-- Agreement of `coendMkBil` with `coendMk`. -/
 @[simp]
@@ -1264,10 +1268,12 @@ instance instCoalgebraObserverColimit (Net : CoherentObserverNetwork C R_N) :
             (MatrixCoeffCoend (Net.frame a))).toLinearMap := by
       apply TensorProduct.ext'
       intro w z
-      refine TensorProduct.induction_on w (by simp) (fun x y => by simp) ?_
-      intro s₁ s₂ hs₁ hs₂
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at hs₁ hs₂ ⊢
-      rw [TensorProduct.add_tmul, map_add, map_add, map_add, map_add, hs₁, hs₂]
+      induction w using TensorProduct.induction_on with
+      | zero => simp only [TensorProduct.zero_tmul, map_zero]
+      | tmul x y => rfl
+      | add s₁ s₂ hs₁ hs₂ =>
+        simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at hs₁ hs₂ ⊢
+        rw [TensorProduct.add_tmul, map_add, map_add, map_add, map_add, hs₁, hs₂]
     have happ := LinearMap.congr_fun hassoc_nat
       ((coendComul (Net.frame a)).rTensor (MatrixCoeffCoend (Net.frame a))
         (coendComul (Net.frame a) c))
@@ -1435,6 +1441,22 @@ def coendTowerBil {R_high R_low : Type u} [CommRing R_high] [CommRing R_low]
         rw [map_smul, RestrictScalars.addEquiv_map_smul]
       rw [hsmul, coendMk_smul_left] }
 
+/-- Dinaturality of the tower bilinear map `coendTowerBil`. -/
+theorem coendTowerBil_dinat {R_high R_low : Type u} [CommRing R_high] [CommRing R_low]
+    [Algebra R_high R_low]
+    {F_high : LocalObserverFrame C R_high} {F_low : LocalObserverFrame C R_low}
+    (Red : CoendTowerReduction F_high F_low) {X Y : C} (f : X ⟶ Y)
+    (φ : Module.Dual R_high (F_high.objMod Y)) (x : F_high.objMod X) :
+    coendTowerBil Red X (φ.comp (F_high.map f)) x = coendTowerBil Red Y φ (F_high.map f x) := by
+  apply (RestrictScalars.addEquiv R_high R_low (MatrixCoeffCoend F_low)).injective
+  change coendMk F_low X
+      (RestrictScalars.addEquiv R_high R_low _ (Red.reduceDual X (φ.comp (F_high.map f))))
+      (RestrictScalars.addEquiv R_high R_low _ (Red.reduceMod X x)) =
+    coendMk F_low Y
+      (RestrictScalars.addEquiv R_high R_low _ (Red.reduceDual Y φ))
+      (RestrictScalars.addEquiv R_high R_low _ (Red.reduceMod Y (F_high.map f x)))
+  rw [Red.reduceDual_natural, Red.reduceMod_natural, coendMk_dinatural]
+
 /-- Induced `R_high`-linear coend projection
 `MatrixCoeffCoend F_high →ₗ[R_high] RestrictScalars R_high R_low (MatrixCoeffCoend F_low)`
 along a counting-ring tower projection `R_high → R_low`, preserving dinaturality. -/
@@ -1444,16 +1466,13 @@ def coendTowerMap {R_high R_low : Type u} [CommRing R_high] [CommRing R_low]
     (Red : CoendTowerReduction F_high F_low) :
     MatrixCoeffCoend F_high →ₗ[R_high]
       RestrictScalars R_high R_low (MatrixCoeffCoend F_low) :=
-  coendLift F_high (fun X => coendTowerBil Red X)
-    (fun {X Y} f φ x => by
-      apply (RestrictScalars.addEquiv R_high R_low (MatrixCoeffCoend F_low)).injective
-      change coendMk F_low X
-          (RestrictScalars.addEquiv R_high R_low _ (Red.reduceDual X (φ.comp (F_high.map f))))
-          (RestrictScalars.addEquiv R_high R_low _ (Red.reduceMod X x)) =
-        coendMk F_low Y
-          (RestrictScalars.addEquiv R_high R_low _ (Red.reduceDual Y φ))
-          (RestrictScalars.addEquiv R_high R_low _ (Red.reduceMod Y (F_high.map f x)))
-      rw [Red.reduceDual_natural, Red.reduceMod_natural, coendMk_dinatural])
+  -- Lean 4.35 port: the `Module` instance found by synthesis sits over
+  -- `RestrictScalars.addCommMonoid`, while `coendLift` asks for one over
+  -- `AddCommGroup.toAddCommMonoid`; pass it explicitly (defeq by unfolding).
+  @coendLift C _ R_high _ _ F_high (RestrictScalars R_high R_low (MatrixCoeffCoend F_low)) _
+    (RestrictScalars.module R_high R_low (MatrixCoeffCoend F_low))
+    (fun X => coendTowerBil Red X)
+    (fun {_ _} f φ x => coendTowerBil_dinat Red f φ x)
 
 /-- Counting-ring tower projection compatibility with the coend counit:
 `ε_low (coendTowerMap Red c) = algebraMap R_high R_low (ε_high c)`. -/
@@ -1478,9 +1497,11 @@ theorem coendTowerMap_counit {R_high R_low : Type u} [CommRing R_high] [CommRing
           (coendTowerMap Red (coendMk F_high X φ x))) =
       algebraMap R_high R_low (coendCounit F_high (coendMk F_high X φ x))
     have hmk : coendTowerMap Red (coendMk F_high X φ x) = coendTowerBil Red X φ x := by
-      unfold coendTowerMap coendLift coendMk rawLof
-      erw [Submodule.liftQ_apply, DFinsupp.lsingle_apply, DFinsupp.lsum_single,
-        TensorProduct.lift.tmul, LinearMap.flip_apply]
+      exact @coendLift_mk C _ R_high _ _ F_high
+        (RestrictScalars R_high R_low (MatrixCoeffCoend F_low)) _
+        (RestrictScalars.module R_high R_low (MatrixCoeffCoend F_low))
+        (fun X => coendTowerBil Red X)
+        (fun {_ _} f φ x => coendTowerBil_dinat Red f φ x) X φ x
     rw [hmk]
     change coendCounit F_low
         (RestrictScalars.addEquiv R_high R_low _
@@ -1576,7 +1597,7 @@ theorem jetMatrixCoeff_counit {R_N : Type u} [CommRing R_N] (J : ℕ) (i j : Fin
     coendCounit (truncatedJetFrame R_N J) (jetMatrixCoeff R_N J i j) =
       if i = j then 1 else 0 := by
   unfold jetMatrixCoeff
-  rw [coendCounit_mk]
+  erw [coendCounit_mk]
   exact truncatedJetDualPair_eval J i j
 
 /-- Exact matrix-coalgebra comultiplication law
@@ -1586,7 +1607,7 @@ theorem jetMatrixCoeff_comul {R_N : Type u} [CommRing R_N] (J : ℕ) (i j : Fin 
       ∑ k : Fin (J + 1),
         jetMatrixCoeff R_N J i k ⊗ₜ[R_N] jetMatrixCoeff R_N J k j := by
   unfold jetMatrixCoeff
-  rw [coendComul_mk]
+  erw [coendComul_mk]
   rfl
 
 /-- Diagonal multiplicative scaling `z^k ↦ q₁^k z^k` on `R_N[z]/(z^{J+1})` induced by an invertible
@@ -1635,7 +1656,7 @@ theorem jetGlideFlatSpan_transport_matrixCoeff {R_N : Type u} [CommRing R_N] (J 
     coendTransport (jetGlideFlatSpan J q₁ qi₁ hq₁) (jetMatrixCoeff R_N J i j) =
       (qi₁ ^ (i : ℕ) * q₁ ^ (j : ℕ)) • jetMatrixCoeff R_N J i j := by
   unfold jetMatrixCoeff
-  rw [coendTransport_mk]
+  erw [coendTransport_mk]
   have hvec :
       (jetGlideFlatSpan J q₁ qi₁ hq₁).equiv JetObj.stage
           ((truncatedJetDualPair R_N J).basisElem j) =
@@ -1653,8 +1674,93 @@ theorem jetGlideFlatSpan_transport_matrixCoeff {R_N : Type u} [CommRing R_N] (J 
         (qi₁ ^ (i : ℕ)) • (truncatedJetDualPair R_N J).dualFunctional i := by
     ext v
     rfl
-  rw [hvec, hdual, coendMk_smul_left, coendMk_smul_right, smul_smul]
+  erw [hvec, hdual, coendMk_smul_left, coendMk_smul_right, smul_smul]
 
 end TruncatedJetWorkedExample
+
+section EveryItem
+
+universe u
+
+variable {C : Type u} [SmallCategory C] [DecidableEq C] {R_N : Type u} [CommRing R_N]
+
+/-- The counit is multiplicative for the graded product, on all elements. -/
+theorem coendCounit_gradedCoendMul {C₁ C₂ C₁₂ : Type u} [SmallCategory C₁] [SmallCategory C₂] [SmallCategory C₁₂]
+    [DecidableEq C₁] [DecidableEq C₂] [DecidableEq C₁₂] {F₁ : LocalObserverFrame C₁ R_N} {F₂ : LocalObserverFrame C₂ R_N}
+    {F₁₂ : LocalObserverFrame C₁₂ R_N} (G : GradedCoendPairing F₁ F₂ F₁₂) (c₁ : MatrixCoeffCoend F₁) (c₂ : MatrixCoeffCoend F₂) :
+    coendCounit F₁₂ (gradedCoendMul G (c₁ ⊗ₜ[R_N] c₂)) = coendCounit F₁ c₁ * coendCounit F₂ c₂ := by
+  have h : (TensorProduct.mk R_N _ _).compr₂ ((coendCounit F₁₂).comp (gradedCoendMul G)) =
+      (LinearMap.mul R_N R_N).compl₁₂ (coendCounit F₁) (coendCounit F₂) := by
+    apply coend_hom_ext
+    intro X₁ φ₁ x₁
+    apply coend_hom_ext
+    intro X₂ φ₂ x₂
+    exact coendCounit_gradedCoendMul_tmul G X₁ φ₁ x₁ X₂ φ₂ x₂
+  exact LinearMap.congr_fun (LinearMap.congr_fun h c₁) c₂
+
+/-- **Every item of `thm:aether-as-observer-colimit`.** (1) On generators the counit is the trace, and the comultiplication is the
+displayed sum for every finite-free retract of the fibre. It is coassociative and counital. A tensor pairing induces a product for
+which the counit is multiplicative. (2) A flat span induces a coalgebra isomorphism, given on generators by the displayed formula,
+and this is functorial. (3) Every leg of the colimit is a coalgebra isomorphism, and the legs differ by the maps of the spans.
+(4) A reduction of the fibres along a homomorphism of counting rings induces a map of the coends that commutes with the counits. -/
+theorem aether_as_observer_colimit_every_item :
+    ((∀ F : LocalObserverFrame C R_N,
+        (∀ (X : C) (φ : Module.Dual R_N (F.objMod X)) (x : F.objMod X), Coalgebra.counit (R := R_N) (coendMk F X φ x) = φ x ∧
+          ∀ P : DualPair R_N (F.objMod X), Coalgebra.comul (R := R_N) (coendMk F X φ x) =
+            ∑ i : Fin P.rank, coendMk F X φ (P.basisElem i) ⊗ₜ[R_N] coendMk F X (P.dualFunctional i) x) ∧
+        TensorProduct.assoc R_N (MatrixCoeffCoend F) (MatrixCoeffCoend F) (MatrixCoeffCoend F) ∘ₗ
+            (coendComul F).rTensor (MatrixCoeffCoend F) ∘ₗ coendComul F =
+          (coendComul F).lTensor (MatrixCoeffCoend F) ∘ₗ coendComul F ∧
+        (coendCounit F).rTensor (MatrixCoeffCoend F) ∘ₗ coendComul F = TensorProduct.mk R_N R_N (MatrixCoeffCoend F) 1 ∧
+        (coendCounit F).lTensor (MatrixCoeffCoend F) ∘ₗ coendComul F = (TensorProduct.mk R_N (MatrixCoeffCoend F) R_N).flip 1) ∧
+      ∀ {C₁ C₂ C₁₂ : Type u} [SmallCategory C₁] [SmallCategory C₂] [SmallCategory C₁₂] [DecidableEq C₁] [DecidableEq C₂]
+        [DecidableEq C₁₂] {F₁ : LocalObserverFrame C₁ R_N} {F₂ : LocalObserverFrame C₂ R_N} {F₁₂ : LocalObserverFrame C₁₂ R_N}
+        (G : GradedCoendPairing F₁ F₂ F₁₂),
+        (∀ X₁ φ₁ x₁ X₂ φ₂ x₂, gradedCoendMul G (coendMk F₁ X₁ φ₁ x₁ ⊗ₜ[R_N] coendMk F₂ X₂ φ₂ x₂) =
+          coendMk F₁₂ (G.pairObj X₁ X₂) (G.mulDual X₁ X₂ φ₁ φ₂) (G.mulMod X₁ X₂ x₁ x₂)) ∧
+        ∀ c₁ c₂, Coalgebra.counit (R := R_N) (gradedCoendMul G (c₁ ⊗ₜ[R_N] c₂)) =
+          Coalgebra.counit (R := R_N) c₁ * Coalgebra.counit (R := R_N) c₂) ∧
+    ((∀ {F₁ F₂ : LocalObserverFrame C R_N} (S : FlatKiteSpan F₁ F₂),
+        (∀ X φ x, (coendTransportCoalgIso S).toLinearEquiv (coendMk F₁ X φ x) =
+          coendMk F₂ X (φ.comp (S.equiv X).symm.toLinearMap) (S.equiv X x)) ∧
+        ∀ c, Coalgebra.counit (R := R_N) ((coendTransportCoalgIso S).toLinearEquiv c) = Coalgebra.counit (R := R_N) c ∧
+          TensorProduct.map (coendTransportCoalgIso S).toLinearEquiv.toLinearMap (coendTransportCoalgIso S).toLinearEquiv.toLinearMap
+            (Coalgebra.comul (R := R_N) c) = Coalgebra.comul (R := R_N) ((coendTransportCoalgIso S).toLinearEquiv c)) ∧
+      (∀ (F : LocalObserverFrame C R_N) c, (coendTransportCoalgIso (FlatKiteSpan.refl F)).toLinearEquiv c = c) ∧
+      ∀ {F₁ F₂ F₃ : LocalObserverFrame C R_N} (S : FlatKiteSpan F₁ F₂) (T : FlatKiteSpan F₂ F₃) (U : FlatKiteSpan F₁ F₃),
+        S.trans T = U → ∀ c, (coendTransportCoalgIso T).toLinearEquiv ((coendTransportCoalgIso S).toLinearEquiv c) =
+          (coendTransportCoalgIso U).toLinearEquiv c) ∧
+    (∀ (Net : CoherentObserverNetwork C R_N) (a b : Net.Idx) (c : MatrixCoeffCoend (Net.frame a)),
+      (colimitLegCoalgIso Net a).toLinearEquiv c = colimitLeg Net a c ∧
+      Coalgebra.counit (R := R_N) ((colimitLegCoalgIso Net a).toLinearEquiv c) = Coalgebra.counit (R := R_N) c ∧
+      TensorProduct.map (colimitLegCoalgIso Net a).toLinearEquiv.toLinearMap (colimitLegCoalgIso Net a).toLinearEquiv.toLinearMap
+        (Coalgebra.comul (R := R_N) c) = Coalgebra.comul (R := R_N) ((colimitLegCoalgIso Net a).toLinearEquiv c) ∧
+      (colimitLegCoalgIso Net b).symm.toLinearEquiv ((colimitLegCoalgIso Net a).toLinearEquiv c) =
+        (coendTransportCoalgIso (Net.span a b)).toLinearEquiv c ∧
+      colimitLeg Net b ((coendTransportCoalgIso (Net.span a b)).toLinearEquiv c) = colimitLeg Net a c) ∧
+    ∀ {R_high R_low : Type u} [CommRing R_high] [CommRing R_low] [Algebra R_high R_low] {F_high : LocalObserverFrame C R_high}
+      {F_low : LocalObserverFrame C R_low} (Red : CoendTowerReduction F_high F_low),
+      (∀ X φ x, RestrictScalars.addEquiv R_high R_low _ (coendTowerMap Red (coendMk F_high X φ x)) =
+        coendMk F_low X (RestrictScalars.addEquiv R_high R_low _ (Red.reduceDual X φ))
+          (RestrictScalars.addEquiv R_high R_low _ (Red.reduceMod X x))) ∧
+      ∀ c, Coalgebra.counit (R := R_low) (RestrictScalars.addEquiv R_high R_low _ (coendTowerMap Red c)) =
+        algebraMap R_high R_low (Coalgebra.counit (R := R_high) c) := by
+  refine ⟨⟨fun F => ⟨fun X φ x => ⟨coendCounit_mk F X φ x, fun P => coendComul_mk_any_pair F X P φ x⟩, coend_coassoc F,
+      coend_rTensor_counit_comul F, coend_lTensor_counit_comul F⟩,
+      fun G => ⟨gradedCoendMul_mk_tmul G, coendCounit_gradedCoendMul G⟩⟩,
+    ⟨fun S => ⟨coendTransport_mk S, fun c => ⟨(coendTransportCoalgIso S).counit_eq c, (coendTransportCoalgIso S).comul_eq c⟩⟩,
+      fun F c => LinearMap.congr_fun (coendTransport_refl F) c,
+      fun S T U h c => by subst h; exact (LinearMap.congr_fun (coendTransport_trans S T) c).symm⟩,
+    fun Net a b c => ⟨rfl, aether_as_observer_colimit Net a b c⟩, fun Red => ⟨fun X φ x => ?_, coendTowerMap_counit Red⟩⟩
+  have hmk : coendTowerMap Red (coendMk _ X φ x) = coendTowerBil Red X φ x := by
+    exact @coendLift_mk C _ _ _ _ _
+      (RestrictScalars _ _ (MatrixCoeffCoend _)) _
+      (RestrictScalars.module _ _ (MatrixCoeffCoend _))
+      (fun X => coendTowerBil Red X)
+      (fun {_ _} f φ x => coendTowerBil_dinat Red f φ x) X φ x
+  rw [hmk]
+  rfl
+
+end EveryItem
 
 end QOU.Core.ObserverCoendColimit

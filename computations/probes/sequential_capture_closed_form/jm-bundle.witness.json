@@ -595,5 +595,10 @@
   "H1_all": false,
   "rows_commuting_with_any_e_k": 0
  },
- "verdict": "Scope (a) negative: in this layout the bundle W_j (with or without the block letters) commutes with no generator e_k, for j = 1..4, both variants, all three orders. It is not central and not a JM-type element on the sender strands, so this construction does not give a two-row-partition reduction. Other closed forms are not excluded."
+ "verdict": "Scope (a) negative: in this layout the bundle W_j (with or without the block letters) commutes with no generator e_k, for j = 1..4, both variants, all three orders. It is not central and not a JM-type element on the sender strands, so this construction does not give a two-row-partition reduction. Other closed forms are not excluded.",
+ "engine": "python",
+ "computedAt": "2026-12-26T15:38:22.236905+00:00",
+ "scriptFile": "jm_bundle_probe.py",
+ "scriptHash": "3ebca1595c94",
+ "commitSha": "aa868e52f9451c3741a7c513cae98a60d4115d19"
 }

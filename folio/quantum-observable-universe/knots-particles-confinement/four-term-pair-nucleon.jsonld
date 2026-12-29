@@ -14,6 +14,7 @@
   "kind": "conjecture",
   "title": "Nucleon derivation from 4-term photon pair production",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-nucleon-word-characters",
     "papers/quantum-observable-universe/blocks/def-quark-antiquark-production",
     "papers/quantum-observable-universe/blocks/prop-confinement-operator-selection"
   ],
@@ -27,7 +28,6 @@
     "borromean",
     "derivation"
   ],
-  "leanRef": "qou:QOU.Confinement.four_term_pair_nucleon",
   "text": "four-term-pair-nucleon.md",
   "provenance": "authored"
 }

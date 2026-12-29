@@ -38,6 +38,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b546e1185f45",
+          "ts": "b6ad4855a030",
+          "lean": "86ffe2092ca6",
+          "lean_statement": "48b7b3f9d6da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "08d8c3ad531d85e9daeb7aa2960c3d72f3a32c2f",
+        "notes": "standard_channel_bound states (2n-5)s <= n-1 for n=m+3 and that s does not converge to [2]/(2+[2]) for q>1. The narrative proof follows hook_le: the trace of the square of the last Jucys-Murphy element is a sum of squares of integers."
       }
     ],
     "proof-statement-integrity": [

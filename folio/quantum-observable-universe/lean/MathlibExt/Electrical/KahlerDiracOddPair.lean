@@ -3,6 +3,9 @@ import Mathlib.LinearAlgebra.Pi
 import MathlibExt.CategoryTheory.OddDirac
 import MathlibExt.Electrical.KahlerDiracLattice
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Kähler–Dirac lattice operator is an odd Dirac operator
 

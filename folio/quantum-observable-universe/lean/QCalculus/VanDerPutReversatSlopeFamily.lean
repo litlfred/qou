@@ -13,7 +13,7 @@ when the `X_i` solve a recursion whose last step is one scalar equation (`sser_e
 `t/n` makes its coefficients power series with a nonconstant leading polynomial, so
 `exists_scalar_solution` applies. The `V_N` are the slices of the solution.
 
--- Ref: [afst-2007-6-16-3-665-0] van der Put, Reversat, *Galois theory of q-difference
+-- Ref: [vanderput-reversat2007] van der Put, Reversat, *Galois theory of q-difference
 --   equations*, Ann. Fac. Sci. Toulouse Math. (6) XVI:3 (2007) 665–718, Prop. 1.3 (§1.4, p. 670).
 -/
 
@@ -47,7 +47,7 @@ theorem exists_relation {φ : KhatR K ≃+* KhatR K} [Module.Finite (KhatR K) M]
   have hmem : b r ∈ Submodule.span (KhatR K) (Set.range fun i : Fin r => b i) := by
     by_contra h
     refine hr (linearIndependent_fin_succ'.mpr ⟨hli, ?_⟩)
-    simpa [Fin.init] using h
+    exact h
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun _).mp hmem
   have hr0 : r ≠ 0 := by
     intro h0
@@ -57,7 +57,7 @@ theorem exists_relation {φ : KhatR K ≃+* KhatR K} [Module.Finite (KhatR K) M]
     have hi : i = (0 : Fin 1) := Fin.fin_one_eq_zero i
     subst hi
     have hg' : g (0 : Fin 1) • v = 0 := by simpa [b] using hg
-    exact (smul_eq_zero.mp hg').resolve_right hv
+    exact (smul_eq_zero.1 hg').resolve_right hv
   let l : ℕ → KhatR K := fun i => if h : i < r then -c ⟨i, h⟩ else 1
   have hlr : l r = 1 := by simp [l]
   have hsum : ∑ i ∈ range r, l i • b i = -b r := by

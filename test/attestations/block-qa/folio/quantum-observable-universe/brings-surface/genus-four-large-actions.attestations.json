@@ -40,6 +40,22 @@
         },
         "reviewed_tree": "297700befb75d1ef116b55f59af945ea957b5483",
         "evidence": "(i)-(iii) match genus_four_large_action_statement (set equality of periods, bring_surface.genus=4, |S5|=120, surjective vonDyck245ToS5 with a,b -> A,S where sigma/alpha are right mult by S/A, BranchedRH 120 4 0 [2,4,5], 237 abelian-trivial); non-existence of 252/144 actions explicitly cited to kimura2003 and marked not proved; proof follows Lean route"
+      },
+      {
+        "field_hash": {
+          "md": "c860ccf83370",
+          "ts": "d60374c2e631",
+          "lean": "4fabd647ce4d",
+          "lean_statement": "807862cb3b58"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b02578b424be337076d2471a4bb503027193163",
+        "evidence": "Items (i)-(iii) are unchanged and match genus_four_large_action_statement. The added sentence on compact Riemann surfaces of genus 4 matches RiemannSurfaceField.card_biholo_genus_four: at most 120 biholomorphic maps, 120 exactly on Bring's curve, and then S5. The proof excludes 252 and 144 by Sylow counts against Riemann-Hurwitz; the counts 126 <= 78, 96 <= 24, 198 <= 38 and 2a + b = 6 with 3 <= a <= b were checked by hand. That 120 maps force Bring's curve is stated as proved in Lean only."
       }
     ],
     "proof-substantive": [

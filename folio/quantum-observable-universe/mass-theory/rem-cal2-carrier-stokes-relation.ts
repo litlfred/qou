@@ -5,7 +5,7 @@ export default remark({
   title:
     "The $\\mathrm{Cal}_q$ carrier $\\mathrm{Vol}(4_1)/\\hbar_q^{2}$ and the Stokes form $\\mathrm{Vol}(4_1)\\,q/(\\ln q)^{2}$",
   interprets: "rem:calibration-inputs",
-  uses: ["rem:calibration-inputs", "def:aether-parameter"],
+  uses: ["rem:calibration-inputs", "def:aether-parameter", "prop:log-mass-slope-not-volume"],
   tags: ["cal-q", "muon", "stokes", "figure-eight", "bernoulli", "open-derivation"],
   authorNotes: [
     {

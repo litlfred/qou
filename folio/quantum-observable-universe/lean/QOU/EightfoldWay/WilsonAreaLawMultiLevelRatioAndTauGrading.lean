@@ -61,16 +61,6 @@ enforcing `NO FITTING, EXCEPT CAL-1/2/3`:
 
 namespace QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading
 
-/-- Helper: deduce `0 < b` from `0 < a` and `0 < a * b` in a strict ordered commutative ring. -/
-private lemma pos_of_pos_mul_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  by_contra hnb
-  have hb_le : b ≤ 0 := le_of_not_gt hnb
-  have hmul_le : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb_le (le_of_lt ha)
-  rw [mul_zero] at hmul_le
-  exact not_lt_of_ge hmul_le hab
-
 /-! ## Section 1: `qou-1jqd` — Discrete Plaquette Wilson Loop & Area-Law String Tension -/
 
 /-- Number of elementary plaquettes tiling a rectangular `R_t × R_x` Wilson contour. -/
@@ -266,20 +256,20 @@ theorem hecke_loop_plaquette_strict_unit_interval
       uPlaq < 1 := by
   have h1 : (0 : R) < 1 := zero_lt_one
   have hq_pos : 0 < q := lt_trans h1 hq_gt1
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hq]; exact h1)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact h1) hq_pos.le
   have hd_pos : 0 < q + qi := add_pos hq_pos hqi_pos
   have hids := qPressure_algebraic_identities q qi hq
   have hbridge : (q + qi) * (1 - uPlaq) = qPressure q qi := by
     rw [hids.1]
     linear_combination -hu
   have hpress_pos : 0 < qPressure q qi := by
-    apply pos_of_pos_mul_pos hq_pos
+    refine pos_of_mul_pos_right ?_ hq_pos.le
     rw [hids.2.1]
     exact pow_pos (sub_pos.mpr hq_gt1) 2
   have hu_pos : 0 < uPlaq :=
-    pos_of_pos_mul_pos hd_pos (by rw [hu]; linarith)
+    pos_of_mul_pos_right (by rw [hu]; linarith) hd_pos.le
   have h1_sub_pos : 0 < 1 - uPlaq :=
-    pos_of_pos_mul_pos hd_pos (by rw [hbridge]; exact hpress_pos)
+    pos_of_mul_pos_right (by rw [hbridge]; exact hpress_pos) hd_pos.le
   exact ⟨hbridge, hpress_pos, hu_pos, sub_pos.mp h1_sub_pos⟩
 
 /-- **Casimir-Resolvent Plaquette Ordering (`qou-1jqd`).**
@@ -298,19 +288,19 @@ theorem casimir_resolvent_plaquette_ordering
   have h1 : (0 : R) < 1 := zero_lt_one
   have hq_pos : 0 < q := lt_trans h1 hq_gt1
   have hpress_pos : 0 < qPressure q qi := by
-    apply pos_of_pos_mul_pos hq_pos
+    refine pos_of_mul_pos_right ?_ hq_pos.le
     rw [(qPressure_algebraic_identities q qi hq).2.1]
     exact pow_pos (sub_pos.mpr hq_gt1) 2
   have hcAdj : 0 < cAdj := lt_trans hcFund hc_lt
   have hdenF : 0 < 1 + cFund * qPressure q qi := add_pos h1 (mul_pos hcFund hpress_pos)
   have hdenA : 0 < 1 + cAdj * qPressure q qi := add_pos h1 (mul_pos hcAdj hpress_pos)
-  have huF_pos : 0 < uFund := pos_of_pos_mul_pos hdenF (by rw [huFund]; exact h1)
-  have huA_pos : 0 < uAdj := pos_of_pos_mul_pos hdenA (by rw [huAdj]; exact h1)
+  have huF_pos : 0 < uFund := pos_of_mul_pos_right (by rw [huFund]; exact h1) hdenF.le
+  have huA_pos : 0 < uAdj := pos_of_mul_pos_right (by rw [huAdj]; exact h1) hdenA.le
   have huF_lt1 : uFund < 1 := by
     have hsub : (1 + cFund * qPressure q qi) * (1 - uFund) = cFund * qPressure q qi := by
       linear_combination -huFund
     have hpos : 0 < 1 - uFund :=
-      pos_of_pos_mul_pos hdenF (by rw [hsub]; exact mul_pos hcFund hpress_pos)
+      pos_of_mul_pos_right (by rw [hsub]; exact mul_pos hcFund hpress_pos) hdenF.le
     exact sub_pos.mp hpos
   have hdiff :
       (1 + cFund * qPressure q qi) * (1 + cAdj * qPressure q qi) * (uFund - uAdj) =
@@ -319,8 +309,7 @@ theorem casimir_resolvent_plaquette_ordering
       (1 + cFund * qPressure q qi) * huAdj
   have huA_lt_uF : uAdj < uFund := by
     have hpos : 0 < uFund - uAdj :=
-      pos_of_pos_mul_pos (mul_pos hdenF hdenA)
-        (by rw [hdiff]; exact mul_pos (sub_pos.mpr hc_lt) hpress_pos)
+      pos_of_mul_pos_right (by rw [hdiff]; exact mul_pos (sub_pos.mpr hc_lt) hpress_pos) (le_of_lt (mul_pos hdenF hdenA))
     exact sub_pos.mp hpos
   exact ⟨huA_pos, huA_lt_uF, huF_lt1⟩
 
@@ -539,10 +528,10 @@ theorem borromean_quark_markov_ratio_strict_unit_interval
       borromeanMarkovClearedD2 q qi < (q + qi) ^ 2 := by
   have h1 : (0 : R) < 1 := zero_lt_one
   have hq_pos : 0 < q := lt_trans h1 hq_gt1
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hq]; exact h1)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact h1) hq_pos.le
   have hh_fac : q * (q - qi) = q ^ 2 - 1 := by linear_combination -hq
   have hh_pos : 0 < q - qi := by
-    apply pos_of_pos_mul_pos hq_pos
+    refine pos_of_mul_pos_right ?_ hq_pos.le
     rw [hh_fac]
     have hq2 : 1 < q ^ 2 := by
       have hm : 1 * 1 < q * q := mul_lt_mul hq_gt1 (le_of_lt hq_gt1) h1 (le_of_lt hq_pos)
@@ -551,7 +540,7 @@ theorem borromean_quark_markov_ratio_strict_unit_interval
   have hh_lt1 : q - qi < 1 := by
     have hsub : q * (1 - (q - qi)) = q + 1 - q ^ 2 := by linear_combination hq
     have hpos : 0 < 1 - (q - qi) :=
-      pos_of_pos_mul_pos hq_pos (by rw [hsub]; linarith)
+      pos_of_mul_pos_right (by rw [hsub]; linarith) hq_pos.le
     exact sub_pos.mp hpos
   have hh2_lt1 : (q - qi) ^ 2 < 1 := by
     have hm : (q - qi) * (q - qi) < 1 * 1 :=
@@ -963,5 +952,49 @@ distinguish `tauK5Word` (`s = -1, w = 5`) from `tauK7Word` (`s = +1, w = 7`) bey
 structure TauWordK5VsK7SelectionPremise (R : Type*) [CommRing R] where
   wordSelector : List B3Letter → Bool
   separates_k5_k7 : wordSelector tauK5Word ≠ wordSelector tauK7Word
+
+/-- **Every item of the plaquette page.** `W 0 X = 1`, `W (T+1) X = s X * W T X` with `s 0 = 1`,
+`s (X+1) = u * s X`; then (1) `W T X = u^(T X)`, multiplicative along either side; (2) Creutz's
+identity without division, with difference `0` at `u = 1`; (3) the strict inequality for
+`0 < u < 1`; (4) the two plaquette weights built from `q > 1`. -/
+theorem plaquette_loop_every_item {R : Type*} [CommRing R] :
+    (∀ (u : R) (T X : ℕ), wilsonRectAreaExpectation u 0 X = 1 ∧
+      wilsonRectAreaExpectation u (T + 1) X = wilsonStrip u X * wilsonRectAreaExpectation u T X ∧
+      wilsonStrip u 0 = 1 ∧ wilsonStrip u (X + 1) = u * wilsonStrip u X ∧
+      ∀ v c : R, wilsonDressedLoop u v c T X =
+        c * v ^ (2 * (T + X)) * wilsonRectAreaExpectation u T X) ∧
+    (∀ (u : R) (T X : ℕ), wilsonRectAreaExpectation u T X = u ^ (T * X)) ∧
+    (∀ (u : R) (T T' X X' : ℕ),
+      wilsonRectAreaExpectation u (T + T') X =
+        wilsonRectAreaExpectation u T X * wilsonRectAreaExpectation u T' X ∧
+      wilsonRectAreaExpectation u T (X + X') =
+        wilsonRectAreaExpectation u T X * wilsonRectAreaExpectation u T X') ∧
+    (∀ (u v c : R) (T X : ℕ),
+      wilsonDressedLoop u v c (T + 1) (X + 1) * wilsonDressedLoop u v c T X =
+        u * (wilsonDressedLoop u v c (T + 1) X * wilsonDressedLoop u v c T (X + 1)) ∧
+      wilsonDressedLoop 1 v c (T + 1) (X + 1) * wilsonDressedLoop 1 v c T X -
+        wilsonDressedLoop 1 v c (T + 1) X * wilsonDressedLoop 1 v c T (X + 1) = 0) ∧
+    (∀ [LinearOrder R] [IsStrictOrderedRing R],
+      (∀ u v c : R, 0 < u → u < 1 → 0 < v → 0 < c → ∀ T X : ℕ,
+        0 < wilsonDressedLoop u v c (T + 1) (X + 1) * wilsonDressedLoop u v c T X ∧
+        wilsonDressedLoop u v c (T + 1) (X + 1) * wilsonDressedLoop u v c T X <
+          wilsonDressedLoop u v c (T + 1) X * wilsonDressedLoop u v c T (X + 1)) ∧
+      ∀ q qi : R, q * qi = 1 → 1 < q →
+        (∀ u : R, (q + qi) * u = 2 →
+          (q + qi) * (1 - u) = (q - 1) * (1 - qi) ∧ 0 < (q - 1) * (1 - qi) ∧ 0 < u ∧ u < 1) ∧
+        ∀ a b ua ub : R, 0 < a → a < b → (1 + a * ((q - 1) * (1 - qi))) * ua = 1 →
+          (1 + b * ((q - 1) * (1 - qi))) * ub = 1 → 0 < ub ∧ ub < ua ∧ ua < 1) := by
+  refine ⟨fun u T X => ⟨rfl, rfl, rfl, rfl, fun _ _ => rfl⟩,
+    fun u T X => wilsonRectAreaExpectation_eq_pow_area u T X,
+    fun u T T' X X' => ⟨wilsonRectAreaExpectation_add_time u T T' X,
+      wilsonRectAreaExpectation_add_space u T X X'⟩,
+    fun u v c T X => creutz_ratio_cleared_isolates_uPlaq u v c T X, ?_⟩
+  intro _ _
+  refine ⟨fun u v c hu hu1 hv hc T X => creutz_ratio_strict_area_decay hu hu1 hv hc T X,
+    fun q qi hq h1 => ?_⟩
+  have hP : (q - 1) * (1 - qi) = qPressure q qi := rfl
+  rw [hP]
+  exact ⟨fun u hu => hecke_loop_plaquette_strict_unit_interval hq h1 hu,
+    fun a b ua ub ha hab h2 h3 => casimir_resolvent_plaquette_ordering hq h1 ha hab h2 h3⟩
 
 end QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading

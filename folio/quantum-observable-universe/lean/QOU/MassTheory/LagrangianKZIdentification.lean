@@ -158,7 +158,7 @@ theorem reweight_sum_eq_one_of_reeb {a b : K} {η : T →ₗ[K] K} {ξ : T} (h :
     {φ : T →ₗ[K] F} (hφ : φ ξ ≠ 0) (hpres : reweight a b η ξ φ ξ = φ ξ) : a + b = 1 := by
   rw [reweight_reeb a b h] at hpres
   have : (a + b - 1) • φ ξ = 0 := by rw [sub_smul, hpres, one_smul, sub_self]
-  exact sub_eq_zero.mp ((smul_eq_zero.mp this).resolve_right hφ)
+  exact sub_eq_zero.mp ((eq_zero_or_eq_zero_of_smul_eq_zero this).resolve_right hφ)
 
 /-- The reweighting acts by scalars on the fibre, so it commutes with every fibre map `f`.
 In particular it commutes with the total `𝔰𝔩₂` (isospin): `𝒟` cannot split what `∇` does not. -/
@@ -590,7 +590,8 @@ theorem eval_aeval_line {K : Type*} [CommRing K] {σ : Type*} (x : σ → K) (c 
       MvPolynomial.eval_X, Pi.smul_apply, smul_eq_mul]; ring
 
 open Polynomial in
-theorem eval_const_of_dilation_invariant {K : Type*} [Field K] [Infinite K] {σ : Type*}
+theorem eval_const_of_dilation_invariant {K : Type*} [CommRing K] [IsDomain K] [Infinite K]
+    {σ : Type*}
     (R : MvPolynomial σ K) (h : ∀ c : K, c ≠ 0 → ∀ x : σ → K,
       MvPolynomial.eval (c • x) R = MvPolynomial.eval x R) (x : σ → K) :
     MvPolynomial.eval x R = MvPolynomial.eval 0 R := by

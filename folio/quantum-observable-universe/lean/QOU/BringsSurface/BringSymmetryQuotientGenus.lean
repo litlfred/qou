@@ -33,7 +33,7 @@ answer is exhaustive. This file answers it for the **holomorphic** harmonics (ho
    * `4` for the trivial group,
    * `2` for `C₂ = ⟨(01)(23)⟩` and `C₃`,
    * `1` (a torus) for `⟨(01)⟩`, `V₄ ◁ A₄`, `C₄`, `C₆`, `S₃ = ⟨(012), (01)(34)⟩` and `A₄`,
-   * `0` (a sphere) for the other eleven, including `C₅, D₅, F₂₀, S₄, A₅, S₅`.
+   * `0` (a sphere) for the other ten, including `C₅, D₅, F₂₀, S₄, A₅, S₅`.
    Every value satisfies Riemann–Hurwitz with `R ≥ 0` (`quotient_genus_table_rh`). The list
    of 19 classes and their class distributions come from the probe
    `computations/probes/bring_symmetry_quotient_genus_probe.py` (exhaustive enumeration of the
@@ -54,7 +54,9 @@ holomorphic harmonics need only the sphere and **one** torus `E`.
 ## Not established here
 
 * `Jac(B) ~ E⁴` and which elliptic curve `E` is (candidate: the colour curve, Cremona 50a1).
-* Chevalley–Weil itself and the Riemann–Hurwitz formula are cited, not formalised. The
+* That these numbers are the genera of the quotients of the Riemann surface. This file cites
+  Chevalley–Weil and Riemann–Hurwitz for it. It is proved in
+  `QOU/Transcendental/BringsSurface/BringForms/QuotientGenus.lean` (`bring_quotient_genus`). The
   ramification lower bound `n/2` per orbit is taken as the hypothesis `hR`.
 * The **Laplace (Maass) spectrum** of `B`. It is transcendental and belongs in
   `QOU/Transcendental/`.

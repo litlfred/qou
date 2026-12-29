@@ -94,7 +94,7 @@ theorem fixedPoints_isolated_finite [T2Space M] [ConnectedSpace M] {f : M → M}
     · exact nhdsWithin_le_nhds ((isOpen_ne_fun hfc continuous_id).mem_nhds hfp)
   refine ⟨hiso, fun _ => ?_⟩
   have hclosed : IsClosed (fixedPoints f) := isClosed_eq hfc continuous_id
-  refine hclosed.isCompact.finite (discreteTopology_subtype_iff.2 fun p _ => ?_)
+  refine hclosed.isCompact.finite (isDiscrete_iff_discreteTopology.2 (discreteTopology_subtype_iff.2 fun p _ => ?_))
   rw [inf_principal_eq_bot]
   exact (hiso p).mono fun x hx hxf => hx hxf
 

@@ -309,13 +309,6 @@ section ChargeRadiusOrderedRing
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma lt_of_sq_lt_nonneg {a b : R} (ha : 0 ≤ a) (hb : 0 ≤ b) (h : a ^ 2 < b ^ 2) :
-    a < b := by
-  by_contra hle
-  push_neg at hle
-  have hsq : b ^ 2 ≤ a ^ 2 := by nlinarith
-  linarith
-
 private lemma lt_of_cub_lt_nonneg {a b : R} (ha : 0 ≤ a) (hb : 0 ≤ b) (h : a ^ 3 < b ^ 3) :
     a < b := by
   by_contra hle
@@ -346,7 +339,7 @@ theorem charge_radius_strictly_exceeds_point_proton {r_ch r_pt r_prot d_DF b_sur
     (hpt : 0 ≤ r_pt) (hch : 0 ≤ r_ch) (hpos : 0 < r_prot ^ 2 + d_DF ^ 2 + b_surf ^ 2)
     (hconv : r_ch ^ 2 = r_pt ^ 2 + r_prot ^ 2 + d_DF ^ 2 + b_surf ^ 2) :
     r_pt < r_ch := by
-  apply lt_of_sq_lt_nonneg hpt hch
+  apply lt_of_pow_lt_pow_left₀ 2 hch
   linarith
 
 /-- **Strict `A^{1/3}` Liquid-Drop Matter-Radius Monotonicity (`0 [Field]`, `0 ℝ`):**

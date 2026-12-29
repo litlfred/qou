@@ -20,7 +20,7 @@ $$
 $$
 This defines a linear map $j \colon W^* \to A$. Inner linearity on the right gives $j(v(\,\cdot\,y)) = y\,j(v)$, and centrality of $\rho(w)$ gives $j(v(x\,\cdot\,)) = j(v)\,x$. The proof consists in showing that $j$ is a bijection; its dual is then the isomorphism.
 
-*A formula for $w$.* The linear forms $w \mapsto v(w)$ of a finite dual basis of $W$ over $R$ give a map of left $A$-modules from $W$ to a finite power of $A^*$ with an $R$-linear retraction. By relative injectivity it has an $A$-linear one. So there are $A$-linear maps $i_l \colon W \to A^*$ and $p_l \colon A^* \to W$ with $\sum_l p_l\,i_l = 1$. Let $v_l(w) = i_l(w)(1)$, so that $i_l(w)(b) = v_l(bw)$. For $y \in W$ let $c(y) \in A^* \otimes_R W$ be the element whose value at $a \in A$ is $ya$. The element $(p_l \otimes 1)c(y)$ is central for the outer action, so it is $\rho(q_l(y))$ for exactly one $q_l(y) \in W$. The value of $(i_l \otimes 1)\rho(w)$ at $b$ is $(v_l(b\,\cdot\,) \otimes 1)\rho(w) = w\,j(v_l)\,b$, so $(i_l \otimes 1)\rho(w) = c(w\,j(v_l))$. Applying $p_l \otimes 1$, summing over $l$, and using that $\rho$ is injective, we get
+*A formula for $w$.* The linear forms $w \mapsto v(w)$ of a finite dual basis of $W$ over $R$ give a map of left $A$-modules from $W$ to a finite power of $A^*$ with an $R$-linear retraction. By relative injectivity it has an $A$-linear one. So there are $A$-linear maps $i_l \colon W \to A^*$ and $p_l \colon A^* \to W$ with $\sum_l p_l\,i_l = 1$. Let $v_l(w) = i_l(w)(1)$, so that $i_l(w)(b) = v_l(bw)$. For $y \in W$ let $c(y) \in A^* \otimes_R W$ be the element whose value at $a \in A$ is $ya$. The element $(p_l \otimes 1)c(y)$ is central for the outer action, so it is $\rho(q_l(y))$ for exactly one $q_l(y) \in W$. The value of $(i_l \otimes 1)\rho(w)$ at $b$ is $(v_l(b\,\cdot\,) \otimes 1)\rho(w) = w\,j(v_l)\,b$, so $(i_l \otimes 1)\rho(w) = c(w\,j(v_l))$. Applying $p_l \otimes 1$, summing over $l$, and using that $\rho$ is injective, one gets
 $$
 w = \sum_l q_l\bigl(w\,j(v_l)\bigr) \qquad (w \in W).
 $$
@@ -31,7 +31,7 @@ y\,b = (v\,p_l \otimes 1)\,c(y) = (v \otimes 1)\,\rho(q_l(y)) = q_l(y)\,j(v) = 0
 $$
 for all $y \in W$. As $W$ is balanced, $b = 0$. So $v\,p_l = 0$ for every $l$, and $v = \sum_l v\,p_l\,i_l = 0$.
 
-*$j$ is surjective.* For $v \in W^*$ let $T_v \colon W \to A^*$ be the $A$-linear map with linear form $v$. The endomorphism $p_l\,T_v$ of $W$ is right multiplication by one element $d_l(v)$, and $d_l(v(\,\cdot\,y)) = y\,d_l(v)$. Since $T_{v_l} = i_l$, we have $\sum_l d_l(v_l) = 1$. Apply $v_l$ to the formula for $w$: it says that $v_l = \sum_k (v_l\,q_k)(\,\cdot\,j(v_k))$. Therefore
+*$j$ is surjective.* For $v \in W^*$ let $T_v \colon W \to A^*$ be the $A$-linear map with linear form $v$. The endomorphism $p_l\,T_v$ of $W$ is right multiplication by one element $d_l(v)$, and $d_l(v(\,\cdot\,y)) = y\,d_l(v)$. Since $T_{v_l} = i_l$, one has $\sum_l d_l(v_l) = 1$. Apply $v_l$ to the formula for $w$: it says that $v_l = \sum_k (v_l\,q_k)(\,\cdot\,j(v_k))$. Therefore
 $$
 1 = \sum_l d_l(v_l) = \sum_{l,k} j(v_k)\,d_l(v_l\,q_k) = j\Bigl(\sum_{l,k} v_k\bigl(d_l(v_l\,q_k)\,\cdot\,\bigr)\Bigr).
 $$

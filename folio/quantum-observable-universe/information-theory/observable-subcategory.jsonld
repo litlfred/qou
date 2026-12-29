@@ -29,6 +29,5 @@
   ],
   "leanRef": "qou:QOU.Observable",
   "text": "observable-subcategory.md",
-  "leanSource": "observable-subcategory.lean",
   "provenance": "authored"
 }

@@ -4,10 +4,9 @@ import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Analysis.Normed.Ring.Basic
 
 /-!
-# QOU.Torsion.mass_upper_bound_localised — the proved half of the topological mass decomposition
+# QOU.Torsion.mass_upper_bound_localised — upper bound for the transcribed trace value
 
-Content block `prop:topological-mass-upper-bound`. It is the proved half of
-`conj:topological-mass`.
+Content block `prop:topological-mass-upper-bound`.
 
 The trace of a cycle splits additively through the descent idempotent, and the
 transient part splits further over the blow-up centres. The trace is linear, and
@@ -17,7 +16,7 @@ inequality then gives
 
   `‖t‖ ≤ ‖d‖ + Σ_i ‖τ_i‖`.
 
-Equality is the content of `conj:topological-mass`, and it is open. It is not
+Equality is not
 forced by an orthogonal splitting. Orthogonality gives additivity of squared
 norms, `‖a + b‖² = ‖a‖² + ‖b‖²`, not of norms.
 
@@ -25,7 +24,7 @@ norms, `‖a + b‖² = ‖a‖² + ‖b‖²`, not of norms.
 over an arbitrary seminormed additive commutative group `M`. No `ℝ`-valued
 trace and no ordering are assumed.
 
-**When equality holds (2026-11-20).** The equality of `conj:topological-mass`
+**When equality holds.** Equality
 is equivalent to the pieces lying on a common ray:
 `QOU.Torsion.TopologicalMassEquality.mass_decomposition_eq_iff` (PR #8581). The
 scope-(a) counterexample is `QOU.LiftingDescent.norm_additivity_not_forced`.
@@ -144,7 +143,7 @@ Let `ℓ : N → M` be the ascent embedding and `𝔡 : M → N` the descent map
 `QOU.Torsion.descended_trace_is_base_level` assumes. Then the transient part
 `x - ℓ (𝔡 x)` of every `x` has trace zero.
 
-So under that global form, the equality of `conj:topological-mass` holds
+So under that global form, equality holds
 trivially: every transient term is zero, and no quantum-dilogarithm contribution
 can come from the trace of the transient component. A nonzero transient trace
 needs compatibility on the descended subalgebra only, which is the form the

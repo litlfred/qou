@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "jaminon1989",
+  "type": "article-journal",
+  "title": "Effective masses in relativistic approaches to the nucleon-nucleus mean field",
+  "author": [
+    {
+      "family": "Jaminon",
+      "given": "M."
+    },
+    {
+      "family": "Mahaux",
+      "given": "C."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "issued": {
+    "date-parts": [
+      [
+        1989,
+        7,
+        1
+      ]
+    ]
+  },
+  "volume": "40",
+  "page": "354-367",
+  "issue": "1",
+  "DOI": "10.1103/PhysRevC.40.354",
+  "URL": "https://doi.org/10.1103/PhysRevC.40.354",
+  "note": "verified 2026-12-27 on the Scilit record (title, authors, volume, issue, pages, 1 Jul 1989, DOI)."
+}

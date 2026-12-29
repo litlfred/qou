@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qreeb_eigenphase_compactness_probe.py",
   "description": "q-Reeb eigenphase compactness: sole |chi/d|>1 block per binding knot is the trivial 1-dim rep; all dim>=2 rotation blocks compact. Eigenphase route cannot supply C_knot (scope-a). bean qou-0g4z.",
   "free_parameters": 0,
   "reads_B_AME": false,

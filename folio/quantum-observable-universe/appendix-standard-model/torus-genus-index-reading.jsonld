@@ -16,10 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-parabolic-pair-family",
     "papers/quantum-observable-universe/blocks/prop-torus-knot-genus-four-unique",
+    "papers/quantum-observable-universe/blocks/prop-positive-braid-genus",
     "papers/quantum-observable-universe/blocks/rem-em-coupling-chern-simons"
-  ],
-  "cites": [
-    "references/rolfsen"
   ],
   "tags": [
     "standard-model",

@@ -14,12 +14,11 @@
   "kind": "remark",
   "title": "Exponentials of Lie series have denominators",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-integral-shuffle-character-trivial"
+    "papers/quantum-observable-universe/blocks/prop-integral-shuffle-character-trivial",
+    "papers/quantum-observable-universe/blocks/prop-exponential-of-lie-series",
+    "papers/quantum-observable-universe/blocks/prop-lie-series-and-shuffles"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-integral-shuffle-character-trivial",
-  "cites": [
-    "references/ree1958"
-  ],
   "tags": [
     "shuffle-algebra",
     "lie-series",

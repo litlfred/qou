@@ -29,9 +29,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 lemma D_D {V : S3 → E} (h : CDiff 2 V) (i j : Fin 3) (y : S3) :
     S3.D (fun y => S3.D V y (bas j)) y (bas i) - S3.D (fun y => S3.D V y (bas i)) y (bas j) =
       (2 : ℝ) • S3.D V y (cross (bas i) (bas j)) := by
-  have hat : ContDiffAt ℝ 2 (fun x => V (ray x)) y.v := h.contDiffAt (isOpen_compl_singleton.mem_nhds y.v_ne)
+  have hat : ContDiffAt ℝ 2 (fun x => V (ray x)) y.v := h.contDiffAt (isOpen_compl_singleton.mem_nhds y.v_ne_zero)
   have hd : HasFDerivAt (fderiv ℝ fun x => V (ray x)) (fderiv ℝ (fderiv ℝ fun x => V (ray x)) y.v) y.v :=
-    ((hat.fderiv_right (m := 1) (by norm_num)).differentiableAt le_rfl).hasFDerivAt
+    ((hat.fderiv_right (m := 1) (by norm_num)).differentiableAt one_ne_zero).hasFDerivAt
   have key : ∀ i j : Fin 3, S3.D (fun y => S3.D V y (bas j)) y (bas i) =
       fderiv ℝ (fderiv ℝ fun x => V (ray x)) y.v (frame y.v (bas i)) (frame y.v (bas j)) +
         fderiv ℝ (fun x => V (ray x)) y.v (frame (frame y.v (bas i)) (bas j)) := fun i j => by
@@ -53,7 +53,8 @@ lemma D_D {V : S3 → E} (h : CDiff 2 V) (i j : Fin 3) (y : S3) :
       · exact ((((c 2).neg.mul_const (bas j 0)).add ((c 1).mul_const (bas j 1))).add ((c 0).mul_const (bas j 2))).congr_of_eventuallyEq
           (Eventually.of_forall fun s => by simp [frame]) |>.congr_deriv (by simp [frame]; ring)
     have := h2.clm_apply h3
-    simpa only [mul_flow_zero] using this
+    simp only [mul_flow_zero] at this
+    exact this
   have hs := (hat.isSymmSndFDerivAt (by simp)).eq (frame y.v (bas i)) (frame y.v (bas j))
   rw [key i j, key j i, hs, add_sub_add_left_eq_sub, ← map_sub, frame_frame, map_smul, map_smul]
   rfl

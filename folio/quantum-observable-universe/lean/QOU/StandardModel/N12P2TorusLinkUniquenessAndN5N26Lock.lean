@@ -6,6 +6,7 @@ import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # `N12` Global `p = 2` Torus-Link Strand-Count Uniqueness & `N5`–`N26`–`N32` Unified Orientation Lock
@@ -60,31 +61,6 @@ section Helpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma inv_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  rcases le_or_gt qi 0 with hle | hpos
-  · have h1 : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hinv] at h1
-    exact False.elim (not_lt_of_ge h1 zero_lt_one)
-  · exact hpos
-
-private lemma inv_lt_one_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : qi < 1 := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hmul : q * (1 - qi) = q - 1 := by
-    calc q * (1 - qi) = q - q * qi := by ring
-      _ = q - 1 := by rw [hinv]
-  rcases le_or_gt (1 - qi) 0 with hle | hpos
-  · have h1 : q * (1 - qi) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hmul] at h1
-    linarith
-  · linarith
-
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact False.elim (not_lt_of_ge h1 hax)
-  · exact hpos
-
 private lemma inv_strict_anti {q1 qi1 q2 qi2 : R}
     (h1 : q1 * qi1 = 1) (h2 : q2 * qi2 = 1) (hq1 : 1 < q1) (hlt : q1 < q2) :
     qi2 < qi1 := by
@@ -95,7 +71,7 @@ private lemma inv_strict_anti {q1 qi1 q2 qi2 : R}
       _ = q2 * 1 - q1 * 1 := by rw [h1, h2]
       _ = q2 - q1 := by ring
   have hpos : 0 < (q1 * q2) * (qi1 - qi2) := by rw [hmul]; linarith
-  have hdiff := pos_of_mul_pos_left (mul_pos hq1pos hq2pos) hpos
+  have hdiff := pos_of_mul_pos_right hpos (le_of_lt (mul_pos hq1pos hq2pos))
   linarith
 
 end Helpers
@@ -498,10 +474,10 @@ theorem n26_n5_n32_borromean_monotonic_sign_lock
   have hq1pos : 0 < q1 := lt_trans zero_lt_one hq1
   have hq2_gt1 : 1 < q2 := lt_trans hq1 h12
   have hq2pos : 0 < q2 := lt_trans zero_lt_one hq2_gt1
-  have hqi1pos : 0 < qi1 := inv_pos_of_gt_one hinv1 hq1
-  have hqi2pos : 0 < qi2 := inv_pos_of_gt_one hinv2 hq2_gt1
-  have hqi1lt1 : qi1 < 1 := inv_lt_one_of_gt_one hinv1 hq1
-  have hqi2lt1 : qi2 < 1 := inv_lt_one_of_gt_one hinv2 hq2_gt1
+  have hqi1pos : 0 < qi1 := UnitGtOneDichotomy.pos_of_one_lt hinv1 hq1
+  have hqi2pos : 0 < qi2 := UnitGtOneDichotomy.pos_of_one_lt hinv2 hq2_gt1
+  have hqi1lt1 : qi1 < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv1 hq1
+  have hqi2lt1 : qi2 < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv2 hq2_gt1
   have hqi2lt1' : qi2 < qi1 := inv_strict_anti hinv1 hinv2 hq1 h12
   have hh1_pos : 0 < q1 - qi1 := by linarith
   have hh1_lt_h2 : q1 - qi1 < q2 - qi2 := by linarith
@@ -619,8 +595,8 @@ theorem n26_electron_specht_21_separation_and_minimal_pure_ground_state
       q ^ 4 + qi ^ 4 < q ^ 6 + qi ^ 6 ∧ q ^ 6 + qi ^ 6 < q ^ 8 + qi ^ 8) := by
   intro h tr_e det_e tr_m det_m
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hqilt1 : qi < 1 := inv_lt_one_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
+  have hqilt1 : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv hq1
   have hhpos : 0 < h := by dsimp only [h]; linarith
   have hh2pos : 0 < h ^ 2 := by
     have : h ^ 2 = h * h := by ring
@@ -751,7 +727,7 @@ theorem n5_koide_two_rule_obstruction_and_sharp_algebraic_bracket
       have : (c - 4 * a) * (c - 4 * b) = (c - 4 * b) * (c - 4 * a) := by ring
       rw [this, hdiff]; linarith
     have hc4a : 0 < c - 4 * a := by linarith
-    have hsub := pos_of_mul_pos_left hc4a hprod_pos
+    have hsub := pos_of_mul_pos_right hprod_pos hc4a.le
     linarith
   have hf_ub : 0 < b ^ 2 - 12 * a * b - 3 * a ^ 2 := by
     have hid : b ^ 2 - 12 * a * b - 3 * a ^ 2 =
@@ -768,7 +744,7 @@ theorem n5_koide_two_rule_obstruction_and_sharp_algebraic_bracket
         (c ^ 2 - 4 * (a + b) * c + (a ^ 2 + b ^ 2 - 4 * a * b)) := by ring
     rw [hf0, sub_zero] at hdiff
     have hc2a : 0 < c - 2 * a := by linarith
-    have hsub := pos_of_mul_pos_left hc2a (by rw [hdiff]; exact hf_ub)
+    have hsub := pos_of_mul_pos_right (by rw [hdiff]; exact hf_ub) hc2a.le
     linarith
   have h16 : 16 * b ^ 2 < c ^ 2 := by
     have hdiff : c ^ 2 - 16 * b ^ 2 = (c - 4 * b) * (c + 4 * b) := by ring

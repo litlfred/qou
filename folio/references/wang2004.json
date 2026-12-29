@@ -1,0 +1,81 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "wang2004",
+  "type": "article-journal",
+  "title": "Laser Spectroscopic Determination of the ⁶He Nuclear Charge Radius",
+  "author": [
+    {
+      "family": "Wang",
+      "given": "L.-B."
+    },
+    {
+      "family": "Mueller",
+      "given": "P."
+    },
+    {
+      "family": "Bailey",
+      "given": "K."
+    },
+    {
+      "family": "Drake",
+      "given": "G. W. F."
+    },
+    {
+      "family": "Greene",
+      "given": "J. P."
+    },
+    {
+      "family": "Henderson",
+      "given": "D."
+    },
+    {
+      "family": "Holt",
+      "given": "R. J."
+    },
+    {
+      "family": "Janssens",
+      "given": "R. V. F."
+    },
+    {
+      "family": "Jiang",
+      "given": "C. L."
+    },
+    {
+      "family": "Lu",
+      "given": "Z.-T."
+    },
+    {
+      "family": "O'Connor",
+      "given": "T. P."
+    },
+    {
+      "family": "Pardo",
+      "given": "R. C."
+    },
+    {
+      "family": "Rehm",
+      "given": "K. E."
+    },
+    {
+      "family": "Schiffer",
+      "given": "J. P."
+    },
+    {
+      "family": "Tang",
+      "given": "X. D."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2004
+      ]
+    ]
+  },
+  "volume": "93",
+  "page": "142501",
+  "DOI": "10.1103/PhysRevLett.93.142501",
+  "URL": "https://arxiv.org/abs/nucl-ex/0408008",
+  "note": "verified 2026-12-27 on the arXiv record nucl-ex/0408008 (title, fifteen authors, journal-ref PRL 93:142501, DOI)."
+}

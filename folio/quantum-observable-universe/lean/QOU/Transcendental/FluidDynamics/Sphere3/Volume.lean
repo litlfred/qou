@@ -11,6 +11,6 @@ volume of the cone over it in the unit ball. `vol_ball`: a ball of radius `R ≤
 `{(t, y) : t > cos R |(t, y)|, |(t, y)| < 1}`. Integrate over the spheres `|y| = r`, and use polar
 coordinates `t = s cos θ`, `r = s sin θ`: the volume is `4π ∫₀¹ s³ ds ∫₀^R sin² θ dθ`.
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in
 --   hyperbolic 3-space*, §13.
 -/

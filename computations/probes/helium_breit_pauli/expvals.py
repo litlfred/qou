@@ -13,6 +13,7 @@ from math import comb, factorial
 
 import mpmath as mp
 from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 mp.mp.dps = 50
 
@@ -435,8 +436,8 @@ if __name__ == "__main__":
         r = run(rec["omega"], F(rec["zeta"]))
         row = {"omega": rec["omega"], "zeta": rec["zeta"]}
         row.update({k: mp.nstr(v, 25) for k, v in r.items()})
-        print(json.dumps(row), flush=True)
+        print(json.dumps(row, default=_mpf_strict_json_default), flush=True)
         res.append(row)
     json.dump(q0_stamped({"probe": "helium_breit_pauli", "preregistration": "PREREGISTRATION.md",
                "units": "Hartree atomic units, infinite nuclear mass", "dps": 50,
-               "results": res}, "independent", "atomic problem at classical coupling; the producer never reads q0"), open("helium-breit-pauli.witness.json", "w"), indent=1)
+               "results": res}, "independent", "atomic problem at classical coupling; the producer never reads q0"), open("helium-breit-pauli.witness.json", "w"), indent=1, default=_mpf_strict_json_default)

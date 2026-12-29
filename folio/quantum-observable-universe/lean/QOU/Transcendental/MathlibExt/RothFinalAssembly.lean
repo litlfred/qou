@@ -66,7 +66,7 @@ theorem height_le_mul_den {κ : ℚ} {B : ℝ} (hB : 1 ≤ B) (hκ : |((κ : ℚ
     rw [habs, div_le_iff₀ hden] at hκ
     linarith
   have hnat : ((κ.num.natAbs : ℕ) : ℝ) = |(κ.num : ℝ)| := by
-    rw [Int.cast_natAbs, Int.cast_abs]
+    rw [Nat.cast_natAbs, Int.cast_abs]
   rw [Nat.cast_max]
   refine max_le ?_ ?_
   · rw [hnat]; exact hnum
@@ -104,7 +104,6 @@ section Assembly
 variable {m : ℕ} {K : Type*} [Field K] [NumberField K]
 
 set_option maxHeartbeats 1600000 in
-open private c from Mathlib.NumberTheory.NumberField.House in
 /-- **Steps 1 → 2 → 3 → 4, with the parameters chosen rather than assumed.**
 
 `roth_contradiction_int` needed nine facts about data it did not produce — the degrees `r`, the
@@ -138,7 +137,7 @@ theorem roth_contradiction_selected [DecidableEq (K →+* ℂ)]
     (hψα : |ψ ((algebraMap (𝓞 K) K) α₀)| + 1 ≤ B)
     {ε : ℚ} (hε : 0 < ε) (hε2 : ε ≤ 1 / 2)
     (hm2 : 2 * ((Module.finrank ℚ K : ℕ) : ℚ) < 4 * ε ^ 2 * (m : ℚ))
-    {C₀ W : ℤ} (hC₀1 : 1 ≤ C₀) (hC₀ : c K ≤ (C₀ : ℝ)) (hW1 : 1 ≤ W) (hW : 4 * B ≤ (W : ℝ))
+    {C₀ W : ℤ} (hC₀1 : 1 ≤ C₀) (hC₀ : houseReprConst K ≤ (C₀ : ℝ)) (hW1 : 1 ≤ W) (hW : 4 * B ≤ (W : ℝ))
     {δ : ℝ} (hδ : 0 ≤ δ)
     (app : ∀ Hv ∈ S, ∃ κ : ℚ, max κ.num.natAbs κ.den = Hv ∧
       |((κ : ℚ) : ℝ) - ψ ((algebraMap (𝓞 K) K) α₀)| ≤ (Hv : ℝ) ^ (-(2 + δ)))
@@ -507,7 +506,6 @@ section Roth
 
 variable {K : Type*} [Field K] [NumberField K]
 
-open private c from Mathlib.NumberTheory.NumberField.House in
 /-- **Step 5 — Roth's theorem, in the "not approximable to order `2 + δ`" form.**
 
 For a real embedding `ψ` of a number field and an algebraic integer `α₀`, there is **no** sequence
@@ -515,7 +513,7 @@ of rationals of unbounded height approximating `ψ α₀` to within `H^{-(2+δ)}
 
 Everything the contradiction needs is now manufactured here rather than assumed:
 
-* the constants — `B` above the house of `α₀` and above `|ψ α₀| + 1`, `C₀` above `c K`, `W` above
+* the constants — `B` above the house of `α₀` and above `|ψ α₀| + 1`, `C₀` above `houseReprConst K`, `W` above
   `4B` — are ceilings, and exist because those are three real numbers;
 * the parameters come from `exists_roth_parameters`, which is where the non-vacuity lives;
 * the supply `S` is *defined* as the set of heights that admit a good approximation, so `app` holds
@@ -542,10 +540,10 @@ theorem not_approximable_of_algebraic (α₀ : 𝓞 K) (ψ : K →+* ℝ) {δ : 
     le_trans (le_max_left _ _) (le_max_right _ _)
   have hψα : |ψ ((algebraMap (𝓞 K) K) α₀)| + 1 ≤ B :=
     le_trans (le_max_right _ _) (le_max_right _ _)
-  set C₀ : ℤ := max 1 ⌈c K⌉ with hC_def
+  set C₀ : ℤ := max 1 ⌈houseReprConst K⌉ with hC_def
   have hC₀1 : (1 : ℤ) ≤ C₀ := le_max_left _ _
-  have hC₀ : c K ≤ (C₀ : ℝ) := by
-    have hle : ((⌈c K⌉ : ℤ) : ℝ) ≤ (C₀ : ℝ) := by exact_mod_cast le_max_right (1 : ℤ) ⌈c K⌉
+  have hC₀ : houseReprConst K ≤ (C₀ : ℝ) := by
+    have hle : ((⌈houseReprConst K⌉ : ℤ) : ℝ) ≤ (C₀ : ℝ) := by exact_mod_cast le_max_right (1 : ℤ) ⌈houseReprConst K⌉
     exact le_trans (Int.le_ceil _) hle
   set W : ℤ := max 1 ⌈4 * B⌉ with hW_def
   have hW1 : (1 : ℤ) ≤ W := le_max_left _ _
@@ -825,7 +823,7 @@ theorem not_approximable_of_isAlgebraic {x : ℝ} (hx : IsAlgebraic ℚ x) {ε :
   have hxZ : IsAlgebraic ℤ x := (IsFractionRing.isAlgebraic_iff ℤ ℚ ℝ).mpr hx
   obtain ⟨c, hc0, hcint⟩ := hxZ.exists_integral_multiple
   have hn : 0 < c.natAbs := Int.natAbs_pos.mpr hc0
-  have hcast : ((c.natAbs : ℕ) : ℝ) = |(c : ℝ)| := by rw [Int.cast_natAbs, Int.cast_abs]
+  have hcast : ((c.natAbs : ℕ) : ℝ) = |(c : ℝ)| := by rw [Nat.cast_natAbs, Int.cast_abs]
   have hyint : IsIntegral ℤ (((c.natAbs : ℕ) : ℝ) * x) := by
     rw [hcast]
     rcases abs_choice (c : ℝ) with h | h

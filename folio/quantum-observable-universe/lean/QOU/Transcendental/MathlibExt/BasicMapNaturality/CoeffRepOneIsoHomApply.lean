@@ -17,7 +17,7 @@ section Coefficients
 variable {Γ Γ' A F : Type} [Group Γ] [Group Γ'] [NormedRing A] [NormedAddCommGroup F]
   [NormedSpace ℝ F] (f : Γ →* Aˣ) (f' : Γ' →* Aˣ) {α : Γ' →* Γ} {g : Aˣ}
 
-theorem coeffRepOneIso_hom_apply (v : F) : (coeffRepOneIso (F := F) f).hom.hom.hom v = v := rfl
+theorem coeffRepOneIso_hom_apply (v : F) : (coeffRepOneIso (F := F) f).hom.hom v = v := rfl
 
 end Coefficients
 

@@ -61,8 +61,10 @@ namespace QOU.QGeometricLanglands
      `QLocalSystem.{u_1, u_4} ≠ QLocalSystem.{u_1, u_2}` mismatches.
      We pin the universes once and tie every use site explicitly:
      `u` = base type `M`, `v` = local-system fibres, `w` = quantum
-     gauge group carrier, `x` = Langlands-dual group carrier. -/
-universe u v w x
+     gauge group carrier, `x` = Langlands-dual group carrier, `y` = carrier
+     of the q-Hecke algebra (pinned 2026-11-25: Lean 4.35 no longer
+     generalises a universe metavariable in a structure field). -/
+universe u v w x y
 
 /-! ## §1  q-Local Systems -/
 
@@ -185,7 +187,7 @@ structure QHeckeOperator (M : Type u) where
 -- Ref: [frenkel2007] Frenkel, "Lectures on the Langlands Program and Conformal Field Theory," arXiv:hep-th/0512172, §3.8 (Hecke eigensheaves and the geometric Langlands conjecture) and §6.1 (Hecke eigensheaves, over ℂ)
 structure QHeckeEigensheaf (M : Type u) where
   /-- The q-Hecke operator data. -/
-  heckeOp : QHeckeOperator M
+  heckeOp : QHeckeOperator.{u} M
   /-- The eigenvalue q-local system. -/
   eigenvalue : QLocalSystem.{u, v} M
   /-- Tensor compatibility (encoded as the consistency condition on
@@ -395,19 +397,16 @@ theorem kummer_no_universal_lift :
     AND for any `χ ≠ 0` the obstruction persists at infinitely many
     levels (no `n ≥ 2` divides every nonzero `χ`). This packages the
     arithmetic core of the Kummer filtration claim from
-    `conj:q-gl-kummer-filtration`; the categorical statement (level-n
-    sublocus + restriction of `𝕃_q`) is not encoded anywhere.
+    `prop:q-gl-kummer-filtration`; the levels of systems of rank one are computed in
+    `QOU.QGeometricLanglands.RankOne.level_iff_dvd`.
 
-    LaTeX: `\label{conj:q-gl-kummer-filtration}`
+    LaTeX: `\label{prop:q-gl-kummer-filtration}`
     uses: `prop:q-gl-obstruction-calc`, `conj:q-geometric-langlands` -/
 -- Ref: [yekutieli2010] Yekutieli, "Central Extensions of Gerbes," Adv. Math. 225 (2010), arXiv:0801.0083
 -- Ref: [frenkel2007] Frenkel, "Lectures on the Langlands Program and Conformal Field Theory," arXiv:hep-th/0512172
 -- Renamed 2026-08-09 (`q_gl_kummer_filtration` → `…_arithmetic`): same
--- duplicate fully-qualified-name clash, here with the §3b carrier
--- `QOU/QGeometricLanglands/q_gl_kummer_filtration.lean`.  The suffix states
--- what this declaration actually is — the ℤ-arithmetic core (divisibility +
--- cofinite persistence), not the categorical filtration claim, which is the
--- carrier's job.  Statement unchanged.
+-- duplicate fully-qualified-name clash, The suffix states
+-- what this declaration is: the arithmetic of the divisibility.
 theorem q_gl_kummer_filtration_arithmetic (χ : ℤ) (hχ : χ ≠ 0) :
     -- (1) Divisibility criterion at every level
     (∀ (n : ℕ), n ≥ 1 → ((↑n : ℤ) ∣ χ ↔ χ % ↑n = 0))

@@ -30,7 +30,7 @@
   "defines": [
     "descent"
   ],
-  "leanRef": "qou:QOU.tower_descentHom_surjective",
+  "leanRef": "qou:QOU.descent_lemma_every_item",
   "text": "descent-lemma.md",
   "leanSource": "descent-lemma.lean",
   "provenance": "authored"

@@ -1,4 +1,5 @@
 {
+ "scriptFile": "tensor_stiffness_readout_probe.py",
  "schema": "tensor-stiffness-readout-probe/v1",
  "preregistration": "computations/probes/averaged_strong_readout_budget/PREREGISTRATION.md (Addendum 13)",
  "source_term": "computations/probes/bulk_coefficients_derived/tensor.json chiral_ope_derived; Lean QOU ChiralOpeFccTensorSymmetryStiffness (sorry-free)",

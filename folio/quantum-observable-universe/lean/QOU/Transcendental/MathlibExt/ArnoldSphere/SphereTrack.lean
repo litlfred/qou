@@ -26,7 +26,7 @@ def poleOrbit (g : ℝ → Sph 4 → Sph 4) : Set (Sph 4) := {p | ∃ t, g t p =
 lemma volume_hyperplane : volume {y : Eu4 | y 2 = 0} = 0 := by
   have hmp := PiLp.volume_preserving_toLp (Fin 4)
   rw [← hmp.measure_preimage_emb
-    (EuclideanSpace.measurableEquiv (Fin 4)).symm.measurableEmbedding]
+    (MeasurableEquiv.toLp 2 (Fin 4 → ℝ)).measurableEmbedding]
   have : WithLp.toLp 2 ⁻¹' {y : Eu4 | y 2 = 0} = {f : Fin 4 → ℝ | f 2 = 0} := rfl
   rw [this, volume_pi]
   exact Measure.pi_hyperplane _ 2 0

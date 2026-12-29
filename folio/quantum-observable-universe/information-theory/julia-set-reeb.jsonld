@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "Julia set of the Reeb flow on the exceptional divisor",
   "uses": [
+    "papers/quantum-observable-universe/blocks/rem-discrete-planck-step",
     "papers/quantum-observable-universe/blocks/rem-reeb-exceptional-divisor",
     "papers/quantum-observable-universe/blocks/rem-golden-ratio-degeneration"
   ],

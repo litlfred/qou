@@ -4,6 +4,9 @@ import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import Mathlib.Algebra.Lie.Subalgebra
 import MathlibExt.LieCohomology.ChevalleyEilenberg
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Relative Lie algebra cohomology
 
@@ -142,9 +145,8 @@ noncomputable def relCohomologyIsoOfRelDEqZero (h : ∀ n, relD K S n = 0) (n : 
     intro i j
     by_cases hij : i + 1 = j
     · subst hij
-      refine (CochainComplex.of_d _ _ _ i).trans ?_
-      rw [h]; rfl
-    · exact CochainComplex.of_d_ne _ _ _ hij
+      simp only [relComplex, CochainComplex.of_d, h]; rfl
+    · simp only [relComplex]; exact CochainComplex.of_d_ne _ _ hij
   exact (((relComplex K S).isoHomologyπ _ n rfl (h0 _ _)).symm ≪≫
     (relComplex K S).iCyclesIso n _ rfl (h0 _ _)).toLinearEquiv
 
@@ -189,9 +191,11 @@ def RelHom.onCochains (n : ℕ) : relCochains K S n →ₗ[R] relCochains K' S' 
 
 /-- The map of complexes. -/
 noncomputable def RelHom.onComplex : relComplex K S ⟶ relComplex K' S' :=
-  CochainComplex.ofHom _ _ _ _ _ _ (fun n => ModuleCat.ofHom (F.onCochains n)) fun n =>
-    ModuleCat.hom_ext <| LinearMap.ext fun f => Subtype.ext <|
-      map_d F.φ F.ψ F.compat (f : L [⋀^Fin n]→ₗ[R] M)
+  CochainComplex.ofHom (fun n => ModuleCat.ofHom (F.onCochains n)) fun n =>
+    ModuleCat.hom_ext <| LinearMap.ext fun (f : relCochains K S n) => Subtype.ext <| by
+      simp only [relComplex, CochainComplex.of_d, ModuleCat.hom_comp, ModuleCat.hom_ofHom,
+        LinearMap.coe_comp, Function.comp_apply]
+      exact map_d F.φ F.ψ F.compat (f : L [⋀^Fin n]→ₗ[R] M)
 
 /-- The map on relative cohomology. -/
 noncomputable def relMap (n : ℕ) : relCohomology K S n ⟶ relCohomology K' S' n :=

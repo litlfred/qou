@@ -191,6 +191,22 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "evidence": "QOU.Archimedean.genus_maximal_descent (genus_maximal_descent.lean:55) derives g=4 and |Aut|<=252 from the RH, Descartes and Hurwitz hypotheses the statement names.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "81190e3c40ab",
+          "ts": "27ec5bff6e0e",
+          "lean": "bcd3bc9b497d",
+          "lean_statement": "861647e71907"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "833116da4907b53ceb9a2c60bfd3622407f20222",
+        "evidence": "Lean compiled with exit 0 (axioms propext, Classical.choice, Quot.sound); page read against the Lean statement on 2026-12-27"
       }
     ],
     "milnor-amalgamated-flow": [

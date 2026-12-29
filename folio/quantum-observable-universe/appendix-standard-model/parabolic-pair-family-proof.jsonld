@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-parabolic-pair-family"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.ParabolicPairFamily.qIntU_two_mul_succ",
+  "leanRef": "qou:QOU.EightfoldWay.ParabolicPairFamily.parabolic_pair_family",
   "text": "parabolic-pair-family-proof.md",
   "provenance": "authored"
 }

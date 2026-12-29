@@ -7,6 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # `F11` Premise B (`conj:bar-even-vertex-conjugate-mass`, `qou-p5b1`) — Bar-Even Conjugate-Block Yukawa Mass-Squared Derivation
@@ -393,14 +394,6 @@ section OrderedF11
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma inv_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  rcases le_or_gt qi 0 with hle | hpos
-  · have h1 : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hinv] at h1
-    exact False.elim (not_lt_of_ge h1 zero_lt_one)
-  · exact hpos
-
 private lemma pow_gt_one_of_gt_one {q : R} (hq1 : 1 < q) : ∀ n : ℕ, 0 < n → 1 < q ^ n
   | 0, h => False.elim (Nat.lt_irrefl 0 h)
   | 1, _ => by simpa using hq1
@@ -418,12 +411,6 @@ private lemma pow_pos_of_pos {x : R} (hx : 0 < x) : ∀ n : ℕ, 0 < x ^ n
       rw [pow_succ]
       exact mul_pos (pow_pos_of_pos hx n) hx
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact False.elim (not_lt_of_ge h1 hax)
-  · exact hpos
-
 /-- **Theorem 6 (`gj_bar_defect_strictly_positive`):**
 Over EVERY strictly ordered commutative ring with `1 < q` (`q * qi = 1`):
 `3 < [3]_q`, `9 < c₁₀ = [3]_q²`, `0 < qi⁸ < 1 < q⁸`, and **`0 < (q⁸ - qi⁸) * [3]_q²`**
@@ -436,12 +423,12 @@ theorem gj_bar_defect_strictly_positive
     0 < qi ^ 8 ∧ qi ^ 8 < 1 ∧ 1 < q ^ 8 ∧
     0 < (q ^ 8 - qi ^ 8) * c10Norm q qi := by
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
   have hgap : 0 < bulkGap q qi := by
     have hsq : 0 < (q - 1) ^ 2 := sq_pos_of_pos (sub_pos.mpr hq1)
     have hmul : q * bulkGap q qi = (q - 1) ^ 2 := by
       unfold bulkGap; linear_combination hinv
-    exact pos_of_mul_pos_left hqpos (by rw [hmul]; exact hsq)
+    exact pos_of_mul_pos_right (by rw [hmul]; exact hsq) hqpos.le
   have h3_gap : qInt3 q qi = 3 + bulkGap q qi * (bulkGap q qi + 4) := by
     unfold qInt3 bulkGap; linear_combination -2 * hinv
   have h3_gt3 : 3 < qInt3 q qi := by

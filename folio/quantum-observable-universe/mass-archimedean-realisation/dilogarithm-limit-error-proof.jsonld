@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-dilogarithm-limit-error",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:dilogarithm-limit-error",
+  "kind": "proof",
+  "title": "Proof of the explicit error",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-dilogarithm-limit-error",
+    "papers/quantum-observable-universe/blocks/def-q-pochhammer-partial-product"
+  ],
+  "leanVerified": true,
+  "text": "dilogarithm-limit-error-proof.md",
+  "provenance": "authored"
+}

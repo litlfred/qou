@@ -446,7 +446,7 @@ theorem gaussBounded_add_one {x : ℚ} {p q : ℕ} {B C : ℚ} (hx : 0 < x) (hq 
     have hsplit : a - b = (a - x * u) + x * (u - v) - (b - x * v) := by ring
     calc |a - b| ≤ |a - x * u| + |x * (u - v)| + |b - x * v| := by
           rw [hsplit]
-          exact (abs_sub _ _).trans (add_le_add_right (abs_add_le _ _) _)
+          exact (abs_sub _ _).trans (add_le_add_left (abs_add_le _ _) _)
       _ ≤ x * B * (x + 1) / m + x * (C / m) + x * B * (x + 1) / m := by
           rw [abs_mul, abs_of_pos hx]
           gcongr
@@ -497,7 +497,7 @@ def unitTower (s : ℕ → ℚ) : AdicCut ℚ where
   ideal _ := ⊤
   ideal_anti _ _ _ := le_rfl
   stage := s
-  compat _ := Submodule.mem_top
+  compat _ := trivial
 
 theorem gaussBounded_of_pos {x : ℚ} {p q : ℕ} (hx : 0 < x) (hq : 0 < q)
     (hqx : (q : ℚ) * x = p) : ∃ C B, GaussBounded x p q B C :=

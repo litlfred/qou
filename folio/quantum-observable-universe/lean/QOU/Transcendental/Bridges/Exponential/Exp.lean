@@ -2,6 +2,9 @@ import QOU.Core.ExpStep
 import QOU.Transcendental.Realisation.CutRealisation
 import Mathlib.Analysis.SpecialFunctions.Exponential
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.Transcendental.Bridges.Exponential.Exp — `Real.exp` names the exponential cut
 
@@ -49,7 +52,7 @@ cut `expStep x`. -/
 theorem exp_eq_value (x : ℚ) : Real.exp x = value (expStep x) := by
   have hs : HasSum (fun n => (x : ℝ) ^ n / n.factorial) (Real.exp x) := by
     rw [Real.exp_eq_exp_ℝ]
-    exact NormedSpace.expSeries_div_hasSum_exp ℝ (x : ℝ)
+    exact NormedSpace.expSeries_div_hasSum_exp (x : ℝ)
   have h1 := hs.tendsto_sum_nat
   have h2 := tendsto_realise (expStep x)
   have h3 : (fun n => ((expStep x).realStage n : ℝ)) =

@@ -57,6 +57,8 @@ AGENTS.md §7c neither is assumed.
 -/
 import Mathlib.Data.Fin.Basic
 import Mathlib.Order.Basic
+import Mathlib.Order.Nat
+
 
 namespace FreedmanHeGenusHandleNeedsVanishingLinking
 

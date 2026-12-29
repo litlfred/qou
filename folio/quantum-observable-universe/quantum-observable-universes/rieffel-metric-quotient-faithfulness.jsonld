@@ -35,7 +35,7 @@
     "quantum-metric",
     "radical"
   ],
-  "leanRef": "qou:CompactQuantumMetrics.FiniteRieffelQuantumMetric.isDualBound_zero_iff_eq",
+  "leanRef": "qou:QOU.InformationTheory.FiniteRieffelQuantumMetric.isDualBound_zero_iff_eq",
   "text": "rieffel-metric-quotient-faithfulness.md",
   "provenance": "authored"
 }

@@ -8,7 +8,7 @@ import Mathlib.Data.Set.Finite.Basic
 /-!
 # QOU.BringsSurface.ReyesCaroccaWeierstrass — Reyes-Carocca, Theorem 2 (transitive action on simple Weierstrass points)
 
--- Ref: [arxiv-2211.08164v2] S. Reyes-Carocca, *Infinitely many Riemann surfaces with a transitive
+-- Ref: [reyescarocca2022] S. Reyes-Carocca, *Infinitely many Riemann surfaces with a transitive
 -- action on the Weierstrass points*, §4, Theorem 2, pp. 6–7 (family `𝒦₃` and its exclusions: §2).
 
 **Scope.** For a compact Riemann surface `X` of genus `g > 2`: `Aut(X)` acts transitively on the
@@ -163,7 +163,7 @@ theorem card_weierstrass_of_simple (X : CompactRiemannSurface) (hg : 2 ≤ T.gen
     (T.weierstrass_finite X).toFinset.card = (T.genus X - 1) * T.genus X * (T.genus X + 1) := by
   rw [← T.total_weight X hg, Finset.card_eq_sum_ones]
   refine Finset.sum_congr rfl fun P hP => ?_
-  have hW : T.IsWeierstrass X P := by simpa using hP
+  have hW : T.IsWeierstrass X P := (T.weierstrass_finite X).mem_toFinset.1 hP
   exact (hs P hW).symm
 
 /-- For Bring's curve (genus 4) with simple Weierstrass points: exactly 60 of them. -/

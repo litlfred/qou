@@ -7,12 +7,11 @@ categorically:
 3. **K-theoretic / Bloch group regulator** (this conjecture)
 4. **DIM-master Pentagon** — research-grade
 
-Closing this conjecture ties $h^4$ to the K-theoretic structure of $K_3(\mathbb{C})$
-— the deepest connection to motivic / arithmetic structure.  It
-also closes the loop:
+Closing this conjecture would tie $h^4$ to the K-theoretic structure of
+$K_3(\mathbb{C})$. It would also close the loop:
 
-- $r_2$ at order $h^0$ = $8G$ (the bare hyperbolic volume = production
-  $\mathrm{Vol}(\mathcal{B}_3)$ in the canonical formalism),
+- $r_2$ at order $h^0$ = $8G$ (the bare hyperbolic volume
+  $\mathrm{Vol}(\mathcal{B}_3)$),
 - $r_2^{(2)}$ at order $h^4$ = $-6G$ (the Markov-trace coefficient),
 - $r_2^{(k)}$ at higher orders — the full Markov-trace closed form.
 
@@ -56,7 +55,7 @@ also closes the loop:
   [$\mathrm{Vol}(K)$ as a motivic period: the Bloch--Wigner regulator reading of $\tau_{\mathrm{arch}}$](#rem:vol-as-motivic-period)
 - The volume = regulator identity:
   [$\mathrm{Vol}(K)$ factors strictly through the fibre functor $\tau$](#prop:vol-through-tau),
-  [Binding energy scale $\alpha = m_e \times 8G$](#conj:binding-scale-catalan)
+  [Borromean energy scale $\alpha = m_e \times 8G$](#def:binding-scale-catalan)
 - The archimedean dilog limit:
   [$(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)$](#thm:dilogarithm-archimedean-limit)
 - The Kashaev–Murakami–Murakami volume conjecture (upstream):

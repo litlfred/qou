@@ -26,7 +26,7 @@ The base ring is commutative, `q` a unit with the `1 − q^m`, `m ≠ 0`, units.
 * `pow_mul_ramPoly`: the comparison with Ram's normalisation `(g − q²)(g + 1) = 0`.
 * `frobenius_formula`, `frobenius_formula_blocks`: the theorem.
 
--- Ref: [ram1991-frobenius-formula] A. Ram, *A Frobenius formula for the characters of the Hecke
+-- Ref: [ram1991] A. Ram, *A Frobenius formula for the characters of the Hecke
 -- algebras*, Invent. Math. 106 (1991), Thm. 4.14.
 -/
 
@@ -51,7 +51,7 @@ theorem seminormalParam_eq (t : ℤ) : seminormalParam q t = (q - Ring.inverse q
 
 include hqi hq in
 theorem stepWeight : StepWeight (stepU q) := by
-  have hu : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hu : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   have hi : ∀ t : ℤ, t ≠ 0 → stepU q t * (1 - rzpow q (-2 * t)) = 1 := fun t ht =>
     Ring.inverse_mul_cancel _ (hq _ (by omega))
   have hm : ∀ t : ℤ, rzpow q (-2 * t) * rzpow q (-2 * -t) = 1 := fun t => by
@@ -190,7 +190,7 @@ theorem boxSum_succ (n : ℕ) (b : Bool) (y : Hecke K q qi n) (z : Hecke K q qi 
     refine sum_congr rfl fun c _ => sum_congr rfl fun S _ => ?_
     have hcomp := congrArg (fun M => M S S) (compress_seminormalRepOf_heckeIncl qi hqi hq n L.2 c.1 c.2
       (card_eraseCorner_of_card c.1 c.2 L.2) y)
-    simp only at hcomp
+    (try simp only at hcomp)
     have htop : cellOf (insertMax c.1 c.2 S) (n + 1 + 1) = c.1 := by
       have := cellOf_insertMax_top c.1 c.2 S
       rwa [L.2] at this
@@ -356,7 +356,7 @@ theorem boxStep_false (k : ℕ) (ν : YoungDiagram) (r : ℕ × ℕ) :
   have h1 : (algebraMap K R q - algebraMap K R qi) * algebraMap K R (stepU q 1) =
       algebraMap K R q := by
     rw [← map_sub, ← map_mul, ← inverse_eq_of_mul_eq_one hqi, ← seminormalParam_eq,
-      seminormalParam_one_of_isUnit q (isUnit_of_mul_eq_one q qi hqi) (hq _ (by norm_num))]
+      seminormalParam_one_of_isUnit q (IsUnit.of_mul_eq_one (a := q) qi hqi) (hq _ (by norm_num))]
   rw [← hookSum_eq_ramPoly (fun t => algebraMap K R (stepU q t)) _ _ h1, walkF, pow_zero, one_mul,
     walkAt_zero, mul_assoc, mul_comm (hookSum _ _ _), ← walkAt_start x hw' k ν, mul_sum]
   refine sum_congr rfl fun s _ => ?_

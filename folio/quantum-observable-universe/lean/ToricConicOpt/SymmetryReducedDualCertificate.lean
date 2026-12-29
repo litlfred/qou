@@ -324,7 +324,8 @@ theorem central_cone_iff_character_weights_nonneg
       else 0
     have hval := hcone M₀
     have htrace_l₀ : Matrix.trace ((M₀ l₀).transpose * M₀ l₀) = 1 := by
-      simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.transpose_apply, M₀]
+      simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.transpose_apply]
+      simp only [M₀]
       rw [Finset.sum_eq_single i₀]
       · rw [Finset.sum_eq_single i₀]
         · simp
@@ -336,8 +337,8 @@ theorem central_cone_iff_character_weights_nonneg
       · intro h; exact absurd (Finset.mem_univ i₀) h
     have htrace_other : ∀ l, l ≠ l₀ → Matrix.trace ((M₀ l).transpose * M₀ l) = 0 := by
       intro l hl
-      simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.transpose_apply, M₀,
-        dif_neg hl, mul_zero, Finset.sum_const_zero]
+      simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.transpose_apply]
+      simp only [M₀, dif_neg hl, mul_zero, Finset.sum_const_zero]
     have hsum : (∑ l, y l * Matrix.trace ((M₀ l).transpose * M₀ l)) = y l₀ := by
       rw [Finset.sum_eq_single l₀]
       · rw [htrace_l₀, mul_one]

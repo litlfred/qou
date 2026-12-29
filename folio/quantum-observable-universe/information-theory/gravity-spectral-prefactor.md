@@ -1,27 +1,17 @@
-**Conditional on [binding scale from Catalan's constant](#conj:binding-scale-catalan).**
-
-*Working over $A = H_n(R, q)$, write the stratum-dependent prefactor of the universal :refterm[curvature-rank]{#curvature-rank} tail $\mathfrak{m}^{\geq 4}_{q,\mathcal{K}}(\mathcal{T})$ of the [unified mass formula](#conj:unified-curvature-rank-mass-formula), the constant $\alpha$ in $\mathfrak{m}^{\geq 4}_{q,\mathcal{K}}(\mathcal{T}) = \alpha\sum_{k \geq 4}\Phi_k(\mathcal{K}, \mathcal{T})$, as $\alpha = m_e \cdot 8\,G_q$. If, as [binding scale from Catalan's constant](#conj:binding-scale-catalan) conjectures,*
+Let $q > 1$ and $n \geq 4$. Let $\Phi_k = \sum_{a(\lambda) = k} w_\lambda(q)\log|P_\lambda|$ be the residue functionals of [the Molien-weight proposition](#prop:molien-weight-probability), with the grading $a(\lambda) = \sum_i \binom{\lambda_i}{2}$. A *tail prefactor* is a real number $\alpha$ with
 
 $$
-  \alpha \;=\; m_e \cdot 8\,G,
+  \mathfrak{m}^{\geq 4}_{q,\mathcal{K}}(\mathcal{T}) = \alpha \sum_{k \geq 4} \Phi_k(\mathcal{K}, \mathcal{T})
 $$
 
-*where $G = \sum_{k \geq 0} (-1)^k/(2k+1)^2 \approx 0.9159655942$ is Catalan's constant, then $G_q = G$, and $8G = \mathrm{Vol}(\mathcal{B}_3) \approx 7.3277$ is the hyperbolic volume of the Borromean complement — two regular ideal octahedra of volume $4G$ each. Under that hypothesis the coefficient $8$ is fixed by the octahedral decomposition, not chosen. Without it, the extraction of $G_q$ from $\alpha$ is well-posed, and nothing more is claimed.*
+for all $\mathcal{K}$ and $\mathcal{T}$ for which both sides are defined. Two high-tower mass parts $\mathfrak{m}^{\geq 4}$ occur in this paper, and masses are measured in units of $m_e$. Let $G = \sum_{k \geq 0} (-1)^k/(2k+1)^2$ be Catalan's constant.
 
-*The associated dimensionless spectral ratio at :refterm[aether deformation parameter]{#aether-parameter} $q$ is:*
-
+1. *(Logarithm of the deep trace.) Let $\mathfrak{m}^{\geq 4}$ be the [log of the deep-block trace](#def:deep-block-trace-mass). For $n = 4$ there is exactly one tail prefactor,*
 $$
-  G_q \;=\;
-  \frac{\alpha(q)}{8\, m_e}
-  \;=\;
-  \frac{1}{8\, m_e}
-  \cdot \lim_{k \to \infty} \frac{\mathfrak{m}^{\geq k}_{q,\mathcal{K}}(\mathcal{T})}
-                                   {\sum_{j \geq k} \Phi_j(\mathcal{K}, \mathcal{T})}
-  \,\in\, R,
+  \alpha = (1 + q^2)(1 + q^2 + q^4)(1 + q^2 + q^4 + q^6) > 24 .
 $$
+*For $n \geq 5$ there is none.*
+2. *(Sum of the deep strata.) Let $\mathfrak{m}^{\geq 4} = \sum_{k \geq 4} \Phi_k$ be the deep part of the [curvature-rank mass](#prop:unified-curvature-rank-mass-formula) with coefficients $1$. Then the tail prefactor is $1$.*
+3. *(Not the Borromean volume.) In both cases the prefactor is different from $8G = \mathrm{Vol}(\mathcal{B}_3)$, the volume of the Borromean rings complement.*
 
-*the limiting ratio of the deep-tower mass to the Plancherel-weighted character residue.*
-
-**The tail identity this presupposes.** With the high-tower mass part read as the [log of the deep-block trace](#def:deep-block-trace-mass), no such constant $\alpha$ exists for $n \geq 5$: rescaling $\mathcal{T}$ forces it to be $1/W_{\geq 4}$, and the identity then fails at every argument whose deep block values have one sign ([rescaling proposition](#prop:plancherel-term-7-rescaling)). The conjecture therefore presupposes a reading of the tail $\mathfrak{m}^{\geq 4}$ for which the identity holds, and the corpus does not supply one.
-
-**Scope.** $G_q$ is a dimensionless spectral invariant of the curvature-rank tail. It carries no $[\mathrm{length}]^3[\mathrm{mass}]^{-1}[\mathrm{time}]^{-2}$ content, and no derivation, dimensional bridge, or comparison against a measured gravitational coupling is offered here or elsewhere in this corpus. Whether it bears any relation to Newton's constant is open.
+So the [Borromean energy scale](#def:binding-scale-catalan) $m_e \cdot 8G$ is not the prefactor of the deep tail. It remains what its definition says, a choice of the unit of binding energy. No relation to Newton's constant is claimed.

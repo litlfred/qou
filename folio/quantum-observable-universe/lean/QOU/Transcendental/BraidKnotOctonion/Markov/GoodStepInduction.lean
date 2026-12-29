@@ -47,7 +47,7 @@ theorem GoodStep.induction {R : ClosedBraidLink ℝ → ClosedBraidLink ℝ → 
     have ha : a ∈ T := subset_convexHull ℝ _ (by simp)
     have hb : b ∈ T := subset_convexHull ℝ _ (by simp)
     have hx : x ∈ T := subset_convexHull ℝ _ (by simp)
-    have hcT : IsCompact T := (Set.toFinite {a, b, x}).isCompact_convexHull
+    have hcT : IsCompact T := (Set.toFinite {a, b, x}).isCompact_convexHull (𝕜 := ℝ)
     have hgood : ∀ {L}, GoodInside N T L → L.IsBraided := fun hL =>
       PolygonalLink.isBraided_iff.2 fun e he => (hL e he).1
     have hL : GoodInside N T B.1 := fun e he => ⟨PolygonalLink.isBraided_iff.1 B.2 e he, by

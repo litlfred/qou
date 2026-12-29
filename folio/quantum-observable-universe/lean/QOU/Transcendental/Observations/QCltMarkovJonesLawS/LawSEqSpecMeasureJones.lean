@@ -26,6 +26,7 @@ variable {q : ℝ} (hq : 0 < q) {δ : ℝ} (hδ : δ = q + q⁻¹) (T : MarkovTo
 /-- `lawS T n Λ` is the spin-chain spectral law with the same `Λ`, for every `Λ`. -/
 theorem lawS_eq_specMeasure_jones (n : ℕ) (Λ : Finset ℝ) :
     lawS T n Λ = specMeasure (trM q δ n) (sMat hq hδ n) Λ :=
-  specMeasure_algHom (T.τ n) (rep hq hδ n) (trM q δ n) (tau_eq_trM hq hδ T) _ Λ
+  specMeasure_algHom (T.τ n) (rep hq hδ n) (trM q δ n) (QOU.Core.SpinChainSymmetric.tau_eq_trS (mul_inv_cancel₀ hq.ne') hδ
+      (mul_inv_cancel₀ (delta_ne_zero hq hq.ne'.isUnit (hδ.trans (by rw [Ring.inverse_eq_inv])))) T) _ Λ
 end Jones
 end QOU.Observations.QCltMarkovJonesLawS

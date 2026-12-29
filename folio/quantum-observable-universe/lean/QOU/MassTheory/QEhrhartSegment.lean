@@ -2,6 +2,7 @@
 Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import HeckeTemperleyLieb.QIntPolyBasic
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.Ring
@@ -39,33 +40,17 @@ No `sorry`, no axiom.
 
 namespace QOU.MassTheory.QEhrhart
 
+open QOU.Mass.QHookDimensionBalanced (qIntPoly qIntPoly_mul sub_one_mul_qIntPoly)
+
 open Finset
 
 variable {R : Type*} [CommRing R]
 
-/-- Unbalanced `q`-integer `[n]_q = ∑_{i<n} q^i`. -/
-def qint (q : R) (n : ℕ) : R := ∑ i ∈ range n, q ^ i
-
 /-- **Chapoton eq. (10).** `1 + (q − 1)[n]_q = q^n`.
 
 Cited result: arxiv-1301.1844v2#equation:10 -/
-theorem one_add_mul_qint (q : R) (n : ℕ) : 1 + (q - 1) * qint q n = q ^ n := by
-  unfold qint
-  rw [mul_comm, geom_sum_mul]
-  ring
-
-/-- `[n c]_q = [n]_q · ∑_{i<c} (q^n)^i`. -/
-theorem qint_mul (q : R) (n c : ℕ) : qint q (n * c) = qint q n * ∑ i ∈ range c, (q ^ n) ^ i := by
-  induction c with
-  | zero => simp [qint]
-  | succ c ih =>
-    rw [show n * (c + 1) = n * c + n by ring, Finset.sum_range_succ, mul_add, ← ih]
-    unfold qint
-    rw [Finset.sum_range_add]
-    congr 1
-    rw [Finset.sum_mul]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [pow_add, ← pow_mul]; ring
+theorem one_add_mul_qint (q : R) (n : ℕ) : 1 + (q - 1) * qIntPoly q n = q ^ n := by
+  rw [sub_one_mul_qIntPoly]; ring
 
 /-- The weighted lattice-point count of the dilated segment `n · [a, b]` with weight `q^j`:
 `W(n[a,b], q) = ∑_{j = na}^{nb} q^j`. -/
@@ -81,7 +66,7 @@ def segmentL (q : R) (a c : ℕ) (x : R) : R :=
 Cited result: arxiv-1301.1844v2#theorem:2.1 (part; missing:
 lattice polytopes other than a segment) -/
 theorem chapoton_segment (q : R) (a c n : ℕ) :
-    segmentL q a c (qint q n) = segmentWeight q a (a + c) n := by
+    segmentL q a c (qIntPoly q n) = segmentWeight q a (a + c) n := by
   unfold segmentL segmentWeight
   simp_rw [one_add_mul_qint, ← pow_mul]
   -- ∑_{j=na}^{n(a+c)} q^j = q^{na} · (1 + q [n c]_q)
@@ -92,11 +77,11 @@ theorem chapoton_segment (q : R) (a c n : ℕ) :
     refine Finset.sum_congr rfl fun j _ => by rw [pow_add]
   rw [hshift]
   congr 1
-  have hm := qint_mul q n c
+  have hm : qIntPoly q (n * c) = qIntPoly q n * ∑ i ∈ range c, (q ^ n) ^ i := qIntPoly_mul q n c
   simp_rw [← pow_mul] at hm
   rw [Finset.sum_range_succ', pow_zero, add_comm, mul_assoc, ← hm]
   congr 1
-  unfold qint
+  unfold qIntPoly
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun j _ => by ring
 
@@ -104,7 +89,7 @@ theorem chapoton_segment (q : R) (a c n : ℕ) :
 the q-Ehrhart polynomial of a box is the product of segment polynomials. Stated for two factors;
 iterate for more. -/
 theorem chapoton_box (q₁ q₂ : R) (a₁ c₁ a₂ c₂ n : ℕ) :
-    segmentL q₁ a₁ c₁ (qint q₁ n) * segmentL q₂ a₂ c₂ (qint q₂ n)
+    segmentL q₁ a₁ c₁ (qIntPoly q₁ n) * segmentL q₂ a₂ c₂ (qIntPoly q₂ n)
       = ∑ p ∈ Ico (n * a₁) (n * (a₁ + c₁) + 1) ×ˢ Ico (n * a₂) (n * (a₂ + c₂) + 1),
           q₁ ^ p.1 * q₂ ^ p.2 := by
   rw [chapoton_segment, chapoton_segment, segmentWeight, segmentWeight, Finset.sum_mul_sum,

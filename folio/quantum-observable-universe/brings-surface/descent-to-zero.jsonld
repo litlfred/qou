@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Descent to dimension zero",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-descartes",
+    "papers/quantum-observable-universe/blocks/prop-jet-prolongation",
     "papers/quantum-observable-universe/blocks/def-aether-parameter"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-descartes",

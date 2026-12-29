@@ -46,6 +46,13 @@ conj:levi-degeneracy, and says nothing about channels the lock does not cover.
 Run: python3 -u computations/qns_levi_lock_beta_exact_probe.py 2>&1 | tee /tmp/qns_beta.log
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import json
 import sys

@@ -19,6 +19,6 @@ variable {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
 
 omit [CompleteSpace R] in
 theorem commute_cpowA {X Z : R} (h : Commute X Z) (z : ℂ) : Commute (cpowA X z) Z :=
-  (h.smul_left _).exp_left ℂ
+  (h.smul_left _).exp_left
 
 end QOU.KZ.KZCorner

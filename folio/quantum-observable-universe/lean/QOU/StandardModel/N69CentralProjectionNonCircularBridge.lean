@@ -7,6 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Reopened `N69` Audit: Non-Circular Classification, Rank-2 Counterexample,
@@ -880,19 +881,6 @@ section PositivityAndHigherRank
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma inv_pos_of_pos {q qi : R} (hq : q * qi = 1) (hqpos : 0 < q) : 0 < qi := by
-  rcases le_or_gt qi 0 with hle | hpos
-  · have h1 : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hq] at h1
-    exact False.elim (not_lt_of_ge h1 zero_lt_one)
-  · exact hpos
-
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact False.elim (not_lt_of_ge h1 hax)
-  · exact hpos
-
 /-- **Theorem 6 (Rank-2 Radical vs Rank-3 & Standard Frobenius Strict Non-Degeneracy for All `q > 0`):**
 Over ANY `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` with `q * qi = 1` and `0 < q`:
 1. **Rank-2 weak trace (`[2]_q z_2 = q²`):** `τ_{z_2}(N) = 0`, while `[2]_q τ_{z_2}(S) = q³ (q² + qi²)[3]_q > 0`
@@ -925,7 +913,7 @@ theorem h3_higher_rank_frobenius_nondegeneracy
      h3Trace h 1 0 0 (h3Mid q qi) = 2 * qTwo q qi ∧
      0 < h3Trace h 1 0 0 (h3Mid q qi)) := by
   intro h
-  have hqipos : 0 < qi := inv_pos_of_pos hq hqpos
+  have hqipos : 0 < qi := UnitGtOneDichotomy.inv_pos_of_mul hq hqpos
   have hq2pos : 0 < q ^ 2 := sq_pos_of_pos hqpos
   have hqi2pos : 0 < qi ^ 2 := sq_pos_of_pos hqipos
   have hq3pos : 0 < q ^ 3 := by
@@ -983,7 +971,7 @@ theorem h3_higher_rank_frobenius_nondegeneracy
     · linarith
     · linarith
   have hr2_Mpos : 0 < h3Trace h 1 z2 (z2 ^ 2) (h3Mid q qi) :=
-    pos_of_mul_pos_left h2pos (by rw [hr2_M]; linarith)
+    pos_of_mul_pos_right (by rw [hr2_M]; linarith) h2pos.le
   have hr3_S : qThree q qi ^ 2 * h3Trace h 1 z3 (z3 ^ 2) (h3Symm q) =
       q ^ 3 * qTwo q qi * (q ^ 2 + qi ^ 2) * qFive q qi := by
     simp only [h3Trace, h3Symm, qTwo, qThree, qFive, h] at hz3 ⊢
@@ -1011,13 +999,13 @@ theorem h3_higher_rank_frobenius_nondegeneracy
         + (2 * q ^ 4 + 2 * q ^ 2 - 2 * qi ^ 4 - 2 * qi ^ 2)) * hz3
       + (-2 * (q + qi) * (q ^ 4 - q ^ 3 * qi + q ^ 2 * qi ^ 2 + 2 * q ^ 2 + q * qi + 2 * qi ^ 2 + 1)) * hq
   have hr3_Spos : 0 < h3Trace h 1 z3 (z3 ^ 2) (h3Symm q) :=
-    pos_of_mul_pos_left h3sq (by
+    pos_of_mul_pos_right (by
       rw [hr3_S]
-      exact mul_pos (mul_pos (mul_pos hq3pos h2pos) (by linarith)) h5pos)
+      exact mul_pos (mul_pos (mul_pos hq3pos h2pos) (by linarith)) h5pos) h3sq.le
   have hr3_Npos : 0 < h3Trace h 1 z3 (z3 ^ 2) (h3Alt qi) :=
-    pos_of_mul_pos_left (mul_pos hq3pos h3sq) (by rw [hr3_N]; exact h2pos)
+    pos_of_mul_pos_right (by rw [hr3_N]; exact h2pos) (le_of_lt (mul_pos hq3pos h3sq))
   have hr3_Mpos : 0 < h3Trace h 1 z3 (z3 ^ 2) (h3Mid q qi) :=
-    pos_of_mul_pos_left h3sq (by rw [hr3_M]; exact mul_pos (by linarith) (by linarith))
+    pos_of_mul_pos_right (by rw [hr3_M]; exact mul_pos (by linarith) (by linarith)) h3sq.le
   refine ⟨⟨hr2_N, hr2_S, hr2_M, hr2_Mpos⟩,
           ⟨hr3_S, hr3_N, hr3_M, hr3_Spos, hr3_Npos, hr3_Mpos⟩,
           ⟨by simp [h3Trace, h3Symm], by simp [h3Trace, h3Alt],
@@ -1046,7 +1034,7 @@ theorem h3_cleared_EZ_woronowicz_star_and_complete_positivity
     (qTwo q qi ^ 2 * chi21 h XX = A11 ^ 2 + A22 ^ 2 + qThree q qi * (C12 ^ 2 + C21 ^ 2) ∧
      0 ≤ chi21 h XX) := by
   intro h XX A11 A22 C12 C21
-  have hqipos : 0 < qi := inv_pos_of_pos hq hqpos
+  have hqipos : 0 < qi := UnitGtOneDichotomy.inv_pos_of_mul hq hqpos
   have h2pos : 0 < qTwo q qi := by unfold qTwo; linarith
   have h2sq : 0 < qTwo q qi ^ 2 := sq_pos_of_pos h2pos
   have h3pos : 0 < qThree q qi := by

@@ -103,12 +103,9 @@ theorem denomPoly_eq_zero_iff [IsDomain R] (q x : R) (n : ℕ) :
 /-- Algebraic cusp-completeness predicate: a Hecke normal-form word
     at GB-depth `n` is algebraically cusp-complete at substrate `q`
     and shape `x` when the denominator polynomial `(x; q)_n` vanishes.
-    The geometric reading (parallel transport around the matched
-    ideal-tetrahedron cusp yields holonomy 1) is recorded as a
-    separate complex-valued `GeometricShape` structure in
-    `shared-denominator-cusp-holonomy.lean`; the present predicate is
-    the purely algebraic shadow. -/
--- Ref: [leitner2026] conj:shared-denominator-cusp-holonomy
+    The name is historical: this equation is not a cusp condition
+    (`prop:q-product-zeros-not-cusps`). -/
+-- Ref: [leitner2026] prop:q-product-zeros-not-cusps
 def AlgebraicCuspComplete (q x : R) (n : ℕ) : Prop :=
   denomPoly q x n = 0
 

@@ -95,7 +95,7 @@ noncomputable def wronskian (E : K → K) {n : ℕ} (f : Fin n → K) : K :=
 
 theorem wronskianMap_single (E : K → K) {n : ℕ} (f : Fin n → K) (j : Fin n) :
     wronskianMap E f (Pi.basisFun K (Fin n) j) = column E f j := by
-  simp only [wronskianMap, LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smulRight_apply,
+  simp only [wronskianMap, FunLike.coe_sum, Finset.sum_apply, LinearMap.smulRight_apply,
     LinearMap.proj_apply, Pi.basisFun_apply, Pi.single_apply]
   simp
 
@@ -116,8 +116,9 @@ noncomputable def lowerMap {n : ℕ} (T : ℕ → ℕ → K) : (Fin n → K) →
 
 theorem lowerMap_apply {n : ℕ} (T : ℕ → ℕ → K) (u : Fin n → K) (i : Fin n) :
     lowerMap T u i = ∑ l : Fin n, (if (l : ℕ) ≤ i then T i l else 0) * u l := by
-  simp only [lowerMap, LinearMap.pi_apply, LinearMap.coeFn_sum, Finset.sum_apply,
+  simp only [lowerMap, LinearMap.pi_apply, FunLike.coe_sum, Finset.sum_apply,
     LinearMap.smul_apply, LinearMap.proj_apply, smul_eq_mul]
+  rw [LinearMap.sum_apply]; simp only [LinearMap.smul_apply, LinearMap.proj_apply, smul_eq_mul]
 
 theorem det_lowerMap {n : ℕ} (T : ℕ → ℕ → K) :
     LinearMap.det (lowerMap (n := n) T) = ∏ i : Fin n, T i i := by
@@ -259,8 +260,8 @@ theorem det_map {n : ℕ} (v : Fin n → Fin n → k) :
       algebraMap k K ((Pi.basisFun k (Fin n)).det ((Pi.basisFun k (Fin n)) ∘ _))
     rw [e1, e2, Units.smul_def, Units.smul_def, map_zsmul, map_one]
   have := congrArg (fun F => F v) key
-  simp only at this
-  convert this using 2
+  (try simp only at this)
+  first | exact this | (convert this using 2 <;> rfl)
 
 /-- **A change of basis with constant coefficients multiplies the Wronskian by a constant.** -/
 theorem wronskian_linearCombination {n : ℕ} (v : Fin n → Fin n → k) (f : Fin n → K) :
@@ -271,11 +272,14 @@ theorem wronskian_linearCombination {n : ℕ} (v : Fin n → Fin n → k) (f : F
   have hM : column D (fun j => ∑ l, v j l • f l) =
       wronskianMap D f ∘ fun j l => algebraMap k K (v j l) := by
     funext j i
-    simp only [column, Function.comp_apply, wronskianMap, LinearMap.coeFn_sum, Finset.sum_apply,
+    simp only [column, Function.comp_apply, wronskianMap, FunLike.coe_sum, Finset.sum_apply,
       LinearMap.smulRight_apply, LinearMap.proj_apply, Pi.smul_apply, smul_eq_mul]
     rw [hlin, map_sum]
-    refine sum_congr rfl fun l _ => ?_
-    rw [map_smul, hlin, Algebra.smul_def]
+    rw [LinearMap.sum_apply, Finset.sum_apply]
+    refine Finset.sum_congr rfl fun l _ => ?_
+    simp only [LinearMap.smulRight_apply, LinearMap.proj_apply, Pi.smul_apply, smul_eq_mul,
+      column, map_smul, hlin]
+    rw [Algebra.smul_def]
   rw [wronskian_eq D, hM, Module.Basis.det_comp, ← wronskian, det_map]
 
 /-- `b.det (e₀, (0, w j)ⱼ) = b.det w`. -/

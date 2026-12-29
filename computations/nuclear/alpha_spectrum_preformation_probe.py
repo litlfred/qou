@@ -69,7 +69,7 @@ from radial_star_qalpha_and_prolate_wkb_probe import (  # noqa: E402
 from simplicial_regime_topological_splice_probe import CHAMBER_ORDERED_SUBSHELLS_30  # noqa: E402
 from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     compute_k2_slot1_invariants,
-    solve_form_b_alpha,
+    solve_form_c_alpha,
 )
 from witness_base import WitnessBuilder  # noqa: E402
 
@@ -124,7 +124,7 @@ def main() -> int:
     m_e = mp.mpf(str(M_E_MEV))
     m_pi = mp.mpf(str(M_PI_PM_MEV_VALIDATION))
     m_p_pred, _ = proton_neutron_mass_mev()
-    alpha_q = solve_form_b_alpha(q0)
+    alpha_q = solve_form_c_alpha(q0)
 
     h_j_s = codata("Planck constant").value
     c_m_s = codata("speed of light in vacuum").value

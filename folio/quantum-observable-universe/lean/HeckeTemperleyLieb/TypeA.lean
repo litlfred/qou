@@ -68,10 +68,10 @@ variable (R : Type v) [CommRing R] (q : R) (n : ℕ)
 def adjacentTranspositionIndex : Set (Fin (n - 1)) :=
   Set.univ
 
-/-- **The type-A Coxeter matrix on the strand indices**, i.e. Mathlib's `CoxeterMatrix.Aₙ`
+/-- **The type-A Coxeter matrix on the strand indices**, i.e. Mathlib's `CoxeterMatrix.A`
 on `Fin (n - 1)`: adjacent strands braid (`m = 3`), distant ones commute (`m = 2`). -/
 def strandMatrix : Fin (n - 1) → Fin (n - 1) → ℕ :=
-  fun i j => CoxeterMatrix.Aₙ (n - 1) i j
+  fun i j => CoxeterMatrix.A (n - 1) i j
 
 /-- **The type-A Iwahori–Hecke algebra** `H_n(q)`.
 

@@ -7,6 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 set_option autoImplicit false
 
@@ -75,29 +76,6 @@ namespace QOU.MassTheory.ProtonTwelveAndMuonGapTopDownBridge
 section Helpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-
-private lemma inv_unit_bounds {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) :
-    0 < qi ∧ qi < 1 ∧ 0 < q - qi := by
-  have hq_pos : 0 < q := lt_trans zero_lt_one hq1
-  have hqi_pos : 0 < qi := by
-    rcases lt_or_ge 0 qi with hpos | hle
-    · exact hpos
-    · exfalso
-      have hm : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hq_pos) hle
-      rw [hq] at hm
-      exact not_lt_of_ge hm zero_lt_one
-  have h1mqi : 0 < 1 - qi := by
-    have hm : 0 < (q - 1) * qi := mul_pos (sub_pos.mpr hq1) hqi_pos
-    have hid : (q - 1) * qi = 1 - qi := by linear_combination hq
-    linarith
-  exact ⟨hqi_pos, by linarith, by linarith⟩
-
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · exfalso
-    have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact not_lt_of_ge h1 hax
-  · exact hpos
 
 private lemma neg_of_mul_neg_left {a x : R} (ha : 0 < a) (hax : a * x < 0) : x < 0 := by
   rcases lt_or_ge x 0 with hneg | hge
@@ -277,7 +255,7 @@ theorem fbor_strictly_positive_and_decreasing_and_elasticity_amplification
     (1 ≤ borTrNum q qi ∧ 0 < fBorPolyNum q) ∧
     (72 < fBorDerivNegNum q) ∧
     (Emu < 0 ∧ EF < 0 ∧ Ep < Emu ∧ Ep < 0) := by
-  obtain ⟨hqi_pos, _, hh_pos⟩ := inv_unit_bounds hq hq1
+  obtain ⟨hqi_pos, _, hh_pos⟩ := UnitGtOneDichotomy.bounds_of_one_lt hq hq1
   have hq_pos : 0 < q := lt_trans zero_lt_one hq1
   have hh2_pos : 0 < (hSkein q qi) ^ 2 := pow_pos hh_pos 2
   have hh4_le1 : (hSkein q qi) ^ 4 ≤ 1 := by
@@ -413,7 +391,7 @@ theorem q_deformed_offset_exclusion_no_go
      2000 * d_mu < 1) := by
   intro h
   have hq1 : 1 < q := by linarith
-  obtain ⟨hqi_pos, _, hh_pos⟩ := inv_unit_bounds hq hq1
+  obtain ⟨hqi_pos, _, hh_pos⟩ := UnitGtOneDichotomy.bounds_of_one_lt hq hq1
   have hq_pos : 0 < q := lt_trans zero_lt_one hq1
   -- Show 19 < 100 * (q - qi) by multiplying by 10 * q > 0:
   -- 10 * q * (100 * (q - qi) - 19) = 1000 * q^2 - 190 * q - 1000 = 10 * (10*q)^2 - 19*(10*q) - 1000
@@ -426,7 +404,7 @@ theorem q_deformed_offset_exclusion_no_go
       rw [hmul]
       have hs : 0 ≤ 10 * (10 * q - 11) ^ 2 := mul_nonneg (by norm_num) (sq_nonneg _)
       linarith
-    have hsub : 0 < 100 * h - 19 := pos_of_mul_pos_left (by linarith) hpos
+    have hsub : 0 < 100 * h - 19 := pos_of_mul_pos_right hpos (le_of_lt (by linarith))
     linarith
   have hh2_lo : 361 < 10000 * h ^ 2 := by
     have hsq : 19 * 19 < (100 * h) * (100 * h) :=

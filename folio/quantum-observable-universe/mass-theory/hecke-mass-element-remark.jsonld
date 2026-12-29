@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "Hecke-valuedness and descent splitting of the Hecke mass element",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
     "papers/quantum-observable-universe/blocks/def-hecke-mass-element",
     "papers/quantum-observable-universe/blocks/def-mass-identity",
     "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding",

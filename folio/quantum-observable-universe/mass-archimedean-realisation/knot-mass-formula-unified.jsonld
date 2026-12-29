@@ -31,7 +31,7 @@
     "unified-formula",
     "universal"
   ],
-  "leanRef": "qou:BraidKnotOctonion.knot_mass_unified",
+  "leanRef": "qou:QOU.BraidKnot.knot_mass_unified",
   "text": "knot-mass-formula-unified.md",
   "leanSource": "knot-mass-formula-unified.lean",
   "provenance": "authored"

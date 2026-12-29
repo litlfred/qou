@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/observations/q-plancherel-row-law",
+    "path": "folio/quantum-observable-universe/observations/q-plancherel-row-law"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "cca1a8903ced",
+          "ts": "7f2018797c1d",
+          "lean": "ad020ea9c6e0",
+          "lean_statement": "7332f2c5365d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0f45e883fdb83225be3785fb8771230562ff5d0a",
+        "notes": "Read statement, proof and Lean. row_column_law gives, with denominators multiplied out and rows numbered from 0, the mean square bound for the rows, the tail bound for one row, and the mean square bound for the columns when the parameter exceeds 1; the statement is the case of the real numbers, where every {k}_q is positive, hence a unit. Steps: pairDiff_ratio (Frobenius), pairDiff_branching, sum_pairDiff, mean_content (Step 1); hook_dropRows, boxWeight_le, sum_lower_transition_le, mean_lowerCells_le (Step 2); sum_row_sq, nPart_eq_sum_lowerCells, sum_pow_eq_sum_lowerCells (Step 3); mean_sq_rows_le, prob_row_le, mean_sq_cols_le (Step 4 and consequences). The limit in probability is the stated consequence of the tail bound at t = epsilon n; it is not a separate Lean statement. The paragraph on the literature is cited, not formalised. Written by the author of the proof, not an independent review."
+      }
+    ]
+  }
+}

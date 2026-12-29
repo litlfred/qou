@@ -12,7 +12,7 @@
   ],
   "label": "def:bring-resolvent",
   "kind": "definition",
-  "title": "The Bring resolvent $1/(1 - h_q \\cdot q^{n})$ and the residue it names",
+  "title": "The Bring resolvent $1/(1 - h_q \\cdot q^{n})$",
   "uses": [
     "papers/quantum-observable-universe/blocks/sec-introduction-named-choices"
   ],

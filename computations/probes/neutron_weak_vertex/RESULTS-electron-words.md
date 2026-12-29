@@ -31,3 +31,18 @@ functional, which traces the spectator with its own `K`. It does not decide whet
 electron belongs in the scored cell at all. As the title says, the bean's claim is about `R(1)`,
 and at `q = 1` it holds for every word computed. Any stronger claim, that the bound holds for
 `q > 1`, is false for these words.
+
+## Now proved in Lean (2026-12-27)
+
+Over a commutative ring with `q·q⁻¹ = 1`, ordered where an inequality is stated:
+
+* `R(1) = 3/4` holds for **every** pure braid on any number of strands, not only these two words
+  (`QOU/MassTheory/PureBraidFlavourFirstOrder.lean`, `cell_at_one`). Inserting a pure braid, such as
+  the W* loop, therefore never changes `R(1)` (`flavourSplit_append`).
+* The closed forms of E3 are derived from the traces on `V^{⊗4}`
+  (`QOU/Nuclear/WeakVertexElectronTraces.lean`, `clasp_cell`, `loop_cell`).
+* E4 fails exactly on an interval that starts at `q = 1` (`QOU/Nuclear/WeakVertexCellRange.lean`).
+  For `q > 1`, `R ≤ 3/4` holds from a root on: between 1.255613 and 1.255614 for the clasp, and
+  between 1.537067 and 1.537068 for the loop. Below that root `R > 3/4`.
+* For `V³` alone and `q > 1/2`, `R ≤ 3/4` holds exactly for `q ≥ 1` and for `q ≤ b`, with `b` between
+  0.680768 and 0.680769. For `0 < q < 1/2` it fails.

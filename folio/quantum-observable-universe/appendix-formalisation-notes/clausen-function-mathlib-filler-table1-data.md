@@ -1,6 +1,6 @@
 | Definition | Content | Status |
 |---|---|---|
-| `Cl_2 : ℝ → ℝ` | $\sum_{k\geq 1}\sin(k\theta)/k^2$ via `tsum` | unconditional, no longer opaque |
+| `Cl_2 : ℝ → ℝ` | $\sum_{k\geq 1}\sin(k\theta)/k^2$ via `tsum` | unconditional |
 | `Cl_2_zero` | $\mathrm{Cl}_2(0) = 0$ | proved by `simp` |
 | `Catalan_constant` | $G = \mathrm{Cl}_2(\pi/2)$ carrier | unconditional def |
 | `Vol_figure_8` | $2\,\mathrm{Cl}_2(\pi/3)$ carrier | unconditional def |

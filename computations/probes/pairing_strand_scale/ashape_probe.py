@@ -18,6 +18,7 @@ ev = TB.TetrahedralSimplicialEvaluator(q, mp.mpf(str(M_E_MEV)), mp.mpf(summ["m_p
 eps_L = ev.b_pair_mev * ev.w_like_ratio; eps = eps_L / 4
 # Q1 exact: symbolic check with sympy
 import sympy as sp
+from qou_substrate.witness import atomic_write_json  # noqa: E402  (fills engine/scriptFile/commitSha, I14)
 Q, z = sp.symbols("q z", positive=True); zD = Q**3/(Q**2+1)
 y11 = sp.simplify((Q - zD)/(Q + 1/Q)); y2 = sp.simplify((zD + 1/Q)/(Q + 1/Q))
 assert sp.simplify(y11 - Q**2/(Q**2+1)**2) == 0 and sp.simplify(y2 + y11 - 1) == 0
@@ -56,4 +57,4 @@ for k, f in S.items():
     r = [f(A[bands[1]])/f(A[bands[0]]), f(A[bands[2]])/f(A[bands[0]])]
     dev = [abs(r[i]-ro[i])/ro[i] for i in range(2)]
     res["trials"][k] = {"ratios": [mp.nstr(x,5) for x in r], "rel_dev": [mp.nstr(x,4) for x in dev], "passes": bool(max(dev) <= mp.mpf("0.10"))}
-print(json.dumps(res, indent=1, default=_mpf_strict_json_default)); json.dump(q0_stamped(res, "proton"), open(os.path.join(HERE, "ashape.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)
+print(json.dumps(res, indent=1, default=_mpf_strict_json_default)); atomic_write_json(os.path.join(HERE, "ashape.witness.json"), q0_stamped(res, "proton"), indent=1, ensure_ascii=True, default=_mpf_strict_json_default)

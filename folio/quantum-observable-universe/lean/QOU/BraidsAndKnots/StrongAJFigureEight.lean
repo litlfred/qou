@@ -20,8 +20,12 @@ transfer lemmas [Tr4, Lemmas 3.1–3.3] rather than reproving them.
 
 Nguyen–Tran's Theorem 1 states `√ε(𝒜^σ) = 𝔭`, not that the recurrence ideal is principal. It is proved in
 `StrongAJFigureEightTheorem.lean` (`strong_AJ_figure_eight`), with the minimality of the recurrence
-(`eq_zero_of_order_two`). The conditional statement below is a different, stronger claim about the ideal
-in the torus without denominators, and no instance of its hypotheses is known.
+(`eq_zero_of_order_two`).
+
+The conditional statement below is about generators of the recurrence ideal. Its hypotheses are proved in
+`StrongAJFigureEightTransfer.lean` for every localisation of `ℛ[M^±]` in which the highest coefficient of
+the operator is a unit (`transferLemmas_recOp`), so there the ideal is principal
+(`span_recIdeal_eq`). Without localisation they fail for this operator (`not_transferLemmas_recOp`).
 
 ## What this file does (honest §3b-cond)
 
@@ -59,13 +63,8 @@ Proof"):
   divisor `Â` — so the only genuinely-new inputs beyond the B1–B3 infra are the
   corpus-PROVED `aj_mem` and the [Tr4] `minimality` wall.
 
-**No `TransferLemmas` instance is provided** — providing one is the open work
-(`aj_mem` needs the torus module action + operator lift; `division` is now
-**discharged sorry-free** by brick B3's `exists_skew_right_division`;
-`minimality` is the [Tr4] wall).  Per the anti-laundering rule, the absence of
-an instance is the honest "primary conjecture open" state — with the B3
-division wall now removed, the two remaining inputs are `aj_mem` and the [Tr4]
-`minimality` transfer.
+The instances are in `StrongAJFigureEightTransfer.lean`: `aj_mem` is `recOp_mem`, `division` is
+`exists_length_division`, and `minimality` follows from `eq_zero_of_order_two`.
 
 ## Base ring (§7c)
 
@@ -187,17 +186,16 @@ theorem principal_of_length_division_minimality
     * `aj_mem` — `Â ∈ I` (corpus-PROVED `figureEightOperator_annihilates`,
       translated to the torus).
     * `division` — right-division by `Â` leaves a remainder of strictly smaller
-      L-length.  This is the skew-Laurent Euclidean property for the length
-      (needs `Â`'s top and bottom coefficients to be units).  It is NOT brick
-      B3, which divides down `topDeg`; it is a separate, unproved input.
+      L-length.  It holds if the top coefficient of `Â` is a unit
+      (`exists_length_division`), and over a domain it fails if neither outer
+      coefficient is one (`isUnit_of_length_division`).
     * `minimality` — `Â` has minimal L-length among the nonzero elements of `I`.
       For coefficients in `k[t^{±1}][M^{±1}]` the order statement is
       `FigureEightJones.eq_zero_of_order_two`.
 
     No field is the conclusion `I = span {Â}`.  Unlike `TransferLemmasTopDeg`
-    the class is inhabited in a degenerate case (`I = ⊤`, `Aop = 1`, below), so
-    the conditional theorem is no longer vacuous; that example says nothing
-    about the figure-eight ideal.
+    the class is inhabited: for the figure-eight ideal over a localisation by
+    `transferLemmas_recOp`, and in a degenerate case (`I = ⊤`, `Aop = 1`) below.
     -- Ref: [nguyen-tran-2021] Theorem 1, Lemmas 2.1–2.2; [Tr4] = arXiv:1404.0331. -/
 class TransferLemmas (I : Ideal (QuantumTorus A)) (Aop : QuantumTorus A) : Prop where
   /-- `Â` annihilates the tower — it lies in the recurrence ideal. -/
@@ -210,10 +208,9 @@ class TransferLemmas (I : Ideal (QuantumTorus A)) (Aop : QuantumTorus A) : Prop 
 
 /-- **Strong AJ for the figure eight — ideal generation (Theorem, CONDITIONAL on
     the length-measured transfer inputs).**  `I = Ideal.span {Â}`, derived from
-    the class fields by `principal_of_length_division_minimality`.  No instance
-    for the figure-eight ideal is provided: `division` and `minimality` are
-    open.  Per the anti-laundering rule this is a conditional result, not a
-    claim that strong AJ is proved in Lean.
+    the class fields by `principal_of_length_division_minimality`.  The fields
+    are proved for the figure-eight ideal over a localisation in
+    `StrongAJFigureEightTransfer.lean`.
     -- Ref: [nguyen-tran-2021] Theorem 1. -/
 theorem strong_aj_figure_eight_of_transfer
     (I : Ideal (QuantumTorus A)) (Aop : QuantumTorus A)
@@ -223,7 +220,7 @@ theorem strong_aj_figure_eight_of_transfer
 
 /-- Non-vacuity of the restated class: the unit ideal with generator `1`. -/
 example : TransferLemmas (⊤ : Ideal (QuantumTorus A)) (monomial 0 1) where
-  aj_mem := Submodule.mem_top
+  aj_mem := trivial
   division := fun P => ⟨P, 0, by
     show P = P * (1 : QuantumTorus A) + 0
     rw [mul_one, add_zero], Or.inl rfl⟩

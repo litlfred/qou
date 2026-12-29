@@ -19,8 +19,9 @@ deformation viscous operator `Δ_H − 2 Ric` annihilates `V`.
 **Base ring.** Everything is stated over a commutative ring `R` with `s` and `2` units: a
 quotient `a / b` is `a * Ring.inverse b` and `s ≠ 0` is `IsUnit s`. Over `ℝ` (or any field)
 `Ring.inverse = (·)⁻¹` (`Ring.inverse_eq_inv'`) and `IsUnit s ↔ s ≠ 0`, which gives the earlier
-real statements. `X_not_killing` needs an ordered commutative ring. As before, the descent of
-left-invariant data to `Γ\PSL₂(ℝ)` is standard and not formalised.
+real statements. `X_not_killing` needs an ordered commutative ring. That these are the
+operators on left-invariant fields of a manifold with such a frame is in `QOU.Core.Sl2FrameCalculus`,
+and the descent to `Γ\PSL₂(ℝ)` in `QOU.Transcendental.FluidDynamics.RightFields`.
 -/
 
 namespace QOU.FluidDynamics.BeltramiSteadyEuler
@@ -113,7 +114,7 @@ theorem nab_metric (hs : IsUnit s) (h2 : IsUnit (2 : R)) (u v w : L3 R) :
 /-- `V` is Killing: `ad_V` is skew for `g`, so right translations by `exp(tV)`
 are isometries. -/
 theorem V_killing (u v : L3 R) : g s (br eV u) v + g s u (br eV v) = 0 := by
-  simp [g, br, eV]; ring
+  simp [g, br, eV]; try ring
 
 /-- Non-vacuity of `V_killing`: `ad_X` is never skew (the defect is `1 + s²`),
 so the left-invariant field `X` is not Killing and the property is specific

@@ -1,0 +1,33 @@
+/-
+Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import QOU.Transcendental.MathlibExt.ColemanPolylog.IsLogBranchOne
+
+/-!
+# The logarithm of an inverse
+
+Archimedean step: T3 `IsLogBranch.inv`
+
+Multiplicativity.
+
+-- Ref: [besser-dejeu2008] library/s0025-5718-07-02027-3, §2
+-/
+
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
+namespace MathlibExt.ColemanPolylog
+
+open Finset Filter Topology
+
+variable {p : ℕ} [hp : Fact p.Prime] {K : Type*} [NontriviallyNormedField K] [NormedAlgebra ℚ_[p] K]
+  [IsUltrametricDist K] [CompleteSpace K] {log : K → K}
+
+/-- One has `log x⁻¹ = -log x` for `x ≠ 0`. -/
+theorem IsLogBranch.inv (hl : IsLogBranch log) {x : K} (hx : x ≠ 0) : log x⁻¹ = - log x := by
+  have := hl.mul x x⁻¹ hx (inv_ne_zero hx)
+  rw [mul_inv_cancel₀ hx, hl.one] at this
+  linear_combination -this
+
+end MathlibExt.ColemanPolylog

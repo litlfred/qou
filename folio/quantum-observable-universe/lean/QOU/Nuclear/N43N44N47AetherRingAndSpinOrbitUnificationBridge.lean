@@ -98,9 +98,9 @@ separating Open/Conditional N-Table rows **`N43`**, **`N44`**, and **`N47`** fro
 -- Ref: [zimanyi-moszkowski1990] J. Zimanyi and S. A. Moszkowski, Phys. Rev. C 42 (1990) 1416.
 -- Ref: [guichon1988] P. A. M. Guichon, Phys. Lett. B 200 (1988) 235–240.
 -- Ref: [mayer1949] M. Goeppert Mayer, Phys. Rev. 75 (1949) 1969–1970.
--- Ref: [chodos1974] A. Chodos, R. L. Jaffe, K. Johnson, C. B. Thorn, Phys. Rev. D 10 (1974) 2599.
+-- Ref: [chodos-jaffe-johnson-thorn-weisskopf1974] A. Chodos, R. L. Jaffe, K. Johnson, C. B. Thorn, Phys. Rev. D 10 (1974) 2599.
 -- Ref: [jones1987] V. F. R. Jones, Ann. of Math. 126 (1987) 335–388.
--- Ref: [kazhdan-wenzl1993] D. Kazhdan and H. Wenzl, Adv. Sov. Math. 16 (1993) 111–136.
+-- Ref: [kazhdanwenzl1993] D. Kazhdan and H. Wenzl, Adv. Sov. Math. 16 (1993) 111–136.
 -/
 
 set_option autoImplicit false
@@ -112,12 +112,6 @@ namespace QOU.Nuclear.N43N44N47AetherRingAndSpinOrbitUnificationBridge
 section ConstructiveHelpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-
-private lemma pos_of_pos_mul_pos {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have hnp : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    linarith
-  · exact hpos
 
 private lemma eq_of_pos_mul_eq {a x y : R} (ha : 0 < a) (h : a * x = a * y) : x = y := by
   rcases lt_trichotomy x y with hlt | rfl | hgt
@@ -235,14 +229,14 @@ theorem cauchyProd_at_min_deg {R : Type*} [CommRing R] (p q : ℕ → R) (lp lq 
   unfold cauchyProd
   have hsingle := sumRange_eq_single (fun i => p i * q (lp + lq - i)) lp (lp + lq + 1) (by omega)
     (fun i _ hne => by
-      dsimp only
+      try dsimp only
       rcases Nat.lt_or_gt_of_ne hne with hlt | hgt
       · rw [hp i hlt, zero_mul]
       · have hj : lp + lq - i < lq := by omega
         rw [hq (lp + lq - i) hj, mul_zero])
   have hsub : lp + lq - lp = lq := by omega
   rw [hsingle]
-  dsimp only
+  try dsimp only
   rw [hsub]
 
 /-- At the maximum degree `up + uq`, the Cauchy product equals `p up * q uq`. -/
@@ -252,14 +246,14 @@ theorem cauchyProd_at_max_deg {R : Type*} [CommRing R] (p q : ℕ → R) (up uq 
   unfold cauchyProd
   have hsingle := sumRange_eq_single (fun i => p i * q (up + uq - i)) up (up + uq + 1) (by omega)
     (fun i _ hne => by
-      dsimp only
+      try dsimp only
       rcases Nat.lt_or_gt_of_ne hne with hlt | hgt
       · have hj : uq < up + uq - i := by omega
         rw [hq (up + uq - i) hj, mul_zero]
       · rw [hp i hgt, zero_mul])
   have hsub : up + uq - up = uq := by omega
   rw [hsingle]
-  dsimp only
+  try dsimp only
   rw [hsub]
 
 /-- **Constructive Laurent-Unit Monomiality Theorem (Discharging `N44`'s Monomial Premise):**

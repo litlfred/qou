@@ -32,7 +32,7 @@ instance (Γ : Subgroup SL2C) : DiscreteMeasurableSpace Γ :=
 /-- `g • ·` is measurable: the Poincaré extension is continuous on `H³`
 (`isVolumeIsometry_poincareExt`) and the identity off it. The piecewise split is decided
 by the order on `ℝ` (no `classical`). -/
-instance instMeasurableSMul (Γ : Subgroup SL2C) : MeasurableSMul Γ (Fin 3 → ℝ) where
+noncomputable instance instMeasurableSMul (Γ : Subgroup SL2C) : MeasurableSMul Γ (Fin 3 → ℝ) where
   measurable_const_smul g := by
     haveI : DecidablePred (· ∈ upperHalfSpace) := fun p => inferInstanceAs (Decidable (0 < p 2))
     have hiso := isVolumeIsometry_poincareExt (g : SL2C).2

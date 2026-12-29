@@ -49,8 +49,8 @@ def chainEquiv (n : ℕ) : SC A k n ≃ₗ[k] Csm V k n :=
       exact mapDomain_comapDomain _ (hinj n) _ hy⟩
 
 theorem chainEquiv_single (n : ℕ) (σ : A.S n) :
-    (chainEquiv h V hinj hV k n (single σ 1) : SC Y k n) = single (h.f σ) 1 := by
-  simp [chainEquiv]
+    (chainEquiv h V hinj hV k n (single σ 1) : SC Y k n) = single (h.f σ) 1 :=
+  (mapDomain_single : mapDomain (h.f (n := n)) (single σ (1 : k)) = _)
 
 /-- **The chains of `A` are the chains of `Y` on `V`.** -/
 def fullCpxIsoOnSet : fullCpx k A ≅ (onSetCpx k V).cpx :=

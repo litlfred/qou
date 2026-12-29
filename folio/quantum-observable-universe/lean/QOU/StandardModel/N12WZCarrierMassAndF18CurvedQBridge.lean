@@ -53,8 +53,12 @@ open structural frontiers on `N12` and `F18(d > 4)`:
    - Exact Glashow–Weinberg Type-II NFC tree-level `ΔF = 2` vanishing (`C_2^{ij} = C_4^{ij} = 0`),
      `tan β`-independence of `(-ζ_u ζ_d) = 1` in `b → sγ`, and strict Sweedler-rung separation
      `16 (M_{H_2}^{(1)})² < (M_{H_2}^{(2)})²` and `256 (M_{H_2}^{(1)})⁴ < (M_{H_2}^{(2)})⁴`
-     for all `0 < q² - 1 ≤ 1/4` (explaining why `k_H = 2` [`~1.691 TeV`] clears Type-II `b → sγ`
-     while `k_H = 1` [`~392 GeV`] is excluded).
+     for all `0 < q² - 1 ≤ 1/4`. The theorem proves only this separation. Reading it as
+     `k_H = 2` [`~1.691 TeV`] clearing Type-II `b → sγ` while `k_H = 1` [`~392 GeV`] is excluded
+     uses a measured bound and is a comparison only. `k_H` is a free named integer with
+     `1 ≤ k_H ≤ k_R` that no structural route fixes (`rem:second-doublet-rung-not-fixed`); the
+     display row `k_H = 2` enters here only as the hypothesis `s_0^2 * M_H2 = M_Z`. `H_2` is a non-carrier Hecke `(2,1)`-hook
+     state of `H_3(q)` in the ultraviolet threshold sector, not an electroweak torus-link carrier.
 -/
 
 set_option autoImplicit false
@@ -66,12 +70,6 @@ namespace QOU.StandardModel.N12WZCarrierMassAndF18CurvedQBridge
 section Helpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact False.elim (not_lt_of_ge h1 hax)
-  · exact hpos
 
 private lemma sq_pos_of_ne_zero {x : R} (hx : x ≠ 0) : 0 < x ^ 2 := by
   rcases lt_trichotomy x 0 with hlt | rfl | hgt
@@ -285,7 +283,7 @@ theorem n12_custodial_rho_and_sirlin_shift_closure {R : Type*}
         _ = wzNumZ h * mZ - wzDenW h * mZ := by rw [hmass]
         _ = (wzNumZ h - wzDenW h) * mZ := by ring
     have hpos : 0 < wzNumZ h * (mZ - mW) := by rw [hmul]; exact mul_pos hdiff_pos hmZ
-    have hsub := pos_of_mul_pos_left hnum_pos hpos
+    have hsub := pos_of_mul_pos_right hpos hnum_pos.le
     linarith
   have hrho : mW ^ 2 = mZ ^ 2 * cW ^ 2 := by
     calc mW ^ 2 = (mZ * cW) ^ 2 := by rw [hcW]
@@ -298,12 +296,12 @@ theorem n12_custodial_rho_and_sirlin_shift_closure {R : Type*}
       _ = mZ ^ 2 - mZ ^ 2 * cW ^ 2 := by ring
       _ = mZ ^ 2 - mW ^ 2 := by rw [← hrho]
   have hs2W_pos : 0 < s2W := by
-    apply pos_of_mul_pos_left hmZ2_pos
+    refine pos_of_mul_pos_right ?_ hmZ2_pos.le
     rw [hs2W_eq]
     have hfac : mZ ^ 2 - mW ^ 2 = (mZ - mW) * (mZ + mW) := by ring
     rw [hfac]; exact mul_pos (by linarith) (by linarith)
   have hs2W_lt1 : s2W < 1 := by
-    have hcw_pos : 0 < cW := pos_of_mul_pos_left hmZ (by rw [hcW]; exact hmW)
+    have hcw_pos : 0 < cW := pos_of_mul_pos_right (by rw [hcW]; exact hmW) hmZ.le
     have hcw2_pos : 0 < cW ^ 2 := pow_pos_of_pos hcw_pos 2
     linarith
   have hcleared_s2 : wzNumZ h ^ 2 * s2W = wzNumZ h ^ 2 - wzDenW h ^ 2 := by
@@ -325,7 +323,7 @@ theorem n12_custodial_rho_and_sirlin_shift_closure {R : Type*}
         _ = (mW_tree - mW) * (mW_tree + mW) := by ring
     have hpos : 0 < mZ ^ 2 * (s2W - s2_tree) := by
       rw [hdiff]; exact mul_pos (by linarith) (by linarith)
-    have hsub := pos_of_mul_pos_left hmZ2_pos hpos
+    have hsub := pos_of_mul_pos_right hpos hmZ2_pos.le
     linarith
   exact ⟨⟨hden_pos, hnum_gt⟩, ⟨hmW_lt, hs2W_pos, hs2W_lt1⟩, ⟨hrho, hcleared_s2⟩, hsirlin⟩
 
@@ -386,21 +384,21 @@ theorem n12_six_torus_link_pairings_strict_total_order {R : Type*}
   have hh12 : 0 < h ^ 12 := by rw [show h ^ 12 = (h ^ 2) ^ 6 by ring]; exact pow_pos_of_pos hh2 6
   have hg1 : pairNum 2 3 h * pairDen 1 2 h - pairNum 1 2 h * pairDen 2 3 h =
       4 * h ^ 2 * (h ^ 2 + 4) := by
-    unfold pairNum pairDen twoP1 twoP2 twoP3; ring
+    simp only [pairNum, pairDen, twoP1, twoP2, twoP3]; ring
   have hg2 : pairNum 3 4 h * pairDen 2 3 h - pairNum 2 3 h * pairDen 3 4 h =
       4 * h ^ 2 * (h ^ 2 + 4) := by
-    unfold pairNum pairDen twoP2 twoP3 twoP4; ring
+    simp only [pairNum, pairDen, twoP2, twoP3, twoP4]; ring
   have hg3 : pairNum 1 3 h * pairDen 3 4 h - pairNum 3 4 h * pairDen 1 3 h =
       4 * h ^ 2 * (h ^ 2 + 4) *
         (h ^ 12 + 14 * h ^ 10 + 73 * h ^ 8 + 178 * h ^ 6 + 206 * h ^ 4 + 96 * h ^ 2 + 5) := by
-    unfold pairNum pairDen twoP1 twoP3 twoP4; ring
+    simp only [pairNum, pairDen, twoP1, twoP3, twoP4]; ring
   have hg4 : pairNum 2 4 h * pairDen 1 3 h - pairNum 1 3 h * pairDen 2 4 h =
       16 * h ^ 2 * (h ^ 2 + 2) * (h ^ 2 + 4) ^ 2 := by
-    unfold pairNum pairDen twoP1 twoP2 twoP3 twoP4; ring
+    simp only [pairNum, pairDen, twoP1, twoP2, twoP3, twoP4]; ring
   have hg5 : pairNum 1 4 h * pairDen 2 4 h - pairNum 2 4 h * pairDen 1 4 h =
       16 * h ^ 2 * (h ^ 2 + 1) * (h ^ 2 + 4) ^ 2 *
         (h ^ 4 + 7 * h ^ 2 + 9) * (h ^ 6 + 6 * h ^ 4 + 9 * h ^ 2 + 1) := by
-    unfold pairNum pairDen twoP1 twoP2 twoP4; ring
+    simp only [pairNum, pairDen, twoP1, twoP2, twoP4]; ring
   have hp1 : 0 < 4 * h ^ 2 * (h ^ 2 + 4) := mul_pos (by linarith) (by linarith)
   have hp3 : 0 < 4 * h ^ 2 * (h ^ 2 + 4) *
       (h ^ 12 + 14 * h ^ 10 + 73 * h ^ 8 + 178 * h ^ 6 + 206 * h ^ 4 + 96 * h ^ 2 + 5) :=
@@ -439,13 +437,13 @@ theorem n12_gq_weinberg_uv_ceiling_window {R : Type*}
   have hx5_pos : 0 < x ^ 5 := pow_pos_of_pos hx_pos 5
   have hx6_pos : 0 < x ^ 6 := pow_pos_of_pos hx_pos 6
   have h24_den_eq : pairDen 2 4 h = 16 * (1 + 3 * x + x ^ 2) := by
-    unfold pairDen twoP2; dsimp only [x]; ring
+    simp only [pairDen, twoP2, x]; ring
   have h24_den_pos : 0 < pairDen 2 4 h := by rw [h24_den_eq]; linarith
   -- 1. (2, 4): 127 * pairDen 2 4 < 100 * pairNum 2 4 (since 5 * 127^2 = 80645 > 80000 = 8 * 100^2)
   have h24_ratio : 127 * pairDen 2 4 h < 100 * pairNum 2 4 h := by
     have hlin : 100 * pairNum 2 4 h - 127 * pairDen 2 4 h =
         -432 + 10704 * x + 30068 * x ^ 2 + 24200 * x ^ 3 + 8700 * x ^ 4 + 1500 * x ^ 5 + 100 * x ^ 6 := by
-      unfold pairNum pairDen twoP2 twoP4; dsimp only [x]; ring
+      simp only [pairNum, pairDen, twoP2, twoP4, x]; ring
     have hx2_lb : 1 ≤ 625 * x ^ 2 := by
       have h1 : 1 * 1 ≤ (25 * x) * (25 * x) :=
         mul_le_mul hlo hlo (by norm_num) (by linarith)
@@ -467,10 +465,10 @@ theorem n12_gq_weinberg_uv_ceiling_window {R : Type*}
   -- 2. (1, 4): since R_{2,4} < R_{1,4} from Theorem 3, (1, 4) automatically violates 3/8 too!
   have h14_gt := (n12_six_torus_link_pairings_strict_total_order h hh).2.2.2.2.2.2.2.2.2
   have h14_den_eq : pairDen 1 4 h = 64 * (1 + x) := by
-    unfold pairDen twoP1; dsimp only [x]; ring
+    simp only [pairDen, twoP1, x]; ring
   have h14_den_pos : 0 < pairDen 1 4 h := by rw [h14_den_eq]; linarith
   have h14_num_eq : pairNum 1 4 h = (1 + 10 * x + 15 * x ^ 2 + 7 * x ^ 3 + x ^ 4) * (4 + x) ^ 3 := by
-    unfold pairNum twoP4; dsimp only [x]; ring
+    simp only [pairNum, twoP4, x]; ring
   have h14_num_pos : 0 < pairNum 1 4 h := by
     rw [h14_num_eq]
     exact mul_pos (by linarith) (pow_pos_of_pos (by linarith) 3)
@@ -497,14 +495,14 @@ theorem n12_gq_weinberg_uv_ceiling_window {R : Type*}
       have e3 : pairDen 1 4 h ^ 2 * pairDen 2 4 h ^ 2 = pairDen 2 4 h ^ 2 * pairDen 1 4 h ^ 2 := by ring
       linarith
     have h4 : 0 < pairDen 2 4 h ^ 2 * (5 * pairNum 1 4 h ^ 2 - 8 * pairDen 1 4 h ^ 2) := by linarith
-    have h5 := pos_of_mul_pos_left (pow_pos_of_pos h24_den_pos 2) h4
+    have h5 := pos_of_mul_pos_right h4 (le_of_lt (pow_pos_of_pos h24_den_pos 2))
     linarith
   -- 3. Canonical (2, 3): 4 * pairNum 2 3 < 5 * pairDen 2 3 (since 5 * 5^2 = 125 < 128 = 8 * 4^2)
   have h23_den_eq : pairDen 2 3 h = 4 * (1 + 3 * x + x ^ 2) := by
-    unfold pairDen twoP2; dsimp only [x]; ring
+    simp only [pairDen, twoP2, x]; ring
   have h23_den_pos : 0 < pairDen 2 3 h := by rw [h23_den_eq]; linarith
   have h23_num_eq : pairNum 2 3 h = (1 + 6 * x + 5 * x ^ 2 + x ^ 3) * (4 + x) := by
-    unfold pairNum twoP3; dsimp only [x]; ring
+    simp only [pairNum, twoP3, x]; ring
   have h23_num_pos : 0 < pairNum 2 3 h := by rw [h23_num_eq]; exact mul_pos (by linarith) (by linarith)
   have h23_ratio : 4 * pairNum 2 3 h < 5 * pairDen 2 3 h := by
     have hdiff : 5 * pairDen 2 3 h - 4 * pairNum 2 3 h =
@@ -691,7 +689,11 @@ Over ANY `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`:
 2. For QOU's Sweedler rungs `s_0 * M_H2_1 = M_Z` and `s_0^2 * M_H2_2 = M_Z` across `0 < s_0 ≤ 1/4`
    (`4 * s_0 ≤ 1`, containing `s_0 = q_0² - 1 ≈ 0.23205`):
    - `16 * M_H2_1² ≤ M_H2_2²` (strict `<` when `4 * s_0 < 1`, actual `18.57×`),
-   - `256 * M_H2_1⁴ ≤ M_H2_2⁴` (strict `<` when `4 * s_0 < 1`, actual `344.87×` rate separation!). -/
+   - `256 * M_H2_1⁴ ≤ M_H2_2⁴` (strict `<` when `4 * s_0 < 1`, actual `344.87×` rate separation!).
+The rungs enter only as hypotheses; which rung `H_2` sits on is not decided here. `k_H` is
+a free named integer with `1 ≤ k_H ≤ k_R` that no structural route fixes
+(`rem:second-doublet-rung-not-fixed`); `k_H = 2` and `k_H = 1` are two rows of that scan, and
+none is selected. Reading the separation against the Type-II `b → sγ` bound is a comparison. -/
 theorem f18_h2_nfc_delta_f2_and_sweedler_rung_separation {R : Type*}
     [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (M2 MZ s0 MH1 MH2 Gij Gji C2 C4 zu zd : R)
@@ -722,9 +724,9 @@ theorem f18_h2_nfc_delta_f2_and_sweedler_rung_separation {R : Type*}
     calc -zu * zd = -(zu * zd) := by ring
       _ = -(-1) := by rw [hnfc]
       _ = 1 := by ring
-  have hMH1_pos : 0 < MH1 := pos_of_mul_pos_left hs0 (by rw [hMH1]; exact hMZ)
+  have hMH1_pos : 0 < MH1 := pos_of_mul_pos_right (by rw [hMH1]; exact hMZ) hs0.le
   have hs0_sq : 0 < s0 ^ 2 := pow_pos_of_pos hs0 2
-  have hMH2_pos : 0 < MH2 := pos_of_mul_pos_left hs0_sq (by rw [hMH2]; exact hMZ)
+  have hMH2_pos : 0 < MH2 := pos_of_mul_pos_right (by rw [hMH2]; exact hMZ) hs0_sq.le
   have hrel : s0 * MH2 = MH1 := by
     have hmul : s0 * (s0 * MH2 - MH1) = 0 := by
       calc s0 * (s0 * MH2 - MH1) = s0 ^ 2 * MH2 - s0 * MH1 := by ring

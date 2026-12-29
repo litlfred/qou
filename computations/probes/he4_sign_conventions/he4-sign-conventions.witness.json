@@ -68,8 +68,8 @@
  },
  "note": "Production placement is ruled chirality, left entry: B = -0.862 keV.",
  "engine": "python",
- "computedAt": "2026-12-22T18:56:38.034708+00:00",
+ "computedAt": "2026-12-26T15:51:34.940165+00:00",
  "scriptFile": "he4_sign_conventions_probe.py",
- "scriptHash": "f4155775d9f8",
- "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
+ "scriptHash": "d9669d09173e",
+ "commitSha": "e09b3379f5d198dba4580f629615ea75fe84302b"
 }

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "nortershauser2009",
+  "type": "article-journal",
+  "title": "Nuclear charge radii of 7,9,10Be and the one-neutron halo nucleus 11Be",
+  "author": [
+    {
+      "family": "Nörtershäuser",
+      "given": "W."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "volume": "102",
+  "page": "062503",
+  "DOI": "10.1103/PhysRevLett.102.062503",
+  "URL": "https://doi.org/10.1103/PhysRevLett.102.062503",
+  "note": "verified 2026-12-27 on the arXiv API record 0809.2607 (title, journal reference Phys. Rev. Lett. 102:062503, 2009). Only the first author is transcribed; the paper has many co-authors. The DOI is built from the journal reference, not read from a page."
+}

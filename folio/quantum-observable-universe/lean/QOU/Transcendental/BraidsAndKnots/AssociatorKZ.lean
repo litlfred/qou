@@ -2,6 +2,7 @@ import QOU.Transcendental.BraidsAndKnots.AssociatorKZ.GEqG
 import QOU.Transcendental.BraidsAndKnots.FuchsianAnalytic
 import QOU.Transcendental.BraidsAndKnots.FuchsianAnalytic.KzHasDerivAt
 import Mathlib.Analysis.ODE.Gronwall
+import Mathlib.Analysis.ODE.ExistUnique
 
 /-!
 # The KZ associator `Φ_KZ` as a renormalised connection matrix

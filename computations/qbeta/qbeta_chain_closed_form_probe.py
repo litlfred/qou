@@ -106,6 +106,13 @@ What IS established for real atoms is section 1, `tr_M(free) = t_p^Z t_n^N`,
 verified exactly.
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
@@ -146,8 +153,11 @@ R_DEN = 4*_q**6*(_q**6 + 3*_q**4 + 3*_q**2 + 1)
 # rows[7], which moved to canonical borromean t_n = 0.4751335... and broke
 # T_P^Z * T_N^N by mixing borromean t_n with grouped t_p and grouped MEAS_FREE
 # (bean qou-gq09; canonical borromean factorisation is verified in docstring).
-T_P = mp.mpf("1.1457596924573008697")
-T_N = mp.mpf("0.98774368811580957163")
+# The two measured chain constants, read from the bond-factors witness that records them
+# beside their closed forms (witness-value copy audit), not retyped.
+_MEASURED_BOND = {c["name"]: c["measured"] for c in json.loads((HERE / "qbeta-bond-factors-derived.witness.json").read_text(encoding="utf-8"))["data"]["constants"]}
+T_P = mp.mpf(_MEASURED_BOND["t_p"])
+T_N = mp.mpf(_MEASURED_BOND["t_n"])
 # measured on pure-proton chains, n = 3, 6, 9
 # A = 1 and A = 2 are what r(q) was DERIVED from; A = 3 and A = 4 are
 # out-of-sample predictions. A = 4 cost 1958.9 s (33 min) by the matrix route.

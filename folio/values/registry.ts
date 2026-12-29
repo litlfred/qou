@@ -709,9 +709,9 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
         "Tower-summed (N → ∞) hadronic energy scale " +
         "E_0^full = E_0^(N=0) / (1 - ℏ_q²) ≈ 4.228 MeV.  Geometric " +
         "brane-tower closed form; framework-derived from CAL-1 + CAL-2.  " +
-        "Note: currently overshoots E_0^(cal) by +1.75% — the geometric-" +
-        "series direction is an open finding pending categorical Li_2^q " +
-        "derivation review (conj:alpha-k-categorical-closure).",
+        "Note: currently overshoots E_0^(cal) by +1.75% — the geometric " +
+        "series is posited: the Markov prefactors z^k resum to 1/(1 - z x), " +
+        "not 1/(1 - x) (prop:markov-prefactor-resummation).",
       symbol: "\\mathbf{E}_0^{\\text{full}}",
       witnessFile:
         "computations/q-beta-form-a-n1-extension.witness.json",
@@ -723,8 +723,9 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     E_0_full_li2q_MeV: Object.freeze({
       name: "E_0_full_li2q_MeV",
       description:
-        "Aether symmetric q-dilogarithm tower form, candidate " +
-        "closure for conj:alpha-k-categorical-closure: " +
+        "Aether symmetric q-dilogarithm tower form, posited; it " +
+        "is not the sum of the Markov prefactors " +
+        "(prop:markov-prefactor-resummation): " +
         "E_0^(full,Li2q) = E_0^(N=0) · (1 + (-Li_2^q(-ℏ_q²))) ≈ 4.227 MeV. " +
         "Bounded analog of the geometric series form. At the substrate " +
         "level (no atom), agrees with geometric to 0.012% — both " +
@@ -1892,7 +1893,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
       description: "Derived two-loop Bloch-Schwinger inverse fine-structure constant alpha_EM(q_0)^(-1) (85-dps).",
       symbol: "\\alpha_{\\mathrm{EM}}(q_0)^{-1}",
       witnessFile: "computations/eightfold_way/cottingham-inelastic-polarizability.witness.json",
-      witnessPath: "data.calibration_inputs.alpha_EM_inv_FormB_85dps",
+      witnessPath: "data.calibration_inputs.alpha_EM_inv_FormC_85dps",
       defaultPrecision: 9,
       units: null,
     }),
@@ -2638,9 +2639,117 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
       defaultPrecision: 4,
       units: "GeV",
     }),
+    w5e5_lr_trip_3s_kh2_sin2_1l: Object.freeze({
+      name: "w5e5_lr_trip_3s_kh2_sin2_1l",
+      description: "Three-stage Mohapatra-Senjanovic seesaw LR, N_H=2 on [M_H2, M_R] and N_H=1 on [M_Z, M_H2] [display row (k_H = 2, not selected); k_H is a free named integer scanned over 1..k_R, see w5e5_lr_trip_3s_khscan_*], 1-loop MS-bar sin^2 theta_W(M_Z) at (k_R=14, Lambda_EWB).",
+      symbol: "\\sin^2\\theta_W^{\\mathrm{LR3},1\\ell}(M_Z)",
+      witnessFile: "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+      witnessPath: "data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_three_stage_kH2.route_b_qou_ir_aem.sin2_thetaW_MZ_1loop",
+      defaultPrecision: 6,
+      units: null,
+    }),
+    w5e5_lr_trip_3s_kh2_sin2_2l: Object.freeze({
+      name: "w5e5_lr_trip_3s_kh2_sin2_2l",
+      description: "Three-stage seesaw LR [display row (k_H = 2, not selected)] closed-form 2-loop leading-log MS-bar sin^2 theta_W(M_Z) at (k_R=14, Lambda_EWB).",
+      symbol: "\\sin^2\\theta_W^{\\mathrm{LR3},2\\ell}(M_Z)",
+      witnessFile: "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+      witnessPath: "data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_three_stage_kH2.route_b_qou_ir_aem.sin2_thetaW_MZ_2loop_ll",
+      defaultPrecision: 6,
+      units: null,
+    }),
+    w5e5_lr_trip_3s_kh2_as_1l: Object.freeze({
+      name: "w5e5_lr_trip_3s_kh2_as_1l",
+      description: "Three-stage seesaw LR [display row (k_H = 2, not selected)] 1-loop alpha_s(M_Z) at (k_R=14, Lambda_EWB).",
+      symbol: "\\alpha_s^{\\mathrm{LR3},1\\ell}(M_Z)",
+      witnessFile: "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+      witnessPath: "data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_three_stage_kH2.route_b_qou_ir_aem.alpha_s_MZ_1loop",
+      defaultPrecision: 5,
+      units: null,
+    }),
+    w5e5_lr_trip_3s_kh2_as_2l: Object.freeze({
+      name: "w5e5_lr_trip_3s_kh2_as_2l",
+      description: "Three-stage seesaw LR [display row (k_H = 2, not selected)] 2-loop leading-log alpha_s(M_Z) at (k_R=14, Lambda_EWB).",
+      symbol: "\\alpha_s^{\\mathrm{LR3},2\\ell}(M_Z)",
+      witnessFile: "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+      witnessPath: "data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_three_stage_kH2.route_b_qou_ir_aem.alpha_s_MZ_2loop_ll",
+      defaultPrecision: 5,
+      units: null,
+    }),
+    w5e5_lr_trip_3s_khscan_sin2_1l_min: Object.freeze({
+      name: "w5e5_lr_trip_3s_khscan_sin2_1l_min",
+      description: "Three-stage seesaw LR at (k_R=14, Lambda_EWB): min over the k_H scan k_H = 1..14 (k_H a free named integer, owner tap 2026-12-26 22:48Z; M_H2 = M_Z (q_0^2-1)^(-k_H)) of the 1-loop MS-bar sin^2 theta_W(M_Z). selected = none.",
+      symbol: "\\sin^2\\theta_W^{\\mathrm{LR3},1\\ell}_{\\min, k_H}(M_Z)",
+      witnessFile: "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+      witnessPath: "data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.sin2_thetaW_MZ_1loop.min",
+      defaultPrecision: 6,
+      units: null,
+    }),
+    w5e5_lr_trip_3s_khscan_sin2_1l_max: Object.freeze({
+      name: "w5e5_lr_trip_3s_khscan_sin2_1l_max",
+      description: "Three-stage seesaw LR at (k_R=14, Lambda_EWB): max over the k_H scan k_H = 1..14 (k_H a free named integer, owner tap 2026-12-26 22:48Z; M_H2 = M_Z (q_0^2-1)^(-k_H)) of the 1-loop MS-bar sin^2 theta_W(M_Z). selected = none.",
+      symbol: "\\sin^2\\theta_W^{\\mathrm{LR3},1\\ell}_{\\max, k_H}(M_Z)",
+      witnessFile: "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+      witnessPath: "data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.sin2_thetaW_MZ_1loop.max",
+      defaultPrecision: 6,
+      units: null,
+    }),
+    w5e5_lr_trip_3s_khscan_sin2_2l_min: Object.freeze({
+      name: "w5e5_lr_trip_3s_khscan_sin2_2l_min",
+      description: "Three-stage seesaw LR at (k_R=14, Lambda_EWB): min over the k_H scan k_H = 1..14 (k_H a free named integer, owner tap 2026-12-26 22:48Z; M_H2 = M_Z (q_0^2-1)^(-k_H)) of the closed-form 2-loop leading-log MS-bar sin^2 theta_W(M_Z). selected = none.",
+      symbol: "\\sin^2\\theta_W^{\\mathrm{LR3},2\\ell}_{\\min, k_H}(M_Z)",
+      witnessFile: "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+      witnessPath: "data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.sin2_thetaW_MZ_2loop_ll.min",
+      defaultPrecision: 6,
+      units: null,
+    }),
+    w5e5_lr_trip_3s_khscan_sin2_2l_max: Object.freeze({
+      name: "w5e5_lr_trip_3s_khscan_sin2_2l_max",
+      description: "Three-stage seesaw LR at (k_R=14, Lambda_EWB): max over the k_H scan k_H = 1..14 (k_H a free named integer, owner tap 2026-12-26 22:48Z; M_H2 = M_Z (q_0^2-1)^(-k_H)) of the closed-form 2-loop leading-log MS-bar sin^2 theta_W(M_Z). selected = none.",
+      symbol: "\\sin^2\\theta_W^{\\mathrm{LR3},2\\ell}_{\\max, k_H}(M_Z)",
+      witnessFile: "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+      witnessPath: "data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.sin2_thetaW_MZ_2loop_ll.max",
+      defaultPrecision: 6,
+      units: null,
+    }),
+    w5e5_lr_trip_3s_khscan_as_1l_min: Object.freeze({
+      name: "w5e5_lr_trip_3s_khscan_as_1l_min",
+      description: "Three-stage seesaw LR at (k_R=14, Lambda_EWB): min over the k_H scan k_H = 1..14 (k_H a free named integer, owner tap 2026-12-26 22:48Z; M_H2 = M_Z (q_0^2-1)^(-k_H)) of the 1-loop alpha_s(M_Z). selected = none.",
+      symbol: "\\alpha_s^{\\mathrm{LR3},1\\ell}_{\\min, k_H}(M_Z)",
+      witnessFile: "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+      witnessPath: "data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.alpha_s_MZ_1loop.min",
+      defaultPrecision: 5,
+      units: null,
+    }),
+    w5e5_lr_trip_3s_khscan_as_1l_max: Object.freeze({
+      name: "w5e5_lr_trip_3s_khscan_as_1l_max",
+      description: "Three-stage seesaw LR at (k_R=14, Lambda_EWB): max over the k_H scan k_H = 1..14 (k_H a free named integer, owner tap 2026-12-26 22:48Z; M_H2 = M_Z (q_0^2-1)^(-k_H)) of the 1-loop alpha_s(M_Z). selected = none.",
+      symbol: "\\alpha_s^{\\mathrm{LR3},1\\ell}_{\\max, k_H}(M_Z)",
+      witnessFile: "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+      witnessPath: "data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.alpha_s_MZ_1loop.max",
+      defaultPrecision: 5,
+      units: null,
+    }),
+    w5e5_lr_trip_3s_khscan_as_2l_min: Object.freeze({
+      name: "w5e5_lr_trip_3s_khscan_as_2l_min",
+      description: "Three-stage seesaw LR at (k_R=14, Lambda_EWB): min over the k_H scan k_H = 1..14 (k_H a free named integer, owner tap 2026-12-26 22:48Z; M_H2 = M_Z (q_0^2-1)^(-k_H)) of the 2-loop leading-log alpha_s(M_Z). selected = none.",
+      symbol: "\\alpha_s^{\\mathrm{LR3},2\\ell}_{\\min, k_H}(M_Z)",
+      witnessFile: "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+      witnessPath: "data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.alpha_s_MZ_2loop_ll.min",
+      defaultPrecision: 5,
+      units: null,
+    }),
+    w5e5_lr_trip_3s_khscan_as_2l_max: Object.freeze({
+      name: "w5e5_lr_trip_3s_khscan_as_2l_max",
+      description: "Three-stage seesaw LR at (k_R=14, Lambda_EWB): max over the k_H scan k_H = 1..14 (k_H a free named integer, owner tap 2026-12-26 22:48Z; M_H2 = M_Z (q_0^2-1)^(-k_H)) of the 2-loop leading-log alpha_s(M_Z). selected = none.",
+      symbol: "\\alpha_s^{\\mathrm{LR3},2\\ell}_{\\max, k_H}(M_Z)",
+      witnessFile: "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+      witnessPath: "data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.alpha_s_MZ_2loop_ll.max",
+      defaultPrecision: 5,
+      units: null,
+    }),
     w5e5_lr_trip_nh2_sin2_1l: Object.freeze({
       name: "w5e5_lr_trip_nh2_sin2_1l",
-      description: "Two-stage Mohapatra-Senjanovic seesaw LR + N_H=2 Type-B Higgs 1-loop MS-bar sin^2 theta_W(M_Z) at (k_R=14, Lambda_EWB).",
+      description: "[k_H = 0 configuration: N_H = 2 down to M_Z, superseded by the three-stage run] Two-stage Mohapatra-Senjanovic seesaw LR + N_H=2 Type-B Higgs 1-loop MS-bar sin^2 theta_W(M_Z) at (k_R=14, Lambda_EWB).",
       symbol: "\\sin^2\\theta_W^{\\mathrm{LR},1\\ell}(M_Z)",
       witnessFile: "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json",
       witnessPath: "data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_NH2_k14_to_Lambda_EWB.route_b_qou_ir_aem.sin2_thetaW_MZ_1loop",
@@ -2649,7 +2758,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     }),
     w5e5_lr_trip_nh2_sin2_1l_rel_pct: Object.freeze({
       name: "w5e5_lr_trip_nh2_sin2_1l_rel_pct",
-      description: "Relative residual (%) of 1-loop two-stage seesaw LR + N_H=2 sin^2 theta_W(M_Z) vs PDG 2024.",
+      description: "[k_H = 0 configuration: N_H = 2 down to M_Z, superseded by the three-stage run] Relative residual (%) of 1-loop two-stage seesaw LR + N_H=2 sin^2 theta_W(M_Z) vs PDG 2024.",
       symbol: "\\delta\\sin^2\\theta_W^{1\\ell}(\\%)",
       witnessFile: "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json",
       witnessPath: "data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_NH2_k14_to_Lambda_EWB.route_b_qou_ir_aem.sin2_thetaW_MZ_1loop_rel_pct",
@@ -2658,7 +2767,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     }),
     w5e5_lr_trip_nh2_sin2_2l: Object.freeze({
       name: "w5e5_lr_trip_nh2_sin2_2l",
-      description: "Closed-form 2-loop leading-log MS-bar sin^2 theta_W(M_Z) for seesaw LR + N_H=2 at (k_R=14, Lambda_EWB).",
+      description: "[k_H = 0 configuration: N_H = 2 down to M_Z, superseded by the three-stage run] Closed-form 2-loop leading-log MS-bar sin^2 theta_W(M_Z) for seesaw LR + N_H=2 at (k_R=14, Lambda_EWB).",
       symbol: "\\sin^2\\theta_W^{\\mathrm{LR},2\\ell}(M_Z)",
       witnessFile: "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json",
       witnessPath: "data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_NH2_k14_to_Lambda_EWB.route_b_qou_ir_aem.sin2_thetaW_MZ_2loop_ll",
@@ -2667,7 +2776,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     }),
     w5e5_lr_trip_nh2_as_1l: Object.freeze({
       name: "w5e5_lr_trip_nh2_as_1l",
-      description: "1-loop strong coupling alpha_s(M_Z) for seesaw LR + N_H=2 at (k_R=14, Lambda_EWB).",
+      description: "[k_H = 0 configuration: N_H = 2 down to M_Z, superseded by the three-stage run] 1-loop strong coupling alpha_s(M_Z) for seesaw LR + N_H=2 at (k_R=14, Lambda_EWB).",
       symbol: "\\alpha_s^{\\mathrm{LR},1\\ell}(M_Z)",
       witnessFile: "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json",
       witnessPath: "data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_NH2_k14_to_Lambda_EWB.route_b_qou_ir_aem.alpha_s_MZ_1loop",
@@ -2676,7 +2785,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     }),
     w5e5_lr_trip_nh2_as_2l: Object.freeze({
       name: "w5e5_lr_trip_nh2_as_2l",
-      description: "2-loop leading-log strong coupling alpha_s(M_Z) for seesaw LR + N_H=2 at (k_R=14, Lambda_EWB).",
+      description: "[k_H = 0 configuration: N_H = 2 down to M_Z, superseded by the three-stage run] 2-loop leading-log strong coupling alpha_s(M_Z) for seesaw LR + N_H=2 at (k_R=14, Lambda_EWB).",
       symbol: "\\alpha_s^{\\mathrm{LR},2\\ell}(M_Z)",
       witnessFile: "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json",
       witnessPath: "data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_NH2_k14_to_Lambda_EWB.route_b_qou_ir_aem.alpha_s_MZ_2loop_ll",
@@ -2685,7 +2794,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     }),
     w5e5_lr_trip_nh2_as_2l_rel_pct: Object.freeze({
       name: "w5e5_lr_trip_nh2_as_2l_rel_pct",
-      description: "Relative residual (%) of 2-loop leading-log strong coupling alpha_s(M_Z) vs PDG 2024.",
+      description: "[k_H = 0 configuration: N_H = 2 down to M_Z, superseded by the three-stage run] Relative residual (%) of 2-loop leading-log strong coupling alpha_s(M_Z) vs PDG 2024.",
       symbol: "\\delta\\alpha_s^{2\\ell}(\\%)",
       witnessFile: "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json",
       witnessPath: "data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_NH2_k14_to_Lambda_EWB.route_b_qou_ir_aem.alpha_s_MZ_2loop_ll_rel_pct",
@@ -2694,7 +2803,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     }),
     w5e5_lr_doub_nh2_sin2_1l: Object.freeze({
       name: "w5e5_lr_doub_nh2_sin2_1l",
-      description: "Two-stage Senjanovic-Mohapatra doublet LR + N_H=2 1-loop MS-bar sin^2 theta_W(M_Z) at (k_R=15, Seesaw_k12).",
+      description: "[k_H = 0 configuration: N_H = 2 down to M_Z, superseded by the three-stage run] Two-stage Senjanovic-Mohapatra doublet LR + N_H=2 1-loop MS-bar sin^2 theta_W(M_Z) at (k_R=15, Seesaw_k12).",
       symbol: "\\sin^2\\theta_W^{\\mathrm{LR-2},1\\ell}(M_Z)",
       witnessFile: "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json",
       witnessPath: "data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.doublet_lr_NH2_k15_to_Seesaw_k12.route_b_qou_ir_aem.sin2_thetaW_MZ_1loop",
@@ -2703,7 +2812,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     }),
     w5e5_lr_doub_nh2_as_2l: Object.freeze({
       name: "w5e5_lr_doub_nh2_as_2l",
-      description: "Two-stage Senjanovic-Mohapatra doublet LR + N_H=2 2-loop leading-log alpha_s(M_Z) at (k_R=15, Seesaw_k12).",
+      description: "[k_H = 0 configuration: N_H = 2 down to M_Z, superseded by the three-stage run] Two-stage Senjanovic-Mohapatra doublet LR + N_H=2 2-loop leading-log alpha_s(M_Z) at (k_R=15, Seesaw_k12).",
       symbol: "\\alpha_s^{\\mathrm{LR-2},2\\ell}(M_Z)",
       witnessFile: "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json",
       witnessPath: "data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.doublet_lr_NH2_k15_to_Seesaw_k12.route_b_qou_ir_aem.alpha_s_MZ_2loop_ll",
@@ -3747,7 +3856,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
       description: "Derived two-loop Bloch-Schwinger inverse fine-structure constant alpha_EM(q_0)^(-1) (85-dps).",
       symbol: "\\alpha_{\\mathrm{EM}}(q_0)^{-1}",
       witnessFile: "computations/eightfold_way/cottingham-type-b-np-split.witness.json",
-      witnessPath: "data.calibration_inputs.alpha_EM_inv_FormB_85dps",
+      witnessPath: "data.calibration_inputs.alpha_EM_inv_FormC_85dps",
       defaultPrecision: 9,
       units: null,
     }),

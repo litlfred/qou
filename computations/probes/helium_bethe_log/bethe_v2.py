@@ -34,6 +34,8 @@ import mpmath as mp
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import bethe as b1  # noqa: E402  (v1 helpers: polynomials, ground state, proposal)
+from qou_substrate.witness import atomic_write_json  # noqa: E402  (fills engine/scriptFile/commitSha, I14)
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 Q = b1.Q
 DPS = 80
@@ -307,7 +309,7 @@ def bethe(mode, rule_name, certify=True, check_dps=True):
     print(json.dumps({k: rec[k] for k in ("mode", "rule", "n_basis", "ln_k0_Ry",
                                           "denominator_vector", "oscillator_strength_sum",
                                           "overlap_condition_unit_diagonal",
-                                          "seconds_matrices", "seconds_eigen")}), flush=True)
+                                          "seconds_matrices", "seconds_eigen")}, default=_mpf_strict_json_default), flush=True)
     if check_dps:
         # safeguard (c): the whole proposal again at DPS_CHECK digits
         with mp.workdps(DPS_CHECK):
@@ -323,14 +325,14 @@ def bethe(mode, rule_name, certify=True, check_dps=True):
             rec["precision_check"] = {"dps": DPS_CHECK, "ln_k0_Ry": mp.nstr(n2 / d2, 30),
                                       "abs_diff": mp.nstr(diff, 5),
                                       "pass": bool(diff < mp.mpf(10) ** -15)}
-        print(json.dumps({"precision_check": rec["precision_check"]}), flush=True)
+        print(json.dumps({"precision_check": rec["precision_check"]}, default=_mpf_strict_json_default), flush=True)
     if certify:
         import certify_v2
         t3 = time.time()
         rec["exact_certificates"] = certify_v2.certify(S, H, E, X)
         rec["seconds_certify"] = round(time.time() - t3)
         print(json.dumps({"all_certified": rec["exact_certificates"]["all_certified"],
-                          "seconds_certify": rec["seconds_certify"]}), flush=True)
+                          "seconds_certify": rec["seconds_certify"]}, default=_mpf_strict_json_default), flush=True)
     return rec
 
 
@@ -347,7 +349,7 @@ def main():
         if "--helium" in args:
             wit["helium"] = [bethe("helium", r) for r in ("comparison", "main")]
         wit.update({"q0Anchor": "independent", "q0AnchorReason": 'atomic problem at classical coupling (Hartree units, exact rationals); the producer never reads q0'})
-        json.dump(wit, open(out, "w"), indent=1)
+        atomic_write_json(out, wit, indent=1, ensure_ascii=True)
 
 if __name__ == "__main__":
     main()

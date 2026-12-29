@@ -37,6 +37,7 @@ Read `content/` in the sci skill as `folio/`.
 | The narrative proof explains why the result holds and ties the steps together; it is not a list copied from Lean | **warning** | [`proof-narrative-lean-equivalence`](proof-narrative-lean-equivalence.md) |
 | No measured or empirical value in a statement, a narrative proof or a Lean proof | **error** | `req:content-lifecycle#no-measured-values-in-proofs` |
 | Counts and weights are quantum dimensions; vertex operators, 6j symbols and braid words keep their order | **error** | [`qou-model-rulings`](qou-model-rulings.md) §Quantum dimensions |
+| A finding filed as a bean lists the reviewed block's label in `targets:`, so it shows in that block's 🐞 Bugs tab | **error** | platform `todo-manager` §"A work item about a content block names it in `targets:`" (owner, 2026-12-27) |
 | No history of the paper's own construction (old wording, superseded readings) in the block or its `authorNotes` | **warning** | [`qou-content-architecture`](qou-content-architecture.md) §4d; retire to fsh-guts |
 
 ## Glossary

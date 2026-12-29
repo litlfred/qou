@@ -1,4 +1,5 @@
 {
+ "scriptFile": "higgs_carrier_criterion_probe.py",
  "assertions": [
   {
    "name": "expsum_4_1",
@@ -149,5 +150,7 @@
  "summary": {
   "passed": 21,
   "total": 21
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "symbolic braid invariants (Kauffman bracket, Jones); never evaluates at q0"
 }

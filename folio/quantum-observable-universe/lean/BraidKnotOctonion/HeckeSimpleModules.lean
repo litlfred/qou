@@ -1,6 +1,9 @@
 import BraidKnotOctonion.HeckeWedderburnGeneral
 import HeckeTemperleyLieb.SYTInsertMax
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Halverson–Ram, Theorem 2.4 for `r = 1`: the simple `H_{n+1}(q)`-modules
 
@@ -32,7 +35,7 @@ isomorphism `Φ : A ≃ₐ[K] ∏ᵢ M_{dᵢ}(K)`:
 
 `λ ⊢ n+1` always has a standard tableau (`nonempty_syt`), so every column space is nonzero.
 
-**Scope.** Only `r = 1`. The cases `r ≥ 2` (the cyclotomic Hecke algebras) are not formalised.
+**Scope.** Only `r = 1`. Every `r` is in `BraidKnotOctonion/ArikiKoike/SimpleModules.lean`.
 
 -- Ref: [halverson_ram_1998] Theorem 2.4, p. 4 (case r = 1)
 -/
@@ -191,7 +194,7 @@ theorem exists_iso_col (M : Type*) [AddCommGroup M] [Module A M] [IsSimpleModule
     have hX : Φ.symm (Pi.single i (Matrix.single a k ((v : d i → K) k)⁻¹)) *
         Φ.symm (Pi.single i (colMat (v : d i → K) a)) = E i a a := by
       rw [Phi_symm_mul_apply, ← Pi.single_mul, single_mul_colMat, inv_mul_cancel₀ hk]
-    rw [← hX, MulAction.mul_smul, ← hf_apply, hv, smul_zero]
+    rw [← hX, mul_smul, ← hf_apply, hv, smul_zero]
   have hsurj : Function.Surjective f := by
     have hne : LinearMap.range f ≠ ⊥ := by
       intro h
@@ -256,7 +259,7 @@ theorem smul_seminormalModule (lam : Partition (n + 1)) (x : Hecke K q q⁻¹ n)
 
 open scoped Classical in
 /-- **Halverson–Ram, Theorem 2.4 (r = 1), part 1.** Each seminormal module `S^λ` is simple.
-Cited result: 9511222v1#theorem:2.4 (part; missing: r-partitions with r > 1) -/
+Cited result: 9511222v1#theorem:2.4 (case r = 1; every r: ArikiKoike.halverson_ram_theorem_2_4) -/
 theorem isSimpleModule_seminormal (lam : Partition (n + 1)) :
     IsSimpleModule (Hecke K q q⁻¹ n) (SeminormalModule q hq0 hq2 n lam) :=
   haveI := nonempty_syt (partitionShape lam)
@@ -264,7 +267,7 @@ theorem isSimpleModule_seminormal (lam : Partition (n + 1)) :
 
 open scoped Classical in
 /-- **Halverson–Ram, Theorem 2.4 (r = 1), part 2.** `S^λ ≇ S^μ` for `λ ≠ μ`.
-Cited result: 9511222v1#theorem:2.4 (part; missing: r-partitions with r > 1) -/
+Cited result: 9511222v1#theorem:2.4 (case r = 1; every r: ArikiKoike.halverson_ram_theorem_2_4) -/
 theorem seminormal_not_iso {lam mu : Partition (n + 1)} (h : lam ≠ mu) :
     IsEmpty (SeminormalModule q hq0 hq2 n lam ≃ₗ[Hecke K q q⁻¹ n]
       SeminormalModule q hq0 hq2 n mu) :=
@@ -274,7 +277,7 @@ theorem seminormal_not_iso {lam mu : Partition (n + 1)} (h : lam ≠ mu) :
 open scoped Classical in
 /-- **Halverson–Ram, Theorem 2.4 (r = 1), part 3.** For `q` not a root of unity, every simple
 `H_{n+1}(q)`-module is isomorphic to a seminormal module `S^λ`, `λ ⊢ n+1`.
-Cited result: 9511222v1#theorem:2.4 (part; missing: r-partitions with r > 1) -/
+Cited result: 9511222v1#theorem:2.4 (case r = 1; every r: ArikiKoike.halverson_ram_theorem_2_4) -/
 theorem halverson_ram_theorem_2_4_r1 (M : Type*) [AddCommGroup M] [Module (Hecke K q q⁻¹ n) M]
     [IsSimpleModule (Hecke K q q⁻¹ n) M] :
     ∃ lam : Partition (n + 1), Nonempty (M ≃ₗ[Hecke K q q⁻¹ n] SeminormalModule q hq0 hq2 n lam) :=

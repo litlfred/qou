@@ -9,7 +9,7 @@ export default theorem({
     "Categorical exterior-unit $\\mathrm{SU}_q(2)$ trace pin, cubic Gelfand--Kirillov growth of the matrix-coefficient aether coend, and scale-chart separation of Convention U-1 from $E_0$",
   uses: [
     "def:quantum-observable-universe",
-    "conj:fibre-rank-naturality",
+    "thm:channel-ranks",
     "conj:fibre-polynomial-growth",
     "prop:transcription-fibre-rank-two",
     "thm:aether-as-observer-colimit",

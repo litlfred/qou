@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T21:31:27.977718+00:00",
-  "commitSha": "7a557b1f3287eff31778feb83b672bee95dde22f",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-27T14:23:01.894596+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "qou_ny41_sm_gauge_carrier_anomaly_factorisation_and_single_fibre_su2_refutation",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 36,
+  "durationMs": 34,
   "computation": "eightfold-truncation-t5-excitation",
   "scriptFile": "eightfold_truncation_t5_excitation_probe.py",
   "scriptHash": "52ec4f895863",
-  "scriptCommitSha": "7a557b1f3287eff31778feb83b672bee95dde22f",
+  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -50,15 +50,12 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

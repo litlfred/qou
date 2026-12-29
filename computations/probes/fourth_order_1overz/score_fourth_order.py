@@ -16,6 +16,7 @@ import sys
 from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 
 from mpmath import mp, mpf, zeta
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 mp.dps = 40
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -189,7 +190,7 @@ def main():
                            for i in range(len(s8) - 1)))
     out["predictions"] = q
     json.dump(q0_stamped(out, "independent",
-        reason="reads no value of q0: pure 1/Z Coulomb perturbation coefficients scored against NIST ASD"), sys.stdout, indent=1, sort_keys=True)
+        reason="reads no value of q0: pure 1/Z Coulomb perturbation coefficients scored against NIST ASD"), sys.stdout, indent=1, sort_keys=True, default=_mpf_strict_json_default)
     print()
 
 

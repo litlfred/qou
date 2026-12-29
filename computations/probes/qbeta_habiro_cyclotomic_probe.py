@@ -74,7 +74,7 @@ flagged explicitly and the numeric value is used ONLY to report the
 obstruction, never to fit.
 
 Output: qbeta-habiro-cyclotomic.witness.json
-Content block: prop:q-beta-categorical-precision-ladder (exploratory probe)
+Content block: `q-beta-categorical-precision-ladder` (retired; record docs/audits/2026-10-11-retired-label-records.md §E) (exploratory probe)
 """
 from __future__ import annotations
 
