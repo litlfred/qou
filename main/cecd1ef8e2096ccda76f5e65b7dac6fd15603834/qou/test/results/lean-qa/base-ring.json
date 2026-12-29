@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "base-ring",
+  "title": "Generic base ring, not ℝ, on the algebraic side (AGENTS.md §7c)",
+  "mode": "strict",
+  "because": "",
+  "command": "python3 scripts/base-ring-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 15.6,
+  "output_sha256": "148608958a37e450bd18baaee1ecb8f8484f8ace78ae9d5172ec2d1da1e7e9a0",
+  "output_head": "STALE QOU/FluidDynamics/q_ns_triple_product_positivity.lean  field-class: 1 -> 0  (run --shrink)\nSTALE QOU/MassTheory/BlochRigidity/Algebra.lean  field-class: 1 -> 0  (run --shrink)\nSTALE QOU/MassTheory/FiveTwoOffset/Defs.lean  field-class: 1 -> 0  (run --shrink)\nSTALE QOU/MassTheory/IdempotentTraceRigidity.lean  field-class: 1 -> 0  (run --shrink)\nSTALE QOU/MassTheory/IrreducibleCubicNoQuadraticRoot.lean  field-class: 1 -> 0  (run --shrink)\nSTALE QOU/MassTheory/LagrangianKZIdentification.lean  field-class: 4 -> 0  (run --shrink)\nSTALE QOU/MassTheory/TensorPictureGenerator.lean  field-class: 1 -> 0  (run --shrink)\nSTALE QOU/MassTheory/UICFunctionalSelection.lean  field-class: 1 -> 0  (run --shrink)\nSTALE QOU/Observations/QPlancherelAsymptoticSkeleton.lean  field-class: 1 -> 0  (run --shrink)\nSTALE QOU/StandardModel/Su3Su2U1Z6GroupAndCommutant.lean  field-class: 3 -> 1  (run --shrink)\nSTALE ToricConicOpt/ConfinementLayerTower.lean  field-class: 3 -> 0  (run --shrink)\nSTALE ToricConicOpt/ConfinementLayerTower.lean  field-tactic: 1 -> 0  (run --shrink)\nSTALE ToricConicOpt/SymmetryReducedDualCertificate.lean  field-class: 5 -> 0  (run --shrink)\nalgebraic side: 982 files (baseline 473, field-bound exceptions 598); totals {'field-class': 1968, 'field-tactic': 49}; grew 3, stale 94",
+  "counts": {
+    "fail": 1
+  }
+}

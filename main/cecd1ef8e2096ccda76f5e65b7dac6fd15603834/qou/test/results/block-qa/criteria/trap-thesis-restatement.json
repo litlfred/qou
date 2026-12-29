@@ -1,0 +1,18 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "trap-thesis-restatement",
+ "family": "one-voice",
+ "commit": "cecd1ef8e2096ccda76f5e65b7dac6fd15603834",
+ "counts": {
+  "pass": 3158,
+  "warn": 4,
+  "fail": 103
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "agent:pass": 3158,
+  "agent:n/a": 58,
+  "agent:fail": 103,
+  "agent:warn": 4
+ }
+}

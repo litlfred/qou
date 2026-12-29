@@ -1,0 +1,19 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "external-formula-strangler",
+  "node": "Task_Precision",
+  "title": "External-formula, published-fit & external-input strangler ratchet (F22-F30)",
+  "verdict": "fail",
+  "reason": "gate exited 1",
+  "mode": "strict",
+  "exit_codes": [
+    0,
+    1
+  ],
+  "seconds": 2.4,
+  "output_sha256": "d83861372c9d0ac9f9d846c0941f9d910a08e93764fd93ef560b709fd4dbd22c",
+  "output_head": "SELFTEST PASS: external-formula-ratchet verified (clean, NEW block, GREW block, rename block, drain pass, F25 check, F29 fake/sorry/verified controls).\nNEW computations/nuclear/n47_fcc_two_pion_and_touching_bag_probe.py F29 (0 -> 1)",
+  "counts": {
+    "fail": 1
+  }
+}

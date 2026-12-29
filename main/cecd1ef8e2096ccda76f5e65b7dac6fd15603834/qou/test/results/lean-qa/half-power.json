@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "half-power",
+  "title": "Half-powers of q only shrink (restate over Z[q^±1] where the elements are Laurent in q)",
+  "mode": "strict",
+  "because": "owner ruling 2026-12-11: \"where can restate w/o q^½ do so\"; bean qou-ewqp, milestone qou-ifwe",
+  "command": "python3 scripts/half-power-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 35.0,
+  "output_sha256": "05196a4cf3a4b033456646efdba21f1c4deb3fd8292dd19aeeb9e59b918b0fdd",
+  "output_head": "SHRANK folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-c3-hopf-three-fold-markov-context.md  (1 -> 0)  run --shrink and commit the baseline\nSHRANK folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-categorical-precision-ladder-context.md  (2 -> 0)  run --shrink and commit the baseline\nSHRANK folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-q-eq-one-shadow-gate-proof.md  (6 -> 0)  run --shrink and commit the baseline\nSHRANK folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-radius-of-convergence-gate.md  (1 -> 0)  run --shrink and commit the baseline\nSHRANK folio/quantum-observable-universe/mass-habiro-plancherel/quantum-dilogarithm-stratified-partial-argument.md  (2 -> 0)  run --shrink and commit the baseline\nSHRANK folio/quantum-observable-universe/mass-theory/binding-scale-catalan.md  (2 -> 0)  run --shrink and commit the baseline\nSHRANK folio/quantum-observable-universe/mass-theory/geom-yekutieli-alignment.md  (5 -> 0)  run --shrink and commit the baseline\nSHRANK folio/quantum-observable-universe/mass-theory/hoefsmit-scattering-pipeline.md  (1 -> 0)  run --shrink and commit the baseline\nSHRANK folio/quantum-observable-universe/observations/eos-borromean-cfl-proof.md  (2 -> 0)  run --shrink and commit the baseline\nSHRANK folio/quantum-observable-universe/observations/qvalue-observation.md  (4 -> 0)  run --shrink and commit the baseline\nSHRANK folio/quantum-observable-universe/observations/skein-mass-relation-proof.lean  (2 -> 0)  run --shrink and commit the baseline\nSHRANK folio/quantum-observable-universe/predicted-spectra/quantum-dilogarithm-volume-consequences.md  (2 -> 0)  run --shrink and commit the baseline\nSHRANK folio/quantum-observable-universe/predicted-spectra/schwinger-measure-computational-time.md  (3 -> 0)  run --shrink and commit the baseline\nhalf-power uses: 1295 in 206 files (baseline 1360 in 233), new/grew 2",
+  "counts": {
+    "fail": 1
+  }
+}

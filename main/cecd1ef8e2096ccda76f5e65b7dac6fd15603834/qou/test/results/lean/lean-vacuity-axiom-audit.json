@@ -1,0 +1,2630 @@
+{
+  "audit": "lean-vacuity-axiom-audit",
+  "generated": "2026-12-29T20:43:48.642Z",
+  "script": "content/pipeline/lean-vacuity-axiom-audit.ts",
+  "scanned_files": 33346,
+  "files_flagged": 93,
+  "total_defects": 75,
+  "total_exempt": 29,
+  "total_promoted_from_exempt": 0,
+  "categories": {
+    "proof-no-unused-hypothesis-rfl": 5,
+    "proof-no-self-assuming-projection": 20,
+    "proof-no-trivial-true": 5,
+    "proof-claims-unencoded": 42,
+    "proof-no-trivial-type-mismatch": 3
+  },
+  "conjecture_graph": {
+    "total": 286,
+    "primary": [
+      {
+        "name": "A3CrossTermMagnitudeClosed",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/SuperBerezinianA3Magnitude.lean",
+        "line": 142
+      },
+      {
+        "name": "A3LiftFromDerivedOffBlock",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/A3OffBlockDerivation.lean",
+        "line": 256
+      },
+      {
+        "name": "AdelicCriticalLinePersistence",
+        "file": "folio/quantum-observable-universe/lean/BraidKnotOctonion/AdelicCriticalLinePersistence.lean",
+        "line": 66
+      },
+      {
+        "name": "AdelicCriticalLinePersistenceL",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/AdelicPersistenceL.lean",
+        "line": 97
+      },
+      {
+        "name": "AeonRecycling",
+        "file": "folio/quantum-observable-universe/information-theory/aeon-boundary-generates-chart.lean",
+        "line": 37
+      },
+      {
+        "name": "AlphaEmFixedPointNormalization",
+        "file": "folio/quantum-observable-universe/predicted-spectra/em-coupling-fixed-point.lean",
+        "line": 158
+      },
+      {
+        "name": "AlphaEmTwoLoopBlochSchwingerClass",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/AlphaEmTwoLoopBlochSchwinger.lean",
+        "line": 196
+      },
+      {
+        "name": "AlphaPreformationUnity",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/NuclearBindingConjectures.lean",
+        "line": 230
+      },
+      {
+        "name": "AnnularLabelGraded",
+        "file": "folio/quantum-observable-universe/lean/QOU/MassTheory/AnnularLabelStrandCount.lean",
+        "line": 54
+      },
+      {
+        "name": "ArchimedeanLimit",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/DilogarithmArchimedeanLimit.lean",
+        "line": 91
+      },
+      {
+        "name": "ArchimedeanRemainderExponentialDecay",
+        "file": "folio/quantum-observable-universe/nuclear-interactions/archimedean-remainder-exponential-decay.lean",
+        "line": 54
+      },
+      {
+        "name": "AtomBraidStep4Hypothesis",
+        "file": "folio/quantum-observable-universe/mass-archimedean-realisation/conj-atom-braid-exterior-algebra.lean",
+        "line": 333
+      },
+      {
+        "name": "B1PerRowConjecture",
+        "file": "folio/quantum-observable-universe/lean/QOU/Observations/B1HyperbolicRowsTheorem.lean",
+        "line": 94
+      },
+      {
+        "name": "BarEvenMassFactorAndCpReadingPremise",
+        "file": "folio/quantum-observable-universe/lean/QOU/EightfoldWay/TauHeckeChainHiggsT28LevelAndPhaseInvariance.lean",
+        "line": 424
+      },
+      {
+        "name": "BarMirrorPhi2CFLgCFLTransition",
+        "file": "folio/quantum-observable-universe/lean/QOU/BringsSurface/MetallicLPIdentities.lean",
+        "line": 247
+      },
+      {
+        "name": "BaryonNumberModSuperselection",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/BaryonNumberSuperselection.lean",
+        "line": 31
+      },
+      {
+        "name": "BindingKernelSchwingerRepresentation",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/BorelProperTimeMomentAnalytic/CarlemanDivergence.lean",
+        "line": 65
+      },
+      {
+        "name": "BindingManyBodyJetFiltration",
+        "file": "folio/quantum-observable-universe/mass-habiro-plancherel/binding-manybody-jet-filtration.lean",
+        "line": 36
+      },
+      {
+        "name": "BohrModelClosure",
+        "file": "folio/quantum-observable-universe/predicted-spectra/bohr-model-closure.lean",
+        "line": 35
+      },
+      {
+        "name": "BorelZagierQOU",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence.lean",
+        "line": 402
+      },
+      {
+        "name": "BorromeanBlochGroupElement",
+        "file": "folio/quantum-observable-universe/mass-archimedean-realisation/borromean-bloch-group-element.lean",
+        "line": 78
+      },
+      {
+        "name": "BorromeanQuark",
+        "file": "folio/quantum-observable-universe/knots-particles-confinement/orbital-fourier-decomposition.lean",
+        "line": 180
+      },
+      {
+        "name": "BorromeanQuark",
+        "file": "folio/quantum-observable-universe/mass-theory/borromean-quark.lean",
+        "line": 87
+      },
+      {
+        "name": "BorromeanQuark",
+        "file": "folio/quantum-observable-universe/mass-theory/reidemeister-mass-invariance.lean",
+        "line": 315
+      },
+      {
+        "name": "BorromeanQuark",
+        "file": "folio/quantum-observable-universe/predicted-spectra/hydrogen-shell-writhe.lean",
+        "line": 75
+      },
+      {
+        "name": "BringResidueAtOrder",
+        "file": "folio/quantum-observable-universe/mass-habiro-plancherel/bring-residue-resolvent.lean",
+        "line": 87
+      },
+      {
+        "name": "BringShellBindingConjecture",
+        "file": "folio/quantum-observable-universe/lean/QOU/Confinement/BringShellBinding.lean",
+        "line": 132
+      },
+      {
+        "name": "BringTrilogDepth3Witness",
+        "file": "folio/quantum-observable-universe/lean/BraidKnotOctonion/BringTrilogDepth3Witness.lean",
+        "line": 57
+      },
+      {
+        "name": "CanonicalKnotIdSDP",
+        "file": "folio/quantum-observable-universe/mass-archimedean-realisation/conj-canonical-knot-id-sdp.lean",
+        "line": 158
+      },
+      {
+        "name": "CanonicalMarkovWeightsH3",
+        "file": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/QBetaPerBlockChiClosedForms.lean",
+        "line": 355
+      },
+      {
+        "name": "CanonicalMarkovWeightsH3",
+        "file": "folio/quantum-observable-universe/mass-endomorphism/qbeta-per-block-chi-closed-forms.lean",
+        "line": 445
+      },
+      {
+        "name": "CartanRefinedLabelledDecay",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/FlavourC1LabelledTrace.lean",
+        "line": 338
+      },
+      {
+        "name": "CasimirEpsilonVacuum",
+        "file": "folio/quantum-observable-universe/lean/QOU/Observations/CasimirEpsilonVacuum.lean",
+        "line": 24
+      },
+      {
+        "name": "CategoricalLichnerowicz",
+        "file": "folio/quantum-observable-universe/q-geometry/categorical-lichnerowicz-conjecture.lean",
+        "line": 28
+      },
+      {
+        "name": "CategoricalReebExists",
+        "file": "folio/quantum-observable-universe/quantum-observable-universes/categorical-reeb-exists.lean",
+        "line": 208
+      },
+      {
+        "name": "CellFibreSteps",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombCellFibreSteps.lean",
+        "line": 68
+      },
+      {
+        "name": "CellPionEigenvalue",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombCellPionEigenvalue.lean",
+        "line": 75
+      },
+      {
+        "name": "ChernSimonsCorrectionConjecture",
+        "file": "folio/quantum-observable-universe/predicted-spectra/em-coupling-chern-simons.lean",
+        "line": 193
+      },
+      {
+        "name": "ChiralLightQuarkMassLaws",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/QuarkMassConditionalConjectures.lean",
+        "line": 117
+      },
+      {
+        "name": "ClassicalLimitStpart",
+        "file": "folio/quantum-observable-universe/lean/QOU/Observations/ClassicalLimitStpart.lean",
+        "line": 45
+      },
+      {
+        "name": "ClassicalLimitStpart",
+        "file": "folio/quantum-observable-universe/mass-theory/feynman-classical-limit.lean",
+        "line": 54
+      },
+      {
+        "name": "ColorSectorCPEven",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/ThetaQcdFramingCp.lean",
+        "line": 153
+      },
+      {
+        "name": "ColourBridgeQ",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/ColourBridge.lean",
+        "line": 339
+      },
+      {
+        "name": "ColourCrossingGaugeAction",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/ColourBridge.lean",
+        "line": 1131
+      },
+      {
+        "name": "ColourFidelityBondPremise",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/NuclearBindingConjectures.lean",
+        "line": 295
+      },
+      {
+        "name": "ColourStabilizerAction",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/ColourStabilizerAction.lean",
+        "line": 45
+      },
+      {
+        "name": "ComplexLiTwoUnitCircleClassical",
+        "file": "folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions.lean",
+        "line": 244
+      },
+      {
+        "name": "ComplexVolumeFibre",
+        "file": "folio/quantum-observable-universe/lean/QOU/MassTheory/ComplexVolumeFibreClass.lean",
+        "line": 26
+      },
+      {
+        "name": "ComposedRapidityVertex",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/OneSidedVertexNormalisation.lean",
+        "line": 133
+      },
+      {
+        "name": "CompositeT29DecayExclusionHypothesis",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/CompositeT29ThresholdInstability.lean",
+        "line": 1002
+      },
+      {
+        "name": "ConfinementNfStructureForcing",
+        "file": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/ConfinementNfStructureForcing.lean",
+        "line": 46
+      },
+      {
+        "name": "CostSeparates",
+        "file": "folio/quantum-observable-universe/lean/QOU/Observations/ShellFillingExchange.lean",
+        "line": 122
+      },
+      {
+        "name": "CoulombRadiusLawH",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetK4Share.lean",
+        "line": 129
+      },
+      {
+        "name": "CoulombRadiusLawL2",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetK4Share.lean",
+        "line": 135
+      },
+      {
+        "name": "CriticalExponent",
+        "file": "folio/quantum-observable-universe/fluid-dynamics/p2-critical-exponent.lean",
+        "line": 44
+      },
+      {
+        "name": "CriticalExponent",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/ConditionalClasses.lean",
+        "line": 206
+      },
+      {
+        "name": "CrystalEigenlineSignBlind",
+        "file": "folio/quantum-observable-universe/mass-archimedean-realisation/crystal-isospin-degeneracy.lean",
+        "line": 125
+      },
+      {
+        "name": "CrystalGraphRealization",
+        "file": "folio/quantum-observable-universe/mass-theory/transfer-matrix-level-independence.lean",
+        "line": 181
+      },
+      {
+        "name": "CSCSilverIsCFLTransition",
+        "file": "folio/quantum-observable-universe/lean/QOU/BringsSurface/MetallicLPIdentities.lean",
+        "line": 231
+      },
+      {
+        "name": "CVCWardReading",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/CVCWardReading.lean",
+        "line": 38
+      },
+      {
+        "name": "DecayEnergyScale",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/DecayConjectures.lean",
+        "line": 155
+      },
+      {
+        "name": "DecayFunctionalIsWeightTrace",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/DecayConjectures.lean",
+        "line": 68
+      },
+      {
+        "name": "DeformedLevelPairingShell",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/DeformedLevelPairingShell.lean",
+        "line": 162
+      },
+      {
+        "name": "DeltaCouplingSubstrateForm",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/DeltaCouplingSubstrateForm.lean",
+        "line": 46
+      },
+      {
+        "name": "DeltaIBoundConjecture",
+        "file": "folio/quantum-observable-universe/lean/QOU/Confinement/DoubleMagicDeltaI.lean",
+        "line": 98
+      },
+      {
+        "name": "DerivedAmplitudeGivesLift",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/A3AntiSelfAdjointLift.lean",
+        "line": 234
+      },
+      {
+        "name": "DeuteronCounitSkeinBinding",
+        "file": "folio/quantum-observable-universe/lean/QOU/MassTheory/DeuteronConwaySkeinJet.lean",
+        "line": 396
+      },
+      {
+        "name": "DimMasterPentagon",
+        "file": "folio/quantum-observable-universe/mass-archimedean-realisation/dim-master-pentagon.lean",
+        "line": 227
+      },
+      {
+        "name": "EHartreeCategoricalDerivation",
+        "file": "folio/quantum-observable-universe/predicted-spectra/e-hartree-categorical-derivation.lean",
+        "line": 69
+      },
+      {
+        "name": "ElectroweakBosonThresholdSystemClass",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel/ElectroweakBosonThresholdsAndWeinberg.lean",
+        "line": 127
+      },
+      {
+        "name": "EMInsertionAddsToQ",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/EMInsertionNeutronMass.lean",
+        "line": 67
+      },
+      {
+        "name": "EWGroupAssignment",
+        "file": "folio/quantum-observable-universe/knots-particles-confinement/electroweak-triplet-charge-spin-from-involution.lean",
+        "line": 847
+      },
+      {
+        "name": "EWLinkTripletIdentified",
+        "file": "folio/quantum-observable-universe/mass-habiro-plancherel/weak-symmetric-normalization.lean",
+        "line": 69
+      },
+      {
+        "name": "EWSelectionPrinciple",
+        "file": "folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet.lean",
+        "line": 84
+      },
+      {
+        "name": "ExceptionalDivisorQuantumNumberCompletenessPremise",
+        "file": "folio/quantum-observable-universe/lean/QOU/EightfoldWay/ColourVsCharmBoyleResonanceExceptionalVertexAndQDilog.lean",
+        "line": 432
+      },
+      {
+        "name": "FccBallBand",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FccContinuumPressureRadius.lean",
+        "line": 68
+      },
+      {
+        "name": "FccDiscretePoissonCoulombClass",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/FccDiscretePoissonCoulomb.lean",
+        "line": 43
+      },
+      {
+        "name": "FermiSpacing",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/PauliLadderFermiSpacing.lean",
+        "line": 84
+      },
+      {
+        "name": "FibrePolynomialGrowth",
+        "file": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/FibreRankGrowth.lean",
+        "line": 225
+      },
+      {
+        "name": "FirstInteractingCasimirCorrection",
+        "file": "folio/quantum-observable-universe/lean/QOU/Observations/FigureEightCasimirWeight.lean",
+        "line": 133
+      },
+      {
+        "name": "FiveCycleBringTowerHypothesis",
+        "file": "folio/quantum-observable-universe/lean/QOU/Observations/NVTowerDepthNinetyBridge.lean",
+        "line": 108
+      },
+      {
+        "name": "FiveTwoDilogLadder",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/FiveTwoSaddleSumRule.lean",
+        "line": 165
+      },
+      {
+        "name": "FiveTwoSaddleSumRule",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/FiveTwoSaddleSumRule.lean",
+        "line": 135
+      },
+      {
+        "name": "FlatDoubletPremise",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/GibbsVertexState.lean",
+        "line": 331
+      },
+      {
+        "name": "FrameworkContentAnomalyFree",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/AnomalyInvertibleClassLeptonNumber.lean",
+        "line": 97
+      },
+      {
+        "name": "FreezeOutIsMuegerDeequivariantisation",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/FreezeOutMuegerCentre.lean",
+        "line": 86
+      },
+      {
+        "name": "GActionOnSubstrate",
+        "file": "folio/quantum-observable-universe/lean/QOU/Core/GActionOnSubstrate.lean",
+        "line": 25
+      },
+      {
+        "name": "GaloisPairCharacterSum",
+        "file": "folio/quantum-observable-universe/lean/QOU/BringsSurface/MetallicLPIdentities.lean",
+        "line": 217
+      },
+      {
+        "name": "GaugeHeckeRealization",
+        "file": "folio/quantum-observable-universe/appendix-standard-model/gauge-hecke-realization.lean",
+        "line": 52
+      },
+      {
+        "name": "GeneralPhiD4FConjecture",
+        "file": "folio/quantum-observable-universe/mass-endomorphism/phi-d-syt-count-conjecture.lean",
+        "line": 200
+      },
+      {
+        "name": "GenerationBranchingFunctor",
+        "file": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/GapA4MuonBranching.lean",
+        "line": 28
+      },
+      {
+        "name": "GeneratorModeUnit",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/SpectralMeasureUnit.lean",
+        "line": 142
+      },
+      {
+        "name": "GradedMarkovTraceExistence",
+        "file": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/IwahoriHecke/MarkovTrace.lean",
+        "line": 90
+      },
+      {
+        "name": "GravitonConjecture",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/Particles/Graviton.lean",
+        "line": 39
+      },
+      {
+        "name": "GSOrderMatch",
+        "file": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/GSReductionOrder.lean",
+        "line": 105
+      },
+      {
+        "name": "H2SAngleS3HolonomyConjecture",
+        "file": "folio/quantum-observable-universe/molecular-construction/h2s-angle-s3-braid-holonomy.lean",
+        "line": 33
+      },
+      {
+        "name": "HabiroLadderRecursion",
+        "file": "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-c-k-recursion-from-habiro-q-difference.lean",
+        "line": 367
+      },
+      {
+        "name": "HalfTwistDihedralPionSphereUnificationClass",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/HalfTwistDihedralFramingAndPionSphereLadder.lean",
+        "line": 494
+      },
+      {
+        "name": "HasPairingGap",
+        "file": "folio/quantum-observable-universe/lean/QOU/Observations/ShellFillingExchange.lean",
+        "line": 142
+      },
+      {
+        "name": "HeavyQuarkYukawaBoundaryLocks",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/QuarkMassConditionalConjectures.lean",
+        "line": 47
+      },
+      {
+        "name": "HeckeAlgebra",
+        "file": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/Algebra.lean",
+        "line": 52
+      },
+      {
+        "name": "HeckeAnyonicSubstrate",
+        "file": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/HeckeAnyonicSubstrate.lean",
+        "line": 66
+      },
+      {
+        "name": "HeckeMonodromy",
+        "file": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeMonodromy.lean",
+        "line": 81
+      },
+      {
+        "name": "HeckeQuotient",
+        "file": "folio/quantum-observable-universe/lean/BraidKnotOctonion/BraidGroupNStrand.lean",
+        "line": 169
+      },
+      {
+        "name": "HeckeWedderburn",
+        "file": "folio/quantum-observable-universe/mass-endomorphism/hecke-algebra-type-scaffold.lean",
+        "line": 85
+      },
+      {
+        "name": "HexadecapoleAndHeavyMonopoleQAlphaPremises",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/HexadecapoleAndHeavyMonopoleQAlpha.lean",
+        "line": 473
+      },
+      {
+        "name": "HiggsAsT28",
+        "file": "folio/quantum-observable-universe/observations/higgs-t28.lean",
+        "line": 47
+      },
+      {
+        "name": "HiggsPairScalePremise",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/HiggsPairOnStrandSets.lean",
+        "line": 146
+      },
+      {
+        "name": "HnInductiveEmbedding",
+        "file": "folio/quantum-observable-universe/mass-endomorphism/markov-trace-operator-construction.lean",
+        "line": 51
+      },
+      {
+        "name": "HomologicalConjecture",
+        "file": "folio/quantum-observable-universe/mass-archimedean-realisation/homological-shell-condensation.lean",
+        "line": 59
+      },
+      {
+        "name": "HookIsExteriorBurau",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/GaugeHeckeHookExteriorBurau.lean",
+        "line": 32
+      },
+      {
+        "name": "HopfElectronTwoTermMassConj",
+        "file": "folio/quantum-observable-universe/lean/QOU/Confinement/HopfElectronTwoTermMass.lean",
+        "line": 106
+      },
+      {
+        "name": "HyperbolicVolumeIndependence",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence.lean",
+        "line": 371
+      },
+      {
+        "name": "HyperchargeInvariant",
+        "file": "folio/quantum-observable-universe/appendix-standard-model/sm-hypercharge-invariant.lean",
+        "line": 71
+      },
+      {
+        "name": "ImQPhysicalRole",
+        "file": "folio/quantum-observable-universe/mass-archimedean-realisation/conj-im-q-physical-role.lean",
+        "line": 78
+      },
+      {
+        "name": "InnerGammaWBoxClass",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel/NeutronInnerGammaWBox.lean",
+        "line": 76
+      },
+      {
+        "name": "InnerGammaWRadiativeBoxAndAtomicShiftClass",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/InnerRadiativeBoxAndAtomicBetaShift.lean",
+        "line": 621
+      },
+      {
+        "name": "InnerRadiativeBoxClass",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel/NeutronInnerRadiativeBox.lean",
+        "line": 55
+      },
+      {
+        "name": "InterfaceExchangeAntisymmetry",
+        "file": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/ColorFlavorIsospinSelection.lean",
+        "line": 96
+      },
+      {
+        "name": "InterLevelLift",
+        "file": "folio/quantum-observable-universe/lean/QOU/LiftingDescent/JetProlongation.lean",
+        "line": 204
+      },
+      {
+        "name": "InterNucleonChannelColorTube",
+        "file": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/InterNucleonChannelColorTube.lean",
+        "line": 148
+      },
+      {
+        "name": "InterNucleonColorTubeExtensiveChannel",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/ColorTubeExtensiveChannelAndSpectralPairWeight.lean",
+        "line": 314
+      },
+      {
+        "name": "IsospinFromCanonicalBowtie",
+        "file": "folio/quantum-observable-universe/mass-archimedean-realisation/isospin-from-canonical-bowtie.lean",
+        "line": 116
+      },
+      {
+        "name": "JetTowerUniformDeltaMax",
+        "file": "folio/quantum-observable-universe/mass-archimedean-realisation/jet-tower-uniform-delta-max.lean",
+        "line": 40
+      },
+      {
+        "name": "KashaevAsymptotic",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KashaevCarrier/Defs.lean",
+        "line": 28
+      },
+      {
+        "name": "KashaevSurreal",
+        "file": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean",
+        "line": 664
+      },
+      {
+        "name": "KashaevValueCarrier",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KashaevValueCarrier.lean",
+        "line": 28
+      },
+      {
+        "name": "KashiwaraCrystal",
+        "file": "folio/quantum-observable-universe/mass-archimedean-realisation/tau-M-asymptotic-rep-theory.lean",
+        "line": 48
+      },
+      {
+        "name": "LayerSpacingLaw",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/LayerSpacingConjectures.lean",
+        "line": 124
+      },
+      {
+        "name": "LeptonMassRatioConjecture",
+        "file": "folio/quantum-observable-universe/mass-archimedean-realisation/lepton-mass-tower-canonical.lean",
+        "line": 46
+      },
+      {
+        "name": "LevelMixingBridge",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/LevelMixingBridge.lean",
+        "line": 72
+      },
+      {
+        "name": "LeviDegeneracy",
+        "file": "folio/quantum-observable-universe/brings-surface/levi-degeneracy-conjecture.lean",
+        "line": 240
+      },
+      {
+        "name": "LinearSpectralMeasure",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/ProductionBindingHypotheses.lean",
+        "line": 64
+      },
+      {
+        "name": "LRCoefficientHecke",
+        "file": "folio/quantum-observable-universe/mass-habiro-plancherel/lr-coefficient-hecke.lean",
+        "line": 67
+      },
+      {
+        "name": "MagicABindingFormula",
+        "file": "folio/quantum-observable-universe/mass-habiro-plancherel/magic-A-binding-formula.lean",
+        "line": 96
+      },
+      {
+        "name": "MagicEqualsEmpirical",
+        "file": "folio/quantum-observable-universe/lean/QOU/Confinement/AlgebraicPrimality.lean",
+        "line": 224
+      },
+      {
+        "name": "MagicNumbersBring",
+        "file": "folio/quantum-observable-universe/lean/QOU/Core/MagicNumbersBring.lean",
+        "line": 47
+      },
+      {
+        "name": "MajoranaCondensateScalePremise",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/MajoranaCondensateScale.lean",
+        "line": 54
+      },
+      {
+        "name": "MarkovDisjointStabilisation",
+        "file": "folio/quantum-observable-universe/mass-endomorphism/categorical-chain-convergence-mechanisms.lean",
+        "line": 105
+      },
+      {
+        "name": "MassFormula",
+        "file": "folio/quantum-observable-universe/mass-archimedean-realisation/borromean-baryon-mass-formula.lean",
+        "line": 140
+      },
+      {
+        "name": "MassTraceIsFibreCategorical",
+        "file": "folio/quantum-observable-universe/lean/BraidKnotOctonion/FibreCategoricalTraceForcesJones.lean",
+        "line": 143
+      },
+      {
+        "name": "MesonKaonPionGMOREmBridgeClass",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/EightfoldWay/MesonKaonPionSchwingerBridge.lean",
+        "line": 256
+      },
+      {
+        "name": "Mirror3d3dCorrespondence",
+        "file": "folio/speculative-open-problems/q-geometric-langlands/mirror-3d-3d-correspondence.lean",
+        "line": 122
+      },
+      {
+        "name": "ModularSTransformQQTilde",
+        "file": "folio/speculative-open-problems/q-geometric-langlands/modular-s-transform-q-q-tilde.lean",
+        "line": 113
+      },
+      {
+        "name": "MotivicBaseRing",
+        "file": "folio/quantum-observable-universe/lean/QOU/BringsSurface/MotivicSubstrate.lean",
+        "line": 69
+      },
+      {
+        "name": "MotivicBaseRing",
+        "file": "folio/quantum-observable-universe/lifting-and-descent/motivic-substrate.lean",
+        "line": 79
+      },
+      {
+        "name": "MRatioInversionMonotone",
+        "file": "folio/quantum-observable-universe/lean/QOU/Core/MassComputationChainRoadmap.lean",
+        "line": 90
+      },
+      {
+        "name": "MuonBlochRelation",
+        "file": "folio/quantum-observable-universe/lean/QOU/MassTheory/MuonBlochRelation.lean",
+        "line": 61
+      },
+      {
+        "name": "MuonLeptonRelation",
+        "file": "folio/quantum-observable-universe/lean/QOU/MassTheory/MuonLeptonRelation.lean",
+        "line": 28
+      },
+      {
+        "name": "N46PolynomialFibreGrowthPremise",
+        "file": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/MaximalTorusWeightCompletenessAndSl3ModularN46.lean",
+        "line": 1228
+      },
+      {
+        "name": "NineStrandElectronAnchor",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandC9LambdaAnchor.lean",
+        "line": 63
+      },
+      {
+        "name": "NineStrandHopfQuantum",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandBetaAmplitude.lean",
+        "line": 206
+      },
+      {
+        "name": "NineStrandKMSScale",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/NineStrandBetaAmplitudeReal/NineStrandEscapesMonotone.lean",
+        "line": 38
+      },
+      {
+        "name": "NineStrandSaddleFactorises",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandBetaAmplitude.lean",
+        "line": 198
+      },
+      {
+        "name": "NSCounterexample",
+        "file": "folio/quantum-observable-universe/fluid-dynamics/p5-counterexample.lean",
+        "line": 43
+      },
+      {
+        "name": "NSCounterexample",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/ConditionalClasses.lean",
+        "line": 139
+      },
+      {
+        "name": "NucleonElementsAreChargeDressed",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/NucleonChargeDressedWords.lean",
+        "line": 419
+      },
+      {
+        "name": "NucleonElementsAreGammaGammaBase",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/DecayConjectures.lean",
+        "line": 74
+      },
+      {
+        "name": "NucleonSplitScale",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/NucleonSplitScale.lean",
+        "line": 26
+      },
+      {
+        "name": "ObservabilityDualityGivesH2",
+        "file": "folio/quantum-observable-universe/lean/QOU/VariationalBicomplex/HelmholtzDegreeTwo.lean",
+        "line": 63
+      },
+      {
+        "name": "OffResonanceArchimedeanLimit",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ArchimedeanLimitAboveOne.lean",
+        "line": 208
+      },
+      {
+        "name": "OneDensity",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/OneDensityThreeReadings.lean",
+        "line": 63
+      },
+      {
+        "name": "OneSidedVertexNormalised",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/OneSidedVertexNormalisation.lean",
+        "line": 26
+      },
+      {
+        "name": "OneSiteDensity",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/OneDensityOneLength.lean",
+        "line": 167
+      },
+      {
+        "name": "OuterRadiativeDressingClass",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel/NeutronOuterRadiativeCorrection.lean",
+        "line": 116
+      },
+      {
+        "name": "PairBonus",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/T1InterfacePairing.lean",
+        "line": 63
+      },
+      {
+        "name": "PairGenCanonical",
+        "file": "folio/quantum-observable-universe/mass-archimedean-realisation/conj-rho-k-pair-gen-canonical-form.lean",
+        "line": 99
+      },
+      {
+        "name": "PalindromicityOrbitalType",
+        "file": "folio/quantum-observable-universe/lean/QOU/Observations/PalindromicityOrbitalType.lean",
+        "line": 74
+      },
+      {
+        "name": "PalindromicityOrbitalType",
+        "file": "folio/quantum-observable-universe/molecular-construction/palindromicity-orbital-type.lean",
+        "line": 75
+      },
+      {
+        "name": "PatchNetworkReadout",
+        "file": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/TaitGraphTower.lean",
+        "line": 382
+      },
+      {
+        "name": "PentagonUvCommutationContext.",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/pentagon_uv_commutation.lean",
+        "line": 45
+      },
+      {
+        "name": "PerGenerationZ5ChargePremise",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/StrongCPFluxPremise.lean",
+        "line": 260
+      },
+      {
+        "name": "PeriodicTableDemand",
+        "file": "folio/quantum-observable-universe/nuclear-interactions/periodic-table-demand-conjecture.lean",
+        "line": 55
+      },
+      {
+        "name": "PeriodMapWeight",
+        "file": "folio/quantum-observable-universe/lean/QOU/MassTheory/PeriodMapWeightReduction.lean",
+        "line": 85
+      },
+      {
+        "name": "PerNucleonPortBudget",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/NuclearBindingConjectures.lean",
+        "line": 250
+      },
+      {
+        "name": "PFromBraidMirror",
+        "file": "folio/quantum-observable-universe/nuclear-interactions/p-from-braid-mirror.lean",
+        "line": 112
+      },
+      {
+        "name": "PhiD4FConjecture",
+        "file": "folio/quantum-observable-universe/mass-endomorphism/phi-d-syt-count-conjecture.lean",
+        "line": 111
+      },
+      {
+        "name": "PhysicsSmCompletenessAgainstQouQuestion",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/StandardModelCompletenessAndObstructions.lean",
+        "line": 718
+      },
+      {
+        "name": "PlancherelSnData",
+        "file": "folio/quantum-observable-universe/lean/BraidKnotOctonion/IdentityIPlancherelConditional.lean",
+        "line": 88
+      },
+      {
+        "name": "PlanckStepNuclearLength",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/NuclearLengthReduction.lean",
+        "line": 72
+      },
+      {
+        "name": "PoincareLefschetzBorromean",
+        "file": "folio/quantum-observable-universe/mass-archimedean-realisation/poincare-lefschetz-borromean.lean",
+        "line": 113
+      },
+      {
+        "name": "PressureCellRadius",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/PressureRadiusGrowth.lean",
+        "line": 36
+      },
+      {
+        "name": "ProlateFCCQuadrupole",
+        "file": "folio/quantum-observable-universe/nuclear-interactions/prolate-fcc-quadrupole-wkb.lean",
+        "line": 25
+      },
+      {
+        "name": "ProlateFccQuadrupoleWkbClass",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/RadialStarSelfConsistentQAlphaAndProlateWkb.lean",
+        "line": 509
+      },
+      {
+        "name": "ProlongationPeriodMeanQuantumDim",
+        "file": "folio/quantum-observable-universe/lean/QOU/MassTheory/NaStokesKeystone.lean",
+        "line": 89
+      },
+      {
+        "name": "ProtonBlochRelation",
+        "file": "folio/quantum-observable-universe/lean/QOU/MassTheory/ProtonBlochRelation.lean",
+        "line": 81
+      },
+      {
+        "name": "ProtonBorromeanAssembly",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/ProtonBorromeanAssembly.lean",
+        "line": 46
+      },
+      {
+        "name": "ProtonQCGSpinFlavourState",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/ProtonQCGSpinFlavourState.lean",
+        "line": 47
+      },
+      {
+        "name": "PSDTrace",
+        "file": "folio/quantum-observable-universe/mass-endomorphism/t-beta-markov-frobenius-collapse-general.lean",
+        "line": 104
+      },
+      {
+        "name": "q_gl_classical_limit",
+        "file": "folio/quantum-observable-universe/lean/QOU/InformationTheory/q_gl_classical_limit.lean",
+        "line": 160
+      },
+      {
+        "name": "QAubinLions",
+        "file": "folio/quantum-observable-universe/fluid-dynamics/q-aubin-lions.lean",
+        "line": 71
+      },
+      {
+        "name": "QAubinLions",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/ConditionalClasses.lean",
+        "line": 99
+      },
+      {
+        "name": "QBesselRadialPartRealization",
+        "file": "folio/quantum-observable-universe/lean/BraidKnotOctonion/KeystoneQBesselRadialTarget.lean",
+        "line": 133
+      },
+      {
+        "name": "QbetaHabiroTaylorBridgeClass",
+        "file": "folio/quantum-observable-universe/mass-archimedean-realisation/habiro-precision-ladder-equivalence.lean",
+        "line": 235
+      },
+      {
+        "name": "QBetaTraceCounitConvergence",
+        "file": "folio/quantum-observable-universe/nuclear-interactions/qbeta-trace-counit-convergence.lean",
+        "line": 40
+      },
+      {
+        "name": "QCubicEqBindingKernel",
+        "file": "folio/quantum-observable-universe/lean/BraidKnotOctonion/CategoricalLagrangianDMCubic.lean",
+        "line": 306
+      },
+      {
+        "name": "QExplicitFormula",
+        "file": "folio/speculative-open-problems/q-geometric-langlands/explicit-formula.lean",
+        "line": 261
+      },
+      {
+        "name": "QExplicitFormulaQ",
+        "file": "folio/speculative-open-problems/q-geometric-langlands/explicit-formula.lean",
+        "line": 728
+      },
+      {
+        "name": "QExplicitFormulaSeq",
+        "file": "folio/speculative-open-problems/q-geometric-langlands/explicit-formula.lean",
+        "line": 603
+      },
+      {
+        "name": "QExplicitFormulaSeqQ",
+        "file": "folio/speculative-open-problems/q-geometric-langlands/explicit-formula.lean",
+        "line": 767
+      },
+      {
+        "name": "QOUCohomology",
+        "file": "folio/quantum-observable-universe/lean/QOU/InformationTheory/ChiMinusSix.lean",
+        "line": 53
+      },
+      {
+        "name": "QouInfraDischargesGoncharovZeta5",
+        "file": "folio/quantum-observable-universe/lean/QOU/Observations/QouInfraDischargesGoncharovZeta5.lean",
+        "line": 90
+      },
+      {
+        "name": "QouPNeqNp",
+        "file": "folio/quantum-observable-universe/lean/QOU/InformationTheory/QouPNeqNp.lean",
+        "line": 85
+      },
+      {
+        "name": "QSchurYLambdaClosedFormClaim",
+        "file": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/QSchurYLambdaClosedForm.lean",
+        "line": 182
+      },
+      {
+        "name": "QuantumAPolynomial",
+        "file": "folio/quantum-observable-universe/stochastic-mechanics/phi-q-aj-machinery-identification.lean",
+        "line": 167
+      },
+      {
+        "name": "QuantumHilbertVertex",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/OneSidedVertexNormalisation.lean",
+        "line": 149
+      },
+      {
+        "name": "QuantumLanglandsDual",
+        "file": "folio/quantum-observable-universe/lean/QOU/Core/QuantumLanglandsDual.lean",
+        "line": 68
+      },
+      {
+        "name": "QuartetCellTerm",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetK4Share.lean",
+        "line": 118
+      },
+      {
+        "name": "RealisationVolumeCompatibility",
+        "file": "folio/quantum-observable-universe/lean/QOU/MassTheory/RealisationVolumeCompatibility.lean",
+        "line": 50
+      },
+      {
+        "name": "ReebLinkingCWF",
+        "file": "folio/quantum-observable-universe/mass-archimedean-realisation/reeb-linking-cwf-normalization.lean",
+        "line": 47
+      },
+      {
+        "name": "RegularityBreakdown",
+        "file": "folio/quantum-observable-universe/fluid-dynamics/regularity-breakdown.lean",
+        "line": 56
+      },
+      {
+        "name": "RegularityBreakdown",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/ConditionalClasses.lean",
+        "line": 302
+      },
+      {
+        "name": "ReverseLimitQToInfinity",
+        "file": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/TypeA.lean",
+        "line": 190
+      },
+      {
+        "name": "RuledTraceDeuteronBond",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/NuclearBindingConjectures.lean",
+        "line": 267
+      },
+      {
+        "name": "SaturatedShellConjecture",
+        "file": "folio/quantum-observable-universe/mass-endomorphism/categorical-neutrality-saturated-shells.lean",
+        "line": 87
+      },
+      {
+        "name": "SDeformedVolumeChannel",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/PhiBSArgumentIdentification.lean",
+        "line": 103
+      },
+      {
+        "name": "SDPDegeneracyDetectsMetallic",
+        "file": "folio/quantum-observable-universe/lean/QOU/BringsSurface/MetallicLPIdentities.lean",
+        "line": 276
+      },
+      {
+        "name": "SDPSlaterUniqueness",
+        "file": "folio/quantum-observable-universe/lean/CompactQuantumMetrics/SDPRealUniqueness.lean",
+        "line": 335
+      },
+      {
+        "name": "SecondCrossingInvariant",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/SecondCrossingInvariant.lean",
+        "line": 182
+      },
+      {
+        "name": "SeifertIsGramJacobian",
+        "file": "folio/quantum-observable-universe/lean/QOU/Observations/ConditionalRowConjectures.lean",
+        "line": 26
+      },
+      {
+        "name": "SharedClusterOctupoleAlphaAndSpinProjectedBetaClass",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/SharedClusterOctupoleAlphaAndSpinProjectedBeta.lean",
+        "line": 326
+      },
+      {
+        "name": "SharedGWithinLargeNcBand",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/NucleonMagneticMoment.lean",
+        "line": 213
+      },
+      {
+        "name": "SharedSpinIsospinElement",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/NucleonMagneticMoment.lean",
+        "line": 132
+      },
+      {
+        "name": "ShellClosureNFTermCount",
+        "file": "folio/quantum-observable-universe/lean/QOU/Observations/ShellClosureNfTermCount.lean",
+        "line": 384
+      },
+      {
+        "name": "ShellClosureNFTermCount",
+        "file": "folio/quantum-observable-universe/molecular-construction/shell-closure-nf-term-count.lean",
+        "line": 367
+      },
+      {
+        "name": "ShellSpaceIsSelfSquare",
+        "file": "folio/quantum-observable-universe/molecular-construction/shell-space-is-self-square.lean",
+        "line": 102
+      },
+      {
+        "name": "ShellTerm",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/FoldedYukawaShellTerm.lean",
+        "line": 48
+      },
+      {
+        "name": "ShellThreadingEnergy",
+        "file": "folio/quantum-observable-universe/observations/shell-threading-conjecture.lean",
+        "line": 39
+      },
+      {
+        "name": "SingleVolumeIrrational",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence.lean",
+        "line": 388
+      },
+      {
+        "name": "SingleVolumeIrrationality",
+        "file": "folio/quantum-observable-universe/lean/QOU/MassTheory/SingleVolumeIrrationality.lean",
+        "line": 26
+      },
+      {
+        "name": "SitePackedCharge",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombSiteSum.lean",
+        "line": 72
+      },
+      {
+        "name": "SpectralSequenceH3Explicit",
+        "file": "folio/quantum-observable-universe/lean/BraidKnotOctonion/spectral_sequence_h3_explicit.lean",
+        "line": 57
+      },
+      {
+        "name": "SpinFromSo3Fiber",
+        "file": "folio/quantum-observable-universe/nuclear-interactions/spin-from-so3-fiber.lean",
+        "line": 128
+      },
+      {
+        "name": "SpinReadingPShellPair",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/SpinReadingSWaveIsospin.lean",
+        "line": 95
+      },
+      {
+        "name": "SpinSpaceTensorCoupling",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/ExchangeSignFromTensor.lean",
+        "line": 109
+      },
+      {
+        "name": "StageCSigma3Lift",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/StageCSigma3LiftObligation.lean",
+        "line": 109
+      },
+      {
+        "name": "StandardModelTruncation",
+        "file": "folio/quantum-observable-universe/appendix-standard-model/sm-gauge-truncation.lean",
+        "line": 44
+      },
+      {
+        "name": "StarHomogenizedBinding",
+        "file": "folio/quantum-observable-universe/fluid-dynamics/star-homogenized-one-cell-kinetic-binding.lean",
+        "line": 32
+      },
+      {
+        "name": "StrongChargeSymmetryK3",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
+        "line": 1593
+      },
+      {
+        "name": "SurfaceSymmetrySkinAndAlphaQuartetPremises",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/SurfaceSymmetrySkinAndAlphaQuartet.lean",
+        "line": 320
+      },
+      {
+        "name": "SurrealLimitTransfer",
+        "file": "folio/quantum-observable-universe/lean/QOU/Observations/SurrealLimitTransfer.lean",
+        "line": 75
+      },
+      {
+        "name": "SymbolIsWeightSystem",
+        "file": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/Vassiliev/MilnorVassilievBridge.lean",
+        "line": 60
+      },
+      {
+        "name": "SymmetricBlockVertex",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/GibbsVertexState.lean",
+        "line": 303
+      },
+      {
+        "name": "Term7ShellCorrectionClass",
+        "file": "folio/quantum-observable-universe/lean/QOU/MassTheory/MassTowerOpenProblemsClasses.lean",
+        "line": 64
+      },
+      {
+        "name": "TFromTraceCyclicity",
+        "file": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/TFromTraceCyclicity.lean",
+        "line": 104
+      },
+      {
+        "name": "ThreePlusOneLinesPremise",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/CkmCyclicSelectionRuleTexture.lean",
+        "line": 469
+      },
+      {
+        "name": "ThreeStrandPortCap",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/ProductionBindingHypotheses.lean",
+        "line": 41
+      },
+      {
+        "name": "TowerDepthNinetyConjecture",
+        "file": "folio/quantum-observable-universe/observations/n-v-tower-depth-ninety.lean",
+        "line": 26
+      },
+      {
+        "name": "TrackCReducedAxiom",
+        "file": "folio/quantum-observable-universe/stochastic-mechanics/markov-closure-map-axiomatic.lean",
+        "line": 75
+      },
+      {
+        "name": "TwistGroundState",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/IsospinGroundBlock.lean",
+        "line": 173
+      },
+      {
+        "name": "TwoDoubletLegs",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/GibbsVertexState.lean",
+        "line": 238
+      },
+      {
+        "name": "TypedGarsideLeadingTerm",
+        "file": "folio/quantum-observable-universe/nuclear-interactions/typed-garside-element.lean",
+        "line": 60
+      },
+      {
+        "name": "UnifiedGaugeFixedPointHomologyClass",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/BringSchwingerNormalizationDerivationReal.lean",
+        "line": 77
+      },
+      {
+        "name": "UnifiedTopologicalAtlasWeldClass",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/UnifiedTopologicalAtlasWeld.lean",
+        "line": 424
+      },
+      {
+        "name": "UniformSphereFccCharge",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/NuclearBindingConjectures.lean",
+        "line": 212
+      },
+      {
+        "name": "VacuumEpsilon'",
+        "file": "folio/quantum-observable-universe/lean/QOU/Observations/Conjectures.lean",
+        "line": 104
+      },
+      {
+        "name": "VertexIsExceptionalDivisor",
+        "file": "folio/quantum-observable-universe/braids-and-knots/vertex-is-exceptional-divisor.lean",
+        "line": 80
+      },
+      {
+        "name": "VertexOnExtremalLegs",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/GibbsVertexState.lean",
+        "line": 205
+      },
+      {
+        "name": "VolumeConjecture",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/Kashaev.lean",
+        "line": 77
+      },
+      {
+        "name": "WatsonFccThomsonBlobCoulombClass",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean",
+        "line": 571
+      },
+      {
+        "name": "WeinbergAngleCategorical",
+        "file": "folio/quantum-observable-universe/mass-archimedean-realisation/categorical-higgs-mechanism.lean",
+        "line": 135
+      },
+      {
+        "name": "WeinbergAngleCategorical",
+        "file": "folio/quantum-observable-universe/nuclear-interactions/weinberg-angle-categorical.lean",
+        "line": 132
+      },
+      {
+        "name": "WeylLevelLaw",
+        "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/WeylLevelLaw.lean",
+        "line": 40
+      },
+      {
+        "name": "WhippleRotationIntertwining",
+        "file": "folio/quantum-observable-universe/mass-endomorphism/whipple-rotation-intertwining.lean",
+        "line": 44
+      },
+      {
+        "name": "WignerSU4FromSpinIsospin",
+        "file": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/WignerSU4FromSpinIsospin.lean",
+        "line": 148
+      },
+      {
+        "name": "WZCarrierFibreSurfaceMass",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/CarrierFibreSurfaceMassRatio.lean",
+        "line": 94
+      },
+      {
+        "name": "YekutieliSurfaceToBoundary",
+        "file": "folio/quantum-observable-universe/lean/QOU/Core/Braid/StokesBoundary.lean",
+        "line": 135
+      },
+      {
+        "name": "ZeqNRhoCorrection",
+        "file": "folio/quantum-observable-universe/lean/BraidKnotOctonion/ZeqNRhoCorrection.lean",
+        "line": 80
+      },
+      {
+        "name": "ZHabiroConvergenceClass",
+        "file": "folio/quantum-observable-universe/lean/QOU/MassTheory/MassTowerOpenProblemsClasses.lean",
+        "line": 202
+      },
+      {
+        "name": "ZRecursionCoeffs",
+        "file": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/QBetaPerBlockChiClosedForms.lean",
+        "line": 409
+      },
+      {
+        "name": "ZRecursionCoeffs",
+        "file": "folio/quantum-observable-universe/mass-endomorphism/qbeta-per-block-chi-closed-forms.lean",
+        "line": 499
+      },
+      {
+        "name": "ZRecursionCoeffs",
+        "file": "folio/quantum-observable-universe/mass-habiro-plancherel/qbeta-z-recursion-to-ck-recursion-bridge.lean",
+        "line": 38
+      },
+      {
+        "name": "ZToCkMappingClass",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/MarkovZToCkMapping.lean",
+        "line": 53
+      }
+    ],
+    "dependent": [
+      {
+        "name": "Cl3Zeta5GeometricRealization",
+        "file": "folio/quantum-observable-universe/lean/BraidKnotOctonion/Cl3Zeta5GeometricRealization.lean",
+        "line": 47,
+        "dependsOn": [
+          "BringTrilogDepth3Witness"
+        ]
+      },
+      {
+        "name": "CFromColorFlavorSwap",
+        "file": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/CFromColorFlavorSwap.lean",
+        "line": 109,
+        "dependsOn": [
+          "InterNucleonChannelColorTube"
+        ]
+      },
+      {
+        "name": "CrystalRMatrixSubLemma",
+        "file": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/CrystalRMatrixSubLemma.lean",
+        "line": 94,
+        "dependsOn": [
+          "CrystalGraphRealization"
+        ]
+      },
+      {
+        "name": "WenzlAOperator",
+        "file": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/OperatorValuedCombiner.lean",
+        "line": 62,
+        "dependsOn": [
+          "CrystalGraphRealization"
+        ]
+      },
+      {
+        "name": "DeformedLevelPairingShellOnPremises",
+        "file": "folio/quantum-observable-universe/lean/QOU/Nuclear/DeformedLevelPairingShell.lean",
+        "line": 359,
+        "dependsOn": [
+          "DeformedLevelPairingShell"
+        ]
+      },
+      {
+        "name": "PhysicsSmInfraredCompleteAgainstQou",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/StandardModelCompletenessAndObstructions.lean",
+        "line": 759,
+        "dependsOn": [
+          "PhysicsSmCompletenessAgainstQouQuestion"
+        ]
+      },
+      {
+        "name": "PhysicsSmInfraredIncompleteAgainstQou",
+        "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/StandardModelCompletenessAndObstructions.lean",
+        "line": 771,
+        "dependsOn": [
+          "PhysicsSmCompletenessAgainstQouQuestion"
+        ]
+      },
+      {
+        "name": "CategoricalHiggsMechanism",
+        "file": "folio/quantum-observable-universe/mass-archimedean-realisation/categorical-higgs-mechanism.lean",
+        "line": 181,
+        "dependsOn": [
+          "WeinbergAngleCategorical"
+        ]
+      },
+      {
+        "name": "WKBGreensFunction",
+        "file": "folio/quantum-observable-universe/mass-archimedean-realisation/phi-q-wkb-greens-function.lean",
+        "line": 99,
+        "dependsOn": [
+          "ArchimedeanLimit"
+        ]
+      },
+      {
+        "name": "HabiroMotivicCoherenceHypothesis",
+        "file": "folio/quantum-observable-universe/mass-endomorphism/qou-motivic-galois-instance.lean",
+        "line": 91,
+        "dependsOn": [
+          "MotivicBaseRing"
+        ]
+      },
+      {
+        "name": "CemeteryGroupRigidity",
+        "file": "folio/quantum-observable-universe/predicted-spectra/tilting-module-rigidity.lean",
+        "line": 22,
+        "dependsOn": [
+          "CrystalGraphRealization"
+        ]
+      },
+      {
+        "name": "PhiQRegulator",
+        "file": "folio/quantum-observable-universe/stochastic-mechanics/phi-q-aj-machinery-identification.lean",
+        "line": 186,
+        "dependsOn": [
+          "QuantumAPolynomial"
+        ]
+      },
+      {
+        "name": "Li2QRegulator",
+        "file": "folio/quantum-observable-universe/stochastic-mechanics/phi-q-aj-machinery-identification.lean",
+        "line": 200,
+        "dependsOn": [
+          "QuantumAPolynomial"
+        ]
+      }
+    ]
+  },
+  "flagged": {
+    "folio/quantum-observable-universe/appendix-formalisation-notes/mass-side-kernel-formalize-first-gates.lean": [
+      {
+        "line": 89,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "field-projection",
+        "snippet": "theorem mass_anchor_stable_forward",
+        "decl": "mass_anchor_stable_forward",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "type-matched projection (field name escapes CONCLUSION_FIELD; tracked, triage pending)",
+        "detail": "the projected field `hC.swing_within_tolerance` has a declared type character-identical to the conclusion \u2014 the theorem returns its own claim. Named outside `CONCLUSION_FIELD`, so the name gate misses it."
+      },
+      {
+        "line": 131,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "applied-field-projection",
+        "snippet": "theorem mass_q_one_shadow_forward",
+        "decl": "mass_q_one_shadow_forward",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "canonical \u00a73b placeholder projection (tracked; triage pending)"
+      },
+      {
+        "line": 171,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "field-projection",
+        "snippet": "theorem mass_direction_sanity_forward",
+        "decl": "mass_direction_sanity_forward",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "type-matched projection (field name escapes CONCLUSION_FIELD; tracked, triage pending)",
+        "detail": "the projected field `hC.magnitude_within_threshold` has a declared type character-identical to the conclusion \u2014 the theorem returns its own claim. Named outside `CONCLUSION_FIELD`, so the name gate misses it."
+      },
+      {
+        "line": 247,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "applied-field-projection",
+        "snippet": "theorem mass_side_kernel_implies_q_one_shadow",
+        "decl": "mass_side_kernel_implies_q_one_shadow",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "canonical \u00a73b placeholder projection (tracked; triage pending)"
+      }
+    ],
+    "folio/quantum-observable-universe/fluid-dynamics/vorticity-lower-bound.lean": [
+      {
+        "line": 85,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "tuple-projection",
+        "snippet": "def vorticity_lower_bound_conditional",
+        "decl": "vorticity_lower_bound_conditional",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "canonical \u00a73b placeholder projection (tracked; triage pending)"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/BMWBaxterization.lean": [
+      {
+        "line": 135,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "applied-tuple-projection",
+        "snippet": "private lemma nb {i j : Fin m} (hij : (i : \u2115) + 1 = j) : Nb z r r' \u03b4 (t i) (t j) (e i) (e j) :=",
+        "decl": "nb",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "canonical \u00a73b placeholder projection (tracked; triage pending)"
+      },
+      {
+        "line": 139,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "applied-tuple-projection",
+        "snippet": "private lemma nb' {i j : Fin m} (hij : (i : \u2115) + 1 = j) : Nb z r r' \u03b4 (t j) (t i) (e j) (e i) :=",
+        "decl": "nb'",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "canonical \u00a73b placeholder projection (tracked; triage pending)"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/LinkDiagram/Subdivide.lean": [
+      {
+        "line": 27,
+        "category": "proof-no-unused-hypothesis-rfl",
+        "pattern": "rfl-witness-with-unused-hypothesis",
+        "snippet": "lemma at'_mem (f : E \u00d7 E) {t : \u211d} (h0 : 0 \u2264 t) (h1 : t \u2264 1) : at' f t \u2208 segment \u211d f.1 f.2 :=",
+        "decl": "at'_mem",
+        "severity": "major",
+        "detail": "proof is `\u27e81 - t, t, by linarith, h0, by ring, rfl\u27e9`, which uses no hypothesis, yet the statement binds `h1` \u2014 absent from the conclusion, so the claim holds for every value of it"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Markov/Cut.lean": [
+      {
+        "line": 120,
+        "category": "proof-no-unused-hypothesis-rfl",
+        "pattern": "rfl-witness-with-unused-hypothesis",
+        "snippet": "lemma mem_openSegment_of {s : \ud835\udd5c} (h0 : 0 < s) (h1 : s < 1) (a b : E) :",
+        "decl": "mem_openSegment_of",
+        "severity": "major",
+        "detail": "proof is `\u27e81 - s, s, by linarith, h0, by ring, rfl\u27e9`, which uses no hypothesis, yet the statement binds `h1` \u2014 absent from the conclusion, so the claim holds for every value of it"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Markov/Reduce.lean": [
+      {
+        "line": 62,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "tuple-projection",
+        "snippet": "lemma Throw.mem_bad (h : Throw L a b l L') : (a, b) \u2208 badSet L := \u27e8h.mem, h.bad\u27e9",
+        "decl": "Throw.mem_bad",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/SimplexBoundary.lean": [
+      {
+        "line": 45,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "tuple-projection",
+        "snippet": "lemma symm {h : E \u2243 F} (hh : IsPLHomeo \ud835\udd5c h) : IsPLHomeo \ud835\udd5c h.symm := \u27e8hh.isPL_symm, hh.isPL\u27e9",
+        "decl": "symm",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/ElectricalNetworks/ElectricalBraidTypeB.lean": [
+      {
+        "line": 45,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "tuple-projection",
+        "snippet": "theorem SquareZeroPair.symm {\u03c4 : R} {n f : A} (h : SquareZeroPair \u03c4 n f) : SquareZeroPair \u03c4 f n :=",
+        "decl": "SquareZeroPair.symm",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/KnotFactorFrobeniusPairing.lean": [
+      {
+        "line": 67,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "applied-field-projection",
+        "snippet": "theorem markov_trace_factors {K : Type*} [CommRing K] {A : Type*} [Ring A] [Algebra K A]",
+        "decl": "markov_trace_factors",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "canonical \u00a73b placeholder projection (tracked; triage pending)"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/SpechtSignCharacterisation.lean": [
+      {
+        "line": 206,
+        "category": "proof-no-trivial-true",
+        "pattern": "exists-true-tautology",
+        "snippet": "lemma exists_tableau {\u03bd : YoungDiagram} (_ : nOf \u03bd = n) : \u2203 _ : Tableau \u03bd, True :=",
+        "decl": "exists_tableau",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/MathlibExt/DGBimodule/HomLeft.lean": [
+      {
+        "line": 146,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "tuple-projection",
+        "snippet": "theorem mem_hlGr {m : \u2124} {k : G} {\u03c6 : C.X \u2192\u2097[R] Y.X} (h : IsMap C Y \u03c6 m k) : \u03c6 \u2208 hlGr C Y (m, k) := \u27e8h.left, h.deg\u27e9",
+        "decl": "mem_hlGr",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/MathlibExt/IntegralMobius.lean": [
+      {
+        "line": 31,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "@[ext] structure IntMob (n : \u2124) where",
+        "decl": "IntMob",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (a \u00b7 d, b \u00b7 c) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [IntMob]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/MathlibExt/KZHolonomy/BlockFourT.lean": [
+      {
+        "line": 47,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "tuple-projection",
+        "snippet": "theorem PairFourT.fourT {n : \u2115} {\u03a9 : Fin n \u2192 Fin n \u2192 R} (h : PairFourT \u03a9) : FourT \u03a9 :=",
+        "decl": "PairFourT.fourT",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/MathlibExt/LatticeOrbitArgument.lean": [
+      {
+        "line": 43,
+        "category": "proof-no-unused-hypothesis-rfl",
+        "pattern": "rfl-with-unused-hypothesis",
+        "snippet": "theorem smul_def (G : Subgroup ((Fin N \u2192 K) \u2243\u2097[K] (Fin N \u2192 K))) (g : G)",
+        "decl": "smul_def",
+        "severity": "major",
+        "detail": "proof is `rfl`, which uses no hypothesis, yet the statement binds `G` \u2014 absent from the conclusion, so the claim holds for every value of it"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/MathlibExt/LieCohomology/PairCount.lean": [
+      {
+        "line": 47,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "tuple-projection",
+        "snippet": "theorem IsPair.isSymmetricPair {K : LieSubalgebra R L} {P : Submodule R L} {M : Type*}",
+        "decl": "IsPair.isSymmetricPair",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/MathlibExt/LinearExtensionEquality.lean": [
+      {
+        "line": 363,
+        "category": "proof-no-trivial-type-mismatch",
+        "pattern": "theorem-returning-prop",
+        "snippet": "theorem printed_equality_fails :",
+        "decl": "printed_equality_fails",
+        "severity": "critical"
+      },
+      {
+        "line": 502,
+        "category": "proof-no-trivial-type-mismatch",
+        "pattern": "theorem-returning-prop",
+        "snippet": "theorem printed_descent_fails :",
+        "decl": "printed_descent_fails",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/MathlibExt/QuantumWeightIntertwiner.lean": [
+      {
+        "line": 48,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "tuple-projection",
+        "snippet": "lemma Iso.intertwines (e : \u03c1.Iso \u03c3) : Intertwines \u03c1 \u03c3 e.toEquiv.toLinearMap := \u27e8e.E, e.F, e.P\u27e9",
+        "decl": "Iso.intertwines",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/MathlibExt/RibbonScaledTwist.lean": [
+      {
+        "line": 74,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "applied-field-projection",
+        "snippet": "theorem ScalarGrading.dimR_eq (h : ScalarGrading C \u03c7) (X : C) :",
+        "decl": "ScalarGrading.dimR_eq",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "canonical \u00a73b placeholder projection (tracked; triage pending)"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/MathlibExt/SL2BinaryForms.lean": [
+      {
+        "line": 41,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "@[ext] structure SL2 (K : Type*) [CommRing K] where",
+        "decl": "SL2",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (a \u00b7 d, b \u00b7 c) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [SL2]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/MathlibExt/ThreeSymmetricTwistorUnique.lean": [
+      {
+        "line": 158,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "tuple-projection",
+        "snippet": "theorem words :",
+        "decl": "words",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/Braiding/Chain.lean": [
+      {
+        "line": 60,
+        "category": "proof-no-trivial-true",
+        "pattern": "exists-true-tautology",
+        "snippet": "theorem exists_throw (L : PolygonalLink \u211d R3) (m : Fin L.k) {\u03c3 : \u211d} (h\u03c3 : \u03c3 = 1 \u2228 \u03c3 = -1)",
+        "decl": "exists_throw",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/GapA4MuonBranching.lean": [
+      {
+        "line": 37,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "structure GapA4MuonMass (q0 : \u211d) where",
+        "decl": "GapA4MuonMass",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (topological_mass \u00b7 wedderburn_correction) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [GapA4MuonMass]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/LevelSufficiency.lean": [
+      {
+        "line": 112,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "field-projection",
+        "snippet": "def LevelSufficiency",
+        "decl": "LevelSufficiency",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/MuPCarrierOrderWindow.lean": [
+      {
+        "line": 68,
+        "category": "proof-no-unused-hypothesis-rfl",
+        "pattern": "rfl-with-underscored-hypothesis",
+        "snippet": "theorem hbarGen_eq_hbarQ (q : \u211d) (_hq : q \u2260 0) :",
+        "decl": "hbarGen_eq_hbarQ",
+        "severity": "major",
+        "detail": "proof is `by\n  simp only [MuPCarrier.hbarQ, Ring.inverse_eq_inv']\n  rfl`, which uses no hypothesis, yet the statement binds `_hq` \u2014 absent from the conclusion, so the claim holds for every value of it"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/RationalAssociator/DrinfeldKohno.lean": [
+      {
+        "line": 63,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "tuple-projection",
+        "snippet": "theorem d4 : DK3 t12 t13 t23 := \u27e8h.n12_3, h.n13_2, h.n23_1\u27e9",
+        "decl": "d4",
+        "severity": "critical"
+      },
+      {
+        "line": 66,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "tuple-projection",
+        "snippet": "theorem d0 : DK3 t23 t24 t34 := \u27e8h.n23_4, h.n24_3, h.n34_2\u27e9",
+        "decl": "d0",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/S5SO3FiberAction.lean": [
+      {
+        "line": 856,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "class A4BettiTraceFactorization where",
+        "decl": "A4BettiTraceFactorization",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (raw_structural_scale \u00b7 betti_sum) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [A4BettiTraceFactorization]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/Term6BindingDensity.lean": [
+      {
+        "line": 67,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "class Term6BindingDensity where",
+        "decl": "Term6BindingDensity",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (T_6 \u00b7 alpha) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [Term6BindingDensity]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/VacuumRingCupHilbert.lean": [
+      {
+        "line": 46,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "tuple-projection",
+        "snippet": "theorem CupHilbert.toFibreRanks {n : \u2124} {a : \u2115 \u2192 \u2124} (h : CupHilbert n a) : FibreRanks n a :=",
+        "decl": "CupHilbert.toFibreRanks",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/mobius_energy.lean": [
+      {
+        "line": 19,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "class MobiusEnergyContext extends QOU.Shared.MarkovTraceContext where",
+        "decl": "MobiusEnergyContext",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (E_class \u00b7 c_topo) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [MobiusEnergyContext]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Confinement/nucleon_ordering_factorization.lean": [
+      {
+        "line": 269,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "structure H3WedderburnMarkovModel (\u03b1 : Type*) (R : Type*) [CommRing R] where",
+        "decl": "H3WedderburnMarkovModel",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (z \u00b7 a_std) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [H3WedderburnMarkovModel]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Core/Instanton.lean": [
+      {
+        "line": 209,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "field-projection",
+        "snippet": "theorem categorical_dq_squared_nonvanishing {C : Type u}",
+        "decl": "categorical_dq_squared_nonvanishing",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "type-matched projection (field name escapes CONCLUSION_FIELD; tracked, triage pending)",
+        "detail": "the projected field `h.nonvanishing` has a declared type character-identical to the conclusion \u2014 the theorem returns its own claim. Named outside `CONCLUSION_FIELD`, so the name gate misses it."
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Core/LayeredGluing/FoldedEdges.lean": [
+      {
+        "line": 87,
+        "category": "proof-no-trivial-type-mismatch",
+        "pattern": "theorem-returning-prop",
+        "snippet": "theorem nameOf_fold_top {\u03b1 : Type*} (L : Bool) (g : Slope \u2192 Fin 2 \u2192 \u03b1) (f : Fin 2 \u2192 \u03b1) (c : Fin 2) {k l : Fin 4} (hkl : k \u2260 l) (hk : isTop k = true) :",
+        "decl": "nameOf_fold_top",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Core/N18N32KmsModularPositivityBridge.lean": [
+      {
+        "line": 837,
+        "category": "proof-claims-unencoded",
+        "pattern": "prop-field-self-discharged",
+        "snippet": "structure N18N32KmsModularPositivityPremise (R : Type*) [CommRing R] [LinearOrder R]",
+        "decl": "N18N32KmsModularPositivityPremise",
+        "severity": "major",
+        "detail": "`Prop`-universe field(s) whose only consumer asserts them and nothing else (adopt_kms_passivity_and_verma_readout + h_n18_adopted, adopt_n32_opposite_algebra_chiral_orientation + h_n32_adopted) \u2014 the instance chooses the proposition, so `\u27e8True, True.intro\u27e9` inhabits the pair and any [N18N32KmsModularPositivityPremise]-conditional result is unconditional. Encode the real proposition as the field's type, or demote per \u00a73b-tax"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Core/UpstreamSubstrateBridge.lean": [
+      {
+        "line": 167,
+        "category": "proof-no-trivial-true",
+        "pattern": "exists-true-tautology",
+        "snippet": "theorem wedderburn_iso_n2_to_n6 (R : Type u) [CommRing R]",
+        "decl": "wedderburn_iso_n2_to_n6",
+        "severity": "critical"
+      },
+      {
+        "line": 340,
+        "category": "proof-no-trivial-true",
+        "pattern": "exists-true-tautology",
+        "snippet": "theorem wedderburn_n4_to_n8_discharged (R : Type u) [CommRing R]",
+        "decl": "wedderburn_n4_to_n8_discharged",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Core/WenzlBridgeConcrete.lean": [
+      {
+        "line": 1552,
+        "category": "proof-no-trivial-true",
+        "pattern": "exists-true-tautology",
+        "snippet": "theorem cohort_rsk_witnesses_complete :",
+        "decl": "cohort_rsk_witnesses_complete",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/EightfoldWay/CoulombAsymmetryQIntegersZeqNRhoAndCurvatureRank.lean": [
+      {
+        "line": 623,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "structure ZeqNRhoAnomalyModel (R : Type*) [CommRing R] where",
+        "decl": "ZeqNRhoAnomalyModel",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (m_e \u00b7 vol_factor) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [ZeqNRhoAnomalyModel]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/LiftingDescent/MassGap.lean": [
+      {
+        "line": 325,
+        "category": "proof-no-unused-hypothesis-rfl",
+        "pattern": "rfl-witness-with-underscored-hypothesis",
+        "snippet": "theorem yangMillsMassGap_construction (q : \u211d) (_ : 1 < q)",
+        "decl": "yangMillsMassGap_construction",
+        "severity": "major",
+        "detail": "proof is `\u27e8HasYangMillsMassGap.toYangMillsMassGap q tm, rfl, rfl\u27e9`, which uses no hypothesis, yet the statement binds `_` \u2014 absent from the conclusion, so the claim holds for every value of it"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/MassTheory/Archimedean.lean": [
+      {
+        "line": 47,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "applied-field-projection",
+        "snippet": "theorem descartes",
+        "decl": "descartes",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "canonical \u00a73b placeholder projection (tracked; triage pending)"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/MassTheory/HabiroPochhammerMuonGapAndYeBridge.lean": [
+      {
+        "line": 403,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "structure HabiroPochhammerMuonAndYeOpenPremises",
+        "decl": "HabiroPochhammerMuonAndYeOpenPremises",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (p1Inf \u00b7 iDelta00) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [HabiroPochhammerMuonAndYeOpenPremises]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/MassTheory/metallic_character_knot.lean": [
+      {
+        "line": 49,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "applied-field-projection",
+        "snippet": "theorem metallic_character_knot",
+        "decl": "metallic_character_knot",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "canonical \u00a73b placeholder projection (tracked; triage pending)"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/MassTheory/noble_gas_characterization.lean": [
+      {
+        "line": 61,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "applied-field-projection",
+        "snippet": "theorem noble_gas_characterization [a : AtomLike] (h_stable : a.stable) :",
+        "decl": "noble_gas_characterization",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "canonical \u00a73b placeholder projection (tracked; triage pending)"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/ConstantField/QuotientTensor.lean": [
+      {
+        "line": 49,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "applied-field-projection",
+        "snippet": "theorem quotEquiv_mk (h : IsBaseChange K f) (W : Submodule k V) (v : V) :",
+        "decl": "quotEquiv_mk",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "canonical \u00a73b placeholder projection (tracked; triage pending)"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/AlphaQuartetPauliWignerSaturation.lean": [
+      {
+        "line": 426,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "class AlphaQuartetPauliWignerSaturationHypothesis (R : Type*) [CommRing R] where",
+        "decl": "AlphaQuartetPauliWignerSaturationHypothesis",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (phi2Wenzl \u00b7 mFace) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [AlphaQuartetPauliWignerSaturationHypothesis]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/ColorTubeExtensiveChannelAndSpectralPairWeight.lean": [
+      {
+        "line": 320,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "tuple-projection",
+        "snippet": "theorem octahedralCellTerm_of_colorTube {K \u03b9 : Type*}",
+        "decl": "octahedralCellTerm_of_colorTube",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/DeuteronAndHallPostThreeBody.lean": [
+      {
+        "line": 518,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "class DeuteronAndHallPostThreeBodyClass (R : Type*) [CommRing R] where",
+        "decl": "DeuteronAndHallPostThreeBodyClass",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (g_A \u00b7 m_pi) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [DeuteronAndHallPostThreeBodyClass]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/InnerRadiativeBoxAndAtomicBetaShift.lean": [
+      {
+        "line": 621,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "class InnerGammaWRadiativeBoxAndAtomicShiftClass (R : Type*) [CommRing R] where",
+        "decl": "InnerGammaWRadiativeBoxAndAtomicShiftClass",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (alphaV \u00b7 me, mp \u00b7 pi3HbarLn2) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [InnerGammaWRadiativeBoxAndAtomicShiftClass]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/LetterSumBlindness.lean": [
+      {
+        "line": 135,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "field-projection",
+        "snippet": "theorem crossingCount_perm_blind {\u03b1 : Type*} {l l' : List \u03b1} (h : l.Perm l') :",
+        "decl": "crossingCount_perm_blind",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/N43RmfKenyonReebSpinOrbitBridge.lean": [
+      {
+        "line": 817,
+        "category": "proof-claims-unencoded",
+        "pattern": "prop-universe-field",
+        "snippet": "structure N43ContinuumSpinOrbitClosurePremise (R : Type*) [CommRing R] [LinearOrder R]",
+        "decl": "N43ContinuumSpinOrbitClosurePremise",
+        "severity": "major",
+        "detail": "field(s) typed with the universe `Prop` rather than a proposition, and consumed by no sibling field (simplicialNilssonHamiltonianLift, transverseCrossingContinuumExplanation) \u2014 the instance chooses the proposition, so `\u27e8True\u27e9` inhabits the carrier and any [N43ContinuumSpinOrbitClosurePremise]-conditional result is unconditional. Encode the real property as the field type, consume it in a sibling, or demote per \u00a73b-tax"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/N47N44NuclearEosCausalityAndSkinBridge.lean": [
+      {
+        "line": 449,
+        "category": "proof-claims-unencoded",
+        "pattern": "prop-field-self-discharged",
+        "snippet": "structure N47NuclearEosContinuumPremise (R : Type*) [CommRing R] [LinearOrder R]",
+        "decl": "N47NuclearEosContinuumPremise",
+        "severity": "major",
+        "detail": "`Prop`-universe field(s) whose only consumer asserts them and nothing else (adopt_n47_fcc_to_rmf_continuum_bridge + h_n47_adopted, adopt_droplet_to_finite_nucleus_rhb_skin_map + h_rhb_adopted) \u2014 the instance chooses the proposition, so `\u27e8True, True.intro\u27e9` inhabits the pair and any [N47NuclearEosContinuumPremise]-conditional result is unconditional. Encode the real proposition as the field's type, or demote per \u00a73b-tax"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/ProtonBorromeanAssembly.lean": [
+      {
+        "line": 46,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "class ProtonBorromeanAssembly (R : Type*) [CommRing R] where",
+        "decl": "ProtonBorromeanAssembly",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (mMu \u00b7 fBor) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [ProtonBorromeanAssembly]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/RuledBondShareTrace.lean": [
+      {
+        "line": 40,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "tuple-projection",
+        "snippet": "theorem closedEdgeCarriesTurnback_of_ruling (tr : A \u2192 R) (q : R) (\u03c3 : A) (s : R)",
+        "decl": "closedEdgeCarriesTurnback_of_ruling",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Nuclear/TritonAxialMecAndRow2BondEnergy.lean": [
+      {
+        "line": 572,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "class TritonAxialMecAndZeroFitLvapClass (R : Type*) [CommRing R] where",
+        "decl": "TritonAxialMecAndZeroFitLvapClass",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (eRy \u00b7 cNum) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [TritonAxialMecAndZeroFitLvapClass]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Observations/ClassicalLimitStpart.lean": [
+      {
+        "line": 66,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "applied-field-projection",
+        "snippet": "theorem classical_limit_eq_stpart [inst : ClassicalLimitStpart]",
+        "decl": "classical_limit_eq_stpart",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "canonical \u00a73b placeholder projection (tracked; triage pending)"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Observations/ColouredLadderTwist.lean": [
+      {
+        "line": 49,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "structure TwistDecomposition (K : Type*) [CommRing K] (\u03b9 : Type*) [Fintype \u03b9] where",
+        "decl": "TwistDecomposition",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (a \u00b7 r) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [TwistDecomposition]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Observations/QBirchSwinnertonDyer.lean": [
+      {
+        "line": 45,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "class QBirchSwinnertonDyer (R : Type*) [CommRing R] where",
+        "decl": "QBirchSwinnertonDyer",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (shaOrder \u00b7 tamagawaProd) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [QBirchSwinnertonDyer]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/StandardModel/BrunnianClusterZeroPointAndConformalHodgeAreaCancellation.lean": [
+      {
+        "line": 320,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "structure DodziukPatodiDoubleScaledBridgePremise (R : Type*) [CommRing R] where",
+        "decl": "DodziukPatodiDoubleScaledBridgePremise",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (areaSigma \u00b7 wAvg) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [DodziukPatodiDoubleScaledBridgePremise]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/StandardModel/F10OctantLeptogenesisSymmetryBridge.lean": [
+      {
+        "line": 420,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "structure F10OctantLeptogenesisPremise (R : Type*) [CommRing R] [LinearOrder R]",
+        "decl": "F10OctantLeptogenesisPremise",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (r2 \u00b7 r3, x2 \u00b7 y2, x3 \u00b7 y3) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [F10OctantLeptogenesisPremise]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/StandardModel/F11PremiseBBarEvenYukawaBridge.lean": [
+      {
+        "line": 577,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "structure F11PremiseBCStarAdjointReadingPremise",
+        "decl": "F11PremiseBCStarAdjointReadingPremise",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (yb \u00b7 yb', ytau \u00b7 ytau', ys \u00b7 ys', ymu \u00b7 ymu', yd \u00b7 yd', ye \u00b7 ye') \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [F11PremiseBCStarAdjointReadingPremise]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/StandardModel/F18FcncMesonMixingAndLfvSuppressionBridge.lean": [
+      {
+        "line": 423,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "structure F18FcncMesonMixingLfvPremise",
+        "decl": "F18FcncMesonMixingLfvPremise",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (v \u00b7 ynu) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [F18FcncMesonMixingLfvPremise]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/StandardModel/F18N63HeavyDoubletDecouplingAndPalatiniXiBridge.lean": [
+      {
+        "line": 559,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "structure F18N63H2PalatiniXiPremise",
+        "decl": "F18N63H2PalatiniXiPremise",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (xic \u00b7 phi) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [F18N63H2PalatiniXiPremise]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/StandardModel/F18NonCircularFlatEftSelectionBridge.lean": [
+      {
+        "line": 568,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "structure F18NonCircularFlatEftPremise",
+        "decl": "F18NonCircularFlatEftPremise",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (v \u00b7 ynu) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [F18NonCircularFlatEftPremise]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/StandardModel/F3F6NeutrinoMassScaleTriadBridge.lean": [
+      {
+        "line": 479,
+        "category": "proof-claims-unencoded",
+        "pattern": "prop-field-self-discharged",
+        "snippet": "structure F3F6NeutrinoAbsoluteMassPremise (R : Type*) [CommRing R] [LinearOrder R]",
+        "decl": "F3F6NeutrinoAbsoluteMassPremise",
+        "severity": "major",
+        "detail": "`Prop`-universe field(s) whose only consumer asserts them and nothing else (adopt_f6_d5_yukawa_matching_to_m3 + h_f6_adopted, adopt_majorana_phases_and_lightest_mass + h_maj_adopted, adopt_normal_ordering_from_substrate + h_no_adopted) \u2014 the instance chooses the proposition, so `\u27e8True, True.intro\u27e9` inhabits the pair and any [F3F6NeutrinoAbsoluteMassPremise]-conditional result is unconditional. Encode the real proposition as the field's type, or demote per \u00a73b-tax"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/StandardModel/F7N70TwoLoopDeltaAndSelbergContactBridge.lean": [
+      {
+        "line": 1566,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "structure F7N70TwoLoopDeltaContactPremise (R : Type*) [CommRing R] where",
+        "decl": "F7N70TwoLoopDeltaContactPremise",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (Z_m1 \u00b7 F_m1) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [F7N70TwoLoopDeltaContactPremise]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/StandardModel/FeynmanPathIntegrals.lean": [
+      {
+        "line": 185,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "structure FeynmanCategoricalTrace where",
+        "decl": "FeynmanCategoricalTrace",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (markovWeight \u00b7 partialTrace) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [FeynmanCategoricalTrace]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/StandardModel/GaugeYukawaFourFermionClosureBridge.lean": [
+      {
+        "line": 279,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "structure FourFermionGaugeYukawaPremise (R : Type*) [CommRing R] where",
+        "decl": "FourFermionGaugeYukawaPremise",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (h02 \u00b7 Rb_4c, Kt \u00b7 Rt, Cb \u00b7 Rb_ir) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [FourFermionGaugeYukawaPremise]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/StandardModel/N20NonCircularLevelAlgebraBridge.lean": [
+      {
+        "line": 560,
+        "category": "proof-claims-unencoded",
+        "pattern": "docstring-claims-gap",
+        "snippet": "structure N20SlotLevelAlgebraPremise where",
+        "decl": "N20SlotLevelAlgebraPremise",
+        "severity": "major",
+        "detail": "doc enumerates 2 properties (Route 1:, Route 2:); only 1 encoded as Prop field(s)"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/StandardModel/OptionASevenObservableUnifiedClosureBridge.lean": [
+      {
+        "line": 449,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "structure OptionASevenObservablePremise",
+        "decl": "OptionASevenObservablePremise",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (rQed \u00b7 rTau, sqrt2 \u00b7 rhoB, MR \u00b7 c5) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [OptionASevenObservablePremise]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/StandardModel/YeLRTwoLoopAndYbYtOriginBridge.lean": [
+      {
+        "line": 298,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "structure ColorTripletExcessBidoubletPremise (R : Type*) [CommRing R] where",
+        "decl": "ColorTripletExcessBidoubletPremise",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (h02 \u00b7 y_t_mr, R_b_mr_to_4c \u00b7 R_tau_4c_to_mt, R_qed \u00b7 r_tau_koide) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [ColorTripletExcessBidoubletPremise]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      },
+      {
+        "line": 316,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "structure SurvivingLRUVScalePremise (R : Type*) [CommRing R] where",
+        "decl": "SurvivingLRUVScalePremise",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (y_tau_uv \u00b7 R_lr_sm_down) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [SurvivingLRUVScalePremise]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/StandardModel/YeTauPatiSalamAndUVRGEBridge.lean": [
+      {
+        "line": 363,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "structure PatiSalamDownUpRatioPremise (R : Type*) [CommRing R] where",
+        "decl": "PatiSalamDownUpRatioPremise",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (y_t_uv \u00b7 rho_bt) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [PatiSalamDownUpRatioPremise]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      },
+      {
+        "line": 374,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "structure UVTauBoundaryScalePremise (R : Type*) [CommRing R] where",
+        "decl": "UVTauBoundaryScalePremise",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (y_tau_uv \u00b7 R_down, R_qed \u00b7 r_tau_koide) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [UVTauBoundaryScalePremise]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolume.lean": [
+      {
+        "line": 96,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "field-projection",
+        "snippet": "theorem saddle_eq_volume [h : VolumeConjecture41] :",
+        "decl": "saddle_eq_volume",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "type-matched projection (field name escapes CONCLUSION_FIELD; tracked, triage pending)",
+        "detail": "the projected field `h.limit_eq_vol` has a declared type character-identical to the conclusion \u2014 the theorem returns its own claim. Named outside `CONCLUSION_FIELD`, so the name gate misses it."
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/Zeta5ResidueMonodromyReal/Zeta5PowFive.lean": [
+      {
+        "line": 23,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "class Zeta5MonodromyContext where",
+        "decl": "Zeta5MonodromyContext",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (tr_M_beta \u00b7 Phi) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [Zeta5MonodromyContext]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/TorusSlices/SphMapIsUI.lean": [
+      {
+        "line": 22,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "applied-tuple-projection",
+        "snippet": "lemma SphMap.isUI {G : E3 \u2192 \u210d[\u211d]} {p : Fin 3 \u2192 \u2124} (h : SphMap G p) (x : E3) : IsUI (G x) := \u27e8h.im x, h.unit x\u27e9",
+        "decl": "SphMap.isUI",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "canonical \u00a73b placeholder projection (tracked; triage pending)"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/p1_nonlinear_uniqueness.lean": [
+      {
+        "line": 34,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "class P1NonlinearUniquenessContext where",
+        "decl": "P1NonlinearUniquenessContext",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (v_norm \u00b7 dv_norm, v_norm \u00b7 B_norm) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [P1NonlinearUniquenessContext]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/LiftingDescent/MultiplicativeIntegralCurvature/TsumNegTwoZetaTwoEqSurfaceOrderingShift.lean": [
+      {
+        "line": 28,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "field-projection",
+        "snippet": "theorem tsum_neg_two_zeta_two_eq_surfaceOrderingShift :",
+        "decl": "tsum_neg_two_zeta_two_eq_surfaceOrderingShift",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HyperbolicIsometryReflection.lean": [
+      {
+        "line": 88,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "applied-field-projection",
+        "snippet": "theorem dH_verticalReflection (x y : E) :",
+        "decl": "dH_verticalReflection",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "canonical \u00a73b placeholder projection (tracked; triage pending)"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ConvergentSeries/Eval.lean": [
+      {
+        "line": 17,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "field-projection",
+        "snippet": "theorem ev_eq {r : \u211d} {hr : 0 \u2264 r} {\u03ba : \u2102} (h\u03ba : \u2016\u03ba\u2016 \u2264 r) (p : Conv r hr) {a : \u2102} (h : HasSum (fun n => coeff n p.1 * \u03ba ^ n) a) : ev hr h\u03ba p = a :=",
+        "decl": "ev_eq",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/KhesinClosed/CurveRegularity/ClosedCurveReg.lean": [
+      {
+        "line": 27,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "tuple-projection",
+        "snippet": "lemma ClosedCurve.reg (h : ClosedCurve a \u03b7) : Reg a \u03b7 := \u27e8h.cont, h.ex\u27e9",
+        "decl": "ClosedCurve.reg",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/KhesinClosed/MixedLoops/GeodesicShortest.lean": [
+      {
+        "line": 29,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "applied-tuple-projection",
+        "snippet": "lemma geodesic_shortest [MeasurableSpace M] (hc : IsGeodesicSystem G c') (x y : M) :",
+        "decl": "geodesic_shortest",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "canonical \u00a73b placeholder projection (tracked; triage pending)"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/Polylog/ClausenHorn/ZetaRTwo.lean": [
+      {
+        "line": 27,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "field-projection",
+        "snippet": "theorem zetaR_two : zetaR 2 = \u03c0 ^ 2 / 6 := hasSum_zeta_two.tsum_eq",
+        "decl": "zetaR_two",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/EigenphaseCarrierVacuity.lean": [
+      {
+        "line": 104,
+        "category": "proof-claims-unencoded",
+        "pattern": "tautological-field",
+        "snippet": "class TransferMatrixEigenphase (q : \u211d) : Prop where",
+        "decl": "TransferMatrixEigenphase",
+        "severity": "major",
+        "detail": "every field is a tautology about the subject (symmetrized_character_in_unit_disc, cos_eigenphase_bar_invariant) \u2014 each holds for an arbitrary substitution, so the carrier is equivalent to True and any [TransferMatrixEigenphase]-conditional result is unconditional. Encode the real property, or demote per \u00a73b-tax"
+      }
+    ],
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/PhiBSArgumentIdentificationReal/ToExponentMatch.lean": [
+      {
+        "line": 21,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "tuple-projection",
+        "snippet": "theorem to_exponentMatch (zArg S : \u211d \u2192 \u211d) [h : SArgumentIdentification zArg S] :",
+        "decl": "to_exponentMatch",
+        "severity": "critical"
+      }
+    ],
+    "folio/quantum-observable-universe/lifting-and-descent/ccg-cosimplicial-identities.lean": [
+      {
+        "line": 49,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "tuple-projection",
+        "snippet": "def ccg_cosimplicial_identities",
+        "decl": "ccg_cosimplicial_identities",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "canonical \u00a73b placeholder projection (tracked; triage pending)"
+      }
+    ],
+    "folio/quantum-observable-universe/lifting-and-descent/ccg-crossed-module-structure.lean": [
+      {
+        "line": 43,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "applied-tuple-projection",
+        "snippet": "theorem ccg_crossed_module_structure",
+        "decl": "ccg_crossed_module_structure",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "canonical \u00a73b placeholder projection (tracked; triage pending)"
+      }
+    ],
+    "folio/quantum-observable-universe/mass-archimedean-realisation/crystal-basis-resolves-mass-tower-open-problems.lean": [
+      {
+        "line": 129,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "applied-tuple-projection",
+        "snippet": "theorem crystal_basis_reduction",
+        "decl": "crystal_basis_reduction",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "canonical \u00a73b placeholder projection (tracked; triage pending)"
+      }
+    ],
+    "folio/quantum-observable-universe/mass-habiro-plancherel/binding-closure-conditional.lean": [
+      {
+        "line": 39,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "class BindingClosureInput where",
+        "decl": "BindingClosureInput",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (m_e \u00b7 swPeriod) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [BindingClosureInput]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/mass-habiro-plancherel/binding-manybody-jet-filtration.lean": [
+      {
+        "line": 36,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "class BindingManyBodyJetFiltration (R : Type*) [CommRing R] where",
+        "decl": "BindingManyBodyJetFiltration",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (m_e \u00b7 swPeriod) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [BindingManyBodyJetFiltration]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/mass-habiro-plancherel/confinement-sdp.lean": [
+      {
+        "line": 22,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "class ConfinementSDPData where",
+        "decl": "ConfinementSDPData",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (nTarget \u00b7 y0Star) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [ConfinementSDPData]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      }
+    ],
+    "folio/quantum-observable-universe/mass-habiro-plancherel/he4-channel-active-set.lean": [
+      {
+        "line": 77,
+        "category": "proof-claims-unencoded",
+        "pattern": "product-underdetermined-fields",
+        "snippet": "class HasHe4ChannelActiveSet where",
+        "decl": "HasHe4ChannelActiveSet",
+        "severity": "major",
+        "detail": "free data fields that occur in the class's equations only as factors of one product (n_target \u00b7 y0_star) \u2014 rescaling one factor by a unit and the other by its inverse satisfies every field, so neither is pinned and an [HasHe4ChannelActiveSet]-conditional result about one factor alone is unconstrained. Normalise one factor (a field, or a structured type such as an AlgHom), or state results only about the product"
+      },
+      {
+        "line": 160,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "field-projection",
+        "snippet": "theorem he4_strong_duality_value",
+        "decl": "he4_strong_duality_value",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "type-matched projection (field name escapes CONCLUSION_FIELD; tracked, triage pending)",
+        "detail": "the projected field `h.strong_duality` has a declared type character-identical to the conclusion \u2014 the theorem returns its own claim. Named outside `CONCLUSION_FIELD`, so the name gate misses it."
+      }
+    ],
+    "folio/quantum-observable-universe/mechanics-of-the-aether/acoustic-horizon-conditions.lean": [
+      {
+        "line": 48,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "tuple-projection",
+        "snippet": "def acoustic_horizon_regularity {K : Type*} [CommRing K] [LinearOrder K]",
+        "decl": "acoustic_horizon_regularity",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "canonical \u00a73b placeholder projection (tracked; triage pending)"
+      }
+    ],
+    "folio/quantum-observable-universe/molecular-construction/h2s-angle-s3-braid-holonomy.lean": [
+      {
+        "line": 48,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "field-projection",
+        "snippet": "theorem opening_eq_holonomy_of_conj (d : H2SChiralData)",
+        "decl": "opening_eq_holonomy_of_conj",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "type-matched projection (field name escapes CONCLUSION_FIELD; tracked, triage pending)",
+        "detail": "the projected field `h.angle_eq_holonomy` has a declared type character-identical to the conclusion \u2014 the theorem returns its own claim. Named outside `CONCLUSION_FIELD`, so the name gate misses it."
+      }
+    ],
+    "folio/quantum-observable-universe/predicted-spectra/e-hartree-categorical-derivation.lean": [
+      {
+        "line": 103,
+        "category": "proof-no-trivial-true",
+        "pattern": "def-disguised-true-conjecture",
+        "snippet": "def bohr_radius_from_hartree [QOU.Archimedean.EHartreeCategoricalDerivation] :",
+        "decl": "bohr_radius_from_hartree",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "conjecture-block Lean placeholder (\u00a73b)"
+      },
+      {
+        "line": 117,
+        "category": "proof-no-trivial-true",
+        "pattern": "def-disguised-true-conjecture",
+        "snippet": "def force_carrier_from_hartree [QOU.Archimedean.EHartreeCategoricalDerivation] :",
+        "decl": "force_carrier_from_hartree",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "conjecture-block Lean placeholder (\u00a73b)"
+      }
+    ],
+    "folio/quantum-observable-universe/quantum-observable-universes/balanced-dualizing-rigid.lean": [
+      {
+        "line": 21,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "applied-tuple-projection",
+        "snippet": "theorem balanced_dualizing_rigid (R L : Type u) [CommRing R] [Ring L] [Algebra R L] [IsNoetherianRing L] (\ud835\udcdb : \u2124 \u2192 Submodule R L)",
+        "decl": "balanced_dualizing_rigid",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "canonical \u00a73b placeholder projection (tracked; triage pending)"
+      }
+    ],
+    "folio/speculative-open-problems/q-geometric-langlands/tannaka-krein-isomorphism.lean": [
+      {
+        "line": 102,
+        "category": "proof-no-self-assuming-projection",
+        "pattern": "anonymous-binder-projection",
+        "snippet": "theorem tannaka_krein_isomorphism",
+        "decl": "tannaka_krein_isomorphism",
+        "severity": "critical",
+        "exempt": true,
+        "exempt_reason": "type-matched projection through an anonymous instance binder (qou-1ccx; tracked, triage pending)",
+        "detail": "the proof is `IsTannakaKreinDual.equiv_over_fibre`, a field of the anonymous instance binder `[IsTannakaKreinDual \u2026]` whose declared type is character-identical to the conclusion \u2014 the theorem returns its own claim."
+      }
+    ]
+  },
+  "counts": {
+    "fail": 70,
+    "warn": 23,
+    "pass": 33253
+  }
+}

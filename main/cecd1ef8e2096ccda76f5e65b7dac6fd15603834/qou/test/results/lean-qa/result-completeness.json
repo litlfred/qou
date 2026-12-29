@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "result-completeness",
+  "title": "Every result is proved here (statement + narrative proof + resolving Lean, agreeing per its QA report), a tracked conjecture, or provedIn an external paper",
+  "mode": "strict",
+  "because": "owner 2026-12-07: \"commit check that a results schema has all of the narrative statement, the narrative proof and a lean proof and that they are consistent\"; issue #13032",
+  "command": "python3 scripts/result-completeness-ratchet.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 8.5,
+  "output_sha256": "bd4226a2a32eb9fd76a4e84f899fc5a28d44362bae18f4bfb79c8cc84d1d806d",
+  "output_head": "NEW folio/quantum-observable-universe/appendix-standard-model/exact-two-loop-qcd-upward-compression.ts agreement:stale\nNEW folio/quantum-observable-universe/q-geometry/high-energy-impact-folding-rebound.ts agreement:stale\nNEW folio/quantum-observable-universe/observations/lamb-literature-cut-moment.ts agreement:unreviewed\n3 result block(s) are not complete and consistent. Each must be (a) statement + narrative proof + resolving lean.ref with a current agreeing QA verdict, (b) a conjecture with a bean / tracking[] or a citation, or (c) provedIn an external paper. Skill: skills/local/result-completeness.md",
+  "counts": {
+    "fail": 1
+  }
+}

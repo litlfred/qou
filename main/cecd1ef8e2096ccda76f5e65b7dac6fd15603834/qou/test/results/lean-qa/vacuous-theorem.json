@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "vacuous-theorem",
+  "title": "Theorems carrying a syntactic tautology",
+  "mode": "census",
+  "because": "",
+  "command": "python3 folio-assistant-sci/scripts/lean-shape-audits.py --root folio/quantum-observable-universe --audit tautology",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 9.0,
+  "output_sha256": "85f9b731b430bebfd1f408e5be24b80f54f884b32bb5d2b8dd461c8ed9786598",
+  "output_head": "33177 Lean files\ntautology: 2 candidates\n  tau_self  lean/MathlibExt/FibredGerbe/TorsorDescent.lean:147\n      a ≫ 𝒰.arr k = a ≫ 𝒰.arr k\n  shift_bijective  lean/MathlibExt/QuantumKoszul/DerivedShift.lean:140\n      i + 1 = i + 1",
+  "counts": {
+    "warn": 1
+  }
+}

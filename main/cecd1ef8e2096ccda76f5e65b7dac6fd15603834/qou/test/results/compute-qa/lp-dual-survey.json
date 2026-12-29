@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "lp-dual-survey",
+  "node": "Task_LpDual",
+  "title": "LP-dual survey (informational)",
+  "verdict": "pass",
+  "reason": "",
+  "mode": "advisory",
+  "exit_codes": [
+    0
+  ],
+  "seconds": 0.4,
+  "output_sha256": "c92dcbd8ed176b8e29f6d80879462a2d62cf5d9fefc64acb41cc4fb1338e107a",
+  "output_head": "Scanned 5199 witness files; 22 flagged as LP/SDP/operator-selection.\n\nOK \u2014 all 22 flagged witnesses include LP dual.",
+  "counts": {
+    "pass": 1
+  }
+}

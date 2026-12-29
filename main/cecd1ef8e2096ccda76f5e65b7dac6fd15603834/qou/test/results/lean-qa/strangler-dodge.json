@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "strangler-dodge",
+  "title": "No hidden strangled uses (Matrix aliases, open-Matrix unqualified names, export Matrix)",
+  "mode": "strict",
+  "because": "owner 2026-12-13: \"add QA to check for open audit dodging\"",
+  "command": "python3 scripts/strangler-dodge-audit.py --check",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 20.0,
+  "output_sha256": "df0ab58ac1776832a232913dc2df36929bfbb79df6348e301cd0fa8ee04d14c9",
+  "output_head": "SHRANK lean/QOU/MassTheory/MTower/ContactSpectralFunctional.lean  open-hide: 4 -> 0\nSHRANK lean/QOU/MassTheory/MTower/GluedModes.lean  open-hide: 10 -> 0\nSHRANK lean/QOU/MassTheory/MTower/LogDetSubmodular.lean  open-hide: 2 -> 0\nSHRANK lean/QOU/MassTheory/TensorPictureGenerator.lean  open-hide: 13 -> 0\nSHRANK lean/QOU/Transcendental/BringsSurface/ScratchZeta5/GaussSum5Reduced.lean  location: 1 -> 0\nSHRANK lean/QOU/Transcendental/BringsSurface/ScratchZeta5/Zeta5Reductions.lean  location: 1 -> 0\nSHRANK lean/QOU/Transcendental/MassTheory/HyperbolicVolumeIndependence.lean  location: 1 -> 0\nSHRANK lean/QOU/Transcendental/MassTheory/VolumeTranscendental/VolTranscendentalImpIrrational.lean  location: 1 -> 0\nSHRANK lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/HeightCyl.lean  location: 1 -> 0\nSHRANK lean/QOU/Transcendental/MathlibExt/EdgeLoops/PushVertices.lean  location: 1 -> 0\nSHRANK lean/QOU/Transcendental/MathlibExt/RealizationAttach/RadialApply.lean  location: 1 -> 0\nSHRANK lean/QOU/Transcendental/MathlibExt/RealizationAttach/RadialBoundary.lean  location: 1 -> 0\nSHRANK lean/ToricConicOpt/SDPDuality.lean  open-hide: 3 -> 0\nstrangler-dodge: 0 new or grown",
+  "counts": {
+    "pass": 1
+  }
+}

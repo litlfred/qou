@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "pre-transcription",
+  "title": "Pre-transcription functor boundaries (Bruguières–Bressler T0..T4 zones and stage non-regression)",
+  "mode": "strict",
+  "because": "owner 2026-12-08: stability milestone qou-5vkl / qou-pt00 functor-boundary strangulation (Bruguières-Bressler T0..T4 + T5 Archimedean)",
+  "command": "python3 scripts/pre-transcription-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 20.5,
+  "output_sha256": "12ff39030256684b252ea71ef28513796c41d7d894df91006f74cb6544c3be1e",
+  "output_head": "DRAINED  QOU/MassTheory/ProtonReebKZWeight.lean  stage: 3 -> 0  (run --shrink)\nDRAINED  QOU/MassTheory/PsdDetOneTrace.lean  stage: 4 -> 0  (run --shrink)\nDRAINED  QOU/MassTheory/ReebPnMagnitude.lean  stage: 4 -> 0  (run --shrink)\nDRAINED  QOU/MassTheory/TLTraceFormIndefinite.lean  stage: 3 -> 0  (run --shrink)\nDRAINED  QOU/MassTheory/TensorPictureGenerator.lean  stage: 4 -> 0  (run --shrink)\nDRAINED  QOU/MassTheory/UICFunctionalSelection.lean  stage: 4 -> 0  (run --shrink)\nDRAINED  QOU/MassTheory/VertexLocalTauModel.lean  stage: 4 -> 0  (run --shrink)\nDRAINED  QOU/MassTheory/YangMillsVacuumFlat.lean  stage: 4 -> 0  (run --shrink)\nDRAINED  QOU/MassTheory/cat_descended_is_base_mass.lean  stage: 3 -> 0  (run --shrink)\nDRAINED  QOU/MassTheory/cat_transient_localises_blowup.lean  stage: 3 -> 0  (run --shrink)\nDRAINED  QOU/MassTheory/genus_ideal_characterisation.lean  stage: 3 -> 0  (run --shrink)\nDRAINED  QOU/MathlibExt/SequenceSpan.lean  stage: 3 -> 0  (run --shrink)\nDRAINED  QOU/StandardModel/RankTwoColourJunction/DeligneFactorInstance.lean  stage: 4 -> 3  (run --shrink)\npre-transcription: T0=1920 T1=44 T2=3297 T3=358 T4=939 T5=20054; zone violations 0, new 15, grew 0, drained 179",
+  "counts": {
+    "fail": 1
+  }
+}

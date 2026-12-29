@@ -1,0 +1,830 @@
+{
+  "$schema": "qou-site-render-qa/v1",
+  "axis": "site-build",
+  "check": "dead_internal_links",
+  "subject": {
+    "kind": "site",
+    "id": "Links inside the site that lead nowhere"
+  },
+  "ghPages": "d8cb60ae0bda79cbe0ccfc8cdc72bd537ec0f0f0",
+  "written_at": "2026-12-29T21:24:27Z",
+  "count": 2176,
+  "baseline": 2573,
+  "state": "better",
+  "counts": {
+    "warn": 2176
+  },
+  "criteria": {
+    "dead_internal_links": {
+      "result": "warn",
+      "findings": [
+        {
+          "where": "cat-harness-tools/README.html",
+          "detail": "../assets/navbar/rail-a6zsmzf0uk.js"
+        },
+        {
+          "where": "cat-harness-tools/bib-qa.html",
+          "detail": "../assets/navbar/rail-a6zsmzf0uk.js"
+        },
+        {
+          "where": "cat-harness-tools/glossary-curator.html",
+          "detail": "../assets/navbar/rail-a6zsmzf0uk.js"
+        },
+        {
+          "where": "cat-harness-tools/index.html",
+          "detail": "../assets/navbar/rail-a6zsmzf0uk.js"
+        },
+        {
+          "where": "cat-harness-tools/source-relevance.html",
+          "detail": "../assets/navbar/rail-a6zsmzf0uk.js"
+        },
+        {
+          "where": "en/cat-harness/processes/atomic-mass-drift-check.html",
+          "detail": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-build-pipeline"
+        },
+        {
+          "where": "en/python-api/qou_substrate/particles.html",
+          "detail": "../lean/qou/m/BraidKnotOctonion.BraidGroupNStrand/#QOU.BraidKnot.borromeanBraidWord3"
+        },
+        {
+          "where": "en/python-api/qou_substrate/particles.html",
+          "detail": "../lean/qou/m/BraidKnotOctonion.BraidGroupNStrand/#QOU.BraidKnot.BraidWord"
+        },
+        {
+          "where": "en/python-api/qou_substrate/particles.html",
+          "detail": "../lean/qou/m/BraidKnotOctonion.BraidClosure/#QOU.Knot.BraidClosure.closurePerm"
+        },
+        {
+          "where": "en/quantum-observable-universe/vol-0/index.html",
+          "detail": "../../en/quantum-observable-universe/index.html"
+        },
+        {
+          "where": "en/quantum-observable-universe/vol-0/index.html",
+          "detail": "../../ar/quantum-observable-universe/index.html"
+        },
+        {
+          "where": "en/quantum-observable-universe/vol-0/index.html",
+          "detail": "../../es/quantum-observable-universe/index.html"
+        },
+        {
+          "where": "en/quantum-observable-universe/vol-0/index.html",
+          "detail": "../../fr/quantum-observable-universe/index.html"
+        },
+        {
+          "where": "en/quantum-observable-universe/vol-0/index.html",
+          "detail": "../../ru/quantum-observable-universe/index.html"
+        },
+        {
+          "where": "en/quantum-observable-universe/vol-0/index.html",
+          "detail": "../../zh/quantum-observable-universe/index.html"
+        },
+        {
+          "where": "en/quantum-observable-universe/vol-i/index.html",
+          "detail": "../../en/quantum-observable-universe/index.html"
+        },
+        {
+          "where": "en/quantum-observable-universe/vol-i/index.html",
+          "detail": "../../ar/quantum-observable-universe/index.html"
+        },
+        {
+          "where": "en/quantum-observable-universe/vol-i/index.html",
+          "detail": "../../es/quantum-observable-universe/index.html"
+        },
+        {
+          "where": "en/quantum-observable-universe/vol-i/index.html",
+          "detail": "../../fr/quantum-observable-universe/index.html"
+        },
+        {
+          "where": "en/quantum-observable-universe/vol-i/index.html",
+          "detail": "../../ru/quantum-observable-universe/index.html"
+        },
+        {
+          "where": "en/quantum-observable-universe/vol-i/index.html",
+          "detail": "../../zh/quantum-observable-universe/index.html"
+        },
+        {
+          "where": "en/quantum-observable-universe/vol-ii/index.html",
+          "detail": "../../en/quantum-observable-universe/index.html"
+        },
+        {
+          "where": "en/quantum-observable-universe/vol-ii/index.html",
+          "detail": "../../ar/quantum-observable-universe/index.html"
+        },
+        {
+          "where": "en/quantum-observable-universe/vol-ii/index.html",
+          "detail": "../../es/quantum-observable-universe/index.html"
+        },
+        {
+          "where": "en/quantum-observable-universe/vol-ii/index.html",
+          "detail": "../../fr/quantum-observable-universe/index.html"
+        },
+        {
+          "where": "en/quantum-observable-universe/vol-ii/index.html",
+          "detail": "../../ru/quantum-observable-universe/index.html"
+        },
+        {
+          "where": "en/quantum-observable-universe/vol-ii/index.html",
+          "detail": "../../zh/quantum-observable-universe/index.html"
+        },
+        {
+          "where": "en/quantum-observable-universe/vol-iii/index.html",
+          "detail": "../../en/quantum-observable-universe/index.html"
+        },
+        {
+          "where": "en/quantum-observable-universe/vol-iii/index.html",
+          "detail": "../../ar/quantum-observable-universe/index.html"
+        },
+        {
+          "where": "en/quantum-observable-universe/vol-iii/index.html",
+          "detail": "../../es/quantum-observable-universe/index.html"
+        },
+        {
+          "where": "en/quantum-observable-universe/vol-iii/index.html",
+          "detail": "../../fr/quantum-observable-universe/index.html"
+        },
+        {
+          "where": "en/quantum-observable-universe/vol-iii/index.html",
+          "detail": "../../ru/quantum-observable-universe/index.html"
+        },
+        {
+          "where": "en/quantum-observable-universe/vol-iii/index.html",
+          "detail": "../../zh/quantum-observable-universe/index.html"
+        },
+        {
+          "where": "en/rust-api/borromean_recurrence_crt/index.html",
+          "detail": "q"
+        },
+        {
+          "where": "en/rust-api/hecke_engine/gb_nf_reducer/index.html",
+          "detail": "../../../computations/gb_filtration_jet_tracker.py"
+        },
+        {
+          "where": "en/rust-api/hecke_engine/gb_nf_reducer/index.html",
+          "detail": "../../RUST_INTEGRATION.md"
+        },
+        {
+          "where": "en/rust-api/hecke_engine/joint_tower_sdp_certificate/index.html",
+          "detail": "../../../computations/gb_filtration_jet_tracker.py"
+        },
+        {
+          "where": "en/rust-api/hecke_engine/joint_tower_sdp_certificate/index.html",
+          "detail": "../../RUST_INTEGRATION.md"
+        },
+        {
+          "where": "en/rust-api/hecke_engine/precision_scalar/index.html",
+          "detail": "../../folio-assistant/schemas/precision-scalar.ts"
+        },
+        {
+          "where": "en/rust-api/hecke_engine/precision_scalar/index.html",
+          "detail": "../../computations/precision_scalar.py"
+        },
+        {
+          "where": "en/rust-api/hecke_engine/precision_scalar/index.html",
+          "detail": "../CLARABEL_PRECISION_PLAN.md"
+        },
+        {
+          "where": "en/rust-api/hecke_engine/rational_round/index.html",
+          "detail": "../../docs/audits/exact-sdp-feasibility.md"
+        },
+        {
+          "where": "en/rust-api/hecke_engine/rational_round/index.html",
+          "detail": "../CLARABEL_PRECISION_PLAN.md"
+        },
+        {
+          "where": "en/rust-api/hecke_engine/sturm_psd/index.html",
+          "detail": "../../docs/audits/exact-sdp-feasibility.md"
+        },
+        {
+          "where": "en/rust-api/hecke_engine/sturm_psd/index.html",
+          "detail": "../CLARABEL_PRECISION_PLAN.md"
+        },
+        {
+          "where": "en/rust-api/joint_tower_sdp/index.html",
+          "detail": "../../RUST_INTEGRATION.md"
+        },
+        {
+          "where": "en/simulations/photon-double-slit/index.html",
+          "detail": "lib/qou-theme.js"
+        },
+        {
+          "where": "en/simulations/photon-double-slit/index.html",
+          "detail": "lib/qou-ui.css"
+        },
+        {
+          "where": "en/simulations/photon-double-slit/index.html",
+          "detail": "lib/figure-provenance.js"
+        },
+        {
+          "where": "en/simulations/photon-double-slit/index.html",
+          "detail": "lib/qou-sim.js"
+        },
+        {
+          "where": "en/simulations/photon-double-slit/index.html",
+          "detail": "qou_ring_mesh.html"
+        },
+        {
+          "where": "index.html",
+          "detail": "decisions/"
+        },
+        {
+          "where": "papers/fred2005-formal-groups/index.html",
+          "detail": "../../en/fred2005-formal-groups/"
+        },
+        {
+          "where": "papers/pl-knot-topology/index.html",
+          "detail": "../../en/pl-knot-topology/"
+        },
+        {
+          "where": "simulators/bach2013-double-slit-sim/index.html",
+          "detail": "../photon-double-slit/"
+        },
+        {
+          "where": "skill/math-citation.html",
+          "detail": "https://litlfred.github.io/qou/schema/skills/math-citation/input.schema.json"
+        },
+        {
+          "where": "skill/math-citation.html",
+          "detail": "https://litlfred.github.io/qou/schema/skills/math-citation/output.schema.json"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/conj-muon-lepton-relation/index.html",
+          "detail": "../../../../../en/lean/QOU/MassTheory/MuonQuantumVolume.lean"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/conj-os-reflection-positivity-from-reeb/index.html",
+          "detail": "../../../../../en/lean/QOU/Core/ThermalCircleNotLine.lean"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-decay-functional-weight-trace/index.html",
+          "detail": "../../../../../en/lean/QOU/Nuclear/BetaDecayConjectureAudit.lean"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-decay-functional-weight-trace/index.html",
+          "detail": "../../../../../en/lean/QOU/Nuclear/DecayConjectures.lean"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-gibbs-weight/index.html",
+          "detail": "../../../../../en/lean/QOU/Nuclear/GibbsVertexState.lean"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-nucleon-elements-gamma-gamma-base/index.html",
+          "detail": "../../../../../en/lean/QOU/Nuclear/BetaDecayConjectureAudit.lean"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-nucleon-elements-gamma-gamma-base/index.html",
+          "detail": "../../../../../en/lean/QOU/Nuclear/DecayConjectures.lean"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-vertex-factor/index.html",
+          "detail": "../../../../../en/lean/QOU/Nuclear/GibbsVertexState.lean"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-ckm-fibre-is-h1-multiplicity-plane/index.html",
+          "detail": "../../../../../en/quantum-observable-universe/transcription-fibre-rank-two.md"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-cpt-d6-d7-d8-closure/index.html",
+          "detail": "../../../../../en/brings-surface/c-from-color-flavor-swap.md"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-p-from-braid-mirror/index.html",
+          "detail": "../../../../../en/brings-surface/c-from-color-flavor-swap.md"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-quark-top-row-from-weight-symmetry/index.html",
+          "detail": "../../../../../en/knots-particles-confinement/down-quark.md"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-quark-top-row-from-weight-symmetry/index.html",
+          "detail": "../../../../../en/knots-particles-confinement/up-quark.md"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-quark-word-mass-determinant/index.html",
+          "detail": "../../../../../en/knots-particles-confinement/up-quark.md"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-quark-word-mass-determinant/index.html",
+          "detail": "../../../../../en/knots-particles-confinement/down-quark.md"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-thermal-reflection-positivity-haar/index.html",
+          "detail": "../../../../../en/lean/CompactQuantumMetrics/OqSU2ComoduleThermal.lean"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-three-strand-color-winding-rigidity/index.html",
+          "detail": "../../../../../en/quantum-observable-universe/hoefsmit-binding-amplitude.md"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-upstream-mathlib-additions/index.html",
+          "detail": "../../../../../en/quantum-observable-universe/upstream-mathlib-additions.lean"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-yang-mills-twisted/index.html",
+          "detail": "../../../../../en/lean/QOU/Core/QuantumPlaneYangMills.lean"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
+          "detail": "../../../../../en/lean/QOU/MassTheory/CoordinationSaturation.lean"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-bloch-wigner-mathlib-filler/index.html",
+          "detail": "../../../../../en/lean/QOU/Transcendental/MassTheory/BlochWignerMathlibFiller.lean"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-borromean-h4-categorical-derivation-context/index.html",
+          "detail": "../../../../../en/mechanics-of-the-aether/q-heat-kernel-peter-weyl.md"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-clausen-function-mathlib-filler/index.html",
+          "detail": "../../../../../en/lean/QOU/Transcendental/MathlibExt/ClausenFunctionMathlibFiller.lean"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-clausen-function-mathlib-filler/index.html",
+          "detail": "../../../../../en/lean/QOU/Transcendental/BraidKnotOctonion/Clausen.lean"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-clausen-function-mathlib-filler/index.html",
+          "detail": "../../../../../en/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSqueeze.lean"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-quantum-dilogarithm-volume-motivation/index.html",
+          "detail": "../../../../../en/lean/QOU/MassTheory/DilogVolumeNotBinding.lean"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-schwinger-measure-unit-canonicity/index.html",
+          "detail": "../../../../../en/lean/QOU/MassTheory/BorelVariableLoopModes.lean"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-three-substantive-mathlib-fillers/index.html",
+          "detail": "../../../../../en/lean/QOU/MassTheory/ThreeSubstantiveMathlibFillers.lean"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-topological-mass-cat-descended-mass-reading/index.html",
+          "detail": "../../../../../en/lean/QOU/MassTheory/DescendedIntegrand.lean"
+        },
+        {
+          "where": "v0/references/0110001v3/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/0110001v3/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/0110001v3/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/0110001v3"
+        },
+        {
+          "where": "v0/references/022201-1-online/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/022201-1-online/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/022201-1-online/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/022201-1-online"
+        },
+        {
+          "where": "v0/references/0306345v1/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/0306345v1/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/0306345v1/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/0306345v1"
+        },
+        {
+          "where": "v0/references/0307092v2/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/0307092v2/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/0307092v2/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/0307092v2"
+        },
+        {
+          "where": "v0/references/0309214v3/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/0309214v3/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/0309214v3/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/0309214v3"
+        },
+        {
+          "where": "v0/references/0310279v5/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/0310279v5/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/0310279v5/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/0310279v5"
+        },
+        {
+          "where": "v0/references/0310280v4/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/0310280v4/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/0310280v4/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/0310280v4"
+        },
+        {
+          "where": "v0/references/04010141/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/04010141/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/04010141/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/04010141"
+        },
+        {
+          "where": "v0/references/0406242v4/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/0406242v4/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/0406242v4/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/0406242v4"
+        },
+        {
+          "where": "v0/references/0406276v1/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/0406276v1/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/0406276v1/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/0406276v1"
+        },
+        {
+          "where": "v0/references/04procbryden/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/04procbryden/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/04procbryden/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/04procbryden"
+        },
+        {
+          "where": "v0/references/0504116v2/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/0504116v2/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/0504116v2/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/0504116v2"
+        },
+        {
+          "where": "v0/references/0510388v1/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/0510388v1/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/0510388v1/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/0510388v1"
+        },
+        {
+          "where": "v0/references/0603022v2/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/0603022v2/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/0603022v2/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/0603022v2"
+        },
+        {
+          "where": "v0/references/07243231/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/07243231/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/07243231/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/07243231"
+        },
+        {
+          "where": "v0/references/0803219/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/0803219/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/0803219/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/0803219"
+        },
+        {
+          "where": "v0/references/1-s2-0-0097316595900136-main/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1-s2-0-0097316595900136-main/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/1-s2-0-0097316595900136-main/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1-s2-0-0097316595900136-main"
+        },
+        {
+          "where": "v0/references/1-s20-0040938385900047-main/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1-s20-0040938385900047-main/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/1-s20-0040938385900047-main/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1-s20-0040938385900047-main"
+        },
+        {
+          "where": "v0/references/1-s20-0040938387900097-main/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1-s20-0040938387900097-main/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/1-s20-0040938387900097-main/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1-s20-0040938387900097-main"
+        },
+        {
+          "where": "v0/references/1-s20-0040938391900102-main/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1-s20-0040938391900102-main/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/1-s20-0040938391900102-main/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1-s20-0040938391900102-main"
+        },
+        {
+          "where": "v0/references/1-s20-s000187089891800x-main/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1-s20-s000187089891800x-main/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/1-s20-s000187089891800x-main/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1-s20-s000187089891800x-main"
+        },
+        {
+          "where": "v0/references/1-s20-s002212362200012x-main/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1-s20-s002212362200012x-main/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/1-s20-s002212362200012x-main/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1-s20-s002212362200012x-main"
+        },
+        {
+          "where": "v0/references/1-s20-s009731651830061x-main/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1-s20-s009731651830061x-main/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/1-s20-s009731651830061x-main/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1-s20-s009731651830061x-main"
+        },
+        {
+          "where": "v0/references/1-s20-s0097316524000426-main/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1-s20-s0097316524000426-main/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/1-s20-s0097316524000426-main/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1-s20-s0097316524000426-main"
+        },
+        {
+          "where": "v0/references/1-s20-s0166864101002632-main/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1-s20-s0166864101002632-main/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/1-s20-s0166864101002632-main/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1-s20-s0166864101002632-main"
+        },
+        {
+          "where": "v0/references/104171-owr-2018-52/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/104171-owr-2018-52/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/104171-owr-2018-52/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/104171-owr-2018-52"
+        },
+        {
+          "where": "v0/references/104171-qt-83/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/104171-qt-83/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/104171-qt-83/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/104171-qt-83"
+        },
+        {
+          "where": "v0/references/104171-rmi-1356/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/104171-rmi-1356/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/104171-rmi-1356/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/104171-rmi-1356"
+        },
+        {
+          "where": "v0/references/104171-rmi-1408/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/104171-rmi-1408/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/104171-rmi-1408/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/104171-rmi-1408"
+        },
+        {
+          "where": "v0/references/1104248094/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1104248094/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/1104248094/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1104248094"
+        },
+        {
+          "where": "v0/references/1172-1/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1172-1/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/1172-1/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1172-1"
+        },
+        {
+          "where": "v0/references/1172-3/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1172-3/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/1172-3/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1172-3"
+        },
+        {
+          "where": "v0/references/1172-4/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1172-4/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/1172-4/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1172-4"
+        },
+        {
+          "where": "v0/references/1172-5/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1172-5/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/1172-5/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1172-5"
+        },
+        {
+          "where": "v0/references/13116841v1/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/13116841v1/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/13116841v1/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/13116841v1"
+        },
+        {
+          "where": "v0/references/161008425v1/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/161008425v1/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/161008425v1/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/161008425v1"
+        },
+        {
+          "where": "v0/references/18/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/18/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/18/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/18"
+        },
+        {
+          "where": "v0/references/19781611972443fm/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/19781611972443fm/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/19781611972443fm/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/19781611972443fm"
+        },
+        {
+          "where": "v0/references/1992evansberger/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1992evansberger/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/1992evansberger/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/1992evansberger"
+        },
+        {
+          "where": "v0/references/2018sorus020/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/2018sorus020/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/2018sorus020/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/2018sorus020"
+        },
+        {
+          "where": "v0/references/210811825v1/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/210811825v1/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/210811825v1/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/210811825v1"
+        },
+        {
+          "where": "v0/references/4geo-dedi-rev/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/4geo-dedi-rev/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/4geo-dedi-rev/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/4geo-dedi-rev"
+        },
+        {
+          "where": "v0/references/52036/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/52036/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/52036/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/52036"
+        },
+        {
+          "where": "v0/references/5s032x/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/5s032x/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/5s032x/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/5s032x"
+        },
+        {
+          "where": "v0/references/67-6-1860/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/67-6-1860/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/67-6-1860/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/67-6-1860"
+        },
+        {
+          "where": "v0/references/6gtx-j455/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/6gtx-j455/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/6gtx-j455/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/6gtx-j455"
+        },
+        {
+          "where": "v0/references/72-4-841/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/72-4-841/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/72-4-841/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/72-4-841"
+        },
+        {
+          "where": "v0/references/9-81/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/9-81/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/9-81/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/9-81"
+        },
+        {
+          "where": "v0/references/90-1-219/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/90-1-219/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/90-1-219/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/90-1-219"
+        },
+        {
+          "where": "v0/references/9305356/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/9305356/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/9305356/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/9305356"
+        },
+        {
+          "where": "v0/references/9511222v1/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/9511222v1/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/9511222v1/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/9511222v1"
+        },
+        {
+          "where": "v0/references/9710022v2/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/9710022v2/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/9710022v2/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/9710022v2"
+        },
+        {
+          "where": "v0/references/978-3-98547-562-9-volume-4-chapter-5483/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/978-3-98547-562-9-volume-4-chapter-5483/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/978-3-98547-562-9-volume-4-chapter-5483/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/978-3-98547-562-9-volume-4-chapter-5483"
+        },
+        {
+          "where": "v0/references/acsv231201/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/acsv231201/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/acsv231201/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/acsv231201"
+        },
+        {
+          "where": "v0/references/afst-2007-6-16-3-665-0/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/afst-2007-6-16-3-665-0/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/afst-2007-6-16-3-665-0/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/afst-2007-6-16-3-665-0"
+        },
+        {
+          "where": "v0/references/agt-v12-n2-p04-s/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/agt-v12-n2-p04-s/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/agt-v12-n2-p04-s/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/agt-v12-n2-p04-s"
+        },
+        {
+          "where": "v0/references/agt-v3-n1-p17-p/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/agt-v3-n1-p17-p/manifest.jsonld"
+        },
+        {
+          "where": "v0/references/agt-v3-n1-p17-p/index.html",
+          "detail": "https://litlfred.github.io/qou/v0/library/agt-v3-n1-p17-p"
+        }
+      ]
+    },
+    "ratchet": {
+      "result": "pass",
+      "findings": [
+        "2176, baseline 2573: lower the baseline with --write-baseline"
+      ]
+    }
+  }
+}

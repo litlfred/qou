@@ -1,0 +1,17 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "da-vacuous",
+ "family": "other",
+ "commit": "cecd1ef8e2096ccda76f5e65b7dac6fd15603834",
+ "counts": {
+  "pass": 181,
+  "warn": 2,
+  "unknown": 2362
+ },
+ "stale": 2362,
+ "by_reviewer": {
+  "agent:unknown": 2362,
+  "agent:pass": 181,
+  "agent:warn": 2
+ }
+}

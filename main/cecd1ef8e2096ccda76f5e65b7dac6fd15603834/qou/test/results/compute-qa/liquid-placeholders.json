@@ -1,0 +1,19 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "liquid-placeholders",
+  "node": "Task_Staleness",
+  "title": "Computed-value placeholders are well formed and resolve",
+  "verdict": "fail",
+  "reason": "gate exited 1",
+  "mode": "strict",
+  "exit_codes": [
+    0,
+    1
+  ],
+  "seconds": 2.1,
+  "output_sha256": "63672a803d724c771a6d1d91b401e415870ef5bc875151c8b083992d5b78faeb",
+  "output_head": "SELFTEST PASS liquid-placeholders (10 cases)\nFAIL malformed (not closed by `}}`): 1\n  folio/pipeline/witness-substitution-audit.ts:25: {{ qou.computations.<witness>.<json path> | precision: N }}`, which the\nFAIL unresolved computation reference: 2\n  folio/quantum-observable-universe/observations/cottingham-inelastic-breit-darwin-comparison.md:12: qou.computations.eightfold_way.cottingham-inelastic-polarizability.data.calibration_inputs.alpha_EM_inv_FormB_85dps (key 'data.calibration_inputs.alpha_EM_inv_FormB_85dps' not in computations/eightfold_way/cottingham-inelastic-polarizability.witness.json)\n  folio/quantum-observable-universe/observations/cottingham-np-split-comparison.md:20: qou.computations.eightfold_way.cottingham-type-b-np-split.data.calibration_inputs.alpha_EM_inv_FormB_85dps (key 'data.calibration_inputs.alpha_EM_inv_FormB_85dps' not in computations/eightfold_way/cottingham-type-b-np-split.witness.json)\nFAIL liquid-placeholders: 3 placeholder(s) a reader would see raw",
+  "counts": {
+    "fail": 1
+  }
+}

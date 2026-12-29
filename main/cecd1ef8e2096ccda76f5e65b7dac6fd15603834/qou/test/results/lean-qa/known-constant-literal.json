@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "known-constant-literal",
+  "title": "Decimal literals against the constants they claim to be",
+  "mode": "warn",
+  "because": "",
+  "command": "python3 scripts/known-constant-literal-audit.py",
+  "verdict": "unknown",
+  "reason": "could not run (exit None)",
+  "exit_code": null,
+  "seconds": 600.1,
+  "output_sha256": "caa63adb83758bb50c25355c982ba21dd6e95e6184eb303706d7ef2874075436",
+  "output_head": "timed out after 600 s",
+  "counts": {
+    "unknown": 1
+  }
+}

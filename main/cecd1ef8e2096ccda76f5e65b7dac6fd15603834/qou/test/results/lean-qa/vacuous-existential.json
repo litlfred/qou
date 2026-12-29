@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "vacuous-existential",
+  "title": "Vacuous existentials (`∃ x, x = e := ⟨e, rfl⟩`)",
+  "mode": "census",
+  "because": "",
+  "command": "python3 folio-assistant-sci/scripts/lean-restatement-audits.py --root folio/quantum-observable-universe --audit vacuous-existential",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 11.0,
+  "output_sha256": "5e2b80d43c22e0d28daf21785609381a207103e50f17dce9b7d4a0a23fcb7947",
+  "output_head": "33177 Lean files\nvacuous-existential: 0 candidates",
+  "counts": {
+    "pass": 1
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "$schema": "qou-site-render-qa/v1",
+  "axis": "site-build",
+  "check": "missing_block_pages",
+  "subject": {
+    "kind": "site",
+    "id": "Blocks with no page at their IRI"
+  },
+  "ghPages": "d8cb60ae0bda79cbe0ccfc8cdc72bd537ec0f0f0",
+  "written_at": "2026-12-29T21:24:27Z",
+  "count": 72,
+  "baseline": 1,
+  "state": "worse",
+  "counts": {
+    "warn": 72
+  },
+  "criteria": {
+    "missing_block_pages": {
+      "result": "warn",
+      "findings": [
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prose-sm-complete-terms-intro/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/sm-complete-terms-intro.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-sm-grid-terms/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/sm-grid-terms-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-sm-grid-terms/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/sm-grid-terms.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-sm-isospin-from-colour/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/sm-isospin-from-colour-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-sm-isospin-from-colour/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/sm-isospin-from-colour.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-sm-isospin-from-strands/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/sm-isospin-from-strands-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-sm-isospin-from-strands/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/sm-isospin-from-strands.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-sm-many-body-terms/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/sm-many-body-terms-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-sm-many-body-terms/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/sm-many-body-terms.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-sm-pair-terms/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/sm-pair-terms-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-sm-pair-terms/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/sm-pair-terms.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-sm-term-completeness-by-formula/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/sm-term-completeness-by-formula.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-exterior-states-of-a-sum/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/exterior-states-of-a-sum-splitting-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-exterior-states-of-a-sum/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/exterior-states-of-a-sum-splitting.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-exterior-states-of-a-sum/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/exterior-states-of-a-sum.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-exterior-states/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/exterior-states.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-independent-strands-meet/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/independent-strands-meet-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-independent-strands-meet/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/independent-strands-meet.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-independent-strands/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/independent-strands.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-phase-or-force/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/phase-or-force-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-phase-or-force/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/phase-or-force.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-raising-maps/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/raising-maps-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-raising-maps/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/raising-maps.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-sector-independence/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/sector-independence-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-sector-independence/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/sector-independence.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-simple-strands-split/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/simple-strands-split-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-simple-strands-split/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/simple-strands-split.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-strand-degree-properties/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/strand-degree-properties-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-strand-degree-properties/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/strand-degree-properties.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-strand-degree/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/strand-degree.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-strand-dimension-duality/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/strand-dimension-duality-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-strand-dimension-duality/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/strand-dimension-duality.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-strand-force/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/strand-force.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-strand-forces-scope/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/strand-forces-scope.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-strand-sector/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/strand-sector.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-strands-split/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/strands-split-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-strands-split-scope/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/strands-split-scope.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-strands-split/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/strands-split.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-two-eigenvalue-strand/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/two-eigenvalue-strand-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-two-eigenvalue-strand/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/two-eigenvalue-strand.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/sec-vacuum-forces-intro/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/vacuum-forces-intro.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-volume-form-degree-bound/",
+          "detail": "no page for folio/quantum-observable-universe/eightfold-way/volume-form-degree-bound-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-volume-form-degree-bound/",
+          "detail": "no page for folio/quantum-observable-universe/eightfold-way/volume-form-degree-bound.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-volume-form-degree-scope/",
+          "detail": "no page for folio/quantum-observable-universe/eightfold-way/volume-form-degree-scope.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-wigner-su4-alpha-cluster-probe/",
+          "detail": "no page for folio/quantum-observable-universe/nuclear-interactions/audit/wigner-su4-alpha-cluster-probe.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-lamb-literature-cut-moment/",
+          "detail": "no page for folio/quantum-observable-universe/observations/lamb-literature-cut-moment-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-lamb-literature-cut-moment/",
+          "detail": "no page for folio/quantum-observable-universe/observations/lamb-literature-cut-moment.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-fundamental-strand-degree/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-observable-universes/fundamental-strand-degree-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-fundamental-strand-degree-scope/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-observable-universes/fundamental-strand-degree-scope.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-fundamental-strand-degree/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-observable-universes/fundamental-strand-degree.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-oq-su2-universal-frame/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-observable-universes/oq-su2-universal-frame-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-oq-su2-universal-frame/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-observable-universes/oq-su2-universal-frame.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-volume-form-root-of-q/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-observable-universes/volume-form-root-of-q-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/thm-volume-form-root-of-q/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-observable-universes/volume-form-root-of-q.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-weight-model/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-observable-universes/weight-model-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-weight-model/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-observable-universes/weight-model.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-lantern-relation/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-universes/lantern-relation-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/thm-lantern-relation/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-universes/lantern-relation.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-strands-determine-aether/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-universes/strands-determine-aether-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-strands-determine-aether/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-universes/strands-determine-aether.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-time-as-dehn-twist/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-universes/time-as-dehn-twist.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-time-commutator/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-universes/time-commutator-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-time-commutator/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-universes/time-commutator.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-time-difference-related-work/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-universes/time-difference-related-work.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-universal-frame/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-universes/universal-frame.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-sm-fc-assumptions/",
+          "detail": "no page for folio/quantum-observable-universe/sm-forces-and-charges/sm-fc-assumptions.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-sm-fc-other-forces/",
+          "detail": "no page for folio/quantum-observable-universe/sm-forces-and-charges/sm-fc-other-forces.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-standard-model-sectors/",
+          "detail": "no page for folio/quantum-observable-universe/sm-forces-and-charges/standard-model-sectors.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-sm-constituents-complete/",
+          "detail": "no page for folio/quantum-observable-universe/sm-one-generation/sm-constituents-complete-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-sm-constituents-complete/",
+          "detail": "no page for folio/quantum-observable-universe/sm-one-generation/sm-constituents-complete.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-sm-constituents-scope/",
+          "detail": "no page for folio/quantum-observable-universe/sm-one-generation/sm-constituents-scope.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-sm-new-observations/",
+          "detail": "no page for folio/quantum-observable-universe/sm-one-generation/sm-new-observations.jsonld"
+        }
+      ]
+    },
+    "ratchet": {
+      "result": "warn",
+      "findings": [
+        "rose 1 -> 72 (warn-only)"
+      ]
+    }
+  }
+}

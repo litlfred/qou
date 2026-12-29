@@ -1,0 +1,19 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "accuracy-scorecard",
+  "node": "Task_Staleness",
+  "title": "Observational accuracy scorecard drift & witness gate",
+  "verdict": "pass",
+  "reason": "",
+  "mode": "strict",
+  "exit_codes": [
+    0,
+    0
+  ],
+  "seconds": 42.8,
+  "output_sha256": "9e99042686fbdc282f89898505964ef96e2983ee8f8a60adf37e1d844e2ae42e",
+  "output_head": "PASS accuracy-scorecard: ACCURACY.md and the accuracy-dashboard block byte-identical to 80-dps render (282 upstream inputs verified, 0 hygiene leaks, README.md linked, 1.3s)\nSELFTEST PASS: clean fixture + 5 defect classes (scorecard drift, dashboard drift, hygiene, README link, witness failure) verified.\nFAIL accuracy-scorecard:\n  - ACCURACY.md is out of date with upstream witnesses/template (run `python3 scripts/generate-accuracy-scorecard.py --write`)\nFAIL accuracy-scorecard:\n  - folio/quantum-observable-universe/introduction/accuracy-dashboard.md is out of date with upstream witnesses/template (run `python3 scripts/generate-accuracy-scorecard.py --write`)\nFAIL accuracy-scorecard:\n  - ACCURACY.md:1630: forbidden internal-convention-label token `Convention C`\nFAIL accuracy-scorecard:\n  - ACCURACY.md:1630: forbidden internal-convention-label token `Convention-D`\nFAIL accuracy-scorecard:\n  - ACCURACY.md:1630: forbidden internal-markov-symbol token `z_D`\nFAIL accuracy-scorecard:\n  - ACCURACY.md:1630: forbidden internal-cal-tag token `CAL-2`",
+  "counts": {
+    "pass": 1
+  }
+}
