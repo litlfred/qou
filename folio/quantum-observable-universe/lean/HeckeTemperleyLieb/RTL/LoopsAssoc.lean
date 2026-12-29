@@ -356,7 +356,7 @@ theorem card_split {e : ℕ → α} {N : ℕ} (hOC : ∀ x < N, Only R e N (e x)
       ((Finset.range N).filter (Rep3 R (fun x => Only R e N (e x)) e N)).card +
       ((Finset.range N).filter
         (fun x => Rep3 R (fun x => Cl (e x)) e N x ∧ ¬ Only R e N (e x))).card := by
-  rw [← Finset.filter_card_add_filter_neg_card_eq_card (fun x => Only R e N (e x)),
+  rw [← Finset.card_filter_add_card_filter_not (fun x => Only R e N (e x)),
     Finset.filter_filter, Finset.filter_filter]
   congr 2
   refine Finset.filter_congr fun x hx => ?_

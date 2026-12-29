@@ -76,11 +76,11 @@ structure CategoricalReeb (C : Type u) [Category.{v} C]
 def CategoricalReeb.boolReeb (f : Bool → Bool) : CategoricalReeb (Type) where
   A := Bool
   forms := Bool
-  xi := f
-  theta := fun _ => PUnit.unit
-  proj_V := id
-  d := id
-  contract_xi := f
+  xi := TypeCat.ofHom f
+  theta := TypeCat.ofHom fun _ => PUnit.unit
+  proj_V := TypeCat.ofHom id
+  d := TypeCat.ofHom id
+  contract_xi := TypeCat.ofHom f
   vertical_generator := rfl
   normalisation := rfl
   proj_V_idem := rfl
@@ -94,7 +94,8 @@ theorem CategoricalReeb.not_unique_unconstrained :
   intro h
   have h1 := (h (CategoricalReeb.boolReeb id) (CategoricalReeb.boolReeb not)
     rfl rfl HEq.rfl).1
-  have h2 : (id : Bool → Bool) = not := eq_of_heq h1
-  exact absurd (congrFun h2 true) (by decide)
+  have h2 : (TypeCat.ofHom id : Bool ⟶ Bool) = TypeCat.ofHom not := eq_of_heq h1
+  have h3 : (id : Bool → Bool) true = not true := congrArg (fun g : Bool ⟶ Bool => g true) h2
+  exact absurd h3 (by decide)
 
 end QOU

@@ -44,7 +44,8 @@ theorem exists_projection (X : CompactRiemannSurface) (H : Subgroup (biholo X.X)
   obtain ⟨f, hf, rfl⟩ := f.exists_ofMap
   have h5 : ∀ φ : biholo X.X, MeroFun.pull (biholoHomeo φ) φ.2.1 (MeroFun.ofMap f hf) = MeroFun.ofMap f hf ↔
       ∀ p, (fun x => f (φ • x)) =ᶠ[𝓝[≠] p] f := fun φ => by
-    rw [MeroFun.pull_ofMap, MeroFun.ofMap_eq]; rfl
+    refine (Eq.congr_left (MeroFun.pull_ofMap (biholoHomeo φ) φ.2.1 f hf)).trans ?_
+    rw [MeroFun.ofMap_eq]; rfl
   rw [h1 f hf]
   exact ⟨fun h φ hφ => (h5 φ).2 (h ⟨φ, hφ⟩), fun h φ => (h5 φ.1).1 (h φ.1 φ.2)⟩
 

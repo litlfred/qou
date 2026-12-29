@@ -3,6 +3,9 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Topology.MetricSpace.Contracting
 import QOU.Transcendental.BraidsAndKnots.ConfigurationSpace.Unordered
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Fadell–Neuwirth: forgetting the last point of `Conf_{n+1}(ℂ)` is locally trivial
 

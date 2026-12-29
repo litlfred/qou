@@ -2567,7 +2567,8 @@ def cIdx (j : Fin 73) : List (Fin 56) := chamberIdx.getD j.val []
 /-- `c` lies off the $28$ Graver hyperplanes `c · g = 0`. -/
 def OffArr (c : Fin 6 → ℤ) : Prop := ∀ k, dot c (gS k) ≠ 0
 
-instance (c : Fin 6 → ℤ) : Decidable (OffArr c) := inferInstanceAs (Decidable (∀ _ : Fin 56, _))
+instance (c : Fin 6 → ℤ) : Decidable (OffArr c) :=
+  decidable_of_iff (∀ k : Fin 56, dot c (gS k) ≠ 0) Iff.rfl
 
 theorem cc_offArr : ∀ j, OffArr (cc j) := by decide +kernel
 

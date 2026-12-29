@@ -44,10 +44,10 @@ theorem hasSum_unit (a : ℝ) {s : ℝ} (hs : s < -1) :
     (by simp)
     (Eventually.of_forall fun t ht => by
       rw [uIoc_of_le zero_le_one] at ht
-      have h := (NormedSpace.expSeries_div_hasSum_exp (𝕂 := ℝ) (-(a * t))).mul_left (t ^ (-s - 1))
+      have h := (NormedSpace.expSeries_div_hasSum_exp (-(a * t))).mul_left (t ^ (-s - 1))
       rw [← Real.exp_eq_exp_ℝ] at h
       refine hasSum_of_eq h fun k => ?_
-      simp only
+      try simp only
       rw [Real.rpow_add ht.1, Real.rpow_natCast, neg_pow, mul_pow]
       ring)
   refine hasSum_of_eq h fun k => ?_

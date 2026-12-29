@@ -40,7 +40,7 @@ variable {K : Type u} [SurrealBase K]
 
 /-- The partial sum `∑_{k ≤ N} a_k ε^k`. -/
 noncomputable def partialSum (K : Type u) [SurrealBase K] (a : ℕ → ℝ) (N : ℕ) : K :=
-  ∑ k ∈ Finset.range (N + 1), SurrealField.ofReal (a k) * (epsilonSurreal K) ^ k
+  ∑ k ∈ Finset.range (N + 1), SurrealField.ofReal (K := K) (a k) * (epsilonSurreal K) ^ k
 
 /-- `x` has the expansion `∑ a_k ε^k`: the error of the `N`-th partial sum is infinitesimal
 compared with `ε^N`, for every `N`. -/
@@ -53,25 +53,25 @@ theorem eps_pow_mul_omega_pow (N : ℕ) : (epsilonSurreal K) ^ N * (omegaSurreal
 
 /-- `r ε` lies strictly between `-1` and `1` for every real `r`. -/
 theorem abs_ofReal_mul_eps_lt_one (r : ℝ) :
-    |SurrealField.ofReal r * epsilonSurreal K| < 1 := by
+    |SurrealField.ofReal (K := K) r * epsilonSurreal K| < 1 := by
   have h := ((epsilonSurreal_isInfinitesimal K).mul_finite (ofReal_isFinite (K := K) r)) 1 one_pos
   rwa [map_one, _root_.mul_comm] at h
 
 /-- The step `r ε^(N+1)` is smaller than `ε^N`. -/
 theorem abs_ofReal_mul_eps_pow_succ_lt (r : ℝ) (N : ℕ) :
-    |SurrealField.ofReal r * (epsilonSurreal K) ^ (N + 1)| < (epsilonSurreal K) ^ N := by
+    |SurrealField.ofReal (K := K) r * (epsilonSurreal K) ^ (N + 1)| < (epsilonSurreal K) ^ N := by
   have hp : (0 : K) < (epsilonSurreal K) ^ N := pow_pos (epsilonSurreal_pos K) N
   have h := mul_lt_mul_of_pos_right (abs_ofReal_mul_eps_lt_one (K := K) r) hp
   rwa [_root_.one_mul, ← abs_of_pos hp, ← abs_mul, abs_of_pos hp, _root_.mul_assoc, ← pow_succ'] at h
 
 /-- The lower (`s = -1`) and upper (`s = 1`) bounds `∑_{k ≤ N} a_k ε^k + s ε^N`. -/
 noncomputable def bound (K : Type u) [SurrealBase K] (s : ℝ) (a : ℕ → ℝ) (N : ℕ) : K :=
-  partialSum K a N + SurrealField.ofReal s * (epsilonSurreal K) ^ N
+  partialSum K a N + SurrealField.ofReal (K := K) s * (epsilonSurreal K) ^ N
 
 theorem bound_succ_sub (s : ℝ) (a : ℕ → ℝ) (N : ℕ) :
     bound K s a (N + 1) - bound K s a N =
-      SurrealField.ofReal (a (N + 1) + s) * (epsilonSurreal K) ^ (N + 1) -
-        SurrealField.ofReal s * (epsilonSurreal K) ^ N := by
+      SurrealField.ofReal (K := K) (a (N + 1) + s) * (epsilonSurreal K) ^ (N + 1) -
+        SurrealField.ofReal (K := K) s * (epsilonSurreal K) ^ N := by
   simp only [bound, partialSum, Finset.sum_range_succ _ (N + 1), map_add]
   ring
 
@@ -122,9 +122,9 @@ theorem isExpansion_iff_between (a : ℕ → ℝ) (x : K) :
     have u := h2 (N + 1)
     simp only [bound, partialSum, Finset.sum_range_succ _ (N + 1), map_neg, map_one] at l u
     have hS : partialSum K a N =
-        ∑ k ∈ Finset.range (N + 1), SurrealField.ofReal (a k) * (epsilonSurreal K) ^ k := rfl
+        ∑ k ∈ Finset.range (N + 1), SurrealField.ofReal (K := K) (a k) * (epsilonSurreal K) ^ k := rfl
     rw [← hS] at l u
-    have hle : ∀ t : ℝ, SurrealField.ofReal t * epsilonSurreal K < SurrealField.ofReal r :=
+    have hle : ∀ t : ℝ, SurrealField.ofReal (K := K) t * epsilonSurreal K < SurrealField.ofReal (K := K) r :=
       fun t => (le_abs_self _).trans_lt (by
         rw [_root_.mul_comm]
         exact ((epsilonSurreal_isInfinitesimal K).mul_finite (ofReal_isFinite (K := K) t)) r hr)
@@ -134,7 +134,7 @@ theorem isExpansion_iff_between (a : ℕ → ℝ) (x : K) :
     have hpow : (epsilonSurreal K) ^ (N + 1) = epsilonSurreal K * (epsilonSurreal K) ^ N :=
       pow_succ' _ _
     rw [hpow] at l u
-    have habs : |x - partialSum K a N| < SurrealField.ofReal r * (epsilonSurreal K) ^ N := by
+    have habs : |x - partialSum K a N| < SurrealField.ofReal (K := K) r * (epsilonSurreal K) ^ N := by
       rw [abs_lt]; constructor <;> nlinarith [l, u, hup, hlo]
     have := mul_lt_mul_of_pos_right habs hω
     rwa [_root_.mul_assoc, eps_pow_mul_omega_pow, _root_.mul_one, ← abs_of_pos hω,

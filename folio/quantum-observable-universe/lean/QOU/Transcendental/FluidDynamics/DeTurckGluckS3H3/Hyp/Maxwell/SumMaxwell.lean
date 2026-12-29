@@ -53,7 +53,9 @@ theorem sum_maxwell (h : CDiff 1 V) (hs : HasCompactSupport V) (y : H3) :
   have e : ∀ᵐ x ∂vol, ∑ a, F' a x =
       ∑ a, (cross (bas a) (kerL x (tr' V y a x)) - dotL kq x (tr' V y a x) • bas a) + crossL.flip e (kerL x (tr V y x)) := by
     filter_upwards [ae_ne 1] with x hx
-    simpa only [kerL_apply] using sum_curl hx (fun a => tr' V y a x) (tr V y x)
+    have := sum_curl hx (fun a => tr' V y a x) (tr V y x)
+    simp only [kerL_apply] at this ⊢
+    exact this
   have hX : Integrable (fun x => ∑ a, (cross (bas a) (kerL x (tr' V y a x)) - dotL kq x (tr' V y a x) • bas a)) vol :=
     integrable_finset_sum _ fun a _ => (hK' a).sub (hQ' a)
   have hY : Integrable (fun x => crossL.flip H3.e (kerL x (tr V y x))) vol := (crossL.flip H3.e).integrable_comp hB
@@ -79,7 +81,7 @@ theorem sum_maxwell (h : CDiff 1 V) (hs : HasCompactSupport V) (y : H3) :
     exact ((crossL (bas a)).integral_comp_comm (hK a)).symm
   · exact ((crossL (bas a)).continuous.comp_continuousOn (continuousOn_ker hU)).sub
       ((continuousOn_kq.mul cg.continuousOn).smul continuousOn_const)
-  · refine ((crossL (bas a)).continuous.comp_continuousOn (continuousOn_ker' hU (hW a) a)).sub (ContinuousOn.smul ?_ continuousOn_const)
+  · refine ((crossL (bas a)).continuous.comp_continuousOn (continuousOn_ker' hU (hW a) a)).sub (ContinuousOn.fun_smul ?_ continuousOn_const)
     exact ((continuousOn_kq'.mul (continuous_hy_apply a).continuousOn).mul cg.continuousOn).add
       (continuousOn_kq.mul (((continuous_gch' a).inner hU).add (continuous_gch.inner (hW a))).continuousOn)
   · have h1 := (crossL (bas a)).hasFDerivAt.comp_hasDerivAt (0 : ℝ) (hasDerivAt_ker a hx (trd h y a x))
@@ -108,8 +110,8 @@ theorem sum_maxwell (h : CDiff 1 V) (hs : HasCompactSupport V) (y : H3) :
       have := tendsto_of_continuous (continuous_dhy hU)
       simpa only [dhy_one, tr, mul_one] using this
     have t2 : Tendsto (fun x => (1 - ch x) • dhy x (tr V y x) + (inner ℝ (gch x) (tr V y x) : ℝ) • hy x) (𝓝[≠] 1) (𝓝 0) := by
-      have := tendsto_of_continuous (((continuous_const (y := (1 : ℝ))).sub continuous_ch |>.smul (continuous_dhy hU)).add
-        (cg.smul continuous_hy))
+      have := tendsto_of_continuous (((continuous_const (y := (1 : ℝ))).fun_sub continuous_ch |>.fun_smul (continuous_dhy hU)).fun_add
+        (cg.fun_smul continuous_hy))
       simpa [ch_one, gch_one, hy_one] using this
     have T := (t1.neg.add t2).const_smul (4 * π)
     rw [add_zero, smul_neg] at T

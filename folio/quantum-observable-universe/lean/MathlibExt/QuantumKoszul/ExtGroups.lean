@@ -6,6 +6,9 @@ import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import Mathlib.LinearAlgebra.Basis.Prod
 import Mathlib.LinearAlgebra.FreeModule.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Ext groups of a module resolved by the Koszul complex
 

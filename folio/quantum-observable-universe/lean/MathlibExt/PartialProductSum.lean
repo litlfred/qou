@@ -88,7 +88,7 @@ theorem prod_sub_le_abs_sum {f : ℕ → R} {m m₂ N K : ℕ} (h1 : ∀ j < m, 
     refine (Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_card_nsmul _ _ 1 ?_).trans ?_)
     · intro k hk
       rw [Finset.abs_prod]
-      exact Finset.prod_le_one (fun _ _ => abs_nonneg _) fun j hj =>
+      exact Finset.prod_le_one₀ (fun _ _ => abs_nonneg _) fun j hj =>
         h1 j ((Finset.mem_range.1 hj).trans (Finset.mem_range.1 hk))
     · simp
   rw [e, sum_prod_eq, ← Finset.prod_range_mul_prod_Ico f hmK, abs_mul, abs_of_nonneg h3]
@@ -113,7 +113,7 @@ theorem abs_sum_le {f : ℕ → R} {k₁ N K : ℕ} (h1 : ∀ j < k₁, |f j| �
   have hP := abs_nonneg (∏ j ∈ Finset.range K, f j)
   rcases le_total k k₁ with h | h
   · rw [Finset.abs_prod]
-    have := Finset.prod_le_one (s := Finset.range k) (f := fun j => |f j|)
+    have := Finset.prod_le_one₀ (s := Finset.range k) (f := fun j => |f j|)
       (fun _ _ => abs_nonneg _) fun j hj => h1 j ((Finset.mem_range.1 hj).trans_le h)
     linarith
   · suffices |∏ j ∈ Finset.range k, f j| ≤ |∏ j ∈ Finset.range K, f j| by linarith
@@ -129,7 +129,7 @@ theorem abs_sum_le {f : ℕ → R} {k₁ N K : ℕ} (h1 : ∀ j < k₁, |f j| �
     · rw [← Finset.prod_range_mul_prod_Ico f h', abs_mul]
       refine mul_le_of_le_one_right (abs_nonneg _) ?_
       rw [Finset.abs_prod]
-      exact Finset.prod_le_one (fun _ _ => abs_nonneg _) fun j hj => by
+      exact Finset.prod_le_one₀ (fun _ _ => abs_nonneg _) fun j hj => by
         obtain ⟨a, b⟩ := Finset.mem_Ico.1 hj
         exact h3 j a (by omega)
 

@@ -96,7 +96,7 @@ theorem exists_unitary_of_vector : ∃ su : (Fin 2 → ℂ) → SL2C, (∀ v, v 
     · exact (h7 hu).trans (by rw [h6, ← h7 hB]; rfl)
     · exact h6
     · exact hu.2.trans (by rw [h5, ← hB.2]; rfl)
-  · have hc : ∀ k : Fin 2, ContDiff ℝ (⊤ : ℕ∞) fun v : Fin 2 → ℂ => v k := fun k => contDiff_apply ℝ ℂ k
+  · have hc : ∀ k : Fin 2, ContDiff ℝ (⊤ : ℕ∞) fun v : Fin 2 → ℂ => v k := fun k => contDiff_apply ℝ (fun _ => ℂ) k
     have hc' : ∀ k : Fin 2, ContDiff ℝ (⊤ : ℕ∞) fun v : Fin 2 → ℂ => star (v k) := fun k => Complex.conjCLE.contDiff.comp (hc k)
     have hnd : ContDiff ℝ (⊤ : ℕ∞) n :=
       (((Complex.reCLM.contDiff.comp (hc 0)).pow 2).add ((Complex.imCLM.contDiff.comp (hc 0)).pow 2)).add

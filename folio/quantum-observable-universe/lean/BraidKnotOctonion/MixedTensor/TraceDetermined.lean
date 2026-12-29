@@ -63,7 +63,7 @@ theorem pres_eq_zero {b' : R} (hb : b * b' = 1) (φ : Pres N a b →ₗ[R] M) (h
   have h1 := trace_eq_zero_of_blockWord N le_rfl ψ (fun x _ y _ => hψ x y) (fun L hpos hsum => by
     have hp := (List.perm_insertionSort (· ≤ ·) L).symm
     rw [trace_blockWord_perm hb hp N le_rfl hsum.le ψ fun x _ y _ => hψ x y]
-    have hs : (L.insertionSort (· ≤ ·)).Pairwise (· ≤ ·) := List.sorted_insertionSort (· ≤ ·) L
+    have hs : (L.insertionSort (· ≤ ·)).Pairwise (· ≤ ·) := List.pairwise_insertionSort (· ≤ ·) L
     generalize L.insertionSort (· ≤ ·) = L' at hp hs
     have h2 : (L'.map (· - 1)).map (· + 1) = L' := by
       rw [List.map_map]

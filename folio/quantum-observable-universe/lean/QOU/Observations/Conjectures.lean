@@ -162,12 +162,12 @@ theorem standardPart_one_plus_epsilon :
     standardPart (1 + epsilonSurreal K) = 1 := by
   have h_eps : SurrealField.IsInfinitesimal (epsilonSurreal K) :=
     epsilonSurreal_isInfinitesimal K
-  have hdiff : (1 + epsilonSurreal K) - SurrealField.ofReal (1 : ℝ) = epsilonSurreal K := by
+  have hdiff : (1 + epsilonSurreal K) - SurrealField.ofReal (K := K) (1 : ℝ) = epsilonSurreal K := by
     rw [map_one]; ring
   have hfin_one_plus : SurrealField.IsFinite (1 + epsilonSurreal K) :=
     (SurrealField.one_isFinite (K := K)).add h_eps.isFinite
   have hinf_diff : SurrealField.IsInfinitesimal
-      ((1 + epsilonSurreal K) - SurrealField.ofReal (1 : ℝ)) := by
+      ((1 + epsilonSurreal K) - SurrealField.ofReal (K := K) (1 : ℝ)) := by
     rwa [hdiff]
   exact (isFinite_decomposition hfin_one_plus).unique (standardPart_spec hfin_one_plus) hinf_diff
 
@@ -249,8 +249,8 @@ theorem rational_bigBang_heatDeath_endpoints :
     rw [heq]
     have hfin : SurrealField.IsFinite (1 - epsilonSurreal K) :=
       (SurrealField.one_isFinite (K := K)).sub (epsilonSurreal_isInfinitesimal K).isFinite
-    have hinf : SurrealField.IsInfinitesimal ((1 - epsilonSurreal K) - SurrealField.ofReal 1) := by
-      have hd : (1 - epsilonSurreal K) - SurrealField.ofReal 1 = -(epsilonSurreal K) := by
+    have hinf : SurrealField.IsInfinitesimal ((1 - epsilonSurreal K) - SurrealField.ofReal (K := K) 1) := by
+      have hd : (1 - epsilonSurreal K) - SurrealField.ofReal (K := K) 1 = -(epsilonSurreal K) := by
         rw [map_one]; ring
       rw [hd]
       exact neg_epsilonSurreal_isInfinitesimal K
@@ -366,7 +366,7 @@ class HahnSubstrate (massJet : PowerSeries ℚ) (surrealMass : K → K) : Prop w
     ∀ N : ℕ, SurrealField.IsInfinitesimal
       ((surrealMass (1 + epsilonSurreal K) -
         ∑ k ∈ Finset.range (N + 1),
-          SurrealField.ofReal ((PowerSeries.coeff k massJet : ℚ) : ℝ) * (epsilonSurreal K) ^ k) *
+          SurrealField.ofReal (K := K) ((PowerSeries.coeff k massJet : ℚ) : ℝ) * (epsilonSurreal K) ^ k) *
         (omegaSurreal K) ^ N)
 
 /-- **Derived Higher-Order Non-Vanishing:** any `HahnSubstrate` jet has infinitely many nonzero
@@ -391,12 +391,12 @@ theorem HahnSubstrate.first_order_rescaled_st_eq_one
     hc0, h.jet_linear_one, Rat.cast_zero, Rat.cast_one, map_zero, map_one,
     pow_zero, pow_one, zero_mul, _root_.one_mul] at h1
   have hsimp : (surrealMass (1 + epsilonSurreal K) - epsilonSurreal K) * omegaSurreal K =
-      surrealMass (1 + epsilonSurreal K) * omegaSurreal K - SurrealField.ofReal (1 : ℝ) := by
+      surrealMass (1 + epsilonSurreal K) * omegaSurreal K - SurrealField.ofReal (K := K) (1 : ℝ) := by
     rw [map_one, sub_mul, epsilonSurreal_mul_omegaSurreal]
   rw [hsimp] at h1
   have hfin : SurrealField.IsFinite (surrealMass (1 + epsilonSurreal K) * omegaSurreal K) := by
     have hs := (SurrealField.one_isFinite (K := K)).add h1.isFinite
-    have heq : (1 : K) + (surrealMass (1 + epsilonSurreal K) * omegaSurreal K - SurrealField.ofReal 1) =
+    have heq : (1 : K) + (surrealMass (1 + epsilonSurreal K) * omegaSurreal K - SurrealField.ofReal (K := K) 1) =
         surrealMass (1 + epsilonSurreal K) * omegaSurreal K := by
       rw [map_one]; ring
     rwa [heq] at hs
@@ -579,8 +579,8 @@ theorem kashaev_subleading_remainder_divergence
     (hlog_inf_large : ∀ n : ℕ, (n : K) < logOmega)
     (hlog_over_omega_small : SurrealField.IsInfinitesimal (logOmega / omegaSurreal K)) :
     let δ : K :=
-      (3 * SurrealField.ofReal piSym * logOmega -
-        SurrealField.ofReal piSym * SurrealField.ofReal logThreeSym / 2) / omegaSurreal K
+      (3 * SurrealField.ofReal (K := K) piSym * logOmega -
+        SurrealField.ofReal (K := K) piSym * SurrealField.ofReal (K := K) logThreeSym / 2) / omegaSurreal K
     SurrealField.IsInfinitesimal δ ∧
     standardPart (SurrealField.ofReal (K := K) vol41 + δ) = vol41 ∧
     (∀ n : ℕ, (n : K) < omegaSurreal K * δ) ∧
@@ -588,21 +588,21 @@ theorem kashaev_subleading_remainder_divergence
   intro δ
   have hω_ne : omegaSurreal K ≠ 0 := omegaSurreal_ne_zero K
   have hδ_split :
-      δ = (logOmega / omegaSurreal K) * (3 * SurrealField.ofReal piSym) -
-        epsilonSurreal K * (SurrealField.ofReal piSym * SurrealField.ofReal logThreeSym / 2) := by
+      δ = (logOmega / omegaSurreal K) * (3 * SurrealField.ofReal (K := K) piSym) -
+        epsilonSurreal K * (SurrealField.ofReal (K := K) piSym * SurrealField.ofReal (K := K) logThreeSym / 2) := by
     dsimp [δ, epsilonSurreal]
     try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
     · ring
   have h3pi_fin : SurrealField.IsFinite (3 * SurrealField.ofReal (K := K) piSym) := by
     have h3 : SurrealField.IsFinite (3 : K) := by
-      have : (3 : K) = SurrealField.ofReal 3 := (map_ofNat SurrealField.ofReal 3).symm
+      have : (3 : K) = SurrealField.ofReal (K := K) 3 := (map_ofNat (SurrealField.ofReal (K := K)) 3).symm
       rw [this]; exact ofReal_isFinite 3
     exact h3.mul (ofReal_isFinite piSym)
-  have hc_const : SurrealField.ofReal (K := K) piSym * SurrealField.ofReal logThreeSym / 2 =
-      SurrealField.ofReal (piSym * logThreeSym / 2) := by
+  have hc_const : SurrealField.ofReal (K := K) piSym * SurrealField.ofReal (K := K) logThreeSym / 2 =
+      SurrealField.ofReal (K := K) (piSym * logThreeSym / 2) := by
     rw [map_div₀, map_mul, map_ofNat]
   have hc_fin : SurrealField.IsFinite
-      (SurrealField.ofReal (K := K) piSym * SurrealField.ofReal logThreeSym / 2) := by
+      (SurrealField.ofReal (K := K) piSym * SurrealField.ofReal (K := K) logThreeSym / 2) := by
     rw [hc_const]; exact ofReal_isFinite _
   have hδ_inf : SurrealField.IsInfinitesimal δ := by
     rw [hδ_split]
@@ -612,18 +612,18 @@ theorem kashaev_subleading_remainder_divergence
     rw [standardPart_add (ofReal_isFinite vol41) hδ_inf.isFinite,
       standardPart_ofReal, standardPart_of_infinitesimal hδ_inf, add_zero]
   have hωδ_eq : omegaSurreal K * δ =
-      3 * SurrealField.ofReal piSym * logOmega -
-        SurrealField.ofReal (piSym * logThreeSym / 2) := by
+      3 * SurrealField.ofReal (K := K) piSym * logOmega -
+        SurrealField.ofReal (K := K) (piSym * logThreeSym / 2) := by
     dsimp [δ]
     rw [hc_const]
     try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (3*logOmega*(ofReal piSym)
-        - (ofReal (piSym * logThreeSym * 2⁻¹))) * (mul_inv_cancel₀ hω_ne)
+    · linear_combination (3*logOmega*(ofReal (K := K) piSym)
+        - (ofReal (K := K) (piSym * logThreeSym * 2⁻¹))) * (mul_inv_cancel₀ hω_ne)
   have hωδ_gt : ∀ n : ℕ, (n : K) < omegaSurreal K * δ := by
     intro n
     rw [hωδ_eq]
     have h3pi_real_pos : (0 : ℝ) < 3 * piSym := by positivity
-    have h3pi_pos : (0 : K) < 3 * SurrealField.ofReal piSym := by
+    have h3pi_pos : (0 : K) < 3 * SurrealField.ofReal (K := K) piSym := by
       have h0 := SurrealField.ofReal_strictMono (K := K) h3pi_real_pos
       rw [map_zero, map_mul, map_ofNat] at h0
       exact h0
@@ -633,14 +633,14 @@ theorem kashaev_subleading_remainder_divergence
       have h1 := (div_lt_iff₀ h3pi_real_pos).mp hN
       linarith
     have hN_K :
-        (n : K) + SurrealField.ofReal (piSym * logThreeSym / 2) + 1 <
-          (3 * SurrealField.ofReal piSym) * (N : K) := by
+        (n : K) + SurrealField.ofReal (K := K) (piSym * logThreeSym / 2) + 1 <
+          (3 * SurrealField.ofReal (K := K) piSym) * (N : K) := by
       have hmono := SurrealField.ofReal_strictMono (K := K) hN_real
       simpa [map_add, map_mul, map_ofNat, map_one, map_natCast] using hmono
     have hlog_gt : (N : K) < logOmega := hlog_inf_large N
     have hprod_gt :
-        (3 * SurrealField.ofReal piSym) * (N : K) <
-          (3 * SurrealField.ofReal piSym) * logOmega :=
+        (3 * SurrealField.ofReal (K := K) piSym) * (N : K) <
+          (3 * SurrealField.ofReal (K := K) piSym) * logOmega :=
       (mul_lt_mul_iff_of_pos_left h3pi_pos).mpr hlog_gt
     linarith
   have hnot_fin : ¬ SurrealField.IsFinite (omegaSurreal K * δ) := by
@@ -666,11 +666,11 @@ class KashaevSurreal (piSym : ℝ) (KnotType : Type) (kashaevLogModulus : KnotTy
   scaled_log_isFinite :
     ∀ k : KnotType,
       SurrealField.IsFinite
-        (2 * SurrealField.ofReal piSym * kashaevLogModulus k / omegaSurreal K)
+        (2 * SurrealField.ofReal (K := K) piSym * kashaevLogModulus k / omegaSurreal K)
   st_volume_eq_asymptotic :
     ∀ k : KnotType,
       standardPart
-        (2 * SurrealField.ofReal piSym * kashaevLogModulus k / omegaSurreal K) = vol k
+        (2 * SurrealField.ofReal (K := K) piSym * kashaevLogModulus k / omegaSurreal K) = vol k
 
 /-- **Derived Consequence 1 (Infinite Growth of `log|J_K(ζ_ω, ω)|` on Hyperbolic Knots):**
 Whenever `0 < piSym` and `0 < vol k`, `kashaevLogModulus k` is **strictly infinite**
@@ -682,30 +682,30 @@ theorem KashaevSurreal.logModulus_gt_nat_of_vol_pos
     (n : K) < kashaevLogModulus k := by
   by_contra hle
   push_neg at hle
-  set X : K := 2 * SurrealField.ofReal piSym * kashaevLogModulus k / omegaSurreal K
+  set X : K := 2 * SurrealField.ofReal (K := K) piSym * kashaevLogModulus k / omegaSurreal K
   have hX_fin : SurrealField.IsFinite X := h.scaled_log_isFinite k
   have hX_st : standardPart X = vol k := h.st_volume_eq_asymptotic k
   have hω_pos : (0 : K) < omegaSurreal K := omegaSurreal_pos K
-  have h2pi_pos : (0 : K) < 2 * SurrealField.ofReal piSym := by
+  have h2pi_pos : (0 : K) < 2 * SurrealField.ofReal (K := K) piSym := by
     have h2pi : (0 : ℝ) < 2 * piSym := by positivity
     have h0 := SurrealField.ofReal_strictMono (K := K) h2pi
     rw [map_zero, map_mul, map_ofNat] at h0
     exact h0
-  let B : K := 2 * SurrealField.ofReal piSym * (n : K) * epsilonSurreal K
+  let B : K := 2 * SurrealField.ofReal (K := K) piSym * (n : K) * epsilonSurreal K
   have hX_le_B : X ≤ B := by
     dsimp [X, B, epsilonSurreal]
     rw [div_eq_mul_inv]
-    have h1 : 2 * SurrealField.ofReal piSym * kashaevLogModulus k ≤
-        2 * SurrealField.ofReal piSym * (n : K) :=
+    have h1 : 2 * SurrealField.ofReal (K := K) piSym * kashaevLogModulus k ≤
+        2 * SurrealField.ofReal (K := K) piSym * (n : K) :=
       mul_le_mul_of_nonneg_left hle (le_of_lt h2pi_pos)
     exact mul_le_mul_of_nonneg_right h1 (le_of_lt (inv_pos.mpr hω_pos))
   have hB_inf : SurrealField.IsInfinitesimal B := by
-    have hB_eq : B = epsilonSurreal K * (2 * SurrealField.ofReal piSym * (n : K)) := by
+    have hB_eq : B = epsilonSurreal K * (2 * SurrealField.ofReal (K := K) piSym * (n : K)) := by
       dsimp [B]; ring
     rw [hB_eq]
     have h2pi_n_fin : SurrealField.IsFinite (2 * SurrealField.ofReal (K := K) piSym * (n : K)) := by
       have h2_fin : SurrealField.IsFinite (2 : K) := by
-        have : (2 : K) = SurrealField.ofReal 2 := (map_ofNat SurrealField.ofReal 2).symm
+        have : (2 : K) = SurrealField.ofReal (K := K) 2 := (map_ofNat (SurrealField.ofReal (K := K)) 2).symm
         rw [this]; exact ofReal_isFinite 2
       have hn_fin : SurrealField.IsFinite (n : K) := ⟨n, by simp⟩
       exact (h2_fin.mul (ofReal_isFinite piSym)).mul hn_fin

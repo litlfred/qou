@@ -1,6 +1,8 @@
 import MathlibExt.DGBimodule.Rigid
 import MathlibExt.RigidDual.Omega
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Balanced dualizing complexes, by elements
 

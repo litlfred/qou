@@ -1,5 +1,6 @@
 import QOU.MassTheory.BridgeAAssembly
 
+
 /-!
 # Bridge A: a two-eigenvalue model of the one-postulate assembly
 
@@ -91,7 +92,8 @@ theorem levelt : LeveltDeligneNormalForm (factorizable.twoBody) (factorizable.sc
   refine ⟨(1, 0), (0, 1), ?_, ?_, ?_⟩
   · simp
   · simp
-  · simp [gen, qU, factorizable]
+  · show gen = (((1 : Rˣ) : R) * ↑qU) • ((1 : R), (0 : R)) - (((1 : Rˣ) : R) * ↑qU⁻¹) • ((0 : R), (1 : R))
+    simp [gen, qU]
 
 /-- Evaluation at `q = 1` on the first eigenline. -/
 noncomputable def shadow : A →+* ℤ := (eval₂ (RingHom.id ℤ) 1).comp (RingHom.fst R R)

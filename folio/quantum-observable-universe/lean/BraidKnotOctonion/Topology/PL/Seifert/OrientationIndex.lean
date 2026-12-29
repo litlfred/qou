@@ -51,7 +51,7 @@ def SeifertSurface.reverse (S : SeifertSurface L) (h : L'.dedges = Prod.swap '' 
     exact Prod.ext rfl (add_right_cancel (neg_injective h3))
   used v := by obtain ⟨i, h⟩ := S.used v; exact ⟨i, Shelling.rev_at.2 h⟩
   fan v i j hi hj := by
-    refine (S.fan v i j (Shelling.rev_at.1 hi) (Shelling.rev_at.1 hj)).mono ?_
+    refine Relation.ReflTransGen.mono ?_ _ _ (S.fan v i j (Shelling.rev_at.1 hi) (Shelling.rev_at.1 hj))
     rintro a b ⟨w, h1, h2, h3, h4, h5⟩
     exact ⟨w, h1, Shelling.rev_at.2 h2, Shelling.rev_at.2 h3, Shelling.rev_at.2 h4, Shelling.rev_at.2 h5⟩
   boundary := by
@@ -90,12 +90,11 @@ lemma SeifertSurface.reverse_hasGenus {S : SeifertSurface L} (h : L'.dedges = Pr
       exact ⟨i, -(k + 1), by unfold Shelling.rev; rw [h3], by unfold Shelling.rev; rw [h4]⟩
   have he : (S.reverse h).edges = S.edges := by
     have : (S.reverse h).edges = (S.reverse h).dir.image fun e => s(e.1, e.2) := rfl
-    rw [this, hd]; ext z
-    simp only [SeifertSurface.edges, Finset.mem_image]
-    constructor
-    · rintro ⟨_, ⟨e, h1, rfl⟩, rfl⟩; exact ⟨e, h1, Sym2.eq_swap⟩
-    · rintro ⟨e, h1, rfl⟩; exact ⟨_, ⟨e, h1, rfl⟩, Sym2.eq_swap⟩
-  refine ⟨⟨hS.1.1, fun i j => (hS.1.2 i j).mono ?_⟩, ?_⟩
+    rw [this, hd]
+    change (S.dir.image Prod.swap).image (fun e : S.V × S.V => s(e.1, e.2)) = S.dir.image fun e => s(e.1, e.2)
+    rw [Finset.image_image]
+    exact Finset.image_congr fun e _ => Sym2.eq_swap
+  refine ⟨⟨hS.1.1, fun i j => Relation.ReflTransGen.mono ?_ _ _ (hS.1.2 i j)⟩, ?_⟩
   · rintro a b ⟨k, l, e⟩
     exact ⟨-k, -l, by change S.tri a (- -k) = S.tri b (- -l); rwa [neg_neg, neg_neg]⟩
   · have : (S.reverse h).euler = S.euler := by
@@ -160,7 +159,7 @@ theorem boundsAnnulus_revComps_not (s t : Fin L.k → Prop) [DecidablePred s] [D
 /-! ### The index -/
 
 /-- The link with the second component reversed if `ε` is true. -/
-def orient (L : PolygonalLink ℝ (Fin 3 → ℝ)) (ε : Bool) : PolygonalLink ℝ (Fin 3 → ℝ) := L.revComps fun i => i.1 = 1 ∧ ε = true
+noncomputable def orient (L : PolygonalLink ℝ (Fin 3 → ℝ)) (ε : Bool) : PolygonalLink ℝ (Fin 3 → ℝ) := L.revComps fun i => i.1 = 1 ∧ ε = true
 
 /-- **The orientation-annulus index** of a link with two components: the number of relative orientations that do not bound an annulus. -/
 noncomputable def annulusIndex (L : PolygonalLink ℝ (Fin 3 → ℝ)) : ℕ := Nat.card {ε : Bool // ¬ BoundsAnnulus (orient L ε)}
@@ -199,17 +198,23 @@ theorem annulusIndex_eq_of_unoriented (hk : L.k = 2) {s : Fin L'.k → Prop} [De
     let i₁ : Fin L.k := ⟨1, by omega⟩
     refine ⟨!(decide (s ⟨0, by omega⟩ ↔ s ⟨1, by omega⟩)), fun ε => ?_⟩
     let t : Fin L'.k → Prop := fun j => j = e i₁ ∧ ε = true
+    haveI : DecidablePred (α := Fin (L'.revComps s).k) t := fun j =>
+      @instDecidableAnd _ _ (instDecidableEqFin L'.k j (e i₁)) inferInstance
+    haveI : DecidablePred t := this
     have h1 : DeltaEquiv (orient L ε) ((L'.revComps s).revComps t) := he _ t fun i => by
       change (e i = e i₁ ∧ _) ↔ _
       rw [e.apply_eq_iff_eq, Fin.ext_iff]
     let u : Fin L'.k → Prop := fun i => s i ↔ ¬ t i
+    haveI : DecidablePred u := fun i => inferInstanceAs (Decidable (s i ↔ ¬ t i))
     rw [boundsAnnulus_congr h1, boundsAnnulus_congr (deltaEquiv_of_dedges_eq (dedges_revComps_revComps s t u fun i => Iff.rfl)),
       boundsAnnulus_revComps_iff hk']
     have h2 : (decide (u ⟨0, by omega⟩ ↔ u ⟨1, by omega⟩)) = xor ε (decide (s ⟨0, by omega⟩ ↔ s ⟨1, by omega⟩)) := by
       have h3 : ((⟨0, by omega⟩ : Fin L'.k) = e i₁ ↔ ¬ (⟨1, by omega⟩ : Fin L'.k) = e i₁) := by
         have := (e i₁).2
         change (e i₁).1 < L'.k at this
-        rw [Fin.ext_iff, Fin.ext_iff]; simp only; omega
+        refine (Fin.ext_iff (n := L'.k)).trans (Iff.trans ?_ (not_congr (Fin.ext_iff (n := L'.k))).symm)
+        change 0 = (e i₁).1 ↔ ¬ 1 = (e i₁).1
+        omega
       simp only [u, t]
       by_cases hb : (⟨1, by omega⟩ : Fin L'.k) = e i₁
       · have ha : ¬ (⟨0, by omega⟩ : Fin L'.k) = e i₁ := fun h' => h3.1 h' hb

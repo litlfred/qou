@@ -43,7 +43,7 @@ theorem eq_of_pow_eq_one {ϖ : E} (hϖ : ϖ ^ (p - 1) = -(p : E)) {u v : E} (hu 
   have hprod := (hn ▸ hprim : IsPrimitiveRoot w (n + 1)).prod_one_sub_pow_eq_order
   have h2 : ‖(p : E)‖ ≤ (‖ϖ‖ ^ 2) ^ n := by
     rw [hn, Nat.cast_succ, ← hprod, norm_prod]
-    refine (prod_le_prod (fun _ _ => norm_nonneg _) fun k _ => ?_).trans_eq
+    refine (prod_le_prod₀ (fun _ _ => norm_nonneg _) fun k _ => ?_).trans_eq
       ((prod_const _).trans (by rw [card_range]))
     rw [← mul_neg_geom_sum, norm_mul]
     refine (mul_le_of_le_one_right (norm_nonneg _) ?_).trans h1w

@@ -1,7 +1,7 @@
 import QOU.Transcendental.BringsSurface.ChartStep.SymmZero
 import QOU.Transcendental.MathlibExt.GermStabiliserCyclicReal
 import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Topology.OpenPartialHomeomorph
+import Mathlib.Topology.OpenPartialHomeomorph.Basic
 import Mathlib.Topology.Algebra.ConstMulAction
 
 /-!
@@ -53,7 +53,7 @@ variable {M : Type*} [TopologicalSpace M] {G : Type*} [Group G] [MulAction G M]
   (φ : OpenPartialHomeomorph M ℂ) (p : M) (hp : p ∈ φ.source) (hφp : φ p = 0)
 
 /-- The coordinate expression of `g` in the chart `φ`. -/
-def coord (g : G) (z : ℂ) : ℂ := φ (g • φ.symm z)
+noncomputable def coord (g : G) (z : ℂ) : ℂ := φ (g • φ.symm z)
 
 include hp hφp in
 theorem zero_mem_target : (0 : ℂ) ∈ φ.target := hφp ▸ φ.map_source hp

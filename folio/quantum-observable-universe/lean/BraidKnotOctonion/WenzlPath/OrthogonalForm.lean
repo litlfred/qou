@@ -254,13 +254,14 @@ theorem toGroupAlgebra_bijective (n : ℕ) :
   have hsurj : Function.Surjective (QOU.ClassicalClosureOrder.toGroupAlgebra R n) := fun x => by
     have : x ∈ (QOU.ClassicalClosureOrder.toGroupAlgebra R n).range := by
       induction x using MonoidAlgebra.induction_on with
-      | hM π => exact adjoin_adjT n π
-      | hadd x y hx hy => exact add_mem hx hy
-      | hsmul r x hx => exact Subalgebra.smul_mem _ hx r
+      | of π => exact adjoin_adjT n π
+      | add x y hx hy => exact add_mem hx hy
+      | smul r x hx => exact Subalgebra.smul_mem _ hx r
     exact this
   refine ⟨?_, hsurj⟩
   let b := HeckeCoset.stdBasisAny (K := R) 1 1 n
-  let f := (Finsupp.basisSingleOne (R := R) (ι := Equiv.Perm (Fin (n + 1)))).equiv b (Equiv.refl _)
+  let f := (MonoidAlgebra.coeffLinearEquiv (R := R) (S := R) (M := Equiv.Perm (Fin (n + 1)))).trans
+    ((Finsupp.basisSingleOne (R := R) (ι := Equiv.Perm (Fin (n + 1)))).equiv b (Equiv.refl _))
   have := (OrzechProperty.injective_of_surjective_endomorphism
     (((QOU.ClassicalClosureOrder.toGroupAlgebra R n).toLinearMap) ∘ₗ f.toLinearMap)
     (hsurj.comp f.surjective))

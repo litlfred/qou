@@ -1,8 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="qu">
   <head>
     <meta charset="utf-8" />
-    <title>Closed braids on Bring's surface</title>
+    <script src="lib/qou-theme.js"></script>
+<link rel="stylesheet" href="lib/qou-ui.css">
+<title>Closed braids on Bring's surface</title>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <script src="lib/figure-provenance.js"></script>
     <script src="lib/qou-sim.js"></script>
@@ -359,9 +361,7 @@
     <script src="bring_braids_3d/drawing.js"></script>
     <script src="bring_braids_3d/view.js"></script>
     <script>
-      addEventListener("message", (e) => {
-        if (e.data && e.data.type === "folio-theme") document.documentElement.dataset.theme = e.data.theme;
-      });
+      // lib/qou-theme.js applies a host's folio-theme message to data-theme.
       startBringBraids(QouSim.params, QouParticles)
         .then((sim) => {
           window.sim = sim;

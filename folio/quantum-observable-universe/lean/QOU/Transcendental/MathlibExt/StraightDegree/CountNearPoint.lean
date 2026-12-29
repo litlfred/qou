@@ -70,7 +70,7 @@ theorem Geom.Quot.eventually_eq [T2Space M] (H : g.Marks p y τ x)
     (by
       rw [map_sub, map_sub, sbd_sbd, sub_zero, hz0, zero_sub]
       refine Submodule.neg_mem _ (Submodule.mem_sup_left ?_)
-      rw [sbd_single]
+      erw [sbd_single (A := singular M) m (p.comp τ)]
       exact Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _
         (single_mem_Csm ⟨τ.comp (linC (fv m j)), ⟨_, H.straight j⟩, rfl⟩))
   rw [map_sub, hG, sub_zero, map_sub, sub_eq_zero] at key

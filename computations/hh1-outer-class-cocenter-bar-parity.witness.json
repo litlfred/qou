@@ -1,4 +1,5 @@
 {
+  "scriptFile": "hh1_outer_class_cocenter_bar_parity.py",
   "schema": "qou-probe/v1",
   "probe": "bar-parity of the HH^1 outer class acting on the cocenter",
   "bean": "qou-qb8b",

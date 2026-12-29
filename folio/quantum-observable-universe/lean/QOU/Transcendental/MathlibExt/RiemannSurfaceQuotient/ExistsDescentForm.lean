@@ -88,7 +88,7 @@ theorem exists_descent_form {q : X.X → Y.X} (hq : MDifferentiable 𝓘(ℂ) �
     have h8 : deriv (chartMap q (s y)) (chartAt ℂ (s y) (s y)) = slope q (s y) := by
       have h9 := (coeff_pullback hq (fun _ => ContinuousLinearMap.id ℂ ℂ) (hnear (s y)).self_of_nhds.1 (hnear (s y)).self_of_nhds.2).2
       have e : chartAt ℂ (q (s y)) (q ((chartAt ℂ (s y)).symm (chartAt ℂ (s y) (s y)))) = chartAt ℂ (q (s y)) (q (s y)) := by rw [hinvp]
-      rw [coeff_centre, e, coeff_centre] at h9
+      rw [coeff_centre, e, coeff_centre (X := Y) (fun _ => ContinuousLinearMap.id ℂ ℂ) (q (s y))] at h9
       have h10 : slope q (s y) = 1 * deriv (chartMap q (s y)) (chartAt ℂ (s y) (s y)) := h9
       rw [h10, one_mul]
     rw [hQ0, h8] at h6 h7

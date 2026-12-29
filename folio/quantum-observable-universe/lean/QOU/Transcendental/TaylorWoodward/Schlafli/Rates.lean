@@ -47,7 +47,6 @@ theorem rates (h : y ∈ tetDom) :
       have e1 : angleTop 0 y = (X ^ 2 - 1) * F + A * C + B * D - X * (A * D + B * C) := by
         simp only [angleTop, angleNum, Real.cosh_zero, X, A, B, C, D, F]; ring
       have e2 : faceProd y = T X A B * T X C D := rfl
-      dsimp only
       rw [e1, e2]; linear_combination this
   · refine rate_of (e := first23) h (first23_mem h) (by unfold gram first23 swap12 swap23 swap02; ring) (N' := F ^ 2 - 1) (Q' := 0) ?_ ?_ ?_
     · refine ((quadratic y.1 (A * B + C * D - F * (B * C + A * D)) (F ^ 2 - 1) 0).congr_deriv (by ring)).congr_of_eventuallyEq

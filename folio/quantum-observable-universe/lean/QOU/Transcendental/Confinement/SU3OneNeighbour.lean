@@ -50,7 +50,7 @@ theorem su3_one_neighbour (h3 : Module.finrank ℂ V = 3) {m : C(SU V, ℝ) →+
     constructor <;> linarith
   have hD : 0 ≤ D := by have := hu 1 1; rwa [sub_self] at this
   let t := opTrace (V := V) h3
-  have uni : ∀ g : SU V, star (op g) * op g = 1 := fun g => (unitary.mem_iff.1 g.1.2).1
+  have uni : ∀ g : SU V, star (op g) * op g = 1 := fun g => (Unitary.mem_iff.1 g.1.2).1
   have smul : ∀ (k : ℝ) (B : V →L[ℂ] V), reTrMul V ((k : ℂ) • B) = k • reTrMul V B := fun k B => by
     ext g
     change (LinearMap.trace ℂ V ((op g * ((k : ℂ) • B) : V →L[ℂ] V) : V →ₗ[ℂ] V)).re =

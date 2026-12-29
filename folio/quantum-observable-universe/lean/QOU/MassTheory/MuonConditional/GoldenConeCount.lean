@@ -100,7 +100,7 @@ theorem goldenLevel_eq (n : ℕ) (hn : 1 ≤ n) : goldenLevel n = n := by
         have : (0 : ℤ) < (n : ℤ) := by exact_mod_cast hn
         nlinarith
       omega
-  rw [hneg, Finset.filter_card_add_filter_neg_card_eq_card, card_range]
+  rw [hneg, Finset.card_filter_add_card_filter_not, card_range]
 
 /-! ## The generating function in `R⟦X⟧` (`X = p = q⁻¹`) -/
 

@@ -26,7 +26,7 @@ theorem hasDerivAt_space {g : ℝ × E → F} {t : ℝ} {x : E} (hg : ContDiffAt
     HasDerivAt (fun s => fderiv ℝ g (s, x) (0, a))
       (fderiv ℝ (fun z => fderiv ℝ g z (1, 0)) (t, x) (0, a)) t := by
   have h1 : DifferentiableAt ℝ (fderiv ℝ g) (t, x) :=
-    (hg.fderiv_right (m := 1) one_add_one_eq_two.le).differentiableAt le_rfl
+    (hg.fderiv_right (m := 1) one_add_one_eq_two.le).differentiableAt (by simp)
   have hc : HasDerivAt (fun s : ℝ => (s, x)) ((1, 0) : ℝ × E) t :=
     (hasDerivAt_id t).prodMk (hasDerivAt_const t x)
   have h2 : HasDerivAt (fun s => fderiv ℝ g (s, x)) (fderiv ℝ (fderiv ℝ g) (t, x) (1, 0)) t :=

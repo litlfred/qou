@@ -51,7 +51,7 @@ theorem airyAi_eq_ray (ξ : ℝ) : Real.pi * airyAi ξ =
     (by
       have e : ∀ v : ℝ, ∑' n : ℕ, (|ξ| * v) ^ n / n ! = Real.exp (|ξ| * v) := fun v => by
         rw [Real.exp_eq_exp_ℝ]
-        exact (NormedSpace.expSeries_div_hasSum_exp (𝕂 := ℝ) (|ξ| * v)).tsum_eq
+        exact (NormedSpace.expSeries_div_hasSum_exp (|ξ| * v)).tsum_eq
       simp only [tsum_mul_right, e]
       refine (integrableOn_cubicWeight (2 * |ξ|)).mono'
         (by fun_prop : Continuous _).aestronglyMeasurable
@@ -61,7 +61,7 @@ theorem airyAi_eq_ray (ξ : ℝ) : Real.pi * airyAi ξ =
       have : 0 ≤ v ^ 3 := by positivity
       linarith)
     (Eventually.of_forall fun v => by
-      have h := ((NormedSpace.expSeries_div_hasSum_exp (𝕂 := ℂ) (-(ξ * v * rayDir))).mul_left
+      have h := ((NormedSpace.expSeries_div_hasSum_exp (-(ξ * v * rayDir))).mul_left
         (Real.exp (-(v ^ 3 / 3)) : ℂ)).mul_right rayDir
       rw [← Complex.exp_eq_exp_ℂ] at h
       refine hasSum_of_eq h fun n => ?_

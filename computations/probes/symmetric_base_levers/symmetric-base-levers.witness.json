@@ -1,4 +1,5 @@
 {
+ "scriptFile": "symmetric_base_levers_probe.py",
  "a_kin_MeV": "8.022391591",
  "trials": 6,
  "nuclei": 561,

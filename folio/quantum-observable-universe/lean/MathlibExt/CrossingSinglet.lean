@@ -3,6 +3,7 @@ import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.Algebra.Module.Pi
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # A crossing seen by the singlet of a strand and its dual

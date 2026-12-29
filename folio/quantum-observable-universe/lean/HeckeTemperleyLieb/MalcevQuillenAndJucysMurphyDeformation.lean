@@ -125,14 +125,14 @@ theorem of_sub_one_mem_augIdeal (g : G) :
 theorem sub_aug_smul_mem_span (x : MonoidAlgebra R G) :
     x - (aug R G x) • (1 : MonoidAlgebra R G) ∈ Submodule.span R (augGenSet R G) := by
   refine MonoidAlgebra.induction_on
-    (p := fun y => y - (aug R G y) • (1 : MonoidAlgebra R G) ∈ Submodule.span R (augGenSet R G)) x
+    (motive := fun y => y - (aug R G y) • (1 : MonoidAlgebra R G) ∈ Submodule.span R (augGenSet R G)) x
     (fun g => ?_)
     (fun a b ha hb => ?_)
     (fun r a ha => ?_)
-  · dsimp only
+  · (try dsimp only)
     rw [aug_of, one_smul]
     exact Submodule.subset_span ⟨g, rfl⟩
-  · dsimp only at ha hb ⊢
+  · (try dsimp only at ha hb ⊢)
     have hsplit :
         (a + b) - (aug R G (a + b)) • (1 : MonoidAlgebra R G) =
           (a - (aug R G a) • 1) + (b - (aug R G b) • 1) := by
@@ -140,7 +140,7 @@ theorem sub_aug_smul_mem_span (x : MonoidAlgebra R G) :
       abel
     rw [hsplit]
     exact add_mem ha hb
-  · dsimp only at ha ⊢
+  · (try dsimp only at ha ⊢)
     have hscale :
         r • a - (aug R G (r • a)) • (1 : MonoidAlgebra R G) =
           r • (a - (aug R G a) • 1) := by
@@ -352,15 +352,15 @@ variable (R : Type*) [CommRing R]
 sending `of g ↦ (w(g).toAdd : R)`. -/
 noncomputable def weightLinear {G : Type*} [Group G] (w : G →* Multiplicative ℤ) :
     MonoidAlgebra R G →ₗ[R] R :=
-  Finsupp.lsum R (fun g => LinearMap.toSpanSingleton R R ((Multiplicative.toAdd (w g) : ℤ) : R))
+  Finsupp.lsum R (fun g => LinearMap.toSpanSingleton R R ((Multiplicative.toAdd (w g) : ℤ) : R)) ∘ₗ
+    (MonoidAlgebra.coeffLinearEquiv R (S := R) (M := G)).toLinearMap
 
 /-- Evaluation of `weightLinear` on `MonoidAlgebra.of R G g`. -/
 @[simp]
 theorem weightLinear_of {G : Type*} [Group G] (w : G →* Multiplicative ℤ) (g : G) :
     weightLinear R w (MonoidAlgebra.of R G g) = ((Multiplicative.toAdd (w g) : ℤ) : R) := by
-  change (Finsupp.lsum R
-      (fun g => LinearMap.toSpanSingleton R R ((Multiplicative.toAdd (w g) : ℤ) : R)))
-      (Finsupp.single g (1 : R)) = _
+  simp only [weightLinear, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    MonoidAlgebra.coeffLinearEquiv_apply, MonoidAlgebra.of_apply, MonoidAlgebra.coeff_single]
   rw [Finsupp.lsum_single, LinearMap.toSpanSingleton_apply, one_smul]
 
 /-- `weightLinear R w 1 = 0` since `w(1) = 1`. -/
@@ -377,35 +377,35 @@ theorem weightLinear_mul {G : Type*} [Group G] (w : G →* Multiplicative ℤ)
     weightLinear R w (x * y) =
       weightLinear R w x * aug R G y + aug R G x * weightLinear R w y := by
   refine MonoidAlgebra.induction_on
-    (p := fun u =>
+    (motive := fun u =>
       weightLinear R w (u * y) =
         weightLinear R w u * aug R G y + aug R G u * weightLinear R w y) x
     (fun g => ?_)
     (fun x₁ x₂ hx₁ hx₂ => ?_)
     (fun r x₁ hx₁ => ?_)
   · refine MonoidAlgebra.induction_on
-      (p := fun v =>
+      (motive := fun v =>
         weightLinear R w (MonoidAlgebra.of R G g * v) =
           weightLinear R w (MonoidAlgebra.of R G g) * aug R G v +
             aug R G (MonoidAlgebra.of R G g) * weightLinear R w v) y
       (fun h => ?_)
       (fun y₁ y₂ hy₁ hy₂ => ?_)
       (fun s y₁ hy₁ => ?_)
-    · dsimp only
+    · (try dsimp only)
       rw [← map_mul, weightLinear_of, weightLinear_of, weightLinear_of, aug_of, aug_of,
         map_mul, toAdd_mul]
       push_cast
       ring
-    · dsimp only at hy₁ hy₂ ⊢
+    · (try dsimp only at hy₁ hy₂ ⊢)
       rw [mul_add, map_add, map_add, map_add, hy₁, hy₂]
       ring
-    · dsimp only at hy₁ ⊢
+    · (try dsimp only at hy₁ ⊢)
       rw [mul_smul_comm, map_smul, map_smul, map_smul, smul_eq_mul, smul_eq_mul, smul_eq_mul, hy₁]
       ring
-  · dsimp only at hx₁ hx₂ ⊢
+  · (try dsimp only at hx₁ hx₂ ⊢)
     rw [add_mul, map_add, map_add, map_add, hx₁, hx₂]
     ring
-  · dsimp only at hx₁ ⊢
+  · (try dsimp only at hx₁ ⊢)
     rw [smul_mul_assoc, map_smul, map_smul, map_smul, smul_eq_mul, smul_eq_mul, smul_eq_mul, hx₁]
     ring
 
@@ -445,6 +445,7 @@ noncomputable def augModSqWeightHom {G : Type*} [Group G] (w : G →* Multiplica
     ((weightLinear R w).comp ((augIdeal R G).restrictScalars R).subtype)
     (fun _ hu => weightLinear_eq_zero_of_mem_augSq R w hu)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- `augModSqWeightHom R w` evaluates `malcevLog1 R G g` to `(w(g).toAdd : R)`. -/
 @[simp]
 theorem augModSqWeightHom_log1 {G : Type*} [Group G] (w : G →* Multiplicative ℤ) (g : G) :
@@ -636,13 +637,13 @@ theorem hecke_central_of_commute_generators (q qi : R) (n : ℕ) (z : Hecke R q 
   refine FreeAlgebra.induction R (Fin n)
     (motive := fun w => Commute z (Hecke.mk R q qi n w))
     (fun r => ?_) (fun i => hz i) (fun a b ha hb => ?_) (fun a b ha hb => ?_) w
-  · dsimp only
+  · (try dsimp only)
     rw [AlgHom.commutes]
     exact (Algebra.commutes r z).symm
-  · dsimp only at ha hb ⊢
+  · (try dsimp only at ha hb ⊢)
     rw [map_mul]
     exact ha.mul_right hb
-  · dsimp only at ha hb ⊢
+  · (try dsimp only at ha hb ⊢)
     rw [map_add]
     exact ha.add_right hb
 
@@ -846,7 +847,7 @@ theorem jmH3_sum_central {q qi : R} (hqi : q * qi = 1) (x : Hecke R q qi 2) :
   obtain ⟨hi1, hi2⟩ := hecke3HalfTwist_intertwine R q qi
   obtain ⟨hm2, hm1⟩ := hecke3HalfTwist_mul_gens R hqi
   have h3c : Commute (3 : Hecke R q qi 2) x := by
-    simpa using (Algebra.commutes (3 : R) x)
+    first | exact Commute.ofNat_left 3 x | simpa using (Algebra.commutes (3 : R) x)
   refine Commute.add_left h3c ?_
   refine (hecke_central_of_commute_generators R q qi 2
     (hecke3T1 R q qi + hecke3T2 R q qi + hecke3HalfTwist R q qi) (fun i => ?_) x).smul_left (q - qi)

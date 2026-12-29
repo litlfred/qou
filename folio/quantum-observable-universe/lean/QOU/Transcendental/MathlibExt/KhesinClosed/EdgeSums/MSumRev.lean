@@ -1,3 +1,4 @@
+import QOU.Transcendental.MathlibExt.MfderivEqFderiv
 import QOU.Transcendental.MathlibExt.KhesinClosed.EdgeSums.MSumJn
 
 /-!
@@ -35,7 +36,7 @@ theorem mSum_rev (h : MCross μ G e 1 X) (hY : MCross μ G (rev 1 e) 1 Y) :
       mdifferentiableAt_iff_differentiableAt.2 h1.differentiableAt
     have h3 := congrArg (fun T => T (1 : ℝ)) (mfderiv_comp t ht h2)
     have h5 : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => 1 - s) t (1 : ℝ) = (-1 : ℝ) := by
-      rw [mfderiv_eq_fderiv]; exact h1.deriv
+      rw [mfderiv_eq_fderiv_model]; exact h1.deriv
     have h6 : (vel (I := I) (rev 1 e) t : KhesinCorrected.E3) =
         (-1 : ℝ) • (vel (I := I) e (1 - t) : KhesinCorrected.E3) := by
       refine h3.trans ?_
@@ -51,12 +52,13 @@ theorem mSum_rev (h : MCross μ G e 1 X) (hY : MCross μ G (rev 1 e) 1 Y) :
       have h2 := (μ x : KhesinCorrected.E3 [⋀^Fin 3]→L[ℝ] ℝ).map_update_smul ![p, q, r] 2 c r
       have h3 : ∀ z : KhesinCorrected.E3, Function.update ![p, q, r] 2 z = ![p, q, z] :=
         fun z => by funext i; fin_cases i <;> rfl
-      rw [h3, h3] at h2
-      exact h2
+      exact (congrArg (μ x : KhesinCorrected.E3 [⋀^Fin 3]→L[ℝ] ℝ) (h3 (c • r))).symm.trans
+        (h2.trans (congrArg (fun v => c • (μ x : KhesinCorrected.E3 [⋀^Fin 3]→L[ℝ] ℝ) v) (h3 r)))
     refine (congrArg (fun v => SignType.sign (triple μ (G w) (mfderiv 𝓘(ℝ, ℂ) I G w (1 : ℂ))
       (mfderiv 𝓘(ℝ, ℂ) I G w Complex.I) v)) h6).trans ?_
     beta_reduce
-    rw [h9, sign_mul, sign_neg (by norm_num : (-1 : ℝ) < 0), edgeSign]
+    refine (congrArg SignType.sign (h9 _ _ _ _ _)).trans ?_
+    rw [sign_mul, sign_neg (by norm_num : (-1 : ℝ) < 0), edgeSign]
     exact neg_one_mul _
   have hmem : ∀ p, p ∈ Y ↔ f p ∈ X := fun p => by
     have key : ∀ (e₁ e₂ : ℝ → M) (X₁ X₂ : Finset (ℂ × ℝ)), MCross μ G e₁ 1 X₁ →

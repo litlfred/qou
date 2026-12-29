@@ -19,7 +19,9 @@ open SSet
 variable {n : ℕ} (k : Fin (n + 2))
 
 theorem continuous_dropCoord (i : Fin (n + 2)) : Continuous (dropCoord.{u} i) :=
-  continuous_uliftUp.comp (Continuous.subtype_mk (continuous_pi fun _ =>
-    (continuous_coord _).comp continuous_subtype_val) _)
+  by
+  refine continuous_simplex_iff.mpr fun j => ?_
+  exact (continuous_coord (i.succAbove j)).comp
+    (continuous_subtype_val (p := fun z : simplex.{u} (n + 1) => z.down.1 i = 0))
 
 end TopCat

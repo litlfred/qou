@@ -24,6 +24,8 @@ LaTeX label: `prop:weak-equiv-invariance`
 
 namespace QOU.Torsion
 
+universe u v w
+
 /-- **Weak equivalence between brane levels**.
 
     A zigzag of coface and codegeneracy maps connecting level `n`

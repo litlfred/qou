@@ -1,5 +1,8 @@
 import MathlibExt.HomologicalStability
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The complex of simplices of a `G`-invariant clique complex, as representations
 
@@ -142,33 +145,31 @@ variable (k : Type u) [CommRing k]
 noncomputable section
 
 /-- The permutation representation on simplices of length `l`. -/
-abbrev C (l : ℕ) : Rep k G := Rep.ofMulAction k G (Simp F.r F.Y l)
+abbrev C (l : ℕ) : Rep k G := Rep.ofMulActionFinsupp k G (Simp F.r F.Y l)
 
 theorem toLists_ρ {l : ℕ} (g : G) (y : Simp F.r F.Y l →₀ k) :
-    toLists F.r F.Y k l (Representation.ofMulAction k G (Simp F.r F.Y l) g y) =
+    toLists F.r F.Y k l (Representation.ofMulActionFinsupp k G (Simp F.r F.Y l) g y) =
       (toLists F.r F.Y k l y).mapDomain (List.map (g • ·)) := by
   induction y using Finsupp.induction_linear with
   | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb, Finsupp.mapDomain_add]
   | single σ c =>
-    rw [Representation.ofMulAction_single, toLists_single, toLists_single,
+    rw [Representation.ofMulActionFinsupp_single, toLists_single, toLists_single,
       Finsupp.mapDomain_single, coe_smul]
 
 /-- The boundary map as a map of representations. -/
-def d (l : ℕ) : F.C k (l + 1) ⟶ F.C k l where
-  hom := ModuleCat.ofHom (bd F.r F.Y k l)
-  comm g := ModuleCat.hom_ext <| LinearMap.ext fun y => by
+def d (l : ℕ) : F.C k (l + 1) ⟶ F.C k l :=
+  Rep.ofHom ⟨(bd F.r F.Y k l), fun g => LinearMap.ext fun y => by
     refine toLists_injective l ?_
-    change toLists F.r F.Y k l (bd F.r F.Y k l (Representation.ofMulAction k _ _ g y)) =
-      toLists F.r F.Y k l (Representation.ofMulAction k _ _ g (bd F.r F.Y k l y))
-    rw [toLists_bd, toLists_ρ, toLists_ρ, toLists_bd, bdry_mapDomain]
+    change toLists F.r F.Y k l (bd F.r F.Y k l (Representation.ofMulActionFinsupp k _ _ g y)) =
+      toLists F.r F.Y k l (Representation.ofMulActionFinsupp k _ _ g (bd F.r F.Y k l y))
+    rw [toLists_bd, toLists_ρ, toLists_ρ, toLists_bd, bdry_mapDomain]⟩
 
 theorem d_apply (l : ℕ) (y : Simp F.r F.Y (l + 1) →₀ k) :
     (F.d k l).hom y = bd F.r F.Y k l y := rfl
 
 theorem d_comp_d (l : ℕ) : F.d k (l + 1) ≫ F.d k l = 0 := by
-  ext1
-  exact ModuleCat.hom_ext <| LinearMap.ext fun y => bd_bd l y
+  exact Rep.hom_ext <| Representation.IntertwiningMap.ext <| LinearMap.ext fun y => bd_bd l y
 
 theorem d_zero_surjective (h : Acyclic k F.r F.Y 0) : Function.Surjective (F.d k 0).hom :=
   bd_zero_surjective h

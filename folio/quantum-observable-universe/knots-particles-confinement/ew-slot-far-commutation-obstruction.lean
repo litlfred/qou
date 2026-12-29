@@ -268,9 +268,9 @@ def slotSubring (bg : BraidGenerators A) : Subring A :=
 theorem slotSubring_commutative (bg : BraidGenerators A)
     {x y : A} (hx : x ∈ slotSubring bg) (hy : y ∈ slotSubring bg) :
     Commute x y := by
-  letI : CommRing (slotSubring bg) := Subring.closureCommRingOfComm
-    (fun a ha b hb => (slot_generators_commute bg a ha b hb).eq)
-  have h := mul_comm (⟨x, hx⟩ : slotSubring bg) ⟨y, hy⟩
+  have hc : IsMulCommutative (slotSubring bg) := Subring.isMulCommutative_closure
+    (fun a ha b hb _ => slot_generators_commute bg a ha b hb)
+  have h := hc.is_comm.comm (⟨x, hx⟩ : slotSubring bg) ⟨y, hy⟩
   exact congrArg Subtype.val h
 
 /-- The slot submonoid sits inside the slot subalgebra. -/

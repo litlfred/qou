@@ -1,4 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.PosDef
+import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Data.Real.StarOrdered
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
@@ -59,7 +60,7 @@ variable {M : Matrix (Fin 2) (Fin 2) ℝ}
 
 /-- The diagonal entries of a real PSD matrix are non-negative. -/
 theorem diag_nonneg (h : M.PosSemidef) (i : Fin 2) : 0 ≤ M i i := by
-  simpa using h.2 (Pi.single i 1)
+  exact h.diag_nonneg
 
 /-- A real PSD `2×2` matrix is symmetric in the off-diagonal entries. -/
 theorem offdiag_symm (h : M.PosSemidef) : M 0 1 = M 1 0 := by
@@ -150,7 +151,7 @@ theorem sum_ge_card_of_prod_eq_one {K : Type*} [CommRing K] [LinearOrder K] [IsS
           push_neg at hle_all
           have herase := Finset.mul_prod_erase Finset.univ x (Finset.mem_univ i)
           have hrest_le : ∏ j ∈ Finset.univ.erase i, x j ≤ 1 :=
-            Finset.prod_le_one (fun j _ => (hx j).le) (fun j _ => hle_all j)
+            Finset.prod_le_one₀ (fun j _ => (hx j).le) (fun j _ => hle_all j)
           have hrest_pos : 0 < ∏ j ∈ Finset.univ.erase i, x j :=
             Finset.prod_pos (fun j _ => hx j)
           have hprod_lt : ∏ j : Fin (k + 2), x j < 1 := by
@@ -217,8 +218,8 @@ Equality holds exactly at the identity (each `λᵢ = 1`); the `d = 2` case of
 that is `eq_one_of_trace_eq_two` above. -/
 theorem card_le_trace_of_det_one {d : ℕ} {A : Matrix (Fin d) (Fin d) ℝ}
     (h : A.PosSemidef) (hdet : A.det = 1) : (d : ℝ) ≤ A.trace := by
-  have h1 := h.1
-  have hnn : ∀ i, 0 ≤ h1.eigenvalues i := h.eigenvalues_nonneg
+  have h1 : A.IsHermitian := h.1
+  have hnn : ∀ i, 0 ≤ h1.eigenvalues i := PosSemidef.eigenvalues_nonneg h
   have hprod : ∏ i, h1.eigenvalues i = 1 := by
     have hd := h1.det_eq_prod_eigenvalues
     rw [hdet] at hd
