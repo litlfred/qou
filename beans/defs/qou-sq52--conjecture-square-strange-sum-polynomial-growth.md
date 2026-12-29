@@ -292,3 +292,41 @@ including near the endpoints t = 0 and t = 1. Then apply Poisson summation and s
 and the m = ±1 contours through z = 2. Ohtsuki (Quantum Topology 7, 2016, the 5₂ paper) proves such bounds only away from the endpoints,
 where his saddle dominates exponentially. Here both saddles have rate 0, so the endpoint estimates are part of what must be proved.
 That step is the remaining gap; everything else above is exact algebra.
+
+## Dec 29: PROOF (on paper) that |S_N| ≤ C·N², endpoints closed by the double sine
+
+**Continuation.** For 0 < Re z < N+1 let
+  L(z) = ∫_0^∞ [ sinh(ct)/(2 sinh t · sinh Nt) − c/(2Nt) ] dt/t, with c = N+1−2z
+(the log of a Barnes double sine with periods 1 and N; the integral converges absolutely). Facts, each elementary from the integral:
+ (D1) e^{L(z+1)−L(z)} = 2 sin(πz/N)  (shift law);
+ (D2) L(N+1−z) = −L(z)  (the integrand is odd in c);
+ (D3) L(z̄) = conj L(z)  (real integrand);
+ (D4) |L(z)| = O(1+|Im z|²) on closed substrips (finite order, enough for Phragmén–Lindelöf).
+Define a(s) = exp(−iπs/2 + iπs(s+1)/(2N) + L(s+1) − L(1)) and f = a², analytic on −1 < Re s < N.
+- By D1 and 1−ζ^k = −2i sin(πk/N)e^{iπk/N}: a(n) = (ζ;ζ)_n for 0 ≤ n ≤ N−1, and a(s+1) = a(s)(1−ζ^{s+1}).
+  Taking N steps: f(s+N) = f(s)(1−e^{2πis})².
+- By D2, D3 and ∏_{k<N} 2 sin(πk/N) = N: reflection a(s)·conj a(N−1−s̄) = N. On Re s = −½ this gives N−1−s̄ = s+N, so EXACTLY
+    |f(−½+iy)| = N/(1+e^{−2πy}).
+  This closes the endpoint problem: n ≈ N is folded onto n ≈ 0 by the period-N law, and there the modulus is explicit.
+- Numerical check (verification only, N = 7): a(n) = (ζ;ζ)_n, the reflection value, and |f(−½+iy)| all agree to 1e-15.
+
+**Contour.** Let R be the rectangle [−½, N−½] × [−Y, Y′], with Y = N log 2/(2π) (so U := e^{2πY/N} = 2).
+f is analytic on R, and (1/2i)∮ f·i ds = 0, so
+  S_N = Σ_{n<N} f(n) = (1/2i) ∮_{∂R} f(s)(cot πs − i) ds.
+(Checked numerically at N = 7: the contour value equals S to 1e-9.)
+- **Vertical sides.** Pair them with f(s+N) = f(s)(1−e^{2πis})². On Re s = −½ we have cot πs = −i tanh πy. With v = e^{−2πy},
+  the integrand modulus is exactly 2N·v(2+v)/(1+v)² ≤ 2N, decaying like 4Ne^{−2πy} for y > 0.
+  So the sides contribute ≤ N·Y + O(N) = (log 2/2π)N² + O(N).
+- **Bottom (Im s = −Y).** Phragmén–Lindelöf on the strip −½ ≤ Re s ≤ ½ (D4), with boundary data from the exact left line and the
+  right line f(½+iy) = f(−½+iy)(1−ζ^{½+iy})², gives |f(x₀−iY)| ≤ C·N·e^{−2πY}. For x = x₀+k:
+  f(x−iY) = f(x₀−iY)∏_{j≤k}(1−Uζ^{x₀+j})². Since U = 2, every factor has modulus ≥ U−1 = 1, so a partial product is at most the
+  full-period product |1−U^N e^{2πix₀}|² ≤ (1+2^N)². Hence |f| ≤ C′N e^{2πY}, while |cot πs − i| ≤ 2e^{−2πY}/(1−e^{−2πY}).
+  The integrand is O(N) and the side has length N: O(N²).
+  This is the step where the saddle z = 2 enters: depth Y is exactly |z| = 2.
+- **Top (Y′ → ∞).** PL gives |f(x₀+iY′)| ≤ CN. The factors |1−uζ^{x₀+j}|, with u = e^{−2πY′/N} → 0, tend to 1, and |cot − i| ≤ 3.
+  So the top contributes O(N²). (At N = 7 the top piece is 49.0 = N², matching the leading term iN²e^{−iπN/6}.)
+
+**Result.** |S_N| ≤ C·N², with C absolute. With qou-kzs1 (|K_N| ≤ 4N², in Lean), this gives polynomial bounds for |F(1)| = |S|/N² and
+|F(ζ)| = |K|/N², i.e. the 5₂ boundary lemma, on paper.
+Analytic inputs: D1–D4 (standard double-sine facts; reference Kurokawa–Koyama, Forum Math. 15 (2003)), the residue theorem, and
+Phragmén–Lindelöf. There is no empirical input. qou-sq52 moves to "proved on paper"; whether to formalize is Carl's call (math PR needs his tap).
