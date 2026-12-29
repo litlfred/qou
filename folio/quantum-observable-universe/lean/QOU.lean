@@ -17988,6 +17988,10 @@ import CompactQuantumMetrics.OqSU2HaarRootOfUnity
 import CompactQuantumMetrics.HaarIntegralExistence
 import CompactQuantumMetrics.OqSU2HaarQuantumIntegers
 import HeckeTemperleyLieb.CycleHolonomy
+import BraidKnotOctonion.UqSl2PBWEveryRing
+import MathlibExt.BurnsideDensity
+import MathlibExt.ReducibleTriangular
+import BraidKnotOctonion.ReducibleRepresentations
 import QOU.Transcendental.MathlibExt.UnitarianTrick
 import BraidKnotOctonion.TrefoilOperatorUnitary
 import QOU.Transcendental.BraidKnotOctonion.PositiveDaggerEveryItem
