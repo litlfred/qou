@@ -343,6 +343,7 @@ theorem graded_commutative_iff :
       have := sub_mem (add_mem h1 (below_mono q c (by simp [deg]) a2))
         (below_mono q c (by simp [deg]) a1)
       convert this using 1
+      · simp [deg]
       simp only [Nat.cast_zero, Nat.cast_one, sub_zero, mul_one, zero_add, add_zero, zero_mul, qq_zero,
         one_smul]
       rw [sub_smul (qq q 1) (1 : R) (mon q c (0, 1, 1)), one_smul]
