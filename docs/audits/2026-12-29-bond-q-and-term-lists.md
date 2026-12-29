@@ -14,7 +14,8 @@ shift; that the formula itself has every term of nature stays open.
 | Result | Lean |
 |---|---|
 | An exchange of two flavours that adds up over quarks needs `q^2 = 1`, whatever scalar the flavours cross with | `BondFromColour.no_additive_exchange` |
-| An exchange `a E(b) + E(a) V(b)` on two sites that is unchanged when the sites are brought together has `V = K`, the weight at the `q` of colour; `V = 1` needs `q = 1` | `merge_fixes_weight` |
+| An exchange `D` taking down to up, with `D(ab) = a D(b) + D(a) V(b)` also when two sites are brought together, is the raising at the `q` of colour, with `V = K` | `merge_fixes_exchange` |
+| `E ⊗ 1 + 1 ⊗ E` commutes with colour as well, at every `q` | `additive_commutes_with_colour` |
 | Flavour moves at `q` commute with colour moves; on two nucleons the raising is `E ⊗ K + 1 ⊗ E` | `flavour_colour_commute`, `raiseAll_product` |
 | A proton and a neutron of three quarks, without colour, are a doublet of that raising | `singlet_neutral`, `proton_neutron` |
 | The four states of two nucleons are independent when `q + 1/q` can be cancelled; what commutes is `α + β e_q` | `pair_independent`, `bond_from_colour` |
@@ -27,7 +28,7 @@ A fresh review corrected the first draft, which said that colour leaves no other
 
 | Quantity | Form assumed | Complete list | Open |
 |---|---|---|---|
-| Elementary masses | labels of the grid, one Higgs doublet | up, down, electron, neutrino with one Higgs factor; `(0,0)` with itself with none; the lepton doublet with itself with two | sizes |
+| Elementary masses | labels of the grid, no or one Higgs factor, or two for two weak doublets | up, down, electron, neutrino with one Higgs factor; `(0,0)` with itself with none; the lepton doublet with itself with two | sizes |
 | Leptons and proton as links | adds up over unlinked parts (N18) | two components: 2 + 1 terms; three components unlinked in pairs: 3 + 1 terms | additivity of `conj:proton-borromean-assembly`; if it holds, `-12 m_e` is shared between the single terms and the triple term, in a way the lists do not fix |
 | Binding, cells of the formula | sum over cells, each seeing its neighbourhood, sites fixed | clusters `T` with `c ⊆ T ⊆ N(c)`, with the weights as finite alternating sums | the belt shift (switched on by a global count), the form of the cap, octahedra, quartets, a weak pair term |
 | Alpha decay, energy | binding as a sum of cell terms | clusters that meet both parts, and the settling of each part; `2(Z-2)` electric pairs | what is open for binding |

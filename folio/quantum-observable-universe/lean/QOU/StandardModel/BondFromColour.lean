@@ -15,9 +15,10 @@ products of sites as it acts at one site is the raising operator at the same `q`
 
 * `no_additive_exchange`: an exchange of two flavours that adds up over the quarks of a state exists only
   if `q ^ 2 = 1`, whatever scalar the crossing of the two flavours carries.
-* `merge_fixes_weight`: an exchange that does not change when two sites are brought together carries the
-  weight `K` from one site to the next.
+* `merge_fixes_exchange`: an exchange that does not change when two sites are brought together is the raising
+  operator at `q`, with its weight `K`.
 * `flavour_colour_commute`: the moves of the first index at `q` commute with those of colour.
+* `additive_commutes_with_colour`: colour alone would also allow the exchange that adds up over two bodies.
 * `raising_adds`: on a product of two bodies the flavour raising is `E ⊗ K + 1 ⊗ E`.
 * `proton_neutron`: with two flavours and two spins there is a colour-neutral doublet of three quarks.
 * `bond_from_colour`: the bundled statement. An operator on two nucleons that keeps the charge and
@@ -192,6 +193,17 @@ theorem raising_adds {l₁ l₂ : List (Move m)} {a b : QExt q m n} (ha : Avoids
     raiseOf (l₁ ++ l₂) (a * b) = a * raiseOf l₂ b + raiseOf l₁ a * weightOf l₂ b := by
   rw [(raiseOf_append l₁ l₂ _).2, (raiseOf_mul l₂ a b).1 ha, map_mul, weightOf_avoids ha,
     (raiseOf_mul l₁ a _).2 hb]
+
+/-- **Colour alone does not select the weight.** The exchange `E ⊗ 1 + 1 ⊗ E` that adds up over two bodies
+also commutes with every colour move, at every `q`. -/
+theorem additive_commutes_with_colour (l₁ l₂ : List (Move m)) :
+    (∀ (ν : Move n) (a : QExt q m n), raiseOf l₁ (colourOp q ν a) + raiseOf l₂ (colourOp q ν a) =
+      colourOp q ν (raiseOf l₁ a + raiseOf l₂ a)) ∧
+    ∀ a b : QExt q m n, Avoids l₂ a → Avoids l₁ b →
+      raiseOf l₁ (a * b) + raiseOf l₂ (a * b) = a * raiseOf l₂ b + raiseOf l₁ a * b := by
+  refine ⟨fun ν a => ?_, fun a b ha hb => ?_⟩
+  · rw [(raiseOf_colour l₁ ν a).2, (raiseOf_colour l₂ ν a).2, map_add]
+  · rw [(raiseOf_mul l₂ a b).1 ha, (raiseOf_mul l₁ a b).2 hb, add_comm]
 
 /-! ## Bodies in different rows -/
 
@@ -448,28 +460,52 @@ theorem sort_lt {i l : Fin m} {j p : Fin n} (h : p < j) (h' : i < l) :
 /-- The move from down to up at one site: row `0` is up and row `1` is down. -/
 def up₀ : Move 2 := ⟨0, 1, 1, 0, rfl, Or.inr ⟨rfl, rfl⟩⟩
 
-/-- **Bringing two sites together fixes the weight.** Let the exchange on two sites be
-`a E(b) + E(a) V(b)`, where `V` multiplies up by `v 0` and down by `v 1`. It agrees with the exchange `E` at
-one site after the two sites are brought together, `a ⊗ b ↦ a b`, exactly when `v 0 = q` and
-`v 1 = q⁻¹`. -/
-theorem merge_fixes_weight (v : Fin 2 → R) :
-    (∀ a b : QExt q 2 3, rowOp up₀ (a * b) = a * rowOp up₀ b + rowOp up₀ a * rowK v b) ↔
-      v 0 = q ∧ v 1 = ((q⁻¹ : Rˣ) : R) := by
-  constructor
-  · intro h
-    have k : ∀ i : Fin 2, v i = up₀.wt q i := fun i => by
-      have e := h (gen q 1 0) (gen q i 1)
-      rw [rowOp_mul] at e
-      have e' := congrArg (fun z => coef 0 i 0 (z * gen q 0 2)) (add_left_cancel e)
-      simpa [up₀, coef_gen] using e'.symm
-    exact ⟨by rw [k 0]; simp [Move.wt, wt, up₀], by rw [k 1]; simp [Move.wt, wt, up₀]⟩
-  · rintro ⟨h₀, h₁⟩ a b
-    have : v = up₀.wt q := by
-      funext i
-      fin_cases i
-      · simpa [Move.wt, wt, up₀] using h₀
-      · simpa [Move.wt, wt, up₀] using h₁
-    rw [this, rowOp_mul]
+/-- **Bringing two sites together fixes the exchange.** Let `D` be linear, take down to up and kill up. Let
+it act on products by `D (a b) = a D(b) + D(a) V(b)`, where `V` multiplies up by `v 0` and down by `v 1`. Then
+`v 0 = q` and `v 1 = q⁻¹`, and `D` is the raising operator at the `q` of colour. -/
+theorem merge_fixes_exchange (D : Module.End R (QExt q 2 3)) (v : Fin 2 → R)
+    (hd : ∀ c, D (gen q 1 c) = gen q 0 c) (hu : ∀ c, D (gen q 0 c) = 0)
+    (h : ∀ a b, D (a * b) = a * D b + D a * rowK v b) :
+    v 0 = q ∧ v 1 = ((q⁻¹ : Rˣ) : R) ∧ D = rowOp up₀ := by
+  have o : (0 : Fin 3) < 1 := by decide
+  have r : (0 : Fin 2) < 1 := by decide
+  have e : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  have h₀ : v 0 = q := by
+    have a := congrArg D (sort_gt (q := q) o r)
+    rw [map_neg, h, h, hu, hd, mul_zero, zero_mul, add_zero, zero_add, rowK_gen, mul_smul_comm,
+      sort_eq 0 o] at a
+    have b := congrArg (fun z => coef 0 0 0 (z * gen q 0 2)) a
+    simp only [smul_mul_assoc, neg_mul, map_smul, map_neg, coef_gen, ite_true, smul_eq_mul, mul_one] at b
+    linear_combination (-(q : R)) * b - v 0 * e
+  have h₁ : v 1 = ((q⁻¹ : Rˣ) : R) := by
+    have a := congrArg D (isQExt_gen.row (q := q) (z := gen q) (1 : Fin 2) o)
+    rw [map_smul, h, h, hd, hd, rowK_gen, rowK_gen, mul_smul_comm, mul_smul_comm, sort_gt o r,
+      sort_lt o r] at a
+    have b := congrArg (fun z => coef 1 0 0 (z * gen q 0 2)) a
+    simp only [smul_mul_assoc, neg_mul, add_mul, map_add, map_smul, map_neg, coef_gen, ite_true,
+      smul_eq_mul, mul_one, zero_ne_one, one_ne_zero, ite_false, mul_zero, add_zero, zero_add,
+      neg_zero] at b
+    linear_combination (-((q⁻¹ : Rˣ) : R)) * b - v 1 * e
+  have hv : v = up₀.wt q := by
+    funext i
+    fin_cases i
+    · simpa [Move.wt, wt, up₀] using h₀
+    · simpa [Move.wt, wt, up₀] using h₁
+  refine ⟨h₀, h₁, LinearMap.ext fun a => ?_⟩
+  induction a using MathlibExt.QuantumExterior.induction with
+  | hs c =>
+    have := h 1 1
+    simp only [one_mul, map_one, mul_one] at this
+    simp [Algebra.algebraMap_eq_smul_one, left_eq_add.1 this]
+  | hg i c => fin_cases i <;> simp [hd, hu, up₀]
+  | hm a b ha hb => rw [h, ha, hb, hv, rowOp_mul]
+  | ha a b ha hb => rw [map_add, map_add, ha, hb]
+
+/-- The raising operator at the `q` of colour has the properties asked for. -/
+theorem merge_example : (∀ c, rowOp up₀ (gen q 1 c : QExt q 2 3) = gen q 0 c) ∧
+    (∀ c, rowOp up₀ (gen q 0 c : QExt q 2 3) = 0) ∧
+      ∀ a b : QExt q 2 3, rowOp up₀ (a * b) = a * rowOp up₀ b + rowOp up₀ a * rowK (up₀.wt q) b :=
+  ⟨fun c => by simp [up₀], fun c => by simp [up₀], rowOp_mul up₀⟩
 
 variable (q) in
 /-- The state of one nucleon: `true` is the proton. -/
@@ -598,8 +634,8 @@ theorem pair_neutral (ν : Move 3) (s : Two) : colourOp q ν (pair q s) = 0 := b
 of the colour strand at `q`.
 
 1. An exchange of two flavours that adds up over the quarks needs `q ^ 2 = 1`.
-2. An exchange that is the same after two sites are brought together carries the weight `q` for up and
-   `q⁻¹` for down from one site to the next.
+2. An exchange with a product rule that is the same after two sites are brought together is the raising
+   operator at `q`, with the weight `q` for up and `q⁻¹` for down.
 3. The flavour moves at `q` commute with every colour move, and on two nucleons the raising is
    `E ⊗ K + 1 ⊗ E`.
 4. The proton and the neutron are without colour, and they are a doublet of the raising.
@@ -612,8 +648,12 @@ theorem bond_from_colour :
       (∀ r : R, r • (x₁ * y₁) = 0 → r = 0) → (∀ r : R, r • (x₂ * x₁) = 0 → r = 0) →
       ∀ D : A →ₗ[R] A, (∀ a b, D (a * b) = D a * b + a * D b) → D x₁ = 0 → D y₁ = x₁ → D y₂ = x₂ →
         (q : R) ^ 2 = 1) ∧
-    (∀ v : Fin 2 → R, (∀ a b : QExt q 2 3, rowOp up₀ (a * b) = a * rowOp up₀ b + rowOp up₀ a * rowK v b) ↔
-      v 0 = q ∧ v 1 = ((q⁻¹ : Rˣ) : R)) ∧
+    ((∀ (D : Module.End R (QExt q 2 3)) (v : Fin 2 → R), (∀ c, D (gen q 1 c) = gen q 0 c) →
+        (∀ c, D (gen q 0 c) = 0) → (∀ a b, D (a * b) = a * D b + D a * rowK v b) →
+          v 0 = q ∧ v 1 = ((q⁻¹ : Rˣ) : R) ∧ D = rowOp up₀) ∧
+      (∀ c, rowOp up₀ (gen q 1 c : QExt q 2 3) = gen q 0 c) ∧
+      (∀ c, rowOp up₀ (gen q 0 c : QExt q 2 3) = 0) ∧
+      ∀ a b : QExt q 2 3, rowOp up₀ (a * b) = a * rowOp up₀ b + rowOp up₀ a * rowK (up₀.wt q) b) ∧
     ((∀ {m : ℕ} (μ : Move m) (ν : Move 3) (a : QExt q m 3), rowOp μ (colourOp q ν a) =
         colourOp q ν (rowOp μ a)) ∧
       ∀ a b : QExt q 4 3, raiseAll q (rowBlock q 3 4 4 (a ⊗ₜ b)) =
@@ -631,7 +671,7 @@ theorem bond_from_colour :
             b * bond (q : R) ((q⁻¹ : Rˣ) : R) s t)) := by
   refine ⟨fun hx hy hxy hyx f₁ f₂ D hD h₁ h₃ h₄ =>
       no_additive_exchange q.mul_inv hx hy hxy hyx f₁ f₂ D hD h₁ h₃ h₄,
-    merge_fixes_weight,
+    ⟨merge_fixes_exchange, merge_example⟩,
     ⟨fun μ ν a => flavour_colour_commute μ ν a, raiseAll_product⟩,
     ⟨fun ν => by constructor <;> simp [proton, neutron, singlet_neutral], proton_neutron⟩,
     fun h2 => ⟨pair_independent h2, fun B k hk hB => ?_⟩⟩
