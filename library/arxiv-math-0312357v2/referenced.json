@@ -1,0 +1,65 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Arakelov invariants of Riemann surfaces",
+    "version": "v2",
+    "document_number": "arXiv:math/0312357v2",
+    "date": "2004-08-25",
+    "publisher": "arXiv (author: Robin de Jong)"
+  },
+  "source": {
+    "file": "dejong-0312357v2.pdf",
+    "sha256": "5098cf2490b0c8bf55c100ad53aa13b8f1b0cf7f108b1f2ad1a3a5a60351cd65",
+    "bytes": 228085,
+    "mtime": "2026-12-29T08:22:08Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "1. Introduction",
+      "page": 1
+    },
+    {
+      "level": 1,
+      "title": "2. Proofs",
+      "page": 4
+    },
+    {
+      "level": 1,
+      "title": "3. Applications to intersection theory",
+      "page": 10
+    },
+    {
+      "level": 1,
+      "title": "4. A numerical example",
+      "page": 14
+    },
+    {
+      "level": 2,
+      "title": "Acknowledgments",
+      "page": 16
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "page": 16
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/math/0312357v2"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "arXiv assumed-1991-2003 licence: arXiv may distribute, we may not. Recorded by reference (fair use)."
+  }
+}
