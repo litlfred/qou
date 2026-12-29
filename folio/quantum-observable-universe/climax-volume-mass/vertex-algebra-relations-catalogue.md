@@ -1,4 +1,4 @@
-Each QU and QUO axiom is a statement about the braided category $\mathbf{C}$, and two functors carry the category into braid words: the Hecke representation $\rho_n\colon B_n \to H_n(R, q)$ sends each crossing to a Hecke generator, and the fibre functor sends each closed diagram to its Markov trace ([Jones--Markov trace](#thm:jones-markov-trace)). An axiom that equates two morphisms therefore becomes an identity among Hecke words, and an axiom about closed diagrams becomes an identity under $\mathrm{tr}_M$. This remark records the resulting relations in **knot coordinates**: braid words in $\sigma_i$, the affine coordinate $z$ on $\mathcal{S}_p$, the Markov trace $\mathrm{tr}_M$, and cup/cap morphisms $\cup\colon \mathbf{1} \to V^{\vee} \otimes V$, $\cap\colon V \otimes V^{\vee} \to \mathbf{1}$, coupled with the Hecke--Skein dictionary $\sigma_i \leftrightarrow L_+$, $\sigma_i^{-1} \leftrightarrow L_-$, $1 \leftrightarrow L_0$. There are **25 relations**, 13 structural (the QU/QUO axioms QU-1 through QUO-4) and 12 cohomological (C-1 through C-10), collected in [Table 2](#tbl:vertex-algebra-relations-table2-data) and [Table 3](#tbl:vertex-algebra-relations-table3-data). Two of them are proved here, observability (QUO-2) and the skein balance of a linear trace (QUO-3a), in [the proposition](#prop:vertex-algebra-relations); the others are recorded as the translation of the axioms and are pending. That the 25 relations present the vertex algebra of a QUO is conjectural.
+Each QU and QUO axiom is a statement about the braided category $\mathbf{C}$, and two functors carry the category into braid words: the Hecke representation $\rho_n\colon B_n \to H_n(R, q)$ sends each crossing to a Hecke generator, and the fibre functor sends each closed diagram to its Markov trace ([Jones--Markov trace](#thm:jones-markov-trace)). An axiom that equates two morphisms therefore becomes an identity among Hecke words, and an axiom about closed diagrams becomes an identity under $\mathrm{tr}_M$. This remark records the resulting relations in **knot coordinates**: braid words in $\sigma_i$, the affine coordinate $z$ on $\mathcal{S}_p$, the Markov trace $\mathrm{tr}_M$, and cup/cap morphisms $\cup\colon \emptystrand \to V^{\vee} \otimes V$, $\cap\colon V \otimes V^{\vee} \to \emptystrand$, coupled with the Hecke--Skein dictionary $\sigma_i \leftrightarrow L_+$, $\sigma_i^{-1} \leftrightarrow L_-$, $1 \leftrightarrow L_0$. There are **25 relations**, 13 structural (the QU/QUO axioms QU-1 through QUO-4) and 12 cohomological (C-1 through C-10), collected in [Table 2](#tbl:vertex-algebra-relations-table2-data) and [Table 3](#tbl:vertex-algebra-relations-table3-data). Two of them are proved here, observability (QUO-2) and the skein balance of a linear trace (QUO-3a), in [the proposition](#prop:vertex-algebra-relations); the others are recorded as the translation of the axioms and are pending. That the 25 relations present the vertex algebra of a QUO is conjectural.
 
 On the Wedderburn blocks: at generic $q$ the algebra $H_n(q)$ is split semisimple, so a central element, in particular an adjoint invariant, acts on each block $\mathrm{End}(V_\lambda)$ as a scalar, and is a combination $\sum_\lambda c_\lambda e_\lambda$ of the central idempotents.
 
@@ -41,7 +41,7 @@ Strands that do not share a crossing commute. This encodes the locality of the v
 
 **(QU-1d) Snake identities** (rigidity):
 
-The cup $\cup\colon \mathbf{1} \to V^{\vee} \otimes V$ and cap $\cap\colon V \otimes V^{\vee} \to \mathbf{1}$ satisfy:
+The cup $\cup\colon \emptystrand \to V^{\vee} \otimes V$ and cap $\cap\colon V \otimes V^{\vee} \to \emptystrand$ satisfy:
 
 $$
   (\cap \otimes \mathrm{id}_V) \circ
@@ -98,7 +98,7 @@ In knot coordinates, this constitutes the **saddle-point relation**: a strand me
 
 **(QU-2c) Non-degenerate Frobenius pairing** ($A \cong A^{\vee}$):
 
-The Frobenius pairing $\int_A \circ \mu\colon A \otimes A \to \mathbf{1}$ defines the **Markov trace of the product**:
+The Frobenius pairing $\int_A \circ \mu\colon A \otimes A \to \emptystrand$ defines the **Markov trace of the product**:
 
 $$
   \langle a, b \rangle_F
@@ -128,7 +128,7 @@ $$
   \qquad\text{(from the Hecke relation)}.
 $$
 
-The Hopf relation states that closing a braid word against its reverse yields the unknot (vacuum):
+The Hopf relation states that closing a braid word against its reverse yields the unknot (the vacuum loop):
 
 $$
   \mathrm{tr}_M\!\bigl(
@@ -137,7 +137,7 @@ $$
   = 
   \mathrm{tr}_M(1)
   = 
-  J_{0_1}(q).
+  J_{\unknot}(q).
 $$
 
 **(QU-2e) Coassociativity and counit**:
@@ -224,7 +224,7 @@ $$
   L_{-1}\,v_{\mathrm{vac}} =  0.
 $$
 
-The unknot ($v_{\mathrm{vac}} = 1 \in A_0$) produces the identity operator; translation annihilates the vacuum.
+The unit $v_{\mathrm{vac}} = 1 \in A_0$, the empty strand, produces the identity operator; translation annihilates the vacuum.
 
 ***
 
@@ -285,7 +285,7 @@ where $[\sigma_i, \sigma_j] = \sigma_i \sigma_j - \sigma_j \sigma_i$ and $\dagge
 
 **QUO-4: Categorical volume constraint**
 
-The exterior power $\Lambda^2 V$ maps onto $\mathbf{1}$ via a non-degenerate epimorphism $\epsilon$ preserved by gauge automorphisms. The antisymmetriser in $H_2(R, q)$ is:
+The exterior power $\Lambda^2 V$ maps onto $\emptystrand$ via a non-degenerate epimorphism $\epsilon$ preserved by gauge automorphisms. The antisymmetriser in $H_2(R, q)$ is:
 
 $$
   \mathrm{Alt}_2
@@ -301,7 +301,7 @@ $$
   \epsilon \circ \mathrm{Alt}_2
   = 
   \epsilon
-  \colon V^{\otimes 2} \to \mathbf{1},
+  \colon V^{\otimes 2} \to \emptystrand,
 $$
 
 and for every gauge automorphism $g \in \mathrm{Aut}^{\otimes}(\tau)$:

@@ -9,7 +9,7 @@ So the vacuum axioms **N0** (continuum), **N1** (no hidden symmetry) and **N2** 
 **The aether and its category**
 
 - **W0** *(Antiparticles)* Every object of $\mathcal{D}_R$ whose fibre is a finitely generated projective $R$-module has left and right duals. An antiparticle keeps the time of its particle: $T_{X^{\vee}} = (T_X)^{\vee}$ for every object $X$ of $\mathbf{C}$ with a dual $X^{\vee}$.
-- **W1** *(Detectability)* The aether has an [invariant integral](#def:quantum-universe) $\int \colon A \to \varnothing$, and it detects every element: for $a \in A_R$, if $\int ab = 0$ for every $b$, then $a = 0$.
+- **W1** *(Detectability)* The aether has an [invariant integral](#def:quantum-universe) $\int \colon A \to \emptystrand$, and it detects every element: for $a \in A_R$, if $\int ab = 0$ for every $b$, then $a = 0$.
 
 N0 to N2 are the vacuum axioms, named after Noether. W0 to W3 are the observability axioms, named after Wigner.
 

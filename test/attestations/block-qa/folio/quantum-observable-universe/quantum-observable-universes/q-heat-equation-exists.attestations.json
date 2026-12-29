@@ -266,6 +266,22 @@
         "reviewed_sha": "500ff7e99de75b6d93d7ae2f2e8ff9bb0992b519",
         "evidence": "exists_solution_both (q-heat-equation-exists.lean:99-107): C (for 1_C) and S are introduced; divided-power claim unconditional over a commutative ring with R-linear Delta_q, ordinary-series claim under every n! a unit. The narrative proof follows the Lean recursions.",
         "notes": "Fresh independent review after the archimedean tuple (C, Theta, G, S) was removed and each block names only the pieces it uses (owner 2026-12-22)."
+      },
+      {
+        "field_hash": {
+          "md": "b9d6c76c3249",
+          "ts": "8cf43518ab59",
+          "lean": "291a24b19cbf",
+          "lean_statement": "01d92f8db6ed"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:independent-agreement-review-tuple-minimal at 2026-12-22T14:48:30.000Z (md 4fa2c2ae213f) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
       }
     ],
     "proof-rater-strategy-clarity": [

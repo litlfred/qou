@@ -1,7 +1,7 @@
 Let $\mathbf{C}$ be a balanced braided monoidal category, with [clock](#def:categorical-time) $T^{n}$ and meeting time $M$. For all integers $n$ and all objects $X, Y, Z$:
 
 1. every morphism $f \colon X \to Y$ commutes with the clock, $f \circ T_X^{n} = T_Y^{n} \circ f$;
-2. the vacuum has no time: $T_{\mathbf{1}}^{n} = \mathrm{id}_{\mathbf{1}}$ and $M_{X, \mathbf{1}} = \mathrm{id}$;
+2. the vacuum has no time: $T_{\emptystrand}^{n} = \mathrm{id}_{\emptystrand}$ and $M_{X, \emptystrand} = \mathrm{id}$;
 3. the time of a pair is the time of the meetings and of the two parts,
 
 $$

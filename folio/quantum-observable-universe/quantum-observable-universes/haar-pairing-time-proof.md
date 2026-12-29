@@ -49,4 +49,4 @@ $$
   = \int ab .
 $$
 
-**The invariant integral.** The functional $h$ is invariant on both sides for the coproduct of $A$, which is the coproduct of $\mathcal{O}_q(\mathrm{SU}(2))$, and it is a map of comodules $A \to \varnothing$ by the [proof of the theorem on the comodule universe](#prf:comodule-universe). For one loop, one value: on a finite truncation the pairing is perfect, and by item 1 a turn can be moved across it. $\square$
+**The invariant integral.** The functional $h$ is invariant on both sides for the coproduct of $A$, which is the coproduct of $\mathcal{O}_q(\mathrm{SU}(2))$, and it is a map of comodules $A \to \emptystrand$ by the [proof of the theorem on the comodule universe](#prf:comodule-universe). For one loop, one value: on a finite truncation the pairing is perfect, and by item 1 a turn can be moved across it. $\square$

@@ -15,7 +15,7 @@ export default proposition({
     { kind: "caveat", date: "2026-12-08", body: "No Lean declaration states this conjecture. `QOU.FluidDynamics.observability_q_independent` models no category, no Ad(A) and no differential d_q: its q-independence holds by definition of a constant function and its observability is a structure field, so it is not referenced here. The new declaration `QOU.ObservabilitySection.observable_section_independent` does model the category and the differential (2026-12-25)." },
   ],
   title:
-    "Observability is a base property: $\\mathrm{Hom}(\\mathbf{1}, \\mathrm{Ad}(A)) = 0$ is independent of the aether section",
+    "Observability is a base property: $\\mathrm{Hom}(\\varnothing, \\mathrm{Ad}(A)) = 0$ is independent of the aether section",
   uses: ["def:aether-line-bundle"],
   cites: ["lusztig1989", "rosso1988", "andersen1992"],
   tags: [

@@ -78,8 +78,8 @@ axiom W2 gives the volume form, and $p$ with $p^4 \neq 1$. That relation
 remains a premise: it is not one of the axioms.
 
 The reason is a quarter turn. Write $B$ for the crossing of $V$ with itself,
-$\varepsilon : V \otimes V \to \mathbf 1$ for the volume form,
-$\eta : \mathbf 1 \to V \otimes V$ for the coform, dual to $\varepsilon$ by the
+$\varepsilon : V \otimes V \to \emptystrand$ for the volume form,
+$\eta : \emptystrand \to V \otimes V$ for the coform, dual to $\varepsilon$ by the
 two snake identities ([fundamental object](#def:fundamental-object)), and $U = \eta\varepsilon$
 for the cup–cap. Bending one strand of a crossing around with $\eta$ and
 $\varepsilon$ gives, by naturality of the braiding, the inverse crossing
@@ -90,7 +90,7 @@ $-s^{-1}$ is the eigenvalue that axiom W2 puts on the volume form. Multiplying
 the formula for $B^{-1}$ by $B$ gives a linear relation between $B$, $1$ and
 $U$, and eliminating $U$ leaves $(1 - p^3 s^{-1})(B + s^{-1}) = 0$. The crossing
 is not a scalar, since a scalar crossing would make $V \otimes V$ factor through
-$\mathbf 1$, which rank two forbids. So over a domain, where the free
+$\emptystrand$, which rank two forbids. So over a domain, where the free
 fibre makes the endomorphisms of $V \otimes V$ torsion-free, $s = p^3$. If also
 $p^4 \neq 1$, the linear relation can be solved for $B$:
 

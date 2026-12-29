@@ -1,7 +1,7 @@
-Let $\mathbf{C}$ be a :refterm[braided monoidal category]{#braided-monoidal-category}, with braiding $\beta$. A **:defterm[Frobenius--Hopf aether]{#frobenius-hopf-aether}** is a sextuple $(A, \mu, \eta, \Delta, \varepsilon, S)$ in $\mathbf{C}$ equipped with a Frobenius form $\lambda \colon A \to \mathbf{1}$ satisfying the following axioms:
+Let $\mathbf{C}$ be a :refterm[braided monoidal category]{#braided-monoidal-category}, with braiding $\beta$. A **:defterm[Frobenius--Hopf aether]{#frobenius-hopf-aether}** is a sextuple $(A, \mu, \eta, \Delta, \varepsilon, S)$ in $\mathbf{C}$ equipped with a Frobenius form $\lambda \colon A \to \emptystrand$ satisfying the following axioms:
 
-1. **Algebra structure:** The morphisms $\mu \colon A \otimes A \to A$ and $\eta \colon \mathbf{1} \to A$ make $A$ an associative unital algebra object in $\mathbf{C}$.
-2. **Coalgebra structure and antipode:** The morphisms $\Delta \colon A \to A \otimes A$ and $\varepsilon \colon A \to \mathbf{1}$ make $A$ a coassociative counital coalgebra object.
+1. **Algebra structure:** The morphisms $\mu \colon A \otimes A \to A$ and $\eta \colon \emptystrand \to A$ make $A$ an associative unital algebra object in $\mathbf{C}$.
+2. **Coalgebra structure and antipode:** The morphisms $\Delta \colon A \to A \otimes A$ and $\varepsilon \colon A \to \emptystrand$ make $A$ a coassociative counital coalgebra object.
 
    The antipode $S \colon A \to A$ is an *anti-automorphism of the whole structure*:
 
@@ -20,7 +20,7 @@ Let $\mathbf{C}$ be a :refterm[braided monoidal category]{#braided-monoidal-cate
    The antipode is not required to be an involution. The classical antipode of a group algebra $k[G]$, $g \mapsto g^{-1}$, squares to the identity, as does the antipode of every commutative or cocommutative Hopf algebra; the antipode of the Taft algebra $H_4$ does not.
 
 3. **Frobenius relation:** The multiplication and the comultiplication satisfy $\Delta \circ \mu = (\mu \otimes \mathrm{id}_A) \circ \alpha^{-1} \circ (\mathrm{id}_A \otimes \Delta)$ and $\Delta \circ \mu = (\mathrm{id}_A \otimes \mu) \circ \alpha \circ (\Delta \otimes \mathrm{id}_A)$ as morphisms $A \otimes A \to A \otimes A$, where $\alpha$ is the associator in $\mathbf{C}$.
-4. **Non-degeneracy:** Write $\mathrm{ev} = \lambda \circ \mu \colon A \otimes A \to \mathbf{1}$ for the bilinear pairing $\langle a, b \rangle_F = \lambda(\mu(a \otimes b))$. There is a morphism $\mathrm{coev} \colon \mathbf{1} \to A \otimes A$ satisfying both [snake identities](#def:snake-identity):
+4. **Non-degeneracy:** Write $\mathrm{ev} = \lambda \circ \mu \colon A \otimes A \to \emptystrand$ for the bilinear pairing $\langle a, b \rangle_F = \lambda(\mu(a \otimes b))$. There is a morphism $\mathrm{coev} \colon \emptystrand \to A \otimes A$ satisfying both [snake identities](#def:snake-identity):
 
 ```tex
 \[

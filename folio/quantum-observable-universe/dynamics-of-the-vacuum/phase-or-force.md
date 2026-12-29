@@ -4,5 +4,5 @@
 2. *The action is their sum: $a_X = F^Y_X \circ (\pi \otimes \mathrm{id}_X) + \varphi^Y_X \circ (\mathrm{ev}_Y \otimes \mathrm{id}_X)$.*
 3. *$F^Y_X = 0$ exactly when $T_{Y,X} = \mathrm{id}_Y \otimes \varphi^Y_X$.*
 4. *If $T_{Y,X} = \mathrm{id}_Y \otimes \chi$, then $\chi = \varphi^Y_X$. So $Y$ meets $X$ by a phase exactly when the force is zero, and the phase is unique.*
-5. *$\varphi^Y_{\mathbf{1}} = \mathrm{id}$, and $\varphi^Y_{X \otimes X'} = \varphi^Y_X \otimes \varphi^Y_{X'}$ when the forces of $Y$ on $X$ and on $X'$ are zero.*
-6. *The carrier is zero exactly when $\mathrm{ev}_Y \colon Y^* \otimes Y \to \mathbf{1}$ is an isomorphism, that is, when $Y$ is a line.*
+5. *$\varphi^Y_{\emptystrand} = \mathrm{id}$, and $\varphi^Y_{X \otimes X'} = \varphi^Y_X \otimes \varphi^Y_{X'}$ when the forces of $Y$ on $X$ and on $X'$ are zero.*
+6. *The carrier is zero exactly when $\mathrm{ev}_Y \colon Y^* \otimes Y \to \emptystrand$ is an isomorphism, that is, when $Y$ is a line.*

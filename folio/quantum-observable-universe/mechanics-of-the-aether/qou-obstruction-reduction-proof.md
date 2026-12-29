@@ -1,7 +1,7 @@
 *What the axioms supply, and what they do not.* Three facts are relevant to the hypothesis of the Wigner–Euler conjecture.
 
 **Step 1: Observability kills $HH^0$.**
-The QOU axiom $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$
+The QOU axiom $\mathrm{Hom}(\emptystrand, \mathrm{Ad}(A)) = 0$
 ([observability](#def:quantum-observable-universe)) is the statement
 
 $$

@@ -2,7 +2,7 @@ Everything follows from two facts: $T$ slides through every process, and the tim
 
 *Item 1.* In $T_Z \circ Q \circ P - Q \circ P$ the turn can be left at the end, or moved by naturality between $Q$ and $P$. Taking the common factor out on one side or the other gives the two expressions.
 
-*Item 2.* The unit has no time, $T_{\mathbf{1}} = \mathrm{id}$. If $x$ starts or ends at $\mathbf{1}$, move the turn to that end, where it disappears. Then $d_T(x) = x - x$.
+*Item 2.* The unit has no time, $T_{\emptystrand} = \mathrm{id}$. If $x$ starts or ends at $\emptystrand$, move the turn to that end, where it disappears. Then $d_T(x) = x - x$.
 
 *Item 3.* By balancing, one turn of $P \otimes Q$ is $M_{X',Y'} \circ (T_{X'}P \otimes T_{Y'}Q)$. Write $M_{X',Y'} = \mathrm{id} + (M_{X',Y'} - \mathrm{id})$, which splits off the last term. In what is left, put $T_{X'}P = P + d_T(P)$ and $T_{Y'}Q = Q + d_T(Q)$ and expand. The term $P \otimes Q$ cancels and three terms remain. The quadratic term is there because a turn is a finite step and not an infinitesimal one.
 

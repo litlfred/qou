@@ -8,8 +8,8 @@ discussion is in
 
 | Particle | Knot | Hecke word | $\gamma$ | $\sigma_0$ | $\sigma_1$ | $L_+$ | $L_-$ | $e^-$ | net |
 |----------|------|-----------|------:|------:|------:|------:|------:|------:|----:|
-| $\nu$ | unknot $0_1$ | $\mathbf{1}$ | $+1$ | — | — | — | — | — | $+1.000$ |
-| $\gamma$ | chiral gauge superposition (bare sector $\varnothing$) | $1 + \phi_0\sigma_0 + \phi_1\sigma_1 + \phi_{01}\sigma_0\sigma_1^{-1}$ (bare $\mathbf{1}$) | $+1$ | — | — | — | — | — | $+1.000$ |
+| $\nu$ | unknot $\unknot$ | $\mathbf{1}$ | $+1$ | — | — | — | — | — | $+1.000$ |
+| $\gamma$ | chiral gauge superposition (bare sector $\emptystrand$) | $1 + \phi_0\sigma_0 + \phi_1\sigma_1 + \phi_{01}\sigma_0\sigma_1^{-1}$ (bare $\mathbf{1}$) | $+1$ | — | — | — | — | — | $+1.000$ |
 | $\sigma_0$ | virtual | $\sigma_0$ | — | $+1$ | — | — | — | — | $+1.000$ |
 | $\sigma_1$ | virtual | $\sigma_1$ | — | — | $+1$ | — | — | — | $+1.000$ |
 | $L_+$ (:refterm[Coxeter step]{#coxeter-step}) | unknot (closure in $B_3$) | $\sigma_0\sigma_1$ | — | — | — | $+1$ | — | — | $+1.000$ |

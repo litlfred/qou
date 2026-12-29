@@ -231,6 +231,22 @@
         "reviewed_at": "2026-12-08T00:42:26.313Z",
         "reviewed_sha": "bafe5a6303bbbad1885238259c71cb04603a87e8",
         "notes": "aether_parameter_exists_statement takes exactly the stated hypotheses (invertible braiding with T^2 != 1, quadratic relation, lambda+ lambda- = -1, q = lambda+ a unit) and proves the Hecke relation, q^2 != 1, the Hecke relation of T^-1 at q^-1, and, along an injective map into an ordered field with phi q > 0, not-a-root-of-unity and exactly one of q, q^-1 exceeding 1; no sorry/axiom. The derivation of the quadratic relation is a marked remark and Step 1 of the proof says it is not proved; Steps 2-4 explain the argument."
+      },
+      {
+        "field_hash": {
+          "md": "002b7f45dc30",
+          "ts": "2060867c4542",
+          "lean": "3d7a2c80145c",
+          "lean_statement": "5b9cfdd14722"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:rc-drain-nz-review3-2026-12-08 at 2026-12-08T00:42:26.313Z (md 91bf6d97b087) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
       }
     ],
     "proof-rater-strategy-clarity": [

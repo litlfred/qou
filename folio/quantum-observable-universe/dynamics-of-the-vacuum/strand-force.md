@@ -1,4 +1,4 @@
-Let $\mathbf{C}$ be a preadditive braided monoidal category with biadditive tensor product and braiding $\beta$, and let $Y$ be an object with a dual $Y^*$, evaluation $\mathrm{ev}_Y \colon Y^* \otimes Y \to \mathbf{1}$ and coevaluation $\mathbf{1} \to Y \otimes Y^*$. For an object $X$ write
+Let $\mathbf{C}$ be a preadditive braided monoidal category with biadditive tensor product and braiding $\beta$, and let $Y$ be an object with a dual $Y^*$, evaluation $\mathrm{ev}_Y \colon Y^* \otimes Y \to \emptystrand$ and coevaluation $\emptystrand \to Y \otimes Y^*$. For an object $X$ write
 $$
   T_{Y,X} \;=\; \beta_{X,Y} \circ \beta_{Y,X} \colon Y \otimes X \to Y \otimes X
 $$
@@ -9,9 +9,9 @@ $$
 
 Suppose the vacuum splits off the pair: there are an object $G_Y$ and morphisms
 $$
-  v \colon \mathbf{1} \to Y^* \otimes Y, \qquad \iota \colon G_Y \to Y^* \otimes Y, \qquad \pi \colon Y^* \otimes Y \to G_Y
+  v \colon \emptystrand \to Y^* \otimes Y, \qquad \iota \colon G_Y \to Y^* \otimes Y, \qquad \pi \colon Y^* \otimes Y \to G_Y
 $$
-with $\mathrm{ev}_Y \circ v = \mathrm{id}_{\mathbf{1}}$, $\mathrm{ev}_Y \circ \iota = 0$, $\pi \circ \iota = \mathrm{id}$ and $\iota \circ \pi + v \circ \mathrm{ev}_Y = \mathrm{id}$. This holds, for example, when idempotents split and the loop value of $Y$ is a unit.
+with $\mathrm{ev}_Y \circ v = \mathrm{id}_{\emptystrand}$, $\mathrm{ev}_Y \circ \iota = 0$, $\pi \circ \iota = \mathrm{id}$ and $\iota \circ \pi + v \circ \mathrm{ev}_Y = \mathrm{id}$. This holds, for example, when idempotents split and the loop value of $Y$ is a unit.
 
 1. The object $G_Y$ is the :defterm[carrier]{#force-carrier} of $Y$.
 2. The :defterm[phase operator]{#phase-operator} of $Y$ on $X$ is $\varphi^Y_X = a_X \circ (v \otimes \mathrm{id}_X) \colon X \to X$.

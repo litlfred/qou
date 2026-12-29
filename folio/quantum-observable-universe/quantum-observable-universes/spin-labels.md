@@ -3,7 +3,7 @@ Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-
 ```tex
 \begin{equation}\label{eq:spin-labels-diagram}
 \begin{tikzcd}[column sep=2em]
-  V_0 = \mathbf{1} & V_{1/2} = V & V_1 = \mathrm{Ad}(A) & V_{3/2} & \cdots
+  V_0 = \varnothing & V_{1/2} = V & V_1 = \mathrm{Ad}(A) & V_{3/2} & \cdots
 \end{tikzcd}
 \qquad (\dim \tau(V_j) = 2j+1)
 \end{equation}

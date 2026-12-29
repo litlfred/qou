@@ -29,7 +29,7 @@ For Breit--Wheeler pair production $\gamma\gamma \to e^-e^+$, the full interacti
 $$
   \mathcal{S}(\gamma_1, \gamma_2)
   =
-  \underbrace{d_{\mathrm{triv}}(q) \cdot P_{T_{1,0}}}_{\text{elastic: polarisation change}}
+  \underbrace{d_{\mathrm{triv}}(q) \cdot P_{\unknot}}_{\text{elastic: polarisation change}}
   +
   \underbrace{d_{\Box}(q) \cdot P_{T_{2,1}}}_{\text{single crossing}}
   +
@@ -48,4 +48,4 @@ All channels fire simultaneously. Two incoming photons can:
 
 These events occur in a single interaction. The quantum dimension $d_\lambda(q)$ weights each channel. The branching ratios depend entirely on $q$ and the incoming photon polarisation content $\varphi_0, \varphi_1$.
 
-Experiments detect the dominant channel, which carries the largest weight. Which channel that is depends on $q$; it is decided at the comparison with measurement, by evaluating the weights at the observed value of $q$, and is not part of [knot operator selection](#prop:knot-operator-selection). The subdominant channels contribute to radiative corrections, vacuum polarisation, and the running of coupling constants. The elastic channel ($T_{1,0}$) is always present: photon--photon scattering without pair creation is the leading process, and pair creation is a threshold-activated subdominant channel.
+Experiments detect the dominant channel, which carries the largest weight. Which channel that is depends on $q$; it is decided at the comparison with measurement, by evaluating the weights at the observed value of $q$, and is not part of [knot operator selection](#prop:knot-operator-selection). The subdominant channels contribute to radiative corrections, vacuum polarisation, and the running of coupling constants. The elastic channel ($\unknot$) is always present: photon--photon scattering without pair creation is the leading process, and pair creation is a threshold-activated subdominant channel.

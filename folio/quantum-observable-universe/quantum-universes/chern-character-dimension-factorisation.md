@@ -1,6 +1,6 @@
 This remark relates the [Chern character](#def:chern-character) to the categorical dimension.
 
-**The factorisation of the categorical dimension.** Whenever $\mathbf{C}$ is a [rigid monoidal category](#def:rigid-monoidal-category) with $\mathrm{End}_{\mathbf{C}}(\mathbf{1}) \cong R$, the categorical trace $\mathrm{tr} \colon \mathrm{End}_{\mathbf{C}}(X) \to \mathrm{End}_{\mathbf{C}}(\mathbf{1}) \cong R$ is cyclic, $\mathrm{tr}(fg) = \mathrm{tr}(gf)$, on all composable morphisms $f \colon X \to Y$ and $g \colon Y \to X$. Cyclicity annihilates all categorical commutators, so $\mathrm{tr}$ descends to an $R$-linear evaluation functional
+**The factorisation of the categorical dimension.** Whenever $\mathbf{C}$ is a [rigid monoidal category](#def:rigid-monoidal-category) with $\mathrm{End}_{\mathbf{C}}(\emptystrand) \cong R$, the categorical trace $\mathrm{tr} \colon \mathrm{End}_{\mathbf{C}}(X) \to \mathrm{End}_{\mathbf{C}}(\emptystrand) \cong R$ is cyclic, $\mathrm{tr}(fg) = \mathrm{tr}(gf)$, on all composable morphisms $f \colon X \to Y$ and $g \colon Y \to X$. Cyclicity annihilates all categorical commutators, so $\mathrm{tr}$ descends to an $R$-linear evaluation functional
 
 $$
   \mathrm{ev} \colon HH_0(\mathbf{C}) \longrightarrow R, \qquad \mathrm{ev}[f] = \mathrm{tr}(f),

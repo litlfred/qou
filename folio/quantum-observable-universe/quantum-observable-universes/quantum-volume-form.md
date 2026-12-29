@@ -21,6 +21,6 @@ $$
 
 3. ***(Top degree.)*** *$\Lambda$ is free over $R$ on the increasing products of the $\xi_i$. For every $f$ the product $\xi_{f(0)} \cdots \xi_{f(n-1)}$ is $(-q)^{\ell(f)}\, \omega$ if $f$ is a permutation, and $0$ if not. So the top degree is $R\,\omega$, free of rank one.*
 
-4. ***(Invariance.)*** *$\delta(\omega) = 1 \otimes \omega$. The top degree is the trivial comodule, and $\omega \mapsto 1$ is an isomorphism of it with $\mathbf{1}$.*
+4. ***(Invariance.)*** *$\delta(\omega) = 1 \otimes \omega$. The top degree is the trivial comodule, and $\omega \mapsto 1$ is an isomorphism of it with $\emptystrand$.*
 
-For $n = 2$ the determinant is $x_{00} x_{11} - q\, x_{01} x_{10}$, and $\omega \mapsto 1$ is the $q$-form of the [determinant form](#lem:qou-exists-axiom-4): the isomorphism $\Lambda_q^2 V \cong \mathbf{1}$ of axiom W2 for the standard comodule $V$ of $\mathcal{O}_q(\mathrm{SL}_2)$. The determinant form itself is the case $q = 1$. The results are classical over a field (Kassel \cite{kassel1995} for $n = 2$, Klimyk–Schmüdgen \cite{klimyk-schmudgen1997} for every $n$); here $R$ is any commutative ring and $q$ any unit, roots of unity included.
+For $n = 2$ the determinant is $x_{00} x_{11} - q\, x_{01} x_{10}$, and $\omega \mapsto 1$ is the $q$-form of the [determinant form](#lem:qou-exists-axiom-4): the isomorphism $\Lambda_q^2 V \cong \emptystrand$ of axiom W2 for the standard comodule $V$ of $\mathcal{O}_q(\mathrm{SL}_2)$. The determinant form itself is the case $q = 1$. The results are classical over a field (Kassel \cite{kassel1995} for $n = 2$, Klimyk–Schmüdgen \cite{klimyk-schmudgen1997} for every $n$); here $R$ is any commutative ring and $q$ any unit, roots of unity included.

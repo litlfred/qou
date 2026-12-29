@@ -32,7 +32,7 @@ and these are the entries of $s \cdot \mathrm{id} + t E$. The pair is unique: $s
 
 **Step 3: the coaction.** Let $u$ be the matrix of generators of $\mathcal{O}_{q^{-1}}(\mathrm{SU}(2))$. Its relations say that $e_i \otimes e_j \mapsto \sum e_k \otimes e_l \otimes u_{ki}u_{lj}$ fixes $v$, and that the linear form $\epsilon_v$ with values $0, 1, -q^{-1}, 0$ is invariant. Since $E = v\,\epsilon_v$, the map $E$ commutes with the coaction, and so does $s \cdot \mathrm{id} + tE$. A homomorphism $\mathcal{O}_{q^{-1}}(\mathrm{SU}(2)) \to H$ keeps the relations. This proves item 2.
 
-**Step 4: the algebra.** Let $e = \eta \circ \epsilon$, so that $e^2 = \delta e$, and write $\tau(e) = s \cdot \mathrm{id} + tE$ by item 1. One shows that $s = 0$. The map $\tau(e)$ passes through $\tau(\mathbf{1}) \cong R$. So its matrix is a column times a row, and all its $2 \times 2$ minors vanish. The minor in rows and columns $00, 11$ is $s^2$, and the minor in rows and columns $00, 01$ is $s(s + t)$, so $s^2 = st = 0$. The row times the column is $\tau(\epsilon) \circ \tau(\eta) = \delta$, and it is also the trace of the matrix:
+**Step 4: the algebra.** Let $e = \eta \circ \epsilon$, so that $e^2 = \delta e$, and write $\tau(e) = s \cdot \mathrm{id} + tE$ by item 1. One shows that $s = 0$. The map $\tau(e)$ passes through $\tau(\emptystrand) \cong R$. So its matrix is a column times a row, and all its $2 \times 2$ minors vanish. The minor in rows and columns $00, 11$ is $s^2$, and the minor in rows and columns $00, 01$ is $s(s + t)$, so $s^2 = st = 0$. The row times the column is $\tau(\epsilon) \circ \tau(\eta) = \delta$, and it is also the trace of the matrix:
 $$
   \delta = 4s + t\,(1 + q^{-2}).
 $$

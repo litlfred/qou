@@ -10,7 +10,7 @@ underlying space, not the quantum dimension.
 
 The *symmetric-square gate* asks that $\mathrm{Sym}^2 W$ contain no copy of the unit. The rank-three
 object of [the flavoured universe](#def:flavoured-quantum-observable-universe) must pass it, since
-$\mathrm{Hom}(\mathbb{1}, W \otimes W) = 0$.
+$\mathrm{Hom}(\emptystrand, W \otimes W) = 0$.
 
 With the input above, a multiplicity space of dimension $m$ contributes $\binom{m+1}{2}$ singlets to
 $\mathrm{Sym}^2 W$ when $2j$ is even and $\binom{m}{2}$ when $2j$ is odd, and the cross terms

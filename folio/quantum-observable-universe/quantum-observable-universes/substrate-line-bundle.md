@@ -5,7 +5,7 @@ The **:defterm[aether line bundle]{#aether-line-bundle}** is the trivial $\mathb
 $$
   \mathcal{Q}
   = 
-  \mathrm{End}(\mathbf{1}) \otimes_\mathbb{Z} \mathbb{G}_m
+  \mathrm{End}(\emptystrand) \otimes_\mathbb{Z} \mathbb{G}_m
    \to 
   \mathrm{Spec}R,
 $$

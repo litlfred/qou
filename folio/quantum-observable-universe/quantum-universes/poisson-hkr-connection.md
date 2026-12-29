@@ -7,12 +7,12 @@ $$
 \xrightarrow{ \sim }
 \Gamma\!\bigl(\Lambda^2 T_A\bigr)
 = 
-\mathrm{Hom}_{\mathbf{C}}\!\bigl(\mathbf{1},
+\mathrm{Hom}_{\mathbf{C}}\!\bigl(\emptystrand,
   \Lambda^2(\Omega^1(A)^{\vee})\bigr).
 $$
 
 The image $\pi := \mathrm{HKR}(\phi_1)$ is a global section of the bivector object $\Pi$. The Jacobi identity on $\pi$ corresponds to the Maurer--Cartan equation $[\phi_1, \phi_1] = 0$.
 
-**Internal vs. external.** The classical approach defines the Poisson bracket by passing through $\tau$ to the vector-space level and invoking HKR. The internal definition avoids this detour. The bivector $\pi \colon \mathbf{1} \to \Pi$ and the contraction live entirely inside $\mathbf{C}$.
+**Internal vs. external.** The classical approach defines the Poisson bracket by passing through $\tau$ to the vector-space level and invoking HKR. The internal definition avoids this detour. The bivector $\pi \colon \emptystrand \to \Pi$ and the contraction live entirely inside $\mathbf{C}$.
 
 **Model: skew-Poisson integration.** When $\mathbf{C} = \mathrm{Mod}(\mathbb{F}_p)$ and $A = \mathcal{O}(H)$, the comparison is with the bracket of the skew-Poisson integration theorem, stated in the chapter on models of quantum observable universes: a filtered bracket on the letters of one-dimensional distribution algebras that vanishes on letters of the same factor. Whether it is a specialisation of the internal Poisson object is open. The integration theorem builds a non-commutative formal group over the field $\mathbb{F}_p$ itself; it does not lift to $\mathbb{Z}_p$.
