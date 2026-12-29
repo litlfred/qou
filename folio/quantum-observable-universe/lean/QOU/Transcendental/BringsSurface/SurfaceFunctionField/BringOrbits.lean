@@ -5,6 +5,7 @@ import QOU.Transcendental.BringsSurface.SurfaceFunctionField
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.IsCanonicalIff
 import MathlibExt.EquivariantBijection
 import QOU.MathlibExt.RiemannHurwitz.BringOrbitsAndQuotients
+import Mathlib.Analysis.Complex.Polynomial.Basic
 
 set_option autoImplicit false
 

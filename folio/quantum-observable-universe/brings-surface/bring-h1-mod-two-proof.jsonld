@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bring-h1-mod-two"
   ],
+  "leanRef": "qou:QOU.BringsSurface.BringH1ModTwo.bring_h1_mod_two_every_item",
   "text": "bring-h1-mod-two-proof.md",
   "provenance": "authored"
 }

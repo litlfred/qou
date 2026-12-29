@@ -1,6 +1,6 @@
 Item 1 is a congruence check modulo $4$ and modulo $3$. Modulo $4$, the expression $5d^3 + 7d^5$ is $d^3(1 + 3d^2)$; for $d$ odd, $3d^2 \equiv 3$, so the factor $1 + 3d^2$ is divisible by $4$, and for $d$ even, $d^3$ is. Modulo $3$ it is $2d^3 + d^5 = d^3(2 + d^2)$, and $d^2 \equiv 1$ whenever $3 \nmid d$. Summing over divisors keeps divisibility, so the coefficients of $a_6$ are integers and the curve is defined over $\mathbb{Z}[[q]]$.
 
-For item 2 use the standard invariants of a Weierstrass curve. With $a_1 = 1$ and $a_2 = a_3 = 0$ we have $b_2 = 1$, $b_4 = 2a_4$, $b_6 = 4a_6$ and $b_8 = a_6 - a_4^2$, so
+For item 2 use the standard invariants of a Weierstrass curve. With $a_1 = 1$ and $a_2 = a_3 = 0$ one has $b_2 = 1$, $b_4 = 2a_4$, $b_6 = 4a_6$ and $b_8 = a_6 - a_4^2$, so
 
 $$
 c_4 = b_2^2 - 24 b_4 = 1 - 48 a_4, \qquad c_6 = -b_2^3 + 36 b_2 b_4 - 216 b_6 = -1 + 72 a_4 - 864 a_6 .

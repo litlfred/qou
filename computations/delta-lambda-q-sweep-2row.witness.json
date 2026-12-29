@@ -1,13 +1,13 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T06:33:08.283211+00:00",
-  "commitSha": "7a4d7d5fb4129100f778f6537ac8373fb4ab3e26",
-  "durationMs": 1433,
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T19:23:18.845765+00:00",
+  "commitSha": "bc2d77efbcbce5a64ceefee749afb58743acbb67",
+  "durationMs": 471,
   "computation": "delta-lambda-q-sweep-2row",
   "scriptFile": "delta_lambda_q_sweep_2row_dominance.py",
-  "scriptHash": "6a6d3951cb2e",
-  "scriptCommitSha": "7a4d7d5fb4129100f778f6537ac8373fb4ab3e26",
+  "scriptHash": "18688a19eb0a",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -15,12 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -53,7 +56,7 @@
         "mass_2row": 0.04789865839520879,
         "mass_gt_2row": 0.0,
         "frac_gt_2row": 0.0,
-        "elapsed_sec": 0.3621408939361572,
+        "elapsed_sec": 0.12021398544311523,
         "per_partition": [
           {
             "partition": [
@@ -176,7 +179,7 @@
         "mass_2row": 0.05204957256118617,
         "mass_gt_2row": 0.0,
         "frac_gt_2row": 0.0,
-        "elapsed_sec": 0.024564027786254883,
+        "elapsed_sec": 0.005013942718505859,
         "per_partition": [
           {
             "partition": [
@@ -299,7 +302,7 @@
         "mass_2row": 0.0870766645060889,
         "mass_gt_2row": 0.0,
         "frac_gt_2row": 0.0,
-        "elapsed_sec": 0.026945829391479492,
+        "elapsed_sec": 0.004917621612548828,
         "per_partition": [
           {
             "partition": [
@@ -422,7 +425,7 @@
         "mass_2row": 0.21571425294236107,
         "mass_gt_2row": 0.0,
         "frac_gt_2row": 0.0,
-        "elapsed_sec": 0.03099799156188965,
+        "elapsed_sec": 0.004817008972167969,
         "per_partition": [
           {
             "partition": [
@@ -545,7 +548,7 @@
         "mass_2row": 0.25970518522497765,
         "mass_gt_2row": 0.0,
         "frac_gt_2row": 0.0,
-        "elapsed_sec": 0.03227591514587402,
+        "elapsed_sec": 0.004801034927368164,
         "per_partition": [
           {
             "partition": [
@@ -667,5 +670,8 @@
       "prop:rho-k-h3a-refinement",
       "prop:categorical-mass-markov"
     ]
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "q sweep 1.001 to q0; the only pin evaluated is the proton q0 (Q_MP)"
 }

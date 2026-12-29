@@ -671,6 +671,22 @@
         "reviewed_sha": "7d96aea0b53afe6b5264a2df531cde7d94f4cbc1",
         "evidence": "Full read (prose section intro, ~0.9kB). The block is honest about provenance ('We rely on established results ... The encounter mechanism packages these known facts'). Nine categories clean; trap-superlative recorded separately."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "80ef8fe35e13",
+          "ts": "7efbdb708ad3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e7eb1dd2a6f1fa511c9a4280c8db0495c6635a05",
+        "evidence": "Read on 2026-12-27: the statement is QOU.HyperbolicVolume.volume_eq_of_homeomorph (two free actions through SL2(C), homeomorphic quotients, fundamental domains of finite volume), and the proof follows the Lean steps (orientation sign, closed case, exhaustion by shrunk horoballs); linking pages use only the equality of volumes."
+      }
     ]
   }
 }

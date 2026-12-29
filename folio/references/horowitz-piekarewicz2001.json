@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "horowitz-piekarewicz2001",
+  "type": "article-journal",
+  "title": "Neutron star structure and the neutron radius of 208Pb",
+  "author": [
+    {
+      "family": "Horowitz",
+      "given": "C. J."
+    },
+    {
+      "family": "Piekarewicz",
+      "given": "J."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "volume": "86",
+  "page": "5647",
+  "DOI": "10.1103/PhysRevLett.86.5647",
+  "URL": "https://doi.org/10.1103/PhysRevLett.86.5647",
+  "note": "verified 2026-12-27 on the arXiv API record astro-ph/0010227 (title, authors, journal reference Phys. Rev. Lett. 86 (2001) 5647, DOI)."
+}

@@ -15,10 +15,10 @@
 
   Vectors are `Fin 3 → R`; `C` stands for the value of `curl ξ` at the point,
   `g` for the value of `∇f`.  The differential-form facts that turn these into
-  statements about `Θ` are standard and are stated, not formalised:
-  `ξ♭ ∧ dξ♭ = (ξ·curl ξ) vol` (identity D1 of
-  `docs/audits/2026-10-12-ns-attack-vectors-unforced.md` §2), and
-  `dξ♭(v, w) = (curl ξ)·(v × w)` for the Euclidean metric.
+  statements about `Θ` are proved in `QOU.FluidDynamics.PlaneFieldCalculus`, over a
+  commutative ring with three derivations: `ξ♭ ∧ dξ♭ = (ξ·curl ξ) vol` (`wedge_dform`,
+  identity D1 of `docs/audits/2026-10-12-ns-attack-vectors-unforced.md` §2),
+  `dξ♭(v, w) = (curl ξ)·(v × w)` (`dform_eq_curl`) and the product rule (`curl_smul`).
 
   * `helicity_rescale` — identity D2: with `ω = f ξ` and
     `curl ω = f curl ξ + ∇f × ξ`, `ω·curl ω = f² (ξ·curl ξ)`.
@@ -46,6 +46,7 @@
 -/
 
 import Mathlib.LinearAlgebra.CrossProduct
+import Mathlib.Tactic.LinearCombination
 
 namespace QOU.FluidDynamics
 

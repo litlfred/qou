@@ -55,6 +55,23 @@
         "reviewed_at": "2026-11-21T08:15:56.465Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: two sentences rephrased. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: mass-tower-coefficient-stratification.lean:61-64 `theorem mass_tower_coefficient_stratification (term : MassTowerTerm) : stratumDepth term ≤ 4 := by cases term <;> decide`; docstring 'The full narrative claim … is not formalised here'"
+      },
+      {
+        "field_hash": {
+          "md": "c4db16b75964",
+          "ts": "8acf7e05dd87",
+          "lean": "cffbee847974",
+          "lean_statement": "7f369ae85275"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a80f84d7672cc39490461f721337238fe96904a5",
+        "evidence": "mass_tower_coefficient_stratification",
+        "notes": "Statement and proof agree with the Lean, with the same hypotheses."
       }
     ],
     "milnor-amalgamated-flow": [

@@ -39,6 +39,22 @@
         "reviewed_at": "2026-12-22T15:38:49.307Z",
         "reviewed_sha": "3327593f2942cc4d7d155694f900f90b143dc432",
         "notes": "t = 0 specialisation now names the independent slots W_{qt}, W_t of the cleared relation, which is exactly how the Lean IsQSchwarzChristoffelStep takes them (Wt, Wqt free). (RT-3 pass 21, 2026-12-22)"
+      },
+      {
+        "field_hash": {
+          "md": "5287244d13d9",
+          "ts": "b9944374ca51",
+          "lean": "06cffe5673be",
+          "lean_statement": "c847ea680f3c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbb81c6f690e9780dfbadb2eff85b71054d2d1fa",
+        "evidence": "The Lean theorem named in lean.ref states every item of the page, and the narrative proof follows the same steps. Compiled with exit 0; axioms propext, Classical.choice, Quot.sound."
       }
     ]
   }

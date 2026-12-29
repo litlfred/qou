@@ -2,6 +2,7 @@
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.RingTheory.Ideal.Maps
+import Mathlib.Tactic.NoncommRing
 
 /-!
 # Traceless endomorphisms: submodules stable under conjugation are ideals

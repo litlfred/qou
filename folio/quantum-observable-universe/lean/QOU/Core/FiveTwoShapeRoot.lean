@@ -1,6 +1,7 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # QOU.Core.FiveTwoShapeRoot — the 5₂ shape from its cubic and a formal discriminant root

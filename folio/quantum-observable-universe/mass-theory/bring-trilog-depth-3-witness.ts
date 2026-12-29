@@ -13,7 +13,7 @@ export default conjecture({
       "computations/bring-trilog-zeta5-depth-3.witness.json",
     status: "verified",
   },
-  uses: ["conj:two-filtration-bridge"],
+  uses: ["conj:two-filtration-bridge-general"],
   cites: [
     "bloch2000",
     "kontsevich1995",

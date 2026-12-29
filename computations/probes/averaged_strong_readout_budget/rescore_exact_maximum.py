@@ -34,7 +34,7 @@ def main():
         z, n = r["Z"], r["N"]
         s_prod, s_swap, s_ip = (mp.mpf(r[k]) for k in ("S_prod_MeV", "S_swap_MeV", "S_ip_exact_MeV"))
         rows.append({"Z": z, "N": n, "S_prod": s_prod, "S_swap": s_swap, "S_best": max(s_swap, s_ip),
-                     "proved": r["highs_status"] == "Optimal", "E_C": mp.mpf(coulomb_energy_mev(z, z + n)),
+                     "proved": r["highs_status"] == "Optimal", "E_C": mp.mpf(coulomb_energy_mev(z, z + n, shape="derived", cell="q0sq")),
                      "B_AME": mp.mpf(gs[(z, n)]["B_AME_MeV"])})
     st = ShellTerm(m_p, q)
     st.prefetch([(r["Z"], r["N"], r[k] - r["E_C"]) for r in rows for k in ("S_prod", "S_swap", "S_best")])

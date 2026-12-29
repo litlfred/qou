@@ -61,7 +61,7 @@ open QOU.Mathlib.PartitionListBridge (toList)
 diagram `partitionShape` names. -/
 theorem contentSqSum_partitionShape {n : ℕ} (p : Nat.Partition n) :
     JucysMurphy.contentSqSum (QOU.Mathlib.partitionShape p) = sumSqContents (toList p) :=
-  ContentSqSumBridge.contentSqSum_ofRowLens _ _
+  ContentSqSumBridge.contentSqSum_ofRowLens _ (Multiset.pairwise_sort _ _)
 
 /-! ## Identity (ii), transported to the list model -/
 

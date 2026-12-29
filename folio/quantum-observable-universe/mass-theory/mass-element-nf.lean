@@ -14,7 +14,6 @@ the fabricated unit-coefficient global instance per `AGENTS.md §3b`).
 
 ## References
 - [leitner2026] conj:mass-element-nf
-- [leitner2026] conj:mass-endomorphism
 - [leitner2026] def:hecke-mass-element
 -/
 

@@ -1,0 +1,136 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-3017",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "Correct five older mistakes in the vacuum state pages and the aether definition",
+  "decides": "Correct these older mistakes on main in one pull request?",
+  "statement": "The uniqueness of the vacuum state is stated with its level 0 part given, in the text and the Lean, because the old assumption on End(A_0) forces A_0 to be the unit object. The vacuum vector remark no longer claims that the GNS data agree between levels. The Lusztig remark names the specialised algebra U_q(su(2)) instead of SU_q(2). The aether definition states both Frobenius relations. Lean comments that claimed more than their code are corrected. No predicted value changes.",
+  "topics": [
+    "decision-cards",
+    "descent"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:platform-chores-thread",
+      "name": "Stabilization platform chores thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, correct all five",
+      "chosen": true
+    },
+    {
+      "label": "Only the vacuum state",
+      "chosen": false
+    },
+    {
+      "label": "Leave them for now",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgBLh7NHKxBxBrPeFQYU2y4Y"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lean/QOU/Core/CategoricalFoundations.lean"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lean/QOU/LiftingDescent/BraneTower.lean"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lean/QOU/LiftingDescent/MassTraceIdentity.lean"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lifting-and-descent/direct-limit-intro.md"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lifting-and-descent/direct-limit-lusztig.md"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent-chapter-thread.md"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lifting-and-descent/vacuum-state-proof.md"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lifting-and-descent/vacuum-state-su2.md"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lifting-and-descent/vacuum-state.lean"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lifting-and-descent/vacuum-state.md"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/lifting-and-descent/weak-equiv-gns-vectors.md"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/quantum-universes/frobenius-hopf-substrate.md"
+    }
+  ],
+  "decidedAt": "2026-12-27",
+  "raisedAt": "2026-12-27",
+  "history": [
+    {
+      "at": "2026-12-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Correct five older mistakes in the vacuum state pages and the aether definition",
+  "createdAt": "2026-12-27",
+  "priority": "high",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "platform-chores-thread",
+        "displayName": "Stabilization platform chores thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -1,6 +1,6 @@
 **All three $V_\lambda$ per-irrep character-difference closed forms — cyclotomic-factor pattern.**
 
-One extends [Formal proof of the V_(3) per-irrep character difference closed form](#rem:chi-v3-closed-form-proof) to all three Wedderburn blocks of $H_3(q)$, exposing the unified cyclotomic-factor pattern.
+This remark extends [the $V_{(3)}$ closed form](#rem:chi-v3-closed-form-proof) to all three Wedderburn blocks of $H_3(q)$ and records their common cyclotomic factors.
 
 **Three closed forms**
 
@@ -55,12 +55,8 @@ The character $\chi_{(2,1)}(\beta) = \mathrm{Tr}\bigl(\prod_{c \in \beta} M_c\bi
 where $M_c$ is the matrix for each crossing in the canonical word order
 of the atomic braid.
 
-**Literature pointers**
-
-The canonical values are rigorously evaluated via formal trace definitions.
-
 **Proved identities**
 
-All are proved by clearing denominators after unfolding the definitions:
+Each is proved by clearing denominators:
 
 See [Table 2](#tbl:chi-per-irrep-cyclotomic-closed-forms-table2-data).

@@ -1,7 +1,7 @@
 This identifies the **sub-classical regime** $q < 1$. Here, the :refterm[aether deformation parameter]{#aether-parameter} reverses its role; the quantum deformation acts in the opposite direction. The golden ratio threshold $q = 1/\varphi^2$ marks the boundary beyond which the Descartes universe cannot support stable color structure.
 
 **$q$-Dependence of the stability structure.**
-As $q$ varies from $1$ to $\infty$:
+As $q$ varies over $(0,\infty)$:
 
 | Regime | $q$ | $j(\mathcal{E}_q)$ | Physics |
 |--------|-----|----------|---------|

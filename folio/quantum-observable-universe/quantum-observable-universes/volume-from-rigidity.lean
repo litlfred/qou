@@ -138,10 +138,10 @@ def canonicalSymplecticSelfDualContext : SymplecticSelfDualContext where
   rank _ := 2
   exterior_rank_eq_one := rfl
 
-/-- **Conditional on rank-naturality** ([`conj:fibre-rank-naturality`]): if the channel ranks of
+/-- **The count from the channel ranks**: if the channel ranks of
 the fibre braiding agree with those of a symmetry (`RankNaturality n s r`) and the antisymmetric
-channel has rank `1` (`Λ²V ≅ 𝟙`), then `rank(V) = n = 2`. The class carries the conjecture; it is
-not asserted for the framework. -/
+channel has rank `1` (`Λ²V ≅ 𝟙`), then `rank(V) = n = 2`. For a quantum observable universe the ranks are
+those of `thm:channel-ranks`. -/
 -- Ref: [leitner2026] §1
 theorem volume_from_rigidity_of_rankNaturality {n s : ℕ}
     [h : QOU.BraidsAndKnots.WeakDoublet.RankNaturality n s 1] : n = 2 :=
@@ -172,10 +172,10 @@ theorem alternating_of_skew {R M : Type*} [CommRing R] [AddCommGroup M] [Module 
   have := congrArg (⅟(2 : R) * ·) h
   simpa [← mul_assoc] using this
 
-/-- **Volume form from rigidity, conditional on rank naturality.** The skew
+/-- **Volume form from rigidity.** The skew
 pairing is alternating (so it induces `ε` on `Λ²V`), and when `ε` is an
 isomorphism (`rank Λ²V = 1`) on a fibre whose channel ranks follow the
-classical count (`conj:fibre-rank-naturality`, the class `RankNaturality`),
+classical count (the class `RankNaturality`),
 `rank V = 2`. -/
 theorem volume_from_rigidity_conditional {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] [Invertible (2 : R)] (B : M →ₗ[R] M →ₗ[R] R)

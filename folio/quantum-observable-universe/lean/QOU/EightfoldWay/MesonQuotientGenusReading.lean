@@ -24,7 +24,7 @@ quotient is a named hypothesis class with no instance, and nothing is wired into
 The meson is a quark–antiquark pair. Read charge conjugation `q ↔ q̄` as an order-2 symmetry
 `H ≤ S₅ = Aut(Bring)` and the meson sector as the quotient `Bring/H`.
 
-1. **Genus.** By Chevalley–Weil (`BringSymmetryQuotientGenus.quotient_genus_table`),
+1. **Genus.** By `RiemannSurfaceField.bring_quotient_genus` (table: `BringSymmetryQuotientGenus.quotient_genus_table`),
    `|H| · g(Bring/H) = Σ k_i χ_{[2,1,1,1]}(i)`. For the transposition `⟨(01)⟩` this is `2·1`, so
    `g = 1` (`transposition_quotient_genus_one`); for the double transposition `⟨(01)(23)⟩` it is
    `2·2`, so `g = 2` (`doubleTransposition_quotient_genus_two`); for the trivial group it is

@@ -25,13 +25,11 @@ the `ε`-part of stacking two diagrams is `Φ_δ` (`snd_coef`). The ring-level a
 `RTL.Assoc.compLin_assoc_all`, applied over `K[ε]` to three morphisms with no `ε`-part, has as its
 `ε`-part exactly the cocycle identity. No combinatorics beyond the existing associativity is used.
 
-## Not proved here
+## When the class vanishes
 
-Whether `[Φ_δ]` vanishes in `HH²`. At generic `q` every 2-cocycle of `TL_n(δ)` is a coboundary
-(`KaroubiTLRigidity`). At a root of unity with `δ ≠ 0` and `ord(q²) ≥ 3`, `[Φ_δ]` is reported
-nonzero on every nonsemisimple block, and `HH²` of the block is spanned by it, in V. Lopatkin,
-arXiv:2611.04022 (2026), Theorems 1.2 and 19.4. That preprint is not yet refereed, and its
-result is not formalized here.
+At generic `q` every 2-cocycle of `TL_n(δ)` is a coboundary (`KaroubiTLRigidity`). At a root of unity, with `n! ≠ 0` in the field,
+`δ ≠ 0` and `δ² ≠ 4`, `Φ_δ` is not a coboundary on any block that is not semisimple (`TLLoopWeightBlocks.loop_weight_class`). That it
+spans `HH²` of the block is reported in V. Lopatkin, arXiv:2611.04022 (2026), not yet refereed, and is not formalized here.
 
 No `sorry`, no axiom.
 -/

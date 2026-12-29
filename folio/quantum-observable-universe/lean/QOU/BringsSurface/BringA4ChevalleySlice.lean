@@ -4,6 +4,7 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.GroupTheory.Perm.Sign
+import Mathlib.Tactic.Ring
 
 /-!
 # `QOU.BringsSurface.BringA4ChevalleySlice` — Bring's curve as a slice of the `W(A₄)` quotient

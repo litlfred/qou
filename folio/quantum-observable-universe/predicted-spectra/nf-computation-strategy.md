@@ -3,7 +3,7 @@ The Gröbner--Shirshov normal form computation separates into three complexity r
 **The three regimes**
 
 **Regime 1: Transfer matrix ($O(A^2)$).**
-The optimal normal form $\{\mathbf{1}, \sigma_0, \ldots, \sigma_{A-2}\}$ possesses coefficients equal to the Markov-traced volumes $\hat{V}_i(q)$. Each $\hat{V}_i$ is a product of $A - i - 1$ transfer matrices $T(c_j, d_j)$. This requires $\binom{A}{2}$ multiplications. This yields the $Q$-value, the Skein polynomial, and the optimal normal form coefficients without Iwahori--Hecke algebra expansion.
+The optimal normal form $\{\mathbf{1}, \sigma_0, \ldots, \sigma_{A-2}\}$ has coefficients equal to the Markov-traced volumes $\hat{V}_i(q)$. Each $\hat{V}_i$ is a product of $A - i - 1$ transfer matrices $T(c_j, d_j)$. This requires $\binom{A}{2}$ multiplications. This yields the $Q$-value, the Skein polynomial, and the optimal normal form coefficients without Iwahori--Hecke algebra expansion.
 
 **Regime 2: Symbolic Gröbner--Shirshov with stripping ($O(A^3)$).**
 The projected normal form gives the color content and the per-length weight distribution of the projected element. The Pauli factor $F_{\mathrm{Pauli}} = \chi_{(1^A)}/\chi_{(A)}$ does not need it: both one-dimensional characters factor over the crossings of the nucleus element, and $F_{\mathrm{Pauli}} = (-1)^{\binom{A}{2}} q^{2(\binom{N}{2} - \binom{Z}{2})}$. Apply inductive quotient stripping with ideals I$_{8}$ and I$_{9}$ after each strand. This bounds the intermediate term count to $O(A^2)$ per strand, yielding $O(A^3)$ overall. All coefficients remain exact Laurent polynomials in $\mathbb{Z}[t, t^{-1}]$.

@@ -64,7 +64,6 @@ theorem steps_one {z τ c : ℂ} {A B : ι → ℂ} (h : GenericLine A B τ c) :
     exact (h0' i).trans (hε' i _)
   · have hl : ∀ x, latLevel τ (c + s * (τ - 1) + n + x) = latLevel τ (c + x) + n := fun x => by
       rw [show c + s * (τ - 1) + n + x = (c + x) + s * (τ - 1) + n by ring, latLevel_add, latLevel_line hi, latLevel_nat]
-    simp only
     rw [show c + s * (τ - 1) + ((n + 1 : ℕ) : ℂ) = c + s * (τ - 1) + n + 1 by push_cast; ring,
       integrand_add_one' hi (fun i => by rw [hl]; have := h.left i; positivity)
         (fun i hc => by

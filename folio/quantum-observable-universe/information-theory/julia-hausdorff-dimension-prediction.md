@@ -1,7 +1,7 @@
-The $S_{\mathrm{cell}}$ closure fixing $G_{\mathrm{Planck}} = 1$ ([gravitational constant](#def:gravitational-constant)) yields a prediction for the Hausdorff dimension of the Reeb Julia set. This provides an independently checkable claim against transfer-operator computations.
+The $S_{\mathrm{cell}}$ closure fixing $G_{\mathrm{Planck}} = 1$ ([gravitational constant](#def:gravitational-constant)) yields a prediction for the Hausdorff dimension of the Reeb Julia set. The prediction can be checked independently against transfer-operator computations.
 
 **Hausdorff dimension prediction.**
-The corrected formula predicts:
+The formula predicts:
 
 $$
   d_H(q) =  \frac{(2q-1)^2}{q^3}.

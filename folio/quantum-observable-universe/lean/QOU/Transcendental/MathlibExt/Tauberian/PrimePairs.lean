@@ -115,7 +115,7 @@ theorem exists_card_window (N : ℕ) [NeZero N] {δ : ℝ} (hδ : 0 < δ) :
       rw [div_eq_mul_inv, Real.exp_neg]
       exact mul_le_mul h5 (inv_anti₀ (Real.exp_pos _) (exp_lt_of_mem hp1 hp2.pos).1.le) (inv_nonneg.2 hp0.le)
         (by linarith)
-    refine le_trans ?_ (add_le_add_left h4 _)
+    refine le_trans ?_ (add_le_add_right h4 _)
     rw [windowSum, windowSum, primeWindow]
     rw [show ((Finset.range (⌊Real.exp (y + δ)⌋₊ + 1)).filter fun p : ℕ =>
         |Real.log p - y| < δ ∧ p.Prime ∧ (p : ZMod N) = 1) =

@@ -26,7 +26,7 @@ So for an object with scalar endomorphisms, `Y ↦ s_X(Y)` is a character of the
 the Hopf-link matrix is determined by its values on generating colours.
 
 -- Ref: [turaev1994] Turaev, Quantum Invariants of Knots and 3-Manifolds, de Gruyter 1994, Ch. II §1
--- Ref: [bakalov-kirillov2001] Bakalov–Kirillov, Lectures on Tensor Categories and Modular
+-- Ref: [bakalovkirillov2001] Bakalov–Kirillov, Lectures on Tensor Categories and Modular
 --   Functors, AMS 2001, §3.1
 -/
 

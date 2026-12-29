@@ -12,9 +12,10 @@
   ],
   "label": "rem:reeb-epsilon-remark",
   "kind": "remark",
-  "title": "Primitivity and positivity of the Reeb infinitesimal",
+  "title": "The Reeb infinitesimal is a scalar",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-reeb-epsilon"
+    "papers/quantum-observable-universe/blocks/def-reeb-epsilon",
+    "papers/quantum-observable-universe/blocks/prop-reeb-derivation-weights"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-reeb-epsilon",
   "tags": [

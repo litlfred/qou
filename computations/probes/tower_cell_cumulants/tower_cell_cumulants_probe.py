@@ -5,6 +5,13 @@ Preregistered in PREREGISTRATION.md (same directory) before the first run. Explo
 The tower is the production pair term V0 of `pair_term_connected_probe.towers`, on the word [p..p n..n].
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import sys
 from itertools import combinations

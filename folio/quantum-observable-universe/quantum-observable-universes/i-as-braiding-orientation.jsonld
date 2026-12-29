@@ -17,6 +17,8 @@
     "papers/quantum-observable-universe/blocks/sec-linearisation-convention",
     "papers/quantum-observable-universe/blocks/rem-laplace-fourier-wick-rotation",
     "papers/quantum-observable-universe/blocks/prop-braiding-induced-ordering",
+    "papers/quantum-observable-universe/blocks/def-categorical-time",
+    "papers/quantum-observable-universe/blocks/lem-full-turn-reversal",
     "papers/quantum-observable-universe/blocks/prop-categorical-wick-rotation"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-braiding-induced-ordering",
@@ -26,7 +28,7 @@
     "imaginary-unit",
     "wick-rotation",
     "cr-structure",
-    "arrow-of-time",
+    "clock",
     "cpt-symmetry"
   ],
   "text": "i-as-braiding-orientation.md",

@@ -76,10 +76,6 @@ theorem cl3OrbitSumPredictedR_five (zeta3 : R) :
 /-- **Theorem A as a Lean class over a commutative ring** with period symbol `pi3 : R`. Over a
 field, `TheoremA.value_at_4` gives the division form. -/
 class TheoremA (R : Type*) [CommRing R] (pi3 : R) where
-  /-- At `N`, the analytic and closed-form values agree. -/
-  agrees_at : ℕ → Prop
-  /-- The `N = 4` case is discharged via `beta3_from_jonquiereR`. -/
-  agrees_at_4 : agrees_at 4
   /-- Witness value at `N = 4`: `pi3 · 32⁻¹`. -/
   value_at_4_ring : imLi3ZetaPredictedR (4 : R) pi3 = beta3R pi3
 
@@ -88,18 +84,12 @@ class TheoremA (R : Type*) [CommRing R] (pi3 : R) where
 class TheoremB (R : Type*) [CommRing R] where
   /-- The Apéry symbol `ζ(3) ∈ R`. -/
   zeta3_value : R
-  /-- At `N`, the analytic and closed-form values agree. -/
-  agrees_at : ℕ → Prop
-  /-- The `N = 5` case (the Bring / `ζ_5` row) is the canonical verified arithmetic content. -/
-  agrees_at_5 : agrees_at 5
   /-- Witness value at `N = 5`: `-(24 · 25⁻¹) · zeta3_value`. -/
   value_at_5_ring : cl3OrbitSumPredictedR 5 zeta3_value = -(24 * Ring.inverse 25) * zeta3_value
 
 /-- **Default instance for Theorem B — verified `N = 5` case only**, over any commutative ring. -/
-instance defaultTheoremB (zeta3 : R) : TheoremB R where
+def defaultTheoremB (zeta3 : R) : TheoremB R where
   zeta3_value := zeta3
-  agrees_at N := N = 5
-  agrees_at_5 := rfl
   value_at_5_ring := cl3OrbitSumPredictedR_five zeta3
 
 end RingForms
@@ -160,8 +150,6 @@ theorem TheoremB.value_at_5 [h : TheoremB K] :
 
 /-- **Default instance for Theorem A — verified `N = 4` case only.** -/
 instance defaultTheoremA [CharZero K] (pi3 : K) : TheoremA K pi3 where
-  agrees_at N := N = 4
-  agrees_at_4 := rfl
   value_at_4_ring := by rw [← imLi3ZetaPredicted_eq_R, ← beta3_eq_R]; exact beta3_from_jonquiere pi3
 
 /-- **The predicted closed-form value at `n = 4` is `pi3 / 32`.** -/

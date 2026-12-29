@@ -2,7 +2,9 @@ import Mathlib.Algebra.Algebra.Hom
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import HeckeTemperleyLieb.DiagramFold
 import HeckeTemperleyLieb.HeckeLanglandsDual
+import HeckeTemperleyLieb.SymmetricCoxeter
 import QOU.BraidsAndKnots.HeckeFoldHalfTwist
 
 /-!
@@ -11,7 +13,10 @@ import QOU.BraidsAndKnots.HeckeFoldHalfTwist
 **Sibling-resolution carrier** for content block
 [`conj:type-b-folding-cpt`](type-b-folding-cpt.md): *D22 Type-B folding*.
 
-**No instance is provided** — the honest open state for a conjecture (AGENTS.md §3b).
+**The class has an instance** (`TypeBFold.instTypeBFoldingCpt`): the Hecke algebra of type
+`A_{n-1}` with `T_i T_i = h T_i + 1`, over every nonzero commutative ring, for every `h` and every
+`n`, with the fold of its diagram. So the consequences below hold for that algebra without a
+hypothesis. The conjecture of the block is the C·P·T reading, which the class does not state.
 
 ## History
 
@@ -50,7 +55,9 @@ behave this way (refutability theorems at the end).
   `θ`-fixed. Uses the braid relation. These two, with the fixed generator `T (n/2)` for
   even `n` (`typeBFold_fixed_root`), are the images of the generators of the folded Coxeter
   group of type `B_{⌊n/2⌋}`: the longest elements of the `ι`-orbits, of lengths 2, 3 and 1.
-  That the fixed subalgebra is a Hecke algebra with these weights is **not** derived here.
+  That the fixed subgroup of `S_n` is of type `B` with these weights is
+  `QOU.IwahoriHecke.Generic.fixed_subgroup_of_diagram_involution`. The fixed subalgebra is a
+  different object, of larger dimension.
 * `typeBFold_gen_anti_iff` — a generator `T i` is antimatter exactly when `n ≠ 2i`. So for
   odd `n` every generator is antimatter, and the stable elements produced by the fold are
   products such as the two above.
@@ -64,10 +71,10 @@ behave this way (refutability theorems at the end).
 
 ## What is NOT encoded, and why
 
-* **The weight function and type `B`.** The corpus has no Coxeter-group type, so the
-  identification of the folded group as type `B_{⌊n/2⌋}` with weights 1, 2, 3 (Lusztig 2003
-  §16.2) is stated in the block and checked numerically
-  (`computations/probes/bridge_b/h15_*`, `h19_*`), not formalised.
+* **The weight function and type `B`.** The class does not mention them. That the folded group is
+  of type `B_{⌊n/2⌋}` with weights 1, 2, 3 (Lusztig 2003 §16.2) is proved separately:
+  `QOU.IwahoriHecke.Generic.fixed_subgroup_of_diagram_involution`
+  (`HeckeTemperleyLieb.TypeBFixedSubgroup`).
 * **Bar-invariance of the GS normal forms.** Carried by
   `QOU.BraidKnot.SymmetricCrystalPairProduction` (block
   `conj:symmetric-crystal-pair-production`); restating it here would duplicate a carrier.
@@ -75,7 +82,6 @@ behave this way (refutability theorems at the end).
   type, whose carriers are three separate blocks; that type must grow first. As fixed in
   #6728, the bar involution is `P·C·T` composed and covers `q ↦ q⁻¹`, while the fold here
   is `R`-linear with `q` held fixed.
-* **Existence.** No instance on the corpus's Hecke types is provided.
 
 ## Base ring
 
@@ -112,14 +118,14 @@ theorem typeBFold_label_fixed_iff_even {n i : ℕ} (hi : 1 ≤ i) :
 
 /-! ### The carrier -/
 
-/-- **CONJECTURE (D22).** Type-B Coxeter folding realises CPT via `ℤ/2` fixed points.
+/-- **The fold in type-B Coxeter folding (D22)**: the data behind the conjecture.
 
 The diagram reversal `ι : sᵢ ↔ s_{n-i}` lifts to an algebra involution `θ` of the Hecke
 algebra, `θ (T i) = T (n - i)`; stable matter is the `θ`-fixed part, antimatter the part `θ`
 moves. `A`, `n`, `h`, `T`, `θ`, `stable` and `anti` are supplied by the caller.
 
-**No instance is provided.** Downstream results consume this as
-`[TypeBFoldingCpt R A n h T θ stable anti]` and are conditional on it.
+Downstream results consume this as `[TypeBFoldingCpt R A n h T θ stable anti]`. It holds for the
+Hecke algebra of type `A_{n-1}` and the fold of its diagram: `TypeBFold.instTypeBFoldingCpt`.
 
 -- Ref: [lusztig2003] Lusztig, "Hecke Algebras with Unequal Parameters," CRM Monograph Series 18 (2003), Sec. 16.2
 -- Ref: [leitner2026] conj:type-b-folding-cpt -/
@@ -224,6 +230,91 @@ theorem typeBFold_no_global_chirality_grading [hc : TypeBFoldingCpt R A n h T θ
 
 end Consequences
 
+/-! ### The instance
+
+The general fold, for every Coxeter system, every diagram symmetry and unequal parameters, is
+`QOU.IwahoriHecke.Generic.fold` (`HeckeTemperleyLieb.DiagramFold`). Here it is applied to type `A`
+and the reversal of the diagram. The far and near relations are the braid relations for `M i j = 2`
+and `M i j = 3`, and the generators are different because the `T_w` are a basis. -/
+
+namespace TypeBFold
+
+open QOU.IwahoriHecke.Generic QOU.Hecke.SymmetricCoxeter CoxeterMatrix
+
+variable (R : Type*) [CommRing R] (n : ℕ) (h : R)
+
+/-- The Hecke algebra of type `A_{n-1}` with quadratic relation `T_i T_i = h T_i + 1`. -/
+abbrev Alg := H (fun _ => h) (fun _ => (1 : R)) (CoxeterMatrix.A (n - 1))
+
+/-- The generators with labels `1, …, n - 1`, and `1` for the other labels. -/
+noncomputable def letter (i : ℕ) : Alg R n h :=
+  if hi : i - 1 < n - 1 then gen (fun _ => h) (fun _ => 1) (CoxeterMatrix.A (n - 1)) ⟨i - 1, hi⟩ else 1
+
+/-- The reversal of the diagram is a symmetry of the Coxeter matrix of type `A`. -/
+theorem isDiagramSymmetry_rev :
+    IsDiagramSymmetry (CoxeterMatrix.A (n - 1)) (fun _ => h) (fun _ => (1 : R)) Fin.revPerm where
+  matrix i j := by
+    simp only [Fin.revPerm_apply, QOU.Hecke.SymmetricCoxeter.An_val, Fin.val_rev]
+    split_ifs <;> first | rfl | omega
+  left _ := rfl
+  right _ := rfl
+
+/-- **The diagram fold** `T_i ↦ T_{n-i}`. -/
+noncomputable def theta : Alg R n h →ₐ[R] Alg R n h := (fold (isDiagramSymmetry_rev R n h)).toAlgHom
+
+variable {R n h}
+
+/-- A letter with a label in the range. -/
+theorem letter_of_lt {i : ℕ} (hi : i - 1 < n - 1) :
+    letter R n h i = gen (fun _ => h) (fun _ => 1) (CoxeterMatrix.A (n - 1)) ⟨i - 1, hi⟩ :=
+  dif_pos hi
+
+variable (R n h)
+
+/-- **The type-B folding data exist**: the Hecke algebra of type `A_{n-1}` over any nonzero
+commutative ring, with any `h`, satisfies every condition of `TypeBFoldingCpt`. -/
+instance instTypeBFoldingCpt [Nontrivial R] :
+    TypeBFoldingCpt R (Alg R n h) n h (letter R n h) (theta R n h)
+      (fun x => theta R n h x = x) (fun x => theta R n h x ≠ x) where
+  quadratic i hi hi' := by
+    rw [letter_of_lt (by omega)]
+    simpa using T_mul_T R (fun _ => h) (fun _ => (1 : R)) (fun i j => CoxeterMatrix.A (n - 1) i j)
+      ⟨i - 1, by omega⟩
+  braid_far i j hi hj hij := by
+    rw [letter_of_lt (by omega), letter_of_lt (by omega)]
+    have hb := T_braid R (fun _ => h) (fun _ => (1 : R)) (fun i j => CoxeterMatrix.A (n - 1) i j)
+      ⟨i - 1, by omega⟩ ⟨j - 1, by omega⟩
+    have e1 : (CoxeterMatrix.A (n - 1)) (⟨i - 1, by omega⟩ : Fin (n - 1)) ⟨j - 1, by omega⟩ = 2 := by
+      rw [QOU.Hecke.SymmetricCoxeter.An_val, if_neg (by simp; omega), if_neg (by simp; omega)]
+    rw [(CoxeterMatrix.A (n - 1)).symmetric ⟨j - 1, by omega⟩, e1] at hb
+    simpa using hb
+  braid_near i hi hi' := by
+    rw [letter_of_lt (by omega), letter_of_lt (by omega)]
+    have hb := T_braid R (fun _ => h) (fun _ => (1 : R)) (fun i j => CoxeterMatrix.A (n - 1) i j)
+      ⟨i - 1, by omega⟩ ⟨i + 1 - 1, by omega⟩
+    have e1 : (CoxeterMatrix.A (n - 1)) (⟨i - 1, by omega⟩ : Fin (n - 1)) ⟨i + 1 - 1, by omega⟩ = 3 := by
+      rw [QOU.Hecke.SymmetricCoxeter.An_val, if_neg (by simp; omega), if_pos (by simp; omega)]
+    rw [(CoxeterMatrix.A (n - 1)).symmetric ⟨i + 1 - 1, by omega⟩, e1] at hb
+    simpa [mul_assoc] using hb
+  gens_ne i j hi hi' hj hj' hij := by
+    rw [letter_of_lt (by omega), letter_of_lt (by omega)]
+    intro he
+    have := gen_injective (conjInvariant_const (permCoxeterSystem (n - 1)) h 1) he
+    simp only [Fin.mk.injEq] at this
+    omega
+  theta_gen i hi hi' := by
+    rw [letter_of_lt (by omega), letter_of_lt (by omega)]
+    refine (fold_gen (isDiagramSymmetry_rev R n h) _).trans ?_
+    congr 1
+    ext
+    simp [Fin.val_rev]
+    omega
+  theta_involutive x := fold_fold (isDiagramSymmetry_rev R n h) (fun i => by simp) x
+  stable_iff_fixed _ := Iff.rfl
+  anti_iff_moved _ := Iff.rfl
+
+end TypeBFold
+
 /-! ### Refutability
 
 Each witness below is commutative (`A = ℚ`) and fails the named field. None of them is
@@ -265,8 +356,9 @@ theorem typeBFoldingCpt_refutable_matter :
 
 `TypeBFoldingCpt` is a class over a caller's algebra with the balanced quadratic
 `T_i² = (q − q⁻¹) T_i + 1`; the corpus algebra `QOU.Hecke.IwahoriHecke K q n` uses
-`σ_i² = (q − 1) σ_i + q`, so the class cannot be instantiated on it as written. What the block
-needs first is the fold itself on the corpus algebra, and that is constructed here:
+`σ_i² = (q − 1) σ_i + q`, so the class is instantiated on the balanced algebra
+(`TypeBFold.instTypeBFoldingCpt`) and not on that one. The fold on the corpus algebra is constructed
+here:
 `heckeFold K q n : H ≃ₐ[K] H`, `σ_i ↦ σ_{n−1−i}` (the diagram involution `ι` of `A_n`,
 generators indexed from `0`), with `heckeFold_involutive`. Stable matter and antimatter are then
 the fixed and moved elements, `IsFoldStable` and `IsFoldMoved`, which are complementary by
@@ -276,9 +368,10 @@ The fold is conjugation by the half twist `Δ` (`halfTwist_mul_eq_heckeFold_mul`
 `QOU.BraidsAndKnots.HeckeFoldHalfTwist`), so stable matter is the centraliser of `Δ` when `q`
 is a unit (`isFoldStable_iff_commute_halfTwist`).
 
-The conjectural content of the block (that the fixed algebra is the type-`B` Hecke algebra of
-Lusztig's quasisplit weight function, and the C·P·T reading) is not stated: the corpus has no
-type-`B` Hecke algebra to compare with. The block's kind and prose are unchanged.
+What this section leaves out (that the fixed algebra is the type-`B` Hecke algebra of
+Lusztig's quasisplit weight function, and the C·P·T reading) is not stated. The first part is false
+as an identification of algebras, as the block says; Hecke algebras with unequal parameters are now
+available as `QOU.IwahoriHecke.Generic.GenericHecke`. The block's kind and prose are unchanged.
 
 -- Ref: [leitner2026] conj:type-b-folding-cpt
 -- Ref: [lusztig2003] -/

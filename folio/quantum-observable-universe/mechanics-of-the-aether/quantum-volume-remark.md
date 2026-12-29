@@ -1,6 +1,6 @@
 The categorical volume form $\epsilon_q$ is uniquely preserved by the rigid duality of $(\mathbf{C}, A, \tau)$.
 
-For a homogeneous gas exhibiting uniform $q$ throughout $U$, all fibres are isometric. This yields
+For a homogeneous gas with uniform $q$ throughout $U$, all fibres are isometric. This yields
 $$
   V_q(U) = |U| \cdot \mathrm{Vol}(S^3_q),
 $$

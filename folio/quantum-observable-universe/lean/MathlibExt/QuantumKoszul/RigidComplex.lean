@@ -86,7 +86,7 @@ theorem canon_dual_right (f : Canon σ →ₗ[Aᵐᵒᵖ] Canon σ) : ∃! x : A
   refine ⟨show A from f (show Canon σ from (1 : A)), fun m => ?_, fun x hx => ?_⟩
   · have h := f.map_smul (op (σ (show A from m))) (show Canon σ from (1 : A))
     have e : op (σ (show A from m)) • (show Canon σ from (1 : A)) = m :=
-      (one_mul _).trans (σ.symm_apply_apply (show A from m))
+      (one_mul (M := A) _).trans (σ.symm_apply_apply (show A from m))
     rw [e] at h
     refine h.trans ?_
     exact congrArg ((show A from f (show Canon σ from (1 : A))) * ·) (σ.symm_apply_apply (show A from m))

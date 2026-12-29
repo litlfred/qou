@@ -14,7 +14,8 @@
   "kind": "theorem",
   "title": "State-integral $q$-Pochhammer pole residues, Hahn–Exton $q$-Bessel blocks for $4_1$, and unimodular Stokes bilinear invariance",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-law-of-sines"
+    "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-law-of-sines",
+    "papers/quantum-observable-universe/blocks/thm-figure-eight-complement"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-state-integral-residue-holomorphic-blocks"
@@ -23,8 +24,7 @@
     "references/andersen-kashaev2014",
     "references/garoufalidis-kashaev2015",
     "references/garoufalidis-kashaev2017",
-    "references/beem-dimofte-pasquetti2014",
-    "references/thurston1978"
+    "references/beem-dimofte-pasquetti2014"
   ],
   "tags": [
     "hyperbolic-volume",

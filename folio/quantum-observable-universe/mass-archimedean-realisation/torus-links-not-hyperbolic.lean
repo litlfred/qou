@@ -29,7 +29,7 @@ theorem torus_links_not_hyperbolic :
       (∀ (l : Circle) (z w : ℂ), f ((l ^ a : Circle) * z, (l ^ b : Circle) * w) = (l ^ d : Circle) * f (z, w)) →
       ¬ IsHyperbolicOfFiniteVolume (({x : S3 | f (WithLp.ofLp x.1) = 0})ᶜ : Set S3)) ∧
     (∀ (G E X : Type) [Group G] [TopologicalSpace E] [TopologicalSpace X] [MulAction G E] [ContinuousConstSMul G E]
-      [SimplyConnectedSpace E] [LocPathConnectedSpace E] (P : E → X), IsCoveringMap P → Function.Surjective P →
+      [SimplyConnectedSpace E] [LocallyPathConnectedSpace E] (P : E → X), IsCoveringMap P → Function.Surjective P →
       (∀ e e', P e = P e' ↔ ∃ g : G, g • e = e') → (∀ (g : G) (e : E), g • e = e → g = 1) →
       (∃ c : G, (∀ g, g * c = c * g) ∧ c ≠ 1) → ¬ IsHyperbolicOfFiniteVolume X) :=
   ⟨fun _ _ hp hq => ⟨torusLink_not_hyperbolic hp hq, fun _ => isLinkVolume_torusLink hp hq⟩, fun _ _ _ _ hf hd hw => not_hyperbolic_of_weighted_homogeneous hf hd hw,

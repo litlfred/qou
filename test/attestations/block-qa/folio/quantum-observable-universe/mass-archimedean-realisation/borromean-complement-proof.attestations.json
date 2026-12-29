@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/borromean-complement-proof",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/borromean-complement-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0f66b6b5d1cb",
+          "ts": "1e525fe33f03"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "c8a3dac72f325c11be6a019352561f049d9442f7",
+        "evidence": "Step 2 and step 3 reworded after the second reading: segments occur twice on each cut-open part; statement and Lean unchanged."
+      }
+    ]
+  }
+}

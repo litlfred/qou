@@ -1,6 +1,9 @@
 import MathlibExt.VoltageLift
 import Mathlib.Dynamics.PeriodicPts.Lemmas
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `VoltageGraph` — walks, local monodromy and holonomy of a voltage lift
 
@@ -153,7 +156,7 @@ def eqv (G E : Type*) [Group G] : Subgroup (Perm (Lift G E)) where
   inv_mem' {a} ha h x := by
     change a⁻¹ (h • x) = h • a⁻¹ x
     apply a.injective
-    rw [Perm.apply_inv_self, ha, Perm.apply_inv_self]
+    rw [Equiv.Perm.coe_inv, Equiv.apply_symm_apply, ha, Equiv.apply_symm_apply]
 
 theorem liftPerm_mem_eqv (p : Perm E) (ν : E → G) : liftPerm p ν ∈ eqv G E :=
   liftPerm_equivariant p ν
@@ -179,7 +182,7 @@ def hol (H : Subgroup (Perm (Lift G E))) (hH : H ≤ eqv G E) (e₀ : E) : Subgr
     change γ⁻¹ (sheet 1 e₀) = sheet a⁻¹ e₀
     have h1 : sheet (1 : G) e₀ = a⁻¹ • sheet a e₀ := Lift.ext' (by simp [sheet]) rfl
     have h2 : (γ⁻¹ : Perm (Lift G E)) (sheet a e₀) = sheet 1 e₀ := by
-      rw [← ha, Perm.inv_apply_self]
+      rw [← ha, Equiv.Perm.coe_inv, Equiv.symm_apply_apply]
     rw [h1, hinv', h2]
     exact Lift.ext' (by simp [sheet]) rfl
 

@@ -74,7 +74,7 @@ over the single-scale R2 $T^3$ cell `-1.333%` / `-18.35 ppm`):
 -- Ref: [de-rujula-georgi-glashow1975] A. De Rújula, H. Georgi & S. L. Glashow, Phys. Rev. D 12 (1975) 147–162.
 -- Ref: [walker-loud-carlson-miller2012] A. Walker-Loud, C. E. Carlson & G. A. Miller, Phys. Rev. Lett. 108 (2012) 232301.
 -- Ref: [borsanyi-et-al-2015] S. Borsanyi et al. (BMW), Science 347 (2015) 1452–1455.
--- Ref: [gasser-leutwyler-rusetsky2020] J. Gasser, H. Leutwyler & A. Rusetsky, Eur. Phys. J. C 80 (2020) 1121.
+-- Ref: [gasser-leutwyler-rusetsky-2020-epjc] J. Gasser, H. Leutwyler & A. Rusetsky, Eur. Phys. J. C 80 (2020) 1121.
 -/
 
 set_option autoImplicit false

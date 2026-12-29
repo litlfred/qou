@@ -1,5 +1,6 @@
 import Mathlib.Tactic
 
+
 /-!
 # QOU.MathlibExt.QPlancherel — q-Plancherel measure framework
 
@@ -37,7 +38,7 @@ conjectural input.
   https://doi.org/10.1007/s00440-010-0331-6
 - [kerov1996] S. Kerov, *A q-analog of the hook walk algorithm*,
   Algebra i Analiz 8 (1996).
-- [biane2001] P. Biane, *Approximate factorization and concentration
+- [biane2000] P. Biane, *Approximate factorization and concentration
   for characters of symmetric groups*, IMRN 2001, no. 4, 179-192.
 -/
 
@@ -328,7 +329,10 @@ theorem measure_total_mass_ne_one_of_badPartitionFunction :
       measure (R := ℚ) (Λ := Fin 1) lam 1 = 1 / 2 := by
   letI := unitQDimension
   letI := badPartitionFunction
-  simp [measure, unitQDimension, badPartitionFunction]
+  simp only [Fin.sum_univ_one, measure]
+  rw [show QDimension.dq (0 : Fin 1) = (1 : ℚ) from rfl,
+    show HasPartitionFunction.Z (R := ℚ) (Fin 1) 1 = 2 from rfl, Ring.inverse_eq_inv']
+  norm_num
 
 /-- Corollary in the form the gap is usually stated: total mass is **not** `1`. -/
 theorem exists_lawful_Z_with_total_mass_ne_one :

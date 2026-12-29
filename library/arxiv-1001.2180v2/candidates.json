@@ -21,9 +21,46 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 0,
-  "by_kind": {},
-  "formalization_candidates": 0
+  "candidates": 2,
+  "by_kind": {
+   "theorem": 2
+  },
+  "formalization_candidates": 2
  },
- "candidates": []
+ "candidates": [
+  {
+   "kind": "theorem",
+   "source_kind": "thm",
+   "number": "1",
+   "name": "First order asymptotics",
+   "statement": "Let q < 1 and let lambda have the q-Plancherel law on Young diagrams of size n. Then for every i >= 1 the rescaled row lambda_i / n converges in probability to (1 - q) q^(i-1).",
+   "section_file": "sections/sec-002-12-results.md",
+   "section_title": "Results",
+   "pages": "2-4",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "thm",
+   "number": "2",
+   "name": "Second order asymptotics",
+   "statement": "Let q < 1. The finite-dimensional laws of the process sqrt(n) (lambda_i / n - (1 - q) q^(i-1)), i >= 1, converge to those of a centred Gaussian process with covariance delta_ij (1 - q) q^(i-1) - (1 - q)^2 q^(i+j-2).",
+   "section_file": "sections/sec-002-12-results.md",
+   "section_title": "Results",
+   "pages": "2-4",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true
+  }
+ ]
 }

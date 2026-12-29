@@ -10,14 +10,16 @@ an isomorphism only after twisting by $h_*$, not $\bar\rho_K \cong \rho_K$.
 The figure-eight knot $4_1$ shows that the twist cannot be dropped. It is amphichiral, and its
 group $\langle a, b \mid wa = bw \rangle$, $w = a^{-1} b a b^{-1}$, has the holonomy found by Riley
 [@riley1972]:
-$$\rho(a) = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \qquad
-\rho(b) = \begin{pmatrix} 1 & 0 \\ -\omega & 1 \end{pmatrix}, \qquad \omega^2 + \omega + 1 = 0;$$
+$$
+\rho(a) = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \qquad
+\rho(b) = \begin{pmatrix} 1 & 0 \\ -\omega & 1 \end{pmatrix}, \qquad \omega^2 + \omega + 1 = 0;
+$$
 the relation $\rho(w)\rho(a) = \rho(b)\rho(w)$ holds exactly when $\omega^2 + \omega + 1 = 0$.
 Multiplying, $\rho(ab) = \begin{pmatrix} 1 - \omega & 1 \\ -\omega & 1 \end{pmatrix}$, so
 $\operatorname{tr} \rho(ab) = 2 - \omega$, which is not real. Isomorphic representations have equal
 traces, and $\operatorname{tr} \bar\rho(ab) = 2 - \bar\omega \neq 2 - \omega$, so
 $\bar\rho \not\cong \rho$. The traces generate $\mathbb{Q}(\sqrt{-3})$.
 
-Complex conjugation is also a different operation from taking duals: for $\mathrm{SL}(2,
-\mathbb{C})$ every representation is already self-dual, whatever the knot, so amphichirality adds
-nothing to the self-duality used in [the holonomy proposition](#prop:knot-holonomy-self-dual-routes).
+Complex conjugation is also a different operation from taking duals: every representation
+in $\mathrm{SL}(2, \mathbb{C})$ is already self-dual, whatever the knot, so amphichirality adds
+nothing to [the holonomy proposition](#prop:knot-holonomy-self-dual-routes).

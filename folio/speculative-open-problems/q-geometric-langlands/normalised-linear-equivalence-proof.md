@@ -1,0 +1,7 @@
+The point is that $P$ generates $\mathcal{D}$ under the action, so a linear functor on $\mathcal{D}$ is known once its value at $P$ is known.
+
+*$P$ generates.* Consider the functor $\mathcal{A} \to \mathcal{D}$ that sends $a$ to $a \cdot P$. Its composite with $L$ sends $a$ to $L(a \cdot P) \simeq a \otimes L(P) \simeq a$, so the composite is isomorphic to the identity. Since $L$ is an equivalence, $a \mapsto a \cdot P$ is an equivalence too. So every object of $\mathcal{D}$ is isomorphic to some $a \cdot P$, and every morphism $a \cdot P \to b \cdot P$ comes from a morphism $a \to b$.
+
+*Uniqueness.* A linear transformation $\eta \colon L \to L'$ satisfies $\eta_{a \cdot P} = a \otimes \eta_P$, up to the linearity isomorphisms of $L$ and $L'$. By naturality its values at the objects $a \cdot P$ determine all its values. So $\eta$ is determined by $\eta_P$, and the condition $e' \circ \eta_P = e$ fixes $\eta_P$.
+
+*Existence.* Put $\varphi = e'^{-1} \circ e \colon L(P) \to L'(P)$, and define $\eta_{a \cdot P}$ as $a \otimes \varphi$, again up to the linearity isomorphisms. This is natural for morphisms that come from $\mathcal{A}$, and these are all morphisms between the objects $a \cdot P$. So $\eta$ extends to all of $\mathcal{D}$ along any choice of isomorphisms $a \cdot P \simeq D$, and the extension does not depend on the choice. It is linear because the linearity isomorphisms are associative. The same construction with $\varphi^{-1}$ gives an inverse, by uniqueness. $\square$

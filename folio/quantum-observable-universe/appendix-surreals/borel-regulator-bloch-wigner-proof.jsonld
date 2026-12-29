@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-borel-regulator-bloch-wigner",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:borel-regulator-bloch-wigner",
+  "kind": "proof",
+  "title": "Proof: Borel's regulator on $K_3$ is the Bloch–Wigner function",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-borel-regulator-bloch-wigner",
+    "papers/quantum-observable-universe/blocks/thm-suslin-bloch-group",
+    "papers/quantum-observable-universe/blocks/thm-borel-rank-theorem"
+  ],
+  "text": "borel-regulator-bloch-wigner-proof.md",
+  "provenance": "authored"
+}

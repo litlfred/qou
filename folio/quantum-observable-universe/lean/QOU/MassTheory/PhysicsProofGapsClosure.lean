@@ -31,7 +31,7 @@ physics-tied `qou-ijoi` cohort (`neutron_proton_splitting`, `atomic_lp_stability
    - Ports the `2 × 2` quark-pair transfer-matrix calculus of `computations/level1-qvalues.py`
      (`docs/audits/2026-07-11-quark-volume-provenance.md`) to Lean without division (`twoQuarkTransfer`
      clears the `ud` half-amplitude `-h/2` over any `[CommRing R]`), resolving the open symbolic
-     port noted in `QOU/LiftingDescent/neutron_proton_splitting.lean`.
+     port noted in the former `QOU/LiftingDescent/neutron_proton_splitting.lean` (in fsh-guts).
    - Proves under Convention D (`z_D = q³ / (q² + 1)`, `q * h = q² - 1`) the exact closed forms:
      * `fourM0Udd h = !![h² + 4, 0; 0, h² + 4]` (scalar matrix `([2]_q)² I₂`);
      * `q * clearedTracedVol (q³) (q² + 1) (twoM1Udd h) = 2` (`z_D - h = 1 / (q (q² + 1))`!),

@@ -102,7 +102,7 @@ theorem Geom.Marks.vol_ne_zero (H : g.Marks p y τ x) : g.ω (g.L ∘ vts τ) �
 theorem Geom.Marks.mem_cyc {k : Type} [CommRing k] (H : g.Marks p y τ x) :
     sg k (p.comp τ) ∈ relCyc (onSetCpx k (inS ({y}ᶜ : Set M))) m := by
   show sbd m (sg k (p.comp τ)) ∈ (onSetCpx k (inS ({y}ᶜ : Set M))).N m
-  rw [sbd_single]
+  rw [show sbd m (sg k (p.comp τ)) = _ from sbd_single (A := singular M) m (p.comp τ)]
   refine Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (single_mem_Csm ⟨(), ?_⟩)
   rintro _ ⟨t, rfl⟩ hy
   have h1 := H.straight j t
@@ -152,7 +152,7 @@ theorem Geom.Marks.exists_nhds {k : Type} [CommRing k] (hp : IsLocalHomeomorph p
   · rintro _ ⟨x', ⟨_, h1, h2⟩, rfl⟩
     exact ⟨x', H.straight, rfl, ⟨U, hU, hi, hτU, hvU⟩, h1, h2⟩
   · show sbd m (sg k (p.comp τ)) ∈ (onSetCpx k (inS (p '' (U ∩ V))ᶜ)).N m
-    rw [sbd_single]
+    rw [show sbd m (sg k (p.comp τ)) = _ from sbd_single (A := singular M) m (p.comp τ)]
     refine Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (single_mem_Csm ⟨(), ?_⟩)
     rintro _ ⟨t, rfl⟩ ⟨x', ⟨hx', h1, _⟩, hy⟩
     have h2 := H.straight j t

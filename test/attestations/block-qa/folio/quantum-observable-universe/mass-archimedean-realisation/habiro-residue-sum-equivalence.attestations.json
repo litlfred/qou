@@ -138,6 +138,22 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "fe2e46fdfeb0",
+          "ts": "a5652807a525",
+          "lean": "a8ced084e4af",
+          "lean_statement": "0b4a50129371"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ef1e7d3f6f46f7fa826e87a34230c642cefa8a88",
+        "notes": "Statement, narrative proof and Lean theorem habiro_residue_sum_equivalence compared again after the pointer to the retired conjecture was removed from the last paragraph: cleared numerator, finite Habiro expansion with deg a_k <= k, partial fractions with the degree bounds, and both evaluated forms agree with the trace. The statement did not change."
       }
     ],
     "proof-statement-integrity": [

@@ -16,7 +16,7 @@ coproduct `cp : V → V ⊗ V` is defined on words by
 
 The second statement is what the coproduct rules of the R-matrix rest on.
 
--- Ref: [lusztig1993introduction] Lusztig, "Introduction to Quantum Groups", Prop. 1.2.3, §4.2
+-- Ref: [lusztig1993] Lusztig, "Introduction to Quantum Groups", Prop. 1.2.3, §4.2
 -/
 
 open TensorProduct
@@ -76,7 +76,7 @@ lemma cp_cons (j : I) (x : List I →₀ A) : cp χ (cons j x) =
       TensorProduct.map (chiD χ j) (cons j) (cp χ x) := by
   suffices h : cp χ ∘ₗ cons j = (TensorProduct.map (cons j) LinearMap.id +
       TensorProduct.map (chiD χ j) (cons j)) ∘ₗ cp χ from LinearMap.congr_fun h x
-  refine hom_ext fun w => ?_
+  refine hom_ext (N := (List I →₀ A) ⊗[A] (List I →₀ A)) fun w => ?_
   simp [cpW]
 
 /-- `L_i` acts on the first factor. -/
@@ -84,7 +84,7 @@ lemma cp_lD (hχ : ∀ i j, χ i j = χ j i) (i : I) (x : List I →₀ A) :
     TensorProduct.map (lD χ i) LinearMap.id (cp χ x) = cp χ (lD χ i x) := by
   suffices h : TensorProduct.map (lD χ i) LinearMap.id ∘ₗ cp χ = cp χ ∘ₗ lD χ i from
     LinearMap.congr_fun h x
-  refine hom_ext fun w => ?_
+  refine hom_ext (N := (List I →₀ A) ⊗[A] (List I →₀ A)) fun w => ?_
   rw [LinearMap.comp_apply, LinearMap.comp_apply]
   induction w with
   | nil => simp [cpW, lW]
@@ -118,7 +118,7 @@ theorem form_cat (hχ : ∀ i j, χ i j = χ j i) (x y z : List I →₀ A) :
     form χ (cat x y) z = form2 χ x y (cp χ z) := by
   let B : (List I →₀ A) →ₗ[A] ((List I →₀ A) ⊗[A] (List I →₀ A) →ₗ[A] A) :=
     (LinearMap.compRight A (LinearMap.mul' A A)) ∘ₗ
-      (TensorProduct.mapBilinear A _ _ A A).flip (form χ y) ∘ₗ form χ
+      (TensorProduct.mapBilinear (RingHom.id A) (List I →₀ A) (List I →₀ A) A A).flip (form χ y) ∘ₗ form χ
   suffices h : (form χ) ∘ₗ cat.flip y = LinearMap.lcomp A A (cp χ) ∘ₗ B from
     LinearMap.congr_fun (LinearMap.congr_fun h x) z
   refine hom_ext fun u => LinearMap.ext fun z => ?_
@@ -158,7 +158,7 @@ variable [Fintype I] {χ} (hχ : ∀ i j, χ i j = χ j i) (D : DualSystem χ)
 
 variable (A I) in
 /-- The span of the `u ⊗ v` with `|u| + |v| = n`. -/
-def Len2 (n : ℕ) : Submodule A ((List I →₀ A) ⊗[A] (List I →₀ A)) :=
+noncomputable def Len2 (n : ℕ) : Submodule A ((List I →₀ A) ⊗[A] (List I →₀ A)) :=
   Submodule.span A {t | ∃ u v : List I, u.length + v.length = n ∧ t = wd A u ⊗ₜ wd A v}
 
 omit [DecidableEq I] [Fintype I] in

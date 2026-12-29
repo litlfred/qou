@@ -76,7 +76,7 @@ lemma PolygonalLink.IsDelta.ray (h : IsDelta L L' a b x) (hz : (b, z) ∈ L.dedg
     · have : (s * c) • (z - b) = 0 := by
         have := h6.1
         rw [← sub_eq_zero] at this; rw [← this]; unfold pt; module
-      rcases smul_eq_zero.1 this with h7 | h7
+      rcases eq_zero_or_eq_zero_of_smul_eq_zero this with h7 | h7
       · exact (mul_pos h0 hc).ne' h7
       · exact hbz (sub_eq_zero.1 h7).symm
     · exact hza (h6.2.symm.trans h6.1)
@@ -290,6 +290,7 @@ theorem tet_right (hL : L.IsBraided) (hL' : L'.IsBraided) (h : IsDelta L M a b m
     have h2 := (Homeomorph.addLeft b).isClosedMap _ (h1 (Ici (0 : ℝ)) isClosed_Ici)
     rw [← image_comp] at h2
     convert h2 using 2
+    all_goals (try (funext c; rfl))
   have ray2 : Disjoint (convexHull ℝ {m, d, d}) ((fun c : ℝ => pt b z c) '' Ici 0) := by
     rw [disjoint_left]
     rintro _ hy ⟨c, hc, rfl⟩

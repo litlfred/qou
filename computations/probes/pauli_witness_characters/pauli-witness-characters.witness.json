@@ -1,4 +1,5 @@
 {
+  "scriptFile": "probe.py",
   "preregistration": "docs/audits/2026-12-19-pauli-witness-characters-prereg.md",
   "all_pass": true,
   "checks": [

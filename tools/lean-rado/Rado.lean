@@ -25,7 +25,9 @@ import Rado.JordanDisc
 import Rado.JordanFan
 import Rado.RSCover
 import Rado.RunsNat
+import Rado.SimplicialHomology
 import Rado.SurfaceSegments
+import Rado.Subdivide
 import Rado.Triangulation
 import Rado.OpenCover
 import Rado.Main

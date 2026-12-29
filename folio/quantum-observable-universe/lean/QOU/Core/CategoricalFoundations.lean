@@ -6,6 +6,7 @@ import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 import BraidKnotOctonion.KeystoneBalancedRibbon
 import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 import Mathlib.CategoryTheory.Functor.Basic
+import Mathlib.CategoryTheory.Types.Basic
 import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
 import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 import Mathlib.CategoryTheory.Preadditive.Basic
@@ -45,16 +46,12 @@ open _root_.MathlibExt
 
 universe u v w
 
-/-- The standard category structure on `Type w`, with morphisms as functions.
-    Defined locally because `Mathlib.CategoryTheory.Types` does not exist
-    at the pinned Mathlib commit (f897ebcf). -/
-instance : CategoryTheory.Category.{w} (Type w) where
-  Hom X Y := X → Y
-  id _ := _root_.id
-  comp f g := g ∘ f
-  id_comp _ := rfl
-  comp_id _ := rfl
-  assoc _ _ _ := rfl
+-- The category structure on `Type w` is Mathlib's `CategoryTheory.types`
+-- (`Mathlib.CategoryTheory.Types.Basic`). A local duplicate instance used to sit here,
+-- justified as "`Mathlib.CategoryTheory.Types` does not exist at f897ebcf"; it did exist
+-- (`Mathlib/CategoryTheory/Types.lean`). The duplicate was definitionally equal to
+-- Mathlib's only while Mathlib's morphisms were bare functions; from v4.35 they are
+-- `TypeCat.Hom`, so the duplicate split `Type` into two categories.
 
 /-- **Frobenius–Hopf data** in a monoidal category.
 
@@ -100,8 +97,9 @@ structure FrobeniusHopfData (C : Type u) [CategoryTheory.Category.{v} C]
     (λ_ obj).inv ≫ (coevaluation ▷ obj) ≫ (α_ obj obj obj).hom ≫
       (obj ◁ (mul ≫ frobeniusForm)) ≫ (ρ_ obj).hom = 𝟙 obj
   /-- **Frobenius relation**: `μ ≫ Δ = (Δ ▷ A) ≫ α ≫ (A ◁ μ)`.
-      Comultiplication is a bimodule map — the defining axiom of a
-      Frobenius object in a monoidal category. -/
+      Comultiplication is a map of right `A`-modules. Axiom 3 of
+      `def:frobenius-hopf-aether` also states the left-module form
+      `μ ≫ Δ = (A ◁ Δ) ≫ α⁻¹ ≫ (μ ▷ A)`, which is not a field here. -/
   frobenius_relation :
     mul ≫ comul = (comul ▷ obj) ≫ (α_ obj obj obj).hom ≫ (obj ◁ mul)
   /-- **Left unit law.**  `η ▷ A ≫ μ = λ_A`.  Axiom 1 of
@@ -298,10 +296,11 @@ structure QuantumUniverse (R : Type w) [CommRing R] where
   /-- `τ` is `R`-linear. -/
   [fibreLinear : @CategoryTheory.Functor.Linear R _ C (ModuleCat.{w} R) catInst inferInstance
     preInst inferInstance linInst inferInstance fibreFunctor]
-  /-- **Symmetric Frobenius** (axiom 3 — untwisted `ν = id` / centralizer specialization).
+  /-- **Symmetric Frobenius** (axiom 3 — untwisted / centralizer specialization).
       Closing a loop on the left and closing it on the right compute the same
-      endomorphism of the unit: equivalently, the Frobenius form `∫_A` is
-      symmetric and the Nakayama automorphism is trivial (`ν = id`).
+      endomorphism of the unit. This is the equality of the two traces and no
+      more: it does not by itself say that the Frobenius form `∫_A` is symmetric
+      or that the Nakayama automorphism `ν` is the identity.
 
       **Scope (`TN-2`):** holds at `q = 1` (`O(G)`) and on the Cartan weight
       centralizer `[K^{⊗n}, -] = 0` (`QOU.IwahoriHecke.QTraceCyclic`, hence on
@@ -620,11 +619,11 @@ def QuantumUniverse.gaugeGroup {R : Type w} [CommRing R]
   letI := QU.catInst
   letI := QU.monInst
   letI := QU.fibreMonoidal
-  { carrier := {e | CategoryTheory.NatTrans.IsMonoidal e.hom}
+  { carrier := {e | CategoryTheory.NatTrans.IsMonoidal e.asIso.hom}
     mul_mem' := by
       intro a b ha hb
       simp only [Set.mem_setOf_eq] at ha hb ⊢
-      change CategoryTheory.NatTrans.IsMonoidal (b.hom ≫ a.hom)
+      change CategoryTheory.NatTrans.IsMonoidal (b.asIso.hom ≫ a.asIso.hom)
       infer_instance
     one_mem' := by
       change CategoryTheory.NatTrans.IsMonoidal (𝟙 QU.fibreFunctor)
@@ -632,7 +631,7 @@ def QuantumUniverse.gaugeGroup {R : Type w} [CommRing R]
     inv_mem' := by
       intro a ha
       simp only [Set.mem_setOf_eq] at ha ⊢
-      change CategoryTheory.NatTrans.IsMonoidal a.inv
+      change CategoryTheory.NatTrans.IsMonoidal a.asIso.inv
       infer_instance }
 
 /-! ### Nakayama-twisted & pivotal Frobenius–Hopf generalizations (`TN-1`, `TN-2`)
@@ -842,7 +841,7 @@ noncomputable def QuantumUniverse.toTwisted {R : Type*} [CommRing R]
     fibreLinear := QU.fibreLinear
     frobenius_nakayama_twisted := fun f => by
       change QU.frobHopf.leftTrace f = QU.frobHopf.rightTrace (𝟙 QU.frobHopf.obj ≫ f)
-      rw [CategoryTheory.Category.id_comp]
+      erw [CategoryTheory.Category.id_comp]
       exact QU.frobenius_symmetric f
     unitEndEquiv := QU.unitEndEquiv
     differentialForms := QU.differentialForms

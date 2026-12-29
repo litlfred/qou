@@ -261,29 +261,30 @@ theorem act_comp {X Y Y' : C} (r s : Y ⊗ Y' ⟶ Y ⊗ Y') : act (X := X) (r �
 
 /-- If `T` bends to `r`, every polynomial in `T` bends to the same polynomial in `r`. -/
 theorem aeval_bend {X Y Y' : C} (e : Y ⊗ Y' ⟶ 𝟙_ C) (T : Module.End K (X ⊗ Y ⟶ X ⊗ Y)) (r : End (Y ⊗ Y'))
-    (h : ∀ f, bend e (T f) = act r ≫ bend e f) (p : K[X]) (f : X ⊗ Y ⟶ X ⊗ Y) :
-    bend e (aeval T p f) = act (aeval r p : End (Y ⊗ Y')) ≫ bend e f := by
+    (h : ∀ f, bend e (T f) = act r.asHom ≫ bend e f) (p : K[X]) (f : X ⊗ Y ⟶ X ⊗ Y) :
+    bend e (aeval T p f) = act (aeval r p : End (Y ⊗ Y')).asHom ≫ bend e f := by
   induction p using Polynomial.induction_on' with
   | add p q hp hq =>
-    have e1 : act (X := X) (aeval r (p + q) : End (Y ⊗ Y')) =
-        act (aeval r p : End (Y ⊗ Y')) + act (aeval r q : End (Y ⊗ Y')) := by
+    have e1 : act (X := X) (aeval r (p + q) : End (Y ⊗ Y')).asHom =
+        act (aeval r p : End (Y ⊗ Y')).asHom + act (aeval r q : End (Y ⊗ Y')).asHom := by
       rw [map_add]; unfold act
-      rw [show X ◁ ((aeval r p : End (Y ⊗ Y')) + (aeval r q : End (Y ⊗ Y')) : End (Y ⊗ Y')) = _ from
-        MonoidalPreadditive.whiskerLeft_add _ _, Preadditive.add_comp, Preadditive.comp_add]
+      rw [show ((aeval r p : End (Y ⊗ Y')) + (aeval r q : End (Y ⊗ Y'))).asHom =
+          (aeval r p : End (Y ⊗ Y')).asHom + (aeval r q : End (Y ⊗ Y')).asHom from rfl,
+        MonoidalPreadditive.whiskerLeft_add, Preadditive.add_comp, Preadditive.comp_add]
     rw [e1, Preadditive.add_comp, ← hp, ← hq, map_add, LinearMap.add_apply]
     simp only [bend, monoidalComp, MonoidalPreadditive.add_whiskerRight, Preadditive.add_comp]
   | monomial k c =>
-    have hk : ∀ f, bend e ((T ^ k) f) = act (r ^ k : End (Y ⊗ Y')) ≫ bend e f := by
+    have hk : ∀ f, bend e ((T ^ k) f) = act (r ^ k : End (Y ⊗ Y')).asHom ≫ bend e f := by
       induction k with
-      | zero => intro f; rw [pow_zero, pow_zero, Module.End.one_apply, End.one_def]; simp [act]
+      | zero => intro f; rw [pow_zero, pow_zero, Module.End.one_apply, End.one_asHom]; simp [act]
       | succ k ih =>
         intro f
-        rw [pow_succ, Module.End.mul_apply, ih, h, pow_succ', End.mul_def, act_comp, Category.assoc]
+        rw [pow_succ, Module.End.mul_apply, ih, h, pow_succ', End.mul_asHom, act_comp, Category.assoc]
     rw [← C_mul_X_pow_eq_monomial, ← smul_eq_C_mul, map_smul, map_smul, map_pow, map_pow, aeval_X, aeval_X,
       LinearMap.smul_apply]
-    have e1 : act (X := X) (c • r ^ k : End (Y ⊗ Y')) = c • act (r ^ k : End (Y ⊗ Y')) := by
+    have e1 : act (X := X) (c • r ^ k : End (Y ⊗ Y')).asHom = c • act (r ^ k : End (Y ⊗ Y')).asHom := by
       unfold act
-      rw [show X ◁ (c • r ^ k : End (Y ⊗ Y')) = _ from MonoidalLinear.whiskerLeft_smul _ _ _, Linear.smul_comp,
+      rw [End.smul_asHom, MonoidalLinear.whiskerLeft_smul, Linear.smul_comp,
         Linear.comp_smul]
     rw [e1, Linear.smul_comp, ← hk]
     simp only [bend, monoidalComp, MonoidalLinear.smul_whiskerRight, Linear.smul_comp]

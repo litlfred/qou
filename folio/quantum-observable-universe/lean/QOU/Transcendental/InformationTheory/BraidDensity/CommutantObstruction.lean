@@ -38,19 +38,19 @@ theorem tensor_not_dense (hq2 : q ^ 2 ≠ 1) (n : ℕ) :
     have := congrFun h 0
     simp [s0, s1] at this
   refine not_dense_of_commute (tensorRep hq n) (T := cartan q n)
-    (v := (fun s => if s = s0 ∨ s = s1 then 1 else 0 : Spin n → ℂ)) (fun i => ?_) fun c hc => ?_
+    (v := WithLp.toLp 2 (fun s => if s = s0 ∨ s = s1 then 1 else 0 : Spin n → ℂ)) (fun i => ?_) fun c hc => ?_
   · rw [tensorRep_σ]
     have h1 : cartan q n * tl q i = tl q i * cartan q n :=
-      ContinuousLinearMap.ext fun v => LinearMap.congr_fun (Wop_comm_Eq (mul_inv_cancel₀ hq) i) v
+      ContinuousLinearMap.ext fun v => WithLp.ofLp_injective 2 (LinearMap.congr_fun (Wop_comm_Eq (mul_inv_cancel₀ hq) i) v.ofLp)
     show (q • 1 - tl q i) * cartan q n = cartan q n * (q • 1 - tl q i)
     rw [sub_mul, mul_sub, h1, smul_mul_assoc, mul_smul_comm, one_mul, mul_one]
   · have h0 : wt q q⁻¹ s0 * 1 = c * 1 := by
-      have := congrFun hc s0
+      have := congrArg (fun w : Qubits n => w s0) hc
       have h2 : wt q q⁻¹ s0 * (if s0 = s0 ∨ s0 = s1 then 1 else 0) =
         c * (if s0 = s0 ∨ s0 = s1 then 1 else 0) := this
       rwa [if_pos (Or.inl rfl)] at h2
     have h1 : wt q q⁻¹ s1 * 1 = c * 1 := by
-      have := congrFun hc s1
+      have := congrArg (fun w : Qubits n => w s1) hc
       have h2 : wt q q⁻¹ s1 * (if s1 = s0 ∨ s1 = s1 then 1 else 0) =
         c * (if s1 = s0 ∨ s1 = s1 then 1 else 0) := this
       rwa [if_pos (Or.inr rfl)] at h2

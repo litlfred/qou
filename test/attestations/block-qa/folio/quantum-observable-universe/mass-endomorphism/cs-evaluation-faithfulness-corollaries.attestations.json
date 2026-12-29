@@ -190,6 +190,22 @@
         "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
         "evidence": "Full read of remark block: three numbered bold-titled corollaries plus a 'Relation to Mostow rigidity' paragraph."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2f986a2bb3b3",
+          "ts": "cce3e2d43316"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e7eb1dd2a6f1fa511c9a4280c8db0495c6635a05",
+        "evidence": "Read on 2026-12-27: the statement is QOU.HyperbolicVolume.volume_eq_of_homeomorph (two free actions through SL2(C), homeomorphic quotients, fundamental domains of finite volume), and the proof follows the Lean steps (orientation sign, closed case, exhaustion by shrunk horoballs); linking pages use only the equality of volumes."
+      }
     ]
   }
 }

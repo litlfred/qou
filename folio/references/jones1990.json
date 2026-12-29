@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "jones1990",
+  "type": "article-journal",
+  "title": "Baxterization",
+  "author": [
+    {
+      "family": "Jones",
+      "given": "V. F. R."
+    }
+  ],
+  "container-title": "International Journal of Modern Physics B",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "volume": "4",
+  "issue": "5",
+  "page": "701-713",
+  "note": "verified 2026-12-27 on the Celebratio Mathematica bibliography of V. F. R. Jones (title, journal, volume, issue, pages, 1990; conference proceedings issue edited by M. N. Barber and P. A. Pearce, World Scientific). No DOI was given there."
+}

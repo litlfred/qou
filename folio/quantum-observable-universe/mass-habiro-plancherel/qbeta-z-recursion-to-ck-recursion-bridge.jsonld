@@ -14,8 +14,7 @@
   "kind": "proposition",
   "title": "Bridge: $z$-Taylor recursion vs $c_k$ ladder recursion — structural correspondence",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-qbeta-per-block-chi-closed-forms",
-    "papers/quantum-observable-universe/blocks/conj-q-beta-c-k-recursion-from-habiro-q-difference"
+    "papers/quantum-observable-universe/blocks/conj-qbeta-per-block-chi-closed-forms"
   ],
   "cites": [
     "references/habiro2004",

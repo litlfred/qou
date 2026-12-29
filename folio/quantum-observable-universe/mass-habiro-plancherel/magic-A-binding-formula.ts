@@ -7,14 +7,9 @@ export default conjecture({
     "Doubly-magic light-nucleus binding formula: $\\mathfrak{B}(^A_Z\\mathfrak{X}) = \\rho_F \\cdot \\mathfrak{m}_e \\cdot A \\cdot 8G$",
   cites: ["jones1987", "wenzl1988"],
   uses: [
-    // The first two are the conditions in the `.md` banner. Both were
-    // missing until 2026-08-30 (bean `qou-s3zd`), so the conditionality existed
-    // in one prose sentence and nowhere else — not in the Lean, not here, and
-    // not reachable from either at any depth of the `uses[]` graph. Neither is
-    // transitively reachable, so neither is redundant under
-    // `prune-transitive-deps.ts`.
-    "conj:magic-numbers-bring",
-    "conj:gravity-spectral-prefactor",
+    // The first is the condition in the `.md` banner (bean `qou-s3zd`). It is not
+    // transitively reachable, so it is not redundant under `prune-transitive-deps.ts`.
+    "def:binding-scale-catalan",
     "rem:binding-alpha-shift-extension",
     "rem:strutinsky-from-graded-trace",
   ],
@@ -30,6 +25,7 @@ export default conjecture({
   ],
   lean: { ref: "qou:QOU.BraidKnot.magic_A_binding_formula" },
   authorNotes: [
+    { kind: "note", date: "2026-12-27", body: "The condition on conj:magic-numbers-bring is dropped (owner card 2026-12-27): that conjecture is false (prop:bring-lattice-ranks), and the formula uses only the list of magic numbers." },
     { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:magic-numbers-bring` and `conj:gravity-spectral-prefactor` (owner: propagation runs both ways). The Lean class `MagicABindingFormula` carries the formula itself as a field and neither conjecture class is a hypothesis, so this is not a §3b-cond conditional. Flip back when `conj:magic-numbers-bring` and `conj:gravity-spectral-prefactor` are proved." },
     {
       kind: "deprecated",

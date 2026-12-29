@@ -20,7 +20,7 @@ $$
 $$
 This is proved by induction on $i$. The channel for $i + 1$ is obtained from the one for $i$ by adding a cup of one strand, and the double crossing of the new strand with the old ones is known from the twists of $V_{i+1}$, $V_i$ and $V_1$.
 
-The hypothesis says that $B^{2(k+2)} = -1$. For $E_6$ we have $B^{24} = -1$ and $i = 6$. The channels in use are $m = 0$ and $m = 3$, and (2) gives $\rho = 1$ for both. For $E_8$ we have $B^{60} = -1$. The channels in use are $m = 0, 5, 9$ for $i = 10$ and $i = 18$, and $m = 0$ for $i = 28$. Again (2) gives $\rho = 1$ every time. So each $u_i$ commutes with itself. Everything commutes with the unit, and this finishes the case $E_6$.
+The hypothesis says that $B^{2(k+2)} = -1$. For $E_6$ one has $B^{24} = -1$ and $i = 6$. The channels in use are $m = 0$ and $m = 3$, and (2) gives $\rho = 1$ for both. For $E_8$ one has $B^{60} = -1$. The channels in use are $m = 0, 5, 9$ for $i = 10$ and $i = 18$, and $m = 0$ for $i = 28$. Again (2) gives $\rho = 1$ every time. So each $u_i$ commutes with itself. Everything commutes with the unit, and this finishes the case $E_6$.
 
 *Step 5: different summands of $E_8$.* Write $a = u_{10}$ and $c = u_{28}$. The fusion rules give $V_{28} \otimes V_{10} \cong V_{18}$. The element $c\,a$ generates $F(V_{28} \otimes V_{10})$, since $c$ can be cancelled by pairing it with another $c$. So the elements over $V_{18}$ are the restrictions of multiples of $c\,a$, and moving $c$ past $a$ gives $c\,a$ times a scalar $s$.
 
@@ -36,4 +36,6 @@ If an element commutes with two others, it commutes with their product. Every el
 $$1 + [7] = \delta^2 + 1, \qquad 1 + [11] + [19] + [29] = 2\delta^4 - 4\delta^2 + 4,$$
 and
 $$(\delta^2 + 1)(5 - \delta^2) = 6, \qquad (2\delta^4 - 4\delta^2 + 4)(2\delta^6 - 13\delta^4 + 19\delta^2 + 6) = 30.$$
-The numbers $6$ and $30$ are invertible, because they divide $2(k+2)$, which is $24$ or $60$. $\blacksquare$
+The numbers $6$ and $30$ are invertible, because they divide $2(k+2)$, which is $24$ or $60$.
+
+*The conditions at a primitive root of unity.* Let $R$ be a field with $2(k+2) \neq 0$, let $\zeta = -q^2$ have order exactly $2(k+2)$, and put $n = k+2$. Then $\zeta^n$ has square $1$ and is not $1$, so $\zeta^n = -1$. With $\delta = q^2 + q^{-2}$ we have $(q^2 - q^{-2})\,[j]\,q^{2j} = q^{4j} - 1 = \zeta^{2j} - 1$. Since $\zeta^2$ has order $n$, the right side is nonzero for $0 < j < n$ and is $0$ for $j = n$. The case $j = 1$ shows that $q^2 - q^{-2} \neq 0$. So $[1], \dots, [k+1]$ are invertible and $[k+2] = 0$. $\blacksquare$
