@@ -33,10 +33,10 @@ identities and predictions formalized in
 
 3. **Reconciliation of `W`-Anchor and `Z`-Anchor Higgs Mass Predictions & `m_Z / m_W` Ratio**:
    - Dressing the `W → Z` genus step by `([2]_{q₀}/2)² = 1 + h₀²/4` gives
-     `m_Z / m_W = (P₃(h₀)/P₂(h₀)) · ([2]_{q₀}/2)² = 1.134806999` (vs PDG `1.134608780`, `+174.7 ppm = +1.06 σ_W`).
+     `m_Z / m_W = (P₃(h₀)/P₂(h₀)) · ([2]_{q₀}/2)² = 1.134806999` (vs PDG `1.134613758`, `+170.3 ppm = +1.03 σ_W`).
    - Resolves the 1.07% discrepancy between the `W`-anchored and `Z`-anchored Higgs mass
      predictions in `higgs_categorical_mass_formula_attempt.py`, collapsing their gap from
-     `1.34 GeV` (`10726 ppm`) down to `21.9 MeV` (`174.7 ppm`), with both landing inside the
+     `1.34 GeV` (`10726 ppm`) down to `21.3 MeV` (`170.3 ppm`), with both landing inside the
      PDG `125.20 ± 0.11 GeV` window under the parameter-free 1-loop / Bring zero-mode factors.
 """
 from __future__ import annotations
