@@ -1,31 +1,23 @@
-**Archimedean specialisation: the Jackson derivative.** The Jackson derivative
+**The Jackson derivative.** Let $f$ be a polynomial with real coefficients. At $q = 1 + \varepsilon$, with an infinitesimal $\varepsilon \neq 0$, and at a real number $x \neq 0$, the Jackson derivative
 
 $$
   d_q f(x) = \frac{f(qx) - f(x)}{(q - 1) x}
 $$
 
-at $q = 1 + \varepsilon$ has birthday $\leq \omega + 1$ (the
-coefficients are rational in $\varepsilon$). Applying $\mathrm{st}$
-recovers the classical derivative exactly:
+is a finite surreal number, and its standard part is the classical derivative:
 
 $$
-  \mathrm{st}\!\bigl(d_{1 + \varepsilon} f(x_0)\bigr) = \frac{df}{dx}(x_0)
-  \qquad (x_0 \in \mathbb{R}).
+  \mathrm{st}\!\bigl(d_{1 + \varepsilon} f(x)\bigr) = f'(x) .
 $$
 
-This replaces the classical-limit functor
-([classical limit functor](#def:classical-limit-functor)), which carries an obstruction: instead of
-taking $q \to 1$ as a topological limit in $\mathbb{R}$, evaluate at
-a specific infinitesimal-shifted surreal and take the standard-part.
-Unlike the topological limit, this construction makes sense in pure
-algebra.
+More generally $(f(x + h) - f(x))/h$ is finite with standard part $f'(x)$, for every real $x$ and every infinitesimal $h \neq 0$. The Jackson derivative is the case $h = \varepsilon x$. The proof is by induction on the degree. Write $D(f)$ for the quotient. It is additive in $f$, and for the polynomial $x f$ it is $(x + h) D(f) + f(x)$. The :refterm[standard-part map]{#standard-part-functor} is a ring homomorphism on the finite surreal numbers, so $\mathrm{st}\, D(xf) = x\, \mathrm{st}\, D(f) + f(x)$, which is the rule for the derivative.
 
-**Significance for QOU**
+The number $d_{1 + \varepsilon} f(x)$ need not be born by day $\omega$. For $f(x) = x^2$, $x = 2$ and $\varepsilon = 1/\omega$ it is $4 + 2\varepsilon$, which is born later.
 
-The main paper's mass formula outputs live in $\mathbb{Q}(q)$ with
-$q = q_0 \in \mathbb{R}$ as the aether value. Under a surreal lift,
-$q$ becomes $1 + \varepsilon$ and the outputs live in
-$\mathbf{No}_{\mathrm{fin}}$ (they are rational in $\varepsilon$).
-Applying $\mathrm{st}$ recovers exactly the paper's reals; the
-discarded infinitesimal part is an explicit record of the
-first-order quantum correction.
+This suggests a replacement for the [classical limit functor](#def:classical-limit-functor), which carries an obstruction: instead of taking $q \to 1$ as a topological limit in $\mathbb{R}$, evaluate at a specific surreal number infinitely close to $1$ and take the standard part. For polynomials and rational functions this uses algebra only.
+
+**Significance for QOU.** The outputs of the main paper's mass formula are rational functions $F(q)$, evaluated at a real aether value $q_0$. Let $F = f/g$ with real polynomials $f, g$ and $g(q_0) \neq 0$. For every infinitesimal $h$ the number $F(q_0 + h)$ is finite, and
+$$
+  \mathrm{st}\, F(q_0 + h) = F(q_0) .
+$$
+So the standard part recovers the paper's real numbers from a surreal shift of the parameter at $q_0$, and the infinitesimal part $F(q_0 + h) - F(q_0)$ records the change of $F$. At $q = 1 + \varepsilon$ the standard part is the classical value $F(1)$, not $F(q_0)$.

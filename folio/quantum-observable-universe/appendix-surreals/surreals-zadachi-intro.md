@@ -1,1 +1,1 @@
-One exercise tests the birthday grading on the quantities the main text uses most: it computes the birthdays of the aether deformation parameters $c_q$, $\hbar_q$ and $d_H(q)$ at $q = 1 + \varepsilon$ from their sign sequences.
+One exercise tests the birthday grading on the quantities the main text uses most: it shows that at $q = 1 + \varepsilon$ the aether deformation parameter $c_q$ is born on day $\omega$, and $\hbar_q$ and $d_H(q)$ are born later.

@@ -14,9 +14,11 @@
   "kind": "remark",
   "title": "Birthdays as sign-sequence lengths, and properties of the grading",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-birthday-grading"
+    "papers/quantum-observable-universe/blocks/def-birthday-grading",
+    "papers/quantum-observable-universe/blocks/thm-conway-gonshor-sign-expansion"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-birthday-grading",
+  "leanRef": "qou:QOU.AppendixSurreals.birthday_strata_every_item",
   "text": "birthday-grading-remark.md",
   "provenance": "authored"
 }

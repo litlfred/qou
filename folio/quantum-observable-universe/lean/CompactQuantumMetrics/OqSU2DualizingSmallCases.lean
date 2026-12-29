@@ -1,6 +1,8 @@
 import CompactQuantumMetrics.OqSU2Dualizing
 import MathlibExt.QuantumKoszul.TwistedBimodules
 import BraidKnotOctonion.SL2ContactForm
+import BraidKnotOctonion.SL2BraneBoundary
+import MathlibExt.AlgebraicDeRhamPullback
 
 /-!
 # The rigid dualizing complex of `O_q(SU(2))` in small cases
@@ -56,7 +58,7 @@ theorem comm_one (x y : OqSU2 R 1) : x * y = y * x := by
   exact g x (g _ rfl ab ag ad x).symm (g _ ab.symm rfl bg bd x).symm (g _ ag.symm bg.symm rfl gd x).symm
     (g _ ad.symm bd.symm gd.symm rfl x).symm y
 
-open BraidKnot.SL2Coordinate in
+open BraidKnot.SL2Coordinate MathlibExt.GradedDifferentialForms MathlibExt.AlgebraicDeRham in
 /-- For `q = 1` the algebra is the coordinate ring of `SL₂`. -/
 theorem exists_equiv_one : ∃ e : OqSU2 R 1 ≃ₐ[R] O R, e (α 1) = x 0 ∧ e (β 1) = x 1 ∧ e (γ 1) = x 2 ∧ e (δ 1) = x 3 := by
   letI : CommRing (OqSU2 R 1) := { (inferInstance : Ring (OqSU2 R 1)) with mul_comm := comm_one }
@@ -273,7 +275,38 @@ theorem top_group_items (q : Rˣ) [HasExt.{w} (ModuleCat.{u} (OqSU2 R q ⊗[R] (
     exact exists_congr fun u => exists_congr fun x => ⟨fun h => h.trans (k u x), fun h => h.trans (k u x).symm⟩
   rw [e]; rfl
 
-open BraidKnot.SL2Coordinate in
+open BraidKnot.SL2Coordinate MathlibExt.GradedDifferentialForms MathlibExt.AlgebraicDeRham in
+/-- **The forms `W₀, W₁, W₂` and the volume form are left invariant**: the pullback along `f ↦ f(g x)` fixes them. -/
+theorem forms_left_invariant (g : SL2 R) (F : Forms R (O R) →+* Forms R (O R)) (h0 : ∀ a, F (algebraMap (O R) _ a) =
+    algebraMap (O R) _ (bi g 1 a)) (hd : ∀ a, F (dF R a) = dF R (bi g 1 a)) : (∀ i, F (W R i) = W R i) ∧ F (vol3 R) = vol3 R := by
+  have hg := arr_det g
+  have k : ∀ (r : R) (a : O R), dF R (algebraMap R (O R) r * a) = algebraMap R (O R) r • dF R a := fun r a => by
+    
+    rw [← Algebra.smul_def, dF, show dF R a = ExteriorAlgebra.ι (O R) (KaehlerDifferential.D R (O R) a) from rfl, ← map_smul,
+      algebraMap_smul]
+    exact congrArg _ ((KaehlerDifferential.D R (O R)).map_smul r a)
+  have b : ∀ i, bi g 1 (x i : O R) = biV g 1 i := fun i => lift_x _ _ _
+  have e : ∀ i, biV g 1 i = ![algebraMap R (O R) (arr g 0) * x 0 + algebraMap R (O R) (arr g 1) * x 2,
+      algebraMap R (O R) (arr g 0) * x 1 + algebraMap R (O R) (arr g 1) * x 3,
+      algebraMap R (O R) (arr g 2) * x 0 + algebraMap R (O R) (arr g 3) * x 2,
+      algebraMap R (O R) (arr g 2) * x 1 + algebraMap R (O R) (arr g 3) * x 3] i := fun i => by
+    fin_cases i <;> simp [biV, mulC, arr]
+  have c : ∀ a b : O R, F (c0 a * dF R b) = bi g 1 a • dF R (bi g 1 b) := fun a b => by rw [map_mul, h0, hd, Algebra.smul_def]
+  have m : ∀ y : Forms R (O R), (algebraMap R (O R) (arr g 0) * algebraMap R (O R) (arr g 3) -
+      algebraMap R (O R) (arr g 1) * algebraMap R (O R) (arr g 2)) • y = y := fun y => by rw [hg, one_smul]
+  have hW : ∀ i, F (W R i) = W R i := fun i => by
+    have h1 := m ((x 3 : O R) • dF R (x 0) - (x 1 : O R) • dF R (x 2))
+    have h2 := m ((x 3 : O R) • dF R (x 1) - (x 1 : O R) • dF R (x 3))
+    have h3 := m ((x 0 : O R) • dF R (x 2) - (x 2 : O R) • dF R (x 0))
+    rw [W_eq]
+    fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val, map_sub F, c, b, e, dF_add, k] <;>
+      simp only [c0_mul]
+    · linear_combination (norm := module) h1
+    · linear_combination (norm := module) h2
+    · linear_combination (norm := module) h3
+  exact ⟨hW, by rw [vol3, map_mul, map_mul, hW, hW, hW]⟩
+
+open BraidKnot.SL2Coordinate MathlibExt.GradedDifferentialForms MathlibExt.AlgebraicDeRham in
 /-- **The rigid dualizing complex of `O_q(SU(2))` in small cases, every item.** -/
 theorem small_cases_every_item (R : Type u) [CommRing R] :
     (∀ (q : Rˣ) [HasExt.{w} (ModuleCat.{u} (OqSU2 R q ⊗[R] (OqSU2 R q)ᵐᵒᵖ))],
@@ -295,23 +328,38 @@ theorem small_cases_every_item (R : Type u) [CommRing R] :
       -- `ω` and its inverse are isomorphic exactly when `ν²` is inner, and exactly when `q⁴ = 1`; `ω` is `A` exactly when `q² = 1`
       (BimoduleIso (OqSU2 R q) (Canon (nuAlgEquiv (R := R) q)) (Canon (nuAlgEquiv (R := R) q).symm) ↔ (q : R) ^ 4 = 1) ∧
       ((∃ w : (OqSU2 R q)ˣ, ∀ z, nuAlgEquiv q (nuAlgEquiv q z) = ↑w⁻¹ * z * w) ↔ (q : R) ^ 4 = 1) ∧
+      ((∀ z, nuAlgEquiv (R := R) q (nuAlgEquiv q z) = z) ↔ (q : R) ^ 4 = 1) ∧
       (BimoduleIso (OqSU2 R q) (Canon (nuAlgEquiv (R := R) q)) (Canon (AlgEquiv.refl : OqSU2 R q ≃ₐ[R] OqSU2 R q)) ↔ (q : R) ^ 2 = 1)) ∧
+    -- TWISTED BIMODULES, for every algebra `A`: `x ⊗ y ↦ x σ⁻¹(y)` is an isomorphism `A_σ ⊗ A_τ ≅ A_{τσ}`
+    (∀ (A : Type u) [Ring A] [Algebra R A] (σ τ : A ≃ₐ[R] A),
+      (∃ μ : Canon σ →+ Canon τ →+ Canon (σ.trans τ), (∀ x y : A, (μ x y : A) = x * σ.symm y) ∧ IsBalancedTensor A _ _ _ μ) ∧
+      -- the isomorphisms `A_σ → A_τ` are the right multiplications by the units `w` with `σ⁻¹(z) w = w τ⁻¹(z)`
+      ∀ f : Canon σ →+ Canon τ, (Function.Bijective f ∧ (∀ (a : A) x, f (a • x) = a • f x) ∧ ∀ (a : A) x, f (op a • x) = op a • f x) ↔
+        ∃ w : Aˣ, (∀ z, σ.symm z * w = w * τ.symm z) ∧ ∀ x : A, (show A from f x) = x * (w : A)) ∧
     -- THE CASE `q = 1`: the coordinate ring of `SL₂`, with `ν = 1`
     (∃ e : OqSU2 R 1 ≃ₐ[R] O R, e (α 1) = x 0 ∧ e (β 1) = x 1 ∧ e (γ 1) = x 2 ∧ e (δ 1) = x 3) ∧
     nuAlgEquiv (R := R) 1 = AlgEquiv.refl ∧
-    (∀ a b c : OqSU2 R 1, a • op b • (show Canon (nuAlgEquiv (R := R) 1) from c) = (show Canon (nuAlgEquiv (R := R) 1) from a * (c * b))) ∧
+    (∀ a b c : OqSU2 R 1, a • op b • (show Canon (nuAlgEquiv (R := R) 1) from c) = (show Canon (nuAlgEquiv (R :=
+        R) 1) from a * (c * b))) ∧
     -- the one-forms are free on three left-invariant forms, and the three-forms are free on their product
     ((∃ b : Module.Basis (Fin 3) (O R) (Ω[O R⁄R]), ∀ i, ExteriorAlgebra.ι (O R) (b i) = W R i) ∧ vol3 R = W R 0 * (W R 1 * W R 2) ∧
       vol3 R ∈ ⋀[O R]^3 (Ω[O R⁄R]) ∧ ∀ y ∈ ⋀[O R]^3 (Ω[O R⁄R]), ∃! a : O R, y = a • vol3 R) ∧
+    -- the three forms and their product are left invariant: `f ↦ f(g x)` has one pullback to the forms, and it fixes them
+    (∀ g : SL2 R, (∀ (k : SL2 R) (a : O R), ev k (bi g 1 a) = ev (g * k) a) ∧ ∃ F : Forms R (O R) →+* Forms R (O R),
+      ((∀ a, F (algebraMap (O R) _ a) = algebraMap (O R) _ (bi g 1 a)) ∧ ∀ a, F (dF R a) = dF R (bi g 1 a)) ∧
+      (∀ G : Forms R (O R) →+* Forms R (O R),
+        ((∀ a, G (algebraMap (O R) _ a) = algebraMap (O R) _ (bi g 1 a)) ∧ ∀ a, G (dF R a) = dF R (bi g 1 a)) → G = F) ∧
+      (∀ i, F (W R i) = W R i) ∧ F (vol3 R) = vol3 R) ∧
     -- `Ext³ (A, A)` is `A`, compatibly with the endomorphisms of the bimodule `A`
     ∀ [HasExt.{w} (ModuleCat.{u} (OqSU2 R 1 ⊗[R] (OqSU2 R 1)ᵐᵒᵖ))], ∃ Ξ : OqSU2 R 1 ≃+ Ext (Bim R 1) (Bim R 1) 3,
       ∀ (f : Env R (OqSU2 R 1) (OqSU2 R 1) →ₗ[OqSU2 R 1 ⊗[R] (OqSU2 R 1)ᵐᵒᵖ] Env R (OqSU2 R 1) (OqSU2 R 1)) (n : OqSU2 R 1),
         (Ξ n).comp (Ext.mk₀ (ModuleCat.ofHom f)) (add_zero 3) = Ξ (f n) := by
-  refine ⟨fun q _ => ?_, exists_equiv_one, nu_one, fun a b c => ?_, ⟨⟨formBasis, fun i => ?_⟩, rfl, vol_mem, fun y hy => ?_⟩, ?_⟩
+  refine ⟨fun q _ => ?_, fun A _ _ σ τ => ⟨canon_tensor σ τ, canon_iso_eq σ τ⟩, exists_equiv_one, nu_one, fun a b c => ?_, ⟨⟨formBasis,
+      fun i => ?_⟩, rfl, vol_mem, fun y hy => ?_⟩, fun g => ⟨fun k a => ?_, ?_⟩, ?_⟩
   · obtain ⟨Θ, h1, h2, -⟩ := top_group_items (R := R) q
-    obtain ⟨i1, i2, -⟩ := canon_iso_inverse_iff (R := R) q
+    obtain ⟨i1, i2, i3⟩ := canon_iso_inverse_iff (R := R) q
     refine ⟨⟨Θ, h1, h2, fun r => ?_⟩, ⟨(extThree (env_resolved q) (twisting q) (isCoAntipode q)).symm, fun z u v => ?_⟩, fun u v x => rfl,
-      canon_inverse _, i1, i2, canon_iso_refl_iff q⟩
+      canon_inverse _, i1, i2, i3, canon_iso_refl_iff q⟩
     · obtain ⟨r1, r2, r3⟩ := relations_items q r
       exact ⟨(h2 _).trans r1, (h2 _).trans r2, (h2 _).trans r3⟩
     · exact (extThree_symm_comp (env_resolved q) (twisting q) (isCoAntipode q) z u v).trans (mul_assoc _ _ _)
@@ -320,6 +368,9 @@ theorem small_cases_every_item (R : Type u) [CommRing R] :
   · exact congrArg _ (formBasis_apply i)
   · obtain ⟨a, rfl⟩ := three_forms hy
     exact ⟨a, rfl, fun b hb => (vol_injective hb).symm⟩
+  · rw [ev_bi, mul_one]
+  · obtain ⟨F, hF, u⟩ := exists_unique_pullback (bi g 1)
+    exact ⟨F, hF, u, forms_left_invariant g F hF.1 hF.2⟩
   · intro _
     obtain ⟨Θ, h1, h2, h3⟩ := top_group_items (R := R) 1
     refine ⟨AddEquiv.ofBijective Θ ⟨(injective_iff_map_eq_zero Θ).2 fun n hn => ?_, h1⟩, h3⟩
