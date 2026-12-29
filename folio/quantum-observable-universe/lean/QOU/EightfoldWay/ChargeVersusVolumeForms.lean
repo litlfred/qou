@@ -7,7 +7,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Which electric charges the two volume forms allow
 
-Ref: [leitner2026] `def:quantum-observable-universe` (axiom W2: the volume form `Λ²V ≅ 𝟙` is
+Ref: [leitner2026] `def:quantum-observable-universe` (condition 5: the volume form `Λ²V ≅ 𝟙` is
 preserved by all monoidal gauge automorphisms), `def:flavoured-quantum-observable-universe` (the
 colour volume form `Λ³W ≅ 𝟙`, with `Λ²V ≅ 𝟙` kept) and `def:categorical-lagrangian` (a state is a
 morphism `ψ : 𝟙 ⟶ A`).
