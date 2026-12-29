@@ -137,7 +137,7 @@ For `m > -1` also `Z(0) > 0` when the time axis is open. The end slices fix the 
 
 Rules written before the runs: `computations/probes/fine_structure_bound/negative-mass-rules.md`. N6 and N7 were added later, before their own runs.
 
-- N3: `Z` from the many-body matrices agrees with a direct photon average of `det M`, angle along time included, to 11 digits (3 steps, 2 sites, `m = -0.5` and `0.3`). This tests 3a, `C` and `Π_0`.
+- N3: `Z` from the many-body matrices agrees with a direct photon average of `det M`, angle along time included, to 13 digits (3 steps, 2 sites, `m = -0.5` and `0.3`). This tests 3a, `C` and `Π_0`.
 - N2 and N5: floor and frequency, two dimensions, exact matrices, space of 2 to 5 sites, 4, 9 and 24 steps, `m` from -0.95 to 0.5, `t` from 0.01 to 5; one strand and two. 576 cases, no violation. At `m = -1.2` and `-1.45` the matrix does get negative eigenvalues in some of these boxes; the claims still held there, so this test does not show that `m > -1` is needed.
 - N7: N2 covers weights of both signs. On its cylinder with 5 sites and 24 steps 36% of 2000 sampled fields have `det M < 0` at `m = -0.7`, `t = 0.1`, and the sampled `Z` is 1.01 ± 0.06 of the exact one. At `t = 1` it is 49% (`m = -0.7`) and 42% (`m = -0.5`); there the signs cancel so much that sampling gives no useful `Z`.
 - N4: `0 ≤ P ≤ 1/t` in three dimensions, `3 × 3 × 2`, sampled: 30 cases, no violation, `t P` below 0.12. The doubled spinors make `det M` the square of a modulus, so this is a test with a positive weight only.

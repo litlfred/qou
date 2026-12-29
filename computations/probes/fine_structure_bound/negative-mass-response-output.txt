@@ -1,5 +1,5 @@
-N3 m -0.5 direct (247.1099246475826+1.5691187723849532e-16j) many-body 247.10992464757433
-N3 m 0.3 direct (23664.324467977804+1.1698539350430892e-16j) many-body 23664.32446797889
+N3 m -0.5 direct (247.10992464757433-1.5536381358376794e-15j) many-body 247.10992464757433
+N3 m 0.3 direct (23664.32446797887-3.020060142814874e-14j) many-body 23664.32446797889
 nf 1 L 2 m -1.45 t 0.1 min eig T 0.0e+00 P(kmin) 0.7451 P(pi) 0.1953 t*P(kmin) 0.0745 claims hold (control)
 nf 1 L 2 m -1.45 t 1.0 min eig T 0.0e+00 P(kmin) 0.4444 P(pi) 0.1634 t*P(kmin) 0.4444 claims hold (control)
 nf 1 L 2 m -1.2 t 0.1 min eig T 0.0e+00 P(kmin) 0.5886 P(pi) 0.2102 t*P(kmin) 0.0589 claims hold (control)

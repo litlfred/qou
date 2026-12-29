@@ -15,3 +15,5 @@ No measured value enters. Passing proves nothing in general.
 After an independent check (2026-12-29): the first version of N2, N3, N5 and N7 held the photon's angle along time at zero instead of integrating it. Outputs were replaced by runs with the integral (total charge zero), same rules. The spinors of N4 make `det M` a square, so N4 cannot see a signed weight; hence:
 
 - N8 (ceiling with a weight that is not positive). Three dimensions, two-component spinors, where `det M` is complex; axis `a` periodic, the others open; backgrounds at rest along `a`. Claim `t P <= 1`, refuted by more than five standard errors. The checker had run a test of this kind, with no violation, before this rule was written.
+- N6, record of the search: sides 3 and 4 with `B` = 0.2, 0.4, ..., 3 and `m` = -0.95, -0.6, -0.3 gave no negative determinant (sign computed in floating point); side 5 with `B` = 0.6, 1, 1.4 and `m` = -0.95, -0.6 gave one, at `B = 0.6`, `m = -0.95`. The script keeps that example and its neighbours.
+- N3 now averages the fluxes exactly through the Fourier coefficients of `det M` in place of a quadrature.

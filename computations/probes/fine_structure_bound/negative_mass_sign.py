@@ -7,7 +7,7 @@ def dets(L,m,t,n,per):
     ax=np.zeros((n,L,L)); ay=np.zeros((n,L,L))      # link from (x,y) to x+1, y+1
     if per:
         F=rng.normal(0,t**.5,(n,L,L)); F-=F.mean((1,2),keepdims=True)
-        k=2*np.pi*np.fft.fftfreq(L); kx,ky=np.meshgrid(k,k,indexing='ij'); dx,dy=np.exp(1j*kx)-1,np.exp(1j*ky)-1
+        k=2*np.pi*np.fft.fftfreq(L); e=np.exp(1j*k)-1; dx,dy=e[:,None],e[None,:]
         l=abs(dx)**2+abs(dy)**2; l[0,0]=1; f=np.fft.fft2(F)/l   # F=dx ay-dy ax
         ay=np.fft.ifft2(dx.conj()*f).real+rng.uniform(0,2*np.pi,(n,1,1))/L; ax=np.fft.ifft2(-dy.conj()*f).real+rng.uniform(0,2*np.pi,(n,1,1))/L
     else:
