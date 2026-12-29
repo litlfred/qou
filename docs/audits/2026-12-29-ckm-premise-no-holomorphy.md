@@ -26,7 +26,9 @@ Lean, `QOU/StandardModel/CkmMirrorNullLine.lean` (no sorry, no new axioms):
 - `cup_self`, `cup_null_iff`, `mirror_first_column_null`, `mirror_gives_imaginary_up_step`,
   `mirror_e11_eq_zero`.
 - `VacuumOrientationReversalPremise` (zero instances): the old class without `holomorphic` and without
-  the unused real structure.
+  the unused real structure. The mirror scalar is required non-zero (μ ≠ 0).
+- `orientation_reversal_sigma_odd`: with μ ≠ 0 the flip is antidiagonal, i.e. odd under σ₀ = diag(1, −1),
+  again without holomorphy.
 - `vacuum_orientation_reversal_gives_phase_shape`: the same phase shape as before.
 - `vacuumMirrorCoupling_gives_orientationReversal`: the old premise implies the new one.
 - `orientationReversal_witness_nonholomorphic`: X = (0, 2; 1, 0) over ℤ satisfies the new premise and
@@ -36,3 +38,12 @@ Lean, `QOU/StandardModel/CkmMirrorNullLine.lean` (no sorry, no new axioms):
 
 Why the up coupling lies on the second null line of the cup (bean qou-jyhx). The magnitudes,
 J_CKM ≠ 0 and κ are unaffected. No measured value enters.
+
+## Review
+
+The first independent review (2026-12-29) failed the block on four points. All four are fixed:
+1. A sentence claimed the premise was equivalent to the holomorphic orientation-odd form. It now says
+   only the holomorphic strengthening is equivalent.
+2. The narrative's non-zero condition is now in the Lean as μ ≠ 0.
+3. The block Lean header has been restated around the new class.
+4. "q ≠ ±1" now reads "q > 0, q ≠ 1", which matches the Lean.

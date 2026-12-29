@@ -108,12 +108,12 @@ open QOU.StandardModel.CkmCyclicSelectionRuleTexture
 /-- **`[Conditional]` `VacuumOrientationReversalPremise` (zero instances).** The up/down flip `X` of
 the rank-two fibre carries the vacuum algebra onto its orientation reversal (`Xᵀ E_s X = μ E_sᵀ`) at
 a deformed point `0 < s ≠ 1`. No holomorphy is asked. Orientation, positivity and hop data are as in
-`VacuumMirrorCouplingPremise`. -/
+`VacuumMirrorCouplingPremise`. The scalar `μ` is non-zero: `X` is an isomorphism onto the reversal. -/
 class VacuumOrientationReversalPremise {S : Type*} [CommRing S] [LinearOrder S]
     [IsStrictOrderedRing S] (s : S) (X : PlaneEndo S) (cu12 cu23 yd12 yd23 phid : S)
     (w12 w23 z12 z23 : CkmGauss S) : Prop where
   deformed : 0 < s ∧ s ≠ 1
-  mirror : ∃ μ : S, PlaneEndo.pullback X (PlaneEndo.vacuumE s) =
+  mirror : ∃ μ : S, μ ≠ 0 ∧ PlaneEndo.pullback X (PlaneEndo.vacuumE s) =
     PlaneEndo.smul μ (PlaneEndo.transpose (PlaneEndo.vacuumE s))
   oriented_nonzero : 0 < X.e21 * cu12
   phid_pos : 0 < phid
@@ -148,7 +148,8 @@ theorem vacuum_orientation_reversal_gives_phase_shape {S : Type*} [CommRing S] [
     z23 = ⟨yd23 * phid, 0⟩ ∧ 0 < yd23 * phid := by
   have hc : X.e21 ≠ 0 := by
     intro h0; have := h.oriented_nonzero; rw [h0, zero_mul] at this; exact lt_irrefl _ this
-  have ha := mirror_e11_eq_zero s h.deformed.2 X hc h.mirror
+  have ha := mirror_e11_eq_zero s h.deformed.2 X hc
+    (let ⟨μ, _, hμ⟩ := h.mirror; ⟨μ, hμ⟩)
   obtain ⟨hw12, hw23⟩ := h.up_hops
   obtain ⟨hz12, hz23⟩ := h.down_hops
   refine ⟨ha, ?_, mul_pos h.oriented_nonzero h.phid_pos, ?_, hz12,
@@ -161,9 +162,47 @@ theorem vacuumMirrorCoupling_gives_orientationReversal {S : Type*} [CommRing S] 
     [IsStrictOrderedRing S] (s a b : S) (X : PlaneEndo S) (cu12 cu23 yd12 yd23 phid : S)
     (w12 w23 z12 z23 : CkmGauss S)
     [h : VacuumMirrorCouplingPremise s a b X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23] :
-    VacuumOrientationReversalPremise s X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23 :=
-  { deformed := h.deformed, mirror := h.mirror, oriented_nonzero := h.oriented_nonzero,
-    phid_pos := h.phid_pos, yd_pos := h.yd_pos, up_hops := h.up_hops, down_hops := h.down_hops }
+    VacuumOrientationReversalPremise s X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23 := by
+  have hJ := (vacuum_mirror_coupling_gives_phase_shape s a b X cu12 cu23 yd12 yd23 phid
+    w12 w23 z12 z23).1
+  have hc : X.e21 ≠ 0 := by
+    intro h0; have := h.oriented_nonzero; rw [h0, zero_mul] at this; exact lt_irrefl _ this
+  exact
+    { deformed := h.deformed
+      mirror := ⟨-(X.e21 * X.e21), neg_ne_zero.mpr (mul_ne_zero hc hc), by
+        rw [hJ]
+        ext <;> simp [PlaneEndo.pullback, PlaneEndo.transpose, PlaneEndo.comp,
+          PlaneEndo.vacuumE, PlaneEndo.smul, PlaneEndo.multJ]
+        all_goals ring⟩
+      oriented_nonzero := h.oriented_nonzero, phid_pos := h.phid_pos, yd_pos := h.yd_pos,
+      up_hops := h.up_hops, down_hops := h.down_hops }
+
+/-- **The premise makes the flip antidiagonal, i.e. odd under `σ₀ = diag(1, -1)`.** With `μ ≠ 0`
+the `(2,2)` entry gives `(1 - s) X₁₂ X₂₂ = 0` and the `(2,1)` entry gives `μ = X₁₂ X₂₁` once
+`X₁₁ = 0`; so `X₂₂ = 0`. No holomorphy is used. -/
+theorem orientation_reversal_sigma_odd {S : Type*} [CommRing S] [LinearOrder S]
+    [IsStrictOrderedRing S] (s : S) (X : PlaneEndo S) (cu12 cu23 yd12 yd23 phid : S)
+    (w12 w23 z12 z23 : CkmGauss S)
+    [h : VacuumOrientationReversalPremise s X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23] :
+    X.e11 = 0 ∧ X.e22 = 0 ∧
+    PlaneEndo.comp (PlaneEndo.reflection 1 0) (PlaneEndo.comp X (PlaneEndo.reflection 1 0)) =
+      PlaneEndo.neg X := by
+  have ha := (vacuum_orientation_reversal_gives_phase_shape s X cu12 cu23 yd12 yd23 phid
+    w12 w23 z12 z23).1
+  obtain ⟨μ, hμ0, hμ⟩ := h.mirror
+  have h21 := congrArg PlaneEndo.e21 hμ
+  have h22 := congrArg PlaneEndo.e22 hμ
+  simp only [PlaneEndo.pullback, PlaneEndo.comp, PlaneEndo.transpose, PlaneEndo.vacuumE,
+    PlaneEndo.smul, ha] at h21 h22
+  have hs1 : (1 - s) ≠ 0 := sub_ne_zero.mpr (Ne.symm h.deformed.2)
+  have hbd : X.e12 * X.e22 = 0 := by
+    have : (1 - s) * (X.e12 * X.e22) = 0 := by linear_combination h22
+    exact (mul_eq_zero.mp this).resolve_left hs1
+  have hb : X.e12 ≠ 0 := by
+    intro hb0; apply hμ0; rw [hb0] at h21; linear_combination -h21
+  have hd : X.e22 = 0 := (mul_eq_zero.mp hbd).resolve_left hb
+  refine ⟨ha, hd, ?_⟩
+  ext <;> simp [PlaneEndo.comp, PlaneEndo.reflection, PlaneEndo.neg, ha, hd]
 
 /-- **Strictly weaker.** `X = (0, 2; 1, 0)` satisfies the new premise over `ℤ` at `s = 2` and is not
 holomorphic, so it satisfies no instance of the old one. -/
@@ -173,7 +212,7 @@ theorem orientationReversal_witness_nonholomorphic :
     PlaneEndo.comp (⟨0, 2, 1, 0⟩ : PlaneEndo ℤ) PlaneEndo.hodgeJ ≠
       PlaneEndo.comp PlaneEndo.hodgeJ ⟨0, 2, 1, 0⟩ := by
   refine ⟨{ deformed := by norm_num
-            mirror := ⟨2, by
+            mirror := ⟨2, by norm_num, by
               ext <;> simp [PlaneEndo.pullback, PlaneEndo.transpose, PlaneEndo.comp,
                 PlaneEndo.vacuumE, PlaneEndo.smul]⟩
             oriented_nonzero := by norm_num

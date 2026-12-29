@@ -12,16 +12,15 @@ set_option autoImplicit false
 /-!
 # Folio block Lean companion — `conj:ckm-hodge-dual-coupling`
 
-The conjecture (restated on the owner card of 2026-12-18 20:56:57Z, "Restate over the vacuum ring")
+The conjecture (restated on the owner card of 2026-12-29 08:10:20Z, "Lean + audit PR, drop clause")
 is the zero-instance class
-`QOU.StandardModel.CkmCyclicSelectionRuleTexture.VacuumMirrorCouplingPremise`: the up/down flip `X`
-is a holomorphic map of the rank-two fibre `τ(V)` that carries the vacuum algebra
-`Vac(V) = R⟨τ(V)⟩/(τ(coev))` onto its orientation reversal (`Xᵀ E_s X = μ E_sᵀ`), at `0 < s ≠ 1`
-(`q ≠ ±1`). For such `s` it is equivalent to the earlier premise `OrientationOddFlipPremise`
-(`σ X σ = -X` on the `S₅`-multiplicity plane of `H¹(Bring; ℝ)`), with the real structure `σ` an
-explicit field (the interpretation step identifying `τ(V)` with that plane). This file bundles
-that equivalence, the CP-odd and Hodge-dual forms, the consequences, and the corpus fact that the
-weak-strand swap `(34)` is paired with the orientation reversal `c`
+`QOU.StandardModel.CkmMirrorNullLine.VacuumOrientationReversalPremise`: the up/down flip `X` of the
+rank-two fibre `τ(V)` carries the vacuum algebra `Vac(V) = R⟨τ(V)⟩/(τ(coev))` onto its orientation
+reversal (`Xᵀ E_s X = μ E_sᵀ`, `μ ≠ 0`) at `0 < s ≠ 1`. No holomorphy is asked. The earlier, stronger
+forms are `VacuumMirrorCouplingPremise` (the same with `X J = J X`), which for such `s` is equivalent to
+`OrientationOddFlipPremise` (`σ X σ = -X` on the `S₅`-multiplicity plane of `H¹(Bring; ℝ)`, holomorphic).
+This file bundles the stronger forms with their consequences, the conjecture as stated and its phase
+shape, and the corpus fact that the weak-strand swap `(34)` is paired with the orientation reversal `c`
 (`prop:hypercharge-sign-is-bring-orientation`). No instance is provided, no proof holes.
 
 -- Ref: [farkas-kra1992] Hodge star on `H¹` of a compact Riemann surface
@@ -34,7 +33,7 @@ namespace QOU.StandardModel.CkmHodgeDualCouplingBlock
 open QOU.StandardModel.ComplexSkewCayleyJarlskog
 open QOU.StandardModel.CkmCyclicSelectionRuleTexture
 
-/-- **The conjecture and what it gives.** (1) The orientation-odd flip premise is equivalent to
+/-- **The earlier, holomorphic form of the conjecture and what it gives.** (1) The orientation-odd flip premise is equivalent to
 the CP-odd coupling map with the same data, and some CP-odd map exists iff some Hodge-dual bridge
 exists. (2) If it holds, `X = r J`, the up steps are `i a_u`, `i c_u` with `a_u > 0`, and the down
 steps are positive reals. (3) Unconditionally, real couplings in both sectors give a vanishing
