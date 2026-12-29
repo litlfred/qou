@@ -1,0 +1,35 @@
+---
+# qou-mvsp
+$schema: bean/1.0.0
+title: 'Split MEQOU into four papers: Vol 0, Vol 1, Vol 2 and Annexes'
+status: in-progress
+type: epic
+priority: high
+tags:
+    - reorg-2026-12-29
+created_at: 2026-12-29T20:55:00Z
+updated_at: 2026-12-29T20:55:00Z
+parent: qou-5vkl
+related: [qou-v5c1, qou-estr, qou-es2v]
+---
+
+Owner, 2026-12-29 20:38-20:41Z, verbatim: *"I want to split QOU paper into 3 papers on for each volume. also I want Vol 0, 1 2 numbering. need to detangle (I think largley ok). may impact lean refactor"*; *"and then a fouth "paper" which is MEQOU: Annexes"*; *"so we have MEQOU: 0, 1, 2, Annexes"*; *"do Vol split properly and put it as epic on stability mileston"*.
+
+Thread: https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuCLUXQXrfzmVenvGHZmjakE
+
+## Measured on main a4f39431c4 (2026-12-29)
+
+- `bun scripts/check-meqou-volumes.ts`: 46 chapters, all mapped; **143 forward edges** across volumes (40 from definition or provable blocks); **23 edges into the comparison volume** from outside it. Worst pairs: q-geometry -> mass-archimedean-realisation 14, brings-surface -> particles-defined 14, braids-and-knots -> mass-habiro-plancherel 8, mass-endomorphism -> mass-archimedean-realisation 8.
+- 7,052 labelled blocks, 12,387 `uses` edges inside the paper; about **2,800 cross the planned paper boundaries** (II->I 1,329; III->II 539; annex->I 241; annex->II 193; III->I 135). These become `paper-dir:label` references; the sibling paper speculative-open-problems already uses that form (221 refs, `uses` and `[text](#paper:label)` links), so the pipeline supports it today.
+- Lean: the library `folio/quantum-observable-universe/lean` (package `qou`, namespace `QOU.*`) can stay one package; `lean.ref` is `qou:QOU.X` whatever paper holds the block. Only content-block sibling `.lean` files move with their chapters. No namespace rename needed, so the mathlib4 split thread is not touched.
+
+## Steps (one PR each, owner sees each before merge)
+
+- [ ] Owner decisions: numbering mapping and where the front matter goes; real paper directories or one source tree (card in thread)
+- [ ] Wait for the in-flight chapter moves (qou-v5c1, qou-es2v) and the notation PR (qou-estr)
+- [ ] Detangle: clear the 143 forward edges and the 23 edges into the comparison volume (`check-meqou-volumes.ts --strict` green)
+- [ ] Renumber meqou-volumes.ts to 0, 1, 2 + Annexes
+- [ ] Create the four paper manifests and directories; move chapters; codemod cross-paper refs to `paper-dir:label`
+- [ ] folio.ts, identity, site and PDF build for four papers; landing page
+- [ ] Lean: move content-block siblings, re-run lean-content-sweep on moved files
+- [ ] KG regenerate (`scripts/kg-update-check.sh --check`), validator clean on all four
