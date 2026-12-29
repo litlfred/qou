@@ -1,0 +1,19 @@
+{
+  "branch": "claude/observability-axioms-wigner-labels-2026-12-29",
+  "sha": "f08b20e",
+  "built": "2026-12-29T12:22:18Z (built locally by an agent)",
+  "pr": "n/a",
+  "prUrl": "https://github.com/litlfred/qou/pulls?q=head%3Aclaude%2Fobservability-axioms-wigner-labels-2026-12-29",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/observability-axioms-wigner-labels-2026-12-29",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/f08b20e156cc802c89b2dcbb2797bd591a4b20ab",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "en/lean/without-blocks/ElectricalNetworks.html",
+    "v0/papers/quantum-observable-universe/blocks/rem-qou-axioms-notes/index.html"
+  ]
+}
