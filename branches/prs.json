@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T21:17:07Z",
- "generatedBy": "preview-index.yml run 52615149077",
+ "generatedAt": "2026-12-29T21:26:13Z",
+ "generatedBy": "preview-index.yml run 52616989001",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -116,12 +116,42 @@
    "labels": [],
    "head": "90856114e7718bb2f049e9b6d57f73677ec8d23e",
    "branch": "claude/recast-fn-tables-2026-12-29",
-   "updatedAt": "2026-12-29T20:55:31Z",
+   "updatedAt": "2026-12-29T21:24:29Z",
    "createdAt": "2026-12-29T17:07:19Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPet9v896x9YmtucErs"
+   }
+  },
+  {
+   "number": 21613,
+   "title": "Bond q from colour, and lists of terms for mass, binding and decay",
+   "stage": "draft",
+   "labels": [],
+   "head": "6ee56f1e5e798c6a6e8b88d7a2adb771f3c366d0",
+   "branch": "claude/bond-q-and-complete-lists-2026-12-29",
+   "updatedAt": "2026-12-29T21:21:58Z",
+   "createdAt": "2026-12-29T21:21:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
+   }
+  },
+  {
+   "number": 21611,
+   "title": "Bound on all higher corrections to the electric strength, spinless strands",
+   "stage": "ready",
+   "labels": [],
+   "head": "496da354affd125aa141442d3ddd41942e3ff99e",
+   "branch": "claude/fine-structure-remainder-bound-2026-12-29",
+   "updatedAt": "2026-12-29T21:21:03Z",
+   "createdAt": "2026-12-29T21:21:01Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuW1VacG7a7D8PGFYP7J13Wk"
    }
   },
   {
