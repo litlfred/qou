@@ -1,5 +1,8 @@
 import QOU.Transcendental.BraidKnotOctonion.SchwarzChristoffelVolumeSqueeze.TendstoFigureEightViaScHermiteHadamard
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -126,14 +129,14 @@ theorem tendsto_borromean_via_scHermiteHadamard :
     have hv : clausen (3 * π / 2) = -ClausenFunctionMathlibFiller.Cl_2 (π / 2) := by
       rw [clausen_eq_series ⟨by linarith, by linarith⟩,
         show (3 * π / 2 : ℝ) = 2 * π - π / 2 by ring, Cl_2_two_pi_sub]
-    simpa [hv] using (continuous_clausen.tendsto (3 * π / 2)).comp hA
+    simpa [hv, Function.comp_def] using (continuous_clausen.tendsto (3 * π / 2)).comp hA
   have hcB : Filter.Tendsto (fun N : ℕ => clausen (2 * ((↑(N - 1) : ℝ) * (π / N))))
       Filter.atTop (nhds 0) := by
-    simpa [clausen_two_pi] using (continuous_clausen.tendsto (2 * π)).comp hB
+    simpa [clausen_two_pi, Function.comp_def] using (continuous_clausen.tendsto (2 * π)).comp hB
   have hcC : Filter.Tendsto
       (fun N : ℕ => clausen (2 * ((↑(2 * (3 * N / 4) + 1 - N) : ℝ) * (π / N))))
       Filter.atTop (nhds 0) := by
-    simpa [clausen_pi] using (continuous_clausen.tendsto π).comp hC
+    simpa [clausen_pi, Function.comp_def] using (continuous_clausen.tendsto π).comp hC
   have hlo : Filter.Tendsto (fun N : ℕ =>
       2 * scPrimitiveComb scPrimitive (π / N) (borromeanWeights N (3 * N / 4)) -
         2 * (8 * scLowerSlack N + 4 * scUpperSlack N))

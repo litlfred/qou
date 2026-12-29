@@ -58,7 +58,6 @@ theorem integral_sinh_ratio {z : ℂ} (hz : |z.re| < 1) :
   · induction N with
     | zero => simp
     | succ N ih =>
-      simp only at ih ⊢
       rw [Finset.sum_range_succ, Finset.sum_range_succ, ← ih, cotTerm, hx]
       have n1 : (2 * N + 1 : ℂ) - z ≠ 0 := fun h => by
         have h1 := congrArg re h; have := hk N; simp at h1; linarith

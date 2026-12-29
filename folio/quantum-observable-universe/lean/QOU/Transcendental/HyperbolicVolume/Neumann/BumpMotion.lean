@@ -25,7 +25,7 @@ theorem exists_bump_motion {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
       ∀ x ∈ ball q r, Φ x ∈ ball q r := by
   have hc : HasCompactSupport b := HasCompactSupport.intro (isCompact_closedBall q ρ) fun x hx => by
     by_contra h; exact hx (hsupp x h)
-  obtain ⟨L, hL⟩ := ContDiff.lipschitzWith_of_hasCompactSupport hc hb le_rfl
+  obtain ⟨L, hL⟩ := ContDiff.lipschitzWith_of_hasCompactSupport hc hb (by simp)
   obtain ⟨M, hM⟩ := hc.exists_bound_of_continuous hb.continuous
   have hdet : ∀ᶠ T : E →L[ℝ] E in 𝓝 (ContinuousLinearMap.id ℝ E), 0 < T.det := by
     refine ContinuousLinearMap.continuous_det.continuousAt.eventually (lt_mem_nhds ?_)
@@ -59,7 +59,7 @@ theorem exists_bump_motion {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
       rw [this, inv_one]; exact NNReal.half_lt_self one_ne_zero
   refine ⟨happ.toHomeomorph _ hN, fun x => rfl, fun x => ?_, fun x hx => ?_⟩
   · have h3 : HasFDerivAt (fun x => x + b x • v) (ContinuousLinearMap.id ℝ E + (fderiv ℝ b x).smulRight v) x :=
-      (hasFDerivAt_id x).add (((hb.differentiable le_rfl) x).hasFDerivAt.smul_const v)
+      (hasFDerivAt_id x).add (((hb.differentiable (by simp)) x).hasFDerivAt.smul_const v)
     have h4 : fderiv ℝ (happ.toHomeomorph _ hN) x = _ := h3.fderiv
     rw [h4]
     refine hδd ?_

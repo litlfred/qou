@@ -2,8 +2,7 @@ import Mathlib.Algebra.Ring.Units
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Data.Real.Sqrt
-import Mathlib.RingTheory.Real.Irrational
-
+import Mathlib.NumberTheory.Real.Irrational
 /-!
 # QOU.MassTheory.ReebLinkingCWF
 

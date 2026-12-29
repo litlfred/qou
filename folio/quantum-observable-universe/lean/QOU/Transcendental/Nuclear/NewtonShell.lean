@@ -105,7 +105,7 @@ theorem map_norm_newton (x : E3) :
   refine Measure.ext_of_Ico' _ _ (fun a b _ => ?_) fun a b hab => ?_
   · refine ((measure_mono Ico_subset_Iio_self).trans_lt ?_).ne
     rw [mapNorm_Iio]; exact ENNReal.ofReal_lt_top
-  · rw [← Iio_diff_Iio, measure_diff (Iio_subset_Iio hab.le) measurableSet_Iio.nullMeasurableSet,
+  · rw [← Iio_sdiff_Iio, measure_diff (Iio_subset_Iio hab.le) measurableSet_Iio.nullMeasurableSet,
       measure_diff (Iio_subset_Iio hab.le) measurableSet_Iio.nullMeasurableSet]
     · simp only [mapNorm_Iio, radial_Iio]
     · rw [radial_Iio]; exact ENNReal.ofReal_ne_top

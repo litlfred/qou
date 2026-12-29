@@ -3,6 +3,9 @@ import QOU.Nuclear.BondWordB10Signs
 import QOU.Core.HeckeBlockTLHecke41
 import QOU.Core.HeckeBlockTLHecke51
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The `B10` characters on one to four strands, and `(4,1)`, `(5,1)`
 
@@ -34,6 +37,7 @@ set_option linter.unusedTactic false
 
 local macro "tl_ring" "[" ls:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
   `(tactic| (refine ext_ent fun i j => ?_
+             simp only [ent_mul, ent_smul, ent_kop]
              fin_cases i <;> fin_cases j <;>
                simp [ent_mul, ent_smul, ent_kop, Fin.sum_univ_succ, $ls,*]))
 
@@ -1049,8 +1053,9 @@ variable {q qi} in
 theorem m41T0_eq (hq : q * qi = 1) : m41rep hq (T q qi 4 0) = kop (m41T0 q) := by
   rw [T, map_smul, show m41rep hq (Hecke.σ R q qi 4 0) = m41g q qi 0 from Hecke.lift_σ ..]
   refine ext_ent fun a b => ?_
+  simp only [m41g, ent_sub, ent_smul, ent_one, ent_kop]
   fin_cases a <;> fin_cases b <;>
-    simp [m41g, ent_sub, ent_smul, ent_one, ent_kop, tlE1D3, m41T0] <;>
+    simp [tlE1D3, m41T0] <;>
     first | ring1 | linear_combination hq | linear_combination -hq
 
 /-- `q σ_1`. -/
@@ -1071,8 +1076,9 @@ variable {q qi} in
 theorem m41T1_eq (hq : q * qi = 1) : m41rep hq (T q qi 4 1) = kop (m41T1 q) := by
   rw [T, map_smul, show m41rep hq (Hecke.σ R q qi 4 1) = m41g q qi 1 from Hecke.lift_σ ..]
   refine ext_ent fun a b => ?_
+  simp only [m41g, ent_sub, ent_smul, ent_one, ent_kop]
   fin_cases a <;> fin_cases b <;>
-    simp [m41g, ent_sub, ent_smul, ent_one, ent_kop, tlE2D3, m41T1] <;>
+    simp [tlE2D3, m41T1] <;>
     first | ring1 | linear_combination hq | linear_combination -hq
 
 theorem m41U1_eq : kop (m41T1 q) - (q ^ 2 - 1) • 1 = kop (m41U1 q) := by
@@ -1098,8 +1104,9 @@ variable {q qi} in
 theorem m41T2_eq (hq : q * qi = 1) : m41rep hq (T q qi 4 2) = kop (m41T2 q) := by
   rw [T, map_smul, show m41rep hq (Hecke.σ R q qi 4 2) = m41g q qi 2 from Hecke.lift_σ ..]
   refine ext_ent fun a b => ?_
+  simp only [m41g, ent_sub, ent_smul, ent_one, ent_kop]
   fin_cases a <;> fin_cases b <;>
-    simp [m41g, ent_sub, ent_smul, ent_one, ent_kop, tlE3D3, m41T2] <;>
+    simp [tlE3D3, m41T2] <;>
     first | ring1 | linear_combination hq | linear_combination -hq
 
 theorem m41U2_eq : kop (m41T2 q) - (q ^ 2 - 1) • 1 = kop (m41U2 q) := by
@@ -1125,8 +1132,9 @@ variable {q qi} in
 theorem m41T3_eq (hq : q * qi = 1) : m41rep hq (T q qi 4 3) = kop (m41T3 q) := by
   rw [T, map_smul, show m41rep hq (Hecke.σ R q qi 4 3) = m41g q qi 3 from Hecke.lift_σ ..]
   refine ext_ent fun a b => ?_
+  simp only [m41g, ent_sub, ent_smul, ent_one, ent_kop]
   fin_cases a <;> fin_cases b <;>
-    simp [m41g, ent_sub, ent_smul, ent_one, ent_kop, tlE4D3, m41T3] <;>
+    simp [tlE4D3, m41T3] <;>
     first | ring1 | linear_combination hq | linear_combination -hq
 
 theorem m41U3_eq : kop (m41T3 q) - (q ^ 2 - 1) • 1 = kop (m41U3 q) := by
@@ -1537,8 +1545,9 @@ variable {q qi} in
 theorem m51T0_eq (hq : q * qi = 1) : m51rep hq (T q qi 5 0) = kop (m51T0 q) := by
   rw [T, map_smul, show m51rep hq (Hecke.σ R q qi 5 0) = m51g q qi 0 from Hecke.lift_σ ..]
   refine ext_ent fun a b => ?_
+  simp only [m51g, ent_sub, ent_smul, ent_one, ent_kop]
   fin_cases a <;> fin_cases b <;>
-    simp [m51g, ent_sub, ent_smul, ent_one, ent_kop, tlE1S6D4, m51T0] <;>
+    simp [tlE1S6D4, m51T0] <;>
     first | ring1 | linear_combination hq | linear_combination -hq
 
 /-- `q σ_1`. -/
@@ -1561,8 +1570,9 @@ variable {q qi} in
 theorem m51T1_eq (hq : q * qi = 1) : m51rep hq (T q qi 5 1) = kop (m51T1 q) := by
   rw [T, map_smul, show m51rep hq (Hecke.σ R q qi 5 1) = m51g q qi 1 from Hecke.lift_σ ..]
   refine ext_ent fun a b => ?_
+  simp only [m51g, ent_sub, ent_smul, ent_one, ent_kop]
   fin_cases a <;> fin_cases b <;>
-    simp [m51g, ent_sub, ent_smul, ent_one, ent_kop, tlE2S6D4, m51T1] <;>
+    simp [tlE2S6D4, m51T1] <;>
     first | ring1 | linear_combination hq | linear_combination -hq
 
 theorem m51U1_eq : kop (m51T1 q) - (q ^ 2 - 1) • 1 = kop (m51U1 q) := by
@@ -1590,8 +1600,9 @@ variable {q qi} in
 theorem m51T2_eq (hq : q * qi = 1) : m51rep hq (T q qi 5 2) = kop (m51T2 q) := by
   rw [T, map_smul, show m51rep hq (Hecke.σ R q qi 5 2) = m51g q qi 2 from Hecke.lift_σ ..]
   refine ext_ent fun a b => ?_
+  simp only [m51g, ent_sub, ent_smul, ent_one, ent_kop]
   fin_cases a <;> fin_cases b <;>
-    simp [m51g, ent_sub, ent_smul, ent_one, ent_kop, tlE3S6D4, m51T2] <;>
+    simp [tlE3S6D4, m51T2] <;>
     first | ring1 | linear_combination hq | linear_combination -hq
 
 theorem m51U2_eq : kop (m51T2 q) - (q ^ 2 - 1) • 1 = kop (m51U2 q) := by
@@ -1619,8 +1630,9 @@ variable {q qi} in
 theorem m51T3_eq (hq : q * qi = 1) : m51rep hq (T q qi 5 3) = kop (m51T3 q) := by
   rw [T, map_smul, show m51rep hq (Hecke.σ R q qi 5 3) = m51g q qi 3 from Hecke.lift_σ ..]
   refine ext_ent fun a b => ?_
+  simp only [m51g, ent_sub, ent_smul, ent_one, ent_kop]
   fin_cases a <;> fin_cases b <;>
-    simp [m51g, ent_sub, ent_smul, ent_one, ent_kop, tlE4S6D4, m51T3] <;>
+    simp [tlE4S6D4, m51T3] <;>
     first | ring1 | linear_combination hq | linear_combination -hq
 
 theorem m51U3_eq : kop (m51T3 q) - (q ^ 2 - 1) • 1 = kop (m51U3 q) := by
@@ -1648,8 +1660,9 @@ variable {q qi} in
 theorem m51T4_eq (hq : q * qi = 1) : m51rep hq (T q qi 5 4) = kop (m51T4 q) := by
   rw [T, map_smul, show m51rep hq (Hecke.σ R q qi 5 4) = m51g q qi 4 from Hecke.lift_σ ..]
   refine ext_ent fun a b => ?_
+  simp only [m51g, ent_sub, ent_smul, ent_one, ent_kop]
   fin_cases a <;> fin_cases b <;>
-    simp [m51g, ent_sub, ent_smul, ent_one, ent_kop, tlE5S6D4, m51T4] <;>
+    simp [tlE5S6D4, m51T4] <;>
     first | ring1 | linear_combination hq | linear_combination -hq
 
 theorem m51U4_eq : kop (m51T4 q) - (q ^ 2 - 1) • 1 = kop (m51U4 q) := by

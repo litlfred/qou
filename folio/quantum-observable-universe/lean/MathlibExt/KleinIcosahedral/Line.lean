@@ -15,6 +15,7 @@ import Mathlib.Algebra.Ring.Prod
 import Mathlib.Algebra.Group.Subgroup.Defs
 import Mathlib.Algebra.Group.End
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 namespace KleinIcosahedral
 

@@ -21,7 +21,7 @@ open Flag (C3 ofC toC prC inC ofCL toCL toC_ofC ofC_toC continuous_ofC continuou
   toC_zero inv_mul_mul contDiff_toC contDiff_star contDiff_normSq line_toC line_div ofCL_apply)
 
 /-- The topology of the twistor space, as the space of the projections to the lines of `ℂ⁴`. -/
-instance : TopologicalSpace TwistM := TopologicalSpace.induced sepM inferInstance
+noncomputable instance : TopologicalSpace TwistM := TopologicalSpace.induced sepM inferInstance
 
 theorem isEmbedding_sepM : Topology.IsEmbedding sepM := ⟨⟨rfl⟩, injective_sepM⟩
 

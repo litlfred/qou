@@ -4,6 +4,9 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.PLVertexSlide
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!
@@ -102,6 +105,7 @@ theorem ofList_ofFn (P : Polygon 𝕜 E) :
   simp only [ofList_v, List.getElem_ofFn]
   rfl
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Inserting a vertex on the closing edge appends it to the list.** -/
 theorem ofList_subdivideLast (l : List E) (h : 3 ≤ l.length) (c : E) :
     (ofList 𝕜 l h).subdivideLast c = ofList 𝕜 (l ++ [c]) (by simp; omega) := by
@@ -117,6 +121,7 @@ theorem ofList_subdivideLast (l : List E) (h : 3 ≤ l.length) (c : E) :
     simp only [this, List.getElem_append_right (le_refl _), Nat.sub_self,
       List.getElem_cons_zero]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Re-indexing rotates the list.** -/
 theorem ofList_rotateBy (l : List E) (h : 3 ≤ l.length) (r : ℕ) :
     (ofList 𝕜 l h).rotateBy r = ofList 𝕜 (l.rotate r) (by simp; exact h) := by
@@ -128,6 +133,7 @@ theorem ofList_rotateBy (l : List E) (h : 3 ≤ l.length) (r : ℕ) :
   congr 1
   omega
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **The point set of a list polygon**: consecutive segments and the closing segment. -/
 theorem carrier_ofList (l : List E) (h : 3 ≤ l.length) :
     (ofList 𝕜 l h).carrier =

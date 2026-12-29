@@ -4,6 +4,7 @@ import Mathlib.LinearAlgebra.FreeModule.Basic
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 import Mathlib.Algebra.Module.Projective
 
+
 /-!
 # Trace is additive over an invariant submodule and its quotient
 
@@ -81,7 +82,7 @@ theorem trace_funLeft {X : Type*} [Fintype X] [DecidableEq X] (e : Equiv.Perm X)
       ∑ x, (LinearMap.proj (R := K) (φ := fun _ : X => K) (e x)).smulRight
         (Pi.single x (1 : K)) := by
     apply LinearMap.ext; intro y; funext z
-    simp only [LinearMap.funLeft_apply, Function.comp_apply, LinearMap.coeFn_sum,
+    simp only [LinearMap.funLeft_apply, Function.comp_apply, LinearMap.sum_apply,
       Finset.sum_apply, LinearMap.smulRight_apply, LinearMap.coe_proj, Function.eval,
       Pi.smul_apply, Pi.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero,
       Finset.sum_ite_eq, Finset.mem_univ, if_true]

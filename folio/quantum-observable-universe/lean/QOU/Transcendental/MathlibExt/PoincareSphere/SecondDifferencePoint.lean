@@ -5,6 +5,7 @@ Authors: Quantum Observable Universe Formalization Team
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # One second difference of `e^{-s m²}`

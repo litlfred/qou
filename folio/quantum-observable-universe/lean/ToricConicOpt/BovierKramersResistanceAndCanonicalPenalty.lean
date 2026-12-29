@@ -33,7 +33,7 @@ Constructive ordered-field theorems (`[Field K] [LinearOrder K] [IsStrictOrdered
    * `eqAugHeight_strictly_lifts_infeasible`: proves the companion threshold for `eqAugHeight`
      relative to $L_\mu(s_{\mathrm{target}})$.
 
-2. **Open Issue #5 — Bovier–Doyle–Snell Finite-$q$ Resistor Network $\to$ Tropical Minimax Saddle:**
+2. **Open Issue #5 — Bovier–Doyle–Snell Finite-$q$ Resistor Network $\to$ MinTropical Minimax Saddle:**
    * `series_resistance_sandwiches_max`: along any nonempty finite path $P$,
      $\max_{e \in P} r_e \le \sum_{e \in P} r_e \le |P|\,\max_{e \in P} r_e$.
    * `parallel_effective_resistance_sandwich`: across any nonempty parallel channel family $\Gamma$,
@@ -328,7 +328,7 @@ theorem eqAugHeight_strictly_lifts_infeasible
 
 end CanonicalPenalty
 
-/-! ## §2. Open Issue #5 — Bovier–Doyle–Snell Resistor Network → Tropical Minimax Saddle -/
+/-! ## §2. Open Issue #5 — Bovier–Doyle–Snell Resistor Network → MinTropical Minimax Saddle -/
 
 section BovierDoyleSnell
 

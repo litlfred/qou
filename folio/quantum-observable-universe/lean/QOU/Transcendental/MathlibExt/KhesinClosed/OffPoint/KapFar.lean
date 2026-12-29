@@ -53,11 +53,11 @@ lemma kap_far {k : OpenPartialHomeomorph M R3} (hk : k.target = univ) (R : ℝ) 
     · have h3 : kap k R z w = 0 := by
         change _ * (chartCBall k R).indicator _ w * _ = _
         rw [indicator_of_notMem (show w ∉ chartCBall k R from hwR), mul_zero, zero_mul]
-      rw [h3]; exact zero_le _
+      rw [h3]; exact zero_le
   · have h3 : kap k R z w = 0 := by
       change (chartCBall k R).indicator _ z * _ * _ = _
       rw [indicator_of_notMem (show z ∉ chartCBall k R from hzR), zero_mul, zero_mul]
-    rw [h3]; exact zero_le _
+    rw [h3]; exact zero_le
 
 end
 

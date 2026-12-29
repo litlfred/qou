@@ -79,7 +79,8 @@ theorem eq_lab_of_row (hμ : HookLeg μ m) (t : Tableau μ) (l : Fin (nOf μ))
   have hc := (YoungDiagram.mem_cells _).1 (t l).2
   obtain ⟨hcol, hrow⟩ := hμ.leg _ hc h1
   refine ⟨hrow, ?_⟩
-  rw [lab, Equiv.eq_symm_apply]
+  show l = t.symm _
+  rw [Equiv.eq_symm_apply]
   apply Subtype.ext
   show (t l : ℕ × ℕ) = (rowPattern t l, 0)
   rw [← hcol]; rfl
@@ -208,7 +209,7 @@ theorem ext_polytabloid {W : Type*} [AddCommGroup W] [Module k W] (g : Tabloid �
 theorem rep_apply (σ : Equiv.Perm (Fin (nOf μ))) (x : Mtab (k := k) μ) (d : Tabloid μ) :
     Mtab.rep μ σ x d = x (σ⁻¹ • d) := by
   have hinj : Function.Injective (fun d : Tabloid μ => σ • d) := MulAction.injective σ
-  have := Finsupp.mapDomain_apply hinj x (σ⁻¹ • d)
+  have := Finsupp.mapDomain_apply_of_injective hinj x (σ⁻¹ • d)
   simp only [smul_inv_smul] at this
   simpa [Mtab.rep, Finsupp.lmapDomain_apply] using this
 

@@ -28,7 +28,7 @@ theorem vol_preimage_vecHomeo_eq {A : Set (Fin 3 → ℝ)} (hA : MeasurableSet A
     exact h1.comp (Measure.measurePreserving_swap.comp measurePreserving_splitEquiv)
   let n : ℂ × ℝ → Fin 3 → ℝ := fun x => ![x.1.re, x.1.im, x.2]
   have hn : Measurable n := by
-    refine measurable_pi_lambda _ fun i => ?_
+    refine measurable_pi_iff.2 fun i => ?_
     fin_cases i
     · exact Complex.measurable_re.comp measurable_fst
     · exact Complex.measurable_im.comp measurable_fst

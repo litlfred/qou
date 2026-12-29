@@ -32,7 +32,7 @@ theorem IsWallSystem.exists_matrix (w : M.Group) :
   | mul u v _ _ hu hv =>
     obtain ⟨g, h1, h2⟩ := hu
     obtain ⟨k, h3, h4⟩ := hv
-    refine ⟨g * k, ?_, fun z => by rw [MulAction.mul_smul, MulAction.mul_smul, h4, h2]⟩
+    refine ⟨g * k, ?_, fun z => by rw [mul_smul, mul_smul, h4, h2]⟩
     rw [hdet] at h1 h3 ⊢
     rw [map_mul, Units.val_mul, abs_mul, h1, h3, one_mul]
   | inv u _ hu =>

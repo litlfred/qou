@@ -52,7 +52,7 @@ theorem integral_radial {Q Φ : ℝ → ℝ} {t₁ : ℝ} (h0 : 0 < t₁) (hQ : 
   have hcont : Continuous fun r => r ^ 2 * (Q (τ r) * τ r ^ 4) := (continuous_id.pow 2).mul ((hQ.comp hτc).mul (hτc.pow 4))
   have hint : IntegrableOn (fun r => r ^ 2 * (Q (τ r) * τ r ^ 4)) (Ioi 0) := by
     have h1 : IntegrableOn (fun r => r ^ 2 * (Q (τ r) * τ r ^ 4)) (Icc 0 t₁⁻¹) := hcont.continuousOn.integrableOn_Icc
-    refine h1.of_forall_diff_eq_zero measurableSet_Ioi fun r hr => ?_
+    refine h1.of_forall_sdiff_eq_zero measurableSet_Ioi fun r hr => ?_
     have h2 : t₁⁻¹ ≤ r := by
       by_contra hc
       exact hr.2 ⟨(show (0 : ℝ) < r from hr.1).le, (not_le.1 hc).le⟩
@@ -67,9 +67,9 @@ theorem integral_radial {Q Φ : ℝ → ℝ} {t₁ : ℝ} (h0 : 0 < t₁) (hQ : 
       filter_upwards [eventually_ge_atTop t₁⁻¹] with r hr using (hΦ0 _ (hfar r hr)).symm
   have hτ00 : τ 0 = 1 := by simp [τ]
   have e1 : ∫ y : Fin 3 → ℝ, Q (height y) * height y ^ 4 = ∫ x : EuclideanSpace ℝ (Fin 3), Q (τ ‖x‖) * τ ‖x‖ ^ 4 := by
-    rw [← (EuclideanSpace.volume_preserving_measurableEquiv (Fin 3)).integral_comp' (g := fun y => Q (height y) * height y ^ 4)]
+    rw [← (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin 3)).integral_comp' (g := fun y => Q (height y) * height y ^ 4)]
     refine integral_congr_ae (Eventually.of_forall fun x => ?_)
-    have h1 : height (EuclideanSpace.measurableEquiv (Fin 3) x) = τ ‖x‖ := by
+    have h1 : height ((MeasurableEquiv.toLp 2 (Fin 3 → ℝ)).symm x) = τ ‖x‖ := by
       simp only [height, τ, EuclideanSpace.norm_sq_eq, Fin.sum_univ_three, Real.norm_eq_abs, sq_abs]
       rfl
     simp only [h1]

@@ -65,7 +65,8 @@ theorem smul_sub_smul_mem_bd {R : Type} [CommRing R] {Γ S Y M : Type} [Group Γ
     (hAK (mem_insert_of_mem _ (mem_insert _ _))) hα
   obtain ⟨u', hu', h1', h2'⟩ := exists_relCyc_labels h hE hloc o hc hq hG' f' hδ' hsc' hqs' hend' hk hkB hl hK hKc
     (hAK (mem_insert _ _)) hα
-  have h5 : relCls _ 2 (δ' • ⟨u, hu⟩ - δ • ⟨u', hu'⟩) = 0 := by
+  let a : relCyc (onSetCpx R (MathlibExt.SingularNaturality.inS Kᶜ)) 2 := ⟨u, hu⟩
+  have h5 : relCls _ 2 (δ' • a - δ • ⟨u', hu'⟩) = 0 := by
     rw [map_sub, map_smul, map_smul, h1, h1', smul_comm, sub_self]
   obtain ⟨b, hb⟩ := (relCls_eq_zero_iff _ 2 _).1 h5
   have h6 := labels_sub_mem_bd (Γ := Γ) (R := R) (n := 2) hk (fun τ τ' ht => by

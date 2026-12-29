@@ -1,6 +1,10 @@
+import Mathlib.Algebra.Polynomial.Basis
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.Algebra.Polynomial.AlgebraMap
 import MathlibExt.QMat.SplitColumn
+
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The basis of ordered monomials of a quantum matrix algebra
@@ -154,12 +158,12 @@ noncomputable def colMon {k : ℕ} (a : Fin k → ℕ) : Col R q qi (Fin k) :=
 theorem exists_colBasis (hq : q * qi = 1) (k : ℕ) :
     ∃ B : Module.Basis (Fin k → ℕ) R (Col R q qi (Fin k)), ∀ a, B a = colMon a := by
   obtain ⟨B, hB⟩ := exists_basisOfCol hq
-    ((Module.Basis.ofRepr (Polynomial.toFinsuppIsoLinear R)).map (entryEquiv (q := q) (qi :=
+    ((Polynomial.basisMonomials R).map (entryEquiv (q := q) (qi :=
         qi)).toLinearEquiv) k
   refine ⟨B.map (transpose R q qi Unit (Fin k) hq).toLinearEquiv, fun a => ?_⟩
-  have h : ∀ i, (Module.Basis.ofRepr (Polynomial.toFinsuppIsoLinear R)) i =
+  have h : ∀ i, (Polynomial.basisMonomials R) i =
       Polynomial.monomial i 1 :=
-    fun i => Polynomial.ofFinsupp_single _ _
+    fun i => congrFun (Polynomial.coe_basisMonomials R) i
   rw [Module.Basis.map_apply, hB]
   simp only [Module.Basis.map_apply, h]
   change transpose R q qi Unit (Fin k) hq _ = _

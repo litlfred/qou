@@ -156,7 +156,7 @@ theorem ewVevHypothesesR_imp_class [LinearOrder K] [IsStrictOrderedRing K]
     push_neg at hcon
     nlinarith
   have hinv : Ring.inverse αloop = Nv := by
-    have e := Ring.mul_inverse_cancel _ (isUnit_of_mul_eq_one _ _ hsc)
+    have e := Ring.mul_inverse_cancel _ (IsUnit.of_mul_eq_one (a := _) _ hsc)
     linear_combination (-Ring.inverse αloop) * hsc + Nv * e
   refine ⟨hαpos, ?_⟩
   unfold IsElectroweakVevFixedPointP ewFixedPointConstP

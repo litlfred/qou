@@ -26,8 +26,12 @@ variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
 theorem homologyπ_mapHomologyIso_hom : (S.map F).homologyπ ≫ (S.mapHomologyIso F).hom =
     (S.mapCyclesIso F).hom ≫ F.map S.homologyπ := by
   let h := S.leftHomologyData
-  rw [h.mapHomologyIso_eq, h.mapCyclesIso_eq, Iso.trans_hom, Iso.trans_hom, ← Category.assoc,
-    LeftHomologyData.homologyπ_comp_homologyIso_hom, Category.assoc, Category.assoc]
+  rw [h.mapHomologyIso_eq, h.mapCyclesIso_eq]
+  change _ ≫ (h.map F).homologyIso.hom ≫ F.map h.homologyIso.inv =
+    ((h.map F).cyclesIso.hom ≫ F.map h.cyclesIso.inv) ≫ _
+  refine (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ F.map h.homologyIso.inv)
+    (LeftHomologyData.homologyπ_comp_homologyIso_hom _ (h.map F))).trans
+      ((Category.assoc _ _ _).trans (Eq.trans ?_ (Category.assoc _ _ _).symm)))
   refine congrArg (_ ≫ ·) ?_
   refine (F.map_comp _ _).symm.trans ((congrArg F.map ?_).trans (F.map_comp _ _))
   exact h.π_comp_homologyIso_inv
@@ -107,7 +111,7 @@ theorem trivialEquiv_cycClass (x : cocycles (Rep.trivial A G E) n) {z : (Fin n �
   have h := dualPairing_cycClass (Rep.trivial A G A) E x' hz
   rw [← e] at h
   refine (LinearMap.congr_fun (trivialEquiv_apply G E n (π _ n x)) (cycClass hz)).trans (h.trans ?_)
-  rw [Finsupp.lsum_apply, Finsupp.linearCombination_apply]
+  refine (Finsupp.lsum_apply ..).trans (Eq.trans ?_ (Finsupp.linearCombination_apply ..).symm)
   exact Finsupp.sum_congr fun g _ => congrArg (fun f : A →ₗ[A] E => f (z g)) (hx' g)
 
 end groupCohomology

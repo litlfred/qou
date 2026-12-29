@@ -92,7 +92,7 @@ lemma multiCop_succ (n : ℕ) (k k' x : Module.End K V) :
       TensorProduct.map (tens n fun _ => k) x + TensorProduct.map (multiCop n k k' x) k' := by
   have h1 : TensorProduct.map (multiCop n k k' x) k' = ∑ i : Fin n,
       TensorProduct.map (tens n fun l => if l < i then k else if l = i then x else k') k' :=
-    map_sum ((TensorProduct.mapBilinear K _ _ _ _).flip k') _ _
+    map_sum ((TensorProduct.mapBilinear (RingHom.id K) _ _ _ _).flip k') _ _
   refine (Fin.sum_univ_castSucc _).trans ((add_comm _ _).trans ?_)
   rw [h1]
   congr 1

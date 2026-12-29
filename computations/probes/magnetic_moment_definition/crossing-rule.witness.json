@@ -1,4 +1,5 @@
 {
+ "scriptFile": "crossing_rule_probe.py",
  "q0Anchor": "proton",
  "q0AnchorReason": "evaluates the vertex dressings at the proton pin Q_50_DIGIT_STR",
  "preregistration": "PREREGISTRATION_J_crossing_rule.md",

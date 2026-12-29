@@ -2,6 +2,7 @@ import MathlibExt.LipschitzFlow
 import Mathlib.Analysis.ODE.PicardLindelof
 import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Analysis.ODE.ExistUnique
 
 /-!
 # The global flow of a smooth vector field with compact support

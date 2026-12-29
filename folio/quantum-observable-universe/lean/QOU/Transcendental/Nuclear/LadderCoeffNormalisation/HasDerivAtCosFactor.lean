@@ -25,6 +25,7 @@ theorem hasDerivAt_cosFactor' (A x : ℝ) :
     simpa using ((hasDerivAt_id x).div_const 2).const_sub A
   have h := ((Real.hasDerivAt_sin (A - x / 2)).comp x hin).div_const 2
   convert h using 1
+  (try (funext y; first | rfl | (simp only [Function.comp_def, Pi.div_apply, Pi.sub_apply, Pi.add_apply, Pi.mul_apply, Pi.neg_apply, id]; done) | (simp [Function.comp_def]; done) | (simp [Function.comp_def]; ring)))
   ring
 
 end QOU.QBeta

@@ -29,8 +29,8 @@ theorem end_unit_eq (f : (𝟙_ (DH Ψ c)) ⟶ 𝟙_ (DH Ψ c)) :
     f = (f.1 default default) • 𝟙 (𝟙_ (DH Ψ c)) := by
   apply hom_ext
   ext y x
-  have hy : y = default := Subsingleton.elim _ _
-  have hx : x = default := Subsingleton.elim _ _
+  have hy : y = default := Subsingleton.elim (α := Idx unit) _ _
+  have hx : x = default := Subsingleton.elim (α := Idx unit) _ _
   subst hy hx
   erw [smul_val, id_val]
   simp

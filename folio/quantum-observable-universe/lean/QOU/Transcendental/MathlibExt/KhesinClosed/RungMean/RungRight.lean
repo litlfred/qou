@@ -39,7 +39,7 @@ theorem rung_right {k l : OpenPartialHomeomorph M R3} (hk : SmoothChart I k)
     have hsl' : a s ∈ chartCBall l R := ⟨hsl.1, (show nrm (l (a s)) < R from hsl.2).le⟩
     exact setLIntegral_mono' measurableSet_Icc fun t ht =>
       h a q m hq hm A s (h2 hs) hsl' (h1 hs hsl') t ht (hin t ht)
-  · rw [indicator_of_notMem hsl]; exact zero_le _
+  · rw [indicator_of_notMem hsl]; exact zero_le
 
 end
 

@@ -126,8 +126,7 @@ theorem coeff_denPoly_map (ρ : R →+* ℂ) (q : Rˣ) (b : Fin n → R) (s : �
   rw [denPoly_eq]
   refine (coeff_numPoly_map ρ _ s).trans ?_
   rw [mul_comm, ← prodPoly_smul]
-  congr 2
-  funext i
+  refine congrArg (fun f => (prodPoly f).coeff s) (funext fun i => ?_)
   refine Fin.cases ?_ (fun i => ?_) i
   · simp [hq]
   · simp [hq]

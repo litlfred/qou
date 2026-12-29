@@ -2,6 +2,8 @@ import QOU.Transcendental.LayeredGluing.PillowDraw
 import QOU.Transcendental.SimplexGluing.ClosedStack
 import QOU.Transcendental.SimplexGluing.PillowAction
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # LayeredGluing: the layered triangulation of a cyclic word triangulates a bundle over the circle
 
@@ -49,7 +51,7 @@ theorem word_bundle {n : ℕ} {w : Fin (n + 1) → Bool} (hR : ∃ i, w i = true
   have layv : ∀ i, (lay n i).1 = i % (n + 1) := fun _ => rfl
   have layS : ∀ i, finRotate (n + 1) (lay n i) = lay n (i + 1) := fun i => by
     refine Fin.ext ?_
-    rw [finRotate_succ_apply, Fin.val_add, layv, layv, Nat.add_mod i 1 (n + 1)]
+    rw [finRotate_apply, Fin.val_add, layv, layv, Nat.add_mod i 1 (n + 1)]
     rfl
   have layL : ∀ i : Fin (n + 1), lay n i = i := fun i => Fin.ext (Nat.mod_eq_of_lt i.2)
   have layN : lay n (n + 1) = lay n 0 := Fin.ext ((Nat.mod_self _).trans (Nat.zero_mod _).symm)

@@ -1,4 +1,5 @@
 {
+ "scriptFile": "n43_chiral_vertex_vector_probe.py",
  "description": "N43 C1: chiral vertex vector channel; exact sympy, symbolic q; preregistered V1-V4",
  "rho_sigma0": "Matrix([[q, 0], [0, -1/q]])",
  "rho_sigma1": "Matrix([[-1/(q**3 + q), 1], [(q**4 + q**2 + 1)/(q**4 + 2*q**2 + 1), q**3/(q**2 + 1)]])",

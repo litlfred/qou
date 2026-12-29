@@ -38,7 +38,7 @@ theorem labels_eq_mapDomain (κ : Y → S) {n : ℕ} (l : C(Δ n, M) → C(Δ n,
 
 theorem labels_single (κ : Y → S) {n : ℕ} (l : C(Δ n, M) → C(Δ n, Y)) (σ : C(Δ n, M)) :
     labels R κ l (single (α := (singular M).S n) σ 1) = single (κ ∘ vts (l σ)) 1 := by
-  simp [labels, lvts]
+  rw [labels_eq_mapDomain]; exact mapDomain_single
 
 /-- A linear map on singular chains takes values in a submodule if it does so on simplices. -/
 theorem singular_map_mem {n : ℕ} {V : Type*} [AddCommGroup V] [Module R V] (f : SC (singular M) R n →ₗ[R] V)
@@ -66,6 +66,8 @@ theorem labels_mem_rel {p : C(Y, M)} {κ : Y → S} {n : ℕ} {K : Set M}
     exact absurd h0 (by simp)
   exact h1 hu
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 /-- **Labels commute with the boundary**, up to translates. -/
 theorem labels_sbd_sub_mem_rel {p : C(Y, M)} {κ : Y → S} (hκ : ∀ (γ : Γ) y, κ (γ • y) = γ • κ y) {n : ℕ}
     (hlift : ∀ τ τ' : C(Δ n, Y), p.comp τ = p.comp τ' → ∃ γ : Γ, ∀ t, τ' t = γ • τ t)
@@ -73,7 +75,7 @@ theorem labels_sbd_sub_mem_rel {p : C(Y, M)} {κ : Y → S} (hκ : ∀ (γ : Γ)
     {l' : C(Δ (n + 1), M) → C(Δ (n + 1), Y)} (hl' : ∀ σ, p.comp (l' σ) = σ) (b : SC (singular M) R (n + 1)) :
     labels R κ l (sbd n b) - d R S (n + 1) (labels R κ l' b) ∈ rel R Γ S (n + 1) := by
   refine singular_map_mem (labels R κ l ∘ₗ sbd n - d R S (n + 1) ∘ₗ labels R κ l') _ (fun σ => ?_) b
-  rw [LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.comp_apply, labels_single, d_single, dS, sbd_single, map_sum,
+  rw [LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.comp_apply, labels_single, d_single, dS, show sbd n (single (α := (singular M).S (n + 1)) σ (1 : R)) = _ from sbd_single n _, map_sum,
     ← Finset.sum_sub_distrib]
   refine Submodule.sum_mem _ fun i _ => ?_
   rw [map_smul, ← smul_sub]

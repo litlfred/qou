@@ -2,6 +2,9 @@ import QOU.Nuclear.HalfTwistDihedralFramingAndPionSphereLadder
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Real.Pi.Bounds
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Archimedean `ℝ` Identities for `TF-CG` Dihedral Half-Twist Shares & `K2` Pion-Sphere Ladder Scale
 

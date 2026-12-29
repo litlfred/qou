@@ -17,8 +17,9 @@ namespace MathlibExt.SingularModuli
 
 noncomputable section
 
-theorem diff_th3 {τ : ℂ} (h : 0 < τ.im) : DifferentiableAt ℂ th3 τ := by
-  simpa [th3, funext_iff] using differentiableAt_theta 0 0 h
+theorem diff_th3 {τ : ℂ} (h : 0 < τ.im) : DifferentiableAt ℂ th3 τ :=
+  (by simpa using differentiableAt_theta 0 0 h :
+    DifferentiableAt ℂ (fun τ => jacobiTheta₂ 0 τ) τ)
 
 end
 

@@ -137,7 +137,7 @@ theorem free_hom_obj (h0 : qint δ (k + 2) = 0) (l a : ℕ) (hl : l ≤ k + 1) (
           obtain ⟨e₁⟩ := ih (0 + d) 0 (by omega) (by omega) (by omega)
           obtain ⟨e₂⟩ := ih (0 + d + 1) 1 (by omega) (by omega) (by omega)
           exact Module.nonempty_equiv_fin_of_prod_equiv (b := 0) (fusionN_le_one _ _ _ _)
-            (fusionN_le_one _ _ _ _) (by simp only [fusionN_zero]; split_ifs <;> omega)
+            (fusionN_le_one _ _ _ _) (by simp only [fusionN_zero]; split_ifs <;> (first | omega | simp_all | (simp_all; omega)))
             (LinearEquiv.prodCongr (LinearEquiv.refl K _) e₁.symm ≪≫ₗ e ≪≫ₗ e₂ ≪≫ₗ
               LinearEquiv.prodUnique.symm)
         | succ b ihb =>
@@ -317,7 +317,7 @@ theorem qint_of_sq_order (h : u * w = 1) (h1 : ∀ j ≤ k, IsUnit ((u ^ 2) ^ (j
     exact isUnit_of_mul_isUnit_right (isUnit_of_mul_isUnit_left this)
   · have := hsub (k + 2)
     rw [h2, sub_self] at this
-    exact hd.mul_right_eq_zero.1 (((isUnit_of_mul_eq_one u w h).pow _).mul_left_eq_zero.1 this)
+    exact hd.mul_right_eq_zero.1 (((IsUnit.of_mul_eq_one (a := u) w h).pow _).mul_left_eq_zero.1 this)
 
 /-- In a domain where a primitive root `u²` of order `k + 2` exists and `k + 2` is a unit, the
 conditions hold. -/
@@ -349,7 +349,7 @@ theorem qint_of_sq_eq_one (h : u * w = 1) (hu : u ^ 2 = 1)
     | zero => simp
     | succ n ih =>
       rw [qint_succ_left h, ih, hw]; push_cast; ring
-  have huu : IsUnit u := isUnit_of_mul_eq_one u w h
+  have huu : IsUnit u := IsUnit.of_mul_eq_one (a := u) w h
   refine ⟨fun j hj => ?_, ?_⟩
   · rw [hq]; exact (huu.pow j).mul (h1 j hj)
   · rw [hq, h2, mul_zero]
