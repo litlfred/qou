@@ -1,4 +1,4 @@
-This page gives the reasons for the constituent rule, :refterm[N26]{#named-choice-n26} of the [named choices](#sec:introduction-named-choices).
+This page gives the reasons behind [the braids of the bodies](#def:hadron-braids) and their identification with particles, :refterm[N26]{#named-choice-n26} of the [named choices](#sec:introduction-named-choices).
 
 **Held by a force.** Every pure braid is a product of conjugates of full turns of one strand around another. If one group of strands is [independent](#def:independent-strands) of another and all of them are [elementary](#def:elementary-strand), each full turn between the groups is [a number](#prop:independent-strands-meet). So the braid acts as a phase times a braid on each group, and no [force](#def:strand-force) holds the two groups together.
 

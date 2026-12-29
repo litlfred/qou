@@ -173,6 +173,7 @@ export default chapter({
       blocks: [
         "pd-hadrons-guide",
         "hadron",
+        "hadron-braids",
         "pd-mesons-guide",
         "categorical-meson",
         "annular-particle-label",
