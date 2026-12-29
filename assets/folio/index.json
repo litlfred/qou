@@ -9111,7 +9111,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-isospin-from-colour.md",
-          "bytes": 3262,
+          "bytes": 3259,
           "size": "3.2 KB"
         },
         {
@@ -9121,8 +9121,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-isospin-from-strands-proof.jsonld",
-          "bytes": 998,
-          "size": "998 B"
+          "bytes": 990,
+          "size": "990 B"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-isospin-from-strands-proof.md",
@@ -9131,12 +9131,12 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-isospin-from-strands-proof.ts",
-          "bytes": 898,
-          "size": "898 B"
+          "bytes": 890,
+          "size": "890 B"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-isospin-from-strands.jsonld",
-          "bytes": 1135,
+          "bytes": 1127,
           "size": "1.1 KB"
         },
         {
@@ -9146,8 +9146,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-isospin-from-strands.ts",
-          "bytes": 977,
-          "size": "977 B"
+          "bytes": 969,
+          "size": "969 B"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-lagrangian-selection-rules.jsonld",
@@ -9241,8 +9241,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-pair-terms-proof.jsonld",
-          "bytes": 928,
-          "size": "928 B"
+          "bytes": 920,
+          "size": "920 B"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-pair-terms-proof.md",
@@ -9251,23 +9251,23 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-pair-terms-proof.ts",
-          "bytes": 809,
-          "size": "809 B"
+          "bytes": 801,
+          "size": "801 B"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-pair-terms.jsonld",
-          "bytes": 1002,
-          "size": "1002 B"
+          "bytes": 1073,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-pair-terms.md",
-          "bytes": 1494,
-          "size": "1.5 KB"
+          "bytes": 1741,
+          "size": "1.7 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-pair-terms.ts",
-          "bytes": 856,
-          "size": "856 B"
+          "bytes": 881,
+          "size": "881 B"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-params-ckm.jsonld",
@@ -9436,17 +9436,17 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-term-completeness-by-formula.jsonld",
-          "bytes": 1643,
+          "bytes": 1640,
           "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-term-completeness-by-formula.md",
-          "bytes": 4910,
-          "size": "4.8 KB"
+          "bytes": 4615,
+          "size": "4.5 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-term-completeness-by-formula.ts",
-          "bytes": 1118,
+          "bytes": 1115,
           "size": "1.1 KB"
         },
         {
@@ -17711,8 +17711,8 @@
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/oq-su2-coend.md",
-          "bytes": 1747,
-          "size": "1.7 KB"
+          "bytes": 1936,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/oq-su2-coend.ts",
@@ -26741,8 +26741,68 @@
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/dynamics-of-the-vacuum.ts",
-          "bytes": 7307,
-          "size": "7.1 KB"
+          "bytes": 7447,
+          "size": "7.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/dynamics-of-the-vacuum/elementary-strand-force-proof.jsonld",
+          "bytes": 812,
+          "size": "812 B"
+        },
+        {
+          "path": "quantum-observable-universe/dynamics-of-the-vacuum/elementary-strand-force-proof.md",
+          "bytes": 1720,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/dynamics-of-the-vacuum/elementary-strand-force-proof.ts",
+          "bytes": 775,
+          "size": "775 B"
+        },
+        {
+          "path": "quantum-observable-universe/dynamics-of-the-vacuum/elementary-strand-force.jsonld",
+          "bytes": 1024,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/dynamics-of-the-vacuum/elementary-strand-force.md",
+          "bytes": 832,
+          "size": "832 B"
+        },
+        {
+          "path": "quantum-observable-universe/dynamics-of-the-vacuum/elementary-strand-force.ts",
+          "bytes": 858,
+          "size": "858 B"
+        },
+        {
+          "path": "quantum-observable-universe/dynamics-of-the-vacuum/elementary-strand-scope.jsonld",
+          "bytes": 963,
+          "size": "963 B"
+        },
+        {
+          "path": "quantum-observable-universe/dynamics-of-the-vacuum/elementary-strand-scope.md",
+          "bytes": 1847,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/dynamics-of-the-vacuum/elementary-strand-scope.ts",
+          "bytes": 779,
+          "size": "779 B"
+        },
+        {
+          "path": "quantum-observable-universe/dynamics-of-the-vacuum/elementary-strand.jsonld",
+          "bytes": 701,
+          "size": "701 B"
+        },
+        {
+          "path": "quantum-observable-universe/dynamics-of-the-vacuum/elementary-strand.md",
+          "bytes": 690,
+          "size": "690 B"
+        },
+        {
+          "path": "quantum-observable-universe/dynamics-of-the-vacuum/elementary-strand.ts",
+          "bytes": 732,
+          "size": "732 B"
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/exterior-states-of-a-sum-splitting-proof.jsonld",
@@ -28031,8 +28091,8 @@
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/vacuum-forces-intro.md",
-          "bytes": 1678,
-          "size": "1.6 KB"
+          "bytes": 1933,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/vacuum-forces-intro.ts",
@@ -29281,8 +29341,8 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/knot-holonomy-self-dual-routes.md",
-          "bytes": 3457,
-          "size": "3.4 KB"
+          "bytes": 3851,
+          "size": "3.8 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/knot-holonomy-self-dual-routes.ts",
@@ -30496,7 +30556,7 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/uqsl3-colour-casimir.md",
-          "bytes": 1129,
+          "bytes": 1160,
           "size": "1.1 KB"
         },
         {
@@ -59945,6 +60005,11 @@
           "size": "357 B"
         },
         {
+          "path": "quantum-observable-universe/lean/MathlibExt/ElementaryStrand.lean",
+          "bytes": 7846,
+          "size": "7.7 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/MathlibExt/EmbeddingLocalHomology.lean",
           "bytes": 5203,
           "size": "5.1 KB"
@@ -60056,8 +60121,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/ExactChain.lean",
-          "bytes": 12254,
-          "size": "12.0 KB"
+          "bytes": 14819,
+          "size": "14.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/ExistsMinOfFinite.lean",
@@ -63571,8 +63636,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/NoetherAxioms.lean",
-          "bytes": 24088,
-          "size": "23.5 KB"
+          "bytes": 24165,
+          "size": "23.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/NoetherianRetract.lean",
@@ -67010,6 +67075,11 @@
           "size": "7.7 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/MathlibExt/StandardModelStrands.lean",
+          "bytes": 5873,
+          "size": "5.7 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/MathlibExt/StarConvexRay.lean",
           "bytes": 321,
           "size": "321 B"
@@ -68490,14 +68560,24 @@
           "size": "17.9 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/MathlibExt/VolumeFormAction.lean",
+          "bytes": 26775,
+          "size": "26.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/VolumeFormActionChain.lean",
+          "bytes": 12752,
+          "size": "12.5 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/MathlibExt/VolumeFormChain.lean",
-          "bytes": 25685,
-          "size": "25.1 KB"
+          "bytes": 29739,
+          "size": "29.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/VolumeFormGrowth.lean",
-          "bytes": 17629,
-          "size": "17.2 KB"
+          "bytes": 20172,
+          "size": "19.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/VolumeFormRing.lean",
@@ -69131,7 +69211,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 1119901,
+          "bytes": 1120143,
           "size": "1.1 MB"
         },
         {
@@ -101158,6 +101238,16 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/SplitLeviBranch2.lean",
           "bytes": 6161,
           "size": "6.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/StandardModelCharges.lean",
+          "bytes": 6811,
+          "size": "6.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/StandardModelComplete.lean",
+          "bytes": 4808,
+          "size": "4.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/StandardModelCompletenessAndObstructions.lean",
@@ -207931,8 +208021,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-archimedean-realisation/cusped-ideal-simplicial-norm-proof.md",
-          "bytes": 9165,
-          "size": "9.0 KB"
+          "bytes": 9541,
+          "size": "9.3 KB"
         },
         {
           "path": "quantum-observable-universe/mass-archimedean-realisation/cusped-ideal-simplicial-norm-proof.ts",
@@ -215236,8 +215326,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-archimedean-realisation/two-bridge-one-loop-torsion-proof.md",
-          "bytes": 4008,
-          "size": "3.9 KB"
+          "bytes": 4124,
+          "size": "4.0 KB"
         },
         {
           "path": "quantum-observable-universe/mass-archimedean-realisation/two-bridge-one-loop-torsion-proof.ts",
@@ -215771,8 +215861,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-archimedean-realisation/wenzl-bridge-ribbon-trace.md",
-          "bytes": 2461,
-          "size": "2.4 KB"
+          "bytes": 2637,
+          "size": "2.6 KB"
         },
         {
           "path": "quantum-observable-universe/mass-archimedean-realisation/wenzl-bridge-ribbon-trace.ts",
@@ -219616,8 +219706,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/qbeta-delta-tau-surrogate-taylor-coefficients.md",
-          "bytes": 2040,
-          "size": "2.0 KB"
+          "bytes": 2117,
+          "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/qbeta-delta-tau-surrogate-taylor-coefficients.qa.json",
@@ -236756,8 +236846,8 @@
         },
         {
           "path": "quantum-observable-universe/molecular-construction/lattice-green-function-decay.md",
-          "bytes": 1761,
-          "size": "1.7 KB"
+          "bytes": 2128,
+          "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/molecular-construction/lattice-green-function-decay.ts",
@@ -237576,7 +237666,7 @@
         },
         {
           "path": "quantum-observable-universe/notation/definition-index.md",
-          "bytes": 876540,
+          "bytes": 876544,
           "size": "856.0 KB"
         },
         {
@@ -240006,8 +240096,8 @@
         },
         {
           "path": "quantum-observable-universe/notation/volume-index-i.md",
-          "bytes": 56793,
-          "size": "55.5 KB"
+          "bytes": 57042,
+          "size": "55.7 KB"
         },
         {
           "path": "quantum-observable-universe/notation/volume-index-i.ts",
@@ -240021,8 +240111,8 @@
         },
         {
           "path": "quantum-observable-universe/notation/volume-index-ii.md",
-          "bytes": 58552,
-          "size": "57.2 KB"
+          "bytes": 58504,
+          "size": "57.1 KB"
         },
         {
           "path": "quantum-observable-universe/notation/volume-index-ii.ts",
@@ -242095,13 +242185,28 @@
           "size": "1.5 KB"
         },
         {
+          "path": "quantum-observable-universe/nuclear-interactions/content-keyed-interface-boundness-data.jsonld",
+          "bytes": 803,
+          "size": "803 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/content-keyed-interface-boundness-data.md",
+          "bytes": 468,
+          "size": "468 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/content-keyed-interface-boundness-data.ts",
+          "bytes": 343,
+          "size": "343 B"
+        },
+        {
           "path": "quantum-observable-universe/nuclear-interactions/content-keyed-interface-refuted-proof.jsonld",
           "bytes": 728,
           "size": "728 B"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/content-keyed-interface-refuted-proof.md",
-          "bytes": 1767,
+          "bytes": 1691,
           "size": "1.7 KB"
         },
         {
@@ -242116,8 +242221,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/content-keyed-interface-refuted.md",
-          "bytes": 2720,
-          "size": "2.7 KB"
+          "bytes": 1940,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/content-keyed-interface-refuted.ts",
@@ -245280,6 +245385,21 @@
           "size": "126 B"
         },
         {
+          "path": "quantum-observable-universe/nuclear-interactions/neutron-qvalue-comparison.jsonld",
+          "bytes": 996,
+          "size": "996 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/neutron-qvalue-comparison.md",
+          "bytes": 4301,
+          "size": "4.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/neutron-qvalue-comparison.ts",
+          "bytes": 631,
+          "size": "631 B"
+        },
+        {
           "path": "quantum-observable-universe/nuclear-interactions/neutron-qvalue-symbolic-proof.jsonld",
           "bytes": 885,
           "size": "885 B"
@@ -245301,13 +245421,13 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/neutron-qvalue-symbolic.md",
-          "bytes": 7158,
-          "size": "7.0 KB"
+          "bytes": 3035,
+          "size": "3.0 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/neutron-qvalue-symbolic.ts",
-          "bytes": 3823,
-          "size": "3.7 KB"
+          "bytes": 3654,
+          "size": "3.6 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nilsson-deformed-shell-and-oddodd-pairing-proof.jsonld",
@@ -245621,8 +245741,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts",
-          "bytes": 29564,
-          "size": "28.9 KB"
+          "bytes": 29651,
+          "size": "29.0 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-operator-regimes-interpretation.jsonld",
@@ -265186,8 +265306,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-action-intro.md",
-          "bytes": 2135,
-          "size": "2.1 KB"
+          "bytes": 2471,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-action-intro.ts",
@@ -270031,8 +270151,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/pure-gauge-pairing-zero-modes-proof.md",
-          "bytes": 2049,
-          "size": "2.0 KB"
+          "bytes": 2763,
+          "size": "2.7 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/pure-gauge-pairing-zero-modes-proof.ts",
@@ -271716,8 +271836,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts",
-          "bytes": 36407,
-          "size": "35.6 KB"
+          "bytes": 36521,
+          "size": "35.7 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-quotient-fusion-proof.jsonld",
@@ -274338,6 +274458,56 @@
           "path": "quantum-observable-universe/quantum-observable-universes/volume-form-root-of-q.ts",
           "bytes": 880,
           "size": "880 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/volume-form-stationary-proof.jsonld",
+          "bytes": 659,
+          "size": "659 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/volume-form-stationary-proof.md",
+          "bytes": 4311,
+          "size": "4.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/volume-form-stationary-proof.ts",
+          "bytes": 242,
+          "size": "242 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/volume-form-stationary-scope.jsonld",
+          "bytes": 917,
+          "size": "917 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/volume-form-stationary-scope.md",
+          "bytes": 1855,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/volume-form-stationary-scope.ts",
+          "bytes": 406,
+          "size": "406 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/volume-form-stationary.jsonld",
+          "bytes": 875,
+          "size": "875 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/volume-form-stationary.lean",
+          "bytes": 4105,
+          "size": "4.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/volume-form-stationary.md",
+          "bytes": 3761,
+          "size": "3.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/volume-form-stationary.ts",
+          "bytes": 777,
+          "size": "777 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/volume-from-rigidity-proof.jsonld",
@@ -278150,19 +278320,79 @@
           "size": "2.2 KB"
         },
         {
-          "path": "quantum-observable-universe/sm-forces-and-charges/sm-fc-assumptions.jsonld",
-          "bytes": 839,
-          "size": "839 B"
+          "path": "quantum-observable-universe/sm-forces-and-charges/sm-anomalies-proof.jsonld",
+          "bytes": 698,
+          "size": "698 B"
         },
         {
-          "path": "quantum-observable-universe/sm-forces-and-charges/sm-fc-assumptions.md",
-          "bytes": 2306,
-          "size": "2.3 KB"
+          "path": "quantum-observable-universe/sm-forces-and-charges/sm-anomalies-proof.md",
+          "bytes": 815,
+          "size": "815 B"
         },
         {
-          "path": "quantum-observable-universe/sm-forces-and-charges/sm-fc-assumptions.ts",
-          "bytes": 791,
-          "size": "791 B"
+          "path": "quantum-observable-universe/sm-forces-and-charges/sm-anomalies-proof.ts",
+          "bytes": 970,
+          "size": "970 B"
+        },
+        {
+          "path": "quantum-observable-universe/sm-forces-and-charges/sm-anomalies.jsonld",
+          "bytes": 828,
+          "size": "828 B"
+        },
+        {
+          "path": "quantum-observable-universe/sm-forces-and-charges/sm-anomalies.md",
+          "bytes": 698,
+          "size": "698 B"
+        },
+        {
+          "path": "quantum-observable-universe/sm-forces-and-charges/sm-anomalies.ts",
+          "bytes": 1032,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/sm-forces-and-charges/sm-axioms-account.jsonld",
+          "bytes": 1530,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/sm-forces-and-charges/sm-axioms-account.md",
+          "bytes": 4281,
+          "size": "4.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/sm-forces-and-charges/sm-axioms-account.ts",
+          "bytes": 1207,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/sm-forces-and-charges/sm-charge-proof.jsonld",
+          "bytes": 683,
+          "size": "683 B"
+        },
+        {
+          "path": "quantum-observable-universe/sm-forces-and-charges/sm-charge-proof.md",
+          "bytes": 1454,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/sm-forces-and-charges/sm-charge-proof.ts",
+          "bytes": 958,
+          "size": "958 B"
+        },
+        {
+          "path": "quantum-observable-universe/sm-forces-and-charges/sm-charge.jsonld",
+          "bytes": 815,
+          "size": "815 B"
+        },
+        {
+          "path": "quantum-observable-universe/sm-forces-and-charges/sm-charge.md",
+          "bytes": 973,
+          "size": "973 B"
+        },
+        {
+          "path": "quantum-observable-universe/sm-forces-and-charges/sm-charge.ts",
+          "bytes": 1046,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/sm-forces-and-charges/sm-fc-beyond-sm-intro.jsonld",
@@ -278226,18 +278456,18 @@
         },
         {
           "path": "quantum-observable-universe/sm-forces-and-charges/sm-fc-handedness.jsonld",
-          "bytes": 493,
-          "size": "493 B"
+          "bytes": 645,
+          "size": "645 B"
         },
         {
           "path": "quantum-observable-universe/sm-forces-and-charges/sm-fc-handedness.md",
-          "bytes": 965,
-          "size": "965 B"
+          "bytes": 1046,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/sm-forces-and-charges/sm-fc-handedness.ts",
-          "bytes": 424,
-          "size": "424 B"
+          "bytes": 478,
+          "size": "478 B"
         },
         {
           "path": "quantum-observable-universe/sm-forces-and-charges/sm-fc-intro.jsonld",
@@ -278246,8 +278476,8 @@
         },
         {
           "path": "quantum-observable-universe/sm-forces-and-charges/sm-fc-intro.md",
-          "bytes": 1102,
-          "size": "1.1 KB"
+          "bytes": 1571,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/sm-forces-and-charges/sm-fc-intro.ts",
@@ -278256,8 +278486,8 @@
         },
         {
           "path": "quantum-observable-universe/sm-forces-and-charges/sm-fc-other-forces.jsonld",
-          "bytes": 936,
-          "size": "936 B"
+          "bytes": 920,
+          "size": "920 B"
         },
         {
           "path": "quantum-observable-universe/sm-forces-and-charges/sm-fc-other-forces.md",
@@ -278266,8 +278496,8 @@
         },
         {
           "path": "quantum-observable-universe/sm-forces-and-charges/sm-fc-other-forces.ts",
-          "bytes": 850,
-          "size": "850 B"
+          "bytes": 834,
+          "size": "834 B"
         },
         {
           "path": "quantum-observable-universe/sm-forces-and-charges/sm-fc-reading.jsonld",
@@ -278291,7 +278521,7 @@
         },
         {
           "path": "quantum-observable-universe/sm-forces-and-charges/sm-fc-this-paper.md",
-          "bytes": 1486,
+          "bytes": 1492,
           "size": "1.5 KB"
         },
         {
@@ -278301,53 +278531,98 @@
         },
         {
           "path": "quantum-observable-universe/sm-forces-and-charges/sm-forces-and-charges.ts",
-          "bytes": 2130,
-          "size": "2.1 KB"
+          "bytes": 2260,
+          "size": "2.2 KB"
         },
         {
-          "path": "quantum-observable-universe/sm-forces-and-charges/standard-model-sectors.jsonld",
-          "bytes": 1061,
+          "path": "quantum-observable-universe/sm-forces-and-charges/sm-handedness-proof.jsonld",
+          "bytes": 694,
+          "size": "694 B"
+        },
+        {
+          "path": "quantum-observable-universe/sm-forces-and-charges/sm-handedness-proof.md",
+          "bytes": 1326,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/sm-forces-and-charges/sm-handedness-proof.ts",
+          "bytes": 967,
+          "size": "967 B"
+        },
+        {
+          "path": "quantum-observable-universe/sm-forces-and-charges/sm-handedness.jsonld",
+          "bytes": 929,
+          "size": "929 B"
+        },
+        {
+          "path": "quantum-observable-universe/sm-forces-and-charges/sm-handedness.md",
+          "bytes": 1071,
           "size": "1.0 KB"
         },
         {
-          "path": "quantum-observable-universe/sm-forces-and-charges/standard-model-sectors.md",
-          "bytes": 1831,
-          "size": "1.8 KB"
-        },
-        {
-          "path": "quantum-observable-universe/sm-forces-and-charges/standard-model-sectors.ts",
-          "bytes": 998,
-          "size": "998 B"
-        },
-        {
-          "path": "quantum-observable-universe/sm-one-generation/sm-constituents-complete-proof.jsonld",
-          "bytes": 899,
-          "size": "899 B"
-        },
-        {
-          "path": "quantum-observable-universe/sm-one-generation/sm-constituents-complete-proof.md",
-          "bytes": 2641,
-          "size": "2.6 KB"
-        },
-        {
-          "path": "quantum-observable-universe/sm-one-generation/sm-constituents-complete-proof.ts",
-          "bytes": 817,
-          "size": "817 B"
-        },
-        {
-          "path": "quantum-observable-universe/sm-one-generation/sm-constituents-complete.jsonld",
-          "bytes": 1156,
+          "path": "quantum-observable-universe/sm-forces-and-charges/sm-handedness.ts",
+          "bytes": 1089,
           "size": "1.1 KB"
         },
         {
-          "path": "quantum-observable-universe/sm-one-generation/sm-constituents-complete.md",
-          "bytes": 2374,
+          "path": "quantum-observable-universe/sm-forces-and-charges/standard-model-notes.jsonld",
+          "bytes": 1324,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/sm-forces-and-charges/standard-model-notes.md",
+          "bytes": 2402,
           "size": "2.3 KB"
         },
         {
+          "path": "quantum-observable-universe/sm-forces-and-charges/standard-model-notes.ts",
+          "bytes": 1263,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/sm-forces-and-charges/standard-model.jsonld",
+          "bytes": 1365,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/sm-forces-and-charges/standard-model.md",
+          "bytes": 2889,
+          "size": "2.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/sm-forces-and-charges/standard-model.ts",
+          "bytes": 2248,
+          "size": "2.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/sm-one-generation/sm-constituents-complete-proof.jsonld",
+          "bytes": 1171,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/sm-one-generation/sm-constituents-complete-proof.md",
+          "bytes": 3083,
+          "size": "3.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/sm-one-generation/sm-constituents-complete-proof.ts",
+          "bytes": 957,
+          "size": "957 B"
+        },
+        {
+          "path": "quantum-observable-universe/sm-one-generation/sm-constituents-complete.jsonld",
+          "bytes": 1426,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/sm-one-generation/sm-constituents-complete.md",
+          "bytes": 2821,
+          "size": "2.8 KB"
+        },
+        {
           "path": "quantum-observable-universe/sm-one-generation/sm-constituents-complete.ts",
-          "bytes": 940,
-          "size": "940 B"
+          "bytes": 1078,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/sm-one-generation/sm-constituents-scope.jsonld",
@@ -278356,7 +278631,7 @@
         },
         {
           "path": "quantum-observable-universe/sm-one-generation/sm-constituents-scope.md",
-          "bytes": 1557,
+          "bytes": 1494,
           "size": "1.5 KB"
         },
         {
@@ -278366,18 +278641,18 @@
         },
         {
           "path": "quantum-observable-universe/sm-one-generation/sm-new-observations.jsonld",
-          "bytes": 873,
-          "size": "873 B"
+          "bytes": 865,
+          "size": "865 B"
         },
         {
           "path": "quantum-observable-universe/sm-one-generation/sm-new-observations.md",
-          "bytes": 1964,
+          "bytes": 1917,
           "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/sm-one-generation/sm-new-observations.ts",
-          "bytes": 885,
-          "size": "885 B"
+          "bytes": 877,
+          "size": "877 B"
         },
         {
           "path": "quantum-observable-universe/sm-one-generation/sm-og-example.jsonld",
@@ -278446,7 +278721,7 @@
         },
         {
           "path": "quantum-observable-universe/sm-one-generation/sm-og-states.md",
-          "bytes": 1845,
+          "bytes": 1885,
           "size": "1.8 KB"
         },
         {
@@ -278751,7 +279026,7 @@
         },
         {
           "path": "quantum-observable-universe/sm-weak-force/sm-wk-this-paper.md",
-          "bytes": 1114,
+          "bytes": 1107,
           "size": "1.1 KB"
         },
         {
@@ -281373,6 +281648,11 @@
           "path": "references/bost-connes1995.json",
           "bytes": 827,
           "size": "827 B"
+        },
+        {
+          "path": "references/bouchiat-iliopoulos-meyer1972.json",
+          "bytes": 739,
+          "size": "739 B"
         },
         {
           "path": "references/boughezal-etal2026.json",
@@ -284878,6 +285158,11 @@
           "path": "references/furey-hughes2024trialities.json",
           "bytes": 921,
           "size": "921 B"
+        },
+        {
+          "path": "references/furey2015.json",
+          "bytes": 641,
+          "size": "641 B"
         },
         {
           "path": "references/furey2016.json",
@@ -290850,6 +291135,11 @@
           "size": "1.3 KB"
         },
         {
+          "path": "references/ohn2005.json",
+          "bytes": 784,
+          "size": "784 B"
+        },
+        {
           "path": "references/ohtsuki-takata-2015.json",
           "bytes": 1771,
           "size": "1.7 KB"
@@ -294886,8 +295176,8 @@
         },
         {
           "path": "schema/references.ts",
-          "bytes": 198632,
-          "size": "194.0 KB"
+          "bytes": 198719,
+          "size": "194.1 KB"
         },
         {
           "path": "schema/subject-audiences.ts",

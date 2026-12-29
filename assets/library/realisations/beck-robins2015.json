@@ -12,25 +12,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "MathlibExt.Ehrhart.ehrhartTheorem",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/EhrhartTheorem.lean",
-      "line": 234
-     },
-     "package": "qou",
-     "module": "QOU.MathlibExt.EhrhartTheorem",
-     "href": "en/lean/qou/#/m/QOU.MathlibExt.EhrhartTheorem/MathlibExt.Ehrhart.ehrhartTheorem",
-     "description": {
-      "layer": "L2",
-      "text": "**Ehrhart's theorem**: the number of lattice points of the `t`-fold dilate of a full-dimensional\nintegral polytope in `ℝᵈ` is a polynomial of degree `d` in `t ≥ 1`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "MathlibExt.CitedLattice.EhrhartTheorem",
      "keyword": "def",
      "status": "stated",
@@ -44,6 +25,25 @@
      "description": {
       "layer": "L2",
       "text": "**Ehrhart's theorem** (Beck–Robins Thm. 3.8, p. 84): for an integral convex polytope `P = conv S`\nof full dimension `d`, `t ↦ #(tP ∩ ℤᵈ)` is a polynomial of degree `d` on `t ≥ 1`.\nProved in `QOU/MathlibExt/EhrhartTheorem.lean` (`MathlibExt.Ehrhart.ehrhartTheorem`)."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Ehrhart.ehrhartTheorem",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/EhrhartTheorem.lean",
+      "line": 234
+     },
+     "package": "qou",
+     "module": "QOU.MathlibExt.EhrhartTheorem",
+     "href": "en/lean/qou/#/m/QOU.MathlibExt.EhrhartTheorem/MathlibExt.Ehrhart.ehrhartTheorem",
+     "description": {
+      "layer": "L2",
+      "text": "**Ehrhart's theorem**: the number of lattice points of the `t`-fold dilate of a full-dimensional\nintegral polytope in `ℝᵈ` is a polynomial of degree `d` in `t ≥ 1`."
      },
      "usedBy": []
     }
@@ -68,25 +68,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/EhrhartTheorem.lean",
-      "line": 242
-     },
-     "package": "qou",
-     "module": "QOU.MathlibExt.EhrhartTheorem",
-     "href": "en/lean/qou/#/m/QOU.MathlibExt.EhrhartTheorem/MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity",
-     "description": {
-      "layer": "L2",
-      "text": "**Ehrhart–Macdonald reciprocity**: at `-t` the Ehrhart polynomial counts the interior lattice\npoints of the `t`-fold dilate, up to the sign `(-1) ^ d`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "MathlibExt.CitedLattice.EhrhartMacdonaldReciprocity",
      "keyword": "def",
      "status": "stated",
@@ -100,6 +81,25 @@
      "description": {
       "layer": "L2",
       "text": "**Ehrhart–Macdonald reciprocity** (Beck–Robins Thm. 4.1, p. 106), integral full-dimensional case.\nProved in `QOU/MathlibExt/EhrhartTheorem.lean` (`MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity`)."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/EhrhartTheorem.lean",
+      "line": 242
+     },
+     "package": "qou",
+     "module": "QOU.MathlibExt.EhrhartTheorem",
+     "href": "en/lean/qou/#/m/QOU.MathlibExt.EhrhartTheorem/MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity",
+     "description": {
+      "layer": "L2",
+      "text": "**Ehrhart–Macdonald reciprocity**: at `-t` the Ehrhart polynomial counts the interior lattice\npoints of the `t`-fold dilate, up to the sign `(-1) ^ d`."
      },
      "usedBy": []
     }
@@ -358,14 +358,14 @@
     "block": "thm-sec-022-02",
     "lean": [
      {
-      "name": "MathlibExt.Ehrhart.ehrhartTheorem",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.MathlibExt.EhrhartTheorem/MathlibExt.Ehrhart.ehrhartTheorem"
-     },
-     {
       "name": "MathlibExt.CitedLattice.EhrhartTheorem",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.CitedLatticeCountsReal/MathlibExt.CitedLattice.EhrhartTheorem"
+     },
+     {
+      "name": "MathlibExt.Ehrhart.ehrhartTheorem",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.MathlibExt.EhrhartTheorem/MathlibExt.Ehrhart.ehrhartTheorem"
      }
     ]
    },
@@ -530,14 +530,14 @@
     "block": "thm-sec-033-02",
     "lean": [
      {
-      "name": "MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.MathlibExt.EhrhartTheorem/MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity"
-     },
-     {
       "name": "MathlibExt.CitedLattice.EhrhartMacdonaldReciprocity",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.CitedLatticeCountsReal/MathlibExt.CitedLattice.EhrhartMacdonaldReciprocity"
+     },
+     {
+      "name": "MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.MathlibExt.EhrhartTheorem/MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity"
      }
     ]
    },
@@ -1318,7 +1318,7 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cecd1ef8e2096ccda76f5e65b7dac6fd15603834/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }

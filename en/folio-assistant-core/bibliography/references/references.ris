@@ -5694,6 +5694,22 @@ DO  - 10.1007/BF01589495
 ER  - 
 
 TY  - JOUR
+ID  - bouchiat-iliopoulos-meyer1972
+AU  - Bouchiat, Claude
+AU  - Iliopoulos, John
+AU  - Meyer, Philippe
+TI  - An anomaly-free version of Weinberg's model
+T2  - Physics Letters B
+PY  - 1972
+DA  - 1972
+VL  - 38
+SP  - 519
+EP  - 523
+DO  - 10.1016/0370-2693(72)90532-1
+UR  - https://doi.org/10.1016/0370-2693(72)90532-1
+ER  - 
+
+TY  - JOUR
 ID  - boughezal-etal2026
 AU  - Boughezal, Radja
 AU  - Cao, Haotian
@@ -14990,6 +15006,18 @@ VL  - 78
 SP  - 375
 DO  - 10.1140/epjc/s10052-018-5844-7
 UR  - https://arxiv.org/abs/1806.00612
+ER  - 
+
+TY  - JOUR
+ID  - furey2015
+AU  - Furey, Cohl
+TI  - Charge quantization from a number operator
+T2  - Physics Letters B
+PY  - 2015
+DA  - 2015
+VL  - 742
+DO  - 10.1016/j.physletb.2015.01.023
+UR  - https://doi.org/10.1016/j.physletb.2015.01.023
 ER  - 
 
 TY  - THES
@@ -30565,6 +30593,20 @@ VL  - 74
 IS  - 4
 SP  - 044602
 UR  - https://www.osti.gov/biblio/936490
+ER  - 
+
+TY  - CHAP
+ID  - ohn2005
+AU  - Ohn, Christian
+TI  - Quantum SL(3,C)'s: the missing case
+T2  - Hopf algebras in noncommutative geometry
+PY  - 2005
+DA  - 2005
+PB  - Marcel Dekker
+VL  - 239
+SP  - 245
+EP  - 255
+UR  - https://arxiv.org/abs/math/0210244
 ER  - 
 
 TY  - JOUR

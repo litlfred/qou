@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>def:standard-model</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/def-standard-model",
+  "@type": [
+    "folio-assistant-sci:Definition",
+    "doco:Section"
+  ],
+  "label": "def:standard-model",
+  "kind": "definition",
+  "title": "The Standard Model",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-fundamental-object",
+    "papers/quantum-observable-universe/blocks/def-strand-force",
+    "papers/quantum-observable-universe/blocks/def-strand-degree",
+    "papers/quantum-observable-universe/blocks/def-strand-sector",
+    "papers/quantum-observable-universe/blocks/def-independent-strands",
+    "papers/quantum-observable-universe/blocks/def-elementary-strand",
+    "papers/quantum-observable-universe/blocks/def-exterior-states-of-a-sum",
+    "papers/quantum-observable-universe/blocks/prop-exterior-states-of-a-sum"
+  ],
+  "tags": [
+    "sector",
+    "force",
+    "weak",
+    "strong",
+    "hypercharge",
+    "axioms"
+  ],
+  "defines": [
+    "standard-model",
+    "weak-force",
+    "strong-force",
+    "hypercharge-force"
+  ],
+  "leanRef": "qou:QOU.StandardModel.Axioms",
+  "text": "standard-model.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/def-standard-model/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>def:standard-model</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-standard-model</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:standard-model">en/quantum-observable-universe/#def:standard-model</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Definition II.2.1</span> <strong>The Standard Model.</strong> Let <code class="language-math math-inline">\mathbf{C}</code> be a <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">quantum observable universe</a> over a ring <code class="language-math math-inline">R</code>. Let <code class="language-math math-inline">\mathbf{C}</code> be linear over <code class="language-math math-inline">R</code> with <code class="language-math math-inline">R</code>-bilinear tensor product, let its transcription preserve crossings, and let the strands <code class="language-math math-inline">V</code> and <code class="language-math math-inline">W</code> named below have <a href="../../../../../en/quantum-observable-universe/#def:strand-force">carriers</a> and volume forms in <code class="language-math math-inline">\mathbf{C}</code> that are their <a href="../../../../../en/quantum-observable-universe/#def:strand-degree">top exterior powers</a>. Then <code class="language-math math-inline">\mathbf{C}</code> is <em>the Standard Model</em> when it satisfies the following three axioms.</p>
+<ul>
+<li><strong>S0</strong> <em>(Strands)</em> Every object with a dual is built from three <a href="../../../../../en/quantum-observable-universe/#def:independent-strands">independent</a> <a href="../../../../../en/quantum-observable-universe/#def:elementary-strand">elementary</a> strands: a <a href="../../../../../en/quantum-observable-universe/#def:fundamental-object">fundamental strand</a> <code class="language-math math-inline">V</code> of degree two, a fundamental strand <code class="language-math math-inline">W</code> of degree three, and a line <code class="language-math math-inline">L</code>. The crossings of <code class="language-math math-inline">V</code> and of <code class="language-math math-inline">W</code> with themselves have two eigenvalues.</li>
+<li><strong>S1</strong> <em>(Matter, after Furey)</em> A strand of <code class="language-math math-inline">W</code> carries <code class="language-math math-inline">x</code> units of <code class="language-math math-inline">L</code> and a strand of <code class="language-math math-inline">V</code> carries <code class="language-math math-inline">y</code> units, where the whole numbers <code class="language-math math-inline">x</code> and <code class="language-math math-inline">y</code> are not both zero. The left-handed matter of one generation is the even part of <a href="../../../../../en/quantum-observable-universe/#def:exterior-states-of-a-sum"><code class="language-math math-inline">\Lambda(W \oplus V)</code></a>, and the odd part is its antiparticles.</li>
+<li><strong>S2</strong> <em>(Generations, after Cabibbo, Kobayashi, Maskawa and Jarlskog)</em> There are three generations, with the same strands and charges.</li>
+</ul>
+<p>That the crossing of a strand of degree <code class="language-math math-inline">k</code> has <em>two eigenvalues</em> means that it is <code class="language-math math-inline">r</code> times a crossing <code class="language-math math-inline">g</code> with <code class="language-math math-inline">(g - q)(g + q^{-1}) = 0</code>, where <code class="language-math math-inline">r</code>, <code class="language-math math-inline">q</code> and <code class="language-math math-inline">[2], \dots, [k]</code> are units of <code class="language-math math-inline">R</code>, and that the antisymmetric states are those with <code class="language-math math-inline">g = -q^{-1}</code>. Each of the two strands has its own <code class="language-math math-inline">r</code> and <code class="language-math math-inline">q</code>.</p>
+<p>The even part of <code class="language-math math-inline">\Lambda(W \oplus V)</code> consists of the levels <code class="language-math math-inline">\Lambda^0</code>, <code class="language-math math-inline">\Lambda^2</code> and <code class="language-math math-inline">\Lambda^4</code>, and the odd part of the levels <code class="language-math math-inline">\Lambda^1</code>, <code class="language-math math-inline">\Lambda^3</code> and <code class="language-math math-inline">\Lambda^5</code>. The exterior powers of <code class="language-math math-inline">W</code> and <code class="language-math math-inline">V</code> are taken to exist and to have duals. Then <a href="../../../../../en/quantum-observable-universe/#prop:exterior-states-of-a-sum">the exterior states of the sum split</a>, so the left-handed matter of one generation is</p>
+<pre><code class="language-math math-display">  \Lambda^i W \otimes \Lambda^j V \otimes L^{\otimes (ix + jy)}, \qquad 0 \le i \le 3, \quad 0 \le j \le 2, \quad i + j \text{ even},</code></pre>
+<p>each once. When the fibre of <code class="language-math math-inline">W</code> is free of finite rank, the levels of <code class="language-math math-inline">W</code> have <code class="language-math math-inline">1, 3, 3, 1</code> states and those of <code class="language-math math-inline">V</code> have <code class="language-math math-inline">1, 2, 1</code>, so there are <a href="../../../../../en/quantum-observable-universe/#prop:sm-constituents-complete">sixteen states</a>. The rule that exchanges a strand of <code class="language-math math-inline">W</code> with a strand of <code class="language-math math-inline">V</code> is not a further choice: for independent elementary strands it is the crossing, up to a number that does not change the result.</p>
+<p>The sectors <code class="language-math math-inline">\langle L \rangle</code>, <code class="language-math math-inline">\langle V \rangle</code> and <code class="language-math math-inline">\langle W \rangle</code> are <dfn class="defterm" id="term-hypercharge-force">the hypercharge sector</dfn>, <dfn class="defterm" id="term-weak-force">the weak sector</dfn> and <dfn class="defterm" id="term-strong-force">the strong sector</dfn>, and the weak and the strong force are the <a href="../../../../../en/quantum-observable-universe/#def:strand-force">forces</a> of <code class="language-math math-inline">V</code> and <code class="language-math math-inline">W</code>. That these are the forces and the matter of physics is an identification, not a theorem.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/sm-forces-and-charges/standard-model.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/sm-forces-and-charges/standard-model.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Definition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>def:standard-model</dd>
+<dt>kind</dt><dd>definition</dd>
+<dt>title</dt><dd>The Standard Model</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/def-fundamental-object</li><li>papers/quantum-observable-universe/blocks/def-strand-force</li><li>papers/quantum-observable-universe/blocks/def-strand-degree</li><li>papers/quantum-observable-universe/blocks/def-strand-sector</li><li>papers/quantum-observable-universe/blocks/def-independent-strands</li><li>papers/quantum-observable-universe/blocks/def-elementary-strand</li><li>papers/quantum-observable-universe/blocks/def-exterior-states-of-a-sum</li><li>papers/quantum-observable-universe/blocks/prop-exterior-states-of-a-sum</li></ul></dd>
+<dt>tags</dt><dd><ul><li>sector</li><li>force</li><li>weak</li><li>strong</li><li>hypercharge</li><li>axioms</li></ul></dd>
+<dt>defines</dt><dd><ul><li>standard-model</li><li>weak-force</li><li>strong-force</li><li>hypercharge-force</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.Axioms</dd>
+<dt>text</dt><dd>standard-model.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

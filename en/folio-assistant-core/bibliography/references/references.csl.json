@@ -11688,6 +11688,38 @@
     "note": "Referenced source (text withheld, fair use): library/bost-connes1995/. Uploaded copy: M_95_38.pdf + bostconnesscan.pdf."
   },
   {
+    "id": "bouchiat-iliopoulos-meyer1972",
+    "type": "article-journal",
+    "title": "An anomaly-free version of Weinberg's model",
+    "author": [
+      {
+        "family": "Bouchiat",
+        "given": "Claude"
+      },
+      {
+        "family": "Iliopoulos",
+        "given": "John"
+      },
+      {
+        "family": "Meyer",
+        "given": "Philippe"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1972
+        ]
+      ]
+    },
+    "container-title": "Physics Letters B",
+    "volume": "38",
+    "page": "519-523",
+    "DOI": "10.1016/0370-2693(72)90532-1",
+    "URL": "https://doi.org/10.1016/0370-2693(72)90532-1",
+    "note": "Authors, volume, pages, year and DOI checked against the INSPIRE-HEP record 74888, 2026-12-29."
+  },
+  {
     "id": "boughezal-etal2026",
     "type": "article",
     "title": "Universality and Kinematic Dependence of Hadronization Effects in DIS Global Event Shapes",
@@ -31090,6 +31122,29 @@
     "DOI": "10.1140/epjc/s10052-018-5844-7",
     "URL": "https://arxiv.org/abs/1806.00612",
     "note": "arXiv:1806.00612. Ingested 2026-11-15 and held at library/furey-2018-epjc-78-375/ (session for epic qou-s4ws). Title/authors/journal ref from the arXiv API record. HUMAN-REVIEW: unreviewed."
+  },
+  {
+    "id": "furey2015",
+    "type": "article-journal",
+    "title": "Charge quantization from a number operator",
+    "author": [
+      {
+        "family": "Furey",
+        "given": "Cohl"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "container-title": "Physics Letters B",
+    "volume": "742",
+    "DOI": "10.1016/j.physletb.2015.01.023",
+    "URL": "https://doi.org/10.1016/j.physletb.2015.01.023",
+    "note": "arXiv:1603.04078. Title, author and DOI checked against arXiv, volume against the Cambridge repository record, 2026-12-29; the pages were not checked and are left out."
   },
   {
     "id": "furey2016",
@@ -64681,6 +64736,31 @@
     "page": "044602",
     "URL": "https://www.osti.gov/biblio/936490",
     "note": "verified 2026-12-27 on OSTI record 936490 (title, journal, volume, issue, article 044602, 9 Oct 2006). OSTI lists no names: the first author is from the Lean site and the co-authors are not transcribed. No DOI was checked."
+  },
+  {
+    "id": "ohn2005",
+    "type": "chapter",
+    "title": "Quantum SL(3,C)'s: the missing case",
+    "author": [
+      {
+        "family": "Ohn",
+        "given": "Christian"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2005
+        ]
+      ]
+    },
+    "container-title": "Hopf algebras in noncommutative geometry",
+    "publisher": "Marcel Dekker",
+    "volume": "239",
+    "page": "245-255",
+    "URL": "https://arxiv.org/abs/math/0210244",
+    "collection-title": "Lecture Notes in Pure and Applied Mathematics",
+    "note": "Read in arXiv:math/0210244v1: Theorem B (the quantum three-space of a quantum SL(3) over C is never a Sklyanin algebra). Journal data from the arXiv record, which gives the book title as \"Hopf algebras in noncommutative geometry\"."
   },
   {
     "id": "ki6c",
