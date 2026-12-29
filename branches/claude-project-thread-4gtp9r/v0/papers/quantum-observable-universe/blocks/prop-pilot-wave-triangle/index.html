@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:pilot-wave-triangle</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-pilot-wave-triangle",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:pilot-wave-triangle",
+  "kind": "proposition",
+  "title": "The wave and its conjugate are two sides of one pair",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-pilot-wave",
+    "papers/quantum-observable-universe/blocks/def-categorical-time"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-pilot-wave-triangle"
+  ],
+  "tags": [
+    "category-theory",
+    "ribbon",
+    "pilot-wave",
+    "cup",
+    "cap"
+  ],
+  "leanRef": "qou:MathlibExt.PilotWave.triangle_statement",
+  "text": "pilot-wave-triangle.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-pilot-wave-triangle/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:pilot-wave-triangle</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-pilot-wave-triangle</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:pilot-wave-triangle">en/quantum-observable-universe/#prop:pilot-wave-triangle</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.2.63</span> <strong>The wave and its conjugate are two sides of one pair.</strong> Let <code class="language-math math-inline">Q \colon Y \to Y</code> be a process in a ribbon category, with <a href="../../../../../en/quantum-observable-universe/#def:pilot-wave">pilot wave</a> <code class="language-math math-inline">\omega(Q)</code>, let <code class="language-math math-inline">\theta</code> be the <a href="../../../../../en/quantum-observable-universe/#def:categorical-time">twist</a> and let <code class="language-math math-inline">T_{X,Y} = \beta_{Y,X} \circ \beta_{X,Y}</code> be the meeting.</p>
+<ol>
+<li><strong>Two triangles.</strong> The cup gives a triangle for emission and the cap gives its mirror image for absorption:
+<pre><code class="language-math math-display">  (Q \otimes \mathrm{id}) \circ \mathrm{cup}_Y = \omega(Q) = (\mathrm{id} \otimes Q^{*}) \circ \mathrm{cup}_Y , \qquad
+  \mathrm{ev}_Y \circ (Q^{*} \otimes \mathrm{id}) = \mathrm{ev}_Y \circ (\mathrm{id} \otimes Q) .</code></pre>
+</li>
+<li><strong>Turns.</strong> A turn of the wave is a turn of the conjugate wave, and the pair as a whole does not turn:
+<pre><code class="language-math math-display">  (\theta_Y \otimes \mathrm{id}) \circ \omega(Q) = (\mathrm{id} \otimes \theta_{Y^{*}}) \circ \omega(Q) , \qquad
+  \theta_{Y \otimes Y^{*}} \circ \omega(Q) = \omega(Q) .</code></pre>
+</li>
+<li><strong>An observer around both strands sees nothing.</strong> For every object <code class="language-math math-inline">X</code>, <code class="language-math math-inline">T_{X, Y \otimes Y^{*}} \circ (\mathrm{id}_X \otimes \omega(Q)) = \mathrm{id}_X \otimes \omega(Q)</code>.</li>
+<li><strong>An observer around the conjugate strand sees the meeting reversed.</strong> Let <code class="language-math math-inline">X</code> cross the strand <code class="language-math math-inline">Y</code> and stand between the two strands, by <code class="language-math math-inline">\kappa_X = (\beta_{X,Y} \otimes \mathrm{id}_{Y^{*}}) \circ (\mathrm{id}_X \otimes \omega(Q)) \colon X \to Y \otimes X \otimes Y^{*}</code>. Then
+<pre><code class="language-math math-display">  (\mathrm{id}_Y \otimes T_{X, Y^{*}}) \circ \kappa_X = (T_{Y,X}^{-1} \otimes \mathrm{id}_{Y^{*}}) \circ \kappa_X .</code></pre>
+</li>
+</ol>
+<p>The emission triangle of item 1 is</p>
+<div class="fa-tex"><div class="tex-ph"><strong>[Diagram: not yet rendered]</strong><details><summary>LaTeX source</summary><pre>\[
+\begin{tikzcd}[column sep=small]
+  &amp; \mathbf{1} \arrow[dl, &quot;\mathrm{cup}_Y&quot;'] \arrow[dr, &quot;\omega(Q)&quot;] &amp; \\
+  Y \otimes Y^{*} \arrow[rr, shift left, &quot;Q \otimes \mathrm{id}&quot;] \arrow[rr, shift right, &quot;\mathrm{id} \otimes Q^{*}&quot;'] &amp; &amp; Y \otimes Y^{*}
+\end{tikzcd}
+\]</pre></details></div></div>
+<p>with the event at the top and the two observers' accounts along the bottom.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-wave-triangle.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/dynamics-of-the-vacuum/pilot-wave-triangle.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:pilot-wave-triangle</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The wave and its conjugate are two sides of one pair</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-pilot-wave</li><li>papers/quantum-observable-universe/blocks/def-categorical-time</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-pilot-wave-triangle</dd>
+<dt>tags</dt><dd><ul><li>category-theory</li><li>ribbon</li><li>pilot-wave</li><li>cup</li><li>cap</li></ul></dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.PilotWave.triangle_statement</dd>
+<dt>text</dt><dd>pilot-wave-triangle.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

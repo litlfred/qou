@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-pilot-waves-joined",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:pilot-waves-joined",
+  "kind": "proposition",
+  "title": "Joining two pilot waves gives the pairing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-pilot-wave",
+    "papers/quantum-observable-universe/blocks/def-categorical-pairing",
+    "papers/quantum-observable-universe/blocks/prop-categorical-pairing-forms"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-pilot-waves-joined"
+  ],
+  "tags": [
+    "category-theory",
+    "ribbon",
+    "pilot-wave",
+    "pairing"
+  ],
+  "leanRef": "qou:MathlibExt.PilotWave.joining_statement",
+  "text": "pilot-waves-joined.md",
+  "provenance": "authored"
+}

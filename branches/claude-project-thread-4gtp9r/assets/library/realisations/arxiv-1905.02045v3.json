@@ -34,17 +34,17 @@
     {
      "path": "folio/quantum-observable-universe/appendix-surreals",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/794d09f9d17c67a139acfc2e30be741b00c01451/folio/quantum-observable-universe/appendix-surreals"
+     "href": "https://github.com/litlfred/qou/tree/fb75c1696c5b2635841fc1d5bb4f2ecca7d06a44/folio/quantum-observable-universe/appendix-surreals"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/794d09f9d17c67a139acfc2e30be741b00c01451/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/fb75c1696c5b2635841fc1d5bb4f2ecca7d06a44/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/794d09f9d17c67a139acfc2e30be741b00c01451/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/fb75c1696c5b2635841fc1d5bb4f2ecca7d06a44/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
     }
    ]
   }
