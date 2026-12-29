@@ -48,7 +48,6 @@ theorem dualTensorHom_bijective (N : Type*) [AddCommGroup N] [Module R N] : Func
   · rw [← Coalgebra.lTensor_dualTensorHom t s ht, ← Coalgebra.lTensor_dualTensorHom t s' ht, h]
   · have h : ∀ s : Module.Dual R M ⊗[R] M, dualTensorHom R M N (f.lTensor _ s) = f ∘ₗ dualTensorHom R M M s := fun s => by
       induction s with
-      | zero => simp
       | add x y hx hy => simp only [map_add, hx, hy, LinearMap.comp_add]
       | tmul x y => ext a; simp
     rw [h, ht, LinearMap.comp_id]
@@ -66,7 +65,6 @@ theorem contract_surjective (E : I ⊗[R] A ≃ₗ[R] Module.Dual R A) (u : A) (
   have h1 : (⊤ : Submodule R I) ≤ T • ⊤ := fun x _ => by
     have k : ∀ s : Module.Dual R I ⊗[R] I, dualTensorHom R I I s x ∈ T • (⊤ : Submodule R I) := fun s => by
       induction s with
-      | zero => simp
       | add a b ha hb => rw [map_add, LinearMap.add_apply]; exact add_mem ha hb
       | tmul f y => rw [dualTensorHom_apply]; exact Submodule.smul_mem_smul ⟨f ⊗ₜ x, contractLeft_apply f x⟩ trivial
     have := k t
@@ -74,7 +72,6 @@ theorem contract_surjective (E : I ⊗[R] A ≃ₗ[R] Module.Dual R A) (u : A) (
   obtain ⟨r, hr, h2⟩ := Submodule.exists_sub_one_mem_and_smul_eq_zero_of_fg_of_le_smul T ⊤ Module.Finite.fg_top h1
   have h3 : ∀ z : I ⊗[R] A, r • z = 0 := fun z => by
     induction z with
-    | zero => simp
     | add a b ha hb => rw [smul_add, ha, hb, add_zero]
     | tmul x a => rw [smul_tmul', h2 x trivial, zero_tmul]
   have h4 : r = 0 := by
@@ -93,7 +90,7 @@ theorem invertible_of_equiv_dual (E : I ⊗[R] A ≃ₗ[R] Module.Dual R A) (u :
   let Φ : (Module.Dual R I ⊗[R] I) ⊗[R] A ≃ₗ[R] A :=
     (TensorProduct.assoc R _ _ _).trans <| (E.lTensor (Module.Dual R I)).trans <|
       (LinearEquiv.ofBijective _ (dualTensorHom_bijective (R := R) (M := I) (Module.Dual R A))).trans <|
-      (TensorProduct.lift.equiv R I A R).trans <| (E.symm.dualMap).trans (Module.evalEquiv R A).symm
+      (TensorProduct.lift.equiv (RingHom.id R) I A R).trans <| (E.symm.dualMap).trans (Module.evalEquiv R A).symm
   let g : A →ₗ[R] A := (TensorProduct.lid R A).toLinearMap ∘ₗ c.rTensor A ∘ₗ Φ.symm.toLinearMap
   have g1 : Function.Surjective g := (TensorProduct.lid R A).surjective.comp ((LinearMap.rTensor_surjective A hs).comp Φ.symm.surjective)
   have g2 := OrzechProperty.injective_of_surjective_endomorphism g g1

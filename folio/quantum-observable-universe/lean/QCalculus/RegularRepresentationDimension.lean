@@ -79,10 +79,10 @@ theorem coeffs {P e : R⟦X⟧} {a b : R} (he : constantCoeff e = 1) (H : IsLaur
   have x : (X * e) ^ 2 * g = X * (X * (e ^ 2 * g)) := by ring
   rw [← coeff_zero_eq_constantCoeff_apply] at he
   rw [x] at h0 h1
-  simp only [coeff_mul, Finset.antidiagonal_zero, Finset.sum_singleton, map_add, coeff_zero_C, he, coeff_zero_X, zero_mul,
+  simp only [coeff_mul, Finset.Nat.antidiagonal_zero, Finset.sum_singleton, map_add, coeff_zero_C, he, coeff_zero_X, zero_mul,
     mul_zero, add_zero, mul_one] at h0
   rw [map_add, map_add, coeff_succ_X_mul, coeff_zero_X_mul, coeff_C_mul, coeff_succ_X_mul, he, coeff_C, coeff_mul] at h1
-  simp only [Finset.Nat.antidiagonal_succ, Finset.antidiagonal_zero, Finset.sum_cons, Finset.map_singleton, Finset.sum_singleton,
+  simp only [Finset.Nat.antidiagonal_succ, Finset.Nat.antidiagonal_zero, Finset.sum_cons, Finset.map_singleton, Finset.sum_singleton,
     Function.Embedding.prodMap, Function.Embedding.coeFn_mk, Prod.map, Nat.succ_eq_add_one, zero_add, mul_one] at h1
   simp at h1
   refine ⟨h0.symm, ?_⟩
@@ -121,7 +121,7 @@ theorem regular_representation_algebra {q qi : R} (hq : q * qi = 1) :
       -- `w = 1/t - 1`, that is `(1 - s) e = 1`
       (∀ e a b, (1 - X) * e = 1 → IsLaurent P e a b → (q - qi) ^ 2 * b = -1) ∧
       -- `w = -log t`, that is `w' = 1 / (1 - s)`
-      (∀ e a b, constantCoeff e = 1 → (1 - X) * d⁄dX R (X * e) = 1 → IsLaurent P e a b → (q - qi) ^ 2 * b = 0) ∧
+      (∀ e a b, constantCoeff e = 1 → (1 - X) * d⁄dX (X * e) = 1 → IsLaurent P e a b → (q - qi) ^ 2 * b = 0) ∧
       -- every value occurs
       (IsUnit ((q - qi) ^ 2) → ∀ half : R, 2 * half = 1 → ∀ r : R, ∃ e : R⟦X⟧, constantCoeff e = 1 ∧
         ∀ a b, IsLaurent P e a b → b = r)) ∧

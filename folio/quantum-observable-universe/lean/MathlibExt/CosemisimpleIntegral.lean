@@ -55,20 +55,17 @@ theorem lo_ro (f g : A →ₗ[R] R) (a : A) : lo f (ro g a) = ro g (lo f a) := b
       TensorProduct.rid R A (TensorProduct.map (TensorProduct.lid R A ∘ₗ g.rTensor A) f
         ((TensorProduct.assoc R A A A).symm (comul.lTensor A t))) := fun t => by
     induction t with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul x y =>
       simp only [LinearMap.rTensor_tmul, TensorProduct.lid_tmul, map_smul, LinearMap.lTensor_tmul, lo, LinearMap.comp_apply,
           LinearEquiv.coe_coe]
       generalize comul (R := R) y = s
       induction s with
-      | zero => simp
       | add u v hu hv => simp only [map_add, tmul_add, smul_add, hu, hv]
       | tmul u v => simp [smul_smul, mul_comm]
   have h2 : ∀ t : A ⊗[R] A, ro g (TensorProduct.rid R A (f.lTensor A t)) =
       TensorProduct.rid R A (TensorProduct.map (TensorProduct.lid R A ∘ₗ g.rTensor A) f (comul.rTensor A t)) := fun t => by
     induction t with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul x y => simp [ro]
   have e1 := h1 (comul a)
@@ -80,7 +77,6 @@ theorem lo_ro (f g : A →ₗ[R] R) (a : A) : lo f (ro g a) = ro g (lo f a) := b
 theorem integral_unique {h h' : A →ₗ[R] R} (i : IsIntegral₂ h) (i' : IsIntegral₂ h') (h1 : h 1 = 1) (h1' : h' 1 = 1) : h = h' := by
   have k : ∀ t : A ⊗[R] A, h (TensorProduct.rid R A (h'.lTensor A t)) = h' (TensorProduct.lid R A (h.rTensor A t)) := fun t => by
     induction t with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul x y => simp [mul_comm]
   ext a
@@ -97,7 +93,6 @@ theorem ker_isSubcoalgebra {h : A →ₗ[R] R} (i : IsIntegral₂ h) (h1 : h 1 =
       t - 1 ⊗ₜ TensorProduct.lid R A (h.rTensor A t) - TensorProduct.rid R A (h.lTensor A t) ⊗ₜ 1 +
         h (TensorProduct.rid R A (h.lTensor A t)) • 1 ⊗ₜ 1 := fun t => by
     induction t with
-    | zero => simp
     | add x y hx hy =>
       simp only [map_add, hx, hy, tmul_add, add_tmul, add_smul]; abel
     | tmul x y =>
@@ -119,10 +114,10 @@ theorem integral_of_isCompl {D : Submodule R A} (hD : IsSubcoalgebra D) (hc : Is
   have h1 : h 1 = 1 := by
     have := Submodule.linearProjOfIsCompl_apply_left hc ⟨1, m1⟩
     change counit (R := R) ((Submodule.linearProjOfIsCompl _ D hc 1 : _) : A) = 1
-    rw [this]; exact Bialgebra.counit_one
+    erw [this]; exact Bialgebra.counit_one
   have h0 : ∀ d ∈ D, h d = 0 := fun d hd => by
     change counit (R := R) ((Submodule.linearProjOfIsCompl _ D hc d : _) : A) = 0
-    rw [(Submodule.linearProjOfIsCompl_apply_eq_zero_iff hc).2 hd]; simp
+    erw [(Submodule.linearProjOfIsCompl_apply_eq_zero_iff hc).2 hd]; simp
   have hx : ∀ a : A, ∃ r : R, ∃ d ∈ D, a = r • 1 + d := fun a => by
     have : a ∈ Submodule.span R {(1 : A)} ⊔ D := by rw [hc.sup_eq_top]; trivial
     obtain ⟨u, hu, d, hd, e⟩ := Submodule.mem_sup.1 this
@@ -131,7 +126,6 @@ theorem integral_of_isCompl {D : Submodule R A} (hD : IsSubcoalgebra D) (hc : Is
   have hr : ∀ s : D ⊗[R] D, TensorProduct.rid R A (h.lTensor A (TensorProduct.map D.subtype D.subtype s)) = 0 ∧
       TensorProduct.lid R A (h.rTensor A (TensorProduct.map D.subtype D.subtype s)) = 0 := fun s => by
     induction s with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx.1, hx.2, hy.1, hy.2, add_zero, and_self]
     | tmul x y => simp [h0 _ x.2, h0 _ y.2]
   refine ⟨h, ⟨fun a => ?_, fun a => ?_⟩, h1, ?_⟩
@@ -209,13 +203,11 @@ theorem U_tmul (x y : A) : U (x ⊗ₜ[R] y) = x ⊗ₜ 1 * comul y := by
   change (LinearMap.mul' R A).rTensor A ((TensorProduct.assoc R A A A).symm (x ⊗ₜ comul y)) = _
   generalize comul (R := R) y = t
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [tmul_add, map_add, mul_add, ha, hb]
   | tmul a b => simp
 
 theorem U_V (t : A ⊗[R] A) : U (V t) = t := by
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul x y =>
     have h1 : ∀ s : A ⊗[R] A, U ((LinearMap.mul' R A ∘ₗ (HopfAlgebra.antipode R).lTensor A).rTensor A
@@ -224,13 +216,11 @@ theorem U_V (t : A ⊗[R] A) : U (V t) = t := by
           ((TensorProduct.assoc R A A A).symm (comul.lTensor A s)) :=
       fun s => by
       induction s with
-      | zero => simp
       | add a b ha hb => simp only [tmul_add, map_add, mul_add, ha, hb]
       | tmul a b =>
         rw [TensorProduct.assoc_symm_tmul, LinearMap.rTensor_tmul, U_tmul, LinearMap.lTensor_tmul]
         generalize comul (R := R) b = r
         induction r with
-        | zero => simp
         | add u v hu hv => simp only [tmul_add, map_add, mul_add, hu, hv]
         | tmul u v => simp [mul_assoc]
     change U ((LinearMap.mul' R A ∘ₗ (HopfAlgebra.antipode R).lTensor A).rTensor A
@@ -247,7 +237,6 @@ theorem K₁_eq_K₂ (h : A →ₗ[R] R) : K₁ h = K₂ h := by
         (LinearMap.mul' R A ∘ₗ (HopfAlgebra.antipode R).lTensor A).lTensor A (TensorProduct.assoc R A A A (comul.rTensor A s)))) :=
             fun s => by
       induction s with
-      | zero => simp
       | add a b ha hb => simp only [map_add, mul_add, ha, hb]
       | tmul a b =>
         rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul, LinearMap.rTensor_tmul]
@@ -256,7 +245,6 @@ theorem K₁_eq_K₂ (h : A →ₗ[R] R) : K₁ h = K₂ h := by
         congr 4
         generalize comul (R := R) a = r
         induction r with
-        | zero => simp
         | add u v hu hv => simp only [add_tmul, map_add, add_mul, hu, hv]
         | tmul u v => simp
     rw [a1, Coalgebra.coassoc_apply, ← LinearMap.comp_apply, ← LinearMap.lTensor_comp, LinearMap.comp_assoc,
@@ -264,7 +252,6 @@ theorem K₁_eq_K₂ (h : A →ₗ[R] R) : K₁ h = K₂ h := by
     have a2 : ∀ s : A ⊗[R] A, TensorProduct.rid R A (h.lTensor A (s * (Algebra.linearMap R A).lTensor A (y ⊗ₜ 1))) =
         TensorProduct.rid R A (h.lTensor A s) * y := fun s => by
       induction s with
-      | zero => simp
       | add a b ha hb => simp only [map_add, add_mul, ha, hb]
       | tmul a b => simp
     rw [a2]
@@ -274,7 +261,6 @@ theorem K₁_eq_K₂ (h : A →ₗ[R] R) : K₁ h = K₂ h := by
     have a1 : ∀ s : A ⊗[R] A, K₂ h (x ⊗ₜ 1 * s) = LinearMap.mul' R A ((lo h ∘ₗ LinearMap.mulLeft R x ∘ₗ LinearMap.mul' R A ∘ₗ
         (HopfAlgebra.antipode R).lTensor A).rTensor A ((TensorProduct.assoc R A A A).symm (comul.lTensor A s))) := fun s => by
       induction s with
-      | zero => simp
       | add a b ha hb => simp only [map_add, mul_add, ha, hb]
       | tmul a b =>
         rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul, LinearMap.lTensor_tmul]
@@ -282,7 +268,6 @@ theorem K₁_eq_K₂ (h : A →ₗ[R] R) : K₁ h = K₂ h := by
           ((TensorProduct.assoc R A A A).symm ((x * a) ⊗ₜ comul b))) = _
         generalize comul (R := R) b = r
         induction r with
-        | zero => simp
         | add u v hu hv => simp only [tmul_add, map_add, hu, hv]
         | tmul u v => simp [mul_assoc]
     rw [a1, Coalgebra.coassoc_symm_apply, ← LinearMap.rTensor_comp_apply]
@@ -296,7 +281,6 @@ theorem K₁_eq_K₂ (h : A →ₗ[R] R) : K₁ h = K₂ h := by
     have a4 : ∀ s : A ⊗[R] A, LinearMap.mul' R A (((counit (R := R)).smulRight (lo h x)).rTensor A s) =
         lo h x * TensorProduct.lid R A (counit.rTensor A s) := fun s => by
       induction s with
-      | zero => simp
       | add a b ha hb => simp only [map_add, mul_add, ha, hb]
       | tmul a b => simp
     rw [a3, a4, Coalgebra.rTensor_counit_comul]
@@ -305,7 +289,6 @@ theorem K₁_eq_K₂ (h : A →ₗ[R] R) : K₁ h = K₂ h := by
   rw [← U_V t]
   generalize V t = s
   induction s with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul x y => rw [e1, e2]
 
@@ -322,7 +305,6 @@ theorem exists_projection {h : A →ₗ[R] R} (i : ∀ a, lo h a = h a • 1) (h
     have a1 : ∀ s : A ⊗[R] A, K₂ h (p'.rTensor A s) =
         TensorProduct.lid R A ((k₂ h ∘ₗ p'.rTensor A).rTensor A ((TensorProduct.assoc R A A A).symm (comul.lTensor A s))) := fun s => by
       induction s with
-      | zero => simp
       | add a b ha hb => simp only [map_add, ha, hb]
       | tmul a b =>
         rw [LinearMap.rTensor_tmul, LinearMap.lTensor_tmul]
@@ -330,7 +312,6 @@ theorem exists_projection {h : A →ₗ[R] R} (i : ∀ a, lo h a = h a • 1) (h
           ((TensorProduct.assoc R A A A).symm (p' a ⊗ₜ comul b))) = _
         generalize comul (R := R) b = r
         induction r with
-        | zero => simp
         | add u v hu hv => simp only [tmul_add, map_add, hu, hv]
         | tmul u v => simp [k₂, i]
     rw [a1, Coalgebra.coassoc_symm_apply, ← LinearMap.comp_apply, ← LinearMap.rTensor_comp]; rfl
@@ -346,7 +327,6 @@ theorem exists_projection {h : A →ₗ[R] R} (i : ∀ a, lo h a = h a • 1) (h
   · rw [gK, ← K₁_eq_K₂]
     generalize comul (R := R) a = t
     induction t with
-    | zero => simp
     | add x y hx hy => simp only [map_add]; exact add_mem hx hy
     | tmul x y =>
       rw [LinearMap.rTensor_tmul]
@@ -355,7 +335,6 @@ theorem exists_projection {h : A →ₗ[R] R} (i : ∀ a, lo h a = h a • 1) (h
       rw [← hs]
       clear hs
       induction s with
-      | zero => simp
       | add u v hu hv => simp only [map_add, add_mul]; exact add_mem hu hv
       | tmul u v =>
         simp only [LinearMap.rTensor_tmul, Submodule.subtype_apply, Algebra.TensorProduct.tmul_mul_tmul, mul_one, LinearMap.lTensor_tmul,
@@ -365,7 +344,6 @@ theorem exists_projection {h : A →ₗ[R] R} (i : ∀ a, lo h a = h a • 1) (h
     have a2 : ∀ s : N ⊗[R] A, TensorProduct.lid R A (g.rTensor A (N.subtype.rTensor A s)) =
         TensorProduct.lid R A (counit.rTensor A (N.subtype.rTensor A s)) := fun s => by
       induction s with
-      | zero => simp
       | add u v hu hv => simp only [map_add, hu, hv]
       | tmul u v => simp [g1 _ u.2]
     change TensorProduct.lid R A (g.rTensor A (comul n)) = n

@@ -68,7 +68,7 @@ theorem heat_series_every_item {q t : ℝ} (hq : 1 < q) (ht : 0 < t) :
         obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_le' h1
         rw [hk]; exact ge k
       calc (1 : ℝ) = ∏ _c ∈ μ.cells, (1 : ℝ) := by rw [prod_const_one]
-        _ ≤ _ := prod_le_prod (fun _ _ => zero_le_one) e
+        _ ≤ _ := prod_le_prod₀ (fun _ _ => zero_le_one) e
     have hP : 0 < ∏ k ∈ range μ.card, br q q⁻¹ (k + 1) := prod_pos fun k _ => zero_lt_one.trans_le (ge k)
     have hH0 := zero_lt_one.trans_le hH
     exact ⟨div_pos hP hH0, dim_le hq.le r0 r1 (div_pos hP hH0).le hH _ (div_mul_cancel₀ _ hH0.ne')⟩

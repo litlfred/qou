@@ -52,7 +52,6 @@ theorem pr_act {n : M} (hn : n ∈ coinv ρ) (a : A) : pr act ρ (act (n ⊗ₜ 
   have h1 : ∀ t : A ⊗[R] A, act ((HopfAlgebra.antipode R).lTensor M (both act ((n ⊗ₜ 1) ⊗ₜ t))) =
       act (n ⊗ₜ LinearMap.mul' R A ((HopfAlgebra.antipode R).lTensor A t)) := fun t => by
     induction t with
-    | zero => simp
     | add x y hx hy => simp only [map_add, tmul_add, hx, hy]
     | tmul x y => rw [both_tmul, one_mul, LinearMap.lTensor_tmul, h.act_mul, LinearMap.lTensor_tmul, LinearMap.mul'_apply]
   change act ((HopfAlgebra.antipode R).lTensor M (ρ (act (n ⊗ₜ a)))) = _
@@ -68,7 +67,6 @@ theorem pr_mem (m : M) : pr act ρ m ∈ coinv ρ := by
     fun m a b c => by simp [B, both_tmul]
   have h1 : ∀ s : M ⊗[R] A, ρ (act ((HopfAlgebra.antipode R).lTensor M s)) = B (comul.lTensor (M ⊗[R] A) (ρ.rTensor A s)) := fun s => by
     induction s with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul m a =>
       rw [LinearMap.lTensor_tmul, h.compat, LinearMap.rTensor_tmul, LinearMap.lTensor_tmul]
@@ -80,20 +78,17 @@ theorem pr_mem (m : M) : pr act ρ m ∈ coinv ρ := by
           (LinearMap.mul' R A ∘ₗ (HopfAlgebra.antipode R).lTensor A)
         (TensorProduct.comm R _ _ ((TensorProduct.assoc R A A A).symm (comul.lTensor A t))) := fun m t => by
     induction t with
-    | zero => simp
     | add x y hx hy => simp only [map_add, tmul_add, hx, hy]
     | tmul x y =>
       rw [TensorProduct.assoc_symm_tmul, LinearMap.lTensor_tmul, LinearMap.lTensor_tmul]
       generalize comul (R := R) y = r
       induction r with
-      | zero => simp
       | add u v hu hv => simp only [map_add, tmul_add, hu, hv]
       | tmul u v => rw [hB]; simp
   have h3 : ∀ (m : M) (t : A ⊗[R] A), TensorProduct.map (act ∘ₗ TensorProduct.mk R M A m ∘ₗ HopfAlgebra.antipode R)
       (LinearMap.mul' R A ∘ₗ (HopfAlgebra.antipode R).lTensor A) (TensorProduct.comm R _ _ (comul.rTensor A t)) =
       act (m ⊗ₜ HopfAlgebra.antipode R (TensorProduct.lid R A (counit.rTensor A t))) ⊗ₜ 1 := fun m t => by
     induction t with
-    | zero => simp
     | add x y hx hy => simp only [map_add, tmul_add, add_tmul, hx, hy]
     | tmul x y =>
       rw [LinearMap.rTensor_tmul, TensorProduct.comm_tmul, TensorProduct.map_tmul, LinearMap.comp_apply (LinearMap.mul' R A),
@@ -103,7 +98,6 @@ theorem pr_mem (m : M) : pr act ρ m ∈ coinv ρ := by
   have h4 : ∀ s : M ⊗[R] A, B (comul.lTensor (M ⊗[R] A) ((TensorProduct.assoc R M A A).symm (comul.lTensor M s))) =
       act ((HopfAlgebra.antipode R).lTensor M s) ⊗ₜ 1 := fun s => by
     induction s with
-    | zero => simp
     | add x y hx hy => simp only [map_add, add_tmul, hx, hy]
     | tmul m a =>
       rw [LinearMap.lTensor_tmul, h2, Coalgebra.coassoc_symm_apply, h3, Coalgebra.rTensor_counit_comul, LinearMap.lTensor_tmul]
@@ -117,19 +111,16 @@ theorem act_pr (m : M) : act ((pr act ρ).rTensor A (ρ m)) = m := by
   let D : M ⊗[R] (A ⊗[R] A) →ₗ[R] M := act ∘ₗ (LinearMap.mul' R A ∘ₗ (HopfAlgebra.antipode R).rTensor A).lTensor M
   have h1 : ∀ s : M ⊗[R] A, act ((pr act ρ).rTensor A s) = D (TensorProduct.assoc R M A A (ρ.rTensor A s)) := fun s => by
     induction s with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul m a =>
       rw [LinearMap.rTensor_tmul, LinearMap.rTensor_tmul]
       change act (act ((HopfAlgebra.antipode R).lTensor M (ρ m)) ⊗ₜ a) = _
       generalize ρ m = r
       induction r with
-      | zero => simp
       | add u v hu hv => simp only [map_add, add_tmul, hu, hv]
       | tmul u v => simp [D, h.act_mul]
   have h2 : ∀ s : M ⊗[R] A, D (comul.lTensor M s) = TensorProduct.rid R M (counit.lTensor M s) := fun s => by
     induction s with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul m a =>
       rw [LinearMap.lTensor_tmul]
@@ -153,7 +144,6 @@ noncomputable def hopfModuleEquiv : coinv ρ ⊗[R] A ≃ₗ[R] M :=
       have h1 : ∀ t : A ⊗[R] A, (prC h).rTensor A (both act ((n.1 ⊗ₜ 1) ⊗ₜ t)) = n ⊗ₜ TensorProduct.lid R A (counit.rTensor A t) :=
           fun t => by
         induction t with
-        | zero => simp
         | add x y hx hy => simp only [map_add, tmul_add, hx, hy]
         | tmul x y =>
           have e : prC h (act (n.1 ⊗ₜ x)) = counit (R := R) x • n := Subtype.ext (pr_act h n.2 x)

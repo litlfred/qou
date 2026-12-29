@@ -61,7 +61,7 @@ theorem hecke_heat_every_item (hq : 0 < (q : ℝ)) :
     simp only [flow, map_sum, map_smul, smul_eq_mul]
     refine HasDerivAt.fun_sum fun lam _ => ?_
     have h1 : HasDerivAt (fun s : ℝ => -(eig q (partitionShape lam) * s)) (-(eig q (partitionShape lam))) t := by
-      simpa using ((hasDerivAt_id t).const_mul (eig q (partitionShape lam))).neg
+      exact ((hasDerivAt_id t).const_mul (eig q (partitionShape lam))).neg.congr_deriv (by simp)
     exact (h1.exp.mul_const (l (blockIdem h lam * u₀))).congr_deriv (by ring)
   · funext t
     have key : ∀ lam, blockIdem h lam * u t
