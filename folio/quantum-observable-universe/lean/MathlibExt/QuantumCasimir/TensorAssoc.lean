@@ -51,7 +51,7 @@ lemma tensR_Kz (i : I) (z : ℤ) : (ρ.tensR σ hs hT).Kz i z = ρ.Kz i z ⊗ₜ
 
 /-- The change of brackets. -/
 noncomputable abbrev assoc₃ : (𝓔₁ ⊗[A] 𝓔₂) ⊗[A] 𝓔₃ ≃ₐ[A] 𝓔₁ ⊗[A] (𝓔₂ ⊗[A] 𝓔₃) :=
-  Algebra.TensorProduct.assoc A A 𝓔₁ 𝓔₂ 𝓔₃
+  Algebra.TensorProduct.assoc A A A 𝓔₁ 𝓔₂ 𝓔₃
 
 lemma assoc_tE (i : I) : assoc₃ (tE (ρ.tensR σ hs hT) τ i) = tE ρ (σ.tensR τ hs hT') i := by
   rw [tE, tE, tensR_Kz]

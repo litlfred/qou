@@ -47,7 +47,7 @@ theorem mean_kap [IsFiniteMeasure ν] (hI : ∀ x : M, extChartAt I x x ∈ inte
       (fun A hA hAU => h2 q t ht A hA (hAU.trans interior_subset))
       ((measurable_kap k R).comp (measurable_const.prodMk measurable_id) :
         Measurable fun w => kap k R (a p x s) w) fun w hw => h3 _ (h5 x) w hw
-    refine h6.trans (add_le_add (mul_le_mul_left' ?_ _) le_rfl)
+    refine h6.trans (add_le_add (mul_le_mul_right ?_ _) le_rfl)
     exact (lintegral_congr fun y => kap_symm R (a p x s) y).trans_le (h1 _)
   · refine le_trans ?_ le_self_add
     rw [lintegral_lintegral_swap hm.aemeasurable]

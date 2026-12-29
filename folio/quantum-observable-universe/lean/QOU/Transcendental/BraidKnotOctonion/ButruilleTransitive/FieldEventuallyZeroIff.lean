@@ -44,6 +44,7 @@ theorem field_eventually_zero_iff (x : M) (a : V) :
   · intro h
     have c2 := (chartAt E6 x).tendsto_symm (mem_chart_source E6 x)
     filter_upwards [c2.eventually h, h1] with u k1 k2
-    rw [field_chartAct hact k2.1 k2.2.2, k1, map_zero]
+    rw [field_chartAct hact k2.1 k2.2.2, k1]
+    exact (mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) (chartAt E6 x) ((chartAt E6 x).symm u) : E6 →L[ℝ] E6).map_zero
 
 end QOU.Eightfold.ButruilleNK

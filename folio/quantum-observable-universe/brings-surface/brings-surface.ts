@@ -86,6 +86,8 @@ export default chapter({
         "bring-and-exceptional-divisor",
         "bring-which-blow-up-figure",
         "bring-plane-to-sphere-figure",
+        "bring-curve-triangulation",
+        "bring-curve-triangulation-proof",
         "bring-round-one-corner-figure",
         "bring-closed-surface-braid-figure",
         "bring-braids-3d-sim",

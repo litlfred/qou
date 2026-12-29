@@ -353,7 +353,7 @@ variable {k : Type u} [CommRing k] [SplitChains k] {K L : SSet.{u}}
 
 /-- The diagonal. -/
 def diag (K : SSet.{u}) : K ⟶ K ⊗ K where
-  app _ x := (x, x)
+  app _ := TypeCat.ofHom fun x => (x, x)
   naturality _ _ _ := rfl
 
 variable (k K) in
@@ -466,7 +466,7 @@ theorem comul_mem_gr (n : ℕ) (x : HT k K) (hx : x ∈ gr k K n) :
     exact (crossT_ι (ChainTensor.sum_eq pq) x y).symm
   rw [e]
   refine sum_mem fun pq _ => ?_
-  induction t pq with
+  induction t pq using TensorProduct.induction_on with
   | zero => rw [map_zero]; exact zero_mem _
   | add x y hx hy => rw [map_add]; exact add_mem hx hy
   | tmul x y =>

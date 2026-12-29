@@ -132,7 +132,7 @@ theorem bianeTheorem2 : BianeTheorem2 := by
             mul_nonneg (hp0 μ) (Complex.normSq_nonneg _))
         rw [mul_comm, Complex.normSq_eq_norm_sq]
         refine mul_le_mul_of_nonneg_left ?_ (hp0 μ)
-        exact pow_le_pow_left₀ (by positivity) (mem_filter.1 hμ).2.le 2
+        exact pow_le_pow_left₀ (mul_nonneg (mul_nonneg (by linarith) he.le) (pow_nonneg hr.le _)) (mem_filter.1 hμ).2.le 2
       have h2 : 0 < e ^ 2 * r ^ (2 * len g) := by positivity
       refine le_of_mul_le_mul_left ?_ h2
       calc _ = (K * e * r ^ len g) ^ 2 * ∑ μ ∈ p.support.filter
@@ -164,7 +164,7 @@ theorem bianeTheorem2 : BianeTheorem2 := by
       have hmem : μ ∈ S ρ.cycleType := hS _ μ hμ ⟨ρ, rfl, hρ', hlt⟩
       refine le_trans (le_of_eq (if_pos hmem).symm) (single_le_sum
         (f := fun t => if μ ∈ S t then p μ else 0) (fun t _ => ?_) (hT ρ hρ'))
-      dsimp only
+      (try dsimp only)
       split_ifs
       · exact hp0 μ
       · exact le_rfl
@@ -181,7 +181,7 @@ theorem bianeTheorem2 : BianeTheorem2 := by
       have h4 : K ≤ K ^ 2 := by nlinarith
       have h5 : 0 < e ^ 2 := by positivity
       nlinarith
-    exact lt_of_mul_lt_mul_left (h1.trans_lt h2) (by positivity)
+    exact lt_of_mul_lt_mul_left (h1.trans_lt h2) (sq_nonneg K)
   have htot : ∑ μ ∈ p.support, p μ = 1 := hp1
   rw [htot] at hsplit
   rw [planchMass, he2]

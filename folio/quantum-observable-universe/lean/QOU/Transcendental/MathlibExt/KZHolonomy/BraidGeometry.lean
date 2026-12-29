@@ -3,6 +3,7 @@ import Mathlib.Analysis.Convex.Star
 import Mathlib.Analysis.Calculus.Deriv.Pi
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Complex.RealDeriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
 # A star-shaped region of configuration space carrying the braid generators

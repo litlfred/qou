@@ -43,7 +43,7 @@ theorem solOrbit_numer (h : Separated A B q) (ht : ‖t‖ < 1) (h0 : t ≠ 0) (
   | cons i s hi ih =>
     have hs : Separated (fun i => if i ∈ s then q * A i else A i) B q :=
       h.scale (fun i => if i ∈ s then 1 else 0) (fun _ => 0) rfl
-        (fun i => by simp only; split_ifs <;> simp [mul_comm]) (fun i => by simp)
+        (fun i => by split_ifs <;> simp [mul_comm]) (fun i => by simp)
     have h1 := hs.nodeSol_numer i j (norm_orbit h.q1 ht k)
       (mul_ne_zero (pow_ne_zero _ h.q0) h0)
     have e1 : Function.update (fun i => if i ∈ s then q * A i else A i) i

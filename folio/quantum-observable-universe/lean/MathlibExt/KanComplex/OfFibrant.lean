@@ -65,8 +65,9 @@ theorem exists_filler [KanComplex X] {n : ℕ} (k : Fin (n + 2)) (y : Fin (n + 2
     exact ⟨i, hi.2, g, hg⟩
   choose c hc g hg using @hf
   let σ₀ : (Λ[n + 1, k] : SSet.{u}) ⟶ X :=
-    { app := fun m f => X.map (g f).op (y (c f))
-      naturality := fun m m' φ => funext fun f => by
+    { app := fun m => TypeCat.ofHom fun f => X.map (g f).op (y (c f))
+      naturality := fun m m' φ => by
+        ext f
         change X.map (g _).op (y (c _)) = X.map φ (X.map (g f).op (y (c f)))
         have e : X.map φ (X.map (g f).op (y (c f))) = X.map (φ.unop ≫ g f).op (y (c f)) := by
           rw [op_comp, X.map_comp]
@@ -84,7 +85,7 @@ theorem exists_filler [KanComplex X] {n : ℕ} (k : Fin (n + 2)) (y : Fin (n + 2
     exact ⟨fun ⟨a, ha⟩ => Fin.succAbove_ne i a ha, hi⟩
   have h₁ : X.δ i (yonedaEquiv σ) = σ₀.app (op ⦋n⦌) ⟨_, hmem⟩ := by
     rw [hσ]
-    refine (congrFun (σ.naturality (SimplexCategory.δ i).op) _).symm.trans ?_
+    refine (ConcreteCategory.congr_hom (σ.naturality (SimplexCategory.δ i).op) _).symm.trans ?_
     exact congrArg (σ.app (op ⦋n⦌)) (congrArg stdSimplex.objEquiv.symm
       (Category.comp_id (SimplexCategory.δ i)))
   rw [h₁]

@@ -209,6 +209,8 @@ export default chapter({
         "real-q-from-lepton-relation-proof",
         "normaliser-power-from-mass-relations",
         "normaliser-power-from-mass-relations-proof",
+        "normaliser-at-the-two-roots",
+        "normaliser-at-the-two-roots-proof",
         "cone-sum-figure-eight-volume",
         "cone-sum-figure-eight-volume-proof",
         "rem-hbar-square-cone-jackson",

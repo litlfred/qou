@@ -1,5 +1,8 @@
 import MathlibExt.VectorChains
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Primitive classes of a simplicial vector space
 
@@ -187,14 +190,16 @@ theorem isUnit_two_sub_eigenvalue [Algebra ℚ k] (q : ℕ) : IsUnit (2 - eigenv
 /-- The chains of the diagonal are the diagonal of the chains. -/
 noncomputable def diagFree : free.obj (diag.obj A) ⟶ diag.obj (A ⋙ free) where
   app _ := 𝟙 _
-  naturality _ _ _ := (Category.comp_id _).trans
-    (((forget _ ⋙ ModuleCat.free k).map_comp _ _).trans (Category.id_comp _).symm)
+  naturality p q f := by
+    refine (Category.comp_id _).trans (Eq.trans ?_ (Category.id_comp _).symm)
+    exact (forget _ ⋙ ModuleCat.free k).map_comp ((A.map f).app p) ((A.obj q).map f)
 
 /-- The inverse of `diagFree`. -/
 noncomputable def freeDiag : diag.obj (A ⋙ free) ⟶ free.obj (diag.obj A) where
   app _ := 𝟙 _
-  naturality _ _ _ := (Category.comp_id _).trans
-    (((forget _ ⋙ ModuleCat.free k).map_comp _ _).symm.trans (Category.id_comp _).symm)
+  naturality p q f := by
+    refine (Category.comp_id _).trans (Eq.trans ?_ (Category.id_comp _).symm)
+    exact ((forget _ ⋙ ModuleCat.free k).map_comp ((A.map f).app p) ((A.obj q).map f)).symm
 
 theorem diagFree_injective (m : ℕ) : Function.Injective ((hom m).map (diagFree A)) := by
   refine Function.LeftInverse.injective (g := (hom m).map (freeDiag A)) fun x => ?_

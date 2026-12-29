@@ -150,9 +150,9 @@ theorem card_up_add_left {P : Finset (Box ι)} (hP : IsSkew P) (hB : ¬ HasBlock
       Fintype.card (boxGraph P).ConnectedComponent = P.card := by
   have h1 := card_sharp hP
   rw [show (P.filter fun b => ¬ HasUp P b ∧ b.right ∉ P) = P.filter (IsEnd P) from rfl, card_ends hP] at h1
-  have h2 := Finset.filter_card_add_filter_neg_card_eq_card (s := P) (HasUp P)
-  have h3 := Finset.filter_card_add_filter_neg_card_eq_card (s := P.filter fun b => ¬ HasUp P b) (HasLeft P)
-  have h4 := Finset.filter_card_add_filter_neg_card_eq_card (s := P.filter (HasLeft P)) (HasUp P)
+  have h2 := Finset.card_filter_add_card_filter_not (s := P) (HasUp P)
+  have h3 := Finset.card_filter_add_card_filter_not (s := P.filter fun b => ¬ HasUp P b) (HasLeft P)
+  have h4 := Finset.card_filter_add_card_filter_not (s := P.filter (HasLeft P)) (HasUp P)
   have h5 : (P.filter fun b => ¬ HasUp P b).filter (fun b => ¬ HasLeft P b) = sharp P := by
     rw [Finset.filter_filter]; rfl
   have h6 : (P.filter (HasLeft P)).filter (HasUp P) = dull P := by

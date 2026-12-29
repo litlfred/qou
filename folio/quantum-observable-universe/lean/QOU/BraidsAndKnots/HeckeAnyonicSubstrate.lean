@@ -18,10 +18,10 @@ paragraph used to list a third item, *observation-functor
 compatibility*, which no field encodes and none ever did — the
 `proof-claims-unencoded` pattern of AGENTS.md §3b-tax, a docstring
 enumerating properties the fields do not carry.  That content is not
-missing from the corpus, it lives one file over as
-`KazhdanLusztigClassicalLimit.kl_compatible_with_tau`, which takes
-`[HeckeAnyonicSubstrate R q]` as a hypothesis and states the `q = 1`
-collapse of the statistical phase under `τ`.  It cannot be stated
+stated anywhere as a Lean theorem.  What is proved at `q = 1` is
+`QOU.SchurWeyl.ExchangeStatisticsAtOne.exchange_statistics`: the
+one-dimensional representations of the Hecke algebra are the trivial
+and the sign character.  Compatibility with `τ` cannot be stated
 here: this class has no `τ` and no target for it to land in.
 
 Downstream theorems
@@ -170,8 +170,7 @@ theorem normal_form_inhabited_of_action
 
     Per AGENTS.md §3b-tax this is deliberately **not** an `instance` — a global
     instance would silently discharge every `[HeckeAnyonicSubstrate R q]`
-    hypothesis in the tree. Same disposition as
-    `KazhdanLusztigClassicalLimit.canonical`. -/
+    hypothesis in the tree. -/
 -- Ref: [leitner2026] conj:hecke-anyonic-aether (counter-model, not a witness)
 def zeroQCounterModel : HeckeAnyonicSubstrate ℤ 0 where
   NormalForm := ℤ
@@ -207,16 +206,15 @@ it needs `NormalForm` and `braidAction` to be **caller-supplied parameters**, th
 shape `DimMasterPentagon` was rebuilt into (PR #6671, mass-theory/dim-master-pentagon),
 where a `∀` about caller data can fail.
 
-That is a class-arity change reaching `KazhdanLusztigClassicalLimit` and
-`RootOfUnityMTCTruncation`, both of which
-take `[HeckeAnyonicSubstrate R q]` and read `H.NormalForm`. It is left to the
+That is a class-arity change reaching `RootOfUnityMTCTruncation`, which
+takes `[HeckeAnyonicSubstrate R q]` and reads `H.NormalForm`. It is left to the
 author rather than taken here. Tracked as bean `qou-9yt9`. -/
 
 /-! **No canonical instance is provided — `conj:hecke-anyonic-aether` is open.**
 Per AGENTS.md §3b-tax, an unproved primary conjecture is represented by a
 content-bearing class with **no** instance (the open state); a genuine instance
 over a real Hecke `NormalForm` arrives once the substrate realisation is
-established. Downstream conditional theorems in `KazhdanLusztigClassicalLimit`
+established. Downstream conditional theorems
 take `[HeckeAnyonicSubstrate R q]` as an explicit hypothesis. -/
 
 end HeckeAnyonicSubstrate

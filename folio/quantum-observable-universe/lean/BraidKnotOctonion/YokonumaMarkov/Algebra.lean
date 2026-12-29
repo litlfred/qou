@@ -204,19 +204,37 @@ theorem g_eq_zero {S : Set ℕ} {i : ℕ} (hi : i + 1 ∉ S) : g P S i = 0 :=
 
 theorem isFamily (S : Set ℕ) : IsFamily P S (t P S) (g P S) where
   pow i hi := by
-    simpa only [map_pow, map_one] using RingQuot.mkAlgHom_rel R (Rel.pow (P := P) i hi)
+    have h := RingQuot.mkAlgHom_rel R (Rel.pow (P := P) i hi)
+    simp only [map_pow, map_one] at h
+    exact h
   tt i hi j hj := by
-    simpa only [map_mul] using RingQuot.mkAlgHom_rel R (Rel.tt (P := P) i j hi hj)
-  tg i hi := by simpa only [map_mul] using RingQuot.mkAlgHom_rel R (Rel.tg (P := P) i hi)
-  tg' i hi := by simpa only [map_mul] using RingQuot.mkAlgHom_rel R (Rel.tg' (P := P) i hi)
+    have h := RingQuot.mkAlgHom_rel R (Rel.tt (P := P) i j hi hj)
+    simp only [map_mul] at h
+    exact h
+  tg i hi := by
+    have h := RingQuot.mkAlgHom_rel R (Rel.tg (P := P) i hi)
+    simp only [map_mul] at h
+    exact h
+  tg' i hi := by
+    have h := RingQuot.mkAlgHom_rel R (Rel.tg' (P := P) i hi)
+    simp only [map_mul] at h
+    exact h
   far i hi j hj h1 h2 := by
-    simpa only [map_mul] using RingQuot.mkAlgHom_rel R (Rel.far (P := P) i j hi hj h1 h2)
+    have h := RingQuot.mkAlgHom_rel R (Rel.far (P := P) i j hi hj h1 h2)
+    simp only [map_mul] at h
+    exact h
   quad i hi := by
-    simpa only [map_mul, map_add, map_smul, map_one, map_avg] using
-      RingQuot.mkAlgHom_rel R (Rel.quad (P := P) i hi)
-  braid i hi := by simpa only [map_mul] using RingQuot.mkAlgHom_rel R (Rel.braid (P := P) i hi)
+    have h := RingQuot.mkAlgHom_rel R (Rel.quad (P := P) i hi)
+    simp only [map_mul, map_add, map_smul, map_one, map_avg] at h
+    exact h
+  braid i hi := by
+    have h := RingQuot.mkAlgHom_rel R (Rel.braid (P := P) i hi)
+    simp only [map_mul] at h
+    exact h
   comm i j h hj := by
-    simpa only [map_mul] using RingQuot.mkAlgHom_rel R (Rel.comm (P := P) i j h hj)
+    have h := RingQuot.mkAlgHom_rel R (Rel.comm (P := P) i j h hj)
+    simp only [map_mul] at h
+    exact h
 
 variable {P}
 

@@ -8,6 +8,9 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Data.Matrix.Mul
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The one-object Tannaka coend, and its coproduct as a theorem
 
@@ -172,7 +175,8 @@ omit [DecidableEq n] in
 theorem coendMat_intertwines : Intertwines D (coendMat D) := by
   intro f w w'
   have h := RingQuot.mkAlgHom_rel R (CoendRel.intertwine (D := D) f w w')
-  simpa [map_sum, map_smul, map_tpow, coendMk, coendMat, uMat] using h
+  simp only [map_sum, map_smul, map_tpow] at h
+  exact h
 
 variable {D}
 
@@ -210,7 +214,8 @@ omit [DecidableEq n] in
 theorem pointMatrix_intertwines (φ : Coend D →ₐ[R] B) : Intertwines D (pointMatrix φ) := by
   intro f w w'
   have h := congrArg φ (coendMat_intertwines D f w w')
-  simpa [map_sum, map_smul, map_tpow, pointMatrix] using h
+  simp only [map_sum, map_smul, map_tpow] at h
+  exact h
 
 variable (D B)
 
@@ -250,7 +255,7 @@ def coendCounit : Coend D →ₐ[R] R :=
   simp [coendCounit]
 
 theorem coendComul_coassoc :
-    (Algebra.TensorProduct.assoc R R (Coend D) (Coend D) (Coend D)).toAlgHom.comp
+    (Algebra.TensorProduct.assoc R R R (Coend D) (Coend D) (Coend D)).toAlgHom.comp
       ((Algebra.TensorProduct.map (coendComul D) (.id R _)).comp (coendComul D))
       = (Algebra.TensorProduct.map (.id R _) (coendComul D)).comp (coendComul D) := by
   apply point_ext

@@ -48,11 +48,11 @@ lemma turn_near_crit [FiniteDimensional ℝ V] (hv0 : ∀ t, v t ≠ 0) (hu : �
   have hde : ContinuousOn (deriv e) U := he.continuousOn_deriv_of_isOpen hU le_rfl
   have hdh : ContinuousOn (deriv h) U := hh.continuousOn_deriv_of_isOpen hU le_rfl
   have hd : ∀ t ∈ U, HasDerivAt h (deriv h t) t ∧ HasDerivAt e (deriv e t) t := fun t ht =>
-    ⟨((hh.differentiableOn le_rfl).differentiableAt (hU.mem_nhds ht)).hasDerivAt,
-      ((he.differentiableOn le_rfl).differentiableAt (hU.mem_nhds ht)).hasDerivAt⟩
+    ⟨((hh.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds ht)).hasDerivAt,
+      ((he.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds ht)).hasDerivAt⟩
   have hdc : deriv h c ≠ 0 := by
     have h1 : HasDerivAt h (deriv (fun t => ‖w t‖⁻¹) c * ⟪u, v c⟫ + ‖w c‖⁻¹ * ⟪u, deriv v c⟫) c :=
-      ((hnw.differentiableOn le_rfl).differentiableAt (hU.mem_nhds hcU)).hasDerivAt.mul
+      ((hnw.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds hcU)).hasDerivAt.mul
         (hasDerivAt_height hv u c)
     rw [h1.deriv, hc, mul_zero, zero_add]
     exact mul_ne_zero (inv_ne_zero (norm_ne_zero_iff.2 hcU)) (hm c hc)

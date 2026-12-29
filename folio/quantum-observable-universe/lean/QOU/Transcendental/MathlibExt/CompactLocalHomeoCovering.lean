@@ -1,4 +1,4 @@
-import Mathlib.Topology.Covering
+import Mathlib.Topology.Covering.Basic
 
 /-!
 # A local homeomorphism from a compact space to a Hausdorff space is a covering map

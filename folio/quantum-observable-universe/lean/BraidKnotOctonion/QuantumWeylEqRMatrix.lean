@@ -304,7 +304,7 @@ theorem weylOp_eq_braid (hq : q * qi = 1) (hu : ∀ n, IsUnit (qintOf q qi (n + 
     fun n v => (LinearMap.congr_fun
       (commute_weylOp _ (rowsF_comm hq).1 (rowsF_comm hq).2 N n).eq v).symm
   have hk : ∀ k : ℕ, q ^ k * qi ^ k = 1 := fun k => by rw [← mul_pow, hq, one_pow]
-  have hun : ∀ k : ℕ, IsUnit (q ^ k) := fun k => isUnit_of_mul_eq_one _ _ (hk k)
+  have hun : ∀ k : ℕ, IsUnit (q ^ k) := fun k => IsUnit.of_mul_eq_one (a := _) _ (hk k)
   intro m
   induction m with
   | zero =>

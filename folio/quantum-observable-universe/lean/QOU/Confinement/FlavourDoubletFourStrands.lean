@@ -151,10 +151,7 @@ theorem ent_mul (X Y : Module.End R (n → R)) (i j : n) :
 theorem trace_eq_sum (X : Module.End R (n → R)) : LinearMap.trace R _ X = ∑ i, ent X i i := by
   rw [LinearMap.trace_eq_matrix_trace R (Pi.basisFun R n), LinearMap.toMatrix_eq_toMatrix']
   change ∑ i, LinearMap.toMatrix' X i i = _
-  refine Finset.sum_congr rfl fun i _ => ?_
-  have hs : (fun j' => if j' = i then (1 : R) else 0) = Pi.single i 1 := by
-    funext j; simp [Pi.single_apply]
-  rw [LinearMap.toMatrix'_apply, ent, hs]
+  exact Finset.sum_congr rfl fun i _ => LinearMap.toMatrix'_apply X i i
 
 /-- The trace of an operator on `Fin n → R`. -/
 noncomputable def trace {n : ℕ} (X : Module.End R (Fin n → R)) : R :=
@@ -437,11 +434,41 @@ theorem J4_sl2_e :
       = (2 * (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) * Ring.inverse (q ^ 4 + q ^ 2 + 1) ^ 2) • eJ q := by
   unfold hJ; rw [eJ_eq hq hn hD, fJ_eq hq hn hD]; mat3
 
-set_option maxHeartbeats 2000000 in
+/-- `fJ` squares to zero. -/
+theorem fJ_mul_fJ : fJ q * fJ q = 0 := by
+  have h : fJ q * fJ q = Jb q * s3 q * (Ja q * Jb q) * s3 q * Ja q := by
+    unfold fJ; simp only [mul_assoc]
+  rw [h, Ja_Jb hq hn hD]; simp
+
+/-- `fJ eJ fJ` is a multiple of `fJ`. -/
+theorem fJ_mul_eJ_mul_fJ :
+    fJ q * eJ q * fJ q
+      = ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) * Ring.inverse (q ^ 4 + q ^ 2 + 1) ^ 2) • fJ q := by
+  have key : kop ![![q * (q ^ 4 + 1), -(q ^ 4 + 1) ^ 2 * Ring.inverse q, 0],
+        ![q ^ 3, -(q * (q ^ 4 + 1)), 0], ![0, 0, 0]] *
+      kop ![![1, 1, 0], ![-1, -1, 0], ![0, 0, 0]] *
+      kop ![![q * (q ^ 4 + 1), -(q ^ 4 + 1) ^ 2 * Ring.inverse q, 0],
+        ![q ^ 3, -(q * (q ^ 4 + 1)), 0], ![0, 0, 0]] =
+      (Ring.inverse q * (q ^ 4 + q ^ 2 + 1) ^ 2) •
+        (kop ![![q * (q ^ 4 + 1), -(q ^ 4 + 1) ^ 2 * Ring.inverse q, 0],
+          ![q ^ 3, -(q * (q ^ 4 + 1)), 0], ![0, 0, 0]] : Module.End K (Fin 3 → K)) := by
+    clear hn hD; mat3
+  rw [eJ_eq hq hn hD, fJ_eq hq hn hD]
+  simp only [smul_mul_assoc, mul_smul_comm, smul_smul, key]
+  congr 1
+  have h1 := Ring.mul_inverse_cancel _ hq
+  have h2 := Ring.mul_inverse_cancel _ hD
+  grind
+
 theorem J4_sl2_f :
     hJ q * fJ q - fJ q * hJ q
       = (-(2 * (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) * Ring.inverse (q ^ 4 + q ^ 2 + 1) ^ 2)) • fJ q := by
-  unfold hJ; rw [eJ_eq hq hn hD, fJ_eq hq hn hD]; mat3
+  have h : hJ q * fJ q - fJ q * hJ q =
+      eJ q * (fJ q * fJ q) - (2 : K) • (fJ q * eJ q * fJ q) + fJ q * fJ q * eJ q := by
+    unfold hJ; rw [two_smul]; simp only [sub_mul, mul_sub, mul_assoc]; abel
+  rw [h, fJ_mul_fJ hq hn hD, fJ_mul_eJ_mul_fJ hq hn hD, mul_zero, zero_mul, zero_sub, add_zero,
+    smul_smul, ← neg_smul]
+  congr 1; ring
 
 /-- The `J₄` pair is supported on the left line. -/
 theorem J4_left_only : eJ q * PR = 0 ∧ PR * eJ q = 0 ∧ fJ q * PR = 0 ∧ PR * fJ q = 0 := by

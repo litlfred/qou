@@ -467,8 +467,8 @@ Over **every** `[CommRing A]` with `hI : DividedPowers I` and `v ∈ I`, the mom
 satisfy `F_M' = F_κ' · F_M` (`DividedPowers.moment_cumulant_ode`). -/
 theorem garoufalidisMomentSeq_moment_cumulant_ode {A : Type*} [CommRing A] {I : Ideal A}
     (hI : DividedPowers I) {v : A} (hv : v ∈ I) (κ : ℕ → A) :
-    PowerSeries.derivative A (DividedPowers.dpSeries hI (garoufalidisMomentSeq κ) v) =
-      PowerSeries.derivative A (DividedPowers.dpSeries hI κ v) *
+    PowerSeries.derivative (DividedPowers.dpSeries hI (garoufalidisMomentSeq κ) v) =
+      PowerSeries.derivative (DividedPowers.dpSeries hI κ v) *
         DividedPowers.dpSeries hI (garoufalidisMomentSeq κ) v := by
   refine DividedPowers.moment_cumulant_ode hI hv (garoufalidisMomentSeq κ) κ fun n => ?_
   rw [garoufalidisMomentSeq, DividedPowers.binConv,

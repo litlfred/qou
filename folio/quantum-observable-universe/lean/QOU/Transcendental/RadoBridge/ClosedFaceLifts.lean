@@ -80,11 +80,11 @@ theorem exists_closedFaceLifts (G : Type*) (M : Type*) [Group G] [MulAction G M]
       Subtype.val_injective.extend_apply _ _ p
     have hFpc : ContinuousOn Fp (punctured t) := by
       rw [continuousOn_iff_continuous_restrict]
-      have : (punctured t).restrict Fp = fun p => (Fr p).1 := funext hFp
+      have : (punctured t).domRestrict Fp = fun p => (Fr p).1 := funext hFp
       rw [this]; exact continuous_subtype_val.comp Fr.continuous
     have hfc : ContinuousOn f (simplex t) := by
       rw [continuousOn_iff_continuous_restrict]
-      have : (simplex t).restrict f = fun p => T.homeo (Set.inclusion (hsub t ht) p) :=
+      have : (simplex t).domRestrict f = fun p => T.homeo (Set.inclusion (hsub t ht) p) :=
         funext fun p => hf_apply (Set.inclusion (hsub t ht) p)
       rw [this]; exact T.homeo.continuous.comp (continuous_inclusion _)
     have hFpf : ∀ p ∈ punctured t, Quotient.mk _ (Fp p) = f p := by

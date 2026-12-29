@@ -103,6 +103,7 @@ def superWt : Fin 2 → Wt := ![0, ((1, 0), 0)]
 /-- The object with one even and one odd basis vector. -/
 noncomputable abbrev superObj (R : Type u) [CommRing R] : CartanCat R (-1) := mkBasisObj (-1) superWt
 
+set_option backward.isDefEq.respectTransparency false in
 theorem superBraid (R : Type u) [CommRing R] (i j : Fin 2) :
     endMap (fibreFunctorC R (-1)) (superObj R) (β_ (superObj R) (superObj R)).hom (TensorProduct.tmul R (eb i) (eb j)) =
       (if i = 1 ∧ j = 1 then (-1 : R) else 1) • TensorProduct.tmul R (eb j) (eb i) := by

@@ -44,7 +44,7 @@ theorem mass_deriv {C C' : ℝ → Fin n → Fin n → ℝ} (h : ∀ t, Unital (
       (Real.continuous_exp.comp (continuous_quad _).neg)
   have key := (hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := orthant n) (F := fun t s => Real.exp (-quad (C t) s))
     (F' := fun t s => -(∑ i, ∑ j, C' t i j * (s i * s j)) * Real.exp (-quad (C t) s)) (x₀ := t₀)
-    (bound := fun s => (n * (n * B)) * major n s) one_pos
+    (s := Metric.ball t₀ 1) (bound := fun s => (n * (n * B)) * major n s) (Metric.ball_mem_nhds t₀ one_pos)
     (Eventually.of_forall fun t => (Real.continuous_exp.comp (continuous_quad _).neg).aestronglyMeasurable)
     (integrable_mass (h t₀)) (cq t₀).aestronglyMeasurable ?_ ((integrable_major n).const_mul _) ?_).2
   · refine key.congr_deriv ?_

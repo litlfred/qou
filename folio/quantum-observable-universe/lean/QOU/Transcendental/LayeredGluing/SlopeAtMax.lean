@@ -128,7 +128,7 @@ theorem slope_nonpos {m : ℕ} {σ : Equiv.Perm (Fin m)} {w : Fin m → Bool} {P
         exact mul_nonneg (le_of_lt ht) (by linarith)
   have hF := HasDerivWithinAt.fun_sum fun i (_ : i ∈ Finset.univ) => hd i
   rw [Finset.sum_add_distrib, sum_layerSlope] at hF
-  rw [hasDerivWithinAt_iff_tendsto_slope, Ici_diff_left] at hF
+  rw [hasDerivWithinAt_iff_tendsto_slope, Ici_sdiff_left] at hF
   refine le_of_tendsto hF ?_
   filter_upwards [hn, self_mem_nhdsWithin] with t ht h0
   have := hW.le _ ht fun i hi => by

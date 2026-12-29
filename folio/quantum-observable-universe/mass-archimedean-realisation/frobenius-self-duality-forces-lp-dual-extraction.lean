@@ -291,7 +291,7 @@ theorem frobenius_lp_dual_extraction (t : A →ₗ[ℝ] ℝ)
       (eq_iff_complementary_slackness t Θ a b n u₀ _ _ (fun i => hw _) (fun j => hw _)
         hΘ hy).1 hopt⟩
   have := hpert (Sum.elim β 0) y (by simpa using hy)
-    (fun k => k.rec (fun i => by simpa using hβ i) (fun j => by simpa using hb j))
+    (fun k => k.rec (fun i => by simpa [constraints] using hβ i) (fun j => by simpa [constraints] using hb j))
   simpa [Fintype.sum_sum_type] using this
 
 /-- **The strong-duality hypothesis is exactly dual feasibility.** A feasible

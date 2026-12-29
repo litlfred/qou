@@ -27,6 +27,8 @@ namespace MathlibExt.FreeLie
 open TensorProduct
 open MathlibExt.Polylog.Symbol (shuffles)
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 variable {R X : Type*} [CommRing R]
 
 /-- The product of the letters of a word. -/
@@ -43,7 +45,7 @@ theorem word_append (u v : List X) : word R (u ++ v) = word R u * word R v := by
 
 /-- The coefficient of a word. -/
 noncomputable def coeff (w : List X) : FreeAlgebra R X →ₗ[R] R :=
-  Finsupp.lapply (FreeMonoid.ofList w) ∘ₗ
+  Finsupp.lapply (FreeMonoid.ofList w) ∘ₗ (MonoidAlgebra.coeffLinearEquiv R).toLinearMap ∘ₗ
     (FreeAlgebra.equivMonoidAlgebraFreeMonoid (R := R) (X := X)).toLinearMap
 
 theorem equiv_word (v : List X) :
@@ -58,7 +60,7 @@ theorem equiv_word (v : List X) :
 
 theorem coeff_word [DecidableEq X] (w v : List X) :
     coeff w (word R v) = if v = w then 1 else 0 := by
-  change (FreeAlgebra.equivMonoidAlgebraFreeMonoid (word R v) : MonoidAlgebra R (FreeMonoid X))
+  change (FreeAlgebra.equivMonoidAlgebraFreeMonoid (word R v) : MonoidAlgebra R (FreeMonoid X)).coeff
     (FreeMonoid.ofList w) = _
   rw [equiv_word, MonoidAlgebra.of_apply]
   split_ifs with h
@@ -68,7 +70,7 @@ theorem coeff_word [DecidableEq X] (w v : List X) :
 /-- Two polynomials with the same coefficients are equal. -/
 theorem ext_coeff {p q : FreeAlgebra R X} (h : ∀ w, coeff w p = coeff w q) : p = q := by
   apply (FreeAlgebra.equivMonoidAlgebraFreeMonoid (R := R) (X := X)).injective
-  exact Finsupp.ext fun w => h (FreeMonoid.toList w)
+  exact MonoidAlgebra.ext (Finsupp.ext fun w => h (FreeMonoid.toList w))
 
 theorem mem_span_word (x : FreeAlgebra R X) :
     x ∈ Submodule.span R (Set.range (word R (X := X))) := by

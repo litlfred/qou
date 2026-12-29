@@ -48,18 +48,15 @@ theorem steps_tau {z τ c : ℂ} {A B : ι → ℂ} (h : GenericLine A B τ c) :
     (b := fun i => e (c + j + s * (τ - 1) + B i)) (g := fun n => integrand z A B τ (c + j + s * (τ - 1) + n * τ))
     (fun i => ?_) (fun i => ?_) (fun i n => ?_) (fun n => ?_) n
   · simpa using this
-  · simp only
-    rw [show c + j + s * (τ - 1) + A i = c + A i + s * (τ - 1) + j by ring, e_add_nat]
+  · rw [show c + j + s * (τ - 1) + A i = c + A i + s * (τ - 1) + j by ring, e_add_nat]
     exact (norm_e_mono (him _)).trans ((le_add_of_nonneg_right (norm_nonneg _)).trans (hWA i))
-  · simp only
-    rw [show c + j + s * (τ - 1) + B i = c + B i + s * (τ - 1) + j by ring, e_add_nat]
+  · rw [show c + j + s * (τ - 1) + B i = c + B i + s * (τ - 1) + j by ring, e_add_nat]
     exact (norm_e_mono (him _)).trans ((le_add_of_nonneg_left (norm_nonneg _)).trans (hWA i))
   · rw [← e_nat_mul, ← e_add, show c + j + s * (τ - 1) + B i + n * τ = c + j + s * (τ - 1) + n * τ + B i by ring, hrep]
     exact (h0' i).trans (hε' i _)
   · have hl : ∀ x, latLevel τ (c + j + s * (τ - 1) + n * τ + x) = latLevel τ (c + x) + j + n := fun x => by
       rw [show c + j + s * (τ - 1) + n * τ + x = (c + x) + s * (τ - 1) + j + n * τ by ring, latLevel_add, latLevel_nat_mul, latLevel_tau hi, latLevel_add,
         latLevel_line hi, latLevel_nat]; ring
-    simp only
     rw [show c + j + s * (τ - 1) + ((n + 1 : ℕ) : ℂ) * τ = c + j + s * (τ - 1) + n * τ + τ by push_cast; ring,
       integrand_add_tau hi (fun i => by rw [hl]; have := h.left i; positivity)
         (fun i hc => by

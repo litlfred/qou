@@ -14,7 +14,7 @@ is `I(D)` for some divisor `D` (`exists_chartIdeal_eq`).
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
-open IsDedekindDomain Ideal UniqueFactorizationMonoid FractionalIdeal IsLocalization
+open _root_.IsDedekindDomain Ideal UniqueFactorizationMonoid FractionalIdeal IsLocalization
 open scoped nonZeroDivisors
 
 namespace RiemannRoch
@@ -124,7 +124,7 @@ variable (K L : Type*) [Field K] [Field L] [Algebra A K] [IsFractionRing A K] [A
   [IsFractionRing B L] [Algebra K L] [Algebra A L] [IsScalarTower A B L] [IsScalarTower A K L]
 
 theorem extended_coeIdeal (p : Ideal A) :
-    extendedHomₐ A K L B (p : FractionalIdeal A⁰ K) = (p.map (algebraMap A B) : FractionalIdeal B⁰ L) := by
+    extendedHom L B (p : FractionalIdeal A⁰ K) = (p.map (algebraMap A B) : FractionalIdeal B⁰ L) := by
   apply coeToSubmodule_injective
   change ((extended L _ (p : FractionalIdeal A⁰ K) : FractionalIdeal B⁰ L) : Submodule B L) =
     ((p.map (algebraMap A B) : FractionalIdeal B⁰ L) : Submodule B L)
@@ -142,27 +142,31 @@ theorem extended_coeIdeal (p : Ideal A) :
     exact ⟨algebraMap A K a, ⟨a, ha, rfl⟩, by rw [IsLocalization.map_eq]⟩
 
 theorem primesOver_toFinset (v : HeightOneSpectrum A) :
-    (v.asIdeal.primesOver B).toFinset = primesOverFinset v.asIdeal B := by
+    (v.asIdeal.primesOver B).toFinset = IsDedekindDomain.primesOverFinset v.asIdeal B := by
   haveI := v.isMaximal
   ext P
-  rw [Set.mem_toFinset, ← coe_primesOverFinset v.ne_bot B, Finset.mem_coe]
+  rw [Set.mem_toFinset, ← IsDedekindDomain.coe_primesOverFinset v.ne_bot B, Finset.mem_coe]
 
 theorem extended_prime (v : HeightOneSpectrum A) :
-    extendedHomₐ A K L B (v.asIdeal : FractionalIdeal A⁰ K) =
-      ∏ P ∈ (primesOverFinset v.asIdeal B).attach,
-        ((P.1 : FractionalIdeal B⁰ L) ^ ramificationIdx (algebraMap A B) v.asIdeal P.1) := by
+    extendedHom L B (v.asIdeal : FractionalIdeal A⁰ K) =
+      ∏ P ∈ (IsDedekindDomain.primesOverFinset v.asIdeal B).attach,
+        ((P.1 : FractionalIdeal B⁰ L) ^ ramificationIdx' v.asIdeal P.1) := by
   haveI := v.isMaximal
   haveI : Algebra.IsIntegral A B := Algebra.IsIntegral.of_finite A B
   rw [extended_coeIdeal, Ideal.map_algebraMap_eq_finset_prod_pow v.ne_bot, primesOver_toFinset,
-    ← Finset.prod_attach (primesOverFinset v.asIdeal B)]
-  generalize (primesOverFinset v.asIdeal B).attach = s
+    ← Finset.prod_attach (IsDedekindDomain.primesOverFinset v.asIdeal B)]
+  generalize (IsDedekindDomain.primesOverFinset v.asIdeal B).attach = s
   induction s using Finset.cons_induction with
   | empty => rw [Finset.prod_empty, Finset.prod_empty, Ideal.one_eq_top, coeIdeal_top]
-  | cons a s ha ih => rw [Finset.prod_cons, Finset.prod_cons, coeIdeal_mul, ih, coeIdeal_pow]
+  | cons a s ha ih =>
+    haveI := (mem_primesOver v a).1
+    haveI := (mem_primesOver v a).2
+    rw [Finset.prod_cons, Finset.prod_cons, coeIdeal_mul, ih, coeIdeal_pow,
+      ramificationIdx'_eq_ramificationIdx _ _ v.ne_bot]
 
 /-- **The ideal of the conorm.** `I(D) B = I(conorm D)`. -/
 theorem extended_chartIdeal (D : HeightOneSpectrum A →₀ ℤ) :
-    extendedHomₐ A K L B (chartIdeal (K := K) D) = chartIdeal (K := L) (conorm (B := B) D) := by
+    extendedHom L B (chartIdeal (K := K) D) = chartIdeal (K := L) (conorm (B := B) D) := by
   induction D using Finsupp.induction_linear with
   | zero => rw [conorm_zero, chartIdeal_zero, chartIdeal_zero, map_one]
   | add D D' h h' => rw [chartIdeal_add, map_mul, h, h', conorm_add, chartIdeal_add]

@@ -371,7 +371,7 @@ theorem pair_partition_fourth_moment_commRing
       (n : R) - 1 := by
     intro a
     have hcard : (Finset.univ.filter (fun x : Fin n => x ≠ a)).card + 1 = n := by
-      have := Finset.filter_card_add_filter_neg_card_eq_card (s := Finset.univ) (p := fun x : Fin n => x ≠ a)
+      have := Finset.card_filter_add_card_filter_not (s := Finset.univ) (p := fun x : Fin n => x ≠ a)
       simp only [not_not, Finset.filter_eq', Finset.mem_univ, ↓reduceIte, Finset.card_singleton,
         Finset.card_univ, Fintype.card_fin] at this
       exact this

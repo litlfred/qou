@@ -222,8 +222,8 @@ structure Homog (n : ℕ) (f : (Fin N → ℕ) → R) : Prop extends Alt f where
 /-- A finite set of `m` naturals has sum at least `0 + 1 + ⋯ + (m-1)`. -/
 theorem sum_range_card_le (S : Finset ℕ) : ∑ i ∈ range S.card, i ≤ ∑ x ∈ S, x := by
   induction S using Finset.induction_on_max with
-  | h0 => simp
-  | step a S ha ih =>
+  | empty => simp
+  | insert a S ha ih =>
     have h : a ∉ S := fun h => lt_irrefl _ (ha a h)
     rw [card_insert_of_notMem h, sum_range_succ, sum_insert h]
     have h1 : S.card ≤ a := by
@@ -251,7 +251,7 @@ theorem sum_ge_of_notMem (S : Finset ℕ) (r : ℕ) (hr : r ∉ S) (hrS : r ≤ 
     simp only [c]
     split_ifs <;> omega
   have h3 : S.card ≤ r + (S.filter fun x => r < x).card := by
-    rw [← filter_card_add_filter_neg_card_eq_card (s := S) (fun x => r < x), add_comm]
+    rw [← card_filter_add_card_filter_not (s := S) (fun x => r < x), add_comm]
     refine Nat.add_le_add_right ?_ _
     calc _ ≤ (range r).card := card_le_card fun x hx => ?_
       _ = r := card_range r

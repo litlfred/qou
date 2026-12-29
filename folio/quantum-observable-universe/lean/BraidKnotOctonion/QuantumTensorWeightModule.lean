@@ -390,7 +390,7 @@ theorem tens_E (q : Aˣ) (n : ℕ) (i : Fin r) :
   induction n with
   | zero =>
     refine LinearMap.ext fun v => funext fun a => ?_
-    rw [raiseEnd, endOf_apply]
+    refine Eq.trans ?_ (endOf_apply (raiseOp (q : A) ((q⁻¹ : Aˣ) : A) i.castSucc i.succ) v a).symm
     simp only [raiseOp, siteOp, Finset.univ_eq_empty, Finset.sum_empty]
     change (0 : A) = _
     exact (Finset.sum_eq_zero fun b _ => zero_mul _).symm
@@ -410,7 +410,8 @@ theorem lowerEnd_snoc {d n : ℕ} (q qi : A) (i j : Fin d) (v : (Fin (n + 1) →
     lowerEnd q qi (n + 1) i j v (Fin.snoc a x)
       = kap q qi i j x * lowerEnd q qi n i j (slice v x) a
         + (if x = i then slice v j a else 0) := by
-  simp only [lowerEnd, endOf_apply]
+  refine (endOf_apply (lowerOp q qi i j) v _).trans (Eq.trans ?_
+    (congrArg (fun z => kap q qi i j x * z + _) (endOf_apply (lowerOp q qi i j) (slice v x) a).symm))
   rw [sum_snoc]
   simp only [lowerOp, siteOp_succ_apply, Fin.init_snoc, Fin.snoc_last, add_mul,
     Finset.sum_add_distrib]
@@ -439,10 +440,11 @@ theorem tens_F (q : Aˣ) (n : ℕ) (i : Fin r) :
   induction n with
   | zero =>
     refine LinearMap.ext fun v => funext fun a => ?_
-    rw [LinearMap.smul_apply, Module.End.mul_apply, lowerEnd, Pi.smul_apply, endOf_apply]
+    refine Eq.trans ?_ (congrArg ((q : A) * ·)
+      (endOf_apply (lowerOp (q : A) ((q⁻¹ : Aˣ) : A) i.castSucc i.succ) ((tens r q 0).Kz i (-1) v) a)).symm
     simp only [lowerOp, siteOp, Finset.univ_eq_empty, Finset.sum_empty]
     change (0 : A) = _
-    rw [Finset.sum_eq_zero fun b _ => zero_mul _, smul_zero]
+    rw [Finset.sum_eq_zero fun b _ => zero_mul _, mul_zero]
   | succ n ih =>
     refine snoc_ext fun w f b x => ?_
     have hsl : ∀ y, slice ((tens r q (n + 1)).Kz i (-1) (snocEquiv A (r + 1) n (w ⊗ₜ f))) y

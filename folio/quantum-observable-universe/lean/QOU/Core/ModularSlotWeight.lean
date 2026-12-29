@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Ring.Defs
 import Mathlib.Tactic.LinearCombination
 import QOU.Core.OneHandedVertexRate
+import Mathlib.Tactic.Ring
 
 /-!
 # The modular eigenvalue of one winding: weight relations (ring-first, no instance)

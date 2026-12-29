@@ -55,14 +55,14 @@ theorem ff_angle_sums (r : Fin 8) :
   have m3 := nz _ (tet_im_pos _ he).2
   have h1 : ((tetAngle₁ (eps u₀) + tetAngle₁ (eps u₀) + tetAngle₃ (theta u₀) : ℝ) : Real.Angle) = 0 := by
     have := congrArg (fun w => (Complex.arg w : Real.Angle)) p1
-    simp only at this
+    try simp only at this
     rwa [Complex.arg_mul_coe_angle (mul_ne_zero (nz _ he) (nz _ he)) n3,
       Complex.arg_mul_coe_angle (nz _ he) (nz _ he), Complex.arg_one, Real.Angle.coe_zero,
       ← Real.Angle.coe_add, ← Real.Angle.coe_add] at this
   have h2 : ((tetAngle₁ (theta u₀) + tetAngle₁ (theta u₀) + tetAngle₃ (theta u₀) + tetAngle₃ (eps u₀) : ℝ) :
       Real.Angle) = (Real.pi : ℝ) := by
     have := congrArg (fun w => (Complex.arg w : Real.Angle)) p2
-    simp only at this
+    try simp only at this
     rwa [Complex.arg_mul_coe_angle (mul_ne_zero (mul_ne_zero (nz _ ht) (nz _ ht)) n3) m3,
       Complex.arg_mul_coe_angle (mul_ne_zero (nz _ ht) (nz _ ht)) n3,
       Complex.arg_mul_coe_angle (nz _ ht) (nz _ ht), Complex.arg_neg_one,

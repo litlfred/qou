@@ -21,7 +21,7 @@ theorem hasSum_one_div_sub_cot {y : ℝ} (h0 : 0 < y) (h1 : y < 1) :
     have a : (0 : ℤ) < n := by exact_mod_cast hn' ▸ h0
     have b : n < (1 : ℤ) := by exact_mod_cast hn' ▸ h1
     omega
-  have hs := (Summable_cotTerm hzc).hasSum
+  have hs := (summable_cotTerm hzc).hasSum
   rw [← cot_series_rep' hzc] at hs
   have hterm : ∀ n : ℕ, (1 / ((y : ℂ) - ((n : ℂ) + 1)) + 1 / ((y : ℂ) + ((n : ℂ) + 1))) =
       ((-(2 * y / (((n : ℝ) + 1) ^ 2 - y ^ 2)) : ℝ) : ℂ) := by

@@ -130,7 +130,7 @@ theorem zagierElement_values {R : Type*} [CommRing R] {N : ℕ} (hN : 0 < N) (z 
   have h2 : (T (N : ℤ) - 1 : ℤ[T;T⁻¹]) ≠ 0 := by
     intro h
     have h0 : (T (N : ℤ) : ℤ[T;T⁻¹]) = T 0 := by rw [sub_eq_zero.1 h, T_zero]
-    have := (Finsupp.single_left_inj (one_ne_zero (α := ℤ))).1 h0
+    have := (AddMonoidAlgebra.single_left_inj (one_ne_zero (α := ℤ))).1 h0
     omega
   have h3 : torusJones 2 3 N = T (1 - N) * ∑ n ∈ range N, T (-(n * N : ℤ)) * poc N n := by
     refine mul_left_cancel₀ h2 (h1.trans ?_)

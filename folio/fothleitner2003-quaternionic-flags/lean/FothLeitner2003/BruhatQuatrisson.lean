@@ -74,11 +74,13 @@ def Ad {n : ℕ} (g : Mat K n) : Mat K n →ₗ[K] Mat K n where
 lemma Ad_mul {n : ℕ} (g h : Mat K n) : Ad (g * h) = Ad g ∘ₗ Ad h := by
   ext1 X; simp [Ad, mul_assoc]
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-- The Schouten bracket on `⋀ 𝔤𝔩_n(ℍ)`. -/
 noncomputable def sch (n : ℕ) :
     ExteriorAlgebra K (Mat K n) →ₗ[K] ExteriorAlgebra K (Mat K n) →ₗ[K]
       ExteriorAlgebra K (Mat K n) :=
-  SchoutenLie.schouten (Module.Free.chooseBasis K (Mat K n))
+  SchoutenLie.schouten (K := K) (L := Mat K n) (Module.Free.chooseBasis K (Mat K n))
 
 /-- `κ(g)`, right-translated to the identity. -/
 noncomputable def kappaR {n : ℕ} (g : Mat K n) : ExteriorAlgebra K (Mat K n) :=
