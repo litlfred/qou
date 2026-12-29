@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-sm-bond-from-colour",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sm-bond-from-colour",
+  "kind": "proof",
+  "title": "Proof of the statement on the $q$ of the bond",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sm-bond-from-colour",
+    "papers/quantum-observable-universe/blocks/prop-sm-isospin-from-strands"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BondFromColour.bond_from_colour",
+  "leanVerified": true,
+  "text": "sm-bond-from-colour-proof.md",
+  "provenance": "authored"
+}

@@ -12,6 +12,8 @@ export default remark({
     "def:nuclear-isospin",
     "prop:sm-isospin-from-strands",
     "prop:sm-isospin-from-colour",
+    "prop:sm-bond-from-colour",
+    "prop:sm-term-lists",
     "conj:proton-borromean-assembly",
     "conj:muon-lepton-relation",
     "rem:alpha-decay-gamow-tunneling",
