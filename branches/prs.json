@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T19:24:56Z",
- "generatedBy": "preview-index.yml run 52595786784",
+ "generatedAt": "2026-12-29T19:36:21Z",
+ "generatedBy": "preview-index.yml run 52597805951",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,42 +110,62 @@
  },
  "prs": [
   {
-   "number": 21593,
-   "title": "Pairing staggering from back-scatter and coframe action (results, scope a)",
-   "stage": "ready",
+   "number": 21562,
+   "title": "Recast the N and F tables on the Standard Model axioms; Beyond the Standard Model table and W_R remark",
+   "stage": "draft",
    "labels": [],
-   "head": "bc9277ea6e5500a2dfa186a463116d3bcf3589b5",
-   "branch": "claude/project-thread-v5ngsy",
-   "updatedAt": "2026-12-29T19:24:15Z",
-   "createdAt": "2026-12-29T19:07:53Z",
+   "head": "d619f541f3587aed43bee5a42a4c7f0003799b2b",
+   "branch": "claude/recast-fn-tables-2026-12-29",
+   "updatedAt": "2026-12-29T19:35:55Z",
+   "createdAt": "2026-12-29T17:07:19Z",
    "author": "litlfred",
    "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuXTWsFp8iPtA6M7vUMsxkhQ"
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPet9v896x9YmtucErs"
    }
   },
   {
-   "number": 21581,
-   "title": "Lamb real-state moment K evaluated exactly (qou-l5re)",
+   "number": 21587,
+   "title": "audit(beta-em): inventory and bound EM/radiative corrections to free-neutron beta decay",
+   "stage": "ready",
+   "labels": [],
+   "head": "2ec621dd1e8601ef8c02fe9fa21a81cb3a9f9894",
+   "branch": "claude/project-thread-eaxvrq",
+   "updatedAt": "2026-12-29T19:33:50Z",
+   "createdAt": "2026-12-29T18:59:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuXNGbmHHpX3jrgdM3BCQ6xE"
+   }
+  },
+  {
+   "number": 21572,
+   "title": "Three Noether axioms and strands of degree k",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "aac40f538e25398b6b6ad06c1d8d1ab807d8ea16",
-   "branch": "claude/lamb-moment-exact-1798568335",
-   "updatedAt": "2026-12-29T19:20:42Z",
-   "createdAt": "2026-12-29T18:38:39Z",
+   "head": "9320cea9ddbd3f04dc0fd2e4aa07b5a586d2de0b",
+   "branch": "claude/strands-of-degree-k-2026-12-29",
+   "updatedAt": "2026-12-29T19:33:26Z",
+   "createdAt": "2026-12-29T18:10:39Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM21Kn1sLeJwzp2u2jv9s3zE"
+   }
   },
   {
    "number": 21597,
    "title": "Isospin: the bond's q is q-isospin; q-Casimir in the bonds (slope not derived)",
-   "stage": "ready",
-   "labels": [],
-   "head": "9d6a45436f2497f47e82c8e8622a126af9cd8d22",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "201de15c3294c73050b52a8fd1e112fad3e76198",
    "branch": "claude/project-thread-n41bs2",
-   "updatedAt": "2026-12-29T19:20:28Z",
+   "updatedAt": "2026-12-29T19:32:19Z",
    "createdAt": "2026-12-29T19:14:51Z",
    "author": "litlfred",
    "thread": {
@@ -154,18 +174,18 @@
    }
   },
   {
-   "number": 21572,
-   "title": "Three Noether axioms and strands of degree k",
-   "stage": "draft",
+   "number": 21598,
+   "title": "Target 5: one binding model for light and heavy nuclei (probe, negative)",
+   "stage": "ready",
    "labels": [],
-   "head": "23147bd0030693def68f47a8a5f9ff71875dac31",
-   "branch": "claude/strands-of-degree-k-2026-12-29",
-   "updatedAt": "2026-12-29T19:16:35Z",
-   "createdAt": "2026-12-29T18:10:39Z",
+   "head": "b5aee1f6c70ca3cc74f686660debc860cf8bfa76",
+   "branch": "claude/project-thread-7376v6",
+   "updatedAt": "2026-12-29T19:26:42Z",
+   "createdAt": "2026-12-29T19:26:41Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM21Kn1sLeJwzp2u2jv9s3zE"
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu628GiG68GRoZvv4eEzDPhv"
    }
   },
   {
@@ -214,21 +234,6 @@
    }
   },
   {
-   "number": 21587,
-   "title": "audit(beta-em): inventory and bound EM/radiative corrections to free-neutron beta decay",
-   "stage": "ready",
-   "labels": [],
-   "head": "06a89b40d13f891722f52d4ffc80313c499ae5ef",
-   "branch": "claude/project-thread-eaxvrq",
-   "updatedAt": "2026-12-29T19:11:27Z",
-   "createdAt": "2026-12-29T18:59:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuXNGbmHHpX3jrgdM3BCQ6xE"
-   }
-  },
-  {
    "number": 21585,
    "title": "beans: qou-nurv, tick the merged neutrino page fixes",
    "stage": "ready",
@@ -273,21 +278,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuBfUK8mVEsyjuqiK76Ku3oF"
-   }
-  },
-  {
-   "number": 21562,
-   "title": "Recast the N and F tables on the Standard Model axioms; Beyond the Standard Model table and W_R remark",
-   "stage": "draft",
-   "labels": [],
-   "head": "af7b573b661ec4d3f95308c9fd14bce741d8eb73",
-   "branch": "claude/recast-fn-tables-2026-12-29",
-   "updatedAt": "2026-12-29T18:26:45Z",
-   "createdAt": "2026-12-29T17:07:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPet9v896x9YmtucErs"
    }
   },
   {
