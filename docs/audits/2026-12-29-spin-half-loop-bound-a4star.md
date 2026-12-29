@@ -41,15 +41,34 @@ So with walks counted one by one the sizes sum is finite only for `δ_f > 6.61`,
 
 PR #21611 also reports that on 80 small hypercubic lattices the averaged response stays between 0 and one loop; on a ring some single field exceeds one loop.
 
+## 4. The dressed ceiling for spin 1/2, by Monte Carlo
+
+PR #21622 proves `P ≤ X_ν = Σ w_i β_i² ⟨cos ℓ_i⟩_ν` with no sign condition on the weights. For spin 1/2 the weights carry signs, but their signed sum converges (rate 5 against `δ_f`), and **with signed weights `X = Σ w_i β_i²` is exactly the one-loop value**. So "the response stays below one loop" is the statement `X_ν ≤ X`, i.e. `Σ w_i β_i² (1 − ⟨cos ℓ_i⟩_ν) ≥ 0`. For spinless strands every term is `≥ 0`; for spin 1/2 it is a signed sum and is not automatic.
+
+`X_ν` is the background-field response averaged over photons: `X_ν = E_ν[−W''(A)]`, `W = log det D(A)`, `ν ∝ det D(A) μ`. On a finite torus it can be sampled directly (`dressed_mc.py`): Gaussian photon in Feynman gauge with `⟨A A⟩ = t/k̂²`, the strand antiperiodic, `det D` real and positive in every sampled field, `ν` by reweighting, and `P = X_ν − Var_ν(W')`. The background is a plane wave at the lowest momentum of the torus. Values are ratios to the free value `X` on the same torus, `δ_f = 5.165` (the gap of `q₀`), float64, comparison only.
+
+| torus | t | Xhat/X (free photon) | X_ν/X | P/X | samples |
+|---|---|---|---|---|---|
+| 4⁴ | 0.0918 (α = 1/136.8) | 0.9812 ± 0.0004 | 0.9812 | 0.9801 | 60 |
+| 4⁴ | 0.5 | 0.9005 ± 0.0018 | 0.9009 | 0.8972 | 48 |
+| 4⁴ | 2.0 | 0.6587 ± 0.0051 | 0.6626 | 0.6542 | 48 |
+
+In every case `P ≤ X_ν < X`: the photon damps the loops, as for spinless strands, and the signs of the spin-1/2 weights do not undo it. The back-reaction of the strand on the photon (`X_ν` against `Xhat`) is below one percent. This is evidence on a small torus, where `m_s L < 1`, and not a proof; a 6⁴ run was started and is not reported here. The ratio is for the response to one background; on a torus the response to a constant background is not zero (a flat holonomy), and subtracting it changes the numbers by a few percent but not the ordering of `X_ν` and `X`.
+
+At `t = 4π/136.8` the dressing lowers the one-loop value by about 2 percent on these tori. If the same held on the infinite lattice, the spin-1/2 response at `q₀` would lie below `C = 0.443`.
+
+**A caution for the fixed observed gap (qou-afb6).** All of this is at a fixed **bare** gap; the damping is mostly the photon raising the gap. In the continuum, at fixed physical mass, the two-loop vacuum polarisation adds to the one-loop log with the same sign, for spin 1/2 and spin 0 alike (positive two-loop coefficient of the QED β-function). So a one-loop ceiling at a fixed observed gap should be expected to fail at second order, for either spin. Not checked on the lattice.
+
 ## What this does and does not give
 
 - A computed one-loop spin-1/2 number on the same lattice and gap as the spinless one. It is a first-order value, not a bound on the rest.
 - A proof that the sizes ceiling, counted walk by walk, cannot give a finite bound at `q₀` on A₄*.
 - A lower side for spin 1/2 from the literature on hypercubic lattices only.
 - The upper side `dressed_ceiling` of PR #21622, `P ≤ Σ w_i β_i² ⟨cos ℓ_i⟩ ≤ X`, needs no sign of the weights and so applies to spin 1/2 as it is; whether its right side is near one loop for spin 1/2 is the open question.
-- Not: a ceiling for spin 1/2 near one loop, on any lattice. PR #21618 gives the exact error after `n` orders; a bound on it uniform in the volume is still open there.
+- Sampled evidence that the dressed ceiling lies below one loop for spin 1/2 at the gap of `q₀` (section 4).
+- Not: a proved ceiling for spin 1/2 near one loop, on any lattice. PR #21618 gives the exact error after `n` orders; a bound on it uniform in the volume is still open there.
 
 ## Files
 
 - `folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel/SpinorLoopCeiling.lean`: `projector_sandwich`, `projector_backtrack`, `cornerRowSum_bounds`, `five_lt_cornerRowSum`. Checked lean-direct (`-DautoImplicit=false`), standard axioms only; the full build was not run.
-- `computations/probes/spin_half_loop_bound/polarisation.py`, `corner_walks.py`.
+- `computations/probes/spin_half_loop_bound/polarisation.py`, `corner_walks.py`, `dressed_mc.py` (`python3 dressed_mc.py L delta_f t samples seed`).
