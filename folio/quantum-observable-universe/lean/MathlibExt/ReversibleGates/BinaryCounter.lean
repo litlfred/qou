@@ -54,13 +54,13 @@ theorem count_length (l : List α) (m : ℕ) : (count l m).length = 2 * m * l.le
   | cons a l ih => rw [count, List.flatMap_cons, List.length_append, inc_length, ← count, ih, List.length_cons]; ring
 
 omit [DecidableEq α] in
-theorem cw_ne_digit (a : α) (i j : ℕ) : cw a i ≠ digit j := by cases i <;> exact fun h => Wire.noConfusion h
+theorem cw_ne_digit (a : α) (i j : ℕ) : cw a i ≠ digit j := by cases i <;> intro h <;> cases h
 omit [DecidableEq α] in
-theorem cw_ne_one (a : α) (i : ℕ) : cw a i ≠ one := by cases i <;> exact fun h => Wire.noConfusion h
+theorem cw_ne_one (a : α) (i : ℕ) : cw a i ≠ one := by cases i <;> intro h <;> cases h
 omit [DecidableEq α] in
 theorem cw_ne_carry (a : α) (i : ℕ) : cw a i ≠ carry a i := by
   cases i with
-  | zero => exact fun h => Wire.noConfusion h
+  | zero => exact fun h => (by cases h)
   | succ i => exact fun h => by injection h with _ h; exact absurd h (Nat.ne_of_lt (Nat.lt_succ_self i))
 
 /-- Every gate of the counter is a Toffoli gate: two controls, and a target that is not one of them. -/
@@ -75,11 +75,11 @@ theorem inc_toffoli (a : α) (m : ℕ) : ∀ g ∈ inc a m, g.2 ∉ g.1 ∧ g.1.
     · refine ⟨fun h => ?_, Finset.card_pair (cw_ne_digit a m m)⟩
       rcases Finset.mem_insert.1 h with h | h
       · exact cw_ne_carry a m h.symm
-      · exact Wire.noConfusion (Finset.mem_singleton.1 h)
+      · simp at h
     · refine ⟨fun h => ?_, Finset.card_pair (cw_ne_one a m)⟩
       rcases Finset.mem_insert.1 h with h | h
       · exact cw_ne_digit a m m h.symm
-      · exact Wire.noConfusion (Finset.mem_singleton.1 h)
+      · simp at h
 
 theorem ctrl_pair {ι : Type*} [DecidableEq ι] {a b t : ι} (ha : a ≠ t) (hb : b ≠ t) (x : ι → Bool) :
     ctrl {a, b} t x = (x a && x b) := by
@@ -95,20 +95,20 @@ theorem inc_spec (a : α) (m : ℕ) (x : Wire α → Bool) (h1 : x one = true) (
     obtain ⟨e, o⟩ := ih fun i hi => hc i (Nat.lt_succ_of_lt hi)
     rw [inc, run_append]
     generalize hy : run (inc a m) x = y at e o
-    have y1 : y one = true := by rw [o one fun i _ => ⟨fun h => Wire.noConfusion h, fun h => Wire.noConfusion h⟩]; exact h1
+    have y1 : y one = true := by rw [o one fun i _ => ⟨fun h => (by cases h), fun h => (by cases h)⟩]; exact h1
     have yd : y (digit m) = x (digit m) :=
-      o _ fun i hi => ⟨fun h => by injection h with h; omega, fun h => Wire.noConfusion h⟩
+      o _ fun i hi => ⟨fun h => by injection h with h; omega, fun h => (by cases h)⟩
     have yc : y (carry a m) = false := by
-      rw [o _ fun i hi => ⟨fun h => Wire.noConfusion h, fun h => by injection h with _ h; omega⟩]; exact hc m (Nat.lt_succ_self m)
+      rw [o _ fun i hi => ⟨fun h => (by cases h), fun h => by injection h with _ h; omega⟩]; exact hc m (Nat.lt_succ_self m)
     have z : run [(({cw a m, digit m} : Finset (Wire α)), carry a m), ({cw a m, one}, digit m)] y = fun u =>
         if u = digit m then xor (y (digit m)) (y (cw a m)) else if u = carry a m then y (cw a m) && y (digit m) else y u := by
       funext u
       change gate {cw a m, one} (digit m) (gate {cw a m, digit m} (carry a m) y) u = _
       have k1 : ∀ v, gate {cw a m, digit m} (carry a m) y v = if v = carry a m then y (cw a m) && y (digit m) else y v := fun v => by
-        rw [gate_apply, ctrl_pair (cw_ne_carry a m) (fun h => Wire.noConfusion h), yc, Bool.false_xor]
-      rw [gate_apply, ctrl_pair (cw_ne_digit a m m) (fun h => Wire.noConfusion h), k1, k1, k1, k1, if_neg (cw_ne_carry a m),
-        if_neg (fun h => Wire.noConfusion h : (one : Wire α) ≠ carry a m),
-        if_neg (fun h => Wire.noConfusion h : (digit m : Wire α) ≠ carry a m), y1, Bool.and_true]
+        rw [gate_apply, ctrl_pair (cw_ne_carry a m) (fun h => (by cases h)), yc, Bool.false_xor]
+      rw [gate_apply, ctrl_pair (cw_ne_digit a m m) (fun h => (by cases h)), k1, k1, k1, k1, if_neg (cw_ne_carry a m),
+        if_neg (fun h => (by cases h) : (one : Wire α) ≠ carry a m),
+        if_neg (fun h => (by cases h) : (digit m : Wire α) ≠ carry a m), y1, Bool.and_true]
     rw [z]
     refine ⟨?_, fun u hu => ?_⟩
     · have v1 : val m (fun u => if u = digit m then xor (y (digit m)) (y (cw a m)) else
@@ -117,11 +117,11 @@ theorem inc_spec (a : α) (m : ℕ) (x : Wire α → Bool) (h1 : x one = true) (
         have hi := Finset.mem_range.1 hi
         beta_reduce
         rw [if_neg (fun h => by injection h with h; omega : (digit i : Wire α) ≠ digit m),
-          if_neg (fun h => Wire.noConfusion h : (digit i : Wire α) ≠ carry a m)]
+          if_neg (fun h => (by cases h) : (digit i : Wire α) ≠ carry a m)]
       have v2 : ∀ w : Wire α → Bool, val (m + 1) w = val m w + 2 ^ m * (w (digit m)).toNat := fun w => Finset.sum_range_succ _ _
       rw [v2, v2, v1, if_pos rfl]
       change _ + _ + 2 ^ (m + 1) * (if carry a m = digit m then _ else if carry a m = carry a m then _ else _ : Bool).toNat = _
-      rw [if_neg (fun h => Wire.noConfusion h : (carry a m : Wire α) ≠ digit m), if_pos rfl, ← yd]
+      rw [if_neg (fun h => (by cases h) : (carry a m : Wire α) ≠ digit m), if_pos rfl, ← yd]
       have key : ∀ p q : Bool, (xor p q).toNat + 2 * (q && p).toNat = p.toNat + q.toNat := by decide
       have := key (y (digit m)) (y (cw a m))
       rw [pow_succ]
@@ -146,11 +146,11 @@ theorem count_spec (l : List α) (hl : l.Nodup) (m : ℕ) (x : Wire α → Bool)
     generalize run (inc a m) x = y at e o
     have hal : a ∉ l := (List.nodup_cons.1 hl).1
     obtain ⟨e', o'⟩ := ih (List.nodup_cons.1 hl).2 y
-      (by rw [o one fun i _ => ⟨fun h => Wire.noConfusion h, fun h => Wire.noConfusion h⟩]; exact h1)
+      (by rw [o one fun i _ => ⟨fun h => (by cases h), fun h => (by cases h)⟩]; exact h1)
       (fun b hb i hi => by
-        rw [o _ fun j _ => ⟨fun h => Wire.noConfusion h, fun h => by injection h with h; exact hal (h ▸ hb)⟩]
+        rw [o _ fun j _ => ⟨fun h => (by cases h), fun h => by injection h with h; exact hal (h ▸ hb)⟩]
         exact hc b (List.mem_cons_of_mem _ hb) i hi)
-    have cells : ∀ b, y (cell b) = x (cell b) := fun b => o _ fun i _ => ⟨fun h => Wire.noConfusion h, fun h => Wire.noConfusion h⟩
+    have cells : ∀ b, y (cell b) = x (cell b) := fun b => o _ fun i _ => ⟨fun h => (by cases h), fun h => (by cases h)⟩
     refine ⟨?_, fun u hu => ?_⟩
     · have s1 : val m y ≡ val m x + (x (cell a)).toNat [MOD 2 ^ m] := by
         rw [← e]; exact (Nat.ModEq.symm (Nat.ModEq.trans (Nat.ModEq.add_left _ ((Nat.modEq_zero_iff_dvd).2 (Dvd.intro _ rfl)))
@@ -203,9 +203,9 @@ theorem count_digits (l : List α) (hl : l.Nodup) (m : ℕ) (x : Wire α → Boo
   obtain ⟨e, o⟩ := count_spec l hl m x h1 hc
   have v0 : val m x = 0 := Finset.sum_eq_zero fun i hi => by rw [hd i (Finset.mem_range.1 hi)]; rfl
   rw [v0, zero_add] at e
-  refine ⟨digits_of_val m _ _ ?_, fun a => o _ fun i _ => ⟨fun h => Wire.noConfusion h, fun b _ h => Wire.noConfusion h⟩, ?_⟩
+  refine ⟨digits_of_val m _ _ ?_, fun a => o _ fun i _ => ⟨fun h => (by cases h), fun b _ h => (by cases h)⟩, ?_⟩
   · rw [← Nat.mod_eq_of_lt (val_lt m _)]; exact e
-  · rw [o _ fun i _ => ⟨fun h => Wire.noConfusion h, fun b _ h => Wire.noConfusion h⟩]; exact h1
+  · rw [o _ fun i _ => ⟨fun h => (by cases h), fun b _ h => (by cases h)⟩]; exact h1
 
 end Counter
 

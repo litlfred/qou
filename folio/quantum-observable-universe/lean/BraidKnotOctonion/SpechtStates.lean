@@ -164,7 +164,7 @@ theorem raise_zero {a b : Lab} (hab : code a < code b) (w : Fin (nOf lam) → La
     conv_lhs => rw [repl, sum_congr rfl fun l _ => e1 l, sum_neg_distrib,
       Equiv.sum_comp (swap i j) fun l => if w l = a then lab (polytabloid (k := ℚ) t) (Function.update w l b) else 0]
     rfl
-  exact h ((self_eq_neg ℚ ℚ).1 e2)
+  exact h (self_eq_neg.1 e2)
 
 theorem lab_ne_zero (hlam : lam.colLen 0 ≤ 4) : ∃ w, lab (polytabloid (k := ℚ) t) w ≠ 0 := by
   obtain ⟨d, hd⟩ := Finsupp.ne_iff.1 (SpechtCrossKappa.polytabloid_ne_zero (K := ℚ) lam t)
@@ -327,7 +327,8 @@ theorem HasShape.rows {h : nOf lam = A} {ψ : State A N} (hψ : HasShape lam h �
   rw [e, h1.map_smul] at h3
   have h4 := congrFun (congrFun h3 x) y
   rw [permuteBoth, hx x (congrArg Prod.fst hl), hx y (congrArg Prod.snd hl), neg_one_smul] at h4
-  exact (self_eq_neg ℚ N).1 h4.symm
+  haveI := HasUniqueDiv.of_module_rat N
+  exact self_eq_neg.1 h4.symm
 
 end Shape
 

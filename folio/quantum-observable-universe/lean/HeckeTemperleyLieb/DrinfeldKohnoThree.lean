@@ -60,12 +60,12 @@ variable {R} {A : Type v} [Ring A] [Algebra R A]
 
 /-- An algebra map out of the model: two elements and a third that commutes with them. -/
 def out (a : Fin 2 → A) (c : A) (hc : ∀ i, Commute (a i) c) : B R →ₐ[R] A :=
-  MonoidAlgebra.lift R W A ((FreeMonoid.lift a).noncommCoprod (powersHom A c) fun w n => by
+  MonoidAlgebra.lift R A W ((FreeMonoid.lift a).noncommCoprod (powersHom A c) fun w n => by
     show Commute (FreeMonoid.lift a w) (c ^ Multiplicative.toAdd n)
     refine Commute.pow_right ?_ _
     induction w using FreeMonoid.inductionOn' with
     | one => rw [map_one]; exact Commute.one_left _
-    | mul_of i w ih => rw [map_mul, FreeMonoid.lift_eval_of]; exact (hc i).mul_left ih)
+    | of_mul i w ih => rw [map_mul, FreeMonoid.lift_eval_of]; exact (hc i).mul_left ih)
 
 theorem out_x (a : Fin 2 → A) (c : A) (hc : ∀ i, Commute (a i) c) (i : Fin 2) : out (R := R) a c hc (x R i) = a i := by
   simp [out, x, MonoidHom.noncommCoprod_apply]
@@ -77,13 +77,13 @@ end Out
 
 theorem z_comm (b : B R) : Commute b (z R) := by
   induction b using MonoidAlgebra.induction_on with
-  | hM w =>
+  | of w =>
     show MonoidAlgebra.of R W w * MonoidAlgebra.of R W _ = MonoidAlgebra.of R W _ * MonoidAlgebra.of R W w
     rw [← map_mul, ← map_mul]
     congr 1
     exact Prod.ext (by simp) (mul_comm _ _)
-  | hadd a b ha hb => exact ha.add_left hb
-  | hsmul r a ha => exact ha.smul_left r
+  | add a b ha hb => exact ha.add_left hb
+  | smul r a ha => exact ha.smul_left r
 
 /-! ## `U(𝔱₃)` is the model algebra -/
 
@@ -157,9 +157,9 @@ theorem toModel_ofModel (b : B R) : toModel R (ofModel R b) = b := by
   have hz : toModel R (ofModel R (z R)) = z R := by
     rw [ofModel, out_z, map_add, map_add, h0, h1, h2]; abel
   have e : ((toModel R).comp (ofModel R)) = AlgHom.id R _ := by
-    refine MonoidAlgebra.algHom_ext' (MonoidHom.ext fun w => ?_)
+    refine MonoidAlgebra.algHom_ext (fun w => ?_) (Subsingleton.elim _ _)
     obtain ⟨w, n⟩ := w
-    have hw : MonoidAlgebra.of R W (w, n) = MonoidAlgebra.of R W (w, 1) * z R ^ Multiplicative.toAdd n := by
+    have hw : MonoidAlgebra.of R W (w, n) = MonoidAlgebra.of R W ((w, 1) : W) * z R ^ Multiplicative.toAdd n := by
       rw [z, ← map_pow, ← map_mul]; congr 1
       exact Prod.ext (by simp) (by simp [← ofAdd_nsmul])
     show toModel R (ofModel R (MonoidAlgebra.of R W (w, n))) = MonoidAlgebra.of R W (w, n)
@@ -167,8 +167,8 @@ theorem toModel_ofModel (b : B R) : toModel R (ofModel R b) = b := by
     congr 1
     induction w using FreeMonoid.inductionOn' with
     | one => exact (congrArg _ (map_one _)).trans (map_one _)
-    | mul_of i w ih =>
-      have e : MonoidAlgebra.of R W (FreeMonoid.of i * w, 1) = x R i * MonoidAlgebra.of R W (w, 1) := by
+    | of_mul i w ih =>
+      have e : MonoidAlgebra.of R W (FreeMonoid.of i * w, 1) = x R i * MonoidAlgebra.of R W ((w, 1) : W) := by
         rw [x, ← map_mul]; congr 1
       rw [e, map_mul, map_mul, hx, ih (by
         rw [z, ← map_pow, ← map_mul]; congr 1

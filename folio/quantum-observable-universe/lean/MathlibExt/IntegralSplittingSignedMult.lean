@@ -180,7 +180,9 @@ theorem rank_prod_top (r : ι) (ε : Fin 2) :
       refine (Submodule.mem_bot ℤ).2 (funext fun k => ?_)
       have h1 := (S.signed_sum r ε 1 (-1) v k).symm.trans (hv (1, -1) ⟨H.one_mem, trivial⟩ k)
       have h2 : ∑ i, S.c r 1 k i * v i = v k := by
-        simp only [S.c_one, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+        have hk : ∀ k' i : Fin (S.d r), S.c r 1 k' i = if k' = i then 1 else 0 := S.c_one r
+        simp only [hk k, ite_mul, one_mul, zero_mul]
+        exact (Finset.sum_ite_eq Finset.univ (k : Fin (S.d r)) (fun x => v x)).trans (if_pos (Finset.mem_univ _))
       rw [h2, show par ε (-1) = -1 by unfold par; rw [if_neg hε]; rfl] at h1
       change v k = 0
       linarith

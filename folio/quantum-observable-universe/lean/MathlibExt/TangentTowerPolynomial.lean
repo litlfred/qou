@@ -194,7 +194,7 @@ theorem tower_items {m : ℕ} (b : Module.Basis (Fin m) A.carrier (Ω[A.carrier�
   induction n with
   | zero =>
     refine ⟨⟨b.reindex (finCongr (by simp))⟩, ?_⟩
-    haveI : IsEmpty (Fin (m * (2 ^ 0 - 1))) := by simp; infer_instance
+    haveI : IsEmpty (Fin (m * (2 ^ 0 - 1))) := by simp
     exact ⟨(MvPolynomial.isEmptyAlgEquiv A.carrier _).restrictScalars R, fun a =>
       (MvPolynomial.isEmptyAlgEquiv A.carrier (Fin (m * (2 ^ 0 - 1)))).commutes a⟩
   | succ n ih =>
@@ -210,7 +210,7 @@ theorem tower_items {m : ℕ} (b : Module.Basis (Fin m) A.carrier (Ω[A.carrier�
     refine ⟨Ψ, fun a => ?_⟩
     change (tangentPoly c).symm (MvPolynomial.map (Φ : _ →+* _) (MvPolynomial.sumAlgEquiv A.carrier _ _
       (MvPolynomial.rename e2.symm (MvPolynomial.C a)))) = incl R (ascent A n a)
-    rw [MvPolynomial.rename_C, MvPolynomial.sumAlgEquiv_apply, MvPolynomial.sumToIter_C, MvPolynomial.map_C]
+    rw [MvPolynomial.rename_C, MvPolynomial.sumAlgEquiv_C_inl, MvPolynomial.map_C]
     rw [AlgEquiv.symm_apply_eq]
     refine (congrArg MvPolynomial.C (hΦ a)).trans ?_
     exact ((tangentPoly c).commutes (ascent A n a)).symm

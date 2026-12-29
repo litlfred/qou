@@ -40,13 +40,13 @@ theorem least_char {K : Type*} [CommRing K] (p : ℕ) [CharP K p] (hp : 0 < p) :
 
 /-- A weakly decreasing list of positive numbers with sum `4` has all differences below `2` exactly when it
 is `2, 1, 1` or `1, 1, 1, 1`. -/
-theorem sorted_four (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (hp : ∀ x ∈ l, 0 < x) (h4 : l.sum = 4) :
+theorem sorted_four (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) (hp : ∀ x ∈ l, 0 < x) (h4 : l.sum = 4) :
     (∀ j, l.getD j 0 - l.getD (j + 1) 0 < 2) ↔ l = [2, 1, 1] ∨ l = [1, 1, 1, 1] := by
   constructor
   · intro h
     have h0 := h 0; have h1 := h 1; have h2 := h 2; have h3 := h 3
     rcases l with _ | ⟨a, _ | ⟨b, _ | ⟨c, _ | ⟨d, _ | ⟨e, l⟩⟩⟩⟩⟩ <;>
-      simp only [List.sorted_cons, List.mem_cons, List.getD_cons_zero, List.getD_cons_succ, List.getD_nil,
+      simp only [List.pairwise_cons, List.mem_cons, List.getD_cons_zero, List.getD_cons_succ, List.getD_nil,
         List.sum_cons, List.sum_nil, forall_eq_or_imp, List.cons.injEq, reduceCtorEq] at * <;> first
         | omega
         | (obtain ⟨p1, p2, p3, -⟩ := hp; clear h; simp only [and_true, and_false, or_false, false_or]; omega)
@@ -61,7 +61,7 @@ theorem card_partition_four : Fintype.card (Nat.Partition 4) = 5 := by
     simp only [mem_image, mem_univ, true_and]
     constructor
     · rintro ⟨p, rfl⟩
-      have hs : (p.parts.sort (· ≥ ·)).Sorted (· ≥ ·) := Multiset.sort_sorted _ _
+      have hs : (p.parts.sort (· ≥ ·)).Pairwise (· ≥ ·) := Multiset.pairwise_sort _ _
       have hc : ((p.parts.sort (· ≥ ·) : List ℕ) : Multiset ℕ) = p.parts := Multiset.sort_eq _ _
       have hp : ∀ x ∈ p.parts.sort (· ≥ ·), 0 < x := fun x hx => p.parts_pos ((Multiset.mem_sort _).mp hx)
       have h4 : (p.parts.sort (· ≥ ·)).sum = 4 := by rw [← Multiset.sum_coe, hc, p.parts_sum]
@@ -71,7 +71,7 @@ theorem card_partition_four : Fintype.card (Nat.Partition 4) = 5 := by
       intro hs hp h4
       have : l = [4] ∨ l = [3, 1] ∨ l = [2, 2] ∨ l = [2, 1, 1] ∨ l = [1, 1, 1, 1] := by
         rcases l with _ | ⟨a, _ | ⟨b, _ | ⟨c, _ | ⟨d, _ | ⟨e, l⟩⟩⟩⟩⟩ <;>
-          simp only [List.sorted_cons, List.mem_cons, List.sum_cons, List.sum_nil, forall_eq_or_imp,
+          simp only [List.pairwise_cons, List.mem_cons, List.sum_cons, List.sum_nil, forall_eq_or_imp,
             List.cons.injEq, reduceCtorEq] at * <;> first
             | omega
             | (obtain ⟨p1, -⟩ := hp; simp only [and_true, and_false, or_false, false_or]; omega)
@@ -93,15 +93,15 @@ theorem restricted_four {K : Type*} [CommRing K] {q : K} [Invertible q] [Nontriv
     obtain rfl : m = 1 := by omega
     simp [qn]
   rw [restricted_iff (n := 3) p (by norm_num) h2 hm]
-  have hs : (p.parts.sort (· ≥ ·)).Sorted (· ≥ ·) := Multiset.sort_sorted _ _
+  have hs : (p.parts.sort (· ≥ ·)).Pairwise (· ≥ ·) := Multiset.pairwise_sort _ _
   have hr : rows (n := 3) p = p.parts.sort (· ≥ ·) :=
-    YoungDiagram.rowLens_ofRowLens_eq_self (hw := hs) (fun x hx => p.parts_pos ((Multiset.mem_sort _).mp hx))
+    YoungDiagram.rowLens_ofRowLens_eq_self (hw := hs.sortedGE) (fun x hx => p.parts_pos ((Multiset.mem_sort _).mp hx))
   have hc : ((p.parts.sort (· ≥ ·) : List ℕ) : Multiset ℕ) = p.parts := Multiset.sort_eq _ _
   rw [hr, sorted_four _ hs (fun x hx => p.parts_pos ((Multiset.mem_sort _).mp hx))
     (by rw [← Multiset.sum_coe, hc, p.parts_sum])]
   constructor
   · rintro (h | h) <;> rw [h] at hc <;> [left; right] <;> rw [← hc] <;> rfl
-  · rintro (h | h) <;> [left; right] <;> refine List.Perm.eq_of_sorted (le := (· ≥ ·))
+  · rintro (h | h) <;> [left; right] <;> refine List.Perm.eq_of_pairwise (le := (· ≥ ·))
       (fun a b _ _ x y => le_antisymm y x) hs (by simp) (Multiset.coe_eq_coe.1 (hc.trans (h.trans rfl)))
 
 end QOU.BraidKnot.MurphyRestricted

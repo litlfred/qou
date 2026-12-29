@@ -79,8 +79,9 @@ theorem hkr_quot (R : Type*) [CommRing R] {A : Type*} [CommRing A] [Algebra R A]
 
 theorem hkr_one (R : Type*) [CommRing R] {A : Type*} [CommRing A] [Algebra R A] (a₀ a₁ : A) :
     hkr_deg1_linearEquiv R A (cl1 R a₀ a₁) = a₀ • KaehlerDifferential.D R A a₁ := by
-  rw [cl1, hkr_deg1_linearEquiv, LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply, LinearEquiv.trans_apply,
-    Submodule.Quotient.equiv_apply, Submodule.mapQ_apply, LinearEquiv.coe_coe, chainTprod, chain1Equiv_tprod]
+  rw [cl1, hkr_deg1_linearEquiv, LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply]
+  erw [LinearEquiv.trans_apply]
+  rw [Submodule.Quotient.equiv_apply, Submodule.mapQ_apply, LinearEquiv.coe_coe, chainTprod, chain1Equiv_tprod]
   exact hkr_quot R a₀ a₁
 
 /-- The twisted group of `₁A_ν` is the group of the left-twisted bimodule for `ν⁻¹`. -/
