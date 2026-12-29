@@ -19,7 +19,7 @@ Hypotheses used: the form `r c_q` of the crossing, naturality of the braiding, a
 
 **Condition on the loop value.** `K[x]/(x² - d x + 1)` contains a cube root of `x` exactly when `d = t³ - 3 ε t` with `ε³ = 1` and `t² - ε` a unit (Lean `cubeRoot_iff`). This is the analogue of `d = t² - 2 ε` for the square root. So the root is a condition on the ring and need not exist.
 
-**The form `r c_q` is a hypothesis.** The weight-graded model of the flavoured universe has a diagonal crossing, so the theorem does not apply to it.
+**The form `r c_q` is a hypothesis.** The weight-graded model of the flavoured universe has a diagonal crossing, which is not of this form. The Lean theorem needs less: with `p` for the parameter of that model, equal letters cross with `p²` and different ones with `p⁻¹`, so its conditions hold with `r = p⁻¹` and `q = p³`, and the root is `w = p`.
 
 ## 2. What the choice means
 
@@ -28,7 +28,7 @@ The cube roots of `q` differ by `μ_3(R)`, the elements with `ζ³ = 1`. If `R` 
 - **Triality.** Replacing `w` by `ζ w` multiplies the crossing of `W^{⊗i}` with `W^{⊗i'}` by `ζ^{-i i'}`. It depends on the strand counts mod 3 only.
 - **Dual.** `W*` crosses itself with the same `r` and the same `q`, so it has the same root `w`. What the dual inverts is the count `i ↦ -i`, so the character `ζ^i` and the crossing of `W` with `W*`. The dual does not send `w` to `w⁻¹`, and it does not change which root is used.
 - **Mirror image.** The inverse crossing is `r⁻¹ c_q⁻¹`, and `c_q⁻¹` is `c_{q⁻¹}` with the letters in reverse order. So `q, u, w` all go to their inverses.
-- **Not a chirality.** The mirror image has order two and moves `q`. The choice of `w` is made with `q` fixed.
+- **Not a chirality.** The mirror image has order two and moves `q` when `q² ≠ 1`. The choice of `w` is made with `q` fixed.
 
 ## 3. Is it the same `q`?
 
