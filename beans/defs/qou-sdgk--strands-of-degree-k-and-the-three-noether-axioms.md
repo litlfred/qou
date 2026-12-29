@@ -12,7 +12,7 @@ updated_at: 2026-12-29T19:36:00Z
 parent: qou-x2v3
 ---
 
-**Pull request.** PR #21572 (branch `claude/strands-of-degree-k-2026-12-29`, base main; contains #21515 and #21557). Ready to merge since 2026-12-29 19:35Z: every step is in Lean. No merge grant.
+**Pull request.** PR #21572 (branch `claude/strands-of-degree-k-2026-12-29`, base main; contains #21515 and #21557). Merged 2026-12-29 19:36Z: every step is in Lean. No merge grant.
 
 **Owner rulings** (rows in `docs/coordination/owner-rulings.md` on the branch): "Say it in S0" 17:36:31Z, "Noetherian" 17:37:59Z (the length-two ring), "Yes, use these three" 17:57:18Z, N1 for "Each fundamental strand" 18:17:00Z, "Keep it" 18:18:45Z (existence rests on quantum SU(2)), weight model "in rmk." 18:19:53Z.
 
@@ -24,7 +24,7 @@ parent: qou-x2v3
 - Lean since then: `StrandDimension`, `StrandDuality`, `ExteriorStatesOfASum`, `HiddenCharge`, `RegularRank` (all in `MathlibExt/`, standard axioms).
 
 **Open.**
-1. Follow-up PR (owner 2026-12-29 19:25:50Z, "then go fix up field use"): remove `[Field K]` from `MathlibExt/ExactChain`, `VolumeFormChain`, `VolumeFormGrowth` and delete their three entries in `docs/audits/base-ring-exceptions.json` (approved for PR #21572 only).
+1. Follow-up PR #21599, ready: no field use in `ExactChain`, `VolumeFormChain`, `VolumeFormGrowth`; the three exceptions are deleted.
 2. The general form of item 4 of `prop:fundamental-strand-degree` (any non-degenerate coform on two letters) is cited, not proved in Lean.
 3. Volume duality between levels i and k - i for 1 < i < k - 1 (first case k = 4).
 4. n = k for k >= 4 without a two-eigenvalue crossing: not known here.
