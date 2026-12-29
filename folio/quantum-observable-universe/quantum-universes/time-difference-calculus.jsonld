@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-time-difference-calculus",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:time-difference-calculus",
+  "kind": "proposition",
+  "title": "The Leibniz rule for the time difference",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-time-difference",
+    "papers/quantum-observable-universe/blocks/prop-categorical-time-calculus"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-time-difference-calculus"
+  ],
+  "tags": [
+    "category-theory",
+    "braid",
+    "twist",
+    "time"
+  ],
+  "leanRef": "qou:MathlibExt.TimeDifference.time_difference_statement",
+  "text": "time-difference-calculus.md",
+  "provenance": "authored"
+}
