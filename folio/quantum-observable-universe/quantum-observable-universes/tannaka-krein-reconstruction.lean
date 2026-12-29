@@ -67,7 +67,8 @@ theorem tannaka_krein_every_item {R : Type*} [CommRing R] {n : Type*} [Fintype n
     ⟨Coproduct.coendComul_coendMat D i j, Coproduct.coendCounit_coendMat D i j⟩, fun B _ _ =>
     ⟨fun φ => Coproduct.pointMatrix_intertwines φ, fun M hM =>
       ⟨Coproduct.liftPoint M hM, Coproduct.liftPoint_coendMat M hM, fun φ hφ =>
-        Coproduct.point_ext fun i j => by rw [hφ, Coproduct.liftPoint_coendMat]⟩⟩⟩
+        Coproduct.point_ext fun i j => by
+          rw [hφ]; exact (Coproduct.liftPoint_coendMat (D := D) M hM i j).symm⟩⟩⟩
   let S := Algebra.adjoin R (Set.range fun p : n × n => Coproduct.coendMat D p.1 p.2)
   have hS : ∀ i j, Coproduct.coendMat D i j ∈ S := fun i j => Algebra.subset_adjoin ⟨(i, j), rfl⟩
   have hM : Coproduct.Intertwines D fun i j => (⟨Coproduct.coendMat D i j, hS i j⟩ : S) := by
@@ -82,7 +83,8 @@ theorem tannaka_krein_every_item {R : Type*} [CommRing R] {n : Type*} [Fintype n
     exact h
   have h : S.val.comp (Coproduct.liftPoint _ hM) = AlgHom.id R _ :=
     Coproduct.point_ext fun i j => by
-      rw [AlgHom.comp_apply, Coproduct.liftPoint_coendMat]; rfl
+      rw [AlgHom.comp_apply]
+      exact congrArg S.val (Coproduct.liftPoint_coendMat (D := D) _ hM i j)
   rw [eq_top_iff]
   intro x _
   have := congrArg (fun φ : Coproduct.Coend D →ₐ[R] Coproduct.Coend D => φ x) h

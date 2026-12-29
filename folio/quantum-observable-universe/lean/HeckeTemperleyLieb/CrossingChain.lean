@@ -1,4 +1,4 @@
-import Mathlib.Algebra.QuadraticAlgebra
+import Mathlib.Algebra.QuadraticAlgebra.Basic
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Abel

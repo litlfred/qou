@@ -429,6 +429,9 @@ theorem four_rows_spin_isospin [IsAddTorsionFree M] {m : ℕ} (hA : A = 4 * m) (
     fourS ψ = 0 ∧ fourT ψ = 0 := by
   let P : Submodule ℤ M := Submodule.span ℤ (Set.range fun p : (Fin A → Bool) × (Fin A → Bool) => ψ p.1 p.2)
   have : Module.Finite ℤ P := Module.Finite.span_of_finite ℤ (Set.finite_range _)
+  have : HasUniqueDiv P := ⟨fun n hn a b hab => Subtype.ext
+    (eq_of_nsmul_eq_nsmul_of_addCommute hn (AddCommute.all (a : M) b)
+      (by simpa using congrArg Subtype.val hab))⟩
   have : Module.Free ℤ P := inferInstance
   let b := Module.Free.chooseBasis ℤ P
   let ψ' : State A P := fun x y => ⟨ψ x y, Submodule.subset_span ⟨(x, y), rfl⟩⟩

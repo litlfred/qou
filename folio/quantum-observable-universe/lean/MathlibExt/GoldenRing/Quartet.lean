@@ -1,4 +1,4 @@
-import Mathlib.Algebra.QuadraticAlgebra
+import Mathlib.Algebra.QuadraticAlgebra.Basic
 import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Algebra.Group.Int.Units
@@ -62,7 +62,7 @@ def conjHom : Golden R →ₐ[R] Golden R where
   map_mul' x y := by ext <;> simp <;> ring
   map_zero' := by ext <;> simp
   map_add' x y := by ext <;> simp <;> ring
-  commutes' r := by ext <;> simp [QuadraticAlgebra.algebraMap_eq]
+  commutes' r := by ext <;> simp
 
 theorem conjHom_conjHom (z : Golden R) : conjHom (conjHom z) = z := by
   ext <;> simp [conjHom]
@@ -77,7 +77,7 @@ theorem conj_phi : conj (phi : Golden R) = 1 - phi := by
   ext <;> simp [conjHom, phi]
 
 theorem eq_re_add (z : Golden R) : z = algebraMap R _ z.re + z.im • phi := by
-  ext <;> simp [phi, QuadraticAlgebra.algebraMap_eq]
+  ext <;> simp [phi]
 
 /-- Two algebra maps out of `R[φ]` that agree at `φ` are equal. -/
 theorem hom_ext {S : Type v} [CommRing S] [Algebra R S] {f g : Golden R →ₐ[R] S}
@@ -371,7 +371,10 @@ theorem golden_rat_isDomain : IsDomain (Golden ℚ) := by
       ext <;> simp [p, r])
     have h' : conjHom x * x * y = 0 := by rw [mul_assoc, h, mul_zero]
     have hc : conjHom x * x = algebraMap ℚ _ (x.re ^ 2 + x.re * x.im - x.im ^ 2) := by
-      ext <;> simp [conjHom, QuadraticAlgebra.algebraMap_eq] <;> ring
+      rw [QuadraticAlgebra.algebraMap_eq]
+      ext
+      · rw [QuadraticAlgebra.re_C]; simp [conjHom]; ring
+      · rw [QuadraticAlgebra.im_C]; simp [conjHom]; ring
     rw [hc, ← Algebra.smul_def] at h'
     exact (smul_eq_zero.mp h').resolve_left hN⟩
   exact NoZeroDivisors.to_isDomain _
@@ -407,7 +410,7 @@ theorem golden_ring_embeds {S : Type v} [CommRing S] [Nontrivial S] [Algebra ℚ
       map_zero' := by simp
       map_add' := fun x y => by
         simp only [QuadraticAlgebra.re_add, QuadraticAlgebra.im_add, map_add]; ring
-      commutes' := fun r => by simp [QuadraticAlgebra.algebraMap_eq] }
+      commutes' := fun r => by simp }
   have f1 : f phi = p := by
     show algebraMap ℚ S 0 + algebraMap ℚ S 1 * p = p
     simp
@@ -420,7 +423,10 @@ theorem golden_ring_embeds {S : Type v} [CommRing S] [Nontrivial S] [Algebra ℚ
     by_contra h0
     have h2 : f (conjHom z * z) = 0 := by rw [map_mul, hz, mul_zero]
     have hcz : conjHom z * z = algebraMap ℚ _ (z.re ^ 2 + z.re * z.im - z.im ^ 2) := by
-      ext <;> simp [conjHom, QuadraticAlgebra.algebraMap_eq] <;> ring
+      rw [QuadraticAlgebra.algebraMap_eq]
+      ext
+      · rw [QuadraticAlgebra.re_C]; simp [conjHom]; ring
+      · rw [QuadraticAlgebra.im_C]; simp [conjHom]; ring
     rw [hcz, f.commutes] at h2
     have h3 : z.re ^ 2 + z.re * z.im - z.im ^ 2 = 0 := by
       apply (algebraMap ℚ S).injective
