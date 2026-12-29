@@ -1,3 +1,5 @@
+This section uses the chapters [*Mechanics of the Aether*](#quantum-observable-universe:chap:mechanics-of-the-aether) and [*Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations*](#quantum-observable-universe:app:surreals) of the monograph \cite{leitner2026}.
+
 **Rung 1a position and scope.** Stepping up from Rung 0's [finite-stage decidability and lacunary $q$-series dichotomy](#rem:lacunary-qseries-logical-bridge), Rung 1a asks the simplest unbounded discrete orbit-reachability question on the zero-strand Laurent skein ring $\mathcal{S}(q) = \mathbb{Z}[q^{\pm 1}]$. Nothing in the Quantum Observable Universe monograph \cite{leitner2026} or in this chapter proves the classical Collatz conjecture \cite{collatz1937,lagarias2010}, and nothing here reduces classical Collatz to a simpler problem. The underlying algebraic system is a partial affine $[2]_q$-division map $\mathcal{C}_q$ on $\mathbb{Z}[q^{\pm 1}]$: for $[2]_q = q + 1$ and $[3]_q = q^2 + q + 1$,
 
 $$

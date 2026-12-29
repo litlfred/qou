@@ -1,3 +1,5 @@
+This section uses [*Lifting and Descent*](#chap:torsion), [*Braids and Knots*](#chap:path-integrals-braiding), [*The Mass Endomorphism*](#chap:mass-endomorphism) and [*Mass Analysis*](#chap:mass-theory).
+
 The mass endomorphism is organised around a geometric leading term, and its corrections must be counted without double counting. This section states what is conjectured about the organisation, and proves the counting rule, which is algebraic.
 
 The corrections cannot be counted crossing by crossing. [Crossings do not multiply the mass](#prop:no-crossing-graded-mass): no power of $1 + D/\hbar_q^2$ times the mass of a braid is again a mass, and the crossings of the Hopf link do not contribute independent factors. Two conjectures propose other structure: the :refterm[Hecke]{#hecke-algebra} quadratic as the [$q$-deformed branch-point monodromy](#conj:hecke-monodromy-step-two) of the colour cubic, and the $n$-body sector of the action as a [factorizable local system](#conj:bridge-a-factorizable-action) on configuration space. The [VOA dictionary](#rem:vertex-operator-dictionary) compares the model with vertex operator algebras.

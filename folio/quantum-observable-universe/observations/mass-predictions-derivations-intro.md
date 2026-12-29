@@ -1,3 +1,5 @@
+This section uses [*Particles*](#chap:particles-defined), [*Forces and Charges*](#chap:sm-forces-and-charges), [*Mass Analysis*](#chap:mass-theory) and [*Post-Wall Archimedean Period and Three-Calibration Realisation*](#chap:mass-archimedean-realisation).
+
 The validation tables quote values. This section shows where some of them come from.
 
 [The dressed-quark remark](#rem:dressed-quark-numerology-at-q0) evaluates the quark mass split of Volume II at $q_0$. [The τ remark](#rem:m-tau-knot-prediction) asks whether $m_\tau/m_e$ follows the pattern of the muon identity.

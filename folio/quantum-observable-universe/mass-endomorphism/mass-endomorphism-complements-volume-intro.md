@@ -1,3 +1,5 @@
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding) and [*Bring's Surface*](#chap:brings-surface).
+
 These notes support the chapter's last four sections: the complex volume, the per-block character closed forms, and the Baer-$*$ chirality pairing. Most give derivations, prior art or physical readings beside the statements they serve, and they say where a reading goes beyond what is proved.
 
 The first group surrounds [complex-volume unification](#conj:binding-qbeta-complex-volume): the polarisation choice in the deformed volume function, the channel rotation in the Askey scheme, the reading of bound against free as a path in the character variety, the proposal that mass, electromagnetic phase and colour grading are modulus, phase and $S_3$ grading of one trace, and the derivation of [the factorisation into colour and pair coordinates](#prop:color-pair-s5-factorization).

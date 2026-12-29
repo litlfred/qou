@@ -1,3 +1,5 @@
+This section uses [*Particles*](#chap:particles-defined), [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement), [*Mass Analysis*](#chap:mass-theory) and [*Fluid Dynamics of the Brane*](#chap:fluid-dynamics).
+
 The third group answers three questions: how a nucleon shares its bonds, how the β-decay functional is built, and how lepton and proton masses relate to volumes.
 
 **Bonds.** [The per-nucleon port budget](#conj:per-nucleon-port-budget) caps each nucleon at three bonds' worth. Its rival, [contact-count sharing](#conj:bond-share-is-contact-count), is stated beside it. [The tree-versus-cycle proposition](#prop:bond-factor-tree-vs-cycle), proved for any :refterm[Markov trace]{#markov-trace}, shows that only cycles change the bond factor. [The $\hbar$-derivative reading](#conj:hbar-derivative-reading) of Kashaev's sequence is stated with them; [the mass of a fixed braid does not have it](#prop:log-mass-slope-not-volume).

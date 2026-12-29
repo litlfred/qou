@@ -1,3 +1,5 @@
+This section uses the chapter [*Braids and Knots*](#quantum-observable-universe:chap:path-integrals-braiding) of the monograph \cite{leitner2026}.
+
 Throughout this section $q = |\mathbb{F}_q|$ denotes the cardinality of a finite field—a prime power, not the real deformation parameter of the archimedean chapters—so no continuous limit $q \to 1$ is taken here.
 
 For a smooth projective curve of genus $g$ over $\mathbb{F}_q$, Weil (1948) proved that the Frobenius eigenvalues $\alpha_1, \dots, \alpha_{2g}$ on $H^1$ satisfy $|\alpha_i|^2 = q$. Taking Weil's two structural inputs as named hypotheses—the functional-equation pairing $\alpha \mapsto q/\alpha$ and the Castelnuovo--Severi inequality $|\alpha|^2 \le q$—the [Hasse--Weil theorem](#quantum-observable-universe:thm:hasse-weil-bound) of the main monograph derives equality $|\alpha_i|^2 = q$ on the [local $q$-zeta function](#quantum-observable-universe:def:local-q-zeta-function), and its spectral-half-line corollary below rewrites that equality as $\mathrm{Re}(\rho_i) = 1/2$ under $\alpha_i = q^{\rho_i}$ (with the functional equation alone forcing $\sum_{i=1}^{2g} \mathrm{Re}(\rho_i) = g$).

@@ -1,3 +1,5 @@
+This section uses [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement), [*Mass Analysis*](#chap:mass-theory), [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel) and [*Predicted Particle Spectra*](#chap:predicted-spectra).
+
 Neutron-star cores test the model at extreme density. Laboratory measurements test it at ordinary density and with far higher accuracy. This section collects three such tests.
 
 The first is the fine-structure constant. [The photonic Hall data](#sec:photonic-hall-data) list Chern-insulator and kagome measurements. [The fine-structure comparison](#rem:fine-structure-observation) evaluates $\alpha_{\mathrm{EM}}$ from [the EM coupling projection](#prop:em-coupling-projection) at $q_0$ and compares it with CODATA 2022 ([data sets](#sec:fine-structure-data)).

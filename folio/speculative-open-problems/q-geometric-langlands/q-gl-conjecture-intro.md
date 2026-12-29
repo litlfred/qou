@@ -1,3 +1,5 @@
+This section uses the chapter [*Lifting and Descent*](#quantum-observable-universe:chap:torsion) of the monograph \cite{leitner2026}.
+
 The failure of the quantum differential to square to zero organises
 this section. The obstruction it measures is
 what confines the $q$-Geometric Langlands correspondence to the

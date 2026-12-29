@@ -1,3 +1,5 @@
+This section uses [*Mass Analysis*](#chap:mass-theory) and [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel).
+
 The Hecke tower with its :refterm[Markov trace]{#markov-trace} is a non-commutative probability space. The trace plays the role of expectation, and braid generators play the role of random variables. This section makes that precise and asks what happens when many of them are averaged.
 
 [The algebraic GNS embedding](#prop:algebraic-gns-embedding) is proved: a positive trace turns $H_\infty(q)$ into a pre-Hilbert space on which the algebra acts. [The completion remark](#rem:algebraic-gns-completion) states what the proposition does not prove, namely the von Neumann completion. [Its interpretation](#rem:algebraic-gns-embedding-interpretation) identifies the expected type II$_1$ factor with the Jones–Wenzl subfactor (the inclusion of operator algebras completed from the braid algebras). [The dictionary](#tbl:non-commutative-probability-dictionary-table-data) translates classical probability into these terms, and the $q$-Plancherel measure is the corresponding probability measure on partitions.

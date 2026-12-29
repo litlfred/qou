@@ -1,3 +1,5 @@
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding).
+
 The previous chapter established the knot-particle dictionary: each
 observable particle corresponds to a specific braid configuration in the
 :refterm[Iwahori--Hecke algebra]{#hecke-algebra} $H_n(q)$, and the confinement hierarchy organises

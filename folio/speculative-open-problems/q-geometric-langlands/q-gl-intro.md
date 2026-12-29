@@ -1,3 +1,5 @@
+This section uses the chapter [*Lifting and Descent*](#quantum-observable-universe:chap:torsion) of the monograph \cite{leitner2026}.
+
 The aether deformation parameter $q \in \mathbb{G}_m^{\mathrm{nt}}(k) = k^\times \setminus \mu_\infty$ ([aether deformation parameter](#quantum-observable-universe:def:aether-parameter)) endows the differential calculus of a [quantum observable universe](#quantum-observable-universe:def:quantum-observable-universe) with a one-parameter deformation. Two consequences govern this chapter:
 
 1. The $q$-deformed exterior derivative satisfies $d_q^2 \neq 0$ ([non-vanishing of $d_q^2$](#quantum-observable-universe:prop:categorical-dq-squared)). This non-vanishing canonically obstructs the flatness of $q$-connections.
