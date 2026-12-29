@@ -1246,6 +1246,50 @@ def _observational_target_block(root: Path, obs: dict[str, Any], ame: list[dict[
 
 """
 
+# Referee critique 2026-12-29, owner card "Split abstract and scorecard": the dashboard is set out
+# in parts by how each value was made, so a conditional or selected agreement is never read beside
+# an unconditional one. The part is read off the row's own *How it was made* cell; no label changes.
+_DASH_HEADER = (
+    "| Quantity | Model | Experiment | Difference | How it was made | Agreement |\n"
+    "|---|---|---|---|---|---|"
+)
+_DASH_PARTS = (
+    ("derived", "Derived from the calibrations, with no named conjecture and no choice",
+     ("derived",)),
+    ("conditional", "Conditional on a named conjecture or identification",
+     ("conditional", "identification")),
+    ("selected", "Resting on a selection (a choice or fit) or not yet classified",
+     ("selected", "unclassified", None)),
+)
+_MADE_RE = re.compile(r"#estimate-status-(calibration|derived|conditional|selected|identification|unclassified)\}")
+
+
+def _dash_made(row: str) -> str | None:
+    m = _MADE_RE.search(row)
+    return m.group(1) if m else None
+
+
+def _dashboard_tables(rows: list[str]) -> str:
+    groups: dict[str, list[str]] = {k: [] for k, _t, _s in _DASH_PARTS}
+    for row in rows:
+        made = _dash_made(row)
+        for key, _title, statuses in _DASH_PARTS:
+            if made in statuses:
+                groups[key].append(row)
+                break
+    out = []
+    for i, (key, title, _s) in enumerate(_DASH_PARTS, 1):
+        rs = groups[key]
+        out.append(f"**Part {i}. {title}** (${len(rs)}$ rows)")
+        if rs:
+            out.append(_DASH_HEADER + "\n" + "\n".join(rs))
+        else:
+            out.append("No row is in this part yet. The three measured inputs fix the scale and "
+                       "$q_0$; every other value below rests on a named conjecture, an "
+                       "identification or a choice.")
+    return "\n\n".join(out)
+
+
 def render_scorecard(root: Path) -> tuple[str, list[str]]:
     """Render ACCURACY.md only (kept for callers that need the scorecard alone)."""
     scorecard, _dashboard, errors = render_all(root)
@@ -7069,7 +7113,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
     ]
     dash_replacements: dict[str, str] = {
-        "DASHBOARD_ROWS": "\n".join(dash_rows),
+        "DASHBOARD_TABLES": _dashboard_tables(dash_rows),
         "ROW_DEPENDENCY_ROWS": dep_ledger_paper,
         "DASHBOARD_DIAG": _diag_dashboard_line(dg),
         "BINDING_MEDIAN_PCT": _fmt_fixed(_m(prod_arm["binding_2548_median_pct"]), 3),
