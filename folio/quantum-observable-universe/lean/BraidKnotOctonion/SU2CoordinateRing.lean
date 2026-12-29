@@ -55,7 +55,6 @@ theorem two_tmul (g k : CoordRing q) (x y : G) : two (g ⊗ₜ[ℂ] k) x y = fn 
 
 theorem two_diag (t : CoordRing q ⊗[ℂ] CoordRing q) (x : G) : two t x x = fn (LinearMap.mul' ℂ (CoordRing q) t) x := by
   induction t with
-  | zero => rw [map_zero, map_zero, map_zero]; rfl
   | add a b ha hb => rw [map_add, map_add, map_add, Pi.add_apply, Pi.add_apply, ha, hb]; rfl
   | tmul g k => rw [two_tmul, LinearMap.mul'_apply, map_mul]; rfl
 
@@ -95,7 +94,7 @@ theorem Δ_ne_group (P : (Fin 1 → ℂ) ≃ₗ[ℂ] (Fin 1 → ℂ)) (hq : ∀ 
     ∃ f g k : CoordRing q, Δ h.int f (g ⊗ₜ[ℂ] k) ≠ H (fun x => H (fun y => fn f (x * y) * fn g x * fn k y)) := by
   refine ⟨1, ⟨al q, al_mem q⟩, ⟨star (al q), sal_mem q⟩, fun e => ?_⟩
   have l : Δ h.int 1 ((⟨al q, al_mem q⟩ : CoordRing q) ⊗ₜ[ℂ] (⟨star (al q), sal_mem q⟩ : CoordRing q)) = 1 / 2 := by
-    rw [Δ_tmul, one_mul, mul_comm]; exact (spin_half hq hs h).2.2.2.2.2.1
+    erw [Δ_tmul, one_mul, mul_comm]; exact (spin_half hq hs h).2.2.2.2.2.1
   have r : (fun x => H (fun y => fn (1 : CoordRing q) (x * y) * fn (⟨al q, al_mem q⟩ : CoordRing q) x *
       fn (⟨star (al q), sal_mem q⟩ : CoordRing q) y)) = H (star (al q)) • al q := funext fun x => by
     rw [map_one]

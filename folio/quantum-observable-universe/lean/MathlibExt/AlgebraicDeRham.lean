@@ -1,3 +1,4 @@
+import Mathlib.Tactic.NoncommRing
 import MathlibExt.GradedDifferentialForms
 import Mathlib.Algebra.TrivSqZeroExt.Basic
 import Mathlib.LinearAlgebra.CliffordAlgebra.Fold

@@ -75,11 +75,9 @@ theorem mul_isSubcoalgebra {C C' : Submodule K (OqSU2 K q)} (h : IsSubcoalgebra 
   have key : ∀ (s : C ⊗[K] C) (t : C' ⊗[K] C'), TensorProduct.map C.subtype C.subtype s * TensorProduct.map C'.subtype C'.subtype t ∈
       LinearMap.range (TensorProduct.map (C * C').subtype (C * C').subtype) := fun s t => by
     induction s with
-    | zero => rw [map_zero, zero_mul]; exact zero_mem _
     | add a b ha hb => rw [map_add, add_mul]; exact add_mem ha hb
     | tmul a b =>
       induction t with
-      | zero => rw [map_zero, mul_zero]; exact zero_mem _
       | add c d hc hd => rw [map_add, mul_add]; exact add_mem hc hd
       | tmul c d =>
         rw [TensorProduct.map_tmul, TensorProduct.map_tmul, Algebra.TensorProduct.tmul_mul_tmul]
@@ -142,13 +140,11 @@ theorem coideal_not_split {N : ℕ} (hN : qSqNum q N = 0) {D : Submodule K (OqSU
       rw [← ht]
       generalize t = s
       induction s with
-      | zero => simp
       | add a b ha hb => simp only [map_add, Submodule.coe_add, ha, hb]
       | tmul a b => simp
     · have e : ∀ s : D ⊗[K] OqSU2 K q, p (TensorProduct.rid K D (φ.lTensor D s)) = φ (TensorProduct.lid K _ (p.rTensor _ s)) :=
         fun s => by
         induction s with
-        | zero => simp
         | add a b ha hb => simp only [map_add, ha, hb]
         | tmul a b => simp [mul_comm]
       rw [e, hp ⟨x, hx⟩ t ht, map_smul, hφ, smul_zero]

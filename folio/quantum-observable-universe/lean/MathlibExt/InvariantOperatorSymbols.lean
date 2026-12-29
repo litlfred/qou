@@ -1,3 +1,4 @@
+import Mathlib.Tactic.NoncommRing
 import MathlibExt.TangentDerivations
 import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.RingTheory.MvPolynomial.EulerIdentity
@@ -29,9 +30,16 @@ set_option autoImplicit false
 
 open Coalgebra TensorProduct MvPolynomial
 
+-- Mathlib 4.35: the bilinear-map group `M →ₗ N →ₗ End A` needs one more pending synthesis level.
+set_option maxSynthPendingDepth 3
+
 namespace MathlibExt.InvariantOperators
 
 open MathlibExt.TangentDerivations
+
+/-- `coeff m p`: the coefficient of the monomial `m` in `p` (Mathlib 4.35 spells it `p.coeff m`; this
+keeps the earlier spelling). -/
+local macro "coeff " m:term:max p:term:max : term => `(($p).coeff $m)
 
 variable {R A : Type*} [CommRing R] [CommRing A] [Bialgebra R A] {d : ℕ}
 
@@ -168,7 +176,7 @@ theorem word_append {B : Type*} [Monoid B] (f : Fin d → B) (v w : List (Fin d)
 theorem coeff_pderiv (i : Fin d) (γ : Fin d →₀ ℕ) (p : MvPolynomial (Fin d) R) :
     coeff γ (pderiv i p) = ((γ i + 1 : ℕ) : R) * coeff (γ + Finsupp.single i 1) p := by
   induction p using MvPolynomial.induction_on' with
-  | add p q hp hq => rw [map_add, coeff_add, coeff_add, hp, hq, mul_add]
+  | add p q hp hq => rw [map_add, MvPolynomial.coeff_add, MvPolynomial.coeff_add, hp, hq, mul_add]
   | monomial s a =>
     rw [pderiv_monomial, coeff_monomial, coeff_monomial]
     by_cases h : s = γ + Finsupp.single i 1
@@ -269,7 +277,7 @@ theorem monomial_mem (hF : IsFrame L t) (s : Fin d →₀ ℕ) : aeval t (monomi
   induction s using Finsupp.induction_linear with
   | zero => simp
   | add s s' h h' =>
-    rw [← one_mul (1 : R), ← monomial_mul, map_mul, Finsupp.degree_add, pow_add]
+    rw [← one_mul (1 : R), ← monomial_mul, map_mul, map_add Finsupp.degree, pow_add]
     exact Ideal.mul_mem_mul h h'
   | single i k =>
     rw [← X_pow_eq_monomial, map_pow, aeval_X, Finsupp.degree_single]
@@ -323,7 +331,7 @@ theorem word_symbol (hF : IsFrame L t) (w : List (Fin d)) : ∀ (k : ℕ) (p : M
 theorem counit_aeval (hF : IsFrame L t) (p : MvPolynomial (Fin d) R) : counit (R := R) (aeval t p) = coeff 0 p := by
   induction p using MvPolynomial.induction_on with
   | C r => rw [aeval_C, Bialgebra.counit_algebraMap, coeff_zero_C]
-  | add p q hp hq => rw [map_add, map_add, hp, hq, coeff_add]
+  | add p q hp hq => rw [map_add, map_add, hp, hq, MvPolynomial.coeff_add]
   | mul_X p i _ => rw [map_mul, aeval_X, Bialgebra.counit_mul, hF.counit_t, mul_zero, coeff_mul_X', if_neg (by simp)]
 
 theorem counit_word_aeval (hF : IsFrame L t) {w : List (Fin d)} {p : MvPolynomial (Fin d) R} (h : p.IsHomogeneous w.length) :
@@ -369,8 +377,8 @@ variable (R d) in
 /-- The polynomials of degree less than `n`. -/
 def Low (n : ℕ) : Submodule R (MvPolynomial (Fin d) R) where
   carrier := {p | ∀ α : Fin d →₀ ℕ, n ≤ α.degree → coeff α p = 0}
-  add_mem' hp hq α h := by rw [coeff_add, hp α h, hq α h, add_zero]
-  zero_mem' α _ := coeff_zero α
+  add_mem' hp hq α h := by rw [MvPolynomial.coeff_add, hp α h, hq α h, add_zero]
+  zero_mem' α _ := rfl
   smul_mem' r p hp α h := by rw [coeff_smul, hp α h, smul_zero]
 
 theorem Low_mono {m n : ℕ} (h : m ≤ n) : Low R d m ≤ Low R d n := fun _ hp α hα => hp α (h.trans hα)
@@ -555,7 +563,7 @@ theorem operators_every_item (hF : IsFrame L t) (hu : ∀ n : ℕ, IsUnit ((n + 
         rw [e]
         refine Submodule.smul_mem _ _ ?_
         have l1 : (wd α ++ wd β).length = α.degree + β.degree := by rw [List.length_append, length_wd, length_wd]
-        have l2 : (wd (α + β)).length = α.degree + β.degree := by rw [length_wd, Finsupp.degree_add]
+        have l2 : (wd (α + β)).length = α.degree + β.degree := by rw [length_wd, map_add Finsupp.degree]
         rcases lt_or_eq_of_le (show α.degree + β.degree ≤ m + n by omega) with hlt | heq
         · exact sub_mem (fun f hf => counit_word (by rwa [l1]) hf) fun f hf => counit_word (by rwa [l2]) hf
         · refine Kill_of_monomials hF (sub_mem (fun f hf => counit_word (by omega) hf) fun f hf => counit_word (by omega) hf) fun γ hγ => ?_

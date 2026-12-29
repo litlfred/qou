@@ -43,7 +43,6 @@ theorem sep_left [Module k A] [Module.Free k A] {M : Type*} [AddCommGroup M] [Mo
   rw [← h f]
   generalize t = s
   induction s with
-  | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul x y => simp
 
@@ -57,7 +56,6 @@ theorem lo_mem [Bialgebra k A] {N : Submodule k A} {n : A} (h : comul (R := k) n
   rw [← hs]
   clear hs
   induction s with
-  | zero => simp
   | add x y hx hy => simp only [map_add]; exact add_mem hx hy
   | tmul x y => simpa using N.smul_mem _ x.2
 
@@ -69,7 +67,6 @@ theorem ro_mem [Bialgebra k A] {N : Submodule k A} {n : A} (h : comul (R := k) n
   rw [← hs]
   clear hs
   induction s with
-  | zero => simp
   | add x y hx hy => simp only [map_add]; exact add_mem hx hy
   | tmul x y => simpa using N.smul_mem _ y.2
 
@@ -110,7 +107,6 @@ theorem fix_right {N : Submodule k A} {p : A →ₗ[k] N} (hp : ∀ n : N, p n =
   have e : ∀ s : A ⊗[k] A, TensorProduct.rid k A (f.lTensor A ((N.subtype ∘ₗ p).rTensor A s)) =
       p (TensorProduct.rid k A (f.lTensor A s)) := fun s => by
     induction s with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy, Submodule.coe_add]
     | tmul x y => simp
   rw [map_sub, map_sub, e, sub_eq_zero]
@@ -123,7 +119,6 @@ theorem fix_left {N : Submodule k A} {p : A →ₗ[k] N} (hp : ∀ n : N, p n = 
   have e : ∀ s : A ⊗[k] A, TensorProduct.lid k A (f.rTensor A ((N.subtype ∘ₗ p).lTensor A s)) =
       p (TensorProduct.lid k A (f.rTensor A s)) := fun s => by
     induction s with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy, Submodule.coe_add]
     | tmul x y => simp
   rw [map_sub, map_sub, e, sub_eq_zero]
@@ -144,7 +139,6 @@ theorem isSubcoalgebra_iff {D : Submodule k A} :
   have e : ∀ s : A ⊗[k] A, TensorProduct.map D.subtype D.subtype (TensorProduct.map p p s) =
       (D.subtype ∘ₗ p).rTensor A ((D.subtype ∘ₗ p).lTensor A s) := fun s => by
     induction s with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul x y => simp
   rw [e, fix_left hk hp fun f => h2 f d hd, fix_right hk hp fun f => h1 f d hd]
@@ -166,7 +160,6 @@ theorem one_mem_or {D C : Submodule k A} (hD : IsSubcoalgebra D) (hC : IsSubcoal
   obtain ⟨d, hd, c, hc, e⟩ := Submodule.mem_sup.1 h
   have h0 : ∀ s : C ⊗[k] C, TensorProduct.rid k A (f.lTensor A (TensorProduct.map C.subtype C.subtype s)) = 0 := fun s => by
     induction s with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy, add_zero]
     | tmul x y => simp [LinearMap.mem_ker.1 (f2 y.2)]
   have hc0 : lo f c = 0 := by
@@ -298,14 +291,13 @@ theorem exists_eq_ro (T : Module.End (Op k A) A) : ∃ g : A →ₗ[k] k, ∀ a,
     have e : ∀ s : A ⊗[k] A, TensorProduct.rid k A (f.lTensor A (T'.rTensor A s)) = T' (TensorProduct.rid k A (f.lTensor A s)) :=
         fun s => by
       induction s with
-      | zero => simp
       | add x y hx hy => simp only [map_add, hx, hy]
       | tmul x y => simp
     rw [map_sub, map_sub, e, sub_eq_zero]
     exact (map_smul T (op f) a).symm
   have h2 := congrArg (TensorProduct.lid k A) (congrArg (counit.rTensor A) h1)
   rw [Coalgebra.rTensor_counit_comul, ← LinearMap.comp_apply, ← LinearMap.rTensor_comp] at h2
-  simpa using h2
+  simp at h2; exact h2
 
 theorem fullyInvariant_iff (N : Submodule (Op k A) A) : N.IsFullyInvariant ↔ IsSubcoalgebra (und N) := by
   rw [isSubcoalgebra_iff hk]
