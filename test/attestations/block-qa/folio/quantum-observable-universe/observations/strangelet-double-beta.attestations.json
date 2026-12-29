@@ -182,6 +182,21 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] Lean `strangelet_double_beta : double_beta_rate q = (skein_amplitude q)^4 := rfl`, i.e. the claimed relation is the definition. The md is physics and empirical prediction (EM-dark, \"mimicking dark matter\", Γ ∼ s⁴ ≈ 10⁻⁴), none of it encoded. Numerics check: s = q^{1/2} − q^{−1/2} ≈ 0.1044 at q₀, s⁴ ≈ 1.19e−4. The skein relation is written qL₊ − q^{−1}L₋ = sL₀ with s = q^{1/2} − q^{−1/2}, which differs from the register convention σ − σ⁻¹ = q − q⁻¹ (AGENTS §7a). Also \"≈\" is fine, \"∼ 10⁻⁴\" fine."
+      },
+      {
+        "field_hash": {
+          "md": "67b52f406c7b",
+          "ts": "ce1b6bab90c6",
+          "lean": "a69dd8681bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank4",
+          "version": "v1"
+        },
+        "reviewed_tree": "b6eeed732939d18034a77bfd017d38f15e96d7ce",
+        "evidence": "Narrative: skein relation L+ - L- = sL0 with s = q - q^-1 (prop:skein-bar-antisymmetry), rate s^4. Lean: skein_amplitude q = q - q⁻¹ and double_beta_rate = s^4 over a Field; strangelet_double_beta proves rate·q^4 = (q^2-1)^4 for q ≠ 0, i.e. s^4 = (q^2-1)^4/q^4 as stated; double_beta_rate_pos proves positivity for 0<q, q≠1; descent_path the 5→4→3 crossing count. lean-direct (v4.24, -DautoImplicit=false) exit 0; axioms propext, Classical.choice, Quot.sound. The q0 numerics are a remark-level comparison, not in the Lean."
       }
     ],
     "proof-rater-strategy-clarity": [
