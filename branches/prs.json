@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T11:16:37Z",
- "generatedBy": "preview-index.yml run 52508761115",
+ "generatedAt": "2026-12-29T11:19:19Z",
+ "generatedBy": "preview-index.yml run 52509014074",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,35 @@
  },
  "prs": [
   {
+   "number": 21536,
+   "title": "Fix main on Lean 4.35: drop two no-op simp in ZeroNetDualH3",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "58510886a7d67bb75a123ba8f311e52fbd0f1586",
+   "branch": "claude/zeronetdualh3-simp-2026-12-29",
+   "updatedAt": "2026-12-29T11:17:16Z",
+   "createdAt": "2026-12-29T11:17:00Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21501,
+   "title": "More pages fully proved in Lean, with corrections (issues 21420\u201321478)",
+   "stage": "ready",
+   "labels": [],
+   "head": "8cf07e15058d695e81f407d411b3d5741af65a8f",
+   "branch": "claude/twenty-two-proved-pages-2026-12-29",
+   "updatedAt": "2026-12-29T11:16:32Z",
+   "createdAt": "2026-12-29T08:32:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
+   }
+  },
+  {
    "number": 21534,
    "title": "Quantum universe: three axioms (time, frame, Haar) and \u222bab",
    "stage": "ready",
@@ -122,21 +151,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMYXcy5aFCRrc6RyuCxYRYL9"
-   }
-  },
-  {
-   "number": 21501,
-   "title": "More pages fully proved in Lean, with corrections (issues 21420\u201321478)",
-   "stage": "ready",
-   "labels": [],
-   "head": "31d0521fc887a1f1e5549892af5ec00b500c32b4",
-   "branch": "claude/twenty-two-proved-pages-2026-12-29",
-   "updatedAt": "2026-12-29T11:13:41Z",
-   "createdAt": "2026-12-29T08:32:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
    }
   },
   {
