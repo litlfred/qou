@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/straight-volume-fundamental-cycle",
-    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/straight-volume-fundamental-cycle"
+    "id": "folio/quantum-observable-universe/q-geometry/straight-volume-fundamental-cycle",
+    "path": "folio/quantum-observable-universe/q-geometry/straight-volume-fundamental-cycle"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

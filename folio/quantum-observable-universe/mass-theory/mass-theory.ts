@@ -24,6 +24,8 @@ export default chapter({
         "transfer-matrix-level-independence",
         "mass-endomorphism-jet-tower",
         "mass-endomorphism-jet-tower-table1-data",
+        "cone-sum-figure-eight-volume",
+        "cone-sum-figure-eight-volume-proof",
         "vacuum-volume-scale",
         "vacuum-volume-scale-not-mass",
         "vacuum-volume-scale-not-mass-proof",

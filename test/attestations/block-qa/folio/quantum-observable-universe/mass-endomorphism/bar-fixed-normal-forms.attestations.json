@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/nuclear-interactions/bar-fixed-normal-forms",
-    "path": "folio/quantum-observable-universe/nuclear-interactions/bar-fixed-normal-forms"
+    "id": "folio/quantum-observable-universe/mass-endomorphism/bar-fixed-normal-forms",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/bar-fixed-normal-forms"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

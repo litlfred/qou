@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/predicted-spectra/curved-hodge-dirac-square",
-    "path": "folio/quantum-observable-universe/predicted-spectra/curved-hodge-dirac-square"
+    "id": "folio/quantum-observable-universe/measurement-observation/curved-hodge-dirac-square",
+    "path": "folio/quantum-observable-universe/measurement-observation/curved-hodge-dirac-square"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

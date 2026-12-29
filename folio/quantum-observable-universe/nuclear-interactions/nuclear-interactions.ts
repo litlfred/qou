@@ -651,6 +651,7 @@ export default chapter({
         "closed-layer-edge-classes-proof",
         "closed-shell-mean-index",
         "closed-shell-mean-index-proof",
+        "uniform-sphere-fcc-charge",
         "uniform-ball-against-separated-charges",
         "uniform-ball-against-separated-charges-proof",
       ],

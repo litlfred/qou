@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-endomorphism/dilogarithm-truncation-fails",
-    "path": "folio/quantum-observable-universe/mass-endomorphism/dilogarithm-truncation-fails"
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/dilogarithm-truncation-fails",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/dilogarithm-truncation-fails"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

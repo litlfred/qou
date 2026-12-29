@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/gromov-thurston-volume",
-    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/gromov-thurston-volume"
+    "id": "folio/quantum-observable-universe/q-geometry/gromov-thurston-volume",
+    "path": "folio/quantum-observable-universe/q-geometry/gromov-thurston-volume"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

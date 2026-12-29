@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/quantum-observable-universes/photon-electron-minimal-pair",
-    "path": "folio/quantum-observable-universe/quantum-observable-universes/photon-electron-minimal-pair"
+    "id": "folio/quantum-observable-universe/particles-defined/photon-electron-minimal-pair",
+    "path": "folio/quantum-observable-universe/particles-defined/photon-electron-minimal-pair"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

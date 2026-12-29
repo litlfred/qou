@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/closed-braid-simplicial-volume",
-    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/closed-braid-simplicial-volume"
+    "id": "folio/quantum-observable-universe/q-geometry/closed-braid-simplicial-volume",
+    "path": "folio/quantum-observable-universe/q-geometry/closed-braid-simplicial-volume"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

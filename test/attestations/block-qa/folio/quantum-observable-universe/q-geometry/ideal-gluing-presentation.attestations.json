@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/ideal-gluing-presentation",
-    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/ideal-gluing-presentation"
+    "id": "folio/quantum-observable-universe/q-geometry/ideal-gluing-presentation",
+    "path": "folio/quantum-observable-universe/q-geometry/ideal-gluing-presentation"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

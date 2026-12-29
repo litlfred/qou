@@ -2753,7 +2753,7 @@
         "conjectures": [
           {
             "label": "conj:uniform-sphere-fcc-charge",
-            "md": "folio/quantum-observable-universe/observations/uniform-sphere-fcc-charge.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/uniform-sphere-fcc-charge.md",
             "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.UniformSphereFccCharge",
             "title": "Uniform-sphere charge on the FCC cell volume"
           }
@@ -2825,7 +2825,7 @@
         "conjectures": [
           {
             "label": "conj:uniform-sphere-fcc-charge",
-            "md": "folio/quantum-observable-universe/observations/uniform-sphere-fcc-charge.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/uniform-sphere-fcc-charge.md",
             "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.UniformSphereFccCharge",
             "title": "Uniform-sphere charge on the FCC cell volume"
           },
