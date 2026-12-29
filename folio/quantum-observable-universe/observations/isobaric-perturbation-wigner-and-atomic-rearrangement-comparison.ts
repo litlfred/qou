@@ -34,7 +34,7 @@ export default remark({
     "thomas1927-tf",
     "ame2020tables",
     "scott1952",
-    "lipkin1960",
+    "lipkin1960", "nogami1964"
   ],
   computation: {
     engine: "mpmath",

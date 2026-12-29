@@ -25,7 +25,7 @@ export default theorem({
     "scott1952",
     "moller1995",
     "thomas1927-tf",
-    "lipkin1960",
+    "lipkin1960", "nogami1964"
   ],
   computation: {
     engine: "mpmath",

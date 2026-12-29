@@ -690,3 +690,7 @@ symmetric algebra of an even Hecke symmetry:
 
 **Q134.** Hardy–Towner 2015 survey, Phys. Rev. C 91, 025501, only if you keep
 3072.27(72) s in Q9.
+
+### Added after the sources batch
+
+**Q135.** `nuclear-interactions/branch-phase-mass-tower-witness.md` says "Removing the ≈ 0.76 MeV Coulomb energy of ³He". 0.764 MeV is the ³He–³H binding-energy difference; Nolen–Schiffer and Miller–Nefkens–Šlaus attribute only about 0.65–0.69 MeV of it to Coulomb, the rest to charge-symmetry breaking. The citations were removed because they do not support the sentence as written. Recommended: reword to "the ≈ 0.76 MeV ³He–³H binding-energy difference, mostly Coulomb \cite{nolen-schiffer1969, miller-nefkens-slaus1990}".
