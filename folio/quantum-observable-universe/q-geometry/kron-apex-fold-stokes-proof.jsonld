@@ -18,7 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-kron-reduction",
     "papers/quantum-observable-universe/blocks/prop-kennelly-stellar-exact"
   ],
-  "leanRef": "qou:QOU.QuantumNetworks.kron_apex_fold_stokes_statement",
+  "leanRef": "qou:QOU.QuantumNetworks.high_energy_impact_folding_rebound",
   "text": "kron-apex-fold-stokes-proof.md",
   "provenance": "authored"
 }

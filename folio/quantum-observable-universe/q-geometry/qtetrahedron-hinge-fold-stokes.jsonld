@@ -25,7 +25,7 @@
     "non-abelian-stokes",
     "q-tetrahedron"
   ],
-  "leanRef": "qou:QOU.QuantumNetworks.qtetrahedron_hinge_fold_stokes_statement",
+  "leanRef": "qou:QOU.QuantumNetworks.high_energy_impact_folding_rebound",
   "text": "qtetrahedron-hinge-fold-stokes.md",
   "provenance": "authored"
 }

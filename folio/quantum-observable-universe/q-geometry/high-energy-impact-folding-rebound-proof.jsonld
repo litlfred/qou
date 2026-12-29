@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-high-energy-impact-folding-rebound"
   ],
-  "leanRef": "qou:QOU.QuantumNetworks.pleating_stiffening_and_rebound_statement",
+  "leanRef": "qou:QOU.QuantumNetworks.high_energy_impact_folding_rebound",
   "text": "high-energy-impact-folding-rebound-proof.md",
   "provenance": "authored"
 }

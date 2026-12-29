@@ -31,7 +31,7 @@
     "non-abelian-stokes",
     "kron-reduction"
   ],
-  "leanRef": "qou:QOU.QuantumNetworks.kron_apex_fold_stokes_statement",
+  "leanRef": "qou:QOU.QuantumNetworks.high_energy_impact_folding_rebound",
   "text": "kron-apex-fold-stokes.md",
   "provenance": "authored"
 }

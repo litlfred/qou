@@ -34,7 +34,7 @@
     "restitution-staircase",
     "collision"
   ],
-  "leanRef": "qou:QOU.QuantumNetworks.pleating_stiffening_and_rebound_statement",
+  "leanRef": "qou:QOU.QuantumNetworks.high_energy_impact_folding_rebound",
   "text": "high-energy-impact-folding-rebound.md",
   "leanSource": "high-energy-impact-folding-rebound.lean",
   "provenance": "authored"
