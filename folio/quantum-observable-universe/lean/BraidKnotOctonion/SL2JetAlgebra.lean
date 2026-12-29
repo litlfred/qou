@@ -77,7 +77,7 @@ theorem D_eq (a : O R) : KaehlerDifferential.D R (O R) a = ∑ i, L (e i) a • 
       rw [← this]; abel
     change _ = ∑ j, (dAll (R := R) (x i) j : O R) • w (R := R) j
     simp only [Fin.sum_univ_three, dAll_apply, L_x]
-    have h1 : ∀ m : Ω[O R⁄R], m = (x 0 * x 3 - x 1 * x 2 : O R) • m := fun m => by rw [h, one_smul]
+    have h1 : ∀ m : Ω[O R⁄R], m = (x 0 * x 3 - x 1 * x 2 : O R) • m := fun m => by rw [h]; exact (one_smul (O R) m).symm
     fin_cases i <;> simp [act, e, w]
     · conv_lhs => rw [h1 (KaehlerDifferential.D R (O R) (x 0))]
       module

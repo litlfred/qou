@@ -34,16 +34,18 @@ noncomputable def conjT (g : SL2 R) : TangentAlgebra R (O R) →ₐ[R] TangentAl
 
 theorem conjT_inv (g : SL2 R) (z : T) : conjT g (conjT g⁻¹ z) = z := by
   have h : (conjT g).comp (conjT g⁻¹) = AlgHom.id R _ := TangentAlgebra.hom_ext
-    (fun a => by simpa [conjT] using congrArg (incl R) (DFunLike.congr_fun (conjHom_inv g) a))
-    (fun a => by simpa [conjT] using congrArg (diff R) (DFunLike.congr_fun (conjHom_inv g) a))
+    (fun a => by simp only [conjT, AlgHom.comp_apply, AlgHom.id_apply, mapT_incl]
+                 exact congrArg (incl R) (DFunLike.congr_fun (conjHom_inv g) a))
+    (fun a => by simp only [conjT, AlgHom.comp_apply, AlgHom.id_apply, mapT_diff]
+                 exact congrArg (diff R) (DFunLike.congr_fun (conjHom_inv g) a))
   exact DFunLike.congr_fun h z
 
 theorem Dv_conj (g : SL2 R) (X Y : Fin 3 → R) (z : T) : Dv (Ad g X) (Ad g Y) (conjT g z) = conjT g (Dv X Y z) :=
   D_conj (conj g) (L X) (L Y) (L (Ad g X)) (L (Ad g Y)) (L_conj g X) (L_conj g Y) z
 
-theorem L_zero : L (0 : Fin 3 → R) = 0 := by
-  have h := L_add_smul (-1 : R) 0 0
-  simpa using h
+theorem L_zero : L (0 : Fin 3 → R) = 0 := der_ext fun i => by
+  rw [L_x, Derivation.zero_apply]
+  fin_cases i <;> simp [act]
 
 theorem Dv_incl (X Y : Fin 3 → R) (a : O R) : Dv X Y (incl R a) = incl R (L X a) := D_incl _ _ a
 
@@ -169,7 +171,7 @@ theorem descent_every_item (R : Type*) [CommRing R] :
       rw [hE', hE', hE', map_mul, retr_om, zero_mul, map_zero, map_zero, smul_zero, add_zero, retr_incl, smul_eq_mul] at h1
       have h2 := congrArg toPoly h1
       rw [map_zero, map_mul, toPoly_om, toPoly_incl, mul_comm] at h2
-      have h3 := congrArg (MvPolynomial.coeff (Finsupp.single 0 1)) h2
+      have h3 := congrArg (fun p : MvPolynomial (Fin 3) (O R) => p.coeff (Finsupp.single 0 1)) h2
       simpa using h3.symm
     · intro h
       exact ⟨0, ((key X Y).2 h).symm⟩
