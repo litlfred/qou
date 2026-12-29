@@ -36,7 +36,7 @@ parent: qou-x2v3
 - Not run on this head: paper preflight, strangler ratchet, Lean build with the new pin.
 
 **Next step.**
-1. Add the six row splits the owner approved. They are a patch in the project files, `n26-n12-force-strands-2026-12-29/splits-commit.patch`, not on the branch.
+1. Add the six row splits the owner approved. Apply commit cdb09a3cec (branch `claude/named-choices-splits-2026-12-29`) to #21562 at head 46d8d44b7. The steps are in the project memory note `n26-n12-force-strands-dec29`.
 2. Run the three checks above. Keep the committed indices: `gen-volume-indices.ts` without the mathlib4 fork drops 187 Lean links.
 3. An independent check of `prop:strands-joined` and `prop:further-line` against `MathlibExt.StrandsJoined`; so far only the author's.
 4. The owner reads the pages.
