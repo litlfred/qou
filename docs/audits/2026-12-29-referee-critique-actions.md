@@ -22,7 +22,7 @@ An external critique of the monograph build at commit `78601c1cd` (2,594 pages) 
 
 - Separating unconditional results from conditional hits in the abstract and scorecard.
 - The proton/muon seam (F31, F33).
-- The description cells of F22–F25 and F28–F30 still describe the rolled-back retirements (for example "`0` `F30` hits remaining", "`90.4%` baseline reduction"), while their status cells say External input or External formula. Rewriting those cells changes the stated content of each row.
+- The description cells of F28–F30 described the rolled-back retirements; rewritten to match their status on the owner's card (texts kept below). F22–F25 already described their inputs and needed no change.
 
 ## Removed history, verbatim
 
@@ -74,3 +74,18 @@ former status: Open (upgraded from ad-hoc Fit to pure-substrate :refterm[N70]{#n
 ### Row F20-area (retired, derived from N12)
 
 owner tap 2026-12-26 21:59Z; former status: Conditional on N12
+
+## F28, F29, F30 descriptions before the rewrite (owner card 2026-12-29: rewrite to match status)
+
+### F28
+
+Empirical proton Zemach radius ($r_Z \approx 1.045\;\mathrm{fm}$) and external CODATA 2022 proton magnetic moment $\mu_p$ in precision hydrogen $21\text{-}\mathrm{cm}$ hyperfine splitting: **retired**, replaced by QOU's own Cloudy-Bag form-factor convolution and two-body pion-cloud $\mu_p^{\mathrm{QOU}}$. Over every ordered commutative ring (`QOU.StandardModel.CloudyBagZemachRadiusAndPure21cmHyperfine`), the exact unequal-scale Sachs-dipole contour-residue Zemach radius $r_Z^{\mathrm{dip}}(\Lambda_E, \Lambda_M) = (3\Lambda_E^4 + 9\Lambda_E^3\Lambda_M + 11\Lambda_E^2\Lambda_M^2 + 9\Lambda_E\Lambda_M^3 + 3\Lambda_M^4)/(\Lambda_E\Lambda_M(\Lambda_E+\Lambda_M)^3)$ satisfies the strict sum-of-squares arithmetic-mean bound $16 P_{\mathrm{dip}}(\Lambda_E, \Lambda_M) - 35(\Lambda_E+\Lambda_M)^4 = (\Lambda_E - \Lambda_M)^2(13\Lambda_E^2 + 30\Lambda_E\Lambda_M + 13\Lambda_M^2) \ge 0$, exact monopole–dipole–ball shape hierarchy, and exact Friar third-moment identity $\langle r^3\rangle_{(2)}^{\mathrm{dip}} = 3\,r_Z^{\mathrm{dip}}\langle r_E^2\rangle$. Evaluated on QOU's Cloudy-Bag radii $(r_E^{p,\mathrm{QOU}}, r_M^{p,\mathrm{QOU}})$ with zero external inputs, this yields $r_Z^{\mathrm{QOU}} = 1.06800\;\mathrm{fm}$ ($1.06558\text{–}1.07043\;\mathrm{fm}$, $-0.38\sigma$ vs CREMA 2013), $\langle r^3\rangle_{(2)}^{\mathrm{QOU}} = 2.257\;\mathrm{fm}^3$ ($-0.08\sigma$ vs CREMA 2013), $\delta_Z^{\mathrm{QOU}} = -40.34\;\mathrm{ppm}$, and pure-QOU $\nu_{21}^{\mathrm{QOU}} = 1429.89\;\mathrm{MHz}$ ($+0.67\,\%$ vs H-maser, zero CODATA $\mu_p$ or empirical $r_Z$ input)
+
+### F29
+
+Former outside continuum effective-theory and macroscopic physics formulas (standard continuum QED, QCD, electroweak, ChPT/VMD, GR, nuclear, and quantum statistical-mechanics laws) evaluated at QOU constants: **retired (`64 -> 0`)**. All `63/63` baseline probes (plus `12` bonus probes) are now derived from QOU's discrete substrate (:refterm[N64]{#named-choice-n64} and :refterm[N28]{#named-choice-n28}) across `19` sorry-free, axiom-free ring-first Lean 4 modules (`QOU.{StandardModel,Nuclear}.QOUSubstrate*`, registered in `QOU.lean`) paired with `19` passing `0`-float companion witnesses, machine-checked by `scripts/external-formula-ratchet.py`
+
+### F30
+
+Former external experimental hadron masses (PDG 2024 $M_K, M_\rho, M_\omega, M_\Delta, M_D, M_B, M_Z$) and nuclear $Q$-values (AME2020 $Q_\alpha^{\mathrm{AME}}, Q_\beta^{\mathrm{AME}}, Q_{\mathrm{cluster}}^{\mathrm{AME}}, Q_{p/2p}^{\mathrm{AME}}$) used as kinematic or phase-space inputs on hybrid decay-width, tunneling, and scattering arms: **retired (`15 -> 0`)**. Across Parts 1–3, all `15/15` probes — including all 7 production nuclear probes, `bcs_alpha`, `alpha_spectrum`, `nuclear_wave12` (`0.4135 dex` RMS + end-to-end pure-QOU `arm_E`), `she_alpha_chains` (`1.757%` med $Q_\alpha^{\mathrm{QOU}}$, `0.980 dex` pure-QOU), `sirlin_delta_r`, and the final 3 blocked-quasiparticle probes (`c2_qbeta_blocked_nilsson_orbital`, `blocked_quasiparticle_qbeta` across `6,622` staggerings, and `two_sided_blocked_qbeta` across `13,418` staggerings with 45-dps FLINT Arb BCS solvers) — have been switched to pure-QOU reduced masses $\mu_{\mathrm{QOU}}$ and explicit `comparison_boundary_experimental` targets (`0` `F30` hits remaining; `7 / 9` Strangler F-IDs retired at `0`, `90.4%` baseline reduction `105/136 -> 11/13`)
+
