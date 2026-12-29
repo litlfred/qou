@@ -36,6 +36,13 @@ abbrev O := MvPolynomial (Fin 4) R ⧸ Ideal.span {rel R}
 
 variable {R}
 
+/-- Mathlib 4.35 no longer finds the distributivity classes of `O R ⊗[R] O R` through the quotient; restate them. -/
+instance : RightDistribClass (O R ⊗[R] O R) := Distrib.rightDistribClass (O R ⊗[R] O R)
+
+instance : LeftDistribClass (O R ⊗[R] O R) := Distrib.leftDistribClass (O R ⊗[R] O R)
+
+theorem smul_O (c : R) (y : O R) : c • y = algebraMap R (O R) c * y := Algebra.smul_def c y
+
 /-- The four generators. -/
 noncomputable def x (i : Fin 4) : O R := Ideal.Quotient.mk _ (MvPolynomial.X i)
 
@@ -151,7 +158,7 @@ noncomputable instance : HopfAlgebra R (O R) :=
   HopfAlgebra.ofAlgHom antipodeO
     (hom_ext fun i => by
       have h := det (R := R)
-      change Algebra.TensorProduct.lift antipodeO (.id R _) (fun _ => .all _) (comul (R := R) (x i)) =
+      change Algebra.TensorProduct.lift antipodeO (.id R _) (fun a b => Commute.all (antipodeO (R := R) a) b) (comul (R := R) (x i)) =
         algebraMap R _ (counit (R := R) (x i : O R))
       rw [comul_x, counit_x]
       fin_cases i <;> simp [antipodeO, comulV] <;> first | linear_combination h | ring)
@@ -183,7 +190,7 @@ theorem L_bracket (v w : Fin 3 → R) : ⁅L v, L w⁆ = L (br v w) := der_ext f
 
 theorem L_add_smul (c : R) (v w : Fin 3 → R) : L (c • v + w) = c • L v + L w := der_ext fun i => by
   rw [Derivation.add_apply, Derivation.smul_apply, L_x, L_x, L_x]
-  fin_cases i <;> simp [act, Algebra.smul_def] <;> ring
+  fin_cases i <;> simp [act, smul_O] <;> ring
 
 theorem counit_L (v : Fin 3 → R) : counit (R := R) (L v (x 0)) = v 0 ∧ counit (R := R) (L v (x 1)) = v 1 ∧
     counit (R := R) (L v (x 2)) = v 2 := by
@@ -228,7 +235,7 @@ theorem exists_eq_L (E : Derivation R (O R) (O R)) (h : LeftInvariant (R := R) E
     exact eq_neg_of_add_eq_zero_left h1
   refine ⟨![φ (x 0), φ (x 1), φ (x 2)], der_ext fun i => ?_⟩
   rw [hE, comul_x, L_x]
-  fin_cases i <;> simp [act, comulV, h3, Algebra.smul_def, mul_comm, sub_eq_add_neg]
+  fin_cases i <;> simp [act, comulV, h3, smul_O, mul_comm, sub_eq_add_neg]
 
 /-! ### Conjugation -/
 
@@ -291,7 +298,7 @@ theorem L_conj (g : SL2 R) (v : Fin 3 → R) (y : O R) : L (Ad g v) (conj g y) =
     have h0 : t (Ad g v 0) = (t g.a * t g.d + t g.b * t g.c) * t (v 0) - t g.a * t g.c * t (v 1) + t g.b * t g.d * t (v 2) := by
       simp [Ad]
     have h1 : t (Ad g v 1) = -(2 * t g.a * t g.b) * t (v 0) + t g.a ^ 2 * t (v 1) - t g.b ^ 2 * t (v 2) := by
-      simp [Ad, map_ofNat]
+      simp [Ad, map_ofNat]; ring
     have h2 : t (Ad g v 2) = 2 * t g.c * t g.d * t (v 0) - t g.c ^ 2 * t (v 1) + t g.d ^ 2 * t (v 2) := by
       simp [Ad, map_ofNat]
     simp only [t] at h0 h1 h2
