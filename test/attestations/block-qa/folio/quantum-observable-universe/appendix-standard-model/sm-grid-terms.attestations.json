@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "e2b737ada97e75857625ce735736923fa9d67da2",
         "evidence": "Checked by the authoring session on 2026-12-29 (not an independent reviewer): each numbered item matches a conjunct of the bundled Lean theorem, hypotheses included; the finite sums were redone by hand; Lean compiled with v4.35.0, axioms propext, Classical.choice, Quot.sound only."
+      },
+      {
+        "field_hash": {
+          "md": "ae340d1657c8",
+          "ts": "fb0cedebfa86",
+          "lean": "c2839b79fa85",
+          "lean_statement": "801827454bf7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0beb42e0a57b991a8330268475acfbe3bb53bcfa",
+        "evidence": "Independent read-only reviewer (separate subagent, 2026-12-29) agreed with every numbered item and the narrative proof against the Lean at 0c24611e6, and disagreed with the comments around them. The authoring session then corrected those comments and gave each sector its own apartness in statement and Lean; the reviewer has not re-read the corrected text."
       }
     ]
   }
