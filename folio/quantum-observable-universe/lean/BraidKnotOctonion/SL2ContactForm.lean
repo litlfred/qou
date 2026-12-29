@@ -31,8 +31,16 @@ variable {R : Type*} [CommRing R]
 /-- `a ∈ A`, as a form of degree `0`. -/
 noncomputable abbrev c0 (a : O R) : Forms R (O R) := algebraMap (O R) (Forms R (O R)) a
 
+theorem smul_eq_c0_mul (a : O R) (y : Forms R (O R)) : a • y = c0 a * y := Algebra.smul_def a y
+
+theorem one_smul_F (y : Forms R (O R)) : (1 : O R) • y = y := by rw [smul_eq_c0_mul, c0, map_one, one_mul]
+
+theorem smul_mul_smul_F (a b : O R) (y z : Forms R (O R)) : (a • y) * (b • z) = (a * b) • (y * z) := by
+  rw [smul_eq_c0_mul, smul_eq_c0_mul, smul_eq_c0_mul, c0, c0, c0, map_mul, mul_assoc, ← mul_assoc y, ← Algebra.commutes b y]
+  simp only [mul_assoc]
+
 theorem dF_eq (a : O R) : dF R a = c0 (L (e 0) a) * W R 0 + c0 (L (e 1) a) * W R 1 + c0 (L (e 2) a) * W R 2 := by
-  rw [dF, D_eq, Fin.sum_univ_three, map_add, map_add, map_smul, map_smul, map_smul, Algebra.smul_def, Algebra.smul_def, Algebra.smul_def]
+  rw [dF, D_eq, Fin.sum_univ_three, map_add, map_add, map_smul, map_smul, map_smul, smul_eq_c0_mul, smul_eq_c0_mul, smul_eq_c0_mul]
   rfl
 
 theorem W_sq (i : Fin 3) : W R i * W R i = 0 := ExteriorAlgebra.ι_sq_zero _
@@ -61,11 +69,10 @@ theorem structure_equations : dd (W R 0) = -(W R 1 * W R 2) ∧ dd (W R 1) = -(2
   have h12 := congrArg (fun a => a • (W R 1 * W R 2)) h
   have h01 := congrArg (fun a => a • (W R 0 * W R 1)) h
   have h02 := congrArg (fun a => a • (W R 0 * W R 2)) h
-  dsimp only at h12 h01 h02
-  rw [one_smul] at h12 h01 h02
+  rw [one_smul_F] at h12 h01 h02
   refine ⟨(congrArg dd (W_eq 0)).trans ?_, (congrArg dd (W_eq 1)).trans ?_, (congrArg dd (W_eq 2)).trans ?_⟩ <;>
     simp only [Matrix.cons_val, dd_sub, dd_c0_dF] <;>
-    simp only [dF_x, Matrix.cons_val, c0_mul, add_mul, mul_add, sub_mul, mul_sub, smul_mul_smul_comm, W_sq,
+    simp only [dF_x, Matrix.cons_val, c0_mul, add_mul, mul_add, sub_mul, mul_sub, smul_mul_smul_F, W_sq,
       W_swap 1 0, W_swap 2 0, smul_zero, smul_neg]
   · linear_combination (norm := module) -h12
   · rw [two_nsmul]; linear_combination (norm := module) -h01 - h01
@@ -104,7 +111,8 @@ theorem con_vol (a : O R) : con (L (e 2)) (con (L (e 1)) (con (L (e 0)) (a • v
   have n3 : ¬(2 : Fin 3) = 1 := by decide
   rw [map_smul, map_smul, map_smul, vol3, con_W_mul, con_W_mul, con_W, lift_L, lift_L, lift_L, if_pos rfl, if_neg n1, if_neg n2, k0, k1,
     zero_mul, mul_zero, sub_zero, mul_zero, sub_zero, one_mul, con_W_mul, con_W, lift_L, lift_L, if_pos rfl, if_neg n3, k0, k1, mul_zero,
-    sub_zero, one_mul, con_W, lift_L, if_pos rfl, k1, ← Algebra.algebraMap_eq_smul_one]
+    sub_zero, one_mul, con_W, lift_L, if_pos rfl, k1]
+  exact (Algebra.algebraMap_eq_smul_one a).symm
 
 /-- Products of three anticommuting elements of square zero. -/
 theorem three_products {B : Type*} [Ring B] (V : Fin 3 → B) (hs : ∀ i, V i * V i = 0) (hw : ∀ i j, V i * V j = -(V j * V i))
@@ -148,7 +156,8 @@ theorem three_forms {y : Forms R (O R)} (hy : y ∈ ⋀[O R]^3 (Ω[O R⁄R])) : 
     funext i; exact congrArg _ (formBasis_apply i)
   have h3 : y ∈ Submodule.span (O R) (Set.range (W R)) *
       Submodule.span (O R) (Set.range (W R)) * Submodule.span (O R) (Set.range (W R)) := by
-    rw [← hr, ← pow_two, ← pow_succ]; exact hy
+    have e : ∀ P : Submodule (O R) (Forms R (O R)), P ^ 3 = P * P * P := fun P => by rw [pow_succ, pow_two]
+    rw [← hr]; exact e _ ▸ hy
   rw [Submodule.span_mul_span, Submodule.span_mul_span] at h3
   have : y ∈ Submodule.span (O R) {vol3 R} := by
     refine Submodule.span_le.2 ?_ h3
@@ -205,8 +214,7 @@ theorem theta_vol (a : O R) : a • (((↑c⁻¹ : R) • W R 0) * dd ((↑c⁻�
 theorem theta_coords : (-(2 * (c : R)) • (↑c⁻¹ : R) • W R 0) =
     c0 (x 0) * dF R (x 3) - c0 (x 3) * dF R (x 0) - c0 (x 2) * dF R (x 1) + c0 (x 1) * dF R (x 2) := by
   have h := congrArg (fun a => a • W R 0) (det (R := R))
-  dsimp only at h
-  rw [one_smul] at h
+  rw [one_smul_F] at h
   have h2 : (-(2 * (c : R)) • (↑c⁻¹ : R) • W R 0) = -(W R 0 + W R 0) := by
     rw [smul_smul, neg_mul, mul_assoc, c.mul_inv, mul_one, neg_smul, two_smul]
   rw [h2]
@@ -226,7 +234,7 @@ theorem theta_contact : ((∀ y ∈ ⋀[O R]^3 (Ω[O R⁄R]), ∃! a : O R, y = 
       rw [vol_injective hb, smul_smul, neg_mul_neg, show (c : R) * c * (↑c⁻¹ * ↑c⁻¹) = ((c : R) * ↑c⁻¹) * (c * ↑c⁻¹) by ring, hcc,
         mul_one, one_smul]
   · have h := theta_vol c (1 : O R)
-    rw [one_smul] at h
+    rw [one_smul_F] at h
     rw [h]; exact Submodule.smul_mem _ _ vol_mem
 
 theorem con_unit (η : Derivation R (O R) (O R)) (r : R) (y : Forms R (O R)) : con η (r • y) = r • con η y :=
@@ -248,7 +256,7 @@ theorem reeb_iff (η : Derivation R (O R) (O R)) : con η ((↑c⁻¹ : R) • W
   constructor
   · rintro ⟨h, k1, k2⟩
     refine Derivation.ext fun a => ?_
-    rw [hD, Fin.sum_univ_three, h, k1, k2, mul_zero, mul_zero, add_zero, add_zero, Derivation.smul_apply, Algebra.smul_def, mul_comm]
+    rw [hD, Fin.sum_univ_three, h, k1, k2, mul_zero, mul_zero, add_zero, add_zero, Derivation.smul_apply, smul_O, mul_comm]
   · rintro rfl
     have hl : ((c : R) • L (e 0 : Fin 3 → R)).liftKaehlerDifferential = (c : R) • (L (e 0 : Fin 3 → R)).liftKaehlerDifferential :=
       Derivation.liftKaehlerDifferential_unique _ _ (Derivation.ext fun a => by

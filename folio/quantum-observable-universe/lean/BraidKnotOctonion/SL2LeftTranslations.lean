@@ -32,7 +32,6 @@ theorem lid_separates {R A M ι : Type*} [CommRing R] [CommRing A] [Algebra R A]
   refine B.repr.map_eq_zero_iff.1 (Finsupp.ext fun j => he _ fun i => ?_)
   have k : ∀ z : A ⊗[R] M, e i (B.repr z j) = b.repr (TensorProduct.lid R M ((e i).rTensor M z)) j := fun z => by
     induction z with
-    | zero => simp
     | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
     | tmul a m =>
       rw [Algebra.TensorProduct.basis_repr_tmul, Finsupp.smul_apply, Finsupp.mapRange_apply, smul_eq_mul, mul_comm, ← Algebra.smul_def,
