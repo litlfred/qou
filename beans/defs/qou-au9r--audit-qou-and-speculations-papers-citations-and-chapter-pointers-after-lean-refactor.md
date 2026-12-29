@@ -11,8 +11,7 @@ tags:
 created_at: 2026-12-28T04:30:00Z
 updated_at: 2026-12-28T04:30:00Z
 parent: qou-tcvs
-blocked_by:
-    - "merge of core #1028, sci #386, qou #21091"
+# unblocked 2026-12-29 (core #1028, sci #386, qou #21091 merged)
 ---
 
 Owner, verbatim (2026-12-28T04:24:46Z): "after lean refactor completes, then the QOU and

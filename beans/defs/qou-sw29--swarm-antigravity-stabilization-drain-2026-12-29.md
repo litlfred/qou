@@ -1,0 +1,43 @@
+---
+# qou-sw29
+$schema: bean/1.0.0
+title: 'Swarm (Antigravity, non-merge): drain qou-5vkl stabilization milestone alongside qou-ho13 (2026-12-29)'
+status: in-progress
+type: task
+priority: high
+parent: qou-swrm
+created_at: 2026-12-29T23:01:54Z
+updated_at: 2026-12-29T23:01:54Z
+---
+
+## Role & Peer Coordination
+- **Coordinator session:** `92bff8c9-777d-458a-a380-8dd5bf5cc0f3` (Antigravity local Mac swarm, 8 cores / 24 GB RAM; max `<= 3` concurrent Lean `v4.35.0` workers at `LEAN_NUM_THREADS=1 -j 1 nice -n 15` + `2` lightweight non-Lean hygiene workers).
+- **Merge boundary (`STRICT`):** Non-merge worker swarm (`#never-self-merge`). Active peer swarm manager & merge steward remain on `qou-ho13`; ready non-math stabilization PRs and owner-card-approved math PRs are handed off cleanly to the active merge steward.
+- **Base `origin/main` SHA:** `34ebbd0a6ca191cdc497b5b2f74dcebb4628314e` (`2026-12-29T22:42:47Z`).
+- **Peer Exclusion Zones (DO NOT TOUCH):**
+  - `qou-mvsp` / `#21606` & `#21627` (MEQOU 4/5-paper split & Vol 0-3 detangle)
+  - `#21617` (`MathlibContrib` split batch 6)
+  - `#21530` (`qou-rlqb` precision gates — all 37 files in `#21530` excluded)
+  - `#20368` (`docs/audits/pre-transcription-baseline.json`)
+  - `#21602` (`qou-f2dd` F/N table recast), `#21624` & `#21634` (RT-3 splits & closed-access annex), `qou-afb0..afb6` (fine-structure loop bounds), `#21632` (Target 5 step 8)
+
+## Live Worktree & Sibling Lease Table (`qou-5vkl` Stabilization Drain)
+
+| Slot | Subagent | Worktree | Branch | Bean(s) | Scope & PR Gate |
+|---|---|---|---|---|---|
+| `main-base` | Coordinator | `/Users/litlfred/space_cats/qou-wt/main-base` | `origin/main` | — | **PROTECTED DONOR CACHE** (`Lean v4.35.0`, `mathlib-v4-35-0`, `MathlibContrib`, `node_modules`, pinned `index.lock.json` layers) |
+| **S1** | `c7db6e73` | `ws1-precision` | `claude/stabilize-provenance-q0-ratchets-2026-12-29` | `qou-7aum`, `qou-po7i` | Green `witness_provenance_audit --ratchet` (`stage5_exact_moment`), `witness_provenance_audit --strict` (`markov-trace-two-row-tower`), & 9 disjoint `NEW` `q0-declared` producers + shrink 236 drained rows (0 overlap w/ `#21530`; non-math PR opens directly) |
+| **S2** | `686bc1db` | `ws16-stalled-prs` | `claude/sm3f-independent-reviews-2026-12-29` | `qou-y48h`, `qou-sm3f` (item 1) | Read-per-bean status-lag audit across all 138 open `qou-5vkl` descendants + independent blind review of `prop:sm-pair-terms` & `prop:sm-constituents-complete` against Lean |
+| **S3** | `553e3ab2` | `ws2-bridge-hecke` | `claude/m8zb-deprecate-cellcontent-copies-2026-12-29` | `qou-m8zb` | Attach `@[deprecated]` to legacy `cellContent`/`axialDistance` duplicates per owner card tap `2026-12-27 15:10Z "Deprecate names only"`, verify cones on Lean v4.35.0, open Ready PR |
+| **S4** | `61627919` | `ws3-l2-physics` | `claude/en18-electrical-ringfirst-2026-12-29` | `qou-en18` | Ring-first restatement of electrical modules in `MathlibExt/Electrical/` clearing `pre-transcription`/`matrix-use` debt; verify on branch & stage for owner decision card |
+| **S5** | `c3211a7b` | `ws4-mathlib-infra` | `claude/sm3f-degree3-letters-axioms-2026-12-29` | `qou-sm3f` (items 2, 4) | Ring-first Lean proof that degree 3 under N0+N2 forces >= 3 letters + `S0`/`S2` `Axioms` structure check in `QOU/StandardModel/`; verify on branch & stage for owner decision card |
+
+## Canonical 3-Slot Dispatch Queue
+- `Do bean qou-7aum on branch claude/stabilize-provenance-q0-ratchets-2026-12-29 of repo litlfred/qou.`
+- `Do bean qou-y48h on branch claude/sm3f-independent-reviews-2026-12-29 of repo litlfred/qou.`
+- `Do bean qou-m8zb on branch claude/m8zb-deprecate-cellcontent-copies-2026-12-29 of repo litlfred/qou.`
+- `Do bean qou-en18 on branch claude/en18-electrical-ringfirst-2026-12-29 of repo litlfred/qou.`
+- `Do bean qou-sm3f on branch claude/sm3f-degree3-letters-axioms-2026-12-29 of repo litlfred/qou.`
+
+## Heartbeat Log (< 30 min interval)
+- 2026-12-29T23:01:54Z: `qou-sw29` initialized at `origin/main` `34ebbd0a6ca`; shared Lean `v4.35.0` + `mathlib-v4-35-0` + `MathlibContrib` donor cache bootstrapping in `main-base`; Wave 1A (`S1`, `S2`) + Wave 1B (`S3`, `S4`, `S5`) dispatched.
