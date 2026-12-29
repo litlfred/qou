@@ -16,12 +16,12 @@
      "keyword": "theorem",
      "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
+      "path": "folio/quantum-observable-universe/lean/ElectricalNetworks/CitedStarTriangle.lean",
       "line": 219
      },
      "package": "qou",
-     "module": "MathlibExt.Electrical.CitedStarTriangle",
-     "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.kksR_functional_tetrahedron",
+     "module": "ElectricalNetworks.CitedStarTriangle",
+     "href": "en/lean/qou/#/m/ElectricalNetworks.CitedStarTriangle/MathlibExt.Electrical.Cited.kksR_functional_tetrahedron",
      "description": {
       "layer": "L2",
       "text": "**KKS: the electric map solves the functional tetrahedron equation (3).** The five polynomials\nthat occur as denominators must be units. KKS leave this check to the reader (\"an easy\nexercise\"); it is done here in full.\nRef: [kashaev-korepanov-sergeev1998] eqs. (3), (7)."
@@ -51,12 +51,12 @@
      "keyword": "def",
      "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
+      "path": "folio/quantum-observable-universe/lean/ElectricalNetworks/CitedStarTriangle.lean",
       "line": 145
      },
      "package": "qou",
-     "module": "MathlibExt.Electrical.CitedStarTriangle",
-     "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.kksR",
+     "module": "ElectricalNetworks.CitedStarTriangle",
+     "href": "en/lean/qou/#/m/ElectricalNetworks.CitedStarTriangle/MathlibExt.Electrical.Cited.kksR",
      "description": {
       "layer": "L2",
       "text": "KKS case (ε), eq. (7): `R(x₁,x₂,x₃) = (x₁x₂/D, D, x₂x₃/D)`, `D = x₁ + x₃ + x₁x₂x₃`.\nRef: [kashaev-korepanov-sergeev1998] §3.5, eq. (7), p. 12."
@@ -70,12 +70,12 @@
      "keyword": "theorem",
      "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
+      "path": "folio/quantum-observable-universe/lean/ElectricalNetworks/CitedStarTriangle.lean",
       "line": 151
      },
      "package": "qou",
-     "module": "MathlibExt.Electrical.CitedStarTriangle",
-     "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.kksR_involutive",
+     "module": "ElectricalNetworks.CitedStarTriangle",
+     "href": "en/lean/qou/#/m/ElectricalNetworks.CitedStarTriangle/MathlibExt.Electrical.Cited.kksR_involutive",
      "description": {
       "layer": "L2",
       "text": "**KKS eq. (7): `R² = 1`.** Needs `D` and `x₂` to be units (the middle output of `R(R x)`'s `D`"
@@ -125,7 +125,7 @@
      {
       "name": "MathlibExt.Electrical.Cited.kksR_functional_tetrahedron",
       "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.kksR_functional_tetrahedron"
+      "href": "en/lean/qou/#/m/ElectricalNetworks.CitedStarTriangle/MathlibExt.Electrical.Cited.kksR_functional_tetrahedron"
      }
     ]
    },
@@ -140,12 +140,12 @@
      {
       "name": "MathlibExt.Electrical.Cited.kksR",
       "status": "stated",
-      "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.kksR"
+      "href": "en/lean/qou/#/m/ElectricalNetworks.CitedStarTriangle/MathlibExt.Electrical.Cited.kksR"
      },
      {
       "name": "MathlibExt.Electrical.Cited.kksR_involutive",
       "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.kksR_involutive"
+      "href": "en/lean/qou/#/m/ElectricalNetworks.CitedStarTriangle/MathlibExt.Electrical.Cited.kksR_involutive"
      },
      {
       "name": "MathlibExt.Tetrahedron.KunibaOkado.kksGen",
@@ -165,9 +165,9 @@
    "files": 1,
    "places": [
     {
-     "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical",
+     "path": "folio/quantum-observable-universe/lean/ElectricalNetworks",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
+     "href": "https://github.com/litlfred/qou/tree/f936da8a1f412c274ae965ac4535ffbf49693302/folio/quantum-observable-universe/lean/ElectricalNetworks"
     }
    ]
   }

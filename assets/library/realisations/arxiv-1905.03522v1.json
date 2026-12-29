@@ -16,12 +16,12 @@
      "keyword": "theorem",
      "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalBraidFamily.lean",
+      "path": "folio/quantum-observable-universe/lean/ElectricalNetworks/ElectricalBraidFamily.lean",
       "line": 71
      },
      "package": "qou",
-     "module": "MathlibExt.Electrical.ElectricalBraidFamily",
-     "href": "en/lean/qou/#/m/MathlibExt.Electrical.ElectricalBraidFamily/MathlibExt.Electrical.BraidFamily.ohm_local_yang_baxter",
+     "module": "ElectricalNetworks.ElectricalBraidFamily",
+     "href": "en/lean/qou/#/m/ElectricalNetworks.ElectricalBraidFamily/MathlibExt.Electrical.BraidFamily.ohm_local_yang_baxter",
      "description": {
       "layer": "L2",
       "text": "Gorbounov–Talalaev, Theorem 3.6: the Ohm-law operator solves the local Yang–Baxter\nequation `φ₁₂(x₁) φ₁₃(x₂) φ₂₃(x₃) = φ₂₃(x₃') φ₁₃(x₂') φ₁₂(x₁')`, with `x₂' = x₁ + x₃ - x₁x₂x₃`\na unit, `x₁' = x₁x₂/x₂'`, `x₃' = x₃x₂/x₂'`."
@@ -88,7 +88,7 @@
      {
       "name": "MathlibExt.Electrical.BraidFamily.ohm_local_yang_baxter",
       "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.Electrical.ElectricalBraidFamily/MathlibExt.Electrical.BraidFamily.ohm_local_yang_baxter"
+      "href": "en/lean/qou/#/m/ElectricalNetworks.ElectricalBraidFamily/MathlibExt.Electrical.BraidFamily.ohm_local_yang_baxter"
      }
     ]
    },
@@ -209,12 +209,12 @@
     {
      "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/quantum-networks-and-entanglement"
+     "href": "https://github.com/litlfred/qou/tree/f936da8a1f412c274ae965ac4535ffbf49693302/folio/quantum-observable-universe/quantum-networks-and-entanglement"
     },
     {
-     "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical",
+     "path": "folio/quantum-observable-universe/lean/ElectricalNetworks",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
+     "href": "https://github.com/litlfred/qou/tree/f936da8a1f412c274ae965ac4535ffbf49693302/folio/quantum-observable-universe/lean/ElectricalNetworks"
     }
    ]
   }

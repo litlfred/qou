@@ -63580,7 +63580,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T23:00:00Z",
-      "updatedAt": "2026-12-29T10:22:29Z",
+      "updatedAt": "2026-12-29T11:43:27Z",
       "preview": "User, 2026-12-13 22:51Z, verbatim: \"update/start a handover bean. ask siblongs to contribute.  have them upate every 15 minutes\".\n\n**Purpose.** When the QOU coordinator (or any thread) is recycled, read THIS bean first. It supersedes **qou-cohd** (2026-12-04, last section refresh 2026-12-06, 1476 lines), which stays as history and holds the standing user rules (its section 0); those rules still ap",
       "file": "beans/defs/qou-ho13--handover-qou-swarm-state-2026-12-13.md",
       "page": "qou-ho13/"
@@ -76427,7 +76427,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-26T21:30:00Z",
-      "updatedAt": "2026-12-29T10:07:23Z",
+      "updatedAt": "2026-12-29T10:25:28Z",
       "preview": "Found by qou-augu: aK_via_lp_dual_full.py:229 and habiro_correction_shadow_price_test.py:99\nbuild `t = np.array([...], dtype=float)` while G stays mpf, so the clarabel-MPFR LP sees a\nfloat64 cost and reports y* = 1 +- 1e-17 where the exact value is 1.\n\nGeneral class: 20 producers that call solve_operator_selection_lp contain `dtype=float`.\nAudit each: does a float64 array reach the solver? Fix at ",
       "file": "beans/defs/qou-lpf6--lp-cost-vectors-cast-to-float64.md",
       "page": "qou-lpf6/"

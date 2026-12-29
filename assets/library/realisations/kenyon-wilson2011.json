@@ -16,12 +16,12 @@
      "keyword": "theorem",
      "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/KenyonWilson.lean",
+      "path": "folio/quantum-observable-universe/lean/ElectricalNetworks/KenyonWilson.lean",
       "line": 602
      },
      "package": "qou",
-     "module": "MathlibExt.Electrical.KenyonWilson",
-     "href": "en/lean/qou/#/m/MathlibExt.Electrical.KenyonWilson/MathlibExt.Electrical.AllMinors.kenyon_wilson_response",
+     "module": "ElectricalNetworks.KenyonWilson",
+     "href": "en/lean/qou/#/m/ElectricalNetworks.KenyonWilson/MathlibExt.Electrical.AllMinors.kenyon_wilson_response",
      "description": {
       "layer": "L2",
       "text": "**Kenyon–Wilson, Theorem 1.1, response half.** For a connected network with `n` nodes, in which\npaths between interlaced pairs of nodes meet, the grove sum of a noncrossing partition `σ` divided by\nthe grove sum of `1|2|⋯|n` is a homogeneous polynomial with integer coefficients, of degree\n`n - #blocks of σ`, in the conductances of the network reduced to its nodes. The polynomial depends"
@@ -35,12 +35,12 @@
      "keyword": "theorem",
      "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/KenyonWilson.lean",
+      "path": "folio/quantum-observable-universe/lean/ElectricalNetworks/KenyonWilson.lean",
       "line": 638
      },
      "package": "qou",
-     "module": "MathlibExt.Electrical.KenyonWilson",
-     "href": "en/lean/qou/#/m/MathlibExt.Electrical.KenyonWilson/MathlibExt.Electrical.AllMinors.kenyon_wilson_resistance",
+     "module": "ElectricalNetworks.KenyonWilson",
+     "href": "en/lean/qou/#/m/ElectricalNetworks.KenyonWilson/MathlibExt.Electrical.AllMinors.kenyon_wilson_resistance",
      "description": {
       "layer": "L2",
       "text": "**Kenyon–Wilson, Theorem 1.1, resistance half.** Under the same hypotheses the grove sum of `σ`\ndivided by the grove sum of the one-block partition, the sum over spanning trees, is a homogeneous\npolynomial with integer coefficients, of degree `#blocks of σ - 1`, in the half effective\nresistances between the nodes. The polynomial depends only on `σ`."
@@ -72,12 +72,12 @@
      {
       "name": "MathlibExt.Electrical.AllMinors.kenyon_wilson_response",
       "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.Electrical.KenyonWilson/MathlibExt.Electrical.AllMinors.kenyon_wilson_response"
+      "href": "en/lean/qou/#/m/ElectricalNetworks.KenyonWilson/MathlibExt.Electrical.AllMinors.kenyon_wilson_response"
      },
      {
       "name": "MathlibExt.Electrical.AllMinors.kenyon_wilson_resistance",
       "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.Electrical.KenyonWilson/MathlibExt.Electrical.AllMinors.kenyon_wilson_resistance"
+      "href": "en/lean/qou/#/m/ElectricalNetworks.KenyonWilson/MathlibExt.Electrical.AllMinors.kenyon_wilson_resistance"
      }
     ]
    }
@@ -92,7 +92,7 @@
     {
      "path": "folio/quantum-observable-universe/lean/ToricConicOpt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/ToricConicOpt"
+     "href": "https://github.com/litlfred/qou/tree/f936da8a1f412c274ae965ac4535ffbf49693302/folio/quantum-observable-universe/lean/ToricConicOpt"
     }
    ]
   }

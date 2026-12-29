@@ -2,7 +2,7 @@
   "$schema": "folio-graph-projection/v1",
   "tile": {
     "folio": {
-      "count": 3,
+      "count": 4,
       "unit": "stickies"
     }
   },
@@ -27,7 +27,7 @@
     {
       "dir": "folio",
       "present": true,
-      "nodes": 2,
+      "nodes": 3,
       "files": [
         {
           "path": "bib-qa-images/bovier-eckhoff-gayrard-klein2002.png",
@@ -58,6 +58,11 @@
           "path": "bun.lock",
           "bytes": 53323,
           "size": "52.1 KB"
+        },
+        {
+          "path": "classifications.json",
+          "bytes": 1228,
+          "size": "1.2 KB"
         },
         {
           "path": "folio.ts",
@@ -1318,6 +1323,111 @@
           "path": "fothleitner2003-quaternionic-flags/quatrisson-structures/rank-of-quatrisson.ts",
           "bytes": 202,
           "size": "202 B"
+        },
+        {
+          "path": "lean-electrical-networks/chapter-01-kirchhoff.md",
+          "bytes": 10183,
+          "size": "9.9 KB"
+        },
+        {
+          "path": "lean-electrical-networks/chapter-02-effective-resistance.md",
+          "bytes": 16686,
+          "size": "16.3 KB"
+        },
+        {
+          "path": "lean-electrical-networks/chapter-03-infinite-networks.md",
+          "bytes": 15458,
+          "size": "15.1 KB"
+        },
+        {
+          "path": "lean-electrical-networks/chapter-04-weighted-graphs.md",
+          "bytes": 16751,
+          "size": "16.4 KB"
+        },
+        {
+          "path": "lean-electrical-networks/chapter-05-kron-reduction.md",
+          "bytes": 19192,
+          "size": "18.7 KB"
+        },
+        {
+          "path": "lean-electrical-networks/chapter-06-response-and-local-moves.md",
+          "bytes": 21293,
+          "size": "20.8 KB"
+        },
+        {
+          "path": "lean-electrical-networks/chapter-07-refinement-towers.md",
+          "bytes": 17389,
+          "size": "17.0 KB"
+        },
+        {
+          "path": "lean-electrical-networks/chapter-08-ladders-and-reactance.md",
+          "bytes": 15318,
+          "size": "15.0 KB"
+        },
+        {
+          "path": "lean-electrical-networks/chapter-09-matrix-tree.md",
+          "bytes": 13044,
+          "size": "12.7 KB"
+        },
+        {
+          "path": "lean-electrical-networks/chapter-10-forests-and-groves.md",
+          "bytes": 19157,
+          "size": "18.7 KB"
+        },
+        {
+          "path": "lean-electrical-networks/chapter-11-ihara-zeta.md",
+          "bytes": 18102,
+          "size": "17.7 KB"
+        },
+        {
+          "path": "lean-electrical-networks/chapter-12-electrical-lie-algebra.md",
+          "bytes": 15814,
+          "size": "15.4 KB"
+        },
+        {
+          "path": "lean-electrical-networks/chapter-13-root-systems-and-serre.md",
+          "bytes": 14800,
+          "size": "14.5 KB"
+        },
+        {
+          "path": "lean-electrical-networks/chapter-14-other-cartan-types.md",
+          "bytes": 15945,
+          "size": "15.6 KB"
+        },
+        {
+          "path": "lean-electrical-networks/chapter-15-electrical-group-braids.md",
+          "bytes": 16803,
+          "size": "16.4 KB"
+        },
+        {
+          "path": "lean-electrical-networks/chapter-16-orbit-of-empty-network.md",
+          "bytes": 16091,
+          "size": "15.7 KB"
+        },
+        {
+          "path": "lean-electrical-networks/chapter-17-cells-and-big-cell.md",
+          "bytes": 22426,
+          "size": "21.9 KB"
+        },
+        {
+          "path": "lean-electrical-networks/chapter-18-cellular-dirac.md",
+          "bytes": 10541,
+          "size": "10.3 KB"
+        },
+        {
+          "path": "lean-electrical-networks/chapter-19-kahler-dirac.md",
+          "bytes": 10783,
+          "size": "10.5 KB"
+        },
+        {
+          "path": "lean-electrical-networks/outline.md",
+          "bytes": 40212,
+          "size": "39.3 KB"
+        },
+        {
+          "path": "lean-electrical-networks/structure.md",
+          "bytes": 16278,
+          "size": "15.9 KB"
         },
         {
           "path": "leitner2005-formal-groups/commutative-approximation/bialgebra-on-cx.jsonld",
@@ -8721,7 +8831,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/separate-volume-forms-nucleon-charges.md",
-          "bytes": 1876,
+          "bytes": 1881,
           "size": "1.8 KB"
         },
         {
@@ -8806,18 +8916,18 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-colour-stabilizer-action.jsonld",
-          "bytes": 1134,
-          "size": "1.1 KB"
+          "bytes": 1276,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-colour-stabilizer-action.md",
-          "bytes": 5699,
-          "size": "5.6 KB"
+          "bytes": 5973,
+          "size": "5.8 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-colour-stabilizer-action.ts",
-          "bytes": 9258,
-          "size": "9.0 KB"
+          "bytes": 9308,
+          "size": "9.1 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-colour-three-strand-action.jsonld",
@@ -9301,7 +9411,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/strand-twist-datum-remark.md",
-          "bytes": 3450,
+          "bytes": 3487,
           "size": "3.4 KB"
         },
         {
@@ -9971,8 +10081,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/wz-carrier-fibre-surface-mass.md",
-          "bytes": 6923,
-          "size": "6.8 KB"
+          "bytes": 6908,
+          "size": "6.7 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/wz-carrier-fibre-surface-mass.ts",
@@ -10611,8 +10721,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/borel-partial-resolution.jsonld",
-          "bytes": 936,
-          "size": "936 B"
+          "bytes": 948,
+          "size": "948 B"
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/borel-partial-resolution.md",
@@ -10621,8 +10731,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/borel-partial-resolution.ts",
-          "bytes": 2914,
-          "size": "2.8 KB"
+          "bytes": 2926,
+          "size": "2.9 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/borel-rank-theorem-proof.jsonld",
@@ -12356,7 +12466,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/surreal-appendix-intro.md",
-          "bytes": 6087,
+          "bytes": 6088,
           "size": "5.9 KB"
         },
         {
@@ -14441,7 +14551,7 @@
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/braid-mechanics-reading.md",
-          "bytes": 4374,
+          "bytes": 4370,
           "size": "4.3 KB"
         },
         {
@@ -15256,8 +15366,8 @@
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/convention-d-is-hecke-twist.md",
-          "bytes": 3166,
-          "size": "3.1 KB"
+          "bytes": 3233,
+          "size": "3.2 KB"
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/convention-d-is-hecke-twist.ts",
@@ -19026,8 +19136,8 @@
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/why-b3.md",
-          "bytes": 697,
-          "size": "697 B"
+          "bytes": 691,
+          "size": "691 B"
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/why-b3.ts",
@@ -21906,7 +22016,7 @@
         },
         {
           "path": "quantum-observable-universe/brings-surface/exceptional-algebras-local-modules-proof.md",
-          "bytes": 7340,
+          "bytes": 7374,
           "size": "7.2 KB"
         },
         {
@@ -22106,7 +22216,7 @@
         },
         {
           "path": "quantum-observable-universe/brings-surface/genus-filtration-derivation-chain.md",
-          "bytes": 2444,
+          "bytes": 2438,
           "size": "2.4 KB"
         },
         {
@@ -23761,7 +23871,7 @@
         },
         {
           "path": "quantum-observable-universe/brings-surface/separable-algebras-level-k-proof.md",
-          "bytes": 6215,
+          "bytes": 6208,
           "size": "6.1 KB"
         },
         {
@@ -23776,7 +23886,7 @@
         },
         {
           "path": "quantum-observable-universe/brings-surface/separable-algebras-level-k.md",
-          "bytes": 1750,
+          "bytes": 1748,
           "size": "1.7 KB"
         },
         {
@@ -25641,7 +25751,7 @@
         },
         {
           "path": "quantum-observable-universe/climax-volume-mass/vertex-algebra-relations-catalogue.md",
-          "bytes": 26106,
+          "bytes": 26150,
           "size": "25.5 KB"
         },
         {
@@ -25776,7 +25886,7 @@
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/braiding-dirac-twist-defect-proof.md",
-          "bytes": 1858,
+          "bytes": 1830,
           "size": "1.8 KB"
         },
         {
@@ -25791,8 +25901,8 @@
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/braiding-dirac-twist-defect.md",
-          "bytes": 1960,
-          "size": "1.9 KB"
+          "bytes": 1891,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/dynamics-of-the-vacuum/braiding-dirac-twist-defect.ts",
@@ -27626,7 +27736,7 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/bring-genus-adams-cabling-three-generations-scope.md",
-          "bytes": 2006,
+          "bytes": 2097,
           "size": "2.0 KB"
         },
         {
@@ -27636,17 +27746,17 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/bring-genus-adams-cabling-three-generations.jsonld",
-          "bytes": 1495,
-          "size": "1.5 KB"
+          "bytes": 1479,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/bring-genus-adams-cabling-three-generations.md",
-          "bytes": 3756,
-          "size": "3.7 KB"
+          "bytes": 3965,
+          "size": "3.9 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/bring-genus-adams-cabling-three-generations.ts",
-          "bytes": 2464,
+          "bytes": 2448,
           "size": "2.4 KB"
         },
         {
@@ -28126,7 +28236,7 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/eightfold-open-problems.md",
-          "bytes": 36347,
+          "bytes": 36325,
           "size": "35.5 KB"
         },
         {
@@ -28216,17 +28326,17 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/flavor-charge-assignments.jsonld",
-          "bytes": 1162,
-          "size": "1.1 KB"
+          "bytes": 1231,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/flavor-charge-assignments.md",
-          "bytes": 11209,
-          "size": "10.9 KB"
+          "bytes": 11936,
+          "size": "11.7 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/flavor-charge-assignments.ts",
-          "bytes": 4888,
+          "bytes": 4915,
           "size": "4.8 KB"
         },
         {
@@ -28281,12 +28391,12 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/flavoured-quantum-observable-universe.md",
-          "bytes": 17109,
+          "bytes": 17060,
           "size": "16.7 KB"
         },
         {
           "path": "quantum-observable-universe/eightfold-way/flavoured-quantum-observable-universe.ts",
-          "bytes": 6226,
+          "bytes": 6219,
           "size": "6.1 KB"
         },
         {
@@ -30531,7 +30641,7 @@
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/observable-mtc-modular-proof.md",
-          "bytes": 6467,
+          "bytes": 6487,
           "size": "6.3 KB"
         },
         {
@@ -33206,7 +33316,7 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/information-theoretic-time-properties.md",
-          "bytes": 3140,
+          "bytes": 3152,
           "size": "3.1 KB"
         },
         {
@@ -34381,7 +34491,7 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/spacetime-length-distance-layers.md",
-          "bytes": 7127,
+          "bytes": 7125,
           "size": "7.0 KB"
         },
         {
@@ -34531,7 +34641,7 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/swampland-no-global-symmetry.md",
-          "bytes": 1988,
+          "bytes": 1962,
           "size": "1.9 KB"
         },
         {
@@ -34866,8 +34976,8 @@
         },
         {
           "path": "quantum-observable-universe/introduction/chapter-overview.md",
-          "bytes": 12413,
-          "size": "12.1 KB"
+          "bytes": 12447,
+          "size": "12.2 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/chapter-overview.ts",
@@ -34881,7 +34991,7 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-classification.md",
-          "bytes": 3321,
+          "bytes": 3315,
           "size": "3.2 KB"
         },
         {
@@ -34986,8 +35096,8 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-named-choices.md",
-          "bytes": 203137,
-          "size": "198.4 KB"
+          "bytes": 203545,
+          "size": "198.8 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-named-choices.ts",
@@ -35136,8 +35246,8 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro.md",
-          "bytes": 13847,
-          "size": "13.5 KB"
+          "bytes": 14275,
+          "size": "13.9 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro.ts",
@@ -35901,7 +36011,7 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/collision-augmented-dirichlet-separation.lean",
-          "bytes": 7867,
+          "bytes": 7866,
           "size": "7.7 KB"
         },
         {
@@ -36566,8 +36676,8 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/coulomb-charge.jsonld",
-          "bytes": 763,
-          "size": "763 B"
+          "bytes": 832,
+          "size": "832 B"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/coulomb-charge.lean",
@@ -36576,13 +36686,13 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/coulomb-charge.md",
-          "bytes": 9444,
-          "size": "9.2 KB"
+          "bytes": 10459,
+          "size": "10.2 KB"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/coulomb-charge.ts",
-          "bytes": 4760,
-          "size": "4.6 KB"
+          "bytes": 5425,
+          "size": "5.3 KB"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/coulomb-strong-ratio-q-rational-proof.jsonld",
@@ -39576,7 +39686,7 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/qem-cartan-line-projection.lean",
-          "bytes": 3499,
+          "bytes": 3498,
           "size": "3.4 KB"
         },
         {
@@ -40546,7 +40656,7 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/unmapped-torus-knots.md",
-          "bytes": 7278,
+          "bytes": 7291,
           "size": "7.1 KB"
         },
         {
@@ -41491,7 +41601,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/BranchPointSixNotForced.lean",
-          "bytes": 27239,
+          "bytes": 27242,
           "size": "26.6 KB"
         },
         {
@@ -49261,8 +49371,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/VolumeConstraintForcesFibreTwo.lean",
-          "bytes": 10838,
-          "size": "10.6 KB"
+          "bytes": 10798,
+          "size": "10.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/WLambdaDefectClosedForm.lean",
@@ -49591,7 +49701,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/WignerTargetEquivariance.lean",
-          "bytes": 3690,
+          "bytes": 3703,
           "size": "3.6 KB"
         },
         {
@@ -50548,6 +50658,531 @@
           "path": "quantum-observable-universe/lean/CompactQuantumMetrics/UqSl2Statements.lean",
           "bytes": 3904,
           "size": "3.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/AllMinors.lean",
+          "bytes": 20005,
+          "size": "19.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/AlternatingContraction.lean",
+          "bytes": 9170,
+          "size": "9.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/BorderedInverse.lean",
+          "bytes": 5119,
+          "size": "5.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/BraidMoveSpectrum.lean",
+          "bytes": 8788,
+          "size": "8.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/CellDiracBridge.lean",
+          "bytes": 17087,
+          "size": "16.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/CellDiracDuality.lean",
+          "bytes": 5574,
+          "size": "5.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/CitedStarTriangle.lean",
+          "bytes": 20003,
+          "size": "19.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/EfficientPerm.lean",
+          "bytes": 12969,
+          "size": "12.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalBigCell.lean",
+          "bytes": 11316,
+          "size": "11.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalBraidFamily.lean",
+          "bytes": 4235,
+          "size": "4.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalBraidKennelly.lean",
+          "bytes": 3628,
+          "size": "3.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalBraidStatements.lean",
+          "bytes": 3921,
+          "size": "3.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalBraidTypeB.lean",
+          "bytes": 6813,
+          "size": "6.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalCellRegular.lean",
+          "bytes": 14175,
+          "size": "13.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalCells.lean",
+          "bytes": 34596,
+          "size": "33.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalEfficient.lean",
+          "bytes": 22461,
+          "size": "21.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalExpBraid.lean",
+          "bytes": 34301,
+          "size": "33.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalLevels.lean",
+          "bytes": 19773,
+          "size": "19.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalLieAction.lean",
+          "bytes": 14338,
+          "size": "14.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalLieAlgebra.lean",
+          "bytes": 16747,
+          "size": "16.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalLieC3.lean",
+          "bytes": 20963,
+          "size": "20.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalLieCartan.lean",
+          "bytes": 9897,
+          "size": "9.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalLieFinite.lean",
+          "bytes": 16186,
+          "size": "15.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalLiePresentation.lean",
+          "bytes": 9364,
+          "size": "9.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalLieQuadratic.lean",
+          "bytes": 5313,
+          "size": "5.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalLieRankTwo.lean",
+          "bytes": 24487,
+          "size": "23.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalLieSimplyLaced.lean",
+          "bytes": 34919,
+          "size": "34.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalLieStabilizer.lean",
+          "bytes": 17381,
+          "size": "17.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalLieSymplectic.lean",
+          "bytes": 14959,
+          "size": "14.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalLieTheorem.lean",
+          "bytes": 17514,
+          "size": "17.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalLieTwo.lean",
+          "bytes": 7732,
+          "size": "7.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalOrbit.lean",
+          "bytes": 35471,
+          "size": "34.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalPeel.lean",
+          "bytes": 28435,
+          "size": "27.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalPlanar.lean",
+          "bytes": 14165,
+          "size": "13.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalRepresentation.lean",
+          "bytes": 11099,
+          "size": "10.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalResponse.lean",
+          "bytes": 35937,
+          "size": "35.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalSymplectic.lean",
+          "bytes": 11564,
+          "size": "11.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ElectricalWords.lean",
+          "bytes": 20562,
+          "size": "20.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/Exhaustion.lean",
+          "bytes": 12535,
+          "size": "12.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/FacetLidCone.lean",
+          "bytes": 10281,
+          "size": "10.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ForestExpansion.lean",
+          "bytes": 31433,
+          "size": "30.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ForestVectors.lean",
+          "bytes": 10164,
+          "size": "9.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/GrobnerShirshov/ElectricalTL.lean",
+          "bytes": 4521,
+          "size": "4.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/GrobnerShirshov/ElectricalTLNilpotent.lean",
+          "bytes": 2195,
+          "size": "2.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/Groves.lean",
+          "bytes": 18221,
+          "size": "17.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/Harmonic.lean",
+          "bytes": 4948,
+          "size": "4.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/IharaBass/Basic.lean",
+          "bytes": 13399,
+          "size": "13.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/IharaBass/EulerProduct.lean",
+          "bytes": 13999,
+          "size": "13.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/IharaBass/EulerStatements.lean",
+          "bytes": 2670,
+          "size": "2.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/IharaBass/ExpForm.lean",
+          "bytes": 5648,
+          "size": "5.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/IharaBass/KernelNewton.lean",
+          "bytes": 12805,
+          "size": "12.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/IharaBass/Newton.lean",
+          "bytes": 3408,
+          "size": "3.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/IharaBass/PeriodicOrbits.lean",
+          "bytes": 11101,
+          "size": "10.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/IharaBass/SylvesterBridge.lean",
+          "bytes": 6038,
+          "size": "5.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/IharaBass/WalkCount.lean",
+          "bytes": 4451,
+          "size": "4.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/IncoherentTransmission.lean",
+          "bytes": 15237,
+          "size": "14.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/KahlerDiracLattice.lean",
+          "bytes": 7079,
+          "size": "6.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/KahlerDiracOddPair.lean",
+          "bytes": 5450,
+          "size": "5.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/KahlerDiracSpin.lean",
+          "bytes": 5093,
+          "size": "5.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/KenyonWilson.lean",
+          "bytes": 33619,
+          "size": "32.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/Kirchhoff.lean",
+          "bytes": 22522,
+          "size": "22.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/Kron.lean",
+          "bytes": 16020,
+          "size": "15.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/KronGroebnerElimination.lean",
+          "bytes": 22500,
+          "size": "22.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/KronSchur.lean",
+          "bytes": 5344,
+          "size": "5.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/KronTrans.lean",
+          "bytes": 6043,
+          "size": "5.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/LadderContinuedFraction.lean",
+          "bytes": 6412,
+          "size": "6.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/LayerPeel.lean",
+          "bytes": 16071,
+          "size": "15.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/LayeredWords.lean",
+          "bytes": 7977,
+          "size": "7.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/LocalMoves.lean",
+          "bytes": 14521,
+          "size": "14.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/MatrixTree.lean",
+          "bytes": 17631,
+          "size": "17.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/MovedPoles.lean",
+          "bytes": 6944,
+          "size": "6.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/NetworkVector.lean",
+          "bytes": 13256,
+          "size": "12.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/NonabelianKron.lean",
+          "bytes": 19113,
+          "size": "18.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/NoncrossingMinors.lean",
+          "bytes": 15611,
+          "size": "15.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/NoncrossingVectors.lean",
+          "bytes": 22735,
+          "size": "22.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/OrbitDensity.lean",
+          "bytes": 20305,
+          "size": "19.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/PositiveForm.lean",
+          "bytes": 6623,
+          "size": "6.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/Pushforward.lean",
+          "bytes": 9808,
+          "size": "9.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/Reactance.lean",
+          "bytes": 16307,
+          "size": "15.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/ReactanceNetwork.lean",
+          "bytes": 13798,
+          "size": "13.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/RealLimits.lean",
+          "bytes": 2686,
+          "size": "2.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/RefinementTower.lean",
+          "bytes": 9919,
+          "size": "9.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/RingFoster.lean",
+          "bytes": 6201,
+          "size": "6.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/RingKirchhoff.lean",
+          "bytes": 8247,
+          "size": "8.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/SeriesParallel.lean",
+          "bytes": 16107,
+          "size": "15.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/SeriesSubdivision.lean",
+          "bytes": 10231,
+          "size": "10.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/SerreAlgebra.lean",
+          "bytes": 15468,
+          "size": "15.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/SerreRoots.lean",
+          "bytes": 19116,
+          "size": "18.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/SerreStrings.lean",
+          "bytes": 9950,
+          "size": "9.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/SpanningTreeCount.lean",
+          "bytes": 5024,
+          "size": "4.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/StarMesh.lean",
+          "bytes": 6490,
+          "size": "6.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/StarTriangleDuality.lean",
+          "bytes": 11988,
+          "size": "11.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/StarTriangleResponse.lean",
+          "bytes": 9932,
+          "size": "9.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/StellarAll.lean",
+          "bytes": 9152,
+          "size": "8.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/StellarMany.lean",
+          "bytes": 8604,
+          "size": "8.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/StellarRefinement.lean",
+          "bytes": 4885,
+          "size": "4.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/StellarTower.lean",
+          "bytes": 9247,
+          "size": "9.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/VacuumPrinciples.lean",
+          "bytes": 9979,
+          "size": "9.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/VoltageLaw.lean",
+          "bytes": 3074,
+          "size": "3.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/WeightedGraph/Amenable.lean",
+          "bytes": 8687,
+          "size": "8.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/WeightedGraph/Cayley.lean",
+          "bytes": 6480,
+          "size": "6.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/WeightedGraph/Cheeger.lean",
+          "bytes": 23924,
+          "size": "23.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/WeightedGraph/Flow.lean",
+          "bytes": 10374,
+          "size": "10.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/WeightedGraph/HalfLine.lean",
+          "bytes": 7234,
+          "size": "7.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/ElectricalNetworks/WeightedK4Spectrum.lean",
+          "bytes": 7052,
+          "size": "6.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb.lean",
@@ -52801,7 +53436,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/OcneanuRankFamily.lean",
-          "bytes": 14374,
+          "bytes": 14368,
           "size": "14.0 KB"
         },
         {
@@ -56956,7 +57591,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/CupEigenspace.lean",
-          "bytes": 15891,
+          "bytes": 15885,
           "size": "15.5 KB"
         },
         {
@@ -57866,23 +58501,23 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/AllMinors.lean",
-          "bytes": 20008,
-          "size": "19.5 KB"
+          "bytes": 321,
+          "size": "321 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/AlternatingContraction.lean",
-          "bytes": 9170,
-          "size": "9.0 KB"
+          "bytes": 373,
+          "size": "373 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/BorderedInverse.lean",
-          "bytes": 5119,
-          "size": "5.0 KB"
+          "bytes": 345,
+          "size": "345 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/BraidMoveSpectrum.lean",
-          "bytes": 8788,
-          "size": "8.6 KB"
+          "bytes": 353,
+          "size": "353 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/CartanMaxwellContinuumLimit.lean",
@@ -57891,18 +58526,18 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/CellDiracBridge.lean",
-          "bytes": 17090,
-          "size": "16.7 KB"
+          "bytes": 345,
+          "size": "345 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/CellDiracDuality.lean",
-          "bytes": 5574,
-          "size": "5.4 KB"
+          "bytes": 349,
+          "size": "349 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
-          "bytes": 20006,
-          "size": "19.5 KB"
+          "bytes": 353,
+          "size": "353 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ConstructiveStrataClassification.lean",
@@ -57931,163 +58566,163 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/EfficientPerm.lean",
-          "bytes": 12972,
-          "size": "12.7 KB"
+          "bytes": 337,
+          "size": "337 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalBigCell.lean",
-          "bytes": 11322,
-          "size": "11.1 KB"
+          "bytes": 353,
+          "size": "353 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalBraidFamily.lean",
-          "bytes": 4235,
-          "size": "4.1 KB"
+          "bytes": 369,
+          "size": "369 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalBraidKennelly.lean",
-          "bytes": 3631,
-          "size": "3.5 KB"
+          "bytes": 377,
+          "size": "377 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalBraidStatements.lean",
-          "bytes": 3927,
-          "size": "3.8 KB"
+          "bytes": 385,
+          "size": "385 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalBraidTypeB.lean",
-          "bytes": 6816,
-          "size": "6.7 KB"
+          "bytes": 365,
+          "size": "365 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalCellRegular.lean",
-          "bytes": 14178,
-          "size": "13.8 KB"
+          "bytes": 369,
+          "size": "369 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalCells.lean",
-          "bytes": 34602,
-          "size": "33.8 KB"
+          "bytes": 345,
+          "size": "345 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalEfficient.lean",
-          "bytes": 22467,
-          "size": "21.9 KB"
+          "bytes": 361,
+          "size": "361 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalExpBraid.lean",
-          "bytes": 34301,
-          "size": "33.5 KB"
+          "bytes": 357,
+          "size": "357 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLevels.lean",
-          "bytes": 19779,
-          "size": "19.3 KB"
+          "bytes": 349,
+          "size": "349 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieAction.lean",
-          "bytes": 14341,
-          "size": "14.0 KB"
+          "bytes": 361,
+          "size": "361 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieAlgebra.lean",
-          "bytes": 16747,
-          "size": "16.4 KB"
+          "bytes": 365,
+          "size": "365 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieC3.lean",
-          "bytes": 20966,
-          "size": "20.5 KB"
+          "bytes": 503,
+          "size": "503 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieCartan.lean",
-          "bytes": 9900,
-          "size": "9.7 KB"
+          "bytes": 361,
+          "size": "361 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieFinite.lean",
-          "bytes": 16189,
-          "size": "15.8 KB"
+          "bytes": 361,
+          "size": "361 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLiePresentation.lean",
-          "bytes": 9367,
-          "size": "9.1 KB"
+          "bytes": 385,
+          "size": "385 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieQuadratic.lean",
-          "bytes": 5319,
-          "size": "5.2 KB"
+          "bytes": 373,
+          "size": "373 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieRankTwo.lean",
-          "bytes": 24490,
-          "size": "23.9 KB"
+          "bytes": 365,
+          "size": "365 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieSimplyLaced.lean",
-          "bytes": 34925,
-          "size": "34.1 KB"
+          "bytes": 381,
+          "size": "381 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieStabilizer.lean",
-          "bytes": 17384,
-          "size": "17.0 KB"
+          "bytes": 377,
+          "size": "377 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieSymplectic.lean",
-          "bytes": 14965,
-          "size": "14.6 KB"
+          "bytes": 377,
+          "size": "377 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieTheorem.lean",
-          "bytes": 17517,
-          "size": "17.1 KB"
+          "bytes": 365,
+          "size": "365 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieTwo.lean",
-          "bytes": 7735,
-          "size": "7.6 KB"
+          "bytes": 349,
+          "size": "349 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalOrbit.lean",
-          "bytes": 35477,
-          "size": "34.6 KB"
+          "bytes": 345,
+          "size": "345 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalPeel.lean",
-          "bytes": 28438,
-          "size": "27.8 KB"
+          "bytes": 341,
+          "size": "341 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalPlanar.lean",
-          "bytes": 14168,
-          "size": "13.8 KB"
+          "bytes": 349,
+          "size": "349 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalRepresentation.lean",
-          "bytes": 11102,
-          "size": "10.8 KB"
+          "bytes": 381,
+          "size": "381 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalResponse.lean",
-          "bytes": 35940,
-          "size": "35.1 KB"
+          "bytes": 357,
+          "size": "357 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalSymplectic.lean",
-          "bytes": 11570,
-          "size": "11.3 KB"
+          "bytes": 365,
+          "size": "365 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalWords.lean",
-          "bytes": 20562,
-          "size": "20.1 KB"
+          "bytes": 345,
+          "size": "345 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/Exhaustion.lean",
-          "bytes": 12538,
-          "size": "12.2 KB"
+          "bytes": 325,
+          "size": "325 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/FacetBrocardSpiral.lean",
@@ -58096,8 +58731,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/FacetLidCone.lean",
-          "bytes": 10284,
-          "size": "10.0 KB"
+          "bytes": 333,
+          "size": "333 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/FacetSqrt3Flip.lean",
@@ -58116,23 +58751,23 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ForestExpansion.lean",
-          "bytes": 31439,
-          "size": "30.7 KB"
+          "bytes": 345,
+          "size": "345 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ForestVectors.lean",
-          "bytes": 10167,
-          "size": "9.9 KB"
+          "bytes": 337,
+          "size": "337 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/Groves.lean",
-          "bytes": 18224,
-          "size": "17.8 KB"
+          "bytes": 309,
+          "size": "309 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/Harmonic.lean",
-          "bytes": 4951,
-          "size": "4.8 KB"
+          "bytes": 317,
+          "size": "317 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/HoneycombGapless.lean",
@@ -58141,73 +58776,73 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/IncoherentTransmission.lean",
-          "bytes": 15237,
-          "size": "14.9 KB"
+          "bytes": 373,
+          "size": "373 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/KahlerDiracLattice.lean",
-          "bytes": 7082,
-          "size": "6.9 KB"
+          "bytes": 357,
+          "size": "357 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/KahlerDiracOddPair.lean",
-          "bytes": 5453,
-          "size": "5.3 KB"
+          "bytes": 515,
+          "size": "515 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/KahlerDiracSpin.lean",
-          "bytes": 5093,
-          "size": "5.0 KB"
+          "bytes": 345,
+          "size": "345 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/KenyonWilson.lean",
-          "bytes": 33625,
-          "size": "32.8 KB"
+          "bytes": 333,
+          "size": "333 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/Kirchhoff.lean",
-          "bytes": 22522,
-          "size": "22.0 KB"
+          "bytes": 321,
+          "size": "321 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/Kron.lean",
-          "bytes": 16023,
-          "size": "15.6 KB"
+          "bytes": 301,
+          "size": "301 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/KronGroebnerElimination.lean",
-          "bytes": 22500,
-          "size": "22.0 KB"
+          "bytes": 377,
+          "size": "377 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/KronSchur.lean",
-          "bytes": 5347,
-          "size": "5.2 KB"
+          "bytes": 321,
+          "size": "321 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/KronTrans.lean",
-          "bytes": 6046,
-          "size": "5.9 KB"
+          "bytes": 321,
+          "size": "321 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/LadderContinuedFraction.lean",
-          "bytes": 6415,
-          "size": "6.3 KB"
+          "bytes": 377,
+          "size": "377 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/LayerPeel.lean",
-          "bytes": 16074,
-          "size": "15.7 KB"
+          "bytes": 321,
+          "size": "321 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/LayeredWords.lean",
-          "bytes": 7977,
-          "size": "7.8 KB"
+          "bytes": 333,
+          "size": "333 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/LocalMoves.lean",
-          "bytes": 14521,
-          "size": "14.2 KB"
+          "bytes": 325,
+          "size": "325 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/MarkovKron.lean",
@@ -58226,143 +58861,143 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/MatrixTree.lean",
-          "bytes": 17634,
-          "size": "17.2 KB"
+          "bytes": 325,
+          "size": "325 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/MovedPoles.lean",
-          "bytes": 6944,
-          "size": "6.8 KB"
+          "bytes": 325,
+          "size": "325 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/NetworkVector.lean",
-          "bytes": 13259,
-          "size": "12.9 KB"
+          "bytes": 337,
+          "size": "337 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/NonabelianKron.lean",
-          "bytes": 19116,
-          "size": "18.7 KB"
+          "bytes": 341,
+          "size": "341 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/NoncrossingMinors.lean",
-          "bytes": 15614,
-          "size": "15.2 KB"
+          "bytes": 353,
+          "size": "353 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/NoncrossingVectors.lean",
-          "bytes": 22738,
-          "size": "22.2 KB"
+          "bytes": 357,
+          "size": "357 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/OrbitDensity.lean",
-          "bytes": 20311,
-          "size": "19.8 KB"
+          "bytes": 333,
+          "size": "333 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/PositiveForm.lean",
-          "bytes": 6623,
-          "size": "6.5 KB"
+          "bytes": 333,
+          "size": "333 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/Pushforward.lean",
-          "bytes": 9811,
-          "size": "9.6 KB"
+          "bytes": 329,
+          "size": "329 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/Reactance.lean",
-          "bytes": 16310,
-          "size": "15.9 KB"
+          "bytes": 321,
+          "size": "321 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/ReactanceNetwork.lean",
-          "bytes": 13801,
-          "size": "13.5 KB"
+          "bytes": 349,
+          "size": "349 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/RealLimits.lean",
-          "bytes": 2689,
-          "size": "2.6 KB"
+          "bytes": 325,
+          "size": "325 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/RefinementTower.lean",
-          "bytes": 9925,
-          "size": "9.7 KB"
+          "bytes": 345,
+          "size": "345 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/RingFoster.lean",
-          "bytes": 6204,
-          "size": "6.1 KB"
+          "bytes": 325,
+          "size": "325 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/RingKirchhoff.lean",
-          "bytes": 8250,
-          "size": "8.1 KB"
+          "bytes": 337,
+          "size": "337 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/SeriesParallel.lean",
-          "bytes": 16110,
-          "size": "15.7 KB"
+          "bytes": 341,
+          "size": "341 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/SeriesSubdivision.lean",
-          "bytes": 10234,
-          "size": "10.0 KB"
+          "bytes": 353,
+          "size": "353 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/SerreAlgebra.lean",
-          "bytes": 15474,
-          "size": "15.1 KB"
+          "bytes": 333,
+          "size": "333 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/SerreRoots.lean",
-          "bytes": 19119,
-          "size": "18.7 KB"
+          "bytes": 325,
+          "size": "325 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/SerreStrings.lean",
-          "bytes": 9950,
-          "size": "9.7 KB"
+          "bytes": 333,
+          "size": "333 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/SpanningTreeCount.lean",
-          "bytes": 5027,
-          "size": "4.9 KB"
+          "bytes": 353,
+          "size": "353 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/StarMesh.lean",
-          "bytes": 6493,
-          "size": "6.3 KB"
+          "bytes": 317,
+          "size": "317 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/StarTriangleDuality.lean",
-          "bytes": 11991,
-          "size": "11.7 KB"
+          "bytes": 361,
+          "size": "361 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/StarTriangleResponse.lean",
-          "bytes": 9935,
-          "size": "9.7 KB"
+          "bytes": 365,
+          "size": "365 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/StellarAll.lean",
-          "bytes": 9155,
-          "size": "8.9 KB"
+          "bytes": 325,
+          "size": "325 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/StellarMany.lean",
-          "bytes": 8610,
-          "size": "8.4 KB"
+          "bytes": 329,
+          "size": "329 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/StellarRefinement.lean",
-          "bytes": 4888,
-          "size": "4.8 KB"
+          "bytes": 353,
+          "size": "353 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/StellarTower.lean",
-          "bytes": 9250,
-          "size": "9.0 KB"
+          "bytes": 333,
+          "size": "333 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/TetFlipWindow.lean",
@@ -58376,18 +59011,18 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/VacuumPrinciples.lean",
-          "bytes": 9979,
-          "size": "9.7 KB"
+          "bytes": 349,
+          "size": "349 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/VoltageLaw.lean",
-          "bytes": 3077,
-          "size": "3.0 KB"
+          "bytes": 325,
+          "size": "325 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/WeightedK4Spectrum.lean",
-          "bytes": 7052,
-          "size": "6.9 KB"
+          "bytes": 357,
+          "size": "357 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/EmbeddingLocalHomology.lean",
@@ -59856,48 +60491,48 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/IharaBass/Basic.lean",
-          "bytes": 13391,
-          "size": "13.1 KB"
+          "bytes": 323,
+          "size": "323 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/IharaBass/EulerProduct.lean",
-          "bytes": 13975,
-          "size": "13.6 KB"
+          "bytes": 351,
+          "size": "351 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/IharaBass/EulerStatements.lean",
-          "bytes": 2662,
-          "size": "2.6 KB"
+          "bytes": 363,
+          "size": "363 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/IharaBass/ExpForm.lean",
-          "bytes": 5640,
-          "size": "5.5 KB"
+          "bytes": 331,
+          "size": "331 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/IharaBass/KernelNewton.lean",
-          "bytes": 12797,
-          "size": "12.5 KB"
+          "bytes": 351,
+          "size": "351 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/IharaBass/Newton.lean",
-          "bytes": 3392,
-          "size": "3.3 KB"
+          "bytes": 327,
+          "size": "327 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/IharaBass/PeriodicOrbits.lean",
-          "bytes": 11101,
-          "size": "10.8 KB"
+          "bytes": 359,
+          "size": "359 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/IharaBass/SylvesterBridge.lean",
-          "bytes": 6038,
-          "size": "5.9 KB"
+          "bytes": 363,
+          "size": "363 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/IharaBass/WalkCount.lean",
-          "bytes": 4443,
-          "size": "4.3 KB"
+          "bytes": 339,
+          "size": "339 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/ImaginarySquareRoot.lean",
@@ -66120,6 +66755,11 @@
           "size": "17.8 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/MathlibExt/TimeDifference.lean",
+          "bytes": 19753,
+          "size": "19.3 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/MathlibExt/TimeSlots.lean",
           "bytes": 4768,
           "size": "4.7 KB"
@@ -66301,7 +66941,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/TranscriptionFibreRankTwo.lean",
-          "bytes": 4214,
+          "bytes": 4208,
           "size": "4.1 KB"
         },
         {
@@ -66636,7 +67276,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/VacuumAlgebra.lean",
-          "bytes": 11259,
+          "bytes": 11253,
           "size": "11.0 KB"
         },
         {
@@ -66646,7 +67286,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/VacuumAlgebraQuantumPlane.lean",
-          "bytes": 4908,
+          "bytes": 4898,
           "size": "4.8 KB"
         },
         {
@@ -66826,28 +67466,28 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/WeightedGraph/Amenable.lean",
-          "bytes": 8679,
-          "size": "8.5 KB"
+          "bytes": 351,
+          "size": "351 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/WeightedGraph/Cayley.lean",
-          "bytes": 6472,
-          "size": "6.3 KB"
+          "bytes": 343,
+          "size": "343 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/WeightedGraph/Cheeger.lean",
-          "bytes": 23924,
-          "size": "23.4 KB"
+          "bytes": 347,
+          "size": "347 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/WeightedGraph/Flow.lean",
-          "bytes": 10366,
-          "size": "10.1 KB"
+          "bytes": 335,
+          "size": "335 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/WeightedGraph/HalfLine.lean",
-          "bytes": 7226,
-          "size": "7.1 KB"
+          "bytes": 351,
+          "size": "351 B"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/WeightedProductBound.lean",
@@ -67416,7 +68056,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 1117738,
+          "bytes": 1117771,
           "size": "1.1 MB"
         },
         {
@@ -67956,7 +68596,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/ColourVacuumRingGrowth.lean",
-          "bytes": 36362,
+          "bytes": 36338,
           "size": "35.5 KB"
         },
         {
@@ -68366,7 +69006,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/FibreCoamenabilityTL.lean",
-          "bytes": 4134,
+          "bytes": 4128,
           "size": "4.0 KB"
         },
         {
@@ -71091,7 +71731,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/SnakeBraidEveryRank.lean",
-          "bytes": 9345,
+          "bytes": 9339,
           "size": "9.1 KB"
         },
         {
@@ -71296,7 +71936,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/VacuumRingNoetherianRank.lean",
-          "bytes": 4216,
+          "bytes": 4210,
           "size": "4.1 KB"
         },
         {
@@ -71321,12 +71961,12 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/WeakDoubletFlatRank.lean",
-          "bytes": 1403,
+          "bytes": 1404,
           "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/WeakDoubletRankNaturality.lean",
-          "bytes": 2305,
+          "bytes": 2306,
           "size": "2.3 KB"
         },
         {
@@ -72746,7 +73386,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/WignerAxiom.lean",
-          "bytes": 6986,
+          "bytes": 7012,
           "size": "6.8 KB"
         },
         {
@@ -74366,7 +75006,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/CalculusDimensionObstruction.lean",
-          "bytes": 9436,
+          "bytes": 9430,
           "size": "9.2 KB"
         },
         {
@@ -74406,8 +75046,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/CategoricalFoundations.lean",
-          "bytes": 46086,
-          "size": "45.0 KB"
+          "bytes": 46272,
+          "size": "45.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/CategoricalHamiltonianLegendre.lean",
@@ -74606,8 +75246,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/ClassicalLimitObstruction.lean",
-          "bytes": 4753,
-          "size": "4.6 KB"
+          "bytes": 4779,
+          "size": "4.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/ClassicalLogBindingCycleCount.lean",
@@ -75406,17 +76046,17 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/FibreBraidingStandard.lean",
-          "bytes": 8996,
+          "bytes": 8987,
           "size": "8.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/FibreRankChirality.lean",
-          "bytes": 3792,
+          "bytes": 3771,
           "size": "3.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/FibreRankLoopScalar.lean",
-          "bytes": 4264,
+          "bytes": 4252,
           "size": "4.2 KB"
         },
         {
@@ -75651,7 +76291,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/FlavourCentralPhase.lean",
-          "bytes": 10953,
+          "bytes": 10939,
           "size": "10.7 KB"
         },
         {
@@ -75671,7 +76311,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/FlavouredQuantumObservableUniverse.lean",
-          "bytes": 8680,
+          "bytes": 8659,
           "size": "8.5 KB"
         },
         {
@@ -75776,8 +76416,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/FunctorialQOUModelsAndNaturality.lean",
-          "bytes": 84327,
-          "size": "82.4 KB"
+          "bytes": 84553,
+          "size": "82.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/GActionOnSubstrate.lean",
@@ -77931,7 +78571,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/QFaithfulObservableUniverseWitness.lean",
-          "bytes": 157675,
+          "bytes": 157663,
           "size": "154.0 KB"
         },
         {
@@ -78196,7 +78836,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/QuVsQouAxiomBridge.lean",
-          "bytes": 3762,
+          "bytes": 3742,
           "size": "3.7 KB"
         },
         {
@@ -79226,12 +79866,12 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/VacuumNoetherianCoamenable.lean",
-          "bytes": 3160,
+          "bytes": 3144,
           "size": "3.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/VacuumNoetherianRankTwo.lean",
-          "bytes": 1096,
+          "bytes": 1082,
           "size": "1.1 KB"
         },
         {
@@ -79256,12 +79896,12 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/VolumeForm.lean",
-          "bytes": 4159,
+          "bytes": 4152,
           "size": "4.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/VolumeFormDegree.lean",
-          "bytes": 10319,
+          "bytes": 10316,
           "size": "10.1 KB"
         },
         {
@@ -79381,7 +80021,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/Z2Witness.lean",
-          "bytes": 37485,
+          "bytes": 37479,
           "size": "36.6 KB"
         },
         {
@@ -79496,7 +80136,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/volume_from_rigidity.lean",
-          "bytes": 6838,
+          "bytes": 6831,
           "size": "6.7 KB"
         },
         {
@@ -79526,7 +80166,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/EightfoldWay/AlternatingChannelRowCap.lean",
-          "bytes": 4632,
+          "bytes": 4625,
           "size": "4.5 KB"
         },
         {
@@ -79901,7 +80541,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/EightfoldWay/JointVolumeForm.lean",
-          "bytes": 4019,
+          "bytes": 4016,
           "size": "3.9 KB"
         },
         {
@@ -81071,7 +81711,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/FluidDynamics/qou_ns_in_qou.lean",
-          "bytes": 9006,
+          "bytes": 9000,
           "size": "8.8 KB"
         },
         {
@@ -81226,13 +81866,13 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/ElectricalTL.lean",
-          "bytes": 4521,
-          "size": "4.4 KB"
+          "bytes": 361,
+          "size": "361 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/ElectricalTLNilpotent.lean",
-          "bytes": 2183,
-          "size": "2.1 KB"
+          "bytes": 397,
+          "size": "397 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/FilteredSplayPBW.lean",
@@ -91001,7 +91641,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/GibbsVertexState.lean",
-          "bytes": 17941,
+          "bytes": 17942,
           "size": "17.5 KB"
         },
         {
@@ -92611,7 +93251,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/QuartetFromRankTwo.lean",
-          "bytes": 3152,
+          "bytes": 3150,
           "size": "3.1 KB"
         },
         {
@@ -95116,7 +95756,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/PreTranscription/T2BraidedMetricDeterminant.lean",
-          "bytes": 5872,
+          "bytes": 5874,
           "size": "5.7 KB"
         },
         {
@@ -95456,7 +96096,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/PreTranscription/T2QuVsQouAxiomUnbundling.lean",
-          "bytes": 12110,
+          "bytes": 12097,
           "size": "11.8 KB"
         },
         {
@@ -95481,7 +96121,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/PreTranscription/T2ReebUnitWeight.lean",
-          "bytes": 1344,
+          "bytes": 1343,
           "size": "1.3 KB"
         },
         {
@@ -95606,7 +96246,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/PreTranscription/T2VacuumKoszulExclusion.lean",
-          "bytes": 5054,
+          "bytes": 5051,
           "size": "4.9 KB"
         },
         {
@@ -95901,7 +96541,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/QuantumObservableUniverses/VertexOperatorTowerGraph.lean",
-          "bytes": 7593,
+          "bytes": 7592,
           "size": "7.4 KB"
         },
         {
@@ -96201,7 +96841,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/BraidingNaturalitySimplicityN68AndEulerPositivityN20.lean",
-          "bytes": 43887,
+          "bytes": 43947,
           "size": "42.9 KB"
         },
         {
@@ -96261,7 +96901,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/BringMultiplicityPlane.lean",
-          "bytes": 10249,
+          "bytes": 10248,
           "size": "10.0 KB"
         },
         {
@@ -97026,7 +97666,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/F18HiggsDoubletCount.lean",
-          "bytes": 12279,
+          "bytes": 12269,
           "size": "12.0 KB"
         },
         {
@@ -98131,7 +98771,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/N32N34RibbonDualityAndSUq5UnimodularityAttack.lean",
-          "bytes": 50341,
+          "bytes": 50339,
           "size": "49.2 KB"
         },
         {
@@ -98216,7 +98856,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/N68ChiralityTranscribedSimplicity.lean",
-          "bytes": 18868,
+          "bytes": 18873,
           "size": "18.4 KB"
         },
         {
@@ -98261,7 +98901,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/NTableWave4F16F6F2F19N63Closures.lean",
-          "bytes": 23930,
+          "bytes": 23924,
           "size": "23.4 KB"
         },
         {
@@ -98271,7 +98911,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/NTableWave6WaveBHardRoots.lean",
-          "bytes": 19972,
+          "bytes": 19971,
           "size": "19.5 KB"
         },
         {
@@ -99796,7 +100436,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/VevDoubletLoopClosure.lean",
-          "bytes": 6914,
+          "bytes": 6916,
           "size": "6.8 KB"
         },
         {
@@ -200766,8 +201406,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/lakefile.toml",
-          "bytes": 5509,
-          "size": "5.4 KB"
+          "bytes": 5672,
+          "size": "5.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/lean-toolchain",
@@ -202366,7 +203006,7 @@
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/hkr-theorem.md",
-          "bytes": 2790,
+          "bytes": 2803,
           "size": "2.7 KB"
         },
         {
@@ -203171,13 +203811,13 @@
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/ordering-jet-compatibility.lean",
-          "bytes": 15817,
-          "size": "15.4 KB"
+          "bytes": 15833,
+          "size": "15.5 KB"
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/ordering-jet-compatibility.md",
-          "bytes": 2304,
-          "size": "2.3 KB"
+          "bytes": 2295,
+          "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/ordering-jet-compatibility.ts",
@@ -213986,7 +214626,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-archimedean-realisation/wenzl-bridge-ribbon-trace-proof.md",
-          "bytes": 4174,
+          "bytes": 4177,
           "size": "4.1 KB"
         },
         {
@@ -214006,7 +214646,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-archimedean-realisation/wenzl-bridge-ribbon-trace.md",
-          "bytes": 2447,
+          "bytes": 2461,
           "size": "2.4 KB"
         },
         {
@@ -215981,7 +216621,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/h3-markov-wenzl-weights-context.md",
-          "bytes": 6617,
+          "bytes": 6608,
           "size": "6.5 KB"
         },
         {
@@ -215996,8 +216636,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/h3-markov-wenzl-weights-proof.md",
-          "bytes": 6093,
-          "size": "6.0 KB"
+          "bytes": 6078,
+          "size": "5.9 KB"
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/h3-markov-wenzl-weights-proof.ts",
@@ -225486,8 +226126,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/deuteron-fusion-frame.md",
-          "bytes": 2490,
-          "size": "2.4 KB"
+          "bytes": 2578,
+          "size": "2.5 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/deuteron-fusion-frame.ts",
@@ -225536,8 +226176,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/em-coupling-projection.md",
-          "bytes": 3831,
-          "size": "3.7 KB"
+          "bytes": 3869,
+          "size": "3.8 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/em-coupling-projection.qa.json",
@@ -225976,8 +226616,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/gauge-coupling-uniqueness.md",
-          "bytes": 1006,
-          "size": "1006 B"
+          "bytes": 1003,
+          "size": "1003 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/gauge-coupling-uniqueness.ts",
@@ -227111,7 +227751,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/rem-em-spectral-singlet-unit-object.md",
-          "bytes": 2560,
+          "bytes": 2551,
           "size": "2.5 KB"
         },
         {
@@ -228951,7 +229591,7 @@
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/aether-classical-intro.md",
-          "bytes": 1737,
+          "bytes": 1750,
           "size": "1.7 KB"
         },
         {
@@ -229566,7 +230206,7 @@
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/discrete-planck-step.md",
-          "bytes": 2831,
+          "bytes": 2842,
           "size": "2.8 KB"
         },
         {
@@ -230456,8 +231096,8 @@
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/mechanics-of-the-aether-chapter-thread.md",
-          "bytes": 2190,
-          "size": "2.1 KB"
+          "bytes": 2203,
+          "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/mechanics-of-the-aether-chapter-thread.ts",
@@ -231691,7 +232331,7 @@
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/qou-obstruction-reduction-proof.md",
-          "bytes": 3854,
+          "bytes": 3893,
           "size": "3.8 KB"
         },
         {
@@ -231721,8 +232361,8 @@
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/qou-obstruction-reduction-table2-data.md",
-          "bytes": 486,
-          "size": "486 B"
+          "bytes": 499,
+          "size": "499 B"
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/qou-obstruction-reduction-table2-data.ts",
@@ -231766,7 +232406,7 @@
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/qou-obstruction-reduction.md",
-          "bytes": 1223,
+          "bytes": 1249,
           "size": "1.2 KB"
         },
         {
@@ -232271,7 +232911,7 @@
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/skein-resolution-obstruction.md",
-          "bytes": 2013,
+          "bytes": 2026,
           "size": "2.0 KB"
         },
         {
@@ -232776,18 +233416,18 @@
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/wigner-axiom.jsonld",
-          "bytes": 1080,
+          "bytes": 1093,
           "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/wigner-axiom.md",
-          "bytes": 4152,
-          "size": "4.1 KB"
+          "bytes": 4337,
+          "size": "4.2 KB"
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/wigner-axiom.ts",
-          "bytes": 2163,
-          "size": "2.1 KB"
+          "bytes": 2511,
+          "size": "2.5 KB"
         },
         {
           "path": "quantum-observable-universe/mechanics-of-the-aether/wigner-euler-obstruction-intro.jsonld",
@@ -232956,7 +233596,7 @@
         },
         {
           "path": "quantum-observable-universe/models-of-qous/cosmological-limits.md",
-          "bytes": 2191,
+          "bytes": 2172,
           "size": "2.1 KB"
         },
         {
@@ -235811,8 +236451,8 @@
         },
         {
           "path": "quantum-observable-universe/notation/definition-index.md",
-          "bytes": 875921,
-          "size": "855.4 KB"
+          "bytes": 876458,
+          "size": "855.9 KB"
         },
         {
           "path": "quantum-observable-universe/notation/definition-index.ts",
@@ -237971,8 +238611,8 @@
         },
         {
           "path": "quantum-observable-universe/notation/notation-collisions.md",
-          "bytes": 69868,
-          "size": "68.2 KB"
+          "bytes": 69893,
+          "size": "68.3 KB"
         },
         {
           "path": "quantum-observable-universe/notation/notation-collisions.ts",
@@ -238001,8 +238641,8 @@
         },
         {
           "path": "quantum-observable-universe/notation/notation-register-table1-data.md",
-          "bytes": 1187,
-          "size": "1.2 KB"
+          "bytes": 1902,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/notation/notation-register-table1-data.ts",
@@ -238241,8 +238881,8 @@
         },
         {
           "path": "quantum-observable-universe/notation/volume-index-i.md",
-          "bytes": 54765,
-          "size": "53.5 KB"
+          "bytes": 55018,
+          "size": "53.7 KB"
         },
         {
           "path": "quantum-observable-universe/notation/volume-index-i.ts",
@@ -238256,8 +238896,8 @@
         },
         {
           "path": "quantum-observable-universe/notation/volume-index-ii.md",
-          "bytes": 57936,
-          "size": "56.6 KB"
+          "bytes": 58314,
+          "size": "56.9 KB"
         },
         {
           "path": "quantum-observable-universe/notation/volume-index-ii.ts",
@@ -239756,8 +240396,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/colour-averaged-crossing-is-charge-symmetric.md",
-          "bytes": 1500,
-          "size": "1.5 KB"
+          "bytes": 1659,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/colour-averaged-crossing-is-charge-symmetric.ts",
@@ -240916,8 +241556,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-selection.md",
-          "bytes": 7313,
-          "size": "7.1 KB"
+          "bytes": 7448,
+          "size": "7.3 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-selection.ts",
@@ -241946,8 +242586,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/hydrogen-derived-nf-table2-data.md",
-          "bytes": 415,
-          "size": "415 B"
+          "bytes": 641,
+          "size": "641 B"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/hydrogen-derived-nf-table2-data.ts",
@@ -246276,8 +246916,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/weinberg-angle-categorical.jsonld",
-          "bytes": 1036,
-          "size": "1.0 KB"
+          "bytes": 1105,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/weinberg-angle-categorical.lean",
@@ -246286,12 +246926,12 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/weinberg-angle-categorical.md",
-          "bytes": 3722,
-          "size": "3.6 KB"
+          "bytes": 4180,
+          "size": "4.1 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/weinberg-angle-categorical.ts",
-          "bytes": 3915,
+          "bytes": 3938,
           "size": "3.8 KB"
         },
         {
@@ -247181,8 +247821,8 @@
         },
         {
           "path": "quantum-observable-universe/observations/building-block-knots-table7-data.md",
-          "bytes": 1868,
-          "size": "1.8 KB"
+          "bytes": 2000,
+          "size": "2.0 KB"
         },
         {
           "path": "quantum-observable-universe/observations/building-block-knots-table7-data.ts",
@@ -249241,8 +249881,8 @@
         },
         {
           "path": "quantum-observable-universe/observations/hydrogen-knot-structure-table2-data.md",
-          "bytes": 441,
-          "size": "441 B"
+          "bytes": 702,
+          "size": "702 B"
         },
         {
           "path": "quantum-observable-universe/observations/hydrogen-knot-structure-table2-data.ts",
@@ -250741,8 +251381,8 @@
         },
         {
           "path": "quantum-observable-universe/observations/physics-names-knot-operations-table-data.md",
-          "bytes": 2999,
-          "size": "2.9 KB"
+          "bytes": 3046,
+          "size": "3.0 KB"
         },
         {
           "path": "quantum-observable-universe/observations/physics-names-knot-operations-table-data.ts",
@@ -258091,8 +258731,8 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/ribbon-twist-spin-orbit-eigenvalue.md",
-          "bytes": 3540,
-          "size": "3.5 KB"
+          "bytes": 3525,
+          "size": "3.4 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/ribbon-twist-spin-orbit-eigenvalue.qa.json",
@@ -259486,7 +260126,7 @@
         },
         {
           "path": "quantum-observable-universe/q-geometry/brings-is-qou-passage.md",
-          "bytes": 2314,
+          "bytes": 2343,
           "size": "2.3 KB"
         },
         {
@@ -259566,7 +260206,7 @@
         },
         {
           "path": "quantum-observable-universe/q-geometry/brings-qou-axiom-map.md",
-          "bytes": 2470,
+          "bytes": 2458,
           "size": "2.4 KB"
         },
         {
@@ -262676,7 +263316,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/aether-coend-growth-and-tl-trace.md",
-          "bytes": 3138,
+          "bytes": 3132,
           "size": "3.1 KB"
         },
         {
@@ -262696,7 +263336,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/aether-filtration-proof.md",
-          "bytes": 4048,
+          "bytes": 4049,
           "size": "4.0 KB"
         },
         {
@@ -263126,8 +263766,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/braiding-induced-ordering-interpretation.md",
-          "bytes": 4942,
-          "size": "4.8 KB"
+          "bytes": 5074,
+          "size": "5.0 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/braiding-induced-ordering-interpretation.ts",
@@ -264451,8 +265091,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-reeb-derivation.md",
-          "bytes": 2408,
-          "size": "2.4 KB"
+          "bytes": 2583,
+          "size": "2.5 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-reeb-derivation.ts",
@@ -264751,8 +265391,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/comodule-universe-proof.md",
-          "bytes": 7754,
-          "size": "7.6 KB"
+          "bytes": 7855,
+          "size": "7.7 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/comodule-universe-proof.ts",
@@ -264766,7 +265406,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/comodule-universe.md",
-          "bytes": 2502,
+          "bytes": 2466,
           "size": "2.4 KB"
         },
         {
@@ -264946,7 +265586,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/crossing-from-loop-value-proof.md",
-          "bytes": 11286,
+          "bytes": 11280,
           "size": "11.0 KB"
         },
         {
@@ -264996,7 +265636,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/cup-eigenspace-vacuum-algebra.md",
-          "bytes": 2286,
+          "bytes": 2283,
           "size": "2.2 KB"
         },
         {
@@ -265436,7 +266076,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/emergence-volume-rigidity-intro.md",
-          "bytes": 1871,
+          "bytes": 1865,
           "size": "1.8 KB"
         },
         {
@@ -265721,8 +266361,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/fibre-functor-rigidity.md",
-          "bytes": 1588,
-          "size": "1.6 KB"
+          "bytes": 1561,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/fibre-functor-rigidity.ts",
@@ -267161,7 +267801,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/observability-q-independent-proof.md",
-          "bytes": 2762,
+          "bytes": 2746,
           "size": "2.7 KB"
         },
         {
@@ -267946,7 +268586,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/positive-trace-real-parameter.md",
-          "bytes": 3017,
+          "bytes": 2971,
           "size": "2.9 KB"
         },
         {
@@ -269230,14 +269870,29 @@
           "size": "1.1 KB"
         },
         {
+          "path": "quantum-observable-universe/quantum-observable-universes/qou-axioms-notes.jsonld",
+          "bytes": 992,
+          "size": "992 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/qou-axioms-notes.md",
+          "bytes": 5562,
+          "size": "5.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/qou-axioms-notes.ts",
+          "bytes": 687,
+          "size": "687 B"
+        },
+        {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-axioms-physical-reading.jsonld",
           "bytes": 913,
           "size": "913 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-axioms-physical-reading.md",
-          "bytes": 2765,
-          "size": "2.7 KB"
+          "bytes": 3066,
+          "size": "3.0 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-axioms-physical-reading.ts",
@@ -269386,8 +270041,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-definition-intro.md",
-          "bytes": 2023,
-          "size": "2.0 KB"
+          "bytes": 2166,
+          "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-definition-intro.ts",
@@ -269401,7 +270056,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-existence-intro.md",
-          "bytes": 3295,
+          "bytes": 3229,
           "size": "3.2 KB"
         },
         {
@@ -269411,8 +270066,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-1-proof.jsonld",
-          "bytes": 657,
-          "size": "657 B"
+          "bytes": 658,
+          "size": "658 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-1-proof.md",
@@ -269421,33 +270076,33 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-1-proof.ts",
-          "bytes": 669,
-          "size": "669 B"
+          "bytes": 670,
+          "size": "670 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-1.jsonld",
-          "bytes": 980,
-          "size": "980 B"
+          "bytes": 981,
+          "size": "981 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-1.lean",
-          "bytes": 7426,
+          "bytes": 7442,
           "size": "7.3 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-1.md",
-          "bytes": 1797,
+          "bytes": 1830,
           "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-1.ts",
-          "bytes": 1233,
+          "bytes": 1234,
           "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-2-proof.jsonld",
-          "bytes": 638,
-          "size": "638 B"
+          "bytes": 642,
+          "size": "642 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-2-proof.md",
@@ -269456,13 +270111,13 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-2-proof.ts",
-          "bytes": 660,
-          "size": "660 B"
+          "bytes": 664,
+          "size": "664 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-2.jsonld",
-          "bytes": 747,
-          "size": "747 B"
+          "bytes": 748,
+          "size": "748 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-2.md",
@@ -269471,48 +270126,48 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-2.ts",
-          "bytes": 1544,
+          "bytes": 1545,
           "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-3-proof.jsonld",
-          "bytes": 623,
-          "size": "623 B"
+          "bytes": 612,
+          "size": "612 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-3-proof.md",
-          "bytes": 1644,
+          "bytes": 1647,
           "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-3-proof.ts",
-          "bytes": 690,
-          "size": "690 B"
+          "bytes": 679,
+          "size": "679 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-3.jsonld",
-          "bytes": 854,
-          "size": "854 B"
+          "bytes": 842,
+          "size": "842 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-3.lean",
-          "bytes": 1453,
-          "size": "1.4 KB"
+          "bytes": 1562,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-3.md",
-          "bytes": 1035,
-          "size": "1.0 KB"
+          "bytes": 1079,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-3.ts",
-          "bytes": 977,
-          "size": "977 B"
+          "bytes": 965,
+          "size": "965 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-4-proof.jsonld",
-          "bytes": 591,
-          "size": "591 B"
+          "bytes": 588,
+          "size": "588 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-4-proof.md",
@@ -269521,27 +270176,27 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-4-proof.ts",
-          "bytes": 667,
-          "size": "667 B"
+          "bytes": 664,
+          "size": "664 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-4.jsonld",
-          "bytes": 946,
-          "size": "946 B"
+          "bytes": 943,
+          "size": "943 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-4.lean",
-          "bytes": 2829,
+          "bytes": 2838,
           "size": "2.8 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-4.md",
-          "bytes": 1223,
-          "size": "1.2 KB"
+          "bytes": 1305,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-4.ts",
-          "bytes": 1449,
+          "bytes": 1446,
           "size": "1.4 KB"
         },
         {
@@ -269711,7 +270366,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-exists-proof.md",
-          "bytes": 6525,
+          "bytes": 6509,
           "size": "6.4 KB"
         },
         {
@@ -269726,13 +270381,13 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-exists.lean",
-          "bytes": 2520,
+          "bytes": 2511,
           "size": "2.5 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-exists.md",
-          "bytes": 3124,
-          "size": "3.1 KB"
+          "bytes": 2984,
+          "size": "2.9 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-exists.qa.json",
@@ -269751,7 +270406,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-remark.md",
-          "bytes": 1418,
+          "bytes": 1412,
           "size": "1.4 KB"
         },
         {
@@ -269761,18 +270416,18 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universe.jsonld",
-          "bytes": 1569,
+          "bytes": 1490,
           "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universe.md",
-          "bytes": 5608,
-          "size": "5.5 KB"
+          "bytes": 1534,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universe.ts",
-          "bytes": 7373,
-          "size": "7.2 KB"
+          "bytes": 8366,
+          "size": "8.2 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universes-chapter-thread.jsonld",
@@ -269806,8 +270461,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts",
-          "bytes": 35981,
-          "size": "35.1 KB"
+          "bytes": 36013,
+          "size": "35.2 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-quotient-fusion-proof.jsonld",
@@ -269951,7 +270606,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-volume-form.md",
-          "bytes": 2406,
+          "bytes": 2401,
           "size": "2.3 KB"
         },
         {
@@ -270181,7 +270836,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/reeb-thermal-circle.md",
-          "bytes": 2434,
+          "bytes": 2446,
           "size": "2.4 KB"
         },
         {
@@ -270196,8 +270851,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/reeb-time-loop.md",
-          "bytes": 2094,
-          "size": "2.0 KB"
+          "bytes": 2106,
+          "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/reeb-time-loop.ts",
@@ -270906,7 +271561,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/spin-labels-proof.md",
-          "bytes": 5059,
+          "bytes": 5056,
           "size": "4.9 KB"
         },
         {
@@ -271161,7 +271816,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/su2-emergence-volume-determinant-proof.md",
-          "bytes": 2758,
+          "bytes": 2746,
           "size": "2.7 KB"
         },
         {
@@ -271881,7 +272536,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two.md",
-          "bytes": 4433,
+          "bytes": 4427,
           "size": "4.3 KB"
         },
         {
@@ -271931,7 +272586,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/twist-casimir-origin-remark.md",
-          "bytes": 3689,
+          "bytes": 3697,
           "size": "3.6 KB"
         },
         {
@@ -271946,7 +272601,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/twist-symmetric-power-proof.md",
-          "bytes": 2090,
+          "bytes": 2065,
           "size": "2.0 KB"
         },
         {
@@ -271961,7 +272616,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/twist-symmetric-power.md",
-          "bytes": 1877,
+          "bytes": 1845,
           "size": "1.8 KB"
         },
         {
@@ -272071,7 +272726,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/universe-with-given-loop-value-proof.md",
-          "bytes": 9830,
+          "bytes": 9869,
           "size": "9.6 KB"
         },
         {
@@ -272091,7 +272746,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/universe-with-given-loop-value.md",
-          "bytes": 3567,
+          "bytes": 3546,
           "size": "3.5 KB"
         },
         {
@@ -272416,7 +273071,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/volume-from-rigidity.lean",
-          "bytes": 7399,
+          "bytes": 7392,
           "size": "7.2 KB"
         },
         {
@@ -272656,18 +273311,18 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/yekutieli-stokes-remark.jsonld",
-          "bytes": 805,
-          "size": "805 B"
+          "bytes": 808,
+          "size": "808 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/yekutieli-stokes-remark.md",
-          "bytes": 145,
-          "size": "145 B"
+          "bytes": 474,
+          "size": "474 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/yekutieli-stokes-remark.ts",
-          "bytes": 366,
-          "size": "366 B"
+          "bytes": 792,
+          "size": "792 B"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/axiom-independence.jsonld",
@@ -272951,7 +273606,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/categorical-interaction-calculus-proof.md",
-          "bytes": 1749,
+          "bytes": 1752,
           "size": "1.7 KB"
         },
         {
@@ -272966,7 +273621,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/categorical-interaction-calculus.md",
-          "bytes": 1584,
+          "bytes": 1579,
           "size": "1.5 KB"
         },
         {
@@ -272981,7 +273636,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/categorical-interaction.md",
-          "bytes": 1853,
+          "bytes": 1854,
           "size": "1.8 KB"
         },
         {
@@ -273031,8 +273686,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/categorical-time-calculus-proof.md",
-          "bytes": 1980,
-          "size": "1.9 KB"
+          "bytes": 2100,
+          "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/categorical-time-calculus-proof.ts",
@@ -273046,7 +273701,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/categorical-time-calculus.md",
-          "bytes": 1455,
+          "bytes": 1409,
           "size": "1.4 KB"
         },
         {
@@ -273061,8 +273716,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/categorical-time.md",
-          "bytes": 1217,
-          "size": "1.2 KB"
+          "bytes": 1345,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/categorical-time.ts",
@@ -273226,13 +273881,13 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/coend-ribbon-functional-proof.jsonld",
-          "bytes": 711,
-          "size": "711 B"
+          "bytes": 712,
+          "size": "712 B"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/coend-ribbon-functional-proof.md",
-          "bytes": 8198,
-          "size": "8.0 KB"
+          "bytes": 8063,
+          "size": "7.9 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/coend-ribbon-functional-proof.qa.json",
@@ -273241,18 +273896,18 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/coend-ribbon-functional-proof.ts",
-          "bytes": 321,
-          "size": "321 B"
+          "bytes": 322,
+          "size": "322 B"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/coend-ribbon-functional.jsonld",
-          "bytes": 1216,
+          "bytes": 1217,
           "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/coend-ribbon-functional.md",
-          "bytes": 4267,
-          "size": "4.2 KB"
+          "bytes": 4180,
+          "size": "4.1 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/coend-ribbon-functional.qa.json",
@@ -273261,7 +273916,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/coend-ribbon-functional.ts",
-          "bytes": 4050,
+          "bytes": 4051,
           "size": "4.0 KB"
         },
         {
@@ -273316,7 +273971,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/frame-vs-framing.md",
-          "bytes": 1736,
+          "bytes": 1769,
           "size": "1.7 KB"
         },
         {
@@ -273651,7 +274306,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/full-twist-twists-proof.md",
-          "bytes": 1257,
+          "bytes": 1262,
           "size": "1.2 KB"
         },
         {
@@ -273666,7 +274321,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/full-twist-twists.md",
-          "bytes": 1152,
+          "bytes": 1133,
           "size": "1.1 KB"
         },
         {
@@ -273916,7 +274571,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/involutive-structure-example.md",
-          "bytes": 1037,
+          "bytes": 1046,
           "size": "1.0 KB"
         },
         {
@@ -273946,18 +274601,18 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/markov-curl-twist.jsonld",
-          "bytes": 846,
-          "size": "846 B"
+          "bytes": 854,
+          "size": "854 B"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/markov-curl-twist.md",
-          "bytes": 668,
-          "size": "668 B"
+          "bytes": 669,
+          "size": "669 B"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/markov-curl-twist.ts",
-          "bytes": 373,
-          "size": "373 B"
+          "bytes": 381,
+          "size": "381 B"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/markov-moves-trace-identities-proof.jsonld",
@@ -274131,7 +274786,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/outro-quantum-universes.md",
-          "bytes": 1297,
+          "bytes": 1334,
           "size": "1.3 KB"
         },
         {
@@ -274301,7 +274956,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/qu-structures-intro.md",
-          "bytes": 2013,
+          "bytes": 2006,
           "size": "2.0 KB"
         },
         {
@@ -274361,7 +275016,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe-axiom-motivation.md",
-          "bytes": 6126,
+          "bytes": 6120,
           "size": "6.0 KB"
         },
         {
@@ -274516,8 +275171,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universes-chapter-thread.md",
-          "bytes": 2303,
-          "size": "2.2 KB"
+          "bytes": 2311,
+          "size": "2.3 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universes-chapter-thread.ts",
@@ -274531,7 +275186,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universes-intro.md",
-          "bytes": 2498,
+          "bytes": 2473,
           "size": "2.4 KB"
         },
         {
@@ -274541,8 +275196,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universes.ts",
-          "bytes": 7607,
-          "size": "7.4 KB"
+          "bytes": 7860,
+          "size": "7.7 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/rendered/categorical-action-0.svg",
@@ -275236,17 +275891,17 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/ribbon-twist-jets-from-braiding.jsonld",
-          "bytes": 843,
-          "size": "843 B"
+          "bytes": 858,
+          "size": "858 B"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/ribbon-twist-jets-from-braiding.md",
-          "bytes": 1415,
+          "bytes": 1430,
           "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/ribbon-twist-jets-from-braiding.ts",
-          "bytes": 1286,
+          "bytes": 1301,
           "size": "1.3 KB"
         },
         {
@@ -275493,6 +276148,111 @@
           "path": "quantum-observable-universe/quantum-universes/three-strand-prefixes-not-stable.ts",
           "bytes": 946,
           "size": "946 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/time-difference-by-parts-proof.jsonld",
+          "bytes": 748,
+          "size": "748 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/time-difference-by-parts-proof.md",
+          "bytes": 1399,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/time-difference-by-parts-proof.ts",
+          "bytes": 281,
+          "size": "281 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/time-difference-by-parts.jsonld",
+          "bytes": 906,
+          "size": "906 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/time-difference-by-parts.md",
+          "bytes": 1730,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/time-difference-by-parts.ts",
+          "bytes": 471,
+          "size": "471 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/time-difference-calculus-proof.jsonld",
+          "bytes": 745,
+          "size": "745 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/time-difference-calculus-proof.md",
+          "bytes": 1923,
+          "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/time-difference-calculus-proof.ts",
+          "bytes": 278,
+          "size": "278 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/time-difference-calculus.jsonld",
+          "bytes": 910,
+          "size": "910 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/time-difference-calculus.md",
+          "bytes": 1713,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/time-difference-calculus.ts",
+          "bytes": 475,
+          "size": "475 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/time-difference-rate-proof.jsonld",
+          "bytes": 581,
+          "size": "581 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/time-difference-rate-proof.md",
+          "bytes": 948,
+          "size": "948 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/time-difference-rate-proof.ts",
+          "bytes": 214,
+          "size": "214 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/time-difference-rate.jsonld",
+          "bytes": 959,
+          "size": "959 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/time-difference-rate.md",
+          "bytes": 1544,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/time-difference-rate.ts",
+          "bytes": 626,
+          "size": "626 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/time-difference.jsonld",
+          "bytes": 801,
+          "size": "801 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/time-difference.md",
+          "bytes": 1292,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/time-difference.ts",
+          "bytes": 695,
+          "size": "695 B"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/trace-monoid-braid-words.jsonld",
@@ -295877,6 +296637,16 @@
       ],
       "chars": 431,
       "file": "cat-harness/folio/cat-harness.json"
+    },
+    {
+      "id": "classifications",
+      "summary": "",
+      "theme": null,
+      "anchor": null,
+      "declaredIn": null,
+      "links": [],
+      "chars": 0,
+      "file": "folio/classifications.json"
     },
     {
       "id": "package",

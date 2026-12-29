@@ -12,7 +12,7 @@
   ],
   "label": "rem:yekutieli-stokes",
   "kind": "remark",
-  "title": "Nonabelian Stokes and the measurability conditions",
+  "title": "Nonabelian Stokes needs no condition on Chern classes",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
   ],
