@@ -1,4 +1,4 @@
-import MathlibExt.CriticalPointAlgebra
+import MathlibExt.MixedPartialRing
 import MathlibExt.FibreBraidingRankOne
 import MathlibExt.Ribbon
 import MathlibExt.VacuumSnake
@@ -14,17 +14,18 @@ After a monoidal functor `F` to modules, `Y` has two kinds of vacuum rings:
 
 * for each pairing `Y ⊗ Y ⟶ 𝟙` with a coform `η` that satisfies the snake identities, the tensor
   algebra of `F Y` modulo `F η`;
-* the tensor algebra of `F Y` modulo the first derivatives of the coform of degree `k`.
+* the tensor algebra of `F Y` modulo all mixed partials of the coform that have length two, that is,
+  modulo its derivatives of order `k - 2`.
 
 `NoetherianVacuum` says that all of them are Noetherian. Its consequences, over a nonzero ring:
 
-* `degree_eq_three`, `rank_eq_three`: if `F Y` is free of rank at least three, the degree is three
-  and the rank is three;
+* `three_le_degree`: if `F Y` is free of rank at least three, the degree is at least three;
+* `rank_le_three`: in degree three the rank is at most three;
 * `no_pairing`: such a strand is not its own antistrand;
 * `rank_le_two`: in degree two the rank is at most two.
 
 `noetherianVacuum_of_degree_two`: in degree two, with `F Y` free of rank at most two, one Noetherian
-vacuum algebra gives all of them. So for the strand of degree two nothing is asked beyond its own
+vacuum algebra gives all of them. Every degree is allowed. So for the strand of degree two nothing is asked beyond its own
 vacuum algebra.
 -/
 
@@ -122,8 +123,8 @@ structure NoetherianVacuum (S : VolumeForm Y) : Prop where
   /-- (a) The strand modulo a non-degenerate pairing. -/
   pairing : ∀ (e : Y ⊗ Y ⟶ 𝟙_ C) (c : 𝟙_ C ⟶ Y ⊗ Y), Snakes e c →
     IsNoetherianAlg (Vac R (transcribedCoform F c))
-  /-- (b) The strand modulo the first derivatives of its volume form. -/
-  derivatives : IsNoetherianAlg (CriticalRing F Y S.coform)
+  /-- (b) The strand modulo all mixed partials of length two of its volume form. -/
+  partials : IsNoetherianAlg (MixedPartialRing F Y S.coform)
 
 namespace NoetherianVacuum
 
@@ -149,92 +150,32 @@ theorem rank_le_two [Nontrivial R] (h2 : S.degree = 2) : n ≤ 2 := by
   obtain rfl : i = 0 := by simpa [VolumeForm.degree] using h2
   exact h.rank_le_two_of_pairing b hs
 
-/-- **A strand of rank at least three has degree three.** -/
-theorem degree_eq_three [Nontrivial R] (hn : 3 ≤ n) : S.degree = 3 := by
-  have h1 := degree_le_three_of_three_le_rank F Y b hn S.coform h.derivatives.1
+/-- **A strand of rank at least three has degree at least three.** -/
+theorem three_le_degree [Nontrivial R] (hn : 3 ≤ n) : 3 ≤ S.degree := by
   have h2 : S.degree ≠ 2 := fun h2 => by have := h.rank_le_two b h2; omega
   unfold VolumeForm.degree at *
   omega
 
-/-- **A strand of rank at least three has rank three.** -/
-theorem rank_eq_three [Nontrivial R] (hn : 3 ≤ n) : n = 3 := by
-  have h1 := h.degree_eq_three b hn
-  have h2 := rank_le_three_of_three_le_degree F Y b (m := S.index + 1)
-    (by unfold VolumeForm.degree at h1; omega) S.coform h.derivatives.1
-  omega
+/-- **A strand of degree three has rank at most three.** -/
+theorem rank_le_three [Nontrivial R] (h3 : S.degree = 3) : n ≤ 3 := by
+  obtain ⟨i, L, π, hπ, v, c, hs⟩ := S
+  obtain rfl : i = 1 := by
+    have : i + 2 = 3 := h3
+    omega
+  exact rank_le_three_of_mixed F Y b c h.partials
 
 end NoetherianVacuum
-
-/-- In degree two the derivative along `φ` contracts the first factor of the coform. -/
-theorem deriv_one (φ : Module.Dual R (F.obj Y)) (c : 𝟙_ C ⟶ Y ⊗ Y) :
-    contract F Y φ 1 (transcribed F Y (m := 1) c) = TensorProduct.lift
-      ((LinearMap.mul R (TensorAlgebra R (F.obj Y))).compl₁₂ (Algebra.linearMap R _ ∘ₗ φ)
-        (TensorAlgebra.ι R)) (transcribedCoform F c) := rfl
-
-/-- In degree two every element of the strand is a first derivative of the coform, so the second
-vacuum ring is a quotient of `R`. -/
-theorem isNoetherianAlg_critical_of_snakes [IsNoetherianRing R] {n : ℕ}
-    (b : Basis (Fin n) R (F.obj Y)) {e : Y ⊗ Y ⟶ 𝟙_ C} {c : 𝟙_ C ⟶ Y ⊗ Y} (hs : Snakes e c) :
-    IsNoetherianAlg (CriticalRing F Y (m := 1) c) := by
-  obtain ⟨G, hG⟩ := nondegenerate_of_snake b _ _ (FibreLoopScalar.snake_transport F c e hs.1)
-  set t : F.obj Y ⊗[R] F.obj Y := transcribedCoform F c with ht
-  replace hG : ∀ i k, ∑ j, coformCoeffs b t i j * G j k = if i = k then 1 else 0 := hG
-  have hG' : ∀ k, ∑ i, G k i • ∑ j, coformCoeffs b t i j • b j = b k := by
-    let f : Module.End R (F.obj Y) := b.constr R fun i => ∑ j, coformCoeffs b t i j • b j
-    let g : Module.End R (F.obj Y) := b.constr R fun j => ∑ k, G j k • b k
-    have h1 : g * f = 1 := b.ext fun i => by
-      simp only [f, g, Module.End.mul_apply, Basis.constr_basis, map_sum, map_smul, Finset.smul_sum,
-        smul_smul, Module.End.one_apply]
-      rw [Finset.sum_comm]
-      simp only [← Finset.sum_smul, hG, ite_smul, one_smul, zero_smul]
-      simp
-    have : Module.Free R (F.obj Y) := Module.Free.of_basis b
-    have : Module.Finite R (F.obj Y) := Module.Finite.of_basis b
-    intro k
-    have h2 := LinearMap.congr_fun (mul_eq_one_comm.1 h1) (b k)
-    simpa only [f, g, Module.End.mul_apply, Basis.constr_basis, map_sum, map_smul,
-      Module.End.one_apply] using h2
-  have htw : t = ∑ i, ∑ j, coformCoeffs b t i j • (b i ⊗ₜ[R] b j) := by
-    conv_lhs => rw [← (b.tensorProduct b).sum_repr t, Fintype.sum_prod_type]
-    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-    rw [Basis.tensorProduct_apply]; rfl
-  let p := RingQuot.mkAlgHom R (Rel F Y (transcribed F Y (m := 1) c))
-  have hb : ∀ k, p (TensorAlgebra.ι R (b k)) = 0 := by
-    intro k
-    have h1 : contract F Y (b.constr R (G k)) 1 (transcribed F Y (m := 1) c) =
-        TensorAlgebra.ι R (b k) := by
-      rw [deriv_one, ← ht, htw]
-      simp only [map_sum, map_smul, TensorProduct.lift.tmul, LinearMap.compl₁₂_apply,
-        LinearMap.comp_apply, Basis.constr_basis, Algebra.linearMap_apply, LinearMap.mul_apply']
-      conv_rhs => rw [← hG' k]
-      simp only [map_sum, map_smul, Finset.smul_sum]
-      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-      rw [← Algebra.smul_def, smul_comm]
-    rw [← h1, ← map_zero p]
-    exact RingQuot.mkAlgHom_rel R (Rel.mk _)
-  have h0 : ∀ y, p (TensorAlgebra.ι R y) = 0 := by
-    intro y
-    rw [← b.sum_repr y, map_sum, map_sum]
-    exact Finset.sum_eq_zero fun i _ => by rw [map_smul, map_smul, hb, smul_zero]
-  have hsurj : Function.Surjective (algebraMap R (CriticalRing F Y (m := 1) c)) := by
-    intro z
-    obtain ⟨x, rfl⟩ := RingQuot.mkAlgHom_surjective R _ z
-    change p x ∈ (algebraMap R (CriticalRing F Y (m := 1) c)).range
-    induction x using TensorAlgebra.induction with
-    | algebraMap r => rw [AlgHom.commutes]; exact ⟨r, rfl⟩
-    | ι y => rw [h0]; exact zero_mem _
-    | mul x y hx hy => rw [map_mul]; exact mul_mem hx hy
-    | add x y hx hy => rw [map_add]; exact add_mem hx hy
-  exact isNoetherianAlg_of_surjective _ hsurj (isNoetherianAlg_of_comm R)
 
 /-- **In degree two, one Noetherian vacuum algebra gives all vacuum rings.** -/
 theorem noetherianVacuum_of_degree_two {S : VolumeForm Y} (h2 : S.degree = 2) {n : ℕ}
     (hn : n ≤ 2) (b : Basis (Fin n) R (F.obj Y)) [IsNoetherianRing R] : NoetherianVacuum F S := by
   obtain ⟨i, L, π, hπ, v, c, hs⟩ := S
   obtain rfl : i = 0 := by simpa [VolumeForm.degree] using h2
-  exact ⟨fun e c hs => isNoetherianAlg_of_le_two hn b
-      (nondegenerate_of_snake b _ _ (FibreLoopScalar.snake_transport F c e hs.1)),
-    isNoetherianAlg_critical_of_snakes F b hs⟩
+  have key : ∀ (e : Y ⊗ Y ⟶ 𝟙_ C) (c : 𝟙_ C ⟶ Y ⊗ Y), Snakes e c →
+      IsNoetherianAlg (Vac R (transcribedCoform F c)) := fun e c hs =>
+    isNoetherianAlg_of_le_two hn b
+      (nondegenerate_of_snake b _ _ (FibreLoopScalar.snake_transport F c e hs.1))
+  exact ⟨key, isNoetherianAlg_mixed_of_vac F Y c (key _ c hs)⟩
 
 end Noether
 
@@ -323,38 +264,43 @@ theorem rank_eq_two [G.Braided] (h2 : S.degree = 2) {n : ℕ}
 /-- **Degree and rank of a fundamental strand.** Let the fibre be free of rank `n`.
 
 1. If the strand has a pairing and a coform satisfying the snake identities, then `n ≤ 2`.
-2. If `n ≥ 3`, the degree is three, `n = 3`, and there is no such pairing.
+2. If `n ≥ 3`, the degree is at least three and there is no such pairing. If the degree is three,
+   then `n ≤ 3`.
 3. If the degree is two and the transcription preserves crossings, then `n = 2`.
 4. For any volume form of degree two on an object of rank at most two, over a Noetherian ring, all
    vacuum rings are Noetherian: in degree two N0 asks for nothing more than rank at most two. -/
 theorem degree_and_rank {n : ℕ} (b : Basis (Fin n) R (F.obj (G.obj Y))) :
     (∀ e c, Snakes (Y := G.obj Y) e c → n ≤ 2) ∧
-    (3 ≤ n → S.degree = 3 ∧ n = 3 ∧ ∀ e c, ¬ Snakes (Y := G.obj Y) e c) ∧
+    (3 ≤ n → 3 ≤ S.degree ∧ ∀ e c, ¬ Snakes (Y := G.obj Y) e c) ∧ (S.degree = 3 → n ≤ 3) ∧
     (∀ [G.Braided], S.degree = 2 → n = 2) ∧
     ∀ {Z : C} (P : VolumeForm Z) {m : ℕ} (_ : Basis (Fin m) R (F.obj Z)) [IsNoetherianRing R],
       P.degree = 2 → m ≤ 2 → NoetherianVacuum F P := by
   haveI := S.nontrivial
   exact ⟨fun e c h => S.vacuum.rank_le_two_of_pairing b h,
-    fun h => ⟨S.vacuum.degree_eq_three b h, S.vacuum.rank_eq_three b h, S.vacuum.no_pairing b h⟩,
+    fun h => ⟨S.vacuum.three_le_degree b h, S.vacuum.no_pairing b h⟩, S.vacuum.rank_le_three b,
     fun h => S.rank_eq_two h b, fun P _ bZ _ h hm => noetherianVacuum_of_degree_two F h hm bZ⟩
 
 /-- **A strand bigger than a strand of degree two.** Let `V` have degree two and let `Y` have larger
-rank. Then `Y` has degree three and rank three, and it is not its own antistrand. -/
+rank. Then `Y` has degree at least three and is not its own antistrand, and in degree three its rank
+is three. -/
 theorem of_bigger [G.Braided] (h2 : T.degree = 2) {m n : ℕ} (bV : Basis (Fin m) R (F.obj (G.obj V)))
     (bY : Basis (Fin n) R (F.obj (G.obj Y))) (h : m < n) :
-    S.degree = 3 ∧ n = 3 ∧ ∀ e c, ¬ Snakes (Y := G.obj Y) e c := by
+    3 ≤ S.degree ∧ (S.degree = 3 → n = 3) ∧ ∀ e c, ¬ Snakes (Y := G.obj Y) e c := by
   haveI := S.nontrivial
   have hm := T.rank_eq_two h2 bV
-  exact ⟨S.vacuum.degree_eq_three bY (by omega), S.vacuum.rank_eq_three bY (by omega),
-    S.vacuum.no_pairing bY (by omega)⟩
+  exact ⟨S.vacuum.three_le_degree bY (by omega),
+    fun h3 => by have := S.vacuum.rank_le_three bY h3; omega, S.vacuum.no_pairing bY (by omega)⟩
 
 end FundamentalStrand
 
-/-- **A fundamental strand bigger than `V`**: its fibre has larger rank. -/
+/-- **A fundamental strand of degree three bigger than `V`**: its fibre has larger rank. Degree three
+is part of the data. -/
 structure BiggerStrand (V : B) where
   /-- The strand `W`. -/
   obj : B
   strand : FundamentalStrand G F obj
+  /-- **`W` has degree three**: assumed, not derived. -/
+  degree : strand.degree = 3
   /-- The rank of `V`. -/
   lower : ℕ
   lowerBasis : Basis (Fin lower) R (F.obj (G.obj V))
@@ -363,13 +309,14 @@ structure BiggerStrand (V : B) where
   basis : Basis (Fin rank) R (F.obj (G.obj obj))
   bigger : lower < rank
 
-/-- **Degree three, rank three, and no pairing**, for a fundamental strand bigger than a fundamental
+/-- **Rank three and no pairing**, for a fundamental strand of degree three bigger than a fundamental
 strand of degree two. -/
 theorem BiggerStrand.degree_three [G.Braided] {V : B} (T : FundamentalStrand G F V)
     (h2 : T.degree = 2) (W : BiggerStrand G F V) :
     W.lower = 2 ∧ W.strand.degree = 3 ∧ W.rank = 3 ∧
       ∀ e c, ¬ Snakes (Y := G.obj W.obj) e c :=
-  ⟨T.rank_eq_two h2 W.lowerBasis, W.strand.of_bigger T h2 W.lowerBasis W.basis W.bigger⟩
+  have h := W.strand.of_bigger T h2 W.lowerBasis W.basis W.bigger
+  ⟨T.rank_eq_two h2 W.lowerBasis, W.degree, h.2.1 W.degree, h.2.2⟩
 
 end Strand
 

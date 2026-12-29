@@ -1,6 +1,8 @@
-A :refterm[quantum universe]{#quantum-universe} supplies mechanics. The Noether axioms N0 and N1 and the Wigner axioms W0 to W3 are what it takes for that mechanics to be watched, and each answers a physical question.
+A :refterm[quantum universe]{#quantum-universe} supplies mechanics. The Noether axioms N0 to N2 and the Wigner axioms W0 to W3 are what it takes for that mechanics to be watched, and each answers a physical question.
 
-**N0, Noether's vacuum axiom.** The vacuum algebra collects the states of many strands, with every pair that can annihilate into the vacuum removed. Asking it to be Noetherian says that these states cannot proliferate without bound: every ideal of them has finitely many generators. This bounds the rank of the fibre of $V$ by two.
+**N0, continuum.** The vacuum states of $n$ copies of a strand are what remains of them when everything that can annihilate into the vacuum is removed. Asking that they grow like a power of $n$ says that many copies behave like functions on a space with finitely many directions, and not like a tree that branches for ever. This bounds the rank of the fibre of $V$ by two.
+
+**N2, one volume.** Every law of a strand, and every identity among its laws, is a partial derivative of its volume form. So nothing has to be specified beyond the volume form, and the list of laws and identities ends after as many steps as the form has degree. An observer can compute with finite data.
 
 **N1, no hidden symmetry.** A symmetry acting on nothing measurable is a redundancy of the description, not a symmetry of the universe. The vanishing of $\mathrm{Hom}_{\mathbf{C}}(\varnothing, \mathrm{Ad}(A))$ eliminates gauge transformations that act as the identity on every observable, so each internal degree of freedom is reachable by measurement. The axiom also asks that $\mathrm{Ad}(A)$ is not zero: there is a symmetry to be seen.
 

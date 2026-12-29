@@ -16,13 +16,13 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/def-fundamental-object",
-    "papers/quantum-observable-universe/blocks/def-flavoured-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/def-strand-force",
     "papers/quantum-observable-universe/blocks/def-strand-degree",
     "papers/quantum-observable-universe/blocks/def-strand-sector",
     "papers/quantum-observable-universe/blocks/def-independent-strands",
     "papers/quantum-observable-universe/blocks/def-elementary-strand",
-    "papers/quantum-observable-universe/blocks/def-exterior-states"
+    "papers/quantum-observable-universe/blocks/def-exterior-states-of-a-sum",
+    "papers/quantum-observable-universe/blocks/prop-exterior-states-of-a-sum"
   ],
   "tags": [
     "sector",
