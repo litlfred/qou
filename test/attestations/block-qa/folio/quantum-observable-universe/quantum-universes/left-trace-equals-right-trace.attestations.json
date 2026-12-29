@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-universes/left-trace-equals-right-trace",
+    "path": "folio/quantum-observable-universe/quantum-universes/left-trace-equals-right-trace"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8574c840fc60",
+          "ts": "568af26bde5d",
+          "lean": "336e5708f7f3",
+          "lean_statement": "4effeac06928"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f12f8bd19f3a13a7700af8e538166344e7a47e0b",
+        "evidence": "Independent review 2026-12-29 (read-only subagent, own calculation, Lean statement read): equations (1), (2) and the loop chain redone by hand; statement matches QOU.Core.FunctorialModels.ThreeAxiomUniverse.traces_eq (snakes, any j : B to A, any f)."
+      }
+    ]
+  }
+}

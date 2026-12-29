@@ -65,4 +65,19 @@ theorem QuantumUniverse.exists_with_nontrivial (R : Type w) [CommRing R] :
           Nonempty (QUModel.CausalChirality.{w + 1, w, w + 1, w, w, 0, w} (model R G) α)) :=
   ⟨QuantumUniverse.exists_instance R, fun _ G => model_nontrivial R G⟩
 
+open CategoryTheory MonoidalCategory Core.FunctorialModels GroupAlgebraQuantumUniverse in
+/-- **Existence of a quantum universe with the axioms time, frame and Haar, and a model of it.** Over every
+    commutative ring `R` and for every group `G`, the group algebra `R[G]` satisfies the three axioms, and the pair
+    `(C, A)` is the one under the model `model R G`. For a finite group `G ≠ 1` over a non-zero ring its aether
+    object has non-zero augmentation ideal and is not the unit, and the causal condition on the model holds. -/
+-- Ref: [leitner2026] §1-quantum-universes/quantum-universe-exists
+theorem QuantumUniverse.exists_three_axioms (R : Type w) [CommRing R] (G : Type) [Group G] [DecidableEq G] :
+    (∃ U : ThreeAxiomUniverse.{w + 1, w}, U.toRingFree = (model R G).base) ∧
+      (Nontrivial R → Finite G → Nontrivial G →
+        HasAugmentation (model R G).transcribedHopfHaar ∧
+        IsEmpty ((model R G).transcribedHopfHaar.obj ≅ 𝟙_ (model R G).D) ∧
+        ∀ (α : Type) [DistribLattice α] [OrderBot α],
+          Nonempty (QUModel.CausalChirality.{w + 1, w, w + 1, w, w, 0, w} (model R G) α)) :=
+  Core.FunctorialModels.exists_three_axioms R G
+
 end QOU

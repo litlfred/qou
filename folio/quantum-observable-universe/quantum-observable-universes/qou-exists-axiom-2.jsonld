@@ -12,7 +12,7 @@
   ],
   "label": "lem:qou-exists-axiom-2",
   "kind": "lemma",
-  "title": "Axiom 2 — the invariants of the spin-1 module, classical and quantum",
+  "title": "Axiom N1 — the invariants of the spin-1 module, classical and quantum",
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-qou-exists-axiom-2"
   ],

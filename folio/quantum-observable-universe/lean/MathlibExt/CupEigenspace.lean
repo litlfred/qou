@@ -12,7 +12,7 @@ import Mathlib.RingTheory.Noetherian.Basic
 # The cup eigenspace of the snake braiding is the line `R·η`, at every rank
 
 Owner 2026-12-18 19:52Z: "prove all assertions in lean". The coordinator's spectral reading of
-condition 3(b) was: the cup relation fills one eigenspace of the quadratic braiding exactly when
+axiom N0 was: the cup relation fills one eigenspace of the quadratic braiding exactly when
 `n = 2`. For the braiding the axioms give this is **false as stated**, and this file proves the
 corrected statements.
 

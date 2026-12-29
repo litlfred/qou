@@ -7,7 +7,7 @@ $$
   s \;=\; \frac{\mathcal{T}}{t_P(q)} \;=\; \hbar_q \cdot \mathcal{T},
 $$
 
-where $t_P(q) = q/(q-1)$ is the [Planck time](#def:planck-time), the number of [steps in one circuit](#prop:reeb-operations-per-planck). Each step adds the share $\hbar_q$. Both numbers belong to the circuit of the fibre. The [clock](#def:categorical-time) of the category, the twist, counts whole turns without steps, and the direction of time is the order of the braid word ([the arrow](#rem:information-theoretic-time-arrow)), not a property of $s$ or $\mathcal{T}$.
+where $t_P(q) = q/(q-1)$ is the [Planck time](#def:planck-time), the number of [steps in one circuit](#prop:reeb-operations-per-planck). Each step adds the share $\hbar_q$. Both numbers belong to the circuit of the fibre. The [clock](#def:categorical-time) of the category, the time operator $T$, counts whole turns without steps, and the direction of time is the order of the braid word ([the arrow](#rem:information-theoretic-time-arrow)), not a property of $s$ or $\mathcal{T}$.
 
 **Three regimes.**
 
