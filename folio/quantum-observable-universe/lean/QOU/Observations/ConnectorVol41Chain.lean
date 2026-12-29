@@ -339,4 +339,43 @@ theorem closure_g_unknot {K : Type*} (C : ClosureCitations K) :
     C.closure g = C.unknot := by
   rw [g_conj_V, C.closure_conj]; exact C.closure_V
 
+/-! ### The monodromy part of the cited topology
+
+The punctured-torus bundle inputs that concern only the monodromy: conjugate monodromies
+give the same bundle, and the bundle of `RL` is the figure-eight knot complement. With
+them, every monodromy conjugate to `RL` has the figure-eight bundle; this is group theory
+in `SL(2, ℤ)`. The volume and triangulation inputs are added in
+`QOU.Transcendental.Observations.ConnectorVol41ChainReal` (`PuncturedTorusBundleCitations`). -/
+
+/-- The monodromy inputs of the chain: a bundle map on `SL(2, ℤ)` and the figure-eight
+knot complement. -/
+structure PuncturedTorusBundleConj (M : Type*) where
+  bundle : SpecialLinearGroup (Fin 2) ℤ → M
+  fig8 : M
+  /-- (C1) Bundles of conjugate monodromies coincide. **Proved**: mapping tori of conjugate
+  monodromies are homeomorphic (`QOU.Observations.MappingTori.mappingTorus_invariant_conj`), so
+  any `bundle` that is a homeomorphism invariant satisfies this field
+  (`PuncturedTorusBundleCitations.ofInvariant`). It stays a field so that the abstract
+  non-vacuity models of `PuncturedTorusBundleCitations` can be checked. -/
+  bundle_conj : ∀ A P : SpecialLinearGroup (Fin 2) ℤ, bundle (P * A * P⁻¹) = bundle A
+  /-- Cited result: the bundle with monodromy `RL` is `S³ ∖ 4₁`.
+  Locator: [gueritaud2006] App. B, proof of Thm B.1, p. 1278. -/
+  bundle_RL_fig8 : bundle RL = fig8
+
+namespace PuncturedTorusBundleConj
+
+variable {M : Type*} (C : PuncturedTorusBundleConj M)
+
+/-- Bundles of conjugate monodromies coincide. -/
+theorem bundle_eq_of_isConj {A B : SpecialLinearGroup (Fin 2) ℤ} (h : IsConj A B) :
+    C.bundle B = C.bundle A := by
+  obtain ⟨P, hP⟩ := isConj_iff.mp h
+  rw [← hP, C.bundle_conj]
+
+/-- The bundle of `g` is the figure-eight knot complement, under (C0)+(C1). -/
+theorem bundle_g_eq_fig8 : C.bundle (ρ g) = C.fig8 := by
+  rw [C.bundle_eq_of_isConj rho_g_isConj_RL, C.bundle_RL_fig8]
+
+end PuncturedTorusBundleConj
+
 end QOU.Observations.ConnectorVol41Chain

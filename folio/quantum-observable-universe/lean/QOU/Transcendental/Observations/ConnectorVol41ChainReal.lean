@@ -46,21 +46,13 @@ open QOU.Observations.LayeredTriangulation (LR RL_isConj_LR)
 
 /-! ### Cited topology, as named hypotheses -/
 
-/-- The topological inputs of the chain, each a named hypothesis citing its source. -/
-structure PuncturedTorusBundleCitations (M : Type*) where
-  bundle : SpecialLinearGroup (Fin 2) ℤ → M
-  fig8 : M
+/-- The topological inputs of the chain, each a named hypothesis citing its source. The
+monodromy part, (C1) and the `RL` bundle being `S³ ∖ 4₁`, is `PuncturedTorusBundleConj` in
+`QOU.Observations.ConnectorVol41Chain`; this structure adds the volume and the
+triangulation inputs. -/
+structure PuncturedTorusBundleCitations (M : Type*) extends PuncturedTorusBundleConj M where
   vol : M → ℝ
   Triangulates : ∀ {n e : ℕ}, GluingData n e → M → Prop
-  /-- (C1) Bundles of conjugate monodromies coincide. **Proved**: mapping tori of conjugate
-  monodromies are homeomorphic (`QOU.Observations.MappingTori.mappingTorus_invariant_conj`), so
-  any `bundle` that is a homeomorphism invariant satisfies this field
-  (`PuncturedTorusBundleCitations.ofInvariant`). It stays a field so that the abstract
-  non-vacuity models below can be checked. -/
-  bundle_conj : ∀ A P : SpecialLinearGroup (Fin 2) ℤ, bundle (P * A * P⁻¹) = bundle A
-  /-- Cited result: the bundle with monodromy `RL` is `S³ ∖ 4₁`.
-  Locator: [gueritaud2006] App. B, proof of Thm B.1, p. 1278. -/
-  bundle_RL_fig8 : bundle RL = fig8
   /-- (C3) Cited result, narrowed: the Floyd–Hatcher layered complex of the word `RL` is an
   ideal triangulation of the bundle of its closing map `LR`. Its gluing data is not cited: it is
   computed by `layeredExp` and proved to be the `m004` gluing (`layeredExp_RL_relabel`), and
@@ -84,11 +76,8 @@ namespace PuncturedTorusBundleCitations
 
 variable {M : Type*} (C : PuncturedTorusBundleCitations M)
 
-/-- Bundles of conjugate monodromies coincide. -/
-theorem bundle_eq_of_isConj {A B : SpecialLinearGroup (Fin 2) ℤ} (h : IsConj A B) :
-    C.bundle B = C.bundle A := by
-  obtain ⟨P, hP⟩ := isConj_iff.mp h
-  rw [← hP, C.bundle_conj]
+-- `bundle_eq_of_isConj` and `bundle_g_eq_fig8` use only the monodromy fields:
+-- `PuncturedTorusBundleConj.bundle_eq_of_isConj`, `PuncturedTorusBundleConj.bundle_g_eq_fig8`.
 
 /-- `vol (bundle RL) = 2·Cl₂(π/3)`, from (C1) + (C3) + (C5, Thurston's gluing theorem) and the
 proved complete shapes `e^{iπ/3}` of the layered `RL` triangulation. -/
@@ -118,10 +107,6 @@ theorem vol_bundle_g_inv :
 theorem vol_bundle_einv_mu :
     C.vol (C.bundle (ρ (e⁻¹ * μ))) = 2 * ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3) := by
   rw [C.bundle_eq_of_isConj rho_einv_mu_isConj_RL, C.vol_bundle_RL]
-
-/-- The bundle of `g` is the figure-eight knot complement, under (C0)+(C1). -/
-theorem bundle_g_eq_fig8 : C.bundle (ρ g) = C.fig8 := by
-  rw [C.bundle_eq_of_isConj rho_g_isConj_RL, C.bundle_RL_fig8]
 
 end PuncturedTorusBundleCitations
 
