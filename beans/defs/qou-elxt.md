@@ -17,7 +17,7 @@ Pages: markov-trace-ambient-s3.
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-29 at 1a0679a06499, one clause open); owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-29 at cf496fde45ef); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -33,3 +33,7 @@ one has `[2] = 1` and `z+ = z- = 1`, so there the trace itself is an invariant. 
 when `q = -1` and `3 = 0` (proved here in a few lines from the hypotheses of item 6). Please state this and add it to the theorem.
 
 - 2026-12-29 02:31Z: at cf496fde45 the theorem also states the one case where the trace itself is invariant: 3 = 0 and q = -1. Ready for the second reading.
+
+Settled at cf496fde45ef. The page says that the trace is in general not invariant, and that in the convention of the Jones-Markov trace it is
+invariant only when `3 = 0` and `q = -1`; item 6 of the theorem has this as an equivalence. The theorem compiles here on `propext`, `Classical.choice`,
+`Quot.sound`.

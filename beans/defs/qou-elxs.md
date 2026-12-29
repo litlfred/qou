@@ -17,7 +17,7 @@ Pages: torus-knot-prime-powers, torus-knot-genus-four-unique, torus-embeddable-c
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-29 at 3b518afec447, two clauses open); owner card (wording changes); merged.
+- [ ] Second reading (read 2026-12-29 at cf496fde45ef, one clause open); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -42,3 +42,11 @@ tower `T(2,3^k)`. The same table puts `T(3,4)`, of genus 3, under matter, while 
 that genus 4 separates matter from force. That is interpretation, so a change needs the owner's card.
 
 - 2026-12-29 02:31Z: at cf496fde45 the theorem `torus_prime_powers_every_item` also states the four-term Jones formula, and uses the crossing number over all regular projections. Ready for the second reading.
+
+Read again at cf496fde45ef; the two theorems that changed compile here on `propext`, `Classical.choice`, `Quot.sound`. Clause 1 is settled: item 3 of
+`torus_prime_powers_every_item` has the four-term formula, for every braid with closure `T(s,t)`. Clause 2 is settled in the theorems and the statements:
+`crossingNumber (torusType p q) = q (p - 1)`, and 9 and 10 for genus four. The new table headers are right.
+
+Clause 3, a leftover of clause 2. The statement of `prop:torus-knot-genus-four-unique` now says that `c` is the crossing number, but its proof still ends
+with the least number "among all closed braids with its closure". Please let the last two sentences speak of all regular projections; the
+linked `prop:box-braid-irreducibility`, part 2, says exactly that.
