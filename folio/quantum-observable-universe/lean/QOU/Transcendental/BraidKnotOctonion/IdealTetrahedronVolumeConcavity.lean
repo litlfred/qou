@@ -248,8 +248,10 @@ the `hessian_neg_definite` quadratic form. -/
 theorem strictConcaveOn_volChart : StrictConcaveOn ℝ angleSimplex volChart := by
   have angleSimplex_convex : Convex ℝ angleSimplex := by
     rintro p hp r hr α β hα hβ hαβ
-    simpa only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul] using
-      QOU.Core.AngleSimplex.combo_mem hp hr hα hβ hαβ
+    have e : α • p + β • r = (α * p.1 + β * r.1, α * p.2 + β * r.2) := by
+      ext <;> simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
+    rw [e]
+    exact QOU.Core.AngleSimplex.combo_mem hp hr hα hβ hαβ
   refine ⟨angleSimplex_convex, ?_⟩
   rintro p hp r hr hpr α β hα hβ hαβ
   set u := r.1 - p.1 with hu
