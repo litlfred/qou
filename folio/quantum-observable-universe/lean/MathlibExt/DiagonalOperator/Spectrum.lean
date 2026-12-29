@@ -79,7 +79,8 @@ theorem spectrum_diagOp [DecidableEq ι] (d : ι → ℝ) : spec (diagOp d) = cl
       rw [e, norm_mul]
       refine mul_le_mul_of_nonneg_right ((norm_sub_le _ _).trans ?_) (norm_nonneg _)
       rw [norm_mul, norm_one]
-      exact add_le_add_right (mul_le_mul_of_nonneg_left (hm i) (norm_nonneg _)) 1
+      gcongr
+      exact hm i
     · ext i
       show c * ((c - d i)⁻¹ * v i) - (d i : ℂ) * ((c - d i)⁻¹ * v i) = v i
       linear_combination (v i) * mul_inv_cancel₀ (hne i)

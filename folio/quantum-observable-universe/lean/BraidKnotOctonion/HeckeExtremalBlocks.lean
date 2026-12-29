@@ -102,7 +102,7 @@ variable {R : Type*} [CommRing R] (q qi : R) (hqi : q * qi = 1) (hq2 : GenericPa
 
 include hqi hq2 in
 theorem params : seminormalParam q 1 = q ∧ seminormalParam q (-1) = -qi := by
-  have hq := isUnit_of_mul_eq_one q qi hqi
+  have hq := IsUnit.of_mul_eq_one qi hqi
   have h4 : IsUnit (1 - q ^ 4) := by
     have := hq2 4 (by norm_num)
     rwa [show (4 : ℤ) = ((4 : ℕ) : ℤ) by norm_num, GenericParameter.rzpow_natCast] at this

@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Set.Function
+import Mathlib.Data.Fintype.Basic
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
