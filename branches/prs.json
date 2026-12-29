@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T18:29:04Z",
- "generatedBy": "preview-index.yml run 52585671744",
+ "generatedAt": "2026-12-29T18:50:33Z",
+ "generatedBy": "preview-index.yml run 52589665607",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -135,6 +135,192 @@
  },
  "prs": [
   {
+   "number": 21575,
+   "title": "Move live electroweak inputs to PDG 2024 (sin^2 theta_W = 0.23129(4), M_Z = 91.1880(20) GeV)",
+   "stage": "draft",
+   "labels": [],
+   "head": "2b6ad6a63b25a7e7c6c60471e6e96eaf07a1da44",
+   "branch": "claude/ew-pdg2024-sweep-2026-12-29",
+   "updatedAt": "2026-12-29T18:49:04Z",
+   "createdAt": "2026-12-29T18:22:52Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
+   }
+  },
+  {
+   "number": 21582,
+   "title": "Eight of today's PRs joined without conflicts (merge after 21558)",
+   "stage": "ready",
+   "labels": [],
+   "head": "2749cb10344a020ad17930d570067d13f06e819f",
+   "branch": "claude/todays-prs-combined-2026-12-29",
+   "updatedAt": "2026-12-29T18:42:42Z",
+   "createdAt": "2026-12-29T18:42:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVQyfNo2tHYQZHstYkNQrzh"
+   }
+  },
+  {
+   "number": 21578,
+   "title": "The Standard Model by three axioms: Strands, Matter, Generations",
+   "stage": "draft",
+   "labels": [],
+   "head": "2a57842e36313655e6aaa8694f939868c6f8ab25",
+   "branch": "claude/standard-model-axioms-2026-12-29",
+   "updatedAt": "2026-12-29T18:41:13Z",
+   "createdAt": "2026-12-29T18:30:58Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMPzPaANN1kddmU7Gn3L1xAQ"
+   }
+  },
+  {
+   "number": 21581,
+   "title": "Lamb real-state moment K evaluated exactly (qou-l5re)",
+   "stage": "ready",
+   "labels": [],
+   "head": "4570a615fcf3c11cb49bc9c585e4050bc1f8d405",
+   "branch": "claude/lamb-moment-exact-1798568335",
+   "updatedAt": "2026-12-29T18:38:39Z",
+   "createdAt": "2026-12-29T18:38:39Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21579,
+   "title": "The volume form as a stationary action",
+   "stage": "draft",
+   "labels": [],
+   "head": "4b5fc7412b058b5f0b4f4e98e5636fcc66b9504a",
+   "branch": "claude/volume-form-action-2026-12-29",
+   "updatedAt": "2026-12-29T18:38:09Z",
+   "createdAt": "2026-12-29T18:33:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVwixb1cPopVNFPYASttHCh"
+   }
+  },
+  {
+   "number": 21557,
+   "title": "Axioms split three ways: universe, fundamental strand, and a second strand",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "33bc3614abd280893a3381e4abd6fe6f4f7456f5",
+   "branch": "claude/one-noether-axiom-2026-12-29",
+   "updatedAt": "2026-12-29T18:37:30Z",
+   "createdAt": "2026-12-29T16:26:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9zo8nCuSmv9YRBGzz3cYTC"
+   },
+   "preview": "claude-one-noether-axiom-2026-12-29"
+  },
+  {
+   "number": 21515,
+   "title": "Forces, sectors and exterior states before transcription; the Standard Model in that language",
+   "stage": "ready",
+   "labels": [],
+   "head": "7a919dbde395e7ef196ba3969b1298b9db61b994",
+   "branch": "claude/forces-and-sectors-2026-12-29",
+   "updatedAt": "2026-12-29T18:37:29Z",
+   "createdAt": "2026-12-29T09:31:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMTfshMAFaEw1EqRmWj4x5TZ"
+   }
+  },
+  {
+   "number": 21546,
+   "title": "A volume form's first derivatives bound its degree by three",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "b0872897adc98fd4d364f4c49210bce430250830",
+   "branch": "claude/degree-at-most-three-2026-12-29",
+   "updatedAt": "2026-12-29T18:37:28Z",
+   "createdAt": "2026-12-29T14:54:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9zo8nCuSmv9YRBGzz3cYTC"
+   },
+   "preview": "claude-degree-at-most-three-2026-12-29"
+  },
+  {
+   "number": 21558,
+   "title": "What a new observation would change, given the three strands",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "ae772fc895811cc1ddf5b46be4188e8e4a3cc4fb",
+   "branch": "claude/completeness-remark-2026-12-29",
+   "updatedAt": "2026-12-29T18:37:27Z",
+   "createdAt": "2026-12-29T16:30:45Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9zo8nCuSmv9YRBGzz3cYTC"
+   },
+   "preview": "claude-completeness-remark-2026-12-29"
+  },
+  {
+   "number": 21569,
+   "title": "RT-3 ranks 5 and 6A: trivial marks and corpus-decided text fixes",
+   "stage": "ready",
+   "labels": [],
+   "head": "55c2751ad9c87b4c8e4825eb2ec3e21fb3a1e21a",
+   "branch": "claude/rt3-rank5-6a-2026-12-29",
+   "updatedAt": "2026-12-29T18:36:24Z",
+   "createdAt": "2026-12-29T18:02:41Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21572,
+   "title": "Three Noether axioms and strands of degree k",
+   "stage": "draft",
+   "labels": [],
+   "head": "ed459abc1386d82b1a94fa9482d10d23ae124753",
+   "branch": "claude/strands-of-degree-k-2026-12-29",
+   "updatedAt": "2026-12-29T18:36:01Z",
+   "createdAt": "2026-12-29T18:10:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM21Kn1sLeJwzp2u2jv9s3zE"
+   }
+  },
+  {
+   "number": 21346,
+   "title": "QA: per-Lean-block Mathlib reuse / contribute audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "75fb86065bd6308ab3e8d7ee6cc790bd7d1c09a4",
+   "branch": "claude/project-thread-128ien",
+   "updatedAt": "2026-12-29T18:35:29Z",
+   "createdAt": "2026-12-28T17:10:42Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuBfUK8mVEsyjuqiK76Ku3oF"
+   }
+  },
+  {
    "number": 21577,
    "title": "Antiparticle is the dual strand; N32 becomes a convention, N71 loses its weight clause (to main)",
    "stage": "ready",
@@ -162,21 +348,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJBEiW7tohKDd5t2eDTAb2q"
-   }
-  },
-  {
-   "number": 21572,
-   "title": "Three Noether axioms and strands of degree k",
-   "stage": "draft",
-   "labels": [],
-   "head": "114037ba44b8025863b5a7595e57d011d33cfab6",
-   "branch": "claude/strands-of-degree-k-2026-12-29",
-   "updatedAt": "2026-12-29T18:26:48Z",
-   "createdAt": "2026-12-29T18:10:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM21Kn1sLeJwzp2u2jv9s3zE"
    }
   },
   {
@@ -242,52 +413,6 @@
    }
   },
   {
-   "number": 21515,
-   "title": "Forces, sectors and exterior states before transcription; the Standard Model in that language",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7a919dbde395e7ef196ba3969b1298b9db61b994",
-   "branch": "claude/forces-and-sectors-2026-12-29",
-   "updatedAt": "2026-12-29T18:23:38Z",
-   "createdAt": "2026-12-29T09:31:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMTfshMAFaEw1EqRmWj4x5TZ"
-   }
-  },
-  {
-   "number": 21575,
-   "title": "Move live electroweak inputs to PDG 2024 (sin^2 theta_W = 0.23129(4), M_Z = 91.1880(20) GeV)",
-   "stage": "draft",
-   "labels": [],
-   "head": "840f7c6da953f94945605404474d6fd221c26915",
-   "branch": "claude/ew-pdg2024-sweep-2026-12-29",
-   "updatedAt": "2026-12-29T18:22:52Z",
-   "createdAt": "2026-12-29T18:22:52Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21346,
-   "title": "QA: per-Lean-block Mathlib reuse / contribute audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "81ff84f87985ca7fedcf4ae90fdc2b5f0db1f1e4",
-   "branch": "claude/project-thread-128ien",
-   "updatedAt": "2026-12-29T18:20:29Z",
-   "createdAt": "2026-12-28T17:10:42Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuBfUK8mVEsyjuqiK76Ku3oF"
-   }
-  },
-  {
    "number": 21560,
    "title": "beans: recast the F and N tables on the Standard Model axioms (qou-f2dd)",
    "stage": "ready",
@@ -313,18 +438,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
    }
-  },
-  {
-   "number": 21569,
-   "title": "RT-3 ranks 5 and 6A: trivial marks and corpus-decided text fixes",
-   "stage": "ready",
-   "labels": [],
-   "head": "299932e87b89ca282ee2bb0f69fb1883b3b44de5",
-   "branch": "claude/rt3-rank5-6a-2026-12-29",
-   "updatedAt": "2026-12-29T18:09:24Z",
-   "createdAt": "2026-12-29T18:02:41Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21044,
@@ -411,63 +524,6 @@
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBpNrDZwCVh1qC6r6aq4bo6"
    },
    "preview": "claude-widen-credits-2026-12-29"
-  },
-  {
-   "number": 21558,
-   "title": "What a new observation would change, given the three strands",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "7880d14574cb49ecbcb543a6e51330c040b66147",
-   "branch": "claude/completeness-remark-2026-12-29",
-   "updatedAt": "2026-12-29T16:30:48Z",
-   "createdAt": "2026-12-29T16:30:45Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9zo8nCuSmv9YRBGzz3cYTC"
-   },
-   "preview": "claude-completeness-remark-2026-12-29"
-  },
-  {
-   "number": 21557,
-   "title": "Axioms split three ways: universe, fundamental strand, and a second strand",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "cc965f9900324b518dd581d7c36449ffa2381953",
-   "branch": "claude/one-noether-axiom-2026-12-29",
-   "updatedAt": "2026-12-29T16:26:09Z",
-   "createdAt": "2026-12-29T16:26:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9zo8nCuSmv9YRBGzz3cYTC"
-   },
-   "preview": "claude-one-noether-axiom-2026-12-29"
-  },
-  {
-   "number": 21546,
-   "title": "A volume form's first derivatives bound its degree by three",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "67dd683f9c2c531bb67958be5de54a185091e4ab",
-   "branch": "claude/degree-at-most-three-2026-12-29",
-   "updatedAt": "2026-12-29T16:00:15Z",
-   "createdAt": "2026-12-29T14:54:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9zo8nCuSmv9YRBGzz3cYTC"
-   },
-   "preview": "claude-degree-at-most-three-2026-12-29"
   },
   {
    "number": 21547,
