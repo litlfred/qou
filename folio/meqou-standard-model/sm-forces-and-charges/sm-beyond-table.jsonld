@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-beyond-standard-model",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:beyond-standard-model",
+  "kind": "remark",
+  "title": "Beyond the Standard Model: what four rows add",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-foundations/blocks/prop-independent-strands-meet",
+    "papers/meqou-foundations/blocks/prop-strand-degree-properties",
+    "papers/meqou-standard-model/blocks/prop-sm-handedness",
+    "papers/meqou-annexes/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-standard-model",
+  "cites": [
+    "references/pati-salam1974"
+  ],
+  "tags": [
+    "assumptions",
+    "scope",
+    "left-right"
+  ],
+  "text": "sm-beyond-table.md",
+  "provenance": "authored"
+}

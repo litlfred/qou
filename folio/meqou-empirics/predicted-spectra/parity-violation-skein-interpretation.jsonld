@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-parity-violation-skein-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:parity-violation-skein-interpretation",
+  "kind": "remark",
+  "title": "Physical interpretation: maximal parity violation and CP",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-parity-violation-skein",
+    "papers/meqou-standard-model/blocks/def-beta-decay-skein"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-parity-violation-skein",
+  "cites": [
+    "references/wu1957parity"
+  ],
+  "text": "parity-violation-skein-interpretation.md",
+  "provenance": "authored"
+}

@@ -16,12 +16,12 @@
   "uses": [
     "papers/speculative-open-problems/blocks/conj-classical-riemann-hypothesis",
     "papers/speculative-open-problems/blocks/conj-macroscopic-stability-equivalence",
-    "papers/quantum-observable-universe/blocks/def-reeb-epsilon",
-    "papers/quantum-observable-universe/blocks/def-q-from-epsilon",
-    "papers/quantum-observable-universe/blocks/thm-quantum-gap-collapse",
-    "papers/quantum-observable-universe/blocks/prop-surreal-rate-calculus",
-    "papers/quantum-observable-universe/blocks/lem-surreal-squeeze",
-    "papers/quantum-observable-universe/blocks/rem-conway-normal-form"
+    "papers/meqou-foundations/blocks/def-reeb-epsilon",
+    "papers/meqou-foundations/blocks/def-q-from-epsilon",
+    "papers/meqou-foundations/blocks/thm-quantum-gap-collapse",
+    "papers/meqou-annexes/blocks/prop-surreal-rate-calculus",
+    "papers/meqou-annexes/blocks/lem-surreal-squeeze",
+    "papers/meqou-annexes/blocks/rem-conway-normal-form"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-classical-riemann-hypothesis",
   "cites": [

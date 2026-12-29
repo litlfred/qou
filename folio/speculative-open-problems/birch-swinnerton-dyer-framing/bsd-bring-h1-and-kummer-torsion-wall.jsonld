@@ -16,8 +16,8 @@
   "uses": [
     "papers/speculative-open-problems/blocks/sec-bsd-framing-intro",
     "papers/speculative-open-problems/blocks/rem-rh-cech-patching",
-    "papers/quantum-observable-universe/blocks/def-categorical-mordell-weil",
-    "papers/quantum-observable-universe/blocks/prop-bring-frobenius-traces"
+    "papers/meqou-annexes/blocks/def-categorical-mordell-weil",
+    "papers/meqou-foundations/blocks/prop-bring-frobenius-traces"
   ],
   "cites": [
     "references/tate1974"

@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-beyond-by-relation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:beyond-by-relation",
+  "kind": "remark",
+  "title": "Beyond the Standard Model: which assumption changes",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/prop-strands-joined",
+    "papers/meqou-standard-model/blocks/prop-further-line",
+    "papers/meqou-foundations/blocks/prop-fundamental-strand-degree",
+    "papers/meqou-standard-model/blocks/prop-sm-anomalies",
+    "papers/meqou-standard-model/blocks/prop-sm-charge",
+    "papers/meqou-annexes/blocks/prop-one-more-strand-symmetry"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-standard-model",
+  "cites": [
+    "references/georgi-glashow1974",
+    "references/pati-salam1974",
+    "references/fritzsch-minkowski1975",
+    "references/frampton-glashow1987",
+    "references/kobayashi-maskawa1973",
+    "references/artin-tate-vandenbergh1991"
+  ],
+  "tags": [
+    "assumptions",
+    "scope",
+    "beyond-standard-model"
+  ],
+  "text": "beyond-by-relation.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-descartes",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:descartes",
+  "kind": "proof",
+  "title": "Proof of Descartes theorem",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-descartes",
+    "papers/meqou-geometry-and-mass/blocks/rem-brings-is-qou-passage",
+    "papers/meqou-foundations/blocks/lem-riemann-hurwitz",
+    "papers/meqou-foundations/blocks/thm-riemann-surface-euler-characteristic",
+    "papers/meqou-foundations/blocks/prop-quantum-gauge-group-maximal-torus"
+  ],
+  "cites": [
+    "references/edge1978",
+    "references/riera-rodriguez-1992",
+    "references/neshveyev-tuset2010-autoequivalences"
+  ],
+  "text": "descartes-proof.md",
+  "provenance": "authored"
+}

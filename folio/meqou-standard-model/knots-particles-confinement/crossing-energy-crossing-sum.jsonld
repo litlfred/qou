@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-crossing-energy-crossing-sum",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:crossing-energy-crossing-sum",
+  "kind": "remark",
+  "title": "Crossing energy as a crossing sum, its sign convention and reading",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-crossing-energy",
+    "papers/meqou-foundations/blocks/def-categorical-hamiltonian"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-crossing-energy",
+  "cites": [
+    "references/morton1986",
+    "references/cromwell1989"
+  ],
+  "tags": [
+    "crossing",
+    "energy",
+    "skein",
+    "homfly"
+  ],
+  "text": "crossing-energy-crossing-sum.md",
+  "provenance": "authored"
+}

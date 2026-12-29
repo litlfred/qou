@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-observability-independent-motivation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:observability-independent-motivation",
+  "kind": "remark",
+  "title": "Independent motivation for observability: why $\\mathrm{Hom}(\\mathbf{1}, \\mathrm{Ad}(A)) = 0$ is not an NS assumption",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-ns-singularity-descartes"
+  ],
+  "foreshadows": [
+    "papers/meqou-geometry-and-mass/blocks/prop-core-levi-form"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+  "tags": [
+    "observability",
+    "motivation",
+    "independence",
+    "gauge-theory",
+    "contact",
+    "measurement"
+  ],
+  "text": "observability-independent-motivation.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-hecke-mass-element-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:hecke-mass-element-remark",
+  "kind": "remark",
+  "title": "Hecke-valuedness and descent splitting of the Hecke mass element",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality",
+    "papers/meqou-standard-model/blocks/def-hecke-mass-element",
+    "papers/meqou-geometry-and-mass/blocks/def-mass-identity",
+    "papers/meqou-foundations/blocks/rem-hecke-algebra-from-braiding",
+    "papers/meqou-foundations/blocks/prop-descent-eigenspaces"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-hecke-mass-element",
+  "text": "hecke-mass-element-remark.md",
+  "provenance": "authored"
+}

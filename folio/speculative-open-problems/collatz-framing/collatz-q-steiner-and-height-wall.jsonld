@@ -16,7 +16,7 @@
   "uses": [
     "papers/speculative-open-problems/blocks/conj-q-collatz",
     "papers/speculative-open-problems/blocks/rem-collatz-eisenstein-backward-tree",
-    "papers/quantum-observable-universe/blocks/prop-balanced-holonomy-exclusion"
+    "papers/meqou-annexes/blocks/prop-balanced-holonomy-exclusion"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-q-collatz",
   "cites": [

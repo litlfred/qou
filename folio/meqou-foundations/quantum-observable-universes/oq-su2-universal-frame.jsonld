@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-oq-su2-universal-frame",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:oq-su2-universal-frame",
+  "kind": "proposition",
+  "title": "$\\mathcal{O}_q(\\mathrm{SU}(2))$ is the aether of its comodules",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-universal-frame",
+    "papers/meqou-foundations/blocks/prop-strands-determine-aether",
+    "papers/meqou-foundations/blocks/thm-comodule-universe",
+    "papers/meqou-foundations/blocks/prop-haar-pairing-time"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-oq-su2-universal-frame"
+  ],
+  "cites": [
+    "references/majid1995",
+    "references/lyubashenko1995"
+  ],
+  "tags": [
+    "frame",
+    "coend",
+    "quantum-group",
+    "transmutation",
+    "time-operator"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.Transmutation.strand_facts",
+  "text": "oq-su2-universal-frame.md",
+  "provenance": "authored"
+}
