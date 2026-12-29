@@ -18,7 +18,7 @@ So the reading at 1/q is a consequence and not a choice. The first three stateme
 
 ## What stays of N32
 
-The name q of one of the two roots of x² − δx + 1. Rows N5, F10, F32 and the derivation of the bar split in N12 use it. It is listed as a convention, like N37 and N45, and is not counted. The count goes from 17 to 16. The ratchet's list of active IDs does not change, because conventions stay in it.
+The name q of one of the two roots of x² − δx + 1. Rows N5, F10, F32 and the derivation of the bar split in N12 use it. It is listed as a convention, like N37 and N45, and is not counted. That the normaliser of row F32 and the Planck constant are read at the same root is an assumption of F32 and not part of the convention. That the words are the positive ones when q > 1 comes from N26 and the calibration. The count goes from 17 to 16. The ratchet's list of active IDs does not change, because conventions stay in it.
 
 ## Uses of the antineutrino's framing −1
 
