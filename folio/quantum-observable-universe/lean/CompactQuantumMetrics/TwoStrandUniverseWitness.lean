@@ -1,6 +1,6 @@
 import MathlibExt.QuantumSpaceNoetherian
 import QOU.Core.FlavouredObservableUniverseWitness
-import QOU.Core.TwoStrandUniverse
+import CompactQuantumMetrics.TwoStrandUniverse
 
 -- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
 set_option backward.isDefEq.respectTransparency false
@@ -8,7 +8,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 
 /-!
-# QOU.Core.TwoStrandUniverseWitness — a model with two fundamental strands
+# CompactQuantumMetrics.TwoStrandUniverseWitness — a model with two fundamental strands
 
 The universe `qFaithfulQOU` has a strand `V` with two weights and a strand `W` with three weights on
 the `A₂` colour plane. Both are fundamental strands. The volume form of `W` is the determinant of
@@ -99,7 +99,7 @@ noncomputable def volC (u : Rˣ) : 𝟙_ (CartanCat R u) ⟶ (objW (R := R) u �
 
 /-- The derivative of a tensor of three vectors. -/
 theorem deriv_tmul (u : Rˣ) (φ : Module.Dual R (Fin 3 → R)) (x y z : Fin 3 → R) :
-    deriv (fibreFunctorC R u) (objW u) φ 2 ((x ⊗ₜ[R] y) ⊗ₜ[R] z) =
+    contract (fibreFunctorC R u) (objW u) φ 2 ((x ⊗ₜ[R] y) ⊗ₜ[R] z) =
       algebraMap R (TensorAlgebra R (Fin 3 → R)) (φ x) * TensorAlgebra.ι R y *
         TensorAlgebra.ι R z := rfl
 
@@ -118,11 +118,11 @@ noncomputable def x (u : Rˣ) (i : Fin 3) : Ring u :=
 theorem x_comm (u : Rˣ) (i j : Fin 3) : x (R := R) u j * x u i = x u i * x u j := by
   let p := RingQuot.mkAlgHom R (CriticalPoint.Rel (fibreFunctorC R u) (objW u)
     (transcribed (fibreFunctorC R u) (objW u) (m := 2) (volC u)))
-  have key : ∀ k : Fin 3, p (deriv (fibreFunctorC R u) (objW u) (LinearMap.proj k) 2 altT) = 0 :=
+  have key : ∀ k : Fin 3, p (contract (fibreFunctorC R u) (objW u) (LinearMap.proj k) 2 altT) = 0 :=
     fun k => by
       rw [← map_zero p, ← transcribed_volC u]
       exact RingQuot.mkAlgHom_rel R (CriticalPoint.Rel.mk _)
-  have d : ∀ k a b c : Fin 3, p (deriv (fibreFunctorC R u) (objW u) (LinearMap.proj k) 2
+  have d : ∀ k a b c : Fin 3, p (contract (fibreFunctorC R u) (objW u) (LinearMap.proj k) 2
       ((eb a ⊗ₜ[R] eb b) ⊗ₜ[R] eb c)) = (if k = a then (1 : R) else 0) • (x u b * x u c) := by
     intro k a b c
     have e : (LinearMap.proj k : (Fin 3 → R) →ₗ[R] R) (eb a) = if k = a then 1 else 0 := by

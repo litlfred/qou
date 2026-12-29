@@ -167,7 +167,7 @@ end NoetherianVacuum
 
 /-- In degree two the derivative along `φ` contracts the first factor of the coform. -/
 theorem deriv_one (φ : Module.Dual R (F.obj Y)) (c : 𝟙_ C ⟶ Y ⊗ Y) :
-    deriv F Y φ 1 (transcribed F Y (m := 1) c) = TensorProduct.lift
+    contract F Y φ 1 (transcribed F Y (m := 1) c) = TensorProduct.lift
       ((LinearMap.mul R (TensorAlgebra R (F.obj Y))).compl₁₂ (Algebra.linearMap R _ ∘ₗ φ)
         (TensorAlgebra.ι R)) (transcribedCoform F c) := rfl
 
@@ -201,7 +201,7 @@ theorem isNoetherianAlg_critical_of_snakes [IsNoetherianRing R] {n : ℕ}
   let p := RingQuot.mkAlgHom R (Rel F Y (transcribed F Y (m := 1) c))
   have hb : ∀ k, p (TensorAlgebra.ι R (b k)) = 0 := by
     intro k
-    have h1 : deriv F Y (b.constr R (G k)) 1 (transcribed F Y (m := 1) c) =
+    have h1 : contract F Y (b.constr R (G k)) 1 (transcribed F Y (m := 1) c) =
         TensorAlgebra.ι R (b k) := by
       rw [deriv_one, ← ht, htw]
       simp only [map_sum, map_smul, TensorProduct.lift.tmul, LinearMap.compl₁₂_apply,
@@ -320,7 +320,6 @@ theorem rank_eq_two [G.Braided] (h2 : S.degree = 2) {n : ℕ}
   · exact (key (FibreLoopScalar.map_braiding_hom_eq_inv_of_rank_one F c _ hs.1 b)).elim
   · rfl
 
-include T in
 /-- **Degree and rank of a fundamental strand.** Let the fibre be free of rank `n`.
 
 1. If the strand has a pairing and a coform satisfying the snake identities, then `n ≤ 2`.

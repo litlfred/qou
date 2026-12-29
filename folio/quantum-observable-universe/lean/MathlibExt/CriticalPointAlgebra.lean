@@ -32,16 +32,16 @@ variable {R : Type w} [CommRing R] {C : Type u} [Category.{v} C] [MonoidalCatego
   (F : C ⥤ ModuleCat.{w} R) [F.Monoidal] (W : C)
 
 /-- The derivative along `φ`: apply `φ` to the first factor of an element of `F (W^{⊗(m+1)})`. -/
-noncomputable def deriv (φ : Module.Dual R (F.obj W)) :
+noncomputable def contract (φ : Module.Dual R (F.obj W)) :
     ∀ m, F.obj (pow W m) →ₗ[R] TensorAlgebra R (F.obj W)
   | 0 => Algebra.linearMap R _ ∘ₗ φ
   | m + 1 => TensorProduct.lift ((LinearMap.mul R (TensorAlgebra R (F.obj W))).compl₁₂
-      (deriv φ m) (TensorAlgebra.ι R)) ∘ₗ (Functor.OplaxMonoidal.δ F (pow W m) W).hom
+      (contract φ m) (TensorAlgebra.ι R)) ∘ₗ (Functor.OplaxMonoidal.δ F (pow W m) W).hom
 
 /-- The relations: every first derivative vanishes. -/
 inductive Rel {m : ℕ} (x : F.obj (pow W m)) :
     TensorAlgebra R (F.obj W) → TensorAlgebra R (F.obj W) → Prop
-  | mk (φ : Module.Dual R (F.obj W)) : Rel x (deriv F W φ m x) 0
+  | mk (φ : Module.Dual R (F.obj W)) : Rel x (contract F W φ m x) 0
 
 /-- The transcribed volume form, an element of `F (W^{⊗(m+1)})`. -/
 noncomputable def transcribed {m : ℕ} (ω : 𝟙_ C ⟶ pow W m) : F.obj (pow W m) :=
@@ -110,7 +110,7 @@ theorem relator_extend {m : ℕ} (w : (Fin (1 + m) → Fin n) → R) (c : Fin n 
 /-- **In a basis the derivatives are those of a form in the letters.** -/
 theorem exists_form : ∀ (m : ℕ) (x : F.obj (pow W m)), ∃ w : (Fin (1 + m) → Fin n) → R,
     ∀ φ : Module.Dual R (F.obj W),
-      toFree F W b (deriv F W φ m x) = ∑ i, φ (b i) • relator w (fun _ => i)
+      toFree F W b (contract F W φ m x) = ∑ i, φ (b i) • relator w (fun _ => i)
   | 0, x => by
     refine ⟨fun t => b.repr x (t 0), fun φ => ?_⟩
     have h : ∀ i : Fin n, relator (j := 1) (m := 0) (fun t => b.repr x (t 0)) (fun _ => i) =
@@ -130,7 +130,7 @@ theorem exists_form : ∀ (m : ℕ) (x : F.obj (pow W m)), ∃ w : (Fin (1 + m) 
     have key : ∀ y : F.obj (pow W m) ⊗[R] F.obj W, ∃ w : (Fin (1 + (m + 1)) → Fin n) → R,
         ∀ φ : Module.Dual R (F.obj W),
           toFree F W b (TensorProduct.lift ((LinearMap.mul R (TensorAlgebra R (F.obj W))).compl₁₂
-            (deriv F W φ m) (TensorAlgebra.ι R)) y) = ∑ i, φ (b i) • relator w (fun _ => i) := by
+            (contract F W φ m) (TensorAlgebra.ι R)) y) = ∑ i, φ (b i) • relator w (fun _ => i) := by
       intro y
       induction y using TensorProduct.induction_on with
       | zero => exact ⟨0, fun φ => by simp [relator]⟩

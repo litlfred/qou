@@ -3776,8 +3776,8 @@ import QOU.Core.FlavourCentralPhase
 import QOU.Core.FlavourLabelCarrier
 import QOU.Core.FlavourVolumeForcesDimThree
 import QOU.Core.FlavouredObservableUniverseWitness
-import QOU.Core.TwoStrandUniverse
-import QOU.Core.TwoStrandUniverseWitness
+import CompactQuantumMetrics.TwoStrandUniverse
+import CompactQuantumMetrics.TwoStrandUniverseWitness
 import QOU.Core.FlavouredQuantumObservableUniverse
 import QOU.Core.FlipDrawing
 import QOU.Core.FloorRemainderFromDerivedShapeFields

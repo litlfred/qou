@@ -5,4 +5,4 @@ Let $(\mathbf{C}, A, \tau)$ be a model of a [quantum universe](#def:quantum-univ
 3. *If $k = 2$ and $\tau_{\mathcal D}$ preserves crossings, then $n = 2$.*
 4. *Let $R$ be Noetherian, and let $Z$ be any object with a volume form of degree two and a free fibre of rank at most two. Then all vacuum rings of $Z$ are Noetherian.*
 
-So a universe whose strand $V$ has degree two and rank two can have one other size of fundamental strand above $V$: a strand of rank larger than two has degree three and rank three. In degree two, N0 asks for no more than rank at most two, by item 4.
+So a universe whose strand $V$ has degree two and rank two can have one other size of fundamental strand above $V$: a strand of rank larger than two has degree three and rank three. Over a Noetherian ring $R$, N0 asks a strand of degree two for no more than rank at most two, by item 4.

@@ -3,7 +3,7 @@ import QOU.Core.FlavouredQuantumObservableUniverse
 import QOU.Core.FibreRankChirality
 
 /-!
-# QOU.Core.TwoStrandUniverse — a universe of finite rank with two fundamental strands
+# CompactQuantumMetrics.TwoStrandUniverse — a universe of finite rank with two fundamental strands
 
 `TwoStrandUniverse` is the finite-rank form of `def:flavoured-quantum-observable-universe`: a quantum
 observable universe whose object `V` is a fundamental strand of degree two, with a second fundamental
