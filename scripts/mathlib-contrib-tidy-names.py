@@ -16,13 +16,26 @@ checked by scripts/mathlib-contrib-naming-audit.py. This script proposes the nam
   4. A topic folder that would hold fewer than three files is not created.
 
 Usage: python3 scripts/mathlib-contrib-tidy-names.py <dir holding MathlibContrib.lean> [map.json]
+                                                    [--only modules.txt]
 Writes {old module: new module} for the modules whose name changes. The move itself is
 `git mv` in the fork plus an import rewrite there and in qou's shims.
+
+A whole-package run is NOT idempotent: a second pass over already tidied names still
+proposes moves, because the topic weights change as the package grows. So after the
+first tidy, every batch runs with `--only`, a file listing the batch's modules (one per
+line). Those are named; every other module keeps its name, counts toward the
+small-folder rule under that name, and is checked for collisions.
 """
 import collections, json, math, os, re, sys
 
-SRC = sys.argv[1] if len(sys.argv) > 1 else "."
-OUTMAP = sys.argv[2] if len(sys.argv) > 2 else "/dev/stdout"
+_args = sys.argv[1:]
+ONLY = None
+if "--only" in _args:
+    _i = _args.index("--only")
+    ONLY = {l.strip() for l in open(_args[_i + 1]) if l.strip()}
+    del _args[_i:_i + 2]
+SRC = _args[0] if len(_args) > 0 else "."
+OUTMAP = _args[1] if len(_args) > 1 else "/dev/stdout"
 _print = print
 print = lambda *a, **k: _print(*a, file=sys.stderr)  # noqa: E731  (report on stderr)
 PF=frozenset("""Analytic Core MassTheory Nuclear StandardModel BraidsAndKnots BringsSurface Observations
@@ -81,7 +94,12 @@ def content(m):
     best=max(sc,key=lambda k:(sc[k], -[x[:2] for x in CONTENT].index(k)))
     return best if sc[best] else ("Logic","Basic")
 new={}
+if ONLY is not None:
+    _miss = sorted(ONLY - set(mods))
+    if _miss: sys.exit(f"--only names {len(_miss)} module(s) not in the package: {_miss[:5]}")
 for m in sorted(mods):
+    if ONLY is not None and m not in ONLY:
+        new[m] = m.split('.'); continue
     q=m.split('.'); area=q[1]; mid=[x for x in q[2:-1] if x not in PF]; f=camel(q[-1])
     if not mid:
         t=topics(m) if area in MATHAREAS else None
@@ -99,9 +117,25 @@ for m in sorted(mods):
     new[m]=['MathlibContrib',area]+mid+[f]
 cnt=collections.Counter(tuple(v[:-1]) for v in new.values())
 for m,v in list(new.items()):
+    if ONLY is not None and m not in ONLY: continue
     if len(v)==4 and cnt[tuple(v[:-1])]<3 and not [x for x in m.split('.')[2:-1] if x not in PF]:
         new[m]=v[:2]+[v[-1]]
-N={m:'.'.join(x for i,x in enumerate(v) if i==0 or x!=v[i-1]) for m,v in new.items()}
+N={m:('.'.join(v) if ONLY is not None and m not in ONLY else
+     '.'.join(x for i,x in enumerate(v) if i==0 or x!=v[i-1])) for m,v in new.items()}
+# A tidied name that is already taken (by a module that keeps its name, or by another
+# module of the batch) keeps a marker of where it came from: the Analytic marker of the
+# transcendental tree, else its first dropped folder. Mathlib does the same with
+# `Basic`/`Defs` splits; a remaining clash is reported and stops the batch.
+def _marker(m):
+    dropped=[x for x in m.split('.')[2:-1] if x in PF]
+    return 'Analytic' if 'Analytic' in dropped else (dropped[0] if dropped else 'Alt')
+if ONLY is not None:
+    taken=collections.Counter(N.values())
+    for m in sorted(ONLY):
+        if taken[N[m]]>1 and N[m]!=m:
+            taken[N[m]]-=1
+            N[m]=N[m]+_marker(m)
+            taken[N[m]]+=1
 dup=[k for k,c in collections.Counter(N.values()).items() if c>1]
 print('modules',len(mods),'changed',sum(N[m]!=m for m in mods),'collisions',len(dup),dup[:8])
 dr=collections.Counter('.'.join(v.split('.')[:-1]) for v in N.values())
@@ -109,3 +143,4 @@ print('folders',len(dr),'over60',[(k,c) for k,c in dr.most_common(15) if c>60])
 print('areas',collections.Counter(v.split('.')[1] for v in N.values()).most_common(12))
 json.dump({m:n for m,n in N.items() if m!=n},open(OUTMAP,'w'),indent=0,sort_keys=True)
 print('wrote',OUTMAP)
+if dup: sys.exit(f"{len(dup)} name collision(s): {dup[:8]}")
