@@ -2238,7 +2238,7 @@
   "earliest": "strands",
   "now": "transcription",
   "observability": "through rank two, N0",
-  "reason": "the triplet is the carrier of the weak strand V. The split into W+, W- and W2 stays in tau",
+  "reason": "the triplet is the carrier of the weak strand V. The split into W+, W- and the neutral third weak state stays in tau",
   "sha": "a51a62f0c468"
  },
  "def:wave-step": {

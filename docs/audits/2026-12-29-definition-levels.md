@@ -50,7 +50,7 @@ N1 says that the adjoint object has no invariant state. N0 says that the vacuum 
 | `def:gluon` | transcription | strands | carrier of the colour strand W: the part of the pair with no vacuum. The weights of the eight gluons stay in tau |
 | `def:labelled-mass-trace` | transcription | strands | the closed diagram exists in any category with labelled strands and duals. Reading a flavour weight stays in tau |
 | `def:photon` | ring | category | natural operator on three copies of any object (PR 21378) |
-| `def:w-boson` | transcription | strands | the triplet is the carrier of the weak strand V. The split into W+, W- and W2 stays in tau |
+| `def:w-boson` | transcription | strands | the triplet is the carrier of the weak strand V. The split into W+, W- and the neutral third weak state stays in tau |
 | `def:wave-step` | ring | category | built from the identity and two crossings; natural on three copies |
 | `def:quantum-su2` | classical | ring | generators and relations over any commutative ring with q - q^-1 a unit |
 | `def:chern-character` | aether | category | the aether A is not used; any additive category |
