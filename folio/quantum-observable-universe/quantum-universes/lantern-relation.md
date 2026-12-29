@@ -59,4 +59,4 @@ $$
 \end{tikzpicture}
 ```
 
-In the [picture of Dehn twists](#rem:time-as-dehn-twist) the left side of item 1 twists along the edge of the disc and along the three holes, and the right side twists along three circles that each go around two holes. For the holes $X$ and $Z$ there are two such circles, one on each side of $Y$, and each belongs to its own order of the factors. This is the lantern relation of the theory of surfaces, found by Dehn and again by Johnson \cite{margalit2002}.
+In the [picture of Dehn twists](#rem:time-as-dehn-twist) the left side of item 1 twists along the edge of the disc and along the three holes, and the right side twists along three circles that each go around two holes. For the holes $X$ and $Z$ two such circles are drawn, one on each side of $Y$, and each belongs to its own order of the factors. This is the lantern relation of the theory of surfaces, found by Dehn and again by Johnson \cite{margalit2002}.

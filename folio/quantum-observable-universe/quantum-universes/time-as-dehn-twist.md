@@ -42,6 +42,6 @@ $$
 
 so in this picture the axiom is a fact about circles in a disc. The [meeting time](#def:categorical-time) $M_{X,Y}$ is what is left of the big twist when the two small ones are taken away. The [clock](#def:categorical-time) counts Dehn twists along one circle, and twisting the other way is $T^{-1}$; which way is called positive is a convention.
 
-The width matters. Around a mere point the twist could be undone by rotating the inside of the circle. Around a hole whose edge is held fixed it cannot, and it is one full turn of the ribbon.
+The width matters. Around a mere point the twist could be undone by rotating the inside of the circle. Around a hole it cannot, when the edges of the hole and of the disc are held fixed, and it is one full turn of the ribbon.
 
-The picture is a guide, and the Dehn twist is not a further axiom. Braids of ribbons act on tensor products in every category with a time operator \cite{joyal1993}, and what the picture suggests for three or more strands is proved from the Time axiom alone in the [lantern relation](#thm:lantern-relation).
+The picture is a guide, and the Dehn twist is not a further axiom. Braids of ribbons act on tensor products in every category with a time operator \cite{joyal1993}, and what the picture suggests for three or more strands is proved from the braiding and the Time axiom in the [lantern relation](#thm:lantern-relation).
