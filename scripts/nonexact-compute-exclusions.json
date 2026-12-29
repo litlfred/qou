@@ -14,10 +14,10 @@
    "*": "Diagnostic probe: compares a shell sum over the model's levels with measured nuclei, using numerical eigenvalues, a grid of fields and a refit of the smooth terms; feeds no predicted value, paper text or proof. Owner card tap 2026-12-24 07:13:53Z \"Admit them, then merge\", PR #18671."
   },
   "computations/probes/formc_lattice_zero_mode/a2_naive_extension.py": {
-   "*": "Diagnostic probe (qou-l4t2): puts the Dirac zero-mode line of delta = zeta(3) - Li3(q^-2) on naive, Wilson and root-hopping lattices; the lattice sums need numerical quadrature on a mesh grid, so they cannot be exact; feeds no predicted value, paper text or proof. Owner card tap 2026-12-26 13:02:43Z \"Admit them, then merge\", PR #19580."
+   "*": "Exploratory probe, outside production: integrates Bessel-subordination kernels and lattice symbols that have no closed form (mp.quad over the lattice symbols, mp.dps polylog tails); preregistered in docs/audits/2026-12-19-qou-l4t2-lattice-zero-mode-preregistration.md, already run, and feeds no formal proof or production compute. Owner card tap 2026-12-26 12:19:20Z \"Mark them exploratory, non-exact\", bean qou-l4t2, PR #19580."
   },
   "computations/probes/formc_lattice_zero_mode/lattice_zero_mode_probe.py": {
-   "*": "Diagnostic probe (qou-l4t2): puts the Dirac zero-mode line of delta = zeta(3) - Li3(q^-2) on naive, Wilson and root-hopping lattices; the lattice sums need numerical quadrature on a mesh grid, so they cannot be exact; feeds no predicted value, paper text or proof. Owner card tap 2026-12-26 13:02:43Z \"Admit them, then merge\", PR #19580."
+   "*": "Exploratory probe, outside production: integrates Bessel-subordination kernels and lattice symbols that have no closed form (mp.quad over the lattice symbols, mp.dps polylog tails); preregistered in docs/audits/2026-12-19-qou-l4t2-lattice-zero-mode-preregistration.md, already run, and feeds no formal proof or production compute. Owner card tap 2026-12-26 12:19:20Z \"Mark them exploratory, non-exact\", bean qou-l4t2, PR #19580."
   },
   "computations/mpf_context_dps_audit.py": {
    "*": "QA tool that audits mp.dps usage; names the pattern, computes nothing"
@@ -935,11 +935,17 @@
   "computations/probes/the_torsion_half_is_not_an_invariant_probe.py": {
    "rootfind": "Diagnostic probe: the numerical step only explores or displays (its output is printed or written to a probe witness that no paper block, proof or production compute cites); feeds no predicted value. findroot only places quadrature panel breakpoints at minima of |g' x g''|; the block it supports states a negative result (framing is not an invariant).Owner card tap 2026-12-26 11:54:07Z \"Admit them, open PR\" (qou-sdx8 remainder)."
   },
-  "computations/probes/covariance_kernel_a2_bessel_cauchy_probe.py": {
-   "*": "Diagnostic probe (qou-g0n2): A(n) = Cov_Planch(ln H, sum c^2) for n up to 512 from the Borodin-Okounkov-Olshanski discrete Bessel kernel and the radius-n contour integral (math/9905032 eq. 1.10); the kernel entries are Bessel values, so they cannot be exact; ball arithmetic (python-flint acb) throughout, window and quadrature truncation checked by preregistered H0; feeds no predicted value, paper text or proof. Owner card tap 2026-12-26 14:18:35Z \"Allow it as a diagnostic\"."
+  "computations/probes/formc_lattice_zero_mode/lattice_zero_mode_probe.py": {
+   "*": "Diagnostic probe (qou-l4t2): puts the Dirac zero-mode line of delta = zeta(3) - Li3(q^-2) on naive, Wilson and root-hopping lattices; the lattice sums need numerical quadrature on a mesh grid, so they cannot be exact; feeds no predicted value, paper text or proof. Owner card tap 2026-12-26 13:02:43Z \"Admit them, then merge\", PR #19580."
+  },
+  "computations/probes/formc_lattice_zero_mode/a2_naive_extension.py": {
+   "*": "Diagnostic probe (qou-l4t2): puts the Dirac zero-mode line of delta = zeta(3) - Li3(q^-2) on naive, Wilson and root-hopping lattices; the lattice sums need numerical quadrature on a mesh grid, so they cannot be exact; feeds no predicted value, paper text or proof. Owner card tap 2026-12-26 13:02:43Z \"Admit them, then merge\", PR #19580."
   },
   "computations/probes/fine_structure_bound/error_formula_highprec.py": {
    "*": "Checks an exact formula already proved in Lean (MathlibContrib SeriesRatio.ratio_error, ExpSum.order_n_error_exact): compares both sides with 50 digits on two solved lattices; feeds no value, paper text or proof."
+  },
+  "computations/probes/covariance_kernel_a2_bessel_cauchy_probe.py": {
+   "*": "Diagnostic probe (qou-g0n2): A(n) = Cov_Planch(ln H, sum c^2) for n up to 512 from the Borodin-Okounkov-Olshanski discrete Bessel kernel and the radius-n contour integral (math/9905032 eq. 1.10); the kernel entries are Bessel values, so they cannot be exact; ball arithmetic (python-flint acb) throughout, window and quadrature truncation checked by preregistered H0; feeds no predicted value, paper text or proof. Owner card tap 2026-12-26 14:18:35Z \"Allow it as a diagnostic\"."
   }
  },
  "rust": {
