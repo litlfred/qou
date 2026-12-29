@@ -1,24 +1,24 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-29T18:54:37.989369+00:00",
-  "commitSha": "6eed13818888a0f32492d75f417f87b6b63d7492",
+  "computedAt": "2026-12-29T19:11:42.536245+00:00",
+  "commitSha": "06a89b40d13f891722f52d4ffc80313c499ae5ef",
   "assertions": [
     {
       "name": "criteria_named_in_preregistration",
-      "computed": 3,
-      "expected": 3,
+      "computed": 4,
+      "expected": 4,
       "passed": true,
       "tolerance": 0,
       "source": "beta_em_radiative_bound_probe"
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "beta-em-radiative-bound-probe",
   "scriptFile": "beta_em_radiative_bound_probe.py",
-  "scriptHash": "7b3d488b2eae",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "f950563b52f2",
+  "scriptCommitSha": "70a157dc8431d48cb7ee31a437bb43c976c61307",
   "precisionMetadata": {
     "compute_dps": 50,
     "output_dps": 50,
@@ -29,8 +29,11 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -84,7 +87,43 @@
             }
           }
         },
-        "atomic_convention_on_tau_pct": "0.00687684066219"
+        "atomic_convention_on_tau_pct": "0.00687684066219",
+        "corpus_Z_pi_rescaling": {
+          "Z_pi_corpus_three_halves_log2": "1.03972077084",
+          "Z_pi_literature": "0.81",
+          "Z_pi_at_pdg_rho_mass_side_comparison": "0.926995869476",
+          "rescale_factor": "1.28360588993",
+          "band_reconstructed_from_terms_pct": [
+            "1.4401480678",
+            "2.50864502133"
+          ],
+          "band_at_corpus_Z_pi_pct": [
+            "1.84858254219",
+            "3.22011152511"
+          ],
+          "arms": {
+            "sym3": {
+              "band_low": {
+                "tau_s": "868.583805074",
+                "tau_rel_pct_vs_pdg": "-1.11750852987"
+              },
+              "band_high": {
+                "tau_s": "849.45700283",
+                "tau_rel_pct_vs_pdg": "-3.29496780164"
+              }
+            },
+            "shared_g": {
+              "band_low": {
+                "tau_s": "852.230282749",
+                "tau_rel_pct_vs_pdg": "-2.97924832093"
+              },
+              "band_high": {
+                "tau_s": "833.393044805",
+                "tau_rel_pct_vs_pdg": "-5.12374262234"
+              }
+            }
+          }
+        }
       },
       "q_beta": {
         "Q_nuclear_MeV": "0.78233355931",
@@ -117,7 +156,8 @@
     "preregistered_outcome": {
       "1": true,
       "2": true,
-      "3": true
+      "3": true,
+      "4": true
     }
   }
 }

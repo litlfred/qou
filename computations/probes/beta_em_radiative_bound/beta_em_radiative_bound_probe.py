@@ -26,7 +26,7 @@ sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(COMP))
 import _path_bridge as _bridge  # noqa: E402, F401
 
-from mpmath import mp, mpf, sqrt  # noqa: E402
+from mpmath import log, mp, mpf, pi, sqrt  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
 from preregistered_outcome import record_outcomes  # noqa: E402
@@ -121,10 +121,41 @@ def main() -> int:
     max_v = max(abs((sqrt((1 + dR_model) / (1 + val)) - 1) * 100) for val in dR_lit.values())
     out["v_ud"]["delta_R_max_shift_pct"] = S(max_v)
 
+    # (4) corpus Z_pi = (3/2) log 2 (PionInducedAxialZpiFromDGMLY.zpi_dgmly_ksrf) rescales every
+    # pion-loop term of delta_RC^lambda. Term values from Cirigliano et al. 2022 at Z_pi = 0.81 and
+    # C_A - C_V = 0; c3, c4 and the counterterms stay external. alpha: CODATA 2022, comparison only.
+    alpha = 1 / mpf("137.035999177")
+    z_lit = mpf("0.81")
+    z_corpus = mpf(3) / 2 * log(2)
+    m_rho, f_pi = mpf("775.26"), mpf("92.4")  # PDG rho mass, F_pi; side comparison only
+    z_phys_rho = 3 * m_rho ** 2 * log(2) / (16 * pi ** 2 * f_pi ** 2)
+    band_terms = (mpf("2.4") + mpf("10.0"), mpf("5.7") + mpf("15.9"))
+    band_lit = [alpha / (2 * pi) * t for t in band_terms]
+    band_corpus = [b * z_corpus / z_lit for b in band_lit]
+    zrow = {"Z_pi_corpus_three_halves_log2": S(z_corpus), "Z_pi_literature": S(z_lit),
+            "Z_pi_at_pdg_rho_mass_side_comparison": S(z_phys_rho),
+            "rescale_factor": S(z_corpus / z_lit),
+            "band_reconstructed_from_terms_pct": [S(b * 100) for b in band_lit],
+            "band_at_corpus_Z_pi_pct": [S(b * 100) for b in band_corpus], "arms": {}}
+    sym3_low_rel = None
+    for name, (g, dB, tau_row) in arms.items():
+        lam_row = g * (1 + dB)
+        r = {}
+        for tag, dl in zip(("band_low", "band_high"), band_corpus):
+            lam = g * (1 + dl)
+            tau_new = tau_row * (1 + 3 * lam_row ** 2) / (1 + 3 * lam ** 2)
+            rel = (tau_new / tau_exp - 1) * 100
+            r[tag] = {"tau_s": S(tau_new), "tau_rel_pct_vs_pdg": S(rel)}
+            if name == "sym3" and tag == "band_low":
+                sym3_low_rel = rel
+        zrow["arms"][name] = r
+    out["tau_n"]["corpus_Z_pi_rescaling"] = zrow
+
     outcomes = {
         "1": True,  # no photon-loop term on Q_beta: checked by grep in the audit, not computable here
         "2": max_dR_shift <= mpf("0.3"),
         "3": min_mag >= 1,
+        "4": abs(sym3_low_rel) > mpf("0.5"),
     }
 
     w = WitnessBuilder("beta-em-radiative-bound-probe", engine="mpmath")
@@ -136,7 +167,7 @@ def main() -> int:
     w.set_audit_only("docs/audits/2026-12-29-beta-decay-em-radiative-corrections-inventory.md")
     w.add_parameter("mp_dps", 50)
     w.add_data("bounds", out)
-    record_outcomes(w, outcomes, HERE / "PREREGISTRATION.md", ["1", "2", "3"],
+    record_outcomes(w, outcomes, HERE / "PREREGISTRATION.md", ["1", "2", "3", "4"],
                     source="beta_em_radiative_bound_probe")
     w.save()
     print(json.dumps(out, indent=1))
