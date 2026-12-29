@@ -62,7 +62,7 @@ and shows `—` for a chapter that has not been published.
 
 <!-- folio:toc:begin -->
 
-### The Mechanics, Elements, and Empirics of Quantum Observable Universes
+### Models and Empirics of Quantum Observable Universes
 
 [`folio/quantum-observable-universe/`](folio/quantum-observable-universe/) · [full PDF](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/quantum-observable-universe.pdf)
 
@@ -90,7 +90,7 @@ and shows `—` for a chapter that has not been published.
 | I.11 | q-Hyperbolic Geometry | [`climax-volume-mass/`](folio/quantum-observable-universe/climax-volume-mass/) | [climax-volume-mass.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/climax-volume-mass.pdf) |
 | I.12 | Mechanics of the Aether | [`mechanics-of-the-aether/`](folio/quantum-observable-universe/mechanics-of-the-aether/) | [mechanics-of-the-aether.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mechanics-of-the-aether.pdf) |
 
-#### Vol II · Elements
+#### Vol II · The Standard Model and Matter
 
 | # | Chapter | Source | PDF |
 |---|---------|--------|-----|
@@ -218,7 +218,7 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1728 | 1708 | **1708 sorry-free (98.8%)** |
+| Models and Empirics of Quantum Observable Universes | Provable claims | 1728 | 1708 | **1708 sorry-free (98.8%)** |
 | | Conjectures (open) | 253 | 216 | **170 class-axiomatised (67.2%)** |
 | | Definitions | 375 | 369 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
@@ -243,7 +243,7 @@ by Lean modulo a single, named, axiomatised input.
 
 <!-- folio:lean-modules:begin -->
 
-**The Mechanics, Elements, and Empirics of Quantum Observable Universes**
+**Models and Empirics of Quantum Observable Universes**
 
 | Module | Source |
 |--------|--------|

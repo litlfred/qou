@@ -122,7 +122,7 @@ export default paper({
     chapterRef({ dir: "authors-note" }),
 
     // Owner ruling 2026-12-18 (17:31Z): three volumes, Mechanics,
-    // Elements, Empirics (meqou-volumes.ts). Each volume opens
+    // The Standard Model and Matter (named 2026-12-29), Empirics (meqou-volumes.ts). Each volume opens
     // with a `partTitle` banner; LaTeX supplies the "Part N" prefix, so the
     // value is the bare title. Later chapters belong to the same Part until
     // the next `partTitle`.
@@ -146,11 +146,11 @@ export default paper({
     chapterRef({ dir: "climax-volume-mass" }), // q-Hyperbolic Geometry: Möbius energy, crossing energy & skein asymmetry, Lagrange resolvents, knot-operator energy, spectral filter
     chapterRef({ dir: "mechanics-of-the-aether" }), // Mechanics of the Aether: emergence material that cites nothing in Vols II–III (pressure, q-NS and vortices so far; owner 2026-12-18)
 
-    // ── Volume II: Elements. Particle definitions, the Standard Model and the
+    // ── Volume II: The Standard Model and Matter. Particle definitions, the Standard Model and the
     // eightfold way, nuclei, atoms and molecules, then the emergence chapters.
     chapterRef({
       dir: "particles-defined",
-      partTitle: "Elements",
+      partTitle: "The Standard Model and Matter",
       partSummary: "Opens with definitions of the photon, hadron, electron, neutron and the rest, then explains the Standard Model and the eightfold way for a reader with only a passing acquaintance with them; nuclei, molecules and organic chemistry follow, and gravity, fluids, stochastic mechanics, information and measurement close it.",
     }), // Particles: every particle definition with a plain-words paragraph (owner tap 2026-12-18)
     chapterRef({ dir: "sm-forces-and-charges" }), // SM guide 1: forces, gauge groups, charges, handedness (owner 2026-12-18)
