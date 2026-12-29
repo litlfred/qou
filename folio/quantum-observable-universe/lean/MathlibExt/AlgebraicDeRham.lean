@@ -1,5 +1,5 @@
 import MathlibExt.GradedDifferentialForms
-import Mathlib.Algebra.TrivSqZeroExt
+import Mathlib.Algebra.TrivSqZeroExt.Basic
 import Mathlib.LinearAlgebra.CliffordAlgebra.Fold
 
 /-!

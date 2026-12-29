@@ -3,7 +3,7 @@ import HeckeTemperleyLieb.SymmetricCoxeter
 import MathlibExt.GroupAlgebraCharacterInversion
 import MathlibExt.AdjointUnits
 import Mathlib.GroupTheory.Perm.Cycle.Type
-import Mathlib.Combinatorics.Enumerative.Partition
+import Mathlib.Combinatorics.Enumerative.Partition.Basic
 import Mathlib.Data.Fintype.Perm
 
 /-!

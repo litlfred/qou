@@ -2,6 +2,7 @@ import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # The step count of a Reeb circuit

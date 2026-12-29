@@ -4,6 +4,7 @@ import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 import Mathlib.Data.Fintype.Basic
 
 

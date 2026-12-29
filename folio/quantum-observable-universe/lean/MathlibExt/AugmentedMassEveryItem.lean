@@ -1,6 +1,6 @@
 import MathlibExt.AugmentedMassSplit
 import Mathlib.Algebra.Polynomial.Laurent
-import Mathlib.Algebra.TrivSqZeroExt
+import Mathlib.Algebra.TrivSqZeroExt.Basic
 
 /-!
 # The mass and the traces on a level of the tower: every item of the page

@@ -1,4 +1,5 @@
 import Mathlib.RingTheory.PowerSeries.Derivative
+import Mathlib.Tactic.LinearCombination
 import QOU.MassTheory.Backing.H3MarkovWenzlWeights
 
 /-!
