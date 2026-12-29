@@ -31,7 +31,7 @@ export default remark({
     "rem:q-ns-research-programme",
     "conj:q-ns-wellposedness",
   ],
-  cites: ["cardona2021"],
+  cites: ["cardona2021", "etnyre-ghrist2000"],
   authorNotes: [
     {
       kind: "caveat",
