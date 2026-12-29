@@ -263,3 +263,32 @@ Corollary 1.2 (b² = 1/N) evaluates I_{A,B} as Σ_{w∈𝒮}(…)·G⁺_N(θ₊)
 - **Conclusion.** No cited analytic step comes from this route either. What would be needed is a new statement:
   a regularized (A = 0) state integral, whose rational evaluation reaches the point x = 1. That is research, not a citation.
   qou-sq52 stays a named hypothesis. The exact facts worth keeping are: S ↔ (A,B) = (0,2), with real critical points {0, 2} and volume 0.
+
+## Dec 29 (Carl: "can you derive?"): exact potential and a two-saddle asymptotic
+
+**Exact rewrite.** 1−ζ^k = −2i sin(πk/N) e^{iπk/N}, so
+S_N = Σ_n w_n e^{iπ n(n+N+1)/N}, with w_n = |(ζ;ζ)_n|² = ∏_{k≤n}(2 sin πk/N)² > 0.
+That is, a positive 4₁ weight times a chirp.
+
+**Exact potential.** Write t = n/N and z = e^{2πit}. Then log w_n ≈ −(N/π)Cl₂(2πt). Dilog inversion,
+Li₂(z) + Li₂(1/z) = −π²/6 − ½log²(−z), gives for 0 < t < 1
+  −(1/π)Cl₂(2πt) + iπ(t² + t) = (i/π)Li₂(z) − iπ/6 + 2πit.
+The term 2πit is absorbed by Poisson summation. Then φ(t) = (i/π)Li₂(z) − iπ/6 − 2πimt has
+φ′ = 2log(1−z) − 2πim, so the critical points are (1−z)² = 1, i.e. z ∈ {0, 2}.
+- z = 0 (m = 0, Im t → +∞): critical value −iπ/6.
+- z = 2: Li₂(2) = π²/4 ∓ iπ log 2, and the real part cancels against −2πimt, so the critical value is iπ/12.
+  The Hessian is φ″ = −4πiz/(1−z) = 8πi. Both critical values are purely imaginary, so there is no exponential growth.
+
+**Prediction vs. exact evaluation (verification only, mpmath at 150 digits).**
+  S_N = i N² e^{−iπN/6} + ½ e^{−iπ/4} N^{3/2} e^{iπN/12} + O(N).
+- The phases e^{−iπN/6} and e^{iπN/12} are exactly e^{N·(critical value)} for z = 0 and z = 2.
+- The modulus ½ is derived: N·∫e^{Nφ″s²/2}ds = N·(2π/(−8πiN))^{1/2} = ½e^{iπ/4}N^{1/2}, times a summand prefactor of modulus N.
+- Checked: (S − iN²e^{−iπN/6})/(N^{3/2}e^{iπN/12}) = 0.37 − 0.35i, 0.37 − 0.37i, 0.37 − 0.35i, 0.37 − 0.37i at N = 400, 401, 800, 801 → (1−i)/(2√2).
+- Not yet derived: the prefactor i of the z = 0 term and the phase of the summand prefactor at z = 2. These need the O(1) part
+  of the continuation of (ζ;ζ)_n (the ½log(1−z) and normalization terms).
+
+**What a proof needs (the single analytic step).** Interpolate a_n² analytically via the Faddeev/Ohtsuki function, with uniform bounds
+including near the endpoints t = 0 and t = 1. Then apply Poisson summation and shift the m = 0 contour up to Im t → +∞ (which gives z = 0)
+and the m = ±1 contours through z = 2. Ohtsuki (Quantum Topology 7, 2016, the 5₂ paper) proves such bounds only away from the endpoints,
+where his saddle dominates exponentially. Here both saddles have rate 0, so the endpoint estimates are part of what must be proved.
+That step is the remaining gap; everything else above is exact algebra.
