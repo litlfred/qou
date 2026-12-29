@@ -1,7 +1,7 @@
 ---
 # qou-vwl3
 title: 'One model with V, W and L: the axioms are consistent'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -17,7 +17,13 @@ parent: qou-x2v3
 
 **Rulings (owner's taps).** "Each fundamental strand", 2026-12-29T18:17:00Z: N1 speaks about each fundamental strand `Y`, `Ad(Y) = ker(ev)`. "Keep it", 18:18:45Z: also though the weight model of `prop:quantum-observable-universe-exists` then fails N1. The pages are written on `claude/strands-of-degree-k-2026-12-29`, not here.
 
-**Done in Lean.** `MathlibExt/HiddenCharge.lean` on branch `claude/model-v-w-l-2026-12-29`: `noHiddenCharge_iff`, `noHiddenCharge_of_scalars`, `stateOfLine_spec`, `stateOfLine_ne_unit`. PR #21576, opened on the owner's tap of 18:23:48Z. The same tap pauses the open items below until the owner says continue.
+**Done in Lean.** `MathlibExt/HiddenCharge.lean` on branch `claude/model-v-w-l-2026-12-29`: `noHiddenCharge_iff`, `noHiddenCharge_of_scalars`, `stateOfLine_spec`, `stateOfLine_ne_unit`. PR #21576, merged into main 2026-12-29T18:51Z, opened on the owner's tap of 18:23:48Z. The same tap pauses the open items below until the owner says continue.
+
+**State at handover (2026-12-29T20:20Z).** Paused, and handed to the next agent on the owner's word ("agent taking over. stand down", 20:18:48Z).
+- In main: `MathlibExt/HiddenCharge.lean` (PR #21576). Nothing is left unpushed.
+- Not proved in Lean: the joint model with `V`, `W` and `L`. It is a hand check only, copied below.
+- The page text of the new N1 and the Lean for N0, N1, N2 on a fundamental strand are in PR #21572, not here.
+- **Next step, when the owner says continue:** item 2 below, the crossing form of `O_q(SL_3)`.
 
 **Open.**
 1. Lean: product of Hopf algebras with crossing and time, and the lines.
@@ -25,3 +31,75 @@ parent: qou-x2v3
 3. Lean: a model of `MathlibExt.StrandsSplit.SplitStrands` with N0, N2, W2, W3 for its strands. The cheapest real check.
 4. Lean: universal frame and duals for the product.
 5. Lean: integral and complete reducibility for `O_q(SL_3)` (W1, "every object" in S0). Large. Start from PR #21480 (Haar state of SU_q(3)).
+
+---
+
+## Hand check: one model with V, W and L: check of every axiom by hand
+
+Dec 29, 2026. Texts: branches claude/strands-of-degree-k-2026-12-29 (818ee29c4a) and claude/standard-model-axioms-2026-12-29 (1f4790ce9d). Nothing here is in Lean unless it says so. The two facts about N1 (reading 1 from scalar endomorphisms, and the claim about L) are in MathlibExt/HiddenCharge.lean, branch claude/model-v-w-l-2026-12-29.
+
+### The candidate
+
+Work over the rational numbers. Take a number t = 2, and q = t^6 = 64.
+
+- H = O_q(SU(2)) ⊗ O_q(SU(3)) ⊗ Q[z, z^-1], a Hopf algebra. **C** is the category of all its comodules.
+- Crossing: the standard one on each quantum group, scaled by q^(-1/2) = t^-3 and q^(-1/3) = t^-2, and l^(mn) between the charges m and n, with l = 2. The three factors cross each other by the plain exchange.
+- Time: the product of the three standard ones; on charge n it is l^(n^2).
+- A = the braided form of H (same coalgebra, adjoint coaction, Majid's product). τ forgets the coaction.
+- V = the 2-dimensional comodule, W = the 3-dimensional one, L = charge one.
+
+Nothing forces the two q's to be equal. Any two values that are not roots of unity work (gap D stays open).
+
+### The axioms
+
+| Axiom | Verdict | Reason |
+|---|---|---|
+| Time | holds | the product of three balanced categories is balanced |
+| Frame (universal) | holds for the product | the proof of prop:oq-su2-universal-frame uses only: a crossing form, a time functional t with t∘S = t, an invertible antipode, and that H is a union of finite-dimensional subcoalgebras. H has all four |
+| Model conditions | hold | End(∅) = Q; the product of A has a kernel; chirality descent uses only the loop value of V, as in the comodule universe |
+| N0 Continuum | holds | vacuum states of n copies: n+1 for V, (n+1)(n+2)/2 for W. W has no pairing with itself |
+| N2 One volume | holds | the rings are the quantum plane and quantum 3-space, iterated Ore extensions, so the chain is exact |
+| W2 Antisymmetry | holds | V: time t^9, crossing -t^-9. W: time t^16, crossing -t^-8. (-c)^(k-1) s = 1 in both |
+| W3 Chirality | holds | the full turn has eigenvalues 64, 2^-18 on V⊗V and 2^8, 2^-16 on W⊗W |
+| W0 Antiparticles | holds | every finite-dimensional comodule has duals, and t∘S = t; on charges (-n)^2 = n^2 |
+| W1 Detectability | holds | the integral is the product of the three. Each factor is cosemisimple, so its pairing has no radical, and neither has the product. For the braided product the argument of prf:comodule-universe is unchanged |
+| N1 No hidden symmetry | holds, as Carl settled it | reading 1 below, chosen 18:17Z on Dec 29 |
+| S0 Strands | holds | complete reducibility gives "built from V, W, L". Maps of a product of comodules are products of maps, so the strands are independent. V, W, L have only scalar endomorphisms, and their turns have infinite order |
+| Preamble of the definition | holds | linear; crossings preserved; loop values are units, so carriers exist; Λ³V = 0 and Λ⁴W = 0 |
+| S1 Matter | holds | ΛⁱW has 1, 3, 3, 1 states and ΛʲV 1, 2, 1. The odd part is the dual of the even part exactly when 3x + 2y = 0, so (x, y) = (-2, 3) up to a factor |
+| S2 Generations | holds, but tests nothing | three copies of one object exist in any such category |
+
+Checked by exact arithmetic at t = 2: the braid relation, the two eigenvalues, W2, one volume vector and none above it, for V and W; the ring dimensions 1..7 up to degree 6 for V and 1, 3, 6, 10, 15, 21 up to degree 5 for W. Script: strand_check.py. The rest is by hand and rests on two standard facts: O_q(SU(n)) is cosemisimple when q is not a root of unity, and Majid's reconstruction.
+
+### The problem with N1
+
+N1 says: the reduced adjoint Ad(A) ↪ ker ε is not zero and has no invariant state. The definition does not say which part of ker ε the reduced adjoint is.
+
+**Claim.** In every universe with a universal frame that satisfies S0, the line L gives a non-zero invariant state in ker ε.
+
+*Proof.* L is invertible, so δ_L = g ⊗ id_L for one map g : ∅ → A. "Not looking" gives ε∘g = 1, so g - η is an invariant state in ker ε. Suppose g = η. The turns M_{L,X} are natural in X, so by the frame M_{L,X} = (h ⊗ id_X)(id_L ⊗ δ_X) for one h : L ⊗ A → L. At X = ∅ this gives h∘(id_L ⊗ η) = id_L. At X = L, with δ_L = η ⊗ id_L, it gives M_{L,L} = id. But the turn of L has infinite order. So g ≠ η. ∎
+
+In words: this state is the charge that L counts. Everything else leaves it unchanged. The notes to the axioms describe exactly this as what N1 forbids: "a conserved charge separate from the rest".
+
+The three readings:
+
+1. **Ad(A) = the symmetry seen by a fundamental strand** (End(Y) without its unit, as in prf:spin-labels). Then N1 holds for V and for W. If the loop value is not a zero divisor, it follows from "only scalar endomorphisms". L has no adjoint part of this kind.
+2. **Ad(A) = some non-zero part of ker ε** (the text, and the Lean field adjointObj). It holds here, taking the part from V.
+3. **Ad(A) = all generators** (rem:fibre-functor-rigidity reads it as the Lie algebra). The generator of L is invariant, so N1 fails, for this model and for every one with L.
+
+Taking all of ker ε is impossible even without L: the character of V minus its loop value is already an invariant state there.
+
+### What Lean has, and the cheapest real check
+
+- **Has:** the full universe of O_q(SU(2)) with every axiom of the older list (qouModel); O_q(SL_n) as a Hopf algebra for every n; comodule categories with crossing and time for any Hopf algebra that has a crossing form; the structure SplitStrands, which is S0 except for "every object is built from them". A two-strand model exists (twoStrandUniverse), but it is weight-graded: its V and W are not elementary, and it has no universal frame.
+- **Missing:** the crossing form of O_q(SL_3), products of such Hopf algebras, the growth and chain forms of N0 and N2 for these strands, and any model of SplitStrands.
+
+| Piece | Covers | Cost |
+|---|---|---|
+| 1. The product of Hopf algebras with crossing and time, and the lines | Time | small |
+| 2. Crossing form of O_q(SL_3) | W2, W3 for W | medium |
+| 3. A model of SplitStrands with V, W, L, and the two vacuum rings | S0 without "every object", N0, N2, W2, W3 | medium. **This is the cheapest real check** |
+| 4. Universal frame and duals for the product | Frame, W0 | medium: generalises the SU(2) files |
+| 5. Integral and complete reducibility for O_q(SL_3) | W1, "every object" in S0 | large, but part exists: PR 21480 proves that the Haar state of SU_q(3) exists and is unique, for every real q except 0, in a *-algebra form. Not checked: how it carries over to O_q(SL_3), and complete reducibility |
+
+Piece 3 avoids piece 5: independence needs only that the invariants of a product are the product of the invariants, which is linear algebra.
