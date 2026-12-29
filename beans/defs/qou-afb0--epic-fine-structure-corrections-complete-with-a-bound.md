@@ -6,7 +6,7 @@ status: in-progress
 type: epic
 priority: high
 created_at: 2026-12-29T21:10:00Z
-updated_at: 2026-12-29T21:10:00Z
+updated_at: 2026-12-29T21:55:00Z
 parent: qou-0uga
 ---
 
@@ -22,3 +22,6 @@ Related: qou-3l2l (accuracy of the formula, under qou-10v9), qou-bqtl (lists of 
 
 ## 2026-12-29
 First result: for spinless charged strands on a finite lattice with an open gap, all orders together shift the inverse strength by an amount between 0 and C/(1 - alpha C), with C the one-loop value; uniform in the volume. Audit docs/audits/2026-12-29-fine-structure-remainder-bound.md on the branch. Lean QOU/Transcendental/StandardModel/ChargedLoopBound.lean. No PR open; it needs the owner's tap.
+
+## 2026-12-29, pull requests
+https://github.com/litlfred/qou/pull/21611 holds the bounds, spinless and spin 1/2 (owner's tap 21:32Z). https://github.com/litlfred/qou/pull/21618 (draft) tracks the exact error formula and the open steps.
