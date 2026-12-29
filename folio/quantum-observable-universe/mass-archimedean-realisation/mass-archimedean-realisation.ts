@@ -77,6 +77,9 @@ export default chapter({
         "mtower-jacobi-triple-product-rothe-proof",
         "mtower-verma-origin",
         "mtower-verma-reading",
+        "verma-cube-lambda-minus-one",
+        "verma-cube-lambda-minus-one-proof",
+        "verma-cube-fixed-q-exceptions",
       ],
     }),
     section({

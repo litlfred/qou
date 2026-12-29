@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-verma-cube-lambda-minus-one",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:verma-cube-lambda-minus-one",
+  "kind": "proof",
+  "title": "Proof that the braided exterior cube of the slot Verma module vanishes",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-verma-cube-lambda-minus-one"
+  ],
+  "text": "verma-cube-lambda-minus-one-proof.md",
+  "provenance": "authored"
+}
