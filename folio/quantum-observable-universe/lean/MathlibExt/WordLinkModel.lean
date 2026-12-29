@@ -31,7 +31,7 @@ variable {R K E M : Type*} [CommRing R] [CommRing K] [LinearOrder K] [IsStrictOr
 variable [Monoid M] [DecidableEq E] [DecidableEq (E → M)] {p : ℕ}
 
 /-- The sum of the absolute values of the coefficients. -/
-def size (v : AbsoluteValue R K) (f : MonoidAlgebra R (E → M)) : K := f.sum fun _ a => v a
+def size (v : AbsoluteValue R K) (f : MonoidAlgebra R (E → M)) : K := f.coeff.sum fun _ a => v a
 
 theorem size_nonneg (v : AbsoluteValue R K) (f : MonoidAlgebra R (E → M)) : 0 ≤ size v f :=
   sum_nonneg fun _ _ => v.nonneg _
@@ -44,17 +44,17 @@ theorem size_single (v : AbsoluteValue R K) (g : E → M) (a : R) :
 
 theorem size_add (v : AbsoluteValue R K) (f g : MonoidAlgebra R (E → M)) :
     size v (f + g) ≤ size v f + size v g := by
-  have h1 : ∀ h : MonoidAlgebra R (E → M), h.support ⊆ f.support ∪ g.support →
-      size v h = ∑ a ∈ f.support ∪ g.support, v (h a) := fun h hh =>
+  have h1 : ∀ h : MonoidAlgebra R (E → M), h.coeff.support ⊆ f.coeff.support ∪ g.coeff.support →
+      size v h = ∑ a ∈ f.coeff.support ∪ g.coeff.support, v (h.coeff a) := fun h hh =>
     sum_subset hh fun a _ ha => by
       rw [Finsupp.notMem_support_iff.1 ha]; exact v.map_zero
-  rw [h1 _ Finsupp.support_add, h1 f subset_union_left, h1 g subset_union_right,
+  rw [h1 _ (by rw [MonoidAlgebra.coeff_add]; exact Finsupp.support_add), h1 f subset_union_left, h1 g subset_union_right,
     ← sum_add_distrib]
   exact sum_le_sum fun a _ => v.add_le _ _
 
 theorem size_sum (v : AbsoluteValue R K) {ι : Type*} (s : Finset ι)
     (f : ι → MonoidAlgebra R (E → M)) : size v (∑ i ∈ s, f i) ≤ ∑ i ∈ s, size v (f i) :=
-  le_sum_of_subadditive (size v) (size_zero v) (size_add v) s f
+  le_sum_of_subadditive (size v) (size_zero v).le (size_add v) s f
 
 theorem size_mul (v : AbsoluteValue R K) (f g : MonoidAlgebra R (E → M)) :
     size v (f * g) ≤ size v f * size v g := by
@@ -72,12 +72,12 @@ def prodVal (Y₀ : Finset E) (χ : M → R) (g : E → M) : R := ∏ e ∈ Y₀
 
 /-- The product functional. -/
 def expect (Y₀ : Finset E) (χ : M → R) : MonoidAlgebra R (E → M) →+ R where
-  toFun f := f.sum fun g a => a * prodVal Y₀ χ g
+  toFun f := f.coeff.sum fun g a => a * prodVal Y₀ χ g
   map_zero' := Finsupp.sum_zero_index
   map_add' _ _ := Finsupp.sum_add_index' (fun _ => zero_mul _) fun _ _ _ => add_mul _ _ _
 
 theorem expect_apply (Y₀ : Finset E) (χ : M → R) (f : MonoidAlgebra R (E → M)) :
-    expect Y₀ χ f = f.sum fun g a => a * prodVal Y₀ χ g := rfl
+    expect Y₀ χ f = f.coeff.sum fun g a => a * prodVal Y₀ χ g := rfl
 
 theorem expect_single (Y₀ : Finset E) (χ : M → R) (g : E → M) (a : R) :
     expect Y₀ χ (MonoidAlgebra.single g a) = a * prodVal Y₀ χ g := by
@@ -104,16 +104,16 @@ theorem expect_le (v : AbsoluteValue R K) (Y₀ : Finset E) {χ : M → R} (hχ 
 /-- The observables on the links `Y`. -/
 def obs (R : Type*) [CommRing R] (M : Type*) [Monoid M] (Y : Finset E) :
     Submonoid (MonoidAlgebra R (E → M)) where
-  carrier := {f | ∀ g, f g ≠ 0 → ∀ e ∉ Y, g e = 1}
+  carrier := {f | ∀ g, f.coeff g ≠ 0 → ∀ e ∉ Y, g e = 1}
   one_mem' g hg e _ := by
     by_contra h
     refine hg ?_
     rw [MonoidAlgebra.one_def]
     exact Finsupp.single_eq_of_ne fun h1 => h (by simp [h1])
   mul_mem' {f f'} hf hf' g hg e he := by
-    rw [MonoidAlgebra.mul_def, Finsupp.sum, Finsupp.finset_sum_apply] at hg
+    rw [MonoidAlgebra.mul_def, Finsupp.sum, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply] at hg
     obtain ⟨a, ha, h1⟩ := exists_ne_zero_of_sum_ne_zero hg
-    rw [Finsupp.sum, Finsupp.finset_sum_apply] at h1
+    rw [Finsupp.sum, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply] at h1
     obtain ⟨b, hb, h2⟩ := exists_ne_zero_of_sum_ne_zero h1
     have h3 : g = a * b := by
       by_contra hn
@@ -122,7 +122,7 @@ def obs (R : Type*) [CommRing R] (M : Type*) [Monoid M] (Y : Finset E) :
       hf' b (Finsupp.mem_support_iff.1 hb) e he, one_mul]
 
 theorem mem_obs {Y : Finset E} {f : MonoidAlgebra R (E → M)} :
-    f ∈ obs R M Y ↔ ∀ g, f g ≠ 0 → ∀ e ∉ Y, g e = 1 := Iff.rfl
+    f ∈ obs R M Y ↔ ∀ g, f.coeff g ≠ 0 → ∀ e ∉ Y, g e = 1 := Iff.rfl
 
 theorem obs_mono {Y Y' : Finset E} (h : Y ⊆ Y') : obs R M Y ≤ obs R M Y' :=
   fun _ hf g hg e he => hf g hg e fun h' => he (h h')
@@ -130,13 +130,13 @@ theorem obs_mono {Y Y' : Finset E} (h : Y ⊆ Y') : obs R M Y ≤ obs R M Y' :=
 theorem obs_sum {Y : Finset E} {ι : Type*} {s : Finset ι} {f : ι → MonoidAlgebra R (E → M)}
     (h : ∀ i ∈ s, f i ∈ obs R M Y) : ∑ i ∈ s, f i ∈ obs R M Y := by
   intro g hg
-  rw [Finsupp.finset_sum_apply] at hg
+  rw [MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply] at hg
   obtain ⟨i, hi, h1⟩ := exists_ne_zero_of_sum_ne_zero hg
   exact h i hi g h1
 
 theorem obs_smul {Y : Finset E} (c : R) {f : MonoidAlgebra R (E → M)} (h : f ∈ obs R M Y) :
     c • f ∈ obs R M Y := fun g hg => h g fun h0 => hg (by
-  rw [Finsupp.smul_apply, h0, smul_zero])
+  rw [MonoidAlgebra.coeff_smul, Finsupp.smul_apply, h0, smul_zero])
 
 /-- Observables on disjoint sets of links commute. -/
 theorem obs_comm {Y Y' : Finset E} (h : Disjoint Y Y') (f : MonoidAlgebra R (E → M))
@@ -150,7 +150,7 @@ theorem obs_comm {Y Y' : Finset E} (h : Disjoint Y Y') (f : MonoidAlgebra R (E �
     by_cases he : e ∈ Y
     · rw [hf' b (Finsupp.mem_support_iff.1 hb) e (disjoint_left.1 h he), mul_one, one_mul]
     · rw [hf a (Finsupp.mem_support_iff.1 ha) e he, mul_one, one_mul]
-  rw [hab, mul_comm (f a)]
+  rw [hab, mul_comm (f.coeff a)]
 
 /-- Observables on disjoint sets of links are independent. -/
 theorem obs_indep (Y₀ : Finset E) {χ : M → R} (hχ1 : χ 1 = 1) {Y Y' : Finset E}
@@ -183,7 +183,7 @@ def deg (Y₀ : Finset E) (d : M →* Multiplicative (ZMod p)) (c : E → ZMod p
 noncomputable def twist (Y₀ : Finset E) (ψ : AddChar (ZMod p) R)
     (d : M →* Multiplicative (ZMod p)) (c : E → ZMod p) :
     MonoidAlgebra R (E → M) →+* MonoidAlgebra R (E → M) :=
-  (MonoidAlgebra.lift R (E → M) (MonoidAlgebra R (E → M))
+  (MonoidAlgebra.lift R (MonoidAlgebra R (E → M)) (E → M)
     { toFun := fun g => MonoidAlgebra.single g (ψ (deg Y₀ d c g))
       map_one' := by simp [deg, MonoidAlgebra.one_def]
       map_mul' := fun g h => by
@@ -193,15 +193,15 @@ noncomputable def twist (Y₀ : Finset E) (ψ : AddChar (ZMod p) R)
 
 theorem twist_eq (Y₀ : Finset E) (ψ : AddChar (ZMod p) R) (d : M →* Multiplicative (ZMod p))
     (c : E → ZMod p) (f : MonoidAlgebra R (E → M)) :
-    twist Y₀ ψ d c f = f.sum fun a b => b • MonoidAlgebra.single a (ψ (deg Y₀ d c a)) :=
+    twist Y₀ ψ d c f = f.coeff.sum fun a b => b • MonoidAlgebra.single a (ψ (deg Y₀ d c a)) :=
   MonoidAlgebra.lift_apply _ _
 
 theorem twist_apply (Y₀ : Finset E) (ψ : AddChar (ZMod p) R) (d : M →* Multiplicative (ZMod p))
     (c : E → ZMod p) (f : MonoidAlgebra R (E → M)) (g : E → M) :
-    twist Y₀ ψ d c f g = f g * ψ (deg Y₀ d c g) := by
-  rw [twist_eq, Finsupp.sum, Finsupp.finset_sum_apply]
-  have h2 : ∀ a ∈ f.support, (f a • MonoidAlgebra.single a (ψ (deg Y₀ d c a)) :
-      MonoidAlgebra R (E → M)) g = if a = g then f g * ψ (deg Y₀ d c g) else 0 := by
+    (twist Y₀ ψ d c f).coeff g = f.coeff g * ψ (deg Y₀ d c g) := by
+  rw [twist_eq, Finsupp.sum, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+  have h2 : ∀ a ∈ f.coeff.support, (f.coeff a • MonoidAlgebra.single a (ψ (deg Y₀ d c a)) :
+      MonoidAlgebra R (E → M)).coeff g = if a = g then f.coeff g * ψ (deg Y₀ d c g) else 0 := by
     intro a _
     rw [MonoidAlgebra.smul_single]
     split_ifs with hag
@@ -229,13 +229,13 @@ theorem expect_twist (Y₀ : Finset E) (ψ : AddChar (ZMod p) R) (d : M →* Mul
 
 /-- Every term of `f` has degree `B`. -/
 def HasDeg (d : M →* Multiplicative (ZMod p)) (B : E →₀ ZMod p) (f : MonoidAlgebra R (E → M)) :
-    Prop := ∀ g, f g ≠ 0 → ∀ e, (d (g e)).toAdd = B e
+    Prop := ∀ g, f.coeff g ≠ 0 → ∀ e, (d (g e)).toAdd = B e
 
 theorem HasDeg.sum {d : M →* Multiplicative (ZMod p)} {B : E →₀ ZMod p} {ι : Type*} {s : Finset ι}
     {f : ι → MonoidAlgebra R (E → M)} (h : ∀ i ∈ s, HasDeg d B (f i)) :
     HasDeg d B (∑ i ∈ s, f i) := by
   intro g hg
-  rw [Finsupp.finset_sum_apply] at hg
+  rw [MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply] at hg
   obtain ⟨i, hi, h1⟩ := exists_ne_zero_of_sum_ne_zero hg
   exact h i hi g h1
 
@@ -243,9 +243,9 @@ theorem HasDeg.mul {d : M →* Multiplicative (ZMod p)} {B B' : E →₀ ZMod p}
     {f f' : MonoidAlgebra R (E → M)} (h : HasDeg d B f) (h' : HasDeg d B' f') :
     HasDeg d (B + B') (f * f') := by
   intro g hg e
-  rw [MonoidAlgebra.mul_def, Finsupp.sum, Finsupp.finset_sum_apply] at hg
+  rw [MonoidAlgebra.mul_def, Finsupp.sum, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply] at hg
   obtain ⟨a, ha, h1⟩ := exists_ne_zero_of_sum_ne_zero hg
-  rw [Finsupp.sum, Finsupp.finset_sum_apply] at h1
+  rw [Finsupp.sum, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply] at h1
   obtain ⟨b, hb, h2⟩ := exists_ne_zero_of_sum_ne_zero h1
   have h3 : g = a * b := by
     by_contra hn
@@ -264,7 +264,7 @@ theorem HasDeg.single {d : M →* Multiplicative (ZMod p)} {B : E →₀ ZMod p}
 /-- The elements whose terms have degree a multiple of `B`. -/
 def multiples (R : Type*) [CommRing R] (d : M →* Multiplicative (ZMod p)) (B : E →₀ ZMod p) :
     Subring (MonoidAlgebra R (E → M)) where
-  carrier := {f | ∀ g, f g ≠ 0 → ∃ n : ZMod p, ∀ e, (d (g e)).toAdd = n * B e}
+  carrier := {f | ∀ g, f.coeff g ≠ 0 → ∃ n : ZMod p, ∀ e, (d (g e)).toAdd = n * B e}
   one_mem' g hg := by
     refine ⟨0, fun e => ?_⟩
     have : g = 1 := by
@@ -273,9 +273,9 @@ def multiples (R : Type*) [CommRing R] (d : M →* Multiplicative (ZMod p)) (B :
       exact hg (Finsupp.single_eq_of_ne hn)
     simp [this]
   mul_mem' {f f'} hf hf' g hg := by
-    rw [MonoidAlgebra.mul_def, Finsupp.sum, Finsupp.finset_sum_apply] at hg
+    rw [MonoidAlgebra.mul_def, Finsupp.sum, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply] at hg
     obtain ⟨a, ha, h1⟩ := exists_ne_zero_of_sum_ne_zero hg
-    rw [Finsupp.sum, Finsupp.finset_sum_apply] at h1
+    rw [Finsupp.sum, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply] at h1
     obtain ⟨b, hb, h2⟩ := exists_ne_zero_of_sum_ne_zero h1
     have h3 : g = a * b := by
       by_contra hn
@@ -285,11 +285,11 @@ def multiples (R : Type*) [CommRing R] (d : M →* Multiplicative (ZMod p)) (B :
     exact ⟨n + n', fun e => by rw [h3, Pi.mul_apply, map_mul, toAdd_mul, hn, hn', add_mul]⟩
   zero_mem' g hg := absurd rfl hg
   add_mem' {f f'} hf hf' g hg := by
-    by_cases h : f g = 0
+    by_cases h : f.coeff g = 0
     · refine hf' g fun h' => hg ?_
-      rw [Finsupp.add_apply, h, h', add_zero]
+      rw [MonoidAlgebra.coeff_add, Finsupp.add_apply, h, h', add_zero]
     · exact hf g h
-  neg_mem' {f} hf g hg := hf g fun h => hg (by rw [Finsupp.neg_apply, h, neg_zero])
+  neg_mem' {f} hf g hg := hf g fun h => hg (by rw [MonoidAlgebra.coeff_neg, Finsupp.neg_apply, h, neg_zero])
 
 theorem HasDeg.mem_multiples {d : M →* Multiplicative (ZMod p)} {B B' : E →₀ ZMod p}
     {f : MonoidAlgebra R (E → M)} (h : HasDeg d B' f) {n : ZMod p} (hn : ∀ e, B' e = n * B e) :
@@ -297,7 +297,7 @@ theorem HasDeg.mem_multiples {d : M →* Multiplicative (ZMod p)} {B B' : E →�
 
 theorem multiples_smul {d : M →* Multiplicative (ZMod p)} {B : E →₀ ZMod p} (c : R)
     {f : MonoidAlgebra R (E → M)} (h : f ∈ multiples R d B) : c • f ∈ multiples R d B :=
-  fun g hg => h g fun h0 => hg (by rw [Finsupp.smul_apply, h0, smul_zero])
+  fun g hg => h g fun h0 => hg (by rw [MonoidAlgebra.coeff_smul, Finsupp.smul_apply, h0, smul_zero])
 
 theorem size_smul (v : AbsoluteValue R K) (c : R) (f : MonoidAlgebra R (E → M)) :
     size v (c • f) ≤ v c * size v f := by
@@ -352,18 +352,18 @@ noncomputable def LocalModel.words (v : AbsoluteValue R K) (bd : P → E →₀ 
   τ := twist Y₀ ψ d
   I_τ := expect_twist Y₀ ψ d hχd
   τ_r c q hc := by
-    refine Finsupp.ext fun g => ?_
+    refine MonoidAlgebra.ext (Finsupp.ext fun g => ?_)
     rw [twist_apply]
-    by_cases hg : r q g = 0
+    by_cases hg : (r q).coeff g = 0
     · rw [hg, zero_mul]
     · obtain ⟨n, hn⟩ := hrd q g hg
       rw [deg_eq_pair d c g n (hbd q) hn, hc, mul_zero, AddChar.map_zero_eq_one, mul_one]
   τ_W c hc := by
-    refine Finsupp.ext fun g => ?_
-    rw [Finsupp.finset_sum_apply]
+    refine MonoidAlgebra.ext (Finsupp.ext fun g => ?_)
+    rw [MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
     simp only [twist_apply]
     rw [← mul_sum]
-    by_cases hg : W g = 0
+    by_cases hg : W.coeff g = 0
     · rw [hg, zero_mul]; rfl
     · have h1 : ∀ j : ZMod p, deg Y₀ d (fun e => j * c e) g = j * pair c C := fun j => by
         rw [deg_eq_pair d _ g 1 hC fun e => by rw [hWd g hg e, one_mul], one_mul,
