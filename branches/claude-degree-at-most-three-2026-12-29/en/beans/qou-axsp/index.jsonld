@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-axsp",
+  "dcterms:title": "Axiom split: fundamental strand; degree three is a theorem",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-29T16:40:00Z",
+  "dcterms:modified": "2026-12-29T16:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-x2v3/",
+    "dcterms:identifier": "qou-x2v3",
+    "dcterms:title": "Epic: coordinate-free definitions, charts only for computation"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-axsp--axiom-split-fundamental-strand-degree-three.md"
+  },
+  "dcterms:description": "**Done.** Owner rulings of 2026-12-29 (15:21:23Z, 15:22:01Z, 15:30:57Z, 15:41:15Z; \"go ahead and implement those changes and merge\", 15:39:02Z; \"Yes, all three\", 15:41:17Z), rows in `docs/coordination/owner-rulings.md`.\n- PR #21546: a Noetherian ring of first derivatives on three or more letters forces degree at most three.\n- PR #21557: fundamental strand (volume form, N0, W2, W3); universe = N1, W0, W1 and V of degree two; Volume II adds a second strand W bigger than V. Degree three, rank three and non-self-duality of W are results.\n- PR #21558: `rem:sm-new-observations` and the restated table of assumptions.\n\n**Merged.** #21558 landed on main 2026-12-29 18:51Z with #21546, #21515 (and #21525) and #21557 in it; #21542 landed at 18:23Z.\n\n**Open, not started.** Independence of V and W is an assumption: \"bigger than V\" is not shown to give it. For degree three or more no relation between the coform and the volume form is asked."
+}

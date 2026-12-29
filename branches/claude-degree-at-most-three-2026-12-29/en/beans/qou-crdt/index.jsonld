@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-crdt",
+  "dcterms:title": "Widen credit across the paper: 40 names and notes (PR 21555)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-29T16:40:00Z",
+  "dcterms:modified": "2026-12-29T18:52:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-crdt--widen-credit-across-the-paper.md"
+  },
+  "dcterms:description": "Thread \"Widen credit across the paper\". PR: https://github.com/litlfred/qou/pull/21555 (branch claude/widen-credits-2026-12-29, head 428a93f12cf4).\n\n## Done\n- [x] 32 credits (owner cards 2026-12-29 15:59Z and 16:00Z) and 8 more (card 16:30Z, \"Add all eight\"), with 50 references. Notes only; no mathematical statement changes.\n- [x] KG check, bibliography check and paper preflight pass at 428a93f12cf4.\n\n## Waiting on\n- [x] The merge steward merges PR 21555 (merged 2026-12-29T18:51:55Z, 0691ac726c22). #21542 and #21546 edit other paragraphs of the axiom notes page.\n\n## Next step\nNone.\n\n## Not done\n- Lean comments were not searched for missing credits.\n- Walter Elsasser and Bibha Chowdhuri were offered and not chosen."
+}
