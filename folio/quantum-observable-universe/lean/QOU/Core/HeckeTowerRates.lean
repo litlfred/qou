@@ -177,7 +177,7 @@ theorem dim_le (hq : 1 ≤ q) (hr : 0 ≤ r) (hr1 : r ≤ 1) {d H : K} (hd : 0 �
   have h1 : (1 : K) ≤ 2 * q := by linarith
   have p : ∏ k ∈ range n, br q r (k + 1) ≤ (2 * q) ^ n ^ 2 := by
     calc ∏ k ∈ range n, br q r (k + 1) ≤ ∏ _k ∈ range n, (2 * q) ^ n :=
-          prod_le_prod (fun k _ => br_nonneg (zero_le_one.trans hq) hr _) fun k hk =>
+          prod_le_prod₀ (fun k _ => br_nonneg (zero_le_one.trans hq) hr _) fun k hk =>
             (br_le hq hr hr1 _).trans (pow_le_pow_right₀ h1 (mem_range.mp hk))
       _ = (2 * q) ^ n ^ 2 := by rw [prod_const, card_range, ← pow_mul, pow_two]
   exact (le_mul_of_one_le_right hd hH).trans (h.le.trans p)

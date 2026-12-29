@@ -63,7 +63,7 @@ theorem resSer_majorant {a : ℕ} (ha : a ≠ 0) {q₁ : ℝ} (hq₁ : q₁ < 1)
   · have hqp : ‖q‖ ≤ p := hqq.trans (hp ▸ le_abs_self _)
     rw [norm_mul, norm_pow, resCoef, norm_prod]
     refine mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) (hX.trans (le_abs_self R)) m)
-      (Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun j _ => ?_)
+      (Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun j _ => ?_)
       (Finset.prod_nonneg fun _ _ => norm_nonneg _) (by positivity)
     have h1 : ‖z‖ ≤ 2 := by
       have := norm_add_le (z - 1) 1

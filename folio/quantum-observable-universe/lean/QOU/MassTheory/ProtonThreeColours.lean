@@ -54,8 +54,8 @@ theorem Carries.pow {u : A} {s : Perm X} (hu : Carries P u s) (n : ℕ) :
 theorem Carries.inv {u : Aˣ} {s : Perm X} (hu : Carries P (u : A) s) :
     Carries P (↑u⁻¹ : A) s⁻¹ := fun x ↦ by
   have h := hu (s⁻¹ x)
-  rw [Perm.apply_inv_self] at h
-  rw [Units.inv_mul_eq_iff_eq_mul, ← mul_assoc, h, Units.mul_inv_cancel_right]
+  rw [Perm.inv_def, Equiv.apply_symm_apply] at h
+  rw [Units.inv_mul_eq_iff_eq_mul, ← mul_assoc, Perm.inv_def, h, Units.mul_inv_cancel_right]
 
 variable [Fintype X]
 

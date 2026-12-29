@@ -54,7 +54,7 @@ theorem delta_comp (v : Fin 5 → K) (g : Perm (Fin 5)) :
   | mul_left x hx f _ ih =>
     obtain ⟨i, rfl⟩ := hx
     have h1 : v ∘ (swap i.castSucc i.succ * f : Perm (Fin 5)) = (v ∘ swap i.castSucc i.succ) ∘ f := rfl
-    have h2 : Perm.sign (swap i.castSucc i.succ) = -1 := Perm.sign_swap (Fin.castSucc_lt_succ _).ne
+    have h2 : Perm.sign (swap i.castSucc i.succ) = -1 := Perm.sign_swap (Fin.castSucc_lt_succ (i := _)).ne
     rw [h1, ih, delta_swap, Perm.sign_mul, h2]; push_cast; ring
 
 end QOU.Brings.QuinticRoots

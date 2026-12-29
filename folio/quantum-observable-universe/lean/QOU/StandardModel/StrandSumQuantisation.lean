@@ -104,7 +104,7 @@ theorem remove_add (t : ι → ι → ι → ι → R) (i j : ι) :
   have h : remove t i (add j w) = (step t j (run t w)).2 i := by
     simp only [remove, add, LinearMap.comp_apply, LinearMap.mulLeft_apply, run_ι_mul]; rfl
   rw [Module.End.mul_apply, h]
-  simp only [step, LinearMap.prod_apply, Pi.prod, LinearMap.pi_apply, LinearMap.add_apply,
+  simp only [step, LinearMap.prod_apply, Function.prod_apply, LinearMap.pi_apply, LinearMap.add_apply,
     LinearMap.smul_apply, LinearMap.fst_apply, run_fst, LinearMap.sum_apply, LinearMap.comp_apply,
     LinearMap.snd_apply, LinearMap.proj_apply, Module.End.mul_apply]
   congr 1

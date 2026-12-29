@@ -187,7 +187,7 @@ theorem theta_symmetric_cut {s : ℝ} (hs : 1 < s) :
     intro r hr
     have := (tendsto_rpow_neg_atTop (neg_pos.2 hr)).comp
       (Filter.tendsto_atTop_add_const_right Filter.atTop (1 : ℝ) tendsto_natCast_atTop_atTop)
-    simpa [Function.comp] using this
+    simpa [Function.comp_def] using this
   have hEt : Filter.Tendsto E Filter.atTop
       (nhds ((1 / 2) * ((0 - 1 ^ (-a - 1 / 2 + 1)) / (-a - 1 / 2 + 1))
         - (1 / 2) * ((0 - 1 ^ (-a - 1 + 1)) / (-a - 1 + 1)))) := by

@@ -33,7 +33,7 @@ theorem hasDerivAt_flatRogers {f lam lamp : ℂ → ℂ} {f' x : ℂ}
   have hlogf : HasDerivAt (fun w => Complex.log (f w)) ((f x)⁻¹ * f') x :=
     (Complex.hasDerivAt_log hz.1).comp x hf
   have hinner : HasDerivAt (fun w => 1 - f w) (-f') x := by
-    simpa using (hasDerivAt_const x (1 : ℂ)).sub hf
+    simpa using (hasDerivAt_const x (1 : ℂ)).fun_sub hf
   have hlog1f : HasDerivAt (fun w => Complex.log (1 - f w)) (((1 - f x)⁻¹) * (-f')) x := by
     have hc : HasDerivAt (Complex.log ∘ fun w => 1 - f w) (((1 - f x)⁻¹) * (-f')) x :=
       (Complex.hasDerivAt_log (one_sub_mem_slitPlane_iff.mpr hz.2)).comp x hinner

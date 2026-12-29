@@ -2,6 +2,7 @@ import Mathlib.Algebra.Group.Hom.Basic
 import Mathlib.Algebra.Ring.Invertible
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Ring
 
 /-!
 # The Koszul formula, and its transfer along a map of Lie algebras

@@ -171,7 +171,7 @@ lemma SubdividedBy.cover {K : PolygonalLink ℝ (Fin 3 → ℝ)} (h : Subdivided
         have h5 : (1 - κ) • (b' - a') = 0 := by
           have : b' - pt a' b' κ = (1 - κ) • (b' - a') := by unfold pt; module
           rw [← this, h4, sub_self]
-        have h6 : b' = a' := sub_eq_zero.1 ((smul_eq_zero.1 h5).resolve_left (by linarith))
+        have h6 : b' = a' := sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero h5).resolve_left (by linarith))
         exact PolygonalLink.dedges_ne hab' h6.symm
     obtain ⟨rfl, rfl⟩ := Prod.ext_iff.1 hee
     exact ⟨κ', by rw [inj e1]; exact h1, h2, e2 ▸ hxy⟩

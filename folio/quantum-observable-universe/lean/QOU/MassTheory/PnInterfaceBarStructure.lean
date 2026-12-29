@@ -100,7 +100,7 @@ theorem barZ (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
     have h1 : (Ring.inverse q ^ 2 + 1) * (q ^ 2 * Ring.inverse (q ^ 2 + 1)) = 1 := by
       linear_combination (-(Ring.inverse q*q + 1)*(q^2*Ring.inverse (q ^ 2 + 1) - 1)) * eq +
         (Ring.inverse q^2*q^2) * ey
-    have hu := isUnit_of_mul_eq_one _ _ h1
+    have hu := IsUnit.of_mul_eq_one (a := _) _ h1
     rw [← one_mul (Ring.inverse (Ring.inverse q ^ 2 + 1)), eq_comm,
       Ring.eq_mul_inverse_iff_mul_eq _ _ _ hu, mul_comm, h1]
   unfold markovZ heckeH QStep.stepTwo

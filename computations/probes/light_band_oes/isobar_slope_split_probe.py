@@ -3,8 +3,11 @@
 from qou_substrate.witness import q0_stamped
 import sys
 from pathlib import Path
+import os
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import smooth_curvature_oes_probe as D
+# Registered on this commit's inputs (owner ruling 2026-12-27); set before D reads them.
+os.environ.setdefault("LIGHT_BAND_INPUT_SHA", "a6d45354f0f451a55f1b5fce96302d91b692b632")
+import smooth_curvature_oes_probe as D  # noqa: E402
 from mpmath import mp, mpf
 from qou_substrate.precision import fmt
 from qou_substrate.witness import WitnessBuilder
@@ -36,8 +39,9 @@ def main():
     w = WitnessBuilder("light-band-oes-isobar-slope-split", engine="mpmath")
     w.set_description("D21: pooled within-isobar (N-Z)^2/A slope all/far/near, A 17-56; nothing wired.")
     w.add_data("slopes", {k: (v if isinstance(v, int) else fmt(v, 12)) for k, v in r.items()})
-    for k, v in chk.items():
-        w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0, source="PREREGISTRATION_ISOBAR.md")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from preregistered_outcome import record_predictions  # noqa: E402
+    record_predictions(w, chk, Path(__file__).resolve().parent / "PREREGISTRATION_ISOBAR.md", source="PREREGISTRATION_ISOBAR.md")
     w.save(q0_stamped({}, "proton"))
 
 if __name__ == "__main__":

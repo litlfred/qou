@@ -42,12 +42,10 @@ def tensorToWedge : LogUnits R ⊗[ℚ] LogUnits R →ₗ[ℚ] ℚ ⊗[ℤ] Exte
 
 theorem tensorToWedge_wedgeToTensor (x : ℚ ⊗[ℤ] ExteriorSquareZ Rˣ) : tensorToWedge R (wedgeToTensor R x) = (2 : ℚ) • x := by
   induction x with
-  | zero => simp
   | add x y hx hy => rw [map_add, map_add, hx, hy, smul_add]
   | tmul c x =>
     obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective x
     induction t with
-    | zero => simp
     | add t s ht hs => rw [QuotientAddGroup.mk_add, tmul_add, map_add, map_add, ht, hs, smul_add]
     | tmul a b =>
       change tensorToWedge R (wedgeToTensor R (c ⊗ₜ wedgeZ a b)) = (2 : ℚ) • (c ⊗ₜ wedgeZ a b)
@@ -99,7 +97,6 @@ variable {M}
 theorem span_preBlochClass : Submodule.span ℚ (Set.range fun z : AdmissibleUnit R => (1 ⊗ₜ preBlochClass z : ℚ ⊗[ℤ] PreBlochGroup₂ R)) = ⊤ := by
   refine eq_top_iff.2 fun x _ => ?_
   induction x with
-  | zero => exact zero_mem _
   | add x y hx hy => exact add_mem (hx trivial) (hy trivial)
   | tmul c x =>
     have h : (1 ⊗ₜ x : ℚ ⊗[ℤ] PreBlochGroup₂ R) ∈
@@ -107,10 +104,10 @@ theorem span_preBlochClass : Submodule.span ℚ (Set.range fun z : AdmissibleUni
       clear * -
       obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective x
       induction t using FreeAbelianGroup.induction_on with
-      | C0 => rw [QuotientAddGroup.mk_zero, tmul_zero]; exact zero_mem _
-      | C1 z => exact Submodule.subset_span ⟨z, rfl⟩
-      | Cn z h => rw [QuotientAddGroup.mk_neg, tmul_neg]; exact neg_mem h
-      | Cp x y hx hy => rw [QuotientAddGroup.mk_add, tmul_add]; exact add_mem hx hy
+      | zero => rw [QuotientAddGroup.mk_zero, tmul_zero]; exact zero_mem _
+      | of z => exact Submodule.subset_span ⟨z, rfl⟩
+      | neg z h => rw [QuotientAddGroup.mk_neg, tmul_neg]; exact neg_mem h
+      | add x y hx hy => rw [QuotientAddGroup.mk_add, tmul_add]; exact add_mem hx hy
     have h1 := Submodule.smul_mem _ c h
     rwa [smul_tmul', smul_eq_mul, mul_one] at h1
 

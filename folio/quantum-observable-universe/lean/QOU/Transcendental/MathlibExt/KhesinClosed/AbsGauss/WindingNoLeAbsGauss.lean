@@ -43,7 +43,7 @@ theorem windingNo_le_absGauss (hk : SmoothChart I k) {e : ℝ → M}
     ofReal_integral_eq_lintegral_ofReal h2.abs (Eventually.of_forall fun s => abs_nonneg _)]
   have h4 : ENNReal.ofReal 4 = 4 := by norm_num
   rw [h4]
-  refine mul_le_mul_left' (lintegral_mono fun s => ?_) 4
+  refine mul_le_mul_right (lintegral_mono fun s => ?_) 4
   rw [← Real.enorm_eq_ofReal_abs]
   refine (enorm_integral_le_lintegral_enorm _).trans ?_
   exact lintegral_mono' (Measure.restrict_mono Ioc_subset_Icc_self le_rfl) le_rfl

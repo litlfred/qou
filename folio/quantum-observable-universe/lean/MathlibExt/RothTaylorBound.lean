@@ -76,9 +76,9 @@ theorem translate_translate (α γ : σ → R) (P : MvPolynomial σ R) :
 a `translateMatrix γ`-combination of the coefficients at `α`; an index hypothesis at `α` deletes
 every low-weight term of the sum. -/
 theorem coeff_translate_add [DecidableEq σ] (α γ : σ → R) (P : MvPolynomial σ R) (i : σ →₀ ℕ) :
-    coeff i (translate (fun j => α j + γ j) P)
+    (translate (fun j => α j + γ j) P).coeff i
       = ∑ n ∈ (translate α P).support,
-          coeff n (translate α P) * translateMatrix γ i n := by
+          (translate α P).coeff n * translateMatrix γ i n := by
   rw [← translate_translate α γ P, coeff_translate_eq_sum]
 
 /-- The step inequality behind `seminorm_translateMatrix_le_pow`.  `G ≤ 1` is exactly what is
@@ -145,11 +145,11 @@ theorem seminorm_translateMatrix_le_pow [DecidableEq σ] {f : R → ℝ} (hf : S
           = (X j + C (γ j)) * translate γ (monomial n' 1) := by
         rw [hmono, translate, map_mul, aeval_X, ← translate]
       have hcoeff : translateMatrix γ i n
-          = coeff i (X j * translate γ (monomial n' 1))
-            + (γ j) * coeff i (translate γ (monomial n' 1)) := by
-        rw [translateMatrix, htr, add_mul, coeff_add, coeff_C_mul]
+          = (X j * translate γ (monomial n' 1)).coeff i
+            + (γ j) * (translate γ (monomial n' 1)).coeff i := by
+        rw [translateMatrix, htr, add_mul, MvPolynomial.coeff_add, coeff_C_mul]
       -- the `X j` term: one occurrence of `γ` is *not* spent, so the exponent drops by one
-      have h1 : f (coeff i (X j * translate γ (monomial n' 1)))
+      have h1 : f ((X j * translate γ (monomial n' 1)).coeff i)
           ≤ 2 ^ N * G ^ ((N + 1) - Ni) := by
         rw [coeff_X_mul']
         split_ifs with hmem
@@ -176,7 +176,7 @@ theorem seminorm_translateMatrix_le_pow [DecidableEq σ] {f : R → ℝ} (hf : S
         · rw [hf.map_zero]
           positivity
       -- the constant term: one occurrence of `γ` *is* spent
-      have h2 : f ((γ j) * coeff i (translate γ (monomial n' 1)))
+      have h2 : f ((γ j) * (translate γ (monomial n' 1)).coeff i)
           ≤ G * (2 ^ N * G ^ (N - Ni)) := by
         refine le_trans (hf.mul_le _ _) (mul_le_mul (hγ j) (ih n' hsum' i)
           (hf.nonneg _) hG0)
@@ -186,8 +186,8 @@ theorem seminorm_translateMatrix_le_pow [DecidableEq σ] {f : R → ℝ} (hf : S
           pow_nonneg hG0 ((N + 1) - Ni)]
       rw [hcoeff]
       refine le_trans (hf.add_le _ _) ?_
-      calc f (coeff i (X j * translate γ (monomial n' 1)))
-            + f ((γ j) * coeff i (translate γ (monomial n' 1)))
+      calc f ((X j * translate γ (monomial n' 1)).coeff i)
+            + f ((γ j) * (translate γ (monomial n' 1)).coeff i)
           ≤ 2 ^ N * G ^ ((N + 1) - Ni) + 2 ^ N * G ^ ((N + 1) - Ni) :=
             add_le_add h1 (le_trans h2 hstep)
         _ = 2 ^ (N + 1) * G ^ ((N + 1) - Ni) := by rw [pow_succ]; ring
@@ -209,8 +209,8 @@ theorem abs_translateMatrix_le_pow [DecidableEq σ] (γ : σ → ℝ) {G : ℝ}
 index hypothesis at `α`, which restricts *which* `n` survive, can be applied to it directly. -/
 theorem abs_coeff_translate_add_le [DecidableEq σ] (α γ : σ → ℝ) {G : ℝ}
     (hG0 : 0 ≤ G) (hG1 : G ≤ 1) (hγ : ∀ h, |γ h| ≤ G) (P : MvPolynomial σ ℝ) (i : σ →₀ ℕ) :
-    |coeff i (translate (fun j => α j + γ j) P)|
-      ≤ ∑ n ∈ (translate α P).support, |coeff n (translate α P)|
+    |(translate (fun j => α j + γ j) P).coeff i|
+      ≤ ∑ n ∈ (translate α P).support, |(translate α P).coeff n|
           * (2 ^ (n.sum fun _ e => e) * G ^ ((n.sum fun _ e => e) - (i.sum fun _ e => e))) := by
   rw [coeff_translate_add]
   refine le_trans (Finset.abs_sum_le_sum_abs _ _) (Finset.sum_le_sum (fun n _ => ?_))
@@ -285,11 +285,11 @@ theorem seminorm_translateMatrix_le_prod {R : Type*} [CommRing R] {f : R → ℝ
           = (X j + C (γ j)) * translate γ (monomial n' 1) := by
         rw [hmono, translate, map_mul, aeval_X, ← translate]
       have hcoeff : translateMatrix γ i n
-          = coeff i (X j * translate γ (monomial n' 1))
-            + (γ j) * coeff i (translate γ (monomial n' 1)) := by
-        rw [translateMatrix, htr, add_mul, coeff_add, coeff_C_mul]
+          = (X j * translate γ (monomial n' 1)).coeff i
+            + (γ j) * (translate γ (monomial n' 1)).coeff i := by
+        rw [translateMatrix, htr, add_mul, MvPolynomial.coeff_add, coeff_C_mul]
       -- the `X j` term: the exponent at `j` is unchanged, because both sides lost one
-      have h1 : f (coeff i (X j * translate γ (monomial n' 1)))
+      have h1 : f ((X j * translate γ (monomial n' 1)).coeff i)
           ≤ 2 ^ N * ∏ h, (G h) ^ (n h - i h) := by
         rw [coeff_X_mul']
         split_ifs with hmem
@@ -314,7 +314,7 @@ theorem seminorm_translateMatrix_le_prod {R : Type*} [CommRing R] {f : R → ℝ
           have := hprodNonneg n i
           positivity
       -- the constant term: one `γ_j` is spent, so the exponent at `j` drops
-      have h2 : f ((γ j) * coeff i (translate γ (monomial n' 1)))
+      have h2 : f ((γ j) * (translate γ (monomial n' 1)).coeff i)
           ≤ (G j) * (2 ^ N * ∏ h, (G h) ^ (n' h - i h)) :=
         le_trans (hf.mul_le _ _)
           (mul_le_mul (hγ j) (ih n' hsum' i) (hf.nonneg _) (hG0 j))
@@ -341,8 +341,8 @@ theorem seminorm_translateMatrix_le_prod {R : Type*} [CommRing R] {f : R → ℝ
         nlinarith [mul_nonneg hQ h2N]
       rw [hcoeff]
       refine le_trans (hf.add_le _ _) ?_
-      calc f (coeff i (X j * translate γ (monomial n' 1)))
-            + f ((γ j) * coeff i (translate γ (monomial n' 1)))
+      calc f ((X j * translate γ (monomial n' 1)).coeff i)
+            + f ((γ j) * (translate γ (monomial n' 1)).coeff i)
           ≤ 2 ^ N * (∏ h, (G h) ^ (n h - i h)) + 2 ^ N * ∏ h, (G h) ^ (n h - i h) :=
             add_le_add h1 (le_trans h2 hstep)
         _ = 2 ^ (N + 1) * ∏ h, (G h) ^ (n h - i h) := by rw [pow_succ]; ring
@@ -362,7 +362,7 @@ theorem SubmultSeminorm.sum_le {f : R → ℝ} (hf : SubmultSeminorm f)
   | empty => rw [Finset.sum_empty, Finset.sum_empty, hf.map_zero]
   | cons a s ha ih =>
       rw [Finset.sum_cons, Finset.sum_cons]
-      exact le_trans (hf.add_le _ _) (add_le_add_left ih _)
+      exact le_trans (hf.add_le _ _) (add_le_add le_rfl ih)
 
 /-- **The Taylor tail, bounded per coordinate.**  The form step 2 actually consumes: the index
 hypothesis at `α` restricts which `n` appear in the sum, and each surviving term carries
@@ -376,8 +376,8 @@ theorem seminorm_coeff_translate_add_le_prod {f : R → ℝ} (hf : SubmultSemino
     (α γ : Fin m → R) {G : Fin m → ℝ}
     (hG0 : ∀ h, 0 ≤ G h) (hG1 : ∀ h, G h ≤ 1) (hγ : ∀ h, f (γ h) ≤ G h)
     (P : MvPolynomial (Fin m) R) (i : Fin m →₀ ℕ) :
-    f (coeff i (translate (fun j => α j + γ j) P))
-      ≤ ∑ n ∈ (translate α P).support, f (coeff n (translate α P))
+    f ((translate (fun j => α j + γ j) P).coeff i)
+      ≤ ∑ n ∈ (translate α P).support, f ((translate α P).coeff n)
           * (2 ^ (n.sum fun _ e => e) * ∏ h, (G h) ^ (n h - i h)) := by
   rw [coeff_translate_add]
   refine le_trans (hf.sum_le _ _) (Finset.sum_le_sum (fun n _ => ?_))
@@ -389,8 +389,8 @@ theorem seminorm_coeff_translate_add_le_prod {f : R → ℝ} (hf : SubmultSemino
 theorem abs_coeff_translate_add_le_prod (α γ : Fin m → ℝ) {G : Fin m → ℝ}
     (hG0 : ∀ h, 0 ≤ G h) (hG1 : ∀ h, G h ≤ 1) (hγ : ∀ h, |γ h| ≤ G h)
     (P : MvPolynomial (Fin m) ℝ) (i : Fin m →₀ ℕ) :
-    |coeff i (translate (fun j => α j + γ j) P)|
-      ≤ ∑ n ∈ (translate α P).support, |coeff n (translate α P)|
+    |(translate (fun j => α j + γ j) P).coeff i|
+      ≤ ∑ n ∈ (translate α P).support, |(translate α P).coeff n|
           * (2 ^ (n.sum fun _ e => e) * ∏ h, (G h) ^ (n h - i h)) :=
   seminorm_coeff_translate_add_le_prod submultSeminorm_abs_real α γ hG0 hG1 hγ P i
 
@@ -404,20 +404,20 @@ variable {m : ℕ}
 theorem finsuppSum_eq_sum_univ (n : Fin m →₀ ℕ) : (n.sum fun _ e => e) = ∑ h, n h :=
   Finsupp.sum_fintype _ _ (fun _ => rfl)
 
-/-- **The height budget for a translate.**  `f (coeff n (translate α P)) ≤ #box · H · (2B)^{Σ r}`
+/-- **The height budget for a translate.**  `f ((translate α P).coeff n) ≤ #box · H · (2B)^{Σ r}`
 — the multivariate analogue of `WronskianHeight`'s budget, against any submultiplicative
 seminorm. -/
 theorem seminorm_coeff_translate_le {f : R → ℝ} (hf : SubmultSeminorm f)
     (α : Fin m → R) {B : ℝ} (hB1 : 1 ≤ B) (hα : ∀ h, f (α h) ≤ B)
     {P : MvPolynomial (Fin m) R} {r : Fin m → ℕ} (hdeg : ∀ h, degreeOf h P ≤ r h)
-    {H : ℝ} (hH : ∀ k, f (coeff k P) ≤ H) (n : Fin m →₀ ℕ) :
-    f (coeff n (translate α P))
+    {H : ℝ} (hH : ∀ k, f (P.coeff k) ≤ H) (n : Fin m →₀ ℕ) :
+    f ((translate α P).coeff n)
       ≤ ((∏ h, (r h + 1) : ℕ) : ℝ) * (H * (2 * B) ^ (∑ h, r h)) := by
   have hH0 : 0 ≤ H := le_trans (hf.nonneg _) (hH 0)
   have hB0 : (0:ℝ) ≤ 2 * B := by linarith
   have hB1' : (1:ℝ) ≤ 2 * B := by linarith
   have hterm : ∀ k ∈ P.support,
-      f (coeff k P * translateMatrix α n k) ≤ H * (2 * B) ^ (∑ h, r h) := by
+      f (P.coeff k * translateMatrix α n k) ≤ H * (2 * B) ^ (∑ h, r h) := by
     intro k hk
     have hkr : ∀ h, k h ≤ r h := fun h => le_trans (monomial_le_degreeOf h hk) (hdeg h)
     have hksum : (k.sum fun _ e => e) ≤ ∑ h, r h := by
@@ -429,10 +429,10 @@ theorem seminorm_coeff_translate_le {f : R → ℝ} (hf : SubmultSeminorm f)
       pow_le_pow_right₀ hB1' hksum
     exact le_trans (hf.mul_le _ _)
       (mul_le_mul (hH k) (le_trans h1 h2) (hf.nonneg _) hH0)
-  calc f (coeff n (translate α P))
-      = f (∑ k ∈ P.support, coeff k P * translateMatrix α n k) := by
+  calc f ((translate α P).coeff n)
+      = f (∑ k ∈ P.support, P.coeff k * translateMatrix α n k) := by
         rw [coeff_translate_eq_sum]
-    _ ≤ ∑ k ∈ P.support, f (coeff k P * translateMatrix α n k) := hf.sum_le _ _
+    _ ≤ ∑ k ∈ P.support, f (P.coeff k * translateMatrix α n k) := hf.sum_le _ _
     _ ≤ (P.support.card : ℝ) * (H * (2 * B) ^ (∑ h, r h)) := by
         rw [← nsmul_eq_mul]
         exact Finset.sum_le_card_nsmul _ _ _ hterm
@@ -443,8 +443,8 @@ theorem seminorm_coeff_translate_le {f : R → ℝ} (hf : SubmultSeminorm f)
 /-- The real instance. -/
 theorem abs_coeff_translate_le (α : Fin m → ℝ) {B : ℝ} (hB1 : 1 ≤ B) (hα : ∀ h, |α h| ≤ B)
     {P : MvPolynomial (Fin m) ℝ} {r : Fin m → ℕ} (hdeg : ∀ h, degreeOf h P ≤ r h)
-    {H : ℝ} (hH : ∀ k, |coeff k P| ≤ H) (n : Fin m →₀ ℕ) :
-    |coeff n (translate α P)|
+    {H : ℝ} (hH : ∀ k, |P.coeff k| ≤ H) (n : Fin m →₀ ℕ) :
+    |(translate α P).coeff n|
       ≤ ((∏ h, (r h + 1) : ℕ) : ℝ) * (H * (2 * B) ^ (∑ h, r h)) :=
   seminorm_coeff_translate_le submultSeminorm_abs_real α hB1 hα hdeg hH n
 
@@ -457,12 +457,12 @@ theorem seminorm_coeff_translate_add_le_index {f : R → ℝ} (hf : SubmultSemin
     {G : Fin m → ℝ} (hG0 : ∀ h, 0 ≤ G h) (hG1 : ∀ h, G h ≤ 1) (hγ : ∀ h, f (γ h) ≤ G h)
     {B : ℝ} (hB1 : 1 ≤ B) (hα : ∀ h, f (α h) ≤ B)
     {P : MvPolynomial (Fin m) R} (hdeg : ∀ h, degreeOf h P ≤ r h)
-    {H : ℝ} (hH : ∀ k, f (coeff k P) ≤ H)
+    {H : ℝ} (hH : ∀ k, f (P.coeff k) ≤ H)
     {μ : ℚ} (hidx : ((μ : ℚ) : WithTop ℚ) ≤ index r α P)
     (i : Fin m →₀ ℕ) {S : ℝ} (hS0 : 0 ≤ S)
     (hS : ∀ n : Fin m →₀ ℕ, (∀ h, n h ≤ r h) → μ ≤ idxWeight r n →
       (∏ h, (G h) ^ (n h - i h)) ≤ S) :
-    f (coeff i (translate (fun j => α j + γ j) P))
+    f ((translate (fun j => α j + γ j) P).coeff i)
       ≤ ((∏ h, (r h + 1) : ℕ) : ℝ)
         * ((((∏ h, (r h + 1) : ℕ) : ℝ) * (H * (2 * B) ^ (∑ h, r h)))
             * ((2 : ℝ) ^ (∑ h, r h) * S)) := by
@@ -475,7 +475,7 @@ theorem seminorm_coeff_translate_add_le_index {f : R → ℝ} (hf : SubmultSemin
   set CH : ℝ := ((∏ h, (r h + 1) : ℕ) : ℝ) * (H * (2 * B) ^ (∑ h, r h)) with hCH
   have hCH0 : 0 ≤ CH := by rw [hCH]; positivity
   have hterm : ∀ n ∈ (translate α P).support,
-      f (coeff n (translate α P)) * ((2:ℝ) ^ (n.sum fun _ e => e) * ∏ h, (G h) ^ (n h - i h))
+      f ((translate α P).coeff n) * ((2:ℝ) ^ (n.sum fun _ e => e) * ∏ h, (G h) ^ (n h - i h))
         ≤ CH * ((2 : ℝ) ^ (∑ h, r h) * S) := by
     intro n hn
     have hnr : ∀ h, n h ≤ r h := fun h => le_trans (monomial_le_degreeOf h hn) (hdegT h)
@@ -485,7 +485,7 @@ theorem seminorm_coeff_translate_add_le_index {f : R → ℝ} (hf : SubmultSemin
     have hμn : μ ≤ idxWeight r n := by
       have := (le_index_iff r α P _).mp hidx n hn
       exact_mod_cast this
-    have h1 : f (coeff n (translate α P)) ≤ CH := seminorm_coeff_translate_le hf α hB1 hα hdeg hH n
+    have h1 : f ((translate α P).coeff n) ≤ CH := seminorm_coeff_translate_le hf α hB1 hα hdeg hH n
     have h2 : (2:ℝ) ^ (n.sum fun _ e => e) ≤ (2:ℝ) ^ (∑ h, r h) :=
       pow_le_pow_right₀ (by norm_num) hnsum
     have h3 : (∏ h, (G h) ^ (n h - i h)) ≤ S := hS n hnr hμn
@@ -493,8 +493,8 @@ theorem seminorm_coeff_translate_add_le_index {f : R → ℝ} (hf : SubmultSemin
       Finset.prod_nonneg (fun h _ => pow_nonneg (hG0 h) _)
     refine mul_le_mul h1 ?_ (by positivity) hCH0
     exact mul_le_mul h2 h3 h4 (by positivity)
-  calc f (coeff i (translate (fun j => α j + γ j) P))
-      ≤ ∑ n ∈ (translate α P).support, f (coeff n (translate α P))
+  calc f ((translate (fun j => α j + γ j) P).coeff i)
+      ≤ ∑ n ∈ (translate α P).support, f ((translate α P).coeff n)
           * ((2:ℝ) ^ (n.sum fun _ e => e) * ∏ h, (G h) ^ (n h - i h)) :=
         seminorm_coeff_translate_add_le_prod hf α γ hG0 hG1 hγ P i
     _ ≤ ((translate α P).support.card : ℝ) * (CH * ((2 : ℝ) ^ (∑ h, r h) * S)) := by
@@ -509,12 +509,12 @@ theorem abs_coeff_translate_add_le_index (r : Fin m → ℕ) (α γ : Fin m → 
     {G : Fin m → ℝ} (hG0 : ∀ h, 0 ≤ G h) (hG1 : ∀ h, G h ≤ 1) (hγ : ∀ h, |γ h| ≤ G h)
     {B : ℝ} (hB1 : 1 ≤ B) (hα : ∀ h, |α h| ≤ B)
     {P : MvPolynomial (Fin m) ℝ} (hdeg : ∀ h, degreeOf h P ≤ r h)
-    {H : ℝ} (hH : ∀ k, |coeff k P| ≤ H)
+    {H : ℝ} (hH : ∀ k, |P.coeff k| ≤ H)
     {μ : ℚ} (hidx : ((μ : ℚ) : WithTop ℚ) ≤ index r α P)
     (i : Fin m →₀ ℕ) {S : ℝ} (hS0 : 0 ≤ S)
     (hS : ∀ n : Fin m →₀ ℕ, (∀ h, n h ≤ r h) → μ ≤ idxWeight r n →
       (∏ h, (G h) ^ (n h - i h)) ≤ S) :
-    |coeff i (translate (fun j => α j + γ j) P)|
+    |(translate (fun j => α j + γ j) P).coeff i|
       ≤ ((∏ h, (r h + 1) : ℕ) : ℝ)
         * ((((∏ h, (r h + 1) : ℕ) : ℝ) * (H * (2 * B) ^ (∑ h, r h)))
             * ((2 : ℝ) ^ (∑ h, r h) * S)) :=

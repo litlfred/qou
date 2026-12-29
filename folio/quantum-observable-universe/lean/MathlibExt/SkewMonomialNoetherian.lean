@@ -204,12 +204,12 @@ theorem IsShift.isLeadingShift (hX : IsShift X α) : IsLeadingShift ord X α := 
 theorem toSyn_add_lt {p m : σ →₀ ℕ} (i : σ) (h : ord.toSyn p < ord.toSyn m) :
     ord.toSyn (p + single i 1) < ord.toSyn (m + single i 1) := by
   rw [map_add, map_add]
-  exact add_lt_add_right h _
+  exact add_lt_add_of_lt_of_le h le_rfl
 
 theorem toSyn_add_le {p m : σ →₀ ℕ} (i : σ) (h : ord.toSyn p ≤ ord.toSyn m) :
     ord.toSyn (p + single i 1) ≤ ord.toSyn (m + single i 1) := by
   rw [map_add, map_add]
-  exact add_le_add_right h _
+  exact add_le_add h le_rfl
 
 /-- Below the top: if `f` vanishes above `m`, every other exponent of its support lies below `m`. -/
 theorem lt_of_vanishAbove {f : (σ →₀ ℕ) →₀ R} {m p : σ →₀ ℕ} (hf : VanishAbove ord f m)
@@ -440,7 +440,8 @@ theorem isNoetherianRing_of_span_leading (ord : MonomialOrder σ) (mono : (σ �
   obtain ⟨n, hn⟩ := stabilizes ord hX N hN
   refine ⟨n, fun k hk => ?_⟩
   have h := congrArg (Submodule.map π) (hn k hk)
-  simp only [N, OrderHom.coe_mk, Submodule.map_comap_eq_of_surjective hsurj] at h
+  simp only [N] at h
+  erw [Submodule.map_comap_eq_of_surjective hsurj, Submodule.map_comap_eq_of_surjective hsurj] at h
   exact Submodule.restrictScalars_injective R A A h
 
 omit [DecidableEq σ] [Finite σ] [IsNoetherianRing R] in

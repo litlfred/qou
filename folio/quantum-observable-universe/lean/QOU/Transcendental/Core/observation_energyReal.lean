@@ -1,6 +1,9 @@
 import QOU.Core.observation_energy
 import Mathlib.Analysis.Calculus.MeanValue
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Calculus Mean-Value Constructor for `ObservationEnergyContext`
 
@@ -28,10 +31,10 @@ theorem hasDerivAt_taylor_remainder_le
     intro t ht
     have h1 : HasDerivAt (fun s : ℝ => S (q + s)) (S' (q + t)) t := by
       have hx := hderiv (q + t) (by rw [add_sub_cancel_left]; exact ht)
-      simpa using hx.comp t ((hasDerivAt_id t).const_add q)
+      exact (hx.comp t ((hasDerivAt_id t).const_add q)).congr_deriv (by simp)
     have h2 : HasDerivAt (fun s : ℝ => s * dS_dq) dS_dq t := by
-      simpa using (hasDerivAt_id t).mul_const dS_dq
-    simpa using (h1.sub_const (S q)).sub h2
+      exact ((hasDerivAt_id t).mul_const dS_dq).congr_deriv (by simp)
+    exact (h1.sub_const (S q)).sub h2
   have hxabs_of : ∀ x ∈ Set.uIcc (0 : ℝ) δ, |x| ≤ |δ| := by
     intro x hx
     rw [Set.mem_uIcc] at hx

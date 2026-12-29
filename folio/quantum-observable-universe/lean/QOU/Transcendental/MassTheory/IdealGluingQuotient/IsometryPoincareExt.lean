@@ -24,8 +24,9 @@ theorem isometry_poincareExt (g : SL2C) :
   have hc : ∀ p q : H3, Real.cosh (dist p q) =
       1 + nsq ((vecHomeo p).1 - (vecHomeo q).1) / (2 * ((vecHomeo p).1 2 * (vecHomeo q).1 2)) := by
     intro p q
-    rw [H3.cosh_dist, Complex.sq_norm, Complex.normSq_apply]
-    simp only [vecHomeo, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, nsq, Pi.sub_apply, Complex.sub_re, Complex.sub_im,
+    have hv (p : H3) : (vecHomeo p).1 = ![p.z.re, p.z.im, p.t] := rfl
+    rw [H3.cosh_dist, Complex.sq_norm, Complex.normSq_apply, hv, hv]
+    simp only [nsq, Pi.sub_apply, Complex.sub_re, Complex.sub_im,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     ring
   have hinj : ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → Real.cosh a = Real.cosh b → a = b := fun a b ha hb h => by

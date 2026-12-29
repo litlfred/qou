@@ -41,7 +41,7 @@ theorem isNonResonant_center (h2 : ∀ r : R, 2 * r = 0 → r = 0) (h5 : ∀ r :
     h2 _ (h2 _ (h2 _ (by linear_combination hr)))
   have h4 : ∀ r : R, 4 * r = 0 → r = 0 := fun r hr => h2 _ (h2 _ (by linear_combination hr))
   intro i j k r hr
-  fin_cases i <;> fin_cases j <;> fin_cases k <;> simp at hr <;> ring_nf at hr <;>
+  fin_cases i <;> fin_cases j <;> fin_cases k <;> simp at hr <;> (try ring_nf at hr) <;>
     first
     | exact hr
     | exact h4 r (by linear_combination hr)

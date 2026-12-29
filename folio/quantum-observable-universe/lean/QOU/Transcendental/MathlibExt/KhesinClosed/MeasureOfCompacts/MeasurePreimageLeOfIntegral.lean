@@ -37,7 +37,7 @@ lemma measure_preimage_le_of_integral {h : X ≃ₜ X}
     have hc : LipschitzWith 1 ((↑) : ℝ≥0 → ℝ) :=
       LipschitzWith.of_dist_le_mul fun a b => by rw [NNReal.coe_one, one_mul]; exact le_rfl
     have := hc.comp (lipschitzWith_thickenedIndicator hr0 A)
-    simpa using this
+    rwa [one_mul] at this
   have hz : ∀ x ∉ Metric.thickening r A, φ x = 0 := fun x hx => by
     simp only [φ]; rw [thickenedIndicator_zero hr0 A hx]; rfl
   have hφs : HasCompactSupport φ :=
@@ -59,7 +59,7 @@ lemma measure_preimage_le_of_integral {h : X ≃ₜ X}
         · rw [indicator_of_mem hx]
           simp only [φ]
           rw [thickenedIndicator_one hr0 A hx]; simp
-        · rw [indicator_of_notMem hx]; exact zero_le _
+        · rw [indicator_of_notMem hx]; exact zero_le
     _ = ∫⁻ x, ENNReal.ofReal (φ x) ∂m := hl
     _ ≤ ∫⁻ x, (Metric.thickening r A).indicator 1 x ∂m := by
         refine lintegral_mono fun x => ?_

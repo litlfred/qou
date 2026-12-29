@@ -1,4 +1,5 @@
 import QOU.Transcendental.QCalculus.FigureEightResurgence.Defs
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Analysis.Fourier.AddCircle
 import Mathlib.Analysis.PSeries
 
@@ -103,7 +104,6 @@ theorem hasSum_sinh_ratio {s : ℝ} (hs : 0 < s) {x : ℝ} (hx0 : 0 ≤ x) (hx1 
     rw [eq_div_iff (by simp [hpi, hn', hD, I_ne_zero])]
     have k4 : C f n * (Real.pi ^ 2 * n ^ 2) * 4 * I ^ 2 = 4 * s ^ 2 * C f n - 4 * s ^ 2 * (1 / (Real.pi * I * n)) := by
       have := congrArg (fun z => z * ((Real.pi * n) ^ 2 * 4 * I ^ 2)) k1
-      simp only at this
       rw [show C f n * (Real.pi ^ 2 * n ^ 2) * 4 * I ^ 2 = C f n * ((Real.pi * n) ^ 2 * 4 * I ^ 2) by ring, this]
       field_simp
       ring

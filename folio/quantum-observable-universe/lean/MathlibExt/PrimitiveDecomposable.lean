@@ -110,9 +110,11 @@ theorem exists_additive_projection : ∃ ψ : (B.product k).Hopf →ₗ[k] primi
   refine ⟨ψ, h₁, fun t => ?_⟩
   obtain ⟨s, rfl⟩ := (crossT_bijective (k := k) (K := N Γ) (L := N Γ)).2 t
   rw [fst_crossT, snd_crossT]
+  have h0 : ψ (0 : HT k (N Γ)) = 0 := map_zero ψ
+  have ha' (x y : HT k (N Γ)) : ψ (x + y) = ψ x + ψ y := map_add ψ x y
   induction s using TensorProduct.induction_on with
-  | zero => simp
-  | add a b ha hb => simp only [map_add, ha, hb]; abel
+  | zero => simp only [map_zero, h0, add_zero]
+  | add a b ha hb => simp only [map_add, ha', ha, hb]; abel
   | tmul x y =>
     refine (h₂ x y).trans ?_
     exact congrArg₂ (· + ·) (map_smul ψ _ _).symm (map_smul ψ _ _).symm
@@ -144,7 +146,8 @@ theorem additivity_disjoint_primitive : Disjoint (B.additivity k n) (primitiveHo
   have h0 : ψ (j (B.additivityDefect k n z)) = 0 := by
     refine (congrArg ψ hd).trans ?_
     refine (map_sub ψ _ _).trans ?_
-    rw [map_sub ψ, h', add_sub_cancel_left, sub_self]
+    refine (congrArg (· - _) (map_sub ψ _ _)).trans ?_
+    rw [h', add_sub_cancel_left, sub_self]
   have h3 : j (B.additivityDefect k n z) = 0 := congrArg Subtype.val ((h₁ ⟨_, hp⟩).symm.trans h0)
   exact (nerveEquiv Γ k n).symm.map_eq_zero_iff.1 ((map_eq_zero_iff _ (ι_injective n)).1 h3)
 

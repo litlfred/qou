@@ -38,7 +38,8 @@ theorem Q_zero_left (k : ℕ) : Q (0 : R) k = H R k := by
 theorem schur_bot : schur R ⊥ = 1 := by
   have h0 : (⊥ : YoungDiagram).rowLen 0 = 0 := by
     have := rowLen_card ⊥
-    simpa using this
+    have hc : (⊥ : YoungDiagram).card = 0 := by simp [YoungDiagram.card]
+    rwa [hc] at this
   rw [← J_expo ⊥ h0, J, vol]
   simp
 
@@ -77,7 +78,7 @@ theorem linearIndependent_schur : LinearIndependent R (schur R) := by
     refine sum_congr rfl fun ν hν => ?_
     rw [map_smul, ev_schur _ ν (hN ν hν), SchurCauchy.altOf_eq_bsum, MvPolynomial.smul_eq_C_mul]
     ring
-  have h4 := congrArg (MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm (expo N ρ))) h2
+  have h4 := congrArg (fun t => t.coeff (Finsupp.equivFunOnFinite.symm (expo N ρ))) h2
   rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_zero] at h4
   simp only [MvPolynomial.coeff_C_mul, coeff_altOf N _ ρ (hN ρ hρ), mul_ite, mul_one, mul_zero] at h4
   simpa [hρ] using h4

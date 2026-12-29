@@ -98,7 +98,7 @@ theorem sum_newton_eq_lagrange {x : ℕ → K} (hx : Pairwise fun i j => IsUnit 
     unfold newtonP lagrangeNum
     rw [range_succ_erase_self]
   | succ N hkN ih =>
-    rw [← Nat.Icc_insert_succ_right (by omega), sum_insert (by simp), ih, nodeQ_succ hkN,
+    rw [← Finset.insert_Icc_right_eq_Icc_add_one (by omega), sum_insert (by simp), ih, nodeQ_succ hkN,
       lagrangeNum_succ hkN, newtonP_eq hkN]
     have hd : IsUnit (x k - x (N + 1)) := hx (by omega)
     rw [Ring.mul_inverse_rev]
@@ -126,12 +126,13 @@ theorem newton_eval {x : ℕ → K} (hx : Pairwise fun i j => IsUnit (x i - x j)
     ∑ n ∈ range (m + 1), dividedDiff x f n * newtonP x n (x m) = f m := by
   unfold dividedDiff
   simp_rw [sum_mul]
-  rw [range_eq_Ico, ← sum_Ico_Ico_comm 0 (m + 1)]
+  simp only [range_eq_Ico]
+  rw [← sum_Ico_Ico_comm 0 (m + 1)]
   have h : ∀ i ∈ Ico 0 (m + 1), ∑ j ∈ Ico i (m + 1), f i * Ring.inverse (nodeQ x j i) * newtonP x j (x m) =
       if i = m then f i else 0 := by
     intro i hi
     have him : i ≤ m := by simp at hi; omega
-    rw [← Nat.Icc_pred_right _ (by omega : 0 < m + 1), Nat.add_sub_cancel]
+    rw [show Ico i (m + 1) = Icc i m from by ext j; simp only [mem_Ico, mem_Icc]; omega]
     have := sum_newton_node hx him
     calc ∑ j ∈ Icc i m, f i * Ring.inverse (nodeQ x j i) * newtonP x j (x m)
         = f i * ∑ j ∈ Icc i m, newtonP x j (x m) * Ring.inverse (nodeQ x j i) := by

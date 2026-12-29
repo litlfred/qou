@@ -51,7 +51,7 @@ def keystonePartitionsFive : Finset (List ℕ) :=
   {[5], [4, 1], [3, 2], [3, 1, 1], [2, 2, 1], [2, 1, 1, 1], [1, 1, 1, 1, 1]}
 
 theorem keystoneFive_sorted :
-    ∀ l ∈ keystonePartitionsFive, l.Sorted (· ≥ ·) := by decide
+    ∀ l ∈ keystonePartitionsFive, l.Pairwise (· ≥ ·) := by decide
 
 theorem keystoneFive_conj_closed :
     ∀ l ∈ keystonePartitionsFive, Partition.conjugate l ∈ keystonePartitionsFive := by decide
@@ -105,7 +105,7 @@ def keystonePartitionsFour : Finset (List ℕ) :=
   {[4], [3, 1], [2, 2], [2, 1, 1], [1, 1, 1, 1]}
 
 theorem keystoneFour_sorted :
-    ∀ l ∈ keystonePartitionsFour, l.Sorted (· ≥ ·) := by decide
+    ∀ l ∈ keystonePartitionsFour, l.Pairwise (· ≥ ·) := by decide
 
 theorem keystoneFour_conj_closed :
     ∀ l ∈ keystonePartitionsFour, Partition.conjugate l ∈ keystonePartitionsFour := by decide

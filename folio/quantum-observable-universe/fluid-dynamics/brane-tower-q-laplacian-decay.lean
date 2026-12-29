@@ -1,5 +1,5 @@
 import Mathlib.Tactic
-import QOU.Transcendental.Observations.BraneTowerResolvent
+import QOU.Transcendental.Observations.BraneTowerResolvent.PlusTowerNotSummable
 
 /-!
 # prop:brane-tower-q-laplacian-decay, in eigenbasis coordinates

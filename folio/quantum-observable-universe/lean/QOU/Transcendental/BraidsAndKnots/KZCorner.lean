@@ -33,6 +33,11 @@ namespace QOU.KZ.KZCorner
 open Set Filter Topology QOU.KZ.FuchsianFormal QOU.KZ.KZComplex QOU.KZ.KZHalfMonodromy
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
 
+/-- Lean v4.35 port: `NormedSpace.exp` now needs a `ℚ`-algebra structure; restrict scalars
+from `ℂ` (as in `KZComplex`). -/
+noncomputable local instance (priority := 10) normedAlgebraRatOfC2 : NormedAlgebra ℚ R :=
+  NormedAlgebra.restrictScalars ℚ ℂ R
+
 theorem cpowA_mul_cpowA_neg (X : R) (z : ℂ) : cpowA X z * cpowA (-X) z = 1 := by
   unfold cpowA
   rw [← NormedSpace.exp_add_of_commute (((Commute.refl X).neg_right.smul_left _).smul_right _),

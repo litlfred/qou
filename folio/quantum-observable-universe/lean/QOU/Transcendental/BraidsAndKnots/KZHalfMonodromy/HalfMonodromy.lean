@@ -24,8 +24,8 @@ theorem half_monodromy (A B : R)
     (H₀ H : ℕ → R) (h₀ : H₀ 0 = 1) (hH₀ : IsFormalGauge (kzM0 A B) H₀)
     (h0 : H 0 = 1) (hH : IsFormalGauge (kzM0 A (-A - B)) H) :
     EqOn (fun z => G₁ A H (rho (rho z)))
-      (fun z => G₀ A H₀ z * NormedSpace.exp ℂ ((-(Real.pi * Complex.I)) • A)) T := by
-  set E := NormedSpace.exp ℂ ((-(Real.pi * Complex.I)) • A) with hE
+      (fun z => G₀ A H₀ z * NormedSpace.exp ((-(Real.pi * Complex.I)) • A)) T := by
+  set E := NormedSpace.exp ((-(Real.pi * Complex.I)) • A) with hE
   set K : ℂ → R := fun z => cseries H (-z / (1 - z)) * cpowA (-A) (1 - z) with hK
   set M : ℂ → R := fun z => A + (z * (z - 1)⁻¹) • B with hM
   have hbH := boundedOn_kz_solution A (-A - B) H h0 hH
@@ -90,7 +90,8 @@ theorem half_monodromy (A B : R)
     have hP := (hasDerivAt_cpowA A hslit).mul_const E
     have hKd := (hKan z hzB).differentiableAt.hasDerivAt
     have hu := (hKd.mul hP).unique hX'
-    have hunit : IsUnit (cpowA A z * E) := (isUnit_cpowA A z).mul (NormedSpace.isUnit_exp ℂ _)
+    have hunit : IsUnit (cpowA A z * E) := (isUnit_cpowA A z).mul (NormedSpace.isUnit_exp_of_mem_ball (𝕂 := ℂ) (by
+      rw [NormedSpace.expSeries_radius_eq_top]; exact edist_lt_top _ _))
     have hzΩ : z • kzΩ A B z = M z := by
       simp only [kzΩ, hM, smul_add, smul_smul, mul_inv_cancel₀ hz0, one_smul]
     rw [← hunit.mul_left_eq_zero]
@@ -155,10 +156,10 @@ theorem half_monodromy (A B : R)
   have hcim : 0 < c.im := by simp [hc, hδ]
   have hcT : c ∈ T := by
     refine ⟨⟨hcim, ?_⟩, ?_⟩
-    · show ‖c - 0‖ < 1; rw [sub_zero, hcn]; linarith
+    · rw [Metric.mem_ball, dist_zero_right, hcn]; linarith
     · show c.re < 1 / 2; simp [hc]
   have hKc : K c = cseries H₀ c := hεb (by
-    show ‖c - 0‖ < ε; rw [sub_zero, hcn]; exact hδε)
+    rw [Metric.mem_ball, dist_zero_right, hcn]; exact hδε)
   refine eqOn_of_convex convex_T ?_ (isKZSolOn_pullback A B H h0 hH) ?_ hcT ?_
   · intro z hz
     have hz0 := ne_zero_of_im_pos hz.1.1

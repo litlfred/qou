@@ -1,6 +1,9 @@
 import MathlibExt.DGBimodule.GrowthOne
 import MathlibExt.DGBimodule.ReesAuslander
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Macaulay condition at `s = 1`, `t = 1`
 

@@ -31,7 +31,7 @@ variable {K : Type*} [CommRing K] {d : ℕ} {m n : ℕ}
 theorem apply_eq_sum {R A B : Type*} [CommRing R] [Fintype A] [DecidableEq A] (f : (A → R) →ₗ[R] (B → R)) (v : A → R) (b : B) :
     f v b = ∑ a, v a * f (Pi.single a 1) b := by
   conv_lhs => rw [← LinearMap.sum_single_apply (fun _ => R) v]
-  rw [map_sum, sum_apply]
+  rw [map_sum, Finset.sum_apply]
   refine sum_congr rfl fun a _ => ?_
   rw [show (Pi.single a (v a) : A → R) = v a • Pi.single a 1 by rw [← Pi.single_smul, smul_eq_mul, mul_one], map_smul]
   rfl
@@ -204,8 +204,8 @@ theorem bend_up (hqi : q * qi = 1) {T : Module.End K ((Fin (m + 1) → Fin d) ×
   have h4 : (mixed q qi (m + 1) n).up i j (bend q qi T u) (a, b) =
       ∑ y, cf qi y * (mixed q qi (m + 1) n).up i j (fun p => T (cup q m n fun r => u (r, y)) (p.1, Fin.snoc p.2 y)) (a, b) := by
     have h5 : bend q qi T u = ∑ y, cf qi y • fun p => T (cup q m n fun r => u (r, y)) (p.1, Fin.snoc p.2 y) := by
-      funext p; rw [sum_apply]; rfl
-    rw [h5, map_sum, sum_apply]
+      funext p; rw [Finset.sum_apply]; rfl
+    rw [h5, map_sum, Finset.sum_apply]
     exact sum_congr rfl fun y _ => by rw [map_smul]; rfl
   have h6 : ∑ y, cf qi y * (kap q qi i j y * (if y = i then T (cup q m n fun r => u (r, y)) (a, Fin.snoc b j) else 0) +
       if y = j then T (cup q m n fun r => u (r, i)) (a, Fin.snoc b y) else 0) = 0 := by
@@ -242,8 +242,8 @@ theorem bend_dn (hqi : q * qi = 1) {T : Module.End K ((Fin (m + 1) → Fin d) ×
   have h4 : (mixed q qi (m + 1) n).dn i j (bend q qi T u) (a, b) =
       ∑ y, cf qi y * (mixed q qi (m + 1) n).dn i j (fun p => T (cup q m n fun r => u (r, y)) (p.1, Fin.snoc p.2 y)) (a, b) := by
     have h5 : bend q qi T u = ∑ y, cf qi y • fun p => T (cup q m n fun r => u (r, y)) (p.1, Fin.snoc p.2 y) := by
-      funext p; rw [sum_apply]; rfl
-    rw [h5, map_sum, sum_apply]
+      funext p; rw [Finset.sum_apply]; rfl
+    rw [h5, map_sum, Finset.sum_apply]
     exact sum_congr rfl fun y _ => by rw [map_smul]; rfl
   have h6 : ∑ y, cf qi y * (kap q qi i j y * (if y = j then T (cup q m n fun r => u (r, y)) (a, Fin.snoc b i) else 0) +
       if y = i then T (cup q m n fun r => u (r, j)) (a, Fin.snoc b y) else 0) = 0 := by

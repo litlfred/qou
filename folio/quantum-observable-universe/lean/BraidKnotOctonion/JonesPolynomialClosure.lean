@@ -139,12 +139,13 @@ theorem mono_ext {M : Type*} [AddCommMonoid M] [Module R M] {L L' : FreeAlgebra 
 /-- The functional on the free algebra with given values on monomials. -/
 noncomputable def freeFun (g : List (Fin n) → R) : FreeAlgebra R (Fin n) →ₗ[R] R :=
   (Finsupp.linearCombination R fun w : FreeMonoid (Fin n) => g w.toList) ∘ₗ
+    (MonoidAlgebra.coeffLinearEquiv R).toLinearMap ∘ₗ
     (equivMonoidAlgebraFreeMonoid (R := R) (X := Fin n)).toLinearMap
 
 theorem freeFun_mono (g : List (Fin n) → R) (w : List (Fin n)) :
     freeFun g (mono (R := R) w) = g w := by
-  show Finsupp.linearCombination R _ (equivMonoidAlgebraFreeMonoid (mono (R := R) w)) = _
-  rw [equiv_mono]
+  show Finsupp.linearCombination R _ ((equivMonoidAlgebraFreeMonoid (mono (R := R) w)).coeff) = _
+  rw [equiv_mono, MonoidAlgebra.coeff_single]
   exact (Finsupp.linearCombination_single R _ _).trans (one_smul _ _)
 
 variable (q qi : R)
@@ -437,7 +438,8 @@ theorem jones_eq_trace (h2 : IsUnit ((q : R) + (↑q⁻¹ : R)))
         have h : (U (n + 1)) ∘ₗ (LinearMap.mulRight R (Hecke.σ R (q : R) (↑q⁻¹ : R) (n + 1) (Fin.last n)))
             ∘ₗ (heckeIncl R (q : R) (↑q⁻¹ : R) n).toLinearMap = (q : R) ^ 2 • U n :=
           heckeWord_span fun u => by
-            show U (n + 1) (heckeIncl R (q : R) (↑q⁻¹ : R) n _ * _) = (q : R) ^ 2 * U n _
+            show U (n + 1) (heckeIncl R (q : R) (↑q⁻¹ : R) n _ * Hecke.σ R (q : R) (↑q⁻¹ : R) (n + 1) (Fin.last n)) =
+              (q : R) ^ 2 * U n _
             have e : heckeWord (q : R) (↑q⁻¹ : R) (up u ++ [(Fin.last n, true)])
                 = heckeIncl R (q : R) (↑q⁻¹ : R) n (heckeWord (q : R) (↑q⁻¹ : R) u)
                   * Hecke.σ R (q : R) (↑q⁻¹ : R) (n + 1) (Fin.last n) := by
