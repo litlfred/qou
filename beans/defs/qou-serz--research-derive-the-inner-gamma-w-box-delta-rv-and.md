@@ -5,7 +5,7 @@ title: 'Research: derive the inner gamma-W box (Delta_R^V) and axial delta_RC^la
 status: todo
 type: task
 created_at: 2026-12-04T13:38:29Z
-updated_at: 2026-12-29T19:15:00Z
+updated_at: 2026-12-29T19:28:41Z
 parent: qou-2tzh
 ---
 
@@ -42,3 +42,11 @@ Checked on main 34df18fb90d: every PR this item cites is closed (merged or super
 ## 2026-12-29 — bound on the missing axial piece (PR #21587, issue #21586)
 
 Probe `computations/probes/beta_em_radiative_bound/` (preregistered), audit `docs/audits/2026-12-29-beta-decay-em-radiative-corrections-inventory.md`. The corpus carries only the elastic Born part of δ_RC^λ (+0.30 %). Lifting λ to the band recorded from Cirigliano et al. 2022 (1.4–2.6 %) moves both scored inner-box τ_n rows by −1.8 % to −3.7 %, more than their residuals (+1.41 % on 5/3, −0.48 % on shared-G). Replacing the model Δ_R^V by the literature values moves τ_n by only −0.05 to −0.15 %. **Next item on this bean: the pion-induced δ_RC^λ, which is the largest unlisted τ_n term.** Comparison side only; nothing wired. Bean stays open.
+
+## 2026-12-29T19:45Z — pion-induced δ_RC^λ, piece by piece (PR #21587)
+
+- Formula (Cirigliano et al. 2022, eqs. 7, 8, 13, 27): δ_RC^λ = (α/2π)[Z_π·(chiral log and g_A terms) + Z_π·4π m_π(c₄ − c₃ + recoil) + Ĉ_A − Ĉ_V].
+- Z_π: Conditional, = (3/2) log 2 ≈ 1.040 from the corpus DGMLY proof plus the scale lock m_ρ² = 8π²F_π² (`QOU/StandardModel/PionInducedAxialZpiFromDGMLY.lean`, sorry-free). Literature uses 0.81.
+- c₃, c₄ (πN fits) and Ĉ_A − Ĉ_V (unknown): External. So the term stays External.
+- Probe prediction 4 (preregistered, held): band at corpus Z_π is 1.85–3.22 %; sym3 inner-box τ_n then −1.12 to −3.29 % vs PDG.
+- Next honest step: a model source for c₃, c₄ (Δ(1232)-dominated; the corpus has a K₃ Δ(1232) axial conjecture) or for Ĉ_A − Ĉ_V. Bean stays open.
