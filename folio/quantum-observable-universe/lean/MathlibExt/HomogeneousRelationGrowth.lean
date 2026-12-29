@@ -81,8 +81,9 @@ theorem not_isNoetherianRing_of_three_letters [Nontrivial R] (hn : 3 ≤ Fintype
     (w : (Fin (1 + m) → ι) → R) : ¬ IsNoetherianRing (DerivRing w) := by
   intro hN
   obtain ⟨M, hM⟩ := Ideal.exists_maximal R
-  letI : Field (R ⧸ M) := Ideal.Quotient.field M
-  let K := R ⧸ M
+  let P : MaximalPoint := ⟨R, ⟨M, hM⟩⟩
+  letI : Algebra R (Residue P) := (toResidue P).toAlgebra
+  let K := Residue P
   obtain ⟨d, rfl⟩ : ∃ d, m = d + 1 := ⟨m - 1, by omega⟩
   let Rel : Submodule K (F K ι) :=
     Submodule.span K (Set.range fun u : Fin 1 → ι => toF K (relator w u))
@@ -98,7 +99,7 @@ theorem not_isNoetherianRing_of_three_letters [Nontrivial R] (hn : 3 ≤ Fintype
   have hφ : Function.Surjective φ := by
     intro y
     obtain ⟨f, rfl⟩ := Ideal.Quotient.mk_surjective y
-    obtain ⟨x, rfl⟩ := toF_surjective (R := R) K Ideal.Quotient.mk_surjective f
+    obtain ⟨x, rfl⟩ := toF_surjective (R := R) K (toResidue_surjective P) f
     exact ⟨RingQuot.mkAlgHom R _ x, RingQuot.liftAlgHom_mkAlgHom_apply _ _ _ _⟩
   refine not_isNoetherianRing_quotient (Rel := Rel) (d := d) hRel (by omega)
     (by rwa [finrank_D_one]) ?_ (isNoetherianRing_of_surjective _ _ (φ : DerivRing w →+* _) hφ)
