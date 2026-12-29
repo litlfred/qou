@@ -1915,6 +1915,8 @@ import MathlibExt.Sl2WeightBound
 import MathlibExt.SlicePerturbation
 import MathlibExt.SlotFockTrace
 import MathlibExt.SlotLevelSkewExterior
+import MathlibExt.HeckeLineDegree
+import MathlibExt.VacuumLevelPolynomial
 import MathlibExt.SmallCentredSimplex
 import MathlibExt.SmallChainsRetraction
 import MathlibExt.SmallSingularChains
