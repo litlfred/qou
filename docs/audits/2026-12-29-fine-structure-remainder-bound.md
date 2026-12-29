@@ -18,7 +18,7 @@ The bare value enters once, at one scale, and drops out of the change. The corre
 
 ## What is proved (Lean, no `sorry`, standard axioms only)
 
-`QOU/Transcendental/StandardModel/ChargedLoopBound.lean`
+`QOU/StandardModel/ChargedLoopShift.lean` (algebra: `site_elimination`, `inverse_strength`, `shift_le`) and `QOU/Transcendental/StandardModel/ChargedLoopBound.lean` (the rest). Before a pull request, the general lemmas on `exp` and `cos` should move to `MathlibContrib` in the mathlib4 fork, since the per-theorem audit allows one archimedean statement per module.
 
 | Statement | Lean |
 |---|---|
