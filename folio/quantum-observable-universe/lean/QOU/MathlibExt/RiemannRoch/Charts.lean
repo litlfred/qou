@@ -73,6 +73,36 @@ instance : Module.Finite k[X] (chart₁ k F) :=
 instance : Module.Finite (RatFunc.inftyRing k) (chart₂ k F) :=
   IsIntegralClosure.finite (RatFunc.inftyRing k) (RatFunc k) F (chart₂ k F)
 
+/-- `k[x]` acts on the affine chart without zero divisors (Mathlib no longer infers this). -/
+instance : NoZeroSMulDivisors k[X] (chart₁ k F) :=
+  ⟨fun {c x} h => by
+    have hinj : Function.Injective (algebraMap k[X] (chart₁ k F)) := by
+      intro a b hab
+      have := congrArg (algebraMap (chart₁ k F) F) hab
+      rw [← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply,
+        IsScalarTower.algebraMap_apply k[X] (RatFunc k) F,
+        IsScalarTower.algebraMap_apply k[X] (RatFunc k) F] at this
+      exact IsFractionRing.injective k[X] (RatFunc k) ((algebraMap (RatFunc k) F).injective this)
+    rw [Algebra.smul_def] at h
+    rcases mul_eq_zero.1 h with h | h
+    · exact Or.inl (hinj (h.trans (map_zero _).symm))
+    · exact Or.inr h⟩
+
+/-- The ring regular at `∞` acts on the chart at infinity without zero divisors. -/
+instance : NoZeroSMulDivisors (RatFunc.inftyRing k) (chart₂ k F) :=
+  ⟨fun {c x} h => by
+    have hinj : Function.Injective (algebraMap (RatFunc.inftyRing k) (chart₂ k F)) := by
+      intro a b hab
+      have := congrArg (algebraMap (chart₂ k F) F) hab
+      rw [← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply,
+        IsScalarTower.algebraMap_apply (RatFunc.inftyRing k) (RatFunc k) F,
+        IsScalarTower.algebraMap_apply (RatFunc.inftyRing k) (RatFunc k) F] at this
+      exact Subtype.val_injective ((algebraMap (RatFunc k) F).injective this)
+    rw [Algebra.smul_def] at h
+    rcases mul_eq_zero.1 h with h | h
+    · exact Or.inl (hinj (h.trans (map_zero _).symm))
+    · exact Or.inr h⟩
+
 instance : IsScalarTower k (RatFunc.inftyRing k) (chart₂ k F) :=
   IsScalarTower.of_algebraMap_eq fun c => Subtype.ext <| by
     change algebraMap k F c = algebraMap (RatFunc k) F (algebraMap k (RatFunc k) c)

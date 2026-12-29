@@ -3,6 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 -/
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Finiteness
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # A multiplicative counit collapses a Frobenius algebra (no antipode needed)

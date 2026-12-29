@@ -1,4 +1,4 @@
-import Mathlib.RingTheory.Real.Irrational
+import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Topology.Instances.RealVectorSpace
 import Mathlib.LinearAlgebra.Basis.VectorSpace

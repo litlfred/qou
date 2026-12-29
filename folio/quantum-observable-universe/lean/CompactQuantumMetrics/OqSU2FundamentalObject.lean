@@ -1,6 +1,8 @@
 import CompactQuantumMetrics.OqSU2HopfObject
 import MathlibExt.VacuumAlgebraNoetherianIff
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The fundamental comodule of `O_q(SU(2))`
 

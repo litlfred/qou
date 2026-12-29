@@ -108,7 +108,7 @@ theorem lin4_mul (g h : Sp2) (x : C4) : lin4 (g * h) x = lin4 g (lin4 h x) := by
 
 theorem star_mul_entry (g : Sp2) (i j : Fin 2) :
     star (g.1 0 i) * g.1 0 j + star (g.1 1 i) * g.1 1 j = if i = j then 1 else 0 := by
-  have h : star g.1 * g.1 = 1 := (unitary.mem_iff.1 g.2).1
+  have h : star g.1 * g.1 = 1 := (Unitary.mem_iff.1 g.2).1
   exact (Fin.sum_univ_two fun k => star (g.1 k i) * g.1 k j).symm.trans
     (congrFun (congrFun h i) j)
 

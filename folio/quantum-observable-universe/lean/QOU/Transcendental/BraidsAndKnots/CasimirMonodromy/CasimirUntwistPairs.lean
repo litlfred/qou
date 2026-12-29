@@ -39,7 +39,7 @@ theorem casimir_untwist_pairs (hx : GLRelations x) (c κ : ℂ) :
   have hw : D₀.Weights fun a => x a a := by
     have h := titsResidues_weights hx (expRootUnits hx)
     exact ⟨fun a b => by simpa using (h.comm a b).neg_left.neg_right,
-      fun c a b => by simpa using (h.res c a b).neg_left,
+      fun c a b => (neg_neg (x c c)) ▸ (h.res c a b).neg_left,
       fun j a => by have := h.carries j a; rwa [mul_neg, neg_mul, neg_inj] at this⟩
   have hv : D₀.Pairs (weightPair c x) := hw.pairs c
   let D₁ := D₀.addPairs hv.neg
@@ -62,7 +62,8 @@ theorem casimir_untwist_pairs (hx : GLRelations x) (c κ : ℂ) :
       change casimirK x a b = casimirK x a b + -weightPair c x a b + weightPair c x a b
       rw [neg_add_cancel_right]
     have hexp : ∀ y : Module.End ℂ V, expEnd y * expEnd (-y) = 1 := fun y => by
-      refine (NormedSpace.exp_add_of_commute (𝕂 := ℂ) (Commute.refl y).neg_right).symm.trans ?_
+      letI : NormedAlgebra ℚ (Module.End ℂ V) := NormedAlgebra.restrictScalars ℚ ℂ _
+      refine (NormedSpace.exp_add_of_commute (Commute.refl y).neg_right).symm.trans ?_
       rw [add_neg_cancel, NormedSpace.exp_zero]
     rw [hCas, mul_assoc (G : Module.End ℂ V), Units.inv_mul_cancel_left, Units.inv_mul_cancel_right,
       mul_assoc (titsEnd x j * _), hexp, mul_one]

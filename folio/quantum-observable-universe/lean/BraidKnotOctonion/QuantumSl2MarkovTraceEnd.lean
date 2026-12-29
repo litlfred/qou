@@ -370,7 +370,8 @@ noncomputable def qWt (r : Fin (m + 1)) : R := zpowOf s si hsi (2 * wt m r)
 theorem conserves_rCheck : Conserves (qWt hsi m) (ent Ř) := by
   intro x y
   have h := ent_weight hsi m (rCheck_kk hsi m) x y
-  simpa only [kU2, Units.val_mul] using h
+  simp only [kU2, Units.val_mul] at h
+  exact h
 
 include hu hfact in
 theorem ptrScalar_rCheck :

@@ -439,7 +439,7 @@ theorem exists_wall (H : Above Q φ c d) : ∃ δ > 0, ∀ y, c < φ y → φ y 
     obtain ⟨K, rfl, h⟩ := wall_eq_image d e.1 e.2 1
     beta_reduce; rw [h]; exact (isCompact_Icc.prod isCompact_Icc).image (by fun_prop)
   have hAc := (univ : Finset S).finite_toSet.isCompact_biUnion (f := fun t => convexHull ℝ (Set.range (Q.P t))) fun t _ =>
-    (Set.finite_range _).isCompact_convexHull
+    (Set.finite_range _).isCompact_convexHull ℝ
   set N := interior {y | c < φ y → (y ∈ area ℝ Q.P univ ↔ ∃ e ∈ bd Q.P (Q.up φ c), y ∈ wall d e.1 e.2 1)} with hN
   have hφ := φ.continuous_of_finiteDimensional
   have hK :=

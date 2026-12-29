@@ -166,14 +166,14 @@ theorem exists_poly_mul [IsDomain R] {s : Fin n → Fin d → ℤ} (hs : IsVerte
   have hval : ρ * wt q ℓ (∏ k ∈ nbrs s i, (1 - mon (s k - s i))) = wt q ℓ N := by
     set D := ∏ k ∈ nbrs s i, (1 - mon (s k - s i)) with hD
     have h1 : D' * N = D * N' := by
-      refine Finsupp.ext fun x => ?_
+      refine AddMonoidAlgebra.ext (Finsupp.ext fun x => ?_)
       rw [← congrFun (act_coe D' N) x, ← congrFun (act_coe D N') x, ← hN, ← hf', ← act_mul,
         ← act_mul, mul_comm]
     have h2 := congrArg (wt q ℓ) h1
     rw [map_mul, map_mul, ← hρ'] at h2
     refine mul_left_cancel₀ hD' ?_
     linear_combination -h2
-  let P : ℤ[X] := ∑ x ∈ N.support, C (N x) * X ^ (ℓ x + drop s ℓ i).toNat
+  let P : ℤ[X] := ∑ x ∈ N.coeff.support, C (N.coeff x) * X ^ (ℓ x + drop s ℓ i).toNat
   have hP : ev (q : R) P = (q : R) ^ drop s ℓ i * wt q ℓ N := by
     rw [wt_apply, mul_sum, map_sum]
     refine sum_congr rfl fun x hx => ?_
@@ -188,9 +188,9 @@ theorem exists_poly_mul [IsDomain R] {s : Fin n → Fin d → ℤ} (hs : IsVerte
     linear_combination (-(ρ * edgeProd s ℓ i (q : R))) * hsq - (-1) ^ c * ρ * hc
   · have hP0 : P = 0 := (mul_eq_zero.1 h0).resolve_left (pow_ne_zero _ (by norm_num))
     have hcoef : P.coeff (drop s ℓ i) = 1 := by
-      have hN0 : ∀ x, 0 ≤ ℓ x → N x = if x = 0 then 1 else 0 := fun x hx => by
+      have hN0 : ∀ x, 0 ≤ ℓ x → N.coeff x = if x = 0 then 1 else 0 := fun x hx => by
         rw [← congrFun hN x]; exact numerator_top hs htop x hx
-      have h00 : N 0 = 1 := by simpa using hN0 0 (by simp)
+      have h00 : N.coeff 0 = 1 := by simpa using hN0 0 (by simp)
       rw [finset_sum_coeff, sum_eq_single_of_mem (0 : Fin d → ℤ)
         (Finsupp.mem_support_iff.2 (by rw [h00]; exact one_ne_zero))]
       · simp [h00]

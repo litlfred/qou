@@ -154,7 +154,7 @@ theorem subsetSums_cons (r : ℕ) (ℓ : Fin c → ℕ) (k : ℕ) :
     intro t h0
     rw [← hmap, herase, Finset.erase_eq_of_notMem h0]
   unfold subsetSums
-  rw [← Finset.filter_card_add_filter_neg_card_eq_card (p := fun t : Finset (Fin (c + 1)) => 0 ∉ t),
+  rw [← Finset.card_filter_add_card_filter_not (p := fun t : Finset (Fin (c + 1)) => 0 ∉ t),
     Finset.filter_filter, Finset.filter_filter]
   congr 1
   · refine Finset.card_nbij' (fun t => pre t) (fun s => s.map (Fin.succEmb c)) ?_ ?_ ?_ ?_
@@ -330,7 +330,8 @@ theorem restrictLen_binLayout_succ (D m : ℕ) :
     rw [show ((range m).filter fun p => binLayout (D + 1) p = 0) =
         Finset.Ico (min m (2 ^ (D + 1) - 1)) m by
       ext p
-      simp only [mem_filter, mem_range, mem_Ico, binLayout]
+      rw [Finset.mem_filter, Finset.mem_range, Finset.mem_Ico]
+      simp only [binLayout]
       split_ifs with h
       · simp only [Fin.succ_ne_zero, and_false, false_iff]; omega
       · simp only [and_true]; omega]
@@ -339,7 +340,9 @@ theorem restrictLen_binLayout_succ (D m : ℕ) :
     simp only [restrictLen, Fin.cons_succ]
     congr 1
     ext p
-    simp only [mem_filter, mem_range, binLayout]
+    rw [Finset.mem_filter]
+    simp only [Finset.mem_filter, Finset.mem_range]
+    simp only [binLayout]
     split_ifs with h
     · simp only [Fin.succ_inj]
       constructor

@@ -133,7 +133,7 @@ theorem exists_diagram (hc : S.Connected) (hL : L.dedges.Nonempty) :
     have h3 : (s - s') • (S.P (S.tri (q v).1 ((q v).2 + 1)) - S.P (S.tri (q v).1 (q v).2)) = 0 := by
       have h2 := sub_eq_zero.2 h
       rw [← h2]; unfold ln; module
-    exact sub_eq_zero.1 ((smul_eq_zero.1 h3).resolve_right (sub_ne_zero.2 fun e => S.tri_ne _ _ (hS.P_injective e.symm)))
+    exact sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero h3).resolve_right (sub_ne_zero.2 fun e => S.tri_ne _ _ (hS.P_injective e.symm)))
   have mem_ln : ∀ v s, s₁ v < s → s < s₂ v → S.ln (q v).1 (q v).2 s ∈ S.ed (q v).1 (q v).2 := fun v s a b =>
     ⟨1 - s, s, by linarith [h2 v], by linarith [h0 v], by ring, rfl⟩
   have seg_ln : ∀ v z, z ∈ openSegment ℝ (D.r v) (D.r (D.σ v)) → ∃ s, s₁ v < s ∧ s < s₂ v ∧ z = S.ln (q v).1 (q v).2 s := by

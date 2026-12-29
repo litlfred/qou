@@ -26,7 +26,7 @@ theorem log_partialProductLocal_mono {q x y : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 
   have hy0 := hx0.trans hxy
   simp only [partialProductLocal, Real.log_inv, denomPolyLocal_eq_prod]
   refine neg_le_neg (Real.log_le_log (prod_pos fun k _ => pos hy0 hy1 k) ?_)
-  refine prod_le_prod (fun k _ => (pos hy0 hy1 k).le) fun k _ => ?_
+  refine prod_le_prod₀ (fun k _ => (pos hy0 hy1 k).le) fun k _ => ?_
   have := mul_le_mul_of_nonneg_right hxy (pow_nonneg hq0 k)
   linarith
 

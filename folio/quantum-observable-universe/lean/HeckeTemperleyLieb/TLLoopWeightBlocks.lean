@@ -120,7 +120,7 @@ theorem not_isPrimitiveOn {K : Type u} [CommRing K] (hK : IsField K) {δ : K} (h
   intro hψ
   letI := hK.toField
   have hδu : IsUnit δ := isUnit_iff_ne_zero.2 hδ
-  haveI : Module.Finite K (End (obj δ n)) := inferInstanceAs (Module.Finite K (TLDiagram n n → K))
+  haveI : Module.Finite K (End (obj δ n)) := Module.Finite.equiv (M := TLDiagram n n → K) (End.linearEquiv (R := K) (X := obj δ n)).symm
   haveI : IsArtinianRing (End (obj δ n)) := IsArtinianRing.of_finite K _
   obtain ⟨a, b, hab⟩ := exists_pairs hδu n
   obtain ⟨N, hl, hr, hN, hNβ, hN0⟩ := exists_nil_ideal_of_corner hβ h2 hB
@@ -130,8 +130,8 @@ theorem not_isPrimitiveOn {K : Type u} [CommRing K] (hK : IsField K) {δ : K} (h
     intro v hv
     have hne : G0 (a v) ≠ 0 := fun h0 => hv (by
       have : (cellChainOf n (fun u => G0 (a u)) (fun u => G0 (b u)) hab).e v = 0 := by
-        change G0 (a v) ≫ G0 (b v) = 0
-        rw [h0, Limits.zero_comp]
+        change End.of (G0 (a v) ≫ G0 (b v)) = 0
+        rw [h0, Limits.zero_comp]; rfl
       rw [this, mul_zero]
       exact zero_mem _)
     refine ⟨CellChain.le_of_meets _ hv, ?_⟩
@@ -211,11 +211,13 @@ theorem loop_weight_class :
     ∀ {K : Type u} [CommRing K], IsField K → ∀ {δ : K}, δ ≠ 0 → δ ^ 2 ≠ 4 → ∀ {n : ℕ}, (n.factorial : K) ≠ 0 →
       ∀ {β : End (obj δ n)}, (∀ x, β * x = x * β) → ∀ h2 : IsIdempotentElem β,
       (∀ g : End (obj δ n), (∀ x, g * x = x * g) → g * g = g → β * g = g → g = 0 ∨ g = β) → ¬ IsSemisimpleRing h2.Corner →
-      ¬ ∃ ψ : (obj δ n ⟶ obj δ n) →ₗ[K] (obj δ n ⟶ obj δ n), ∀ f g : obj δ n ⟶ obj δ n, f ≫ β = f → g ≫ β = g →
-        (Phi δ f g : obj δ n ⟶ obj δ n) ≫ β = f ≫ ψ g - ψ (f ≫ g) + ψ f ≫ g :=
-  ⟨phi_cocycle, fun hK _ hδ hδ4 _ hn _ hβ h2 hprim hB ⟨ψ, hψ⟩ => not_isPrimitiveOn hK hδ hδ4 hn hβ h2 hprim hB ψ
-    fun x y hx hy => (hψ y x hy hx).trans (by
-      change y ≫ ψ x - ψ (y ≫ x) + ψ y ≫ x = ψ y ≫ x - ψ (y ≫ x) + y ≫ ψ x
-      abel)⟩
+      ¬ ∃ ψ : (obj δ n ⟶ obj δ n) →ₗ[K] (obj δ n ⟶ obj δ n), ∀ f g : obj δ n ⟶ obj δ n, f ≫ β.asHom = f → g ≫ β.asHom = g →
+        (Phi δ f g : obj δ n ⟶ obj δ n) ≫ β.asHom = f ≫ ψ g - ψ (f ≫ g) + ψ f ≫ g :=
+  ⟨phi_cocycle, fun hK _ hδ hδ4 _ hn _ hβ h2 hprim hB ⟨ψ, hψ⟩ => not_isPrimitiveOn hK hδ hδ4 hn hβ h2 hprim hB
+    ((End.linearEquiv).symm.toLinearMap ∘ₗ ψ ∘ₗ End.linearEquiv.toLinearMap)
+    fun x y hx hy => End.ext ((hψ y.asHom x.asHom (congrArg End.asHom hy) (congrArg End.asHom hx)).trans (by
+      change y.asHom ≫ ψ x.asHom - ψ (y.asHom ≫ x.asHom) + ψ y.asHom ≫ x.asHom =
+        ψ y.asHom ≫ x.asHom - ψ (y.asHom ≫ x.asHom) + y.asHom ≫ ψ x.asHom
+      abel))⟩
 
 end QOU.HeckeTemperleyLieb.TLLoopWeightBlocks

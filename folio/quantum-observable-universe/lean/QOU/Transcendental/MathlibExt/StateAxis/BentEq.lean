@@ -58,7 +58,7 @@ theorem bent_eq {G : ℂ → ℂ → ℂ} (hG : IsPower 2 1 G) {t : ℝ} (ht : 0
     (A := 2 * Real.pi * d) (B := Real.pi * (3 / 2 - c) / β) (B' := Real.pi * (1 - c) / β)
     (δ := 2 * Real.pi * d) h12 (by positivity) (div_pos (mul_pos pi (by linarith)) β0) (div_pos (mul_pos pi (by linarith)) β0)
     (by positivity)
-    (fun z => AnalyticAt.comp' (g := fun p : ℂ × ℂ => G p.1 p.2) (f := fun z : ℂ => (z / (2 * Real.pi * I), b))
+    (fun z => AnalyticAt.fun_comp (g := fun p : ℂ × ℂ => G p.1 p.2) (f := fun z : ℂ => (z / (2 * Real.pi * I), b))
       (hG.ana _ _ hr n) ((analyticAt_id.div analyticAt_const c2).prod analyticAt_const))
     (fun z hz => ?_) ?_ (fun s s1 s2 s3 => dK s (Or.inr ?_))
     (fun s s1 s2 s3 => (half s s1 s2 s3).trans ?_)
@@ -71,7 +71,6 @@ theorem bent_eq {G : ℂ → ℂ → ℂ} (hG : IsPower 2 1 G) {t : ℝ} (ht : 0
         div_lt_iff₀ (by positivity)]
       linarith
     have z2 := abs_lt.1 z1
-    simp only
     rw [isPower_eq hG hr n h20 (by rw [InStrip, gap]; push_cast; exact ⟨by linarith, by linarith⟩), powLine]
     refine integral_congr_ae (Eventually.of_forall fun y => ?_)
     simp only [powKernel, mul_zero, zero_mul, exp_zero, mul_one]

@@ -27,7 +27,7 @@ theorem norm_primitive_sub_le {N : ℝ} (hN : 0 < N) {F : ℂ → ℂ}
     intro A t
     have h1 : HasDerivAt (fun t : ℝ => A + (t : ℂ)) 1 t := by
       simpa using (Complex.ofRealCLM.hasDerivAt (x := t)).const_add A
-    simpa using (hF (A + t)).comp t h1
+    simpa [Function.comp_def] using (hF (A + t)).comp t h1
   have hcont : ∀ A : ℂ, Continuous fun t : ℝ => cexp (-N * (A + t) ^ 2) := fun A => by fun_prop
   have hnorm : ∀ (A : ℂ) (t : ℝ), ‖cexp (-N * (A + t) ^ 2)‖
       = Real.exp (-N * (A ^ 2).re) * (Real.exp (-(2 * N * A.re) * t) * Real.exp (-N * t ^ 2)) := by

@@ -120,6 +120,9 @@ theorem u_shift (t : R) (k n : Nat) :
   have r1 := u_succ_succ t n
   have r2 := u_succ_succ t k
   rw [show n + k + 1 + 1 = n + k + 2 from rfl] at a1 a3
+  rw [show n + 1 + 1 = n + 2 from rfl] at a3
+  have hc := congrArg (fun x => u t n * x) c
+  rw [a1, a3, r1, r2, a2]
   grind
 
 /-- The Frobenius class `y = [ℓ+1] - [ℓ-1]` (`ℓ = k+1`), the class of `Fr* V(1)` in `K₀`;

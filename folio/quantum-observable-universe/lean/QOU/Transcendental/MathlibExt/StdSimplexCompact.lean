@@ -25,7 +25,7 @@ theorem isCompact_univ_toTopObj (p : ℕ) : IsCompact (univ : Set (Δ p)) := by
     intro j
     have hx' : ∑ i : Fin (p + 1), x i = 1 := hx
     rw [← hx']
-    exact Finset.single_le_sum (fun i _ => zero_le (x i)) (Finset.mem_univ j)
+    exact Finset.single_le_sum (fun i _ => zero_le) (Finset.mem_univ j)
 
 instance (p : ℕ) : CompactSpace (Δ p) := ⟨isCompact_univ_toTopObj p⟩
 

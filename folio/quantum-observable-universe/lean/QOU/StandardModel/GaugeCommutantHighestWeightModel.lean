@@ -82,7 +82,7 @@ noncomputable def model [IsDomain R] {q qi : R} (hq : q * qi = 1) (h1 : q - 1 â‰
   top y hy := by
     have hq0 : q â‰  0 := by rintro rfl; simp at hq
     have c01 := congrFun hy (0, 1); have c10 := congrFun hy (1, 0); have c11 := congrFun hy (1, 1)
-    simp [mK] at c01 c10 c11
+    simp [mK, -mul_eq_mul_right_iff, -mul_eq_mul_left_iff] at c01 c10 c11
     have e1 : (q * (q - 1)) * y (0, 1) = 0 := by linear_combination -c01
     have e2 : (q * (q - 1)) * y (1, 0) = 0 := by linear_combination -c10
     have e3 : ((q - 1) * (q + 1)) * y (1, 1) = 0 := by linear_combination -c11
@@ -95,7 +95,7 @@ noncomputable def model [IsDomain R] {q qi : R} (hq : q * qi = 1) (h1 : q - 1 â‰
     Â· exact (mul_eq_zero.mp e3).resolve_left n3
   bot y hy := by
     have c00 := congrFun hy (0, 0); have c01 := congrFun hy (0, 1); have c10 := congrFun hy (1, 0)
-    simp [mK] at c00 c01 c10
+    simp [mK, -mul_eq_mul_right_iff, -mul_eq_mul_left_iff] at c00 c01 c10
     have e0 : ((q - 1) * (q + 1)) * y (0, 0) = 0 := by linear_combination c00
     have e1 : (q - 1) * y (0, 1) = 0 := by linear_combination c01
     have e2 : (q - 1) * y (1, 0) = 0 := by linear_combination c10
@@ -107,7 +107,7 @@ noncomputable def model [IsDomain R] {q qi : R} (hq : q * qi = 1) (h1 : q - 1 â‰
   mid y hy := by
     have hq0 : q â‰  0 := by rintro rfl; simp at hq
     have c00 := congrFun hy (0, 0); have c11 := congrFun hy (1, 1)
-    simp [mK] at c00 c11
+    simp [mK, -mul_eq_mul_right_iff, -mul_eq_mul_left_iff] at c00 c11
     have e0 : (q * (q - 1)) * y (0, 0) = 0 := by linear_combination c00
     have e1 : (q - 1) * y (1, 1) = 0 := by linear_combination -c11
     have z0 := (mul_eq_zero.mp e0).resolve_left (mul_ne_zero hq0 h1)
@@ -118,7 +118,7 @@ noncomputable def model [IsDomain R] {q qi : R} (hq : q * qi = 1) (h1 : q - 1 â‰
   prim y hy hE := by
     have hq0 : q â‰  0 := by rintro rfl; simp at hq
     have c00 := congrFun hy (0, 0); have c11 := congrFun hy (1, 1)
-    simp [mK] at c00 c11
+    simp [mK, -mul_eq_mul_right_iff, -mul_eq_mul_left_iff] at c00 c11
     have e0 : (q * (q - 1)) * y (0, 0) = 0 := by linear_combination c00
     have e1 : (q - 1) * y (1, 1) = 0 := by linear_combination -c11
     have z0 := (mul_eq_zero.mp e0).resolve_left (mul_ne_zero hq0 h1)

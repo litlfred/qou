@@ -281,7 +281,7 @@ theorem IsB.delta_sq {v : Fin 5 → K} (h : IsB v) (h5 : e5 v ≠ 0) : delta v ^
 theorem IsB.exists_perm [DecidableEq K] {v w : Fin 5 → K} (h : IsB v) (h' : IsB w) (h4 : e4 w = e4 v)
     (h5 : e5 w = e5 v) : ∃ g : Perm (Fin 5), w = v ∘ g := by
   have hp : ∏ i, (Polynomial.X - Polynomial.C (w i)) = ∏ i, (Polynomial.X - Polynomial.C (v i)) := by
-    haveI : Infinite K := inferInstance
+    haveI : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
     refine Polynomial.funext fun x => ?_
     simp only [Polynomial.eval_prod, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C]
     rw [h.prod_sub, h'.prod_sub, h4, h5]

@@ -30,7 +30,7 @@ theorem powLine_right {A D : ℕ} {b ζ : ℂ} (hb : 0 < b.re) {h₁ h : ℝ} (l
   have d0 : 0 < d := hd ▸ lt_min hζ.1 hζ.2
   refine Complex.HalfStrip.integral_line_eq (f := powKernel A D b ζ) (C := C ^ (A + D) * powConst A D b ζ h)
     (η := 2 * Real.pi * d) l2 (by positivity) (fun w w1 _ => ?_) fun x y x1 x2 => ?_
-  · refine (AnalyticAt.comp' (g := fun p : ℂ × ℂ × ℂ => powKernel A D p.2.1 p.1 p.2.2)
+  · refine (AnalyticAt.fun_comp (g := fun p : ℂ × ℂ × ℂ => powKernel A D p.2.1 p.1 p.2.2)
       (f := fun w : ℂ => (ζ, b, w)) (powKernel_analyticAt hb fun m n e => ?_)
       (analyticAt_const.prod (analyticAt_const.prod analyticAt_id))).differentiableAt
     have e2 : w = -(m * b⁻¹ + n * b) := by

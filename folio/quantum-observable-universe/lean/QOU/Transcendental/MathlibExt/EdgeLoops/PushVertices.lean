@@ -29,6 +29,8 @@ noncomputable def along (φ : C(toTop.obj K, Z)) (x : K _⦋n⦌) : C(simplex.{u
 theorem push_vertices (θ : ⦋m⦌ ⟶ ⦋n⦌) (i : Fin (m + 1)) :
     push θ (vertices.{u} m i) = vertices n (θ.toOrderHom i) := by
   refine hom_ext_coord fun j => (push_apply θ _ j).trans ?_
-  simp [vertices, Pi.single_apply, eq_comm]
+  change ∑ l with θ.toOrderHom l = j, (Pi.single i 1 : Fin (m + 1) → ℝ) l =
+    (Pi.single (θ.toOrderHom i) 1 : Fin (n + 1) → ℝ) j
+  simp [Pi.single_apply, Finset.sum_filter, eq_comm]
 
 end SSet

@@ -2,6 +2,9 @@ import BraidKnotOctonion.GhostArrays
 import BraidKnotOctonion.GhostCasimir
 import BraidKnotOctonion.WordContent
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The number of letters `l`
 

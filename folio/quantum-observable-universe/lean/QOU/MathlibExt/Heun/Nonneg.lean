@@ -34,7 +34,7 @@ theorem nonneg_of_ratio {f A M B K : ℕ → ℚ} (h : ∀ n, A n * f (n + 2) = 
     refine ⟨p, le_of_mul_le_mul_right ?_ (hA n)⟩
     have e1 := mul_le_mul_of_nonneg_right (hs n) p
     have e2 := mul_le_mul_of_nonneg_left ih.2 (hK (n + 1)).le
-    have e3 := congrArg (K (n + 1) * ·) (h n); dsimp only at e3
+    have e3 := congrArg (K (n + 1) * ·) (h n); try dsimp only at e3
     linarith
 
 theorem nonneg_sc (n : ℕ) : 0 ≤ heunCoeff (9 : ℚ) (3 / 4) (1 / 4) (3 / 4) 1 (1 / 2) n := by

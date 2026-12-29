@@ -1,6 +1,6 @@
 import QOU.Transcendental.MathlibExt.MahlerJensen.NormCoeffLeChooseMulMahlerMeasure
 import Mathlib.Analysis.Polynomial.MahlerMeasure
-import Mathlib.Analysis.SpecialFunctions.Integrals.PosLogEqCircleAverage
+import Mathlib.Analysis.SpecialFunctions.Integrals.PosLog
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.RingTheory.Polynomial.Vieta
 import Mathlib.Data.Nat.Choose.Bounds
@@ -31,7 +31,7 @@ No hypothesis on `k`: above the degree the coefficient is zero and the bound is 
 theorem norm_coeff_le_two_pow_mul_mahlerMeasure (p : ℂ[X]) (k : ℕ) :
     ‖p.coeff k‖ ≤ 2 ^ p.natDegree * p.mahlerMeasure := by
   rcases le_or_gt k p.natDegree with hk | hk
-  · refine le_trans (norm_coeff_le_choose_mul_mahlerMeasure hk) ?_
+  · refine le_trans (norm_coeff_le_choose_sub_mul_mahlerMeasure hk) ?_
     refine mul_le_mul_of_nonneg_right ?_ (mahlerMeasure_nonneg p)
     exact_mod_cast Nat.choose_le_two_pow p.natDegree (p.natDegree - k)
   · rw [coeff_eq_zero_of_natDegree_lt hk, norm_zero]

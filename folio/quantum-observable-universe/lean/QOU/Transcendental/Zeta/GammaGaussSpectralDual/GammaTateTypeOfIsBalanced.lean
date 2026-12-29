@@ -98,7 +98,7 @@ theorem gammaTateType_of_isBalanced {m : Monomial} (hl : IsLevel N m) (hb : IsBa
       (fun r => algebraMap ℚ ℂ (OddDistribution.bernoulliOne r))
       ((N / χ.conductor : ℕ) : ZMod N) ≠ 0 := by
     intro χ ho
-    haveI : NeZero χ.conductor := ⟨χ.conductor_ne_zero (NeZero.ne N)⟩
+    haveI : NeZero χ.conductor := ⟨χ.conductor_ne_zero⟩
     rw [OddDistribution.component_bernoulliOne]
     refine mul_ne_zero (Nat.cast_ne_zero.mpr (card_ne_zero_of_mem (a := 1) (by simp))) fun h => ?_
     have hψ := OddDistribution.isPrimitive_inv χ.primitiveCharacter_isPrimitive
@@ -131,7 +131,7 @@ theorem gammaTateType_of_isBalanced {m : Monomial} (hl : IsLevel N m) (hb : IsBa
         - ((Int.fract a : ℚ) : ℝ) * Real.log Real.pi))
       = Real.log (gammaMonomial m / Real.pi ^ ((weight m 1 : ℚ) : ℝ)) := by
     rw [Real.log_div hmpos.ne' (Real.rpow_pos_of_pos Real.pi_pos _).ne', Real.log_rpow Real.pi_pos,
-      gammaMonomial, Finsupp.prod, Real.log_prod _ _ fun a ha => (zpow_pos (hpos a ha) _).ne']
+      gammaMonomial, Finsupp.prod, Real.log_prod fun a ha => (zpow_pos (hpos a ha) _).ne']
     simp only [mul_sub, sum_sub_distrib, Real.log_zpow, weight, Finsupp.sum, Int.cast_one, one_mul]
     push_cast
     rw [sum_mul]

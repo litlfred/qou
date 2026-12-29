@@ -27,7 +27,7 @@ theorem im_cLiTwo_nonneg {φ : ℝ} (h0 : 0 ≤ φ) (h1 : φ ≤ Real.pi) {a : �
     have h2 : ContinuousAt cLiTwo 0 := continuousOn_cLiTwo_closedBall.continuousAt
       (Metric.closedBall_mem_nhds _ one_pos)
     have h3 := (Complex.continuous_im.tendsto _).comp (h2.tendsto.comp h1)
-    simpa using h3
+    simpa [Function.comp_def] using h3
   refine le_of_tendsto hl ?_
   filter_upwards [eventually_ge_atTop a] with b hb
   exact im_cLiTwo_anti h0 h1 ha hb

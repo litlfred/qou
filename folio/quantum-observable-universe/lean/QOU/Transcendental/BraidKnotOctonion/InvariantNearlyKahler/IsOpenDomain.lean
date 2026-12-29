@@ -23,7 +23,7 @@ instance : IsManifold 𝓘(ℝ, E6) ∞ C.Space := by
   have hset : 𝓘(ℝ, E6).symm ⁻¹' ((C.chart g).symm.trans (C.chart h)).source ∩ Set.range 𝓘(ℝ, E6) ⊆
       C.φ.target ∩ {u | (h * g⁻¹) • C.φ.symm u ∈ C.φ.source} := by
     rintro u ⟨⟨h1, h2⟩, -⟩
-    refine ⟨by simpa [chart] using h1, ?_⟩
+    refine ⟨by simp only [chart] at h1; exact h1, ?_⟩
     have : h • g⁻¹ • C.φ.symm u ∈ C.φ.source := h2
     rwa [smul_smul] at this
   refine ((C.smooth (h * g⁻¹)).mono hset).congr fun u _ => ?_

@@ -26,7 +26,7 @@ namespace QOU.Core.LayeredGluing
 theorem foldAngle_eq {R : Type*} [CommRing R] {m : ℕ} (w : Fin (m + 1) → Bool) {h : R} {W : Fin (m + 1) → R} (hW : W 0 = h) (i : Fin m) :
     foldAngle w h (fun i => W i.succ) i = layerAngle (finRotate (m + 1)) w (h + h) W i.succ := by
   have e0 : (finRotate (m + 1)).symm i.succ = i.castSucc := by
-    rw [Equiv.symm_apply_eq, finRotate_succ_apply, Fin.coeSucc_eq_succ]
+    rw [Equiv.symm_apply_eq, finRotate_apply, Fin.coeSucc_eq_succ]
   have e1 : letterAt w i = w i.castSucc := by rw [letterAt, dif_pos (by omega)]; rfl
   have e2 : letterAt w (i + 1) = w i.succ := by rw [letterAt, dif_pos (by omega)]; rfl
   have e3 : ∀ j : Fin (m + 1), bends h (fun i => W i.succ) j = W j := fun j => by
@@ -98,7 +98,7 @@ theorem exists_pos_foldAngle {n : ℕ} {w : Fin (n + 1) → Bool} {R : Type*} [C
     · rw [show i.succ = ⟨i + 1, by omega⟩ from rfl, finRotate_of_lt hn]
     · rw [show i.succ = Fin.last n from Fin.ext (by simp; omega), finRotate_last, hU0, show i.1 + 2 = n + 1 by omega, fN]; ring
   have hUp : ∀ i : Fin n, (finRotate (n + 1)).symm i.succ = i.castSucc := fun i => by
-    rw [Equiv.symm_apply_eq, finRotate_succ_apply, Fin.coeSucc_eq_succ]
+    rw [Equiv.symm_apply_eq, finRotate_apply, Fin.coeSucc_eq_succ]
   have pos : ∀ x : R, 0 < x → 0 < δ * x := fun x => mul_pos hδ
   have hpos : ∀ i, i ≠ 0 → ∀ j, 0 < layerAngle (finRotate (n + 1)) w (h + h) U i j := fun i hi => by
     obtain ⟨i, rfl⟩ := Fin.exists_succ_eq.2 hi
@@ -148,7 +148,7 @@ theorem exists_pos_foldAngle {n : ℕ} {w : Fin (n + 1) → Bool} {R : Type*} [C
       have := hpos i hi 0; have := hpos i hi 1; have := hpos i hi 2
       constructor <;> linarith
     have hfix : finRotate (n + 1) 0 ≠ 0 := fun e => by
-      have h1 := finRotate_succ_apply (n := n) 0
+      have h1 := finRotate_apply (n := n + 1) 0
       rw [e, zero_add] at h1
       have h2 := k.2
       rcases n with _ | n

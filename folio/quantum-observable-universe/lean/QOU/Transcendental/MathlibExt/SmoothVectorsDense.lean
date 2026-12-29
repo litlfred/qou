@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.SmoothVectorsDense.SmoothingMem
+import Mathlib.Topology.Algebra.Group.Units
 
 /-!
 # The smooth vectors of a representation are dense

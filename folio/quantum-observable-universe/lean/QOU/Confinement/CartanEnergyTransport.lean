@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.Algebra.Module.Basic
 import Mathlib.Tactic
 
+
 /-!
 # Energies from `U_q(gl₂)` outside `H_n`: what separates `n` from `p`
 
@@ -58,7 +59,7 @@ theorem eigen_eq_of_commute (C E : M →ₗ[R] M) (hCE : C ∘ₗ E = E ∘ₗ C
     simp only [LinearMap.comp_apply] at this
     rw [this, hv, map_smul]
   have h2 : (a - b) • E v = 0 := by rw [sub_smul, ← h1, ← hEv, sub_self]
-  rcases smul_eq_zero.mp h2 with h | h
+  rcases NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero h2 with h | h
   · exact sub_eq_zero.mp h
   · exact absurd h hne
 
@@ -189,7 +190,7 @@ theorem epsLepton_E0 (me q : R) (hq : IsUnit q) (h1 : IsUnit (q - 1))
     calc ri (q + ri q) = ri (q + ri q) * ((q + ri q) * (q * ri (q ^ 2 + 1))) := by
           rw [hm, mul_one]
       _ = q * ri (q ^ 2 + 1) := by
-          rw [← mul_assoc, Ring.inverse_mul_cancel _ (isUnit_of_mul_eq_one _ _ hm), one_mul]
+          rw [← mul_assoc, Ring.inverse_mul_cancel _ (IsUnit.of_mul_eq_one (a := _) _ hm), one_mul]
   unfold epsLepton E0
   rw [hb, Ring.mul_inverse_rev, Ring.mul_inverse_rev]
   linear_combination (-(q + 1) * ri (q ^ 2 + 1) * me * ri q) * e1

@@ -299,7 +299,7 @@ theorem hexSum_mem {d : ℕ} {h : F2} (hd : 2 ≤ d) (hh : Homog d h) (hp : IsPr
   have z2 := piExpr_eq_zero (N := N) hpent (σ := fun i => swp (cyc2 i)) (by decide)
   have z3 := piExpr_eq_zero (N := N) hpent (σ := fun i => swp (cyc3 i)) (by decide)
   have z4 := piExpr_eq_zero (N := N) hpent (σ := fun i => swp (cyc4 i)) (by decide)
-  simp only [] at S z1 z2 z3 z4
+  try simp only [] at S z1 z2 z3 z4
   rw [z1, z2, z3, z4] at S
   have e03 : xE N (swp 0) (swp 1) = psiL N (Yg 0) :=
     xE_eq_psiL (by simp [swp, peW, peW0]) (by simp [swp, peD, peD0])
@@ -398,7 +398,7 @@ theorem eq_zero_of_hex_relations {d : ℕ} {g : F2} (hd : 3 ≤ d) (hg : Homog d
   have eXY : eval 𝕏 𝕐 g = g := eval_ι_ι g
   have two : ∀ z : F2, z + z = 0 → z = 0 := fun z hz => by
     have : (2 : ℚ) • z = 0 := by rw [two_smul, hz]
-    exact (smul_eq_zero.mp this).resolve_left (by norm_num)
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero this).resolve_left (by norm_num)
   have hS : -(𝕏 + 𝕐 + 𝕏) = -(𝕏 + 𝕏 + 𝕐) := by abel
   have h1 : eval 𝕏 (-(𝕏 + 𝕏 + 𝕐)) g = -g := by
     have : g + eval 𝕏 (-(𝕏 + 𝕏 + 𝕐)) g = 0 := two _ (by rw [← F1, eXY]; abel)
@@ -437,7 +437,7 @@ theorem eq_zero_of_hex_relations {d : ℕ} {g : F2} (hd : 3 ≤ d) (hg : Homog d
   have hne : (2 : ℚ) ^ d - 4 ≠ 0 := by
     have : (2 : ℚ) ^ 3 ≤ 2 ^ d := pow_le_pow_right₀ (by norm_num) hd
     intro h0; norm_num at this; linarith
-  have hm : m = 0 := (smul_eq_zero.mp k4).resolve_left hne
+  have hm : m = 0 := (eq_zero_or_eq_zero_of_smul_eq_zero k4).resolve_left hne
   rw [← half, hm, add_zero]
 
 /-- **`R = 0`.** For a homogeneous primitive `h` of degree `d ≥ 3` with the 2-cycle relation,
@@ -486,7 +486,7 @@ theorem pentagonHexagonLie_of_three_le : ∀ d, 3 ≤ d → PentagonHexagonLie d
   intro d hd3 h hh hp hpent
   have hd : 2 ≤ d := by omega
   have h515 : lin515Expr (d + 1) h = 0 := by
-    simpa only [assocLin, LinearMap.coe_mk, AddHom.coe_mk] using hpent
+    simpa only [assocLin, LinearMap.coe_mk, AddHom.coe_mk, lin515Expr] using hpent
   have hsw := add_swap_eq_zero_of_pentagon hd hh hp h515
   have hR := rPoly_eq_zero hd3 hh hsw (hexSum_mem hd hh hp hsw h515)
   have h513 := lin513_eq_zero (M := d + 1) hd hh hp hsw hR

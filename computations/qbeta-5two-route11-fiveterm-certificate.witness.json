@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qbeta_5two_route11_fiveterm_certificate_probe.py",
   "probe": "qbeta_5two_route11_fiveterm_certificate",
   "bean": "qou-fivt",
   "parent_bean": "qou-0yqu",

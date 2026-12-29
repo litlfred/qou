@@ -44,7 +44,7 @@ theorem regExtension_jet {b : ℂ} (hb : 0 < b.re) (hi : 0 < b.im) :
   have hP' : qPochInf (e (-1 / b ^ 2)) (e (-1 / b ^ 2)) ≠ 0 :=
     MathlibExt.QEulerSeries.pochInf_ne_zero hq' hq'
   have ra : AnalyticAt ℂ (regExtension b) 0 :=
-    AnalyticAt.comp' (g := fun p : ℂ × ℂ => regExtension p.1 p.2) (f := fun w => (b, w))
+    AnalyticAt.fun_comp (g := fun p : ℂ × ℂ => regExtension p.1 p.2) (f := fun w => (b, w))
       (regExtension_analyticAt hb (by simpa using hb) (by simpa using hbi))
       (analyticAt_const.prod analyticAt_id)
   obtain ⟨K, hK⟩ : ∃ K : ℂ, K = 2 * Real.pi * I := ⟨_, rfl⟩

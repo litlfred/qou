@@ -31,7 +31,7 @@ instance : sphereSpace.IsMeasurable := by
     (EuclideanSpace.proj (𝕜 := ℝ) i).continuous.measurable.comp hw
   have ofc : ∀ {α : Type} [MeasurableSpace α] {n : ℕ} {w : α → EuclideanSpace ℝ (Fin n)},
       (∀ i, Measurable fun p => w p i) → Measurable w := fun hw =>
-    (PiLp.continuous_toLp 2 _).measurable.comp (measurable_pi_lambda _ hw)
+    (PiLp.continuous_toLp 2 _).measurable.comp (measurable_pi_iff.mpr hw)
   have hcomp : ∀ {α : Type} [MeasurableSpace α] {y w : α → E4}, Measurable y → Measurable w →
       Measurable fun p => comp (y p) (w p) := by
     intro α _ y w hy hw
@@ -73,7 +73,7 @@ instance : sphereSpace.IsMeasurable := by
     have ha : Measurable fun p : (S3 × S3) × T3 =>
         ambient p.1.1.v p.1.2.v (frame p.1.1.v p.2) := by
       simp only [ambient_apply]
-      exact hf.sub (((h2.inner hf).div (measurable_const.add (h1.inner h2))).smul (h1.add h2))
+      exact hf.sub (((h2.inner (𝕜 := ℝ) hf).fun_div (measurable_const.fun_add (h1.inner (𝕜 := ℝ) h2))).fun_smul (h1.fun_add h2))
     rw [e]
     exact Measurable.ite (measurable_fst hS) measurable_snd (hcomp h2 ha)
   · change Measurable fun p : S3 × S3 => S3.gradDist p.1 p.2

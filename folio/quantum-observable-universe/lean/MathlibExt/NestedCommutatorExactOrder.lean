@@ -145,7 +145,7 @@ def qtr : Cent κ →ₗ[R] R where
   map_add' x y := by simp [mul_add]
   map_smul' r x := by simp [mul_smul_comm]
 
-theorem qtr_isTrace : IsTrace (qtr κ) := by
+theorem qtr_isTrace : IsTrace (B := Cent κ) (R := R) (qtr κ) := by
   intro x y
   show ptr (Kop κ * ((x : Module.End R (S ι → R)) * (y : Module.End R (S ι → R)))) =
     ptr (Kop κ * ((y : Module.End R (S ι → R)) * (x : Module.End R (S ι → R))))
@@ -180,7 +180,8 @@ theorem exact_order_qtr (φ : R →+* ℤ) (h1 : φ q = 1) (h0 : φ h = 0) (hκ1
     (n : ℕ) (hc : ∀ i j, i ≤ n + 2 → j ≤ n + 2 → c i = c j → i = j) :
     ∃ L : R, qtr κ ((W (B := Cent κ) (guC κ hκ q h hq c) (n + 1) : (Cent κ)ˣ) : Cent κ) - qtr κ 1 = h ^ (2 * (n + 2)) * L ∧
       ∃ N : ℤ, 1 ≤ N ∧ 2 * φ L = (-1) ^ (n + 1) * N ∧ ¬ ∃ r : R, L = h * r := by
-  obtain ⟨L, s, hL, hLs⟩ := trace_deficit (qtr κ) (qtr_isTrace κ) (guC_val κ hκ q h hq c) n
+  obtain ⟨L, s, hL, hLs⟩ := trace_deficit (B := Cent κ) (R := R) (h := h) (a := gaC κ hκ q h c)
+    (u := guC κ hκ q h hq c) (qtr κ) (qtr_isTrace κ) (guC_val κ hκ q h hq c) n
   refine ⟨L, hL, lead_red q h c φ h1 h0 (Kop κ) (red_K κ φ hκ1) n hc L s ?_⟩
   rw [hLs]
   simp only [qtr, LinearMap.coe_mk, AddHom.coe_mk, Subalgebra.coe_mul, coe_Y]
@@ -209,7 +210,7 @@ noncomputable def kappa (s : S ι) : LaurentPolynomial ℤ :=
   ∏ k, if s k = 0 then T 1 else T (-1)
 
 theorem kappa_swap (i j : ι) (s : S ι) : kappa (swapAt i j s) = kappa s :=
-  Fintype.prod_equiv (Equiv.swap i j) _ _ (fun k => by simp [swapAt])
+  Fintype.prod_equiv (Equiv.swap i j) _ _ (fun k => by simp only [swapAt]; rfl)
 
 theorem ev1_kappa (s : S ι) : ev1 (kappa s) = 1 := by
   simp only [kappa, map_prod]

@@ -75,8 +75,8 @@ theorem no_scalar_commutation (hqi : q * qi = 1) (hw : (1 + q ^ 2) * wi = 1)
   -- Step 1: the trace forces `μ = 1`.
   have hzu : IsUnit ((q ^ 3 * wi) ^ 2) := by
     refine IsUnit.pow 2 (IsUnit.mul (IsUnit.pow 3 ?_) ?_)
-    · exact isUnit_of_mul_eq_one q qi hqi
-    · exact isUnit_of_mul_eq_one wi (1 + q ^ 2) (by rw [mul_comm]; exact hw)
+    · exact IsUnit.of_mul_eq_one (a := q) qi hqi
+    · exact IsUnit.of_mul_eq_one (a := wi) (1 + q ^ 2) (by rw [mul_comm]; exact hw)
   have hμ1 : μ = 1 := by
     have h := congrArg (t 2) hμ
     rw [map_smul, v01, v10, smul_eq_mul] at h

@@ -82,8 +82,8 @@ theorem isClosed_joinsSub (hβ : 0 ≤ β) (x : A) : IsClosed (joinsSub σ β φ
 def orbitSub {T : Type*} [TopologicalSpace T] (σ : T → A →⋆ₐ[ℂ] A) : Submodule ℂ A where
   carrier := {x | Continuous fun t => σ t x}
   zero_mem' := by simpa only [Set.mem_setOf_eq, map_zero] using continuous_const
-  add_mem' hx hy := by simpa only [Set.mem_setOf_eq, map_add] using Continuous.add hx hy
-  smul_mem' c x hx := by simpa only [Set.mem_setOf_eq, map_smul] using Continuous.const_smul hx c
+  add_mem' hx hy := by simpa only [Set.mem_setOf_eq, map_add, Function.comp_def, Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.smul_def] using Continuous.add hx hy
+  smul_mem' c x hx := by simpa only [Set.mem_setOf_eq, map_smul, Function.comp_def, Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.smul_def] using Continuous.const_smul hx c
 
 theorem isClosed_orbitSub {T : Type*} [TopologicalSpace T] {σ : T → A →⋆ₐ[ℂ] A} : IsClosed (orbitSub σ : Set A) := by
   refine isClosed_of_closure_subset fun y hy => ?_

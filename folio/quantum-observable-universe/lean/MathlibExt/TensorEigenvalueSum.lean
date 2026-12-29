@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.Eigenspace.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.Algebra.Group.Pointwise.Finset.Basic
 import Mathlib.Algebra.Lie.TensorProduct
+import Mathlib.LinearAlgebra.TensorProduct.Map
 
 /-!
 # An eigenvalue reached from a tensor product is a sum of eigenvalues of the factors
@@ -81,6 +82,16 @@ theorem exists_eq_add_of_mem_range [DecidableEq R] {f : End R M} {g : End R N} {
     | zero => simp
     | tmul m n => exact hm m n
     | add x y hx hy => rw [map_add]; exact P.add_mem hx hy
+  haveI : IsDomain R := by
+    have : NoZeroDivisors R := ⟨fun {a b} hab => by
+      have h : a • (b • w) = 0 := by rw [← mul_smul, hab, zero_smul]
+      rcases eq_zero_or_eq_zero_of_smul_eq_zero h with h | h
+      · exact Or.inl h
+      · rcases eq_zero_or_eq_zero_of_smul_eq_zero h with h | h
+        · exact Or.inr h
+        · exact absurd h hw0⟩
+    have : Nontrivial R := ⟨⟨0, 1, fun h => hw0 (by rw [← one_smul R w, ← h, zero_smul])⟩⟩
+    exact NoZeroDivisors.to_isDomain R
   obtain ⟨x, rfl⟩ := hw
   -- `P` avoids the eigenvalue `μ`, so it meets the `μ`-eigenspace only in `0`
   have hle : P ≤ ⨆ c ∈ ({μ}ᶜ : Set R), k.eigenspace c := by
