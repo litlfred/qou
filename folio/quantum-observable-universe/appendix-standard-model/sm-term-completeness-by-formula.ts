@@ -10,6 +10,8 @@ export default remark({
     "prop:sm-grid-terms",
     "rem:sm-fc-assumptions",
     "def:nuclear-isospin",
+    "prop:sm-isospin-from-strands",
+    "prop:sm-isospin-from-colour",
     "conj:proton-borromean-assembly",
     "conj:muon-lepton-relation",
     "rem:alpha-decay-gamow-tunneling",

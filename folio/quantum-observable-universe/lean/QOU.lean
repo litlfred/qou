@@ -1696,6 +1696,8 @@ import MathlibExt.ForceSector
 import MathlibExt.ExteriorStates
 import MathlibExt.GeneratedByStrands
 import MathlibExt.PairTerms
+import MathlibExt.StrandsSplit
+import MathlibExt.StrandsSplitSimple
 import MathlibExt.MultilinearBundleCore
 import MathlibExt.MultilinearValues
 import MathlibExt.MultipleZeta
@@ -6862,6 +6864,8 @@ import QOU.StandardModel.StrandComponentLedger
 import QOU.StandardModel.StrandCountFromBring
 import QOU.StandardModel.StrandsAreBringEllipticQuotients
 import QOU.StandardModel.StrangeRatioFromKaonPionCore
+import QOU.StandardModel.IsospinFromColour
+import QOU.StandardModel.IsospinFromStrands
 import QOU.StandardModel.StrandGrid
 import QOU.StandardModel.TermAddresses
 import QOU.StandardModel.StrongCPAndEtaPrimeAnomalyBridge
