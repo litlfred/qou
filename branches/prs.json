@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T18:56:57Z",
- "generatedBy": "preview-index.yml run 52590311396",
+ "generatedAt": "2026-12-29T18:59:52Z",
+ "generatedBy": "preview-index.yml run 52590986904",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,18 +110,19 @@
  },
  "prs": [
   {
-   "number": 21510,
-   "title": "Clear the 10 self-stale witnesses blocking the accuracy check",
-   "stage": "owner",
-   "labels": [
-    "needs-owner-merge"
-   ],
-   "head": "89834dc4a624246548c7dcff9bae52b7b0a75c26",
-   "branch": "claude/project-thread-7rdrue",
-   "updatedAt": "2026-12-29T18:56:01Z",
-   "createdAt": "2026-12-29T08:59:08Z",
+   "number": 21587,
+   "title": "audit(beta-em): inventory and bound EM/radiative corrections to free-neutron beta decay",
+   "stage": "ready",
+   "labels": [],
+   "head": "70a157dc8431d48cb7ee31a437bb43c976c61307",
+   "branch": "claude/project-thread-eaxvrq",
+   "updatedAt": "2026-12-29T18:59:24Z",
+   "createdAt": "2026-12-29T18:59:22Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuXNGbmHHpX3jrgdM3BCQ6xE"
+   }
   },
   {
    "number": 21585,
@@ -402,21 +403,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   }
-  },
-  {
-   "number": 21537,
-   "title": "Index of definitions: list the new time and Haar blocks",
-   "stage": "ready",
-   "labels": [],
-   "head": "4a8f25dc18d264a9f26028c3d44e96d548d6d3b8",
-   "branch": "claude/definition-index-time-2026-12-29",
-   "updatedAt": "2026-12-29T11:23:52Z",
-   "createdAt": "2026-12-29T11:23:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGiDxhvkBabqEo7HQvPdKmW"
    }
   },
   {

@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-neutrino-page-errors-2026-12-29",
+  "branch": "claude/neutrino-page-errors-2026-12-29",
+  "pr": 21565,
+  "prClosedAt": "2026-12-29T18:51:55Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-29T18:54:44Z",
+    "commit": "5c4b7fc93bf38fb11ca8063e018240344e583533",
+    "base": "1b4cd0e354de9fd03d4603f0089796a818e472b5",
+    "builder": "agent"
+  }
+}
