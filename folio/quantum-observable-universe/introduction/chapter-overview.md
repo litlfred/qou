@@ -59,7 +59,9 @@ At the proton-pinned local ambient patch parameter $q_0 \approx 1.109978582751$ 
 [*Molecular Construction from Nucleon Braids*](#chap:molecular-construction) and [*Organic Chemistry from Hopf Chains*](#chap:organic-chemistry) carry the braids up to molecules, from water's bond angle to the benzene ring.
 
 **Dynamics, information, emergence.**
-[*Information*](#chap:information) closes Volume I. Without naming a particle it says what an observer cannot see (the [jet horizon](#def:jet-horizon)), what no computation inside the aether can reach ([geometry of incompleteness](#thm:geometry-of-incompleteness)), and how much a [line of aether](#def:one-dim-qou-channel) carries.
+[*Information*](#chap:information) starts the closing part of Volume I. Without naming a particle it says what an observer cannot see (the [jet horizon](#def:jet-horizon)), what no computation inside the aether can reach ([geometry of incompleteness](#thm:geometry-of-incompleteness)), and how much a [line of aether](#def:one-dim-qou-channel) carries.
+
+[*Computation*](#chap:computation) is the last chapter of Volume I. It proves that a word in the tile generators has [one normal form](#prop:nuclear-groebner-reduction) in the Hecke algebra, however it is reduced, and measures by the [confinement level](#def:confinement-level) how high in energy the trace of a braid reaches. It names no particle; Volume II applies its theorems to the braid words of matter.
 
 [*Fluid Dynamics of the Brane*](#chap:fluid-dynamics) derives a $q$-deformed Navier–Stokes equation, with vortices as braided strands.
 

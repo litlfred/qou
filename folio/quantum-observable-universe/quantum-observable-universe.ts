@@ -146,6 +146,7 @@ export default paper({
     chapterRef({ dir: "climax-volume-mass" }), // q-Hyperbolic Geometry: Möbius energy, crossing energy & skein asymmetry, Lagrange resolvents, knot-operator energy, spectral filter
     chapterRef({ dir: "mechanics-of-the-aether" }), // Mechanics of the Aether: emergence material that cites nothing in Vols II–III (pressure, q-NS and vortices so far; owner 2026-12-18)
     chapterRef({ dir: "information" }), // Information: what an aether shows, hides and carries, without coordinates (owner 2026-12-28, #21446)
+    chapterRef({ dir: "computation" }), // Computation: normal forms, confinement and what can be computed in the tile transcription (owner 2026-12-28, #21446)
 
     // ── Volume II: Elements. Particle definitions, the Standard Model and the
     // eightfold way, nuclei, atoms and molecules, then the emergence chapters.

@@ -18,8 +18,6 @@ export default chapter({
       blocks: [
         "mba-intro",
         "appendix-mass-binding-algorithms-chapter-thread",
-        "hecke-gs-monotone-transfer",
-        "hecke-permutahedron-sweep",
         "ecat-radical-shadow-price",
         "confinement-tower-chamber-gs",
         "substrate-period-mass-resolvent",

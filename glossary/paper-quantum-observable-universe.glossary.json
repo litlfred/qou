@@ -883,8 +883,8 @@
       "prefLabel": "cemetery group",
       "definition": "*The cemetery group of $H_n(R, q)$ is the full subcategory of modules that $\\tau$ annihilates on every residue sequence,*",
       "notation": "cemetery-group",
-      "scopeNote": "Defined at def:cemetery-group (definition) in \"Knots, Particles, and Confinement\", section \"Confinement level and the cemetery group\"; Lean: qou:QOU.BraidsAndKnots.CemeteryGroupInduction.Cemetery.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/cemetery-group.md#def:cemetery-group",
+      "scopeNote": "Defined at def:cemetery-group (definition) in \"Computation\", section \"Confinement levels\"; Lean: qou:QOU.BraidsAndKnots.CemeteryGroupInduction.Cemetery.",
+      "source": "folio/quantum-observable-universe/computation/cemetery-group.md#def:cemetery-group",
       "status": "authored"
     },
     {
@@ -1252,8 +1252,8 @@
       "prefLabel": "confinement filtration",
       "definition": "*where $E_\\ell(q)$ is the $\\ell$-th distinct nonzero value of $\\{E(\\lambda, q) : \\lambda \\vdash k,\\; k \\leq k_{\\max}\\} \\cup \\{E(\\lambda, q) : \\lambda \\vdash n\\}$, and set $E_0(q) := 0$. For $q$ in the generic locus, $H_n(R, q)$ is semisimple, with central primitive idempotents $e_\\lambda$, $\\lambda \\vdash n$. One defines the **confinement filtration** $J^\\bullet(q)$ of $H_n(R, q)$ as the sum of Wedderburn blocks*",
       "notation": "confinement-level",
-      "scopeNote": "Defined at def:confinement-level (definition) in \"Knots, Particles, and Confinement\", section \"Confinement level and the cemetery group\"; Lean: qou:QOU.HeckeTL.BlockEnergyLevel.level.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/confinement-level.md#def:confinement-level",
+      "scopeNote": "Defined at def:confinement-level (definition) in \"Computation\", section \"Confinement levels\"; Lean: qou:QOU.HeckeTL.BlockEnergyLevel.level.",
+      "source": "folio/quantum-observable-universe/computation/confinement-level.md#def:confinement-level",
       "status": "authored"
     },
     {

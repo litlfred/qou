@@ -48,12 +48,9 @@ export default chapter({
       label: "sec:gs-axiomatic-backing",
       blocks: [
         "intro-gs-axiomatic-backing",
-        "graded-trace-block-sum",
-        "graded-trace-block-sum-proof",
         "gs-residue-at-root-existence",
         "gs-spectral-decomposition-existence",
-        "graded-trace-residue-vanishing",
-        "graded-trace-residue-vanishing-proof",
+        "graded-trace-residue-cutoff",
         "gs-archimedean-agreement",
         "shell-closure-normal-form",
         "shell-closure-normal-form-proof",

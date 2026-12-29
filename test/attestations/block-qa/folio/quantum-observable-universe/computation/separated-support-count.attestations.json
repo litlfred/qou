@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/computation/separated-support-count",
+    "path": "folio/quantum-observable-universe/computation/separated-support-count"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9e1c720f035d",
+          "ts": "4d8a509b79ef",
+          "lean": "f4e0abf652ec",
+          "lean_statement": "a84f7a8b3335"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b4d1719279220f71b81478b41ac01989908b3954",
+        "notes": "Statement and narrative match SeparatedSupportCount.lean (len_mul_of_preserves, len_left_swap, len_left_swap_right, len_left_right, T_mul_T_mul_T, word_injOn, elt_mul_elt_mul_elt, support_subset_image, card_support_le, card_support_eq, groupAlgebra); edited blocks link the proved count."
+      },
+      {
+        "field_hash": {
+          "md": "3b15f331df90",
+          "ts": "83948249c946",
+          "lean": "f4e0abf652ec",
+          "lean_statement": "a84f7a8b3335"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "103e6e0a27aba222b0a8db5dcdec96009639f705",
+        "evidence": "Read against card_support_eq and its companions in SeparatedSupportCount. Items 1 to 3 are unchanged. The paragraph on repeated use now speaks of blocks of three strands in place of nucleons; it is item 3 applied at each step, with the bound for any commutative ring and equality without zero divisors."
+      }
+    ]
+  }
+}

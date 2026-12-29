@@ -1,0 +1,1 @@
+For $\ell > \ell(K)$ the graded trace $\mathrm{tr}_{M, \ell}(T_w)$ is the zero element of $R$ ([graded trace on the blocks](#prop:graded-trace-block-sum), part 1), and an additive map sends $0$ to $0$. A sum of values $\mathrm{res}(\mathrm{tr}_{M,\ell}(T_w))$ over all levels therefore keeps only the terms with $\ell \le \ell(K)$. $\square$

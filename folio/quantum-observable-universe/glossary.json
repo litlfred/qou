@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28T22:39:09.370Z",
+  "generated": "2026-12-29T00:13:17.705Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -877,9 +877,9 @@
     },
     {
       "slug": "cemetery-group",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Confinement level and the cemetery group",
+      "chapter": "computation",
+      "chapterTitle": "Computation",
+      "section": "Confinement levels",
       "block": "def:cemetery-group",
       "kind": "definition",
       "lean": "qou:QOU.BraidsAndKnots.CemeteryGroupInduction.Cemetery"
@@ -1246,9 +1246,9 @@
     },
     {
       "slug": "confinement-level",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Confinement level and the cemetery group",
+      "chapter": "computation",
+      "chapterTitle": "Computation",
+      "section": "Confinement levels",
       "block": "def:confinement-level",
       "kind": "definition",
       "lean": "qou:QOU.HeckeTL.BlockEnergyLevel.level"

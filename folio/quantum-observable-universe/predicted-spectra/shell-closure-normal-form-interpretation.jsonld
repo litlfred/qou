@@ -15,7 +15,7 @@
   "title": "Bruhat-symmetric shell filling and the shell-closure permutations",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form",
-    "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction"
+    "papers/quantum-observable-universe/blocks/rem-nuclear-braid-word-normal-form"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form",
   "text": "shell-closure-normal-form-interpretation.md",

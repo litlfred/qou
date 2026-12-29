@@ -1,4 +1,4 @@
-The Gröbner--Shirshov normal form $\mathcal{N}(p, n)$ of a :refterm[nucleus]{#stable-nucleus} built by sequential Hopf linking ([nuclear Gröbner--Shirshov reduction](#prop:nuclear-groebner-reduction)) exhibits a **shell closure signature** for doubly-magic configurations.
+The Gröbner--Shirshov normal form $\mathcal{N}(p, n)$ of a :refterm[nucleus]{#stable-nucleus} built by sequential Hopf linking ([nuclear Gröbner--Shirshov reduction](#rem:nuclear-braid-word-normal-form)) exhibits a **shell closure signature** for doubly-magic configurations.
 
 At the computed $(p, p)$ nuclei, $A = 4$ and $A = 6$, the word-length histogram is a palindrome. It has the mirror symmetry of the Bruhat lattice of $S_{2p}$ under $w \mapsto w_0 w$, where $w_0$ is the longest element, but the support is a proper subset of $S_{2p}$: at $A = 4$ it has $12$ of the $24$ permutations. The palindrome is read here as the algebraic signature of **shell filling**; whether it persists for larger $p$ is open.
 
