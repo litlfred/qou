@@ -104,3 +104,9 @@ loaded ideal ckpt
 ideal pivots 48620
 weight-0 unknowns 6842
 resumed rank 6793 skip 6600
+P8 Delta(D)=D(x)D: True
+monomials 293930
+loaded ideal ckpt
+ideal pivots 48620
+weight-0 unknowns 6842
+resumed rank 6793 skip 6600
