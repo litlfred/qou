@@ -3318,6 +3318,8 @@ import MathlibExt.HiddenCharge
 import MathlibExt.RegularRank
 import MathlibExt.ExactChain
 import MathlibExt.VolumeFormChain
+import MathlibExt.VolumeFormGrowth
+import MathlibExt.NoetherAxioms
 import MathlibExt.GaugeTerminal
 import MathlibExt.FreeComoduleMaps
 import MathlibExt.TensorBialgebra
