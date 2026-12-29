@@ -15,7 +15,7 @@ A W_{-1}(0) = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix},\quad
 $$
 The result is $-2\,S^+(0)$ with $S^+(0) = \begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix}$, the overall factor $-2$ being the normalisation of the extraction in eq.~(59a). The off-diagonal entry, the Stokes constant $\mathfrak{S}(4_1)$ attached to the geometric Borel singularity, is $3$. This is an exact integer computation of four $2\times 2$ products and can be checked by hand.
 
-**Step 2 — transport through the bridge.** The bridge asserts, for every knot $K$, $\mathfrak{S}(K) = \Omega_{\mathrm{DT}}(K)$ (Conjecture 3(d) of \cite{garoufalidis-gu-marino2023peacock}) and $\Omega_{\mathrm{DT}}(K) = \dim \mathcal{H}_{\mathrm{BPS}}(T[K])$, the graded dimension of the BPS Hilbert space of the 3d theory $T[K]$ \cite{gukov-pei-putrov-vafa2017}. Taking $K = 4_1$ and reading the chain from right to left,
+**Step 2 — transport through the bridge.** The bridge asserts, for every knot $K$, $\mathfrak{S}(K) = \Omega_{\mathrm{DT}}(K)$ (Conjecture 3(d) of \cite{garoufalidis-gu-marino2023peacock}) and $\Omega_{\mathrm{DT}}(K) = \dim \mathcal{H}_{\mathrm{BPS}}(T[K])$, the graded dimension of the BPS Hilbert space of the 3d theory $T[K]$ \cite{dimofte-gaiotto-gukov2013} (see \cite[§1.4]{garoufalidis-gu-marino2023peacock}). Taking $K = 4_1$ and reading the chain from right to left,
 $$
 \dim \mathcal{H}_{\mathrm{BPS}}(T[4_1]) = \Omega_{\mathrm{DT}}(4_1) = \mathfrak{S}(4_1) = 3 .
 $$

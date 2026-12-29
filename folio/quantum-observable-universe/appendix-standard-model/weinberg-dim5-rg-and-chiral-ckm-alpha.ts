@@ -4,7 +4,7 @@ export default theorem({
   label: "thm:weinberg-dim5-rg-and-chiral-ckm-alpha",
   lean: {
     ref: "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.weinberg_dim5_rg_and_chiral_quark_ratio_statement",
-    validation: "leanok",
+    validation: "trivial",
   },
   title:
     "Dimension-five Weinberg-operator one-loop $\\mathrm{SU}(2)_L$ and Higgs-leg cancellations, Weinberg--Dashen--Kaplan--Manohar chiral quark-mass ellipse identities, and skew-Cayley $V_{ub}$ holonomy interference",
@@ -37,6 +37,7 @@ export default theorem({
     "strong-cp",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-29", body: "The Lean `weinberg_dim5_rg_and_chiral_quark_ratio_statement` bundles commutative-ring identities (the cleared one-loop coefficient combinations, the Dashen-type mass extractions, the Kaplan–Manohar ellipse factorisations, the skew-Cayley unitarity and determinant identities) with elementary order facts; the renormalisation-group and chiral readings attached to the symbols are not derived. Marked trivial under the owner ruling of 2026-12-22 (RT-3 rank 3, owner card 2026-12-29); bean qou-da6d." },
     {
       kind: "status",
       date: "2026-12-09",

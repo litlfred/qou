@@ -12,10 +12,10 @@
   ],
   "label": "thm:universe-with-given-loop-value",
   "kind": "theorem",
-  "title": "A quantum observable universe with the loop value of any unit",
+  "title": "A universe with a chosen frame and the loop value of any unit",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
-    "papers/quantum-observable-universe/blocks/prop-quantum-observable-universe-exists",
+    "papers/quantum-observable-universe/blocks/prop-weight-model",
     "papers/quantum-observable-universe/blocks/prop-temperley-lieb-comodule-maps",
     "papers/quantum-observable-universe/blocks/thm-crossing-from-loop-value",
     "papers/quantum-observable-universe/blocks/thm-maps-between-strands-basis"
@@ -34,7 +34,7 @@
     "loop-value",
     "fundamental-object"
   ],
-  "leanRef": "qou:QOU.QuantumObservableUniverses.universe_with_given_loop_value_items",
+  "leanRef": "qou:QOU.QuantumObservableUniverses.universe_with_given_loop_value_full",
   "text": "universe-with-given-loop-value.md",
   "leanSource": "universe-with-given-loop-value.lean",
   "provenance": "authored"

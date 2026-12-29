@@ -12,7 +12,7 @@ export default proposition({
     "def:confined-particle",
     "thm:explicit-central-idempotent-cross-checks",
   ],
-  cites: ["wenzl1988"],
+  cites: ["wenzl1988", "morton-2001-skein-murphy"],
   tags: ["confinement", "ilp", "full-twist", "ribbon", "markov-trace", "wedderburn-blocks", "ring-first"],
   authorNotes: [
     { kind: "status", date: "2026-12-23", body: "`QOU.TwistBlockConstraints.twist_block_constraints` has the four items of the statement together." },

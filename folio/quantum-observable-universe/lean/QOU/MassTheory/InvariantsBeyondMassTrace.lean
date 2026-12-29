@@ -589,8 +589,10 @@ section N32
 
 variable {K : Type*} [Field K]
 
-/-- **Named choice N32, the antiparticle readout** (conjecture class, no instance; owner tap
-2026-12-04 21:54Z). `matter` marks the particle words (the corpus words of N5, N9, N26, …).
+/-- **The antiparticle readout** (conjecture class, no instance; owner tap 2026-12-04 21:54Z; named
+choice N32 until the owner card of 2026-12-29). Since then the antiparticle is the dual process, and
+the reading of its mirror picture at `q⁻¹` is a theorem
+(`QOU.StandardModel.AntiparticleDual.massDual_eq_mirror_at_inverse`); this class is kept as a record. `matter` marks the particle words (the corpus words of N5, N9, N26, …).
 The observed mass `mObs` reads a particle word at `q` and its antiparticle (crossing reversal,
 `def:antiparticle`) at `q⁻¹`: crossing reversal is time reversal, and by L10 time reversal on
 the word is `q ↦ q⁻¹` on the value. -/

@@ -19,7 +19,7 @@
     "papers/quantum-observable-universe/blocks/prop-gb-residue-spectral-sum"
   ],
   "cites": [
-    "references/habiro2004",
+    "references/habiro2004cyclotomic",
     "references/jones1987"
   ],
   "text": "habiro-residue-sum-equivalence-proof.md",

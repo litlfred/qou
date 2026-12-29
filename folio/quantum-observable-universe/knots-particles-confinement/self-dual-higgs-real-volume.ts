@@ -8,7 +8,7 @@ export default proposition({
     "witten2011",
     "neumann-reid",
     "nguyen-tran-2021",
-    "koelink-stokman-2003",
+    "stokman2005",
     "kashaev1997",
     "murakami-murakami2001",
     "murakami-murakami-okamoto-takata-yokota2002",

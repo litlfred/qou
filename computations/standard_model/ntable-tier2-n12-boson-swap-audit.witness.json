@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-29T19:40:33.992232+00:00",
-  "commitSha": "5a20ca409e49b35742d02accf2cfb13867d79e29",
+  "computedAt": "2026-12-29T21:05:26.594560+00:00",
+  "commitSha": "7e21aea9234a546aab6af8227a5df6b5a7a4f241",
   "assertions": [
     {
       "name": "bring_subsaturating_even_torus_window_2_4_6_8",
@@ -74,7 +74,7 @@
   "computation": "ntable-tier2-n12-boson-swap-audit",
   "scriptFile": "ntable_tier2_n12_boson_swap_audit_probe.py",
   "scriptHash": "6f66d3f8b53b",
-  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
+  "scriptCommitSha": "1a02858bef2588eb9455e7d165c30d033693b706",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,

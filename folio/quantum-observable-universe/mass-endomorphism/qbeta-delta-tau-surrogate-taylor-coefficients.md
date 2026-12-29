@@ -43,7 +43,7 @@ induced by the canonical borromean $\chi_{(2,1)}$; the grouped ordering gives
 $(-q^{11} + q^{10} - 2q^9 + q^8 + q^6 - q^5 - q^3 + 2q^2 - q + 1)/(4q^5(q^2+q+1))$
 and hence $c_3 = -41/9$, $c_4 = 149/18$, $c_5 = -1729/108$, $c_6 = 111/4$,
 $c_7 = -3665/81$. **Orders 0, 1 and 2 are the same in both frames**, which is
-the load-bearing fact: the classical-point vanishing, the $(q^2-1)$ factor and
+the load-bearing fact: the classical-point vanishing, the factor $(q-1)$ (the factor $q+1$ of the per-block forms cancels in the sum, as $N(-1) = -12$) and
 the first two Taylor data all survive the reordering, and only orders 3 and
 above move.
 

@@ -4,4 +4,4 @@ Let $q \in \mathbb{C}^\times$. Let $f$ be a $q$-local system of rank one: a holo
 2. $f$ has level $n$ exactly when $n$ divides $k$.
 3. Every system of level $n$ has level $m$ exactly when $m$ divides $n$. So the filtration is ordered by divisibility and not by size.
 
-The systems of rank one up to gauge equivalence are the line bundles on the elliptic curve $\mathbb{C}^\times/q^{\mathbb{Z}}$ when $|q| \ne 1$, and the integer $k$ is the degree up to sign \cite{baranovsky-ginzburg1996}. Whether the equivalence of the [$q$-geometric Langlands conjecture](#conj:q-geometric-langlands) respects levels in higher rank is part of that conjecture.
+The systems of rank one up to gauge equivalence are the line bundles on the elliptic curve $\mathbb{C}^\times/q^{\mathbb{Z}}$ when $|q| \ne 1$ \cite[Prop.~1.3]{baranovsky-ginzburg1996}, and the integer $k$ is the degree up to sign. Whether the equivalence of the [$q$-geometric Langlands conjecture](#conj:q-geometric-langlands) respects levels in higher rank is part of that conjecture.

@@ -18,9 +18,9 @@
       "given": "Roland"
     }
   ],
-  "container-title": "Algebraic & Geometric Topology",
-  "volume": "8",
-  "page": "603-624",
+  "container-title": "Acta Mathematica Vietnamica",
+  "volume": "33",
+  "page": "421-431",
   "issued": {
     "date-parts": [
       [
@@ -28,6 +28,6 @@
       ]
     ]
   },
-  "DOI": "10.2140/agt.2008.8.603",
-  "URL": "https://arxiv.org/abs/math/0611181"
+  "URL": "https://arxiv.org/abs/math/0611181",
+  "issue": "3"
 }

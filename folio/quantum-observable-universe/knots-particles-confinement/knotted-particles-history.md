@@ -19,7 +19,9 @@ vortex atoms needed a table of knots, and Tait set out to make one
 \cite{tait1877knots}. With Thomas Kirkman and Charles Little he
 classified knot diagrams up to ten crossings, and in doing so stated
 the conjectures on crossing number, writhe and flypes that bear his
-name. The first of these was proved a century later, in 1987,
+name. In 1918 Mary Haseman carried the tables further, with a census of
+the twelve-crossing knots that equal their mirror image
+\cite{haseman1918}. The first of these conjectures was proved a century later, in 1987,
 independently by Kauffman, Murasugi and Thistlethwaite, with the Jones
 polynomial \cite{jones1985} \cite{kauffman1987} \cite{murasugi1987}
 \cite{thistlethwaite1987}; Menasco and Thistlethwaite proved the
@@ -31,8 +33,9 @@ electron was found inside the atom, and by about 1900 the theory had
 been abandoned; the knot tables remained and became the start of knot
 theory as a branch of mathematics \cite{kragh2002vortexatom}
 \cite{silver2006knotorigins} \cite{przytycki2007knothistory}. The
-link between knots and physics returned in other forms. Moffatt
-identified the helicity of a fluid as a measure of the knottedness of
+link between knots and physics returned in other forms. Moreau proved in
+1961 that the helicity of an ideal fluid is conserved \cite{moreau1961}.
+Moffatt found this independently in 1969 and identified the helicity as a measure of the knottedness of
 its vortex lines \cite{moffatt1969}. Witten obtained the Jones
 polynomial from a quantum field theory \cite{witten1989}. Faddeev and
 Niemi found stable knotted solitons in a classical field theory
@@ -74,7 +77,7 @@ unbroken symmetry $SU(3)_c \times U(1)_{\mathrm{em}}$ \cite{gresnigt2018}.
 Chester, Arsiwalla and Kauffman mapped the twists of the same states
 onto the weight lattice of $SU(3)_c \times U(1)_{\mathrm{em}}$ and the
 crossings onto chirality through the homomorphism
-$B_3 \to PSL(2,\mathbb{Z})$, and observed that the model captures only
+$B_3 \to SL(2,\mathbb{Z})$, and observed that the model captures only
 that unbroken sector \cite{chester-arsiwalla-kauffman-2025}. In these
 programmes the braid acts through a group, and a deformation parameter,
 where one appears, sits beside the braiding rather than in it: in

@@ -38,6 +38,9 @@ compared masses needs the readout of the antiparticle at `q⁻¹` (N32,
 `QOU.MassTheory.InvariantsBeyondMassTrace.AntiparticleReadout`, `antiparticle_mass_eq`), or the
 same clause inside the definition (the qCPT of `MarkovTraceSymmetries.qcpt_law`).
 
+Since the owner card of 2026-12-29 the antiparticle is the dual process and the CP image is its
+mirror picture; the equality of masses is proved in `QOU.StandardModel.AntiparticleDual`.
+
 No numerical value of `q` and no measured value enters. No `sorry`, no new axiom.
 
 Ref: [leitner2026] `def:antiparticle`, `def:antiparticle-mass-readout`, `def:mass-identity`,

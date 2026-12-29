@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.MassTheory.Backing.ExplicitAlphaKH3
+import MathlibContrib.Algebra.Backing.ExplicitAlphaKH3
 
 /-!
 # `QOU.MassTheory.Backing.ExplicitAlphaKH3` (import shim)
 
-This module moved to `MathlibContrib.Algebra.MassTheory.Backing.ExplicitAlphaKH3` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.Backing.ExplicitAlphaKH3` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.MassTheory.Backing.ExplicitAlphaKH3` lines keep working.
 -/

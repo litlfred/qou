@@ -24,7 +24,7 @@
     "papers/quantum-observable-universe/blocks/prop-component-vacuum-sheaf"
   ],
   "foreshadows": [
-    "papers/quantum-observable-universe/blocks/prop-haar-pairing-time"
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-universal-frame"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-comodule-universe"
@@ -40,7 +40,7 @@
     "comodule",
     "haar-state"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.Transmutation.comodule_universe",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.Transmutation.comodule_universe_noether",
   "text": "comodule-universe.md",
   "provenance": "authored"
 }

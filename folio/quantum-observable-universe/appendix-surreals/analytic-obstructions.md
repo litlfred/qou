@@ -8,7 +8,7 @@ obstructions that genuinely bite from those that are only apparent.
 
 **0. An audit, not an axiomatisation**
 
-The shortcut of axiomatising a single integration operator on $\mathbf{No}$ is mathematically closed. Costin, Ehrlich, and Friedman \cite{costin-ehrlich-friedman2015} prove a two-sided result on integration over the surreals:
+The shortcut of axiomatising a single integration operator on $\mathbf{No}$ is not available from the literature. Costin, Ehrlich, and Friedman \cite{costin-ehrlich-friedman2015} prove a two-sided result on integration over the surreals:
 
 - **Positive direction.** A robust algebraic integral exists for
   the class of semi-algebraic, analytic, and
@@ -19,15 +19,14 @@ The shortcut of axiomatising a single integration operator on $\mathbf{No}$ is m
   the standard properties (linearity, FTC, translation
   invariance).
 - **Negative direction.** Set-theoretic obstructions rule out
-  extending the integral to a translation-invariant operator on
-  the full ring $C(\mathbf{No})$ of continuous surreal-valued
-  functions. The order topology on $\mathbf{No}$ is totally
-  disconnected, $C(\mathbf{No})$ contains functions whose
-  "support" violates well-ordering, and no measure on
-  $C(\mathbf{No})$ can simultaneously be translation-invariant,
-  $\sigma$-additive, and non-degenerate.
+  naturally extending many larger families of functions to
+  $\mathbf{No}$, so no integral on the full ring $C(\mathbf{No})$
+  of continuous surreal-valued functions is available. The order
+  topology on $\mathbf{No}$ is totally disconnected, and
+  $C(\mathbf{No})$ contains functions whose "support" violates
+  well-ordering.
 
-No measure on all of $C(\mathbf{No})$ is postulated. That object does not exist. Manufacturing one via a categorical proxy (e.g. asserting the Frobenius pairing $\int_A : A \otimes A \to \mathbf{1}$ at $A = C(\mathbf{No})$) smuggles the obstruction into the axiom. Instead, each genuine use of an analytic structure in this paper is audited to determine whether the use lifts to $\mathbf{No}$ on the CEF-positive side (algebraic / transserial) or requires a custom workaround. The audit follows.
+No measure on all of $C(\mathbf{No})$ is postulated; none is known to exist. Manufacturing one via a categorical proxy (e.g. asserting the Frobenius pairing $\int_A : A \otimes A \to \mathbf{1}$ at $A = C(\mathbf{No})$) smuggles the obstruction into the axiom. Instead, each genuine use of an analytic structure in this paper is audited to determine whether the use lifts to $\mathbf{No}$ on the CEF-positive side (algebraic / transserial) or requires a custom workaround. The audit follows.
 
 **1. Lebesgue measure: one genuine use, no others**
 

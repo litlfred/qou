@@ -14,7 +14,6 @@
   "kind": "theorem",
   "title": "Inner versus outer cellular-automaton decidability, guarded jet fixed points, and graded completeness across accuracy orders",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-game-of-life",
     "papers/quantum-observable-universe/blocks/def-computational-horizon",
     "papers/quantum-observable-universe/blocks/thm-geometry-of-incompleteness",
     "papers/quantum-observable-universe/blocks/prop-incompleteness-implies-horizon",

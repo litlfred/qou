@@ -5,6 +5,6 @@ export default remark({
   title: "Plancherel measure",
   tags: ["glossary", "combinatorics"],
   uses: [],
-  cites: ["vershik-kerov1977"],
+  cites: ["sagan2001"],
   defines: ["plancherel-measure"],
 });

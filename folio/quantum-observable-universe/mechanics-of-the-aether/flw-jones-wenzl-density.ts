@@ -10,7 +10,7 @@ export default proposition({
   },
   tracking: ["qou-flwd"],
   uses: ["prop:toffoli-hadamard-universality"],
-  cites: ["freedman-larsen-wang2002", "freedman2003"],
+  cites: ["freedman-larsen-wang2002", "freedman2003", "freedman-larsen-wang2002-universal"],
   tags: [
     "quantum-universality",
     "root-of-unity",

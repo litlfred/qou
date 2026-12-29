@@ -16,7 +16,6 @@ export default remark({
   cites: [
     "lawvere1963",
     "toen-vaquie2009",
-    "lack2004",
     "pareigis1971",
     "vandaele1998",
     "lyubashenko1995",

@@ -114,6 +114,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/magnetic_moment_definition/magnetic-moment-definition.witness.json", "§3.4a (mu_p/mu_n row, conditional)"),
     ("computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json", "§2, §3.3a, §3.7a, §4"),
     ("computations/probes/beta_error_floor/beta-error-floor.witness.json", "§1b (error floors and what to expect for beta-decay Q)"),
+    ("computations/nuclear/atomic-electron-binding-qbeta-ablation.witness.json", "§1b (electron-binding term in the production beta-decay Q, ablation)"),
     ("computations/pauli-ladder-conditional.witness.json", "§2b, §3.2b, §3.4b (Pauli-ladder rows and production-binding Q_beta row, conditional)"),
     ("computations/probes/composite_beta_error_split/composite-beta-error-split-B_pred_MeV.witness.json", "§2, §3.4b (production-binding beta row)"),
     ("computations/probes/composite_beta_error_split/composite-beta-error-split-B_3d_cas_MeV.witness.json", "§3.4b (SU(4) Casimir column beta row, comparison only)"),
@@ -147,11 +148,11 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json", "§3.3a, §4 (three-stage Left-Right Weinberg running, N_H = 2 only above M_H2 = M_Z (q_0^2-1)^{-k_H}, k_H a free named integer scanned over 1..k_R (owner tap 2026-12-26 22:48Z): one-loop sin^2 theta_W(M_Z) spread 0.22470-0.24427 over the 16 admissible (M_R, M_U) rows at the k_H = 2 display row, selected = none)"),
     ("computations/standard_model/sin2-thetaw-kappa-hat-dgg.witness.json", "§3.3a (MS-bar sin^2 theta_W(M_Z) from on-shell M_W/M_Z + full-SM kappa-hat, DGG 2015; conditional on conj:wz-carrier-fibre-surface-mass)"),
     ("computations/standard_model/strong-cp-su3-audit.witness.json", "§3.3a, §4 (nearest-neighbor skew-Cayley SU(3) Strong-CP theta_bar_tree = 0, |delta theta_bar_loop| = 2.25e-16, conditional)"),
-    ("computations/standard_model/strong-coupling-upward-rg-audit.witness.json", "§3.3a, §4 (upward Lambert-W_-1 QCD running, published arm dressed_pure_q0_thresholds: alpha_s(M_Z) 2L/4L bracket; midpoint = 0.11586 & alpha_s(m_tau) = 0.3149, no measured threshold, selected)"),
+    ("computations/standard_model/strong-coupling-upward-rg-audit.witness.json", "§3.3a, §4 (upward Lambert-W_-1 QCD running, published arm dressed_corpus_quark_thresholds: alpha_s(M_Z) = 0.11824 at 4 loops with the corpus m_c(m_c), m_b(m_b) thresholds & alpha_s(m_tau) = 0.3230, no measured threshold, selected)"),
     ("computations/standard_model/higgs-quartic-plancherel-rg.witness.json", "§3.1a, §4 (spin-1 Plancherel Higgs mass 124.90-125.25 GeV +0.43 sigma 1L midpoint / 125.12 GeV -0.69 sigma 2L H_3, conditional)"),
     ("computations/standard_model/heavy-quark-unification-rg.witness.json", "§3.1a, §4 (Pendleton-Ross 2L GBGS m_t^pole = 172.5135 GeV -0.033% -0.19 sigma & Georgi-Jarlskog m_c = 1.2757 GeV +0.21%, m_b = 4.0966 GeV -2.07%, conditional)"),
     ("computations/standard_model/ckm-full-3gen-jarlskog.witness.json", "§3.4a, §4 (common-2 GeV 3-gen skew-Cayley CKM, one framing (unframed arm) for all four: |V_ub| -3.41 sigma, |V_cb| +0.09 sigma, delta_CKM 64.18 deg, J_CP -1.65 sigma, selected)"),
-    ("computations/standard_model/seesaw-pmns-weinberg-lock.witness.json", "§3.1a, §4 (Weinberg-locked M_R^(k=14) Type-I seesaw +0.80% & Bring-A_4 PMNS theta_13 = 8.48 deg -0.36 sigma, sin^2 theta_12 = 0.2978 -0.85 sigma, conditional)"),
+    ("computations/standard_model/seesaw-pmns-weinberg-lock.witness.json", "§3.1a, §4 (Weinberg-locked M_R^(k=14) Type-I seesaw, excluded: -19 % on the mass with running, +0.80 % without & Bring-A_4 PMNS theta_13 = 8.48 deg -0.36 sigma, sin^2 theta_12 = 0.2978 -0.85 sigma, conditional)"),
     ("computations/standard_model/weinberg-dim5-rg-and-chiral-ckm-alpha.witness.json", "§3.1a, §3.4a, §4 (chiral Kaplan-Manohar m_u/m_d +0.07 sigma / -0.23 sigma, Bring-Z_5 CKM alpha 84.60 deg -0.13 sigma, & 1L dim-5 Weinberg RG, conditional)"),
     ("computations/probes/spin-orbit-magic-shell-and-yukawa-mirror-coulomb-probe.witness.json", "§3.2c, §3.3a, §4 (framing Thomas-Dirac spin-orbit magic shell & single-Yukawa 36+1 mirror Coulomb 2.51% / 2.36% med, conditional)"),
     ("computations/nuclear/nilsson-oddodd-qbeta-and-translead-qalpha.witness.json", "§3.2c, §3.4b, §3.5b, §4 (Nilsson quadrupole deformation, Gallagher-Moszkowski odd-odd pairing 11.32% med Q_beta, & trans-lead 210Po Q_alpha cliff closure, conditional)"),
@@ -234,7 +235,8 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/electroweak-vev-custodial-closure.witness.json", "§3.4a, §4 (zero-fit custodial SU(2)_R sigma = -1 Bring-Schwinger electroweak VEV v_weak = 246.219644 GeV -29.22 ppb / -0.114 sigma, 78.51x collapse vs sigma = +1, selected = none, conditional)"),
     ("computations/standard_model/electroweak-f1-f4-f5-custodial-bridge.witness.json", "§3.1a, §3.3a, §4 (zero-fit custodial SU(2)_L x SU(2)_R bidoublet bridge: 1-loop Bring-Goldstone m_H = 125.1930 GeV -0.064 sigma / 42.3x collapse & F5 period-5 bosonic partition p31 sin^2 theta_W = 0.231117, selected = none, conditional)"),
     ("computations/standard_model/few-nucleon-pion-mec-and-f20.witness.json", "§3.4a, §4 (zero-fit few-nucleon pion MEC magnetic moments mu_d 0.8550 -0.29%, mu_3H 2.9778 -0.038%, mu_3He -2.1324 -0.22%, Coleman-Glashow +0.511 +4.54%, & F20 bracket narrowed 3.28x -> 1.14x, selected = none, conditional)"),
-    ("computations/standard_model/bring-curve-pmns-closure.witness.json", "§3.1a, §4 (zero-fit Bring-curve A_4 3x3 skew-Cayley PMNS F10 with all 3 angles < 1 sigma & F3 neutrino mass-ratio Delta m^2_21/Delta m^2_31 = 0.02991 +0.13 sigma, zero N40 / external masses, selected = none, conditional)"),
+    ("computations/standard_model/bring-curve-pmns-closure.witness.json", "§3.1a, §4 (zero-fit Bring-curve A_4 3x3 skew-Cayley PMNS F10 with all 3 angles < 1 sigma & F3 neutrino mass-ratio Delta m^2_21/Delta m^2_31 = 0.02991 +0.13 sigma vs NuFIT 6.0, zero N40 / external masses, F10 branch selected by the reactor angle)"),
+    ("computations/standard_model/neutrino-juno-comparison.witness.json", "§4 (seesaw scale, F3 ratio and F10 solar angle against JUNO 2026, comparison only)"),
     ("computations/standard_model/neutron-lifetime-pathway-a-closure.witness.json", "§3.4a, §4 (zero-fit unified free-neutron lifetime tau_n = 878.26 s -0.0158% / -0.28 sigma vs PDG bottle & Pathway A1 phase-space closure f_sym = 1.69197, 579x collapse vs single-scale R2, selected = none, conditional)"),
     ("computations/nuclear/wave2-cm-recoil-bohr-wheeler-2548-binding.witness.json", "§3.1b, §3.2c, §3.4b, §3.5b, §4 (zero-fit Wave-2 HO CM recoil + deformed Nilsson AM-GM + Bohr-Wheeler Coulomb + 2-body Casimir 2,542/2,548 binding 0.1145% med / 9.87 ppm rest-mass, bare two-mass 1,009 Q_beta 13.28% & 1,051 Q_alpha 14.73%, S_2n 3.24%, S_2p 5.62%, 37-mirror Coulomb 3.73% & 0.0 strong mirror, selected = none, conditional)"),
     ("computations/nuclear/superheavy-magic-and-charge-radii.witness.json", "§3.2c, §3.3a, §4 (zero-fit continuum 2pi-diffuseness nuclear charge radii 0.628% med across 15 Angeli-Marinova benchmarks, 48Ca neutron skin +0.29 sigma CREX, 208Pb -1.26 sigma PREX-2, & superheavy 45-subshell Z=126/N=184 island with universal Z=120 exclusion, selected = none, conditional)"),
@@ -270,7 +272,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/gr-precision-pulsar-and-n28-bounds-bridge.witness.json", "§3.3a, §4 (zero-fit precision PPN GR Mercury perihelion, solar deflection, Hulse-Taylor P_dot, GW150914 area ratio, & N28 quantum-gravity horizon suppression >70 orders below Cassini, selected = none, conditional)"),
     ("computations/standard_model/tritium-and-mirror-beta-gt-bridge.witness.json", "§3.4a, §4 (Hall-Post D-state + Delta(1232) pion-MEC tritium T_1/2 with AME-Q_beta phase space (F25/F30 External input), +0.204% with >100,000x collapse vs R2 & 6-member T=1/2 mirror beta GT tower, selected = none, conditional)"),
     ("computations/nuclear/giant-resonances-and-dipole-polarizability.witness.json", "§3.2c, §4 (zero-fit nuclear electric dipole polarizabilities alpha_D 1.97% med with 48Ca -0.02 sigma, 68Ni -0.01 sigma, 120Sn -0.01 sigma, 208Pb -0.41 sigma & ISGMR breathing mode 3.37% med, selected = none, conditional)"),
-    ("computations/standard_model/double-beta-phase-space-bridge.witness.json", "§3.4a, §4 (zero-fit 115-dps flint.acb Dirac-Coulomb 2nu-beta-beta phase-space factors matching Doi-Kotani-Takasugi to 0.20%-0.83% across all 5 flagship isotopes, selected = none, conditional)"),
+    ("computations/standard_model/double-beta-phase-space-bridge.witness.json", "§3.4a, §4 (zero-fit 115-dps flint.acb Dirac-Coulomb 2nu-beta-beta phase-space factors within 0.20%-0.83% of the 1985 Doi-Kotani-Takasugi values and 10%-25% above Kotila-Iachello 2012 for 5 isotopes, conditional)"),
     ("computations/nuclear/wave3-quadrupole-be2-rotational.witness.json", "§3.2c, §4 (zero-fit nuclear quadrupole deformations beta_2 7.04% med, B(E2) 13.82% med, Migdal E(2_1+) 15.69% / 4.45% mid-shell RE, Grodzins product 4.91% med, 6/6 doubly-magic exact spherical, 14/14 prolate, selected = none, conditional)"),
     ("computations/standard_model/neutrino-scattering-cevns-and-ibd-bridge.witness.json", "§3.3a, §4 (zero-fit neutrino-electron CHARM-II scattering <0.7 sigma, CEvNS weak charge window 1/8 < sin^2 theta_W < 1/4, & inverse beta decay IBD -0.034%, selected = none, conditional)"),
     ("computations/standard_model/heavy-meson-leptonic-hqet-bridge.witness.json", "§3.4a, §4 (zero-fit heavy-meson HQET leptonic ratio R_{tau/mu}(D_s+) +0.17 sigma & zero-quadrature R(D) -1.97% / R(D*) -2.64%, selected = none, conditional)"),
@@ -1029,9 +1031,15 @@ def _e(x: Any, sig: int = 2) -> str:
     return _fmt_sci(_m(x), sig)
 
 
-def _error_floor_block(ef: dict[str, Any]) -> str:
+def _error_floor_block(ef: dict[str, Any], prod_arm: dict[str, Any]) -> str:
     """Section 1b: what accuracy to expect, from the beta-error-floor witness."""
     b = ef["bands"]
+    _aw = json.loads((REPO_ROOT / "computations/nuclear/atomic-electron-binding-qbeta-ablation.witness.json").read_text(encoding="utf-8"))["data"]
+    _k = "qbeta_1009_two_mass_subtraction_median_pct"
+    _ael = {
+        "off_minus_tfsd": {"tfsd": _m(_aw["arms"]["tfsd"][_k]), "off": _m(_aw["arms"]["off"][_k])},
+        "lpt_minus_tfsd": _m(_aw["median_deltas_percentage_points"][_k]["lpt_minus_tfsd_pp"]),
+    }
     fn = b["A=1 free n"]
     names = ["2-16", "17-56", "57-150", ">=151"]
     lab = {"2-16": "Very low-$A$ ($2\\text{--}16$)", "17-56": "Low/mid-$A$ ($17\\text{--}56$)",
@@ -1060,9 +1068,9 @@ A derived formula cannot be shown more accurate than the data it is compared wit
 | Free-neutron $Q_{{\beta^-}}$ ($782.347\;\mathrm{{keV}}$) | `{_e(fn['F1'], 3)}` (`{_g(_m(fn['F1'])*TEN_6, 3)} ppm`) | AME2020 uncertainty $0.0004\;\mathrm{{keV}}$ | the model's `+177 ppm` and `-486 ppm` cells are about `350` and `950` times this floor |
 | Nuclear $\beta^-$ $Q$ values, by mass band | table below | AME2020 uncertainty of $Q$, amplified binding errors | table below |
 
-**Nuclear $\beta^-$ decay, by mass band** (`{al['N']:,}` measured transitions with $Q > 10\;\mathrm{{keV}}$, exact fractions from AME2020). "Floor" is the median AME relative uncertainty of $Q$ (16th to 84th percentile in brackets): a model that is exactly right would still scatter about this much against the table. "Binding accuracy needed" is the relative accuracy of $B$ itself that a `1%` $Q$ requires, $1\% \cdot Q/B$. "Model error today" is the median $|\Delta Q|/Q$ of the production binding with the measured $Q_n$ (so only binding enters), with the number of transitions.
+**Nuclear $\beta^-$ decay, by mass band** (`{al['N']:,}` measured transitions with $Q > 10\;\mathrm{{keV}}$, exact fractions from AME2020). "Floor" is the median AME relative uncertainty of $Q$ (16th to 84th percentile in brackets): a model that is exactly right would still scatter about this much against the table. "Binding accuracy needed" is the relative accuracy of $B$ itself that a `1%` $Q$ requires, $1\% \cdot Q/B$. "Model error today (tetrahedral arm)" is the median $|\Delta Q|/Q$ of the zero-fit tetrahedral binding (mass table `B_pred_MeV`, Table 3.2b) with the measured $Q_n$ (so only binding enters), with the number of transitions. It is not the production arm: the production arm `arm_4` (Table 3.4b) gives a whole-table median of `{_fmt_fixed(_m(prod_arm['qbeta_1009_two_mass_subtraction_median_pct']), 2)}%` on `1,009` transitions by two-mass subtraction (`{_fmt_fixed(_m(prod_arm['qbeta_1009_canonical_median_pct']), 2)}%` on the canonical route), and its witness records no split by mass band.
 
-| Mass band | $N$ | Amplification $B/Q$ (median) | Floor: AME resolution of $Q$ | Transitions resolved to `< 1%` | Floor from $q_0$ ($s = {ef['S_q0_assumed']}$) | Binding accuracy needed for `1%` in $Q$ | Model error today |
+| Mass band | $N$ | Amplification $B/Q$ (median) | Floor: AME resolution of $Q$ | Transitions resolved to `< 1%` | Floor from $q_0$ ($s = {ef['S_q0_assumed']}$) | Binding accuracy needed for `1%` in $Q$ | Model error today (tetrahedral arm) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 {chr(10).join(rows)}
 
@@ -1070,8 +1078,8 @@ A derived formula cannot be shown more accurate than the data it is compared wit
 
 1. **Theory-limited spread of the beta-decay table: about `{_g(_m(al['F1_med'])*HUNDRED, 2)}%` median, and `{_ipct(al['F1_below_1pct'])}%` of transitions can be tested to better than `1%`.** If every derived $Q$ were exactly right, the median scatter against AME2020 would be this, rising from `{_g(_m(b['2-16']['F1_med'])*HUNDRED, 2)}%` for light nuclei to `{_g(_m(b['>=151']['F1_med'])*HUNDRED, 2)}%` for the heaviest bands, whose $Q$ values are measured least well.
 2. **The calibration inputs are not the limit.** The $q_0$ floor is $10^{{5}}$ to $10^{{7}}$ times smaller than the experimental floor in every band, and the $m_e$ floor cancels in $Q$. The beta-decay error the framework shows today is therefore model error, not calibration error: the share of the squared error that is irreducible is below `1e-5` in every band.
-3. **The price of the amplification is binding accuracy.** To reach the floor a derivation must get $B$ right to `{_g(_m(b['57-150']['req_binding_for_1pct_med'])*HUNDRED, 1)}%` (high-$A$ median) or better, against a present binding error of about `16%` (mass-table binding, Table 3.2b). Each factor of ten in $B/Q$ costs a factor of ten in required binding accuracy, so heavier bands are harder, not easier.
-4. **One modelling choice sits near the floor.** $Q$ is a difference of atomic masses, so the change in electron binding energy between parent and daughter enters at about $34.3\,Z^{{1.39}}\;\mathrm{{eV}}$ (Thomas–Fermi estimate, comparison context only): median `{_g(_m(b['57-150']['F3_e_binding_med'])*HUNDRED, 2)}%` of $Q$ at high $A$ and `{_g(_m(b['>=151']['F3_e_binding_med'])*HUNDRED, 2)}%` at very high $A$. A model of nuclear masses that omits it cannot beat that level; it is a modelling term that can be added, not an irreducible floor.
+3. **The price of the amplification is binding accuracy.** To reach the floor a derivation must get $B$ right to `{_g(_m(b['57-150']['req_binding_for_1pct_med'])*HUNDRED, 1)}%` (high-$A$ median) or better, against a present median binding error of `{_fmt_fixed(_m(prod_arm['binding_2548_median_pct']), 3)}%` on the production arm, which uses constants the paper lists as selected or fitted, and a mean of about `16%` on the zero-fit tetrahedral arm (Table 3.2b). Each factor of ten in $B/Q$ costs a factor of ten in required binding accuracy, so heavier bands are harder, not easier.
+4. **One modelling choice sits near the floor.** $Q$ is a difference of atomic masses, so the change in electron binding energy between parent and daughter enters at about $34.3\,Z^{{1.39}}\;\mathrm{{eV}}$ (Thomas–Fermi estimate, comparison context only): median `{_g(_m(b['57-150']['F3_e_binding_med'])*HUNDRED, 2)}%` of $Q$ at high $A$ and `{_g(_m(b['>=151']['F3_e_binding_med'])*HUNDRED, 2)}%` at very high $A$. A model of nuclear masses that omits it cannot beat that level; it is a modelling term that can be added, not an irreducible floor. The production $\beta^-$ row already adds it (Thomas–Fermi–Scott–Dirac–Schwinger total electron binding on the model Hartree energy $m_e\alpha^2$): removing it raises that row's median from `{_g(_ael['off_minus_tfsd']['tfsd'], 4)}%` to `{_g(_ael['off_minus_tfsd']['off'], 4)}%`, and replacing it with the AME formula of Lunney, Pearson and Thibault (an empirical fit, comparison only) moves it by `{_g(_ael['lpt_minus_tfsd'], 2)}` percentage points ([witness](computations/nuclear/atomic-electron-binding-qbeta-ablation.witness.json)). The term is real but small against today's `{_g(_ael['off_minus_tfsd']['tfsd'], 3)}%` model error.
 
 *Method and limits.* Witness: [`computations/probes/beta_error_floor/beta-error-floor.witness.json`](computations/probes/beta_error_floor/beta-error-floor.witness.json), preregistration beside it. The $q_0$ sensitivity bound $s$ is an assumption (not derived), stated in the table. The calibration era used is CODATA 2022 for $m_e$ and $m_p/m_e$ and AME2020 for the comparison values; a later evaluation lowers the floors above, the amplification factors do not change. The "Model error today" column uses the measured free-neutron $Q_n$ to isolate the binding part, so it differs from the composite rows of Table 3.4b, which use the model's own $Q_n$.
 """
@@ -1414,6 +1422,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     ewvc = loaded["computations/standard_model/electroweak-vev-custodial-closure.witness.json"]["data"]
     ewf145 = loaded["computations/standard_model/electroweak-f1-f4-f5-custodial-bridge.witness.json"]["data"]
     fnm20 = loaded["computations/standard_model/few-nucleon-pion-mec-and-f20.witness.json"]["data"]
+    njun = loaded["computations/standard_model/neutrino-juno-comparison.witness.json"]["data"]
     bcpm = loaded["computations/standard_model/bring-curve-pmns-closure.witness.json"]["data"]
     ntpc = loaded["computations/standard_model/neutron-lifetime-pathway-a-closure.witness.json"]["data"]
     w2cb = loaded["computations/nuclear/wave2-cm-recoil-bohr-wheeler-2548-binding.witness.json"]["data"]
@@ -1471,6 +1480,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     trmb = loaded["computations/standard_model/tritium-and-mirror-beta-gt-bridge.witness.json"]["data"]
     grdp = loaded["computations/nuclear/giant-resonances-and-dipole-polarizability.witness.json"]["data"]
     dbps = loaded["computations/standard_model/double-beta-phase-space-bridge.witness.json"]["data"]
+    ki_iso = ["76Ge", "82Se", "100Mo", "130Te", "136Xe"]
+    ki_ex = [(_m(dbps["flagship_five_isotopes"][k]["dirac_coulomb_point_charge"]["ratio_G_Dirac_over_KI2012_finite_size_screening"]) - 1) * HUNDRED for k in ki_iso]
+    ki_cells = ", ".join(f"`{_fmt_fixed(x, 1, signed=True)}%` ({k})" for k, x in zip(ki_iso, ki_ex))
     w3qb = loaded["computations/nuclear/wave3-quadrupole-be2-rotational.witness.json"]["data"]
     nsci = loaded["computations/standard_model/neutrino-scattering-cevns-and-ibd-bridge.witness.json"]["data"]
     hmhq = loaded["computations/standard_model/heavy-meson-leptonic-hqet-bridge.witness.json"]["data"]
@@ -2048,7 +2060,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     od, od_p = od_w["variants"]["V5_one_density_site_sum"], od_w["variants"]["Vf_production"]
     od_b = od["binding_production_row_signed_mean_pct_by_band"]
     binding_3d_band_rows.append(
-        f"| One density: Coulomb (site sum), shell term and Pauli ladder all read the FCC core folded with the Yukawa range $\\bar\\lambda_\\pi/2$ (all $A \\ge 2$; production strong part; production (ball Coulomb, $c = q_0^2$) on the same set `{_fmt_fixed(_m(od_p['binding_production_row_mean_abs_pct']), 2)}%`; mirror pairs `{_fmt_fixed(_m(od['mirror_median_abs_pct']), 2)}%` against `{_fmt_fixed(_m(od_p['mirror_median_abs_pct']), 2)}%`) | `{int(od_w['sets']['binding'])}` | — | — | "
+        f"| One density: Coulomb (site sum), shell term and Pauli ladder all read the FCC core folded with the Yukawa range $\\bar\\lambda_\\pi/2$ (all $A \\ge 2$; production strong part; production (FCC site-sum Coulomb for $A \\ge 5$, ball below, since 2026-12-07) on the same set `{_fmt_fixed(_m(od_p['binding_production_row_mean_abs_pct']), 2)}%`; mirror pairs `{_fmt_fixed(_m(od['mirror_median_abs_pct']), 2)}%` against `{_fmt_fixed(_m(od_p['mirror_median_abs_pct']), 2)}%`) | `{int(od_w['sets']['binding'])}` | — | — | "
         f"`{_fmt_fixed(_m(od['binding_production_row_mean_abs_pct']), 2)}%` / `{_fmt_fixed(_m(od['binding_production_row_median_abs_pct']), 2)}%` "
         f"(signed `{_fmt_fixed(_m(od_b['A_2_to_16']), 1, signed=True)}%` $A \\le 16$, `{_fmt_fixed(_m(od_b['A_151_plus']), 1, signed=True)}%` $A > 150$; "
         f"the production strong part is short by about $0.4\\,E_C$, which the three-coefficient row hides; comparison column, production unchanged) | "
@@ -2872,6 +2884,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     dm31_exp = mp.sqrt(_m(spwl["comparison_boundary_inputs"]["nufit60_dm31_sq_no_ev2"]))
     dm31_unc = _m(spwl["comparison_boundary_inputs"]["nufit60_dm31_sq_no_unc_ev2"]) / (mpf(2) * dm31_exp)
     dm31_pull = (dm31_sqrt - dm31_exp) / dm31_unc
+    nj_run = njun["scale"]["with_running"]["sqrt_dm31_eV"]
+    nj_unrun = njun["scale"]["without_running"]["sqrt_dm31_eV"]
+    nj_dm31 = _m(njun["juno"]["sqrt_dm31_eV"]["value"])
+    nj_dm31_unc = _m(njun["juno"]["sqrt_dm31_eV"]["err_low"])
+    nj_f3 = njun["ratio_f3"]["k_minus_1_markov_normalised"]
     npa_obs = npa["pathway_A1_certified_observables"]
     npa_dm = _m(npa_obs["dm_np_pred_MeV"])
     npa_dm_rel = _m(npa_obs["dm_np_rel_pct"]) / HUNDRED
@@ -3510,31 +3527,31 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"agreement {_ag(None, _m(zpas['zpole_arms_85dps']['Arm2_QOU_DGG_GambinoSirlin']['sin2_eff_l_pull_world_sigma']))} |"
         ),
         (
-            f"| Weinberg-locked Type-I seesaw $\\sqrt{{\\Delta m_{{31}}^2}}$ & Bring-$A_4$ PMNS | `{_fmt_fixed(dm31_sqrt, 5)} eV` | "
-            f"`{_fmt_fixed(dm31_exp, 5)} ± {_fmt_fixed(dm31_unc, 5)} eV` | "
-            f"`—` | `{_fmt_rel_human(dm31_rel)}` | `{_fmt_ppq(dm31_rel)}` | "
-            f"`{_fmt_fixed(dm31_pull, 2, signed=True)}σ` | No | "
-            f"**[Selected]({gl_rel})** (the seesaw and mixing arms shown are chosen in this table from five each); stated as conditional on [`ident:bring-a4-seesaw-pmns-weinberg-lock`](folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-conjecture.md): "
+            f"| Weinberg-locked Type-I seesaw $\\sqrt{{\\Delta m_{{31}}^2}}$ (Standard Model running included) & Bring-$A_4$ PMNS | `{_fmt_fixed(_m(nj_run['predicted']), 5)} eV` | "
+            f"`{_fmt_fixed(nj_dm31, 5)} ± {_fmt_fixed(nj_dm31_unc, 5)} eV` (JUNO 2026) | "
+            f"`—` | `{_fmt_rel_human(_m(nj_run['rel_pct']) / HUNDRED)}` | `{_fmt_ppq(_m(nj_run['rel_pct']) / HUNDRED)}` | "
+            f"`{_fmt_fixed(_m(nj_run['pull_sigma']), 1, signed=True)}σ` | No | "
+            f"**[Selected]({gl_rel})** (the seesaw exponent 14 is a fit (F2) and the mixing arm is chosen in this table from five; **the scale is excluded**. Without running it gives `{_fmt_fixed(dm31_sqrt, 5)} eV`, `{_fmt_fixed(_m(nj_unrun['pull_sigma']), 2, signed=True)}σ` against JUNO and `{_fmt_fixed(dm31_pull, 2, signed=True)}σ` against NuFIT 6.0, and its $\\Delta m_{{21}}^2$ is then `{_fmt_fixed(_m(njun['scale']['without_running']['dm21_sq_eV2_k_0']['pull_sigma']), 2, signed=True)}σ` against JUNO); stated as conditional on [`ident:bring-a4-seesaw-pmns-weinberg-lock`](folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-conjecture.md); values without running: "
             f"Weinberg-locked $M_R^{{(k=14)}}(q_0) = 6.936\\times 10^{{10}}\\;\\mathrm{{GeV}}$ (`0` free $M_R$), $\\Delta m_{{21}}^2/\\Delta m_{{31}}^2 = {_fmt_fixed(_m(ss_s1['dm21_over_dm31_ratio_85dps']), 5)}$ "
             f"(`{_fmt_fixed(_m(ss_s1['dm21_over_dm31_rel_pct_vs_nufit60']), 2, signed=True)}%`), $\\sum m_\\nu = {_fmt_fixed(_m(ss_s1['sum_m_nu_eV_85dps']), 4)}\\;\\mathrm{{eV}} < 0.12\\;\\mathrm{{eV}}$; "
             f"Bring-$A_4$ PMNS $\\theta_{{13}} = {_fmt_fixed(_m(pm_c3['theta13_PMNS_deg_85dps']), 4)}°$ (**`{_fmt_fixed(_m(pm_c3['theta13_pull_sigma_vs_pdg2024']), 2, signed=True)}σ`**, "
             f"`{_fmt_fixed(_m(pm_c4['theta13_PMNS_deg_85dps']), 4)}°` `{_fmt_fixed(_m(pm_c4['theta13_pull_sigma_vs_pdg2024']), 2, signed=True)}σ` skein arm), "
             f"$\\sin^2\\theta_{{12}} = {_fmt_fixed(_m(pm_c3['sin2_theta12_bring_z5_2pi5_85dps']), 4)}$ (**`{_fmt_fixed(_m(pm_c3['sin2_theta12_bring_z5_pull_sigma_vs_nufit60']), 2, signed=True)}σ`** vs NuFIT 6.0), "
-            f"$\\theta_{{23}} = {_fmt_fixed(_m(pm_c3['theta23_lower_octant_deg_85dps']), 2)}°$; agreement {_ag(None, dm31_pull)} |"
+            f"$\\theta_{{23}} = {_fmt_fixed(_m(pm_c3['theta23_lower_octant_deg_85dps']), 2)}°$; agreement {_ag(None, _m(nj_run['pull_sigma']))} |"
         ),
         (
             f"| Bring-curve $A_4$ $3\\times 3$ skew-Cayley PMNS (`F10`) & neutrino mass ratio $\\Delta m_{{21}}^2/\\Delta m_{{31}}^2$ (`F3`) | `{_fmt_fixed(_m(bcpm['f3_neutrino_mass_ratio_bracket']['arms'][0]['dm21_sq_over_dm31_sq_85dps']), 5)}` | "
-            f"`{_fmt_fixed(_m(bcpm['f3_neutrino_mass_ratio_bracket']['arms'][0]['vs_nufit60_ic24']['target']), 5)} ± {_fmt_fixed(_m(bcpm['f3_neutrino_mass_ratio_bracket']['arms'][0]['vs_nufit60_ic24']['unc']), 5)}` | "
-            f"`—` | **`{_fmt_rel_human(_m(bcpm['f3_neutrino_mass_ratio_bracket']['arms'][0]['vs_nufit60_ic24']['rel_err_pct']) / HUNDRED)}`** | `{_fmt_ppq(_m(bcpm['f3_neutrino_mass_ratio_bracket']['arms'][0]['vs_nufit60_ic24']['rel_err_pct']) / HUNDRED)}` | "
-            f"**`{_fmt_fixed(_m(bcpm['f3_neutrino_mass_ratio_bracket']['arms'][0]['vs_nufit60_ic24']['z_score_sigma']), 2, signed=True)}σ`** | No | "
-            f"**[Conditional]({gl_rel})** (`0` fitted parameters, `0` external masses, `uses_N40 = false`, `selected = none`, `QOU.StandardModel.BringCurvePMNSClosure`, [witness](computations/standard_model/bring-curve-pmns-closure.witness.json)): "
-            f"`F3` Markov-normalized $m_{{\\nu_2}}/m_{{\\nu_3}} = 16h_0^2/[2]^2 = {_fmt_fixed(_m(bcpm['f3_neutrino_mass_ratio_bracket']['arms'][0]['m_nu2_over_m_nu3_85dps']), 5)}$ (`+0.13σ`); "
+            f"`{_fmt_fixed(_m(njun['juno']['ratio']['value']), 5)} ± {_fmt_fixed(_m(njun['juno']['ratio']['err_up']), 5)}` (JUNO 2026) | "
+            f"`—` | **`{_fmt_rel_human(_m(nj_f3['rel_pct']) / HUNDRED)}`** | `{_fmt_ppq(_m(nj_f3['rel_pct']) / HUNDRED)}` | "
+            f"**`{_fmt_fixed(_m(nj_f3['pull_sigma']), 2, signed=True)}σ`** | No | "
+            f"**[Selected]({gl_rel})** (`F3`: the rule that picks $k = -1$ was adopted after three candidates were compared with data; the other two are at `{_fmt_fixed(_m(njun['ratio_f3']['k_0_classical_16h4']['pull_sigma']), 2, signed=True)}σ` and `{_fmt_fixed(_m(njun['ratio_f3']['k_plus_1_unnormalised']['pull_sigma']), 2, signed=True)}σ`. `F10`: the two branches were kept by matching the reactor angle. `0` external masses, `uses_N40 = false`, `QOU.StandardModel.BringCurvePMNSClosure`, [witness](computations/standard_model/bring-curve-pmns-closure.witness.json), [JUNO comparison](computations/standard_model/neutrino-juno-comparison.witness.json); the JUNO ratio is formed from its two splittings with the correlation ignored): "
+            f"`F3` Markov-normalized $m_{{\\nu_2}}/m_{{\\nu_3}} = 16h_0^2/[2]^2 = {_fmt_fixed(_m(bcpm['f3_neutrino_mass_ratio_bracket']['arms'][0]['m_nu2_over_m_nu3_85dps']), 5)}$ (`{_fmt_fixed(_m(bcpm['f3_neutrino_mass_ratio_bracket']['arms'][0]['vs_nufit60_ic24']['z_score_sigma']), 2, signed=True)}σ` vs NuFIT 6.0); "
             f"`F10` Arm A upper-octant Bring-$C_5$ places all 3 PMNS angles within `1σ`: "
             f"$\\theta_{{13}} = {_fmt_fixed(_m(bcpm['f10_pmns3_candidate_arms']['arms'][0]['pmns_observables_85dps']['theta13_deg']), 2)}°$ (**`{_fmt_fixed(_m(bcpm['f10_pmns3_candidate_arms']['arms'][0]['comparisons']['theta13_deg_vs_pdg2024']['z_score_sigma']), 2, signed=True)}σ`** PDG / **`{_fmt_fixed(_m(bcpm['f10_pmns3_candidate_arms']['arms'][0]['comparisons']['sin2_theta13_vs_nufit60_ic19']['z_score_sigma']), 2, signed=True)}σ`** IC19), "
-            f"$\\sin^2\\theta_{{12}} = {_fmt_fixed(_m(bcpm['f10_pmns3_candidate_arms']['arms'][0]['pmns_observables_85dps']['sin2_theta12']), 4)}$ (**`{_fmt_fixed(_m(bcpm['f10_pmns3_candidate_arms']['arms'][0]['comparisons']['sin2_theta12_vs_nufit60']['z_score_sigma']), 2, signed=True)}σ`**), "
+            f"$\\sin^2\\theta_{{12}} = {_fmt_fixed(_m(bcpm['f10_pmns3_candidate_arms']['arms'][0]['pmns_observables_85dps']['sin2_theta12']), 4)}$ (**`{_fmt_fixed(_m(bcpm['f10_pmns3_candidate_arms']['arms'][0]['comparisons']['sin2_theta12_vs_nufit60']['z_score_sigma']), 2, signed=True)}σ`** NuFIT 6.0 / **`{_fmt_fixed(_m(njun['sin2_theta12']['f10_branch_A']['pull_sigma']), 2, signed=True)}σ`** JUNO), "
             f"$\\sin^2\\theta_{{23}} = {_fmt_fixed(_m(bcpm['f10_pmns3_candidate_arms']['arms'][0]['pmns_observables_85dps']['sin2_theta23']), 4)}$ (**`{_fmt_fixed(_m(bcpm['f10_pmns3_candidate_arms']['arms'][0]['comparisons']['sin2_theta23_vs_nufit60_ic24_upper']['z_score_sigma']), 2, signed=True)}σ`** IC24 / **`{_fmt_fixed(_m(bcpm['f10_pmns3_candidate_arms']['arms'][0]['comparisons']['sin2_theta23_vs_pdg2024']['z_score_sigma']), 2, signed=True)}σ`** PDG), "
             f"$\\delta_{{\\mathrm{{CP}}}} = {_fmt_fixed(_m(bcpm['f10_pmns3_candidate_arms']['arms'][0]['pmns_observables_85dps']['delta_CP_deg']), 2)}°$, $J_{{\\mathrm{{CP}}}}^{{\\mathrm{{PMNS}}}} = {_fmt_fixed(_m(bcpm['f10_pmns3_candidate_arms']['arms'][0]['pmns_observables_85dps']['J_CP_PMNS']), 5)}$; "
-            f"agreement {_ag(None, _m(bcpm['f3_neutrino_mass_ratio_bracket']['arms'][0]['vs_nufit60_ic24']['z_score_sigma']))} |"
+            f"agreement {_ag(None, _m(nj_f3['pull_sigma']))} |"
         ),
         (
             f"| Chiral light-quark ratio $m_u / m_d$ (Weinberg–Dashen–Kaplan–Manohar) | `{_fmt_fixed(_m(wd5c['chiral_weinberg_kaplan_manohar_arms']['arms'][2]['mu_over_md']), 5)}` | "
@@ -4010,14 +4027,25 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     _uem = _m(w2st_cal["inv_alpha_EM_MZ_qou_internal_85dps"])
     _q0w = _m(w2st_cal["q0_proton_85dps"])
     _rung = mp.log(1 / (_q0w ** 2 - 1)) / (2 * mp.pi)
-    _as_mid_bt = _m(scur["published_arm"]["flow"]["perturbative_2loop_4loop_bracket_midpoint_at_MZ"]["alpha_s_MZ"])
+    _as_mid_bt = _m(scur["published_arm"]["published_alpha_s_MZ"]["alpha_s_MZ"])
     s2w_btest_k14 = mpf(1) / 4 + (1 / _as_mid_bt - 5 * 14 * _rung) / (3 * _uem)
     s2w_btest_rung = -5 * _rung / (3 * _uem)
     s2w_2st_exp = _m(w2st["comparison_boundary_inputs"]["pdg2024_sin2_msbar_mz"])
     s2w_2st_unc = _m(w2st["comparison_boundary_inputs"]["pdg2024_sin2_msbar_mz_unc"])
-    # Owner card 2026-12-25 17:27Z ("One structural arm each"): the row publishes the one arm with no
-    # measured input, `dressed_pure_q0_thresholds` (dressed Lambda_MSbar^(3) anchor, pure-q_0 thresholds).
+    # Owner, 2026-12-29 ("go" on the alpha_s card, option 1 "Corpus thresholds, 4 loops"): the row
+    # publishes the 4-loop run of the arm `dressed_corpus_quark_thresholds` (dressed Lambda_MSbar^(3)
+    # anchor, charm and bottom thresholds at the corpus's own m_c(m_c), m_b(m_b)); it replaces the
+    # 2L-4L bracket of the pure-q_0-threshold arm (owner cards 2026-12-25 and 2026-12-26).
     sc_dr = scur["published_arm"]["flow"]
+    as_pub = _m(scur["published_arm"]["published_alpha_s_MZ"]["alpha_s_MZ"])
+    as_pub_rel = _m(scur["published_arm"]["published_alpha_s_MZ"]["rel_err_pct_vs_pdg"]) / HUNDRED
+    as_pub_pull = _m(scur["published_arm"]["published_alpha_s_MZ"]["pull_sigma_vs_pdg"])
+    as_thr = scur["published_arm"]["threshold_sources"]
+    as_mc_thr = _m(as_thr["m_c_msbar_mc_mev"]) / 1000
+    as_mb_thr = _m(as_thr["m_b_msbar_mb_mev"]) / 1000
+    as_q0arm = scur["comparison_arm_pure_q0_thresholds"]["flow"]
+    as_q0_2l = _m(as_q0arm["pdg_2loop_anchor_plus_exact_lambertw_cks"]["cks_2loop_matching_at_MZ"]["alpha_s_MZ"])
+    as_q0_4l = _m(as_q0arm["closed_form_4loop_cks_rundec_msbar"]["cks_3loop_matching_at_MZ"]["alpha_s_MZ"])
     as_2l = _m(sc_dr["pdg_2loop_anchor_plus_exact_lambertw_cks"]["cks_2loop_matching_at_MZ"]["alpha_s_MZ"])
     as_mid = _m(sc_dr["perturbative_2loop_4loop_bracket_midpoint_at_MZ"]["alpha_s_MZ"])
     as_mid_rel = _m(sc_dr["perturbative_2loop_4loop_bracket_midpoint_at_MZ"]["rel_err_pct_vs_pdg"]) / HUNDRED
@@ -4056,7 +4084,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"The earlier single value `0.231142` at $(M_R^{{(k=14)}}, \\Lambda_{{\\mathrm{{EWB}}}})$ was the closest of the 96 two-stage rows (two doublets down to $M_Z$) to the measured value and is withdrawn as a selection; $k=14$ is itself fitted, named choice F2); "
             f"stated as conditional on [`ident:two-stage-weinberg-chiral-threshold-rg`](folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md) (`0` external $\\alpha_{{\\mathrm{{EM}}}}(M_Z)$). "
             f"Eliminating $M_U$ with QOU's own $\\alpha_s(M_Z)$ ([B-test](folio/quantum-observable-universe/appendix-standard-model/btest-weinberg-unification-scale-free.md)) gives, for this content, "
-            f"$\\sin^2\\theta_W = \\tfrac14 + (\\alpha_s^{{-1}} - 5L_R)/(3\\alpha_{{\\mathrm{{EM}}}}^{{-1}})$ with $L_R = \\ln(M_R/M_Z)/2\\pi$: `{_fmt_fixed(s2w_btest_k14, 4)}` at $k_R=14$ ($\\alpha_s(M_Z) = {_fmt_fixed(_as_mid_bt, 5)}$, the midpoint of the strong-coupling bracket below), and `{_fmt_fixed(s2w_btest_rung, 4, signed=True)}` per rung of $k_R$, so the rung, which no proved statement fixes, decides the value |"        ),
+            f"$\\sin^2\\theta_W = \\tfrac14 + (\\alpha_s^{{-1}} - 5L_R)/(3\\alpha_{{\\mathrm{{EM}}}}^{{-1}})$ with $L_R = \\ln(M_R/M_Z)/2\\pi$: `{_fmt_fixed(s2w_btest_k14, 4)}` at $k_R=14$ ($\\alpha_s(M_Z) = {_fmt_fixed(_as_mid_bt, 5)}$, the published value of the strong-coupling row below), and `{_fmt_fixed(s2w_btest_rung, 4, signed=True)}` per rung of $k_R$, so the rung, which no proved statement fixes, decides the value |"        ),
         (
             # Owner card 2026-12-18 15:49:59Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMFkdFeDykJdmCo2PLX7YhGb), option
             # "Promote, record t28 negative": the kappa-hat row, Conditional on three named premises.
@@ -4067,14 +4095,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"$\\hat s^2 = 1 - c^2_{{\\mathrm{{OS}}}}(1 - \\Delta\\hat\\rho)$ at full SM one loop with the Degrassi–Gambino–Giardino higher orders and PDG top decoupling, from QOU's $s^2_{{\\mathrm{{OS}}}} = {_fmt_fixed(kh_s2os, 6)}$, $\\hat\\kappa_Z = {_fmt_fixed(kh_kappa, 6)}$; "
             f"so $\\hat s^2$ is a corollary of $s^2_{{\\mathrm{{OS}}}}$ and carries no information beyond it. Theory error `±{_fmt_sci(kh_th, 2)}` (preregistered, omitted orders); "
             f"external input $\\Delta\\alpha_{{\\mathrm{{had}}}}^{{(5)}}(M_Z^2) = {_fmt_fixed(kh_da5, 5)}$ (PDG, not a QOU value; `{_fmt_sci(kh_da5_sens, 1)}` per $1\\sigma$). "
-            f"Other inputs are QOU rows: $M_t$ (top row, `{_fmt_sci(kh_mt_sens, 1)}` per GeV), $\\alpha_s(M_Z)$ (the dressed 2L/4L midpoint with measured charm and bottom thresholds, read by the $\\hat\\kappa$ producer; the strong-coupling row below now publishes the pure-$q_0$-threshold arm), $m_H$, $m_b$ |"
+            f"Other inputs are QOU rows: $M_t$ (top row, `{_fmt_sci(kh_mt_sens, 1)}` per GeV), $\\alpha_s(M_Z)$ (the dressed 2L/4L midpoint with measured charm and bottom thresholds, read by the $\\hat\\kappa$ producer; the strong-coupling row below publishes the 4-loop run with the corpus's own charm and bottom thresholds), $m_H$, $m_b$ |"
         ),
         (
-            f"| Strong coupling $\\alpha_s(M_Z)$ & $\\alpha_s(m_\\tau)$ (closed-form Lambert-$W_{{-1}}$ upward RG) | `{_fmt_fixed(as_2l, 6)} – {_fmt_fixed(as_4l, 6)}` (2L – 4L) | "
-            f"`{_fmt_fixed(as_exp, 4)} ± {_fmt_fixed(as_unc, 4)}` | `{_fmt_rel_human(as_2l_rel)}` to `{_fmt_rel_human(as_4l_rel)}` | "
-            f"`{_fmt_ppq(as_2l_rel)}` to `{_fmt_ppq(as_4l_rel)}` | **`{_fmt_fixed(as_2l_pull, 2, signed=True)}σ`** to **`{_fmt_fixed(as_4l_pull, 2, signed=True)}σ`** | "
-            f"**[Selected]({gl_rel})** (Selected; the free choices that remain are (S1) the reflection-dressed anchor, the bare $m_p/[3]_{{q_0}}$ being the other arm, (S2) its reading as $\\Lambda_{{\\overline{{\\mathrm{{MS}}}}}}^{{(3)}}$, and (S4) the thresholds $m_\\tau(q_0)$ and $[3]_{{q_0}} m_\\tau(q_0)$ for charm and bottom; also selected are $n_f = 3$ at the anchor (S3) and $m_\\tau(q_0)$ from the Koide relation (S5), for which no derived τ-word mass exists; no measured quark mass enters; the value shown is the two-loop to four-loop bracket at the derived $M_Z(q_0) = {_fmt_fixed(as_mz_gev, 4)}\\;\\mathrm{{GeV}}$, and no single value is selected): [`prop:exact-two-loop-qcd-upward-compression`](folio/quantum-observable-universe/appendix-standard-model/exact-two-loop-qcd-upward-compression.md) "
-            f"(Type-B gluon-reflection $\\Lambda_{{\\overline{{\\mathrm{{MS}}}}}}^{{(3)}} = 327.34\\;\\mathrm{{MeV}}$, $4.83\\times$ upward Fréchet compression: 2L–4L bracket `{_fmt_fixed(as_2l, 5)}–{_fmt_fixed(as_4l, 5)}`, $\\alpha_s(m_\\tau) = {_fmt_fixed(as_tau, 4)}$, **`{_fmt_fixed(as_tau_pull, 3, signed=True)}σ`** vs `0.325 ± 0.015`) |"
+            f"| Strong coupling $\\alpha_s(M_Z)$ & $\\alpha_s(m_\\tau)$ (closed-form Lambert-$W_{{-1}}$ upward RG, 4 loops) | `{_fmt_fixed(as_pub, 6)}` | "
+            f"`{_fmt_fixed(as_exp, 4)} ± {_fmt_fixed(as_unc, 4)}` | `{_fmt_rel_human(as_pub_rel)}` | "
+            f"`{_fmt_ppq(as_pub_rel)}` | **`{_fmt_fixed(as_pub_pull, 2, signed=True)}σ`** | "
+            f"**[Selected]({gl_rel})** (Selected; the free choices that remain are (S1) the reflection-dressed anchor, the bare $m_p/[3]_{{q_0}}$ being the other arm, (S2) its reading as $\\Lambda_{{\\overline{{\\mathrm{{MS}}}}}}^{{(3)}}$, (S3) $n_f = 3$ at the anchor and (S5) $m_\\tau(q_0)$ from the Koide relation, for which no derived τ-word mass exists; the charm and bottom thresholds are the paper's own $\\overline{{m}}_c(\\overline{{m}}_c) = {_fmt_fixed(as_mc_thr, 4)}$ and $\\overline{{m}}_b(\\overline{{m}}_b) = {_fmt_fixed(as_mb_thr, 4)}\\;\\mathrm{{GeV}}$, both Selected rows, so no measured quark mass enters; the value is the four-loop run with three-loop decoupling at the derived $M_Z(q_0) = {_fmt_fixed(as_mz_gev, 4)}\\;\\mathrm{{GeV}}$; the quark masses are themselves run with an $\\alpha_s$ value and the coupled system is not iterated): [`prop:exact-two-loop-qcd-upward-compression`](folio/quantum-observable-universe/appendix-standard-model/exact-two-loop-qcd-upward-compression.md) "
+            f"(Type-B gluon-reflection $\\Lambda_{{\\overline{{\\mathrm{{MS}}}}}}^{{(3)}} = 327.34\\;\\mathrm{{MeV}}$, $4.83\\times$ upward Fréchet compression; two loops on the same thresholds give `{_fmt_fixed(as_2l, 5)}` ({_fmt_fixed(as_2l_pull, 2, signed=True)}σ); $\\alpha_s(m_\\tau) = {_fmt_fixed(as_tau, 4)}$, **`{_fmt_fixed(as_tau_pull, 3, signed=True)}σ`** vs `0.325 ± 0.015`; the earlier thresholds $m_\\tau(q_0)$ and $[3]_{{q_0}} m_\\tau(q_0)$, which with these decoupling constants assert $\\overline{{m}}_c = 1.777$ and $\\overline{{m}}_b = 5.409\\;\\mathrm{{GeV}}$, give `{_fmt_fixed(as_q0_2l, 5)}–{_fmt_fixed(as_q0_4l, 5)}` (2L–4L) and are kept as a comparison arm) |"
         ),
         (
             f"| Strong-CP vacuum angle $\\bar\\theta$ (nearest-neighbour skew-Cayley $\\mathrm{{SU}}(3)$) | `0` tree (`2.25e-16` 3L) | "
@@ -4846,14 +4874,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"$\\tau_n^{{f_C,\\mathrm{{out}}}} / (1 + \\Delta_R^V)$ with $g_A$ replaced by $g_A(1 + \\delta_{{\\mathrm{{RC}}}}^{{\\lambda}})$, $\\Delta_R^V = {_fmt_fixed(ibx_drv, 6)}$, $\\delta_{{\\mathrm{{RC}}}}^{{\\lambda}} = {_fmt_fixed(ibx_sym_drc, 6)}$ (elastic part only; Sirlin box on model inputs; $3Y = 6\\bar Q = 1$ is open, $A_g = 0$ is assumed) | "
             f"`{_fmt_fixed(_m(ibx_sym['tau_n_pred_s']), 2)} s` | `{_fmt_fixed(taun_exp_s, 1)} ± {_fmt_fixed(taun_unc_s, 1)} s` | "
             f"`{_fmt_rel_human(_m(ibx_sym['rel_err']))}` | `{_fmt_ppq(_m(ibx_sym['rel_err']))}` | `{_fmt_fixed(_m(ibx_sym['pull_exp_sigma']), 1, signed=True)}σ` | "
-            f"{_st('tau_n_inner_sym3')}: inner box and the photon factor on $g_A$ added to the outer-corrected lifetime (`InnerGammaWRadiativeBoxAndAtomicShiftClass`, no instance); no arm is selected |"
+            f"{_st('tau_n_inner_sym3')}: inner box and the photon factor on $g_A$ added to the outer-corrected lifetime (`InnerGammaWRadiativeBoxAndAtomicShiftClass`, no instance); no arm is selected; the pion-induced part of $\\delta_{{\\mathrm{{RC}}}}^{{\\lambda}}$ is not carried, and the literature band moves this row by $-1.8$ to $-3.7\\,\\%$ ([audit](docs/audits/2026-12-29-beta-decay-em-radiative-corrections-inventory.md)) |"
         ),
         (
             f"| Free-neutron lifetime $\\tau_n^{{f_C,\\mathrm{{out}}}}$ with inner box, shared-$G$ axial arm | "
             f"$\\tau_n^{{f_C,\\mathrm{{out}}}} / (1 + \\Delta_R^V)$ with $g_A$ replaced by $g_A(1 + \\delta_{{\\mathrm{{RC}}}}^{{\\lambda}})$, $\\Delta_R^V = {_fmt_fixed(ibx_drv, 6)}$, $\\delta_{{\\mathrm{{RC}}}}^{{\\lambda}} = {_fmt_fixed(ibx_shg_drc, 6)}$ (elastic part only; Sirlin box on model inputs; $3Y = 6\\bar Q = 1$ is open, $A_g = 0$ is assumed) | "
             f"`{_fmt_fixed(_m(ibx_shg['tau_n_pred_s']), 2)} s` | `{_fmt_fixed(taun_exp_s, 1)} ± {_fmt_fixed(taun_unc_s, 1)} s` | "
             f"`{_fmt_rel_human(_m(ibx_shg['rel_err']))}` | `{_fmt_ppq(_m(ibx_shg['rel_err']))}` | `{_fmt_fixed(_m(ibx_shg['pull_exp_sigma']), 1, signed=True)}σ` | "
-            f"{_st('tau_n_inner_sharedg')}: inner box and the photon factor on $g_A$ added to the outer-corrected lifetime (`InnerGammaWRadiativeBoxAndAtomicShiftClass`, no instance); no arm is selected |"
+            f"{_st('tau_n_inner_sharedg')}: inner box and the photon factor on $g_A$ added to the outer-corrected lifetime (`InnerGammaWRadiativeBoxAndAtomicShiftClass`, no instance); no arm is selected; the pion-induced part of $\\delta_{{\\mathrm{{RC}}}}^{{\\lambda}}$ is not carried, and the literature band moves this row by $-1.8$ to $-3.7\\,\\%$ ([audit](docs/audits/2026-12-29-beta-decay-em-radiative-corrections-inventory.md)) |"
         ),
     ])
     gtw = loaded["computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json"]["data"]
@@ -5105,10 +5133,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         (
             f"| Two-neutrino double-beta ($2\\nu\\beta\\beta$) Dirac–Coulomb phase-space factors (`5` flagship isotopes) | "
             f"Zero-fit octic $v_{{\\mathrm{{weak}}}}^8$ scaling + 115-dps `flint.acb` Dirac–Coulomb point-charge integrals | "
-            f"`{_fmt_fixed(_m(dbps['flagship_five_isotopes']['76Ge']['dirac_coulomb_point_charge']['G_Dirac_Stage3A_cust_1e21']), 2)} × 10⁻²¹ yr⁻¹` (${{}}^{{76}}\\mathrm{{Ge}}$) | `DKT85` benchmark (`53.2 × 10⁻²¹ yr⁻¹`) | "
-            f"**`0.20%–0.83%`** (5 isotopes) | `{_fmt_ppq(abs(_m(dbps['flagship_five_isotopes']['136Xe']['dirac_coulomb_point_charge']['rel_err_pct_vs_DKT1985'])) / HUNDRED)}` | `—` | "
+            f"`{_fmt_fixed(_m(dbps['flagship_five_isotopes']['76Ge']['dirac_coulomb_point_charge']['G_Dirac_Stage3A_cust_1e21']), 2)} × 10⁻²¹ yr⁻¹` (${{}}^{{76}}\\mathrm{{Ge}}$) | `DKT85` (`53.2`) and `KI2012` (`48.17`) calculations, `× 10⁻²¹ yr⁻¹` | "
+            f"**`0.20%–0.83%`** (`DKT85`); **`{_fmt_fixed(min(ki_ex), 0)}%–{_fmt_fixed(max(ki_ex), 0)}%`** (`KI2012`) | `{_fmt_ppq(abs(_m(dbps['flagship_five_isotopes']['136Xe']['dirac_coulomb_point_charge']['rel_err_pct_vs_DKT1985'])) / HUNDRED)}` | `—` | "
             f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.DoubleBetaPhaseSpaceBridge`, [witness](computations/standard_model/double-beta-phase-space-bridge.witness.json)): "
-            f"zero-fit $G_{{2\\nu}}^{{\\mathrm{{Dirac}}}}$ matches Doi–Kotani–Takasugi across all `5` flagship isotopes: "
+            f"point-nucleus $G_{{2\\nu}}^{{\\mathrm{{Dirac}}}}$ without electron screening, compared with two calculations and not with experiment: above Kotila–Iachello 2012 (finite nucleus, screening) by {ki_cells}; against Doi–Kotani–Takasugi 1985: "
             f"${{}}^{{82}}\\mathrm{{Se}}$ `{_fmt_fixed(_m(dbps['flagship_five_isotopes']['82Se']['dirac_coulomb_point_charge']['rel_err_pct_vs_DKT1985']), 2, signed=True)}%`, "
             f"${{}}^{{100}}\\mathrm{{Mo}}$ `{_fmt_fixed(_m(dbps['flagship_five_isotopes']['100Mo']['dirac_coulomb_point_charge']['rel_err_pct_vs_DKT1985']), 2, signed=True)}%`, "
             f"${{}}^{{136}}\\mathrm{{Xe}}$ `{_fmt_fixed(_m(dbps['flagship_five_isotopes']['136Xe']['dirac_coulomb_point_charge']['rel_err_pct_vs_DKT1985']), 2, signed=True)}%`, "
@@ -6442,7 +6470,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     replacements: dict[str, str] = {
         "CALIBRATION_BASELINE_ROWS": "\n".join(calib_rows),
         "OBSERVATIONAL_TARGET_SECTION": obs_target_section,
-        "ERROR_FLOOR_SECTION": _error_floor_block(loaded["computations/probes/beta_error_floor/beta-error-floor.witness.json"]["data"]),
+        "ERROR_FLOOR_SECTION": _error_floor_block(loaded["computations/probes/beta_error_floor/beta-error-floor.witness.json"]["data"], lnsc["ablation_arms"][PRODUCTION_NUCLEAR_ARM[1]]),
         "Q0_FLOOR_PPQ": _fmt_fixed(q0_ppq, 1),
         "Q0_FLOOR_PPB": _fmt_fixed(q0_ppb, 6),
         "ME_FLOOR_PPQ": _fmt_sci(me_ppq, 4),
@@ -6494,6 +6522,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "T3D_RHO_Q1": _fmt_fixed(_m(t3d_scales["rho_Q1_kenyon_qtet"]), 4),
         "T3D_ETA_TV": _fmt_fixed(_m(t3d_scales["eta_TV_hinge_gluing"]), 4),
         "T3D_MEAN_CAS_2542": _fmt_fixed(_mean(all_b_rels) * HUNDRED, 2),
+        "PROD_BIND_MED_PCT": _fmt_fixed(_m(lnsc['ablation_arms'][PRODUCTION_NUCLEAR_ARM[1]]['binding_2548_median_pct']), 3),
+        "PROD_QBETA_2M_PCT": _fmt_fixed(_m(prod_arm['qbeta_1009_two_mass_subtraction_median_pct']), 2),
+        "PROD_QBETA_CAN_PCT": _fmt_fixed(_m(prod_arm['qbeta_1009_canonical_median_pct']), 2),
+        "W2_BIND_MED_PCT": _fmt_fixed(_m(w2cb['arms']['arm_2_cm_sph_bohr_wheeler_coul']['binding_2548_median_pct']), 3),
+        "W2_QBETA_PCT": _fmt_fixed(_m(w2cb['arms']['arm_2_cm_sph_bohr_wheeler_coul']['qbeta_1009_bare_two_mass_median_pct']), 1),
+        "W2_LIGHT_PCT": _fmt_fixed(_m(w2cb['arms']['arm_2_cm_sph_bohr_wheeler_coul']['band_A_2_16_median_pct']), 1),
+        "W0_LIGHT_PCT": _fmt_fixed(_m(w2cb['arms']['arm_0_wave1_baseline']['band_A_2_16_median_pct']), 1),
         "T3D_MED_CAS_2542": _fmt_fixed(_median(all_b_rels) * HUNDRED, 2),
         "T3D_MEAN_BETA_2542": _fmt_fixed(_m(t3d_bands["All_measured_A_ge_2"]["mean_abs_rel_err_3d_beta"]) * HUNDRED, 2),
         "T3D_MED_BETA_2542": _fmt_fixed(_m(t3d_bands["All_measured_A_ge_2"]["median_abs_rel_err_3d_beta"]) * HUNDRED, 2),
@@ -6940,7 +6975,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| Triton $\\beta^-$ half-life, $D$-state & $\\Delta(1232)$ axial exchange ($10^8\\;\\mathrm{{s}}$) | ${_fmt_fixed(tr_t_pred / mpf('1e8'), 4)}$ | "
-            f"${_fmt_fixed(tr_t_exp / mpf('1e8'), 4)}${_src('ame2020')} | {_pct(tr_t_rel, 2)}{_sig(tr_t_pull)} | "
+            f"${_fmt_fixed(tr_t_exp / mpf('1e8'), 4)}${_src('nubase2020')} | {_pct(tr_t_rel, 2)}{_sig(tr_t_pull)} | "
             f"{_ref('conditional', 'conditional')} on [triton-axial-mec-and-zerofit-h2o-lvap-hypothesis](#conj:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis) | {_agree(None, tr_t_pull)} |"
         ),
         (
@@ -6950,7 +6985,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| Differential-$q$ Hecke-minus-Rydberg redshift lever arm | $+{_fmt_fixed(jw_lev, 4)}$ | "
-            f"$\\lvert\\Delta\\alpha/\\alpha\\rvert < 10^{{-5}}${_src('pdg2024')} | $\\delta z_{{\\mathrm{{H}}}}/\\delta z_{{\\mathrm{{B}}}} = {_fmt_fixed(jw_slope, 4)}$ | "
+            f"$\\lvert\\Delta\\alpha/\\alpha\\rvert < 10^{{-5}}$ \\cite[Sec.~3.4]{{uzan2011}} | $\\delta z_{{\\mathrm{{H}}}}/\\delta z_{{\\mathrm{{B}}}} = {_fmt_fixed(jw_slope, 4)}$ | "
             f"{_ref('conditional', 'conditional')} on [three-phase-balmer-cutoff](#conj:three-phase-balmer-cutoff) | {_ref('not compared', 'not-compared')} |"
         ),
         (

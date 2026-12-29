@@ -64,7 +64,7 @@ export default proposition({
   },
   uses: ["prop:full-pole-structure-mass-trace", "prop:gb-residue-spectral-sum"],
   proofs: ["prf:habiro-residue-sum-equivalence"],
-  cites: ["habiro2004", "jones1987"],
+  cites: ["habiro2004cyclotomic", "jones1987"],
   tags: [
     "habiro-ring",
     "cyclotomic-completion",

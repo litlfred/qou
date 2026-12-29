@@ -58,7 +58,7 @@ crossing energy unchanged.
 
 - **R-II** (poke): adds two crossings of opposite sign.  The
   [crossing energy](#def:crossing-energy) is built from the writhe $w$
-  and the HOMFLY degree $d$, which do not change when a cancelling pair
+  and the HOMFLY-PT degree $d$, which do not change when a cancelling pair
   $\sigma_i\sigma_i^{-1}$ is inserted, so the binding energy is
   invariant. $\checkmark$
 

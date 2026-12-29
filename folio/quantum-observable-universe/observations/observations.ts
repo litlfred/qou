@@ -236,6 +236,8 @@ export default chapter({
         "beta-transfer-matrix-per-quark-scale",
         "fcc-gamow-teller-halflife-selection",
         "inner-gamma-w-radiative-box-beta-shift-conjecture",
+        "lamb-literature-cut-moment",
+        "lamb-literature-cut-moment-proof",
         "lamb-self-energy-real-state",
         "lamb-higher-order-terms",
         "substrate-parameter-locality",

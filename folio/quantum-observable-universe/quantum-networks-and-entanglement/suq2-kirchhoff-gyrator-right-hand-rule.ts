@@ -18,7 +18,7 @@ export default proposition({
   cites: [
     "weyl1923",
     "temperley-lieb1971",
-    "maxwell1873treatise2",
+    "kauffman-tlcat",
   ],
   proofs: ["prf:suq2-kirchhoff-gyrator-right-hand-rule"],
   tags: [

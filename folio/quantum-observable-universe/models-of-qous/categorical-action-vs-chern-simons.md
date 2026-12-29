@@ -1,4 +1,4 @@
-The classical Chern–Simons action \cite{witten1988}
+The classical Chern–Simons action \cite{witten1989}
 
 $$
   S_{\mathrm{CS}}[A_{\mathrm{cl}}]

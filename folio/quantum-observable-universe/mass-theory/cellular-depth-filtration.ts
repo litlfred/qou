@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.MassCore.CellularDepth.cellular_depth_filtration",
   },
   uses: ["prop:hecke-semisimple-criterion"],
-  cites: ["kazhdan-lusztig1979", "mathas1999", "dipper-james1986", "macdonald1995"],
+  cites: ["kazhdan-lusztig1979", "lusztig2003", "mathas1999", "dipper-james1986", "macdonald1995"],
   tags: ["two-filtration", "gb-depth", "a-function", "kazhdan-lusztig", "centre", "goldman-involution"],
   authorNotes: [
     {

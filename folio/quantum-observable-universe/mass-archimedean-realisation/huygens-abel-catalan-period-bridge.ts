@@ -34,7 +34,7 @@ export default theorem({
   cites: [
     "huygens1673",
     "abel1823",
-    "abel1826",
+    "abel1826-mechanik",
     "zagier2010",
     "thurston1978",
   ],

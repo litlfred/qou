@@ -27,7 +27,7 @@
        [pr1750] https://github.com/litlfred/qou/pull/1750
        [pr1752] https://github.com/litlfred/qou/pull/1752
        [pr1769] https://github.com/litlfred/qou/pull/1769
-       [habiro2004] https://doi.org/10.4310/MRL.2004.v11.n4.a4
+       [habiro2004cyclotomic] https://doi.org/10.2977/prims/1145475444
        [jones1987] https://doi.org/10.2307/1971403
        [wenzl1988] https://doi.org/10.1007/BF02101492
        docs/audits/2026-06-03-qbeta-markov-trace-shape-collapse.md
@@ -363,7 +363,7 @@ def normalised {R : Type u} [CommRing R] (n c : ℕ → R) (k : ℕ) : R :=
     ladder is a finite sum of `q`-exponentials: `habiroLadderRecursion_heat`. That the ladder is
     such a sum stays open. -/
 -- Ref: [leitner2026] conj:q-beta-c-k-recursion-from-habiro-q-difference
--- Ref: [habiro2004] https://doi.org/10.4310/MRL.2004.v11.n4.a4
+-- Ref: [habiro2004cyclotomic] https://doi.org/10.2977/prims/1145475444
 class HabiroLadderRecursion {R : Type u} [CommRing R]
     (n c : ℕ → R) (rec : CKRecursion R) : Prop where
   seed : c 2 = -1

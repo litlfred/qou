@@ -29,7 +29,7 @@
     `1` nor `-3`.  So a domain, not a field, is the weakest §7c class here.
 
   -- Ref: [whipple1917] https://doi.org/10.1112/plms/s2-16.1.301
-  -- Ref: [wenzl1988c] https://doi.org/10.1007/BF01388470
+  -- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457
 -/
 
 import Mathlib.Algebra.GroupWithZero.Basic

@@ -63,16 +63,16 @@ M_PI_CHARGED_SIG_STR = "0.00018"
 
 # Strictly isolated empirical comparison-boundary table (NEVER used upstream in any model formula)
 COMPARISON_BOUNDARY: dict[str, str] = {
-    "pdg2024_v_ud": "0.97373",
-    "pdg2024_v_ud_unc": "0.00031",
+    "hardy_towner2020_v_ud": "0.97373",
+    "hardy_towner2020_v_ud_unc": "0.00031",
     "pdg2024_v_us": "0.22431",
     "pdg2024_v_us_unc": "0.00085",
     "pdg2024_v_cb_incl": "0.0422",
     "pdg2024_v_cb_incl_unc": "0.0008",
     "pdg2024_v_ub_incl": "0.00413",
     "pdg2024_v_ub_incl_unc": "0.00026",
-    "hardy_towner2020_ft_s": "3072.27",
-    "hardy_towner2020_ft_unc_s": "0.72",
+    "hardy_towner2020_ft_s": "3072.24",
+    "hardy_towner2020_ft_unc_s": "1.85",
     "pdg2024_tau_n_s": "878.4",
     "pdg2024_tau_n_unc_s": "0.5",
     "pdg2024_lambda_axial": "1.2754",
@@ -506,8 +506,8 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     v_ud_ag2 = z_ud_num / mp.sqrt(z_ud_num ** 2 + (two * a_num) ** 2)
     v_us_ag2 = (two * a_num) / mp.sqrt(z_ud_num ** 2 + (two * a_num) ** 2)
 
-    v_ud_pdg = mp.mpf(COMPARISON_BOUNDARY["pdg2024_v_ud"])
-    v_ud_pdg_unc = mp.mpf(COMPARISON_BOUNDARY["pdg2024_v_ud_unc"])
+    v_ud_pdg = mp.mpf(COMPARISON_BOUNDARY["hardy_towner2020_v_ud"])
+    v_ud_pdg_unc = mp.mpf(COMPARISON_BOUNDARY["hardy_towner2020_v_ud_unc"])
     v_us_pdg = mp.mpf(COMPARISON_BOUNDARY["pdg2024_v_us"])
     v_us_pdg_unc = mp.mpf(COMPARISON_BOUNDARY["pdg2024_v_us_unc"])
     v_cb_pdg = mp.mpf(COMPARISON_BOUNDARY["pdg2024_v_cb_incl"])
@@ -800,7 +800,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "expected": "0",
             "tolerance": "0.3",
             "passed": abs(v_us_star_rel_pct) < mp.mpf("0.3") and abs(v_ud_star_rel_pct) < mp.mpf("0.1"),
-            "source": "PDG 2024 |V_us| = 0.22431(85) (+0.272%, +0.72 sigma) & |V_ud| = 0.97373(31) (+0.065%)",
+            "source": "PDG 2024 |V_us| = 0.22431(85) (+0.272%, +0.72 sigma) & Hardy & Towner 2020 |V_ud| = 0.97373(31) (+0.065%)",
         },
         {
             "name": "correlated_superallowed_ft_star_within_0p3sigma_hardy_towner2020",
@@ -809,7 +809,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "tolerance": "0.3",
             "passed": abs(ft_star_pull) < mp.mpf("0.3")
             and all(x < zero for x in emitter_shifts_pct),
-            "source": "Hardy & Towner 2020 Ft = 3072.27(72) s (QOU Ft^* = 3072.445 s, +0.0057%, +0.243 sigma)",
+            "source": "Hardy & Towner 2020 Ft = 3072.24(1.85) s (QOU Ft^* = 3072.445 s, +0.0067%, +0.111 sigma)",
         },
         {
             "name": "correlated_tau_n_star_qcg_within_0p5pct_and_identities_85dps_exact",
@@ -874,8 +874,8 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "first_row_unitarity_sum": fmt(first_row_sum_3x3, OUT_DPS),
             "max_3x3_orthogonality_defect": fmt(max_unitarity_defect_3x3, 30),
             "so3_det_minus_one_defect": fmt(so3_det_defect, 30),
-            "V_ud_star_rel_pct_vs_pdg2024": fmt(v_ud_star_rel_pct, 25),
-            "V_ud_star_pull_sigma_vs_pdg2024": fmt(v_ud_star_pull, 20),
+            "V_ud_star_rel_pct_vs_hardy_towner2020": fmt(v_ud_star_rel_pct, 25),
+            "V_ud_star_pull_sigma_vs_hardy_towner2020": fmt(v_ud_star_pull, 20),
             "V_us_star_rel_pct_vs_pdg2024": fmt(v_us_star_rel_pct, 25),
             "V_us_star_pull_sigma_vs_pdg2024": fmt(v_us_star_pull, 20),
             "V_cb_star_rel_pct_vs_pdg2024_incl": fmt(v_cb_star_rel_pct, 25),
@@ -976,7 +976,7 @@ def main() -> int:
     print(f"q0 (proton, 85 dps)          : {data['calibration_and_electroweak_scales']['q0_proton_85dps'][:36]}...")
     print(
         f"3x3 Skew-Cayley |V_ud^*|     : {ckm['V_ud_star_85dps'][:11]} "
-        f"(+{ckm['V_ud_star_rel_pct_vs_pdg2024'][:6]}%, +{ckm['V_ud_star_pull_sigma_vs_pdg2024'][:5]} sigma)"
+        f"(+{ckm['V_ud_star_rel_pct_vs_hardy_towner2020'][:6]}%, +{ckm['V_ud_star_pull_sigma_vs_hardy_towner2020'][:5]} sigma)"
     )
     print(
         f"3x3 Skew-Cayley |V_us^*|     : {ckm['V_us_star_85dps'][:11]} "
@@ -1021,7 +1021,7 @@ def main() -> int:
             "literature Wilkinson 1982 f_C (measured Delta m_np, row F25 External input; tier-1 remedy #18): "
             "full 3x3 rational skew-Cayley CKM unitarity (|V_ud^*| = 0.974365 [+0.065%], "
             "|V_us^*| = 0.224920 [+0.272%, +0.72 sigma], |V_cb^*| = 0.042660 [+1.09%], "
-            "|V_ub^*| = 0.004862), correlated superallowed Ft^* = 3072.445 s (+0.0057%, +0.24 sigma) "
+            "|V_ub^*| = 0.004862), correlated superallowed Ft^* = 3072.445 s (+0.0067%, +0.11 sigma) "
             "and free-neutron tau_n^* = 882.65 s (+0.48% q-CG), and self-contained two-coupling "
             "projective Georgi-Quinn-Weinberg running (Route A & Route B, zero external alpha_EM(M_Z), "
             "strictly separating on-shell 0.22347 from MS-bar sin^2 theta_W(M_Z))."

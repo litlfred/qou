@@ -15,7 +15,7 @@
   "title": "Existence of the categorical Lagrangian",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-lagrangian",
-    "papers/quantum-observable-universe/blocks/prop-categorical-dirac-operator-exists"
+    "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-categorical-lagrangian-exists"
@@ -24,7 +24,7 @@
     "existence",
     "lagrangian"
   ],
-  "leanRef": "qou:QOU.CategoricalLagrangian.exists",
+  "leanRef": "qou:QOU.HopfLagrangian.exists_lagrangian",
   "text": "categorical-lagrangian-exists.md",
   "leanSource": "categorical-lagrangian-exists.lean",
   "provenance": "authored"

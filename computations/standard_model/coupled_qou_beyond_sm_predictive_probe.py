@@ -121,7 +121,7 @@ COMPARISON_BOUNDARY: dict[str, str] = {
     "pdg2024_mc_msbar_gev": "1.2730",
     "pdg2024_mc_msbar_unc_gev": "0.0046",
     "pdg2024_ms_2gev_mev": "93.5",
-    "pdg2024_ms_2gev_unc_mev": "3.4",
+    "pdg2024_ms_2gev_unc_mev": "0.8",
     "pdg2024_md_2gev_mev": "4.70",
     "pdg2024_md_2gev_unc_mev": "0.07",
     "nufit60_dm31_sq_no_ev2": "0.002513",

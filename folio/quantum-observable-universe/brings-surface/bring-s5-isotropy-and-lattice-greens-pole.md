@@ -6,7 +6,7 @@ $$
   Q_c(x) \;=\; (c_{00} - c_{01}) \sum_{i=1}^5 x_i^2 \qquad \text{for all } x \in W_4
 $$
 
-without dividing by $2$ \cite{humphreys1990, fulton-harris1991}. Global parity inversion $k \mapsto -k$ preserves $W_4$, leaves all even power sums invariant, and negates the cubic invariant $P_3(k) = \sum_{i=1}^5 k_i^3$ (forcing its dispersion coefficient to vanish over any strict linearly ordered ring), while summing over the ten positive $A_4$ roots $\Phi^+(A_4) = \{e_i - e_j : 1 \le i < j \le 5\}$ yields \cite{conway-sloane1997}
+without dividing by $2$ \cite{humphreys1990, fulton-harris1991}. Global parity inversion $k \mapsto -k$ preserves $W_4$, leaves all even power sums invariant, and negates the cubic invariant $P_3(k) = \sum_{i=1}^5 k_i^3$ (forcing its dispersion coefficient to vanish over any strict linearly ordered ring), while summing over the ten positive $A_4$ roots $\Phi^+(A_4) = \{e_i - e_j : 1 \le i < j \le 5\}$ yields, by direct expansion,
 
 $$
   \sum_{1 \le i < j \le 5} (k_i - k_j)^2 \;=\; 5 \sum_{i=1}^5 k_i^2,

@@ -5,7 +5,7 @@ export default remark({
   title: "The canonical ring of Bring's curve and its Gorenstein duality",
   lean: { ref: "qou:QOU.AlgebraicSubstrate.bring_canonical_ring_hilbert_function" },
   uses: ["thm:quantum-gap-collapse", "prop:aether-classical-limit-canonical-ring", "prop:bring-canonical-ring-serre-duality"],
-  cites: ["edge1978", "hartshorne-1977", "goto-watanabe-1978"],
+  cites: ["edge1978", "hartshorne-1977", "goto-watanabe-1978", "noether-m1880", "arbarello-cornalba-griffiths-harris1985"],
   tags: ["classical-limit", "serre-duality", "bring-curve", "canonical-ring", "gorenstein"],
   authorNotes: [
     { kind: "status", date: "2026-12-24", body: "Issue #18654: the identification of R with the ring of sections of the powers of the canonical sheaf, and Serre duality for these powers, were cited; both are now proved in prop:bring-canonical-ring-serre-duality. What stays cited is context: the canonical model (edge1978), Noether's theorem (hartshorne-1977) and the general description of the graded canonical module (goto-watanabe-1978)." },

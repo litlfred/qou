@@ -10,7 +10,7 @@ export default theorem({
     "Reduced-cost fiber invariance, adiabatic gap stability, and cross-layer deconfinement flip",
   lean: {
     ref: "qou:QOU.Molecular.AdiabaticConfinement.adiabatic_confinement_gap_stability",
-    validation: "not_checked",
+    validation: "trivial",
   },
   uses: ["def:iterated-confinement-layer"],
   cites: [
@@ -34,6 +34,7 @@ export default theorem({
     "deconfinement",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-29", body: "Item 1 of the Lean `adiabatic_confinement_gap_stability` is weak LP duality through complementary slackness and the kernel invariance of reduced costs, which is elementary; items 2 and 3 follow from the stated gap and perturbation hypotheses by `linarith` and restate them. Marked trivial under the owner ruling of 2026-12-22 (RT-3 rank 3, owner card 2026-12-29); bean qou-da6d." },
     {
       kind: "note",
       date: "2026-11-23",

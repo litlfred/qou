@@ -13,8 +13,9 @@ export default conjecture({
   cites: [
     "miyazawa1951",
     "ericson-weise1988",
-    "pendleton-ross1981",
-    "borsanyi-et-al-2015",
+    "hotqcd2019",
+    "chanowitz-ellis-gaillard1977",
+    "buras-ellis-gaillard-nanopoulos1978",
   ],
   tags: [
     "conditional-hypothesis",

@@ -15,6 +15,8 @@
   "title": "Flavoured quantum observable universe",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-fundamental-object",
+    "papers/quantum-observable-universe/blocks/prop-fundamental-strand-degree",
     "papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold",
     "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
   ],
@@ -26,7 +28,8 @@
     "references/artin-tate-vandenbergh1991",
     "references/gurevich-saponov2012-braided-algebras",
     "references/phung-ho-hai2003-homological-determinant",
-    "references/majid-markl1996-glueing"
+    "references/majid-markl1996-glueing",
+    "references/gurevich1991"
   ],
   "tags": [
     "eightfold",
@@ -39,7 +42,7 @@
     "colour-fundamental",
     "colour-vacuum-ring"
   ],
-  "leanRef": "qou:QOU.FlavouredQuantumObservableUniverse",
+  "leanRef": "qou:QOU.TwoStrandUniverse",
   "text": "flavoured-quantum-observable-universe.md",
   "provenance": "authored"
 }

@@ -13,7 +13,7 @@ $$
 $$
 and these are the off-diagonal and diagonal rows of $T\,G_N = 1$ on $N$ sites with Dirichlet ends, for $G_N(i,j) = [\min(i,j)]\,[N+1-\max(i,j)]/[N+1]$. On $\mathbb Z$ the function $g(x) = q^{-|x|}/h$ solves $Tg = \delta_0$: $[2]\,g(0) - 2g(1) = 1$ and $[2]q^{-x-1} - q^{-x} - q^{-x-2} = 0$ for $x \ge 0$.
 
-2. *Coupling and diagonal.* In the pivot-normalised ladder $D^{-1/2} T D^{-1/2}$, $D = \operatorname{diag}(r_k)$, the squared coupling between sites $k$ and $k+1$ and the diagonal at site $k$ are
+2. *Coupling and diagonal.* Suppose each pivot $r_k$ has a positive square root in the field, so that the pivot-normalised ladder $D^{-1/2} T D^{-1/2}$, $D = \operatorname{diag}(r_k)$, is defined. Its squared coupling between sites $k$ and $k+1$ and the diagonal at site $k$ are the following elements, which involve no square root:
 $$
 \frac{1}{r_k r_{k+1}} = \frac{[k]}{[k+2]} = \frac{1 - c_k}{1 + c_k} = \frac{Q(Q^{k}-1)}{Q^{k+2}-1},
 \qquad
@@ -32,7 +32,7 @@ and the first two errors have absolute values at most $(Q+1)/Q^{k+2}$ and $(Q+1)
 
 4. *The fan is excluded.* Eliminating the hub $u$ of a fan over the chain by Kron reduction (Proposition \ref{prop:kron-reduction}) gives every pair of rim vertices $a, b$ that were not adjacent the conductance $c_{au}c_{ub}/d_u \neq 0$; with nonnegative conductances, positive hub conductances and $d_u > 0$, every pair of rim vertices has positive conductance $c_{ab} + c_{au}c_{ub}/d_u$ after the elimination. Among any three distinct sites of $T$ some pair is not coupled. With three or more rim vertices the result is therefore not a path, so it is not the ladder.
 
-5. *A critical planar graph realises the chain.* Let $N \ge 2$ and let $t > 0$ satisfy $2t^{2} = [2] - 2$. On the box $\{0, \dots, N+1\} \times \{0, 1, 2\}$ of the square grid put conductance $t^{-1}$ on the horizontal edges and $t$ on the vertical ones; with $t = \tan\theta$ these are Kenyon's critical weights $\cot\theta$, $\tan\theta$ for the rectangular isoradial embedding \cite{kenyon2002}. Ground every vertex except the $N$ interior vertices of the middle row, and let $L$ be the Dirichlet Laplacian on those vertices. Then
+5. *A critical planar graph realises the chain.* Let $N \ge 2$ and suppose $t > 0$ satisfies $2t^{2} = [2] - 2$; such a $t$ is a hypothesis, and it exists exactly when $([2] - 2)/2$ has a square root in the field. On the box $\{0, \dots, N+1\} \times \{0, 1, 2\}$ of the square grid put conductance $t^{-1}$ on the horizontal edges and $t$ on the vertical ones; with $t = \tan\theta$ these are Kenyon's critical weights $\cot\theta$, $\tan\theta$ for the rectangular isoradial embedding \cite{kenyon2002}. Ground every vertex except the $N$ interior vertices of the middle row, and let $L$ be the Dirichlet Laplacian on those vertices. Then
 $$
 T = t\,L, \qquad \frac{1}{1 + t^{2}} = \frac{2}{[2]} .
 $$
@@ -46,7 +46,7 @@ $$
 $$
 So $t_k t_{k+1} > 1$, the sequence $t_k$ decreases strictly, and $t_k - q^{2} = [2]\,q^{-k}/[k]$.
 
-8. *The triangular strips.* On the box of item 5 add the diagonals $(i, r)$–$(i+1, r+1)$, with conductance $a > 0$ on the row edges, $b \ge 0$ on the vertical edges and $d \ge 0$ on the diagonals, and ground the two outer rows and the end columns. The Dirichlet Laplacian on the middle row, times $a^{-1}$, is $T$ whenever $2(b + d) = ([2] - 2)\,a$. With $b = x$, $d = y$ and $a = (1 - xy)/(x + y)$, $x + y > 0$, this condition reads
+8. *The triangular strips.* On the box of item 5 add the diagonals $(i, r)$–$(i+1, r+1)$, with conductance $a > 0$ on the row edges, $b \ge 0$ on the vertical edges and $d \ge 0$ on the diagonals, and ground the two outer rows and the end columns. The Dirichlet Laplacian on the middle row, times $a^{-1}$, is $T$ whenever $2(b + d) = ([2] - 2)\,a$. With $b = x \ge 0$, $d = y \ge 0$ and $a = (1 - xy)/(x + y)$, where $x + y > 0$ and $xy < 1$ (so that $a > 0$), this condition reads
 $$
 2(x + y)^{2} = m^{2}(1 - xy) .
 $$

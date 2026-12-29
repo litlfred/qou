@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-29T19:17:11.131841+00:00",
-  "commitSha": "8f3e1a0d2a80bd051cdff746e742aa18f179ed51",
+  "computedAt": "2026-12-29T21:05:24.874683+00:00",
+  "commitSha": "7e21aea9234a546aab6af8227a5df6b5a7a4f241",
   "assertions": [
     {
       "name": "stage_t2_skew_cayley_3x3_and_gqw_symbolic_exact",
@@ -26,15 +26,15 @@
       "expected": "0",
       "passed": true,
       "tolerance": "0.3",
-      "source": "PDG 2024 |V_us| = 0.22431(85) (+0.272%, +0.72 sigma) & |V_ud| = 0.97373(31) (+0.065%)"
+      "source": "PDG 2024 |V_us| = 0.22431(85) (+0.272%, +0.72 sigma) & Hardy & Towner 2020 |V_ud| = 0.97373(31) (+0.065%)"
     },
     {
       "name": "correlated_superallowed_ft_star_within_0p3sigma_hardy_towner2020",
-      "computed": "0.24343345115690657412",
+      "computed": "0.11095788369349877479",
       "expected": "0",
       "passed": true,
       "tolerance": "0.3",
-      "source": "Hardy & Towner 2020 Ft = 3072.27(72) s (QOU Ft^* = 3072.445 s, +0.0057%, +0.243 sigma)"
+      "source": "Hardy & Towner 2020 Ft = 3072.24(1.85) s (QOU Ft^* = 3072.445 s, +0.0067%, +0.111 sigma)"
     },
     {
       "name": "correlated_tau_n_star_qcg_within_0p5pct_and_identities_85dps_exact",
@@ -57,8 +57,8 @@
   "durationMs": 10,
   "computation": "electroweak-unitarity-triangle",
   "scriptFile": "electroweak_unitarity_triangle_probe.py",
-  "scriptHash": "5299eb63cdec",
-  "scriptCommitSha": "9f68b7cdea3fc3e691db03baf7247be41b9d1339",
+  "scriptHash": "6fc2da341c48",
+  "scriptCommitSha": "6d8a9b7a173ac9f504e259297e0c962c60c43740",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -79,7 +79,7 @@
     ],
     "reproduce": "python3 -u computations/standard_model/electroweak_unitarity_triangle_probe.py"
   },
-  "description": "85-dps proton-pinned witness for Wave-4 Phase 1A (qou-w4e2, RT-02 & RT-03); tau_n^* uses the literature Wilkinson 1982 f_C (measured Delta m_np, row F25 External input; tier-1 remedy #18): full 3x3 rational skew-Cayley CKM unitarity (|V_ud^*| = 0.974365 [+0.065%], |V_us^*| = 0.224920 [+0.272%, +0.72 sigma], |V_cb^*| = 0.042660 [+1.09%], |V_ub^*| = 0.004862), correlated superallowed Ft^* = 3072.445 s (+0.0057%, +0.24 sigma) and free-neutron tau_n^* = 882.65 s (+0.48% q-CG), and self-contained two-coupling projective Georgi-Quinn-Weinberg running (Route A & Route B, zero external alpha_EM(M_Z), strictly separating on-shell 0.22347 from MS-bar sin^2 theta_W(M_Z)).",
+  "description": "85-dps proton-pinned witness for Wave-4 Phase 1A (qou-w4e2, RT-02 & RT-03); tau_n^* uses the literature Wilkinson 1982 f_C (measured Delta m_np, row F25 External input; tier-1 remedy #18): full 3x3 rational skew-Cayley CKM unitarity (|V_ud^*| = 0.974365 [+0.065%], |V_us^*| = 0.224920 [+0.272%, +0.72 sigma], |V_cb^*| = 0.042660 [+1.09%], |V_ub^*| = 0.004862), correlated superallowed Ft^* = 3072.445 s (+0.0067%, +0.11 sigma) and free-neutron tau_n^* = 882.65 s (+0.48% q-CG), and self-contained two-coupling projective Georgi-Quinn-Weinberg running (Route A & Route B, zero external alpha_EM(M_Z), strictly separating on-shell 0.22347 from MS-bar sin^2 theta_W(M_Z)).",
   "contentBlock": "thm:electroweak-unitarity-triangle-and-weinberg-rg",
   "parameters": {
     "work_dps": 95,
@@ -154,8 +154,8 @@
       "first_row_unitarity_sum": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
       "max_3x3_orthogonality_defect": "2.80900581281531899629350964832e-96",
       "so3_det_minus_one_defect": "3.74534108375375866172467953109e-96",
-      "V_ud_star_rel_pct_vs_pdg2024": "0.06521234156887793805276183",
-      "V_ud_star_pull_sigma_vs_pdg2024": "2.0483617211568875684",
+      "V_ud_star_rel_pct_vs_hardy_towner2020": "0.06521234156887793805276183",
+      "V_ud_star_pull_sigma_vs_hardy_towner2020": "2.0483617211568875684",
       "V_us_star_rel_pct_vs_pdg2024": "0.2721589781968700165225417",
       "V_us_star_pull_sigma_vs_pdg2024": "0.71821153410988133419",
       "V_cb_star_rel_pct_vs_pdg2024_incl": "1.089402807354001588016371",
@@ -167,27 +167,27 @@
     "correlated_ft_and_tau_n_evaluation": {
       "amplitude_vs_rate_axial_rc_note": "delta_RC_lambda_amp = (alpha_EM/(2*pi))*(C_Born^A - C_Born^V) dresses the amplitude lambda^* = g_A^* (1 + delta_RC_lambda_amp), equivalent to rate convention lambda^* = g_A^* (1 + delta_RC_lambda_rate / 2) with delta_RC_lambda_rate = 2 * delta_RC_lambda_amp. By Siegert's theorem (qou-ac7c), two-body pion/diquark magnetic exchange resolves mu_p/mu_n (-2.26% -> -0.094% / -0.170%) while holding g_A^*(q^2 = 0) strictly invariant.",
       "superallowed_Ft_comparison": {
-        "Ft_exp_hardy_towner2020_s": "3072.27",
-        "Ft_exp_hardy_towner2020_unc_s": "0.72",
+        "Ft_exp_hardy_towner2020_s": "3072.24",
+        "Ft_exp_hardy_towner2020_unc_s": "1.85",
         "bare_2x2_cayley_pr13277": {
           "V_ud_used": "0.9790596960504208106453431438080055572355900403342891462087161881235673950709757241751",
           "Ft_pred_s": "3043.050459875211007923997644084209000311389237746964330120118181374557906129890597609",
-          "rel_pct": "-0.9510733146757606615304760",
-          "pull_exp_sigma": "-40.582694617762488994"
+          "rel_pct": "-0.9501061155635299350311940",
+          "pull_exp_sigma": "-15.778129797183238960"
         },
         "ademollo_gatto_2x2_pade_pr13282": {
           "V_ud_used": "0.9749905195794216350358511576750913004783052149439326624155495040167408108985718790782",
           "Ft_pred_s": "3068.504141815441017582337326901199254624528924545782026252428200015275755464251843896",
-          "rel_pct": "-0.1225757561854583880213221",
-          "pull_exp_sigma": "-5.2303585896652533579"
+          "rel_pct": "-0.1216004669088021254089092",
+          "pull_exp_sigma": "-2.0193828024643148204"
         },
         "skew_cayley_3x3_star": {
           "V_ud_used": "0.9743649921335586351462011577726177399509550055181285438461668923806505417115962594304",
           "Ft_pred_s": "3072.445272084832972733366893338215274185563926934486312404651573158966227069425114189",
-          "rel_pct": "0.005704970098102469293613300",
-          "pull_exp_sigma": "0.24343345115690657412"
+          "rel_pct": "0.006681512018363563177580311",
+          "pull_exp_sigma": "0.11095788369349877479"
         },
-        "Ft_error_reduction_3x3_vs_pr13277": "166.709605540632",
+        "Ft_error_reduction_3x3_vs_pr13277": "142.199267613714",
         "mean_beta_plus_atomic_Be_phase_space_shift_pct": "-0.240235762425442115",
         "superallowed_8_emitters_atomic_Be": [
           {

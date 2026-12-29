@@ -9,7 +9,10 @@ export default proposition({
   },
   proofs: ["prf:unitarity-does-not-fix-frobenius-positivity"],
   uses: ["def:frobenius-hopf-aether"],
-  cites: ["wenzl1988", "kazhdanwenzl1993"],
+  cites: ["wenzl1988",
+    "neshveyev-tuset2014-cqg",
+    "woronowicz1988",
+  ],
   tags: ["wenzl-positivity", "frobenius-pairing", "counterexample"],
   authorNotes: [
     { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.IndefinitePairing.unitarity_does_not_fix_positivity_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21214." },

@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/rem-planck-reynolds",
     "papers/quantum-observable-universe/blocks/prop-vortex-filament-q-laplacian"
   ],
+  "cites": [
+    "references/obukhov1941"
+  ],
   "tags": [
     "turbulence",
     "kolmogorov",

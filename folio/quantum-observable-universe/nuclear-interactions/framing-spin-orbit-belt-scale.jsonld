@@ -25,10 +25,10 @@
   ],
   "cites": [
     "references/kauffman-lins1994",
-    "references/wenzl1988",
     "references/mayer1949",
     "references/haxel-jensen-suess1949",
-    "references/turaev-viro1992"
+    "references/turaev-viro1992",
+    "references/wenzl1987-projections"
   ],
   "tags": [
     "spin-orbit",

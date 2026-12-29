@@ -20,6 +20,7 @@ export default remark({
     "ame2020",
     "codata2022",
     "pdg2024",
+    "ame2020tables",
   ],
   computation: {
     engine: "mpmath",

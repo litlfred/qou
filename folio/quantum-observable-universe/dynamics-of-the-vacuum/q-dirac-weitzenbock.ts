@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:q-dirac-weitzenbock",
   title: "Weitzenböck form of the square of d_q + δ",
   tags: ["dirac", "laplacian", "curvature", "weitzenbock", "varying-parameter", "ring-level", "pre-transcription"],
-  cites: ["lichnerowicz1963"],
+  cites: ["lichnerowicz1963", "schrodinger1932"],
   lean: {
     ref: "qou:QOU.PreTranscription.T2DqVaryingParameter.q_dirac_weitzenbock",
     validation: "leanok",

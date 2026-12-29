@@ -21,7 +21,9 @@ export default remark({
     "king2012-tbc",
     "antusch-maurer2011",
     "esteban-nufit2024",
+    "juno2026",
     "pdg2024",
+    "mohapatra-senjanovic1980",
   ],
   computation: {
     engine: "mpmath",

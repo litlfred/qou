@@ -1,3 +1,5 @@
+This section uses [*Bring's Surface*](#chap:brings-surface) and [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement).
+
 The [binding recurrence](#prop:binding-genfun-qdifference) makes the growth of binding an output of the recurrence that the binding satisfies. This section examines two concrete pieces of that growth: where the cyclotomic structure of the brane-tower sum breaks down, and why binding must grow with the number of nucleons.
 
 The first question concerns the sum $S(n)$ of balanced quantum dimensions over partitions of $n$ and its deviation $D(n)$ from a three-term recurrence, the :refterm[Habiro]{#habiro-ring} tail. The [keystone proposition](#prop:habiro-tail-cyclotomic-iff-n-le-5) proves that $D(n)$ is a product of cyclotomic polynomials exactly when $n \le 5$, for $2 \le n \le 9$, by explicit factorisation. The [keystone conjecture](#conj:cyclotomic-boundary-at-keystone) states the structural reading of this boundary; its supporting argument extends the arithmetic statement to all $n$, while the alignment with the five-strand keystone and its cause stay conjectural.

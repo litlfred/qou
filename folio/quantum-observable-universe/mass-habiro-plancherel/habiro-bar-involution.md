@@ -11,4 +11,4 @@ $$
   \bar E = E, \qquad \bar F = \sum_{n \ge 0} (-1)^n q^{-n(n+1)/2} (q;q)_n = \sum_{n \ge 0} (q^{-1};q^{-1})_n .
 $$
 
-The bar involution is the substitution $q \mapsto q^{-1}$, which on the coloured Jones polynomial of a knot gives that of its mirror image \cite[eq. (1.3)]{lovejoy-osburn}. Part 3 is its algebraic shadow for the two series: $E$, the expansion attached to the amphichiral figure-eight knot, is fixed, and $F$ is sent to its mirror series.
+The bar involution is the substitution $q \mapsto q^{-1}$, which on the coloured Jones polynomial of a knot gives that of its mirror image \cite[eq. (1.4)]{lovejoy-osburn}. Part 3 is its algebraic shadow for the two series: $E$, the expansion attached to the amphichiral figure-eight knot, is fixed, and $F$ is sent to its mirror series.

@@ -38,13 +38,13 @@ what the two-row Schur--Weyl quotient means: the Markov trace factors through Te
 **Lineage of the trace-radical quotient**
 
 The algebraic ingredients assemble a well-documented lineage. Harold Neville Vazeille
-Temperley and Elliott H. Lieb \cite{temperley-lieb1971} introduced the planar diagram
-algebra $TL_n$ of Catalan dimension $C_n$; Vaughan F. R. Jones \cite{jones1987} and
+Temperley and Elliott H. Lieb \cite{temperley-lieb1971} introduced the algebra $TL_n$,
+now presented by planar diagrams and of Catalan dimension $C_n$; Vaughan F. R. Jones \cite{jones1987} and
 Hans Wenzl \cite{wenzl1988} identified $TL_n(q)$ as the two-row GNS quotient of
-$H_n(q)$ via explicit Gram determinants and minimal idempotents; and Rosa C. Orellana
-\cite{orellana1998} together with Meinolf Geck and Sofia Lambropoulou
-\cite{geck-lambropoulou-2004} gave closed Young-diagram weight formulas characterizing
-weight-vanishing Markov trace radicals across Iwahori--Hecke towers. Categorically,
+$H_n(q)$ via minimal idempotents; and Rosa C. Orellana
+\cite{orellana1998} gave Markov-trace weights for Hecke algebras of type $B$ and $D$,
+after Meinolf Geck and Sofia Lambropoulou \cite{geck-lambropoulou-2004} classified the
+Markov traces on Hecke algebras of type $B$. Categorically,
 quotienting by pairings that vanish under every trace closure matches the universal
 skein construction of Christian Blanchet, Nathan Habegger, Gregor Masbaum, and Pierre
 Vogel \cite{bhmv1995}, Vladimir G. Turaev \cite{turaev2010}, and the negligible-morphism

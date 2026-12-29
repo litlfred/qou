@@ -1,3 +1,5 @@
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding), [*The Mass Endomorphism*](#chap:mass-endomorphism), [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement) and [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel).
+
 Positivity of the mass and its behaviour at roots of unity are both read off from a decomposition of the :refterm[Markov trace]{#markov-trace}: by representations for the first, by filtration for the second.
 
 [The Schur–Weyl proposition](#prop:schur-weyl-mass-decomposition) realises the Markov trace of an atomic braid as a normalised quantum trace on $V^{\otimes n}$, with $V$ two-dimensional, and splits it over partitions $\lambda \vdash 3A$. The positivity of categorical mass that this suggests is stated as a [remark](#rem:categorical-mass-positivity), resting on graded Euler characteristics of projective KLR modules, not as a theorem; a second [remark](#rem:mass-spectrum-generating-function) explains how the confined Laurent polynomial $P_K(q)$ yields a scalar mass by evaluation at the aether deformation parameter.

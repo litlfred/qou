@@ -9,7 +9,7 @@ import { proposition } from "../../schema/builders";
  */
 export default proposition({
   label: "prop:jet-filtration-binding-extensive",
-  title: "The jet-filtration binding is extensive (monotone in body order)",
+  title: "The jet-filtration binding is monotone in its body-order cutoff",
   lean: {
     ref: "qou:QOU.Mass.jetBinding_extensive",
     validation: "leanok",

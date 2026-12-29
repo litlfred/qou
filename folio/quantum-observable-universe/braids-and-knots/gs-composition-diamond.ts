@@ -8,7 +8,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["prop:gs-diamond-lemma", "prop:gs-normal-form-basis"],
-  cites: ["bokutchenli2011"],
+  cites: ["bokutchenli2011", "bergman1978"],
   proofs: ["prf:gs-composition-diamond"],
   tags: ["groebner-shirshov", "composition-diamond", "normal-form", "basis"],
   authorNotes: [

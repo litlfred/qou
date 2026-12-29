@@ -1,0 +1,134 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-29T20:28:48.308649+00:00",
+  "commitSha": "0f34c7f8e770dbaf11e4346f629050c1cef93bfb",
+  "assertions": [
+    {
+      "name": "Q1_W1_heavy_worse_than_L1",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "preregistered prediction; recorded as measured"
+    },
+    {
+      "name": "Q2_W2_heavy_not_below_0p12",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "preregistered prediction; recorded as measured"
+    },
+    {
+      "name": "Q3_W2_light_below_15",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "preregistered prediction; recorded as measured"
+    },
+    {
+      "name": "Q4_W2_all_worse_than_L1",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "preregistered prediction; recorded as measured"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 4,
+  "computation": "wulff-shape-constant",
+  "scriptFile": "wulff_shape_constant_probe.py",
+  "scriptHash": "9c709551256b",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/wulff_shape_constant_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/wulff_shape_constant_probe.py"
+  },
+  "description": "Target 5 step 6 (preregistered): the model's Wulff (equilibrium) shape, its exact four-term expansion and constant term, scored as arms W1/W2 against AME2020.",
+  "contentBlock": "prop:tetrahedral-simplicial-network-saturation",
+  "parameters": {
+    "work_dps": 95,
+    "duration_ms": 32918
+  },
+  "data": {
+    "preregistration": "computations/nuclear/PREREGISTRATION_wulff_shape_constant.md",
+    "anti_fit_protocol": {
+      "fitted_parameters_to_data": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "shape_rule": "least surface energy (Wulff), model energy only"
+    },
+    "wulff_shape": {
+      "definition": "|x|+|y|+|z| <= 12t, max(|x|,|y|,|z|) <= 8t (FCC, x+y+z even)",
+      "site_counts_t1_5": [
+        1289,
+        9201,
+        29881,
+        69473,
+        134121
+      ]
+    },
+    "wulff_total_per_nucleon_coeffs_MeV": {
+      "volume": "16.13451148",
+      "A^-1/3": "-18.92200474",
+      "A^-2/3": "1.598171985",
+      "constant": "3.413295749"
+    },
+    "cubic_holdout_t1_abs_residual_max": "3.47e-56",
+    "arms": {
+      "L1_no_recoil": {
+        "band_A_2_16_median_pct": "8.288602515065703562603944695168757629496411058698447450460395131579877706350426595180",
+        "band_A_17_56_median_pct": "1.011381964889431849294557290132382030155758470694005316476820450183320824453748160411",
+        "band_A_57_150_median_pct": "0.6452933807914347467170569365654864511260239734204514679200274798170557978419646326900",
+        "band_A_151_270_median_pct": "0.3900679965537417196470269199518234403918470221675020157574669254666763910343553442111",
+        "binding_2542_median_pct": "0.5079847472498657242834974728466460001096418014188899344277726524892335636989212726126",
+        "bound_2542_count": 2542
+      },
+      "W1_L1_plus_wulff_constant": {
+        "band_A_2_16_median_pct": "4.774903119796740125058588062897824257874603213911587017586116995804630142784569128404",
+        "band_A_17_56_median_pct": "1.884729043719662264977711301478080993838973267409838755765543951379932045860865585832",
+        "band_A_57_150_median_pct": "1.020315840800138189056617835972007804095105454778206160908019892641666884114961134806",
+        "band_A_151_270_median_pct": "0.6160486896602946740846478409720799717468098022772726360489545842987188938383792143392",
+        "binding_2542_median_pct": "0.8057478167016912583315050167803307024971988039170861857267885928791376530207584273090",
+        "bound_2542_count": 2542
+      },
+      "W2_full_wulff_expansion": {
+        "band_A_2_16_median_pct": "5.964651559736887898433625070729222868598571036919137340796879739836670830291836194781",
+        "band_A_17_56_median_pct": "5.027125654295487616899449858428109738777988387129811218115276612748723943306613563070",
+        "band_A_57_150_median_pct": "3.960487926308415791120116587968127270741477140875753390776159585922120536304096861769",
+        "band_A_151_270_median_pct": "3.680310148421789970497184782741612855267827679737322427006758892778480765930915276895",
+        "binding_2542_median_pct": "3.817624321597311364501000817704257262048350490230324173850448954970327401774479072918",
+        "bound_2542_count": 2542
+      }
+    },
+    "predictions": {
+      "Q1_W1_heavy_worse_than_L1": true,
+      "Q2_W2_heavy_not_below_0p12": true,
+      "Q3_W2_light_below_15": true,
+      "Q4_W2_all_worse_than_L1": true
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 030003, 2021)"
+    }
+  }
+}

@@ -6,7 +6,7 @@ $\langle x, y\rangle_F = \mathrm{tr}_M(xy)$, and the Markov trace $\mathrm{tr}_M
 with tower stabilisation $\mathrm{tr}_M \circ \iota = \mathrm{tr}_M$—is constructed
 over an arbitrary commutative ring $R$ with a unit parameter $q \in R^\times$ (and,
 at the two-row Markov parameter $z = q^3/(q^2 + 1)$, invertibility of $q^2 + 1$),
-without any ordering predicate on $R$ \cite{wenzl1988, jones1987}.
+without any ordering predicate on $R$; the classical constructions are those of \cite{wenzl1988, jones1987}.
 
 For $q \in \mathbb{C}$ with $\lvert q \rvert > 1$, one has $\lvert q \rvert > 0$ so
 $q \in \mathbb{C}^\times$ is a unit, and $\lvert q^2 + 1 \rvert \ge \lvert q \rvert^2 - 1 > 0$

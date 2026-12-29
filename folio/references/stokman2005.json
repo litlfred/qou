@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "stokman2005",
+  "type": "chapter",
+  "title": "Askey-Wilson functions and quantum groups",
+  "author": [
+    {
+      "family": "Stokman",
+      "given": "Jasper V."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0301330",
+  "note": "The non-compact ($|q|=1$ / modular-double) face of the $q$-Askey scheme: Askey-Wilson functions as matrix coefficients of the modular double of $U_q(\\mathfrak{sl}_2)$, with the Faddeev quantum dilogarithm / Ruijsenaars hyperbolic gamma as kernel. In QOU this is the HYPERBOLIC-knot side of the Askey dictionary (torus $\\to$ Rogers $q$-ultraspherical / real-$q$ saddle; hyperbolic $\\to$ non-compact Askey-Wilson / root-of-unity $\\Phi_q$ saddle); the $q \\leftrightarrow \\tilde q$ modular S-transform is the two-saddle structure of one $\\hat A_K$. Sole author J. V. Stokman (arXiv record math/0301330); published in Theory and Applications of Special Functions, Dev. Math. 13, Springer 2005, 411-442 (zbMATH Zbl 1219.33028; Crossref DOI 10.1007/0-387-24233-3_19), verified 2026-12-29.",
+  "container-title": "Theory and Applications of Special Functions",
+  "collection-title": "Developments in Mathematics",
+  "collection-number": 13,
+  "publisher": "Springer",
+  "publisher-place": "New York",
+  "page": "411-442",
+  "DOI": "10.1007/0-387-24233-3_19"
+}

@@ -15,7 +15,7 @@ constrained by:
    is formed from $m_e$ and $q_0$ with no fourth empirical input; $\mathfrak{Q}_\beta$
    is a calibration cross-check ([calibration inputs](#rem:calibration-inputs)) — neither is an independent input.
 
-2. **Precision.** $m_e$ has CODATA \cite{codata2022} precision $2.9 \times 10^{-10}$;
+2. **Precision.** $m_e$ has CODATA \cite{codata2022} precision $3.1 \times 10^{-10}$;
    $m_{\mathfrak{p}}/m_e$ has $1.7 \times 10^{-11}$; $m_\pi$
    has PDG \cite{pdg2024} precision $\sim 2 \times 10^{-6}$. Each is among the
    most precisely measured quantities in its sector. The muon ratio
@@ -24,7 +24,7 @@ constrained by:
 
 3. **Naturality.** The electron is the simplest charged lepton; the
    relation between $m_{\mathfrak{p}}/m_e$ and $q_0$ has $\mathrm{Vol}(4_1)$, the
-   simplest hyperbolic knot invariant \cite{kegel2024}, as its volume; the free-neutron decay is the
+   smallest volume of a hyperbolic link complement in $S^3$ \cite{kegel2024}, as its volume; the free-neutron decay is the
    simplest hadronic decay (one crossing change, no nuclear
    environment).
 

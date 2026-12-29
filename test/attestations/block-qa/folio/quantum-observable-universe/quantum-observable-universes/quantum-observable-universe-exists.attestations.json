@@ -259,6 +259,54 @@
         },
         "reviewed_tree": "f12f8bd19f3a13a7700af8e538166344e7a47e0b",
         "evidence": "Independent review 2026-12-29 (read-only subagent, own calculation, Lean statement read): time operator for twist in item 3, and the first remark checks the time conditions on R[G]; passed against the Lean statement."
+      },
+      {
+        "field_hash": {
+          "md": "2eb781da8de1",
+          "ts": "5dd36f259342",
+          "lean": "9a14c4b04709",
+          "lean_statement": "862c1dfe94c7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "dd70c4a92850f6e686ab1f0a3f498aec3e83df92",
+        "evidence": "Independent review 2026-12-29 (separate reviewing agent, sources read, not compiled by it): PASS, after an earlier FAIL for the missing time clause. exists_qouModel_timeMoves gives a QOUModel with twist q and TimeMoves, the truncation and the causal axioms; that items 1 to 3 are read off qouModel is disclosed."
+      },
+      {
+        "field_hash": {
+          "md": "34ccedbb182e",
+          "ts": "feaf373e99ca",
+          "lean": "7cac491f5f07",
+          "lean_statement": "1c114fbe03c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-thread-strands-of-degree-k",
+          "version": "v1"
+        },
+        "reviewed_tree": "c389f5ac7630d446cd4c45dd4998eaae794f23c1",
+        "evidence": "Review by the authoring thread, 2026-12-29 (not independent). Compared with comodule_universe_noether: existence over a nonzero Noetherian ring with s a unit and every q^n - 1 a unit is the instance noetherUniverse. The universal frame is prop:oq-su2-universal-frame, cited in the proof."
+      },
+      {
+        "field_hash": {
+          "md": "34ccedbb182e",
+          "ts": "feaf373e99ca",
+          "lean": "7cac491f5f07",
+          "lean_statement": "1c114fbe03c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-thread-strands-of-degree-k",
+          "version": "v1"
+        },
+        "reviewed_tree": "c389f5ac7630d446cd4c45dd4998eaae794f23c1",
+        "evidence": "Review by the authoring thread, 2026-12-29 (not independent). Existence is the instance noetherUniverse in comodule_universe_noether, under the same hypotheses."
       }
     ],
     "voice-branch-jargon": [

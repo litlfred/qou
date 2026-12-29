@@ -5,7 +5,7 @@ export default remark({
   label: "rem:leray-profile-construction",
   title: "Truncations of the Leray system for a discretely self-similar profile",
   uses: ["def:leray-profile", "def:aether-parameter", "rem:leray-profile-exclusions"],
-  cites: ["necas-ruzicka-sverak1996", "tsai1998", "chae2013adss"],
+  cites: ["necas-ruzicka-sverak1996", "tsai1998", "seregin2012", "chae2013adss"],
   authorNotes: [
     {
       kind: "refined-framing",

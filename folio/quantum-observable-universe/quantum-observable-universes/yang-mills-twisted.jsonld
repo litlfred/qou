@@ -20,6 +20,10 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-yang-mills-twisted"
   ],
+  "cites": [
+    "references/yang-mills1954",
+    "references/shaw1956thesis"
+  ],
   "tags": [
     "variational",
     "yang-mills",

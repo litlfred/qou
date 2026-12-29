@@ -18,7 +18,6 @@ export default theorem({
   cites: [
     "kobayashi-maskawa1973",
     "georgi-quinn-weinberg1974",
-    "sirlin1980",
     "marciano-sirlin2006",
     "hardy-towner2020",
   ],

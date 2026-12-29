@@ -21,7 +21,7 @@ Quantum Characteristic Classes $\kappa_n \in H^2(M, \mathcal{B})$
 Kummer / discrete-band sectors ($\chi(\mathcal{S}) \bmod n \neq 0$)
   (Thm.~\ref{thm:qu-to-qou}, Rem.~\ref{rem:fermionic-twisted-sectors})
   & Non-trivial $n$-th-root obstructions in $H^2(\mathcal{S}, \mu_n)$ when $n \nmid \chi(\mathcal{S})$
-  & \cite[Thm.~4.17]{yekutieli2010} \\[6pt]
+  & general case: \cite[Thm.~4.17]{yekutieli2010} \\[6pt]
 Direct Limit Algebra $\mathcal{A}_\infty$
   (Def.~\ref{def:direct-limit-algebra})
   & Global sections of a sheaf of twisted deformation algebras
@@ -32,11 +32,11 @@ Global gluing of $\mathcal{A}_\infty$
   & \cite[Thm.~0.10.1]{yekutieli2015-twisted-dq} \\[6pt]
 Vacuum State $\tau$
   (Prop.~\ref{prop:vacuum-state})
-  & Unique MC element in the pronilpotent DG Lie algebra
+  & MC element of the pronilpotent DG Lie algebra, up to gauge equivalence
   & \cite{yekutieli2009} \\[6pt]
 Mass Identity (Def.~\ref{def:mass-identity})
   & Nonabelian multiplicative integral; 2D nonabelian Stokes theorem
-  & \cite[Ch.~5--6]{yekutieli2015} \\[6pt]
+  & \cite[Ch.~4--6]{yekutieli2015} \\[6pt]
 Aether field $q(p)$
   (Def.~\ref{def:aether-parameter})
   & Local twisted deformation parameter; MC element varying over $M$
@@ -44,17 +44,17 @@ Aether field $q(p)$
 $\mathrm{SU}_q(2)$ gauge flow
   (Def.~\ref{def:quantum-gauge-group})
   & Pronilpotent deformation of the coordinate algebra
-  & \cite[\S2]{yekutieli2008} \\[6pt]
+  & \cite[\S\S2,~5]{yekutieli2008} \\[6pt]
 Descartes condition $\chi(\mathcal{S}) = -6$
   (\hyperref[def:archimedean-condition]{Def.~\ref*{def:archimedean-condition}};
   authoritative statement and proof in
   \hyperref[chap:brings-surface]{Chapter~\ref*{chap:brings-surface}})
   & Reeb Euler class $e(\xi) = -6 \in H^2(\mathcal{S}, \mathbb{Z})$; Kummer persistence $-6 \bmod n \neq 0$ for $n \nmid 6$ ($H^2(\mathcal{S}, \mathcal{O}^\times) = 0$)
-  & \cite{yekutieli2010}; Thm.~\ref{thm:qu-to-qou} \\[6pt]
+  & framework: \cite[Thm.~4.17]{yekutieli2010}; Thm.~\ref{thm:qu-to-qou} \\[6pt]
 Cosimplicial crossed groupoid
   (Conj.~\ref{conj:cosimplicial-crossed-groupoid})
   & Cosimplicial object in crossed groupoids; \v{C}ech nerve of a gerbe
-  & \cite[\S1--2]{yekutieli2010} \\[6pt]
+  & \cite[\S1]{yekutieli2014-descent} \\[6pt]
 Twisted $2$-cocycle $d(g_{ijk}) = a \cdot g \cdot a^{-1}$
   (Prop.~\ref{prop:descent-condition})
   & Twisted \v{C}ech cocycle in $H^2(M, \mathcal{O}_M^\times)$

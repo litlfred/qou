@@ -1,28 +1,9 @@
-import QOU.Transcendental.FluidDynamics.LogMeanChainRule
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
+import MathlibContrib.Analysis.LogMeanChainRule.ChainRuleEdge
 
 /-!
-# `LogMeanChainRule`, step 2 of 3: `chain_rule_edge`
+# `QOU.Transcendental.FluidDynamics.LogMeanChainRule.ChainRuleEdge` (import shim)
 
-Split from `QOU.Transcendental.FluidDynamics.LogMeanChainRule` so that each module carries one archimedean step (owner card
-2026-12-11, "Core moves, then split per precedent"). The overview is in the root file, which
-holds step 1. Names and namespaces are unchanged.
-
-Archimedean step: T3 chain_rule_edge
+This module moved to `MathlibContrib.Analysis.LogMeanChainRule.ChainRuleEdge` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.FluidDynamics.LogMeanChainRule.ChainRuleEdge` lines keep working.
 -/
-
-
-namespace QOU.Transcendental.FluidDynamics.LogMean
-
-variable {V E : Type*}
-
-
-/-- **Exact discrete chain rule on every edge:** `L · d₀ log ρ = d₀ ρ`. -/
-theorem chain_rule_edge (src tgt : E → V) (ρ : V → ℝ) (hρ : ∀ v, 0 < ρ v) (e : E) :
-    edgeWeight src tgt ρ e * incidence src tgt (fun v => Real.log (ρ v)) e =
-      incidence src tgt ρ e :=
-  logMean_mul_log_sub (hρ _) (hρ _)
-
-
-end QOU.Transcendental.FluidDynamics.LogMean

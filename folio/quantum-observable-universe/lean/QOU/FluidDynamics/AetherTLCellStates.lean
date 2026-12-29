@@ -1,9 +1,9 @@
-import MathlibContrib.Data.FluidDynamics.AetherTLCellStates
+import MathlibContrib.Data.Finset.AetherTLCellStates
 
 /-!
 # `QOU.FluidDynamics.AetherTLCellStates` (import shim)
 
-This module moved to `MathlibContrib.Data.FluidDynamics.AetherTLCellStates` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Data.Finset.AetherTLCellStates` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.FluidDynamics.AetherTLCellStates` lines keep working.
 -/

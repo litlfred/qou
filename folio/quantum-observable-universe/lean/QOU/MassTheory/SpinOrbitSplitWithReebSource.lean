@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.MassTheory.SpinOrbitSplitWithReebSource
+import MathlibContrib.Algebra.Polynomial.SpinOrbitSplitWithReebSource
 
 /-!
 # `QOU.MassTheory.SpinOrbitSplitWithReebSource` (import shim)
 
-This module moved to `MathlibContrib.Algebra.MassTheory.SpinOrbitSplitWithReebSource` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.Polynomial.SpinOrbitSplitWithReebSource` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.MassTheory.SpinOrbitSplitWithReebSource` lines keep working.
 -/

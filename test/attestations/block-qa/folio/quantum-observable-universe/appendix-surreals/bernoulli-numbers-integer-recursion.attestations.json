@@ -53,6 +53,22 @@
         },
         "reviewed_tree": "69fdf3c41af073a81d644acf0185a95ed0ca53f2",
         "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "1dde929c54d9",
+          "ts": "b2f3e12daf12",
+          "lean": "1831e3081bd4",
+          "lean_statement": "f7d6008c2140"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:credit-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "efac0557348e4e05c69a4caf841bd106953fc6bb",
+        "notes": "[re-stamp] Attribution only: a historical note or a name was added outside the mathematical statement; statement, proof steps and Lean unchanged. Owner card 2026-12-29 15:59Z (Add all 31 recommended)."
       }
     ]
   }

@@ -14,6 +14,7 @@ export default proof({
   cites: [
     "kassel2008",
     "bennequin1983",
+    "seifert1935",
     "reshetikhin-turaev1990",
     "kassel1995",
   ],

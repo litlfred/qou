@@ -1,3 +1,5 @@
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding), [*The Mass Endomorphism*](#chap:mass-endomorphism) and [*Mass Analysis*](#chap:mass-theory).
+
 The ladder sections end with the quantum dilogarithm as the analytic carrier of the decay channel, and the brane-tower conjecture already uses it as the transient part of the mass. This section asks how far the dilogarithm can be handled categorically: which parts of a trace-based mass are independent of conventions, when the dilogarithm sum truncates, and which pentagon identities it satisfies before and after archimedean realisation.
 
 The setup fixes the combinatorics of atomic braids. The [interface composition](#def:canonical-braid-interface-composition) classifies the $A - 1$ inter-nucleon generators by the flavour pair they join, and its tables count them by ordering and by nuclide. [Structural gap invariance](#prop:rigid-monoidal-structural-gap-invariance) shows that any gap of the form $F - G(\lvert\tau\rvert)$ depends only on the :refterm[Markov trace]{#markov-trace} and so is unchanged by the choice of operator-volume convention.
