@@ -189,3 +189,61 @@ match blocks of equal weight, so they might reduce weight `w` to finitely many
 families. That has not been tried. A Lean version of the weight-2 certificate is
 possible but not started: the certificates are polynomial-coefficient checks, which
 `norm_num`/`positivity` can in principle replay.
+
+## Addendum 4 — weights 3 and 4, and the large-gap model for every weight
+
+Owner choice 2026-12-29: look for a general argument, literature first.
+
+**Literature.** No prior result on this ordering was found. Searched: the ingested
+library (`library/INDEX.md`, section and OCR text for abacus, 3-core, concave order,
+stochastic domination, majorisation) and the web (Plancherel measure on blocks, cores
+and quotients, Kerov's central limit theorem, core size under Plancherel). The nearest
+items concern the size of the core of a Plancherel-random partition (arXiv 2111.05970)
+and the Murnaghan–Nakayama rule for deflations (library `arxiv-1202.0067v3`); neither
+addresses dimensions within one block.
+
+**Weights 3 and 4 (exact closed form).** `covariance_kernel_a2_block_closed_form.py`
+gives the closed form of a block of any weight. Weight 3 (22 members) matches the exact
+data in all 45 blocks with `n ≤ 45` (V3). Concave order holds in every weight-3 block
+with gaps `x, y ≤ 600` (H9) and every weight-4 block with `x, y ≤ 150` (H10). The
+smallest slack is again on the edge `x = 1`. Negative weight sits on 3 to 5 members at
+weight 3 and on 8 to 13 members (20 different sets) at weight 4. The order of the
+dimensions against the signs takes 82 forms at weight 3, so the weight-2 certificate
+does not carry over cell by cell.
+
+**The large-gap model.** Put the runner tops at `s·(0, a, a + b)` and let `s → ∞`.
+Every linear factor of the closed form is a runner distance, and to leading order
+
+- `f ≈ binom(w; n) · f_{λ⁰} f_{λ¹} f_{λ²} · Π_r g_r^{n_r}`, with `g_r = 1/Π_{r'≠r} |p_r − p_{r'}|`;
+- `D ≈ Σ_r n_r u_r`, with `u_r = (p_r − p̄)²`;
+
+where `n_r = |λ^r|`. So the `f²`-weighted measure on the block becomes
+`Multinomial(w; π)`, `π_r ∝ g_r²`, times an independent Plancherel measure on each
+runner. This was checked against the closed form at `s = 10⁷` (relative error
+`4.5·10⁻⁷`, weight 3). With `P(t) = Π_r (t − p_r)`, `1/g_r = |P'(p_r)| = |3u_r − e|`,
+so the middle runner has the smallest `u` and the largest `g`, and the two outer
+runners have `u` and `1/g` in the same order. In words, a bead that sits further from
+the centre of the three runners both adds more to `D` and adds less to `f`.
+
+- **Weight 1** of the model is then Chebyshev's sum inequality: `u` and `g` are
+  oppositely ordered.
+- **H11** (preregistered): concave order holds strictly in the model for every weight
+  `1 ≤ w ≤ 8` and `a, b ≤ 15` (weight 9 was still running when this was written). On
+  interior rays of the exact blocks the normalised slack falls like `1/s`. That decay is
+  the near-tie of the lowest members inside one bead-count class, not a degenerate
+  inequality.
+- **H12** (preregistered) **FAILS.** Abel summation over the three runners reduces the
+  model to two one-runner statements: (A) beads on the lowest-`g` runner covary
+  negatively with `min(f, t)`, and (B) beads on the highest-`g` runner covary
+  positively. Both held in every case up to weight 3. They fail at weight 4 (6 cases,
+  gaps `(1, 11)` and `(1, 12)` and mirrors) and again at weight 8 with moderate gaps
+  `(7, 6)` and `(9, 11)`. They also fail rarely for arbitrary, non-geometric `g`. So the
+  inequality in the model depends on the `u` values themselves, not only on their
+  order, and this split is not a proof route. The stronger orderings
+  `c_lo ≤ c_mid ≤ c_hi` and "both outer runners `≤ 0`" fail more often (2.4 % and 13 %).
+
+**Still open.** A proof of the model for every weight, which would settle every block
+with both gaps large. The edges, where one gap stays bounded, form a separate limit (two
+runners at a finite gap, the third far away) and carry the smallest slack, which falls
+like `s^{−3w}` along `x = 1`. Probes: `covariance_kernel_a2_weight3_probe.py`,
+`covariance_kernel_a2_large_gap_limit_probe.py`.
