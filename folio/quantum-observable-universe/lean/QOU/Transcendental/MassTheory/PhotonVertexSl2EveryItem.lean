@@ -72,7 +72,7 @@ theorem photon_vertex_sl2_every_item :
   · rw [(vertex B).trace_neg, trace_vertex B]; linarith
   · rintro ⟨X, hX⟩
     refine (PhotonVertexRoots.no_square_root (K := ℝ)).2 hq hh ⟨NormedSpace.exp ((2 : ℝ)⁻¹ • X), ?_⟩
-    rw [hX, ← Matrix.exp_add_of_commute ((2 : ℝ)⁻¹ • X) _ (Commute.refl _), ← add_smul]
+    rw [hX, ← ((2 : ℝ)⁻¹ • X).exp_add_of_commute _ (Commute.refl _), ← add_smul]
     norm_num
   · show _ = -1 - 4 * Real.sinh x ^ 2
     rw [trace_vertex B, Real.sinh_eq]; ring
