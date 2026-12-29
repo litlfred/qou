@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T03:30:08Z
-updated_at: 2026-12-26T14:05:00Z
+updated_at: 2026-12-29T10:30:00Z
 parent: qou-m6dn
 ---
 
@@ -76,3 +76,12 @@ Scope (a): the "first variation of the hook functional vanishes, so the Gaussian
 
 ## 2026-12-26: scale law on new n = 41..48 (N28 thread)
 Preregistered `computations/probes/covariance_kernel_a2_scale_law_probe.py` (commit 0b8ab11695, before any n >= 41 run). H3 PASS: c(n) = A(n)/(n^{3/2} sqrt(ln n)) in [0.0700, 0.0725] for n = 41..48 (c ~ 0.0706, levelling at n = 46..48). H4 PASS: A(n)/n^{3/2} still rising (0.1368 at 40 -> 0.1389 at 48). So Cov(ln f, omega3) ~ -0.0706 n^{3/2} sqrt(ln n) on n <= 48; band too wide to separate sqrt(ln n) from nearby powers. Next step for a proof: the coefficient of the third Kerov-Chebyshev mode in the linear part of ln f (not in the literature found). A2 stays open (rule 13a). PR #19927 merged (growth exponent); results PR follows.
+Preregistered `computations/probes/covariance_kernel_a2_scale_law_probe.py` (commit 0b8ab11695, before any n >= 41 run). H3 PASS: c(n) = A(n)/(n^{3/2} sqrt(ln n)) in [0.0700, 0.0725] for n = 41..48 (c ~ 0.0706, levelling at n = 46..48). H4 PASS: A(n)/n^{3/2} still rising (0.1368 at 40 -> 0.1389 at 48). So Cov(ln f, omega3) ~ -0.0706 n^{3/2} sqrt(ln n) on n <= 48; band too wide to separate sqrt(ln n) from nearby powers. Next step for a proof: the coefficient of the third Kerov-Chebyshev mode in the linear part of ln f (not in the literature found). A2 stays open (rule 13a). PR #19927 merged (growth exponent); results PR follows.
+
+## 2026-12-29: A2 splits over the 3-blocks of S_n (thread "Fill in Lean W1-W4, C and D2", PR #21519, issue #21518)
+Identity: Cov(ln f, omega3) = (|C3|/n!) sum over 3-cores kappa of S(kappa), S(kappa) = sum over the block of f chi(3-cycle) ln f; each block's signed f chi sum is 0 (block orthogonality), so S is normalisation-free.
+Preregistered probe covariance_kernel_a2_ln_ribbon_peeling_probe.py (exact: ln f = sum_p v_p(f) ln p):
+- H (per 3-ribbon core mu) FAILS at mu=(3,2,1), n=9, as predicted (route 4's core). Scope (a).
+- H2/H3 (per 3-block) PASS: every block strictly negative, every n <= 60. A2 itself now exact to n = 60.
+- PROVED for all n: weight-1 blocks (leg lengths 0,1,2 on the abacus; f_mid = f_0 + f_2; S = -f_kappa * binary-entropy term < 0).
+Open: weight >= 2 blocks. Leads: Scopes [w:k] pairs / Chuang-Rouquier derived equivalence; the 3-quotient. Audit docs/audits/2026-12-29-qou-ogrk-a2-splits-over-3-blocks.md. Bean stays open.
