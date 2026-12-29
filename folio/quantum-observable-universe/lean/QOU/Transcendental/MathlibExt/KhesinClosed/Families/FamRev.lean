@@ -18,11 +18,11 @@ namespace MathlibExt.KhesinClosed
 noncomputable section
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrected.E3 H}
-  {M : Type*} [MetricSpace M] [ChartedSpace H M] [MeasurableSpace M] {ν : Measure M} {P : Type*}
+  {M : Type*} [MetricSpace M] [ChartedSpace H M] [MeasurableSpace M] {ν₀ ν : Measure M} {P : Type*}
 variable {m : M} {a b : P → M → ℝ → M}
 
 /-- **Reversing the curves.** -/
-theorem Fam.rev (ha : Fam I ν m a) : Fam I ν m fun p x => rev 1 (a p x) := by
+theorem Fam2.rev (ha : Fam2 I ν₀ ν m a) : Fam2 I ν₀ ν m fun p x => rev 1 (a p x) := by
   have hr : ∀ t ∈ Icc (0 : ℝ) 1, 1 - t ∈ Icc (0 : ℝ) 1 := fun t ht =>
     ⟨by linarith [ht.2], by linarith [ht.1]⟩
   refine ⟨fun p x => piecewiseC1_rev (ha.smooth p x), fun p t ht => ha.meas p _ (hr t ht),
@@ -37,6 +37,11 @@ theorem Fam.rev (ha : Fam I ν m a) : Fam I ν m fun p x => rev 1 (a p x) := by
     rw [Real.dist_eq] at hd ⊢
     rw [abs_sub_comm] at hd
     convert hd using 2; ring
+
+
+/-- `Fam` is `Fam2` with one measure. -/
+theorem Fam.rev (ha : Fam I ν m a) : Fam I ν m fun p x => rev 1 (a p x) :=
+  Fam2.rev ha
 
 end
 
