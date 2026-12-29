@@ -16,14 +16,17 @@ $$
 $$
 the :defterm[chain of the volume form]{#volume-form-chain}. It is formed in the same way over a residue field of $R$, from the image of $\tau(\eta)$. When it is exact, its second map gives the relations of the ring, the next one the relations between the relations, and so on, and after $k$ steps nothing is left over.
 
-**Fundamental strands.** Let $(\mathbf{C}, A, \tau)$ be a [model of a quantum universe](#def:quantum-universe-model) over $R$, with $\tau_{\mathcal D} \colon \mathbf{C} \to \mathcal{D}_R$. Let $Y_{\mathrm f}$ be an object of $\mathbf{C}$ with image $Y = \tau_{\mathcal D}(Y_{\mathrm f})$. It is a **:defterm[fundamental strand]{#fundamental-strand}** of degree $k$ if $Y$ carries a volume form of degree $k$ with the following four properties.
+**Fundamental strands.** Let $(\mathbf{C}, A, \tau)$ be a [model of a quantum universe](#def:quantum-universe-model) over $R$, with $\tau_{\mathcal D} \colon \mathbf{C} \to \mathcal{D}_R$. Let $Y_{\mathrm f}$ be an object of $\mathbf{C}$ with image $Y = \tau_{\mathcal D}(Y_{\mathrm f})$. It is a **:defterm[fundamental strand]{#fundamental-strand}** of degree $k$ if $Y$ carries a volume form of degree $k$ with the following five properties.
 
 - **N0** *(Continuum)* The vacuum states of $n$ copies of $Y$ grow like a power of $n$: over every residue field of $R$, the dimension of the part of degree $n$ of each vacuum ring of $Y$ is bounded by a polynomial in $n$.
+- **N1** *(No hidden symmetry)* The symmetry seen by $Y$ has no hidden charge: $Y$ has a dual $Y^*$, and $\mathrm{Ad}(Y) = \ker(\mathrm{ev}_Y \colon Y \otimes Y^* \to \varnothing)$ satisfies $\mathrm{Ad}(Y) \neq 0$ and $\mathrm{Hom}(\varnothing, \mathrm{Ad}(Y)) = 0$.
 - **N2** *(One volume)* Every law of $Y$, and every identity among its laws, is a partial derivative of the volume form: over every residue field of $R$, the chain of the volume form is exact.
 - **W2** *(Antisymmetry)* One turn of $Y$ in time is a unit, $T_Y = s \cdot \mathrm{id}_Y$ with $s \in R^{\times}$, and every crossing of two neighbouring strands of $Y^{\otimes k}$ acts on $\pi$ by one scalar $c \in R$ with $(-c)^{k-1} s = 1$. For $k \ge 3$, also $1 - c$ is not a zero divisor.
 - **W3** *(Chirality)* One strand carried once around another is not the identity: $\tau(\beta_{Y_{\mathrm f},Y_{\mathrm f}})^2 \neq \mathrm{id}$.
 
 In degree two, W2 reads $\pi \circ \beta_{Y,Y} = -s^{-1}\,\pi$. The volume form is counted with W2, the condition that says how crossings act on it. Every degree $k \ge 2$ is allowed.
+
+**What N1 asks.** Both conditions are about the map $\mathrm{ev}_Y$, so the kernel need not exist as an object: $\mathrm{ev}_Y$ is not a monomorphism, and a morphism $x \colon \varnothing \to Y \otimes Y^*$ with $\mathrm{ev}_Y \circ x = 0$ is zero. By duality such an $x$ is an endomorphism of $Y$ whose closed loop has the value zero. So N1 says that an endomorphism of $Y$ with loop value zero is zero. It holds when $Y$ has only scalar endomorphisms, its loop value is not a zero divisor, and $\mathrm{ev}_Y$ is not a monomorphism.
 
 **What N0 and N2 ask.** Many copies of a strand behave like functions on a space with finitely many directions, which is N0. The volume form accounts for the vacuum completely and in finitely many steps, which is N2. So an observer can compute with finite data. Over a field, a ring of this kind is called Artin–Schelter regular. The last term of the chain is the line of the volume form, so the regular ring and the volume form are one datum: a quadratic Koszul Gorenstein algebra of global dimension $k$ is the ring of the length-two partials of a form of degree $k$ \cite{dubois-violette2007-multilinear}.
 
