@@ -107,3 +107,8 @@ Large-gap model for every weight: Multinomial(w; pi) over the runners times Plan
 pi_r ~ g_r^2, D = sum n_r u_r, with u and g oppositely ordered. Weight 1 of the model is Chebyshev.
 H11: the model holds strictly for weights 1-8. H12 FAILS: the Abel one-runner split breaks at w = 4 and w = 8.
 STILL OPEN: a proof of the model for every weight; the edge regime (one gap bounded) as a separate limit.
+
+## 2026-12-29 — exact one-bead form of the model (PR on branch claude/a2-model-proof-2026-12-29)
+g_mid = g_a + g_b and D = (we + Y)/3. Size-biasing by one bead turns the model claim into: one Plancherel growth step
+on the middle runner beats both outer runners, averaged over weight-(w-1) states. H13 PASS: identity exact for w <= 6.
+Fails state by state and with the bead counts fixed (5-7%), so the multinomial average is essential. STILL OPEN.
