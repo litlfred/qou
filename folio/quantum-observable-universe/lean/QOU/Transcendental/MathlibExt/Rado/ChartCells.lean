@@ -3,6 +3,7 @@ Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
 import QOU.Transcendental.MathlibExt.Rado.ChartRuns
 import QOU.Transcendental.MathlibExt.Rado.ChainOrder
+import QOU.Transcendental.MathlibExt.Rado.ChartSystem.PmMemSource
 
 /-!
 # The cells of one disc

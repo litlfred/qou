@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
-import QOU.Transcendental.MathlibExt.Rado.ChartDisc
+import QOU.Transcendental.MathlibExt.Rado.RSCover.ExistsMinimalSubcover
 
 /-!
 # A good cover of a compact Riemann surface by chart discs
@@ -26,6 +26,10 @@ The construction:
    two closed discs always miss one of them. Then `ChartDisc.not_γ_subset_E` applies.
 
 No axiom, no `sorry`.
+
+The earlier results, one per module, are in `RSCover/`.
+
+Archimedean step: T3 `exists_goodCover`
 -/
 
 namespace MathlibExt.Rado
@@ -33,136 +37,6 @@ namespace MathlibExt.Rado
 open Set Metric Topology Manifold
 
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X]
-
-/-- A surface modelled on `ℂ` has three distinct points. -/
-theorem exists_three_points [Nonempty X] : ∃ a : Fin 3 → X, Function.Injective a := by
-  obtain ⟨x⟩ := ‹Nonempty X›
-  set φ := chartAt ℂ x
-  obtain ⟨ε, hε, hball⟩ := isOpen_iff.1 φ.open_target _ (mem_chart_target ℂ x)
-  let z : Fin 3 → ℂ := fun k => φ x + ((k : ℕ) * (ε / 3) : ℝ)
-  have hz : ∀ k, z k ∈ φ.target := by
-    intro k
-    apply hball
-    have hk : (k : ℕ) ≤ 2 := Nat.lt_succ_iff.1 k.isLt
-    have hk' : ((k : ℕ) : ℝ) ≤ 2 := by exact_mod_cast hk
-    have h0 : 0 ≤ ((k : ℕ) : ℝ) * (ε / 3) := by positivity
-    rw [mem_ball, dist_eq_norm]
-    change ‖φ x + (((k : ℕ) * (ε / 3) : ℝ) : ℂ) - φ x‖ < ε
-    rw [add_sub_cancel_left, Complex.norm_real, Real.norm_of_nonneg h0]
-    nlinarith
-  refine ⟨fun k => φ.symm (z k), fun k l hkl => ?_⟩
-  have := φ.symm.injOn (hz k) (hz l) hkl
-  simp only [z, add_right_inj, Complex.ofReal_inj] at this
-  have h3 : ε / 3 ≠ 0 := by positivity
-  have := mul_right_cancel₀ h3 this
-  exact Fin.ext (by exact_mod_cast this)
-
-/-- A chart radius at `x` whose closed double lies in the chart's target and avoids the chart
-images of the given finitely many other points. -/
-theorem exists_small_radius (x : X) (A : Finset X) :
-    ∃ r : ℝ, 0 < r ∧ closedBall (chartAt ℂ x x) (2 * r) ⊆ (chartAt ℂ x).target ∧
-      ∀ a ∈ A, a ≠ x → a ∈ (chartAt ℂ x).source →
-        2 * r < dist (chartAt ℂ x x) (chartAt ℂ x a) := by
-  set φ := chartAt ℂ x
-  obtain ⟨ε, hε, hball⟩ := isOpen_iff.1 φ.open_target _ (mem_chart_target ℂ x)
-  set B : Set X := {a | a ∈ A ∧ a ≠ x ∧ a ∈ φ.source}
-  have hBfin : B.Finite := A.finite_toSet.subset fun a ha => ha.1
-  have hpos : ∀ a ∈ B, 0 < dist (φ x) (φ a) := by
-    intro a ha
-    refine dist_pos.2 fun h => ha.2.1 ?_
-    exact (φ.injOn ha.2.2 (mem_chart_source ℂ x) h.symm)
-  obtain ⟨δ, hδ, hδB⟩ : ∃ δ > 0, ∀ a ∈ B, δ ≤ dist (φ x) (φ a) := by
-    rcases B.eq_empty_or_nonempty with hB | hB
-    · exact ⟨1, one_pos, by simp [hB]⟩
-    · obtain ⟨a₀, ha₀, hmin⟩ := exists_min_image B (fun a => dist (φ x) (φ a)) hBfin hB
-      exact ⟨_, hpos a₀ ha₀, hmin⟩
-  refine ⟨min (ε / 3) (δ / 3), by positivity, ?_, ?_⟩
-  · refine (closedBall_subset_ball ?_).trans hball
-    have := min_le_left (ε / 3) (δ / 3); linarith
-  · intro a ha hax has
-    have := hδB a ⟨ha, hax, has⟩
-    have := min_le_right (ε / 3) (δ / 3); linarith
-
-/-- **Generic radii, chosen one at a time.** For finitely many chart centres with room `2 rₖ`,
-there are radii `ρₖ ∈ (rₖ, 2 rₖ)` whose chart circles pairwise meet in finitely many points. -/
-theorem exists_generic_radii [T2Space X] [IsManifold 𝓘(ℂ) 1 X] :
-    ∀ (n : ℕ) (x : Fin n → X) (c : Fin n → ℂ) (r : Fin n → ℝ), (∀ k, 0 < r k) →
-      (∀ k, closedBall (c k) (2 * r k) ⊆ (chartAt ℂ (x k)).target) →
-      ∃ ρ : Fin n → ℝ, (∀ k, ρ k ∈ Ioo (r k) (2 * r k)) ∧
-        ∀ k l, k ≠ l → (chartCircle (x k) (c k) (ρ k) ∩ chartCircle (x l) (c l) (ρ l)).Finite
-  | 0, _, _, _, _, _ => ⟨fun k => k.elim0, fun k => k.elim0, fun k => k.elim0⟩
-  | n + 1, x, c, r, hr, hb => by
-    obtain ⟨ρ, hρ, hfin⟩ := exists_generic_radii n (fun k => x k.castSucc) (fun k => c k.castSucc)
-      (fun k => r k.castSucc) (fun k => hr _) (fun k => hb _)
-    have hρ0 : ∀ k, 0 ≤ ρ k := fun k => (hr _).le.trans (hρ k).1.le
-    have hsph : ∀ k, sphere (c k.castSucc) (ρ k) ⊆ (chartAt ℂ (x k.castSucc)).target :=
-      fun k => sphere_subset_closedBall.trans
-        ((closedBall_subset_closedBall (hρ k).2.le).trans (hb _))
-    obtain ⟨ρn, hρn, hfinn⟩ := exists_generic_chartCircle (fun k : Fin n => x k.castSucc)
-      (fun k => c k.castSucc) ρ hρ0 hsph (x (Fin.last n)) (c (Fin.last n)) (hr _).le
-      (by linarith [hr (Fin.last n)]) (hb _)
-    refine ⟨Fin.snoc ρ ρn, fun k => ?_, fun k l hkl => ?_⟩
-    · induction k using Fin.lastCases with
-      | last => simpa using hρn
-      | cast k => simpa using hρ k
-    · induction k using Fin.lastCases with
-      | last =>
-        induction l using Fin.lastCases with
-        | last => exact absurd rfl hkl
-        | cast l => simpa using hfinn l
-      | cast k =>
-        induction l using Fin.lastCases with
-        | last => simpa [inter_comm] using hfinn k
-        | cast l =>
-          simpa using hfin k l (fun h => hkl (by rw [h]))
-
-/-- Of three distinct points, one differs from two given points. -/
-theorem exists_ne_ne {a : Fin 3 → X} (ha : Function.Injective a) (u v : X) :
-    ∃ j, a j ≠ u ∧ a j ≠ v := by
-  by_contra! h
-  have h01 : a 0 ≠ a 1 := ha.ne (by decide)
-  have h02 : a 0 ≠ a 2 := ha.ne (by decide)
-  have h12 : a 1 ≠ a 2 := ha.ne (by decide)
-  by_cases h0 : a 0 = u
-  · exact h12 ((h 1 (h0 ▸ h01.symm)).trans (h 2 (h0 ▸ h02.symm)).symm)
-  by_cases h1 : a 1 = u
-  · exact h02 ((h 0 h0).trans (h 2 (h1 ▸ h12.symm)).symm)
-  · exact h01 ((h 0 h0).trans (h 1 h1).symm)
-
-/-- **A minimal covering subfamily.** If finitely many closed chart discs cover, some subfamily
-covers and each of its open discs has a point outside every other closed disc of the
-subfamily. -/
-theorem exists_minimal_subcover [T2Space X] {n : ℕ} (d : Fin n → ChartDisc X)
-    (hcov : ⋃ k, (d k).E = univ) :
-    ∃ s : Finset (Fin n), (⋃ k ∈ s, (d k).E = univ) ∧
-      ∀ k ∈ s, ∃ p ∈ (d k).D, ∀ l ∈ s, l ≠ k → p ∉ (d l).E := by
-  set P : Set (Finset (Fin n)) := {s | ⋃ k ∈ s, (d k).E = univ}
-  have hP : P.Nonempty := ⟨Finset.univ, by simpa [P] using hcov⟩
-  obtain ⟨s, hs, hmin⟩ := exists_min_image P Finset.card P.toFinite hP
-  have hs' : ⋃ k ∈ s, (d k).E = univ := hs
-  refine ⟨s, hs', fun k hk => ?_⟩
-  by_contra! hno
-  -- then `s.erase k` still covers
-  have hcl : IsClosed (⋃ l ∈ s.erase k, (d l).E) :=
-    isClosed_biUnion_finset fun l _ => (d l).isClosed_E
-  have hD : (d k).D ⊆ ⋃ l ∈ s.erase k, (d l).E := by
-    intro p hp
-    obtain ⟨l, hl, hlk, hpl⟩ := hno p hp
-    exact mem_biUnion (Finset.mem_erase.2 ⟨hlk, hl⟩) hpl
-  have hE : (d k).E ⊆ ⋃ l ∈ s.erase k, (d l).E := by
-    rw [ChartDisc.E_eq_D_union_γ]
-    exact union_subset hD ((d k).γ_subset_closure_D.trans (closure_minimal hD hcl))
-  have hcov' : ⋃ l ∈ s.erase k, (d l).E = univ := by
-    refine eq_univ_of_forall fun y => ?_
-    have hy : y ∈ ⋃ l ∈ s, (d l).E := hs' ▸ mem_univ y
-    obtain ⟨l, hl, hyl⟩ := mem_iUnion₂.1 hy
-    by_cases hlk : l = k
-    · exact hE (hlk ▸ hyl)
-    · exact mem_biUnion (Finset.mem_erase.2 ⟨hlk, hl⟩) hyl
-  have := hmin (s.erase k) hcov'
-  rw [Finset.card_erase_of_mem hk] at this
-  have : 0 < s.card := Finset.card_pos.2 ⟨k, hk⟩
-  omega
 
 /-- **A good cover of a compact Riemann surface.** Finitely many chart discs whose closed discs
 cover the surface, whose boundary circles pairwise meet in finitely many points, with no

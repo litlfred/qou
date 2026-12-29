@@ -1,8 +1,11 @@
 /-
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
-import QOU.Transcendental.MathlibExt.Rado.ChartSystem
-import QOU.Transcendental.MathlibExt.Rado.RunsNat
+import QOU.Transcendental.MathlibExt.Rado.ChartRuns.SegOne
+import QOU.Transcendental.MathlibExt.Rado.Chains.PsetNil
+import QOU.Transcendental.MathlibExt.Rado.Chains.PsetNil
+import QOU.Transcendental.MathlibExt.Rado.ChartRuns.SegZero
+import QOU.Transcendental.MathlibExt.Rado.ChartSystem.PmMemSource
 
 /-!
 # The runs of a circle through a disc
@@ -16,6 +19,10 @@ at `m`, each run is a path whose ends lie on the boundary circle and whose other
 open disc. Every in segment of circle `j` lies in exactly one run.
 
 No axiom, no `sorry`.
+
+The earlier results, one per module, are in `ChartRuns/`.
+
+Archimedean step: T3 `circle_runs`
 -/
 
 namespace MathlibExt.Rado
@@ -26,74 +33,11 @@ namespace Segs
 
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] {ι : Type*} (d : ι → ChartDisc X)
 
-/-- Positions `1, …, N` past `o` have distinct residues. -/
-theorem res_inj {N o x y : ℕ} (hx : 1 ≤ x) (hxN : x ≤ N) (hy : 1 ≤ y) (hyN : y ≤ N)
-    (h : (o + x) % N = (o + y) % N) : x = y := by
-  have h' : x % N = y % N := Nat.ModEq.add_left_cancel' o h
-  rcases le_total x y with hxy | hxy
-  · have hd : N ∣ y - x := Nat.dvd_of_mod_eq_zero (Nat.sub_mod_eq_zero_of_mod_eq h'.symm)
-    by_contra hne
-    have := Nat.le_of_dvd (by omega) hd
-    omega
-  · have hd : N ∣ x - y := Nat.dvd_of_mod_eq_zero (Nat.sub_mod_eq_zero_of_mod_eq h')
-    by_contra hne
-    have := Nat.le_of_dvd (by omega) hd
-    omega
-
-theorem mem_D_of {m : ι} {x : X} (hE : x ∈ (d m).E) (hγ : x ∉ (d m).γ) : x ∈ (d m).D := by
-  rw [(d m).E_eq_D_union_γ] at hE
-  exact hE.resolve_right hγ
-
-theorem cplx_mem_ball {m : ι} {x : X} (hx : x ∈ (d m).D) :
-    cplx ((d m).φ x) ∈ ball (cplx (d m).c) (d m).ρ := by
-  have := φ_mem_ball d hx
-  rw [mem_ball] at this ⊢
-  rwa [cplx.dist_map]
-
-theorem cplx_mem_sphere {m : ι} {x : X} (hx : x ∈ (d m).γ) :
-    cplx ((d m).φ x) ∈ sphere (cplx (d m).c) (d m).ρ := by
-  have := φ_mem_sphere d hx
-  rw [mem_sphere] at this ⊢
-  rwa [cplx.dist_map]
-
 variable (hfin : ∀ i j, i ≠ j → ((d i).γ ∩ (d j).γ).Finite) [Finite ι]
+
 include hfin
 
 variable [T2Space X] (m : ι)
-
-/-- Every segment has an edge of the chart system at `m` that is this segment when it lies in the
-closed disc. -/
-theorem exists_toE (σ : S d hfin) :
-    ∃ e : Em d hfin m, π d hfin σ '' Icc 0 1 ⊆ (d m).E → e.1 = σ := by
-  by_cases h : π d hfin σ '' Icc 0 1 ⊆ (d m).E
-  · exact ⟨⟨σ, h⟩, fun _ => rfl⟩
-  · exact ⟨cE d hfin m ⟨0, by have := six_le d hfin m; omega⟩, fun h' => absurd h' h⟩
-
-/-- A segment as an edge of the chart system at `m` (a fixed default when it does not lie in the
-closed disc). -/
-noncomputable def toE (σ : S d hfin) : Em d hfin m := (exists_toE d hfin m σ).choose
-
-theorem toE_val {σ : S d hfin} (h : π d hfin σ '' Icc 0 1 ⊆ (d m).E) :
-    (toE d hfin m σ).1 = σ :=
-  (exists_toE d hfin m σ).choose_spec h
-
-/-- The segment of circle `j` at position `t` past `o`. -/
-noncomputable def seg (j : ι) (o t : ℕ) : S d hfin :=
-  ⟨j, ⟨(o + t) % n d hfin j, Nat.mod_lt _ (by have := six_le d hfin j; omega)⟩⟩
-
-/-- The vertex of circle `j` at position `t` past `o`. -/
-noncomputable def vert (j : ι) (o t : ℕ) : X := pt d j (T d hfin j ((o + t) % n d hfin j))
-
-omit [T2Space X] in
-theorem seg_zero (j : ι) (o t : ℕ) : π d hfin (seg d hfin j o t) 0 = vert d hfin j o t := by
-  rw [π_zero]; rfl
-
-omit [T2Space X] in
-theorem seg_one (j : ι) (o t : ℕ) : π d hfin (seg d hfin j o t) 1 = vert d hfin j o (t + 1) := by
-  rw [π_one]
-  simp only [seg, vert]
-  rw [pt_T_succ d hfin j _ (Nat.mod_lt _ (by have := six_le d hfin j; omega)), Nat.mod_add_mod,
-    ← add_assoc]
 
 /-- **The runs of circle `j`.** -/
 theorem circle_runs (j : ι) (hj : j ≠ m) (o : ℕ) (ho : o < n d hfin j)

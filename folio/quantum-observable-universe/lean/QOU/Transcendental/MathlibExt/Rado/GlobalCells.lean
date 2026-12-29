@@ -1,7 +1,8 @@
 /-
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
-import QOU.Transcendental.MathlibExt.Rado.FaceCells
+import QOU.Transcendental.MathlibExt.Rado.GlobalCells.DenseComplGammaMap
+import QOU.Transcendental.MathlibExt.Rado.ChartSystem.PmMemSource
 
 /-!
 # The cell structure of a good cover
@@ -14,6 +15,10 @@ and the cells of all the discs form a finite cell structure: distinct discs may 
 cell, and we keep each open cell once.
 
 No axiom, no `sorry`.
+
+The earlier results, one per module, are in `GlobalCells/`.
+
+Archimedean step: T3 `exists_cellStructure`
 -/
 
 namespace MathlibExt.Rado
@@ -25,62 +30,7 @@ namespace Segs
 variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X] {ι : Type} (d : ι → ChartDisc X)
   (hfin : ∀ i j, i ≠ j → ((d i).γ ∩ (d j).γ).Finite) [Finite ι]
 
-include hfin in
-/-- A cycle of the chart system has at least three edges. -/
-theorem three_le_length (m : ι) {C : List (Em d hfin m × Bool)}
-    (hC : Chain.IsCycle (pm d hfin m) C) : 3 ≤ C.length := by
-  have hpair : ∀ dd : Em d hfin m × Bool,
-      ({Chain.src (pm d hfin m) dd, Chain.tgt (pm d hfin m) dd} : Set Plane) =
-        {pm d hfin m dd.1 0, pm d hfin m dd.1 1} := by
-    rintro ⟨e, b⟩
-    cases b <;> simp [Chain.src, Chain.tgt, pair_comm]
-  have hzero : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩
-  have hone : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨zero_le_one, le_rfl⟩
-  match C, hC with
-  | [], h => exact absurd h id
-  | [_], h => exact absurd h.1 id
-  | [d1, d2], h =>
-    exfalso
-    obtain ⟨⟨h1, h2⟩, hne⟩ := h
-    have hset : ({pm d hfin m d1.1 0, pm d hfin m d1.1 1} : Set Plane) =
-        {pm d hfin m d2.1 0, pm d hfin m d2.1 1} := by
-      rw [← hpair, ← hpair, h1, h2, pair_comm]
-    have hX := congrArg (g d m '' ·) hset
-    simp only [image_insert_eq, image_singleton, g_pm d hfin m _ hzero,
-      g_pm d hfin m _ hone] at hX
-    exact hne (List.mem_singleton.2 (Subtype.ext (nomulti d hfin _ _ hX)))
-  | _ :: _ :: _ :: _, _ => simp
-
 variable [T2Space X]
-
-include hfin in
-theorem interior_γ_eq_empty (i : ι) : interior (d i).γ = ∅ := by
-  by_contra hne
-  obtain ⟨x, hx⟩ := nonempty_iff_ne_empty.2 hne
-  have hsub : interior (d i).γ ⊆ (d i).φ.source :=
-    interior_subset.trans ((d i).γ_subset_E.trans (E_subset_source d i))
-  have hopen := (d i).φ.isOpen_image_of_subset_source isOpen_interior hsub
-  have hsph : (d i).φ '' interior (d i).γ ⊆ sphere (d i).c (d i).ρ := by
-    rintro _ ⟨y, hy, rfl⟩
-    exact φ_mem_sphere d (interior_subset hy)
-  have := interior_maximal hsph hopen
-  rw [interior_sphere _ (d i).ρ_pos.ne'] at this
-  exact this ⟨x, hx, rfl⟩
-
-include hfin in
-theorem dense_compl_Γ : Dense (Γ d)ᶜ := by
-  haveI := Fintype.ofFinite ι
-  have h : ∀ s : Finset ι, Dense (⋂ i ∈ s, (d i).γᶜ) := by
-    intro s
-    induction s using Finset.cons_induction with
-    | empty => simp
-    | cons a s _ ih =>
-      simp only [Finset.mem_cons, iInter_iInter_eq_or_left]
-      exact (interior_eq_empty_iff_dense_compl.1 (interior_γ_eq_empty d hfin a)).inter_of_isOpen_left
-        ih (d a).isCompact_γ.isClosed.isOpen_compl
-  have := h Finset.univ
-  simp only [Finset.mem_univ, iInter_true] at this
-  rwa [Γ, compl_iUnion]
 
 include hfin in
 /-- **The cell structure of a good cover.** -/
