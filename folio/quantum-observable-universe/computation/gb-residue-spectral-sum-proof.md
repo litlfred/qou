@@ -14,6 +14,6 @@ $$
 $$
 Dividing by $u^{e}(u^4+1)^{n-1}$ gives $f_w = P + A\,u^{-e} + B/(u^4+1)^{n-1}$, which is claim 1. The poles of the last term are roots of $u^4+1$, of order at most $n-1$; the roots of $u^4 + 1$ are the four primitive eighth roots of unity.
 
-**Step 4: evaluation at $u_0$.** Steps 2 and 3 are identities in any commutative ring in which $u$ and $u^4+1$ are invertible, so they hold in particular for the real number $u_0 = q_0^{1/2} > 0$, where $u_0^4 + 1 > 0$. Step 1 then gives $\mathfrak{m}_{q_0,\mathcal{K}} = L(u_0) + B(u_0)/(u_0^4+1)^{n-1}$, and $B$ has integer coefficients, so the cyclotomic term is real. This is claim 2.
+**Step 4: evaluation at $u_0$.** Steps 2 and 3 are identities in any commutative ring in which $u$ and $u^4+1$ are invertible, so they hold in particular for the real number $u_0 > 0$ with $u_0^2 = q_0$, where $u_0^4 + 1 > 0$. Step 1 then gives $\mathfrak{m}_{q_0,\mathcal{K}} = L(u_0) + B(u_0)/(u_0^4+1)^{n-1}$, and $B$ has integer coefficients, so the cyclotomic term is real. This is claim 2.
 
 **Step 5: the case $n = 2$.** For $n = 2$ the exponent $n - 1$ is $1$: the cyclotomic term is $B/(u^4+1)$, and $u^4+1$ has four distinct roots, so each pole is simple. For $\sigma_1$, $(u^4+1)z = u^6 = u^2(u^4+1) - u^2$ gives $z = u^2 - u^2/(u^4+1)$. This is claim 3. ∎

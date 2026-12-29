@@ -1,4 +1,4 @@
-*Let $\mathcal{K}$ be a knot with braid representative $\beta_\mathcal{K} \in B_n$, let $T_w := \rho(\beta_\mathcal{K}) \in H_n(q)$ be its image in the Hecke algebra, written in :refterm[Hecke normal form]{#hecke-normal-form}, and let $u = q^{1/2}$ and*
+*Let $\mathcal{K}$ be a knot with braid representative $\beta_\mathcal{K} \in B_n$, let $T_w := \rho(\beta_\mathcal{K}) \in H_n(q)$ be its image in the Hecke algebra, written in :refterm[Hecke normal form]{#hecke-normal-form}, and let $u$ be a variable with $u^2 = q$ and*
 
 $$
   f_w(u) \;:=\; \mathrm{tr}_M(T_w)\big|_{q = u^{2}} \;\in\; \mathbb{Q}(u)
@@ -17,7 +17,7 @@ $$
 
    *with $P, A \in \mathbb{Z}[u]$ and $\deg A < e$. So $f_w$ is a Laurent polynomial with integer coefficients plus a cyclotomic term whose only poles are the four primitive eighth roots of unity, $\zeta^4 = -1$, each of order at most $n-1$.*
 
-2. *For every $q_0 > 0$, with $u_0 = q_0^{1/2}$, the categorical mass is*
+2. *For every $q_0 > 0$, with $u_0 > 0$ and $u_0^2 = q_0$, the categorical mass is*
 
 $$
   \mathfrak{m}_{q_0, \mathcal{K}}

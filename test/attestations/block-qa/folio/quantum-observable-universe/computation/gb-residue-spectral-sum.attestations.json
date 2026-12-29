@@ -372,7 +372,7 @@
       },
       {
         "field_hash": {
-          "md": "92ac3279bd1c",
+          "md": "bb4de1e9d205",
           "ts": "8d8e4e05f486",
           "lean": "3467551b7054",
           "lean_statement": "7d9d08cdbae8"
@@ -383,8 +383,8 @@
           "id": "agent:claude-opus-5-6",
           "version": "v1"
         },
-        "reviewed_tree": "103e6e0a27aba222b0a8db5dcdec96009639f705",
-        "evidence": "Read against gb_residue_spectral_sum_decomposition with m = n-1: denominators, integral partial fractions with the same degree bounds, the poles as primitive eighth roots, and the mass claim conditional on CategoricalMassMarkovIdentity, which the statement names as a hypothesis. The three claims are unchanged; the reading through principal parts moved to a remark."
+        "reviewed_tree": "0e71c675f9db65d28374d5e833ff51d279dd5320",
+        "evidence": "Read against gb_residue_spectral_sum_decomposition with m = n-1: denominators, integral partial fractions with the same degree bounds, the poles as primitive eighth roots, and the mass claim conditional on CategoricalMassMarkovIdentity, which the statement names as a hypothesis. The three claims are unchanged; the reading through principal parts moved to a remark. The square root enters only as a variable u with u^2 = q, as in Lean."
       }
     ],
     "proof-rater-strategy-clarity": [
