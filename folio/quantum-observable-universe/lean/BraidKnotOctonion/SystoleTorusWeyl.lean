@@ -73,7 +73,8 @@ theorem relations :
   have r3 := rel_ca_ab V
   have r4 := casimir V
   have h1 : ((h ^ (1 : ℤ) : Kˣ) : K) = h := by simp
-  have h2 : ((h ^ (2 : ℤ) : Kˣ) : K) = (h : K) ^ 2 := by simp [← Units.val_pow_eq_pow_val, ← zpow_natCast]
+  have h2 : ((h ^ (2 : ℤ) : Kˣ) : K) = (h : K) ^ 2 := by
+    rw [show (2 : ℤ) = ((2 : ℕ) : ℤ) from rfl, zpow_natCast, Units.val_pow_eq_pow_val]
   have e0 : V.e (0, 0, 0) = 1 := W.e_zero
   simp only [sub_smul, add_smul, sm, h1, h2, e0] at r1 r2 r3 r4
   simp only [sub_smul, add_smul]
@@ -207,7 +208,6 @@ theorem cubic {h i : K} (hi : i * h = 1) {x y z : A} (r1 : i • (x * y) - h •
   have t := congrArg (fun t => i • (y * t) - h • (t * y)) r1
   simp only [mul_sub, sub_mul, mul_smul_comm, smul_mul_assoc, ← mul_assoc] at t
   have u := congrArg (fun t => (i ^ 2 - h ^ 2) • t) r2
-  simp only at u
   linear_combination (norm := skip) t + u
   match_scalars <;> first | ring1 | linear_combination hi | linear_combination -hi
 
@@ -218,7 +218,6 @@ theorem cubic' {h i : K} (hi : i * h = 1) {x y z : A} (r1 : i • (x * y) - h �
   have t := congrArg (fun t => i • (t * x) - h • (x * t)) r1
   simp only [mul_sub, sub_mul, mul_smul_comm, smul_mul_assoc, ← mul_assoc] at t
   have u := congrArg (fun t => (i ^ 2 - h ^ 2) • t) r3
-  simp only at u
   linear_combination (norm := skip) t + u
   match_scalars <;> first | ring1 | linear_combination hi | linear_combination -hi
 
