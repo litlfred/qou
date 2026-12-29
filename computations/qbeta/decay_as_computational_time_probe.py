@@ -99,7 +99,7 @@ PARTICLES = [
     ("muon",         "105.6583755e6",  "2.1969811e-6", "PDG 2022",           3),
     ("charged pion", "139.57039e6",    "2.6033e-8",   "PDG 2022",            None),
     ("tau lepton",   "1776.86e6",      "2.903e-13",   "PDG 2022",            7),
-    ("Z boson",      "91.1876e9",      "2.6383e-25",  "hbar/Gamma_Z, 2.4955 GeV", None),
+    ("Z boson",      "91.1880e9",      "2.6383e-25",  "hbar/Gamma_Z, 2.4955 GeV", None),
 ]
 
 

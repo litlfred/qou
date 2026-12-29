@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-29T15:23:20.592658+00:00",
-  "commitSha": "60baca37709f14160946f721d5305d5d7b057ea0",
+  "computedAt": "2026-12-29T21:05:26.594560+00:00",
+  "commitSha": "7e21aea9234a546aab6af8227a5df6b5a7a4f241",
   "assertions": [
     {
       "name": "bring_subsaturating_even_torus_window_2_4_6_8",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 10,
   "computation": "ntable-tier2-n12-boson-swap-audit",
   "scriptFile": "ntable_tier2_n12_boson_swap_audit_probe.py",
-  "scriptHash": "9f1287d03bac",
-  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
+  "scriptHash": "6f66d3f8b53b",
+  "scriptCommitSha": "1a02858bef2588eb9455e7d165c30d033693b706",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -462,7 +462,7 @@
         },
         "m_Z_gev": {
           "value": "91.1880",
-          "uncertainty": "0.0021",
+          "uncertainty": "0.0020",
           "units": "GeV",
           "dataset": "PDG 2024",
           "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",

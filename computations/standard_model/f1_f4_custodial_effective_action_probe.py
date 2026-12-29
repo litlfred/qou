@@ -28,12 +28,16 @@ q0Anchor = "proton"):
    - Sharp pure-O(4) 1-loop self-energy sign obstruction (15 - 3 sqrt(3) pi < 0,
      opposite sign to delta_1 = h_0^2/(6 pi) > 0), quantitative comparison vs
      1-loop SM running (m_H -> m_t) and QED Schwinger alpha/pi, and F6
-     seesaw/instability lock (0.0065 dex).
+     seesaw/instability comparison (0.00036 dex at the superseded sin^2 theta_W = 0.23122;
+     0.0127 dex at PDG 2024, outside the 0.01-dex corridor: a recorded scope-(a) negative).
 
 All experimental targets reside strictly in comparison_boundary_experimental
 with role = "experimental_comparison_target_only".
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import json
 import sys
@@ -89,7 +93,7 @@ COMPARISON_BOUNDARY_EXPERIMENTAL = {
         "source": "PDG 2024 (ex-CDF II world average)",
     },
     "MZ_exp_LEP_GeV": {
-        "value": "91.1876",
+        "value": _NI.str("M_Z_GEV_PDG2024"),
         "unc": "0.0021",
         "source": "LEP / PDG 2024",
     },
