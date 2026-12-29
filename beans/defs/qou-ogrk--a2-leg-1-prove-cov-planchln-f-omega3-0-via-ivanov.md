@@ -85,3 +85,11 @@ Preregistered probe covariance_kernel_a2_ln_ribbon_peeling_probe.py (exact: ln f
 - H2/H3 (per 3-block) PASS: every block strictly negative, every n <= 60. A2 itself now exact to n = 60.
 - PROVED for all n: weight-1 blocks (leg lengths 0,1,2 on the abacus; f_mid = f_0 + f_2; S = -f_kappa * binary-entropy term < 0).
 Open: weight >= 2 blocks. Leads: Scopes [w:k] pairs / Chuang-Rouquier derived equivalence; the 3-quotient. Audit docs/audits/2026-12-29-qou-ogrk-a2-splits-over-3-blocks.md. Bean stays open.
+
+## 2026-12-29 (later): concave order per block; weight-2 closed form (PR 21528)
+
+- PR 21519 merged. PR 21528 (issue 21527) adds probes H4-H8 and audit addenda.
+- Separation and first-order dominance fail inside 3-blocks (H4-H6). Concave order holds in every block tested (H7: weight 2 to n = 60, every weight to n = 40), so A2 reduces to a statement with no logarithm: in each block, the negative part of f·chi(3-cycle) second-order dominates the positive part.
+- Weight-2 blocks in closed form: gaps x, y of the 3-core (x = y mod 3, 3 not dividing x), f_i = 1/P_i with P_i products of x, y, x+y shifted by 0, ±3 (A2 root pattern). Validated on all 43 blocks n <= 40. H8: concave order at every x, y <= 2000.
+- Next: prove weight 2. Generic region x, y >= 4 (ordering of f_i via polynomial inequalities), then the edges x or y in {1, 2}. The thinnest margin is on x = 1.
+- Still open; do not close.
