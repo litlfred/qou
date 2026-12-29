@@ -54,8 +54,8 @@ theorem jet_injective : Function.Injective (jet (R := R)) := by
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
   intro p hp
   have h := (polyEquiv_jet p).symm.trans (by rw [hp, map_zero])
-  have h0 := congrArg (MvPolynomial.coeff 0) h
-  have h1 := fun j => congrArg (MvPolynomial.coeff (Finsupp.single j 1)) h
+  have h0 := congrArg (fun q : MvPolynomial (Fin 3) (O R) => q.coeff 0) h
+  have h1 := fun j => congrArg (fun q : MvPolynomial (Fin 3) (O R) => q.coeff (Finsupp.single j 1)) h
   refine Prod.ext (by
     simpa [MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero_X] using h0) (formBasis.ext_elem fun j => ?_)
   have := h1 j
@@ -72,8 +72,8 @@ theorem mem_range_jet (z : T) : z ∈ LinearMap.range (jet (R := R)) ↔ (polyEq
     exact (MvPolynomial.totalDegree_monomial_le _ _).trans (by simp)
   · intro h
     let p := polyEquiv z
-    let c : Fin 3 → O R := fun i => MvPolynomial.coeff (Finsupp.single i 1) p
-    refine ⟨(MvPolynomial.coeff 0 p, ∑ i, c i • formBasis i), polyEquiv.injective ?_⟩
+    let c : Fin 3 → O R := fun i => p.coeff (Finsupp.single i 1)
+    refine ⟨(p.coeff 0, ∑ i, c i • formBasis i), polyEquiv.injective ?_⟩
     rw [polyEquiv_jet]
     have hc : ∀ i, formBasis.repr (∑ i, c i • formBasis i) i = c i := fun i => by simp [Finsupp.single_apply]
     simp only [hc]
@@ -86,7 +86,7 @@ theorem mem_range_jet (z : T) : z ∈ LinearMap.range (jet (R := R)) ↔ (polyEq
         have : ∀ i, (Finsupp.single i 1 = (Finsupp.single j 1 : Fin 3 →₀ ℕ)) ↔ i = j := fun i =>
           Finsupp.single_left_inj one_ne_zero
         simp [this, c, p, Ne.symm h0]
-      · have h2 : MvPolynomial.coeff m p = 0 := by
+      · have h2 : p.coeff m = 0 := by
           refine MvPolynomial.coeff_eq_zero_of_totalDegree_lt (lt_of_le_of_lt h ?_)
           by_contra h3
           have h4 : ∑ i, m i ≤ 1 := by
@@ -256,7 +256,6 @@ theorem integral_apply_eq_zero {H : Type*} [CommRing H] [Bialgebra R H] (E : Der
   let φ : H →ₗ[R] R := counit (R := R) ∘ₗ E.toLinearMap
   have k : ∀ w : H ⊗[R] H, I (TensorProduct.rid R H (φ.lTensor H w)) = φ (TensorProduct.lid R H (I.rTensor H w)) := fun w => by
     induction w with
-    | zero => simp
     | add a b ha hb => simp only [map_add, ha, hb]
     | tmul a b => simp [mul_comm]
   have h1 : φ (algebraMap R H (I u)) = 0 := by
@@ -281,7 +280,6 @@ theorem rightIntegral_comp_antipode {H : Type*} [CommRing H] [HopfAlgebra R H] (
       TensorProduct.rid R H (I.lTensor H (TensorProduct.map (HopfAlgebra.antipode R)
         (HopfAlgebra.antipode R) (TensorProduct.comm R H H t))) := fun t => by
     induction t with
-    | zero => simp
     | add a b ha hb => simp only [map_add, ha, hb]
     | tmul a b => simp
   have h := key (comul z)
