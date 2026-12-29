@@ -20,7 +20,7 @@ export default conjecture({
   proofs: [
     "rem:q-bessel-c-k-recurrence-cfinite",
   ],
-  cites: ["jones1987", "wenzl1988", "habiro2004", "koelink1994", "garoufalidis-le-2005"],
+  cites: ["jones1987", "wenzl1988", "habiro2004cyclotomic", "koelink1994", "garoufalidis-le-2005"],
   computation: {
     engine: "sympy",
     script:

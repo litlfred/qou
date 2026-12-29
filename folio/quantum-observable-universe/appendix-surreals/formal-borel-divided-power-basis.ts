@@ -25,7 +25,6 @@ export default theorem({
     "keigher1997",
     "ecalle1981",
     "sauzin2014",
-    "sokal1980",
   ],
   proofs: ["prf:formal-borel-divided-power-basis"],
   authorNotes: [

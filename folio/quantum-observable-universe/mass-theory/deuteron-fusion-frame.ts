@@ -10,7 +10,7 @@ export default proposition({
     "prop:hoefsmit-toroidal-ladder-locus",
   ],
   proofs: ["prf:deuteron-fusion-frame"],
-  cites: ["jones1987", "wenzl1988c"],
+  cites: ["jones1987", "wenzl1988"],
   computation: {
     engine: "python",
     script:

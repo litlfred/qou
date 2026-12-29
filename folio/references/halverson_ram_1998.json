@@ -32,7 +32,7 @@
       ]
     ]
   },
-  "DOI": "10.1090/S0002-9947-96-01622-1",
-  "URL": "https://doi.org/10.1090/S0002-9947-96-01622-1",
+  "DOI": "10.1090/S0002-9947-96-01491-2",
+  "URL": "https://doi.org/10.1090/S0002-9947-96-01491-2",
   "note": "Verified 2026-06-23 (doth): Halverson & Ram, 'Murnaghan–Nakayama rules…', Trans. Amer. Math. Soc. 348(10), 3967–3995 — year corrected 1998→1996 (the '-96-' DOI segment + Arun Ram's author-site filename 1996TAMSv348n10p3967.pdf both confirm 1996). The id 'halverson_ram_1998' is retained for cross-ref stability despite the corrected year. DOI→page binding not landing-page-confirmed (sandbox 403). See docs/audits/2026-06-23-bibliography-doi-verification-doth.md §C."
 }

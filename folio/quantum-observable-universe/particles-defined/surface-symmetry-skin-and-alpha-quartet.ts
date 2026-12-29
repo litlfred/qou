@@ -7,14 +7,13 @@ export default theorem({
     validation: "leanok",
   },
   title:
-    "Two-channel symmetry-skin isobaric steps, self-interaction-free Fock--Slater and neutron-skin balance, Strutinsky $k \\in \\{1, 2\\}$ polynomial orthogonality, and four-body $K_4$ quartet peel laws",
+    "Two-channel symmetry-skin isobaric steps, self-interaction-free Fock--Slater and neutron-skin balance, $k \\in \\{1, 2\\}$ polynomial orthogonality, and four-body $K_4$ quartet peel laws",
   uses: ["def:aether-parameter", "def:borromean-baryon"],
   cites: [
     "wigner1937",
     "myers-swiatecki1969",
     "danielewicz2003",
     "nolen-schiffer1969",
-    "strutinsky1967",
     "bardeen-cooper-schrieffer1957",
     "mayer1949",
     "guttinger1932",
@@ -34,7 +33,6 @@ export default theorem({
     "symmetry-energy",
     "neutron-skin",
     "coulomb-exchange",
-    "strutinsky",
     "alpha-decay",
     "beta-decay",
   ],

@@ -1,5 +1,5 @@
-*The fully symmetric channel $\lambda = (3)$ of the Schur--Weyl
-decomposition of $V^{\otimes 3}$ at $\dim V = 3$ is $10$-dimensional,
+*The fully symmetric channel $\lambda = (3)$ of the classical Schur--Weyl
+decomposition of $V^{\otimes 3}$, that is $\mathrm{Sym}^3 V$, at $\dim V = 3$ is $10$-dimensional,
 with the ten pairwise distinct weights of the baryon decuplet; at
 $\dim V = 2$ it is $4$-dimensional. The Borromean baryon
 ([Definition](#def:borromean-baryon)) with symmetric quark content is a
@@ -30,17 +30,17 @@ $\Sigma^{*0}\ (uds)$ at the centre:
 
 **Borromean realization.**
 Each decuplet state is a Borromean baryon: three quark-unknots joined
-by the Borromean link $\mathcal{B}_3$.  The symmetric partition
-$\lambda = (3)$ corresponds to the Hecke symmetrizer
+by the Borromean link $\mathcal{B}_3$.  The counts above are those of the classical $\mathrm{Sym}^3 V$.  On the
+Hecke side the partition $\lambda = (3)$ labels the symmetrizer
 $e_{(3)} = \sum_{\sigma \in S_3} q^{\ell(\sigma)} T_\sigma$ (in the normalisation
-$(T_i - q)(T_i + q^{-1}) = 0$), which, once normalized,
-projects onto the subspace where all three strands are interchangeable.
-The normalization is not bookkeeping: $e_{(3)}$ satisfies
+$(T_i - q)(T_i + q^{-1}) = 0$), which satisfies
 $e_{(3)}^2 = c\, e_{(3)}$ with $c = \sum_{\sigma \in S_3} q^{2\ell(\sigma)} = (1 + q^2)(1 + q^2 + q^4)$,
-equal to $|S_3| = 6$ in the :refterm[classical limit]{#classical-limit-functor}, so $e_{(3)}$ is idempotent
-only after division by $c$ and the symmetric channel is identifiable with
-$\mathrm{Sym}^3$ only where $c$ is invertible.  In characteristic $2$ or
-$3$ it is not, and the identification fails.
+so it is idempotent only after division by $c$; at the
+:refterm[classical limit]{#classical-limit-functor} $q = 1$, $c = |S_3| = 6$, which is not invertible in
+characteristic $2$ or $3$.  The proposition does not identify the image of
+the normalised $e_{(3)}$ on a $q$-deformed $V^{\otimes 3}$ with $\mathrm{Sym}^3 V$;
+that identification would need a Hecke action on tensor space and is not
+proved here.
 
 **What the Borromean topology does and does not supply.**
 The Borromean link carries an $S_3$ symmetry permuting its three
@@ -51,8 +51,7 @@ to the same link.  Brunnian-ness, the property that removing any one component
 frees the other two, is a statement about sublink triviality, and no
 argument in this framework connects it to the Young-symmetriser
 decomposition of $V^{\otimes 3}$.  The channel
-selection is carried entirely by the Hecke projector, not by the
-topology.
+selection is carried by the symmetriser, not by the topology.
 
 **Missing ingredient: spin and colour.**
 The physical decuplet is spin-$3/2$, and what forces the *flavour*-symmetric
@@ -71,11 +70,10 @@ selection rule.  This is recorded as an open item in
 **Octet versus decuplet and quantum dimension balance.**
 The mixed partition $\lambda = (2,1)$ gives the $8$-dimensional
 baryon octet (:refterm[proton]{#categorical-proton}, :refterm[neutron]{#categorical-neutron}, $\Sigma$, $\Lambda$, $\Xi$).  The
-antisymmetric partition $\lambda = (1^3)$ gives the singlet.  The
-distinction between octet and decuplet is entirely carried by the
-Hecke module: the $S^{(3)}$ projector (one-dimensional) selects the
-decuplet, while the $S^{(2,1)}$ projector (two-dimensional) selects
-the octet.  Over any field, for $q \neq 0$ with $[3]_q \neq 0$, the quantum
+antisymmetric partition $\lambda = (1^3)$ gives the singlet.  In the
+classical count the decuplet is the $(3)$-isotypic part and the octet
+the $(2,1)$-isotypic part, whose Specht modules $S^{(3)}$ and
+$S^{(2,1)}$ are one- and two-dimensional.  Over any field, for $q \neq 0$ with $[3]_q \neq 0$, the quantum
 dimensions $\dim_q(\mathbf{10}) = (q^2 + q^{-2})[5]_q$,
 $\dim_q(\mathbf{8}) = [2]_q[4]_q$, and $\dim_q(\mathbf{1}) = 1$
 satisfy the identity

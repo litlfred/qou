@@ -2,7 +2,7 @@ The idea is that a real $2 \times 2$ matrix with determinant $1$ has eigenvalues
 
 Throughout, $q > 0$ is real, $h = q - q^{-1}$ is the Hecke amplitude, and $[2]_q = q + q^{-1}$, $[3]_q = q^2 + 1 + q^{-2}$ are the balanced quantum integers. Note $[2]_q^2 = 1 + [3]_q$.
 
-**Step 1: The generators on $V_{(2,1)}$.** In the Hoefsmit seminormal basis of the two-dimensional representation $V_{(2,1)}$ of $H_3(q)$ \cite{hoefsmit1974,wenzl1988c}, the first generator is diagonal and the second is real symmetric:
+**Step 1: The generators on $V_{(2,1)}$.** In the Hoefsmit seminormal basis of the two-dimensional representation $V_{(2,1)}$ of $H_3(q)$ \cite{hoefsmit1974,wenzl1988}, the first generator is diagonal and the second is real symmetric:
 $$
 \sigma_1 = \begin{pmatrix} q & 0 \\ 0 & -q^{-1} \end{pmatrix},
 \qquad

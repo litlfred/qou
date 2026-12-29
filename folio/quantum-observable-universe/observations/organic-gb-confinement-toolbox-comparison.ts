@@ -13,14 +13,13 @@ export default remark({
   cites: [
     "codata2022",
     "temperley-lieb1971",
-    "wenzl1987",
     "slater1930",
     "pauling1931",
     "bent1961",
     "cusachs1965",
-    "baeyer1885",
     "huckel1931",
     "woodward-hoffmann1969",
+    "wenzl1987-projections",
   ],
   computation: {
     engine: "mpmath",

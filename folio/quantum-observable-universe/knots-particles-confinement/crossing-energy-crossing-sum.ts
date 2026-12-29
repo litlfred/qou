@@ -5,7 +5,7 @@ export default remark({
   title: "Crossing energy as a crossing sum, its sign convention and reading",
   interprets: "def:crossing-energy",
   tags: ["crossing", "energy", "skein", "homfly"],
-  cites: ["morton1986", "franks1987", "cromwell1989"],
+  cites: ["morton1986", "cromwell1989"],
   uses: [
     "def:crossing-energy",
     "def:categorical-hamiltonian",

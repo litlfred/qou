@@ -1,3 +1,5 @@
+This section uses [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement) and [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel).
+
 The linear program of [the previous subsection](#sec:confinement-selection-lp) sees only diagonal entries in the normal-form basis. This subsection asks what the semidefinite lift adds and proves the two structural results that rest on it.
 
 Two remarks relate the programs: the scalar LP is the SDP restricted to the diagonal span with the pair blocks dropped, and integer operator counts give a mixed-integer SDP. [The standard-representation proposition](#prop:confinement-topological) proves a matrix inequality in the two-dimensional representation of $H_3(q)$, $L_+^2 + L_-^2 \neq 2L_+L_-$, recording the non-commutativity of the length-two generators; its remark reads confinement as topology together with action minimisation.

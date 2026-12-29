@@ -218,9 +218,9 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| Models and Empirics of Quantum Observable Universes | Provable claims | 1759 | 1613 | **1613 sorry-free (91.7%)** |
-| | Conjectures (open) | 253 | 207 | **156 class-axiomatised (61.7%)** |
-| | Definitions | 383 | 362 | — |
+| Models and Empirics of Quantum Observable Universes | Provable claims | 1764 | 1548 | **1548 sorry-free (87.8%)** |
+| | Conjectures (open) | 253 | 189 | **138 class-axiomatised (54.5%)** |
+| | Definitions | 384 | 360 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
 | | Definitions | 12 | 12 | — |
@@ -579,6 +579,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.EigenvalueRankShift` | `EigenvalueRankShift.lean` |
 | `MathlibExt.EigenvectorSum` | `EigenvectorSum.lean` |
 | `MathlibExt.EilenbergZilber` | `EilenbergZilber.lean` |
+| `MathlibExt.ElementaryStrand` | `ElementaryStrand.lean` |
 | `MathlibExt.EmbeddingLocalHomology` | `EmbeddingLocalHomology.lean` |
 | `MathlibExt.EmodEqOfCastSub` | `EmodEqOfCastSub.lean` |
 | `MathlibExt.EmptyPolytopeSpecialValue` | `EmptyPolytopeSpecialValue.lean` |
@@ -1466,6 +1467,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.StackGerbeCentralExtensionTheorem417` | `StackGerbeCentralExtensionTheorem417.lean` |
 | `MathlibExt.StandardForm` | `StandardForm.lean` |
 | `MathlibExt.StandardFormValue` | `StandardFormValue.lean` |
+| `MathlibExt.StandardModelStrands` | `StandardModelStrands.lean` |
 | `MathlibExt.StarConvexRay` | `StarConvexRay.lean` |
 | `MathlibExt.StarGramSchmidt` | `StarGramSchmidt.lean` |
 | `MathlibExt.StarGramSchmidtTriangular` | `StarGramSchmidtTriangular.lean` |
@@ -1692,6 +1694,8 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.VoltageStep` | `VoltageStep.lean` |
 | `MathlibExt.VoltageTorus` | `VoltageTorus.lean` |
 | `MathlibExt.VoltageTorusPeel` | `VoltageTorusPeel.lean` |
+| `MathlibExt.VolumeFormAction` | `VolumeFormAction.lean` |
+| `MathlibExt.VolumeFormActionChain` | `VolumeFormActionChain.lean` |
 | `MathlibExt.VolumeFormChain` | `VolumeFormChain.lean` |
 | `MathlibExt.VolumeFormGrowth` | `VolumeFormGrowth.lean` |
 | `MathlibExt.VolumeFormRing` | `VolumeFormRing.lean` |

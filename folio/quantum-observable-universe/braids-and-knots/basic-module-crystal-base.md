@@ -10,4 +10,4 @@ In the first sum $\mu$ runs over the partitions that arise from $\lambda$ by add
 
 Here a crystal base is meant in Kashiwara's sense \cite{kashiwara1991}. Every weight vector $x$ can be written in exactly one way as $\sum_n F_i^{(n)} x_n$ with weight vectors $x_n$ such that $E_i x_n = 0$, and $x_n = 0$ if $F_i^{(n)} x_n = 0$. Here $F_i^{(n)} = F_i^n / [n]!$. The operator $\tilde f_i$ sends $x$ to $\sum_n F_i^{(n+1)} x_n$, and $\tilde e_i$ sends it to $\sum_{n \geq 1} F_i^{(n-1)} x_n$. A crystal base is a lattice over $A$ that these operators preserve, with a basis of its reduction modulo $q$ whose elements they permute up to $0$, in such a way that $\tilde e_i$ and $\tilde f_i$ are inverse to each other where they are not $0$.
 
-For $e = 2$ the vector $F_1 F_0\, \varnothing = (1,1) + q\,(2)$ lies in $M$ and is congruent to the restricted partition $(1,1)$. The theorem is due to Misra and Miwa \cite{ariki2007finite}.
+For $e = 2$ the vector $F_1 F_0\, \varnothing = (1,1) + q\,(2)$ lies in $M$ and is congruent to the restricted partition $(1,1)$. The theorem is due to Misra and Miwa \cite{misra-miwa1990}; see also \cite{ariki2007finite}.

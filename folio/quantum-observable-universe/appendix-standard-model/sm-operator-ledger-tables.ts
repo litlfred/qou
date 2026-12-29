@@ -42,6 +42,7 @@ export default prose({
     "bohm1952",
     "lohitsiri-tong2020-hypercharge-flt",
     "babu-leung-pantaleone1993",
+    "weinberg1979",
   ],
   authorNotes: [
     { kind: "status", date: "2026-12-26", body: "Owner card tap by Carl 2026-12-26 21:09:35Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMFqZW3vDETEpLa9njbVCoe7), verbatim option \"UV hook state, flag its mass\" on \"How should the paper treat the heavy second doublet H₂?\". Basis: docs/audits/2026-12-26-h2-second-doublet.md (H₂ = the H₃(q) (2,1)-hook idempotent, Lean QOU.StandardModel.Sm36HookIdempotent row28_hook; no carrier word; k_H = 2 selected against data, as in docs/audits/2026-12-17-stage-t2-fit-audit.md). Wording only: no number, statement, label or Lean changed. The chiral-torsion energy definition now says H₂ is a non-carrier Hecke state of H₃(q) in the ultraviolet threshold sector and that the electroweak Higgs doublet is the T(2,8) carrier of N12; the chiral-torsion coupling is the portal between the electroweak doublet and H₂. Former wording: \"the kinetic and threshold term of the $(2,1)$-hook second scalar doublet)\" and \"the $(3) \\leftrightarrow (2,1)$ equipartition portal between the two doublets)\"." },

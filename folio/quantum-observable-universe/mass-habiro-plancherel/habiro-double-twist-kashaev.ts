@@ -7,7 +7,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["prop:habiro-cyclotomic-series", "prop:habiro-coloured-jones-root-value"],
-  cites: ["masbaum2003", "lovejoy-osburn", "habiro2000", "habiro2008"],
+  cites: ["masbaum2003", "lovejoy-osburn", "habiro2000"],
   proofs: ["prf:habiro-double-twist-kashaev"],
   tags: ["habiro-ring", "cyclotomic-expansion", "double-twist-knot", "twist-knot", "kashaev-invariant", "gaussian-binomial", "commutative-ring"],
   authorNotes: [

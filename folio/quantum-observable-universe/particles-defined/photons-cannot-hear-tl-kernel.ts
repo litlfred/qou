@@ -5,7 +5,7 @@ export default proposition({
   title: "Under the two-row Markov trace the photons cannot hear the Temperley–Lieb kernel",
   lean: { ref: "qou:QOU.PhotonInaudibleTL.photons_hear_exactly_TL" },
   uses: ["def:photon", "prop:photon-response-determines-q", "prop:q-integers-over-vacuum-ring"],
-  cites: ["jones1985", "goodman-delaharpe-jones1989"],
+  cites: ["jones1985", "jones1987", "goodman-delaharpe-jones1989"],
   tags: ["photon", "markov-trace", "two-row-markov-trace", "temperley-lieb", "isospectral", "vacuum-ring", "ring-first"],
   authorNotes: [
     {

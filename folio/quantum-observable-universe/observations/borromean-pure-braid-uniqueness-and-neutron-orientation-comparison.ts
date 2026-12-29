@@ -13,7 +13,7 @@ export default remark({
   cites: [
     "rolfsen",
     "kassel2008",
-    "pdg2024",
+    "codata2022",
   ],
   tags: [
     "borromean",

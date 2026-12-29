@@ -22,7 +22,7 @@ export default remark({
     "heckman-opdam1987",
     "koornwinder1990",
     "koelink1994",
-    "koelink-stokman-2003",
+    "stokman2005",
     "letzter2001",
     "kolb2014",
     "cherednik1995",
@@ -31,7 +31,7 @@ export default remark({
     "rosso-jones1993",
     "garoufalidis-le-2005",
     "hikami2004torus",
-    "tran2014",
+    "tran2013",
   ],
   tags: ["askey-scheme", "dispersion", "symmetric-pair", "coideal", "q-bessel", "torus-knot", "literature"],
   authorNotes: [

@@ -1,7 +1,7 @@
 {
   "$schema": "folio-reference/v1",
   "id": "zagier1986",
-  "type": "chapter",
+  "type": "article-journal",
   "title": "Hyperbolic Manifolds and Special Values of Dedekind Zeta-Functions",
   "author": [
     {
@@ -9,9 +9,7 @@
       "given": "Don"
     }
   ],
-  "container-title": "Arbeitstagung Bonn 1984",
-  "publisher": "Springer",
-  "publisher-place": "Berlin, Heidelberg",
+  "container-title": "Inventiones Mathematicae",
   "issued": {
     "date-parts": [
       [
@@ -19,8 +17,8 @@
       ]
     ]
   },
-  "page": "283-299",
-  "collection-title": "Lecture Notes in Mathematics",
-  "collection-number": 1111,
-  "DOI": "10.1007/BFb0084581"
+  "page": "285-301",
+  "DOI": "10.1007/BF01388964",
+  "volume": "83",
+  "issue": "2"
 }

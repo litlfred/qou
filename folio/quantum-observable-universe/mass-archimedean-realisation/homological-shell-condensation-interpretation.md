@@ -26,7 +26,7 @@ The two conjectures concern different objects: $\Phi_n$ on the Hecke
 side, and the Białynicki-Birula sequence of $A_n$ on the brane-tower
 side. One would like to pass from one to the other through the
 :refterm[descent projection]{#descent-involution} $\hat\tau$ and rigidity in the sense of
-Yekutieli \cite{yekutieli2010}. No such argument is known, and whether either
+Yekutieli \cite{yekutieli2021-rigidity-overview}. No such argument is known, and whether either
 conjecture implies the other is open.
 
 **Relation to the Hoefsmit / matrix-evaluation programme**

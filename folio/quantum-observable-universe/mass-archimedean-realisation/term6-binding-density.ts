@@ -18,7 +18,7 @@ export default remark({
   uses: [
     "conj:categorical-neutrality-saturated-shells",
   ],
-  cites: ["bethe1936", "weizsacker1935", "geckpfeiffer2000", "ame2020"],
+  cites: ["bethe1936", "weizsacker1935", "geckpfeiffer2000", "ame2020", "ame2020tables"],
   authorNotes: [
     {
       kind: "status",

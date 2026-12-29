@@ -12,7 +12,7 @@ export default proposition({
     "prop:bloch-group-quotient-construction",
     "prop:pre-archimedean-figure-eight-bloch-class",
   ],
-  cites: ["suslin1991", "neumann-zagier1985", "zagier-dilogarithm", "thurston1978"],
+  cites: ["suslin1991", "neumann-zagier1985", "zagier-dilogarithm", "thurston1978", "riley1972"],
   tags: ["bloch-group", "five-two-knot", "pre-archimedean", "dilogarithm", "gluing-equations"],
   authorNotes: [
     {

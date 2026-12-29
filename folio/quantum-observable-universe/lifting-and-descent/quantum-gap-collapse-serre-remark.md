@@ -4,7 +4,7 @@ R = \bigoplus_{k \ge 0} H^0(\mathcal{B}_{\mathrm{cl}}, \omega^{\otimes k})
 $$
 of the classical Bring's curve $\mathcal{B}_{\mathrm{cl}}$ and its duality. [The proposition on the classical limit and the canonical ring](#prop:aether-classical-limit-canonical-ring) compares $R$ with the classical limit of the aether algebra.
 
-*The ring.* Bring's curve is a smooth non-hyperelliptic curve of genus $4$, and its canonical model is the complete intersection of a quadric $Q$ and a cubic $F$ in $\mathbb{P}^3$ \cite{edge1978}. For the ring this says $R = S/(Q, F)$ with $S = k[x_0, x_1, x_2, x_3]$, and it is proved in [the proposition on the canonical ring and Serre duality](#prop:bring-canonical-ring-serre-duality), over every commutative ring $k$ in which $10$ is invertible. So the canonical ring is generated in degree $1$, as Max Noether's theorem gives for every non-hyperelliptic curve \cite{noether-m1880} \cite{hartshorne-1977}. Since $Q, F$ is a regular sequence, the Koszul resolution
+*The ring.* Bring's curve is a smooth non-hyperelliptic curve of genus $4$, and its canonical model is the complete intersection of a quadric $Q$ and a cubic $F$ in $\mathbb{P}^3$ \cite{edge1978}. For the ring this says $R = S/(Q, F)$ with $S = k[x_0, x_1, x_2, x_3]$, and it is proved in [the proposition on the canonical ring and Serre duality](#prop:bring-canonical-ring-serre-duality), over every commutative ring $k$ in which $10$ is invertible. So the canonical ring is generated in degree $1$, as Max Noether's theorem gives for every non-hyperelliptic curve \cite{noether-m1880} \cite{hartshorne-1977, arbarello-cornalba-griffiths-harris1985}. Since $Q, F$ is a regular sequence, the Koszul resolution
 $$
 0 \to S(-5) \to S(-2) \oplus S(-3) \to S \to R \to 0
 $$

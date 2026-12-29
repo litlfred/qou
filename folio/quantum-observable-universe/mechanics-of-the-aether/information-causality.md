@@ -16,7 +16,7 @@ $$
 The Reeb dynamics saturates this bound up to the factor $2/\pi$.
 
 **4. Bremermann's limit and :refterm[information bandwidth]{#information-bandwidth}.**
-Bremermann's limit, evaluated as a mass-energy ceiling on physical computation by Seth Lloyd \cite{lloyd2000}, states that a system processes at most $mc^2/h$ bits per second. The bandwidth is:
+Bremermann's limit states that a system processes at most $mc^2/h$ bits per second (cf. Seth Lloyd's mass-energy ceilings on physical computation \cite{lloyd2000}). The bandwidth is:
 
 $$
   \mathfrak{B}(q)
@@ -38,4 +38,4 @@ $$
 $$
 
 **7. Summary.**
-Every classical information and computation bound above \cite{lloyd2000} descends from two :refterm[aether]{#aether} quantities: the causal cone $|Z| = c_q$ with $c_q = 1/(q-1)$, and the per-operation fibre-entropy ceiling $\eta_q = (2q - 1)/q^3$. The cone fixes the Lieb--Robinson / information-causality light cone and the $q$-dependent speed of light; the entropy ceiling caps the Margolus--Levitin operation rate, the Bremermann bandwidth $\mathfrak{B}(q)$, and the Bekenstein entropy. Causality, processing rate, and entropy are thus one $q$-parametrised family.
+Every classical information and computation bound above \cite{margolus1998,lloyd2000,pawlowski2009,bekenstein1981} descends from two :refterm[aether]{#aether} quantities: the causal cone $|Z| = c_q$ with $c_q = 1/(q-1)$, and the per-operation fibre-entropy ceiling $\eta_q = (2q - 1)/q^3$. The cone fixes the Lieb--Robinson / information-causality light cone and the $q$-dependent speed of light; the entropy ceiling caps the Margolus--Levitin operation rate, the Bremermann bandwidth $\mathfrak{B}(q)$, and the Bekenstein entropy. Causality, processing rate, and entropy are thus one $q$-parametrised family.

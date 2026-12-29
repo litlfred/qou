@@ -21,10 +21,9 @@
     "papers/quantum-observable-universe/blocks/prf-miyazawa-mec-twostage-mb-and-cat6-pion-scales"
   ],
   "cites": [
-    "references/miyazawa1951",
-    "references/siegert1937",
     "references/ericson-weise1988",
-    "references/pendleton-ross1981"
+    "references/pendleton-ross1981",
+    "references/lee-yang1956-gparity"
   ],
   "tags": [
     "nucleon-magnetic-moments",

@@ -1,3 +1,5 @@
+This section uses [*Models of QOUs*](#chap:models-qou) and [*Lifting and Descent*](#chap:torsion).
+
 The chapter ends with gravity, because gravity needs everything before it: the speed of light and $\hbar_q$ from the Reeb clock, the operational entropy, and the acoustic geometry of the aether fluid. The section's central object is the [gravitational constant](#def:gravitational-constant) $G_q$, built from $c_q$, $\hbar_q$ and the entropy of a Planck cell, and its proved result is the [trace field equation](#prop:gravity-trace-equation-dim3) in contact dimension three.
 
 The definition comes first, and a remark then shows that the condition $G = 1$ in Planck units forces the form of the [operational entropy](#def:operational-entropy) instead of assuming it. Information causality places the light cone among the standard information bounds, and a discrete recurrence follows the Hausdorff dimension of the Reeb dynamics as $q$ moves. On a strictly pseudoconvex CR three-manifold the horizontal curvature is a multiple of the Levi form, and that rank-one fact is what reduces the curvature--Levi field equation to a trace equation.

@@ -9,7 +9,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: ["prop:closed-diagram-observer-independence", "def:quantum-universe", "def:quantum-universe-model", "def:tannaka-dual"],
-  cites: ["lawvere1963", "ulbrich1990", "deligne1990", "lusztig1993"],
+  cites: ["ulbrich1990", "deligne1990", "maclane1971"],
   proofs: ["prf:transcription-naturality-tannakian-comparison"],
   authorNotes: [
     { kind: "caveat", date: "2026-12-29", body: "Lean: transcription_naturality_items (CompactQuantumMetrics/TranscriptionNaturalityItems.lean) states all four items for a QUModel, whose integral is normalised (∫1 is a unit). Only the comparison map of item 2 uses the integral, through ev = ∫∘μ, and it does not use the normalisation. Lean writes M as a linear map of R²; its image under φ is characterised by g(φ∘p) = φ∘f(p). The descent to the coend is the universal property of the wedge proved there. \"Polynomial rational observables\" are polynomials with integer coefficients in elements of R." },

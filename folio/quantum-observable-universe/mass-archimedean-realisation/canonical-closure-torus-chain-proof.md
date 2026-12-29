@@ -26,13 +26,14 @@ $b(50, q)$ for some $q$ prime to $50$, and a computation finds $L9a21$ isometric
 to none of them. The second is that equality holds in the inequality of Step 2.
 
 **Step 4: curvature.** [Milnor's theorem](#prop:milnor-total-curvature-bridge)
-\cite{milnor1950} states that the infimum of total curvature over the isotopy
-class is $2\pi\,b(L)$. With the first three steps this gives $2\pi(2A+1)$.
+states that the infimum of total curvature over the isotopy
+class is $2\pi\,b(L)$; for knots this is \cite{milnor1950}, with Milnor's
+crookedness identified with the bridge number by Schubert \cite{schubert1954}. With the first three steps this gives $2\pi(2A+1)$.
 
 **What is missing.** The chain, the count of meridians and Milnor's theorem for
 links are proved. The result is a conjecture because the following is not proved
 here: that $b(L)$ meridians generate the group of $L$; that the bridge number of
 a connected sum is at most the sum minus one, and for Step 3 equal to it, which
-Schubert proved for knots; that the polygonal closure of $W$ is isotopic to a
+Schubert proved for knots \cite{schubert1954}; that the polygonal closure of $W$ is isotopic to a
 smooth link, as Milnor's theorem needs; and the identification of the four
 nucleon links in the table, which is computational.

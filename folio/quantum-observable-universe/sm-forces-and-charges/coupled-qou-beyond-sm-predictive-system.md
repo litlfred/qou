@@ -15,7 +15,7 @@ Let $R$ be a commutative ring. Define the $30\times$-cleared one-loop gauge beta
    $$
    Q_{\beta^-}^{\mathrm{atom}}(Z) = Q_{\beta^-}^{\mathrm{nuc}}(Z) + \bigl(B_e(Z + 1) - B_e(Z)\bigr), \qquad Q_\alpha^{\mathrm{atom}}(Z) = Q_\alpha^{\mathrm{nuc}}(Z) + \bigl(B_e(Z - 2) + B_e(2) - B_e(Z)\bigr) .
    $$
-   For the cleared Thomas--Fermi--Scott--Dirac--Schwinger functional \cite{thomas1927} $F(r) = E_h(2 c_{\mathrm{num}} r^7 - c_{\mathrm{den}} r^6 + 2 c_{\mathrm{ds}} r^5)$, any cube-root triple satisfying $r_{\mathrm{par}}^3 = r_{\mathrm{dau}}^3 + r_{\mathrm{he}}^3$ obeys the exact decomposition
+   For the cleared Thomas--Fermi--Scott--Dirac--Schwinger functional \cite{thomas1927-tf,scott1952} $F(r) = E_h(2 c_{\mathrm{num}} r^7 - c_{\mathrm{den}} r^6 + 2 c_{\mathrm{ds}} r^5)$, any cube-root triple satisfying $r_{\mathrm{par}}^3 = r_{\mathrm{dau}}^3 + r_{\mathrm{he}}^3$ obeys the exact decomposition
    $$
    F(r_{\mathrm{par}}) - F(r_{\mathrm{dau}}) - F(r_{\mathrm{he}}) = E_h\Bigl(2 c_{\mathrm{num}}\bigl(r_{\mathrm{dau}}^6(r_{\mathrm{par}} - r_{\mathrm{dau}}) + r_{\mathrm{he}}^6(r_{\mathrm{par}} - r_{\mathrm{he}})\bigr) + 2(2 r_{\mathrm{par}} c_{\mathrm{num}} - c_{\mathrm{den}}) r_{\mathrm{dau}}^3 r_{\mathrm{he}}^3 + 2 c_{\mathrm{ds}}\bigl((r_{\mathrm{par}}^2 - r_{\mathrm{dau}}^2) r_{\mathrm{dau}}^3 + (r_{\mathrm{par}}^2 - r_{\mathrm{he}}^2) r_{\mathrm{he}}^3\bigr)\Bigr) .
    $$

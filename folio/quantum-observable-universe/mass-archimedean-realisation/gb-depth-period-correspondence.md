@@ -49,7 +49,7 @@ $\mathrm{Li}_{2,1}$ and $\mathrm{Li}_{1,1,1}$ reduce to $\mathrm{Li}_3$ modulo
 products \cite[§1.1, §3.1, Prop. 1]{gangl2016-weight4} \cite[p. 309]{lewin1981}
 \cite{goncharov1995}. In weight $4$ this stops: not every multiple
 polylogarithm reduces to $\mathrm{Li}_4$, and a depth-$2$ function such as
-$\mathrm{Li}_{3,1}$ is needed \cite[§3.3, Thm. 17]{gangl2016-weight4}. So for
+$\mathrm{Li}_{3,1}$ is needed \cite[§3.3]{gangl2016-weight4}. So for
 $n \geq 4$ the grouplikes $\mathrm{Li}_k^q$, $k \leq n$, can reach at most the
 part of the weight-$n$ periods spanned by classical polylogarithms and their
 products.
@@ -115,7 +115,7 @@ period theory:
    image):** depth-2 case is the Bloch–Wigner regulator
    \cite{bloch2000,suslin1991} realised by hyperbolic 3-manifolds.
    Higher depths reduce to Goncharov's motivic-Galois action on
-   multiple polylogs \cite{kontsevich1995,deligne-goncharov2005}.
+   multiple polylogs \cite{goncharov1995,deligne-goncharov2005}.
 
 **Two related open questions:**
 

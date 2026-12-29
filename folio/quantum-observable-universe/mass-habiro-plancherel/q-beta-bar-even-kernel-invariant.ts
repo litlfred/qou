@@ -11,7 +11,7 @@ export default proposition({
   uses: [
     "prop:q-beta-c-2-eq-neg-one-structural"
   ],
-  cites: ["jones1987", "wenzl1988", "habiro2004"],
+  cites: ["jones1987", "wenzl1988", "habiro2004cyclotomic"],
   computation: {
     engine: "sympy",
     script:

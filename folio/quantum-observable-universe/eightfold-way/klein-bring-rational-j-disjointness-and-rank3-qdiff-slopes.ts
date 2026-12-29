@@ -12,10 +12,11 @@ export default theorem({
     "thm:bring-genus-adams-cabling-three-generations",
   ],
   cites: [
-    "bring1786",
-    "klein1884ikosaeder",
     "riera-rodriguez-1992",
     "tate1974",
+    "klein1879",
+    "elkies1999",
+    "cremona1997",
   ],
   computation: {
     engine: "mpmath",

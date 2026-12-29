@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "vershik-kerov1977-plancherel",
+  "type": "article-journal",
+  "title": "Asymptotics of the Plancherel measure of the symmetric group and the limiting form of Young tableaux",
+  "author": [
+    {
+      "family": "Vershik",
+      "given": "A. M."
+    },
+    {
+      "family": "Kerov",
+      "given": "S. V."
+    }
+  ],
+  "container-title": "Soviet Mathematics Doklady",
+  "volume": "18",
+  "page": "527-531",
+  "issued": {
+    "date-parts": [
+      [
+        1977
+      ]
+    ]
+  },
+  "URL": "https://zbmath.org/?q=an:0406.05008",
+  "note": "Translation from Doklady Akademii Nauk SSSR 233 (1977) 1024-1027. Fields verified 2026-12-29 against zbMATH Zbl 0406.05008."
+}

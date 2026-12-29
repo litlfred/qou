@@ -21,7 +21,7 @@ export default definition({
   // Points at the canonical product in the library tree; no sibling .lean,
   // per the no-shadowing-stubs rule (AGENTS.md §0a).
   lean: { ref: "qou:QOU.MathlibExt.OctonionDerivations.octMul" },
-  cites: ["baez2002", "albuquerque-majid1999"],
+  cites: ["baez2002"],
   tags: ["octonion", "division-algebra", "G2", "color", "eightfold"],
   computation: {
     engine: "python+mpmath",

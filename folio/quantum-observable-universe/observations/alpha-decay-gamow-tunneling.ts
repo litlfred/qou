@@ -15,7 +15,7 @@ export default remark({
     "def:quantum-planck-constant",
     "def:borromean-baryon",
   ],
-  cites: ["gamow1928", "mayer1949", "ame2020"],
+  cites: ["gamow1928", "mayer1949", "ame2020", "ame2020tables"],
   computation: {
     engine: "mpmath",
     script:

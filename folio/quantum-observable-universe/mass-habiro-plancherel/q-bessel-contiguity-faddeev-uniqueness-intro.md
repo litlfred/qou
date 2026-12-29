@@ -1,3 +1,5 @@
+This section uses [*The Mass Endomorphism*](#chap:mass-endomorphism).
+
 The [recursion conjecture](#conj:q-beta-c-k-recursion-from-habiro-q-difference) of the previous section predicts that the numbers $(q;q)_k\,c_k$ satisfy a finite linear recursion with constant coefficients. This section assembles the pieces that can be proved toward it, using a known special function as a model, and pins down the two analytic objects on which the ladder rests.
 
 The model is the Hahn–Exton $q$-Bessel function. The opening remark proves that its coefficients satisfy a first-order $q$-recurrence, are determined by it, and are $q$-holonomic but not C-finite; the ladder coefficients themselves are [not such a sequence](#prop:ladder-kernel-constraints). The [second-order $q$-difference lemma](#lem:hahn-exton-second-order-qdifference) lifts that recurrence to the generating function. A remark explains why the special-function family is fixed by a pair, an algebra together with the subalgebra fixed by the configuration, and not by the algebra alone. The [recursion bridge](#prop:qbeta-z-recursion-to-ck-recursion-bridge) proves the forward form of the three-term $z$-Taylor recursion.

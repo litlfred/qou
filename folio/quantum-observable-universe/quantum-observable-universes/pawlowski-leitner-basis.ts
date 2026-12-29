@@ -5,7 +5,7 @@ export default proposition({
     { kind: "caveat", body: "The proved statement is the two-row tableau count (`pawLei_dim`, a statement about natural numbers). The identification of that count with $\\dim\\mathrm{Hom}_{\\mathrm{SU}(2)}(V_j, V_{1/2}^{\\otimes n})$ and the PawLei basis itself sit in the Remark, resting on the Clebsch--Gordan rule cited from kassel1995." },
   ],
   label: "prop:pawlowski-leitner-basis",
-  title: "Pawlowski--Leitner tableau count",
+  title: "Two-row tableau count",
   proofs: ["prf:pawlowski-leitner-basis"],
   lean: { ref: "qou:QOU.PawLeiBasis.pawLei_dim",
     validation: "not_checked",
@@ -17,7 +17,7 @@ export default proposition({
   examples: ["rem:adjoint-trace"],
   tags: ["basis", "intertwiner", "representation", "pawlei"],
   cites: [
-    "leitnerpawloski2004",
+    "kassel1995",
   ],
   rendered: [
     { mime: "image/svg+xml", url: "rendered/pawlowski-leitner-basis-0.svg", blockIndex: 0, hash: "c00108891ca8" },

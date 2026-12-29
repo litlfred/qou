@@ -6,7 +6,7 @@ export default proposition({
   tags: ["action", "canonical", "dirac", "lagrangian", "decomposition"],
   proofs: ["prf:qou-canonical-action"],
   lean: { ref: "qou:QOU.CanonicalAction.qou_canonical_action",
-    validation: "not_checked",
+    validation: "trivial",
   },
   uses: [
     "def:categorical-action",
@@ -16,6 +16,7 @@ export default proposition({
     "prop:dirac-power-expansion",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-29", body: "The Lean `qou_canonical_action` expands the trace of `(aX + bY)² + P_ψ` by linearity, trace cyclicity and the rank-one trace formula; it is a trace expansion of the defined action, and the statement is closer to a definition of `𝔖_q` than to a result. Marked trivial under the owner ruling of 2026-12-22 (RT-3 rank 3, owner card 2026-12-29); bean qou-da6d." },
     { kind: "status", date: "2026-12-28", body: "The Hopf–Haar object is now assumed to have a dual, since the rigidity condition no longer asks for one when it has infinite rank (owner card 2026-12-28 01:07Z, \"Limit rigidity to finite objects\"; bean qou-z3rb)." },
     {
       kind: "status",

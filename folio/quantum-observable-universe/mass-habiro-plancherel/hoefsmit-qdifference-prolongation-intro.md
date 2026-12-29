@@ -1,3 +1,5 @@
+This section uses [*Bring's Surface*](#chap:brings-surface).
+
 The [conditional binding closure](#thm:binding-closure-conditional) leaves two inputs open: the body-order series and the per-term mass identity. One could try to obtain the second from the prolonged Seiberg–Witten periods, by reading the $q$-difference kernel $R$ of the binding terms off the prolongation operator. This section shows that this is not possible on a space of finite rank, and studies the binding module and the period recurrences separately.
 
 A conjecture and an analytic proposition describe the rank-two binding module. The [bar-parity faces conjecture](#conj:c1-ggm-bar-parity-faces) relates it to the Stokes carrier of the resurgent coloured Jones recurrence: their graded pieces agree after doubling slopes, up to one residual parity twist. For the ramified binding operator, the [theta zero locus](#prop:c1-theta-zero-locus-and-pole-divisor) proposition computes the zeros and poles of the attached $q$-theta series exactly and constructs the connection matrix.

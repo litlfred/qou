@@ -8,5 +8,5 @@ export default prose({
     "quantum-observable-universe:rem:kummer-filtration-obstruction",
     "quantum-observable-universe:rem:fibre-functor-rigidity",
   ],
-  cites: ["arinkin-gaitsgory2015", "gaitsgory-raskin2024-glc1", "frenkel2007", "aganagic2018"],
+  cites: ["arinkin-gaitsgory2015", "gaitsgory-raskin2024-glc1", "frenkel2007", "aganagic2018", "leitner2026"],
 });

@@ -14,7 +14,7 @@ export default proposition({
   cites: [
     "kassel1995",
     "geckpfeiffer2000",
-    "habiro2004",
+    "habiro2008",
   ],
   tags: [
     "residue",

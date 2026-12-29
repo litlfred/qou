@@ -1,3 +1,5 @@
+This section uses [*Mechanics of the Aether*](#chap:mechanics-of-the-aether) and [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement).
+
 Assembly projectors describe how sub-units combine, but not how many bonds an atom can form. That number is fixed by the electron shells, so before any molecule is computed this section determines the bonding capacity of an atom from its braid and asks how far the familiar filling rules follow from minimising the dual cost $\Phi_1$.
 
 The [shell capacity](#def:electron-shell-braid-capacity) counts the bonding sites of the atomic braid available to electrons, and the [valence](#def:atomic-valence-open-sites) is the number of open sites, with lone pairs as the filled ones. [The self-square proposition](#prop:shell-capacity-self-square) proves the counting identity behind the capacity $2n^2$ of shell $n$, and [the self-fusion conjecture](#conj:shell-space-is-self-square) proposes that the orbital space of shell $n$ is the tensor square of a single $\mathrm{SU}(2)_q$ object of $q$-dimension $[n]_q$.

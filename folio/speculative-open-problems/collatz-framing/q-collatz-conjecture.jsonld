@@ -24,10 +24,7 @@
   ],
   "cites": [
     "references/collatz1937",
-    "references/lagarias2010",
-    "references/aaronsonwigderson2009",
-    "references/grochow2017",
-    "references/razborovrudich1997"
+    "references/lagarias2010"
   ],
   "tags": [
     "collatz",

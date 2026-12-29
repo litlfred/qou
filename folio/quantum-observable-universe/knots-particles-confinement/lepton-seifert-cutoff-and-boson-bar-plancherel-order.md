@@ -18,4 +18,4 @@ $$
   0 \;<\; M_2(q) \;<\; M_4(q) \;<\; M_6(q) \;<\; M_8(q).
 $$
 
-Among all $3! = 6$ permutations $(c_W, c_Z, c_H)$ of $\{4, 6, 8\}$, $(4, 6, 8)$ is the unique monotone assignment; every $c_Z < c_W$ permutation forces $\sin^2\theta_W < 0$, while the swapped $(4, 8, 6)$ assignment reverses bare trace ordering, strictly depresses the scale-free Sirlin Higgs squared-mass ratio \cite{sirlin1980}, and forces $\sin^2\theta_W^{\mathrm{swap}} > \tfrac{3}{8}$ whenever $25 h^2 \ge 1$ \cite{georgi-quinn-weinberg1974}.
+Among all $3! = 6$ permutations $(c_W, c_Z, c_H)$ of $\{4, 6, 8\}$, $(4, 6, 8)$ is the unique monotone assignment; every $c_Z < c_W$ permutation forces $\sin^2\theta_W < 0$, while the swapped $(4, 8, 6)$ assignment reverses bare trace ordering, strictly lowers the scale-free Higgs squared mass that the model derives from Sirlin's on-shell relation $m_W^2 (1 - m_W^2/m_Z^2) = \pi\alpha/(\sqrt{2}\,G_\mu (1 - \Delta r))$ \cite{sirlin1980} (Lean `zh_swap_falsification_certificate`), and forces $\sin^2\theta_W^{\mathrm{swap}} > \tfrac{3}{8}$ whenever $25 h^2 \ge 1$ \cite{georgi-quinn-weinberg1974}.

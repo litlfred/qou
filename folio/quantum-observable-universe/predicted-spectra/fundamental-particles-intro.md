@@ -1,3 +1,5 @@
+This section uses [*Particles*](#chap:particles-defined).
+
 The lepton words are defined in Volume II: the [electron](#def:electron-knot) is the three-strand word $\sigma_0\sigma_1\sigma_0$ whose closure is the positive Hopf link, and the [positron](#def:positron-knot) is its mirror. Before any number is computed, this section makes those words concrete. It also records how the building-block knots link with one another, since every composite later in the chapter is assembled from those links.
 
 The goal is a reference picture, not a theorem. The [concrete electron](#ex:electron-knot-concrete) draws the word on Bring's surface $\Sigma_4$, and the [braid-closure figure](#fig:electron-braid-closure) shows its Hopf-link closure. The [linking-relations remark](#rem:linking-relations-table) and its five tables then list the pairwise Hopf linkings, the action of the mirror on the lepton generations, the Borromean three-component combinations used for baryons, low-crossing connected sums, and the crossing smoothings that appear in weak decays. The later sections cite these tables rather than restating the links.
