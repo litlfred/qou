@@ -592,3 +592,9 @@ Slice 1 takes the 14 reds outside the claimed folders: computations/{alpha_em, h
 4. dn2m stage20 mw24/mw98: inputs come from /tmp/s19 (QOU_DN2M_S8_DIR) and cannot be reproduced.
 
 - 2026-12-28: item 1 (alpha_em) is fixed in b2fe5a02f2 under convention D, approved by the swarm manager; q15 = 2 - sqrt3, still a structured null. Items 2, 3 and 4 stay red for their authors, for the reasons above.
+
+### 2026-12-29 CORRECTION: the blocked-quasiparticle drift is NOT a float64 step
+On 2026-12-28 I wrote (here, in commit c2ed5ce4d9 and on PR #20831) that a 3.8e-13 relative run-to-run drift showed a float64 step in the producer. Both halves of that were wrong.
+- The producer is deterministic. Two runs at HEAD give byte-identical data, and so does a run under mpmath 1.3.0 (the old witness used 1.3.0, the new one 1.4.1).
+- The shift is a real input change. The witness was last computed at b1d7848 (2026-12-27 10:53Z). After that, the owner card "Move them all to Form C" (2026-12-27) switched alpha_EM from Form B to Form C (solve_form_c_alpha, which adds the c_2 = H(zeta(3) - Li_3(q^-2))/(8 pi) slot) in tetrahedral_3d_simplicial_binding, radial_star_qalpha_and_prolate_wkb_probe and unified_bstarstar_joint_probe. All three are in this probe's import cone, found by tracing the files it opens. That moves the Coulomb term in every arm by the same amount (identical binding and Q_beta offsets across B0 to B2), which is what was measured.
+- Nothing contaminated: no other bean, audit or content block repeated the float64 claim. The re-run witnesses on PR #20831 are correct for Form C.
