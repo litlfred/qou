@@ -4,5 +4,5 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "prose:sm-wk-higgs",
   title: "Mass",
-  cites: ["klute2020-mit-8701", "tong-sm-lectures"],
+  cites: ["klute2020-mit-8701", "tong-sm-lectures", "englert-brout1964", "higgs1964", "guralnik-hagen-kibble1964", "anderson1963"],
 });

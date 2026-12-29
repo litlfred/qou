@@ -39,7 +39,7 @@ variable {R : Type*} [CommRing R]
 def qInt3 (q : R) : R := q ^ 2 + 1 + Ring.inverse q ^ 2
 
 /-- `[2]_{q²} = q² + q⁻²`. -/
-def qInt2Sq (q : R) : R := q ^ 2 + Ring.inverse q ^ 2
+def qInt2AtSq (q : R) : R := q ^ 2 + Ring.inverse q ^ 2
 
 /-- `cosh ℓ` for `ℓ = 2 ln q`, written algebraically: `(q² + q⁻²)/2`. -/
 def coshEdge (q : R) : R := (q ^ 2 + Ring.inverse q ^ 2) * Ring.inverse 2
@@ -130,9 +130,9 @@ theorem qInt3_eq (q : R) (hq : IsUnit q) :
       + q^2*Ring.inverse (q ^ 2) - q^2 - Ring.inverse q^2 + Ring.inverse (q ^ 2) - 1)) * e1
       + (-q^2*Ring.inverse q^2*(q^2 + Ring.inverse q^2 + 1)) * e2
 
-theorem qInt2Sq_eq (q : R) (hq : IsUnit q) :
-    qInt2Sq q = (q ^ 4 + 1) * Ring.inverse (q ^ 2) := by
-  unfold qInt2Sq
+theorem qInt2AtSq_eq (q : R) (hq : IsUnit q) :
+    qInt2AtSq q = (q ^ 4 + 1) * Ring.inverse (q ^ 2) := by
+  unfold qInt2AtSq
   have e1 := Ring.mul_inverse_cancel q hq
   have e2 := Ring.mul_inverse_cancel _ (hq.pow 2)
   · linear_combination ((q*Ring.inverse q + 1)*(q^4*Ring.inverse (q ^ 2)
@@ -142,13 +142,13 @@ theorem qInt2Sq_eq (q : R) (hq : IsUnit q) :
 /-- **Tetrahedron.** `cos θ_T = [2]_{q²} / (2 [3]_q)`. -/
 theorem tet_dihedral_cos_eq (q : R) (hq : IsUnit q) (h2 : IsUnit (2 : R))
     (hq1 : IsUnit (q ^ 2 + 1)) (h3 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
-    tetDihedralCos (faceCos (coshEdge q)) = qInt2Sq q * Ring.inverse (2 * qInt3 q) := by
+    tetDihedralCos (faceCos (coshEdge q)) = qInt2AtSq q * Ring.inverse (2 * qInt3 q) := by
   have hS := hq1.pow 2
   have hc : IsUnit (1 + (q ^ 4 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 2)) := by
     rw [one_add_faceCos q hq1]; exact (h2.mul h3).mul hS.ringInverse
   have hx : IsUnit (2 * qInt3 q) := by
     rw [qInt3_eq q hq]; exact h2.mul (h3.mul (hq.pow 2).ringInverse)
-  rw [faceCos_coshEdge q hq h2 hq1, tetDihedralCos_eq _ h2 hc, qInt2Sq_eq q hq]
+  rw [faceCos_coshEdge q hq h2 hq1, tetDihedralCos_eq _ h2 hc, qInt2AtSq_eq q hq]
   have ec := Ring.mul_inverse_cancel _ hc
   have ex := Ring.mul_inverse_cancel _ hx
   have eS := Ring.mul_inverse_cancel _ hS
@@ -268,8 +268,8 @@ theorem oct_dihedral_cos_eq (q : R) (hq : IsUnit q) (h2 : IsUnit (2 : R))
 
 /-- `[2]_{q²} = [3]_q − 1`, so the tetrahedral cosine is `([3]_q − 1)/(2[3]_q)`, the argument of
 `θ_T` in `halfDeficit`. -/
-theorem qInt2Sq_eq_qInt3_sub_one (q : R) : qInt2Sq q = qInt3 q - 1 := by
-  unfold qInt2Sq qInt3
+theorem qInt2AtSq_eq_qInt3_sub_one (q : R) : qInt2AtSq q = qInt3 q - 1 := by
+  unfold qInt2AtSq qInt3
   ring
 
 end Generic

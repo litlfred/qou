@@ -33,3 +33,5 @@ $$
 $$
 
 These follow from the recurrence because $q$ and $-q^{-1}$ are the two roots of $s^2 = h s + 1$. The Markov trace of the closure is $\mathrm{tr}_M(T_{2,n}) = a_n + z\, b_n = y_{(2)}\, q^n + y_{(1,1)} (-q^{-1})^n$, where $z = y_{(2)} q - y_{(1,1)} q^{-1}$ and $y_{(2)} + y_{(1,1)} = 1$.
+
+**Historical note.** At $h = 1$ the numbers $b_n$ are the Fibonacci numbers. They were described in India by Virahanka, between about 600 and 800, and by Hemachandra, about 1150, before Fibonacci wrote about them in 1202 \cite{singh1985}.

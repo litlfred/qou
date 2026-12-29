@@ -3,3 +3,5 @@ A **:defterm[pion]{#pion}** is a [meson](#def:categorical-meson) with both stran
 The [mass word](#def:categorical-meson) of $\pi^+$ is $\sigma_0^2$, whose closure is the positive Hopf link, with linking number $+1$. That of $\pi^-$ is $\sigma_0^{-2}$, whose closure is the negative Hopf link, with linking number $-1$.
 
 A pion and a [$W$ boson](#def:w-boson) are different objects. A pion is made of a quark strand and an antiquark strand. A strand labelled as a $W$ carries no colour ([labelled mass](#def:labelled-mass-trace)).
+
+César Lattes, Hugh Muirhead, Giuseppe Occhialini and Cecil Powell found the charged pion in 1947, in photographic plates exposed to cosmic rays \cite{lattes-muirhead-occhialini-powell1947}.

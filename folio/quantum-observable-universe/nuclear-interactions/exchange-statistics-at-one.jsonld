@@ -21,6 +21,9 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-exchange-statistics-at-one"
   ],
+  "cites": [
+    "references/bose1924"
+  ],
   "tags": [
     "tier:S",
     "classical-limit",

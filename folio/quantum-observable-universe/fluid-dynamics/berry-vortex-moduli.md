@@ -82,3 +82,5 @@ $$
 
 **Anyonic statistics.**
 For generic $q$ (not a root of unity), the Berry phase $\Phi_{\mathrm{Berry}}(\sigma_i)$ resolves to an irrational multiple of $\pi$. The vortex filaments behave as **anyons** — functioning as neither strict bosons nor strict fermions. At a root of unity $q = e^{i\pi/\kappa}$ with $\kappa \in \mathbb{Z}$, the representations of $B_n$ factor through the Iwahori--Hecke algebra $H_n(q)$ and the statistics lock to rational values. The physical anchor $q \approx 1.110$ remains distinct from a root of unity, but its offset from $q = 1$ (the bosonic pole) is small: $\Phi_+ \approx 0.03\pi$. This generates the spin-statistics connection observed near the :refterm[classical limit]{#classical-limit-functor} — particles behave as "nearly bosonic" or "nearly fermionic" depending on which R-matrix eigenvalue dominates, and the $q \to 1$ collapse snaps the statistics definitively to $0$ or $\pi$.
+
+**Historical note.** The phase is named after Berry's general treatment \cite{berry1984}. Pancharatnam had found a geometric phase in polarised light in 1956 \cite{pancharatnam1956}.

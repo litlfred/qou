@@ -21,16 +21,13 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-fundamental-strand-degree"
   ],
-  "cites": [
-    "references/zhang1998"
-  ],
   "tags": [
     "fundamental-strand",
     "volume-form",
     "noetherian",
     "key-result"
   ],
-  "leanRef": "qou:MathlibExt.FundamentalStrand.degree_and_rank",
+  "leanRef": "qou:MathlibExt.Noether.fundamental_strand_degree",
   "text": "fundamental-strand-degree.md",
   "provenance": "authored"
 }

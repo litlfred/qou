@@ -36,7 +36,7 @@
     "quantum-observable-universe",
     "woronowicz"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.Transmutation.comodule_universe_full",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.Transmutation.comodule_universe_noether",
   "text": "quantum-observable-universe-exists.md",
   "provenance": "authored"
 }

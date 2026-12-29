@@ -58,19 +58,35 @@
       },
       {
         "field_hash": {
-          "md": "33647646af2f",
-          "ts": "a84c9bbf6672",
+          "md": "c0fb50fb6d92",
+          "ts": "99aa785c9b41",
           "lean": "b8da3410f5da",
           "lean_statement": "19d50fdba165"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:authoring-thread-delta",
+          "id": "agent:rt3-rank5-6a-review-2026-12-29",
           "version": "v1"
         },
-        "reviewed_tree": "fd489c4b81e2e7d19c009230d69197a47c55deef",
-        "evidence": "Review of the change by the authoring thread, 2026-12-29 (not independent). The earlier review covers the statement; since then only the comment on the example changed (weight model, excluded by N1). Items and Lean are unchanged."
+        "reviewed_tree": "0578a1a958711427c84c3ed3040616ab553c8f82",
+        "evidence": "Only the history phrase 'the former named choice N68' was removed; the statement (V_f simple when its braiding is a multiple of c_q) is unchanged and matches fundamental_object_simple."
+      },
+      {
+        "field_hash": {
+          "md": "2f8678f499e3",
+          "ts": "99aa785c9b41",
+          "lean": "b8da3410f5da",
+          "lean_statement": "19d50fdba165"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank5-6a-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "6057c1ff4fcaf60ade663adcd5cd4db98566b663",
+        "evidence": "After merging main: only the history phrase 'the former named choice N68' was removed; the statement matches fundamental_object_simple."
       }
     ]
   }

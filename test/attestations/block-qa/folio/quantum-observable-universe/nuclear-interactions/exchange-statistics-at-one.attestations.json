@@ -23,6 +23,22 @@
           "id": "agent:author-session",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4517190a2a15",
+          "ts": "f8f449071b8c",
+          "lean": "2329775a43e2",
+          "lean_statement": "56b3fec1ff8d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:credit-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "5fa42f8421015e6f1c11dc292a8c625368d10d08",
+        "notes": "[re-stamp] Attribution only: a historical note was added outside the mathematical statement; statement, proof steps and Lean unchanged. Owner card 2026-12-29 16:30Z (Add all eight)."
       }
     ],
     "proof-substantive": [

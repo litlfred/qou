@@ -34,7 +34,7 @@
     "loop-value",
     "fundamental-object"
   ],
-  "leanRef": "qou:QOU.QuantumObservableUniverses.universe_with_given_loop_value_items",
+  "leanRef": "qou:QOU.QuantumObservableUniverses.universe_with_given_loop_value_full",
   "text": "universe-with-given-loop-value.md",
   "leanSource": "universe-with-given-loop-value.lean",
   "provenance": "authored"
