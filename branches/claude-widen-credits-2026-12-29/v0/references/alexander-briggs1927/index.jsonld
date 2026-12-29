@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/alexander-briggs1927",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "On Types of Knotted Curves",
+  "dcterms:creator": [
+    "Alexander, James W.",
+    "Briggs, Garland B."
+  ],
+  "dcterms:issued": "1927",
+  "dcterms:isPartOf": "Annals of Mathematics (2)",
+  "bibo:volume": "28",
+  "bibo:pages": "562-586",
+  "dcterms:identifier": "https://webhomes.maths.ed.ac.uk/~v1ranick/papers/alexbriggs.pdf"
+}

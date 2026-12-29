@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-qbeta-cvc-ward-reading",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:qbeta-cvc-ward-reading",
+  "kind": "conjecture",
+  "title": "CVC Ward reading of the nucleon mass split",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-decay-energy-scale"
+  ],
+  "cites": [
+    "references/gonzalez-alonso-martin-camalich2014",
+    "references/kaiser2001",
+    "references/gasser-rusetsky-scimemi2003",
+    "references/ward1950",
+    "references/takahashi1957"
+  ],
+  "tags": [
+    "beta-decay"
+  ],
+  "leanRef": "qou:QOU.Nuclear.CVCWard.CVCWardReading",
+  "text": "qbeta-cvc-ward-reading.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/lonsdale1929",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "The structure of the benzene ring in C6(CH3)6",
+  "dcterms:creator": [
+    "Lonsdale, Kathleen"
+  ],
+  "dcterms:issued": "1929",
+  "dcterms:isPartOf": "Proceedings of the Royal Society of London. Series A",
+  "bibo:volume": "123",
+  "bibo:issue": "792",
+  "bibo:pages": "494-515",
+  "bibo:doi": "10.1098/rspa.1929.0081",
+  "dcterms:identifier": "https://doi.org/10.1098/rspa.1929.0081"
+}
