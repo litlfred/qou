@@ -24,6 +24,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrec
   {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [MeasurableSpace M] [BorelSpace M]
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 omit [T2Space M] in
 /-- **The flux through a small loop.** -/
 theorem integral_fluxDens {μ : ThreeForm I M} {ν : Measure M} (hμ : IsVolumeForm μ)
@@ -44,8 +46,8 @@ theorem integral_fluxDens {μ : ThreeForm I M} {ν : Measure M} (hμ : IsVolumeF
   let A : R3 → R3 := fun z => χ z • a z
   have hχ : ∀ n : ℕ∞, ContDiff ℝ n χ := fun n => χ.contDiff
   have hA : ContDiff ℝ 1 A := (hχ 1).smul ha
-  have hcA : ∀ y, curl A y = _ := fun y => curl_smul (((hχ 1).differentiable le_rfl) y)
-    ((ha.differentiable le_rfl) y)
+  have hcA : ∀ y, curl A y = _ := fun y => curl_smul (((hχ 1).differentiable one_ne_zero) y)
+    ((ha.differentiable one_ne_zero) y)
   have hJ : ContDiff ℝ 1 (curl A) := by
     rw [funext hcA]
     have hD : ∀ v, ContDiff ℝ 1 fun y => fderiv ℝ χ y v := fun v =>
@@ -61,7 +63,7 @@ theorem integral_fluxDens {μ : ThreeForm I M} {ν : Measure M} (hμ : IsVolumeF
     refine HasCompactSupport.intro h1.isCompact fun y hy => ?_
     have h2 : fderiv ℝ A y = 0 := by
       rw [(notMem_tsupport_iff_eventuallyEq.1 hy).fderiv_eq]; simp
-    rw [curl_eq_classical (hA.differentiable le_rfl y), h2]
+    rw [curl_eq_classical (hA.differentiable one_ne_zero y), h2]
     ext i; fin_cases i <;> simp
   have hin : ∀ z, nrm z < R → A z = a z ∧ curl A z = curl a z := fun z hz => by
     have h1 : z ∈ Metric.ball (0 : R3) R := mem_ball_zero_iff.2 ((norm_le_nrm z).trans_lt hz)

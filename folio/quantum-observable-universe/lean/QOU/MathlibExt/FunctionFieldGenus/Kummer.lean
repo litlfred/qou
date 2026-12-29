@@ -88,7 +88,7 @@ variable {A K₀ F : Type*} [CommRing A] [IsDomain A] [IsIntegrallyClosed A] [Fi
 theorem isIntegral_iff_of_pow {n : ℕ} (hn : 0 < n) {w : F} {r : K₀}
     (h : w ^ n = algebraMap K₀ F r) : IsIntegral A w ↔ r ∈ Set.range (algebraMap A K₀) := by
   have h1 : IsIntegral A w ↔ IsIntegral A (w ^ n) := ⟨fun h => h.pow n, fun h => h.of_pow hn⟩
-  rw [h1, h, isIntegral_algebraMap_iff (algebraMap K₀ F).injective]
+  rw [h1, h, isIntegral_algebraMap_iff]
   exact IsIntegrallyClosed.isIntegral_iff
 
 variable {n : ℕ} {ζ : K₀} (hζ : IsPrimitiveRoot ζ n) (hn : (n : K₀) ≠ 0)

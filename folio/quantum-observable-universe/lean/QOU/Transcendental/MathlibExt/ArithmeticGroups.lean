@@ -27,7 +27,7 @@ variable {K κ}
 theorem modulus_eq_one_of_commensurable {Γ : Subgroup (GLK K κ)}
     (h : Γ.Commensurable (integerGroup K κ)) {g : GLK K κ} (hg : g ∈ Γ) :
     modulus ℝ (toRealPoints (placeEmbedding K) g) = 1 := by
-  obtain ⟨n, hn, -, h₁⟩ := Subgroup.exists_pow_mem_of_relIndex_ne_zero h.2 hg
+  obtain ⟨n, hn, -, h₁⟩ := Subgroup.exists_pow_mem_of_relIndex_ne_zero h.2.relIndex_ne_zero hg
   have h₂ : |Algebra.norm ℚ (LinearMap.det (↑(g ^ n) : (κ → K) →ₗ[K] κ → K))| = 1 := by
     obtain ⟨a, ha⟩ := det_integral h₁.1.1
     obtain ⟨b, hb⟩ := det_integral h₁.1.2

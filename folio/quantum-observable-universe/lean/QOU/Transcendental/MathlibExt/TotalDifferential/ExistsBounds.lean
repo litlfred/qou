@@ -30,7 +30,7 @@ theorem exists_bounds {A : E × F → E →L[ℝ] F} {p : E × F} (hA : ContDiff
   obtain ⟨ρ, hρ, h⟩ := Metric.eventually_nhds_iff_ball.mp
     ((hA.eventually (by simp)).and ((n1.and n2).and (hint.and hs)))
   refine ⟨ρ, hρ, max (‖A p‖ + 1) (‖fderiv ℝ A p‖ + 1), K, convex_ball p ρ, ?_, K.2,
-    fun q hq => ((h q hq).1.differentiableAt one_le_two).hasFDerivAt,
+    fun q hq => ((h q hq).1.differentiableAt two_ne_zero).hasFDerivAt,
     fun q hq => (h q hq).2.1.1.le.trans (le_max_left _ _),
     fun q hq => (h q hq).2.1.2.le.trans (le_max_right _ _), fun q hq q' hq' => ?_,
     fun q hq => (h q hq).2.2.1⟩

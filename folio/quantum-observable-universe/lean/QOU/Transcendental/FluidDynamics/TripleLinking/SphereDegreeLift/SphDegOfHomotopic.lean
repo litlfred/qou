@@ -32,7 +32,7 @@ theorem sphDeg_of_homotopic {G : E3 → ℍ[ℝ]} {p : Fin 3 → ℤ} (h : SphMa
   let v : E3 → ℍ[ℝ] := fun x => W (1, x)
   have cv : Continuous v := cW.comp (continuous_const.prodMk continuous_id)
   have cG := h.smooth.continuous
-  have ev : ∀ x, v x = circ (v x).re (-(v x * G x).re) (G x) := fun x => eq_circ_of_comm (isRegular_of_ne_zero two_ne_zero) (h.im x) (h.perp x).1 (WG x)
+  have ev : ∀ x, v x = circ (v x).re (-(v x * G x).re) (G x) := fun x => eq_circ_of_comm (IsRegular.of_ne_zero two_ne_zero) (h.im x) (h.perp x).1 (WG x)
   have n : ∀ x, (v x).re ^ 2 + (-(v x * G x).re) ^ 2 = 1 := fun x => by
     have e := normSq_coord (v x)
     have g := (h.perp x).1
@@ -42,7 +42,7 @@ theorem sphDeg_of_homotopic {G : E3 → ℍ[ℝ]} {p : Fin 3 → ℤ} (h : SphMa
       Quaternion.imJ_smul, Quaternion.imK_smul, Quaternion.re_one, Quaternion.imI_one, Quaternion.imJ_one, Quaternion.imK_one, g0, smul_eq_mul] at e
     linear_combination -e - (-(v x * G x).re) ^ 2 * g
   obtain ⟨a, ψ, cψ, pψ, hψ⟩ := exists_angle (Quaternion.continuous_re.comp cv) (Quaternion.continuous_re.comp (cv.mul cG)).neg
-    (fun x i => by simp only [Function.comp, v, pW 1 x i]) (fun x i => by simp only [Function.comp, v, pW 1 x i, h.per x i]) n
+    (fun x i => by simp only [Function.comp, v, pW 1 x i]) (fun x i => by simp only [Function.comp, Pi.neg_apply, Pi.mul_apply, v, pW 1 x i, h.per x i]) n
   refine ⟨a, ?_⟩
   rw [← sphDeg_expMap h a]
   let K : ℝ × E3 → ℍ[ℝ] := fun q => circ (cos (linAng a q.2 + (1 - q.1) * ψ q.2)) (sin (linAng a q.2 + (1 - q.1) * ψ q.2)) (G q.2)

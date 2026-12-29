@@ -76,7 +76,8 @@ variable {A n}
 def cycClass {z : (Fin n → G) →₀ A} (hz : IsCyc A n z) : groupHomology A n := π A n (cyclesMk n _ rfl z hz)
 
 theorem exists_cycClass (x : groupHomology A n) : ∃ (z : _) (hz : IsCyc A n z), cycClass hz = x := by
-  obtain ⟨c, rfl⟩ := (ModuleCat.epi_iff_surjective (π A n)).1 inferInstance x
+  obtain ⟨c, rfl⟩ := (ModuleCat.epi_iff_surjective (π A n)).1
+    (inferInstanceAs (Epi ((inhomogeneousChains A).homologyπ n))) x
   have hz : IsCyc A n (iCycles A n c) :=
     LinearMap.congr_fun (congrArg ModuleCat.Hom.hom ((inhomogeneousChains A).iCycles_d n _)) c
   refine ⟨iCycles A n c, hz, congrArg (π A n) ?_⟩
@@ -183,10 +184,10 @@ theorem coeffMap_hmap {A' : Rep k G} {B' : Rep k' G} {σ' : A' →+ B'} (hσ' : 
     (f : A ⟶ A') (f' : B ⟶ B') (h : ∀ a, σ' (f.hom a) = f'.hom (σ a)) (x : groupHomology A n) :
     coeffMap σ' hσ' n (hmap f n x) = hmap f' n (coeffMap σ hσ n x) := by
   have key {k : Type u} [CommRing k] {A A' : Rep k G} (f : A ⟶ A') {z : (Fin n → G) →₀ A} (hz : IsCyc A n z) :
-      ∃ hz' : IsCyc A' n (mapRange.linearMap f.hom.hom z), hmap f n (cycClass hz) = cycClass hz' := by
-    have e : mapRange.linearMap f.hom.hom z = (chainsMap (MonoidHom.id G) f).f n z :=
+      ∃ hz' : IsCyc A' n (mapRange.linearMap f.hom.toLinearMap z), hmap f n (cycClass hz) = cycClass hz' := by
+    have e : mapRange.linearMap f.hom.toLinearMap z = (chainsMap (MonoidHom.id G) f).f n z :=
       (LinearMap.congr_fun (chainsMap_id_f_hom_eq_mapRange n f) z).symm
-    have hz' : IsCyc A' n (mapRange.linearMap f.hom.hom z) := by
+    have hz' : IsCyc A' n (mapRange.linearMap f.hom.toLinearMap z) := by
       rw [IsCyc, e]
       refine (LinearMap.congr_fun (congrArg ModuleCat.Hom.hom ((chainsMap (MonoidHom.id G) f).comm n _)) z).trans ?_
       exact (congrArg ((chainsMap (MonoidHom.id G) f).f _) hz).trans (map_zero _)
@@ -214,21 +215,22 @@ theorem coeffMap_δ {S : ShortComplex (Rep k G)} {S' : ShortComplex (Rep k' G)} 
   obtain ⟨z, hz, rfl⟩ := exists_cycClass x
   have hn : (ComplexShape.down ℕ).next (n + 1) = n := by simp
   have key {k : Type u} [CommRing k] {S : ShortComplex (Rep k G)} (hS : S.ShortExact) {z : (Fin (n + 1) → G) →₀ S.X₃}
-      (hz : IsCyc S.X₃ (n + 1) z) (y : (Fin (n + 1) → G) →₀ S.X₂) (hy : mapRange.linearMap S.g.hom.hom y = z)
-      (x : (Fin n → G) →₀ S.X₁) (hx : mapRange.linearMap S.f.hom.hom x = (inhomogeneousChains S.X₂).d (n + 1) n y) :
+      (hz : IsCyc S.X₃ (n + 1) z) (y : (Fin (n + 1) → G) →₀ S.X₂) (hy : mapRange.linearMap S.g.hom.toLinearMap y = z)
+      (x : (Fin n → G) →₀ S.X₁) (hx : mapRange.linearMap S.f.hom.toLinearMap x = (inhomogeneousChains S.X₂).d (n + 1) n y) :
       ∃ hx' : IsCyc S.X₁ n x, (δ hS (n + 1) n rfl).hom (cycClass hz) = cycClass hx' := by
     have hz' : (inhomogeneousChains S.X₃).d (n + 1) n z = 0 := by
       have := hz
       rwa [IsCyc, hn] at this
     have hx' : IsCyc S.X₁ n x := by
-      simpa using (map_chainsFunctor_shortExact hS).d_eq_zero_of_f_eq_d_apply (n + 1) n y x (by simpa using hx) _
+      exact (map_chainsFunctor_shortExact hS).d_eq_zero_of_f_eq_d_apply (n + 1) n y x 
+        ((LinearMap.congr_fun (chainsMap_id_f_hom_eq_mapRange n S.f) x).trans hx) _
     refine ⟨hx', ?_⟩
     have e := δ_apply hS (i := n + 1) (j := n) rfl z hz' y (by rw [← hy]; simp) x hx
     refine Eq.trans (congrArg (δ hS (n + 1) n rfl).hom (congrArg (π S.X₃ (n + 1)) ?_)) e
     refine (ModuleCat.mono_iff_injective (iCycles S.X₃ (n + 1))).1 inferInstance ?_
     rw [iCycles_cycClass, iCycles_mk]
-  have hs₂ : Function.Surjective S.g.hom.hom := (Rep.epi_iff_surjective _).1 hS.epi_g
-  obtain ⟨y, hy⟩ := mapRange_surjective S.g.hom.hom (map_zero _) hs₂ z
+  have hs₂ : Function.Surjective S.g.hom.toLinearMap := (Rep.epi_iff_surjective _).1 hS.epi_g
+  obtain ⟨y, hy⟩ := mapRange_surjective S.g.hom.toLinearMap (map_zero _) hs₂ z
   have hsec (b : S.X₂) : ∃ a : S.X₁, (S.g.hom b = 0 → S.f.hom a = b) ∧ (b = 0 → a = 0) := by
     by_cases hb : b = 0
     · exact ⟨0, fun _ => by rw [hb]; exact map_zero _, fun _ => rfl⟩
@@ -239,16 +241,16 @@ theorem coeffMap_δ {S : ShortComplex (Rep k G)} {S' : ShortComplex (Rep k' G)} 
       · exact ⟨0, fun h => absurd h hb', fun _ => rfl⟩
   choose s hs hs₀ using hsec
   let x := mapRange s (hs₀ 0 rfl) ((inhomogeneousChains S.X₂).d (n + 1) n y)
-  have hx : mapRange.linearMap S.f.hom.hom x = (inhomogeneousChains S.X₂).d (n + 1) n y := by
+  have hx : mapRange.linearMap S.f.hom.toLinearMap x = (inhomogeneousChains S.X₂).d (n + 1) n y := by
     refine Finsupp.ext fun g => hs _ ?_
     have e := LinearMap.congr_fun (congrArg ModuleCat.Hom.hom ((chainsMap (MonoidHom.id G) S.g).comm (n + 1) n)) y
     have e₁ (i : ℕ) (w : (Fin i → G) →₀ S.X₂) :
-        (chainsMap (MonoidHom.id G) S.g).f i w = mapRange.linearMap S.g.hom.hom w :=
+        (chainsMap (MonoidHom.id G) S.g).f i w = mapRange.linearMap S.g.hom.toLinearMap w :=
       LinearMap.congr_fun (chainsMap_id_f_hom_eq_mapRange i S.g) w
     have hz' : (inhomogeneousChains S.X₃).d (n + 1) n z = 0 := by
       have := hz
       rwa [IsCyc, hn] at this
-    have e₂ : mapRange.linearMap S.g.hom.hom ((inhomogeneousChains S.X₂).d (n + 1) n y) = 0 :=
+    have e₂ : mapRange.linearMap S.g.hom.toLinearMap ((inhomogeneousChains S.X₂).d (n + 1) n y) = 0 :=
       (e₁ n _).symm.trans (e.symm.trans ((congrArg ((inhomogeneousChains S.X₃).d (n + 1) n)
         ((e₁ (n + 1) y).trans hy)).trans hz'))
     exact DFunLike.congr_fun e₂ g

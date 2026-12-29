@@ -2,6 +2,9 @@ import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.LinearAlgebra.Alternating.Curry
 import Mathlib.Data.Fin.Tuple.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Chevalley–Eilenberg differential
 
@@ -318,7 +321,7 @@ theorem d_apply (f : L [⋀^Fin n]→ₗ[R] M) (v : Fin (n + 1) → L) :
       rw [Fin.val_succ, pow_succ, mul_neg_one, neg_smul, Fin.sum_univ_succ, hr]
       simp only [← Fin.cons_update, curryLeft_apply_cons, Fin.castSucc_zero, Fin.castSucc_succ,
         Fin.succ_le_succ_iff, Fin.tail]
-      rw [if_neg (by simp), zero_add]
+      rw [if_neg (by (try simp)), zero_add]
 
 /-! ## Naturality -/
 

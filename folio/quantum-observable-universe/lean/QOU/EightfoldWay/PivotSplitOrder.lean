@@ -63,7 +63,7 @@ variable {R : Type*} [CommRing R]
 local notation "ri" => Ring.inverse
 
 private theorem inverse_eq_of_mul_eq_one {a b : R} (hab : a * b = 1) : ri a = b := by
-  have ha : IsUnit a := isUnit_of_mul_eq_one a b hab
+  have ha : IsUnit a := IsUnit.of_mul_eq_one (a := a) b hab
   simpa using (Ring.inverse_mul_eq_iff_eq_mul a 1 b ha).mpr hab.symm
 
 /-- From a nucleon ratio `M_p = ρ · M_n` and additive strands, the per-quark

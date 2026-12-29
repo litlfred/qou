@@ -36,7 +36,7 @@ theorem resPS_ladder {p κ : ℝ} (hp : 0 < p) (hκ : p < κ) {r : ℝ} (hr : 0 
     refine (((hasDerivAt_id r).const_mul 3).sub ((hasDerivAt_pow 2 r).const_mul p)).congr_deriv ?_
     simp; ring
   have hf : HasDerivAt (fun x : ℝ => x * exp (-(p * x))) (exp (-(p * r)) + r * (exp (-(p * r)) * -p)) r := by
-    simpa using (hasDerivAt_id r).mul hE
+    simpa [Function.comp_def, Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.smul_def] using (hasDerivAt_id r).mul hE
   have hinv : HasDerivAt (fun x : ℝ => 2 * p - 1 / x) (1 / r ^ 2) r := by
     refine (((hasDerivAt_inv hr.ne').const_sub (2 * p)).congr_deriv (by field_simp)).congr_of_eventuallyEq ?_
     exact Eventually.of_forall fun y => by simp

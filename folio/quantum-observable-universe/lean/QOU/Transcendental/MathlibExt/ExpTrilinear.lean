@@ -23,12 +23,12 @@ theorem exp_trilinear {𝔸 V W Z : Type*} [NormedRing 𝔸] [NormedAlgebra ℝ 
     (ρm : ∀ a b x, ρ (a * b) x = ρ a (ρ b x)) (B : V →L[ℝ] V →L[ℝ] Z) (C : Z →L[ℝ] V →L[ℝ] W)
     {a : 𝔸} (ha : ∀ x y z, C (B (ρ a x) y) z + C (B x (ρ a y)) z + C (B x y) (ρ a z) = 0)
     (x y z : V) :
-    C (B (ρ (exp ℝ a) x) (ρ (exp ℝ a) y)) (ρ (exp ℝ a) z) = C (B x y) z := by
-  let u (x : V) (t : ℝ) : V := ρ (exp ℝ (t • a)) x
+    C (B (ρ (exp a) x) (ρ (exp a) y)) (ρ (exp a) z) = C (B x y) z := by
+  let u (x : V) (t : ℝ) : V := ρ (exp (t • a)) x
   have du (x : V) (t : ℝ) : HasDerivAt (u x) (ρ a (u x t)) t := by
-    have h0 : HasDerivAt (fun t : ℝ => exp ℝ (t • a)) (a * exp ℝ (t • a)) t :=
+    have h0 : HasDerivAt (fun t : ℝ => exp (t • a)) (a * exp (t • a)) t :=
       hasDerivAt_exp_smul_const' a t
-    have h1 : HasDerivAt (fun t : ℝ => ρ.flip x (exp ℝ (t • a))) (ρ.flip x (a * exp ℝ (t • a))) t :=
+    have h1 : HasDerivAt (fun t : ℝ => ρ.flip x (exp (t • a))) (ρ.flip x (a * exp (t • a))) t :=
       (ρ.flip x).hasFDerivAt.comp_hasDerivAt t h0
     rw [← ρm]
     exact h1

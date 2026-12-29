@@ -91,10 +91,11 @@ def tpow (W : C) : ℕ → C
 /-- On `W^{⊗n}` the phase acts by `ωⁿ`. -/
 theorem app_tpow (z : CentralPhase C) {W : C} {ω : R} (hW : z.app W = ω • 𝟙 W) :
     ∀ n, z.app (tpow W n) = ω ^ n • 𝟙 (tpow W n)
-  | 0 => by simp [tpow, z.app_unit]
+  | 0 => by simp [tpow, z.app_unit]; exact (one_smul _ _).symm
   | n + 1 => by
     simp only [tpow]
     rw [z.app_tensor, app_tpow z hW n, hW, smul_id_tensor_smul_id, pow_succ]
+    rfl
 
 /-- **Degree-`n` volume forces `ωⁿ = 1`** (on `End 𝟙`).  If some epimorphism
 `W^{⊗n} ↠ 𝟙` exists, the phase scalar satisfies `(ωⁿ - 1) • 𝟙_𝟙 = 0`. -/
@@ -196,8 +197,8 @@ theorem ofCentralPhase_cube {R : Type*} [CommRing R] (Q : QuantumObservableUnive
     (ω ^ 3 - 1) • 𝟙 (𝟙_ Q.C) = 0 := by
   haveI : Epi (π₃ ≫ vol.hom) := epi_comp _ _
   -- `tpow W 3` is `((𝟙 ⊗ W) ⊗ W) ⊗ W`; transport along the left unitor.
-  let u : tpow W 3 ⟶ (W ⊗ W) ⊗ W := ((λ_ W).hom ▷ W) ▷ W
-  haveI : Epi u := by dsimp [u]; infer_instance
+  let u : tpow W 3 ⟶ (W ⊗ W) ⊗ W := (whiskerRightIso (whiskerRightIso (λ_ W) W) W).hom
+  haveI : Epi u := show Epi (whiskerRightIso (whiskerRightIso (λ_ W) W) W).hom from inferInstance
   haveI : Epi (u ≫ π₃ ≫ vol.hom) := epi_comp _ _
   exact phase_pow_of_volume z hW (u ≫ π₃ ≫ vol.hom)
 

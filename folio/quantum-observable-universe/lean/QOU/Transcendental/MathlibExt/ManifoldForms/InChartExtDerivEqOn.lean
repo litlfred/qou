@@ -45,7 +45,7 @@ theorem inChart_extDeriv_eqOn {r s : WithTop ℕ∞} [IsManifold I r M]
     (hs : 1 ≤ s) (x₀ : M) :
     EqOn (ω.extDeriv.inChart x₀) (_root_.extDeriv (ω.inChart x₀)) (extChartAt I x₀).target :=
   fun _ hy ↦ inChart_extDeriv hr ω x₀ hy
-    (((hω x₀).differentiableOn hs).differentiableAt
+    (((hω x₀).differentiableOn (zero_lt_one.trans_le hs).ne').differentiableAt
       ((isOpen_extChartAt_target x₀).mem_nhds hy))
 
 

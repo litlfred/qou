@@ -117,7 +117,7 @@ lemma cross_enter {T T' : S.T} {k l : Fin 3} (h : S.Opp T T' k l) {f : Φ} {x : 
       have h4 : (C.β f - C.α f) • (S.P (S.tri (C.tr f) (C.ix f + 1)) - S.P (S.tri (C.tr f) (C.ix f))) = 0 := by
         have := sub_eq_zero.2 h3.symm
         rw [← this]; unfold t Cut.h ln; module
-      rcases smul_eq_zero.1 h4 with h4 | h4
+      rcases eq_zero_or_eq_zero_of_smul_eq_zero h4 with h4 | h4
       · linarith
       · exact S.tri_ne (C.tr f) (C.ix f) (hS.P_injective (sub_eq_zero.1 h4)).symm
     have ha := (hS.ends_ne hxf hx hne.symm)

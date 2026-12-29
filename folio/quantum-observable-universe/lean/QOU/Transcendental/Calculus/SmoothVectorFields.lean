@@ -47,7 +47,7 @@ variable {𝕜 : Type*} [RCLike 𝕜] {E : Type*} [NormedAddCommGroup E] [Normed
 lemma top_add_one_le : (∞ : WithTop ℕ∞) + 1 ≤ ∞ := by simp
 
 lemma minSmoothness_two_le : minSmoothness 𝕜 2 ≤ (∞ : WithTop ℕ∞) := by
-  simp; exact WithTop.coe_le_coe.2 (le_top : (2 : ℕ∞) ≤ ⊤)
+  simp
 
 @[ext] lemma SFun.ext {f g : SFun 𝕜 E} (h : ∀ y, f y = g y) : f = g :=
   Subtype.ext (funext h)
@@ -174,7 +174,7 @@ instance : IsLieRinehart (SFun 𝕜 E) (SVF 𝕜 E) where
     rfl
   smul_lie f X Z := SVF.ext fun y => by
     change lieBracket 𝕜 (fun z => (f : E → 𝕜) z • X z) Z y = _
-    rw [lieBracket_fmul_left (f.differentiable y) (X.differentiable y)]
+    rw [lieBracket_smul_left (f.differentiable y) (X.differentiable y)]
     simp only [SVF.sub_apply, SVF.smul_apply, SVF.lie_apply]
     change _ = _ - fderiv 𝕜 (f : E → 𝕜) y (Z y) • X y
     rw [neg_smul, sub_eq_add_neg, add_comm]

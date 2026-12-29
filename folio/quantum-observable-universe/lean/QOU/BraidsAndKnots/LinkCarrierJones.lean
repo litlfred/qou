@@ -2,6 +2,9 @@ import Mathlib.GroupTheory.FreeGroup.Reduce
 import QOU.BraidsAndKnots.LinkCarrier
 import HeckeTemperleyLieb.BorromeanBrunnianMarkovClosure
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # An explicit Jones polynomial on `LinkCarrier.BraidClosure`
 

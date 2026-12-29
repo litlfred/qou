@@ -1,3 +1,4 @@
+import QOU.Transcendental.MathlibExt.MfderivEqFderiv
 import QOU.Transcendental.MathlibExt.KhesinClosed.Gauge.IsGaugeChart
 
 /-!
@@ -44,12 +45,12 @@ lemma IsGauge.near {x₀ : M} {u₀ : KhesinCorrected.E3} (hu : (extChartAt I x�
   have h8 : (mfderiv I 𝓘(ℝ, R3) k (e.symm u) (chartVec x₀ u v) : R3) =
       fderiv ℝ (fun u => k (e.symm u)) u v := by
     unfold chartVec
-    rw [mfderivWithin_of_mem_nhds h7, ← mfderiv_eq_fderiv]
+    rw [mfderivWithin_of_mem_nhds h7, ← mfderiv_eq_fderiv_model]
     exact (congrArg (fun T => T v) (mfderiv_comp u (hk.mdiff h5)
-      ((hsymm h6).mdifferentiableAt le_rfl))).symm
+      ((hsymm h6).mdifferentiableAt one_ne_zero))).symm
   have h9 := h4 (mfderiv I 𝓘(ℝ, R3) k (e.symm u) (chartVec x₀ u v))
-  rw [hk.symm_comp h5, gauge_congr ℓ (k.left_inv h5)] at h9
-  refine h9.trans ?_
+  rw [hk.symm_comp h5] at h9
+  refine (gauge_congr ℓ (k.left_inv h5) _).symm.le.trans (h9.trans ?_)
   rw [mul_assoc]
   refine mul_le_mul_of_nonneg_left ?_ hD
   rw [h8]

@@ -213,7 +213,7 @@ undischarged obligation; it no longer is. -/
 
 /-- `R(a; r₁,…,r_m)` — non-zero integer polynomials of degree `≤ rₕ` in `xₕ`, height `≤ a`. -/
 def InRothPolySet {σ : Type*} (a : ℤ) (r : σ → ℕ) (A : MvPolynomial σ ℤ) : Prop :=
-  A ≠ 0 ∧ (∀ h, degreeOf h A ≤ r h) ∧ ∀ n, |coeff n A| ≤ a
+  A ≠ 0 ∧ (∀ h, degreeOf h A ≤ r h) ∧ ∀ n, |A.coeff n| ≤ a
 
 /-- `Q(H₁,…,H_m)` — systems of rationals **of height exactly** `Hₕ`.
 
@@ -328,17 +328,17 @@ theorem finite_setOf_forall_le {σ : Type*} [Finite σ] (r : σ → ℕ) :
 with no sign hypothesis on `a`: for `a < 0` the height clause is unsatisfiable and the set is
 empty, which is finite for a reason the proof never has to distinguish. -/
 theorem finite_setOf_degreeOf_le_coeff_le {σ : Type*} [Finite σ] (a : ℤ) (r : σ → ℕ) :
-    {A : MvPolynomial σ ℤ | (∀ h, degreeOf h A ≤ r h) ∧ ∀ n, |coeff n A| ≤ a}.Finite := by
+    {A : MvPolynomial σ ℤ | (∀ h, degreeOf h A ≤ r h) ∧ ∀ n, |A.coeff n| ≤ a}.Finite := by
   classical
   set E : Set (σ →₀ ℕ) := {i : σ →₀ ℕ | ∀ j, i j ≤ r j} with hEdef
   haveI : Finite ↥E := (finite_setOf_forall_le r).to_subtype
   have hsupp : ∀ A : MvPolynomial σ ℤ, (∀ h, degreeOf h A ≤ r h) →
-      ∀ i, i ∉ E → coeff i A = 0 := by
+      ∀ i, i ∉ E → A.coeff i = 0 := by
     intro A hA i hi
     by_contra hc
     exact hi fun j => le_trans (monomial_le_degreeOf j (mem_support_iff.mpr hc)) (hA j)
   refine Set.Finite.of_injOn
-    (f := fun A : MvPolynomial σ ℤ => fun i : ↥E => (coeff (i : σ →₀ ℕ) A + a).toNat)
+    (f := fun A : MvPolynomial σ ℤ => fun i : ↥E => (A.coeff (i : σ →₀ ℕ) + a).toNat)
     (t := {g : ↥E → ℕ | ∀ i, g i ∈ Set.Iic (2 * a).toNat}) ?_ ?_
     (Set.Finite.pi' fun _ => Set.finite_Iic (2 * a).toNat)
   · intro A hA i
@@ -392,7 +392,7 @@ theorem finite_rothFracSet {σ : Type*} [Finite σ] (H : σ → ℕ) :
 /-- `R(a; r)` is non-empty as soon as `1 ≤ a`: the constant polynomial `1` works.
 
 ⚠ `1 ≤ a` is not merely convenient, it is **necessary** — a non-zero `A` has a non-zero
-coefficient, so `1 ≤ |coeff n A| ≤ a`. -/
+coefficient, so `1 ≤ |A.coeff n| ≤ a`. -/
 theorem exists_inRothPolySet {σ : Type*} (a : ℤ) (r : σ → ℕ) (ha : 1 ≤ a) :
     ∃ A : MvPolynomial σ ℤ, InRothPolySet a r A := by
   classical
@@ -541,7 +541,7 @@ finite (`finite_rothPolySet`, `finite_rothFracSet`), it is a maximum and one ins
 suffices.  That is why §9 had to come before §10.
 
 ⚠ **`InRothPolySet`'s degree clause is not used.**  §10's estimate consumes only the height
-bound `|coeff n A| ≤ a`; the degrees `r` enter through `idxWeight` as *weights*, not as a
+bound `|A.coeff n| ≤ a`; the degrees `r` enter through `idxWeight` as *weights*, not as a
 constraint on `A`.  Worth recording because it is the one place in this arc where a clause of
 the ambient definition turns out to be genuinely inert — everywhere else, a hypothesis that
 looked droppable was load-bearing. -/
@@ -1973,7 +1973,7 @@ def RothLemmaUniform (σ : Type*) (m : ℕ) (ω ε θ : ℚ) : Prop :=
     RothGamma o ω d Kh →
     P ≠ 0 →
     (∀ j, degreeOf j P ≤ d j) →
-    (∀ n, |coeff n P| ≤ B) →
+    (∀ n, |P.coeff n| ≤ B) →
     (∀ j, 2 ≤ Kh j) →
     (∀ j, B ≤ Kh j ^ E) →
     (∀ j, (E : ℚ) ≤ ε * (d j : ℚ)) →

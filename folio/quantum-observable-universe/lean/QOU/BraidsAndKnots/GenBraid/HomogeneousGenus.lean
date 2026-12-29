@@ -70,7 +70,7 @@ lemma isBands_conj_letter {m : ℕ} (x : Fin (m + 1) × Bool) (hx : x.1 ≠ Fin.
   obtain ⟨i, e⟩ := x
   have hi : i.val < m := Fin.val_lt_last hx
   by_cases h : i.val + 1 < m
-  · have hc : σ i * σlast m = σlast m * σ i := σ_comm _ _ (by simpa using h)
+  · have hc : σ i * σlast m = σlast m * σ i := σ_comm _ _ (by simp; omega)
     have h1 : LinkCarrier.letterBraid (i, e) * σlast m = σlast m * LinkCarrier.letterBraid (i, e) := by
       cases e
       · exact (Commute.inv_left (show Commute (σ i) (σlast m) from hc)).eq

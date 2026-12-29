@@ -2,6 +2,9 @@ import Mathlib.GroupTheory.PresentedGroup
 import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 import MathlibExt.QuantumModularCocycle
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The braid group `B₃`, `SL₂(ℤ)`, and the period relations
 

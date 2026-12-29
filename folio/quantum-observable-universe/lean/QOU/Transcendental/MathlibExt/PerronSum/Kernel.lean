@@ -36,7 +36,7 @@ theorem kernel {c u : ℝ} (hc : 0 < c) (hu : 0 < u) :
     convert this using 1
     have := ne_zero_of_re hs (le_refl s.re)
     field_simp [this.1, this.2]; ring
-  have hinv := mellin_inversion c g hu (hm c (by simpa)).1 ?_ ?_
+  have hinv := mellinInv_mellin_eq c g hu (hm c (by simpa)).1 ?_ ?_
   · rw [← hg u hu, ← hinv, mellinInv]
     congr 1
     refine integral_congr_ae (Eventually.of_forall fun t => ?_)

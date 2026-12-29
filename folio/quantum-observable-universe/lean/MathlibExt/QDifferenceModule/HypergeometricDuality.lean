@@ -110,7 +110,7 @@ theorem exists_remainder {ι : Type*} (s : Finset ι) (β : ι → R) (x : R) (�
   obtain ⟨g, hg⟩ := dvd_prod_sub s β x
   refine ⟨g, ?_⟩
   have h2 := congrArg (fun P => aeval Φ P v) hg
-  simp only at h2
+  try simp only at h2
   rw [mul_comm (1 - C x * X), map_mul, map_sub, map_mul, LinearMap.sub_apply, Module.End.mul_apply,
     Module.End.mul_apply, aeval_C, aeval_C, Module.algebraMap_end_apply,
     Module.algebraMap_end_apply] at h2
@@ -493,20 +493,20 @@ theorem companion_pairing
           - t * algebraMap R K (A l)) k.castSucc i * pairing q (q • t) A B k.castSucc j
         = if (i : ℕ) = 0 then 0 else pairing q (q • t) A B (i - 1) j := by
       refine Fin.cases ?_ (fun i => ?_) i
-      · exact sum_eq_zero fun k _ => by simp [companionRow]
+      · exact sum_eq_zero fun k _ => by simp [companionRow, (Nat.le_of_lt_succ k.2).not_gt]
       · rw [sum_eq_single i (fun k _ hk => ?_) (by simp)]
-        · simp [companionRow]
+        · simp [companionRow, (Nat.le_of_lt_succ i.2).not_gt]
         · have : (i : ℕ) ≠ k := fun h => hk (Fin.ext h.symm)
-          simp [companionRow, this]
+          simp [companionRow, this, (Nat.le_of_lt_succ k.2).not_gt]
     have s2 : ∑ k : Fin (m + 1), pairing q t A B i k.castSucc * companionRow
           (fun l => algebraMap R K (B l) - q • t * algebraMap R K (↑(q⁻¹ ^ l) * A l)) k.castSucc j
         = if (j : ℕ) = 0 then 0 else pairing q t A B i (j - 1) := by
       refine Fin.cases ?_ (fun j => ?_) j
-      · exact sum_eq_zero fun k _ => by simp [companionRow]
+      · exact sum_eq_zero fun k _ => by simp [companionRow, (Nat.le_of_lt_succ k.2).not_gt]
       · rw [sum_eq_single j (fun k _ hk => ?_) (by simp)]
-        · simp [companionRow]
+        · simp [companionRow, (Nat.le_of_lt_succ j.2).not_gt]
         · have : (j : ℕ) ≠ k := fun h => hk (Fin.ext h.symm)
-          simp [companionRow, this]
+          simp [companionRow, this, (Nat.le_of_lt_succ k.2).not_gt]
     have p1 : pairing q (q • t) A B (m + 1) j = if (j : ℕ) = 1 then
         -(algebraMap R K (B (m + 1 + 1)) - t * algebraMap R K (A (m + 1 + 1))) else 0 := by
       rcases hj : (j : ℕ) with _ | _ | l
@@ -627,8 +627,9 @@ theorem prod_coeff_zero {ι : Type*} (s : Finset ι) (a : ι → R) :
 
 theorem prod_coeff_card {ι : Type*} (s : Finset ι) (a : ι → R) :
     (∏ i ∈ s, (1 - C (a i) * X)).coeff s.card = ∏ i ∈ s, -a i := by
-  have := coeff_prod_of_natDegree_le s (fun i => 1 - C (a i) * X) 1 fun i _ =>
-    (natDegree_sub_le _ _).trans (by simpa using linear_natDegree (a i))
+  have := coeff_prod_of_natDegree_le s (fun i => 1 - C (a i) * X) 1 fun i _ => by
+    refine (natDegree_sub_le _ _).trans ?_
+    simpa using linear_natDegree (a i)
   rw [mul_one] at this
   rw [this]
   exact prod_congr rfl fun i _ => by simp [coeff_one]
@@ -751,7 +752,9 @@ theorem exists_selfDuality.{v} (σ : K ≃ₐ[R] K) (q : Rˣ) (t : K) (hσ : σ 
     have s2 := isCyclic_shiftDen hc hτ (s := univ) (α := a) univ (β := fun i => q * b i) ht
       (fun i _ => IsUnit.prod_univ_iff.2 fun j => by
         rw [pq]; simpa using (hab j i).neg) (1 - X) (by simpa only [pq] using s1)
-    simpa only [denPoly, inv_inv, pq] using s2
+    simp only [pq] at s2
+    simp only [denPoly, inv_inv]
+    exact s2
   obtain ⟨E1, hE10, hE1⟩ := exists_equiv σ.symm (natDegree_num a') (natDegree_den q b) (inv uP') h1
   obtain ⟨E2, hE20, hE2⟩ := exists_equiv σ.symm (natDegree_num a) (natDegree_den q⁻¹ b) (inv uT) h2
   let F := E1.trans E2.symm

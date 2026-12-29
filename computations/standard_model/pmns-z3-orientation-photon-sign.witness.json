@@ -1,4 +1,5 @@
 {
+ "scriptFile": "pmns_z3_orientation_photon_sign_probe.py",
  "convention_check": true,
  "generators": [
   {

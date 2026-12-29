@@ -2,6 +2,9 @@ import MathlibExt.DGBimodule.Cone
 import MathlibExt.DGBimodule.OfFamily
 import MathlibExt.DGBimodule.SyzygyFlat
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Replacing the tail of a resolution by a module of cocycles
 

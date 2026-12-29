@@ -1,6 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.CechGenus4Cover.DegSRel
 import QOU.Transcendental.BraidKnotOctonion.CechGenus4Space
-import QOU.Core.Cech.Genus4DegreeLinear
 
 /-!
 # `CechGenus4Cover`, step 2 of 9: `degS_one`

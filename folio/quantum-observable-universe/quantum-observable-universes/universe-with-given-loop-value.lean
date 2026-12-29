@@ -43,7 +43,7 @@ theorem universe_with_given_loop_value [Nontrivial R] (a : Rˣ) (Q : QuantumObse
     letI := Q.fibreAdditive; letI := Q.fibreLinear
     haveI := Q.fibreFaithful
     haveI := monoidalPreadditive_of_faithful Q.fibreFunctor
-    haveI := monoidalLinearOfFaithful (R := R) Q.fibreFunctor
+    haveI := MonoidalLinear.ofFaithful R Q.fibreFunctor
     exact ⟨(strandTL a).strandBasis Q.C Q.fibreFunctor⟩
   · change (extendQ (strandTL a) Q).loopScalar ^ 2 - 4 ∈ _ ↔ _
     rw [hl]
@@ -66,7 +66,7 @@ theorem old_objects (a : Rˣ) (Q : QuantumObservableUniverse.{u, v, w} R) :
   haveI := Q.fibreFaithful
   letI := Q.fibreMonoidal; letI := Q.fibreAdditive; letI := Q.fibreLinear
   haveI := monoidalPreadditive_of_faithful Q.fibreFunctor
-  haveI := monoidalLinearOfFaithful (R := R) Q.fibreFunctor
+  haveI := MonoidalLinear.ofFaithful R Q.fibreFunctor
   refine ⟨fun X => inr R (strandTL a).C X, fun X Y => Equiv.ofBijective (fun g => second (𝟙_ (strandTL a).C) g)
     ⟨pure_injective (strandTL a).scalarUnit, fun f => ?_⟩, fun X => rfl, fun X Y Z f g => ?_, rfl, rfl,
     fun X => (strandTL a).double_braiding_strand Q.C X⟩
@@ -92,7 +92,7 @@ theorem old_objects_functor (a : Rˣ) (Q : QuantumObservableUniverse.{u, v, w} R
   haveI := Q.fibreFaithful
   letI := Q.fibreMonoidal; letI := Q.fibreAdditive; letI := Q.fibreLinear
   haveI := monoidalPreadditive_of_faithful Q.fibreFunctor
-  haveI := monoidalLinearOfFaithful (R := R) Q.fibreFunctor
+  haveI := MonoidalLinear.ofFaithful R Q.fibreFunctor
   refine ⟨{ obj := fun X => inr R (strandTL a).C X, map := fun g => second (𝟙_ (strandTL a).C) g, map_id := fun X => rfl,
             map_comp := fun f g => ?_ }, fun X => rfl, fun X Y => ⟨pure_injective (strandTL a).scalarUnit, fun f => ?_⟩,
     fun X => (strandTL a).double_braiding_strand Q.C X⟩

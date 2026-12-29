@@ -22,5 +22,5 @@ export default conjecture({
     "quantum-observable-universe:prop:jvw-tractable-orders",
     "quantum-observable-universe:conj:qou-obstruction-reduction",
   ],
-  cites: ["jaeger1990", "aharonov2009", "freedman2003", "cook1971"],
+  cites: ["jaeger1990", "vertigan2005", "aharonov2009", "freedman2003", "cook1971"],
 });

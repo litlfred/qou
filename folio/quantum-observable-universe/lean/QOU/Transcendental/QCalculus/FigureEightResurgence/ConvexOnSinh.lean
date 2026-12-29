@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import QOU.Transcendental.QCalculus.FigureEightResurgence.Defs
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # `sinh` is convex on `[0, ∞)`

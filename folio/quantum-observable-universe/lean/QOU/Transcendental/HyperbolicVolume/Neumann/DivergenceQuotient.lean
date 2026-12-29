@@ -122,7 +122,7 @@ theorem setIntegral_div_eq_zero {Γ : Subgroup SL2C} [Countable Γ] {D : Set (Fi
     by_contra hne
     exact hγ (hVf.mem_toFinset.2 ⟨q, hq, hqU, hne⟩)
   have hχd : ∀ γ : Γ, DifferentiableAt ℝ (fun q => χ (γ⁻¹ • q)) p := fun γ =>
-    ((hχ.differentiableOn le_rfl).differentiableAt (hopen.mem_nhds ((hmem _ p).2 hp))).comp p (hdiff (γ⁻¹ : Γ) p hp)
+    ((hχ.differentiableOn (by simp)).differentiableAt (hopen.mem_nhds ((hmem _ p).2 hp))).comp p (hdiff (γ⁻¹ : Γ) p hp)
   have hs1 : (fun q => ∑ γ ∈ hVf.toFinset, χ (γ⁻¹ • q)) =ᶠ[𝓝 p] fun _ => 1 := by
     filter_upwards [hV, hopen.mem_nhds hp] with q hq hqU
     rw [← hsum q hqU]
@@ -136,8 +136,8 @@ theorem setIntegral_div_eq_zero {Γ : Subgroup SL2C} [Countable Γ] {D : Set (Fi
       Finset.sum_congr rfl fun i _ => by rw [(hPe i _ hy).fderiv_eq]
     show (((γ⁻¹ • p : Fin 3 → ℝ) 2 : ℝ) : ℂ) ^ 3 * div P (γ⁻¹ • p) = _
     rw [e]
-    exact div_mul_comp (φ := fun q => γ⁻¹ • q) (hdiff (γ⁻¹ : Γ) p hp) ((hχ.differentiableOn le_rfl).differentiableAt (hopen.mem_nhds hy))
-      (fun i => ((hW i).differentiableOn le_rfl).differentiableAt (hopen.mem_nhds hy)) (hinv (γ⁻¹ : Γ) (γ⁻¹).2 p hp)
+    exact div_mul_comp (φ := fun q => γ⁻¹ • q) (hdiff (γ⁻¹ : Γ) p hp) ((hχ.differentiableOn (by simp)).differentiableAt (hopen.mem_nhds hy))
+      (fun i => ((hW i).differentiableOn (by simp)).differentiableAt (hopen.mem_nhds hy)) (hinv (γ⁻¹ : Γ) (γ⁻¹).2 p hp)
       (hdiv (γ⁻¹ : Γ) (γ⁻¹).2 p hp)
   have hsupp' : ∀ γ : Γ, γ ∉ hVf.toFinset → f (γ⁻¹ • p) = 0 := fun γ hγ => by
     have h0 : χ (γ⁻¹ • p) = 0 := (hz γ hγ).self_of_nhds

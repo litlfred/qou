@@ -27,7 +27,7 @@ theorem exists_int_const {X : Type*} [TopologicalSpace X] {S : Set X} (hS : IsPr
     simp only [g, e]
     simp [Real.pi_ne_zero]
   have : DiscreteTopology (range ((↑) : ℤ → ℝ)) := (Int.isClosedEmbedding_coe_real.isEmbedding.toHomeomorph).symm.isEmbedding.discreteTopology
-  obtain ⟨y, ⟨n, rfl⟩, hy⟩ := hS.eqOn_const_of_mapsTo hg (fun x hx => by
+  obtain ⟨y, ⟨n, rfl⟩, hy⟩ := hS.eqOn_const_of_mapsTo ⟨this⟩ hg (fun x hx => by
     obtain ⟨n, hn⟩ := h1 x hx
     exact ⟨n, (hgn hn).symm⟩) (range_nonempty ((↑) : ℤ → ℝ))
   refine ⟨n, fun x hx => ?_⟩

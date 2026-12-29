@@ -34,7 +34,7 @@ theorem roth_contradiction (hm : 1 ≤ m) {p q F : ℕ} (hp : 0 < p) (hpq : p �
     {B : ℝ} (hB1 : 1 ≤ B) (hα : ∀ h, |α h| ≤ B)
     (P : MvPolynomial (Fin m) ℤ) (hdeg : ∀ h, degreeOf h P ≤ r h)
     (hA : InRothPolySet a r P) (hκ : InRothFracSet Hh (fun h => (pn h : ℚ) / (qd h : ℚ)))
-    {H : ℝ} (hH : ∀ k, |((coeff k P : ℤ) : ℝ)| ≤ H)
+    {H : ℝ} (hH : ∀ k, |((P.coeff k : ℤ) : ℝ)| ≤ H)
     {μ ν : ℚ} (hν0 : 0 ≤ ν)
     (hidx : ((μ : ℚ) : WithTop ℚ) ≤ index r α (map (Int.castRingHom ℝ) P))
     (hCpos : 0 < taylorConst r H B)

@@ -27,9 +27,9 @@ theorem exists_root_one_le {p : ℤ[X]} (hp : p.Monic) (h0 : p.coeff 0 ≠ 0) (h
     ∃ z : ℂ, aeval z p = 0 ∧ 1 ≤ Complex.normSq z := by
   obtain ⟨P, hP⟩ : ∃ P : ℂ[X], P = p.map (algebraMap ℤ ℂ) := ⟨_, rfl⟩
   have hPm : P.Monic := hP ▸ hp.map _
-  have hs : P.Splits (RingHom.id ℂ) := IsAlgClosed.splits P
+  have hs : P.Splits := IsAlgClosed.splits P
   have hprod : P.coeff 0 = (-1) ^ P.natDegree * P.roots.prod := by
-    have := Polynomial.coeff_zero_eq_prod_roots_of_monic_of_splits hPm hs
+    have := hs.coeff_zero_eq_prod_roots_of_monic hPm
     exact this
   by_contra hcon
   push_neg at hcon
@@ -48,7 +48,7 @@ theorem exists_root_one_le {p : ℤ[X]} (hp : p.Monic) (h0 : p.coeff 0 ≠ 0) (h
       rw [Polynomial.splits_iff_card_roots.1 hs |>.symm, h]; rfl
     have h4 : p.natDegree = 0 := by
       rwa [hP, hp.natDegree_map] at h3
-    exact hd (hp.natDegree_eq_zero_iff_eq_one.1 h4)
+    exact hd (Polynomial.eq_one_of_monic_natDegree_zero hp h4)
   have h2 : Complex.normSq (P.coeff 0) < 1 := by
     rw [hprod, map_mul, map_pow, Complex.normSq_neg, Complex.normSq_one, one_pow, one_mul, map_multiset_prod]
     clear hprod hc h1
@@ -100,15 +100,15 @@ theorem exists_hom_one_le {A : Type u} [CommRing A] [IsDomain A] [CharZero A] [A
   obtain ⟨z, hz, hz1⟩ := exists_root_one_le (minpoly.monic hi) (minpoly_coeff_zero_ne_zero hx) (minpoly.ne_one ℤ x)
   haveI : FaithfulSMul ℤ A := (faithfulSMul_iff_algebraMap_injective ℤ A).2 (algebraMap ℤ A).injective_int
   let f : Algebra.adjoin ℤ {x} →ₐ[ℤ] ℂ :=
-    (AdjoinRoot.liftHom (minpoly ℤ x) z hz).comp (minpoly.equivAdjoin hi).symm.toAlgHom
+    (AdjoinRoot.liftAlgHom (minpoly ℤ x) (Algebra.ofId ℤ ℂ) z (by rwa [aeval_def] at hz)).comp (minpoly.equivAdjoin hi).symm.toAlgHom
   have hfx : f ⟨x, Algebra.self_mem_adjoin_singleton ℤ x⟩ = z := by
     have h : (minpoly.equivAdjoin hi) (AdjoinRoot.root (minpoly ℤ x)) = ⟨x, Algebra.self_mem_adjoin_singleton ℤ x⟩ := by
       apply Subtype.ext
-      simp [minpoly.equivAdjoin]
+      simp [minpoly.equivAdjoin, AdjoinRoot.Minpoly.toAdjoin, AdjoinRoot.liftAlgHom_root]
     have h2 := (minpoly.equivAdjoin hi).symm_apply_apply (AdjoinRoot.root (minpoly ℤ x))
     rw [h] at h2
-    change AdjoinRoot.liftHom (minpoly ℤ x) z hz ((minpoly.equivAdjoin hi).symm ⟨x, _⟩) = z
-    rw [h2, AdjoinRoot.liftHom_root]
+    change AdjoinRoot.liftAlgHom (minpoly ℤ x) (Algebra.ofId ℤ ℂ) z (by rwa [aeval_def] at hz) ((minpoly.equivAdjoin hi).symm ⟨x, _⟩) = z
+    rw [h2]; exact AdjoinRoot.liftAlgHom_root _ _ _ _
   haveI : Algebra.IsIntegral ℤ (Algebra.adjoin ℤ {x}) := ⟨fun b =>
     (isIntegral_algHom_iff (Algebra.adjoin ℤ {x}).val Subtype.val_injective).1 (Algebra.IsIntegral.isIntegral (b : A))⟩
   letI : Algebra (Algebra.adjoin ℤ {x}) ℂ := f.toRingHom.toAlgebra

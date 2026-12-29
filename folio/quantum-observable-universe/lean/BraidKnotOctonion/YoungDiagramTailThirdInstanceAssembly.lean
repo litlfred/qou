@@ -28,8 +28,8 @@ open QOU.BraidsAndKnots.SecondMomentKernelVanishes
 /-! ## Family A: `(a, 3, 1^c)` -/
 
 /-- Family A is a weakly decreasing list when `a ≥ 3`. -/
-theorem sorted_famA (a c : ℕ) (ha : 3 ≤ a) : (a :: 3 :: List.replicate c 1).Sorted (· ≥ ·) := by
-  simp [List.Sorted, List.pairwise_cons, List.pairwise_replicate, List.mem_replicate]
+theorem sorted_famA (a c : ℕ) (ha : 3 ≤ a) : (a :: 3 :: List.replicate c 1).Pairwise (· ≥ ·) := by
+  simp [List.Pairwise, List.pairwise_cons, List.pairwise_replicate, List.mem_replicate]
   omega
 
 /-- Family A has positive parts. -/
@@ -42,7 +42,7 @@ theorem hookProd_famA (b c : ℕ) :
     hookProd ((b + 3) :: 3 :: List.replicate c 1)
       = (b + c + 4) * (b + 3) * (b + 2) * b.factorial * ((c + 3) * 2) * c.factorial := by
   set l := (b + 3) :: 3 :: List.replicate c 1
-  have hs : l.Sorted (· ≥ ·) := sorted_famA (b + 3) c (by omega)
+  have hs : l.Pairwise (· ≥ ·) := sorted_famA (b + 3) c (by omega)
   have hc := QOU.BraidsAndKnots.DepthOneHookClassification.countP_pos_replicate_one
   have hcj0 : (conj l).getD 0 0 = c + 2 := by
     rw [conj_getD _ hs]
@@ -110,7 +110,7 @@ theorem mul_sytDim_famA (b c : ℕ) :
     2 * (b + c + 4) * sytDim ((b + 3) :: 3 :: List.replicate c 1)
       = (b + 1) * (c + 2) * (c + 1) * (b + c + 6).choose (c + 3) := by
   set l := (b + 3) :: 3 :: List.replicate c 1
-  have hs : l.Sorted (· ≥ ·) := sorted_famA (b + 3) c (by omega)
+  have hs : l.Pairwise (· ≥ ·) := sorted_famA (b + 3) c (by omega)
   have hpos : ∀ x ∈ l, 0 < x := pos_famA (b + 3) c (by omega)
   have hsum : l.sum = b + c + 6 := by
     simp only [l, List.sum_cons, sum_replicate_one]
@@ -261,9 +261,9 @@ theorem shapeTerm_col_eq_row (m i : ℕ) (hi : i ≤ m) :
     unfold rowShape
     congr 1
     omega
-  have hs : (colShape (m + 6) i).Sorted (· ≥ ·) := by
+  have hs : (colShape (m + 6) i).Pairwise (· ≥ ·) := by
     rw [hcol]
-    simp [List.Sorted, List.pairwise_cons, List.pairwise_replicate, List.mem_replicate]
+    simp [List.Pairwise, List.pairwise_cons, List.pairwise_replicate, List.mem_replicate]
   have hpos : ∀ x ∈ colShape (m + 6) i, 0 < x := by
     rw [hcol]
     simp [List.mem_replicate]
@@ -318,7 +318,7 @@ theorem four_mul_shapeTerm_twoTwo (m : ℕ) :
     (by omega)
   rw [show m + 6 - 4 - 0 = m + 2 by omega, show (0 : ℕ) + 2 = 2 by rfl] at hd ho
   have hc : 2 * (m + 6).choose 2 = (m + 6) * (m + 5) := by
-    have h := Nat.succ_mul_choose_eq (m + 5) 1
+    have h := Nat.add_one_mul_choose_eq (m + 5) 1
     simp only [Nat.succ_eq_add_one, Nat.choose_one_right] at h
     ring_nf at h ⊢
     linarith
@@ -348,7 +348,7 @@ theorem conj_twoTwo (c : ℕ) : conj (2 :: 2 :: List.replicate c 1) = [c + 2, 2]
   simp [conj, List.range_succ, hc]
 
 /-- A shape and its transpose carry the same term. -/
-theorem shapeTerm_conj (n : ℕ) (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (hpos : ∀ x ∈ l, 0 < x) :
+theorem shapeTerm_conj (n : ℕ) (l : List ℕ) (hs : l.Pairwise (· ≥ ·)) (hpos : ∀ x ∈ l, 0 < x) :
     shapeTerm n (conj l) = shapeTerm n l := by
   unfold shapeTerm
   rw [sytDim_conj l hs hpos, omega3_conj n l hs]
@@ -374,11 +374,11 @@ theorem depthTwoTerm_boundary (m : ℕ) :
 theorem shapes_sum_identity (m : ℕ) :
     4 * (((m + 6 : ℕ) : ℤ) - 2) ^ 2 * ((depthTwoShapes (m + 6)).map (shapeTerm (m + 6))).sum
       = 2 * ∑ k ∈ Finset.range (m + 6 + 1), depthTwoTerm (m + 6) k := by
-  have hs2 : (2 :: List.replicate (m + 4) 1).Sorted (· ≥ ·) := by
-    simp [List.Sorted, List.pairwise_cons, List.pairwise_replicate, List.mem_replicate]
+  have hs2 : (2 :: List.replicate (m + 4) 1).Pairwise (· ≥ ·) := by
+    simp [List.Pairwise, List.pairwise_cons, List.pairwise_replicate, List.mem_replicate]
   have hp2 : ∀ x ∈ 2 :: List.replicate (m + 4) 1, 0 < x := by simp [List.mem_replicate]
-  have hs22 : (2 :: 2 :: List.replicate (m + 2) 1).Sorted (· ≥ ·) := by
-    simp [List.Sorted, List.pairwise_cons, List.pairwise_replicate, List.mem_replicate]
+  have hs22 : (2 :: 2 :: List.replicate (m + 2) 1).Pairwise (· ≥ ·) := by
+    simp [List.Pairwise, List.pairwise_cons, List.pairwise_replicate, List.mem_replicate]
   have hp22 : ∀ x ∈ 2 :: 2 :: List.replicate (m + 2) 1, 0 < x := by simp [List.mem_replicate]
   have e1 : shapeTerm (m + 6) [m + 6 - 1, 1] = shapeTerm (m + 6) (2 :: List.replicate (m + 4) 1) := by
     rw [show m + 6 - 1 = m + 4 + 1 by omega, ← conj_hookTwo, shapeTerm_conj _ _ hs2 hp2]
@@ -466,7 +466,7 @@ theorem nuV_depthTwo_closed_form (n : ℕ) (hn : 6 ≤ n) :
     push_cast
     ring
   have hS := congrArg (fun z : ℤ => (z : ℝ)) (shapes_sum_closed m)
-  simp only at hS
+  (try simp only at hS)
   push_cast at hS hcast
   have hfac : (0 : ℝ) < (Nat.factorial (m + 6) : ℝ) := by
     exact_mod_cast Nat.factorial_pos (m + 6)

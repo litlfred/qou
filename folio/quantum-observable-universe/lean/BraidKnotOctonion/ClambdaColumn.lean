@@ -1,6 +1,9 @@
 import HeckeTemperleyLieb.SeminormalCharacterConnector
 import BraidKnotOctonion.SYTHookGNW
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.BraidKnot.ClambdaColumn — the tabulated `c_λ ∈ {1,3,8,10}` of `symbolic_character_table`
 
@@ -22,11 +25,11 @@ open YoungDiagram QOU.Mathlib QOU.BraidKnot.SeminormalCharacterConnector
 
 /-- **`2·|R_row| = dimHLF`** for a self-conjugate `ofRowLens l`: composes the seminormal
     count `2·|R_row| = #SYT` with the proved list-form HLF `#SYT = dimHLF l`. -/
-theorem two_mul_card_rowClass_eq_dimHLF (l : List ℕ) (hl : l.Sorted (· ≥ ·))
+theorem two_mul_card_rowClass_eq_dimHLF (l : List ℕ) (hl : l.Pairwise (· ≥ ·))
     (hpos : ∀ a ∈ l, 0 < a)
-    (hsc : (ofRowLens l hl).transpose = ofRowLens l hl)
-    (hn : 2 ≤ (ofRowLens l hl).cells.card) :
-    2 * (rowClass (ofRowLens l hl)).card = QOU.BraidKnot.IdentityI.dimHLF l := by
+    (hsc : (ofRowLens l hl.sortedGE).transpose = ofRowLens l hl.sortedGE)
+    (hn : 2 ≤ (ofRowLens l hl.sortedGE).cells.card) :
+    2 * (rowClass (ofRowLens l hl.sortedGE)).card = QOU.BraidKnot.IdentityI.dimHLF l := by
   rw [two_mul_card_rowClass_eq_card hsc hn, ← Nat.card_eq_fintype_card]
   rw [← QOU.Mathlib.numStandardYoungTableaux_eq_natCard]
   rw [← QOU.Mathlib.SYTEnum.numSYTenum_eq_numStandardYoungTableaux l hl,
@@ -57,11 +60,11 @@ theorem clambda_4111 : (rowClass (ofRowLens [4, 1, 1, 1] (by decide))).card = 10
   rw [show QOU.BraidKnot.IdentityI.dimHLF [4, 1, 1, 1] = 20 from by decide] at h; omega
 
 /-- Subtracting the hook-length dimension from twice the row-class cardinality cancels to zero (`qou-fs4r`). -/
-theorem two_mul_card_rowClass_sub_dimHLF_eq_zero (l : List ℕ) (hl : l.Sorted (· ≥ ·))
+theorem two_mul_card_rowClass_sub_dimHLF_eq_zero (l : List ℕ) (hl : l.Pairwise (· ≥ ·))
     (hpos : ∀ a ∈ l, 0 < a)
-    (hsc : (ofRowLens l hl).transpose = ofRowLens l hl)
-    (hn : 2 ≤ (ofRowLens l hl).cells.card) :
-    2 * (rowClass (ofRowLens l hl)).card - QOU.BraidKnot.IdentityI.dimHLF l = 0 := by
+    (hsc : (ofRowLens l hl.sortedGE).transpose = ofRowLens l hl.sortedGE)
+    (hn : 2 ≤ (ofRowLens l hl.sortedGE).cells.card) :
+    2 * (rowClass (ofRowLens l hl.sortedGE)).card - QOU.BraidKnot.IdentityI.dimHLF l = 0 := by
   rw [two_mul_card_rowClass_eq_dimHLF l hl hpos hsc hn, Nat.sub_self]
 
 end QOU.BraidKnot.ClambdaColumn

@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.PowerSeries.WellKnown
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NoncommRing
+import Mathlib.RingTheory.PowerSeries.Exp
 
 /-!
 # The two-strand h-adic KZ R-matrix satisfies the Hecke quadratic, with no analysis

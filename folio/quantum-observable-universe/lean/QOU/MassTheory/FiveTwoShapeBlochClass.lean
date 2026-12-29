@@ -342,10 +342,10 @@ theorem layered_rows :
 theorem layeredClass_mem_blochGroup_of_gluing : layeredClass ε ∈ BlochGroup F := by
   obtain ⟨hm, h3⟩ := layered_rows h
   refine shapeClass_mem_blochGroup_of_rows
-    (isUnit_of_mul_eq_one _ (-ε) (by linear_combination h))
-    (isUnit_of_mul_eq_one _ (1 - ε ^ 2) (by linear_combination (-ε) * h))
+    (IsUnit.of_mul_eq_one (-ε) (by linear_combination h))
+    (IsUnit.of_mul_eq_one (1 - ε ^ 2) (by linear_combination (-ε) * h))
     (Units.isUnit (epsUnit h))
-    (isUnit_of_mul_eq_one _ (2 + 2 * ε + ε ^ 2) (by linear_combination (-1 : F) * h)) hm h3
+    (IsUnit.of_mul_eq_one (2 + 2 * ε + ε ^ 2) (by linear_combination (-1 : F) * h)) hm h3
 
 end Layered
 

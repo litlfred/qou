@@ -117,7 +117,7 @@ theorem dic3ToS3_surjective_and_ker :
   decide
 
 /-- Base embedding of `S₃ = Equiv.Perm (Fin 3)` into `S₅ = Equiv.Perm (Fin 5)`
-    acting on `{0, 1, 2}` and fixing the spacetime coordinates `{3, 4}`. -/
+    acting on `{0, 1, 2}` and fixing the pair coordinates `{3, 4}`. -/
 def baseColourPermFun (σ : Equiv.Perm (Fin 3)) : Equiv.Perm (Fin 5) where
   toFun i :=
     if h : i.val < 3 then

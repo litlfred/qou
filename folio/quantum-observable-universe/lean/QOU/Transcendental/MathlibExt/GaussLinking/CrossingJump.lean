@@ -170,7 +170,7 @@ theorem cpot_jump {a b : ℝ} {γ η : ℝ → E3} (hγ : ClosedCurve a γ) (hη
       rw [← integral_biUnion_finset T (fun t _ => measurableSet_Ioc) hpair
         fun t ht => hint.mono_set (hIb t ht)]
       have h2 : (⋃ t ∈ T, I t) ⊆ Ioc 0 b := iUnion₂_subset hIb
-      have h3 := integral_diff hIm hint h2
+      have h3 := setIntegral_sdiff hIm hint h2
       rw [h3, sub_add_cancel]
       rfl
     rw [h1, add_assoc, ← Finset.sum_add_distrib]

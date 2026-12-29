@@ -55,8 +55,7 @@ theorem taylorCoeffCleared_eq_catalogue (k : ℕ) :
     ((taylorCoeffCleared k : ℤ) : ℚ) = 324 * delta_tau_M_surrogate_taylor_witness k := by
   rcases k with _ | _ | _ | _ | _ | _ | _ | _ | k
   all_goals try norm_num [taylorCoeffCleared, delta_tau_M_surrogate_taylor_witness]
-  show ((0 : ℤ) : ℚ) = 324 * 0
-  simp
+  all_goals (show ((0 : ℤ) : ℚ) = 324 * 0; simp)
 
 section Ring
 

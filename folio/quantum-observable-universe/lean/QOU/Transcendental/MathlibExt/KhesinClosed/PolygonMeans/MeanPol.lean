@@ -45,7 +45,7 @@ theorem mean_pol {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) (R E : 
   · rw [lintegral_finset_sum _ fun m _ => ((h e he m).1.const_mul _)]
     refine Finset.sum_le_sum fun m _ => ?_
     rw [lintegral_const_mul _ (h e he m).1]
-    exact mul_le_mul_left' (h e he m).2 _
+    exact mul_le_mul_right (h e he m).2 _
   · refine (lineL_pieces_le (homog_gaussL k e R) hK _).trans (Finset.sum_le_sum fun m _ => ?_)
     rw [lineL_congr (N.pol_piece hv m)]
     refine absGauss_le_kap (continuousOn_of_piecewise (N.edge_smooth v m))

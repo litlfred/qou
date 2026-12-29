@@ -33,7 +33,7 @@ theorem type6_isHolQMF : IsHolQMF type6 1 Set.univ (fun _ => 1) := by
       have h3 := h2.conj_conj
       rw [conj_conj] at h3
       exact h3.differentiableWithinAt
-    · have hz' : 0 < (-conj z).im := by simpa using hz
+    · have hz' : 0 < (-conj z).im := by simpa using (show 0 < z.im from hz)
       simp only
       rw [hHe _ hz', map_sub, conj_type6, map_mul, map_inv₀]
       congr 2

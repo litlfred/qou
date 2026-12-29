@@ -1,4 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Entries of elements of `SL₂` over a commutative ring
