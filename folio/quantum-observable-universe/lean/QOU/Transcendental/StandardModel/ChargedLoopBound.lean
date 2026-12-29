@@ -5,6 +5,8 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Function.L1Space.HasFiniteIntegral
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
 import Mathlib.Analysis.PSeries
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.MeasureTheory.Function.L1Space.Integrable
 
@@ -20,6 +22,9 @@ field `A` is `exp (W A)`, where `W A = ∑ᵢ wᵢ cos (ℓᵢ A)` runs over the
 * `response_le_one_loop`: the cost of a background field lies between zero and its one-loop value. All
   higher orders together can only lower it, and the bound does not grow with the volume. The upper side
   (`one_loop_ceiling`) also holds for loops of either sign, with the sizes of the weights.
+* `average_ceiling`: the same ceiling for a strand of any spin, once the bend of its weight is bounded in
+  every field; `gap_in_every_field`: the gap that such a bound needs. `order_n_error`: the error after `n`
+  orders without a sign. `ring_exceeds_one_loop`: with spin the one-loop value is no ceiling field by field.
 * `formula_exceeds_ceiling`: the coefficients `2/(3π)` and `[2]_q/(8π)` do not fit that ceiling.
 
 The algebra around it (removing sites, the shift of the inverse strength) is in
@@ -330,6 +335,143 @@ theorem response_le_one_loop [Countable ι] {κ : Type*} (w β : ι → ℝ) (�
     linarith
 
 end Ceiling
+
+section Spin
+
+/-! ### Loops of either sign, as for spin 1/2 -/
+
+/-- **Complete to order `n` for weights of either sign.** The error is at most the next term taken with the
+sizes of the weights. Its sign is no longer known. -/
+theorem order_n_error {ι : Type*} (c Q : ι → ℝ) (S : Finset ι) (hQ : ∀ j ∈ S, 0 ≤ Q j) (n : ℕ) (t : ℝ)
+    (ht : 0 ≤ t) :
+    |(∑ j ∈ S, c j * Real.exp (-(t * Q j)))
+        - ∑ k ∈ range n, (-t) ^ k / (k.factorial : ℝ) * ∑ j ∈ S, c j * Q j ^ k|
+      ≤ t ^ n / (n.factorial : ℝ) * ∑ j ∈ S, |c j| * Q j ^ n := by
+  have key : (∑ j ∈ S, c j * Real.exp (-(t * Q j)))
+        - ∑ k ∈ range n, (-t) ^ k / (k.factorial : ℝ) * ∑ j ∈ S, c j * Q j ^ k
+      = ∑ j ∈ S, c j * ((-1) ^ n * expErr n (t * Q j)) := by
+    simp_rw [Finset.mul_sum]
+    rw [Finset.sum_comm, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    have h1 : ((-1 : ℝ) ^ n * (-1) ^ n) = 1 := by rw [← mul_pow]; norm_num
+    rw [expErr, ← mul_assoc ((-1 : ℝ) ^ n), h1, one_mul, mul_sub, Finset.mul_sum]
+    congr 1
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [← neg_mul, mul_pow]; ring
+  rw [key, Finset.mul_sum]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun j hj => ?_)
+  have hb := expErr_bounds n (t * Q j) (mul_nonneg ht (hQ j hj))
+  rw [abs_mul, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul, abs_of_nonneg hb.1]
+  calc |c j| * expErr n (t * Q j) ≤ |c j| * ((t * Q j) ^ n / (n.factorial : ℝ)) :=
+        mul_le_mul_of_nonneg_left hb.2 (abs_nonneg _)
+    _ = _ := by rw [mul_pow]; ring
+
+/-- **On a finite lattice the series of a spin 1/2 strand converges.** Its determinant is a finite sum of
+currents, so the error after `n` orders tends to zero at every coupling. -/
+theorem order_n_error_tendsto {ι : Type*} (c Q : ι → ℝ) (S : Finset ι) (t : ℝ) :
+    Filter.Tendsto (fun n : ℕ => t ^ n / (n.factorial : ℝ) * ∑ j ∈ S, |c j| * Q j ^ n)
+      Filter.atTop (nhds 0) := by
+  have h : ∀ j ∈ S, Filter.Tendsto (fun n : ℕ => |c j| * ((t * Q j) ^ n / (n.factorial : ℝ)))
+      Filter.atTop (nhds 0) := fun j _ => by
+    simpa using (Real.summable_pow_div_factorial (t * Q j)).tendsto_atTop_zero.const_mul |c j|
+  have h2 := tendsto_finsetSum S h
+  simp only [Finset.sum_const_zero] at h2
+  refine h2.congr fun n => ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [mul_pow]; ring
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+
+/-- One hop of a spin 1/2 strand. The two halves `a`, `b` of a state are orthogonal, one steps forward and
+one back, and the results `a'`, `b'` are orthogonal again with the same lengths, whatever the photon phases
+are. So the hop keeps the length. -/
+theorem hop_norm {a b a' b' : V} (h : inner ℂ a b = 0) (h' : inner ℂ a' b' = 0) (ha : ‖a'‖ = ‖a‖)
+    (hb : ‖b'‖ = ‖b‖) : ‖a' + b'‖ = ‖a + b‖ := by
+  have e := norm_add_sq (𝕜 := ℂ) a b
+  have e' := norm_add_sq (𝕜 := ℂ) a' b'
+  rw [h] at e; rw [h', ha, hb] at e'
+  exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).1 (e'.trans e.symm)
+
+/-- **The gap is open in every photon field.** If each of the hops `T μ` does not lengthen `v`, the operator
+`m + ∑ (1 - T μ)` lengthens `v` at least by `m`. -/
+theorem gap_in_every_field {κ : Type*} (s : Finset κ) (T : κ → V → V) {m : ℝ} (v : V)
+    (hT : ∀ μ ∈ s, ‖T μ v‖ ≤ ‖v‖) :
+    m * ‖v‖ ≤ ‖(m : ℂ) • v + ∑ μ ∈ s, (v - T μ v)‖ := by
+  rcases eq_or_ne v 0 with rfl | hv
+  · simp
+  have hv' : 0 < ‖v‖ := norm_pos_iff.2 hv
+  have h1 : ∀ μ ∈ s, 0 ≤ (inner ℂ v (v - T μ v)).re := fun μ hμ => by
+    rw [inner_sub_right, Complex.sub_re]
+    have a1 : (inner ℂ v v).re = ‖v‖ * ‖v‖ := by
+      have := inner_self_eq_norm_mul_norm (𝕜 := ℂ) v
+      simpa using this
+    have a2 : (inner ℂ v (T μ v)).re ≤ ‖v‖ * ‖T μ v‖ :=
+      (Complex.re_le_norm _).trans (norm_inner_le_norm _ _)
+    have a3 := mul_le_mul_of_nonneg_left (hT μ hμ) hv'.le
+    linarith
+  have h2 : m * (‖v‖ * ‖v‖) ≤ (inner ℂ v ((m : ℂ) • v + ∑ μ ∈ s, (v - T μ v))).re := by
+    rw [inner_add_right, inner_smul_right, inner_sum, Complex.add_re, Complex.re_sum]
+    have a1 : ((m : ℂ) * inner ℂ v v).re = m * (‖v‖ * ‖v‖) := by
+      rw [Complex.re_ofReal_mul]
+      have := inner_self_eq_norm_mul_norm (𝕜 := ℂ) v
+      congr 1
+    rw [a1]
+    linarith [Finset.sum_nonneg h1]
+  have h3 := h2.trans ((Complex.re_le_norm _).trans (norm_inner_le_norm _ _))
+  nlinarith [h3]
+
+/-- **The one-loop value is not a ceiling in every single field.** A spin 1/2 strand on a ring has weight
+`c + cos φ`, `c > 1`, and minus the second derivative of its logarithm is `(1 + c cos φ)/(c + cos φ)²`. For
+`c < 2`, that is for a small gap, some field gives more than the field-free value `1/(1 + c)`. -/
+theorem ring_exceeds_one_loop {c : ℝ} (h1 : 1 < c) (h2 : c < 2) :
+    ∃ φ : ℝ, 1 / (1 + c) < (1 + c * Real.cos φ) / (c + Real.cos φ) ^ 2 := by
+  have hx1 : -1 ≤ (c ^ 2 - 2) / c := by rw [le_div_iff₀ (by linarith)]; nlinarith
+  have hx2 : (c ^ 2 - 2) / c ≤ 1 := by rw [div_le_iff₀ (by linarith)]; nlinarith
+  refine ⟨Real.arccos ((c ^ 2 - 2) / c), ?_⟩
+  rw [Real.cos_arccos hx1 hx2]
+  have hc : c ≠ 0 := by linarith
+  have e : (1 + c * ((c ^ 2 - 2) / c)) / (c + (c ^ 2 - 2) / c) ^ 2 = c ^ 2 / (4 * (c ^ 2 - 1)) := by
+    have h3 : c ^ 2 - 1 ≠ 0 := by nlinarith
+    have h4 : c + (c ^ 2 - 2) / c = 2 * (c ^ 2 - 1) / c := by field_simp; ring
+    have h5 : 1 + c * ((c ^ 2 - 2) / c) = c ^ 2 - 1 := by field_simp; ring
+    rw [h4, h5]
+    field_simp
+    ring
+  rw [e, div_lt_div_iff₀ (by linarith) (by nlinarith)]
+  nlinarith [mul_pos (sub_pos.2 h2) (sub_pos.2 h2), mul_pos (sub_pos.2 h1) (mul_pos (sub_pos.2 h2) (sub_pos.2 h2))]
+
+/-- On the ring the average over the photon brings the one-loop ceiling back: with damping `e ≤ 1` the
+response is `e / (c + e)`. -/
+theorem ring_average_le {c e : ℝ} (hc : 0 < c) (h0 : 0 ≤ e) (h1 : e ≤ 1) :
+    0 ≤ e / (c + e) ∧ e / (c + e) ≤ 1 / (c + 1) := by
+  refine ⟨by positivity, ?_⟩
+  rw [div_le_div_iff₀ (by linarith) (by linarith)]
+  nlinarith
+
+/-- **The ceiling for any strand.** Let the weight in the field `ω` with `s` units of background be
+`exp (W ω s)`, and let its logarithm bend down by at most `X` in every field. Then so does the average. This
+needs no sign of the loops and no expansion. -/
+theorem average_ceiling {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (W : Ω → ℝ → ℝ) (X s : ℝ)
+    (hi : ∀ u, Integrable (fun ω => Real.exp (W ω u)) μ)
+    (hX : ∀ ω, W ω 0 ≤ (W ω s + W ω (-s)) / 2 + s ^ 2 / 2 * X)
+    (heven : ∫ ω, Real.exp (W ω (-s)) ∂μ = ∫ ω, Real.exp (W ω s) ∂μ) :
+    (∫ ω, Real.exp (W ω 0) ∂μ) * Real.exp (-(s ^ 2 / 2 * X)) ≤ ∫ ω, Real.exp (W ω s) ∂μ := by
+  have hp : ∀ ω, Real.exp (W ω 0) * Real.exp (-(s ^ 2 / 2 * X))
+      ≤ (1 / 2) * Real.exp (W ω s) + (1 / 2) * Real.exp (W ω (-s)) := fun ω => by
+    have hc := convexOn_exp.2 (Set.mem_univ (W ω s)) (Set.mem_univ (W ω (-s)))
+      (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)
+    simp only [smul_eq_mul] at hc
+    rw [← Real.exp_add]
+    exact (Real.exp_le_exp.2 (by linarith [hX ω])).trans hc
+  have hI := integral_mono ((hi 0).mul_const _)
+    (((hi s).const_mul (1 / 2)).add ((hi (-s)).const_mul (1 / 2))) hp
+  simp only [Pi.add_apply] at hI
+  rw [integral_mul_const, integral_add ((hi s).const_mul _) ((hi (-s)).const_mul _),
+    integral_const_mul, integral_const_mul, heven] at hI
+  linarith
+
+end Spin
 
 section Formula
 
