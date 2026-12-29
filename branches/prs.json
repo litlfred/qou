@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T21:14:10Z",
- "generatedBy": "preview-index.yml run 52614940864",
+ "generatedAt": "2026-12-29T21:17:07Z",
+ "generatedBy": "preview-index.yml run 52615149077",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,18 +109,6 @@
   }
  },
  "prs": [
-  {
-   "number": 21608,
-   "title": "Citation audit: restore two fixes undone by main's rewrites",
-   "stage": "ready",
-   "labels": [],
-   "head": "507c8017f929f7adfa4b976af70553e522c3f0cb",
-   "branch": "claude/citation-audit-restore-1798578537",
-   "updatedAt": "2026-12-29T21:10:03Z",
-   "createdAt": "2026-12-29T21:10:03Z",
-   "author": "litlfred",
-   "thread": {}
-  },
   {
    "number": 21562,
    "title": "Recast the N and F tables on the Standard Model axioms; Beyond the Standard Model table and W_R remark",
