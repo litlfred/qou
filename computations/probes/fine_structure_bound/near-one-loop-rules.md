@@ -13,3 +13,4 @@ Added after L1 to L4, before their own runs:
 
 - L5 (stability around a background). `½[log|det M(b+A)| + log|det M(b-A)|] - log|det M(b)| <= C Σ_p F_p(A)^2`, `b` a long wave of moderate strength, `m` with a gap at `b`. Refuted if the ratio keeps growing with the box.
 - L6 (the comparison itself). Three dimensions, periodic boxes 4^3 and 6^3, sampled: `δ(b) = [E_t(b) - E_t(0)] - [E_0(b) - E_0(0)]`, `b` one wave, `m` = 0.3, 0, -0.3. Claim: `|δ| <= C t V` with `C` not growing with the box. Photon without constant modes except a uniform angle along time.
+- L7 (added after an independent check, before its run). For `m > -1`: `|det M(A)| <= Π_s det M(A_s)^{1/N}`, `A_s` the field that repeats slice `s` at all times with nothing on the time links, and `|det M(A)| <= det M(0)`. Random fields of all sizes, 2 and 3 dimensions, `m` from -0.95 to 0.5, odd and even sides. One violation refutes it.

@@ -34,3 +34,4 @@ L6 box (4, 4, 4) m -0.3 t 0.1: one loop 0.1869 = 2 dE0/|b|^2, delta/(t V) 0.0311
 L6 box (4, 4, 4) m -0.3 t 0.4: one loop 0.1869 = 2 dE0/|b|^2, delta/(t V) -0.01739 +- 0.00100, E_t(0)-E_0(0) per tV 0.1717, relative error of Z 0.04
 L6 box (6, 6, 6) m -0.3 t 0.1: one loop 0.2606 = 2 dE0/|b|^2, delta/(t V) 0.00498 +- 0.00753, E_t(0)-E_0(0) per tV 0.1718, relative error of Z 0.10
 L6 box (6, 6, 6) m -0.3 t 0.4: one loop 0.2606 = 2 dE0/|b|^2, delta/(t V) -0.02195 +- 0.00296, E_t(0)-E_0(0) per tV 0.1352, relative error of Z 0.25
+L7 cases 504: smallest log(static product / |det M(A)|) 0.0097, smallest log(det M(0) / static product) 0.0001

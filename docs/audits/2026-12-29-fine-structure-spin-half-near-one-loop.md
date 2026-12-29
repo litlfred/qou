@@ -10,13 +10,14 @@ Follows `2026-12-29-fine-structure-spin-half-negative-mass.md` and uses its nota
 
 **Result.** There are constants, independent of the volume, with
 
-1. *Upper side.* `e_t(b) ≤ e_0(b) + C t` for every `m > -1`, every `b`, every `t`. `C` depends on `m` only, and is bounded for `|m| ≤ ½`.
-2. *Lower side at a gap.* If `‖M(b)^{-1}‖ ≤ 1/μ`, then `e_t(b) ≥ e_0(b) - C(μ) t` for `t ≤ t_0(μ)`. For `-1 < m < 0` and `b` weak at every plaquette there is such a gap.
-3. *Lower side at zero field.* `e_t(0) ≥ e_0(0) - C t` for `t ≤ t_0`, with `C`, `t_0` the same for all `|m| ≤ ½`, **the point `m = 0` without gap included**.
+1. *Upper side.* `e_t(b) ≤ e_0(b) + C t` for every `m > -1`, every `b`, every `t`. `C` depends on `m` only, and is bounded for `|m| ≤ ½`, the critical mass included.
+2. *Lower side at a gap.* If `‖M(b)^{-1}‖ ≤ 1/μ`, then `e_t(b) ≥ e_0(b) - C(μ) t` for every `t`. For `m > 0` there is always such a gap, `μ = m`. For `-1 < m < 0` there is one if `b` is weak at every plaquette, how weak depending on `m`.
+3. *Lower side for all fields.* For `m > -1`, `|det M(A)| ≤ det M(0)` for every photon field `A`. Hence `e_t(b) ≥ e_0(0)` for every `b` and every `t`, without error term and without gap.
 
 So for the energy a background costs, `Δ_t(b) = e_t(b) - e_t(0)`:
 
-- `Δ_t(b) ≤ Δ_0(b) + C t` for every `b` and all `|m| ≤ ½`: **the one-loop ceiling holds up to an error `C t`, through the critical mass**;
+- `Δ_t(b) ≤ Δ_0(b) + C t` for every `b` and every `m > -1`: **the one-loop ceiling holds up to an error `C t`, through the critical mass**;
+- `Δ_t(b) ≥ -C t` for every `b` and every `m > -1`;
 - `|Δ_t(b) - Δ_0(b)| ≤ C(μ) t` where `M(b)` has a gap `μ`, also at negative mass.
 
 In terms of a response read off a background of field strength `ε` per site, `2Δ/ε²`, the error is `2Ct/ε²`. It is small once `ε` is large against `√t`, the size of the photon's own fluctuations.
@@ -27,7 +28,7 @@ In terms of a response read off a background of field strength `ε` per site, `2
 
 **The sign plays no part.** For the lower side `|E det M| ≤ E|det M|` is enough: signs can only lower `Z`. For the upper side the positive time step replaces the probability law. So no splitting by flux sector was needed.
 
-*Convention.* Space is periodic. The constant modes of the photon and its total fluxes are removed, except for the uniform angle along time. In earlier notes they were integrated; this affects one mode per direction.
+*Convention.* Space is periodic, fermions are antiperiodic along every axis. On every time slice the spatially constant part of the photon's space components is set to zero, and all total fluxes are zero; the angle along time is integrated uniformly. These conditions are local in time, so sections 3a and 3b of the previous note apply, and the photon alone is a set of oscillators with a Gaussian ground state. In the previous note the constant parts were integrated; only `D-1` modes per slice are affected.
 
 ## 2. Upper side
 
@@ -37,7 +38,7 @@ Notation of the previous note, sections 3a and 3b: `S(A) = det B · Γ(τ(A))`, 
 
 Let `λ_0` be the largest eigenvalue of `S(b)`, with eigenvector `f`: all levels of `τ(b)` above 1 filled. Let `P` be the projector on these levels.
 
-**Step 1, the filled sea is neutral.** There is a matrix `Γ_5'`, acting on spin only, that anticommutes with `γ_0` and all `γ_0γ_i`. It conjugates `τ(b)` to `τ(b)^{-1}`, so `P` to `1 - P`, and `P(x,x)` has trace equal to half the number of components: `⟨q_x⟩_f = 0` for every `b`. (If `τ(b)` has the eigenvalue 1, change `b` a little; both sides of the result are continuous in `b`.)
+**Step 1, the filled sea is neutral.** There is a matrix `Γ_5'`, acting on spin only, that anticommutes with `γ_0` and all `γ_0γ_i`. It conjugates `τ(b)` to `τ(b)^{-1}`, so `P` to `1 - P`, and `P(x,x)` has trace equal to half the number of components: `⟨q_x⟩_f = 0` for every `b`. (If `τ(b)` has the eigenvalue 1, change `b` a little: both sides of the result are continuous in `b`, and `det(τ(b) - 1)` is analytic in `b` and not zero for a constant `b` in general position, so its zeros are nowhere dense.)
 
 **Step 2, trial vector.** `λ_t ≥ ⟨f⊗g, R f⊗g⟩ = ρ ∫ g(A)² ⟨h, S(A+b) h⟩ dA`, `h = C^{1/2} f`. By Cauchy-Schwarz
 
@@ -75,44 +76,53 @@ For `D = 3` the slice has two dimensions, `R_max` grows like the logarithm of it
 2. Before inserting `u_x`, change the gauge of `A` to one centred at `x`: along coordinate paths, `|A_l|` is at most the sum of `|F_p|` over at most `D·r` plaquettes, `r` the distance of `l` from `x`. This is allowed because `det s(x)` is gauge invariant. Cut `u_x` at a third of the box; the error is exponentially small.
 3. `⟨u_x, H(b+A) u_x⟩ = ‖M(b+A) u_x‖²` differs from its value at `b` by a term linear in `A` and at most `C Σ_l A_l² |u_x|²` near `l`. Take `log det` of both sides, use concavity and `s(x) ≥ μ²`, and sum over `x`. The coefficient of `F_p²` is a sum over distances of `r² |u|²`, and converges. ∎
 
-**Conclusion.** `Z_t(b) ≤ E|det M(A+b)|`. Under `E` the field strengths have covariance `t` times a projector, so for `4 C(μ) t ≤ 1` the average of `exp(ℓ + C(μ) ΣF²)` is at most `exp(C'(μ) t V)`: the determinant of the quadratic part gives `e^{CtV}`, the linear part `e^{t|ℓ|²}`. This is part 2. The gap at `-1 < m < 0`: `|M(0)|² ≥ m²` in momentum space, and for weak `b` by Neuberger's bound. ∎
+**Conclusion.** `Z_t(b) ≤ E|det M(A+b)|`. Under `E` the field strengths have covariance `t` times a projector, so for `4 C(μ) t ≤ 1` the average of `exp(ℓ + C(μ) ΣF²)` is at most `exp(C'(μ) t V)`: the determinant of the quadratic part gives `e^{CtV}`, the linear part `e^{t|ℓ|²}`. This is part 2 for small `t`. For larger `t` it holds with a larger constant, since `|det M|` is at most a constant to the power `V`. The gap at `-1 < m < 0`: `|M(0)|² ≥ m²` in momentum space, and for weak `b` by Neuberger's bound. ∎
 
-## 4. Lower side at zero field, through `m = 0`
+## 4. Lower side for all fields, through `m = 0`
 
-At `b = 0` only the decay of `u_x` has to be replaced. In momentum space `M(0)†M(0)` is a number,
+**Claim.** For `m > -1`, `|det M(A)| ≤ det M(0)` for every `A` on the periodic box, of any sides.
 
-    H(p) = (w+1)² + 1 + σ² - 2(w+1) cos p_0,    w = m + Σ_i (1 - cos p_i),    σ² = Σ_i sin² p_i,
+*Why.* By section 3a of the previous note, with axis 0 as time,
 
-of degree one in `cos p_0`. So `H = κ |1 - ζ e^{ip_0}|²`, `ζ < 1` the smaller root of `ζ + 1/ζ = ((w+1)² + 1 + σ²)/(w+1)`, `κ = (w+1)/ζ`. Order the sites by time, then lexicographically in space. The best `u` against all earlier slices reaches back one slice only, with kernel `ζ`; inside the slice it is the inverse of the lexicographic factor of `κ`.
+    det M(A) = Tr[ S(A_0) G_0 S(A_1) G_1 … S(A_{N-1}) G_{N-1} ],
 
-1. The discriminant is `(w² + σ²)((w+2)² + σ²)`. For `|m| ≤ ½` it vanishes only at `p = 0`, `m = 0`, so `ζ` and `log κ` are smooth functions of `p` and of a root that behaves like `√(m² + |p|²)`. Their Fourier coefficients in `d = D-1` dimensions are at most `C |x|^{-(d+1)}`, uniformly in `|m| ≤ ½`.
-2. The lexicographic factor is the exponential of half the Fourier series of `log κ`. Cutting the series keeps the bound, and coefficients bounded by `C|x|^{-(d+1)}` are closed under products and exponentials. So `|u_x(y)| ≤ C |x-y|^{-(d+1)}` for the full `u_x`.
-3. `Σ_y |x-y|² |u_x(y)|²` converges, since `r² r^{-2(d+1)} r^{d-1}` is integrable at infinity. This sum is all that section 3 needs. `s(x)` is bounded below by the geometric mean of `κ`. The cut at a third of the box costs a power of its size, which vanishes in the limit. ∎
+`A_s` the field on slice `s`, `S(A_s) ≥ 0`, and `G_s = e^{iθ_s·q}` unitary. Hölder's inequality for traces gives
 
-At `b ≠ 0` and `m = 0` the lower side is not proved: the field can produce modes at zero energy, and then `u_x` need not decay fast enough.
+    |det M(A)| ≤ Π_s ( Tr S(A_s)^N )^{1/N} = Π_s det M(A_s^{stat})^{1/N},
+
+`A_s^{stat}` the field that repeats slice `s` at all times and vanishes on the links along axis 0. So it is enough to bound the determinant for fields that do not depend on `x_0` and have no component along it. Now call axis 1 time. The same step replaces such a field by fields that also do not depend on `x_1` and have no component along it, and it creates nothing along axis 0. After all `D` axes the field is zero. ∎
+
+So `Z_t(b) ≤ E|det M(A+b)| ≤ det M(0)`, which is part 3. The background may even depend on time here. For lattice Dirac fields a bound of this kind goes back to Brydges, Fröhlich and Seiler, by reflection positivity on boxes with even sides (Theorem 2.3 of the paper cited below, read in part); the argument above is short because the positive time step is at hand.
+
+At `b ≠ 0` and `m = 0` the two-sided comparison with `e_0(b)` is not proved: the field can produce modes at zero energy, and then the `u_x` of section 3 need not decay fast enough. Already at `b = 0`, `m = 0` they decay only like `|x|^{-(D-1)}`, and the sum in step 3 there grows like a logarithm of the volume for `D = 4`.
 
 ## 5. Tests
 
-Rules written before the runs: `computations/probes/fine_structure_bound/near-one-loop-rules.md`; L5 and L6 were added after L1 to L4. Output: `near-one-loop-output.txt`.
+Rules written before the runs: `computations/probes/fine_structure_bound/near-one-loop-rules.md`; L5 to L7 were added later, each before its run. Output: `near-one-loop-output.txt`.
 
-- L1, stability at `b = 0`: 2, 3 and 4 dimensions, `|m| ≤ ½`, rough and smooth fields. The largest ratio to `Σ F²` is negative in every case: `|det M(A)| < |det M(0)|` for all sampled fields (total flux zero). So the constant may well be zero. That would be a diamagnetic inequality; it is not proved or looked up here.
+- L1, stability at `b = 0`: 2, 3 and 4 dimensions, `|m| ≤ ½`, rough and smooth fields. The largest ratio to `Σ F²` is negative in every case, as section 4 demands.
+- L7, both steps of section 4: 504 random fields, 2 and 3 dimensions, `m` from -0.95 to 0.5, sides odd and even, no violation.
 - L2, neutrality: half filling at every site to 14 digits, random fields, slices of 1, 2 and 3 dimensions.
-- L3, step 4: with `±A` averaged the ratio to `Σ A_l²` stays level as the slice grows: 0.24, 0.23, 0.24 for `3³`, `4³`, `5³` at `m = -0.5`, less at larger `m`.
+- L3, step 4: with `±A` averaged the ratio to `Σ A_l²` stays level as the slice grows: 0.24, 0.23, 0.24 for `3³`, `4³`, `5³` at `m = -0.5`, less at larger `m`. For slices of one and two dimensions it still creeps up at `m = -0.5`: 1.19, 1.30, 1.33 and 1.15, 1.19, 1.26. These are maxima over six random fields.
 - L4, steps 2 and 3, exact in two dimensions, where there is no spatial photon: 96 cases, no violation; the bound is reached to 0.2% at small `t`.
 - L5, stability around a wave `b`, `±A` averaged: ratio negative in every case, boxes up to `18²` and `6³`.
-- L6, the comparison itself, three dimensions, sampled, `m` = 0.3, 0, -0.3, `t` = 0.1, 0.4: `[Δ_t(b) - Δ_0(b)]/t` per site is between -0.022 and 0.031, and not larger on `6³` than on `4³`. The sampling error of `Z` itself reaches 25% on `6³` at `m = -0.3`, so these last values are rough.
+- L6, the comparison itself, three dimensions, sampled, `m` = 0.3, 0, -0.3, `t` = 0.1, 0.4: `[Δ_t(b) - Δ_0(b)]/t` per site is between -0.022 and 0.031. From `4³` to `6³` its size falls at `t = 0.1`; at `t = 0.4` it is level at `m = 0.3` and rises by about a quarter at `m = 0` (3 standard errors) and `m = -0.3` (1.5). Two sizes do not decide whether it stays bounded. This run removes only the overall constant mode of the photon, not one per slice. The sampling error of `Z` itself reaches 25% on `6³` at `m = -0.3`, so these last values are rough.
 
 Four dimensions is tested only in L1, on boxes of side 3 and 4.
+
+**Independent check.** A separate reader (another AI agent) rederived sections 1 to 3 and confirmed them after a repair of the convention. In the first version of section 4, a different and longer argument, it found a wrong step and proposed a repair. The present section 4 replaces both and is shorter and stronger; it has not been read by anyone but its author. No person has reviewed this.
 
 ## 6. What stays open
 
 1. `|P - X| ≤ C t` uniformly in the volume, that is `ε → 0` first. Needed: control of the curvature in `ε`, for instance of the fourth derivative, uniformly in the volume. The transfer matrix gives signs of second derivatives, not sizes.
 2. The two-sided comparison at `m = 0` and `b ≠ 0`.
-3. Explicit constants. Whether `C = 0` in the stability bound.
+3. Explicit constants. Whether `C(μ) = 0` in the stability bound around a background.
 4. Backgrounds that depend on time.
 
 ## 7. Literature
 
-Peierls-Jensen bounds for the upper side and Schur complements for the lower side are standard tools. Combes-Thomas 1973 for decay, H. Neuberger, [hep-lat/9911004](https://arxiv.org/abs/hep-lat/9911004), for the gap at weak fields. Diamagnetic inequalities for lattice fermion determinants are discussed by D. Brydges, J. Fröhlich and E. Seiler, Ann. Phys. 121 (1979) 227-284; cited from memory, and to be checked against L1. No search was made for the comparison of section 1 itself.
+Peierls-Jensen bounds for the upper side and Schur complements for the lower side are standard tools. Combes-Thomas 1973 for decay, H. Neuberger, [hep-lat/9911004](https://arxiv.org/abs/hep-lat/9911004), for the gap at weak fields. D. Brydges, J. Fröhlich, E. Seiler, "On the construction of quantized gauge fields I", Ann. Phys. 121 (1979) 227-284, [preprint](https://repo-archives.ihes.fr/FONDS_IHES/I_Prepublications/FROHLICH/1978-1980/P_78_237/P_78_237_web.pdf), for the bound on partition functions in an external gauge field.
+
+Closest recent work: P. Zin and A. Veitia, "Nonperturbative bounds on the ground-state energy of lattice QED", [arXiv:2611.27975](https://arxiv.org/abs/2611.27975), read through a summary only. For naive fermions of positive mass in Coulomb gauge, continuous time, it states that the ground state energy per site lies between `-C q²/a` and 0, without background. Parts 1 and 3 at `b = 0` are the analogue for Wilson fermions in discrete time, `m > -1`. The comparison in a background was not found there; two searches were made in all.
 
 No measured value enters.
