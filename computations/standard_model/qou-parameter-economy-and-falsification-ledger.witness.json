@@ -1,14 +1,14 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-29T18:23:13.199628+00:00",
-  "commitSha": "840f7c6da953f94945605404474d6fd221c26915",
+  "computedAt": "2026-12-29T18:49:14.309531+00:00",
+  "commitSha": "2b6ad6a63b25a7e7c6c60471e6e96eaf07a1da44",
   "assertions": [
     {
       "name": "all_15_upstream_falsification_witnesses_verified",
-      "computed": "14",
+      "computed": "15",
       "expected": "15",
-      "passed": false,
+      "passed": true,
       "tolerance": "0",
       "source": "15/15 upstream witnesses: allPassed=True, 100% assertions pass, script hash match, high-precision engine"
     },
@@ -53,8 +53,8 @@
       "source": "python-flint 115-dps rigorous arb ball radius across all 12 falsification margins"
     }
   ],
-  "allPassed": false,
-  "durationMs": 11,
+  "allPassed": true,
+  "durationMs": 10,
   "computation": "qou-parameter-economy-and-falsification-ledger",
   "scriptFile": "qou_parameter_economy_and_falsification_probe.py",
   "scriptHash": "9c1f59828086",
@@ -98,19 +98,19 @@
     "work_dps": 110,
     "flint_dps": 115,
     "output_dps": 85,
-    "upstream_witnesses_verified": 14,
+    "upstream_witnesses_verified": 15,
     "upstream_witnesses_total": 15,
-    "upstream_certified_assertions_total": 164,
+    "upstream_certified_assertions_total": 165,
     "accuracy_headlines_count": 359,
     "upstream_witness_audit": [
       {
         "test": "01_hyperk_proton_decay",
         "witness_file": "computations/standard_model/proton-decay-and-seesaw-scale-bridge.witness.json",
-        "allPassed": false,
-        "assertions_count": 20,
+        "allPassed": true,
+        "assertions_count": 21,
         "script_hash_matches_and_hex40": true,
         "engine": "python-flint",
-        "audit_ok": false
+        "audit_ok": true
       },
       {
         "test": "02_desi_neutrino_mass_sum",
@@ -253,7 +253,7 @@
       "02_neutrino_sum_NO_meV": "47.634957122364667502",
       "03_starobinsky_r_N55": "0.0039669421487603305785",
       "03_chaotic_over_starobinsky_ratio_N55": "36.666666666666666667",
-      "04_moller_amplification_Q0": "20.949865996770240394",
+      "04_moller_amplification_Q0": "20.949866001053800221",
       "05_superheavy_z120_margin_hw": "0.12371130179761878755",
       "05_superheavy_gap126_over_gap114": "4.0606855945116965638",
       "06_w_br_had_nc3": "0.67520940999414976145",

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-29T18:11:37.622443+00:00",
-  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T14:24:02.959620+00:00",
+  "commitSha": "1e60dd3b3b8aec097b22975130ca8ad1992b7390",
   "assertions": [
     {
       "name": "sympy_all_7_cross_sector_theorem_groups_exact",
@@ -14,9 +14,9 @@
     },
     {
       "name": "live_repo_n_table_and_f_table_accounting_exact",
-      "computed": "0",
+      "computed": "1",
       "expected": "1",
-      "passed": false,
+      "passed": true,
       "tolerance": "0",
       "source": "Theorem 4: 62 N-labels = 10 active + 2 conv + 2 cited + 48 retired; 29 F-labels = 17 retired + 2 readings + 8 open + 2 external; 11/13 ratchet"
     },
@@ -85,12 +85,12 @@
       "source": "Dual FLINT (arb, 115 dps) vs mpmath (with mp.workdps(115)) agreement"
     }
   ],
-  "allPassed": false,
-  "durationMs": 15,
+  "allPassed": true,
+  "durationMs": 2767,
   "computation": "fn-table-post-wave7-cross-row-master",
   "scriptFile": "fn_table_post_wave7_cross_row_master_probe.py",
-  "scriptHash": "334d61df1e95",
-  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
+  "scriptHash": "9fb553c99b1d",
+  "scriptCommitSha": "1e60dd3b3b8aec097b22975130ca8ad1992b7390",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,
@@ -98,7 +98,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.12.16",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -133,18 +133,18 @@
       "n32_mirror_invariance_obstruction": true
     },
     "live_repo_ledger_audit": {
-      "n_total_assigned": 65,
-      "n_baseline_active_plus_conventions": 19,
-      "n_active_choices": 17,
+      "n_total_assigned": 62,
+      "n_baseline_active_plus_conventions": 12,
+      "n_active_choices": 10,
       "n_conventions": 2,
       "n_cited_premises": 2,
-      "n_retired": 44,
-      "f_total_assigned": 37,
+      "n_retired": 48,
+      "f_total_assigned": 29,
       "f_counts": {
-        "RETIRED": 7,
+        "RETIRED": 17,
         "READING": 2,
-        "OPEN": 20,
-        "EXTERNAL_INPUT": 8
+        "OPEN": 8,
+        "EXTERNAL_INPUT": 2
       },
       "f_statuses": {
         "F1": "OPEN",
@@ -154,7 +154,7 @@
         "F5": "RETIRED",
         "F6": "OPEN",
         "F7": "OPEN",
-        "F8": "OPEN",
+        "F8": "RETIRED",
         "F9": "OPEN",
         "F10": "OPEN",
         "F11": "RETIRED",
@@ -164,26 +164,18 @@
         "F15": "READING",
         "F16": "READING",
         "F18": "RETIRED",
-        "F19": "OPEN",
-        "F20": "OPEN",
+        "F19": "RETIRED",
+        "F20": "RETIRED",
         "F21": "RETIRED",
-        "F22": "EXTERNAL_INPUT",
-        "F23": "EXTERNAL_INPUT",
-        "F24": "EXTERNAL_INPUT",
-        "F25": "EXTERNAL_INPUT",
+        "F22": "RETIRED",
+        "F23": "RETIRED",
+        "F24": "RETIRED",
+        "F25": "RETIRED",
         "F26": "EXTERNAL_INPUT",
         "F27": "EXTERNAL_INPUT",
-        "F28": "OPEN",
-        "F29": "EXTERNAL_INPUT",
-        "F30": "EXTERNAL_INPUT",
-        "F31": "OPEN",
-        "F32": "OPEN",
-        "F33": "OPEN",
-        "F34": "OPEN",
-        "F35": "OPEN",
-        "F36": "OPEN",
-        "F37": "OPEN",
-        "F38": "OPEN"
+        "F28": "RETIRED",
+        "F29": "RETIRED",
+        "F30": "RETIRED"
       },
       "external_formula_total_files": 11,
       "external_formula_total_tag_hits": 13,
@@ -285,7 +277,7 @@
           "citation": "CODATA 2022 / PDG 2024 (fine-structure constant inverse at q^2 = 0)"
         },
         "sin2_theta_W_MZ_MSbar": {
-          "value": "0.23129",
+          "value": "0.23122",
           "uncertainty": "0.00004",
           "unit": "dimensionless",
           "citation": "PDG 2024 (Electroweak Model Review, MS-bar at M_Z)"
@@ -303,7 +295,7 @@
           "citation": "PDG 2024 (Higgs boson mass)"
         },
         "M_Z_GeV": {
-          "value": "91.1880",
+          "value": "91.1876",
           "uncertainty": "0.0021",
           "unit": "GeV",
           "citation": "PDG 2024 / LEP Z-boson mass"
@@ -321,7 +313,7 @@
       "mpmath_work_dps": 115,
       "max_rel_diff": "2.08844797313e-109",
       "max_arb_radius": "1.110189648e-114",
-      "elapsed_ms": 1089
+      "elapsed_ms": 120220
     }
   },
   "q0Anchor": "proton",
