@@ -26,8 +26,8 @@ of the deuteron binding magnitude is fixed by three exact identities:*
 **Rigidity of the integer $5$**
 
 The bond slope $z = 1/[2]_v$ is fixed by the quantum dimension of the
-spin-$\tfrac12$ channel, not a modeling parameter. The variable $v = \sqrt{q}$
-is a comparison normalisation for this channel, not the Hecke convention of
+spin-$\tfrac12$ channel, not a modeling parameter. The variable $v$, with
+$v^2 = q$, is a comparison normalisation for this channel, not the Hecke convention of
 the paper. It is not the Markov
 parameter $q^3/(q^2+1)$ of the Hecke trace $\mathrm{tr}_M$ used elsewhere in
 this chapter; reading it as a Markov normalization of $\mathrm{tr}_M$ is an
