@@ -24,11 +24,13 @@ The owner asked whether the pullback of the photon to an operator on the categor
 
 ## What needs observability
 
-Axiom 3 has two clauses: 3(a), the adjoint object has no invariant state; 3(b), the vacuum algebra is Noetherian, which forces rank two. The flavoured universe repeats them for colour and gets rank three.
+The names are the ones Carl adopted on 2026-12-29 (card `cmsg_01CLiYvjTLE97k3bqmy2GDQMDZL7pskz91mUdMcv8mVunL`). Wigner: W0 Antiparticles (before: axiom 1, duals), W1 Detectability (axiom 2, Haar), W2 No hidden vacuum (3(a)), W3 Antisymmetry and W4 Chirality (axiom 5). Noether: N0 Vacuum (3(b)). The Chern-class axiom (axiom 4) leaves the definition and becomes a condition on spacetime realisations. Until the pages are reworded they still carry the old numbers.
+
+W2 says that the adjoint object has no invariant state. N0 says that the vacuum algebra is Noetherian, which bounds the rank by two. The flavoured universe repeats them for colour and gets rank three.
 
 - **State the axioms:** `def:flavoured-quantum-observable-universe`, `def:quantum-observable-universe`.
-- **Use 3(a):** `def:categorical-mordell-weil` (3(a), in the statement about Ad(A)), `def:ns-regular-qou` (3(a), as an open hypothesis in the text), `def:q-navier-stokes` (3(a), in a closing comment only).
-- **Use 3(b) directly:** `def:quantum-gauge-group`.
+- **Use W2:** `def:categorical-mordell-weil` (in the statement about Ad(A)), `def:ns-regular-qou` (as an open hypothesis in the text), `def:q-navier-stokes` (in a closing comment only).
+- **Use N0 directly:** `def:quantum-gauge-group`.
 - **Need it only through rank two** (SU_q(2), its torus, weights, the projective line), 58 definitions: `def:sign-sequence-of-braid`, `def:feynman-trace-collapse`, `def:q-casimir`, `def:q-angular-momentum`, `def:covariant-q-laplacian`, `def:quantum-plane-covariant-action`, `def:constituent-magnetic-moment`, `def:observable-mtc`, `def:vortex-q-rotor`, `def:aeon-adjacency`, `def:aeon-boundary`, `def:aeon`, `def:cmb-boundary-datum`, `def:cmb-functor`, `def:horizon-functor`, `def:observable-subcategory`, `def:alpha-particle`, `def:deuteron`, `def:helion`, `def:localized-hadron`, `def:nuclide`, `def:triton`, `def:classical-limit-obstruction`, `def:localized-knot`, `def:mass-tower-su-q2-valued`, `def:neutron-proton-mass-splitting`, `def:bundle-initial-conditions`, `def:bundle-isotopy-equivalence`, `def:torsion-knot-flow`, `def:spatial-realization-functor`, `def:nucleon-pair-isospin-channel`, `def:categorical-meson`, `def:categorical-neutron`, `def:categorical-proton`, `def:decay-functional-weight-trace`, `def:down-quark`, `def:kaon`, `def:labelled-mass-trace`, `def:nuclear-isospin`, `def:pion`, `def:quark`, `def:sector-labelled-mass`, `def:stable-nucleus`, `def:strange-quark`, `def:up-quark`, `def:w-boson`, `def:categorical-reeb`, `def:contact-affine-chart`, `def:fermion-boson-decomposition`, `def:filtered-dynamical-slice`, `def:maximal-torus`, `def:projective-line-object`, `def:quantum-flatness`, `def:reeb-thermal-circle`, `def:reeb-time-loop`, `def:weight-decomposition`, `def:gibbs-weight`, `def:vertex-factor`.
 - **Need it only through rank three:** `def:categorical-meson`, `def:gluon`, `def:labelled-mass-trace`, `def:fixed-strand-q-ilp`.
 - **None:** the other 328.
@@ -59,4 +61,4 @@ Axiom 3 has two clauses: 3(a), the adjoint object has no invariant state; 3(b), 
 
 `def:archimedean-condition`, `def:leray-profile`, `def:braid-inertial-mass`, `def:phase-transition-boundary`, `def:brane-boundary`, `def:direct-limit-algebra`, `def:motivic-galois-character`, `def:recursive-brane-tower`, `def:yekutieli-triple`, `def:mass-identity-C`, `def:mass-identity`, `def:hecke-mass-element`, `def:double-slit-q-phase`, `def:information-theoretic-time`, `def:q-navier-stokes`, `def:quantum-entropy`, `def:quantum-pressure`, `def:quantum-temperature`, `def:q-yang-mills-levi`, `def:categorical-hamiltonian`, `def:categorical-instanton`, `def:categorical-q-lie-bracket`, `def:commutative-qou`, `def:dequantised-action`, `def:observation`, `def:q-harmonic-form`, `def:q-heat-equation`, `def:reeb-bundle`, `def:aether-line-bundle`, `def:vertex-operator`.
 
-Some of these may still use axiom 1 (duals), 2 (Haar) or 5 (volume form). What each needs should be settled when its page is reworded.
+Some of these may still use W0 (duals), W1 (Haar), W3 or W4 (volume form and chirality). What each needs should be settled when its page is reworded.

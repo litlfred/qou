@@ -14,19 +14,19 @@
  "def:aeon": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "927cc4182e57"
  },
  "def:aeon-adjacency": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "45926d7f9246"
  },
  "def:aeon-boundary": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "a4ec1a94a37b"
  },
  "def:aether-line-bundle": {
@@ -71,7 +71,7 @@
  "def:alpha-particle": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "b9262c709c1f"
  },
  "def:annular-particle-label": {
@@ -275,13 +275,13 @@
  "def:bundle-initial-conditions": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "145f94ca1fe8"
  },
  "def:bundle-isotopy-equivalence": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "bc0963854d21"
  },
  "def:canonical-braid-interface-composition": {
@@ -369,7 +369,7 @@
  "def:categorical-meson": {
   "earliest": "strands",
   "now": "transcription",
-  "observability": "through rank two and rank three, 3(b) and its colour version",
+  "observability": "through rank two and rank three, N0 and its colour version",
   "reason": "the colour singlet is the cup of W with its dual. The electric charges stay in tau",
   "sha": "f4d05d2e9771"
  },
@@ -382,13 +382,13 @@
  "def:categorical-mordell-weil": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "3(a), in the statement about Ad(A)",
+  "observability": "W2, in the statement about Ad(A)",
   "sha": "5cd61a438569"
  },
  "def:categorical-neutron": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "42806a6acbb8"
  },
  "def:categorical-point": {
@@ -400,7 +400,7 @@
  "def:categorical-proton": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "db91e7b56e52"
  },
  "def:categorical-q-connection": {
@@ -432,7 +432,7 @@
  "def:categorical-reeb": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "5db6c1f4e1ba"
  },
  "def:categorical-reeb-derivation": {
@@ -505,7 +505,7 @@
  "def:classical-limit-obstruction": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "19b09196ece3"
  },
  "def:classical-riemann-zeta": {
@@ -523,13 +523,13 @@
  "def:cmb-boundary-datum": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "bdae645c593f"
  },
  "def:cmb-functor": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "0609f03a4fe1"
  },
  "def:co-molecular-braid": {
@@ -627,13 +627,13 @@
  "def:constituent-magnetic-moment": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "d35788217746"
  },
  "def:contact-affine-chart": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "bafd1d2da82c"
  },
  "def:coulomb-charge": {
@@ -657,7 +657,7 @@
  "def:covariant-q-laplacian": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "3171f42dec6b"
  },
  "def:crossing-energy": {
@@ -687,7 +687,7 @@
  "def:decay-functional-weight-trace": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "466b405c537c"
  },
  "def:deep-block-trace-mass": {
@@ -749,7 +749,7 @@
  "def:deuteron": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "1629ece8a0fa"
  },
  "def:direct-limit-algebra": {
@@ -777,7 +777,7 @@
  "def:down-quark": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "121431c6a1e3"
  },
  "def:dressed-particle": {
@@ -837,26 +837,26 @@
  "def:fermion-boson-decomposition": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "4deb94f624c3"
  },
  "def:feynman-trace-collapse": {
   "earliest": "ring",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "reason": "a weighted sum of traces over two-row Hecke blocks",
   "sha": "3257c3614129"
  },
  "def:filtered-dynamical-slice": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "eaab6a8bbc96"
  },
  "def:fixed-strand-q-ilp": {
   "earliest": "strands",
   "now": "strands",
-  "observability": "through rank three, colour version of 3(b)",
+  "observability": "through rank three, colour version of N0",
   "sha": "d63b660e13a2"
  },
  "def:flavor-dressing-functor": {
@@ -922,13 +922,13 @@
  "def:gibbs-weight": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "555283a36f0e"
  },
  "def:gluon": {
   "earliest": "strands",
   "now": "transcription",
-  "observability": "through rank three, colour version of 3(b)",
+  "observability": "through rank three, colour version of N0",
   "reason": "carrier of the colour strand W: the part of the pair with no vacuum. The weights of the eight gluons stay in tau",
   "sha": "c2f0577b69e9"
  },
@@ -1028,7 +1028,7 @@
  "def:helion": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "75d52dc28e23"
  },
  "def:higgs-bidoublet-vacuum": {
@@ -1070,7 +1070,7 @@
  "def:horizon-functor": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "3da19485f6ca"
  },
  "def:hq-bi-filtration": {
@@ -1175,7 +1175,7 @@
  "def:kaon": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "5ef9307fdbb2"
  },
  "def:knot-operator-energy": {
@@ -1199,7 +1199,7 @@
  "def:labelled-mass-trace": {
   "earliest": "strands",
   "now": "transcription",
-  "observability": "through rank two and rank three, 3(b) and its colour version",
+  "observability": "through rank two and rank three, N0 and its colour version",
   "reason": "the closed diagram exists in any category with labelled strands and duals. Reading a flavour weight stays in tau",
   "sha": "ea98b3efa1ae"
  },
@@ -1262,13 +1262,13 @@
  "def:localized-hadron": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "da87a3462de2"
  },
  "def:localized-knot": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "1e9573598352"
  },
  "def:lp-confined": {
@@ -1332,7 +1332,7 @@
  "def:mass-tower-su-q2-valued": {
   "earliest": "ring",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "reason": "the ring is a polynomial ring in one variable with its Chebyshev basis",
   "sha": "f3c3ca379cfa"
  },
@@ -1345,7 +1345,7 @@
  "def:maximal-torus": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "81efaa266d49"
  },
  "def:molecular-assembly-projector": {
@@ -1419,7 +1419,7 @@
  "def:neutron-proton-mass-splitting": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "e2d4431ceae4"
  },
  "def:ns-obstruction": {
@@ -1431,13 +1431,13 @@
  "def:ns-regular-qou": {
   "earliest": "geometry",
   "now": "geometry",
-  "observability": "3(a), as an open hypothesis in the text",
+  "observability": "W2, as an open hypothesis in the text",
   "sha": "fc60101c35cb"
  },
  "def:nuclear-isospin": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "eb5f00135967"
  },
  "def:nucleon-elements-gamma-gamma-base": {
@@ -1455,25 +1455,25 @@
  "def:nucleon-pair-isospin-channel": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "918f9063a030"
  },
  "def:nuclide": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "67972c5edf47"
  },
  "def:observable-mtc": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "2ac1889a8cfc"
  },
  "def:observable-subcategory": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "1cfc4f58c690"
  },
  "def:observation": {
@@ -1562,7 +1562,7 @@
  "def:pion": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "9f4ba9cef705"
  },
  "def:planck-time": {
@@ -1599,19 +1599,19 @@
  "def:projective-line-object": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "dd0bc97ffc14"
  },
  "def:q-angular-momentum": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "bbf28cf8f820"
  },
  "def:q-casimir": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "223af84d5266"
  },
  "def:q-deformed-commutator": {
@@ -1693,7 +1693,7 @@
  "def:q-navier-stokes": {
   "earliest": "aether",
   "now": "aether",
-  "observability": "3(a), in a closing comment only",
+  "observability": "W2, in a closing comment only",
   "reason": "assumes a whole observable universe; its observability axioms are not used",
   "sha": "9decf0c7f15f",
   "unused": true
@@ -1784,19 +1784,19 @@
  "def:quantum-flatness": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "eb17cf114837"
  },
  "def:quantum-gauge-group": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "3(b): rank two gives SU_q(2)",
+  "observability": "N0: rank two gives SU_q(2)",
   "sha": "9065b602645d"
  },
  "def:quantum-observable-universe": {
   "earliest": "observability",
   "now": "observability",
-  "observability": "states 3(a) and 3(b)",
+  "observability": "states W2 and N0",
   "sha": "43dd48106242"
  },
  "def:quantum-planck-constant": {
@@ -1808,7 +1808,7 @@
  "def:quantum-plane-covariant-action": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "6f43b911a947"
  },
  "def:quantum-pressure": {
@@ -1855,7 +1855,7 @@
  "def:quark": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "43f6712d81d6"
  },
  "def:quark-antiquark-production": {
@@ -1914,13 +1914,13 @@
  "def:reeb-thermal-circle": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "6d2389fbfb32"
  },
  "def:reeb-time-loop": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "5e27b0f0720d"
  },
  "def:rigid-dualizing-complex": {
@@ -1944,13 +1944,13 @@
  "def:sector-labelled-mass": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "ce8482117897"
  },
  "def:sign-sequence-of-braid": {
   "earliest": "ring",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "reason": "only the two-row Hecke block is used; SU_q(2) just names V",
   "sha": "2b060b123894"
  },
@@ -1994,7 +1994,7 @@
  "def:spatial-realization-functor": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "9cff2382def6"
  },
  "def:special-singular-frame-field": {
@@ -2024,7 +2024,7 @@
  "def:stable-nucleus": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "d833df02e072"
  },
  "def:staircase-partition": {
@@ -2048,7 +2048,7 @@
  "def:strange-quark": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "63a598cc84cb"
  },
  "def:su2-basis": {
@@ -2114,7 +2114,7 @@
  "def:torsion-knot-flow": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "0039958d5032"
  },
  "def:torus-knot-top-channel-decoration": {
@@ -2132,7 +2132,7 @@
  "def:triton": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "b8135fb4a077"
  },
  "def:truncated-action": {
@@ -2192,7 +2192,7 @@
  "def:up-quark": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "ad20f84a6da3"
  },
  "def:vacuum-volume-scale": {
@@ -2211,7 +2211,7 @@
  "def:vertex-factor": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "99dcd8dea735"
  },
  "def:vertex-operator": {
@@ -2231,13 +2231,13 @@
  "def:vortex-q-rotor": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "14920f5058b5"
  },
  "def:w-boson": {
   "earliest": "strands",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "reason": "the triplet is the carrier of the weak strand V. The split into W+, W- and W3 stays in tau",
   "sha": "a51a62f0c468"
  },
@@ -2257,7 +2257,7 @@
  "def:weight-decomposition": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "through rank two, 3(b)",
+  "observability": "through rank two, N0",
   "sha": "7f448fe990f8"
  },
  "def:weight-two-dilogarithm-model": {
