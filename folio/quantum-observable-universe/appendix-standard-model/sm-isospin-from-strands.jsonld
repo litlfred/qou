@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/def-nuclear-isospin",
     "papers/quantum-observable-universe/blocks/prop-sm-constituents-complete",
     "papers/quantum-observable-universe/blocks/prop-sector-independence",
-    "papers/quantum-observable-universe/blocks/def-standard-model-sectors"
+    "papers/quantum-observable-universe/blocks/def-standard-model"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-sm-isospin-from-strands"
