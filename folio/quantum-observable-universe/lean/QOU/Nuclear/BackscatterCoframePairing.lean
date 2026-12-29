@@ -51,4 +51,12 @@ theorem oddodd_residual (U c P r : R) (hP : 2 * P = U * c)
     (hr : 2 * P - (-2 * P + r) = U * ((1 + c) ^ 2 - 1)) : r = -(2 * P) * c := by
   linear_combination (-1 : R) * hr + (2 + c) * hP
 
+/-- **Odd-odd residual with a closing weight.** The two open strands of an odd-odd nucleus close in a
+cup–cap with weight `w` (no cost) and stay open with weight `1 - w` (cost `U((1+c)² - 1)`). With the
+odd-A cost `2P = U c`, the residual is `r = 2P (2w - (1 - w) c)`. At `w = 0` this is `oddodd_residual`. -/
+theorem oddodd_residual_weighted (U c P r w : R) (hP : 2 * P = U * c)
+    (hr : 2 * P - (-2 * P + r) = (1 - w) * (U * ((1 + c) ^ 2 - 1))) :
+    r = 2 * P * (2 * w - (1 - w) * c) := by
+  linear_combination (-1 : R) * hr + (1 - w) * (2 + c) * hP
+
 end QOU.Nuclear.BackscatterCoframePairing

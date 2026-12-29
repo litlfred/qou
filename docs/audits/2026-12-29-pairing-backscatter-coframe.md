@@ -81,3 +81,31 @@ residual of T2. Not tested here.
 - The unit `U(A)` (seniority coefficient `G(A)`), still a Reading.
 - Whether to show C1 as a Conditional comparison column; that needs a compiled conjecture class and
   the owner's call.
+
+## Part 2: the pn cup in isospin (owner card 2026-12-29, "Derive the pn attraction first")
+
+Preregistration: [`PREREGISTRATION_PN.md`](../../computations/probes/pairing_backscatter_coframe/PREREGISTRATION_PN.md),
+committed before the run. Probe `probe_pn.py`, witness `pairing-backscatter-coframe-pn.witness.json`.
+
+**Correction to rule R.** In `IsospinFromColour.lean` (PR 21588) the nucleon bond is `[2]` times the
+projector onto the isospin singlet of a p and an n strand. So a p strand and an n strand *can* cup, in
+isospin. Rule R′ lets the two open strands of an odd-odd nucleus close with weight `w`; then
+`r/Δ = 2w − (1 − w)c₁` (Lean `oddodd_residual_weighted`, lean-direct exit 0, no sorry). Two readings
+fix `w` without fitting: D1, the Markov share of the singlet among pn and np, `w = 1/2` at every `q`;
+D2, the singlet share of a ground state of isospin `T_c = |N − Z|/2`, `w = (T_c + 1)/(2T_c + 1)`.
+
+| Test | Predicted | Result |
+|---|---|---|
+| T4, measured `r/Δ` against D1 = 0.992 | fail | **fail**: measured is 0.38, 0.33, 0.25, 0.22 of D1 by A band |
+| T5, A < 60: `|N − Z| ≤ 2` against `≥ 4` | pass (ratio ≥ 1.3) | **pass**: medians 0.501 (n 39) and 0.336 (n 42), ratio 1.49 |
+| T6, β Q with the D1 odd-odd term | fail | **fail**: median 16.54 % (C1 11.75 %); oo→ee 21.6 %, ee→oo 28.0 % |
+
+**Reading.** The isospin cup gives the right sign of the residual and its rise towards N = Z (T5, the
+Wigner-energy shape). It gives 2.6 to 4.5 times too much, and the shortfall grows with A. A full cup
+needs the odd proton and the odd neutron in matching orbitals; in heavier nuclei they sit in different
+shells. That orbital-matching factor is the missing piece. It is not derived here and was not fitted;
+the measured ratio to D1 (0.38 → 0.22) is what it would have to supply.
+
+Next candidates, none started: the overlap of two through-strands carrying different orbital labels
+(a Markov-trace share over the shell's labels, which would bring an A-dependence through the shell
+capacity), and the spin channel of the T = 0 pair (the deuteron pair is a spin triplet).
