@@ -52,6 +52,22 @@
         "reviewed_at": "2026-12-26T13:09:12.923100Z",
         "reviewed_sha": "e334a786f8499b98e041ecf1b038ce8b821118b9",
         "evidence": "v3 fail resolved: lean.ref is the bundle folio/quantum-observable-universe/lean/QOU/EightfoldWay/UqSl3CasimirFundamental.lean:92 UqSl3Casimir.colour_casimir: (1) under UqSl3Rel in any R-algebra, XE1 = qi^2 E1X, XF1 = q^2 F1X, X commutes with E2,F2,K1,K2,K1i,K2i; (2) for TwistCompanion M (UqSl3QuantumCasimir.lean:1754, ME1 = q^2 E1M, MF1 = qi^2 F1M, commutes with the rest, as in the md) XM commutes with all 8 generators; (3) q*qi=1 -> casX*fundM = m(q^2+qi^2+qi^4) on the colour triple. The trailing m = q^{-2/3} sentence is a hand-checked rewrite (q^{4/3}+q^{-8/3}+q^{-14/3} = q^{-14/3}(1+q^2+q^6)), not an item. Proof explanatory. Compiled exit 0, axioms propext/Classical.choice/Quot.sound (/tmp/w1/cas.out)."
+      },
+      {
+        "field_hash": {
+          "md": "b25450793640",
+          "ts": "7db19057ce24",
+          "lean": "484ead76c1a4",
+          "lean_statement": "1061f117b3fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank6bc-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b318cbac4f8d228d46d6ffd9855a3c9fb9a2c72",
+        "evidence": "Item 3 general m as Lean; example now takes q = x^3, m = x^-2, scalar x^-14(1+x^6+x^18), checked."
       }
     ]
   }
