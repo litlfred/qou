@@ -15,7 +15,8 @@
   "title": "Prime-power structure of $T_{3,p^k}$ generators",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-unmapped-torus-knots",
-    "papers/quantum-observable-universe/blocks/def-electron-knot"
+    "papers/quantum-observable-universe/blocks/def-electron-knot",
+    "papers/quantum-observable-universe/blocks/prop-positive-braid-genus"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete",
   "tags": [
@@ -27,6 +28,7 @@
     "top-quark",
     "self-intersection"
   ],
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.torus_prime_powers_every_item",
   "text": "torus-knot-prime-powers.md",
   "provenance": "authored"
 }
