@@ -91,3 +91,32 @@ Murnaghan–Nakayama and the abacus: `james1984representation` (James–Kerber).
 $p$-cores: `james1978`. No held paper (library: arXiv 1105.0091, 0911.1038, 1402.4615, 1009.4034,
 math/0305423) treats a covariance of $\ln f$ with a character, or a block decomposition of one;
 the 2026-12-26 audit records that Bufetov 1001.4275 and Bogachev–Su treat $\ln f$ alone.
+
+## Addendum (same day): every block is in concave order
+
+Probe: `computations/probes/covariance_kernel_a2_block_dominance_probe.py`, with
+H4 to H7 registered before each run. In a block write `w_λ = f_λ χ^λ(3-cycle)`, so
+`Σ_block w_λ = 0` and `S(κ) = Σ w_λ ln f_λ`. The question was whether the sign of
+`S(κ)` needs anything about `ln` beyond simple shape properties.
+
+| test | what it would give | result |
+|---|---|---|
+| H4 separation: every `f` with `w > 0` is at most every `f` with `w < 0` | `S ≤ 0` for every increasing function | FAIL from `n = 6` (empty core) |
+| H5/H6 first-order dominance: `Σ_{f_λ > t} w_λ ≤ 0` for all `t` | same | FAIL in 18 of 43 weight-2 blocks to `n = 40`; first at core (5,3,1,1), `n = 16` |
+| H7 concave order: `Σ w_λ min(f_λ, t) ≤ 0` for all `t`, and `Σ w_λ f_λ ≤ 0` | `S ≤ 0` for every increasing **concave** function | **PASS**: every weight-2 block to `n = 60`, every block of every weight (1 to 13, 400 blocks) to `n = 40` |
+
+Weight-1 blocks satisfy separation, which is why their proof needed nothing about `ln`.
+
+What H7 says, in words: inside each 3-block, put the mass `w_λ⁺` and the mass
+`w_λ⁻` (equal totals) on the dimension `f_λ`. The negative part second-order
+stochastically dominates the positive part. That is exactly the condition for
+`Σ w_λ φ(f_λ) ≤ 0` for every increasing concave `φ`. So `ln` is not special here:
+on the evidence, `Cov_Planch(φ(f), ω₃) ≤ 0` for every increasing concave `φ`,
+for example `φ(f) = f^α` with `0 < α ≤ 1`. The case `φ(f) = f` says
+`Σ_block f_λ² χ^λ(3-cycle) ≤ 0` in every block.
+
+Status: this is a finite check, not a proof. It reduces A2 to a per-block statement
+that does not mention logarithms, which is the form a proof can aim at: for a block
+of weight `w` there are `k(3, w)` partitions (9 at weight 2), and `f_λ / f_κ` is a
+rational function of the abacus bead positions, so weight 2 becomes finitely many
+inequalities between such functions. Bean `qou-ogrk` stays open.
