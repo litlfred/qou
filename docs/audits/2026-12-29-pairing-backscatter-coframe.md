@@ -178,3 +178,24 @@ about 0.22 Δ. So the heavy-nucleus attraction is not carried by any shell-label
 **Summary of the pn attraction so far.** The isospin cup gives the sign and the N = Z rise. Its size is
 right only for a spin-and-isospin cup (S2) in nuclei above A ≈ 40, and nothing tested here gives the
 larger value in light nuclei except shell matching, which fails as a rule because it is all-or-nothing.
+
+## Part 5: backup readings B1 (surface strands) and B2 (S2 + shared j-subshell)
+
+Run under the standing backup rule. Preregistration
+[`PREREGISTRATION_BACKUPS.md`](../../computations/probes/pairing_backscatter_coframe/PREREGISTRATION_BACKUPS.md),
+committed before the run; probe `probe_backups.py`, witness `pairing-backscatter-coframe-backups.witness.json`.
+
+| Band | measured | B1 (`w = ½ s(A)`) | B2 | B2 on shared j-subshell: predicted / measured (n) |
+|---|---|---|---|---|
+| A<40 | 0.377 | 0.901 | 0.233 | 0.992 / 0.513 (18) |
+| 40–100 | 0.327 | 0.760 | 0.233 | 0.992 / 0.437 (24) |
+| 100–150 | 0.246 | 0.677 | 0.233 | 0.992 / 0.221 (1) |
+| ≥150 | 0.218 | 0.618 | 0.233 | — (0) |
+
+Both fail, as predicted. B1 falls with A (ratio 0.69 from the first band to the last; measured 0.58) but is
+2.4 to 2.8 times too large. B2 reduces to S2 wherever the subshell is not shared, and on a shared subshell
+the full cup is about twice the measured value. β Q (T12): B1 14.37 %, B2 12.05 % (C1 11.75 %); both fail.
+
+**Where the pn attraction stands after five rounds.** Sign and N = Z rise: from the isospin cup. Size
+above A ≈ 40: S2, the cup closed in spin and isospin, within 0.1 with no fitted constant. Light nuclei
+and shared subshells sit about halfway between S2 and the full isospin cup; no rule tested gives that.
