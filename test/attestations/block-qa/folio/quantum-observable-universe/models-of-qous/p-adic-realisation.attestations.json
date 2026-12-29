@@ -909,6 +909,24 @@
         "reviewed_sha": "7e202a6abc24f53aa06380d3e7a20da116551c7a",
         "evidence": "Re-read at 7e202a6abc2 (cd1ad6037b). The unsourced 'integrable iff unit-root F-crystal' claim is replaced by: crystals = modules with integrable topologically nilpotent connection, and unit-root F-crystals = continuous Z_p-representations (Katz), cited to andre-baldassarri2002. Checked against library arxiv-math-0203194v1 sec-036 (8.4 Crystals and connections) lines 19-45. No instance of this criterion."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e7d771f15b2d",
+          "ts": "834d78af19de",
+          "lean": "817beeb5ed75",
+          "lean_statement": "33a9647292c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "3f66a8503cbbfdfe7f9931ff73711ef6ae8e3c39",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }
