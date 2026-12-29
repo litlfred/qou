@@ -6370,6 +6370,7 @@ import QOU.StandardModel.ChandrasekharLimitAndPolytropeStabilityBridge
 import QOU.StandardModel.CharacterCompletenessTable
 import QOU.StandardModel.ChargeFromStrandLabels
 import QOU.StandardModel.ChargedCurrentVertexFermionRowsAndBsmScales
+import QOU.StandardModel.ChargedLoopShift
 import QOU.StandardModel.CharmD0MixingDoubleGIMAndUSpinCPBridge
 import QOU.StandardModel.CharmStrangeLabelCollapse
 import QOU.StandardModel.ChiralFermionBraidWords
