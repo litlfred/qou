@@ -120,6 +120,7 @@ export default chapter({
         "linking-words-particle-reading",
         "three-strand-lepton-and-baryon-words-scope",
         "lepton-word-gauge-ledger",
+        "constituent-rule-details",
         "bring-a4-seesaw-pmns-weinberg-lock",
         "bring-a4-seesaw-pmns-weinberg-lock-proof",
         "bring-a4-seesaw-pmns-comparison",

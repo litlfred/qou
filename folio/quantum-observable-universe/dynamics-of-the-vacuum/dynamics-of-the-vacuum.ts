@@ -89,6 +89,8 @@ export default chapter({
         "simple-strands-split",
         "simple-strands-split-proof",
         "strands-split-scope",
+        "braid-depth",
+        "braid-depth-scope",
         "exterior-states",
         "raising-maps",
         "raising-maps-proof",
