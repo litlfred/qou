@@ -17,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/def-categorical-fourier",
     "papers/quantum-observable-universe/blocks/def-categorical-laplace",
     "papers/quantum-observable-universe/blocks/prop-tannaka-krein-reconstruction",
-    "papers/quantum-observable-universe/blocks/rem-laplace-fourier-wick-rotation"
+    "papers/quantum-observable-universe/blocks/rem-laplace-fourier-wick-rotation",
+    "papers/quantum-observable-universe/blocks/ex-p-adic-realisation"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-categorical-fourier",
   "tags": [

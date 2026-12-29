@@ -1,4 +1,4 @@
-A quantum observable universe exists in characteristic $p$, but not over a finite field. The parameter $q$ decides this, not the characteristic.
+The comodules of the :refterm[quantum group]{#quantum-su2} $\mathcal{O}_q(\mathrm{SU}(2))$ form a quantum observable universe over some fields of characteristic $p$, but not over a finite field. The parameter $q$ decides this, not the characteristic.
 
 **When there is no model.** Let $K$ be a field of characteristic $p$ and $q \in K^{\times}$. The :refterm[quantum group]{#quantum-su2} $\mathcal{O}_q(\mathrm{SU}(2))$ over $K$ has a normalised Haar integral exactly when $q$ is transcendental over the prime field $\mathbb{F}_p$. Indeed, if $q$ is algebraic over $\mathbb{F}_p$, it lies in a finite field, so it is a root of unity. Then a quantum integer $1 + q^2 + \cdots + q^{2N}$ vanishes in $K$, and this [excludes a Haar integral](#rem:haar-integral-hypotheses). In particular there is none over a finite field or over $\overline{\mathbb{F}}_p$, for any $q$. In the same cases $\mathcal{O}_q(\mathrm{SU}(2))$ is not a direct sum of simple subcoalgebras, so its comodules are not semisimple.
 

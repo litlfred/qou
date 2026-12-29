@@ -12,9 +12,11 @@
   ],
   "label": "rem:axiom-independence",
   "kind": "remark",
-  "title": "Independence of the QU axioms",
+  "title": "Which QU axioms are restrictions",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-quantum-universe"
+    "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether",
+    "papers/quantum-observable-universe/blocks/def-snake-identity"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-quantum-universe",
   "cites": [
@@ -27,6 +29,7 @@
     "axiom-independence",
     "pedagogy"
   ],
+  "leanRef": "qou:TwistedFrobeniusHopf.AxiomIndependence.axiom_independence_every_item",
   "text": "axiom-independence.md",
   "provenance": "authored"
 }

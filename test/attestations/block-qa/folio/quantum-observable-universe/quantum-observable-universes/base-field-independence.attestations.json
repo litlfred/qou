@@ -492,6 +492,24 @@
         "evidence": "Reads aloud cleanly.",
         "notes": "Non-trap note: label is rem:base-field-independence while the title and body say 'ring'; a label/title terminology mismatch worth a naming pass."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2a4b8288da73",
+          "ts": "82b8c0a26e7c",
+          "lean": "817beeb5ed75",
+          "lean_statement": "33a9647292c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e7f8f1b078899e83f38536e5f912e8b726ce7824",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

@@ -474,6 +474,22 @@
         "reviewed_sha": "d2abcdbcc6824e5cdca906216c20b149a2eaed70",
         "evidence": "Full read (prose, ~1.0kB). The five numbered steps are the chapter's structure, not a reflex list. The specialisation chain R -> R[i] -> R[i][q,q^-1] matches sec:step-archimedean exactly. All ten categories clean. Minor expository note (not a trap): 'The Reeb-bundle complement equals the volume invariant' equates a manifold with a number."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bc372c6cb948",
+          "ts": "3ebad3b1e365"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e7f8f1b078899e83f38536e5f912e8b726ce7824",
+        "evidence": "The theorem named in lean.ref (\u2026_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }
