@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/fundamental-strand-degree",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/fundamental-strand-degree"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8a0a672a50bb",
+          "ts": "10699865e1a4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "999d7611d7a3b08d38359371d510ef75aaef41eb",
+        "evidence": "Independent review 2026-12-29: statement, narrative proof and the Lean theorem in lean.ref have the same items."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "8a0a672a50bb",
+          "ts": "10699865e1a4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "999d7611d7a3b08d38359371d510ef75aaef41eb",
+        "evidence": "Independent review 2026-12-29: the proof was recomputed step by step; no gap."
+      }
+    ]
+  }
+}

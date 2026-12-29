@@ -56,7 +56,7 @@ The module $P(V_{\mathrm f}) = R^2 \otimes_R \tau(\varnothing)$ is free of rank 
 $$
   \sum_j c_{ij}\,\epsilon(e_j \otimes e_k) = \begin{cases} 1 & \text{if } i = k, \\ 0 & \text{if } i \neq k. \end{cases} \tag{4}
 $$
-For $i = k$ this shows that $P(\epsilon)$ is surjective. Since $P$ is faithful, $\epsilon$ is an epimorphism. Equation (4) also shows that $\eta(1)$ is non-degenerate. So the vacuum algebra of $P(V_{\mathrm f})$ is [Noetherian](#prop:transcription-fibre-rank-two), if $R$ is Noetherian. But $R$ is the quotient of the vacuum algebra of $Q$ by the elements of positive degree, and that algebra is Noetherian. So $R$ is Noetherian. This is axiom N0, and item 1 is proved.
+For $i = k$ this shows that $P(\epsilon)$ is surjective. Since $P$ is faithful, $\epsilon$ is an epimorphism. Equation (4) also shows that $\eta(1)$ is non-degenerate. So the vacuum algebra of $P(V_{\mathrm f})$ is [Noetherian](#prop:transcription-fibre-rank-two), if $R$ is Noetherian. But $R$ is the quotient of the vacuum algebra of $Q$ by the elements of positive degree, and that algebra is Noetherian. So $R$ is Noetherian. The fibre of $V_{\mathrm f}$ has rank two, so all other vacuum rings are [Noetherian as well](#prop:fundamental-strand-degree). This is axiom N0, and item 1 is proved.
 
 **Step 8: items 2, 3 and 4.** The rank and the time operator were found in Step 7. The loop $\epsilon \circ \eta$ is $\cap \circ \cup = \delta$.
 

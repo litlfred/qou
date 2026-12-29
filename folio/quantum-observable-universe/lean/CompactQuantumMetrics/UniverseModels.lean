@@ -1,6 +1,6 @@
 import QOU.Core.UniverseFromStrands
 import QOU.Core.QUModelCausalChirality
-import MathlibExt.VacuumAlgebra
+import MathlibExt.FundamentalStrand
 
 /-!
 # Models of a quantum universe, and quantum observable universes
@@ -12,7 +12,7 @@ the axiom W1 (Detectability): it is an integral that detects every element of th
 * `UniverseModel R`: a quantum universe with a strong monoidal functor to an `R`-linear balanced category `D` and a
   faithful fibre functor `D ⥤ ModuleCat R`.
 * `CausalDescent`: the vacuum rings on causal prefixes, with gluing of chirality roots.
-* `ObservableUniverse R`: the axioms N0, N1 and W0 to W3.
+* `ObservableUniverse R`: the axioms N1, W0 and W1, and a fundamental strand of degree two (axioms N0, W2, W3).
 * `DualsKeepTime.moves`: if an antiparticle keeps the time of its particle, a turn moves across every pairing with an
   object that has a dual.
 * `ObservableUniverse.integral_time`, `ObservableUniverse.traces_eq`: on strands with an antiparticle, the pairing `∫ab`
@@ -145,8 +145,8 @@ noncomputable def pair (f : M.base.A ⟶ 𝟙_ M.base.C) (a b : M.fibre.obj M.ae
 
 end UniverseModel
 
-/-- **Quantum observable universe**: a model of a quantum universe with the axioms N0 and N1 of Noether and W0 to W3 of
-Wigner. -/
+/-- **Quantum observable universe**: a model of a quantum universe with the axioms N1, W0 and W1, and a fundamental strand
+of degree two. The axioms N0, W2 and W3 are about one strand and are part of `MathlibExt.FundamentalStrand`. -/
 structure ObservableUniverse (R : Type w) [CommRing R] extends UniverseModel.{u, v, u', v', w} R where
   /-- **W0 (Antiparticles)**: every object with finitely generated projective fibre has duals. -/
   rigid : ∀ W : D, Module.Finite R (fibre.obj W) → Module.Projective R (fibre.obj W) →
@@ -166,34 +166,12 @@ structure ObservableUniverse (R : Type w) [CommRing R] extends UniverseModel.{u,
   adjoint_augmented : adjointIncl ≫ aetherCounit transcribe base.A = 0
   adjoint_nontrivial : adjointIncl ≠ 0
   adjoint_vanishing : Subsingleton (𝟙_ D ⟶ adjointObj)
-  /-- The fundamental object. -/
+  /-- The strand `V`. -/
   fundamental : base.C
-  exteriorSquare : D
-  /-- The volume form. -/
-  exteriorSquareProj : transcribe.obj fundamental ⊗ transcribe.obj fundamental ⟶ exteriorSquare
-  exteriorSquare_epi : Epi exteriorSquareProj
-  volumeIso : exteriorSquare ≅ 𝟙_ D
-  /-- One turn of the fundamental object. -/
-  turn : Rˣ
-  turn_fundamental : MathlibExt.BalancedCategory.twist (transcribe.obj fundamental) =
-    (turn : R) • 𝟙 (transcribe.obj fundamental)
-  /-- **W2 (Antisymmetry)**. -/
-  antisymmetry : (β_ (transcribe.obj fundamental) (transcribe.obj fundamental)).hom ≫ exteriorSquareProj =
-    (-((turn⁻¹ : Rˣ) : R)) • exteriorSquareProj
-  /-- The coform, adjoint to the volume form. -/
-  coform : 𝟙_ D ⟶ transcribe.obj fundamental ⊗ transcribe.obj fundamental
-  coform_snake_left : (λ_ (transcribe.obj fundamental)).inv ≫ coform ▷ transcribe.obj fundamental ≫ (α_ _ _ _).hom ≫
-    transcribe.obj fundamental ◁ (exteriorSquareProj ≫ volumeIso.hom) ≫ (ρ_ (transcribe.obj fundamental)).hom =
-      𝟙 (transcribe.obj fundamental)
-  coform_snake_right : (ρ_ (transcribe.obj fundamental)).inv ≫ transcribe.obj fundamental ◁ coform ≫
-    (α_ _ _ _).inv ≫ (exteriorSquareProj ≫ volumeIso.hom) ▷ transcribe.obj fundamental ≫
-      (λ_ (transcribe.obj fundamental)).hom = 𝟙 (transcribe.obj fundamental)
-  /-- **N0 (Noether's vacuum axiom)**. -/
-  vacuumNoetherian : MathlibExt.VacuumAlgebra.IsNoetherianAlg
-    (MathlibExt.VacuumAlgebra.Vac R (MathlibExt.VacuumAlgebra.transcribedCoform fibre coform))
-  /-- **W3 (Chirality)**. -/
-  chirality : (transcribe ⋙ fibre).map ((β_ fundamental fundamental).hom ≫ (β_ fundamental fundamental).hom) ≠
-    𝟙 ((transcribe ⋙ fibre).obj (fundamental ⊗ fundamental))
+  /-- **`V` is a fundamental strand**: a volume form with N0, W2 and W3. -/
+  strand : MathlibExt.FundamentalStrand transcribe fibre fundamental
+  /-- Its degree is two. -/
+  strand_degree : strand.degree = 2
 
 namespace ObservableUniverse
 
@@ -213,6 +191,20 @@ theorem traces_eq {B : M.base.C} (j : B ⟶ M.base.A) {c : 𝟙_ M.base.C ⟶ B 
     (hr : c ▷ B ≫ (α_ B B B).hom ≫ B ◁ ((j ⊗ₘ j) ≫ μ[M.base.A] ≫ M.integral) = (λ_ B).hom ≫ (ρ_ B).inv) (g : B ⟶ B) :
     c ≫ g ▷ B ≫ (j ⊗ₘ j) ≫ μ[M.base.A] ≫ M.integral = c ≫ B ◁ g ≫ (j ⊗ₘ j) ≫ μ[M.base.A] ≫ M.integral :=
   M.base.traces_eq j hl hr (letI : ExactPairing B B := ⟨c, _, hl, hr⟩; M.time_dual B B) g
+
+/-- The rank of the strand of degree two is two. -/
+theorem rank_eq_two [M.transcribe.Braided] {n : ℕ}
+    (b : Module.Basis (Fin n) R (M.fibre.obj (M.transcribe.obj M.fundamental))) : n = 2 :=
+  M.strand.rank_eq_two M.strand_degree b
+
+/-- **A second strand**: a second fundamental strand `W`, bigger than `V`. -/
+abbrev SecondStrand := MathlibExt.BiggerStrand M.transcribe M.fibre M.fundamental
+
+/-- **`W` has degree three and rank three, and is not its own antistrand.** -/
+theorem second_strand [M.transcribe.Braided] (W : M.SecondStrand) :
+    W.lower = 2 ∧ W.strand.degree = 3 ∧ W.rank = 3 ∧
+      ∀ e c, ¬ MathlibExt.Snakes (Y := M.transcribe.obj W.obj) e c :=
+  MathlibExt.BiggerStrand.degree_three _ _ M.strand M.strand_degree W
 
 end ObservableUniverse
 

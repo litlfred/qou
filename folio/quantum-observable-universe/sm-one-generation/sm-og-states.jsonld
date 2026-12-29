@@ -14,7 +14,8 @@
   "kind": "prose",
   "title": "Sixteen states",
   "cites": [
-    "references/tong-sm-lectures"
+    "references/tong-sm-lectures",
+    "references/furey2016"
   ],
   "text": "sm-og-states.md",
   "provenance": "authored"
