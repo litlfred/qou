@@ -2053,7 +2053,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     od, od_p = od_w["variants"]["V5_one_density_site_sum"], od_w["variants"]["Vf_production"]
     od_b = od["binding_production_row_signed_mean_pct_by_band"]
     binding_3d_band_rows.append(
-        f"| One density: Coulomb (site sum), shell term and Pauli ladder all read the FCC core folded with the Yukawa range $\\bar\\lambda_\\pi/2$ (all $A \\ge 2$; production strong part; production (ball Coulomb, $c = q_0^2$) on the same set `{_fmt_fixed(_m(od_p['binding_production_row_mean_abs_pct']), 2)}%`; mirror pairs `{_fmt_fixed(_m(od['mirror_median_abs_pct']), 2)}%` against `{_fmt_fixed(_m(od_p['mirror_median_abs_pct']), 2)}%`) | `{int(od_w['sets']['binding'])}` | — | — | "
+        f"| One density: Coulomb (site sum), shell term and Pauli ladder all read the FCC core folded with the Yukawa range $\\bar\\lambda_\\pi/2$ (all $A \\ge 2$; production strong part; production (FCC site-sum Coulomb for $A \\ge 5$, ball below, since 2026-12-07) on the same set `{_fmt_fixed(_m(od_p['binding_production_row_mean_abs_pct']), 2)}%`; mirror pairs `{_fmt_fixed(_m(od['mirror_median_abs_pct']), 2)}%` against `{_fmt_fixed(_m(od_p['mirror_median_abs_pct']), 2)}%`) | `{int(od_w['sets']['binding'])}` | — | — | "
         f"`{_fmt_fixed(_m(od['binding_production_row_mean_abs_pct']), 2)}%` / `{_fmt_fixed(_m(od['binding_production_row_median_abs_pct']), 2)}%` "
         f"(signed `{_fmt_fixed(_m(od_b['A_2_to_16']), 1, signed=True)}%` $A \\le 16$, `{_fmt_fixed(_m(od_b['A_151_plus']), 1, signed=True)}%` $A > 150$; "
         f"the production strong part is short by about $0.4\\,E_C$, which the three-coefficient row hides; comparison column, production unchanged) | "
