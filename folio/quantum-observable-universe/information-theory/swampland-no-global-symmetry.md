@@ -1,4 +1,4 @@
-Axiom W2 of a [quantum observable universe](#def:quantum-observable-universe) requires:
+Axiom N1 of a [quantum observable universe](#def:quantum-observable-universe) requires:
 $$
   \mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, \mathrm{Ad}(A)) = 0.
 $$

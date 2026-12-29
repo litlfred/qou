@@ -80,9 +80,9 @@ class WignerAxiom (k : Type*) [CommRing k]
     (realise : Obs →ₗ[k] H) (euler : H) : Prop where
   /-- (E1) the classical-limit obstruction space is a line. -/
   finrank_obs_eq_one : Module.finrank k Obs = 1
-  /-- (W2a) the Euler class of the base is realised by an obstruction class. -/
+  /-- (E2a) the Euler class of the base is realised by an obstruction class. -/
   euler_mem_range : euler ∈ LinearMap.range realise
-  /-- (W2b) and it is not zero — the base curve is not a torus. -/
+  /-- (E2b) and it is not zero — the base curve is not a torus. -/
   euler_ne_zero : euler ≠ 0
 
 variable {k : Type*} [CommRing k]

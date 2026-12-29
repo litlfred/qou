@@ -63,7 +63,7 @@ Gell-Mann--Nishijima relation.
    missing.  In [the flavoured definition](#def:flavoured-quantum-observable-universe), the rank-three fundamental is
    *postulated* as the axiom datum $W$ (read as the colour triple; flavour is derived) of
    [the flavoured definition](#def:flavoured-quantum-observable-universe), with
-   axiom W3 kept for $V$; results that use $W$ are consequences of the
+   axiom W2 kept for $V$; results that use $W$ are consequences of the
    extended axioms, not derivations from the original ones.  *Open:* construct a
    three-dimensional object $W$ in the multi-fibre groupoid whose
    symmetric square $\mathrm{Sym}^2(W)$ is irreducible (no singlet).
@@ -163,7 +163,7 @@ Gell-Mann--Nishijima relation.
    answered affirmatively and turns out not to bear on $N = 3$ --- and
    relocates the missing object to the category itself: an object $W$ with
    $\Lambda^3 W \neq 0$, which the categorical volume constraint
-   ([Definition](#def:quantum-observable-universe), axiom W3) forbids for
+   ([Definition](#def:quantum-observable-universe), axiom W2) forbids for
    the fundamental.
 
 2. **Hypercharge.**

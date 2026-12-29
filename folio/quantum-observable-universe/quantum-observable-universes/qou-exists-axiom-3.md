@@ -6,4 +6,4 @@ $$
 $$
 so the categorical classes vanish exactly when $c_1(\mathrm{Ad}(P)) = c_2(\mathrm{Ad}(P)) = 0$. This vanishing is the **measurability condition** on the realisation. It is a condition on a chosen bundle, not an axiom of a :refterm[quantum observable universe]{#quantum-observable-universe}.
 
-Under this condition the bundle has no first or second characteristic class. In the event that $c_2(\mathrm{Ad}(P)) \neq 0$, one replaces the base category with the modular tensor category $\mathrm{Rep}_k(\widehat{\mathfrak{g}})$ at level $k = \langle c_2, [M] \rangle$; the class is then carried by the ribbon twist.
+**Remark (not part of the proved statement).** Under this condition the first and second Chern classes of the bundle are zero. In the event that $c_2(\mathrm{Ad}(P)) \neq 0$, one replaces the base category with the modular tensor category $\mathrm{Rep}_k(\widehat{\mathfrak{g}})$ at level $k = \langle c_2, [M] \rangle$; the class is then carried by the ribbon twist.

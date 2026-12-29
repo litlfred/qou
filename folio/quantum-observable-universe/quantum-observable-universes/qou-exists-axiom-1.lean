@@ -3,7 +3,7 @@ import Mathlib.Algebra.Star.Basic
 import CompactQuantumMetrics.OqSU2PeterWeylPerfect
 
 /-!
-# Axiom 1 of a quantum observable universe from a faithful state
+# The pairing of axiom W1 of a quantum observable universe from a faithful state
 
 Content block `lem:qou-exists-axiom-1`. Let `A` be a `*`-algebra over a commutative ring `K` and
 `h` a linear functional that is faithful: `h(a a*) = 0` forces `a = 0`. Then the pairing

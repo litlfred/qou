@@ -41,7 +41,7 @@ Four distinct uses motivate the lift:
    surreals.
 
 4. **Infinitesimal axioms.** Strict equalities in the QOU axioms
-   (:refterm[Frobenius pairing]{#frobenius-pairing} $= \mathrm{id}$; [observability cohomology](#def:quantum-observable-universe) (the invariant states of the adjoint object, axiom W2)
+   (:refterm[Frobenius pairing]{#frobenius-pairing} $= \mathrm{id}$; [observability cohomology](#def:quantum-observable-universe) (the invariant states of the adjoint object, axiom N1)
    $= 0$; vacuum $= 0$) can be relaxed to hold *up to an
    infinitesimal*. The archimedean theory is recovered by taking
    standard parts, and the surreal theory would carry, in addition,

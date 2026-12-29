@@ -66,7 +66,7 @@ trace factors through $\mathrm{TL}_3$ — has two parts. The first is derived:
 the fibre has rank two, because the Noetherian vacuum algebra, axiom N0
 of the [quantum observable universe](#def:quantum-observable-universe), bounds
 the rank by two, the volume form excludes rank zero, and two-strand chirality,
-axiom W4, excludes rank one. The second is
+axiom W3, excludes rank one. The second is
 that the fibre braiding is the Kauffman crossing $p + p^{-1}U$ found below, on
 which the $q$-antisymmetriser of $\mathrm{H}_3(q)$, $q = p^2$, acts as zero on
 $V^{\otimes 3}$. It acts as zero also for the crossing of
@@ -74,7 +74,7 @@ $V^{\otimes 3}$. It acts as zero also for the crossing of
 same Hecke relation up to the scalar $p$ but has different off-diagonal entries. Over a domain, and
 for a fibre free of finite rank, the Kauffman form follows from the coform once
 the crossing satisfies a Hecke relation with two eigenvalues: the one that
-axiom W3 gives the volume form, and $p$ with $p^4 \neq 1$. That relation
+axiom W2 gives the volume form, and $p$ with $p^4 \neq 1$. That relation
 remains a premise: it is not one of the axioms.
 
 The reason is a quarter turn. Write $B$ for the crossing of $V$ with itself,
@@ -86,7 +86,7 @@ $\varepsilon$ gives, by naturality of the braiding, the inverse crossing
 $B^{-1}$; bending one strand of the identity gives $U$. So a quadratic relation
 $B^2 = aB + b$, written as $B = a + bB^{-1}$, turns into $B^{-1} = bB + aU$, which ties the crossing to the
 cup–cap. Now suppose the relation is $(B - p)(B + s^{-1}) = 0$, where
-$-s^{-1}$ is the eigenvalue that axiom W3 puts on the volume form. Multiplying
+$-s^{-1}$ is the eigenvalue that axiom W2 puts on the volume form. Multiplying
 the formula for $B^{-1}$ by $B$ gives a linear relation between $B$, $1$ and
 $U$, and eliminating $U$ leaves $(1 - p^3 s^{-1})(B + s^{-1}) = 0$. The crossing
 is not a scalar, since a scalar crossing would make $V \otimes V$ factor through

@@ -5,7 +5,7 @@ export default lemma({
   lean: { ref: "qou:QOU.QuantumObservableUniverse.exists_axiom_4_volume_statement",
     validation: "not_checked",
   },
-  title: "Volume constraint (axiom W3) via the determinant form",
+  title: "Volume constraint (axiom W2) via the determinant form",
   tags: ["volume-constraint", "quantum-determinant", "exterior-power", "ribbon"],
   uses: ["def:quantum-observable-universe"],
   proofs: ["prf:qou-exists-axiom-4"],

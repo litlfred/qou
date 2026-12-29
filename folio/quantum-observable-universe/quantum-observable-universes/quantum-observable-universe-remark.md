@@ -2,7 +2,7 @@ A :refterm[quantum universe]{#quantum-universe} is thus braided; a :refterm[quan
 
 **On "non-degenerate epimorphism" in the volume constraint.** The phrase "non-degenerate
 epimorphism" for $\epsilon$ admits two readings of unequal strength, and only the stronger one does the work the
-framework asks of axiom W3:
+framework asks of axiom W2:
 
 | reading of $\epsilon$ | dimension statement | forces |
 |---|---|---|
@@ -14,6 +14,6 @@ isomorphism is the intended reading: $\det(g)$ is the scalar by which $g$ acts
 on the **top** exterior power $\Lambda^N V$, so a constraint imposed on
 $\Lambda^2 V$ is a determinant constraint exactly when $2 = N$. Under the weak
 reading $\epsilon$ constrains only the second elementary symmetric function of
-the eigenvalues, and the step to $\det(g_V) = 1$, which is the point of axiom W3, does not go through. Non-degeneracy is precisely what upgrades the
+the eigenvalues, and the step to $\det(g_V) = 1$, which is the point of axiom W2, does not go through. Non-degeneracy is precisely what upgrades the
 epimorphism to an isomorphism, so the diagram's $\twoheadrightarrow$ remains
 correct, just no longer the strongest thing true of $\epsilon$.

@@ -13,7 +13,7 @@ data:*
    $R\langle \tau(W)\rangle/(\partial_1 w, \dots, \partial_n w)$, the derivation-quotient algebra of $w$
    \cite{dubois-violette2007-multilinear}, is Noetherian.*
 
-*Axiom W3 of a quantum observable universe, $\Lambda^2 V \cong \mathbf{1}$,
+*Axiom W2 of a quantum observable universe, $\Lambda^2 V \cong \mathbf{1}$,
 is kept unchanged for the fundamental $V$.*
 
 > **Scope.** This is an **axiom datum**, not a derivation. Nothing in the framework produces

@@ -6,4 +6,4 @@ Let $R$ be a commutative ring and let $M = \tau(V \otimes V)$, with transcribed 
 4. In the classical count, where the antisymmetric eigenspace has rank $\binom{n}{2}$, that rank is $1$ exactly when $n = 2$ and exceeds $1$ when $n \ge 3$, so the cup line can fill it only at $n = 2$.
 5. If a left Noetherian ring has a surjective ring map onto $R$, then $R$ is Noetherian. The augmentation of the vacuum algebra onto degree zero is such a map, so axiom N0 of [the axioms](#def:quantum-observable-universe) makes the scalar ring $R = \operatorname{End}(\mathbf{1})$ Noetherian.
 
-So spectral simplicity of the cup eigenvalue does not single out rank two. What pins rank two is that axiom N0 asks the vacuum algebra to be Noetherian, which is a growth condition rather than a spectral one ([transcription fibre rank two](#prop:transcription-fibre-rank-two)).
+So spectral simplicity of the cup eigenvalue does not single out rank two. What bounds the rank by two is axiom N0, a finiteness condition rather than a spectral one; with chirality, axiom W3, the rank is exactly two ([transcription fibre rank two](#prop:transcription-fibre-rank-two)).

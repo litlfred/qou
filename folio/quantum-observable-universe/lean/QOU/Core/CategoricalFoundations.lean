@@ -378,9 +378,9 @@ end SemisimpleBlocks
 
 /-- **Quantum Observable Universe** over a commutative ring `R`.
 
-    A quantum universe that satisfies the Wigner axioms W0–W3 and the Noether axiom N0.
-    In the older numbering used below, (0) = W0, (i) = W1, (ii) = W2, (iii) = W3, and
-    `vacuumNoetherian` = N0. W4 (two-strand chirality) is a field of `QOUModel`, not of this one:
+    A quantum universe that satisfies the Noether axioms N0 and N1 and the Wigner axioms W0–W2.
+    In the older numbering used below, (0) = W0, (i) = W1, (ii) = N1, (iii) = W2, and
+    `vacuumNoetherian` = N0. W3 (two-strand chirality) is a field of `QOUModel`, not of this one:
     (0)   rigidity: every object has a dual.  This is the antiparticle
           condition — a dual is a worldline read backwards, `ev` and `coev`
           are pair annihilation and creation — and it is what lets a strand
