@@ -21,6 +21,7 @@ instance (K : Type) [Field K] [NumberField K] : ManyUnits K := manyUnits_fractio
 theorem constant_ne_zero {c : ℝ} (hc : ∀ z : ℂ, z ≠ 0 → z ≠ 1 → crossIntegral z = c * FiveTermProof.blochD z) : c ≠ 0 := by
   rintro rfl
   let K := CyclotomicField 3 ℚ
+  haveI : IsCyclotomicExtension {3} ℚ K := CyclotomicField.isCyclotomicExtension 3 ℚ
   have hK : InfinitePlace.nrRealPlaces K = 0 := IsCyclotomicExtension.Rat.nrRealPlaces_eq_zero (n := 3) K (by norm_num)
   obtain ⟨v⟩ : Nonempty (InfinitePlace K) := inferInstance
   have hv : v.IsComplex := (nrRealPlaces_eq_zero_iff.1 hK).isComplex v

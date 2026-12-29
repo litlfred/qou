@@ -1,4 +1,5 @@
 {
+  "scriptFile": "a5_least_hyperbolic_chi_probe.py",
   "probe": "a5_least_hyperbolic_chi_probe",
   "bean": "qou-qhcr",
   "arithmetic": "exact int / Fraction; no float, no substrate parameter",

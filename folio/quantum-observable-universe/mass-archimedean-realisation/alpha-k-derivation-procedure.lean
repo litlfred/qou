@@ -114,7 +114,7 @@ theorem alpha_k_derivation_procedure [Nontrivial R]
     (∀ n k : ℕ, n + 1 < 2 * k → ∀ x, stratum hqi hg n k x → T.tr n x = 0) ∧
     T.tr 2 (σ R q qi 2 0 * σ R q qi 2 1) = (q ^ 3 * Ring.inverse (q ^ 2 + 1)) ^ 2 ∧
     IsUnit ((q ^ 3 * Ring.inverse (q ^ 2 + 1)) ^ 2) := by
-  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   have hq21 : IsUnit (q ^ 2 + 1) := by
     have h := isUnit_one_sub_sq_pow hg (m := 2) two_pos
     rw [show 1 - (q ^ 2) ^ 2 = (1 - q ^ 2) * (q ^ 2 + 1) by ring] at h

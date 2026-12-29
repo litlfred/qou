@@ -1,5 +1,6 @@
 import Mathlib.LinearAlgebra.BilinearForm.Properties
 import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Tactic.LinearCombination
 
 namespace QOU.CategoricalSelfDuality
 

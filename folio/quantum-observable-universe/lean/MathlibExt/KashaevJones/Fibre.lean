@@ -191,7 +191,7 @@ theorem slice_ampL (g : Op R J) (x : ι) (v : J × ι →₀ R) : slice x (ampL 
       ext b
       by_cases h' : a = b <;> simp [h']
     rw [h1]
-    exact mapDomain_apply (f := fun a : J => (a, y)) (fun _ _ h => (Prod.mk.inj h).1) _ b
+    exact mapDomain_apply_of_injective (f := fun a : J => (a, y)) (fun _ _ h => (Prod.mk.inj h).1) _ b
   · have h1 : (slice x (single (a, y) 1) : J →₀ R) = 0 := by
       ext b
       simp [h]
@@ -212,9 +212,9 @@ theorem pTr_last2 (g : Op R (K × ι)) : (pTr (last2 g) : Op R (J × K)) = ampR 
   simp only [last2_single]
   by_cases h : a = b
   · subst h
-    rw [mapDomain_apply (f := fun x : K => (a, x)) (fun _ _ h => (Prod.mk.inj h).2), pTr_single]
+    rw [mapDomain_apply_of_injective (f := fun x : K => (a, x)) (fun _ _ h => (Prod.mk.inj h).2), pTr_single]
     refine Finset.sum_congr rfl fun z _ => ?_
-    exact mapDomain_apply (f := fun p : K × ι => ((a, p.1), p.2))
+    exact mapDomain_apply_of_injective (f := fun p : K × ι => ((a, p.1), p.2))
       (fun p q h => by simpa [Prod.ext_iff] using h) _ (y, z)
   · rw [mapDomain_notin_range]
     · refine Finset.sum_eq_zero fun z _ => mapDomain_notin_range _ _ ?_

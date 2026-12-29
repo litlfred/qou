@@ -18,8 +18,8 @@ open UpperHalfPlane
 
 /-- The Laplacian of a composition with complex conjugation. -/
 theorem laplacian_comp_conj {f : ℂ → ℝ} {z : ℂ} (hf : ContDiffAt ℝ 2 f (Complex.conjCLE z)) :
-    InnerProductSpace.laplacian (f ∘ Complex.conjCLE) z =
-      InnerProductSpace.laplacian f (Complex.conjCLE z) := by
+    Laplacian.laplacian (f ∘ Complex.conjCLE) z =
+      Laplacian.laplacian f (Complex.conjCLE z) := by
   have hA : ∀ᶠ w in nhds z, HasFDerivAt (Complex.conjCLE : ℂ → ℂ) (Complex.conjCLE : ℂ →L[ℝ] ℂ) w :=
     Filter.Eventually.of_forall fun w => Complex.conjCLE.hasFDerivAt
   have hA' : ∀ e, HasFDerivAt (fun _ : ℂ => (Complex.conjCLE : ℂ →L[ℝ] ℂ) e) (0 : ℂ →L[ℝ] ℂ) z :=

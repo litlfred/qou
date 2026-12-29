@@ -27,6 +27,8 @@ open Module LieAlgebra Quaternion TensorProduct
 
 namespace QOU.Atomicity.RankGroupLieQuaternion
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 variable {K : Type*} [Field K] (a b : K)
 
 /-- The pure quaternions `re = 0`, a Lie subalgebra of `ℍ[K, a, b]` under the commutator. -/

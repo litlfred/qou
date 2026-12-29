@@ -336,7 +336,7 @@ def analyzeModules (mods : List Name) : MetaM (Array (Name × Array Row)) := do
     let vf := match ci.value? with
       | some v => foreignCorpusConsts env self v
       | none   => #[]
-    let dq <- withOptions (·.setNat `maxHeartbeats 20000) <| defeqCollapse ci.type
+    let dq <- withOptions (·.set `maxHeartbeats (20000 : Nat)) <| defeqCollapse ci.type
     let rf := match ci.value? with | some v => valueIsRfl v | none => false
     let op := match ci.value? with
       | some v => valueOnlyProjects env self v
@@ -370,7 +370,7 @@ def analyzeModule (self : Name) : MetaM (Array Row) := do
     let vf := match ci.value? with
       | some v => foreignCorpusConsts env self v
       | none   => #[]
-    let dq <- withOptions (·.setNat `maxHeartbeats 20000) <| defeqCollapse ci.type
+    let dq <- withOptions (·.set `maxHeartbeats (20000 : Nat)) <| defeqCollapse ci.type
     let rf := match ci.value? with | some v => valueIsRfl v | none => false
     let op := match ci.value? with
       | some v => valueOnlyProjects env self v

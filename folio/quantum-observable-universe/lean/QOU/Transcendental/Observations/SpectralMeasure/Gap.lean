@@ -38,7 +38,7 @@ theorem gap (h : IsSpectral K x ν) {t ρ : ℝ} (hb : ∀ v : V, ρ * ‖v‖ �
     rw [← cfc_mul_apply hl hg, cfc_linear hK]; simp [sub_eq_add_neg, add_comm]
   rw [e] at h1
   have h2 := pow_le_pow_left₀ (by positivity) h1 2
-  rw [mul_pow, norm_cfc_sq h hg, norm_cfc_sq h (hl.mul hg), ← integral_const_mul] at h2
+  rw [mul_pow, norm_cfc_sq h hg, norm_cfc_sq h (hl.fun_mul hg), ← integral_const_mul] at h2
   have hc : Continuous fun s => ρ ^ 2 * g s ^ 2 - ((-t + 1 * s) * g s) ^ 2 := by fun_prop
   have hs : ∀ s, 0 ≤ ρ ^ 2 * g s ^ 2 - ((-t + 1 * s) * g s) ^ 2 := by
     intro s

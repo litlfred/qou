@@ -329,7 +329,7 @@ theorem exists_trace_eq_natCast [IsDomain R] {T : Module.End R (ι → R)} (hT :
   have pid : ∀ (K V : Type _) [CommRing K] [IsDomain K] [IsPrincipalIdealRing K] [AddCommGroup V] [Module K V] [Module.Free K V]
       [Module.Finite K V] (S : Module.End K V), IsIdempotentElem S →
       ∃ n : ℕ, LinearMap.trace K V S = n := fun K V _ _ _ _ _ _ _ S hS =>
-    haveI : NoZeroSMulDivisors K V := Module.Free.noZeroSMulDivisors K V
+    haveI : NoZeroSMulDivisors K V := ⟨fun h => smul_eq_zero.mp h⟩
     haveI : Module.Free K (LinearMap.range S) := Module.free_of_finite_type_torsion_free'
     haveI : Module.Free K (LinearMap.ker S) := Module.free_of_finite_type_torsion_free'
     ⟨_, (LinearMap.IsIdempotentElem.isProj_range _ hS).trace⟩

@@ -67,7 +67,7 @@ theorem scatter_seg [IsFiniteMeasure ν] (hc : c ≠ ⊤) (hπ : Rand ν k 1 c �
             Measure.prod_apply_symm hA'
         _ ≤ ∫⁻ _, C₁ * ν A ∂π := lintegral_mono h4
         _ = C₁ * ν A := by simp
-        _ ≤ _ := mul_le_mul_right' le_self_add _
+        _ ≤ _ := mul_le_mul_left le_self_add _
     · have h4 : ∀ x : M, π {w | cseg k (tip k ρ x) (coo k 1 w) t ∈ A} ≤ C₂ * ν A := fun x => by
         have h5 := e2 _ hπ _ (ht x) (1 - t) ⟨by linarith [ht'.2], by linarith⟩ A
         have m2 : Measurable fun w => cseg k (coo k 1 w) (tip k ρ x) (1 - t) :=
@@ -80,7 +80,7 @@ theorem scatter_seg [IsFiniteMeasure ν] (hc : c ≠ ⊤) (hπ : Rand ν k 1 c �
       calc _ = ∫⁻ x, π {w | cseg k (tip k ρ x) (coo k 1 w) t ∈ A} ∂ν := Measure.prod_apply hA'
         _ ≤ ∫⁻ _, C₂ * ν A ∂ν := lintegral_mono h4
         _ = C₂ * ν univ * ν A := by rw [lintegral_const]; ring
-        _ ≤ _ := mul_le_mul_right' le_add_self _
+        _ ≤ _ := mul_le_mul_left le_add_self _
   · obtain ⟨C, hC, h1⟩ := speed_cseg hℓ hk 1
     exact ⟨C, hC, fun _ w => Eventually.of_forall (h1 _ _ (ht _) (hz _))⟩
   · obtain ⟨δ, hδ, h1⟩ := equi_cseg hk 1 hε

@@ -19,6 +19,8 @@ Tier: proved.
 
 namespace QOU.Atomicity.SkewAdjointRankHyperbolic
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 universe u
 
 open Module LieAlgebra LieSubalgebra QOU.Atomicity.LieRankSlEnd QOU.Atomicity.SkewAdjointRank

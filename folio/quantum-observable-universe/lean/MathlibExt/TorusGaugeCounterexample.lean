@@ -138,7 +138,7 @@ theorem conj_eq_id (P : (torusPair R).Point) : P.conj = AlgHom.id R R[T;T⁻¹] 
     exact (smul_smul (χ (T 1)) (ψ (T 1)) (T 1 : R[T;T⁻¹])).trans (by rw [h1, one_smul])
   have h5 : ∀ φ ψ : R[T;T⁻¹] →ₐ[R] R[T;T⁻¹], φ (T 1) = ψ (T 1) → φ = ψ := by
     intro φ ψ h
-    refine AddMonoidAlgebra.algHom_ext' (MonoidHom.ext_mint ?_)
+    refine AddMonoidAlgebra.algHom_ext' (MonoidHom.ext_mint ?_) (Subsingleton.elim _ _)
     exact h
   exact h5 _ _ h4
 
@@ -152,11 +152,9 @@ theorem torus_not_gaugeRigid [Nontrivial R] (a b : (torusFamily R).ι) :
     hP.trans (conj_eq_id R P)
   have h2 := congrArg (fun f : R[T;T⁻¹] →ₐ[R] R[T;T⁻¹] => f (T 1)) h1
   have h3 : (T (-1) : R[T;T⁻¹]) = T 1 := by simpa using h2
-  have h4 := congrArg (fun f : ℤ →₀ R => f 1) h3
-  simp only [T] at h4
-  have h5 : (Finsupp.single (-1 : ℤ) (1 : R)) 1 = (Finsupp.single (1 : ℤ) (1 : R)) 1 := h4
-  rw [Finsupp.single_eq_same, Finsupp.single_eq_of_ne (by decide)] at h5
-  exact zero_ne_one h5
+  have h4 := congrArg (fun f : R[T;T⁻¹] => f.coeff 1) h3
+  simp only [LaurentPolynomial.T_apply, if_pos rfl] at h4
+  exact absurd h4 (by rw [if_neg (by decide)]; exact zero_ne_one)
 
 /-- **No pair over the torus is terminal, even up to gauge.** -/
 theorem torus_not_isTerminal [Nontrivial R] {𝓑 : Type u₁} [Category.{v₁} 𝓑]

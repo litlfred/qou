@@ -26,7 +26,7 @@ theorem simplexSection_vertex {b : FundamentalGroupoid Z}
   have h : vert v 0 = v := by
     have : SimplexCategory.const ⦋0⦌ ⦋0⦌ 0 = 𝟙 _ := Subsingleton.elim _ _
     rw [vert, this]
-    exact FunctorToTypes.map_id_apply K v
+    exact congrArg (fun f : K _⦋0⦌ ⟶ K _⦋0⦌ => f v) (K.map_id _)
   rw [simplexSection, mapClass_self, ← vertexSection_congr φ W₀ h]
   exact congrArg _ (Category.comp_id _)
 

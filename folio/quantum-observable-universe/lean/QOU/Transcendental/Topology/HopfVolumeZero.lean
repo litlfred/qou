@@ -47,10 +47,10 @@ structure CoverMultiplicativeVolume where
     (∀ y, Nat.card (f ⁻¹' {y}) = d) → vol X = d * vol Y
 
 /-- The model space `S¹ × S¹ × (0, 1)`, as a space. -/
-abbrev modelTop : TopCat.{0} := TopCat.of HopfComplement.Model
+noncomputable abbrev modelTop : TopCat.{0} := TopCat.of HopfComplement.Model
 
 /-- The Hopf-link complement, as a space. -/
-abbrev hopfTop : TopCat.{0} := TopCat.of HopfComplement.hopfComplement
+noncomputable abbrev hopfTop : TopCat.{0} := TopCat.of HopfComplement.hopfComplement
 
 /-- The double cover `(u, v, t) ↦ (u², v, t)` of the model. -/
 noncomputable def doubleCover : HopfComplement.Model → HopfComplement.Model :=

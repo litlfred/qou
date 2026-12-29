@@ -97,7 +97,7 @@ theorem finLen₃ (h₁ : FinLen S.X₁) (h₂ : FinLen S.X₂) : FinLen S.X₃ 
     have hg := (ModuleCat.epi_iff_surjective _).1
       (HomologicalComplex.epi_homologyMap_of_epi_of_not_rel S.g 0 (fun j hj => by
         simp only [ComplexShape.down_Rel] at hj; omega))
-    exact ⟨isNoetherian_of_surjective _ _ (LinearMap.range_eq_top.2 hg),
+    exact ⟨isNoetherian_of_surjective _ (LinearMap.range_eq_top.2 hg),
       isArtinian_of_surjective _ _ hg⟩
   | succ n =>
     haveI := (h₁ n).1

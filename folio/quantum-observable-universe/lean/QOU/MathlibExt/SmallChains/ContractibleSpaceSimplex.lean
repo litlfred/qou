@@ -24,22 +24,23 @@ theorem contractibleSpace_simplex (n : ℕ) : ContractibleSpace (simplex.{u} n) 
         refine hom_ext_coord fun i => ?_
         refine (comb_apply _ _ _).trans ?_
         rw [Fin.sum_univ_two]
-        change unitInterval.toNNReal 0 * (vertices.{u} n 0).down.1 i +
-          unitInterval.toNNReal (unitInterval.symm 0) * x.down.1 i = x.down.1 i
-        rw [show unitInterval.toNNReal 0 = 0 from rfl, show unitInterval.symm 0 = 1 by simp,
-          show unitInterval.toNNReal 1 = 1 from rfl, zero_mul, one_mul, zero_add]
+        change ((unitInterval.toNNReal 0 : NNReal) : ℝ) * (vertices.{u} n 0).down.1 i +
+          ((unitInterval.toNNReal (unitInterval.symm 0) : NNReal) : ℝ) * x.down.1 i = x.down.1 i
+        rw [show ((unitInterval.toNNReal 0 : NNReal) : ℝ) = 0 from rfl, show unitInterval.symm 0 = 1 by simp,
+          show ((unitInterval.toNNReal 1 : NNReal) : ℝ) = 1 from rfl, zero_mul, one_mul, zero_add]
       map_one_left := fun x => by
         refine hom_ext_coord fun i => ?_
         refine (comb_apply _ _ _).trans ?_
         rw [Fin.sum_univ_two]
-        change unitInterval.toNNReal 1 * (vertices.{u} n 0).down.1 i +
-          unitInterval.toNNReal (unitInterval.symm 1) * x.down.1 i = (vertices.{u} n 0).down.1 i
-        rw [show unitInterval.toNNReal 1 = 1 from rfl, show unitInterval.symm 1 = 0 by simp,
-          show unitInterval.toNNReal 0 = 0 from rfl, zero_mul, one_mul, add_zero] }
+        change ((unitInterval.toNNReal 1 : NNReal) : ℝ) * (vertices.{u} n 0).down.1 i +
+          ((unitInterval.toNNReal (unitInterval.symm 1) : NNReal) : ℝ) * x.down.1 i = (vertices.{u} n 0).down.1 i
+        rw [show ((unitInterval.toNNReal 1 : NNReal) : ℝ) = 1 from rfl, show unitInterval.symm 1 = 0 by simp,
+          show ((unitInterval.toNNReal 0 : NNReal) : ℝ) = 0 from rfl, zero_mul, one_mul, add_zero] }
 
 variable (k) in
 /-- The iterated subdivision. -/
-noncomputable def sdIter : ℕ → (chains.{u} k ⟶ chains k)
+noncomputable def sdIter (N : ℕ) : (chains.{u} k ⟶ chains k) :=
+  match N with
   | 0 => 𝟙 _
   | N + 1 => sdIter N ≫ sd k
 

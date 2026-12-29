@@ -34,6 +34,7 @@ theorem contour_hankel_rec {a : ℝ} (ha : 0 < a) (s : ℝ) :
       have h := (((Complex.hasDerivAt_exp w).const_mul (a : ℂ)).sub
         ((hasDerivAt_id w).const_mul (s : ℂ))).cexp
       convert h using 1
+      · funext x; rfl
       have e : hankel a (s - 1) w = hankel a s w * cexp w := by
         rw [hankel, hankel, ← Complex.exp_add]
         push_cast

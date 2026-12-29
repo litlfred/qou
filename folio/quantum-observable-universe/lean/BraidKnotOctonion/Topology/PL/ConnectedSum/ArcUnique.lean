@@ -50,7 +50,7 @@ lemma plane_of_injective {g : E →ᵃ[ℝ] E} (hg : Function.Injective g) (φ :
 /-- A basis of a space of dimension three with a given last vector. -/
 lemma exists_basis_last (hE : finrank ℝ E = 3) {v : E} (hv : v ≠ 0) :
     ∃ b : Basis (Fin 3) ℝ E, b 2 = v := by
-  have h1 : LinearIndependent ℝ ![v] := (linearIndependent_unique_iff _).2 hv
+  have h1 : LinearIndependent ℝ ![v] := linearIndependent_unique_iff.2 hv
   obtain ⟨x, h2⟩ := exists_linearIndependent_cons_of_lt_finrank h1 (by omega)
   obtain ⟨y, h3⟩ := exists_linearIndependent_cons_of_lt_finrank h2 (by omega)
   exact ⟨basisOfLinearIndependentOfCardEqFinrank h3 (by simp [hE]), by

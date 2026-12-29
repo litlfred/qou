@@ -39,7 +39,7 @@ theorem fermi_le_of_quarter [Nonempty ι] (lam : ι → R) (t ε : R) (ht : 0 < 
   rw [not_le] at hε
   set S : Finset ι := {i | ¬ t * (12 - lam i) < ε} with hS
   have hcard : #{i | t * (12 - lam i) < ε} + #S = Fintype.card ι := by
-    rw [hS, filter_card_add_filter_neg_card_eq_card, card_univ]
+    rw [hS, card_filter_add_card_filter_not, card_univ]
   have hn : 0 < Fintype.card ι := Fintype.card_pos
   have hne : S.Nonempty := card_pos.mp (by omega)
   have hbig : ∀ i ∈ S, 64 < (lam i - 6) ^ 2 := by

@@ -26,8 +26,9 @@ theorem exists_topAngle : ∃ ε : ℝ, 0 < ε ∧ ε ≤ 1 / 10 ∧ ∀ b : ℝ
   have htop : 0 < topRate := div_pos Cl_2_pi_div_three_pos Real.pi_pos
   obtain ⟨ε₁, hε₁, h1⟩ := exists_near htop
   have h2 : ∀ᶠ u in 𝓝 (0 : ℂ), ‖phiC u + (Real.pi / 3 : ℝ) * I‖ < min ε₁ (1 / 10) := by
-    have := (analyticAt_phiC.continuousAt.add_const ((Real.pi / 3 : ℝ) * I)).norm
-    simp only [phiC_zero, neg_add_cancel, norm_zero] at this
+    have : ContinuousAt (fun u => ‖phiC u + (Real.pi / 3 : ℝ) * I‖) 0 :=
+      (analyticAt_phiC.continuousAt.add_const ((Real.pi / 3 : ℝ) * I)).norm
+    simp only [ContinuousAt, phiC_zero, neg_add_cancel, norm_zero] at this
     exact this.eventually (gt_mem_nhds (lt_min hε₁ (by norm_num)))
   obtain ⟨ε₂, hε₂, h3⟩ := Metric.eventually_nhds_iff_ball.1 h2
   refine ⟨min ε₁ (min ε₂ (1 / 10)), by positivity,

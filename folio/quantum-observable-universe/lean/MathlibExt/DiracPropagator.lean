@@ -146,12 +146,14 @@ theorem oddDirac_massive_sq {V₀ V₁ : C} (b : BinaryBicone V₀ V₁)
     (oddDirac b xPlus xMinus + grading b ≫ m) ≫ (oddDirac b xPlus xMinus + grading b ≫ m) =
       oddDirac b xPlus xMinus ≫ oddDirac b xPlus xMinus + m ≫ m := by
   -- transport to the ring `End b.pt`, where `f * g = g ≫ f`
-  have h := odd_mass_sq (R := End b.pt) (D := oddDirac b xPlus xMinus) (γ := grading b) (m := m)
+  have h := odd_mass_sq (R := End b.pt) (D := End.of (oddDirac b xPlus xMinus))
+    (γ := End.of (grading b)) (m := End.of m)
     (by
+      apply End.ext
       change grading b ≫ oddDirac b xPlus xMinus + oddDirac b xPlus xMinus ≫ grading b = 0
       rw [add_comm]; exact oddDirac_anticomm_grading b xPlus xMinus)
-    (grading_sq b htot) hmD.symm hmγ.symm
-  exact h
+    (End.ext (grading_sq b htot)) (End.ext hmD.symm) (End.ext hmγ.symm)
+  exact congrArg End.asHom h
 
 end Categorical
 
@@ -184,9 +186,9 @@ theorem dirac_propagator :
         (D + m * γ) * ((D + m * γ) * G) = 1 ∧ (D + m * γ) * G * (D + m * γ) = 1) ∧
     ∀ {C : Type*} [Category C] [Preadditive C] {V₀ V₁ : C} (b : BinaryBicone V₀ V₁),
       b.fst ≫ b.inl + b.snd ≫ b.inr = 𝟙 b.pt → ∀ (xPlus : V₀ ⟶ V₁) (xMinus : V₁ ⟶ V₀),
-      let D : End b.pt := oddDirac b xPlus xMinus
-      let γ : End b.pt := grading b
-      let Δ : End b.pt := b.fst ≫ (xPlus ≫ xMinus) ≫ b.inl + b.snd ≫ (xMinus ≫ xPlus) ≫ b.inr
+      let D : End b.pt := End.of (oddDirac b xPlus xMinus)
+      let γ : End b.pt := End.of (grading b)
+      let Δ : End b.pt := End.of (b.fst ≫ (xPlus ≫ xMinus) ≫ b.inl + b.snd ≫ (xMinus ≫ xPlus) ≫ b.inr)
       γ * γ = 1 ∧ D * γ + γ * D = 0 ∧ D * D = Δ ∧
       ∀ m : End b.pt, m * D = D * m → m * γ = γ * m →
         (D + m * γ) * (D + m * γ) = Δ + m * m ∧
@@ -195,11 +197,12 @@ theorem dirac_propagator :
   refine ⟨fun D m G h h1 h2 => propagator_two_sided h ⟨_, G, h1, h2⟩ rfl,
     fun D γ m => odd_mass_propagator D γ m, ?_⟩
   intro C _ _ V₀ V₁ b htot xPlus xMinus D γ Δ
-  have hγ : γ * γ = 1 := grading_sq b htot
+  have hγ : γ * γ = 1 := End.ext (grading_sq b htot)
   have hodd : D * γ + γ * D = 0 := by
+    apply End.ext
     change grading b ≫ oddDirac b xPlus xMinus + oddDirac b xPlus xMinus ≫ grading b = 0
     rw [add_comm]; exact oddDirac_anticomm_grading b xPlus xMinus
-  have hD : D * D = Δ := oddDirac_sq b xPlus xMinus
+  have hD : D * D = Δ := End.ext (oddDirac_sq b xPlus xMinus)
   refine ⟨hγ, hodd, hD, fun m h1 h2 => ?_⟩
   rw [← hD]
   exact odd_mass_propagator D γ m hγ hodd h1 h2

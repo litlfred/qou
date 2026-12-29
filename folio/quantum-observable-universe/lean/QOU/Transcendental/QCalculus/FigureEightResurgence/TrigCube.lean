@@ -33,6 +33,7 @@ theorem trig_cube (u : ℝ) : |Real.cos u - 1 + u ^ 2 / 2| ≤ |u| ^ 3 ∧ |u - 
       rw [this]
       refine (abs_sub _ _).trans ?_
       rw [abs_div, abs_pow, abs_of_pos (by norm_num : (0 : ℝ) < 6)]
+      have p5 : |u| ^ 5 ≤ |u| ^ 3 := pow_le_pow_of_le_one a0 h (by norm_num)
       linarith
   · have p1 : |u| ≤ |u| ^ 3 := le_self_pow₀ h (by norm_num)
     have p2 : |u| ^ 2 ≤ |u| ^ 3 := pow_le_pow_right₀ h (by norm_num)

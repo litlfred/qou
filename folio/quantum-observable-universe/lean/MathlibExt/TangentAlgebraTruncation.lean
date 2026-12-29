@@ -2,9 +2,12 @@
 Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import Mathlib.Algebra.TrivSqZeroExt
+import Mathlib.Algebra.TrivSqZeroExt.Basic
 import MathlibExt.JetModuleSplitting
 import MathlibExt.TangentHopfAlgebra
+
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The degree-one truncation of the tangent algebra is the first jet module
@@ -41,7 +44,7 @@ def degGeTwo : Ideal (SymmetricAlgebra A M) :=
 
 variable {A M}
 
-@[simp] lemma algebraMapInv_ι (x : M) : algebraMapInv (ι A M x) = (0 : A) := by
+lemma algebraMapInv_ι_eq_zero (x : M) : algebraMapInv (ι A M x) = (0 : A) := by
   simp [algebraMapInv]
 
 @[simp] lemma algebraMapInv_algebraMap (a : A) :
@@ -53,7 +56,7 @@ lemma sub_algebraMap_mem_span (x : SymmetricAlgebra A M) :
     x - algebraMap A _ (algebraMapInv x) ∈ Ideal.span (Set.range (ι A M)) := by
   induction x using SymmetricAlgebra.induction with
   | algebraMap a => simp
-  | ι m => simpa using Ideal.subset_span (Set.mem_range_self (f := ι A M) m)
+  | ι m => simpa [algebraMapInv_ι_eq_zero] using Ideal.subset_span (Set.mem_range_self (f := ι A M) m)
   | add x y hx hy =>
     convert add_mem hx hy using 1
     simp only [map_add]; ring
@@ -92,7 +95,7 @@ noncomputable def toTriv : SymmetricAlgebra A M →ₐ[A] TrivSqZeroExt A M :=
 lemma fst_toTriv (x : SymmetricAlgebra A M) : (toTriv A M x).fst = algebraMapInv x := by
   have h : (TrivSqZeroExt.fstHom A A M).comp (toTriv A M) = algebraMapInv := by
     refine algHom_ext (LinearMap.ext fun m => ?_)
-    simp [toTriv]
+    simp [toTriv, algebraMapInv_ι_eq_zero]
   exact DFunLike.congr_fun h x
 
 lemma toTriv_eq_zero_of_mem {x : SymmetricAlgebra A M} (hx : x ∈ degGeTwo A M) :

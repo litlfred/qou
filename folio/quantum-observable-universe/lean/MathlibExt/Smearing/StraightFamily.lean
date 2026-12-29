@@ -39,7 +39,7 @@ def Straight.family (s : Straight Γ Y) (p : C(Y, M)) (hp : ∀ (h : Γ) y, p (h
     Family Γ (singular M) where
   T n := Orb.lift (fun γ => p.comp (s.S n fun i => γ i • x₀)) fun h γ => ContinuousMap.ext fun t => by
     have e : (fun i => (h • γ) i • x₀) = h • fun i => γ i • x₀ :=
-      funext fun i => MulAction.mul_smul h (γ i) x₀
+      funext fun i => mul_smul h (γ i) x₀
     show p (s.S n (fun i => (h • γ) i • x₀) t) = p (s.S n (fun i => γ i • x₀) t)
     rw [e, s.smul, hp]
   act_fv n i x := by

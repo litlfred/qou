@@ -77,7 +77,7 @@ theorem sq_eq_of_eigen [NoZeroSMulDivisors R M] {β : A} {a b : R} (hq : β ^ 2 
     rw [add_smul, smul_assoc, hev, smul_smul, algebraMap_smul, add_smul]
   rw [hq, hR] at hL
   have h0 : (lam ^ 2 - (a * lam + b)) • v = 0 := by rw [sub_smul, hL, sub_self]
-  exact (sub_eq_zero.mp ((smul_eq_zero.mp h0).resolve_right hv))
+  exact (sub_eq_zero.mp ((eq_zero_or_eq_zero_of_smul_eq_zero h0).resolve_right hv))
 
 end Eigen
 

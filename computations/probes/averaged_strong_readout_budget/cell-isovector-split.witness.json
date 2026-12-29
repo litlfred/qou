@@ -1,4 +1,5 @@
 {
+ "scriptFile": "cell_isovector_split_probe.py",
  "schema": "cell-isovector-split-probe/v1",
  "preregistration": "computations/probes/averaged_strong_readout_budget/PREREGISTRATION.md (Addendum 12)",
  "q0Anchor": "proton",

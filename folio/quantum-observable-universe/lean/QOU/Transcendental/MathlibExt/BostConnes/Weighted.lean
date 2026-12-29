@@ -25,7 +25,7 @@ variable {X : Type*} {H : Type*} [Ring H] [StarRing H] [Algebra ℚ H]
 abbrev L2 (X : Type*) : Type _ := lp (fun _ : X => ℂ) 2
 
 /-- The unit vector at `x`. -/
-noncomputable def pt (x : X) : L2 X := ⟨Set.indicator {x} fun _ => 1, memℓp_gen (summable_of_finite_support
+noncomputable def pt (x : X) : L2 X := ⟨Set.indicator {x} fun _ => 1, memℓp_gen (summable_of_hasFiniteSupport
   ((Set.finite_singleton x).subset fun y hy => by
     by_contra h
     refine hy ?_

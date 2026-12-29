@@ -40,7 +40,7 @@ section through every point, over the fixed neighbourhood `N (p e)`, is a coveri
 `N` is symmetric and `N x ∩ N y` is preconnected. If in addition `X` is simply connected and
 `E` is connected, `p` is a bijection. -/
 theorem bijective_of_uniform_sections {E X : Type*} [TopologicalSpace E] [TopologicalSpace X]
-    [SimplyConnectedSpace X] [LocPathConnectedSpace X] [PreconnectedSpace E] [Nonempty E]
+    [SimplyConnectedSpace X] [LocallyPathConnectedSpace X] [PreconnectedSpace E] [Nonempty E]
     {p : E → X} (hp : IsLocalHomeomorph p) (hsep : IsSeparatedMap p)
     (N : X → Set X) (hNo : ∀ x, IsOpen (N x)) (hNx : ∀ x, x ∈ N x)
     (hNsymm : ∀ x y, y ∈ N x → x ∈ N y) (hNconn : ∀ x y, IsPreconnected (N x ∩ N y))

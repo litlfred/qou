@@ -3,6 +3,7 @@ import MathlibExt.BringResidueForm.Words
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # The residue form of Bring's curve, as algebra

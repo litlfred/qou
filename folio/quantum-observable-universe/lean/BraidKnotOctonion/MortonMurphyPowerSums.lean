@@ -6,6 +6,9 @@ import MathlibExt.MurphyPowerSumAlgebra
 import BraidKnotOctonion.SkeinDatum
 import HeckeTemperleyLieb.HeckeInclusion
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -205,30 +208,32 @@ variable {C : Type w} [Category.{v} C] [Preadditive C] [Linear R C]
 
 /-- left whiskering as an algebra map -/
 def wl (E P : C) : End P →ₐ[R] End (E ⊗ P) where
-  toFun f := E ◁ f
-  map_one' := MonoidalCategory.whiskerLeft_id _ _
-  map_mul' f g := by simp [End.mul_def]
-  map_zero' := MonoidalPreadditive.whiskerLeft_zero
-  map_add' _ _ := MonoidalPreadditive.whiskerLeft_add _ _
+  toFun f := End.of (E ◁ f.asHom)
+  map_one' := End.ext (MonoidalCategory.whiskerLeft_id _ _)
+  map_mul' f g := End.ext (MonoidalCategory.whiskerLeft_comp _ _ _)
+  map_zero' := End.ext MonoidalPreadditive.whiskerLeft_zero
+  map_add' _ _ := End.ext (MonoidalPreadditive.whiskerLeft_add _ _)
   commutes' r := by
     simp only [Algebra.algebraMap_eq_smul_one]
-    exact (MonoidalLinear.whiskerLeft_smul _ _ _).trans (by simp [End.one_def])
+    exact End.ext ((MonoidalLinear.whiskerLeft_smul _ _ _).trans
+      (congrArg (r • ·) (MonoidalCategory.whiskerLeft_id _ _)))
 
-theorem wl_apply (E P : C) (f : End P) : wl (R := R) E P f = E ◁ f := rfl
+theorem wl_apply (E P : C) (f : End P) : wl (R := R) E P f = End.of (E ◁ f.asHom) := rfl
 
 /-- adding a strand on the left, `tpow E n → tpow E (n + 1)` -/
 def sh (E : C) (n : ℕ) : End (tpow E n) →ₐ[R] End (tpow E (n + 1)) := wl E (tpow E n)
 
 /-- right whiskering as an algebra map -/
 def wr (P E : C) : End P →ₐ[R] End (P ⊗ E) where
-  toFun f := f ▷ E
-  map_one' := MonoidalCategory.id_whiskerRight _ _
-  map_mul' f g := by simp [End.mul_def]
-  map_zero' := MonoidalPreadditive.zero_whiskerRight
-  map_add' _ _ := MonoidalPreadditive.add_whiskerRight _ _
+  toFun f := End.of (f.asHom ▷ E)
+  map_one' := End.ext (MonoidalCategory.id_whiskerRight _ _)
+  map_mul' f g := End.ext (MonoidalCategory.comp_whiskerRight _ _ _)
+  map_zero' := End.ext MonoidalPreadditive.zero_whiskerRight
+  map_add' _ _ := End.ext (MonoidalPreadditive.add_whiskerRight _ _)
   commutes' r := by
     simp only [Algebra.algebraMap_eq_smul_one]
-    exact (MonoidalLinear.smul_whiskerRight _ _ _).trans (by simp [End.one_def])
+    exact End.ext ((MonoidalLinear.smul_whiskerRight _ _ _).trans
+      (congrArg (r • ·) (MonoidalCategory.id_whiskerRight _ _)))
 
 /-- **The Homfly skein relation** for the braiding of `E` with itself, `u = s⁻¹`. -/
 structure Skein (s u : R) (E : C) : Prop where
@@ -251,7 +256,8 @@ def Skein.crossing (h : Skein s u E) : HeckeCrossing s u E where
   braid := braid_braiding E
 
 /-- positive crossings, in the endomorphism ring -/
-def Skein.pos (h : Skein s u E) (n : ℕ) (i : Fin n) : End (tpow E (n + 1)) := h.crossing.gen n i
+def Skein.pos (h : Skein s u E) (n : ℕ) (i : Fin n) : End (tpow E (n + 1)) :=
+  End.of (h.crossing.gen n i)
 
 /-- negative crossings -/
 def Skein.neg (h : Skein s u E) (n : ℕ) : ℕ → End (tpow E (n + 1)) := negOf s u n (h.pos n)
@@ -267,16 +273,16 @@ theorem Skein.pos_sq (h : Skein s u E) (n : ℕ) (i : Fin n) :
   have q := h.crossing.gen_quad n i
   unfold IsHeckeQuad at q
   rw [h.su, one_smul] at q
-  exact q
+  exact End.ext q
 
 theorem Skein.pos_braid (h : Skein s u E) (n : ℕ) (i : Fin n) (hi : (i : ℕ) + 1 < n) :
     h.pos n i * h.pos n ⟨(i : ℕ) + 1, hi⟩ * h.pos n i =
       h.pos n ⟨(i : ℕ) + 1, hi⟩ * h.pos n i * h.pos n ⟨(i : ℕ) + 1, hi⟩ :=
-  h.crossing.gen_braid n i hi
+  End.ext (h.crossing.gen_braid n i hi)
 
 theorem Skein.pos_comm (h : Skein s u E) (n : ℕ) (i j : Fin n) (hij : (j : ℕ) + 2 ≤ (i : ℕ)) :
     h.pos n i * h.pos n j = h.pos n j * h.pos n i :=
-  h.crossing.gen_comm n i j hij
+  End.ext (h.crossing.gen_comm n i j hij)
 
 theorem Skein.isNeg (h : Skein s u E) (n : ℕ) : Neg s u n (h.neg n) :=
   .of h.su n (h.pos n) (h.pos_sq n) (h.pos_braid n) (h.pos_comm n)
@@ -289,9 +295,11 @@ theorem Skein.neg_succ (h : Skein s u E) (n i : ℕ) :
   · rw [h.neg_of_not_lt hi, h.neg_of_not_lt (by omega), map_zero]
 
 theorem Skein.neg_zero (h : Skein s u E) (n : ℕ) :
-    h.neg (n + 1) 0 = (α_ E E (tpow E n)).inv ≫ (β_ E E).inv ▷ tpow E n ≫ (α_ E E _).hom := by
+    h.neg (n + 1) 0 =
+      End.of ((α_ E E (tpow E n)).inv ≫ (β_ E E).inv ▷ tpow E n ≫ (α_ E E _).hom) := by
   have e : (β_ E E).hom = (β_ E E).inv + (s - u) • 𝟙 (E ⊗ E) := by rw [← h.rel]; abel
   rw [h.neg_of_lt (Nat.succ_pos n), sub_eq_iff_eq_add]
+  refine End.ext ?_
   change (α_ E E (tpow E n)).inv ≫ (β_ E E).hom ▷ tpow E n ≫ (α_ E E _).hom = _ + (s - u) • 𝟙 _
   rw [e, MonoidalPreadditive.add_whiskerRight, MonoidalLinear.smul_whiskerRight,
     Preadditive.add_comp, Preadditive.comp_add, Linear.smul_comp, Linear.comp_smul,
@@ -306,11 +314,12 @@ theorem Vee_map {A B : Type*} [Ring A] [Ring B] (f : A →+* B) (g : ℕ → A) 
 
 /-- The first strand passes once, negatively, around the other `n`. -/
 def loopInv (E : C) (n : ℕ) : End (tpow E (n + 1)) :=
-  (β_ (tpow E n) E).inv ≫ (β_ E (tpow E n)).inv
+  End.of ((β_ (tpow E n) E).inv ≫ (β_ E (tpow E n)).inv)
 
 theorem loopInv_succ (h : Skein s u E) (n : ℕ) : loopInv E (n + 1) =
     h.neg (n + 1) 0 * sh (R := R) E (n + 1) (loopInv E n) * h.neg (n + 1) 0 := by
-  rw [h.neg_zero, End.mul_def, End.mul_def]
+  rw [h.neg_zero]
+  refine End.ext ?_
   change (β_ (E ⊗ tpow E n) E).inv ≫ (β_ E (E ⊗ tpow E n)).inv = _
   rw [braiding_tensor_left_inv, braiding_tensor_right_inv]
   change _ = ((α_ E E (tpow E n)).inv ≫ (β_ E E).inv ▷ tpow E n ≫ (α_ E E _).hom) ≫
@@ -323,6 +332,7 @@ theorem Skein.inv_monodromy (h : Skein s u E) (n : ℕ) :
   induction n with
   | zero =>
     simp only [Vee, smul_zero, sub_zero]
+    refine End.ext ?_
     change (β_ (𝟙_ C) E).inv ≫ (β_ E (𝟙_ C)).inv = 𝟙 (E ⊗ 𝟙_ C)
     rw [← cancel_epi (β_ (𝟙_ C) E).hom, Iso.hom_inv_id_assoc, Category.comp_id,
       ← cancel_mono (β_ E (𝟙_ C)).hom, Iso.inv_hom_id, braiding_tensorUnit_left,
@@ -379,7 +389,7 @@ theorem act_mul (h : Skein s u E) (n : ℕ) (y : End (tpow E (n + 1)))
     change h.pos n ⟨i, i.2⟩ * y = _
     rw [pos_eq, add_mul, hy i i.2, rowChar, Hecke.lift_σ, smul_mul_assoc, one_mul]
     module
-  | algebraMap r => simp [Algebra.algebraMap_eq_smul_one]
+  | algebraMap r => rw [AlgHom.commutes, AlgHom.commutes, Algebra.smul_def]; rfl
   | add x y _ _ hx hy => rw [map_add, map_add, add_mul, hx, hy, add_smul]
   | mul x y _ _ hx hy =>
     rw [map_mul, map_mul, mul_assoc, hy, mul_smul_comm, hx, smul_smul, mul_comm]
@@ -461,41 +471,45 @@ theorem Lam_smul (X E : C) {Y : C} (r : R) (w : E ⊗ Y ⟶ E ⊗ Y) :
 
 /-- `Lam` as a linear map -/
 noncomputable def LamL (X E : C) (n : ℕ) : End (tpow E (n + 1)) →ₗ[R] End (X ⊗ E) where
-  toFun w := Lam X E (Y := tpow E n) w
-  map_add' w w' := Lam_add X E (Y := tpow E n) w w'
-  map_smul' r w := Lam_smul X E (Y := tpow E n) r w
+  toFun w := End.of (Lam X E (Y := tpow E n) w.asHom)
+  map_add' w w' := End.ext (Lam_add X E (Y := tpow E n) w.asHom w'.asHom)
+  map_smul' r w := End.ext (Lam_smul X E (Y := tpow E n) r w.asHom)
 
 /-- `ψ_X(g)`: the closure of `g` passes once around `X`. -/
-noncomputable def psiE (X : C) {n : ℕ} (g : End (tpow E n)) : End X := psi X (Y := tpow E n) g
+noncomputable def psiE (X : C) {n : ℕ} (g : End (tpow E n)) : End X :=
+  End.of (psi X (Y := tpow E n) g.asHom)
 
 theorem LamL_comm (X E : C) (n : ℕ) (g : End (tpow E n)) (w : End (tpow E (n + 1))) :
     LamL (R := R) X E n (sh (R := R) E n g * w) = LamL (R := R) X E n (w * sh (R := R) E n g) :=
-  Lam_comm X E w g
+  End.ext (Lam_comm X E w.asHom g.asHom)
 
 theorem LamL_sh (X E : C) (n : ℕ) (g : End (tpow E n)) :
-    LamL (R := R) X E n (sh (R := R) E n g) = psiE (X ⊗ E) g := Lam_whiskerLeft X E g
+    LamL (R := R) X E n (sh (R := R) E n g) = psiE (X ⊗ E) g :=
+  End.ext (Lam_whiskerLeft X E g.asHom)
 
 theorem LamL_loopInv (X E : C) (n : ℕ) (g : End (tpow E n)) :
     LamL (R := R) X E n (loopInv E n * sh (R := R) E n g) = wr (R := R) X E (psiE X g) :=
-  Lam_inv_monodromy X E g
+  End.ext (Lam_inv_monodromy X E g.asHom)
 
 /-- The strand `E` passes once around `X`. -/
-def loop (X E : C) : End (X ⊗ E) := (β_ X E).hom ≫ (β_ E X).hom
+def loop (X E : C) : End (X ⊗ E) := End.of ((β_ X E).hom ≫ (β_ E X).hom)
 
 theorem LamL_kink (h : Skein s u E) {vi : R} (ht : twist E = vi • 𝟙 E) (X : C) (n : ℕ)
     (w : End (tpow E (n + 1))) :
     LamL (R := R) X E (n + 1) (h.neg (n + 1) 0 * sh (R := R) E (n + 1) w) =
       vi • (LamL (R := R) X E n w * loop X E) := by
-  have := Lam_kink X E (Y := tpow E n) w
+  have := Lam_kink X E (Y := tpow E n) w.asHom
   rw [ht, MonoidalLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul, whiskerLeft_id,
     Category.id_comp] at this
   rw [h.neg_zero]
-  exact this
+  exact End.ext this
 
 theorem psiE_central (X : C) {n : ℕ} (g : End (tpow E n)) (f : End X) :
-    f * psiE X g = psiE X g * f := psi_naturality f g
+    f * psiE X g = psiE X g * f :=
+  End.ext (psi_naturality f.asHom g.asHom)
 
 theorem psiE_one (X : C) : psiE (E := E) (n := 0) X 1 = 1 := by
+  refine End.ext ?_
   change ptrR (((β_ X (𝟙_ C)).hom ≫ (β_ (𝟙_ C) X).hom) ≫ X ◁ 𝟙 (𝟙_ C)) = 𝟙 X
   rw [whiskerLeft_id, Category.comp_id]
   exact openHopf_unit X
@@ -577,31 +591,32 @@ def strands (E : C) : ℕ → C
 /-- **The operators `T(j)`**: strand `j` passes once around the strands before it. -/
 def murphy (E : C) : ∀ n, Fin n → End (strands E n)
   | 0 => fun j => j.elim0
-  | n + 1 => Fin.lastCases (loop (strands E n) E) fun j => murphy E n j ▷ E
+  | n + 1 => Fin.lastCases (loop (strands E n) E) fun j => End.of ((murphy E n j).asHom ▷ E)
 
 theorem murphy_castSucc (E : C) (n : ℕ) (j : Fin n) :
-    murphy E (n + 1) j.castSucc = murphy E n j ▷ E := by
+    murphy E (n + 1) j.castSucc = End.of ((murphy E n j).asHom ▷ E) := by
   exact Fin.lastCases_castSucc (motive := fun _ => End (strands E (n + 1)))
-    (last := loop (strands E n) E) (cast := fun j => murphy E n j ▷ E) j
+    (last := loop (strands E n) E) (cast := fun j => End.of ((murphy E n j).asHom ▷ E)) j
 
 theorem murphy_last (E : C) (n : ℕ) :
     murphy E (n + 1) (Fin.last n) = loop (strands E n) E := by
   unfold murphy
   exact Fin.lastCases_last (motive := fun _ => End (strands E (n + 1)))
-    (last := loop (strands E n) E) (cast := fun j => murphy E n j ▷ E)
+    (last := loop (strands E n) E) (cast := fun j => End.of ((murphy E n j).asHom ▷ E))
 
 /-- `ψ_0(g)`: the closure of `g` beside `X`. -/
 noncomputable def beside (X : C) {n : ℕ} (g : End (tpow E n)) : End X :=
-  ptrR (Y := tpow E n) (X ◁ g)
+  End.of (ptrR (Y := tpow E n) (X ◁ g.asHom))
 
 theorem beside_succ (X : C) {n : ℕ} (g : End (tpow E n)) :
     beside (X ⊗ E) g = wr (R := R) X E (beside X g) :=
-  MathlibExt.RibbonTrace.beside_whiskerLeft X E (Y := tpow E n) g
+  End.ext (MathlibExt.RibbonTrace.beside_whiskerLeft X E (Y := tpow E n) g.asHom)
 
 theorem beside_unit {n : ℕ} (g : End (tpow E n)) :
     beside (𝟙_ C) g = psiE (𝟙_ C) g := by
-  change ptrR (Y := tpow E n) ((𝟙_ C) ◁ g) =
-    ptrR (((β_ (𝟙_ C) (tpow E n)).hom ≫ (β_ (tpow E n) (𝟙_ C)).hom) ≫ (𝟙_ C) ◁ g)
+  refine End.ext ?_
+  change ptrR (Y := tpow E n) ((𝟙_ C) ◁ g.asHom) =
+    ptrR (((β_ (𝟙_ C) (tpow E n)).hom ≫ (β_ (tpow E n) (𝟙_ C)).hom) ≫ (𝟙_ C) ◁ g.asHom)
   rw [braiding_tensorUnit_left, braiding_tensorUnit_right]
   simp
 
@@ -651,17 +666,19 @@ def joinIso (E : C) : ∀ a b m : ℕ, a + b = m → (tpow E a ⊗ tpow E b ≅ 
 /-- closed braids side by side: the product of the skein of the annulus -/
 def join {a b m : ℕ} (h : a + b = m) (f : End (tpow E a)) (g : End (tpow E b)) :
     End (tpow E m) :=
-  (joinIso E a b m h).inv ≫ (f ⊗ₘ g) ≫ (joinIso E a b m h).hom
+  End.of ((joinIso E a b m h).inv ≫ (f.asHom ⊗ₘ g.asHom) ≫ (joinIso E a b m h).hom)
 
 /-- `ψ_X` is multiplicative. -/
 theorem psiE_join (X : C) {a b m : ℕ} (h : a + b = m) (f : End (tpow E a)) (g : End (tpow E b)) :
     psiE X (join h f g) = psiE X f * psiE X g := by
+  refine End.ext ?_
   change psi X (Y := tpow E m) (_ ≫ (_ ≫ _)) = _
   rw [psi_trace, Category.assoc, Iso.hom_inv_id, Category.comp_id, psi_tensor]
   rfl
 
 theorem beside_join (X : C) {a b m : ℕ} (h : a + b = m) (f : End (tpow E a)) (g : End (tpow E b)) :
     beside X (join h f g) = beside X f * beside X g := by
+  refine End.ext ?_
   change ptrR (Y := tpow E m) (X ◁ (_ ≫ (_ ≫ _))) = _
   rw [MonoidalCategory.whiskerLeft_comp, ← ptrR_comp_comm, ← MonoidalCategory.whiskerLeft_comp,
     Category.assoc, Iso.hom_inv_id, Category.comp_id, MathlibExt.RibbonTrace.beside_tensor]
@@ -679,11 +696,13 @@ theorem psi_add (X : C) {Y : C} (f g : Y ⟶ Y) : psi X (f + g) = psi X f + psi 
 
 /-- `ψ_X` on `m`-strand braids -/
 noncomputable def psiHom (X : C) (n : ℕ) : End (tpow E n) →+ End X :=
-  AddMonoidHom.mk' (fun g => psiE X g) fun f g => psi_add X (Y := tpow E n) f g
+  AddMonoidHom.mk' (fun g => psiE X g) fun f g =>
+    End.ext (psi_add X (Y := tpow E n) f.asHom g.asHom)
 
 noncomputable def besideHom (X : C) (n : ℕ) : End (tpow E n) →+ End X :=
   AddMonoidHom.mk' (fun g => beside X g) fun f g => by
-    change ptrR (Y := tpow E n) (X ◁ (f + g)) = _
+    refine End.ext ?_
+    change ptrR (Y := tpow E n) (X ◁ (f.asHom + g.asHom)) = _
     rw [MonoidalPreadditive.whiskerLeft_add, ptrR_add]; rfl
 
 /-- A multiplicative family of additive maps sends `P_m` to the power sums of the `h_j`. -/

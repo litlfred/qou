@@ -1,4 +1,5 @@
 {
+ "scriptFile": "h3_block_enumeration.py",
  "checks": {
   "1.hecke.s0": {
    "pass": true,

@@ -21,6 +21,8 @@ set_option autoImplicit false
 
 namespace LieCohomology
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 universe u
 
 /-- A count, carried along an isomorphism that matches the two sets of maps. -/
@@ -41,6 +43,8 @@ theorem HasCount.congr_conj {R S : Type*} [CommRing R] [CommRing S] [Algebra R S
     fun d hd => ⟨_, (hA d).mpr hd, h₃ d⟩
 
 section Defs
+
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 variable (R : Type*) [CommRing R] [StarRing R] [TrivialStar R] (A : Type u) [Ring A] [StarRing A]
 variable [Algebra R A] [StarModule R A]

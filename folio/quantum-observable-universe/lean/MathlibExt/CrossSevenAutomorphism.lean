@@ -51,9 +51,6 @@ theorem det_adj7 (A : V7 R →ₗ[R] V7 R) : LinearMap.det (adj7 A) = LinearMap.
   ext i j
   change LinearMap.toMatrix' (adj7 A) i j = LinearMap.toMatrix' A j i
   rw [LinearMap.toMatrix'_apply, LinearMap.toMatrix'_apply]
-  have : ∀ k, (Pi.single k 1 : V7 R) = fun j' => if j' = k then 1 else 0 := fun k => by
-    funext l; simp [Pi.single_apply]
-  rw [← this j, ← this i]
   have h := dotProduct_single (A (Pi.single i 1)) 1 j
   rwa [mul_one] at h
 
@@ -72,8 +69,11 @@ theorem det_sylvester (n : R) (F : V7 R →ₗ[R] (Fin 3 → R)) (G : (Fin 3 →
     rw [map_sub, map_smul, LinearMap.toMatrix'_id]
   rw [e, e, LinearMap.toMatrix'_comp, LinearMap.toMatrix'_comp]
   convert h using 3
-  · ext i j; by_cases hij : i = j <;> simp [hij]
-  · congr 2; ext i j; by_cases hij : i = j <;> simp [hij]
+  all_goals first
+    | (ext i j; by_cases hij : i = j <;> simp [hij]; done)
+    | (congr 1; ext i j; by_cases hij : i = j <;> simp [hij]; done)
+    | (congr 2; ext i j; by_cases hij : i = j <;> simp [hij]; done)
+    | simp
 
 /-- The map `v ↦ u × v + (z · v) z`. -/
 def bump (u z : V7 R) : V7 R →ₗ[R] V7 R where

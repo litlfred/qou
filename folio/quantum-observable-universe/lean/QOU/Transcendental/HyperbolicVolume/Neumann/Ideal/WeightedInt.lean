@@ -49,7 +49,7 @@ theorem wint_props {κ : (Fin 3 → ℝ) → ℂ} (hm : AEStronglyMeasurable (re
   have hint : ∀ w : Fin 4 → H3 ⊕ Option ℂ, Integrable (fun y => (deg Hyperbolic.volForm (lift ∘ w) (liftH y) : ℂ) * relDensity κ y) H3.vol := fun w => by
     obtain ⟨_, _, J, -, -, hJ⟩ := mk (1 : Unit →* SL2)
     have h1 := (J.vol_cocycle Hyperbolic.nullPlanes).1 w
-    have h2 : Integrable (fun y => ((J.dg w y : ℝ) : ℂ) * relDensity κ y) H3.vol := (h1.ofReal.bdd_mul hm ⟨B, hB⟩).congr (Filter.Eventually.of_forall fun y => mul_comm _ _)
+    have h2 : Integrable (fun y => ((J.dg w y : ℝ) : ℂ) * relDensity κ y) H3.vol := (h1.ofReal.bdd_mul hm (Filter.Eventually.of_forall hB)).congr (Filter.Eventually.of_forall fun y => mul_comm _ _)
     refine h2.congr (Filter.Eventually.of_forall fun y => ?_)
     show ((J.dg w y : ℝ) : ℂ) * _ = _
     rw [hl, ← hJ, Complex.ofReal_intCast]; rfl

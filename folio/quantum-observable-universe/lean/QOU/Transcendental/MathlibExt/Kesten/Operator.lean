@@ -1,7 +1,7 @@
 import MathlibExt.WeightedGraph.Amenable
 import Mathlib.Analysis.Normed.Lp.lpSpace
 import Mathlib.Analysis.RCLike.Basic
-import Mathlib.Analysis.NormedSpace.OperatorNorm.NormedSpace
+import Mathlib.Analysis.Normed.Operator.NormedSpace
 
 /-!
 # A weighted graph as a bounded operator on `ℓ²`

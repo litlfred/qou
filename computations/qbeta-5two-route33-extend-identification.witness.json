@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qbeta_5two_route33_extend_identification_probe.py",
   "probe": "qbeta_5two_route33_extend_identification",
   "bean": "qou-rstq",
   "cross_ref": "qou-trns",

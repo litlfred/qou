@@ -51,7 +51,7 @@ theorem logDeriv_turnFrame {v : (Fin 3 → ℝ) → SL2C} {p : Fin 3 → ℝ} (h
       (∀ᶠ q in nhds p, v q i j = m q * ((Real.sqrt (nsq q))⁻¹ : ℝ)) → ∀ k, partialDeriv v p k i j =
         m p * (-(r * ((nsq p : ℝ) : ℂ)⁻¹) * p k) + r * T (Pi.single k 1) := fun i j m T hT he k => by
     have h1 := (hT.mul hd).congr_of_eventuallyEq he
-    rw [partialDeriv, h1.fderiv, ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply (c := m p),
+    rw [partialDeriv, h1.fderiv, ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
       ContinuousLinearMap.smul_apply (x := Pi.single k 1) (f := T), hdk, ← hr]
     rfl
   have k1 := key 0 0 _ _ ((hP 0).neg.add ((hP 1).mul_const Complex.I)) (h.mono fun q hq => hq.1)

@@ -155,7 +155,7 @@ theorem bijective_smul_point (x : X) : Function.Bijective fun r : k => r • poi
     by_contra hne
     exact inS_cst.1 ((mem_supported k _).1 h (Finsupp.mem_support_iff.2 (by
       change (r • single (cst 0 x) (1 : k)) (cst 0 x) ≠ 0
-      rwa [smul_apply, single_eq_same, smul_eq_mul, mul_one]))) rfl
+      rwa [Finsupp.smul_apply, single_eq_same, smul_eq_mul, mul_one]))) rfl
   · intro α
     have : α ∈ Submodule.span k {point k {x} x} := by
       obtain ⟨y, rfl⟩ := exists_eq_sum {x} α

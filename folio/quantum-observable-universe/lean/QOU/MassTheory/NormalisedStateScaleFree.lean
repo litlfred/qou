@@ -48,7 +48,7 @@ theorem matter_invariant_of_normalised [NoZeroSMulDivisors K (𝟙_ C ⟶ 𝟙_ 
   have hab : a * b = 1 := by
     rw [norm_rescale, hn] at hn'
     have h0 : (a * b - 1) • (𝟙 (𝟙_ C)) = 0 := by rw [sub_smul, hn', one_smul, sub_self]
-    rcases smul_eq_zero.mp h0 with h | h
+    rcases NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero h0 with h | h
     · exact sub_eq_zero.mp h
     · exact absurd h h1
   rw [matter_rescale, hab, one_smul]

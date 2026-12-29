@@ -32,5 +32,6 @@
   "producer": "computations/eightfold_way/flavour_level_four_probe.py",
   "q0Anchor": "independent",
   "q0AnchorReason": "exact Fraction and sympy rational arithmetic for level-four flavour fusion; no q0 evaluation",
-  "schema": "witness/v1"
+  "schema": "witness/v1",
+  "scriptFile": "flavour_level_four_probe.py"
 }

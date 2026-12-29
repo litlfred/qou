@@ -48,16 +48,16 @@ instance gradedMonoid : SetLike.GradedMonoid (weightSpace δ) where
 variable [DecidableEq ι]
 
 theorem coe_apply (x : ⨁ i, weightSpace δ i) (i : ι) :
-    δ (DirectSum.coeAddMonoidHom (weightSpace δ) x) i = x i := by
+    (δ (DirectSum.coeAddMonoidHom (weightSpace δ) x)).coeff i = x i := by
   induction x using DirectSum.induction_on with
   | zero => simp
   | of j y =>
-    rw [DirectSum.coeAddMonoidHom_of, (mem_weightSpace δ).1 y.2, single_apply]
+    rw [DirectSum.coeAddMonoidHom_of, (mem_weightSpace δ).1 y.2, coeff_single_apply]
     split_ifs with h
     · subst h; rw [DirectSum.of_eq_same]
     · rw [DirectSum.of_eq_of_ne _ _ _ (Ne.symm h)]; rfl
   | add x y hx hy =>
-    rw [map_add, map_add, Finsupp.add_apply, hx, hy, DirectSum.add_apply]; rfl
+    rw [map_add, map_add, coeff_add, Finsupp.add_apply, hx, hy, DirectSum.add_apply]; rfl
 
 /-- If homogeneous elements generate `A`, then `A` is the direct sum of the weight spaces. -/
 theorem isInternal {S : Set A} (hS : Algebra.adjoin R S = ⊤)

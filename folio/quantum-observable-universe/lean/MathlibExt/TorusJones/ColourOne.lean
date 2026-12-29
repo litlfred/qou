@@ -21,7 +21,7 @@ theorem Good.torusJones_one (h : Good s t) : torusJones s t 1 = 1 := by
   have e2 : exp₂ s t (1 : ℕ) (0 : ℕ) = 0 := by rw [exp₂]; push_cast; ring
   rw [sum_range_one, e1, e2, LaurentPolynomial.T_zero, Nat.cast_one] at h1
   refine mul_left_cancel₀ (fun h2 => ?_) (h1.trans (mul_one _).symm)
-  have h3 := Finsupp.single_left_injective (one_ne_zero (α := ℤ)) (sub_eq_zero.1 h2)
+  have h3 := AddMonoidAlgebra.single_left_injective (one_ne_zero (α := ℤ)) (sub_eq_zero.1 h2)
   exact one_ne_zero h3
 
 end MathlibExt.TorusJones
