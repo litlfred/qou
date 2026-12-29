@@ -19,7 +19,8 @@ Increasing experimental resolution is therefore modelled directly as a
 projective tower of counting rings
 $\cdots \to R_{N+1} \to R_N \to \cdots \to R_0$ equipped with
 monotonically narrowing rational brackets $[l_N, u_N]$
-([aether transcription into counting rings](#thm:ontological-transcription-counting-ring)).
+([aether transcription into counting rings](#thm:ontological-transcription-counting-ring);
+[disjoint brackets separate classes](#cor:accuracy-brackets-separate-classes)).
 Any separation between two processes or between a model quantity and a
 rational benchmark witnessed at a finite stage $M$ persists permanently
 at every finer stage $N \ge M$. This discipline applies uniformly to
