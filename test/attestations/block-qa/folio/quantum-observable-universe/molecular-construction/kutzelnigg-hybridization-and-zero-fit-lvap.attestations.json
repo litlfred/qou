@@ -24,6 +24,21 @@
         "reviewed_at": "2026-12-09T01:14:13.000Z",
         "reviewed_sha": "17512756514167e9821596b6258d2fde843b5e85",
         "notes": "Verified exact item-by-item equivalence between all 3 items of prop:kutzelnigg-hybridization-and-zero-fit-lvap / prf:kutzelnigg-hybridization-and-zero-fit-lvap and Stage-T2 theorems in QOU/PreTranscription/MolecularHybridizationAndBlochB3Jet.lean (0 sorry, 0 custom axioms, 0 R/C, 0 [Field], 0 Matrix/ModuleCat)."
+      },
+      {
+        "field_hash": {
+          "md": "4f45fcf04786",
+          "ts": "6aeaf97bfe6a",
+          "lean": "9e90c35c47de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank3",
+          "version": "v1"
+        },
+        "reviewed_tree": "b70acfa4d88dea2725640bb9ca65095812c75ece",
+        "evidence": "Item 3 now states the cleared cubic P_c and the non-existence of a common root over a strict ordered field, which is the Lean statement; marked trivial with a caveat."
       }
     ]
   }
