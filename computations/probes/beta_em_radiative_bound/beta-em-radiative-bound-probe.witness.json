@@ -1,0 +1,123 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-29T18:54:37.989369+00:00",
+  "commitSha": "6eed13818888a0f32492d75f417f87b6b63d7492",
+  "assertions": [
+    {
+      "name": "criteria_named_in_preregistration",
+      "computed": 3,
+      "expected": 3,
+      "passed": true,
+      "tolerance": 0,
+      "source": "beta_em_radiative_bound_probe"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 4,
+  "computation": "beta-em-radiative-bound-probe",
+  "scriptFile": "beta_em_radiative_bound_probe.py",
+  "scriptHash": "7b3d488b2eae",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "mpmath": "1.4.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/beta_em_radiative_bound/beta_em_radiative_bound_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/beta_em_radiative_bound/beta_em_radiative_bound_probe.py"
+  },
+  "description": "EXPLORATORY bound on EM and radiative corrections to free-neutron beta decay. Model values from inner-gamma-w-radiative-box-beta-probe; literature values size the pieces the corpus does not carry, comparison side only. Nothing wired.",
+  "auditOnly": "docs/audits/2026-12-29-beta-decay-em-radiative-corrections-inventory.md",
+  "parameters": {
+    "mp_dps": 50
+  },
+  "data": {
+    "bounds": {
+      "tau_n": {
+        "delta_R_V_replacement_shift_pct": {
+          "marciano_sirlin2006": "-0.0461390646932",
+          "seng_et_al2018": "-0.149539274118",
+          "ma_et_al2024_lattice": "-0.122246808355"
+        },
+        "delta_R_V_max_shift_pct": "0.149539274118",
+        "delta_R_V_literature_internal_spread_pct": "0.103555064917",
+        "missing_axial_radiative_piece": {
+          "sym3": {
+            "tau_row_s": "890.803505277",
+            "tau_row_rel_pct": "1.41205661169",
+            "band_low_1p4": {
+              "tau_shift_pct": "-1.77741174083",
+              "tau_s": "874.970259187",
+              "tau_rel_pct_vs_pdg": "-0.390453189147"
+            },
+            "band_high_2p6": {
+              "tau_shift_pct": "-3.6789745985",
+              "tau_s": "858.031070595",
+              "tau_rel_pct_vs_pdg": "-2.31886719087"
+            }
+          },
+          "shared_g": {
+            "tau_row_s": "874.20414258",
+            "tau_row_rel_pct": "-0.477670471315",
+            "band_low_1p4": {
+              "tau_shift_pct": "-1.79401817322",
+              "tau_s": "858.520761391",
+              "tau_rel_pct_vs_pdg": "-2.26311914947"
+            },
+            "band_high_2p6": {
+              "tau_shift_pct": "-3.70247946229",
+              "tau_s": "841.836913742",
+              "tau_rel_pct_vs_pdg": "-4.16246428251"
+            }
+          }
+        },
+        "atomic_convention_on_tau_pct": "0.00687684066219"
+      },
+      "q_beta": {
+        "Q_nuclear_MeV": "0.78233355931",
+        "atomic_H_convention_ppm": "17.3911664163",
+        "atomic_H_convention_sigma": "35.8044555868",
+        "recoil_endpoint_drop_keV": "0.751192530533",
+        "em_self_energy_band_MeV": [
+          "-0.58",
+          "-1.3"
+        ],
+        "em_self_energy_share_of_dm_np": [
+          "0.448453893732",
+          "1.00515527906"
+        ],
+        "em_self_energy_share_of_Q": [
+          "0.741371750065",
+          "1.66169530187"
+        ]
+      },
+      "v_ud": {
+        "implied_shift_pct_from_delta_R_choice": {
+          "marciano_sirlin2006": "-0.0230721939773",
+          "seng_et_al2018": "-0.0747976104717",
+          "ma_et_al2024_lattice": "-0.0611420959569"
+        },
+        "cayley_miss_pct": "0.55",
+        "delta_R_max_shift_pct": "0.0747976104717"
+      }
+    },
+    "preregistered_outcome": {
+      "1": true,
+      "2": true,
+      "3": true
+    }
+  }
+}
