@@ -8,7 +8,7 @@ priority: normal
 tags:
     - precision
 created_at: 2026-12-26T21:30:00Z
-updated_at: 2026-12-26T21:30:00Z
+updated_at: 2026-12-29T09:50:31Z
 parent: qou-5vkl
 ---
 
@@ -37,3 +37,6 @@ Branch: claude/lp-cost-mpf-2026-12-26 (thread "Prove the Wulff stiffness limit")
 - Remaining (float64 shared core `nucleus_sdp_assembly.cost_gram_from_arrays`, ~67 scripts; and
   all_nuclides' float `hm` NF path; clarabel_lp_crosscheck is a deliberate float64 cross-check):
   all_nuclides_sdp_admissibility, deuteron_real_sdp, nucleus_real_sdp, clarabel_lp_crosscheck.
+
+## 2026-12-29 09:55Z takeover (thread "Drain stability beans, slice 3 of 5")
+Branch claude/lp-cost-mpf-2026-12-26 (PR #20255) had no commit since 2026-12-26 23:20 (tip 11cfc97374f) and was in conflict with main. Taken over per the stalled-claim rule, continuing from that tip with no force-push. Merged main (10 audit witnesses take main's version; a-K-via-lp-dual-full regenerated with QOU_LP_REJECT_FLOAT64=1, no rejection). Next: the remaining callers of cost_gram_from_arrays.
