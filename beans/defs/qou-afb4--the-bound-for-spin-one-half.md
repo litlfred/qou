@@ -27,3 +27,7 @@ Owner tap 2026-12-29 21:32Z: "Add spin 1/2 to it". Pushed to PR 21611 (head cb5b
 
 ## 2026-12-29, one-loop ceiling (PR https://github.com/litlfred/qou/pull/21618)
 Proved by hand for a very heavy Wilson strand (m >= 20921 in four dimensions, crude) in every volume, t g <= 1/2. Open for a light strand: no counterexample in 35 box/mass pairs at four couplings, nor in 40 larger pairs at first order. Obstruction: long loops carry both signs.
+
+## 2026-12-29 (afb4 thread, A₄*)
+
+PR 21623 (stacked on 21611). One-loop spin-1/2 C at q0 on A₄*, Wilson r=1, equal physical gap: 0.443 (spinless 0.1009; grid 96). Walk-by-walk sizes ceiling diverges at q0 (corner row sum 6.6118 > δ_f = 5.17; Lean SpinorLoopCeiling.lean), finite only for q ≥ 2.66. Lower side: BFS 1979 Thm 2.3 on hypercubic RP lattices; open on A₄*. Still open: finite spin-1/2 ceiling on A₄* (group walks by phase / centred gauge); RP of the projector hop on A₄*; is dressed_ceiling (PR 21622) near one loop for spin 1/2. Keep open.
