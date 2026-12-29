@@ -715,3 +715,15 @@ File: [folio/quantum-observable-universe/appendix-surreals/analytic-obstructions
 4. Reference note: "proves set-theoretic obstructions ruling out a translation-invariant integration operator on the full ring" becomes "proves set-theoretic obstructions to naturally extending many larger families of functions, and gives no integral on the full ring".
 
 Reason: CEF prove an obstruction to natural extensions, not the non-existence of every translation-invariant measure.
+
+## Added to batch 3: Q136 (found by the batch 2 re-check)
+
+File: [klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes.md](https://github.com/litlfred/qou/blob/15347d52bfb/folio/quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes.md), its `-scope.md`, and the docstrings of `QOU/EightfoldWay/KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.lean` (comments only; no Lean statement or name changes).
+
+Two curve labels are wrong (checked with PARI `ellglobalred` and `ellap`):
+
+- The curve called $E_{50b}$, $[0,2,0,1,2]$ ($\Delta = -1600$, $j = -64/25$), has conductor **320**, not 50.
+- The curve called $E_{50a,3}$, $[1,1,1,-3,1]$ ($j = -121945/32$), has conductor 50 but is **not** isogenous to 50a1 over ℚ: its $a_p$ are those of 50a1 multiplied by $(p/5)$, so it is the quadratic twist of 50a1 by ℚ(√5), in class 50b.
+- Over ℚ, Braden–Disney-Hogg (Prop. 4.5) give Jac(Bring) ~ (50a)⁴, so the Lean docstring's Jac(Σ₄) ~ E_{50a}³ × E_{50b} is wrong over ℚ.
+
+Draft: rename the three curves $E_{50a}$, $E_{320}$, $E_{50b}$ with their conductors stated; the item heading becomes "Klein's elliptic quotient and three curves related to Bring's"; the scope note's $j(E_{\mathrm{Bring}}) \in \{\dots\}$ becomes "$j(E_{\mathrm{Bring}}) = -\tfrac{25}{2}$; the other two curves have $j = -\tfrac{64}{25}$ and $-\tfrac{121945}{32}$"; Lean docstrings say the same. Every computed $c_4$, $\Delta$, $j$ stays as it is (all correct).
