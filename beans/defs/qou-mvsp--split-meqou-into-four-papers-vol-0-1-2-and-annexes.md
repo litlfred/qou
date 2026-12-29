@@ -20,7 +20,7 @@ Thread: https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg
 ## Decided
 
 - 2026-12-29 20:44:56Z, owner card tap (cmsg_011bkBLBMGfXd4kzKFRJBWKu9ynzPGSQUevDDExHtw1GEy), verbatim option *"Open Vol 0 with it"*: volumes renumber I to 0, II to 1, III to 2; introduction and author's note open Vol 0; Vol 1 and Vol 2 each get a one-page intro. To be added as a dated row in docs/coordination/owner-rulings.md in the first PR.
-- Open: four real paper folders vs one folder with four builds (card cmsg_011bkBLBMGfXd4kzKFRJBWKuEsppQ2apbYikb8fJ32sk3S).
+- 2026-12-29 20:45:03Z, owner card tap (cmsg_011bkBLBMGfXd4kzKFRJBWKuEsppQ2apbYikb8fJ32sk3S), verbatim option *"Four real paper folders"*: each of Vol 0, Vol 1, Vol 2 and Annexes becomes its own paper directory under folio/, with cross-paper references in `paper-dir:label` form; the Lean library stays one package.
 
 ## Measured on main a4f39431c4 (2026-12-29)
 
@@ -30,7 +30,7 @@ Thread: https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg
 
 ## Steps (one PR each, owner sees each before merge)
 
-- [ ] Owner decisions: numbering mapping and where the front matter goes; real paper directories or one source tree (card in thread)
+- [x] Owner decisions: numbering mapping and front matter; real paper directories
 - [ ] Wait for the in-flight chapter moves (qou-v5c1, qou-es2v) and the notation PR (qou-estr)
 - [ ] Detangle: clear the 143 forward edges and the 23 edges into the comparison volume (`check-meqou-volumes.ts --strict` green)
 - [ ] Renumber meqou-volumes.ts to 0, 1, 2 + Annexes
