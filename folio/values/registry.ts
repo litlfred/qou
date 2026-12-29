@@ -3399,7 +3399,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     }),
     cab_exch_ft_ag_rc_rel_pct: Object.freeze({
       name: "cab_exch_ft_ag_rc_rel_pct",
-      description: "Relative residual (%) of Ft^AG against Hardy & Towner 2020 Ft = 3072.27(72) s.",
+      description: "Relative residual (%) of Ft^AG against Hardy & Towner 2020 Ft = 3072.24(1.85) s.",
       symbol: "\\delta\\mathcal{F}t^{\\mathrm{AG}}(\\%)",
       witnessFile: "computations/probes/cabibbo-flavor-breaking-and-exchange-moment-probe.witness.json",
       witnessPath: "data.cabibbo_su3_flavor_breaking.downstream_superallowed_Ft_and_tau_n.Ft_ademollo_gatto_with_inner_RC_rel_pct",
@@ -3581,10 +3581,10 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     }),
     ew_tri_vud_rel_pct: Object.freeze({
       name: "ew_tri_vud_rel_pct",
-      description: "Relative residual (%) of |V_ud^*(q_0)| against PDG 2024.",
+      description: "Relative residual (%) of |V_ud^*(q_0)| against Hardy--Towner 2020.",
       symbol: "\\delta |V_{ud}^\\star|(\\%)",
       witnessFile: "computations/standard_model/electroweak-unitarity-triangle.witness.json",
-      witnessPath: "data.skew_cayley_3x3_ckm_unitarity.V_ud_star_rel_pct_vs_pdg2024",
+      witnessPath: "data.skew_cayley_3x3_ckm_unitarity.V_ud_star_rel_pct_vs_hardy_towner2020",
       defaultPrecision: 3,
       units: null,
     }),
@@ -3689,7 +3689,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     }),
     ew_tri_ft_star_rel_pct: Object.freeze({
       name: "ew_tri_ft_star_rel_pct",
-      description: "Relative residual (%) of Ft^*(q_0) against Hardy & Towner 2020 Ft = 3072.27(72) s.",
+      description: "Relative residual (%) of Ft^*(q_0) against Hardy & Towner 2020 Ft = 3072.24(1.85) s.",
       symbol: "\\delta\\mathcal{F}t^\\star(\\%)",
       witnessFile: "computations/standard_model/electroweak-unitarity-triangle.witness.json",
       witnessPath: "data.correlated_ft_and_tau_n_evaluation.superallowed_Ft_comparison.skew_cayley_3x3_star.rel_pct",

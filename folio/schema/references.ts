@@ -353,8 +353,8 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Nguyen–Tran 2021 — strong AJ conjecture proved for the figure-eight ──
   { id: "nguyen-tran-2021" },
 
-  // ── Koelink–Stokman 2003 — Askey-Wilson functions & quantum groups ──
-  { id: "koelink-stokman-2003" },
+  // ── Stokman 2005 — Askey-Wilson functions & quantum groups ──
+  { id: "stokman2005" },
 
   // ── Avrin 2012 — knots-on-a-torus elementary-particle model ──
   { id: "avrin-2012" },
@@ -1359,13 +1359,6 @@ const ORDER: Array<FileSlot | Reference> = [
   // delta-q-decoration.lean — re-key those sites from wenzl1988
   // → wenzl1988b.
   { id: "wenzl1988b" },
-
-  // ── Wenzl 1988c — added 2026-05-30 per Copilot DOI-mismatch audit.
-  // hoefsmit-binding-amplitude.lean, frobenius-lepton-meson-bridge.lean,
-  // pion-half-figure-eight.lean, c-equals-bar-iff-all-1dim.lean all cite
-  // DOI 10.1007/BF01388470 — distinct from wenzl1988 (BF01404457) and
-  // wenzl1988b (BF01393839). Keyed wenzl1988c until title/venue confirmed.
-  { id: "wenzl1988c" },
 
   // ── Neumann-Zagier 1985 (volumes of hyperbolic 3-manifolds) ───
   { id: "neumann-zagier1985" },

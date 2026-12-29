@@ -22,7 +22,7 @@ export default remark({
     "heckman-opdam1987",
     "koornwinder1990",
     "koelink1994",
-    "koelink-stokman-2003",
+    "stokman2005",
     "letzter2001",
     "kolb2014",
     "cherednik1995",

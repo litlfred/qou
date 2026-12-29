@@ -25,6 +25,7 @@ export default remark({
     "xu-etal2026",
     "zhou-wang-sun2025",
     "ame2020tables",
+    "nubase2020",
   ],
   tags: [
     "beta-decay",
