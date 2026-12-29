@@ -1,8 +1,6 @@
 import QOU.Confinement.AlgebraicPrimality
-import QOU.Confinement.BetaReceptivity
 import QOU.Confinement.BorromeanUnique
 import QOU.Confinement.BringShellBinding
-import QOU.Confinement.CentralElement
 import QOU.Confinement.ConfinementLP
 import QOU.Confinement.ConfinementSDP
 import QOU.Confinement.DemandStability
@@ -27,9 +25,7 @@ Re-exports all particle interaction formalization modules.
 
 ## Modules
 
-- BetaReceptivity: beta decay receptivity from e⁻ NF coefficient
 - BorromeanUnique: uniqueness of B₃ among short braid words
-- CentralElement: B₃ as non-identity central element
 - ConfinementLP: LP proof that energy alone is insufficient
 - ConfinementSDP: matrix Frobenius positivity (LP is scalar projection)
 - DemandStability: demand profile determines nuclear stability
