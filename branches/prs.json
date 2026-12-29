@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T10:35:09Z",
- "generatedBy": "preview-index.yml run 52501960083",
+ "generatedAt": "2026-12-29T11:16:37Z",
+ "generatedBy": "preview-index.yml run 52508761115",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,30 +110,161 @@
  },
  "prs": [
   {
-   "number": 21530,
-   "title": "Precision gates: docstring labels, mpf encoder, q0 stamps (qou-rlqb)",
+   "number": 21534,
+   "title": "Quantum universe: three axioms (time, frame, Haar) and \u222bab",
    "stage": "ready",
    "labels": [],
-   "head": "7c6560707fc8eb426ee5588f72563eb6dcd8912e",
-   "branch": "claude/rlqb-docstring-labels-2026-12-29",
-   "updatedAt": "2026-12-29T10:32:28Z",
-   "createdAt": "2026-12-29T10:30:53Z",
+   "head": "2393cd5636e64085b4d9eafe6cf163ae47934050",
+   "branch": "claude/quantum-universe-three-axioms-2026-12-29",
+   "updatedAt": "2026-12-29T11:15:42Z",
+   "createdAt": "2026-12-29T11:13:34Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMYXcy5aFCRrc6RyuCxYRYL9"
+   }
   },
   {
    "number": 21501,
    "title": "More pages fully proved in Lean, with corrections (issues 21420\u201321478)",
    "stage": "ready",
    "labels": [],
-   "head": "bf7e98b51e6ce985c7c79072be93776dc70671a8",
+   "head": "31d0521fc887a1f1e5549892af5ec00b500c32b4",
    "branch": "claude/twenty-two-proved-pages-2026-12-29",
-   "updatedAt": "2026-12-29T10:26:03Z",
+   "updatedAt": "2026-12-29T11:13:41Z",
    "createdAt": "2026-12-29T08:32:25Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
+   }
+  },
+  {
+   "number": 21528,
+   "title": "qou-ogrk: A2 \u2014 weight-2 3-blocks proved in concave order (probes, certificate, audit)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "61ee4e870506b021ac641282bcbb1422730ff8d9",
+   "branch": "claude/a2-block-dominance-2026-12-29",
+   "updatedAt": "2026-12-29T11:08:17Z",
+   "createdAt": "2026-12-29T10:17:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJzanqry5PJ6D7osBQG"
+   }
+  },
+  {
+   "number": 21303,
+   "title": "strangler-ratchet-diff: --fast by default after the 2-day shadow",
+   "stage": "ready",
+   "labels": [],
+   "head": "05977d46119663a6ee8ac2094f235720b5237e0b",
+   "branch": "claude/strangler-fast-default-2026-12-28",
+   "updatedAt": "2026-12-29T11:05:54Z",
+   "createdAt": "2026-12-28T14:57:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
+   }
+  },
+  {
+   "number": 20485,
+   "title": "per-theorem baseline: record the 41 Khesin helper files Carl allowed, shrink 15 drained modules",
+   "stage": "ready",
+   "labels": [],
+   "head": "90dfddee85493a64d4e6db6ac40df3eb7d16ea6a",
+   "branch": "claude/khesin-per-theorem-rows-2026-12-27",
+   "updatedAt": "2026-12-29T11:04:34Z",
+   "createdAt": "2026-12-27T06:48:50Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
+   }
+  },
+  {
+   "number": 21530,
+   "title": "Precision gates: docstring labels, mpf encoder, q0 stamps (qou-rlqb)",
+   "stage": "ready",
+   "labels": [],
+   "head": "3c6bb1da13af3d6d94b2dad0f3e5265e365a29ca",
+   "branch": "claude/rlqb-docstring-labels-2026-12-29",
+   "updatedAt": "2026-12-29T11:04:22Z",
+   "createdAt": "2026-12-29T10:30:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJxDaqkf3G7UHniERYX"
+   }
+  },
+  {
+   "number": 21521,
+   "title": "tnz6 b11: the Ohtsuki cubic's complex roots, by algebra on \u2102",
+   "stage": "ready",
+   "labels": [],
+   "head": "e05c7ab0642caac56652340363bac77ce4d03820",
+   "branch": "claude/strangle-tnz6-b11",
+   "updatedAt": "2026-12-29T11:03:55Z",
+   "createdAt": "2026-12-29T09:44:10Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20430,
+   "title": "tnz6 b10: tet_sum and tet_im_pos beside the algebra they restate",
+   "stage": "ready",
+   "labels": [],
+   "head": "53535878c2c3db60b337d7d7e710960c3479a77b",
+   "branch": "claude/strangle-hyperbolic-volume-tnz6-b10",
+   "updatedAt": "2026-12-29T11:03:54Z",
+   "createdAt": "2026-12-27T04:15:33Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20391,
+   "title": "tnz6 b9: angle simplex and chord line over an ordered ring",
+   "stage": "ready",
+   "labels": [],
+   "head": "470502c291d984d650c2f4caf55fff4bff34bf19",
+   "branch": "claude/strangle-hyperbolic-volume-tnz6-b9",
+   "updatedAt": "2026-12-29T11:03:53Z",
+   "createdAt": "2026-12-27T03:14:57Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPeizkefEzYAHQFA3gA"
+   }
+  },
+  {
+   "number": 21533,
+   "title": "tnz6 b12: split the punctured-torus bundle citations (owner-approved)",
+   "stage": "ready",
+   "labels": [],
+   "head": "6a51de442b4264303e0b277f6b7dd6fe14a4e6a0",
+   "branch": "claude/strangle-tnz6-b12",
+   "updatedAt": "2026-12-29T11:03:37Z",
+   "createdAt": "2026-12-29T11:03:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21532,
+   "title": "per-theorem audit: read open namespaces and one-letter definitions as Lean resolves them",
+   "stage": "ready",
+   "labels": [],
+   "head": "9429534acaa7246f4ace9f001b9f4f8f8d4ba6e9",
+   "branch": "claude/per-theorem-audit-open-namespace-2026-12-29",
+   "updatedAt": "2026-12-29T10:56:51Z",
+   "createdAt": "2026-12-29T10:56:45Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
    }
   },
   {
@@ -162,18 +293,6 @@
    "branch": "claude/lp-cost-mpf-2026-12-26",
    "updatedAt": "2026-12-29T10:25:33Z",
    "createdAt": "2026-12-26T23:20:34Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21528,
-   "title": "qou-ogrk: A2 \u2014 every 3-block is in concave order (probe + audit)",
-   "stage": "ready",
-   "labels": [],
-   "head": "14930e52e30bfc6559a68c37c7eaa666549f466d",
-   "branch": "claude/a2-block-dominance-2026-12-29",
-   "updatedAt": "2026-12-29T10:24:46Z",
-   "createdAt": "2026-12-29T10:17:41Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -429,18 +548,6 @@
    }
   },
   {
-   "number": 21521,
-   "title": "tnz6 b11: the Ohtsuki cubic's complex roots, by algebra on \u2102",
-   "stage": "ready",
-   "labels": [],
-   "head": "fabe4648716f72a695608b1d2597414963d06990",
-   "branch": "claude/strangle-tnz6-b11",
-   "updatedAt": "2026-12-29T09:44:10Z",
-   "createdAt": "2026-12-29T09:44:10Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21334,
    "title": "Use MathlibContrib for 268 more general Lean files",
    "stage": "draft",
@@ -563,18 +670,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
    }
-  },
-  {
-   "number": 20430,
-   "title": "tnz6 b10: tet_sum and tet_im_pos beside the algebra they restate",
-   "stage": "ready",
-   "labels": [],
-   "head": "140039451fe4a086bc9002040c7c10653d63fa2a",
-   "branch": "claude/strangle-hyperbolic-volume-tnz6-b10",
-   "updatedAt": "2026-12-29T09:18:36Z",
-   "createdAt": "2026-12-27T04:15:33Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 20395,
@@ -963,21 +1058,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPe44wk91h2BTDLJ3dd"
-   }
-  },
-  {
-   "number": 20391,
-   "title": "tnz6 b9: angle simplex and chord line over an ordered ring",
-   "stage": "ready",
-   "labels": [],
-   "head": "4fb18f6e21c3c6bdac6b3c882b8d28d286a2d572",
-   "branch": "claude/strangle-hyperbolic-volume-tnz6-b9",
-   "updatedAt": "2026-12-29T08:37:32Z",
-   "createdAt": "2026-12-27T03:14:57Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPeizkefEzYAHQFA3gA"
    }
   },
   {
@@ -1951,21 +2031,6 @@
    }
   },
   {
-   "number": 21303,
-   "title": "strangler-ratchet-diff: --fast by default after the 2-day shadow",
-   "stage": "ready",
-   "labels": [],
-   "head": "2860a279e222e8e22931cce3e51221f05b1f0ef4",
-   "branch": "claude/strangler-fast-default-2026-12-28",
-   "updatedAt": "2026-12-28T14:57:30Z",
-   "createdAt": "2026-12-28T14:57:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   }
-  },
-  {
    "number": 21032,
    "title": "references(qou-m8gh): add 214 citation keys checked against Crossref, zbMATH, OpenAlex, Numdam and arXiv",
    "stage": "ready",
@@ -2310,27 +2375,6 @@
    },
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20485,
-   "title": "per-theorem baseline: record the 41 Khesin helper files Carl allowed, shrink 15 drained modules",
-   "stage": "ready",
-   "labels": [],
-   "head": "7f685890be36bc6622f692c2b382b9175a3a2cf9",
-   "branch": "claude/khesin-per-theorem-rows-2026-12-27",
-   "updatedAt": "2026-12-27T06:48:52Z",
-   "createdAt": "2026-12-27T06:48:50Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   },
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false
