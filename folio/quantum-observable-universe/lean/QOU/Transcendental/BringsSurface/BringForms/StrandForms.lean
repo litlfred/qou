@@ -36,7 +36,7 @@ theorem strand_forms (X : CompactRiemannSurface) (hX : IsCurve X bringEqs) :
         (∀ p p', q p = q p' ↔ ∃ π : Perm (Fin 5), π i = i ∧ Perm.sign π = 1 ∧ Φ π • p' = p) ∧
         QOU.BringsSurface.ReyesCaroccaCorrected.genus Y = 1 ∧
         ∃ η ∈ holomorphicForms Y, η ≠ 0 ∧ pullback q η = (L fun j => if j = i then 4 else -1).1 := by
-  obtain ⟨F, Φ, L, hF, -, hΦ, -, hLs, hL0, hLz, hLp⟩ := bring_forms_representation X hX
+  obtain ⟨F, Φ, L, hF, -, hΦ, -, hLs, hL0, hLz, hLp, -⟩ := bring_forms_representation X hX
   -- linear algebra over a module whose subtraction is not found quickly by the instance search
   have key : ∀ {V : Type} [AddCommMonoid V] [Module ℂ V] (T : (Fin 5 → ℂ) →ₗ[ℂ] V) (a b : Fin 5 → ℂ), T (a - b) = 0 ↔ T a = T b :=
     fun {V} _ _ T a b => by

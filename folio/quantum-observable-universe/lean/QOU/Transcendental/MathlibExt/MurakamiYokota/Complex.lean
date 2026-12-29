@@ -45,8 +45,14 @@ namespace MathlibExt.MurakamiYokota
 The theorem as printed claims a limit for every `u` in 2; `murakami_yokota_corrected` gives a
 counterexample in every neighbourhood of `0`.
 
-Cited result: arxiv-1102.3530v1#theorem:1.2 (part; missing: that `S(u)` is the `SL(2; ℂ)`
-Chern-Simons invariant, in the sense of Kirk and Klassen, of the representation given by `u`) -/
+By `kirkKlassen_section`, `S(u)` gives the only section over the path of representations which
+satisfies the variation formula of Kirk and Klassen and has the right value at `u = 0`. By
+`exists_totalIntegral_sub`, the integral of the Chern-Simons form over the knot exterior is
+`2 (S(u) - πiu - uv/4)` up to a constant, along each path of flat connections in normal form. By
+`totalIntegral_eq`, a path from the abelian representation with `cosh u = 3/2` gives the constant.
+
+Cited result: arxiv-1102.3530v1#theorem:1.2 (part; missing: that the representations near `u = 0`
+come from such a path) -/
 theorem murakami_yokota : ∃ ε : ℝ, 0 < ε ∧ ∀ u : ℂ, ‖u‖ < ε →
     let J : ℕ → ℂ := fun N => coloredJones41 (exp ((u + 2 * Real.pi * I) / N)) N
     (u.re ≠ 0 → ∃ l : ℕ → ℂ, (∀ᶠ N in atTop, exp (l N) = J N) ∧
