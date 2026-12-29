@@ -18,6 +18,9 @@ export default remark({
     "pdg2024",
     "codata2022",
     "hotqcd2019",
+    "chetyrkin1997-mass",
+    "vermaseren-larin-vanritbergen1997",
+    "dumbrajs1983",
   ],
   computation: {
     engine: "mpmath",

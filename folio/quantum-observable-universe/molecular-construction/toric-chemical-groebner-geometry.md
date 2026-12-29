@@ -8,7 +8,7 @@ $$
   I_{A_{\mathrm{chem}}} := \bigl\langle x^{\nu_+} - x^{\nu_-} \;:\; \nu_+ - \nu_- \in \ker_{\mathbb{Z}}(A_{\mathrm{chem}})\bigr\rangle \subset k[x_1, \dots, x_M].
 $$
 
-Inside $\ker_{\mathbb{Z}}(A_{\mathrm{CHO}}) \cong \mathbb{Z}^4$, the support-minimal elementary circuits $\mathrm{Circ}(A_{\mathrm{CHO}})$, the universal Gröbner basis $\mathrm{UGB}(I_{A_{\mathrm{CHO}}})$, and the conformal-minimal Graver basis $\mathcal{G}(A_{\mathrm{CHO}})$ \cite{graver1975} (see \cite{deloera-hemmecke-koeppe2013}) form a strict chain of unoriented reaction pairs:
+Inside $\ker_{\mathbb{Z}}(A_{\mathrm{CHO}}) \cong \mathbb{Z}^4$, the support-minimal elementary circuits $\mathrm{Circ}(A_{\mathrm{CHO}})$, the universal Gröbner basis $\mathrm{UGB}(I_{A_{\mathrm{CHO}}})$, and the conformal-minimal Graver basis $\mathcal{G}(A_{\mathrm{CHO}})$ \cite{graver1975} (see \cite{deloera-hemmecke-koeppe2013, sturmfels1995-gbcp}) form a strict chain of unoriented reaction pairs:
 
 $$
   \bigl|\mathrm{Circ}(A_{\mathrm{CHO}})\bigr| = 20

@@ -20,7 +20,8 @@
   "cites": [
     "references/habiro2008",
     "references/garoufalidis-zagier2023",
-    "references/berthelot1974"
+    "references/berthelot1974",
+    "references/grothendieck1968-crystals"
   ],
   "tags": [
     "surreals",

@@ -22,7 +22,8 @@
   "interprets": "papers/quantum-observable-universe/blocks/thm-helicity-asymptotic-linking",
   "cites": [
     "references/khesin2003",
-    "references/perelman2003"
+    "references/perelman2003",
+    "references/perelman2002"
   ],
   "tags": [
     "helicity",

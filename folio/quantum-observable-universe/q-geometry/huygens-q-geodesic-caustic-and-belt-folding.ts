@@ -19,6 +19,7 @@ export default proposition({
     "regge1961",
     "mayer1949",
     "haxel-jensen-suess1949",
+    "arnold-gusein-zade-varchenko1985",
   ],
   proofs: ["prf:huygens-q-geodesic-caustic-and-belt-folding"],
   tags: [

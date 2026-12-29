@@ -27,6 +27,7 @@ export default theorem({
     "habiro2008",
     "garoufalidis-zagier2023",
     "berthelot1974",
+    "grothendieck1968-crystals",
   ],
   authorNotes: [
     {

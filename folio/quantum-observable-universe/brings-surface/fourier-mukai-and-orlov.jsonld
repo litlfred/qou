@@ -25,7 +25,9 @@
   "cites": [
     "references/caldararu-willerton-2010",
     "references/orlov1997",
-    "references/bondal-orlov2001"
+    "references/bondal-orlov2001",
+    "references/huybrechts2006-fourier-mukai",
+    "references/bondal-vandenbergh2003"
   ],
   "tags": [
     "fourier-mukai",

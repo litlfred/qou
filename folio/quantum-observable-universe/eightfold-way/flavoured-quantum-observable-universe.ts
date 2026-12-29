@@ -16,7 +16,7 @@ export default definition({
   title: "Flavoured quantum observable universe",
   defines: ["flavoured-quantum-observable-universe", "colour-fundamental", "colour-vacuum-ring"],
   uses: ["def:quantum-observable-universe", "prop:schur-weyl-eightfold", "conj:fibre-polynomial-growth"],
-  cites: ["zhang1998", "greenberg1964", "dubois-violette2007-multilinear", "stephenson-zhang1997", "artin-tate-vandenbergh1991", "gurevich-saponov2012-braided-algebras", "phung-ho-hai2003-homological-determinant", "majid-markl1996-glueing"],
+  cites: ["zhang1998", "greenberg1964", "dubois-violette2007-multilinear", "stephenson-zhang1997", "artin-tate-vandenbergh1991", "gurevich-saponov2012-braided-algebras", "phung-ho-hai2003-homological-determinant", "majid-markl1996-glueing", "gurevich1991"],
   lean: {
     ref: "qou:QOU.FlavouredQuantumObservableUniverse",
   },

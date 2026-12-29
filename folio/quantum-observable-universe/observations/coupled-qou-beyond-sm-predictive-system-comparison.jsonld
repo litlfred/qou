@@ -29,7 +29,11 @@
     "references/ame2020",
     "references/nubase2020",
     "references/thomas1927-tf",
-    "references/ame2020tables"
+    "references/ame2020tables",
+    "references/chetyrkin1997-mass",
+    "references/vermaseren-larin-vanritbergen1997",
+    "references/scott1952",
+    "references/schwinger1981"
   ],
   "tags": [
     "benchmarks",

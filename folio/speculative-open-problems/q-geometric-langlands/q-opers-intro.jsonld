@@ -14,7 +14,8 @@
   "kind": "prose",
   "cites": [
     "references/frenkel-reshetikhin1998",
-    "references/koroteev-zeitlin2022"
+    "references/koroteev-zeitlin2022",
+    "references/frenkel2020"
   ],
   "text": "q-opers-intro.md",
   "provenance": "authored"

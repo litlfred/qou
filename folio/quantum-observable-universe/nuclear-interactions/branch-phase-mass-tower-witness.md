@@ -12,6 +12,6 @@ The golden-ratio identity $\sin(2\pi/5)/\sin(4\pi/5) = \varphi$ relates them, wh
 
 See [Table 2](#tbl:commutative-crossing-energy-table2-data).
 
-Removing the $\approx 0.76\;\mathrm{MeV}$ Coulomb energy of ${}^3\mathrm{He}$ collapses the two $A = 3$ ratios to $3.4767$. This matches tritium ($3.4764$) to $0.0086\%$, consistent with the isospin symmetry of strong-force binding (Wigner-energy convention, \cite{satula1997}).
+Removing the $\approx 0.76\;\mathrm{MeV}$ Coulomb energy of ${}^3\mathrm{He}$ \cite{nolen-schiffer1969, miller-nefkens-slaus1990} collapses the two $A = 3$ ratios to $3.4767$. This matches tritium ($3.4764$) to $0.0086\%$, consistent with the isospin symmetry of strong-force binding (Wigner-energy convention, \cite{satula1997}).
 
 **Caveat.** The structural form of the per-nucleon scaling between $A = 2$ and $A = 3$ is categorically derived. The Wedderburn pair-generator extension was tested and **rejected** (it worsens the fit to $\sim 4.7\%$ MAE). The Hecke structure at $q = 1$ forces the categorical-coordinate identification $i = \sqrt{\lambda_-}$; it does not rely on this numerical confirmation.

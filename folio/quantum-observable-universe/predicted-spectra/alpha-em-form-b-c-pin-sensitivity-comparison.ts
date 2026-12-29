@@ -13,6 +13,7 @@ export default remark({
     "dipper-james1986",
     "jones1987",
     "codata2022",
+    "goncharov1995",
   ],
   computation: {
     engine: "mpmath",

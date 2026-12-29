@@ -21,6 +21,10 @@ export default remark({
     "nubase2020",
     "thomas1927-tf",
     "ame2020tables",
+    "chetyrkin1997-mass",
+    "vermaseren-larin-vanritbergen1997",
+    "scott1952",
+    "schwinger1981",
   ],
   computation: {
     engine: "mpmath",

@@ -33,6 +33,7 @@ export default remark({
     "feinberg1972",
     "gatermann-huber2002",
     "craciun-dickenstein-shiu-sturmfels2009",
+    "sturmfels1995-gbcp",
   ],
   computation: {
     engine: "python",

@@ -4,7 +4,7 @@ export default proof({
   label: "prf:tower-geometric-lower-bound",
   title: "Proof of the geometric lower bound on the brane-tower weight above $k = 3$",
   uses: ["prop:tower-geometric-lower-bound"],
-  cites: ["fomin1994"],
+  cites: ["fomin1994", "stanley1988-differential-posets"],
   authorNotes: [
     {
       kind: "note",

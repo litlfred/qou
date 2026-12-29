@@ -33,6 +33,8 @@ export default remark({
     "froman1957",
     "thomas1927-tf",
     "ame2020tables",
+    "scott1952",
+    "lipkin1960",
   ],
   computation: {
     engine: "mpmath",

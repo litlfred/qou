@@ -23,6 +23,7 @@ export default theorem({
     "bohr-wheeler1939",
     "mayer1955",
     "racah1943",
+    "lipkin1960",
   ],
   computation: {
     engine: "mpmath",

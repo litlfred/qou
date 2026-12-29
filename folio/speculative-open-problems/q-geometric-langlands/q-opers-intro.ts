@@ -5,5 +5,6 @@ export default prose({
   cites: [
     "frenkel-reshetikhin1998",
     "koroteev-zeitlin2022",
+    "frenkel2020",
   ],
 });

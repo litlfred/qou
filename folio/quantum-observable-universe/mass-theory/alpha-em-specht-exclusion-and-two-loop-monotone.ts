@@ -15,6 +15,7 @@ export default proposition({
   ],
   cites: [
     "frame-robinson-thrall-1954",
+    "goncharov1995",
   ],
   computation: {
     engine: "mpmath",

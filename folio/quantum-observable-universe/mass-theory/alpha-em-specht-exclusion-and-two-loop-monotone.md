@@ -16,7 +16,7 @@ Over any strict ordered commutative ring $S$, the derivative in $q$ (the ordinar
 3. *Uniform $\partial_A F > 0$, root uniqueness, and strict implicit $q$-monotonicity on $q \in [110/100, 112/100]$.* Let $F(T_0, H, K; A) := A^3 - T_0 A^2 - H A + K$ and let $F_B(q, z_0, \mu_1; A) := F\bigl(q[9]_q[10]_q + z_0, [2]_q\mu_1, [2]_q\mu_1 h^2; A\bigr)$. Over $R$, the loop coupling satisfies the chord identity $[2]_q(A - h^2) = (A + 4)[2]_q - [2]_q^3$. Over $\mathbb{Q}$, for every $q \in [110/100, 112/100]$ ($128 < q[9]_q[10]_q < 146$), every $z_0 \le 1$, and every $0 \le \mu_1 \le 1/3$:
    - the $A$-derivative $\partial_A F = 3A^2 - 2T_0 A - H$ satisfies $\partial_A F \ge 10{,}124 > 0$ for all $A \ge 125$, so at most one root $A \ge 125$ exists for any constant term $K$;
    - whenever $110/100 \le q_1 < q_2 \le 112/100$ and $A_1, A_2 \ge 125$ satisfy $F_B(q_1, z_0, \mu_1; A_1) = 0$ and $F_B(q_2, z_0, \mu_1; A_2) = 0$, strict implicit monotonicity $A_1 < A_2$ holds.
-4. *Division-free two-loop Bloch-$B_3$ reduction and connected-cumulant dichotomy.* Over any commutative ring $R$, the cleared two-loop Bring--Schwinger cubic $F\bigl(T_0, q_2\mu_1, q_2\mu_1(h^2 - \mu_1\delta); A\bigr) = 0$ holds if and only if
+4. *Division-free two-loop Bloch-$B_3$ (cf. \cite{goncharov1995}) reduction and connected-cumulant dichotomy.* Over any commutative ring $R$, the cleared two-loop Bring--Schwinger cubic $F\bigl(T_0, q_2\mu_1, q_2\mu_1(h^2 - \mu_1\delta); A\bigr) = 0$ holds if and only if
 $$
 q_2\,\mu_1^2\,\delta = F\bigl(T_0, q_2\mu_1, q_2\mu_1 h^2; A\bigr).
 $$

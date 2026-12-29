@@ -18,6 +18,7 @@ export default remark({
     "regge1961",
     "mayer1949",
     "gamow1928",
+    "arnold-gusein-zade-varchenko1985",
   ],
   tags: [
     "huygens-principle",

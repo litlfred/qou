@@ -145,7 +145,7 @@ exists. $\square$
 commutative ring in which $q$ and every $q^{2k} - 1$, $k \neq 0$, are invertible. Over $\mathbb{R}$
 the coupling can be symmetrised as in (ii).
 
-The classical Young seminormal form (Young, see Rutherford
+The classical Young seminormal form (Young \cite{young1932}; see Rutherford
 \cite{rutherford1948}) represents the symmetric group $S_n$ on the basis
 of standard Young tableaux with diagonal entry $1/\rho$ for the
 transposition $(i, i{+}1)$, where $\rho$ is the axial distance.

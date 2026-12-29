@@ -20,6 +20,7 @@ export default conjecture({
     "strutinsky1967",
     "mayer1955",
     "thomas1927-tf",
+    "lipkin1960",
   ],
   computation: {
     engine: "mpmath",
