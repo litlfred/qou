@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T15:05:38Z",
- "generatedBy": "preview-index.yml run 52547832644",
+ "generatedAt": "2026-12-29T15:18:29Z",
+ "generatedBy": "preview-index.yml run 52550386195",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,11 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-isospin-from-three-strands-2026-12-29": {
+   "commit": "809406bd736f356920bda7d7707547b34d1f3b62",
+   "builtAt": "2026-12-29T15:05:06Z",
+   "newPages": 52
+  },
   "claude-term-completeness-by-sector-2026-12-29": {
    "commit": "9ad8a34be298feaaf04cacf4eaec50655b7c7b8b",
    "builtAt": "2026-12-29T12:34:50Z",
@@ -115,16 +120,33 @@
  },
  "prs": [
   {
-   "number": 21548,
-   "title": "Lean split batch 3: 1,042 modules move to MathlibContrib",
-   "stage": "ready",
+   "number": 21524,
+   "title": "Citation audit: QOU and Speculations papers (qou-au9r)",
+   "stage": "draft",
    "labels": [],
-   "head": "e03536a20f2149ee9433a370f21afd0fc4fdaa29",
-   "branch": "claude/project-thread-uk39qm",
-   "updatedAt": "2026-12-29T15:04:48Z",
-   "createdAt": "2026-12-29T15:04:48Z",
+   "head": "60baca37709f14160946f721d5305d5d7b057ea0",
+   "branch": "claude/citation-audit-1798537797",
+   "updatedAt": "2026-12-29T15:11:45Z",
+   "createdAt": "2026-12-29T09:51:03Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 21546,
+   "title": "A volume form's first derivatives bound its degree by three",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "64f464eb3e08a3bb670176f059a76fef47dd0430",
+   "branch": "claude/degree-at-most-three-2026-12-29",
+   "updatedAt": "2026-12-29T15:07:25Z",
+   "createdAt": "2026-12-29T14:54:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9zo8nCuSmv9YRBGzz3cYTC"
+   }
   },
   {
    "number": 21547,
@@ -141,23 +163,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMMDytVUxR1XjhQ1REyNN1cv"
-   }
-  },
-  {
-   "number": 21546,
-   "title": "A volume form's first derivatives bound its degree by three",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "f1a0876b4fc2396739e5142bd732fb4d4d0caf9d",
-   "branch": "claude/degree-at-most-three-2026-12-29",
-   "updatedAt": "2026-12-29T14:56:34Z",
-   "createdAt": "2026-12-29T14:54:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9zo8nCuSmv9YRBGzz3cYTC"
    }
   },
   {
@@ -288,7 +293,8 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM7464RVkeCxGyvWbzq9JH2g"
-   }
+   },
+   "preview": "claude-isospin-from-three-strands-2026-12-29"
   },
   {
    "number": 21540,
@@ -334,18 +340,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
    }
-  },
-  {
-   "number": 21524,
-   "title": "Citation audit: QOU and Speculations papers (qou-au9r)",
-   "stage": "draft",
-   "labels": [],
-   "head": "5ae60ba285f97f01c6267e68c22a307df2ed6190",
-   "branch": "claude/citation-audit-1798537797",
-   "updatedAt": "2026-12-29T12:55:39Z",
-   "createdAt": "2026-12-29T09:51:03Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21537,
