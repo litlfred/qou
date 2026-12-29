@@ -28,7 +28,8 @@ q0Anchor = "proton"):
    - Sharp pure-O(4) 1-loop self-energy sign obstruction (15 - 3 sqrt(3) pi < 0,
      opposite sign to delta_1 = h_0^2/(6 pi) > 0), quantitative comparison vs
      1-loop SM running (m_H -> m_t) and QED Schwinger alpha/pi, and F6
-     seesaw/instability lock (0.0065 dex).
+     seesaw/instability comparison (0.00036 dex at the superseded sin^2 theta_W = 0.23122;
+     0.0127 dex at PDG 2024, outside the 0.01-dex corridor: a recorded scope-(a) negative).
 
 All experimental targets reside strictly in comparison_boundary_experimental
 with role = "experimental_comparison_target_only".

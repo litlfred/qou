@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-29T18:10:56.997026+00:00",
-  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
+  "computedAt": "2026-12-29T18:48:23.772467+00:00",
+  "commitSha": "359f8c538552d461500e083cd1b0cc5ac26978c5",
   "assertions": [
     {
       "name": "sympy_stage_t2_hecke_markov_and_n64_identities_exact",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 479,
+  "durationMs": 204,
   "computation": "f1-f4-custodial-effective-action",
   "scriptFile": "f1_f4_custodial_effective_action_probe.py",
-  "scriptHash": "ccb339f2f933",
-  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
+  "scriptHash": "e9b26718816c",
+  "scriptCommitSha": "840f7c6da953f94945605404474d6fd221c26915",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -193,8 +193,8 @@
       "delta_mH_SM_1L_run_mt_to_mH": "0.03262086143049223196130360910220630455905398143850749067750475816720917339555000318708",
       "delta_schwinger_alpha_over_pi": "0.002322819464251337181560645186038594224412567514539372350102514190994846895024957428880",
       "ratio_schwinger_over_BG": "1.00178251230519",
-      "F6_3loop_MR_minus_Lambda_inst_cks_dex": "-0.000362024021699844",
-      "F6_3loop_MR_minus_Lambda_inst_upward_dex": "-0.127775778845305"
+      "F6_3loop_MR_minus_Lambda_inst_cks_dex": "-0.0126891989135174",
+      "F6_3loop_MR_minus_Lambda_inst_upward_dex": "-0.140102955428520"
     },
     "honest_scientific_verdict": {
       "F1_status": "narrowed_to_single_binary_framing_selection_conditional",
