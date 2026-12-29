@@ -104,7 +104,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/JonesFourBraidExample.lean",
-      "line": 195
+      "line": 198
      },
      "package": "qou",
      "module": "HeckeTemperleyLieb.JonesFourBraidExample",
@@ -278,7 +278,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/JonesClosedBraid.lean",
-      "line": 128
+      "line": 130
      },
      "package": "qou",
      "module": "HeckeTemperleyLieb.JonesClosedBraid",
@@ -1090,77 +1090,77 @@
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/mass-endomorphism"
     },
     {
      "path": "folio/quantum-observable-universe/nuclear-interactions",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/nuclear-interactions"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/nuclear-interactions"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/QBetaCategoricalPrecisionLadderReal"
     },
     {
      "path": "folio/quantum-observable-universe/particles-defined",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/particles-defined"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/particles-defined"
     },
     {
      "path": "folio/quantum-observable-universe/stochastic-mechanics",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/stochastic-mechanics"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/stochastic-mechanics"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/QOU/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/QOU/StandardModel"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/QOU/StandardModel"
     },
     {
      "path": "folio/quantum-observable-universe/observations",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/observations"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/observations"
     },
     {
      "path": "folio/quantum-observable-universe/braids-and-knots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/braids-and-knots"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/braids-and-knots"
     },
     {
      "path": "folio/quantum-observable-universe/knots-particles-confinement",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/knots-particles-confinement"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/knots-particles-confinement"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Confinement",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/QOU/Confinement"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/QOU/Confinement"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/mass-archimedean-realisation"
     },
     {
      "path": "folio/quantum-observable-universe/mechanics-of-the-aether",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/mechanics-of-the-aether"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/mechanics-of-the-aether"
     }
    ]
   }

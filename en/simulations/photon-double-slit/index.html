@@ -4,6 +4,8 @@
 <script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
 
 <meta charset="UTF-8">
+<script src="lib/qou-theme.js"></script>
+<link rel="stylesheet" href="lib/qou-ui.css">
 <script src="lib/figure-provenance.js"></script>
 <script src="lib/qou-sim.js"></script>
 <title>Double-Slit Experiment — QOU SI-Calibrated Analytical Simulator</title>
@@ -520,7 +522,8 @@ window.addEventListener('resize', draw);
 
 (function init() {
   const p = new URLSearchParams(location.search);
-  if (p.get('theme') === 'light') document.body.classList.add('light');
+  // lib/qou-theme.js picks the scheme: ?theme, the site switch, then the OS.
+  if ((window.QouTheme ? QouTheme.get() : p.get('theme')) === 'light') document.body.classList.add('light');
   const map = [['q','q'],['a','a'],['d','d'],['lambda','lam'],['reebRatio','rxi']];
   const initVals = {};
   for (const [uk, pk] of map) if (p.get(uk) !== null) initVals[pk] = parseFloat(p.get(uk));
@@ -533,11 +536,9 @@ window.addEventListener('resize', draw);
   document.getElementById('btn_m2').classList.toggle('active', mode === 2);
   if (window.QouSim) QouSim.chrome('.panel', '#theme-btn', '#title', '#subtitle');
 
-  window.addEventListener('message', function(e) {
-    if (e.data && e.data.type === 'folio-theme') {
-      document.body.classList.toggle('light', e.data.theme === 'light');
-      draw();
-    }
+  window.addEventListener('qou-theme', function(e) {
+    document.body.classList.toggle('light', e.detail === 'light');
+    draw();
   });
   draw();
   if (window.QouSim) {

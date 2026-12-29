@@ -4,6 +4,8 @@
 <script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
 
 <meta charset="UTF-8">
+<script src="lib/qou-theme.js"></script>
+<link rel="stylesheet" href="lib/qou-ui.css">
 <script src="lib/figure-provenance.js"></script>
 <script src="lib/qou-sim.js"></script>
 <title>Q-Deformed Double Slit — Overhead Simulation</title>
@@ -402,14 +404,13 @@ function togglePause() {
 
 (function init() {
   const up = new URLSearchParams(location.search);
-  if (up.get('theme') === 'light') document.body.classList.add('light');
+  // lib/qou-theme.js picks the scheme: ?theme, the site switch, then the OS.
+  if ((window.QouTheme ? QouTheme.get() : up.get('theme')) === 'light') document.body.classList.add('light');
   if (window.QouSim) QouSim.chrome('#ctrl', '#theme-btn', '#clear-btn', '#pause-btn', '#title', '#subtitle');
   const map = [['q','q'],['D','D'],['d','d'],['w','w'],['lambda','lam'],['w0','beam'],['volK','volK'],['torsion','tNorm'],['rate','rate'],['speed','speed']];
   for (const [uk, sk] of map) if (up.get(uk) !== null) sl[sk].value = parseFloat(up.get(uk));
 
-  window.addEventListener('message', function(e) {
-    if (e.data && e.data.type === 'folio-theme') document.body.classList.toggle('light', e.data.theme === 'light');
-  });
+  window.addEventListener('qou-theme', function(e) { document.body.classList.toggle('light', e.detail === 'light'); });
   resize();
   window.addEventListener('resize', resize);
   const p0 = P(); updateLabels(p0); recomputeDistribution(p0);

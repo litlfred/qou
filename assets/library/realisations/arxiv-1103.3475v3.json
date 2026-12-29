@@ -89,7 +89,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieTheorem.lean",
-      "line": 225
+      "line": 227
      },
      "package": "qou",
      "module": "MathlibExt.Electrical.ElectricalLieTheorem",
@@ -210,7 +210,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieRankTwo.lean",
-      "line": 261
+      "line": 266
      },
      "package": "qou",
      "module": "MathlibExt.Electrical.ElectricalLieRankTwo",
@@ -246,7 +246,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieRankTwo.lean",
-      "line": 498
+      "line": 503
      },
      "package": "qou",
      "module": "MathlibExt.Electrical.ElectricalLieRankTwo",
@@ -282,7 +282,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieC3.lean",
-      "line": 477
+      "line": 480
      },
      "package": "qou",
      "module": "MathlibExt.Electrical.ElectricalLieC3",
@@ -581,7 +581,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalExpBraid.lean",
-      "line": 673
+      "line": 680
      },
      "package": "qou",
      "module": "MathlibExt.Electrical.ElectricalExpBraid",
@@ -649,7 +649,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieTwo.lean",
-      "line": 155
+      "line": 158
      },
      "package": "qou",
      "module": "MathlibExt.Electrical.ElectricalLieTwo",
@@ -704,7 +704,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalExpBraid.lean",
-      "line": 673
+      "line": 680
      },
      "package": "qou",
      "module": "MathlibExt.Electrical.ElectricalExpBraid",
@@ -778,7 +778,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieStabilizer.lean",
-      "line": 204
+      "line": 206
      },
      "package": "qou",
      "module": "MathlibExt.Electrical.ElectricalLieStabilizer",
@@ -1243,32 +1243,32 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical",
      "files": 16,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical"
     },
     {
      "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/quantum-networks-and-entanglement"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/quantum-networks-and-entanglement"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/GrobnerShirshov",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/QOU/GrobnerShirshov"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/QOU/GrobnerShirshov"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }

@@ -62,7 +62,7 @@
      "href": "en/lean/qou/#/m/MathlibExt.Tetrahedron.KunibaOkadoTriad/MathlibExt.Tetrahedron.KunibaOkado.birR_trop",
      "description": {
       "layer": "L2",
-      "text": "**KO §2.5: the combinatorial R is the ultradiscretisation of the birational R.** Read in the\ntropical semiring `Tropical ℤ` (`untrop (x + y) = min`, `untrop (x * y) = +`,\n`untrop (x / y) = −`), the formula `birR` is `combR`."
+      "text": "**KO §2.5: the combinatorial R is the ultradiscretisation of the birational R.** Read in the\ntropical semiring `MinTropical ℤ` (`untrop (x + y) = min`, `untrop (x * y) = +`,\n`untrop (x / y) = −`), the formula `birR` is `combR`."
      },
      "usedBy": []
     }
@@ -359,7 +359,7 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron",
      "files": 8,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron"
     }
    ]
   }

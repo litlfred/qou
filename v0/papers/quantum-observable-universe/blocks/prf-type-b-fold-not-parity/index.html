@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:type-b-fold-not-parity</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-type-b-fold-not-parity",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:type-b-fold-not-parity",
+  "kind": "proof",
+  "title": "Proof that the diagram fold cannot take the place of parity",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-type-b-fold-not-parity",
+    "papers/quantum-observable-universe/blocks/prop-type-b-folding-half-twist"
+  ],
+  "text": "type-b-fold-not-parity-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-type-b-fold-not-parity/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:type-b-fold-not-parity</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-type-b-fold-not-parity</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:type-b-fold-not-parity">en/quantum-observable-universe/#prf:type-b-fold-not-parity</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that the diagram fold cannot take the place of parity.</strong> <strong>Item 1.</strong> The projectors <code class="language-math math-inline">P_+(\sigma)</code> and <code class="language-math math-inline">P_-(\sigma)</code> are polynomials in <code class="language-math math-inline">\sigma</code> with scalar coefficients. An algebra map <code class="language-math math-inline">\varphi</code> that is linear over the scalars commutes with such polynomials, so <code class="language-math math-inline">\varphi(P_+(\sigma)) = P_+(\varphi(\sigma))</code>, and <code class="language-math math-inline">\varphi(\sigma)</code> satisfies the same quadratic relation as <code class="language-math math-inline">\sigma</code>, so it is again a letter. For any letter <code class="language-math math-inline">\tau</code> the projectors are complementary idempotents: <code class="language-math math-inline">P_+(\tau)^2 = P_+(\tau)</code>, <code class="language-math math-inline">P_+(\tau)P_-(\tau) = 0</code> and <code class="language-math math-inline">P_+(\tau) + P_-(\tau) = 1</code>. If <code class="language-math math-inline">P_+(\tau) = P_-(\tau)</code>, then <code class="language-math math-inline">P_+(\tau) = P_+(\tau)^2 = P_+(\tau)P_-(\tau) = 0</code> and hence <code class="language-math math-inline">1 = P_+(\tau) + P_-(\tau) = 0</code>, which is impossible in a nonzero algebra. So <code class="language-math math-inline">\varphi(P_+(\sigma)) = P_+(\varphi(\sigma)) \ne P_-(\varphi(\sigma))</code>. The fold <code class="language-math math-inline">\theta</code> is such a map, and <code class="language-math math-inline">\theta(\sigma_i) = \sigma_{n-2-i}</code>, so <code class="language-math math-inline">\theta(P_+(\sigma_i)) = P_+(\sigma_{n-2-i})</code>: it relabels the letters and keeps every line.</p>
+<p><strong>Item 2.</strong> At <code class="language-math math-inline">n = 3</code> the fold exchanges <code class="language-math math-inline">\sigma_0</code> and <code class="language-math math-inline">\sigma_1</code>, so <code class="language-math math-inline">\theta(e^-) = \sigma_1\sigma_0\sigma_1</code>, which equals <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0 = e^-</code> by the braid relation. In the normal-form basis of <code class="language-math math-inline">H_3(q)</code> the coordinate of <code class="language-math math-inline">e^-</code> on <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code> is <code class="language-math math-inline">1</code>, so <code class="language-math math-inline">e^- = -e^-</code> would give <code class="language-math math-inline">1 = -1</code>, that is <code class="language-math math-inline">2 = 0</code>.</p>
+<p><strong>Item 3.</strong> The word <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code> is a palindrome, so <code class="language-math math-inline">T</code> fixes it. Then <code class="language-math math-inline">\theta</code> gives <code class="language-math math-inline">\sigma_1\sigma_0\sigma_1</code>, and <code class="language-math math-inline">C</code> inverts each letter, giving <code class="language-math math-inline">\sigma_1^{-1}\sigma_0^{-1}\sigma_1^{-1}</code>. The inverse letters satisfy the braid relation too, so this is <code class="language-math math-inline">\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1} = e^+</code>. With <code class="language-math math-inline">P</code> in the middle instead, <code class="language-math math-inline">P(e^-) = (-\sigma_0)(-\sigma_1)(-\sigma_0) = -e^-</code>, and <code class="language-math math-inline">C</code> inverts each letter and keeps the sign, giving <code class="language-math math-inline">-e^+</code>. The coordinate of <code class="language-math math-inline">e^+</code> on <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code> is also <code class="language-math math-inline">1</code>, so <code class="language-math math-inline">e^+ = -e^+</code> would again give <code class="language-math math-inline">2 = 0</code>. The two composites therefore differ on <code class="language-math math-inline">e^-</code>.</p>
+<p>Item 1 is the general reason, and items 2 and 3 show it on the electron. The Lean proof does not assume a fold exists. Items 1 and 2 hold for every algebra map with the stated values on the letters, and the fold is one such map by <a href="../../../../../en/quantum-observable-universe/#prop:type-b-folding-half-twist">the half-twist proposition</a>. Item 3 is a computation on the two words that result; <code class="language-math math-inline">C</code>, <code class="language-math math-inline">\theta</code> and <code class="language-math math-inline">T</code> are applied to the word <code class="language-math math-inline">e^-</code> one at a time, since the composite of an algebra map with the anti-map <code class="language-math math-inline">T</code> is not an algebra map.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/type-b-fold-not-parity-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/type-b-fold-not-parity-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:type-b-fold-not-parity</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the diagram fold cannot take the place of parity</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-type-b-fold-not-parity</li><li>papers/quantum-observable-universe/blocks/prop-type-b-folding-half-twist</li></ul></dd>
+<dt>text</dt><dd>type-b-fold-not-parity-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

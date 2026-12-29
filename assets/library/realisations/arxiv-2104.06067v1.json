@@ -89,7 +89,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/SymmetricFunctions/RibbonRule.lean",
-      "line": 142
+      "line": 143
      },
      "package": "qou",
      "module": "BraidKnotOctonion.SymmetricFunctions.RibbonRule",

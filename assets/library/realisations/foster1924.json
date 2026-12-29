@@ -17,7 +17,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical/FosterReactance.lean",
-      "line": 45
+      "line": 46
      },
      "package": "qou",
      "module": "QOU.Transcendental.Electrical.FosterReactance",
@@ -68,17 +68,17 @@
     {
      "path": "folio/quantum-observable-universe/appendix-finite-duality",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/appendix-finite-duality"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/appendix-finite-duality"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/QOU/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/lean/ToricConicOpt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/ToricConicOpt"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/ToricConicOpt"
     }
    ]
   }

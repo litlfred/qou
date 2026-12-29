@@ -55,7 +55,7 @@
      "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/BringThetaCharacteristicsSymplectic.lean",
-      "line": 1198
+      "line": 1199
      },
      "package": "qou",
      "module": "BraidKnotOctonion.BringThetaCharacteristicsSymplectic",
@@ -129,7 +129,7 @@
      "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/BringThetaCharacteristicsSymplectic.lean",
-      "line": 1133
+      "line": 1134
      },
      "package": "qou",
      "module": "BraidKnotOctonion.BringThetaCharacteristicsSymplectic",
@@ -148,7 +148,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/BringTritangentOrbits.lean",
-      "line": 420
+      "line": 423
      },
      "package": "qou",
      "module": "MathlibExt.BringTritangentOrbits",
@@ -313,7 +313,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/BringPlaneSextic.lean",
-      "line": 613
+      "line": 616
      },
      "package": "qou",
      "module": "MathlibExt.BringPlaneSextic",
@@ -349,7 +349,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/SurfaceFunctionField/BringOrbits.lean",
-      "line": 35
+      "line": 36
      },
      "package": "qou",
      "module": "QOU.Transcendental.BringsSurface.SurfaceFunctionField.BringOrbits",
@@ -811,7 +811,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/BringTritangentOrbits.lean",
-      "line": 420
+      "line": 423
      },
      "package": "qou",
      "module": "MathlibExt.BringTritangentOrbits",
@@ -848,7 +848,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/BringPlaneSextic.lean",
-      "line": 488
+      "line": 491
      },
      "package": "qou",
      "module": "MathlibExt.BringPlaneSextic",
@@ -904,7 +904,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60Bring.lean",
-      "line": 253
+      "line": 256
      },
      "package": "qou",
      "module": "QOU.MathlibExt.RiemannHurwitz.GenusFourOrder60Bring",
@@ -1034,7 +1034,7 @@
      "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/BringThetaCharacteristicsSymplectic.lean",
-      "line": 1062
+      "line": 1063
      },
      "package": "qou",
      "module": "BraidKnotOctonion.BringThetaCharacteristicsSymplectic",
@@ -1526,77 +1526,77 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 24,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz",
      "files": 18,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 14,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/QOU/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/SurfaceFunctionField",
      "files": 9,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/SurfaceFunctionField"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/SurfaceFunctionField"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BringsSurface",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/QOU/BringsSurface"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/QOU/BringsSurface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/BringGenus",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/QOU/MathlibExt/BringGenus"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/QOU/MathlibExt/BringGenus"
     },
     {
      "path": "folio/quantum-observable-universe/brings-surface",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/brings-surface"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/brings-surface"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-standard-model",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/appendix-standard-model"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/appendix-standard-model"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/QOU/StandardModel"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/QOU/StandardModel"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/q-geometry",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/q-geometry"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/q-geometry"
     },
     {
      "path": "folio/speculative-open-problems/riemann-hypothesis-framing",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/speculative-open-problems/riemann-hypothesis-framing"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/speculative-open-problems/riemann-hypothesis-framing"
     }
    ]
   }

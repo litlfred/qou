@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/6e75ee64114577f6f7e3d32bece9749633f10f89",
-  "sourceCommitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
-  "sourceTree": "6bfce194d6fecf7132767d132d2d157dcbf64be4",
-  "sourceCommitAt": "2026-12-29T03:16:39-05:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/9846f9fc931f1d2454400b084dc840391c88bfa2",
+  "sourceCommitSha": "9846f9fc931f1d2454400b084dc840391c88bfa2",
+  "sourceTree": "b01a6469e8bb3ff7be996fd32019fcf8bbc2a60b",
+  "sourceCommitAt": "2026-12-29T09:02:12Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -599,7 +599,7 @@
       "title": "integration-watcher (abstract parent)",
       "description": "Abstract parent skill for domain-specific **integration watchers**. Encodes the shared mechanics — Monitor on `origin/main`, PR subscriptions, per-event QA dispatch, queue + ledger, idle backlog sweep, idle author-ask dispatcher, watch-PRs-you-prepare protocol, one-voice on PR diff, witness-drift CI recovery, billing-quick-fail flake handling — that every concrete watcher inherits. Children fill nine domain-specific slots; everything else is shared here.",
       "instructionsPath": "skills/local/integration-watcher.md",
-      "instructionLines": 1700,
+      "instructionLines": 1709,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
@@ -1854,7 +1854,7 @@
       "title": "QOU work-plan policy (beans)",
       "description": "\"Beans are the tracker and GitHub issues are intake only: the branch-mounted beans store, priorities, claiming, and closing rules for qou.\"",
       "instructionsPath": "skills/local/qou-work-plan.md",
-      "instructionLines": 598,
+      "instructionLines": 606,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
@@ -2120,7 +2120,7 @@
       "title": "Content Block Review (qou overlay)",
       "description": "qou overlay of the folio-assistant-sci `content-block-review` skill: review content blocks for structure, Lean rules, cross-references, status and naming. Holds only the checks and severities qou adds: the three-way result status, the model rules and the `QOU.*` namespace.",
       "instructionsPath": "skills/local/content-block-review.md",
-      "instructionLines": 46,
+      "instructionLines": 47,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
@@ -43131,12 +43131,12 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/nuclear-interactions/type-b-folding-cpt",
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/nuclear-interactions/type-b-fold-not-parity",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/nuclear-interactions/type-b-folding-cpt",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/nuclear-interactions/type-b-folding-cpt (folio/quantum-observable-universe/nuclear-interactions/type-b-folding-cpt), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/nuclear-interactions/type-b-fold-not-parity",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/nuclear-interactions/type-b-fold-not-parity (folio/quantum-observable-universe/nuclear-interactions/type-b-fold-not-parity), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/nuclear-interactions/type-b-folding-cpt.attestations.json",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/nuclear-interactions/type-b-fold-not-parity.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -54366,7 +54366,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 58826,
+      "fileCount": 59163,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -54382,7 +54382,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/library"
       ],
       "description": "L1 source content: one directory per ingested document, and reference DATASETS (e.g. CODATA) whose values are addressable as {{ qou.library.<entry>.<slug> }}.",
-      "fileCount": 104839,
+      "fileCount": 104843,
       "inSubgraph": "https://litlfred.github.io/qou/directory/library"
     },
     {
@@ -54432,7 +54432,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 17914,
+      "fileCount": 17918,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -54545,7 +54545,7 @@
       ],
       "description": "The interactive simulations: one HTML page per simulator, each the page of a `sim:` content block, with its runtime, engines and provenance helpers under lib/ and the generated registry index.json (bun scripts/simulators-index.ts). The site lists them on the Simulations page, en/simulations/, beside the built double-slit simulations. The kind is `typologies/simulations.json`.",
       "readmePath": "simulators/README.md",
-      "fileCount": 53,
+      "fileCount": 55,
       "inSubgraph": "https://litlfred.github.io/qou/directory/simulators"
     },
     {
@@ -54771,7 +54771,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 31684,
+      "fileCount": 32018,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {

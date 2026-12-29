@@ -4,6 +4,8 @@
 <script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
 
 <meta charset="UTF-8">
+<script src="lib/qou-theme.js"></script>
+<link rel="stylesheet" href="lib/qou-ui.css">
 <title>Bring's Surface — Quaternionic Spectral Resolvents</title>
 <style>
 
@@ -994,11 +996,10 @@ window.addEventListener('resize', () => {
     else document.body.classList.remove('light');
     renderer.setClearColor(isLight ? 0xf0f4ff : 0x020710);
   }
-  var p = new URLSearchParams(location.search);
-  syncTheme(p.get('theme') === 'light');
-  window.addEventListener('message', function(e) {
-    if (e.data && e.data.type === 'folio-theme') syncTheme(e.data.theme === 'light');
-  });
+  // lib/qou-theme.js picks the scheme (?theme, the site switch, the OS) and
+  // announces changes, including a host's folio-theme message.
+  syncTheme(window.QouTheme ? QouTheme.get() === 'light' : new URLSearchParams(location.search).get('theme') === 'light');
+  window.addEventListener('qou-theme', function(e) { syncTheme(e.detail === 'light'); });
 })();
 </script>
 </body>

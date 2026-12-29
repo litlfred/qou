@@ -3413,6 +3413,23 @@
       "isTest": false
     },
     {
+      "module": "folio-assistant-core/schemas/classification-scheme.test.ts",
+      "instance": "folio-assistant-core",
+      "name": "classification-scheme.test",
+      "graphNode": "undeclared",
+      "summary": "The classification-scheme shape, and the LCC Class Q entry held in the",
+      "isTest": true
+    },
+    {
+      "module": "folio-assistant-core/schemas/classification-scheme.ts",
+      "instance": "folio-assistant-core",
+      "name": "classification-scheme",
+      "graphNode": "none",
+      "reason": "the node shape; the nodes are `linked-data/<authority>/<scheme>/classification-scheme.json`",
+      "summary": "A classification scheme: a published, hierarchical subject classification",
+      "isTest": false
+    },
+    {
       "module": "folio-assistant-core/schemas/dublin-core-render.test.ts",
       "instance": "folio-assistant-core",
       "name": "dublin-core-render.test",
@@ -3562,6 +3579,23 @@
       "name": "library-ref",
       "graphNode": "schema",
       "summary": "A reference to an L1 source — in this layer, or in another one.",
+      "isTest": false
+    },
+    {
+      "module": "folio-assistant-core/schemas/linked-classification.test.ts",
+      "instance": "folio-assistant-core",
+      "name": "linked-classification.test",
+      "graphNode": "undeclared",
+      "summary": "The linked-classification shape, and the LCC Class Q graph read from",
+      "isTest": true
+    },
+    {
+      "module": "folio-assistant-core/schemas/linked-classification.ts",
+      "instance": "folio-assistant-core",
+      "name": "linked-classification",
+      "graphNode": "none",
+      "reason": "the node shape; the nodes are `linked-data/<scheme>/<id>.linked-classification.json`",
+      "summary": "A linked classification: a published classification read from its",
       "isTest": false
     },
     {
@@ -108551,6 +108585,345 @@
       "exported": false
     },
     {
+      "id": "folio-assistant-core/schemas/classification-scheme.ts#ClassificationScheme",
+      "name": "ClassificationScheme",
+      "module": "folio-assistant-core/schemas/classification-scheme.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/classification-scheme.ts#ClassificationSchemeSchema",
+      "name": "ClassificationSchemeSchema",
+      "module": "folio-assistant-core/schemas/classification-scheme.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "$schema",
+          "type": "z.literal(CLASSIFICATION_SCHEME_SCHEMA)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "CLASSIFICATION_SCHEME_SCHEMA"
+        },
+        {
+          "name": "id",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "title",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "publisher",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "edition",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "source",
+          "type": "z .object({ href: z.string().url(), file: z.string().min(1), sha256: z.string().regex(/^[0-9a-f]{64}$/), pages: z.numbe…",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "z .object({ href: string().url(), file: string().min(1), sha256: string().regex(/^[0-9a-f]{64}$/), pages: numbe…"
+        },
+        {
+          "name": "subclasses",
+          "type": "z.array(z.string().min(1)).min(1)",
+          "optional": false,
+          "array": true,
+          "card": "1..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The subclasses read (`QA`, `QB`, `QC`); one root concept each."
+        },
+        {
+          "name": "concepts",
+          "type": "z.array(ConceptSchema).min(1)",
+          "optional": false,
+          "array": true,
+          "card": "1..*",
+          "utype": "ConceptSchema[]"
+        },
+        {
+          "name": "stats",
+          "type": "z.record(z.string(), z.unknown())",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "record",
+          "links": {
+            "record": "https://zod.dev/api#records"
+          },
+          "doc": "The producer's own accounting: words read, words placed, lines left unplaced."
+        },
+        {
+          "name": "producedBy",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "folio-assistant-core/schemas/classification-scheme.ts#ConceptSchema"
+      ],
+      "unresolved": [],
+      "external": [
+        "CLASSIFICATION_SCHEME_SCHEMA",
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/classification-scheme.ts#Concept",
+      "name": "Concept",
+      "module": "folio-assistant-core/schemas/classification-scheme.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/classification-scheme.ts#ConceptNoteSchema",
+      "name": "ConceptNoteSchema",
+      "module": "folio-assistant-core/schemas/classification-scheme.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "kind",
+          "type": "z.enum(NOTE_KINDS)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "enum",
+          "links": {
+            "enum": "https://zod.dev/api#enums"
+          }
+        },
+        {
+          "name": "text",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The note as printed."
+        },
+        {
+          "name": "refs",
+          "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The class numbers the note names, as full notations (`QA76.9.A43`, `T50.5`)."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "NOTE_KINDS",
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/classification-scheme.ts#ConceptSchema",
+      "name": "ConceptSchema",
+      "module": "folio-assistant-core/schemas/classification-scheme.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "id",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Stable id: the notation for a numbered concept; `<subclass>-h<NNNN>` for a heading."
+        },
+        {
+          "name": "notation",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The class number with its subclass letters (`QA611.35`). Absent on a heading."
+        },
+        {
+          "name": "kind",
+          "type": "z.enum(CONCEPT_KINDS)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "enum",
+          "links": {
+            "enum": "https://zod.dev/api#enums"
+          }
+        },
+        {
+          "name": "caption",
+          "type": "z.string()",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The caption as printed (`skos:prefLabel`)."
+        },
+        {
+          "name": "broader",
+          "type": "z.string().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The parent concept's id; absent only on a subclass root."
+        },
+        {
+          "name": "span",
+          "type": "z.object({ from: z.string().min(1), to: z.string().min(1) }).strict().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "object",
+          "links": {
+            "object": "https://zod.dev/api#objects"
+          },
+          "doc": "First and last class number below this concept, in shelf order. Computed."
+        },
+        {
+          "name": "status",
+          "type": "z.enum([\"current\", \"bracketed\"]).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "enum",
+          "links": {
+            "enum": "https://zod.dev/api#enums"
+          },
+          "doc": "`bracketed`: a number printed in parentheses, no longer used."
+        },
+        {
+          "name": "see",
+          "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "For a `see-reference`: where the topic is classed instead."
+        },
+        {
+          "name": "notes",
+          "type": "z.array(ConceptNoteSchema).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "ConceptNoteSchema[]"
+        },
+        {
+          "name": "page",
+          "type": "z.number().int().positive()",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "number",
+          "links": {
+            "number": "https://zod.dev/api#numbers"
+          },
+          "doc": "The page of the source it is printed on."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "folio-assistant-core/schemas/classification-scheme.ts#ConceptNoteSchema"
+      ],
+      "unresolved": [],
+      "external": [
+        "CONCEPT_KINDS",
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
       "id": "folio-assistant-core/schemas/dublin-core-render.ts#DcSubject",
       "name": "DcSubject",
       "module": "folio-assistant-core/schemas/dublin-core-render.ts",
@@ -112665,6 +113038,485 @@
       "unresolved": [],
       "external": [],
       "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/linked-classification.ts#LinkedClassification",
+      "name": "LinkedClassification",
+      "module": "folio-assistant-core/schemas/linked-classification.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/linked-classification.ts#LinkedClassificationCrossCheckSchema",
+      "name": "LinkedClassificationCrossCheckSchema",
+      "module": "folio-assistant-core/schemas/linked-classification.ts",
+      "kind": "zod-object",
+      "doc": "The report comparing a linked classification with the same scheme read from",
+      "fields": [
+        {
+          "name": "$schema",
+          "type": "z.literal(LINKED_CLASSIFICATION_CROSS_CHECK_SCHEMA)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "LINKED_CLASSIFICATION_CROSS_CHECK_SCHEMA"
+        },
+        {
+          "name": "graph",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "printed",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "numbersInBoth",
+          "type": "z.number().int().nonnegative()",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "number",
+          "links": {
+            "number": "https://zod.dev/api#numbers"
+          }
+        },
+        {
+          "name": "captionsAgree",
+          "type": "z.number().int().nonnegative()",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "number",
+          "links": {
+            "number": "https://zod.dev/api#numbers"
+          }
+        },
+        {
+          "name": "onlyInLinkedData",
+          "type": "z.number().int().nonnegative()",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "number",
+          "links": {
+            "number": "https://zod.dev/api#numbers"
+          }
+        },
+        {
+          "name": "onlyInPrinted",
+          "type": "z.number().int().nonnegative()",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "number",
+          "links": {
+            "number": "https://zod.dev/api#numbers"
+          }
+        },
+        {
+          "name": "captionsDiffer",
+          "type": "z.array(z.object({ notation: z.string(), linkedData: z.string(), printed: z.string() }).strict())",
+          "optional": false,
+          "array": true,
+          "card": "0..*",
+          "utype": "object[]",
+          "links": {
+            "object": "https://zod.dev/api#objects"
+          }
+        },
+        {
+          "name": "onlyInPrintedSample",
+          "type": "z.array(z.string())",
+          "optional": false,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "note",
+          "type": "z.string()",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "LINKED_CLASSIFICATION_CROSS_CHECK_SCHEMA",
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/linked-classification.ts#LinkedClassificationSchema",
+      "name": "LinkedClassificationSchema",
+      "module": "folio-assistant-core/schemas/linked-classification.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "$schema",
+          "type": "z.literal(LINKED_CLASSIFICATION_SCHEMA)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "LINKED_CLASSIFICATION_SCHEMA"
+        },
+        {
+          "name": "@context",
+          "type": "z.record(z.string(), z.unknown())",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "record",
+          "links": {
+            "record": "https://zod.dev/api#records"
+          }
+        },
+        {
+          "name": "id",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "title",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "publisher",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "scheme",
+          "type": "z.string().url()",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The scheme's IRI at its authority."
+        },
+        {
+          "name": "classScheme",
+          "type": "z.string().url().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "source",
+          "type": "z .object({ route: z.string().min(1), roots: z.array(z.string().min(1)).min(1), retrievedAt: z.string().min(1), store: …",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "z .object({ route: string().min(1), roots: array(string().min(1)).min(1), retrievedAt: string().min(1), store: …"
+        },
+        {
+          "name": "stats",
+          "type": "z.record(z.string(), z.number())",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "record",
+          "links": {
+            "record": "https://zod.dev/api#records"
+          }
+        },
+        {
+          "name": "producedBy",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "concepts",
+          "type": "z.array(LinkedConceptSchema).min(1)",
+          "optional": false,
+          "array": true,
+          "card": "1..*",
+          "utype": "LinkedConceptSchema[]"
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "folio-assistant-core/schemas/linked-classification.ts#LinkedConceptSchema"
+      ],
+      "unresolved": [],
+      "external": [
+        "LINKED_CLASSIFICATION_SCHEMA",
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/linked-classification.ts#LinkedConcept",
+      "name": "LinkedConcept",
+      "module": "folio-assistant-core/schemas/linked-classification.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-core/schemas/linked-classification.ts#LinkedConceptSchema",
+      "name": "LinkedConceptSchema",
+      "module": "folio-assistant-core/schemas/linked-classification.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "iri",
+          "type": "z.string().url()",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The authority's IRI for the concept; the key every citation uses."
+        },
+        {
+          "name": "notation",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The class number as the authority writes it (`skos:notation`)."
+        },
+        {
+          "name": "label",
+          "type": "z.string()",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "`madsrdf:authoritativeLabel`, or the authority's caption."
+        },
+        {
+          "name": "types",
+          "type": "z.array(z.string().min(1))",
+          "optional": false,
+          "array": true,
+          "card": "1..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "RDF types as CURIEs (`lcc:ClassNumber`, `lcc:Range`, `madsrdf:Topic`, `skos:Concept`)."
+        },
+        {
+          "name": "broader",
+          "type": "z.array(z.string().min(1))",
+          "optional": false,
+          "array": true,
+          "card": "1..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Codes of the broader concepts, in the authority's own spelling. Empty at a root."
+        },
+        {
+          "name": "status",
+          "type": "z.enum([\"current\", \"deprecated\", \"withdrawn\"])",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "enum",
+          "links": {
+            "enum": "https://zod.dev/api#enums"
+          }
+        },
+        {
+          "name": "record",
+          "type": "z.object({ file: z.string().min(1), sha256: z.string().regex(/^([0-9a-f]{64})?$/) }).strict()",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "object",
+          "links": {
+            "object": "https://zod.dev/api#objects"
+          },
+          "doc": "The record the concept was read from: its path in the record store, and its SHA-256."
+        },
+        {
+          "name": "range",
+          "type": "z.object({ start: z.string().min(1), end: z.string().min(1) }).strict().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "object",
+          "links": {
+            "object": "https://zod.dev/api#objects"
+          },
+          "doc": "For a range: first and last number (`madsrdf:codeStart`, `madsrdf:codeEnd`)."
+        },
+        {
+          "name": "see",
+          "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "related",
+          "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "scopeNotes",
+          "type": "z.array(z.string()).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "created",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "First and last change-set dates in the record (YYYY-MM-DD)."
+        },
+        {
+          "name": "modified",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "lastSeen",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "For a `withdrawn` concept: the last date the authority served it."
+        },
+        {
+          "name": "upstreamNotes",
+          "type": "z.array(z.string()).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Defects found in the authority's record, kept visible rather than repaired."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
       "exported": true
     },
     {
@@ -162918,6 +163770,22 @@
       "array": false
     },
     {
+      "from": "folio-assistant-core/schemas/classification-scheme.ts#ClassificationSchemeSchema",
+      "to": "folio-assistant-core/schemas/classification-scheme.ts#ConceptSchema",
+      "via": "concepts",
+      "kind": "field",
+      "optional": false,
+      "array": true
+    },
+    {
+      "from": "folio-assistant-core/schemas/classification-scheme.ts#ConceptSchema",
+      "to": "folio-assistant-core/schemas/classification-scheme.ts#ConceptNoteSchema",
+      "via": "notes",
+      "kind": "field",
+      "optional": true,
+      "array": true
+    },
+    {
       "from": "folio-assistant-core/schemas/dublin-core.ts#DcFieldSchema",
       "to": "folio-assistant-core/schemas/dublin-core.ts#DcValueSchema",
       "via": "values",
@@ -163636,6 +164504,14 @@
       "kind": "field",
       "optional": false,
       "array": false
+    },
+    {
+      "from": "folio-assistant-core/schemas/linked-classification.ts#LinkedClassificationSchema",
+      "to": "folio-assistant-core/schemas/linked-classification.ts#LinkedConceptSchema",
+      "via": "concepts",
+      "kind": "field",
+      "optional": false,
+      "array": true
     },
     {
       "from": "folio-assistant-core/schemas/materialization.ts#GatesSchema",
@@ -173334,6 +174210,18 @@
       ]
     },
     {
+      "id": "folio-classification-scheme",
+      "source": "node-kind",
+      "instance": "folio-assistant-core",
+      "parents": [],
+      "subclasses": [],
+      "typologies": [
+        "linked-classification"
+      ],
+      "page": "en/folio-assistant-core/folio-classification-scheme/",
+      "note": "folio-assistant-core/schemas/classification-scheme.ts#ClassificationSchemeKind — an export this reader does not model as a declaration"
+    },
+    {
       "id": "folio-conjecture-register",
       "source": "node-kind",
       "instance": "folio-assistant-sci",
@@ -173574,6 +174462,30 @@
       ],
       "page": "en/cat-harness-tools/folio-library-section-map/v1/",
       "note": "cat-harness-tools/schemas/library/entry-section-map.ts#SectionMapKind — an export this reader does not model as a declaration"
+    },
+    {
+      "id": "folio-linked-classification",
+      "source": "node-kind",
+      "instance": "folio-assistant-core",
+      "parents": [],
+      "subclasses": [],
+      "typologies": [
+        "linked-classification"
+      ],
+      "page": "en/folio-assistant-core/folio-linked-classification/",
+      "note": "folio-assistant-core/schemas/linked-classification.ts#LinkedClassificationKind — an export this reader does not model as a declaration"
+    },
+    {
+      "id": "folio-linked-classification-cross-check",
+      "source": "node-kind",
+      "instance": "folio-assistant-core",
+      "parents": [],
+      "subclasses": [],
+      "typologies": [
+        "linked-classification"
+      ],
+      "page": "en/folio-assistant-core/folio-linked-classification-cross-check/",
+      "note": "folio-assistant-core/schemas/linked-classification.ts#LinkedClassificationCrossCheckKind — an export this reader does not model as a declaration"
     },
     {
       "id": "folio-lsi-index/v1",

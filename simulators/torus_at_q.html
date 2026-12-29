@@ -1,33 +1,37 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en" class="qu"><head>
 <script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><script src="lib/qou-theme.js"></script>
+<link rel="stylesheet" href="lib/qou-ui.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Torus at q: shears and traces</title>
 <link rel="stylesheet" href="lib/qou-figure.css">
 <script src="lib/qou-sim.js"></script>
 <style>
 :root{--ink:#16181c;--ctx:#8a8f96;--ghost:#d5d7da;--acc:#1f4e9e;--c1:#1f4e9e;--c2:#f0a03a;--c3:#2a9d55;--c4:#8e44ad;--c5:#c0392b;--fa:#dfe8f5;--fb:#f6e7cc}
 *{box-sizing:border-box;min-width:0}
-body{font-family:"DejaVu Serif","STIX Two Text",Georgia,serif;margin:0;background:#fff;color:var(--ink)}
+body{font-family:"DejaVu Serif","STIX Two Text",Georgia,serif;margin:0;background:var(--qu-bg);color:var(--qu-ink)}
 .wrap{max-width:1240px;margin:0 auto;padding:14px 18px}
 h1{font-weight:600;font-size:1.45em;margin:.1em 0 .2em}
-.sub{color:#555;font-size:.92em;margin-bottom:.6em;max-width:95ch}
+.sub{color:var(--qu-mute);font-size:.92em;margin-bottom:.6em;max-width:95ch}
 .badge{display:inline-block;background:#fde9c8;border:1px solid #e6b35c;border-radius:4px;padding:0 6px;font-size:.8em;font-style:normal}
 .layout{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:16px;align-items:start}
 .panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 @media(max-width:900px){.layout,.panels{grid-template-columns:minmax(0,1fr)}}
-.card{border:1px solid #e2e2e2;border-radius:6px;padding:10px;background:#fff}
+/* The cards are the paper's figures: they stay on white paper in both schemes. */
+.card{border:1px solid var(--qu-line);border-radius:10px;padding:10px;background:#fff;color:var(--ink)}
 .card h3{margin:0 0 .3em;font-size:1.02em;font-weight:600}
-.cap{font-size:.84em;color:#444;margin-top:.4em;line-height:1.4}
+.cap{font-size:.84em;color:var(--qu-mute);margin-top:.4em;line-height:1.4}
 label{display:block;margin:.5em 0 .1em;font-size:.93em}
-input[type=range]{width:100%;height:28px;accent-color:#16181c}
-button{font:inherit;font-size:.9em;padding:8px 10px;margin:3px 3px 0 0;border:1px solid #999;border-radius:6px;background:#f5f5f2;cursor:pointer;min-height:40px}
-button.on{background:#16181c;color:#fff;border-color:#16181c}
+input[type=range]{width:100%;height:28px}
+button{margin:3px 3px 0 0;min-height:40px}
+button.on{background:var(--qu-acc);color:var(--qu-acc-ink)}
 table{border-collapse:collapse;font-size:.86em;width:100%}
-td,th{padding:3px 4px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+td,th{padding:3px 4px;border-bottom:1px solid var(--qu-line);text-align:left;vertical-align:top}
 .ok{color:#1d6b38}.bad{color:#b33}
 .sw{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:4px;border-radius:2px}
 svg text{font-family:inherit;fill:var(--ink)}
+.card .cap{color:#444}
 </style><link rel="stylesheet" href="../assets/css/navbar.css"><script src="../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../assets/js/navbar.js" defer></script><script src="../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../assets/css/navbar-row.css"><script src="../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../assets/page-layout.css" data-fa-page-layout><script src="../assets/page-layout.js" defer data-fa-page-layout></script><script src="../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content=".."></head><body><script type="application/json" id="fa-navbar-row" data-fa-root=".." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="..">{"data":"rail-2dtsu7qepqi","here":"/simulators/torus_at_q.html"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div><div class="wrap">
 <h1>Bring's systole torus is two ideal triangles; three shears fix every trace, and at <i>q</i> = e<sup>2π<i>i</i>/<i>N</i></sup> each trace becomes <i>N</i> quantum eigenvalues</h1>
 <div class="sub">Every number is computed on the page from the shears; <code>computations/figures/torus_at_q/torus_at_q_snapshot.py</code> recomputes the same values in mpmath at 60 digits. Bring's shears solve the exact system of <code>computations/probes/bring_q_geodesics/bring_shears.py</code>.</div>

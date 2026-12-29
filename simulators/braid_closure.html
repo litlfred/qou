@@ -1,16 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="qu">
 <head>
 <script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
 
 <meta charset="UTF-8">
+<script src="lib/qou-theme.js"></script>
+<link rel="stylesheet" href="lib/qou-ui.css">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Braid Closure Geometry</title>
 <script src="lib/figure-provenance.js"></script>
 <script src="lib/qou-sim.js"></script>
 <style>
 :root { --bg:#fafbff; --fg:#1a1a2e; --muted:#667; --panel:#eef1f8; --line:#ccd; }
-@media (prefers-color-scheme: dark) { :root { --bg:#14151c; --fg:#e4e6ef; --muted:#9aa; --panel:#20222c; --line:#3a3d4a; } }
+/* dark follows the site switch via lib/qou-theme.js */
+:root[data-theme=dark] { --bg:#14151c; --fg:#e4e6ef; --muted:#9aa; --panel:#20222c; --line:#3a3d4a; }
 body { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; margin: 16px; color: var(--fg); background: var(--bg); }
 h2 { font-size: 16px; letter-spacing: 0.06em; margin: 0 0 8px; }
 .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--panel); padding: 10px; border-radius: 8px; }

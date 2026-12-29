@@ -17,7 +17,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/WenzlPath/RamSeminormal.lean",
-      "line": 331
+      "line": 334
      },
      "package": "qou",
      "module": "BraidKnotOctonion.WenzlPath.RamSeminormal",
@@ -53,7 +53,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/WenzlPath/RamSeminormal.lean",
-      "line": 365
+      "line": 368
      },
      "package": "qou",
      "module": "BraidKnotOctonion.WenzlPath.RamSeminormal",

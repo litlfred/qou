@@ -98,7 +98,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/AistonMorton/Central.lean",
-      "line": 442
+      "line": 447
      },
      "package": "qou",
      "module": "HeckeTemperleyLieb.AistonMorton.Central",
@@ -125,7 +125,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/AistonMorton/Central.lean",
-      "line": 267
+      "line": 272
      },
      "package": "qou",
      "module": "HeckeTemperleyLieb.AistonMorton.Central",

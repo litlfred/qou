@@ -17,7 +17,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/QuasiMatrix.lean",
-      "line": 106
+      "line": 109
      },
      "package": "qou",
      "module": "MathlibExt.TwistedGroupAlgebra.QuasiMatrix",
@@ -36,7 +36,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/Basic.lean",
-      "line": 312
+      "line": 314
      },
      "package": "qou",
      "module": "MathlibExt.TwistedGroupAlgebra.Basic",
@@ -72,7 +72,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/NormForm.lean",
-      "line": 458
+      "line": 461
      },
      "package": "qou",
      "module": "MathlibExt.TwistedGroupAlgebra.NormForm",
@@ -144,7 +144,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/CayleyDicksonAlgebra.lean",
-      "line": 295
+      "line": 298
      },
      "package": "qou",
      "module": "MathlibExt.TwistedGroupAlgebra.CayleyDicksonAlgebra",
@@ -212,7 +212,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComeasuringCoaction.lean",
-      "line": 278
+      "line": 275
      },
      "package": "qou",
      "module": "MathlibExt.DualQuasiBialgebra.ComeasuringCoaction",
@@ -367,7 +367,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/DualQuasiBialgebra/ComoduleAlgebra.lean",
-      "line": 345
+      "line": 336
      },
      "package": "qou",
      "module": "MathlibExt.DualQuasiBialgebra.ComoduleAlgebra",
@@ -471,7 +471,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/NormForm.lean",
-      "line": 244
+      "line": 247
      },
      "package": "qou",
      "module": "MathlibExt.TwistedGroupAlgebra.NormForm",
@@ -490,7 +490,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/NormForm.lean",
-      "line": 283
+      "line": 286
      },
      "package": "qou",
      "module": "MathlibExt.TwistedGroupAlgebra.NormForm",
@@ -692,7 +692,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/NormForm.lean",
-      "line": 297
+      "line": 300
      },
      "package": "qou",
      "module": "MathlibExt.TwistedGroupAlgebra.NormForm",
@@ -711,7 +711,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/NormForm.lean",
-      "line": 430
+      "line": 433
      },
      "package": "qou",
      "module": "MathlibExt.TwistedGroupAlgebra.NormForm",
@@ -730,7 +730,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/NormForm.lean",
-      "line": 446
+      "line": 449
      },
      "package": "qou",
      "module": "MathlibExt.TwistedGroupAlgebra.NormForm",
@@ -779,7 +779,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/NormForm.lean",
-      "line": 492
+      "line": 495
      },
      "package": "qou",
      "module": "MathlibExt.TwistedGroupAlgebra.NormForm",
@@ -847,7 +847,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/CayleyDicksonAlgebra.lean",
-      "line": 189
+      "line": 192
      },
      "package": "qou",
      "module": "MathlibExt.TwistedGroupAlgebra.CayleyDicksonAlgebra",
@@ -1796,7 +1796,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/QuasiMatrix.lean",
-      "line": 332
+      "line": 337
      },
      "package": "qou",
      "module": "MathlibExt.TwistedGroupAlgebra.QuasiMatrix",
@@ -1815,7 +1815,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedGroupAlgebra/QuasiMatrix.lean",
-      "line": 542
+      "line": 547
      },
      "package": "qou",
      "module": "MathlibExt.TwistedGroupAlgebra.QuasiMatrix",
@@ -2452,12 +2452,12 @@
     {
      "path": "folio/quantum-observable-universe/eightfold-way",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/eightfold-way"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/eightfold-way"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     }
    ]
   }

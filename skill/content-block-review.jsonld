@@ -10,7 +10,7 @@
       "title": "Content Block Review (qou overlay)",
       "description": "qou overlay of the folio-assistant-sci `content-block-review` skill: review content blocks for structure, Lean rules, cross-references, status and naming. Holds only the checks and severities qou adds: the three-way result status, the model rules and the `QOU.*` namespace.",
       "instructionsPath": "skills/local/content-block-review.md",
-      "instructionLines": 46,
+      "instructionLines": 47,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,

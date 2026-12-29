@@ -17,7 +17,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/HadjiMortonIdempotent.lean",
-      "line": 196
+      "line": 199
      },
      "package": "qou",
      "module": "BraidKnotOctonion.HadjiMortonIdempotent",
@@ -119,7 +119,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/OS/HadjiMortonEveryRing.lean",
-      "line": 209
+      "line": 225
      },
      "package": "qou",
      "module": "BraidKnotOctonion.OS.HadjiMortonEveryRing",
@@ -341,17 +341,17 @@
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/particles-defined",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6e75ee64114577f6f7e3d32bece9749633f10f89/folio/quantum-observable-universe/particles-defined"
+     "href": "https://github.com/litlfred/qou/tree/9846f9fc931f1d2454400b084dc840391c88bfa2/folio/quantum-observable-universe/particles-defined"
     }
    ]
   }

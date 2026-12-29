@@ -8552,12 +8552,7 @@
    "reference": "qou.computations.q-pinning-50-digit.derived_50_digit.q | precision: 6",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-archimedean-realisation/quantum-dilog-convergence-scope.md",
-    "folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.md",
-    "folio/quantum-observable-universe/observations/q-deformed-nuclear-models-comparison.md",
-    "folio/speculative-open-problems/cross-problem-unification/qou-obstruction-millennium-specializations.md",
-    "folio/speculative-open-problems/cross-problem-unification/six-rung-obstruction-hierarchy.md",
-    "folio/speculative-open-problems/yang-mills-framing/ym-coamenability-and-continuum-walls.md"
+    "folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.md"
    ],
    "formatted": "1.10998",
    "value": "1.109978595642739046681795129380001752700065561029011556974045769999095",
@@ -8569,19 +8564,39 @@
    }
   },
   {
-   "key": "qou.computations.q-pinning-50-digit.derived_50_digit.q",
-   "reference": "qou.computations.q-pinning-50-digit.derived_50_digit.q | precision: 7",
+   "key": "qou.computations.q0-proton-pin-50-digit.data.q",
+   "reference": "qou.computations.q0-proton-pin-50-digit.data.q | precision: 6",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/mass-archimedean-realisation/quantum-dilog-convergence-scope.md",
+    "folio/quantum-observable-universe/observations/q-deformed-nuclear-models-comparison.md",
+    "folio/speculative-open-problems/cross-problem-unification/qou-obstruction-millennium-specializations.md",
+    "folio/speculative-open-problems/cross-problem-unification/six-rung-obstruction-hierarchy.md",
+    "folio/speculative-open-problems/yang-mills-framing/ym-coamenability-and-continuum-walls.md"
+   ],
+   "formatted": "1.10998",
+   "value": "1.1099785827513808075916690956107688798744991218736",
+   "provenance": {
+    "file": "computations/q0-proton-pin-50-digit.witness.json",
+    "path": "data.q",
+    "commitSha": "a2f236694eb0da5d129a4251d82255904507051c",
+    "scriptHash": "05a750c30312"
+   }
+  },
+  {
+   "key": "qou.computations.q0-proton-pin-50-digit.data.q",
+   "reference": "qou.computations.q0-proton-pin-50-digit.data.q | precision: 7",
    "state": "resolved",
    "usedIn": [
     "folio/quantum-observable-universe/observations/fcc-gamow-teller-halflife-benchmarks.md"
    ],
    "formatted": "1.109979",
-   "value": "1.109978595642739046681795129380001752700065561029011556974045769999095",
+   "value": "1.1099785827513808075916690956107688798744991218736",
    "provenance": {
-    "file": "computations/q-pinning-50-digit.witness.json",
-    "path": "derived_50_digit.q",
-    "commitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
-    "scriptHash": "9c29a9d259cd"
+    "file": "computations/q0-proton-pin-50-digit.witness.json",
+    "path": "data.q",
+    "commitSha": "a2f236694eb0da5d129a4251d82255904507051c",
+    "scriptHash": "05a750c30312"
    }
   },
   {
