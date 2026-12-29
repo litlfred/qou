@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-29T16:41:13Z",
+  "prov:generatedAtTime": "2026-12-29T17:08:07Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,23 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-term-completeness-by-sector-2026-12-29/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-term-completeness-by-sector-2026-12-29/_build-record.json"
+      },
+      "slug": "claude-term-completeness-by-sector-2026-12-29",
+      "branch": "claude/term-completeness-by-sector-2026-12-29",
+      "commit": "e75a3dfa440495d46bd161ebd65c2829d30caf97",
+      "builtAt": "2026-12-29T16:51:37Z",
+      "newPages": 44,
+      "pr": 21525,
+      "title": "Which terms a formula can have: sector by cluster, for pairs, many bodies and the grid"
+    },
     {
       "@id": "./claude-isospin-from-colour-2026-12-29/",
       "@type": [
@@ -103,23 +120,6 @@
       "newPages": 52,
       "pr": 21541,
       "title": "What the three strands give of nuclear isospin"
-    },
-    {
-      "@id": "./claude-term-completeness-by-sector-2026-12-29/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-term-completeness-by-sector-2026-12-29/_build-record.json"
-      },
-      "slug": "claude-term-completeness-by-sector-2026-12-29",
-      "branch": "claude/term-completeness-by-sector-2026-12-29",
-      "commit": "9ad8a34be298feaaf04cacf4eaec50655b7c7b8b",
-      "builtAt": "2026-12-29T12:34:50Z",
-      "newPages": 47,
-      "pr": 21525,
-      "title": "Which terms a formula can have: sector by cluster, for pairs, many bodies and the grid"
     },
     {
       "@id": "./claude-project-thread-4gtp9r/",
