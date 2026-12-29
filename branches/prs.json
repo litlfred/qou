@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T14:34:11Z",
- "generatedBy": "preview-index.yml run 52542165644",
+ "generatedAt": "2026-12-29T14:53:00Z",
+ "generatedBy": "preview-index.yml run 52545664730",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -114,6 +114,38 @@
   }
  },
  "prs": [
+  {
+   "number": 21544,
+   "title": "Isospin from colour, and the q of the nuclear bond",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "cd4c88da4afbbfa08e244535abc4ab6764c9b88d",
+   "branch": "claude/isospin-from-colour-2026-12-29",
+   "updatedAt": "2026-12-29T14:49:39Z",
+   "createdAt": "2026-12-29T14:49:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM7464RVkeCxGyvWbzq9JH2g"
+   }
+  },
+  {
+   "number": 21543,
+   "title": "Time as a Dehn twist, and the lantern relation for any number of strands",
+   "stage": "ready",
+   "labels": [],
+   "head": "c9135c561a2dd221935f1656e4908f89969742d7",
+   "branch": "claude/dehn-twist-lantern-2026-12-29",
+   "updatedAt": "2026-12-29T14:40:01Z",
+   "createdAt": "2026-12-29T14:40:00Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMM4HWoDJC3oMRa7hF2AoksK"
+   }
+  },
   {
    "number": 21542,
    "title": "Quantum universe has two axioms, Time and Frame; the integral moves to W1",
