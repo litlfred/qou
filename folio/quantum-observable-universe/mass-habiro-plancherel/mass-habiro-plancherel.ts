@@ -216,8 +216,6 @@ export default chapter({
         "q-beta-over-e0-classical-vanishing",
         "q-beta-over-e0-classical-vanishing-ladder-reading",
         "q-beta-over-e0-classical-vanishing-proof",
-        "coloured-jones-q-holonomic",
-        "coloured-jones-twist-knots",
         "habiro-cyclotomic-series",
         "habiro-cyclotomic-series-proof",
         "habiro-bar-involution",
