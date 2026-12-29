@@ -90,9 +90,49 @@ Because V0 failed, the handedness was fixed by the literature anchor (V1) and co
 
 **What this means for the volume-conjecture link.** The canonical lift complement is a two-cusped manifold whose volume grows with geodesic length, while the knots K themselves are almost never hyperbolic (section 5). So if a Markov-trace / Jones object is to see hyperbolic volume along this family, it has to be an invariant of the two-component link K ∪ T (a coloured Jones or Kashaev invariant of a link), not of K alone. None of these volumes equals a corpus volume, so nothing here is wired to the paper.
 
+## 5c. Kashaev invariants of the four hyperbolic Lorenz knots, bean qou-lz7k (added 2026-12-29)
+
+**What is measured.** The Kashaev invariant ⟨K⟩_N = J_N(K; e^{2πi/N}) for N = 2 … 36 (three 3-braid knots) and N = 2 … 12 (K5_10, which needs 4 strands), and how fast it grows. The Kashaev–Murakami–Murakami volume conjecture predicts ⟨K⟩_N ~ N^{3/2}·e^{N·Vol/2π}. This is numerical evidence about a conjecture; nothing here enters a proof, a Lean file or a content block. Preregistration: [`PREREGISTRATION_kashaev.md`](../../computations/probes/lorenz_modular_knots/PREREGISTRATION_kashaev.md), committed before the code.
+
+**Literature read first.** Garoufalidis and Zagier (arXiv 2111.06645, SIGMA 20 (2024) 055) study the (−2,3,7) pretzel knot = 12n242 = m016 in depth, including its Kashaev invariant and its level-2 behaviour; its Kashaev invariant has no known positive state-sum formula and is computed through the Garoufalidis–Koutschan recursion (arXiv 1101.2844). Nothing was found for the other three knots.
+
+**Method.** The coloured Jones polynomial from the U_q(sl₂) R-matrix on the N-dimensional module, evaluated at q = e^{2πi/N} in ball arithmetic (python-flint, 320 bits), sector by sector over total weight, closing all strands but one with the q^{H/2} trace. Every value is a certified ball; the radii are below 10⁻¹⁴ in v_N. Script: [`kashaev_growth_probe.py`](../../computations/probes/lorenz_modular_knots/kashaev_growth_probe.py); scoring: [`analyze_kashaev.py`](../../computations/probes/lorenz_modular_knots/analyze_kashaev.py); log: [`analysis_kashaev.log`](../../computations/probes/lorenz_modular_knots/analysis_kashaev.log).
+
+**Gates (all pass).**
+
+| gate | test | result |
+|---|---|---|
+| K0 | at N = 2 the invariant is the Jones polynomial (computed independently through Temperley–Lieb) at three generic q | passes for exactly one choice of closing weight and framing unit; that choice is used throughout |
+| K1 | ⟨4₁⟩_N = Σ_k |(q;q)_k|² for N = 2 … 12 | passes |
+| K2 | |⟨3₁⟩_N| = |Σ_k (q;q)_k| for N = 2 … 12 | passes |
+| K3 | the open-strand operator is a scalar (both diagonal entries agree as balls) | passes on every row. Six 14n6022 rows (N = 31 … 36) were first flagged because my tolerance (10⁻⁴⁰ relative) was tighter than the ball radius; with a ball-overlap test they were recomputed and agree to the same digits. |
+
+**Predictions.** Model: v_N = 2π·log|⟨K⟩_N|/N fitted as V + a·log N/N + b/N + c/N² by least squares on N = 10 … N_max. The preregistration fixes N_max as the largest N reached within 20 minutes of compute per knot; by the recorded per-N times that is N = 34 for the three 3-braid knots and N = 10 for K5_10. The runs went on to N = 36 (and N = 12 for K5_10); those extra rows are used only in the exploratory fits below. In these units the predicted log coefficient is a = 3π, so the quantity compared with 3/2 in P2 is a/(2π), the exponent of N in the prefactor. (The preregistration wrote "a within 25 % of 3/2"; it meant this exponent, so the pass band is 1.125 … 1.875.)
+
+| knot | Vol | P1: fitted V, error (preregistered, N = 10 … 34) | P2: exponent a/(2π) | P3: |⟨K⟩_N| increasing from N = 6 |
+|---|---|---|---|---|
+| 12n242 (m016) | 2.828122 | 2.81728, −0.38 %: **pass** | 1.63: **pass** | **pass** (to N = 36) |
+| 12n725 (v2642) | 5.916746 | 5.91907, +0.039 %: **pass** | 1.49: **pass** | **pass** (to N = 36) |
+| 14n6022 (m223) | 4.124903 | 4.04611, −1.91 %: **pass, narrowly** | 2.00: **fails** | **pass** (to N = 36) |
+| K5_10 (m211) | 4.082091 | not scoreable: the budget ends at N = 10 | not scoreable | **fails**: 2968.9 at N = 9, 2195.3 at N = 10 |
+
+P4 (12n242, qualitative only): the even-N and odd-N values separate clearly (4-term V: −0.07 % on even N, −3.7 % on odd N), which is the kind of parity dependence a level-2 knot shows. No digit-by-digit comparison with Garoufalidis–Zagier was made.
+
+**Exploratory refits (not preregistered; reported because they change the reading of the 14n6022 result).** Using all rows to N = 36 the preregistered model gives 12n242 −0.53 %, 12n725 +0.031 %, 14n6022 −1.57 % (exponents 1.65, 1.49, 1.92). Moving the window to N ≥ 16 or fixing the exponent at 3/2 brings all three 3-braid knots close to their volumes:
+
+| knot | 4-term, N = 16 … 36 | 3-term (V, a, b), N = 16 … 36 | exponent fixed at 3/2, N = 16 … 36 |
+|---|---|---|---|
+| 12n242 | +0.61 % (exponent 1.35) | +0.054 % (exponent 1.47) | −0.075 % |
+| 12n725 | −0.010 % (exponent 1.51) | +0.26 % (exponent 1.39) | +0.005 % |
+| 14n6022 | +0.30 % (exponent 1.40) | +0.15 % (exponent 1.45) | −0.016 % |
+
+So the 14n6022 exponent failure under the preregistered model looks like a short-N effect of the four-parameter fit (at N = 10 the 1/N² term is still large and trades off against the log term), not a disagreement with the conjecture. That is a reading of exploratory fits; the preregistered verdict stays a fail. K5_10 swings strongly between even and odd N at these sizes (|⟨K⟩_12| = 13455); each parity increases on its own, but N = 12 is too short to fit. Reaching N ≈ 20 for a 4-strand knot needs a faster method (cost grows about as N⁷ here).
+
+**What this means.** For three of the four hyperbolic Lorenz knots, Kashaev growth follows the volume conjecture's form to well under 1 % with the predicted N^{3/2} prefactor, and two of them pass every preregistered test and the third passes P1 but misses the exponent band. These are four knots that the Lorenz/modular family produces and are not the knots the paper uses, so nothing is wired to the paper. The open question carried forward is the canonical-lift link K ∪ T of section 5b, whose volume grows with geodesic length: its link Kashaev invariant is not computed.
+
 ## 6. What this does not do, and the honest next steps
 
-- **No Kashaev invariant or coloured Jones growth was computed** for the four hyperbolic Lorenz knots. The 8₁₈ result shows that term-wise positivity of the Habiro sum can fail, so each knot needs its own check.
+- Kashaev growth is now computed for the four hyperbolic Lorenz knots (section 5c): 12n242 and 12n725 pass every preregistered test, 14n6022 passes P1 and misses the exponent band (exploratory refits put it within 0.3 %), K5_10 is too short to score and is not monotone. Coloured Jones at other roots of unity, and a 4-strand method fast enough for K5_10 at N ≈ 20, are not done.
 - The canonical-lift link K ∪ trefoil is now built and measured (section 5b). Its link invariants (Jones of the two-component link, Kashaev at the second component) are not computed.
 - **The Bring analogue (route 1) was not attempted.** The ambient manifold there is not S³, so the Jones polynomial must be replaced by WRT-type invariants of that manifold.
 
@@ -110,4 +150,10 @@ Canonical-lift volumes (section 5b), about 20 seconds:
 
 ```bash
 reset; cd ~/space_cats/qou && git fetch && git switch claude/project-thread-f4zssc && git pull && python3 computations/probes/lorenz_modular_knots/canonical_lift_probe.py 11 && python3 computations/probes/lorenz_modular_knots/analyze_canonical_lift.py
+```
+
+Kashaev growth (section 5c). The three 3-braid knots to N = 36 take several hours each (the last N about 5 minutes); K5_10 to N = 12 about 50 minutes:
+
+```bash
+reset; cd ~/space_cats/qou && git fetch && git switch claude/project-thread-f4zssc && git pull && pip install python-flint mpmath && cd computations/probes/lorenz_modular_knots && python3 kashaev_growth_probe.py gates && python3 kashaev_growth_probe.py run 36 12n242 12n725 14n6022 && python3 kashaev_growth_probe.py run 12 K5_10 && python3 analyze_kashaev.py 10 34
 ```
