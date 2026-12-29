@@ -74,14 +74,20 @@ theorem isSplitLink_of_flat (L : PolygonalLink ℝ (Fin 3 → ℝ)) (hL : ∀ i 
     constructor
     · rintro ⟨i, a, rfl⟩; exact ⟨⟨i, a⟩, rfl⟩
     · rintro ⟨⟨i, a⟩, rfl⟩; exact ⟨i, a, rfl⟩
-  · rw [Finset.mem_compl, Finset.mem_singleton]
-    exact fun H => one_ne_zero (congrArg Fin.val H)
+  · refine Finset.mem_compl.2 fun H => ?_
+    have H' : (⟨1, hk⟩ : Fin L.k) = i₀ := Finset.mem_singleton.1 H
+    exact one_ne_zero (congrArg Fin.val H')
   · obtain rfl := Finset.mem_singleton.1 hi
     show ((L.comp i₀).v a + (1 * h i₀) • e) 2 ≤ 0
-    simp [h, hL]
+    simp [h]
+    exact (hL i₀ a).le
   · have hi' : i ≠ i₀ := fun H => hi (Finset.mem_singleton.2 H)
     show 0 < ((L.comp i).v a + (1 * h i) • e) 2
-    simp [h, hL, hi', e]
+    simp [h, hi', e]
+    rw [hL i a]
+    split_ifs with hii
+    · exact absurd hii hi'
+    · simp
 
 namespace GeomBraid
 
