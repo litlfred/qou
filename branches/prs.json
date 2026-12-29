@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T08:54:35Z",
- "generatedBy": "preview-index.yml run 52485621562",
+ "generatedAt": "2026-12-29T09:29:56Z",
+ "generatedBy": "preview-index.yml run 52491314828",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,19 +110,317 @@
  },
  "prs": [
   {
+   "number": 21501,
+   "title": "More pages fully proved in Lean, with corrections (issues 21420\u201321478)",
+   "stage": "ready",
+   "labels": [],
+   "head": "ee778e7fe23adfc904e559df8015798cbb66fdfb",
+   "branch": "claude/twenty-two-proved-pages-2026-12-29",
+   "updatedAt": "2026-12-29T09:28:02Z",
+   "createdAt": "2026-12-29T08:32:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
+   }
+  },
+  {
+   "number": 21423,
+   "title": "Correct wrong claims on six pages, each fully proved in Lean",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4e5b945e7fd90a91191781c180c2af2243d00ae2",
+   "branch": "claude/correct-six-pages-fully-proved-g0novz",
+   "updatedAt": "2026-12-29T09:28:01Z",
+   "createdAt": "2026-12-28T21:43:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21403,
+   "title": "Fifteen pages fully proved: Specht modules, Frobenius dual, regular representation, trace expansions, lifting",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "53f017c8bb2028d0fbbadf097cea55a29d5b73e2",
+   "branch": "claude/fifteen-pages-traces-duals-g0novz",
+   "updatedAt": "2026-12-29T09:28:00Z",
+   "createdAt": "2026-12-28T20:51:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 20995,
+   "title": "Proton rows: cite the proton relation, not the Borromean volume as mass",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "949d7594aa090c9a95bd91aa5d0e1154f66befb4",
+   "branch": "claude/defsync-proton-volume-2026-12-27",
+   "updatedAt": "2026-12-29T09:27:37Z",
+   "createdAt": "2026-12-27T20:13:40Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20392,
+   "title": "Restate six new T3 Lean modules without linear maps or submodules",
+   "stage": "ready",
+   "labels": [],
+   "head": "725edd2a040682e11c1adb01696c88030e1fc88a",
+   "branch": "claude/pretx-six-restate-2026-12-27",
+   "updatedAt": "2026-12-29T09:24:44Z",
+   "createdAt": "2026-12-27T03:15:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
+   }
+  },
+  {
+   "number": 19940,
+   "title": "Correct def:chebyshev-torus-coefficients (owner card: broad meaning)",
+   "stage": "ready",
+   "labels": [],
+   "head": "64a6f91314a04c8977be9fb4faf8093c3bc60b6c",
+   "branch": "claude/chebyshev-torus-fix-2026-12-26",
+   "updatedAt": "2026-12-29T09:22:55Z",
+   "createdAt": "2026-12-26T13:36:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
+  },
+  {
+   "number": 20430,
+   "title": "tnz6 b10: tet_sum and tet_im_pos beside the algebra they restate",
+   "stage": "ready",
+   "labels": [],
+   "head": "140039451fe4a086bc9002040c7c10653d63fa2a",
+   "branch": "claude/strangle-hyperbolic-volume-tnz6-b10",
+   "updatedAt": "2026-12-29T09:18:36Z",
+   "createdAt": "2026-12-27T04:15:33Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20395,
+   "title": "Skein: restate the remaining (J) blocks in (H) (qou-8bxv, part 2)",
+   "stage": "ready",
+   "labels": [],
+   "head": "71b6b08a786998e5c2985df44fc69f7520d9d281",
+   "branch": "claude/skein-h-rest-2026-12-27",
+   "updatedAt": "2026-12-29T09:16:29Z",
+   "createdAt": "2026-12-27T03:16:08Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
+  },
+  {
+   "number": 21485,
+   "title": "Volume II one-line proofs: the muon pattern",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "15a73330d0d02ee0e2af7d184a663852e51acecf",
+   "branch": "claude/project-thread-gfuy0s",
+   "updatedAt": "2026-12-29T09:14:10Z",
+   "createdAt": "2026-12-29T08:06:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu4LimGEftzQiY4FmVZbMGDq"
+   }
+  },
+  {
+   "number": 21512,
+   "title": "Audit which axioms each definition needs, and run the vacuum/aether check",
+   "stage": "ready",
+   "labels": [],
+   "head": "5ea1a5357b20903f8876a05de0af5d681c3e96ad",
+   "branch": "claude/axiom-level-audit-2026-12-29",
+   "updatedAt": "2026-12-29T09:08:48Z",
+   "createdAt": "2026-12-29T09:02:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMTfshMAFaEw1EqRmWj4x5TZ"
+   }
+  },
+  {
+   "number": 21513,
+   "title": "Lean: one rule for the surface constants of 1/\u03b1 and the electroweak relation",
+   "stage": "ready",
+   "labels": [],
+   "head": "2028346b8bc17db999f4d112fadc13b8f08353f6",
+   "branch": "claude/surface-constant-carriers",
+   "updatedAt": "2026-12-29T09:06:10Z",
+   "createdAt": "2026-12-29T09:06:08Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 21481,
+   "title": "Area law for SU(3) at every coupling on a lattice of fixed width (Lean)",
+   "stage": "ready",
+   "labels": [],
+   "head": "f2818c0296ce0e2fcd49913320150c0b3e85f1e5",
+   "branch": "claude/confinement-every-coupling-slab-2026-12-28",
+   "updatedAt": "2026-12-29T09:05:40Z",
+   "createdAt": "2026-12-29T08:00:38Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
+   }
+  },
+  {
+   "number": 21095,
+   "title": "Probe: Lorenz (modular) knots, Markov-trace Jones vs hyperbolic volume (Bring tiling route)",
+   "stage": "ready",
+   "labels": [],
+   "head": "7f954a9a9066550dab5f12842336a29b0bfab88c",
+   "branch": "claude/project-thread-f4zssc",
+   "updatedAt": "2026-12-29T09:05:40Z",
+   "createdAt": "2026-12-28T00:36:54Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu8PRkctqhpxLtkwexu37SZD"
+   }
+  },
+  {
+   "number": 21480,
+   "title": "The Haar state of SU_q(3) exists and is unique (Lean)",
+   "stage": "ready",
+   "labels": [],
+   "head": "cad2a3d0b4852150a4b4acdd3024f3b912a34984",
+   "branch": "claude/confinement-suq3-haar-existence-2026-12-28",
+   "updatedAt": "2026-12-29T09:05:39Z",
+   "createdAt": "2026-12-29T08:00:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
+   }
+  },
+  {
+   "number": 20476,
+   "title": "Area law at strong coupling for SU_q(3), uniform in q",
+   "stage": "ready",
+   "labels": [],
+   "head": "8e31cd38ddca373ad87d13f3b5074d80431ba9eb",
+   "branch": "claude/confinement-suq3-instance-2026-12-27",
+   "updatedAt": "2026-12-29T09:05:37Z",
+   "createdAt": "2026-12-27T05:45:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
+   }
+  },
+  {
    "number": 20428,
    "title": "Area law at strong coupling when observables do not commute",
    "stage": "ready",
    "labels": [],
    "head": "7660a168260b1aa072b6090a99ea33811d4df392",
    "branch": "claude/confinement-noncommuting-2026-12-27",
-   "updatedAt": "2026-12-29T08:53:07Z",
+   "updatedAt": "2026-12-29T09:05:36Z",
    "createdAt": "2026-12-27T04:11:50Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
    }
+  },
+  {
+   "number": 21511,
+   "title": "Confinement: SU(3) area law on the full four-dimensional lattice for beta up to 3/10",
+   "stage": "ready",
+   "labels": [],
+   "head": "28f6e846353ef539e5b75c172309988808840f6d",
+   "branch": "claude/confinement-time-layers-2026-12-29",
+   "updatedAt": "2026-12-29T09:02:29Z",
+   "createdAt": "2026-12-29T09:02:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
+   }
+  },
+  {
+   "number": 21510,
+   "title": "Clear the 10 self-stale witnesses blocking the accuracy check",
+   "stage": "draft",
+   "labels": [
+    "needs-owner-merge"
+   ],
+   "head": "29ac3346700eb2e1a11f7db84976ef07c87de6d9",
+   "branch": "claude/project-thread-7rdrue",
+   "updatedAt": "2026-12-29T08:59:09Z",
+   "createdAt": "2026-12-29T08:59:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21408,
+   "title": "beans: qou-sq52 loop invariants (Rogers-Ramanujan trace proof)",
+   "stage": "ready",
+   "labels": [],
+   "head": "d0fd0b800e381a27e576c1a2ea73b2f9f470d29e",
+   "branch": "claude/bean-sq52-trace-lemma-2026-12-28",
+   "updatedAt": "2026-12-29T08:58:42Z",
+   "createdAt": "2026-12-28T20:58:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   }
+  },
+  {
+   "number": 21508,
+   "title": "Page: clock version of Huygens for the q-spiral",
+   "stage": "draft",
+   "labels": [],
+   "head": "cc36913031f18806c90e0a0437a2e33023168dbb",
+   "branch": "claude/project-thread-92drbm",
+   "updatedAt": "2026-12-29T08:57:33Z",
+   "createdAt": "2026-12-29T08:57:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWzGFB4S8svpBtmvock1Tjw"
+   }
+  },
+  {
+   "number": 21507,
+   "title": "Conductor seven survey: no built braided object carries the forced spectrum",
+   "stage": "ready",
+   "labels": [],
+   "head": "3408baedfde4677b756763e2a8baf56c06321cd6",
+   "branch": "claude/conductor-seven-survey-2026-12-29",
+   "updatedAt": "2026-12-29T08:57:25Z",
+   "createdAt": "2026-12-29T08:57:25Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 21487,
@@ -137,21 +435,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 21091,
-   "title": "Lean placement: Lean themes first, LCC as a second index; papers classified",
-   "stage": "ready",
-   "labels": [],
-   "head": "78c4ad5b59c74d2b8fac4266040567a12a578e90",
-   "branch": "claude/project-thread-qyour9",
-   "updatedAt": "2026-12-29T08:52:40Z",
-   "createdAt": "2026-12-28T00:04:54Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
    }
   },
   {
@@ -328,21 +611,6 @@
    "thread": {}
   },
   {
-   "number": 21408,
-   "title": "beans: qou-sq52 loop invariants (Rogers-Ramanujan trace proof)",
-   "stage": "ready",
-   "labels": [],
-   "head": "7bcd1783ffea14cd27a0b07d76bc3ef18638677d",
-   "branch": "claude/bean-sq52-trace-lemma-2026-12-28",
-   "updatedAt": "2026-12-29T08:38:51Z",
-   "createdAt": "2026-12-28T20:58:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
-   }
-  },
-  {
    "number": 21494,
    "title": "Conductor seven: the forced twist spectrum, and quadratic crossings ruled out",
    "stage": "ready",
@@ -448,18 +716,6 @@
    "thread": {}
   },
   {
-   "number": 21503,
-   "title": "Regenerate ACCURACY.md (stale witness hashes block the site publish)",
-   "stage": "ready",
-   "labels": [],
-   "head": "4fbe1efd0d137f342dd82c9481f3df5c07f7f040",
-   "branch": "claude/accuracy-regen-1798533251",
-   "updatedAt": "2026-12-29T08:35:35Z",
-   "createdAt": "2026-12-29T08:34:32Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 20170,
    "title": "Retire duplicate Kohno Lean file; block for Kohno Thm 1.2.8 type A (qou-whlc)",
    "stage": "ready",
@@ -501,55 +757,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   }
-  },
-  {
-   "number": 21423,
-   "title": "Correct wrong claims on six pages, each fully proved in Lean",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "72ecac2c4dcc67aa987ad3a5e204a533b5e0452e",
-   "branch": "claude/correct-six-pages-fully-proved-g0novz",
-   "updatedAt": "2026-12-29T08:32:34Z",
-   "createdAt": "2026-12-28T21:43:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21403,
-   "title": "Fifteen pages fully proved: Specht modules, Frobenius dual, regular representation, trace expansions, lifting",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "47229cfd8dda2650e1334d1acbf876682e51c658",
-   "branch": "claude/fifteen-pages-traces-duals-g0novz",
-   "updatedAt": "2026-12-29T08:32:34Z",
-   "createdAt": "2026-12-28T20:51:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21501,
-   "title": "More pages fully proved in Lean, with corrections (issues 21420\u201321478)",
-   "stage": "ready",
-   "labels": [],
-   "head": "bfef6b6dfa794bf1a6d0843939b9ffcc756e8e2f",
-   "branch": "claude/twenty-two-proved-pages-2026-12-29",
-   "updatedAt": "2026-12-29T08:32:33Z",
-   "createdAt": "2026-12-29T08:32:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
    }
   },
   {
@@ -719,23 +926,6 @@
    }
   },
   {
-   "number": 21485,
-   "title": "Volume II one-line proofs: the muon pattern",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "15a73330d0d02ee0e2af7d184a663852e51acecf",
-   "branch": "claude/project-thread-gfuy0s",
-   "updatedAt": "2026-12-29T08:14:28Z",
-   "createdAt": "2026-12-29T08:06:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu4LimGEftzQiY4FmVZbMGDq"
-   }
-  },
-  {
    "number": 21484,
    "title": "MathlibExt KG backfill batch 2: 16 reference blocks (qou-9ckr)",
    "stage": "ready",
@@ -761,36 +951,6 @@
    "createdAt": "2026-12-26T11:11:22Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21481,
-   "title": "Area law for SU(3) at every coupling on a lattice of fixed width (Lean)",
-   "stage": "ready",
-   "labels": [],
-   "head": "18d639600c7c20e9fa129699a1e03e738d4afe68",
-   "branch": "claude/confinement-every-coupling-slab-2026-12-28",
-   "updatedAt": "2026-12-29T08:00:38Z",
-   "createdAt": "2026-12-29T08:00:38Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
-   }
-  },
-  {
-   "number": 21480,
-   "title": "The Haar state of SU_q(3) exists and is unique (Lean)",
-   "stage": "ready",
-   "labels": [],
-   "head": "a782d38e5699aea5cd7f5f58a7bf2a79e4bc9f9b",
-   "branch": "claude/confinement-suq3-haar-existence-2026-12-28",
-   "updatedAt": "2026-12-29T08:00:25Z",
-   "createdAt": "2026-12-29T08:00:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
-   }
   },
   {
    "number": 21460,
@@ -1123,21 +1283,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgFwYju7JGVNMEnaA2u4B77T"
    },
    "preview": "claude-project-thread-l02lr3"
-  },
-  {
-   "number": 20476,
-   "title": "Area law at strong coupling for SU_q(3), uniform in q",
-   "stage": "ready",
-   "labels": [],
-   "head": "0f4ce2f4c78d087b94d526922a58b7e7cc918bc2",
-   "branch": "claude/confinement-suq3-instance-2026-12-27",
-   "updatedAt": "2026-12-28T21:19:34Z",
-   "createdAt": "2026-12-27T05:45:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
-   }
   },
   {
    "number": 21374,
@@ -1607,21 +1752,6 @@
    }
   },
   {
-   "number": 20392,
-   "title": "Restate six new T3 Lean modules without linear maps or submodules",
-   "stage": "ready",
-   "labels": [],
-   "head": "a1fbe154fae7c307e711c32ad2c8644e3eaa676c",
-   "branch": "claude/pretx-six-restate-2026-12-27",
-   "updatedAt": "2026-12-28T14:45:17Z",
-   "createdAt": "2026-12-27T03:15:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   }
-  },
-  {
    "number": 20368,
    "title": "pre-transcription baseline: record the 15 card-admitted modules, shrink 25 drained rows",
    "stage": "ready",
@@ -1667,27 +1797,6 @@
    "thread": {},
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21095,
-   "title": "Probe: Lorenz (modular) knots, Markov-trace Jones vs hyperbolic volume (Bring tiling route)",
-   "stage": "ready",
-   "labels": [],
-   "head": "b9717d22e72c9a9866fc0d514302310e244df729",
-   "branch": "claude/project-thread-f4zssc",
-   "updatedAt": "2026-12-28T00:36:58Z",
-   "createdAt": "2026-12-28T00:36:54Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu8PRkctqhpxLtkwexu37SZD"
-   },
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false
@@ -1823,42 +1932,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
    },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20995,
-   "title": "Proton rows: cite the proton relation, not the Borromean volume as mass",
-   "stage": "ready",
-   "labels": [],
-   "head": "40e9e2bb8a67bdcd41c475affdb1129c9dfdf124",
-   "branch": "claude/defsync-proton-volume-2026-12-27",
-   "updatedAt": "2026-12-27T20:13:40Z",
-   "createdAt": "2026-12-27T20:13:40Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20980,
-   "title": "Separate nuclear from weak isospin in seven statements (Coulomb charge, N34/F8, colour conjecture)",
-   "stage": "ready",
-   "labels": [],
-   "head": "6f2feb533dfb65c0be12b69b5ff83ed447cf286e",
-   "branch": "claude/defsync-isospin-statements-2026-12-27",
-   "updatedAt": "2026-12-27T19:39:58Z",
-   "createdAt": "2026-12-27T19:39:58Z",
-   "author": "litlfred",
-   "thread": {},
    "checks": {
     "preflight": "",
     "qa": "",
@@ -2166,27 +2239,6 @@
    "preview": "claude-project-thread-rordpb"
   },
   {
-   "number": 20395,
-   "title": "Skein: restate the remaining (J) blocks in (H) (qou-8bxv, part 2)",
-   "stage": "ready",
-   "labels": [],
-   "head": "74aefe1a9218b54ba37ff7cb1661e90cda4fefb1",
-   "branch": "claude/skein-h-rest-2026-12-27",
-   "updatedAt": "2026-12-27T05:52:57Z",
-   "createdAt": "2026-12-27T03:16:08Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20432,
    "title": "Nuclear: what braids and chains allow in charge, surface and pairing terms (4 blocks)",
    "stage": "ready",
@@ -2369,24 +2421,6 @@
    "branch": "claude/np-density-divisor-20261226",
    "updatedAt": "2026-12-27T04:17:15Z",
    "createdAt": "2026-12-26T12:36:09Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "fail",
-    "qa": "",
-    "build": "",
-    "anyFail": true
-   }
-  },
-  {
-   "number": 20430,
-   "title": "tnz6 b10: tet_sum and tet_im_pos beside the algebra they restate",
-   "stage": "ready",
-   "labels": [],
-   "head": "38907458152bf4e3a9b1e2373f47eceea2db61c6",
-   "branch": "claude/strangle-hyperbolic-volume-tnz6-b10",
-   "updatedAt": "2026-12-27T04:15:34Z",
-   "createdAt": "2026-12-27T04:15:33Z",
    "author": "litlfred",
    "thread": {},
    "checks": {
@@ -3084,27 +3118,6 @@
    "createdAt": "2026-12-26T14:15:38Z",
    "author": "litlfred",
    "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 19940,
-   "title": "Correct def:chebyshev-torus-coefficients (owner card: broad meaning)",
-   "stage": "ready",
-   "labels": [],
-   "head": "d06d241f527cff71e0510e4b3c33291ca9a02211",
-   "branch": "claude/chebyshev-torus-fix-2026-12-26",
-   "updatedAt": "2026-12-26T13:45:38Z",
-   "createdAt": "2026-12-26T13:36:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   },
    "checks": {
     "preflight": "ok",
     "qa": "",
