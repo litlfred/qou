@@ -13,5 +13,5 @@ export default remark({
     "information-theory",
     "planck-computation",
   ],
-  uses: [],
+  uses: ["prop:skein-bar-antisymmetry"],
 });

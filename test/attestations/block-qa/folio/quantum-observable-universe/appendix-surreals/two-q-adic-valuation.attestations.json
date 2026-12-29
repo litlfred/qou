@@ -20,6 +20,21 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3debd4d48627",
+          "ts": "70f54ddd8d92",
+          "lean": "923deb6f2693"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank4",
+          "version": "v1"
+        },
+        "reviewed_tree": "b6eeed732939d18034a77bfd017d38f15e96d7ce",
+        "evidence": "Definition block. The Lean sibling TwoQAdicValuation is def := trivial and formalises nothing; the block now says so (lean.validation trivial, caveat 2026-12-29, owner ruling 2026-12-22), so narrative and Lean agree that the valuation v_{2}(P) = max{k : {2}_q^k | P} is stated in the narrative only. Notation now the geometric q-integer {2}_q = 1 + q."
       }
     ],
     "proof-statement-integrity": [

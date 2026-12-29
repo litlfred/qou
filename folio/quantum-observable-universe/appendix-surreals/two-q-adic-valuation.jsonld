@@ -12,7 +12,7 @@
   ],
   "label": "def:two-q-adic-valuation",
   "kind": "definition",
-  "title": "The $[2]_q$-adic valuation on the Skein module",
+  "title": "The $\\{2\\}_q$-adic valuation on the Skein module",
   "tags": [
     "contact-order",
     "adic-valuation",

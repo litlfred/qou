@@ -40,6 +40,20 @@
         },
         "reviewed_tree": "372506caa9074a12148e7191535a3808346bf10b",
         "evidence": "Relabel to geometric {2}_q,{3}_q; Lean uses (T1+1) and (T2+T1+1), statement unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "41281a5e6afe",
+          "ts": "9d61fa8cc570"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank4",
+          "version": "v1"
+        },
+        "reviewed_tree": "1a40a3a395ccada341c37ad6cf07b4bdd9ed5ab4",
+        "evidence": "Lean MathlibContrib CollatzSyracuseLift.q_syracuse_lift: two = T 1 + 1 and three = T 2 + T 1 + 1 are the geometric q-integers {2}_q, {3}_q the statement now defines; Step encodes {2}_q P' = P and {2}_q P' = {3}_q P + 1; the three conjuncts are items 1-3 (projection to the Syracuse map with parity, word-periodicity implies P(N+K) = P N, eventual integer periodicity puts P N on the three known cycles). Only notation changed in the block; claim unchanged."
       }
     ]
   }
