@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T22:58:28Z",
- "generatedBy": "preview-index.yml run 52631655766",
+ "generatedAt": "2026-12-29T23:04:04Z",
+ "generatedBy": "preview-index.yml run 52632959346",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,21 @@
  },
  "prs": [
   {
+   "number": 21640,
+   "title": "Move the fluid dynamics chapter to Volume 1",
+   "stage": "draft",
+   "labels": [],
+   "head": "b215a4fc4922205e029b528ab9bd7b281a417b4e",
+   "branch": "claude/fluid-dynamics-to-volume-i-2026-12-29",
+   "updatedAt": "2026-12-29T23:02:18Z",
+   "createdAt": "2026-12-29T23:02:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
+   }
+  },
+  {
    "number": 21638,
    "title": "Spin 1/2 at bare mass zero or negative: the observed strength stays between 0 and the bare one",
    "stage": "draft",
@@ -122,36 +137,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9g5EQ79ercrzuSuHihRkFi"
-   }
-  },
-  {
-   "number": 21637,
-   "title": "F31/F33 rows: the 2 as a covering ratio, the 12 as a canonical count, tau wording (no status change)",
-   "stage": "ready",
-   "labels": [],
-   "head": "6251c49494520cad6a0b646fb60c7ddb1478117e",
-   "branch": "claude/proton-muon-seam-rows-1798584863",
-   "updatedAt": "2026-12-29T22:56:14Z",
-   "createdAt": "2026-12-29T22:56:13Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu1FHiH95E2FKNYb6keh2FLR"
-   }
-  },
-  {
-   "number": 21634,
-   "title": "Move closed-access index to an annex; sync active-choice count; strip register history",
-   "stage": "ready",
-   "labels": [],
-   "head": "a4fc51ae032bd77759cf0cf4e6e01b36c8ee3cf8",
-   "branch": "claude/project-thread-m30nuh",
-   "updatedAt": "2026-12-29T22:55:52Z",
-   "createdAt": "2026-12-29T22:44:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu6WmfuhXv89NMrdbMPBTyBG"
    }
   },
   {
