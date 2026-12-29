@@ -58,6 +58,8 @@ Cohesive, specialized mathematical theories designed as standalone **Lean Reserv
 3. **Is it a small, general-purpose lemma fitting an existing `Mathlib.*` file?**
    - **Yes** → Curate under Tier-A `MathlibExt` with a `TODO upstream: Mathlib.<Module>` docstring tag (first verify via `lean_leansearch` / `lean_loogle` or `grep` in `.lake/packages/mathlib/Mathlib/` that Mathlib4 does not already have it!).
 
+The placement is re-checked per theorem afterwards by [`lean-mathlib-qa-audit`](lean-mathlib-qa-audit.md) (reuse and contribute verdicts, one ledger file per Lean file).
+
 ---
 
 ## 2a. Lean themes first, LCC as a second index (owner rulings 2026-12-27, 2026-12-28)

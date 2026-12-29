@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-sm-axioms-account",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:sm-axioms-account",
+  "kind": "remark",
+  "title": "What follows, and what the axioms leave out",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-standard-model",
+    "papers/quantum-observable-universe/blocks/prop-fundamental-strand-degree",
+    "papers/quantum-observable-universe/blocks/prop-strand-dimension-duality",
+    "papers/quantum-observable-universe/blocks/thm-crossing-from-loop-value",
+    "papers/quantum-observable-universe/blocks/prop-sm-charge",
+    "papers/quantum-observable-universe/blocks/prop-sm-anomalies",
+    "papers/quantum-observable-universe/blocks/prop-sm-handedness",
+    "papers/quantum-observable-universe/blocks/prop-sm-constituents-complete",
+    "papers/quantum-observable-universe/blocks/prop-independent-strands-meet",
+    "papers/quantum-observable-universe/blocks/prop-elementary-strand-force",
+    "papers/quantum-observable-universe/blocks/rem-elementary-strand-scope",
+    "papers/quantum-observable-universe/blocks/prop-three-generations-even-ladder"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-standard-model",
+  "tags": [
+    "assumptions",
+    "scope",
+    "axioms"
+  ],
+  "text": "sm-axioms-account.md",
+  "provenance": "authored"
+}

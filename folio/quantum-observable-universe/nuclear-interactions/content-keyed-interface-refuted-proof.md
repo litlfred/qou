@@ -1,6 +1,6 @@
-The argument uses one property of a factorisation: a function that factors through a map is constant on the fibres of that map. The two $pn$ channels lie in one fibre of $\mathrm{content}$, so any binding that factors through content must give them the same value. The observed pattern gives them values of opposite sign, so no factorisation can reproduce it.
+The argument uses one property of a factorisation: a function that factors through a map is constant on the fibres of that map. The two $pn$ channels lie in one fibre of $\mathrm{content}$, so any binding that factors through content must give them the same value. The sign premise gives them values of opposite sign, so no factorisation exists.
 
-**The premise from the pattern.** The pattern to be reproduced assigns positive binding to the spin-triplet $pn$ channel, which is bound, and non-positive binding to the spin-singlet $pn$ channel, which is unbound. Only these two signs enter the argument; no magnitude is used.
+**The sign premise.** The statement assigns positive binding to the spin-triplet $pn$ channel and non-positive binding to the spin-singlet $pn$ channel. Only these two signs enter the argument; no magnitude is used.
 
 **The contradiction.** Both channels contain one proton and one neutron, so $\mathrm{content}(pn\,{}^3S_1) = \mathrm{content}(pn\,{}^1S_0)$. If $B = \tilde B \circ \mathrm{content}$, then
 

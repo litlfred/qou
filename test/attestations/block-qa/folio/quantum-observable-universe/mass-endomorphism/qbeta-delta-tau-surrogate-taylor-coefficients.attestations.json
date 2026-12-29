@@ -7,36 +7,6 @@
     "path": "folio/quantum-observable-universe/mass-endomorphism/qbeta-delta-tau-surrogate-taylor-coefficients"
   },
   "criteria": {
-    "voice-branch-jargon": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Fixed: the \"1ppQ-Q$_\\beta$ coordination ledger\" line pointing at `docs/coordination/1ppq-qbeta.md` was removed; the cross-references now list only the parent block and the witness JSON.",
-        "reviewed_at": "2026-08-08T12:00:00Z",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/branch-jargon-rereview",
-          "agent_skill": "local/one-voice-audit"
-        }
-      }
-    ],
-    "milnor-amalgamated-flow": [
-      {
-        "result": "pass",
-        "notes": "Rewrote mass-endomorphism_seq9.md for Milnor standards: declarative voice, concise phrasing, removed colloquialisms.",
-        "reviewed_at": "2026-07-07T14:26:56.157033Z",
-        "reviewer": {
-          "kind": "agent",
-          "id": "milnor-editor",
-          "version": "v1",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.157033Z"
-        },
-        "field_hash": {
-          "md": "d898b6daa86e",
-          "ts": "c586c83a180d"
-        }
-      }
-    ],
     "proof-narrative-lean-equiv": [
       {
         "result": "pass",
@@ -99,6 +69,69 @@
           "reviewer": "agent:lean-backing-mass-endo-2026-12-07",
           "reviewed_at": "2026-12-07T19:01:06.078Z",
           "md": "b13344e62794"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "5fbf3b55bfad",
+          "ts": "3235013cc3ac",
+          "lean": "0d62852f18d4",
+          "lean_statement": "e95e2066c537"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol-i-particle-names-restamp-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T23:26:09.113Z",
+        "reviewed_sha": "6e76091b73f47ebaecf582871c51999e145e56bc",
+        "notes": "[re-stamp 2026-12-18] Diff read: particle names in the statement prose replaced by algebraic names (block, three-strand block, calibrated q_0, standard-tableau channels) for the three-volume reorg, on Carl's tap 'Yes, reword and re-attest'. No change to hypotheses, conclusions, formulas or the Lean, so the previous pass verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "e5dec111888b",
+          "ts": "3235013cc3ac",
+          "lean": "b565c8129e0e",
+          "lean_statement": "e95e2066c537"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank6bc-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "94d47e1a78495ec96f9f059b2c44eeee4ce54081",
+        "evidence": "Coefficient table unchanged and matches closed form; factor corrected to (q-1) since N(-1) = -12."
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Fixed: the \"1ppQ-Q$_\\beta$ coordination ledger\" line pointing at `docs/coordination/1ppq-qbeta.md` was removed; the cross-references now list only the parent block and the witness JSON.",
+        "reviewed_at": "2026-08-08T12:00:00Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-rereview",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Rewrote mass-endomorphism_seq9.md for Milnor standards: declarative voice, concise phrasing, removed colloquialisms.",
+        "reviewed_at": "2026-07-07T14:26:56.157033Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "milnor-editor",
+          "version": "v1",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.157033Z"
+        },
+        "field_hash": {
+          "md": "d898b6daa86e",
+          "ts": "c586c83a180d"
         }
       }
     ],

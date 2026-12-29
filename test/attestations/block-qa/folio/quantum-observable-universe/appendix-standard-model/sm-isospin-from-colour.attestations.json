@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "14ded5b4a631149bf38a0327033bf178a40aec07",
         "evidence": "Two independent read-only reviewers (separate subagents, 2026-12-29). The first agreed with the items and asked for the three-nucleon relations in Lean and narrower wording; both were done. The second read the corrected page and proof, agreed with all five items and hypotheses and redid the algebra. Neither compiled the Lean; the authoring session did (v4.35.0; axioms propext, Classical.choice, Quot.sound)."
+      },
+      {
+        "field_hash": {
+          "md": "ea933ba3f35b",
+          "ts": "caf8a665c356",
+          "lean": "44a2761c8ae4",
+          "lean_statement": "c054fe24ca3b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "be0ac78060be6b67ffed2978d046af592dc149be",
+        "evidence": "Recorded on 2026-12-29 by the agent that changed one link target in the closing paragraph (rem:sm-fc-assumptions was replaced by def:standard-model); it did not write the page or the proof. The statement, the proof and the Lean are unchanged. Items 1-5 and their hypotheses were read again against the conjuncts of isospin_from_colour and match. The Lean was not recompiled for this entry."
       }
     ]
   }

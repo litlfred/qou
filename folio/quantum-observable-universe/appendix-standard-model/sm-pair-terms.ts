@@ -6,7 +6,7 @@ export default proposition({
   tags: ["sector", "force", "completeness", "double-braiding"],
   proofs: ["prf:sm-pair-terms"],
   lean: { ref: "qou:QOU.StandardModel.TermAddresses.terms_of_a_pair", validation: "leanok" },
-  uses: ["def:standard-model-sectors", "prop:sector-independence", "prop:sm-constituents-complete", "def:strand-force"],
+  uses: ["def:standard-model", "prop:independent-strands-meet", "prop:sector-independence", "prop:sm-constituents-complete", "def:strand-force"],
   authorNotes: [
     { kind: "status", date: "2026-12-29", body: "Owner Carl 2026-12-29: \"now we can also use this to prove completeness on terms for things like mass, binding, alpha, beta etc according to the newly defined Std Model?\" Builds on prop:sm-constituents-complete; the per-formula comparison is docs/audits/2026-12-29-term-completeness-by-sector.md. Epic qou-x2v3." },
   ],

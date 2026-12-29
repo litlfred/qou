@@ -17,9 +17,13 @@
     "papers/quantum-observable-universe/blocks/prop-sm-constituents-complete",
     "papers/quantum-observable-universe/blocks/prop-phase-or-force",
     "papers/quantum-observable-universe/blocks/prop-sector-independence",
-    "papers/quantum-observable-universe/blocks/def-strand-degree"
+    "papers/quantum-observable-universe/blocks/def-strand-degree",
+    "papers/quantum-observable-universe/blocks/def-standard-model",
+    "papers/quantum-observable-universe/blocks/prop-sm-charge",
+    "papers/quantum-observable-universe/blocks/prop-elementary-strand-force",
+    "papers/quantum-observable-universe/blocks/prop-independent-strands-meet"
   ],
-  "leanRef": "qou:QOU.StandardModel.StrandGrid.constituents_complete",
+  "leanRef": "qou:QOU.StandardModel.Axioms.complete",
   "leanVerified": true,
   "text": "sm-constituents-complete-proof.md",
   "provenance": "authored"

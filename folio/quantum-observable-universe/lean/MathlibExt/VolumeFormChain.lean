@@ -13,8 +13,8 @@ A form of degree `k` on the letters `X`, over a ring, is a function `ω` on word
 
 * `FormRing ω k`: the ring on the letters whose laws are the partials of length two.
 * `formChain ω k`: the chain of the form, `b ⊗ u ↦ ∑ a, b x_a ⊗ ∂_a u`.
-* `formChain_exact_two`, `continuum_two`: for two letters and `ω = u x₀ x₁ + v x₁ x₀` with `u, v` not
-  zero, the chain is exact and the part of degree `t` has dimension `t + 1`.
+* `formChain_exact_two`, `continuum_two`: for two letters and `ω = u x₀ x₁ + v x₁ x₀` with units `u, v` of
+  a commutative ring (`u u' = 1`, `v v' = 1`), the chain is exact and the part of degree `t` has dimension `t + 1`.
 -/
 
 set_option autoImplicit false
@@ -167,7 +167,7 @@ section Two
 def pairForm (u v : K) : List (Fin 2) → K := fun w =>
   if w = [0, 1] then u else if w = [1, 0] then v else 0
 
-variable {K : Type*} [Field K] {u v : K}
+variable {u v u' v' : K}
 
 local notation "x₀" => FormRing.letter (pairForm u v) 2 0
 local notation "x₁" => FormRing.letter (pairForm u v) 2 1
@@ -190,24 +190,24 @@ theorem law : u • (x₀ * x₁) + v • (x₁ * x₀) = 0 := by
 def mono (u v : K) (p : ℕ × ℕ) : FormRing (pairForm u v) 2 :=
   FormRing.letter (pairForm u v) 2 1 ^ p.2 * FormRing.letter (pairForm u v) 2 0 ^ p.1
 
-theorem comm (hu : u ≠ 0) : x₀ * x₁ = (-(v / u)) • (x₁ * x₀) := by
+theorem comm (hu : u * u' = 1) : x₀ * x₁ = (-(v * u')) • (x₁ * x₀) := by
   have h := law (u := u) (v := v)
-  have : u • (x₀ * x₁ - (-(v / u)) • (x₁ * x₀)) = 0 := by
-    rw [smul_sub, smul_smul, mul_neg, mul_div_cancel₀ _ hu, neg_smul, sub_neg_eq_add]; exact h
-  exact sub_eq_zero.1 ((smul_eq_zero.1 this).resolve_left hu)
+  have h' := congrArg (u' • ·) h
+  simp only [smul_add, smul_smul, smul_zero, mul_comm u' u, hu, one_smul, mul_comm u' v] at h'
+  exact (eq_neg_of_add_eq_zero_left h').trans (neg_smul (v * u') _).symm
 
-theorem pow_comm (hu : u ≠ 0) (a : ℕ) : x₀ ^ a * x₁ = (-(v / u)) ^ a • (x₁ * x₀ ^ a) := by
+theorem pow_comm (hu : u * u' = 1) (a : ℕ) : x₀ ^ a * x₁ = (-(v * u')) ^ a • (x₁ * x₀ ^ a) := by
   induction a with
   | zero => simp
   | succ a ih =>
     rw [pow_succ, mul_assoc, comm hu, mul_smul_comm, ← mul_assoc, ih, smul_mul_assoc, smul_smul,
-      mul_assoc, ← pow_succ' (-(v / u))]
+      mul_assoc, ← pow_succ' (-(v * u'))]
 
 theorem mono_mul_zero (a b : ℕ) : mono u v (a, b) * x₀ = mono u v (a + 1, b) := by
   simp [mono, mul_assoc, pow_succ]
 
-theorem mono_mul_one (hu : u ≠ 0) (a b : ℕ) :
-    mono u v (a, b) * x₁ = (-(v / u)) ^ a • mono u v (a, b + 1) := by
+theorem mono_mul_one (hu : u * u' = 1) (a b : ℕ) :
+    mono u v (a, b) * x₁ = (-(v * u')) ^ a • mono u v (a, b + 1) := by
   simp only [mono]
   rw [mul_assoc, pow_comm hu, mul_smul_comm, ← mul_assoc, ← pow_succ]
 
@@ -227,10 +227,10 @@ noncomputable def opOne (r : K) : Module.End K (ℕ × ℕ →₀ K) :=
   simp [opOne]
 
 /-- The ring acts on ordered words from the right. -/
-noncomputable def act (hu : u ≠ 0) :
+noncomputable def act (hu : u * u' = 1) :
     FormRing (pairForm u v) 2 →ₐ[K] (Module.End K (ℕ × ℕ →₀ K))ᵐᵒᵖ :=
   RingQuot.liftAlgHom K ⟨FreeAlgebra.lift K
-    ![MulOpposite.op opZero, MulOpposite.op (opOne (-(v / u)))], by
+    ![MulOpposite.op opZero, MulOpposite.op (opOne (-(v * u')))], by
     rintro _ _ ⟨h⟩
     rw [L_two, Submodule.mem_span_singleton] at h
     obtain ⟨c, rfl⟩ := h
@@ -239,26 +239,26 @@ noncomputable def act (hu : u ≠ 0) :
     refine Finsupp.lhom_ext fun p a => ?_
     simp [pairForm, Module.End.mul_apply, ← Finsupp.single_add]
     rw [pow_succ]
-    linear_combination (-(c * (-(v / u)) ^ p.1 * a)) * mul_div_cancel₀ v hu⟩
+    linear_combination (-(c * v * (-(v * u')) ^ p.1 * a)) * hu⟩
 
 /-- The coordinates in ordered words. -/
-noncomputable def coords (hu : u ≠ 0) : FormRing (pairForm u v) 2 →ₗ[K] (ℕ × ℕ →₀ K) where
+noncomputable def coords (hu : u * u' = 1) : FormRing (pairForm u v) 2 →ₗ[K] (ℕ × ℕ →₀ K) where
   toFun c := (act (v := v) hu c).unop (Finsupp.single (0, 0) 1)
   map_add' _ _ := by simp
   map_smul' _ _ := by simp
 
-theorem act_zero (hu : u ≠ 0) : act (v := v) hu x₀ = MulOpposite.op opZero := by
+theorem act_zero (hu : u * u' = 1) : act (v := v) hu x₀ = MulOpposite.op opZero := by
   simp [act, FormRing.letter]
 
-theorem act_one (hu : u ≠ 0) : act (v := v) hu x₁ = MulOpposite.op (opOne (-(v / u))) := by
+theorem act_one (hu : u * u' = 1) : act (v := v) hu x₁ = MulOpposite.op (opOne (-(v * u'))) := by
   simp [act, FormRing.letter]
 
-theorem coords_mul_zero (hu : u ≠ 0) (c : FormRing (pairForm u v) 2) :
+theorem coords_mul_zero (hu : u * u' = 1) (c : FormRing (pairForm u v) 2) :
     coords hu (c * x₀) = opZero (coords hu c) := by
   simp [coords, act_zero]
 
-theorem coords_mul_one (hu : u ≠ 0) (c : FormRing (pairForm u v) 2) :
-    coords hu (c * x₁) = opOne (-(v / u)) (coords hu c) := by
+theorem coords_mul_one (hu : u * u' = 1) (c : FormRing (pairForm u v) 2) :
+    coords hu (c * x₁) = opOne (-(v * u')) (coords hu c) := by
   simp [coords, act_one]
 
 /-- An element from its coordinates. -/
@@ -271,16 +271,16 @@ theorem ofCoords_opZero (m : ℕ × ℕ →₀ K) :
     Finsupp.lhom_ext fun p a => by simp [ofCoords, ← mono_mul_zero]
   exact LinearMap.congr_fun this m
 
-theorem ofCoords_opOne (hu : u ≠ 0) (m : ℕ × ℕ →₀ K) :
-    ofCoords u v (opOne (-(v / u)) m) = ofCoords u v m * x₁ := by
-  have : (ofCoords u v) ∘ₗ opOne (-(v / u)) = LinearMap.mulRight K x₁ ∘ₗ ofCoords u v :=
+theorem ofCoords_opOne (hu : u * u' = 1) (m : ℕ × ℕ →₀ K) :
+    ofCoords u v (opOne (-(v * u')) m) = ofCoords u v m * x₁ := by
+  have : (ofCoords u v) ∘ₗ opOne (-(v * u')) = LinearMap.mulRight K x₁ ∘ₗ ofCoords u v :=
     Finsupp.lhom_ext fun p a => by
       simp only [ofCoords, LinearMap.comp_apply, opOne_single, Finsupp.linearCombination_single,
         LinearMap.mulRight_apply, smul_mul_assoc, mono_mul_one hu, smul_smul]
       rw [mul_comm]
   exact LinearMap.congr_fun this m
 
-theorem ofCoords_coords_word (hu : u ≠ 0) (w : List (Fin 2)) :
+theorem ofCoords_coords_word (hu : u * u' = 1) (w : List (Fin 2)) :
     ofCoords u v (coords hu (w.map (FormRing.letter (pairForm u v) 2)).prod)
       = (w.map (FormRing.letter (pairForm u v) 2)).prod := by
   induction w using List.reverseRecOn with
@@ -291,7 +291,7 @@ theorem ofCoords_coords_word (hu : u ≠ 0) (w : List (Fin 2)) :
     · exact (congrArg _ (coords_mul_zero hu _)).trans ((ofCoords_opZero _).trans (by rw [ih]; rfl))
     · exact (congrArg _ (coords_mul_one hu _)).trans ((ofCoords_opOne hu _).trans (by rw [ih]; rfl))
 
-theorem ofCoords_coords (hu : u ≠ 0) {t : ℕ} {c : FormRing (pairForm u v) 2}
+theorem ofCoords_coords (hu : u * u' = 1) {t : ℕ} {c : FormRing (pairForm u v) 2}
     (hc : c ∈ part K (FormRing.letter (pairForm u v) 2) t) : ofCoords u v (coords hu c) = c := by
   have : part K (FormRing.letter (pairForm u v) 2) t
       ≤ LinearMap.eqLocus ((ofCoords u v) ∘ₗ coords hu) LinearMap.id := by
@@ -308,7 +308,7 @@ theorem opZero_injective : Function.Injective (opZero (K := K)) := by
     simp only [Prod.mk.injEq, Nat.add_right_cancel_iff] at h; exact Prod.ext h.1 h.2
 
 /-- **The letter `x₀` is not a zero divisor.** -/
-theorem eq_zero_of_mul (hu : u ≠ 0) {t : ℕ} {c : FormRing (pairForm u v) 2}
+theorem eq_zero_of_mul (hu : u * u' = 1) {t : ℕ} {c : FormRing (pairForm u v) 2}
     (hc : c ∈ part K (FormRing.letter (pairForm u v) 2) t) (h : c * x₀ = 0) : c = 0 := by
   have h1 := coords_mul_zero hu c
   rw [h, map_zero] at h1
@@ -317,7 +317,7 @@ theorem eq_zero_of_mul (hu : u ≠ 0) {t : ℕ} {c : FormRing (pairForm u v) 2}
 theorem mono_mem (a b : ℕ) : mono u v (a, b) ∈ part K (FormRing.letter (pairForm u v) 2) (a + b) :=
   Submodule.subset_span ⟨List.replicate b 1 ++ List.replicate a 0, by simp [add_comm], by simp [mono]⟩
 
-theorem coords_mono (hu : u ≠ 0) (a b : ℕ) :
+theorem coords_mono (hu : u * u' = 1) (a b : ℕ) :
     coords hu (mono u v (a, b)) = Finsupp.single (a, b) 1 := by
   induction a with
   | zero =>
@@ -329,7 +329,7 @@ theorem coords_mono (hu : u ≠ 0) (a b : ℕ) :
       rw [← this, coords_mul_one, ih]; simp
   | succ a ih => rw [← mono_mul_zero, coords_mul_zero, ih]; simp
 
-theorem part_eq_span (hu : u ≠ 0) (t : ℕ) : part K (FormRing.letter (pairForm u v) 2) t
+theorem part_eq_span (hu : u * u' = 1) (t : ℕ) : part K (FormRing.letter (pairForm u v) 2) t
     = Submodule.span K (Set.range fun i : Fin (t + 1) => mono u v (i, t - i)) := by
   apply le_antisymm
   · refine Submodule.span_le.2 ?_
@@ -364,7 +364,7 @@ theorem part_eq_span (hu : u ≠ 0) (t : ℕ) : part K (FormRing.letter (pairFor
     rwa [Nat.add_sub_cancel' (by omega : (i : ℕ) ≤ t)] at this
 
 /-- **The part of degree `t` has dimension `t + 1`.** -/
-theorem finrank_part_two (hu : u ≠ 0) (t : ℕ) :
+theorem finrank_part_two [Nontrivial K] (hu : u * u' = 1) (t : ℕ) :
     finrank K (part K (FormRing.letter (pairForm u v) 2) t) = t + 1 := by
   have li : LinearIndependent K fun i : Fin (t + 1) => mono u v ((i : ℕ), t - i) := by
     refine LinearIndependent.of_comp (coords hu) ?_
@@ -388,7 +388,7 @@ theorem del_one_pairForm : del 1 (pairForm u v) = v • delta [0] := by
 theorem del_delta (a b : Fin 2) : del a (delta (K := K) [b]) = if a = b then delta [] else 0 := by
   funext w; by_cases h : a = b <;> simp [del, delta, h]
 
-theorem L_one (hu : u ≠ 0) (hv : v ≠ 0) :
+theorem L_one (hu : u * u' = 1) (hv : v * v' = 1) :
     L (pairForm u v) 2 1 = Submodule.span K (Set.range ![delta [0], delta [1]]) := by
   apply le_antisymm
   · refine Submodule.span_le.2 ?_
@@ -408,10 +408,10 @@ theorem L_one (hu : u ≠ 0) (hv : v ≠ 0) :
     rw [del_one_pairForm] at h1
     rintro _ ⟨i, rfl⟩
     fin_cases i
-    · exact (Submodule.smul_mem_iff _ hv).1 h1
-    · exact (Submodule.smul_mem_iff _ hu).1 h0
+    · simpa [smul_smul, mul_comm v' v, hv] using Submodule.smul_mem _ v' h1
+    · simpa [smul_smul, mul_comm u' u, hu] using Submodule.smul_mem _ u' h0
 
-theorem L_zero (hu : u ≠ 0) : L (pairForm u v) 2 0 = Submodule.span K {delta []} := by
+theorem L_zero (hu : u * u' = 1) : L (pairForm u v) 2 0 = Submodule.span K {delta []} := by
   apply le_antisymm
   · refine Submodule.span_le.2 ?_
     rintro _ ⟨p, hp, rfl⟩
@@ -426,37 +426,26 @@ theorem L_zero (hu : u ≠ 0) : L (pairForm u v) 2 0 = Submodule.span K {delta [
         rw [ite_eq_right (by rintro rfl; exact hq rfl), ite_eq_right (by rintro rfl; exact hq rfl)]
       simp [delta, h _ this]
   · rw [Submodule.span_singleton_le_iff_mem]
-    refine (Submodule.smul_mem_iff _ hu).1 (Submodule.subset_span ⟨[0, 1], rfl, ?_⟩)
-    funext w; simp [delta, pairForm]
+    have h : u • delta (K := K) [] ∈ L (pairForm u v) 2 0 :=
+      Submodule.subset_span ⟨[0, 1], rfl, by funext w; simp [delta, pairForm]⟩
+    simpa [smul_smul, mul_comm u' u, hu] using Submodule.smul_mem _ u' h
 
-theorem finrank_L_two (hu : u ≠ 0) : finrank K (L (pairForm u v) 2 2) = 1 := by
-  rw [L_two]
-  exact finrank_span_singleton fun h => hu (by simpa [pairForm] using congrFun h [0, 1])
-
-theorem finrank_L_zero (hu : u ≠ 0) : finrank K (L (pairForm u v) 2 0) = 1 := by
-  rw [L_zero hu]
-  exact finrank_span_singleton fun h => one_ne_zero (α := K) (by simpa [delta] using congrFun h [])
-
-theorem finrank_L_one (hu : u ≠ 0) (hv : v ≠ 0) : finrank K (L (pairForm u v) 2 1) = 2 := by
-  have li : LinearIndependent K ![delta (K := K) [0], delta [1]] := by
-    rw [LinearIndependent.pair_iff]
-    intro s t h
-    have h0 := congrFun h [0]; have h1 := congrFun h [1]
-    simp [delta] at h0 h1
-    exact ⟨h0, h1⟩
-  rw [L_one hu hv, finrank_span_eq_card li, Fintype.card_fin]
+theorem finrank_L_zero [Nontrivial K] (hu : u * u' = 1) : finrank K (L (pairForm u v) 2 0) = 1 := by
+  have li : LinearIndependent K ![delta (K := K) []] :=
+    LinearIndependent.of_subsingleton' 0 fun c h => by simpa [delta] using congrFun h []
+  rw [L_zero hu, ← Matrix.range_cons_empty (delta (K := K) []) ![], finrank_span_eq_card li, Fintype.card_fin]
 
 /-- The constant partial. -/
-def one' (hu : u ≠ 0) : L (pairForm u v) 2 0 :=
+def one' (hu : u * u' = 1) : L (pairForm u v) 2 0 :=
   ⟨delta [], by rw [L_zero hu]; exact Submodule.mem_span_singleton_self _⟩
 
 /-- The letters among the partials. -/
-def letter' (hu : u ≠ 0) (hv : v ≠ 0) (a : Fin 2) : L (pairForm u v) 2 (0 + 1) :=
+def letter' (hu : u * u' = 1) (hv : v * v' = 1) (a : Fin 2) : L (pairForm u v) 2 (0 + 1) :=
   ⟨delta [a], by
     rw [L_one hu hv]
     exact Submodule.subset_span ⟨a, by fin_cases a <;> rfl⟩⟩
 
-theorem delL_letter (hu : u ≠ 0) (hv : v ≠ 0) (a b : Fin 2) :
+theorem delL_letter (hu : u * u' = 1) (hv : v * v' = 1) (a b : Fin 2) :
     delL (pairForm u v) 2 0 a (letter' hu hv b) = if a = b then one' hu else 0 := by
   apply Subtype.ext
   have := del_delta (K := K) a b
@@ -465,15 +454,15 @@ theorem delL_letter (hu : u ≠ 0) (hv : v ≠ 0) (a b : Fin 2) :
 /-- The form itself, among the partials. -/
 def top' (u v : K) : L (pairForm u v) 2 (0 + 1 + 1) := ⟨pairForm u v, pairForm_mem⟩
 
-theorem delL_top_zero (hu : u ≠ 0) (hv : v ≠ 0) :
+theorem delL_top_zero (hu : u * u' = 1) (hv : v * v' = 1) :
     delL (pairForm u v) 2 (0 + 1) 0 (top' u v) = u • letter' hu hv 1 :=
   Subtype.ext del_zero_pairForm
 
-theorem delL_top_one (hu : u ≠ 0) (hv : v ≠ 0) :
+theorem delL_top_one (hu : u * u' = 1) (hv : v * v' = 1) :
     delL (pairForm u v) 2 (0 + 1) 1 (top' u v) = v • letter' hu hv 0 :=
   Subtype.ext (del_one_pairForm (u := u))
 
-theorem eq_smul_one' (hu : u ≠ 0) (y : L (pairForm u v) 2 0) : ∃ c : K, y = c • one' hu := by
+theorem eq_smul_one' (hu : u * u' = 1) (y : L (pairForm u v) 2 0) : ∃ c : K, y = c • one' hu := by
   obtain ⟨y, hy⟩ := y
   have h := hy
   rw [L_zero hu, Submodule.mem_span_singleton] at h
@@ -487,9 +476,17 @@ theorem eq_smul_top' (y : L (pairForm u v) 2 (0 + 1 + 1)) : ∃ c : K, y = c •
   obtain ⟨c, rfl⟩ := h
   exact ⟨c, rfl⟩
 
+theorem eq_smul_letter' (hu : u * u' = 1) (hv : v * v' = 1) (y : L (pairForm u v) 2 (0 + 1)) :
+    ∃ c c' : K, y = c • letter' hu hv 0 + c' • letter' hu hv 1 := by
+  obtain ⟨y, hy⟩ := y
+  have h := hy
+  rw [show 0 + 1 = 1 from rfl, L_one hu hv, Submodule.mem_span_range_iff_exists_fun] at h
+  obtain ⟨c, rfl⟩ := h
+  exact ⟨c 0, c 1, Subtype.ext (by simp [Fin.sum_univ_two, letter'])⟩
+
 local notation "Lt" => FormRing.letter (pairForm u v) 2
 
-theorem split_letter (hu : u ≠ 0) (hv : v ≠ 0) (a : Fin 2) :
+theorem split_letter (hu : u * u' = 1) (hv : v * v' = 1) (a : Fin 2) :
     splitL (pairForm u v) 2 0 (letter' hu hv a) = (Pi.single a 1 : Fin 2 → K) ⊗ₜ one' hu := by
   simp only [splitL, LinearMap.sum_apply, LinearMap.comp_apply, delL_letter, TensorProduct.mk_apply]
   rw [Finset.sum_eq_single a]
@@ -497,7 +494,7 @@ theorem split_letter (hu : u ≠ 0) (hv : v ≠ 0) (a : Fin 2) :
   · intro c _ hc; simp [hc]
   · simp
 
-theorem split_top (hu : u ≠ 0) (hv : v ≠ 0) : splitL (pairForm u v) 2 (0 + 1) (top' u v)
+theorem split_top (hu : u * u' = 1) (hv : v * v' = 1) : splitL (pairForm u v) 2 (0 + 1) (top' u v)
     = u • (Pi.single 0 1 : Fin 2 → K) ⊗ₜ letter' hu hv 1
       + v • (Pi.single 1 1 : Fin 2 → K) ⊗ₜ letter' hu hv 0 := by
   simp [splitL, LinearMap.sum_apply, delL_top_zero hu hv, delL_top_one hu hv, TensorProduct.tmul_smul]
@@ -528,18 +525,83 @@ theorem generated_two (t : ℕ) : ∀ m ∈ part K Lt (t + 1), ∃ m₀ m₁ : p
     obtain ⟨a, b, rfl⟩ := h
     exact ⟨c • a, c • b, by simp [smul_add]⟩
 
-/-- **The chain of a form in two letters is exact.** -/
-theorem formChain_exact_two (hu : u ≠ 0) (hv : v ≠ 0) : (formChain (pairForm u v) 2).Exact 2 := by
-  refine Chain.exact_two (formChain (pairForm u v) 2) (a := u) (c := v) hu (Pi.single 0 1) (Pi.single 1 1)
-    (one' hu) (letter' hu hv 0) (letter' hu hv 1) (top' u v) (eq_smul_one' hu) eq_smul_top'
-    (finrank_L_zero hu) (finrank_L_one hu hv) (finrank_L_two hu)
-    (fun j hj => ?_) ((LinearMap.proj (R := K) (φ := fun _ : List (Fin 2) => K) [1]).comp
+/-- An element `m'` with `m x₀ + m' x₁ = 0` has no coordinate at `x₁ᵇ`. -/
+theorem coords_eq_zero (hu : u * u' = 1) {c c' : FormRing (pairForm u v) 2} (h : c * x₀ + c' * x₁ = 0) (n : ℕ) :
+    coords hu c' (0, n) = 0 := by
+  have h1 := congrArg (coords hu) h
+  rw [map_add, map_zero, coords_mul_zero, coords_mul_one] at h1
+  have z : ∀ m : ℕ × ℕ →₀ K, opZero m (0, n + 1) = 0 := fun m => by
+    have : (Finsupp.lapply (0, n + 1)) ∘ₗ opZero (K := K) = 0 := Finsupp.lhom_ext fun p a => by simp
+    exact LinearMap.congr_fun this m
+  have o : ∀ m : ℕ × ℕ →₀ K, opOne (-(v * u')) m (0, n + 1) = m (0, n) := fun m => by
+    have : (Finsupp.lapply (0, n + 1)) ∘ₗ opOne (-(v * u')) = Finsupp.lapply (R := K) (M := K) ((0, n) : ℕ × ℕ) :=
+      Finsupp.lhom_ext fun p a => by
+        obtain ⟨i, j⟩ := p
+        rcases i with _ | i <;> simp [Finsupp.single_apply]
+    exact LinearMap.congr_fun this m
+  have h2 := DFunLike.congr_fun h1 (0, n + 1)
+  rwa [Finsupp.add_apply, z, o, zero_add] at h2
+
+/-- An element of the part of degree `t` in ordered words. -/
+theorem exists_sum (hu : u * u' = 1) {t : ℕ} {c : FormRing (pairForm u v) 2} (hc : c ∈ part K Lt t) :
+    ∃ r : Fin (t + 1) → K, ∑ i, r i • mono u v ((i : ℕ), t - i) = c := by
+  rw [part_eq_span hu, Submodule.mem_span_range_iff_exists_fun] at hc
+  exact hc
+
+theorem coords_sum (hu : u * u' = 1) {t : ℕ} (r : Fin (t + 1) → K) :
+    coords hu (∑ i, r i • mono u v ((i : ℕ), t - i)) (0, t) = r 0 := by
+  simp only [map_sum, map_smul, coords_mono hu, Finsupp.finsetSum_apply, Finsupp.smul_apply]
+  rw [Finset.sum_eq_single 0]
+  · simp
+  · intro i _ hi
+    rw [Finsupp.single_eq_of_ne]
+    · simp
+    · intro h; exact hi (Fin.ext (by simpa using (congrArg Prod.fst h).symm))
+  · simp
+
+/-- **Division by `x₀`**: if `m x₀ + m' x₁ = 0`, then `m'` is a multiple of `x₀`. -/
+theorem exists_div (hu : u * u' = 1) {t : ℕ} {c c' : FormRing (pairForm u v) 2} (hc : c' ∈ part K Lt (t + 1))
+    (h : c * x₀ + c' * x₁ = 0) : ∃ n ∈ part K Lt t, c' = n * x₀ := by
+  obtain ⟨r, rfl⟩ := exists_sum hu hc
+  have h0 := coords_eq_zero hu h (t + 1)
+  rw [coords_sum hu] at h0
+  refine ⟨∑ i : Fin (t + 1), r i.succ • mono u v ((i : ℕ), t - i), Submodule.sum_mem _ fun i _ =>
+    Submodule.smul_mem _ _ ?_, ?_⟩
+  · have := mono_mem (u := u) (v := v) i (t - i)
+    rwa [Nat.add_sub_cancel' (by omega : (i : ℕ) ≤ t)] at this
+  · rw [Fin.sum_univ_succ, h0, zero_smul, zero_add, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [smul_mul_assoc, mono_mul_zero]
+    simp
+
+theorem eq_zero_of_degree_zero (hu : u * u' = 1) {c c' : FormRing (pairForm u v) 2} (hc : c' ∈ part K Lt 0)
+    (h : c * x₀ + c' * x₁ = 0) : c' = 0 := by
+  obtain ⟨r, rfl⟩ := exists_sum hu hc
+  have h0 := coords_eq_zero hu h 0
+  rw [coords_sum hu] at h0
+  simp [h0]
+
+/-- **The chain of a form in two letters is exact**, over any ring in which the two coefficients are units. -/
+theorem formChain_exact_two [Nontrivial K] (hu : u * u' = 1) (hv : v * v' = 1) :
+    (formChain (pairForm u v) 2).Exact 2 := by
+  have sum : ∀ t (m m' : part K Lt t), mulL Lt t (m ⊗ₜ Pi.single 0 1) + mulL Lt t (m' ⊗ₜ Pi.single 1 1) = 0 →
+      (m : FormRing (pairForm u v) 2) * x₀ + (m' : FormRing (pairForm u v) 2) * x₁ = 0 := fun t m m' h => by
+    rw [mulL_letter, mulL_letter] at h
+    exact congrArg Subtype.val h
+  refine Chain.exact_two (formChain (pairForm u v) 2) (a := u) (a' := u') (c := v) hu (Pi.single 0 1) (Pi.single 1 1)
+    (one' hu) (letter' hu hv 0) (letter' hu hv 1) (top' u v) (eq_smul_one' hu) (eq_smul_letter' hu hv) eq_smul_top'
+    (finrank_part_two hu 0) (finrank_L_zero hu) (fun j hj => ?_)
+    ((LinearMap.proj (R := K) (φ := fun _ : List (Fin 2) => K) []).comp (Submodule.subtype _))
+    (by change delta (K := K) [] [] = 1; simp [delta])
+    ((LinearMap.proj (R := K) (φ := fun _ : List (Fin 2) => K) [1]).comp
       (Submodule.subtype _)) (by change delta (K := K) [0] [1] = 0; simp [delta])
     (by change delta (K := K) [1] [1] = 1; simp [delta])
-    (split_letter hu hv 0) (split_letter hu hv 1) (split_top hu hv) (finrank_part_two hu)
-    (fun t m => ?_) (fun t (m : part K Lt t) h => ?_) (fun t (m : part K Lt t) => ?_)
-  · change finrank K (L (pairForm u v) 2 j) = 0
-    rw [L_eq_bot hj, finrank_bot]
+    (split_letter hu hv 0) (split_letter hu hv 1) (split_top hu hv)
+    (fun t m => ?_) (fun t (m : part K Lt t) h => ?_)
+    (fun (m m' : part K Lt 0) h => Subtype.ext (eq_zero_of_degree_zero hu m'.2 (sum 0 m m' h)))
+    (fun t (m m' : part K Lt (t + 1)) h => ?_) (fun t (m : part K Lt t) => ?_)
+  · change Subsingleton (L (pairForm u v) 2 j)
+    rw [L_eq_bot hj]; infer_instance
   · obtain ⟨m₀, m₁, h⟩ := generated_two t m.1 m.2
     refine ⟨m₀, m₁, ?_⟩
     change m = mulL Lt t (m₀ ⊗ₜ Pi.single 0 1) + mulL Lt t (m₁ ⊗ₜ Pi.single 1 1)
@@ -548,6 +610,11 @@ theorem formChain_exact_two (hu : u ≠ 0) (hv : v ≠ 0) : (formChain (pairForm
   · change mulL Lt t (m ⊗ₜ Pi.single 0 1) = 0 at h
     rw [mulL_letter] at h
     exact Subtype.ext (eq_zero_of_mul hu m.2 (congrArg Subtype.val h))
+  · obtain ⟨n, hn, e⟩ := exists_div hu m'.2 (sum (t + 1) m m' h)
+    refine ⟨⟨n, hn⟩, ?_⟩
+    change m' = mulL Lt t (_ ⊗ₜ Pi.single 0 1)
+    rw [mulL_letter]
+    exact Subtype.ext e
   · change u • mulL Lt (t + 1) (mulL Lt t (m ⊗ₜ Pi.single 0 1) ⊗ₜ Pi.single 1 1)
       + v • mulL Lt (t + 1) (mulL Lt t (m ⊗ₜ Pi.single 1 1) ⊗ₜ Pi.single 0 1) = 0
     rw [mulL_letter, mulL_letter, mulL_letter, mulL_letter]
@@ -556,7 +623,7 @@ theorem formChain_exact_two (hu : u ≠ 0) (hv : v ≠ 0) : (formChain (pairForm
     simpa [mul_add, mul_assoc] using h
 
 /-- **The ring of a form in two letters satisfies the continuum axiom.** -/
-theorem continuum_two (hu : u ≠ 0) : (formChain (pairForm u v) 2).Continuum :=
+theorem continuum_two [Nontrivial K] (hu : u * u' = 1) : (formChain (pairForm u v) 2).Continuum :=
   ⟨1, 1, fun t => by
     change finrank K (part K (FormRing.letter (pairForm u v) 2) t) ≤ _
     rw [finrank_part_two hu]; simp⟩
