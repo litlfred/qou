@@ -2,7 +2,7 @@ import QOU.Transcendental.Realisation.ConjectureCutRealisation
 import QOU.Core.ConjectureCutForms
 import QOU.Transcendental.Realisation.CutRealisation
 import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.RingTheory.Real.Irrational
+import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.RingTheory.AlgebraicIndependent.Defs
 import Mathlib.Topology.Algebra.MvPolynomial
 

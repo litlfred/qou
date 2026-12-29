@@ -21,6 +21,8 @@ possibilities, and the lemma of Morozov or a product on the root space gives the
 
 namespace MathlibExt.ThreeSymmetric
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 open LieAlgebra LieModule Module
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℂ L] [Module.Finite ℂ L]
@@ -94,7 +96,7 @@ theorem triple_of_eigenvector {β : H → ℂ} {u f : L} {h : H} {c : ℂ} (hy :
     exact (smul_ne_zero two_ne_zero u0) e.symm) e (by rw [lie_smul, h1])
   have b0 : β ≠ 0 := fun k => c0 (by rw [eigenvalue_eq hy u0 h2, k]; rfl)
   refine ⟨_, _, _, hf, ?_, isNilpotent_toEnd_of_mem_rootSpace (M := L) H b0 hy⟩
-  rw [LieHom.map_smul, LinearMap.smul_comp, LinearMap.comp_smul, map_smul, map_smul]
+  rw [map_smul, LinearMap.smul_comp, LinearMap.comp_smul, map_smul, map_smul]
   exact smul_ne_zero k0 (smul_ne_zero k0
     (trace_ad_sq_ne_zero hy hz h1 u0 (by rw [← eigenvalue_eq hy u0 h2]; exact c0)))
 
@@ -210,11 +212,11 @@ theorem lie_lie_eq_zero_of_finrank_le_two {β : H → ℂ} (h2 : finrank ℂ (ro
   have hadd : N (a + b) = N a + N b := by
     have : β (a + b) = β a + β b := map_add β' a b
     simp only [N]
-    rw [this, LieHom.map_add, map_add]; abel
+    rw [this, map_add, map_add]; abel
   have hadd' : N (b + a) = N b + N a := by
     have : β (b + a) = β b + β a := map_add β' b a
     simp only [N]
-    rw [this, LieHom.map_add, map_add]; abel
+    rw [this, map_add, map_add]; abel
   have e1 := mul_eq_zero_of_nilpotent h2 (hN a) (hN b) (hadd ▸ hN (a + b))
   have e2 := mul_eq_zero_of_nilpotent h2 (hN b) (hN a) (hadd' ▸ hN (b + a))
   have e3 : toEnd ℂ H (rootSpace H β) ⁅a, b⁆ = N a * N b - N b * N a := by
@@ -288,7 +290,7 @@ theorem exists_span_pair {V : Type*} [AddCommGroup V] [Module ℂ V] {W : Submod
     [Module.Finite ℂ W] (h2 : finrank ℂ W = 2) {y : V} (hy : y ∈ W) (y0 : y ≠ 0) :
     ∃ x ∈ W, ∀ v ∈ W, ∃ p q : ℂ, v = p • y + q • x := by
   have li : LinearIndependent ℂ ![(⟨y, hy⟩ : W)] :=
-    (linearIndependent_unique_iff _).2 fun k => y0 (congrArg Subtype.val k)
+    linearIndependent_unique_iff.2 fun k => y0 (congrArg Subtype.val k)
   obtain ⟨x, hx⟩ := exists_linearIndependent_cons_of_lt_finrank (R := ℂ) li (by rw [h2]; omega)
   let b : Basis (Fin 2) ℂ W := basisOfLinearIndependentOfCardEqFinrank hx (by rw [h2]; rfl)
   have b0 : b 0 = x := by rw [coe_basisOfLinearIndependentOfCardEqFinrank]; rfl

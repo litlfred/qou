@@ -1,5 +1,9 @@
 import QOU.Transcendental.MathlibExt.KhesinClosed.Phase
-import Mathlib.Topology.OpenPartialHomeomorph
+import Mathlib.Topology.OpenPartialHomeomorph.Basic
+import Mathlib.Topology.OpenPartialHomeomorph.Composition
+import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 
 /-!
 # The circle map of a small loop in a space with a chart onto `ℝ³`: `exists_turn`

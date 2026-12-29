@@ -100,7 +100,7 @@ import BraidKnotOctonion.IdentityIContentDecomposition
 import HeckeTemperleyLieb.YoungDiagramCells
 import BraidKnotOctonion.PartitionsOfBridge
 import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.Algebra.Polynomial.Degree.Definitions
+import Mathlib.Algebra.Polynomial.Degree.Defs
 import BraidKnotOctonion.YLambdaRecipeNormaliser
 import BraidKnotOctonion.WenzlSchurElementBridge
 import BraidKnotOctonion.HookLengthFormula
@@ -110,6 +110,8 @@ import HeckeTemperleyLieb.OcneanuWeightWenzl
 import BraidKnotOctonion.JonesMarkovCommRing
 import BraidKnotOctonion.SpinSectorMeasure
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
+
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
 
 namespace QOU.BraidsAndKnots
 
@@ -436,9 +438,9 @@ private theorem cellHook_eq_hookLength (lam : List ℕ) (i j : ℕ) (hj : j < (l
 
 
 open QOU.MathlibExt.WenzlSchurElementBridge in
-private theorem cellHook_eq_hook (lam : List ℕ) (hl : lam.Sorted (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x)
+private theorem cellHook_eq_hook (lam : List ℕ) (hl : lam.Pairwise (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x)
     (i j : ℕ) (hj : j < (lam[i]?).getD 0) :
-    cellHook lam i j = QOU.QBeta.WenzlWeight.hook (YoungDiagram.ofRowLens lam hl) (i, j) := by
+    cellHook lam i j = QOU.QBeta.WenzlWeight.hook (YoungDiagram.ofRowLens lam hl.sortedGE) (i, j) := by
   rw [hook_ofRowLens_eq_hookLength lam hl hpos i j hj, cellHook_eq_hookLength lam i j hj]
 
 /-- Cell numerator `Q^i − Q^{2+j}`, `Q = q²`, of the cell in row `i`, column `j`. -/
@@ -500,12 +502,12 @@ open QOU.MathlibExt.WenzlSchurElementBridge in
 /-- The list recipe's `s_λ` is the Young-diagram `schurPrincipal` at level `r = 2`,
     `Q = q²` (`q ≠ 0`). -/
 theorem schurPrincipal_eq_wenzl {R : Type u} [Field R] (q : R) (hq : q ≠ 0)
-    (lam : List ℕ) (hl : lam.Sorted (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x) :
+    (lam : List ℕ) (hl : lam.Pairwise (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x) :
     schurPrincipal lam q
-      = QOU.QBeta.WenzlWeight.schurPrincipal 2 (q ^ 2) (YoungDiagram.ofRowLens lam hl) := by
+      = QOU.QBeta.WenzlWeight.schurPrincipal 2 (q ^ 2) (YoungDiagram.ofRowLens lam hl.sortedGE) := by
   have hQ : q ^ 2 ≠ 0 := pow_ne_zero 2 hq
-  rw [QOU.QBeta.WenzlWeight.schurPrincipal_def, prod_cells_ofRowLens,
-    nPart_ofRowLens_eq_nLambda, ← nPartition_eq_nLambda]
+  rw [QOU.QBeta.WenzlWeight.schurPrincipal_def, prod_cells_ofRowLens lam hl,
+    nPart_ofRowLens_eq_nLambda lam hl, ← nPartition_eq_nLambda]
   unfold schurPrincipal
   simp only []
   rw [dfold lam (fun i j => (1 - universalX q * (q ^ 2) ^ cellContent i j) /
@@ -524,22 +526,22 @@ theorem schurPrincipal_eq_wenzl {R : Type u} [Field R] (q : R) (hq : q ≠ 0)
 
 open QOU.MathlibExt.WenzlSchurElementBridge in
 /-- The list `hookDim` is the number of standard Young tableaux of the diagram. -/
-theorem hookDim_eq_numSYT (lam : List ℕ) (hl : lam.Sorted (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x) :
-    hookDim lam = QOU.Mathlib.numStandardYoungTableaux (YoungDiagram.ofRowLens lam hl) := by
-  set D := YoungDiagram.ofRowLens lam hl
+theorem hookDim_eq_numSYT (lam : List ℕ) (hl : lam.Pairwise (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x) :
+    hookDim lam = QOU.Mathlib.numStandardYoungTableaux (YoungDiagram.ofRowLens lam hl.sortedGE) := by
+  set D := YoungDiagram.ofRowLens lam hl.sortedGE
   have hprod : (lam.zip (List.range lam.length)).foldr
       (fun (p : ℕ × ℕ) acc =>
         acc * (List.range p.1).foldr (fun j inner => inner * cellHook lam p.2 j) 1) 1
       = D.hookLengthProduct := by
     rw [dfold lam (fun i j => cellHook lam i j), YoungDiagram.hookLengthProduct,
-      prod_cells_ofRowLens]
+      prod_cells_ofRowLens lam hl]
     apply Finset.prod_congr rfl
     intro i _
     apply Finset.prod_congr rfl
     intro j hj
     rw [Finset.mem_range] at hj
     have hmem : (i, j) ∈ D := by
-      rw [YoungDiagram.mem_iff_lt_rowLen, rowLen_ofRowLens_getD]; exact hj
+      rw [YoungDiagram.mem_iff_lt_rowLen, rowLen_ofRowLens_getD lam hl]; exact hj
     rw [cellHook_eq_hook lam hl hpos i j hj, D.hookLength_eq_of_mem hmem]
     rfl
   have hn : lam.foldr (· + ·) 0 = D.cells.card := by
@@ -558,18 +560,18 @@ private theorem partitionFunctionZ_eq_wenzl {R : Type u} [Field R] (q : R) (hq :
           * QOU.QBeta.WenzlWeight.schurPrincipal 2 (q ^ 2) ν.1 := by
   rw [partitionFunctionZ_eq_sum, ← List.sum_toFinset _ (partitionsOf_nodup n)]
   refine Finset.sum_bij'
-    (fun μ h => ⟨YoungDiagram.ofRowLens μ (mem_partitionsOf.mp (List.mem_toFinset.mp h)).1, by
+    (fun μ h => ⟨YoungDiagram.ofRowLens μ (mem_partitionsOf.mp (List.mem_toFinset.mp h)).1.sortedGE, by
       rw [QOU.Mathlib.SYTEnum.card_cells_ofRowLens,
         (mem_partitionsOf.mp (List.mem_toFinset.mp h)).2.2]⟩)
     (fun ν _ => ν.1.rowLens) (fun _ _ => Finset.mem_univ _) ?_ ?_ ?_ ?_
   · intro ν _
     rw [List.mem_toFinset, mem_partitionsOf]
-    refine ⟨ν.1.rowLens_sorted, fun a ha => ν.1.pos_of_mem_rowLens a ha, ?_⟩
+    refine ⟨ν.1.rowLens_sorted.pairwise, fun a ha => ν.1.pos_of_mem_rowLens a ha, ?_⟩
     rw [← QOU.Mathlib.SYTEnum.card_cells_ofRowLens ν.1.rowLens ν.1.rowLens_sorted,
       YoungDiagram.ofRowLens_to_rowLens_eq_self, ν.2]
   · intro μ h
     exact YoungDiagram.rowLens_ofRowLens_eq_self
-      (hw := (mem_partitionsOf.mp (List.mem_toFinset.mp h)).1)
+      (hw := (mem_partitionsOf.mp (List.mem_toFinset.mp h)).1.sortedGE)
       (mem_partitionsOf.mp (List.mem_toFinset.mp h)).2.1
   · intro ν _
     exact Subtype.ext YoungDiagram.ofRowLens_to_rowLens_eq_self
@@ -697,9 +699,9 @@ private theorem poly_identity (n : ℕ) :
 private theorem cellHook_le (n : ℕ) (μ : List ℕ) (hμ : μ ∈ partitionsOf n) (i j : ℕ)
     (hj : j < (μ[i]?).getD 0) : cellHook μ i j ≤ n := by
   obtain ⟨hs, hpos, hsum⟩ := QOU.Mathlib.PartitionsOfBridge.mem_partitionsOf.mp hμ
-  have hmem : (i, j) ∈ (YoungDiagram.ofRowLens μ hs).cells := by
+  have hmem : (i, j) ∈ (YoungDiagram.ofRowLens μ hs.sortedGE).cells := by
     rw [YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_rowLen,
-      QOU.MathlibExt.WenzlSchurElementBridge.rowLen_ofRowLens_getD]
+      QOU.MathlibExt.WenzlSchurElementBridge.rowLen_ofRowLens_getD μ hs]
     exact hj
   have hb := (QOU.Hecke.SchurElementQFactorialProduct.hook_bounds_of_mem_cells hmem).2
   rw [QOU.Mathlib.SYTEnum.card_cells_ofRowLens, hsum] at hb
@@ -845,9 +847,9 @@ theorem y_lambda_recipe_n2_partition_2 {R : Type u} [Field R]
     (`ocneanuWeight_conventionD_eq_schurPrincipal`). -/
 theorem yLambdaRecipe_eq_ocneanuWeight {R : Type u} [Field R] (q : R) (hq : q ≠ 0)
     (hq21 : q ^ 2 + 1 ≠ 0) (n : ℕ) (lam : List ℕ) (hlam : lam ∈ partitionsOf n)
-    (hs : lam.Sorted (· ≥ ·)) (hk : ∀ k : ℕ, 1 ≤ k → k ≤ n → q ^ (2 * k) ≠ 1) :
+    (hs : lam.Pairwise (· ≥ ·)) (hk : ∀ k : ℕ, 1 ≤ k → k ≤ n → q ^ (2 * k) ≠ 1) :
     yLambdaRecipe lam q
-      = QOU.SchurWeyl.ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (YoungDiagram.ofRowLens lam hs) := by
+      = QOU.SchurWeyl.ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (YoungDiagram.ofRowLens lam hs.sortedGE) := by
   obtain ⟨_, hpos, hsum⟩ := QOU.Mathlib.PartitionsOfBridge.mem_partitionsOf.mp hlam
   have hn : lam.foldr (· + ·) 0 = n := by rw [← hsum]; rfl
   unfold yLambdaRecipe
@@ -863,9 +865,9 @@ noncomputable def yLambdaTwoRowNum (m k : ℕ) : Polynomial ℤ :=
   Polynomial.X ^ (2 * k) * ∑ i ∈ Finset.range (m - k + 1), Polynomial.X ^ (2 * i)
 
 /-- A partition into positive parts with at most two parts, as a pair `k ≤ m`. -/
-private theorem two_rows (lam : List ℕ) (hs : lam.Sorted (· ≥ ·)) (hl : lam.length ≤ 2) :
+private theorem two_rows (lam : List ℕ) (hs : lam.Pairwise (· ≥ ·)) (hl : lam.length ≤ 2) :
     ∃ (m k : ℕ) (h : k ≤ m),
-      YoungDiagram.ofRowLens lam hs = QOU.SchurWeyl.twoRow m k h ∧ lam.sum = m + k ∧
+      YoungDiagram.ofRowLens lam hs.sortedGE = QOU.SchurWeyl.twoRow m k h ∧ lam.sum = m + k ∧
         (∀ a, lam = [a] → m = a ∧ k = 0) ∧ (∀ a b, lam = [a, b] → m = a ∧ k = b) := by
   match lam, hs, hl with
   | [], hs, _ => exact ⟨0, 0, le_rfl, by
@@ -883,12 +885,12 @@ private theorem two_rows (lam : List ℕ) (hs : lam.Sorted (· ≥ ·)) (hl : la
       · rintro (⟨rfl, h⟩ | ⟨_, h⟩)
         · exact ⟨by simp, by simpa using h⟩
         · omega, by simp, by simp, by simp⟩
-  | [m, k], hs, _ => exact ⟨m, k, by simpa [List.Sorted] using hs, rfl, by simp, by simp, by simp⟩
+  | [m, k], hs, _ => exact ⟨m, k, by simpa [List.Pairwise] using hs, rfl, by simp, by simp, by simp⟩
   | _ :: _ :: _ :: _, _, hl => exact absurd hl (by simp)
 
 /-- `[m,k]`: numerator over hook denominator, as an identity in `ℤ[X]`. -/
-private theorem num_eq_twoRow (lam : List ℕ) (hs : lam.Sorted (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x)
-    {m k : ℕ} (h : k ≤ m) (hsh : YoungDiagram.ofRowLens lam hs = QOU.SchurWeyl.twoRow m k h)
+private theorem num_eq_twoRow (lam : List ℕ) (hs : lam.Pairwise (· ≥ ·)) (hpos : ∀ x ∈ lam, 0 < x)
+    {m k : ℕ} (h : k ≤ m) (hsh : YoungDiagram.ofRowLens lam hs.sortedGE = QOU.SchurWeyl.twoRow m k h)
     (hsum : lam.sum = m + k) :
     yLambdaNum lam Polynomial.X
       = yLambdaTwoRowNum m k * yLambdaHookDen lam (Polynomial.X : Polynomial ℤ) := by
@@ -992,10 +994,10 @@ theorem yLambdaRecipe_steps (n : ℕ) (lam : List ℕ) (hlam : lam ∈ partition
 /-- The recipe value is the block weight `s_λ(q, q⁻¹)/(q + q⁻¹)^n` of the Markov trace,
     for a partition `λ` of `n ≥ 1`, when `q² + 1 ≠ 0` and `q^{2k} ≠ 1` for `1 ≤ k ≤ n`. -/
 theorem yLambdaRecipe_eq_schurTwo {R : Type u} [Field R] (q : Rˣ) (h21 : (q : R) ^ 2 + 1 ≠ 0) (n : ℕ)
-    (lam : List ℕ) (hne : lam ≠ []) (hlam : lam ∈ partitionsOf n) (hs : lam.Sorted (· ≥ ·))
+    (lam : List ℕ) (hne : lam ≠ []) (hlam : lam ∈ partitionsOf n) (hs : lam.Pairwise (· ≥ ·))
     (hk : ∀ k : ℕ, 1 ≤ k → k ≤ n → (q : R) ^ (2 * k) ≠ 1) :
     yLambdaRecipe lam (q : R)
-      = QOU.SchurWeyl.MarkovWeights.schurTwo (q : R) ((q⁻¹ : Rˣ) : R) (YoungDiagram.ofRowLens lam hs)
+      = QOU.SchurWeyl.MarkovWeights.schurTwo (q : R) ((q⁻¹ : Rˣ) : R) (YoungDiagram.ofRowLens lam (List.sortedGE_iff_pairwise.2 hs))
         * Ring.inverse (((q : R) + ((q⁻¹ : Rˣ) : R)) ^ n) := by
   obtain ⟨P, h3, h1r, h2r, hP⟩ := yLambdaRecipe_steps.{u} n lam hlam
   have hsum : lam.sum = n := (QOU.Mathlib.PartitionsOfBridge.mem_partitionsOf.mp hlam).2.2
@@ -1009,10 +1011,10 @@ theorem yLambdaRecipe_eq_schurTwo {R : Type u} [Field R] (q : Rˣ) (h21 : (q : R
   have hq : (q : R) ≠ 0 := q.ne_zero
   have h12 : 1 + (q : R) ^ 2 ≠ 0 := by rwa [add_comm]
   rw [(hP (q : R) h21 hk).2.2, hΦ]
-  have two : ∀ m k : ℕ, k ≤ m → m + k = n → (YoungDiagram.ofRowLens lam hs).rowLen 0 = m →
-      (YoungDiagram.ofRowLens lam hs).rowLen 1 = k → (YoungDiagram.ofRowLens lam hs).rowLen 2 = 0 →
+  have two : ∀ m k : ℕ, k ≤ m → m + k = n → (YoungDiagram.ofRowLens lam (List.sortedGE_iff_pairwise.2 hs)).rowLen 0 = m →
+      (YoungDiagram.ofRowLens lam (List.sortedGE_iff_pairwise.2 hs)).rowLen 1 = k → (YoungDiagram.ofRowLens lam (List.sortedGE_iff_pairwise.2 hs)).rowLen 2 = 0 →
       P = yLambdaTwoRowNum m k → Polynomial.eval₂ (Int.castRingHom R) (q : R) P / (1 + (q : R) ^ 2) ^ n
-        = QOU.SchurWeyl.MarkovWeights.schurTwo (q : R) ((q⁻¹ : Rˣ) : R) (YoungDiagram.ofRowLens lam hs)
+        = QOU.SchurWeyl.MarkovWeights.schurTwo (q : R) ((q⁻¹ : Rˣ) : R) (YoungDiagram.ofRowLens lam (List.sortedGE_iff_pairwise.2 hs))
           * Ring.inverse (((q : R) + ((q⁻¹ : Rˣ) : R)) ^ n) := by
     intro m k hkm hn e0 e1 e2 hPe
     obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hkm
@@ -1030,7 +1032,7 @@ theorem yLambdaRecipe_eq_schurTwo {R : Type u} [Field R] (q : Rˣ) (h21 : (q : R
     field_simp
     ring
   rcases Nat.lt_or_ge 2 lam.length with hl | hl
-  · have h2 : 0 < (YoungDiagram.ofRowLens lam hs).rowLen 2 := by
+  · have h2 : 0 < (YoungDiagram.ofRowLens lam (List.sortedGE_iff_pairwise.2 hs)).rowLen 2 := by
       rw [hrow, List.getElem?_eq_getElem hl]
       exact hpos _ (List.getElem_mem hl)
     rw [h3 hl, QOU.SchurWeyl.MarkovWeights.schurTwo_eq_zero_of_three_rows _ _ _ h2, zero_mul]
@@ -1041,7 +1043,7 @@ theorem yLambdaRecipe_eq_schurTwo {R : Type u} [Field R] (q : Rˣ) (h21 : (q : R
       exact two m 0 (Nat.zero_le _) (by simpa using hsum) (by rw [hrow]; rfl)
         (by rw [hrow]; rfl) (by rw [hrow]; rfl) (h1r m rfl)
     | [m, k], _ =>
-      exact two m k (by simpa [List.Sorted] using hs) (by simpa using hsum)
+      exact two m k (by simpa [List.Pairwise] using hs) (by simpa using hsum)
         (by rw [hrow]; rfl) (by rw [hrow]; rfl) (by rw [hrow]; rfl) (h2r m k rfl)
 
 /-- **The recipe computes the Markov trace.** Let `R` be a field, `q ≠ 0`, `q² + 1 ≠ 0`, and
@@ -1073,10 +1075,10 @@ theorem y_lambda_recipe_correct {R : Type u} [Field R] (q : Rˣ) (h21 : (q : R) 
   rw [QOU.SchurWeyl.MarkovBlockWeights.markov_trace_blocks h hz T x]
   refine Finset.sum_congr rfl fun lam _ => ?_
   have hsum : (lam.parts.sort (· ≥ ·)).sum = n + 1 := by
-    have e := congrArg Multiset.sum (Multiset.sort_eq (· ≥ ·) lam.parts)
+    have e := congrArg Multiset.sum (Multiset.sort_eq (s := lam.parts) (r := (· ≥ ·)))
     rw [Multiset.sum_coe] at e
     exact e.trans lam.parts_sum
-  have hs := Multiset.sort_sorted (· ≥ ·) lam.parts
+  have hs := Multiset.pairwise_sort (s := lam.parts) (r := (· ≥ ·))
   have hmem : lam.parts.sort (· ≥ ·) ∈ partitionsOf (n + 1) :=
     QOU.Mathlib.PartitionsOfBridge.mem_partitionsOf.mpr
       ⟨hs, fun a ha => lam.parts_pos ((Multiset.mem_sort _).mp ha), hsum⟩

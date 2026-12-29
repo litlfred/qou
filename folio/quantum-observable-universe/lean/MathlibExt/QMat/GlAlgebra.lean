@@ -539,6 +539,7 @@ theorem isUqGl : IsUqGl q qi (gen q qi : GlGen I → UqGl R q qi I) := by
   let φ : FreeAlgebra R (GlGen I) →ₐ[R] UqGl R q qi I := RingQuot.mkAlgHom R (UqRel q qi I)
   have h {x y : FreeAlgebra R (GlGen I)} (hxy : UqRel q qi I x y) : φ x = φ y :=
     RingQuot.mkAlgHom_rel R hxy
+  change IsUqGl q qi fun x => φ (FreeAlgebra.ι R x)
   refine ⟨⟨fun i => ?_, fun i => ?_, fun i j => ?_, fun i j => ?_, fun i j => ?_, fun i a => ?_,
     fun i a => ?_, fun i a => ?_, fun i a => ?_⟩, fun a => ?_, fun a b hab => ?_,
     fun a b h1 h2 => ?_, fun a b h1 h2 => ?_, fun a b hab => ?_, fun a b hab => ?_⟩

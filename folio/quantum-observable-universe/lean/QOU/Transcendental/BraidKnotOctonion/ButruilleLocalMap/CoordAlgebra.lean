@@ -14,6 +14,8 @@ namespace QOU.Eightfold.ButruilleNK
 open scoped Manifold ContDiff Topology
 open Filter NormedSpace MathlibExt.InvariantFrames
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-- **The Lie algebra of a transitive group, in coordinates.** In the coordinates `T` of the tangent
 space, the element `A` of the group moves the base point to `F A` with the differential `L A`. The
 derivatives `f a` and `l a` of `F` and `L` at `1` in the direction `a ∈ 𝔤` give the map of `𝔤` to
@@ -25,7 +27,7 @@ theorem ChartedAction.exists_coord_algebra {G M : Type} [Group G] [TopologicalSp
     {Γ : E6 → E6 →L[ℝ] E6 →L[ℝ] E6} (geo : Geometry (chartAt E6 C.base).target
       (metricAt S C.base) (endoAt S C.base) Γ)
     {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [FiniteDimensional ℝ 𝔸]
-    (𝔤 : LieSubalgebra ℝ 𝔸) (ρ : G →* 𝔸) (ex : ∀ a ∈ 𝔤, ∃ g, ρ g = exp ℝ a)
+    (𝔤 : LieSubalgebra ℝ 𝔸) (ρ : G →* 𝔸) (ex : ∀ a ∈ 𝔤, ∃ g, ρ g = exp a)
     {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K] (T : E6 ≃L[ℝ] K)
     {F : 𝔸 → K} {L : 𝔸 → K →ₗ[ℝ] K} (hF : ContDiffAt ℝ 1 F 1)
     (hL : ∀ w, ContDiffAt ℝ 1 (fun A => L A w) 1) (F1 : F 1 = 0) (L1 : ∀ w, L 1 w = w)
@@ -45,8 +47,8 @@ theorem ChartedAction.exists_coord_algebra {G M : Type} [Group G] [TopologicalSp
   have s2 (v : E6) : ContDiffAt ℝ 1 (fun A => Λ A v) 1 :=
     T.symm.contDiff.contDiffAt.comp (1 : 𝔸) (hL (T v))
   have s3 : ContDiffAt ℝ 1 Λ 1 := contDiffAt_clm_of_apply s2
-  have d1 := s1.differentiableAt le_rfl
-  have d2 := s3.differentiableAt le_rfl
+  have d1 := s1.differentiableAt one_ne_zero
+  have d2 := s3.differentiableAt one_ne_zero
   have hΦ : DifferentiableAt ℝ Φ 1 := d1.prodMk d2
   have line (a : 𝔸) : HasDerivAt (fun t : ℝ => 1 + t • a) a 0 := by
     simpa using ((hasDerivAt_id (0 : ℝ)).smul_const a).const_add 1

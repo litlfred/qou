@@ -15,6 +15,8 @@ namespace QOU.Eightfold.ButruilleNK
 open scoped Manifold ContDiff Topology
 open Filter NormedSpace MathlibExt.InvariantFrames
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-- The value and the differential of a map at the point `x`, in the chart at `x`. -/
 noncomputable def frameOf {M : Type} [TopologicalSpace M] [ChartedSpace E6 M] (x : M)
     (φ : M → M) : E6 × (E6 →L[ℝ] E6) :=
@@ -31,7 +33,7 @@ theorem exists_orbit_algebra {M : Type} [TopologicalSpace M] [ChartedSpace E6 M]
     (𝔤 : LieSubalgebra ℝ 𝔸) {R : 𝔸 → (M → M) → Prop}
     (aut : ∀ A φ, R A φ → IsNKMap S S φ)
     (mul : ∀ A B φ ψ, R A φ → R B ψ → R (A * B) (φ ∘ ψ))
-    (ex : ∀ a ∈ 𝔤, ∃ φ, R (exp ℝ a) φ)
+    (ex : ∀ a ∈ 𝔤, ∃ φ, R (exp a) φ)
     {Φ : 𝔸 → E6 × (E6 →L[ℝ] E6)} (hΦ : DifferentiableAt ℝ Φ 1)
     (Φ1 : Φ 1 = (chartAt E6 x x, ContinuousLinearMap.id ℝ E6))
     (near : ∀ᶠ A in 𝓝 (1 : 𝔸), ∀ φ, R A φ →
@@ -40,11 +42,12 @@ theorem exists_orbit_algebra {M : Type} [TopologicalSpace M] [ChartedSpace E6 M]
       ∀ a : 𝔤, frameField Γ (chartAt E6 x x, ContinuousLinearMap.id ℝ E6) (j a) =
         fderiv ℝ Φ 1 a := by
   haveI := FiniteDimensional.complete ℝ 𝔸
+  letI : NormedAlgebra ℚ 𝔸 := NormedAlgebra.restrictScalars ℚ ℝ 𝔸
   let v : 𝔤 →L[ℝ] 𝔸 := LinearMap.toContinuousLinearMap 𝔤.toSubmodule.subtype
   have hx := mem_chart_target E6 x
-  have cexp : Continuous (exp ℝ : 𝔸 → 𝔸) := exp_continuous
-  have c0 : Tendsto (fun a : 𝔤 => exp ℝ (v a)) (𝓝 0) (𝓝 1) := by
-    have : ContinuousAt (fun a : 𝔤 => exp ℝ (v a)) 0 := (cexp.comp v.continuous).continuousAt
+  have cexp : Continuous (exp : 𝔸 → 𝔸) := exp_continuous
+  have c0 : Tendsto (fun a : 𝔤 => exp (v a)) (𝓝 0) (𝓝 1) := by
+    have : ContinuousAt (fun a : 𝔤 => exp (v a)) 0 := (cexp.comp v.continuous).continuousAt
     simpa only [ContinuousAt, map_zero, exp_zero] using this
   obtain ⟨j, h1, h2, h3⟩ := G.exists_orbit_map
     (u₀ := (chartAt E6 x x, ContinuousLinearMap.id ℝ E6))
@@ -62,14 +65,14 @@ theorem exists_orbit_algebra {M : Type} [TopologicalSpace M] [ChartedSpace E6 M]
           exact ⟨k1, (chartAt E6 x).map_source k2, k3, fun v w => (k4 v w).trans (one_mul _),
             fun v => (k5 v).trans (one_smul _ _)⟩
       refine ⟨inChart x x φ, loc, ?_⟩
-      have m1 : exp ℝ (v a) * exp ℝ (-v a) = 1 := by
+      have m1 : exp (v a) * exp (-v a) = 1 := by
         rw [← exp_add_of_commute (Commute.refl (v a)).neg_right, add_neg_cancel, exp_zero]
-      have m2 : exp ℝ (-v a) * exp ℝ (v a) = 1 := by
+      have m2 : exp (-v a) * exp (v a) = 1 := by
         rw [← exp_add_of_commute (Commute.refl (v a)).neg_left, neg_add_cancel, exp_zero]
-      have c1 : Tendsto (fun b : 𝔤 => exp ℝ (v b)) (𝓝 a) (𝓝 (exp ℝ (v a))) :=
+      have c1 : Tendsto (fun b : 𝔤 => exp (v b)) (𝓝 a) (𝓝 (exp (v a))) :=
         (cexp.comp v.continuous).continuousAt
-      have c2 : Tendsto (fun b : 𝔤 => exp ℝ (-v a) * exp ℝ (v b)) (𝓝 a) (𝓝 1) := by
-        have := c1.const_mul (exp ℝ (-v a))
+      have c2 : Tendsto (fun b : 𝔤 => exp (-v a) * exp (v b)) (𝓝 a) (𝓝 1) := by
+        have := c1.const_mul (exp (-v a))
         rwa [m2] at this
       -- the points stay in the domain of `σ`
       have d1 : ∀ᶠ y in 𝓝 (chartAt E6 x x), ContDiffAt ℝ ∞ (inChart x x φ) y :=

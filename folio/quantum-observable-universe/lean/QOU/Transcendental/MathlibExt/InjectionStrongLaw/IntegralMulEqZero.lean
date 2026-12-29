@@ -40,8 +40,8 @@ theorem integral_mul_eq_zero {g g' : I ↪ ℕ} (h : ∀ e e', edgeLabel g e ≠
   let φ : (s → ℝ) → ℝ := fun z => F fun e => z ⟨edgeLabel g e, Finset.mem_image_of_mem _ (Finset.mem_univ e)⟩
   let ψ : (t → ℝ) → ℝ := fun z =>
     F' fun e => z ⟨edgeLabel g' e, Finset.mem_image_of_mem _ (Finset.mem_univ e)⟩
-  have hφ : Measurable φ := hF.comp (measurable_pi_lambda _ fun _ => measurable_pi_apply _)
-  have hψ : Measurable ψ := hF'.comp (measurable_pi_lambda _ fun _ => measurable_pi_apply _)
+  have hφ : Measurable φ := hF.comp (Measurable.of_eval fun _ => measurable_pi_apply _)
+  have hψ : Measurable ψ := hF'.comp (Measurable.of_eval fun _ => measurable_pi_apply _)
   have h2 := (hi.comp hφ hψ).integral_fun_mul_eq_mul_integral
     (hF.comp (measurable_eval_edges g)).aestronglyMeasurable
     (hF'.comp (measurable_eval_edges g')).aestronglyMeasurable

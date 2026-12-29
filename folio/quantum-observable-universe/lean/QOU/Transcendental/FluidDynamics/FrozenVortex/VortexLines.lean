@@ -33,7 +33,7 @@ theorem vortexLine_flow {I : Set ℝ} (hI : IsOpen I) (hc : IsPreconnected I) (h
   have l : HasDerivAt (fun r => (t, γ r)) ((0 : ℝ), (ρ (0, γ s))⁻¹ • vorticity V (0, γ s)) s :=
     (hasDerivAt_const s t).prodMk hγ
   have d : HasDerivAt (fun r => φ (t, γ r)) _ s :=
-    ((hφ t ht (γ s)).differentiableAt one_le_two).hasFDerivAt.comp_hasDerivAt s l
+    ((hφ t ht (γ s)).differentiableAt two_ne_zero).hasFDerivAt.comp_hasDerivAt s l
   refine d.congr_deriv ?_
   have k := vorticity_flow hI hc h0 hφ hV hh hρ start flow euler mass ht (γ s)
   have e : ((0 : ℝ), (ρ (0, γ s))⁻¹ • vorticity V (0, γ s))

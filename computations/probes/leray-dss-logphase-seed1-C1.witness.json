@@ -131,5 +131,6 @@
    "wall_s": 485
   }
  ],
- "verdict": "completed"
+ "verdict": "completed",
+ "scriptFile": "leray_dss_logphase_search.py"
 }

@@ -74,7 +74,7 @@ theorem archimedeanOw_mul (x y : K) :
   rfl
 
 /-- The archimedean class of a non-zero embedded real is `0`. -/
-theorem mk_ofReal {r : ℝ} (hr : r ≠ 0) : ArchimedeanClass.mk (ofReal r : K) = 0 :=
+theorem mk_ofReal {r : ℝ} (hr : r ≠ 0) : ArchimedeanClass.mk (ofReal (K := K) r) = 0 :=
   ArchimedeanClass.mk_map_of_archimedean' ⟨ofReal, ofReal_strictMono.monotone⟩ hr
 
 theorem archimedeanOw_eq_zero_iff {x : K} (hx : x ≠ 0) :

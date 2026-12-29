@@ -119,7 +119,7 @@ theorem IsSplit.of_equiv {K A : Type*} [CommRing K] [Ring A] [Algebra K A] {ι :
   refine ⟨Fintype.card ι, fun i => Fintype.card (T (f.symm i)), ⟨e.trans
     ((AlgEquiv.piCongrLeft' K (fun i => Module.End K (T i → K)) f).trans
       (AlgEquiv.piCongrRight fun i =>
-        (LinearEquiv.funCongrLeft K K (Fintype.equivFin (T (f.symm i))).symm).algConj K))⟩⟩
+        (LinearEquiv.funCongrLeft K K (Fintype.equivFin (T (f.symm i))).symm).conjAlgEquiv K))⟩⟩
 
 namespace CellDatum
 
@@ -170,7 +170,7 @@ theorem bijective_formL_of_residue (l : L)
       rw [RingHom.mapMatrix_apply]
       show LinearMap.toMatrix' f t s = ι (LinearMap.toMatrix' (D.formL l) t s)
       rw [LinearMap.toMatrix'_apply, LinearMap.toMatrix'_apply, hfv]
-      simp [formL]
+      simp [formL, Pi.single_apply, apply_ite ι]
     rw [← LinearMap.det_toMatrix', e, ← RingHom.map_det, LinearMap.det_toMatrix']
     exact hι _ hdI
   have h1 := LinearMap.bot_lt_ker_of_det_eq_zero h0

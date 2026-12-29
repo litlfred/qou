@@ -28,7 +28,7 @@ theorem tendsto_ratio_zero (hq : 1 < q) (hk : 1 ≤ k) (hb : ∀ m, 0 < b m)
   have hd : (q - q⁻¹) * (q - q⁻¹)⁻¹ = 1 := mul_inv_cancel₀ (sub_inv_pos hq hqi).ne'
   have hε : Tendsto (fun m : ℕ => 1 / qIntBal q (m + k + 1)) atTop (𝓝 0) := by
     have := (tendsto_qInt_atTop hq).comp (tendsto_add_atTop_nat (k + 1))
-    simpa [Function.comp, add_assoc] using this.inv_tendsto_atTop
+    (have hsf := this.inv_tendsto_atTop; simp [Function.comp, add_assoc] at hsf ⊢; exact hsf)
   refine tendsto_zero_of_two_step_contraction (ρ := q⁻¹)
     (fun m => (div_pos (hb _) (hb _)).le) hε (inv_nonneg.mpr hq0.le)
     (inv_lt_one_of_one_lt₀ hq) ?_

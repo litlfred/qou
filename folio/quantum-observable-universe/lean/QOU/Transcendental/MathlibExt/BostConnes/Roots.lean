@@ -114,7 +114,7 @@ noncomputable def rtHom : Multiplicative QmodZ →* ℂ where
   map_mul' _ _ := rt_add _ _
 
 theorem Qcyc_toSubalgebra : Qcyc.toSubalgebra = Algebra.adjoin ℚ (Set.range rtHom) :=
-  IntermediateField.adjoin_algebraic_toSubalgebra fun x hx => by
+  IntermediateField.adjoin_toSubalgebra_of_isAlgebraic fun x hx => by
     obtain ⟨γ, rfl⟩ := hx
     obtain ⟨N, hN, j, rfl⟩ := exists_unitFrac γ
     rw [rt_nsmul]

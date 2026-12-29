@@ -1,4 +1,5 @@
 {
+ "scriptFile": "averaged_strong_readout_probe.py",
  "schema": "averaged-strong-readout/v1",
  "preregistration": "computations/probes/averaged_strong_readout_budget/PREREGISTRATION.md",
  "compute_dps": 95,

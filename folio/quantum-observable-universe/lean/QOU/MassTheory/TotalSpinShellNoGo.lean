@@ -101,7 +101,7 @@ theorem pseudospin_partner (w : ℕ → G) (g : ℕ → ℕ → G) (m : G)
     · exact absurd h.2 (not_lt.2 (b.trans ((hp _).le.trans a5)))
     · exact absurd h.2 (not_lt.2 b)
     · exact absurd h.1 (lt_irrefl _)
-    · exact h.2.trans_le (add_le_add_left b _)
+    · exact h.2.trans_le (add_le_add le_rfl b)
   rcases h7 with h | h | h | h | h | h | h
   · exact absurd h.1 (not_le.2 ((hp _).trans_le a1))
   · exact absurd h.2 (not_lt.2 a1)
@@ -125,7 +125,7 @@ theorem orbital_term_must_rise (w f a : ℕ → G) (m : G)
   have q : f 7 + a 3 < f 7 + a 5 := by
     calc f 7 + a 3 < f 9 + (a 5 + m) := p
       _ = (f 9 + m) + a 5 := by abel
-      _ ≤ f 7 + a 5 := add_le_add_right b' _
+      _ ≤ f 7 + a 5 := add_le_add_left b' _
   exact lt_of_add_lt_add_left q
 
 /-- **No function of the shell and the total spin gives the magic ladder.** -/
@@ -166,9 +166,9 @@ theorem spacing_must_grow (w : ℕ → G) (g : ℕ → ℕ → G) (m : G)
       intro x _ h1 h3 h5 hx hh
       rcases hh with h | h | h | h | h
       · exact absurd h.2.2.2 (not_le.2 ((lt_add_of_pos_right _ hm).trans_le hx))
-      · exact absurd h.1 (not_lt.2 (add_le_add_left h1 _))
-      · exact absurd h.1 (not_lt.2 (add_le_add_left h3 _))
-      · exact absurd h.1 (not_lt.2 (add_le_add_left h5 _))
+      · exact absurd h.1 (not_lt.2 (add_le_add_right h1 _))
+      · exact absurd h.1 (not_lt.2 (add_le_add_right h3 _))
+      · exact absurd h.1 (not_lt.2 (add_le_add_right h5 _))
       · exact absurd h.2 (not_lt.2 hx)
     have m1 := hmin 4 (by decide) (3, 1, 1) (by decide)
     have m3 := hmin 4 (by decide) (3, 1, 3) (by decide)
@@ -198,7 +198,7 @@ theorem no_equal_spacing_ladder (a ω : G) (g : ℕ → ℕ → G) (m : G) :
     ¬ MagicGaps (fun u => (a + u.1 • ω) + g u.2.1 u.2.2) m := by
   intro h
   have := spacing_must_grow (fun N => a + N • ω) g m h
-  simp only at this
+  beta_reduce at this
   have e : (a + 4 • ω) - (a + 3 • ω) = (a + 6 • ω) - (a + 5 • ω) := by abel
   exact absurd this (by rw [e]; exact lt_irrefl _)
 

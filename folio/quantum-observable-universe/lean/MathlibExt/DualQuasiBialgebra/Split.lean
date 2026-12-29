@@ -1,6 +1,8 @@
 import MathlibExt.DualQuasiBialgebra.OfBialgebra
 import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Idempotents of comodules split
 

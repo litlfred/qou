@@ -5,6 +5,9 @@ import MathlibExt.FibreCoendAntipode
 import MathlibExt.FibreCoendFunctor
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Fibre functors of the Temperley–Lieb category and forms: every item in one statement
 
@@ -94,7 +97,6 @@ theorem form_of_functor [T.Linear K] :
       have h2 : ∀ k : T.obj V ⊗[K] T.obj V, TensorProduct.lift p k = (Functor.Monoidal.εIso T).toLinearEquiv.symm
           ((T.map (ε_ V V)).hom ((Functor.Monoidal.μIso T V V).toLinearEquiv k)) := fun k => by
         induction k with
-        | zero => simp
         | add x y hx hy => rw [map_add, hx, hy, map_add, map_add, map_add]
         | tmul x y => rfl
       rw [h2]

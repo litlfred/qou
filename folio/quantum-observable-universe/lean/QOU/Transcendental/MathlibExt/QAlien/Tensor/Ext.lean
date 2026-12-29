@@ -47,7 +47,7 @@ include hb
 theorem ext {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] {X Y : C.E →L[ℂ] F}
     (h : ∀ x y, X (b x y) = Y (b x y)) : X = Y := by
   ext c
-  refine hb.isTensor.inductionOn c (by simp) h fun x y hx hy => ?_
+  refine hb.isTensor.inductionOn c h fun x y hx hy => ?_
   rw [map_add, map_add, hx, hy]
 
 end IsTensor

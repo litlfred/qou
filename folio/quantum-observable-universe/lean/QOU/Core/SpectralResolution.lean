@@ -155,7 +155,8 @@ theorem pairing_eq_sum (hv : Pairwise fun i j => IsUnit (v i - v j))
     (h : ∀ x y, B (ρ s x) y = B x (ρ s y)) (f : R[X]) (x : M) :
     B x (ρ (aeval s f) x) = ∑ i, f.eval (v i) * B (ρ (proj v s i) x) (ρ (proj v s i) x) := by
   have e : ρ (aeval s f) x = ∑ i, ρ (algebraMap R A (f.eval (v i))) (ρ (proj v s i) x) := by
-    rw [aeval_eq_sum hv hs f, map_sum, AddMonoidHom.finset_sum_apply]
+    rw [aeval_eq_sum hv hs f, map_sum]
+    erw [AddMonoidHom.finset_sum_apply]
     exact sum_congr rfl fun i _ => by rw [Algebra.smul_def, map_mul]; rfl
   rw [e, map_sum]
   refine sum_congr rfl fun i _ => ?_

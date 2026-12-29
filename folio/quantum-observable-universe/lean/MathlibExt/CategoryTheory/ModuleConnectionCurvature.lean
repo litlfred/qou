@@ -1,6 +1,9 @@
 import MathlibExt.CategoryTheory.ModuleConnection
 import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The curvature of a module connection is linear over the algebra
 

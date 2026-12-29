@@ -46,7 +46,7 @@ theorem exists_prod_ge {N i : ℕ} {L : ℝ} (hL : L = N + (i + 1 / 2)) (hL0 : 3
   have h2 : Real.exp ((K₁ - M : ℕ) * (-0.021)) ≤
       ∏ j ∈ Finset.Ico M K₁, |fac ((i + 1 / 2) / (N + (i + 1 / 2))) N j| := by
     rw [Real.exp_nat_mul, ← Nat.card_Ico, ← Finset.prod_const]
-    refine Finset.prod_le_prod (fun _ _ => (Real.exp_pos _).le) fun j hj => ?_
+    refine Finset.prod_le_prod₀ (fun _ _ => (Real.exp_pos _).le) fun j hj => ?_
     rw [Finset.mem_Ico] at hj
     have h3 : (M : ℝ) ≤ j := by exact_mod_cast hj.1
     have h4 : (j : ℝ) + 1 ≤ K₁ := by exact_mod_cast hj.2
@@ -57,7 +57,7 @@ theorem exists_prod_ge {N i : ℕ} {L : ℝ} (hL : L = N + (i + 1 / 2)) (hL0 : 3
   have h3 : Real.exp ((K - K₁ : ℕ) * 1.09) ≤
       ∏ j ∈ Finset.Ico K₁ K, |fac ((i + 1 / 2) / (N + (i + 1 / 2))) N j| := by
     rw [Real.exp_nat_mul, ← Nat.card_Ico, ← Finset.prod_const]
-    refine Finset.prod_le_prod (fun _ _ => (Real.exp_pos _).le) fun j hj => ?_
+    refine Finset.prod_le_prod₀ (fun _ _ => (Real.exp_pos _).le) fun j hj => ?_
     rw [Finset.mem_Ico] at hj
     have h3 : (K₁ : ℝ) ≤ j := by exact_mod_cast hj.1
     have h4 : (j : ℝ) + 1 ≤ K := by exact_mod_cast hj.2

@@ -2,6 +2,7 @@
 import HeckeTemperleyLieb.FormFibre.CubeRank
 import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.RingTheory.TensorProduct.Free
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The rank of an idempotent in the algebra of two cups and two caps

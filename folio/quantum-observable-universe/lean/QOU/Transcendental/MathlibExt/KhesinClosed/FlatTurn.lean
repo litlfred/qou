@@ -41,7 +41,7 @@ theorem flatTurn_le {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) {e :
   refine (ENNReal.ofReal_le_ofReal h1).trans ?_
   rw [ENNReal.ofReal_mul (by positivity), absGauss_eq R hac,
     ofReal_integral_eq_lintegral_ofReal h2.abs (Eventually.of_forall fun s => abs_nonneg _)]
-  refine mul_le_mul_left' (lintegral_mono fun s => ?_) _
+  refine mul_le_mul_right (lintegral_mono fun s => ?_) _
   rw [← Real.enorm_eq_ofReal_abs]
   refine (enorm_integral_le_lintegral_enorm _).trans ?_
   exact lintegral_mono' (Measure.restrict_mono Ioc_subset_Icc_self le_rfl) le_rfl

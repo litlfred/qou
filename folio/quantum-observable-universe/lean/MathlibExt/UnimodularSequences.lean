@@ -63,7 +63,7 @@ theorem Unim.sublist {l l' : List M} (h : l'.Sublist l) :
   induction h with
   | slnil => exact fun h => h
   | cons x _ ih => exact fun h => ih (Unim.mono _ inf_le_left h.2)
-  | cons₂ x _ ih => exact fun h => ⟨h.1, ih h.2⟩
+  | cons_cons x _ ih => exact fun h => ⟨h.1, ih h.2⟩
 
 theorem Unim.perm {l l' : List M} (h : l.Perm l') :
     ∀ {C : Submodule Rᵐᵒᵖ (M →ₗ[R] R)}, Unim C l → Unim C l' := by
@@ -101,7 +101,7 @@ theorem HasFrame.annL {s : ℕ} (hR : StableRange s R) {n : ℕ} (hn : s ≤ n) 
     ∀ {C : Submodule Rᵐᵒᵖ (M →ₗ[R] R)}, Unim C l → HasFrame A C (l.length + n) →
       HasFrame A (annL C l) n := by
   induction l with
-  | nil => intro C _ h; simpa using h
+  | nil => intro C _ h; (have hsf := h; simp at hsf ⊢; exact hsf)
   | cons x l ih =>
     rintro C ⟨⟨β, hβ, hx⟩, hl⟩ h
     refine ih hl (HasFrame.ann hR (by omega) (h.of_le ?_) hβ hx)
