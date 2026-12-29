@@ -41,6 +41,11 @@ export default chapter({
       blocks: ["sm-axioms-account", "sm-fc-other-forces"],
     }),
     section({
+      title: "Beyond the Standard Model",
+      label: "sec:sm-beyond",
+      blocks: ["sm-beyond-table"],
+    }),
+    section({
       title: "In this paper",
       label: "sec:sm-fc-this-paper",
       blocks: ["sm-fc-this-paper"],
