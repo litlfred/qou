@@ -10,6 +10,8 @@ of degree `5` is the same for a transitive action of `S₅` on six points, and t
 square of the first.
 -/
 
+set_option backward.isDefEq.respectTransparency false
+
 namespace QOU.BringsSurface.SymmetryGroup
 
 open Equiv MathlibExt.CharacterInversion
