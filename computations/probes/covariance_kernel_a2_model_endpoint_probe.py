@@ -23,7 +23,12 @@ PRE-REGISTRATION (committed before any run of this file).
   Note: an exploratory run outside this file (same formula, w <= 14) already showed it;
   this file is the reproducible record and extends the range. It says nothing about
   G(t) for finite t.
-  RESULT: (filled in after the run)
+  RESULT: H14 PASS. For every w = 1..18 all 3w - 2 coefficients of E_w are <= 0 (12 s).
+  So in the model the endpoint G(infinity) <= 0 holds for all runner weights, w <= 18.
+  Why it is suggestive: if every coefficient of x^2 C'(x^3 z)/C(x^3 z) were >= 0, the
+  bracket would split as h(x) + h(y) - h(x + y) with h superadditive, and E_w <= 0 would
+  follow for every w. That fails already at z^1 (c_2 - c_1^2 / 2 = -1/4), so a general
+  proof needs a different grouping of the terms.
 """
 import sys
 from fractions import Fraction
