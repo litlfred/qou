@@ -20,7 +20,7 @@ and for $G_1 \in M_n(R)$, $\mathrm{tr}(G_1 J_{\mathrm{loop}} G_1) = \mathrm{tr}(
 $$
 \mathcal{S}_w(z; N) := \sum_{k=1}^{N} w_k\,(\lambda_k - \lambda_0)^2\,(z - \lambda_k)^{-1}.
 $$
-For a linear mode ladder $\lambda_k = \lambda_0 + k\Delta$ with geometric weights $w_k = x^{k-1}$ at uniform pole offset $z - \lambda_k = \Gamma_0 \ne 0$, $\mathcal{S}_w = (\Delta^2/\Gamma_0)\,S_2(x, N)$ with $S_2(x, N) := \sum_{k=1}^{N} k^2 x^{k-1}$.
+For a linear mode ladder $\lambda_k = \lambda_0 + k\Delta$ with geometric weights $w_k = x^{k-1}$, the pole offsets $\Gamma_k := z - \lambda_k = (z - \lambda_0) - k\Delta$ depend on $k$. If every $\Gamma_k^{-1}$ is replaced by one common value $\gamma^{-1}$, $\gamma \ne 0$, the resulting flat-offset sum is $\sum_{k=1}^{N} w_k (\lambda_k - \lambda_0)^2\,\gamma^{-1} = (\Delta^2/\gamma)\,S_2(x, N)$ with $S_2(x, N) := \sum_{k=1}^{N} k^2 x^{k-1}$; this is a comparison sum, not $\mathcal{S}_w(z; N)$ itself, since the $\Gamma_k$ are not all equal when $\Delta \ne 0$.
 3. *Exact cubic spectral-pole identity and forward evaluations at $x = q^{-1}$ and $x = q^{-2}$.* Over any commutative ring $R$, for every $N \in \mathbb{N}$ and $x \in R$,
 $$
 (1 - x)^3 \sum_{k=1}^{N} k^2 x^{k-1} = (1 + x) - x^N\Bigl((N + 1)^2 - (2N^2 + 2N - 1)x + N^2 x^2\Bigr).
