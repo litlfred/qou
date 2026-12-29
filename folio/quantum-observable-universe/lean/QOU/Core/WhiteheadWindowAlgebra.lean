@@ -5,6 +5,7 @@ import Mathlib.Data.Int.Interval
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # QOU.Core.WhiteheadWindowAlgebra — the algebra of the window estimates

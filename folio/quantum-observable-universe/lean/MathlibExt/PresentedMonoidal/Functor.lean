@@ -5,6 +5,9 @@ import MathlibExt.PresentedMonoidal.Monoidal
 import Mathlib.Algebra.MonoidAlgebra.Basic
 import Mathlib.CategoryTheory.Linear.LinearFunctor
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Linear monoidal categories by generators and relations: functors
 
@@ -55,7 +58,7 @@ theorem step_whisk (a b : List A) (s : Step σ) :
   rw [step, step, whiskA_whiskA]; rfl
 
 theorem ext_whiskA (a b : List A) (f : PA R σ) : φ.ext (whiskA a b f) = whiskA a b (φ.ext f) := by
-  induction f using Finsupp.induction_linear with
+  induction f using MonoidAlgebra.induction_linear with
   | zero => simp
   | add f g hf hg => rw [map_add, map_add, map_add, map_add, hf, hg]
   | single m r =>
@@ -125,7 +128,9 @@ variable (h : φ.Respects P Q)
 theorem functor_obj (X : PCat P) : (functor h).obj X = ⟨X.w⟩ := rfl
 
 theorem functor_homMk {X Y : PCat P} {f : PA R σ} (hf : f ∈ supp R σ X.w Y.w) :
-    (functor h).map (homMk f hf : X ⟶ Y) = homMk (φ.ext f) (φ.ext_mem hf) := rfl
+    (functor h).map (homMk f hf : X ⟶ Y) =
+      homMk (P := Q) (X := (functor h).obj X) (Y := (functor h).obj Y) (φ.ext f)
+        (show φ.ext f ∈ supp R τ X.w Y.w from φ.ext_mem hf) := rfl
 
 instance : (functor h).Additive where
   map_add {X Y f g} := (homMap h X.w Y.w).map_add f g

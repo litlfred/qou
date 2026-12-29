@@ -2,6 +2,10 @@ import BraidKnotOctonion.BraidGroupNStrand
 import BraidKnotOctonion.Vassiliev.FiniteTypeInvariant
 import BraidKnotOctonion.Vassiliev.ChordDiagram
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
+
 /-!
 # Concrete `VassilievSetup` on `BraidWord n` & Surjective Chord Map (`qou-aezg`, parent `08a2`)
 

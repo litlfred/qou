@@ -54,7 +54,7 @@ theorem jacksonDeriv_eq_self_iff (q : R) (f : PowerSeries R) :
     · ext m
       rw [coeff_jacksonDeriv]
       -- `qFact m` is a unit (its inverse is `coeff m f`), so cancel it.
-      have hu : IsUnit (qFact q m) := isUnit_of_mul_eq_one _ _ (h m)
+      have hu : IsUnit (qFact q m) := IsUnit.of_mul_eq_one _ (h m)
       apply hu.mul_left_cancel
       have h1 := h (m + 1)
       rw [qFact_succ] at h1
@@ -68,7 +68,7 @@ theorem jacksonDeriv_eq_self_unique (q : R) {f g : PowerSeries R}
   have hf' := (jacksonDeriv_eq_self_iff q f).1 hf
   have hg' := (jacksonDeriv_eq_self_iff q g).1 hg
   ext n
-  have hu : IsUnit (qFact q n) := isUnit_of_mul_eq_one _ _ (hf' n)
+  have hu : IsUnit (qFact q n) := IsUnit.of_mul_eq_one _ (hf' n)
   exact hu.mul_left_cancel ((hf' n).trans (hg' n).symm)
 
 /-- **Existence.** A solution exists exactly when every Jackson factorial is a unit; it is
@@ -78,7 +78,7 @@ theorem exists_jacksonDeriv_eq_self_iff (q : R) :
       ∀ n, IsUnit (qFact q n) := by
   constructor
   · rintro ⟨f, hf⟩ n
-    exact isUnit_of_mul_eq_one _ _ ((jacksonDeriv_eq_self_iff q f).1 hf n)
+    exact IsUnit.of_mul_eq_one _ ((jacksonDeriv_eq_self_iff q f).1 hf n)
   · intro hu
     refine ⟨PowerSeries.mk fun n => ((hu n).unit⁻¹ : Rˣ), ?_⟩
     rw [jacksonDeriv_eq_self_iff]

@@ -16,6 +16,6 @@ namespace TopCat
 
 variable {k : Type u} [Ring k] {m n l : ℕ}
 
-theorem coord_nonneg (x : simplex.{u} n) (i : Fin (n + 1)) : 0 ≤ coord x i := NNReal.coe_nonneg _
+theorem coord_nonneg (x : simplex.{u} n) (i : Fin (n + 1)) : 0 ≤ coord x i := x.down.2 i
 
 end TopCat

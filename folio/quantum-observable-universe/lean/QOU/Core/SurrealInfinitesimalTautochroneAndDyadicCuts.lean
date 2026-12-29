@@ -321,7 +321,7 @@ theorem catalanChord_vs_vol41Term_conwayBirthday {n : ℕ} (hn : 1 ≤ n) :
     exact le_trans hord hlow
   · have hd : IsRatDyadic (catalanChordKernel n) := ⟨4 * n - e, (m : ℤ), hq_eq⟩
     rw [ratConwayBirthday_of_dyadic hd]
-    exact Ordinal.nat_lt_omega0 _
+    exact Ordinal.natCast_lt_omega0 _
   · intro ⟨k, z, hkz⟩
     have hv1 : vol41CatalanTerm 1 = (1 / 36 : ℚ) := by
       rw [vol41CatalanTerm, catalanChordKernel_eq_centralBinom]

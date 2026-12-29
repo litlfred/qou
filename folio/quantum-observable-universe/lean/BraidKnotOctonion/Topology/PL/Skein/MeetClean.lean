@@ -193,8 +193,8 @@ lemma eventually_disjoint {x m u v : Fin 3 → ℝ} (h : Disjoint (segment ℝ x
     {F : Fin 4 → ℝ → Fin 3 → ℝ} (hF : ∀ i, ContinuousAt (F i) 0) (h0 : ∀ i, F i 0 ∈ segment ℝ x m) :
     ∀ᶠ τ in 𝓝 (0 : ℝ), Disjoint (convexHull ℝ {F 0 τ, F 1 τ, F 2 τ, F 3 τ, m}) (segment ℝ u v) := by
   have cp : ∀ x y : Fin 3 → ℝ, segment ℝ x y = convexHull ℝ {x, y} := fun x y => (convexHull_pair x y).symm
-  have k1 := (Set.toFinite {x, m}).isCompact_convexHull
-  have k2 := (Set.toFinite {u, v}).isClosed_convexHull
+  have k1 := (Set.toFinite {x, m}).isCompact_convexHull (𝕜 := ℝ)
+  have k2 := (Set.toFinite {u, v}).isClosed_convexHull (𝕜 := ℝ)
   rw [← cp] at k1 k2
   obtain ⟨δ, hδ, hd⟩ := h.exists_thickenings k1 k2
   have hU : Convex ℝ (Metric.thickening δ (segment ℝ x m)) := (convex_segment x m).thickening δ

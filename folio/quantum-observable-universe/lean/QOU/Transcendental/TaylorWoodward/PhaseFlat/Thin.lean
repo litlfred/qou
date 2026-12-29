@@ -39,7 +39,7 @@ theorem thin {s : ℝ → ℝ} {a T k : ℝ} (ha : 0 < a) (hT : 0 < T) {z : ℝ 
     have d : Tendsto (fun x => √((2 * Real.cosh a ^ 2 - 1 - Real.cosh x) * T)) (𝓝[>] 0) (𝓝 √((2 * Real.cosh a ^ 2 - 1 - 1) * T)) :=
       (Real.continuous_sqrt.tendsto _).comp ((c0.const_sub _).mul_const T)
     have p : 0 < (2 * Real.cosh a ^ 2 - 1 - 1) * T := mul_pos (by nlinarith) hT
-    simpa using n.div d (Real.sqrt_pos.2 p).ne'
+    simpa [Pi.div_def] using n.div d (Real.sqrt_pos.2 p).ne'
   have e : (fun x => edgeCos (z x)) =ᶠ[𝓝[>] 0] fun x => √(s x) * k / √((2 * Real.cosh a ^ 2 - 1 - Real.cosh x) * T) := by
     filter_upwards [sp] with x hx
     have r := Real.sqrt_pos.2 hx

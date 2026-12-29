@@ -141,17 +141,17 @@ theorem rowLen_colPart_zero : (partitionShape (colPart n)).rowLen 0 = 1 := by
 /-- The row lengths `2, 1, …, 1` of a diagram with `m + 2` cells. -/
 def hookRows (m : ℕ) : List ℕ := 2 :: List.replicate m 1
 
-theorem hookRows_sorted (m : ℕ) : (hookRows m).Sorted (· ≥ ·) := by
-  refine List.sorted_cons.2 ⟨fun b hb => ?_, List.pairwise_replicate.2 (Or.inr le_rfl)⟩
+theorem hookRows_sorted (m : ℕ) : (hookRows m).Pairwise (· ≥ ·) := by
+  refine List.pairwise_cons.2 ⟨fun b hb => ?_, List.pairwise_replicate.2 (Or.inr le_rfl)⟩
   rw [List.eq_of_mem_replicate hb]; exact one_le_two
 
 /-- The diagram with row lengths `2, 1, …, 1`. -/
 def hookShape (m : ℕ) : PartOf (m + 2) :=
-  ⟨YoungDiagram.ofRowLens (hookRows m) (hookRows_sorted m), by
+  ⟨YoungDiagram.ofRowLens (hookRows m) (List.sortedGE_iff_pairwise.2 (hookRows_sorted m)), by
     rw [QOU.Mathlib.card_cells_ofRowLens]; simp [hookRows, add_comm]⟩
 
 theorem rowLens_hookShape (m : ℕ) : (hookShape m).1.rowLens = hookRows m :=
-  YoungDiagram.rowLens_ofRowLens_eq_self (hw := hookRows_sorted m) fun x hx => by
+  YoungDiagram.rowLens_ofRowLens_eq_self (hw := List.sortedGE_iff_pairwise.2 (hookRows_sorted m)) fun x hx => by
     rcases List.mem_cons.1 hx with rfl | h
     · exact two_pos
     · rw [List.eq_of_mem_replicate h]; exact one_pos

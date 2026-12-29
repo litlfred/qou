@@ -16,9 +16,9 @@ universe u
 namespace SSet
 
 /-- The simplicial set of all tuples in `D`. -/
-def indiscrete (D : Type u) : SSet.{u} where
+abbrev indiscrete (D : Type u) : SSet.{u} where
   obj m := Fin (m.unop.len + 1) → D
-  map θ v := v ∘ θ.unop.toOrderHom
+  map θ := TypeCat.ofHom fun v => v ∘ θ.unop.toOrderHom
 
 namespace indiscrete
 
@@ -42,7 +42,7 @@ def cone (b : D) : Cone (indiscrete D) where
 
 /-- The map of tuples of a map of sets. -/
 def map (f : D → D') : indiscrete D ⟶ indiscrete D' where
-  app _ v := f ∘ v
+  app _ := TypeCat.ofHom fun v => f ∘ v
 
 variable (k) (b : ∀ m, (Fin (m + 1) → D) → D)
 

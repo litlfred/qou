@@ -65,7 +65,7 @@ theorem isRational_of_pole {p : Place (chart₁ k F) (chart₂ k F)} {x : F} (hx
   have hrank := Hyperelliptic.rank_coord_le (k := k) hW (d := 1)
     (by rw [deg_pointDiv, placeDeg_eq_one]; norm_num) ((mem_L_pointDiv hx).2 ⟨h1.ge, h2⟩)
   haveI : FiniteDimensional (RatFunc k) (Rebase k F x) :=
-    Module.rank_lt_aleph0_iff.1 (hrank.trans_lt (Cardinal.nat_lt_aleph0 _))
+    Module.rank_lt_aleph0_iff.1 (hrank.trans_lt (Cardinal.natCast_lt_aleph0))
   have hfin : Module.finrank (RatFunc k) (Rebase k F x) = 1 := by
     refine le_antisymm ?_ Module.finrank_pos
     rw [← Module.finrank_eq_rank] at hrank
@@ -78,6 +78,7 @@ theorem isRational_of_pole {p : Place (chart₁ k F) (chart₂ k F)} {x : F} (hx
   refine (IntermediateField.mem_adjoin_simple_iff k _).2 ⟨r.num, r.denom, ?_⟩
   conv_lhs => rw [← RatFunc.num_div_denom r]
   rw [map_div₀, Rebase.lift_algebraMap, Rebase.lift_algebraMap]
+  rfl
 
 end line
 
@@ -301,27 +302,30 @@ theorem exists_quotient_field (H : Subgroup (E ≃ₐ[k] E)) [Finite H]
   haveI : Fact (Transcendental k x) := ⟨hx⟩
   haveI hxE : Fact (Transcendental k (algebraMap F E x)) :=
     ⟨(transcendental_algebraMap_iff (algebraMap F E).injective).2 hx⟩
-  let F' := Rebase k F x
-  let E' := Rebase k E (algebraMap F E x)
-  letI : Algebra F' E' := inferInstanceAs (Algebra F E)
-  haveI : FiniteDimensional (RatFunc k) E' := finiteDimensional_rebase (k := k) (algebraMap F E x)
-  haveI : IsScalarTower k F' E' := inferInstanceAs (IsScalarTower k F E)
-  haveI : IsScalarTower k[X] F' E' := IsScalarTower.of_algebraMap_eq fun p => (aeval_algebraMap_apply E x p)
-  haveI : IsScalarTower (RatFunc k) F' E' := IsScalarTower.of_algebraMap_eq fun u => by
+  letI : Algebra (Rebase k F x) (Rebase k E (algebraMap F E x)) := inferInstanceAs (Algebra F E)
+  haveI : FiniteDimensional (RatFunc k) (Rebase k E (algebraMap F E x)) := finiteDimensional_rebase (k := k) (algebraMap F E x)
+  haveI : IsScalarTower k (Rebase k F x) (Rebase k E (algebraMap F E x)) := inferInstanceAs (IsScalarTower k F E)
+  haveI : IsScalarTower k[X] (Rebase k F x) (Rebase k E (algebraMap F E x)) := IsScalarTower.of_algebraMap_eq fun p => (aeval_algebraMap_apply E x p)
+  haveI : IsScalarTower (RatFunc k) (Rebase k F x) (Rebase k E (algebraMap F E x)) := IsScalarTower.of_algebraMap_eq fun u => by
     refine DFunLike.congr_fun (algHom_ext_X (Rebase.lift (k := k) (algebraMap F E x))
-      ((IsScalarTower.toAlgHom k F' E').comp (Rebase.lift (k := k) x)) ?_) u
+      ((IsScalarTower.toAlgHom k (Rebase k F x) (Rebase k E (algebraMap F E x))).comp (Rebase.lift (k := k) x)) ?_) u
     rw [Rebase.lift_X, AlgHom.comp_apply, Rebase.lift_X]
     rfl
-  haveI : FiniteDimensional (RatFunc k) F' := FiniteDimensional.left (RatFunc k) F' E'
-  haveI : FiniteDimensional F' E' := inferInstanceAs (Module.Finite F E)
-  haveI : IsGalois F' E' := inferInstanceAs (IsGalois F E)
-  have hgen : genus k E = genus k E' := genus_congr (Rebase.equiv (k := k) (algebraMap F E x))
-  refine ⟨inferInstanceAs (Algebra k[X] F'), inferInstanceAs (Algebra (RatFunc k) F'), inferInstanceAs (IsScalarTower k[X] (RatFunc k) F'),
-    inferInstanceAs (IsScalarTower k k[X] F'), inferInstanceAs (IsScalarTower k (RatFunc k) F'),
-    inferInstanceAs (FiniteDimensional (RatFunc k) F'), inferInstanceAs (Algebra.IsSeparable (RatFunc k) F'), ?_,
-    quotient_points_galois (k := k) (F := F') (E := E') (H := H) hH⟩
+  haveI : FiniteDimensional (RatFunc k) (Rebase k F x) := FiniteDimensional.left (RatFunc k) (Rebase k F x) (Rebase k E (algebraMap F E x))
+  haveI : FiniteDimensional (Rebase k F x) (Rebase k E (algebraMap F E x)) := inferInstanceAs (Module.Finite F E)
+  haveI : IsGalois (Rebase k F x) (Rebase k E (algebraMap F E x)) := inferInstanceAs (IsGalois F E)
+  have hgen : genus k E = genus k (Rebase k E (algebraMap F E x)) := genus_congr (Rebase.equiv (k := k) (algebraMap F E x))
+  have hpts := fun (H' : Subgroup ((Rebase k E (algebraMap F E x)) ≃ₐ[k] (Rebase k E (algebraMap F E x)))) h =>
+    quotient_points_galois (k := k) (F := Rebase k F x) (H := H') h
+  have hgal := fun (H' : Subgroup ((Rebase k E (algebraMap F E x)) ≃ₐ[k] (Rebase k E (algebraMap F E x)))) h =>
+    isQuotientGenus_galois (k := k) (F := Rebase k F x) (H := H') h
+  refine ⟨(inferInstance : Algebra k[X] (Rebase k F x)), (inferInstance : Algebra (RatFunc k) (Rebase k F x)),
+    inferInstanceAs (IsScalarTower k[X] (RatFunc k) (Rebase k F x)),
+    inferInstanceAs (IsScalarTower k k[X] (Rebase k F x)), inferInstanceAs (IsScalarTower k (RatFunc k) (Rebase k F x)),
+    inferInstanceAs (FiniteDimensional (RatFunc k) (Rebase k F x)), inferInstanceAs (Algebra.IsSeparable (RatFunc k) (Rebase k F x)), ?_,
+    hpts H hH⟩
   rw [hgen]
-  exact isQuotientGenus_galois (k := k) (F := F') (E := E') (H := H) hH
+  exact hgal H hH
 
 end galois
 

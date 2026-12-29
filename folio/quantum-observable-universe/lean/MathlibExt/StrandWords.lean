@@ -4,6 +4,9 @@ Copyright (c) 2026 litlfred. All rights reserved.
 import MathlibExt.AffineTowerStrands
 import Mathlib.CategoryTheory.MorphismProperty.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -66,14 +69,14 @@ def ob (E F : C) : List Bool → C
 variable (S) in
 /-- lying in the affine algebra -/
 def InP (n m : ℕ) (f : U E n ⟶ U E m) : Prop :=
-  f = 0 ∨ ∃ h : m = n, (f ≫ eqToHom (congrArg (U E) h) : End (U E n)) ∈ S.tower.P n
+  f = 0 ∨ ∃ h : m = n, End.of (f ≫ eqToHom (congrArg (U E) h)) ∈ S.tower.P n
 
-theorem InP.self {n : ℕ} {f : U E n ⟶ U E n} (h : S.InP n n f) : (f : End (U E n)) ∈ S.tower.P n := by
+theorem InP.self {n : ℕ} {f : U E n ⟶ U E n} (h : S.InP n n f) : End.of f ∈ S.tower.P n := by
   rcases h with rfl | ⟨h, h'⟩
   · exact zero_mem _
   · rw [eqToHom_refl, Category.comp_id] at h'; exact h'
 
-theorem InP.mk {n : ℕ} {f : U E n ⟶ U E n} (h : (f : End (U E n)) ∈ S.tower.P n) : S.InP n n f :=
+theorem InP.mk {n : ℕ} {f : U E n ⟶ U E n} (h : End.of f ∈ S.tower.P n) : S.InP n n f :=
   Or.inr ⟨rfl, by rw [eqToHom_refl, Category.comp_id]; exact h⟩
 
 theorem InP.elim {n m : ℕ} {f : U E n ⟶ U E m} (h : S.InP n m f) : f = 0 ∨ m = n :=
@@ -90,13 +93,13 @@ theorem InP.smul {n m : ℕ} (r : R) {f : U E n ⟶ U E m} (hf : S.InP n m f) : 
   · exact Or.inl (smul_zero _)
   · exact .mk ((S.tower.P _).smul_mem hf.self r)
 
-theorem InP.pre {n m : ℕ} {x : U E n ⟶ U E n} (hx : (x : End (U E n)) ∈ S.tower.P n)
+theorem InP.pre {n m : ℕ} {x : U E n ⟶ U E n} (hx : End.of x ∈ S.tower.P n)
     {f : U E n ⟶ U E m} (hf : S.InP n m f) : S.InP n m (x ≫ f) := by
   rcases hf.elim with rfl | rfl
   · exact Or.inl Limits.comp_zero
   · exact .mk ((S.tower.P _).mul_mem hf.self hx)
 
-theorem InP.post {n m : ℕ} {y : U E m ⟶ U E m} (hy : (y : End (U E m)) ∈ S.tower.P m)
+theorem InP.post {n m : ℕ} {y : U E m ⟶ U E m} (hy : End.of y ∈ S.tower.P m)
     {f : U E n ⟶ U E m} (hf : S.InP n m f) : S.InP n m (f ≫ y) := by
   rcases hf.elim with rfl | rfl
   · exact Or.inl Limits.zero_comp
@@ -114,13 +117,13 @@ theorem InP.ι {n m : ℕ} {f : U E n ⟶ U E m} (hf : S.InP n m f) : S.InP (n +
   · exact Or.inl MonoidalPreadditive.zero_whiskerRight
   · exact .mk (S.tower.ι_mem hf.self)
 
-theorem crX_mem (n : ℕ) : (S.crX (U E n) : End (U E (n + 2))) ∈ S.tower.P (n + 2) := S.tower.σ_mem n
+theorem crX_mem (n : ℕ) : End.of (S.crX (U E n)) ∈ S.tower.P (n + 2) := S.tower.σ_mem n
 
 variable (S) in
 /-- the inverse crossing -/
 def crY (X : C) : (X ⊗ E) ⊗ E ⟶ (X ⊗ E) ⊗ E := (α_ X E E).hom ≫ X ◁ S.p.inv ≫ (α_ X E E).inv
 
-theorem crY_mem (n : ℕ) : (S.crY (U E n) : End (U E (n + 2))) ∈ S.tower.P (n + 2) := by
+theorem crY_mem (n : ℕ) : End.of (S.crY (U E n)) ∈ S.tower.P (n + 2) := by
   have e : S.crY (U E n) = S.crX (U E n) + S.z • 𝟙 _ := by
     unfold crY
     rw [S.p_inv]
@@ -177,7 +180,7 @@ theorem Q_zero : ∀ (w : List Bool) (n m : ℕ), Q M w n m 0
     exact this ▸ Q_zero w _ _
 
 theorem Q_pre : ∀ (w : List Bool) (n m : ℕ) (f : U E n ⟶ U E m ⊗ ob E F w) (x : U E n ⟶ U E n),
-    (x : End (U E n)) ∈ S.tower.P n → Q M w n m f → Q M w n m (x ≫ f)
+    End.of x ∈ S.tower.P n → Q M w n m f → Q M w n m (x ≫ f)
   | [], n, m, f, x, hx, hf => by
     unfold Q at *; rw [Category.assoc]; exact hf.pre hx
   | true :: w, n, m, f, x, hx, hf => by
@@ -194,7 +197,7 @@ theorem flat_post (A B X : C) (f : A ⟶ B ⊗ (F ⊗ X)) (y : B ⟶ B) :
     _ = _ := by rw [← whisker_exchange]; monoidal
 
 theorem Q_post : ∀ (w : List Bool) (n m : ℕ) (f : U E n ⟶ U E m ⊗ ob E F w) (y : U E m ⟶ U E m),
-    (y : End (U E m)) ∈ S.tower.P m → Q M w n m f → Q M w n m (f ≫ y ▷ ob E F w)
+    End.of y ∈ S.tower.P m → Q M w n m f → Q M w n m (f ≫ y ▷ ob E F w)
   | [], n, m, f, y, hy, hf => by
     unfold Q at *
     have : (f ≫ y ▷ 𝟙_ C) ≫ (ρ_ (U E m)).hom = (f ≫ (ρ_ (U E m)).hom) ≫ y := by simp

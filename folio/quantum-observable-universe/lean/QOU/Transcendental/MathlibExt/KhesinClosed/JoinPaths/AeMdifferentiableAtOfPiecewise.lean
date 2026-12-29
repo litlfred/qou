@@ -39,7 +39,7 @@ lemma ae_mdifferentiableAt_of_piecewise {c : ℝ → M} {L : ℝ} (h : Piecewise
   have h3 := hS u' v' (huv (hsub ⟨le_rfl, (hu''.trans hv').le⟩)).1.1.le (hu''.trans hv')
     (huv (hsub ⟨(hu''.trans hv').le, le_rfl⟩)).1.2.le
     (disjoint_left.2 fun z hz => (huv (hsub (Ioo_subset_Icc_self hz))).2)
-  exact (h3.contMDiffAt (Icc_mem_nhds hu'' hv')).mdifferentiableAt le_rfl
+  exact (h3.contMDiffAt (Icc_mem_nhds hu'' hv')).mdifferentiableAt one_ne_zero
 
 end
 

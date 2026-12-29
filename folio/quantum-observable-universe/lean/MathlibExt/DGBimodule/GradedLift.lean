@@ -52,8 +52,8 @@ theorem exists_graded_lift (hS : IsPointOne 𝒮 s πS) (M : Type u) [AddCommGro
   obtain ⟨n, p, hp⟩ := Module.Finite.exists_fin' A M
   let F := GrMod.pi hS.graded n
   -- evaluation at `s = 1`
-  let e : (Fin n → S) →ₗ[R] M := p.restrictScalars R ∘ₗ LinearMap.pi fun i => πS.toLinearMap ∘ₗ LinearMap.proj i
-  have he : ∀ (u : S) (x : Fin n → S), e (u • x) = πS u • e x := fun u x => by
+  let e : F.X →ₗ[R] M := p.restrictScalars R ∘ₗ LinearMap.pi fun i => πS.toLinearMap ∘ₗ LinearMap.proj i
+  have he : ∀ (u : S) (x : F.X), e (u • x) = πS u • e x := fun u x => by
     change p _ = πS u • p _
     rw [← map_smul]; exact congrArg p (funext fun i => map_mul πS u (x i))
   have hes : Function.Surjective e := fun m => by
@@ -62,12 +62,12 @@ theorem exists_graded_lift (hS : IsPointOne 𝒮 s πS) (M : Type u) [AddCommGro
     exact ⟨u, congrArg p (funext hu)⟩
   let K : Submodule S F.X :=
     { carrier := {x | ∀ g, e (proj F.internal g x) = 0}
-      add_mem' := fun hx hy g => by rw [map_add, map_add, hx g, hy g, add_zero]
-      zero_mem' := fun g => by rw [map_zero, map_zero]
+      add_mem' := fun hx hy g => by rw [map_add]; erw [map_add]; rw [hx g, hy g, add_zero]
+      zero_mem' := fun g => by rw [map_zero]; erw [map_zero]
       smul_mem' := fun a x hx => by
         refine induction hS.graded.internal (p := fun a => ∀ g, e (proj F.internal g (a • x)) = 0)
-          (fun g => by rw [zero_smul, map_zero, map_zero])
-          (fun a b ha hb g => by rw [add_smul, map_add, map_add, ha, hb, add_zero]) (fun k a ha g => ?_) a
+          (fun g => by rw [zero_smul, map_zero]; erw [map_zero])
+          (fun a b ha hb g => by rw [add_smul, map_add]; erw [map_add]; rw [ha, hb, add_zero]) (fun k a ha g => ?_) a
         have := F.proj_smul ha (g - k) x
         rw [add_sub_cancel] at this
         rw [this]; exact (he a _).trans (by rw [hx, smul_zero]) }
@@ -117,6 +117,7 @@ theorem exists_graded_lift (hS : IsPointOne 𝒮 s πS) (M : Type u) [AddCommGro
       · rw [proj_ne _ h h1, map_zero]
     change K.mkQ _ = _
     rw [map_add, hx', zero_add, map_sub, map_smul]
+    rfl
   · rintro g _ ⟨x, hx, rfl⟩ hc
     refine (Submodule.Quotient.mk_eq_zero _).2 fun g' => ?_
     by_cases h : g = g'

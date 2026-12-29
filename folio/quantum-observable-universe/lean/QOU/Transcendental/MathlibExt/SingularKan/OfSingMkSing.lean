@@ -22,7 +22,7 @@ open SSet
 variable {n : ℕ}
 
 /-- A singular simplex, from a continuous map. -/
-def mkSing {Y : TopCat.{u}} (f : C(simplex.{u} n, Y)) : (toSSet.obj Y) _⦋n⦌ := ⟨ofHom f⟩
+noncomputable def mkSing {Y : TopCat.{u}} (f : C(simplex.{u} n, Y)) : (toSSet.obj Y) _⦋n⦌ := ⟨ofHom f⟩
 
 theorem ofSing_mkSing {Y : TopCat.{u}} (f : C(simplex.{u} n, Y)) (t : simplex.{u} n) :
     ofSing (mkSing f) t = f t := rfl

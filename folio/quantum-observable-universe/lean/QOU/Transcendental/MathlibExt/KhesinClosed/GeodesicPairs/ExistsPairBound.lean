@@ -58,7 +58,7 @@ lemma exists_pair_bound (hG : IsMetric G) {k : OpenPartialHomeomorph M R3} (hk :
   have hin2 : ∀ t ∈ Icc a' b', c' t ∈ k.source ∧ ‖k (c' t)‖ ≤ R + 1 := fun t ht =>
     ⟨(hin' t ht).1, (norm_le_nrm _).trans ((show nrm (k (c' t)) ≤ R from (hin' t ht).2).trans
       (lt_add_one R).le)⟩
-  refine (lintegral_mono fun s => indicator_le_self' (fun _ _ => zero_le _) _).trans ?_
+  refine (lintegral_mono fun s => indicator_le_self' (fun _ _ => zero_le) _).trans ?_
   rcases (ENNReal.toReal_nonneg (a := curveLength G c)).eq_or_lt with hL | hL
   · have h2 := h.deriv_zero hG hk h0 h1 (fun t ht => (hin t ht).1) hL.symm
     rw [lintegral_congr_ae (g := fun _ => 0) ((ae_restrict_iff' measurableSet_Icc).2

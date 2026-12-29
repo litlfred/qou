@@ -71,15 +71,21 @@ abbrev linearOfLax (F : D ⥤ E) [F.LaxLeftLinear C]
 /-- The orbit functor is lax linear. -/
 instance orbitLax (d₀ : D) : (orbit C d₀).LaxLeftLinear C where
   μₗ c c' := (αₗ c c' d₀).inv
-  μₗ_naturality_left f c := by simp
-  μₗ_naturality_right c _ _ f := by simp
+  μₗ_naturality_left f c := by
+    change f ⊵ₗ (c ⊙ₗ d₀) ≫ (αₗ _ c d₀).inv = (αₗ _ c d₀).inv ≫ (f ▷ c) ⊵ₗ d₀
+    simp
+  μₗ_naturality_right c _ _ f := by
+    change c ⊴ₗ f ⊵ₗ d₀ ≫ (αₗ c _ d₀).inv = (αₗ c _ d₀).inv ≫ (c ◁ f) ⊵ₗ d₀
+    simp
   μₗ_associativity c c' c'' := by
     change (αₗ (c ⊗ c') c'' d₀).inv ≫ (α_ c c' c'').hom ⊵ₗ d₀ =
       (αₗ c c' (c'' ⊙ₗ d₀)).hom ≫ c ⊴ₗ (αₗ c' c'' d₀).inv ≫ (αₗ c (c' ⊗ c'') d₀).inv
     rw [Iso.inv_comp_eq, ← cancel_mono (αₗ c (c' ⊗ c'') d₀).hom, Category.assoc,
       ← cancel_mono (c ⊴ₗ (αₗ c' c'' d₀).hom)]
     simp [associator_actionHom]
-  μₗ_unitality c := by simp
+  μₗ_unitality c := by
+    change (λₗ (c ⊙ₗ d₀)).hom = (αₗ (𝟙_ C) c d₀).inv ≫ (λ_ c).hom ⊵ₗ d₀
+    simp
 
 /-- The orbit functor is linear. -/
 instance orbitLinear (d₀ : D) : (orbit C d₀).LeftLinear C :=
@@ -239,7 +245,9 @@ theorem act (h : Normalising C d₀) {c : C} (hc : Invertible c) : Normalising C
   haveI := h
   haveI := hc.isEquivalence
   exact Functor.isEquivalence_of_iso (F := orbit C c ⋙ orbit C d₀)
-    (NatIso.ofComponents (fun x => αₗ x c d₀) fun f => by simp)
+    (NatIso.ofComponents (fun x => αₗ x c d₀) fun f => by
+      change (f ▷ c) ⊵ₗ d₀ ≫ (αₗ _ c d₀).hom = (αₗ _ c d₀).hom ≫ f ⊵ₗ (c ⊙ₗ d₀)
+      simp)
 
 /-- Any two normalising objects differ by an invertible object. -/
 theorem exists_act (h : Normalising C d₀) (h' : Normalising C d₁) :

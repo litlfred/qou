@@ -40,7 +40,7 @@ theorem not_two_off {c : Fin 4 → Fin 4 → k} {x : Fin 4 → k} (hc : ∀ i j,
     intro i j hij
     have h2 : (if j = i then 0 else c i j * x j) ≤ off c x i :=
       Finset.single_le_sum (f := fun j => if j = i then 0 else c i j * x j) (fun l _ => by
-        dsimp only
+        try dsimp only
         split_ifs
         · exact le_rfl
         · exact mul_nonneg (zero_le_one.trans (hc i l)) (hx l)) (Finset.mem_univ j)
@@ -95,7 +95,7 @@ theorem le_off {a : Fin 4 → Fin 4 → k} {x : Fin 4 → k} (ha : ∀ i j, 0 �
     (hx : ∀ i, 0 ≤ x i) {i j : Fin 4} (hij : i ≠ j) : a i j * x j ≤ off a x i := by
   have h2 : (if j = i then 0 else a i j * x j) ≤ off a x i :=
     Finset.single_le_sum (f := fun j => if j = i then 0 else a i j * x j) (fun l _ => by
-      dsimp only
+      try dsimp only
       split_ifs
       · exact le_rfl
       · exact mul_nonneg (ha i l) (hx l)) (Finset.mem_univ j)

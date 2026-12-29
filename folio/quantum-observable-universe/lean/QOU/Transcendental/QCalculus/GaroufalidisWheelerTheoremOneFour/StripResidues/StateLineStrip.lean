@@ -92,7 +92,7 @@ theorem stateLine_strip [DecidableEq ι] {z τ c : ℂ} {A B : ι → ℂ} (h : 
   · refine IsOpen.inter ?_ ?_
     · have h2 : ∀ i, IsOpen {w : ℂ | 0 < latLevel τ (c + w * d + A i)} := fun i =>
         isOpen_lt continuous_const ((continuous_latLevel τ).comp (by fun_prop))
-      convert isOpen_iInter_of_finite h2 using 1
+      refine (congrArg IsOpen ?_).mpr (isOpen_iInter_of_finite h2)
       ext w; simp only [mem_iInter]; exact Iff.rfl
     · exact isOpen_lt ((continuous_latLevel τ).comp (by fun_prop)) continuous_const
   · intro w h2 h3

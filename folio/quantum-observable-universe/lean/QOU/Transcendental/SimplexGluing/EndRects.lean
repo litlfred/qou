@@ -233,7 +233,7 @@ theorem exists_end_rects {Z : Type*} [TopologicalSpace Z] {ν : Fin 4 → Point 
         have k1 := congrArg (fun p => Point.coord p 1) e
         have k2 := congrArg (fun p => Point.coord p 2) e
         rw [m1] at k0 k1 k2
-        dsimp only at k0 k1 k2
+        (try dsimp only at k0 k1 k2)
         obtain ⟨u, u1, u2⟩ := evA (.inl rfl) ht h0
         obtain ⟨v, v1, v2⟩ := odA (.inl rfl) ht' (k0.trans h0)
         exact .inr (.inr (.inr (.inl ⟨rfl, rfl, by linarith, by linarith, by linarith⟩)))
@@ -242,7 +242,7 @@ theorem exists_end_rects {Z : Type*} [TopologicalSpace Z] {ν : Fin 4 → Point 
         have k1 := congrArg (fun p => Point.coord p 1) e
         have k2 := congrArg (fun p => Point.coord p 2) e
         rw [m1] at k0 k1 k2
-        dsimp only at k0 k1 k2
+        (try dsimp only at k0 k1 k2)
         have u := evB (.inl rfl) ht h0
         have v := evB (.inr rfl) ht' (k1.trans h0)
         have w1 := (ce 0 (.inl rfl) ⟨_, ht⟩).2
@@ -254,7 +254,7 @@ theorem exists_end_rects {Z : Type*} [TopologicalSpace Z] {ν : Fin 4 → Point 
         have k1 := congrArg (fun p => Point.coord p 1) e
         have k2 := congrArg (fun p => Point.coord p 2) e
         rw [m1] at k0 k1 k2
-        dsimp only at k0 k1 k2
+        (try dsimp only at k0 k1 k2)
         obtain ⟨u, u1, u2⟩ := evH (.inl rfl) ht h0
         obtain ⟨v, v1, v2⟩ := odH (.inl rfl) ht' (k2.trans h0)
         exact .inr (.inl ⟨rfl, rfl, by linarith, by linarith, by linarith⟩)
@@ -263,7 +263,7 @@ theorem exists_end_rects {Z : Type*} [TopologicalSpace Z] {ν : Fin 4 → Point 
         have k1 := congrArg (fun p => Point.coord p 1) e
         have k2 := congrArg (fun p => Point.coord p 2) e
         rw [m1] at k0 k1 k2
-        dsimp only at k0 k1 k2
+        (try dsimp only at k0 k1 k2)
         obtain ⟨u, u1, u2⟩ := odA (.inl rfl) ht h0
         obtain ⟨v, v1, v2⟩ := evA (.inl rfl) ht' (k0.trans h0)
         exact .inl (.inr (.inr (.inl ⟨rfl, rfl, by linarith, by linarith, by linarith⟩)))
@@ -278,7 +278,7 @@ theorem exists_end_rects {Z : Type*} [TopologicalSpace Z] {ν : Fin 4 → Point 
         have k1 := congrArg (fun p => Point.coord p 1) e
         have k2 := congrArg (fun p => Point.coord p 2) e
         rw [m1] at k0 k1 k2
-        dsimp only at k0 k1 k2
+        (try dsimp only at k0 k1 k2)
         obtain ⟨u, u1, u2⟩ := odH (.inl rfl) ht h0
         obtain ⟨v, v1, v2⟩ := evH (.inl rfl) ht' (k2.trans h0)
         exact .inl (.inl ⟨rfl, rfl, by linarith, by linarith, by linarith⟩)
@@ -287,7 +287,7 @@ theorem exists_end_rects {Z : Type*} [TopologicalSpace Z] {ν : Fin 4 → Point 
         have k1 := congrArg (fun p => Point.coord p 1) e
         have k2 := congrArg (fun p => Point.coord p 2) e
         rw [m1] at k0 k1 k2
-        dsimp only at k0 k1 k2
+        (try dsimp only at k0 k1 k2)
         obtain ⟨u, u1, u2⟩ := evA (.inr rfl) ht h0
         obtain ⟨v, v1, v2⟩ := odA (.inr rfl) ht' (k0.trans h0)
         exact .inr (.inr (.inr (.inr (.inl ⟨rfl, rfl, by linarith, by linarith, by linarith⟩))))
@@ -296,7 +296,7 @@ theorem exists_end_rects {Z : Type*} [TopologicalSpace Z] {ν : Fin 4 → Point 
         have k1 := congrArg (fun p => Point.coord p 1) e
         have k2 := congrArg (fun p => Point.coord p 2) e
         rw [m1] at k0 k1 k2
-        dsimp only at k0 k1 k2
+        (try dsimp only at k0 k1 k2)
         have u := evB (.inr rfl) ht h0
         have v := evB (.inl rfl) ht' (k1.trans h0)
         have w1 := (ce 2 (.inr rfl) ⟨_, ht⟩).2
@@ -314,7 +314,7 @@ theorem exists_end_rects {Z : Type*} [TopologicalSpace Z] {ν : Fin 4 → Point 
         have k1 := congrArg (fun p => Point.coord p 1) e
         have k2 := congrArg (fun p => Point.coord p 2) e
         rw [m1] at k0 k1 k2
-        dsimp only at k0 k1 k2
+        (try dsimp only at k0 k1 k2)
         obtain ⟨u, u1, u2⟩ := odA (.inr rfl) ht h0
         obtain ⟨v, v1, v2⟩ := evA (.inr rfl) ht' (k0.trans h0)
         exact .inl (.inr (.inr (.inr (.inl ⟨rfl, rfl, by linarith, by linarith, by linarith⟩))))

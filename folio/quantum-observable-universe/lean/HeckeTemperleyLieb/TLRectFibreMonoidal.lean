@@ -1,6 +1,9 @@
 import HeckeTemperleyLieb.KaroubiTLEquivalence
 import HeckeTemperleyLieb.KaroubiTLBraided
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The fibre functor `ρ : TLCat K δ ⥤ TPComod K p` is strict monoidal (M10, part 2)
 
@@ -588,10 +591,10 @@ which is the identity of the summand. The coherence conditions reduce, after abs
 idempotents (`map_p_p`), to the naturality of the associator and unitors of `TPComod`. -/
 noncomputable def karoubiRhoCore : (karoubiMap (rhoC hq hδ hp)).CoreMonoidal where
   εIso :=
-    { hom := ⟨𝟙 _, by simp⟩
-      inv := ⟨𝟙 _, by simp⟩
+    { hom := ⟨𝟙 _, by simp; rfl⟩
+      inv := ⟨𝟙 _, by simp; rfl⟩
       hom_inv_id := by apply Karoubi.hom_ext; simp
-      inv_hom_id := by apply Karoubi.hom_ext; simp }
+      inv_hom_id := by apply Karoubi.hom_ext; simp; rfl }
   μIso P Q :=
     { hom := ⟨(rhoC hq hδ hp).map (P.p ⊗ₘ Q.p), by simp⟩
       inv := ⟨(rhoC hq hδ hp).map (P.p ⊗ₘ Q.p), by simp⟩
@@ -607,6 +610,7 @@ noncomputable def karoubiRhoCore : (karoubiMap (rhoC hq hδ hp)).CoreMonoidal wh
     simp only [Category.assoc, tensorHom_comp_tensorHom_assoc, tensorHom_comp_tensorHom, map_p_p]
     rw [associator_naturality_assoc]
     simp only [tensorHom_comp_tensorHom, map_p_p]
+    rfl
   left_unitality P := by
     apply Karoubi.hom_ext
     simp only [Karoubi.comp_f, karoubiMap_map_f, whiskerRight_f, leftUnitor_hom_f,

@@ -73,7 +73,7 @@ theorem integral_closed_box [T2Space M] [MeasurableSpace M] [BorelSpace M] {μ :
       (hasFDerivWithinAt_chart hg x₀ (hsub hu)).hasFDerivAt
         (mem_of_superset (hO.isOpen.mem_nhds hu) hOI)
     have db : HasFDerivAt (coeffVec β x₀) (fderiv ℝ (coeffVec β x₀) u) u :=
-      ((hb.contDiffAt (hO.isOpen.mem_nhds hu)).differentiableAt le_rfl).hasFDerivAt
+      ((hb.contDiffAt (hO.isOpen.mem_nhds hu)).differentiableAt one_ne_zero).hasFDerivAt
     have dB : ∀ j k, pd B j k u =
         ρ (e.symm u) * pd (coeffVec β x₀) j k u + coeffVec θ x₀ u j * coeffVec β x₀ u k :=
       fun j k => by
@@ -124,6 +124,7 @@ theorem integral_closed_box [T2Space M] [MeasurableSpace M] [BorelSpace M] {μ :
         ((hci ht 2).mul (((hci hbc 0).mul (hci hac 1)).sub ((hci hbc 1).mul (hci hac 0))))))
     refine hP.congr fun u hu => ?_
     change ρ (e.symm u) * β (e.symm u) (ξ (e.symm u)) - θ (e.symm u) (w (e.symm u)) = _
+    beta_reduce
     rw [← wedge_field_coord hw (hsub hu), form_field β ξ (hsub hu), form_field θ w (hsub hu)]
     simp only [dVec_eq hα (hsub hu), Fin.sum_univ_three]
     linear_combination -(ρ (e.symm u) * (coeffVec β x₀ u 0 * coord ξ x₀ u 0 +

@@ -141,6 +141,15 @@ def IsIntrinsicDeriv (J : ModelWithCorners ℝ E HG) (s : Side)
 
 section Existence
 
+/-- A linear map `T` out of a dual space, applied at `Φ`, in terms of its values on a dual basis. -/
+theorem dual_apply_eq_apply_sum {ι N V : Type*} [Fintype ι] [AddCommGroup N] [Module ℝ N]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (b : Module.Basis ι ℝ N)
+    (T : Module.Dual ℝ N →ₗ[ℝ] V →L[ℝ] ℝ) (Φ : Module.Dual ℝ N) (X : V) :
+    T Φ X = Φ ((∑ i, (T (b.coord i)).toLinearMap.smulRight (b i)) X) := by
+  conv_lhs => rw [← b.sum_dual_apply_smul_coord Φ]
+  rw [map_sum, ContinuousLinearMap.sum_apply, LinearMap.sum_apply, map_sum]
+  exact Finset.sum_congr rfl fun i _ => by simp [mul_comm]
+
 /-- The exterior algebra of a finite-dimensional space is finite-dimensional. -/
 instance finite_exteriorAlgebra [FiniteDimensional ℝ E] :
     FiniteDimensional ℝ (ExteriorAlgebra ℝ E) := by
@@ -186,12 +195,7 @@ theorem exists_isIntrinsicDeriv [FiniteDimensional ℝ E] (s : Side)
   let dμ : E →ₗ[ℝ] ExteriorAlgebra ℝ E := ∑ i, (T (b.coord i)).toLinearMap.smulRight (b i)
   refine ⟨dμ, fun Φ => ⟨h Φ, fun X => ?_⟩⟩
   change T Φ X = Φ (dμ X)
-  have hΦ : Φ = ∑ i, Φ (b i) • b.coord i := b.ext fun j => by
-    simp
-  conv_lhs => rw [hΦ]
-  simp only [map_sum, map_smul, dμ, LinearMap.sum_apply, LinearMap.smulRight_apply,
-    ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply, smul_eq_mul]
-  exact Finset.sum_congr rfl fun i _ => mul_comm _ _
+  exact dual_apply_eq_apply_sum b T Φ X
 
 end Existence
 
@@ -246,7 +250,9 @@ theorem hasDerivAt_pullback {ξ : ∀ p : P, ExteriorAlgebra ℝ (TangentSpace I
   have h3 : HasMFDerivAt J 𝓘(ℝ, ℝ) f (c 0) (show E →L[ℝ] ℝ from mfderiv J 𝓘(ℝ, ℝ) f (1 : G)) := by
     rw [h0]; exact h1.hasMFDerivAt
   have h4 : HasDerivAt (f ∘ c) (Φ (map (gamma J I act p) (dμ X))) 0 := by
-    have h5 := (h3.comp 0 hX).hasFDerivAt.hasDerivAt
+    have h5' : HasFDerivAt (f ∘ c) ((show E →L[ℝ] ℝ from mfderiv J 𝓘(ℝ, ℝ) f (1 : G)).comp
+        ((1 : ℝ →L[ℝ] ℝ).smulRight (X : E))) 0 := (h3.comp 0 hX).hasFDerivAt
+    have h5 := h5'.hasDerivAt
     refine h5.congr_deriv ?_
     refine Eq.trans ?_ (h2 X)
     exact congrArg (show E →L[ℝ] ℝ from mfderiv J 𝓘(ℝ, ℝ) f (1 : G)) (one_smul ℝ (X : E))

@@ -26,7 +26,7 @@ theorem integral_four_weight (a b : ℝ) :
     have hbt : HasDerivAt (fun s : ℝ => b - s) (-1) t := by
       simpa using (hasDerivAt_id t).const_sub b
     have h5 : HasDerivAt (fun s : ℝ => (b - s) ^ 5) (5 * (b - t) ^ 4 * (-1)) t := by
-      simpa using hbt.pow 5
+      exact hbt.pow 5
     have := (h5.neg).div_const 120
     convert this using 1
     ring

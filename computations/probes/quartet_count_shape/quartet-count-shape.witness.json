@@ -1,4 +1,5 @@
 {
+ "scriptFile": "quartet_count_shape.py",
  "bands": {
   "2-20": {
    "bins": {

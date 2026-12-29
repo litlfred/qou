@@ -120,7 +120,7 @@ noncomputable def jacksonStep (u : R) (f : R[X]) : R[X] :=
 /-- `D_u` is an exact division: `x · D_u f = f(x) − f(u x)`. -/
 theorem X_mul_jacksonStep (u : R) (f : R[X]) :
     X * jacksonStep u f = f - f.comp (C u * X) := by
-  have h := modByMonic_add_div (f - f.comp (C u * X)) monic_X
+  have h := modByMonic_add_div (f - f.comp (C u * X)) X
   rw [modByMonic_X] at h
   have h0 : (f - f.comp (C u * X)).eval 0 = 0 := by simp [eval_comp]
   rw [h0, C_0, zero_add] at h

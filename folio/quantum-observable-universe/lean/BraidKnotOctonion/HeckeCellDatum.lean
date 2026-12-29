@@ -5,6 +5,9 @@ import BraidKnotOctonion.HeckeSemisimpleCriterion
 import BraidKnotOctonion.MurphyCellularSimple
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Murphy basis as a cellular datum, and its change of base ring
 

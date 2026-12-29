@@ -748,5 +748,6 @@
       "classification": "genuine",
       "evidence": "uses field-requiring construct `QuantumUniverse` (dimension/semisimplicity)"
     }
-  ]
+  ],
+  "scriptFile": "field_typeclass_audit.py"
 }

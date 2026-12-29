@@ -1,5 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
-import Mathlib.Topology.Covering
+import Mathlib.Topology.Covering.Basic
 
 /-!
 # A covering map followed by a homeomorphism is a covering map

@@ -21,7 +21,7 @@ universe v u
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
 /-- The action of an endomorphism of the unit object on an object. -/
-def act (r : End (𝟙_ C)) (X : C) : X ⟶ X := (λ_ X).inv ≫ (r : 𝟙_ C ⟶ 𝟙_ C) ▷ X ≫ (λ_ X).hom
+def act (r : End (𝟙_ C)) (X : C) : X ⟶ X := (λ_ X).inv ≫ r.asHom ▷ X ≫ (λ_ X).hom
 
 theorem act_naturality (r : End (𝟙_ C)) {X Y : C} (f : X ⟶ Y) : act r X ≫ f = f ≫ act r Y := by
   simp only [act, Category.assoc]
@@ -32,13 +32,13 @@ theorem act_one (X : C) : act (1 : End (𝟙_ C)) X = 𝟙 X := by
   simp
 
 theorem act_comp (r s : End (𝟙_ C)) (X : C) : act r X ≫ act s X = act (s * r) X := by
-  change _ = (λ_ X).inv ≫ ((r : 𝟙_ C ⟶ 𝟙_ C) ≫ (s : 𝟙_ C ⟶ 𝟙_ C)) ▷ X ≫ (λ_ X).hom
+  change _ = (λ_ X).inv ≫ (r.asHom ≫ s.asHom) ▷ X ≫ (λ_ X).hom
   simp [act]
 
 theorem act_tensor_left (r : End (𝟙_ C)) (X Y : C) : act r (X ⊗ Y) = act r X ▷ Y := by
   have h (g : 𝟙_ C ⟶ 𝟙_ C) : (λ_ (X ⊗ Y)).inv ≫ g ▷ (X ⊗ Y) ≫ (λ_ (X ⊗ Y)).hom
       = ((λ_ X).inv ≫ g ▷ X ≫ (λ_ X).hom) ▷ Y := by monoidal
-  exact h r
+  exact h r.asHom
 
 theorem act_tensor_right [BraidedCategory C] (r : End (𝟙_ C)) (X Y : C) :
     act r (X ⊗ Y) = X ◁ act r Y := by
@@ -61,7 +61,7 @@ variable [Preadditive C] [MonoidalPreadditive C]
     have h (g k : 𝟙_ C ⟶ 𝟙_ C) : ((λ_ X).inv ≫ (g + k) ▷ X ≫ (λ_ X).hom) ≫ f
         = ((λ_ X).inv ≫ g ▷ X ≫ (λ_ X).hom) ≫ f + ((λ_ X).inv ≫ k ▷ X ≫ (λ_ X).hom) ≫ f := by
       simp only [MonoidalPreadditive.add_whiskerRight, Preadditive.add_comp, Preadditive.comp_add]
-    exact h r s
+    exact h r.asHom s.asHom
   zero_smul f := by
     change ((λ_ X).inv ≫ (0 : 𝟙_ C ⟶ 𝟙_ C) ▷ X ≫ (λ_ X).hom) ≫ f = 0
     simp

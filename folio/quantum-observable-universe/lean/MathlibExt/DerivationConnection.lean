@@ -3,6 +3,7 @@ import Mathlib.LinearAlgebra.BilinearForm.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Associator
 import Mathlib.LinearAlgebra.Prod
 
+
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 
 /-!
@@ -87,7 +88,7 @@ def tensorAux (c₁ : DerivConnection D E) (c₂ : DerivConnection D F) :
   AddMonoidHom.mk' (fun s => AddMonoidHom.mk' (fun u => c₁ s ⊗ₜ u + s ⊗ₜ c₂ u)
       (fun u v => by
         show c₁ s ⊗ₜ (u + v) + s ⊗ₜ c₂.toAddHom (u + v) = _
-        rw [map_add, tmul_add, tmul_add]; dsimp only; abel))
+        rw [map_add, tmul_add, tmul_add]; (try dsimp only); abel))
     (fun s t => by
       ext u
       show c₁.toAddHom (s + t) ⊗ₜ u + (s + t) ⊗ₜ c₂ u = _
@@ -144,7 +145,7 @@ def sumForm (g₁ : LinearMap.BilinForm A E) (g₂ : LinearMap.BilinForm A F) :
 `(g₁ ⊗ g₂) (s ⊗ u, t ⊗ v) = g₁ s t * g₂ u v`. -/
 def tensorForm (g₁ : LinearMap.BilinForm A E) (g₂ : LinearMap.BilinForm A F) :
     LinearMap.BilinForm A (E ⊗[A] F) :=
-  LinearMap.compr₂ ((homTensorHomMap A E F A A).comp (TensorProduct.map g₁ g₂))
+  LinearMap.compr₂ ((homTensorHomMap (RingHom.id A) E F A A).comp (TensorProduct.map g₁ g₂))
     (TensorProduct.lid A A).toLinearMap
 
 @[simp] lemma tensorForm_tmul (g₁ : LinearMap.BilinForm A E)
@@ -161,7 +162,7 @@ theorem isCompatible_sum {c₁ : DerivConnection D E} {c₂ : DerivConnection D 
     (h₁ : c₁.IsCompatible g₁) (h₂ : c₂.IsCompatible g₂) :
     (sum c₁ c₂).IsCompatible (sumForm g₁ g₂) := by
   intro x y
-  simp only [sumForm_apply, sum_apply, map_add, h₁ x.1 y.1, h₂ x.2 y.2]
+  simp only [sumForm_apply, DerivConnection.sum_apply, map_add, h₁ x.1 y.1, h₂ x.2 y.2]
   abel
 
 /-- **Tensor products.** If `∇₁` preserves `g₁` and `∇₂` preserves `g₂`, then

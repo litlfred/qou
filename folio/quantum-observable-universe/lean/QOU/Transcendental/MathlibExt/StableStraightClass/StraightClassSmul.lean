@@ -27,7 +27,7 @@ theorem straightClass_smul (hA : Convex ℝ (squares A)) (f : Γ →* Aˣ) {p : 
   have e (l : List Γ) : listIntegral hA p (invForm (r • β)) (l.map (orbitPt f)) =
       r * listIntegral hA p (invForm β) (l.map (orbitPt f)) := by
     have : invForm (r • β) = r • invForm β := congrArg Subtype.val (map_smul (invariantForms p).symm r β)
-    rw [this, listIntegral, listIntegral]
+    rw [this]; unfold listIntegral
     split_ifs
     · exact map_smul _ _ _
     · exact (mul_zero r).symm

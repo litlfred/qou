@@ -27,7 +27,7 @@ variable {ι : Type*} [Fintype ι] {P : Type*} [TopologicalSpace P]
 
 theorem norm_prod_le {f g : ι → ℂ} (h : ∀ i, ‖f i‖ ≤ 2 ∧ ‖g i‖ ≤ 2) : ‖∏ i, f i * g i‖ ≤ 4 ^ Fintype.card ι := by
   rw [norm_prod]
-  refine (Finset.prod_le_prod (fun _ _ => norm_nonneg _) (g := fun _ => (4:ℝ)) fun i _ => ?_).trans (by simp)
+  refine (Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) (g := fun _ => (4:ℝ)) fun i _ => ?_).trans (by simp)
   rw [norm_mul]
   calc ‖f i‖ * ‖g i‖ ≤ 2 * 2 := mul_le_mul (h i).1 (h i).2 (norm_nonneg _) (by norm_num)
     _ = 4 := by norm_num

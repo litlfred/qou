@@ -1,4 +1,5 @@
 {
+ "scriptFile": "pbw_crystal_bracketing.py",
  "module": "computations/pbw_crystal_bracketing.py",
  "claim_nodes": [
   "arxiv-1606.01978v2#theorem:4.5",

@@ -2,6 +2,9 @@ import BraidKnotOctonion.AnnulusRowEigen
 import HeckeTemperleyLieb.AistonMorton.RowStep
 import HeckeTemperleyLieb.BraidMonoidTwist
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The meridian map on the closure of a braid with parallel strands
 
@@ -102,22 +105,24 @@ theorem meridian_clos {W : C} (x : W ⟶ W) :
 /-- Closing the first strand, as a linear map. -/
 def ptrRL (R : Type r) [CommRing R] [Linear R C] [MonoidalLinear R C] (cup : 𝟙_ C ⟶ A ⊗ B)
     (cap : A ⊗ B ⟶ 𝟙_ C) (W : C) : End (A ⊗ W) →ₗ[R] End W where
-  toFun := ptrR cup cap
-  map_add' := ptrR_add
-  map_smul' := ptrR_smul
+  toFun x := End.of (ptrR cup cap x.asHom)
+  map_add' x y := End.ext (ptrR_add x.asHom y.asHom)
+  map_smul' c x := End.ext (ptrR_smul c x.asHom)
 
 /-- The curl of the first strand between two words in the other strands. -/
 theorem ptrR_word (h : Skein s u A) (hθ : ptrR cup cap (β_ A A).inv = θ • 𝟙 _) (m : ℕ)
     (a b : End (tpow A (m + 1))) :
     ptrRL R cup cap (tpow A (m + 1))
       (sh (R := R) A (m + 1) a * h.neg (m + 1) 0 * sh (R := R) A (m + 1) b) = θ • (a * b) := by
-  change ptrR cup cap (A ◁ b ≫ h.neg (m + 1) 0 ≫ A ◁ a) = θ • (b ≫ a)
+  refine End.ext ?_
+  change ptrR cup cap (A ◁ b.asHom ≫ (h.neg (m + 1) 0).asHom ≫ A ◁ a.asHom) =
+    θ • (b.asHom ≫ a.asHom)
   rw [ptrR_bimod, h.neg_zero]
-  change b ≫ ptrR cup cap (hd (β_ A A).inv (tpow A m)) ≫ a = _
+  change b.asHom ≫ ptrR cup cap (hd (β_ A A).inv (tpow A m)) ≫ a.asHom = _
   rw [ptrR_hd, hθ, MonoidalLinear.smul_whiskerRight, id_whiskerRight, Linear.smul_comp,
     Linear.comp_smul]
   congr 2
-  exact Category.id_comp a
+  exact Category.id_comp a.asHom
 
 /-- **The pass of a closed strand around `m + 1` strands** -/
 theorem ptrR_loopInv (h : Skein s u A) (hδ : cup ≫ cap = δ • 𝟙 _)
@@ -128,7 +133,7 @@ theorem ptrR_loopInv (h : Skein s u A) (hδ : cup ≫ cap = δ • 𝟙 _)
   have h1 := h.isNeg (m + 1)
   have hf : ∀ i, h.neg (m + 1) (i + 1) = (sh (R := R) A (m + 1)).toRingHom (h.neg m i) :=
     h.neg_succ m
-  have h2 : ptrRL R cup cap (tpow A (m + 1)) (1 : End (tpow A (m + 1 + 1))) = δ • 1 := ptrR_id hδ _
+  have h2 : ptrRL R cup cap (tpow A (m + 1)) (1 : End (tpow A (m + 1 + 1))) = δ • 1 := End.ext (ptrR_id hδ _)
   have h3 : ptrRL R cup cap (tpow A (m + 1)) (Vee (h.neg (m + 1)) 0 (m + 1)) =
       θ • ∑ k ∈ range (m + 1), BraidMonoidTwist.murphy (h.neg m) k := by
     rw [Vee_eq_pal h1.braid h1.comm, map_sum, smul_sum]
@@ -142,11 +147,12 @@ in the negative crossings, then its closure is an eigenvector of the meridian ma
 theorem meridian_clos_eigen (h : Skein s u A) (hδ : cup ≫ cap = δ • 𝟙 _)
     (hθ : ptrR cup cap (β_ A A).inv = θ • 𝟙 _) (m : ℕ) (x : End (tpow A (m + 1))) {μ : R}
     (hx : (∑ k ∈ range (m + 1), BraidMonoidTwist.murphy (h.neg m) k) * x = μ • x) :
-    meridian (D := HTr R C) (A := ⟨A⟩) (B := ⟨B⟩) (incl.map cup) (incl.map cap) (clos (R := R) x) =
-      (δ - (s - u) * θ * μ) • clos (R := R) x := by
-  have e : x ≫ ptrR cup cap ((β_ (tpow A (m + 1)) A).inv ≫ (β_ A (tpow A (m + 1))).inv) =
-      (δ - (s - u) * θ * μ) • x := by
-    change ptrRL R cup cap (tpow A (m + 1)) (loopInv A (m + 1)) * x = _
+    meridian (D := HTr R C) (A := ⟨A⟩) (B := ⟨B⟩) (incl.map cup) (incl.map cap)
+        (clos (R := R) x.asHom) = (δ - (s - u) * θ * μ) • clos (R := R) x.asHom := by
+  have e : x.asHom ≫ ptrR cup cap ((β_ (tpow A (m + 1)) A).inv ≫ (β_ A (tpow A (m + 1))).inv) =
+      (δ - (s - u) * θ * μ) • x.asHom := by
+    refine congrArg End.asHom (a₁ := ptrRL R cup cap (tpow A (m + 1)) (loopInv A (m + 1)) * x)
+      (a₂ := (δ - (s - u) * θ * μ) • x) ?_
     rw [ptrR_loopInv h hδ hθ, sub_mul, smul_mul_assoc, smul_mul_assoc, hx, one_mul, smul_smul,
       sub_smul]
   rw [meridian_clos, e, clos_smul]
