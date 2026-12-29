@@ -55,6 +55,7 @@ if [ "${QOU_PDF_CONCURRENT:-1}" = 1 ]; then
   echo "== build-site: PDF and Word exports building concurrently (log $PDFDIR/prebuild.log)"
   setsid bash scripts/site-pdf-prebuild.sh >"$PDFDIR/prebuild.log" 2>&1 &
   PREBUILD_PID=$!
+  export QOU_PDF_PREBUILT=1   # the export step waits for it instead of building
   # Never leave a stale marker behind: the export step would wait on it.
   trap '[ -n "$PREBUILD_PID" ] && kill -- "-$PREBUILD_PID" 2>/dev/null; rm -f "$PDFDIR"/*.pending' EXIT
 fi
