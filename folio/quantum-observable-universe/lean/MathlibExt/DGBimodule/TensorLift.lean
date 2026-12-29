@@ -1,6 +1,9 @@
 import MathlibExt.DGBimodule.Large
 import MathlibExt.DGBimodule.TensorFamily
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Lifting families to maps into a tensor product
 

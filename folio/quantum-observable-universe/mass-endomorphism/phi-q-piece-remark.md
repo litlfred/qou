@@ -3,6 +3,6 @@ The [$\Phi_q$-piece construction](#def:phi-q-piece) satisfies three properties:
 2. **Subset compatibility:** $K_S = (K_T)_S$ for $S \subseteq T$.
 3. **Categorical interpretation:** The pieces $K_S$ constitute the geometric shadow of the Wedderburn-block stratification. The algebraic spectral coordinate $\prod_{i \in S} \hat{V}_i$ localizes geometrically to $K_S$.
 
-The piece $K_S$ acts as the geometric carrier of the per-$S$ summand $\Phi_q\bigl(\bigl\lvert\prod_{i \in S} \hat{V}_i^{\mathrm{full}}\bigr\rvert\bigr)$. The empty piece is the descended level-zero carrier. All others are transient carriers. The $\Phi_q$-piece serves as the discrete unit on which archimedean realization evaluates the tower.
+The piece $K_S$ is the link attached to the per-$S$ summand $-\mathrm{Li}_2^q\bigl(-\bigl\lvert\prod_{i \in S} \hat{V}_i^{\mathrm{full}}\bigr\rvert\bigr)$ of the tower. The empty piece is the descended level-zero carrier. All others are transient carriers.
 
-The quantum dilogarithm $\Phi_q$ is a $q$-deformation of the Bloch-Wigner dilogarithm. The per-piece summand $\Phi_q(\lvert V_S\rvert)$ represents a class in the :refterm[quantum Bloch group]{#quantum-bloch-group}. The family $\{K_S\}_S$ provides the geometric stratification along which the regulator decomposes, solidifying the bridge to hyperbolic volume as a strict regulator statement.
+There is no constant $\rho$ such that the summand is $\rho \cdot \operatorname{Vol}(K_S)$ for every $S$. For $S = \{i\}$ the piece $K_S$ is the closure of a power of $\sigma_i$, which [has volume zero](#prop:short-smoothings-volume-zero), while the summand is positive whenever its argument is not zero and its series converges.

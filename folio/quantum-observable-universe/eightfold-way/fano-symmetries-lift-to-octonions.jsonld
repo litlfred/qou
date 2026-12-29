@@ -26,7 +26,7 @@
     "color",
     "eightfold"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.FanoOctonionLift.exists_octLift",
+  "leanRef": "qou:QOU.EightfoldWay.FanoOctonionLift.fano_symmetries_lift",
   "text": "fano-symmetries-lift-to-octonions.md",
   "provenance": "authored"
 }

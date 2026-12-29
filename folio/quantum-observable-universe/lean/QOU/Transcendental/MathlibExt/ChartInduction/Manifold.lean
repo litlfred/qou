@@ -1,5 +1,6 @@
 import Mathlib.Geometry.Manifold.WhitneyEmbedding
 import QOU.Transcendental.MathlibExt.ChartInduction.Embedded
+import Mathlib.Geometry.Manifold.Instances.Real
 
 /-!
 # Induction over chart-convex open sets of a compact manifold

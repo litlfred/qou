@@ -1,0 +1,87 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-3609",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "Open and merge the uniqueness proof for S³ × S³ (Butruille, Proposition 2.5)",
+  "decides": "Open and merge the uniqueness proof for S³ × S³?",
+  "statement": "The Lean proof that the left-invariant strict nearly Kähler structure on S³ × S³ is unique up to homothety and the sign of J is opened as a pull request and merged. The model S⁶ comes next.",
+  "topics": [
+    "decision-cards",
+    "lean"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:mass-theory-i-p-thread",
+      "name": "Mass theory I–P thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Open and merge it",
+      "chosen": true
+    },
+    {
+      "label": "Open as draft only",
+      "chosen": false
+    },
+    {
+      "label": "Merge it, then pause",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgUPuTLdL4Rigx4eVS5fVnkW"
+    }
+  ],
+  "effects": [],
+  "decidedAt": "2026-12-28",
+  "raisedAt": "2026-12-28",
+  "history": [
+    {
+      "at": "2026-12-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Open and merge the uniqueness proof for S³ × S³ (Butruille, Proposition 2.5)",
+  "createdAt": "2026-12-28",
+  "priority": "high",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "mass-theory-i-p-thread",
+        "displayName": "Mass theory I–P thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

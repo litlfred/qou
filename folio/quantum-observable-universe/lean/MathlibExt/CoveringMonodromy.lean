@@ -49,16 +49,17 @@ def endpoint {x y : X} (γ : Path x y) (e : Fibre p x) : Fibre p y :=
 class of paths the end point of lifts. -/
 def monodromy : FundamentalGroupoid X ⥤ Type u where
   obj x := Fibre p x.as
-  map {x y} f := Quotient.lift (s := Path.Homotopic.setoid x.as y.as) (fun γ => endpoint cov γ)
+  map {x y} f := TypeCat.ofHom (Quotient.lift (s := Path.Homotopic.setoid x.as y.as)
+    (fun γ => endpoint cov γ)
     (fun a b h => funext fun e => Subtype.ext
-      (cov.liftPath_apply_one_eq_of_homotopicRel h e.1 _ _)) f
-  map_id x := funext fun e => Subtype.ext <| by
+      (cov.liftPath_apply_one_eq_of_homotopicRel h e.1 _ _)) f)
+  map_id x := ConcreteCategory.hom_ext _ _ fun e => Subtype.ext <| by
     show (lift cov (Path.refl x.as) e) 1 = e.1
     have h : (ContinuousMap.const unitInterval e.1) = lift cov (Path.refl x.as) e :=
       (cov.eq_liftPath_iff' _).2 ⟨funext fun t => by simp [e.2], rfl⟩
     rw [← h]; rfl
   map_comp {x y z} f g := Quotient.inductionOn₂ (s₁ := Path.Homotopic.setoid x.as y.as)
-    (s₂ := Path.Homotopic.setoid y.as z.as) f g fun γ δ => funext fun e => by
+    (s₂ := Path.Homotopic.setoid y.as z.as) f g fun γ δ => ConcreteCategory.hom_ext _ _ fun e => by
       change endpoint cov (γ.trans δ) e = endpoint cov δ (endpoint cov γ e)
       apply Subtype.ext
       let Γ : Path e.1 (endpoint cov γ e).1 :=

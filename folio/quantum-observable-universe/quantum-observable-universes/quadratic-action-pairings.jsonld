@@ -26,7 +26,7 @@
     "pairing",
     "contraction"
   ],
-  "leanRef": "qou:QOU.Variational.QuadraticAction.value_add",
+  "leanRef": "qou:QOU.Variational.quadratic_action_pairings",
   "text": "quadratic-action-pairings.md",
   "provenance": "authored"
 }

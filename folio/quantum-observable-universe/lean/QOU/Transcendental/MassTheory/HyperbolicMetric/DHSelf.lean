@@ -31,7 +31,7 @@ open scoped ENNReal
 /-- **`dH x x = 0`** for `x ∈ H³`: the constant path at `x` is admissible and has
 hyperbolic length `0` (its derivative vanishes). -/
 theorem dH_self {x : E} (hx : x ∈ upperH) : dH x x = 0 := by
-  refine le_antisymm ?_ (zero_le _)
+  refine le_antisymm ?_ zero_le
   have hadm : AdmissiblePath (fun _ => x) x x :=
     { source := rfl
       target := rfl

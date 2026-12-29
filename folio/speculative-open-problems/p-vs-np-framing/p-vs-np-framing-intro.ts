@@ -15,6 +15,7 @@ export default introduction({
   cites: [
     "cook1971",
     "jaeger1990",
+    "vertigan2005",
     "bakergillsolovay1975",
     "razborovrudich1997",
     "aaronsonwigderson2009",

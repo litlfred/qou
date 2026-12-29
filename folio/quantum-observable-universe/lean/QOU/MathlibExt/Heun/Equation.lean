@@ -27,8 +27,8 @@ variable {R : Type*} [CommRing R]
 
 /-- Heun's equation `F(a, q; α, β, γ, δ)` for a power series. -/
 def IsHeun (a q α β γ δ : R) (F : R⟦X⟧) : Prop :=
-  X * (X - 1) * (X - C a) * d⁄dX R (d⁄dX R F)
-    + (C γ * (X - 1) * (X - C a) + C δ * X * (X - C a) + C (α + β + 1 - γ - δ) * X * (X - 1)) * d⁄dX R F
+  X * (X - 1) * (X - C a) * d⁄dX (d⁄dX F)
+    + (C γ * (X - 1) * (X - C a) + C δ * X * (X - C a) + C (α + β + 1 - γ - δ) * X * (X - 1)) * d⁄dX F
     + (C (α * β) * X - C q) * F = 0
 
 /-- The middle coefficient of Heun's recurrence. -/
@@ -36,8 +36,8 @@ def mid (a q α β γ δ x : R) : R := ((1 + a) * (x - 1) + γ * (1 + a) + δ * 
 
 /-- Coefficients of the expanded equation. -/
 theorem coeff_expanded (r₁ r₂ r₃ r₄ r₅ r₆ r₇ : R) (F : R⟦X⟧) (n : ℕ) :
-    coeff n (X * (X * (X * d⁄dX R (d⁄dX R F))) - C r₁ * (X * (X * d⁄dX R (d⁄dX R F))) + C r₂ * (X * d⁄dX R (d⁄dX R F))
-        + C r₃ * (X * (X * d⁄dX R F)) - C r₄ * (X * d⁄dX R F) + C r₅ * d⁄dX R F + C r₆ * (X * F) - C r₇ * F)
+    coeff n (X * (X * (X * d⁄dX (d⁄dX F))) - C r₁ * (X * (X * d⁄dX (d⁄dX F))) + C r₂ * (X * d⁄dX (d⁄dX F))
+        + C r₃ * (X * (X * d⁄dX F)) - C r₄ * (X * d⁄dX F) + C r₅ * d⁄dX F + C r₆ * (X * F) - C r₇ * F)
       = match n with
         | 0 => r₅ * coeff 1 F - r₇ * coeff 0 F
         | n + 1 => (n * (n - 1) + r₃ * n + r₆) * coeff n F - (r₁ * n + r₄) * (n + 1) * coeff (n + 1) F
@@ -49,12 +49,12 @@ theorem coeff_expanded (r₁ r₂ r₃ r₄ r₅ r₆ r₇ : R) (F : R⟦X⟧) (
 theorem isHeun_iff {a q α β γ δ : R} {F : R⟦X⟧} : IsHeun a q α β γ δ F ↔
     a * γ * coeff 1 F = q * coeff 0 F ∧ ∀ n : ℕ, a * ((n + 2) * (n + 1 + γ)) * coeff (n + 2) F
       = mid a q α β γ δ (n + 1) * coeff (n + 1) F - (n + α) * (n + β) * coeff n F := by
-  have key : X * (X - 1) * (X - C a) * d⁄dX R (d⁄dX R F)
-      + (C γ * (X - 1) * (X - C a) + C δ * X * (X - C a) + C (α + β + 1 - γ - δ) * X * (X - 1)) * d⁄dX R F
+  have key : X * (X - 1) * (X - C a) * d⁄dX (d⁄dX F)
+      + (C γ * (X - 1) * (X - C a) + C δ * X * (X - C a) + C (α + β + 1 - γ - δ) * X * (X - 1)) * d⁄dX F
       + (C (α * β) * X - C q) * F
-      = X * (X * (X * d⁄dX R (d⁄dX R F))) - C (1 + a) * (X * (X * d⁄dX R (d⁄dX R F))) + C a * (X * d⁄dX R (d⁄dX R F))
-        + C (α + β + 1) * (X * (X * d⁄dX R F)) - C (γ * (1 + a) + δ * a + (α + β + 1 - γ - δ)) * (X * d⁄dX R F)
-        + C (a * γ) * d⁄dX R F + C (α * β) * (X * F) - C q * F := by
+      = X * (X * (X * d⁄dX (d⁄dX F))) - C (1 + a) * (X * (X * d⁄dX (d⁄dX F))) + C a * (X * d⁄dX (d⁄dX F))
+        + C (α + β + 1) * (X * (X * d⁄dX F)) - C (γ * (1 + a) + δ * a + (α + β + 1 - γ - δ)) * (X * d⁄dX F)
+        + C (a * γ) * d⁄dX F + C (α * β) * (X * F) - C q * F := by
     simp only [map_add, map_sub, map_mul, map_one]; ring
   rw [IsHeun, key, PowerSeries.ext_iff]
   simp only [coeff_expanded, map_zero]

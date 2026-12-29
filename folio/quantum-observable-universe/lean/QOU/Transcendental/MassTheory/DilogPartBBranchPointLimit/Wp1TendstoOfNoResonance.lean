@@ -33,7 +33,8 @@ theorem wp1_tendsto_of_noResonance {x c : ℝ} (hx0 : 0 < x) (hc : 0 < c)
   -- `(q−1)/q → 0`
   have hqq : Tendsto (fun j => (q j - 1) / q j) atTop (𝓝 0) := by
     have hn : Tendsto (fun j => q j - 1) atTop (𝓝 0) := by simpa using hqlim.sub_const 1
-    simpa using hn.div hqlim (by norm_num : (1 : ℝ) ≠ 0)
+    have h := hn.div hqlim (by norm_num : (1 : ℝ) ≠ 0)
+    rwa [zero_div] at h
   -- `1 − xqⁿ → 0` (squeezed by the branch-point upper bound), so `xqⁿ → 1`
   have h1sub : Tendsto (fun j => 1 - x * (q j) ^ (n j)) atTop (𝓝 0) :=
     squeeze_zero (fun j => by linarith [hbelow j]) (fun j => hub j) hqq

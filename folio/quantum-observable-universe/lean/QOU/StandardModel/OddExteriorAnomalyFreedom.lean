@@ -207,4 +207,31 @@ theorem sum_evenSubsets_eq_neg_odd (y : Fin 5 → K) (htr : ∑ i, y i = 0) (f :
   refine Finset.sum_congr rfl fun S _ => ?_
   rw [stateCharge_compl y htr, neg_neg]
 
+/-- **Even and odd strand states of `5`.** For a traceless diagonal charge `y` over a commutative
+ring:
+1. the even part has `1 + 10 + 5` states, none of degree `1`; the odd part has `5 + 10 + 1`, none
+   of degree `4`;
+2. the complement is a bijection from the even part to the odd part and negates the charge; the
+   state of degree `4` that misses `j` has charge `-y j`;
+3. the sum of the charges and the sum of their cubes vanish on each part. -/
+theorem even_strand_generation (y : Fin 5 → K) (htr : ∑ i, y i = 0) :
+    ((evenSubsets.card = 16 ∧ (evenSubsets.filter fun S => S.card = 0).card = 1 ∧
+        (evenSubsets.filter fun S => S.card = 2).card = 10 ∧
+        (evenSubsets.filter fun S => S.card = 4).card = 5 ∧
+        (evenSubsets.filter fun S => S.card = 1).card = 0) ∧
+      oddSubsets.card = 16 ∧ (oddSubsets.filter fun S => S.card = 1).card = 5 ∧
+        (oddSubsets.filter fun S => S.card = 3).card = 10 ∧
+        (oddSubsets.filter fun S => S.card = 5).card = 1 ∧
+        (oddSubsets.filter fun S => S.card = 4).card = 0) ∧
+    ((∀ S : Finset (Fin 5), S ∈ evenSubsets ↔ Sᶜ ∈ oddSubsets) ∧
+      (∀ S : Finset (Fin 5), Sᶜᶜ = S) ∧ (∀ S, stateCharge y Sᶜ = -stateCharge y S) ∧
+      ∀ j, stateCharge y ({j} : Finset (Fin 5))ᶜ = -y j) ∧
+    (∑ S ∈ evenSubsets, stateCharge y S = 0 ∧ ∑ S ∈ evenSubsets, stateCharge y S ^ 3 = 0 ∧
+      ∑ S ∈ oddSubsets, stateCharge y S = 0 ∧ ∑ S ∈ oddSubsets, stateCharge y S ^ 3 = 0) :=
+  ⟨⟨⟨card_evenSubsets, evenSubsets_by_degree⟩, card_oddSubsets, oddSubsets_by_degree⟩,
+    ⟨mem_evenSubsets_iff_compl_mem_odd, compl_compl, stateCharge_compl y htr,
+      stateCharge_compl_singleton y htr⟩,
+    evenExterior_linear y htr, evenExterior_cubic y htr, oddExterior_linear y htr,
+    oddExterior_cubic y htr⟩
+
 end QOU.StandardModel.OddExterior

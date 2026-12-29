@@ -1,15 +1,15 @@
-*Argument sketch.* Write the prefactor of the curvature-rank tail $\mathfrak{m}^{\geq 4}_{q,\mathcal{K}}(\mathcal{T})$ of the unified mass formula ([unified mass formula](#conj:unified-curvature-rank-mass-formula)), the constant in $\mathfrak{m}^{\geq 4}_{q,\mathcal{K}}(\mathcal{T}) = \alpha\sum_{k \geq 4}\Phi_k(\mathcal{K}, \mathcal{T})$, as $\alpha$, and set $G_q := \alpha/(8\,m_e)$. Since $m_e > 0$, this is well defined and $\alpha = m_e \cdot 8\,G_q$ holds identically, so the extraction of $G_q$ from $\alpha$ is well posed; this is the unconditional part of the statement. Its value is the displayed limit because $\alpha(q)$ is, by definition of the tail prefactor, the limiting ratio of $\mathfrak{m}^{\geq k}_{q,\mathcal{K}}(\mathcal{T})$ to $\sum_{j \geq k} \Phi_j(\mathcal{K}, \mathcal{T})$ as $k \to \infty$.
+A prefactor is fixed by a single argument with a nonzero logarithm, so it can be read off and compared with $8G$.
 
-Now assume the conjecture, that the prefactor $\alpha$ is the [Borromean energy scale](#def:binding-scale-catalan) $m_e \cdot 8\,G$ with $G$ Catalan's constant. Then $m_e \cdot 8\,G_q = m_e \cdot 8\,G$, and dividing by $8\,m_e \neq 0$ gives $G_q = G$. Finally, the Borromean complement decomposes into two regular ideal octahedra, each of volume $4G$, so $8G = \mathrm{Vol}(\mathcal{B}_3)$; under the hypothesis the coefficient $8$ is therefore the octahedral count and not a free choice.
+**Item 1, $n = 4$.** The only partition of $4$ with $a(\lambda) \geq 4$ is $(4)$. Let $w$ be its Molien weight and $P$ its block value. The deep trace is $P$, so the defining equation is $\log|P| = \alpha\, w \log|P|$. Every nonzero $P$ occurs, and for $\log|P| \neq 0$ the equation says $\alpha w = 1$. Conversely $\alpha = 1/w$ satisfies it for every $P$. For the partition $(4)$ one has $f^\lambda = 1$ and $\kappa_\lambda = 0 + 1 + 2 + 3 = 6$, and the hook lengths are $4, 3, 2, 1$. So $w = q^{-6}/([4]_q[3]_q[2]_q)$ and
 
-**Connection to :refterm[aether]{#aether} geometry.**
+$$
+  \frac1w = q^6\,[2]_q[3]_q[4]_q = (1 + q^2)(1 + q^2 + q^4)(1 + q^2 + q^4 + q^6).
+$$
 
-The remarks [Gravity emergent](#rem:gravity-emergent) and [GR aether geometry](#rem:gr-aether-geometry) describe a curvature of the aether. The conjecture supplies a categorical counterpart of a different kind: a dimensionless spectral invariant $G_q$ of the high-stratum residue of the Hecke-algebraic mass functional. No identification of $G_q$ with a dimensionful coupling is asserted.
+For $q > 1$ the three factors are larger than $2$, $3$ and $4$, so $1/w > 24$.
 
-**Corollaries.**
+**Item 1, $n \geq 5$.** The partitions $(n)$ and $(n-1,1)$ are both deep. By [the rescaling proposition](#prop:plancherel-term-7-rescaling) no constant satisfies the identity at every rescaling of an argument whose deep block values have one sign.
 
-1. *No fitting.* Under the hypothesis, the tail prefactor contains no independent parameter: $\alpha/(8\,m_e) = G$ is Catalan's constant, and $8G$ is the Borromean volume.
-2. *$q$-dependence.* If the residual cyclotomic pole structure ([full pole structure](#prop:full-pole-structure-mass-trace)) varies with $q$, then $G_q$ varies identically, and the hypothesis $G_q = G$ fails away from the $q$ at which it holds.
-3. *The tail identity.* With the high-tower mass part read as the [log of the deep-block trace](#def:deep-block-trace-mass), the deep-tower mass deviates from $\alpha \cdot \sum_{k \geq 4} \Phi_k$ for every constant $\alpha$ once $n \geq 5$ ([rescaling proposition](#prop:plancherel-term-7-rescaling)), so the hypothesis needs a reading of the tail for which that identity holds.
+**Item 2.** Here the equation is $s = \alpha s$ with $s = \sum_{k \geq 4} \Phi_k$. For an argument with $s \neq 0$ it gives $\alpha = 1$. Such an argument exists: take one deep block value different from $1$ in absolute value, and all others equal to $1$.
 
-$\square$
+**Item 3.** The series for $G$ alternates with decreasing terms, so $1 - \tfrac19 < G < 1$ and $7 < 8G < 8$. The two prefactors are larger than $24$ and equal to $1$. The equality $8G = \mathrm{Vol}(\mathcal{B}_3)$ comes from the decomposition of [the Borromean complement](#thm:borromean-complement) into two regular ideal octahedra of volume $4G$. $\square$

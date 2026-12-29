@@ -31,6 +31,6 @@ theorem random_det {r : ℝ} (hr : 1 ≤ r) : ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ 
   refine (setLIntegral_mono (by fun_prop) fun t ht => h1 t ht.1).trans ?_
   rw [lintegral_const_mul _ (by fun_prop), setLIntegral_congr Ioc_ae_eq_Icc, div_eq_mul_inv,
     ENNReal.ofReal_mul (norm_nonneg _), ← mul_assoc]
-  exact mul_le_mul_left' (lintegral_cube_le (norm_pos_iff.2 hE)) _
+  exact mul_le_mul_right (lintegral_cube_le (norm_pos_iff.2 hE)) _
 
 end MathlibExt.KhesinClosed

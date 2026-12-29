@@ -27,7 +27,7 @@ section Gaussian
 theorem gaussianReal_Iic_sub (m : ℝ) {v : ℝ≥0} (hv : v ≠ 0) {a b : ℝ} (hab : a ≤ b) :
     (gaussianReal m v).real (Iic b) - (gaussianReal m v).real (Iic a)
       = ∫ x in Ioc a b, gaussianPDFReal m v x := by
-  rw [← measureReal_diff (Iic_subset_Iic.2 hab) measurableSet_Iic, Iic_diff_Iic,
+  rw [← measureReal_diff (Iic_subset_Iic.2 hab) measurableSet_Iic, Iic_sdiff_Iic,
     measureReal_def, gaussianReal_apply_eq_integral _ hv,
     ENNReal.toReal_ofReal (setIntegral_nonneg measurableSet_Ioc
       fun x _ => gaussianPDFReal_nonneg m v x)]

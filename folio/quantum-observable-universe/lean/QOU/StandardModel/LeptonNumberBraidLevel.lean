@@ -132,6 +132,7 @@ theorem sgn_flip (l : Letter) : (⟨l.first, !l.pos⟩ : Letter).sgn = -l.sgn :=
 theorem length_mirror (w : List Letter) : (mirror w).length = w.length := by
   simp [mirror]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **The mirror negates the linking sum** on every three-strand word. -/
 theorem linkSum_mirror (w : List Letter) : linkSum (mirror w) = -linkSum w := by
   unfold linkSum

@@ -22,7 +22,7 @@ interpolation at the nodes `z^{±1}, …, z^{±n}` are such products.
 
 For the coloured Jones polynomial of a knot this is the theorem of Habiro on the cyclotomic expansion.
 
--- Ref: [habiro2008] Habiro, "A unified Witten–Reshetikhin–Turaev invariant for integral homology spheres", Theorem 3.1
+-- Ref: [habiro2008] Habiro, "A unified Witten–Reshetikhin–Turaev invariant for integral homology spheres", Section 6.2, formula (6.5)
 -/
 
 namespace QCalculus.CyclotomicInterpolation
@@ -32,7 +32,7 @@ open Polynomial LaurentPolynomial Finset
 local notation "𝔸" => ℤ[T;T⁻¹]
 
 theorem T_ne {a b : ℤ} (h : a ≠ b) : (T a : 𝔸) ≠ T b := fun h' =>
-  h (Finsupp.single_left_injective one_ne_zero h')
+  h (AddMonoidAlgebra.single_left_injective one_ne_zero h')
 
 theorem T_mul_T_neg (a : ℤ) : (T a : 𝔸) * T (-a) = 1 := by rw [← T_add]; simp
 

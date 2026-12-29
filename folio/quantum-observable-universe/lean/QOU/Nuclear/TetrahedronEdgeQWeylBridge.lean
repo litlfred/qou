@@ -3,6 +3,9 @@ import Mathlib.RingTheory.PowerSeries.Derivative
 import QOU.Nuclear.TetBlockFactorisation
 import QOU.MassTheory.TetraplecticNahmQuadraticClassification
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Tetrahedral Edge `q`-Weyl Algebra `𝒲_q(Δ)`, Tangent Heisenberg Shadow, Block Annihilation, & Symplectic Gluing
 
@@ -155,7 +158,7 @@ theorem z_mul_zpp_eq (T : QWeylTetrahedron R A qHalf) :
       _ = (T.z : A) * T.zp * T.zpp := by rw [← T.comm_z_zp]
       _ = - ((qHalf : R) • (1 : A)) := T.prod_cyclic
   have h2 := congrArg (fun x : A => (((qHalf⁻¹ ^ 2 : Rˣ) : R) • (↑T.zp⁻¹ * x))) h1
-  dsimp only at h2
+  try dsimp only at h2
   have hq1 : ((qHalf⁻¹ ^ 2 : Rˣ) : R) * ((qHalf ^ 2 : Rˣ) : R) = 1 := by
     have hu : qHalf⁻¹ ^ 2 * qHalf ^ 2 = 1 := by rw [inv_pow, inv_mul_cancel]
     rw [← Units.val_mul, hu, Units.val_one]
@@ -213,14 +216,14 @@ theorem ahatOp_smul_eq_zero_iff {M : Type*} [AddCommGroup M] [Module A M]
     (T.ahatOp • B = 0 ↔ T.ahatOp' • B = 0) ∧
       (T.ahatOp' • B = 0 ↔ T.ahatOp'' • B = 0) := by
   refine ⟨⟨fun h => ?_, fun h => ?_⟩, ⟨fun h => ?_, fun h => ?_⟩⟩
-  · rw [T.ahatOp'_eq_neg_z_mul_ahatOp, MulAction.mul_smul, h, smul_zero]
+  · rw [T.ahatOp'_eq_neg_z_mul_ahatOp, mul_smul, h, smul_zero]
   · have h'' : T.ahatOp'' • B = 0 := by
-      rw [T.ahatOp''_eq_neg_qHalf_zp_mul_ahatOp', MulAction.mul_smul, h, smul_zero]
-    rw [T.ahatOp_eq_neg_zpp_mul_ahatOp'', MulAction.mul_smul, h'', smul_zero]
-  · rw [T.ahatOp''_eq_neg_qHalf_zp_mul_ahatOp', MulAction.mul_smul, h, smul_zero]
+      rw [T.ahatOp''_eq_neg_qHalf_zp_mul_ahatOp', mul_smul, h, smul_zero]
+    rw [T.ahatOp_eq_neg_zpp_mul_ahatOp'', mul_smul, h'', smul_zero]
+  · rw [T.ahatOp''_eq_neg_qHalf_zp_mul_ahatOp', mul_smul, h, smul_zero]
   · have h0 : T.ahatOp • B = 0 := by
-      rw [T.ahatOp_eq_neg_zpp_mul_ahatOp'', MulAction.mul_smul, h, smul_zero]
-    rw [T.ahatOp'_eq_neg_z_mul_ahatOp, MulAction.mul_smul, h0, smul_zero]
+      rw [T.ahatOp_eq_neg_zpp_mul_ahatOp'', mul_smul, h, smul_zero]
+    rw [T.ahatOp'_eq_neg_z_mul_ahatOp, mul_smul, h0, smul_zero]
 
 /-- At `qHalf = 1` (`q = 1`), `Â'_Δ = z + (z')⁻¹ - 1` and `Â''_Δ = z' + (z'')⁻¹ - 1` recover
 classical cross-ratio triality `1 - (z')⁻¹ = z`, `1 - (z'')⁻¹ = z'`. -/
@@ -585,7 +588,7 @@ noncomputable def tetBoundaryLog (R : Type*) [CommRing R] [Algebra ℚ R] : Powe
 /-- **3D-Bulk → 2D-Boundary Hamilton–Jacobi Generating Identity (`dS_bulk = ln z'' d ln z`):**
 `X · d/dX (-Li₂(X)) = ln(1 - X)` in `PowerSeries R` over every `ℚ`-algebra `R`. -/
 theorem eulerDeriv_tetBulkDilog (R : Type*) [CommRing R] [Algebra ℚ R] :
-    X * d⁄dX R (tetBulkDilog R) = tetBoundaryLog R := by
+    X * d⁄dX (tetBulkDilog R) = tetBoundaryLog R := by
   ext (_ | m)
   · simp [tetBoundaryLog]
   · rw [mul_comm, coeff_succ_mul_X, coeff_derivative, tetBulkDilog, tetBoundaryLog,
@@ -605,7 +608,7 @@ theorem eulerDeriv_tetBulkDilog (R : Type*) [CommRing R] [Algebra ℚ R] :
 
 /-- Differential form of the 2D boundary locus `z'' = 1 - z⁻¹` (`(1 - X) · d/dX ln(1 - X) = -1`). -/
 theorem one_sub_X_mul_deriv_tetBoundaryLog (R : Type*) [CommRing R] [Algebra ℚ R] :
-    (1 - X) * d⁄dX R (tetBoundaryLog R) = -1 := by
+    (1 - X) * d⁄dX (tetBoundaryLog R) = -1 := by
   ext (_ | m)
   · rw [sub_mul, one_mul, map_sub, mul_comm X, coeff_zero_mul_X, sub_zero, coeff_derivative,
       tetBoundaryLog, coeff_mk]
@@ -646,7 +649,7 @@ def sympPair {ι : Type*} [Fintype ι] {S : Type*} [CommRing S]
 theorem mul_transpose_sub_apply_eq_sympPair {m ι S : Type*} [Fintype ι] [CommRing S]
     (A B : Matrix m ι S) (i k : m) :
     (A * Bᵀ - (A * Bᵀ)ᵀ) i k = sympPair (A i) (B i) (A k) (B k) := by
-  simp only [sub_apply, transpose_apply, mul_apply, sympPair, ← Finset.sum_sub_distrib]
+  simp only [sub_apply (A := _), transpose_apply, mul_apply, sympPair, ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun j _ => by ring
 
 /-- **Algebraic Neumann–Zagier Matrix Criterion:**
@@ -661,10 +664,10 @@ theorem all_sympPair_eq_zero_iff_isSymm {m ι S : Type*} [Fintype ι] [CommRing 
     ext i k
     have hik := mul_transpose_sub_apply_eq_sympPair A B i k
     rw [h i k] at hik
-    simp only [sub_apply] at hik
+    simp only [sub_apply (A := _)] at hik
     exact (sub_eq_zero.mp hik).symm
   · intro h i k
-    rw [← mul_transpose_sub_apply_eq_sympPair, h, sub_self, zero_apply]
+    rw [← mul_transpose_sub_apply_eq_sympPair, h, sub_self, zero_apply (m := _)]
 
 /-- Concrete `n`-tetrahedron Weyl monomial `M_q(a, b)` acting on `n`-lattice functions
 `ψ : (ι → ℤ) → R` by `(M_q(a, b) ψ)(k) = q^{∑_j a_j k_j} · ψ(k - b)`. -/

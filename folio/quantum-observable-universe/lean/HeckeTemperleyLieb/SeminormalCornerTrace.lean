@@ -1,6 +1,9 @@
 import HeckeTemperleyLieb.SeminormalBlockEquality
 import HeckeTemperleyLieb.SYTBranchingRule
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.SchurWeyl.SeminormalCornerTrace — the block trace as a sum over corners
 
@@ -98,8 +101,7 @@ theorem trace_heckeIncl_mul_lastGen_corner_of_isUnit {q : K} (qi : K) (hqi : q *
   refine Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun S _ => ?_
   have hcomp := compress_seminormalRepOf_heckeIncl qi hqi hq2 m hN c.1 c.2
     (card_eraseCorner_of_card c.1 c.2 hN) y
-  have hentry := congrArg (fun M => M S S) hcomp
-  simp only at hentry
+  have hentry := congrFun (congrFun hcomp S) S
   rw [show (branchEquiv (μ := μ) hμ ⟨c, S⟩) = insertMax c.1 c.2 S from rfl]
   rw [axialDist_insertMax_top hN c.1 c.2 S, ← hentry]
   rfl

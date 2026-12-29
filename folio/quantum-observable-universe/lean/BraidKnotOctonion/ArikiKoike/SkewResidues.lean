@@ -124,10 +124,10 @@ theorem card_sharp (hP : IsSkew P) :
   have h5 : (B.filter fun b => ¬ HasUp P b ∧ b.right ∈ P) =
       (B.filter fun b => ¬ HasUp P b).filter fun b => b.right ∈ P := by
     ext b; simp only [Finset.mem_filter]; tauto
-  have c1 := Finset.filter_card_add_filter_neg_card_eq_card (s := B.filter fun b => ¬ HasUp P b) (HasLeft P)
-  have c2 := Finset.filter_card_add_filter_neg_card_eq_card (s := B.filter fun b => ¬ HasUp P b)
+  have c1 := Finset.card_filter_add_card_filter_not (s := B.filter fun b => ¬ HasUp P b) (HasLeft P)
+  have c2 := Finset.card_filter_add_card_filter_not (s := B.filter fun b => ¬ HasUp P b)
     (fun b => b.right ∈ P)
-  have c3 := Finset.filter_card_add_filter_neg_card_eq_card (s := B.filter (HasLeft P)) (HasUp P)
+  have c3 := Finset.card_filter_add_card_filter_not (s := B.filter (HasLeft P)) (HasUp P)
   have c4 : (B.filter (HasLeft P)).filter (HasUp P) = dull P := by
     rw [h3]; exact Finset.filter_comm _ _ _
   have c5 : (B.filter (HasLeft P)).filter (fun b => ¬ HasUp P b) =

@@ -230,11 +230,11 @@ set_option maxHeartbeats 2000000 in
 theorem Ja_photon (a0 a1 a2 : K) : F.Ja q * photonM q a0 a1 a2 = triv q a0 a1 a2 • F.Ja q := by
   unfold F.Ja photonM triv F.s1 F.s2 F.s2i; mat3
 
-set_option maxHeartbeats 2000000 in
 /-- An `H₃` γγ pair alone never flips the `J₄` label. -/
 theorem pair_no_flip_B (a0 a1 a2 b0 b1 b2 : K) :
     F.Ja q * (photonM q a0 a1 a2 * photonM q b0 b1 b2) * F.Jb q = 0 := by
-  unfold F.Ja F.Jb photonM F.s1 F.s2 F.s2i; mat3
+  have h : F.Ja q * F.Jb q = 0 := by unfold F.Ja F.Jb; mat3
+  rw [← mul_assoc, Ja_photon hq hn hD, smul_mul_assoc, Ja_photon hq hn hD, smul_smul, smul_mul_assoc, h, smul_zero]
 
 /-- **The γγ pair through the strand-4 vertex `V₄ = σ₂σ₃⁻¹`, label B.** -/
 theorem pair_flip_B (a0 a1 a2 b0 b1 b2 : K) :

@@ -27,10 +27,11 @@ theorem Hmap_nerveTo_bijective (n : ℕ) : Function.Bijective (Hmap k (nerveTo P
   have q : QuasiIso (classifyingSpace.compare k P ≫ (TopCat.chains k).map (incl P)) := inferInstance
   have e : classifyingSpace.compare k P ≫ (TopCat.chains k).map (incl P) =
       (nerveIso k P).inv ≫ (SSet.chains k).map (nerveTo P) := by
-    rw [nerveTo, Functor.map_comp]
-    exact Category.assoc _ _ _
+    exact (Category.assoc _ _ _).trans
+      (congrArg ((nerveIso k P).inv ≫ ·) ((SSet.chains k).map_comp _ _).symm)
   rw [e] at q
-  have q' : QuasiIso ((SSet.chains k).map (nerveTo P)) := quasiIso_of_comp_left (nerveIso k P).inv _
+  have q' : QuasiIso ((SSet.chains k).map (nerveTo P)) := 
+    (quasiIso_iff_comp_left (nerveIso k P).inv _).1 q
   exact (ConcreteCategory.isIso_iff_bijective
     (HomologicalComplex.homologyMap ((SSet.chains k).map (nerveTo P)) n)).1 inferInstance
 

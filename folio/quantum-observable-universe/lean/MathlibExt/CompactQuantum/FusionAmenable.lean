@@ -129,7 +129,7 @@ theorem exists_form_eq (f : G.fusion ≃+* H.fusion)
     rw [star_map f ⟨G.chi a, G.chi_mem a⟩, h, hσ, hσ] at h2
     rw [h2]
   set y := Finsupp.mapDomain σ x
-  have hy : ∀ a, y (σ a) = x a := Finsupp.mapDomain_apply hinj x
+  have hy : ∀ a, y (σ a) = x a := Finsupp.mapDomain_apply_of_injective hinj x
   have hsub : y.support ⊆ x.support.image σ := Finsupp.mapDomain_support
   refine ⟨y, fun hx h0 => hx (Finsupp.ext fun a => ?_), ?_, ?_⟩
   · rw [← hy, h0]; rfl

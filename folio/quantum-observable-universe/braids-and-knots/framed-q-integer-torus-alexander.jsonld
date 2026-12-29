@@ -31,7 +31,7 @@
     "trefoil",
     "commutative-ring"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.QIntegerAlexanderTorus.framedQInt_sub_eq_alexanderTorus2",
+  "leanRef": "qou:QOU.BraidsAndKnots.QIntegerAlexanderTorus.framed_q_integer_torus_alexander",
   "text": "framed-q-integer-torus-alexander.md",
   "provenance": "authored"
 }

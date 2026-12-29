@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-no-crossing-graded-mass",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:no-crossing-graded-mass",
+  "kind": "proposition",
+  "title": "Crossings do not multiply the mass",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-mass-identity",
+    "papers/quantum-observable-universe/blocks/prop-log-mass-slope-not-volume"
+  ],
+  "tags": [
+    "mass",
+    "crossing-expansion",
+    "markov-trace",
+    "classical-limit"
+  ],
+  "leanRef": "qou:QOU.Torsion.CrossingGradedMass.massClass_ne_exponential",
+  "text": "no-crossing-graded-mass.md",
+  "provenance": "authored"
+}

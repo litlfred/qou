@@ -48,6 +48,16 @@ def test_form_b_alpha_certified():
         assert abs(1 / a - mp.mpf("137.035999126950912")) < mp.mpf(10) ** -14
 
 
+def test_form_c_alpha_certified_matches_shared_solver():
+    """Production alpha is Form C (owner tap 2026-12-27); the certified cut and the shared
+    mpmath solver (computations/alpha_em_form_c.py) agree."""
+    from alpha_em_form_c import alpha_inv_form_c
+    with mp.workdps(60):
+        a = T.solve_form_c_alpha(q_at(70))
+        assert abs(1 / a - mp.mpf("137.035999173695761")) < mp.mpf(10) ** -14
+        assert abs(1 / a - alpha_inv_form_c(q_at(70))) < mp.mpf(10) ** -50
+
+
 def test_radical_sum_exact_counts():
     with mp.workdps(50):
         r2 = T.radical_id(2, 2, 1)       # √2

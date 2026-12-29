@@ -1,4 +1,4 @@
-import MathlibExt.CompactQuantum.Coamenable
+import MathlibExt.CompactQuantum.GrowthCoamenable
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 
 /-!
@@ -31,53 +31,6 @@ open Finset TensorProduct Coalgebra
 namespace MathlibExt
 
 universe u v w
-
-/-- If `a^m ≤ b^m (m + 1)^k` for all `m`, then `a ≤ b`. -/
-theorem le_of_pow_le_mul_poly {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-    [Archimedean K] {a b : K} (hb : 0 < b) (k : ℕ)
-    (h : ∀ m : ℕ, a ^ m ≤ b ^ m * ((m : K) + 1) ^ k) : a ≤ b := by
-  by_contra hlt
-  rw [not_le] at hlt
-  have hd : 0 < a - b := sub_pos.2 hlt
-  have ha := hb.trans hlt
-  have key : ∀ m : ℕ, b ^ m * (b + m * (a - b)) ≤ a ^ m * b := by
-    intro m
-    induction m with
-    | zero => simp
-    | succ m ih =>
-      have h1 := mul_le_mul_of_nonneg_left ih ha.le
-      have h2 : 0 ≤ b ^ m * (m * (a - b) ^ 2) := by positivity
-      have h3 : b ^ (m + 1) * (b + ((m + 1 : ℕ) : K) * (a - b)) + b ^ m * (m * (a - b) ^ 2) =
-          a * (b ^ m * (b + m * (a - b))) := by push_cast; ring
-      have h4 : a ^ (m + 1) * b = a * (a ^ m * b) := by ring
-      linarith
-  obtain ⟨n, hn⟩ := Archimedean.arch b hd
-  rw [nsmul_eq_mul] at hn
-  have hn0 : 0 < n := by
-    rcases n.eq_zero_or_pos with rfl | h0
-    · simp at hn; linarith
-    · exact h0
-  set c : ℕ := (k + 1) * n with hc
-  have hc1 : 1 ≤ c := Nat.mul_pos k.succ_pos hn0
-  have main : ∀ p : ℕ, p + 1 ≤ c ^ k := by
-    intro p
-    have h1 : b ^ (n * p) * (b * (p + 1)) ≤ a ^ (n * p) * b := by
-      refine le_trans (mul_le_mul_of_nonneg_left ?_ (by positivity)) (key (n * p))
-      push_cast
-      nlinarith [mul_le_mul_of_nonneg_left hn (Nat.cast_nonneg (α := K) p)]
-    have h2 : b ^ (n * p) * ((p : K) + 1) ≤ a ^ (n * p) :=
-      le_of_mul_le_mul_right (by linarith) hb
-    have h3 := pow_le_pow_left₀ (by positivity) h2 (k + 1)
-    rw [mul_pow, ← pow_mul, ← pow_mul] at h3
-    have h4 := le_of_mul_le_mul_left (h3.trans (h _)) (by positivity)
-    have h5 : (p + 1) ^ (k + 1) ≤ (n * p * (k + 1) + 1) ^ k := by exact_mod_cast h4
-    have h6 : (n * p * (k + 1) + 1) ^ k ≤ (c * (p + 1)) ^ k :=
-      Nat.pow_le_pow_left (by rw [hc] at hc1 ⊢; nlinarith) k
-    have h7 := h5.trans h6
-    rw [mul_pow, pow_succ, mul_comm] at h7
-    exact Nat.le_of_mul_le_mul_right h7 (by positivity)
-  have := main (c ^ k)
-  omega
 
 namespace HaarAlgebra
 
@@ -149,7 +102,6 @@ theorem sum_card_sq_le [IsDomain R] {κ : Type w} [Fintype κ] [DecidableEq κ] 
     exact ⟨c, hc, fun t r => Submodule.span_le.2 (by rintro _ ⟨p, rfl⟩; exact hM _ _) (h t r)⟩
   choose c hc h using h1
   haveI := Module.Free.of_basis G.basis
-  haveI : NoZeroSMulDivisors R A := Module.Free.noZeroSMulDivisors R A
   set C := ∏ a, c a
   have hC : C ≠ 0 := prod_ne_zero_iff.2 fun a _ => hc a
   let e : (Σ a : S, G.J a.1 × G.J a.1) → Σ a, G.J a × G.J a := fun p => ⟨p.1.1, p.2⟩
@@ -229,65 +181,10 @@ dimensions of the constituents of the powers of `u` grow like a polynomial, beca
 commutative and finitely generated. -/
 theorem coamenable_of_comm_selfAdjoint [IsDomain R] [Archimedean K] [DecidableEq A]
     (hu : Generates u) (hχ : star u.character = u.character) : G.Coamenable := by
-  refine (G.coamenable_iff_form hu hχ).2 fun ε m hε hm => ?_
-  by_contra hn
-  simp only [not_exists, not_and, not_le] at hn
-  set n : K := (Fintype.card ι : K) with hdn
-  rcases lt_or_ge 0 (m * n - ε) with h1 | h1
-  swap
-  · have h2 := hn (Finsupp.single G.triv 1) (by simp)
-    have h3 := mul_nonneg hm.le ((G.fusionGraph hχ).form_single_nonneg G.triv)
-    linarith [mul_nonneg (neg_nonneg.2 h1) (ip_self_nonneg (Finsupp.single G.triv (1 : K)))]
-  set r := m * n - ε
-  have hform : ∀ x, m * ip x ((G.fusionGraph hχ).op x) ≤ r * ip x x := fun x => by
-    rcases eq_or_ne x 0 with rfl | hx
-    · simp [ip]
-    · exact (hn x hx).le
-  have hmom : ∀ p : ℕ, (m ^ 2) ^ p * G.nsq (u.character ^ p) ≤ (r ^ 2) ^ p := by
-    intro p
-    induction p with
-    | zero => simp [G.nsq_one]
-    | succ p ih =>
-      have e1 := G.nsq_character_mul_le hχ hm h1 hform (u.character ^ p)
-      rw [← pow_succ'] at e1
-      calc _ = (m ^ 2) ^ p * (m ^ 2 * G.nsq (u.character ^ (p + 1))) := by ring
-        _ ≤ (m ^ 2) ^ p * (r ^ 2 * G.nsq (u.character ^ p)) :=
-          mul_le_mul_of_nonneg_left e1 (by positivity)
-        _ = r ^ 2 * ((m ^ 2) ^ p * G.nsq (u.character ^ p)) := by ring
-        _ ≤ r ^ 2 * (r ^ 2) ^ p := mul_le_mul_of_nonneg_left ih (by positivity)
-        _ = _ := by ring
-  have hlow : ∀ p : ℕ, (n ^ 2) ^ p ≤
-      G.nsq (u.character ^ p) * ((p : K) + 1) ^ Fintype.card (ι × ι) := by
-    intro p
-    haveI := G.faithful
-    set x := G.multFK (u.toCorep.power p) with hx
-    have hc : G.combK x = u.character ^ p := by
-      rw [hx, ← character_eq_combK, Corep.character_power]
-    have e1 : ∑ a ∈ x.support, x a * (Fintype.card (G.J a) : K) = n ^ p := by
-      have h := congrArg (counit (R := R)) hc
-      rw [Bialgebra.counit_pow, u.counit_character, combK_apply, Finsupp.sum, map_sum] at h
-      simp only [map_smul, counit_chi, smul_eq_mul] at h
-      apply injective_algebraMap K R
-      rw [map_sum, map_pow, map_natCast, ← h]
-      exact sum_congr rfl fun b _ => by rw [map_mul, map_natCast]
-    have e2 : G.nsq (u.character ^ p) = ∑ a ∈ x.support, x a ^ 2 := by
-      rw [← hc, nsq, re_combK, ip, Finsupp.sum]
-      exact sum_congr rfl fun a _ => (sq _).symm
-    have e3 := G.sum_sq_power_le u.toCorep p
-    have e4 : ∑ a ∈ x.support, (Fintype.card (G.J a) : K) ^ 2 ≤
-        ((p : K) + 1) ^ Fintype.card (ι × ι) := by exact_mod_cast e3
-    rw [← pow_mul, mul_comm 2, pow_mul, ← e1, e2]
-    exact (sum_mul_sq_le_sq_mul_sq _ _ _).trans
-      (mul_le_mul_of_nonneg_left e4 (sum_nonneg fun _ _ => sq_nonneg _))
-  have h2 : (m * n) ^ 2 ≤ r ^ 2 :=
-    le_of_pow_le_mul_poly (by positivity) (Fintype.card (ι × ι)) fun p => by
-      calc ((m * n) ^ 2) ^ p = (m ^ 2) ^ p * (n ^ 2) ^ p := by ring
-        _ ≤ (m ^ 2) ^ p * (G.nsq (u.character ^ p) * ((p : K) + 1) ^ Fintype.card (ι × ι)) :=
-          mul_le_mul_of_nonneg_left (hlow p) (by positivity)
-        _ = (m ^ 2) ^ p * G.nsq (u.character ^ p) * ((p : K) + 1) ^ Fintype.card (ι × ι) := by ring
-        _ ≤ _ := mul_le_mul_of_nonneg_right (hmom p) (by positivity)
-  have := le_of_sq_le_sq h2 h1.le
-  linarith
+  refine G.coamenable_of_sum_sq_le hu hχ (Fintype.card (ι × ι)) fun p =>
+    ⟨G.multFK (u.toCorep.power p), ?_, ?_⟩
+  · rw [← character_eq_combK, Corep.character_power]
+  · exact_mod_cast G.sum_sq_power_le u.toCorep p
 
 end PositiveHaarAlgebra
 

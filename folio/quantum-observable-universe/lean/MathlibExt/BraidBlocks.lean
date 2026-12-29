@@ -61,9 +61,10 @@ theorem chain_iff : (∀ L, V (chain L) = (L.map fun x => V x.2).sum) ↔
     V strand = 0 ∧ ∀ B ε B', V (B.join ε B') = V B + V B' := by
   constructor
   · intro h
-    exact ⟨by simpa using h [], fun B ε B' => by simpa using h [(ε, B), (ε, B')]⟩
+    exact ⟨by simpa [chain] using h [],
+      fun B ε B' => by simpa [chain, chainFrom] using h [(ε, B), (ε, B')]⟩
   · rintro ⟨h0, h⟩ (_ | ⟨⟨_, B⟩, L⟩)
-    · simpa using h0
+    · simpa [chain] using h0
     · rw [chain, chainFrom_eq h, List.map_cons, List.sum_cons]
 
 /-- The chain of `Z` blocks `p` and `N` blocks `n`, with a branch `b` for each block and a sign `s`

@@ -202,8 +202,8 @@ theorem colourDet_eq {G : Finset X → (X → Bool) → R} (hG : D.IsConwayState
     (F := fun A ε => ((Q ^ stateWrithe A ε : Rˣ) : R) * D.colourDet (Q : R) ((Q⁻¹ : Rˣ) : R) v₀ A ε)
     (G := fun A ε => ((Q ^ D.descWrithe v₀ : Rˣ) : R) * G A ε) (fun A ε ε' h => ?_) (fun A ε ε' h => ?_)
     (fun A ε x hx => ?_) (fun A ε x hx => ?_) (fun A => ?_) A ε
-  · simp only; rw [stateWrithe_congr h, colourDet_congr h]
-  · simp only; rw [hG.congr A ε ε' h]
+  · rw [stateWrithe_congr h, colourDet_congr h]
+  · rw [hG.congr A ε ε' h]
   · obtain ⟨hb, hd⟩ := ne_of_not_hull h₀ x
     have hs := colourDet_skein (ε := ε) Q.mul_inv hx hb hd
     have w : ∀ b, stateWrithe A (Function.update ε x b) = stateWrithe (A.erase x) ε + if b then 1 else -1 := fun b => by
@@ -212,10 +212,9 @@ theorem colourDet_eq {G : Finset X → (X → Bool) → R} (hG : D.IsConwayState
       exact stateWrithe_congr fun y hy => Function.update_of_ne (Finset.ne_of_mem_erase hy) _ _
     simp only [w, if_true, Bool.false_eq_true, if_false, zpow_add, zpow_neg, zpow_one, Units.val_mul]
     linear_combination ((Q ^ stateWrithe (A.erase x) ε : Rˣ) : R) * hs
-  · simp only; rw [← mul_sub, hG.skein A ε x hx]; ring
+  · rw [← mul_sub, hG.skein A ε x hx]; ring
   · obtain ⟨ε, h, n, hn, hf, ht, h1, h2⟩ := exists_descending_from (Q := Q) h₀ A
     refine ⟨ε, ?_⟩
-    simp only
     rcases Nat.lt_or_ge n 2 with hn' | hn'
     · obtain rfl : n = 1 := by omega
       rw [(h1 rfl).1, (h1 rfl).2, hG.one A ε h hf ht]

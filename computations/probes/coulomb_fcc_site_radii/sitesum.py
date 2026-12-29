@@ -20,12 +20,12 @@ A_MAX = 320
 
 
 def constants():
-    """λ̄_π, ħc, α (Form B at the proton pin), q₀, ƛ_p. Same sources as #11819 / #12608."""
+    """λ̄_π, ħc, α (Form C at the proton pin), q₀, ƛ_p. Same sources as #11819 / #12608."""
     q0 = P.q_at(dps=P.WORK_DPS)
     hbar_c = (P.codata("Planck constant").value / (2 * mp.pi) * P.codata("speed of light in vacuum").value
               / (P.codata("elementary charge").value * mp.mpf("1e6"))) * mp.mpf("1e15")
     lam = hbar_c / P.ALPHA.M_PI_CHARGED_MEV
-    aq = 1 / P.ALPHA.solve_form_b_alpha_inv(q0)
+    aq = 1 / P.ALPHA.solve_form_c_alpha_inv(q0)
     # m_p is the calibration pin (the proton anchors q0), so ƛ_p is not an independent measured input.
     m_p = P.codata("proton mass energy equivalent in MeV").value
     return {"q0": q0, "hbar_c": hbar_c, "lam": lam, "aq": aq, "lam_p": hbar_c / m_p}

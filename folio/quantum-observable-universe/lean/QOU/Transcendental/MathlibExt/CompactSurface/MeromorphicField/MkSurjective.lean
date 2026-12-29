@@ -41,7 +41,9 @@ section field
 
 variable [T1Space X] [PreconnectedSpace X] [Nonempty X]
 
-noncomputable instance : Field (Mero X) := Ideal.Quotient.field (nullIdeal X)
+noncomputable instance : Field (Mero X) :=
+  letI := Ideal.Quotient.field (nullIdeal X)
+  inferInstanceAs (Field (merFun X ⧸ nullIdeal X))
 
 noncomputable instance : Algebra ℂ (Mero X) :=
   inferInstanceAs (Algebra ℂ (merFun X ⧸ nullIdeal X))

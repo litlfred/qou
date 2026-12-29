@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "niven1956",
+  "type": "book",
+  "title": "Irrational numbers",
+  "author": [
+    {
+      "family": "Niven",
+      "given": "Ivan"
+    }
+  ],
+  "publisher": "Mathematical Association of America",
+  "publisher-place": "Buffalo",
+  "collection-title": "The Carus Mathematical Monographs",
+  "collection-number": "11",
+  "issued": {
+    "date-parts": [
+      [
+        1956
+      ]
+    ]
+  },
+  "number-of-pages": "xii+164",
+  "URL": "https://ci.nii.ac.jp/ncid/BA06896556",
+  "note": "verified 2026-12-27 on the CiNii Books record BA06896556 (title, author, Carus Mathematical Monographs no. 11, MAA distributed by Wiley, Buffalo, c1956, xii+164 pp.)."
+}

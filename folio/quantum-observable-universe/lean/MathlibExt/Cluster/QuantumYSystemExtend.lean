@@ -246,14 +246,12 @@ theorem val_r_two (hu : Factors q (z : A) u) : ((shift u 2 : Aˣ) : A)
   change ((1 * u 0 * u 1 : Aˣ) : A) = _
   rw [one_mul, Units.val_mul, hu, hu]
   norm_num
-  rfl
 
 theorem val_r_three (hu : Factors q (z : A) u) : ((shift u 3 : Aˣ) : A)
     = (1 + (q : R) • (z : A)) * (1 + (q : R) ^ 3 • (z : A)) * (1 + (q : R) ^ 5 • (z : A)) := by
   change ((1 * u 0 * u 1 * u 2 : Aˣ) : A) = _
   rw [one_mul, Units.val_mul, Units.val_mul, hu, hu, hu]
   norm_num
-  rfl
 
 theorem pair_of_comm {c : ℕ} (hκ : κ = q ^ c) {a b : Aˣ}
     (h : a * b = sc A (κ ^ (2 : ℤ)) * (b * a)) :

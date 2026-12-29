@@ -576,7 +576,8 @@ theorem exists_avg_laurent (n : ℕ) :
       obtain ⟨m, hm⟩ := contentPowSum_separates genT (left_ne_zero_of_mul_eq_one hu)
         (notRootOfUnity_iff_genericUnits.2 genericUnits_genT) n lam lam' h
       refine ⟨m, isUnit_iff_ne_zero.2 (sub_ne_zero.2 ?_)⟩
-      simpa only [contentPowSumR, rzpow_eq_zpow] using hm
+      simp only [contentPowSumR, rzpow_eq_zpow] at hm ⊢
+      convert hm using 4 <;> first | rfl | simp [genT, φ]
   have hne : ∀ lam : Nat.Partition (n + 1), Nonempty (StandardYoungTableau (partitionShape lam)) :=
     fun _ => inferInstance
   choose t' _ using fun lam => exists_true_iff_nonempty.2 (hne lam)

@@ -55,7 +55,7 @@ theorem inv_qTwo (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
   have e2 := Ring.mul_inverse_cancel _ hq2
   have h : (q + ri q) * (q * ri (q ^ 2 + 1)) = 1 := by
     linear_combination (norm := ring1) e2 + ri (q ^ 2 + 1) * e
-  have hu : IsUnit (q + ri q) := isUnit_of_mul_eq_one _ _ h
+  have hu : IsUnit (q + ri q) := IsUnit.of_mul_eq_one (a := _) _ h
   calc ri (q + ri q) = ri (q + ri q) * ((q + ri q) * (q * ri (q ^ 2 + 1))) := by
         rw [h, mul_one]
     _ = q * ri (q ^ 2 + 1) := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hu, one_mul]

@@ -148,6 +148,25 @@
       "description": "qou's BPMN processes, grouped by concern (processes/processes.json). First: content/witness-refresh.bpmn, the owner-gated refresh of computation witnesses (story TOOLS T6, bean qou-kumy)."
     },
     {
+      "id": "simulators",
+      "path": "simulators/",
+      "graphTypologies": [
+        "simulations"
+      ],
+      "description": "The interactive simulations: one HTML page per simulator, each the page of a `sim:` content block, with its runtime, engines and provenance helpers under lib/ and the generated registry index.json (bun scripts/simulators-index.ts). The site lists them on the Simulations page, en/simulations/, beside the built double-slit simulations. The kind is `typologies/simulations.json`.",
+      "coverage": {
+        "visualiser": [
+          {
+            "ref": "en/simulations/index.html",
+            "title": "Simulations",
+            "writer": [
+              "scripts/site-extras.py"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "decision-log",
       "path": "decisions/",
       "graphTypologies": [

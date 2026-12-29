@@ -25,7 +25,7 @@
     "triality",
     "invariants"
   ],
-  "leanRef": "qou:MathlibExt.MixedInvariants.exists_invariant_iff",
+  "leanRef": "qou:MathlibExt.MixedInvariants.singlet_criterion_every_item",
   "text": "singlet-criterion.md",
   "provenance": "authored"
 }

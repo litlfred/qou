@@ -18,7 +18,7 @@ variable {Γ G E : Type} [Group Γ] [Group G] [NormedAddCommGroup E] [NormedSpac
 
 theorem invariantFormsComplex_d (η : (A.formsρ σ n).invariants) :
     (((A.invariantFormsComplex σ).d n (n + 1)).hom η).1 = d η.1 := by
-  change ((A.formsComplex σ).d n (n + 1)).hom.hom η.1 = _
+  change ((A.formsComplex σ).d n (n + 1)).hom.toLinearMap η.1 = _
   rw [A.formsComplex_d]
   rfl
 

@@ -1,0 +1,93 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2961",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Open a pull request that replaces twelve more definitions of the quantum integer [n]",
+  "decides": "Open a pull request that replaces twelve more definitions of [n]?",
+  "statement": "Open a pull request that replaces twelve more definitions of the quantum integer [n]. Twelve Lean files each defined [n] and proved its basic facts again. Eleven now use the two-variable sum `QStep.qIntSym`, with the shared facts in `MathlibExt/QStepBasic.lean`, and one uses `qIntPoly`. The old text of the changed files is in the Recycle Bin.",
+  "topics": [
+    "lean",
+    "strangler",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgWJdcwtZUJHYJtdGWQBms9S"
+    },
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L2060",
+      "quote": "Open it, merge when green"
+    }
+  ],
+  "decidedAt": "2026-12-28",
+  "raisedAt": "2026-12-28",
+  "history": [
+    {
+      "at": "2026-12-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Open a pull request that replaces twelve more definitions of the quantum integer [n]",
+  "createdAt": "2026-12-28",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2060",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  },
+  "options": [
+    {
+      "label": "Open it, merge when green",
+      "chosen": true
+    },
+    {
+      "label": "Open it, I'll review first",
+      "chosen": false
+    },
+    {
+      "label": "Don't open it",
+      "chosen": false
+    }
+  ]
+}

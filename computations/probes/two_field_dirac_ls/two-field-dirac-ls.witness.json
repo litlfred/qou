@@ -1,4 +1,5 @@
 {
+ "scriptFile": "two_field_dirac_ls_probe.py",
  "K1": {
   "kappa": "0.089264529589983434029",
   "in_window_0.05_0.08": false,

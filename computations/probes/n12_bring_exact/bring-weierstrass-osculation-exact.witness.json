@@ -1,4 +1,5 @@
 {
+ "scriptFile": "bring_weierstrass_osculation_exact.py",
  "f_irreducible": true,
  "disc_f": -200,
  "disc_not_square": true,

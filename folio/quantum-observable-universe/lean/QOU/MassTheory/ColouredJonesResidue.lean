@@ -111,7 +111,7 @@ theorem one_sub_rescale_exp (a : K) :
 omit [Algebra ℚ K] in
 theorem isUnit_hbar : IsUnit (HahnSeries.ofPowerSeries ℤ K X) := by
   rw [HahnSeries.ofPowerSeries_X]
-  refine isUnit_of_mul_eq_one _ (HahnSeries.single (-1 : ℤ) (1 : K)) ?_
+  refine IsUnit.of_mul_eq_one (a := _) (HahnSeries.single (-1 : ℤ) (1 : K)) ?_
   rw [HahnSeries.single_mul_single, add_neg_cancel, mul_one]
   rfl
 
@@ -258,7 +258,7 @@ theorem hasRes_ent_rSum (i j : Fin (d + 1) × Fin (d + 1)) :
     unfold Alg.rSum
     simp only [map_sum, map_smul]
     unfold ent
-    simp only [LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smul_apply, map_sum,
+    simp only [LinearMap.coe_sum, Finset.sum_apply, LinearMap.smul_apply, map_sum,
       LinearEquiv.map_smul, Finsupp.coe_finset_sum, Finsupp.smul_apply, smul_eq_mul]
     refine Finset.sum_congr rfl fun n _ => ?_
     rw [← ent, ent_emb_tmul]
@@ -432,7 +432,7 @@ omit [Algebra ℚ K] [Fintype ι] in
 theorem levelMat_idModel (b : ι) (x : Fin m × Bool) :
     levelMat (idModel K b) x = permMat (K := K) (Equiv.swap x.1.castSucc x.1.succ) := by
   obtain ⟨i, t⟩ := x
-  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ i).ne
+  have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := i)).ne
   ext a c
   have key : (c = a ∘ Equiv.swap i.castSucc i.succ) ↔
       ((∀ p, p ≠ i.castSucc → p ≠ i.succ → a p = c p) ∧
@@ -485,7 +485,7 @@ theorem apply_zpow_of_comp_eq {π : Equiv.Perm (Fin (m + 1))} {a : Fin (m + 1) �
   rcases n with k | k
   · exact hN k p
   · rw [zpow_negSucc]
-    conv_rhs => rw [← Equiv.Perm.apply_inv_self (π ^ (k + 1)) p]
+    conv_rhs => rw [← Equiv.apply_symm_apply (π ^ (k + 1)) p]
     exact (hN (k + 1) _).symm
 
 omit [Algebra ℚ K] in
@@ -507,6 +507,7 @@ theorem value_idModel_braidClosure (b : ι) (w : List (Fin m × Bool))
       refine ⟨a 0, funext fun p => ?_⟩
       obtain ⟨n, hn⟩ := hcyc 0 p
       rw [← hn, apply_zpow_of_comp_eq ha.symm]
+      rfl
     · rintro ⟨x, rfl⟩; rfl
   rw [hset, Finset.card_map, Finset.card_univ]
 

@@ -46,7 +46,7 @@ Audit: `docs/audits/2026-12-04-m1-centre-chart-fusion-loss.md`.
 
 -- Ref: [csiszar1967] I. Csiszár, Information-type measures of difference of probability
 --   distributions and indirect observations, Studia Sci. Math. Hungar. 2 (1967) 299–318.
--- Ref: [pimsnerpopa1986] M. Pimsner, S. Popa, Entropy and index for subfactors,
+-- Ref: [pimsner-popa-1986] M. Pimsner, S. Popa, Entropy and index for subfactors,
 --   Ann. Sci. ÉNS 19 (1986) 57–106.
 -/
 

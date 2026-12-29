@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/thm-garside-amphichirality-and-strong-cp-vanishing",
     "papers/quantum-observable-universe/blocks/prop-sl-n-color-framing"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.GarsideAmphichiralityAndTreeLevelStrongCpVanishing.ocneanuTraceLevelNCleared_gluonZPow_bar_even",
+  "leanRef": "qou:QOU.EightfoldWay.GarsideAmphichiralityAndTreeLevelStrongCpVanishing.garside_amphichirality_and_bar_odd_trace",
   "leanVerified": true,
   "text": "garside-amphichirality-and-strong-cp-vanishing-proof.md",
   "provenance": "authored"

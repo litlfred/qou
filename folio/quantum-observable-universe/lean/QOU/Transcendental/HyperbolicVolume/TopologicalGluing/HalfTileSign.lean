@@ -43,12 +43,12 @@ theorem exists_sign_halfTile (hg : g.Full) (hp : IsLocalHomeomorph p) (hs : Func
   rw [Geom.Marks.cls, ← map_smul]
   refine relCls_eq (b := cb (Int.castRingHom ℝ) 4 b) ?_
   rw [sbd_cb]
+  change _ ∈ onSet _ 3
   convert h4 using 1
-  rw [map_sub, map_sub, cb_single, cb_single]
-  congr 2
-  · simp
-  · show ((δ : ℤ) : ℝ) • single _ (1 : ℝ) = _
-    rw [smul_single_one]; rfl
+  rw [map_sub, map_sub, cb_single]
+  refine congrArg (· - _) (congrArg₂ (· - ·) (by simp) ?_)
+  exact (smul_single_one (α := (singular (GluedSimplices G)).S 3) (p.comp τ) ((δ : ℤ) : ℝ)).trans
+    (cb_single (Y := singular (GluedSimplices G)) (n := 3) (Int.castRingHom ℝ) (p.comp τ) (δ : ℤ)).symm
 
 end QOU.HyperbolicVolume.TopologicalGluing
 

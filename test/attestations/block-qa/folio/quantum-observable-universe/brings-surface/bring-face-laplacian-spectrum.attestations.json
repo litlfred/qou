@@ -24,6 +24,22 @@
         "reviewed_tree": "80e941a92ff82c650d7a0201082526ae3ef974f7",
         "evidence": "Statement = lap2_symm, dual_min_poly, dual_min_poly_minimal (five omitted-factor products ≠0), trace_pow, multiplicities_unique over Q with p_k = 10,60,400,2800. Entry description of Δ2 matches lap2_eq (BringSpanningTreeCount). Context's passage to the spectrum uses spectral theorem + rational char poly, stated as standard, matching the Lean docstring/authorNote; matrix-tree cited.",
         "notes": "Minor: proof says 'So the displayed polynomial is the minimal polynomial'; add 'since its five factors are distinct and irreducible over Q, any proper monic divisor divides one of the five shorter products'."
+      },
+      {
+        "field_hash": {
+          "md": "7ca95a8f97fa",
+          "ts": "bf48780867a5",
+          "lean": "a49176105317",
+          "lean_statement": "458fbd300635"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "4e14b230336cc0f8de01b59354330a694d6c5c54",
+        "evidence": "Read the page, its proof and the named *_every_item Lean theorem side by side: every item of the statement is a clause of the theorem over the stated ring with the stated hypotheses, and the narrative proof uses the same steps as the Lean proof (qou-elvi)."
       }
     ],
     "proof-substantive": [

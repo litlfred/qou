@@ -42,6 +42,8 @@ export default chapter({
           blocks: [
             "intro-lean-mathlib-dilog",
             "three-substantive-mathlib-fillers",
+            "cl2-pentagon-unit-circle",
+            "cl2-pentagon-unit-circle-proof",
             "clausen-function-mathlib-filler",
             "clausen-function-mathlib-filler-table1-data",
             "clausen-function-mathlib-filler-table2-data",

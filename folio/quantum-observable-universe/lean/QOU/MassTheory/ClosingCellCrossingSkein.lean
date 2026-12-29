@@ -27,6 +27,7 @@ function `τ : A → K` with the two linearity facts used (subtraction, and scal
 -/
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 namespace QOU.MassTheory.ClosingCellCrossingSkein
 

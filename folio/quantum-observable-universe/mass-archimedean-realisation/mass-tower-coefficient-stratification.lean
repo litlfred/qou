@@ -1,66 +1,60 @@
-import HeckeTemperleyLieb.PlancherelWeightBoundedness
-
+import QOU.MassTheory.StratifiedMass
 
 /-!
-# QOU.BraidKnot.mass_tower_coefficient_stratification
+# A coefficient of the curvature-rank mass is read off on its own stratum
 
-QOU mass-tower coefficients
-`(λ_V, λ_S, λ_pair, λ_Wigner, λ_shell)` are each the Plancherel-
-weighted projection onto a specific curvature-rank stratum `Λ_k`.
+Notation as in `QOU.MassTheory.StratifiedMass`: `e i` are orthogonal idempotents of an `R`-algebra,
+`τ (e i)` are units, `b` is a unit, the block values of `t` are `P i = τ (e i * (b * t))`, and the
+curvature-rank mass is `∑ k, α k * ∑ (d i = k), w i * L (P i)` with `L 1 = 0`.
 
-Each coefficient is forced by spectral structure, not fit.
+For a stratum `k` and `c : R` there is a `t` with block values `c` on the stratum and `1` elsewhere. Its
+mass is `α k * (L c * W k)`, where `W k` is the sum of the weights of the stratum. So `α k` is a mass
+divided by `L c * W k`, and no other stratum enters. Every sequence of coefficients occurs.
 
 LaTeX label: `prop:mass-tower-coefficient-stratification`
 
 ## References
-
-- [leitner2026] Ch. Braids and Knots, §Mass tower coefficients
+- [leitner2026] mass-archimedean-realisation/mass-tower-coefficient-stratification
 -/
 
-namespace QOU.BraidKnot
+set_option autoImplicit false
 
-/-- Mapping from QOU mass-tower term to curvature-rank stratum. -/
-inductive MassTowerTerm
-  | volume       -- λ_V at depth 0
-  | surface      -- λ_S at depth 1
-  | pair         -- λ_pair at depth 2
-  | wigner       -- λ_Wigner restricted self-conj
-  | shell        -- universal tail (depth ≥ 4)
-  | knotFactor   -- a_K chirality projection at depth 2
-  | pauli        -- F_Pauli sym/alt extremal blocks
+namespace QOU.MassTheory.StratifiedMass
 
-/-- The forced depth (or stratum identifier) for each QOU mass-tower term. -/
-def stratumDepth : MassTowerTerm → ℕ
-  | .volume => 0
-  | .surface => 1
-  | .pair => 2
-  | .wigner => 3
-  | .shell => 4         -- representative; "≥ 4" tail
-  | .knotFactor => 2
-  | .pauli => 0         -- representative; uses both sym (Λ_0) and alt (Λ_{n-1})
+variable {R A ι : Type*} [CommRing R] [Ring A] [Algebra R A] [Fintype ι] [DecidableEq ι]
 
-/-- **Proposition (mass-tower strata are exhausted by depths 0–4).**
+/-- **A coefficient is read off on its own stratum, and every value occurs.** -/
+-- Ref: [leitner2026] mass-archimedean-realisation/mass-tower-coefficient-stratification.md
+theorem mass_tower_coefficient_stratification (e : ι → A)
+    (he : ∀ i j, e i * e j = if i = j then e i else 0) (τ : A → R)
+    (hs : ∀ (r : R) (a : A), τ (r • a) = r * τ a) (hτ : ∀ i, IsUnit (τ (e i)))
+    (b : Aˣ) (L : R → R) (hL : L 1 = 0) (n : ℕ) (d : ι → ℕ) (c : ℕ → R) :
+    ∃ t : ℕ → A,
+      (∀ k i, τ (e i * (b * t k)) = if d i = k then c k else 1) ∧
+      (∀ (w : ι → R) (α : ℕ → R), ∀ k < n,
+        stratified L n α w d (fun i => τ (e i * (b * t k))) =
+          α k * (L (c k) * ∑ i with d i = k, w i)) ∧
+      ∀ w : ι → R, (∀ k < n, IsUnit (L (c k) * ∑ i with d i = k, w i)) → ∀ v : ℕ → R,
+        ∃ α : ℕ → R, (∀ k < n, stratified L n α w d (fun i => τ (e i * (b * t k))) = v k) ∧
+          ∀ α' : ℕ → R, (∀ k < n, stratified L n α' w d (fun i => τ (e i * (b * t k))) = v k) →
+            ∀ k < n, α' k = α k := by
+  choose t ht using fun k => exists_block_values e he τ hs hτ b fun i => if d i = k then c k else 1
+  have key : ∀ (w : ι → R) (α : ℕ → R), ∀ k < n,
+      stratified L n α w d (fun i => τ (e i * (b * t k))) =
+        α k * (L (c k) * ∑ i with d i = k, w i) := by
+    intro w α k hk
+    refine (Finset.sum_eq_single_of_mem k (Finset.mem_range.mpr hk) fun j _ hj => ?_).trans ?_
+    · refine (congrArg (α j * ·) (Finset.sum_eq_zero fun i hi => ?_)).trans (mul_zero _)
+      show w i * L (τ (e i * (b * t k))) = 0
+      rw [ht, if_neg fun h => hj ((Finset.mem_filter.mp hi).2.symm.trans h), hL, mul_zero]
+    · refine congrArg (α k * ·) ((Finset.sum_congr rfl fun i hi => ?_).trans
+        (Finset.mul_sum _ _ (L (c k))).symm)
+      show w i * L (τ (e i * (b * t k))) = L (c k) * w i
+      rw [ht, if_pos (Finset.mem_filter.mp hi).2, mul_comm]
+  refine ⟨t, ht, key, fun w hw v => ⟨fun k => v k * Ring.inverse (L (c k) * ∑ i with d i = k, w i),
+    fun k hk => ?_, fun α' h' k hk => ?_⟩⟩
+  · rw [key w _ k hk, mul_assoc, Ring.inverse_mul_cancel _ (hw k hk), mul_one]
+  · show α' k = v k * _
+    rw [← h' k hk, key w _ k hk, mul_assoc, Ring.mul_inverse_cancel _ (hw k hk), mul_one]
 
-    Every `MassTowerTerm` is assigned a stratum depth in the range
-    `0 … 4`; no term escapes the finite stratification the mass tower
-    is built on.
-
-    **Scope.** This is the well-definedness half of
-    `prop:mass-tower-coefficient-stratification`. The full narrative
-    claim — that each prefactor *equals* the Plancherel-weighted
-    Frobenius integral over the partitions of its stratum — is not
-    formalised here; it needs the Frobenius-integral machinery, which
-    is not yet available in Lean. What is proved is falsifiable (it
-    would fail if any constructor were assigned a depth above 4) and
-    is checked by exhaustion over the constructors.
-
-    Note the depth map is deliberately **not** injective: `.pair` and
-    `.knotFactor` both sit at depth 2, and `.volume` and `.pauli` both
-    at depth 0, so no uniqueness claim is available or intended. -/
--- Ref: [leitner2026] Ch. Braids and Knots, §Mass tower coefficients
-theorem mass_tower_coefficient_stratification
-    (term : MassTowerTerm) :
-    stratumDepth term ≤ 4 := by
-  cases term <;> decide
-
-end QOU.BraidKnot
+end QOU.MassTheory.StratifiedMass
