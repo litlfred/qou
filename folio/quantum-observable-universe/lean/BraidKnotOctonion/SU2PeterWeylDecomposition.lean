@@ -3,6 +3,7 @@ import BraidKnotOctonion.SL2JetEveryItem
 import Mathlib.LinearAlgebra.DFinsupp
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.LinearAlgebra.Contraction
+import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 /-!
 # The coordinate algebra of `SU(2)` as a two-sided representation
@@ -57,7 +58,6 @@ noncomputable def biact (n : ℕ) (g h : SL2 ℂ) : Module.End ℂ (Vs n ⊗[ℂ
 theorem coeff_translate (n : ℕ) (g h : G) (t : Vs n ⊗[ℂ] Module.Dual ℂ (Vs n)) (x : G) :
     coeffN q n (biact n (q g) (q h) t) x = coeffN q n t (g⁻¹ * x * h) := by
   induction t with
-  | zero => simp
   | add a b ha hb => rw [map_add, map_add, map_add, Pi.add_apply, Pi.add_apply, ha, hb]
   | tmul v l =>
     rw [biact, TensorProduct.map_tmul, coeffN_tmul, coeffN_tmul, map_mul q, map_mul q, map_inv q, map_mul (SL2.repV n),
@@ -216,7 +216,7 @@ theorem exists_nO (f : O ℂ) : ∃ N, f ∈ Submodule.span ℂ (nO '' (upTo N :
       congr 1
       have h1 : ((-1 : ℂ) ^ s 2) • (1 : O ℂ) = (-1) ^ s 2 := by
         rw [← Algebra.algebraMap_eq_smul_one, map_pow, map_neg, map_one]
-      have h2 : ((-1 : O ℂ) ^ s 2) * (-1) ^ s 2 = 1 := by rw [← mul_pow]; simp
+      have h2 : ((-1 : O ℂ) ^ s 2) * (-1) ^ s 2 = 1 := by rw [← mul_pow]; ring
       rw [← one_mul (x 0 ^ s 0 * x 1 ^ s 1 * ((-1) ^ s 2 * x 2 ^ s 2) * x 3 ^ s 3), ← smul_mul_assoc, h1]
       linear_combination -(x 0 ^ s 0 * x 1 ^ s 1 * x 2 ^ s 2 * x 3 ^ s 3 : O ℂ) * h2
     rw [e]
