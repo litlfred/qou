@@ -4,7 +4,6 @@ import Mathlib.RingTheory.Polynomial.UniqueFactorization
 import Mathlib.Topology.Algebra.Polynomial
 import Mathlib.Topology.Instances.Rat
 import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 
@@ -60,8 +59,7 @@ theorem factor_form {P Q : ℤ[X]} {i j s t : ℕ}
   have h0 : u ≠ 0 := by linarith
   have h1 : u ^ 4 + 1 ≠ 0 := by positivity
   have := h u hu
-  simp only [law] at this
-  field_simp at this
+  rw [law, law, div_mul_div_comm, div_mul_eq_mul_div, div_eq_one_iff_eq (by positivity)] at this
   simp only [Set.mem_ofPred_eq, Polynomial.eval_map_algebraMap, ← algebraMap_int_eq, map_mul,
     map_pow, map_add, map_one, aeval_X]
   rw [pow_add, pow_add]
@@ -74,8 +72,7 @@ theorem law_form {P : ℤ[X]} {e : ℤ} {a b : ℕ} (i s : ℕ) (hP : P = C e * 
   have h1 : u ^ 4 + 1 ≠ 0 := by positivity
   rw [law, hP, zpow_sub₀ hu.ne', zpow_sub₀ h1]
   simp only [map_mul, map_pow, map_add, map_one, aeval_X, aeval_C, zpow_natCast]
-  simp only [algebraMap_int_eq, eq_intCast]
-  field_simp
+  rw [algebraMap_int_eq, eq_intCast, mul_div_assoc, mul_div_mul_comm]
 
 /-- `u^k (u⁴ + 1)^m ≤ 1` for all `u > 1` forces `m ≤ 0`. -/
 theorem exponent_nonpos {k m : ℤ} (h : ∀ u : ℚ, 1 < u → u ^ k * (u ^ 4 + 1) ^ m ≤ 1) : m ≤ 0 := by
@@ -123,8 +120,9 @@ theorem three_splits {P Q : ℤ[X]} {i j s t : ℕ}
     rw [zpow_sub₀ h0.ne', zpow_neg, zpow_neg]
     have : (u : ℚ) ^ (2 : ℤ) = u ^ 2 := by norm_cast
     rw [this]
-    field_simp
-    linear_combination hh
+    rw [show (u ^ 2)⁻¹ / u ^ k * ((u ^ 4 + 1) ^ m)⁻¹ = (u ^ k * (u ^ 4 + 1) ^ m * u ^ 2)⁻¹ by
+      rw [mul_inv, mul_inv, div_eq_mul_inv]; ring]
+    exact eq_inv_of_mul_eq_one_left (by linear_combination hh)
   have m1 : m ≤ 0 := exponent_nonpos fun u hu => key u hu ▸ (hP u hu).2
   have m2 : -m ≤ 0 := exponent_nonpos fun u hu => keyQ u hu ▸ (hQ u hu).2
   obtain rfl : m = 0 := by omega
