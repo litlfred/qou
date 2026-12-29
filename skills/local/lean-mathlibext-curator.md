@@ -165,7 +165,9 @@ thematic areas. add LCC as secondary hierarchy. Support multiple."*
       with `mathlib-contrib-tidy-names.py --only <batch>`, writes the qou shims
       and regenerates the fork's root import list. Only the file header counts
       as imports: an indented `import` inside a docstring is text.
-   3. Regenerate the plan again, then build every fork module plus the root
+   3. Regenerate the plan again (the batch script has already recorded the analytic
+      definitions of moved `QOU/Transcendental/` modules for the per-theorem
+      strangler), then build every fork module plus the root
       with lean-direct, and compile every qou shim against that build.
    4. One fork PR and one qou PR (re-pin `mathlibContrib` in the paper
       lakefile and both manifests); run `scripts/kg-update-check.sh --check`,

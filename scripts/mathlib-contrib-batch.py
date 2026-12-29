@@ -17,7 +17,9 @@ What one run does, in a qou checkout and a litlfred/mathlib4 checkout:
      2026-12-29; the qou copy keeps its own licence).
   4. Runs scripts/mathlib-contrib-tidy-names.py --only on the batch and renames to the
      tidy names.
-  5. Replaces each qou file with a one-line import shim and regenerates the fork's
+  5. Records the analytic definitions of moved QOU/Transcendental/ modules for the
+     per-theorem strangler (scripts/data/mathlib-contrib-analytic-defs.json), then
+     replaces each qou file with a one-line import shim and regenerates the fork's
      root import list.
 
 Usage:
@@ -27,6 +29,7 @@ Usage:
 selection. Building and checking are separate steps (see skills/local/lean-mathlibext-curator.md).
 """
 from __future__ import annotations
+from pathlib import Path
 
 import argparse
 import collections
@@ -151,6 +154,31 @@ def select(plan: dict, size: int) -> list[str]:
     return order[:size]
 
 
+def record_moved_analytic_defs(batch, path_of) -> None:
+    """Before a QOU/Transcendental/ module becomes a shim, record its analytic definitions in
+    scripts/data/mathlib-contrib-analytic-defs.json. The per-theorem strangler reads that list;
+    a shim hides the definitions, and without the entry every statement that names one reads
+    as algebraic and the module's debt grows (batch 6: 201 modules, 0 -> 1)."""
+    import importlib.util
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    spec = importlib.util.spec_from_file_location(
+        "ptt", os.path.join(root, "scripts/transcendental-per-theorem-audit.py"))
+    ptt = importlib.util.module_from_spec(spec); spec.loader.exec_module(ptt)
+    defrx = ptt._defrx(ptt.analytic_def_names())
+    data = ptt.moved_defs()
+    for m in batch:
+        p = Path(path_of(m)).resolve()
+        rel = m.replace(".", "/") + ".lean"
+        if not rel.startswith("QOU/Transcendental/") or rel in data:
+            continue
+        ns = ptt.NAMESPACE.search(p.read_text(encoding="utf-8", errors="replace"))
+        full = [(ns.group(1) + "." if ns else "") + d["name"]
+                for d in ptt.scan_module(p, defrx)["decls"] if d["side"] == "def-analytic"]
+        if full:
+            data[rel] = full
+    ptt.MOVED_DEFS.write_text(json.dumps(dict(sorted(data.items())), indent=1, ensure_ascii=False) + "\n")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--fork", required=True, help="litlfred/mathlib4 checkout")
@@ -228,6 +256,7 @@ def main() -> None:
                 line = mm.group(1) + by_first[mm.group(2)] + mm.group(3)
             out.append(line)
         open(dst, "w").write("\n".join(out))
+    record_moved_analytic_defs(batch, path_of)
     for m in batch:
         n = final[m]
         open(path_of(m), "w").write(f"""import {n}
