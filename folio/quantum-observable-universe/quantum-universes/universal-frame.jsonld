@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/def-quantum-universe"
   ],
   "foreshadows": [
+    "papers/quantum-observable-universe/blocks/prop-strands-determine-aether",
     "papers/quantum-observable-universe/blocks/prop-oq-su2-universal-frame"
   ],
   "cites": [

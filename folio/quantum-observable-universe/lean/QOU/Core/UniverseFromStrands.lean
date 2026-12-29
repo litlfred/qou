@@ -102,12 +102,15 @@ theorem aether_unique {C : Type u} [Category.{v} C] [MonoidalCategory C] {A A' :
 exactly one isomorphism; its coproduct and counit, its product and its unit are the only maps compatible with the
 frame; every time operator of the category is the same on it; an integral is the same as a projection onto the
 vacuum channels; and, if time can be moved across every pairing and the frame of a pair is given by the product `μ`,
-exchanging the factors of `f(ab)` costs one turn of time for every functional `f`. -/
+exchanging the factors of `f(ab)` costs one turn of time, and time can be moved from `a` to `b`, for every map `f`. -/
 theorem strands_determine {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C] {A : C}
     {δ : Frame A} (h : Universal δ) :
     (∀ {A' : C} {δ' : Frame A'}, Universal δ' → ∃! i : A ≅ A', ∀ X, δ.app X ≫ i.hom ▷ X = δ'.app X) ∧
-    (∃! c : ComonObj A, (∀ X, δ.app X ≫ A ◁ δ.app X = δ.app X ≫ c.comul ▷ X ≫ (α_ A A X).hom) ∧
-      ∀ X, δ.app X ≫ c.counit ▷ X ≫ (λ_ X).hom = 𝟙 X) ∧
+    (∃ c : ComonObj A,
+      ((∀ X, δ.app X ≫ A ◁ δ.app X = δ.app X ≫ c.comul ▷ X ≫ (α_ A A X).hom) ∧
+        ∀ d : A ⟶ A ⊗ A, (∀ X, δ.app X ≫ A ◁ δ.app X = δ.app X ≫ d ▷ X ≫ (α_ A A X).hom) → d = c.comul) ∧
+      (∀ X, δ.app X ≫ c.counit ▷ X ≫ (λ_ X).hom = 𝟙 X) ∧
+        ∀ e : A ⟶ 𝟙_ C, (∀ X, δ.app X ≫ e ▷ X ≫ (λ_ X).hom = 𝟙 X) → e = c.counit) ∧
     ((∃! m : A ⊗ A ⟶ A, ∀ X Y, (δ.app X ⊗ₘ δ.app Y) ≫ tensorμ A X A Y ≫ m ▷ (X ⊗ Y) = δ.app (X ⊗ Y)) ∧
       ∃! e : 𝟙_ C ⟶ A, (λ_ (𝟙_ C)).inv ≫ e ▷ 𝟙_ C = δ.app (𝟙_ C)) ∧
     (∀ T₁ T₂ : MathlibExt.BalancedCategory C, T₁.twist A = T₂.twist A) ∧
@@ -116,10 +119,10 @@ theorem strands_determine {C : Type u} [Category.{v} C] [MonoidalCategory C] [Br
         (d ≫ A ◁ f ≫ (ρ_ A).hom = f ≫ e ↔ ∀ X, endo δ f X ≫ δ.app X = endo δ f X ≫ (λ_ X).inv ≫ e ▷ X)) ∧
     ∀ [MathlibExt.BalancedCategory C] [MonObj A], TimeMoves C →
       (∀ X Y, δ.app (X ⊗ Y) = (δ.app X ⊗ₘ δ.app Y) ≫ tensorμ A X A Y ≫ μ[A] ▷ (X ⊗ Y)) →
-        ∀ f : A ⟶ 𝟙_ C, Exchange (μ[A] ≫ f) := by
-  refine ⟨aether_unique h, h.existsUnique_comon, ⟨h.existsUnique_two _ fun f g => δ.nat _,
+        ∀ f : A ⟶ 𝟙_ C, Exchange (μ[A] ≫ f) ∧ SelfAdjoint (μ[A] ≫ f) := by
+  refine ⟨aether_unique h, h.exists_comon, ⟨h.existsUnique_two _ fun f g => δ.nat _,
     δ.app (𝟙_ C) ≫ (ρ_ A).hom, ?_, fun e he => ?_⟩, h.time_unique, fun d e f hd => h.invariant_iff hd f,
-    fun ht hm f => MathlibExt.UniversalFrame.exchange h hm (ht _)⟩
+    fun ht hm f => ⟨MathlibExt.UniversalFrame.exchange h hm (ht _), ht _⟩⟩
   · simp [← unitors_equal]
   · dsimp only at he
     rw [← he]; simp [← unitors_equal]

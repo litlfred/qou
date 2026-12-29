@@ -8,7 +8,7 @@ Then the operations of `A` are determined (`existsUnique_comon`, `existsUnique_t
 (`time_unique`), and for every functional `f` exchanging the factors of `f(ab)` costs one turn of time
 (`exchange_right`, `exchange`).
 
-For the category of modules or comodules such an object is the coend `∫ Xᵛ ⊗ X` of S. Majid [majid1995] and
+For the category of modules or comodules such an object is the coend `∫ X ⊗ Xᵛ` of S. Majid [majid1995] and
 V. Lyubashenko [lyubashenko1995]. Neither duals nor linearity are used here.
 -/
 
@@ -249,6 +249,17 @@ theorem Universal.existsUnique_comon (h : Universal δ) : ∃! c : ComonObj A,
     have hd₂ : d₂ = d := hdu d₂ fun X => by rw [reassoc_of% h1 X]; simp
     have he₂ : e₂ = e := heu e₂ h2
     subst hd₂; subst he₂; rfl
+
+/-- The coproduct and the counit are the only maps with these two laws. -/
+theorem Universal.exists_comon (h : Universal δ) : ∃ c : ComonObj A,
+    ((∀ X, δ.app X ≫ A ◁ δ.app X = δ.app X ≫ c.comul ▷ X ≫ (α_ A A X).hom) ∧
+      ∀ d : A ⟶ A ⊗ A, (∀ X, δ.app X ≫ A ◁ δ.app X = δ.app X ≫ d ▷ X ≫ (α_ A A X).hom) → d = c.comul) ∧
+    (∀ X, δ.app X ≫ c.counit ▷ X ≫ (λ_ X).hom = 𝟙 X) ∧
+      ∀ e : A ⟶ 𝟙_ C, (∀ X, δ.app X ≫ e ▷ X ≫ (λ_ X).hom = 𝟙 X) → e = c.counit := by
+  obtain ⟨c, ⟨h1, h2⟩, -⟩ := h.existsUnique_comon
+  refine ⟨c, ⟨h1, fun d hd => h.ext_one fun X => ?_⟩, h2, fun e he => h.ext_one fun X => ?_⟩
+  · rw [← cancel_mono (α_ A A X).hom, Category.assoc, Category.assoc, ← hd, h1]
+  · rw [← cancel_mono (λ_ X).hom, Category.assoc, Category.assoc, he, h2]
 
 /-- **The product is determined**: natural families `X ⊗ Y ⟶ D ⊗ (X ⊗ Y)` are the maps `A ⊗ A ⟶ D`. -/
 theorem Universal.existsUnique_two (h : Universal δ) {D : C} (φ : ∀ X Y : C, X ⊗ Y ⟶ D ⊗ (X ⊗ Y))

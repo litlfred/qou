@@ -40,11 +40,17 @@ section Coefficients
 variable {s} {ι : Type*} [Fintype ι] [DecidableEq ι] {C : ι → ι → SU2 s}
 
 theorem ups_mul_ups' (hC : Corep C) (i j : ι) : ∑ z, ups C i z * ups' C z j = if i = j then 1 else 0 := by
-  have h : (Matrix.of (ups' C)) * (Matrix.of (ups C)) = 1 := by
-    ext i j; simp [Matrix.mul_apply, Matrix.one_apply, ups'_mul_ups hC]
-  have h1 : (Matrix.of (ups C)) * (Matrix.of (ups' C)) = 1 := mul_eq_one_comm.1 h
-  have h' := congrFun (congrFun h1 i) j
-  simpa [Matrix.mul_apply, Matrix.one_apply] using h'
+  let f : (ι → ι → R) → (ι → R) →ₗ[R] (ι → R) := fun M =>
+    LinearMap.pi fun i => ∑ j, M i j • (LinearMap.proj j : (ι → R) →ₗ[R] R)
+  have hf : ∀ (M : ι → ι → R) v i, f M v i = ∑ j, M i j * v j := fun M v i => by simp [f]
+  have hs : ∀ (M N : ι → ι → R) i j, f M (f N (Pi.single j 1)) i = ∑ z, M i z * N z j := fun M N i j => by
+    simp [hf, Pi.single_apply]
+  have h : f (ups' C) ∘ₗ f (ups C) = .id := LinearMap.pi_ext' fun j => LinearMap.ext_ring <| funext fun i => by
+    change f (ups' C) (f (ups C) (Pi.single j 1)) i = (Pi.single j 1 : ι → R) i
+    rw [hs, ups'_mul_ups hC, Pi.single_apply]
+  have h1 := LinearMap.congr_fun ((LinearMap.comp_eq_id_comm R (ι → R)).1 h) (Pi.single j 1)
+  rw [← hs]
+  exact (congrFun h1 i).trans (Pi.single_apply _ _ _)
 
 /-- The braided antipode, inverted on matrix coefficients. -/
 theorem aS_eq_sum_bS (hC : Corep C) (p q : ι) : S (C p q) =
