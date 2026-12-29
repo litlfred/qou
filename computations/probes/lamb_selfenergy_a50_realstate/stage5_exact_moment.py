@@ -168,9 +168,9 @@ def main():
         "checks": checks,
         "allPassed": all(checks.values()),
     }
-    print(json.dumps(out, indent=1))
+    print(json.dumps(out, indent=1, default=str))
     with open(__file__.replace(".py", ".witness.json"), "w") as fh:
-        json.dump(out, fh, indent=1)
+        json.dump(out, fh, indent=1, default=str)
     return 0 if out["allPassed"] else 1
 
 
