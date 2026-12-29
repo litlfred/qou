@@ -131,6 +131,7 @@ and shows `—` for a chapter that has not been published.
 | H | The $q$-Series Stokes Data of $4_1$ and $5_2$ | [`appendix-knot-stokes-data/`](folio/quantum-observable-universe/appendix-knot-stokes-data/) | [appendix-knot-stokes-data.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-knot-stokes-data.pdf) |
 | I | Finite Duality over Ordered Rings | [`appendix-finite-duality/`](folio/quantum-observable-universe/appendix-finite-duality/) | [appendix-finite-duality.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-finite-duality.pdf) |
 | J | Transfer Matrices, Interaction Matrices and Pauli Witnesses | [`appendix-transfer-matrices/`](folio/quantum-observable-universe/appendix-transfer-matrices/) | [appendix-transfer-matrices.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-transfer-matrices.pdf) |
+| K | Index of Closed-Access References | [`appendix-closed-access-index/`](folio/quantum-observable-universe/appendix-closed-access-index/) | — |
 
 ### Speculative Formulations of Classical Open Problems in the Quantum Observable Universe
 
@@ -218,7 +219,7 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| Models and Empirics of Quantum Observable Universes | Provable claims | 1768 | 1551 | **1551 sorry-free (87.7%)** |
+| Models and Empirics of Quantum Observable Universes | Provable claims | 1770 | 1553 | **1553 sorry-free (87.7%)** |
 | | Conjectures (open) | 253 | 189 | **138 class-axiomatised (54.5%)** |
 | | Definitions | 395 | 361 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
