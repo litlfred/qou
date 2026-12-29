@@ -25,9 +25,11 @@ formalisation attacking Standard Model Wall 6 (`#15335`, extending `#15275`, `#1
      Tate invariants `(b₂, b₄, b₆, b₈, c₄, c₆, Δ)` and the universal syzygy `c₄³ - c₆² = 1728 Δ`.
    - Computes exact cleared `c₄`, `c₆`, `Δ`, and negative rational `j = c₄³ / Δ < 0` (`j_den * c₄³ = j_num * Δ`)
      for Klein's genus-3 quartic Complex-Multiplication elliptic quotient `49a1`
-     (`Jac(Σ₃) ~ E_Klein³`, `j = -3375 = -15³`) and Bring's genus-4 curve conductor-50 elliptic
-     quotients (`Jac(Σ₄) ~ E_{50a}³ × E_{50b}`): `50a1` (`j = -25/2`), Riera–Rodríguez `50b`
-     (`y² = (x + 2)(x² + 1)`, `j = -64/25`), and `50a3` (`j = -121945/32`).
+     (`Jac(Σ₃) ~ E_Klein³`, `j = -3375 = -15³`) and three further curves
+     (Bring's genus-4 curve has, over ℚ, `Jac(Σ₄) ~ E_{50a}⁴` for the P4 model, Braden–Disney-Hogg
+     Prop. 4.5): `50a1` (`j = -25/2`), the
+     conductor-320 curve `y² = (x + 2)(x² + 1)` (`j = -64/25`), and a conductor-50 curve in class `50b`,
+     the twist of class `50a` by `ℚ(√5)` (`j = -121945/32`).
    - **Obstruction 1A (Sign & `1728` Interval Obstruction):** Over `[IsStrictOrderedRing R]`, every
      Weierstrass / real split-nome Tate curve with `Δ > 0` (`0 < q_T < 1`) satisfies
      `c₄³ ≥ 1728 Δ > 0` (and truncated positive-nome Tate products `Δ_M(q_T) = q_T ∏_{m=1}^M (1 - q_T^m)^{24} > 0`
@@ -35,7 +37,7 @@ formalisation attacking Standard Model Wall 6 (`#15335`, extending `#15275`, `#1
      colour spectral elliptic curve `E_q(s)` (`j = 256 P₄(s)³ / N₁₂(s)`) satisfies
      `32 P₄(s) = (8 s² + 2 s - 5)² + 3 (2 s - 1)² + 36 > 0` and `N₁₂(s) > 0` for **all** `s : R`.
      Hence both `j(E_{q_T}) ≥ 1728 > 0` and `j(E_q(s)) > 0` are strictly disjoint from every
-     negative rational `j = nJ / dJ < 0` (including all four Klein and Bring quotients).
+     negative rational `j = nJ / dJ < 0` (including all four Klein, Bring, conductor-320 and class-`50b` curves).
    - **Obstruction 1B (Local Cosmic Patch-Variation Obstruction vs Quadratic Aether Extension):**
      Across locally varying cosmic patches `q(x) > 1`, any constant `q`-independent rational
      `j(E_Σ) = nJ / dJ` can intersect the cleared Laurent modular locus `dJ (q² + 744 q + 196884) = nJ q`
@@ -130,22 +132,23 @@ def kleinQuartic49a1 {R : Type*} [CommRing R] : WeierstrassCurve R :=
   ⟨1, -1, 0, -2, -1⟩
 
 /-- Bring's genus-4 curve (`S₅`) conductor-50 elliptic quotient `50a1`
-(`y² + x y + y = x³ - x - 2`, multiplicity-3 factor in `Jac(Σ₄) ~ E_{50a}³ × E_{50b}`). -/
+(`y² + x y + y = x³ - x - 2`, over ℚ, `Jac(Σ₄) ~ E_{50a}⁴`). -/
 def bringQuotient50a1 {R : Type*} [CommRing R] : WeierstrassCurve R :=
   ⟨1, 0, 1, -1, -2⟩
 
-/-- Bring's genus-4 curve Riera–Rodríguez conductor-`50b` elliptic quotient
-(`y² = (x + 2)(x² + 1) = x³ + 2 x² + x + 2`, Riera–Rodríguez 1992). -/
+/-- Conductor-320 elliptic curve (the declaration name keeps its historical `50b`)
+(`y² = (x + 2)(x² + 1) = x³ + 2 x² + x + 2`); it is not a quotient of Bring's curve. -/
 def bringRieraRodriguez50b {R : Type*} [CommRing R] : WeierstrassCurve R :=
   ⟨0, 2, 0, 1, 2⟩
 
-/-- Bring's genus-4 curve conductor-50 elliptic quotient `50a3`
+/-- Conductor-50 elliptic curve in isogeny class `50b` (twist of class `50a` by `ℚ(√5)`; the
+declaration name keeps its historical `50a3`)
 (`y² + x y + y = x³ + x² - 3 x + 1`). -/
 def bringQuotient50a3 {R : Type*} [CommRing R] : WeierstrassCurve R :=
   ⟨1, 1, 1, -3, 1⟩
 
 /-- **Exact Cleared Weierstrass Invariants & Negative Rational `j`-Invariants of Klein (`Σ₃`) and
-Bring (`Σ₄`) Elliptic Quotients (`#15335`).**
+Bring (`Σ₄`) Elliptic Quotients and Two Further Curves (`#15335`).**
 Over every `[CommRing R]`:
 1. `kleinQuartic49a1`: `c₄ = 105`, `c₆ = 1323`, `Δ = -343 = -7³`, `1 · c₄³ = (-3375) · Δ` (`j = -3375 = -15³`);
 2. `bringQuotient50a1`: `c₄ = 25`, `c₆ = 1475`, `Δ = -1250 = -2 · 5⁴`, `2 · c₄³ = (-25) · Δ` (`j = -25/2`);
@@ -258,10 +261,10 @@ private theorem wall6ColourDisc12_pos
   linarith
 
 /-- **Obstruction 1A (`#15335`): Real Split-Tate (`j ≥ 1728 > 0`) and Colour Spectral Curve (`E_q`,
-`j > 0`) Disjointness from Every Negative Rational `j = nJ / dJ < 0` (Klein `49a1` & Bring `50a/50b`).**
+`j > 0`) Disjointness from Every Negative Rational `j = nJ / dJ < 0` (Klein `49a1`, Bring `50a`, conductor-320 and class-`50b` curves).**
 Over any `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`, for every negative rational target
-`(nJ, dJ)` with `nJ < 0 < dJ` (instantiating immediately to Klein `49a1` `(-3375, 1)` and Bring
-`50a1` `(-25, 2)`, `50b/RR` `(-64, 25)`, `50a3` `(-121945, 32)`):
+`(nJ, dJ)` with `nJ < 0 < dJ` (instantiating immediately to Klein `49a1` `(-3375, 1)`, Bring
+`50a1` `(-25, 2)`, the conductor-320 curve `(-64, 25)` and the class-`50b` curve `(-121945, 32)`):
 1. Every Weierstrass / real split-nome Tate curve `W` with `0 < W.disc` satisfies
    `1728 * W.disc ≤ W.c4 ^ 3` and `dJ * W.c4 ^ 3 ≠ nJ * W.disc`;
 2. For every real split nome `0 < qT < 1` and truncation depth `M : ℕ`,
@@ -1040,7 +1043,7 @@ class RankThreeQDiffStokesSlopePremise (R : Type*) [CommRing R] where
 
 /-- **Statement bundle for `thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes`.**
 1. Universal syzygy `c₄³ - c₆² = 1728 Δ` and the exact `(c₄, Δ)` with cleared negative `j` of the
-   Klein `49a1` and Bring `50a1`, `50b`, `50a3` quotients over every `[CommRing R]`;
+   Klein `49a1` and Bring `50a1` quotients, the conductor-320 curve and the class-`50b` curve over every `[CommRing R]`;
 2. over every strict linearly ordered commutative ring: `c₄³ ≥ 1728 Δ > 0` and disjointness for
    `Δ > 0` Weierstrass models and truncated split-nome Tate products; the sum-of-squares identity
    `32 P₄(s) = (8s² + 2s - 5)² + 3(2s - 1)² + 36`, `P₄ > 0`, `N₁₂ > 0` and colour-curve disjointness;

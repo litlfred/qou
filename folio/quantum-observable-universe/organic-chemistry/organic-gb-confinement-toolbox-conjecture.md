@@ -13,4 +13,4 @@ w_{\mathrm{gauche}}(q_0) = [2]_{q_0}\,\hbar_{q_0}^3\,E_\sigma^{\mathrm{CC}}(q_0)
 \qquad
 |\beta_{\mathrm{therm}}(q_0)| = h_{q_0}\,E_{\pi 1}^{\mathrm{CC}}(q_0),
 $$
-together with Slater's rational second-row effective nuclear charge $Z_{\mathrm{eff}}(\mathrm{C}, n = 2) = \tfrac{13}{4}$ \cite{slater1930,pauling1931,bent1961,cusachs1965} and deterministic Jucys--Murphy heteroatom diagonal shifts $\delta_Z(q_0) = (Z - 6)\,h_{q_0}$ for $Z \in \{7, 8, 9\}$ \cite{huckel1931,woodward-hoffmann1969}.
+together with Slater's rational second-row effective nuclear charge $Z_{\mathrm{eff}}(\mathrm{C}, n = 2) = \tfrac{13}{4}$ \cite{slater1930} (cf. the valence-bond, hybridization and semiempirical orbital models of \cite{pauling1931,bent1961,cusachs1965}) and deterministic Jucys--Murphy heteroatom diagonal shifts $\delta_Z(q_0) = (Z - 6)\,h_{q_0}$ for $Z \in \{7, 8, 9\}$, in the role of the Hückel heteroatom Coulomb-integral corrections \cite{huckel1931}.

@@ -1,3 +1,5 @@
+This section uses [*$q$-Geometry*](#chap:q-geometry) and [*Computational and Dual-Certificate Algorithms*](#app:mass-binding-algorithms).
+
 The [DT spectrum split](#prop:fivetwo-dt-spectrum-split) reads two entries of the leading Stokes matrices of $5_2$. This section proves the structure of those matrices and then carries the saddle data of the [preceding section](#sec:fivetwo-habiro-identities) to a cyclotomic field and along the unit circle.
 
 The [unimodularity proposition](#prop:fivetwo-stokes-unimodular) shows that the leading $5_2$ Stokes matrices have determinant one and are mutually inverse under transposition, as transition data between asymptotic sectors must be; the [figure-eight analogue](#prop:figure-eight-stokes-leading) gives the amphichiral comparison.

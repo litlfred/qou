@@ -1,6 +1,6 @@
 Let $R$ be a nontrivial commutative ring, and for every $n \in \mathbb{N}$ let $T(2, n)$ denote the closure of $\sigma_1^n \in B_2$ ([flavour dictionary supplement](#rem:dictionary-flavor-layer)) with component count $c(n) := \gcd(2, n)$ and minimal Seifert surface genus $g_{\mathrm{Seifert}}(T(2, n)) = (n - 1)/2$ for odd $n \ge 1$ ([the genus of $T(2,n)$](#prop:torus-link-t2n-genus)):
 
-1. *Unbounded Bring genus-$4$ Seifert ceiling.* Across all $n \in \mathbb{N}$, $T(2, n)$ is a single-component non-unknot carrier ($c(n) = 1$ and $g_{\mathrm{Seifert}}(T(2, n)) \ge 1$) whose minimal Seifert genus does not exceed the genus $g(\Sigma_{\mathrm{Bring}}) = 4$ of Bring's curve \cite{bring1786, klein1884ikosaeder} if and only if $n$ lies in the four-element odd window
+1. *Unbounded Bring genus-$4$ Seifert ceiling.* Across all $n \in \mathbb{N}$, $T(2, n)$ is a single-component non-unknot carrier ($c(n) = 1$ and $g_{\mathrm{Seifert}}(T(2, n)) \ge 1$) whose minimal Seifert genus does not exceed the genus $g(\Sigma_{\mathrm{Bring}}) = 4$ of Bring's curve \cite{edge1978, braden-disney-hogg-2022} if and only if $n$ lies in the four-element odd window
 
 $$
   \bigl\{\,n \in \mathbb{N} \;\big|\; \gcd(2, n) = 1 \;\wedge\; 1 \le g_{\mathrm{Seifert}}\bigl(T(2, n)\bigr) \le 4\,\bigr\}
@@ -8,7 +8,7 @@ $$
   \{3, 5, 7, 9\}.
 $$
 
-2. *Chebyshev--Adams trace cabling semigroup over $R[X]$.* Define the normalized Lucas--Chebyshev trace polynomials $V_n(X) \in R[X]$ by $V_0(X) := 2$, $V_1(X) := X$, and $V_{n+2}(X) := X\,V_{n+1}(X) - V_n(X)$. For every invertible :refterm[aether deformation parameter]{#aether-parameter} $q \in R^\times$ ([aether deformation parameter](#def:aether-parameter)), $V_n(q + q^{-1}) = q^n + q^{-n}$; for every $n \ge 1$, $V_n$ is monic of degree $n$; and for all $a, b \in \mathbb{N}$ and $n \le m$, $V_n$ satisfies the product-to-sum and exact cabling composition laws \cite{jones1987}:
+2. *Chebyshev--Adams trace cabling semigroup over $R[X]$.* Define the normalized Lucas--Chebyshev trace polynomials $V_n(X) \in R[X]$ by $V_0(X) := 2$, $V_1(X) := X$, and $V_{n+2}(X) := X\,V_{n+1}(X) - V_n(X)$. For every invertible :refterm[aether deformation parameter]{#aether-parameter} $q \in R^\times$ ([aether deformation parameter](#def:aether-parameter)), $V_n(q + q^{-1}) = q^n + q^{-n}$; for every $n \ge 1$, $V_n$ is monic of degree $n$; and for all $a, b \in \mathbb{N}$ and $n \le m$, $V_n$ satisfies the product-to-sum and exact cabling composition laws:
 
 $$
   V_m(X)\cdot V_n(X) \;=\; V_{m+n}(X) + V_{m-n}(X),
@@ -34,7 +34,7 @@ $$
 
 Reading $\{3, 5, 7\}$ as the three fermion generations rests on the odd-winding ladder :refterm[N39]{#named-choice-n39}, which is retired; the lepton ladder in use is the even ladder :refterm[N5]{#named-choice-n5}.
 
-4. *Seifert satellite Alexander factorisation and Hecke continuant specialization.* The alternating two-strand Alexander polynomial $\widetilde{\Delta}_{T(2, n)}(X) := \sum_{k=0}^{n-1}(-1)^k X^k \in R[X]$ satisfies $(X + 1)\,\widetilde{\Delta}_{T(2, 2g+1)}(X) = X^{2g+1} + 1$ and evaluates at $X = -q^2$ to the Hecke continuant $\widetilde{\Delta}_{T(2, n)}(-q^2) = \sum_{k=0}^{n-1} q^{2k} = [n]_{q^2}$. At $n = 9$, $\widetilde{\Delta}_{T(2, 9)}(X)$ splits over $R[X]$ into the trefoil factor times its $X \mapsto X^3$ satellite companion \cite{seifert1935},
+4. *Seifert satellite Alexander factorisation and Hecke continuant specialization.* The alternating two-strand Alexander polynomial $\widetilde{\Delta}_{T(2, n)}(X) := \sum_{k=0}^{n-1}(-1)^k X^k \in R[X]$ satisfies $(X + 1)\,\widetilde{\Delta}_{T(2, 2g+1)}(X) = X^{2g+1} + 1$ and evaluates at $X = -q^2$ to the Hecke continuant $\widetilde{\Delta}_{T(2, n)}(-q^2) = \sum_{k=0}^{n-1} q^{2k} = [n]_{q^2}$. At $n = 9$, $\widetilde{\Delta}_{T(2, 9)}(X)$ splits over $R[X]$ into the trefoil factor times its $X \mapsto X^3$ satellite companion \cite{seifert1950},
 
 $$
   \widetilde{\Delta}_{T(2, 9)}(X)

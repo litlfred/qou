@@ -13,7 +13,7 @@ export default remark({
     "thm:whitehead-lemmas",
   ],
   foreshadows: ["conj:wigner-axiom"],
-  cites: ["cartan1956", "kontsevich-2003", "nest-tsygan-1995", "dolgushev-rubtsov-2005", "feng-tsygan-1991", "hadfield-krahmer-2005"],
+  cites: ["cartan1956", "kontsevich-2003", "nest-tsygan-1995", "dolgushev-rubtsov-2005", "feng-tsygan-1991", "hadfield-krahmer-2005", "lichnerowicz1977"],
   tags: ["classical-limit", "hochschild-cohomology", "whitehead-lemma", "formality", "fibre-vs-observable", "obstruction"],
   authorNotes: [
     {

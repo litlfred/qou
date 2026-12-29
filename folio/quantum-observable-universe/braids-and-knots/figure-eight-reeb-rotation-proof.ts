@@ -5,6 +5,6 @@ export default proof({
   title: "Proof of the figure-eight knot operator acts unitarily on $V_{(2,1)}$",
   of: "prop:figure-eight-reeb-rotation",
   uses: ["prop:figure-eight-reeb-rotation", "prop:hoefsmit-binding-amplitude"],
-  cites: ["hoefsmit1974", "wenzl1988c"],
+  cites: ["hoefsmit1974", "wenzl1988"],
   lean: { ref: "qou:QOU.BraidsAndKnots.figureEightOp_eigenvalue_unit_modulus" },
 });

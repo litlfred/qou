@@ -14,6 +14,7 @@ export default theorem({
     "kutzelnigg1984",
     "bardeen-cooper-schrieffer1957",
     "mayer1949",
+    "nilsson1955",
   ],
   computation: {
     engine: "mpmath",

@@ -16,6 +16,5 @@ export default proof({
     "arora2009",
     "aaronsonwigderson2009",
     "conway1976",
-    "mulmuleysohoni2001",
   ],
 });

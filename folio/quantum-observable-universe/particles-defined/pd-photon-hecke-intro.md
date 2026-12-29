@@ -1,3 +1,5 @@
+This section uses [*Braids and Knots*](#chap:path-integrals-braiding).
+
 The [photon](#def:photon) is defined as a conjugacy class in $H_3(R,q)$ rather than as one element. Its standard representative is spanned by $\mathbf{1}$ and the three directions $\sigma_0$, $\sigma_1$ and the vertex $V = \sigma_0\sigma_1^{-1}$. This section asks, over a commutative ring $R$ in which $q$ is a unit, how much of a photon depends on that choice and what a trace readout detects.
 
 The section works toward one conclusion: trace readouts see a photon only up to a known kernel, and outside that kernel they see enough to fix $q$. Four steps lead there; [the structure ladder](#sec:photon-structure-ladder-prose) records which level of structure each statement needs.

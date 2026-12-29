@@ -23,7 +23,7 @@ $$
 
 such that the pushforwards $\mu_n^{(q)} := (\iota_n)_*\,\mathbb{M}_{n,q}$ satisfy:
 
-1. *(Existence at $q = 1$.)* The sequence $\{\mu_n^{(1)}\}$ converges weakly to a measure $\mu_\infty^{(1)}$, as in the classical theory \cite{vershik-kerov1977, biane1998}.
+1. *(Existence at $q = 1$.)* The sequence $\{\mu_n^{(1)}\}$ converges weakly to a measure $\mu_\infty^{(1)}$, as in the classical theory \cite{vershik-kerov1977-plancherel, vershik-kerov1977, biane1998}.
 2. *(Asymptotics at generic $q$.)* For $q < 1$ the row lengths obey a law of large numbers, $\lambda_i/n \to (1-q)q^{i-1}$ in probability, and their fluctuations are asymptotically Gaussian at scale $\sqrt{n}$. This clause is established: the first part is [the law of large numbers for the rows](#thm:q-plancherel-row-law), with mean square error at most $4qn/(1-q^2)$ summed over all rows, and the second is \cite[Theorem 2]{feray-meliot2012}. For $q > 1$ the same holds for the columns, with $q^{-1}$ in place of $q$.
 3. *(Limit identification.)* For $q \neq 1$, $\{\mu_n^{(q)}\}$ converges weakly to a measure $\mu_\infty^{(q)}$, and $\mu_\infty^{(q)}$ is identified with a measure on $\pi_{\mathrm{GNS}}(H_\infty(q))$.
 

@@ -1,3 +1,5 @@
+This section uses [*Particles*](#chap:particles-defined) and [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement).
+
 With two-nucleon and few-body binding in place, this section moves to the whole $(Z, N)$ chart: which nuclei are stable, where shells close, and which corrections shape binding away from closures.
 
 The global criterion comes first. The [demand profile](#def:demand-profile) of a derived atom collects the negative coefficients of its normal form, and [the demand-stability proposition](#prop:demand-stability) proves that a normal form is shell-closed exactly when its demand is empty, with $\beta$-stability and double magicity defined through demand and trace. Remarks read this for nucleon normal forms, describe [three operator regimes](#rem:nuclear-operator-regimes) found in the linear-programming computations (shell filling, closure, open shell) with their physical reading and prior art, and pose, as [a conjecture](#rem:periodic-table-demand), that the valley of stability minimises demand.

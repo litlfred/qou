@@ -6,7 +6,7 @@ export default theorem({
   lean: { ref: "qou:QOU.Core.FigureEightComplement.figureEight_complement", validation: "not_checked" },
   proofs: ["prf:figure-eight-complement"],
   uses: ["prop:gluing-criterion", "thm:ideal-tetrahedron-volume", "prop:ideal-gluing-presentation"],
-  cites: ["thurston1978", "riley1972"],
+  cites: ["thurston1978", "riley1972", "riley1975"],
   tags: ["hyperbolic-volume", "ideal-tetrahedron", "figure-eight", "knot-complement"],
   authorNotes: [
     {

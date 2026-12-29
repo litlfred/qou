@@ -15,7 +15,7 @@ export default proposition({
   ],
   cites: [
     "jones1987",
-    "wenzl1988c",
+    "wenzl1988",
   ],
   tags: [
     "meson",

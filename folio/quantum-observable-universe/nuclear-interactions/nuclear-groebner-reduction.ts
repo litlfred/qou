@@ -34,5 +34,7 @@ export default proposition({
     "unital-groebner-bases:def:division-algorithm",
     "def:hecke-normal-form",
   ],
-  cites: ["bokut2001", "bergman1978"],
+  cites: ["bokut2001", "bergman1978",
+    "kangleeleeoh2002",
+  ],
 });

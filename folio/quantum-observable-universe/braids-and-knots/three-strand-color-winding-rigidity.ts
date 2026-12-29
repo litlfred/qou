@@ -6,7 +6,7 @@ export default proposition({
     "Rigidity of the three-strand color winding: $(\\sigma_1\\sigma_2)^3 = \\mathrm{Id}$ on the $(2,1)$ block, $q$-independently",
   lean: { ref: "qou:QOU.BraidsAndKnots.threeStrand_color_winding_rigidity" },
   uses: ["prop:hoefsmit-binding-amplitude", "prop:hoefsmit-toroidal-ladder-locus"],
-  cites: ["jones1987", "wenzl1988c"],
+  cites: ["jones1987", "wenzl1988"],
   computation: {
     engine: "python",
     script:

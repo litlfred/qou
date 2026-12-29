@@ -16,6 +16,7 @@ export default remark({
     "murakami-h2011",
     "hikami2001",
     "neumann-zagier1985",
+    "yoshida1985",
     "garoufalidis-zagier-2024",
   ],
   tags: [

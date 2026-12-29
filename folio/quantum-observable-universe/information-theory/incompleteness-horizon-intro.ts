@@ -7,7 +7,6 @@ export default prose({
     "rem:no-goedel-closed-chains",
   ],
   cites: [
-    "goedel1930",
     "goedel1931",
     "turing1936",
     "lawvere1969",

@@ -19,10 +19,10 @@ export default conjecture({
   cites: [
     "cottingham1963",
     "walker-loud-carlson-miller2012",
-    "thomas1927",
     "wigner1937",
     "nilsson1955",
     "bohr-wheeler1939",
+    "thomas1927-tf",
   ],
   tags: [
     "beta-decay",

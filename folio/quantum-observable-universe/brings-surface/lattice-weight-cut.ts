@@ -5,7 +5,7 @@ export default theorem({
   title: "The cut at dimension four from the error order of the lattice action",
   lean: { ref: "qou:QOU.PreTranscription.LatticeWeightCut.lattice_weight_cut" },
   uses: ["def:quantum-observable-universe", "prop:qou-flat-d4-operator-exhaustion"],
-  cites: ["giedt2007", "weisz2010"],
+  cites: ["giedt2007", "weisz2010", "reisz1988"],
   proofs: ["prf:lattice-weight-cut"],
   tags: ["brings-surface", "a4-lattice", "power-counting", "effective-action", "provable"],
   authorNotes: [

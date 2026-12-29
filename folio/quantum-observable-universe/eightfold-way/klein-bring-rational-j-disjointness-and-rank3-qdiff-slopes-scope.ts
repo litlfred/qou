@@ -12,13 +12,7 @@ export default remark({
     "prop:unipotent-stokes-commutant-dichotomy",
     "thm:bring-genus-adams-cabling-three-generations",
   ],
-  cites: [
-    "bring1786",
-    "klein1884ikosaeder",
-    "tate1974",
-    "ramis-sauloy-zhang2013",
-    "garoufalidis-le-2005",
-  ],
+  cites: ["tate1974", "ramis-sauloy-zhang2013", "garoufalidis-le-2005", "klein1879", "riera-rodriguez-1992", "elkies1999"],
   tags: [
     "eightfold-way",
     "brings-surface",

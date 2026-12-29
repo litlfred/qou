@@ -32,6 +32,7 @@ export default theorem({
     "garoufalidis-kashaev2015",
     "garoufalidis-kashaev2017",
     "beem-dimofte-pasquetti2014",
+    "dimofte-gaiotto-gukov2013",
   ],
   authorNotes: [
     {

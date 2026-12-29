@@ -2,7 +2,7 @@ Let $(\mathbf{C}, A, \tau)$ be a model of a [quantum observable universe](#def:q
 $$
   d_0 = 1, \qquad d_1 = n, \qquad d_{k+2} = n\, d_{k+1} - d_k .
 $$
-Representing the rigid duality pairing $(\mathrm{ev}_V, \mathrm{coev}_V)$ on $\tau(V) \cong R^n$ by an invertible bilinear form $E \in \mathrm{GL}_n(R)$ with loop scalar $\delta = \operatorname{Tr}(E^{-1}E^{\mathsf{T}})$ \cite{bichon2003}, the modular matrix $M_E := E^{-1}E^{\mathsf{T}} \in \mathrm{GL}_n(R)$ \cite{woronowicz1987} defines the intrinsic modular gauge character
+Representing the rigid duality pairing $(\mathrm{ev}_V, \mathrm{coev}_V)$ on $\tau(V) \cong R^n$ by an invertible bilinear form $E \in \mathrm{GL}_n(R)$ with loop scalar $\delta = \operatorname{Tr}(E^{-1}E^{\mathsf{T}})$ \cite{bichon2003}, the modular matrix $M_E := E^{-1}E^{\mathsf{T}} \in \mathrm{GL}_n(R)$, the analogue of the modular matrix of Woronowicz \cite{woronowicz1987}, defines the intrinsic modular gauge character
 $$
   U_* := E^{-\mathsf{T}} E = M_E^{-1} \in \mathrm{Aut}^{\otimes}(\tau)(R) ,
 $$

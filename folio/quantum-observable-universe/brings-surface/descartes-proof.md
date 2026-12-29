@@ -16,7 +16,7 @@ where $h$ is the genus of $\Sigma/H$ and $e_v$ is the order of the stabiliser of
 $$
   t^5\, x^2 (x-1) = -(x+1).
 $$
-No parameter is left. So any two genus-$4$ curves with a faithful $S_5$-action are isomorphic. Bring's curve $\sum x_i = \sum x_i^2 = \sum x_i^3 = 0$ in $\mathbb{P}^4$ is one of them, with $S_5$ permuting the coordinates. Hence $\Sigma\cong\Sigma_4$. This replaces the argument of Riera and Rodríguez \cite{riera-rodriguez-1992}; the curve was studied by Edge \cite{edge1978}.
+No parameter is left. So any two genus-$4$ curves with a faithful $S_5$-action are isomorphic. Bring's curve $\sum x_i = \sum x_i^2 = \sum x_i^3 = 0$ in $\mathbb{P}^4$ is one of them, with $S_5$ permuting the coordinates. Hence $\Sigma\cong\Sigma_4$. This gives a direct proof of the uniqueness stated by Riera and Rodríguez \cite{riera-rodriguez-1992}, who refer to González and Rodríguez for it; the curve was studied by Edge \cite{edge1978}.
 
 *The automorphism group.* A group of automorphisms of a genus-$4$ curve has at most $120$ elements: by the displayed formula a larger one would have order $144$ or $252$, with three branch points of orders $2,3,8$ or $2,3,7$, and counting stabilisers in groups of these orders excludes both. So a faithful $S_5$ fills the group, and $\mathrm{Aut}(\Sigma)=S_5$.
 

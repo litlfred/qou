@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "biggs1997-potential",
+  "type": "article-journal",
+  "title": "Algebraic Potential Theory on Graphs",
+  "author": [
+    {
+      "family": "Biggs",
+      "given": "Norman"
+    }
+  ],
+  "container-title": "Bulletin of the London Mathematical Society",
+  "volume": "29",
+  "issue": "6",
+  "page": "641-682",
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "DOI": "10.1112/s0024609397003305",
+  "note": "Bibliographic fields verified 2026-12-29 against the DOI record (doi.org CSL-JSON)."
+}

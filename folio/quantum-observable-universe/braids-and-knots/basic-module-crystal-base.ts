@@ -7,7 +7,7 @@ export default proposition({
   proofs: ["prf:basic-module-crystal-base"],
   lean: { ref: "qou:MisraMiwa.Rows.basic_module_crystal_base", validation: "leanok" },
   uses: ["prop:restricted-partitions-crystal"],
-  cites: ["kashiwara1991", "ariki2007finite"],
+  cites: ["kashiwara1991", "ariki2007finite", "misra-miwa1990"],
   tags: ["crystal-graph", "partitions", "root-of-unity", "fock-space", "highest-weight"],
   authorNotes: [
     { kind: "status", date: "2026-12-27", body: "Bean qou-crqg. lean.ref now names one theorem that states every item, in lean/MathlibExt/MisraMiwa/BasicStatements.lean; no sorry, standard axioms only." },

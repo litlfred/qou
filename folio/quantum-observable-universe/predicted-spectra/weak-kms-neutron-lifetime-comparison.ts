@@ -10,7 +10,7 @@ export default remark({
     "def:Q-value-transition",
     "def:beta-decay-skein",
   ],
-  cites: ["behrens-buhring1982"],
+  cites: ["behrens-buhring1982", "czarnecki-marciano-sirlin2018"],
   authorNotes: [
     {
       kind: "status",

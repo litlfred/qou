@@ -6,6 +6,6 @@ export default remark({
   label: "rem:atomic-q-reeb-mirror-comparison",
   title: "The $A = 3$ mirror comparison for the universal-$\\rho$ conjecture",
   uses: ["conj:atomic-q-reeb-universal-rho", "prop:no-free-scale"],
-  cites: ["ame2020"],
+  cites: ["ame2020", "ame2020tables"],
   tags: ["mass-theory", "q-reeb", "binding", "comparison"],
 });

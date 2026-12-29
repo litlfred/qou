@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "deligne2010",
+  "type": "article-journal",
+  "title": "Le groupe fondamental unipotent motivique de $\\mathbb{G}_m - \\mu_N$, pour $N = 2, 3, 4, 6$ ou $8$",
+  "author": [
+    {
+      "family": "Deligne",
+      "given": "Pierre"
+    }
+  ],
+  "container-title": "Publications Mathématiques de l'IHÉS",
+  "volume": "112",
+  "page": "101-141",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "DOI": "10.1007/s10240-010-0027-6",
+  "note": "Bibliographic fields verified 2026-12-29 against the DOI record (OpenAlex)."
+}

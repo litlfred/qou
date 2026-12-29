@@ -16,6 +16,7 @@ export default remark({
     "cima-ross-wogen2008",
     "cima-garcia-ross-wogen2010",
     "wenzl1988",
+    "garcia-putinar2005",
   ],
   tags: [
     "resolvent",

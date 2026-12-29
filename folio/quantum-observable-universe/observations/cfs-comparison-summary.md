@@ -1,9 +1,9 @@
-Causal fermion systems (CFS), developed by Felix Finster, Niky Kamran, and Marco Oppio \cite{finster2021} and by Felix Finster, Johannes Kleiner, and Claudio F. Paganini \cite{finster2024}, and applied by Felix Finster, Maximilian Jokel, and Claudio F. Paganini to propose a mechanism of baryogenesis \cite{finster2022}, provide a parallel continuum unification programme in which spacetime points are finite-rank self-adjoint operators $x, y$ on a Hilbert space $\mathcal{H}$. Translating both frameworks into tracial non-commutative probability places their spectral functionals on a common footing.
+Causal fermion systems (CFS), developed by Felix Finster (see, for example, the contributions of Finster, Kamran and Oppio \cite{finster2021} and of Finster, Kleiner and Paganini \cite{finster2024}), and applied by Felix Finster, Maximilian Jokel, and Claudio F. Paganini to propose a mechanism of baryogenesis \cite{finster2022}, provide a parallel continuum unification programme in which spacetime points are finite-rank self-adjoint operators $x, y$ on a Hilbert space $\mathcal{H}$. Translating both frameworks into tracial non-commutative probability places their spectral functionals on a common footing.
 
 **Structural agreements**
 
 1. **Common tracial comparison carrier.** While CFS acts natively on bounded finite-rank spinor operators in $\mathcal{B}(\mathcal{H})$, restricting to finite-dimensional normalized spectral traces embeds both operator algebras into finite type II$_1$ factors for direct comparison.
-2. **Asymptotic free-probability universality class.** Under large-rank Plancherel scaling of Philippe Biane \cite{biane1998}, the tracial moments of both frameworks lie in the free-probability universality class.
+2. **Asymptotic free-probability universality class.** Philippe Biane \cite{biane1998} showed that symmetric-group representations under large-rank Plancherel scaling fall in the free-probability universality class; here the tracial moments of both frameworks are placed in that class.
 3. **Common commutative-shadow data type.** The traceful Plancherel projection maps non-commutative algebraic data to a commutative spectrum measure.
 
 **Structural differences**

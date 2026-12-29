@@ -5,7 +5,7 @@ export default theorem({
   lean: { ref: "qou:QOU.QuantumNetworks.qem_cartan_line_projection" },
   title: "Electroweak Cartan projection onto the abelian $Q_{\\mathrm{EM}} = T_3 + Y$ line",
   uses: ["def:electrical-network", "prop:kron-reduction"],
-  cites: ["dipper-james1986", "weinberg1990", "baez-huerta2010"],
+  cites: ["dipper-james1986", "baez-huerta2010"],
   proofs: ["prf:qem-cartan-line-projection"],
   tags: [
     "electrical-network",

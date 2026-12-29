@@ -27,7 +27,7 @@
   a unit. Specialise with `(R := ℝ)` at
   the archimedean evaluation site if a numerical value is ever needed.
 
-  -- Ref: [wenzl1988c] https://doi.org/10.1007/BF01388470
+  -- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457
 -/
 
 import Mathlib.Tactic.Ring

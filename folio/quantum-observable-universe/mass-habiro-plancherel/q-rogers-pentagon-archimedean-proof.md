@@ -1,6 +1,6 @@
 At $q = 1$ the identity is exact: it is the Rogers–Abel five-term relation. So it is enough to follow how each $q$-deformed series moves away from its classical value. The coefficients move in one direction only and by an amount proportional to $x = (q-1)^2/q = q - 2 + q^{-1}$, which gives an explicit bound on each side.
 
-*The classical relation.* With the Rogers dilogarithm $L(x) = \mathrm{Li}_2(x) + \tfrac12 \log x \log(1-x)$, Abel's relation \cite{rogers1907, abel1826} reads $L(u) + L(v) - L(uv) - L(\alpha) - L(\beta) = 0$ on $(0,1)^2$. Since $1 - \alpha = (1-u)/(1-uv)$ and $1 - \beta = (1-v)/(1-uv)$, each logarithm in the five half-products splits into $\log u$, $\log v$, $A = \log(1-u)$, $B = \log(1-v)$ and $C = \log(1-uv)$. The $\log u$ and $\log v$ terms cancel, and what remains is $(A - C)(B - C)$. This gives the $\mathrm{Li}_2$ form
+*The classical relation.* With the Rogers dilogarithm $L(x) = \mathrm{Li}_2(x) + \tfrac12 \log x \log(1-x)$, Abel's relation \cite{rogers1907, abel1881-oeuvres} reads $L(u) + L(v) - L(uv) - L(\alpha) - L(\beta) = 0$ on $(0,1)^2$. Since $1 - \alpha = (1-u)/(1-uv)$ and $1 - \beta = (1-v)/(1-uv)$, each logarithm in the five half-products splits into $\log u$, $\log v$, $A = \log(1-u)$, $B = \log(1-v)$ and $C = \log(1-uv)$. The $\log u$ and $\log v$ terms cancel, and what remains is $(A - C)(B - C)$. This gives the $\mathrm{Li}_2$ form
 
 $$
   \mathrm{Li}_2(u) + \mathrm{Li}_2(v) - \mathrm{Li}_2(uv) -

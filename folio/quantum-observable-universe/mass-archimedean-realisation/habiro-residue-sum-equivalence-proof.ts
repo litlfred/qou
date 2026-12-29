@@ -8,5 +8,5 @@ export default proof({
     "prop:full-pole-structure-mass-trace",
     "prop:gb-residue-spectral-sum",
   ],
-  cites: ["habiro2004", "jones1987"],
+  cites: ["habiro2004cyclotomic", "jones1987"],
 });

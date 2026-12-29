@@ -6,7 +6,7 @@ states into local coordinate patches near the singularities of
 $C(\mathcal{B})$.*
 
 *Conjecturally, the local profiles approximate standard orthogonal families of
-the* **Askey scheme** \cite{askey1989qhermite}:
+the* **Askey scheme** \cite{koekoek-lesky-swarttouw2010}:
 
 1. *in the radial regimes, Bessel-type wavefunctions;*
 2. *in quadratic — harmonic — local approximations, Hermite polynomials.*

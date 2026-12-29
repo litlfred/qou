@@ -25,6 +25,7 @@ export default theorem({
     "minkowski1977",
     "babu-leung-pantaleone1993",
     "amaldi-deboer-furstenau1991",
+    "weinberg1979",
   ],
   computation: {
     engine: "mpmath",

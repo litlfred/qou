@@ -18,8 +18,9 @@ export default conjecture({
     "bohr-mottelson-pines1958",
     "nilsson1955",
     "strutinsky1967",
-    "thomas1927",
     "mayer1955",
+    "thomas1927-tf",
+    "lipkin1960", "nogami1964", "pradhan-nogami-law1973"
   ],
   computation: {
     engine: "mpmath",

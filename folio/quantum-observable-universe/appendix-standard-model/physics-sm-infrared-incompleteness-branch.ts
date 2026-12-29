@@ -15,7 +15,6 @@ export default conjecture({
     "conj:gauge-hecke-realization",
   ],
   cites: [
-    "pdg2024",
   ],
   computation: {
     engine: "mpmath",

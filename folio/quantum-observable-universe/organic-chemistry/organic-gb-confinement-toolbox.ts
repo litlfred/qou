@@ -16,10 +16,10 @@ export default theorem({
   ],
   cites: [
     "temperley-lieb1971",
-    "wenzl1987",
-    "pauling1931",
-    "bent1961",
+    "goodman-delaharpe-jones1989",
+    "pauling1932",
     "baeyer1885",
+    "sachse1890",
     "huckel1931",
     "woodward-hoffmann1969",
     "fukui1952",

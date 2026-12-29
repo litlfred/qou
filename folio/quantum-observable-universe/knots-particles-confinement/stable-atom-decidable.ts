@@ -16,6 +16,6 @@ export default proposition({
     "def:stable-atom",
     "def:hecke-normal-form",
   ],
-  cites: ["bergman1978", "bokut2001"],
+  cites: ["bergman1978", "bokut2001", "kangleeleeoh2002"],
   tags: ["decidability", "stability", "ilp", "atom"],
 });
