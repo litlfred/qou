@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "09a6f6bc76e35fd4a3428fadf0fa959772c083df",
         "evidence": "Independent read-only reviewer (separate subagent, 2026-12-29) compared statement, narrative proof and QOU.StandardModel.StrandGrid.constituents_complete: items 1-6 match the conjuncts; finite checks redone by hand."
+      },
+      {
+        "field_hash": {
+          "md": "3bfcbf249388",
+          "ts": "81c2f05c3996",
+          "lean": "b0420eda2d3b",
+          "lean_statement": "ea69326a75f9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "13295b338de46e4508fbed338ef9acaf793c0f63",
+        "evidence": "Each item matches a conjunct of Axioms.complete. The hypotheses the reviewer found missing on def:standard-model (linearity, crossings preserved) were added there."
       }
     ]
   }

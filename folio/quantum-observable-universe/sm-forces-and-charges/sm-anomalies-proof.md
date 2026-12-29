@@ -9,4 +9,4 @@ $(0,0)$: one state, $0$; $(0,2)$: one, $2y$; $(1,1)$: six, $x + y$; $(2,0)$: thr
 
 *Item 4.* A doublet at $(1,1)$ occurs three times, once for each colour, and at $(3,1)$ once. The sum is $3(x+y) + (3x+y) = 6x + 4y = 2D$.
 
-The common factor is no accident: in each sum the even half of the grid is compared with the odd half, and by [the proof for the charges](#prop:sm-charge) the two differ only by $D$. $\square$
+So all four are multiples of $D$. $\square$
