@@ -1903,6 +1903,7 @@ import MathlibExt.SlicePerturbation
 import MathlibExt.SlotFockTrace
 import MathlibExt.SlotLevelSkewExterior
 import MathlibExt.AskeyWilsonTridiagonal
+import MathlibExt.QRacahJacobiData
 import MathlibExt.SmallCentredSimplex
 import MathlibExt.SmallChainsRetraction
 import MathlibExt.SmallSingularChains
