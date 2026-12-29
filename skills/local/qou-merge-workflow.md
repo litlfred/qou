@@ -201,7 +201,8 @@ ephemeral.
    `<!-- no-project-thread -->` instead. On 2026-12-27, 16 of the 31 newest PRs had
    neither. `scripts/pr-thread-link-check.py <n>` (or `--open`) warns on a PR that
    has neither; the merge steward runs it before handing a PR to merge. It never
-   blocks a merge.
+   blocks a merge. The rule is the `origin` field of the cat-harness change-set
+   contract (requirement `pr-names-origin-thread`, skill `pr-description`).
 
    **For a non-math PR, do NOT ask "want me to open the PR?".**
    Branch + PR creation for process, tooling and docs carries a standing
