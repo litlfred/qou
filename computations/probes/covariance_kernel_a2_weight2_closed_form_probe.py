@@ -26,6 +26,8 @@ PRE-REGISTRATION (committed before any run).
       run, and where it occurs, to see whether it tends to 0 (a proof must then be
       exact at leading order) or stays away from 0.
   Expectation: none. H7 covered only blocks with n <= 60, i.e. x + y small.
+  Harness fix after a 60-range smoke run, before the H8 run: the slack minimum must skip
+  j with f_j = min f, where G_j = min f * Sum w = 0 identically (it reported 0 there).
 """
 import sys
 from fractions import Fraction
@@ -58,7 +60,10 @@ def slack(x, y):
     w, f = wf(x, y)
     assert sum(w) == 0
     worst = None
+    fmin = min(f)
     for j in range(9):
+        if f[j] == fmin:      # t <= min f gives G = fmin * Sum w = 0 identically
+            continue
         G = sum(w[i]*min(f[i], f[j]) for i in range(9))
         r = Fraction(-G, sum(abs(v) for v in w) * max(f))
         if worst is None or r < worst[0]:
@@ -66,19 +71,51 @@ def slack(x, y):
     return worst
 
 
+def core_from_xy(x, y):
+    """3-core with tops X1 = 3, X2 = 3 + x, X3 = 3 + x + y (beta set, 2 beads on runner 0)."""
+    T = [3, 3 + x, 3 + x + y]
+    S = set()
+    for t in T:
+        S |= set(range(t % 3, t + 1, 3))
+    s = sorted(S, reverse=True)
+    N = len(s)
+    return tuple(v for v in (s[i] - (N - 1 - i) for i in range(N)) if v > 0)
+
+
 def check_against_exact(nmax=40):
+    """Closed form vs exact dims/characters, every weight-2 block with n <= nmax.
+    Compares the sorted list of (f, w) after dividing by the block's first entry."""
     from covariance_kernel_a2_block_dominance_probe import blocks
-    from covariance_kernel_a2_ln_ribbon_peeling_probe import core3  # noqa
-    sys.path.insert(0, "/tmp/w2")
-    ok = 0
+    from covariance_kernel_a2_ln_ribbon_peeling_probe import core3
+    want = {}
+    for x in range(1, nmax):
+        for y in range(1, nmax):
+            if x % 3 == 0 or (x - y) % 3:
+                continue
+            k = core_from_xy(x, y)
+            if sum(k) + 6 <= nmax:
+                want[k] = (x, y)
+    checked = 0
     for n in range(6, nmax + 1):
         dims, chi, B = blocks(n)
         for k, lams in B.items():
             if (n - sum(k)) // 3 != 2:
                 continue
-            we = sorted((dims[l], dims[l]*chi[l]) for l in lams)
-            ok += 1
-            yield n, k, we
+            x, y = want[tuple(k)]
+            w, f = wf(x, y)
+            a = sorted((Fraction(f[i], f[0]), Fraction(w[i], f[0] * f[0])) for i in range(9))
+            l0 = lams[0]
+            e = sorted((Fraction(dims[l], 1), Fraction(dims[l] * chi[l], 1)) for l in lams)
+            # normalise both to the member of smallest f, both coordinates
+            sa = (a[0][0], a[-1][1] / e[-1][1] if e[-1][1] else None)
+            ra = [(p[0] / a[0][0], p[1]) for p in a]
+            re = [(p[0] / e[0][0], p[1]) for p in e]
+            cw = [ra[i][1] / re[i][1] for i in range(9) if re[i][1] != 0]
+            assert [p[0] for p in ra] == [p[0] for p in re], (n, k)
+            assert len(set(cw)) == 1 and cw[0] > 0, (n, k)
+            assert all((ra[i][1] == 0) == (re[i][1] == 0) for i in range(9))
+            checked += 1
+    return checked
 
 
 def main(M=2000):
@@ -102,4 +139,5 @@ def main(M=2000):
 
 
 if __name__ == "__main__":
+    print("closed form matches exact data in", check_against_exact(), "weight-2 blocks (n <= 40)")
     main(int(sys.argv[1]) if len(sys.argv) > 1 else 2000)
