@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-conductor-seven-twist-spectrum",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:conductor-seven-twist-spectrum",
+  "kind": "proposition",
+  "title": "The crossing eigenvalues of a conductor-seven braid representation are a scalar times the seventh roots of unity at the quadratic residues, or at the non-residues",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-odd-braid-rep-conductor-seven",
+    "papers/quantum-observable-universe/blocks/prop-integer-spin-rank-three-levels"
+  ],
+  "tags": [
+    "eightfold-way",
+    "braid-group",
+    "conductor",
+    "twist"
+  ],
+  "leanRef": "qou:MathlibExt.BraidThreeDimThree.conductor_seven_spectrum",
+  "text": "conductor-seven-twist-spectrum.md",
+  "provenance": "authored"
+}

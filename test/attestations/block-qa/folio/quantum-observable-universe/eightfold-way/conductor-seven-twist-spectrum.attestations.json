@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/conductor-seven-twist-spectrum",
+    "path": "folio/quantum-observable-universe/eightfold-way/conductor-seven-twist-spectrum"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "564cdacafccd",
+          "ts": "11e29571677d",
+          "lean": "d951ef8602c9",
+          "lean_statement": "468a050a583c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "5ca26a34d831724c434f0a6d4b6a93b1fda943d4",
+        "evidence": "Statement written from conductor_seven_spectrum / _complex (MathlibExt/BraidThreeDimThree/TwistSpectrum.lean). An independent review agent recomputed the char poly, the factorisation s^6+5cs^3+8c^2, the Gauss periods and the eigenvector, and found no math errors; it found 2 errors in the audit (three distinct eigenvalues claimed from irreducibility alone; SO(3)_5 match stated without conjugation and not labelled a reading) and 9 minor wording items (all eigenvalues vs eigenvalues, inverse vs conjugate, crossing eigenvalues vs object twists, uses list); all fixed before this verdict. Lean compiles, axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

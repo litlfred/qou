@@ -215,6 +215,8 @@ export default chapter({
         "primitive-braid-rep-conductor-seven-proof",
         "odd-braid-rep-conductor-seven",
         "odd-braid-rep-conductor-seven-proof",
+        "conductor-seven-twist-spectrum",
+        "conductor-seven-twist-spectrum-proof",
         "integer-spin-rank-three-levels",
         "integer-spin-rank-three-levels-proof",
         "su2-level-four-local-modules",
