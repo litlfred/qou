@@ -8,7 +8,7 @@ priority: normal
 owner: Antigravity
 parent: qou-ahxm
 created_at: 2026-11-21T05:45:00Z
-updated_at: 2026-12-26T01:10:00Z
+updated_at: 2026-12-29T08:20:00Z
 ---
 
 Owner instruction (2026-11-21 04:42 Copenhagen): put things that fail because of a
@@ -125,3 +125,6 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 - Reseed NOT done, and the c8987eabca tree is now stale: by 2026-12-26 main had moved about 17k
   commits, with about 17k changed .lean files under folio/quantum-observable-universe/lean. A seed
   needs a fresh build of the current main.
+
+## 2026-12-29 owner card: "Stop; hand reseed to cache lane"
+- This thread stops. The reseed is handed to the Lean cache lane: build current main (one heavy module at a time, or on a larger machine) and seed cat/folio-assistant-sci/lake-cache/qou-v4-24-0. Use the memory-heavy list above.
