@@ -55,8 +55,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PAPER = ROOT / "folio" / "quantum-observable-universe"
 LEAN_ROOT = PAPER / "lean"
-LOCAL_LIBS = ("QOU", "MathlibExt", "QCalculus", "TwistedFrobeniusHopf", "ToricConicOpt",
-              "CompactQuantumMetrics", "HeckeTemperleyLieb", "BraidKnotOctonion")
+sys.path.insert(0, str(ROOT / "scripts" / "lib"))
+from qou_lean_libs import LOCAL_LIBS  # noqa: E402  (read from the lakefile)
 STD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 LEAN_BLOCK = re.compile(r"lean:\s*\{(.*?)\}", re.S)
 

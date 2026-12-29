@@ -4,4 +4,4 @@ Let $(W, S)$ be a Coxeter system with orders $m(s, t)$ and length $\ell$, and le
 2. If $w = w_{O_1} \cdots w_{O_r}$ is a reduced expression in $W^\iota$, then $\ell(w) = \ell(w_{O_1}) + \cdots + \ell(w_{O_r})$, where $\ell(w_O) = m(s, \iota s)$ for $O = \{s, \iota s\}$. So $\ell$ is a weight function on $W^\iota$.
 3. For $W = S_n$, $n \ge 2$, and $\iota(s_i) = s_{n-i}$, the automorphism is conjugation by the longest element $w_0$, and $W^\iota$ is the centraliser of $w_0$. It is of type $\mathrm{B}_m$ with $m = \lfloor n/2 \rfloor$ ($\mathrm{A}_1$ for $m = 1$). Its simple reflections are $s_i s_{n-i}$ for $1 \le i < m$, of weight $2$, and at the end of the diagram $s_m$, of weight $1$, if $n$ is even, and $s_m s_{m+1} s_m$, of weight $3$, if $n$ is odd.
 
-Items 1 and 2 are known \cite[Sec. 16.2]{lusztig2003}; a proof is included. This is the group on which the [type-B folding conjecture](#conj:type-b-folding-cpt) is stated.
+Items 1 and 2 are known \cite[Sec. 16.2]{lusztig2003}; a proof is included. The fold is a symmetry of the Hecke algebra but [not parity](#prop:type-b-fold-not-parity).

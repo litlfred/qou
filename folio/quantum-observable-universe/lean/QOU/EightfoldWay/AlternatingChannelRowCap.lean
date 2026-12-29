@@ -99,7 +99,7 @@ theorem altChannel_eq_bot_iff (N : ℕ) : altChannel N = ⊥ ↔ N < 3 := by
     exact detWitness_ne_zero hN hmem
   · exact altChannel_eq_bot_of_lt
 
-/-- The fibre supplied by condition (iii) has `N = 2`, so its singlet channel is zero. -/
+/-- The fibre supplied by axiom W2 has `N = 2`, so its singlet channel is zero. -/
 theorem altChannel_two_eq_bot : altChannel 2 = ⊥ :=
   altChannel_eq_bot_of_lt (by norm_num)
 

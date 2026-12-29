@@ -14,8 +14,8 @@ letters, the Garside element `Δ_n` (the positive half twist) satisfies
 
 Only the braid and far-commutation relations are used; the quadratic relation is not.
 On the corpus Iwahori–Hecke algebra `H = IwahoriHecke K q n` (generators `σ_0, …, σ_{n-1}`)
-this gives, for every algebra map `θ` with `θ σ_i = σ_{n-1-i}` (the diagram fold of
-`conj:type-b-folding-cpt`):
+this gives, for every algebra map `θ` with `θ σ_i = σ_{n-1-i}` (the diagram fold;
+that it is not parity is `prop:type-b-fold-not-parity`):
 
   `Δ · x = θ x · Δ`  for every `x ∈ H`               (`halfTwist_mul_eq_fold_mul`),
 
@@ -29,7 +29,6 @@ The same relation is proved on the Hecke tower as `garsideWord_mul_twGen` in
 stated for any braid family with the index bounds carried along.
 
 -- Ref: [garside1969] Garside, "The braid group and other groups", Quart. J. Math. 20 (1969)
--- Ref: [leitner2026] conj:type-b-folding-cpt
 -/
 
 namespace QOU.BraidsAndKnots.HalfTwist
