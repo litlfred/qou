@@ -850,6 +850,21 @@
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (45 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
+  "MathlibExt/ExactChain.lean": {
+   "field-class": 1,
+   "pr": "#21572 (owner card 2026-12-29 19:25Z, this PR only; to be removed by the follow-up)",
+   "reason": "Hand-reviewed 2026-12-29: the chain, its maps, exactness and growth are defined over a commutative ring. The field section counts dimensions: rank and nullity of the maps give the recursion between the sizes. Axioms N0 and N2 are asked at the residue fields of the ring."
+  },
+  "MathlibExt/VolumeFormChain.lean": {
+   "field-class": 1,
+   "pr": "#21572 (owner card 2026-12-29 19:25Z, this PR only; to be removed by the follow-up)",
+   "reason": "Hand-reviewed 2026-12-29: the partials of a form, its ring and its chain are defined over a commutative ring. The field section proves that the chain of the form u x0 x1 + v x1 x0 is exact, by dimensions of kernels and images over a residue field."
+  },
+  "MathlibExt/VolumeFormGrowth.lean": {
+   "field-class": 1,
+   "pr": "#21572 (owner card 2026-12-29 19:25Z, this PR only; to be removed by the follow-up)",
+   "reason": "Hand-reviewed 2026-12-29: every result compares dimensions of subspaces and dual spaces over a residue field (one relation allows at most two letters; the letters are at most the degree)."
+  },
   "MathlibExt/FunctionField/ThakurGammaFinite.lean": {
    "field-class": 2,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
