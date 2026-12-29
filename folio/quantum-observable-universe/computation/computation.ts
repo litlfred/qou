@@ -34,6 +34,8 @@ export default chapter({
         "sigma-power-connector-monodromy-proof",
         "hecke-word-length-functional",
         "hecke-word-length-functional-proof",
+        "ordered-word-trace-factorisation",
+        "ordered-word-trace-factorisation-proof",
       ],
     }),
     section({
