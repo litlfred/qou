@@ -24,6 +24,7 @@
     "derivation",
     "contact-geometry"
   ],
+  "leanRef": "qou:QOU.BraidKnot.SL2Coordinate.contact_every_item",
   "text": "categorical-reeb-derivation-su2.md",
   "provenance": "authored"
 }

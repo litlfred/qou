@@ -23,6 +23,7 @@
     "point",
     "categorical"
   ],
+  "leanRef": "qou:QOU.BraidKnot.SL2Coordinate.identity_every_item",
   "text": "categorical-point-su2.md",
   "provenance": "authored"
 }
