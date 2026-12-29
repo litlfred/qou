@@ -382,7 +382,7 @@
  "def:categorical-mordell-weil": {
   "earliest": "transcription",
   "now": "transcription",
-  "observability": "W2, in the statement about Ad(A)",
+  "observability": "N1, in the statement about Ad(A)",
   "sha": "5cd61a438569"
  },
  "def:categorical-neutron": {
@@ -1431,7 +1431,7 @@
  "def:ns-regular-qou": {
   "earliest": "geometry",
   "now": "geometry",
-  "observability": "W2, as an open hypothesis in the text",
+  "observability": "N1, as an open hypothesis in the text",
   "sha": "fc60101c35cb"
  },
  "def:nuclear-isospin": {
@@ -1693,7 +1693,7 @@
  "def:q-navier-stokes": {
   "earliest": "aether",
   "now": "aether",
-  "observability": "W2, in a closing comment only",
+  "observability": "N1, in a closing comment only",
   "reason": "assumes a whole observable universe; its observability axioms are not used",
   "sha": "9decf0c7f15f",
   "unused": true
@@ -1796,7 +1796,7 @@
  "def:quantum-observable-universe": {
   "earliest": "observability",
   "now": "observability",
-  "observability": "states W2 and N0",
+  "observability": "states N1 and N0",
   "sha": "43dd48106242"
  },
  "def:quantum-planck-constant": {
@@ -1849,7 +1849,7 @@
  "def:quantum-volume": {
   "earliest": "geometry",
   "now": "geometry",
-  "observability": "none; uses W3 (volume form)",
+  "observability": "none; uses W2 (volume form)",
   "sha": "23650fcbf16b"
  },
  "def:quark": {
@@ -2238,7 +2238,7 @@
   "earliest": "strands",
   "now": "transcription",
   "observability": "through rank two, N0",
-  "reason": "the triplet is the carrier of the weak strand V. The split into W+, W- and W3 stays in tau",
+  "reason": "the triplet is the carrier of the weak strand V. The split into W+, W- and W2 stays in tau",
   "sha": "a51a62f0c468"
  },
  "def:wave-step": {
