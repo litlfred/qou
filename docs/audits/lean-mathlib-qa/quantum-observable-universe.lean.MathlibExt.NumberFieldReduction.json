@@ -3,10 +3,10 @@
   "file": "folio/quantum-observable-universe/lean/MathlibExt/NumberFieldReduction.lean",
   "verdicts": {
     "norm_le_of_forall_le": {
-      "hash": "0d1c853c367a",
+      "hash": "e00fee4990b1",
       "reuse": {
         "result": "no",
-        "evidence": "Only the last name component matches Mathlib `lp.norm_le_of_forall_le` (Mathlib/Analysis/Normed/Lp/lpSpace.lean:531); the statements are about different objects. Sampled to measure the mathlib-name signal's precision."
+        "evidence": "Only the last name component matches Mathlib `lp.norm_le_of_forall_le` (Mathlib/Analysis/Normed/Lp/lpSpace.lean:531); the statements are about different objects. Sampled to measure the mathlib-name signal's precision. Re-read 2026-12-29 after the v4.35 port changed the proof: the statement is unchanged."
       },
       "contribute": {
         "result": "no",

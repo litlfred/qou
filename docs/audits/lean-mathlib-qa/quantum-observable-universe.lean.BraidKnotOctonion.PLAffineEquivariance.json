@@ -3,10 +3,10 @@
   "file": "folio/quantum-observable-universe/lean/BraidKnotOctonion/PLAffineEquivariance.lean",
   "verdicts": {
     "Polygon.map_symm_map": {
-      "hash": "c9f9a403695e",
+      "hash": "16f7628b5658",
       "reuse": {
         "result": "no",
-        "evidence": "Only the last name component matches Mathlib `FractionalIdeal.map_symm_map` (Mathlib/RingTheory/FractionalIdeal/Operations.lean:112); the statements are about different objects. Sampled to measure the mathlib-name signal's precision."
+        "evidence": "Only the last name component matches Mathlib `FractionalIdeal.map_symm_map` (Mathlib/RingTheory/FractionalIdeal/Operations.lean:112); the statements are about different objects. Sampled to measure the mathlib-name signal's precision. Re-read 2026-12-29 after the v4.35 port changed the proof: the statement is unchanged."
       },
       "contribute": {
         "result": "no",

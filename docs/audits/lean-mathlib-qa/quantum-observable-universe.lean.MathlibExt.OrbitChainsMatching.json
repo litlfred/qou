@@ -16,10 +16,10 @@
       "reviewed_at": "2026-12-29"
     },
     "Similar.symm": {
-      "hash": "a04b985cda6f",
+      "hash": "0d2a1f3d65db",
       "reuse": {
         "result": "no",
-        "evidence": "Shares only the name with Mathlib `Similar.symm` (Mathlib/Topology/MetricSpace/Similarity.lean:83); the statements differ: local `theorem Similar.symm {s t : Fin m → X} : Similar G s t → Similar G t s`. Borrowed name, no reuse."
+        "evidence": "Shares only the name with Mathlib `Similar.symm` (Mathlib/Topology/MetricSpace/Similarity.lean:83); the statements differ: local `theorem Similar.symm {s t : Fin m → X} : Similar G s t → Similar G t s`. Borrowed name, no reuse. Re-read 2026-12-29 after the v4.35 port changed the proof: the statement is unchanged."
       },
       "contribute": {
         "result": "no",

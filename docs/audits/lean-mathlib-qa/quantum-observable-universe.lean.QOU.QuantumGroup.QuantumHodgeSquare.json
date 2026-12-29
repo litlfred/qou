@@ -3,10 +3,10 @@
   "file": "folio/quantum-observable-universe/lean/QOU/QuantumGroup/QuantumHodgeSquare.lean",
   "verdicts": {
     "inv_add_inv": {
-      "hash": "7d4a49a2f7e0",
+      "hash": "9d3fd01fd8e8",
       "reuse": {
         "result": "no",
-        "evidence": "Shares only the name with Mathlib `inv_add_inv` (Mathlib/Algebra/Field/Basic.lean:148); the statements differ: local `theorem inv_add_inv {I J : Finset (Fin n)} (h : Disjoint I J) : inv I J + inv J I = #I * #J`. Borrowed name, no reuse."
+        "evidence": "Shares only the name with Mathlib `inv_add_inv` (Mathlib/Algebra/Field/Basic.lean:148); the statements differ: local `theorem inv_add_inv {I J : Finset (Fin n)} (h : Disjoint I J) : inv I J + inv J I = #I * #J`. Borrowed name, no reuse. Re-read 2026-12-29 after the v4.35 port changed the proof: the statement is unchanged."
       },
       "contribute": {
         "result": "no",

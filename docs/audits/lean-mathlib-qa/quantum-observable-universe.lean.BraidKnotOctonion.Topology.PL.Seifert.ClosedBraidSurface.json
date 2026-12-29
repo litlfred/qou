@@ -3,10 +3,10 @@
   "file": "folio/quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Seifert/ClosedBraidSurface.lean",
   "verdicts": {
     "Joined.symm": {
-      "hash": "42bd89377f04",
+      "hash": "d286e4cd2aff",
       "reuse": {
         "result": "no",
-        "evidence": "Shares only the name with Mathlib `Joined.symm` (Mathlib/Topology/Connected/PathConnected.lean:69); the statements differ: local `lemma Joined.symm {v : V n m} {i j : Tr n m} (h : D.Joined v i j) : D.Joined v j i`. Borrowed name, no reuse."
+        "evidence": "Shares only the name with Mathlib `Joined.symm` (Mathlib/Topology/Connected/PathConnected.lean:69); the statements differ: local `lemma Joined.symm {v : V n m} {i j : Tr n m} (h : D.Joined v i j) : D.Joined v j i`. Borrowed name, no reuse. Re-read 2026-12-29 after the v4.35 port changed the proof: the statement is unchanged."
       },
       "contribute": {
         "result": "no",

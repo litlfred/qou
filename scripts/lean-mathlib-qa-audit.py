@@ -326,14 +326,36 @@ def freshness(books: dict[str, dict]) -> tuple[dict[tuple[str, str], bool], list
     return fresh, gone
 
 
+SHIM = re.compile(r"^import\s+(MathlibContrib\.\S+)\s*$", re.M)
+
+
+def shim_target(rel: str) -> str:
+    """The MathlibContrib module an import shim re-exports, or '' if the file is not a shim.
+
+    Epic qou-tcvs moved ~2,000 modules into litlfred/mathlib4's MathlibContrib package and left
+    each old path as a one-import shim, so a verdict there now describes code in the fork.
+    """
+    path = ROOT / rel
+    if not path.is_file():
+        return ""
+    raw = path.read_text(encoding="utf-8", errors="replace")
+    m = SHIM.findall(raw)
+    return m[0] if len(m) == 1 and "(import shim)" in raw and not PB.theorems(raw) else ""
+
+
 def check() -> int:
     books = read_ledger()
     bad = [f"{f}::{n}: {p}" for f, b in books.items() for n, v in b["verdicts"].items()
            for p in problems({"file": f, "theorem": n, **v})]
     fresh, gone = freshness(books)
+    moved = {f: shim_target(f) for f in books}
+    gone = [g for g in gone if not moved[g.split("::")[0]]]
     count, open_items = collections.Counter(), []
     for f, b in books.items():
         for n, v in b["verdicts"].items():
+            if moved[f]:
+                count["moved"] += 1
+                continue
             if not fresh[(f, n)]:
                 count["stale"] += 1
                 continue
@@ -342,7 +364,9 @@ def check() -> int:
                 count[f"{ax} {r}"] += 1
                 if r == "yes":
                     open_items.append(f"OPEN {ax:10} {f}::{n}  {v[ax].get('route', '')}  {v.get('followup', 'no follow-up yet')}")
-    print("\n".join([f"BAD  {b}" for b in bad] + [f"GONE {g}" for g in sorted(gone)] + sorted(open_items)))
+    print("\n".join([f"BAD  {b}" for b in bad] + [f"GONE {g}" for g in sorted(gone)]
+                    + [f"MOVED {f} -> {t} (litlfred/mathlib4; re-audit there)" for f, t in sorted(moved.items()) if t]
+                    + sorted(open_items)))
     print(f"lean-mathlib-qa-audit: {sum(len(b['verdicts']) for b in books.values())} theorems audited; "
           f"{len(open_items)} open proposals; "
           + (", ".join(f"{k} {n}" for k, n in sorted(count.items())) or "none") + f"; {len(bad)} malformed")

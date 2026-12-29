@@ -1,6 +1,6 @@
 {
  "$schema": "lean-mathlib-qa-witness/v1",
- "generated_at": "2026-12-29T18:13:40Z",
+ "generated_at": "2026-12-29T18:19:24Z",
  "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
  "reuse_index": "present",
  "files": {
