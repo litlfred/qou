@@ -185,6 +185,22 @@
         },
         "reviewed_tree": "fde85ef29f2ade197e5fb99bc4051c5f9f900763",
         "evidence": "The three items are unchanged and match transcription_fibre_rank_two_statement. Only the remark, marked as not part of the statement, changed: every rank n >= 3 is exists_fibre_three_le and the bound n <= |delta| for a unitary functor is card_sq_le_normSq_loop."
+      },
+      {
+        "field_hash": {
+          "md": "e1bfaabaf3ce",
+          "ts": "b9018f6f2539",
+          "lean": "4f0a7177181e",
+          "lean_statement": "2dafdd2e091e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "9fc9fd337b1e3c1c89fce2e51a77486be84f67a8",
+        "evidence": "Re-checked 2026-12-29 by the agent that made the edit, by diff against the text of the last pass: the only change is the name 'condition 3(b)' to 'axiom N0' in a gloss on hypothesis w = tau(eta). Mathematical statement, narrative proof and Lean are unchanged, so the last verdict carries over. Not an independent re-review."
       }
     ]
   }

@@ -211,6 +211,22 @@
         },
         "reviewed_tree": "10d0ff2093aeb2fe503177e87ade0b2a1369d6b4",
         "notes": "Independent reading of the statement, proof, notes and intro against exists_qouModel in QOU/Core/GroupAlgebraObservableUniverse.lean. First pass asked for the non-zero adjoint object, the perfect pairing and its coevaluation, a corrected non-uniqueness paragraph and an author note on universe-with-given-loop-value; second pass: no faults remain."
+      },
+      {
+        "field_hash": {
+          "md": "99f44de934c2",
+          "ts": "66e4bc6b8a31",
+          "lean": "5a1f74758882",
+          "lean_statement": "862c1dfe94c7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "9fc9fd337b1e3c1c89fce2e51a77486be84f67a8",
+        "evidence": "Re-checked 2026-12-29 by the agent that made the edit, by diff against the text of the last pass. Not an independent re-review. The only change is the name of a cited axiom of def:quantum-observable-universe. (axiom 3 is now the measurability condition, in a remark marked as not part of the statement). Mathematical statement, narrative proof and Lean theorem are unchanged, so the last verdict carries over."
       }
     ],
     "voice-branch-jargon": [
