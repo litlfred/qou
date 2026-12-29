@@ -128,8 +128,8 @@ theorem specht_recognition_every_item :
   · intro K _ hK V _ _
     refine ⟨exists_form_eq_one_iff hK, fun μ => ?_⟩
     haveI : Module.Finite K (SpechtSubmodule (k := K) μ) :=
-      Module.Finite.of_basis SpechtCharFreeStandardBasis.standardBasis_charFree
-    exact exists_surjective_iff hK
+      Module.Finite.of_basis (SpechtCharFreeStandardBasis.standardBasis_charFree (k := K) (μ := μ))
+    exact exists_surjective_iff hK (W := SpechtSubmodule (k := K) μ)
   · obtain ⟨e, -, he⟩ := exists_dual_equiv R nOf_hook
     exact ⟨e, he⟩
   · exact hrec ℤ fun r hr => by omega
