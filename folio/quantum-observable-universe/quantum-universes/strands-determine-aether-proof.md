@@ -1,0 +1,37 @@
+Two maps out of $A$ are equal as soon as they agree on every strand. So each item is a computation with strands $X$ and $Y$, and the only tools are naturality and the crossing. The interesting item is the last one: naturality lets the two strands change places, and the aether seen on one of them then goes once around the other. One turn of time undoes that.
+
+**Reading maps on strands.** Take $B = \mathbf{1}$ in the definition of a universal frame. Natural families $X \to D \otimes X$ are the same as maps $g \colon A \to D$, through $(g \otimes \mathrm{id}_X) \circ \delta_X$. In particular $g = g'$ if $(g \otimes \mathrm{id}_X) \circ \delta_X = (g' \otimes \mathrm{id}_X) \circ \delta_X$ for all $X$.
+
+*Item 1.* The family $\delta'$ is natural, so it is given by one map $i \colon A \to A'$, and $\delta$ by one map $j \colon A' \to A$. The composite $j \circ i$ gives the family $\delta$, as does $\mathrm{id}_A$. So $j \circ i = \mathrm{id}_A$, and in the same way $i \circ j = \mathrm{id}_{A'}$.
+
+*Item 2.* The families $(\mathrm{id}_A \otimes \delta_X) \circ \delta_X$ and $\mathrm{id}_X$ are natural, and $\Delta$ and $\varepsilon$ are their maps. Both sides of the coassociative law, read on $X$, are the triple look $X \to A \otimes A \otimes A \otimes X$. Both counit laws, read on $X$, are $\delta_X$. So the laws hold.
+
+*Item 3.* Fix $X$. The family $\delta_{X \otimes Y}$ is natural in $Y$, so by universality with $B = X$ it comes from one map $k_X \colon X \otimes A \to A \otimes X$. These maps are natural in $X$, again because a map is known from its strands. Put the crossing $\beta_{X,A}^{-1}$ in front of $k_X$. The result $A \otimes X \to A \otimes X$ is natural in $X$, so by universality with $B = A$ it comes from one map $A \otimes A \to A$. That map, composed with $\beta_{A,A}$, is $\mu$, and each step was forced. The unit is the map $\delta_{\mathbf{1}} \colon \mathbf{1} \to A \otimes \mathbf{1} = A$.
+
+*Item 4.* Let $T$ be a time operator and $M_{A,X} = \beta_{X,A} \circ \beta_{A,X}$. Naturality of $T$ on the map $\delta_X$ says $T_{A \otimes X} \circ \delta_X = \delta_X \circ T_X$. By the rule for a pair the left side is $M_{A,X} \circ (T_A \otimes T_X) \circ \delta_X$, and naturality of $\delta$ on the map $T_X$ says $\delta_X \circ T_X = (\mathrm{id}_A \otimes T_X) \circ \delta_X$. Cancel $T_X$, which commutes with the rest:
+$$
+  (T_A^{-1} \otimes \mathrm{id}_X) \circ \delta_X \;=\; M_{A,X} \circ \delta_X .
+$$
+The right side does not mention $T$. So $T_A^{-1}$, and with it $T_A$, is fixed by the braiding: one turn of the aether's time undoes one full circle of the aether around the strand it came from.
+
+*Item 5.* Naturality of $\delta$ on the map $c^f_X$ gives $\delta_X \circ c^f_X = (\mathrm{id}_A \otimes c^f_X) \circ \delta_X$, and by item 2 this is $(g \otimes \mathrm{id}_X) \circ \delta_X$ for $g = (\mathrm{id}_A \otimes f) \circ \Delta$. On the other side $\eta \otimes c^f_X$ is the family of $\eta \circ f$. The families agree for all $X$ exactly when the maps do.
+
+*Item 6.* Look at a pair $X \otimes Y$ and evaluate with $f$. Write $a$ for the aether seen on $X$ and $b$ for the aether seen on $Y$. By item 3,
+$$
+  c^f_{X \otimes Y} \;=\; f(ab), \qquad \text{where } b \text{ has crossed the strand } X \text{ by } \beta_{X,A}. \tag{1}
+$$
+Now exchange the strands. Naturality of $c^f$ on the crossing $\beta_{X,Y}$ says $c^f_{X \otimes Y} = \beta_{X,Y}^{-1} \circ c^f_{Y \otimes X} \circ \beta_{X,Y}$. Apply (1) to $Y \otimes X$ and pull the crossing of the strands through:
+$$
+  c^f_{X \otimes Y} \;=\; f(ba), \qquad \text{where } b \text{ has crossed the strand } X \text{ by } \beta_{A,X}^{-1}. \tag{2}
+$$
+In (1) and (2) the aether $b$ passes $X$ on different sides. The two ways differ by the full circle $M_{A,X}$ of $b$ around $X$. To see what the circle does, consider the action $\mathrm{act}_X \colon A \otimes X \to X$ that takes $b$ and the strand $X$ to $f(ba)$, with $a$ seen on $X$. It is natural in $X$, so it commutes with $T_X$. By naturality of $T$ on the map $\mathrm{act}_X$, together with the rule for a pair, $T_X \circ \mathrm{act}_X = \mathrm{act}_X \circ M_{A,X} \circ (T_A \otimes T_X)$. Cancelling $T_X$ gives
+$$
+  \mathrm{act}_X \circ M_{A,X} \circ (T_A \otimes \mathrm{id}_X) \;=\; \mathrm{act}_X . \tag{3}
+$$
+So the circle of $b$ around $X$, followed by the action, is one turn back in the time of $b$. Comparing (1) and (2) with (3), and using that a map $A \otimes A \to \mathbf{1}$ is known from its values on all pairs of strands (item 3 with $D = \mathbf{1}$), we get
+$$
+  f \circ \mu \circ \beta_{A,A} \circ (\mathrm{id}_A \otimes T_A) \;=\; f \circ \mu .
+$$
+This much holds for every time operator. Finally $f \circ \mu \circ \beta_{A,A}$ is itself a pairing $A \otimes A \to \mathbf{1}$, so by hypothesis $T$ may be moved to the other factor, which is the claim.
+
+*The last paragraph.* Items 2 and 3 say that $\delta$ is a coassociative, counital, natural coaction of $A$. Item 6 with $f = \int$ is the first time condition, and the second, $\int (Ta)\, b = \int a\, (Tb)$, is the hypothesis on $T$ for the pairing $\int \circ\, \mu$. $\square$
