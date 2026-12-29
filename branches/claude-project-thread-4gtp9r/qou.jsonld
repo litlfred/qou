@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/fb75c1696c5b2635841fc1d5bb4f2ecca7d06a44",
-  "sourceCommitSha": "fb75c1696c5b2635841fc1d5bb4f2ecca7d06a44",
-  "sourceTree": "9c5ab3c3ef452ce02c131a44bfbf9411247d48bf",
-  "sourceCommitAt": "2026-12-28T22:29:25Z",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/e2441b845437c5390907ba267d62237b7bab3aac",
+  "sourceCommitSha": "e2441b845437c5390907ba267d62237b7bab3aac",
+  "sourceTree": "2c1fa763d6dc02b2528640f79df073db5599052d",
+  "sourceCommitAt": "2026-12-28T23:46:56Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -70809,8 +70809,8 @@
   ],
   "staging": {
     "branch": "claude/project-thread-4gtp9r",
-    "sha": "fb75c1696c5b2635841fc1d5bb4f2ecca7d06a44",
+    "sha": "e2441b845437c5390907ba267d62237b7bab3aac",
     "pr": "claude/project-thread-4gtp9r",
-    "run": "52399755525"
+    "run": "52411538663"
   }
 }
