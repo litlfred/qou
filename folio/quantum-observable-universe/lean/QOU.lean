@@ -1489,6 +1489,7 @@ import MathlibExt.HadamardRecurrence
 import MathlibExt.HalfOpenSimplexCount
 import MathlibExt.HbarQCanonical
 import MathlibExt.HermitianPart
+import MathlibExt.HiddenCharge
 import MathlibExt.HiggsZOrdering
 import MathlibExt.HigherKGroup
 import MathlibExt.HochschildChainComplexAndHKR
