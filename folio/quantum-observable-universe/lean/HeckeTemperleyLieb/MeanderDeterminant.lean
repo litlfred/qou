@@ -53,7 +53,7 @@ theorem meanderOp_apply {R : Type*} [CommRing R] (δ : R) (N : ℕ) (v : TLDiagr
 theorem toMatrix_rowOp {S ι : Type*} [CommRing S] [Fintype ι] [DecidableEq ι] (y : ι → ι → S) (i j : ι) :
     LinearMap.toMatrix' (rowOp y) i j = y i j := by
   rw [LinearMap.toMatrix'_apply, rowOp_apply]
-  simp
+  rw [Fintype.sum_eq_single j fun k hk => by rw [Pi.single_eq_of_ne hk, mul_zero], Pi.single_eq_same, mul_one]
 
 /-- The determinant commutes with a change of the ring. -/
 theorem det_rowOp_map {R L ι : Type*} [CommRing R] [CommRing L] [Fintype ι] (φ : R →+* L) (x : ι → ι → R) :
