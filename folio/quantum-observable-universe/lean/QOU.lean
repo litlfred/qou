@@ -16882,6 +16882,7 @@ import QOU.Transcendental.StandardModel.QCDTwoLoopExactIntegralReal
 import QOU.Transcendental.StandardModel.QCDTwoLoopExactIntegralReal.BranchUnique
 import QOU.Transcendental.StandardModel.QuaternionicElectroweakReal
 import QOU.Transcendental.StandardModel.QuaternionicSpectralResolventsReal
+import QOU.Transcendental.StandardModel.SpinorLoopCeiling
 import QOU.Transcendental.StandardModel.StrongCPWritheCancellationAndStringTension
 import QOU.Transcendental.StandardModel.Su3Su2U1Z6ComplexGroupIso
 import QOU.Transcendental.StandardModel.WeinbergAngleRgRunningReal
