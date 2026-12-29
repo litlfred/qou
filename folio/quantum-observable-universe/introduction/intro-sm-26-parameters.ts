@@ -73,6 +73,8 @@ export default table({
     "thm:bring-a4-seesaw-pmns-weinberg-lock",
     "ident:bring-a4-seesaw-pmns-weinberg-lock",
     "thm:weinberg-dim5-rg-and-chiral-ckm-alpha",
+    "prop:kaplan-manohar-ellipse-chain",
+    "prop:skew-cayley-ckm-cleared-unitarity",
     "prose:intro-sm-completeness-synopsis",
     "prop:qou-flat-d4-operator-exhaustion",
     "prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27",
