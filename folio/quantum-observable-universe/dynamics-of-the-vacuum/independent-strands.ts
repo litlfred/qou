@@ -5,7 +5,7 @@ export default definition({
   title: "Independent strands",
   defines: ["independent-strands"],
   tags: ["sector", "duals", "pre-transcription"],
-  cites: ["muger2003", "dgno2010"],
+  cites: ["mueger2003", "dgno2010"],
   lean: { ref: "qou:MathlibExt.StrandsSplit.Separated", validation: "leanok" },
   uses: ["def:strand-sector"],
   authorNotes: [
