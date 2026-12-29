@@ -43,10 +43,10 @@
    "type": "git",
    "subDir": "MathlibContrib",
    "scope": "",
-   "rev": "4bec40939d7c2d90b02899c3929479302250f50c",
+   "rev": "4e9b24a308e5f1190168ce195e7935d87c63f204",
    "name": "mathlibContrib",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "4bec40939d7c2d90b02899c3929479302250f50c",
+   "inputRev": "4e9b24a308e5f1190168ce195e7935d87c63f204",
    "inherited": true,
    "configFile": "lakefile.toml"
   },
