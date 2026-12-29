@@ -1,8 +1,8 @@
 {
   "engine": "flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-29T18:11:19.240875+00:00",
-  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
+  "computedAt": "2026-12-29T18:44:08.397984+00:00",
+  "commitSha": "3ff335b396a7fbabe795f72930c1b6a1b7b4a770",
   "assertions": [
     {
       "name": "sympy_stage_t2_zero_defects",
@@ -98,15 +98,15 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "source": "F6 custodial doublet vs triplet proton-lifetime ratio (839.8x)"
+      "source": "F6 custodial doublet vs triplet proton-lifetime ratio (856.6x at PDG 2024; 839.8x at the superseded 0.23122)"
     },
     {
-      "name": "f6_1110_matches_f4_lambda_inst_3L_within_0p01_dex",
-      "computed": "0",
+      "name": "f6_1110_vs_f4_lambda_inst_3L_0p01_dex_fails_at_pdg2024_scope_a_negative",
+      "computed": "1",
       "expected": "1",
-      "passed": false,
+      "passed": true,
       "tolerance": "0",
-      "source": "Cross-sector F6 (1,1,1,0) M_R vs F4 3L Higgs instability scale (0.00657 dex)"
+      "source": "Scope-(a) negative: |log10 M_R(1110) - log10 Lambda_inst^3L| < 0.01 dex held only at the superseded sin^2 theta_W = 0.23122 (0.000362 dex); at PDG 2024 it is 0.0126891989135 dex (threshold not retuned)"
     },
     {
       "name": "f6_1110_clears_davidson_ibarra_floor_by_gt_40x",
@@ -114,15 +114,15 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "source": "Davidson-Ibarra (2002) thermal leptogenesis floor M_R(1110)/1e9 GeV = 46.3x"
+      "source": "Davidson-Ibarra (2002) thermal leptogenesis floor: M_R(1110)/1e9 GeV = 44.9263728228x at PDG 2024 (46.2x at the superseded 0.23122)"
     }
   ],
-  "allPassed": false,
+  "allPassed": true,
   "durationMs": 12,
   "computation": "f2-f6-bring-ceiling-and-doublet-seesaw",
   "scriptFile": "f2_f6_bring_ceiling_and_doublet_seesaw_probe.py",
-  "scriptHash": "e817969e649f",
-  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
+  "scriptHash": "0123db53c084",
+  "scriptCommitSha": "840f7c6da953f94945605404474d6fd221c26915",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,
@@ -143,7 +143,7 @@
     ],
     "reproduce": "python3 -u computations/standard_model/f2_f6_bring_ceiling_and_doublet_seesaw_probe.py"
   },
-  "description": "Certified 85-dps dual FLINT (400-bit) + mpmath (115-dps) algebraic selection analysis of open free factors F2 ((k_4C, k_R) = (7, 14) via N70 Bring contraction-disk ceiling D_14 > 0 > D_16 + F19 evenness) and F6 (discrete seesaw-breaking bit (1,1,1,0) vs (1,1,0,1) via N46 fundamental rank-2 minimality and exact coupling-independent cleared RG shift dominance 17T, 56T, 73T giving 839.8x longer proton lifetime and 0.0065 dex F4 stability alignment; selected = 'none', fitted_parameters = 0).",
+  "description": "Certified 85-dps dual FLINT (400-bit) + mpmath (115-dps) algebraic selection analysis of open free factors F2 ((k_4C, k_R) = (7, 14) via N70 Bring contraction-disk ceiling D_14 > 0 > D_16 + F19 evenness) and F6 (discrete seesaw-breaking bit (1,1,1,0) vs (1,1,0,1) via N46 fundamental rank-2 minimality and exact coupling-independent cleared RG shift dominance 17T, 56T, 73T giving 856.6x longer proton lifetime at PDG 2024; the F4 stability alignment held to 0.00036 dex only at the superseded sin^2 theta_W = 0.23122 and is 0.0127 dex at PDG 2024, a scope-(a) negative against the 0.01-dex check; selected = 'none', fitted_parameters = 0).",
   "data": {
     "metadata": {
       "q0Anchor": "proton",
@@ -152,7 +152,7 @@
       "work_dps": 115,
       "output_dps": 85,
       "flint_prec_bits": 400,
-      "elapsed_ms": 180,
+      "elapsed_ms": 165,
       "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/F2F6BringCeilingAndDoubletSeesaw.lean"
     },
     "sympy_stage_t2_verification": {
@@ -205,7 +205,7 @@
           "clears_planck_0p120_eV": false,
           "clears_desi_0p072_eV": false,
           "dex_vs_MR_1110": "-3.61787953112",
-          "dex_vs_Lambda_inst_3L_cks": "-3.63056869395",
+          "dex_vs_Lambda_inst_3L_cks": "-3.63056873003",
           "passes_ALL_n70_e871_cosmo_simultaneously": false
         },
         {
@@ -226,7 +226,7 @@
           "clears_planck_0p120_eV": false,
           "clears_desi_0p072_eV": false,
           "dex_vs_MR_1110": "-2.3490518628",
-          "dex_vs_Lambda_inst_3L_cks": "-2.36174102563",
+          "dex_vs_Lambda_inst_3L_cks": "-2.36174106171",
           "passes_ALL_n70_e871_cosmo_simultaneously": false
         },
         {
@@ -247,7 +247,7 @@
           "clears_planck_0p120_eV": false,
           "clears_desi_0p072_eV": false,
           "dex_vs_MR_1110": "-1.08022419448",
-          "dex_vs_Lambda_inst_3L_cks": "-1.09291335731",
+          "dex_vs_Lambda_inst_3L_cks": "-1.09291339339",
           "passes_ALL_n70_e871_cosmo_simultaneously": false
         },
         {
@@ -268,7 +268,7 @@
           "clears_planck_0p120_eV": true,
           "clears_desi_0p072_eV": true,
           "dex_vs_MR_1110": "0.188603473839",
-          "dex_vs_Lambda_inst_3L_cks": "0.175914311005",
+          "dex_vs_Lambda_inst_3L_cks": "0.175914274925",
           "passes_ALL_n70_e871_cosmo_simultaneously": true
         },
         {
@@ -289,7 +289,7 @@
           "clears_planck_0p120_eV": true,
           "clears_desi_0p072_eV": true,
           "dex_vs_MR_1110": "1.45743114216",
-          "dex_vs_Lambda_inst_3L_cks": "1.44474197932",
+          "dex_vs_Lambda_inst_3L_cks": "1.44474194324",
           "passes_ALL_n70_e871_cosmo_simultaneously": false
         },
         {
@@ -310,7 +310,7 @@
           "clears_planck_0p120_eV": true,
           "clears_desi_0p072_eV": true,
           "dex_vs_MR_1110": "2.72625881048",
-          "dex_vs_Lambda_inst_3L_cks": "2.71356964764",
+          "dex_vs_Lambda_inst_3L_cks": "2.71356961156",
           "passes_ALL_n70_e871_cosmo_simultaneously": false
         }
       ]
@@ -345,8 +345,8 @@
           "in_hyperK_discovery_window": false,
           "davidson_ibarra_headroom_MR_over_1e9": "47.1751374172",
           "davidson_ibarra_eps_max_12dps": "2.29892273667e-6",
-          "abs_dex_vs_Lambda_inst_3L_cks": "0.00852265427536",
-          "abs_dex_vs_Lambda_inst_3L_up": "0.118891100548"
+          "abs_dex_vs_Lambda_inst_3L_cks": "0.00852261819528",
+          "abs_dex_vs_Lambda_inst_3L_up": "0.11889113832"
         },
         "custodial_1110_fundamental_doublet": {
           "description": "Fundamental N46 rank-2 doublet chi_R in (1,1,2)_{+1}",
@@ -370,8 +370,8 @@
           "in_hyperK_discovery_window": false,
           "davidson_ibarra_headroom_MR_over_1e9": "44.9263728228",
           "davidson_ibarra_eps_max_12dps": "2.189336706e-6",
-          "abs_dex_vs_Lambda_inst_3L_cks": "0.0126891628334",
-          "abs_dex_vs_Lambda_inst_3L_up": "0.140102917657"
+          "abs_dex_vs_Lambda_inst_3L_cks": "0.0126891989135",
+          "abs_dex_vs_Lambda_inst_3L_up": "0.140102955429"
         },
         "custodial_1101_adjoint_triplet": {
           "description": "Adjoint spin-1 triplet Delta_R in (1,1,3)_{+2}",
@@ -395,8 +395,8 @@
           "in_hyperK_discovery_window": true,
           "davidson_ibarra_headroom_MR_over_1e9": "12.5012593714",
           "davidson_ibarra_eps_max_12dps": "6.09207115853e-7",
-          "abs_dex_vs_Lambda_inst_3L_cks": "0.568236753778",
-          "abs_dex_vs_Lambda_inst_3L_up": "0.695650508602"
+          "abs_dex_vs_Lambda_inst_3L_cks": "0.568236789858",
+          "abs_dex_vs_Lambda_inst_3L_up": "0.695650546373"
         },
         "custodial_1111_redundant_doublet_triplet": {
           "description": "Non-minimal chi_R + Delta_R (N_chi + N_Delta = 2)",
@@ -420,8 +420,8 @@
           "in_hyperK_discovery_window": false,
           "davidson_ibarra_headroom_MR_over_1e9": "12.5012593714",
           "davidson_ibarra_eps_max_12dps": "6.09207115853e-7",
-          "abs_dex_vs_Lambda_inst_3L_cks": "0.568236753778",
-          "abs_dex_vs_Lambda_inst_3L_up": "0.695650508602"
+          "abs_dex_vs_Lambda_inst_3L_cks": "0.568236789858",
+          "abs_dex_vs_Lambda_inst_3L_up": "0.695650546373"
         },
         "typeB_2101_two_higgs_triplet": {
           "description": "Two-Higgs doublet + triplet Delta_R (N_H = 2)",
@@ -445,8 +445,8 @@
           "in_hyperK_discovery_window": false,
           "davidson_ibarra_headroom_MR_over_1e9": "31.9033212132",
           "davidson_ibarra_eps_max_12dps": "1.55470178844e-6",
-          "abs_dex_vs_Lambda_inst_3L_cks": "0.161354623106",
-          "abs_dex_vs_Lambda_inst_3L_up": "0.288768377929"
+          "abs_dex_vs_Lambda_inst_3L_cks": "0.161354659186",
+          "abs_dex_vs_Lambda_inst_3L_up": "0.288768415701"
         }
       }
     },
@@ -461,10 +461,21 @@
       "f2_honest_conditional_premise": "Pure-algebraic derivation of (7, 14) without invoking E871/Planck rests on F2BringEvenCeilingMaximalPremise: (a) identifying the seesaw Sweedler step count k_R with the N70 Bring resolvent index n so D_{k_R} > 0 applies, and (b) terminating the seesaw tower at the maximal pole-safe even rung (k_4C = 7 rather than an interior rung k_4C <= 6). Under Owner Ruling adopting that N70+F19 bridge, F2 merges into N70 + F19.",
       "f6_unconditionally_proved": [
         "Among minimal SU(2)_R x U(1)_{B-L}-breaking cells (N_H = N_Phi = 1, N_chi + N_Delta = 1), (1,1,1,0) (fundamental N46 rank-2 doublet chi_R) strictly dominates (1,1,0,1) (adjoint spin-1 triplet Delta_R) on every representation invariant: dim 2 < 3, dim_q [2]_q < [3]_q, 4 C_2: 3 < 8, 2 T: 1 < 4, |Q_{B-L}|: 1 < 2, tri-det 17130 < 17640, det-gap 570 > 330.",
-        "Over EVERY ordered commutative ring with minimal-SM unification deficit T = -T_SM1 > 0 (N_g-invariant!), exact cleared shifts 10072440*dt_UV = 17 T, 179865*dt_IR = T, 10072440*dt_tot = 73 T, and 47964*du_U = 73 T prove unconditionally that (1,1,1,0) ALWAYS gives strictly higher M_R, higher M_U, larger alpha_U^-1, and longer proton lifetime tau_p (839.8x longer at PDG couplings: 1.03-1.68e38 yr vs 1.23-2.00e35 yr), while matching F4's Lambda_inst^3L to 0.0065 dex and clearing Davidson-Ibarra by 46.3x."
+        "Over EVERY ordered commutative ring with minimal-SM unification deficit T = -T_SM1 > 0 (N_g-invariant!), exact cleared shifts 10072440*dt_UV = 17 T, 179865*dt_IR = T, 10072440*dt_tot = 73 T, and 47964*du_U = 73 T prove unconditionally that (1,1,1,0) ALWAYS gives strictly higher M_R, higher M_U, larger alpha_U^-1, and longer proton lifetime tau_p (856.6x longer at PDG 2024 couplings: 1.07-1.74e38 yr vs 1.25-2.04e35 yr), while clearing Davidson-Ibarra by 44.9x at PDG 2024. Its match to F4's Lambda_inst^3L held to 0.00036 dex only at the superseded sin^2 theta_W = 0.23122; at PDG 2024 it is 0.0127 dex, outside the 0.01-dex check (scope-(a) negative, owner ruling 2026-12-29)."
       ],
       "f6_honest_residual_caveats": "Brutal honesty: (1) in EFT, Delta_R in (1,1,0,1) generates M_R via a renormalizable dim-4 Yukawa y_Delta Delta_R nu_R nu_R and is NOT excluded by Super-K 2020 (it sits right in Hyper-Kamiokande's discovery window at 1.23-2.00e35 yr!), whereas chi_R in (1,1,1,0) requires a dim-5 operator (chi_R^2 nu_R^2)/Lambda or sterile singlet; (2) the unified inverse coupling alpha_U^-1 = u_U (45.726 for (1,1,1,0) vs 43.874 for (1,1,0,1)) is solved from low-energy couplings rather than derived from a standalone QOU UV-coupling theorem. Therefore F6MinimalFundamentalBreakingPremise stays explicit with zero global Lean instances, and Hyper-Kamiokande directly tests (1,1,0,1) vs (1,1,1,0)."
     },
+    "scope_a_negatives_pdg2024": [
+      {
+        "check": "f6_1110_matches_f4_lambda_inst_3L_within_0p01_dex",
+        "measured_dex": "0.0126891989135",
+        "threshold": "< 0.01 dex",
+        "held_at_superseded_input": "sin2_theta_W = 0.23122: 0.000362 dex",
+        "holds_at_pdg2024": false,
+        "verdict": "fails at PDG 2024 (held only at superseded 0.23122)",
+        "ruling": "owner 2026-12-29, keep PDG 2024 and record as scope-(a) negative; threshold not retuned"
+      }
+    ],
     "comparison_boundary_experimental": {
       "role": "experimental_comparison_target_only",
       "note": "Authoritative experimental bounds and published reference couplings/matrix elements isolated strictly for post-derivation comparison against zero-fit QOU predictions.",
