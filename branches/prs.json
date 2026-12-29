@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T23:48:13Z",
- "generatedBy": "preview-index.yml run 52639570983",
+ "generatedAt": "2026-12-29T23:56:23Z",
+ "generatedBy": "preview-index.yml run 52640959790",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,13 +110,43 @@
  },
  "prs": [
   {
+   "number": 21652,
+   "title": "Probe: no feasible set where q\u00b2+1 is a test (adelic least action)",
+   "stage": "ready",
+   "labels": [],
+   "head": "08bab9782c1ed8646e6fc25d763c17d61ca078c6",
+   "branch": "claude/project-thread-nq2nnn",
+   "updatedAt": "2026-12-29T23:55:41Z",
+   "createdAt": "2026-12-29T23:55:35Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJy1wdPaZygJSSxcwHd"
+   }
+  },
+  {
+   "number": 21651,
+   "title": "One spin 1/2 strand near zero mass: vacuum energy within C t of one loop",
+   "stage": "draft",
+   "labels": [],
+   "head": "dafc49d237d8342edb4afe899bf803544f4cfc70",
+   "branch": "claude/fine-structure-spin-half-near-one-loop-2026-12-29",
+   "updatedAt": "2026-12-29T23:54:43Z",
+   "createdAt": "2026-12-29T23:54:42Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9g5EQ79ercrzuSuHihRkFi"
+   }
+  },
+  {
    "number": 21632,
    "title": "Target 5 step 8: strand recoil mode and anisotropic site spread (preregistered)",
    "stage": "ready",
    "labels": [],
-   "head": "18a588f4e44c182729cd5e9de105035690f52c07",
+   "head": "f9cdc5714fb94139aceb77753368b4838b9486ba",
    "branch": "claude/project-thread-7376v6",
-   "updatedAt": "2026-12-29T23:45:30Z",
+   "updatedAt": "2026-12-29T23:49:28Z",
    "createdAt": "2026-12-29T22:41:34Z",
    "author": "litlfred",
    "thread": {
