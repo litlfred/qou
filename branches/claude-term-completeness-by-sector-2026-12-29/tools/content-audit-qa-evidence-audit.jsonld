@@ -363,9 +363,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/term-completeness-by-sector-2026-12-29",
-    "sha": "0c24611e6b928dd397547ab9a8b644c75fdccfb1",
+    "sha": "9ad8a34be298feaaf04cacf4eaec50655b7c7b8b",
     "pr": "claude/term-completeness-by-sector-2026-12-29",
-    "run": "52497328857"
+    "run": "52498468161"
   },
   "@graph": [
     {

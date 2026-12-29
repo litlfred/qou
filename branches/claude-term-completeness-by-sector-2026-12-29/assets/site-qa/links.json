@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 19779,
+ "pages": 19774,
  "unresolved": [
   {
    "page": "ar/fothleitner2003-quaternionic-flags/index.html",
@@ -81,30 +81,6 @@
   {
    "page": "en/beans/index.html",
    "href": "index.json"
-  },
-  {
-   "page": "en/beans/qou-gt6r/index.html",
-   "href": "../assets/bean-page.css"
-  },
-  {
-   "page": "en/beans/qou-gt6r/index.html",
-   "href": "../assets/bean-page.js"
-  },
-  {
-   "page": "en/beans/qou-gt6r/index.html",
-   "href": "../qou-ncxf/"
-  },
-  {
-   "page": "en/beans/qou-gt6r/index.html",
-   "href": "../qou-ncxf/"
-  },
-  {
-   "page": "en/beans/qou-gt6r/index.html",
-   "href": "../qou-ncxf/"
-  },
-  {
-   "page": "en/beans/qou-gt6r/index.html",
-   "href": "../qou-ncxf/"
   },
   {
    "page": "en/cat-harness-tools/folio-document-footnotes/v1/index.html",
@@ -19713,10 +19689,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/nuclear-interactions/two-weight-pair-sum-casimir.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/nuclear-interactions/type-b-folding-cpt.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -40764,10 +40736,6 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/nuclear-interactions/type-b-folding-cpt.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/nuclear-interactions/type-b-higgs-pole-split.attestations/"
   },
   {
@@ -61812,10 +61780,6 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/nuclear-interactions/type-b-folding-cpt.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/nuclear-interactions/type-b-higgs-pole-split.attestations/"
   },
   {
@@ -73297,10 +73261,6 @@
    "href": "https://litlfred.github.io/qou/branches/claude-term-completeness-by-sector-2026-12-29/en/cat-harness/library/"
   },
   {
-   "page": "en/cat-harness/library/qou/arxiv-math-0312357v2/index.html",
-   "href": "https://litlfred.github.io/qou/branches/claude-term-completeness-by-sector-2026-12-29/en/cat-harness/library/qou/arxiv-math-0312357v2/"
-  },
-  {
    "page": "en/cat-harness/library/qou/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-term-completeness-by-sector-2026-12-29/en/cat-harness/library/qou/"
   },
@@ -73445,10 +73405,6 @@
    "href": "https://litlfred.github.io/qou/branches/claude-term-completeness-by-sector-2026-12-29/en/folio-assistant-core/bibliography/"
   },
   {
-   "page": "en/folio-assistant-core/bibliography/library/arxiv-math-0312357v2/index.html",
-   "href": "https://litlfred.github.io/qou/branches/claude-term-completeness-by-sector-2026-12-29/en/folio-assistant-core/bibliography/library/arxiv-math-0312357v2/"
-  },
-  {
    "page": "en/folio-assistant-core/glossary/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-term-completeness-by-sector-2026-12-29/en/folio-assistant-core/glossary/"
   },
@@ -73591,14 +73547,6 @@
   {
    "page": "skill/math-citation.html",
    "href": "https://litlfred.github.io/qou/schema/skills/math-citation/output.schema.json"
-  },
-  {
-   "page": "v0/references/arxiv-math-0312357v2/index.html",
-   "href": "https://litlfred.github.io/qou/v0/library/arxiv-math-0312357v2"
-  },
-  {
-   "page": "v0/references/arxiv-math-0312357v2/index.html",
-   "href": "https://litlfred.github.io/qou/v0/library/arxiv-math-0312357v2/manifest.jsonld"
   },
   {
    "page": "zh/fothleitner2003-quaternionic-flags/index.html",

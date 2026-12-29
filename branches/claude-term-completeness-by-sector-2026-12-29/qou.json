@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/0c24611e6b928dd397547ab9a8b644c75fdccfb1",
-  "sourceCommitSha": "0c24611e6b928dd397547ab9a8b644c75fdccfb1",
-  "sourceTree": "0beb42e0a57b991a8330268475acfbe3bb53bcfa",
-  "sourceCommitAt": "2026-12-29T10:02:16Z",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/9ad8a34be298feaaf04cacf4eaec50655b7c7b8b",
+  "sourceCommitSha": "9ad8a34be298feaaf04cacf4eaec50655b7c7b8b",
+  "sourceTree": "c040efb6b812fee1ca67148aa6ba59af7628860f",
+  "sourceCommitAt": "2026-12-29T10:11:58Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -70701,8 +70701,8 @@
   ],
   "staging": {
     "branch": "claude/term-completeness-by-sector-2026-12-29",
-    "sha": "0c24611e6b928dd397547ab9a8b644c75fdccfb1",
+    "sha": "9ad8a34be298feaaf04cacf4eaec50655b7c7b8b",
     "pr": "claude/term-completeness-by-sector-2026-12-29",
-    "run": "52497328857"
+    "run": "52498468161"
   }
 }

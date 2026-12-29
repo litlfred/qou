@@ -8839,8 +8839,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-complete-terms-intro.md",
-          "bytes": 1461,
-          "size": "1.4 KB"
+          "bytes": 1604,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-complete-terms-intro.ts",
@@ -8919,8 +8919,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-grid-terms.md",
-          "bytes": 1681,
-          "size": "1.6 KB"
+          "bytes": 1791,
+          "size": "1.7 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-grid-terms.ts",
@@ -8984,7 +8984,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-many-body-terms-proof.md",
-          "bytes": 1251,
+          "bytes": 1272,
           "size": "1.2 KB"
         },
         {
@@ -8999,8 +8999,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-many-body-terms.md",
-          "bytes": 1482,
-          "size": "1.4 KB"
+          "bytes": 1814,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-many-body-terms.ts",
@@ -9074,8 +9074,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-pair-terms.md",
-          "bytes": 1218,
-          "size": "1.2 KB"
+          "bytes": 1494,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-pair-terms.ts",
@@ -9249,18 +9249,18 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-term-completeness-by-formula.jsonld",
-          "bytes": 1413,
-          "size": "1.4 KB"
+          "bytes": 1488,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-term-completeness-by-formula.md",
-          "bytes": 3485,
-          "size": "3.4 KB"
+          "bytes": 4307,
+          "size": "4.2 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-term-completeness-by-formula.ts",
-          "bytes": 1014,
-          "size": "1014 B"
+          "bytes": 1047,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-truncation-intro.jsonld",
@@ -99924,8 +99924,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/TermAddresses.lean",
-          "bytes": 12199,
-          "size": "11.9 KB"
+          "bytes": 12451,
+          "size": "12.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/ThermalFreezeOutAndStrongCPCosmologyBridge.lean",
