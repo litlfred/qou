@@ -9318,6 +9318,7 @@ import QOU.Core.HeckeTowerRates
 import QOU.Core.LaplaceProductObstruction
 import QOU.Core.MomentTransformUnique
 import QOU.Core.QHarmonicFlowAction
+import QOU.Core.QSpiralClock
 import QOU.Core.ThermalCircleNotLine
 import QOU.Core.ThermalReflectionPositivity
 import QOU.Core.QuantumPlaneYangMills

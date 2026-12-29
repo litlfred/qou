@@ -75,6 +75,8 @@ export default chapter({
         "huygens-q-geodesic-belt-folding-intro",
         "huygens-q-geodesic-caustic-and-belt-folding",
         "huygens-q-geodesic-caustic-and-belt-folding-proof",
+        "huygens-clock-q-spiral",
+        "huygens-clock-q-spiral-proof",
         "spacetime-aw3-unimodular-td-pachner",
         "spacetime-aw3-unimodular-td-pachner-proof",
       ],

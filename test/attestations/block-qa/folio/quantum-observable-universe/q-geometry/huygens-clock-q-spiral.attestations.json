@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/q-geometry/huygens-clock-q-spiral",
+    "path": "folio/quantum-observable-universe/q-geometry/huygens-clock-q-spiral"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ac3df60b383e",
+          "ts": "d1bc4b557c4a",
+          "lean": "780138361a2e",
+          "lean_statement": "d907dd1117bf"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "5fda90e9ec1d49936353e5486dc6b44f28944f39",
+        "evidence": "Displayed identities of items 1-5 match huygens_clock_q_spiral exactly (ring identities, generic CommRing R, non-vacuous). But the italic Proposition also asserts unformalised readings as part of the claim: item 1 'constant angle', item 3 'so e is the centre of curvature' (false as uniqueness over a general ring: at p=0, or 1+a^2=0 e.g. R=C, a=i, the cleared equation is 0=0), item 4 'evolute is the same spiral ... same angle and same ratio q' (flow, evolute and q are not defined over R and not in the Lean), item 5 'the spiral is a circle'. Also prf:huygens-clock-q-spiral lean.ref names spiral_evolute_is_similar_spiral (items 3a+4 only), not the full statement.",
+        "notes": "Fix: keep only the identities inside the italic Proposition and move the readings to a following 'Read over R (the reals) ...' paragraph; point the proof block lean.ref at QOU.QuantumNetworks.huygens_clock_q_spiral. Narrative proof is explanatory (mechanism paragraph, item 2 derived from item 1 applied to v), not a Lean copy."
+      },
+      {
+        "field_hash": {
+          "md": "2d313e34c799",
+          "ts": "dc45f3657918",
+          "lean": "5ce84491cf7d",
+          "lean_statement": "1cbc5af0a66e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "5fda90e9ec1d49936353e5486dc6b44f28944f39",
+        "evidence": "Re-review after fixes: italic Proposition items 1-5 are now exactly the conjuncts of huygens_clock_q_spiral (same objects, forall a p, generic CommRing R); item 3 uniqueness 'if |v|^2 is not a zero divisor' = IsLeftRegular hypothesis in a commutative ring, proved in spiral_centre_unique (cancellation, non-vacuous). Real-curve reading is a separate paragraph marked not formalised. Proof block lean.ref now points to the full sibling theorem.",
+        "notes": "Narrative proof explanatory: mechanism paragraph, item 2 from item 1 applied to v, cancellation argument for uniqueness with p=0 counterexample, |a| and three-quarter-turn fix in item 4. Residual cosmetic: QSpiralClock.lean module docstring item 3 still says 'So e is the centre of curvature' without the regularity caveat (Lean doc only)."
+      }
+    ]
+  }
+}
