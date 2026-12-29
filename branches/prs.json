@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T17:08:07Z",
- "generatedBy": "preview-index.yml run 52570933789",
+ "generatedAt": "2026-12-29T17:12:18Z",
+ "generatedBy": "preview-index.yml run 52571391311",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -135,6 +135,45 @@
  },
  "prs": [
   {
+   "number": 21524,
+   "title": "Citation audit: QOU and Speculations papers (qou-au9r)",
+   "stage": "draft",
+   "labels": [],
+   "head": "6fd093fcbef45dbedc37970f8d7184440912ed07",
+   "branch": "claude/citation-audit-1798537797",
+   "updatedAt": "2026-12-29T17:11:01Z",
+   "createdAt": "2026-12-29T09:51:03Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21563,
+   "title": "beans: qou-nurv, critical review of the neutrino probes",
+   "stage": "ready",
+   "labels": [],
+   "head": "71bd900347a684c53ea5a133ebb2e5e22fb1bc06",
+   "branch": "claude/bean-neutrino-probe-review-2026-12-29",
+   "updatedAt": "2026-12-29T17:10:04Z",
+   "createdAt": "2026-12-29T17:07:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXpgmgSzZ3qTmyTuZkfY4Nm"
+   }
+  },
+  {
+   "number": 21560,
+   "title": "beans: recast the F and N tables on the Standard Model axioms (qou-f2dd)",
+   "stage": "ready",
+   "labels": [],
+   "head": "62d3f41b8d4143fafe894d057c35410c6254309c",
+   "branch": "claude/bean-recast-fn-tables-2026-12-29",
+   "updatedAt": "2026-12-29T17:08:20Z",
+   "createdAt": "2026-12-29T16:38:48Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21562,
    "title": "Recast the N and F tables on the Standard Model axioms; Beyond the Standard Model table and W_R remark",
    "stage": "ready",
@@ -143,56 +182,6 @@
    "branch": "claude/recast-fn-tables-2026-12-29",
    "updatedAt": "2026-12-29T17:07:19Z",
    "createdAt": "2026-12-29T17:07:19Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21561,
-   "title": "qou-ogrk: weight-3 edge certificate; the interior does not split into sectors",
-   "stage": "ready",
-   "labels": [],
-   "head": "5cb1f48038b3f072d4415dd9d1dcadd0aa678f32",
-   "branch": "claude/a2-weight3-certificate-2026-12-29",
-   "updatedAt": "2026-12-29T16:50:04Z",
-   "createdAt": "2026-12-29T16:49:58Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21524,
-   "title": "Citation audit: QOU and Speculations papers (qou-au9r)",
-   "stage": "draft",
-   "labels": [],
-   "head": "3e62385addb662f55a7d5194e1800f6496f345af",
-   "branch": "claude/citation-audit-1798537797",
-   "updatedAt": "2026-12-29T16:44:56Z",
-   "createdAt": "2026-12-29T09:51:03Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21560,
-   "title": "beans: recast the F and N tables on the Standard Model axioms (qou-f2dd)",
-   "stage": "ready",
-   "labels": [],
-   "head": "66f6d0bb573ce642e5f163744c5053d57c90378d",
-   "branch": "claude/bean-recast-fn-tables-2026-12-29",
-   "updatedAt": "2026-12-29T16:44:10Z",
-   "createdAt": "2026-12-29T16:38:48Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21550,
-   "title": "RT-3 rank 3: fix twelve results that overclaim their Lean",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "11587f7749b5fbd8c79c5225b822cc536e6a25dc",
-   "branch": "claude/rt3-rank3-overclaims-2026-12-29",
-   "updatedAt": "2026-12-29T16:44:09Z",
-   "createdAt": "2026-12-29T15:31:02Z",
    "author": "litlfred",
    "thread": {}
   },
