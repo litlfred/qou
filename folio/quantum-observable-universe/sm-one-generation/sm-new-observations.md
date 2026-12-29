@@ -1,4 +1,4 @@
-Suppose that $L$, $V$ and $W$ are the only strands, and that they are independent and have the other properties in [the table of assumptions](#rem:sm-fc-assumptions). Then [the list of constituents is complete](#prop:sm-constituents-complete). Suppose now that a new object is observed. There are three cases.
+Suppose that $L$, $V$ and $W$ are the only strands and satisfy the axioms of [the Standard Model](#def:standard-model). Then [the list of constituents is complete](#prop:sm-constituents-complete). Suppose now that a new object is observed. There are three cases.
 
 1. **It is built from the strands.** Then nothing changes. It is a direct summand of a sum of products from the three sectors, and no strand and no force has to be added.
 2. **It is not built from the strands.** Then at least one more strand is needed. The new strand need not be a [fundamental strand](#def:fundamental-object), and the axioms do not say that it is.

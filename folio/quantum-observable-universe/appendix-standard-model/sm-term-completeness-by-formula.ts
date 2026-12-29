@@ -8,7 +8,7 @@ export default remark({
     "prop:sm-pair-terms",
     "prop:sm-many-body-terms",
     "prop:sm-grid-terms",
-    "rem:sm-fc-assumptions",
+    "def:standard-model",
     "def:nuclear-isospin",
     "prop:sm-isospin-from-strands",
     "prop:sm-isospin-from-colour",

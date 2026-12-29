@@ -4,7 +4,7 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 /-!
 # The size of the ring of a volume form, and the number of letters
 
-Let `ω` be a form of degree `k` on the letters `X`, over a field.
+Let `ω` be a form of degree `k` on the letters `X`, over a Noetherian domain. Dimensions are ranks.
 
 * `solution ω k t`: the functions on words of length `t` that obey the laws of `ω` in every pair of
   neighbouring slots. They pair with the part of degree `t` of the ring (`finrank_solution_le`), so the ring
@@ -23,7 +23,7 @@ namespace MathlibExt.RegularRank
 
 open Module Finset
 
-variable {K : Type*} [Field K] {X : Type*} [Fintype X]
+variable {K : Type*} [CommRing K] {X : Type*} [Fintype X]
 
 /-- The functions on words of length `t` that obey the laws of `ω` in every pair of neighbouring slots. -/
 def solution (ω : List X → K) (k t : ℕ) : Submodule K (List X → K) where
@@ -106,20 +106,63 @@ theorem pair_injective (ω : List X → K) (k t : ℕ) : Function.Injective (pai
     exact e.symm.trans h
   · exact f.2.1 w hw
 
-omit [Fintype X] in
-theorem finite_of_dual [Finite X] {A : Type*} [Ring A] [Algebra K A] (x : X → A) {t : ℕ} {S : Type*}
-    [AddCommGroup S] [Module K S] (φ : S →ₗ[K] Dual K (part K x t)) (h : Function.Injective φ) :
-    FiniteDimensional K S ∧ finrank K S ≤ finrank K (part K x t) :=
-  ⟨FiniteDimensional.of_injective φ h,
-    (LinearMap.finrank_le_finrank_of_injective h).trans Subspace.dual_finrank_eq.le⟩
+/-- The solutions of length `t` are functions on finitely many words. -/
+instance [IsNoetherianRing K] (ω : List X → K) (k t : ℕ) : Module.Finite K (solution ω k t) := by
+  have : Finite {w : List X | w.length = t} := (finite_words (X := X) t).to_subtype
+  refine Module.Finite.of_injective ((LinearMap.funLeft K K
+    (Subtype.val : {w : List X | w.length = t} → List X)) ∘ₗ (solution ω k t).subtype) fun f g h => ?_
+  refine Subtype.ext (funext fun w => ?_)
+  by_cases hw : w.length = t
+  · exact congrFun h ⟨w, hw⟩
+  · rw [f.2.1 w hw, g.2.1 w hw]
 
-instance (ω : List X → K) (k t : ℕ) : FiniteDimensional K (solution ω k t) :=
-  (finite_of_dual _ _ (pair_injective ω k t)).1
+variable [IsDomain K]
+
+omit [Fintype X] in
+/-- The dual of a module over a domain is not larger than the module. -/
+theorem finrank_le_of_dual {M S : Type*} [AddCommGroup M] [Module K M] [Module.Finite K M] [AddCommGroup S]
+    [Module K S] (φ : S →ₗ[K] Dual K M) (h : Function.Injective φ) : finrank K S ≤ finrank K M := by
+  obtain ⟨b, hb⟩ := exists_linearIndependent_of_le_finrank (R := K) (M := M) le_rfl
+  let e : Dual K M →ₗ[K] (Fin (finrank K M) → K) := LinearMap.pi fun i => LinearMap.applyₗ (b i)
+  have he : Function.Injective e := by
+    rw [injective_iff_map_eq_zero]
+    intro f hf
+    by_contra hne
+    obtain ⟨m, hm⟩ : ∃ m, f m ≠ 0 := by
+      by_contra hall; push Not at hall; exact hne (LinearMap.ext hall)
+    have li : LinearIndependent K (Fin.cons m b : Fin (finrank K M + 1) → M) := by
+      refine hb.finCons' _ _ fun c y hy hc => ?_
+      have hy' : f y = 0 := by
+        have : Submodule.span K (Set.range b) ≤ LinearMap.ker f := Submodule.span_le.2 (by
+          rintro _ ⟨i, rfl⟩; exact congrFun hf i)
+        exact this hy
+      have := congrArg f hc
+      rw [map_add, map_smul, hy', add_zero, map_zero, smul_eq_mul] at this
+      exact (mul_eq_zero.1 this).resolve_right hm
+    have := li.fintype_card_le_finrank
+    simp at this
+  simpa using LinearMap.finrank_le_finrank_of_injective (f := e ∘ₗ φ) (he.comp h)
+
+/-- Copies of a module, one for each letter. -/
+theorem card_mul_finrank_le [DecidableEq X] {S : Type*} [AddCommGroup S] [Module K S] [Module.Finite K S] :
+    Fintype.card X * finrank K S ≤ finrank K (X → S) := by
+  obtain ⟨b, hb⟩ := exists_linearIndependent_of_le_finrank (R := K) (M := S) le_rfl
+  have := (Pi.linearIndependent_single (fun (_ : X) i => b i) fun _ => hb).fintype_card_le_finrank
+  simpa using this
+
+omit [Fintype X] in
+/-- The multiples of a function that is not zero. -/
+theorem finrank_span_function {ω : List X → K} (h : ω ≠ 0) : finrank K (Submodule.span K {ω}) = 1 := by
+  obtain ⟨w, hw⟩ := Function.ne_iff.1 h
+  have li : LinearIndependent K fun _ : Fin 1 => ω := LinearIndependent.of_subsingleton' 0 fun c hc =>
+    (mul_eq_zero.1 (congrFun hc w)).resolve_right hw
+  have e := finrank_span_eq_card li
+  rwa [Set.range_const, Fintype.card_fin] at e
 
 /-- **The ring is at least as large as its space of solutions.** -/
 theorem finrank_solution_le (ω : List X → K) (k t : ℕ) :
     finrank K (solution ω k t) ≤ finrank K (part K (FormRing.letter ω k) t) :=
-  (finite_of_dual _ _ (pair_injective ω k t)).2
+  finrank_le_of_dual (M := part K (FormRing.letter ω k) t) (pair ω k t) (pair_injective ω k t)
 
 /-! ## One letter at a time -/
 
@@ -131,7 +174,7 @@ def single1 : (X → K) →ₗ[K] (List X → K) where
   map_add' f g := by funext w; rcases w with _ | ⟨a, _ | ⟨b, w⟩⟩ <;> simp
   map_smul' c f := by funext w; rcases w with _ | ⟨a, _ | ⟨b, w⟩⟩ <;> simp
 
-theorem card_le_solution_one (ω : List X → K) (k : ℕ) :
+theorem card_le_solution_one [IsNoetherianRing K] (ω : List X → K) (k : ℕ) :
     Fintype.card X ≤ finrank K (solution ω k 1) := by
   have hm : ∀ f : X → K, single1 f ∈ solution ω k 1 := fun f => ⟨fun w hw => by
     rcases w with _ | ⟨a, _ | ⟨b, w⟩⟩
@@ -148,7 +191,7 @@ theorem card_le_solution_one (ω : List X → K) (k : ℕ) :
   simpa using LinearMap.finrank_le_finrank_of_injective hi
 
 /-- **The letters are independent**: the part of degree one has the letters as basis. -/
-theorem finrank_part_one (ω : List X → K) (k : ℕ) :
+theorem finrank_part_one [IsNoetherianRing K] (ω : List X → K) (k : ℕ) :
     finrank K (part K (FormRing.letter ω k) 1) = Fintype.card X := by
   apply le_antisymm
   · have : part K (FormRing.letter ω k) 1 = Submodule.span K (Set.range (FormRing.letter ω k)) := by
@@ -164,7 +207,7 @@ theorem finrank_part_one (ω : List X → K) (k : ℕ) :
 
 section OneLaw
 
-variable (ω : List X → K)
+variable [IsNoetherianRing K] (ω : List X → K)
 
 omit [Fintype X] in
 theorem mem_L_top {r : List X → K} (h : r ∈ L ω 2 2) : ∃ c : K, r = c • ω := by
@@ -227,7 +270,7 @@ theorem glue_mem (t : ℕ) (f : X → solution ω 2 (t + 1)) (h : lawEnd ω t f 
       exact (f c).2.2 r hr p s
 
 /-- **Each new letter multiplies the size**, up to the one law. -/
-theorem size_step (t : ℕ) : Fintype.card X * finrank K (solution ω 2 (t + 1))
+theorem size_step [DecidableEq X] (t : ℕ) : Fintype.card X * finrank K (solution ω 2 (t + 1))
     ≤ finrank K (solution ω 2 (t + 2)) + finrank K (solution ω 2 t) := by
   let G : LinearMap.ker (lawEnd ω t) →ₗ[K] solution ω 2 (t + 2) :=
     { toFun := fun f => ⟨glue ω t f.1, glue_mem ω t f.1 f.2⟩
@@ -246,10 +289,10 @@ theorem size_step (t : ℕ) : Fintype.card X * finrank K (solution ω 2 (t + 1))
   have h1 := LinearMap.finrank_le_finrank_of_injective hG
   have h2 := LinearMap.finrank_range_add_finrank_ker (lawEnd ω t)
   have h3 := Submodule.finrank_le (LinearMap.range (lawEnd ω t))
-  rw [Module.finrank_pi_fintype, Finset.sum_const, Finset.card_univ, smul_eq_mul] at h2
+  have h4 := card_mul_finrank_le (K := K) (X := X) (S := solution ω 2 (t + 1))
   omega
 
-theorem double (h : 3 ≤ Fintype.card X) (t : ℕ) :
+theorem double [DecidableEq X] (h : 3 ≤ Fintype.card X) (t : ℕ) :
     2 ^ t ≤ finrank K (solution ω 2 (t + 1)) ∧
       finrank K (solution ω 2 t) ≤ finrank K (solution ω 2 (t + 1)) := by
   induction t with
@@ -299,7 +342,7 @@ end OneLaw
 
 section Degree
 
-variable [DecidableEq X] {ω : List X → K} {k : ℕ}
+variable [IsNoetherianRing K] [DecidableEq X] {ω : List X → K} {k : ℕ}
 
 theorem form_ne_zero (h : (formChain ω k).Exact k) : ω ≠ 0 := by
   rintro rfl
@@ -318,7 +361,9 @@ theorem finrank_top_partial (h : (formChain ω k).Exact k) : finrank K ((formCha
       rfl
     · rintro rfl; exact ⟨[], by simp, rfl⟩
   change finrank K (L ω k k) = 1
-  rw [this]; exact finrank_span_singleton (form_ne_zero h)
+  rw [this]; exact finrank_span_function (form_ne_zero h)
+
+variable [∀ k t, Module.Free K ((formChain ω k).B t)] [∀ k j, Module.Free K ((formChain ω k).P j)]
 
 /-- **Every letter occurs in the form**: the partials of length one are as many as the letters. -/
 theorem card_letters (h : (formChain ω k).Exact k) :
@@ -343,11 +388,11 @@ theorem sizes_binomial {m : ℕ} (h : (formChain ω (m + 1)).Exact (m + 1)) (hc 
   h.sizes_of_eq hc ((card_letters h).trans hn) t
 
 /-- **Degree two has two letters.** -/
-theorem card_eq_two {ω : List X → K} (h : (formChain ω 2).Exact 2) (hc : (formChain ω 2).Continuum) :
+theorem card_eq_two (h : (formChain ω 2).Exact 2) (hc : (formChain ω 2).Continuum) :
     Fintype.card X = 2 := card_letters h ▸ h.rank_eq_two hc (finrank_top_partial h)
 
 /-- **Degree three has three letters.** -/
-theorem card_eq_three {ω : List X → K} (h : (formChain ω 3).Exact 3) (hc : (formChain ω 3).Continuum) :
+theorem card_eq_three (h : (formChain ω 3).Exact 3) (hc : (formChain ω 3).Continuum) :
     Fintype.card X = 3 := card_letters h ▸ h.rank_eq_three hc (finrank_top_partial h)
 
 end Degree

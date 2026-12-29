@@ -48,10 +48,4 @@ export default proposition({
     "prediction",
     "ansatz-dependent",
   ],
-  computation: {
-    engine: "python",
-    script: "computations/codata_masses.py",
-    witness: "computations/codata-masses.witness.json",
-    status: "verified",
-  },
 });

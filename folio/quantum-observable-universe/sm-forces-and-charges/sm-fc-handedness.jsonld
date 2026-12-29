@@ -13,6 +13,10 @@
   "label": "prose:sm-fc-handedness",
   "kind": "prose",
   "title": "Left and right",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-standard-model",
+    "papers/quantum-observable-universe/blocks/prop-sm-handedness"
+  ],
   "cites": [
     "references/tong-sm-lectures"
   ],

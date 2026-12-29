@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-sm-handedness",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sm-handedness",
+  "kind": "proof",
+  "title": "Proof of Handedness, after Lee, Yang and Wu",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sm-handedness",
+    "papers/quantum-observable-universe/blocks/prop-sm-charge"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StrandGrid.handedness",
+  "leanVerified": true,
+  "text": "sm-handedness-proof.md",
+  "provenance": "authored"
+}
