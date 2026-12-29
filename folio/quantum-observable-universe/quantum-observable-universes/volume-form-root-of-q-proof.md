@@ -6,7 +6,7 @@ $$
 $$
 Let $a$ be the value of $\tau(\epsilon)$ on $x$. Naturality gives $r^k q\, a\, e_j = a\, e_j$. Since $e_j$ is a basis element and $a$ is a unit, $r^k q = 1$.
 
-**Item 2.** From $w^3 = q = u^2$ we get $t^3 = u^3 w^{-3} = u^3 u^{-2} = u$ and $t^2 = u^2 w^{-2} = w^3 w^{-2} = w$, so $t^6 = u^2 = q$. If $t'^3 = u$ and $t'^2 = w$, then $t' = t'^3 t'^{-2} = u w^{-1}$.
+**Item 2.** From $w^3 = u^2$ we get $t^3 = u^3 w^{-3} = u^3 u^{-2} = u$ and $t^2 = u^2 w^{-2} = w^3 w^{-2} = w$, so $t^6 = u^2$. If $t'^3 = u$ and $t'^2 = w$, then $t' = t'^3 t'^{-2} = u w^{-1}$.
 
 **Item 3.** Multiply $r^2 q = 1$ by $r$ and compare with $r^3 q = 1$: this gives $r = 1$, and then $q = 1$.
 
