@@ -18048,6 +18048,7 @@ import QOU.Observations.SurrealBirthdayOmega
 import QOU.Transcendental.Observations.SurrealBirthdayStrata
 import QOU.Observations.SurrealDifferenceQuotient
 import HeckeTemperleyLieb.ConwayLinking
+import HeckeTemperleyLieb.HalfStepIdentities
 import QOU.Transcendental.MathlibExt.UnitarianTrick
 import BraidKnotOctonion.TrefoilOperatorUnitary
 import QOU.Transcendental.BraidKnotOctonion.PositiveDaggerEveryItem

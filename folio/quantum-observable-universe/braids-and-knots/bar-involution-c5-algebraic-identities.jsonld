@@ -25,6 +25,7 @@
     "skein",
     "wedderburn"
   ],
+  "leanRef": "qou:QOU.HalfStepIdentities.half_step_identities_every_item",
   "text": "bar-involution-c5-algebraic-identities.md",
   "provenance": "authored"
 }
