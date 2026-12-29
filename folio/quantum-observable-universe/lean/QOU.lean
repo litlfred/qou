@@ -1983,6 +1983,7 @@ import MathlibExt.TannakaEquivalence
 import MathlibExt.TannakaKrein
 import MathlibExt.TannakaMonoidal
 import MathlibExt.TannakaUniversal
+import MathlibExt.VolumeFormAction
 import MathlibExt.VolumeFormRing
 import MathlibExt.TapeBlocks
 import MathlibExt.TauRhoHodgeLiftInterface
@@ -3330,6 +3331,7 @@ import MathlibExt.HiddenCharge
 import MathlibExt.RegularRank
 import MathlibExt.ExactChain
 import MathlibExt.VolumeFormChain
+import MathlibExt.VolumeFormActionChain
 import MathlibExt.VolumeFormGrowth
 import MathlibExt.NoetherAxioms
 import MathlibExt.GaugeTerminal

@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/volume-form-stationary",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/volume-form-stationary"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "af937763efaf",
+          "ts": "48b2f8f11055",
+          "lean": "8f5bd776bb46",
+          "lean_statement": "bec452c75129"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d397297c7f26a6817da985dd9bc112415677a5a",
+        "evidence": "A fresh reviewer who did not write the block, after item 7 was added. Items 1 to 7, the written proof and the Lean theorem volume_form_stationary agree; the reviewer compiled the Lean (axioms propext, Classical.choice, Quot.sound). N2 as defined is the exactness of the chain in item 7. Items 1 to 6 had passed two fresh reviewers before.",
+        "notes": "One gap found in the last paragraph of the proof (M is not zero for a strand, which needs W3) and one docstring wording; both changed in the reviewer's exact words or sense, and not read again. Lean concludes that the form is not zero from exactness, where the page assumes it. The strand paragraph is not formalised. Later the proof term of item 7 changed, because the library lemma now holds over a commutative ring; the Lean statement and the page are the same as reviewed."
+      }
+    ]
+  }
+}
