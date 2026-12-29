@@ -9,7 +9,7 @@ tags:
     - accuracy
     - gap-closure
 created_at: 2026-11-28T15:38:39Z
-updated_at: 2026-12-27T18:10:00Z
+updated_at: 2026-12-29T08:45:00Z
 parent: qou-s028
 ---
 
@@ -37,3 +37,6 @@ Re-read against main 801f7d798f. Nothing an agent can close here without an owne
 
 ## 2026-12-27 18:10Z — owner chose "One research pass" (card 18:08Z)
 Loop-sign premises are settled (σ = −1 custodial, 2026-12-24). The one premise left is BringZeroModeScaleIdentification (ElectroweakConditionalDischargeReal.lean). Thread "Drain swarm handover epics" runs one pass: literature first, preregistration, then a derivation attempt of the fixed-point form; result (positive or scope-(a) negative) in a PR; no production number moves. Bean stays open until the premise is derived (Rule 13a).
+
+## 2026-12-29T08:45Z — Arakelov normalisation from a source (thread "Drain swarm handover epics", PR #21492)
+Got the source via export.arxiv.org: de Jong, arXiv:math/0312357v2, §2, restates Arakelov's and Faltings' definitions. Ingested as a referenced entry (no text held). On Arakelov's normalisation the Cauchy kernel is (1/π)∂ log G², and it subtracts μ_Ar with unit weight, so the slot ArakelovCauchyPairing picks 1/π, not 1/(2π). Per real mode on Bring's curve that is 1/(8π). Also corrected my Poincaré–Lelong constant in the audit. Still open: that the v_weak readout is this pairing. That is a premise. The conjecture stays open (Rule 13a).
