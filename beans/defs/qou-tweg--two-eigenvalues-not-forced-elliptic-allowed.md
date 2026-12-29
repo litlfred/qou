@@ -18,7 +18,7 @@ parent: qou-x2v3
 - Two different eigenvalues with S0's other conditions gives: q not a root of 1, antisymmetric coform, W not elliptic (Ohn, math/0210244, Theorem B, over C).
 
 **Open.**
-1. S0 wording: on a card with the owner (V and W, or only W). The S0 branch now says it for W. No page changed from this thread.
+1. S0 wording: settled. Owner tapped "V and W: two eigenvalues" 2026-12-29T18:18:27Z. The page change is with bean qou-sm3a.
 2. A proof that an elliptic crossing has finite order.
 3. Does a loop value different from 3 force two eigenvalues for W, as thm:crossing-from-loop-value does for V?
 4. Lean: the three-eigenvalue example, the elliptic crossing, the antisymmetric coform, the loop spectrum for general k.
