@@ -329,4 +329,43 @@ f is analytic on R, and (1/2i)∮ f·i ds = 0, so
 **Result.** |S_N| ≤ C·N², with C absolute. With qou-kzs1 (|K_N| ≤ 4N², in Lean), this gives polynomial bounds for |F(1)| = |S|/N² and
 |F(ζ)| = |K|/N², i.e. the 5₂ boundary lemma, on paper.
 Analytic inputs: D1–D4 (standard double-sine facts; reference Kurokawa–Koyama, Forum Math. 15 (2003)), the residue theorem, and
-Phragmén–Lindelöf. There is no empirical input. Status: proof drafted, PENDING an independent referee read; qou-sq52 is not yet marked proved.
+Phragmén–Lindelöf. There is no empirical input. Status: see the referee section below.
+
+### Referee read (independent subagent, Dec 29): PASS WITH FIXES
+It tried to break every step and could not. All constants are uniform in N. Numerical checks: D1/D2 to quadrature error;
+a(n) = (ζ;ζ)_n; |f(−½+iy)| = N/(1+e^{−2πy}) to 12 digits for N = 2..8; contour = S at N = 6, 8 (even);
+|S_N|/N² ∈ [0.81, 1.31] for N from 2 to 2000. Fixes, all applied here:
+- F1. Bottom PL is applied to F(s) = f(s)e^{2πis}. Left data |F| = N/(1+e^{2πy}) ≤ N; right data ≤ N(1+e^{−2πy/N})².
+  The e^{4π|y|/N} growth of the right data costs O(1) in the majorant, because the width-1 strip's Poisson kernel decays like e^{−π|t|}.
+  Hence |f(x₀−iY)| ≤ C·N·e^{−2πY} with C absolute. (Measured C: 4.0 at N = 2, falling to 1.008 at N = 50.)
+- F2. PL hypothesis: log|F| is harmonic (f = exp(…) has no zeros), and |F| ≤ exp(O(|y|²)), well inside e^{α|y|}-type growth (α < π).
+  The D4 constant may depend on N; PL uses D4 only qualitatively.
+- F3. Let Y′ → ∞. At finite Y′ ~ N, the factor (1+e^{−2πY′/N})^{2N} is exponential. The sides converge (integrand ≤ 4Ne^{−2πy}),
+  and the top bound 3·4N·N holds uniformly for Y′ ≥ 0.2 (|cot − i| ≤ 3).
+- F4. D4 is not "elementary from the integral". Cite the order-2 growth of the double sine (Kurokawa–Koyama, Forum Math. 15 (2003)).
+  Only qualitative growth on ½ ≤ Re z ≤ 3/2 is needed.
+- F5. A partial product has at most N−1 factors, each of modulus in [1, 3]. That is why it is bounded by the full-period product.
+Status: **proved on paper, referee-checked.** Lean is Carl's call.
+
+## Dec 29: transcendental strangulation of the proof (Carl: "should be an algebraic proof; strangle to see which class")
+Algebraic, i.e. finite identities over ℤ[ζ]:
+- shift a_{n+1} = a_n(1−ζ^{n+1});
+- reflection a_j·conj(a_{N−1−j}) = N (on main);
+- period ∏_{k=1}^N (1−wζ^k) = 1−w^N;
+- ∏_{k<N} 2 sin(πk/N) = N (Φ_N(1) = N);
+- the bottom-edge facts: each |1−2ζ^{j+x₀}| ≥ 1, and the full product equals 1 − 2^N e^{2πix₀}.
+Analytic, i.e. the single archimedean step: there is an interpolation f(s) of a_n², analytic on the strip, carrying the three algebraic laws
+(shift, reflection, period), and of finite order. Everything else (residues, Cauchy, PL) is generic complex analysis applied to it.
+The interpolant is a Barnes double sine S₂(z | 1, N), i.e. a ratio of double gammas Γ₂. **Class: Gamma** (Barnes multiple gamma;
+the governing conjecture of that sub-KG is Rohrlich–Lang). Only its existence and growth order are used, no special values,
+so no transcendence input is needed. The step lives in QOU/Transcendental/Gamma/ as one step.
+
+### Algebraic proof: which step resists
+- What has finite counterparts: the shift, the reflection and the period law are exact in ℤ[ζ]. So is the modulus identity at the one
+  algebraic point on the line Re s = −½ reachable by symmetry: s = (N−1)/2 gives |a|² = N.
+- What resists: the bound needs a's values at NON-integer s. The exact modulus N/(1+e^{−2πy}) holds on a line that contains no integer,
+  and PL interpolates across the strip. A finite version would need an algebraic replacement for "harmonic majorant in a strip",
+  i.e. a positivity or contraction statement for the transfer operator. That is exactly the earlier blocker: polynomial bounds on L′(1), w′(1).
+- Lead (untested): the contour's bottom edge evaluates partial products ∏(1 − 2ζ^j), i.e. the loop data at x = 2 (|X| = 2^N).
+  The algebraic route might be to bound T₂ at x = 2ζ^{x₀}, where every factor has modulus ≥ 1 (monotonicity), and to transport back to x = 1
+  through the first-order system. Not attempted yet.
