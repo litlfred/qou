@@ -57,6 +57,7 @@ unreachable from this session): V. F. R. Jones, *Baxterization*, Int. J. Mod. Ph
 set_option autoImplicit false
 
 namespace QOU.TransferMatrixLie
+open scoped commutatorElement
 
 /-! ## R1. The cube of the vertex is a commutator of pure-braid generators -/
 
@@ -195,7 +196,8 @@ theorem vertex_trace_le {h : K} (B : HeckeBlock h) : (vertex B).trace ≤ -1 := 
 /-- For `q > 0`, `h = q − q⁻¹ < 1` exactly when `q² < q + 1`, that is, below the golden ratio. -/
 theorem h_lt_one_iff {q : K} (hq : 0 < q) : q - q⁻¹ < 1 ↔ q ^ 2 < q + 1 := by
   have hq' : q ≠ 0 := ne_of_gt hq
-  have e : q - q⁻¹ = (q ^ 2 - 1) / q := by field_simp
+  have e : q - q⁻¹ = (q ^ 2 - 1) / q := by
+    rw [eq_div_iff hq']; linear_combination (-1) * mul_inv_cancel₀ hq'
   rw [e, div_lt_one hq]
   constructor <;> intro hh <;> linarith
 

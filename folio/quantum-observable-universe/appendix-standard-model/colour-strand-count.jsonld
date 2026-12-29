@@ -22,7 +22,7 @@
     "standard-model",
     "key-result"
   ],
-  "leanRef": "qou:QOU.StandardModel.ColourCount.colour_weak_split",
+  "leanRef": "qou:QOU.StandardModel.ColourCount.colour_strand_count_every_item",
   "text": "colour-strand-count.md",
   "provenance": "authored"
 }

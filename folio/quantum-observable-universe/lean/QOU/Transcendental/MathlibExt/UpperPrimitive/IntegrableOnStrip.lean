@@ -29,7 +29,9 @@ theorem integrableOn_strip {F : ℝ × ℝ → ℂ} {K : ℝ}
     have h2 : Integrable (fun _ : ℝ => K) (volume.restrict (Icc (-(1 / 2)) (1 / 2))) :=
       integrable_const K
     have h3 : Integrable (fun t : ℝ => Real.exp (-t)) (volume.restrict (Ioi 0)) := by
-      simpa using exp_neg_integrableOn_Ioi 0 one_pos
+      have h := exp_neg_integrableOn_Ioi 0 one_pos
+      simp only [neg_mul, one_mul] at h
+      exact h
     exact h2.mul_prod h3
   refine Integrable.mono' h1 (hc.aestronglyMeasurable hm) ?_
   filter_upwards [ae_restrict_mem hm] with p hp using hb p hp

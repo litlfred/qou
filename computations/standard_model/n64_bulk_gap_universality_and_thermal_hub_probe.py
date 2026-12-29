@@ -30,6 +30,10 @@ Core Certifications:
   4. Honest §3b-cond Continuum-Limit Premise & Gold-Standard Experimental Comparison Boundary:
      - Isolates CODATA 2022, PDG 2024, and AME2020 strictly in `comparison_boundary_experimental`
        (`schema = "qou.comparison_boundary_experimental.v1"`) and NEVER in any assertion.
+
+Measured inputs: the energies E_bulk and E_cell use the proton mass of the q_0 pin. The
+Higgs-mass column uses the vev derived in the paper; PDG and AME2020 values are compared
+only.
 """
 
 from __future__ import annotations
@@ -57,7 +61,14 @@ for _rel in (
 
 import _path_bridge  # noqa: E402, F401
 from q_parameter import q_at  # noqa: E402
+from qou_substrate.constants import vol_4_1_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+
+from derived_sm_reference_state import (  # noqa: E402
+    SOURCES as DERIVED_SOURCES,
+    _HERE as _DERIVED_DIR,
+    derived_scales,
+)
 
 WORK_DPS = 115
 FLINT_DPS = 125
@@ -240,7 +251,7 @@ def main() -> None:
 
         # External post-hoc targets (strictly isolated from all assertions!)
         mp_MeV_exp = mp.mpf(EXPERIMENTAL_BENCHMARKS["CODATA_2022_proton_mass_MeV"]["value"])
-        v_GeV_exp = mp.mpf(EXPERIMENTAL_BENCHMARKS["PDG_2024_electroweak_vev_GeV"]["value"])
+        v_GeV = derived_scales(q_at(WORK_DPS), vol_4_1_at(WORK_DPS))["v_GeV"]  # derived, not PDG
         mH_GeV_exp = mp.mpf(EXPERIMENTAL_BENCHMARKS["PDG_2024_higgs_mass_GeV"]["value"])
         mH_unc_exp = mp.mpf(EXPERIMENTAL_BENCHMARKS["PDG_2024_higgs_mass_GeV"]["uncertainty"])
         ba_Fe56_exp = mp.mpf(EXPERIMENTAL_BENCHMARKS["AME2020_Fe56_binding_per_nucleon_MeV"]["value"])
@@ -415,7 +426,7 @@ def main() -> None:
                     slope13_cand = thirteen * G_m
                     slope26_cand = twenty_six * G_m
                     # Post-hoc physical scale diagnostics (isolated from assertions!)
-                    mH_cand_GeV = (q3_cand / six) * v_GeV_exp
+                    mH_cand_GeV = (q3_cand / six) * v_GeV
                     mH_pull_sig = (mH_cand_GeV - mH_GeV_exp) / mH_unc_exp
                     E_bulk_MeV = mp_MeV_exp * G_m
                     E_cell_MeV = mp_MeV_exp * Sc_cand
@@ -466,6 +477,8 @@ def main() -> None:
             "§3b-cond isolation of the open finite-spacing continuum-limit premise (fake_retirements = 0)."
         )
 
+        for _src in DERIVED_SOURCES:
+            wb.add_upstream(_DERIVED_DIR / _src)
         wb.add_assertion(
             name="sympy_all_three_stage_t2_polynomial_defects_zero",
             computed=str(sym_total),
@@ -586,6 +599,11 @@ def main() -> None:
         if args.dry_run:
             print(f"Dry-run OK: {len(wb.assertions)}/{len(wb.assertions)} assertions passed.")
         else:
+            wb.add_caveat(
+                "Measured inputs: the energies E_bulk and E_cell use the proton mass of the q_0 pin. The "
+                "Higgs-mass column uses the vev derived in the paper; PDG and AME2020 values are compared "
+                "only."
+            )
             out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset'})
             print(f"Wrote certified 85-dps witness: {out_path}")
 

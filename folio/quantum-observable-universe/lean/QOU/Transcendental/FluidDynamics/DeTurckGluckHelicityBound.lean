@@ -5,10 +5,13 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Integral.MeanInequalities
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # DeTurck–Gluck, Theorem 7: upper bounds for the Biot–Savart operator and helicity
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in
 --   hyperbolic 3-space* (report version), §13, Thm 7, p. 33
 --   (`sections/sec-012-13-upper-bounds-for-helicity-in-r3-s3-and-h3.md` l. 12–78).
 -- Ref: [cantarella-deturck-gluck2000] J. Cantarella, D. DeTurck, H. Gluck, *Upper bounds for
@@ -122,8 +125,7 @@ theorem helicity_bound_of_norm_bound {M : Type*} [MeasurableSpace M] {μ : Measu
   have hV' : MemLp (fun x => ‖V x‖) (ENNReal.ofReal 2) ν := by
     simpa using hV.norm
   have hprod : Integrable (fun x => ‖B x‖ * ‖V x‖) ν := by
-    have := hB.norm.integrable_mul hV.norm
-    simpa using this
+    exact hB.norm.integrable_mul hV.norm
   have h1 : |helicity μ Ω B V| ≤ ∫ x, ‖B x‖ * ‖V x‖ ∂ν := by
     unfold helicity
     rw [← Real.norm_eq_abs]

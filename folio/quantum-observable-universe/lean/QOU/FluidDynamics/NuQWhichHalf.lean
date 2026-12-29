@@ -1,3 +1,4 @@
+import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
@@ -68,6 +69,22 @@ theorem chart_one (hq κ D : R) (hκ : 2 * κ = hq) (hD : hq * D = κ)
     (hreg : ∀ x : R, hq * x = 0 → x = 0) : 2 * D = 1 := by
   refine sub_eq_zero.mp (hreg _ ?_)
   linear_combination 2 * hD + hκ
+
+/-- **Nelson's constant in one chart.** If `2`, `m` and `ℏ_q` are not zero divisors, the relations
+`2κ = ℏ_q`, `ℏ = cℏ_q`, `2κm = ℏ²` and `2mD = ℏ` give `2cD = 1`. So `2` and `c` are units, and
+`D` is half of `ℏ_q` exactly when `cℏ_q = 1`. -/
+theorem nelson_constant (hq c κ ℏ m D : R) (h2 : (2 : R) ∈ nonZeroDivisors R)
+    (hm0 : m ∈ nonZeroDivisors R) (hq0 : hq ∈ nonZeroDivisors R) (hκ : 2 * κ = hq)
+    (hc : ℏ = c * hq) (hm : 2 * κ * m = ℏ ^ 2) (hD : 2 * m * D = ℏ) :
+    2 * c * D = 1 ∧ (2 * D = hq ↔ c * hq = 1) := by
+  have h1 : ℏ * D = κ := sub_eq_zero.1
+    ((mul_left_mem_nonZeroDivisors_eq_zero_iff (mul_mem h2 hm0)).1 (by
+      linear_combination hbar_mul_D κ ℏ m D hm hD))
+  have h3 : 2 * c * D = 1 := sub_eq_zero.1
+    ((mul_left_mem_nonZeroDivisors_eq_zero_iff hq0).1 (by
+      linear_combination 2 * h1 + hκ - 2 * D * hc))
+  exact ⟨h3, fun h => by linear_combination h3 - c * h,
+    fun h => by linear_combination hq * h3 - 2 * D * h⟩
 
 /-! ### The spinor q-half is the Hecke coin, not the ½ of ν -/
 

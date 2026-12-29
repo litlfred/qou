@@ -1,0 +1,63 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/finite-q-product-shift-and-weyl-square",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/finite-q-product-shift-and-weyl-square"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a52f9421c94e",
+          "ts": "6866ac8efcf0",
+          "lean": "374320800be7",
+          "lean_statement": "ce8a65b04d0a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "8ab1ecd0ea8c95acabab7767c79eb654b601c7fa",
+        "evidence": "Items 1-2 = qPochhammerTrunc_functional_eq_and_depth3; item 3 = weyl_qbinomial_and_pentagon_defect (2 by 2 matrices in Lean, any algebra in the narrative). Independent review agent agreed."
+      },
+      {
+        "field_hash": {
+          "md": "d448f4e8abf9",
+          "ts": "9f6d79d63f93"
+        },
+        "result": "pass",
+        "evidence": "Reviewed again after the closing paragraph and the uses list changed; statement, proof and Lean are unchanged. Items 1 and 2 against qPochhammerTrunc_functional_eq_and_depth3: the shift identity, the step identity and the expansion at N = 3, any commutative ring. Item 3 against weyl_qbinomial_and_pentagon_defect: both identities, in Lean for 2 by 2 matrices, in the narrative for any algebra by the same expansion. The closing sentence points to prop:dilogarithm-truncation-fails with its hypotheses. No sorry.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T22:57:23.000Z",
+        "reviewed_sha": "5a0172c2f570c1476a08774be2b69e6551cfc684",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "d448f4e8abf9",
+          "ts": "9f6d79d63f93"
+        },
+        "result": "pass",
+        "evidence": "Reviewed again after the closing paragraph and the uses list changed; statement, proof and Lean are unchanged. Items 1 and 2 against qPochhammerTrunc_functional_eq_and_depth3: the shift identity, the step identity and the expansion at N = 3, any commutative ring. Item 3 against weyl_qbinomial_and_pentagon_defect: both identities, in Lean for 2 by 2 matrices, in the narrative for any algebra by the same expansion. The closing sentence points to prop:dilogarithm-truncation-fails with its hypotheses. No sorry.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T22:57:23.000Z",
+        "reviewed_sha": "5a0172c2f570c1476a08774be2b69e6551cfc684",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

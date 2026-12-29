@@ -69,7 +69,7 @@ theorem content_zero_add_content_one {n : ℕ} (a : Fin n → Fin 2) :
     generalize a k = x
     fin_cases x <;> simp
   unfold content
-  rw [← h, Finset.filter_card_add_filter_neg_card_eq_card, Finset.card_univ, Fintype.card_fin]
+  rw [← h, Finset.card_filter_add_card_filter_not, Finset.card_univ, Fintype.card_fin]
 
 theorem content_eq_of_zero {n : ℕ} {a : Fin n → Fin 2} {μ : Fin 2 → ℕ} (hμ : μ 0 + μ 1 = n)
     (h0 : content a 0 = μ 0) : content a = μ := by

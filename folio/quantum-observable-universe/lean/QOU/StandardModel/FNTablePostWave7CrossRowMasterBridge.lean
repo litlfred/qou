@@ -10,6 +10,7 @@ import Mathlib.Tactic.Ring
 import QOU.Nuclear.N44SingletRingAndBraidCubicBridge
 import QOU.StandardModel.F15F16BringH5YukawaAndJucysMurphyUniqueness
 import QOU.StandardModel.F2F6BringCeilingAndDoubletSeesaw
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Post-Wave-7 Master `F`-Table & `N`-Table Cross-Row Unification Certificate
@@ -250,14 +251,6 @@ section OrderedCrossSector
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma inv_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  rcases le_or_gt qi 0 with hle | hpos
-  · have h1 : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hinv] at h1
-    linarith [zero_lt_one (α := R)]
-  · exact hpos
-
 private lemma pow_pos_of_pos {a : R} (ha : 0 < a) : ∀ n : ℕ, 0 < a ^ n
   | 0 => by simp [zero_lt_one]
   | n + 1 => by rw [pow_succ]; exact mul_pos (pow_pos_of_pos ha n) ha
@@ -287,7 +280,7 @@ theorem cross_sector_f1_f4_f5_n12_electroweak_custodial_lock
     36 * (mHsq - mZsq) = v ^ 2 * (normC10 q qi - 9 * G) ∧
     mZsq < mHsq ∧
     0 < 4 * skeinWidth q qi ^ 2 * (skeinWidth q qi ^ 2 + 4) := by
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
   have hqilt1 : qi < 1 := by
     have h1 : 1 * qi < q * qi := mul_lt_mul_of_pos_right hq1 hqipos
     rw [one_mul, hinv] at h1
@@ -341,7 +334,7 @@ theorem cross_sector_f11_f15_f16_n5_n32_yukawa_bridge
       -(q ^ 4) * q3 q qi * (-(qi ^ 4) * q3 q qi) = (q ^ 4 * qi ^ 4) * q3 q qi ^ 2 := by ring
       _ = 1 * q3 q qi ^ 2 := by rw [hq4qi4]
       _ = q3 q qi ^ 2 := by ring
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
   have hq3_pos : 0 < q3 q qi := by
     unfold q3
@@ -369,6 +362,48 @@ theorem cross_sector_f11_f15_f16_n5_n32_yukawa_bridge
   refine ⟨?_, hnorm, hgb2_pos, hgb2_lt, hc10_lt⟩
   simpa [q2, q3, qInt2, qInt3, wFG] using himp.2.2.1
 
+/-- **Root isolation `[1106/1000, 111/100] ⊂ W14|16`:** every `q` with `1106 ≤ 1000 q` and
+`100 q ≤ 111` satisfies `1 < q`, `q^13 (q^2 - 1) < 1` and `1 < q^15 (q^2 - 1)`, i.e. lies in the
+exact window `W14|16 = (r₁₆, r₁₄)` (`r_n` the root `> 1` of `q^(n-1)(q^2 - 1) = 1`) on which
+`F2F6BringCeilingAndDoubletSeesaw.f2_n70_even_rung_ceiling_k4c_le_7` is stated. Integer
+certificates only. -/
+theorem w14_16_window_of_bracket_1106_111
+    (q : R) (hqlo : (1106 : R) ≤ 1000 * q) (hqhi : 100 * q ≤ (111 : R)) :
+    1 < q ∧ q ^ 13 * (q ^ 2 - 1) < 1 ∧ 1 < q ^ 15 * (q ^ 2 - 1) := by
+  have hq1 : 1 < q := by linarith
+  have h14 : q ^ 13 * (q ^ 2 - 1) < 1 := by
+    have hscale :
+        (100 : R) ^ 15 * (q ^ 13 * (q ^ 2 - 1)) =
+          (100 * q) ^ 13 * ((100 * q) ^ 2 - (100 : R) ^ 2) := by ring
+    have ha0 : (0 : R) ≤ 100 * q := by linarith
+    have hp1 : (100 * q) ^ 13 ≤ (111 : R) ^ 13 := pow_le_pow_left₀ ha0 hqhi 13
+    have hp2 : (100 * q) ^ 2 - (100 : R) ^ 2 ≤ (111 : R) ^ 2 - (100 : R) ^ 2 := by nlinarith
+    have hp2a : (0 : R) ≤ (100 * q) ^ 2 - (100 : R) ^ 2 := by nlinarith
+    have hprod :
+        (100 * q) ^ 13 * ((100 * q) ^ 2 - (100 : R) ^ 2) ≤
+          (111 : R) ^ 13 * ((111 : R) ^ 2 - (100 : R) ^ 2) :=
+      mul_le_mul hp1 hp2 hp2a (pow_nonneg (by norm_num) 13)
+    have hcert : (111 : R) ^ 13 * ((111 : R) ^ 2 - (100 : R) ^ 2) < (100 : R) ^ 15 := by norm_num
+    have hmul_lt : (100 : R) ^ 15 * (q ^ 13 * (q ^ 2 - 1)) < (100 : R) ^ 15 * 1 := by linarith
+    exact lt_of_mul_lt_mul_left hmul_lt (pow_nonneg (by norm_num) 15)
+  have h16 : 1 < q ^ 15 * (q ^ 2 - 1) := by
+    have hscale :
+        (1000 : R) ^ 17 * (q ^ 15 * (q ^ 2 - 1)) =
+          (1000 * q) ^ 15 * ((1000 * q) ^ 2 - (1000 : R) ^ 2) := by ring
+    have hb0 : (0 : R) ≤ 1000 * q := by linarith
+    have hp1 : (1106 : R) ^ 15 ≤ (1000 * q) ^ 15 := pow_le_pow_left₀ (by norm_num) hqlo 15
+    have hp2 : (1106 : R) ^ 2 - (1000 : R) ^ 2 ≤ (1000 * q) ^ 2 - (1000 : R) ^ 2 := by nlinarith
+    have hp2a : (0 : R) ≤ (1106 : R) ^ 2 - (1000 : R) ^ 2 := by norm_num
+    have hprod :
+        (1106 : R) ^ 15 * ((1106 : R) ^ 2 - (1000 : R) ^ 2) ≤
+          (1000 * q) ^ 15 * ((1000 * q) ^ 2 - (1000 : R) ^ 2) :=
+      mul_le_mul hp1 hp2 hp2a (pow_nonneg hb0 15)
+    have hcert : (1000 : R) ^ 17 < (1106 : R) ^ 15 * ((1106 : R) ^ 2 - (1000 : R) ^ 2) := by
+      norm_num
+    have hmul_gt : (1000 : R) ^ 17 * 1 < (1000 : R) ^ 17 * (q ^ 15 * (q ^ 2 - 1)) := by linarith
+    exact lt_of_mul_lt_mul_left hmul_gt (pow_nonneg (by norm_num) 17)
+  exact ⟨hq1, h14, h16⟩
+
 /-- **Theorem 7 (`cross_sector_f2_f6_f19_n70_uv_seesaw_lock`):**
 Directly composes imported `F2F6BringCeilingAndDoubletSeesaw.f2_n70_even_rung_ceiling_k4c_le_7`
 and `f6_minimal_fundamental_selects_1110` with the exact `571`-cleared two-stage Left–Right `(1,1,0)`
@@ -389,7 +424,8 @@ theorem cross_sector_f2_f6_f19_n70_uv_seesaw_lock
     (∀ Nchi NDel : ℕ, F6MinimalFundamentalBreakingPremise Nchi NDel ↔ Nchi = 1 ∧ NDel = 0) ∧
     571 * LUV = -sm1Tri u1 u2 u3 ∧
     88 * u3 = 288 * u2 - 75 * uEM + 571 * LIR := by
-  have hf2 := f2_n70_even_rung_ceiling_k4c_le_7 q qi hinv hqlo hqhi
+  have hw := w14_16_window_of_bracket_1106_111 q hqlo hqhi
+  have hf2 := f2_n70_even_rung_ceiling_k4c_le_7 q qi hinv hw.1 hw.2.1 hw.2.2
   have huv : 571 * LUV = -sm1Tri u1 u2 u3 := by
     unfold sm1Tri
     linear_combination 115 * h1 - 333 * h2 + 218 * h3 + 571 * hLUV
@@ -497,7 +533,8 @@ theorem fn_table_post_wave7_master_capstone
     (10 + 2 + 2 + 48 = 62 ∧ 17 + 2 + 8 + 2 = 29) := by
   have hn64 := cross_sector_n64_bulk_gap_universal_generator P.hinv
   have hyuk := cross_sector_f11_f15_f16_n5_n32_yukawa_bridge P.hinv P.hq1 4
-  have hf2 := f2_n70_even_rung_ceiling_k4c_le_7 q qi P.hinv P.hqlo P.hqhi
+  have hw := w14_16_window_of_bracket_1106_111 q P.hqlo P.hqhi
+  have hf2 := f2_n70_even_rung_ceiling_k4c_le_7 q qi P.hinv hw.1 hw.2.1 hw.2.2
   have hobs := cross_sector_root_independence_obstructions P.hinv
     P.hdL_lo P.hdL_hi P.htF_lo P.htF_hi
   have hacc := cross_sector_n_table_and_f_table_exact_accounting

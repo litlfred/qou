@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-gauge-hecke-braid-three-faithful",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:gauge-hecke-braid-three-faithful",
+  "kind": "proof",
+  "title": "Proof that the Hecke representation of $B_3$ is faithful",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gauge-hecke-braid-three-faithful"
+  ],
+  "cites": [
+    "references/kassel2008",
+    "references/birman1974"
+  ],
+  "text": "gauge-hecke-braid-three-faithful-proof.md",
+  "provenance": "authored"
+}

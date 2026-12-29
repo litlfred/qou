@@ -1,6 +1,7 @@
 import Mathlib.Tactic
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import QOU.Core.RingInverse
 
 /-!
 # M_tower front F10: algebraic Haar moments, ladder Kron no-go, and exclusion-gas shift
@@ -32,11 +33,6 @@ section Ring
 
 variable {K : Type*} [CommRing K]
 
-private theorem inverse_eq_of_mul_eq_one' {x y : K} (h : x * y = 1) : Ring.inverse x = y := by
-  have hx : IsUnit x := isUnit_of_mul_eq_one x y h
-  calc Ring.inverse x = Ring.inverse x * (x * y) := by rw [h, mul_one]
-    _ = y := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hx, one_mul]
-
 /-- `[n]⁻¹ = q u^n (1 − u²)/(1 − u^{2n})` (`u = q⁻¹`), with `1 − u^{2n}` a unit. -/
 theorem inv_n_qint_eq_haar_moment (q : Kˣ) {n : ℕ}
     (hd2 : IsUnit (1 - ((↑q⁻¹ : K) ^ 2) ^ n)) :
@@ -50,7 +46,7 @@ theorem inv_n_qint_eq_haar_moment (q : Kˣ) {n : ℕ}
   rw [← pow_mul, mul_comm 2 n, pow_mul] at eJ ⊢
   have hI : Ring.inverse ((q : K) ^ n - (↑q⁻¹ : K) ^ n) =
       (↑q⁻¹ : K) ^ n * Ring.inverse (1 - ((↑q⁻¹ : K) ^ n) ^ 2) := by
-    apply inverse_eq_of_mul_eq_one'
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
     linear_combination eJ + Ring.inverse (1 - ((↑q⁻¹ : K) ^ n) ^ 2) * hqnun
   rw [hI]
   generalize Ring.inverse (1 - ((↑q⁻¹ : K) ^ n) ^ 2) = J at *
@@ -67,7 +63,7 @@ theorem symm_coeff_forced (q : Kˣ) {a c : K} {n : ℕ}
   have e2 : ((q : K) - ↑q⁻¹) * Ring.inverse ((q : K) - ↑q⁻¹) = 1 := Ring.mul_inverse_cancel _ hh
   have hI : Ring.inverse (((q : K) ^ n - (↑q⁻¹ : K) ^ n) * Ring.inverse ((q : K) - ↑q⁻¹)) =
       Ring.inverse ((q : K) ^ n - (↑q⁻¹ : K) ^ n) * ((q : K) - ↑q⁻¹) := by
-    apply inverse_eq_of_mul_eq_one'
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
     linear_combination Ring.inverse ((q : K) - ↑q⁻¹) * ((q : K) - ↑q⁻¹) * e1 + e2
   rw [hI]
   linear_combination Ring.inverse ((q : K) ^ n - (↑q⁻¹ : K) ^ n) * ha - a * e1
@@ -81,7 +77,7 @@ theorem midpoint_weight (q : Kˣ) (m : ℕ) :
   · have hPQ : (↑q⁻¹ : K) ^ (2 * m) * (q : K) ^ (2 * m) = 1 := by
       rw [← mul_pow, mul_comm, hqu, one_pow]
     have hI : Ring.inverse ((↑q⁻¹ : K) ^ (2 * m + 1)) = (q : K) ^ (2 * m) * (q : K) := by
-      apply inverse_eq_of_mul_eq_one'
+      apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
       rw [pow_succ]
       linear_combination (q : K) * (↑q⁻¹ : K) * hPQ + hqu
     rw [hI, pow_add]
@@ -99,7 +95,7 @@ theorem zD_eq_q_sub_inv_qint2 (q : Kˣ) (h1 : IsUnit ((q : K) ^ 2 + 1)) :
   have hqu : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
   have eJ : ((q : K) ^ 2 + 1) * Ring.inverse ((q : K) ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ h1
   have hI : Ring.inverse ((q : K) + ↑q⁻¹) = (q : K) * Ring.inverse ((q : K) ^ 2 + 1) := by
-    apply inverse_eq_of_mul_eq_one'
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
     linear_combination eJ + Ring.inverse ((q : K) ^ 2 + 1) * hqu
   rw [hI]
   linear_combination (q : K) * eJ
@@ -111,7 +107,7 @@ theorem kappa4_eq (q : Kˣ) (h1 : IsUnit ((q : K) ^ 2 + 1)) :
   intro z
   have hqu : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
   have eJ : ((q : K) ^ 2 + 1) * Ring.inverse ((q : K) ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ h1
-  have hIq : Ring.inverse (q : K) = ↑q⁻¹ := inverse_eq_of_mul_eq_one' hqu
+  have hIq : Ring.inverse (q : K) = ↑q⁻¹ := QOU.Core.RingInverse.inverse_eq_of_mul_eq_one hqu
   simp only [z]
   rw [hIq, ← Ring.inverse_pow]
   generalize Ring.inverse ((q : K) ^ 2 + 1) = J at *
@@ -125,12 +121,12 @@ theorem qint3_div_qint2_sq (q : Kˣ) (h1 : IsUnit ((q : K) ^ 2 + 1)) :
       ((q : K) ^ 4 + (q : K) ^ 2 + 1) * Ring.inverse (((q : K) ^ 2 + 1) ^ 2) := by
   have hqu : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
   have eJ : ((q : K) ^ 2 + 1) * Ring.inverse ((q : K) ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ h1
-  have hIq : Ring.inverse (q : K) = ↑q⁻¹ := inverse_eq_of_mul_eq_one' hqu
+  have hIq : Ring.inverse (q : K) = ↑q⁻¹ := QOU.Core.RingInverse.inverse_eq_of_mul_eq_one hqu
   have hIq2 : Ring.inverse ((q : K) ^ 2) = (↑q⁻¹ : K) ^ 2 :=
-    inverse_eq_of_mul_eq_one' (by rw [← mul_pow, hqu, one_pow])
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by rw [← mul_pow, hqu, one_pow])
   have hI : Ring.inverse ((((q : K) ^ 2 + 1) * ↑q⁻¹) ^ 2) =
       Ring.inverse ((q : K) ^ 2 + 1) ^ 2 * (q : K) ^ 2 := by
-    apply inverse_eq_of_mul_eq_one'
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
     linear_combination ((q : K) ^ 2 * (↑q⁻¹ : K) ^ 2 * (Ring.inverse ((q : K) ^ 2 + 1) *
       (q : K) ^ 2 + Ring.inverse ((q : K) ^ 2 + 1) + 1)) * eJ + ((q : K) * ↑q⁻¹ + 1) * hqu
   rw [hIq, hIq2, hI, ← Ring.inverse_pow]
@@ -223,7 +219,7 @@ theorem verma_coeff (q : Kˣ) {t : K} (ht : IsUnit t) (k : ℕ)
     Ring.mul_inverse_cancel _ hB
   have hI : Ring.inverse (t * Ring.inverse (1 - (↑q⁻¹ : K) ^ 2)) =
       Ring.inverse t * (1 - (↑q⁻¹ : K) ^ 2) := by
-    apply inverse_eq_of_mul_eq_one'
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
     linear_combination (Ring.inverse t * t) * eB + et
   rw [inv_n_qint_eq_haar_moment q hA, hI, mul_pow, pow_succ t k]
   rw [pow_succ (q : K) k] at hqnun
@@ -238,7 +234,7 @@ theorem bar_zD (q : Kˣ) (h1 : IsUnit ((q : K) ^ 2 + 1)) :
   have hqu : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
   have eJ : ((q : K) ^ 2 + 1) * Ring.inverse ((q : K) ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ h1
   have hI : Ring.inverse ((↑q⁻¹ : K) ^ 2 + 1) = (q : K) ^ 2 * Ring.inverse ((q : K) ^ 2 + 1) := by
-    apply inverse_eq_of_mul_eq_one'
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
     linear_combination eJ + ((q : K) * ↑q⁻¹ + 1) * Ring.inverse ((q : K) ^ 2 + 1) * hqu
   rw [hI]
   generalize Ring.inverse ((q : K) ^ 2 + 1) = J at *
@@ -264,7 +260,7 @@ private theorem ringEquiv_inverse (β : K ≃+* K) (x : K) :
   by_cases hx : IsUnit x
   · have h : β x * β (Ring.inverse x) = 1 := by
       rw [← map_mul, Ring.mul_inverse_cancel _ hx, map_one]
-    exact (inverse_eq_of_mul_eq_one' h).symm
+    exact (QOU.Core.RingInverse.inverse_eq_of_mul_eq_one h).symm
   · have hb : ¬ IsUnit (β x) := fun h => hx (by simpa using h.map β.symm.toRingHom)
     rw [Ring.inverse_non_unit _ hx, Ring.inverse_non_unit _ hb, map_zero]
 

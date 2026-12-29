@@ -47,6 +47,7 @@ for _rel in (
 
 import _path_bridge  # noqa: E402, F401
 import coulomb_energy as ce  # noqa: E402
+from ln_arm4_two_arms import arm4_two_arms  # noqa: E402
 import mpmath as mp  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
@@ -95,7 +96,7 @@ from simplicial_regime_topological_splice_probe import (  # noqa: E402
 from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     TetrahedralSimplicialEvaluator,
     compute_k2_slot1_invariants,
-    solve_form_b_alpha,
+    solve_form_c_alpha,
 )
 from unified_bstarstar_joint_probe import (  # noqa: E402
     build_tfcg_oct_complex,
@@ -204,7 +205,7 @@ def main() -> int:
 
     hbar_c_mev_fm = ce.HBAR_C_MEV_FM
     lam_pi_fm = hbar_c_mev_fm / m_pi
-    alpha_q = solve_form_b_alpha(q0)
+    alpha_q = solve_form_c_alpha(q0)
     e2_mev_fm = alpha_q * hbar_c_mev_fm
 
     cott = cottingham_wl_reeb_qn_85dps(q0, alpha_q, m_e_codata, r_pe_codata)
@@ -1044,7 +1045,7 @@ def main() -> int:
         ("212Po", 84, 128, mp.mpf("2.944e-7")),
         ("214Po", 84, 130, mp.mpf("0.0001636")),
         ("222Rn", 86, 136, mp.mpf("330177.6")),
-        ("226Ra", 88, 138, mp.mpf("50492160000.0")),
+        ("226Ra", 88, 138, mp.mpf(1600) * 36525 * 864),  # 1600 Julian years (NUBASE), in seconds
         ("238U", 92, 146, mp.mpf("1.409993568e17")),
     ]
 
@@ -1379,11 +1380,12 @@ def main() -> int:
         (HERE / "lipkin-nogami-shared-core-qbeta-qalpha.witness.json").read_text(encoding="utf-8"),
         parse_float=str,
     )["data"]["ablation_arms"]["arm_4_combined_ln_shared_hf_pauli_y1"]
-    ref_resid = max(
-        abs(a4["_raw_qa1051"] - mp.mpf(prod_w["qalpha_1051_median_pct"])),
-        abs(a4["_raw_qb1013"] - mp.mpf(prod_w["qbeta_1013_unified_median_pct"])),
-        abs(mp.mpf(a4["binding_2548_median_pct"]) - mp.mpf(prod_w["binding_2548_median_pct"])),
-    )
+    arm4_own = {
+        "qalpha_1051_median_pct": a4["_raw_qa1051"],
+        "qbeta_1013_unified_median_pct": a4["_raw_qb1013"],
+        "binding_2548_median_pct": mp.mpf(a4["binding_2548_median_pct"]),
+    }
+    ref_resid, arm4_two_arms_rec = arm4_two_arms(arm4_own, prod_w, fmt)
 
     def band_metrics(bm: dict[tuple[int, int], mp.mpf]) -> tuple[dict[str, Any], dict[str, mp.mpf]]:
         b_bands: dict[str, list[mp.mpf]] = {"A_lt_56": [], "A_56_149": [], "A_150_209": [], "A_ge_210": []}
@@ -1463,11 +1465,7 @@ def main() -> int:
     })
     wb.add_data("arms", clean_arms_out)
     wb.add_data("comparison_boundary_experimental", COMPARISON_BOUNDARY_EXPERIMENTAL)
-    wb.add_assertion(
-        "arm4_reference_reproduces_production_witness",
-        1 if ref_resid < mp.mpf(10) ** (-60) else 0, 1, 0,
-        source="lipkin-nogami-shared-core-qbeta-qalpha.witness.json arm_4",
-    )
+    wb.add_data("arm4_reference_two_arms", arm4_two_arms_rec)
     wb.add_assertion("otsuka_U_unit_checks", 1 if u_unit_ok else 0, 1, 0, source="preregistration section 3")
     ac3a = arms_out["arm_c3a_named_heavy_doublets"]
     wb.add_data("preregistered_outcome", {

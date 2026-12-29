@@ -1,6 +1,7 @@
 import Leitner2005.RingTheory.GroebnerShirshov.UEAUnits
 import Mathlib.Algebra.Lie.DirectSum
 import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # The units of `U(L)^{⊗3}` are scalars
@@ -13,6 +14,8 @@ Lie algebra with a basis over a domain (`tensor_exists_algebraMap_eq`).
 namespace GroebnerShirshov.PBW
 
 open scoped TensorProduct DirectSum
+
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 universe u v w
 
@@ -57,7 +60,7 @@ theorem incl_ι (i : Fin 3) (x : L) :
 theorem incl_commute {i j : Fin 3} (h : i ≠ j) (a b : U) : Commute (incl i a) (incl j b) := by
   refine commute_of_ι _ _ (fun x y => ?_) a b
   rw [incl_ι, incl_ι, commute_iff_lie_eq, ← LieHom.map_lie]
-  refine (congrArg _ ?_).trans (LieHom.map_zero _)
+  refine (congrArg _ ?_).trans (map_zero _)
   exact DirectSum.lie_of_of_ne (fun _ => L) h x y
 
 /-- `U(L)^{⊗3} → U(L ⊕ L ⊕ L)`. -/

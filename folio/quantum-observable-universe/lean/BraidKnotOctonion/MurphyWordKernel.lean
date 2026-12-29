@@ -236,7 +236,7 @@ theorem repr_eq_zero_of_kills {h : QOU.Hecke.IwahoriHecke K q n} (hh : Kills d h
   have hwf : WellFounded fun a b : PartOf (n + 1) => lexGtOn (n + 1) b a :=
     haveI : IsTrans (PartOf (n + 1)) fun a b => lexGtOn (n + 1) b a :=
       ⟨fun _ _ _ h1 h2 => (instIsTransLexGtOn (n + 1)).trans _ _ _ h2 h1⟩
-    haveI : IsIrrefl (PartOf (n + 1)) fun a b => lexGtOn (n + 1) b a :=
+    haveI : Std.Irrefl (fun a b : PartOf (n + 1) => lexGtOn (n + 1) b a) :=
       ⟨fun a => (instIsIrreflLexGtOn (n + 1)).irrefl a⟩
     haveI : Finite (PartOf (n + 1)) := inferInstance
     Finite.wellFounded_of_trans_of_irrefl _

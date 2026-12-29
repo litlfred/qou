@@ -80,7 +80,7 @@ theorem bonded_word_splits (X σ : A) (q qi s : R) (hs : s * (q + qi) = 1) :
 
 /-- **C1 at the trace level.** For any `R`-linear trace, the two projected bonded traces
 add up to the bare bonded trace. -/
-theorem trace_splits (tr : A →ₗ[R] R) (X σ : A) (q qi s : R) (hs : s * (q + qi) = 1) :
+theorem trace_splits (tr : A →+ R) (X σ : A) (q qi s : R) (hs : s * (q + qi) = 1) :
     tr (X * (s • (σ + qi • (1 : A)))) + tr (X * (s • (q • (1 : A) - σ))) = tr X := by
   rw [← map_add, bonded_word_splits X σ q qi s hs]
 

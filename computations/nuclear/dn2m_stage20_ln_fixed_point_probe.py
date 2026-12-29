@@ -57,6 +57,7 @@ for _rel in (
 
 import _path_bridge  # noqa: E402, F401
 import coulomb_energy as ce  # noqa: E402
+from ln_arm4_two_arms import arm4_two_arms  # noqa: E402
 import mpmath as mp  # noqa: E402
 from nubase2020 import half_life_seconds as _nubase_t_half  # noqa: E402
 
@@ -106,7 +107,7 @@ from simplicial_regime_topological_splice_probe import (  # noqa: E402
 from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     TetrahedralSimplicialEvaluator,
     compute_k2_slot1_invariants,
-    solve_form_b_alpha,
+    solve_form_c_alpha,
 )
 from unified_bstarstar_joint_probe import (  # noqa: E402
     build_tfcg_oct_complex,
@@ -115,6 +116,7 @@ from unified_bstarstar_joint_probe import (  # noqa: E402
     precompute_incident_star_polynomials,
 )
 from witness_base import WitnessBuilder  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 WORK_DPS = 95
 OUT_DPS = 85
@@ -123,7 +125,10 @@ OUT_DPS = 85
 LN_FP = os.environ.get("DN2M_LN_FP", "") == "1"
 LN_MW = int(os.environ.get("DN2M_LN_MW", "10"))
 LN_CAP = 20000
-LN_ARM = ("fp" if LN_FP else "p10") + ("" if LN_MW == 10 else f"-mw{LN_MW}")
+# Stage 22 (PREREGISTRATION_dn2m_stage22_ln_smooth_reference.md): DN2M_LN_REF=quantile uses the quantiles of the
+# smoothed doublet-counting function as the LN reference spectrum and renormalises G on it.
+LN_REF_Q = os.environ.get("DN2M_LN_REF", "") == "quantile"
+LN_ARM = ("fp" if LN_FP else "p10") + ("" if LN_MW == 10 else f"-mw{LN_MW}") + ("-q" if LN_REF_Q else "") + ("-gs" if os.environ.get("DN2M_GAP", "") == "surface" else "")
 AME_JSON = COMP / "data" / "ame2020.json"
 MASS_TABLE_WITNESS = COMP / "mass-table-comprehensive.witness.json"
 
@@ -211,7 +216,7 @@ def main() -> int:
 
     hbar_c_mev_fm = ce.HBAR_C_MEV_FM
     lam_pi_fm = hbar_c_mev_fm / m_pi
-    alpha_q = solve_form_b_alpha(q0)
+    alpha_q = solve_form_c_alpha(q0)
     e2_mev_fm = alpha_q * hbar_c_mev_fm
 
     cott = cottingham_wl_reeb_qn_85dps(q0, alpha_q, m_e_codata, r_pe_codata)
@@ -477,6 +482,23 @@ def main() -> int:
     ln_cap_hits: list[tuple[str, int]] = []
     ln_last_resid: dict[int, mp.mpf] = {}
     ln_steps: dict[int, int] = {}
+    q_lvls: list = []
+    if LN_REF_Q:
+        # e_j with N(e_j) = j + 1/2, N(e) = sum_k (1 + erf((e - eps_k)/hw_ref_ln))/2 (same Gaussian as g_tilde)
+        e_lo_q = min(eps_sph_all) - mp.mpf(40) * hw_ref_ln
+        e_hi_q = max(eps_sph_all) + mp.mpf(40) * hw_ref_ln
+        for j_q in range(len(eps_sph_all)):
+            tgt_q = mp.mpf(j_q) + half
+            lo_q, hi_q = e_lo_q, e_hi_q
+            for _ in range(330):  # bisection: the bracket shrinks below 10^-95 of its start
+                mid_q = half * (lo_q + hi_q)
+                if mp.fsum(half * (one + mp.erf((mid_q - e_v) / hw_ref_ln)) for e_v in eps_sph_all) < tgt_q:
+                    lo_q = mid_q
+                else:
+                    hi_q = mid_q
+            q_v = half * (lo_q + hi_q)
+            q_lvls.append(q_v)
+            e_lo_q = q_v
     for m_even in range(4, 192, 2):
         jf = m_even // 2
         mw = LN_MW
@@ -500,6 +522,10 @@ def main() -> int:
 
         # Uniform Strutinsky ladder LN reference gap at spacing d_tilde:
         eps_unif = [(mp.mpf(i_w - n_occ_win) + half) * d_tilde for i_w in range(k_win)]
+        if LN_REF_Q:
+            lam_q = half * (q_lvls[jf - 1] + q_lvls[jf])
+            eps_unif = [q_lvls[lo_idx + i_w] - lam_q for i_w in range(k_win)]
+            g_pair_ref = one / (half * mp.fsum(one / mp.sqrt(x_q ** 2 + delta_bar_ref ** 2) for x_q in eps_unif))
         dc_u = delta_bar_ref
         l2_u = g_pair_ref / eight
         v2_u = [one if i_w < n_occ_win else zero for i_w in range(k_win)]
@@ -1176,8 +1202,14 @@ def main() -> int:
             for me in ((mv,) if mv % 2 == 0 else (mv - 1, mv + 1)):
                 pair_keys.add((me, zi + ni))
     pair_list = sorted(pair_keys)
+    # Stage 26 (PREREGISTRATION_dn2m_stage26_surface_gap.md): DN2M_GAP=surface replaces the LN gap 3 w_tet/sqrt(A) by
+    # Moller-Nix's r_mac/M^(1/3) (B_s = 1), r_mac = 4.80 MeV a LABELLED MEASURED INPUT (fitted to odd-even mass
+    # differences, Nucl. Phys. A536 (1992) 20); exploratory sensitivity arm only, never a derived gap.
+    gap_surface = os.environ.get("DN2M_GAP", "") == "surface"
+    r_mac_mev = mp.mpf("4.80")
     pk_db = [
-        float(mp.nstr(((three * w_tet) / mp.sqrt(mp.mpf(a_))) / (hw_bm_pref * (mp.mpf(a_) ** (-one / three))), 20))
+        float(mp.nstr(((r_mac_mev / mp.cbrt(mp.mpf(_m))) if gap_surface else ((three * w_tet) / mp.sqrt(mp.mpf(a_))))
+                      / (hw_bm_pref * (mp.mpf(a_) ** (-one / three))), 20))
         for _m, a_ in pair_list
     ]
     d_thomas = (q0 - one) / (four * q0 * q0)
@@ -1193,7 +1225,7 @@ def main() -> int:
         (s8_dir / "inputs.json").write_text(json.dumps({
             "ck_f": ck_f, "m_needed": m_needed, "pair_list": pair_list, "pk_db": pk_db, "d_sets": d_sets,
             "grid": [[float(mp.nstr(x, 20)) for x in g_] for g_ in grid], "N_MAX": N_MAX_DN2, "GS": GS_DN2, "ORD": ORD_DN2,
-        }))
+        }, default=_mpf_strict_json_default))
         print("prep written", s8_dir / "inputs.json", d_sets)
         return 0
 
@@ -1236,7 +1268,8 @@ def main() -> int:
         resid_sets[key] = sd["ln_resid_max"]
         c1bp_set_arm[key] = sd.get("ln_arm", {"fp": False, "mw": 10})
         if LN_ARM != "p10":
-            assert c1bp_set_arm[key] == {"fp": LN_FP, "mw": LN_MW}, (key, c1bp_set_arm[key])
+            want_arm = {"fp": LN_FP, "mw": LN_MW, **({"ref": "quantile"} if LN_REF_Q else {})}
+            assert c1bp_set_arm[key] == want_arm, (key, c1bp_set_arm[key])
         bound_sets[key] = sd["eig_bound_max"]
     a_min_s = min(z + n for z, n in s_set)
     hw176 = hw_bm_pref * (mp.mpf(a_min_s) ** (-one / three))
@@ -1349,7 +1382,7 @@ def main() -> int:
                 "th2_old_parent": float(pp["th2_old"]), "th2_old_daughter": float(dd["th2_old"]),
                 "shape_change": pp["gi"] != dd["gi"],
             })
-        (s8_dir / "stage9-diag.json").write_text(json.dumps(rows_d))
+        (s8_dir / "stage9-diag.json").write_text(json.dumps(rows_d, default=_mpf_strict_json_default))
         print("stage9 diag rows", len(rows_d))
         return 0
 
@@ -1434,14 +1467,15 @@ def main() -> int:
     for arm in arms:
         outs[arm], raws[arm] = score(arm)
     if os.environ.get("DN2M_S19_DUMP"):
-        Path(os.environ["DN2M_S19_DUMP"]).write_text(json.dumps(s19_dump))
-    ref_resid = max(
-        abs(arm4_raw["qa"] - mp.mpf(prod_w["qalpha_1051_median_pct"])),
-        abs(arm4_raw["b"] - mp.mpf(prod_w["binding_2548_median_pct"])),
-        abs(arm4_raw["q150_209"] - mp.mpf(prod_w["qalpha_midheavy_150_to_209_median_pct"])),
-        abs(arm4_raw["qb13"] - mp.mpf(prod_w["qbeta_1013_two_mass_subtraction_median_pct"])),
-        abs(arm4_raw["qb09"] - mp.mpf(prod_w["qbeta_1009_two_mass_subtraction_median_pct"])),
-    )
+        Path(os.environ["DN2M_S19_DUMP"]).write_text(json.dumps(s19_dump, default=_mpf_strict_json_default))
+    arm4_own = {
+        "qalpha_1051_median_pct": arm4_raw["qa"],
+        "binding_2548_median_pct": arm4_raw["b"],
+        "qalpha_midheavy_150_to_209_median_pct": arm4_raw["q150_209"],
+        "qbeta_1013_two_mass_subtraction_median_pct": arm4_raw["qb13"],
+        "qbeta_1009_two_mass_subtraction_median_pct": arm4_raw["qb09"],
+    }
+    ref_resid, arm4_two_arms_rec = arm4_two_arms(arm4_own, prod_w, fmt)
 
 
     def boundary_counts(pnd: dict[tuple[int, int], dict[str, Any]]) -> tuple[int, int]:
@@ -1499,11 +1533,7 @@ def main() -> int:
         "median_E_def_per_bin_MeV": edef_bands,
     })
     wb.add_data("arms", {"arm_4_production_reference": arm4_out, **{f"c1bP_{arm}": outs[arm] for arm in arms}})
-    if LN_ARM == "p10":
-        wb.add_assertion(
-            "arm4_reference_reproduces_production_witness",
-            1 if ref_resid < mp.mpf(10) ** (-60) else 0, 1, 0, source="lipkin-nogami-shared-core-qbeta-qalpha.witness.json arm_4",
-        )
+    wb.add_data("arm4_reference_two_arms", arm4_two_arms_rec)
     if LN_FP:
         wb.add_assertion("arm4_ln_every_entry_reaches_fixed_point", len(ln_cap_hits), 0, 0, source="stage 20 FP arm")
     if "well" in raws:

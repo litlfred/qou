@@ -543,7 +543,7 @@ theorem linearIndependent_of_joint_eigenvectors {k : Type} [Field k]
       have ht : t = {j} := Finset.eq_singleton_iff_unique_mem.mpr
         ⟨hj, fun x hx => Finset.card_le_one.mp hcard x hx j hj⟩
       rw [ht, Finset.sum_singleton] at hrel
-      exact (smul_eq_zero.mp hrel).resolve_right (hnz j)
+      exact (eq_zero_or_eq_zero_of_smul_eq_zero hrel).resolve_right (hnz j)
     · push_neg at hcard
       -- a second support element i₀ ≠ j
       obtain ⟨i₀, hi₀t, hi₀j⟩ : ∃ i₀ ∈ t, i₀ ≠ j := by

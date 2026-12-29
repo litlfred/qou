@@ -72,6 +72,17 @@ NUMSTR = re.compile(r"^-?\d+\.\d{20,}$")
 # zeros) a value makes no high-precision claim at all.
 MIN_SIG_FRAC = 17
 
+# A double whose EXACT binary expansion terminates within this many
+# significant digits is a short dyadic fraction (denominator 2^k with k
+# small). A double stores such a value exactly, so a string that reproduces
+# that expansion exactly, followed only by zeros, invents no precision: it is
+# the exact value, not padding. Example: g_bar = -q^-4 [3]_q at q = 8/7 is
+# exactly -472017/262144 = -1.800601959228515625 (yukawa bridge probe).
+# A float landing on such a short fraction by chance needs ~35 of its 53
+# mantissa bits to vanish, about 1 in 2^35. Owner ruling 2026-12-26 (card
+# "Teach audit exact dyadics").
+EXACT_DYADIC_MAX_SIG = 30
+
 # Cheap pre-filter only. A value further than this from the nearest binary64
 # cannot be that double's expansion, so it is rejected without the exact test
 # below. It is NOT the discriminator — see `is_double_expansion`.
@@ -143,7 +154,26 @@ def is_f64_padded(s: str) -> bool:
     if abs(x - mpf(float(x))) / abs(x) >= F64_GAP:
         return False
     # Then the exact question, which proximity cannot answer.
-    return is_double_expansion(t)
+    if not is_double_expansion(t):
+        return False
+    return not is_exact_short_dyadic(t)
+
+
+def is_exact_short_dyadic(t: str) -> bool:
+    """Is `t` EXACTLY a double whose binary expansion has at most
+    EXACT_DYADIC_MAX_SIG significant digits? Then it is an exact value."""
+    try:
+        d = float(mpf(t))
+        dec = Decimal(t)
+    except (InvalidOperation, ValueError):
+        return False
+    exact = Decimal(d)                 # the double's exact value
+    if dec != exact:
+        return False                   # shown digits are truncated/rounded
+    # Count digits by hand: Decimal.normalize() rounds to the context
+    # precision (28), which would make every double look short.
+    digits = "".join(map(str, exact.as_tuple().digits)).strip("0")
+    return len(digits) <= EXACT_DYADIC_MAX_SIG
 
 
 def real_digits(s: str) -> str:
@@ -243,6 +273,14 @@ def self_test() -> int:
         ("3477.23000000000001818989403545856475830078125", True),          # mpf built at 15 dps
         ("0.000000001000000000000000062281591457779856418897068692786", True),
         ("0.10000000000000000555111512312578270211815834045410", True),    # mpf(0.1) @50 dps
+        # --- exact short dyadics (owner ruling 2026-12-26): the true value is
+        # a fraction 2^-k with small k, so its expansion is the double's and
+        # nothing is invented.
+        ("-1.800601959228515625000000000000000000000000000000000000000000", False),  # -472017/262144
+        ("0.12500000000000000000000000000000000000000000000000", False),   # 1/8
+        # a double whose expansion is long must still be caught even when the
+        # shown string ends in zeros after it
+        ("0.1000000000000000055511151231257827021181583404541015625000", True),
     ]
     bad = [(s, e, is_f64_padded(s)) for s, e in cases if is_f64_padded(s) != e]
     if bad:

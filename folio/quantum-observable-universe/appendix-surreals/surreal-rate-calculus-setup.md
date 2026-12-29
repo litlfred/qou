@@ -1,5 +1,4 @@
-Let $\varepsilon \in \mathrm{Der}(A)$ be the Reeb infinitesimal
-([Reeb infinitesimal](#def:reeb-epsilon))
+Let $\varepsilon$ be a [Reeb infinitesimal](#def:reeb-epsilon)
 and let $q = 1 + \varepsilon$
 ([$q$ from $\varepsilon$](#def:q-from-epsilon))
 be the associated :refterm[aether deformation parameter]{#aether-parameter}.  Work inside the ordered field

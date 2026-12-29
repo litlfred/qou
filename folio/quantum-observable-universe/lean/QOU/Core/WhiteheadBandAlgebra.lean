@@ -1,5 +1,8 @@
 import Mathlib.Tactic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The algebra under the Whitehead sharp band
 
@@ -50,11 +53,10 @@ theorem prod_Icc_reflect {R : Type*} [CommMonoid R] (f : ℕ → R) {M k : ℕ} 
     ?_ ?_ ?_ ?_ ?_
   · intro j hj; simp only [Finset.mem_Icc] at hj ⊢; omega
   · intro j hj; simp only [Finset.mem_Icc] at hj ⊢; omega
-  · intro j hj; simp only [Finset.mem_Icc] at hj; dsimp only; omega
-  · intro j hj; simp only [Finset.mem_Icc] at hj; dsimp only; omega
+  · intro j hj; simp only [Finset.mem_Icc] at hj; omega
+  · intro j hj; simp only [Finset.mem_Icc] at hj; omega
   · intro j hj
     simp only [Finset.mem_Icc] at hj
-    dsimp only
     exact (hf j (by omega)).symm
 
 /-- **The symmetric split.**  For a positive reflection-symmetric sequence `S` on `0..M` with

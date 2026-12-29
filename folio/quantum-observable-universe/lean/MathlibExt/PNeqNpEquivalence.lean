@@ -25,9 +25,9 @@ everything that is not the irreducible open kernel:
   non-vanishing, already yields the conclusion; the equivalence adds
   nothing beyond its faithful direction.
 * `chi_mod_vanishes_iff` — the Kummer filtration arithmetic of the
-  derived value: $-6 \bmod n = 0 \iff n \mid 6$, i.e. the classically
-  transparent torsion levels are exactly the
-  Jaeger--Vertigan--Welsh tractable set $n \mid 6$.
+  derived value: $-6 \bmod n = 0 \iff n \mid 6$, i.e. the torsion
+  levels at which it vanishes are the divisors of $6$. The Jaeger--Vertigan--Welsh
+  tractable orders are $1, 2, 3, 4, 6$, which is a different set.
 * `nontorsion_of_one_lt` — any real $q > 1$ (in particular the
   substrate $q_0 \approx 1.10998$) is non-torsion in
   $\mathbb{G}_m(\mathbb{R})$: no positive power returns to $1$, so no
@@ -93,8 +93,7 @@ theorem conclusion_of_faithful {P : Prop} {r : ℝ} (hr : r ≠ 0)
 
 /-- **Kummer arithmetic of the derived value (sorry-free).**  With
     $\chi(A) = -6$, the mod-$n$ reduction of the obstruction vanishes
-    exactly at the Jaeger--Vertigan--Welsh classically tractable
-    torsion levels $n \mid 6$. -/
+    exactly at the torsion levels $n \mid 6$. -/
 theorem chi_mod_vanishes_iff (n : ℤ) : (-6 : ℤ) % n = 0 ↔ n ∣ 6 := by
   rw [← Int.dvd_iff_emod_eq_zero, dvd_neg]
 
@@ -131,9 +130,14 @@ conjecture must add. -/
     currently express, carried honestly in the type. -/
 class JonesComplexityCitations
     (semisimple JonesInFP FPeqSharpP PeqNP : Prop) : Prop where
-  /-- Jaeger--Vertigan--Welsh: at a semisimple (non-root-of-unity)
-      parameter, exact Jones evaluation is $\#\mathrm{P}$-hard — so a
+  /-- Jaeger--Vertigan--Welsh: at a parameter that is not a root of
+      unity, exact Jones evaluation is $\#\mathrm{P}$-hard, so a
       polynomial-time evaluator collapses $\mathrm{FP} = \#\mathrm{P}$.
+      Their condition is on the parameter.  The field states it through
+      `semisimple`, so it is the cited theorem only where `semisimple`
+      excludes the roots of unity and `q² = 1`: at `q = 1` in
+      characteristic `0` the Hecke algebras are semisimple and the
+      evaluation is easy.
 
       Ref: [jaeger1990] https://doi.org/10.1017/S0305004100068936 -/
   jvw_sharp_p_hard : semisimple → JonesInFP → FPeqSharpP
@@ -153,10 +157,13 @@ theorem counting_sep_of_decision_sep
     ¬PeqNP → ¬FPeqSharpP :=
   mt C.counting_dominates_decision
 
-/-- **Composition (sorry-free modulo citations).**  Given the
-    residue–semisimplicity bridge (the open front (a), tracked as its
-    own epic), a surviving residue makes polynomial-time exact Jones
-    evaluation collapse $\mathrm{FP} = \#\mathrm{P}$. -/
+/-- **Composition (sorry-free modulo citations).**  Given an
+    implication `bridge` from the non-vanishing of the residue to
+    semisimplicity, a non-zero residue makes polynomial-time exact Jones
+    evaluation collapse $\mathrm{FP} = \#\mathrm{P}$.  For the Hecke
+    algebras at a real `q > 1` the conclusion of `bridge` is proved
+    without the residue (`QOU.SchurWeyl.isSemisimpleRing_hecke_of_one_lt`),
+    so there the residue plays no role. -/
 theorem intractability_of_residual_ne_zero
     [C : JonesComplexityCitations semisimple JonesInFP FPeqSharpP PeqNP]
     (bridge : r ≠ 0 → semisimple) (hr : r ≠ 0) :
@@ -196,27 +203,24 @@ theorem faithfulness_of_transfer
     (hr : r ≠ 0) : ¬PeqNP :=
   transfer fun hJ => hFP (C.jvw_sharp_p_hard (bridge hr) hJ)
 
-/-! ## The Wenzl bridge (stage 1, bean `qou-f0p8`)
+/-! ## Wenzl's genericity condition
 
-The residue–semisimplicity bridge, parameter side.  Wenzl's criterion
-[wenzl1988] characterises semisimplicity of the Iwahori--Hecke algebra
-$H_n(q)$ by *genericity of the parameter*: $H_n(q)$ is semisimple iff
-$q^k \neq 1$ for every $2 \leq k \leq n$ (equivalently
-$[n]_q! \neq 0$).  Stage 1 formalises the parameter-side condition
-(`WenzlGeneric`, over a generic monoid per §7c), proves — sorry-free —
-that any real $q > 1$ satisfies it at **every** rank, carries the
-criterion itself as a cited hypothesis class (`WenzlCriterion`, no
-instance: the Hecke radical theory is stage 2, bean `qou-vndn`), and
-composes end-to-end: for the substrate $q_0 > 1$ the semisimplicity
-hypothesis of `counting_faithfulness` is *discharged*, so the
-companion faithfulness needs only the two cited classes plus
-$\mathrm{FP} \neq \#\mathrm{P}$.  Notably the residual drops out: the
-reachable counting statement is purely about genericity of $q_0$. -/
+The parameter side of Wenzl's criterion [wenzl1988]. Write `Q` for the parameter of the Hecke algebra
+`H_n` in the presentation `T_i² = (Q - 1) T_i + Q`. Over a field, if `Q ≠ 0` and `Q^k ≠ 1` for
+`2 ≤ k ≤ n`, then `H_n` is semisimple. (`Q = 0` satisfies the second condition, but there `H_n` is the
+`0`-Hecke algebra, which is not semisimple for `n ≥ 3`.) The converse fails at `Q = 1`, where for `n ≥ 2`
+the condition does not hold but `H_n` is the group
+algebra of `S_n`, which is semisimple in characteristic `0`.
+
+This file has the condition and the fact that a real number above `1` satisfies it. The theorem on the
+algebra is `isSemisimpleRing_hecke_of_wenzlGeneric` in `BraidKnotOctonion.HeckeSemisimpleCriterion`, with
+its form over a commutative ring, `isSemisimpleRing_hecke_of_isUnit`, and the exact criterion,
+`isSemisimpleRing_hecke_iff`. There the semisimplicity in `JonesComplexityCitations` is that of the
+Hecke algebras, and it is proved (`counting_faithfulness_hecke`). -/
 
 /-- **Wenzl genericity** (parameter-side semisimplicity condition,
     generic monoid per §7c): `q` is not a `k`-th root of unity for any
-    `2 ≤ k ≤ n`.  Equivalent to `[n]_q! ≠ 0` over a field; the form
-    here is the one Wenzl's criterion consumes.
+    `2 ≤ k ≤ n`.  Over a field, for `q ≠ 1`, this says `[n]_q! ≠ 0`.
 
     Ref: [wenzl1988] https://doi.org/10.1007/BF01404457 -/
 def WenzlGeneric {M : Type*} [Monoid M] (q : M) (n : ℕ) : Prop :=
@@ -234,45 +238,9 @@ theorem wenzlGeneric_of_nontorsion {M : Type*} [Monoid M] {q : M}
 
 /-- **The substrate is Wenzl-generic at every rank (sorry-free).**
     Any real $q > 1$ — in particular $q_0 \approx 1.10998$ — satisfies
-    the Wenzl genericity condition for all $n$: the semisimplicity
-    *hypothesis* is discharged by pure order arithmetic. -/
+    the Wenzl genericity condition for all $n$. -/
 theorem wenzlGeneric_of_one_lt {q : ℝ} (hq : 1 < q) (n : ℕ) :
     WenzlGeneric q n :=
   fun _ h2 _ => ne_of_gt (one_lt_pow₀ hq (by omega))
-
-/-- **Cited Wenzl criterion** (hypothesis class, not a theorem of this
-    development): parameter genericity implies semisimplicity of
-    $H_n(q)$.  `semisimple n` is an opaque per-rank `Prop` pending the
-    stage-2 Hecke radical formalisation (bean `qou-vndn`).  **No
-    instance is declared** — a fabricated instance would launder
-    [wenzl1988] into a Lean proof.
-
-    Ref: [wenzl1988] https://doi.org/10.1007/BF01404457 -/
-class WenzlCriterion {M : Type*} [Monoid M] (q : M)
-    (semisimple : ℕ → Prop) : Prop where
-  /-- Wenzl's semisimplicity criterion, carried as a hypothesis. -/
-  semisimple_of_generic : ∀ n, WenzlGeneric q n → semisimple n
-
-/-- **Bridge discharged (sorry-free modulo the cited criterion).**
-    For real $q > 1$, $H_n(q)$ is semisimple at every rank. -/
-theorem semisimple_of_one_lt {q : ℝ} {ss : ℕ → Prop}
-    [W : WenzlCriterion q ss] (hq : 1 < q) (n : ℕ) : ss n :=
-  W.semisimple_of_generic n (wenzlGeneric_of_one_lt hq n)
-
-/-- **End-to-end companion faithfulness, bridge discharged (sorry-free
-    modulo the two cited classes).**  For the real substrate
-    $q_0 > 1$: given $\mathrm{FP} \neq \#\mathrm{P}$, exact Jones
-    evaluation at $q_0$ is not polynomial-time.  The semisimplicity
-    leg is *supplied* (Wenzl genericity from $q_0 > 1$), no longer
-    assumed — and the obstruction residual does not appear: the
-    reachable counting statement depends only on the genericity of the
-    substrate parameter.  What remains open beyond citations is
-    exactly the pair displayed by `faithfulness_of_transfer`. -/
-theorem counting_faithfulness_of_one_lt {q : ℝ} {ss : ℕ → Prop}
-    {JonesInFP FPeqSharpP PeqNP : Prop}
-    [C : JonesComplexityCitations (∀ n, ss n) JonesInFP FPeqSharpP PeqNP]
-    [WenzlCriterion q ss]
-    (hq : 1 < q) (hFP : ¬FPeqSharpP) : ¬JonesInFP :=
-  fun hJ => hFP (C.jvw_sharp_p_hard (fun n => semisimple_of_one_lt hq n) hJ)
 
 end PNeqNpEquivalence

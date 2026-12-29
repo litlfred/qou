@@ -1,4 +1,4 @@
-The nucleon traces at $q_0 = 1.109978595642739\ldots$ (muon pin, 16 dps) are:
+The nucleon traces at $q_0 = 1.109978582751381\ldots$ (proton pin) are:
 
 $$
   \mathrm{tr}_M(\mathfrak{p}) \approx -0.012,
@@ -6,12 +6,12 @@ $$
   \mathrm{tr}_M(\mathfrak{n}) \approx -0.134
 $$
 
-Since categorical mass is $\mathfrak{m} = |\mathrm{tr}_M|$:
+The categorical mass is $\mathfrak{m} = \mathrm{tr}_M$, and the ordering compares absolute values, as a comparison with measured masses does:
 
 $$
   |\mathrm{tr}_M(\mathfrak{n})| > |\mathrm{tr}_M(\mathfrak{p})|
   \quad \Longrightarrow \quad
-  \mathfrak{m}_{\mathfrak{n}} > \mathfrak{m}_{\mathfrak{p}}
+  |\mathfrak{m}_{\mathfrak{n}}| > |\mathfrak{m}_{\mathfrak{p}}|
   \quad \checkmark
 $$
 

@@ -105,7 +105,7 @@ theorem exists_antideriv_iff_fresidue_eq_zero (f : ℤ → K) :
   rw [exists_antideriv_iff_dvd]
   constructor
   · intro h
-    simpa using h (-1)
+    simpa [fresidue] using h (-1)
   · intro h e
     by_cases he : e = -1
     · subst he

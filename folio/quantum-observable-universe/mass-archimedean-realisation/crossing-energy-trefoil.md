@@ -1,4 +1,4 @@
-Evaluate the crossing energy ([crossing energy](#def:crossing-energy)) for the trefoil knot and then detail how binding arises in hadrons.
+This example evaluates the crossing energy ([crossing energy](#def:crossing-energy)) of the trefoil knot and then shows how binding arises in hadrons.
 
 **Single crossing energy.**
 Each crossing in a knot diagram carries Skein weight $q$ (positive crossing) or $-q^{-1}$ (negative crossing). For a positive crossing, the energy contribution is
@@ -30,17 +30,15 @@ $$
 This is positive. The trefoil is a single knot, not a composite, so there is no linking to provide negative binding energy.
 
 **Binding in composites.**
-A :refterm[hadron]{#hadron} $\mathfrak{H} = [K_1, \ldots, K_n]_p \oplus \mathcal{L}$ is a composite. Its linking $\mathcal{L}$ introduces additional crossings between constituent knots. Mutual crossings between distinct components can contribute *negative* energy (via negative crossings in the linking braid word). The total crossing energy of a composite is
+A :refterm[hadron]{#hadron} $\mathfrak{H} = [K_1, \ldots, K_n]_p \oplus \mathcal{L}$ is the closure of a pure braid word $\beta$ on $n \ge 2$ strands. Each strand closes onto itself, so each constituent $K_i$ is an unknot, the closure of a braid on one strand, and carries no crossings of its own. A trefoil is therefore not a constituent of a hadron. Every crossing of $\beta$ lies between two distinct constituents and belongs to the linking $\mathcal{L}$, so the crossing energy of the hadron is the crossing energy of its linking:
 
 $$
   \mathfrak{E}_{\mathrm{cross}}(\mathfrak{H})
   = 
-  \underbrace{\sum_{i} \mathfrak{E}_{\mathrm{cross}}(K_i)}_{\text{self-crossings (positive)}}
-  + 
-  \underbrace{\mathfrak{E}_{\mathrm{cross}}(\mathcal{L})}_{\text{mutual crossings (can be negative)}}.
+  \mathfrak{E}_{\mathrm{cross}}(\mathcal{L}).
 $$
 
-The composite is *bound* when the total is negative: $\mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}) < 0$. The mutual linking energy overcomes the individual knot crossing costs. The composite is energetically favorable relative to the separated constituents.
+Negative crossings in $\beta$ contribute negative energy. The hadron is *bound*, that is :refterm[crossing-stable]{#crossing-stable-hadron}, when the total is negative: $\mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}) < 0$. The separated constituents are unknots with no crossings, so a crossing-stable hadron has lower crossing energy than its separated constituents. The closure of $\sigma_0^{-2} \in B_2$, the negative Hopf link, is such a hadron, with $\mathfrak{E}_{\mathrm{cross}} = -2q^{-1} < 0$ ([existence of a crossing-stable hadron](#prop:hadron-exists)).
 
 **:refterm[Proton]{#categorical-proton} binding.**
 The proton ([proton as Borromean hadron](#ex:hadron-proton)) is not bound in this sense. Its Borromean braid word $(\sigma_0\sigma_1^{-1})^3$ has three positive and three negative crossings, so

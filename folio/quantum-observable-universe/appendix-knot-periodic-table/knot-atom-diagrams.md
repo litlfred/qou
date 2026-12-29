@@ -1,4 +1,4 @@
-Closed sub-links govern shell closure, determining both chemical reactivity and nuclear stability. A shell is closed precisely when its components separate as a self-contained Hopf sub-link. The table below provides the knot structure of atoms with $Z \leq 4$.
+Closed sub-links govern shell closure, determining both chemical reactivity and nuclear stability. A shell is closed precisely when its components separate as a self-contained Hopf sub-link. The table below gives the knot structure of atoms with $Z \leq 4$.
 
 **Visual conventions.**
 
@@ -39,6 +39,6 @@ The nuclear link is encoded by transfer matrices ([transfer matrix operator](#de
 | Li | 7 | 21 | 3 pp, 6 nn, 12 mix | 48 |
 | Be | 9 | 36 | 6 pp, 10 nn, 20 mix | 80 |
 
-The photon-electron transfer matrix eigenvalue $\lambda_+ = q$ ([shell structure eigenvalues](#prop:shell-structure-eigenvalues)) governs shell structure. Hydrogen features one electron-proton junction ($T_{\gamma e}^1$); helium closes the $1s$ shell ($T_{\gamma e}^1 \otimes T_{\gamma e}^1$); lithium adds the first $2s$ electron ($T_{\gamma e}^2$) at the third junction.
+The photon-electron transfer matrix eigenvalue $\lambda_+ = q$ ([shell structure eigenvalues](#prop:shell-structure-eigenvalues)) governs shell structure. Hydrogen has one electron-proton junction ($T_{\gamma e}^1$); helium closes the $1s$ shell ($T_{\gamma e}^1 \otimes T_{\gamma e}^1$); lithium adds the first $2s$ electron ($T_{\gamma e}^2$) at the third junction.
 
 See the [knot atom diagrams simulator](#sim:knot-atom-diagrams) for an interactive SVG version.

@@ -7,7 +7,7 @@ export default remark({
     "Anyon ladder: generic $q$ ↔ root-of-unity ↔ $q \\to 1$",
   uses: [
     "conj:root-of-unity-mtc-truncation",
-    "conj:kazhdan-lusztig-classical-limit",
+    "prop:exchange-statistics-at-one",
   ],
   tags: [
     "anyon",

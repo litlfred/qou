@@ -185,5 +185,8 @@
   "computedAt": "2026-12-20T12:25:24.288656+00:00",
   "scriptFile": "alpha_q_casimir_drivers_probe.py",
   "scriptHash": "ac1bedd5f7b6",
-  "commitSha": "01311edecf5b5d3ff732265dbf30d05a81720726"
+  "commitSha": "01311edecf5b5d3ff732265dbf30d05a81720726",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "takes q_0-derived B_pred_MeV from mass-table-comprehensive.witness.json, computed at the proton pin; reads no q_0 of its own. Stamped by hand: alpha_q_casimir_drivers_probe.py now writes the -fcc witness (6594df8ee8), so this pre-FCC record has no live producer"
 }

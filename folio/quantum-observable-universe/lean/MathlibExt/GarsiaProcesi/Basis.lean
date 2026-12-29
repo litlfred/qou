@@ -6,6 +6,7 @@ import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Mathlib.Order.Interval.Finset.Fin
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 /-!
 # The Garsia–Procesi monomials are a basis
@@ -110,7 +111,7 @@ lemma J_le {c : ℕ → ℕ} {P : Submodule R (MvPolynomial (Fin n) R)}
   rintro _ ⟨g, _, S, r, hS, rfl⟩
   rw [g.as_sum, sum_mul]
   refine Submodule.sum_mem _ fun e _ => ?_
-  rw [show monomial e (coeff e g) = coeff e g • monomial e (1 : R) by
+  rw [show monomial e (g.coeff e) = g.coeff e • monomial e (1 : R) by
     rw [smul_monomial, smul_eq_mul, mul_one], smul_mul_assoc]
   exact Submodule.smul_mem _ _ (h e S r hS)
 
@@ -216,10 +217,10 @@ lemma mem_Lt {d k : ℕ} {p : MvPolynomial (Fin n) ℚ} (hp : p.IsHomogeneous k)
     p ∈ Lt n d := by
   rw [p.as_sum]
   refine Submodule.sum_mem _ fun e he => ?_
-  rw [show monomial e (coeff e p) = coeff e p • monomial e (1 : ℚ) by
+  rw [show monomial e (p.coeff e) = p.coeff e • monomial e (1 : ℚ) by
     rw [smul_monomial, smul_eq_mul, mul_one]]
   refine Submodule.smul_mem _ _ (Submodule.subset_span ⟨e, ?_, rfl⟩)
-  have : e.degree = k := (congrFun (Finsupp.degree_eq_weight_one (R := ℕ)) e).trans
+  have : e.degree = k := (DFunLike.congr_fun (Finsupp.degree_eq_weight_one (R := ℕ)) e).trans
     (hp (mem_support_iff.1 he))
   show e.degree < d
   omega

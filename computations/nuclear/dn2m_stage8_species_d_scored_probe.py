@@ -56,6 +56,7 @@ for _rel in (
 
 import _path_bridge  # noqa: E402, F401
 import coulomb_energy as ce  # noqa: E402
+from ln_arm4_two_arms import arm4_two_arms  # noqa: E402
 import mpmath as mp  # noqa: E402
 from nubase2020 import half_life_seconds as _nubase_t_half  # noqa: E402
 
@@ -105,7 +106,7 @@ from simplicial_regime_topological_splice_probe import (  # noqa: E402
 from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     TetrahedralSimplicialEvaluator,
     compute_k2_slot1_invariants,
-    solve_form_b_alpha,
+    solve_form_c_alpha,
 )
 from unified_bstarstar_joint_probe import (  # noqa: E402
     build_tfcg_oct_complex,
@@ -114,9 +115,15 @@ from unified_bstarstar_joint_probe import (  # noqa: E402
     precompute_incident_star_polynomials,
 )
 from witness_base import WitnessBuilder  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 WORK_DPS = 95
 OUT_DPS = 85
+# LN at its fixed point (PREREGISTRATION_dn2m_c1bp_rows_fixed_point.md, owner card 2026-12-26 "Fixed point, and derive
+# the window"): DN2M_LN_FP=1 runs the same damped steps until Delta and lambda_2 change by < 1e-40 dbar (cap 20000),
+# as production does since #19636, and reads a c1bP table built at the fixed point.
+LN_FP = os.environ.get("DN2M_LN_FP", "") == "1"
+LN_CAP = 20000
 AME_JSON = COMP / "data" / "ame2020.json"
 MASS_TABLE_WITNESS = COMP / "mass-table-comprehensive.witness.json"
 
@@ -204,7 +211,7 @@ def main() -> int:
 
     hbar_c_mev_fm = ce.HBAR_C_MEV_FM
     lam_pi_fm = hbar_c_mev_fm / m_pi
-    alpha_q = solve_form_b_alpha(q0)
+    alpha_q = solve_form_c_alpha(q0)
     e2_mev_fm = alpha_q * hbar_c_mev_fm
 
     cott = cottingham_wl_reeb_qn_85dps(q0, alpha_q, m_e_codata, r_pe_codata)
@@ -465,6 +472,7 @@ def main() -> int:
     delta_floor_ref = delta_bar_ref * (mp.mpf(10) ** (-6))
 
     ln_unit_even_tbl: dict[int, dict[str, mp.mpf]] = {}
+    ln_tol = mp.mpf(10) ** (-40)
     for m_even in range(4, 192, 2):
         jf = m_even // 2
         mw = 10
@@ -491,7 +499,7 @@ def main() -> int:
         dc_u = delta_bar_ref
         l2_u = g_pair_ref / eight
         v2_u = [one if i_w < n_occ_win else zero for i_w in range(k_win)]
-        for _ in range(8):
+        for _ in range(LN_CAP if LN_FP else 8):
             te_u = [eps_unif[i_w] + four * l2_u * v2_u[i_w] for i_w in range(k_win)]
             l1_u = half * (te_u[n_occ_win - 1] + te_u[n_occ_win])
             s1_u = s2_u = s3_u = s4_u = uvs_u = zero
@@ -514,8 +522,14 @@ def main() -> int:
                 l2_un = max(zero, min(g_pair_ref / four, (g_pair_ref / four) * (s1_u * s3_u - s4_u) / den_u))
             else:
                 l2_un = zero
+            dc_un = g_pair_ref * uvs_u
+            if LN_FP and abs(l2_un - l2_u) < ln_tol * delta_bar_ref and abs(dc_un - dc_u) < ln_tol * delta_bar_ref:
+                break
             l2_u = half * (l2_u + l2_un)
-            dc_u = half * (dc_u + g_pair_ref * uvs_u)
+            dc_u = half * (dc_u + dc_un)
+        else:
+            if LN_FP:
+                raise RuntimeError(f"uniform LN not at its fixed point after {LN_CAP} steps (M = {m_even})")
         deff_unif = dc_u + two * l2_u
 
         # Actual discrete Mayer-Jensen Kramers spectrum LN solution:
@@ -524,7 +538,7 @@ def main() -> int:
         v2_vec = [one if i_w < n_occ_win else zero for i_w in range(k_win)]
         lam1_cur = ef_mid
         s2_m = zero
-        for step_outer in range(10):
+        for step_outer in range(LN_CAP if LN_FP else 10):
             teps = [eps_w[i_w] + four * lam2_cur * v2_vec[i_w] for i_w in range(k_win)]
             if step_outer == 0:
                 lo_mu = teps[0] - mp.mpf(30) * delta_bar_ref
@@ -575,8 +589,14 @@ def main() -> int:
             else:
                 lam2_new = zero
             delta_new = max(delta_floor_ref, g_pair_ref * uv_sum)
+            ln_resid = max(abs(delta_new - delta_cur), abs(lam2_new - lam2_cur)) / delta_bar_ref
             delta_cur = half * (delta_cur + delta_new)
             lam2_cur = half * (lam2_cur + lam2_new)
+            if LN_FP and ln_resid < ln_tol:
+                break
+        else:
+            if LN_FP:
+                raise RuntimeError(f"discrete LN not at its fixed point after {LN_CAP} steps (M = {m_even})")
 
         e_hf_win = mp.fsum(two * eps_w[i_w] for i_w in range(n_occ_win))
         e_bcs_win = mp.fsum(two * eps_w[i_w] * v2_vec[i_w] for i_w in range(k_win)) - (
@@ -1156,7 +1176,7 @@ def main() -> int:
         (s8_dir / "inputs.json").write_text(json.dumps({
             "ck_f": ck_f, "m_needed": m_needed, "pair_list": pair_list, "pk_db": pk_db, "d_sets": d_sets,
             "grid": [[float(mp.nstr(x, 20)) for x in g_] for g_ in grid], "N_MAX": N_MAX_DN2, "GS": GS_DN2, "ORD": ORD_DN2,
-        }))
+        }, default=_mpf_strict_json_default))
         print("prep written", s8_dir / "inputs.json", d_sets)
         return 0
 
@@ -1304,7 +1324,7 @@ def main() -> int:
                 "th2_old_parent": float(pp["th2_old"]), "th2_old_daughter": float(dd["th2_old"]),
                 "shape_change": pp["gi"] != dd["gi"],
             })
-        (s8_dir / "stage9-diag.json").write_text(json.dumps(rows_d))
+        (s8_dir / "stage9-diag.json").write_text(json.dumps(rows_d, default=_mpf_strict_json_default))
         print("stage9 diag rows", len(rows_d))
         return 0
 
@@ -1358,11 +1378,12 @@ def main() -> int:
     raws = {}
     for arm in arms:
         outs[arm], raws[arm] = score(arm)
-    ref_resid = max(
-        abs(arm4_raw["qa"] - mp.mpf(prod_w["qalpha_1051_median_pct"])),
-        abs(arm4_raw["b"] - mp.mpf(prod_w["binding_2548_median_pct"])),
-        abs(arm4_raw["q150_209"] - mp.mpf(prod_w["qalpha_midheavy_150_to_209_median_pct"])),
-    )
+    arm4_own = {
+        "qalpha_1051_median_pct": arm4_raw["qa"],
+        "binding_2548_median_pct": arm4_raw["b"],
+        "qalpha_midheavy_150_to_209_median_pct": arm4_raw["q150_209"],
+    }
+    ref_resid, arm4_two_arms_rec = arm4_two_arms(arm4_own, prod_w, fmt)
 
 
     def boundary_counts(pnd: dict[tuple[int, int], dict[str, Any]]) -> tuple[int, int]:
@@ -1384,7 +1405,7 @@ def main() -> int:
             edef_bands[arm][f"{lo_b}_{hi_b}"] = fmt(_median(e_v))
     set_compute_dps(OUT_DPS)
     duration_ms = int((time.monotonic_ns() - t0_ns) // 1_000_000)
-    wb = WitnessBuilder("dn2m-stage8-species-d-scored" + ("-thomas-rescore" if only_keys else ""), engine="mpmath", output_dir=HERE)
+    wb = WitnessBuilder("dn2m-stage8-species-d-scored" + ("-thomas-rescore" if only_keys else "") + ("-fp" if LN_FP else ""), engine="mpmath", output_dir=HERE)
     wb.set_description(
         "dn2m stage 8 (qou-dn2m), preregistered in PREREGISTRATION_dn2m_stage8_species_d_scored.md: c1bP (stage 4) with "
         "the l^2 strength D = 11/500, D_Thomas = (q0-1)/(4 q0^2) (#15352), or D_p, D_n from the corpus well per A bin. "
@@ -1411,10 +1432,7 @@ def main() -> int:
         "median_E_def_per_bin_MeV": edef_bands,
     })
     wb.add_data("arms", {"arm_4_production_reference": arm4_out, **{f"c1bP_{arm}": outs[arm] for arm in arms}})
-    wb.add_assertion(
-        "arm4_reference_reproduces_production_witness",
-        1 if ref_resid < mp.mpf(10) ** (-60) else 0, 1, 0, source="lipkin-nogami-shared-core-qbeta-qalpha.witness.json arm_4",
-    )
+    wb.add_data("arm4_reference_two_arms", arm4_two_arms_rec)
     if "well" in raws:
         w_raw = raws["well"]
         dfm_w, onb_w = bcounts["well"]

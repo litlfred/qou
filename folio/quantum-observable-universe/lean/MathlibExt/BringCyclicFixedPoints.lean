@@ -104,8 +104,8 @@ variable [IsDomain K]
 Every automorphism of the function field of the curve is a permutation of the coordinates
 (`RiemannRoch.IsBring.automorphism` in `QOU.MathlibExt.BringGenus`).
 
-Cited result: s40879-023-00706-0#proposition:3.9 (part; missing: that these points are the
-vertices of the tessellation) -/
+Cited result: s40879-023-00706-0#proposition:3.9 (part; the rest, that these points are the
+vertices of the tessellation, is `vertices` in `MathlibExt.BringTessellationCentres`) -/
 theorem fixed_order_four_iff (h10 : (10 : K) ≠ 0) {x : Fin 5 → K} (hx : x ≠ 0) :
     (OnBring x ∧ ∃ σ : Perm (Fin 5), orderOf σ = 4 ∧ FixesPoint σ x) ↔
       ∃ (i a : K) (τ : Perm (Fin 5)), i ^ 2 = -1 ∧ a ≠ 0 ∧ ∀ k, x (τ k) = a * vertex i k := by
@@ -153,14 +153,14 @@ theorem fixed_order_four_iff (h10 : (10 : K) ≠ 0) {x : Fin 5 → K} (hx : x �
     · linear_combination c * x p * hc2
   · rintro ⟨i, a, τ, hi, ha, h⟩
     have hx' : x = fun k => a * vertex i (τ⁻¹ k) := by
-      funext k; rw [← h, Perm.apply_inv_self]
+      funext k; rw [← h, Perm.inv_def, Equiv.apply_symm_apply]
     refine ⟨?_, τ * fourCycle * τ⁻¹, ?_, i, fun k => ?_⟩
     · rw [hx']; exact ((onBring_vertex hi).smul a).comp τ⁻¹
     · rw [← orderOf_fourCycle]
       exact (MulAut.conj τ).orderOf_eq fourCycle
     · obtain ⟨j, rfl⟩ := τ.surjective k
       obtain ⟨e0, e1, e2, e3, e4⟩ := fourCycle_apply
-      rw [Perm.mul_apply, Perm.mul_apply, Perm.inv_apply_self, h, h]
+      rw [Perm.mul_apply, Perm.mul_apply, Perm.inv_def, Equiv.symm_apply_apply, h, h]
       fin_cases j <;> simp [vertex, e0, e1, e2, e3, e4]
       · ring
       · linear_combination -a * hi
@@ -173,8 +173,9 @@ theorem fixed_order_four_iff (h10 : (10 : K) ≠ 0) {x : Fin 5 → K} (hx : x �
 Every automorphism of the function field of the curve is a permutation of the coordinates
 (`RiemannRoch.IsBring.automorphism` in `QOU.MathlibExt.BringGenus`).
 
-Cited result: s40879-023-00706-0#proposition:3.8 (part; missing: that these points are the face
-centres of the tessellation, and their coordinates in the plane model) -/
+Cited result: s40879-023-00706-0#proposition:3.8 (part; the rest, that these points are the face
+centres of the tessellation, and their coordinates in the plane model, is `face_centres` in
+`MathlibExt.BringTessellationCentres`) -/
 theorem fixed_order_five_iff {x : Fin 5 → K} (hx : x ≠ 0) :
     (OnBring x ∧ ∃ σ : Perm (Fin 5), orderOf σ = 5 ∧ FixesPoint σ x) ↔
       ∃ (z a : K) (τ : Perm (Fin 5)), z ^ 4 + z ^ 3 + z ^ 2 + z + 1 = 0 ∧ a ≠ 0 ∧
@@ -199,15 +200,15 @@ theorem fixed_order_five_iff {x : Fin 5 → K} (hx : x ≠ 0) :
   · rintro ⟨z, a, τ, hz, ha, h⟩
     have h5' : z ^ 5 = 1 := by linear_combination (z - 1) * hz
     have hx' : x = fun k => a * faceCentre z (τ⁻¹ k) := by
-      funext k; rw [← h, Perm.apply_inv_self]
+      funext k; rw [← h, Perm.inv_def, Equiv.apply_symm_apply]
     refine ⟨?_, τ * finRotate 5 * τ⁻¹, ?_, z, fun k => ?_⟩
     · rw [hx']; exact ((onBring_faceCentre hz).smul a).comp τ⁻¹
     · haveI : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
       exact ((MulAut.conj τ).orderOf_eq (finRotate 5)).trans
         (orderOf_eq_prime (by decide) (by decide))
     · obtain ⟨j, rfl⟩ := τ.surjective k
-      rw [Perm.mul_apply, Perm.mul_apply, Perm.inv_apply_self, h, h]
-      fin_cases j <;> simp [faceCentre, finRotate_succ_apply]
+      rw [Perm.mul_apply, Perm.mul_apply, Perm.inv_def, Equiv.symm_apply_apply, h, h]
+      fin_cases j <;> simp [faceCentre, finRotate_apply]
       · ring
       · ring
       · ring

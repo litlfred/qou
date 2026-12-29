@@ -46,7 +46,7 @@ variable {n}
 noncomputable def mono (α : Fin n → ℤ) : Lau R n := AddMonoidAlgebra.single α 1
 
 /-- Constant term. -/
-noncomputable def ct (f : Lau R n) : R := f 0
+noncomputable def ct (f : Lau R n) : R := f.coeff 0
 
 /-- Alternant `a_α = ∑ sgn σ · x^{α ∘ σ⁻¹}`. -/
 noncomputable def alt (α : Fin n → ℤ) : Lau R n :=
@@ -85,12 +85,12 @@ theorem eq_of_comp_eq {α β : Fin n → ℤ} (hα : StrictAnti α) (hβ : Stric
   have hπ := perm_eq_one_of_strictMono _ hmono
   refine ⟨by rw [hαβ, hπ]; rfl, ?_⟩
   have := congrArg (τ * ·) hπ
-  simpa [← mul_assoc] using this
+  simpa [← mul_assoc, Equiv.Perm.mul_symm] using this
 
 theorem ct_mono_mul_mono (a b : Fin n → ℤ) :
     ct R (mono R a * mono R (-b)) = if a = b then 1 else 0 := by
   simp only [ct, mono, AddMonoidAlgebra.single_mul_single, mul_one]
-  rw [AddMonoidAlgebra.single_apply]
+  rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
   by_cases h : a = b
   · subst h; simp
   · have : a + -b ≠ 0 := fun h' => h (by simpa [add_neg_eq_zero] using h')
@@ -102,7 +102,7 @@ theorem ct_alt_mul_altConj {α β : Fin n → ℤ} (hα : StrictAnti α) (hβ : 
     ct R (alt R α * altConj R β) = if α = β then (n.factorial : R) else 0 := by
   have hct : ∀ (s : Finset (Perm (Fin n))) (g : Perm (Fin n) → Lau R n),
       ct R (∑ x ∈ s, g x) = ∑ x ∈ s, ct R (g x) := by
-    intro s g; simp only [ct]; exact Finsupp.finset_sum_apply _ _ _
+    intro s g; simp only [ct, AddMonoidAlgebra.coeff_sum]; exact Finsupp.finset_sum_apply _ _ _
   have hsm : ∀ (r : R) (f : Lau R n), ct R (r • f) = r * ct R f := by
     intro r f; simp [ct]
   rw [alt, altConj, Finset.sum_mul_sum, hct]
@@ -149,7 +149,7 @@ theorem ct_multiplicity {δ : Fin n → ℤ} (hδ : StrictAnti δ) (S : Finset (
   have hct : ct R (∑ l ∈ S, m l • alt R l * altConj R δ) =
       ∑ l ∈ S, m l * ct R (alt R l * altConj R δ) := by
     simp only [ct]
-    rw [Finsupp.finset_sum_apply]
+    rw [AddMonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply]
     refine Finset.sum_congr rfl fun l _ => ?_
     rw [smul_mul_assoc]; rfl
   rw [hct]
@@ -166,21 +166,23 @@ multiplicities.  For `n = 3`, `δ = (2,1,0)` the six shifts `δ - δ∘τ⁻¹` 
 roots, `2α₁+α₂`, `α₁+2α₂` and `2α₁+2α₂`: the six-term functional `haar3` of `WeylSU3.lean`. -/
 
 theorem coeff_mul_alt (g : Lau R n) (δ β : Fin n → ℤ) :
-    (g * alt R δ) β = ∑ τ : Perm (Fin n), ((Perm.sign τ : ℤ) : R) * g (β - δ ∘ τ.symm) := by
-  rw [alt, Finset.mul_sum, Finsupp.finset_sum_apply]
+    (g * alt R δ).coeff β =
+      ∑ τ : Perm (Fin n), ((Perm.sign τ : ℤ) : R) * g.coeff (β - δ ∘ τ.symm) := by
+  rw [alt, Finset.mul_sum, AddMonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply]
   refine Finset.sum_congr rfl fun τ _ => ?_
-  rw [mul_smul_comm, Finsupp.smul_apply, mono, AddMonoidAlgebra.mul_single_apply, mul_one,
+  rw [mul_smul_comm, AddMonoidAlgebra.coeff_smul, Finsupp.smul_apply, mono, AddMonoidAlgebra.coeff_mul_single_apply, mul_one,
     smul_eq_mul, sub_eq_add_neg]
 
 theorem ct_mul_altConj (g : Lau R n) (δ : Fin n → ℤ) :
-    ct R (g * altConj R δ) = ∑ τ : Perm (Fin n), ((Perm.sign τ : ℤ) : R) * g (δ ∘ τ.symm) := by
-  rw [ct, altConj, Finset.mul_sum, Finsupp.finset_sum_apply]
+    ct R (g * altConj R δ) = ∑ τ : Perm (Fin n), ((Perm.sign τ : ℤ) : R) * g.coeff (δ ∘ τ.symm) := by
+  rw [ct, altConj, Finset.mul_sum, AddMonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply]
   refine Finset.sum_congr rfl fun τ _ => ?_
-  rw [mul_smul_comm, Finsupp.smul_apply, mono, AddMonoidAlgebra.mul_single_apply, mul_one,
+  rw [mul_smul_comm, AddMonoidAlgebra.coeff_smul, Finsupp.smul_apply, mono, AddMonoidAlgebra.coeff_mul_single_apply, mul_one,
     smul_eq_mul, zero_add, neg_neg]
 
 /-- `χ` is Weyl-invariant: its coefficients are constant on `Sₙ`-orbits of exponents. -/
-def WeylInvariant (χ : Lau R n) : Prop := ∀ (σ : Perm (Fin n)) (β : Fin n → ℤ), χ (β ∘ σ) = χ β
+def WeylInvariant (χ : Lau R n) : Prop :=
+  ∀ (σ : Perm (Fin n)) (β : Fin n → ℤ), χ.coeff (β ∘ σ) = χ.coeff β
 
 theorem sign_cast_mul_self (σ : Perm (Fin n)) :
     ((Perm.sign σ : ℤ) : R) * ((Perm.sign σ : ℤ) : R) = 1 := by
@@ -189,7 +191,7 @@ theorem sign_cast_mul_self (σ : Perm (Fin n)) :
 /-- For Weyl-invariant `χ`, the numerator `χ · a_δ` is alternating. -/
 theorem coeff_mul_alt_comp (χ : Lau R n) (hχ : WeylInvariant χ) (δ β : Fin n → ℤ)
     (σ : Perm (Fin n)) :
-    (χ * alt R δ) (β ∘ σ.symm) = ((Perm.sign σ : ℤ) : R) * (χ * alt R δ) β := by
+    (χ * alt R δ).coeff (β ∘ σ.symm) = ((Perm.sign σ : ℤ) : R) * (χ * alt R δ).coeff β := by
   rw [coeff_mul_alt, coeff_mul_alt, Finset.mul_sum]
   -- reindex `τ = σ * ρ`
   rw [← Equiv.sum_comp (Equiv.mulLeft σ)]
@@ -205,10 +207,10 @@ theorem coeff_mul_alt_comp (χ : Lau R n) (hχ : WeylInvariant χ) (δ β : Fin 
 is assumed. -/
 theorem ct_weyl_eq_signed_sum (χ : Lau R n) (hχ : WeylInvariant χ) (δ : Fin n → ℤ) :
     ct R (χ * (alt R δ * altConj R δ)) =
-      (n.factorial : R) * ∑ τ : Perm (Fin n), ((Perm.sign τ : ℤ) : R) * χ (δ - δ ∘ τ.symm) := by
+      (n.factorial : R) * ∑ τ : Perm (Fin n), ((Perm.sign τ : ℤ) : R) * χ.coeff (δ - δ ∘ τ.symm) := by
   rw [← mul_assoc, ct_mul_altConj]
-  have h : ∀ τ : Perm (Fin n), ((Perm.sign τ : ℤ) : R) * (χ * alt R δ) (δ ∘ τ.symm) =
-      (χ * alt R δ) δ := by
+  have h : ∀ τ : Perm (Fin n), ((Perm.sign τ : ℤ) : R) * (χ * alt R δ).coeff (δ ∘ τ.symm) =
+      (χ * alt R δ).coeff δ := by
     intro τ
     rw [coeff_mul_alt_comp χ hχ, ← mul_assoc, sign_cast_mul_self, one_mul]
   simp_rw [h]
@@ -225,15 +227,15 @@ signed sum, shifted by the diagonal weight. -/
 /-- The diagonal weight `c · (1, …, 1)`, the exponent of `det^c`. -/
 def diag (c : ℤ) : Fin n → ℤ := fun _ => c
 
-lemma ct_mono_neg_mul (w : Fin n → ℤ) (f : Lau R n) : ct R (mono R (-w) * f) = f w := by
+lemma ct_mono_neg_mul (w : Fin n → ℤ) (f : Lau R n) : ct R (mono R (-w) * f) = f.coeff w := by
   unfold ct mono
-  rw [AddMonoidAlgebra.single_mul_apply, neg_neg, add_zero, one_mul]
+  rw [AddMonoidAlgebra.coeff_single_mul_apply, neg_neg, add_zero, one_mul]
 
 lemma weylInvariant_mono_diag_mul (χ : Lau R n) (hχ : WeylInvariant χ) (c : ℤ) :
     WeylInvariant (mono R (-diag c) * χ) := by
   intro σ β
   unfold mono
-  rw [AddMonoidAlgebra.single_mul_apply, AddMonoidAlgebra.single_mul_apply, neg_neg]
+  rw [AddMonoidAlgebra.coeff_single_mul_apply, AddMonoidAlgebra.coeff_single_mul_apply, neg_neg]
   have : diag c + β ∘ σ = (diag c + β) ∘ σ := by
     funext k
     rfl
@@ -245,14 +247,14 @@ coefficient of `χ · a_δ · ā_δ` at the diagonal weight `c · (1, …, 1)` i
 integral; `c = 0` is `ct_weyl_eq_signed_sum`. -/
 theorem coeff_diag_weyl_eq_signed_sum (χ : Lau R n) (hχ : WeylInvariant χ) (δ : Fin n → ℤ)
     (c : ℤ) :
-    (χ * (alt R δ * altConj R δ)) (diag c) =
+    (χ * (alt R δ * altConj R δ)).coeff (diag c) =
       (n.factorial : R) *
-        ∑ τ : Perm (Fin n), ((Perm.sign τ : ℤ) : R) * χ (δ - δ ∘ τ.symm + diag c) := by
+        ∑ τ : Perm (Fin n), ((Perm.sign τ : ℤ) : R) * χ.coeff (δ - δ ∘ τ.symm + diag c) := by
   rw [← ct_mono_neg_mul, ← mul_assoc,
     ct_weyl_eq_signed_sum _ (weylInvariant_mono_diag_mul χ hχ c)]
   congr 1
   refine Finset.sum_congr rfl fun τ _ => ?_
   unfold mono
-  rw [AddMonoidAlgebra.single_mul_apply, neg_neg, one_mul, add_comm]
+  rw [AddMonoidAlgebra.coeff_single_mul_apply, neg_neg, one_mul, add_comm]
 
 end Alternant

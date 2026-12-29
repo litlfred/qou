@@ -1,0 +1,7 @@
+The relations give $A\zeta = q^2\zeta A$, $\zeta D = q^2 D\zeta$, $AD = q^2\zeta + q^3\zeta^2$ and $DA = \zeta + q^{-1}\zeta^2$. This is (b).
+
+*(a)* $X_+$ kills $\alpha$ and $\gamma$, and $T$ scales both, so $X_+(A^r) = 0$. From $X_+\zeta = X_+(\beta)\,T(\gamma) = q^{-1}A$ and $T\zeta = \zeta$, the Leibniz rule gives $X_+\zeta^{k+1} = q^{-1}\sum_{i=0}^{k}\zeta^{i}A\,\zeta^{k-i} = q^{-1}\sum_i q^{-2i}A\,\zeta^k$. Multiplying on the left by $A^r$ gives the first formula. The second is the same with $X_-\zeta = \beta\,X_-(\gamma) = D$ and $\zeta^{i}D = q^{2i}D\zeta^{i}$.
+
+*(c)* The twist scales $A$ by $q^{-2}$, and $X_-A = 1 + (q + q^{-1})\zeta$. By induction on $s$, $X_-(A^s) = A^{s-1}\bigl([s]_{q^{-2}} + (q+q^{-1})[s]_{q^{-4}}\,\zeta\bigr)$. Combining this with $X_-\zeta^m = [m]_{q^2}D\zeta^{m-1}$ and the product $AD$, $X_-(A^s\zeta^m)$ is a combination of $A^{s-1}\zeta^{m}$ and $A^{s-1}\zeta^{m+1}$, and by (a) $X_+$ sends these to multiples of $A^s\zeta^{m-1}$ and $A^s\zeta^{m}$. Collecting the coefficient of $A^s\zeta^m$ gives $d_m(s)$. The closed form is the same number after summing the geometric series. In $d_m(s)$ both $[m+1]_{q^{-2}}$ and the bracket are positive and strictly increase with $m$ when $q > 0$.
+
+*(d)* By (a) and (b), $X_+\zeta^{j+1} \cdot X_-\zeta^{k+1} = q^{-1}[j+1]_{q^{-2}}[k+1]_{q^2}\,A\zeta^{j}D\zeta^{k}$, and $A\zeta^jD = q^{2j}AD\,\zeta^j$. Since $q^{2j}[j+1]_{q^{-2}} = [j+1]_{q^2}$ and $AD = q^2\zeta + q^3\zeta^2$, the formula follows. For $q \ge 1$, $[n]_{q^2} \ge n$. $\square$

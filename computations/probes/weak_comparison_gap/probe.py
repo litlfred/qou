@@ -3,6 +3,7 @@ import json
 from fractions import Fraction
 from math import isqrt
 from pathlib import Path
+from qou_substrate.constants import Q_50_DIGIT_STR  # (reference-literal ratchet)
 
 
 def dec(x, n):
@@ -16,7 +17,7 @@ def root(x, n=30):
     return Fraction(isqrt(x.numerator * 10 ** (2 * n) // x.denominator), 10**n)
 
 
-Q0 = Fraction("1.1099785827513808")          # proton pin, as in the 2026-12-12 audit
+Q0 = Fraction(Q_50_DIGIT_STR)                # proton pin, as in the 2026-12-12 audit (50 digits)
 R_EXP = Fraction("-1.4598980")               # CODATA 2022 mu_p/mu_n
 GA = {"lattice FLAG 2024": Fraction("1.263"), "physical PDG 2024": Fraction("1.2754")}
 VUD, VUS = Fraction("0.97367"), Fraction("0.22431")   # PDG 2024 review, eqs. 67.4 and 67.18

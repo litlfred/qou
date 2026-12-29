@@ -1020,8 +1020,8 @@
     "-1.173108747562013533382482"
    ],
    "highest_pseudostate_E": "1148133260790.377217",
-   "seconds_matrices": 6,
-   "seconds_eigen": 213,
+   "seconds_matrices": 16,
+   "seconds_eigen": 203,
    "precision_check": {
     "dps": 120,
     "ln_k0_Ry": "4.3704378160785892512936176189",
@@ -1124,7 +1124,7 @@
     "-0.09353773154121200816337806"
    ],
    "highest_pseudostate_E": "1705372236075.721722",
-   "seconds_matrices": 25,
+   "seconds_matrices": 30,
    "seconds_eigen": 35,
    "precision_check": {
     "dps": 120,
@@ -2044,7 +2044,7 @@
      }
     ]
    },
-   "seconds_certify": 8
+   "seconds_certify": 21
   },
   {
    "mode": "helium 1^1S",
@@ -2139,8 +2139,8 @@
     "-0.4800763829415892042365841"
    ],
    "highest_pseudostate_E": "1705381875264.2319751",
-   "seconds_matrices": 31,
-   "seconds_eigen": 213,
+   "seconds_matrices": 46,
+   "seconds_eigen": 220,
    "precision_check": {
     "dps": 120,
     "ln_k0_Ry": "4.47143692434060927945268785298",
@@ -3771,9 +3771,14 @@
      }
     ]
    },
-   "seconds_certify": 46
+   "seconds_certify": 99
   }
  ],
  "q0Anchor": "independent",
- "q0AnchorReason": "atomic problem at classical coupling (Hartree units, exact rationals); the producer never reads q0"
+ "q0AnchorReason": "atomic problem at classical coupling (Hartree units, exact rationals); the producer never reads q0",
+ "engine": "python",
+ "computedAt": "2026-12-26T15:59:37.634462+00:00",
+ "scriptFile": "bethe_v2.py",
+ "scriptHash": "3319ab247fef",
+ "commitSha": "16c9734df373cea4e795e13b8b26be5424933d3d"
 }

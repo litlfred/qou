@@ -32,9 +32,9 @@ aether.
 
 **The star pairing versus the bilinear trace form**
 
-An earlier reading took the single negative eigenvalue of $G$ as a physical
-signature: the trace pairing was said to be a spacetime form, and the framework's
-natural object a causal structure rather than a metric space. That causal-signature interpretation does not apply: a metric is built from the $*$-structure, and the Hecke $*$-structure is
+It is tempting to read the single negative eigenvalue of $G$ as a physical
+signature: the trace pairing as a spacetime form, and the natural object a causal
+structure rather than a metric space. That reading does not apply: a metric is built from the $*$-structure, and the Hecke $*$-structure is
 $T_w^{*} = T_{w^{-1}}$. Pairing against it replaces the bilinear $\mathrm{tr}(AB)$ by
 the sesquilinear $\mathrm{tr}(AB^{*})$, which on $M_d$ is a sum of $d^{2}$ squares:
 signature $(d^{2},0)$, no negative direction anywhere. The eigenvalue magnitudes are
@@ -43,7 +43,7 @@ what a $*$-structure is for --- and the sign flip is what
 [the star form's positivity](#prop:markov-gram-star-positive) records.
 
 The bilinear analysis is retained because it is the same block decomposition that
-explains both answers. It is the interpretation that was wrong, not the arithmetic.
+explains both answers. The arithmetic stands; only the causal reading fails.
 
 **Archimedean specialisation.** What follows sits on the archimedean side of the
 algebraic→archimedean wall: it invokes real- or complex-analytic constructs --- real-valued

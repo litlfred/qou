@@ -104,39 +104,84 @@ end OrderedRingRegimes
 
 /-! ## 3. Rational `ℚ(q)` / `[Field F]` trace-ratio observable and constructive cut bounds -/
 
+section TraceRatioCutsRing
+
+/-- Trace-ratio observable `F_bound · F_free⁻¹` over any commutative ring, with the free
+trace inverted by `Ring.inverse`. -/
+noncomputable def traceRatioObservableR {F : Type*} [CommRing F] (fBound fFree : F) : F :=
+  fBound * Ring.inverse fFree
+
+/-- Multiplicative composition of trace ratios over any commutative ring, with no
+hypotheses. -/
+theorem traceRatioObservableR_mul {F : Type*} [CommRing F] (a₁ b₁ a₂ b₂ : F) :
+    traceRatioObservableR a₁ b₁ * traceRatioObservableR a₂ b₂ =
+      traceRatioObservableR (a₁ * a₂) (b₁ * b₂) := by
+  unfold traceRatioObservableR
+  rw [Ring.mul_inverse_rev]
+  ring
+
+/-- Constructive `ev` interval soundness for the ring trace-ratio observable. -/
+theorem traceRatioR_interval_sound {F K : Type*} [CommRing F] [LE K]
+    (E : CutEvaluation F K) (fBound fFree : F) {lo hi : K}
+    (hlo : (E.cut (traceRatioObservableR fBound fFree)).lower lo)
+    (hhi : (E.cut (traceRatioObservableR fBound fFree)).upper hi) :
+    lo ≤ hi :=
+  (E.cut (traceRatioObservableR fBound fFree)).ev lo hi hlo hhi
+
+/-- Constructive finite-resolution witness for the ring trace-ratio observable. -/
+theorem traceRatioR_withinResolution_of_bounds {F K : Type*} [CommRing F]
+    [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (E : CutEvaluation F K) (fBound fFree : F) {lo hi ε : K}
+    (hlo : (E.cut (traceRatioObservableR fBound fFree)).lower lo)
+    (hhi : (E.cut (traceRatioObservableR fBound fFree)).upper hi)
+    (hgap : hi - lo ≤ ε) :
+    (E.cut (traceRatioObservableR fBound fFree)).WithinResolution ε :=
+  ⟨lo, hi, hlo, hhi, hgap⟩
+
+end TraceRatioCutsRing
+
 section TraceRatioCuts
+
+variable {F : Type*} [Field F]
 
 /-- Rational trace-ratio observable `F_bound / F_free` in any field `F` (e.g. `ℚ(q)`),
 prior to any Archimedean `Real.log` or MeV unit conversion. -/
-def traceRatioObservable {F : Type*} [Field F] (fBound fFree : F) : F :=
+def traceRatioObservable (fBound fFree : F) : F :=
   fBound / fFree
+
+theorem traceRatioObservable_eq_R (fBound fFree : F) :
+    traceRatioObservable fBound fFree = traceRatioObservableR fBound fFree := by
+  simp only [traceRatioObservable, traceRatioObservableR, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-- Multiplicative composition of rational trace ratios over any field `F`
 (the algebraic pre-image of additive log-binding composition). -/
-theorem traceRatioObservable_mul {F : Type*} [Field F] (a₁ b₁ a₂ b₂ : F) :
+theorem traceRatioObservable_mul (a₁ b₁ a₂ b₂ : F) :
     traceRatioObservable a₁ b₁ * traceRatioObservable a₂ b₂ =
-      traceRatioObservable (a₁ * a₂) (b₁ * b₂) :=
-  div_mul_div_comm a₁ b₁ a₂ b₂
+      traceRatioObservable (a₁ * a₂) (b₁ * b₂) := by
+  simp only [traceRatioObservable_eq_R]
+  exact traceRatioObservableR_mul a₁ b₁ a₂ b₂
 
 /-- Constructive `ev` interval soundness for a rational trace-ratio observable evaluated
 under `E : CutEvaluation F K`. -/
-theorem traceRatio_interval_sound {F K : Type*} [Field F] [LE K]
+theorem traceRatio_interval_sound {K : Type*} [LE K]
     (E : CutEvaluation F K) (fBound fFree : F) {lo hi : K}
     (hlo : (E.cut (traceRatioObservable fBound fFree)).lower lo)
     (hhi : (E.cut (traceRatioObservable fBound fFree)).upper hi) :
-    lo ≤ hi :=
-  (E.cut (traceRatioObservable fBound fFree)).ev lo hi hlo hhi
+    lo ≤ hi := by
+  rw [traceRatioObservable_eq_R] at hlo hhi
+  exact traceRatioR_interval_sound E fBound fFree hlo hhi
 
 /-- Constructive finite-resolution witness (`WithinResolution ε`) from accepted lower and upper
 probes separated by at most `ε` in `K`. -/
-theorem traceRatio_withinResolution_of_bounds {F K : Type*} [Field F]
-    [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem traceRatio_withinResolution_of_bounds {K : Type*}
+    [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (E : CutEvaluation F K) (fBound fFree : F) {lo hi ε : K}
     (hlo : (E.cut (traceRatioObservable fBound fFree)).lower lo)
     (hhi : (E.cut (traceRatioObservable fBound fFree)).upper hi)
     (hgap : hi - lo ≤ ε) :
-    (E.cut (traceRatioObservable fBound fFree)).WithinResolution ε :=
-  ⟨lo, hi, hlo, hhi, hgap⟩
+    (E.cut (traceRatioObservable fBound fFree)).WithinResolution ε := by
+  rw [traceRatioObservable_eq_R] at hlo hhi ⊢
+  exact traceRatioR_withinResolution_of_bounds E fBound fFree hlo hhi hgap
 
 end TraceRatioCuts
 

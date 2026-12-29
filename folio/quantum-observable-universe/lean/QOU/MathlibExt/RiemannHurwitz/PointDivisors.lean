@@ -1,3 +1,4 @@
+import QOU.MathlibExt.Plucker.Places
 import QOU.MathlibExt.RiemannHurwitz.CyclicCoverOrders
 
 /-!
@@ -47,7 +48,7 @@ noncomputable def move (σ : E ≃ₐ[k] E) : (curvePoints k E →₀ ℤ) →+ 
 
 theorem move_apply (σ : E ≃ₐ[k] E) (D : curvePoints k E →₀ ℤ) (ν : curvePoints k E) :
     move σ D ν = D (σ⁻¹ • ν) := by
-  have h := Finsupp.mapDomain_apply (MulAction.injective σ) D (σ⁻¹ • ν)
+  have h := Finsupp.mapDomain_apply_of_injective (MulAction.injective σ) D (σ⁻¹ • ν)
   rwa [smul_inv_smul] at h
 
 theorem move_single (σ : E ≃ₐ[k] E) (ν : curvePoints k E) (n : ℤ) :
@@ -167,6 +168,16 @@ theorem isCanonicalDivisor_of_places {g : ℕ} {W : curvePoints k E →₀ ℤ}
     exact Prod.ext (Finsupp.ext fun v => h1 (Sum.inl v)) (Finsupp.ext fun v => h1 (Sum.inr v))
   rw [riemannSpace_eq, riemannSpace_eq, e, h, deg_toPlaces]
 
+variable (k E) in
+/-- A curve has a canonical divisor. -/
+theorem exists_isCanonicalDivisor : ∃ W : curvePoints k E →₀ ℤ, IsCanonicalDivisor k (genus k E) W := by
+  obtain ⟨W, hRR, -, -⟩ := riemannRoch k E closed_of_isAlgClosed'
+  refine ⟨((divEquiv k E).symm W).equivMapDomain (Equiv.ofBijective _ toPoint_bijective),
+    isCanonicalDivisor_of_places (fun P => ?_) hRR⟩
+  conv_lhs => rw [← (divEquiv k E).apply_symm_apply W]
+  rw [dcoeff_divEquiv, Finsupp.equivMapDomain_apply]
+  exact congrArg _ ((Equiv.ofBijective _ toPoint_bijective).symm_apply_apply P).symm
+
 /-! ## Classes that are invariant under a cyclic group -/
 
 variable {σ : E ≃ₐ[k] E} {p : ℕ} [hp : Fact p.Prime] (hσ : orderOf σ = p) {g : ℕ}
@@ -178,7 +189,7 @@ include hσ in
 theorem fix_of_pow {i : ℕ} (hi : 0 < i) (hip : i < p) {μ : curvePoints k E}
     (h : σ ^ i • μ = μ) : σ • μ = μ := by
   have hc : Nat.Coprime i p := (Nat.coprime_of_lt_prime (by omega) hip hp.out).symm
-  obtain ⟨b, hb⟩ := Nat.exists_mul_emod_eq_one_of_coprime hc hp.out.one_lt
+  obtain ⟨b, -, hb⟩ := Nat.exists_mul_mod_eq_one_of_coprime hc hp.out.one_lt
   have h1 : (σ ^ i) ^ b = σ := by
     rw [← pow_mul, ← pow_mod_orderOf, hσ, hb, pow_one]
   have h2 := (stabilizer (E ≃ₐ[k] E) μ).pow_mem h b

@@ -69,16 +69,47 @@ mode-sum `|ζ(−3)| = 1/120` is the textbook Casimir energy prefactor.
 The right-hand side is `q`-free — no Hecke `y_λ` enters, because the
 leading-order modes are disjoint unknots.
 
-`π` enters only as a magnitude, so it is a symbol `p` here and the
-identity holds over any field of characteristic zero (bean `qou-dk7p`). -/
-theorem casimir_prefactor_factorization {K : Type*} [Field K] [CharZero K] (p : K) :
-    (p ^ 2 / 6) * (1 / 120) = p ^ 2 / 720 := by ring
+`π` enters only as a magnitude, so it is a symbol `p` here. Over a commutative ring the
+three denominators are carried as inverse atoms `i₆`, `i₁₂₀`, `i₇₂₀` (`6 i₆ = 1`, …); the
+identity is then `720 = 6 · 120` (bean `qou-dk7p`). The field form is
+`casimir_prefactor_factorization` below. -/
+theorem casimir_prefactor_factorization_ring {K : Type*} [CommRing K] (p i6 i120 i720 : K)
+    (h6 : 6 * i6 = 1) (h120 : 120 * i120 = 1) (h720 : 720 * i720 = 1) :
+    p ^ 2 * i6 * i120 = p ^ 2 * i720 := by
+  linear_combination p ^ 2 * (i720 * (120 * i120 * h6 + h120) - i6 * i120 * h720)
 
-/-- The prefactor is strictly positive (its sign as a *force* is fixed
-separately by the `∂_d` of the energy; here we record the magnitude is
-nonzero, so the leading Casimir term does not vanish). Stated for any
-nonzero symbol `p` standing for `π` in an ordered field. -/
-theorem casimir_prefactor_pos {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (p : K) (hp : p ≠ 0) : 0 < p ^ 2 / 720 := by positivity
+/-- The prefactor is strictly positive over any ordered commutative ring in which `720` has an
+inverse `i₇₂₀`, for any nonzero symbol `p` standing for `π` (its sign as a *force* is fixed
+separately by the `∂_d` of the energy; here we record the magnitude is nonzero, so the
+leading Casimir term does not vanish). The field form is `casimir_prefactor_pos` below. -/
+theorem casimir_prefactor_pos_ring {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] (p i720 : K) (h720 : 720 * i720 = 1) (hp : p ≠ 0) :
+    0 < p ^ 2 * i720 := by
+  have hi : 0 < i720 :=
+    (pos_iff_pos_of_mul_pos (by rw [h720]; exact one_pos)).mp (by norm_num)
+  exact mul_pos (by positivity) hi
+
+section FieldCorollaries
+
+variable {K : Type*} [Field K]
+
+/-- **Prefactor factorisation**, field form: `(p²/6) · (1/120) = p²/720` over any field of
+characteristic zero. The ring identity `casimir_prefactor_factorization_ring` at
+`i₆ = 6⁻¹`, `i₁₂₀ = 120⁻¹`, `i₇₂₀ = 720⁻¹`. -/
+theorem casimir_prefactor_factorization [CharZero K] (p : K) :
+    (p ^ 2 / 6) * (1 / 120) = p ^ 2 / 720 := by
+  simp only [div_eq_mul_inv, one_mul]
+  exact casimir_prefactor_factorization_ring p _ _ _ (mul_inv_cancel₀ (by norm_num))
+    (mul_inv_cancel₀ (by norm_num)) (mul_inv_cancel₀ (by norm_num))
+
+/-- The prefactor is strictly positive, field form: `0 < p²/720` for any nonzero symbol `p`
+standing for `π` in an ordered field. The ring statement `casimir_prefactor_pos_ring` at
+`i₇₂₀ = 720⁻¹`. -/
+theorem casimir_prefactor_pos [LinearOrder K] [IsStrictOrderedRing K]
+    (p : K) (hp : p ≠ 0) : 0 < p ^ 2 / 720 := by
+  rw [div_eq_mul_inv]
+  exact casimir_prefactor_pos_ring p _ (mul_inv_cancel₀ (by norm_num)) hp
+
+end FieldCorollaries
 
 end QOU.AppendixSurreals

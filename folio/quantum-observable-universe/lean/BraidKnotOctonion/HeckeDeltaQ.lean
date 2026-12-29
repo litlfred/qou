@@ -15,7 +15,7 @@ proved in `HeckeCharacterTable` (`deltaQ_surjective`, `ker_deltaQ`, `existsUniqu
 LaTeX label: `def:delta-q-decoration`
 
 -- Ref: [hoefsmit1974] the seminormal representations; [wenzl1988] §2, Cor. 2.3.
--- Ref: [ram1991-frobenius-formula] Thm. 4.14.
+-- Ref: [ram1991] Thm. 4.14.
 -/
 
 set_option autoImplicit false

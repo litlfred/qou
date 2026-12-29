@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-intro-traces-and-isospin-weights",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:intro-traces-and-isospin-weights",
+  "kind": "prose",
+  "text": "intro-traces-and-isospin-weights.md",
+  "provenance": "authored"
+}

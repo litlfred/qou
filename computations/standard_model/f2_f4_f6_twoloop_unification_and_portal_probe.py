@@ -70,6 +70,13 @@ import sympy as sp  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 WORK_DPS = 125
 FLINT_DPS = 125
 OUT_DPS = 85
@@ -556,7 +563,7 @@ def main() -> int:
         A_em = arb(pdg["alpha_em_inv_MZ"])
         s2_MZ = arb(pdg["sin2_thetaW_MSbar_MZ"])
         as_MZ = arb(pdg["alpha_s_MZ"])
-        M_Z = arb(pdg["M_Z_GeV"])
+        M_Z = arb(_QOU_MZ_STR)
         M_Pl = arb(pdg["M_Pl_GeV_ref"])
         m_p = arb(pdg["m_p_GeV"])
         m_pi0 = arb(pdg["m_pi0_GeV"])
@@ -573,7 +580,7 @@ def main() -> int:
             mp.mpf(pdg["sin2_thetaW_MSbar_MZ"]) * mp.mpf(pdg["alpha_em_inv_MZ"]),
             mp.mpf(1) / mp.mpf(pdg["alpha_s_MZ"]),
         ]
-        M_Z_mp = mp.mpf(pdg["M_Z_GeV"])
+        M_Z_mp = mp.mpf(_QOU_MZ_STR)
 
         # QOU F2 Sweedler scales (k_4C = 7, k_R = 14) and intermediate H2 threshold (1.69 TeV)
         M_4C_7 = M_Z * (S_step**7)

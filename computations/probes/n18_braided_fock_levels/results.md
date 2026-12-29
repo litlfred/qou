@@ -85,3 +85,28 @@ This probe checks that rank condition, in effect, for every n ≤ 12 at q = 2 an
 every depth needs that full-rank statement for every n, for these blocks of the Verma q-Racah
 matrix. I did not find it in closed form in the literature checked so far, and I
 have not proved it. That is what blocks a proof at every depth.
+
+## Extension after the preregistered run (2026-12-26 13:3xZ)
+
+`n18_verma_deep_extension.py` (not preregistered; it extends the recorded-without-prediction item of
+P6). Degree 3 only, exact:
+
+| module | depth checked | dim Λ³_σ at every depth |
+|---|---|---|
+| M(−1), q = 2 | 0..18 | 0 |
+| M(λ), q^λ = 5, q = 2 | 0..14 | 0 |
+| M(λ), q^λ = 7/2, q = 3 | 0..14 | 0 |
+
+So the vanishing is not special to λ = −1. Since Λ_σ is quadratic, Λ³_σ = 0 at a depth range forces
+Λ^k_σ = 0 for all k ≥ 3 in that range (Λ^k is spanned by products that contain a degree-3 factor).
+
+**Why a proof at every depth is still blocked.** For these weights the triple product M^{⊗3} is a
+direct sum of simple Verma modules, so the reduction above is exact: Λ³_σ = 0 at weight 3λ − 2n
+exactly when the two subspaces A = (S²_σ ⊗ M) and B = (M ⊗ S²_σ) of the (n+1)-dimensional
+multiplicity space span it. For odd n their dimensions add up to n + 1, so they must be complementary.
+That is a full-rank statement about a block of the q-Racah recoupling matrix, for every n. The easy
+degenerations do not decide it. At q = 1 the braiding is the signed flip and the totally antisymmetric
+tensors lie outside A + B, so the rank drops. In the limits q^λ → ∞ or the crystal limit, the highest
+weight vectors become v₀ ⊗ v_j and A + B again misses a large part. Rank can only drop at a
+specialisation, so these limits give no lower bound. What is needed is the closed form of the Verma
+q-6j block, or a different argument. I have not found one.

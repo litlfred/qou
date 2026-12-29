@@ -8,19 +8,19 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# Conjecture: Archimedean Topological Mass Formula
+# A total mass equal to the vacuum volume scale, at a fixed parameter
 
-Formalizes Proposition `conj:topological-mass-formula`: in the archimedean
-(ℂ) realisation, the general topological mass decomposition
-(`conj:topological-mass`, open since 2026-11-20) specialises to the closed-form
-mass formula `m(K) = Vol(K) / ℏ_q²`.
+An abstract structure: a mass decomposition (`TopologicalMassDecomposition`) at one real `q > 1`, with two
+evaluation hypotheses that together make the total `Vol(K) / ℏ_q²`, the vacuum volume scale of `K`
+(`def:vacuum-volume-scale`). The mass of a braid class does not satisfy this as an identity in `q`
+(`prop:vacuum-volume-scale-not-mass`), so the hypotheses are not proved for any knot.
 
 ## Logical structure
 
 The proposition derives the closed form from the categorical decomposition
 via two evaluation identities on top of `TopologicalMassDecomposition`,
-whose `decomposition` field carries the equality of `conj:topological-mass`
-as a hypothesis:
+whose `decomposition` field carries as a hypothesis
+that the total is the sum of its parts:
 
 1. **Baseline = Volume**: the holonomy term evaluates to `Vol(K)`
    via the Chern–Simons/volume correspondence.
@@ -43,19 +43,15 @@ namespace QOU.Torsion
 
 /-! ## The Archimedean Mass Formula -/
 
-/-- **Conjecture carrier (Topological Mass Formula — Archimedean).**
+/-- **A mass decomposition whose total is the vacuum volume scale, by hypothesis.**
 
-    In the ℂ-quantum observable universe, the mass of a particle
-    associated with a hyperbolic knot K satisfies `m(K) = Vol(K) / ℏ_q²`,
-    where `Vol(K)` is the hyperbolic volume of `S³ \ K` and
+    The two hypotheses give `m(K) = Vol(K) / ℏ_q²`, where `Vol(K)` is the hyperbolic volume of `S³ \ K` and
     `ℏ_q = 1 − 1/q` is the quantum Planck constant.
 
     This structure extends `TopologicalMassDecomposition` with the two
     evaluation identities (Chern–Simons/volume correspondence and
     Briggs–Klein dilogarithm evaluation) that specialise the general
-    decomposition to the archimedean closed form.
-
-    LaTeX: `\label{conj:topological-mass-formula}` -/
+    decomposition to this closed form. -/
 structure ArchimedeanMassFormula (M : Type*) extends TopologicalMassDecomposition M where
   /-- The substrate parameter `q > 1` at the evaluation point. -/
   q : ℝ

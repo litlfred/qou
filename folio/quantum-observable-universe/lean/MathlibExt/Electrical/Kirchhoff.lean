@@ -363,7 +363,8 @@ theorem flowEnergy_current (φ : V → K) :
   simp only [current]
   rcases eq_or_ne (N.c x y) 0 with h | h
   · simp [h]
-  · field_simp
+  · try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination ((N.c x y)*((φ x) - (φ y))^2) * (mul_inv_cancel₀ h)
 
 /-- **Thomson's principle.** Let `θ` be any antisymmetric flow on the network whose divergence is
 the source `Δ φ`. Then the current of `φ` has no more energy than `θ`, and equal energy only if
@@ -388,7 +389,10 @@ theorem thomson (φ : V → K) {θ : V → V → K} (ha : Antisymm θ) (hs : N.S
       have hI : I x y = 0 := by simp [I, current, h]
       simp [hη, hθ, hI, h]
     · have : θ x y = N.c x y * (φ x - φ y) + η x y := by simp [hη, I, current]
-      rw [this]; simp only [hη, I, current]; field_simp; ring
+      rw [this]; simp only [hη, I, current]
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination (2*(η x y)*(-(φ y) + (φ x))) * (mul_inv_cancel₀ h) + (2*(-(φ y)
+          + (φ x))*((N.c x y)*(N.c x y)⁻¹ - 1)) * this
   have hsplit : N.flowEnergy θ = N.flowEnergy I + N.flowEnergy η := by
     have hc := cross_term_zero φ hηa hηd
     simp only [flowEnergy, hpt, sum_add_distrib, ← mul_sum, hc]

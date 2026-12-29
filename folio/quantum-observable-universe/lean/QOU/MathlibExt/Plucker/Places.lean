@@ -179,7 +179,7 @@ theorem boundedBelow_ord {A : Type*} [CommRing A] [Algebra A R] [Algebra A F]
       have := Finset.single_le_sum (f := fun b => |ord F v (D (algebraMap R F b))|)
         (fun b _ => abs_nonneg _) hb
       have := neg_abs_le (ord F v (D (algebraMap R F b)))
-      simp only at *
+      (try simp only at *)
       omega
     | zero => left; rw [map_zero, map_zero]
     | add x y _ _ hx hy => rw [map_add, map_add]; exact hx.add hy
@@ -203,8 +203,9 @@ theorem boundedBelow_ord {A : Type*} [CommRing A] [Algebra A R] [Algebra A F]
   have he : D w = (algebraMap R F r)⁻¹ * (D (algebraMap R F a) + -(w * D (algebraMap R F r))) := by
     have := congrArg D hra
     rw [D.leibniz, smul_eq_mul, smul_eq_mul] at this
-    field_simp
-    linear_combination this
+    first
+      | linear_combination -((algebraMap R F) r)⁻¹ * this - D w * mul_inv_cancel₀ hr0
+      | linear_combination ((algebraMap R F) r)⁻¹ * this - D w * mul_inv_cancel₀ hr0
   have hinv : Ge v 0 (algebraMap R F r)⁻¹ := by
     right
     rw [(isNormVal_ord (K := F) v).inv hr0, ord_eq_zero_of_not_mem v hr, neg_zero]
@@ -242,7 +243,7 @@ variable (k F) in
 /-- **`d/dx` extends to `F`.** -/
 theorem exists_dx : ∃ D : Derivation k F F, IsDx D := by
   obtain ⟨D, hD⟩ := exists_derivation_extend (k := k) (F := F) (RatFunc.derivation k)
-  exact ⟨D, fun f => hD f⟩
+  exact ⟨D, fun f => (hD f).trans (by rw [RatFunc.derivation_apply])⟩
 
 variable {D : Derivation k F F} (hD : IsDx D)
 include hD

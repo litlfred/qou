@@ -5,18 +5,18 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-baryon-product-from-alt-sketch",
+  "@id": "papers/quantum-observable-universe/blocks/prf-baryon-product-from-alt",
   "@type": [
     "folio-assistant-sci:Proof",
     "doco:Section"
   ],
-  "label": "prf:baryon-product-from-alt-sketch",
+  "label": "prf:baryon-product-from-alt",
   "kind": "proof",
-  "title": "Proof sketch: baryon product from alt",
+  "title": "The Vandermonde of the colour-sheet velocities",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-baryon-product-from-alt"
+    "papers/quantum-observable-universe/blocks/prop-baryon-product-from-alt",
+    "papers/quantum-observable-universe/blocks/rem-color-tube-cubic"
   ],
-  "proofSketch": true,
   "text": "baryon-product-from-alt-proof.md",
   "provenance": "authored"
 }

@@ -8,6 +8,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Lepton Sector: Coend `N` Braid-Word-to-State Generation Splitting & Frohman–Gelca Winding (`[CommRing R]`)
@@ -312,20 +313,6 @@ section OrderedCommRingLayer
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma pos_of_pos_mul_pos {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  by_contra hnb
-  have hmul : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left (le_of_not_gt hnb) (le_of_lt ha)
-  rw [mul_zero] at hmul
-  exact not_lt_of_ge hmul hab
-
-private lemma qi_pos_of_gt1 {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) : 0 < qi :=
-  pos_of_pos_mul_pos (lt_trans zero_lt_one hq1) (by rw [hq]; exact zero_lt_one)
-
-private lemma qi_lt_one_of_gt1 {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) : qi < 1 := by
-  have hq_pos : 0 < q := lt_trans zero_lt_one hq1
-  have hfac : q * (1 - qi) = q - 1 := by linear_combination -hq
-  exact sub_pos.mp (pos_of_pos_mul_pos hq_pos (by rw [hfac]; exact sub_pos.mpr hq1))
-
 /-- Strict positivity of the Hopf-link eigenvalue gap `ν_{3/2} - ν_{1/2} > 0` for all `q > 1`. -/
 theorem nu32_sub_nu12_pos {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) :
     0 < nu32 q qi - nu12 q qi := by
@@ -342,7 +329,7 @@ theorem nu32_sub_nu12_pos {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) :
     have : 0 < q ^ 4 := pow_pos hq_pos 4
     have : 0 < q ^ 2 := pow_pos hq_pos 2
     linarith
-  exact pos_of_pos_mul_pos hq4_pos (by rw [hfac]; exact hrhs)
+  exact pos_of_mul_pos_right (by rw [hfac]; exact hrhs) hq4_pos.le
 
 /-- **Strict coend `N`-expectation generation ordering & `K5`/`K7` separation (`lepton_coend_N_strict_ordering`).**
 For EVERY `q > 1` in any strictly ordered commutative ring (`q · q⁻¹ = 1`), all four coend
@@ -363,7 +350,7 @@ theorem lepton_coend_N_strict_ordering {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q
       wordCoendNum q qi tauK7Word * wordCoendDen q qi tauK5Word <
         wordCoendNum q qi tauK5Word * wordCoendDen q qi tauK7Word) := by
   have hq_pos : 0 < q := lt_trans zero_lt_one hq1
-  have hqi_pos : 0 < qi := qi_pos_of_gt1 hq hq1
+  have hqi_pos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hq hq1
   have hq2_gt1 : 1 < q ^ 2 := one_lt_pow₀ hq1 (by norm_num)
   have hq2_sub1 : 0 < q ^ 2 - 1 := sub_pos.mpr hq2_gt1
   have hq6_gt1 : 1 < q ^ 6 := one_lt_pow₀ hq1 (by norm_num)
@@ -456,8 +443,8 @@ theorem frohman_gelca_winding_strict_ordering {q qi : R} (hq : q * qi = 1) (hq1 
     frohmanGelcaWeight q qi 1 < frohmanGelcaWeight q qi 2 ∧
     frohmanGelcaWeight q qi 2 < frohmanGelcaWeight q qi 3 := by
   have hq_pos : 0 < q := lt_trans zero_lt_one hq1
-  have hqi_pos : 0 < qi := qi_pos_of_gt1 hq hq1
-  have hqi_lt1 : qi < 1 := qi_lt_one_of_gt1 hq hq1
+  have hqi_pos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hq hq1
+  have hqi_lt1 : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hq hq1
   have hstep : ∀ g : ℕ, frohmanGelcaWeight q qi g < frohmanGelcaWeight q qi (g + 1) := by
     intro g
     unfold frohmanGelcaWeight

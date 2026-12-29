@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T15:26:41.790332+00:00",
-  "commitSha": "728ce34f4c89efd018ea00c84ba5c741894a3205",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T12:58:42.874662+00:00",
+  "commitSha": "82292ee65f8fd94a53b851e471cb002f21c2a703",
   "assertions": [
     {
       "name": "sympy_stage_t2_and_bgss_exact_series_14_of_14_zero_defects",
@@ -54,10 +54,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 90,
+  "durationMs": 15,
   "computation": "muon-qed-ew-and-figure-eight-framing",
   "scriptFile": "muon_qed_ew_and_figure_eight_framing_probe.py",
-  "scriptHash": "163b28129b88",
+  "scriptHash": "8fbf52728853",
   "scriptCommitSha": "728ce34f4c89efd018ea00c84ba5c741894a3205",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -68,7 +68,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -267,6 +267,9 @@
       }
     }
   },
+  "caveats": [
+    "Measured inputs: the radiative shifts use the CODATA muon-electron mass ratio, the PDG tau mass and the measured G_F, M_W, M_Z and m_H. They are external estimates of the size of each effect, not predictions from q_0 alone."
+  ],
   "q0Anchor": "proton",
   "q0AnchorReason": "Evaluated at baseline proton-pinned q_0 to audit all muon-side perturbative QED/EW and 4_1 framing channels against the -211.206 ppb diagnostic gap.",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

@@ -942,7 +942,7 @@ def per_knot_density_borromean(q: mpf, q_inv: mpf | None = None) -> mpf:
     LEAN COVERAGE:
       - PROVED: linking_weight identity (`lambda-scale-substrate-form.lean`)
       - NOT PROVED: Vol(𝓑₃) = 8·G (Adams 1985 cited from literature);
-        VolDensity per-knot decomposition (prop:geom-universality has
+        VolDensity per-knot decomposition (`geom-universality` (retired; record docs/audits/2026-10-11-retired-label-records.md §E) has
         no Lean theorem yet) — flagged as potential source of error.
 
     CANONICAL FORM (VolDensity → Vol × Density purge, Stage 2):

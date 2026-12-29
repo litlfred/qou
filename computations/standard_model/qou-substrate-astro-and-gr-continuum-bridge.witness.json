@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T16:17:20.997386+00:00",
-  "commitSha": "070d62d7f3f23be00eebedba968d8dc009d97388",
+  "computedAt": "2026-12-27T13:42:55.646835+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_13_substrate_continuum_defects_zero",
@@ -62,7 +62,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 11,
   "computation": "qou-substrate-astro-and-gr-continuum-bridge",
   "scriptFile": "qou_substrate_astro_and_gr_continuum_bridge_probe.py",
   "scriptHash": "3682f80e04d3",

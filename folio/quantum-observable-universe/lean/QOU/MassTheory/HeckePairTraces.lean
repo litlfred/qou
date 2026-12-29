@@ -88,9 +88,11 @@ theorem tlE_sq' {R : Type*} [CommRing R] (q qi : R) :
     kop (tlE3S6D2 q qi) * kop (tlE3S6D2 q qi) = (q + qi) • kop (tlE3S6D2 q qi) ∧
     kop (tlE4S6D2 q qi) * kop (tlE4S6D2 q qi) = (q + qi) • kop (tlE4S6D2 q qi) ∧
     kop (tlE5S6D2 q qi) * kop (tlE5S6D2 q qi) = (q + qi) • kop (tlE5S6D2 q qi) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> refine ext_ent fun a b => ?_ <;> fin_cases a <;> fin_cases b <;>
-    simp [tlE1S6D2, tlE2S6D2, tlE3S6D2, tlE4S6D2, tlE5S6D2, ent_mul, ent_smul, ent_kop,
-      Fin.sum_univ_succ]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> refine ext_ent fun a b => ?_ <;>
+    simp only [ent_mul, ent_smul, ent_kop (tlE1S6D2 q qi), ent_kop (tlE2S6D2 q qi),
+      ent_kop (tlE3S6D2 q qi), ent_kop (tlE4S6D2 q qi), ent_kop (tlE5S6D2 q qi)] <;>
+    fin_cases a <;> fin_cases b <;>
+    simp [tlE1S6D2, tlE2S6D2, tlE3S6D2, tlE4S6D2, tlE5S6D2, Fin.sum_univ_succ]
 
 theorem tlEField_sq {K : Type*} [CommRing K] (q qi : K) (k : Fin 5) :
     tlEField k q qi * tlEField k q qi = (q + qi) • tlEField k q qi := by
@@ -173,7 +175,9 @@ theorem pair_trace_eq_field (m : ℕ) :
     intertwine_mul (intertwine_pow hA 3) (intertwine_pow hB 3)
   have hbond : kop (bondS6D2 q qi) = (q • 1 - tlEField 2 q qi) * (qi • 1 - tlEField 3 q qi) *
       (q • 1 - tlEField 1 q qi) * (qi • 1 - tlEField 2 q qi) := by
-    simp only [tlEField, kop_eq_symm, bondS6D2, map_mul, map_sub, map_smul, map_one]
+    refine (kop_eq_symm (bondS6D2 q qi)).trans ?_
+    rw [bondS6D2]
+    simp only [map_mul, map_sub, map_smul, map_one]
     rfl
   have hBd : tl42Iso q * kop (bondS6D2 q qi) = heckeBondField q qi * tl42Iso q :=
     hbond ▸ intertwine_mul (intertwine_mul (intertwine_mul (s 2) (si 3)) (s 1)) (si 2)

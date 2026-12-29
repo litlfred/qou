@@ -15,7 +15,8 @@
   "title": "Archimedean realisation of the brane tower",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-recursive-brane-tower",
-    "papers/quantum-observable-universe/blocks/cor-jet-prolongation-C"
+    "papers/quantum-observable-universe/blocks/prop-fibre-jet-connection",
+    "papers/quantum-observable-universe/blocks/ex-c-quantum-observable-universe"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-recursive-brane-tower",
   "tags": [

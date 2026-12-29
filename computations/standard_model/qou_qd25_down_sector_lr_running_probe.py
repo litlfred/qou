@@ -32,6 +32,10 @@ Scientific integrity policy:
     dimensional unit anchor Cal_e (m_e), with ZERO PDG/FLAG/Buttazzo inputs.
   - Experimental benchmarks (PDG 2024, FLAG 2024, CODATA 2022, Buttazzo et al. 2013,
     Huang & Zhou 2021) are strictly isolated inside `comparison_boundary_experimental`.
+
+Measured inputs: none in the model arms beyond m_e (CAL-1) and the q_0 pin. The Buttazzo
+diagnostic arm runs the couplings of Buttazzo et al. (2013) and is an external cross-check,
+not a prediction.
 """
 
 from __future__ import annotations
@@ -588,10 +592,17 @@ def _derive_qou_substrate_g(qv: Any, vol_41: Any, m_e_mev: Any, eng: Engine) -> 
     mtau_bare_mev = _koide_tau(mmu_bare_mev)
     mtau_typeb_mev = _koide_tau(mmu_typeb_mev)
 
-    # Exact Cardano/Vieta Form-B alpha_EM(0) and alpha_v = m_p / v_EW
+    # Exact Cardano/Vieta Form-C alpha_EM(0) and alpha_v = m_p / v_EW
     h_hab = q2 / (eight * pi)
     t_em = qv * _qbal_g(9, qv, eng) * _qbal_g(10, qv, eng) + two / (three * pi)
-    alpha_em_0 = _solve_cubic_vieta_g(hv * hv * h_hab, -h_hab, -t_em, one, two / t_em, eng)
+    # Form C alpha (owner tap "Move them all to Form C", 2026-12-27): the Form-B alpha^3
+    # coefficient h^2 H minus c2 = H (zeta(3) - Li_3(q^-2)) / (8 pi).
+    if eng.kind == "mp":
+        li3 = mp.polylog(3, qv ** (-2))
+    else:
+        li3 = flint.acb(qv ** (-2)).polylog(3).real
+    c2_form_c = h_hab * (eng.z3 - li3) / (eight * pi)
+    alpha_em_0 = _solve_cubic_vieta_g(hv * hv * h_hab - c2_form_c, -h_hab, -t_em, one, two / t_em, eng)
     inv_aem_0 = one / alpha_em_0
 
     t_ew = qv * (q2 / two) * _qbal_g(4, qv, eng) * _qbal_g(6, qv, eng) * _qbal_g(8, qv, eng) + one / pi
@@ -1938,6 +1949,11 @@ def main() -> int:
                 tolerance="0",
                 source=f"{a['value']} | {a['bound']}",
             )
+        wb.add_caveat(
+            "Measured inputs: none in the model arms beyond m_e (CAL-1) and the q_0 pin. The Buttazzo "
+            "diagnostic arm runs the couplings of Buttazzo et al. (2013) and is an external cross- "
+            "check, not a prediction."
+        )
         out_path = wb.save(
             {
                 "q0Anchor": "proton",

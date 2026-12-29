@@ -34,7 +34,7 @@ boundary reuses `CyclotomicBoundaryCertified`.
 | block | carrier | what must exist first |
 |---|---|---|
 | `conj:quantum-langlands-dual` item 3 | `QuantumLanglandsDual` | a two-parameter type-`B` Hecke algebra |
-| `conj:type-b-folding-cpt` | `TypeBFoldingCpt` (caller algebra, balanced quadratic) | a type-`B` Hecke algebra (the fold is now built, above); the class uses the balanced quadratic, the corpus algebra the unbalanced one |
+| `conj:type-b-folding-cpt` | `TypeBFoldingCpt` (caller algebra, balanced quadratic) | a type-`B` Hecke algebra (the fold is now built, above); the class uses the balanced quadratic, the corpus algebra the unbalanced one (2026-12-28: the class has an instance on the balanced algebra, and Hecke algebras with unequal parameters exist as `QOU.IwahoriHecke.Generic.GenericHecke`) |
 | `conj:symmetric-crystal-pair-production` | `SymmetricCrystalPairProduction` over `CrystalGraphRealization` | a Kashiwara crystal on Hecke normal forms. Note: read literally on `H_n(q)`, "every normal form is bar-invariant" fails already for `σ_i ↦ σ_i⁻¹` |
 | `conj:kazhdan-lusztig-classical-limit` | over `HeckeAnyonicSubstrate`, `CrystalGraphRealization` | a Kazhdan–Lusztig basis of `H_n(q)` and of `ℤ[S_n]` |
 | `conj:lusztig-canonical-basis-q-eq-1` | dependent on the KL class | the same |

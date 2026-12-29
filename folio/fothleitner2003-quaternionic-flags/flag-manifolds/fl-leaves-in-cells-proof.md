@@ -1,4 +1,12 @@
-(cf. \cite{lu1999}, \cite{soibelman1991}.) Immediately follows from the discussion above. $\square$
+Proposition 5.6 of the source reads: *Every tetraplectic leaf $L$ of $\mathrm{Sp}(n)$ lies entirely in some $\mathcal{Z}_w$. If $L_w$ is a tetraplectic leaf containing the permutation matrix $P_w$ corresponding to some $w\in S_n$, and we write $w=\prod_{i=1}^m\tau_i$ as a minimal product of adjacent transpositions, we have a tetraplectomorphism*
+
+$$
+F_w\colon L_{\tau_1}\times\dots\times L_{\tau_m}\to L_w,\qquad (l_1,\dots,l_m)\mapsto l_1l_2\cdots l_m .
+$$
+
+*Moreover, for $\sigma\in\Sigma$, the tetraplectic leaf through $\sigma P_w$ equals $\sigma L_w$.*
+
+**The printed argument.** (cf. \cite{lu1999}, \cite{soibelman1991}.) Immediately follows from the discussion above. $\square$
 
 > **Status (this edition, 2026-12-25).**
 > - The first claim is proved for $n=3$: no tetraplectic leaf of positive dimension meets a lower Bruhat cell.
@@ -60,5 +68,4 @@ $$
 $$
 So $l_\sigma$ is a diffeomorphism of $\mathrm{Sp}(n)$ that carries $\kappa$ to $\kappa$. Conditions 1 to 3 of [Definition 3.7](#def:fl-tetraplectic-leaf) are statements about $\kappa$ along a submanifold and about inclusions of such submanifolds, and condition 4 does not involve the submanifold. All of them are preserved by a diffeomorphism that carries $\kappa$ to itself, and so is the inverse $l_{\sigma^{-1}}$. Hence $L\mapsto\sigma L$ is a bijection from the tetraplectic leaves through $P_w$ onto the tetraplectic leaves through $\sigma P_w$. In particular, if $L_w$ is a tetraplectic leaf containing $P_w$, then $\sigma L_w$ is a tetraplectic leaf containing $\sigma P_w$, and it is the only one exactly when $L_w$ is the only leaf through $P_w$. $\square$
 
-The argument uses only $\mathrm{Ad}_\sigma\Lambda=\Lambda$, which holds for every $n$ ([erratum E5.4, formalised](#rem:erratum-e5-4-lean)). It does not use [Lemma 5.5](#lem:fl-embeddings-respect), and it does not show that any leaf exists through $P_w$.
-
+The argument uses only $\mathrm{Ad}_\sigma\Lambda=\Lambda$, which holds for every $n$ ([erratum E5.4, formalised](#rem:erratum-e5-4-lean)). It does not use [Lemma 5.5](#rem:fl-embeddings-respect-withdrawn), and it does not show that any leaf exists through $P_w$.

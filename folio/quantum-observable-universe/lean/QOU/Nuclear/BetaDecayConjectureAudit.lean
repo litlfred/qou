@@ -81,6 +81,39 @@ def weightTraceFunctional (q : R) :
     Matrix (Fin 3) (Fin 3) R → Matrix (Fin 3) (Fin 3) R → R :=
   fun Mp Mn => epsN q Mn - epsP q Mp
 
+/-- **The β-decay functional** (`def:decay-functional-weight-trace`), with the down quark on the line
+`K = q` (label of 2026-12-05): `K^{⊗3}` is `q` on the neutron weight space `udd` and `q⁻¹` on the
+proton weight space `uud`. `epsP` and `epsN` are named after the earlier label: `epsP` is the
+component `q · tr / [2]³` and `epsN` the component `q⁻¹ · tr / [2]³`. -/
+def decayFunctional (q : R) := fun Mp Mn => epsP q Mn - epsN q Mp
+
+/-- Exchanging the two labels changes the sign and exchanges the two elements. -/
+theorem decayFunctional_eq_neg (q : R) : ∀ Mp Mn,
+    decayFunctional q Mp Mn = -weightTraceFunctional q Mn Mp := fun _ _ => (neg_sub _ _).symm
+
+/-- On the γγ base `V³` the functional is `−(q² − 1)P(q)/(q⁴(q² + 1)³)`, stated without division over
+any commutative ring in which `q` and `q² + 1` are units. The matrices `V3A` act on the `(2,1)` weight
+space, two strands on the line `K = q`, which is the neutron `udd` under this label; `V3B` act on the
+`(1,2)` weight space, the proton `uud`. -/
+theorem decayFunctional_V3 (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    q ^ 4 * (q ^ 2 + 1) ^ 3 * decayFunctional q (borromeanV3B q) (borromeanV3A q) =
+      -((q ^ 2 - 1) * polyP q) := by
+  have h := Ring.mul_inverse_cancel q hq
+  have e : q * qd2 q = q ^ 2 + 1 := by unfold qd2; linear_combination h
+  have hD := Ring.mul_inverse_cancel (qd2 q ^ 3)
+    ((isUnit_of_mul_isUnit_right (e ▸ hq2 : IsUnit (q * qd2 q))).pow 3)
+  unfold decayFunctional epsP epsN polyP
+  rw [trace_borromeanV3A q hq, trace_borromeanV3B q hq, ← e]
+  generalize Ring.inverse (qd2 q ^ 3) = D at hD ⊢
+  generalize qd2 q = d at hD ⊢
+  generalize Ring.inverse q = r at h ⊢
+  have h6 : q ^ 6 * r ^ 6 = 1 := by rw [← mul_pow, h, one_pow]
+  linear_combination (-(q ^ 7 * r ^ 6 * (q - r) *
+      (q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1))) * hD
+    - (q * (q - r) *
+      (q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1)) * h6
+    + (q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) * h
+
 /-- **C1 is a definition.** The functional it names satisfies it. The class has content only once
 the β-decay functional is defined independently of the weight trace; the corpus has no such
 definition (`docs/audits/2026-11-15-one-sided-weak-vertex.md`: vertex placement open). -/

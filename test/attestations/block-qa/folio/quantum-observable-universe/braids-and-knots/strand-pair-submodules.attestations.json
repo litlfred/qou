@@ -1,0 +1,93 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/strand-pair-submodules",
+    "path": "folio/quantum-observable-universe/braids-and-knots/strand-pair-submodules"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "26ac597f6d93",
+          "ts": "439759f6f65b",
+          "lean": "e3d5579de412",
+          "lean_statement": "dfd814903524"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0918ec96e5b21c74e5624e97091a0a5f025a0b88",
+        "evidence": "Statement read against stable_iff and piece_le_iff (Fin (m+2), p(q^2+1)=1); proof steps follow raise/lower lemmas, sym_zero, alt_zero, sym_extract, alt_extract"
+      },
+      {
+        "field_hash": {
+          "md": "a9e6b5cace56",
+          "ts": "46ae903cdfc3",
+          "lean": "e3d5579de412",
+          "lean_statement": "dfd814903524"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "436414c1af7495b1d18fc9952a2e2fed1860d62d",
+        "evidence": "One remark added on roots of unity; statement unchanged against stable_iff and piece_le_iff"
+      },
+      {
+        "field_hash": {
+          "md": "cd863e5d515b",
+          "ts": "46ae903cdfc3",
+          "lean": "e3d5579de412",
+          "lean_statement": "dfd814903524"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "ceaa304b7c86ef55de2a8c41918aa9745552c86d",
+        "evidence": "One explanatory sentence on q^2+1 added; statement unchanged against stable_iff and piece_le_iff"
+      },
+      {
+        "field_hash": {
+          "md": "cd863e5d515b",
+          "ts": "1cae01e875f4",
+          "lean": "0c1f3d72afad",
+          "lean_statement": "71888ce90050"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "11a3c1ce30eeccd3fd43b1dc6c98dca50138034c",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "cd863e5d515b",
+          "ts": "1cae01e875f4",
+          "lean": "99e5a16928a2",
+          "lean_statement": "46239c43d584"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e670439216423f2a1de14bc5241ccb94a544db01",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

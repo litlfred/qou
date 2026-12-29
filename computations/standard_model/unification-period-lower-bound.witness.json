@@ -1,0 +1,148 @@
+{
+  "engine": "sympy",
+  "engineVersion": "sympy 1.14.0",
+  "computedAt": "2026-12-26T17:04:26.911593+00:00",
+  "commitSha": "6ac181322e4b729ca35c1ca72043be99c98b842b",
+  "assertions": [
+    {
+      "name": "sweedler_4hop_below_bound",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "ThresholdPeriodBound.period_excluded"
+    },
+    {
+      "name": "bring_genus_below_bound",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "ThresholdPeriodBound.period_excluded"
+    },
+    {
+      "name": "fibre_dressed_genus_below_bound",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "ThresholdPeriodBound.period_excluded"
+    },
+    {
+      "name": "quantum_genus_below_bound",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "ThresholdPeriodBound.period_excluded"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 46,
+  "computation": "unification-period-lower-bound",
+  "scriptFile": "unification_period_lower_bound_probe.py",
+  "scriptHash": "aab0091b202a",
+  "scriptCommitSha": "6ac181322e4b729ca35c1ca72043be99c98b842b",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/unification_period_lower_bound_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/unification_period_lower_bound_probe.py"
+  },
+  "description": "One-loop lower bound on ln(M_U/M_Z)/(2 pi) from the corpus's alpha_EM(M_Z) and alpha_s(M_Z) when the three couplings meet at M_U, against the four listed periods (bean qou-mr0u).",
+  "contentBlock": "ident:two-stage-weinberg-chiral-threshold-rg",
+  "parameters": {
+    "q0": "1.1099785827513808075916690956107688798744991218736"
+  },
+  "data": {
+    "inv_alpha_EM_MZ_arms": {
+      "mesonic_2mpi": "127.856658615919560662568156674",
+      "baryonic_mp_q0": "128.805427729110477519468912060",
+      "qou_internal": "128.505174744985654446180081699"
+    },
+    "alpha_s_MZ_range": {
+      "2L": "0.114996178490409593595737196067",
+      "4L": "0.116729507090616562972729924771"
+    },
+    "content_slopes": {
+      "SM_NH1": 67,
+      "SM_NH2": 68,
+      "LR_bidoublet": 46,
+      "LR_doublet": 48,
+      "LR_triplet": 56
+    },
+    "period_lower_bound": "4.617683039579590354621709152447595118043",
+    "periods": {
+      "sweedler_4hop": {
+        "period": "0.9299689669543750569509922135027398955670",
+        "largest_alpha_s_allowed": "0.0249740826700417675161566833754",
+        "excluded_if_colour_joins": true
+      },
+      "bring_genus": {
+        "period": "4.000000000000000000000000000000000000000",
+        "largest_alpha_s_allowed": "0.0717038785677993959571647625753",
+        "excluded_if_colour_joins": true
+      },
+      "fibre_dressed_genus": {
+        "period": "4.043706208532521989402019335677388309768",
+        "largest_alpha_s_allowed": "0.0736662131267274132855352075147",
+        "excluded_if_colour_joins": true
+      },
+      "quantum_genus": {
+        "period": "4.109682411207941161760568789096330243364",
+        "largest_alpha_s_allowed": "0.0768406417760086631521447905902",
+        "excluded_if_colour_joins": true
+      }
+    },
+    "doublets_needed_for_quantum_genus": "10.405526090060755854",
+    "selected": "none",
+    "upstream_witness_hashes": [
+      {
+        "path": "weinberg-two-stage-chiral-threshold.witness.json",
+        "sha256": "2e31c20d0e92e9b8c66d738e90448bfbd625429c10e400012866099727e3a9e5",
+        "size_bytes": 306819,
+        "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
+        "scriptCommitSha": "364642bd5ac00e2bc273d5068d21136ccdeb319a",
+        "computedAt": "2026-12-19T12:01:32.061691+00:00"
+      },
+      {
+        "path": "weinberg-rg-running-and-kaon-pion-channel.witness.json",
+        "sha256": "2d985758cad9f6a06a51d21cb07506d9c74e3af911eed666f307e520b2c4fa09",
+        "size_bytes": 28242,
+        "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
+        "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+        "computedAt": "2026-12-19T12:00:54.304540+00:00"
+      },
+      {
+        "path": "strong-coupling-upward-rg-audit.witness.json",
+        "sha256": "3c48ca268836cb3606f0dbdf11cf174a261dd2514e215962a1e912b148c4c2e7",
+        "size_bytes": 24245,
+        "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
+        "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
+        "computedAt": "2026-12-25T18:01:49.826606+00:00"
+      }
+    ]
+  },
+  "caveats": [
+    "One loop; SM or left-right stages only; every coupling of the top stage meets at M_U. SU(4)_C is not covered.",
+    "alpha_s(M_Z) comes from the Selected row (dressed infrared anchor)."
+  ],
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

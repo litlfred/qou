@@ -15,7 +15,8 @@
   "title": "Poles, recurrence and truncation of the q-Pochhammer partial product",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-pochhammer-partial-product",
-    "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm-stratified"
+    "papers/quantum-observable-universe/blocks/prop-q-product-zeros-not-cusps",
+    "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-disambiguation"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-q-pochhammer-partial-product",
   "text": "q-pochhammer-partial-product-remark.md",

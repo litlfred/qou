@@ -47,20 +47,6 @@ open QOU.OptionE.CrystalGraph
 open QOU.OptionE.RungSelection
 open QOU.OptionE.DeltaLambda
 
-/-! ## Deuteron AME data -/
-
-/-- AME deuteron binding energy in MeV. -/
-def ameDeuteronMeV : ℝ := 2.224566
-
-/-- m_e in MeV (CODATA 2022). -/
-def m_e_MeV : ℝ := 0.51099895069
-
-/-- Path-D target for the deuteron: `target = -B_D / m_e`. -/
-noncomputable def deuteron_path_d_target : ℝ := -ameDeuteronMeV / m_e_MeV
-
-/-- The 10% AME closure threshold for the deuteron. -/
-def closure_threshold_MeV : ℝ := 0.10 * ameDeuteronMeV
-
 /-! ## Deuteron crystal structure (6 strands) -/
 
 /-- Partition count for deuteron Wedderburn (p(6) = 11). -/
@@ -88,10 +74,11 @@ theorem partitions_of_six_count :
 
 /-! ## Verification harness -/
 
-/-- **Closure-check predicate**: predicted binding energy is
-    within 10% of AME. -/
-def closes_within_10pct (predicted_B : ℝ) : Prop :=
-  |predicted_B - ameDeuteronMeV| ≤ closure_threshold_MeV
+/-- **Closure-check predicate**: the predicted binding energy is
+    within 10% of a target `B`. The target is an argument; the harness
+    holds no measured value. -/
+def closes_within_10pct (B predicted_B : ℝ) : Prop :=
+  10 * |predicted_B - B| ≤ B
 
 /-- **k ≥ 3 reach predicate**: the rule assigns rung 3 or higher
     to at least one of the 11 deuteron partitions. -/
@@ -100,13 +87,13 @@ def reaches_k_ge_3 (rule : RungRule 6) : Prop :=
 
 /-- **Verification harness signature**: a candidate Option E
     instance is **verified** if it satisfies all three checks. -/
-structure OptionEVerified where
+structure OptionEVerified (B : ℝ) where
   /-- The framework producing the Δ_λ values. -/
   framework : DeltaLambdaFramework 6
   /-- The predicted binding energy for the deuteron. -/
   predicted_B : ℝ
-  /-- AME closure: within 10% of B_D. -/
-  closure : closes_within_10pct predicted_B
+  /-- Closure: within 10% of the target `B`. -/
+  closure : closes_within_10pct B predicted_B
   /-- k ≥ 3 reach: not just a k ∈ {1, 2} truncation in disguise. -/
   reaches_k3 : reaches_k_ge_3 framework.rule
 
@@ -120,26 +107,5 @@ theorem depth_based_rule_reaches_k3 (Γ : CrystalGraph 6)
   · decide
   · unfold depthBasedRule
     decide
-
-/-- **AME data check**: the deuteron target is approximately
-    -4.353 (signed, in m_e units). We verify the sign and order
-    of magnitude. -/
-theorem deuteron_target_sign_and_magnitude :
-    deuteron_path_d_target < 0 ∧
-    deuteron_path_d_target > -5 ∧
-    deuteron_path_d_target < -4 := by
-  refine ⟨?_, ?_, ?_⟩ <;>
-    (unfold deuteron_path_d_target ameDeuteronMeV m_e_MeV; norm_num)
-
-/-- **Verification harness arithmetic check**: the closure
-    threshold for the deuteron is `0.222 MeV` (rounded). -/
-theorem closure_threshold_value :
-    closure_threshold_MeV = 0.10 * ameDeuteronMeV := rfl
-
-/-- **Numerical bound on closure threshold**: it lies in [0.22, 0.23] MeV. -/
-theorem closure_threshold_bounds :
-    0.22 ≤ closure_threshold_MeV ∧ closure_threshold_MeV ≤ 0.23 := by
-  refine ⟨?_, ?_⟩ <;>
-    (unfold closure_threshold_MeV ameDeuteronMeV; norm_num)
 
 end QOU.OptionE.DeuteronVerification

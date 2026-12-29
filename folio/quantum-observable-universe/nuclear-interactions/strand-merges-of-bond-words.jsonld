@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-strand-merges-of-bond-words",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:strand-merges-of-bond-words",
+  "kind": "proposition",
+  "title": "A word of $w$ vertices $\\sigma_i\\sigma_{i+1}^{-1}$ merges at most $2w$ strand cycles, and always an even number",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-vertex-words-carry-no-strand-sign"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-strand-merges-of-bond-words"
+  ],
+  "tags": [
+    "strand-routing",
+    "permutation",
+    "cycle-count",
+    "nuclear-binding"
+  ],
+  "leanRef": "qou:QOU.Nuclear.StrandRoutingVertexBound.merges_word_le",
+  "text": "strand-merges-of-bond-words.md",
+  "provenance": "authored"
+}

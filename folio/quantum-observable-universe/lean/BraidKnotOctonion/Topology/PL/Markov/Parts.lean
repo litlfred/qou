@@ -442,14 +442,15 @@ theorem exists_part_generic (hG : InGeneral M σ D) :
 
 end
 
-/-- **Every closed braid with a component is close and isotopic to a link that reads a braid word.**
-Insert points on the edges of `L`, which gives `L₁`, and move every vertex by less than `ε`. -/
-theorem PolygonalLink.IsBraided.exists_reads_near {L : PolygonalLink ℝ (Fin 3 → ℝ)}
-    (hL : L.IsBraided) (hk : 0 < L.k) {ε : ℝ} (hε : 0 < ε) :
-    ∃ (L₁ L' : PolygonalLink ℝ (Fin 3 → ℝ)) (f : (Fin 3 → ℝ) → Fin 3 → ℝ) (m : ℕ)
+/-- **The number of strands of the word is the number of strands of the data.** Insert points on the edges of `L`, which gives `L₁`, and move
+every vertex by less than `ε`. -/
+theorem PolygonalLink.IsBraided.exists_reads_of_angular {L : PolygonalLink ℝ (Fin 3 → ℝ)} (hL : L.IsBraided) {m M : ℕ} (hM : 3 ≤ M)
+    {σ : Equiv.Perm (Fin (m + 1))} {d : ℕ → ℝ × ℝ} {D : Fin (m + 1) → ℕ → ℝ × ℝ} (h : PassInjective M σ (angVert d D))
+    (hY : ∀ p k, k < M → 0 < (D p k).1) (hdet : ∀ k, k < M → 0 < det2 (d k) (angDirNext M d k)) (hsec : SectorsDisjoint M d)
+    (e1 : SubdividedBy L (passClosure M σ (angVert d D) hM h)) {ε : ℝ} (hε : 0 < ε) :
+    ∃ (L₁ L' : PolygonalLink ℝ (Fin 3 → ℝ)) (f : (Fin 3 → ℝ) → Fin 3 → ℝ)
       (l : List (Fin m × Bool)), SubdividedBy L L₁ ∧ (∀ v ∈ vset L₁, dist (f v) v < ε) ∧
       L'.dedges = Prod.map f f '' L₁.dedges ∧ GoodEquiv L L' ∧ Reads L' l := by
-  obtain ⟨m, M, hM, σ, d, D, h, hY, hdet, hsec, e1⟩ := hL.exists_angular_good hk
   obtain ⟨D₁, h₁, hY₁, hG, hD, e2⟩ := exists_general_good d hM h hY hdet hsec hε
   obtain ⟨N, hN, hR⟩ := exists_part_generic hG
   have hM' : 3 ≤ M * N := le_trans hM (Nat.le_mul_of_pos_right M hN)
@@ -467,7 +468,7 @@ theorem PolygonalLink.IsBraided.exists_reads_near {L : PolygonalLink ℝ (Fin 3 
   have h' := angVert_passInjective (M * N) σ (partDir M N d) (partDat M N σ D₁) (pos hY₁) hdet' hsec'
     (part_slabDistinct hN hG.slabDistinct)
   obtain ⟨f, hf, hf'⟩ := exists_vertex_map hM' h₀ h'
-  refine ⟨_, _, f, m, _, e1.trans (part_subdividedBy hN hM hM' hY h h₀), ?_, hf',
+  refine ⟨_, _, f, _, e1.trans (part_subdividedBy hN hM hM' hY h h₀), ?_, hf',
     ((e1.good hL).trans e2).trans ((part_subdividedBy hN hM hM' hY₁ h₁ h').good
       (passClosure_angVert_isBraided M σ d D₁ hM h₁ hY₁ hdet)),
     M * N, hM', σ, _, _, h', pos hY₁, hdet', hsec', hR, rfl, rfl⟩
@@ -476,6 +477,17 @@ theorem PolygonalLink.IsBraided.exists_reads_near {L : PolygonalLink ℝ (Fin 3 
   obtain ⟨p, k, hk, rfl⟩ := he
   rw [hf p k hk]
   exact hD p (k / N) (part_sector hk) _ ⟨(part_place hN k).1, (part_place hN k).2.1.le⟩
+
+/-- **Every closed braid with a component is close and isotopic to a link that reads a braid word.**
+Insert points on the edges of `L`, which gives `L₁`, and move every vertex by less than `ε`. -/
+theorem PolygonalLink.IsBraided.exists_reads_near {L : PolygonalLink ℝ (Fin 3 → ℝ)}
+    (hL : L.IsBraided) (hk : 0 < L.k) {ε : ℝ} (hε : 0 < ε) :
+    ∃ (L₁ L' : PolygonalLink ℝ (Fin 3 → ℝ)) (f : (Fin 3 → ℝ) → Fin 3 → ℝ) (m : ℕ)
+      (l : List (Fin m × Bool)), SubdividedBy L L₁ ∧ (∀ v ∈ vset L₁, dist (f v) v < ε) ∧
+      L'.dedges = Prod.map f f '' L₁.dedges ∧ GoodEquiv L L' ∧ Reads L' l := by
+  obtain ⟨m, M, hM, σ, d, D, h, hY, hdet, hsec, e1⟩ := hL.exists_angular_good hk
+  obtain ⟨L₁, L', f, l, h'⟩ := hL.exists_reads_of_angular hM h hY hdet hsec e1 hε
+  exact ⟨L₁, L', f, m, l, h'⟩
 
 /-- **Every closed braid with a component is isotopic, through closed braids, to a link that reads a
 braid word.** -/

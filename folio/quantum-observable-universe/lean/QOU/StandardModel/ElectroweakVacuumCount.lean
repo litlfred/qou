@@ -143,7 +143,7 @@ theorem carrier_matching {π : ℕ → ℕ} (hI : IsInvol 16 π) (hX : NonCross 
       simp only [Finset.coe_range, Set.mem_Iio] at hp hq
       rw [← hpp p (by omega), ← hpp q (by omega), h]
   have hcardI : ((Finset.Ico 7 16).filter (fun x => ¬ π x < 7)).card = 2 := by
-    have := Finset.filter_card_add_filter_neg_card_eq_card (s := Finset.Ico 7 16)
+    have := Finset.card_filter_add_card_filter_not (s := Finset.Ico 7 16)
       (fun x => π x < 7)
     simp only [Nat.card_Ico] at this
     omega

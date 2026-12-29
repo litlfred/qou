@@ -2,6 +2,7 @@
 import json, os, sys
 from statistics import median
 import sys
+from qou_substrate.witness import atomic_write_json  # noqa: E402  (fills engine/scriptFile/commitSha, I14)
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, "..", ".."))
 exec(open(os.path.join(H, "isobar_slope_diagnostic.py")).read().split("import statistics as st")[0])
 def slope(v):
@@ -32,5 +33,5 @@ def _str_f64(o):
     if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
     if isinstance(o, list): return [_str_f64(v) for v in o]
     return o
-json.dump(_str_f64(out), open(os.path.join(H, "ladder-kink.witness.json"), "w"), indent=0)
+atomic_write_json(os.path.join(H, "ladder-kink.witness.json"), _str_f64(out), indent=0, ensure_ascii=True)
 print({k: v for k, v in out.items() if k != "isobars"})

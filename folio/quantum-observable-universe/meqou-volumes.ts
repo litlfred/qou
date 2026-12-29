@@ -145,4 +145,8 @@ export const annexes: Record<string, string> = {
   "appendix-formalisation-notes": "0",
   notation: "0",
   "appendix-classical-results": "0",
+  // Split out of appendix-mass-binding-algorithms (qou-mba8, owner card 2026-12-27); they travel with its volume.
+  "appendix-knot-stokes-data": "II",
+  "appendix-finite-duality": "II",
+  "appendix-transfer-matrices": "II",
 };

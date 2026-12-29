@@ -102,8 +102,9 @@ theorem IsQuartic.cycle (h : IsQuartic k t x y) : IsQuartic k t (y / x) (1 / x) 
   · have := inv_mem h1
     rwa [show (1 / x)⁻¹ = x by rw [one_div, inv_inv]] at this
   · have := div_mem h2 h1
-    rwa [show y / x / (1 / x) = y by field_simp] at this
-  · field_simp; linear_combination h.rel
+    rwa [show y / x / (1 / x) = y by rw [div_div_div_cancel_right₀ hx, div_one]] at this
+  · simp only [div_eq_mul_inv, one_mul]
+    linear_combination (x)⁻¹ ^ 4 * h.rel - (((x * (x)⁻¹) + 1) * ((x * (x)⁻¹) ^ 2 + 1) + algebraMap k E t * ((y) ^ 2 + (1) ^ 2) * (x)⁻¹ ^ 2 * ((x * (x)⁻¹) + 1)) * mul_inv_cancel₀ hx
 
 /-- The coordinates can be permuted. -/
 theorem IsQuartic.perm (h : IsQuartic k t x y) {i j l : Fin 3} (hij : i ≠ j) (hjl : j ≠ l)
@@ -175,8 +176,10 @@ theorem exists_aut (hg : genus k E = 3) (h : IsQuartic k t x y) {x' y' : E}
     obtain ⟨-, -, -, -, -, h4⟩ := canonical hg' (isQuartic_rebase h)
     refine (eq_of_monic_of_dvd_of_natDegree_le (minpoly.monic hint) (quarticPoly_monic _ _)
       (minpoly.dvd _ _ hq) ?_).symm
-    rw [quarticPoly_natDegree, ← h4, ← IntermediateField.adjoin.finrank hint, htop,
-      IntermediateField.finrank_top']
+    rw [quarticPoly_natDegree, ← h4]
+    exact (((congrArg (fun S : IntermediateField (RatFunc k) (Rebase k E x) =>
+      Module.finrank (RatFunc k) S) htop).trans IntermediateField.finrank_top').symm.trans
+        (IntermediateField.adjoin.finrank hint)).le
   haveI : Fact (Transcendental k x) := ⟨h.trans⟩
   haveI : Fact (Transcendental k x') := ⟨h'.trans⟩
   obtain ⟨pb, hpb, hm⟩ := key h
@@ -290,7 +293,9 @@ theorem value_div {f g : E} {a b : k} (hb : b ≠ 0) (hf : Near ν 1 (f - algebr
     (Near.mul_left hν.1 (Near.const hν.1 hν.2.2 a) hg)
   rwa [show g * algebraMap k E b * (f / g - algebraMap k E (a / b)) =
     algebraMap k E b * (f - algebraMap k E a) - algebraMap k E a * (g - algebraMap k E b) by
-      rw [map_div₀]; field_simp; ring]
+      rw [map_div₀]; simp only [div_eq_mul_inv]
+      linear_combination (algebraMap k E b * f) * mul_inv_cancel₀ hg0
+        - (g * algebraMap k E a) * mul_inv_cancel₀ hb']
 
 omit hg h in
 theorem value_sign {f : E} {a : k} (e : ℤˣ) (hf : Near ν 1 (f - algebraMap k E a)) :
@@ -468,11 +473,11 @@ theorem weierstrass_orbit (hg : genus k E = 3) (h : IsQuartic k t x y) (ht0 : t 
             linear_combination (a ^ 2 + b ^ 2 + 1) * t3 + t2 -
               (P (p 0) ^ 2 + P (p 1) ^ 2 + P (p 2) ^ 2) * c1 + 2 * c2
           exact (mul_eq_zero.1 t4).resolve_left two_ne_zero
-        · simp only [Equiv.Perm.mul_apply, Equiv.Perm.apply_inv_self]
+        · simp only [Equiv.Perm.mul_apply, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
           have := congrArg (· ^ 2) e₀
           simp only [mul_pow, div_pow, hs, one_mul] at this
           rwa [div_eq_div_iff (pow_ne_zero 2 (hP0 _)) (pow_ne_zero 2 (hP0 _))] at this
-        · simp only [Equiv.Perm.mul_apply, Equiv.Perm.apply_inv_self]
+        · simp only [Equiv.Perm.mul_apply, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
           have := congrArg (· ^ 2) e₁
           simp only [mul_pow, div_pow, hs, one_mul] at this
           rwa [div_eq_div_iff (pow_ne_zero 2 (hP0 _)) (pow_ne_zero 2 (hP0 _))] at this

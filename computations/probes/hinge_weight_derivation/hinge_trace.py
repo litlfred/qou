@@ -19,6 +19,7 @@ from t3lib import assemble  # noqa: E402
 from exactpoly import exact_poly  # noqa: E402
 from analyse import verify  # noqa: E402
 from qou_substrate._constants_mp import Q_MUON_50_DIGIT_STR  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402  (reference-literal ratchet)
 
 GRAPHS = {
     "K2": (2, [(0, 1)]),
@@ -66,7 +67,7 @@ def main():
     with mp.workdps(250):
         pins = {
             "muon": mp.mpf(Q_MUON_50_DIGIT_STR),
-            "proton": mp.mpf("1.10997858275138080759166909561076887987449912187357873607"),
+            "proton": q_at(mp.mp.dps),  # solved at the working 250 digits
         }
         recs = {k: polys(*g) for k, g in GRAPHS.items()}
         W = json.loads((HERE.parent / "bulk_coefficients_derived" / "derive.json").read_text(), parse_float=str)["weights_MeV"]

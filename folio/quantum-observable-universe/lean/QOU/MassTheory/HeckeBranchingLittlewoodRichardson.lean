@@ -561,22 +561,26 @@ theorem h3_parabolic_branching_matches_lrCount {R : Type*} [CommRing R] (q qi : 
     dsimp [h2h1Shape]
     rw [h30, h31]
     rcases b with ⟨_ | _ | b', hb⟩
-    · simp [h3RestrictedChar, h2h1ParabolicChar]
-    · simp [h3RestrictedChar, h2h1ParabolicChar]
+    · simp [h3RestrictedChar, h2h1ParabolicChar] <;> rfl
+    · simp [h3RestrictedChar, h2h1ParabolicChar] <;> rfl
     · omega
   · rw [Fin.sum_univ_two]
     dsimp [h2h1Shape]
     rw [h210, h211]
     rcases b with ⟨_ | _ | b', hb⟩
-    · simp [h3RestrictedChar, h2h1ParabolicChar]; norm_num
-    · simp [h3RestrictedChar, h2h1ParabolicChar]; ring
+    · simp [h3RestrictedChar, h2h1ParabolicChar]
+      show (2 : R) = _
+      norm_num
+    · simp [h3RestrictedChar, h2h1ParabolicChar]
+      show q - qi = _
+      ring
     · omega
   · rw [Fin.sum_univ_two]
     dsimp [h2h1Shape]
     rw [h1110, h1111]
     rcases b with ⟨_ | _ | b', hb⟩
-    · simp [h3RestrictedChar, h2h1ParabolicChar]
-    · simp [h3RestrictedChar, h2h1ParabolicChar]
+    · simp [h3RestrictedChar, h2h1ParabolicChar] <;> rfl
+    · simp [h3RestrictedChar, h2h1ParabolicChar] <;> rfl
     · omega
 
 end ConcreteH3Verification

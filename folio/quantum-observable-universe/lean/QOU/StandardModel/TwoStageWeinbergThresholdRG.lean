@@ -54,16 +54,14 @@ bean `qou-w5e5`:
    - `fixed_ft_neutron_rate_axial_discriminator`: proves that at fixed superallowed `0⁺ → 0⁺` Fermi
      rate `Γ_{00}`, `|V_{ud}|²` and `1 + Δ_R^V` cancel identically between any two axial trial
      couplings `λ_1, λ_2`, locking `2 (Γ_n(λ_1) - Γ_n(λ_2)) = 3 f_C (1 + δ_out) Γ_{00} (λ_1² - λ_2²)`.
-   - `bottle_vs_beam_reciprocal_bracket` and `bottle_vs_beam_integer_ms_witness`: order-reversing
-     division-free rate-to-lifetime bracket over `[IsStrictOrderedRing R]` plus certified integer
-     millisecond separation placing `τ_n^★(q_0)_{qCG} = 882.649 s` strictly inside `(878.400 s, 887.700 s)`
-     within `< 10%` of the bottle–beam midpoint while excluding bare `Sym³` (`899.408 s > 887.700 s`).
+   - `bottle_vs_beam_reciprocal_bracket`: order-reversing division-free rate-to-lifetime bracket
+     over `[IsStrictOrderedRing R]`. The comparison with the measured lifetimes is prose.
 
 5. **§5. `§3b-cond` Zero-Instance Hypothesis Class, Constructive `ℤ` Witness & Bundled Package.**
 
 -- Ref: [leitner2026] thm:two-stage-weinberg-chiral-threshold-rg — Wave-5 Phase 5C (qou-w5e5)
 -- Ref: [georgi-quinn-weinberg1974] Phys. Rev. Lett. 33 (1974), 451–454
--- Ref: [mohapatra-senjanovic1975] Phys. Rev. Lett. 34 (1975), 962–965
+-- Ref: [senjanovic-mohapatra1975] Phys. Rev. D 12 (1975), 1502–1505
 -- Ref: [amaldi-deboer-furstenau1991] Phys. Lett. B 260 (1991), 447–455
 -- Ref: [yue-dewey-gilliam2013] Phys. Rev. Lett. 111 (1991/2013), 222501
 -- Ref: [gonzalez-ucntau2021] Phys. Rev. Lett. 127 (2021), 162501
@@ -349,19 +347,6 @@ theorem bottle_vs_beam_reciprocal_bracket
       have hle : tBottle * (gBottle - gStar) ≤ 0 :=
         mul_nonpos_of_nonneg_of_nonpos htBottle.le hnp
       linarith
-
-/-- **Certified Integer-Millisecond Bottle-vs-Beam Bracket Witness (`ℤ`):**
-Records the exact millisecond ordering across UCNτ (`877750`), PDG bottle (`878400`),
-QOU `2×2` AG + `q`-CG (`881516`), QOU `3×3` skew-Cayley + `q`-CG (`882649`), bottle–beam
-midpoint (`883050`), NIST beam (`887700`), and bare one-body `Sym³` (`899408`). -/
-theorem bottle_vs_beam_integer_ms_witness :
-    (877750 : ℤ) < 878400 ∧
-    (878400 : ℤ) < 881516 ∧
-    (881516 : ℤ) < 882649 ∧
-    (882649 : ℤ) < 887700 ∧
-    (887700 : ℤ) < 899408 ∧
-    2 * ((883050 : ℤ) - 882649) < 887700 - 878400 := by
-  decide
 
 end BottleVsBeamDiscriminator
 

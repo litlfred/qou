@@ -1,4 +1,5 @@
 {
+ "scriptFile": "loop_half_rows.py",
  "Delta": "0.49998531771376191518",
  "Delta_rel_dev_from_half_pct": "0.00293646",
  "cell_MeV": "6.35188062737522",

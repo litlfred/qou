@@ -242,7 +242,14 @@ def main() -> int:
     m3_seesaw_ribbon_eV_mp = mp.mpf(seesaw_by_id["LR_k14_ribbon_q0_mtau_tree_no_RG"]["m3_meV"]) / mp.mpf("1000")
     dm31_seesaw_ribbon_eV2_mp = m3_seesaw_ribbon_eV_mp ** 2
 
-    # Two zero-fit mass-scale anchors (selected = "none"):
+    # The same seesaw scale with the Standard Model running from M_R to M_Z included (preregistered headline arm R1:
+    # one loop, quartic coupling running, Dirac Yukawa fixed at M_R). The splitting ratio F3 runs by less than 1e-4.
+    run_w = json.loads((_ROOT / "computations/probes/neutrino_scale_running/out.json").read_text("utf-8"))
+    run_row = run_w["variants"]["one_loop_lambda_running"]
+    dm31_run_eV2 = (mp.mpf(run_row["R1"]["m3_meV"]) / 1000) ** 2
+    dm21_run_eV2 = f3_markov_ratio_mp * mp.mpf(run_row["dm21_over_dm31_factor"]) * dm31_run_eV2
+
+    # Three mass-scale anchors (selected = "none"):
     #   1) QOU F3_markov ratio anchored to NuFIT 6.0 Delta m^2_31 (NO) / |Delta m^2_32| (IO)
     #   2) 100% pure QOU seesaw (LR_k14_ribbon_q0_mtau_tree_no_RG) m_3^2 x F3_markov ratio (zero exp mass input!)
     mass_anchors = [
@@ -261,6 +268,14 @@ def main() -> int:
             "dm31_NO_eV2": dm31_seesaw_ribbon_eV2_mp,
             "dm32_IO_abs_eV2": dm31_seesaw_ribbon_eV2_mp,
             "dm21_eV2": f3_markov_ratio_mp * dm31_seesaw_ribbon_eV2_mp,
+        },
+        {
+            "anchor_id": "QOU_seesaw_LR_k14_SM_running_x_F3_markov",
+            "description": "The seesaw scale at exponent 14 (Selected, not derived) with the Standard Model running from M_R to M_Z included, times the F3 Markov norm ratio; this is the published arm, and its Delta m^2_31 is outside the NuFIT 6.0 3 sigma range",
+            "uses_external_dm31": False,
+            "dm31_NO_eV2": dm31_run_eV2,
+            "dm32_IO_abs_eV2": dm31_run_eV2,
+            "dm21_eV2": dm21_run_eV2,
         },
     ]
 
@@ -296,6 +311,7 @@ def main() -> int:
             "dm21_eV2_85dps": fmt85(dm21_m),
             "dm21_pull_sigma_vs_nufit60": fmt6((dm21_m - EXP_BOUNDARY["nufit60_dm21_eV2"]) / EXP_BOUNDARY["nufit60_dm21_err_eV2"]),
             "dm31_NO_eV2_85dps": fmt85(dm31_m),
+            "dm31_rel_pct_vs_nufit60": fmt6(100 * (dm31_m / EXP_BOUNDARY["nufit60_dm31_NO_eV2"] - 1)),
             "NO_minimal_m1_0": {
                 "m2_meV_12dps": fmt12(m2_no_m * 1000),
                 "m3_meV_12dps": fmt12(m3_no_m * 1000),

@@ -12,15 +12,16 @@
   ],
   "label": "rem:reeb-u1-five-roles",
   "kind": "remark",
-  "title": "Five roles of the Reeb $U(1)$: Wick rotation, $i$, chart-swap, knot framing, OS reflection",
+  "title": "Five roles of the Reeb $U(1)$, and the thermal circle apart from them",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-reeb-u1-chart-swap",
+    "papers/quantum-observable-universe/blocks/prop-reeb-u1-chart-swap",
     "papers/quantum-observable-universe/blocks/rem-affine-chart-origin-of-i-and-q",
     "papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether",
     "papers/quantum-observable-universe/blocks/def-reeb-thermal-circle",
-    "papers/quantum-observable-universe/blocks/def-reeb-charge-circle"
+    "papers/quantum-observable-universe/blocks/def-reeb-time-loop",
+    "papers/quantum-observable-universe/blocks/def-categorical-time"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-reeb-u1-chart-swap",
+  "interprets": "papers/quantum-observable-universe/blocks/prop-reeb-u1-chart-swap",
   "tags": [
     "reeb",
     "chart-transition",

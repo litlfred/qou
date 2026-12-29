@@ -12,7 +12,7 @@
   ],
   "label": "def:higgs-field",
   "kind": "definition",
-  "title": "Higgs field",
+  "title": "Higgs mass mechanism",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary",
     "papers/quantum-observable-universe/blocks/def-higgs-boson"

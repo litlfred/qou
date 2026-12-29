@@ -27,4 +27,8 @@ Both sequences start at $1$: $J_1 = 1$ because $[1]_v = 1$ once $v - v^{-1} \ne 
 
 *Step 5: every unit.* For a unit $u$ of a commutative ring $A$ there is a ring homomorphism $L \to A$ with $X \mapsto u$. By Step 3 it carries the identity of Step 4 to part 1 for $u$.
 
-*Part 2.* Apply part 1 to $u = w$. The left side is $(v - v^{-1})$ times the numerator of $J_N(w)$, and the right side is $(v - v^{-1})[N]_v H_N$. The factor $v - v^{-1}$ is nonzero because $v^2 = w^4 \ne 1$, and $[N]_v$ is nonzero because $v^{2N} = w^{4N} \ne 1$. Cancelling the first and dividing by the second gives $J_N(w) = H_N$. Only these two denominators are ever divided by, which is why part 2 needs only $w^4 \ne 1$ and $w^{4N} \ne 1$, whereas Step 1 needed $w^4$ to be no root of unity at all.
+*Part 2.* First take $u = X$ in $L$. By part 1 and $(v - v^{-1})[k]_v = v^k - v^{-k}$, both sides of
+$$
+  X^{-3n(n+2)} \sum_{j=0}^{n} T_j^{3}\,[2j+1]_v = [N]_v \sum_{m=0}^{N-1} q^{-m(m+2)}\,(q^{1+N};q)_m\,(q^{1-N};q)_m
+$$
+become equal after multiplication by $v - v^{-1} = X^2 - X^{-2}$. This element is not $0$, since $X^2$ and $X^{-2}$ are different monomials, and $L$ is a domain, so it can be cancelled and the identity holds in $L$. Its two sides are again built from $u$ and $u^{-1}$ by sums, products and integer constants, so as in Step 5 it holds for every unit $u$ of every commutative ring. If $[N]_v$ is a unit, dividing by it gives $J_N(u) = \sum_m q^{-m(m+2)}(q^{1+N};q)_m(q^{1-N};q)_m$. So $[N]_v$ is the only denominator, whereas Step 1 needed $w^4$ to be no root of unity at all.

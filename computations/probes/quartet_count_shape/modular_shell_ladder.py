@@ -2,6 +2,7 @@
 import json, os, sys
 from statistics import median
 import mpmath as mp
+from qou_substrate.witness import atomic_write_json  # noqa: E402  (fills engine/scriptFile/commitSha, I14)
 def main():
     with mp.workdps(30):
         H = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.abspath(os.path.join(H, "..", ".."))
@@ -61,7 +62,7 @@ def main():
             if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
             if isinstance(o, list): return [_str_f64(v) for v in o]
             return o
-        json.dump(_str_f64(out), open(os.path.join(H, "modular-shell-ladder.witness.json"), "w"), indent=0)
+        atomic_write_json(os.path.join(H, "modular-shell-ladder.witness.json"), _str_f64(out), indent=0, ensure_ascii=True)
         print("step", out["step_MeV"], "Lambda", out["Lambda_MeV"], out["levels_per_label_first6"])
         for g in groups: print(g, {a: (round(v["mean_abs_pct"], 2), round(v["median_signed_pct"], 2)) for a, v in p[g].items()})
         print({k: out[k] for k in ("pred1", "pred2", "pred3")})

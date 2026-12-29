@@ -15,7 +15,7 @@ linearly to the free module on words. With `χ_{ij} = q^{d_i a_{ij}}` and the op
 
   `(q_i − q_i⁻¹) [E_i, F_x] P_μ = (q_i^{μ_i + 2 − β_i} F_{L_i x} − q_i^{−μ_i} F_{R_i x}) P_μ`.
 
--- Ref: [lusztig1993introduction] Lusztig, "Introduction to Quantum Groups", Prop. 3.1.6
+-- Ref: [lusztig1993] Lusztig, "Introduction to Quantum Groups", Prop. 3.1.6
 -/
 
 open MulOpposite

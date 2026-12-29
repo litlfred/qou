@@ -44,7 +44,7 @@ theorem analyticAt_lineState {h : ℝ} {b₀ ζ₀ : ℂ} (hb : 0 < b₀.re) (hg
       (f := fun y : ℝ => (p.1, p.2, (h + y * I : ℂ)))
       (stateKernel_analyticAt h1 (h2 y)).continuousAt (by fun_prop)
   · filter_upwards [hr, hp] with p h1 h2 y
-    exact AnalyticAt.comp' (g := fun q : ℂ × ℂ × ℂ => stateKernel q.2.1 q.1 q.2.2)
+    exact AnalyticAt.comp (g := fun q : ℂ × ℂ × ℂ => stateKernel q.2.1 q.1 q.2.2)
       (f := fun p : ℂ × ℂ => (p.1, p.2, (h + y * I : ℂ))) (stateKernel_analyticAt h1 (h2 y))
       (analyticAt_fst.prod (analyticAt_snd.prod analyticAt_const))
 

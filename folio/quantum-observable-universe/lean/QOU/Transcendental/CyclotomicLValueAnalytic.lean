@@ -38,7 +38,7 @@ namespace QOU.BraidKnot.CyclotomicLValueDecomposition
 at `pi3 = π³` with `lChi4_3 = lChi4Three`, the Dirichlet series `Σ χ₄(n)/n³`: the series sums
 to `π³/32` by Euler's evaluation (`DirichletL.beta3IsLChi4_3_holds`), and `β(3) = pi3/32` is the
 definition of `beta3`. -/
-instance lValueDecomposition_real : LValueDecomposition ℝ (Real.pi ^ 3) lChi4Three where
-  full_decomposition := ⟨DirichletL.beta3IsLChi4_3_holds.tsum_eq, rfl⟩
+instance lValueDecomposition_real : LValueDecomposition ℝ (Real.pi ^ 3) lChi4Three :=
+  LValueDecomposition.of_eq_beta3 DirichletL.beta3IsLChi4_3_holds.tsum_eq
 
 end QOU.BraidKnot.CyclotomicLValueDecomposition

@@ -704,6 +704,22 @@
         "evidence": "Reads aloud cleanly. Category notation is bold per AGENTS.md section 7 (Rep(H_n(R,q))).",
         "notes": "RIGOR FLAG: the remark asserts Rep(H_n(R,q)) 'is self-dual under the tau-pairing'. Under the canonical convention D the tau-pairing is DEGENERATE on H_3 (y_{(1^3)} = 0, det G = 0 \u2014 see rem:frobenius-gram-matrix-context and prop:frobenius-gram-matrix in this same chapter), so the self-duality holds on H_n/rad tr_M, not on H_n. Same defect as the sibling proof block; see its trap-nonspeakable note."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "70a088da9efa",
+          "ts": "c3b29840c158"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R13-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "c0ff3109c843c808763bf548e6a49a54d0c71c10",
+        "evidence": "R13: only interprets/uses changed conj: -> prop:frobenius-self-duality-forces-lp-dual-extraction; label resolves (grep: no live conj: reference left in folio .ts/.md/.lean except a historical authorNote in markov-quotient-frobenius-self-duality.ts:23). Body unchanged; it makes no optimal-price claim about mass-formula coefficients."
+      }
     ]
   }
 }

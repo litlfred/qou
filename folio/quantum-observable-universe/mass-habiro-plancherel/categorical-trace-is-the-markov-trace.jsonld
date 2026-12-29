@@ -14,6 +14,8 @@
   "kind": "remark",
   "title": "The rigid trace of the tensor representation is the Markov trace",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
+    "papers/quantum-observable-universe/blocks/thm-braid-closure-quantum-trace",
     "papers/quantum-observable-universe/blocks/prop-markov-trace-frobenius-selection",
     "papers/quantum-observable-universe/blocks/rem-trace-ledger",
     "papers/quantum-observable-universe/blocks/def-chern-character",

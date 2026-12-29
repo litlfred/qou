@@ -157,7 +157,7 @@ theorem tr_bond_interp {g : ℕ} (t h : R)
   rw [hcomb]
   have := tr_bond_of_interiorMarkov (toTowerB S) (interiorMarkov_of_braided S)
     (g := g) (a := a) (b := b) ha hb (-(h * t))
-  simpa [sub_eq_add_neg] using this
+  rw [sub_eq_add_neg]; exact this
 
 /-- **The `σ` letter carries `d = 0`**, so a positive-crossing interface's bond
 factor is `z` itself. Immediate from `InteriorMarkov`; stated so the three
@@ -184,7 +184,7 @@ theorem tr_bond_ginv {g : ℕ} (h : R)
   rw [hgi]
   have := tr_bond_of_interiorMarkov (toTowerB S) (interiorMarkov_of_braided S)
     (g := g) (a := a) (b := b) ha hb (-h)
-  simpa [sub_eq_add_neg] using this
+  rw [sub_eq_add_neg]; exact this
 
 /-- **The unnormalised symmetric letter `σ + σ⁻¹` carries the factor `2z − h`**,
 i.e. `z − h/2` per letter wherever `2` is invertible. Stated unnormalised so the
@@ -246,13 +246,14 @@ neutron's fraction and the `σ⁻¹` branch the proton's: the split is
 **cross-weighted**, the shape a barycentric lever arm takes.
 
 🛑 This is an **algebraic identity**, not a derivation. It re-expresses `δ/4`
-in the corpus's own quantities and supplies no mechanism; what it buys is that
+in the corpus's own quantities and supplies no mechanism (one is proposed, under a
+stated averaging rule, in `PreTranscription.T2LeastActionPairWeight`); what it buys is that
 the open coefficient now has a name and a candidate reading that can be tested.
 The test is `massFraction_like_pair`, immediately below, and it fails. -/
 theorem tPN_eq_proton_mass_fraction (mp mn : ℝ) (hpos : mp + mn ≠ 0) :
     1 / 2 - ((mn - mp) / ((mp + mn) / 2)) / 4 = mp / (mp + mn) := by
-  field_simp
-  ring
+  simp only [div_eq_mul_inv, mul_inv, inv_inv]
+  linear_combination (-1 / 2 : ℝ) * mul_inv_cancel₀ hpos
 
 /-- **…and the mass-fraction reading does not extend to the like pairs**, which
 is what stops the identity above from being a derivation.
@@ -268,8 +269,9 @@ only the *unlike* pair has a free weight, displaced from the symmetric `1/2`
 by the flavour asymmetry. That is a story about why `δ` appears, not a
 derivation of the factor `1/4`. Bean `qou-qqm4`. -/
 theorem massFraction_like_pair (m : ℝ) (hm : m ≠ 0) : m / (m + m) = 1 / 2 := by
-  field_simp
-  ring
+  have h2 : m + m ≠ 0 := by rw [← two_mul]; exact mul_ne_zero two_ne_zero hm
+  simp only [div_eq_mul_inv]
+  linear_combination (1 / 2 : ℝ) * mul_inv_cancel₀ h2
 
 /-! ### The like-pair bond factors, and where `1 − q⁻⁴` in `δ` comes from
 

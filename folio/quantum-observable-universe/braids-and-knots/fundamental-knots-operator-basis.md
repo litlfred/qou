@@ -7,7 +7,7 @@ Four links recur throughout: the unknot, the Hopf link, the figure-eight knot an
 | figure-eight $4_1$ | hyperbolic | $(\sigma_0\sigma_1^{-1})^2$ | $\mathrm{Vol}\approx 2.0299$ |
 | Borromean rings $L6a4$ | hyperbolic | $(\sigma_0\sigma_1^{-1})^3$ | $\mathrm{Vol}\approx 7.328 = 8G$ |
 
-Torus knots and links carry zero hyperbolic volume; hyperbolic knots carry positive volume, which the mass of [the mass chapter](#chap:mass-endomorphism) turns into a scalar via $\mathrm{Vol}(K)/\hbar_q^{2}$.
+Torus knots and links carry zero hyperbolic volume; hyperbolic knots carry positive volume. The volume is geometry and not a mass: the mass of [the mass chapter](#chap:mass-endomorphism) is a trace, and it is [not $\mathrm{Vol}(K)/\hbar_q^{2}$](#prop:vacuum-volume-scale-not-mass).
 
 The statement $\mathrm{Vol}=0$ for torus knots is about the hyperbolic volume of the knot complement, not about the absence of every volume invariant. A topological volume is defined for every closed $3$-manifold $M$ as the smallest volume of the complement of a possibly empty hyperbolic link in $M$, and the minimising link has no components exactly when $M$ is hyperbolic \cite[§1--2]{kegel2024}. That invariant is defined for closed manifolds, whereas $\mathrm{Vol}(K)$ in the table is the volume of the knot complement $S^3\setminus K$, so it is not a replacement for the column above.
 

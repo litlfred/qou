@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T16:04:37.987177+00:00",
-  "commitSha": "c7c24b04dec88149261aec093503dce792e00ef6",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T16:10:27.390252+00:00",
+  "commitSha": "7912c7a866458db83e76f06c010975302e434923",
   "assertions": [
     {
       "name": "sympy_exact_6_stage_t2_klein_v4_and_casas_ibarra_identities",
@@ -38,7 +38,7 @@
     },
     {
       "name": "flint_vs_mpmath_cross_engine_rel_diff_below_1e_100",
-      "computed": "1.16306637473e-112",
+      "computed": "1.16430599271e-112",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-100",
@@ -46,7 +46,7 @@
     },
     {
       "name": "max_flint_arb_rel_radius_below_1e_100",
-      "computed": "2.899744848e-112",
+      "computed": "2.896219038e-112",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-100",
@@ -54,7 +54,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 170,
+  "durationMs": 14,
   "computation": "f10-octant-leptogenesis-symmetry",
   "scriptFile": "f10_octant_leptogenesis_symmetry_probe.py",
   "scriptHash": "c9dca2de871b",
@@ -66,7 +66,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -111,7 +111,7 @@
       "octant_mirror_defect_s23A_plus_s23B_minus_1_85dps": "0.01131304025131578567260844741055243217341070414782134610363589601850077259595997006443",
       "dune_appearance_rate_ratio_A_over_B": "1.2253908083646878745",
       "tau_cp_asymmetry_ratio_B_over_A_alpha0": "1.2325192277585928294",
-      "pure_dirac_real_R_peak_etaB_ratio_B_over_A": "1.1968942155826843336"
+      "pure_dirac_real_R_peak_etaB_ratio_B_over_A": "1.1968942155826831551"
     },
     "branches": {
       "branch_A_upper_octant_ke0_eps_plus1": {
@@ -161,79 +161,79 @@
           "Im_Ue2star_Ue3_alpha0": "0.07954846911295907069631378"
         },
         "leptogenesis_regimes_at_k_med_15": {
-          "M1_2loop_GeV": "35669137388.177215341",
-          "M1_pure_ladder_GeV": "16118166198.430681085",
+          "M1_2loop_GeV": "35720476173.828331842",
+          "M1_pure_ladder_GeV": "16095000575.567103833",
           "regime0_R_eq_I3_eps_1alpha": "0",
           "regime1_real_R_pure_dirac_alpha0": {
             "benchmarks_115dps": {
               "theta_R_25deg": {
                 "eps_tot_unflavored": "0",
-                "eps_1tau_2L": "-5.133660559483017111987112e-8",
+                "eps_1tau_2L": "-5.141049465365452241310453e-8",
                 "K_1tau": "0.12169532865552972972",
                 "K_1a": "15.017238300658077971",
-                "eta_B_thermal_init_2L": "4.651941850963368879533192e-10",
-                "eta_B_zero_init_2L": "6.333914361818983975027477e-13"
+                "eta_B_thermal_init_2L": "4.658637416458799861588043e-10",
+                "eta_B_zero_init_2L": "6.343030799601461295872367e-13"
               },
               "theta_R_45deg": {
                 "eps_tot_unflavored": "0",
-                "eps_1tau_2L": "-3.664088779867222537154886e-8",
+                "eps_1tau_2L": "-3.669362523003455897938763e-8",
                 "K_1tau": "3.8348883032906748483",
                 "K_1a": "23.853806220961948991",
-                "eta_B_thermal_init_2L": "6.943971235999016746180684e-11",
-                "eta_B_zero_init_2L": "1.315643264680758420602004e-11"
+                "eta_B_thermal_init_2L": "6.953965731996294067899866e-11",
+                "eta_B_zero_init_2L": "1.317536877268686279045027e-11"
               },
               "theta_R_135deg": {
                 "eps_tot_unflavored": "0",
-                "eps_1tau_2L": "3.664088779867222537154886e-8",
+                "eps_1tau_2L": "3.669362523003455897938763e-8",
                 "K_1tau": "19.691259377059685712",
                 "K_1a": "7.9974351471929381277",
-                "eta_B_thermal_init_2L": "1.584785628658821254119485e-11",
-                "eta_B_zero_init_2L": "4.066398218259288219783114e-12"
+                "eta_B_thermal_init_2L": "1.587066619331717448093711e-11",
+                "eta_B_zero_init_2L": "4.072251007583217649110450e-12"
               }
             },
-            "thermal_init_2L_min_eta_B": "-6.27144517923420e-12",
-            "thermal_init_2L_max_eta_B": "4.81754664799365e-10",
-            "thermal_init_2L_first_quadrant_min_eta_B": "5.82168699519836e-14",
-            "thermal_init_pure_ladder_max_eta_B": "2.17695249245898e-10",
-            "zero_init_2L_max_eta_B": "2.69444929544144e-11",
-            "N32_opposite_sheet_2L_min_eta_B": "-6.02244140862653e-10",
-            "N32_opposite_sheet_2L_max_eta_B": "2.22119329739541e-11",
-            "post_hoc_max_2L_over_planck2018": "0.78924421",
-            "post_hoc_zero_init_2L_over_planck2018": "0.044142354"
+            "thermal_init_2L_min_eta_B": "-6.28047170477855e-12",
+            "thermal_init_2L_max_eta_B": "4.82448056938441e-10",
+            "thermal_init_2L_first_quadrant_min_eta_B": "5.83006618131441e-14",
+            "thermal_init_pure_ladder_max_eta_B": "2.17382369605551e-10",
+            "zero_init_2L_max_eta_B": "2.69832743113396e-11",
+            "N32_opposite_sheet_2L_min_eta_B": "-6.03110954167413e-10",
+            "N32_opposite_sheet_2L_max_eta_B": "2.22439027312666e-11",
+            "post_hoc_max_2L_over_planck2018": "0.79038017",
+            "post_hoc_zero_init_2L_over_planck2018": "0.044205888"
           },
           "regime2_real_R_low_energy_majorana_alpha32": {
             "benchmarks_115dps": {
               "alpha32_90deg_thetaR_45deg": {
-                "eps_1tau_2L": "-3.2305106030439489724e-7",
-                "eta_B_thermal_init_2L": "2.3898644464795696008e-10"
+                "eps_1tau_2L": "-3.2351602947252595697e-7",
+                "eta_B_thermal_init_2L": "2.3933041915235219722e-10"
               },
               "alpha32_180deg_thetaR_45deg": {
-                "eps_1tau_2L": "-4.2022230302281163762e-7",
-                "eta_B_thermal_init_2L": "4.8558297005370933988e-11"
+                "eps_1tau_2L": "-4.2082713129510558457e-7",
+                "eta_B_thermal_init_2L": "4.8628187229359593937e-11"
               },
               "alpha32_270deg_thetaR_45deg": {
-                "eps_1tau_2L": "-2.7123301984212177671e-7",
-                "eta_B_thermal_init_2L": "-6.6532930363036574397e-11"
+                "eps_1tau_2L": "-2.7162340701957550404e-7",
+                "eta_B_thermal_init_2L": "-6.6628691575691544845e-11"
               }
             },
-            "thermal_init_2L_min_eta_B": "-2.31112145521453e-9",
-            "thermal_init_2L_max_eta_B": "2.29660802937292e-9",
-            "post_hoc_max_2L_over_planck2018": "3.7624640"
+            "thermal_init_2L_min_eta_B": "-2.31444786503800e-9",
+            "thermal_init_2L_max_eta_B": "2.29991354994275e-9",
+            "post_hoc_max_2L_over_planck2018": "3.7678793"
           },
           "regime3_complex_casas_ibarra_R_alpha0": {
             "z_x45deg_pm_0p5i": {
-              "eps_tot_plus_iy": "2.2354315290488043607e-6",
-              "eps_tot_minus_iy": "-2.2354315290488043607e-6",
-              "eta_B_plus_iy_2L": "-6.8538344047667364310e-10",
-              "eta_B_minus_iy_2L": "6.1734913700010844094e-10",
-              "eta_B_minus_iy_over_planck2018_post_hoc": "1.0113846"
+              "eps_tot_plus_iy": "2.2386489979451961086e-6",
+              "eps_tot_minus_iy": "-2.2386489979451961086e-6",
+              "eta_B_plus_iy_2L": "-6.8636991663269976581e-10",
+              "eta_B_minus_iy_2L": "6.1823769100889855834e-10",
+              "eta_B_minus_iy_over_planck2018_post_hoc": "1.0128403"
             },
             "z_x15deg_pm_0p5i": {
-              "eps_tot_plus_iy": "1.8497196759745167039e-6",
-              "eps_tot_minus_iy": "-1.8497196759745167039e-6",
-              "eta_B_plus_iy_2L": "-4.8989664633183060816e-10",
-              "eta_B_minus_iy_2L": "5.2311226686526684877e-10",
-              "eta_B_minus_iy_over_planck2018_post_hoc": "0.85699913"
+              "eps_tot_plus_iy": "1.8523819876790600362e-6",
+              "eps_tot_minus_iy": "-1.8523819876790600362e-6",
+              "eta_B_plus_iy_2L": "-4.9060175726971292027e-10",
+              "eta_B_minus_iy_2L": "5.2386518522849497605e-10",
+              "eta_B_minus_iy_over_planck2018_post_hoc": "0.85823261"
             }
           }
         }
@@ -285,79 +285,79 @@
           "Im_Ue2star_Ue3_alpha0": "0.07947057995587181738716402"
         },
         "leptogenesis_regimes_at_k_med_15": {
-          "M1_2loop_GeV": "35669137388.177215341",
-          "M1_pure_ladder_GeV": "16118166198.430681085",
+          "M1_2loop_GeV": "35720476173.828331842",
+          "M1_pure_ladder_GeV": "16095000575.567103833",
           "regime0_R_eq_I3_eps_1alpha": "0",
           "regime1_real_R_pure_dirac_alpha0": {
             "benchmarks_115dps": {
               "theta_R_25deg": {
                 "eps_tot_unflavored": "0",
-                "eps_1tau_2L": "-6.327335348348753859741823e-8",
+                "eps_1tau_2L": "-6.336442316920953729232960e-8",
                 "K_1tau": "0.49636454043777955249",
                 "K_1a": "14.642569088875828149",
-                "eta_B_thermal_init_2L": "5.058817185521645113935923e-10",
-                "eta_B_zero_init_2L": "1.847160458344266434900507e-11"
+                "eta_B_thermal_init_2L": "5.066098368924240211836814e-10",
+                "eta_B_zero_init_2L": "1.849819086552796837855616e-11"
               },
               "theta_R_45deg": {
                 "eps_tot_unflavored": "0",
-                "eps_1tau_2L": "-4.516059873400873759002028e-8",
+                "eps_1tau_2L": "-4.522559863218541280254485e-8",
                 "K_1tau": "5.9230333228190408087",
                 "K_1a": "21.765661201433583031",
-                "eta_B_thermal_init_2L": "4.120289263171925791241768e-11",
-                "eta_B_zero_init_2L": "9.545989467007626192144316e-12"
+                "eta_B_thermal_init_2L": "4.126219618173241117627654e-11",
+                "eta_B_zero_init_2L": "9.559729062157941227704113e-12"
               },
               "theta_R_135deg": {
                 "eps_tot_unflavored": "0",
-                "eps_1tau_2L": "4.516059873400873759002028e-8",
+                "eps_1tau_2L": "4.522559863218541280254485e-8",
                 "K_1tau": "21.807133424684597080",
                 "K_1a": "5.8815610995680267596",
-                "eta_B_thermal_init_2L": "3.647979286172224750510988e-11",
-                "eta_B_zero_init_2L": "8.600110216852311796324972e-12"
+                "eta_B_thermal_init_2L": "3.653229842825568013904459e-11",
+                "eta_B_zero_init_2L": "8.612488402794798381883988e-12"
               }
             },
-            "thermal_init_2L_min_eta_B": "-1.72657851309578e-11",
-            "thermal_init_2L_max_eta_B": "5.76609371628335e-10",
-            "thermal_init_2L_first_quadrant_min_eta_B": "-8.63253720590594e-15",
-            "thermal_init_pure_ladder_max_eta_B": "2.60558184582246e-10",
-            "zero_init_2L_max_eta_B": "3.49254477639422e-11",
-            "N32_opposite_sheet_2L_min_eta_B": "-5.69629379247440e-10",
-            "N32_opposite_sheet_2L_max_eta_B": "1.02399212539854e-11",
-            "post_hoc_max_2L_over_planck2018": "0.94464183",
-            "post_hoc_zero_init_2L_over_planck2018": "0.057217313"
+            "thermal_init_2L_min_eta_B": "-1.72906358704722e-11",
+            "thermal_init_2L_max_eta_B": "5.77439288668725e-10",
+            "thermal_init_2L_first_quadrant_min_eta_B": "-8.64496206419215e-15",
+            "thermal_init_pure_ladder_max_eta_B": "2.60183700750541e-10",
+            "zero_init_2L_max_eta_B": "3.49757161530263e-11",
+            "N32_opposite_sheet_2L_min_eta_B": "-5.70449249946400e-10",
+            "N32_opposite_sheet_2L_max_eta_B": "1.02546596289739e-11",
+            "post_hoc_max_2L_over_planck2018": "0.94600146",
+            "post_hoc_zero_init_2L_over_planck2018": "0.057299666"
           },
           "regime2_real_R_low_energy_majorana_alpha32": {
             "benchmarks_115dps": {
               "alpha32_90deg_thetaR_45deg": {
-                "eps_1tau_2L": "-3.2959503655567623384e-7",
-                "eta_B_thermal_init_2L": "1.3470134124487209699e-10"
+                "eps_1tau_2L": "-3.3006942450482277969e-7",
+                "eta_B_thermal_init_2L": "1.3489521762628917454e-10"
               },
               "alpha32_180deg_thetaR_45deg": {
-                "eps_1tau_2L": "-4.2095717205388463664e-7",
-                "eta_B_thermal_init_2L": "-1.0638344020355385563e-11"
+                "eps_1tau_2L": "-4.2156305802721736468e-7",
+                "eta_B_thermal_init_2L": "-1.0653655847423143320e-11"
               },
               "alpha32_270deg_thetaR_45deg": {
-                "eps_1tau_2L": "-2.6572830534115185073e-7",
-                "eta_B_thermal_init_2L": "-1.2872248582528735917e-10"
+                "eps_1tau_2L": "-2.6611076955274407228e-7",
+                "eta_B_thermal_init_2L": "-1.2890775680721062062e-10"
               }
             },
-            "thermal_init_2L_min_eta_B": "-2.28634844550313e-9",
-            "thermal_init_2L_max_eta_B": "2.29365106180080e-9",
-            "post_hoc_max_2L_over_planck2018": "3.7576197"
+            "thermal_init_2L_min_eta_B": "-2.28963919939746e-9",
+            "thermal_init_2L_max_eta_B": "2.29695232639093e-9",
+            "post_hoc_max_2L_over_planck2018": "3.7630281"
           },
           "regime3_complex_casas_ibarra_R_alpha0": {
             "z_x45deg_pm_0p5i": {
-              "eps_tot_plus_iy": "2.2354315290488043607e-6",
-              "eps_tot_minus_iy": "-2.2354315290488043607e-6",
-              "eta_B_plus_iy_2L": "-6.0008277608137198484e-10",
-              "eta_B_minus_iy_2L": "5.4829919679815446139e-10",
-              "eta_B_minus_iy_over_planck2018_post_hoc": "0.89826212"
+              "eps_tot_plus_iy": "2.2386489979451961086e-6",
+              "eps_tot_minus_iy": "-2.2386489979451961086e-6",
+              "eta_B_plus_iy_2L": "-6.0094647852191319806e-10",
+              "eta_B_minus_iy_2L": "5.4908836684818292053e-10",
+              "eta_B_minus_iy_over_planck2018_post_hoc": "0.89955499"
             },
             "z_x15deg_pm_0p5i": {
-              "eps_tot_plus_iy": "1.8497196759745167039e-6",
-              "eps_tot_minus_iy": "-1.8497196759745167039e-6",
-              "eta_B_plus_iy_2L": "-6.2220540102058286798e-10",
-              "eta_B_minus_iy_2L": "6.1102628219640641639e-10",
-              "eta_B_minus_iy_over_planck2018_post_hoc": "1.0010260"
+              "eps_tot_plus_iy": "1.8523819876790600362e-6",
+              "eps_tot_minus_iy": "-1.8523819876790600362e-6",
+              "eta_B_plus_iy_2L": "-6.2310094467689092628e-10",
+              "eta_B_minus_iy_2L": "6.1190573568549689048e-10",
+              "eta_B_minus_iy_over_planck2018_post_hoc": "1.0024668"
             }
           }
         }
@@ -373,8 +373,8 @@
       "max_R_eq_I3_err": "0",
       "max_real_R_total_eps_err": "0",
       "max_complex_R_conjugation_flip_err": "0",
-      "max_flint_vs_mpmath_rel_diff": "1.16306637473e-112",
-      "max_arb_rel_radius": "2.899744848e-112"
+      "max_flint_vs_mpmath_rel_diff": "1.16430599271e-112",
+      "max_arb_rel_radius": "2.896219038e-112"
     },
     "comparison_boundary_experimental": {
       "schema": "qou.comparison_boundary_experimental.v1",

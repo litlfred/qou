@@ -10,7 +10,6 @@ Archimedean step: T3 transport_uniform_bound
 -/
 
 namespace QOU.Archimedean
-open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.ConstantOffOnePoint
 namespace SurrealParallelTransportBound
 variable {E : TransportErrorData}
 

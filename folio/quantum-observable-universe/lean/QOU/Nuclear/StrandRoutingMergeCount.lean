@@ -39,7 +39,7 @@ classically trivial nucleon words the free nucleus has `n` cycles.
 So the strand-pair rule can reach at most half the classical merge ceiling, and everything above
 that half is carried by cycles of length at least three. This does **not** say which routings
 the nucleus uses at `q₀` (measured light-nucleus bond words stay within the pair bound, see the
-audit), and it does not instantiate `BondUsesOneFundamentalPort`.
+audit).
 -/
 
 set_option autoImplicit false
@@ -132,7 +132,7 @@ theorem merges_add_one_le [Nonempty α] (σ : Perm α) :
     merges σ + 1 ≤ Fintype.card α := by
   unfold merges
   by_cases h : σ = 1
-  · subst h; simpa using (Fintype.card_pos : 0 < Fintype.card α)
+  · subst h; simpa using Nat.succ_le_of_lt (Fintype.card_pos : 0 < Fintype.card α)
   · have hc : 0 < σ.cycleType.card := by
       rw [Multiset.card_pos]; intro h0; exact h (cycleType_eq_zero.mp h0)
     have := Finset.card_le_univ σ.support

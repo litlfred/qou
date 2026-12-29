@@ -275,7 +275,8 @@ theorem finite_col {n : V → ℤ} (hn : IsIndex D.σ D.a D.c n) (hD : D.colourD
 
 /-- **The span of the determinant** of the colouring equations is at most twice the dimension of the space of colourings. -/
 theorem sub_le_two_mul_finrank {n : V → ℤ} (hn : IsIndex D.σ D.a D.c n) {i j : ℤ}
-    (hi : D.colourDet (T 1 : K[T;T⁻¹]) (T (-1)) v₀ Finset.univ ε i ≠ 0) (hj : D.colourDet (T 1 : K[T;T⁻¹]) (T (-1)) v₀ Finset.univ ε j ≠ 0) :
+    (hi : (D.colourDet (T 1 : K[T;T⁻¹]) (T (-1)) v₀ Finset.univ ε).coeff i ≠ 0)
+    (hj : (D.colourDet (T 1 : K[T;T⁻¹]) (T (-1)) v₀ Finset.univ ε).coeff j ≠ 0) :
     j - i ≤ 2 * Module.finrank K (Col K D.σ D.a D.c ε v₀) := by
   haveI := finite_col (K := K) hn (ε := ε) (v₀ := v₀) fun h => hi (by rw [h]; rfl)
   refine (_root_.MathlibExt.LaurentSystem.sub_le_finrank (lrow D ε v₀ K) hi hj).trans ?_

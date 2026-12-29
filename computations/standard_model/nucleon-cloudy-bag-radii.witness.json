@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T09:28:49.983485+00:00",
-  "commitSha": "3c3b90f2c8634b9caa23bae0c636633fb75c6dbc",
+  "computedAt": "2026-12-27T14:46:37.558910+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "all_11_symbolic_stage_t2_ward_bessel_residue_su6_defects_zero",
@@ -94,11 +94,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 104,
+  "durationMs": 23,
   "computation": "nucleon-cloudy-bag-radii",
   "scriptFile": "nucleon_cloudy_bag_radii_probe.py",
   "scriptHash": "ba093a87480b",
-  "scriptCommitSha": "3c3b90f2c8634b9caa23bae0c636633fb75c6dbc",
+  "scriptCommitSha": "d998c99d5e24846984a491ff382fc7d62b5ea658",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -106,7 +106,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",

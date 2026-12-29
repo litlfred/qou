@@ -27,7 +27,7 @@
     "orbital-type",
     "poincare-duality"
   ],
-  "leanRef": "qou:QOU.Observations.PalindromicityOrbitalType",
+  "leanRef": "qou:QOU.Molecular.PalindromicityOrbitalType",
   "text": "palindromicity-orbital-type.md",
   "leanSource": "palindromicity-orbital-type.lean",
   "provenance": "authored"

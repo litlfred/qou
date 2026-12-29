@@ -8,6 +8,9 @@ import MathlibExt.SplitIsotypic
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Dual.Lemmas
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Quantum Schur–Weyl duality: the isotypic decomposition of `(K^d)^{⊗(m+1)}`
 
@@ -320,14 +323,14 @@ theorem qtr_jimbo_wedderburnUnit [NeZero d] (lam : Nat.Partition (m + 1))
       wenzlWeight d (q ^ 2) ν.1 * (seminormalRep q hq hq2 m ν.2 E).trace)] at htr
   simp only [hE] at htr
   rw [Finset.sum_eq_single_of_mem lam (Finset.mem_univ lam)
-    (fun mu _ hmu => by simp [Pi.single_eq_of_ne hmu])] at htr
+    (fun mu _ hmu => by simp [Pi.single_eq_of_ne hmu, trace_zero])] at htr
   have h1 : wenzlWeight d (q ^ 2) (partitionShapeEquiv (m + 1) lam).1
       = wenzlWeight d (q ^ 2) (partitionShape lam) := rfl
   rw [h1, Pi.single_eq_same, trace_single_eq_same, mul_one] at htr
   rw [wenzlWeight, partitionShape_card_succ] at htr
   have hp : levelBracket d (q ^ 2) ^ (m + 1) ≠ 0 := pow_ne_zero _ hL
-  field_simp at htr
-  exact htr
+  rw [div_eq_inv_mul] at htr
+  exact mul_left_cancel₀ (inv_ne_zero hp) htr
 
 /-- `K^{⊗(m+1)}` as an endomorphism. -/
 def kOp (d : ℕ) (q : K) (m : ℕ) : Module.End K (TensorSpace K d m) :=

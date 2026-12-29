@@ -38,6 +38,8 @@ sys.path.insert(0, os.path.join(HERE, "..", "helium_breit_pauli"))
 sys.path.insert(0, HERE)
 import hylleraas as hy  # noqa: E402
 import expvals as ev  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402  (fills engine/scriptFile/commitSha, I14)
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 try:
     from gmpy2 import mpq as Q
@@ -364,7 +366,7 @@ def run(one_e, K, omega_p, cert):
                                    "all_certified": all(x["certified"] for x in ivs),
                                    "intervals": ivs}
     pub = {k: v for k, v in r.items() if not k.startswith("_")}
-    print(json.dumps({k: pub[k] for k in PUBLIC}), flush=True)
+    print(json.dumps({k: pub[k] for k in PUBLIC}, default=_mpf_strict_json_default), flush=True)
     return pub
 
 
@@ -376,7 +378,7 @@ def main():
         if "--helium" in sys.argv[1:]:
             res = [run(False, K, OMEGA_P, True) for K in (3, 4, 5)]
             json.dump({"probe": "helium_bethe_log", "helium": res},
-                      open(os.path.join(HERE, "helium-bethe-log.helium.json"), "w"), indent=1)
+                      open(os.path.join(HERE, "helium-bethe-log.helium.json"), "w"), indent=1, default=_mpf_strict_json_default)
             return
         check1 = [run(True, K, OMEGA_P, True) for K in (3, 4, 5)]
         diag = []
@@ -397,8 +399,14 @@ def main():
                "helium": {"status": "not run",
                           "reason": "check 1 failed at the preregistered basis (see compare.py, "
                                     "FINDINGS.md); PREREGISTRATION.md says stop"}}
+        out = os.path.join(HERE, "helium-bethe-log.witness.json")
+        # The "v2" entry points at the v2 run's own witness and is written after it; keep it.
+        if os.path.exists(out):
+            prev = json.load(open(out))
+            if "v2" in prev:
+                wit["v2"] = prev["v2"]
         wit.update({"q0Anchor": "independent", "q0AnchorReason": 'atomic problem at classical coupling (Hartree units, exact rationals); the producer never reads q0'})
-        json.dump(wit, open(os.path.join(HERE, "helium-bethe-log.witness.json"), "w"), indent=1)
+        atomic_write_json(out, wit, indent=1, ensure_ascii=True)
 
 if __name__ == "__main__":
     main()

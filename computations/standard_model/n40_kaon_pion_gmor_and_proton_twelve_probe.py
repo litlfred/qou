@@ -53,6 +53,13 @@ import sympy as sp  # noqa: E402
 from qou_substrate.constants import q_at, vol_4_1_at  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 WORK_DPS = 115
 OUT_DPS = 85
 SHORT_DPS = 12
@@ -400,7 +407,7 @@ def run_probe() -> dict[str, Any]:
         mmu_me_unc = mp.mpf(ds_cod["m_mu_over_m_e_unc"])
         a_inv_cod = mp.mpf(ds_cod["alpha_em_inv"])
         a_inv_unc = mp.mpf(ds_cod["alpha_em_inv_unc"])
-        mz_pdg = mp.mpf(ds_pdg["M_Z_GeV"])
+        mz_pdg = mp.mpf(_QOU_MZ_STR)  # name kept; two-stage M_Z
         mw_pdg = mp.mpf(ds_pdg["M_W_GeV"])
         mw_unc = mp.mpf(ds_pdg["M_W_unc_GeV"])
 

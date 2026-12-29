@@ -9,9 +9,7 @@ same permutation, and it is enough to compute it once.
 The block's generator sequence gives $(s_0 s_1)^3 \cdot s_0 s_0 \cdot s_1
 \cdot s_0 s_0$. The first factor is the identity, because $s_0 s_1$ is a
 $3$-cycle, and each $s_0 s_0$ is the identity. What is left is $s_1$: a block
-fixes its first strand and exchanges the other two. This is where the live word
-differs from the older grouped word, whose block $s_0^7 s_1^4 = s_0$ exchanges
-the first two strands instead.
+fixes its first strand and exchanges the other two.
 
 **The chain.** Block $k$ acts only on strands $3k, 3k+1, 3k+2$, and the
 interface between blocks $k$ and $k+1$ exchanges strands $3k+2$ and $3k+3$. A

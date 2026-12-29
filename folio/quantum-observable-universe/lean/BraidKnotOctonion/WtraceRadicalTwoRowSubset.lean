@@ -6,6 +6,9 @@ import BraidKnotOctonion.WtraceRadicalTwoRow
 import HeckeTemperleyLieb.OcneanuWeightTwoRowNonzero
 import BraidKnotOctonion.HeckeProductSurjective
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The radical of `wtrace` is EXACTLY the three-row part
 

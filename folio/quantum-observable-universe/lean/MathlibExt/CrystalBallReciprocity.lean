@@ -561,7 +561,7 @@ theorem sphere_zero [NoZeroSMulDivisors ℤ M] (S : Set M) :
     have h1 := (sum_eq_zero_iff_of_nonneg fun v hv => (hs v hv).2).1
       (le_antisymm h0 (sum_nonneg fun v hv => (hs v hv).2))
     rw [sum_eq_zero fun v hv => by rw [h1 v hv, zero_smul]] at hu
-    exact (smul_eq_zero.1 hu).resolve_left hN.ne'
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero hu).resolve_left hN.ne'
   · rintro rfl
     refine ⟨⟨∅, 0, 1, one_pos, by simp, by simp, by simp⟩, ?_⟩
     rintro ⟨s, c, N, hN, hs, -, h0⟩
@@ -659,14 +659,33 @@ theorem exists_inDilate_of_wellRounded
   have h3 : (0 : ℤ) ≤ K * r := by positivity
   nlinarith
 
+/-- The origin is the only lattice point of fractional height zero. -/
+theorem height_zero_iff {M : Type*} [AddCommGroup M] [NoZeroSMulDivisors ℤ M] {S : Set M} {u : M} :
+    (InDilate S 0 u ∧ ¬ InOpenDilate S 0 u) ↔ u = 0 := by
+  constructor
+  · rintro ⟨⟨s, c, N, hN, hs, hu, hr⟩, -⟩
+    have h0 : ∀ v ∈ s, c v = 0 := (Finset.sum_eq_zero_iff_of_nonneg fun v hv => (hs v hv).2).1
+      (le_antisymm (by simpa using hr) (Finset.sum_nonneg fun v hv => (hs v hv).2))
+    rw [Finset.sum_eq_zero fun v hv => by rw [h0 v hv, zero_smul]] at hu
+    exact (smul_eq_zero.1 hu).resolve_left hN.ne'
+  · rintro rfl
+    refine ⟨⟨∅, 0, 1, one_pos, by simp, by simp, by simp⟩, ?_⟩
+    rintro ⟨s, c, N, -, hs, -, hr⟩
+    exact absurd hr (not_lt.2 (by simpa using Finset.sum_nonneg fun v hv => (hs v hv).2))
+
 /-- **Conway–Sloane, Theorem 2.4.** Let the lattice `M` of dimension `d + 1` be spanned over `ℚ` by
 its minimal vectors. The number of lattice points in the `r`-fold dilate of the contact polytope is
 a polynomial `g` of degree `d + 1` in `r ≥ 1`, the number in its interior is
-`(-1) ^ (d + 1) g (-r)`, and the number on its boundary is a polynomial of degree `d`. -/
+`(-1) ^ (d + 1) g (-r)`, and the number on its boundary is a polynomial of degree `d`. At `r = 0`
+the number on the boundary is one.
+
+Cited result: conway-sloane1997#theorem:2.4 -/
 theorem contactPolytope_reciprocity [Module.Free ℤ M] [Module.Finite ℤ M] {d : ℕ}
     (hd : Module.finrank ℤ M = d + 1) (hB : ∀ x y, B x y = B y x) (hpos : ∀ x, x ≠ 0 → 0 < B x x)
     (hround : ∀ u : M, ∃ N : ℤ, N ≠ 0 ∧ N • u ∈ AddSubgroup.closure {v | IsMinimal B v}) :
-    ∃ g σ : ℚ[X], g.natDegree = d + 1 ∧ σ.natDegree = d ∧ ∀ r : ℕ, 1 ≤ r →
+    ∃ g σ : ℚ[X], g.natDegree = d + 1 ∧ σ.natDegree = d ∧
+      {u | InDilate {v | IsMinimal B v} 0 u ∧ ¬ InOpenDilate {v | IsMinimal B v} 0 u}.ncard = 1 ∧
+      ∀ r : ℕ, 1 ≤ r →
       ({u | InDilate {v | IsMinimal B v} r u}.ncard : ℚ) = g.eval (r : ℚ) ∧
       g.eval (-(r : ℚ)) =
         (-1) ^ (d + 1) * ({u | InOpenDilate {v | IsMinimal B v} r u}.ncard : ℚ) ∧
@@ -676,7 +695,13 @@ theorem contactPolytope_reciprocity [Module.Free ℤ M] [Module.Finite ℤ M] {d
   have hfin := finite_isMinimal e hB hpos
   have h := crystalBall_reciprocity e hfin.toFinset (by
     rw [hfin.coe_toFinset]; exact exists_inDilate_of_wellRounded hround)
-  rwa [hfin.coe_toFinset] at h
+  rw [hfin.coe_toFinset] at h
+  obtain ⟨g, σ, hg, hσ, h⟩ := h
+  refine ⟨g, σ, hg, hσ, ?_, h⟩
+  haveI : NoZeroSMulDivisors ℤ M := ⟨fun {c x} hc => by
+    have h1 : c • e x = 0 := by rw [← map_zsmul, hc, map_zero]
+    exact (smul_eq_zero.1 h1).imp_right fun h2 => e.injective (h2.trans e.map_zero.symm)⟩
+  simp only [height_zero_iff, Set.setOf_eq_eq_singleton, Set.ncard_singleton]
 
 /-- **Coordination numbers in low dimension** ([conway-sloane1997], after Theorem 2.6): for a
 lattice of dimension `d + 1 ≤ 4` spanned by its minimal vectors, the number of points within `r`
@@ -690,7 +715,7 @@ theorem coordination_reciprocity [Module.Free ℤ M] [Module.Finite ℤ M] {d : 
       ({u | InBall {v | IsMinimal B v} r u}.ncard : ℚ) = g.eval (r : ℚ) ∧
       g.eval (-(r : ℚ)) =
         (-1) ^ (d + 1) * ({u | InOpenDilate {v | IsMinimal B v} r u}.ncard : ℚ) := by
-  obtain ⟨g, σ, hg, -, h⟩ := contactPolytope_reciprocity hd hB hpos hround
+  obtain ⟨g, σ, hg, -, -, h⟩ := contactPolytope_reciprocity hd hB hpos hround
   refine ⟨g, hg, fun r hr => ⟨?_, (h r hr).2.1⟩⟩
   rw [← (h r hr).1]
   congr 2
@@ -731,7 +756,7 @@ theorem coordination_numbers [Module.Free ℤ M] [Module.Finite ℤ M] {d : ℕ}
     ∃ σ : ℚ[X], σ.natDegree = d ∧ (∀ x, σ.eval (-x) = (-1) ^ d * σ.eval x) ∧
       σ.eval 0 = 1 + (-1) ^ d ∧ ∀ r : ℕ, 1 ≤ r → ({u | InBall {v | IsMinimal B v} r u ∧
         ¬ InBall {v | IsMinimal B v} (r - 1) u}.ncard : ℚ) = σ.eval (r : ℚ) := by
-  obtain ⟨g, σ, hg, hσ, h⟩ := contactPolytope_reciprocity hd hB hpos hround
+  obtain ⟨g, σ, hg, hσ, -, h⟩ := contactPolytope_reciprocity hd hB hpos hround
   have hd4' := hd.trans_le hd4
   have hball : ∀ r u, InDilate {v | IsMinimal B v} r u ↔ InBall {v | IsMinimal B v} r u :=
     fun r u => wellCoordinated_of_finrank_le hB hpos hd4'
@@ -773,7 +798,7 @@ theorem coordination_numbers [Module.Free ℤ M] [Module.Finite ℤ M] {d : ℕ}
       ¬ InBall {v | IsMinimal B v} (r - 1) u}.ncard : ℚ) = σ.eval (r : ℚ) := fun r hr => by
     obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hr
     have h2 := (h (k + 1) hr).2.2
-    simpa only [hopen] using h2
+    simpa only [hopen, Nat.add_sub_cancel] using h2
   have hfin : ∀ r : ℕ, 1 ≤ r → {u | InBall {v | IsMinimal B v} r u}.Finite := fun r _ => by
     let e : M ≃+ (Fin (d + 1) → ℤ) := (Module.finBasisOfFinrankEq ℤ M hd).equivFun.toAddEquiv
     have h0 := finite_isMinimal e hB hpos

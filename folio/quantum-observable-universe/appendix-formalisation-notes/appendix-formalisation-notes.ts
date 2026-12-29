@@ -24,7 +24,6 @@ export default chapter({
         "q-step-identities",
         "q-step-identities-proof",
         "base-ring-normalisation-constraint",
-        "q-beta-bar-even-kernel-typeclass",
         "mass-side-kernel-formalize-first-gates",
         "mass-tower-deeper-fillers",
         "confinement-nf-structure-forcing-table-data",
@@ -43,6 +42,8 @@ export default chapter({
           blocks: [
             "intro-lean-mathlib-dilog",
             "three-substantive-mathlib-fillers",
+            "cl2-pentagon-unit-circle",
+            "cl2-pentagon-unit-circle-proof",
             "clausen-function-mathlib-filler",
             "clausen-function-mathlib-filler-table1-data",
             "clausen-function-mathlib-filler-table2-data",

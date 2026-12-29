@@ -5,9 +5,8 @@ import QOU.Nuclear.CrossingStrandBondRange
 
 Bean `qou-jn4w`; probe D12 (`computations/probes/shell_coulomb_attribution/two_strand_range_probe.py`,
 PR #11336). Conditional on the owner-ruled premise `CrossingStrandBondRangeHypothesis`
-(2026-12-04, PR #11342). Production bonds use one conjugate strand pair, `p = 2`
-(`QOU.Nuclear.BondFundamentalPortConjecture.portCap_two_eq_cap3Strand`), so a production bond is
-carried by two crossing strands.
+(2026-12-04, PR #11342). Production bonds use one conjugate strand pair (the share `cap3Strand`,
+`QOU.Nuclear.CKMWebPortCapAndModeSum`), so a production bond is carried by two crossing strands.
 
 A bond carried by `k` crossing strands has amplitude `bondAmp k r = (amp r)^k`. Proved here
 (`§3b-cond`, generic ordered commutative ring, no `ℝ`, no `sorry`). `lam / k` is written
@@ -22,7 +21,7 @@ for every `k > 0`, so the statements are the field ones:
   strand, so more strands mean a shorter range.
 
 Not proved (and not claimed): that a nuclear bond *is* carried by two strands (that is
-production's rule, and reading W6 says one port), or any binding energy.
+production's rule), or any binding energy.
 -/
 
 namespace QOU.Nuclear.StrandPairBondRange

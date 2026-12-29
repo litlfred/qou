@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "silverman1994",
+  "type": "book",
+  "title": "Advanced Topics in the Arithmetic of Elliptic Curves",
+  "author": [
+    {
+      "family": "Silverman",
+      "given": "Joseph H."
+    }
+  ],
+  "publisher": "Springer-Verlag",
+  "publisher-place": "New York",
+  "collection-title": "Graduate Texts in Mathematics",
+  "collection-number": "151",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "ISBN": "978-0-387-94328-2",
+  "URL": "https://www.math.brown.edu/~jhs/ATAECHome.html",
+  "note": "verified 2026-12-27 on the author's book page (title, GTM 151, Springer-Verlag, 1994, ISBN). No DOI was checked, so none is given."
+}

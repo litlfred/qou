@@ -6,8 +6,7 @@ import Mathlib.Tactic
 # QOU.Hecke.TwBasis — the `T_w` right-multiplication operators
 
 Toward the `T_w` basis of `H_n(q)` (bean `qou-twwf`), which is what `det(Gram)`
-must be stated against and hence what the `WenzlCriterion` /
-`SchurElementCriterion` discharge ultimately needs.
+must be stated against.
 
 ## Why this route, and not reduced words
 
@@ -42,7 +41,7 @@ more Coxeter combinatorics than the quadratic case, which only needed
 `length_mul_simple`.  Nothing here bears on it.
 
 This file is general in `cs`; it becomes a statement about `S_{n+1}` by feeding
-it `QOU.Hecke.SymmetricCoxeter.permCoxeterSystem` — the type-`Aₙ` system proved
+it `QOU.Hecke.SymmetricCoxeter.permCoxeterSystem` — the type-`CoxeterMatrix.A` system proved
 in this same PR, which is what put `cs.length` within reach of `Equiv.Perm` in
 the first place.
 -/

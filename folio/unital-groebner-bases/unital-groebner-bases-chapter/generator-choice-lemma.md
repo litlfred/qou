@@ -6,7 +6,29 @@ $$
 \mathcal{G} = \{ g_{\gamma} \mid \gamma \in \Gamma \}.
 $$
 
-Then in the [division algorithm](#def:division-algorithm), we may choose
-$h_i \in I$ so that $h_i = g_{\gamma_i}$ for some $\gamma_i \in \Gamma$.
+Then in the [division algorithm](#def:division-algorithm), we may choose the
+divisor among the generators: if $0 \ne f \in A$ and
+
+$$
+\lambda \LT(u \cdot h \cdot v) = \LT(f)
+$$
+
+for some $h \in I$, $u, v \in \mathcal{B}$ and $\lambda \in R^{\ast}$, then there
+are $\gamma \in \Gamma$, $u', v' \in \mathcal{B}$ and $\lambda' \in R^{\ast}$ with
+
+$$
+\lambda' \LT(u' \cdot g_{\gamma} \cdot v') = \LT(f).
+$$
+
+*Editorial note.* The source writes "we may choose $h_i \in I$ so that
+$h_i = g_{\gamma_i}$ for some $\gamma_i \in \Gamma$". The algorithm also asks that
+$\LT(h_i) \mid f_{i-1}$, which uses only the leading monomial of $h_i$, and this
+can fail for a generator. Let $A$ be the free $R$-module on the words in $z, y, u$
+that do not contain $uy$, with $u \cdot y = 0$. Order the words by length and then
+alphabetically with $z < y < u$. This is a monomial ordering, and
+$\mathcal{G} = \{ y + z \}$ is a unital Gröbner basis of the ideal it generates.
+For $f = u \cdot z = u \cdot (y + z)$ the leading term $y$ does not divide $f$,
+although $\LT(u \cdot (y + z)) = \LT(f)$. So the
+lemma is stated for the equation that the algorithm uses to subtract.
 
 The source attributes this lemma to \cite{madlenerreinert1993}.

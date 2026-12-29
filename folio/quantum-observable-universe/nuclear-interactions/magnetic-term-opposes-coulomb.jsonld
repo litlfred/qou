@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-magnetic-term-opposes-coulomb",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:magnetic-term-opposes-coulomb",
+  "kind": "proposition",
+  "title": "For three quarks in one spatial state the magnetic and the Coulomb change from proton to neutron have opposite signs",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-nucleon-charge-sums-sector"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-magnetic-term-opposes-coulomb"
+  ],
+  "tags": [
+    "nucleon",
+    "coulomb",
+    "magnetic-moment",
+    "mass-split"
+  ],
+  "leanRef": "qou:QOU.Nuclear.NucleonEMMagneticSign.magnetic_opposes_coulomb",
+  "text": "magnetic-term-opposes-coulomb.md",
+  "provenance": "authored"
+}

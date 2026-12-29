@@ -17,8 +17,11 @@ products of `A` need not commute (star products are the main case). A `TwistedDe
 cover `U` has local deformations `D i`, gluing maps over the overlaps, and gauge elements
 `g i j k ≡ 1 (mod 𝔞)` by which the gluing maps fail to compose. All maps are `R`-linear.
 
-Assume that the Čech complexes on `U` of the layers `(𝔞ⁿ⁺¹/𝔞ⁿ⁺²) ⊗ 𝒪` are contractible
-(`layer 𝔞 𝒪 n`). Then:
+The conditions on `A` are asked over the open sets in a set `B`: all of them, or for a sheaf `𝒪`
+with cohomology the `𝒪`-acyclic ones. Assume that the members of `U` and their double and triple
+intersections are in `B`, and that the Čech cocycles on `U` with values in the layers
+`(𝔞ⁿ⁺¹/𝔞ⁿ⁺²) ⊗ 𝒪` split (`layer 𝔞 𝒪 n`, `SplitsOne`, `SplitsTwo`). They do if the Čech complexes
+of the layers are contractible, and on an acyclic cover if `H¹` and `H²` of `𝒪` vanish. Then:
 
 * `TwistedDeformation.exists_untwisted`: a gauge change removes the twist, and then the gluing
   maps compose on the nose (`TwistedDeformation.isStrict_change`);
@@ -55,19 +58,22 @@ universe u
 variable {X : Type u} [TopologicalSpace X] {I : Type w} {R : Type w} [CommRing R] {𝔞 : Ideal R}
 
 /-- A deformation of the presheaf of commutative `R`-algebras `𝒪` over the open set `V`: the
-conditions are asked only over open sets inside `V`. The algebras are given on all open sets for
-convenience, and this loses nothing: a deformation `A` given only inside `V` extends to every `T`
-as the fibre product `𝒪(T) ×_{𝒪(T ∩ V)} A(T ∩ V)`, which is `A(T)` for `T ⊆ V`. -/
-structure Deformation (𝔞 : Ideal R) (𝒪 : (Opens X)ᵒᵖ ⥤ CommAlgCat.{w} R) (V : Opens X) where
+conditions are asked only over the open sets in `B` inside `V`. By default these are all the open
+sets inside `V`; for a sheaf `𝒪` with cohomology, `B` is the set of the `𝒪`-acyclic open sets. The
+algebras are given on all open sets for convenience, and this loses nothing: a deformation `A`
+given only inside `V` extends to every `T` as the fibre product `𝒪(T) ×_{𝒪(T ∩ V)} A(T ∩ V)`,
+which is `A(T)` for `T ⊆ V`. -/
+structure Deformation (𝔞 : Ideal R) (𝒪 : (Opens X)ᵒᵖ ⥤ CommAlgCat.{w} R) (V : Opens X)
+    (B : Set (Opens X) := Set.univ) where
   /-- The deformed algebras. -/
   A : (Opens X)ᵒᵖ ⥤ AlgCat.{w} R
   /-- Reduction modulo `𝔞`. -/
   π (T : (Opens X)ᵒᵖ) : A.obj T →ₐ[R] 𝒪.obj T
   π_map {T T' : (Opens X)ᵒᵖ} (f : T ⟶ T') (x : A.obj T) :
     π T' ((A.map f).hom x) = (𝒪.map f).hom (π T x)
-  formal {T : Opens X} (a : T ⟶ V) : IsAdicDeformation 𝔞 (π (op T))
+  formal {T : Opens X} (hT : T ∈ B) (a : T ⟶ V) : IsAdicDeformation 𝔞 (π (op T))
 
-variable {𝒪 : (Opens X)ᵒᵖ ⥤ CommAlgCat.{w} R} {V : Opens X}
+variable {𝒪 : (Opens X)ᵒᵖ ⥤ CommAlgCat.{w} R} {V : Opens X} {B : Set (Opens X)}
 
 /-- The `n`-th layer of the gauge groups: the additive groups of `(𝔞ⁿ⁺¹/𝔞ⁿ⁺²) ⊗ 𝒪`, written
 multiplicatively. -/
@@ -82,7 +88,7 @@ theorem layer_comm (n : ℕ) (T : (Opens X)ᵒᵖ) (x y : (layer 𝔞 𝒪 n).ob
   mul_comm (G := LayerGroup 𝔞 n (𝒪.obj T)) x y
 
 /-- The presheaf of gauge groups of a deformation. -/
-def Deformation.gauges (D : Deformation 𝔞 𝒪 V) : (Opens X)ᵒᵖ ⥤ GrpCat.{w} where
+def Deformation.gauges (D : Deformation 𝔞 𝒪 V B) : (Opens X)ᵒᵖ ⥤ GrpCat.{w} where
   obj T := GrpCat.of (gauge (D.π T))
   map f := GrpCat.ofHom (gaugeMap (D.A.map f).hom (𝒪.map f).hom (D.π_map f))
   map_id T := GrpCat.hom_ext <| MonoidHom.ext fun (x : gauge (D.π T)) =>
@@ -93,30 +99,40 @@ def Deformation.gauges (D : Deformation 𝔞 𝒪 V) : (Opens X)ᵒᵖ ⥤ GrpCa
       congrArg (fun F : D.A.obj T ⟶ D.A.obj T' => F.hom (x.1 : D.A.obj T)) (D.A.map_comp f g)
 
 /-- The ring element of a gauge element. -/
-abbrev Deformation.val (D : Deformation 𝔞 𝒪 V) {T : (Opens X)ᵒᵖ} (u : D.gauges.obj T) : D.A.obj T :=
+abbrev Deformation.val (D : Deformation 𝔞 𝒪 V B) {T : (Opens X)ᵒᵖ} (u : D.gauges.obj T) :
+    D.A.obj T :=
   ((show gauge (D.π T) from u).1 : (D.A.obj T)ˣ)
 
-theorem Deformation.val_injective (D : Deformation 𝔞 𝒪 V) {T : (Opens X)ᵒᵖ} :
+theorem Deformation.val_injective (D : Deformation 𝔞 𝒪 V B) {T : (Opens X)ᵒᵖ} :
     Function.Injective (D.val (T := T)) := fun _ _ e => Subtype.ext (Units.ext e)
 
-theorem Deformation.val_mul (D : Deformation 𝔞 𝒪 V) {T : (Opens X)ᵒᵖ} (u v : D.gauges.obj T) :
+theorem Deformation.val_mul (D : Deformation 𝔞 𝒪 V B) {T : (Opens X)ᵒᵖ} (u v : D.gauges.obj T) :
     D.val (u * v) = D.val u * D.val v := rfl
 
-theorem Deformation.val_one (D : Deformation 𝔞 𝒪 V) {T : (Opens X)ᵒᵖ} :
+theorem Deformation.val_one (D : Deformation 𝔞 𝒪 V B) {T : (Opens X)ᵒᵖ} :
     D.val (1 : D.gauges.obj T) = 1 := rfl
 
-theorem Deformation.val_mul_inv (D : Deformation 𝔞 𝒪 V) {T : (Opens X)ᵒᵖ} (u : D.gauges.obj T) :
+theorem Deformation.val_mul_inv (D : Deformation 𝔞 𝒪 V B) {T : (Opens X)ᵒᵖ} (u : D.gauges.obj T) :
     D.val u * D.val u⁻¹ = 1 := by rw [← D.val_mul, mul_inv_cancel, D.val_one]
 
-theorem Deformation.val_inv_mul (D : Deformation 𝔞 𝒪 V) {T : (Opens X)ᵒᵖ} (u : D.gauges.obj T) :
+theorem Deformation.val_inv_mul (D : Deformation 𝔞 𝒪 V B) {T : (Opens X)ᵒᵖ} (u : D.gauges.obj T) :
     D.val u⁻¹ * D.val u = 1 := by rw [← D.val_mul, inv_mul_cancel, D.val_one]
 
-theorem Deformation.π_val (D : Deformation 𝔞 𝒪 V) {T : (Opens X)ᵒᵖ} (u : D.gauges.obj T) :
+theorem Deformation.π_val (D : Deformation 𝔞 𝒪 V B) {T : (Opens X)ᵒᵖ} (u : D.gauges.obj T) :
     D.π T (D.val u) = 1 := mem_gauge.1 (show gauge (D.π T) from u).2
 
+/-- A map between deformations over an open set in `B`, the identity modulo `𝔞`, is injective. -/
+theorem Deformation.injective_of_π {V' : Opens X} (D : Deformation 𝔞 𝒪 V B)
+    (D' : Deformation 𝔞 𝒪 V' B) {T : Opens X} (hT : T ∈ B) (a : T ⟶ V) (b : T ⟶ V')
+    (φ : D.A.obj (op T) →ₐ[R] D'.A.obj (op T)) (h : ∀ x, D'.π (op T) (φ x) = D.π (op T) x) :
+    Function.Injective φ :=
+  (injective_iff_map_eq_zero φ).2 fun _ hx =>
+    (D.formal hT a).eq_zero_of_map (D'.formal hT b) φ h hx
+
 /-- Maps between the local deformations over the overlaps of a cover, that are the identity
-modulo `𝔞`. -/
-structure OverlapMaps (U : I → Opens X) (D : ∀ i, Deformation 𝔞 𝒪 (U i)) where
+modulo `𝔞`. They are asked to be injective; over the open sets in `B` this is automatic
+(`Deformation.injective_of_π`). -/
+structure OverlapMaps (U : I → Opens X) (D : ∀ i, Deformation 𝔞 𝒪 (U i) B) where
   /-- The map from the `j`-th to the `i`-th algebra over `T ⊆ Uᵢ ∩ Uⱼ`. -/
   ψ (i j : I) ⦃T : Opens X⦄ (a : T ⟶ U i) (b : T ⟶ U j) :
     (D j).A.obj (op T) →ₐ[R] (D i).A.obj (op T)
@@ -126,10 +142,12 @@ structure OverlapMaps (U : I → Opens X) (D : ∀ i, Deformation 𝔞 𝒪 (U i
     (x : (D j).A.obj (op T')) :
     ((D i).A.map f.op).hom (ψ i j a b x) =
       ψ i j (f ≫ a) (f ≫ b) (((D j).A.map f.op).hom x)
+  ψ_injective (i j : I) ⦃T : Opens X⦄ (a : T ⟶ U i) (b : T ⟶ U j) :
+    Function.Injective (ψ i j a b)
 
 /-- **A twisted deformation** of `𝒪` on the cover `U`: local deformations, gluing maps, and gauge
 elements `g i j k` by which the gluing maps fail to compose, with the tetrahedron equation. -/
-structure TwistedDeformation (U : I → Opens X) (D : ∀ i, Deformation 𝔞 𝒪 (U i)) extends
+structure TwistedDeformation (U : I → Opens X) (D : ∀ i, Deformation 𝔞 𝒪 (U i) B) extends
     OverlapMaps U D where
   /-- The twist. -/
   g (i j k : I) ⦃T : Opens X⦄ (a : T ⟶ U i) (b : T ⟶ U j) (c : T ⟶ U k) :
@@ -146,7 +164,7 @@ structure TwistedDeformation (U : I → Opens X) (D : ∀ i, Deformation 𝔞 �
     (D i).val (g i j k a b c) * (D i).val (g i k l a c d) =
       ψ i j a b ((D j).val (g j k l b c d)) * (D i).val (g i j l a b d)
 
-variable {U : I → Opens X} {D : ∀ i, Deformation 𝔞 𝒪 (U i)}
+variable {U : I → Opens X} {D : ∀ i, Deformation 𝔞 𝒪 (U i) B}
 
 /-- A gluing map on gauge elements. -/
 def OverlapMaps.onGauge (M : OverlapMaps U D) (i j : I) ⦃T : Opens X⦄ (a : T ⟶ U i)
@@ -171,24 +189,24 @@ def toTwistedGluing : TwistedGluing U fun i => (D i).gauges where
   tetrahedron i j k l _ a b c d := (D i).val_injective (G.tetrahedron i j k l a b c d)
 
 /-- The filtration by powers of `𝔞`. The `n`-th layer is `(𝔞ⁿ⁺¹/𝔞ⁿ⁺²) ⊗ 𝒪`. -/
-noncomputable def layered : LayeredBy G.toTwistedGluing (layer 𝔞 𝒪) where
+noncomputable def layered : LayeredBy G.toTwistedGluing (layer 𝔞 𝒪) B where
   F n i T := IsAdicDeformation.step 𝔞 ((D i).π (op T)) n
   gr n i T := IsAdicDeformation.gaugeSymbol 𝔞 ((D i).π (op T)) n
-  F_zero i _ a := ((D i).formal a).step_zero
+  F_zero i _ hT a := ((D i).formal hT a).step_zero
   map_mem {_ i _ _} f _ hx := gaugeMap_mem _ _ ((D i).π_map f.op) hx
-  gr_map {_ i _ _} f a _ hx :=
-    gaugeSymbol_gaugeMap ((D i).formal a) ((D i).formal (f ≫ a)) _ _ ((D i).π_map f.op) hx
-  gr_mul {_ i _} a _ _ hx hy := ((D i).formal a).gaugeSymbol_mul hx hy
-  gr_eq_one {_ i _} a _ hx := ((D i).formal a).gaugeSymbol_eq_one hx
-  gr_surj n i _ a l := ((D i).formal a).gaugeSymbol_surj n l
+  gr_map {_ i _ _} hT hT' f a _ hx :=
+    gaugeSymbol_gaugeMap ((D i).formal hT' a) ((D i).formal hT (f ≫ a)) _ _ ((D i).π_map f.op) hx
+  gr_mul {_ i _} hT a _ _ hx hy := ((D i).formal hT a).gaugeSymbol_mul hx hy
+  gr_eq_one {_ i _} hT a _ hx := ((D i).formal hT a).gaugeSymbol_eq_one hx
+  gr_surj n i _ hT a l := ((D i).formal hT a).gaugeSymbol_surj n l
   conj_mem _ y _ hx := IsAdicDeformation.conj_mem_step y hx
-  gr_conj {_ i _} a y _ hx := ((D i).formal a).gaugeSymbol_conj y hx
+  gr_conj {_ i _} hT a y _ hx := ((D i).formal hT a).gaugeSymbol_conj y hx
   φ_mem {_ i j _} a b _ hx := gaugeMap_mem _ (AlgHom.id R _) (G.π_ψ i j a b) hx
-  gr_φ {n i j _} a b _ hx :=
-    (gaugeSymbol_gaugeMap ((D j).formal b) ((D i).formal a) _ (AlgHom.id R _) (G.π_ψ i j a b)
+  gr_φ {n i j _} hT a b _ hx :=
+    (gaugeSymbol_gaugeMap ((D j).formal hT b) ((D i).formal hT a) _ (AlgHom.id R _) (G.π_ψ i j a b)
       hx).trans (DFunLike.congr_fun (LayerGroup.map_id 𝔞 n) _)
-  complete i _ a s hs := ((D i).formal a).gauge_complete s hs
-  separated i _ a x hx := ((D i).formal a).gauge_separated x hx
+  complete i _ hT a s hs := ((D i).formal hT a).gauge_complete s hs
+  separated i _ hT a x hx := ((D i).formal hT a).gauge_separated x hx
 
 end TwistedDeformation
 
@@ -198,7 +216,7 @@ def OverlapMaps.IsStrict (M : OverlapMaps U D) : Prop :=
     (x : (D k).A.obj (op T)), M.ψ i j a b (M.ψ j k b c x) = M.ψ i k a c x
 
 /-- Conjugation by a gauge element. -/
-def Deformation.conj (D : Deformation 𝔞 𝒪 V) {T : (Opens X)ᵒᵖ} (u : D.gauges.obj T) :
+def Deformation.conj (D : Deformation 𝔞 𝒪 V B) {T : (Opens X)ᵒᵖ} (u : D.gauges.obj T) :
     D.A.obj T →ₐ[R] D.A.obj T where
   toFun x := D.val u * x * D.val u⁻¹
   map_one' := by rw [mul_one, D.val_mul_inv]
@@ -209,8 +227,14 @@ def Deformation.conj (D : Deformation 𝔞 𝒪 V) {T : (Opens X)ᵒᵖ} (u : D.
   map_add' x y := by noncomm_ring
   commutes' r := by rw [← Algebra.commutes, mul_assoc, D.val_mul_inv, mul_one]
 
-theorem Deformation.conj_apply (D : Deformation 𝔞 𝒪 V) {T : (Opens X)ᵒᵖ} (u : D.gauges.obj T)
+theorem Deformation.conj_apply (D : Deformation 𝔞 𝒪 V B) {T : (Opens X)ᵒᵖ} (u : D.gauges.obj T)
     (x : D.A.obj T) : D.conj u x = D.val u * x * D.val u⁻¹ := rfl
+
+theorem Deformation.conj_injective (D : Deformation 𝔞 𝒪 V B) {T : (Opens X)ᵒᵖ}
+    (u : D.gauges.obj T) : Function.Injective (D.conj u) := fun x y h => by
+  have e := congrArg (D.val u⁻¹ * · * D.val u) h
+  simp only [D.conj_apply, ← mul_assoc, D.val_inv_mul, one_mul] at e
+  simpa only [mul_assoc, D.val_inv_mul, mul_one] using e
 
 /-- The overlap maps changed by a gauge cochain: `x ↦ bᵢⱼ ψᵢⱼ(x) bᵢⱼ⁻¹`. -/
 def OverlapMaps.change (M : OverlapMaps U D) (b : GaugeCochain U fun i => (D i).gauges) :
@@ -223,6 +247,7 @@ def OverlapMaps.change (M : OverlapMaps U D) (b : GaugeCochain U fun i => (D i).
     rw [AlgHom.comp_apply, AlgHom.comp_apply, Deformation.conj_apply, Deformation.conj_apply,
       map_mul, map_mul, M.map_ψ, ← b.map_ev i j f p q, ← map_inv]
     rfl
+  ψ_injective i j _ p q := ((D i).conj_injective _).comp (M.ψ_injective i j p q)
 
 namespace TwistedDeformation
 
@@ -240,15 +265,15 @@ theorem isStrict_change (b : GaugeCochain U fun i => (D i).gauges)
   simp only [Deformation.val_mul]
   noncomm_ring
 
-/-- **A twisted deformation has a global object** (Yekutieli, Thm 7.2). If the Čech complexes
-of the layers on `U` are contractible, some gauge change removes the twist. -/
-theorem exists_untwisted (K : ∀ n, Contraction (layer 𝔞 𝒪 n) U) :
+/-- **A twisted deformation has a global object** (Yekutieli, Thm 7.2). If the 2-cocycles
+on `U` with values in the layers split, some gauge change removes the twist. -/
+theorem exists_untwisted (hU : MeetsIn B U) (K : ∀ n, SplitsTwo (layer 𝔞 𝒪 n) U B) :
     ∃ b : GaugeCochain U fun i => (D i).gauges, G.toTwistedGluing.Untwisted b :=
-  G.layered.exists_untwisted layer_comm K
+  G.layered.exists_untwisted layer_comm hU K
 
 /-- **The global object is unique up to gauge** (Yekutieli, Cor 7.5). Two gauge changes that
 remove the twist are intertwined by conjugation with gauge elements `uᵢ` over the `Uᵢ`. -/
-theorem exists_intertwiner (K : ∀ n, Contraction (layer 𝔞 𝒪 n) U)
+theorem exists_intertwiner (hU : MeetsIn B U) (K : ∀ n, SplitsOne (layer 𝔞 𝒪 n) U B)
     (b b' : GaugeCochain U fun i => (D i).gauges)
     (hb : G.toTwistedGluing.Untwisted b)
     (hb' : G.toTwistedGluing.Untwisted b') :
@@ -256,7 +281,7 @@ theorem exists_intertwiner (K : ∀ n, Contraction (layer 𝔞 𝒪 n) U)
       (q : T ⟶ U j) (x : (D j).A.obj (op T)),
       (G.change b').ψ i j p q ((D j).conj ((D j).gauges.map q.op (v j)) x) =
         (D i).conj ((D i).gauges.map p.op (v i)) ((G.change b).ψ i j p q x) := by
-  obtain ⟨v, hv⟩ := G.layered.exists_gauge layer_comm K b b' hb hb'
+  obtain ⟨v, hv⟩ := G.layered.exists_gauge layer_comm hU K b b' hb hb'
   refine ⟨v, fun i j T p q x => ?_⟩
   have h1 : b'.ev i j p q * G.onGauge i j p q ((D j).gauges.map q.op (v j)) =
       (D i).gauges.map p.op (v i) * b.ev i j p q := by
@@ -281,12 +306,6 @@ end TwistedDeformation
 namespace OverlapMaps
 
 variable (M : OverlapMaps U D)
-
-theorem ψ_injective (i j : I) ⦃T : Opens X⦄ (a : T ⟶ U i) (b : T ⟶ U j) :
-    Function.Injective (M.ψ i j a b) := by
-  rw [injective_iff_map_eq_zero]
-  intro x hx
-  exact ((D j).formal b).eq_zero_of_map ((D i).formal a) (M.ψ i j a b) (M.π_ψ i j a b) hx
 
 theorem IsStrict.ψ_self {M : OverlapMaps U D} (hM : M.IsStrict) (i : I) ⦃T : Opens X⦄
     (a : T ⟶ U i) (x : (D i).A.obj (op T)) : M.ψ i i a a x = x :=

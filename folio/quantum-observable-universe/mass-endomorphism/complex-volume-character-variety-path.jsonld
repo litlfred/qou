@@ -31,7 +31,7 @@
     "askey-scheme",
     "fibre-level"
   ],
-  "leanRef": "qou:QOU.MassTheory.AWDeformationPath",
+  "leanRef": "qou:QOU.MassEndomorphism.AWDeformationPath",
   "text": "complex-volume-character-variety-path.md",
   "provenance": "authored"
 }

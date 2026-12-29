@@ -128,10 +128,10 @@ theorem deltaLambdaHLF_11111 : deltaLambdaHLF [1, 1, 1, 1, 1] = 1 := by decide
 /-! ## 3. Complete Partition Tables & First-Principles Derivation of `sRow3` -/
 
 /-- Every list `lam ∈ partitionsOf k` for `k ≤ 5` sums to `k`, is weakly decreasing
-    (`lam.Sorted (· ≥ ·)`), and has strictly positive parts (`∀ p ∈ lam, 0 < p`). -/
+    (`lam.Pairwise (· ≥ ·)`), and has strictly positive parts (`∀ p ∈ lam, 0 < p`). -/
 theorem partitionsOf_valid_le5 (k : ℕ) (hk : k ≤ 5) :
     ∀ lam ∈ partitionsOf k,
-      lam.sum = k ∧ lam.Sorted (· ≥ ·) ∧ ∀ p ∈ lam, 0 < p := by
+      lam.sum = k ∧ lam.Pairwise (· ≥ ·) ∧ ∀ p ∈ lam, 0 < p := by
   interval_cases k <;> decide
 
 /-- The `≥ 3`-row stratum of `partitionsOf k`, obtained by filtering for `3 ≤ lam.length`. -/

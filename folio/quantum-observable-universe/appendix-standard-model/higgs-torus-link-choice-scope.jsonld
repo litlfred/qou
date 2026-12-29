@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-higgs-torus-link-choice-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:higgs-torus-link-choice-scope",
+  "kind": "remark",
+  "title": "What tree-level relations and torus links do not decide about the Higgs",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-sm-params-higgs-mass"
+  ],
+  "tags": [
+    "standard-model",
+    "higgs",
+    "torus-link",
+    "quartic-coupling",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.TauHeckeChainHiggsT28LevelAndPhaseInvariance.higgs_quartic_and_trace_ratio_underdetermined",
+  "text": "higgs-torus-link-choice-scope.md",
+  "provenance": "authored"
+}

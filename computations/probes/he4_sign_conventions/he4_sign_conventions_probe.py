@@ -30,7 +30,7 @@ import mpmath as mp  # display only
 mp.mp.dps = 40
 R = Ring(Fraction(Q_50_DIGIT_STR))
 S, I = R.S, R.I
-E0_MEV = Fraction("4.22748335562903")  # as recorded in he4-gg-all-pairs.witness.json
+E0_MEV = Fraction(json.load(open(os.path.join(HERE, "..", "he4_gg_all_pairs", "he4-gg-all-pairs.witness.json")))["data"]["E0_MeV"])  # read from he4-gg-all-pairs.witness.json, not retyped
 
 
 def sh(L, k):

@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-tower-trace-weights-quantum-dimensions",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tower-trace-weights-quantum-dimensions",
+  "kind": "proposition",
+  "title": "The weights of a scaling tower trace are quantum dimensions",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights",
+    "papers/quantum-observable-universe/blocks/prop-markov-branching-three-term",
+    "papers/quantum-observable-universe/blocks/rem-hecke-radical-is-temperley-lieb"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tower-trace-weights-quantum-dimensions"
+  ],
+  "tags": [
+    "markov-trace",
+    "quantum-dimension",
+    "temperley-lieb",
+    "branching"
+  ],
+  "leanRef": "qou:QOU.Nuclear.SpectralDualityTransfer.markov_weights_eq_qdim",
+  "text": "tower-trace-weights-quantum-dimensions.md",
+  "provenance": "authored"
+}

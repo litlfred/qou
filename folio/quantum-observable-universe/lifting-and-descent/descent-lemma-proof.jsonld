@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/lem-descent",
     "papers/quantum-observable-universe/blocks/prop-jet-prolongation"
   ],
+  "leanRef": "qou:QOU.descent_lemma_every_item",
   "text": "descent-lemma-proof.md",
   "provenance": "authored"
 }

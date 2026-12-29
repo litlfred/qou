@@ -10,7 +10,6 @@ export default conjecture({
   },
   uses: [
     "conj:borromean-bloch-group-element",
-    "conj:reeb-bundle-complement-equals-volume",
   ],
   cites: [
     "lefschetz1926",

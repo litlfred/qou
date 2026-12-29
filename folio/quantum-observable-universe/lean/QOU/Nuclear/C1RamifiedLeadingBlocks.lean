@@ -168,13 +168,8 @@ theorem edge_eq_iff {R : Type*} [CommRing R] (p T : R) :
     p ^ 3 * T ^ 2 - p ^ 2 + 1 = 0 ↔ p ^ 3 * T ^ 2 = p ^ 2 - 1 := by
   constructor <;> intro h <;> linear_combination h
 
-/-- **The untwisted root is not merely a different convention — it is wrong
-except in the classical limit.**
-
-If some `S ≠ 0` satisfied *both* the untwisted edge equation `p⁴S² = p²−1` and
-the correct one `p³S² = p²−1`, then `p = 1`. So the two disagree at every
-`p ≠ 1`, and the old answer cannot be recovered by renaming. -/
-theorem untwisted_forces_trivial_p {K : Type*} [Field K] (p S : K)
+/-- **The untwisted root is wrong except in the classical limit**, over an integral domain. -/
+theorem untwisted_forces_trivial_pR {K : Type*} [CommRing K] [IsDomain K] (p S : K)
     (hp : p ≠ 0) (hS : S ≠ 0)
     (huntwisted : p ^ 4 * S ^ 2 = p ^ 2 - 1)
     (htwisted : p ^ 3 * S ^ 2 = p ^ 2 - 1) : p = 1 := by
@@ -201,23 +196,29 @@ root is taken here; the `ℝ` statements with `Real.sqrt` are in
 `QOU.Transcendental.Nuclear.C1RamifiedLeadingBlocksReal` (transcendental-boundary
 strangler, bean `qou-dk7p`). -/
 
-/-- **The leading blocks, square-root-free.**  If `s² = (p²−1)/p³` (`p ≠ 0`),
-the solutions of the twisted edge equation are exactly `±s`. -/
-theorem leading_blocks_of_sq {K : Type*} [Field K] (p s T : K) (hp : p ≠ 0)
-    (hs : s ^ 2 = (p ^ 2 - 1) / p ^ 3) :
+/-- **The leading blocks, square-root-free**, over an integral domain with `p` a unit:
+if `s² = (p²−1)·(p³)⁻¹`, the solutions of the twisted edge equation are exactly `±s`. -/
+theorem leading_blocks_of_sqR {K : Type*} [CommRing K] [IsDomain K] (p s T : K) (hp : IsUnit p)
+    (hs : s ^ 2 = (p ^ 2 - 1) * Ring.inverse (p ^ 3)) :
     p ^ 3 * T ^ 2 = p ^ 2 - 1 ↔ T = s ∨ T = -s := by
-  have hp3 : p ^ 3 ≠ 0 := pow_ne_zero 3 hp
+  have e := Ring.mul_inverse_cancel _ (hp.pow 3)
   have key : p ^ 3 * T ^ 2 = p ^ 2 - 1 ↔ T ^ 2 = s ^ 2 := by
-    rw [hs, eq_div_iff hp3, mul_comm]
+    rw [hs]
+    constructor
+    · intro h
+      linear_combination (-T ^ 2) * e + Ring.inverse (p ^ 3) * h
+    · intro h
+      rw [h]
+      linear_combination (p ^ 2 - 1) * e
   rw [key, sq_eq_sq_iff_eq_or_eq_neg]
 
-/-- **The two sectors are distinct exactly when `p ≠ 1`** (`p > 0`), for any
-symbol `s` with `s² = (p²−1)/p³`. -/
-theorem blocks_distinct_iff_of_sq {K : Type*} [Field K] [LinearOrder K]
-    [IsStrictOrderedRing K] (p s : K) (hp : 0 < p)
-    (hs : s ^ 2 = (p ^ 2 - 1) / p ^ 3) :
+/-- **The two sectors are distinct exactly when `p ≠ 1`**, over an ordered commutative ring
+with `p` a positive unit and `s² = (p²−1)·(p³)⁻¹`. -/
+theorem blocks_distinct_iff_of_sqR {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] (p s : K) (hp : 0 < p) (hu : IsUnit p)
+    (hs : s ^ 2 = (p ^ 2 - 1) * Ring.inverse (p ^ 3)) :
     s ≠ -s ↔ p ≠ 1 := by
-  have hp3 : (0 : K) < p ^ 3 := by positivity
+  have e := Ring.mul_inverse_cancel _ (hu.pow 3)
   have hs0 : s ≠ -s ↔ s ≠ 0 := by
     constructor
     · intro h h0; exact h (by rw [h0, neg_zero])
@@ -227,18 +228,50 @@ theorem blocks_distinct_iff_of_sq {K : Type*} [Field K] [LinearOrder K]
   · intro h hq
     apply h
     subst hq
-    have : s ^ 2 = 0 := by rw [hs]; norm_num
+    have : s ^ 2 = 0 := by rw [hs]; ring
     exact pow_eq_zero_iff (n := 2) (by norm_num) |>.mp this
   · intro hq h0
     rw [h0] at hs
-    have h1 : (p ^ 2 - 1) / p ^ 3 = 0 := by rw [← hs]; ring
-    have h2 : p ^ 2 - 1 = 0 := by
-      rcases div_eq_zero_iff.mp h1 with h | h
-      · exact h
-      · exact absurd h hp3.ne'
+    have h2 : p ^ 2 - 1 = 0 := by linear_combination (-p ^ 3) * hs - (p ^ 2 - 1) * e
     have : (p - 1) * (p + 1) = 0 := by linear_combination h2
     rcases mul_eq_zero.mp this with h | h
     · exact hq (by linarith)
     · linarith
+
+/-! ## Field forms (corollaries of the ring forms above) -/
+
+section FieldForm
+
+variable {K : Type*} [Field K]
+
+/-- **The untwisted root is not merely a different convention — it is wrong
+except in the classical limit.**
+
+If some `S ≠ 0` satisfied *both* the untwisted edge equation `p⁴S² = p²−1` and
+the correct one `p³S² = p²−1`, then `p = 1`. So the two disagree at every
+`p ≠ 1`, and the old answer cannot be recovered by renaming. -/
+theorem untwisted_forces_trivial_p (p S : K)
+    (hp : p ≠ 0) (hS : S ≠ 0)
+    (huntwisted : p ^ 4 * S ^ 2 = p ^ 2 - 1)
+    (htwisted : p ^ 3 * S ^ 2 = p ^ 2 - 1) : p = 1 := by
+  exact untwisted_forces_trivial_pR p S hp hS huntwisted htwisted
+
+/-- **The leading blocks, square-root-free.**  If `s² = (p²−1)/p³` (`p ≠ 0`),
+the solutions of the twisted edge equation are exactly `±s`. -/
+theorem leading_blocks_of_sq (p s T : K) (hp : p ≠ 0)
+    (hs : s ^ 2 = (p ^ 2 - 1) / p ^ 3) :
+    p ^ 3 * T ^ 2 = p ^ 2 - 1 ↔ T = s ∨ T = -s := by
+  exact leading_blocks_of_sqR p s T (isUnit_iff_ne_zero.mpr hp)
+    (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hs)
+
+/-- **The two sectors are distinct exactly when `p ≠ 1`** (`p > 0`), for any
+symbol `s` with `s² = (p²−1)/p³`. -/
+theorem blocks_distinct_iff_of_sq [LinearOrder K] [IsStrictOrderedRing K] (p s : K) (hp : 0 < p)
+    (hs : s ^ 2 = (p ^ 2 - 1) / p ^ 3) :
+    s ≠ -s ↔ p ≠ 1 := by
+  exact blocks_distinct_iff_of_sqR p s hp (isUnit_iff_ne_zero.mpr hp.ne')
+    (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hs)
+
+end FieldForm
 
 end QOU.QBeta.C1Ramified

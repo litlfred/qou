@@ -6,6 +6,8 @@ import TwistedFrobeniusHopf.SweedlerJet
 import Mathlib.Algebra.MonoidAlgebra.Basic
 import Mathlib.Data.ZMod.Defs
 import Mathlib.RingTheory.Ideal.Maps
+import Mathlib.Tactic.Module
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Sweedler's algebra is the noncommutative jet of `k[ℤ/2]`
@@ -55,7 +57,7 @@ theorem g2_mul_g2 : g2 k * g2 k = 1 := by
 abbrev T2 : Type _ := KZ2 k ⊗[k] KZ2 k
 
 /-- The kernel of multiplication `A ⊗ A → A`. -/
-def omegaIdeal : Ideal (T2 k) :=
+noncomputable def omegaIdeal : Ideal (T2 k) :=
   RingHom.ker (Algebra.TensorProduct.lmul' k : T2 k →ₐ[k] KZ2 k)
 
 /-- Universal differentials `Ω¹ᵤ(k[ℤ/2])`. -/
@@ -106,12 +108,12 @@ instance : IsScalarTower k (KZ2 k)ᵐᵒᵖ (OmegaU k) where
 
 /-- The coefficient of `m` in an element of `k[ℤ/2]`. -/
 def coef (m : Z2) : KZ2 k →ₗ[k] k where
-  toFun x := x m
+  toFun x := x.coeff m
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
 @[simp] theorem coef_one_one : coef k 1 (1 : KZ2 k) = 1 :=
-  Finsupp.single_eq_same
+  MonoidAlgebra.coeff_one_one
 @[simp] theorem coef_g_one : coef k gZ (1 : KZ2 k) = 0 :=
   Finsupp.single_eq_of_ne gZ_ne_one
 @[simp] theorem coef_one_g : coef k 1 (g2 k) = 0 :=
@@ -121,7 +123,7 @@ def coef (m : Z2) : KZ2 k →ₗ[k] k where
 
 /-- Every element of `k[ℤ/2]` is `x₁ · 1 + x_g · g`. -/
 theorem kz2_decomp (x : KZ2 k) : x = coef k 1 x • (1 : KZ2 k) + coef k gZ x • g2 k := by
-  ext m
+  apply MonoidAlgebra.ext; ext m
   rcases z2_cases m with rfl | rfl
   · change coef k 1 x = coef k 1 (coef k 1 x • (1 : KZ2 k) + coef k gZ x • g2 k)
     rw [map_add, map_smul, map_smul, coef_one_one, coef_one_g, smul_eq_mul, smul_eq_mul,
@@ -272,5 +274,28 @@ noncomputable def jetEquiv : Sweedler k ≃ₐ[k] TrivSqZeroExt (KZ2 k) (OmegaU 
 isomorphism of `k`-algebras. -/
 theorem jetMap_bijective : Function.Bijective (jetMap k) :=
   ⟨jetMap_injective k, jetMap_surjective k⟩
+
+/-- **Every item of `prop:sweedler-noncommutative-jet`.** `OmegaU k` is the kernel of `A ⊗ A → A`, with `a · w · b = (a ⊗ b) w`, and
+`dg = 1 ⊗ g - g ⊗ 1`. Then `dg · g = -(g · dg)`, and there is one algebra map `H₄ → A ⋉ Ω¹ᵤ(A)` with `G ↦ (g, 0)` and `X ↦ (0, dg)`; it
+is an isomorphism. -/
+theorem sweedler_jet_every_item :
+    (∀ t : T2 k, (∃ w : OmegaU k, val k w = t) ↔ Algebra.TensorProduct.lmul' k t = (0 : KZ2 k)) ∧ Function.Injective (val k) ∧
+    (∀ (a b : KZ2 k) (w : OmegaU k), val k (a • MulOpposite.op b • w) = (a ⊗ₜ[k] b) * val k w) ∧
+    val k (dg k) = (1 : KZ2 k) ⊗ₜ[k] g2 k - g2 k ⊗ₜ[k] (1 : KZ2 k) ∧
+    MulOpposite.op (g2 k) • dg k = -(g2 k • dg k) ∧
+    ∃ e : Sweedler k ≃ₐ[k] TrivSqZeroExt (KZ2 k) (OmegaU k),
+      (e (G k) = TrivSqZeroExt.inl (g2 k) ∧ e (X k) = TrivSqZeroExt.inr (dg k)) ∧
+      ∀ f : Sweedler k →ₐ[k] TrivSqZeroExt (KZ2 k) (OmegaU k),
+        f (G k) = TrivSqZeroExt.inl (g2 k) → f (X k) = TrivSqZeroExt.inr (dg k) → f = e := by
+  have hG : jetEquiv k (G k) = TrivSqZeroExt.inl (g2 k) := toJet_G ..
+  have hX : jetEquiv k (X k) = TrivSqZeroExt.inr (dg k) := toJet_X ..
+  refine ⟨fun t => ⟨?_, fun h => ⟨(⟨t, h⟩ : omegaIdeal k), rfl⟩⟩, val_injective k, fun a b w => ?_, rfl, dg_anti k,
+    jetEquiv k, ⟨hG, hX⟩, fun f h1 h2 => AlgHom.ext fun s => ?_⟩
+  · rintro ⟨w, rfl⟩
+    exact (show omegaIdeal k from w).2
+  · rw [smul_left, smul_right, smul_smul, val_smulT, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]; rfl
+  · obtain ⟨a, b, c, d, rfl⟩ := exists_coords k s
+    change _ = jetEquiv k _
+    simp only [map_add, map_smul, map_mul, map_one, h1, h2, hG, hX]
 
 end QOU.LiftingDescent.Sweedler

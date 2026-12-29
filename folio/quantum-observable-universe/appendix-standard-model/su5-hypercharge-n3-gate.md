@@ -11,16 +11,15 @@ $$
   \qquad [r]_q = \frac{q^{r} - q^{-r}}{q - q^{-1}},
 $$
 
-whose $r = 2$ member is $z_2 = q^3/(q^2+1)$ — the canonical trace parameter the
-framework actually runs on — and whose $r = 5$ member is
+whose $r = 2$ member is the canonical trace parameter $z_2 = q^3/(q^2+1)$ and whose $r = 5$ member is
 $z_5 \approx 0.32275$ at the :refterm[aether]{#aether} anchor.  The Schur–Weyl row cap at level
 $r$ is $\ell(\lambda) \le r$, so each level fixes an admissible row count: the
 framework sits at $r = 2$, the rank-three axiom datum $W$ (the :refterm[colour fundamental]{#colour-fundamental}, read as the colour triple) would need $r = 3$, and
 $\mathrm{SU}(5)$ is $r = 5$.
 
 **These levels are alternatives, not stages.**  The framework carries a
-*single* Markov trace parameter — production computes one $z$, the canonical
-$z_2 = q^3/(q^2+1)$ — and the fibre-dimension result below fixes $z$ from the
+*single* Markov trace parameter, the canonical
+$z_2 = q^3/(q^2+1)$, and the fibre-dimension result below fixes $z$ from the
 fibre.  So one fibre occupies one level; there is no sense in which the
 framework passes *through* $r = 3$ and $r = 4$ on its way to $r = 5$, and
 nothing is cumulative.  Reaching a higher level means a *different* fibre, not
@@ -35,9 +34,8 @@ fit, exactly as the two-dimensional fibre carries $z_2$.
 That statement is a **conditional**, and its antecedent is not established.  No
 construction in this framework produces a fibre of quantum dimension $[5]_q$, or
 of $[3]_q$; the theorem says what would follow *if* one existed, and restating
-its hypothesis as though it held would be the error the framework's own
-discipline names — a conditional lemma proves the implication, never the
-premise.  What the corpus contains at $r = 5$ is a value of a rational
+its hypothesis as though it held would be an error: a conditional proves the
+implication, never the premise.  What the corpus contains at $r = 5$ is a value of a rational
 function, not an object.
 
 **What is missing is therefore not the object but a construction supplying a
@@ -57,14 +55,12 @@ presupposes it.
 
 **What the grand-unified organisation contributes anyway**
 
-One observation survives independently of whether any other level is ever
-reached, and
-it re-scopes the framework's open list.
+One observation holds whether or not any other level is ever reached.
 
 In the Georgi–Glashow organisation one generation and its antiparticles occupy
 the exterior algebra $\Lambda \mathbb{C}^5$, with the five basis vectors labelled
 $u, d, r, g, b$ \cite{baez-huerta2010}, so that
-$\mathbb{C}^5 \cong \mathbb{C}^2 \oplus \mathbb{C}^3$ — isospin and colour.
+$\mathbb{C}^5 \cong \mathbb{C}^2 \oplus \mathbb{C}^3$, isospin and colour.
 There, **hypercharge is not an additional datum; it is forced.**  The elements of
 $\mathrm{SU}(5)$ commuting with all of $\mathrm{SU}(2) \times \mathrm{SU}(3)$
 are scalar on each block, $\mathrm{diag}(\alpha,\alpha,\beta,\beta,\beta)$, and
@@ -74,7 +70,7 @@ $\mathrm{diag}(\alpha^{3},\alpha^{3},\alpha^{-2},\alpha^{-2},\alpha^{-2})$.  The
 grading of $\Lambda\mathbb{C}^5$ then fixes every hypercharge in the generation.
 
 The framework records the missing hypercharge and the missing three-dimensional
-fundamental as two separate gaps — the first asking for a second crossing
+fundamental as two separate gaps: the first asking for a second crossing
 invariant independent of the writhe, the second for a three-dimensional object.
 Read through the $2 \oplus 3$ block structure they are **one** gap: supply the
 colour triple and the determinant condition delivers $\mathrm{U}(1)_Y$ with
@@ -84,7 +80,7 @@ second invariant may be the wrong shape of question.
 
 **What this does not establish.**  That the level-$5$ fibre's five dimensions
 would split as $2 \oplus 3$ in the Standard-Model way is **not** shown here and
-is not a consequence of the tower — the tower fixes a row cap and a trace
+is not a consequence of the tower; the tower fixes a row cap and a trace
 parameter, not a flavour–colour decomposition.  Treating the two fives as the
 same five is the open question, not a result.  Georgi–Glashow $\mathrm{SU}(5)$
 is in any case excluded by experiment on its proton-decay rate

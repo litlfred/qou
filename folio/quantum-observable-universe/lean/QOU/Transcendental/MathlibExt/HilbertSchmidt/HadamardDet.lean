@@ -44,7 +44,7 @@ theorem norm_det_le_prod_norm (e : OrthonormalBasis ι 𝕜 E) (v : ι → E) :
   have hprod : ∏ i, ‖v i‖ = ∏ k, ‖w k‖ :=
     (Fintype.prod_equiv σ _ _ fun i => by simp [w]).trans rfl
   rw [hre, hprod]
-  haveI : FiniteDimensional 𝕜 E := FiniteDimensional.of_fintype_basis e'.toBasis
+  haveI : FiniteDimensional 𝕜 E := Module.Finite.of_basis e'.toBasis
   have h : Module.finrank 𝕜 E = Fintype.card (Fin (Fintype.card ι)) :=
     Module.finrank_eq_card_basis e'.toBasis
   set g := InnerProductSpace.gramSchmidtOrthonormalBasis h w
@@ -53,7 +53,7 @@ theorem norm_det_le_prod_norm (e : OrthonormalBasis ι 𝕜 E) (v : ι → E) :
     simp [OrthonormalBasis.coe_toBasis]
   rw [hsplit, norm_mul, OrthonormalBasis.det_to_matrix_orthonormalBasis, one_mul,
     InnerProductSpace.gramSchmidtOrthonormalBasis_det, norm_prod]
-  refine Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun k _ => ?_
+  refine Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun k _ => ?_
   calc ‖⟪g k, w k⟫_𝕜‖ ≤ ‖g k‖ * ‖w k‖ := norm_inner_le_norm _ _
     _ = ‖w k‖ := by rw [g.orthonormal.1 k, one_mul]
 

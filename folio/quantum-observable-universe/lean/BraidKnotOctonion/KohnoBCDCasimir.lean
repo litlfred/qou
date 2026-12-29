@@ -224,7 +224,7 @@ theorem contr2_casimirOp (h2 : IsUnit (2 : K)) {r : ℕ} (X Y : Fin r → Module
     contr2 φ (casimirOp X Y (v ⊗ₜ u)) = Ring.inverse (2 : K) • (φ v • u - B v u • (toDualE B hB).symm φ) := by
   have h := congrArg (fun T : Module.End K W => T v)
     (sum_trace_smul_eq_skewProj B hB hsym h2 X Y hY hspan hdual (φ.smulRight u))
-  simp only [LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smul_apply, trace_mul_smulRight,
+  simp only [FunLike.coe_sum, Finset.sum_apply, LinearMap.smul_apply, trace_mul_smulRight,
     LinearMap.sub_apply, LinearMap.smulRight_apply] at h
   rw [adj_smulRight] at h
   rw [← h]

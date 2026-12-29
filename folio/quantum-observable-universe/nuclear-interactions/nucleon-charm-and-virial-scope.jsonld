@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-nucleon-charm-and-virial-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:nucleon-charm-and-virial-scope",
+  "kind": "remark",
+  "title": "No charm in the nucleon and no zero of the two-body term",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-colour-averaged-crossing-is-charge-symmetric"
+  ],
+  "tags": [
+    "nuclear",
+    "charge-conjugation",
+    "virial-expansion",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.ColourVsCharmBoyleResonanceExceptionalVertexAndQDilog.boyle_virial_and_cyclotomic_resonance_diagnostic",
+  "text": "nucleon-charm-and-virial-scope.md",
+  "provenance": "authored"
+}

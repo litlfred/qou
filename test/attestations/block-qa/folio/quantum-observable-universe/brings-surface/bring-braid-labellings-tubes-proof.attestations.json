@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/bring-braid-labellings-tubes-proof",
+    "path": "folio/quantum-observable-universe/brings-surface/bring-braid-labellings-tubes-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a4392ceefb03",
+          "ts": "30ae60392fd4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18617",
+          "version": "v1"
+        },
+        "reviewed_tree": "a5406dfb5473e072d79750e8f24592f193c664fb",
+        "evidence": "BringBraidLabellings.exists_nonabelian, exists_nontrivial, ker_eq; EquivariantTubeHom.exists_equivariant; BraidTubes.tubes_injective",
+        "notes": "Proof written from the Lean file step by step: tubes and their independence (Step 1), equivariance of unique lifts (Step 2), five tubes (Step 3), ten tubes and the torus orbifold (Step 4), signs (Step 5), the two loops (Step 6), independence of the map (last step)"
+      }
+    ]
+  }
+}

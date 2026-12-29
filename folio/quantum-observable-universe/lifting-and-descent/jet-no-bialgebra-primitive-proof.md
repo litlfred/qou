@@ -16,4 +16,4 @@ $$
 $$
 and $I^2$ is spanned by such products. For $S = k[X]$ and $D = d/dX$, $f_D(X \otimes 1 - 1 \otimes X) = X \cdot 0 - 1 \cdot 1 = -1$, which is nonzero because $k$ is nontrivial, so the element is not in $I^2$.
 
-*Part 4.* A field of characteristic zero is reduced, $2$ is a non-zero-divisor in it, and every vector space is projective. If such a $\Delta$ existed, part 2 with $x = X$ would put $X \otimes 1 - 1 \otimes X$ in $I^2$, contradicting part 3.
+*Part 4.* Suppose such a $\Delta$ exists and put $e = [X \otimes 1 - 1 \otimes X]$. As in part 2, $e$ is primitive for $\Delta$ and $e^2 = 0$, so as in part 1, $2\,(e \otimes e) = 0$. By part 3, $f_D$ with $D = d/dX$ defines a $k$-linear map on $J^1(k[X])$. Let $\psi$ be this map followed by the constant coefficient $k[X] \to k$; then $\psi(e) = -1$. Applying $\psi \otimes \psi$ to $2\,(e \otimes e) = 0$ gives $2 = 0$ in $k$. Here $k$ need not be reduced, and $2$ may be a zero divisor, because $\psi(e)$ is a unit.

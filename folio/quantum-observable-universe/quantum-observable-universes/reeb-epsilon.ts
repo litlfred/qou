@@ -5,7 +5,7 @@ export default definition({
   defines: ["reeb-epsilon"],
   title: "The Reeb infinitesimal $\\varepsilon$",
   lean: {
-    ref: "qou:QOU.BringsSurface.ReebEpsilon",
+    ref: "qou:QOU.AlgebraicSubstrate.ReebEpsilon",
     validation: "leanok",
   },
   uses: [

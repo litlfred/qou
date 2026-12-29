@@ -26,7 +26,7 @@
     "branch-data",
     "saddle"
   ],
-  "leanRef": "qou:FiveTwo.branch_data_reflection_sum",
+  "leanRef": "qou:QOU.QBeta.FiveTwoComplexPentagon.branch_data_and_reflection_sum",
   "text": "five-two-branch-data-reflection-sum.md",
   "provenance": "authored"
 }

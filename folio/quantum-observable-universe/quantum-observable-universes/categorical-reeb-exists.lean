@@ -193,4 +193,35 @@ theorem categorical_reeb_exists
      proj_V_idem := wd.proj_V_idem
      kernel_horizontal := by simp }, rfl, HEq.rfl⟩
 
+/-- **Carrier of `conj:categorical-reeb-exists`** (§3b-cond item 1).
+
+    `categorical_reeb_exists` above is proved, but only because the zero
+    Reeb data satisfies it.  This class records the part that is open: the
+    Reeb data on `A` exists **with a nonzero canonical form**, `θ_A ≠ 0`.
+    By `normalisation` (`ξ ≫ θ_A = θ_A`) that rules out `ξ = 0`, which is
+    exactly the zero witness.
+
+    It is still weaker than the intended statement, that `ξ` is the
+    infinitesimal generator of the torus `mt`.  That statement needs Lie
+    infrastructure Mathlib does not have (bean `qou-n2un`).  No instance;
+    an open input. -/
+class CategoricalReebExists
+    {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
+    (_mt : MaximalTorus C) (wd : WeightDecomposition C) (A : C) : Prop where
+  exists_nondegenerate :
+    ∃ reeb : CategoricalReeb C, reeb.A = A ∧
+      reeb.forms = wd.forms ∧ HEq reeb.proj_V wd.proj_V ∧
+      reeb.theta ≠ 0
+
+/-- Under the carrier, the Reeb derivation is nonzero: `θ_A = ξ ≫ θ_A`, so
+    `ξ = 0` would force `θ_A = 0`. -/
+theorem CategoricalReebExists.xi_ne_zero
+    {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
+    {mt : MaximalTorus C} {wd : WeightDecomposition C} {A : C}
+    [h : CategoricalReebExists mt wd A] :
+    ∃ reeb : CategoricalReeb C, reeb.A = A ∧ reeb.xi ≠ 0 := by
+  obtain ⟨reeb, hA, -, -, hθ⟩ := h.exists_nondegenerate
+  refine ⟨reeb, hA, fun hξ => hθ ?_⟩
+  rw [← reeb.normalisation, hξ, Limits.zero_comp]
+
 end QOU

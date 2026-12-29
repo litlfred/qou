@@ -13,9 +13,9 @@ This identification, granted stationarity, provides the master formula for compu
 - **Corollary (g_A as an instance).** The axial coupling $g_A = \langle \sigma_A\rangle_{\mathfrak{p}} / \langle \sigma_V\rangle_{\mathfrak{p}}$ of the proton bound state is the ratio of two instances of the master formula at the LP-active set $A^*(\mathcal{B}_3)$.
 - **Corollary (raw conjugation traces are zero-information).** The pattern $\mathrm{tr}_M(\beta \cdot X \cdot \beta^{-1})$ is cyclically equal to $\mathrm{tr}_M(X)$ and independent of $\beta$. The conjugation pattern must be replaced with the master formula.
 
-**Evaluation Protocol**
+**Evaluation**
 
-The rigorous evaluation of the master formula requires:
+Evaluating the master formula takes four steps:
 
 1. **$G$, $G^{-1}$**: Evaluate the Frobenius Gram matrix and its inverse on the NF basis, restricted to the surviving two-row blocks (at $z = q^3/(q^2+1)$, $G$ is singular on all of $H_n$ with $\det G = 0$, so the inverse exists only on $H_n/\mathrm{rad} \cong \mathrm{TL}_n$).
 2. **Active set and shadow prices**: Solve the operator-selection linear program to obtain $A^*$ and $u_i^* = y_i^*$.

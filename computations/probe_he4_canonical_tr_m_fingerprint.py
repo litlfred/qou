@@ -114,7 +114,9 @@ set_compute_dps(85)
 # (they coincided at 91.130 while every block was positive).
 CITED_TOP5_ABS_PCT = mp.mpf("233.814")     # sum of |c_lambda|
 CITED_TOP5_SIGNED_PCT = mp.mpf("88.715")   # sum of the table rows
-CITED_TR_M = mp.mpf("0.011237417659767421564199549374410607269662696081262")
+# The cited 4He atom trace, read from the witness that computed it (witness-value copy audit).
+import json as _json  # noqa: E402
+CITED_TR_M = mp.mpf(next(r["tr_M_atom"] for r in _json.loads((HERE / "binding-factor-f-decomposition.witness.json").read_text(encoding="utf-8"))["data"]["rows"] if r["atom"] == "4He"))
 
 
 def main() -> int:

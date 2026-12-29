@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-nucleon-split-one-or-two-scales",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:nucleon-split-one-or-two-scales",
+  "kind": "proposition",
+  "title": "With one energy scale the ratio of the flavour and the electromagnetic part of the split is fixed; with a separate length it is not",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-nucleon-charge-sums-sector"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-nucleon-split-one-or-two-scales"
+  ],
+  "tags": [
+    "mass-split",
+    "energy-scale",
+    "coulomb"
+  ],
+  "leanRef": "qou:QOU.Nuclear.NucleonSplitTwoScale.ratio_sq_two_scale",
+  "text": "nucleon-split-one-or-two-scales.md",
+  "provenance": "authored"
+}

@@ -572,6 +572,20 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "evidence": "Partial. lean.ref toffoli_all_eight_orderings_cone_pos_of_one_lt proves the eight-ordering cone positivity for every q > 1 over an ordered field, which the narrative now gives as the same 48 positive-coefficient expansions in u = q - 1; the same file proves the radical vector (gramConvDCleared_mul_antisymVec_eq_zero) and the antisymmetry-defect identity. Not in Lean: the amplitude sign analysis of item 1, the eigenvalues and kappa_quot of item 3, the all-proton threshold q_c, and the degree-2 and curve identities of item 4.",
         "notes": "Partial. lean.ref toffoli_all_eight_orderings_cone_pos_of_one_lt proves the eight-ordering cone positivity for every q > 1 over an ordered field, which the narrative now gives as the same 48 positive-coefficient expansions in u = q - 1; the same file proves the radical vector (gramConvDCleared_mul_antisymVec_eq_zero) and the antisymmetry-defect identity. Not in Lean: the amplitude sign analysis of item 1, the eigenvalues and kappa_quot of item 3, the all-proton threshold q_c, and the degree-2 and curve identities of item 4."
+      },
+      {
+        "field_hash": {
+          "md": "b53181209ec6",
+          "ts": "d5700c0d245d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R14-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "e8e1581d2a9c5918583e61ca13407466f50f6626",
+        "evidence": "New 'Gram matrix from the trace' paragraph matches OcneanuTraceThreeStrand.lean: leftS0/leftS1 tables (mul_nf_s0, mul_nf_s1 with braid relation), trace values tr(1)=1, tr(σ_i)=z, tr(σ0σ1)=z^2 (normalizedOcneanuTrace_three_values from Markov/tower), cyclicity for σ1σ0 and σ0σ1σ0 = ħz^2+z (trace_nf); G_34 = ħ^2z^2+2ħz+1 checked by hand. Part 5 explains heckeStarGram_eq / gramMatrixZH_swap34 (entrywise rfl) / heckeStarGram_mul_eq and reduces positivity to Part 4. Explanatory, not a copy. 0-based indices here are consistent with the fixed statement."
       }
     ]
   }

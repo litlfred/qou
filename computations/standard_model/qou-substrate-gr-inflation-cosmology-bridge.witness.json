@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T15:43:07.067360+00:00",
-  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "computedAt": "2026-12-27T14:11:14.565031+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "sympy_all_six_stage_t2_polynomial_defects_zero",
@@ -102,11 +102,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 11,
   "computation": "qou-substrate-gr-inflation-cosmology-bridge",
   "scriptFile": "qou_substrate_gr_inflation_cosmology_bridge_probe.py",
   "scriptHash": "665c20095ddc",
-  "scriptCommitSha": "23f154998aa948c258e1752f3d09c159804e43d0",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
   "precisionMetadata": {
     "compute_dps": 110,
     "output_dps": 60,
@@ -115,7 +115,8 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -158,7 +159,7 @@
       "c_BM_q0": "0.1553629250088103818942849218992131168997210769734985300532069037916505854405542226604",
       "ratio_BM_over_HS_q0": "6.90813569036921613959261381905600655643378960207929923709311622414534926952171040617",
       "n28_l2_HS_minus_BM_q0": "0.05079123872166346744540217316243590517094099026371094795638609385914546307237847101045",
-      "dm_np_pathway_A1_MeV": "1.293367883316851718414418818108837517487136605883281641150739731230604046979426567957"
+      "dm_np_pathway_A1_MeV": "1.293367883795872363179643112620248136714914189330672229925259983272380864286837750337"
     },
     "pillar1_gr_pulsar_pk_85dps": {
       "hulse_taylor_psr_b1913p16": {
@@ -289,10 +290,10 @@
         "dual_mpmath_flint_max_rel_diff": "1.99591867500382065e-110"
       },
       "bbn_qou_A1_boltzmann_at_0p8MeV": {
-        "r_n_over_p": "0.1985508869762182840632992959873692578437554919131524935386032131527055823581658668916",
-        "Y_p_exact": "0.3313182429444198346039433340637980948553035840262810898900347810796156941351774219589",
-        "identity_max_resid": "1.663265562503183875e-111",
-        "dual_mpmath_flint_max_rel_diff": "1.7801176182822130881e-110"
+        "r_n_over_p": "0.1985508868573308167263236936178754293180931246940758745433358976428141965895282559857",
+        "Y_p_exact": "0.3313182427788988291438163073589221483742774599633314167533711609297598224477342811525",
+        "identity_max_resid": "4.1581639062579596874e-112",
+        "dual_mpmath_flint_max_rel_diff": "1.78011761934810445e-110"
       }
     },
     "honest_external_boundaries": {

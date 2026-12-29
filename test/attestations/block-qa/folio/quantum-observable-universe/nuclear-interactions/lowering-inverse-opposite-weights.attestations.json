@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/lowering-inverse-opposite-weights",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/lowering-inverse-opposite-weights"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5fad613c730d",
+          "ts": "d0891e95e153",
+          "lean": "143f520d9c61",
+          "lean_statement": "102fa2c941f4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "9e8e50e31ac6e1bb31e4f0832b1c9f603ce6a71f",
+        "evidence": "An independent review agent compared the statement and the written proof with the Lean theorem and its supporting lemmas on 2026-12-26 and found the statement, the hypotheses and the formulas correct. It found that the proof used the commutator relation on n strands without saying why it holds; a reference to the preceding proof was added. The Lean reference is the left inverse; the right inverse is the separate theorem F_Phi. The edited passages were not reviewed a second time."
+      }
+    ]
+  }
+}

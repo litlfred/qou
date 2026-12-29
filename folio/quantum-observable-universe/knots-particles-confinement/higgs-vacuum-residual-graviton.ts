@@ -6,7 +6,7 @@ export default remark({
   title: "Graviton candidate 3: the symmetric square of the Higgs-vacuum residual",
   uses: [
     "prop:higgs-vacuum-residual-idempotent",
-    "conj:mass-endomorphism",
+    "def:mass-identity",
     "conj:g-action-on-aether",
     "def:higgs-bidoublet-vacuum",
   ],

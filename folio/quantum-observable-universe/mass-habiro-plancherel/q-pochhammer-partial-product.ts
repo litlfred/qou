@@ -8,7 +8,7 @@ export default definition({
     ref: "qou:QOU.QPochhammer.partialProduct",
     validation: "not_checked",
   },
-  uses: ["conj:quantum-dilogarithm-stratified", "conj:quantum-dilogarithm", "def:hecke-normal-form"],
+  uses: ["def:quantum-dilogarithm-disambiguation", "def:hecke-normal-form"],
   cites: ["faddeev1994", "kashaev1997"],
   tags: [
     "q-pochhammer",
