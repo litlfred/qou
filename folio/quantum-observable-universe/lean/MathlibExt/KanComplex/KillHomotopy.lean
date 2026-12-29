@@ -69,17 +69,17 @@ variable {G X Y W : SSet.{u}} (g : X ⟶ Y) (p : W ⟶ Y)
 /-- The pullback of `p` along `g`. -/
 def pull : SSet.{u} where
   obj Δ := {z : X.obj Δ × W.obj Δ // g.app Δ z.1 = p.app Δ z.2}
-  map f z := ⟨(X.map f z.1.1, W.map f z.1.2), by
-    rw [show g.app _ (X.map f z.1.1) = Y.map f (g.app _ z.1.1) from congrFun (g.naturality f) _, z.2]
-    exact (congrFun (p.naturality f) _).symm⟩
-  map_id Δ := funext fun z => Subtype.ext
-    (Prod.ext (congrFun (X.map_id Δ) z.1.1) (congrFun (W.map_id Δ) z.1.2))
-  map_comp f f' := funext fun z => Subtype.ext
-    (Prod.ext (congrFun (X.map_comp f f') z.1.1) (congrFun (W.map_comp f f') z.1.2))
+  map f := TypeCat.ofHom fun z => ⟨(X.map f z.1.1, W.map f z.1.2), by
+    rw [show g.app _ (X.map f z.1.1) = Y.map f (g.app _ z.1.1) from ConcreteCategory.congr_hom (g.naturality f) _, z.2]
+    exact (ConcreteCategory.congr_hom (p.naturality f) _).symm⟩
+  map_id Δ := ConcreteCategory.hom_ext _ _ fun z => Subtype.ext
+    (Prod.ext (ConcreteCategory.congr_hom (X.map_id Δ) z.1.1) (ConcreteCategory.congr_hom (W.map_id Δ) z.1.2))
+  map_comp f f' := ConcreteCategory.hom_ext _ _ fun z => Subtype.ext
+    (Prod.ext (ConcreteCategory.congr_hom (X.map_comp f f') z.1.1) (ConcreteCategory.congr_hom (W.map_comp f f') z.1.2))
 
 /-- The projection of the pullback to the base. -/
 def pullFst : pull g p ⟶ X where
-  app _ z := z.1.1
+  app _ := TypeCat.ofHom fun z => z.1.1
 
 variable [∀ Δ, Group (G.obj Δ)] [∀ Δ, MulAction (G.obj Δ) (W.obj Δ)] {p} (hp : IsPrincipal G p)
 
@@ -133,20 +133,20 @@ theorem prod_simplexClass (w : X _⦋n + 3⦌) :
 
 /-- **The classifying map of the lowest homotopy group.** -/
 def classifying : X ⟶ EM (KanPi x (n + 1)) (n + 2) where
-  app Δ z := ⟨fun t => simplexClass x n (X.map t.op z), fun s => by
+  app Δ := TypeCat.ofHom fun z => ⟨fun t => simplexClass x n (X.map t.op z), fun s => by
     refine Eq.trans ?_ (prod_simplexClass x n (X.map s.op z))
     refine prod_congr rfl fun i _ => congrArg (simplexClass x n · ^ _) ?_
-    exact congrFun (X.map_comp s.op (SimplexCategory.δ i).op) z⟩
-  naturality Δ Δ' f := funext fun z => Subtype.ext (funext fun t =>
-    congrArg (simplexClass x n) (congrFun (X.map_comp f t.op) z).symm)
+    exact ConcreteCategory.congr_hom (X.map_comp s.op (SimplexCategory.δ i).op) z⟩
+  naturality Δ Δ' f := ConcreteCategory.hom_ext _ _ fun z => Subtype.ext (funext fun t =>
+    congrArg (simplexClass x n) (ConcreteCategory.congr_hom (X.map_comp f t.op) z).symm)
 
 /-- The pullback of the path fibration along the classifying map. -/
-def killed : SSet.{u} := pull (classifying x n) (EM.coboundary (KanPi x (n + 1)) (n + 1))
+noncomputable def killed : SSet.{u} := pull (classifying x n) (EM.coboundary (KanPi x (n + 1)) (n + 1))
 
 namespace killed
 
 /-- The projection. -/
-def proj : killed x n ⟶ X := pullFst _ _
+noncomputable def proj : killed x n ⟶ X := pullFst _ _
 
 noncomputable instance (Δ : SimplexCategoryᵒᵖ) :
     MulAction ((EM (KanPi x (n + 1)) (n + 1)).obj Δ) ((killed x n).obj Δ) :=
@@ -192,7 +192,8 @@ theorem class_fst (z : (killed x n) _⦋n + 2⦌) : simplexClass x n z.1.1 =
     ∏ i : Fin (n + 3), z.1.2 (SimplexCategory.δ i) ^ ((-1 : ℤ) ^ (i : ℕ)) := by
   have h : _ = cod z.1.2 (𝟙 _) := congrFun (congrArg Subtype.val z.2) (𝟙 _)
   refine Eq.trans ?_ (h.trans (prod_congr rfl fun i _ => ?_))
-  · exact congrArg (simplexClass x n) (congrFun (X.map_id _) z.1.1).symm
+  · exact congrArg (simplexClass x n)
+      (by rw [op_id, X.map_id]; rfl : z.1.1 = X.map (𝟙 ⦋n + 2⦌).op z.1.1)
   · exact congrArg (z.1.2 · ^ _) (Category.comp_id _)
 
 /-- The homotopy group that is killed goes to zero in `X`. -/

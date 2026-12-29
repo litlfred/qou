@@ -23,9 +23,9 @@ variable {ι : Type*} [Fintype ι]
 theorem integral_tiltEval [DecidableEq ι] (l : ι → ℝ) (x : ι → ℤ)
     (p : AddMonoidAlgebra ℂ (ι → ℤ)) :
     ∫ θ in zone ι, tiltEval l θ p * Complex.exp (-((dot x l : ℝ) + (dot x θ : ℝ) * Complex.I)) =
-      (2 * π : ℂ) ^ Fintype.card ι * p x := by
+      (2 * π : ℂ) ^ Fintype.card ι * p.coeff x := by
   have e (θ : ι → ℝ) : tiltEval l θ p * Complex.exp (-((dot x l : ℝ) + (dot x θ : ℝ) * Complex.I)) =
-      ∑ y ∈ p.support, p y * Complex.exp ((dot (y - x) l : ℝ)) *
+      ∑ y ∈ p.coeff.support, p.coeff y * Complex.exp ((dot (y - x) l : ℝ)) *
         Complex.exp ((dot (y - x) θ : ℝ) * Complex.I) := by
     rw [tiltEval_apply, Finset.sum_mul]
     refine Finset.sum_congr rfl fun y _ => ?_

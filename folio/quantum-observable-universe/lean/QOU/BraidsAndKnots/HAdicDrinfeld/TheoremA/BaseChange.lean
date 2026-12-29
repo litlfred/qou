@@ -33,7 +33,7 @@ variable {ρ} {B B' C C' : Type*} [Ring B] [Algebra k B] [Ring B'] [Algebra k' B
 
 instance : FunLike (SemiAlgHom ρ B B') B B' where
   coe f := f.toFun
-  coe_injective' f g h := by
+  coe_injective f g h := by
     cases f; cases g; congr; exact RingHom.ext (congrFun h)
 
 instance : RingHomClass (SemiAlgHom ρ B B') B B' where
@@ -76,7 +76,8 @@ noncomputable def SemiAlgHom.tensor (f : SemiAlgHom ρ B B') (g : SemiAlgHom ρ 
         (Commute.one_right _).tmul (Commute.one_left _)).toRingHom with
     map_algebraMap' := fun r => by
       change Algebra.TensorProduct.lift F G _ (algebraMap k B r ⊗ₜ[k] (1 : C)) = _
-      rw [Algebra.TensorProduct.lift_tmul, map_one, mul_one]
+      refine (Algebra.TensorProduct.lift_tmul _ _ _ _ _).trans ?_
+      rw [map_one, mul_one]
       change f (algebraMap k B r) ⊗ₜ[k'] (1 : C') = _
       rw [f.map_algebraMap]; rfl }
 
@@ -126,6 +127,8 @@ end Semi
 
 section Envelope
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 variable {k k' : Type*} [CommRing k] [CommRing k'] (ρ : k →+* k')
   (L L' : Type*) [LieRing L] [LieAlgebra k L] [LieRing L'] [LieAlgebra k' L']
 
@@ -146,9 +149,9 @@ noncomputable def envMap : SemiAlgHom ρ U U' :=
   letI : Algebra k U' := Algebra.compHom U' ρ
   { (UniversalEnvelopingAlgebra.lift k
       ({ toFun := fun x => ιU' (φ.toFun x)
-         map_add' := fun x y => by rw [φ.map_add', LieHom.map_add]
+         map_add' := fun x y => by rw [φ.map_add', map_add]
          map_smul' := fun r x => by
-          rw [φ.map_smul', LieHom.map_smul]; rfl
+          rw [φ.map_smul', map_smul]; rfl
          map_lie' := fun {x y} => by rw [φ.map_lie', LieHom.map_lie] } : L →ₗ⁅k⁆ U')).toRingHom with
     map_algebraMap' := fun r => AlgHom.commutes _ r }
 
@@ -264,8 +267,8 @@ theorem envMap3_cof2 (X : U ⊗[k] U) :
   induction X using TensorProduct.induction_on with
   | zero => rw [map_zero (cof2 (comul k L)), envMap3_zero, envMap2_zero, map_zero (cof2 (comul k' L'))]
   | tmul a b =>
-    have h : ∀ T : U ⊗[k] U, envMap3 φ ((Algebra.TensorProduct.assoc k k U U U).symm (a ⊗ₜ[k] T)) =
-        (Algebra.TensorProduct.assoc k' k' U' U' U').symm (envMap φ a ⊗ₜ[k'] envMap2 φ T) := by
+    have h : ∀ T : U ⊗[k] U, envMap3 φ ((Algebra.TensorProduct.assoc k k k U U U).symm (a ⊗ₜ[k] T)) =
+        (Algebra.TensorProduct.assoc k' k' k' U' U' U').symm (envMap φ a ⊗ₜ[k'] envMap2 φ T) := by
       intro T
       induction T using TensorProduct.induction_on with
       | zero => rw [TensorProduct.tmul_zero, map_zero, envMap3_zero, envMap2_zero,
@@ -273,9 +276,9 @@ theorem envMap3_cof2 (X : U ⊗[k] U) :
       | tmul u v => rw [Algebra.TensorProduct.assoc_symm_tmul, envMap3_tmul', envMap2_tmul,
           envMap2_tmul, Algebra.TensorProduct.assoc_symm_tmul]
       | add u v hu hv => rw [TensorProduct.tmul_add,
-          map_add (Algebra.TensorProduct.assoc k k U U U).symm, envMap3_add, hu, hv, envMap2_add,
-          TensorProduct.tmul_add, map_add (Algebra.TensorProduct.assoc k' k' U' U' U').symm]
-    change envMap3 φ ((Algebra.TensorProduct.assoc k k U U U).symm (a ⊗ₜ[k] comul k L b)) =
+          map_add (Algebra.TensorProduct.assoc k k k U U U).symm, envMap3_add, hu, hv, envMap2_add,
+          TensorProduct.tmul_add, map_add (Algebra.TensorProduct.assoc k' k' k' U' U' U').symm]
+    change envMap3 φ ((Algebra.TensorProduct.assoc k k k U U U).symm (a ⊗ₜ[k] comul k L b)) =
       cof2 (comul k' L') (envMap2 φ (a ⊗ₜ[k] b))
     rw [h, envMap_comul, envMap2_tmul]; rfl
   | add x y hx hy =>

@@ -28,7 +28,8 @@ lemma PolygonalLink.eq_single (L : PolygonalLink ℝ E) (hk : L.k = 1) :
   | mk k comp s d =>
     simp only at hk
     subst hk
-    simp only [PolygonalLink.single, PolygonalLink.mk.injEq, heq_eq_eq, true_and]
+    simp only [PolygonalLink.single]
+    congr 1
     funext i
     rw [Subsingleton.elim i (Fin.cast rfl 0)]
 end general

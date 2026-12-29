@@ -26,7 +26,7 @@ namespace SSet
 
 /-- The map to the point. -/
 def toPoint (K : SSet.{u}) : K ⟶ Δ[0] where
-  app m _ := stdSimplex.const 0 0 m
+  app m := TypeCat.ofHom fun _ => stdSimplex.const 0 0 m
 
 variable {k : Type u} [Ring k] {F' K' F K : SSet.{u}} {m n l : ℕ}
 
@@ -54,7 +54,7 @@ theorem map_epi_notMem {n : ℕ} (τ : ⦋n⦌ ⟶ ⦋m⦌) [Epi τ] (a : F _⦋
   intro e
   have := isSplitEpi_of_epi τ
   refine h.disjoint (F.map (section_ τ).op a) ?_
-  rw [FunctorToTypes.naturality, e, ← FunctorToTypes.map_comp_apply, ← op_comp, IsSplitEpi.id]
+  rw [NatTrans.naturality_apply, e, ← Functor.map_comp_apply, ← op_comp, IsSplitEpi.id]
   simp
 
 include h' h w hq in
@@ -62,13 +62,13 @@ theorem relIso_chains :
     RelIso ((chains k).map f') ((chains k).map f) ((chains k).map p) ((chains k).map q)
       (by rw [← Functor.map_comp, w, Functor.map_comp]) := by
   have im {n : ℕ} (τ : ⦋n⦌ ⟶ ⦋m⦌) : q.app _ (K'.map τ.op y') = K.map τ.op y := by
-    rw [FunctorToTypes.naturality, hq]
+    rw [NatTrans.naturality_apply, hq]
   have pre (n : ℕ) (x : K' _⦋n⦌) (b) (hb : q.app _ x = f.app _ b) : ∃ a, f'.app _ a = x := by
     rcases h'.cover n x with ha | ⟨τ, _, rfl⟩
     · exact ha
     · exact absurd (hb.symm.trans (im τ)) (h.map_epi_notMem τ b)
   have sq (n : ℕ) (a : F' _⦋n⦌) : q.app _ (f'.app _ a) = f.app _ (p.app _ a) :=
-    congrFun (congrArg (fun g => NatTrans.app g (op ⦋n⦌)) w) a
+    ConcreteCategory.congr_hom (congrArg (fun g => NatTrans.app g (op ⦋n⦌)) w) a
   refine relIso_of_bijective f' f p q w h'.app_injective h.app_injective (fun n x => ?_)
     (fun n x x' e => ?_) pre
   · rcases h.cover n x with ha | ⟨τ, _, rfl⟩
@@ -86,7 +86,7 @@ end IsAttach
 
 /-- The contraction of the standard simplex to its first vertex. -/
 def stdSimplexHomotopy (m : ℕ) : (Δ[m] : SSet.{u}) ⊗ Δ[1] ⟶ Δ[m] where
-  app n x := stdSimplex.objMk
+  app n := TypeCat.ofHom fun x => stdSimplex.objMk
     ⟨fun i => if stdSimplex.asOrderHom x.2 i = 0 then 0 else stdSimplex.asOrderHom x.1 i,
       fun a b hab => by
         have h₁ := (stdSimplex.asOrderHom x.1).monotone hab
@@ -118,17 +118,20 @@ theorem quasiIso_toPoint (m : ℕ) (f : (Δ[m] : SSet.{u}) ⟶ Δ[0]) : QuasiIso
   rw [quasiIsoAt_iff_isIso_homologyMap]
   let g : (Δ[0] : SSet.{u}) ⟶ Δ[m] := yonedaEquiv.symm (stdSimplex.const m 0 _)
   have e₀ : cylinderEnd (Δ[m] : SSet.{u}) 0 ≫ stdSimplexHomotopy m = f ≫ g := by
-    refine NatTrans.ext (funext fun n => funext fun x => ?_)
+    refine NatTrans.ext (funext fun n => ?_)
+    ext x
     refine stdSimplex.ext (d := n.unop.len) _ _ fun i => ?_
     rfl
   have e₁ : cylinderEnd (Δ[m] : SSet.{u}) 1 ≫ stdSimplexHomotopy m = 𝟙 _ := by
-    refine NatTrans.ext (funext fun n => funext fun x => ?_)
+    refine NatTrans.ext (funext fun n => ?_)
+    ext x
     refine stdSimplex.ext (d := n.unop.len) _ _ fun i => ?_
     rfl
   have H := homologyMap_eq_of_homotopy (k := k) (stdSimplexHomotopy m) i
   rw [e₀, e₁] at H
   have e₂ : g ≫ f = 𝟙 _ := by
-    refine NatTrans.ext (funext fun n => funext fun x => ?_)
+    refine NatTrans.ext (funext fun n => ?_)
+    ext x
     obtain ⟨a⟩ := uniquePoint.{u} n.unop.len
     exact a.instSubsingleton.elim _ _
   refine ⟨HomologicalComplex.homologyMap ((chains k).map g) i, ?_, ?_⟩
@@ -172,14 +175,14 @@ theorem IsAttach.exists_app_boundary {F : SSet.{u}} {f : F ⟶ K} {y : K _⦋m�
   obtain ⟨θ, rfl⟩ := stdSimplex.objEquiv.symm.surjective x
   obtain ⟨a, ha⟩ := A.boundary n θ fun h' => hx ((epi_iff_surjective_asOrderHom θ).mp h')
   refine ⟨a, ha.trans ?_⟩
-  rw [← hq, ← FunctorToTypes.naturality]
+  rw [← hq, ← NatTrans.naturality_apply]
   exact congrArg (q.app _) (map_topSimplex θ)
 
 /-- The simplices that do not have `y` as a face. -/
 def remove (y : K _⦋m⦌) : K.Subcomplex where
   obj n := {x | ∀ θ : ⦋m⦌ ⟶ n.unop, K.map θ.op x ≠ y}
   map φ x hx θ e := hx (θ ≫ φ.unop) (by
-    rw [op_comp, FunctorToTypes.map_comp_apply]; exact e)
+    rw [op_comp, Functor.map_comp_apply]; exact e)
 
 theorem isAttach_remove {y : K _⦋m⦌} (hy : y ∈ K.nonDegenerate m)
     (hm : ∀ n, m < n → K.nonDegenerate n = ∅) : IsAttach (SSet.remove y).ι y where
@@ -192,7 +195,7 @@ theorem isAttach_remove {y : K _⦋m⦌} (hy : y ∈ K.nonDegenerate m)
       obtain ⟨θ, hθ⟩ := h
       obtain ⟨l, τ, hτ, z, rfl⟩ := K.exists_nonDegenerate x
       have e : K.map (θ ≫ τ).op z = y := by
-        rw [op_comp, FunctorToTypes.map_comp_apply]; exact hθ
+        rw [op_comp, Functor.map_comp_apply]; exact hθ
       have : Mono (θ ≫ τ) := K.mono_of_nonDegenerate ⟨y, hy⟩ _ _ e
       have le : m ≤ l := SimplexCategory.len_le_of_mono (θ ≫ τ)
       have ge : l ≤ m := by
@@ -203,7 +206,7 @@ theorem isAttach_remove {y : K _⦋m⦌} (hy : y ∈ K.nonDegenerate m)
       exact Or.inr ⟨τ, hτ, by rw [← e]; simp⟩
   boundary l θ h := by
     refine ⟨⟨K.map θ.op y, fun θ' e => ?_⟩, rfl⟩
-    rw [← FunctorToTypes.map_comp_apply, ← op_comp] at e
+    rw [← Functor.map_comp_apply, ← op_comp] at e
     have : Mono (θ' ≫ θ) := K.mono_of_nonDegenerate ⟨y, hy⟩ _ _ e
     have i := SimplexCategory.eq_id_of_mono (θ' ≫ θ)
     exact h (SplitEpi.epi ⟨θ', i⟩)
@@ -313,18 +316,23 @@ theorem IsAttach.exists_boundary_map {F : SSet.{u}} {f : F ⟶ K} {y : K _⦋m�
     (mono_iff_injective _).mp inferInstance
   choose g hg using fun (n : SimplexCategoryᵒᵖ) (x : (SSet.boundary.{u} m : SSet.{u}).obj n) =>
     A.exists_app_boundary _ hq (n := n.unop.len) x
-  refine ⟨{ app := g, naturality := fun n l φ => funext fun x => inj l ?_ }, ?_⟩
-  · refine (hg l _).trans (Eq.trans ?_ (FunctorToTypes.naturality _ _ f φ (g n x)).symm)
-    exact (FunctorToTypes.naturality _ _ (yonedaEquiv.symm y) φ x.1).trans
+  refine ⟨{ app := fun n => TypeCat.ofHom (g n), naturality := ?_ }, ?_⟩
+  · intro n l φ
+    ext x
+    apply inj l
+    refine (hg l _).trans (Eq.trans ?_ (NatTrans.naturality_apply f φ (g n x)).symm)
+    exact (NatTrans.naturality_apply (yonedaEquiv.symm y) φ x.1).trans
       (congrArg (K.map φ) (hg n x).symm)
-  · exact NatTrans.ext (funext fun n => funext fun x => (hg n x).symm)
+  · refine NatTrans.ext (funext fun n => ?_)
+    ext x
+    exact (hg n x).symm
 
 /-- The subcomplex generated by a set of simplices. -/
 def closure (T : Set (Σ n, K _⦋n⦌)) : K.Subcomplex where
   obj n := {x | ∃ t ∈ T, ∃ θ : n.unop ⟶ ⦋t.1⦌, K.map θ.op t.2 = x}
   map φ := by
     rintro _ ⟨t, ht, θ, rfl⟩
-    exact ⟨t, ht, φ.unop ≫ θ, by rw [op_comp, FunctorToTypes.map_comp_apply]; rfl⟩
+    exact ⟨t, ht, φ.unop ≫ θ, by rw [op_comp, Functor.map_comp_apply]; rfl⟩
 
 theorem closure_mono {T T' : Set (Σ n, K _⦋n⦌)} (h : T ⊆ T') : closure T ≤ closure T' := by
   rintro n _ ⟨t, ht, θ, rfl⟩

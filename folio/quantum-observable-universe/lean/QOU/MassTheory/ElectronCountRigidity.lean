@@ -33,9 +33,13 @@ determined by any measurement good to better than one electron mass (§3).
 Numerical companion: `computations/me_additive_term_structure.py`
 (witness `me-additive-term-structure.witness.json`), which finds
 * deleting the term moves `m_p` by `12*m_e = 6.13 MeV` = 0.65% = ~2.1e7 sigma;
-* the integer sweep selects `c = 6` over the runner-up `c = 7` by 806421x;
-* the best-fit **real** coefficient is `6.0000012400…`, i.e. the integer `6`
-  to `1.24e-6` of one integer step.
+* the integer sweep selects `c = 6` over the runner-up by a factor of about
+  `3.8e8` (`data.q2_separation_ratio`);
+* the best-fit **real** coefficient is `5.9999999974…`
+  (`data.q3_best_fit_real_coefficient`), i.e. the integer `6` to about `2.6e-9`
+  of one integer step.
+These two figures are read from the witness as refreshed on main; they move with
+the `q0` pin, so quote the witness, not this docstring.
 
 ## What this file does and does not establish
 

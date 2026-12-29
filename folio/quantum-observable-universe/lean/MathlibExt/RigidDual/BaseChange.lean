@@ -2,6 +2,9 @@ import MathlibExt.RigidDual.Omega
 import Mathlib.RingTheory.IsTensorProduct
 import Mathlib.RingTheory.TensorProduct.Finite
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The rigid dual commutes with base change
 
@@ -34,7 +37,6 @@ theorem isBaseChange_of_ker (hS : Function.Surjective (algebraMap R S)) {c : R} 
     (f : M →ₗ[R] N) (hf : Function.Surjective f) (hk : ∀ m, f m = 0 → ∃ m', m = c • m') : IsBaseChange S f := by
   have key : ∀ z : S ⊗[R] M, ∃ m : M, z = 1 ⊗ₜ[R] m := fun z => by
     induction z with
-    | zero => exact ⟨0, (tmul_zero _ _).symm⟩
     | tmul s m =>
       obtain ⟨r, rfl⟩ := hS s
       exact ⟨r • m, by rw [tmul_smul, smul_tmul', Algebra.smul_def, mul_one]⟩
@@ -91,27 +93,30 @@ variable [Module.Finite R A] [Module.Projective R A]
 
 theorem omegaLift_bijective : Function.Bijective (omegaLift hπ) := by
   obtain ⟨n, e, e', he⟩ := exists_dualBasis (R := R) (M := A)
-  let g : Omega S B → S ⊗[R] Omega R A := fun h => ∑ i, h (π (e i)) ⊗ₜ[R] (show Omega R A from e' i)
+  let g : Omega S B → S ⊗[R] Omega R A := fun h => ∑ i, h (π (e i)) ⊗ₜ[R] (e' i : Omega R A)
   have hg : ∀ h h' , g (h + h') = g h + g h' := fun h h' => by
-    simp only [g, Omega.add_apply, add_tmul, Finset.sum_add_distrib]
+    simp only [g, Omega.add_apply]
+    rw [← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun i _ => TensorProduct.add_tmul _ _ _
   refine Function.bijective_iff_has_inverse.2 ⟨g, fun z => ?_, fun h => omega_ext_of_isBaseChange hπ fun a => ?_⟩
   · induction z with
-    | zero => rw [map_zero]; simp [g]
     | tmul s f =>
-      have : ∀ i, (omegaLift hπ (s ⊗ₜ f)) (π (e i)) ⊗ₜ[R] (show Omega R A from e' i) =
-          s ⊗ₜ[R] (ev (e i) f • (show Omega R A from e' i)) := fun i => by
+      have : ∀ i, (omegaLift hπ (s ⊗ₜ f)) (π (e i)) ⊗ₜ[R] (e' i : Omega R A) =
+          s ⊗ₜ[R] (ev (e i) f • (e' i : Omega R A)) := fun i => by
         rw [omegaLift_tmul, Omega.smul_apply, omegaMap_apply, mul_comm, ← Algebra.smul_def, tmul_smul, smul_tmul',
           ev_apply]
-      simp only [g, this]
-      rw [← tmul_sum, omega_dualBasis he]
+      simp only [g]
+      rw [Finset.sum_congr rfl fun i _ => this i]
+      erw [← tmul_sum, omega_dualBasis he]
     | add z z' h h' => rw [map_add, hg, h, h']
-  · have hs : ∀ (t : Finset (Fin n)), (omegaLift hπ (∑ i ∈ t, h (π (e i)) ⊗ₜ[R] (show Omega R A from e' i))) (π a) =
+  · have hs : ∀ (t : Finset (Fin n)), (omegaLift hπ (∑ i ∈ t, h (π (e i)) ⊗ₜ[R] (e' i : Omega R A))) (π a) =
         ∑ i ∈ t, h (π (e i)) * algebraMap R S (e' i a) := fun t => by
       induction t using Finset.induction_on with
       | empty => simp
       | insert i t hi ih =>
-        rw [Finset.sum_insert hi, Finset.sum_insert hi, map_add, Omega.add_apply, ih, omegaLift_tmul,
-          Omega.smul_apply, omegaMap_apply]
+        rw [Finset.sum_insert hi, Finset.sum_insert hi, map_add, Omega.add_apply, ih]
+        erw [omegaLift_tmul]
+        rw [Omega.smul_apply, omegaMap_apply]
     refine (hs _).trans ?_
     conv_rhs => rw [← he a, map_sum, map_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
@@ -163,7 +168,6 @@ omit [Module.Finite R A] [Module.Projective R A] in
 theorem evl_omegaMapSq (a : A) (z : Omega R A ⊗[R] Omega R A) :
     evl (ev (π a)) (omegaMapSq hπ z) = omegaMap hπ (evl (ev a) z) := by
   induction z with
-  | zero => rw [map_zero, map_zero, map_zero]; exact (omega_ext_of_isBaseChange hπ fun a => by simp).symm
   | tmul f g => rw [omegaMapSq_tmul, evl_tmul, evl_tmul, ev_apply, ev_apply, omegaMap_apply, omegaMap_smul]
   | add z z' h h' => rw [map_add, map_add, map_add, omegaMap_add, h, h']
 
@@ -186,12 +190,10 @@ theorem omegaMap_rigid (r : Rigid R A (Omega R A)) (hr : ∀ (a : A) (f : Omega 
     { toFun := fun b => evl (ev b) z
       map_add' := fun b b' => by
         induction z with
-        | zero => simp
         | tmul f g => rw [evl_tmul, evl_tmul, evl_tmul, ev_apply, ev_apply, ev_apply, map_add, add_smul]
         | add z z' h h' => rw [map_add, map_add, map_add, h, h']; abel
       map_smul' := fun s b => by
         induction z with
-        | zero => simp
         | tmul f g => rw [evl_tmul, evl_tmul, ev_apply, ev_apply, map_smul, RingHom.id_apply, smul_assoc]
         | add z z' h h' => rw [map_add, map_add, h, h', RingHom.id_apply, smul_add] }
   have : F (omegaMapSq hπ (r.ρ f)) = F (r'.ρ (omegaMap hπ f)) := hπ.algHom_ext _ _ fun a => by
@@ -227,7 +229,6 @@ theorem exists_omega_fibre {R S A B : Type*} [CommRing R] [CommRing S] [Ring A] 
     fun r hr r' hr' f => omegaMap_rigid hp r hr r' hr' f⟩
   · obtain ⟨z, rfl⟩ := (omegaBaseChange hp).surjective g
     induction z with
-    | zero => exact ⟨0, by rw [map_zero, map_zero]⟩
     | tmul s f =>
       obtain ⟨r, rfl⟩ := hσ s
       exact ⟨r • f, omegaMap_smul hp r f⟩
@@ -240,7 +241,7 @@ theorem exists_omega_fibre {R S A B : Type*} [CommRing R] [CommRing S] [Ring A] 
       rw [show σ (f a) = omegaMap hp f (p a) from (omegaMap_apply hp f a).symm,
         show omegaMap hp f = 0 from hf, Omega.zero_apply]
     choose g hg using this
-    refine ⟨∑ i, g (e i) • (show Omega R A from e' i), ?_⟩
+    refine ⟨∑ i, g (e i) • (e' i : Omega R A), ?_⟩
     rw [Finset.smul_sum]
     conv_lhs => rw [← omega_dualBasis he f]
     exact Finset.sum_congr rfl fun i _ => by rw [ev_apply, hg, mul_smul]

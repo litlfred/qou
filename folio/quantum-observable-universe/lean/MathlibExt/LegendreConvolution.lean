@@ -25,9 +25,9 @@ def conv (g : ℕ → R) (u v : R) (m : ℕ) : R := ∑ p ∈ antidiagonal m, (g
 variable {g : ℕ → R} (hg : ∀ k : ℕ, 2 * ((k : R) + 1) * g (k + 1) = (2 * k + 1) * g k)
 include hg
 
-theorem series_eq (u : R) : 2 * (1 - C u * X) * d⁄dX R (mk fun k => g k * u ^ k) = C u * mk fun k => g k * u ^ k := by
-  have e : 2 * (1 - C u * X) * d⁄dX R (mk fun k => g k * u ^ k) =
-      C 2 * d⁄dX R (mk fun k => g k * u ^ k) - C (2 * u) * (X * d⁄dX R (mk fun k => g k * u ^ k)) := by
+theorem series_eq (u : R) : 2 * (1 - C u * X) * (PowerSeries.derivative (R := R)) (mk fun k => g k * u ^ k) = C u * mk fun k => g k * u ^ k := by
+  have e : 2 * (1 - C u * X) * (PowerSeries.derivative (R := R)) (mk fun k => g k * u ^ k) =
+      C 2 * (PowerSeries.derivative (R := R)) (mk fun k => g k * u ^ k) - C (2 * u) * (X * (PowerSeries.derivative (R := R)) (mk fun k => g k * u ^ k)) := by
     rw [map_mul, map_ofNat]; ring
   rw [e]
   ext n
@@ -40,7 +40,7 @@ theorem series_eq (u : R) : 2 * (1 - C u * X) * d⁄dX R (mk fun k => g k * u ^ 
     linear_combination u ^ (n + 2) * this
 
 theorem conv_series {u v : R} (h : u * v = 1) :
-    2 * (1 - C (u + v) * X + X * X) * d⁄dX R (mk (conv g u v)) = (C (u + v) - 2 * X) * mk (conv g u v) := by
+    2 * (1 - C (u + v) * X + X * X) * (PowerSeries.derivative (R := R)) (mk (conv g u v)) = (C (u + v) - 2 * X) * mk (conv g u v) := by
   have e : mk (conv g u v) = (mk fun k => g k * u ^ k) * mk fun k => g k * v ^ k := by
     ext n; rw [coeff_mul, coeff_mk]; simp only [coeff_mk]; rfl
   have a := series_eq hg u
@@ -49,16 +49,16 @@ theorem conv_series {u v : R} (h : u * v = 1) :
   rw [e, Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add]
   linear_combination (mk fun k => g k * v ^ k) * (1 - C v * X) * a + (mk fun k => g k * u ^ k) * (1 - C u * X) * b +
     (-2 * X * ((mk fun k => g k * u ^ k) * mk fun k => g k * v ^ k) - 2 * X * X *
-      ((mk fun k => g k * u ^ k) * d⁄dX R (mk fun k => g k * v ^ k) +
-        (mk fun k => g k * v ^ k) * d⁄dX R (mk fun k => g k * u ^ k))) * hc
+      ((mk fun k => g k * u ^ k) * (PowerSeries.derivative (R := R)) (mk fun k => g k * v ^ k) +
+        (mk fun k => g k * v ^ k) * (PowerSeries.derivative (R := R)) (mk fun k => g k * u ^ k))) * hc
 
 /-- **The recurrence of the Legendre polynomials.** -/
 theorem conv_rec {u v : R} (h : u * v = 1) (m : ℕ) :
     2 * ((m : R) + 2) * conv g u v (m + 2) + 2 * (m + 1) * conv g u v m =
       (2 * m + 3) * (u + v) * conv g u v (m + 1) := by
-  have e : 2 * (1 - C (u + v) * X + X * X) * d⁄dX R (mk (conv g u v)) =
-      C 2 * d⁄dX R (mk (conv g u v)) - C (2 * (u + v)) * (X * d⁄dX R (mk (conv g u v))) +
-        C 2 * (X * (X * d⁄dX R (mk (conv g u v)))) := by
+  have e : 2 * (1 - C (u + v) * X + X * X) * (PowerSeries.derivative (R := R)) (mk (conv g u v)) =
+      C 2 * (PowerSeries.derivative (R := R)) (mk (conv g u v)) - C (2 * (u + v)) * (X * (PowerSeries.derivative (R := R)) (mk (conv g u v))) +
+        C 2 * (X * (X * (PowerSeries.derivative (R := R)) (mk (conv g u v)))) := by
     rw [map_mul, map_ofNat]; ring
   have f : (C (u + v) - 2 * X) * mk (conv g u v) = C (u + v) * mk (conv g u v) - C 2 * (X * mk (conv g u v)) := by
     rw [map_ofNat]; ring
@@ -67,7 +67,7 @@ theorem conv_rec {u v : R} (h : u * v = 1) (m : ℕ) :
   have q := congrArg (coeff (m + 1)) q
   rw [map_add, map_sub, map_sub, coeff_C_mul, coeff_C_mul, coeff_C_mul, coeff_C_mul, coeff_C_mul, coeff_succ_X_mul,
     coeff_succ_X_mul, coeff_succ_X_mul, coeff_derivative, coeff_derivative, coeff_mk, coeff_mk, coeff_mk] at q
-  have x : coeff m (X * d⁄dX R (mk (conv g u v))) = m * conv g u v m := by
+  have x : coeff m (X * (PowerSeries.derivative (R := R)) (mk (conv g u v))) = m * conv g u v m := by
     cases m with
     | zero => rw [coeff_zero_X_mul]; simp
     | succ n => rw [coeff_succ_X_mul, coeff_derivative, coeff_mk]; push_cast; ring

@@ -35,7 +35,10 @@ theorem quasiIso_of_isAcyclic (hG : Group.IsAcyclic G) :
   have e := TopCat.quasiIso_of_contractible (k := k) (terminal.from (SSet.toTop.{u}.obj Δ[0]))
   have g : terminal.from (classifyingSpace G) = SSet.toTop.map (SSet.toPoint _) ≫ terminal.from _ :=
     Subsingleton.elim _ _
-  rw [g, Functor.map_comp]
-  infer_instance
+  have h : (TopCat.chains k).map (terminal.from (classifyingSpace G)) =
+      (TopCat.chains k).map (SSet.toTop.map (SSet.toPoint (nerve (SingleObj G)))) ≫
+        (TopCat.chains k).map (terminal.from (SSet.toTop.{u}.obj Δ[0])) :=
+    (congrArg (TopCat.chains k).map g).trans ((TopCat.chains k).map_comp _ _)
+  exact (congrArg (fun φ => QuasiIso φ) h).mpr (quasiIso_comp (hφ := d) (hφ' := e) _ _)
 
 end classifyingSpace

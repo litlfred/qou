@@ -32,6 +32,7 @@ variable {R : Type*} [CommRing R]
 theorem sum_pow_eq_zero {ζ : R} {N k : ℕ} (hN : 0 < N) (hζ : aeval ζ (cyclotomic N ℤ) = 0)
     (hk : ¬ N ∣ k) : ∑ j ∈ range N, (ζ ^ k) ^ j = 0 := by
   haveI : NeZero N := ⟨hN.ne'⟩
+  haveI : IsCyclotomicExtension {N} ℚ (CyclotomicField N ℚ) := CyclotomicField.isCyclotomicExtension N ℚ
   have h : IsPrimitiveRoot (IsCyclotomicExtension.zeta N ℚ (CyclotomicField N ℚ)) N :=
     IsCyclotomicExtension.zeta_spec N ℚ _
   set η := IsCyclotomicExtension.zeta N ℚ (CyclotomicField N ℚ)
@@ -109,15 +110,16 @@ theorem waveMap_single (γ : QmodZ) (a : R) :
     waveMap φ (AddMonoidAlgebra.single γ a) = a • waveR φ γ := groupMap_single _ _ _
 
 theorem waveMap_apply (f : AddMonoidAlgebra R QmodZ) (x : ℤ) :
-    waveMap φ f x = f.sum fun γ a => a * chr φ (x • γ) := by
-  induction f using Finsupp.induction_linear with
+    waveMap φ f x = f.coeff.sum fun γ a => a * chr φ (x • γ) := by
+  induction f using AddMonoidAlgebra.induction_linear with
   | zero => rw [map_zero]; rfl
   | add f g hf hg =>
-    rw [map_add, PerR.add_apply, hf, hg]
+    rw [map_add, PerR.add_apply, hf, hg, AddMonoidAlgebra.coeff_add]
     exact (Finsupp.sum_add_index' (h := fun γ (a : R) => a * chr φ (x • γ))
       (fun _ => zero_mul _) fun _ _ _ => add_mul _ _ _).symm
   | single γ a =>
     refine (congrArg (fun h : PerR R => h x) (waveMap_single φ γ a)).trans ?_
+    rw [AddMonoidAlgebra.coeff_single]
     exact (Finsupp.sum_single_index (h := fun γ (a : R) => a * chr φ (x • γ)) (zero_mul _)).symm
 
 variable {φ} (hφ : ∀ N : ℕ, 0 < N → aeval (chr φ (unitFrac N)) (cyclotomic N ℤ) = 0)
@@ -137,22 +139,22 @@ theorem waveMap_injective (hR : ∀ N : ℕ, 0 < N → ∀ a : R, (N : R) * a = 
     Function.Injective (waveMap φ) := by
   rw [injective_iff_map_eq_zero]
   intro f hf
-  refine Finsupp.ext fun δ₀ => ?_
+  refine AddMonoidAlgebra.ext <| Finsupp.ext fun δ₀ => ?_
   -- a common order `N` of the differences
   choose o ho ho' using exists_order
-  set N := ∏ δ ∈ f.support, o (δ - δ₀) with hNdef
+  set N := ∏ δ ∈ f.coeff.support, o (δ - δ₀) with hNdef
   have hN : 0 < N := prod_pos fun δ _ => ho _
-  have hd : ∀ δ ∈ f.support, N • (δ - δ₀) = 0 := fun δ hδ => by
+  have hd : ∀ δ ∈ f.coeff.support, N • (δ - δ₀) = 0 := fun δ hδ => by
     obtain ⟨m, hm⟩ := dvd_prod_of_mem (fun δ => o (δ - δ₀)) hδ
     rw [hNdef, hm, mul_comm, mul_smul, ho', smul_zero]
   refine hR N hN _ ?_
-  have h1 : ∀ j : ℕ, f.sum (fun γ a => a * chr φ (j • (γ - δ₀))) = 0 := fun j => by
+  have h1 : ∀ j : ℕ, f.coeff.sum (fun γ a => a * chr φ (j • (γ - δ₀))) = 0 := fun j => by
     have h2 := congrArg (fun h : PerR R => h (j : ℤ) * chr φ (j • -δ₀)) hf
     simp only [waveMap_apply, PerR.zero_apply, zero_mul] at h2
     rw [← h2, Finsupp.sum, Finsupp.sum, sum_mul]
     refine sum_congr rfl fun γ _ => ?_
     rw [mul_assoc, ← chr_add, natCast_zsmul, ← smul_add, ← sub_eq_add_neg]
-  have h3 : ∑ j ∈ range N, f.sum (fun γ a => a * chr φ (j • (γ - δ₀))) = 0 :=
+  have h3 : ∑ j ∈ range N, f.coeff.sum (fun γ a => a * chr φ (j • (γ - δ₀))) = 0 :=
     Finset.sum_eq_zero fun j _ => h1 j
   simp only [Finsupp.sum] at h3
   rw [sum_comm] at h3
@@ -213,20 +215,22 @@ noncomputable def waveEquiv (hR : ∀ N : ℕ, 0 < N → IsUnit (N : R)) :
 /-- **The waves are linearly independent** when no positive integer is a zero divisor in `R`. -/
 theorem linearIndependent_waveR (hR : ∀ N : ℕ, 0 < N → ∀ a : R, (N : R) * a = 0 → a = 0) :
     LinearIndependent R (waveR φ) := by
-  have h : ∀ f : QmodZ →₀ R, Finsupp.linearCombination R (waveR φ) f = waveMap φ f := by
+  have h : ∀ f : QmodZ →₀ R, Finsupp.linearCombination R (waveR φ) f =
+      waveMap φ ((AddMonoidAlgebra.coeffLinearEquiv R).symm f) := by
     intro f
     induction f using Finsupp.induction_linear with
     | zero => rw [map_zero]; exact (map_zero (waveMap φ)).symm
-    | add f g hf hg => rw [map_add, hf, hg]; exact (map_add (waveMap φ) f g).symm
+    | add f g hf hg => rw [map_add, hf, hg, map_add, map_add]
     | single γ a => rw [Finsupp.linearCombination_single]; exact (waveMap_single φ γ a).symm
-  exact fun f g e => waveMap_injective hφ hR (((h f).symm.trans e).trans (h g))
+  exact fun f g e => (AddMonoidAlgebra.coeffLinearEquiv R).symm.injective
+    (waveMap_injective hφ hR (((h f).symm.trans e).trans (h g)))
 
 /-- **The waves span the periodic functions** when every positive integer is a unit in `R`. -/
 theorem span_waveR (hR : ∀ N : ℕ, 0 < N → IsUnit (N : R)) :
     Submodule.span R (Set.range (waveR φ)) = ⊤ := by
   refine Submodule.eq_top_iff'.2 fun h => ?_
   obtain ⟨f, rfl⟩ := waveMap_surjective hφ hR h
-  induction f using Finsupp.induction_linear with
+  induction f using AddMonoidAlgebra.induction_linear with
   | zero => exact (map_zero (waveMap φ)).symm ▸ Submodule.zero_mem _
   | add f g hf hg => exact (map_add (waveMap φ) f g).symm ▸ Submodule.add_mem _ hf hg
   | single γ a =>

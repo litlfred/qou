@@ -3,6 +3,9 @@ import MathlibExt.ChainKunneth
 import Mathlib.LinearAlgebra.StdBasis
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Eilenberg-Zilber theorem
 
@@ -85,8 +88,9 @@ noncomputable def tensorFree (n : ℕ) :
     (Equiv.sigmaCongrRight fun pq : ChainTensor.Pair n => pairEquiv pq.1.1 pq.1.2 X).symm
   basis_apply X pq f := by
     erw [Module.Basis.reindex_apply, Equiv.symm_symm, Pi.basis_apply]
-    simp only [Equiv.sigmaCongrRight_apply, pairEquiv]
-    erw [Equiv.prodCongr_apply, Prod.map, Module.Basis.tensorProduct_apply, chainsBasis_apply,
+    simp only [Equiv.sigmaCongrRight_apply, pairEquiv, Equiv.prodCongr_apply, Prod.map_fst,
+      Prod.map_snd]
+    erw [Module.Basis.tensorProduct_apply, chainsBasis_apply,
       chainsBasis_apply]
     change _ = ChainTensor.mapAux ((chains k).map f.1) ((chains k).map f.2) n (tensorGen pq)
     rw [tensorGen, ChainTensor.mapAux_ins, TensorProduct.map_tmul]
@@ -241,8 +245,9 @@ theorem tensorFree_basis (n : ℕ) (X : SSet.{u} × SSet.{u}) (pq : ChainTensor.
     (tensorFree k n).basis X ⟨pq, f⟩ = ChainTensor.ins _ _ pq.1.1 pq.1.2 (ChainTensor.sum_eq pq)
       (single (yonedaEquiv f.1) ⊗ₜ single (yonedaEquiv f.2)) := by
   erw [Module.Basis.reindex_apply, Equiv.symm_symm, Pi.basis_apply]
-  simp only [Equiv.sigmaCongrRight_apply, pairEquiv]
-  erw [Equiv.prodCongr_apply, Prod.map, Module.Basis.tensorProduct_apply, chainsBasis_apply,
+  simp only [Equiv.sigmaCongrRight_apply, pairEquiv, Equiv.prodCongr_apply, Prod.map_fst,
+    Prod.map_snd]
+  erw [Module.Basis.tensorProduct_apply, chainsBasis_apply,
     chainsBasis_apply]
   rfl
 

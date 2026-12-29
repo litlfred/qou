@@ -22,9 +22,9 @@ theorem coordI_eq_of_boundary (t : simplex.{u} 1) (i : Fin 2) (h : t.down.1 i = 
     coordI 0 t = 0 ∨ coordI 0 t = 1 := by
   have e := coord_one_dim t
   fin_cases i
-  · exact Or.inl (Subtype.ext (congrArg NNReal.toReal h))
+  · exact Or.inl (Subtype.ext h)
   · refine Or.inr (Subtype.ext ?_)
-    have h : (t.down.1 1 : ℝ) = 0 := congrArg NNReal.toReal h
+    have h : t.down.1 1 = 0 := h
     rwa [h, add_zero] at e
 
 end TopCat

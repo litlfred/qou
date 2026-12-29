@@ -1,4 +1,5 @@
 {
+ "scriptFile": "k6_network_probe.py",
  "n_words_weights": 54,
  "n_values": 144,
  "n_comparisons": 288,

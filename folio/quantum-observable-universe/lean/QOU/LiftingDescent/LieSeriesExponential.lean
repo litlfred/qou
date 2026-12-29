@@ -111,7 +111,7 @@ variable [DecidableEq α] [IsAddTorsionFree R] {S : List α → R} {D : ℕ → 
 
 theorem eq_zero_of_factorial_mul {k : ℕ} {r : R} (h : (k.factorial : R) * r = 0) : r = 0 := by
   rw [← nsmul_eq_mul] at h
-  exact (IsAddTorsionFree.nsmul_eq_zero_iff k.factorial_ne_zero).1 h
+  exact (nsmul_eq_zero_iff_right k.factorial_ne_zero).1 h
 
 theorem shuffleEval_dividedPower (hS : IsLieSeries S)
     (hD : ∀ k w, (k.factorial : R) * D k w = sigPow S k w) (k : ℕ) (u v : List α) :
@@ -223,7 +223,7 @@ theorem exists_not_integer_coeff (hS : IsLieSeries S)
   have hinj : ∀ m n : ℤ, (m : R) = n → m = n := by
     intro m n h
     by_contra hmn
-    refine hone (zsmul_right_injective (sub_ne_zero.2 hmn) ?_)
+    refine hone ((IsAddTorsionFree.zsmul_eq_zero_iff_right (sub_ne_zero.2 hmn)).1 ?_)
     simp [h]
   have hEG : IsShuffleGroupLike E := by
     refine ⟨hinj _ _ (by rw [← hE, hG.1, Int.cast_one]), fun u v => hinj _ _ ?_⟩

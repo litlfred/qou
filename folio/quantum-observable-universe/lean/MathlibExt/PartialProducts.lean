@@ -38,7 +38,7 @@ theorem abs_prod_sub_le_abs_sum {F : ℕ → R} {N i K : ℕ} (hK : K < N) (hiK 
     refine (abs_sum_le_sum_abs _ _).trans ?_
     refine (sum_le_sum (g := fun _ => (1 : R)) fun k hk => ?_).trans ?_
     · rw [abs_prod]
-      exact prod_le_one (fun _ _ => abs_nonneg _) fun j hj =>
+      exact prod_le_one₀ (fun _ _ => abs_nonneg _) fun j hj =>
         h1 j ((mem_range.1 hj).trans (mem_range.1 hk))
     · simp only [sum_const, card_range, nsmul_eq_mul, mul_one]
       exact_mod_cast hiN

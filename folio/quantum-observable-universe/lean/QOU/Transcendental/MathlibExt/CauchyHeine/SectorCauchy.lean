@@ -74,7 +74,7 @@ theorem sector_cauchy {h : ℂ → ℂ} {α β r C : ℝ} (hr : 0 < r) (hαβ : 
         h (Real.exp x * exp (θ * I)) * (Real.exp x * exp (θ * I)) =
         ∫ ρ in ε..r, h (ρ * exp (θ * I)) * exp (θ * I) := by
       intro θ hθ
-      have := intervalIntegral.integral_comp_smul_deriv' (a := Real.log ε) (b := Real.log r)
+      have := intervalIntegral.integral_deriv_smul_comp' (a := Real.log ε) (b := Real.log r)
         (f := Real.exp) (f' := Real.exp) (g := fun ρ : ℝ => h (ρ * exp (θ * I)) * exp (θ * I))
         (fun x _ => Real.hasDerivAt_exp x) Real.continuous_exp.continuousOn (by
           refine (ray θ hθ).mono ?_

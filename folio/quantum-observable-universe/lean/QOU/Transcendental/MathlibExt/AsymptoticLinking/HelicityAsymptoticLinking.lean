@@ -316,7 +316,7 @@ theorem asymptotic_linking_of_flowOn (hD : MeasurableSet D) (hDb : Bornology.IsB
     have hsum := hb.add hlim
     rw [add_zero] at hsum
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hsum
-      (Eventually.of_forall fun _ => zero_le _) ?_
+      (Eventually.of_forall fun _ => zero_le) ?_
     filter_upwards [hpos] with T hT
     refine (n1_triangle (h := G.meanDensity hD T.1 T.2) (hLi T hT).1 (hAi T hT).1).trans ?_
     exact add_le_add

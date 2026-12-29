@@ -32,7 +32,7 @@ theorem exists_path_log {L : ℝ → ℂ} (hL : ContDiffOn ℝ 1 L (Icc 0 1)) (h
   have eA : ∀ t ∈ Icc (0:ℝ) 1, A t = derivWithin L (Icc 0 1) t / L t := fun t ht => IccExtend_of_mem h01 _ ht
   have dL : ∀ t ∈ Icc (0:ℝ) 1, HasDerivWithinAt L (L t * A t) (Icc 0 1) t := fun t ht => by
     rw [eA t ht, mul_div_cancel₀ _ (h0 t)]
-    exact (hL.differentiableOn le_rfl t ht).hasDerivWithinAt
+    exact (hL.differentiableOn one_ne_zero t ht).hasDerivWithinAt
   let φ : ℝ → ℂ := fun t => c + ∫ s in (0:ℝ)..t, A s
   have dφ : ∀ t, HasDerivAt φ (A t) t := fun t =>
     (intervalIntegral.integral_hasDerivAt_right (cA.intervalIntegrable _ _)

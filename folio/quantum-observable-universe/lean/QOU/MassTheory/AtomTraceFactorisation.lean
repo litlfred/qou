@@ -132,7 +132,8 @@ theorem tr_atomWord (isP : ℕ → Prop) [DecidablePred isP] (wp wn : List (ℕ 
   have hw : ∀ k, ∀ l ∈ (if isP k then wp else wn), l.1 ≤ 1 := fun k => by
     split_ifs; exacts [hp, hn]
   have hlow : ∀ k, nucleonBlock S isP wp wn k ∈ (toTowerB S).H (3 * k + 2) := fun k => by
-    simpa [nucleonBlock, add_assoc] using wordVal_mem_H S (3 * k) 1 _ (hw k)
+    exact (by simpa [nucleonBlock, add_assoc] using wordVal_mem_H S (3 * k) 1 _ (hw k) :
+      nucleonBlock S isP wp wn k ∈ S.H (3 * k + 2))
   have hup : ∀ k, nucleonBlock S isP wp wn (k + 1) ∈ upper (toTowerB S) (3 * k + 2) :=
     fun k => wordVal_mem_upper S (by omega) _
   have h1 := tr_productionChain_braided S (nucleonBlock S isP wp wn) d n hlow hup

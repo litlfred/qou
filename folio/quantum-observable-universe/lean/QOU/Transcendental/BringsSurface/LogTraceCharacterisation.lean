@@ -3,6 +3,9 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Topology.Instances.RealVectorSpace
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The logarithm is the only regular way to turn chain traces into sums
 
@@ -35,6 +38,6 @@ theorem log_chain_trace {A : Type*} [Ring A] [Algebra ℝ A] (τ : A →ₗ[ℝ]
     (a : ℕ → A) (H : QOU.Brings.ChainTrace.Cuts τ a) (n : ℕ) (hpos : ∀ i, 0 < τ (a i)) :
     Real.log (τ (QOU.Brings.ChainTrace.chain a n)) = ∑ i ∈ range n, Real.log (τ (a i)) := by
   rw [QOU.Brings.ChainTrace.chain_trace_prod τ hone a H n]
-  exact Real.log_prod _ _ (fun i _ => (hpos i).ne')
+  exact Real.log_prod (fun i _ => (hpos i).ne')
 
 end QOU.Brings.LogTrace

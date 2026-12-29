@@ -85,7 +85,7 @@ namespace QDiffMod
   /-- It commutes with the coordinates. -/
   comm_x : ∀ i m, hom.hom (M.x i m) = N.x i (hom.hom m)
 
-@[simps id_hom comp_hom] instance : Category (QDiffMod.{u, v} q) where
+@[simps id_hom comp_hom] noncomputable instance : Category (QDiffMod.{u, v} q) where
   Hom := Hom
   id M := ⟨𝟙 _, fun _ _ => rfl, fun _ _ => rfl⟩
   comp f g := ⟨f.hom ≫ g.hom, fun i m => by simp [f.comm_D, g.comm_D],
@@ -97,18 +97,22 @@ namespace QDiffMod
 
 /-- The polynomial ring acts through the `D i`. -/
 noncomputable def polyEnd (M : QDiffMod.{u, v} q) : MvPolynomial I R →ₐ[R] Module.End R M.carrier :=
-  letI : CommRing (Algebra.adjoin R (Set.range M.D)) :=
-    Algebra.adjoinCommRingOfComm R (by
-      rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩
+  have hcomm : IsMulCommutative (Algebra.adjoin R (Set.range M.D)) :=
+    Algebra.isMulCommutative_adjoin R (by
+      rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩ -
       exact LinearMap.ext (M.comm_D i j))
+  letI : CommRing (Algebra.adjoin R (Set.range M.D)) :=
+    { (Algebra.adjoin R (Set.range M.D)).toRing with mul_comm := fun x y => hcomm.is_comm.comm x y }
   (Algebra.adjoin R (Set.range M.D)).val.comp
     (aeval fun i => ⟨M.D i, Algebra.subset_adjoin ⟨i, rfl⟩⟩)
 
 theorem polyEnd_X (M : QDiffMod.{u, v} q) (i : I) : M.polyEnd (X i) = M.D i := by
-  letI : CommRing (Algebra.adjoin R (Set.range M.D)) :=
-    Algebra.adjoinCommRingOfComm R (by
-      rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩
+  have hcomm : IsMulCommutative (Algebra.adjoin R (Set.range M.D)) :=
+    Algebra.isMulCommutative_adjoin R (by
+      rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩ -
       exact LinearMap.ext (M.comm_D i j))
+  letI : CommRing (Algebra.adjoin R (Set.range M.D)) :=
+    { (Algebra.adjoin R (Set.range M.D)).toRing with mul_comm := fun x y => hcomm.is_comm.comm x y }
   exact congrArg Subtype.val
     (aeval_X (fun i => (⟨M.D i, Algebra.subset_adjoin ⟨i, rfl⟩⟩ :
       Algebra.adjoin R (Set.range M.D))) i)
@@ -149,7 +153,7 @@ variable [DecidableEq I]
   /-- It commutes with the equivariant structures. -/
   comm : ∀ i m, hom.hom (M.x i m) = N.x i (hom.hom m)
 
-@[simps id_hom comp_hom] instance : Category (EqMod.{u, v} q) where
+@[simps id_hom comp_hom] noncomputable instance : Category (EqMod.{u, v} q) where
   Hom := Hom
   id M := ⟨𝟙 _, fun _ _ => rfl⟩
   comp f g := ⟨f.hom ≫ g.hom, fun i m => by simp [f.comm, g.comm]⟩
@@ -159,7 +163,7 @@ variable [DecidableEq I]
   Hom.ext (ModuleCat.hom_ext (LinearMap.ext h))
 
 /-- A linear bijection that commutes with the equivariant structures is an isomorphism. -/
-def mkIso {M N : EqMod.{u, v} q} (e : M.carrier ≃ₗ[MvPolynomial I R] N.carrier)
+noncomputable def mkIso {M N : EqMod.{u, v} q} (e : M.carrier ≃ₗ[MvPolynomial I R] N.carrier)
     (h : ∀ i m, e (M.x i m) = N.x i (e m)) : M ≅ N where
   hom := ⟨ModuleCat.ofHom e.toLinearMap, h⟩
   inv := ⟨ModuleCat.ofHom e.symm.toLinearMap, fun i m => e.injective (by simp [h])⟩
@@ -269,9 +273,14 @@ noncomputable def mellinInv : (mellin q).obj (inv N) ≅ N :=
         change (inv N).polyEnd p m = p • (show N.carrier from m)
         induction p using MvPolynomial.induction_on generalizing m with
         | C r => rw [← algebraMap_eq, AlgHom.commutes]; rfl
-        | add p r hp hr => rw [map_add, LinearMap.add_apply, hp, hr, add_smul]
+        | add p r hp hr =>
+          rw [map_add]
+          exact (congrArg₂ (· + ·) (hp m) (hr m)).trans (add_smul p r (show N.carrier from m)).symm
         | mul_X p i hp =>
-          rw [map_mul, Module.End.mul_apply, hp, QDiffMod.polyEnd_X, mul_smul]; rfl }
+          rw [map_mul]
+          refine (hp ((inv N).polyEnd (X i) m)).trans ?_
+          rw [QDiffMod.polyEnd_X]
+          exact (mul_smul p (X i) (show N.carrier from m)).symm }
     fun _ _ => rfl
 
 end EssSurj
@@ -366,8 +375,9 @@ noncomputable def lineHom (a : I → Rˣ) (N : EqMod.{u, max u w} (fun i => (q i
     fun i p => by
       change (C (a i : R) * unshift q i p) • n.1 = N.x i ((show MvPolynomial I R from p) • n.1)
       have h := N.smul_x i (unshift q i p) n.1
-      rw [shift_unshift, n.2 i] at h
-      rw [← h, mul_comm, mul_smul]⟩
+      rw [n.2 i] at h
+      rw [mul_comm, mul_smul]
+      exact h.trans (congrArg (fun r : MvPolynomial I R => N.x i (r • n.1)) (shift_unshift q i p))⟩
   left_inv f := by
     ext p
     change (show MvPolynomial I R from p) • f.hom.hom (1 : MvPolynomial I R) = f.hom.hom p

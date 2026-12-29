@@ -1,6 +1,9 @@
 import QOU.Transcendental.BraidsAndKnots.AssociatorKZ
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The three-point KZ equation in the complex domain
 
@@ -37,6 +40,11 @@ namespace QOU.KZ.KZComplex
 open Set Finset QOU.KZ.FuchsianFormal QOU.KZ.FuchsianConvergence QOU.KZ.FuchsianAnalytic
 
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
+
+/-- Mathlib's `NormedSpace.exp` API now takes a `ℚ`-normed-algebra structure; it is the
+restriction of scalars from `ℂ`. -/
+noncomputable local instance (priority := 10) normedAlgebraRatOfC1 : NormedAlgebra ℚ R :=
+  NormedAlgebra.restrictScalars ℚ ℂ R
 
 /-- The sum `H(z) = ∑ z^k H_k` for complex `z`. -/
 noncomputable def cseries (H : ℕ → R) (z : ℂ) : R := ∑' k, z ^ k • H k

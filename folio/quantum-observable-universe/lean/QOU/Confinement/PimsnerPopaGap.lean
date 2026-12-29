@@ -6,6 +6,10 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 import QOU.BraidsAndKnots.QSubstrate
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
+
 /-!
 # Pimsner–Popa constant of `TL₆ ⊂ TL₉` and the three-body gap
 
@@ -311,9 +315,10 @@ theorem pimsnerPopaIneq_of_forms {E M} {lam : ℝ}
     simp only [dotProduct, mulVec, star_trivial, Finset.mul_sum]
     exact Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => by ring
   obtain ⟨h1, h2⟩ := h Z hZ (fun p q => by simpa using hpos.1.apply p q)
-    fun y => (hform y).symm ▸ hpos.2 y
-  refine ⟨by ext p q; simpa using h1 p q, fun y => (h2 y).trans (le_of_eq ?_)⟩
-  simp only [dotProduct, mulVec, star_trivial, Finset.mul_sum, sub_apply, smul_apply, smul_eq_mul]
+    fun y => (hform y).symm ▸ hpos.dotProduct_mulVec_nonneg y
+  refine PosSemidef.of_dotProduct_mulVec_nonneg (by ext p q; simpa using h1 p q)
+    fun y => (h2 y).trans (le_of_eq ?_)
+  simp only [dotProduct, mulVec, star_trivial, Finset.mul_sum, sub_apply (A := _), smul_apply (r := _) (A := _), smul_eq_mul]
   exact Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => by ring
 
 /-- The Pimsner–Popa inequality tested on a rank-one matrix `ξ ξᵀ` and a vector `y`. -/
@@ -325,9 +330,10 @@ theorem PimsnerPopaIneq.form_rankOne {E M} {lam : ℝ} (h : PimsnerPopaIneq (n :
     simp only [dotProduct, mulVec, Finset.mul_sum]
     exact Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => by ring
   have hpos : PosSemidef (fun p q => ξ p * ξ q) :=
-    ⟨by ext p q; simp [conjTranspose_apply, mul_comm], fun v => by
-      rw [star_trivial, hform]; positivity⟩
-  have h2 := (h _ hξ hpos).2 y
+    PosSemidef.of_dotProduct_mulVec_nonneg
+      (by ext p q; simp only [conjTranspose_apply, star_trivial]; exact mul_comm _ _) fun v => by
+      rw [star_trivial, hform]; positivity
+  have h2 := (h _ hξ hpos).dotProduct_mulVec_nonneg y
   rw [star_trivial, sub_mulVec, dotProduct_sub, smul_mulVec, dotProduct_smul, hform,
     smul_eq_mul, sub_nonneg] at h2
   refine h2.trans (le_of_eq ?_)
@@ -355,8 +361,10 @@ theorem neg_part_bound (E : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℝ) {lam κ' 
   have hEp : E Xp = E X + E Xm := by rw [hX, map_sub]; abel
   rw [hEp, hX]
   have e : lam * lam⁻¹ = 1 := mul_inv_cancel₀ hlam.ne'
+  have hsm : ∀ (c : ℝ) (A : type_of% Xm) (i j : n), (c • A) i j = c * A i j :=
+    fun _ _ _ _ => rfl
   ext i j
-  simp only [add_apply, sub_apply, smul_apply, smul_eq_mul, div_eq_mul_inv]
+  simp only [add_apply (A := _), sub_apply (A := _), hsm, div_eq_mul_inv]
   linear_combination (Xm i j) * e
 
 /-- **Repair by mixing in a strictly confined state.** If `X + κ ⪰ 0` and
@@ -373,8 +381,10 @@ theorem repair_posSemidef {X S₀ : Matrix n n ℝ} {κ m₀ : ℝ} (hκ : 0 ≤
   convert hsum using 1
   set D := κ + m₀ with hD
   have e : D * D⁻¹ = 1 := mul_inv_cancel₀ hpos.ne'
+  have hsm : ∀ (c : ℝ) (A : type_of% X) (i j : n), (c • A) i j = c * A i j :=
+    fun _ _ _ _ => rfl
   ext i j
-  simp only [add_apply, sub_apply, smul_apply, smul_eq_mul, div_eq_mul_inv]
+  simp only [add_apply (A := _), sub_apply (A := _), hsm, div_eq_mul_inv]
   linear_combination (-(X i j)) * e + (X i j * D⁻¹) * hD
 
 /-- **The cost bound.** Mixing a chain-optimal mixture of cost `g_chain` with a state of
@@ -568,7 +578,7 @@ theorem gFull_le_repair {ρ : ι → Matrix n n ℝ} {c : ι → ℝ} (hc : ∀ 
         Finset.sum_pi_single', Finset.mem_univ, if_true]
       ring
     · convert hpsd using 1
-      simp only [hw, add_smul, Finset.sum_add_distrib, MulAction.mul_smul, ← Finset.smul_sum]
+      simp only [hw, add_smul, Finset.sum_add_distrib, SemigroupAction.mul_smul, ← Finset.smul_sum]
       congr 2
       rw [Finset.sum_eq_single s₀]
       · simp

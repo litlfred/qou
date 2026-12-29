@@ -101,7 +101,7 @@ theorem exists_straight_bundle {Y : Type*} [TopologicalSpace Y] {F : ℝ → Y �
     | negSucc n =>
       rw [zpow_negSucc]
       refine (hn (n + 1) _).symm.trans ?_
-      rw [Equiv.Perm.apply_inv_self]
+      rw [Equiv.Perm.inv_def, Equiv.apply_symm_apply]
   have circ : ∀ t s : ℝ, (t : UnitAddCircle) = s ↔ ∃ k : ℤ, t = s + k := fun t s => by
     rw [← sub_eq_zero, ← AddCircle.coe_sub, AddCircle.coe_eq_zero_iff]
     refine exists_congr fun k => ?_
@@ -173,7 +173,7 @@ theorem exists_straight_bundle {Y : Type*} [TopologicalSpace Y] {F : ℝ → Y �
     obtain ⟨n, rfl | rfl⟩ := k.eq_nat_or_neg
     · have := up n z' z t' (by rw [← h1, zpow_natCast])
       rw [hk]; push_cast; exact this.symm
-    · have := up n z z' t (by rw [← h1, zpow_neg, zpow_natCast, Equiv.Perm.apply_inv_self])
+    · have := up n z z' t (by rw [← h1, zpow_neg, zpow_natCast, Equiv.Perm.inv_def, Equiv.apply_symm_apply])
       rw [show t' = t + n by rw [hk]; push_cast; ring]; exact this
   have sΦ : Function.Surjective Φ₀ := by
     rintro ⟨⟨y, c⟩, hc⟩

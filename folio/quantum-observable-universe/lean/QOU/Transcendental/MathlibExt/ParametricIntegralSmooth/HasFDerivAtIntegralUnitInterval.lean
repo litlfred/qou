@@ -30,7 +30,7 @@ theorem hasFDerivAt_integral_unitInterval {W : Set (E × ℝ)} (hW : IsOpen W) {
     (hf.continuousOn_fderiv_of_isOpen hW le_rfl).clm_comp continuousOn_const
   obtain ⟨ε, hε, C, hC⟩ := exists_ball_bound hW hf' hx
   refine intervalIntegral.hasFDerivAt_integral_of_dominated_of_fderiv_le (𝕜 := ℝ)
-    (F := fun y t => f (y, t)) (F' := fun y t => fderivFst f (y, t)) (bound := fun _ => C) hε
+    (F := fun y t => f (y, t)) (F' := fun y t => fderivFst f (y, t)) (s := Metric.ball x ε) (bound := fun _ => C) (Metric.ball_mem_nhds x hε)
     ?_ ?_ ?_ ?_ intervalIntegrable_const ?_
   · filter_upwards [ball_mem_nhds x hε] with y hy
     exact aestronglyMeasurable_uIoc (continuousOn_slice hf.continuousOn fun t ht => (hC y hy t ht).1)

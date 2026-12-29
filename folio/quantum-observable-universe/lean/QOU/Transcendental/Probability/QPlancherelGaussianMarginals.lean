@@ -26,8 +26,8 @@ theorem map_rowGaussian {q : ℝ} (h0 : 0 < q) (h1 : q < 1) {k : ℕ} (t : Fin k
       gaussianReal 0 (rowVar q k (extend t)).toNNReal := by
   have hm : Measurable fun y : Fin k → ℝ => ∑ i, t i * y i :=
     Continuous.measurable (by fun_prop)
-  have := Measure.isProbabilityMeasure_map (μ := (rowGaussian q k : Measure (Fin k → ℝ)))
-    hm.aemeasurable
+  have := (Measure.isProbabilityMeasure_map_iff (μ := (rowGaussian q k : Measure (Fin k → ℝ)))
+    hm.aemeasurable).2 inferInstance
   refine Measure.ext_of_charFun (funext fun s => ?_)
   rw [charFun_apply_real, integral_map hm.aemeasurable
     (Continuous.aestronglyMeasurable (by fun_prop)), charFun_gaussianReal]

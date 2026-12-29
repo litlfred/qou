@@ -25,7 +25,7 @@ theorem exists_isState : ∃ G : ℂ → ℂ → ℂ, IsState G ∧
   obtain ⟨G, h1, h2⟩ := Complex.Faddeev.exists_state_extension
   refine ⟨G, ⟨h1, h2⟩, fun G' hG' ζ b hb => ?_⟩
   have a : ∀ H : ℂ → ℂ → ℂ, IsState H → AnalyticOnNhd ℂ (fun z => H z b) univ := fun H hH z _ =>
-    AnalyticAt.comp' (g := fun p : ℂ × ℂ => H p.1 p.2) (f := fun z : ℂ => (z, b)) (hH.ana z b hb)
+    AnalyticAt.fun_comp (g := fun p : ℂ × ℂ => H p.1 p.2) (f := fun z : ℂ => (z, b)) (hH.ana z b hb)
       (analyticAt_id.prod analyticAt_const)
   have hb0 : b ≠ 0 := by rintro rfl; simp at hb
   have hbi : 0 < b⁻¹.re := by rw [inv_re]; have := normSq_pos.2 hb0; positivity

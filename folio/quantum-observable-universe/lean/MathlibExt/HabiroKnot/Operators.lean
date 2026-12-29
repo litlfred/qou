@@ -169,8 +169,8 @@ theorem bas_ge {f : ℕ → ℕ} {j : ℕ} (hj : K ≤ f j) : ∀ m, j < m → b
   | m + 1, h => by
     rw [bas]
     by_cases h1 : j = m
-    · subst h1; rw [e_ge K hj, map_zero]
-    · rw [bas_ge hj m (by omega), map_zero, LinearMap.zero_apply]
+    · subst h1; rw [e_ge K hj, map_zero]; rfl
+    · rw [bas_ge hj m (by omega), map_zero, LinearMap.zero_apply]; rfl
 
 theorem cOp_tp (c : Cr) {i : ℕ} (hc : c.1 = i) {f : ℕ → ℕ} (h0 : f i < K) (h1 : f (i + 1) < K) :
     cOp r ν K c (tp (e R K (f i)) (e R K (f (i + 1)))) = ∑ n ∈ range (f (tgt c) + 1),
@@ -261,7 +261,7 @@ theorem bas_single {f : ℕ → ℕ} : ∀ (m : ℕ) (s : Strand (Fin K) m), (�
     have h1 := h (Fin.last m)
     rw [stE_last, Fin.val_last] at h1
     rw [bas, bas_single m s fun j => ?_, h1, e_fin]
-    · exact (tp_single (J := Strand (Fin K) m) s x 1 1).trans (by rw [mul_one])
+    · exact (tp_single (J := Strand (Fin K) m) s x 1 1).trans (by rw [mul_one]; rfl)
     · have := h j.castSucc
       rwa [stE_castSucc, Fin.coe_castSucc] at this
 
@@ -323,10 +323,15 @@ theorem openTr_diag {ι : Type*} [Fintype ι] [DecidableEq ι] {m : Op R ι} {δ
     have h2 : lst (n := n + 1) m (single (s, x) 1) = δ x • single (s, x) 1 := by
       refine (ampR_single (J := Strand ι (n + 1)) m s x).trans ?_
       rw [hm, Finsupp.mapDomain_smul, Finsupp.mapDomain_single]
+      rfl
     have h3 : ∀ j : Fin n, stE ι (n + 2) (s, x) j.castSucc.succ = stE ι (n + 1) s j.succ := fun j => by
       rw [Fin.succ_castSucc]; exact stE_castSucc s x j.succ
     have h4 : stE ι (n + 2) (s, x) (Fin.last n).succ = x := by rw [Fin.succ_last]; exact stE_last s x
-    rw [Module.End.mul_apply, h2, map_smul, Finsupp.smul_apply, smul_eq_mul, Fin.prod_univ_castSucc, h4]
+    have h5 : F (δ x • single (s, x) 1) (s, x) = δ x * F (single (s, x) 1) (s, x) :=
+      DFunLike.congr_fun (LinearMap.map_smul F (δ x) (single ((s, x) : Strand ι (n + 2)) 1)) (s, x)
+    rw [Module.End.mul_apply, h2]
+    refine (congrArg (_ * ·) h5).trans ?_
+    rw [Fin.prod_univ_castSucc, h4]
     simp only [h3]
     ring
 
@@ -385,7 +390,7 @@ theorem exists_brd {n : ℕ} (b : BraidGroup n) : ∃ w, brd w = b := by
         rintro _ ⟨w, rfl⟩
         exact key w }
   have htop : S = ⊤ := by
-    rw [eq_top_iff, ← PresentedGroup.closure_range_of, Subgroup.closure_le]
+    refine eq_top_iff.2 (le_of_eq_of_le (PresentedGroup.closure_range_of _).symm ((Subgroup.closure_le _).2 ?_))
     rintro _ ⟨i, rfl⟩
     exact ⟨[(i, true)], by rw [brd, brd, one_mul]; rfl⟩
   have h : b ∈ S := by rw [htop]; exact Subgroup.mem_top b
@@ -434,7 +439,8 @@ theorem jonesPoly_eq (n : ℕ) (w : List (Fin n × Bool)) (d : ℕ) :
     rw [show (0 : Fin 1) = Fin.last 0 from rfl]
     exact (congrArg Fin.val this).trans (Fin.val_zero N)
   rw [h3] at h2
-  rw [jonesPoly, Enhanced.openInv, rep_brd, h1, LinearMap.smul_apply, Finsupp.smul_apply, smul_eq_mul, nF]
+  rw [jonesPoly, Enhanced.openInv, rep_brd, h1, LinearMap.smul_apply, nF]
+  refine (Finsupp.smul_apply ..).trans ?_
   refine congrArg₂ (· * ·) ?_ h2
   change (((tU ^ ((N : ℤ) ^ 2 - 1)) ^ _ * (1 : (LaurentPolynomial ℤ)ˣ) ^ _ : (LaurentPolynomial ℤ)ˣ) : LaurentPolynomial ℤ) = _
   rw [one_zpow, mul_one, ← zpow_mul, writhe_brd, zp]

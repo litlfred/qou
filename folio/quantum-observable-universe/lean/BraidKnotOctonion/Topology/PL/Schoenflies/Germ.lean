@@ -249,7 +249,7 @@ theorem Germ.exists_rim (h1 : Q.OneSided φ c) (hs : ∀ t u, Set.range (Q.P t) 
       by_cases hxt : x ∈ convexHull ℝ (Set.range (Q.P t))
       · exact Filter.Eventually.of_forall fun α ht h => hcon t ht hxt α h
       · obtain ⟨ε', h4, h5⟩ := exists_small_comb (p := (· ∉ convexHull ℝ (Set.range (Q.P t))))
-          ((Set.finite_range (Q.P t)).isClosed_convexHull.isOpen_compl.mem_nhds hxt) u 0
+          (((Set.finite_range (Q.P t)).isClosed_convexHull ℝ).isOpen_compl.mem_nhds hxt) u 0
         refine Metric.eventually_nhds_iff.2 ⟨ε', h4, fun α hα _ _ => ?_⟩
         have := h5 α 0 (by simpa using hα) (by simpa using h4)
         simpa using this

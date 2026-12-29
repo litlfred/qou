@@ -7,6 +7,7 @@ import Mathlib.Data.Matrix.Basic
 import Mathlib.Data.Matrix.Basis
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # Nakayama-Twisted Frobenius Comultiplication and Ambidextrous Adjunction

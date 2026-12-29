@@ -1,5 +1,8 @@
 import MathlibExt.ThreeSymmetric
 import Mathlib.Algebra.Star.Module
+import Mathlib.Tactic.NoncommRing
+
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 /-!
 # Real forms of the inner 3-symmetric Lie algebras
@@ -98,8 +101,8 @@ def skewConj (u : Aˣ) (hu : star (u : A) = ↑u⁻¹) : skew R A →ₗ⁅R⁆ 
     have h : star (↑u⁻¹ : A) = u := by rw [← hu, star_star]
     rw [mem_skew, conj_apply, star_mul, star_mul, hu, h, mem_skew.mp x.2]
     noncomm_ring⟩
-  map_add' x y := Subtype.ext (LieHom.map_add (conj R u) (x : A) y)
-  map_smul' c x := Subtype.ext (LieHom.map_smul (conj R u) c (x : A))
+  map_add' x y := Subtype.ext (map_add (conj R u) (x : A) y)
+  map_smul' c x := Subtype.ext (map_smul (conj R u) c (x : A))
   map_lie' {x y} := Subtype.ext (LieHom.map_lie (conj R u) (x : A) y)
 
 variable {u : Aˣ} (hu : star (u : A) = ↑u⁻¹)
