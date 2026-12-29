@@ -1,0 +1,3 @@
+dimension 2 ceiling proved for m >= 734
+dimension 3 ceiling proved for m >= 6043
+dimension 4 ceiling proved for m >= 20921
