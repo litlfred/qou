@@ -12,8 +12,10 @@
   ],
   "label": "cor:descartes-braid-structure",
   "kind": "corollary",
-  "title": "Braid-group structure of a Descartes universe",
+  "title": "Binary dihedral image of $B_3$ and its colour-sector copies of $S_3$ in $S_5$",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-su2-generators",
+    "papers/quantum-observable-universe/blocks/prop-descartes-rho3-faithful",
     "papers/quantum-observable-universe/blocks/prop-braid-action-tensor",
     "papers/quantum-observable-universe/blocks/def-color-sector-coords",
     "papers/quantum-observable-universe/blocks/rem-r-matrix-braiding",
@@ -28,7 +30,7 @@
     "braid-group",
     "dic3"
   ],
-  "leanRef": "qou:QOU.Archimedean.descartes_braid_structure_statement",
+  "leanRef": "qou:QOU.Archimedean.descartes_braid_dic3_statement",
   "text": "descartes-braid-structure.md",
   "leanSource": "descartes-braid-structure.lean",
   "provenance": "authored"

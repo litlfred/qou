@@ -181,4 +181,12 @@ theorem bring_trefoil_cinquefoil_channel_statement :
   ⟨bring_trefoil_cinquefoil_channel, fun hG hX g x => order_five_acts_trivially_on_three hG hX g x,
     quintic_gauss_sum_eq_sqrt_five, quintic_gauss_sum_sq_eq_five⟩
 
+/-- **`lem:quintic-gauss-sum-sqrt5`.** The quadratic Gauss sum of `ℤ₅` is `+√5`, and its square
+is `5`. -/
+-- Ref: [washington1997] Washington, *Introduction to Cyclotomic Fields* (GTM 83)
+theorem quintic_gauss_sum_statement :
+    1 + zeta5 ^ 1 + zeta5 ^ 4 + zeta5 ^ 9 + zeta5 ^ 16 = (Real.sqrt 5 : ℂ) ∧
+    (1 + zeta5 ^ 1 + zeta5 ^ 4 + zeta5 ^ 9 + zeta5 ^ 16) ^ 2 = 5 :=
+  ⟨quintic_gauss_sum_eq_sqrt_five, quintic_gauss_sum_sq_eq_five⟩
+
 end QOU.BringChiralCinquefoil

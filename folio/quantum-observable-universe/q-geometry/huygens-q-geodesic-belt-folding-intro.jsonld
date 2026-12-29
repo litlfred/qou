@@ -13,7 +13,7 @@
   "label": "prose:huygens-q-geodesic-belt-folding-intro",
   "kind": "prose",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-high-energy-impact-folding-rebound",
+    "papers/quantum-observable-universe/blocks/prop-qtetrahedron-hinge-fold-stokes",
     "papers/quantum-observable-universe/blocks/prop-q-cell-fcc-deficit-closed-form"
   ],
   "cites": [

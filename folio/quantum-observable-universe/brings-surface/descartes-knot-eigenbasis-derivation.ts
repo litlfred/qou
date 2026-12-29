@@ -7,7 +7,7 @@ export default remark({
   tags: ["archimedean-universe", "knot-invariant", "hecke-algebra", "schur-weyl"],
   uses: [
     "cor:descartes-knot-eigenbasis",
-    "cor:descartes-braid-structure",
+    "prop:descartes-rho3-faithful",
     "thm:jones-markov-trace",
     "prop:knot-eigenbasis-complete",
     "prop:descartes-knot-eigenbasis-general-q",

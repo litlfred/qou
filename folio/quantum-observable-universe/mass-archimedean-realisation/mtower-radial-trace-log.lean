@@ -310,4 +310,52 @@ theorem mtower_radial_trace_log {q : ℝ} (hq : 1 < q) :
     have h := midpoint_weight (K := ℝ) (Units.mk0 q hq') m
     simpa only [Ring.inverse_eq_inv', Units.val_inv_eq_inv_val, Units.val_mk0] using h
 
+/-- **`prop:mtower-radial-trace-log`.** The symmetric $q$-difference equation with $F(0) = 0$ and continuity at $0$, uniqueness of such a solution, the linear coefficient solve, and the Verma trace-log. -/
+theorem mtower_jackson_trace_log_statement {q : ℝ} (hq : 1 < q) :
+    (∀ x, 0 ≤ x → towerSum q (q * x) - towerSum q (x / q) = (q - q⁻¹) * Real.log (1 + x)) ∧
+    towerSum q 0 = 0 ∧
+    ContinuousWithinAt (towerSum q) (Set.Ici 0) 0 ∧
+    (∀ G : ℝ → ℝ, (∀ x, 0 ≤ x → G (q * x) - G (x / q) = (q - q⁻¹) * Real.log (1 + x)) →
+        G 0 = 0 → ContinuousWithinAt G (Set.Ici 0) 0 → ∀ x, 0 ≤ x → G x = towerSum q x) ∧
+    (∀ (n : ℕ) (a c : ℝ), 1 ≤ n → a * (q ^ n - q⁻¹ ^ n) = (q - q⁻¹) * c →
+        a = c * ((q - q⁻¹) * (q ^ n - q⁻¹ ^ n)⁻¹)) ∧
+    (∀ x : ℝ, (q - q⁻¹) * ∑' m : ℕ, q⁻¹ ^ (2 * m + 1) = 1 ∧
+        towerSum q x * ∑' m : ℕ, q⁻¹ ^ (2 * m + 1) =
+          ∑' m : ℕ, Real.log (1 + x * q⁻¹ ^ (2 * m + 1))) :=
+  have h := mtower_radial_trace_log hq
+  ⟨h.1,
+    h.2.1,
+    h.2.2.1,
+    h.2.2.2.1,
+    h.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.1⟩
+
+/-- **`prop:mtower-verma-bar-and-framing-selection`.** Verma weight sums, bar invariance of the symmetric $q$-integer, the coefficient quotient, the log-determinant power series, bar selection of $\lambda = -1$, the framing from the two Markov stabilisations at $z = q^3/(q^2+1)$, and the per-strand factor. -/
+theorem mtower_verma_bar_framing_statement {q : ℝ} (hq : 1 < q) :
+    (∀ (l : ℝ) (n : ℕ), 1 ≤ n → HasSum (fun m : ℕ => (q ^ l * q⁻¹ ^ (2 * m)) ^ n)
+        ((q ^ l) ^ n * (1 - (q⁻¹ ^ 2) ^ n)⁻¹)) ∧
+    (∀ n : ℕ, (q⁻¹ ^ n - q⁻¹⁻¹ ^ n) * (q - q⁻¹) = (q ^ n - q⁻¹ ^ n) * (q⁻¹ - q⁻¹⁻¹)) ∧
+    (∀ (l : ℝ) (k : ℕ),
+        (q ^ l) ^ (k + 1) * (1 - (q⁻¹ ^ 2) ^ (k + 1))⁻¹ * (q ^ l * (1 - q⁻¹ ^ 2)⁻¹)⁻¹ =
+          q ^ ((k : ℝ) * (l + 1)) * ((q - q⁻¹) * (q ^ (k + 1) - q⁻¹ ^ (k + 1))⁻¹)) ∧
+    (∀ l x : ℝ, |x| * q ^ l < 1 →
+        HasSum (fun k : ℕ => (-1) ^ k / (k + 1) *
+            (q ^ ((k : ℝ) * (l + 1)) * ((q - q⁻¹) * (q ^ (k + 1) - q⁻¹ ^ (k + 1))⁻¹)) * x ^ (k + 1))
+          ((∑' m : ℕ, Real.log (1 + x * (q ^ l * q⁻¹ ^ (2 * m)))) *
+            (∑' m : ℕ, q ^ l * q⁻¹ ^ (2 * m))⁻¹)) ∧
+    (∀ (l : ℝ) (k : ℕ), 1 ≤ k →
+        (q⁻¹ ^ ((k : ℝ) * (l + 1)) = q ^ ((k : ℝ) * (l + 1)) ↔ l = -1)) ∧
+    (∀ a b : ℝ, ((1 + q ^ 2) * q ^ (a + b) * (q ^ 3 / (q ^ 2 + 1)) = 1 ∧
+        (1 + q ^ 2) * q ^ (a - b) * (q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹)) = 1) ↔
+        (a = -1 ∧ b = -2)) ∧
+    (∀ a : ℝ, (1 + q⁻¹ ^ 2) * q⁻¹ ^ a = (1 + q ^ 2) * q ^ a ↔ a = -1) :=
+  have h := mtower_radial_trace_log hq
+  ⟨h.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
+
 end QOU.MTowerF10.RadialTraceLog

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-qtetrahedron-hinge-fold-stokes",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:qtetrahedron-hinge-fold-stokes",
+  "kind": "proposition",
+  "title": "Hinge folding of a $q$-tetrahedron onto one facet: Yekutieli Stokes relation and folding cost",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-electrical-network"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-qtetrahedron-hinge-fold-stokes"
+  ],
+  "tags": [
+    "electrical-network",
+    "topological-folding",
+    "non-abelian-stokes",
+    "q-tetrahedron"
+  ],
+  "leanRef": "qou:QOU.QuantumNetworks.high_energy_impact_folding_rebound",
+  "text": "qtetrahedron-hinge-fold-stokes.md",
+  "provenance": "authored"
+}

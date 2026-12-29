@@ -24,7 +24,7 @@
     "q-dilogarithm",
     "jackson-integral"
   ],
-  "leanRef": "qou:QOU.MTowerF10.RadialTraceLog.mtower_radial_trace_log",
+  "leanRef": "qou:QOU.MTowerF10.RadialTraceLog.mtower_jackson_trace_log_statement",
   "text": "mtower-radial-trace-log.md",
   "leanSource": "mtower-radial-trace-log.lean",
   "provenance": "authored"

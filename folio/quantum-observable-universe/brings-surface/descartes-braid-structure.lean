@@ -500,4 +500,56 @@ theorem descartes_braid_structure_statement {R : Type*} [CommRing R] {q qinv : R
     dic3ToS3_surjective_and_ker.1, b3, b4, colour_sectors_in_s5.2.2.2.1,
     colour_sectors_in_s5.2.2.2.2.1, colour_sectors_in_s5.2.2.2.2.2⟩
 
+/-- **`prop:descartes-rho3-faithful`.** For the explicit `U_q(𝔰𝔲₂)` braiding `Ř` on
+`(Fin 2)³ → R`: the two generators satisfy the braid relation; `ρ₃` (`σ₁ ↦ Ř ⊗ 1`,
+`σ₂ ↦ 1 ⊗ Ř`) is built from the same `Ř`; `ρ₃` is faithful for generic `q` and for every
+unit `q` with `q⁻²` generating a Laurent polynomial ring; and on the plane spanned by
+`u₁ = e₀₁₀ - q⁻¹e₁₀₀`, `u₂ = qe₀₀₁ - e₀₁₀`, `ρ₃` is the reduced Burau representation at
+`t = q⁻²` twisted by `q^{writhe}`. -/
+-- Ref: [kassel2008] Kassel–Turaev, *Braid Groups*, Ch. 3
+theorem descartes_rho3_faithful_statement {R : Type*} [CommRing R] {q qinv : R}
+    (hq : q * qinv = 1) :
+    (braidGen1 q qinv).comp ((braidGen2 q qinv).comp (braidGen1 q qinv)) =
+      (braidGen2 q qinv).comp ((braidGen1 q qinv).comp (braidGen2 q qinv)) ∧
+    (∀ (v : Fin 2 × Fin 2 → R) (i j : Fin 2),
+      rCheckOp q qinv v (i, j) = QOU.BurauB3.rck q qinv (fun x y => v (x, y)) i j) ∧
+    Function.Injective (QOU.BurauB3.rho3 QOU.BurauB3.tL) ∧
+    (∀ (S : Type) [CommRing S] (qU : Sˣ) (φ : LaurentPolynomial ℤ →+* S),
+      Function.Injective φ → φ (LaurentPolynomial.T 1) = ((qU⁻¹ : Sˣ) : S) ^ 2 →
+      Function.Injective (QOU.BurauB3.rho3 qU)) ∧
+    (∀ (S : Type) [CommRing S] (qU t : Sˣ), (t : S) = ((qU⁻¹ : Sˣ) : S) ^ 2 →
+      ∀ (g : QOU.BurauB3.B3) (x : Fin 2 → S),
+        (QOU.BurauB3.rho3 qU g : QOU.BurauB3.V3 S →ₗ[S] QOU.BurauB3.V3 S)
+            (QOU.BurauB3.iota qU x) =
+          QOU.BurauB3.iota qU
+            ((QOU.BurauB3.burauQE qU t g : Module.End S (Fin 2 → S)) x)) :=
+  ⟨(descartes_braid_structure hq).1, rCheckOp_eq_rck q qinv,
+    QOU.BurauB3.rho3_generic_injective,
+    fun _ _ qU φ hφ hT => QOU.BurauB3.rho3_injective qU φ hφ hT,
+    fun _ _ qU _ ht g x => QOU.BurauB3.rho3_iota qU ht g x⟩
+
+/-- **`cor:descartes-braid-structure`, items 1 and 2.** `ψ(σ₁) = β`, `ψ(σ₂) = α²β` satisfy
+the braid relation and generate `Dic₃` of order `12`; the composite to `S₃` hits two distinct
+transpositions and `dic3ToS3` is onto; the three colour-sector embeddings `S₃ ↪ S₅` are
+injective, conjugate in `S₅` and pairwise distinct. -/
+theorem descartes_braid_dic3_statement :
+    Fintype.card Dic3 = 12 ∧
+    dic3Psi2 = dic3GenA ^ 2 * dic3GenX ∧
+    dic3Sigma1 * dic3Psi2 * dic3Sigma1 = dic3Psi2 * dic3Sigma1 * dic3Psi2 ∧
+    Subgroup.closure ({dic3Sigma1, dic3Psi2} : Set Dic3) = ⊤ ∧
+    Function.Surjective dic3ToS3 ∧
+    dic3ToS3 dic3Sigma1 = Equiv.swap 0 1 ∧
+    dic3ToS3 dic3Psi2 = Equiv.swap 1 2 ∧
+    (∀ c : Fin 3, Function.Injective (colourSectorHom c)) ∧
+    (∀ c : Fin 3, ∃ g : Equiv.Perm (Fin 5),
+      ∀ σ : Equiv.Perm (Fin 3),
+        colourSectorHom c σ = g * colourSectorHom 0 σ * g⁻¹) ∧
+    (∀ c₁ c₂ : Fin 3, c₁ ≠ c₂ →
+      ∃ σ : Equiv.Perm (Fin 3),
+        colourSectorHom c₁ σ ∉ (colourSectorHom c₂).range) := by
+  obtain ⟨b1, b2, b3, b4⟩ := dic3Psi_braid_closure_image
+  exact ⟨dic3_presentation_and_card.1, dic3Psi2_eq, b1, b2,
+    dic3ToS3_surjective_and_ker.1, b3, b4, colour_sectors_in_s5.2.2.2.1,
+    colour_sectors_in_s5.2.2.2.2.1, colour_sectors_in_s5.2.2.2.2.2⟩
+
 end QOU.Archimedean

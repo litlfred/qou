@@ -14,7 +14,11 @@
   "kind": "prose",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
-    "papers/quantum-observable-universe/blocks/rem-q-generic-ground-ring"
+    "papers/quantum-observable-universe/blocks/rem-q-generic-ground-ring",
+    "papers/quantum-observable-universe/blocks/thm-ontological-transcription-counting-ring",
+    "papers/quantum-observable-universe/blocks/ex-dyadic-and-jet-blindness",
+    "papers/quantum-observable-universe/blocks/cor-accuracy-brackets-separate-classes",
+    "papers/quantum-observable-universe/blocks/rem-quantum-universe-vacuum-transcription-faithful"
   ],
   "text": "aether-transcription-uniqueness-intro.md",
   "provenance": "authored"

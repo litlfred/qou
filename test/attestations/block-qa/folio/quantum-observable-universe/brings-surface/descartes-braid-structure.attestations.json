@@ -212,6 +212,22 @@
         "reviewed_at": "2026-12-11T15:39:04.635Z",
         "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
         "evidence": "md items 1-3 vs descartes-braid-structure.lean descartes_braid_structure_statement: Rcheck braid relation and match with BurauB3.rck, rho3 (on V3 = V^{x3}) injective generically and under any injective specialisation t->q^{-2}; Dic3 card 12, psi(sigma2)=xa 4 = alpha^2 beta, braid relation, closure = top, onto S3 with images (0 1),(1 2); colour-sector embeddings injective, S5-conjugate, distinct. Axioms standard (compiled with private BurauB3Faithful olean)."
+      },
+      {
+        "field_hash": {
+          "md": "bb18ce869bb1",
+          "ts": "285bdfa9f39d",
+          "lean": "2201c10aa5b8",
+          "lean_statement": "40bf14cc41c7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-splits",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b2c2872590baef396e76254fc7e06147ccbf07c",
+        "evidence": "Narrowed to the Dic3 image and the S3 colour sectors in S5; descartes_braid_dic3_statement states these; composed from existing theorems, not lean-direct checked (BurauB3Faithful imports MathlibContrib)."
       }
     ],
     "proof-rater-strategy-clarity": [

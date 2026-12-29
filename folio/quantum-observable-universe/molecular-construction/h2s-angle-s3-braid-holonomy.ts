@@ -65,6 +65,7 @@ export default conjecture({
     "prop:chirality-residue-mass-term",
     "def:bar-involution",
     "prop:bring-trefoil-cinquefoil-channel",
+    "lem:quintic-gauss-sum-sqrt5",
   ],
   tags: [
     "H2S",

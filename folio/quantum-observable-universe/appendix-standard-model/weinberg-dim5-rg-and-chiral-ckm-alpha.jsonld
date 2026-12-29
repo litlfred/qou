@@ -12,12 +12,11 @@
   ],
   "label": "thm:weinberg-dim5-rg-and-chiral-ckm-alpha",
   "kind": "theorem",
-  "title": "Dimension-five Weinberg-operator one-loop $\\mathrm{SU}(2)_L$ and Higgs-leg cancellations, Weinberg--Dashen--Kaplan--Manohar chiral quark-mass ellipse identities, and skew-Cayley $V_{ub}$ holonomy interference",
+  "title": "Dimension-five Weinberg-operator coefficient identities: $mathrm{SU}(2)_L$ elimination, positivity and Higgs-leg cancellation",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
     "papers/quantum-observable-universe/blocks/thm-two-stage-weinberg-chiral-threshold-rg",
     "papers/quantum-observable-universe/blocks/thm-weinberg-rg-and-strange-meson-channel",
-    "papers/quantum-observable-universe/blocks/thm-nearest-neighbor-complex-cayley-su3",
     "papers/quantum-observable-universe/blocks/thm-higgs-plancherel-and-spectral-quartic"
   ],
   "proofs": [
@@ -25,25 +24,15 @@
   ],
   "cites": [
     "references/babu-leung-pantaleone1993",
-    "references/antusch-drees-kersten-lindner-ratz2001",
-    "references/dashen1969",
-    "references/weinberg1977-quark-masses",
-    "references/gasser-leutwyler1982",
-    "references/kaplan-manohar1986",
-    "references/edge1978"
+    "references/antusch-drees-kersten-lindner-ratz2001"
   ],
   "tags": [
     "appendix",
     "standard-model",
     "weinberg-operator",
-    "renormalization-group",
-    "chiral-perturbation-theory",
-    "quark-masses",
-    "ckm",
-    "unitarity-triangle",
-    "strong-cp"
+    "renormalization-group"
   ],
-  "leanRef": "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.weinberg_dim5_rg_and_chiral_quark_ratio_statement",
+  "leanRef": "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.weinberg_dim5_coefficient_identities_statement",
   "text": "weinberg-dim5-rg-and-chiral-ckm-alpha.md",
   "leanSource": "weinberg-dim5-rg-and-chiral-ckm-alpha.lean",
   "provenance": "authored"

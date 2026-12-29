@@ -10,7 +10,7 @@ export default theorem({
     "prop:kron-groebner-elimination",
     "prop:suq2-kirchhoff-gyrator-right-hand-rule",
     "prop:electrical-collision-rewrite-bridge",
-    "prop:high-energy-impact-folding-rebound",
+    "prop:qtetrahedron-hinge-fold-stokes",
   ],
   cites: [
     "weyl1923",

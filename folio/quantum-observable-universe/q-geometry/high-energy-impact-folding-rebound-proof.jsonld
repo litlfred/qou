@@ -12,12 +12,9 @@
   ],
   "label": "prf:high-energy-impact-folding-rebound",
   "kind": "proof",
-  "title": "Proof of q-tetrahedron hinge Stokes cost, Rayleigh pleating stiffening, and two-stage fold-then-rebound",
+  "title": "Rayleigh pleating stiffening and two-stage fold-then-rebound",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-high-energy-impact-folding-rebound",
-    "papers/quantum-observable-universe/blocks/prop-kron-reduction",
-    "papers/quantum-observable-universe/blocks/prop-kennelly-stellar-exact",
-    "papers/quantum-observable-universe/blocks/prop-electrical-collision-rewrite-bridge"
+    "papers/quantum-observable-universe/blocks/prop-high-energy-impact-folding-rebound"
   ],
   "leanRef": "qou:QOU.QuantumNetworks.high_energy_impact_folding_rebound",
   "text": "high-energy-impact-folding-rebound-proof.md",

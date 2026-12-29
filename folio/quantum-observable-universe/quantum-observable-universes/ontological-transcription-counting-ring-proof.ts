@@ -4,13 +4,14 @@ export default proof({
   label: "prf:ontological-transcription-counting-ring",
   of: "thm:ontological-transcription-counting-ring",
   title:
-    "Proof of aether transcription into counting rings and monotonic observational refinement",
+    "Proof of aether transcription into counting rings: base-change naturality and counting towers",
   lean: {
-    ref: "qou:QOU.Core.OntologicalTranscriptionAndCountingTower.ObservableAccuracyTower.distinguishable_of_intervalsSeparatedAt",
+    ref: "qou:QOU.Core.OntologicalTranscriptionAndCountingTower.ontological_transcription_naturality_and_towers",
     validation: "leanok",
   },
   uses: [
     "thm:ontological-transcription-counting-ring",
+    "ex:dyadic-and-jet-blindness",
     "def:quantum-universe", "def:quantum-universe-model",
     "def:quantum-observable-universe",
     "def:aether-parameter",
