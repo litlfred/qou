@@ -1,3 +1,5 @@
+The idea is to split a morphism that involves both strands. Splitting the identity of a shared object shows that it is made of $\varnothing$. Splitting the double braiding leaves only a phase.
+
 *Item 1.* Let $X$ lie in both sectors. By [the splitting theorem](#prop:strands-split) the identity of $X$ is a sum of composites $g_k \circ f_k$ with $f_k \colon X \to \varnothing$ and $g_k \colon \varnothing \to X$. So $X$ is a direct summand of a finite sum of copies of $\varnothing$.
 
 *Item 2.* The double braiding $M_{V,X}$ is an endomorphism of $V \otimes X$. By the splitting theorem it is a sum of morphisms $f_k \otimes g_k$ with $f_k \colon V \to V$ and $g_k \colon X \to X$. Each $f_k$ is a multiple $r_k \cdot \mathrm{id}_V$, so $M_{V,X} = \mathrm{id}_V \otimes \chi$ with $\chi = \sum_k r_k g_k$. This is a meeting by a phase, and [a phase leaves no force](#prop:phase-or-force).
