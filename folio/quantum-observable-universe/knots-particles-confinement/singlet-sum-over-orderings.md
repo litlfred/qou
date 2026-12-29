@@ -10,7 +10,7 @@ $$
 
 **What this says about the proton's normaliser.** The scaling $u\,S$ closes to $u\,c$, so the normaliser $q^k\,[3]_q!$ has $u = q^{k+3}$. Take $R = \mathbb{Z}[q, q^{-1}]$, which has the map $\theta$.
 
-- By item 1, a sum over braids that lift the six orderings, with the empty braid counted once, never has $k = 0$, whatever the signs of its crossings and whatever the weights of the other five braids. This uses no mass relation. The [mass relations](#prop:normaliser-power-from-mass-relations) exclude $k = 0$ by measured inequalities.
+- Take a sum over braids that lift the six orderings, with the empty braid counted once. By item 1 it never has $k = 0$. The signs of the crossings and the weights of the other five braids do not matter. This uses no mass relation. The [mass relations](#prop:normaliser-power-from-mass-relations) exclude $k = 0$ by measured inequalities.
 - By item 2, if the weight is also a product over crossings, then $k = -3$ with positive crossings and $k = 3$ with negative ones.
 - By item 3, the normaliser and the [Planck constant](#def:quantum-planck-constant) $\hbar_q = 1 - q^{-1} = 1 + x$ are functions of the one number $x$. For a negative crossing $x$ is replaced by $-q$, which gives $1 - q$ and the power $k = 3$. If both are read from the same crossing, the choice between the two powers is the [choice of root](#prop:normaliser-at-the-two-roots).
 
