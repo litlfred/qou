@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "isaev-pyatov2009",
+  "type": "article-journal",
+  "title": "Spectral extension of the quantum group cotangent bundle",
+  "author": [
+    {
+      "family": "Isaev",
+      "given": "Alexei P."
+    },
+    {
+      "family": "Pyatov",
+      "given": "Pavel"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "volume": "288",
+  "page": "1137-1179",
+  "DOI": "10.1007/s00220-009-0785-5",
+  "URL": "https://arxiv.org/abs/0812.2225",
+  "note": "arXiv:0812.2225. Example 4.3: the ribbon element generates the discrete time evolution."
+}
