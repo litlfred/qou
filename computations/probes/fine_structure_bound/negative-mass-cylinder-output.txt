@@ -1,0 +1,4 @@
+m -0.7 t 0.1: det<0 0.294, sampled Z / exact Z 1.006 +- 0.042
+m -0.7 t 1.0: det<0 0.480, sampled Z / exact Z -33.152 +- 53.588
+m -0.5 t 1.0: det<0 0.459, sampled Z / exact Z 1.127 +- 0.508
+m -0.3 t 1.0: det<0 0.000, sampled Z / exact Z 0.990 +- 0.019

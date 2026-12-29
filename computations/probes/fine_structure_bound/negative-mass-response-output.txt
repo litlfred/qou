@@ -1,0 +1,123 @@
+N3 m -0.5 direct (459.7168438454842-2.1045413066289374e-31j) many-body 459.71684384543823
+N3 m 0.3 direct (30382.954393534237-1.0303664662416567e-29j) many-body 30382.954393533288
+nf 1 L 2 m -1.45 t 0.1 min eig T 0.0e+00 P(kmin) 0.7354 P(pi) 0.1962 t*P(kmin) 0.0735 claims hold (control)
+nf 1 L 2 m -1.45 t 1.0 min eig T 0.0e+00 P(kmin) 0.4436 P(pi) 0.1637 t*P(kmin) 0.4436 claims hold (control)
+nf 1 L 2 m -1.2 t 0.1 min eig T 0.0e+00 P(kmin) 0.4709 P(pi) 0.2134 t*P(kmin) 0.0471 claims hold (control)
+nf 1 L 2 m -1.2 t 1.0 min eig T 0.0e+00 P(kmin) 0.4179 P(pi) 0.1902 t*P(kmin) 0.4179 claims hold (control)
+nf 1 L 2 m -0.95 t 0.1 min eig T 0.0e+00 P(kmin) 0.3204 P(pi) 0.1933 t*P(kmin) 0.0320 claims hold
+nf 1 L 2 m -0.95 t 1.0 min eig T 0.0e+00 P(kmin) 0.2843 P(pi) 0.1779 t*P(kmin) 0.2843 claims hold
+nf 1 L 2 m -0.7 t 0.1 min eig T 0.0e+00 P(kmin) 0.6955 P(pi) 0.1357 t*P(kmin) 0.0695 claims hold
+nf 1 L 2 m -0.7 t 1.0 min eig T 0.0e+00 P(kmin) 0.3836 P(pi) 0.1010 t*P(kmin) 0.3836 claims hold
+nf 1 L 2 m -0.5 t 0.1 min eig T 0.0e+00 P(kmin) 0.4409 P(pi) 0.0850 t*P(kmin) 0.0441 claims hold
+nf 1 L 2 m -0.5 t 1.0 min eig T 0.0e+00 P(kmin) 0.1774 P(pi) 0.0575 t*P(kmin) 0.1774 claims hold
+nf 1 L 2 m -0.3 t 0.1 min eig T 0.0e+00 P(kmin) 0.2049 P(pi) 0.0539 t*P(kmin) 0.0205 claims hold
+nf 1 L 2 m -0.3 t 1.0 min eig T 0.0e+00 P(kmin) 0.0846 P(pi) 0.0352 t*P(kmin) 0.0846 claims hold
+nf 1 L 2 m -0.1 t 0.1 min eig T 0.0e+00 P(kmin) 0.1034 P(pi) 0.0353 t*P(kmin) 0.0103 claims hold
+nf 1 L 2 m -0.1 t 1.0 min eig T 0.0e+00 P(kmin) 0.0456 P(pi) 0.0228 t*P(kmin) 0.0456 claims hold
+nf 1 L 2 m 0 t 0.1 min eig T 0.0e+00 P(kmin) 0.0763 P(pi) 0.0289 t*P(kmin) 0.0076 claims hold
+nf 1 L 2 m 0 t 1.0 min eig T 0.0e+00 P(kmin) 0.0347 P(pi) 0.0186 t*P(kmin) 0.0347 claims hold
+nf 1 L 2 m 0.1 t 0.1 min eig T 0.0e+00 P(kmin) 0.0576 P(pi) 0.0239 t*P(kmin) 0.0058 claims hold
+nf 1 L 2 m 0.1 t 1.0 min eig T 0.0e+00 P(kmin) 0.0270 P(pi) 0.0153 t*P(kmin) 0.0270 claims hold
+nf 1 L 2 m 0.5 t 0.1 min eig T 0.0e+00 P(kmin) 0.0223 P(pi) 0.0120 t*P(kmin) 0.0022 claims hold
+nf 1 L 2 m 0.5 t 1.0 min eig T 0.0e+00 P(kmin) 0.0114 P(pi) 0.0077 t*P(kmin) 0.0114 claims hold
+nf 1 L 3 m -1.45 t 0.1 min eig T -1.3e-01 P(kmin) 1.0614 P(pi) 0.2061 t*P(kmin) 0.1061 claims hold (control)
+nf 1 L 3 m -1.45 t 1.0 min eig T -1.3e-01 P(kmin) 0.7394 P(pi) 0.1729 t*P(kmin) 0.7394 claims hold (control)
+nf 1 L 3 m -1.2 t 0.1 min eig T 0.0e+00 P(kmin) 0.3300 P(pi) 0.2268 t*P(kmin) 0.0330 claims hold (control)
+nf 1 L 3 m -1.2 t 1.0 min eig T 0.0e+00 P(kmin) 0.3141 P(pi) 0.2057 t*P(kmin) 0.3141 claims hold (control)
+nf 1 L 3 m -0.95 t 0.1 min eig T 0.0e+00 P(kmin) 0.3240 P(pi) 0.2205 t*P(kmin) 0.0324 claims hold
+nf 1 L 3 m -0.95 t 1.0 min eig T 0.0e+00 P(kmin) 0.2870 P(pi) 0.2005 t*P(kmin) 0.2870 claims hold
+nf 1 L 3 m -0.7 t 0.1 min eig T 0.0e+00 P(kmin) 0.5745 P(pi) 0.1868 t*P(kmin) 0.0574 claims hold
+nf 1 L 3 m -0.7 t 1.0 min eig T 0.0e+00 P(kmin) 0.5399 P(pi) 0.1435 t*P(kmin) 0.5399 claims hold
+nf 1 L 3 m -0.5 t 0.1 min eig T 0.0e+00 P(kmin) 1.0168 P(pi) 0.1306 t*P(kmin) 0.1017 claims hold
+nf 1 L 3 m -0.5 t 1.0 min eig T 0.0e+00 P(kmin) 0.3595 P(pi) 0.0796 t*P(kmin) 0.3595 claims hold
+nf 1 L 3 m -0.3 t 0.1 min eig T 0.0e+00 P(kmin) 0.5416 P(pi) 0.0812 t*P(kmin) 0.0542 claims hold
+nf 1 L 3 m -0.3 t 1.0 min eig T 0.0e+00 P(kmin) 0.1500 P(pi) 0.0466 t*P(kmin) 0.1500 claims hold
+nf 1 L 3 m -0.1 t 0.1 min eig T 0.0e+00 P(kmin) 0.2348 P(pi) 0.0510 t*P(kmin) 0.0235 claims hold
+nf 1 L 3 m -0.1 t 1.0 min eig T 0.0e+00 P(kmin) 0.0712 P(pi) 0.0289 t*P(kmin) 0.0712 claims hold
+nf 1 L 3 m 0 t 0.1 min eig T 0.0e+00 P(kmin) 0.1597 P(pi) 0.0409 t*P(kmin) 0.0160 claims hold
+nf 1 L 3 m 0 t 1.0 min eig T 0.0e+00 P(kmin) 0.0515 P(pi) 0.0232 t*P(kmin) 0.0515 claims hold
+nf 1 L 3 m 0.1 t 0.1 min eig T 0.0e+00 P(kmin) 0.1118 P(pi) 0.0330 t*P(kmin) 0.0112 claims hold
+nf 1 L 3 m 0.1 t 1.0 min eig T 0.0e+00 P(kmin) 0.0384 P(pi) 0.0189 t*P(kmin) 0.0384 claims hold
+nf 1 L 3 m 0.5 t 0.1 min eig T 0.0e+00 P(kmin) 0.0346 P(pi) 0.0154 t*P(kmin) 0.0035 claims hold
+nf 1 L 3 m 0.5 t 1.0 min eig T 0.0e+00 P(kmin) 0.0144 P(pi) 0.0090 t*P(kmin) 0.0144 claims hold
+nf 1 L 4 m -1.45 t 0.1 min eig T -2.2e-01 P(kmin) 0.7867 P(pi) 0.2113 t*P(kmin) 0.0787 claims hold (control)
+nf 1 L 4 m -1.45 t 1.0 min eig T -2.5e-01 P(kmin) 0.8125 P(pi) 0.1788 t*P(kmin) 0.8125 claims hold (control)
+nf 1 L 4 m -1.2 t 0.1 min eig T -7.7e-03 P(kmin) 0.3219 P(pi) 0.2322 t*P(kmin) 0.0322 claims hold (control)
+nf 1 L 4 m -1.2 t 1.0 min eig T -9.6e-03 P(kmin) 0.2913 P(pi) 0.2106 t*P(kmin) 0.2913 claims hold (control)
+nf 1 L 4 m -0.95 t 0.1 min eig T 0.0e+00 P(kmin) 0.3279 P(pi) 0.2330 t*P(kmin) 0.0328 claims hold
+nf 1 L 4 m -0.95 t 1.0 min eig T 0.0e+00 P(kmin) 0.2896 P(pi) 0.2103 t*P(kmin) 0.2896 claims hold
+nf 1 L 4 m -0.7 t 0.1 min eig T 0.0e+00 P(kmin) 0.4428 P(pi) 0.2095 t*P(kmin) 0.0443 claims hold
+nf 1 L 4 m -0.7 t 1.0 min eig T 0.0e+00 P(kmin) 0.4548 P(pi) 0.1691 t*P(kmin) 0.4548 claims hold
+nf 1 L 4 m -0.5 t 0.1 min eig T 0.0e+00 P(kmin) 1.1107 P(pi) 0.1639 t*P(kmin) 0.1111 claims hold
+nf 1 L 4 m -0.5 t 1.0 min eig T 0.0e+00 P(kmin) 0.5401 P(pi) 0.0949 t*P(kmin) 0.5401 claims hold
+nf 1 L 4 m -0.3 t 0.1 min eig T 0.0e+00 P(kmin) 0.9889 P(pi) 0.1028 t*P(kmin) 0.0989 claims hold
+nf 1 L 4 m -0.3 t 1.0 min eig T 0.0e+00 P(kmin) 0.2118 P(pi) 0.0536 t*P(kmin) 0.2118 claims hold
+nf 1 L 4 m -0.1 t 0.1 min eig T 0.0e+00 P(kmin) 0.4075 P(pi) 0.0624 t*P(kmin) 0.0408 claims hold
+nf 1 L 4 m -0.1 t 1.0 min eig T 0.0e+00 P(kmin) 0.0912 P(pi) 0.0324 t*P(kmin) 0.0912 claims hold
+nf 1 L 4 m 0 t 0.1 min eig T 0.0e+00 P(kmin) 0.2600 P(pi) 0.0491 t*P(kmin) 0.0260 claims hold
+nf 1 L 4 m 0 t 1.0 min eig T 0.0e+00 P(kmin) 0.0637 P(pi) 0.0257 t*P(kmin) 0.0637 claims hold
+nf 1 L 4 m 0.1 t 0.1 min eig T 0.0e+00 P(kmin) 0.1711 P(pi) 0.0391 t*P(kmin) 0.0171 claims hold
+nf 1 L 4 m 0.1 t 1.0 min eig T 0.0e+00 P(kmin) 0.0460 P(pi) 0.0207 t*P(kmin) 0.0460 claims hold
+nf 1 L 4 m 0.5 t 0.1 min eig T 0.0e+00 P(kmin) 0.0443 P(pi) 0.0173 t*P(kmin) 0.0044 claims hold
+nf 1 L 4 m 0.5 t 1.0 min eig T 0.0e+00 P(kmin) 0.0161 P(pi) 0.0096 t*P(kmin) 0.0161 claims hold
+nf 1 L 5 m -1.45 t 0.1 min eig T -2.8e-01 P(kmin) 0.5708 P(pi) 0.2125 t*P(kmin) 0.0571 claims hold (control)
+nf 1 L 5 m -1.45 t 1.0 min eig T -3.2e-01 P(kmin) 0.7135 P(pi) 0.1825 t*P(kmin) 0.7135 claims hold (control)
+nf 1 L 5 m -1.2 t 0.1 min eig T -5.9e-02 P(kmin) 0.3257 P(pi) 0.2350 t*P(kmin) 0.0326 claims hold (control)
+nf 1 L 5 m -1.2 t 1.0 min eig T -7.5e-02 P(kmin) 0.2904 P(pi) 0.2129 t*P(kmin) 0.2904 claims hold (control)
+nf 1 L 5 m -0.95 t 0.1 min eig T 0.0e+00 P(kmin) 0.3306 P(pi) 0.2397 t*P(kmin) 0.0331 claims hold
+nf 1 L 5 m -0.95 t 1.0 min eig T 0.0e+00 P(kmin) 0.2913 P(pi) 0.2155 t*P(kmin) 0.2913 claims hold
+nf 1 L 5 m -0.7 t 0.1 min eig T 0.0e+00 P(kmin) 0.4178 P(pi) 0.2213 t*P(kmin) 0.0418 claims hold
+nf 1 L 5 m -0.7 t 1.0 min eig T 0.0e+00 P(kmin) 0.3768 P(pi) 0.1824 t*P(kmin) 0.3768 claims hold
+nf 1 L 5 m -0.5 t 0.1 min eig T 0.0e+00 P(kmin) 0.8809 P(pi) 0.1845 t*P(kmin) 0.0881 claims hold
+nf 1 L 5 m -0.5 t 1.0 min eig T 0.0e+00 P(kmin) 0.6819 P(pi) 0.1062 t*P(kmin) 0.6819 claims hold
+nf 1 L 5 m -0.3 t 0.1 min eig T 0.0e+00 P(kmin) 1.4016 P(pi) 0.1202 t*P(kmin) 0.1402 claims hold
+nf 1 L 5 m -0.3 t 1.0 min eig T 0.0e+00 P(kmin) 0.2660 P(pi) 0.0580 t*P(kmin) 0.2660 claims hold
+nf 1 L 5 m -0.1 t 0.1 min eig T 0.0e+00 P(kmin) 0.6062 P(pi) 0.0709 t*P(kmin) 0.0606 claims hold
+nf 1 L 5 m -0.1 t 1.0 min eig T 0.0e+00 P(kmin) 0.1061 P(pi) 0.0344 t*P(kmin) 0.1061 claims hold
+nf 1 L 5 m 0 t 0.1 min eig T 0.0e+00 P(kmin) 0.3680 P(pi) 0.0550 t*P(kmin) 0.0368 claims hold
+nf 1 L 5 m 0 t 1.0 min eig T 0.0e+00 P(kmin) 0.0721 P(pi) 0.0272 t*P(kmin) 0.0721 claims hold
+nf 1 L 5 m 0.1 t 0.1 min eig T 0.0e+00 P(kmin) 0.2299 P(pi) 0.0432 t*P(kmin) 0.0230 claims hold
+nf 1 L 5 m 0.1 t 1.0 min eig T 0.0e+00 P(kmin) 0.0511 P(pi) 0.0218 t*P(kmin) 0.0511 claims hold
+nf 1 L 5 m 0.5 t 0.1 min eig T 0.0e+00 P(kmin) 0.0515 P(pi) 0.0185 t*P(kmin) 0.0052 claims hold
+nf 1 L 5 m 0.5 t 1.0 min eig T 0.0e+00 P(kmin) 0.0170 P(pi) 0.0100 t*P(kmin) 0.0170 claims hold
+nf 2 L 2 m -1.45 t 0.1 min eig T 0.0e+00 P(kmin) 1.3670 P(pi) 0.3851 t*P(kmin) 0.1367 claims hold (control)
+nf 2 L 2 m -1.45 t 1.0 min eig T 0.0e+00 P(kmin) 0.6084 P(pi) 0.2893 t*P(kmin) 0.6084 claims hold (control)
+nf 2 L 2 m -1.2 t 0.1 min eig T 0.0e+00 P(kmin) 0.8712 P(pi) 0.4185 t*P(kmin) 0.0871 claims hold (control)
+nf 2 L 2 m -1.2 t 1.0 min eig T 0.0e+00 P(kmin) 0.4564 P(pi) 0.3356 t*P(kmin) 0.4564 claims hold (control)
+nf 2 L 2 m -0.95 t 0.1 min eig T 0.0e+00 P(kmin) 0.6203 P(pi) 0.3792 t*P(kmin) 0.0620 claims hold
+nf 2 L 2 m -0.95 t 1.0 min eig T 0.0e+00 P(kmin) 0.4502 P(pi) 0.3082 t*P(kmin) 0.4502 claims hold
+nf 2 L 2 m -0.7 t 0.1 min eig T 0.0e+00 P(kmin) 1.2897 P(pi) 0.2686 t*P(kmin) 0.1290 claims hold
+nf 2 L 2 m -0.7 t 1.0 min eig T 0.0e+00 P(kmin) 0.5790 P(pi) 0.2058 t*P(kmin) 0.5790 claims hold
+nf 2 L 2 m -0.5 t 0.1 min eig T 0.0e+00 P(kmin) 0.8462 P(pi) 0.1687 t*P(kmin) 0.0846 claims hold
+nf 2 L 2 m -0.5 t 1.0 min eig T 0.0e+00 P(kmin) 0.3223 P(pi) 0.1135 t*P(kmin) 0.3223 claims hold
+nf 2 L 2 m -0.3 t 0.1 min eig T 0.0e+00 P(kmin) 0.4020 P(pi) 0.1073 t*P(kmin) 0.0402 claims hold
+nf 2 L 2 m -0.3 t 1.0 min eig T 0.0e+00 P(kmin) 0.1620 P(pi) 0.0696 t*P(kmin) 0.1620 claims hold
+nf 2 L 2 m -0.1 t 0.1 min eig T 0.0e+00 P(kmin) 0.2047 P(pi) 0.0704 t*P(kmin) 0.0205 claims hold
+nf 2 L 2 m -0.1 t 1.0 min eig T 0.0e+00 P(kmin) 0.0891 P(pi) 0.0451 t*P(kmin) 0.0891 claims hold
+nf 2 L 2 m 0 t 0.1 min eig T 0.0e+00 P(kmin) 0.1515 P(pi) 0.0577 t*P(kmin) 0.0151 claims hold
+nf 2 L 2 m 0 t 1.0 min eig T 0.0e+00 P(kmin) 0.0682 P(pi) 0.0369 t*P(kmin) 0.0682 claims hold
+nf 2 L 2 m 0.1 t 0.1 min eig T 0.0e+00 P(kmin) 0.1145 P(pi) 0.0478 t*P(kmin) 0.0114 claims hold
+nf 2 L 2 m 0.1 t 1.0 min eig T 0.0e+00 P(kmin) 0.0532 P(pi) 0.0304 t*P(kmin) 0.0532 claims hold
+nf 2 L 2 m 0.5 t 0.1 min eig T 0.0e+00 P(kmin) 0.0445 P(pi) 0.0241 t*P(kmin) 0.0044 claims hold
+nf 2 L 2 m 0.5 t 1.0 min eig T 0.0e+00 P(kmin) 0.0227 P(pi) 0.0153 t*P(kmin) 0.0227 claims hold
+nf 2 L 3 m -1.45 t 0.1 min eig T -1.3e-01 P(kmin) 1.7936 P(pi) 0.4058 t*P(kmin) 0.1794 claims hold (control)
+nf 2 L 3 m -1.45 t 1.0 min eig T -1.2e-01 P(kmin) 0.5816 P(pi) 0.3215 t*P(kmin) 0.5816 claims hold (control)
+nf 2 L 3 m -1.2 t 0.1 min eig T 0.0e+00 P(kmin) 0.6262 P(pi) 0.4440 t*P(kmin) 0.0626 claims hold (control)
+nf 2 L 3 m -1.2 t 1.0 min eig T 0.0e+00 P(kmin) 0.4378 P(pi) 0.3503 t*P(kmin) 0.4378 claims hold (control)
+nf 2 L 3 m -0.95 t 0.1 min eig T 0.0e+00 P(kmin) 0.6276 P(pi) 0.4314 t*P(kmin) 0.0628 claims hold
+nf 2 L 3 m -0.95 t 1.0 min eig T 0.0e+00 P(kmin) 0.4549 P(pi) 0.3420 t*P(kmin) 0.4549 claims hold
+nf 2 L 3 m -0.7 t 0.1 min eig T 0.0e+00 P(kmin) 1.0072 P(pi) 0.3689 t*P(kmin) 0.1007 claims hold
+nf 2 L 3 m -0.7 t 1.0 min eig T 0.0e+00 P(kmin) 0.5462 P(pi) 0.2975 t*P(kmin) 0.5462 claims hold
+nf 2 L 3 m -0.5 t 0.1 min eig T 0.0e+00 P(kmin) 1.8191 P(pi) 0.2600 t*P(kmin) 0.1819 claims hold
+nf 2 L 3 m -0.5 t 1.0 min eig T 0.0e+00 P(kmin) 0.5754 P(pi) 0.1671 t*P(kmin) 0.5754 claims hold
+nf 2 L 3 m -0.3 t 0.1 min eig T 0.0e+00 P(kmin) 1.0310 P(pi) 0.1614 t*P(kmin) 0.1031 claims hold
+nf 2 L 3 m -0.3 t 1.0 min eig T 0.0e+00 P(kmin) 0.2791 P(pi) 0.0932 t*P(kmin) 0.2791 claims hold
+nf 2 L 3 m -0.1 t 0.1 min eig T 0.0e+00 P(kmin) 0.4597 P(pi) 0.1015 t*P(kmin) 0.0460 claims hold
+nf 2 L 3 m -0.1 t 1.0 min eig T 0.0e+00 P(kmin) 0.1378 P(pi) 0.0575 t*P(kmin) 0.1378 claims hold
+nf 2 L 3 m 0 t 0.1 min eig T 0.0e+00 P(kmin) 0.3147 P(pi) 0.0814 t*P(kmin) 0.0315 claims hold
+nf 2 L 3 m 0 t 1.0 min eig T 0.0e+00 P(kmin) 0.1007 P(pi) 0.0462 t*P(kmin) 0.1007 claims hold
+nf 2 L 3 m 0.1 t 0.1 min eig T 0.0e+00 P(kmin) 0.2213 P(pi) 0.0659 t*P(kmin) 0.0221 claims hold
+nf 2 L 3 m 0.1 t 1.0 min eig T 0.0e+00 P(kmin) 0.0754 P(pi) 0.0375 t*P(kmin) 0.0754 claims hold
+nf 2 L 3 m 0.5 t 0.1 min eig T 0.0e+00 P(kmin) 0.0690 P(pi) 0.0308 t*P(kmin) 0.0069 claims hold
+nf 2 L 3 m 0.5 t 1.0 min eig T 0.0e+00 P(kmin) 0.0287 P(pi) 0.0180 t*P(kmin) 0.0287 claims hold
+cases with m > -1: 576 violations: 0
