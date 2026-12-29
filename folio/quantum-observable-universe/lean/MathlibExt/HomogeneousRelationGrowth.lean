@@ -1,4 +1,4 @@
-import MathlibExt.GolodShafarevich
+import MathlibExt.GolodShafarevichDegree
 
 /-!
 # A form of degree at least four on three or more letters never gives a Noetherian ring
@@ -83,8 +83,9 @@ theorem not_isNoetherianRing_of_card [Nontrivial R] (hm : 2 ≤ m)
     (w : (Fin (1 + m) → ι) → R) : ¬ IsNoetherianRing (DerivRing w) := by
   intro hN
   obtain ⟨M, hM⟩ := Ideal.exists_maximal R
-  letI : Field (R ⧸ M) := Ideal.Quotient.field M
-  let K := R ⧸ M
+  let P : MaximalPoint := ⟨R, ⟨M, hM⟩⟩
+  letI : Algebra R (Residue P) := (toResidue P).toAlgebra
+  let K := Residue P
   obtain ⟨d, rfl⟩ : ∃ d, m = d + 1 := ⟨m - 1, by omega⟩
   let Rel : Submodule K (F K ι) :=
     Submodule.span K (Set.range fun u : Fin 1 → ι => toF K (relator w u))
@@ -100,7 +101,7 @@ theorem not_isNoetherianRing_of_card [Nontrivial R] (hm : 2 ≤ m)
   have hφ : Function.Surjective φ := by
     intro y
     obtain ⟨f, rfl⟩ := Ideal.Quotient.mk_surjective y
-    obtain ⟨x, rfl⟩ := toF_surjective (R := R) K Ideal.Quotient.mk_surjective f
+    obtain ⟨x, rfl⟩ := toF_surjective (R := R) K (toResidue_surjective P) f
     exact ⟨RingQuot.mkAlgHom R _ x, RingQuot.liftAlgHom_mkAlgHom_apply _ _ _ _⟩
   have hr : Module.finrank K Rel ≤ Module.finrank K (D K ι 1) := by
     rw [finrank_D_one]

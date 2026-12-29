@@ -13,6 +13,9 @@
   "label": "prop:torus-links-not-hyperbolic",
   "kind": "proposition",
   "title": "Torus links are not hyperbolic",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-torus-link-simplicial-volume-zero"
+  ],
   "tags": [
     "torus-link",
     "hyperbolic-volume",

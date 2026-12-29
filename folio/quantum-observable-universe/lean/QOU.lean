@@ -1494,6 +1494,7 @@ import MathlibExt.HochschildCochainCupAndGerstenhaber
 import MathlibExt.HochschildSeparableHomology
 import MathlibExt.HochschildSeparableVanishing
 import MathlibExt.HomogeneousRegular
+import MathlibExt.GolodShafarevichDegree
 import MathlibExt.HomogeneousRelationGrowth
 import MathlibExt.HomologyConjugate
 import MathlibExt.HomologyOfCycles

@@ -321,6 +321,24 @@ theorem rank_eq_two [G.Braided] (h2 : S.degree = 2) {n : ℕ}
   · rfl
 
 include T in
+/-- **Degree and rank of a fundamental strand.** Let the fibre be free of rank `n`.
+
+1. If the strand has a pairing and a coform satisfying the snake identities, then `n ≤ 2`.
+2. If `n ≥ 3`, the degree is three, `n = 3`, and there is no such pairing.
+3. If the degree is two and the transcription preserves crossings, then `n = 2`.
+4. For any volume form of degree two on an object of rank at most two, over a Noetherian ring, all
+   vacuum rings are Noetherian: in degree two N0 asks for nothing more than rank at most two. -/
+theorem degree_and_rank {n : ℕ} (b : Basis (Fin n) R (F.obj (G.obj Y))) :
+    (∀ e c, Snakes (Y := G.obj Y) e c → n ≤ 2) ∧
+    (3 ≤ n → S.degree = 3 ∧ n = 3 ∧ ∀ e c, ¬ Snakes (Y := G.obj Y) e c) ∧
+    (∀ [G.Braided], S.degree = 2 → n = 2) ∧
+    ∀ {Z : C} (P : VolumeForm Z) {m : ℕ} (_ : Basis (Fin m) R (F.obj Z)) [IsNoetherianRing R],
+      P.degree = 2 → m ≤ 2 → NoetherianVacuum F P := by
+  haveI := S.nontrivial
+  exact ⟨fun e c h => S.vacuum.rank_le_two_of_pairing b h,
+    fun h => ⟨S.vacuum.degree_eq_three b h, S.vacuum.rank_eq_three b h, S.vacuum.no_pairing b h⟩,
+    fun h => S.rank_eq_two h b, fun P _ bZ _ h hm => noetherianVacuum_of_degree_two F h hm bZ⟩
+
 /-- **A strand bigger than a strand of degree two.** Let `V` have degree two and let `Y` have larger
 rank. Then `Y` has degree three and rank three, and it is not its own antistrand. -/
 theorem of_bigger [G.Braided] (h2 : T.degree = 2) {m n : ℕ} (bV : Basis (Fin m) R (F.obj (G.obj V)))
