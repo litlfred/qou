@@ -24,7 +24,7 @@ Review done on main e9357679a. No probe, page or status was changed; every fix w
 - [ ] Most assertions test arithmetic only: m3 = 500 meV and theta_13 = 24.5 degrees both pass.
 - [ ] Data: update to JUNO. F3 goes from +0.13 to +1.1 sigma; F3 with the unrun scale gives dm21^2 at +3.2 sigma. Record the worse numbers, re-choose nothing.
 - [ ] ACCURACY note [40]: the two-neutrino double beta factors agree with a 1985 calculation to 0.8 %, but are 10 to 25 % above Kotila and Iachello (2012), which the witness already holds.
-- [ ] JUNO page: typed double beta band 1.22 to 3.19 meV disagrees with 1.14 to 2.97 meV; KATRIN citation is the 2022 one.
+- [ ] JUNO page: its double beta band 1.22 to 3.19 meV uses a second version of the seesaw scale (m3 = 43.6 meV), the table band 1.14 to 2.97 meV the first (40.6 meV); both are excluded, and the paper should say it carries two; KATRIN citation is the 2022 one.
 - [ ] `neutrino_unknot_sweedler_lift_probe.py` selects powers 12 and 3 by measured windows: label as a fit.
 
 Related: qou-qydm, qou-mrsc.
