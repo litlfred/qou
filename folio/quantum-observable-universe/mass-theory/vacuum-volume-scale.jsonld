@@ -16,7 +16,6 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-planck-constant",
     "papers/quantum-observable-universe/blocks/prop-cone-sum-figure-eight-volume",
-    "papers/quantum-observable-universe/blocks/rem-cone-nonabelian-stokes",
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
     "papers/quantum-observable-universe/blocks/prop-q-integers-over-vacuum-ring"
   ],

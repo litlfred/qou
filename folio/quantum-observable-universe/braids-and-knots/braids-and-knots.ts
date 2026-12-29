@@ -173,8 +173,6 @@ export default chapter({
             "knot-eigenbasis-spanning",
             "knot-eigenbasis-spanning-proof",
             "knot-eigenbasis-complete-reading",
-            "knot-factor-spectral-derivation",
-            "knot-factor-spectral-derivation-proof",
           ],
         }),
       ],

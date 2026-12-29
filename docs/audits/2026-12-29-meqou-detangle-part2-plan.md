@@ -101,3 +101,24 @@ A move would drag many blocks either way.
 Moves are mechanical (chapter manifests plus file moves) and checked with
 `bun scripts/check-meqou-volumes.ts`, `scripts/kg-update-check.sh`,
 `scripts/paper-preflight.sh` and the Lean content sweep on moved siblings.
+
+## Result of group 5 (owner ruling 2026-12-29 22:46Z)
+
+Forward links across volumes now 47 (5 from definition or provable blocks);
+edges into Empirics 3. Every remaining forward link is either a pointer
+(remark, example, table, section) that becomes a `paper-dir:label` link at the
+split, or one of the declared cross-paper dependencies below.
+
+## Declared cross-paper dependencies
+
+Each earlier volume's intro lists these as dependencies on a later paper.
+
+| From | To | Why not moved |
+|---|---|---|
+| def:fixed-strand-q-ilp (Vol 0) | def:confined-particle (Vol 2) | 46 blocks depend on the definition |
+| def:fixed-strand-q-ilp (Vol 0) | def:labelled-mass-trace (Vol 2) | same |
+| prop:markov-trace-frobenius-selection (Vol 1) | prop:y-lambda-closed-form-wenzl-bridge (Vol 1/2) | 17 blocks dragged |
+| def:knot-operator-energy (Vol 1) | def:stable-atom (Vol 2) | 9 blocks dragged |
+| prop:q-dirac-weitzenbock (Vol 0) | conj:categorical-lichnerowicz (Vol 1) | Lichnerowicz chain |
+| conj:categorical-lichnerowicz (Vol 1) | prop:dirac-square-spin-factor (Vol 3) | Lichnerowicz chain |
+| prf:hecke-groebner-shirshov-basis (Vol 0) | prop:shell-closure-normal-form (Vol 1) | target drags 80 blocks |

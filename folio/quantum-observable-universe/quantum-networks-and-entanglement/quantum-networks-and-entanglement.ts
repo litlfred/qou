@@ -113,10 +113,6 @@ export default chapter({
       renamedFrom: ["sec:constructive-strata-electrical-networks"],
       blocks: [
         "maxwell-emergence-cartan-hodge-intro",
-        "reeb-hodge-continuum-maxwell-limit",
-        "reeb-hodge-continuum-maxwell-limit-proof",
-        "electrical-network-constructive-strata",
-        "electrical-network-constructive-strata-proof",
       ],
     }),
     section({

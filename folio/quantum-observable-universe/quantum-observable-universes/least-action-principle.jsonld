@@ -16,11 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-dequantised-action",
     "papers/quantum-observable-universe/blocks/lem-degree-max-plus-homomorphism",
-    "papers/quantum-observable-universe/blocks/def-categorical-action",
-    "papers/quantum-observable-universe/blocks/rem-gluon-stabiliser-ledger",
-    "papers/quantum-observable-universe/blocks/rem-ilp-covalent-bond",
-    "papers/quantum-observable-universe/blocks/rem-knot-operator-selection-postulate",
-    "papers/quantum-observable-universe/blocks/prop-even-twist-action-convexity"
+    "papers/quantum-observable-universe/blocks/def-categorical-action"
   ],
   "tags": [
     "least-action",

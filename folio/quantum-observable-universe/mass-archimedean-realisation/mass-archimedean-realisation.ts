@@ -260,7 +260,6 @@ export default chapter({
         "koide-fibre-generation-weight-layers",
         "koide-fibre-generation-weight-readings",
         "koide-fibre-generation-weight-comparison",
-        "lepton-equipartition",
         "lepton-mass-tower-canonical",
         "h3-character-sum-of-sigma-power",
         "h3-character-sum-of-sigma-power-proof",

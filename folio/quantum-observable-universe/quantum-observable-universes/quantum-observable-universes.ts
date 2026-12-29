@@ -712,10 +712,6 @@ export default chapter({
         "generating-functions-solve-reeb-flow",
         "pre-archimedean-figure-eight-bloch-class",
         "pre-archimedean-five-two-bloch-class",
-        "five-two-four-ideal-tetrahedra",
-        "five-two-four-ideal-tetrahedra-proof",
-        "five-two-triangulation-classes-agree",
-        "pre-archimedean-pretzel-237-bloch-class",
       ],
     }),
 

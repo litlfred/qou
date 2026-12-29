@@ -162,6 +162,8 @@ export default chapter({
         "markov-trace-axiomatic-closed-form-proof",
         "markov-trace-recursive-reducer",
         "markov-trace-recursive-reducer-proof",
+        "knot-factor-spectral-derivation",
+        "knot-factor-spectral-derivation-proof",
         "markov-trace-hecke-functional",
         "markov-trace-hecke-functional-proof",
         "markov-trace-gram-determinant",
