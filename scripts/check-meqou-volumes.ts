@@ -98,9 +98,9 @@ let quarantine = 0;
 const provable = /^(def|thm|prop|lem|cor):/;
 for (const [label, uses] of usesOf) {
   const from = chapterOf.get(label)!;
-  // Front matter (volume "0") summarises every volume; its citations are not
-  // forward dependencies (owner ruling 2026-12-18).
-  if (meqouVolumes[volIndex.get(from)!].number === "0") continue;
+  // Summary chapters (the front matter) cite every volume; their citations
+  // are not forward dependencies (owner rulings 2026-12-18 and 2026-12-29).
+  if (meqouVolumes[volIndex.get(from)!].summary?.includes(from)) continue;
   for (const dep of uses) {
     const to = chapterOf.get(dep);
     if (!to) continue;
