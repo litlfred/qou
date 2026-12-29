@@ -2,7 +2,7 @@
 # qou-augu
 $schema: bean/1.0.0
 title: Fourteen of 57 committed LP/SDP witnesses report a zero net-constraint dual — the cause is t = G e0, not the radical
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -454,3 +454,6 @@ Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.
 
 ## 2026-12-27 15:10Z (thread "Drain stability beans, slice 1 of 5")
 Open PR https://github.com/litlfred/qou/pull/20270 carries the result (Lean ZeroNetDualH3 + exact audit). Nothing more to do until it merges; then complete. Follow-up named there: float64 inputs in the aK-full and habiro LPs.
+
+## 2026-12-29 completed (thread "Drain stability beans, slice 1 of 5")
+PR #20270 rebase-merged at 601846942 (main 2e4f1e377a). The verify thread confirmed lean-direct exit 0 and standard axioms only. The follow-up named in that PR, float64 inputs in the aK-full and habiro LPs, belongs to bean qou-lpf6 (LP cost vectors cast to float64).
