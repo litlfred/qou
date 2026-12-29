@@ -245,6 +245,22 @@
         },
         "reviewed_tree": "9fc9fd337b1e3c1c89fce2e51a77486be84f67a8",
         "evidence": "Re-checked 2026-12-29 by the agent that made the edit, by diff against the text of the last pass. Not an independent re-review. Read against exists_axiom_3_chern: for an isomorphism invariant c and tau(Ad A) = Ad P up to isomorphism, c(Ad A) = c(Ad P), and one vanishes iff the other does. This is the displayed statement and the sentence after it. The edits rename the vanishing a measurability condition on a realisation (no longer an axiom) and reword the commentary after the statement."
+      },
+      {
+        "field_hash": {
+          "md": "9135b3b9109d",
+          "ts": "e567dfee1162",
+          "lean": "8effb27e939f",
+          "lean_statement": "815bdd5e36ee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ad7e08483d9ccc94fce983144a7d85d9b346c613",
+        "evidence": "The commentary after the statement is now a remark and names the Chern classes, as the review asked; Lean docstring updated. Statement, proof and Lean theorem are otherwise unchanged. Self-check 2026-12-29 by the agent that made the edit, by diff after an independent read-only review of the previous version; the edited text itself was not independently re-reviewed."
       }
     ],
     "proof-rater-strategy-clarity": [

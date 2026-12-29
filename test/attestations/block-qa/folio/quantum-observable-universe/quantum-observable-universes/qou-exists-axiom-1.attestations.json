@@ -266,6 +266,22 @@
         },
         "reviewed_tree": "9fc9fd337b1e3c1c89fce2e51a77486be84f67a8",
         "evidence": "Re-checked 2026-12-29 by the agent that made the edit, by diff against the text of the last pass. Not an independent re-review. The only change is the name of a cited axiom of def:quantum-observable-universe. (condition (2) is now axiom W1, in the remark). Mathematical statement, narrative proof and Lean theorem are unchanged, so the last verdict carries over."
+      },
+      {
+        "field_hash": {
+          "md": "374ce91f6b68",
+          "ts": "80bbf8e401fa",
+          "lean": "d4a962b8e9cb",
+          "lean_statement": "1a8ea86cfe70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ad7e08483d9ccc94fce983144a7d85d9b346c613",
+        "evidence": "The remark now says that item 2 gives the trivial left radical of axiom W1, as the review asked. Statement, proof and Lean theorem are otherwise unchanged. Self-check 2026-12-29 by the agent that made the edit, by diff after an independent read-only review of the previous version; the edited text itself was not independently re-reviewed."
       }
     ],
     "proof-rater-strategy-clarity": [

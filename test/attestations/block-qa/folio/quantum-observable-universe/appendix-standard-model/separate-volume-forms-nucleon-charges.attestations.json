@@ -38,6 +38,22 @@
         },
         "reviewed_tree": "9fc9fd337b1e3c1c89fce2e51a77486be84f67a8",
         "evidence": "Re-checked 2026-12-29 by the agent that made the edit, by diff against the text of the last pass. Not an independent re-review. Only the scope note changed: axiom W3 gives the volume isomorphism, and gauge automorphisms preserve it as a consequence. Mathematical statement, narrative proof and Lean theorem are unchanged, so the last verdict carries over."
+      },
+      {
+        "field_hash": {
+          "md": "5815c3a44dc2",
+          "ts": "75bcf4cee923",
+          "lean": "5e67fe3bc878",
+          "lean_statement": "8c62b47db551"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ad7e08483d9ccc94fce983144a7d85d9b346c613",
+        "evidence": "The label of the cited axiom of def:quantum-observable-universe changed (N1, W2, W3). The review noted that lean.ref covers only part of item 3. Statement, proof and Lean theorem are otherwise unchanged. Self-check 2026-12-29 by the agent that made the edit, by diff after an independent read-only review of the previous version; the edited text itself was not independently re-reviewed."
       }
     ]
   }
