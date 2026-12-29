@@ -112,3 +112,7 @@ STILL OPEN: a proof of the model for every weight; the edge regime (one gap boun
 g_mid = g_a + g_b and D = (we + Y)/3. Size-biasing by one bead turns the model claim into: one Plancherel growth step
 on the middle runner beats both outer runners, averaged over weight-(w-1) states. H13 PASS: identity exact for w <= 6.
 Fails state by state and with the bead counts fixed (5-7%), so the multinomial average is essential. STILL OPEN.
+
+## 2026-12-29 weight-3 certificates (PR 21561)
+- Proved: every weight-3 block with one gap in {1,2,4,5} (one-variable certificates); with H9, every block with min(x,y) <= 5 or max(x,y) <= 600.
+- Open: both gaps >= 7, one > 600. Sector certificates fail: negative and positive members swap along curves (e.g. y ~ x^2/8, pairs 7/19 and 13/17). The short route is still the model averaging argument (Addendum 5) plus a model-to-exact error bound. Bean stays open.
