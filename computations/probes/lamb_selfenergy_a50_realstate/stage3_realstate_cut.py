@@ -31,6 +31,7 @@ Then, from g alone:
 mpmath only. Usage: python3 stage3_realstate_cut.py [--quick]
 """
 import json
+from qou_substrate.witness import q0_stamped  # noqa: E402
 import os
 import sys
 import time
@@ -292,6 +293,7 @@ def main():
     out["P3"] = p3
     out["cut_evaluations"] = len(_cache)
     out["wall_seconds"] = round(time.time() - t0)
+    out = q0_stamped(out, "independent", "pure QED check (electron self-energy and vacuum-polarisation dispersion); no q-deformation and no read of the q0 pin")
     with open(__file__.replace(".py", ".witness.json"), "w") as fh:
         json.dump(out, fh, indent=1, default=_mpf_strict_json_default)
     print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
