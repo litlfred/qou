@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:categorical-instanton-exists</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-categorical-instanton-exists",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:categorical-instanton-exists",
+  "kind": "proof",
+  "title": "Proof of the existence of categorical instantons",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-categorical-instanton-exists",
+    "papers/quantum-observable-universe/blocks/def-categorical-connection"
+  ],
+  "text": "categorical-instanton-exists-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-categorical-instanton-exists/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:categorical-instanton-exists</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-categorical-instanton-exists</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:categorical-instanton-exists">en/quantum-observable-universe/#prf:categorical-instanton-exists</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>of the existence of categorical instantons.</strong> <em>Flat connections.</em> The star is linear, so it fixes the zero two-form: if <code class="language-math math-inline">F_\nabla = 0</code> then <code class="language-math math-inline">\star_q F_\nabla = 0 = F_\nabla</code>. For the zero connection both sides of the Leibniz rule are zero, and its square is zero. On <code class="language-math math-inline">A = \mathbf{1}</code> there is no other connection, because a derivation kills the unit. Curvature therefore needs a larger algebra.</p>
+<p><em>Constant gauge fields.</em> Let <code class="language-math math-inline">\mathrm{d}x_0, \dots, \mathrm{d}x_3</code> be the basis of <code class="language-math math-inline">\Omega^1</code>. Four derivations <code class="language-math math-inline">D_0, \dots, D_3</code> of <code class="language-math math-inline">A</code> define <code class="language-math math-inline">\nabla a = \sum_m D_m a \otimes \mathrm{d}x_m</code>, and the Leibniz rule for <code class="language-math math-inline">\nabla</code> is the one for the <code class="language-math math-inline">D_m</code>. This is the covariant derivative of a gauge field that is the same at every point of four-space, so squaring it leaves only commutators:</p>
+<pre><code class="language-math math-display">  F_\nabla(a) = \sum_{m&#x3C;n} [D_m, D_n](a) \otimes \mathrm{d}x_m \wedge \mathrm{d}x_n .</code></pre>
+<p>The Euclidean star exchanges <code class="language-math math-inline">\mathrm{d}x_0 \wedge \mathrm{d}x_1</code> with <code class="language-math math-inline">\mathrm{d}x_2 \wedge \mathrm{d}x_3</code>, and cyclically in <code class="language-math math-inline">1, 2, 3</code>. So <code class="language-math math-inline">\nabla</code> is an instanton exactly when <code class="language-math math-inline">[D_0, D_1] = [D_2, D_3]</code>, <code class="language-math math-inline">[D_0, D_2] = [D_3, D_1]</code> and <code class="language-math math-inline">[D_0, D_3] = [D_1, D_2]</code>. In a group algebra take <code class="language-math math-inline">D_m = [X_m, \cdot\,]</code> for four elements <code class="language-math math-inline">X_m</code>. By the Jacobi identity <code class="language-math math-inline">[D_m, D_n] = [[X_m, X_n], \cdot\,]</code>, so it is enough to solve the same equations for the <code class="language-math math-inline">X_m</code>.</p>
+<p><em>A solution from the quaternions.</em> Put <code class="language-math math-inline">(q_0, q_1, q_2, q_3) = (1, i, j, k)</code> in <code class="language-math math-inline">Q_8</code> and <code class="language-math math-inline">X_m = q_m E + q_m^{-1} F</code>, where <code class="language-math math-inline">E, F \in R[S_4]</code> satisfy <code class="language-math math-inline">E^2 = F^2 = FE = 0</code>. As <code class="language-math math-inline">E</code> and <code class="language-math math-inline">F</code> commute with the <code class="language-math math-inline">q_m</code>, only the product <code class="language-math math-inline">EF</code> survives, and</p>
+<pre><code class="language-math math-display">  [X_m, X_n] = (q_m q_n^{-1} - q_n q_m^{-1})\, EF .</code></pre>
+<p>These are the coefficients of <code class="language-math math-inline">\mathrm{d}q \wedge \mathrm{d}\bar q</code> for a quaternion variable <code class="language-math math-inline">q</code>, the self-dual two-form in the curvature of the instanton of Belavin, Polyakov, Schwartz and Tyupkin <span class="cite" data-keys="belavin-polyakov-schwartz-tyupkin1975">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/belavin-polyakov-schwartz-tyupkin1975/">Belavin et al. 1975</a>]</span>. The self-duality equations become identities in <code class="language-math math-inline">Q_8</code>, such as <code class="language-math math-inline">i^{-1} - i = j k^{-1} - k j^{-1}</code>.</p>
+<p><em>The elements <code class="language-math math-inline">E</code> and <code class="language-math math-inline">F</code>.</em> Let <code class="language-math math-inline">u = (0\,1)(2\,3)</code> and <code class="language-math math-inline">v = (0\,2)(1\,3)</code> in <code class="language-math math-inline">S_4</code>, and let <code class="language-math math-inline">s</code> be a three-cycle with <code class="language-math math-inline">s u s^{-1} = v</code> and <code class="language-math math-inline">s v s^{-1} = uv</code>. Put <code class="language-math math-inline">E = (1-u)(1+v)\,s</code> and <code class="language-math math-inline">F = (1+u)(1-v)\,s</code>. Two different products of the form <code class="language-math math-inline">(1 \pm u)(1 \pm v)</code> multiply to zero, and each of them squares to four times itself. Moving <code class="language-math math-inline">s</code> to the right permutes cyclically the three of them other than <code class="language-math math-inline">(1+u)(1+v)</code>. In <code class="language-math math-inline">E^2</code>, <code class="language-math math-inline">F^2</code> and <code class="language-math math-inline">FE</code> two different ones meet, so these vanish. In <code class="language-math math-inline">EF</code> the same one meets itself, so <code class="language-math math-inline">EF = 4(1-u)(1+v)\,s^2</code>.</p>
+<p><em>The curvature is not zero.</em> If <code class="language-math math-inline">F_\nabla</code> were zero, <code class="language-math math-inline">[X_0, X_1] = (i^{-1} - i)\,EF</code> would commute with <code class="language-math math-inline">j</code>. But <code class="language-math math-inline">i</code> and <code class="language-math math-inline">j</code> anticommute up to the central element <code class="language-math math-inline">-1 \in Q_8</code>, and the coefficient of <code class="language-math math-inline">[X_0, X_1]\,j - j\,[X_0, X_1]</code> at the group element <code class="language-math math-inline">(k^{-1}, s^2)</code> is <code class="language-math math-inline">8</code>.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/categorical-instanton-exists-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/categorical-instanton-exists-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:categorical-instanton-exists</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the existence of categorical instantons</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-categorical-instanton-exists</li><li>papers/quantum-observable-universe/blocks/def-categorical-connection</li></ul></dd>
+<dt>text</dt><dd>categorical-instanton-exists-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

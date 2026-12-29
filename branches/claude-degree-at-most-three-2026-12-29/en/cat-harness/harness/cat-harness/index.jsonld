@@ -1,0 +1,48 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/"
+  },
+  "@id": "https://litlfred.github.io/qou/branches/claude-degree-at-most-three-2026-12-29/en/cat-harness/harness/cat-harness/",
+  "url": "https://litlfred.github.io/qou/branches/claude-degree-at-most-three-2026-12-29/en/cat-harness/harness/cat-harness/",
+  "@type": "WebPage",
+  "name": "C@T Harness on Quantum Observable Universe",
+  "about": {
+    "@id": "https://litlfred.github.io/cat-harness/",
+    "@type": "SoftwareSourceCode",
+    "identifier": "cat-harness",
+    "name": "C@T Harness",
+    "description": "computable adjudication and agentic test harness\n\ncaaat-harness\n\nca&at-harness\n\n.c&at-harness\n\n c@t-harness",
+    "version": "0.1.0",
+    "codeRepository": "https://github.com/litlfred/cat-harness",
+    "isBasedOn": [
+      {
+        "@id": "https://litlfred.github.io/bootstrap/"
+      }
+    ],
+    "additionalProperty": {
+      "@type": "PropertyValue",
+      "name": "pinnedCommit",
+      "value": "16096b42d8fd95ae923bf41d56599fdd2311742b"
+    },
+    "keywords": [
+      "docs"
+    ],
+    "subjectOf": {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness.jsonld",
+      "@type": "Dataset",
+      "name": "C@T Harness knowledge graph",
+      "encodingFormat": "application/ld+json"
+    }
+  },
+  "isPartOf": {
+    "@id": "https://litlfred.github.io/qou/branches/claude-degree-at-most-three-2026-12-29/",
+    "name": "Quantum Observable Universe"
+  },
+  "significantLink": [
+    "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness.jsonld",
+    "https://litlfred.github.io/folio-assistant/#harness-cat-harness",
+    "https://github.com/litlfred/cat-harness/tree/16096b42d8fd95ae923bf41d56599fdd2311742b",
+    "https://github.com/litlfred/cat-harness/blob/16096b42d8fd95ae923bf41d56599fdd2311742b/README.md",
+    "https://github.com/litlfred/cat-harness/blob/16096b42d8fd95ae923bf41d56599fdd2311742b/AGENTS.md"
+  ]
+}

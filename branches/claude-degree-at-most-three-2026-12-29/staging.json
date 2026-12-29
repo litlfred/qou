@@ -1,0 +1,25 @@
+{
+  "branch": "claude/degree-at-most-three-2026-12-29",
+  "sha": "4ce6196",
+  "built": "2026-12-29T16:01:58Z (built locally by an agent)",
+  "pr": "21546",
+  "prUrl": "https://github.com/litlfred/qou/pull/21546",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/degree-at-most-three-2026-12-29",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/4ce6196ead5d6511955eeb71e62e9c312a18197f",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "attestation/block-qa/folio/quantum-observable-universe/eightfold-way/volume-form-degree-bound.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/volume-form-degree-bound.attestations/index.html",
+    "en/folio-assistant-core/bibliography/references/berger-marconnet2006/index.html",
+    "folio-assistant-core/bibliography/references/berger-marconnet2006/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prf-volume-form-degree-bound/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prop-volume-form-degree-bound/index.html",
+    "v0/papers/quantum-observable-universe/blocks/rem-volume-form-degree-scope/index.html",
+    "v0/references/berger-marconnet2006/index.html"
+  ]
+}

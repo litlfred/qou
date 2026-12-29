@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/integration-watch.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/degree-at-most-three-2026-12-29",
+    "sha": "4ce6196ead5d6511955eeb71e62e9c312a18197f",
+    "pr": "claude/degree-at-most-three-2026-12-29",
+    "run": "52546182490"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/integration-watch",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "integration-watch",
+      "title": "/integration-watch — dispatcher for the 5 integration watchers",
+      "description": "Dispatcher for the `/integration-watch` slash command. Routes to one or more of the six concrete integration watchers / audits (proof-integration-watcher, canonical-watcher, compute-integration-watcher, detangler-integration-watcher, one-voice-integration-watcher, proposition-consolidation-audit). With no argument, lists the available watchers and asks the user which to invoke. With arguments, dispatches the named watchers in parallel (each gets its own Monitor, queue, ledger, and PR-subscription set).",
+      "instructionsPath": "skills/local/integration-watch.md",
+      "instructionLines": 228,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}
