@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-12-09T16:44:57Z
-updated_at: 2026-12-27T14:50:00Z
+updated_at: 2026-12-29T08:30:00Z
 parent: qou-aajn
 ---
 
@@ -23,3 +23,6 @@ All 502 sections in the 39 QOU chapter manifests now open with a prose (458) or 
 ## 2026-12-27 14:50Z — the Milnor half is running under issue #20567 (noted by thread "Drain the stability epic")
 
 The reorg this half waited for is done (qou-r8nu, PR #17910). The owner chose "All chapters now" on 2026-12-27 11:05Z, and the drain is running as issue #20567 (skill exposition-swarm-drain): about 45 chapter-batch PRs titled "expo-milnor: ... (wording only)" opened since 11:14Z, 4 still open at 14:50Z. Not duplicated here. Close this bean when #20567 closes; its PR bodies carry the needs-owner findings.
+
+## 2026-12-29T08:30Z re-measure (thread "Drain swarm handover epics")
+The 36 held result-block edits from /mnt/project-files/expo-milnor-2026-12-27/*.patch are settled: commit a4e1b4ab5b7 applied the kept ones after an agreement re-review against Lean, and ten were rejected on purpose (dropped hypotheses, scope, or "the ground state" → "a ground state"). On origin/main 9a9d48a947a: 22 of the 36 file diffs are present, and the other 14 are the rejected ones or files reworded since. No expo-milnor PR is still open (search: 0 open). The only item #20567 still lists is #20718 (def:hadron and the electron, owner-authored, dirty, overlapping #20830). That is the hadron lane, not this bean. Close this bean when #20567 closes.
