@@ -15,7 +15,7 @@ This file says what that costs.
 * `joined_crossing`: if the crossing of a direct sum `Z = X ⊕ Y` satisfies a quadratic equation
   `β² = a β + b`, then `a` is zero on `X ⊗ Y`. So in a braided category a strand whose crossing has two
   eigenvalues with a nonzero sum is not a direct sum. Joining strands changes the crossing.
-* `cross`, `cross_sq`, `cross_mixes`, `turn_swaps`: the crossing of the vector strand of `SU_q(n)` on letters. Two
+* `cross`, `cross_mixes`, `cross_plain`, `cross_equal`, `cross_sq`, `turn_swaps`: the crossing of the vector strand of `SU_q(n)` on letters. Two
   different letters pick up the extra term `q - q⁻¹`, which the crossing of a direct sum cannot have.
 * `further_line`: charges `c + i x + j y` on the sixteen states with `i + j` even. All four anomalies vanish if
   `2c + 3x + 2y = 0`, and this is necessary when `2` is not a zero divisor. The solutions are spanned by hypercharge and `B - L`.
@@ -114,6 +114,29 @@ theorem cross_mixes (q q' : R) {a b : Fin n} (l : a < b) (i j : Fin n) :
       simp [e, l]
     · have h' : (j = a ∧ i = b) ↔ (i = b ∧ j = a) := and_comm
       simp [e, h, h']
+
+/-- For `a < b` the crossing sends the pair `(b, a)` to `(a, b)`, with no extra term. -/
+theorem cross_plain (q q' : R) {a b : Fin n} (l : a < b) (i j : Fin n) :
+    cross q q' (pair b a) i j = pair a b i j := by
+  unfold cross pair
+  by_cases e : i = j
+  · subst e
+    have h1 : ¬ (i = b ∧ i = a) := fun h => l.ne (h.2.symm.trans h.1)
+    have h2 : ¬ (i = a ∧ i = b) := fun h => l.ne (h.1.symm.trans h.2)
+    simp [h1, h2]
+  · have h1 : i < j → ¬ (i = b ∧ j = a) := fun k h => absurd (h.1 ▸ h.2 ▸ k) l.not_gt
+    by_cases k : i < j
+    · simp [e, k, h1 k, and_comm]
+    · simp [e, k, and_comm]
+
+/-- The crossing multiplies a pair of equal letters by `q`. -/
+theorem cross_equal (q q' : R) (a i j : Fin n) : cross q q' (pair a a) i j = q * pair a a i j := by
+  unfold cross pair
+  by_cases e : i = j
+  · subst e; simp
+  · have h1 : ¬ (j = a ∧ i = a) := fun h => e (h.2.trans h.1.symm)
+    have h2 : ¬ (i = a ∧ j = a) := fun h => e (h.1.trans h.2.symm)
+    simp [e, h1, h2]
 
 /-- **The full turn lets the letters change places.** For `a < b` two crossings send `(a, b)` to
 `(q - q⁻¹) (b, a)` plus a multiple of `(a, b)`. -/
