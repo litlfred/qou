@@ -17,7 +17,6 @@ export default proposition({
   ],
   tags: ["inner-product", "intertwiner", "orthogonality", "pawlowski-leitner"],
   cites: [
-    "leitnerpawloski2004",
     "okounkov-vershik1996",
     "kassel1995",
   ],

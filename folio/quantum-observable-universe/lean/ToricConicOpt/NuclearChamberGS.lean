@@ -44,7 +44,7 @@ the two Deliverable-3 bootstrap derivation-gap theorems consuming
 
 5. **§5 — Bootstrap Derivation-Gap Theorems (64D `(D,Q)` Axial Coherence & `a+b=7` Meson Uniqueness):**
    * `dq_positivity_symmetric_pure_pins_unit_cross_coherence`: over any strictly ordered
-     commutative ring `R` with `2` invertible (e.g. any linearly ordered field), Verstichel–van Aggelen `(D,Q)` positivity on the exchange-symmetric
+     commutative ring `R` with `2` invertible (e.g. any linearly ordered field), `(D,Q)` density-matrix positivity (SDP form as in Verstichel et al. 2009) on the exchange-symmetric
      2×2 spin–isospin state `Γ(c)` is equivalent to `-1 ≤ c ≤ 1`, rank-1 purity
      `Γ(c)² = Γ(c)` forces `c = ±1`, and symmetric-channel positivity `0 < 1 + c`
      uniquely pins `c = 1` without candidate-shopping.
@@ -306,7 +306,7 @@ def symDoubletGram {R : Type*} [CommRing R] [Invertible (2 : R)] (c : R) :
     | 0, 0 | 1, 1 => ⅟(2 : R)
     | _, _ => ⅟(2 : R) * c
 
-/-- **Verstichel–van Aggelen `(D,Q)` Positivity + Pure-State Extremality Uniquely Pins `c = 1`
+/-- **`(D,Q)` Density-Matrix Positivity (SDP form as in Verstichel et al. 2009) + Pure-State Extremality Uniquely Pins `c = 1`
 (`dq_positivity_symmetric_pure_pins_unit_cross_coherence`).**
 Over any strictly ordered commutative ring `R` in which `2` is invertible (in particular any
 linearly ordered field):

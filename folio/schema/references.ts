@@ -825,7 +825,6 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Habiro 2008 (published 2008, circulated 2002) ──────────────
   { id: "habiro2002" },
 
-
   { id: "habiro2008" },
 
   { id: "habiro2004cyclotomic" },
