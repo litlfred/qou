@@ -8,7 +8,7 @@ priority: normal
 tags:
     - precision
 created_at: 2026-12-26T21:30:00Z
-updated_at: 2026-12-29T09:50:31Z
+updated_at: 2026-12-29T10:07:23Z
 parent: qou-5vkl
 ---
 
@@ -40,3 +40,6 @@ Branch: claude/lp-cost-mpf-2026-12-26 (thread "Prove the Wulff stiffness limit")
 
 ## 2026-12-29 09:55Z takeover (thread "Drain stability beans, slice 3 of 5")
 Branch claude/lp-cost-mpf-2026-12-26 (PR #20255) had no commit since 2026-12-26 23:20 (tip 11cfc97374f) and was in conflict with main. Taken over per the stalled-claim rule, continuing from that tip with no force-push. Merged main (10 audit witnesses take main's version; a-K-via-lp-dual-full regenerated with QOU_LP_REJECT_FLOAT64=1, no rejection). Next: the remaining callers of cost_gram_from_arrays.
+
+## 2026-12-29 shared core done (PR #20255, head 26c58dc45c4)
+nucleus_sdp_assembly (cost_gram_from_arrays, build_cost_gram, solve_real_sdp_arrays, tr_M_from_cache), nucleus_real_sdp and deuteron_real_sdp keep mpf; all four callers run with QOU_LP_REJECT_FLOAT64=1. Witness layout kept; full values in <key>_str. Large witness moves (proton tr_M 1.1458 -> 0.6293, deuteron method 5/6) are pre-existing staleness: unmodified code on today's inputs gives the same values. Remaining: all_nuclides float hm NF path. clarabel_lp_crosscheck stays float64 by design.
