@@ -17,4 +17,17 @@ Pages: markov-trace-ambient-s3.
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading; owner card (wording changes); merged.
+- [ ] Second reading (read 2026-12-29 at 1a0679a06499, one clause open); owner card (wording changes); merged.
+
+## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
+
+Read at 1a0679a06499: `rem:markov-trace-ambient-s3` against `markov_trace_ambient_every_item`. The theorem compiles here and uses only `propext`,
+`Classical.choice`, `Quot.sound`.
+
+Agree: the two conditions are necessary and sufficient when the trace of 1 is 1; the function on links exists and is unique; the values
+`z+ = q^2/[2]`, `z- = q^-2/[2]`, `lambda = q^-2`, `mu = [2]` are right and give the formula of `thm:jones-markov-trace`. The links are those with at least one
+component, as the page says. The step to the three-sphere is stated apart and rests on the remark after `prop:alexander-theorem`.
+
+Clause 1. "The Markov trace itself is not invariant under both moves" is false in one case. Over a commutative ring with `3 = 0` and `q = -1`
+one has `[2] = 1` and `z+ = z- = 1`, so there the trace itself is an invariant. This is the only case: for `q` and `[2]` units, `z+ = z- = 1` exactly
+when `q = -1` and `3 = 0` (proved here in a few lines from the hypotheses of item 6). Please state this and add it to the theorem.
