@@ -33,6 +33,10 @@ Scientific Scope:
      - Proves UV Q(Lambda) = 2/3 is excluded at > 228 sigma (PDG 2024) and > 148 sigma (Belle II
        2023) at every scale Lambda in {m_tau, M_Z, M_4C, M_R, M_U}, forcing N5's Q = 2/3 to be
        an IR pole-mass law inside the Standard Model while keeping N5 honestly open.
+
+Measured inputs: none in the model tower beyond m_e (CAL-1) and the q_0 pin. The CODATA
+muon-electron mass ratio and the measured tau masses enter only the comparison values of the
+Koide ratio.
 """
 
 from __future__ import annotations
@@ -1388,6 +1392,11 @@ def main() -> int:
                 print(f"  FAIL: {a.name} | computed={a.computed} expected={a.expected} tol={a.tolerance}")
         return 0 if all_ok else 1
 
+    wb.add_caveat(
+        "Measured inputs: none in the model tower beyond m_e (CAL-1) and the q_0 pin. The CODATA "
+        "muon-electron mass ratio and the measured tau masses enter only the comparison values of "
+        "the Koide ratio."
+    )
     out_path = wb.save({"q0Anchor": "proton", "q0Value": fmt_arb(q0_a)})
     print(f"Wrote certified 85-dps witness: {out_path}")
     return 0

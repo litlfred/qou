@@ -17,13 +17,13 @@
             class parameterized on `anchor` so future candidates can
             be evaluated against hypothetical anchors)
 
-    §4(d) MassDirectionSanityGateClass m_candidate
+    §4(d) MassDirectionSanityGateClass target m_candidate
           — |m_candidate - target| ≤ threshold · target (additive
             form, matches PR #1890 Lean precedent; sympy probes
             implement the multiplicative variant per PR #1899)
 
-  The §4(b) bar-even invariant is the Q_β CommRing R structural
-  identity (PR #1875) and works for any kernel; cited externally.
+  The §4(b) bar-even invariant is a separate condition on the kernel. It
+  does not hold for every kernel, and it does not follow from these gates.
 
   Per Gemini review on PR #1921: the per-gate classes only carry the
   parameters they USE (no unused `w` in anchor / direction gates).
@@ -57,11 +57,6 @@ universe u
 /-- Anchor-stability tolerance (1 ppm relative, per PR #1727 fibre-level). -/
 -- Ref: https://github.com/litlfred/qou/pull/1727
 noncomputable def anchorTolerance : ℝ := 0.000001
-
-/-- Direction-sanity target for `linking_weight` at q_0 (CODATA-implied
-    near-match ≈ 2.46 per PR #1850 framing). -/
--- Ref: https://github.com/litlfred/qou/pull/1850
-noncomputable def directionTarget : ℝ := 2.46
 
 /-- Direction-sanity threshold (10× order-of-magnitude check). -/
 -- Ref: https://github.com/litlfred/qou/pull/1850
@@ -164,31 +159,31 @@ theorem mass_q_one_shadow_reject
     (a multiplicative-passing candidate also satisfies the additive
     form within the same threshold magnitude). -/
 -- Ref: [leitner2026] def:mass-side-kernel-formalize-first-gates
-class MassDirectionSanityGateClass (m_candidate : ℝ) : Prop where
+class MassDirectionSanityGateClass (target m_candidate : ℝ) : Prop where
   /-- Additive bound: |m_candidate - target| ≤ threshold · target. -/
   magnitude_within_threshold :
-    |m_candidate - directionTarget|
-      ≤ directionThreshold * directionTarget
+    |m_candidate - target|
+      ≤ directionThreshold * target
 
 /-- **Gate theorem (forward, §4(d)):** under the class, the magnitude
     is bounded. -/
 -- Ref: [leitner2026] def:mass-side-kernel-formalize-first-gates
 theorem mass_direction_sanity_forward
-    (m_candidate : ℝ)
-    [hC : MassDirectionSanityGateClass m_candidate] :
-    |m_candidate - directionTarget|
-      ≤ directionThreshold * directionTarget :=
+    (target m_candidate : ℝ)
+    [hC : MassDirectionSanityGateClass target m_candidate] :
+    |m_candidate - target|
+      ≤ directionThreshold * target :=
   hC.magnitude_within_threshold
 
 /-- **Gate theorem (refute, §4(d)):** if the magnitude exceeds the
     threshold, the class cannot be instantiated. -/
 -- Ref: [leitner2026] def:mass-side-kernel-formalize-first-gates
 theorem mass_direction_sanity_reject
-    (m_candidate : ℝ)
+    (target m_candidate : ℝ)
     (h_mismatch :
-      |m_candidate - directionTarget|
-        > directionThreshold * directionTarget) :
-    ¬ MassDirectionSanityGateClass m_candidate := by
+      |m_candidate - target|
+        > directionThreshold * target) :
+    ¬ MassDirectionSanityGateClass target m_candidate := by
   intro hC
   exact absurd hC.magnitude_within_threshold (not_le.mpr h_mismatch)
 
@@ -201,10 +196,12 @@ theorem mass_direction_sanity_reject
 
 /-- **`MassSideKernel` — the unified mass-side formalize-first typeclass.**
 
-    Parametric over the four candidate-specific values:
+    Parametric over the comparison target and four candidate-specific values:
     - `w`: the candidate linking_weight function
     - `swing`: cross-anchor swing magnitude (probe-computed)
     - `anchor`: registered q=1 categorical anchor (None for open gap)
+    - `target`: the magnitude to compare with. Its substrate value, ≈ 2.46, comes
+      from measured masses, so it is applied in prose and not stored here
     - `magnitude`: |w(q_0)| substrate magnitude
 
     Defined as the extension of the three per-gate parametric classes
@@ -212,32 +209,32 @@ theorem mass_direction_sanity_reject
     Mirrors the decay-side `BarEvenKernel` typeclass; uses the
     `extends` pattern for cleaner downstream composition.
 
-    The §4(b) bar-even invariant is automatic for substrate-derived
-    candidates via the Q_β CommRing R lemma (PR #1875). -/
+    The §4(b) bar-even invariant is not part of the bundle and does not
+    follow from it. -/
 -- Ref: [leitner2026] def:mass-side-kernel-formalize-first-gates
 class MassSideKernel
-    (w : ℝ → ℝ) (swing : ℝ) (anchor : Option ℝ) (magnitude : ℝ)
+    (w : ℝ → ℝ) (swing : ℝ) (anchor : Option ℝ) (target magnitude : ℝ)
     extends MassAnchorStableGateClass swing,
             MassQOneShadowGateClass w anchor,
-            MassDirectionSanityGateClass magnitude : Prop
+            MassDirectionSanityGateClass target magnitude : Prop
 
 /-! ## Lifting lemmas (via inherited field projections) -/
 
 /-- **§4(a) lifting**: from the bundle, the anchor-stability gate holds. -/
 -- Ref: [leitner2026] def:mass-side-kernel-formalize-first-gates
 theorem mass_side_kernel_implies_anchor_stable
-    (w : ℝ → ℝ) (swing : ℝ) (anchor : Option ℝ) (magnitude : ℝ)
-    [hK : MassSideKernel w swing anchor magnitude] :
+    (w : ℝ → ℝ) (swing : ℝ) (anchor : Option ℝ) (target magnitude : ℝ)
+    [hK : MassSideKernel w swing anchor target magnitude] :
     swing ≤ anchorTolerance :=
   hK.swing_within_tolerance
 
 /-- **§4(d) lifting**: from the bundle, the direction-sanity gate holds. -/
 -- Ref: [leitner2026] def:mass-side-kernel-formalize-first-gates
 theorem mass_side_kernel_implies_direction_sanity
-    (w : ℝ → ℝ) (swing : ℝ) (anchor : Option ℝ) (magnitude : ℝ)
-    [hK : MassSideKernel w swing anchor magnitude] :
-    |magnitude - directionTarget|
-      ≤ directionThreshold * directionTarget :=
+    (w : ℝ → ℝ) (swing : ℝ) (anchor : Option ℝ) (target magnitude : ℝ)
+    [hK : MassSideKernel w swing anchor target magnitude] :
+    |magnitude - target|
+      ≤ directionThreshold * target :=
   hK.magnitude_within_threshold
 
 /-- **§4(c) lifting (when registered)**: from the bundle with a
@@ -248,8 +245,8 @@ theorem mass_side_kernel_implies_direction_sanity
     that hypothesis. A derivation is pending (§3b placeholder). -/
 -- Ref: [leitner2026] def:mass-side-kernel-formalize-first-gates
 theorem mass_side_kernel_implies_q_one_shadow
-    (w : ℝ → ℝ) (swing : ℝ) (a : ℝ) (magnitude : ℝ)
-    [hK : MassSideKernel w swing (some a) magnitude] :
+    (w : ℝ → ℝ) (swing : ℝ) (a : ℝ) (target magnitude : ℝ)
+    [hK : MassSideKernel w swing (some a) target magnitude] :
     w 1 = a :=
   hK.shadow_holds a rfl
 
@@ -265,16 +262,16 @@ theorem mass_side_kernel_implies_q_one_shadow
     to build the bundle — was never stated, so the block's actual claim, an
     equivalence, had no Lean. It does now.
 
-    §4(b), the bar-even invariant, is deliberately not a parent class here (it
-    is the Q_β `CommRing R` structural identity and holds for any kernel), so
-    "all four gates" is these three plus that external one. -/
+    §4(b), the bar-even invariant, is deliberately not a parent class here: it
+    is a separate condition that not every kernel satisfies, so "all four
+    gates" is these three plus that external one. -/
 -- Ref: [leitner2026] def:mass-side-kernel-formalize-first-gates
 theorem massSideKernel_iff
-    (w : ℝ → ℝ) (swing : ℝ) (anchor : Option ℝ) (magnitude : ℝ) :
-    MassSideKernel w swing anchor magnitude ↔
+    (w : ℝ → ℝ) (swing : ℝ) (anchor : Option ℝ) (target magnitude : ℝ) :
+    MassSideKernel w swing anchor target magnitude ↔
       (MassAnchorStableGateClass swing ∧
         MassQOneShadowGateClass w anchor ∧
-        MassDirectionSanityGateClass magnitude) :=
+        MassDirectionSanityGateClass target magnitude) :=
   by
     constructor
     · intro h
@@ -293,9 +290,9 @@ theorem massSideKernel_iff
     per-field via the parametric gate classes above. -/
 -- Ref: [leitner2026] def:mass-side-kernel-formalize-first-gates
 theorem mass_side_kernel_reject_anchor_too_large
-    (w : ℝ → ℝ) (swing : ℝ) (anchor : Option ℝ) (magnitude : ℝ)
+    (w : ℝ → ℝ) (swing : ℝ) (anchor : Option ℝ) (target magnitude : ℝ)
     (h_swing : swing > anchorTolerance) :
-    ¬ MassSideKernel w swing anchor magnitude := by
+    ¬ MassSideKernel w swing anchor target magnitude := by
   intro hK
   exact absurd hK.swing_within_tolerance (not_le.mpr h_swing)
 

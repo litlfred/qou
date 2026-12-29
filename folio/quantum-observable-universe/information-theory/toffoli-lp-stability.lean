@@ -2,6 +2,8 @@ import MathlibExt.GroundRingCore
 import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import QOU.InformationTheory.ToffoliLPStabilityRows
+import HeckeTemperleyLieb.OcneanuTraceThreeStrand
 
 /-!
 # `QOU.Information` — LP-dual stability and amplitude thresholds of the `q`-Toffoli braid
@@ -1005,3 +1007,112 @@ theorem toffoli_lp_stability_convention_d {q : ℝ} (hq : 1 < q) :
   simpa [coneRow5Numerator] using hpoly.2.2.1
 
 end QOU.Information
+
+namespace QOU.InformationTheory
+
+open QOU.SchurWeyl HeckeTemperleyLieb.GeneralNOcneanuMarkovTraceTower
+  HeckeTemperleyLieb.OcneanuTraceThreeStrand
+
+section MarkovGram
+
+variable {R : Type*} [CommRing R]
+
+/-- **The Toffoli Gram matrix is the Markov–Gram matrix of `H₃`.** In the Iwahori–Hecke algebra
+`H₃ = Hecke R q qi 2` with `q qi = 1`, and for the loop-normalised rank-2 Ocneanu–Turaev trace
+`τ = normalizedOcneanuTrace R hqi 2 di 2` with `(q² + 1) di = 1`, every entry of `gramMatrixZH`
+at `z = q³ di`, `ħ = q − qi` is the trace of a product of two normal-form words:
+`τ (bᵢ bⱼ) = gramMatrixZH z ħ i j`. -/
+theorem gramMatrixZH_eq_ocneanuTrace {q qi di : R} (hqi : q * qi = 1)
+    (hdi : (q ^ 2 + 1) * di = 1) (i j : Fin 6) :
+    normalizedOcneanuTrace R hqi 2 di 2
+        (word (Hecke.σ R q qi 2 0) (Hecke.σ R q qi 2 1) i *
+          word (Hecke.σ R q qi 2 0) (Hecke.σ R q qi 2 1) j) =
+      gramMatrixZH (q ^ 3 * di) (q - qi) i j := by
+  have hD : qDimPoly q 2 * di = 1 := by
+    rw [(conventionD_d2_parameters R q).1, add_comm]; exact hdi
+  obtain ⟨t1, t0, t1', t01⟩ :=
+    normalizedOcneanuTrace_three_values R hqi (d := 2) (by norm_num) hD
+  have hz : q ^ (2 * 2 - 1) * di = q ^ 3 * di := rfl
+  rw [hz] at t0 t1' t01
+  set τ := normalizedOcneanuTrace R hqi 2 di 2
+  have hq0 := hecke3_quadratic R hqi 0
+  rw [word_eq_nf (R := R) _ _ j,
+    word_mul_nf hq0 (hecke3_quadratic R hqi 1) (hecke3_braid R) i,
+    trace_nf hq0 τ (map_add τ) (map_smul τ) (fun x y => (normalizedOcneanuTrace_axioms R hqi
+      (d := 2) (by norm_num) hD 2 x y).2.1) t1 t0 t1' t01]
+  fin_cases i <;> fin_cases j <;>
+    simp [wordAct, leftS0, leftS1, unitVec, traceNF, gramMatrixZH] <;> ring
+
+/-- **The Hecke `*`-pairing.** With `bⱼ*` the reversed word (`T_w ↦ T_{w⁻¹}`), `τ (bᵢ bⱼ*)` is the
+Gram entry with `σ₀σ₁ ↔ σ₁σ₀` exchanged in the second slot. -/
+theorem heckeStarGram_eq {q qi di : R} (hqi : q * qi = 1)
+    (hdi : (q ^ 2 + 1) * di = 1) (i j : Fin 6) :
+    normalizedOcneanuTrace R hqi 2 di 2
+        (word (Hecke.σ R q qi 2 0) (Hecke.σ R q qi 2 1) i *
+          wordRev (Hecke.σ R q qi 2 0) (Hecke.σ R q qi 2 1) j) =
+      gramMatrixZH (q ^ 3 * di) (q - qi) i (Equiv.swap (3 : Fin 6) 4 j) := by
+  rw [wordRev_eq_word, gramMatrixZH_eq_ocneanuTrace hqi hdi]
+
+/-- The Gram matrix is invariant under exchanging `σ₀σ₁ ↔ σ₁σ₀` in both slots. -/
+theorem gramMatrixZH_swap34 (z h : R) (i j : Fin 6) :
+    gramMatrixZH z h i (Equiv.swap (3 : Fin 6) 4 j) =
+      gramMatrixZH z h (Equiv.swap (3 : Fin 6) 4 i) j := by
+  fin_cases i <;> fin_cases j <;> rfl
+
+/-- **`S t` is a permutation of `G t`:** `(S t)ᵢ = (G t)_{swap i}` for every vector `t`. -/
+theorem heckeStarGram_mul_eq (z h : R) (t : Fin 6 → R) (i : Fin 6) :
+    (∑ j : Fin 6, gramMatrixZH z h i (Equiv.swap (3 : Fin 6) 4 j) * t j) =
+      ∑ j : Fin 6, gramMatrixZH z h (Equiv.swap (3 : Fin 6) 4 i) j * t j := by
+  simp only [gramMatrixZH_swap34]
+
+end MarkovGram
+
+section MarkovGramOrdered
+
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+
+/-- **Positivity of the Hecke `*`-Gram vector.** For `q > 1`, every component of `S · 8t` is
+positive, in all eight strand-type orderings. -/
+theorem heckeStarGram_toffoli8NF_pos_of_one_lt {q qi di : R} (hq : 1 < q) (hqi : q * qi = 1)
+    (hdi : (q ^ 2 + 1) * di = 1) (k0 k1 k2 : Bool) (i : Fin 6) :
+    0 < ∑ j : Fin 6, gramMatrixZH (q ^ 3 * di) (q - qi) i (Equiv.swap (3 : Fin 6) 4 j) *
+      toffoli8NF k0 k1 k2 (q - qi) j := by
+  rw [heckeStarGram_mul_eq]
+  exact gramMatrixZH_toffoli8NF_pos_of_one_lt hq hqi hdi k0 k1 k2 _
+
+end MarkovGramOrdered
+
+
+set_option maxHeartbeats 400000 in
+/-- **`prop:toffoli-lp-stability` with the Gram matrix derived from the Markov trace** (resolving
+declaration). First conjunct: `toffoli_lp_stability_statement`, every item of the statement for the
+matrix `gramMatrixZH`. The further conjuncts, over `ℝ` at `qi = q⁻¹`, `di = (q² + 1)⁻¹` for every
+`q ≠ 0`, say that this matrix is the Markov–Gram matrix of the statement:
+
+* `τ (bᵢ bⱼ) = gramMatrixZH z ħ i j` for the loop-normalised rank-2 Ocneanu–Turaev trace `τ` on
+  `H₃ = Hecke ℝ q q⁻¹ 2` (`gramMatrixZH_eq_ocneanuTrace`);
+* the Hecke `*`-pairing `τ (bᵢ bⱼ*)` is `G` with `σ₀σ₁ ↔ σ₁σ₀` exchanged in the second slot
+  (`heckeStarGram_eq`);
+* for `q > 1`, every component of `S · 8t` is positive in all eight orderings
+  (`heckeStarGram_toffoli8NF_pos_of_one_lt`). -/
+theorem toffoli_lp_stability_markov_statement :
+    type_of% toffoli_lp_stability_statement ∧
+    (∀ (q : ℝ) (hq : q ≠ 0) (i j : Fin 6),
+      normalizedOcneanuTrace ℝ (mul_inv_cancel₀ hq) 2 (q ^ 2 + 1)⁻¹ 2
+          (word (Hecke.σ ℝ q q⁻¹ 2 0) (Hecke.σ ℝ q q⁻¹ 2 1) i *
+            word (Hecke.σ ℝ q q⁻¹ 2 0) (Hecke.σ ℝ q q⁻¹ 2 1) j) =
+        gramMatrixZH (q ^ 3 * (q ^ 2 + 1)⁻¹) (q - q⁻¹) i j) ∧
+    (∀ (q : ℝ) (hq : q ≠ 0) (i j : Fin 6),
+      normalizedOcneanuTrace ℝ (mul_inv_cancel₀ hq) 2 (q ^ 2 + 1)⁻¹ 2
+          (word (Hecke.σ ℝ q q⁻¹ 2 0) (Hecke.σ ℝ q q⁻¹ 2 1) i *
+            wordRev (Hecke.σ ℝ q q⁻¹ 2 0) (Hecke.σ ℝ q q⁻¹ 2 1) j) =
+        gramMatrixZH (q ^ 3 * (q ^ 2 + 1)⁻¹) (q - q⁻¹) i (Equiv.swap (3 : Fin 6) 4 j)) ∧
+    (∀ q : ℝ, 1 < q → ∀ (k0 k1 k2 : Bool) (i : Fin 6),
+      0 < ∑ j : Fin 6, gramMatrixZH (q ^ 3 * (q ^ 2 + 1)⁻¹) (q - q⁻¹) i
+          (Equiv.swap (3 : Fin 6) 4 j) * toffoli8NF k0 k1 k2 (q - q⁻¹) j) := by
+  have hdi : ∀ q : ℝ, (q ^ 2 + 1) * (q ^ 2 + 1)⁻¹ = 1 := fun q => mul_inv_cancel₀ (by positivity)
+  refine ⟨toffoli_lp_stability_statement, fun q hq i j => gramMatrixZH_eq_ocneanuTrace _ (hdi q) i j,
+    fun q hq i j => heckeStarGram_eq _ (hdi q) i j, fun q hq k0 k1 k2 i => ?_⟩
+  exact heckeStarGram_toffoli8NF_pos_of_one_lt hq (mul_inv_cancel₀ (by linarith)) (hdi q) k0 k1 k2 i
+
+end QOU.InformationTheory

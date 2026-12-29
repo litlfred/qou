@@ -12,12 +12,13 @@
   ],
   "label": "prf:topological-mass",
   "kind": "proof",
-  "title": "Proof of Topological Decomposition of Mass",
+  "title": "Proof of the archimedean form of the bound on the mass",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-topological-mass-upper-bound",
-    "papers/quantum-observable-universe/blocks/conj-topological-mass-dilogarithm"
+    "papers/quantum-observable-universe/blocks/lem-topological-mass-holonomy",
+    "papers/quantum-observable-universe/blocks/lem-topological-mass-eigenspace-decomp",
+    "papers/quantum-observable-universe/blocks/lem-topological-mass-transient-localisation"
   ],
-  "proofSketch": true,
+  "leanVerified": true,
   "text": "topological-mass-proof.md",
   "provenance": "authored"
 }

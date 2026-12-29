@@ -157,9 +157,9 @@ variable {M : Type*} [AddCommGroup M]
 /-- Shifting a sum from the Kashaev index set `Icc (m+1) k` to `Ico m k`. -/
 theorem sum_Icc_succ_eq_sum_Ico (g : ℕ → M) (m k : ℕ) :
     ∑ j ∈ Finset.Icc (m + 1) k, g j = ∑ i ∈ Finset.Ico m k, g (i + 1) := by
-  rw [← Nat.Ico_succ_right,
+  rw [← Finset.Ico_add_one_right_eq_Icc,
     show Finset.Ico (m + 1) (k + 1)
-      = Finset.map ⟨fun i => i + 1, fun a b h => by simpa using h⟩ (Finset.Ico m k)
+      = Finset.map ⟨fun i => i + 1, add_left_injective 1⟩ (Finset.Ico m k)
       from ?_,
     Finset.sum_map]
   · rfl
@@ -182,7 +182,8 @@ theorem sum_Ico_eq_add_sum_Icc_sub (g : ℕ → M) {m k : ℕ} (hmk : m ≤ k) :
       simp only [Finset.mem_Ico, Finset.mem_insert]
       omega
     have h2 : Finset.Icc (m + 1) k = insert k (Finset.Ico (m + 1) k) := by
-      rw [← Nat.Ico_succ_right, Nat.Ico_succ_right_eq_insert_Ico (by omega)]
+      rw [← Finset.Ico_add_one_right_eq_Icc]
+      exact Nat.Ico_succ_right_eq_insert_Ico (by omega)
     rw [h1, Finset.sum_insert (by simp), h2, Finset.sum_insert (by simp)]
     abel
 

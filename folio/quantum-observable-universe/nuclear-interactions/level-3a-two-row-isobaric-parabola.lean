@@ -16,7 +16,7 @@ The canonical declarations — `twoRowContentTwo_eq_cellContent_sum`,
 `fccModTwoCoset_mem_fourCosets`, `fcc_nearest_neighbor_proper_coloring`,
 `three_mul_tetrahedralL1ShellCumul`, `tetrahedralL1ShellCumul_magic_closures`,
 `fccPauliKineticSym_cube_ring`, `fccPauliKineticSym_cube_cleared`,
-`fccSaturationDensityQ_enclosures`,
+`fccSaturationDensityQ_mul_cell`,
 `isobaric_mass_parabola_pot_plus_kin`, and
 `level_3a_two_row_isobaric_parabola_package` — live in
 [`QOU.Nuclear.Level3ATwoRowIsobaricParabola`](../lean/QOU/Nuclear/Level3ATwoRowIsobaricParabola.lean)

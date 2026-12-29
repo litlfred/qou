@@ -10,12 +10,15 @@ export default remark({
     "imaginary-unit",
     "wick-rotation",
     "cr-structure",
-    "arrow-of-time",
+    "clock",
     "cpt-symmetry",
   ],
   uses: [
     "sec:linearisation-convention",
     "rem:laplace-fourier-wick-rotation",
     "prop:braiding-induced-ordering",
+    "def:categorical-time",
+    "lem:full-turn-reversal",
+    "prop:categorical-wick-rotation",
   ],
 });

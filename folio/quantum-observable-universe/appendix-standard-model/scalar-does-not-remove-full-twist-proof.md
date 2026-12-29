@@ -1,0 +1,1 @@
+One scalar would have to undo two different eigenvalues at once. From $c\,q^2 = 1$ the element $c$ is $q^{-2}$, and from $c\,q^{-2} = 1$ it is $q^{2}$. Hence $q^2 = q^{-2}$, and multiplying by $q^2$ gives $q^4 = 1$.

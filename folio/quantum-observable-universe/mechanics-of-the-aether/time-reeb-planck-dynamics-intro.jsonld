@@ -13,7 +13,8 @@
   "label": "prose:time-reeb-planck-dynamics-intro",
   "kind": "prose",
   "uses": [
-    "papers/quantum-observable-universe/blocks/sec-planck-info-unit"
+    "papers/quantum-observable-universe/blocks/sec-planck-info-unit",
+    "papers/quantum-observable-universe/blocks/def-categorical-time"
   ],
   "text": "time-reeb-planck-dynamics-intro.md",
   "provenance": "authored"

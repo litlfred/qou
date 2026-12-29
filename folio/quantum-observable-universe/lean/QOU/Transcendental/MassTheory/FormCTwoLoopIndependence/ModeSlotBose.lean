@@ -1,5 +1,5 @@
 import QOU.Transcendental.MassTheory.AlphaEmFormCConditionalContent
-import QOU.Transcendental.Realisation.BoseFromQSymmetric
+import MathlibExt.BoseFromQSymmetric
 import QOU.Transcendental.StandardModel.AlphaEmFormCDefectPositivity
 
 /-!
@@ -16,7 +16,7 @@ namespace QOU.Archimedean.FormCTwoLoopIndependence
 
 open QOU.Archimedean.AlphaEmFormCConditionalContent
 open QOU.Archimedean.AlphaEmTwoLoopBlochSchwinger
-open QOU.Transcendental.BoseFromQSymmetric
+open MathlibExt.BoseFromQSymmetric
 open QOU.Transcendental.StandardModel.AlphaEmFormBFormCExclusive (deltaB3_pos)
 
 /-- The thermal slot of a line with log-trace weights `c`. -/

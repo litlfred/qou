@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T01:15:30.820Z",
+  "generated": "2026-12-26T23:24:58.094Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -675,7 +675,7 @@
       "section": "Hadrons: mesons and baryons",
       "block": "def:categorical-meson",
       "kind": "definition",
-      "lean": "qou:QOU.Torsion.CategoricalMeson"
+      "lean": "qou:QOU.StandardModel.Particles.MesonPairState.state"
     },
     {
       "slug": "categorical-module-connection",
@@ -963,7 +963,7 @@
       "section": "Jet-Order Binding Filtration and Hypertranscendental $q$-Difference Recurrence",
       "block": "def:cluster-n-body-term",
       "kind": "definition",
-      "lean": "qou:QOU.ClusterNBodyTerm"
+      "lean": "qou:QOU.Core.CellExpansion.cellTerm"
     },
     {
       "slug": "cmb-boundary-datum",
@@ -1404,7 +1404,7 @@
       "section": "The weak bosons and the Higgs",
       "block": "def:decay-functional-weight-trace",
       "kind": "definition",
-      "lean": "qou:QOU.Nuclear.BetaDecayConjectureAudit.weightTraceFunctional"
+      "lean": "qou:QOU.Nuclear.BetaDecayConjectureAudit.decayFunctional"
     },
     {
       "slug": "delta-q-decoration",
@@ -4080,15 +4080,6 @@
       "lean": "qou:QOU.Archimedean.QAngularMomentum"
     },
     {
-      "slug": "q-beta-bar-even-kernel-typeclass",
-      "chapter": "appendix-formalisation-notes",
-      "chapterTitle": "Formal Verification Architecture, MathlibExt, and Reservoir Libraries",
-      "section": "Four-tier knowledge-graph DAG, constructivist ring stratification, and kernel trust boundary",
-      "block": "def:q-beta-bar-even-kernel-typeclass",
-      "kind": "definition",
-      "lean": "qou:QOU.QBeta.BarEvenKernelTypeclass.BarEvenKernel"
-    },
-    {
       "slug": "q-bit",
       "chapter": "notation",
       "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
@@ -4593,11 +4584,11 @@
       "lean": "qou:QOU.ReebBundle"
     },
     {
-      "slug": "reeb-charge-circle",
+      "slug": "reeb-time-loop",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
       "section": "Quantum gauge group, $q$-steps, and the exceptional divisor",
-      "block": "def:reeb-charge-circle",
+      "block": "def:reeb-time-loop",
       "kind": "definition",
       "lean": "qou:QOU.Core.ReebStepReadings.chargeStep"
     },

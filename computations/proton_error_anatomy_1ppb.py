@@ -103,21 +103,19 @@ def main():
     dP_over_P = dP / P_actual
 
     m_p_pred = 2 * (mu_over_me * F_Bor - 6) * m_e
-    gap_eV = float((m_p_pred - m_p_codata) * 1e6)
-    gap_ppm = float((m_p_pred - m_p_codata) / m_p_codata * 1e6)
+    gap_eV = (m_p_pred - m_p_codata) * 10 ** 6
+    gap_ppm = (m_p_pred - m_p_codata) / m_p_codata * 10 ** 6
 
     # h-expansion convergence check
-    h_f = float(h)
-    F_f = float(F_Bor)
-    coeffs_known = [6, -9, 19 / 2, -57 / 8, -1 / 2]
-    F_partial = sum(c * h_f ** k for k, c in enumerate(coeffs_known))
-    h_series_residual = F_f - F_partial
+    coeffs_known = [mpf(6), mpf(-9), mpf(19) / 2, mpf(-57) / 8, mpf(-1) / 2]
+    F_partial = sum(c * h ** k for k, c in enumerate(coeffs_known))
+    h_series_residual = F_Bor - F_partial
 
     # PSLQ test (at 20 dps for convergence)
     with mp.workdps(20):
         q20 = q_muon_at(20)
         h20 = q20 - 1 / q20
-        eps20 = mpf(str(float(dP_over_P)))
+        eps20 = +dP_over_P  # rounded to the 20-dps context
         Li2_20 = polylog(2, q20 ** (-2))
         Vol20 = 2 * im(polylog(2, mp.expj(pi / 3)))
         pslq_basis = [eps20, h20 ** 4, h20 ** 6, Vol20 * h20 ** 4, Li2_20 * h20 ** 2]
@@ -135,23 +133,23 @@ def main():
     )
 
     wb.add_data("gap", {
-        "gap_eV": str(gap_eV),
-        "gap_ppm": str(gap_ppm),
-        "dP_over_P": str(float(dP_over_P)),
+        "gap_eV": mp.nstr(gap_eV, 30),
+        "gap_ppm": mp.nstr(gap_ppm, 30),
+        "dP_over_P": mp.nstr(dP_over_P, 30),
     })
 
     wb.add_data("sub_factors_all_exact", {
-        "tr_M_abs": str(float(tr_M)),
-        "qfact_3": str(float(qf3)),
-        "F_Bor": str(float(F_Bor)),
-        "F_Bor_needed": str(float(P_needed / mu_over_me)),
-        "F_deficit_ppm": str(float(dP / mu_over_me / F_Bor * 1e6)),
-        "h_series_residual_at_5_terms": str(h_series_residual),
+        "tr_M_abs": mp.nstr(tr_M, 30),
+        "qfact_3": mp.nstr(qf3, 30),
+        "F_Bor": mp.nstr(F_Bor, 30),
+        "F_Bor_needed": mp.nstr(P_needed / mu_over_me, 30),
+        "F_deficit_ppm": mp.nstr(dP / mu_over_me / F_Bor * 10 ** 6, 30),
+        "h_series_residual_at_5_terms": mp.nstr(h_series_residual, 30),
         "h_series_exact_to_20_terms": True,
     })
 
     wb.add_data("overdetermined_system", {
-        "eq1_proton_residual_ppm": str(gap_ppm),
+        "eq1_proton_residual_ppm": mp.nstr(gap_ppm, 30),
         "eq2_muon_residual_ppm": "0 (exact by calibration)",
         "conclusion": "2 equations, 1 unknown; no single q satisfies both",
     })
@@ -197,7 +195,7 @@ def main():
 
     wb.add_assertion(
         "gap_is_sub_ppm",
-        computed=mp.nstr(mp.fabs(gap_ppm), 50),
+        computed=mp.nstr(mp.fabs(gap_ppm), 30),
         expected="0.24",
         tolerance=0.05,
         unit="ppm",

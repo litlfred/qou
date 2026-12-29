@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qbeta_5two_route28_arg_sector_probe.py",
   "probe": "qbeta_5two_route28_arg_sector",
   "bean": "qou-trns",
   "dps": 70,

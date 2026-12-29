@@ -186,6 +186,21 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "0cf05ff9b50d",
+          "ts": "2a76ca028d86"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r7-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:38:38.144905Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Conditional statement (md:1-27) vs folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/FlavorDressedMassFromSubstrateSplit.lean flavor_dressed_mass_from_substrate_split: both assumed inputs are explicit hypotheses - [FlavorSplitSubstrateMass m_p m_n q] (q>1, M_N>0, leading-order nucleon split, EightfoldWay/FlavorSplitSubstrateMass.lean) and PairSkeinNucleonSplit (DressedMassFromSubstrateSplit.lean:62, derived by pairSkeinNucleonSplit_of_nucleonMassD); conclusions = both displays (exact form, O-term absent, as the statement says) plus mu_d = mu_u + M_N s(q). Proof steps 1-4 explain the pair Skein linearity, kappa = 2z-h, division and the factored form. Compiled exit 0; axioms propext, Classical.choice, Quot.sound. Note: the Lean marks the identification as retired/superseded (no instance); the block says 'not proved' - consistent with conditional reading."
       }
     ],
     "milnor-amalgamated-flow": [

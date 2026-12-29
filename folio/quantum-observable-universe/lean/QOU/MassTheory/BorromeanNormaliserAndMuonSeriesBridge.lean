@@ -8,7 +8,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# Bean `qou-zau7` Borromean Normaliser `c_sign = [3]_q!/q^3` & Muon `211 ppb` Series-Collapse Bridge
+# Bean `qou-zau7` Borromean Normaliser `c_sign = [3]_q!/q^3` & Muon Series-Collapse Bridge
 
 This Stage-`T2` ring-first module formalizes the remaining two open structural posits in
 the proton–muon–`alpha` triangle (see `docs/audits/2026-12-15-proton-law-plan-of-attack.md`
@@ -35,7 +35,7 @@ the proton–muon–`alpha` triangle (see `docs/audits/2026-12-15-proton-law-pla
    `t(z) = 1 - p * (2 + p^2) * z + p^2 * (1 + p^2) * z^2 = (1 - p * z) * (1 - p * (1 + p^2) * z)`.
    At the Jones–Markov point `z_D = q^3 / (q^2 + 1)` (`p * (1 + p^2) * z_D = 1`), proves
    **simultaneously** that `t(z_D) = 0` (the open tension `y_{(1^3)}(z_D) = 0`) AND
-   `t'(z_D) = -p^3 = -q^{-3}` (the exact derivative of `conj:proton-normaliser-kl-coordinate`).
+   `t'(z_D) = -p^3 = -q^{-3}` (the exact derivative of the sign-block trace).
    At the `sl_3` colour skein point `z_col = q^3 / [3]_q` (`p * (1 + p^2 + p^4) * z_col = 1`),
    proves `[3]_q^3 * t(z_col) = P_{S_3}(p^2) = c_sign(q)` (exact colour-factor closure).
 4. **Pillar 4 (`dglz_amphicheiral_parity_projection_and_s2_bracket`):**
@@ -46,15 +46,20 @@ the proton–muon–`alpha` triangle (see `docs/audits/2026-12-15-proton-law-pla
      `S_1^re`, `S_3 = -1/54`)—killing the `+7.32%` `O(hbar)` measure shift identically!
    - Exact cleared 2-loop invariant identity `15552 * b_2^2 = 121` (`|S_2| = 11 / (72 sqrt(3))`)
      with sharp constructive rational bracket `88/1000 < b_2 < 89/1000`.
-5. **Pillar 5 (`muon_211ppb_series_collapse_hierarchy_obstruction`):**
-   At `99/1000 < hb < 100/1000`, `202/100 < V < 203/100`, `88/1000 < b_2 < 89/1000`, `54 * s_3 = 1`,
-   and muon relative residual `0 < eps_mu < 212 / 10^9`, proves the exact obstruction cascade:
-   - Naive 1-loop measure term `delta_1 = (3/2) * hb / V`: `73/1000 < delta_1 < 75/1000` (`> 340,000 * eps_mu`),
-   - Imaginary 2-loop DGLZ `S_2` term `delta_2 = b_2 * hb^2 / V`: `42/100000 < delta_2 < 45/100000` (`> 1,900 * eps_mu`),
-   - Real 3-loop `S_3` term `delta_3 = 2 * s_3 * hb^3 / V`: `17/1000000 < delta_3 < 19/1000000` (`> 80 * eps_mu`),
-   establishing `0 < eps_mu < 80 * eps_mu < delta_3 < delta_2 < delta_1`.
+5. **Pillar 5 (`figure_eight_series_term_cascade`):**
+   At `99/1000 < hb < 100/1000`, `202/100 < V < 203/100`, `88/1000 < b_2 < 89/1000` and `54 * s_3 = 1`,
+   brackets the size of each term of the figure-eight series:
+   - Naive 1-loop measure term `delta_1 = (3/2) * hb / V`: `73/1000 < delta_1 < 75/1000`,
+   - Imaginary 2-loop DGLZ `S_2` term `delta_2 = b_2 * hb^2 / V`: `42/100000 < delta_2 < 45/100000`,
+   - Real 3-loop `S_3` term `delta_3 = 2 * s_3 * hb^3 / V`: `17/1000000 < delta_3 < 19/1000000`,
+   and proves `delta_3 < delta_2 < delta_1`.
 6. **Honest `§3b-cond` Premises (`BorromeanNormaliserPositPremise`, `MuonSeriesCollapsePremise`,
    zero global Lean instances)** + Master Capstone (`zau7_normaliser_and_muon_series_master_certificate`).
+
+No measured value enters this module. The comparison of these terms with the measured
+muon/electron ratio is made outside the proofs, in
+`docs/audits/2026-12-26-muon-figure-eight-ye-closure-audit.md` and
+`docs/audits/2026-12-26-muon-nonperturbative-sectors.md`.
 -/
 
 namespace QOU.MassTheory.BorromeanNormaliserAndMuonSeriesBridge
@@ -69,19 +74,6 @@ private lemma lt_of_mul_lt_mul_left_pos {R : Type*} [CommRing R] [LinearOrder R]
   · subst heq
     linarith
   · have hrev : c * b < c * a := mul_lt_mul_of_pos_left hgt hc
-    linarith
-
-/-- Strict monotonicity of the square map on positive ring elements. -/
-private lemma lt_of_sq_lt {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hb : 0 < b) (h : a ^ 2 < b ^ 2) : a < b := by
-  have hsum : 0 < b + a := by linarith
-  have hfac : (b - a) * (b + a) = b ^ 2 - a ^ 2 := by ring
-  have hprod : 0 < (b - a) * (b + a) := by linarith
-  rcases lt_trichotomy a b with hlt | heq | hgt
-  · exact hlt
-  · subst heq
-    linarith
-  · have hneg : (b - a) * (b + a) < 0 := mul_neg_of_neg_of_pos (by linarith) hsum
     linarith
 
 /-- Balanced quantum factorial `[3]_q! = [2]_q * [3]_q = (q + p) * (q^2 + 1 + p^2)`. -/
@@ -189,7 +181,7 @@ theorem c_sign_poincare_and_inverse_plancherel
       _ = q ^ 6 * poincareS3 p := by rw [h1]
   exact ⟨h1, h2, h3, h4, h5, h6⟩
 
-/-- **Pillar 2 (Uniqueness of Exponent `k = -3` & Bar-Involution Split in `conj:proton-normaliser-kl-coordinate`):**
+/-- **Pillar 2 (Uniqueness of Exponent `k = -3` & Bar-Involution Split, compare `prop:sign-line-bar-normaliser`):**
 In every strictly ordered commutative ring `R` with `q * p = 1` and `1 < q`:
 1. At `k = -3`, `P_{S_3}(p^2) = p^3 * [3]_q!` has unit constant term `P_{S_3}(0) = 1` and lies
    strictly inside `(1, 6)` (`1 < P_{S_3}(p^2) < 6`).
@@ -295,7 +287,7 @@ Over every commutative ring `R` with `q * p = 1`:
    `signAntisymMarkovTrace q p z = (1 - p * z) * (1 - p * (1 + p^2) * z)`.
 2. **At the Jones–Markov point `z_D = q^3 / (q^2 + 1)`** (cleared `p * (1 + p^2) * z_D = 1`):
    - `signAntisymMarkovTrace q p z_D = 0` (**exact `y_{(1^3)}(z_D) = 0` vanishing tension!**),
-   - `signAntisymMarkovDeriv p z_D = -p^3` (**exact `-q^{-3}` slope of `conj:proton-normaliser-kl-coordinate`!**).
+   - `signAntisymMarkovDeriv p z_D = -p^3` (**exact `-q^{-3}` slope of the sign-block trace!**).
 3. **At the `sl_3` colour skein point `z_col = q^3 / [3]_q`** (cleared `p * (1 + p^2 + p^4) * z_col = 1`):
    `(q^2 + 1 + p^2)^3 * signAntisymMarkovTrace q p z_col = poincareS3 p`
    (i.e. `[3]_q^3 * tr_{z_col}(x_-) = c_sign(q) = [3]_q! / q^3`, exact colour-factor closure!). -/
@@ -376,7 +368,7 @@ theorem markov_sign_trace_vanishing_derivative_and_sl3_closure
       _ = (1 + p ^ 2) * (1 + p ^ 2 + p ^ 4) := by ring
   exact ⟨hfac z, hvanish, hderiv, hsl3⟩
 
-/-! ## Section 2: Muon `211 ppb` (`9.49σ`) Series-Collapse & `4_1` DGLZ Obstruction -/
+/-! ## Section 2: Sizes of the `4_1` DGLZ series terms -/
 
 /-- **Pillar 4 (Amphicheiral `4_1` DGLZ Parity Projection & Exact `S_2` Bracket):**
 Because `4_1` is amphicheiral (`4_1 ≃ overline(4_1)`), complex conjugation reverses `hbar ↦ -hbar`,
@@ -414,32 +406,28 @@ theorem dglz_amphicheiral_parity_projection_and_s2_bracket
       rw [hr, hb2_sq]
       norm_num
     have hsq : (88 : R) ^ 2 < (1000 * b_2) ^ 2 := lt_of_mul_lt_mul_left_pos h15552 hm
-    exact lt_of_sq_lt (by norm_num) (mul_pos (by norm_num) hb2_pos) hsq
+    exact lt_of_pow_lt_pow_left₀ 2 (mul_pos (by norm_num) hb2_pos).le hsq
   have hb2_hi : 1000 * b_2 < (89 : R) := by
     have hm : 15552 * (1000 * b_2) ^ 2 < 15552 * (89 : R) ^ 2 := by
       have hl : 15552 * (1000 * b_2) ^ 2 = 1000 ^ 2 * (15552 * b_2 ^ 2) := by ring
       rw [hl, hb2_sq]
       norm_num
     have hsq : (1000 * b_2) ^ 2 < (89 : R) ^ 2 := lt_of_mul_lt_mul_left_pos h15552 hm
-    exact lt_of_sq_lt (mul_pos (by norm_num) hb2_pos) (by norm_num) hsq
+    exact lt_of_pow_lt_pow_left₀ 2 (by norm_num) hsq
   exact ⟨hodd_re, heven_im, hb2_lo, hb2_hi⟩
 
-/-- **Pillar 5 (Muon `211 ppb` Perturbative Series-Collapse Obstruction Cascade):**
-At the proton-pinned scales `99/1000 < hb < 100/1000` (`hb = hbar_q0 = 0.09908...`),
+/-- **Pillar 5 (Sizes of the figure-eight series terms):**
+At the scales `99/1000 < hb < 100/1000` (`hb = hbar_q0 = 0.09908...`),
 `202/100 < V < 203/100` (`V = Vol(4_1) = 2.02988...`), `88/1000 < b_2 < 89/1000`
-(`|S_2| = 11/(72 sqrt(3))`), `54 * s_3 = 1` (`|S_3| = 1/54`), and muon relative residual
-`0 < eps_mu < 212 / 10^9` (`211.2 ppb`), proves unconditionally over every strictly ordered
-commutative ring `R`:
-1. **1-loop measure term `2 * V * delta_1 = 3 * hb`:** `73/1000 < delta_1 < 75/1000` (`+7.32%`)
-   and `340000 * eps_mu < delta_1` (`> 3.4 × 10^5×` larger than `211 ppb`!),
-2. **2-loop DGLZ `S_2` term `V * delta_2 = b_2 * hb^2`:** `42/100000 < delta_2 < 45/100000`
-   (`426.6 ppm`) and `1900 * eps_mu < delta_2` (`> 1,900×` larger than `211 ppb`!),
-3. **3-loop `S_3` derivative term `V * delta_3 = 2 * s_3 * hb^3`:** `17/1000000 < delta_3 < 19/1000000`
-   (`17.75 ppm`) and `80 * eps_mu < delta_3` (`> 80×` larger than `211 ppb`!),
-4. **Strict obstruction cascade:** `0 < eps_mu < 80 * eps_mu < delta_3 < delta_2 < delta_1`. -/
-theorem muon_211ppb_series_collapse_hierarchy_obstruction
+(`|S_2| = 11/(72 sqrt(3))`) and `54 * s_3 = 1` (`|S_3| = 1/54`), proves over every strictly
+ordered commutative ring `R`:
+1. **1-loop measure term `2 * V * delta_1 = 3 * hb`:** `73/1000 < delta_1 < 75/1000`,
+2. **2-loop DGLZ `S_2` term `V * delta_2 = b_2 * hb^2`:** `42/100000 < delta_2 < 45/100000`,
+3. **3-loop `S_3` derivative term `V * delta_3 = 2 * s_3 * hb^3`:** `17/1000000 < delta_3 < 19/1000000`,
+4. **Strict ordering:** `delta_3 < delta_2 < delta_1`. -/
+theorem figure_eight_series_term_cascade
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {hb V b_2 s_3 delta_1 delta_2 delta_3 eps_mu : R}
+    {hb V b_2 s_3 delta_1 delta_2 delta_3 : R}
     (hhb_lo : 99 < 1000 * hb)
     (hhb_hi : 1000 * hb < 100)
     (hV_lo : 202 < 100 * V)
@@ -449,18 +437,13 @@ theorem muon_211ppb_series_collapse_hierarchy_obstruction
     (hs3 : 54 * s_3 = 1)
     (hd1 : 2 * V * delta_1 = 3 * hb)
     (hd2 : V * delta_2 = b_2 * hb ^ 2)
-    (hd3 : V * delta_3 = 2 * s_3 * hb ^ 3)
-    (heps_pos : 0 < eps_mu)
-    (heps_hi : 1000000000 * eps_mu < 212) :
+    (hd3 : V * delta_3 = 2 * s_3 * hb ^ 3) :
     73 < 1000 * delta_1
     ∧ 1000 * delta_1 < 75
-    ∧ 340000 * eps_mu < delta_1
     ∧ 42 < 100000 * delta_2
     ∧ 100000 * delta_2 < 45
-    ∧ 1900 * eps_mu < delta_2
     ∧ 17 < 1000000 * delta_3
     ∧ 1000000 * delta_3 < 19
-    ∧ 80 * eps_mu < delta_3
     ∧ delta_3 < delta_2
     ∧ delta_2 < delta_1 := by
   have hV_pos : 0 < V := by linarith
@@ -506,7 +489,6 @@ theorem muon_211ppb_series_collapse_hierarchy_obstruction
       rw [hl, hd1]
       linarith
     exact lt_of_mul_lt_mul_left_pos (by linarith) hm
-  have hd1_gap : 340000 * eps_mu < delta_1 := by linarith
   have hd2_lo : (42 : R) < 100000 * delta_2 := by
     have hm : (1000 ^ 3 * 100 * V) * 42 < (1000 ^ 3 * 100 * V) * (100000 * delta_2) := by
       have hr :
@@ -551,7 +533,6 @@ theorem muon_211ppb_series_collapse_hierarchy_obstruction
         mul_lt_mul_of_pos_left hprod (by norm_num)
       linarith
     exact lt_of_mul_lt_mul_left_pos (by linarith) hm
-  have hd2_gap : 1900 * eps_mu < delta_2 := by linarith
   have hd3_lo : (17 : R) < 1000000 * delta_3 := by
     have hm : (27 * 1000 ^ 3 * 100 * V) * 17 < (27 * 1000 ^ 3 * 100 * V) * (1000000 * delta_3) := by
       have hr :
@@ -588,10 +569,9 @@ theorem muon_211ppb_series_collapse_hierarchy_obstruction
         mul_lt_mul_of_pos_left hhb3_hi (by norm_num)
       linarith
     exact lt_of_mul_lt_mul_left_pos (by linarith) hm
-  have hd3_gap : 80 * eps_mu < delta_3 := by linarith
   have hd3_lt_d2 : delta_3 < delta_2 := by linarith
   have hd2_lt_d1 : delta_2 < delta_1 := by linarith
-  exact ⟨hd1_lo, hd1_hi, hd1_gap, hd2_lo, hd2_hi, hd2_gap, hd3_lo, hd3_hi, hd3_gap, hd3_lt_d2, hd2_lt_d1⟩
+  exact ⟨hd1_lo, hd1_hi, hd2_lo, hd2_hi, hd3_lo, hd3_hi, hd3_lt_d2, hd2_lt_d1⟩
 
 /-! ## Section 3: Honest `§3b-cond` Boundary Premises (Zero Global Instances) -/
 
@@ -620,12 +600,11 @@ structure BorromeanNormaliserPositPremise (R : Type*) [CommRing R] [LinearOrder 
   /-- Cleared `sl_3` colour lock `p * (1 + p^2 + p^4) * z_col = 1`. -/
   hzCol : p * (1 + p ^ 2 + p ^ 4) * z_col = 1
 
-/-- Explicit `§3b-cond` boundary premise for the muon `211 ppb` (`9.49σ`) series-collapse
+/-- Explicit `§3b-cond` boundary premise for the muon series-collapse
 question (`docs/audits/2026-12-23-mu-p-pin-premises.md`). **Zero global instances** are
-declared in this module. Certifies honestly that while amphicheiral parity kills the `+7.32%`
-1-loop measure term identically in the imaginary channel, the surviving 2-loop (`427 ppm`)
-and 3-loop (`17.8 ppm`) DGLZ invariants still exceed `211 ppb` by `> 1,900×` and `> 80×`,
-leaving the mechanism of higher-order cancellation open. -/
+declared in this module. Amphicheiral parity kills the 1-loop measure term in the imaginary
+channel; the 2-loop and 3-loop DGLZ terms survive with the sizes bracketed in
+`figure_eight_series_term_cascade`, and why they should cancel is open. -/
 structure MuonSeriesCollapsePremise (R : Type*) [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] where
   /-- Quantum step `hb = hbar_q = 1 - q^{-1}`. -/
@@ -640,12 +619,6 @@ structure MuonSeriesCollapsePremise (R : Type*) [CommRing R] [LinearOrder R]
   hV_lo : 202 < 100 * V
   /-- Upper bound `V < 203/100`. -/
   hV_hi : 100 * V < 203
-  /-- Observed muon relative residual `eps_mu` (`211.2 ppb`). -/
-  eps_mu : R
-  /-- Strict positivity `0 < eps_mu`. -/
-  heps_pos : 0 < eps_mu
-  /-- Upper bound `eps_mu < 212 / 10^9`. -/
-  heps_hi : 1000000000 * eps_mu < 212
 
 /-- **Master Capstone Certificate (`zau7_normaliser_and_muon_series_master_certificate`):**
 Unites all five pillars with both honest `§3b-cond` premises (`BorromeanNormaliserPositPremise`
@@ -655,8 +628,8 @@ and `MuonSeriesCollapsePremise`), proving simultaneously:
 2. Exact vanishing `t(z_D) = 0`, exact slope `t'(z_D) = -p^3`, and exact `sl_3` colour closure
    `[3]_q^3 * t(z_col) = P_{S_3}(p^2)`,
 3. Exact amphicheiral cancellation (`w_odd.1 = 0`, `w_even.2 = 0`),
-4. Exact perturbative obstruction cascade `340000 * eps_mu < delta_1`, `1900 * eps_mu < delta_2`,
-   `80 * eps_mu < delta_3`, and `delta_3 < delta_2 < delta_1`. -/
+4. Term sizes `73 < 1000 * delta_1`, `42 < 100000 * delta_2`, `17 < 1000000 * delta_3`, and
+   `delta_3 < delta_2 < delta_1`. -/
 theorem zau7_normaliser_and_muon_series_master_certificate
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (N : BorromeanNormaliserPositPremise R)
@@ -679,9 +652,9 @@ theorem zau7_normaliser_and_muon_series_master_certificate
     ∧ (N.q ^ 2 + 1 + N.p ^ 2) ^ 3 * signAntisymMarkovTrace N.q N.p N.z_col = poincareS3 N.p
     ∧ w_odd.1 = 0
     ∧ w_even.2 = 0
-    ∧ 340000 * M.eps_mu < delta_1
-    ∧ 1900 * M.eps_mu < delta_2
-    ∧ 80 * M.eps_mu < delta_3
+    ∧ 73 < 1000 * delta_1
+    ∧ 42 < 100000 * delta_2
+    ∧ 17 < 1000000 * delta_3
     ∧ delta_3 < delta_2
     ∧ delta_2 < delta_1 := by
   have h1 := c_sign_poincare_and_inverse_plancherel N.hinv
@@ -689,10 +662,9 @@ theorem zau7_normaliser_and_muon_series_master_certificate
   have h3 := markov_sign_trace_vanishing_derivative_and_sl3_closure (z := N.z_D) N.hinv N.hzD N.hzCol
   have h4 := dglz_amphicheiral_parity_projection_and_s2_bracket hodd heven hb2_pos hb2_sq
   have h5 :=
-    muon_211ppb_series_collapse_hierarchy_obstruction
-      M.hhb_lo M.hhb_hi M.hV_lo M.hV_hi h4.2.2.1 h4.2.2.2 hs3 hd1 hd2 hd3 M.heps_pos M.heps_hi
+    figure_eight_series_term_cascade
+      M.hhb_lo M.hhb_hi M.hV_lo M.hV_hi h4.2.2.1 h4.2.2.2 hs3 hd1 hd2 hd3
   exact ⟨h1.1, h1.2.2.1, h2.1, h2.2.1, h3.2.1, h3.2.2.1, h3.2.2.2,
-    h4.1, h4.2.1, h5.2.2.1, h5.2.2.2.2.2.1, h5.2.2.2.2.2.2.2.2.1,
-    h5.2.2.2.2.2.2.2.2.2.1, h5.2.2.2.2.2.2.2.2.2.2⟩
+    h4.1, h4.2.1, h5.1, h5.2.2.1, h5.2.2.2.2.1, h5.2.2.2.2.2.2.1, h5.2.2.2.2.2.2.2⟩
 
 end QOU.MassTheory.BorromeanNormaliserAndMuonSeriesBridge

@@ -1,28 +1,39 @@
-# The shell term and the proton-neutron coupling from the model's own levels
+# The shell term and the proton-neutron coupling from the scored calculation's levels
 
 **Date:** 2026-12-24. Beans `qou-jn4w`, `qou-dn2m`; issue #18338. **Nothing is wired and no predicted value changes.**
 Probe with preregistration: `computations/probes/shell_term_from_levels/`. Lean:
 `QOU/MassTheory/BandShellLaw.lean`, over any commutative ring, no `sorry`.
 
+**Corrected 2026-12-26.** Three statements were wrong. (1) The levels are those of the scored calculation, not a
+consequence of the postulates, so shell closures are not derived here. (2) The numbers use Strutinsky smoothing, which the
+ruling of 2026-12-15 does not admit into a derivation unless the model gives it; they are a diagnosis only. (3) The shell
+term is not to be added to the bond energies: by the ruling of 2026-12-24 those already include the motion of the nucleons.
+
 ## Result
 
 The scored arm takes from outside: the list of magic numbers, an amplitude for each, a skew of 4, and a
-rule for deformation. All four can be dropped. The arm already contains a level scheme (used only for pairing).
-Its shell sum, with protons and neutrons sharing one oscillator of fixed volume, replaces them with no new constant.
+rule for deformation. The arm also contains a level scheme (used only for pairing), which is itself assumed: nucleons
+in an oscillator, with the orbital and spin-orbit strengths as conditional readings (named choice N43). The probe puts
+the shell sum of that scheme, with protons and neutrons sharing one oscillator of fixed volume, in place of the four.
+This adds no fitted constant, but it derives none of them.
+
+The shell energy is the level sum minus its Strutinsky-smoothed value. The model does not supply that smoothing.
 
 | Shell and deformation terms | Binding | Q_alpha | Q_beta | Binding rms, smooth terms refitted | Q_alpha, refitted | Q_beta, refitted |
 |---|---|---|---|---|---|---|
 | Hand table and deformation rule (production) | 0.545 % | 17.4 % | 11.9 % | 2.13 MeV | 13.3 % | 14.7 % |
-| From the levels, protons and neutrons coupled | 0.614 % | 21.6 % | 15.1 % | 2.10 MeV | 12.3 % | 13.2 % |
+| From the arm's levels, protons and neutrons coupled | 0.614 % | 21.6 % | 15.1 % | 2.10 MeV | 12.3 % | 13.2 % |
 | The same without the coupling | 0.637 % | 36.5 % | 18.5 % | 4.87 MeV | 37.0 % | 17.0 % |
 
 Medians over 2477 bulk nuclei. The refit is a diagnosis: it gives every row the same eight smooth terms, so what is
 compared is the shell part. It is not a proposal for values. Q_beta here is the difference of bindings.
 
-- With the smooth terms put aside, the derived term does as well as the hand one. In the rms it is a little worse on
+- With the smooth terms put aside, the term from the arm's levels does as well as the hand one. In the rms it is a little worse on
   Q_alpha (1.04 against 0.83 MeV) and better on Q_beta (1.01 against 1.14 MeV).
 - As the arm stands, putting it in makes all three printed errors larger. The hand table was hiding part of
-  the error of the smooth terms (ranks 1 to 3 of the evaluation). It should be wired together with those, not before.
+  the error of the smooth terms (ranks 1 to 3 of the evaluation).
+- It should not be wired, alone or with the smooth terms. The bond energies are net and already include the nucleons'
+  motion, so adding a sum of single-nucleon levels would count that motion twice.
 - The coupling is not a correction. Without it the binding rms more than doubles.
 
 ## What is proved
@@ -67,7 +78,8 @@ field forces; it was not chosen among alternatives. Smoothing widths of 1.0 to 1
 3. **The rest of the one-body part.** A free function of Z plus one of N still lowers the rms from 2.10 to 0.57 MeV.
    That gap sits in the level scheme, not in the coupling.
 4. **The cost of deforming the surface and the charge.** Only the oscillator's own cost is counted.
-5. **The smooth terms**, ranks 1 to 3 of the evaluation, which decide when this can be wired.
+5. **The smooth terms**, ranks 1 to 3 of the evaluation.
+6. **The levels themselves.** They need the spectrum of a one-nucleon operator derived from the postulates.
 
 ## Literature
 

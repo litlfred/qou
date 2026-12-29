@@ -44,6 +44,8 @@ import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 import Mathlib.RingTheory.Polynomial.Wronskian
 import Mathlib.RingTheory.EuclideanDomain
 import Mathlib.RingTheory.Polynomial.Content
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 
 namespace Polynomial
 
@@ -302,7 +304,8 @@ theorem exists_constant_dependence_of_wronskians_vanish {K : Type*} [Field K] [C
     have hg0 : (C g : K[X]) ≠ 0 := by simpa using hg
     apply mul_left_cancel₀ hg0
     have hcollect : C g * (C (-d / g) * c l) = C (g * (-d / g)) * c l := by rw [map_mul]; ring
-    have hval : g * (-d / g) = -d := by field_simp
+    have hval : g * (-d / g) = -d := by
+      rw [mul_div_cancel₀ _ hg]
     rw [hcollect, hval, map_neg]
     linear_combination hgd
   choose lam hlam using key

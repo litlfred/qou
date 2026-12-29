@@ -35,7 +35,7 @@ into block $1$ acts on a four-strand tail: the receiving block's word on $\sigma
 followed by $V^3_0 = (\sigma_0\sigma_1^{-1})^3$. The words $p$ and $n$ above are the two production
 three-strand blocks on that tail.
 
-**Consequence.** At $h = 0$ both free traces equal $z$. Dividing the bond terms by the free
+**Consequence for the bond tail.** At $h = 0$ both free traces equal $z$. Dividing the bond terms by the free
 traces, the relative change starts at order $h^4$ for a bond into $p$, with coefficient
 $(1 - z^2)/2$, and at order $h^5$ for a bond into $n$, with coefficient $(1 - z^2)/z$.
 At $z = 1/2$ these are $3/8$ and $3/2$.

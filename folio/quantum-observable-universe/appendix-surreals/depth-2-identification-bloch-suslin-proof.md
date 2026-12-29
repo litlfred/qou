@@ -1,151 +1,43 @@
-**Argument.**
+The cobracket decides everything. It shows that the values $\mathrm{Li}_2(z)$ are too independent to fit in a space of finite dimension, and its kernel is the Bloch group, which Suslin's theorem identifies with $K_3^{\mathrm{ind}}$. The last item is a statement about functions and needs only the continuity of the dilogarithm up to the unit circle.
 
-**Step 1 (Bloch group, Bloch 1978).** Define the pre-Bloch group of $F$:
+**Item 1.** The classes of $\mathrm{Li}_2(p)$, for the odd prime numbers $p$, are linearly independent modulo products in every model. The reason is that the largest prime in a relation can be seen by a valuation, and no other term can cancel it.
 
-$$
-  \mathfrak{P}(F)
-  \;:=\;
-  \mathbb{Z}[F^\times \setminus \{1\}] \;/\; \bigl(\text{5-term relations, torsion}\bigr)
-$$
-
-where the 5-term relations are
+For a prime $\ell$, the $\ell$-adic valuation is a linear form on $\mathbb{Q}^\times \otimes \mathbb{Q}$. The map $\mathbb{Q}^\times \otimes \mathbb{Q} \to U$ is injective, so the valuation extends to a linear form $v_\ell$ on $U$. Applying a linear form $v$ to one factor of the cobracket gives a linear map $A/P \to U$, which sends the class of $\mathrm{Li}_2(z)$ to
 
 $$
-  \{x\}_2 - \{y\}_2 + \left\{\tfrac{y}{x}\right\}_2 - \left\{\tfrac{1 - x^{-1}}{1 - y^{-1}}\right\}_2 + \left\{\tfrac{1 - x}{1 - y}\right\}_2 \;=\; 0
+v(\log(1 - z)) \log z - v(\log z) \log(1 - z) .
 $$
 
-for all $x, y \in F^\times$ with $x, y, x/y \neq 1$. The Bloch group is the kernel of the map to the exterior square,
+Suppose that $\sum_p c_p\, \mathrm{Li}_2(p) = 0$ modulo products, and let $m$ be the largest prime with $c_m \neq 0$. Take $v = v_m$. For a prime $p < m$, neither $p$ nor $p - 1$ is divisible by $m$, so its term is zero. For $p = m$ the valuation of $m$ is $1$ and that of $m - 1$ is $0$. What remains is $c_m \log(1 - m) = 0$ in $U$. But $m - 1 \geq 2$ has a prime divisor $\ell$, and $v_\ell(\log(1 - m)) \geq 1$. So $c_m = 0$, a contradiction. There are infinitely many odd primes, so the span has infinite dimension. By item 2 the space $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ has finite dimension, so the two are not isomorphic.
+
+**Item 2.** By [Borel's rank theorem](#thm:borel-rank-theorem), $K_2(F) \otimes \mathbb{Q} = 0$ and $K_3(F) \otimes \mathbb{Q}$ has dimension $r_2$. A Milnor symbol $\{a, b, c\} \in K_3(F)$ is the product of $\{a, b\} \in K_2(F)$ with $c$, so it is zero rationally. Hence $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q} = K_3(F) \otimes \mathbb{Q}$.
+
+**Item 3.** Let $\varphi \colon \mathfrak{P}(F) \otimes \mathbb{Q} \to A/P$ be the injective map with $\varphi(\{z\}) = \mathrm{Li}_2(z)$. Its image is the span of the classes of the dilogarithms. The cobracket of $\varphi(\{z\})$ is $\log z \otimes \log(1 - z) - \log(1 - z) \otimes \log z$, which is the image of $z \wedge (1 - z)$ under the injection $a \wedge b \mapsto a \otimes b - b \otimes a$ of $\Lambda^2 F^\times \otimes \mathbb{Q}$ into $U \otimes U$. So $\varphi$ identifies the primitive part with the kernel of
 
 $$
-  \mathfrak{B}(F)
-  \;:=\;
-  \ker\bigl(\mathfrak{P}(F) \to \Lambda^2 F^\times,\;\; \{x\}_2 \mapsto x \wedge (1 - x)\bigr),
+\mathfrak{P}(F) \otimes \mathbb{Q} \to \Lambda^2 F^\times \otimes \mathbb{Q}, \qquad \{z\} \mapsto z \wedge (1 - z) .
 $$
 
-taken modulo torsion. A single symbol $\{x\}_2$ is in general not in $\mathfrak{B}(F)$; only the combinations whose image in $\Lambda^2 F^\times$ vanishes are.
+This kernel is the rational Bloch group. By [Suslin's theorem](#thm:suslin-bloch-group) the Bloch map is an isomorphism of $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ onto it. That theorem holds for every ring with many units, and an infinite field such as $F$ is one. The composite is the isomorphism of the statement, and the dimension is that of item 2.
 
-Let $\sigma_1, \ldots, \sigma_{r_2} \colon F \hookrightarrow \mathbb{C}$ be representatives of the complex places of $F$. For each $\sigma_j$, the Bloch–Wigner dilogarithm $D$ extends $\mathbb{Q}$-linearly to a *well-defined* map
-
-$$
-  D \circ \sigma_j \;\colon\; \mathfrak{P}(F) \otimes \mathbb{Q} \;\longrightarrow\; \mathbb{R},
-  \qquad \{x\}_2 \longmapsto D(\sigma_j(x)),
-$$
-
-because $D$ satisfies the 5-term relation as a function on
-$\mathbb{C} \setminus \{0, 1\}$ (Wigner 1955; Bloch 1978). It is used below on the subgroup $\mathfrak{B}(F) \otimes \mathbb{Q}$. At a real place $D$ vanishes identically, so only the complex places contribute.
-
-**Step 2 (Suslin's isomorphism).** *Theorem (Suslin).*
-There is a natural isomorphism of $\mathbb{Q}$-vector spaces
+**Item 4.** Put
 
 $$
-  K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}
-  \;\cong\;
-  \mathfrak{B}(F) \otimes \mathbb{Q}
+A = (U \otimes U) \oplus (\mathfrak{P}(F) \otimes \mathbb{Q}), \qquad ab = (a \otimes b + b \otimes a,\, 0) .
 $$
 
-cited \cite{suslin1991} and used here as an input. The composed map
+The coproduct is the identity on $U \otimes U$. On the second summand it sends $\{z\}$ to half of the antisymmetric tensor $\log z \otimes \log(1 - z) - \log(1 - z) \otimes \log z$. This respects the five-term relations because $z \wedge (1 - z)$ does. The missing symmetric half is put into the first summand:
 
 $$
-  \mathrm{reg}_2 \;\colon\;
-  K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}
-  \;\xrightarrow{\;\sim\;}\;
-  \mathfrak{B}(F) \otimes \mathbb{Q}
-  \;\xrightarrow{\;(D \circ \sigma_j)_{j=1}^{r_2}\;}\;
-  \mathbb{R}^{r_2}
+\mathrm{Li}_2(z) = \Bigl( -\tfrac12 \bigl( \log z \otimes \log(1 - z) + \log(1 - z) \otimes \log z \bigr),\, \{z\} \Bigr) .
 $$
 
-is the **Bloch–Suslin regulator**. It agrees with the Borel regulator up to a non-zero rational factor, so by Borel's theorem (Borel 1977, Theorem 12.3) its image is a lattice of full rank in $\mathbb{R}^{r_2}$ and
+Then $\Delta\, \mathrm{Li}_2(z) = -\log(1 - z) \otimes \log z$. The first component of $\mathrm{Li}_2(z)$ is a product, so the class of $\mathrm{Li}_2(z)$ modulo products is that of $\{z\}$. All products lie in the first summand, so $\mathfrak{P}(F) \otimes \mathbb{Q} \to A/P$ is injective.
+
+**Item 5.** Write $z$ for $\sigma(z)$. For $q > 0$ one has $[n]_q \geq n$, so the terms of $\mathrm{Li}_2^q(z)$ are at most $1/n^2$ in absolute value when $|z| \leq 1$. As $[n]_q \to n$, dominated convergence gives $\mathrm{Li}_2^q(z) \to \sum_{n \geq 1} z^n / n^2$. It remains to see that this series is the analytic dilogarithm $-\int_0^1 \log(1 - tz)\, dt/t$, whose imaginary part enters
 
 $$
-  \mathrm{reg}_2 \otimes \mathbb{R} \;\colon\; K_3^{\mathrm{ind}}(F) \otimes \mathbb{R} \;\xrightarrow{\;\sim\;}\; \mathbb{R}^{r_2}
+D(z) = \operatorname{Im} \mathrm{Li}_2(z) + \log|z| \, \arg(1 - z) .
 $$
 
-is an isomorphism. A single coordinate $D \circ \sigma_j$ is injective after tensoring with $\mathbb{R}$ only when $r_2 = 1$.
-
-**Step 3 (archimedean image of $G^{(2)}$, this paper).** The
-:refterm[aether]{#aether} convolution algebra $\mathcal{H}_q$'s depth-2 grouplike
-$\mathrm{Li}_2^q(z)$ for $z \in F^\times$ has archimedean image
-
-$$
-  \tau_{\mathrm{arch}}\!\bigl(\mathrm{Li}_2^q(z)\bigr)
-  \;=\;
-  \mathrm{Li}_2(z) \pmod{\mathcal{P}_1}
-$$
-
-by the [conjectured uniqueness of the categorical Laplace transform](#conj:categorical-laplace-unique)
-combined with the analytic continuation of $\mathrm{Li}_2^q$ to
-$\mathrm{Li}_2$ at $q \to 1$. The Bloch–Wigner companion
-
-$$
-  D(z)
-  \;=\;
-  \mathrm{Im}\,\mathrm{Li}_2(z) + \arg(1-z)\log|z|
-$$
-
-is the *single-valued* version of $\mathrm{Li}_2$, well-defined
-modulo $\pi^2 \mathbb{Q}$. Comparing:
-
-$$
-  \tau_{\mathrm{arch}}\!\bigl(\mathrm{Li}_2^q(z)\bigr) \pmod{\mathcal{P}_1}
-  \;\sim\;
-  D(z) \pmod{\pi^2 \mathbb{Q}}.
-$$
-
-**Step 4 (composition).** Combining Steps 1–3:
-
-$$
-  \begin{array}{rcl}
-    G^{(2)}(\mathcal{H}_q)\big|_F \big/ \mathcal{P}_1
-    & \xrightarrow{\;\;\tau_{\mathrm{arch}}\;\;} &
-    \mathbb{R}^{r_2} \\
-    \downarrow \text{(generated by $\mathrm{Li}_2^q(z),\ z \in F^\times$)} & & \uparrow \mathrm{reg}_2 \\
-    \mathfrak{B}(F) \otimes \mathbb{Q}
-    & \xrightarrow[\;\;\sim\;\;]{\text{Suslin}} &
-    K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}
-  \end{array}
-$$
-
-The diagonal arrow $G^{(2)}\big|_F \big/ \mathcal{P}_1 \to K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$
-is **bijective after tensoring with $\mathbb{R}$** by the
-combination of Suslin's isomorphism and Borel's theorem, applied
-to the regulator $\mathrm{reg}_2$ with all $r_2$ complex places
-as coordinates; the top arrow is read place by place, $\tau_{\mathrm{arch}}$
-being taken at each embedding $\sigma_j$.
-
-**Scope of the argument**
-
-**Given Step 3**, and given that the depth-2 piece modulo $\mathcal{P}_1$ is spanned by the combinations $\sum_i n_i \mathrm{Li}_2^q(z_i)$ with $\sum_i n_i\, z_i \wedge (1 - z_i) = 0$:
-- $G^{(2)}(\mathcal{H}_q)\big|_F \big/ \mathcal{P}_1$ has dimension
- $\dim K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q} = r_2$ (Borel for
- $n = 2$), where $r_2$ = number of complex places of $F$.
-- Image of $\tau_{\mathrm{arch}}$ on $G^{(2)}|_F$ equals image of
- Bloch–Suslin regulator on $K_3^{\mathrm{ind}}(F)$.
-- For each Bring-natural $F = \mathbb{Q}(z_K)$, the depth-2 row
- of [Transcendental-accounting ledger: every period in the paper, indexed by Goncharov depth](#rem:transcendental-accounting)
- reduces to the theorems of Bloch, Suslin and Borel.
-
-**Not given by this**:
-- Identification of *abstract Hopf algebras*: $G^{(2)}(\mathcal{H}_q)$
- as a Hopf algebra over $F$ vs $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$
- as a $\mathbb{Q}$-vector space. The image-direction match is
- what the argument gives; abstract structural equivalence requires
- the motivic interpretation of $\mathcal{H}_q$ (open).
-- Generation of *all* of $\mathcal{P}_2 / \mathcal{P}_1$ across
- *all* number fields by $G^{(2)}(\mathcal{H}_q)$. This is depth-2
- generation, expected but technical (compatibility across
- $F$'s).
-
-**Generalisations (depth $\geq 3$, conditional)**
-
-The same proof chain at depth 3 requires:
-
-| Step | Depth-2 ingredient | Depth-3 analog | Status |
-|---|---|---|---|
-| 1 (Bloch group) | $\mathfrak{B}(F)$ via 5-term relations | Goncharov's $\mathfrak{B}_3(F)$ via 22-term relations | conjecturally complete |
-| 2 (Suslin isom.) | $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q} \cong \mathfrak{B}(F) \otimes \mathbb{Q}$ | $K_5^{\mathrm{ind}}(F) \otimes \mathbb{Q} \cong \mathfrak{B}_3(F) \otimes \mathbb{Q}$ | **Goncharov's motivic conjecture (open)** |
-| 3 (single-valued) | Bloch–Wigner $D(z)$ | Goncharov $D_3(z)$ — single-valued trilog | provable |
-| 4 (image direction) | $\tau_{\mathrm{arch}} \mathrm{Li}_2^q = D \pmod{\mathcal{P}_1}$ | $\tau_{\mathrm{arch}} \mathrm{Li}_3^q = D_3 \pmod{\mathcal{P}_2}$ | provable |
-
-Steps 3, 4 generalize. **Step 2 (Goncharov's motivic
-conjecture) is the open piece**. Conditional on Step 2, the
-depth-3 identification follows by the same argument. $\square$
+For $|z| < 1$ this is the integration of the series of the logarithm term by term. For $|z| = 1$ and $z \neq 1$, take $rz$ with $r < 1$ and let $r \to 1$: the series converges to its value at $z$ by the same bound $1/n^2$, and the integral is continuous at $z$, because $1 - z$ has positive real part and so stays off the cut of the logarithm. $\square$

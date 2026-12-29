@@ -6,7 +6,7 @@ export default remark({
   title:
     "Bound $\\leftrightarrow$ free as a character-variety path: the deformation reading of $\\mathfrak{V}$",
   lean: {
-    ref: "qou:QOU.MassTheory.AWDeformationPath",
+    ref: "qou:QOU.MassEndomorphism.AWDeformationPath",
     validation: "leanok",
   },
   uses: [

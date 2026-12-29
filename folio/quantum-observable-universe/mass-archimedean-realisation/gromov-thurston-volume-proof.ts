@@ -9,8 +9,9 @@ export default proof({
     "prop:smearing-simplicial-volume",
     "thm:rivin-concavity-one-tetrahedron",
     "thm:kummer-bloch-wigner-identity",
+    "thm:ideal-tetrahedron-volume",
   ],
-  cites: ["thurston1978", "gromov1982", "milnor1982"],
+  cites: ["thurston1978", "gromov1982"],
   lean: {
     ref: "qou:QOU.HyperbolicVolume.exists_volume_eq_mul_simplicialVolume",
   },

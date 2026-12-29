@@ -21,7 +21,7 @@ theorem stateNumer_deriv_step {b : ℂ} (hb : 0 < b.re) (β ζ : ℂ) :
   have hb0 : b ≠ 0 := by rintro rfl; simp at hb
   have hbi : 0 < b⁻¹.re := by rw [inv_re]; have := normSq_pos.2 hb0; positivity
   have h1 : AnalyticAt ℂ (regExtension b) 0 :=
-    AnalyticAt.comp' (g := fun p : ℂ × ℂ => regExtension p.1 p.2) (f := fun w => (b, w))
+    AnalyticAt.comp (g := fun p : ℂ × ℂ => regExtension p.1 p.2) (f := fun w => (b, w))
       (regExtension_analyticAt hb (by simpa using hb) (by simpa using hbi))
       (analyticAt_const.prod analyticAt_id)
   have h2 : DifferentiableAt ℂ (fun w : ℂ => regExtension b w ^ 2 *

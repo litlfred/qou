@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-oq-su2-cosemisimple-averaging",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:oq-su2-cosemisimple-averaging",
+  "kind": "proposition",
+  "title": "Averaging with an invariant functional: every finite free corepresentation of O_q(SU(2)) is a summand of tensor powers",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-haar-functional"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-oq-su2-cosemisimple-averaging"
+  ],
+  "cites": [
+    "references/larson-sweedler1969",
+    "references/sweedler1969",
+    "references/klimyk-schmudgen1997"
+  ],
+  "tags": [
+    "quantum-su2",
+    "haar-state",
+    "cosemisimple",
+    "corepresentation",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.exists_tpowSum_summand",
+  "text": "oq-su2-cosemisimple-averaging.md",
+  "provenance": "authored"
+}

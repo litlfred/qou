@@ -1,0 +1,93 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/plancherel-term-7-rescaling",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/plancherel-term-7-rescaling"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "23d3630e99ab",
+          "ts": "787c27167bcf",
+          "lean": "30b696e28db0",
+          "lean_statement": "b6fd3439d255"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R15-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "30b215eb95118e020833681e98b35f54018b60eb",
+        "evidence": "Lean is faithful: plancherel_term_7_rescaling (plancherel-term-7-rescaling.lean) items 1-4 = alpha_forced (c!=0, |c|!=1, nonzero P and sum), residueIdentity_iff, no_alpha_of_one_sign (two distinct deep blocks, w>0, one-signed P; strict inequality weightedLog_lt_of_pos/_neg, each P_i < sum), two_deep_n5 (a((5))=10, a((4,1))=6). Axioms standard, compiles. FAIL only for a reviewer fix (needs re-review): the x = 1 step tau(e_lambda) = w_lambda > 0 was not marked as outside the formal statement; R15 added in plancherel-term-7-rescaling.md (paragraph after item 4) that it rests on prop:molien-weight-probability (Ocneanu weight at z=0 = Molien weight; positivity for q>1), and fixed the .lean docstring (refuted_n5 -> two_deep_n5, x=1 step marked not formalised; resting on ocneanuWeight_zero_eq_molienWeight, molienWeight_pos)."
+      },
+      {
+        "field_hash": {
+          "md": "23d3630e99ab",
+          "ts": "787c27167bcf",
+          "lean": "30b696e28db0",
+          "lean_statement": "b6fd3439d255"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R16-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "b74576925e2880ee96f142eb326362fe180c8bda",
+        "evidence": "plancherel-term-7-rescaling.lean recompiled (axioms propext, Classical.choice, Quot.sound); items 1-4 still match alpha_forced / residueIdentity_iff / no_alpha_of_one_sign / two_deep_n5 and the bundle (item 4 quantifies over every positive w and one-signed P on Nat.Partition 5). R15 sentence 'this step is not part of the formal statement, which leaves the P_lambda arbitrary' is ACCURATE. Its attribution is NOT: it says the step rests on prop:molien-weight-probability '(the Ocneanu weight at z = 0 is the Molien weight, and the Molien weights are positive)', but molien-weight-probability.md/.lean state only w_lambda > 0 and sum = 1 (molienWeight_pos, sum_molienWeight_eq_one); the Ocneanu identification is QOU.SchurWeyl.ocneanuWeight_zero_eq_molienWeight (lean/BraidKnotOctonion/MolienSymmetrisingTrace.lean:74), which no content block carries, and it identifies the per-character weight M_lambda = w_lambda / f^lambda, so tau(e_lambda) = f^lambda M_lambda = w_lambda also needs chi_lambda(e_lambda) = f^lambda and MolienBalancedForm.molienWeight_eq_balanced. The math (tau(e_lambda) = w_lambda > 0) is right; the citation must name the symmetrising-trace result for the equality and keep the proposition only for positivity. .ts status note (names ocneanuWeight_zero_eq_molienWeight and molienWeight_pos) is accurate."
+      },
+      {
+        "field_hash": {
+          "md": "d03549989efa",
+          "ts": "787c27167bcf",
+          "lean": "30b696e28db0",
+          "lean_statement": "b6fd3439d255"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R17-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "f8d5e62960330bbb670947905a375344027a6a6e",
+        "evidence": "R17 re-review at 9f3c65643e. Items 1-4 match plancherel-term-7-rescaling.lean (unchanged since R16; recompiled 0 errors, axioms propext/Classical.choice/Quot.sound, Mathlib-only imports). The x = 1 step is now correctly attributed: QOU.SchurWeyl.ocneanuWeight_zero_eq_molienWeight (MolienSymmetrisingTrace.lean:74) proves ocneanuWeight q 0 mu = molienWeight (q^2) mu (per-character M_mu); with chi_lambda(e_lambda) = f^lambda (central idempotent) and molienWeight_eq_balanced (M_mu(q^2) = q^{-kappa}/prod [h]_q, MolienBalancedForm.lean:116) this gives tau(e_lambda) = f^lambda M_lambda = f^lambda q^{-kappa} dim_q/[n]_q! = w_lambda exactly as in prop:molien-weight-probability's definition; positivity correctly credited to molienWeight_pos only. Stated as prose, not part of the formal statement: accurate. Optional nit: the identification of the symmetrising trace with the Molien(=Ocneanu z=0)-weighted seminormal trace is SeminormalRep.molienMarkovTrace_symmetrising / wtraceW_ocneanu_zero_eq_molien in the same file; citing it alongside would make the chain fully explicit."
+      },
+      {
+        "field_hash": {
+          "md": "f5354cb9e3eb",
+          "ts": "d89478c73419",
+          "lean": "60022effefd3",
+          "lean_statement": "b6fd3439d255"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R18-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "fafa21b73001d84a48c3ac9dc25ceb55b6ddc5b6",
+        "evidence": "R18 small fix: plancherel-term-7-rescaling.md remark, 'rests on two results on main' -> 'rests on two results' (process wording 'on main' in paper prose, §4d). Otherwise the new Remark matches the Lean: residueIdentity (plancherel-term-7-rescaling.lean) is the identity at one x; alpha=1/W via alpha_forced under rescaling T->cT; one-signed failure via no_alpha_of_one_sign; n=5 via two_deep_n5; n>=5 extension (a((n-1,1))=C(n-1,2)>=6) and x=1 one-signedness are stated as prose steps outside the formal statement; n=4 trivial case correct; x=1 reading log W = W^-1 sum w log w correct. Remark states the claim and refutation with no construction history. Lean recompiled, axioms propext/Classical.choice/Quot.sound. Needs re-review of the one-word change."
+      },
+      {
+        "field_hash": {
+          "md": "f5354cb9e3eb",
+          "ts": "d89478c73419",
+          "lean": "60022effefd3",
+          "lean_statement": "b6fd3439d255"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R19-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "8536c55c598b996258ec8fae64338894a02c376b",
+        "evidence": "R19 re-review at 1d16c75893: R18 edit 'rests on two results on main' -> 'rests on two results' is accurate (process wording only; both results exist: MolienSymmetrisingTrace.lean:74 ocneanuWeight_zero_eq_molienWeight, prop:molien-weight-probability). Remark still matches plancherel-term-7-rescaling.lean (alpha_forced:81, residueIdentity_iff:102, no_alpha_of_one_sign:139, two_deep_n5:176, plancherel_term_7_rescaling:200); x=1 step flagged as prose outside the formal statement. Recompiled (Mathlib-only), axioms propext/Classical.choice/Quot.sound."
+      }
+    ]
+  }
+}

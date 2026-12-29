@@ -64,7 +64,7 @@ AGENTS.md §7c, zero `ℝ`, zero empirical literals, zero `sorry`, standard axio
 ## References
 - [fulton1991] W. Fulton, J. Harris, *Representation Theory: A First Course*, Springer (1991), §2.3.
 - [jarlskog1985] C. Jarlskog, *Phys. Rev. Lett.* 55 (1985) 1039.
-- [rolfsen1976] D. Rolfsen, *Knots and Links*, Publish or Perish (1976), §8.E Theorem 2.
+- [rolfsen] D. Rolfsen, *Knots and Links*, Publish or Perish (1976), §8.E Theorem 2.
 - [leitner2026] QOU Appendix Standard Model (`sm-open-problems`, `sm-params-ckm`, `sm-params-lepton-masses`).
 -/
 
@@ -244,7 +244,8 @@ theorem permAct_singletVec4_of_fix4 {R : Type*} [CommRing R]
   by_cases hi : i = 4
   · subst hi; simp [permAct, singletVec4, hinv4]
   · have hji : σ⁻¹ i ≠ 4 := fun h => hi (by simpa [hσ] using congrArg σ h)
-    simp [permAct, singletVec4, hi, hji]
+    have hji' : σ.symm i ≠ 4 := hji
+    simp [permAct, singletVec4, hi, hji, hji']
 
 /-- 1D $S_4$-singlet projector $P_{\mathrm{sing}}(x) = -\frac{x_4}{4}\,(1,1,1,1,-4)$; over a
 commutative ring, $\frac{x_4}{4} = x_4 \cdot$ `Ring.inverse 4` (over a field, `x 4 / 4`). -/

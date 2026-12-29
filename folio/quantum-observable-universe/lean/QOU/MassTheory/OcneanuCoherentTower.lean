@@ -2,6 +2,9 @@ import BraidKnotOctonion.OcneanuMarkovTraceEveryZ
 import HeckeTemperleyLieb.CoherentBranchingFraction
 import HeckeTemperleyLieb.HeckeDirectedSystem
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Ocneanu weights are coherent on the whole Young graph: `C_q = 0` and a real `Δ⁽ⁿ⁾`
 

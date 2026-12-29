@@ -12,7 +12,7 @@ numerical evaluation. Companion to:
 Precision & anti-fit discipline:
   - `mpmath` at `workdps = 80` (`OUT_DPS = 50` serialized),
   - `q0Anchor = "proton"` (`qou_substrate.constants.q_at(80)`),
-  - CAL-1 `m_e`, proton validation pin `m_p`, CAL-3 `m_{pi+-}`, Form-B `alpha_q^{-1}(q_0)`,
+  - CAL-1 `m_e`, proton validation pin `m_p`, CAL-3 `m_{pi+-}`, Form-C `alpha_q^{-1}(q_0)`,
     exact Catalan series `mp.catalan = Cl_2(pi/2)`,
   - PDG-2024 empirical values (`G_F`, `v_EW`, `M_W`, `M_Z`, `m_H`, `sin^2 theta_W(M_Z)`,
     `alpha_s(M_Z)`) used strictly as external comparison targets, NEVER to fit any QOU
@@ -90,33 +90,19 @@ def trace_poly_p(m: int, h: mp.mpf) -> mp.mpf:
     return acc
 
 
-def solve_form_b_alpha_inv(q_val: mp.mpf) -> mp.mpf:
-    """Solve QOU Form-B Bring-Schwinger cubic for `alpha_EM^{-1}(q)` at 85 dps."""
-    with mp.workdps(85):
-        q = mp.mpf(q_val)
-        one = mp.mpf(1)
-        h = q - one / q
-        h2 = h * h
-        two_q = q + one / q
-        q9 = (q ** 9 - q ** (-9)) / h
-        q10 = (q ** 10 - q ** (-10)) / h
-        t_term = q * q9 * q10 + mp.mpf(2) / (mp.mpf(3) * mp.pi)
-        h_term = two_q / (mp.mpf(8) * mp.pi)
-        a = (-t_term + mp.sqrt(t_term * t_term + mp.mpf(4) * h_term)) / (
-            mp.mpf(2) * h_term
-        )
-        for _ in range(40):
-            fa = -h_term * h2 * (a ** 3) + h_term * (a ** 2) + t_term * a - one
-            dfa = (
-                -mp.mpf(3) * h_term * h2 * (a ** 2)
-                + mp.mpf(2) * h_term * a
-                + t_term
-            )
-            da = fa / dfa
-            a -= da
-            if abs(da) < mp.mpf(10) ** (-80):
-                break
-        return one / a
+def solve_form_c_alpha_inv(q_val):
+    """Form C fine-structure cubic (canonical; moved from Form C on owner tap
+    "Move them all to Form C", 2026-12-27). Delegates to `computations/alpha_em_form_c.py`;
+    same return shape as the former Form C helper, computed at >= 85 dps."""
+    import sys as _sys
+    from pathlib import Path as _Path
+    _c = str(_Path(__file__).resolve().parent.parent.parent)
+    if _c not in _sys.path:
+        _sys.path.insert(0, _c)
+    from alpha_em_form_c import alpha_inv_form_c
+    import mpmath as _mpm
+    with _mpm.workdps(max(_mpm.mp.dps, 85)):
+        return alpha_inv_form_c(q_val)
 
 
 def solve_ew_vev_cubic(q_val: mp.mpf) -> tuple[mp.mpf, mp.mpf, mp.mpf, mp.mpf]:
@@ -334,7 +320,7 @@ def main() -> int:
         mp_gev = mp_mev / mp.mpf(1000)
         mpi_gev = M_PI_CHARGED_MEV / mp.mpf(1000)
 
-        alpha_q_inv_0 = solve_form_b_alpha_inv(q0)
+        alpha_q_inv_0 = solve_form_c_alpha_inv(q0)
         alpha_q_0 = one / alpha_q_inv_0
 
         # Derived PDG comparison quantities
@@ -441,7 +427,7 @@ def main() -> int:
         r_zw_pdg = PDG_MZ_GEV / PDG_MW_GEV
         r_zw_err_ppm = (r_zw_dressed - r_zw_pdg) / r_zw_pdg * (mp.mpf(10) ** 6)
 
-        # Perturbative zero-input QOU Form-B `alpha_EM(M_Z)` running from `m_e` to `M_Z`
+        # Perturbative zero-input QOU Form-C `alpha_EM(M_Z)` running from `m_e` to `M_Z`
         # Using CAL-1 `m_e`, CAL-2 proxy `m_mu = m_e * Vol(4_1)/hbar_q^2`, and proton/pion hadronic threshold `m_p`:
         vol_4_1 = two * mp.clsin(2, mp.pi / mp.mpf(3))
         mmu_cal2_gev = me_gev * vol_4_1 / (hbar_q0 ** 2)
@@ -741,7 +727,7 @@ def main() -> int:
         wb.add_parameter("q0_pin", "proton (qou_substrate.constants.q_at)")
         wb.add_parameter("work_dps", WORK_DPS)
         wb.add_parameter("output_dps", OUT_DPS)
-        wb.add_parameter("alpha_EM_inv_FormB_q0", fmt(alpha_q_inv_0, dps=OUT_DPS))
+        wb.add_parameter("alpha_EM_inv_FormC_q0", fmt(alpha_q_inv_0, dps=OUT_DPS))
         wb.add_parameter("alpha_EM_inv_MZ_QOU_pert", fmt(alpha_q_inv_mz_pert, dps=OUT_DPS))
         wb.add_parameter("catalan_G_Cl2_pi_div_2", fmt(g_cat, dps=OUT_DPS))
         wb.add_parameter("catalan_retired_literal_abs_diff", fmt(g_cat_retired_diff, dps=20))
@@ -833,7 +819,7 @@ def main() -> int:
             else "0",
             "1",
             "0",
-            source="ElectroweakSweedlerScaleAndRGThresholds.ewDressedTreeComplexity_lt_sweedlerFourHopInv_of_rational_bracket",
+            source="ElectroweakSweedlerScaleAndRGThresholds.ewDressedTreeComplexity_lt_sweedlerFourHopInv_iff",
         )
         wb.add_assertion(
             "two_loop_taylor_ode_step_doubling_convergence",

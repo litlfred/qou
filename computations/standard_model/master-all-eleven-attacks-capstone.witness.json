@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T10:39:26.159046+00:00",
-  "commitSha": "2c8e86a896e7fce8867f3c1da166405b61cbb65c",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T15:34:34.439147+00:00",
+  "commitSha": "99238d5979fc370ba94fce2df9a52e0e4544d889",
   "assertions": [
     {
       "name": "all_11_attack_witnesses_verified",
@@ -10,7 +10,7 @@
       "expected": "11",
       "passed": true,
       "tolerance": "0",
-      "source": "11/11 merged attack witnesses: exists, allPassed=True, 100% assertions pass, SHA match, proton anchor, 0 fitted, selected=none, high-precision engine"
+      "source": "11/11 merged attack witnesses: exists, allPassed=True, 100% assertions pass, script hash current, proton anchor, 0 fitted, selected=none, high-precision engine"
     },
     {
       "name": "sympy_exact_10_cross_root_identities",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1403,
+  "durationMs": 9,
   "computation": "master-all-eleven-attacks-capstone",
   "scriptFile": "master_all_eleven_attacks_capstone_probe.py",
-  "scriptHash": "9e0ec9855d0e",
-  "scriptCommitSha": "2c8e86a896e7fce8867f3c1da166405b61cbb65c",
+  "scriptHash": "bfa15e40f15f",
+  "scriptCommitSha": "f841ae114e69ddb4ff3deaab4fc328305a6d11e2",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -60,12 +60,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -101,7 +104,7 @@
         "allPassed": true,
         "assertions_count": 7,
         "all_assertions_passed": true,
-        "commitSha": "d8189edb73e8e6912bb64b8ab4208b06c8886544",
+        "commitSha": "99238d5979fc370ba94fce2df9a52e0e4544d889",
         "sha_match_and_hex40": true,
         "engine": "python-flint",
         "engine_high_precision": true,
@@ -196,11 +199,11 @@
         "allPassed": true,
         "assertions_count": 20,
         "all_assertions_passed": true,
-        "commitSha": "8904cbcd001959525e072f0b1e7de666e37cad40",
+        "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
         "sha_match_and_hex40": true,
         "engine": "python-flint",
         "engine_high_precision": true,
-        "q0Anchor": "proton-pinned q_0 (105-dps internal flint.arb; 85-dps witness output)",
+        "q0Anchor": "proton",
         "q0_proton_ok": true,
         "fitted_parameters": 0,
         "selected": "none",
@@ -215,7 +218,7 @@
         "allPassed": true,
         "assertions_count": 17,
         "all_assertions_passed": true,
-        "commitSha": "e690a259108b93b428a5c7147b0caa48422c27d2",
+        "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
         "sha_match_and_hex40": true,
         "engine": "mpmath",
         "engine_high_precision": true,
@@ -253,7 +256,7 @@
         "allPassed": true,
         "assertions_count": 14,
         "all_assertions_passed": true,
-        "commitSha": "f951bb3698e09384a96415b73d2b52d638ce21ba",
+        "commitSha": "bc6d5a491cff5fcac9ef100eefbf660fc9384d73",
         "sha_match_and_hex40": true,
         "engine": "mpmath",
         "engine_high_precision": true,

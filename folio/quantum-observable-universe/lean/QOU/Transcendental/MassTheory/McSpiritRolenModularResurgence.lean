@@ -3,7 +3,7 @@ import QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence.BorelSummabl
 /-!
 # QOU.MassTheory.McSpiritRolenModularResurgence — McSpirit–Rolen, Corollary 1.6 (modular resurgent series)
 
--- Ref: [arxiv-2505.00799v2] E. McSpirit, L. Rolen, *Quantum modular forms and resurgence*,
+-- Ref: [mcspirit-rolen2025] E. McSpirit, L. Rolen, *Quantum modular forms and resurgence*,
 -- Corollary 1.6, p. 7 (a corollary of Theorem 1.5, Types 4–6; definitions §1, §2.1–§2.3;
 -- median resummation Props. in §3.2).
 
@@ -73,10 +73,14 @@ entry is the source's result *under that reading*, not the result as printed.
 (a) *Cor. 1.6 (c), "recovers"* (source issue 1 above). Printed: median resummation of the
 asymptotic series recovers the function. The paper's own Prop. (eisenstein med) gives an extra
 contour term. Used: `g = (singular part) + S_med(φ₀)`; identifying that term with the singular
-part is our reading. Used in `McSpiritRolenCor16c`.
+part is our reading. Used in `McSpiritRolenCor16c`. Under this reading (c) is proved:
+`mcSpirit_rolen_corollary_1_6_c`, in `McSpiritRolenModularResurgence/Type6Resurgent.lean`.
 
 (b) *Cor. 1.6 (b), not a change* (source issue 2). Stated as printed. On `SL₂(ℤ)` no Maass
-cusp form has `s = ½`, so (b) is vacuous. Used in `McSpiritRolenCor16b`.
+cusp form has `s = ½`, so (b) is vacuous. Used in `McSpiritRolenCor16b`. This is proved, not
+quoted: `MaassWaveformHalf.coeff_eq_zero`, in `McSpiritRolenModularResurgence/NoMaass.lean`. Until
+2026-12-27 the field `MaassWaveformHalf.nontrivial` accepted `A 0 ≠ 0` alone, a coefficient which
+the expansion does not contain, so `u = 0` was allowed. It now asks for `n ≠ 0`, as §2.3 does.
 
 (c) *Weight range, a choice between two printed ranges* (source issue 3). Thm 1.5's
 `2 − κ ∈ ½ + ℕ₀` is used, not Cor. 1.2's `k ∈ ½ + ℕ`. Used in `HalfIntegralCuspForm`.
@@ -100,6 +104,22 @@ have to be multiplicative. Tunnell's weight-`3/2` form `η(8z) η(16z) θ(2z)` o
 `a(3) a(11) = -4 ≠ 4 = a(33)` (`Tunnell.not_multiplicative`, in `MathlibExt/TunnellCoefficients.lean`), so (a) is false as
 printed under that definition. Owner ruling 2026-12-24: record this, then prove (a) under the
 definition without the Euler product. `ResurgenceTheory.ModularResurgent` stays abstract here.
+The proof is `mcSpirit_rolen_corollary_1_6_a`, in
+`McSpiritRolenModularResurgence/EichlerQMF.lean`, for the concrete notions `IsModularResurgent`
+and `IsMedianSum`, defined in
+`McSpiritRolenModularResurgence/MedianUnique/IsBorelLaplaceSumUnique.lean`.
+
+(g) *Cor. 1.6 (a), the cusp condition.* §2.2 asks a cusp form to vanish at every cusp of `Γ₀(N)`.
+`HalfIntegralCuspForm` asks for it at `i∞` only (no constant term). The proof of (a) uses the
+condition at the other cusps, as the hypothesis `HalfIntegralCuspForm.VanishesAtCusps`.
+
+(h) *Thm 1.5, Type 6, the singular part and the constant term.* Printed: the obstruction of the
+Type-6 function is the Borel–Laplace sum of its asymptotic series, and `2 g|γ` is the discontinuity
+(§3.3). The asymptotic series has the singular part of erratum (d), at `-d/c` with `w = z + d/c`
+`-4 (log(-2πi c² w) - γ)/(2πi |c| w)`. The discontinuity contains the terms `d(n) qⁿ` only, so it is
+`2 (g - 1)|γ`: the constant term `1` of `g` gives the obstruction a further `-1/(cz + d)`. Used: the
+Borel–Laplace sum is the obstruction with both terms split off. Used in
+`McSpiritRolenModularResurgence/Theorem15.lean`, where Theorem 1.5 is proved.
 
 ## Provenance
 
@@ -111,7 +131,9 @@ change from them is listed above. Added 2026-11-29.
 group is `SL₂(ℤ)` and `Γ₀(N) ⊂ SL₂(ℤ)`, as in the source; Gevrey constants and the geodesic
 parameter are real.
 
-The cited result is the named hypothesis `McSpiritRolenCor16`; no axiom, no `sorry`.
+The form `McSpiritRolenCor16`, which nothing assumes, is stated for an abstract `ResurgenceTheory`; no axiom,
+no `sorry`. For the concrete notions of (f) the corollary is proved: `mcSpirit_rolen_corollary_1_6`,
+in `McSpiritRolenModularResurgence/Corollary16.lean`.
 
 The earlier steps of this file are a chain of modules under `McSpiritRolenModularResurgence/`, one
 archimedean step each (issue #12834).
@@ -200,7 +222,8 @@ noncomputable def besselK0 (x : ℝ) : ℝ := ∫ t in Set.Ioi (0 : ℝ), Real.e
 structure MaassWaveformHalf where
   u : ℂ → ℂ
   A : ℤ → ℂ
-  nontrivial : ∃ n, A n ≠ 0
+  /-- Some coefficient of the expansion is not zero. The expansion has no term `n = 0`. -/
+  nontrivial : ∃ n, n ≠ 0 ∧ A n ≠ 0
   invariant : ∀ γ : SL2Z, ∀ z ∈ upperHalf, u (moebius γ z) = u z
   /-- The Fourier–Whittaker expansion `u = √y Σ_{n≠0} Aₙ K₀(2π|n|y) e^{2πinx}`. -/
   expansion : ∀ x y : ℝ, 0 < y →
@@ -295,9 +318,10 @@ def McSpiritRolenCor16c (R : ResurgenceTheory) : Prop :=
       ∀ z ∈ upperHalf, type6 z = type6Singular z + R.medianResum φ (π / 2) z) ∧
   IsHolQMF type6 1 Set.univ (fun _ => 1)
 
-/-- **McSpirit–Rolen, Corollary 1.6** (named hypothesis): (a), (b) and (c).
-
-Cited result: arxiv-2505.00799v2#corollary:1.6 -/
+/-- The form of McSpirit–Rolen, Corollary 1.6, for an abstract `ResurgenceTheory`: (a), (b) and (c).
+Nothing assumes it. The corollary is proved for the concrete notions of a modular resurgent series and
+of a median sum: `mcSpirit_rolen_corollary_1_6`, in `McSpiritRolenModularResurgence/Corollary16.lean`.
+That theorem carries the link to the cited result. -/
 def McSpiritRolenCor16 (R : ResurgenceTheory) : Prop :=
   McSpiritRolenCor16a R ∧ McSpiritRolenCor16b R ∧ McSpiritRolenCor16c R
 

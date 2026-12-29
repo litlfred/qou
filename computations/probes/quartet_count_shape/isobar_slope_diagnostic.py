@@ -1,6 +1,8 @@
 import json,os,sys
 sys.path[:0]=["/home/claude/qou/computations","/home/claude/qou/tools/qou-substrate/python","/home/claude/qou/computations/qbeta"]
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()  # before q0 and the module-scope mpf constants (module-const precision gate)
 from qou_substrate.constants import q_at
 q0=q_at(30)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"ladder_isobar_shape.py")).read().split("for A in")[0])

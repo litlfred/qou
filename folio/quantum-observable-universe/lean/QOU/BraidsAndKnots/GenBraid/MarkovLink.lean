@@ -6,6 +6,9 @@ import QOU.BraidsAndKnots.GenBraid.BraidLink
 import QOU.BraidsAndKnots.GenBraid.ConjMoves
 import QOU.BraidsAndKnots.GenBraid.StabIdent
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!
@@ -43,7 +46,7 @@ open QOU.BraidKnot QOU.Knot.BraidClosure FreeGroup QOU.LinkCarrier
 theorem deltaEquiv_closureLink_rotate {n : ℕ} (u v : BraidWord n) :
     DeltaEquiv (closureLink (u ++ v)) (closureLink (v ++ u)) := by
   induction u generalizing v with
-  | nil => simpa using Relation.EqvGen.refl _
+  | nil => simp only [List.nil_append, List.append_nil]; exact Relation.EqvGen.refl _
   | cons c u ih =>
     have h1 := GenBraid.deltaEquiv_closureLink_conj c (u ++ v)
     have h2 := ih (v ++ [c])
@@ -80,7 +83,8 @@ lemma stab_mk (L : List (Fin m × Bool)) :
     simp only [MonoidHom.comp_apply, QuotientGroup.mk'_apply, FreeGroup.map.of]
     exact stab_σ m i
   have := DFunLike.congr_fun key (mk L)
-  simpa [FreeGroup.map.mk] using this
+  simp only [MonoidHom.comp_apply, QuotientGroup.mk'_apply, FreeGroup.map.mk] at this
+  exact this
 
 lemma toBraidWord_castSucc (L : List (Fin m × Bool)) :
     toBraidWord (L.map fun x => (Fin.castSucc x.1, x.2)) = GenBraid.inclW (toBraidWord L) := by

@@ -659,5 +659,8 @@
         "alpha2_shielded_E6_codata_sigma": "0.04946325127"
       }
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "stamped by hand to match f7_alpha_bring_selberg_normalization_probe.py, which stamps proton in source; a re-run on main drops one assertion (14 -> 13), so the recorded run is kept and flagged"
 }

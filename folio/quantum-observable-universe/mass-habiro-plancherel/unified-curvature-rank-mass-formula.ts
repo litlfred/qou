@@ -1,7 +1,17 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
+export default proposition({
+  label: "prop:unified-curvature-rank-mass-formula",
+  renamedFrom: ["conj:unified-curvature-rank-mass-formula"],
+  proofs: ["prf:unified-curvature-rank-mass-formula"],
+  title: "The curvature-rank mass is not the trace mass, and it fixes its own coefficients",
+  lean: {
+    ref: "qou:QOU.MassTheory.StratifiedMass.stratified_mass",
+    validation: "leanok",
+  },
+  uses: ["prop:molien-weight-probability"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "Replaces the conjecture that the mass decomposes over curvature-rank strata with coefficients to be found (bean qou-skf0, qou-fq4l). The conjecture did not say which mass was meant. For the trace, or its logarithm, no depth and no coefficients exist (item 1). For the stratified sum itself the formula is the definition. So the two open ingredients of the conjecture are choices. No value computed from the formula changes." },
     { kind: "status", date: "2026-12-07", body: "Open conjecture, tracked by bean qou-fq4l (result-completeness case (b))." },
     {
       kind: "refined-framing",
@@ -10,13 +20,4 @@ export default conjecture({
     },
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
-  label: "conj:unified-curvature-rank-mass-formula",
-  proofs: ["prf:unified-curvature-rank-mass-formula-sketch"],
-  renamedFrom: ["prop:unified-curvature-rank-mass-formula"],
-  title: "Unified curvature-rank mass formula (clarifies six terms + Term 7)",
-  lean: {
-    ref: "qou:QOU.WedderburnMass.unified_curvature_rank_mass",
-    validation: "not_checked",
-  },
-  uses: ["conj:plancherel-term-7-formulation"],
 });

@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-lowering-inverse-opposite-weights",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lowering-inverse-opposite-weights",
+  "kind": "proposition",
+  "title": "An explicit inverse of the lowering operator between opposite weights",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-casimir-polynomial-n-strands",
+    "papers/quantum-observable-universe/blocks/prop-jucys-murphy-sum-is-casimir",
+    "papers/quantum-observable-universe/blocks/prop-hecke-weight-trace-charge-symmetric"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-lowering-inverse-opposite-weights"
+  ],
+  "tags": [
+    "isospin",
+    "charge-symmetry",
+    "casimir",
+    "quantum-group"
+  ],
+  "leanRef": "qou:QOU.Nuclear.LoweringBijective.Phi_F",
+  "text": "lowering-inverse-opposite-weights.md",
+  "provenance": "authored"
+}

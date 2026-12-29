@@ -60,7 +60,7 @@ theorem faddeevPhi_mul_elliptic {b : ℂ} {Φ e : ℂ → ℂ} [hΦ : FaddeevPhi
     have hb0 : b ≠ 0 := by rintro rfl; simpa using hΦ.hb
     have harg : e (z - I / (2 * b)) = e (z + I / (2 * b)) := by
       have h := he_binv (z - I / (2 * b))
-      rw [show z - I / (2 * b) + I / b = z + I / (2 * b) from by field_simp; ring] at h
+      rw [show z - I / (2 * b) + I / b = z + I / (2 * b) from by ring] at h
       exact h.symm
     simp only [Pi.mul_apply]
     rw [hΦ.shift_binv z hpre, harg]

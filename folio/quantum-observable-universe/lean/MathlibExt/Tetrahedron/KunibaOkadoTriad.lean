@@ -22,7 +22,7 @@ This file proves, with no physical input:
    inputs `(x₁,x₂,x₃) = (c,b,a)`): it is the unique solution of the unipotent braid move
    `G₁(c)G₂(b)G₁(a) = G₂(ã)G₁(b̃)G₂(c̃)` in `SL₃` (KO (2.43), `unipotent_braid_move`), and it is an
    involution (`birR_involutive`).
-2. **Tropicalisation.** In Mathlib's tropical semiring `Tropical ℤ` (`+` is `min`, `·` is `+`),
+2. **Tropicalisation.** In Mathlib's tropical semiring `MinTropical ℤ` (`+` is `min`, `·` is `+`),
    the same formula is the combinatorial R
    `(i,j,k) ↦ (i+j−min(i,k), min(i,k), j+k−min(i,k))` (`birR_trop`). That map is an involution
    (`combR_involutive`), conserves the two weights `i+j`, `j+k` (`combR_weight`) and satisfies the
@@ -86,9 +86,11 @@ Cited result: arxiv-1208.1586v4#equation:2.42 -/
 theorem birR_involutive (x₁ x₂ x₃ : K) (hS : x₁ + x₃ ≠ 0) (h₂ : x₂ ≠ 0) :
     birR (birR (x₁, x₂, x₃)) = (x₁, x₂, x₃) := by
   have hsum : x₁ * x₂ / (x₁ + x₃) + x₂ * x₃ / (x₁ + x₃) = x₂ := by
-    field_simp
+    simp only [div_eq_mul_inv]
+    linear_combination x₂ * mul_inv_cancel₀ hS
   simp only [birR, hsum, Prod.mk.injEq]
-  refine ⟨?_, trivial, ?_⟩ <;> field_simp
+  refine ⟨?_, trivial, ?_⟩ <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (x₁) * (mul_inv_cancel₀ hS) + (x₁*(x₁ + x₃)⁻¹*(x₁ + x₃)) * (mul_inv_cancel₀ h₂)) | (linear_combination (norm := ring1) (x₃) * (mul_inv_cancel₀ hS) + (x₃*(x₁ + x₃)⁻¹*(x₁ + x₃)) * (mul_inv_cancel₀ h₂))
 
 /-- The unipotent generator `G₁(x) = 1 + x E₁₂` of `SL₃`. -/
 def G₁ (x : K) : Matrix (Fin 3) (Fin 3) K := !![1, x, 0; 0, 1, 0; 0, 0, 1]
@@ -105,7 +107,8 @@ theorem unipotent_braid_move (a b c : K) (hS : c + a ≠ 0) :
   simp only [birR, G₁, G₂]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp; ring
+    simp [Matrix.mul_apply, Fin.sum_univ_three] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (-a*b) * (mul_inv_cancel₀ hS)) | (linear_combination (norm := ring1) (-b) * (mul_inv_cancel₀ hS))
 
 /-- **Uniqueness in (2.43).** If `G₁(a)G₂(b)G₁(c) = G₂(u)G₁(v)G₂(w)` then `(u,v,w)` is the
 birational R of `(c,b,a)`. Cited result: arxiv-1208.1586v4#equation:2.43 -/
@@ -162,18 +165,18 @@ theorem combR_tetrahedron (x : Fin 6 → ℤ) :
 
 /-! ## 3. Tropicalisation: birational R → combinatorial R; electric map → combinatorial R -/
 
-open Tropical
+open MinTropical
 
 /-- **KO §2.5: the combinatorial R is the ultradiscretisation of the birational R.** Read in the
-tropical semiring `Tropical ℤ` (`untrop (x + y) = min`, `untrop (x * y) = +`,
+tropical semiring `MinTropical ℤ` (`untrop (x + y) = min`, `untrop (x * y) = +`,
 `untrop (x / y) = −`), the formula `birR` is `combR`.
 Cited result: arxiv-1208.1586v4#equation:2.32 -/
 theorem birR_trop (i j k : ℤ) :
     birR (trop i, trop j, trop k)
       = (trop (combR (i, j, k)).1, trop (combR (i, j, k)).2.1, trop (combR (i, j, k)).2.2) := by
   simp only [birR, combR, Prod.mk.injEq]
-  refine ⟨?_, ?_, ?_⟩ <;> apply Tropical.untrop_injective <;>
-    simp [Tropical.untrop_add, Tropical.untrop_mul, Tropical.untrop_div]
+  refine ⟨?_, ?_, ?_⟩ <;> apply MinTropical.untrop_injective <;>
+    (try simp [MinTropical.untrop_add, MinTropical.untrop_mul, MinTropical.untrop_div])
 
 /-- The Kashaev–Korepanov–Sergeev electric map, eq. (7), for any `+, ·, /` (same formula as the
 corpus `Cited.kksR`). Cited result: arxiv-solv-int-9801015v1#equation:7 -/
@@ -194,8 +197,8 @@ theorem kks_trop_eq_combR (i j k : ℤ) (hi : 0 ≤ i) (hj : 0 ≤ j) (_hk : 0 �
     kksGen (trop i, trop j, trop k)
       = (trop (combR (i, j, k)).1, trop (combR (i, j, k)).2.1, trop (combR (i, j, k)).2.2) := by
   simp only [kksGen, combR, Prod.mk.injEq]
-  refine ⟨?_, ?_, ?_⟩ <;> apply Tropical.untrop_injective <;>
-    simp [Tropical.untrop_add, Tropical.untrop_mul, Tropical.untrop_div] <;> omega
+  refine ⟨?_, ?_, ?_⟩ <;> apply MinTropical.untrop_injective <;>
+    (try simp [MinTropical.untrop_add, MinTropical.untrop_mul, MinTropical.untrop_div]) <;> omega
 
 /-! ## 4. The quantum statements (proved in `QuantumRClosedForm` and `QuantumRSymmetry`) -/
 

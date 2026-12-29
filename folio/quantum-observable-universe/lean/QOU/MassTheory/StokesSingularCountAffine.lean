@@ -23,8 +23,9 @@ theorem edges_ge_two_sub_chi (V E F χ : ℤ) (hEuler : χ = V - E + F) (hV : 1 
   omega
 
 /-- **At the canonical closure's `χ = −9A + 1`, every decomposition has `≥ 9A + 1` edges.** The
-1-skeleton of any cell decomposition grows at least linearly in `A`. (Whether the connection's
-singular locus contains it is hypothesis (H1) in the header of `StokesSingularCountAffineAnalytic`, not a consequence.) -/
+1-skeleton of any cell decomposition grows at least linearly in `A`. (That the Stokes singular
+count is also at least `9A + 1` is hypothesis (H1) in the header of
+`StokesSingularCountAffineAnalytic`, not a consequence.) -/
 theorem edges_ge_of_chi_canonical (A V E F : ℤ) (hEuler : -9 * A + 1 = V - E + F)
     (hV : 1 ≤ V) (hF : 1 ≤ F) : 9 * A + 1 ≤ E := by
   omega

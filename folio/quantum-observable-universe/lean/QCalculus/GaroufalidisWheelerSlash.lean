@@ -1,5 +1,9 @@
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+import Mathlib.Tactic.LinearCombination
+
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # QCalculus.GaroufalidisWheelerSlash — algebraic slash operator, cocycle and monodromy law (`[CommRing R]` / `[Field K]`)

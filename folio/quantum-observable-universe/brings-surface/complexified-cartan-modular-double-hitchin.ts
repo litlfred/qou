@@ -6,7 +6,7 @@ export default proposition({
     "Complexified Cartan scaling, the modular-double tetrahedron, and the algebraic Milnor--Wood bound on Bring's surface",
   lean: {
     ref: "qou:QOU.BringsSurface.ComplexifiedCartanModularDoubleHitchinBridge.complexified_cartan_statement",
-    validation: "not_checked",
+    validation: "leanok",
   },
   cites: [
     "edge1978",
@@ -35,6 +35,11 @@ export default proposition({
     "verlinde-formula",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-26",
+      body: "Bean qou-kfjr: item 4 now also states that $2^{g-1}(2^g \\pm 1)$ are the Arf-invariant counts of quadratic refinements of the standard symplectic form on $\\mathbb{F}_2^{2g}$ ($136$ and $120$ on $\\mathbb{F}_2^8$), proved in `QOU.BringsSurface.ThetaArfCount` (`card_arf_refinements_closed`, `bring_theta_arf_counts`; product decomposition over the $g$ hyperbolic planes, no exhaustive search) and joined into `complexified_cartan_statement` through `spinCounts_eq_arf_counts`. The identification of theta characteristics with these refinements (Atiyah 1971, Johnson 1980), the Gysin sequence with $H_1(B) = \\mathbb{Z}^8$, and the Goldman and Verlinde readings stay cited in `rem:complexified-cartan-hitchin-context`.",
+    },
     {
       kind: "status",
       date: "2026-12-11",

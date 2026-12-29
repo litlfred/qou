@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T13:47:47.593797+00:00",
-  "commitSha": "ccbb34265354fe22d5f872affb3e01a20b8b145e",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T15:07:46.177825+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "sympy_exact_4_stage_t2_neutral_kernel_burau_and_sweedler_locks",
@@ -30,7 +30,7 @@
     },
     {
       "name": "sweedler_mh2_to_m4c_portal_step_d5_s10_and_d6_s20_exact_lock",
-      "computed": "1.360239756e-85",
+      "computed": "1.468285229e-85",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-80",
@@ -62,7 +62,7 @@
     },
     {
       "name": "flint_vs_mpmath_cross_engine_rel_diff_below_1e_100",
-      "computed": "1.11890784868e-112",
+      "computed": "1.1143672097e-112",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-100",
@@ -70,7 +70,7 @@
     },
     {
       "name": "max_flint_arb_rel_radius_below_1e_100",
-      "computed": "1.466875193e-113",
+      "computed": "1.466944878e-113",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-100",
@@ -78,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 304,
+  "durationMs": 11,
   "computation": "f18-sm-completeness-and-neutral-knot-kernel",
   "scriptFile": "f18_sm_completeness_and_neutral_knot_kernel_probe.py",
-  "scriptHash": "2ab88c4557bd",
-  "scriptCommitSha": "ccbb34265354fe22d5f872affb3e01a20b8b145e",
+  "scriptHash": "be37d3bfba3a",
+  "scriptCommitSha": "f1bda41ffd96b709dd04b0c3d3aa39414dd2d4f8",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,
@@ -90,7 +90,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -149,10 +149,10 @@
     },
     "f18_wilsonian_and_direct_detection_portals_85dps": {
       "mH_QOU_tree_GeV": "124.9033763139827671373811",
-      "M_H2_k2_GeV": "1690.981361870734895433579",
-      "M_4C_k7_GeV": "2513089.708114414203010260",
-      "M_R_k14_GeV": "69359320647.39324347764690",
-      "Lambda_15_N70_GeV": "298895010166.7459054120245",
+      "M_H2_k2_GeV": "1690.981361560764330384085",
+      "M_4C_k7_GeV": "2513089.707653744526567167",
+      "M_R_k14_GeV": "69359320634.67911882949776",
+      "Lambda_15_N70_GeV": "298895010111.9560317440125",
       "sweedler_MH2_to_M4C_D5_ratio_s10": "4.527533353903499184886194e-7",
       "sweedler_MH2_to_M4C_D6_ratio_s20": "2.049855827070866799777742e-13",
       "fN_qcd_trace_anomaly_gluonic_floor": "2/9",
@@ -192,30 +192,30 @@
             {
               "uv_scale_name": "M_H2_k2",
               "sweedler_rung_k": 2,
-              "Lambda_GeV": "1690.981361870734895433579",
-              "sigma_SI_D5_Higgs_portal_cm2": "2.869602760218402557525228e-40",
-              "sigma_SI_D6_contact_portal_cm2": "8.340755630470401101708715e-41"
+              "Lambda_GeV": "1690.981361560764330384085",
+              "sigma_SI_D5_Higgs_portal_cm2": "2.869602761270445364564822e-40",
+              "sigma_SI_D6_contact_portal_cm2": "8.340755636586113066839413e-41"
             },
             {
               "uv_scale_name": "M_4C_k7",
               "sweedler_rung_k": 7,
-              "Lambda_GeV": "2513089.708114414203010260",
-              "sigma_SI_D5_Higgs_portal_cm2": "1.299222220934236289838047e-46",
-              "sigma_SI_D6_contact_portal_cm2": "1.709734653129389310862445e-53"
+              "Lambda_GeV": "2513089.707653744526567167",
+              "sigma_SI_D5_Higgs_portal_cm2": "1.299222221410552179698649e-46",
+              "sigma_SI_D6_contact_portal_cm2": "1.709734654383022091703463e-53"
             },
             {
               "uv_scale_name": "M_R_k14",
               "sweedler_rung_k": 14,
-              "Lambda_GeV": "69359320647.39324347764690",
-              "sigma_SI_D5_Higgs_portal_cm2": "1.705649383352782877657041e-55",
-              "sigma_SI_D6_contact_portal_cm2": "2.946736873815874390139228e-71"
+              "Lambda_GeV": "69359320634.67911882949776",
+              "sigma_SI_D5_Higgs_portal_cm2": "1.705649383978101541955804e-55",
+              "sigma_SI_D6_contact_portal_cm2": "2.946736875976517233031293e-71"
             },
             {
               "uv_scale_name": "Lambda_15_N70",
               "sweedler_rung_k": 15,
-              "Lambda_GeV": "298895010166.7459054120245",
-              "sigma_SI_D5_Higgs_portal_cm2": "9.184639044815002636986521e-57",
-              "sigma_SI_D6_contact_portal_cm2": "8.544487544091819449618495e-74"
+              "Lambda_GeV": "298895010111.9560317440125",
+              "sigma_SI_D5_Higgs_portal_cm2": "9.184639048182239934185532e-57",
+              "sigma_SI_D6_contact_portal_cm2": "8.544487550356914247314353e-74"
             }
           ]
         },
@@ -227,30 +227,30 @@
             {
               "uv_scale_name": "M_H2_k2",
               "sweedler_rung_k": 2,
-              "Lambda_GeV": "1690.981361870734895433579",
-              "sigma_SI_D5_Higgs_portal_cm2": "3.944983943098323771843429e-40",
-              "sigma_SI_D6_contact_portal_cm2": "1.146644667745174846310102e-40"
+              "Lambda_GeV": "1690.981361560764330384085",
+              "sigma_SI_D5_Higgs_portal_cm2": "3.944983944544618722057170e-40",
+              "sigma_SI_D6_contact_portal_cm2": "1.146644668585931826248979e-40"
             },
             {
               "uv_scale_name": "M_4C_k7",
               "sweedler_rung_k": 7,
-              "Lambda_GeV": "2513089.708114414203010260",
-              "sigma_SI_D5_Higgs_portal_cm2": "1.786104638299140481239235e-46",
-              "sigma_SI_D6_contact_portal_cm2": "2.350456253757184647927905e-53"
+              "Lambda_GeV": "2513089.707653744526567167",
+              "sigma_SI_D5_Higgs_portal_cm2": "1.786104638953955343906726e-46",
+              "sigma_SI_D6_contact_portal_cm2": "2.350456255480615242406116e-53"
             },
             {
               "uv_scale_name": "M_R_k14",
               "sweedler_rung_k": 14,
-              "Lambda_GeV": "69359320647.39324347764690",
-              "sigma_SI_D5_Higgs_portal_cm2": "2.344840032621855569104580e-55",
-              "sigma_SI_D6_contact_portal_cm2": "4.051023999870498413341388e-71"
+              "Lambda_GeV": "69359320634.67911882949776",
+              "sigma_SI_D5_Higgs_portal_cm2": "2.344840033481511868637328e-55",
+              "sigma_SI_D6_contact_portal_cm2": "4.051024002840840315762329e-71"
             },
             {
               "uv_scale_name": "Lambda_15_N70",
               "sweedler_rung_k": 15,
-              "Lambda_GeV": "298895010166.7459054120245",
-              "sigma_SI_D5_Higgs_portal_cm2": "1.262657468038936335541467e-56",
-              "sigma_SI_D6_contact_portal_cm2": "1.174652695165388918218218e-73"
+              "Lambda_GeV": "298895010111.9560317440125",
+              "sigma_SI_D5_Higgs_portal_cm2": "1.262657468501846995309612e-56",
+              "sigma_SI_D6_contact_portal_cm2": "1.174652696026682290302162e-73"
             }
           ]
         }
@@ -346,11 +346,11 @@
       "work_dps": 115,
       "flint_dps": 115,
       "output_dps": 85,
-      "step_d5_s10_err": "1.420002306e-116",
-      "step_d6_s20_err": "4.442627763e-116",
+      "step_d5_s10_err": "5.429420457e-116",
+      "step_d6_s20_err": "1.183234578e-115",
       "max_octahedral_mass_lock_err": "0",
-      "max_flint_vs_mpmath_rel_diff": "1.11890784868e-112",
-      "max_arb_rel_radius": "1.466875193e-113"
+      "max_flint_vs_mpmath_rel_diff": "1.1143672097e-112",
+      "max_arb_rel_radius": "1.466944878e-113"
     },
     "comparison_boundary_experimental": {
       "schema": "qou.comparison_boundary_experimental.v1",

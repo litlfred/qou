@@ -24,7 +24,7 @@
     "quarks",
     "strong-cp"
   ],
-  "leanRef": "qou:QOU.StandardModel.QuarkWords.det_up_mul_det_down",
+  "leanRef": "qou:QOU.StandardModel.QuarkWords.det_square_of_generation_weights",
   "text": "quark-word-mass-determinant.md",
   "provenance": "authored"
 }

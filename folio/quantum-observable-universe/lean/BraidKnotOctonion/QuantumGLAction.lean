@@ -4,6 +4,9 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.TensorEmbeddingGL
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `U_q(gl_d)` operators on `(R^d)^{⊗n}` and their commutation with `Ř`
 
@@ -62,14 +65,12 @@ theorem embedPair_commute_factorOp {i j : Fin n} (hij : i ≠ j)
     (hGr : ∀ a b b', OffAgree i j b b' → G a b = G a b')
     (hMZ : M * Z = Z * M) :
     embedPair i j M * factorOp i j G Z = factorOp i j G Z * embedPair i j M := by
-  classical
   ext a b
   rw [Matrix.mul_apply, Matrix.mul_apply]
   rw [sum_collapse hij a (fun c => embedPair i j M a c * factorOp i j G Z c b)
-    (fun c hc => by dsimp only; rw [embedPair_apply, if_neg hc, zero_mul])]
+    (fun c hc => by rw [embedPair_apply, if_neg hc, zero_mul])]
   rw [sum_collapse hij b (fun c => factorOp i j G Z a c * embedPair i j M c b)
     (fun c hc => by
-      dsimp only
       rw [embedPair_apply, if_neg (fun h => hc fun k hki hkj => (h k hki hkj).symm), mul_zero])]
   have hL : ∀ x : Fin d × Fin d,
       embedPair i j M a (Function.update (Function.update a i x.1) j x.2)
@@ -127,7 +128,6 @@ theorem siteTerm_eq_factor_lt (X : Matrix (Fin d) (Fin d) R) (w : Fin d → R) {
       (fun a b => if (∀ k, k ≠ s → k ≠ i → k ≠ j → a k = b k)
         then X (a s) (b s) * ∏ k ∈ ((Finset.Ioi s).erase i).erase j, w (b k) else 0)
       (wDiag2 w) := by
-  classical
   have hi : i ∈ Finset.Ioi s := Finset.mem_Ioi.mpr hsi
   have hj : j ∈ (Finset.Ioi s).erase i :=
     Finset.mem_erase.mpr ⟨hij.ne', Finset.mem_Ioi.mpr (hsi.trans hij)⟩
@@ -160,7 +160,6 @@ theorem siteTerm_eq_factor_gt (X : Matrix (Fin d) (Fin d) R) (w : Fin d → R) {
       (fun a b => if (∀ k, k ≠ s → k ≠ i → k ≠ j → a k = b k)
         then X (a s) (b s) * ∏ k ∈ Finset.Ioi s, w (b k) else 0)
       (1 : Matrix (Fin d × Fin d) (Fin d × Fin d) R) := by
-  classical
   ext a b
   simp only [siteTerm, factorOp, Matrix.of_apply, Matrix.one_apply]
   by_cases h : ∀ k, k ≠ s → a k = b k
@@ -188,7 +187,6 @@ theorem siteTerm_pair_eq_factor (X : Matrix (Fin d) (Fin d) R) (w : Fin d → R)
       (fun a b => if (∀ k, k ≠ i → k ≠ j → a k = b k)
         then ∏ k ∈ Finset.Ioi j, w (b k) else 0)
       (delta2 X w) := by
-  classical
   have hlt : i < j := by rw [Fin.lt_iff_val_lt_val]; omega
   have hne : i ≠ j := hlt.ne
   have hIoi : Finset.Ioi i = insert j (Finset.Ioi j) := by
@@ -259,7 +257,6 @@ theorem embedPair_commute_siteOp (q qi : R) (X : Matrix (Fin d) (Fin d) R) (w : 
     (hW : rCheckN q qi * wDiag2 w = wDiag2 w * rCheckN q qi)
     (hD : rCheckN q qi * delta2 X w = delta2 X w * rCheckN q qi) :
     embedPair i j (rCheckN q qi) * siteOp X w = siteOp X w * embedPair i j (rCheckN q qi) := by
-  classical
   have hlt : i < j := by rw [Fin.lt_iff_val_lt_val]; omega
   have hne : i ≠ j := hlt.ne
   have hsplit : siteOp (n := n) X w
@@ -407,7 +404,6 @@ def cartan (c : Fin d → R) : Matrix (Fin n → Fin d) (Fin n → Fin d) R :=
 
 theorem cartan_entry_eq {c : Fin d → R} {i j : Fin n} (hij : i ≠ j) {a b : Fin n → Fin d}
     (h : embedPair i j (rCheckN q qi) a b ≠ 0) : (∏ k, c (a k)) = ∏ k, c (b k) := by
-  classical
   rw [embedPair_apply] at h
   by_cases hab : ∀ k, k ≠ i → k ≠ j → a k = b k
   · rw [if_pos hab] at h

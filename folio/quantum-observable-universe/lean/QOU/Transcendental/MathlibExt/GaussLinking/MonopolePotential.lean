@@ -48,7 +48,7 @@ lemma contDiffAt_nrm {r : E3} (h : r ≠ 0) : ContDiffAt ℝ 1 nrm r := by
 /-- `d|r| = r · dr / |r|`. -/
 lemma hasDerivAt_nrm {c : ℝ → E3} {c' : E3} {t : ℝ} (hc : HasDerivAt c c' t) (h : c t ≠ 0) :
     HasDerivAt (fun s => nrm (c s)) (c t ⬝ᵥ c' / nrm (c t)) t := by
-  have h1 := ((contDiffAt_nrm h).differentiableAt le_rfl).hasFDerivAt.comp_hasDerivAt t hc
+  have h1 := ((contDiffAt_nrm h).differentiableAt one_ne_zero).hasFDerivAt.comp_hasDerivAt t hc
   have h2 : HasDerivAt (fun s => c s ⬝ᵥ c s) (c' ⬝ᵥ c t + c t ⬝ᵥ c') t := by
     have hi := hasDerivAt_pi.1 hc
     simp only [dotProduct, Fin.sum_univ_three]
@@ -122,7 +122,7 @@ lemma fderiv_monoField {N r : E3} (h : r ∈ U N) (a b : E3) :
   have h0 : r + (0 : ℝ) • a = r := by simp
   have h1 := hasDerivAt_monoField_dot (N := N) b hc (by rw [h0]; exact h)
   have h2 : HasFDerivAt (monoField N) (fderiv ℝ (monoField N) r) (r + (0 : ℝ) • a) := by
-    rw [h0]; exact ((contDiffAt_monoField h).differentiableAt le_rfl).hasFDerivAt
+    rw [h0]; exact ((contDiffAt_monoField h).differentiableAt one_ne_zero).hasFDerivAt
   have h3 := hasDerivAt_dot b (h2.comp_hasDerivAt (0 : ℝ) hc)
   have h4 := h1.unique (h3.congr_of_eventuallyEq
     (Eventually.of_forall fun s => dotProduct_comm _ _))

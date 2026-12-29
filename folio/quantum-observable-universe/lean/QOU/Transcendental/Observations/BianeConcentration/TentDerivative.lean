@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.Deriv.Abs
 
 Archimedean step: T1 hasDerivAt_tent
 
--- Ref: [biane2001] eq. (1.1) (arXiv math/0006111v2)
+-- Ref: [biane2000] eq. (1.1) (arXiv math/0006111v2)
 -/
 
 set_option autoImplicit false

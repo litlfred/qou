@@ -17,7 +17,7 @@ on Mathlib's free algebra with no rewriting system and no word order. Two facts:
 namespace QOU.BraidsAndKnots.CupChangeOfGenerators
 
 open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond QOU.GrobnerShirshov
-  QOU.GrobnerShirshov.Quadratic QOU.GrobnerShirshov.HomogeneousGrading
+  QOU.GrobnerShirshov.Quadratic MathlibExt.GrobnerShirshov.HomogeneousGrading
   QOU.BraidsAndKnots.VacuumRingCupHilbert QOU.BraidsAndKnots.CupAlgebraHilbertInstance QOU.BraidsAndKnots.CupCongruence Finset
 
 variable {n : ℕ} {k : Type*} [Field k]
@@ -70,7 +70,8 @@ theorem sysRels_cupData :
 include hu in
 /-- **The rewriting system computes the Hilbert function.** -/
 theorem finrank_degPart_eq_hilb (d : ℕ) :
-    Module.finrank k (degPart (cupData ord E a b u hlead).sys d) = hilb E d := by
+    degRank (cupData ord E a b u hlead).sys d = hilb E d := by
+  rw [degRank]
   have hI : (systemIdeal (cupData ord E a b u hlead).sys).map
       (freeAlgEquivMA (G := Fin n) (k := k)).toLinearMap = cupIdeal E := by
     rw [systemIdeal_map, sysRels_cupData ord E a b u hu hlead, cupIdeal,
@@ -132,7 +133,7 @@ theorem hilb_congr (P Q : Module.End k (Fin n → k)) (B : LinearMap.BilinForm k
     (hPQ : P * Q = 1) (d : ℕ) :
     hilb (coef (B.compl₁₂ P P)) d = hilb (coef B) d := by
   refine le_antisymm ?_ (hilb_le P Q B hPQ d)
-  have hQP : Q * P = 1 := LinearMap.mul_eq_one_comm.1 hPQ
+  have hQP : Q * P = 1 := mul_eq_one_comm.1 hPQ
   have h := hilb_le Q P (B.compl₁₂ P P) hQP d
   rwa [CupCongruence.compl_compl, hPQ, show B.compl₁₂ (1 : Module.End k (Fin n → k)) 1 = B by ext; simp] at h
 
@@ -171,7 +172,7 @@ theorem exists_normal [IsAlgClosed k] (B : LinearMap.BilinForm k (Fin (m + 2) �
     have hE1 : coef (B.compl₁₂ (perm (Equiv.swap (0 : Fin (m + 2)) 1))
         (perm (Equiv.swap 0 1))) 0 0 = 0 := by
       rw [perm_congr, Equiv.symm_swap, Equiv.swap_apply_left]; exact h11
-    obtain ⟨B', hd, h0, h1'⟩ := step_offdiag _ (separatingLeft_compl _ _ B hP (LinearMap.mul_eq_one_comm.1 hP) hB) hE1
+    obtain ⟨B', hd, h0, h1'⟩ := step_offdiag _ (separatingLeft_compl _ _ B hP (mul_eq_one_comm.1 hP) hB) hE1
     exact ⟨B', fun d => (hd d).trans (hilb_congr _ _ B hP d), h0, h1'⟩
   · open Polynomial in
     have hdeg : (C (coef B 1 1) * X ^ 2 + C (coef B 0 1 + coef B 1 0) * X +
@@ -187,7 +188,7 @@ theorem exists_normal [IsAlgClosed k] (B : LinearMap.BilinForm k (Fin (m + 2) �
     have hP := shear_mul_shear (m := m) t
     have hE1 : coef (B.compl₁₂ (shear t) (shear t)) 0 0 = 0 := by
       rw [shear_congr_zero]; exact ht'
-    obtain ⟨B', hd, h0, h1'⟩ := step_offdiag _ (separatingLeft_compl _ _ B hP (LinearMap.mul_eq_one_comm.1 hP) hB) hE1
+    obtain ⟨B', hd, h0, h1'⟩ := step_offdiag _ (separatingLeft_compl _ _ B hP (mul_eq_one_comm.1 hP) hB) hE1
     exact ⟨B', fun d => (hd d).trans (hilb_congr _ _ B hP d), h0, h1'⟩
 
 /-- **Zhang's Hilbert series, over an algebraically closed field.** For every nondegenerate
@@ -223,7 +224,7 @@ theorem cupHilbert_hilb [IsAlgClosed k] [DecidableEq k]
       omega
   have key := cupHilbert ord (coef B') 0 1 u hlead (by simp)
   have heq : (fun d => (hilb (coef B) d : ℤ)) =
-      fun d => (Module.finrank k (degPart (cupData ord (coef B') 0 1 u hlead).sys d) : ℤ) :=
+      fun d => (degRank (cupData ord (coef B') 0 1 u hlead).sys d : ℤ) :=
     funext fun d => by rw [finrank_degPart_eq_hilb ord (coef B') 0 1 u rfl hlead, hd]
   rw [heq]
   exact key

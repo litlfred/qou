@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-murphy-octet-register-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:murphy-octet-register-reading",
+  "kind": "remark",
+  "title": "The Λ–Σ⁰ order, measured from N toward Ξ, does not depend on the mass sign or on the sign of δ",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-murphy-octet-q-deformed-gmo"
+  ],
+  "tags": [
+    "eightfold-way",
+    "baryon",
+    "lambda-sigma",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.MurphyOctetRegisterReading.lambda_toward_xi_iff",
+  "text": "murphy-octet-register-reading.md",
+  "provenance": "authored"
+}

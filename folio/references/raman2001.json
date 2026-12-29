@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "raman2001",
+  "title": "Transition probability from the ground to the first-excited 2⁺ state of even-even nuclides",
+  "author": [
+    {
+      "family": "Raman",
+      "given": "S."
+    },
+    {
+      "family": "Nestor",
+      "given": "C. W."
+    },
+    {
+      "family": "Tikkanen",
+      "given": "P."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "volume": "78",
+  "issue": "1",
+  "page": "1-128",
+  "URL": "https://www.nndc.bnl.gov/be2/indexpr.html",
+  "type": "article-journal",
+  "container-title": "Atomic Data and Nuclear Data Tables",
+  "note": "verified 2026-12-27 on the NNDC B(E2) page (authors, ADNDT 78, page 1, 2001) and the ISC record 326687 (title, authors, pages 1-128, 2001). No DOI was checked, so none is given."
+}

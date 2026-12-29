@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T10:15:00.263113+00:00",
-  "commitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T13:42:01.204698+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "Exact 3x3 Unitarity Triangle closure |S_u + S_c + S_t| across all Wave-15 arms",
@@ -62,7 +62,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 62,
+  "durationMs": 3,
   "computation": "bring-curve-cp-and-heavy-quark-bridge",
   "scriptFile": "bring_curve_cp_and_heavy_quark_bridge_probe.py",
   "scriptHash": "1903f9ac6be7",
@@ -74,7 +74,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -716,64 +716,64 @@
     },
     "heavy_quark_pole_running_and_f11_f15_bridge": {
       "selected": "none",
-      "qou_alpha_s_MZ_type_b_mid_85dps": "0.1177021193209977889959059757215829328768831737964453386984532302410902755452298271673",
+      "qou_alpha_s_MZ_type_b_mid_85dps": "0.1177021193242480552554772226621603628039431019538750999845631734288519938323394536425",
       "pole_to_msbar_renormalon_hierarchy": {
         "strict_degradation_t_b_c": true,
         "top": {
           "quark": "top",
           "n_light": 5,
-          "m_msbar_gev_85dps": "163.4125378739320745536184921851378327726412798859666863612147546022009519612575769394",
-          "alpha_s_at_m_85dps": "0.1082029129705245446930070700172542292046986133886418948534833243923898110444734489069",
-          "a_eq_alpha_s_over_pi": "0.0344420569124",
+          "m_msbar_gev_85dps": "163.4125378487447929693946459557196613551845170598020559117061131919108025587454776233",
+          "alpha_s_at_m_85dps": "0.1082029129728264648544192265590213991530339298128936131536098026523662520176742416219",
+          "a_eq_alpha_s_over_pi": "0.0344420569131",
           "gbgs_c2_85dps": "8.236561701073600491796124156847221850312127701477506722871377689290486926828100190325",
-          "m_pole_1loop_gev": "170.91688978",
-          "m_pole_2loop_gev": "172.513538919",
+          "m_pole_1loop_gev": "170.916889754",
+          "m_pole_2loop_gev": "172.513538892",
           "ratio_2loop_over_1loop_shift": "0.212763",
           "cks1998_2loop_decoupling_factor": "1.00024439056"
         },
         "bottom_k7": {
           "quark": "bottom_k7",
           "n_light": 4,
-          "m_msbar_gev_85dps": "4.09656142026580568866372103112577640338433649765315438392207155646878880750656106114",
-          "alpha_s_at_m_85dps": "0.2237109509476213041070316016811919816505287222908396299343867388158779203061270886991",
-          "a_eq_alpha_s_over_pi": "0.0712094073342",
+          "m_msbar_gev_85dps": "4.096561420322832477696295397743033342582837040649718105146975737174119841294469196979",
+          "alpha_s_at_m_85dps": "0.2237109509467144642304020246171147848730403153484616663413433883005761125387226486635",
+          "a_eq_alpha_s_over_pi": "0.0712094073339",
           "gbgs_c2_85dps": "9.277928612245231526175818101284785802273999890768661757672119321302711639184722703825",
-          "m_pole_1loop_gev": "4.48551303473",
-          "m_pole_2loop_gev": "4.67824122336",
+          "m_pole_1loop_gev": "4.48551303479",
+          "m_pole_2loop_gev": "4.67824122342",
           "ratio_2loop_over_1loop_shift": "0.495507",
           "cks1998_2loop_decoupling_factor": "1.00104467452"
         },
         "charm_k7_F11": {
           "quark": "charm_k7_F11",
           "n_light": 3,
-          "m_msbar_gev_85dps": "1.275709391048190985487589194599639502390056457640078334524527054666857487970600940504",
-          "alpha_s_at_m_85dps": "0.3698421833366669866768619599795557484366846682588968963010025011726435885989239009137",
-          "a_eq_alpha_s_over_pi": "0.117724423284",
+          "m_msbar_gev_85dps": "1.27570939087726446467221081323390341906037917023693237866279625756615664808734415352",
+          "alpha_s_at_m_85dps": "0.3698421833657235307850222126930303478373072525927594770577173685597871604020589709903",
+          "a_eq_alpha_s_over_pi": "0.117724423293",
           "gbgs_c2_85dps": "10.31929552341686256055551204572234975423587208005981679247286095331493635154134521733",
-          "m_pole_1loop_gev": "1.47595226083",
-          "m_pole_2loop_gev": "1.65839851266",
+          "m_pole_1loop_gev": "1.47595226065",
+          "m_pole_2loop_gev": "1.65839851248",
           "ratio_2loop_over_1loop_shift": "0.911125",
           "cks1998_2loop_decoupling_factor": "1.00285521886"
         }
       },
       "threshold_brackets_k6_k7_k8": {
-        "m_t_pole_2loop_gev": "172.513538919",
-        "m_t_pole_w6b_ref_gev": "172.513538919",
+        "m_t_pole_2loop_gev": "172.513538892",
+        "m_t_pole_w6b_ref_gev": "172.513538892",
         "m_t_pole_pull_sigma_vs_pdg24": "-0.194693",
         "m_b_msbar_gev_k6_k7_k8": [
-          "3.94653057967",
-          "4.09656142027",
-          "4.23783555389"
+          "3.94653057972",
+          "4.09656142032",
+          "4.23783555396"
         ],
-        "m_b_over_m_tau_k7_ratio": "2.30536411612",
-        "m_c_msbar_gev_k7_F11": "1.27570939105",
-        "m_c_msbar_gev_k7_classical9": "1.24892090149",
+        "m_b_over_m_tau_k7_ratio": "2.30536411615",
+        "m_c_msbar_gev_k7_F11": "1.27570939088",
+        "m_c_msbar_gev_k7_classical9": "1.24892090133",
         "m_c_pull_sigma_F11_vs_pdg24": "0.588998",
         "m_c_pull_sigma_classical9_vs_pdg24": "-5.23459",
         "m_s_2gev_mev_k6_k7_k8": [
-          "91.4715857679",
-          "95.8405697593",
-          "99.9882406642"
+          "91.4715857689",
+          "95.8405697606",
+          "99.9882406658"
         ]
       },
       "f11_f15_algebraic_certificates": {
@@ -791,7 +791,7 @@
       "max_abs_diff_heavy_quarks": "3.32167858731e-89",
       "max_abs_diff_overall": "3.32167858731e-89"
     },
-    "elapsed_ms": 128,
+    "elapsed_ms": 26,
     "comparison_boundary_experimental": {
       "schema": "qou.comparison_boundary_experimental.v1",
       "policy": "Owner Ruling #23: PDG 2024 CKM CP and quark-mass benchmarks are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",

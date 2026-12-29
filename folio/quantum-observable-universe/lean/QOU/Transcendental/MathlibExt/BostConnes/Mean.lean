@@ -143,22 +143,6 @@ theorem le_re_meanP {h : Per} {ε : ℝ} (hh : ∀ x, -ε ≤ (h x).re) {N : ℕ
   have h2 : (d + ε) / N ≤ (meanP h).re + ε := by exact_mod_cast h1
   linarith
 
-/-- Every value of a periodic function on a residue class is taken at a positive number of the class. -/
-theorem exists_pos_class (h : Per) {N : ℕ} (hN : 0 < N) (z : ℤ) :
-    ∃ k : ℕ+, (N : ℤ) ∣ ((k : ℕ) : ℤ) - z ∧ h (k : ℕ) = h z := by
-  obtain ⟨M, hM, H⟩ := h.2
-  have hNM : (1 : ℤ) ≤ (N : ℤ) * M := by exact_mod_cast Nat.mul_pos hN hM
-  have h1 : (0 : ℤ) < z + ((|z| + 1) * N) * M := by
-    have h2 : (|z| + 1) * 1 ≤ (|z| + 1) * ((N : ℤ) * M) := mul_le_mul_of_nonneg_left hNM (by positivity)
-    linarith [neg_abs_le z]
-  refine ⟨⟨(z + ((|z| + 1) * N) * M).toNat, by omega⟩, ?_, ?_⟩
-  · show (N : ℤ) ∣ (((z + ((|z| + 1) * N) * M).toNat : ℕ) : ℤ) - z
-    rw [Int.toNat_of_nonneg h1.le]
-    exact ⟨(|z| + 1) * M, by ring⟩
-  · show h (((z + ((|z| + 1) * N) * M).toNat : ℕ) : ℤ) = h z
-    rw [Int.toNat_of_nonneg h1.le]
-    exact H.int_mul _ z
-
 /-- **A nonnegative uniform limit of periodic functions with mean zero vanishes.** -/
 theorem eq_zero_of_mean {g : ℕ+ → ℝ} (hg : ∀ k, 0 ≤ g k) {C : ℝ} (hC : 0 ≤ C)
     (h : ∀ ε > 0, ∃ h : Per, (∀ k : ℕ+, |g k - (h (k : ℕ)).re| < ε) ∧ (meanP h).re ≤ C * ε) (m : ℕ+) :

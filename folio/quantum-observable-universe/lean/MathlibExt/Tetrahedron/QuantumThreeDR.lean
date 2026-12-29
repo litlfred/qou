@@ -26,7 +26,8 @@ given by the q-binomial theorem.
 
 Every commutative ring with a unit `q`; roots of unity included.
 
--- Ref: [kuniba-okado2012] eq. (2.20); [kuniba-okado-yamada2013] Thm 5.
+-- Ref: [kuniba-okado2012] eq. (2.20)
+-- Ref: [kuniba-okado-yamada2013] Thm 5.
 -/
 
 set_option autoImplicit false
@@ -83,6 +84,9 @@ theorem desc_succ (m r : ℕ) : desc q m (r + 1) = br q m * desc q (m - 1) r := 
 
 /-- The free module on `|i, j, k⟩`. -/
 abbrev F3 (K : Type*) [CommRing K] := (ℕ × ℕ × ℕ) →₀ K
+
+-- Lean v4.35 port: name the group structure so that `Module.End K (F3 K)` finds its ring.
+noncomputable instance (K : Type*) [CommRing K] : AddCommGroup (F3 K) := Finsupp.instAddCommGroup
 
 variable (K) in
 /-- The basis vector `|i, j, k⟩`. -/

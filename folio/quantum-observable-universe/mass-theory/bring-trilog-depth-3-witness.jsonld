@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Bring trilog at $\\zeta_5$ as depth-3 grouplike value (50-digit functional-equation cross-validated witness)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-two-filtration-bridge"
+    "papers/quantum-observable-universe/blocks/conj-two-filtration-bridge-general"
   ],
   "cites": [
     "references/bloch2000",
@@ -32,7 +32,7 @@
     "50-digit-precision",
     "numerical-witness"
   ],
-  "leanRef": "qou:BraidKnotOctonion.BringTrilogDepth3Witness",
+  "leanRef": "qou:QOU.BraidKnot.BringTrilogDepth3Witness",
   "text": "bring-trilog-depth-3-witness.md",
   "provenance": "authored"
 }

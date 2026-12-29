@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-oq-su2-haar-functional",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:oq-su2-haar-functional",
+  "kind": "proposition",
+  "title": "The Haar functional of O_q(SU(2)) over a ring: moments, torus invariance and modularity",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-haar-modular-automorphism-pivotal"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-oq-su2-haar-functional"
+  ],
+  "cites": [
+    "references/woronowicz1987",
+    "references/koornwinder1989",
+    "references/klimyk-schmudgen1997"
+  ],
+  "tags": [
+    "quantum-su2",
+    "haar-state",
+    "modular-automorphism",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.haar_functional_statement",
+  "text": "oq-su2-haar-functional.md",
+  "provenance": "authored"
+}

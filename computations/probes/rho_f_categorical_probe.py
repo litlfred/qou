@@ -93,14 +93,14 @@ from pathlib import Path
 HERE = Path(__file__).parent
 
 # ── Load tr_M values (zero AME) ────────────────────────────────────────────
-# ANCHOR-MATCHED (2026-08-25). This probe is manifest-declared `ideal_muon`, its
-# Q0 below is the MUON value, and the hardcoded TR_M table beneath matches the
-# MUON peel witness to every digit it carries. Reading the base-name peel
-# witness -- which is PROTON -- meant `TR_M.update(_peel_data)` silently
-# OVERWROTE that coherent muon basis with proton values. The hardcoded table is
-# effectively the control showing what the probe intends, so the fix is verified
-# by the override becoming a no-op.
-_peel = _pb.witness_path("markov-peel-atomic-tr-m-muon.witness.json", HERE)
+# ANCHOR-MATCHED to PROTON (2026-12-26, bean qou-9idb). On 2026-08-25 this
+# read was pointed at the `-muon` peel twin because the stem was then
+# `ideal_muon`. On 2026-09-04 the stem moved to `physical_proton` (see the Q0
+# block below) and Q0 became the proton pin, but this read was not moved back,
+# so the muon tr_M (0.629328424…) met the proton q0: a layer straddle of the
+# size of the mu-p gap (~3.5e-8 relative on tr_M(proton)). Both inputs now sit
+# on the proton layer.
+_peel = _pb.witness_path("markov-peel-atomic-tr-m.witness.json", HERE)
 _peel_data: dict = {}
 if _peel.exists():
     _pd = json.loads(_peel.read_text())

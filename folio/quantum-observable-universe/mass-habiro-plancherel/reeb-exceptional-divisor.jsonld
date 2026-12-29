@@ -14,6 +14,8 @@
   "kind": "remark",
   "title": "Reeb vector field on the exceptional divisor",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-reeb-time-loop",
+    "papers/quantum-observable-universe/blocks/def-categorical-time",
     "papers/quantum-observable-universe/blocks/ex-q-reeb-flow",
     "papers/quantum-observable-universe/blocks/rem-brings-smoothness",
     "papers/quantum-observable-universe/blocks/rem-heisenberg-commutator",

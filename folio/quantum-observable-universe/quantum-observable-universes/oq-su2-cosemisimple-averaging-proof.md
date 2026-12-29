@@ -1,0 +1,14 @@
+The proof imitates the averaging trick for compact groups, $T \mapsto \int g\,T\,g^{-1}\,dg$, with the antipode in place of $g^{-1}$ and $h$ in place of the integral.
+
+*The antipode.* There is an algebra map $S \colon A \to A^{\mathrm{op}}$ with $S(\alpha) = \delta$, $S(\beta) = -p^{-1}\beta$, $S(\gamma) = -p\,\gamma$, $S(\delta) = \alpha$. It respects the seven relations, so it exists by the universal property. The two antipode identities $m(S \otimes \mathrm{id})\Delta = \varepsilon(\cdot)1 = m(\mathrm{id} \otimes S)\Delta$ hold on the generators, by the determinant relations. They are carried to products by the formulas for $S(xy) = S(y)S(x)$, and the generators are never commuted except by the defining relations. Applied to the entries of a corepresentation $C$, they say that $S(C)$ is a two-sided inverse of $C$: $\sum_k S(C_{ik})C_{kj} = \delta_{ij} = \sum_k C_{ik}S(C_{kj})$. Uniqueness of two-sided inverses then gives $\Delta S(C_{lb}) = \sum_j S(C_{jb}) \otimes S(C_{lj})$.
+
+*Averaging.* For any $K$-matrix $T$ from $K^\iota$ to $K^\kappa$ and corepresentations $C$, $D$, put $X_{ab} = \sum_{k,l} D_{ak}\,T_{kl}\,S(C_{lb})$ and $\mathrm{avg}(T)_{ab} = h(X_{ab})$. The coproduct formulas give $\Delta X_{ab} = \sum_{i,j} D_{ai}\,S(C_{jb}) \otimes X_{ij}$. Apply $\mathrm{id} \otimes h$ and use invariance: $\sum_{i,j} \mathrm{avg}(T)_{ij}\,D_{ai}S(C_{jb}) = \mathrm{avg}(T)_{ab}\,1$. Multiplying on the right by $C$ and using $S(C)C = 1$ gives $D\,\mathrm{avg}(T) = \mathrm{avg}(T)\,C$, so $\mathrm{avg}(T)$ is a comodule map. Two more properties follow directly. Averaging commutes with precomposition by a comodule map $F$, since $F\,S(C') = S(C)\,F$. And $\mathrm{avg}(\mathrm{id}) = \mathrm{id}$, because $C\,S(C) = 1$ and $h(1) = 1$.
+
+*Spanning.* The entries of the tensor powers $u^{\otimes N}$ span $A$. Products of such entries are again entries, of the concatenated tensor power, so their span is a subalgebra, and it contains the four generators.
+
+*The retraction.* Expand each entry as $C_{ij} = \sum_t c_{ij}(t)\,u_t$, where $u_t = (u^{\otimes N_t})_{v_t w_t}$ runs over finitely many tensor-power entries. Take one block $(K^2)^{\otimes N_t}$ for each pair $(i, t)$, and define two $K$-linear maps:
+
+- $I_0$ sends $e_j$ to $\sum_{i,t} c_{ij}(t)\,e_{w_t}$, placed in block $(i,t)$;
+- $P_0$ reads the coordinate $v_t$ of block $(i,t)$ into $e_i$.
+
+Neither map is a comodule map. But inside $h$, $P_0 \circ \mathrm{avg}(I_0) = \mathrm{id}$. Reading coordinate $v_t$ turns $(u^{\otimes N_t})_{v_t w_t}$ back into $u_t$. Summing over $t$ then reassembles $\sum_l C_{al}\,S(C_{lb}) = \delta_{ab}$, before $h$ is applied, and $h(1) = 1$. Put $I = \mathrm{avg}(I_0)$ and $P = \mathrm{avg}(P_0)$. Both are comodule maps. Since $I$ is a comodule map, averaging commutes with composing by it, so $P \circ I = \mathrm{avg}(P_0 \circ I) = \mathrm{avg}(\mathrm{id}) = \mathrm{id}$. Finally, $(IP)(IP) = I(PI)P = IP$, so $I \circ P$ is idempotent.

@@ -14,5 +14,3 @@ Then:
 2. It is $0$ for every unlink, and for the closure of every braid on two strands, which is a $(2, k)$ torus link.
 3. If $w$ is a word on $n$ strands, $w'$ a word on $n'$ strands, and $w''$ is $w'$ moved to the strands $n+1, \dots, n+n'$, then $\lVert \overline{w\, \sigma_n^{\pm 1} w''} \rVert = \lVert \overline{w} \rVert + \lVert \overline{w'} \rVert$.
 4. For the Borromean rings, $\lVert \overline{(\sigma_1 \sigma_2^{-1})^3} \rVert = 8G / v_3$, where $G$ is Catalan's constant. So their volume is $8G$.
-
-**Remark.** For a hyperbolic link, $\operatorname{Vol}(\overline{w})$ is the hyperbolic volume of its complement: that volume takes the value $\operatorname{Vol}$ on the cycle $z_w$ \cite[Theorem 7.5]{inoue-kabaya2010}, and the simplicial volume is the hyperbolic volume divided by $v_3$ \cite[Corollary 5]{frigerio-moraschini2021}. The theorem does not use this.

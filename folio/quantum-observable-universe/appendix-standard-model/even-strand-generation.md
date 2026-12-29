@@ -27,8 +27,20 @@ wedge, which is the Fermi channel of
 grading by strand count is free. Two things are still inputs: that strands are odd, and the
 sign that takes the even part (rather than the odd part) as matter.
 
-The antiparticle is a third input, not proved here. Under the adopted reading (owner ruling
-2026-12-25), the antiparticle dualises the weights $(T_3, B, Y)$ and keeps the strand label, so the
-complement $S \mapsto S^c$, which also negates the charges, is not the antiparticle map. On that
-reading the singlet $\Lambda^0$, the right-handed neutrino $\nu^c$, has all weights zero and is its
-own antiparticle (Majorana).
+The singlet $\Lambda^0$ is the right-handed neutrino $\nu^c$. A charge that the Yukawa couplings and the
+$\mathrm{SU}(2)$ anomaly vertex preserve, equal on all generations, is a constant plus a sum over the
+strands of $S$, and the pair $\nu^c \nu^c$ carries the inverse of the charge of the determinant
+$\Lambda^2 V \otimes \Lambda^3 C$. A Majorana mass term for $\nu^c$ is allowed under one premise: the joint
+volume form of :refterm[N34]{#named-choice-n34} holds for the strands with every charge that the couplings
+preserve. In a universe with $\mathrm{id}_{\mathbf 1} \neq 0$ the form is a nonzero morphism from the determinant to
+$\mathbf 1$, so it holds for charged strands exactly when the determinant is neutral, and that is exactly when the
+pair is neutral. The size of the mass is not determined.
+
+The premise is a reading of N34 and is not proved here. For integer charges the form leaves exactly the multiples
+of hypercharge. The couplings also preserve $B - L$, which is nonzero on the determinant, so $B - L$ breaks the
+form. If $B - L$ were exact instead, it would forbid the pair and the neutrino would be Dirac.
+
+This agrees with the reading in which the antiparticle dualises the weights $(T_3, B, Y)$ and keeps the
+strand label, so that $\nu^c$, with all weights zero, is its own antiparticle. The complement
+$S \mapsto S^c$ also negates every charge that the couplings preserve, but it changes the parity of the strand count, so
+it is not the antiparticle map.

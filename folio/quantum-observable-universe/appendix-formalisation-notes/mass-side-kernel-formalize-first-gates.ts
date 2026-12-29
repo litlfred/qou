@@ -12,9 +12,6 @@ export default definition({
   },
   uses: [
     "prop:q-beta-bar-even-kernel-invariant",
-    "def:q-beta-bar-even-kernel-typeclass",
-    "prop:q-beta-q-eq-one-shadow-gate",
-    "rem:q-beta-direction-sanity-gate",
   ],
   cites: ["jones1987", "wenzl1988", "habiro2004"],
   tags: [

@@ -28,7 +28,7 @@ The full-channel alternative (Borromean factor `≠ 1`) is in
 Ledger: `docs/audits/2026-12-04-mass-tower-unknowns-ledger.md`. Bean `qou-wp3y`.
 
 -- Ref: [deligne1990] P. Deligne, Catégories tannakiennes, Grothendieck Festschrift II (1990), §5.
--- Ref: [bakalov-kirillov2001] B. Bakalov, A. Kirillov Jr., Lectures on Tensor Categories and
+-- Ref: [bakalovkirillov2001] B. Bakalov, A. Kirillov Jr., Lectures on Tensor Categories and
 --   Modular Functors, AMS (2001), Ch. 1–3.
 -- Ref: [turaev1994] V. G. Turaev, Quantum Invariants of Knots and 3-Manifolds (1994), Ch. I–II.
 -/

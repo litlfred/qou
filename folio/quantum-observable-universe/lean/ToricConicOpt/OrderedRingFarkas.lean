@@ -171,4 +171,35 @@ theorem exists_pos_of_no_certificate {J V : Type*} [Fintype J] [DecidableEq J] [
   · rw [dot_sum_right]
     exact Finset.sum_eq_zero fun k _ => hx0 k v
 
+/-- **Farkas and Motzkin, every item of the page.** Over a linearly ordered commutative ring `R`
+and a finite index type `ι`: Farkas for a numbered family and for any finite family; its form
+where positive elements are invertible, `b = ∑ (uᵢ/c) aᵢ`; Motzkin's transposition lemma; and over
+`ℤ` the vector `(1)` is no non-negative multiple of `(2)`, while `2 (1) = 1 (2)`. -/
+theorem farkas_motzkin_every_item {κ J V : Type*} [Fintype κ] [Fintype J] [DecidableEq J]
+    [Fintype V] :
+    (∀ (n : ℕ) (a : Fin n → ι → R) (b : ι → R),
+      (∀ x : ι → R, (∀ i, 0 ≤ dot (a i) x) → 0 ≤ dot b x) →
+      ∃ c : R, 0 < c ∧ ∃ u : Fin n → R, (∀ i, 0 ≤ u i) ∧ ∀ j, c * b j = ∑ i, u i * a i j) ∧
+    (∀ (a : κ → ι → R) (b : ι → R),
+      (∀ x : ι → R, (∀ i, 0 ≤ dot (a i) x) → 0 ≤ dot b x) →
+      ∃ c : R, 0 < c ∧ ∃ u : κ → R, (∀ i, 0 ≤ u i) ∧ ∀ j, c * b j = ∑ i, u i * a i j) ∧
+    ((∀ c : R, 0 < c → IsUnit c) → ∀ (a : κ → ι → R) (b : ι → R),
+      (∀ x : ι → R, (∀ i, 0 ≤ dot (a i) x) → 0 ≤ dot b x) →
+      ∃ u : κ → R, (∀ i, 0 ≤ u i) ∧ ∀ j, b j = ∑ i, u i * a i j) ∧
+    (∀ (p : J → ι → R) (h : V → ι → R),
+      (∀ (u : J → R) (y : V → R), (∀ j, 0 ≤ u j) →
+        (∀ i, ∑ j, u j * p j i = ∑ v, y v * h v i) → ∀ j, u j = 0) →
+      ∃ x : ι → R, (∀ j, 0 < dot (p j) x) ∧ ∀ v, dot (h v) x = 0) ∧
+    ((¬ ∃ u : ℤ, 0 ≤ u ∧ (1 : ℤ) = u * 2) ∧ (2 : ℤ) * 1 = 1 * 2) := by
+  refine ⟨fun n a b H => farkas n a b H, fun a b H => farkas_fintype a b H, fun hF a b H => ?_,
+    fun p h H => exists_pos_of_no_certificate p h H, ?_, by norm_num⟩
+  · obtain ⟨c, hc, u, hu, h⟩ := farkas_fintype a b H
+    obtain ⟨d, hd⟩ := (hF c hc).exists_right_inv
+    have hd0 : 0 < d := pos_of_mul_pos_right (by rw [hd]; exact zero_lt_one) hc.le
+    refine ⟨fun i => d * u i, fun i => mul_nonneg hd0.le (hu i), fun j => ?_⟩
+    calc b j = d * (c * b j) := by rw [← mul_assoc, mul_comm d c, hd, one_mul]
+      _ = ∑ i, d * u i * a i j := by
+        rw [h j, Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => (mul_assoc _ _ _).symm
+  · rintro ⟨u, _, h⟩; omega
+
 end ToricConicOpt.OrderedRing

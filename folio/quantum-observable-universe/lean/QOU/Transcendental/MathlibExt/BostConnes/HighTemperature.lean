@@ -91,7 +91,7 @@ theorem apply_character_eq_zero (hβ0 : 0 < β) (hβ : β ≤ 1) (hF : IsState F
       ε * ∏ p ∈ S, ‖1 - ω * ((p : ℝ) ^ (-β) : ℝ)‖ := by
     calc ∏ p ∈ S, (1 - (p : ℝ) ^ (-β))
         ≤ ∏ p ∈ S, (exp (-(c * (p : ℝ)⁻¹)) * ‖1 - ω * ((p : ℝ) ^ (-β) : ℝ)‖) := by
-          refine Finset.prod_le_prod (fun p hp => by linarith [(ht p hp).2.1]) fun p hp => ?_
+          refine Finset.prod_le_prod₀ (fun p hp => by linarith [(ht p hp).2.1]) fun p hp => ?_
           obtain ⟨h1, h2, h3⟩ := ht p hp
           refine (one_sub_le_exp_mul h1.le h2.le hc0.le hc1 hωc).trans ?_
           refine mul_le_mul_of_nonneg_right (exp_le_exp.2 ?_) (norm_nonneg _)
@@ -102,18 +102,6 @@ theorem apply_character_eq_zero (hβ0 : 0 < β) (hβ : β ≤ 1) (hF : IsState F
           rw [Finset.mul_sum, Finset.sum_neg_distrib]
   rw [mul_comm] at e2
   exact le_of_mul_le_mul_right (e2.trans e3) hpos
-
-/-- An integer is a unit modulo `N` if no prime factor of `N` divides it. -/
-theorem isUnit_iff_forall_primeFactors {N : ℕ} (hN : 0 < N) (x : ℤ) :
-    IsUnit (x : ZMod N) ↔ ∀ p ∈ N.primeFactors, ¬ (p : ℤ) ∣ x := by
-  have h1 : IsUnit (x : ZMod N) ↔ Nat.Coprime N x.natAbs := by
-    rw [ZMod.coe_int_isUnit_iff_isCoprime, Int.isCoprime_iff_gcd_eq_one, Int.gcd_def,
-      Int.natAbs_natCast]
-  rw [h1, ← not_iff_not, Nat.Prime.not_coprime_iff_dvd]
-  push_neg
-  refine exists_congr fun p => ?_
-  rw [Nat.mem_primeFactors, Int.natCast_dvd]
-  exact ⟨fun h => ⟨⟨h.1, h.2.1, hN.ne'⟩, h.2.2⟩, fun h => ⟨h.1.1, h.1.2.1, h.2⟩⟩
 
 /-- The trivial character is the indicator of the integers prime to the modulus. -/
 theorem ofResidue_one {N : ℕ} (hN : 0 < N) :
@@ -157,7 +145,7 @@ theorem ofResidue_eq_sum_shift {N : ℕ} (hN : 0 < N) (g : ZMod N → ℂ) :
     (1 : DirichletCharacter ℂ (N / d)) z * g ((d : ZMod N) * ((z.val : ℕ) : ZMod N))
   refine ⟨k, fun d z hz => by simp only [k, MulChar.map_nonunit _ hz, zero_mul], ?_⟩
   ext x
-  rw [ofResidue_apply, sum_apply]
+  rw [ofResidue_apply, PerR.sum_apply]
   -- the summand of `d` is `g x` if `d = gcd(x, N)`, and `0` otherwise
   have hterm : ∀ d ∈ N.divisors.attach, shift d.1 (Nat.pos_of_mem_divisors d.2) (ofResidue (N / d.1)
       (Nat.div_pos (Nat.divisor_le d.2) (Nat.pos_of_mem_divisors d.2)) (k d.1)) x =
@@ -219,7 +207,7 @@ theorem scaling_state_unique (hβ0 : 0 < β) (hβ : β ≤ 1) {F' : Per →ₗ[�
     obtain ⟨c, hc⟩ := eq_sum_characters g hg
     have e : ofResidue N hN g = ∑ χ : DirichletCharacter ℂ N, c χ • ofResidue N hN χ := by
       ext x
-      rw [sum_apply, ofResidue_apply, hc]
+      rw [PerR.sum_apply, ofResidue_apply, hc]
       rfl
     rw [e, map_sum, map_sum]
     exact Finset.sum_congr rfl fun χ _ => by rw [map_smul, map_smul, hchar]

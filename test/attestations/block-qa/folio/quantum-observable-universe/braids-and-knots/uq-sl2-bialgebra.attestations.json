@@ -22,6 +22,22 @@
         "reviewed_at": "2026-12-26T08:19:25.265775Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "Part 1 = instBialgebra (lean/QOU/LiftingDescent/UqSl2Bialgebra.lean:197) built from comul (159, lift checking the four relations, comul_rel_E_F) and counit (167), coassoc/counit laws on generators (179-191); relations match the .md (KF = q^-2 FK, EF - FE = c(K - K^-1), any c). Part 2 = comul_isMatrixCoproduct (207) + comul_unique (240, lean.ref) for uqMatrix = blocks ((1,E),(0,K)) and ((K^-1,F),(0,1)), via present_surjective (entries generate). Proof: cross terms EK^-1 (x) KF and K^-1E (x) FK cancel (rechecked: EK^-1 = q^2 K^-1E, KF = q^-2 FK), counit kills E, F, K - K^-1, uniqueness because entries generate. lean-direct exit 0; axioms comul_unique propext, Classical.choice, Quot.sound; instBialgebra propext, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "b25a64fe7d05",
+          "ts": "7ca30fe35fb0",
+          "lean": "c58a2d30e024",
+          "lean_statement": "ecbae52627c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "4e6c16fcac3e67bfe2cae5d1552fb368ba139651",
+        "evidence": "lean.ref now names one theorem that states every item of the page; compared item by item; compiled with lean-direct, standard axioms only"
       }
     ]
   }

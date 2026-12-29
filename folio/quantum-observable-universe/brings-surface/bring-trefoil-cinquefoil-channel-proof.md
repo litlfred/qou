@@ -1,4 +1,4 @@
-The three items are of different kinds: item 1 is a genus count, item 2 an orbit count, and item 3 the evaluation of a Gauss sum. The physical readings attached to them are recorded in the [remark](#rem:bring-trefoil-cinquefoil-channel-interpretation) that follows; their proof is pending.
+The three items are of different kinds: item 1 is a genus count, item 2 an orbit count, and item 3 the evaluation of a Gauss sum. The physical readings attached to them are recorded in the [remark](#rem:bring-trefoil-cinquefoil-channel-interpretation) that follows and are not proved here.
 
 *Item 1: the two knots and the genus chain.* A torus knot $T_{2,s}$ with $s$ odd has Seifert genus $(2-1)(s-1)/2=(s-1)/2$, so $g(T_{2,3})=1$ and $g(T_{2,5})=2$. Both are at most $g(\Sigma_4)=4$, and both pairs $(2,3)$ and $(2,5)$ appear in [the complete list of embeddable torus knots](#prop:torus-embeddable-complete), so both knots embed in $\Sigma_4$; their genera differ, so they are distinct knots. This gives the chain $1<2<4$.
 
@@ -8,6 +8,4 @@ The three items are of different kinds: item 1 is a genus count, item 2 an orbit
 $$
   g=\sum_{k=0}^4\zeta_5^{\,k^2}=1+2(\zeta_5+\overline{\zeta_5})=1+4\cos(2\pi/5).
 $$
-The double-angle formula and $\cos(\pi/5) = (1+\sqrt5)/4$ give $\cos(2\pi/5) = 2\cos^2(\pi/5) - 1 = (\sqrt5-1)/4$, so $g = \sqrt5$, with the positive sign, and $g^2=5$. The square is also visible without the cosine: with $\zeta_5^5 = 1$ and $1+\zeta_5+\dots+\zeta_5^4 = 0$, $g^2 - 5 = (4\zeta_5^3+8)(\zeta_5^5-1) + 4(1+\zeta_5+\zeta_5^2+\zeta_5^3+\zeta_5^4)$; this is the classical quadratic Gauss sum for the prime $5$ \cite{washington1997}.
-
-The formal check covers the genus values, the two inequalities and the distinctness (a finite computation), the orbit argument of item 2, and both $g = \sqrt5$ and $g^2 = 5$. $\square$
+The double-angle formula and $\cos(\pi/5) = (1+\sqrt5)/4$ give $\cos(2\pi/5) = 2\cos^2(\pi/5) - 1 = (\sqrt5-1)/4$, so $g = \sqrt5$, with the positive sign, and $g^2=5$. The square is also visible without the cosine: with $\zeta_5^5 = 1$ and $1+\zeta_5+\dots+\zeta_5^4 = 0$, $g^2 - 5 = (4\zeta_5^3+8)(\zeta_5^5-1) + 4(1+\zeta_5+\zeta_5^2+\zeta_5^3+\zeta_5^4)$; this is the classical quadratic Gauss sum for the prime $5$ \cite{washington1997}. $\square$

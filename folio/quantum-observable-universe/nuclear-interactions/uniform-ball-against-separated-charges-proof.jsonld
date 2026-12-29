@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-uniform-ball-against-separated-charges",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:uniform-ball-against-separated-charges",
+  "kind": "proof",
+  "title": "Proof: A uniformly charged ball against separated point charges",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-uniform-ball-against-separated-charges"
+  ],
+  "leanRef": "qou:QOU.Nuclear.UniformSphereVersusSites.sphere_gt_sites",
+  "text": "uniform-ball-against-separated-charges-proof.md",
+  "provenance": "authored"
+}

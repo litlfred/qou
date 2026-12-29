@@ -21,7 +21,8 @@ for the map of the first order (`System.two_chains`).
 
 Every commutative ring with a unit `q`.
 
--- Ref: [kuniba-okado2012] eq. (2.40); [kuniba-okado-yamada2013] Thm 5.
+-- Ref: [kuniba-okado2012] eq. (2.40)
+-- Ref: [kuniba-okado-yamada2013] Thm 5.
 -/
 
 set_option autoImplicit false

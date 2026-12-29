@@ -34,8 +34,8 @@ over `ℝ`.
 ## What this does NOT do
 
 It does not subdivide (`CechEdgeSubdiv`), compare covers, or say anything about a
-particular surface; the identification of the genus-4 model with Bring's curve
-is a citation, and `hχ` (Poincaré–Hopf) stays a hypothesis downstream.
+particular surface, and `hχ` (Poincaré–Hopf) stays a hypothesis downstream. Bring's curve is
+treated in `QOU.Brings.CurveChambers.bring_curve_homeo`.
 Bean `qou-skn4`.
 
 -- Ref: [leitner2026] lifting-and-descent, route R3, surface step S3/S4

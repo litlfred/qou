@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-trace-energy-rule",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:trace-energy-rule",
+  "kind": "theorem",
+  "title": "Which functions of the mass can be an additive energy",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-mass-identity",
+    "papers/quantum-observable-universe/blocks/def-electron-knot",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-flavoured-quantum-observable-universe"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-trace-energy-rule"
+  ],
+  "tags": [
+    "mass",
+    "energy",
+    "markov-trace",
+    "extensivity",
+    "provable"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.TraceEnergyRule.trace_energy_rule",
+  "text": "trace-energy-rule.md",
+  "provenance": "authored"
+}

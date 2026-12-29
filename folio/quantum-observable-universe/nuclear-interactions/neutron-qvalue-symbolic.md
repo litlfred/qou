@@ -80,10 +80,10 @@ The decay functional is the [sector mass](#def:sector-labelled-mass) of the neut
 
 $$
   \varepsilon_{\mathrm{flavour}}(V^3)
-  = -\frac{h\,\chi(V^3)}{[2]_q^3},
+  = \frac{h\,\chi(V^3)}{[2]_q^3},
 $$
 
-where $\chi(V^3)$ is the trace of $V^3$ on $W_{\mathfrak{p}}$, equal to its trace on $W_{\mathfrak{n}}$. All flavour content of the scored functional is the factor $-h/[2]_q^3$.
+where $\chi(V^3)$ is the trace of $V^3$ on $W_{\mathfrak{p}}$, equal to its trace on $W_{\mathfrak{n}}$. All flavour content of the scored functional is the factor $h/[2]_q^3$.
 
 **The pivot does not commute with the weak vertex (comparison)**
 

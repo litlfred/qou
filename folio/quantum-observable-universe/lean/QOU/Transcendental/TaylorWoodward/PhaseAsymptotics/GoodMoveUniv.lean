@@ -48,7 +48,7 @@ theorem Good.move_univ (H : IsPhase Φ) {p₀ p₁ : ℝ} {q : ℝ × ℝ × ℝ
     rw [Real.dist_eq, len, abs_le]
     push_cast at *
     constructor <;> nlinarith
-  · rw [Nat.even_iff]; dsimp only; omega
+  · rw [Nat.even_iff]; omega
 
 end Lab
 

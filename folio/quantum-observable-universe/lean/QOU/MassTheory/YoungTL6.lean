@@ -2,6 +2,9 @@ import QOU.MassTheory.BondCubicTL6
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Matrix.ToLin
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The 2-defect `TL₆` module is the Hecke block `(4,2)`
 
@@ -125,7 +128,7 @@ theorem trace_eq_sum (X : Module.End R (n → R)) : LinearMap.trace R _ X = ∑ 
   refine Finset.sum_congr rfl fun i _ => ?_
   have hs : (fun j' => if j' = i then (1 : R) else 0) = Pi.single i 1 := by
     funext j; simp [Pi.single_apply]
-  rw [LinearMap.toMatrix'_apply, ent, hs]
+  rw [LinearMap.toMatrix'_apply, ent]
 
 /-- `kop` is Mathlib's algebra equivalence from kernels to operators. -/
 theorem kop_eq_symm (M : n → n → R) : kop M = LinearMap.toMatrixAlgEquiv'.symm M :=
@@ -134,9 +137,26 @@ theorem kop_eq_symm (M : n → n → R) : kop M = LinearMap.toMatrixAlgEquiv'.sy
     conv_lhs => rw [← LinearMap.toMatrixAlgEquiv'.apply_symm_apply M]
     have hs : (fun k => if k = j then (1 : R) else 0) = Pi.single j 1 := by
       funext k; simp [Pi.single_apply]
-    rw [LinearMap.toMatrixAlgEquiv'_apply, ent, hs]
+    rw [LinearMap.toMatrixAlgEquiv'_apply, ent]
 
 end Kernel
+
+section Diagonal
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- Diagonal operators multiply entrywise. -/
+theorem kop_diag_mul (d e : n → R) :
+    kop (fun i j => if i = j then d i else 0) * kop (fun i j => if i = j then e i else 0) =
+      kop (fun i j => if i = j then d i * e i else 0) :=
+  ext_ent fun i j => by
+    simp only [ent_mul, ent_kop, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    split_ifs <;> simp_all
+
+/-- The diagonal operator with all entries `1` is the identity. -/
+theorem kop_diag_one : kop (fun i j : n => if i = j then (1 : R) else 0) = 1 :=
+  ext_ent fun i j => by rw [ent_kop, ent_one]
+
+end Diagonal
 
 end QOU.KernelOperator
 

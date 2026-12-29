@@ -35,11 +35,12 @@ one of them the closure of a single strand (`ladder_two_components` in the
 companion file checks the ladder).  So `r = 2` and the index is three-valued
 for every lepton candidate of the 2026-11-28 ruling, not only the ladder.
 
-## Classification on 3-braid closures (expected arguments for hypotheses H1–H3)
+## Classification on 3-braid closures
 
-Not proved here (owner ruling 2026-11-28: no citation in place of a proof).
-The items below sketch why H1–H3 are expected; the Lean carries them as the
-fields of `AnnulusHypotheses` and derives the classification from them.
+Proved without hypotheses, for polygonal links, in
+`QOU.BraidsAndKnots.GenBraid.AnnulusClassification` (`annulusIndex_iff`,
+`annulusIndex_threeBraid`). This file keeps the abstract form: the three facts
+H1–H3 are the fields of `AnnulusHypotheses`. The items below sketch them.
 
 Let `L` be a non-split, prime two-component closure of a 3-braid.
 
@@ -105,8 +106,9 @@ non-hyperbolic ones are composite (Hopf # trefoil, Hopf # `5₁`,
 2. **It is not connected to the Prym count `3 = g − 1`.**  Here
    `3 = 2^{r−1} + 1` with `r = 2` forced by odd 3-braids; Bring's genus does
    not enter.  The two threes are different numbers that happen to agree.
-3. Items 1–3 of the classification are unproved inputs, carried as the named
-   hypotheses H1–H3 (`AnnulusHypotheses`) and H4 (`LadderSpanHypothesis`);
+3. Items 1–3 of the classification are carried here as the named hypotheses
+   H1–H3 (`AnnulusHypotheses`, theorems in `GenBraid.AnnulusClassification`)
+   and H4 (`LadderSpanHypothesis`, unproved);
    the Lean derives the classification and the ladder values from them and
    checks the finite arithmetic on the Alexander and braid data.
 -/
@@ -248,15 +250,17 @@ theorem psl25_collides_e_c0 : pslOrder (img5 eWord) = pslOrder (img5 c0Word) := 
 
 /-! ## Named unproved hypotheses (owner ruling 2026-11-28: no citation in place of a proof)
 
-The classification and the ladder evaluation use three classical facts that
-are not yet formalised. Each is a field of a class below, so every theorem
-that uses one carries it as an explicit instance hypothesis.
+The facts used by the abstract classification and by the ladder evaluation are
+fields of the classes below, so every theorem that uses one carries it as an
+explicit instance hypothesis. H1–H3 are theorems for polygonal links:
+`exists_twist_of_boundsAnnulus`, `boundsAnnulus_antiparallel` and
+`boundsAnnulus_parallel_iff` in `QOU.MathlibExt.PL.GeomBraid`.
 
 * `cable`  (H1): if an orientation of a two-component odd-3-braid closure
   bounds an annulus, the closure is `T(2,2k)` (the annulus core is the
   unknotted fixed-strand component).
 * `antiparallel` (H2): `T(2,2k)` bounds an annulus in the antiparallel
-  orientation (being formalised as `QOU.MathlibExt.PL.closure_cobound`, #10156).
+  orientation (`boundsAnnulus_antiparallel`).
 * `parallel` (H3): `T(2,2k)` bounds an annulus in the parallel orientation iff
   `|k| = 1` (its Seifert genus is `|k| - 1`, by fibredness of homogeneous
   braid closures).
@@ -271,11 +275,11 @@ class AnnulusHypotheses (Link : Type) where
   bounds : Link → Int → Bool
   /-- `twist L = some k` iff `L` is the torus link `T(2,2k)`, `k ≠ 0`. -/
   twist : Link → Option Int
-  /-- H1 (cabling, unproved here). -/
+  /-- H1 (cabling; `exists_twist_of_boundsAnnulus`). -/
   cable : ∀ L ε, bounds L ε = true → (twist L).isSome = true
-  /-- H2 (antiparallel annulus, pending #10156). -/
+  /-- H2 (antiparallel annulus; `boundsAnnulus_antiparallel`). -/
   antiparallel : ∀ L k, twist L = some k → bounds L (-1) = true
-  /-- H3 (parallel genus `|k| - 1`, unproved here). -/
+  /-- H3 (parallel genus `|k| - 1`; `boundsAnnulus_parallel_iff`). -/
   parallel : ∀ L k, twist L = some k → (bounds L 1 = true ↔ k.natAbs = 1)
 
 namespace AnnulusHypotheses

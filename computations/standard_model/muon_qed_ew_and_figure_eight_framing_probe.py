@@ -29,6 +29,10 @@ STRICT ANTI-MEASUREMENT-GATE HYGIENE (#19239 §4):
   or dual-engine FLINT-vs-mpmath identities. All CODATA 2022 / PDG 2024 comparisons are
   recorded strictly as diagnostic fields with Gold-Standard `comparison_boundary_experimental`
   provenance (`"role": "experimental_comparison_target_only"`).
+
+Measured inputs: the radiative shifts use the CODATA muon-electron mass ratio, the PDG tau
+mass and the measured G_F, M_W, M_Z and m_H. They are external estimates of the size of each
+effect, not predictions from q_0 alone.
 """
 from __future__ import annotations
 
@@ -725,6 +729,11 @@ def main() -> int:
     if args.dry_run:
         print(f"DRY RUN OK — SymPy {sym_report['count']}/{sym_report['count']} exact, FLINT vs mpmath max rel diff = {max_rel_diff_str}")
     else:
+        wb.add_caveat(
+            "Measured inputs: the radiative shifts use the CODATA muon-electron mass ratio, the PDG "
+            "tau mass and the measured G_F, M_W, M_Z and m_H. They are external estimates of the size "
+            "of each effect, not predictions from q_0 alone."
+        )
         out_path = wb.save({
             "q0Anchor": "proton",
             "q0AnchorReason": "Evaluated at baseline proton-pinned q_0 to audit all muon-side perturbative QED/EW and 4_1 framing channels against the -211.206 ppb diagnostic gap.",

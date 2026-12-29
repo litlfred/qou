@@ -18,6 +18,7 @@ export default proposition({
   },
   uses: ["def:nucleon-hecke-element", "def:up-quark", "def:down-quark"],
   authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "Item 3 moved to the ruled label (d on K = q, 2026-12-05): K_p = q^{-1}, K_n = q, so tau_n = q^2 tau_p. Before, it read q^2 tau_n = tau_p with K_p = q. The Lean theorem states the new form directly. Owner card of 2026-12-26, option \"Yes, fix both and open a PR\"." },
     { kind: "status", date: "2026-12-07", body: "Lean ref repointed from tauNc_eq (item 3 only) to QOU.Confinement.colour_factor_nucleon_blind (colour-factor-nucleon-blind.lean), which states items 1 to 3. Matches the statement. Sorry-free; axioms propext, Classical.choice, Quot.sound." },
     {
       kind: "status",

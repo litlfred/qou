@@ -27,7 +27,7 @@ theorem pi_div_four_lt_angle₁ : π / 4 < fiveTwoTet.angle₁ := by
   have hgt : (1:ℝ) < fiveTwoShape.im / fiveTwoShape.re :=
     (one_lt_div hre).mpr fiveTwoShape_im_gt_re
   have : π / 4 < fiveTwoShape.arg := by
-    rw [harg, ← Real.arctan_one]; exact Real.arctan_lt_arctan hgt
+    rw [harg, ← Real.arctan_one]; exact Real.arctan_strictMono hgt
   simpa [fiveTwoTet, QOU.MathlibExt.IdealTetrahedron.angle₁,
     BlochWignerLobachevsky.tetAngle₁] using this
 

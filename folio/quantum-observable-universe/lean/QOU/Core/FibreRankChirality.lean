@@ -17,7 +17,7 @@ Lean structure does not yet carry condition 5's chirality clause; it is an axiom
 nothing beyond the stated axioms is used. This replaces the loop-scalar hypothesis of
 `FibreRankLoopScalar`.
 
-Ring-first: any nontrivial commutative ring; no field, no `q`, no measured value.
+Ring-first: any commutative ring (chirality makes it nontrivial, `nontrivial_of_chiral`); no field, no `q`, no measured value.
 -/
 
 set_option autoImplicit false
@@ -29,7 +29,7 @@ open QOU.BraidsAndKnots.FibreCoamenabilityBraided MathlibExt.FibreLoopScalar
 
 universe u v w
 
-variable {R : Type w} [CommRing R] [Nontrivial R]
+variable {R : Type w} [CommRing R]
 
 /-- **Two-strand chirality** (condition 5): the transcribed braiding on `V ⊗ V` differs from its
 inverse. -/
@@ -38,7 +38,14 @@ def QuantumObservableUniverse.TwoStrandChiral (Q : QuantumObservableUniverse.{u,
   Q.fibreFunctor.map (β_ Q.fundamentalObj Q.fundamentalObj).hom ≠
     Q.fibreFunctor.map (β_ Q.fundamentalObj Q.fundamentalObj).inv
 
-omit [Nontrivial R] in
+/-- Two-strand chirality needs a nontrivial scalar ring: over the zero ring all morphisms are equal. -/
+theorem QuantumObservableUniverse.nontrivial_of_chiral
+    (Q : QuantumObservableUniverse.{u, v, w} R) (hχ : Q.TwoStrandChiral) : Nontrivial R := by
+  letI := Q.catInst; letI := Q.monInst; letI := Q.braidedInst
+  by_contra h
+  haveI := not_nontrivial_iff_subsingleton.1 h
+  exact hχ (map_eq_map_of_subsingleton Q.fibreFunctor _ _)
+
 /-- **Chirality excludes rank one.** -/
 theorem QuantumObservableUniverse.fibreRank_ne_one_of_chiral
     (Q : QuantumObservableUniverse.{u, v, w} R) (hχ : Q.TwoStrandChiral)
@@ -51,6 +58,7 @@ theorem QuantumObservableUniverse.fibreRank_ne_one_of_chiral
 theorem QuantumObservableUniverse.fibreRank_eq_two_of_chiral
     (Q : QuantumObservableUniverse.{u, v, w} R) (hχ : Q.TwoStrandChiral) {n : ℕ}
     (b : letI := Q.catInst; Basis (Fin n) R (Q.fibreFunctor.obj Q.fundamentalObj)) : n = 2 := by
+  haveI := Q.nontrivial_of_chiral hχ
   have h2 := Q.fibreRank_le_two b
   interval_cases n
   · exact (Q.fibreRank_ne_zero b).elim

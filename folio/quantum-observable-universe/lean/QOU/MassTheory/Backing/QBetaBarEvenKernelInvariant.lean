@@ -4,6 +4,7 @@ import Mathlib.Algebra.Group.Units.Hom
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
+import QOU.Core.RingInverse
 
 /-!
 # Backing for `prop:q-beta-bar-even-kernel-invariant`
@@ -43,11 +44,6 @@ noncomputable def bsq (q : Rˣ) : R := br3 q * Ring.inverse (br2 q ^ 2)
 def kernelH (α : R) (q : Rˣ) : R := br2 q * (1 - hh q ^ 2 * α)
 /-- The N=2 factor `1 − u² = 1 − b² ℏ_q⁴`. -/
 noncomputable def factorN2 (q : Rˣ) : R := 1 - bsq q * hbar q ^ 4
-
-theorem inverse_eq_of_mul_eq_one {a b : R} (h : a * b = 1) : Ring.inverse a = b := by
-  have hu : IsUnit a := isUnit_of_mul_eq_one a b h
-  calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [h, mul_one]
-    _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hu, one_mul]
 
 /-- Item 1: the kernel is bar-even. -/
 theorem kernelH_bar_even (α : R) (q : Rˣ) : kernelH α q⁻¹ = kernelH α q := by
@@ -99,7 +95,7 @@ theorem hbar_pow_four_expansion (t : R) (ht : IsUnit (1 + t)) :
     hbar ht.unit ^ 4 = t ^ 4 - 4 * t ^ 5 + t ^ 6 * remE t := by
   have hv : (1 + t) * (↑ht.unit⁻¹ : R) = 1 := by
     have := ht.unit.mul_inv; rwa [IsUnit.unit_spec] at this
-  have hinv : Ring.inverse (1 + t) = (↑ht.unit⁻¹ : R) := inverse_eq_of_mul_eq_one hv
+  have hinv : Ring.inverse (1 + t) = (↑ht.unit⁻¹ : R) := QOU.Core.RingInverse.inverse_eq_of_mul_eq_one hv
   simp only [hbar, remE, hinv]
   generalize (↑ht.unit⁻¹ : R) = v at hv ⊢
   linear_combination (-4*t^8*v^3 - 11*t^7*v^3 - 4*t^7*v^2 - 9*t^6*v^3 - 7*t^6*v^2 - 4*t^6*v
@@ -114,13 +110,13 @@ theorem bsq_expansion (t : R) (ht : IsUnit (1 + t)) (hs : IsUnit ((1 + t) ^ 2 + 
     Ring.mul_inverse_cancel _ hs
   generalize hSi : Ring.inverse ((1 + t) ^ 2 + 1) = Si at hS
   have hb : Ring.inverse (br2 ht.unit ^ 2) = Si ^ 2 * (1 + t) ^ 2 := by
-    apply inverse_eq_of_mul_eq_one
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
     simp only [br2, IsUnit.unit_spec]
     generalize (↑ht.unit⁻¹ : R) = v at hv ⊢
     linear_combination (2*Si^2*t^2 + Si^2*t*v + 4*Si^2*t + Si^2*v + 3*Si^2) * hv
       + (Si*t^2 + 2*Si*t + 2*Si + 1) * hS
   have hS2 : Ring.inverse (((1 + t) ^ 2 + 1) ^ 2) = Si ^ 2 := by
-    apply inverse_eq_of_mul_eq_one; linear_combination (((1 + t) ^ 2 + 1) * Si + 1) * hS
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one; linear_combination (((1 + t) ^ 2 + 1) * Si + 1) * hS
   simp only [bsq, remB4, hb, hS2, br3, IsUnit.unit_spec]
   generalize (↑ht.unit⁻¹ : R) = v at hv ⊢
   linear_combination (4*Si^2*t*v + 4*Si^2*v + 4*Si^2) * hv + (3*Si*t^2 + 6*Si*t + 6*Si + 3) * hS

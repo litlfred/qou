@@ -15,7 +15,8 @@
   "title": "The Murphy–Lagrange elements $e_\\lambda$ are the central primitive idempotents of $H_n(q)$: sum to one, orthogonality, bar-invariance, conjugate pairing",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-jucys-murphy-central-elements-qou",
-    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
+    "papers/quantum-observable-universe/blocks/prop-bar-fixed-normal-forms"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-explicit-central-idempotent-cross-checks"

@@ -31,6 +31,9 @@ Scientific integrity policy:
     algebraic, symbolic, dual-engine (FLINT vs mpmath), or RK4 convergence identity.
   - All PDG 2024 / FLAG 2024 / CODATA 2022 benchmarks live strictly inside
     `comparison_boundary_experimental` (`qou.comparison_boundary_experimental.v1`).
+
+Measured inputs: none beyond m_e (CAL-1) and the q_0 pin; PDG, FLAG and CODATA values other
+than m_e are compared only.
 """
 
 from __future__ import annotations
@@ -516,7 +519,14 @@ def _derive_qou_substrate_g(qv: Any, vol_41: Any, m_e_mev: Any, eng: Engine) -> 
 
     h_hab = q2 / (eight * pi)
     t_em = qv * _qbal_g(9, qv, eng) * _qbal_g(10, qv, eng) + two / (three * pi)
-    alpha_em_0 = _solve_cubic_vieta_g(hv * hv * h_hab, -h_hab, -t_em, one, two / t_em, eng)
+    # Form C alpha (owner tap "Move them all to Form C", 2026-12-27): the Form-B alpha^3
+    # coefficient h^2 H minus c2 = H (zeta(3) - Li_3(q^-2)) / (8 pi).
+    if eng.kind == "mp":
+        li3 = mp.polylog(3, qv ** (-2))
+    else:
+        li3 = flint.acb(qv ** (-2)).polylog(3).real
+    c2_form_c = h_hab * (eng.z3 - li3) / (eight * pi)
+    alpha_em_0 = _solve_cubic_vieta_g(hv * hv * h_hab - c2_form_c, -h_hab, -t_em, one, two / t_em, eng)
     inv_aem_0 = one / alpha_em_0
 
     t_ew = qv * (q2 / two) * _qbal_g(4, qv, eng) * _qbal_g(6, qv, eng) * _qbal_g(8, qv, eng) + one / pi
@@ -1692,6 +1702,10 @@ def main() -> int:
                 tolerance="0",
                 source=f"{a['value']} | {a['bound']}",
             )
+        wb.add_caveat(
+            "Measured inputs: none beyond m_e (CAL-1) and the q_0 pin; PDG, FLAG and CODATA values "
+            "other than m_e are compared only."
+        )
         out_path = wb.save(
             {
                 "q0Anchor": "proton",

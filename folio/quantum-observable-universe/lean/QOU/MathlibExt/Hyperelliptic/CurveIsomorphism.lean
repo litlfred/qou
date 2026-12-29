@@ -72,8 +72,8 @@ theorem aeval_div {n : ℕ} {G : MvPolynomial (Fin 2) k} (hG : G.IsHomogeneous n
   refine Finset.sum_congr rfl fun i hi => ?_
   have hi' : i ≤ n := Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)
   obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le hi'
-  rw [Nat.add_sub_cancel_left, div_pow, pow_add]
-  field_simp
+  rw [Nat.add_sub_cancel_left, div_pow, pow_add, div_eq_mul_inv]
+  linear_combination ((algebraMap k L) (c i) * p ^ i * q ^ t) * mul_inv_cancel₀ (pow_ne_zero i hq)
 
 /-- `φ (F(x, 1)) = F(φ x, 1)`. -/
 theorem algHom_dehom (φ : k[X] →ₐ[k] L) (G : MvPolynomial (Fin 2) k) :
@@ -163,8 +163,8 @@ theorem exists_curveIso [DecidableEq k] (h2 : (2 : k) ≠ 0)
         ((τ : L →ₐ[k] L).comp (IsScalarTower.toAlgHom k k[X] L)) (dehom G) := by
       rw [hGf]; rfl
     rw [e1, algHom_dehom, AlgHom.comp_apply, IsScalarTower.toAlgHom_apply, RatFunc.algebraMap_X]
-    simp only [AlgHom.coe_coe]
-    rw [hM, aeval_div hG _ hq]
+    (try simp only [AlgHom.coe_coe])
+    erw [hM]; rw [aeval_div hG _ hq]
     have e2 : algebraMap k[X] L P = (IsScalarTower.toAlgHom k k[X] L) P := rfl
     rw [e2, show P = dehom (subst a b c d G) from rfl, dehom_subst, algHom_aeval]
     have hv : (fun i => (IsScalarTower.toAlgHom k k[X] L) (![C a * X + C b, C c * X + C d] i)) =

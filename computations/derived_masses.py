@@ -356,11 +356,11 @@ def e_0_full_mev() -> mp.mpf:
     resummation $\\sum_k \\alpha_k \\cdot \\hbar_q^{2k}$ admits at least
     two candidate closed forms — the (unbounded) geometric series
     wired here, and the **bounded** symmetric q-dilogarithm form
-    `e_0_full_li2q_mev()`. The categorical question of which is the
-    correct resummation of the $\\alpha_k$ stratum prefactors
-    ([`prop:alpha-k-derivation-procedure`](../../folio/quantum-observable-universe/braids-and-knots/alpha-k-derivation-procedure.md))
-    is open — see
-    [`conj:alpha-k-categorical-closure`](../../folio/quantum-observable-universe/braids-and-knots/alpha-k-categorical-closure.md).
+    `e_0_full_li2q_mev()`. Neither is
+    the sum of the Markov-trace prefactors: on products of distinct
+    generators $\\alpha_k = z^k$, which sums to $1/(1 - z x)$
+    ([`prop:markov-prefactor-resummation`](../../folio/quantum-observable-universe/mass-archimedean-realisation/markov-prefactor-resummation.md)).
+    Both forms are therefore posited.
     The empirical $\\alpha_k$ values at $H_3$ (1, 0, $z^2$,
     $z(1+q^{1/2}-q^{-1/2})$) do **not** match the naive geometric
     recursion $\\alpha_k = \\hbar_q^{2(k-1)}\\alpha_{k-1}$.
@@ -371,8 +371,8 @@ def e_0_full_mev() -> mp.mpf:
     smaller. The N=0 derived overshoots by +0.75%; the geometric
     tower form overshoots by ≈ +1.75%. The Li_2^q candidate (see
     `e_0_full_li2q_mev`) gives a numerically close value — the two
-    candidates differ at higher correction orders, and the
-    categorical resolution awaits the conjecture above.
+    forms differ at higher correction orders, and neither is
+    derived (see the proposition above).
 
     **Owner ruling 2026-12-04 (U-1 on the braid class).** The scale is now m_e/f with
     f = q²(q²−1)/(q⁴+1) the rewrite share of the electron's class mass, tower-summed:
@@ -416,9 +416,8 @@ def e_0_full_li2q_mev() -> mp.mpf:
     from `ident:mass-endomorphism-tower` (summing
     $-\\mathrm{Li}_2^q(-|\\hat V_i|)$ over generators with proper
     $|\\hat V_i|$ values) requires atomic-braid input; see
-    [`conj:alpha-k-categorical-closure`](../../folio/quantum-observable-universe/braids-and-knots/alpha-k-categorical-closure.md)
-    for the open question of which categorical resummation closes
-    CAL-3 in the correct direction.
+    [`prop:markov-prefactor-resummation`](../../folio/quantum-observable-universe/mass-archimedean-realisation/markov-prefactor-resummation.md)
+    for the sum of the Markov prefactors, which is neither form.
     """
     q0 = _q_0()
     hbar_q = (q0 - 1) / q0

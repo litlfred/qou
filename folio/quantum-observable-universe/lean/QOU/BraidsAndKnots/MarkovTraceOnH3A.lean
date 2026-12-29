@@ -2,6 +2,9 @@ import HeckeTemperleyLieb.InstanceOnH3A
 import HeckeTemperleyLieb.Hecke.MarkovTrace
 import QOU.Core.MarkovTraceClaim
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `QOU.Hecke.MarkovTraceOnH3A` — a Markov trace at `n = 3`, where two axioms stop being free
 
@@ -75,7 +78,7 @@ open QOU.Machinery.H3 QOU.Hecke.InstanceOnH3A
 
 universe u
 
-variable (K : Type u) [Field K] (q : K)
+variable (K : Type u) [CommRing K] [Inv K] (q : K)
 
 /-- The Markov trace on `H₃(q)` at parameter `z`, as an `K`-linear functional. -/
 def traceMap (z : K) : H3A K (q - q⁻¹) →ₗ[K] K where
@@ -123,14 +126,14 @@ def markovTraceH3A (z : K) : MarkovTrace 3 q (H3A K (q - q⁻¹)) where
   trace_gen := by
     intro i
     rcases generator_three_cases i with rfl | rfl
-    · simpa using traceMap_s0 K q z
-    · simpa using traceMap_s1 K q z
+    · exact traceMap_s0 K q z
+    · exact traceMap_s1 K q z
   trace_prod_gen := by
     intro i j hij
     rcases generator_three_cases i with rfl | rfl <;>
       rcases generator_three_cases j with rfl | rfl
     · exact absurd hij (by decide)
-    · simpa using traceMap_s0_mul_s1 K q z
+    · exact traceMap_s0_mul_s1 K q z
     · exact absurd hij (by decide)
     · exact absurd hij (by decide)
 

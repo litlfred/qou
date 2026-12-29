@@ -22,7 +22,7 @@
     "references/ame2020",
     "references/codata2022"
   ],
-  "leanRef": "qou:BraidKnotOctonion.SixTermPerDerivationWeights.binding_assembly",
+  "leanRef": "qou:QOU.BraidKnot.SixTermPerDerivationWeights.binding_assembly",
   "text": "six-term-per-derivation-weights.md",
   "provenance": "authored"
 }

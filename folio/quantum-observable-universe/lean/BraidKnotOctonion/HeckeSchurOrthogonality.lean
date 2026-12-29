@@ -18,7 +18,8 @@ where `f^μ` is the number of standard tableaux of shape `μ`.
 
 ## Main results
 
-* `repr_eq_symTrace` — the `T_w`-coefficient of `x` is `τ(x T_{w⁻¹})` (dual basis at `qi = q⁻¹`).
+* `repr_eq_symTrace` — the `T_w`-coefficient of `x` is `τ(x T_{w⁻¹})` (dual basis whenever `q * qi = 1`, over
+  any commutative ring).
 * `symTrace_eq_sum_schur_partition` — `τ = Σ_λ χ_λ / c_λ`, indexed by partitions.
 * `schur_orthogonality` — the matrix-coefficient form.
 * `schur_orthogonality_char` — the character form.
@@ -35,7 +36,8 @@ because `τ(x T_{w⁻¹}) = tr(E_{d a} ρ_μ(T_{w⁻¹})) / c_μ = ρ_μ(T_{w⁻
 
 ## Base ring (§7c)
 
-Generic `[Field K] [CharZero K]`; characteristic `0` is what the Wedderburn split
+The dual-basis expansion is over any commutative ring with `q * qi = 1`.  The orthogonality
+relations are over a field of characteristic `0`, which is what the Wedderburn split
 (`heckeProduct_surjective`) uses.  No ordering, no `ℝ`.
 
 LaTeX label: `thm:hecke-schur-orthogonality`
@@ -50,20 +52,22 @@ open QOU.Mathlib (StandardYoungTableau partitionShape partitionShapeEquiv)
 
 section Expansion
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- **The dual basis at `qi = q⁻¹`**: the `T_w`-coefficient of `x` is `τ(x T_{w⁻¹})`. -/
-theorem repr_eq_symTrace (q : K) (hq0 : q ≠ 0) (m : ℕ) (x : Hecke K q q⁻¹ m)
+/-- **The dual basis when `q * qi = 1`**, over a commutative ring: the `T_w`-coefficient of `x`
+is `τ(x T_{w⁻¹})`.  Over a field this is the case `qi = q⁻¹`. -/
+theorem repr_eq_symTrace (q qi : K) (hqi : q * qi = 1) (m : ℕ) (x : Hecke K q qi m)
     (w : Perm (Fin (m + 1))) :
-    (stdBasisAny q q⁻¹ m).repr x w = symTrace q q⁻¹ m (x * stdElt m w⁻¹) := by
-  rw [symTrace_mul_stdElt_inv, mul_inv_cancel₀ hq0, one_pow, mul_one]
+    (stdBasisAny q qi m).repr x w = symTrace q qi m (x * stdElt m w⁻¹) := by
+  rw [symTrace_mul_stdElt_inv, hqi, one_pow, mul_one]
 
-/-- **The dual-basis expansion** `x = Σ_w τ(x T_{w⁻¹}) T_w`. -/
-theorem eq_sum_symTrace_smul (q : K) (hq0 : q ≠ 0) (m : ℕ) (x : Hecke K q q⁻¹ m) :
-    x = ∑ w : Perm (Fin (m + 1)), symTrace q q⁻¹ m (x * stdElt m w⁻¹) • stdElt m w := by
-  conv_lhs => rw [← (stdBasisAny q q⁻¹ m).sum_repr x]
+/-- **The dual-basis expansion** `x = Σ_w τ(x T_{w⁻¹}) T_w`, over a commutative ring with
+`q * qi = 1`. -/
+theorem eq_sum_symTrace_smul (q qi : K) (hqi : q * qi = 1) (m : ℕ) (x : Hecke K q qi m) :
+    x = ∑ w : Perm (Fin (m + 1)), symTrace q qi m (x * stdElt m w⁻¹) • stdElt m w := by
+  conv_lhs => rw [← (stdBasisAny q qi m).sum_repr x]
   refine Finset.sum_congr rfl fun w _ => ?_
-  rw [repr_eq_symTrace q hq0, stdBasisAny_apply]
+  rw [repr_eq_symTrace q qi hqi, stdBasisAny_apply]
 
 end Expansion
 
@@ -109,7 +113,7 @@ theorem schur_orthogonality (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotR
       rw [map_mul, Pi.mul_apply, hx, Pi.single_eq_of_ne hl, zero_mul, Matrix.trace_zero, zero_div]
     · intro h; exact absurd (Finset.mem_univ _) h
   have hexp := congrArg (fun y => heckeProduct q hq0 hq2 m y lam b c)
-    (eq_sum_symTrace_smul q hq0 m x)
+    (eq_sum_symTrace_smul q q⁻¹ (mul_inv_cancel₀ hq0) m x)
   simp only [map_sum, map_smul, Finset.sum_apply, Pi.smul_apply, Matrix.sum_apply,
     Matrix.smul_apply, smul_eq_mul, hx] at hexp
   rw [hexp, Finset.mul_sum]

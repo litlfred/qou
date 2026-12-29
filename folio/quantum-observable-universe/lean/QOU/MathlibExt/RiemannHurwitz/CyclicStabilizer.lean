@@ -54,8 +54,7 @@ theorem eq_one_of_fixes_uniformizer {σ : E ≃ₐ[k] E} (hσ : ∀ x, ν (σ x)
       have e : t * (σ (t⁻¹ * (f - algebraMap k E c)) - t⁻¹ * (f - algebraMap k E c)) =
           σ f - f := by
         rw [map_mul, map_inv₀, hσt, map_sub, σ.commutes]
-        field_simp
-        ring
+        linear_combination (σ f - f) * mul_inv_cancel₀ ht0
       rw [e] at h2
       rw [Nat.cast_succ, add_comm]
       exact h2
@@ -100,14 +99,13 @@ theorem isCyclic_of_fixes : IsCyclic H := by
       have : σ.1 π ≠ 0 := (_root_.map_ne_zero _).2 hπ
       rw [map_sub, map_mul σ.1, map_inv₀, σ.1.commutes, map_mul]
       change σ.1 (τ.1 π) * π⁻¹ - _ = _
-      field_simp
-      ring
+      linear_combination (-(σ.1 (τ.1 π) * π⁻¹)) * mul_inv_cancel₀ this
     rw [e]
     refine Near.add h ?_ (Near.mul_left h (Near.const h hk _) (hχ σ))
     rw [mul_comm]
     exact Near.mul_left h (hχ0 σ) (near_comp h hk hv (hH σ.1 σ.2) (hχ τ))
   let f : H →* k := { toFun := χ, map_one' := h1, map_mul' := hmul }
-  refine isCyclic_of_subgroup_isDomain f ((injective_iff_map_eq_one f).2 fun σ hσ => ?_)
+  refine isCyclic_of_injective_ringHom f ((injective_iff_map_eq_one f).2 fun σ hσ => ?_)
   have hσ' : ∀ i : ℕ, χ (σ ^ i) = 1 := fun i => by
     have := map_pow f σ i
     rw [hσ, one_pow] at this

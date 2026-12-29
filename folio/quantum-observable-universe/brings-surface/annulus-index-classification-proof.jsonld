@@ -15,7 +15,8 @@
   "title": "Proof of the classification by the orientation-annulus index",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-annulus-index-classification",
-    "papers/quantum-observable-universe/blocks/def-orientation-annulus-index"
+    "papers/quantum-observable-universe/blocks/def-orientation-annulus-index",
+    "papers/quantum-observable-universe/blocks/prop-positive-braid-genus"
   ],
   "text": "annulus-index-classification-proof.md",
   "provenance": "authored"

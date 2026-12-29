@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/rem-mtower-nucleon-colour-symbolic-data",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/rem-mtower-nucleon-colour-symbolic-data"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b6855b522ae2",
+          "ts": "46fa6c50b0cd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R14-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "e8e1581d2a9c5918583e61ca13407466f50f6626",
+        "evidence": "Only the first paragraph changed: colour-one polynomials now also derived as Ocneanu traces in item (3) (true, clearedJ1Word*_eq_ocneanuRankTrace); higher-colour data still probe-computed. Consistent with the proposition."
+      }
+    ]
+  }
+}

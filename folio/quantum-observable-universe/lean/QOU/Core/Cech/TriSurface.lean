@@ -3,6 +3,7 @@ import Mathlib.Algebra.Module.BigOperators
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Data.ZMod.Basic
 import MathlibExt.CechNerveNormalize
 
 /-!
@@ -14,9 +15,8 @@ and, for each face `g`, a signed path of edges in the dual graph whose coboundar
 `[g] − [0]`. The conditions are collected in `TriSurface.Valid`; for a concrete surface every
 field is closed by `decide +kernel`.
 
-This is the parametric form of `MathlibExt.CechGenus4Nerve` and `MathlibExt.CechGenus4Degree`,
-whose proofs never used the sizes `19, 75, 50`. The proofs here are theirs, with the facts
-checked there by the kernel taken from `Valid`.
+The sizes `nV`, `nE`, `nF` are free. The two surfaces used are `Genus4TriSurface` (19 vertices)
+and `BringTriSurface` (24 vertices).
 
 ## Results, all sorry-free, over any additive commutative group `A`
 
@@ -27,6 +27,9 @@ checked there by the kernel taken from `Valid`.
 * `exists_cob_of_deg_eq_zero`: a cocycle of degree `0` is a coboundary on the simplices.
 * `Vg_cocycle`, `deg_Vg`: a cocycle of every degree.
 * `deg_sub`, `deg_map`: the degree is additive and natural in `A`.
+* `not_cob_of_deg_ne_zero`, `isCocycle_map`, `mod2_cob_of_deg_even`: a cocycle of nonzero
+  degree is not a coboundary; a coefficient homomorphism preserves cocycles; an integer cocycle
+  of even degree is a coboundary after reduction mod `2`.
 
 So `deg` is an isomorphism from the simplicial `H²` of the nerve onto `A`.
 
@@ -542,6 +545,39 @@ theorem deg_map (φ : A →+ B) (V : Fin nV → Fin nV → Fin nV → A) :
   simp only [deg, V2_map, map_sum]
 
 end Lin
+
+/-! ### Nonzero classes and reduction of coefficients -/
+
+section Coeff
+
+/-- A cocycle of nonzero degree is not a coboundary on the simplices. -/
+theorem not_cob_of_deg_ne_zero {A : Type} [AddCommGroup A] {V : Fin nV → Fin nV → Fin nV → A}
+    (h : S.deg V ≠ 0) :
+    ¬ ∃ w : Fin nV → Fin nV → A, ∀ a b c, S.Q {a, b, c} → V a b c = NC w a b c := by
+  rintro ⟨w, hw⟩
+  exact h ((S.deg_congr hw).trans (S.deg_cob w))
+
+omit hS [NeZero nF] in
+/-- A homomorphism of coefficient groups sends cocycles to cocycles. -/
+theorem isCocycle_map {A B : Type} [AddCommGroup A] [AddCommGroup B] (φ : A →+ B)
+    {V : Fin nV → Fin nV → Fin nV → A} (hV : IsCocycle S.Q V) :
+    IsCocycle S.Q (fun i j k => φ (V i j k)) := by
+  intro i j k l hq
+  simp only [← map_add, hV i j k l hq]
+
+/-- An integer cocycle of even degree is a coboundary after reduction mod `2`. -/
+theorem mod2_cob_of_deg_even {V : Fin nV → Fin nV → Fin nV → ℤ} (hV : IsCocycle S.Q V)
+    (heven : Even (S.deg V)) :
+    ∃ w : Fin nV → Fin nV → ZMod 2, ∀ a b c, S.Q {a, b, c} →
+      ((V a b c : ℤ) : ZMod 2) = NC w a b c := by
+  refine S.exists_cob_of_deg_eq_zero (V := fun i j k => Int.castAddHom (ZMod 2) (V i j k))
+    (isCocycle_map _ hV) ?_
+  rw [S.deg_map]
+  obtain ⟨r, hr⟩ := heven
+  simp only [hr, ← two_mul, Int.coe_castAddHom, Int.cast_mul]
+  rw [show ((2 : ℤ) : ZMod 2) = 0 from rfl, zero_mul]
+
+end Coeff
 
 end TriSurface
 

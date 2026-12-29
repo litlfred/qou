@@ -53,7 +53,7 @@ theorem AngData.class_eq (A : AngData M σ d D) {β : BraidClosure} (h : LocClas
   have c₁ := H x (fun v => (hx v).trans_le (min_le_left _ _)) hG
   obtain ⟨N, hN, hP⟩ := exists_part_generic hG
   have c₂ : ClassIs M σ (dataOf x) (close (wordBraid (AngRead.word (M * N) σ (partDat M N σ (dataOf x))))) :=
-    ⟨N, _, cutOK_uniform hN, by convert hP using 1, rfl⟩
+    ⟨N, _, cutOK_uniform hN, by convert hP using 1; all_goals rfl, rfl⟩
   rw [c₁.unique c₂]
   obtain ⟨A₂, g₂⟩ := A₁.parts hN
   rw [← Reads.class_eq A₂.braided (A₂.reads hP)]

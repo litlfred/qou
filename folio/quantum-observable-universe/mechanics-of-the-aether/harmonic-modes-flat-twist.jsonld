@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-harmonic-modes-flat-twist",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:harmonic-modes-flat-twist",
+  "kind": "proposition",
+  "title": "A flat twist cannot remove the undamped modes on a surface of negative Euler characteristic",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-discrete-energy-circulation",
+    "papers/quantum-observable-universe/blocks/def-brings-surface"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-harmonic-modes-flat-twist"
+  ],
+  "tags": [
+    "harmonic-forms",
+    "euler-characteristic",
+    "flat-connection",
+    "brings-surface"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.TwistedHarmonic.bring_twisted_H1_pos",
+  "text": "harmonic-modes-flat-twist.md",
+  "provenance": "authored"
+}

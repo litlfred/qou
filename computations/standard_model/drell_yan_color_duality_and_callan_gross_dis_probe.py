@@ -59,6 +59,13 @@ from _precision import set_compute_dps  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 WORK_DPS = 105
 OUT_DPS = 85
 FLINT_DPS = 115
@@ -249,7 +256,7 @@ def main() -> None:
             assert bool(flo > flint.arb(0) and fhi < flint.arb(0)), "2L alpha_s bracket failed"
             return flint.arb(x.mid(), eps.mid())
 
-        MZ = flint.arb("91.1876")
+        MZ = flint.arb(_QOU_MZ_STR)
         as_34GeV = _run_2L_arb(as_MZ, MZ, flint.arb("34.0"))
         as_8GeV = _run_2L_arb(as_MZ, MZ, flint.arb("8.0"))
 

@@ -20,7 +20,7 @@ class was inhabited by `Unit` and zero (bean `qou-z9ws`).
    resolution checks the **sibling first** — so the block already resolves to
    [`mass-archimedean-realisation/mass-formula-regime-switching.lean`](../../mass-archimedean-realisation/mass-formula-regime-switching.lean),
    never to this file.
-2. That sibling carries the real formalisation: `bindingSW`, `bindingBW`, `bindingBWShell`, `regimeSwitchedBinding`, `deuteron_regime`, `tritium_regime`.
+2. That sibling carries the real formalisation: `regimeSwitchedBinding` and one lemma for each branch of the switch.
 3. **Nothing imports this module** and nothing else in `content/` names the
    class (measured 2026-08-31 across every `.lean` in the tree).
 

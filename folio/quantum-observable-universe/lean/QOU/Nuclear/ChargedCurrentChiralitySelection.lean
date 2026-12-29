@@ -7,6 +7,9 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Left-Coupled Crossing Chirality Selection, Signed Action Readouts, and `k ≥ 1` `Ppos` Two-Term Jets (`qou-gtv6`)
 
@@ -263,7 +266,8 @@ theorem affineTraceEnergy_mul_defect {R : Type*} [CommRing R] (E₀ τ₁ τ₂ 
   unfold affineTraceEnergy
   ring
 
-theorem affineTraceEnergy_not_additive {F : Type*} [Field F] {E₀ τ₁ τ₂ : F}
+/-- **Linear trace readouts are not additive**, over any integral domain. -/
+theorem affineTraceEnergy_not_additiveR {R : Type*} [CommRing R] [IsDomain R] {E₀ τ₁ τ₂ : R}
     (hE : E₀ ≠ 0) (h1 : τ₁ ≠ 1) (h2 : τ₂ ≠ 1) :
     affineTraceEnergy E₀ (τ₁ * τ₂) ≠ affineTraceEnergy E₀ τ₁ + affineTraceEnergy E₀ τ₂ := by
   intro heq
@@ -272,16 +276,30 @@ theorem affineTraceEnergy_not_additive {F : Type*} [Field F] {E₀ τ₁ τ₂ :
   rw [affineTraceEnergy_mul_defect] at hdef
   exact mul_ne_zero (mul_ne_zero hE (sub_ne_zero.mpr h1)) (sub_ne_zero.mpr h2) hdef
 
-/-- **Spectator cancellation in trace ratios:** any nonzero uncoupled left-block trace `τ_spec`
-cancels identically in `(τ_spec τ_n) / (τ_spec τ_p) = τ_n / τ_p` (feeding `-E₀ ln |τ|`). -/
-theorem spectator_cancels_in_trace_ratio {F : Type*} [Field F] (τ_spec τ_n τ_p : F)
-    (hspec : τ_spec ≠ 0) :
-    (τ_spec * τ_n) / (τ_spec * τ_p) = τ_n / τ_p :=
-  mul_div_mul_left τ_n τ_p hspec
+/-- **Spectator cancellation in trace ratios** over any commutative ring: a unit spectator
+trace cancels, `(τ_spec τ_n)·(τ_spec τ_p)⁻¹ = τ_n·τ_p⁻¹` with `Ring.inverse`. -/
+theorem spectator_cancels_in_trace_ratioR {R : Type*} [CommRing R] (τ_spec τ_n τ_p : R)
+    (hspec : IsUnit τ_spec) :
+    (τ_spec * τ_n) * Ring.inverse (τ_spec * τ_p) = τ_n * Ring.inverse τ_p := by
+  rw [Ring.mul_inverse_rev]
+  linear_combination (τ_n * Ring.inverse τ_p) * Ring.mul_inverse_cancel _ hspec
 
 section NineStrandC2ClosedForms
 
 variable {F : Type*} [Field F]
+
+theorem affineTraceEnergy_not_additive {E₀ τ₁ τ₂ : F}
+    (hE : E₀ ≠ 0) (h1 : τ₁ ≠ 1) (h2 : τ₂ ≠ 1) :
+    affineTraceEnergy E₀ (τ₁ * τ₂) ≠ affineTraceEnergy E₀ τ₁ + affineTraceEnergy E₀ τ₂ :=
+  affineTraceEnergy_not_additiveR hE h1 h2
+
+/-- **Spectator cancellation in trace ratios:** any nonzero uncoupled left-block trace `τ_spec`
+cancels identically in `(τ_spec τ_n) / (τ_spec τ_p) = τ_n / τ_p` (feeding `-E₀ ln |τ|`). -/
+theorem spectator_cancels_in_trace_ratio (τ_spec τ_n τ_p : F)
+    (hspec : τ_spec ≠ 0) :
+    (τ_spec * τ_n) / (τ_spec * τ_p) = τ_n / τ_p := by
+  simpa only [div_eq_mul_inv, Ring.inverse_eq_inv'] using
+    spectator_cancels_in_trace_ratioR τ_spec τ_n τ_p (isUnit_iff_ne_zero.mpr hspec)
 
 /-- Left-traced Cartan operator `D_eff ⊗ 1 ⊗ 1` on proton `(2,1)` weight space (`001, 010, 100`). -/
 def leftCartanP (d₀ d₁ : F) : Matrix (Fin 3) (Fin 3) F :=
@@ -524,7 +542,7 @@ theorem plainRatioBareNeg_one (h3 : (3 : F) ≠ 0) : plainRatioBareNeg (1 : F) =
   unfold plainRatioBareNeg
   norm_num
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (1) * (mul_inv_cancel₀ h3)
+  first | exact h3 | linear_combination (1) * (mul_inv_cancel₀ h3)
 
 theorem plainRatioBareNeg_sub_one_factor (q : F)
     (hden : q ^ 14 - 3 * q ^ 12 + 5 * q ^ 10 - 8 * q ^ 8 + 4 * q ^ 6 - q ^ 4 - 2 * q ^ 2 + 1 ≠ 0) :

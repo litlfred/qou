@@ -278,13 +278,13 @@ def gen (V : C) : (n : ℕ) → ℕ → (tensorPow V n ≅ tensorPow V n)
 /-- The top generator of `V^{⊗(n+2)} = (V^{⊗ n} ⊗ V) ⊗ V` is `id ⊗ c_{V,V}` on the last two
 factors. -/
 theorem gen_top (V : C) (n : ℕ) : gen V (n + 2) n = topGen (tensorPow V n) V := by
-  simp [gen]
+  simp [gen] <;> rfl
 
 /-- Every other generator of `V^{⊗(n+2)}` is the generator of `V^{⊗(n+1)}` tensored with `id_V`
 on the right: `ρ(σ_i) = (id^{⊗ i} ⊗ c_{V,V} ⊗ id^{⊗(n-i-1)}) ⊗ id_V`. -/
 theorem gen_of_ne (V : C) (n i : ℕ) (h : i ≠ n) :
     gen V (n + 2) i = whiskerRightIso (gen V (n + 1) i) V := by
-  simp [gen, h]
+  simp [gen, h] <;> rfl
 
 /-- Out of range (`i + 2 > n`) the generator is the identity. -/
 theorem gen_of_le (V : C) : ∀ (n i : ℕ), n ≤ i + 1 → gen V n i = Iso.refl _
@@ -339,7 +339,7 @@ abbrev sig (V : C) (n i : ℕ) : tensorPow V n ⟶ tensorPow V n := (gen V n i).
 
 /-- `gen_of_ne` on morphisms. -/
 theorem sig_of_ne (V : C) (n i : ℕ) (h : i ≠ n) : sig V (n + 2) i = sig V (n + 1) i ▷ V := by
-  simp [sig, gen_of_ne V n i h]
+  simp [sig, gen_of_ne V n i h] <;> rfl
 
 /-- **Far commutation** for every `n`: `ρ(σ_i) ρ(σ_j) = ρ(σ_j) ρ(σ_i)` when `i + 2 ≤ j`. -/
 theorem far_comm (V : C) : ∀ (n i j : ℕ), i + 2 ≤ j →
@@ -358,8 +358,9 @@ theorem far_comm (V : C) : ∀ (n i j : ℕ), i + 2 ≤ j →
           have hj' : sig V (i + 2) j = 𝟙 _ := by
             rw [sig_of_ne V i j hj]; simp [sig, gen_of_le V (i + 1) j (by omega)]; rfl
           rw [hj']; simp
-        · rw [sig_of_ne V n i hi, sig_of_ne V n j hj, ← comp_whiskerRight,
-            far_comm V (n + 1) i j hij, comp_whiskerRight]
+        · rw [sig_of_ne V n i hi, sig_of_ne V n j hj]
+          erw [← comp_whiskerRight, far_comm V (n + 1) i j hij, comp_whiskerRight]
+          rfl
 
 /-- **Braid relation** for every `n` and every adjacent pair `i, i+1` of generators
 (`i + 3 ≤ n`, i.e. `σ_{i+1}` acts on factors `i+1, i+2` of `V^{⊗ n}`). -/
@@ -373,12 +374,12 @@ theorem braid_rel (V : C) : ∀ (n i : ℕ), i + 3 ≤ n →
         rw [sig_of_ne V (i + 1) i (by omega)]
         simp only [sig, gen_top]
         exact topGen_braid (tensorPow V i) V
-      · rw [sig_of_ne V n i (by omega), sig_of_ne V n (i + 1) hi, ← comp_whiskerRight,
-          ← comp_whiskerRight, ← comp_whiskerRight, ← comp_whiskerRight,
+      · rw [sig_of_ne V n i (by omega), sig_of_ne V n (i + 1) hi]
+        erw [← comp_whiskerRight, ← comp_whiskerRight, ← comp_whiskerRight, ← comp_whiskerRight,
           braid_rel V (n + 1) i (by omega)]
 
 /-- `gen V (m + 1) i` as an element of the automorphism group `Aut (V^{⊗(m+1)})`. -/
-def genAut (V : C) (m : ℕ) (i : Fin m) : Aut (tensorPow V (m + 1)) := gen V (m + 1) i
+def genAut (V : C) (m : ℕ) (i : Fin m) : Aut (tensorPow V (m + 1)) := Aut.of (gen V (m + 1) i)
 
 open QOU.MathlibExt.Braid in
 /-- The generators satisfy every Artin relator, so they define a homomorphism out of `B_{m+1}`. -/
@@ -408,6 +409,30 @@ open QOU.MathlibExt.Braid in
 theorem braid_action_tensor_σ (V : C) (m : ℕ) (i : Fin m) :
     braid_action_tensor V m (σ i) = genAut V m i :=
   PresentedGroup.toGroup.of _
+
+open QOU.MathlibExt.Braid in
+/-- **Braid-group action on tensor powers, bundled** (`prop:braid-action-tensor`). For every object
+`V` of a braided monoidal category and every `m` (so `n = m + 1` strands):
+1. `ρ := braid_action_tensor V m` is a group homomorphism `B_{m+1} →* Aut (V^{⊗(m+1)})` sending each
+   Artin generator `σ_i` to the braiding on factors `i, i+1`, i.e. `(ρ σ_i).hom = sig V (m+1) i`;
+2. it is the only homomorphism with these generator values;
+3. the generator images satisfy the far-commutation and braid relations (the Artin relations);
+4. on `(V ⊗ V) ⊗ V` the braid relation is the Yang–Baxter equation for `c_{V,V}`, which holds. -/
+theorem braid_action_tensor_spec (V : C) (m : ℕ) :
+    (∀ i : Fin m, braid_action_tensor V m (σ i) = genAut V m i ∧
+        (braid_action_tensor V m (σ i)).asIso.hom = sig V (m + 1) i) ∧
+    (∀ ρ : BraidGroup m →* Aut (tensorPow V (m + 1)),
+        (∀ i : Fin m, ρ (σ i) = genAut V m i) → ρ = braid_action_tensor V m) ∧
+    (∀ i j : ℕ, i + 2 ≤ j →
+        sig V (m + 1) i ≫ sig V (m + 1) j = sig V (m + 1) j ≫ sig V (m + 1) i) ∧
+    (∀ i : ℕ, i + 3 ≤ m + 1 →
+        sig V (m + 1) i ≫ sig V (m + 1) (i + 1) ≫ sig V (m + 1) i =
+          sig V (m + 1) (i + 1) ≫ sig V (m + 1) i ≫ sig V (m + 1) (i + 1)) ∧
+    sigma1 V ≫ sigma2 V ≫ sigma1 V = sigma2 V ≫ sigma1 V ≫ sigma2 V :=
+  ⟨fun i => ⟨braid_action_tensor_σ V m i, by rw [braid_action_tensor_σ]; rfl⟩,
+    fun ρ h => PresentedGroup.ext fun i => by
+      exact (h i).trans (braid_action_tensor_σ V m i).symm,
+    far_comm V (m + 1), braid_rel V (m + 1), yang_baxter_braiding V⟩
 
 end General
 

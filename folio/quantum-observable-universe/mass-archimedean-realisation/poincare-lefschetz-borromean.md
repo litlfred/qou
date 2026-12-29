@@ -39,7 +39,7 @@ topological-cohomological route, the Bloch group the K-theoretic one.
 - **Bar-symmetry**: bar-symmetric (the duality is independent of
   q-parameter; both sides are classical-topology constructions).
 
-**What remains open**
+**Open questions**
 
 1. Verify that the Borromean volume $8G$ arises as a Poincaré–
    Lefschetz pairing.
@@ -53,8 +53,6 @@ topological-cohomological route, the Bloch group the K-theoretic one.
 
 - [Borromean rings represent a non-trivial element of $K_3(\mathbb{C})$ / Bloch group with regulator $r_2 = 8G$](borromean-bloch-group-element.md)
   — K-theoretic regulator route to the same $8G$
-- [Reeb-bundle complement is the JSJ-graded volume sum (Reeb-bundle face of mass-volume)](#conj:reeb-bundle-complement-equals-volume)
-  — Reeb-pairing volume route (third route to $8G$)
 - [$\mathrm{Vol}(K)$ as a motivic period: the Bloch--Wigner regulator reading of $\tau_{\mathrm{arch}}$](#rem:vol-as-motivic-period)
-  — motivic framing tying all three routes together
+  — motivic framing tying the two routes together
 - [Lefschetz 1926; Neumann–Zagier 1985 for cusped 3-manifolds]

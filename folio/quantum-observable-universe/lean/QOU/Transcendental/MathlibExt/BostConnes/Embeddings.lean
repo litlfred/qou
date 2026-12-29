@@ -26,13 +26,6 @@ theorem modEq_of_rt_zpow_eq {N : ℕ} (hN : 0 < N) {u v : ℤ}
   rw [← (isPrimitiveRoot_rt hN).zpow_eq_one_iff_dvd, zpow_sub₀ (rt_ne_zero _), h,
     div_self (zpow_ne_zero _ (rt_ne_zero _))]
 
-theorem periodic_apply_eq {h : Per} {N : ℕ} (hh : Function.Periodic h (N : ℤ)) {u v : ℤ}
-    (huv : (N : ℤ) ∣ u - v) : h u = h v := by
-  obtain ⟨k, hk⟩ := huv
-  have := hh.int_mul k v
-  rw [show u = v + k * N by linarith]
-  exact this
-
 theorem isPrimitiveRoot_zeta {N : ℕ} (hN : 0 < N) : IsPrimitiveRoot (zeta (unitFrac N)) N :=
   IsPrimitiveRoot.of_map_of_injective (f := Qcyc.val) (isPrimitiveRoot_rt hN) Qcyc.val.injective
 
@@ -71,33 +64,17 @@ theorem apply_expo_eq (ρ : Qcyc →ₐ[ℚ] ℂ) {h : Per} {N M : ℕ} (hN : 0 
   rw [← periodic_apply_eq h1 (expo_mul ρ hN hM), mul_comm N M]
   exact periodic_apply_eq h2 (expo_mul ρ hM hN)
 
-/-- A period of a periodic function. -/
-noncomputable def per (h : Per) : ℕ := h.2.choose
-theorem per_pos (h : Per) : 0 < per h := h.2.choose_spec.1
-theorem per_spec (h : Per) : Function.Periodic h (per h : ℤ) := h.2.choose_spec.2
-
-theorem periodic_mul_right {h : Per} {N : ℕ} (H : Function.Periodic h (N : ℤ)) (M : ℕ) :
-    Function.Periodic h ((N * M : ℕ) : ℤ) := by
-  have := H.int_mul M
-  rwa [Int.cast_id, mul_comm, ← Nat.cast_mul] at this
-
-/-- Two periodic functions have a common period. -/
-theorem exists_common_period (h k : Per) : ∃ N : ℕ, 0 < N ∧ Function.Periodic h (N : ℤ) ∧
-    Function.Periodic k (N : ℤ) :=
-  ⟨per h * per k, Nat.mul_pos (per_pos h) (per_pos k), periodic_mul_right (per_spec h) _, by
-    rw [mul_comm]; exact periodic_mul_right (per_spec k) _⟩
-
 /-- **The unit state of an embedding**: evaluation of a function of period `N` at `u_N`. -/
 noncomputable def unitPt (ρ : Qcyc →ₐ[ℚ] ℂ) : Per →ₗ[ℂ] ℂ where
   toFun h := h (expo ρ (per h))
   map_add' h k := by
     obtain ⟨N, hN, h1, h2⟩ := exists_common_period h k
     rw [apply_expo_eq ρ (per_pos (h + k)) hN (per_spec _) (h1.add h2),
-      apply_expo_eq ρ (per_pos h) hN (per_spec _) h1, apply_expo_eq ρ (per_pos k) hN (per_spec _) h2,
-      add_apply]
+      apply_expo_eq ρ (per_pos h) hN (per_spec _) h1, apply_expo_eq ρ (per_pos k) hN (per_spec _) h2]
+    first | rw [PerR.add_apply] | rw [_root_.add_apply] | rfl
   map_smul' c h := by
     rw [apply_expo_eq ρ (per_pos (c • h)) (per_pos h) (per_spec _) fun x => by
-      rw [smul_apply, smul_apply, per_spec h x]]
+      rw [PerR.smul_apply, PerR.smul_apply, per_spec h x]]
     rfl
 
 theorem unitPt_apply (ρ : Qcyc →ₐ[ℚ] ℂ) {h : Per} {N : ℕ} (hN : 0 < N)

@@ -10,6 +10,7 @@ import composite_beta_error_split_probe as P
 import codata_constants as CC
 from q_parameter import q_at
 from qou_substrate.witness import atomic_write_json, q0_stamped
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 mpf = mp.mpf
 rows, qn = P.load(); meas, bame = P.measured_set(); dqn = qn - P.QN_EXP
 summ = json.load(open(os.path.join(COMPD, "mass-table-comprehensive.witness.json")))["data"]["summary"]
@@ -52,6 +53,6 @@ best = max(r, key=lambda s: r[s]); out["best_shape"] = best; out["SH4_best_pears
 cand = [s for s in ("S2", "quad", "A16")]; bc = max(cand, key=lambda s: r[s]); ratio = mpf(out["all"]["shapes"][bc]["ratio_to_corpus"])
 out["best_with_corpus_amplitude"] = bc; out["SH5_ratio"] = mp.nstr(ratio, 4); out["SH5_holds"] = bool(mpf("0.5") < ratio < 2)
 out["a_kin_MeV"] = mp.nstr(a_kin, 8); out["kappa"] = mp.nstr(kap, 8)
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 atomic_write_json(os.path.join(HERE, "beta-asymmetry-shape.witness.json"),
     q0_stamped(dict(description="Diagnostic: shape of the beta Q error against asymmetry; nothing wired.", allPassed=True, checks=dict(n=len(T) == 1009), data=out), "proton"))

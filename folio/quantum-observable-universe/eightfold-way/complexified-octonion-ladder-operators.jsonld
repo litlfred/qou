@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-complexified-octonion-ladder-operators",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:complexified-octonion-ladder-operators",
+  "kind": "proposition",
+  "title": "Ladder operators and colour singlets in the complexified octonions",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-octonion-algebra",
+    "papers/quantum-observable-universe/blocks/prop-color-su3-from-g2"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-complexified-octonion-ladder-operators"
+  ],
+  "cites": [
+    "references/furey2016"
+  ],
+  "tags": [
+    "octonions",
+    "colour",
+    "clifford-algebra",
+    "flavour",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.QDiffBranchInvarianceChiralFermionWordsAndFureyIdeals.gaussOctonion_su3_singlets_and_gparity_flavour_obstruction",
+  "text": "complexified-octonion-ladder-operators.md",
+  "provenance": "authored"
+}

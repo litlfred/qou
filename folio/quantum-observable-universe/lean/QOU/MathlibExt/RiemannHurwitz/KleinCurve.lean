@@ -146,7 +146,13 @@ theorem isKlein_or_quadratic [IsAlgClosed k] {x y : E} (hx : Transcendental k x)
     · rw [Set.pair_comm]; exact hg
   · -- `w = z / (x - 1)`, `s = 1 / (x - 1)`
     have e : (z / (x - 1)) ^ 7 = ((x - 1)⁻¹) ^ 2 + (x - 1)⁻¹ := by
-      rw [div_pow, hz]; field_simp; ring
+      rw [div_pow, hz]
+      simp only [div_eq_mul_inv, ← inv_pow]
+      have e := mul_inv_cancel₀ hx1
+      linear_combination ((x - 1)⁻¹ * (1 + (x - 1) * (x - 1)⁻¹ + ((x - 1) * (x - 1)⁻¹) ^ 2
+          + ((x - 1) * (x - 1)⁻¹) ^ 3 + ((x - 1) * (x - 1)⁻¹) ^ 4 + ((x - 1) * (x - 1)⁻¹) ^ 5)
+        + (x - 1)⁻¹ ^ 2 * (1 + (x - 1) * (x - 1)⁻¹ + ((x - 1) * (x - 1)⁻¹) ^ 2
+          + ((x - 1) * (x - 1)⁻¹) ^ 3 + ((x - 1) * (x - 1)⁻¹) ^ 4)) * e
     refine .inr ⟨z / (x - 1), (x - 1)⁻¹, -1, 1, ?_, ?_, ?_⟩
     · refine transcendental_of_pow (x := (x - 1)⁻¹) (fun h0 => hx ?_) (n := 7) (q := X ^ 2 + X) ?_
         (by rw [e]; simp)
@@ -166,7 +172,12 @@ theorem isKlein_or_quadratic [IsAlgClosed k] {x y : E} (hx : Transcendental k x)
         rwa [div_mul_cancel₀ _ hx1] at this
   · -- `w = z / x`, `s = 1 / x`
     have e : (z / x) ^ 7 = x⁻¹ - (x⁻¹) ^ 2 := by
-      rw [div_pow, hz]; field_simp
+      rw [div_pow, hz]
+      simp only [div_eq_mul_inv, ← inv_pow]
+      have e := mul_inv_cancel₀ hx0
+      linear_combination (x⁻¹ * (1 + x * x⁻¹ + (x * x⁻¹) ^ 2 + (x * x⁻¹) ^ 3 + (x * x⁻¹) ^ 4
+          + (x * x⁻¹) ^ 5) - x⁻¹ ^ 2 * (1 + x * x⁻¹ + (x * x⁻¹) ^ 2 + (x * x⁻¹) ^ 3
+          + (x * x⁻¹) ^ 4)) * e
     refine .inr ⟨z / x, x⁻¹, 1, -1, ?_, ?_, ?_⟩
     · refine transcendental_of_pow (x := x⁻¹) (fun h0 => hx (IsAlgebraic.inv_iff.1 h0)) (n := 7)
         (q := X - X ^ 2) ?_ (by rw [e]; simp)
@@ -274,7 +285,7 @@ theorem hurwitz_prime {σ : E ≃ₐ[k] E} {p : ℕ} [hp : Fact p.Prime] (hσ : 
   have hF : ∀ i ∈ Finset.Ico 1 p, (fixCount (σ ^ i) : ℤ) = fixCount σ := fun i hi => by
     rw [Finset.mem_Ico] at hi
     have hc : Nat.Coprime i p := (Nat.coprime_of_lt_prime (by omega) hi.2 hp.out).symm
-    obtain ⟨b, hb⟩ := Nat.exists_mul_emod_eq_one_of_coprime hc hp.out.one_lt
+    obtain ⟨b, -, hb⟩ := Nat.exists_mul_mod_eq_one_of_coprime hc hp.out.one_lt
     have := fixCount_pow_eq hσ (i := i) (j := 1) b i
       (by rw [hb, Nat.mod_eq_of_lt hp.out.one_lt]) (by rw [one_mul])
     rw [this, pow_one]

@@ -25,9 +25,9 @@ variable {k : Type*} [Field k] {F : Type*} [Field F] [Algebra k F] [Algebra k[X]
 
 local notation "Dv" => Divisor (chart₁ k F) (chart₂ k F)
 
-instance : AddLeftMono Dv := ⟨fun a _ _ h => ⟨add_le_add_left h.1 a.1, add_le_add_left h.2 a.2⟩⟩
+instance : AddLeftMono Dv := ⟨fun a _ _ h => ⟨add_le_add_right h.1 a.1, add_le_add_right h.2 a.2⟩⟩
 instance : AddRightMono Dv :=
-  ⟨fun a _ _ h => ⟨add_le_add_right h.1 a.1, add_le_add_right h.2 a.2⟩⟩
+  ⟨fun a _ _ h => ⟨add_le_add_left h.1 a.1, add_le_add_left h.2 a.2⟩⟩
 
 theorem deg_nsmul (D : Dv) (n : ℕ) : deg k (n • D) = n * deg k D := by
   induction n with
@@ -110,8 +110,10 @@ theorem exists_canonical_pencil
       have hta : algebraMap k F t ≠ 0 := by simpa using ht
       have : h = (-(s / t)) • (1 : F) := by
         rw [Algebra.smul_def, mul_one, map_neg, map_div₀]
-        field_simp
-        linear_combination hst
+        rw [div_eq_mul_inv]
+        first
+          | linear_combination ((algebraMap k F) t)⁻¹ * hst - h * mul_inv_cancel₀ hta
+          | linear_combination -((algebraMap k F) t)⁻¹ * hst - h * mul_inv_cancel₀ hta
       rw [this]; exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
   have hfr : Module.finrank k (Submodule.span k {(1 : F), h}) = 2 := by
     have := finrank_span_eq_card hind

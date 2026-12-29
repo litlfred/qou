@@ -115,7 +115,7 @@ lemma le_def (x y : K) : x ≤ y ↔ Nonneg (y - x) := Iff.rfl
 scoped instance isStrictOrderedRing : IsStrictOrderedRing K :=
   haveI : IsOrderedAddMonoid K :=
     { add_le_add_left := fun x y h z => by
-        rw [le_def] at h ⊢; rwa [add_sub_add_left_eq_sub] }
+        rw [le_def] at h ⊢; rwa [add_sub_add_right_eq_sub] }
   haveI : ZeroLEOneClass K := ⟨(le_def _ _).2 ⟨1, 1, zero_le_one, one_pos, by simp⟩⟩
   IsStrictOrderedRing.of_mul_pos fun x y hx hy => by
     refine lt_of_le_of_ne ?_ (mul_ne_zero hx.ne' hy.ne').symm

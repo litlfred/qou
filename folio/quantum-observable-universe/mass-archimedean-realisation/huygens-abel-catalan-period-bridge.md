@@ -28,7 +28,7 @@ $$
 
 3. *For the algebraic cycloid $(x, y) = (R_0(\theta - s),\, R_0(1 - c))$ over $R$ with $c^2 + s^2 = 1$, the intrinsic arc-length from the vertex satisfies the exact quadratic potential law $s_{\mathrm{bot}}^2 = 8 R_0 h$, Whewell's intrinsic radius-of-curvature sum satisfies $s(\psi)^2 + \rho(\psi)^2 = 16 R_0^2$, and the evolute $E(\theta, c, s) = (R_0(\theta + s),\, -R_0(1 - c))$ is the congruent cycloid shifted by $(\pi R_0, -2 R_0)$.*
 
-**Why Catalan inversion needs no halves or denominators**
+**Catalan inversion without halves or denominators**
 
 Over $\mathbb{Q}[[X]]$, the binomial expansion $(1 - 4X)^{-1/2} = \sum_{n=0}^\infty \binom{2n}{n} X^n$ appears to lean on half-integer binomial coefficients. Over an arbitrary commutative ring $R$ — even in characteristic $2$, where $2 = 0$ — the identity holds directly from the Segner–Catalan quadratic recursion $C(X) = 1 + X C(X)^2$ and the step relation $\binom{2n+2}{n+1} + 2 C_n = 4\binom{2n}{n}$:
 
@@ -54,4 +54,4 @@ Each step in $n$ gains a factor of $4/16 = 1/4$, turning slow $O(N^{-1}\ln N)$ K
 
 Cycloidal isochrony and evolute self-duality are due to Huygens \cite{huygens1673}, fractional inversion of the tautochrone integral to Abel \cite{abel1823,abel1826}, and the ideal-tetrahedron Lobachevsky formula for $\mathrm{Vol}(4_1)$ to Thurston \cite{thurston1978}. The contribution recorded here is the division-free commutative-ring bridge: identifying $(1 - 2X C(X))$ as the two-sided inverse of $B(X)$ in $R[[X]]$, extracting $C_n$ as a Laurent ballot constant term via $\mathrm{CT}_z(\vartheta_z f) = 0$, and exhibiting $\pi$ and $\mathrm{Vol}(4_1)$ as the $k = 1$ and $k = 2$ resolvents of the same kernel $B(X)$ at $X = 1/16$.
 
-As in the rest of this geometric section, these power-series and constant-term identities do not construct a complete hyperbolic structure on $S^3 \setminus 4_1$, which depends on Thurston hyperbolisation and Mostow rigidity, nor do they resolve volume-conjecture asymptotics for general knots.
+As in the rest of this geometric section, these power-series and constant-term identities do not construct a complete hyperbolic structure on $S^3 \setminus 4_1$: that is [a separate theorem](#thm:figure-eight-complement). Nor do they resolve volume-conjecture asymptotics for general knots.

@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "65ad460e4451",
+          "ts": "c839a5ac4ee0",
+          "lean": "365da51491ed",
+          "lean_statement": "167d52367074"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-braid-pullback-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:41:51.251Z",
+        "reviewed_sha": "a2118e6345efed237d7a38c80c7746a0867a2bed",
+        "notes": "Two independent cold reviews (first failed: q hypothesis stated as non-zero-divisor, false no-division sentence, missing semisimplicity step; all fixed, Lean hypotheses hgen/hne now derived from hd). Second review pass: statement matches fullTwist_fixed_iff (Nontrivial R, Hoefsmit hd) and twoStrand_fixed_eq_zero; combinatorics re-checked by script (first kappa=0 non-self-conjugate at n=15; n=20 examples; size-2 kappa=+-1). Axioms propext/choice/Quot.sound (twoStrand: propext only). No measured values."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T17:41:51.251Z"
+}

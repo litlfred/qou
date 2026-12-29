@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qbeta_5two_route34_landen_closed_probe.py",
   "probe": "qbeta_5two_route34_landen_closed",
   "bean": "qou-rstq",
   "cross_ref": "qou-trns",

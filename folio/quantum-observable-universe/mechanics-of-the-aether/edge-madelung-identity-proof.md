@@ -1,0 +1,1 @@
+Put $S = \rho_i + \rho_j$, $x = \bar\psi_i\psi_j$ and $y = \bar\psi_j\psi_i$. Then $E = S - (x+y)$ and $J = x - y$. So $E(2S - E) = (S - (x+y))(S + (x+y)) = S^2 - (x+y)^2$, and adding $J^2 = (x-y)^2$ gives $S^2 - 4xy$. Since $xy = \rho_i\rho_j$, this is $(\rho_i+\rho_j)^2 - 4\rho_i\rho_j = (\rho_j - \rho_i)^2$. $\square$

@@ -1,0 +1,48 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "rufa1990",
+  "type": "article-journal",
+  "title": "Multi-lambda hypernuclei and the equation of state of hypermatter",
+  "author": [
+    {
+      "family": "Rufa",
+      "given": "M."
+    },
+    {
+      "family": "Schaffner",
+      "given": "J."
+    },
+    {
+      "family": "Maruhn",
+      "given": "J."
+    },
+    {
+      "family": "Stöcker",
+      "given": "H."
+    },
+    {
+      "family": "Greiner",
+      "given": "W."
+    },
+    {
+      "family": "Reinhard",
+      "given": "P.-G."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "issued": {
+    "date-parts": [
+      [
+        1990,
+        12,
+        1
+      ]
+    ]
+  },
+  "volume": "42",
+  "issue": "6",
+  "page": "2469-2478",
+  "DOI": "10.1103/PhysRevC.42.2469",
+  "URL": "https://doi.org/10.1103/PhysRevC.42.2469",
+  "note": "verified 2026-12-27 on the Scilit record (title, six authors, volume, issue, pages, 1 Dec 1990, DOI) and the Frankfurt university repository record 2674, which also lists an erratum in Phys. Rev. C 43 (1991) 2020."
+}

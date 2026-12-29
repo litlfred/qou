@@ -403,14 +403,24 @@ def main() -> int:
         log10_M4C_a = M_4C_a.log() / arb(10).log()
         log10_MR_a = M_R_a.log() / arb(10).log()
 
+        # Where the SM-convention crossing g_2^2 = 3/8 sits is fixed by u_2(M_Z) = alpha_EM^-1 s^2,
+        # i.e. by the MS-bar s^2 = sin^2 theta_W(M_Z) the Higgs probe supplies (owner card
+        # 2026-12-26: the kappa-hat image of the model's M_W/M_Z, Conditional). The crossing lies in
+        # (M_Z, M_4C) iff s^2 is in the open window (s2_lo, s2_hi) below; both ends are exact in
+        # alpha_EM^-1, q_0 and the one-loop b_2 = -19/6 alone (no measured value enters).
+        #   s2_hi: g_2^2(M_Z) = 3/8   <=> u_2(M_Z) = 32 pi / 3
+        #   s2_lo: g_2^2(M_4C) = 3/8  <=> u_2(M_Z) = 32 pi / 3 + b_2 ln(M_4C / M_Z) / (2 pi)
+        s2_window_hi_a = u2_cross_a / inv_aem_MZ_a
+        s2_window_lo_a = (u2_cross_a + b2_sm_a * (M_4C_a / M_Z_a).log() / (arb(2) * pi_a)) / inv_aem_MZ_a
         sm_threshold_separation_ok = bool(
             g2sq_MZ_a > arb(3) / arb(8)
-            and g2sq_4C_a > arb(3) / arb(8)
+            and g2sq_4C_a < arb(3) / arb(8)
             and g2sq_R_a < arb(3) / arb(8)
             and g2sq_U_a < arb(3) / arb(8)
             and g2sq_MZ_a < arb(1) / arb(2)
-            and log10_M4C_a < log10_mu_cross_a
-            and log10_mu_cross_a < log10_MR_a
+            and log10_mu_cross_a < log10_M4C_a
+            and s2_window_lo_a < s2w_MZ_a
+            and s2w_MZ_a < s2_window_hi_a
         )
 
         # Ungraded Quillen-Bismut q^4 bar-asymmetry at q_0
@@ -576,7 +586,7 @@ def main() -> int:
                 "Pure-O(4) 1-Loop Sign No-Go (PR #19176); (ii) Connes-Chamseddine Spectral-Action "
                 "Quartic Separation — lambda_CC^(1/4) = (g_2^2/4)(b/a^2) < 1/8 strictly everywhere "
                 "(3.23x-5.46x too small at top dominance), while SM-normalized g_2^2(b/a^2) misses "
-                "lambda_0 = 1/8 at all 4 QOU scales (M_Z +23.8%, M_4C +4.03%, M_R -10.3%, M_U -26.7%; "
+                "lambda_0 = 1/8 at all 4 QOU scales (M_Z +12.8%, M_4C -3.90%, M_R -16.3%, M_U -26.7%; "
                 "Pati-Salam b/a^2 = 1/4 strictly below 1/8 everywhere); (iii) N28 Quillen-Bismut "
                 "Z_2-graded supertrace identically annihilates Phi^2 and Phi^4, while ungraded q^4 "
                 "rescaling breaks bar-evenness. By contrast, the 3D-contact Woronowicz adjoint excess "
@@ -620,6 +630,8 @@ def main() -> int:
             "SM_top_exact_crossing_scale_GeV": _arb_str(mu_cross_a, 20),
             "SM_top_exact_crossing_log10_GeV": _arb_str(log10_mu_cross_a, 20),
             "log10_M4C_GeV": _arb_str(log10_M4C_a, 20),
+            "SM_top_crossing_in_MZ_M4C_sin2_window_lo": _arb_str(s2_window_lo_a, 20),
+            "SM_top_crossing_in_MZ_M4C_sin2_window_hi": _arb_str(s2_window_hi_a, 20),
             "log10_MR_GeV": _arb_str(log10_MR_a, 20),
             "log10_MU_1110_GeV": _arb_str(log10_MU_a, 20),
             "four_scale_spectral_action_table": spectral_table,

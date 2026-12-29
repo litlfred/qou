@@ -9,6 +9,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+
 /-!
 # Tier-1 SM Wall 5: `B_3` Garside-Conjugation Amphichirality of `(σ₀ σ₁⁻¹)^k` & Tree-Level Strong-CP Vanishing (`θ_QCD^tree = 0`)
 
@@ -1177,15 +1178,15 @@ theorem level2_and_level3_gluonZPow_chebyshev_closed_form
       (fun m => ocneanuTrace2Cleared q qi ((h3BraidPresentation (q - qi)).gluonUnit ^ m).val)
       (fun m => (q ^ 2 + qi ^ 2) + hookCheb (1 - q ^ 2 - qi ^ 2) m)
       ?_ ?_ ?_ ?_ ?_ n).1
-    · dsimp only
+    · try dsimp only
       rw [H3Monoid.pow_zero_val]
       dsimp [ocneanuTrace2Cleared, ocneanuTraceCleared, hookCheb, H3Elem.one]
       linear_combination 2 * hq
-    · dsimp only
+    · try dsimp only
       rw [H3Monoid.pow_one_val, hg1]
       dsimp [ocneanuTrace2Cleared, ocneanuTraceCleared, hookCheb]
       linear_combination (q * qi + 1) * hq
-    · dsimp only
+    · try dsimp only
       rw [hg2]
       dsimp [ocneanuTrace2Cleared, ocneanuTraceCleared, hookCheb]
       linear_combination
@@ -1204,15 +1205,15 @@ theorem level2_and_level3_gluonZPow_chebyshev_closed_form
       (fun m => ocneanuTrace2Cleared q qi ((h3BraidPresentation (q - qi)).gluonUnitInv ^ m).val)
       (fun m => (q ^ 2 + qi ^ 2) + hookCheb (1 - q ^ 2 - qi ^ 2) m)
       ?_ ?_ ?_ ?_ ?_ n).1
-    · dsimp only
+    · try dsimp only
       rw [H3Monoid.pow_zero_val]
       dsimp [ocneanuTrace2Cleared, ocneanuTraceCleared, hookCheb, H3Elem.one]
       linear_combination 2 * hq
-    · dsimp only
+    · try dsimp only
       rw [H3Monoid.pow_one_val, hgi1]
       dsimp [ocneanuTrace2Cleared, ocneanuTraceCleared, hookCheb]
       linear_combination (q * qi + 1) * hq
-    · dsimp only
+    · try dsimp only
       rw [hgi2]
       dsimp [ocneanuTrace2Cleared, ocneanuTraceCleared, hookCheb]
       linear_combination
@@ -1233,16 +1234,16 @@ theorem level2_and_level3_gluonZPow_chebyshev_closed_form
       (fun m => (q ^ 2 + 1 + qi ^ 2) ^ 2 -
         (q + qi) * (q ^ 3 + q + qi + qi ^ 3) * hookChebQuot (1 - q ^ 2 - qi ^ 2) m)
       ?_ ?_ ?_ ?_ ?_ n).1
-    · dsimp only
+    · try dsimp only
       rw [H3Monoid.pow_zero_val]
       dsimp [ocneanuTrace3Cleared, ocneanuTraceCleared, hookChebQuot, H3Elem.one]
       ring
-    · dsimp only
+    · try dsimp only
       rw [H3Monoid.pow_one_val, hg1]
       dsimp [ocneanuTrace3Cleared, ocneanuTraceCleared, hookChebQuot]
       linear_combination
         (q ^ 4 - q ^ 3 * qi + q ^ 2 * qi ^ 2 + q ^ 2 - q * qi + qi ^ 2 + 1) * hq
-    · dsimp only
+    · try dsimp only
       rw [hg2]
       dsimp [ocneanuTrace3Cleared, ocneanuTraceCleared, hookChebQuot]
       linear_combination
@@ -1265,16 +1266,16 @@ theorem level2_and_level3_gluonZPow_chebyshev_closed_form
       (fun m => (q ^ 2 + 1 + qi ^ 2) ^ 2 -
         (q + qi) * (q ^ 3 + q + qi + qi ^ 3) * hookChebQuot (1 - q ^ 2 - qi ^ 2) m)
       ?_ ?_ ?_ ?_ ?_ n).1
-    · dsimp only
+    · try dsimp only
       rw [H3Monoid.pow_zero_val]
       dsimp [ocneanuTrace3Cleared, ocneanuTraceCleared, hookChebQuot, H3Elem.one]
       ring
-    · dsimp only
+    · try dsimp only
       rw [H3Monoid.pow_one_val, hgi1]
       dsimp [ocneanuTrace3Cleared, ocneanuTraceCleared, hookChebQuot]
       linear_combination
         (q ^ 4 - q ^ 3 * qi + q ^ 2 * qi ^ 2 + q ^ 2 - q * qi + qi ^ 2 + 1) * hq
-    · dsimp only
+    · try dsimp only
       rw [hgi2]
       dsimp [ocneanuTrace3Cleared, ocneanuTraceCleared, hookChebQuot]
       linear_combination
@@ -1329,14 +1330,6 @@ structure BalancedSingletTubeConfig where
 
 def BalancedSingletTubeConfig.totalWrithe (cfg : BalancedSingletTubeConfig) : Int :=
   (cfg.w1 + cfg.w2 + cfg.w3) + ((-cfg.w1) + (-cfg.w2) + (-cfg.w3))
-
-private theorem pos_of_pos_mul_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  by_contra hnb
-  have hle : b ≤ 0 := not_lt.mp hnb
-  have hmul_le : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hle (le_of_lt ha)
-  rw [mul_zero] at hmul_le
-  exact not_lt_of_ge hmul_le hab
 
 /-- Closed form of the cleared level-`2` trace of the chiral torus word `T₀⁹` in `H_3(R, q)`:
 `tr^{(2),cl}(q, q⁻¹; T₀⁹) = q¹¹ + q⁹ + q⁷ - q⁻⁹`. -/
@@ -1427,7 +1420,7 @@ theorem single_chiral_t29_bar_odd_positive_vs_balanced_singlet_zero
       linear_combination -hprod
     have hqi_lt1 : qi ^ (m + 1) < 1 := by
       have hp : 0 < 1 - qi ^ (m + 1) :=
-        pos_of_pos_mul_pos (lt_trans h1 hqm) (by rw [hsub]; linarith)
+        pos_of_mul_pos_right (by rw [hsub]; linarith) (le_of_lt (lt_trans h1 hqm))
       exact sub_pos.mp hp
     linarith
   have hp5 : 0 < q ^ 5 - qi ^ 5 := hpow_diff_pos 4
@@ -1558,5 +1551,98 @@ kept strictly distinct from tree-level colour-sector `W`-amphichirality (`select
 class ElectroweakLoopThetaBarResidualPremise (R : Type*) [CommRing R] where
   tenPowTenMulAbsArgDetMq : R
   bounded_below_nedm_ceiling : tenPowTenMulAbsArgDetMq = 0
+
+/-- The mirror map is additive, `R`-linear and unital. -/
+theorem mirrorIso_linear {R : Type*} [CommRing R] (h : R) :
+    (∀ x y : H3Elem R, H3Elem.mirrorIso h (H3Elem.add x y) = H3Elem.add (H3Elem.mirrorIso h x) (H3Elem.mirrorIso h y)) ∧
+    (∀ (r : R) (x : H3Elem R), H3Elem.mirrorIso h (H3Elem.smul r x) = H3Elem.smul r (H3Elem.mirrorIso h x)) ∧
+    H3Elem.mirrorIso h (H3Elem.one : H3Elem R) = H3Elem.one := by
+  refine ⟨fun x y => ?_, fun r x => ?_, H3Elem.mirrorIso_one h⟩ <;>
+    ext <;> dsimp [H3Elem.mirrorIso, H3Elem.add, H3Elem.smul] <;> ring
+
+/-- The two explicit traces are the traces of level two and three. -/
+theorem trace_level_two_three {R : Type*} [CommRing R] {q qi : R} (hq : q * qi = 1) (x : H3Elem R) :
+    ocneanuTraceLevelNCleared 2 q qi x = ocneanuTrace2Cleared q qi x ∧
+      ocneanuTraceLevelNCleared 3 q qi x = ocneanuTrace3Cleared q qi x := by
+  have h2 : qIntLaurent q qi 2 = q + qi := by simp [qIntLaurent]
+  have h3 : qIntLaurent q qi 3 = q ^ 2 + 1 + qi ^ 2 := by
+    simp only [qIntLaurent]; linear_combination 2 * hq
+  exact ⟨by rw [ocneanuTraceLevelNCleared, h2, ocneanuTrace2Cleared],
+    by rw [ocneanuTraceLevelNCleared, h3, ocneanuTrace3Cleared]⟩
+
+/-- **Garside amphichirality and the vanishing bar-odd trace**, every item of
+`prop:garside-amphichirality-and-strong-cp-vanishing`, for `q qi = 1` in a commutative ring and `h = q - qi`. (1) In every monoid
+with the braid relation, and for words in the braid group, `g^k` is conjugate to its two mirrors. (2) The quantum integer is
+symmetric, the mirror map is an `R`-linear algebra isomorphism that takes each generator to its inverse, the cleared trace is a class
+function, it is carried to its bar by the mirror map, and it is bar-even on `g^k`, at every level. (3) The cubic relation of
+`g` and `g⁻¹`, that the two explicit traces are those of level two and three,
+and the two closed forms. (4) The two bar-odd formulas for `T₀⁹`, their positivity for `q > 1` in an ordered
+ring, and the vanishing on mirror pairs. -/
+theorem garside_amphichirality_and_bar_odd_trace {R : Type*} [CommRing R] {q qi : R} (hq : q * qi = 1) :
+    ((∀ {A : Type*} [Monoid A] (P : ArtinBraid3Presentation A) (k : Int),
+        P.amphichiralConjW * zpowPair P.gluonUnitMirrorHom P.gluonUnitMirrorHomInv k * P.amphichiralConjWInv =
+          zpowPair P.gluonUnit P.gluonUnitInv k ∧
+        P.garsideDelta * zpowPair P.gluonUnitMirrorAnti P.gluonUnitMirrorAntiInv k * P.garsideDeltaInv =
+          zpowPair P.gluonUnit P.gluonUnitInv k) ∧
+      ∀ k : Int, Braid3Eq ([1, 2, 1, 1] ++ wordMirror (gluonWordZPow k) ++ [-1, -1, -2, -1]) (gluonWordZPow k)) ∧
+    ((∀ N : Nat, qIntLaurent qi q N = qIntLaurent q qi N ∧ q ^ N - qi ^ N = (q - qi) * qIntLaurent q qi N) ∧
+      (∀ x y : H3Elem R, H3Elem.mirrorIso (q - qi) (H3Elem.mul (qi - q) x y) =
+        H3Elem.mul (q - qi) (H3Elem.mirrorIso (q - qi) x) (H3Elem.mirrorIso (q - qi) y)) ∧
+      ((∀ x y : H3Elem R, H3Elem.mirrorIso (q - qi) (H3Elem.add x y) =
+          H3Elem.add (H3Elem.mirrorIso (q - qi) x) (H3Elem.mirrorIso (q - qi) y)) ∧
+        (∀ (r : R) (x : H3Elem R), H3Elem.mirrorIso (q - qi) (H3Elem.smul r x) = H3Elem.smul r (H3Elem.mirrorIso (q - qi) x)) ∧
+        H3Elem.mirrorIso (q - qi) (H3Elem.one : H3Elem R) = H3Elem.one) ∧
+      (∀ x : H3Elem R, H3Elem.mirrorIso (qi - q) (H3Elem.mirrorIso (q - qi) x) = x ∧
+        H3Elem.mirrorIso (q - qi) (H3Elem.mirrorIso (qi - q) x) = x) ∧
+      (H3Elem.mirrorIso (q - qi) (H3Elem.genT0 : H3Elem R) = H3Elem.genT0Inv (q - qi) ∧
+        H3Elem.mirrorIso (q - qi) (H3Elem.genT1 : H3Elem R) = H3Elem.genT1Inv (q - qi)) ∧
+      ∀ N : Nat,
+        (∀ u ui y : H3Elem R, H3Elem.mul (q - qi) ui u = H3Elem.one →
+          ocneanuTraceLevelNCleared N q qi (H3Elem.mul (q - qi) (H3Elem.mul (q - qi) u y) ui) =
+            ocneanuTraceLevelNCleared N q qi y) ∧
+        (∀ y : H3Elem R, ocneanuTraceLevelNCleared N qi q y =
+          ocneanuTraceLevelNCleared N q qi (H3Elem.mirrorIso (q - qi) y)) ∧
+        ∀ k : Int, ocneanuTraceLevelNCleared N q qi (h3GluonZPow (q - qi) k) -
+          ocneanuTraceLevelNCleared N qi q (h3GluonZPow (qi - q) k) = 0) ∧
+    ((let u := 1 - q ^ 2 - qi ^ 2
+      let g := (h3BraidPresentation (q - qi)).gluonUnit
+      let gi := (h3BraidPresentation (q - qi)).gluonUnitInv
+      H3Elem.add (H3Elem.sub (g ^ 3).val (H3Elem.smul (u + 1) (g ^ 2).val))
+          (H3Elem.sub (H3Elem.smul (u + 1) g.val) H3Elem.one) = H3Elem.zero ∧
+        H3Elem.add (H3Elem.sub (gi ^ 3).val (H3Elem.smul (u + 1) (gi ^ 2).val))
+          (H3Elem.sub (H3Elem.smul (u + 1) gi.val) H3Elem.one) = H3Elem.zero) ∧
+      (∀ x : H3Elem R, ocneanuTraceLevelNCleared 2 q qi x = ocneanuTrace2Cleared q qi x ∧
+        ocneanuTraceLevelNCleared 3 q qi x = ocneanuTrace3Cleared q qi x) ∧
+      ∀ k : Int, ocneanuTrace2Cleared q qi (h3GluonZPow (q - qi) k) =
+          (q ^ 2 + qi ^ 2) + hookCheb (1 - q ^ 2 - qi ^ 2) k.natAbs ∧
+        (q ^ 2 + 1 + qi ^ 2) * ocneanuTrace3Cleared q qi (h3GluonZPow (q - qi) k) =
+          (q ^ 2 + qi ^ 2) * (q ^ 4 + q ^ 2 + 1 + qi ^ 2 + qi ^ 4) +
+            (q + qi) * (q ^ 3 + q + qi + qi ^ 3) * hookCheb (1 - q ^ 2 - qi ^ 2) k.natAbs + 1) ∧
+    ((ocneanuTrace2Cleared q qi (h3PowT0 (q - qi) 9) - ocneanuTrace2Cleared qi q (h3PowT0 (qi - q) 9) =
+          (q ^ 11 - qi ^ 11) + 2 * (q ^ 9 - qi ^ 9) + (q ^ 7 - qi ^ 7) ∧
+        ocneanuTrace3Cleared q qi (h3PowT0 (q - qi) 9) - ocneanuTrace3Cleared qi q (h3PowT0 (qi - q) 9) =
+          (q ^ 13 - qi ^ 13) + 2 * (q ^ 11 - qi ^ 11) + 3 * (q ^ 9 - qi ^ 9) + 2 * (q ^ 7 - qi ^ 7) + (q ^ 5 - qi ^ 5)) ∧
+      (∀ {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S] {s si : S}, s * si = 1 → 1 < s →
+        0 < ocneanuTrace2Cleared s si (h3PowT0 (s - si) 9) - ocneanuTrace2Cleared si s (h3PowT0 (si - s) 9) ∧
+        0 < ocneanuTrace3Cleared s si (h3PowT0 (s - si) 9) - ocneanuTrace3Cleared si s (h3PowT0 (si - s) 9)) ∧
+      ∀ (N : Nat) (x y : H3Elem R),
+        ocneanuTraceLevelNCleared N q qi (H3Elem.add x (H3Elem.mirrorIso (q - qi) y)) -
+          ocneanuTraceLevelNCleared N qi q (H3Elem.add y (H3Elem.mirrorIso (qi - q) x)) = 0) := by
+  have hneg : qi - q = -(q - qi) := by ring
+  refine ⟨⟨fun P k => P.amphichiralConjW_mirrorHom_and_anti_zpow k, braid3Eq_amphichiral_gluonWordZPow⟩,
+    ⟨fun N => ⟨qIntLaurent_symm q qi N, (qIntLaurent_mul_step hq N).1.trans (mul_comm _ _)⟩, fun x y => ?_, mirrorIso_linear _, fun x => ?_,
+      ⟨H3Elem.mirrorIso_genT0 _, H3Elem.mirrorIso_genT1 _⟩, fun N => ⟨fun u ui y h => ocneanuTraceCleared_conj _ _ _ h y,
+        fun y => ?_, fun k => (ocneanuTraceLevelNCleared_gluonZPow_bar_even hq N k).2⟩⟩,
+    ⟨gluonUnit_and_inv_cubic_annihilator hq, trace_level_two_three hq, fun k => ?_⟩,
+    single_chiral_t29_bar_odd_closed_forms hq, fun h h1 => ?_, fun N x y => balanced_mirror_pair_bar_odd_zero hq N x y⟩
+  · rw [hneg]; exact H3Elem.mirrorIso_mul _ x y
+  · rw [hneg]; exact ⟨H3Elem.mirrorIso_involution _ x, H3Elem.mirrorIso_involution_neg _ x⟩
+  · unfold ocneanuTraceLevelNCleared
+    rw [qIntLaurent_symm q qi N, hneg]
+    exact ocneanuTraceCleared_mirrorIso (qIntLaurent_mul_step hq N).1 y
+  · obtain ⟨h1, -, h3⟩ := level2_and_level3_gluonZPow_chebyshev_closed_form hq k
+    exact ⟨h1, h3⟩
+  · obtain ⟨p1, p2, -⟩ := single_chiral_t29_bar_odd_positive_vs_balanced_singlet_zero h h1
+    exact ⟨p1, p2⟩
 
 end QOU.EightfoldWay.GarsideAmphichiralityAndTreeLevelStrongCpVanishing

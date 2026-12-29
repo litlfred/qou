@@ -13,7 +13,6 @@ export default remark({
   tags: ["path-integral", "feynman", "categorical-trace", "mass"],
   cites: [
     "feynman1948",
-    "alexander1923",
     "jones1987",
     "wenzl1988",
     "hoefsmit1974",
@@ -21,8 +20,10 @@ export default remark({
     "ram2006",
   ],
   uses: [
+    "prop:quantum-schur-weyl-duality",
     "prop:knot-eigenbasis-complete",
     "rem:skein-mass-relation",
     "rem:r-matrix-braiding",
+    "prop:alexander-theorem",
   ],
 });

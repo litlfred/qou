@@ -1,0 +1,1 @@
+Equality would need $\bar x_1, \dots, \bar x_m$ to satisfy no further $\mathbb{Q}$-linear relation. Borel's theorem gives the rank of the regulator lattice in $\mathbb{R}^{m}$, a statement about vectors, not the $\mathbb{Q}$-linear independence of their individual real coordinates; the latter is open at every depth, including $n = 2$.

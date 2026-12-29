@@ -8,7 +8,11 @@ import Mathlib.CategoryTheory.Monoidal.Category
 # QOU.Torsion.vacuum_state — Existence and uniqueness of the vacuum state
 
 Given a QOU (𝒞, A, ω), the Frobenius trace on the direct limit algebra
-𝒜_∞ = lim End_𝒞(Aₙ) is the unique G_q-invariant R-linear functional.
+𝒜_∞ = lim End_𝒞(Aₙ) is the unique normalised R-linear functional compatible with
+descent whose level 0 part is `α ↦ ε₀ (α η₀)`. The level 0 part is given, not
+derived: every functional at level 0 extends to exactly one descent-compatible
+family (`existsUnique_compatible`), and invariance under G_q alone does not
+single out the vacuum.
 
 ## References
 
@@ -50,18 +54,21 @@ structure FrobeniusTraceSystem (T : AlgebraTower R) where
     algebra is one-dimensional, so any R-linear functional is proportional
     to the Frobenius trace.
 
-    This follows from the QOU axiom Hom(𝟙, Ad(A)) = 0 together with
-    Schur's lemma in the rigid monoidal category 𝒞: the adjoint
-    representation has no invariant vectors, forcing End_𝒞(A₀) ≅ R. -/
--- Ref: [leitner2026] §1, Axiom (QOU3)
+    This is a hypothesis, and a strong one. It holds when End_𝒞(A₀) is spanned
+    by the identity and the trace of the identity is `1` (`schur_of_spanned_by`).
+    For a level 0 with `ε₀ η₀ = 1` that forces `η₀ ∘ ε₀ = id`
+    (`UnitCounitTower.unit_counit_eq_id_of_spanned`), so `A₀` is the unit object;
+    `prop:vacuum-state` therefore does not assume it. For A₀ = 𝒪(SU(2)) it fails
+    (`ex:vacuum-state-su2`). -/
+-- Ref: [leitner2026] §3, Proposition: Vacuum state (hypothesis at level 0)
 structure VanishingCondition (T : AlgebraTower R)
     (ft : FrobeniusTraceSystem (R := R) T) where
   /-- At level 0, any R-linear functional is proportional to the trace. -/
   schur_at_zero : ∀ (φ : T.levelMod 0 →ₗ[R] R),
     ∃ (c : R), ∀ x, φ x = c * ft.trace 0 x
 
-/-- **Existence**: The Frobenius trace defines a G_q-invariant functional
-    on the direct limit algebra. -/
+/-- **Compatibility with ascent**: descending after ascending does not change
+    the trace, `tr_n (𝔡 (ℓ x)) = tr_n x`. G_q-invariance is not formalised here. -/
 -- Ref: [leitner2026] §3, Proposition: Vacuum state (existence)
 theorem frobenius_trace_invariant
     (T : AlgebraTower R)
@@ -103,7 +110,7 @@ theorem schur_of_spanned_by
   obtain ⟨c, rfl⟩ := hspan x
   simp [map_smul, hu, mul_comm]
 
-/-- **`prop:vacuum-state`, uniqueness with normalisation.** On a tower whose level
+/-- **Uniqueness from the normalisation alone.** On a tower whose level
     `0` is spanned by the identity `u` with trace `1`, a descent-compatible family
     of functionals normalised by `ψ₀ u = 1` is the trace family at every level. -/
 -- Ref: [leitner2026] lifting-and-descent/vacuum-state-proof.md (Uniqueness)
@@ -117,6 +124,37 @@ theorem vacuum_functional_unique
   induction n with
   | zero => intro x; rw [schur_of_spanned_by T ft u hspan hu (ψ 0) x, hnorm, one_mul]
   | succ k ih => intro x; rw [← ψ_compat k x, ih, ft.compatible k x]
+
+/-- **Uniqueness with level `0` given.** Two descent-compatible families of
+    functionals that agree at level `0` agree at every level. -/
+-- Ref: [leitner2026] lifting-and-descent/vacuum-state-proof.md (Uniqueness)
+theorem compatible_ext
+    (T : AlgebraTower R) (φ ψ : ∀ n, T.levelMod n →ₗ[R] R)
+    (φ_compat : ∀ n x, φ n ((T.descent n) x) = φ (n + 1) x)
+    (ψ_compat : ∀ n x, ψ n ((T.descent n) x) = ψ (n + 1) x)
+    (h0 : ∀ x, ψ 0 x = φ 0 x) : ∀ n x, ψ n x = φ n x := by
+  intro n
+  induction n with
+  | zero => exact h0
+  | succ k ih => intro x; rw [← ψ_compat k x, ih, φ_compat k x]
+
+/-- The composite of the descent maps from level `n` to level `0`. -/
+def descentToZero (T : AlgebraTower R) : ∀ n, T.levelMod n →ₗ[R] T.levelMod 0
+  | 0 => LinearMap.id
+  | n + 1 => descentToZero T n ∘ₗ T.descent n
+
+/-- **Every functional at level `0` extends to exactly one descent-compatible
+    family**, its composite with the descent maps. -/
+-- Ref: [leitner2026] lifting-and-descent/vacuum-state-proof.md (Uniqueness)
+theorem existsUnique_compatible
+    (T : AlgebraTower R) (f : T.levelMod 0 →ₗ[R] R) :
+    ∃! ψ : ∀ n, T.levelMod n →ₗ[R] R,
+      (∀ n x, ψ n ((T.descent n) x) = ψ (n + 1) x) ∧ ∀ x, ψ 0 x = f x := by
+  refine ⟨fun n => f ∘ₗ descentToZero T n, ⟨fun _ _ => rfl, fun _ => rfl⟩, ?_⟩
+  rintro ψ ⟨hψ, h0⟩
+  funext n
+  ext x
+  exact compatible_ext T (fun n => f ∘ₗ descentToZero T n) ψ (fun _ _ => rfl) hψ h0 n x
 
 /-! ## Existence from units and counits (2026-12-11)
 
@@ -184,20 +222,30 @@ def vacuum : FrobeniusTraceSystem (R := R) U.endTower where
       U.ε (n + 1) ((α : Module.End R (U.M (n + 1))) (U.η (n + 1)))
     rw [U.unit_ascent, U.counit_retraction]
 
-/-- **`prop:vacuum-state`, existence and uniqueness.** Under (H), and with
-`End_R(M 0)` spanned by the identity, the vacuum functional is normalised and
-descent compatible, and every normalised descent-compatible family equals it. -/
-theorem vacuum_state_exists_unique
-    (hspan : ∀ x : Module.End R (U.M 0), ∃ c : R, x = c • LinearMap.id) :
+/-- **`prop:vacuum-state`, existence and uniqueness.** Under (H) the vacuum
+functional is normalised and descent compatible, and every descent-compatible
+family whose level `0` part is `α ↦ ε₀ (α η₀)` equals it. -/
+theorem vacuum_state_exists_unique :
     U.vacuum.trace 0 LinearMap.id = 1 ∧
+      (∀ n x, U.vacuum.trace n ((U.endTower.descent n) x) = U.vacuum.trace (n + 1) x) ∧
       ∀ (ψ : ∀ n, U.endTower.levelMod n →ₗ[R] R),
         (∀ n x, ψ n ((U.endTower.descent n) x) = ψ (n + 1) x) →
-        ψ 0 LinearMap.id = 1 → ∀ n x, ψ n x = U.vacuum.trace n x := by
-  have h1 : U.vacuum.trace 0 LinearMap.id = 1 := by
-    change U.ε 0 (U.η 0) = 1
-    exact U.counit_unit
-  exact ⟨h1, fun ψ hc hn => vacuum_functional_unique U.endTower U.vacuum
-    LinearMap.id hspan h1 ψ hc hn⟩
+        (∀ α : Module.End R (U.M 0), ψ 0 α = U.ε 0 (α (U.η 0))) →
+        ∀ n x, ψ n x = U.vacuum.trace n x :=
+  ⟨U.counit_unit, U.vacuum.compatible, fun ψ hc h0 =>
+    compatible_ext U.endTower U.vacuum.trace ψ U.vacuum.compatible hc h0⟩
+
+/-- **Why level `0` is not assumed to be spanned by the identity.** If it is, the
+composite `η₀ ∘ ε₀` is the identity of `M 0`; with `ε₀ η₀ = 1` this makes `M 0` a
+free module of rank one, the unit object. -/
+theorem unit_counit_eq_id_of_spanned
+    (hspan : ∀ x : Module.End R (U.M 0), ∃ c : R, x = c • LinearMap.id) :
+    (U.ε 0).smulRight (U.η 0) = LinearMap.id := by
+  obtain ⟨c, hc⟩ := hspan ((U.ε 0).smulRight (U.η 0))
+  have h := congrArg (U.ε 0) (LinearMap.congr_fun hc (U.η 0))
+  simp only [LinearMap.smulRight_apply, LinearMap.smul_apply, LinearMap.id_apply,
+    map_smul, U.counit_unit, smul_eq_mul, mul_one] at h
+  rw [hc, ← h, one_smul]
 
 end UnitCounitTower
 

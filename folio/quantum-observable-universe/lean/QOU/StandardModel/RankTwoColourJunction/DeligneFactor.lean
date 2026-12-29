@@ -57,8 +57,8 @@ flavour factor and `Y` a crossing on the colour factor. This is the reading
 `𝒯_V ⊠ Sp(A₂)_p → C` of the A12 note §0 item 3: colour is a separate Deligne factor, not a
 junction on `V`-strands (which `no_trivalent_vertex_rank_two` excludes).
 
-No global instance is provided. For the intended gauge families over a field it is proved as
-`deligneFactor_intended` (`RankTwoColourJunction.DeligneFactorInstance`). It is claimed only for
+No global instance is provided. For the intended gauge families over an integral domain it is proved
+as `deligneFactor_intended_of_domain` (`RankTwoColourJunction.RankOneSplit`). It is claimed only for
 the intended gauge families. For empty families it fails over any commutative ring with `2 ≠ 0`:
 `not_deligneFactor_empty` (`RankTwoColourJunction.DeligneFactorDegenerate`) exhibits a twisted flip
 that is invertible and braided but not a scalar times a product crossing.

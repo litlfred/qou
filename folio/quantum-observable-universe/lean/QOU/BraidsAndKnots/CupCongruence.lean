@@ -18,7 +18,7 @@ ranks, are in `CupChangeOfGenerators`.
 namespace QOU.BraidsAndKnots.CupCongruence
 
 open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond QOU.GrobnerShirshov
-  QOU.GrobnerShirshov.Quadratic QOU.GrobnerShirshov.HomogeneousGrading
+  QOU.GrobnerShirshov.Quadratic MathlibExt.GrobnerShirshov.HomogeneousGrading
   QOU.BraidsAndKnots.CupAlgebraHilbertInstance Finset
 
 variable {n : ℕ} {R : Type*} [CommRing R]
@@ -54,7 +54,7 @@ theorem coef_compl (B : LinearMap.BilinForm R (Fin n → R)) (f g : Module.End R
     coef (B.compl₁₂ f g) a b = ∑ p : Fin n × Fin n, f (e a) p.1 * g (e b) p.2 * coef B p.1 p.2 := by
   simp only [coef, LinearMap.compl₁₂_apply]
   conv_lhs => rw [vec_eq_sum (f (e a)), vec_eq_sum (g (e b))]
-  simp only [map_sum, map_smul, LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smul_apply,
+  simp only [map_sum, map_smul, LinearMap.sum_apply, Finset.sum_apply, LinearMap.smul_apply,
     smul_eq_mul, Fintype.sum_prod_type, Finset.mul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
@@ -66,7 +66,7 @@ noncomputable def gen (P : Module.End R (Fin n → R)) (i : Fin n) : MA (Fin n) 
 
 /-- **The change of generators** `x_i ↦ Σ_j (P e_j)_i x_j`, as an algebra map of the free algebra. -/
 noncomputable def subst (P : Module.End R (Fin n → R)) : MA (Fin n) R →ₐ[R] MA (Fin n) R :=
-  MonoidAlgebra.lift R (FreeMonoid (Fin n)) (MA (Fin n) R) (FreeMonoid.lift (gen P))
+  MonoidAlgebra.lift R (MA (Fin n) R) (FreeMonoid (Fin n)) (FreeMonoid.lift (gen P))
 
 theorem subst_ofW (P : Module.End R (Fin n → R)) (w : List (Fin n)) :
     subst P (ofW w) = (w.map (gen P)).prod := by
@@ -164,7 +164,7 @@ theorem subst_degW (P : Module.End R (Fin n → R)) (d : ℕ) :
 
 theorem subst_comp (P Q : Module.End R (Fin n → R)) :
     (subst Q).comp (subst P) = subst (P * Q) := by
-  refine MonoidAlgebra.algHom_ext' (FreeMonoid.hom_eq fun i => ?_)
+  refine MonoidAlgebra.algHom_ext' (FreeMonoid.hom_eq fun i => ?_) (Subsingleton.elim _ _)
   change subst Q (subst P (ofW [i])) = subst (P * Q) (ofW [i])
   rw [subst_gen, subst_gen, gen, map_sum, gen]
   simp only [map_smul, subst_gen, gen, Finset.smul_sum, smul_smul, Module.End.mul_apply]
@@ -176,7 +176,7 @@ theorem subst_comp (P Q : Module.End R (Fin n → R)) :
   rw [Pi.smul_apply, smul_eq_mul, mul_comm]
 
 theorem subst_one : subst (1 : Module.End R (Fin n → R)) = AlgHom.id R _ := by
-  refine MonoidAlgebra.algHom_ext' (FreeMonoid.hom_eq fun i => ?_)
+  refine MonoidAlgebra.algHom_ext' (FreeMonoid.hom_eq fun i => ?_) (Subsingleton.elim _ _)
   change subst 1 (ofW [i]) = ofW [i]
   rw [subst_gen, gen]
   simp [Pi.single_apply]

@@ -1,0 +1,49 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/oq-su2-cosemisimple-averaging",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/oq-su2-cosemisimple-averaging"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "af0cfc128c40",
+          "ts": "6485a378d923",
+          "lean": "174a4d3fb61b",
+          "lean_statement": "a77379eb1b99"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "073ea6a537045246cf2b868df50cb844759ba6cd",
+        "evidence": "Statement matches exists_tpowSum_summand: IsCorep (Delta, epsilon), IsCoMap = (TC = DT) entrywise, h K-linear with h 1 = 1 and leftInvOp = (id (x) h)Delta = h(.)1, I,P comodule maps into tpowSum with P o I = id; idempotence = idem_of_retract. Proof follows Lean: antipodeOp/antipodeQuad, sL_coprod/sR_coprod, IsCorep.antipode_mul/mul_antipode/coprod_antipode (uniqueness of inverses), coprod_avgArr, avg_isCoMap, avg_comp, avg_id, mem_span_words, proj0_avgArr. Context: Haar instance correctly attributed to haarState_biinvariant / exists_tpowSum_summand_haar with hypothesis p^n-1 units; rem:haar-integral-hypotheses resolves (quantum-universes/haar-integral-hypotheses.ts).",
+        "notes": "Non-blocking: Sweedler 1969 §14 (integrals; cosemisimple iff integral with T(1)!=0) supports the dual Maschke claim; Larson-Sweedler 1969 covers the finite-dimensional case only, which is fine as a joint citation."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "af0cfc128c40",
+          "ts": "6485a378d923",
+          "lean": "174a4d3fb61b",
+          "lean_statement": "a77379eb1b99"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "073ea6a537045246cf2b868df50cb844759ba6cd",
+        "evidence": "Checked: S values (delta,-p^-1 beta,-p gamma,alpha) give S(u)u=1 entrywise from det relations and beta delta=p delta beta, alpha gamma=p gamma alpha; Delta S(C_lb)=sum_j S(C_jb)(x)S(C_lj); Delta X_ab = sum D_ai S(C_jb)(x)X_ij; right-multiplying by C gives D avg = avg C; F S(C')=S(C)F; P0 avg(I0) integrand reassembles sum_l C_al S(C_lb)=delta_ab; P I = avg(P0 I) = avg(id) = id; spanning includes 1 as empty word.",
+        "notes": "Non-blocking clarity: in 'w_t runs over finitely many tensor-power entries (u^{(x)N_t})_{v_t w_t}' the symbol w_t is both the entry and its column index; rename e.g. 'C_ij = sum_t c_ij(t) u_t with u_t = (u^{(x)N_t})_{v_t w_t}' and 'turns (u^{(x)N_t})_{v_t w_t} back into u_t'."
+      }
+    ]
+  }
+}

@@ -28,7 +28,7 @@
   "defines": [
     "confinement-category"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.ConfinementCategory",
+  "leanRef": "qou:QOU.BraidKnot.ConfinementCategory",
   "text": "confinement-category.md",
   "leanSource": "confinement-category.lean",
   "provenance": "authored"

@@ -1,4 +1,5 @@
 {
+ "scriptFile": "composite_beta_error_split_probe.py",
  "description": "Composite beta-minus Q error split (diagnostic only; prereg PREREGISTRATION.md)",
  "q0Anchor": "proton",
  "data": {

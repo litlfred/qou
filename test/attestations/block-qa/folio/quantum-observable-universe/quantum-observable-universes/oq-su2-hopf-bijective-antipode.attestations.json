@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/oq-su2-hopf-bijective-antipode",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/oq-su2-hopf-bijective-antipode"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "23e3b51a1609",
+          "ts": "56d7c40471a1",
+          "lean": "5440eb871b38",
+          "lean_statement": "6ec8ad41db31"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "073ea6a537045246cf2b868df50cb844759ba6cd",
+        "evidence": "Independent review agent (2026-12-26) checked statement and narrative proof against QOU.AlgebraicSubstrate.OqSU2 bundle in CompactQuantumMetrics/OqSU2StructureStatements.lean and the source modules; generator computations checked by hand against OqSU2Rel. Review fixes applied: statement trimmed to what the bundle proves, determinant-relation sentence corrected, citation to woronowicz1987-twisted-su2."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "23e3b51a1609",
+          "ts": "56d7c40471a1",
+          "lean": "5440eb871b38",
+          "lean_statement": "6ec8ad41db31"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "073ea6a537045246cf2b868df50cb844759ba6cd",
+        "evidence": "Independent review agent (2026-12-26) checked statement and narrative proof against QOU.AlgebraicSubstrate.OqSU2 bundle in CompactQuantumMetrics/OqSU2StructureStatements.lean and the source modules; generator computations checked by hand against OqSU2Rel. Review fixes applied: statement trimmed to what the bundle proves, determinant-relation sentence corrected, citation to woronowicz1987-twisted-su2."
+      }
+    ]
+  }
+}

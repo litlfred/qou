@@ -11,6 +11,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import MathlibExt.CombinatorialMapEuler
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Cellular Hodge Decomposition, Exact Rational Half-Turn Gauss–Bonnet, and `ℚ[i]` Dolbeault Split
@@ -489,7 +490,8 @@ instance : Field GaussianRat where
     ext
     · change z.re * (z.re / normSq z) - z.im * (-z.im / normSq z) = 1
       unfold normSq at hn ⊢
-      field_simp [hn]; ring
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination (1) * (mul_inv_cancel₀ hn)
     · change z.re * (-z.im / normSq z) + z.im * (z.re / normSq z) = 0
       ring
   inv_zero := by change (⟨0 / (0 ^ 2 + 0 ^ 2), -0 / (0 ^ 2 + 0 ^ 2)⟩ : GaussianRat) = ⟨0, 0⟩; ext <;> norm_num

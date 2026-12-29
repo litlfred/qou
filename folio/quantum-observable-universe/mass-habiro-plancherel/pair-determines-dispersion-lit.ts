@@ -15,6 +15,7 @@ export default remark({
     "prop:q-tetrahedron-algebra-leonard-hinge-bridge",
     "def:vertex-operator",
     "prop:vertex-operator-tower-graph",
+    "thm:torus-knot-coloured-jones",
   ],
   cites: [
     "koornwinder1984jacobi",

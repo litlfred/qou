@@ -1,5 +1,6 @@
 {
   "computation": "formal-bridge-a-three-strand-conj",
+  "scriptFile": "computations/probes/formal_bridge_a_three_strand_conj_probe.py",
   "engine": "sympy 1.14.0",
   "exact": true,
   "measured_values_used": false,
@@ -126,5 +127,11 @@
       "(0, 1, 1)",
       "-1/24"
     ]
-  ]
+  ],
+  "scriptFile": "formal_bridge_a_three_strand_conj_probe.py",
+  "scriptHash": "9ba1919a8f6d",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+  "commitSha": "cd9ef64ab997c0a5235625975564f05ecbac4e67",
+  "computedAt": "2026-12-27T14:30:59.719225+00:00",
+  "durationMs": 0
 }

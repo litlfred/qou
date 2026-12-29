@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-knot-holonomy-amphichiral-route-fails",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:knot-holonomy-amphichiral-route-fails",
+  "kind": "remark",
+  "title": "Amphichirality does not make a knot holonomy self-conjugate",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-knot-holonomy-self-dual-routes"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-knot-holonomy-self-dual-routes",
+  "cites": [
+    "references/riley1972"
+  ],
+  "tags": [
+    "eightfold-way",
+    "holonomy",
+    "amphichiral",
+    "figure-eight"
+  ],
+  "text": "knot-holonomy-amphichiral-route-fails.md",
+  "provenance": "authored"
+}

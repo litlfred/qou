@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-component-chirality-gluing"
   ],
+  "leanRef": "qou:QOU.Core.ComponentChirality.component_chirality_gluing",
   "text": "component-chirality-gluing-proof.md",
   "provenance": "authored"
 }

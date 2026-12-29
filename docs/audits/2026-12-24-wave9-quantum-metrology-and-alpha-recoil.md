@@ -23,7 +23,7 @@ QOU provides a sharp zero-parameter discriminator across all four independent de
 | **LKB Paris $^{87}\mathrm{Rb}$ recoil** (Morel et al. 2020, Nature 588, 61) | `137.035999206(11)` | **`-2.937 σ`** | `-0.2357 ppb` |
 | **UC Berkeley $^{133}\mathrm{Cs}$ recoil** (Parker et al. 2018, Science 360, 191) | `137.035999046(27)` | **`+4.729 σ`** | `+0.9318 ppb` |
 
-- Lean proves exact bracket localization (`alpha_tension_bracket_localization`), exact $\Delta\chi^2 = z_{\mathrm{Cs}}^2 - z_{\mathrm{Rb}}^2 > 0$ statistical preference (`alpha_recoil_chi2_preference_criterion`: **$\Delta\chi^2 = +13.74$** favoring `Rb-2020` over `Cs-2018`, cleanly excluding `Cs-2018` at **`4.73 σ`**), and exact factor-of-2 quadratic recoil sensitivity (`recoil_quadratic_sensitivity_doubling`: `+0.932 ppb` in $1/\alpha$ implies `-1.864 ppb` in $h/m_{\mathrm{Cs}}$).
+- Lean proves exact bracket localization (`alpha_tension_bracket_localization`), exact $\Delta\chi^2 = z_{\mathrm{Cs}}^2 - z_{\mathrm{Rb}}^2 > 0$ statistical preference (`alpha_recoil_chi2_preference_criterion`: **$\Delta\chi^2 = +13.74$** favoring `Rb-2020` over `Cs-2018`, disfavouring `Cs-2018` at **`4.73 σ`** on the Form C two-loop slot only; see the 2026-12-26 scope note below), and exact factor-of-2 quadratic recoil sensitivity (`recoil_quadratic_sensitivity_doubling`: `+0.932 ppb` in $1/\alpha$ implies `-1.864 ppb` in $h/m_{\mathrm{Cs}}$).
 
 ---
 
@@ -67,3 +67,13 @@ Lean proves every cleared-denominator ladder identity (`a_0 : \bar\lambda_C : r_
 5. **Fan, Myers, Sukra & Gabrielse (Northwestern $a_e$, 2023):** Phys. Rev. Lett. **130** (2023) 071801.
 6. **Mohr, Newell, Taylor & Tiesinga (CODATA 2022, 2024):** Rev. Mod. Phys. (2024) (`arXiv:2409.03787`).
 7. **PDG (2024):** S. Navas et al., Phys. Rev. D **110** (2024) 030001.
+
+## Scope note (2026-12-26, owner tap "All four now")
+
+The Cs-2018 preference above holds **only for the Form C two-loop slot**, which is itself
+Conditional (bean `qou-l4t2`). With the other slots on record the same comparison favours Cs over
+Rb: Δχ² = −42.65 (slot 0, Form B), −60.84 (B1 planar Chern–Simons), −36.98 (B2 Zagier L3).
+The four slots span 0.42 ppb in 1/α (2.8 σ_exp), so the model cannot arbitrate between the recoil
+experiments until the slot is proved. Measurement and preregistration:
+[`2026-12-26-alpha-arm-spread-vs-recoil.md`](2026-12-26-alpha-arm-spread-vs-recoil.md).
+

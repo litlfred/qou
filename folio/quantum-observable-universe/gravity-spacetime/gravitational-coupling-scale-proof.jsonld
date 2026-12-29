@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-gravitational-coupling-scale",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:gravitational-coupling-scale",
+  "kind": "proof",
+  "title": "Proof that the gravitational coupling is a scale in contact dimension $3$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gravitational-coupling-scale"
+  ],
+  "text": "gravitational-coupling-scale-proof.md",
+  "provenance": "authored"
+}

@@ -1,5 +1,7 @@
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Tactic.NormNum
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Tactic.Linarith
@@ -46,7 +48,14 @@ What is proved here, over an ordered commutative ring and with no measured value
   `[11/10, 9/8]`, `D` lies in the magic-number window `(0.02014, 0.02556)`, by
   `NilssonThomasChamberAndIsotropicTotality.thomas_l2_wide_farey_window`.
 
-The class `DeformedLevelPairingShell` (no instance) states what the arm assumes and nothing more.
+* **Named pairing premises** (`LNPairingPremises`, `gap_unique`, `strength_unique`): the
+  conjecture is Conditional on premise W (the ±10-doublet Lipkin–Nogami window `lnWindow`),
+  premise G (the strength renormalised in that window) and premise Δ (the gap `3w/√A`), cleared
+  of roots and fractions; given them, the gap and the strength are determined, and the integer
+  model `premisesModel` shows the premises consistent.
+
+The class `DeformedLevelPairingShell` (no instance) states what the arm assumes and nothing more;
+`DeformedLevelPairingShellOnPremises` (no instance) adds the three named premises.
 The levels, shell energies, pairing corrections, liquid-drop energies and `ħω` are parameters: an
 instance is a claim about them, not a choice of them. Their numerical evaluation (floating-point
 diagonalisation, certified to `< 1 keV` against `N_max = 25`) is a Reading in the producer.
@@ -241,6 +250,135 @@ theorem trivialModel :
   oddN_mean := fun _ _ _ => by ring
   binding_eq := fun Z N => by
     simp [shellPair, gridEnergy]
+
+/-! ## 5. The three named pairing premises (Conditional form)
+
+The pairing correction on the deformed levels is Lipkin–Nogami's. Its inputs are not derived in
+the corpus; the conjecture is stated conditional on three of them, each named here.
+
+* **Premise W (window).** The Lipkin–Nogami sums run over `lnWindow = 10` doublets on each side
+  of the Fermi level. Stages 21–24 of the producer found no window limit (the drift does not
+  vanish as the window grows), so the window is a named constant, not a derived one.
+* **Premise G (window-renormalised strength).** The pairing strength `G` of a nucleus is fixed
+  by the gap `Δ̄` and the mean level spacing `d̃` inside that window:
+  `1/G = Σ_{k < lnWindow} 1/√(((k+½)·d̃)² + Δ̄²)`. Cleared of fractions and roots, with
+  `r k > 0` and `4·(r k)² = ((2k+1)·d̃)² + 4·Δ̄²`, it reads `G · Σ_k Π_{j ≠ k} r j = Π_j r j`.
+* **Premise Δ (gap).** The gap is `Δ̄ = 3·w/√A` (`w = w_tet`), the bulk odd–even reading of the
+  pairing; cleared, `Δ̄ ≥ 0` and `A·Δ̄² = 9·w²`. After the ruling that bonds are net it is not
+  derivable from the bond energies.
+
+Given the three premises, `G` and `Δ̄` are functions of `(A, w, d̃)` alone
+(`gap_unique`, `strength_unique`): nothing else is chosen. -/
+
+/-- Premise W: the Lipkin–Nogami window, in doublets on each side of the Fermi level. -/
+def lnWindow : ℕ := 10
+
+section Premises
+
+variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
+
+/-- The three named premises for one nucleus of mass number `A`: the window `mw` (premise W is
+`mw = lnWindow`), the window-renormalised strength `G` with the cleared roots `r k` (premise G),
+and the gap `gap` (premise Δ), with `w = w_tet` and mean spacing `dt`. -/
+class LNPairingPremises (F : Type*) [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
+    (mw : ℕ) (w : F) (A : ℕ) (gap dt G : F) (r : ℕ → F) : Prop where
+  /-- Premise Δ, sign: the gap is non-negative. -/
+  gap_nonneg : 0 ≤ gap
+  /-- Premise Δ: `gap = 3w/√A`, cleared. -/
+  gap_sq : (A : F) * gap ^ 2 = 9 * w ^ 2
+  /-- Premise G, roots: `r k = √(((k+½)·dt)² + gap²)`, cleared. -/
+  root_pos : ∀ k, k < mw → 0 < r k
+  root_sq : ∀ k, k < mw → 4 * r k ^ 2 = ((2 * k + 1 : F) * dt) ^ 2 + 4 * gap ^ 2
+  /-- Premise G: `1/G = Σ_k 1/r k` over the window, cleared of fractions. -/
+  strength_eq : G * ∑ k ∈ Finset.range mw, ∏ j ∈ (Finset.range mw).erase k, r j
+    = ∏ j ∈ Finset.range mw, r j
+
+/-- Cancel a positive factor in an ordered ring. -/
+theorem cancel_pos {a b s : F} (hs : 0 < s) (h : a * s = b * s) : a = b := by
+  rcases lt_trichotomy a b with hab | hab | hab
+  · have := mul_lt_mul_of_pos_right hab hs; exact absurd h (ne_of_lt this)
+  · exact hab
+  · have := mul_lt_mul_of_pos_right hab hs; exact absurd h (ne_of_gt this)
+
+/-- Two non-negative elements with equal squares are equal. -/
+theorem eq_of_sq_eq_nonneg {x y : F} (hx : 0 ≤ x) (hy : 0 ≤ y) (h : x ^ 2 = y ^ 2) : x = y := by
+  rcases lt_trichotomy x y with hxy | hxy | hxy
+  · have : x ^ 2 < y ^ 2 := by nlinarith
+    exact absurd h (ne_of_lt this)
+  · exact hxy
+  · have : y ^ 2 < x ^ 2 := by nlinarith
+    exact absurd h (ne_of_gt this)
+
+/-- Premise Δ fixes the gap from `A > 0` and `w`. -/
+theorem gap_unique {mw : ℕ} {w : F} {A : ℕ} {gap gap' dt dt' G G' : F} {r r' : ℕ → F}
+    (hA : 0 < A) (h : LNPairingPremises F mw w A gap dt G r)
+    (h' : LNPairingPremises F mw w A gap' dt' G' r') : gap = gap' := by
+  have hA' : (0 : F) < A := by exact_mod_cast hA
+  have hsq : gap ^ 2 * A = gap' ^ 2 * A := by
+    linear_combination h.gap_sq - h'.gap_sq
+  exact eq_of_sq_eq_nonneg h.gap_nonneg h'.gap_nonneg (cancel_pos hA' hsq)
+
+/-- The roots of premise G are fixed by the gap and the spacing. -/
+theorem root_unique {mw : ℕ} {w w' : F} {A A' : ℕ} {gap dt G G' : F} {r r' : ℕ → F}
+    (h : LNPairingPremises F mw w A gap dt G r) (h' : LNPairingPremises F mw w' A' gap dt G' r')
+    {k : ℕ} (hk : k < mw) : r k = r' k := by
+  have e : r k ^ 2 * 4 = r' k ^ 2 * 4 := by
+    linear_combination h.root_sq k hk - h'.root_sq k hk
+  exact eq_of_sq_eq_nonneg (h.root_pos k hk).le (h'.root_pos k hk).le
+    (cancel_pos (by norm_num) e)
+
+/-- Premise G fixes the strength from the window, the gap and the spacing: `G = f(Δ̄, d̃, mw)`. -/
+theorem strength_unique {mw : ℕ} {w w' : F} {A A' : ℕ} {gap dt G G' : F} {r r' : ℕ → F}
+    (h : LNPairingPremises F mw w A gap dt G r) (h' : LNPairingPremises F mw w' A' gap dt G' r')
+    (hmw : 0 < mw) : G = G' := by
+  have hr : ∀ k ∈ Finset.range mw, r k = r' k := fun k hk =>
+    root_unique h h' (Finset.mem_range.mp hk)
+  have hS : ∑ k ∈ Finset.range mw, ∏ j ∈ (Finset.range mw).erase k, r j
+      = ∑ k ∈ Finset.range mw, ∏ j ∈ (Finset.range mw).erase k, r' j :=
+    Finset.sum_congr rfl fun k _ => Finset.prod_congr rfl fun j hj =>
+      hr j (Finset.mem_of_mem_erase hj)
+  have hP : ∏ j ∈ Finset.range mw, r j = ∏ j ∈ Finset.range mw, r' j :=
+    Finset.prod_congr rfl hr
+  have hpos : 0 < ∑ k ∈ Finset.range mw, ∏ j ∈ (Finset.range mw).erase k, r j := by
+    apply Finset.sum_pos
+    · intro k _
+      exact Finset.prod_pos fun j hj =>
+        h.root_pos j (Finset.mem_range.mp (Finset.mem_of_mem_erase hj))
+    · exact ⟨0, Finset.mem_range.mpr hmw⟩
+  have e2 : G' * ∑ k ∈ Finset.range mw, ∏ j ∈ (Finset.range mw).erase k, r j
+      = ∏ j ∈ Finset.range mw, r j := by
+    rw [hS, hP]; exact h'.strength_eq
+  exact cancel_pos hpos (h.strength_eq.trans e2.symm)
+
+end Premises
+
+/-- **Conjecture, Conditional on premises W, G and Δ (no instance).** The shell-and-pairing
+binding of `DeformedLevelPairingShell` holds with pairing corrections whose Lipkin–Nogami inputs
+satisfy the three named premises for every nucleus: the window `lnWindow`, the
+window-renormalised strength `G A`, and the gap `gap A = 3w/√A`. -/
+class DeformedLevelPairingShellOnPremises (F G : Type*) [CommRing F] [LinearOrder F]
+    [IsStrictOrderedRing F] (grid : Finset G) (sph : G)
+    (shZ shN : G → ℕ → F) (pZ pN : G → ℕ → ℕ → F) (eLD : ℕ → ℕ → G → F) (hw : ℕ → F)
+    (coreBinding binding : ℕ → ℕ → F) (w : F) (gap dt str : ℕ → F) (r : ℕ → ℕ → F) : Prop
+    extends DeformedLevelPairingShell F G grid sph shZ shN pZ pN eLD hw coreBinding binding where
+  premises : ∀ A : ℕ, LNPairingPremises F lnWindow w A (gap A) (dt A) (str A) (r A)
+
+/-- Non-vacuity of the premises over `ℤ`: `A = 9`, `w = 10`, `Δ̄ = 10`, `d̃ = 0`, every root
+`10`, and `G = 1` (ten equal roots `10` give `1/G = 10 · 1/10`). -/
+theorem premisesModel :
+    LNPairingPremises ℤ lnWindow 10 9 10 0 1 (fun _ => 10) where
+  gap_nonneg := by norm_num
+  gap_sq := by norm_num
+  root_pos := fun _ _ => by norm_num
+  root_sq := fun _ _ => by ring
+  strength_eq := by
+    have hc : ∀ x ∈ Finset.range 10, (∏ j ∈ (Finset.range 10).erase x, (10 : ℤ))
+        = 10 ^ 9 := fun x hx => by
+      rw [Finset.prod_const, Finset.card_erase_of_mem hx, Finset.card_range]
+    simp only [lnWindow]
+    rw [Finset.sum_congr rfl hc, Finset.sum_const, Finset.card_range, Finset.prod_const,
+      Finset.card_range]
+    norm_num
 
 /-! ## q-sphere spin-orbit doublet splitting (stage 18)
 

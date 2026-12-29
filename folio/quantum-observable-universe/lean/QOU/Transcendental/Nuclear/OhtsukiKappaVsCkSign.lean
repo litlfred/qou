@@ -21,10 +21,10 @@ so `c_k ≠ κ_n` for every pair — no rescaling of the ladder variable `u` can
 them either, because the obstruction is the even-power sign, not a magnitude.
 
 **Why this is not superficial.** The natural "defence" of an identification is a
-reparametrization `u ↦ λ·u` of the ladder variable. `even_rung_positive_ne_neg`
+reparametrization `u ↦ λ·u` of the ladder variable. `OhtsukiKappaSign.even_rung_positive_ne_neg`
 shows a single **even** rung already blocks it: `κ₂·λ² ≥ 0` (κ₂ > 0, λ² ≥ 0) can
 **never** equal `c₃ < 0`, for ANY real λ. So no real rescaling maps the
-all-positive κ-tower onto the negative `c_k` pair (`no_real_rescaling_aligns`).
+all-positive κ-tower onto the negative `c_k` pair (`OhtsukiKappaSign.no_real_rescaling_aligns`).
 This is the Lean root of obstruction (B1)/(B2) of the probe's honest negative.
 
 This is a genuine scope-(a)/(b) exclusion **of the raw identification**, NOT a
@@ -61,21 +61,10 @@ namespace QOU.QBeta.OhtsukiKappaVsCkSign
 open Real
 open QOU.QBeta.OhtsukiKappaSign
 
-/-! ## The sign obstruction (ℝ forms of the generic lemmas) -/
+/-! ## The sign obstruction
 
-theorem even_rung_positive_ne_neg {κ c : ℝ} (hκ : 0 < κ) (hc : c < 0) (lam : ℝ) :
-    κ * lam ^ 2 ≠ c :=
-  OhtsukiKappaSign.even_rung_positive_ne_neg hκ hc lam
-
-end QOU.QBeta.OhtsukiKappaVsCkSign
-
-namespace QOU.QBeta.OhtsukiKappaVsCkSign
-open Real
-open QOU.QBeta.OhtsukiKappaSign
-
-theorem no_real_rescaling_aligns
-    {κ₁' κ₂' c₂ c₃ : ℝ} (hκ₂ : 0 < κ₂') (hc₃ : c₃ < 0) :
-    ¬ ∃ lam : ℝ, κ₁' * lam = c₂ ∧ κ₂' * lam ^ 2 = c₃ :=
-  OhtsukiKappaSign.no_real_rescaling_aligns hκ₂ hc₃
+The ℝ forms of the generic lemmas, `even_rung_positive_ne_neg` and `no_real_rescaling_aligns`, are
+`QOU.QBeta.OhtsukiKappaSign.even_rung_positive_ne_neg` and
+`QOU.QBeta.OhtsukiKappaSign.no_real_rescaling_aligns` (ordered rings, `QOU/Nuclear/OhtsukiKappaSign`). -/
 
 end QOU.QBeta.OhtsukiKappaVsCkSign

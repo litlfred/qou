@@ -7,6 +7,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.LinearCombination
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Unified `N5 + N26 + F15 + F16` Algebraic Bridge: `B-L` Adjoint-45 Clebsch Lock, Chiral Orientation & `H₅(q)` Yukawa / Jucys–Murphy Uniqueness
@@ -482,9 +483,6 @@ section OrderedRingTheorems
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private theorem pos_of_mul_pos_left {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  nlinarith
-
 private theorem sq_pos_of_pos' {a : R} (ha : 0 < a) : 0 < a ^ 2 := by
   nlinarith
 
@@ -514,19 +512,12 @@ private theorem pow_strict_mono_of_gt_one {q : R} (h1 : 1 < q) {m n : ℕ} (hmn 
   rw [hpow]
   nlinarith
 
-private theorem qi_pos_and_lt_one {q qi : R} (hq : q * qi = 1) (h1 : 1 < q) :
-    0 < qi ∧ qi < 1 := by
-  have hq0 : 0 < q := lt_trans zero_lt_one h1
-  have hqi0 : 0 < qi := pos_of_mul_pos_left hq0 (by rw [hq]; exact zero_lt_one)
-  have hqi1 : qi < 1 := by nlinarith
-  exact ⟨hqi0, hqi1⟩
-
 private theorem qi_pow_lt_one {q qi : R} (hq : q * qi = 1) (h1 : 1 < q) {n : ℕ} (hn : 0 < n) :
     0 < qi ^ n ∧ qi ^ n < 1 := by
   have hqn : 1 < q ^ n := pow_gt_one h1 n hn
   have hprod : q ^ n * qi ^ n = 1 := pow_mul_pow_eq_one hq n
   have hqn0 : 0 < q ^ n := lt_trans zero_lt_one hqn
-  have hqin0 : 0 < qi ^ n := pos_of_mul_pos_left hqn0 (by rw [hprod]; exact zero_lt_one)
+  have hqin0 : 0 < qi ^ n := pos_of_mul_pos_right (by rw [hprod]; exact zero_lt_one) hqn0.le
   have hqin1 : qi ^ n < 1 := by nlinarith
   exact ⟨hqin0, hqin1⟩
 
@@ -541,7 +532,7 @@ private theorem qi_pow_strict_anti_of_gt_one {q qi : R} (hq : q * qi = 1) (h1 : 
     | zero => simp
     | succ k => exact lt_trans zero_lt_one (pow_gt_one h1 (k + 1) (Nat.succ_pos k))
   have hqn0 : 0 < q ^ n := lt_trans hqm0 hqn_gt
-  have hqin0 : 0 < qi ^ n := pos_of_mul_pos_left hqn0 (by rw [hn]; exact zero_lt_one)
+  have hqin0 : 0 < qi ^ n := pos_of_mul_pos_right (by rw [hn]; exact zero_lt_one) hqn0.le
   nlinarith
 
 /-- Strict positivity and strict monotonicity of `N5` Frohman–Gelca windings `W_FG(n)` for `q > 1`. -/
@@ -574,7 +565,7 @@ theorem bl_four_slot_strict_ordering_and_end_norm_minimality {q qi : R}
   have hw4 : 0 < wFG q qi 4 := (wFG_strict_pos_and_mono hq h1).1 4 (by norm_num)
   have hw2 : 0 < wFG q qi 2 := (wFG_strict_pos_and_mono hq h1).1 2 (by norm_num)
   have hq0 : 0 < q := lt_trans zero_lt_one h1
-  have hqi0 : 0 < qi := (qi_pos_and_lt_one hq h1).1
+  have hqi0 : 0 < qi := (UnitGtOneDichotomy.pos_and_lt_one hq h1).1
   have hq2_pos : 0 < q ^ 2 := sq_pos_of_pos' hq0
   have hqi2_pos : 0 < qi ^ 2 := sq_pos_of_pos' hqi0
   have hprog := bl_four_slot_geometric_fg_progression hq
@@ -618,7 +609,7 @@ theorem f15_higgs_exponent_k4_uniqueness {q qi : R} (hq : q * qi = 1) (h1 : 1 < 
           qInt3 q qi * (q ^ 4 + qi ^ 4) * jmGap q qi 3 ↔
         k = 4) := by
   have hq0 : 0 < q := lt_trans zero_lt_one h1
-  have hqi0 : 0 < qi := (qi_pos_and_lt_one hq h1).1
+  have hqi0 : 0 < qi := (UnitGtOneDichotomy.pos_and_lt_one hq h1).1
   have hq3_pos : 0 < qInt3 q qi := by unfold qInt3; nlinarith
   have hq3_sq_pos : 0 < qInt3 q qi ^ 2 := sq_pos_of_pos' hq3_pos
   have hq2_pos : 0 < q ^ 2 := sq_pos_of_pos' hq0
@@ -688,7 +679,7 @@ theorem f15_even_pure_braid_premise_b_strict_obstruction {q qi : R} (hq : q * qi
       (0 < yukawaRec q qi (2 * k + 1) ∧
         0 < yukawaRec q qi (2 * k + 1) * yukawaRec qi q (2 * k + 1)) := by
   have hq0 : 0 < q := lt_trans zero_lt_one h1
-  have hqi0 : 0 < qi := (qi_pos_and_lt_one hq h1).1
+  have hqi0 : 0 < qi := (UnitGtOneDichotomy.pos_and_lt_one hq h1).1
   have hq2_pos : 0 < qInt2 q qi := by unfold qInt2; linarith
   have hq3_pos : 0 < qInt3 q qi := by unfold qInt3; nlinarith
   have hcl := yukawaRec_closed_form_all_nat hq k
@@ -698,7 +689,7 @@ theorem f15_even_pure_braid_premise_b_strict_obstruction {q qi : R} (hq : q * qi
     have hw_pos : 0 < wFG q qi (2 * k) := (wFG_strict_pos_and_mono hq h1).1 (2 * k) (by omega)
     have hprod_pos : 0 < qInt2 q qi * yukawaRec q qi (2 * k) := by
       rw [hcl.1]; exact mul_pos hq3_pos hw_pos
-    have hA_pos : 0 < yukawaRec q qi (2 * k) := pos_of_mul_pos_left hq2_pos hprod_pos
+    have hA_pos : 0 < yukawaRec q qi (2 * k) := pos_of_mul_pos_right hprod_pos hq2_pos.le
     have hsq_pos : 0 < yukawaRec q qi (2 * k) ^ 2 := sq_pos_of_pos' hA_pos
     exact ⟨hA_pos, by rw [hdich.1]; linarith⟩
   · have hqp : 0 < q ^ (2 * k + 1) := lt_trans zero_lt_one (pow_gt_one h1 (2 * k + 1) (by omega))
@@ -706,7 +697,7 @@ theorem f15_even_pure_braid_premise_b_strict_obstruction {q qi : R} (hq : q * qi
     have hsum_pos : 0 < q ^ (2 * k + 1) + qi ^ (2 * k + 1) := by linarith
     have hprod_pos : 0 < qInt2 q qi * yukawaRec q qi (2 * k + 1) := by
       rw [hcl.2]; exact mul_pos hq3_pos hsum_pos
-    have hA_pos : 0 < yukawaRec q qi (2 * k + 1) := pos_of_mul_pos_left hq2_pos hprod_pos
+    have hA_pos : 0 < yukawaRec q qi (2 * k + 1) := pos_of_mul_pos_right hprod_pos hq2_pos.le
     have hsq_pos : 0 < yukawaRec q qi (2 * k + 1) ^ 2 := sq_pos_of_pos' hA_pos
     exact ⟨hA_pos, by rw [hdich.2]; exact hsq_pos⟩
 
@@ -720,10 +711,10 @@ theorem h5_hook_chiral_asymmetry_strict_bounds {q qi : R} (hq : q * qi = 1) (h1 
       0 < z5Hook41 q qi - z5Hook2111 q qi ∧
       2 * (z5Hook41 q qi - z5Hook2111 q qi) < z5Hook5 q - z5Hook11111 qi := by
   have hq0 : 0 < q := lt_trans zero_lt_one h1
-  have hqi0 : 0 < qi := (qi_pos_and_lt_one hq h1).1
+  have hqi0 : 0 < qi := (UnitGtOneDichotomy.pos_and_lt_one hq h1).1
   have hq2_pos : 0 < qInt2 q qi := by unfold qInt2; linarith
   have hw5_pos : 0 < wFG q qi 5 := (wFG_strict_pos_and_mono hq h1).1 5 (by norm_num)
-  have hq_sub : 0 < q - qi := by linarith [(qi_pos_and_lt_one hq h1).2]
+  have hq_sub : 0 < q - qi := by linarith [(UnitGtOneDichotomy.pos_and_lt_one hq h1).2]
   have hsq : 0 < (q - qi) ^ 2 := sq_pos_of_pos' hq_sub
   have hdu := h5_hook_z5_chiral_duality_and_asymmetries hq
   have hgap_eq : qInt4 q qi - 2 * qInt2 q qi = qInt2 q qi * (q - qi) ^ 2 := by
@@ -757,7 +748,7 @@ theorem four_row_chiral_orientation_iff_passivity {q qi : R} (hq : q * qi = 1) (
       (1 < q ↔ blSlot0 q qi ^ 2 < blSlot3 q qi ^ 2) ∧
       (1 < q ↔ 0 < yukawaRec q qi 8) ∧
       (1 < q ↔ z5Hook2111 q qi < z5Hook41 q qi) := by
-  have hqi0 : 0 < qi := pos_of_mul_pos_left hq0 (by rw [hq]; exact zero_lt_one)
+  have hqi0 : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact zero_lt_one) hq0.le
   have h_sym_le : q ≤ 1 → 1 ≤ qi := by
     intro hle
     rcases le_or_gt 1 qi with hge | hlt
@@ -850,7 +841,7 @@ theorem n26_physical_patch_chiral_sign_lock_and_mirror_reversal {q qi : R}
       (borromeanDeltaNP qi q < 0 ∧ wFG qi q 4 < 0 ∧
         yukawaRec qi q 8 < 0 ∧ z5Hook41 qi q < z5Hook2111 qi q) := by
   have hq0 : 0 < q := lt_trans zero_lt_one h1
-  have hqi_b := qi_pos_and_lt_one hq h1
+  have hqi_b := UnitGtOneDichotomy.pos_and_lt_one hq h1
   have hqi0 : 0 < qi := hqi_b.1
   have hqi1 : qi < 1 := hqi_b.2
   -- On 1 < q ≤ 6/5, 0 < q - qi = (q^2 - 1)/q < 11/25 < 1/2, so (q - qi)^4 * [3]_q < (1/16)*(13/4) < 3.

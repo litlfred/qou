@@ -3,7 +3,7 @@ import QOU.Transcendental.BraidsAndKnots.KZFunctorial.MapΦ
 import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral
 import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral.HexagonRearranged
 import QOU.Transcendental.BraidsAndKnots.KZShiftPhi
-import Mathlib.Analysis.Matrix
+import Mathlib.Analysis.Matrix.Normed
 
 /-!
 # The KZ associator intertwines
@@ -117,7 +117,7 @@ theorem Φ_intertwine (A B : Matrix ι ι ℂ) (A' B' : Matrix ι' ι' ℂ) (T :
 /-- **`exp` intertwines.** If `T A = A' T` then `T e^{A} = e^{A'} T`. -/
 theorem exp_intertwine (A : Matrix ι ι ℂ) (A' : Matrix ι' ι' ℂ) (T : Matrix ι' ι ℂ)
     (hT : T * A = A' * T) :
-    T * NormedSpace.exp ℂ A = NormedSpace.exp ℂ A' * T := by
+    T * NormedSpace.exp A = NormedSpace.exp A' * T := by
   have hpow : ∀ n : ℕ, T * A ^ n = A' ^ n * T := by
     intro n
     induction n with
@@ -132,7 +132,7 @@ theorem exp_intertwine (A : Matrix ι ι ℂ) (A' : Matrix ι' ι' ℂ) (T : Mat
       map_smul' := fun r M => Matrix.smul_mul r M T }
   have hL : Continuous Lm := LinearMap.continuous_of_finiteDimensional Lm
   have hR : Continuous Rm := LinearMap.continuous_of_finiteDimensional Rm
-  rw [NormedSpace.exp_eq_tsum, NormedSpace.exp_eq_tsum]
+  rw [NormedSpace.exp_eq_tsum ℂ, NormedSpace.exp_eq_tsum ℂ]
   have e1 : T * (∑' n : ℕ, ((n.factorial : ℂ))⁻¹ • A ^ n) =
       ∑' n : ℕ, T * (((n.factorial : ℂ))⁻¹ • A ^ n) :=
     (NormedSpace.expSeries_summable' (𝕂 := ℂ) A).map_tsum Lm hL

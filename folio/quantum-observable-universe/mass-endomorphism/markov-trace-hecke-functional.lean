@@ -6,6 +6,9 @@ import HeckeTemperleyLieb.KnotFactorFrobeniusPairing
 import HeckeTemperleyLieb.HeckeCarrierEquiv
 import HeckeTemperleyLieb.TauDualBasis
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Markov trace as a linear functional on the Hecke tower, and the connected-sum rule
 
@@ -196,13 +199,13 @@ local notation "MA" => MonoidAlgebra R (FreeMonoid ℕ)
 
 /-- The word trace, extended linearly to the monoid algebra of words. -/
 noncomputable def phiM : MA →ₗ[R] R :=
-  Finsupp.lsum R fun w => G z h (FreeMonoid.toList w) • LinearMap.id
+  (Finsupp.lsum R fun w => G z h (FreeMonoid.toList w) • LinearMap.id).comp
+    (MonoidAlgebra.coeffLinearEquiv R).toLinearMap
 
 theorem phiM_of (w : FreeMonoid ℕ) :
     phiM z h (MonoidAlgebra.of R (FreeMonoid ℕ) w) = G z h (FreeMonoid.toList w) := by
-  rw [phiM, MonoidAlgebra.of_apply]
-  erw [Finsupp.lsum_single]
-  simp
+  simp [phiM, MonoidAlgebra.of_apply, MonoidAlgebra.coeffLinearEquiv_apply,
+    MonoidAlgebra.coeff_single, Finsupp.lsum_single]
 
 /-- Equality in every two-sided word context extends to every two-sided context. -/
 theorem phiM_ctx {a b : MA}
@@ -211,26 +214,26 @@ theorem phiM_ctx {a b : MA}
         = phiM z h (MonoidAlgebra.of R _ u * b * MonoidAlgebra.of R _ v))
     (x y : MA) : phiM z h (x * a * y) = phiM z h (x * b * y) := by
   induction x using MonoidAlgebra.induction_on with
-  | hM u =>
+  | of u =>
     induction y using MonoidAlgebra.induction_on with
-    | hM v => exact H u v
-    | hadd y₁ y₂ h₁ h₂ => rw [mul_add, mul_add, map_add, map_add, h₁, h₂]
-    | hsmul r y hy => rw [mul_smul_comm, mul_smul_comm, map_smul, map_smul, hy]
-  | hadd x₁ x₂ h₁ h₂ => rw [add_mul, add_mul, add_mul, add_mul, map_add, map_add, h₁, h₂]
-  | hsmul r x hx => rw [smul_mul_assoc, smul_mul_assoc, smul_mul_assoc, smul_mul_assoc,
+    | of v => exact H u v
+    | add y₁ y₂ h₁ h₂ => rw [mul_add, mul_add, map_add, map_add, h₁, h₂]
+    | smul r y hy => rw [mul_smul_comm, mul_smul_comm, map_smul, map_smul, hy]
+  | add x₁ x₂ h₁ h₂ => rw [add_mul, add_mul, add_mul, add_mul, map_add, map_add, h₁, h₂]
+  | smul r x hx => rw [smul_mul_assoc, smul_mul_assoc, smul_mul_assoc, smul_mul_assoc,
       map_smul, map_smul, hx]
 
 theorem phiM_cyclic (x y : MA) : phiM z h (x * y) = phiM z h (y * x) := by
   induction x using MonoidAlgebra.induction_on with
-  | hM u =>
+  | of u =>
     induction y using MonoidAlgebra.induction_on with
-    | hM v =>
+    | of v =>
       rw [← map_mul, ← map_mul, phiM_of, phiM_of, FreeMonoid.toList_mul, FreeMonoid.toList_mul,
         G_cyclic]
-    | hadd y₁ y₂ h₁ h₂ => rw [mul_add, add_mul, map_add, map_add, h₁, h₂]
-    | hsmul r y hy => rw [mul_smul_comm, smul_mul_assoc, map_smul, map_smul, hy]
-  | hadd x₁ x₂ h₁ h₂ => rw [add_mul, mul_add, map_add, map_add, h₁, h₂]
-  | hsmul r x hx => rw [smul_mul_assoc, mul_smul_comm, map_smul, map_smul, hx]
+    | add y₁ y₂ h₁ h₂ => rw [mul_add, add_mul, map_add, map_add, h₁, h₂]
+    | smul r y hy => rw [mul_smul_comm, smul_mul_assoc, map_smul, map_smul, hy]
+  | add x₁ x₂ h₁ h₂ => rw [add_mul, mul_add, map_add, map_add, h₁, h₂]
+  | smul r x hx => rw [smul_mul_assoc, mul_smul_comm, map_smul, map_smul, hx]
 
 /-- The equivalence of the free algebra with the monoid algebra of words. -/
 noncomputable abbrev eqv : FreeAlgebra R ℕ ≃ₐ[R] MA := FreeAlgebra.equivMonoidAlgebraFreeMonoid
@@ -2426,27 +2429,27 @@ noncomputable def shiftC (hqi : q * qi = 1) {m n : ℕ} (k : ℕ) (hkn : m + k �
 theorem inclC_σ (hqi : q * qi = 1) {m n : ℕ} (hmn : m ≤ n) (i : Fin m) :
     inclC hqi hmn (QOU.SchurWeyl.Hecke.σ R q qi m i)
       = QOU.SchurWeyl.Hecke.σ R q qi n (Fin.castLE hmn i) := by
-  simp only [inclC, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, toIwahoriQ_σ,
+  simp only [inclC, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, AlgEquiv.coe_algHom, toIwahoriQ_σ,
     map_smul, heckeIncl_σ, toIwahoriQ_symm_σ, smul_smul, show qi * q = 1 by linear_combination hqi,
     one_smul]
 
 theorem shiftC_σ (hqi : q * qi = 1) {m n : ℕ} (k : ℕ) (hkn : m + k ≤ n) (i : Fin m) :
     shiftC hqi k hkn (QOU.SchurWeyl.Hecke.σ R q qi m i)
       = QOU.SchurWeyl.Hecke.σ R q qi n ⟨(i : ℕ) + k, by omega⟩ := by
-  simp only [shiftC, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, toIwahoriQ_σ,
+  simp only [shiftC, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, AlgEquiv.coe_algHom, toIwahoriQ_σ,
     map_smul, heckeShift_σ, toIwahoriQ_symm_σ, smul_smul,
     show qi * q = 1 by linear_combination hqi, one_smul]
 
 theorem toTowerC_inclC (hqi : q * qi = 1) {m n : ℕ} (hmn : m ≤ n)
     (x : QOU.SchurWeyl.Hecke R q qi m) :
     toTowerC hqi n (inclC hqi hmn x) = toTowerC hqi m x := by
-  simp only [toTowerC_apply, inclC, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe,
+  simp only [toTowerC_apply, inclC, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, AlgEquiv.coe_algHom,
     AlgEquiv.apply_symm_apply, toTower_heckeIncl_apply]
 
 theorem toTowerC_shiftC (hqi : q * qi = 1) {m n : ℕ} (k : ℕ) (hkn : m + k ≤ n)
     (x : QOU.SchurWeyl.Hecke R q qi m) :
     toTowerC hqi n (shiftC hqi k hkn x) = shift (q - qi) k (toTowerC hqi m x) := by
-  simp only [toTowerC_apply, shiftC, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe,
+  simp only [toTowerC_apply, shiftC, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, AlgEquiv.coe_algHom,
     AlgEquiv.apply_symm_apply, toTower_heckeShift_apply]
 
 /-- **The Markov trace on C**: the tower trace after `toTowerC`. -/
@@ -2563,7 +2566,7 @@ variable (E : QOU.SchurWeyl.Hecke K q qi n ≃ₐ[K] ∀ i, Matrix (J i) (J i) K
 
 theorem isUnit_traceWeight_tauC (hqi : q * qi = 1) (i : ι) :
     IsUnit (_root_.MathlibExt.traceWeight E (tauC hqi n) a i) := by
-  have hq : IsUnit q := isUnit_of_mul_eq_one _ _ hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := _) _ hqi
   have h := QOU.Hecke.TwBasis.isUnit_traceWeight_tau (hq.mul hq) ((toIwahoriQ hqi n).symm.trans E) a i
   simpa [_root_.MathlibExt.traceWeight, tauC_apply] using h
 
@@ -2646,7 +2649,7 @@ theorem existsUnique_central_tauC (hqi : q * qi = 1) (t : QOU.SchurWeyl.Hecke K 
     ∃ κ : QOU.SchurWeyl.Hecke K q qi n, (∀ y, κ * y = y * κ) ∧
       (∀ x, t x = tauC hqi n (x * κ)) ∧ ∀ κ', (∀ x, t x = tauC hqi n (x * κ')) → κ' = κ := by
   let e := toIwahoriQ hqi n
-  have hq : IsUnit q := isUnit_of_mul_eq_one _ _ hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := _) _ hqi
   obtain ⟨κ, h1, h2, h3⟩ := existsUnique_central_tau (hq.mul hq)
     (t.comp e.symm.toLinearEquiv.toLinearMap) (fun x y => by simp [ht (e.symm x)])
   refine ⟨e.symm κ, fun y => e.injective ?_, fun x => ?_, fun κ' h' => e.injective ?_⟩

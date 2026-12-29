@@ -7,6 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Wave-9 Master F-Table Remaining-Frontier Closure & Cross-Row Structural Certificate
@@ -53,16 +54,14 @@ F18[d≤4], F19, F21`).
    for `q > 1, n ≥ 1`, proves injectivity of `64π² c₂(Δ) = [2]_q Δ`, and certifies the sextic
    stability window `Δ < 8π h²`.
 6. **`f20_mec_narrowing_and_nuclear_collective_bridge` (`F20` ↔ `#18931`, `#18947`, `#18975`, `#18985`, `#18993`):**
-   Proves exact unit-free Cloudy Bag conversion `μ₀^rel δG_MEC = 2 δμ_π^(2)`, strict bracket
-   narrowing (`14132/12378 < 11704/3565`, `2.88×` narrower) and strict CODATA `0.132863`
-   enclosure, exact deuteron isoscalar protection `(μ_p + δ) + (μ_n - δ) = μ_p + μ_n`, and the
+   Proves exact unit-free Cloudy Bag conversion `μ₀^rel δG_MEC = 2 δμ_π^(2)`, exact deuteron isoscalar protection `(μ_p + δ) + (μ_n - δ) = μ_p + μ_n`, and the
    exact Migdal / Roca-Maza dipole-polarizability scaling law `72(1 - f)(α_D J_sym) = e² A r²(3 + 2f)`.
 7. **`ftable_all_eleven_remaining_frontiers_master_certificate` (Master Capstone):**
    Single machine-checked `11`-conjunct theorem certifying ALL `11` remaining active F-table rows
    (`F1, F2, F3, F4, F6, F7, F9, F10, F15, F16, F20`) simultaneously!
 
 -- Ref: [frohman-gelca2000] C. Frohman & R. Gelca, Trans. Amer. Math. Soc. 352 (2000) 4877–4888.
--- Ref: [buttazzo2013] D. Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536.
+-- Ref: [buttazzo-etal2013] D. Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536.
 -- Ref: [davidson-ibarra2002] S. Davidson & A. Ibarra, Phys. Lett. B 535 (2002) 25–32.
 -- Ref: [aoki2017] Y. Aoki, T. Izubuchi, E. Shintani & A. Soni, Phys. Rev. D 96 (2017) 014506.
 -- Ref: [roca-maza2013] X. Roca-Maza et al., Phys. Rev. C 88 (2013) 024316.
@@ -77,24 +76,6 @@ namespace QOU.StandardModel.FTableMasterFrontierBridge
 section Helpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-
-private lemma inv_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  rcases le_or_gt qi 0 with hle | hpos
-  · have h1 : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hinv] at h1
-    exact False.elim (not_lt_of_ge h1 zero_lt_one)
-  · exact hpos
-
-private lemma h_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < q - qi := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hq2 : 0 < q ^ 2 - 1 := sub_pos.mpr (one_lt_pow₀ hq1 (by decide : 2 ≠ 0))
-  have hmul : q * (q - qi) = q ^ 2 - 1 := by linear_combination -hinv
-  rcases le_or_gt (q - qi) 0 with hle | hpos
-  · have h1 : q * (q - qi) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hmul] at h1
-    exact False.elim (not_lt_of_ge h1 hq2)
-  · exact hpos
 
 private lemma higgs_below_top_core_neg {mH mt : R} (hmH : 0 < mH) (hmt : mH < mt) :
     (mH ^ 2 + mt ^ 2) ^ 2 - 5 * mt ^ 4 < 0 := by
@@ -151,8 +132,8 @@ theorem f15_f16_cross_word_algebraic_lock {q qi : R}
     0 < Y8 := by
   intro h q2 q3 Q W8 Y8
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hhpos : 0 < h := h_pos_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
+  have hhpos : 0 < h := UnitGtOneDichotomy.sub_pos_of_one_lt hinv hq1
   have hQ_eq : Q = q + qi - 2 := by
     show (q - 1) ^ 2 * qi = q + qi - 2
     linear_combination (q - 2) * hinv
@@ -228,8 +209,8 @@ theorem f1_f4_f5_custodial_and_higgs_stability_bridge
      0 < lamSM + dlamP) := by
   intro h q2 q3 tF
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hhpos : 0 < h := h_pos_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
+  have hhpos : 0 < h := UnitGtOneDichotomy.sub_pos_of_one_lt hinv hq1
   have hq2pos : 0 < q2 := add_pos hqpos hqipos
   have htF_q3 : tF = 1 + q3 := by
     show (q + qi) ^ 2 = 1 + (q ^ 2 + 1 + qi ^ 2)
@@ -388,7 +369,7 @@ theorem f3_f9_f10_flavour_mixing_and_neutrino_bridge
     show v ^ 2 * vi ^ 2 = 1
     linear_combination (v * vi + 1) * hvinv
   have hq1 : 1 < q := one_lt_pow₀ hv1 (by decide : 2 ≠ 0)
-  have hhpos : 0 < h := h_pos_of_gt_one hqinv hq1
+  have hhpos : 0 < h := UnitGtOneDichotomy.sub_pos_of_one_lt hqinv hq1
   have htF_h2 : tF = 4 + h ^ 2 := by
     show (q + qi) ^ 2 = 4 + (q - qi) ^ 2
     linear_combination 4 * hqinv
@@ -460,12 +441,12 @@ theorem f7_bloch_schwinger_barodd_and_sensitivity_bridge
     ((q + qi) * Δ1 < (q + qi) * Δ2 ∧
      0 < eightPi * (q - qi) ^ 2 - Δ1) := by
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
   have hqn_inv : q ^ n * qi ^ n = 1 := by
     rw [← mul_pow, hinv, one_pow]
   have hn_ne : n ≠ 0 := by omega
   have hqn1 : 1 < q ^ n := one_lt_pow₀ hq1 hn_ne
-  have hqnh_pos : 0 < q ^ n - qi ^ n := h_pos_of_gt_one hqn_inv hqn1
+  have hqnh_pos : 0 < q ^ n - qi ^ n := UnitGtOneDichotomy.sub_pos_of_one_lt hqn_inv hqn1
   have hsplit : 2 * (1 - qi ^ (2 * n)) = -(q ^ n - qi ^ n) ^ 2 + (q ^ (2 * n) - qi ^ (2 * n)) := by
     have h2n_q : q ^ (2 * n) = (q ^ n) ^ 2 := by rw [mul_comm, pow_mul]
     have h2n_qi : qi ^ (2 * n) = (qi ^ n) ^ 2 := by rw [mul_comm, pow_mul]
@@ -490,25 +471,23 @@ section F20NuclearBridge
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- **Theorem 6 (`F20` Cloudy-Bag Narrowing, Deuteron Protection & Migdal Dipole Polarizability Bridge):**
+/-- **Theorem 6 (`F20` Cloudy-Bag Conversion, Deuteron Protection & Migdal Dipole Polarizability Bridge):**
 Over any strictly ordered commutative ring:
-1. **Strict `F20` narrowing (`2.88×`) & CODATA enclosure (exact integers scaled by `10⁶`):**
-   - Legacy `F20` bracket `[3565, 11704]` sits strictly below CODATA `132863`;
-   - Cloudy Bag 8-arm bracket `[123785, 141324]` strictly encloses `132863` and satisfies
-     `141324 * 3565 < 11704 * 123785` (more than `2.87×` tighter fractional spread!).
-2. **Exact unit-free conversion & deuteron isoscalar protection (`#18931`):**
+1. **Exact unit-free conversion & deuteron isoscalar protection (`#18931`):**
    Whenever `μ₀_rel * δG = 2 * δμ_π` with `μ₀_rel > 0` and `δμ_π > 0`, `0 < δG`, while any
    purely isovector shift `δ_π` cancels identically in `(μ_p + δ_π) + (μ_n - δ_π) = μ_p + μ_n`.
-3. **Exact Migdal / Roca-Maza dipole polarizability identity (`#18985`):**
+2. **Exact Migdal / Roca-Maza dipole polarizability identity (`#18985`):**
    Whenever `24 * J_sym * α_D = e2Ar2 * (1 + k53)` and `3 * (1 - f) * k53 = 5 * f`, clearing
-   denominators yields `72 * (1 - f) * (α_D * J_sym) = e2Ar2 * (3 + 2 * f)` identically! -/
+   denominators yields `72 * (1 - f) * (α_D * J_sym) = e2Ar2 * (3 + 2 * f)` identically.
+
+Evaluation (prose only, not part of the theorem): the comparison of the Cloudy Bag bracket for
+`δG_MEC` with the CODATA value is in
+`docs/audits/2026-12-24-ntable-wave9-ftable-master-frontier.md`; no measured value enters here. -/
 theorem f20_mec_narrowing_and_nuclear_collective_bridge
     {μ0_rel δG δμπ μp μn δπ Jsym αD e2Ar2 k53 f : R}
     (hμ0 : 0 < μ0_rel) (hδμπ : 0 < δμπ) (hconv : μ0_rel * δG = 2 * δμπ)
     (hαD : 24 * Jsym * αD = e2Ar2 * (1 + k53))
     (hfskin : 3 * (1 - f) * k53 = 5 * f) :
-    ((11704 : ℤ) < 132863 ∧ (123785 : ℤ) < 132863 ∧ (132863 : ℤ) < 141324 ∧
-     (141324 : ℤ) * 3565 * 287 < 11704 * 123785 * 100) ∧
     (0 < δG ∧ (μp + δπ) + (μn - δπ) = μp + μn) ∧
     (72 * (1 - f) * (αD * Jsym) = e2Ar2 * (3 + 2 * f)) := by
   have hδG_pos : 0 < δG := by
@@ -525,7 +504,7 @@ theorem f20_mec_narrowing_and_nuclear_collective_bridge
       _ = e2Ar2 * (3 * (1 - f) + 3 * (1 - f) * k53) := by ring
       _ = e2Ar2 * (3 * (1 - f) + 5 * f) := by rw [hfskin]
       _ = e2Ar2 * (3 + 2 * f) := by ring
-  exact ⟨by decide, ⟨hδG_pos, by ring⟩, hroca⟩
+  exact ⟨⟨hδG_pos, by ring⟩, hroca⟩
 
 end F20NuclearBridge
 
@@ -550,7 +529,7 @@ remaining non-retired F-table rows (`{F1, F2, F3, F4, F6, F7, F9, F10, F15, F16,
 8. **`F10`:** Master atmospheric octant dichotomy excluding `z₂₃ = 0` from upper octant (`4(z₁₂² - 2c₁) < 0`).
 9. **`F15`:** Higgs Yukawa chirality lock `[2]_q Y₈ = [3]_q W_FG(8)` & strict positivity `0 < Y₈`.
 10. **`F16`:** Jucys–Murphy Specht `(2,1)` trace lock `|Q|(|Q| + 4) = h² > 0` & `F15` square lock.
-11. **`F20`:** Cloudy Bag `> 2.87×` narrowing & strict CODATA enclosure + exact deuteron isoscalar protection. -/
+11. **`F20`:** positivity of the Cloudy Bag exchange-current shift & exact deuteron isoscalar protection. -/
 theorem ftable_all_eleven_remaining_frontiers_master_certificate
     {v vi mH mt lamSM dlamP M_doub M_trip α_doub α_trip M_k M_k1 z12_sq c1 Δ1 Δ2 eightPi
       μ0_rel δG δμπ μp μn δπ : R}
@@ -591,8 +570,8 @@ theorem ftable_all_eleven_remaining_frontiers_master_certificate
     (q2 * Y8 = q3 * W8 ∧ 0 < Y8) ∧
     -- (10) F16: Jucys-Murphy Specht (2,1) trace lock & F15 square lock
     (Q * (Q + 4) = h ^ 2 ∧ 0 < Q * (Q + 4)) ∧
-    -- (11) F20: Cloudy Bag narrowing, CODATA enclosure & deuteron protection
-    ((123785 : ℤ) < 132863 ∧ (132863 : ℤ) < 141324 ∧ 0 < δG ∧ (μp + δπ) + (μn - δπ) = μp + μn) := by
+    -- (11) F20: positivity of the exchange-current shift & deuteron protection
+    (0 < δG ∧ (μp + δπ) + (μn - δπ) = μp + μn) := by
   intro q qi h q2 q3 tF Q W8 Y8
   have hqinv : q * qi = 1 := by
     show v ^ 2 * vi ^ 2 = 1
@@ -608,8 +587,8 @@ theorem ftable_all_eleven_remaining_frontiers_master_certificate
     rw [heq]; exact hstep
   have h1516 := f15_f16_cross_word_algebraic_lock hqinv hq1
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hqipos : 0 < qi := inv_pos_of_gt_one hqinv hq1
-  have hhpos : 0 < h := h_pos_of_gt_one hqinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hqinv hq1
+  have hhpos : 0 < h := UnitGtOneDichotomy.sub_pos_of_one_lt hqinv hq1
   have hq2pos : 0 < q2 := add_pos hqpos hqipos
   have hF1_split : 2 * q * q2 = tF + q2 * h := by
     show 2 * q * (q + qi) = (q + qi) ^ 2 + (q + qi) * (q - qi)
@@ -638,7 +617,7 @@ theorem ftable_all_eleven_remaining_frontiers_master_certificate
     h3910.2.2,
     ⟨h1516.2.1, h1516.2.2.2.2.2⟩,
     ⟨h1516.1, h1516.2.2.2.2.1⟩,
-    ⟨h20.1.2.1, h20.1.2.2.1, h20.2.1.1, h20.2.1.2⟩⟩
+    h20.1⟩
 
 end MasterCapstone
 

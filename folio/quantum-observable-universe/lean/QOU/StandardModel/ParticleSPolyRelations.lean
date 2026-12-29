@@ -10,7 +10,7 @@
 
   * `V = σ₀σ₁⁻¹` the photon's chiral vertex; `V² = 4₁` (Higgs field), `V³ = β_Bor`;
   * `e = σ₀σ₁σ₀` (electron), `μ = σ₀⁴σ₁⁻¹` (T(2,4)), `τ = σ₀⁶σ₁⁻¹` (T(2,6), ruling 2026-11-29);
-  * the Higgs boson `σ₀⁸`.
+  * the Higgs doublet word `σ₀⁸` (the boson is its bar-even part A₊).
 
   Method. The three Gröbner–Shirshov rules of `H₃` (deg-lex, `a < b`): `aa → ha + 1`,
   `bb → hb + 1`, `bab → aba`, are proved once in the model (`rw_aa0`, `rw_bb0`, `rw_bab0`) and
@@ -113,7 +113,7 @@ abbrev lplus (h : R) : M6 R := a h * b h
 abbrev mword (h : R) : M6 R := a h * b h * a h * b h * b h * a h
 /-- The trefoil word `σ₀³`. -/
 abbrev trefoil (h : R) : M6 R := a h * a h * a h
-/-- The Higgs boson word `σ₀⁸`. -/
+/-- The Higgs doublet word `σ₀⁸`. -/
 abbrev higgs (h : R) : M6 R := a h ^ 8
 /-- `σ₁⁸`. -/
 abbrev higgs' (h : R) : M6 R := b h ^ 8
@@ -245,7 +245,7 @@ theorem electron_vtx (h : R) : electron h * vtx h = vtxInv h * electron h := by
 theorem electron_figEight (h : R) : electron h * figEight h = figEightInv h * electron h := by
   gs_reduce
 
-/-- The electron moves the Higgs boson to the other strand pair: `e·σ₀⁸ = σ₁⁸·e`. -/
+/-- The electron moves the Higgs doublet word to the other strand pair: `e·σ₀⁸ = σ₁⁸·e`. -/
 theorem electron_higgs (h : R) : electron h * higgs h = higgs' h * electron h := by
   gs_reduce
 

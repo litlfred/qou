@@ -80,7 +80,6 @@ omit [Fintype α] [DecidableEq α] [Fintype κ] [DecidableEq κ] in
 theorem trace_precompLin (τ : Perm (α → κ)) :
     LinearMap.trace R _ (precompLin (R := R) τ)
       = (#(univ.filter fun g : α → κ => τ g = g) : ℕ) := by
-  classical
   rw [LinearMap.trace_eq_matrix_trace R (Pi.basisFun R (α → κ)), Matrix.trace]
   simp only [Matrix.diag_apply, LinearMap.toMatrix_apply, Pi.basisFun_apply,
     Pi.basisFun_repr, precompLin_apply]
@@ -102,7 +101,7 @@ theorem monoEquiv_comp_tensorPerm (σ : Perm α) :
       = precompLin (R := R) (indexPerm σ⁻¹ κ) ∘ₗ
         (monoEquiv (R := R) (α := α) (κ := κ)).toLinearMap := by
   ext x g
-  simpa using monoEquiv_tensorPerm σ (PiTensorProduct.tprod R x) g
+  exact monoEquiv_tensorPerm σ (PiTensorProduct.tprod R x) g
 
 /-- **The permutation character on the tensor power, as `LinearMap.trace`.**
 
@@ -113,7 +112,6 @@ theorem monoEquiv_comp_tensorPerm (σ : Perm α) :
 theorem trace_tensorPerm (σ : Perm α) :
     LinearMap.trace R (⨂[R] _ : α, (κ → R)) (tensorPerm σ).toLinearMap
       = (Fintype.card κ ^ orbitCount σ : ℕ) := by
-  classical
   have hconj : (tensorPerm (R := R) (κ := κ) σ).toLinearMap
       = (monoEquiv (R := R) (α := α) (κ := κ)).symm.toLinearMap ∘ₗ
         (precompLin (R := R) (indexPerm σ⁻¹ κ) ∘ₗ

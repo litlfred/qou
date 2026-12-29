@@ -28,7 +28,7 @@ lemma perp (h : SphMap G p) (x : E3) : (G x).imI ^ 2 + (G x).imJ ^ 2 + (G x).imK
   refine ⟨?_, fun i => ?_⟩
   · have := normSq_coord (G x); rw [h.unit, hr] at this; linarith
   · let re : ℍ[ℝ] →L[ℝ] ℝ := ⟨⟨⟨fun q => q.re, fun _ _ => rfl⟩, fun _ _ => rfl⟩, Quaternion.continuous_re⟩
-    have e := (re.hasFDerivAt.comp x (h.smooth.differentiable le_rfl x).hasFDerivAt).fderiv
+    have e := (re.hasFDerivAt.comp x (h.smooth.differentiable one_ne_zero x).hasFDerivAt).fderiv
     have z := pDer_const_eq (f := re ∘ G) (c := 0) (fun y => h.im y) i x
     have i1 : IsIm (pDer G i x) := by rw [pDer, e] at z; exact z
     have i2 := isIm_logL h.smooth h.unit i x

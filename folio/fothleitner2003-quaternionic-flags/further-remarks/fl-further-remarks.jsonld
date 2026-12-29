@@ -14,7 +14,7 @@
   "kind": "prose",
   "title": "Further remarks (§8)",
   "uses": [
-    "papers/fothleitner2003-quaternionic-flags/blocks/thm-fl-leaves-are-dressing-orbits",
+    "papers/fothleitner2003-quaternionic-flags/blocks/rem-fl-leaves-are-dressing-orbits-withdrawn",
     "papers/fothleitner2003-quaternionic-flags/blocks/ex-fl-invariant-quatrisson",
     "papers/fothleitner2003-quaternionic-flags/blocks/fl-intrinsic-derivative-setup"
   ],

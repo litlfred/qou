@@ -89,6 +89,7 @@ sys.path.insert(0, str(HERE.parent))
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
 from mpmath import mpf  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 
 REQUIRED_FIELDS = ("engine", "scriptFile", "commitSha")
@@ -279,7 +280,7 @@ def write_baseline(current: set[str], prev: set[str],
             "Drains, never grows: route the producer through WitnessBuilder "
             "and re-run, then --rebaseline."),
         "prov_missing": sorted(current),
-    }, indent=1) + "\n")
+    }, indent=1, default=_mpf_strict_json_default) + "\n")
     print(f"baseline written: {len(current)} entries "
           f"({len(prev - current)} drained)")
     return 0

@@ -164,8 +164,9 @@ theorem weierstrass_iff_point {α β γ : k} (hR : IsRoots 1 α β γ)
       ((isHyperflex_iff h30 hP0 hB).2 hij)
     refine ⟨τ⁻¹, (hasPoint_of_values hν hk hl hz hc hb).smul hν (inv_ne_zero hd) (fun i => ?_) hk⟩
     have := hτ (τ⁻¹ i)
-    rw [Equiv.Perm.apply_inv_self] at this
+    rw [Equiv.Perm.inv_def, Equiv.apply_symm_apply] at this
     rw [this, inv_mul_cancel_left₀ hd]
+    rfl
   · rintro ⟨τ, hτ⟩
     have hB := (hyperflexes h30 hR).2.1 τ
     have hP : (fun i => doublePoint 1 α β γ (τ i)) ≠ 0 := fun h0 => by
@@ -222,8 +223,9 @@ theorem IsBring.weierstrass_points {k : Type*} [Field k] [IsAlgClosed k] {F : Ty
     refine ⟨z j / bringLin (algebraMap k F ζ) (algebraMap k[X] F X) t j, div_ne_zero hj hj',
       fun a => ?_⟩
     have := hr a j
-    field_simp at this ⊢
-    exact this
+    rw [div_eq_div_iff hj hj'] at this
+    rw [div_mul_eq_mul_div, eq_div_iff hj']
+    linear_combination this
   have hinj : Function.Injective (pord : Place (chart₁ k F) (chart₂ k F) → F → ℤ) :=
       fun p q e => place_unique fun x _ => congrFun e x
   have hW : ∀ ν ∈ curvePoints k F, IsWeierstrassPoint k 4 ν ↔

@@ -19,7 +19,7 @@ Third volume-conjecture instance, following the 4₁ (E-bricks) and Borromean
   with `φ_N, χ_{N,M}` unimodular.  Hence the EXACT modulus identity
   `|J_N| = N^b (Σ_k S_{M,k})^{c+d}` — a phase-free positive sum (unlike the
   `b = 1` Whitehead link proper, whose outer phase sum needs vdV's Lemma 4
-  Gaussian analysis and is NOT treated here).  Transcription verified by the
+  Gaussian analysis; see `WhiteheadChains.lean`).  Transcription verified by the
   4-anchor battery in `computations/whitehead_vdv_lemma1.py`
   (`whitehead-vdv-lemma1.witness.json`): generic-t tangle form ↔ Lemma 1
   closed form to 3.5e-19; Borromean specialization ↔ the corpus's
@@ -32,9 +32,9 @@ Third volume-conjecture instance, following the 4₁ (E-bricks) and Borromean
   `log S_{M,k} = 2(s_{k+M} − s_k) − s_M` in the E4/E5 Riemann sums
   `s_m = Σ_{j≤m} log(2 sin(jπ/N))`, and the k-uniform deviation
   `|(π/N) log S_{M,k} − Ψ_N(k)| ≤ 5·masterErr N` against the Clausen
-  primitive.  The identification of `P_M` with the diagrammatic invariant
-  via Lemma 1 is the cited input (same epistemic tier as the Borromean
-  carrier's GL2011/Habiro identification).
+  primitive.  Lemma 1, which identifies `P_M` with the value of the
+  coloured Jones polynomial, is proved in `WhiteheadChains.lean`
+  (`lemma_1_odd`) for every chain, with the asymptotic expansion.
   -- Ref: [leitner2026] docs/audits/2026-08-02-whitehead-chain-positive-sum-route.md
 
 * **Target** (brick W5, separate): `(2π/(2M+1)) log P_M → 4·Cl₂(π/2) = 4G

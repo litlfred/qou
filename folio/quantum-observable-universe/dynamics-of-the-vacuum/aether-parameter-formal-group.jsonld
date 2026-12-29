@@ -21,7 +21,7 @@
     "formal-group",
     "classical-limit"
   ],
-  "leanRef": "qou:QOU.PhotonDiscussionChecks.hbar_mul",
+  "leanRef": "qou:QCalculus.MultiplicativeFormalGroupLogarithm.aether_parameter_formal_group_every_item",
   "text": "aether-parameter-formal-group.md",
   "provenance": "authored"
 }

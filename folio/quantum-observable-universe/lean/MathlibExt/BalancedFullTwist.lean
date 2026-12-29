@@ -79,7 +79,7 @@ instance twistPow_isIso (X : C) : ∀ n : ℕ, IsIso (twistPow X n)
   | n + 1 => by
       haveI := twistPow_isIso X n
       haveI := twist_isIso X
-      dsimp [twistPow]; infer_instance
+      exact MonoidalCategory.tensor_isIso (twistPow X n) (twist X)
 
 /-- The full twist written with the inverse strandwise twist. -/
 theorem fullTwist_eq (X : C) (n : ℕ) :

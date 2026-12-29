@@ -10,7 +10,6 @@ Archimedean step: T1 not_bound_of_monodromy_ne_zero
 -/
 
 namespace QOU.Archimedean
-open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.ConstantOffOnePoint
 namespace SurrealParallelTransportBound
 variable {E : TransportErrorData}
 
