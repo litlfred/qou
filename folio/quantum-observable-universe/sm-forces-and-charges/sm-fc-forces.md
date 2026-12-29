@@ -1,10 +1,10 @@
 **One strand around another.** In particle physics a force is carried by a particle. Two electrons repel because they exchange photons; quarks attract because they exchange gluons; a neutron turns into a proton because a down quark emits a $W$ boson. All three pictures have one shape. A strand $Y$ and its mirror partner $Y^*$ form a pair, and the pair splits into two parts:
 
 $$
-  Y^* \otimes Y \;=\; \mathbf{1} \oplus G .
+  Y^* \otimes Y \;=\; \emptystrand \oplus G .
 $$
 
-The part $\mathbf{1}$ is the vacuum. It can only multiply a state by a number, and by a phase when there is no force. The rest, $G$, is the *carrier*: a strand can absorb it and come out in a different state. When the strand has $k$ states, the pair has $k^2$ and the carrier has $k^2 - 1$. For the strands used here the number of states equals the degree.
+The part $\emptystrand$ is the vacuum. It can only multiply a state by a number, and by a phase when there is no force. The rest, $G$, is the *carrier*: a strand can absorb it and come out in a different state. When the strand has $k$ states, the pair has $k^2$ and the carrier has $k^2 - 1$. For the strands used here the number of states equals the degree.
 
 | Sector | Strand | Degree | States of the carrier |
 |---|---|---|---|

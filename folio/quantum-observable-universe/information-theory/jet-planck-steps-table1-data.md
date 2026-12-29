@@ -1,7 +1,7 @@
 | Step | Jet | $c$ | Knot | Particles | Mirror | Why |
 |:----:|-----|:---:|------|-----------|--------|-----|
-| 0 | value | — | $\varnothing$ | **:refterm[Photon]{#photon}** | (self) | No knot, no transport; fiber value only |
-| 1 | linear | 0 | $0_1$ | **:refterm[Neutrino]{#neutrino-knot}** $\nu$ | $\nu^{\sigma}$ (orientation) | Unknot; amphichiral; framing distinguishes $\nu/\nu^{\sigma}$ |
+| 0 | value | — | $\emptystrand$ | **:refterm[Photon]{#photon}** | (self) | No knot, no transport; fiber value only |
+| 1 | linear | 0 | $\unknot$ | **:refterm[Neutrino]{#neutrino-knot}** $\nu$ | $\nu^{\sigma}$ (orientation) | Unknot; amphichiral; framing distinguishes $\nu/\nu^{\sigma}$ |
 | 2 | quadratic | 2 | $L2a1$ ($2^2_1$) | Hopf word ($B_2$); primary $e^-$ ($\sigma_0\sigma_1\sigma_0 \in B_3$) | (self) / $e^+$ | Hopf link; linking number requires curvature |
 | 3 | cubic | 3 | $3_1$ | Backup **:refterm[electron]{#electron-knot}** $e^-$, partner of **up** $u$ | Backup $e^+$, partner of $d$ | Trefoil is chiral ($T_{2,3} \neq T_{2,3}^{\sigma}$); two-strand backup and quark partner |
 | 3 | cubic | 3 | $3_1^{\sigma}$ | Backup **:refterm[positron]{#positron-knot}** $e^+$, partner of **down** $d$ | Backup $e^-$, $d^{\sigma}$ | Right trefoil; opposite chirality |

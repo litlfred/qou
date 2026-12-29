@@ -4,7 +4,7 @@ $$
 $$
 there is exactly one map $g \colon B \otimes A \to D$ with $\varphi_X = (g \otimes \mathrm{id}_X) \circ (\mathrm{id}_B \otimes \delta_X)$ for all $X$.
 
-When every $X$ has a dual $X^\vee$, with maps $X \otimes X^\vee \to \varnothing$ and $\varnothing \to X^\vee \otimes X$ that satisfy the snake identities, a natural family $B \otimes X \to D \otimes X$ is the same as a family $B \otimes X \otimes X^\vee \to D$ that is compatible with all maps $X \to Y$. So the coend
+When every $X$ has a dual $X^\vee$, with maps $X \otimes X^\vee \to \emptystrand$ and $\emptystrand \to X^\vee \otimes X$ that satisfy the snake identities, a natural family $B \otimes X \to D \otimes X$ is the same as a family $B \otimes X \otimes X^\vee \to D$ that is compatible with all maps $X \to Y$. So the coend
 $$
   A \;=\; \int^{X \in \mathbf{C}} X \otimes X^{\vee},
 $$

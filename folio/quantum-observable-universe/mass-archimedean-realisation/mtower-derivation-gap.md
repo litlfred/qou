@@ -6,7 +6,7 @@ No form of the slot sum is carried as the mass formula. The carried form is to b
 
 1. invariance under framed Markov moves and conjugation, which leads to coloured traces ([framed colour tower](#prop:mtower-framed-colour-tower));
 2. extensivity on the prime (connected-sum) decomposition;
-3. vacuum subtraction ([Markov moves](#prop:mtower-markov-moves), item 3);
+3. vacuum-loop subtraction ([Markov moves](#prop:mtower-markov-moves), item 3);
 4. a derived slot functional $f$.
 
 The downward reading $\sum_k g(1/R_k)$ binds, but it fails the Markov moves and conjugation, so it is not a carried form. The ribbon variants of the colour tower are research forms. Under the upward reading the binding is non-positive ([telescoping](#prop:mtower-pairing-telescope), item 4).

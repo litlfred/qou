@@ -1,4 +1,4 @@
-Let $Y$ be a strand with a dual whose exterior powers $\Lambda^i Y$ exist for a scalar $c$. Its :defterm[exterior states]{#exterior-states} are the objects $\Lambda^0 Y = \mathbf{1}$, $\Lambda^1 Y = Y$, $\Lambda^2 Y, \dots$, and $i$ is the *level* of $\Lambda^i Y$. The :defterm[raising map]{#raising-map} at level $i$ is the morphism
+Let $Y$ be a strand with a dual whose exterior powers $\Lambda^i Y$ exist for a scalar $c$. Its :defterm[exterior states]{#exterior-states} are the objects $\Lambda^0 Y = \emptystrand$, $\Lambda^1 Y = Y$, $\Lambda^2 Y, \dots$, and $i$ is the *level* of $\Lambda^i Y$. The :defterm[raising map]{#raising-map} at level $i$ is the morphism
 $$
   m_i \colon Y \otimes \Lambda^i Y \to \Lambda^{i+1} Y, \qquad m_i \circ (\mathrm{id}_Y \otimes \pi_i) = \pi_{i+1} ,
 $$

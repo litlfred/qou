@@ -1,4 +1,4 @@
-| $K$ | $\langle K^\vee, T_{1,0} \rangle$ | $\langle K^\vee, T_{2,1} \rangle$ | $\langle K^\vee, T_{2,2} \rangle$ | $\langle K^\vee, T_{2,3} \rangle$ | $\langle K^\vee, T_{2,5} \rangle$ |
+| $K$ | $\langle K^\vee, \unknot \rangle$ | $\langle K^\vee, T_{2,1} \rangle$ | $\langle K^\vee, T_{2,2} \rangle$ | $\langle K^\vee, T_{2,3} \rangle$ | $\langle K^\vee, T_{2,5} \rangle$ |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | $1$ | $1$ | $0$ | $1$ | $0$ | $0$ |
 | $\sigma_0$ | $0$ | $1$ | $h$ | $0$ | $0$ |

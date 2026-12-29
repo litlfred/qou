@@ -19,7 +19,7 @@ $\sigma_0^{-1}\sigma_1^{-1}$; two [Markov moves](#prop:markov-theorem) remove it
 two crossings, and its closure is the unknot. Smoothing $x$ gives
 $\sigma_1^{-1}\sigma_0\sigma_1^{-1}$, which is conjugate to
 $\sigma_0^{-2}\sigma_1$; one Markov move leaves $\sigma_0^{-2}$, whose closure is
-the Hopf link. So $(L_+, L_-, L_0) = (4_1, 0_1, \mathrm{Hopf})$. The
+the Hopf link. So $(L_+, L_-, L_0) = (4_1, \unknot, \mathrm{Hopf})$. The
 complements of the unknot and of the Hopf link are a solid torus and
 $T^2 \times I$, which carry no hyperbolic structure, so their hyperbolic
 volume is $0$ \cite{thurston1978}. The relation gives
@@ -27,7 +27,7 @@ $a\,\mathfrak{m}(4_1) = 0$.
 
 The figure-eight knot is amphichiral, and mirroring reverses the sign of
 every crossing while preserving hyperbolic volume. Applying the mirror to
-the triple above produces a triple $(L_+, L_-, L_0) = (0_1, 4_1, \mathrm{Hopf}^*)$
+the triple above produces a triple $(L_+, L_-, L_0) = (\unknot, 4_1, \mathrm{Hopf}^*)$
 in which every term other than $4_1$ again has volume $0$, so
 $b\,\mathfrak{m}(4_1) = 0$.
 

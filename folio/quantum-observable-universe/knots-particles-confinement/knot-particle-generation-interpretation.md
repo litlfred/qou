@@ -10,8 +10,8 @@ $$
 
 producing a two-component link in $S^3$ fibered over $\mathcal{S}_c$. This is the colorless $U(1)$ binding operation:
 
-- **Degree 0**: A single unknot $T_{1,0}$ sits on $\mathcal{S}_c$ with trivial braiding, corresponding to the :refterm[neutrino]{#neutrino-knot} at rest.
-- **Degree 1**: An excited unknot $T_{1,0}$ at Reeb degree $\deg\alpha_V = 1$ acquires a unit of weight along the fibre.
+- **Degree 0**: A single unknot $\unknot$ sits on $\mathcal{S}_c$ with trivial braiding, corresponding to the :refterm[neutrino]{#neutrino-knot} at rest.
+- **Degree 1**: An excited unknot $\unknot$ at Reeb degree $\deg\alpha_V = 1$ acquires a unit of weight along the fibre.
 - **Linking**: Two such unknots Hopf-link on $\mathcal{S}_c$, producing the simplest non-trivial bound state. The Hopf link contributes a binding energy $\mathcal{M}(\mathcal{L}_{\mathrm{Hopf}})$ invisible to the $\mathbb{P}^1(\mathbb{C})$ base but detectable via the Skein polynomial.
 
 Iterating Hopf linking builds the leptonic and mesonic sectors.

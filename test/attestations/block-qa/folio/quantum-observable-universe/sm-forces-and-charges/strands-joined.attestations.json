@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/sm-forces-and-charges/strands-joined",
+    "path": "folio/quantum-observable-universe/sm-forces-and-charges/strands-joined"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "862cbde9daed",
+          "ts": "a185822d5c70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-agent",
+          "version": "v1"
+        },
+        "reviewed_tree": "effa9b90ffcd78b19aed3b31fca962ce9da47d6d",
+        "evidence": "Recorded by the authoring agent, not by an independent reviewer. Compared item by item: 1 is Separated.no_maps; 2 is joined_crossing and no_joined_sum, with the same hypotheses; 3 is cross_mixes, cross_plain, cross_equal, cross_sq, turn_swaps and turn_not_scalar on coefficients of pairs of letters; 4 is twelve. That these letters are those of the vector module of SU_q(n) is standard and not in Lean."
+      }
+    ]
+  }
+}

@@ -4,7 +4,7 @@ export default lemma({
   label: "lem:degree-max-plus-homomorphism",
   title: "The degree is a max-plus homomorphism on positive leading coefficients",
   lean: {
-    ref: "qou:QOU.LeastAction.DegreeMaxPlus.degree_max_plus_homomorphism",
+    ref: "qou:QOU.LeastAction.DegreeMaxPlus.degree_max_plus_homomorphism_cone",
     validation: "not_checked",
   },
   uses: [],

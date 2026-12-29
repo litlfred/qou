@@ -6,8 +6,8 @@ framework asks of axiom W2:
 
 | reading of $\epsilon$ | dimension statement | forces |
 |---|---|---|
-| epimorphism onto $\mathbf{1}$ | $\binom{N}{2} \neq 0$ | $N \geq 2$, so the colour fibre $N = 3$ is admitted |
-| **isomorphism** $\Lambda^2 V \cong \mathbf{1}$ | $\binom{N}{2} = 1$ | $\mathbf{N = 2}$ |
+| epimorphism onto $\emptystrand$ | $\binom{N}{2} \neq 0$ | $N \geq 2$, so the colour fibre $N = 3$ is admitted |
+| **isomorphism** $\Lambda^2 V \cong \emptystrand$ | $\binom{N}{2} = 1$ | $\mathbf{N = 2}$ |
 
 Both rows follow from the exterior-power dimension $\dim \Lambda^2 V = \binom{N}{2}$. The
 isomorphism is the intended reading: $\det(g)$ is the scalar by which $g$ acts

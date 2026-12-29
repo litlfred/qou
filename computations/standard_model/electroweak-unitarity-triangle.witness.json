@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-29T15:19:54.180510+00:00",
-  "commitSha": "60baca37709f14160946f721d5305d5d7b057ea0",
+  "computedAt": "2026-12-29T21:05:24.874683+00:00",
+  "commitSha": "7e21aea9234a546aab6af8227a5df6b5a7a4f241",
   "assertions": [
     {
       "name": "stage_t2_skew_cayley_3x3_and_gqw_symbolic_exact",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 10,
   "computation": "electroweak-unitarity-triangle",
   "scriptFile": "electroweak_unitarity_triangle_probe.py",
-  "scriptHash": "ff08abdc7d53",
-  "scriptCommitSha": "9f68b7cdea3fc3e691db03baf7247be41b9d1339",
+  "scriptHash": "6fc2da341c48",
+  "scriptCommitSha": "6d8a9b7a173ac9f504e259297e0c962c60c43740",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -502,7 +502,7 @@
       "route_a_tew_k17_headline_sin2_MSbar": "0.2323851856741053661213051058876499074789030190691749725781929828273472838967544138942",
       "max_projective_identity_defect": "1.91761463488192443480303591992e-93",
       "max_coupling_triangle_defect": "1.53409170790553954784242873593e-92",
-      "honest_non_susy_desert_verdict": "Eliminating external empirical alpha_EM(M_Z) via the exact two-coupling projective ratio (3 inv_aU + 3 b_2 L)/(8 inv_aU + (5 b_1 + 3 b_2) L) keeps sin^2 theta_W(M_Z)_MSbar strictly separated from on-shell 1 - M_W^2/M_Z^2 = 0.223474 (+0.119% vs PDG on-shell). Across Sweedler integer thresholds k = 17..18, Route B brackets PDG MS-bar 0.23129(4) between 0.23531 (+1.74%) and 0.22710 (-1.81%) while Route A (T_EW/(2*pi), k=17) gives 0.23239 (+0.47%), and the Stage-T2 coupling-triangle theorem 115 invA1 - 333 invA2 + 218 invA3 = 0 proves that any single-scale 1-loop non-SUSY minimal-SM desert flow in this window forces invA3(M_Z) > 13 (alpha_s^1-loop(M_Z) in [0.0663, 0.0761] < 0.1180)."
+      "honest_non_susy_desert_verdict": "Eliminating external empirical alpha_EM(M_Z) via the exact two-coupling projective ratio (3 inv_aU + 3 b_2 L)/(8 inv_aU + (5 b_1 + 3 b_2) L) keeps sin^2 theta_W(M_Z)_MSbar strictly separated from on-shell 1 - M_W^2/M_Z^2 = 0.223474 (+0.119% vs PDG on-shell). Across Sweedler integer thresholds k = 17..18, Route B brackets PDG MS-bar 0.23129(4) between 0.23531 (+1.74%) and 0.2271 (-1.81%) while Route A (T_EW/(2*pi), k=17) gives 0.23239 (+0.474%), and the Stage-T2 coupling-triangle theorem 115 invA1 - 333 invA2 + 218 invA3 = 0 proves that any single-scale 1-loop non-SUSY minimal-SM desert flow in this window forces invA3(M_Z) > 13 (alpha_s^1-loop(M_Z) in [0.0663, 0.0761] < 0.1180)."
     },
     "comparison_boundary_experimental": {
       "role": "experimental_comparison_target_only",
@@ -548,7 +548,7 @@
           "value": "0.23129",
           "uncertainty": "0.00004",
           "unit": "dimensionless",
-          "citation": "PDG 2024 / LEP-SLD"
+          "citation": "PDG 2024 electroweak review (named input SIN2_THETA_W_MSBAR_PDG2024)"
         }
       }
     }

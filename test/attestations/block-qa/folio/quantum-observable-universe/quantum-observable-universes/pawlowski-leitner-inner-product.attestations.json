@@ -159,6 +159,22 @@
         "severity": "minor",
         "evidence": "pawlowski-leitner-inner-product.lean:52-53: theorem pawLei_pos_def ... (hT : ∀ a b, (T a)ᴴ * T b = if a = b then 1 else 0) — orthogonality of T_λ is a hypothesis, not derived; md item 2 asserts it for the Gelfand-Tsetlin basis.",
         "notes": "Part 1 (positive-definite Hermitian form) matches QOU.PawLeiInnerProduct.pawLei_pos_def conjuncts 1-2 (pl_conj, pl_nonneg, pl_eq_zero_iff on all matrices, hence on intertwiners). Part 2 is only conditional: pl_gt assumes hT (T_a† T_b = δ·1), which is the Schur/isometric-inclusion content of the narrative; the GT maps themselves (spin paths, SU(2)-equivariance) are not constructed. Proposed fix: either restate item 2 as 'any family of isometric intertwiners with orthogonal images has Gram matrix δ(2j+1)' or formalise T_λ and derive hT; the proof narrative already says so in its last paragraph."
+      },
+      {
+        "field_hash": {
+          "md": "13415f91c92f",
+          "ts": "0f9adf0fbf3e",
+          "lean": "30720c62e044",
+          "lean_statement": "6c02267fd4bc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:rc-drain-nz-review2-2026-12-08 at 2026-12-08T00:13:47.066Z (md aa71005ea501) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
       }
     ],
     "proof-statement-integrity": [

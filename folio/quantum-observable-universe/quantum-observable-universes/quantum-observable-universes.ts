@@ -875,6 +875,7 @@ export default chapter({
         "dequantised-action",
         "dequantised-action-max-plus",
         "least-action-principle",
+        "adelic-least-action",
         "max-plus-composition",
         "max-plus-composition-proof",
         "positive-word-degree",

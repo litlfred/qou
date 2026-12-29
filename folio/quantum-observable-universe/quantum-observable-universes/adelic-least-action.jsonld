@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-adelic-least-action",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:adelic-least-action",
+  "kind": "conjecture",
+  "title": "Least action at every place of the function field",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-least-action-principle",
+    "papers/quantum-observable-universe/blocks/def-dequantised-action",
+    "papers/quantum-observable-universe/blocks/lem-degree-max-plus-homomorphism"
+  ],
+  "cites": [
+    "references/einsiedlerkapranovlind2006",
+    "references/litvinov2007"
+  ],
+  "tags": [
+    "least-action",
+    "tropical",
+    "adelic",
+    "valuation",
+    "selection-rule"
+  ],
+  "leanRef": "qou:QOU.LeastAction.AdelicLeastAction.LeastActionAtEveryPlace",
+  "text": "adelic-least-action.md",
+  "leanSource": "adelic-least-action.lean",
+  "provenance": "authored"
+}

@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, \otimes, \mathbf{1})$ be a :refterm[monoidal category]{#monoidal-category}. Let $V$ be an object with dual $V^{\vee}$, evaluation $\mathrm{ev} \colon V \otimes V^{\vee} \to \mathbf{1}$, and coevaluation $\mathrm{coev} \colon \mathbf{1} \to V^{\vee} \otimes V$. The **snake identities** are the equations making $(\mathrm{ev}, \mathrm{coev})$ exhibit $V^{\vee}$ as a :refterm[right dual]{#right-dual} of $V$:
+Let $(\mathbf{C}, \otimes, \emptystrand)$ be a :refterm[monoidal category]{#monoidal-category}. Let $V$ be an object with dual $V^{\vee}$, evaluation $\mathrm{ev} \colon V \otimes V^{\vee} \to \emptystrand$, and coevaluation $\mathrm{coev} \colon \emptystrand \to V^{\vee} \otimes V$. The **snake identities** are the equations making $(\mathrm{ev}, \mathrm{coev})$ exhibit $V^{\vee}$ as a :refterm[right dual]{#right-dual} of $V$:
 
 ```tex
 \begin{equation}\label{eq:snake-identities}

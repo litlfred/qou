@@ -12,7 +12,7 @@
   ],
   "label": "conj:vacuum-epsilon",
   "kind": "conjecture",
-  "title": "Infinitesimal vacuum: $E(\\bigcirc) = \\varepsilon$",
+  "title": "Infinitesimal vacuum loop: $E(\\bigcirc) = \\varepsilon$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-standard-part-of-universe",
     "papers/quantum-observable-universe/blocks/def-surreal-blowup-calculus"

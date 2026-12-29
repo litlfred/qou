@@ -38,7 +38,7 @@ The $T_{3,5}$ braid insertion introduces $10$ crossings into the nuclear braid w
 | Crossings | Destination | Structure |
 |:---------:|-------------|-----------|
 | $3$ | Electron $e^- = \sigma_0\sigma_1\sigma_0$ (closure: Hopf link) | $3$ positive crossings, a braid factor of the vertex |
-| $0$ | Antineutrino $K_{0_1}^{\sigma}$ (mirror unknot) | Trivial topology |
+| $0$ | Antineutrino $T_{1,0}^{\sigma}$ (mirror unknot) | Trivial topology |
 | $7$ | Nuclear re-reduction | R2 moves absorbed into daughter normal form |
 
 The $7$ re-reduction crossings change the R2 step count between parent and daughter normal forms. This dominates the $Q$-value. The single-crossing approximation misses $6$ of these $7$ crossings.
@@ -65,7 +65,7 @@ The involution $q \mapsto q^{-1}$ on the Iwahori–Hecke algebra relates $\beta^
 | $\mathfrak{d} \to \mathfrak{u}$ via $T_{3,5}$ | $\mathfrak{u} \to \mathfrak{d}$ via $T_{3,5}^{\sigma}$ |
 | $q  [L_+]$ | $q^{-1} [L_+]$ |
 | electron $e^- = \sigma_0\sigma_1\sigma_0$ | positron $e^+ = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ with dual weights ([antiparticle](#def:antiparticle)); the involution sends the electron's word to the positron's, and the dual weights complete $C$ |
-| antineutrino $K_{0_1}^{\sigma}$ | neutrino $K_{0_1}$ |
+| antineutrino $T_{1,0}^{\sigma}$ | neutrino $T_{1,0}$ |
 | $\mathcal{S}_{ab}(q)$ | $\mathcal{S}_{ba}(q) = \mathcal{S}_{ab}(q^{-1})$ |
 
 This $\mathbb{Z}/2$ acts on the pair Skein mass formula:
@@ -90,7 +90,7 @@ $$
   (\sigma_0\sigma_1)^5 = e^- \cdot \bigl(e^- \cdot (\sigma_0\sigma_1)^2\bigr)
 $$
 
-The proof is the braid relation once: $e^- \cdot e^- = \sigma_0\sigma_1\sigma_0 \cdot \sigma_1\sigma_0\sigma_1 = (\sigma_0\sigma_1)^3$, the full twist. So the electron accounts for $3$ of the $10$ crossings as an identity of braids, not only as a count. The antineutrino unknot $K_{0_1}$ accounts for $0$. The remaining $7$ crossings, $e^- \cdot (\sigma_0\sigma_1)^2$, are the weak vertex residue. They are absorbed into R2 moves during re-reduction. The mirror vertex factors the same way through the positron: $(\sigma_0^{-1}\sigma_1^{-1})^5 = e^+ \cdot \bigl(e^+ \cdot (\sigma_0^{-1}\sigma_1^{-1})^2\bigr)$.
+The proof is the braid relation once: $e^- \cdot e^- = \sigma_0\sigma_1\sigma_0 \cdot \sigma_1\sigma_0\sigma_1 = (\sigma_0\sigma_1)^3$, the full twist. So the electron accounts for $3$ of the $10$ crossings as an identity of braids, not only as a count. The antineutrino unknot $T_{1,0}$ accounts for $0$. The remaining $7$ crossings, $e^- \cdot (\sigma_0\sigma_1)^2$, are the weak vertex residue. They are absorbed into R2 moves during re-reduction. The mirror vertex factors the same way through the positron: $(\sigma_0^{-1}\sigma_1^{-1})^5 = e^+ \cdot \bigl(e^+ \cdot (\sigma_0^{-1}\sigma_1^{-1})^2\bigr)$.
 
 $$
   L_0^{-} =  e^- \sqcup T_{1,0}^{\sigma}

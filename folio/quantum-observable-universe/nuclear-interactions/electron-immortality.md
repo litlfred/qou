@@ -9,9 +9,9 @@ The electron avoids beta decay through topological necessity. The electron braid
 | Neutron | $[u,d,d]_p \oplus \mathcal{L}_H$ | Quark flavour partition | Yes: $\mathfrak{n} \to \mathfrak{p} + e^- + \nu^{\sigma}$ |
 | Proton | $[u,u,d]_p \oplus \mathcal{L}_H$ | Quark flavour partition | Yes (in nuclei): $\mathfrak{p} \to \mathfrak{n} + e^+ + \nu$ |
 | Electron | $\sigma_0\sigma_1\sigma_0 \to T(2,2)$ (alt. $T_{2,3}$) | None | **No** |
-| Neutrino | $T_{1,0}$ (unknot) | None | **No** |
+| Neutrino | $\unknot$ (unknot) | None | **No** |
 
-No lighter charged lepton exists. The neutrino $T_{1,0}$ cannot absorb the electron's topological charge.
+No lighter charged lepton exists. The neutrino $\unknot$ cannot absorb the electron's topological charge.
 
 **Electron survival to heat death**
 

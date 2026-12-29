@@ -5,10 +5,10 @@ $$
   =
   \widetilde{\mathrm{ev}}_{X} \circ (f \otimes \mathrm{id}_{X^{\vee}}) \circ \mathrm{coev}_{X}
   \in
-  \mathrm{End}(\mathbf{1}) \cong R,
+  \mathrm{End}(\emptystrand) \cong R,
 $$
 
-where $\mathrm{coev}_X \colon \mathbf{1} \to X \otimes X^{\vee}$ is the coevaluation and $\widetilde{\mathrm{ev}}_X \colon X \otimes X^{\vee} \to \mathbf{1}$ is the pivotal evaluation. It is cyclic, $\mathrm{tr}_X(f \circ g) = \mathrm{tr}_X(g \circ f)$, and $\mathrm{tr}_X(\mathrm{id}_X)$ is the quantum dimension of $X$; on the spin-$j$ simple object of the [spin labels](#prop:spin-labels) it is $\mathrm{tr}_{V_j}(\mathrm{id}) = [2j+1]_q$. The **adjoint trace** is the quantum trace on the adjoint object, the spin-$1$ simple object $V_1$:
+where $\mathrm{coev}_X \colon \emptystrand \to X \otimes X^{\vee}$ is the coevaluation and $\widetilde{\mathrm{ev}}_X \colon X \otimes X^{\vee} \to \emptystrand$ is the pivotal evaluation. It is cyclic, $\mathrm{tr}_X(f \circ g) = \mathrm{tr}_X(g \circ f)$, and $\mathrm{tr}_X(\mathrm{id}_X)$ is the quantum dimension of $X$; on the spin-$j$ simple object of the [spin labels](#prop:spin-labels) it is $\mathrm{tr}_{V_j}(\mathrm{id}) = [2j+1]_q$. The **adjoint trace** is the quantum trace on the adjoint object, the spin-$1$ simple object $V_1$:
 
 $$
   \mathrm{tr}_{\mathrm{Ad}} = \mathrm{tr}_{V_1}, \qquad \mathrm{tr}_{\mathrm{Ad}}(\mathrm{id}_{V_1}) = [3]_q.

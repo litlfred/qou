@@ -1,4 +1,4 @@
-*Let $N \geq 3$ and $q = e^{i\pi/N}$. The [observable modular tensor category](#def:observable-mtc) $\mathbf{C}_{\mathrm{any}}(N)$ is modular, with the $N - 1$ simple objects $\mathbf{V}_0 = \mathbf{1}, \mathbf{V}_1, \ldots, \mathbf{V}_{N-2}$, where $\mathbf{V}_i$ is the image of the Jones--Wenzl projection on $i$ strands. In detail:*
+*Let $N \geq 3$ and $q = e^{i\pi/N}$. The [observable modular tensor category](#def:observable-mtc) $\mathbf{C}_{\mathrm{any}}(N)$ is modular, with the $N - 1$ simple objects $\mathbf{V}_0 = \emptystrand, \mathbf{V}_1, \ldots, \mathbf{V}_{N-2}$, where $\mathbf{V}_i$ is the image of the Jones--Wenzl projection on $i$ strands. In detail:*
 
 1. *The endomorphisms of $\mathbf{V}_i$ are the scalars, and there is no nonzero morphism from $\mathbf{V}_i$ to $\mathbf{V}_j$ for $i \neq j$.*
 2. *Each $\mathbf{V}_i$ is isomorphic to its dual, and its dimension is $(-1)^i [i+1]_q$.*

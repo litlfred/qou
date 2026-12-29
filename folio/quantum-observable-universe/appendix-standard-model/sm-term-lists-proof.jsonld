@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-sm-term-lists",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sm-term-lists",
+  "kind": "proof",
+  "title": "Proof of the lists of terms",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sm-term-lists",
+    "papers/quantum-observable-universe/blocks/prop-sm-many-body-terms",
+    "papers/quantum-observable-universe/blocks/prop-sm-grid-terms"
+  ],
+  "leanRef": "qou:QOU.StandardModel.TermLists.term_lists",
+  "leanVerified": true,
+  "text": "sm-term-lists-proof.md",
+  "provenance": "authored"
+}

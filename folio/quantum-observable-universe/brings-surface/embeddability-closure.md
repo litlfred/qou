@@ -8,4 +8,4 @@ A linking, of either kind, takes several links to one link whose components are 
 
 What this bound gives for localized knots and their descent under $\tau$, under the genus-$4$ spectral filter, is in [the spectral-filter remark](#rem:embeddability-closure-spectral-filter).
 
-Arbitrary Skein crossing changes are excluded: since $\mathcal{G}$ contains the unknot $T_{1,0}$ and every knot has finite unknotting number, crossing changes alone reach every knot type, of unbounded genus.
+Arbitrary Skein crossing changes are excluded: since $\mathcal{G}$ contains the unknot $\unknot$ and every knot has finite unknotting number, crossing changes alone reach every knot type, of unbounded genus.
