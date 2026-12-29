@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/yang-mills1954",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Conservation of Isotopic Spin and Isotopic Gauge Invariance",
+  "dcterms:creator": [
+    "Yang, C. N.",
+    "Mills, R. L."
+  ],
+  "dcterms:issued": "1954",
+  "dcterms:isPartOf": "Physical Review",
+  "bibo:volume": "96",
+  "bibo:issue": "1",
+  "bibo:pages": "191-195",
+  "bibo:doi": "10.1103/PhysRev.96.191",
+  "dcterms:identifier": "https://doi.org/10.1103/PhysRev.96.191"
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:positive-trace-real-parameter</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-positive-trace-real-parameter",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:positive-trace-real-parameter",
+  "kind": "proof",
+  "title": "Proof that a strictly positive Markov trace makes the deformation parameter real, and conversely",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-positive-trace-real-parameter",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "cites": [
+    "references/bunyakovsky1859"
+  ],
+  "leanRef": "qou:QOU.MathlibExt.TemperleyLiebMarkov.positive_trace_and_real_parameter",
+  "text": "positive-trace-real-parameter-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-positive-trace-real-parameter/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:positive-trace-real-parameter</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-positive-trace-real-parameter</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:positive-trace-real-parameter">en/quantum-observable-universe/#prf:positive-trace-real-parameter</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that a strictly positive Markov trace makes the deformation parameter real, and conversely.</strong> The idea is to test positivity on one projector for each number of strands. Its trace is a quantum integer divided by a power of <code class="language-math math-inline">\delta</code>. These numbers can all be positive only if <code class="language-math math-inline">\delta^2 \geq 4</code>, and then <code class="language-math math-inline">q</code> is real.</p>
+<p><strong>The test elements.</strong> Write <code class="language-math math-inline">[k] = q^{k-1} + q^{k-3} + \cdots + q^{1-k}</code> and</p>
+<pre><code class="language-math math-display">  t_k = \frac{[k+1]}{\delta^{k}} .</code></pre>
+<p>All <code class="language-math math-inline">t_k</code> are real. From <code class="language-math math-inline">[k+2] = \delta\,[k+1] - [k]</code> we get <code class="language-math math-inline">t_0 = t_1 = 1</code> and</p>
+<pre><code class="language-math math-display">  t_{k+1} = t_k - \delta^{-2}\, t_{k-1} .</code></pre>
+<p>As long as <code class="language-math math-inline">[1], \dots, [k]</code> are units, there is a Jones–Wenzl projector <code class="language-math math-inline">p_k</code> on <code class="language-math math-inline">k</code> strands. It is idempotent, all <code class="language-math math-inline">e_i</code> annihilate it, and it is <code class="language-math math-inline">1</code> plus a combination of nonempty products of the <code class="language-math math-inline">e_i</code>. In particular <code class="language-math math-inline">p_k \neq 0</code>. Since <code class="language-math math-inline">p_k^*</code> also is <code class="language-math math-inline">1</code> plus such a combination, <code class="language-math math-inline">p_k^* p_k = p_k</code>. The recursion for the projectors and the Markov property give <code class="language-math math-inline">\mathrm{tr}(p_k) = t_k</code>. So</p>
+<pre><code class="language-math math-display">  \mathrm{tr}(p_k^* p_k) = t_k .</code></pre>
+<p><strong>Two cases.</strong> Let <code class="language-math math-inline">\mathrm{tr}</code> be positive. Suppose first that some <code class="language-math math-inline">t_k</code> is not positive, and take the first such <code class="language-math math-inline">k</code>. Then <code class="language-math math-inline">k \geq 2</code>, and <code class="language-math math-inline">[1], \dots, [k]</code> are units because <code class="language-math math-inline">t_0, \dots, t_{k-1}</code> are positive. So <code class="language-math math-inline">p_k</code> exists, and positivity gives <code class="language-math math-inline">t_k \geq 0</code>, hence <code class="language-math math-inline">t_k = 0</code>. Therefore <code class="language-math math-inline">[k+1] = 0</code> and <code class="language-math math-inline">\mathrm{tr}(p_k^* p_k) = 0</code> with <code class="language-math math-inline">p_k \neq 0</code>. From <code class="language-math math-inline">(q - q^{-1})[k+1] = q^{k+1} - q^{-k-1}</code> we get <code class="language-math math-inline">q^{2(k+1)} = 1</code>. This is the second case of item 1, with <code class="language-math math-inline">k + 1</code> in place of <code class="language-math math-inline">k</code>.</p>
+<p><strong>If all <code class="language-math math-inline">t_k</code> are positive, then <code class="language-math math-inline">\delta^2 \geq 4</code>.</strong> Suppose instead that <code class="language-math math-inline">\eta = 4\delta^{-2} - 1 > 0</code>. We show that the ratio of neighbours falls by a fixed amount in each step:</p>
+<pre><code class="language-math math-display">  4\,t_{k+1} \leq (4 - k\eta)\, t_k .</code></pre>
+<p>For <code class="language-math math-inline">k = 0</code> this is an equality. Assume it for <code class="language-math math-inline">k</code> and put <code class="language-math math-inline">e = 4 - k\eta</code>. Then <code class="language-math math-inline">e > 0</code>, because <code class="language-math math-inline">t_k</code> and <code class="language-math math-inline">t_{k+1}</code> are positive. The recursion gives <code class="language-math math-inline">4\,t_{k+2} = 4\,t_{k+1} - (1 + \eta)\,t_k</code>, so the claim for <code class="language-math math-inline">k + 1</code> is <code class="language-math math-inline">(4 - e + \eta)\,t_{k+1} \leq (1 + \eta)\,t_k</code>. By the assumption it is enough that <code class="language-math math-inline">(4 - e + \eta)\,e \leq 4(1 + \eta)</code>. This holds because <code class="language-math math-inline">(4 - e)\,e \leq 4</code> and <code class="language-math math-inline">e \leq 4</code>. Now choose <code class="language-math math-inline">k</code> with <code class="language-math math-inline">k\eta \geq 4</code>, which exists because <code class="language-math math-inline">F</code> is Archimedean. Then <code class="language-math math-inline">t_{k+1} \leq 0</code>, a contradiction.</p>
+<p><strong>If <code class="language-math math-inline">\delta^2 \geq 4</code>, then <code class="language-math math-inline">q</code> is real.</strong> Put <code class="language-math math-inline">u = q - q^{-1}</code>. Then <code class="language-math math-inline">u^2 = \delta^2 - 4</code> is real and <code class="language-math math-inline">\geq 0</code>. From <code class="language-math math-inline">\bar u^2 = u^2</code> we get <code class="language-math math-inline">\bar u = u</code> or <code class="language-math math-inline">\bar u = -u</code>, since <code class="language-math math-inline">K</code> has no zero divisors. In the second case <code class="language-math math-inline">-u^2 = \bar u u \geq 0</code>, so <code class="language-math math-inline">u^2 = 0</code> and <code class="language-math math-inline">u = 0</code>. In both cases <code class="language-math math-inline">u</code> is real, and so is <code class="language-math math-inline">2q = \delta + u</code>. Hence <code class="language-math math-inline">q</code> is real. This proves item 1. If <code class="language-math math-inline">\mathrm{tr}</code> is strictly positive, the second case of item 1 cannot occur, so <code class="language-math math-inline">q</code> is real.</p>
+<p><strong>The converse.</strong> Let <code class="language-math math-inline">q</code> be real. We need one strictly positive trace. The algebra <code class="language-math math-inline">\mathrm{TL}_n(q)</code> acts on the free module with basis the sequences <code class="language-math math-inline">\tau \in \{0, 1\}^n</code>. The generator <code class="language-math math-inline">e_i</code> acts on the places <code class="language-math math-inline">i</code> and <code class="language-math math-inline">i + 1</code>. It is zero on the pairs <code class="language-math math-inline">00</code> and <code class="language-math math-inline">11</code>, and on the pairs <code class="language-math math-inline">01</code>, <code class="language-math math-inline">10</code> it has the matrix</p>
+<pre><code class="language-math math-display">  \begin{pmatrix} q &#x26; -1 \\ -1 &#x26; q^{-1} \end{pmatrix} .</code></pre>
+<p>Give the sequence <code class="language-math math-inline">\tau</code> the weight <code class="language-math math-inline">w(\tau)</code> that is the product over its places of <code class="language-math math-inline">q</code> for each <code class="language-math math-inline">0</code> and <code class="language-math math-inline">q^{-1}</code> for each <code class="language-math math-inline">1</code>. Then <code class="language-math math-inline">\mathrm{tr}(x) = \delta^{-n} \sum_\tau w(\tau)\, x_{\tau\tau}</code> is a normalised trace with the Markov property, where <code class="language-math math-inline">x_{\sigma\tau}</code> are the matrix entries of <code class="language-math math-inline">x</code>.</p>
+<p>The matrices of the generators are symmetric with real entries. So the matrix of <code class="language-math math-inline">x^*</code> is the conjugate transpose of the matrix of <code class="language-math math-inline">x</code>, and</p>
+<pre><code class="language-math math-display">  \mathrm{tr}(x^* x) = \sum_{\tau} \delta^{-n} w(\tau) \sum_{\sigma} \overline{x_{\sigma\tau}}\, x_{\sigma\tau} .</code></pre>
+<p>The number <code class="language-math math-inline">\delta^{-n} w(\tau)</code> is a product of factors <code class="language-math math-inline">\delta^{-1} q = q^2/(q^2 + 1)</code> and <code class="language-math math-inline">\delta^{-1} q^{-1} = 1/(q^2 + 1)</code>. Both are positive for real <code class="language-math math-inline">q</code> of either sign. So the trace is positive.</p>
+<p>It remains to exclude <code class="language-math math-inline">\mathrm{tr}(x^* x) = 0</code> for <code class="language-math math-inline">x \neq 0</code>. By the Cauchy–Schwarz inequality, also named after Bunyakovsky, who proved it for integrals in 1859 <span class="cite" data-keys="bunyakovsky1859">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bunyakovsky1859/">Bouniakowsky 1859</a>]</span>, such an <code class="language-math math-inline">x</code> satisfies <code class="language-math math-inline">\mathrm{tr}(x y) = 0</code> for all <code class="language-math math-inline">y</code>. The trace form has no such <code class="language-math math-inline">x \neq 0</code> if all quantum integers <code class="language-math math-inline">[k]</code> are units. To see that they are, note that <code class="language-math math-inline">\delta^2 - 4 = (q - q^{-1})^2 \geq 0</code>. If <code class="language-math math-inline">t_k \leq 2\,t_{k+1}</code> and <code class="language-math math-inline">t_k > 0</code>, then</p>
+<pre><code class="language-math math-display">  t_{k+2} = t_{k+1} - \delta^{-2}\, t_k \geq t_{k+1} - \tfrac14\, t_k \geq \tfrac12\, t_{k+1} .</code></pre>
+<p>So by induction each <code class="language-math math-inline">t_{k+1}</code> is at least half of <code class="language-math math-inline">t_k</code>. All <code class="language-math math-inline">t_k</code> are positive, hence units, and so are all <code class="language-math math-inline">[k]</code>. This proves item 2.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/positive-trace-real-parameter-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/positive-trace-real-parameter-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:positive-trace-real-parameter</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that a strictly positive Markov trace makes the deformation parameter real, and conversely</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-positive-trace-real-parameter</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li></ul></dd>
+<dt>cites</dt><dd>references/bunyakovsky1859</dd>
+<dt>leanRef</dt><dd>qou:QOU.MathlibExt.TemperleyLiebMarkov.positive_trace_and_real_parameter</dd>
+<dt>text</dt><dd>positive-trace-real-parameter-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
