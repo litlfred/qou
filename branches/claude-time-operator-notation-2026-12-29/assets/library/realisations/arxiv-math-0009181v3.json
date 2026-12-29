@@ -1,0 +1,547 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0009181v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-math-0009181v3#corollary:3.6",
+   "kind": "corollary",
+   "number": "3.6",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "KZHolonomy.casimir_slKZ",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy/TraceFreeKZ.lean",
+      "line": 59
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.TraceFreeKZ",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.TraceFreeKZ/KZHolonomy.casimir_slKZ",
+     "description": {
+      "layer": "L2",
+      "text": "**Toledano Laredo, Corollary 3.6.** The monodromy of the KZ connection of `𝔰𝔩_{n+1}` and of the\nCasimir connection of `𝔤𝔩_{m+1}`, on the polynomials with row degrees `ν`."
+     },
+     "usedBy": []
+    }
+   ],
+   "section": "§3",
+   "excerpt": {
+    "text": "The monodromy representations of the braid group for these two connections agree on each generator, up to an explicit exponential in the weights and a sign.",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-math-0009181v3/corollary-3-6.png",
+    "page": 8,
+    "width": 973,
+    "height": 364,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
+   }
+  },
+  {
+   "claim": "arxiv-math-0009181v3#lemma:5.2",
+   "kind": "lemma",
+   "number": "5.2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QMat.split_comodule",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/QMat/Coaction.lean",
+      "line": 354
+     },
+     "package": "qou",
+     "module": "MathlibExt.QMat.Coaction",
+     "href": "en/lean/qou/#/m/MathlibExt.QMat.Coaction/QMat.split_comodule",
+     "description": {
+      "layer": "L2",
+      "text": "**Toledano Laredo, Lemma 5.2.** The isomorphism `Φ : p₁ ⊗ ⋯ ⊗ p_n ↦ c₁(p₁) ⋯ c_n(p_n)` from the\n`n`-th tensor power of the functions on one column to the functions on `k × n` quantum matrices is a\nmap of left comodules over the functions on `k × k` quantum matrices. The isomorphism\n`Ψ : q₁ ⊗ ⋯ ⊗ q_k ↦ r₁(q₁) ⋯ r_k(q_k)` from the `k`-th tensor power of the functions on one row is a\nmap of right comodules over the functions on `n × n` quantum matrices. Both preserve the degree."
+     },
+     "usedBy": []
+    }
+   ],
+   "section": "§5",
+   "excerpt": {
+    "text": "The functions on quantum k x n matrices are the n-th tensor power of the functions on one column, as graded left comodules over the functions on quantum k x k matrices, by the ordered product of the columns; and they are the k-th tensor power of the functions on one row, as graded right comodules over the functions on quantum n x n matrices.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-math-0009181v3#lemma:6.1",
+   "kind": "lemma",
+   "number": "6.1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Mass.QuantumSl2.Alg.pair_decomposition",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/QuantumPairDecomposition.lean",
+      "line": 339
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.QuantumPairDecomposition",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.QuantumPairDecomposition/QOU.Mass.QuantumSl2.Alg.pair_decomposition",
+     "description": {
+      "layer": "L2",
+      "text": "**Toledano Laredo, Lemma 6.1.** Let the quantum integers be units in the commutative ring `R`,\nand let the values of `χ` differ by units. Then `S^{μ₁} ⊗ S^{μ₂}` is the direct sum of the\nsubmodules that the vectors `v_i = highVec i`, `0 ≤ i ≤ min(μ₁, μ₂)`, generate. The vector `v_i` has\nthe weight `(μ₁ + μ₂ - i, i, 0, …, 0)`, and every `E_p` kills it. The summand of `v_i` is simple\nmodulo every maximal ideal `I` of `R`."
+     },
+     "usedBy": []
+    }
+   ],
+   "section": "§6",
+   "excerpt": {
+    "text": "The tensor product of two quantum symmetric powers of C^k is the direct sum of the simple modules of highest weight (mu_1 + mu_2 - i, i), with an explicit formula for the highest weight vectors.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-math-0009181v3#proposition:3.3",
+   "kind": "proposition",
+   "number": "3.3",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidsAndKnots.CasimirFlatness.MatrixWeyl.casimirK_eq",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/CasimirKZDuality.lean",
+      "line": 106
+     },
+     "package": "qou",
+     "module": "QOU.BraidsAndKnots.CasimirKZDuality",
+     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.CasimirKZDuality/QOU.BraidsAndKnots.CasimirFlatness.MatrixWeyl.casimirK_eq",
+     "description": {
+      "layer": "L2",
+      "text": "**Toledano Laredo, Proposition 3.3.** `K_ij = 2 Ω_ij + x_ii + x_jj` for `i ≠ j`."
+     },
+     "usedBy": []
+    }
+   ],
+   "section": "§3",
+   "excerpt": {
+    "text": "On polynomials in a k x n matrix, twice the split Casimir of gl_k on the columns i, j is the Casimir operator kappa_ij of gl_n minus the weights E_ii + E_jj.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-math-0009181v3#theorem:2.2",
+   "kind": "theorem",
+   "number": "2.2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "CasimirRoots.casimir_connection_flat",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CasimirRoots/SemisimpleConnection.lean",
+      "line": 136
+     },
+     "package": "qou",
+     "module": "MathlibExt.CasimirRoots.SemisimpleConnection",
+     "href": "en/lean/qou/#/m/MathlibExt.CasimirRoots.SemisimpleConnection/CasimirRoots.casimir_connection_flat",
+     "description": {
+      "layer": "L2",
+      "text": "**The Casimir connection of a semisimple Lie algebra is flat.** Let `L` have trivial radical, for example let `L` be simple, `H` a\nCartan subalgebra with coordinates, `Φ` the roots, `P` a choice of positive roots, and `x v` root vectors with `(x v, x (-v)) = 1`. On the functions on\nthe regular part of `H` with values in any `L`-module `M`, the operators\n`∇ᵢ = ∂ᵢ - h ∑ (∂ᵢ v / v) (x v x (-v) + x (-v) x v)`, the sum over `v ∈ P`, commute with each other, for every `h`.\n\nThe source takes a simple complex Lie algebra with any invariant form. Such a form is a multiple of the Killing form, so another choice\nonly changes `h`. Root vectors and positive roots as in the hypotheses exist: `exists_rootVectors`. So do the `∂ᵢ`: `exists_partial`.\nThe second form of the connection in the source, with `h / 2` and the sum over all roots, is `casimirOp_roots`. For other rings of\nfunctions, such as the holomorphic ones, use `casimirOp_commute`."
+     },
+     "usedBy": []
+    }
+   ],
+   "section": "§2",
+   "excerpt": {
+    "text": "For a complex semisimple Lie algebra and a finite-dimensional module, the Casimir connection d - h sum of kappa_alpha d(alpha)/alpha over the positive roots is flat.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-math-0009181v3#theorem:3.5",
+   "kind": "theorem",
+   "number": "3.5",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidsAndKnots.CasimirFlatness.isHorizontal_kz_iff_casimir",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy/HorizontalSections.lean",
+      "line": 59
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.HorizontalSections",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.HorizontalSections/QOU.BraidsAndKnots.CasimirFlatness.isHorizontal_kz_iff_casimir",
+     "description": {
+      "layer": "L2",
+      "text": "**Toledano Laredo, Theorem 3.5.** Let `f` take values in the vectors of highest weight `λ` in\n`S^{μ_1} ℂ^k ⊗ ⋯ ⊗ S^{μ_n} ℂ^k`. Then `f` is a horizontal section of the Knizhnik–Zamolodchikov\nconnection of `𝔰𝔩_k` with parameter `2h` if and only if\n`g = f · ∏_{i<j} (z_i - z_j)^{h (μ_i + μ_j + 2 μ_i μ_j / k)}` is a horizontal section of the Casimir\nconnection of `𝔤𝔩_n` with parameter `h`."
+     },
+     "usedBy": []
+    }
+   ],
+   "section": "§3",
+   "excerpt": {
+    "text": "On the vectors of highest weight lambda in the tensor product of the symmetric powers of degrees mu_1, ..., mu_n, a function f is a horizontal section of the Knizhnik-Zamolodchikov connection of sl_k with parameter 2h exactly when f times the product of (z_i - z_j)^(h (mu_i + mu_j + 2 mu_i mu_j / k)) is one of the Casimir connection of gl_n with parameter h.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-math-0009181v3#theorem:5.1",
+   "kind": "theorem",
+   "number": "5.1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QMat.exists_homogBasis",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/QMat/GlGraded.lean",
+      "line": 111
+     },
+     "package": "qou",
+     "module": "MathlibExt.QMat.GlGraded",
+     "href": "en/lean/qou/#/m/MathlibExt.QMat.GlGraded/QMat.exists_homogBasis",
+     "description": {
+      "layer": "L2",
+      "text": "**Parshall–Wang**: the ordered monomials of degree `d` are a basis of the component of\ndegree `d`."
+     },
+     "usedBy": []
+    }
+   ],
+   "section": "§5",
+   "excerpt": {
+    "text": "Parshall and Wang: the ordered monomials in the entries of a quantum k x n matrix are linearly independent; those of degree d are a basis of the homogeneous component of degree d.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-math-0009181v3#theorem:5.4",
+   "kind": "theorem",
+   "number": "5.4",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QMat.dualPair",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/QMat/DualPair.lean",
+      "line": 59
+     },
+     "package": "qou",
+     "module": "MathlibExt.QMat.DualPair",
+     "href": "en/lean/qou/#/m/MathlibExt.QMat.DualPair/QMat.dualPair",
+     "description": {
+      "layer": "L2",
+      "text": "**Toledano Laredo, the dual pair.**\n\n1. `U_q(𝔤𝔩_k) ⊗ U_q(𝔤𝔩_n)` acts on the functions on quantum `k × n` matrices. Both factors act on a\n   product by their coproduct and on `1` by their counit, and the homogeneous components are\n   invariant.\n2. `p₁ ⊗ ⋯ ⊗ p_n ↦ c₁(p₁) ⋯ c_n(p_n)` is an isomorphism of graded `U_q(𝔤𝔩_k)`-modules from the\n   `n`-th tensor power of the functions on a column, and `q₁ ⊗ ⋯ ⊗ q_k ↦ r₁(q₁) ⋯ r_k(q_k)` is an\n   isomorphism of graded `U_q(𝔤𝔩_n)`-modules from the `k`-th tensor power of the functions on a row.\n3. The generators act on the ordered monomials by (5.17)–(5.22)."
+     },
+     "usedBy": []
+    }
+   ],
+   "section": "§5",
+   "excerpt": {
+    "text": "Functions on quantum k x n matrices are an algebra module over the quantum groups of gl_k and gl_n; as modules they are tensor products of the functions on the columns and on the rows; the generators act on monomials by explicit formulas.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-math-0009181v3#theorem:6.5",
+   "kind": "theorem",
+   "number": "6.5",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.SchurWeyl.MatrixFock.colL_weylOp",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/MatrixQuantum.lean",
+      "line": 152
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.MatrixQuantum",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.MatrixQuantum/QOU.SchurWeyl.MatrixFock.colL_weylOp",
+     "description": {
+      "layer": "L2",
+      "text": "**The quantum Weyl group element is the R-matrix braiding** of two adjacent columns, times `(−q)^d`.\n\nHere `K` only has to be larger than the degrees, and the R-matrix is that of `U_q(𝔤𝔩_{n+1})`. The R-matrix of `U_q(𝔰𝔩_{n+1})`, which the source uses, is\n`q^{−d d'/(n+1)}` times this one on columns of degrees `d`, `d'`."
+     },
+     "usedBy": []
+    }
+   ],
+   "section": "§6",
+   "excerpt": {
+    "text": "The R-matrix action on two columns of a quantum matrix is the quantum Weyl group element of the columns, up to an explicit factor in the Cartan part.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-math-0009181v3#theorem:7.1",
+   "kind": "theorem",
+   "number": "7.1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "KZHolonomy.toledano_laredo_orbit",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy/ToledanoLaredoOrbit.lean",
+      "line": 46
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.ToledanoLaredoOrbit",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.ToledanoLaredoOrbit/KZHolonomy.toledano_laredo_orbit",
+     "description": {
+      "layer": "L2",
+      "text": "**Toledano Laredo's theorem.** On the sum `V^μ⟦h⟧` of the weight spaces over a Weyl group orbit, the monodromy of the Casimir connection is equivalent to the\nquantum Weyl group action."
+     },
+     "usedBy": [
+      {
+       "label": "prop:colour-tube-monodromy-quantum-weyl",
+       "title": "The colour tube",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/braids-and-knots/colour-tube-monodromy-quantum-weyl.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:colour-tube-monodromy-quantum-weyl"
+      }
+     ]
+    }
+   ],
+   "section": "§7",
+   "excerpt": {
+    "text": "For g = sl_n the monodromy of the Casimir connection is equivalent to the quantum Weyl group action of the braid group.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0009181v3#theorem:2.2",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "2.2",
+    "lean": [
+     {
+      "name": "CasimirRoots.casimir_connection_flat",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.CasimirRoots.SemisimpleConnection/CasimirRoots.casimir_connection_flat"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0009181v3#proposition:3.3",
+    "kind": "proposition",
+    "status": "proved",
+    "number": "3.3",
+    "lean": [
+     {
+      "name": "QOU.BraidsAndKnots.CasimirFlatness.MatrixWeyl.casimirK_eq",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.CasimirKZDuality/QOU.BraidsAndKnots.CasimirFlatness.MatrixWeyl.casimirK_eq"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0009181v3#theorem:3.5",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "3.5",
+    "lean": [
+     {
+      "name": "QOU.BraidsAndKnots.CasimirFlatness.isHorizontal_kz_iff_casimir",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.HorizontalSections/QOU.BraidsAndKnots.CasimirFlatness.isHorizontal_kz_iff_casimir"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0009181v3#corollary:3.6",
+    "kind": "corollary",
+    "status": "proved",
+    "number": "3.6",
+    "lean": [
+     {
+      "name": "KZHolonomy.casimir_slKZ",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.TraceFreeKZ/KZHolonomy.casimir_slKZ"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0009181v3#theorem:5.1",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "5.1",
+    "lean": [
+     {
+      "name": "QMat.exists_homogBasis",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.QMat.GlGraded/QMat.exists_homogBasis"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0009181v3#theorem:5.4",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "5.4",
+    "lean": [
+     {
+      "name": "QMat.dualPair",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.QMat.DualPair/QMat.dualPair"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0009181v3#lemma:5.2",
+    "kind": "lemma",
+    "status": "proved",
+    "number": "5.2",
+    "lean": [
+     {
+      "name": "QMat.split_comodule",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.QMat.Coaction/QMat.split_comodule"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0009181v3#lemma:6.1",
+    "kind": "lemma",
+    "status": "proved",
+    "number": "6.1",
+    "lean": [
+     {
+      "name": "QOU.Mass.QuantumSl2.Alg.pair_decomposition",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.QuantumPairDecomposition/QOU.Mass.QuantumSl2.Alg.pair_decomposition"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0009181v3#theorem:6.5",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "6.5",
+    "lean": [
+     {
+      "name": "QOU.SchurWeyl.MatrixFock.colL_weylOp",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.MatrixQuantum/QOU.SchurWeyl.MatrixFock.colL_weylOp"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0009181v3#theorem:7.1",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "7.1",
+    "lean": [
+     {
+      "name": "KZHolonomy.toledano_laredo_orbit",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.ToledanoLaredoOrbit/KZHolonomy.toledano_laredo_orbit"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "proved": 10
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 84,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy",
+     "files": 28,
+     "href": "https://github.com/litlfred/qou/tree/05384aacf62ead54c5b88f45f4677f6ce0f3d16e/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 24,
+     "href": "https://github.com/litlfred/qou/tree/05384aacf62ead54c5b88f45f4677f6ce0f3d16e/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/QMat",
+     "files": 17,
+     "href": "https://github.com/litlfred/qou/tree/05384aacf62ead54c5b88f45f4677f6ce0f3d16e/folio/quantum-observable-universe/lean/MathlibExt/QMat"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
+     "files": 7,
+     "href": "https://github.com/litlfred/qou/tree/05384aacf62ead54c5b88f45f4677f6ce0f3d16e/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/CasimirRoots",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/05384aacf62ead54c5b88f45f4677f6ce0f3d16e/folio/quantum-observable-universe/lean/MathlibExt/CasimirRoots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/05384aacf62ead54c5b88f45f4677f6ce0f3d16e/folio/quantum-observable-universe/braids-and-knots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KZHolonomy/Cabling",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/05384aacf62ead54c5b88f45f4677f6ce0f3d16e/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KZHolonomy/Cabling"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "A Kohno-Drinfeld theorem for quantum Weyl groups",
+  "reference": "toledano-laredo2000",
+  "authors": [
+   "Valerio Toledano Laredo"
+  ],
+  "issued": "2000",
+  "container": "arXiv",
+  "url": "https://arxiv.org/abs/math/0009181"
+ }
+}
