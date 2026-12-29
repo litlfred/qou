@@ -398,7 +398,7 @@ end Ring
 theorem chebyshev_three_terms {K A : Type*} [CommRing K] [Ring A] [Algebra K A] {N : ℕ} (hN : 0 < N) {Q Q' : K} (hQ : Q * Q' = 1)
     (hc : (Polynomial.cyclotomic N K).IsRoot Q) (a : Aˣ) (b : A) (h : a * b = Q • (b * a)) :
     Polynomial.aeval (a + ↑a⁻¹ + b : A) (Polynomial.Chebyshev.C K N) = (a : A) ^ N + (↑a⁻¹ : A) ^ N + b ^ N := by
-  let φ : LaurentPolynomial K →ₐ[K] A := AddMonoidAlgebra.lift K ℤ A ((Units.coeHom A).comp (zpowersHom Aˣ a))
+  let φ : LaurentPolynomial K →ₐ[K] A := AddMonoidAlgebra.lift K A ℤ ((Units.coeHom A).comp (zpowersHom Aˣ a))
   have f1 : φ (LaurentPolynomial.T 1) = a := by
     exact (AddMonoidAlgebra.lift_single _ _ _).trans (by simp)
   have f2 : φ (LaurentPolynomial.T (-1)) = (↑a⁻¹ : A) := by

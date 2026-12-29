@@ -359,7 +359,8 @@ theorem mult_functions (u : R) (hu : u * Fintype.card G = 1) {X : Type*} [MulAct
         rw [one_smul] at h1
         change ∑ k, (S.c r (a x₀)⁻¹ k i : R) * w k = _
         rw [h1]
-        simp [S.c_one]
+        simp [fun x => S.c_one r x (i : Fin (S.d r))]
+        exact (Finset.sum_ite_eq' Finset.univ (i : Fin (S.d r)) (fun x => w x)).trans (if_pos (Finset.mem_univ _))
   have e := (LinearEquiv.ofBijective f hf).trans (S.dual.fixedTuple_equiv H (u * m) hw r R).some
   rw [S.rank_dual H r] at e
   exact ⟨e⟩

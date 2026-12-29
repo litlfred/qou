@@ -120,7 +120,7 @@ theorem discr_of_charpoly (f : ℤ[X]) [hirr : Fact (Irreducible (f.map (Int.cas
     have h1 : AdjoinRoot.root (f.map (Int.castRingHom ℚ)) ∈ Algebra.adjoin ℚ {δ} := by
       rw [← hgen]; exact aeval_mem_adjoin_singleton ℚ δ
     refine top_le_iff.1 ?_
-    rw [← AdjoinRoot.adjoinRoot_eq_top (f := f.map (Int.castRingHom ℚ))]
+    erw [← AdjoinRoot.adjoinRoot_eq_top (f := f.map (Int.castRingHom ℚ))]
     exact Algebra.adjoin_le (Set.singleton_subset_iff.2 h1)
   let B := PowerBasis.ofAdjoinEqTop hint htop
   have hBdim : B.dim = f.natDegree := by rw [← B.finrank, (pb f).finrank, hdim]
@@ -130,7 +130,7 @@ theorem discr_of_charpoly (f : ℤ[X]) [hirr : Fact (Irreducible (f.map (Int.cas
     exact le_of_eq (PowerBasis.ofAdjoinEqTop_dim hint htop)
   constructor
   · have hmp : minpoly ℚ (pb f).gen = f.map (Int.castRingHom ℚ) := by
-      rw [AdjoinRoot.powerBasis_gen, AdjoinRoot.minpoly_root hirr.out.ne_zero, (hf.map _).leadingCoeff,
+      erw [AdjoinRoot.powerBasis_gen, AdjoinRoot.minpoly_root hirr.out.ne_zero, (hf.map _).leadingCoeff,
         inv_one, C_1, mul_one]
     have hd : aeval (pb f).gen (derivative (minpoly ℚ (pb f).gen)) = δ := by
       rw [hmp, AdjoinRoot.powerBasis_gen, derivative_map, hδ]

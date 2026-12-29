@@ -85,7 +85,8 @@ theorem subset_step (N : Finset ι) {t : ι} (ht : t ∉ N) (j : ℕ) {L : List 
     exact ⟨fun h => ⟨fun s hs => ⟨h.1.1 hs, h.2 s hs⟩, h.1.2⟩, fun h => ⟨⟨fun s hs => (h.1 hs).1, h.2⟩, fun s hs => (h.1 hs).2⟩⟩
   funext u
   by_cases hu : u = t
-  · rw [if_pos hu, if_pos hu, hc, decide_eq_decide.2 (odd_choose_two_pow j _), Bool.decide_eq_true]
+  · rw [if_pos hu, if_pos hu, hc]
+    simp only [odd_choose_two_pow, Bool.decide_eq_true]
   · rw [if_neg hu, if_neg hu]
 
 end MathlibExt.ReversibleGates

@@ -50,7 +50,8 @@ theorem volume_charge (c : n → R) (v : n → n → R) :
         exact (Pi.basisFun R n).det.map_eq_zero_of_eq _ (by simp only [hab]) hne
       rw [this, mul_zero, mul_zero]
   have := congrArg (fun f => f v) key
-  simpa only [hL, MultilinearMap.smul_apply, smul_eq_mul] using this
+  simp only [hL, MultilinearMap.smul_apply, smul_eq_mul] at this
+  exact this
 
 /-- The charge preserves the volume form exactly when its weights sum to `0`. -/
 theorem volume_preserved_iff (c : n → R) :

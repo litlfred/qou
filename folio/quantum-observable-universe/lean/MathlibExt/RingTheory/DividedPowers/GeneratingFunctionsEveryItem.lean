@@ -20,7 +20,7 @@ variable {A : Type*} [CommRing A]
 /-- **A linear differential equation of the first order.** Over a `ℚ`-algebra, `F' = G' F` with
 `F(0) = 1` and `G(0) = 0` gives `F = exp G`. -/
 theorem eq_exp_of_ode [Algebra ℚ A] {F G : A⟦X⟧} (hF : constantCoeff F = 1) (hG : constantCoeff G = 0)
-    (h : d⁄dX A F = d⁄dX A G * F) : F = (exp A).subst G := by
+    (h : d⁄dX F = d⁄dX G * F) : F = (exp A).subst G := by
   obtain ⟨S, ⟨h0, hS⟩, -⟩ := existsUnique_log hF
   have hu : IsUnit F := isUnit_iff_constantCoeff.2 (by rw [hF]; exact isUnit_one)
   have hd := derivative_exp_subst h0
@@ -91,10 +91,10 @@ moment–cumulant recursion gives `F_μ' = F_κ' F_μ`; (3) the involution numbe
 the numbers `B'ₙ` solve the recursion, so `(Σ B'ₙ γₙ(a) Xⁿ)(1 − e^{−aX}) = aX`. -/
 theorem generating_functions_every_item {a : A} (ha : a ∈ I) :
     ((∀ b c : ℕ → A, dpSeries hI b a * dpSeries hI c a = dpSeries hI (binConv b c) a) ∧
-     (∀ b : ℕ → A, d⁄dX A (dpSeries hI b a) = C a * dpSeries hI (fun n => b (n + 1)) a)) ∧
+     (∀ b : ℕ → A, d⁄dX (dpSeries hI b a) = C a * dpSeries hI (fun n => b (n + 1)) a)) ∧
     (∀ μ κ : ℕ → A, (∀ n, μ (n + 1) = binConv (fun i => κ (i + 1)) μ n) →
-      d⁄dX A (dpSeries hI μ a) = d⁄dX A (dpSeries hI κ a) * dpSeries hI μ a) ∧
-    (d⁄dX A (dpSeries hI (fun n => (involution n : A)) a) =
+      d⁄dX (dpSeries hI μ a) = d⁄dX (dpSeries hI κ a) * dpSeries hI μ a) ∧
+    (d⁄dX (dpSeries hI (fun n => (involution n : A)) a) =
       (C a + C (a ^ 2) * X) * dpSeries hI (fun n => (involution n : A)) a) ∧
     (∀ b : ℕ → A, (∀ n, binConv b (fun j => if j = 0 then 0 else (-1) ^ (j + 1)) n =
         if n = 1 then 1 else 0) → dpSeries hI b a * (1 - hI.exp (-a)) = C a * X) ∧
