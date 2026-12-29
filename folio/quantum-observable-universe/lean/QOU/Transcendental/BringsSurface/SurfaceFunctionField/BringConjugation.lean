@@ -134,9 +134,9 @@ theorem bring_conjugation : ∃ (F : X.X → X.X → Fin 5 → ℂ) (Φ : Perm (
     rintro ⟨γ, n, rfl⟩
     rcases Int.even_or_odd' n with ⟨k, rfl | rfl⟩
     · refine Or.inl (Subtype.ext ?_)
-      simp [zpow_mul, zpow_two, hCC]
+      simp [zpow_mul, sq, hCC]
     · refine Or.inr ?_
-      simp [zpow_add, zpow_mul, zpow_two, hCC]
+      simp [zpow_add, zpow_mul, sq, hCC]
   let ι : Perm (Fin 5) →* Perm X.X := (biholo X.X).subtype.comp Φ.toMonoidHom
   have hcz : ∀ π (γ : Subgroup.zpowers C), Commute (ι π) ((Subgroup.zpowers C).subtype γ) := fun π γ => by
     rcases hz γ with rfl | h
