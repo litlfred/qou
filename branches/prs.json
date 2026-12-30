@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T04:02:08Z",
- "generatedBy": "preview-index.yml run 52675489268",
+ "generatedAt": "2026-12-30T04:58:51Z",
+ "generatedBy": "preview-index.yml run 52682890703",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,13 +110,64 @@
  },
  "prs": [
   {
+   "number": 21709,
+   "title": "chore(qa): post-#21664 meqou-* audit scopes, 3 retired orphaned attestation stores, and 5 cold QA reviews (qou-5vkl)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a2b06defe881065d506ea7a86a4372ac4008fcb6",
+   "branch": "claude/post-meqou-split-audit-and-qa-hygiene-2026-12-30",
+   "updatedAt": "2026-12-30T04:37:10Z",
+   "createdAt": "2026-12-30T04:37:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 21654,
+   "title": "Drain SCRIPT_MISSING 8->0, lock in saddle-exactness drains, and clear fmin false-fits (qou-7aum, qou-sdx0)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "fdccdc3b9cec90337c33d042da25fe2d5981f80f",
+   "branch": "claude/stabilize-script-missing-and-saddle-2026-12-29",
+   "updatedAt": "2026-12-30T04:14:42Z",
+   "createdAt": "2026-12-29T23:56:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
+   }
+  },
+  {
+   "number": 21688,
+   "title": "chore(qa,beans): skip beans/defs/README.md in check-beans.sh and cold-review 15 Wave-4 proved blocks",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "da279d79632b0c0574a56472451240af88c10ba3",
+   "branch": "claude/stabilize-check-beans-readme-and-qa-batch3-2026-12-30",
+   "updatedAt": "2026-12-30T04:11:59Z",
+   "createdAt": "2026-12-30T01:44:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_07f1ab4f40d2427a81101017b4d5f3de"
+   }
+  },
+  {
    "number": 21687,
    "title": "Pull the Galois braid cells and the Reeb divisor up to Volume 1",
    "stage": "draft",
    "labels": [],
-   "head": "d75d616323505df70d4022dd8036ea39e57f232e",
+   "head": "0bafc32de2c3b011d140c2e9f7e6f33e7ff52f9b",
    "branch": "claude/pull-up-galois-braid-cells-2026-12-30",
-   "updatedAt": "2026-12-30T04:01:34Z",
+   "updatedAt": "2026-12-30T04:11:05Z",
    "createdAt": "2026-12-30T01:43:09Z",
    "author": "litlfred",
    "thread": {
@@ -129,9 +180,9 @@
    "title": "Move the measurement chapter to Volume 0 (Foundations)",
    "stage": "draft",
    "labels": [],
-   "head": "0fde8c622089369c34d37ff9d9c598bfc487dbd6",
+   "head": "7590e55fabfbbe2d4efdea61a94c7366ca27decf",
    "branch": "claude/measurement-to-foundations-2026-12-30",
-   "updatedAt": "2026-12-30T04:01:31Z",
+   "updatedAt": "2026-12-30T04:11:04Z",
    "createdAt": "2026-12-30T01:24:22Z",
    "author": "litlfred",
    "thread": {
@@ -144,9 +195,9 @@
    "title": "Move gravity and stochastic mechanics general results into the aether chapter",
    "stage": "draft",
    "labels": [],
-   "head": "ccce4fb4f641934092d12ecba39815fcf7e23a1a",
+   "head": "b1d414273b49660fb9afb58b885e9283045d1476",
    "branch": "claude/gravity-stochastic-into-aether-2026-12-30",
-   "updatedAt": "2026-12-30T04:01:28Z",
+   "updatedAt": "2026-12-30T04:11:03Z",
    "createdAt": "2026-12-30T01:04:54Z",
    "author": "litlfred",
    "thread": {
@@ -155,20 +206,37 @@
    }
   },
   {
-   "number": 21658,
-   "title": "chore(qa): resolve F29 regression on n47 probe, shrink clean baselines, and restamp 102 citation-drift QA verdicts (qou-5vkl)",
+   "number": 21678,
+   "title": "qa(attestations): migrate and cold-review 15 legacy .qa.json proved blocks to 4-key attestations (qou-5vkl)",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "a9ac8b7807597ca2f5f4a6203c4d5d5d321cc1ba",
-   "branch": "claude/stabilize-f29-and-ratchet-shrinks-2026-12-29",
-   "updatedAt": "2026-12-30T03:56:51Z",
-   "createdAt": "2026-12-30T00:16:39Z",
+   "head": "58c5043e7d71912cfed4b11cc3afbd7f86895f40",
+   "branch": "claude/stabilize-qa-store-migrations-batch2-2026-12-30",
+   "updatedAt": "2026-12-30T04:10:59Z",
+   "createdAt": "2026-12-30T01:11:04Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_07f1ab4f40d2427a81101017b4d5f3de"
+   }
+  },
+  {
+   "number": 21690,
+   "title": "lean(m8zb): attach @[deprecated] to remaining duplicate cellContent and axialDistance helpers",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "be619c53e2870168f621aeb61bbca6ae206186ff",
+   "branch": "claude/m8zb-deprecate-cellcontent-copies-2026-12-30",
+   "updatedAt": "2026-12-30T04:10:58Z",
+   "createdAt": "2026-12-30T01:50:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_553e3ab2d4054519984f5c6e8f19df5d"
    }
   },
   {
@@ -178,10 +246,112 @@
    "labels": [
     "ready-to-merge"
    ],
-   "head": "1711e900c32d3b91854dd35538247bedcdbfd745",
+   "head": "3d62dea0af0e4b736a30d490ef81fce4a9bbfb85",
    "branch": "claude/stabilize-wave5-cold-qa-attestations-2026-12-30",
-   "updatedAt": "2026-12-30T03:52:34Z",
+   "updatedAt": "2026-12-30T04:10:09Z",
    "createdAt": "2026-12-30T01:32:45Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 21669,
+   "title": "qa(attestations): migrate 8 legacy .qa.json stores and cold-review 15 result-completeness blocks (qou-5vkl)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6aae10b62395ed6f2a0edb1bed9ea6f9ad681677",
+   "branch": "claude/stabilize-result-completeness-migrations-reviews-2026-12-30",
+   "updatedAt": "2026-12-30T04:09:59Z",
+   "createdAt": "2026-12-30T00:55:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_07f1ab4f40d2427a81101017b4d5f3de"
+   }
+  },
+  {
+   "number": 21680,
+   "title": "qa(stabilization): cold 3-round-trip independent attestations on 11 results",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "00fe27c960c30d53d5ac0612099490f435401809",
+   "branch": "claude/stabilize-wave4-cold-qa-attestations-2026-12-30",
+   "updatedAt": "2026-12-30T04:09:46Z",
+   "createdAt": "2026-12-30T01:17:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 21671,
+   "title": "qa(stabilization): cold 3-round-trip independent attestations on 9 Dec 27-29 propositions",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b2e9d06edf628d64a84362dc34069d23a11b124a",
+   "branch": "claude/stabilize-wave3-cold-qa-attestations-2026-12-30",
+   "updatedAt": "2026-12-30T04:09:23Z",
+   "createdAt": "2026-12-30T01:01:33Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 21660,
+   "title": "qa(sm,foundations): independent 3-round-trip attestations for 6 Dec-29 propositions",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "585c71d9a15ea2a2276e4004c15bb92e2534fd91",
+   "branch": "claude/stabilize-sm-foundations-qa-attestations-2026-12-29",
+   "updatedAt": "2026-12-30T04:09:00Z",
+   "createdAt": "2026-12-30T00:34:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 21658,
+   "title": "chore(qa): resolve F29 regression on n47 probe, shrink clean baselines, and restamp 102 citation-drift QA verdicts (qou-5vkl)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "cea0ec05262eaea8b15e2e0bee2aaa28837c4d5f",
+   "branch": "claude/stabilize-f29-and-ratchet-shrinks-2026-12-29",
+   "updatedAt": "2026-12-30T04:08:42Z",
+   "createdAt": "2026-12-30T00:16:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_07f1ab4f40d2427a81101017b4d5f3de"
+   }
+  },
+  {
+   "number": 21647,
+   "title": "qa(sm3f): independent cold reviews of prop:sm-pair-terms and prop:sm-constituents-complete",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "494e6c1372b3da1e0235d0adcf47622be8312210",
+   "branch": "claude/sm3f-independent-reviews-2026-12-29",
+   "updatedAt": "2026-12-30T04:06:58Z",
+   "createdAt": "2026-12-29T23:30:24Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -320,74 +490,6 @@
    }
   },
   {
-   "number": 21690,
-   "title": "lean(m8zb): attach @[deprecated] to remaining duplicate cellContent and axialDistance helpers",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1459e14594a64436d55d5df91e3aaea46fa92061",
-   "branch": "claude/m8zb-deprecate-cellcontent-copies-2026-12-30",
-   "updatedAt": "2026-12-30T01:50:08Z",
-   "createdAt": "2026-12-30T01:50:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_553e3ab2d4054519984f5c6e8f19df5d"
-   }
-  },
-  {
-   "number": 21688,
-   "title": "chore(qa,beans): skip beans/defs/README.md in check-beans.sh and cold-review 15 Wave-4 proved blocks",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "daaf47773ca3dabe86ce2294f03d8ce14b0d211c",
-   "branch": "claude/stabilize-check-beans-readme-and-qa-batch3-2026-12-30",
-   "updatedAt": "2026-12-30T01:44:07Z",
-   "createdAt": "2026-12-30T01:44:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_07f1ab4f40d2427a81101017b4d5f3de"
-   }
-  },
-  {
-   "number": 21680,
-   "title": "qa(stabilization): cold 3-round-trip independent attestations on 11 results",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "dfe846fef76733ce294db23d44c9ba6f105ca957",
-   "branch": "claude/stabilize-wave4-cold-qa-attestations-2026-12-30",
-   "updatedAt": "2026-12-30T01:17:42Z",
-   "createdAt": "2026-12-30T01:17:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 21678,
-   "title": "qa(attestations): migrate and cold-review 15 legacy .qa.json proved blocks to 4-key attestations (qou-5vkl)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "478b342cd576885e3b6ebd663891c8a943a9a256",
-   "branch": "claude/stabilize-qa-store-migrations-batch2-2026-12-30",
-   "updatedAt": "2026-12-30T01:11:06Z",
-   "createdAt": "2026-12-30T01:11:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_07f1ab4f40d2427a81101017b4d5f3de"
-   }
-  },
-  {
    "number": 21673,
    "title": "Drain disjoint post-hoc comparison MIX regression in n20_f5 Weinberg period probe (qou-5vkl)",
    "stage": "merge",
@@ -402,40 +504,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
-   }
-  },
-  {
-   "number": 21671,
-   "title": "qa(stabilization): cold 3-round-trip independent attestations on 9 Dec 27-29 propositions",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "36596a170ee8d3e4d5d5e118c52974512ae86c6b",
-   "branch": "claude/stabilize-wave3-cold-qa-attestations-2026-12-30",
-   "updatedAt": "2026-12-30T01:01:38Z",
-   "createdAt": "2026-12-30T01:01:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 21669,
-   "title": "qa(attestations): migrate 8 legacy .qa.json stores and cold-review 15 result-completeness blocks (qou-5vkl)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "0854f6921f2c9a497437d053b59273c6d3d33c74",
-   "branch": "claude/stabilize-result-completeness-migrations-reviews-2026-12-30",
-   "updatedAt": "2026-12-30T00:55:46Z",
-   "createdAt": "2026-12-30T00:55:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_07f1ab4f40d2427a81101017b4d5f3de"
    }
   },
   {
@@ -471,23 +539,6 @@
    }
   },
   {
-   "number": 21660,
-   "title": "qa(sm,foundations): independent 3-round-trip attestations for 6 Dec-29 propositions",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7501c2c4de259bbbb4bc93412346658319b3289f",
-   "branch": "claude/stabilize-sm-foundations-qa-attestations-2026-12-29",
-   "updatedAt": "2026-12-30T00:34:36Z",
-   "createdAt": "2026-12-30T00:34:31Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
    "number": 21651,
    "title": "One spin 1/2 strand near zero mass: vacuum energy within C t of one loop",
    "stage": "ready",
@@ -500,40 +551,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9g5EQ79ercrzuSuHihRkFi"
-   }
-  },
-  {
-   "number": 21654,
-   "title": "Drain SCRIPT_MISSING 8->0, lock in saddle-exactness drains, and clear fmin false-fits (qou-7aum, qou-sdx0)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "bab8c169b62746ffb3962a1845288f295e4d361c",
-   "branch": "claude/stabilize-script-missing-and-saddle-2026-12-29",
-   "updatedAt": "2026-12-29T23:56:51Z",
-   "createdAt": "2026-12-29T23:56:48Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
-   }
-  },
-  {
-   "number": 21647,
-   "title": "qa(sm3f): independent cold reviews of prop:sm-pair-terms and prop:sm-constituents-complete",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "466c0b0507a4203b4628d7a7e7df494f8aea6098",
-   "branch": "claude/sm3f-independent-reviews-2026-12-29",
-   "updatedAt": "2026-12-29T23:30:26Z",
-   "createdAt": "2026-12-29T23:30:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
    }
   },
   {
