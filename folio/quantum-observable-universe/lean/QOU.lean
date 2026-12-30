@@ -3328,7 +3328,6 @@ import MathlibExt.StrandAntisymmetriser
 import MathlibExt.StrandDimension
 import MathlibExt.ExteriorStatesOfASum
 import MathlibExt.StrandDuality
-import MathlibExt.HiddenCharge
 import MathlibExt.RegularRank
 import MathlibExt.ExactChain
 import MathlibExt.VolumeFormChain
@@ -5505,6 +5504,7 @@ import QOU.Nuclear.AdmissibleAgreementDeterminesClass
 import QOU.Nuclear.AfreeThetaConstraint
 import QOU.Nuclear.AlphaClusterDumbBellAndHaloGeometry
 import QOU.Nuclear.AlphaClusterFccSaturationAndPeak
+import QOU.Nuclear.AlphaDecayPauliSwitchAndMacroMicroQAlphaBridge
 import QOU.Nuclear.AlphaDecayWKBGamowAndGeigerNuttallBridge
 import QOU.Nuclear.AlphaFormationCeiling
 import QOU.Nuclear.AlphaHolePair
@@ -6376,6 +6376,7 @@ import QOU.StandardModel.BringGenerationSplitAndCKMTexture
 import QOU.StandardModel.BringMultiplicityPlane
 import QOU.StandardModel.BringPrymRiemannRochGenerations
 import QOU.StandardModel.BringS5HyperplaneSchurQuadraticIsotropyN64
+import QOU.StandardModel.BringSectorChartTransitionAndKoideIsogenyBridge
 import QOU.StandardModel.BringStokesArea
 import QOU.StandardModel.BringThreeGenerationsAndTauSatellite
 import QOU.StandardModel.BringTwistFlipsHypercharge
@@ -6456,6 +6457,7 @@ import QOU.StandardModel.DeltaOmegaKStarDecaysBridge
 import QOU.StandardModel.DiracLargeNumbersEddingtonAndDickeBridge
 import QOU.StandardModel.DiscreteFCCKoszul1uQuenchingAndPureBetaClosureBridge
 import QOU.StandardModel.DiscreteVacuumPolarizationAndEwpoClosure
+import QOU.StandardModel.DoubleBetaFourthPowerQuenchingAnd0nuDiscoveryBridge
 import QOU.StandardModel.DoubleBetaPhaseSpaceBridge
 import QOU.StandardModel.DoublyHeavyBaryonsBcAndTetraquarksBridge
 import QOU.StandardModel.DownSectorLRRunningAndGJBridge
@@ -17985,3 +17987,4 @@ import QOU.MassTheory.HiggsTopWidthsAndBaryonKoszulBridge
 import QOU.StandardModel.A4StarFluidIsotropyAndEnsembleNSViscosityBridge
 import QOU.MassTheory.ChiralThreeBodyGMOAndWZPrecisionBridge
 import QOU.MassTheory.QuarkoniaEtaPrimeProtonSpinKoszulBridge
+import QOU.StandardModel.QuantumPressureChromaticRedshiftAndWronskianBridge
