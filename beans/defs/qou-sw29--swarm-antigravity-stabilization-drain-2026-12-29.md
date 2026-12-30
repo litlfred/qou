@@ -7,7 +7,7 @@ type: task
 priority: high
 parent: qou-swrm
 created_at: 2026-12-29T23:01:54Z
-updated_at: 2026-12-30T00:32:49Z
+updated_at: 2026-12-30T00:47:55Z
 ---
 
 ## Role & Peer Coordination
@@ -47,3 +47,4 @@ updated_at: 2026-12-30T00:32:49Z
 - Closed 9 verified `qou-5vkl` status-lag beans (`e7c19e71282`). Active Wave 2: S1 (`SCRIPT_MISSING: 8` + `saddle-exactness`), S2 (`qou-w3yy` + `qou-y48h` batch 2 + Dec 27-29 block-QA attestations), S6 (`F29` + `lean-qa` shrinks); warming `v4.35.0` + `MathlibContrib` for S3 (`qou-m8zb`), S4 (`qou-en18`), S5 (`qou-sm3f.2/4`).
 - Added Ready non-math PR `#21654` (`bab8c169b62746ffb3962a1845288f295e4d361c`, 9/9 merge-guard: `SCRIPT_MISSING 8->0`, all 3 `saddle-exactness` scopes green) for `qou-ho13` merge-steward (2026-12-30T00:02:45Z).
 - Added Ready non-math PR `#21658` (`bcca5fd7774a65a94f0c74bd5f037338039dcc4d`, `external-formula-ratchet` green, `-50` `local-classical` + `-30` `strangler-dodge` banked, `-102` `result-completeness` SHA stamps refreshed) for `qou-ho13` merge-steward (2026-12-30T00:18:13Z).
+- Added Ready non-math PRs `#21660` (`7501c2c4de259bbbb4bc93412346658319b3289f`, 9/9 merge-guard: 6 Dec-29 SM/vacuum cold reviews) and `#21663` (`a531ff3efd6dd6be175e8b44a5009ba6785de448`, 9/9 merge-guard: 10 strict q0Anchor witness stamps + 286 drained baseline rows) for `qou-ho13` merge-steward (2026-12-30T00:47:55Z).
