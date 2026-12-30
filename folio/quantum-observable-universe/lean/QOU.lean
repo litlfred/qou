@@ -5824,6 +5824,7 @@ import QOU.Nuclear.NeutronRateDoubled
 import QOU.Nuclear.NeutronReleaseClassical
 import QOU.Nuclear.NeutronSkinAndPygmyDipoleResonanceBridge
 import QOU.Nuclear.NeutronStarEOSTOVAndGW170817Bridge
+import QOU.Nuclear.NuclearCollectiveModeThresholdAndUnifiedSub14MeVBridge
 import QOU.Nuclear.NuclearGDRAndDipolePolarizabilityBridge
 import QOU.Nuclear.NeutronStarFModeAsteroseismologyAndFPeakBridge
 import QOU.Nuclear.NeutronStarRMFEosAndCausality
