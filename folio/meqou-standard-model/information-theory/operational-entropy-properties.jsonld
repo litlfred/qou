@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-operational-entropy-properties",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:operational-entropy-properties",
+  "kind": "remark",
+  "title": "Hausdorff dimension, self-consistency, and regimes of $\\eta_q$",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/def-operational-entropy",
+    "papers/meqou-geometry-and-mass/blocks/prop-reeb-operations-per-planck",
+    "papers/meqou-geometry-and-mass/blocks/def-planck-time",
+    "papers/meqou-standard-model/blocks/rem-julia-set-reeb",
+    "papers/meqou-standard-model/blocks/rem-golden-ratio-degeneration",
+    "papers/meqou-geometry-and-mass/blocks/rem-operational-entropy-self-consistency"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/def-operational-entropy",
+  "tags": [
+    "information-theory",
+    "metric-entropy",
+    "julia-set",
+    "hausdorff-dimension",
+    "manning-mccluskey",
+    "golden-ratio"
+  ],
+  "text": "operational-entropy-properties.md",
+  "provenance": "authored"
+}

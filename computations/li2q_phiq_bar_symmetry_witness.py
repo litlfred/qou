@@ -6,7 +6,7 @@
 between Li_2^q and compact-q-dilog Φ_q.
 
 The boxed identity in `li2q-phiq-bar-symmetrization` (content/
-quantum-observable-universe/braids-and-knots/li2q-phiq-bar-
+meqou-foundations/braids-and-knots/li2q-phiq-bar-
 symmetrization.md) — bar-**symmetrization** (SUM) form
 
     Li_2^q(z) =? ½(log Φ_q(z) + log Φ_{q⁻¹}(z))  +  O((q-1)³ z)

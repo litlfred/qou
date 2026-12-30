@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/climax-volume-mass/vertex-algebra-relations-catalogue",
+    "path": "folio/meqou-geometry-and-mass/climax-volume-mass/vertex-algebra-relations-catalogue"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "01380c215d8a",
+          "ts": "314277a9962a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b88606d6e36aa8022527e1f5c062e848ea1b329f",
+        "notes": "Statement and narrative match QuantumHodgeSquare.lean (star_spec, star_unique, pairing_nondegenerate, star_star, star_star_eq_self_iff, star_star_classical, star_star_two_four); edited blocks now state the proved square."
+      }
+    ]
+  }
+}

@@ -45,7 +45,7 @@ configureChapterProfiles({
 const args = process.argv.slice(2);
 const strict = args.includes("--strict");
 const positional = args.filter(a => !a.startsWith("--"));
-const dir = resolve(positional[0] || "folio/quantum-observable-universe");
+const dir = resolve(positional[0] || "folio/meqou-foundations");
 
 /**
  * Resolve the platform (`folio-assistant`) commit actually being used.
@@ -210,7 +210,7 @@ const result = await validateObjects(dir, { strict });
  * the paper introduces (aether, brane, ...) still warn, as before.
  */
 {
-  const links = await Bun.file(resolve(import.meta.dir, "../folio/quantum-observable-universe/glossary-lean-links.json")).json();
+  const links = await Bun.file(resolve(import.meta.dir, "../folio/meqou-foundations/glossary-lean-links.json")).json();
   const exempt = new Set<string>((links.terms ?? []).map((t: { slug: string }) => `glossary-${t.slug}`));
   // Owner, 2026-12-03: "the qou knowledge graph depends on the little Fred
   // fork mathlib4 knowledge graph. Then that general rule applies for

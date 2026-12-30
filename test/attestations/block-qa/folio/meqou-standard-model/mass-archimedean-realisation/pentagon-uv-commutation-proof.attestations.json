@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-archimedean-realisation/pentagon-uv-commutation-proof",
+    "path": "folio/meqou-standard-model/mass-archimedean-realisation/pentagon-uv-commutation-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f1df999a5007",
+          "ts": "f2582f8d8bf7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ac6b60e7f6187239a4980bac6a667e3bc7fcec4a",
+        "notes": "Narrative follows MathlibExt.GradedQuantumTorus volume_lifts, scalar_lift, scalar_lift_forces step by step"
+      }
+    ]
+  }
+}

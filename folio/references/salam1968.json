@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "salam1968",
+  "type": "paper-conference",
+  "title": "Weak and electromagnetic interactions",
+  "author": [
+    {
+      "family": "Salam",
+      "given": "Abdus"
+    }
+  ],
+  "container-title": "Elementary Particle Theory: Proceedings of the 8th Nobel Symposium",
+  "editor": [
+    {
+      "family": "Svartholm",
+      "given": "N."
+    }
+  ],
+  "publisher": "Almqvist and Wiksell",
+  "publisher-place": "Stockholm",
+  "issued": {
+    "date-parts": [
+      [
+        1968
+      ]
+    ]
+  },
+  "note": "Editor, publisher and year checked 2026-12-29 against reference 32 of Salam's Nobel lecture (https://www.nobelprize.org/uploads/2018/06/salam-lecture.pdf), which gives no title or pages; the title is the usual citation. Full text not read."
+}

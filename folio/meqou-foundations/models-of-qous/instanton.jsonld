@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/ex-instanton",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:instanton",
+  "kind": "example",
+  "title": "Instanton connection",
+  "uses": [
+    "papers/meqou-foundations/blocks/ex-c-quantum-universe",
+    "papers/meqou-foundations/blocks/def-categorical-instanton"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-categorical-instanton",
+  "cites": [
+    "references/tanaka1975",
+    "references/webster1978",
+    "references/dragomir-tomassini2006"
+  ],
+  "tags": [
+    "instanton",
+    "archimedean"
+  ],
+  "leanRef": "qou:QOU.InstantonConnection",
+  "text": "instanton.md",
+  "provenance": "authored"
+}

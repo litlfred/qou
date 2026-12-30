@@ -38,7 +38,7 @@
     },
     {
       "kind": "file",
-      "ref": "issue #15396; `folio/quantum-observable-universe/introduction/intro.md`; `translations/{ar,es,fr,ru,zh}/introduction.po`"
+      "ref": "issue #15396; `folio/meqou-foundations/introduction/intro.md`; `translations/{ar,es,fr,ru,zh}/introduction.po`"
     }
   ],
   "decidedAt": "2026-12-17",

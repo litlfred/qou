@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-schur-weyl-eightfold",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:schur-weyl-eightfold",
+  "kind": "proof",
+  "title": "Proof of the eightfold-way multiplets via quantum Schur--Weyl duality",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-schur-weyl-eightfold",
+    "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality",
+    "papers/meqou-foundations/blocks/prop-weyl-module-dimension",
+    "papers/meqou-foundations/blocks/prop-a2-from-three-strands"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.QuantumGL.eightfold_channels",
+  "leanVerified": true,
+  "text": "schur-weyl-eightfold-proof.md",
+  "provenance": "authored"
+}

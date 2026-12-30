@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "saint-venant1843",
+  "type": "article-journal",
+  "title": "Note à joindre au Mémoire sur la dynamique des fluides, présenté le 14 avril 1834",
+  "author": [
+    {
+      "family": "Barré de Saint-Venant",
+      "given": "Adhémar"
+    }
+  ],
+  "container-title": "Comptes Rendus hebdomadaires des séances de l'Académie des Sciences",
+  "volume": "17",
+  "page": "1240-1243",
+  "issued": {
+    "date-parts": [
+      [
+        1843
+      ]
+    ]
+  },
+  "URL": "https://mathshistory.st-andrews.ac.uk/Biographies/Saint-Venant/",
+  "note": "Title, volume and pages checked 2026-12-29 against the reference list of arXiv:2509.07638; full text not read."
+}

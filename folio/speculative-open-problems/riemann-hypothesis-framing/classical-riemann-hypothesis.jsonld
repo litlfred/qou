@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Classical Riemann hypothesis",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-classical-riemann-zeta"
+    "papers/meqou-geometry-and-mass/blocks/def-classical-riemann-zeta"
   ],
   "tags": [
     "tier:famous",

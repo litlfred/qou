@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "majid2012-wave",
+  "type": "article-journal",
+  "title": "Almost commutative Riemannian geometry: wave operators",
+  "author": [
+    {
+      "family": "Majid",
+      "given": "Shahn"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "DOI": "10.1007/s00220-012-1416-0",
+  "URL": "https://arxiv.org/abs/1009.2201",
+  "note": "arXiv:1009.2201."
+}

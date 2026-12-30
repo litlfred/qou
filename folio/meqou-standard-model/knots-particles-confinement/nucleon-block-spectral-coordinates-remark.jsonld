@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-nucleon-block-spectral-coordinates",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:nucleon-block-spectral-coordinates",
+  "kind": "remark",
+  "title": "The spectral coordinates form an affine space",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-nucleon-block-spectral-coordinates",
+    "papers/meqou-standard-model/blocks/def-nucleon-hecke-element"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-nucleon-block-spectral-coordinates",
+  "text": "nucleon-block-spectral-coordinates-remark.md",
+  "provenance": "authored"
+}

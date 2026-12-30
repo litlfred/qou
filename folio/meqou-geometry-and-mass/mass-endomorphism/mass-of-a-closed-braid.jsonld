@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-mass-of-a-closed-braid",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:mass-of-a-closed-braid",
+  "kind": "theorem",
+  "title": "The mass of a closed braid is its quantum trace",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-mass-is-closed-trace",
+    "papers/meqou-foundations/blocks/thm-braid-closure-quantum-trace",
+    "papers/meqou-geometry-and-mass/blocks/def-mass-identity"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-mass-of-a-closed-braid"
+  ],
+  "tags": [
+    "mass",
+    "braid",
+    "hecke-algebra",
+    "markov-trace",
+    "quantum-trace",
+    "ring-level",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:BraidKnotOctonion.BraidMassTrace.mass_of_closed_braid",
+  "text": "mass-of-a-closed-braid.md",
+  "provenance": "authored"
+}

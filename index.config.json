@@ -60,6 +60,7 @@
             "site:repo-files",
             "site:simulations"
           ],
+          "besideRender": ["site:accuracy", "site:beans", "site:qa", ["site:lean", "site:python-api", "site:rust-api"], "site:realisations", "site:repo-files", "site:simulations"],
           "finalSteps": [
             "site:deploy-exclude"
           ],

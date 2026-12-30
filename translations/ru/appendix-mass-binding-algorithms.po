@@ -6,42 +6,42 @@ msgstr ""
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+#: folio/meqou-annexes/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
 msgctxt "title"
 msgid "Computational, Dual-Certificate, and Transfer-Matrix Algorithms"
 msgstr "Вычислительные алгоритмы, алгоритмы двойственных сертификатов и алгоритмы трансфер-матриц"
 
-#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+#: folio/meqou-annexes/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
 msgctxt "title"
 msgid "$\\mathcal{L}_0\\text{--}\\mathcal{L}_4$ computational and dual-certificate algorithms"
 msgstr "Вычислительные алгоритмы и алгоритмы двойственных сертификатов $\\mathcal{L}_0\\text{--}\\mathcal{L}_4$"
 
-#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+#: folio/meqou-annexes/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
 msgctxt "title"
 msgid "Transfer-matrix notation, general form, and knot-pair operators"
 msgstr "Обозначения трансфер-матриц, общий вид и операторы пар узлов"
 
-#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+#: folio/meqou-annexes/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
 msgctxt "title"
 msgid "Interaction matrices, inductive Gröbner--Shirshov normal forms, and Pauli witnesses"
 msgstr "Матрицы взаимодействий, индуктивные нормальные формы Грёбнера--Ширшова и свидетели Паули"
 
-#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+#: folio/meqou-annexes/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
 msgctxt "title"
 msgid "Worked light-nucleus transfer-matrix examples"
 msgstr "Разобранные примеры трансфер-матриц для лёгких ядер"
 
-#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+#: folio/meqou-annexes/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
 msgctxt "title"
 msgid "Shell-structure and heavy-atom transfer-matrix examples"
 msgstr "Примеры трансфер-матриц для оболочечной структуры и тяжёлых атомов"
 
-#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+#: folio/meqou-annexes/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
 msgctxt "title"
 msgid "Exact $5_2$ trace-field, saddle sum rule, and chirality spectrum"
 msgstr "Точное поле следов узла $5_2$, седловое правило сумм и спектр киральности"
 
-#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+#: folio/meqou-annexes/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
 msgctxt "title"
 msgid "Unimodular Stokes matrices, level-seven transport, and collision-height certificates"
 msgstr "Унимодулярные матрицы Стокса, перенос уровня семь и сертификаты высоты столкновений"

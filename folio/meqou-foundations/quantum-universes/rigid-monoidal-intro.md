@@ -1,0 +1,7 @@
+Why do the axioms of a physical theory land on a rigid :refterm[braided monoidal category]{#meqou-annexes:braided-monoidal-category}? Two lines of thought converge here. Composing physical processes in sequence and in parallel forces a monoidal structure. Superselection-sector analysis of local observables forces the same. Any compositional theory of physical systems settles into this framework, which is fixed here before stating the quantum-universe axioms.
+
+This section defines the two structures separately, because the paper uses them at two different levels. A :refterm[quantum universe]{#quantum-universe} is braided: it has interactions. A :refterm[quantum observable universe]{#quantum-observable-universe} is braided *and* rigid: it also has duals, hence antiparticles and closed knots.
+
+Two examples stay in view: the polynomial ring $\mathbb{C}[z]$ and the coordinate ring $\mathcal{O}(\mathrm{SU}(2))$. Objects have tensor products and a unit, and hom-sets are modules over a base ring $R$, so the category is $R$-linear. In the rigid case every object $V$ has a dual $V^{\vee}$, and the zig-zag (snake) equations make $V^{\vee}$ a :refterm[right dual]{#meqou-annexes:right-dual}. A braiding exchanges tensor factors. The symmetric case $c_{Y,X} \circ c_{X,Y} = \mathrm{id}$ marks the :refterm[classical limit]{#classical-limit-functor}.
+
+The next section mounts the :refterm[Frobenius--Hopf]{#frobenius-hopf-aether} object, the fibre functor, and the differential calculus on this scaffold.

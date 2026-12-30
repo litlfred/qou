@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-charge-average-details",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:charge-average-details",
+  "kind": "remark",
+  "title": "The charge part of a vertex: what is proved",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-average-over-strands",
+    "papers/meqou-foundations/blocks/prop-vertex-operator-tower-graph"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "named-choice"
+  ],
+  "text": "charge-average-details.md",
+  "provenance": "authored"
+}

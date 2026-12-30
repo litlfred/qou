@@ -3,7 +3,7 @@
 """
 flavor_split_substrate_probe.py — VERIFICATION probe for the claim in
 content block `prop:flavor-split-aether`
-(folio/quantum-observable-universe/mass-theory/flavor-split-substrate.md).
+(folio/meqou-standard-model/mass-theory/flavor-split-substrate.md).
 
 THE CLAIM. The proton–neutron mass splitting is a closed form in substrate
 atoms with NO calibration to the u–d mass difference:

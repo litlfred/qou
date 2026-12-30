@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "artin-tate-vandenbergh1990",
+  "type": "chapter",
+  "title": "Some algebras associated to automorphisms of elliptic curves",
+  "author": [
+    {
+      "family": "Artin",
+      "given": "Michael"
+    },
+    {
+      "family": "Tate",
+      "given": "John"
+    },
+    {
+      "family": "Van den Bergh",
+      "given": "Michel"
+    }
+  ],
+  "container-title": "The Grothendieck Festschrift, Vol. I",
+  "collection-title": "Progress in Mathematics",
+  "collection-number": "86",
+  "publisher": "Birkhäuser",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "page": "33-85",
+  "note": "Cited for the regularity of the three-dimensional Sklyanin algebras outside twelve parameter points."
+}

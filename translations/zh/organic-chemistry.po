@@ -10,27 +10,27 @@ msgstr ""
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
 msgctxt "title"
 msgid "Organic Chemistry from Hopf Chains"
 msgstr "由霍普夫链得到的有机化学"
 
-#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
 msgctxt "title"
 msgid "Covalent bonding as shared sub-Hopf links"
 msgstr "作为共享子霍普夫链环的共价键"
 
-#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
 msgctxt "title"
 msgid "Molecular Hopf chains and rings"
 msgstr "分子霍普夫链与环"
 
-#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
 msgctxt "title"
 msgid "Linear $\\mathrm{C}_6$, benzene, and the cyclisation barrier"
 msgstr "直链 $\\mathrm{C}_6$、苯与成环势垒"
 
-#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
 msgctxt "title"
 msgid "Organic chain taxonomy and the four-strand confinement toolbox"
 msgstr "有机链分类学与四股禁闭工具箱"
