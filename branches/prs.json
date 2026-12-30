@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T23:56:23Z",
- "generatedBy": "preview-index.yml run 52640959790",
+ "generatedAt": "2026-12-29T23:59:23Z",
+ "generatedBy": "preview-index.yml run 52640971110",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,23 @@
   }
  },
  "prs": [
+  {
+   "number": 21654,
+   "title": "Drain SCRIPT_MISSING 8->0, lock in saddle-exactness drains, and clear fmin false-fits (qou-7aum, qou-sdx0)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "bab8c169b62746ffb3962a1845288f295e4d361c",
+   "branch": "claude/stabilize-script-missing-and-saddle-2026-12-29",
+   "updatedAt": "2026-12-29T23:56:51Z",
+   "createdAt": "2026-12-29T23:56:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
+   }
+  },
   {
    "number": 21652,
    "title": "Probe: no feasible set where q\u00b2+1 is a test (adelic least action)",
