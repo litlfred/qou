@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T21:46:21Z",
- "generatedBy": "preview-index.yml run 52846298908",
+ "generatedAt": "2026-12-30T22:06:53Z",
+ "generatedBy": "preview-index.yml run 52849452386",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,20 @@
   }
  },
  "prs": [
+  {
+   "number": 22031,
+   "title": "docs(vol3): plain-language black-hole 141 xi_GP empirical roadmap & honest LRD scorecard",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "399cbf8be2e3a9de159d327b9f0fc05b21550708",
+   "branch": "antigravity/vol3-bh-horizon-wall-and-lrd-clarity-2026-12-30",
+   "updatedAt": "2026-12-30T21:52:38Z",
+   "createdAt": "2026-12-30T21:52:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22030,
    "title": "feat(composite-pdf): Option P2 Phase 3 \u2014 repin platform & declare meqou-complete CompositePublication",
@@ -1349,23 +1363,6 @@
    "createdAt": "2026-12-30T19:05:26Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21930,
-   "title": "docs(build): standalone human build & verification guide (HOW-TO-BUILD.md) + live build fixes & visualizer links",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "519f7f8e6ab5b8b18277c401326fb27124066ff9",
-   "branch": "claude/how-to-build-and-verify-docs-2026-12-30",
-   "updatedAt": "2026-12-30T19:04:05Z",
-   "createdAt": "2026-12-30T19:03:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_d366d3f8742e4f4da683407b1186f947"
-   }
   },
   {
    "number": 21929,
