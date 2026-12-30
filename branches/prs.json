@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T15:00:44Z",
- "generatedBy": "preview-index.yml run 52775540036",
+ "generatedAt": "2026-12-30T15:04:02Z",
+ "generatedBy": "preview-index.yml run 52775704689",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,14 +110,85 @@
  },
  "prs": [
   {
-   "number": 21823,
-   "title": "feat(standard-model): gold-plated rare FCNC decays (B_s,d\u2192\u03bc\u207a\u03bc\u207b, K\u2192\u03c0\u03bd\u03bd\u0304) & |\u03b5_K| bridge (Lean T2 + 85-dps witness)",
+   "number": 21821,
+   "title": "beta(qou-d0g4): triple-identity FCC-bond / Jones\u2013Wenzl 1u & GT quenching (zero LM-RPA) + bag-free, VMD-free, Cloudy-Bag-free end-to-end beta closure",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "547b03127939e153443872c17a0b4646e1709162",
+   "branch": "antigravity/qou-d0g4-discrete-1u-quenching-and-pure-beta-closure-2026-12-30",
+   "updatedAt": "2026-12-30T15:03:33Z",
+   "createdAt": "2026-12-30T14:50:07Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21820,
+   "title": "feat(nuclear): Tier-1 Turaev-Viro N44 edge-hinge gluing proofs & zero-fit Target 5 P4 light+heavy closure (0.128% all, 6.83% A=2-16, 0.080% A>=151, cm=0)",
    "stage": "ready",
    "labels": [],
-   "head": "ba74d801f42f8ed31522f48fb2236e5957767b71",
-   "branch": "antigravity/w7-fcnc-rare-decays-and-epsilon-k-bridge",
-   "updatedAt": "2026-12-30T14:58:50Z",
-   "createdAt": "2026-12-30T14:58:50Z",
+   "head": "8f821c9cf256817024c49355c2e1998d38c34179",
+   "branch": "antigravity/target5-tv-n44-light-heavy-closure-2026-12-30",
+   "updatedAt": "2026-12-30T15:02:58Z",
+   "createdAt": "2026-12-30T14:48:21Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21734,
+   "title": "scripts(qou-5vkl,qou-f4ej): migrate 16 disjoint audit/QA scripts to post-#21664 meqou-* paper roots and FQN lookup",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "26eef90bd77bf40578aee73523d145ddfb7ed6fb",
+   "branch": "claude/stabilize-a28x-post-split-census-2026-12-30",
+   "updatedAt": "2026-12-30T15:02:12Z",
+   "createdAt": "2026-12-30T12:07:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_d366d3f8742e4f4da683407b1186f947"
+   }
+  },
+  {
+   "number": 21824,
+   "title": "feat(sm): 11.4 ppb Muonium HFS test of Koszul muon screening (120x\u2013162x collapse) & zero-fit QOU tau g-2",
+   "stage": "ready",
+   "labels": [],
+   "head": "10320b43b4ea9edec90eba760d00fd869dbdb1cc",
+   "branch": "antigravity/muonium-hfs-koszul-screening-and-tau-g2-2026-12-30",
+   "updatedAt": "2026-12-30T15:01:41Z",
+   "createdAt": "2026-12-30T15:01:41Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21790,
+   "title": "alpha(qou-afb4,qou-d0g8): 4D Schatten-moment tightening (1.83e6x gain) & Chebyshev/Kummer L=24 conceptual reason",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a869a68a76891db7781adb7f67892ed67e865f9f",
+   "branch": "antigravity/alpha-schatten-moments-and-chebyshev-l24-reason-2026-12-30",
+   "updatedAt": "2026-12-30T15:01:37Z",
+   "createdAt": "2026-12-30T13:52:57Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21768,
+   "title": "lean,comp(mass): Dedekind S-duality collapse of muon screening, Koszul vs Jackson readout dichotomy, and tau/Koide seam bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "29a1e53419567cd9991dc98b0a04d8a0a15f93c0",
+   "branch": "antigravity/muon-screening-and-tau-seam-2026-12-30",
+   "updatedAt": "2026-12-30T15:00:31Z",
+   "createdAt": "2026-12-30T13:21:16Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -132,30 +203,6 @@
    "branch": "antigravity/n71-flavour-doublet-and-crossing-lock-2026-12-30",
    "updatedAt": "2026-12-30T14:53:52Z",
    "createdAt": "2026-12-30T14:33:25Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21821,
-   "title": "beta(qou-d0g4): triple-identity FCC-bond / Jones\u2013Wenzl 1u & GT quenching (zero LM-RPA) + bag-free, VMD-free, Cloudy-Bag-free end-to-end beta closure",
-   "stage": "ready",
-   "labels": [],
-   "head": "781f92d497845a032c27ba0c7af9b3c048f83f74",
-   "branch": "antigravity/qou-d0g4-discrete-1u-quenching-and-pure-beta-closure-2026-12-30",
-   "updatedAt": "2026-12-30T14:50:07Z",
-   "createdAt": "2026-12-30T14:50:07Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21820,
-   "title": "feat(nuclear): Tier-1 Turaev-Viro N44 edge-hinge gluing proofs & zero-fit Target 5 P4 light+heavy closure (0.128% all, 6.83% A=2-16, 0.080% A>=151, cm=0)",
-   "stage": "ready",
-   "labels": [],
-   "head": "c41db5fa2420e11d5762d2701f17fdfd281bf05e",
-   "branch": "antigravity/target5-tv-n44-light-heavy-closure-2026-12-30",
-   "updatedAt": "2026-12-30T14:48:21Z",
-   "createdAt": "2026-12-30T14:48:21Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -200,20 +247,6 @@
    "thread": {}
   },
   {
-   "number": 21790,
-   "title": "alpha(qou-afb4,qou-d0g8): 4D Schatten-moment tightening (1.83e6x gain) & Chebyshev/Kummer L=24 conceptual reason",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "dd247409cfc84396302b54444009cbf790b7ae72",
-   "branch": "antigravity/alpha-schatten-moments-and-chebyshev-l24-reason-2026-12-30",
-   "updatedAt": "2026-12-30T14:21:41Z",
-   "createdAt": "2026-12-30T13:52:57Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21774,
    "title": "foundations(qou-0fgy,N73): adelic cyclotomic \u03a6\u2084/\u03a6\u2088 least-action refutation & N73 Higgs Reeb sign dichotomy",
    "stage": "merge",
@@ -224,20 +257,6 @@
    "branch": "antigravity/adelic-least-action-and-n73-reeb-sign-2026-12-30",
    "updatedAt": "2026-12-30T14:21:40Z",
    "createdAt": "2026-12-30T13:29:59Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21768,
-   "title": "lean,comp(mass): Dedekind S-duality collapse of muon screening, Koszul vs Jackson readout dichotomy, and tau/Koide seam bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f0b27b7b9008604d06d9125fcd922134603ce12c",
-   "branch": "antigravity/muon-screening-and-tau-seam-2026-12-30",
-   "updatedAt": "2026-12-30T14:21:39Z",
-   "createdAt": "2026-12-30T13:21:16Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -810,23 +829,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21734,
-   "title": "scripts(qou-5vkl,qou-f4ej): migrate 16 disjoint audit/QA scripts to post-#21664 meqou-* paper roots and FQN lookup",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "976a2eb71b4972b68be2d814cbaeadf1ed938d59",
-   "branch": "claude/stabilize-a28x-post-split-census-2026-12-30",
-   "updatedAt": "2026-12-30T12:07:06Z",
-   "createdAt": "2026-12-30T12:07:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_d366d3f8742e4f4da683407b1186f947"
    }
   },
   {
