@@ -165,6 +165,23 @@
         "notes": "The Lean proof contains a sorry placeholder, indicating it is incomplete.",
         "evidence": "folio/meqou-standard-model/mass-theory/gb-residue-spectral-sum.lean:1 — sorry placeholder present",
         "severity": "major"
+      },
+      {
+        "field_hash": {
+          "md": "a094ce0c96bd",
+          "ts": "d7a8c0f8fcb3",
+          "lean": "1cdeeb0569bb",
+          "lean_statement": "d22355898d11"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch5",
+          "version": "v1"
+        },
+        "reviewed_tree": "930cb7606492b0efc009124708b326abfb3402fc",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 5): gb-residue-spectral-sum-proof.md proves Claims 1 and 3 over Z[u] via Bezout coprimality of u^e and (u^4+1)^(n-1) and monic polynomial division (matching MarkovTracePoleStructure.gb_residue_spectral_sum_decomposition), and explicitly declares the real u_0 = q_0^(1/2) > 0 evaluation step in Step 4 for Claim 2."
       }
     ],
     "proof-narrative-lean-equiv": [
