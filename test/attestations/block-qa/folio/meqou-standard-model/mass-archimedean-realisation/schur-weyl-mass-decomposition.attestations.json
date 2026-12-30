@@ -7,6 +7,108 @@
     "path": "folio/meqou-standard-model/mass-archimedean-realisation/schur-weyl-mass-decomposition"
   },
   "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "8eb4346f13f8",
+          "ts": "f86e62f7c14c",
+          "lean": "ff41781e34d7",
+          "lean_statement": "28283b009545"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:57:27.878Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "evidence": "S↔L: the ref names a declaration that exists nowhere. The library file is \"intentionally empty\" (lean/QOU/BraidKnot/schur_weyl_mass_decomposition.lean:4), and the sibling has no `schur_weyl_mass_decomposition`, only the class `SchurWeylMassDecomposition` (lean:63). That class is self-assuming: `decomposition : markovTrace = Σ …` (lean:73-76), with `markovTrace` a free field. The constituents are stubs with wrong values: `qHookProduct … := (n.factorial : ℝ)` (lean:35-36), `schurAtQ … := (n : ℝ)` (lean:39), `spechtCharacter … := 0` (lean:43-44). So every weighted sum is 0, and the partition list is free data that can be empty (lean:109-116, admitted in ts:36-49). Nothing states the md identity (md:3-12). The file is ℝ with an opaque `atomicBraid : Unit`. The md also carries an empirical claim: \"causing the observed 5%–20% binding-energy drift in the approximation\" (md:18), plus \"For light atoms, the discarded weights remain negligible\" (md:18). No proof block.",
+        "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "f52c578df5de",
+          "ts": "a35a50e5c0a5",
+          "lean": "a388cba9bba4",
+          "lean_statement": "5a204e0fe30b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:36:30.779Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "lean.ref names a class taking the decomposition as a field over caller-supplied weights and characters; quantum Schur-Weyl duality, the R-matrix model of tr_M and the hook-content formula are not formalised. Too large for this pass."
+      },
+      {
+        "field_hash": {
+          "md": "27ce5c52f607",
+          "ts": "cb36847027e5",
+          "lean": "a388cba9bba4",
+          "lean_statement": "5a204e0fe30b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:57:22.165Z",
+        "reviewed_sha": "e2a96a68ebe0063d0003f4a365c8c28a7e4047a7",
+        "evidence": "schur_weyl_mass_decomposition: existence, the weighted character sum, the hook-content form (Step 5) and vanishing for three rows (Step 1) as in the first derivation"
+      },
+      {
+        "field_hash": {
+          "md": "41b33cf47d6a",
+          "ts": "cb36847027e5",
+          "lean": "a388cba9bba4",
+          "lean_statement": "5a204e0fe30b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:backlog-lane-2-thread",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T00:11:59.346Z",
+        "reviewed_sha": "255441589cf8b6aa1d3e3d3c6470a53ebece5e59",
+        "notes": "Re-read after main removed the stock closing paragraph. Statement (decomposition over partitions, Schur and hook-content weights, vanishing for three or more rows) is MarkovWeights.schur_weyl_mass_decomposition with n+1 = 3A; the remaining paragraphs are marked as a pending physical reading."
+      },
+      {
+        "field_hash": {
+          "md": "41b33cf47d6a",
+          "ts": "cb36847027e5",
+          "lean": "a6ec75775d1c",
+          "lean_statement": "5a204e0fe30b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4b",
+          "version": "v1"
+        },
+        "reviewed_tree": "90d0b1cd3d8f7d0b0307768dc46d106ce9811a44",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 4B): lean.ref QOU.SchurWeyl.MarkovWeights.schur_weyl_mass_decomposition (BraidKnotOctonion/SchurWeylMarkovWeights.lean:252-264) proves sorry-free over [CommRing R] (q and 1 - q^m units for m != 0, including Q(q)) existence of MarkovTraceFamily at z = q^3/(q^2+1), T.tr n x = sum_{lambda |- n+1} (s_lambda(q,q^-1)/[2]_q^{n+1}) chi^lambda(x), hook-content equality schurTwo_eq_hook_content, and >= 3-row vanishing schurTwo_eq_zero_of_three_rows."
+      }
+    ],
     "voice-scholarly-default": [
       {
         "field_hash": {
@@ -152,57 +254,6 @@
         "notes": "Lean proof contains compilation errors.",
         "evidence": "folio/meqou-standard-model/mass-theory/schur-weyl-mass-decomposition.lean:1 — folio/meqou-standard-model/mass-theory/schur-weyl-mass-decomposition.lean:33:27: error: unexpected token 'λ'; expected ')'",
         "severity": "minor"
-      }
-    ],
-    "proof-narrative-lean-equiv": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.",
-        "reviewed_at": "2026-07-08T00:35:07.000Z",
-        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
-        "field_hash": {
-          "md": "8eb4346f13f8",
-          "ts": "f86e62f7c14c",
-          "lean": "ff41781e34d7",
-          "lean_statement": "28283b009545"
-        },
-        "result": "fail",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:sidecar-review-2026-11-15",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-11-15T21:57:27.878Z",
-        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
-        "evidence": "S↔L: the ref names a declaration that exists nowhere. The library file is \"intentionally empty\" (lean/QOU/BraidKnot/schur_weyl_mass_decomposition.lean:4), and the sibling has no `schur_weyl_mass_decomposition`, only the class `SchurWeylMassDecomposition` (lean:63). That class is self-assuming: `decomposition : markovTrace = Σ …` (lean:73-76), with `markovTrace` a free field. The constituents are stubs with wrong values: `qHookProduct … := (n.factorial : ℝ)` (lean:35-36), `schurAtQ … := (n : ℝ)` (lean:39), `spechtCharacter … := 0` (lean:43-44). So every weighted sum is 0, and the partition list is free data that can be empty (lean:109-116, admitted in ts:36-49). Nothing states the md identity (md:3-12). The file is ℝ with an opaque `atomicBraid : Unit`. The md also carries an empirical claim: \"causing the observed 5%–20% binding-energy drift in the approximation\" (md:18), plus \"For light atoms, the discarded weights remain negligible\" (md:18). No proof block.",
-        "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
-      },
-      {
-        "field_hash": {
-          "md": "f52c578df5de",
-          "ts": "a35a50e5c0a5",
-          "lean": "a388cba9bba4",
-          "lean_statement": "5a204e0fe30b"
-        },
-        "result": "fail",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:lean-backing-mass-theory",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-07T18:36:30.779Z",
-        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
-        "severity": "major",
-        "evidence": "lean.ref names a class taking the decomposition as a field over caller-supplied weights and characters; quantum Schur-Weyl duality, the R-matrix model of tr_M and the hook-content formula are not formalised. Too large for this pass."
       }
     ],
     "proof-rater-strategy-clarity": [

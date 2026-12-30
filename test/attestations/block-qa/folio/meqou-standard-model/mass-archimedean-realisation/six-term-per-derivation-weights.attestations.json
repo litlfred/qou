@@ -106,6 +106,22 @@
         "severity": "major",
         "evidence": "Two declarations shared the fully-qualified name QOU.BraidKnot.SixTermPerDerivationWeights.binding_assembly, in the same namespace, in two files. The one the lean.ref actually resolves to (measured with resolveCanonicalLean, the resolver the QA sweep uses) was SixTermPerDerivationWeights.lean, holding \"opaque binding_assembly (Z N : Nat) : Float\" - an opaque constant asserting nothing, with a Float standing for a mass in MeV. The other, SixTermPerDerivationWeights/binding_assembly.lean, held BindingAssemblyContext (4 data fields + claim_six_term_recovery) and projected that field (3b-cond item 5) - and was unreachable, since the direct module path wins when it declares the named decl. That is the MIRROR of the 0a sibling-shadowing case: a library module path hiding a file in its own subdirectory. No module imports either; nothing in content/ names BindingAssemblyContext. Zero consumers.",
         "notes": "Repaired to 1a disposition 3. The reachable declaration now states the manuscripts five-term assembly over real parameters instead of being an opaque Float, and carries two sorry-free results: binding_assembly_eq_zero_of_no_separation (if every per-term value agrees between free and atomic and a_K = 1 then B = 0 - the sanity check the assembly must pass to be a binding energy) and not_binding_assembly_of_free_data. The unreachable projection file is drained to a shell recording the shadowing, kept so later resolver candidates find a real path. Verdict major not critical: the shape is now stated and one consequence derived. Still unencoded: T1 (descended Markov trace), T2/T3 (Phi_q vertex terms), T4 (tau of the dim_q Casimir), T6 (cyclotomic residue sum), a_K, and alpha = m_e*8G are reals the caller supplies - the file says which quantities combine and how, not why they are the ones that appear. Verified lean-direct exit 0. Bean qou-z9ws."
+      },
+      {
+        "field_hash": {
+          "md": "fe38e6ea1e82",
+          "ts": "c4c83517b2e5",
+          "lean": "d11be51d388c"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4b",
+          "version": "v1"
+        },
+        "reviewed_tree": "90d0b1cd3d8f7d0b0307768dc46d106ce9811a44",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4B): block is kind conjecture (conj:six-term-per-derivation-weights, deprecated 2026-11-28 in authorNotes, disposition-3 def binding_assembly in SixTermPerDerivationWeights.lean:50); proof-statement-integrity has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-no-self-assuming-projection": [

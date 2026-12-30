@@ -69,6 +69,21 @@
         "severity": "major",
         "evidence": "lean/QOU/MassTheory/PhotonIRZeroMode.lean:84 photonZeroModeShiftP_eq proves photonZeroModeShiftP p g = 2g/(4p(g-1)), where betti1 g is DEFINED as 2*g and areaP p g is DEFINED as 4p(g-1); the proof is unfold + ring, i.e. the claim restated. The statement (md:3-13) asserts that the photon IR zero-mode contribution to 1/alpha_EM equals dim H^1(M_g)/Area(M_g), that b1=2g (Hodge) and Area=4pi(g-1) (Gauss-Bonnet); none of Hodge, Gauss-Bonnet or the physical identification is in Lean, and the narrative itself says the identification is conditional on conj:archimedean-functor-uniqueness, so the proposition is stated unconditionally but is conditional. .ts status note claims the geometric core is proven, which overstates.",
         "notes": "Owner decision needed: restate as conditional on conj:archimedean-functor-uniqueness (or demote to remark), and state the formal part honestly as the arithmetic 2g/(4pi(g-1)) = 2/(3pi) at g=4 given b1=2g and Area=4pi(g-1) as hypotheses; fix the .ts status note."
+      },
+      {
+        "field_hash": {
+          "md": "5e6da1efd179",
+          "ts": "4f54589b631a"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4b",
+          "version": "v1"
+        },
+        "reviewed_tree": "90d0b1cd3d8f7d0b0307768dc46d106ce9811a44",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4B): demoted 2026-12-11 from prop:photon-ir-zero-mode-bring to kind conjecture (conj:photon-ir-zero-mode-bring, tracking bean qou-u977, lean.ref moved 2026-12-27 to prop:bring-harmonic-area-ratio so no Lean companion remains); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-statement-integrity": [
@@ -634,6 +649,21 @@
         "severity": "major",
         "evidence": "PhotonIRZeroMode.lean:84 photonZeroModeShiftP_eq is unfold photonZeroModeShiftP betti1 areaP; push_cast; ring over definitions betti1 g := 2*g and areaP p g := 4*p*(g-1): it restates its own definitions and proves no Hodge, Gauss-Bonnet or zero-mode content.",
         "notes": "Either take b1 and Area as hypotheses of a theorem that does genuine work (e.g. the g=4 evaluation and the surface-vs-naive comparison), or point lean.ref at no declaration and mark the block conditional."
+      },
+      {
+        "field_hash": {
+          "md": "5e6da1efd179",
+          "ts": "4f54589b631a"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4b",
+          "version": "v1"
+        },
+        "reviewed_tree": "90d0b1cd3d8f7d0b0307768dc46d106ce9811a44",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4B): demoted 2026-12-11 from prop:photon-ir-zero-mode-bring to kind conjecture (conj:photon-ir-zero-mode-bring, tracking bean qou-u977, no Lean companion); proof-substantive has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "fit-section-chapter": [
