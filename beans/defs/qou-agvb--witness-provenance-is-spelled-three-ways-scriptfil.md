@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-30T13:03:01Z
-updated_at: 2026-12-30T11:50:00Z
+updated_at: 2026-12-30T12:28:00Z
 parent: qou-5vkl
 targets:
     - 'sim:multi-level-jet-sum'
@@ -258,3 +258,25 @@ scriptFile is added, the producer must also call
 
 ## 2026-12-30 — Wave-2 `qou-5vkl` Reconciliation Note
 - **Ruling & landed state (`origin/main` @ `1416b836a58e`):** Canonical `scriptFile` provenance migration is ruled (`docs/coordination/owner-rulings.md:301,2066`) and merged via PRs `#20785`, `#20831` (`0d29dd84dd`), and `#21510`. Remaining ~11 non-Python/external/unresolvable witness rows and `min-rule-simplex-cap` are mechanical tooling/provenance hygiene, not waiting on an owner ruling.
+
+## 2026-12-30 Wave-7 Post-`#21664` Live Measurement & Ready PR `#21744` (`qou-sw29` S1)
+
+Measured cold on post-`#21664` `origin/main` (`1416b836a58`) across `5,208` live dict witnesses (excluding `_deprecated/`):
+
+- **Pre-`#21744` key distribution across `5,208` live witnesses:**
+  - `scriptFile`: `5,164` (`99.16%`), `computation`: `4,166`, `producer` (top-level + `provenance.producer`): `121`, `source`: `80`, `witness.scriptPath`: `8`, `script`: `1`, `command`: `1`.
+  - Missing `scriptFile`: `44` witnesses (`17` carrying no provenance key + `27` carrying an alternate key).
+- **Landed in Ready PR `#21744` (`Closes #21743`, HEAD `4a9e6f70e1b4b3c0864aff00567a4caf9669dc82`, `0` numerical/algebraic data drift):**
+  1. Extended `computations/audits/witness_producer_resolution_audit.py` (`14/14` `--selftest` checks passing) to inspect nested `provenance.<key>` (`42` live witnesses) and `command` fields and to index/resolve `.lean` and `.c` producers across legacy `content/ -> folio/` moves (`weak-isospin-t3-grading.witness.json` -> `WeakIsospinT3Grading.lean`, `cyclotomic-boundary-s1-scan.witness.json` -> `computations/cyclotomic_boundary_s1_scan.c`), bringing **`RESOLVED` to `5,167 / 5,208`** (`FOUND_BY_CONVENTION: 14`, `FOUND_BY_PRODUCER_CALL: 9`, `NAMED_BUT_MISSING: 4` [all 4 fixed in open PR `#21654`], `PRODUCER_DEPRECATED_ONLY: 0`, `ORPHAN: 14`).
+  2. Normalized `5` fast disjoint `qou-agvb` / `NOT_A_PRODUCER` producers (`aomega_m2_bps_cohomology.py`, `uehling_a50_probe.py`, `bring_quotient_ramification.py`, `racah_sg_check.py`, `qcollatz_divergence_probe.py`) to write their `.witness.json` directly via `atomic_write_json` with repo-relative `scriptFile`, `q0Anchor`, and `WitnessBuilder.stamp_staleness_metadata`:
+     - Missing `scriptFile` drops `44 -> 42` (plus `-1` in open PR `#21645` -> `41`, and `-4` in open PR `#21530` -> `37`).
+     - `witness_provenance_audit.py` **`NOT_A_PRODUCER` drops `5 -> 1` corpus-wide** (leaving only `min-rule-simplex-cap.witness.json`, whose producer fails to import on `main` and feeds `ACCURACY.md`).
+- **Complete categorization of the remaining `42` non-`scriptFile` live witnesses (`37` after `#21645` & `#21530` merge):**
+  - `5` in-flight in open PRs: `stage5_exact_moment` (`#21645`); `stage1_selfenergy_realstate`, `stage2b_virtuality_dispersion`, `stage3_realstate_cut`, `qanalog-of-twelve` (`#21530`).
+  - `1` unmounted-library fast probe (`lone-edge-share-paired.witness.json`: producer `lone_edge_share_probe.py --paired` already stamps `scriptFile`, needs `QOU_LIBRARY_DIR` mounted to re-run).
+  - `2` `ACCURACY.md` upstream inputs (`composite-beta-error-split-B_3d_cas_MeV`, `composite-beta-error-split-B_pred_MeV`).
+  - `4` producers outside `computations/` (`docs/audits/scripts/`: `keystone-step1-gate-wrt-vs-wlambda`, `qbeta-chain4-demazure`, `qbeta-chain4-wenzl-qpoch`, `qbeta-daha-macdonald` — resolve once `#21654`'s repo-root fallback in `computations/witness_provenance_audit.py` lands).
+  - `4` non-Python producers (already `RESOLVED` in `witness_producer_resolution_audit.py`): `2` Sage (`bring-jacobian-isogeny-factors`, `lever1-bring-period-trB`), `1` C (`cyclotomic-boundary-s1-scan`), `1` Lean 4 (`weak-isospin-t3-grading`).
+  - `2` contended audit witnesses (`qou-v0t8`: `e0-calibration-audit`, `lean-axiom-field-and-mathlib-gap-audit`).
+  - `10` long-running / specialized multi-hour physics sweeps (`4` `h2plus-*`, `mu-lambda-content-casimir`, `4he-binding-full-pipeline`, `4` heavy nuclear/molecular tables).
+  - `14` true historical / hand-authored orphans (`canonical-mass-table-242ppb`, `meson-spectral-analysis`, `7` `chi-*-at-q40219d50-50dps`, etc. — tracked for archival/producer decision).

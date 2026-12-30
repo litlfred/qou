@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:08:23Z
-updated_at: 2026-12-27T21:57:17Z
+updated_at: 2026-12-30T12:28:00Z
 parent: qou-5vkl
 ---
 
@@ -600,3 +600,20 @@ On 2026-12-28 I wrote (here, in commit c2ed5ce4d9 and on PR #20831) that a 3.8e-
 - Nothing contaminated: no other bean, audit or content block repeated the float64 claim. The re-run witnesses on PR #20831 are correct for Form C.
 
 2026-12-29: PR #20831 merged (main 0d29dd84dd), which carries the slice-1 work above. The open items listed above stay open.
+
+## 2026-12-30 Wave-7 Post-`#21664` Live Measurement & Ready PR `#21744` (`qou-sw29` S1)
+
+Measured cold on post-`#21664` `origin/main` (`1416b836a58`) across `5,208` live dict witnesses (excluding `_deprecated/`):
+
+- **Pre-`#21744` live red witnesses:** `195` witnesses (`255` failed assertions; `3.74%` of live corpus), against `computations/witness-failed-assertion-baseline.json` at `104` witnesses (`29` `DRAINED`, `119` `NEW`, `4` `GROWN`).
+  - Folder distribution (`195`): `probes/` (incl. subdirs) `82`, top-level `computations/*.witness.json` `38`, `qbeta/` `33`, `deltalambda/` `13`, `audits/` `12`, `nuclear/` `6`, `habiro/` `3`, `phase5/` `3`, `probes/h2plus/` `3`, `meson/` `1`, `substrate/` `1`.
+- **Landed in Ready PR `#21744` (`Closes #21743`, HEAD `4a9e6f70e1b4b3c0864aff00567a4caf9669dc82`, `0` numerical/algebraic data drift):**
+  1. Hardened `computations/witness_failed_assertion_audit.py --write-baseline` with a monotonic drain-only ratchet (`_monotonic_ratchet_witnesses`, `12/12` `--self-test` checks passing) that prunes/lowers drained entries while refusing `NEW` and capping `GROWN` entries at their existing baseline floor.
+  2. Monotonically shrank `computations/witness-failed-assertion-baseline.json` from **`104 -> 76` witnesses** (`29` drained entries banked: `28` cleared to `0` + `1` partially lowered; `+0` added, `+0` grown; `81` baselined failed assertions).
+  3. Drained **10 fast disjoint Category-3 probes (`195 -> 185` live red witnesses, `255 -> 244` failed assertions, `119 -> 109` `NEW`)** with zero data drift:
+     - `4` custom-schema preregistered claim probes (`adelic_least_action_probe.py`, `braid_word_doublet_words_probe.py`, `c1_gevrey_linear_coeff_probe.py`, `least_action_agreement_probe.py`): renamed top-level `allPassed` -> `preregistered_all_claims_held` (`SILENT` under `vacuous_green_witness_audit.py`, `0` `VACUOUS-GREEN`).
+     - `6` `aomega_m3_*` SymPy blocker/negative-outcome probes (`gate3_determinant_ladder`, `pairing_matrix_from_companion`, `pairing_propagation_blocker`, `sister_i13_block_index_certification`, `wronskian_bar_involution_constraint`, `wronskian_casoratian_gauge`): moved expected negative/retracted outcomes into `data.expected_negative_outcomes` while preserving positive SymPy assertions (`15/15` `witness_shape_guard` OK).
+- **Remaining `185` live red witnesses (`76` baselined + `109` unbaselined `NEW`, `4` `GROWN`) for subsequent waves:**
+  - Longer-running `aomega_m3_pretzel_*` Category-3 SymPy probes (`> 15s` runtime each).
+  - Historical exploratory falsification probes in `qbeta/` (`33`), `deltalambda/` (`13`), top-level `computations/` (`38`), and `probes/` (`72` remaining) — each must be triaged per producer into Category 1 (real defect), Category 2 (miscalibrated finite-truncation tolerance), or Category 3 (preregistered negative outcome -> `data.preregistered_outcome`).
+  - `12` self-reporting audit witnesses in `computations/audits/*.witness.json` (contended tree-measuring outputs tracked under `qou-v0t8`).
