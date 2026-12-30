@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T15:24:42Z",
- "generatedBy": "preview-index.yml run 52779403258",
+ "generatedAt": "2026-12-30T15:27:58Z",
+ "generatedBy": "preview-index.yml run 52780039340",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,20 @@
   }
  },
  "prs": [
+  {
+   "number": 21831,
+   "title": "feat(ew-qed): Muonic Hydrogen 2S-2P Lamb shift, Positronium 1S HFS, and low-Q^2 parity-violating weak charges (Q_W(p), Q_W(e), Q_W(^{133}Cs))",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "f1206d6b2034fbf89ac615f98c3598864b507261",
+   "branch": "antigravity/muh-lamb-positronium-and-apv-weak-charges-2026-12-30",
+   "updatedAt": "2026-12-30T15:27:10Z",
+   "createdAt": "2026-12-30T15:24:34Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21829,
    "title": "feat(standard-model): native q-color Fierz bag parameters, heavy-meson leptonic LFU, & |V_cb| diagnostic (Lean T2 + 100/85-dps witness)",
