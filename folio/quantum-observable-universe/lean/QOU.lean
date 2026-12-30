@@ -18010,4 +18010,5 @@ import QOU.StandardModel.CosmologicalConstantKoszulVacuumAndDESIBridge
 import QOU.BraidsAndKnots.CupKoszul
 import QOU.StandardModel.AdStarGenericAndSmallTWindowBridge
 import QOU.StandardModel.N20QuantumTorusLevelDegree
+import QOU.StandardModel.SU7DarkDMDirectDetectionAndSIDMBridge
 import QOU.StandardModel.ChiralAnomalyTwoPhotonAndHlblG2Bridge
