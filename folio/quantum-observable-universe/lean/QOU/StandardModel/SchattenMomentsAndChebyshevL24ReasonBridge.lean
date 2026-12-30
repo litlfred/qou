@@ -1,5 +1,4 @@
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Algebra.Order.Ring.Basic
 import Mathlib.Algebra.Order.Ring.Pow
 import Mathlib.Tactic.LinearCombination
@@ -118,12 +117,16 @@ theorem wilson_symbol_power_recurrence (c s2 : R) (B : A)
     _ = (2 * c) • T ^ (L + 1) - (c ^ 2 + s2) • T ^ L := by rw [← pow_succ, mul_one]
 
 /-- **Exact Chebyshev 3-term trace recurrence (`tr(T_0(p)^L) = 4 r(p)^L cos(L θ(p))`):**
-For any `R`-linear trace functional `tr : A →ₗ[R] R` with `tr 1 = 4` and `tr B = 0`, the trace
+For any `R`-linear trace functional `tr : A → R` with `tr 1 = 4` and `tr B = 0`, the trace
 sequence `u L := tr (T ^ L)` satisfies `u 0 = 4`, `u 1 = 4 * c`, and
 `u (L + 2) = 2 * c * u (L + 1) - (c^2 + s2) * u L` for every `L : ℕ`. -/
 theorem chebyshev_trace_recurrence (c s2 : R) (B : A)
     (hB : B * B = (-s2) • (1 : A))
-    (tr : A →ₗ[R] R) (htr1 : tr (1 : A) = 4) (htrB : tr B = 0) :
+    (tr : A → R)
+    (htr_add : ∀ x y : A, tr (x + y) = tr x + tr y)
+    (htr_sub : ∀ x y : A, tr (x - y) = tr x - tr y)
+    (htr_smul : ∀ (a : R) (x : A), tr (a • x) = a * tr x)
+    (htr1 : tr (1 : A) = 4) (htrB : tr B = 0) :
     let T : A := c • (1 : A) + B
     tr (T ^ 0) = 4 ∧
     tr (T ^ 1) = 4 * c ∧
@@ -132,12 +135,12 @@ theorem chebyshev_trace_recurrence (c s2 : R) (B : A)
   refine ⟨?_, ?_, ?_⟩
   · rw [pow_zero, htr1]
   · rw [pow_one]
-    simp only [T, map_add, map_smul, htr1, htrB, smul_eq_mul, add_zero]
+    change tr (c • (1 : A) + B) = 4 * c
+    rw [htr_add, htr_smul, htr1, htrB, add_zero]
     ring
   · intro L
     rw [wilson_symbol_power_recurrence c s2 B hB L]
-    simp only [map_sub, map_smul, smul_eq_mul]
-    rfl
+    rw [htr_sub, htr_smul, htr_smul]
 
 end ChebyshevTraceRecurrence
 
