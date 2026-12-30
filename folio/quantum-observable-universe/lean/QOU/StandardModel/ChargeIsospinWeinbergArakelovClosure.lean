@@ -249,7 +249,7 @@ theorem weighted_strand_weinberg_eq_three_eighths_iff_unit (h12 : IsUnit (12 : R
       simpa using h0
     linear_combination -hsub
   · intro hw
-    rw [hw] at hid
+    subst hw
     linear_combination hid
 
 /-- **Exact categorical quantum-trace Weinberg defect identities (`[CommRing R]`):**
