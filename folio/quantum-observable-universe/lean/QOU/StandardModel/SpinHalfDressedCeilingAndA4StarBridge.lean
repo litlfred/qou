@@ -132,7 +132,7 @@ theorem cleared_rhombus_prefix (g h : A) (c : R) (hg : g * g = 1)
     simp only [mul_sub, mul_add, add_mul, one_mul, mul_one, mul_assoc]
     abel
   rw [e, hg, anticomm_swap g h c hac, clifford_reflection g h c hg hac]
-  simp only [add_mul, mul_sub, mul_add, one_mul, mul_one, mul_smul_comm, two_smul]
+  simp only [add_mul, mul_sub, mul_add, one_mul, mul_one, mul_smul_comm, smul_add, two_smul]
   abel
 
 /-- **Exact 4-step rhombus collapse identity:**
@@ -215,7 +215,7 @@ theorem cleared_rhombus_pow (g h : A) (c : R) (hg : g * g = 1) (hh : h * h = 1)
         _ = (4 * c ^ 2 - 4) ^ k • (R_Q * R_Q) := by rw [smul_mul_assoc]
         _ = (4 * c ^ 2 - 4) ^ k • ((4 * c ^ 2 - 4) • R_Q) := by rw [hsq]
         _ = ((4 * c ^ 2 - 4) ^ k * (4 * c ^ 2 - 4)) • R_Q := by rw [smul_smul]
-        _ = (4 * c ^ 2 - 4) ^ (k + 1) • R_Q := by rw [pow_succ]
+        _ = (4 * c ^ 2 - 4) ^ (k + 1) • R_Q := by rw [← pow_succ (4 * c ^ 2 - 4) k]
 
 /-- **Rhombus sandwich identity:** `R_Q * (1 + g) = (4 * c^2 - 4) • (1 + g)`. -/
 theorem cleared_rhombus_sandwich (g h : A) (c : R) (hg : g * g = 1) (hh : h * h = 1)
@@ -332,6 +332,7 @@ section SignedDressedCeiling
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
+omit [LinearOrder R] [IsStrictOrderedRing R] in
 /-- **Exact signed-loop dressed difference identity:** splitting each grouped holonomy-class
 weight `w J = wPos J - wNeg J` and writing the damping deficit `δ J = 1 - ρ J`,
 `X - X_ν = D_pos - D_neg`. -/
