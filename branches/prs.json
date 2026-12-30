@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T22:19:16Z",
- "generatedBy": "preview-index.yml run 52851458279",
+ "generatedAt": "2026-12-30T22:22:19Z",
+ "generatedBy": "preview-index.yml run 52851607357",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,23 @@
   }
  },
  "prs": [
+  {
+   "number": 22035,
+   "title": "docs(koszul): wire coupled-strand/non-Abelian Koszul pullback & SU(3) Goldstone/unit-weight bridges (Slice K5)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a7f02140b5ac52b860ab9b553fd9927083368389",
+   "branch": "claude/koszul-slice-k5-paper-wiring-2026-12-30",
+   "updatedAt": "2026-12-30T22:20:13Z",
+   "createdAt": "2026-12-30T22:20:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
+   }
+  },
   {
    "number": 22031,
    "title": "docs(vol3): plain-language black-hole 141 xi_GP empirical roadmap & honest LRD scorecard",
