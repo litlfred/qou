@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T02:34:25.718409+00:00",
-  "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+  "computedAt": "2026-12-30T18:16:27.663865+00:00",
+  "commitSha": "5bc34bfab119248aa69e2e2c52dfcbe6bed203bf",
   "assertions": [
     {
       "name": "Λ(π/4) = G/2 (exact identity, to numerical precision)",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1097,
+  "durationMs": 1202,
   "computation": "borromean-volume-100dps",
   "scriptFile": "borromean_volume_100dps.py",
-  "scriptHash": "5a794829d5fe",
-  "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+  "scriptHash": "34ab9ad986fc",
+  "scriptCommitSha": "5bc34bfab119248aa69e2e2c52dfcbe6bed203bf",
   "precisionMetadata": {
     "compute_dps": 110,
     "output_dps": 60,
@@ -91,5 +91,7 @@
       "audit_claimed_gap": "1.85e-6",
       "verdict": "If our 100-dps Lobachevsky/Catalan value agrees with the audit's literature 7.32772275... at the precision of the literature quote (~12 digits), the audit's '1.85e-6 gap' was a precision artifact, not a structural disagreement. Vol(𝓑₃) = 8·G is an EXACT identity, not approximate."
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "100-dps Lobachevsky-Catalan Borromean volume identity Vol(B_3) = 8*G; never reads q0"
 }
