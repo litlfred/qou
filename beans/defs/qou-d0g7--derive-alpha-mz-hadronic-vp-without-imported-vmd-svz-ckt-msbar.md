@@ -1,7 +1,7 @@
 ---
 # qou-d0g7
 title: "Derive Delta alpha_had^(5) and alpha_MSbar^{-1}(M_Z) from QOU postulates without imported Kallen-Sabry / VMD-SVZ / 3-loop CKT / DFS OS-to-MSbar formulas"
-status: open
+status: todo
 type: task
 priority: high
 parent: qou-s028

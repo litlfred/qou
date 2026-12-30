@@ -2,7 +2,7 @@
 # qou-ksa9
 $schema: bean/1.0.0
 title: Post-#21664 cold attestation refresh for 3 verified-equivalent agreement:stale blocks (degree-max-plus-homomorphism, max-plus-composition, murphy-basis)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - qa-drain
     - stabilization
 created_at: 2026-12-30T03:58:38Z
-updated_at: 2026-12-30T04:38:00Z
+updated_at: 2026-12-30T17:35:00Z
 parent: qou-5vkl
 ---
 
@@ -31,3 +31,7 @@ All 3 remaining `agreement:stale` blocks not covered by `#21658` (`102`), `#2166
 ## 2026-12-30 Wave-11 Execution (Ready PR `#21709` @ `a2b06defe881`)
 - Recorded cold 3-round-trip 4-key (`md`, `ts`, `lean`, `lean_statement`) `proof-narrative-lean-equiv` `pass` attestations across all 3 post-`#21664` `folio/meqou-foundations/` stores (`degree-max-plus-homomorphism`, `max-plus-composition`, `murphy-basis`) and verified `result-completeness-ratchet.py --check --paths ...` (`0` findings).
 - Packaged in file-disjoint Ready Non-Math PR **`#21709`** (`claude/post-meqou-split-audit-and-qa-hygiene-2026-12-30`, `Closes #21708`, head `a2b06defe881065d506ea7a86a4372ac4008fcb6`, `9/9 PASS` on `merge-guard.ts`). Close once `#21709` merges onto `origin/main`.
+
+## Verification Block (`2026-12-30T17:35Z`)
+- **Status:** `completed` (100% verified on `origin/main @ 50ff25cfb8c8`).
+- **Evidence:** Merged on `origin/main` via PR `#21709` (`0e6f65bc278`): recorded cold 4-key (`md, ts, lean, lean_statement`) `proof-narrative-lean-equiv: pass` attestations across all 3 post-`#21664` `folio/meqou-foundations/` blocks (`lem:degree-max-plus-homomorphism`, `prop:max-plus-composition`, `prop:murphy-basis`).

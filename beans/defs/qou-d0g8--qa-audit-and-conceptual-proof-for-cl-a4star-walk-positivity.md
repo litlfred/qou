@@ -1,7 +1,7 @@
 ---
 # qou-d0g8
 title: "QA audit & conceptual reason-bearing proof replacing brute-force 113,600-walk Cl(A4*) search (PR #21757) and L=4..24 trace census (PR #21766)"
-status: open
+status: todo
 type: task
 priority: high
 parent: qou-s028

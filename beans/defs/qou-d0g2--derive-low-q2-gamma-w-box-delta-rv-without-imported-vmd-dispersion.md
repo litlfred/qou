@@ -1,7 +1,7 @@
 ---
 # qou-d0g2
 title: "Derive low-Q^2 inner gamma-W box Delta_R^V from QOU postulates without imported VMD/dipole dispersion ansatz"
-status: open
+status: todo
 type: task
 priority: high
 parent: qou-s028

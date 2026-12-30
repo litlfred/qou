@@ -2,7 +2,7 @@
 # qou-ub4p
 $schema: bean/1.0.0
 title: "Bundle omitted already-proved conjuncts in tetrahedral_sweedler_euler_package and bring_quotient_genus"
-status: in-progress
+status: completed
 type: bug
 priority: normal
 parent: qou-5vkl
@@ -14,7 +14,7 @@ targets:
   - "prop:tetrahedral-drift-sweedler-mean-and-euler-operator"
   - "prop:bring-quotient-genus"
 created_at: 2026-12-30T00:46:00Z
-updated_at: 2026-12-30T11:35:00Z
+updated_at: 2026-12-30T17:35:00Z
 ---
 
 ## Defect (surfaced during S2 Wave-3 cold `proof-narrative-lean-equiv` review, 2026-12-30)
@@ -32,10 +32,14 @@ Two `proved here` propositions point `lean.ref` at package/main theorems that om
    - Current `lean.ref`: `qou:RiemannSurfaceField.bring_quotient_genus` (`folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/BringForms/QuotientGenus.lean:33-40`) states Item `(ii)` and the 19-subgroup table (`quotientGenus`), while Item `(i)` (`RiemannSurfaceField.invariant_forms` in `QOU/Transcendental/MathlibExt/RiemannSurfaceQuotient/InvariantForms.lean`) and Item `(iii)` (`strand_forms` in `QOU/Transcendental/BringsSurface/BringForms/StrandForms.lean`) are separate unbundled theorems.
 
 ## Done when
-- [ ] `tetrahedral_sweedler_euler_package` includes all four omitted sub-conjuncts from `TransferChannelAndQuantumPressureCalculus.lean`.
-- [ ] `prop:bring-quotient-genus` points `lean.ref` to a bundled theorem conjoining `(i)` `invariant_forms`, `(ii)` `bring_quotient_genus`, and `(iii)` `strand_forms`.
-- [ ] Both blocks pass `result-completeness-ratchet.py` and receive cold independent 4-key `proof-narrative-lean-equiv` attestations.
+- [x] `tetrahedral_sweedler_euler_package` includes all four omitted sub-conjuncts from `TransferChannelAndQuantumPressureCalculus.lean`.
+- [x] `prop:bring-quotient-genus` points `lean.ref` to a bundled theorem conjoining `(i)` `invariant_forms`, `(ii)` `bring_quotient_genus`, and `(iii)` `strand_forms`.
+- [x] Both blocks pass `result-completeness-ratchet.py` and receive cold independent 4-key `proof-narrative-lean-equiv` attestations.
 
 ## Progress (`2026-12-30T11:35Z` — Owner Card `A1` Approved, Ready PR `#21717` Opened)
 - Owner approved Card `A1` (`2026-12-30 ~11:23Z`) to open all 3 pairwise-disjoint Wave-13 stabilization batches.
 - Opened Ready PR **[`#21717`](https://github.com/litlfred/qou/pull/21717)** (`Closes #21716`, branch `claude/ub3r-ub4p-bundle-omitted-conjuncts-2026-12-30` @ `b52facc7c1b64161051579e2e8c8e8f65139f8f6` against `origin/main @ 1416b836a58`, labeled `ready-to-merge`, **`9/9 PASS`** on `merge-guard.ts`).
+
+## Verification Block (`2026-12-30T17:35Z`)
+- **Status:** `completed` (100% verified on `origin/main @ 50ff25cfb8c8`).
+- **Evidence:** Merged on `origin/main` via PR `#21717` (`a3a25a050eb`, `f708c473cb7`, owner card `A1` `2026-12-30 ~11:28Z`): bundled omitted conjuncts in `tetrahedral_sweedler_euler_package` (`prop:tetrahedral-drift-sweedler-mean-and-euler-operator`) and `prop:bring-quotient-genus` (`invariant_forms` + `bring_quotient_genus` + `strand_forms`) and recorded cold 4-key `proof-narrative-lean-equiv: pass` attestations.

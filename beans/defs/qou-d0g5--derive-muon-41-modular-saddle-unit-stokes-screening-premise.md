@@ -1,7 +1,7 @@
 ---
 # qou-d0g5
 title: "Derive MuonModularSaddleScreeningPremise (unit Stokes multiplier S_inst = 1 multiplicative readout) from QOU discrete axioms"
-status: open
+status: in-progress
 type: task
 priority: high
 parent: qou-s028

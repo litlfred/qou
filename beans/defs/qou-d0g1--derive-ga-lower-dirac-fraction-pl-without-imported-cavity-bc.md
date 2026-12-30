@@ -1,7 +1,7 @@
 ---
 # qou-d0g1
 title: "Derive g_A lower-Dirac fraction P_L (3 Q_A + 4 P_L = 3) from QOU postulates without imported spherical MIT/Borromean cavity BC"
-status: open
+status: todo
 type: task
 priority: high
 parent: qou-s028

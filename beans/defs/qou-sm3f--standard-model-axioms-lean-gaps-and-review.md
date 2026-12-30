@@ -8,7 +8,7 @@ priority: normal
 tags:
     - standard-model
 created_at: 2026-12-29T20:20:00Z
-updated_at: 2026-12-30T11:35:00Z
+updated_at: 2026-12-30T17:35:00Z
 parent: qou-x2v3
 ---
 
@@ -34,3 +34,6 @@ Not an open item: an axiom S3 for hadrons. The owner chose "Keep it in N26, not 
 ## Pre-Approved Post-`#21701` Trigger (`2026-12-30T11:35Z` — Owner Card `A1` Tap #2)
 - Owner approved Card `A1` (`2026-12-30 ~11:28Z`) to open the staged post-`#21664` paper-prose & TypeScript wiring branch **`origin/claude/sm3f-post-split-paper-ts-wiring-2026-12-30`** (`be0b5a78fc8da010d071962c23a8a8e57bae6c22`, wiring `folio/meqou-standard-model/standard-model/standard-model.{md,ts}` and `letters-of-degree-three.{md,ts,-proof.md,.attestations.json}`) as a Ready PR **immediately after Ready PR `#21701` (`1717082e6f87`) merges onto `main`**.
 - **Action on `#21701` merge:** Rebase `claude/sm3f-post-split-paper-ts-wiring-2026-12-30` onto post-`#21701` `origin/main` so the patch-identical `#21701` Lean cherry-pick drops cleanly (`0` duplicate Lean diff), verify `kg-update-check.sh --check` + `result-completeness-ratchet.py --check`, open Ready PR (`ready-to-merge`), and verify `merge-guard.ts` `9/9 PASS`.
+
+## Progress Reconciliation (`2026-12-30T17:35Z`)
+- Reconciliation (`2026-12-30T17:35Z` on `origin/main @ 50ff25cfb8c`): 4 of 6 items are **landed on `origin/main`** — PR `#21647` (`7fb43076bbc`: independent cold reviews of `prop:sm-pair-terms` & `prop:sm-constituents-complete`), PR `#21701` (`746e0a75b3e`: `three_letters_of_degree_three` under `N0 + N2` in `MathlibExt/NoetherAxioms.lean` + `S0` `HasTwoEigenvalues` & `S2` `Axioms.three_generations_complete` in `StandardModelComplete.lean`), and PR `#21748` (`f324461cddf`, `bbc514eb858`: post-`#21664` content-triple wiring & cold 4-key attestations for `def:standard-model` and `cor:letters-of-degree-three`). **Still open:** joint `(V, W, L)` non-vacuity model of `Axioms`, and Ohn (`math/0210244` Theorem B) first step.

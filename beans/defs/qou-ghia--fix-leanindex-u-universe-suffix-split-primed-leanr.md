@@ -16,7 +16,7 @@ targets:
   - "def:skew-poisson"
   - "prop:aether-parameter-unique"
 created_at: 2026-12-30T02:05:00Z
-updated_at: 2026-12-30T02:28:30Z
+updated_at: 2026-12-30T17:35:00Z
 ---
 
 ## Defect & Evidence (surfaced during S6 Wave-5 corpus-wide `lean.ref` resolver audit on `origin/main @ 6e5cfaac6633`; companion to `qou-f4ej`)
@@ -52,3 +52,6 @@ Cross-checking all `3,417` `lean.ref` declarations across `7,611` blocks in `fol
 - [ ] `scripts/result-completeness-ratchet.py` strips `.{...}` universe parameters before `d.split(".")`, resolving all 16 `.{u}` theorems cleanly.
 - [ ] All 5 `ref:` extraction sites (`scripts/check-wall-side.ts`, `scripts/check-base-ring.ts`, and `cat-harness-tools` `qa-utils.ts` / `qa-agent-entry.ts` / `qa-agent-write.ts`) preserve primed Lean names (`VacuumEpsilon'`, `IsStrictlyNoncommutative'`, `aether_parameter_unique'`), with a regression test.
 - [ ] `scripts/lean-ref-check.py` indexes `"fothleitner2003"` and `CONTRIB.modules(ROOT)`.
+
+## Progress Reconciliation (`2026-12-30T17:35Z`)
+- Reconciliation (`2026-12-30T17:35Z` on `origin/main @ 50ff25cfb8c`): Local `litlfred/qou` half **landed** via PR `#21696` (`8b6f68b6e78`: `.{u}` universe-param indexing in `result-completeness-ratchet.py`, `MathlibContrib` + `fothleitner2003` indexing in `lean-ref-check.py` [`block missing 436 -> 1`], and paired-quote `lean.ref` extraction in `check-wall-side.ts` / `check-base-ring.ts`). **Still open:** upstream `litlfred/cat-harness-tools` paired-quote regex in `qa-utils.ts:1058`, `qa-agent-entry.ts:169`, `qa-agent-write.ts:170`.

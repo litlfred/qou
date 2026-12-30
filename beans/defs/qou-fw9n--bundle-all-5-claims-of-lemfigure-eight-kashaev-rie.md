@@ -1,11 +1,11 @@
 ---
 # qou-fw9n
 title: Bundle all 5 claims of lem:figure-eight-kashaev-riemann-squeeze into one Lean package theorem
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-30T01:02:06Z
-updated_at: 2026-12-30T11:35:00Z
+updated_at: 2026-12-30T17:35:00Z
 parent: qou-5vkl
 ---
 
@@ -28,3 +28,7 @@ Cold 3-round-trip `proof-narrative-lean-equiv` review of `lem:figure-eight-kasha
 ## Progress (`2026-12-30T11:35Z` — Owner Card `A1` Approved, Ready PR `#21717` Opened)
 - Owner approved Card `A1` (`2026-12-30 ~11:23Z`) to open all 3 pairwise-disjoint Wave-13 stabilization batches.
 - Opened Ready PR **[`#21717`](https://github.com/litlfred/qou/pull/21717)** (`Closes #21716`, branch `claude/ub3r-ub4p-bundle-omitted-conjuncts-2026-12-30` @ `b52facc7c1b64161051579e2e8c8e8f65139f8f6` against `origin/main @ 1416b836a58`, labeled `ready-to-merge`, **`9/9 PASS`** on `merge-guard.ts`).
+
+## Verification Block (`2026-12-30T17:35Z`)
+- **Status:** `completed` (100% verified on `origin/main @ 50ff25cfb8c8`).
+- **Evidence:** Merged on `origin/main` via PR `#21717` (`a3a25a050eb`, `f708c473cb7`, owner card `A1` `2026-12-30 ~11:28Z`): bundled all 5 claims of `lem:figure-eight-kashaev-riemann-squeeze` into one 0-sorry package theorem in `FigureEightVolumeSqueeze/`, wired `.ts` `lean.ref`, and recorded cold 4-key `proof-narrative-lean-equiv: pass` attestation.

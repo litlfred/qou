@@ -16,7 +16,7 @@ targets:
   - "prop:mobius-energy"
   - "prop:quantum-peter-weyl"
 created_at: 2026-12-30T02:05:00Z
-updated_at: 2026-12-30T11:35:00Z
+updated_at: 2026-12-30T17:35:00Z
 ---
 
 ## Defect & Evidence (surfaced during S6 Wave-5 corpus-wide `lean.ref` audit on `origin/main @ 6e5cfaac6633`; sequence after `#21664` and `qou-f4ej`)
@@ -56,3 +56,6 @@ Even after `resolveCanonicalFormal` (`qou-f4ej`), `qou-2b8w` (`SL2ClebschGordan`
 - Owner approved Card `A2` (`2026-12-30 ~11:28Z`, Options 1 & 2).
 - **Option 1 (Opened Now):** Ready PR **[`#21721`](https://github.com/litlfred/qou/pull/21721)** (`Refs #21720` / `Closes #21720` for `qou-lk0b`, branch `claude/lk0b-rlct-repair-stale-lean-refs-2026-12-30` @ `0d1eac0e1edc8854efb280e61099b35e2f77a3a4` against `origin/main @ 1416b836a58`, labeled `ready-to-merge`, **`9/9 PASS`** on `merge-guard.ts`), repairing `prop:q-ilp-crystal-limit` (`qou-lk0b`), all 6 disjoint Tier-`(a)`/`(b)`/`(c)` stale `lean.ref` propositions, and 4 Tier-`(d)` sidecar-only propositions.
 - **Option 2 (Pre-Approved Post-`#21658` Trigger):** Immediately after overlapping PR **`#21658`** merges onto `main`, open the pre-approved follow-up Ready PR promoting the remaining 2 Tier-`(d)` sidecar-only propositions (`two-component-seifert-orbital-and-spin-stats` and `qbeta-convention-d-bar-parity`) into `folio/quantum-observable-universe/lean/` library modules and updating their `.ts` `lean.ref` fields.
+
+## Progress Reconciliation (`2026-12-30T17:35Z`)
+- Reconciliation (`2026-12-30T17:35Z` on `origin/main @ 50ff25cfb8c`): Items 1–3 are **100% landed on `origin/main`** via PR `#21721` (`34f8f16e5db`, `dd20bb615c9`: `conj:p-vs-np-qou` dangling ref + 6 Tier-(d) sidecar promotions + 5 `speculative-open-problems` namespace prefixes + `prop:mobius-energy` & `prop:quantum-peter-weyl` re-attestations) and PR `#21792` (`bef581d6800`, `286b29ac015`: remaining 2/8 Tier-(d) sidecar promotions `two-component-seifert-orbital-and-spin-stats` and `qbeta-convention-d-bar-parity` + 4-key attestations). **Still open (Item 4):** re-stamp the `138` 2-key/0-key `MathlibContrib` attestation blocks once upstream `folio-assistant-sci` `qou-f4ej` lands.

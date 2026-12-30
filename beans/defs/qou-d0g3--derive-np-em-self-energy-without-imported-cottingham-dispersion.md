@@ -1,7 +1,7 @@
 ---
 # qou-d0g3
 title: "Derive n-p EM self-energy (-0.8854 MeV) from QOU postulates without imported Cloudy-Bag/Cottingham dispersion formula"
-status: open
+status: todo
 type: task
 priority: high
 parent: qou-s028

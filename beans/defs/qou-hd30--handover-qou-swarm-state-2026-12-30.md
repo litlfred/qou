@@ -1,8 +1,9 @@
 ---
+# qou-hd30
 id: qou-hd30
 title: "Living Handover — Antigravity QOU Swarm & Active Merge Manager (2026-12-30)"
-type: handover
-status: active
+type: task
+status: in-progress
 parent: qou-s028
 supersedes: qou-hd24
 updated_utc: 2026-12-30T17:25:00Z

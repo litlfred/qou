@@ -2,7 +2,7 @@
 # qou-f4ej
 $schema: bean/1.0.0
 title: "Tighten resolveCanonicalFormal bare-name fallback: qou:QOU.CanonicalAction.proportional_iff resolves to SpiderMovePartition.lean"
-status: todo
+status: in-progress
 type: bug
 priority: high
 parent: qou-5vkl
@@ -13,7 +13,7 @@ tags:
 targets:
   - "prop:qou-canonical-action-scale"
 created_at: 2026-12-30T01:22:00Z
-updated_at: 2026-12-30T02:05:00Z
+updated_at: 2026-12-30T17:35:00Z
 ---
 
 ## Defect & Evidence (surfaced during S6 Wave-3 cold `proof-narrative-lean-equiv` review, `origin/main @ 6e5cfaac6633`)
@@ -134,3 +134,6 @@ Executed live `resolveCanonicalLean(ref, repoRoot, cache)` (`folio-assistant-sci
 - [ ] `buildLakeBasenameMap` and `buildLakeDeclMap` in `folio-assistant-sci/pipeline/lean-formal-ref.ts` exclude `.lake` (`if (e.name === ".lake") continue;`), add `alias` to `_DECL_RE`/`_DECL_KW`, index `.lake/packages/mathlib-contrib-src/MathlibContrib` cleanly, move exact FQN `(c1)` ahead of basename `(b)`, gate `(b)` on `fileDeclaresAnything` + namespace/module compatibility, and remove unqualified cross-namespace `_SHORT` `(c2)` and non-declaring `(d)` fallbacks.
 - [ ] Companion tooling & corpus follow-ups (`qou-2b8w`, `qou-lk0b`, `qou-ghia`, `qou-rlct`) resolve cleanly with 0 Category-1 misbindings.
 - [ ] `prop:qou-canonical-action-scale` resolves to `QOU.CanonicalAction.proportional_iff` (not `SpiderMovePartition.lean`) and receives a cold independent 4-key `proof-narrative-lean-equiv` attestation.
+
+## Progress Reconciliation (`2026-12-30T17:35Z`)
+- Reconciliation (`2026-12-30T17:35Z` on `origin/main @ 50ff25cfb8c`): Local `litlfred/qou` 16-script post-`#21664` `meqou-*` root & FQN lookup migration **landed** via PR `#21734` (`976a2eb71b4` / `4c9bd1b7c85`), and companion corpus fixes `qou-2b8w` (`#21707`), `qou-lk0b` (`#21721`), `qou-rlct` Items 1–3 (`#21721` + `#21792`), and `qou-ghia` local scripts (`#21696`) are all landed. **Still open:** upstream `folio-assistant-sci/pipeline/lean-formal-ref.ts` (`resolveCanonicalFormal`) fix + platform repin.

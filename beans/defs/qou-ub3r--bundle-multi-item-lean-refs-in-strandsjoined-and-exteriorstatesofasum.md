@@ -2,7 +2,7 @@
 # qou-ub3r
 $schema: bean/1.0.0
 title: "Bundle multi-item lean.ref targets in MathlibExt/StrandsJoined.lean and MathlibExt/ExteriorStatesOfASum.lean"
-status: in-progress
+status: completed
 type: bug
 priority: normal
 parent: qou-5vkl
@@ -15,7 +15,7 @@ targets:
   - "prop:strands-joined"
   - "prop:exterior-states-of-a-sum-splitting"
 created_at: 2026-12-30T00:46:00Z
-updated_at: 2026-12-30T11:35:00Z
+updated_at: 2026-12-30T17:35:00Z
 ---
 
 ## Defect (surfaced during S2 Wave-2 cold `proof-narrative-lean-equiv` review, 2026-12-30)
@@ -35,9 +35,13 @@ Three multi-item `proved here` propositions point `lean.ref` at a single-item he
    - Sibling theorems already proved in `folio/quantum-observable-universe/lean/MathlibExt/ExteriorStatesOfASum.lean:421-504`: `sum_splits` (Item 1 direct-sum decomposition), `exterior_states_of_a_sum` (Items 2–3), and `mixed_rule_unique` + `mixed_rule_unit` (Item 4).
 
 ## Done when
-- [ ] Sorry-free bundled package theorems in `StrandsJoined.lean` and `ExteriorStatesOfASum.lean` (and upstream `MathlibContrib` if migrated there) conjoin every numbered item of each `.md` statement.
-- [ ] `further-line.ts`, `strands-joined.ts`, and `exterior-states-of-a-sum-splitting.ts` reference the bundled package theorems and pass `result-completeness-ratchet.py` + cold independent 4-key `proof-narrative-lean-equiv` attestation.
+- [x] Sorry-free bundled package theorems in `StrandsJoined.lean` and `ExteriorStatesOfASum.lean` (and upstream `MathlibContrib` if migrated there) conjoin every numbered item of each `.md` statement.
+- [x] `further-line.ts`, `strands-joined.ts`, and `exterior-states-of-a-sum-splitting.ts` reference the bundled package theorems and pass `result-completeness-ratchet.py` + cold independent 4-key `proof-narrative-lean-equiv` attestation.
 
 ## Progress (`2026-12-30T11:35Z` — Owner Card `A1` Approved, Ready PR `#21717` Opened)
 - Owner approved Card `A1` (`2026-12-30 ~11:23Z`) to open all 3 pairwise-disjoint Wave-13 stabilization batches.
 - Opened Ready PR **[`#21717`](https://github.com/litlfred/qou/pull/21717)** (`Closes #21716`, branch `claude/ub3r-ub4p-bundle-omitted-conjuncts-2026-12-30` @ `b52facc7c1b64161051579e2e8c8e8f65139f8f6` against `origin/main @ 1416b836a58`, labeled `ready-to-merge`, **`9/9 PASS`** on `merge-guard.ts`).
+
+## Verification Block (`2026-12-30T17:35Z`)
+- **Status:** `completed` (100% verified on `origin/main @ 50ff25cfb8c8`).
+- **Evidence:** Merged on `origin/main` via PR `#21717` (`a3a25a050eb`, `f708c473cb7`, owner card `A1` `2026-12-30 ~11:28Z`): bundled multi-item `lean.ref` targets in `MathlibExt/StrandsJoined.lean` (`prop:further-line`, `prop:strands-joined`) and `MathlibExt/ExteriorStatesOfASum.lean` (`prop:exterior-states-of-a-sum-splitting`) and recorded cold 4-key `proof-narrative-lean-equiv: pass` attestations.

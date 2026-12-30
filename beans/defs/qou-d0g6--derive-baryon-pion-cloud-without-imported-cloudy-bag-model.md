@@ -1,7 +1,7 @@
 ---
 # qou-d0g6
 title: "Derive baryon octet/decuplet pion-cloud splitting & negative GMO from QOU postulates without imported SU(6) Cloudy Bag model"
-status: open
+status: in-progress
 type: task
 priority: high
 parent: qou-s028

@@ -1,7 +1,7 @@
 ---
 # qou-d0g4
 title: "Derive first-forbidden unique (1u) beta quenching from QOU postulates without imported Landau-Migdal RPA model"
-status: open
+status: todo
 type: task
 priority: medium
 parent: qou-s028

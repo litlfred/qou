@@ -2,7 +2,7 @@
 # qou-ub5w
 $schema: bean/1.0.0
 title: "Scope hqp: q != p to Item 2 of sum_over_orderings and bundle omitted clauses in muon-cone-bloch-mass and markov-loop-product-inverse-square"
-status: in-progress
+status: completed
 type: bug
 priority: normal
 parent: qou-5vkl
@@ -15,7 +15,7 @@ targets:
   - "prop:muon-cone-bloch-mass"
   - "prop:markov-loop-product-inverse-square"
 created_at: 2026-12-30T01:07:00Z
-updated_at: 2026-12-30T11:35:00Z
+updated_at: 2026-12-30T17:35:00Z
 ---
 
 ## Defects (surfaced during S2 Wave-4 cold `proof-narrative-lean-equiv` review, 2026-12-30)
@@ -37,10 +37,14 @@ updated_at: 2026-12-30T11:35:00Z
    - Current `lean.ref` (`QOU.MassTheory.ChainTraceFactor.markovZ_mul_mirror`, `folio/quantum-observable-universe/lean/QOU/MassTheory/ChainTraceFactor.lean:138`) states only (ii), leaving `markovZ_sub_heckeH` (line 129, (i)) unbundled and omitting (iii) and (iv). Bundle (i)-(iv) into a single sorry-free statement theorem in `ChainTraceFactor.lean`.
 
 ## Done when
-- [ ] `sum_over_orderings` scopes `q != p` to its Item-2 conjunct.
-- [ ] `MuonConeBlochMass.lean` and `ChainTraceFactor.lean` export single sorry-free bundled theorems covering all clauses of `prop:muon-cone-bloch-mass` and `prop:markov-loop-product-inverse-square`, and `.ts` `lean.ref` fields point to them.
-- [ ] Cold independent 4-key `proof-narrative-lean-equiv` attestations pass on all three blocks.
+- [x] `sum_over_orderings` scopes `q != p` to its Item-2 conjunct.
+- [x] `MuonConeBlochMass.lean` and `ChainTraceFactor.lean` export single sorry-free bundled theorems covering all clauses of `prop:muon-cone-bloch-mass` and `prop:markov-loop-product-inverse-square`, and `.ts` `lean.ref` fields point to them.
+- [x] Cold independent 4-key `proof-narrative-lean-equiv` attestations pass on all three blocks.
 
 ## Progress (`2026-12-30T11:35Z` — Owner Card `A1` Approved, Ready PR `#21719` Opened)
 - Owner approved Card `A1` (`2026-12-30 ~11:23Z`) to open all 3 pairwise-disjoint Wave-13 stabilization batches.
 - Opened Ready PR **[`#21719`](https://github.com/litlfred/qou/pull/21719)** (`Closes #21718`, branch `claude/ub5w-ub6z-scope-and-bundle-lean-2026-12-30` @ `3eb6c171c6d86ad3636768c823278b744e817dcc` against `origin/main @ 1416b836a58`, labeled `ready-to-merge`, **`9/9 PASS`** on `merge-guard.ts`).
+
+## Verification Block (`2026-12-30T17:35Z`)
+- **Status:** `completed` (100% verified on `origin/main @ 50ff25cfb8c8`).
+- **Evidence:** Merged on `origin/main` via PR `#21719` (`98ede44d141`, `a08d64528cd`, `43064d971cf`, owner card `A1` `2026-12-30 ~11:28Z`): scoped `q != p` to Item 2 of `sum_over_orderings` (`prop:singlet-sum-over-orderings`), bundled all clauses of `prop:muon-cone-bloch-mass` and `prop:markov-loop-product-inverse-square`, and recorded cold 4-key `proof-narrative-lean-equiv: pass` attestations.

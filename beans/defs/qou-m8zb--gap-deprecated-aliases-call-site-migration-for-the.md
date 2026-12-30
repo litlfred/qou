@@ -2,13 +2,13 @@
 # qou-m8zb
 $schema: bean/1.0.0
 title: 'GAP: deprecated aliases + call-site migration for the 10 cellContent / 3 axialDistance copies (cdup follow-up)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T19:50:56Z
-updated_at: 2026-12-30T03:05:00Z
+updated_at: 2026-12-30T17:35:00Z
 parent: qou-5vkl
 ---
 
@@ -86,3 +86,7 @@ Owner chose to mark the old names @[deprecated] and leave call sites unchanged; 
   1. `folio/quantum-observable-universe/mass-theory/jucys-murphy-central-elements-qou.lean` -> `folio/meqou-standard-model/mass-archimedean-realisation/jucys-murphy-central-elements-qou.lean`
   2. `folio/quantum-observable-universe/mass-habiro-plancherel/y-lambda-recipe-from-partition.lean` -> `folio/meqou-standard-model/mass-habiro-plancherel/y-lambda-recipe-from-partition.lean`
   3. `folio/quantum-observable-universe/mass-habiro-plancherel/y-lambda-closed-form-wenzl-bridge.lean` -> `folio/meqou-standard-model/mass-habiro-plancherel/y-lambda-closed-form-wenzl-bridge.lean`
+
+## Verification Block (`2026-12-30T17:35Z`)
+- **Status:** `completed` (100% verified on `origin/main @ 50ff25cfb8c8`).
+- **Evidence:** Merged on `origin/main` via PR `#21690` (`076f62c6bb54`, owner card `2026-12-27 15:10Z` *"Deprecate names only"*): attached Lean `v4.35.0` `@[deprecated QOU.MathlibExt.YoungDiagramCells.{content,axialDistance} (since := "2026-12-30")]` attributes across all 20 remaining in-repo duplicate declarations in 17 `.lean` files with `0` errors across the 76-module + 10-consumer cone.

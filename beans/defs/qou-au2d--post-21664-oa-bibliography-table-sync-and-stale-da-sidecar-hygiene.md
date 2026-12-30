@@ -10,7 +10,7 @@ tags:
     - qa-drain
     - stabilization
 created_at: 2026-12-30T01:49:00Z
-updated_at: 2026-12-30T04:38:00Z
+updated_at: 2026-12-30T17:35:00Z
 parent: qou-5vkl
 ---
 
@@ -51,3 +51,6 @@ Line-by-line audit of all `12` live `da-*` fails in `qsb4` identified **two addi
 - **Remaining after `#21709` + `#21669` merge:**
   1. Run `python3 scripts/audit-open-access-bibliography.py --write-md` in a prose-authorized follow-up PR to refresh `folio/meqou-foundations/authors-note/authors-note-open-access.md` and `folio/meqou-annexes/appendix-closed-access-index/closed-access-reference-index.md`.
   2. Clear the 2 stale July-7 compile-artifact `da-*` fails on `folio/meqou-foundations/quantum-observable-universes/jones-markov-trace.attestations.json` once open sibling PR `#21669` merges.
+
+## Progress Reconciliation (`2026-12-30T17:35Z`)
+- Reconciliation (`2026-12-30T17:35Z` on `origin/main @ 50ff25cfb8c`): PR `#21709` (`0e6f65bc278`) **landed** (5-volume `audit-open-access-bibliography.py` root update, 3 orphaned `.attestations.json` stores retired to `fsh-guts @ 32e23eb7dd1`, and 3 `da-*` re-attestations) and PR `#21669` (`50ff25cfb8c`) **landed**. **Still open:** prose-authorized `audit-open-access-bibliography.py --write-md` refresh + `jones-markov-trace` July-7 `da-*` re-attestation.
