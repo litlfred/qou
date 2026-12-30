@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T14:57:49Z",
- "generatedBy": "preview-index.yml run 52775028785",
+ "generatedAt": "2026-12-30T15:00:44Z",
+ "generatedBy": "preview-index.yml run 52775540036",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,16 +110,14 @@
  },
  "prs": [
   {
-   "number": 21822,
-   "title": "lean,comp(sm): Exact Bring cubic theta-orbit field (t^3+5t-10=0), Frobenius quartic S_5 identities, Klein octahedral X(4) j-invariant & zero-fit q_0-deformation census",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b607ddfbdd79f2d1a0c6234b91c7717c10bc6119",
-   "branch": "antigravity/w12-bring-cubic-q0-theta-bridge-2026-12-30",
-   "updatedAt": "2026-12-30T14:57:31Z",
-   "createdAt": "2026-12-30T14:53:17Z",
+   "number": 21823,
+   "title": "feat(standard-model): gold-plated rare FCNC decays (B_s,d\u2192\u03bc\u207a\u03bc\u207b, K\u2192\u03c0\u03bd\u03bd\u0304) & |\u03b5_K| bridge (Lean T2 + 85-dps witness)",
+   "stage": "ready",
+   "labels": [],
+   "head": "ba74d801f42f8ed31522f48fb2236e5957767b71",
+   "branch": "antigravity/w7-fcnc-rare-decays-and-epsilon-k-bridge",
+   "updatedAt": "2026-12-30T14:58:50Z",
+   "createdAt": "2026-12-30T14:58:50Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -894,23 +892,6 @@
    }
   },
   {
-   "number": 21707,
-   "title": "fix(lean): resolve MathlibExt SL2ClebschGordan vs Sl2ClebschGordan case collision (SL2GroupClebschGordan & Sl2LieClebschGordan)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "03aa0141428682f7beaddab509d56cb34294170d",
-   "branch": "claude/2b8w-fix-sl2-clebsch-gordan-case-collision-2026-12-30",
-   "updatedAt": "2026-12-30T03:32:09Z",
-   "createdAt": "2026-12-30T03:31:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_61627919c59b4302a5e0f204c5ba1f13"
-   }
-  },
-  {
    "number": 21602,
    "title": "Bean qou-f2dd: tables merged, one check left",
    "stage": "ready",
@@ -1506,37 +1487,6 @@
    }
   },
   {
-   "number": 21505,
-   "title": "Lean: spin-orbit operator squares to L\u00b2 \u2212 \u03c3\u00b7L; \u03ba\u00b2 = (j+\u00bd)\u00b2 (qou-zf1b)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b0312f2efdb10e482b825077eb7c489a895cce6f",
-   "branch": "claude/project-thread-x9nkjb",
-   "updatedAt": "2026-12-29T08:46:56Z",
-   "createdAt": "2026-12-29T08:37:17Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21491,
-   "title": "Warn when a PR has no project-thread link",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "96f2bbdfc6d1c36e374d28d400b34d63c5f3eedf",
-   "branch": "claude/project-thread-48isw1",
-   "updatedAt": "2026-12-29T08:46:07Z",
-   "createdAt": "2026-12-29T08:21:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuRAX3YRAcaqmKJK6Ta6G4rY"
-   }
-  },
-  {
    "number": 21506,
    "title": "The constant in the Chern\u2013Simons integral of the figure-eight knot: Lean proof",
    "stage": "ready",
@@ -1696,20 +1646,6 @@
    }
   },
   {
-   "number": 21502,
-   "title": "Eightfold: rotation content of the rank-3 residual (qou-sof5, scope-a)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "9c30f548293e9c7aa3940ed962254e4689a306b1",
-   "branch": "claude/eightfold-lorentz-1798533228",
-   "updatedAt": "2026-12-29T08:34:24Z",
-   "createdAt": "2026-12-29T08:34:06Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 20120,
    "title": "Core backfill follow-ups: stale Lean docstrings and links (qou-whlc)",
    "stage": "ready",
@@ -1767,23 +1703,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuVBYXQHLDX9KnMgpT6eTcWu"
-   }
-  },
-  {
-   "number": 21422,
-   "title": "document-intake: name the two paper paths in light and deep terms",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ab696488d5c4ed9eb7b7e3fd70e7e24a9c982b1c",
-   "branch": "claude/ingestion-depth-2026-12-28",
-   "updatedAt": "2026-12-29T08:25:18Z",
-   "createdAt": "2026-12-28T21:38:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMYFvJXWwBGdPcGPF5eXhAAM"
    }
   },
   {
