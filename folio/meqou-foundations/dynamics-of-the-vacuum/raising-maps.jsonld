@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-raising-maps",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:raising-maps",
+  "kind": "proposition",
+  "title": "Raising maps exchange by the crossing scalar",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-exterior-states",
+    "papers/meqou-foundations/blocks/prop-strand-degree-properties"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-raising-maps"
+  ],
+  "tags": [
+    "exterior-power",
+    "ladder",
+    "charge",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:MathlibExt.ForceOfAStrand.ladder",
+  "text": "raising-maps.md",
+  "provenance": "authored"
+}

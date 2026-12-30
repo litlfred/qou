@@ -15,6 +15,9 @@ benchmarks live strictly inside `comparison_boundary_experimental`
 (`"role": "experimental_comparison_target_only"`) for post-hoc diagnostics ONLY.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import argparse
 import json
@@ -68,7 +71,7 @@ COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, Any] = {
             "citation": "Particle Data Group (2024), Phys. Rev. D 110, 030001",
             "m_H_GeV": {"value": "125.20", "unc": "0.11", "source": "ATLAS+CMS / PDG 2024"},
             "M_W_GeV": {"value": "80.3692", "unc": "0.0133", "source": "PDG 2024 world avg (excl. CDF-II)"},
-            "M_Z_GeV": {"value": "91.1876", "unc": "0.0021", "source": "LEP / PDG 2024"},
+            "M_Z_GeV": {"value": _NI.str("M_Z_GEV_PDG2024"), "unc": _NI.uncertainty("M_Z_GEV_PDG2024"), "source": "LEP / PDG 2024"},
             "Gamma_Z_GeV": {"value": "2.4955", "unc": "0.0023", "source": "LEP / PDG 2024"},
             "rho_0": {"value": "1.00038", "unc": "0.00020", "source": "PDG 2024 EW global fit"},
             "S_oblique": {"value": "-0.04", "unc": "0.10", "source": "PDG 2024 (U=0 fix: S=-0.01 +/- 0.07)"},

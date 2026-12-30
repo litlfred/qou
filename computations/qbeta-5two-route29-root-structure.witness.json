@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qbeta_5two_route29_root_structure_probe.py",
   "probe": "qbeta_5two_route29_root_structure",
   "bean": "qou-trns",
   "dps": 70,

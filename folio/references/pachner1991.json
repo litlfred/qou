@@ -10,6 +10,9 @@
     }
   ],
   "container-title": "European Journal of Combinatorics",
+  "volume": "12",
+  "issue": "2",
+  "page": "129-145",
   "issued": {
     "date-parts": [
       [
@@ -17,5 +20,7 @@
       ]
     ]
   },
-  "note": "Cited from mass-habiro-plancherel/pachner-pentagon-borromean.ts, whose own label is conj:pachner-pentagon-borromean — the block is ABOUT Pachner moves, which is the identification evidence. Year 1991 from the key. UNVERIFIED: volume, issue and page range, plus DOI — all omitted rather than guessed (egress closed, 2026-08-23). Registered by the dangling-citation drain, bean qou-ghy5."
+  "DOI": "10.1016/S0195-6698(13)80080-7",
+  "URL": "https://doi.org/10.1016/S0195-6698(13)80080-7",
+  "note": "Eur. J. Combin. 12(2) (1991), 129-145, DOI 10.1016/S0195-6698(13)80080-7 (verified 2026-12-30). Cited from mass-habiro-plancherel/pachner-pentagon-borromean.ts (conj:pachner-pentagon-borromean). Originally registered by the dangling-citation drain, bean qou-ghy5."
 }

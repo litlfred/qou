@@ -31,6 +31,9 @@ Strict anti-fit contract:
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import argparse
 import json
@@ -255,7 +258,7 @@ def main() -> None:
     _, resid_100 = solve_freezeout_xf(kappa_f, arb(2), gstar_100, M_Pl_GeV, m_100, sv_100_GeV2)
 
     # Neutral-current annihilation channel sum N_A = sum_f N_c^f (c_V^2 + c_A^2)
-    s2w = arb("0.23122")  # QOU/PDG MS-bar sin^2 theta_W(M_Z)
+    s2w = arb(_NI.str("SIN2_THETA_W_MSBAR_PDG2024"))  # QOU/PDG MS-bar sin^2 theta_W(M_Z)
     ch_nu = arb("0.25") + arb("0.25")
     ch_lep = (-arb("0.5") + arb(2) * s2w) ** 2 + arb("0.25")
     ch_up = (arb("0.5") - (arb(4) / arb(3)) * s2w) ** 2 + arb("0.25")

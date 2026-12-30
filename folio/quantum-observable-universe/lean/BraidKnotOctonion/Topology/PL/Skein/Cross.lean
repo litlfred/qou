@@ -162,7 +162,7 @@ theorem exists_chart : ∃ fX fY fZ : (Fin 3 → ℝ) →ₗ[ℝ] ℝ,
     rw [cyc w u] at g2
     rw [(mul_eq_zero.1 g1).resolve_left hi, (mul_eq_zero.1 g2).resolve_left hi,
       (mul_eq_zero.1 g3).resolve_left hi, zero_smul, zero_smul, zero_smul] at k
-    have := (smul_eq_zero.1 (k.trans (by simp))).resolve_left hD
+    have := (eq_zero_or_eq_zero_of_smul_eq_zero (k.trans (by simp))).resolve_left hD
     exact sub_eq_zero.1 this
   all_goals
     rw [affAt_apply]

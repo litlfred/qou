@@ -59,7 +59,7 @@ theorem twoSum_eq {R : Type*} [CommRing R] (m : ℕ) (s : R) :
   have hk' := mem_range.1 hk
   have h1 : (m.choose k : R) * (m - k).choose (i - k) = m.choose i * i.choose k := by
     rw [← Nat.cast_mul, ← Nat.cast_mul,
-      Nat.choose_mul (show i ≤ m by omega) (show k ≤ i by omega)]
+      Nat.choose_mul (show k ≤ i by omega)]
   rw [h1, show k + (i - k) = i by omega, show m - k - (i - k) = m - i by omega,
     show i - k + k = i by omega]
   split_ifs <;> ring

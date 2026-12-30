@@ -29,7 +29,7 @@ scalar `s`, and `q` is a power of `s`.
 The convention `q = s ^ k` is left open (`k ≥ 1`), so the results hold for both readings, `q = s`
 and `q = s²`. No measured value appears.
 
-LaTeX: supports `prop:em-coupling-projection`, `prop:quantum-observable-universe-exists`.
+LaTeX: supports `prop:em-coupling-projection`, `prop:weight-model`.
 -/
 
 namespace QOU.Observations.CouplingNotFixedByAxioms

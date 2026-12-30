@@ -1,17 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Defs
+import MathlibContrib.Analysis.Calculus.SmoothnessOrder
 
 /-!
-# The orders of smoothness 2 and 3 are below `∞`
+# `MathlibExt.SmoothnessOrder` (import shim)
+
+This module moved to `MathlibContrib.Analysis.Calculus.SmoothnessOrder` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import MathlibExt.SmoothnessOrder` lines keep working.
 -/
-
-namespace MathlibExt
-
-open scoped ContDiff
-
-theorem two_le_infty : (2 : WithTop ℕ∞) ≤ ∞ :=
-  WithTop.coe_le_coe.2 (le_top : (2 : ℕ∞) ≤ ⊤)
-
-theorem three_le_infty : (3 : WithTop ℕ∞) ≤ ∞ :=
-  WithTop.coe_le_coe.2 (le_top : (3 : ℕ∞) ≤ ⊤)
-
-end MathlibExt

@@ -70,7 +70,7 @@ PER_OBS = "computations/per-observable-100x-status.witness.json"
 MK_AUDIT = "docs/audits/2026-11-20-mk-mpi-derivation-status.md"
 RULINGS = "docs/coordination/owner-rulings.md"
 KOIDE = "computations/probes/gap2b_mtau_s3_circulant_koide_test/gap2b-mtau-s3-circulant-koide-probe.witness.json"
-KOIDE_FIBRE_PROP = "folio/quantum-observable-universe/mass-archimedean-realisation/koide-fibre-generation-weight.md"
+KOIDE_FIBRE_PROP = "folio/meqou-standard-model/mass-archimedean-realisation/koide-fibre-generation-weight.md"
 COLLISION_NET = "computations/obs/collision_and_network_predictions_scorecard.py"
 CUSHION_LEAN = "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/Cushion.lean"
 FOLDING_REBOUND_LEAN = "folio/quantum-observable-universe/lean/QOU/Core/ElectricalFoldingRebound.lean"
@@ -432,7 +432,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # unknot inside the exceptional divisor (holonomy q per step is the corpus fact; the step
     # count two is the conjecture). Non-blind: a comparison had pointed at c ~ q0^2.07. Issue #11005.
     # 2026-12-17 audit: Conditional -> Selected. The block itself says the value is a choice and not blind.
-    "mirror_coulomb_cell_q0sq": ("Selected", "folio/quantum-observable-universe/observations/coulomb-cell-fibre-steps.md",
+    "mirror_coulomb_cell_q0sq": ("Selected", "folio/meqou-empirics/observations/coulomb-cell-fibre-steps.md",
                                  "it is not blind",
                                  "selected: stated as conditional on CellFibreSteps (unknot = two meridian steps in the exceptional divisor; no instance); "
                                  "step holonomy q proved, step count two assumed; c = q0^2 not blind"),
@@ -563,9 +563,9 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                       "conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and "
                       "NeutronLifetimeWeakBridgeClass"),
     "tau_n_inner_sym3": ("Conditional", INNER_BOX_LEAN, "class InnerGammaWRadiativeBoxAndAtomicShiftClass",
-                    "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes"),
+                    "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; the pion-induced part of delta_RC^lambda is not carried, and the literature band (1.4-2.6 %) moves this row by -1.8 to -3.7 % (docs/audits/2026-12-29-beta-decay-em-radiative-corrections-inventory.md); conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes"),
     "tau_n_inner_sharedg": ("Conditional", INNER_BOX_LEAN, "class InnerGammaWRadiativeBoxAndAtomicShiftClass",
-                    "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, shared-G axial arm, which carries the unclosed G tension with mu_p/mu_n; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes"),
+                    "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, shared-G axial arm, which carries the unclosed G tension with mu_p/mu_n; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; the pion-induced part of delta_RC^lambda is not carried, and the literature band (1.4-2.6 %) moves this row by -1.8 to -3.7 % (docs/audits/2026-12-29-beta-decay-em-radiative-corrections-inventory.md); conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes"),
     "tau_n_outer": ("Conditional", OUTER_RC_LEAN, "class OuterRadiativeDressingClass",
                     "free-neutron lifetime tau_n^{f_C} divided by (1 + delta_out), delta_out = (alpha/2pi) gbar the "
                     "spectrum average of Sirlin's outer function with the model alpha and recoil endpoint (owner card "
@@ -1041,11 +1041,25 @@ def _unescape(s: str) -> str:
         return s
 
 
+_MEQOU_PAPERS = (
+    "meqou-foundations",
+    "meqou-geometry-and-mass",
+    "meqou-standard-model",
+    "meqou-empirics",
+    "meqou-annexes",
+)
+
+
 def _conjecture_index() -> dict[str, dict[str, str]]:
     """conj:/ident: label -> {md, lean_ref, title} for every conjecture or identification block."""
     import re
     out: dict[str, dict[str, str]] = {}
-    for ts in sorted((REPO / "folio/quantum-observable-universe").rglob("*.ts")):
+    ts_files = []
+    for paper in _MEQOU_PAPERS:
+        pdir = REPO / "folio" / paper
+        if pdir.is_dir():
+            ts_files.extend(sorted(pdir.glob("*/*.ts")))
+    for ts in ts_files:
         txt = ts.read_text(encoding="utf-8")
         if "conjecture(" not in txt and "identification(" not in txt:
             continue
@@ -1060,7 +1074,24 @@ def _conjecture_index() -> dict[str, dict[str, str]]:
     return out
 
 
+def _basis_contains_excerpt(p: Path, excerpt: str, contrib_mods: dict[str, Path]) -> bool:
+    txt = p.read_text(encoding="utf-8")
+    if excerpt in txt:
+        return True
+    if p.suffix == ".lean":
+        import re
+        for mod in re.findall(r"^\s*import\s+(MathlibContrib\.\S+)", txt, re.M):
+            target = contrib_mods.get(mod)
+            if target is not None and target.is_file() and excerpt in target.read_text(encoding="utf-8"):
+                return True
+    return False
+
+
 def main() -> int:
+    sys.path.insert(0, str(REPO / "scripts" / "lib"))
+    import mathlib_contrib_src  # noqa: PLC0415
+    contrib_mods = mathlib_contrib_src.modules(REPO)
+
     failures: list[str] = []
     rows_out: dict[str, dict[str, str]] = {}
     for rid, (status, basis, excerpt, gloss) in ROWS.items():
@@ -1071,7 +1102,7 @@ def main() -> int:
             failures.append(f"{rid}: basis {basis} is a generated output (circular)")
         elif not p.is_file():
             failures.append(f"{rid}: basis file missing: {basis}")
-        elif excerpt not in p.read_text(encoding="utf-8"):
+        elif not _basis_contains_excerpt(p, excerpt, contrib_mods):
             failures.append(f"{rid}: basis {basis} no longer contains {excerpt!r}")
         concept = status.lower()
         rows_out[rid] = {"status": status, "derivation_status": concept,

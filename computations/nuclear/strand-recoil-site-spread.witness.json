@@ -1,0 +1,307 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-29T23:32:55.562717+00:00",
+  "commitSha": "51e3e551ee4c74043029eb880f2b23bcdfe31f04",
+  "assertions": [
+    {
+      "name": "R1_uniform_is_eigenvector_all_A",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false"
+    },
+    {
+      "name": "R2_full_U2_U3_heavy_below_baseline",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false"
+    },
+    {
+      "name": "R3_every_recoil_arm_worsens_light",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false"
+    },
+    {
+      "name": "R4_no_recoil_arm_meets_target5",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false"
+    },
+    {
+      "name": "S1_B1_every_bond_strengthened",
+      "computed": "0",
+      "expected": "1",
+      "passed": false,
+      "tolerance": "0",
+      "source": "preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false"
+    },
+    {
+      "name": "S2_B2_every_bond_weakened",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false"
+    },
+    {
+      "name": "S3_no_spread_arm_meets_target5",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false"
+    },
+    {
+      "name": "S4_B2_U2_shift_volume_like",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false"
+    }
+  ],
+  "allPassed": false,
+  "durationMs": 4,
+  "computation": "strand-recoil-site-spread",
+  "scriptFile": "strand_recoil_site_spread_probe.py",
+  "scriptHash": "2bf767edef43",
+  "scriptCommitSha": "51e3e551ee4c74043029eb880f2b23bcdfe31f04",
+  "precisionMetadata": {
+    "compute_dps": 60,
+    "output_dps": 60,
+    "guard_digits": 0,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/strand_recoil_site_spread_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/strand_recoil_site_spread_probe.py"
+  },
+  "description": "Target 5 step 8: the strand network's centre-of-mass mode (eigenvalue exactly m^2) as a recoil term, and the anisotropic zero-point site spread of each bond under two corpus bond readings, each under three named energy units, scored against AME2020 on the recoil-free wave-2 arm. Nothing wired.",
+  "contentBlock": "prop:colour-ladder-massive-kenyon-chain",
+  "parameters": {
+    "work_dps": 60,
+    "arb_prec_bits": 240,
+    "duration_ms": 147582
+  },
+  "data": {
+    "preregistration": "computations/nuclear/PREREGISTRATION_strand_recoil_site_spread.md",
+    "lean": "QOU.Nuclear.StrandHarmonic.energy_uniform",
+    "anti_fit_protocol": {
+      "fitted_parameters_to_data": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "note": "three energy units and two bond readings are named premises; every combination reported"
+    },
+    "strand_mass_m": "0.10438805825918163783311715935",
+    "recoil_MeV": {
+      "R_full_U1": "1.45823276031 at A=100",
+      "R_full_U2": "4.34202128329",
+      "R_full_U3": "6.61524371805",
+      "R_kin_U1": "0.729116380153 at A=100",
+      "R_kin_U2": "2.17101064165",
+      "R_kin_U3": "3.30762185902"
+    },
+    "bond_geometry_fm": {
+      "lbar_pi": "1.41381693065413",
+      "d": "2.1207253959812",
+      "lam_B1": "0.706908465327065",
+      "lam_B2": "1.41381693065413"
+    },
+    "bond_factor_range": {
+      "S_B1_U1": [
+        "0.710323615627",
+        "1.09779515158"
+      ],
+      "S_B1_U2": [
+        "1.05117566299",
+        "1.10360867908"
+      ],
+      "S_B1_U3": [
+        "1.07607460559",
+        "1.10360861117"
+      ],
+      "S_B2_U1": [
+        "0.62605871606",
+        "0.913902124107"
+      ],
+      "S_B2_U2": [
+        "0.86045441034",
+        "0.954540047785"
+      ],
+      "S_B2_U3": [
+        "0.916746807154",
+        "0.97246515887"
+      ]
+    },
+    "spread_mean_shift_MeV_by_band": {
+      "S_B1_U1": {
+        "57_99": "-9.6265733",
+        "100_149": "-54.024685",
+        "150_199": "-115.38309",
+        "200_239": "-181.57316",
+        "240_299": "-229.56487"
+      },
+      "S_B1_U2": {
+        "57_99": "69.356034",
+        "100_149": "105.71046",
+        "150_199": "139.70271",
+        "200_239": "168.72757",
+        "240_299": "187.22891"
+      },
+      "S_B1_U3": {
+        "57_99": "57.734117",
+        "100_149": "87.009071",
+        "150_199": "114.23546",
+        "200_239": "137.59518",
+        "240_299": "152.20965"
+      },
+      "S_B2_U1": {
+        "57_99": "-130.02371",
+        "100_149": "-227.11354",
+        "150_199": "-331.14847",
+        "200_239": "-428.8897",
+        "240_299": "-495.06501"
+      },
+      "S_B2_U2": {
+        "57_99": "-37.981591",
+        "100_149": "-56.296598",
+        "150_199": "-73.190424",
+        "200_239": "-87.801191",
+        "240_299": "-96.664202"
+      },
+      "S_B2_U3": {
+        "57_99": "-22.781663",
+        "100_149": "-33.818635",
+        "150_199": "-44.008451",
+        "200_239": "-52.815716",
+        "240_299": "-58.172998"
+      }
+    },
+    "median_abs_error_pct": {
+      "L1_baseline": {
+        "A_2_16": "8.2886",
+        "A_17_56": "1.01138",
+        "A_57_150": "0.645293",
+        "A_151_270": "0.390068",
+        "all": "0.507989"
+      },
+      "R_full_U1": {
+        "A_2_16": "12.8571",
+        "A_17_56": "0.907311",
+        "A_57_150": "0.484125",
+        "A_151_270": "0.307461",
+        "all": "0.39782"
+      },
+      "R_kin_U1": {
+        "A_2_16": "10.9594",
+        "A_17_56": "0.969793",
+        "A_57_150": "0.564257",
+        "A_151_270": "0.347331",
+        "all": "0.450404"
+      },
+      "R_full_U2": {
+        "A_2_16": "14.9299",
+        "A_17_56": "1.00162",
+        "A_57_150": "0.197463",
+        "A_151_270": "0.113566",
+        "all": "0.169487"
+      },
+      "R_kin_U2": {
+        "A_2_16": "11.9638",
+        "A_17_56": "0.860947",
+        "A_57_150": "0.405809",
+        "A_151_270": "0.240093",
+        "all": "0.328232"
+      },
+      "R_full_U3": {
+        "A_2_16": "18.0021",
+        "A_17_56": "1.37506",
+        "A_57_150": "0.126435",
+        "A_151_270": "0.076342",
+        "all": "0.12474"
+      },
+      "R_kin_U3": {
+        "A_2_16": "13.5319",
+        "A_17_56": "0.948674",
+        "A_57_150": "0.28971",
+        "A_151_270": "0.164375",
+        "all": "0.24224"
+      },
+      "S_B1_U1": {
+        "A_2_16": "6.01473",
+        "A_17_56": "4.24551",
+        "A_57_150": "3.18441",
+        "A_151_270": "9.1688",
+        "all": "5.85205"
+      },
+      "S_B1_U2": {
+        "A_2_16": "7.78201",
+        "A_17_56": "11.0735",
+        "A_57_150": "10.8029",
+        "A_151_270": "10.4613",
+        "all": "10.5888"
+      },
+      "S_B1_U3": {
+        "A_2_16": "6.8219",
+        "A_17_56": "9.50465",
+        "A_57_150": "9.03521",
+        "A_151_270": "8.6204",
+        "all": "8.79319"
+      },
+      "S_B2_U1": {
+        "A_2_16": "18.0439",
+        "A_17_56": "14.6426",
+        "A_57_150": "20.1924",
+        "A_151_270": "24.3462",
+        "all": "21.8105"
+      },
+      "S_B2_U2": {
+        "A_2_16": "14.372",
+        "A_17_56": "5.1915",
+        "A_57_150": "4.79647",
+        "A_151_270": "4.87937",
+        "all": "4.85239"
+      },
+      "S_B2_U3": {
+        "A_2_16": "11.7321",
+        "A_17_56": "2.76672",
+        "A_57_150": "2.63163",
+        "A_151_270": "2.78012",
+        "all": "2.71889"
+      }
+    },
+    "predictions": {
+      "R1_uniform_is_eigenvector_all_A": true,
+      "R2_full_U2_U3_heavy_below_baseline": true,
+      "R3_every_recoil_arm_worsens_light": true,
+      "R4_no_recoil_arm_meets_target5": true,
+      "S1_B1_every_bond_strengthened": false,
+      "S2_B2_every_bond_weakened": true,
+      "S3_no_spread_arm_meets_target5": true,
+      "S4_B2_U2_shift_volume_like": true
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 030003, 2021); CODATA 2022 nucleon masses; PDG m_pi (CAL-3)"
+    }
+  }
+}

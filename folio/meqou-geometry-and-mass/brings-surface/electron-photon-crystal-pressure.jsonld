@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/ex-electron-photon-crystal-pressure",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:electron-photon-crystal-pressure",
+  "kind": "example",
+  "title": "Задача: an electron and one photon on the three-site crystal",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/ex-electron-crystal-pressure",
+    "papers/meqou-standard-model/blocks/def-photon",
+    "papers/meqou-standard-model/blocks/prop-photon-gauge-blind-readout",
+    "papers/meqou-standard-model/blocks/prop-crystal-photon-collision-invariant",
+    "papers/meqou-geometry-and-mass/blocks/prop-relational-quantum-pressure-gradient"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-relational-quantum-pressure-gradient",
+  "tags": [
+    "zadachi",
+    "electron",
+    "photon",
+    "quantum-pressure",
+    "crystal",
+    "polarisation",
+    "worked-problem"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.ElectronPhotonCrystalPressure.electron_photon_order",
+  "text": "electron-photon-crystal-pressure.md",
+  "provenance": "authored"
+}

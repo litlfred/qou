@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-braid-base-field",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:braid-base-field",
+  "kind": "remark",
+  "title": "Independence from the base field",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-braid-action-tensor",
+    "papers/meqou-foundations/blocks/ex-p-adic-realisation",
+    "papers/meqou-foundations/blocks/ex-finite-field-realisation"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-braid-action-tensor",
+  "tags": [
+    "braid-group",
+    "base-field",
+    "p-adic"
+  ],
+  "text": "braid-base-field.md",
+  "provenance": "authored"
+}

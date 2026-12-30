@@ -1,0 +1,286 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T13:03:57.329916+00:00",
+  "commitSha": "b689cf49dd377fcd322bb6637cce8a72168f8116",
+  "assertions": [
+    {
+      "name": "sympy_all_five_algebraic_identities_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy certification matching MuonFigureEightInstantonResurgenceBridge.lean (5/5 checks)"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "1.5310438094966610701e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Dual 120-dps python-flint (flint.arb) vs 115-dps mpmath cross-check across all 12 instanton channels, GK blocks, and Form-C 1/alpha"
+    },
+    {
+      "name": "flint_arb_rigorous_ball_radii_sub_1e95",
+      "computed": "4.7402824006593016255e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Rigorous python-flint Arb ball error radii across all certified quantities"
+    },
+    {
+      "name": "chart_jacobian_ahat_factorization_and_eta_modular_inversion_exact",
+      "computed": "1.1613362367927863986e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Exact identity sqrt(hbar_q/tau) = exp(-tau/4) sqrt(sinh(tau/2)/(tau/2)) and Dedekind eta modular inversion at ln q_0 (up to q_tilde = 4.79e-165)"
+    },
+    {
+      "name": "three_loop_41_complex_saddle_accuracy_and_window_brackets",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "3-loop DGLZ/GZ complex-saddle expansion matches exact G_0(e^{-0.02}) to < 2e-9 and satisfies all Section 4 Lean window brackets at ln q_0"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 103,
+  "computation": "muon-41-instanton-resurgence",
+  "scriptFile": "muon_41_instanton_resurgence_probe.py",
+  "scriptHash": "9807cc998764",
+  "scriptCommitSha": "b689cf49dd377fcd322bb6637cce8a72168f8116",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/muon_41_instanton_resurgence_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/muon_41_instanton_resurgence_probe.py"
+  },
+  "description": "Certified 85-dps dual-engine (120-dps flint.arb + 115-dps mpmath + exact SymPy) audit of the muon-side non-perturbative 4_1 instanton & Borel-resurgence sector keeping c = 12 and Form-C 1/alpha = -0.157 sigma untouched: exact Andersen-Kashaev state integral, intrinsic 4_1 Borel instantons (Vol(4_1), 2*Vol(4_1)), complex-saddle parity (a_1=a_3=0, a_2=-1/54), and exact 1-loop discrete-chart half-density Jacobian sqrt(hbar_q / ln q) = exp(-tau/4) Ahat(tau)^{-1/2} collapsing 216.315 -> 210.793 ppb (+0.0186 sigma).",
+  "data": {
+    "lean_companion": "QOU.MassTheory.MuonFigureEightInstantonResurgenceBridge",
+    "anti_fit_contract": {
+      "fitted_parameters": 0,
+      "free_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "measurement_based_gates": 0,
+      "numerical_quadrature_calls": 0,
+      "mp_findroot_calls": 0,
+      "working_dps_mpmath": 115,
+      "working_dps_flint": 120,
+      "output_dps": 85,
+      "sympy_defects": {
+        "chart_jacobian_sqrt_and_ahat_fourth_power_defect": 0,
+        "finite_ring_half_step_identity_defect": 0,
+        "fig8_saddle_parity_and_exact_a2_minus_1_over_54_defect": 0,
+        "log_readout_negative_sign_and_screening_defect": 0,
+        "divided_power_degree4_integer_clearing_defect": 0
+      },
+      "global_max_mpmath_vs_flint_rel_diff": "1.5310438094966610701e-109",
+      "global_max_flint_arb_radius": "4.7402824006593016255e-110"
+    },
+    "proton_and_alpha_invariance_lock": {
+      "proton_offset_c": "12",
+      "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "tau_ln_q0_85dps": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+      "hbar_q0_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "vol_4_1_85dps": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044273",
+      "mmu_over_me_bare_85dps": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748544",
+      "bare_muon_gap_ppb_85dps": "211.2058644586770057185850133093863443135857218496173818651713242098419240527665363975",
+      "alpha_inv_form_c_85dps": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "alpha_inv_form_c_rel_err_ppb_85dps": "-0.02411219923942256846660638745329403692434004100869935736205082977306397891163546695182",
+      "alpha_inv_form_c_pull_sigma_85dps": "-0.1573447292918652913497666220491687985668033081398224469193536380863696433763439621397",
+      "shift_to_q0_and_alpha": "0 (100% invariant under any muon-side instanton correction)"
+    },
+    "exact_gk_and_ak_state_integral_at_q0": {
+      "P1_q0_inv_85dps": "0.000001109398954464650874097099093628966962478829828666989147945645379050629086328672359957",
+      "eta_i_tau_over_2pi_85dps": "0.000001104586278420520842342530623614693996517667251496097473390012528152015204380269416167",
+      "G0_q0_inv_85dps": "0.1922789823530699386455031776808023877691542094501932074937120354609780917207741697406",
+      "G1_q0_inv_85dps": "11.56894395752143541119811706897208865105280267347922704234825263839678840782517145464",
+      "q_tilde_S_dual_85dps": "4.787171665757947460463739229358007088448367098979614179250764927113114078857674992349e-165",
+      "I_AK_at_q0_85dps": "-5.784471978760717705599058534486044325526401336739613521174126319198394203912585727319",
+      "eta_modular_inversion_rel_err_20dps": "1.1613362367927863986e-114"
+    },
+    "chart_jacobian_half_density_discovery": {
+      "exact_identity": "sqrt(hbar_q / ln q) = sqrt((1 - exp(-tau))/tau) = exp(-tau/4) * Ahat(tau)^{-1/2}",
+      "sqrt_hbar_over_tau_at_q0_85dps": "0.9744730764837389558228105106717582289305275783559801177033134112254002405082451820335",
+      "exp_minus_tau_over_4_at_q0_85dps": "0.9742520992026015780214932541316050895893033792169499940775960873559736766163803047624",
+      "ahat_inv_half_at_q0_85dps": "1.000226817351810934356444948279140477643185523704400320556429357471638030278181015017",
+      "verdict": "Resolves the earlier c = 6 (q_0^{-1/4}) mystery without any unmotivated 6-boson Casimir: q_0^{-1/4} = exp(-tau/4) is the exact leading factor of the 1-loop Gaussian half-density chart Jacobian sqrt(hbar_q / ln q) = exp(-tau/4) * Ahat(tau)^{-1/2} = 0.974473 (-2.553%) converting Dedekind eta's tau^{-1/2} modular weight to QOU's discrete hbar_q^{1/2} chart. Combined with the smooth modular-dual 4_1 saddle envelope E_0 = 216.315 ppb, it moves the shift to 210.793 ppb (+0.0186 sigma; 210.750 ppb / +0.0205 sigma with 2-loop exp(-tau^2/54), and 211.669 ppb / -0.0208 sigma with P_1's e^{+tau/24}), collapsing the +9.49 sigma (+9.70 sigma MeV) muon tension by > 460x while keeping c = 12 and Form-C 1/alpha = -0.157 sigma 100% intact. Meanwhile, pure 4_1 complex-saddle loop fluctuations (a_1 = a_3 = 0, a_2 = -1/54) shift E_0 by only -0.044 ppb (-0.020%), and intrinsic 4_1 Borel-resurgence instantons (actions Vol(4_1) and 2*Vol(4_1)) are 59x to 10^{11}x too small. Why the non-oscillatory modulus enters multiplicatively as (1 - E_hbar) with unit Stokes multiplier remains honestly isolated in zero-instance MuonModularSaddleScreeningPremise."
+    },
+    "three_loop_saddle_verification": [
+      {
+        "tau": "0.02",
+        "G0_exact_85dps": "0.08441265718762537269871043028956258805974837153094123724796862305671657484854027387998",
+        "G0_3loop_saddle_85dps": "0.08441265705771426644537552314470802136614577669513120822273461237706123400164131104189",
+        "normalized_residual_20dps": "1.5152054904914066999e-9"
+      },
+      {
+        "tau": "0.03",
+        "G0_exact_85dps": "-0.06516696435112975426911815926404211843000597868536096434958643649618370613063456324838",
+        "G0_3loop_saddle_85dps": "-0.06516696382777404806681911903260348537887675885386435846063479884174077851182195981062",
+        "normalized_residual_20dps": "4.9839834156178000951e-9"
+      },
+      {
+        "tau": "0.05",
+        "G0_exact_85dps": "-0.06945654772256900417677857970039607643741003727415725219294473024091553799208677287501",
+        "G0_3loop_saddle_85dps": "-0.06945654388906696686936424869774705439969724150271510648659202079103645157846445237161",
+        "normalized_residual_20dps": "2.827814704270672972e-8"
+      }
+    ],
+    "nonperturbative_instanton_ladder": [
+      {
+        "channel": "intrinsic_41_geom_to_conj_tau",
+        "family": "intrinsic_41_borel",
+        "description": "Intrinsic 4_1 Borel-resurgence geom->conj instanton exp(-2 Vol(4_1)/ln q_0)",
+        "shift_value_85dps": "0.00000000000000001265164435375320828276895727464028834837357866926287873940648472635898720470989289162",
+        "shift_ppb_85dps": "0.00000001265164435375320828276895727464028834837357866926287873940648472635898720470989289162",
+        "mmu_over_me_after_subtraction_85dps": "206.7683263706738876736502575473657510147109612582988753304155237046688608908368561354",
+        "residual_after_subtraction_ppb_85dps": "211.2058644460253586927303224684310393088073893227262148350022005618313183201544494638",
+        "pull_after_subtraction_sigma_85dps": "9.493624758189923969032036032829284991577891059854438157327101926280616707855518329214"
+      },
+      {
+        "channel": "intrinsic_41_geom_to_triv_hbar",
+        "family": "intrinsic_41_borel",
+        "description": "Intrinsic 4_1 Borel-resurgence geom->triv instanton exp(-Vol(4_1)/hbar_q)",
+        "shift_value_85dps": "0.000000001266560851823597394708338640482558889960852278241304122801700131425175951159817200178",
+        "shift_ppb_85dps": "1.266560851823597394708338640482558889960852278241304122801700131425175951159817200178",
+        "mmu_over_me_after_subtraction_85dps": "206.76832610878922271142926757412363245475230245887860649521004281652842924469842435",
+        "residual_after_subtraction_ppb_85dps": "209.9393033393483287249554722565520069604895867643398967148094828629376551104372356603",
+        "pull_after_subtraction_sigma_85dps": "9.436693309285093319037852963577120065751930131846784791916636615053195309641301318176"
+      },
+      {
+        "channel": "intrinsic_41_geom_to_triv_tau",
+        "family": "intrinsic_41_borel",
+        "description": "Intrinsic 4_1 Borel-resurgence geom->triv instanton exp(-Vol(4_1)/ln q_0)",
+        "shift_value_85dps": "0.00000000355691500513481602124349635887017231198255169146333460336777007182752356438512542324",
+        "shift_ppb_85dps": "3.55691500513481602124349635887017231198255169146333460336777007182752356438512542324",
+        "mmu_over_me_after_subtraction_85dps": "206.7683256352165276351467509965955828668570709386931778951444045865373893895076799442",
+        "residual_after_subtraction_ppb_85dps": "207.6489487023008812318031385519983189904333097113600218752822160445863570541912693874",
+        "pull_after_subtraction_sigma_85dps": "9.33374272339894494586882512671018631976928112562937921838837769334554514781394774099"
+      },
+      {
+        "channel": "modular_hbar_exponent",
+        "family": "modular_dual_saddle",
+        "description": "Modular instanton in hbar_q exponent (2/3^{1/4}) exp(-pi^2/(6 hbar_q))",
+        "shift_value_85dps": "0.00000009368777228210435324551652104523509772059321844080740110268855848160338644767038932065",
+        "shift_ppb_85dps": "93.68777228210435324551652104523509772059321844080740110268855848160338644767038932065",
+        "mmu_over_me_after_subtraction_85dps": "206.7683069990100141220816841471096283363073439341112407023736978427235026994572986653",
+        "residual_after_subtraction_ppb_85dps": "117.518072389165718423539964083361356581669337628552900380802570271090505597478403112",
+        "pull_after_subtraction_sigma_85dps": "5.282393481330887322640676006160066813898719834935298629965809457108577673622901491695"
+      },
+      {
+        "channel": "modular_log_deriv_readout",
+        "family": "modular_dual_saddle",
+        "description": "Log-derivative readout -d/dtau ln(1 + E_0) = (pi^2/(6 Vol(4_1))) * E_0",
+        "shift_value_85dps": "0.0000001752926675686077663088394402573999297581050044222847661827125984059570186930128340396",
+        "shift_ppb_85dps": "175.2926675686077663088394402573999297581050044222847661827125984059570186930128340396",
+        "mmu_over_me_after_subtraction_85dps": "206.7682901257023920776765692328530339973536044663900937215973612483058518356572739954",
+        "residual_after_subtraction_ppb_85dps": "35.9131598672298523144471278911354696107189272202704102704641065911201151258359378202",
+        "pull_after_subtraction_sigma_85dps": "1.614283128712538384615837616086381218362258716026434208967023011268621146520737231527"
+      },
+      {
+        "channel": "modular_smooth_E0",
+        "family": "modular_dual_saddle",
+        "description": "Smooth eta x 4_1-saddle envelope E_0(ln q_0) = (2/3^{1/4}) exp(-pi^2/(6 ln q_0))",
+        "shift_value_85dps": "0.000000216314836198637249085022983335909890958572426219119272276199782170845811721894663791",
+        "shift_ppb_85dps": "216.314836198637249085022983335909890958572426219119272276199782170845811721894663791",
+        "mmu_over_me_after_subtraction_85dps": "206.7682816436172403509202507461366769888867169745205401963355399771056022276538109213",
+        "residual_after_subtraction_ppb_85dps": "-5.109017426922217936735145709130142536244411434596029848551304903652644154202784586082",
+        "pull_after_subtraction_sigma_85dps": "-0.2296484260106695107073615919589376702229303173486227087006292169070317802345008166135"
+      },
+      {
+        "channel": "modular_E0_2loop_41_amp",
+        "family": "modular_dual_saddle",
+        "description": "Smooth envelope with exact 2-loop 4_1 saddle modulus E_0 * exp(-(ln q_0)^2/54)",
+        "shift_value_85dps": "0.0000002162712291765484574413321061645083664672699314607441749451209704240355076513101795648",
+        "shift_ppb_85dps": "216.2712291765484574413321061645083664672699314607441749451209704240355076513101795648",
+        "mmu_over_me_after_subtraction_85dps": "206.768281652633791326228706796485146789288846738216375638944278594895915458933151486",
+        "residual_after_subtraction_ppb_85dps": "-5.065410395623367496312406396025608395991111185840765902947183903564271603412600728612",
+        "pull_after_subtraction_sigma_85dps": "-0.2276883062334285420007640985240676420134312226871860263924139314219710540247823722165"
+      },
+      {
+        "channel": "modular_E0_chart_jacobian_eta",
+        "family": "modular_dual_saddle_chart_jacobian",
+        "description": "Smooth eta-envelope with exact 1-loop discrete-chart Jacobian E_0 * sqrt(hbar_q/ln q_0)",
+        "shift_value_85dps": "0.0000002107929839195621001157716082369830242919586548038715874782260063943686334137786314283",
+        "shift_ppb_85dps": "210.7929839195621001157716082369830242919586548038715874782260063943686334137786314283",
+        "mmu_over_me_after_subtraction_85dps": "206.7682827853613945613800972082014049135093110268017735662375463838851552891794361117",
+        "residual_after_subtraction_ppb_85dps": "0.4128360184005150476988577557766276840427701321051671450762847356626009067865752281047",
+        "pull_after_subtraction_sigma_85dps": "0.01855682490464784721917421845945854587539168990570381443127938158460422524167889898469"
+      },
+      {
+        "channel": "modular_E0_chart_jacobian_eta_2loop",
+        "family": "modular_dual_saddle_chart_jacobian",
+        "description": "Smooth eta-envelope + 1-loop chart Jacobian + exact 2-loop 4_1 modulus exp(-tau^2/54)",
+        "shift_value_85dps": "0.0000002107504900505909409622892888635836909303463181497355183850022926347151022566604417011",
+        "shift_ppb_85dps": "210.7504900505909409622892888635836909303463181497355183850022926347151022566604417011",
+        "mmu_over_me_after_subtraction_85dps": "206.7682827941477807295613853783141453967507670660120319382143954846036192415997333248",
+        "residual_after_subtraction_ppb_85dps": "0.4553298963466285314285978030070023262132168007710323527516709372060753364511385559028",
+        "pull_after_subtraction_sigma_85dps": "0.02046690885425247508224220552103277544913305042135095554013122157426081159235361557908"
+      },
+      {
+        "channel": "modular_E0_chart_jacobian_P1_2loop",
+        "family": "modular_dual_saddle_chart_jacobian",
+        "description": "Smooth P_1-envelope (e^{+tau/24}) + 1-loop chart Jacobian + exact 2-loop 4_1 modulus",
+        "shift_value_85dps": "0.0000002116687287201908227080576753253177102948957580617498637481396662569136512063714553999",
+        "shift_ppb_85dps": "211.6687287201908227080576753253177102948957580617498637481396662569136512063714553999",
+        "mmu_over_me_after_subtraction_85dps": "206.7682826042851078075596471328836614105846511521545183335947327947563231043045545939",
+        "residual_after_subtraction_ppb_85dps": "-0.4629089671906452065683105786582776936118814206624218734938677173416183980624830641602",
+        "pull_after_subtraction_sigma_85dps": "-0.02080758525922616366676442143248159757561858297095766678374862541210770552306622401614"
+      },
+      {
+        "channel": "oscillatory_eta_times_G0",
+        "family": "oscillatory_reference",
+        "description": "Oscillatory product eta(i tau/(2pi)) * G_0(q_0^-1) (cos phase = +0.98374)",
+        "shift_value_85dps": "0.0000002123887255358625250260022680891013055072239541330610278546841899758946137553064791369",
+        "shift_ppb_85dps": "212.3887255358625250260022680891013055072239541330610278546841899758946137553064791369",
+        "mmu_over_me_after_subtraction_85dps": "206.7682824554125712389071726199996137736695969937489964248637860012185522444048100543",
+        "residual_after_subtraction_ppb_85dps": "-1.182905934929897385949515293944695527551774765381538925934995192353044531745797808637",
+        "pull_after_subtraction_sigma_85dps": "-0.05317118016545496247391312744050660934918500077720352478234379299034678042297918387679"
+      },
+      {
+        "channel": "ak_state_integral_P1_times_abs_IAK",
+        "family": "ak_bilinear",
+        "description": "Full Andersen-Kashaev state integral P_1 * |I_AK| (dominated by -G_1/2)",
+        "shift_value_85dps": "0.000006417287165367210400002219386577290467230469251123460412165556423151546923254414107702",
+        "shift_ppb_85dps": "6417.287165367210400002219386577290467230469251123460412165556423151546923254414107702",
+        "mmu_over_me_after_subtraction_85dps": "206.7669994789468673055411959155645757520467544511564131444494854407867111792872026107",
+        "residual_after_subtraction_ppb_85dps": "-6206.082656277216635238246022460426195944552590641869999506259928369665338413091394323",
+        "pull_after_subtraction_sigma_85dps": "-278.961098507107491044366181613966946357728009475403380546643307236700154955954184957"
+      }
+    ],
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "note": "Pure Stage-T2 algebraic and dual-engine audit with zero measured constants in any derivation or pass/fail assertion; CODATA 2022 m_mu/m_e and alpha^-1 enter strictly in the diagnostic comparison ladder.",
+      "sources": {
+        "CODATA_2022_NIST": {
+          "citation": "CODATA 2022 (E. Tiesinga et al., NIST / Rev. Mod. Phys. 97, 025002, 2025): m_mu/m_e = 206.7682827(46), m_p/m_e = 1836.152673426(32), alpha^-1 = 137.035999177(21)",
+          "role": "Post-hoc diagnostic comparison boundary only; zero measured values enter any derivation, model selection, or pass/fail gate"
+        },
+        "Garoufalidis_Kashaev_2015_and_GGM_2021": {
+          "citation": "S. Garoufalidis & R. Kashaev, Res. Math. Sci. 2 (2015) 11 [arXiv:1304.2705]; S. Garoufalidis, J. Gu, M. Marino, CMP 386 (2021) 469 [arXiv:2007.10190]; T. Dimofte, S. Gukov, J. Lenells, D. Zagier, CNTP 3 (2009) 363",
+          "role": "Exact 4_1 Andersen-Kashaev state integral, holomorphic blocks (G_0, G_1), complex-saddle loop coefficients (11/(72 sqrt(3)), -697/31104, 724351 sqrt(3)/100776960), and Borel-resurgence singularity structure"
+        }
+      }
+    }
+  }
+}

@@ -49,7 +49,7 @@ theorem Scatter.mean_line (hI : ∀ x : M, extChartAt I x x ∈ interior (range 
     calc _ = ∫⁻ x, kap k R x y ∂(P.map fun z => a p z (cut t)) := (lintegral_map hy h4).symm
       _ ≤ ∫⁻ x, kap k R x y ∂(C • ν) := lintegral_mono' h5 le_rfl
       _ = C * ∫⁻ x, kap k R x y ∂ν := by rw [lintegral_smul_measure, smul_eq_mul]
-      _ ≤ _ := mul_le_mul_left' (h1 y) _
+      _ ≤ _ := mul_le_mul_right (h1 y) _
   refine (lintegral_mono h3).trans ?_
   simp
 

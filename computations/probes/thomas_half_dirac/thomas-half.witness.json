@@ -1,4 +1,5 @@
 {
+ "scriptFile": "thomas_half_probe.py",
  "control f=0,V=0": {
   "sigmaL_eigenvalues": [
    "1",

@@ -220,7 +220,6 @@ theorem cocycle_mem {H : Subgroup K} (h0 : ∀ j ≤ B.n, c.t .top .bot (P 0 j) 
     have d1 := hS s s.2.le (B.g s + 1) (by omega)
     have d2 := hS s s.2.le (B.g s + 2) hg
     have d3 := hS (s + 1) s.2 (B.g s + 1) (by omega)
-    simp only at d0 d1 d2 d3
     rw [e0, mul_one] at d0
     have hwo : wo ∈ H := by
       rcases e13 with ⟨-, e1, -⟩ | ⟨-, -, -, e3⟩

@@ -1,6 +1,6 @@
 import QOU.Core.VolumeConjectureCuts
 import QOU.Transcendental.Realisation.AlgebraicRootRealisation
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Analysis.Real.Pi.Bounds

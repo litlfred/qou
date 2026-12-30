@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-metallic-character-knot-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:metallic-character-knot-interpretation",
+  "kind": "remark",
+  "title": "Metallic bonding, conduction, and the residual linking number $\\lambda(R)$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/rem-metallic-character-knot",
+    "papers/meqou-standard-model/blocks/rem-noble-gas-characterization"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/rem-metallic-character-knot",
+  "text": "metallic-character-knot-interpretation.md",
+  "provenance": "authored"
+}

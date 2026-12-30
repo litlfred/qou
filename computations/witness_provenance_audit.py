@@ -156,7 +156,7 @@ ROOT = HERE.parent
 
 
 def _fstring_pattern(node: ast.JoinedStr) -> str:
-    """An f-string is still a pattern: its literal segments pin the shape.
+    r"""An f-string is still a pattern: its literal segments pin the shape.
 
     `f"A-operator-extract-h{n}-{iface}"` becomes `^A\-operator\-extract\-h.+\-.+$`.
     Treating a parameterised name as unknowable instead put ~135 witnesses in
@@ -382,35 +382,81 @@ def _find_non_py_producer(root: Path, name: str) -> Path | None:
     return None
 
 
+_HEX40_RE = re.compile(r"^[0-9a-f]{40}$")
+
+
+def _verify_retired_fsh_guts_producer(
+    root: Path, sf: str, meta: object, witness_filename: str
+) -> str | None:
+    """Verify a frozen witness whose producer was retired to `fsh-guts`.
+
+    Requires `producerRetiredToFshGuts` to carry a 40-char `lastLiveCommit` and
+    an `originalPath` whose basename matches `Path(sf).name`. When the commit is
+    reachable locally, `git show <lastLiveCommit>:<originalPath>` is parsed by
+    `classify()` so a non-producing retired script is still caught; in a shallow
+    clone lacking that historical object, degrades honestly to `UNCONFIRMED`.
+    """
+    if not isinstance(meta, dict):
+        return None
+    last_live = str(meta.get("lastLiveCommit") or "").strip()
+    orig_path = str(meta.get("originalPath") or "").strip()
+    if not _HEX40_RE.match(last_live) or not orig_path:
+        return None
+    if Path(orig_path).name != Path(sf).name:
+        return None
+    import subprocess
+    res = subprocess.run(
+        ["git", "show", f"{last_live}:{orig_path}"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+    )
+    if res.returncode == 0 and res.stdout:
+        return classify(res.stdout, witness_filename)
+    return "UNCONFIRMED"
+
+
 def scan(root: Path) -> list[dict]:
     comp = root / "computations"
-    # Index EVERY candidate per basename, not one. This was
-    #     {p.name: p for p in comp.rglob("*.py")}
-    # — a last-wins dict over an unsorted rglob, so for a duplicated basename
-    # the surviving entry was whichever copy the filesystem happened to yield
-    # last. `classify()` then read THAT source and stamped the verdict, which
-    # means the audit could grade a witness against a script that did not
-    # produce it. `witness_provenance_audit.py` is itself one of the four
-    # duplicated basenames (root + audits/, and per bean qou-2r42 those are two
-    # different audits), so the tool was exposed to this on its own witness.
-    # Bean qou-kcii.
+    # Index EVERY live Python producer candidate per basename across the repo's
+    # Python producer trees (`computations/`, `docs/audits/scripts/`, `scripts/`,
+    # `tools/`), keeping `computations/_deprecated/` as a fallback index used
+    # ONLY when no live script matches the basename.
     by_name: dict[str, list[Path]] = {}
-    for p in sorted(comp.rglob("*.py")):
-        if ("_deprecated" in p.parts or "fsh-guts" in p.parts):
+    deprecated_by_name: dict[str, list[Path]] = {}
+    skip_dirs = {".git", "node_modules", ".lake", "fsh-guts", "__pycache__"}
+    for sub in ("computations", "docs/audits/scripts", "scripts", "tools"):
+        base_dir = root / sub
+        if not base_dir.is_dir():
             continue
-        by_name.setdefault(p.name, []).append(p)
+        for p in sorted(base_dir.rglob("*.py")):
+            if skip_dirs & set(p.parts):
+                continue
+            if "_deprecated" in p.parts:
+                deprecated_by_name.setdefault(p.name, []).append(p)
+            else:
+                by_name.setdefault(p.name, []).append(p)
 
-    def _resolve_producer(name: str, witness: Path) -> tuple[Path | None, list[Path]]:
-        """The producer for `witness`, preferring the copy beside it.
-
-        Producers emit next to themselves, so the witness's own directory is
-        the correct tie-break — not the root, and not scandir order. Returns
-        (chosen, candidates); chosen is None only when the basename is
-        genuinely ambiguous and no copy sits beside the witness.
-        """
+    def _resolve_producer(sf_raw: str, witness: Path) -> tuple[Path | None, list[Path]]:
+        """The producer for `witness`, preferring an explicit repo-relative path
+        or the copy beside the witness, and falling back to `_deprecated/` only
+        when no live script matches."""
+        if "/" in sf_raw:
+            rel_cand = (root / sf_raw).resolve()
+            if rel_cand.is_file() and rel_cand.suffix == ".py":
+                return rel_cand, [rel_cand]
+            sib_cand = (witness.parent / sf_raw).resolve()
+            if sib_cand.is_file() and sib_cand.suffix == ".py":
+                return sib_cand, [sib_cand]
+        name = Path(sf_raw).name
         cands = by_name.get(name, [])
-        if len(cands) <= 1:
-            return (cands[0] if cands else None), cands
+        if not cands:
+            dep_cands = deprecated_by_name.get(name, [])
+            if len(dep_cands) <= 1:
+                return (dep_cands[0] if dep_cands else None), dep_cands
+            return None, dep_cands
+        if len(cands) == 1:
+            return cands[0], cands
         for c in cands:
             if c.parent == witness.parent:
                 return c, cands
@@ -431,7 +477,7 @@ def scan(root: Path) -> list[dict]:
         if not sf or sf.startswith("("):
             # No claim, or a prose annotation someone already triaged by hand.
             continue
-        src_path, _cands = _resolve_producer(Path(sf).name, w)
+        src_path, _cands = _resolve_producer(sf, w)
         if src_path is None and len(_cands) > 1:
             out.append({"witness": w.relative_to(root).as_posix(), "scriptFile": sf,
                         "verdict": "AMBIGUOUS_PRODUCER",
@@ -442,6 +488,14 @@ def scan(root: Path) -> list[dict]:
                                 "than graded against a guess"})
             continue
         if src_path is None:
+            retired_verdict = _verify_retired_fsh_guts_producer(
+                root, sf, d.get("producerRetiredToFshGuts"), w.name
+            )
+            if retired_verdict is not None:
+                out.append({"witness": w.relative_to(root).as_posix(),
+                            "scriptFile": sf, "verdict": retired_verdict,
+                            "note": "producer retired to fsh-guts; verified against historical git blob"})
+                continue
             # A non-Python producer that EXISTS is not a missing script; this
             # tool simply cannot read it. See _find_non_py_producer.
             if _find_non_py_producer(root, Path(sf).name) is not None:

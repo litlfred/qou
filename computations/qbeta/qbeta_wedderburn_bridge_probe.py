@@ -120,7 +120,7 @@ ROOT = HERE.parent.parent
 LEAN = ROOT / "folio/quantum-observable-universe/lean/QOU/HeckeAlgebra/Wedderburn.lean"
 CONSTR = ROOT / ("folio/quantum-observable-universe/lean/QOU/HeckeAlgebra/"
                  "WedderburnConstruction.lean")
-BLOCK = ROOT / "folio/quantum-observable-universe/mass-theory/unified-iterative-correction-proof.md"
+BLOCK = ROOT / "folio/meqou-standard-model/mass-theory/unified-iterative-correction-proof.md"
 
 
 def _strip_lean_comments(src: str) -> str:
@@ -347,7 +347,7 @@ def main() -> int:
         "allPassed": bool(ok),
         "parameters": {
             "lean_source": "folio/quantum-observable-universe/lean/QOU/HeckeAlgebra/Wedderburn.lean",
-            "block": "folio/quantum-observable-universe/mass-theory/unified-iterative-correction-proof.md",
+            "block": "folio/meqou-standard-model/mass-theory/unified-iterative-correction-proof.md",
             "construction": "folio/quantum-observable-universe/lean/QOU/"
                             "HeckeAlgebra/WedderburnConstruction.lean",
             "axiom_footprint_before_2026_09_05":

@@ -37,7 +37,7 @@ theorem span_basis_of_isPushout (k K : Type*) [CommRing k] [CommRing K] [Algebra
     Submodule.span B (Set.range fun i => algebraMap F F' (b i)) = ⊤ := by
   rw [eq_top_iff]
   rintro y -
-  refine (‹Algebra.IsPushout k K F F'›.out).inductionOn y _ (zero_mem _) (fun f => ?_)
+  refine (‹Algebra.IsPushout k K F F'›.out).inductionOn y (fun f => ?_)
     (fun c y hy => ?_) fun _ _ h h' => add_mem h h'
   · change algebraMap F F' f ∈ _
     rw [← b.sum_repr f, map_sum]
@@ -107,8 +107,8 @@ theorem isGalois [FiniteDimensional (RatFunc k) F] [IsGalois (RatFunc k) F] :
   haveI : IsScalarTower (RatFunc k) F F' := IsScalarTower.of_algebraMap_eq fun _ => rfl
   haveI : (p.map (mapConst k K)).IsSplittingField (RatFunc K) F' := by
     refine ⟨?_, ?_⟩
-    · rw [splits_map_iff, hcomp]
-      exact splits_comp_of_splits _ _ hs.splits'
+    · rw [Polynomial.map_map, hcomp, ← Polynomial.map_map]
+      exact (IsSplittingField.splits F p).map _
     · set A := Algebra.adjoin (RatFunc K) ((p.map (mapConst k K)).rootSet F') with hA
       rw [eq_top_iff]
       -- the image of `F` lies in `A`
@@ -128,7 +128,7 @@ theorem isGalois [FiniteDimensional (RatFunc k) F] [IsGalois (RatFunc k) F] :
         refine ⟨(Polynomial.map_ne_zero_iff (mapConst k K).injective).2 hp0, ?_⟩
         rw [aeval_def, eval₂_map, hcomp, ← hom_eval₂, ← aeval_def, hz.2, map_zero]
       rintro y -
-      refine (‹Algebra.IsPushout k K F F'›.out).inductionOn y _ (zero_mem _) (fun f => ?_)
+      refine (‹Algebra.IsPushout k K F F'›.out).inductionOn y (fun f => ?_)
         (fun c y hy => ?_) fun _ _ h h' => add_mem h h'
       · have : f ∈ B := hB ▸ Algebra.mem_top
         exact this

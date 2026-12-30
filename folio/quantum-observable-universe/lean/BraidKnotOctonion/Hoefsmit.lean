@@ -1,5 +1,6 @@
 import HeckeTemperleyLieb.Algebra
 import BraidKnotOctonion.Wedderburn
+import MathlibContrib.QuantumAlgebra.YoungDiagramCells
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 
 /-!
@@ -77,11 +78,13 @@ structure StandardYoungTableau {n : ℕ} (lam : Partition n) where
 
 /-- Content of a cell in a Young diagram: `c(i, j) = j − i` (with
 1-indexed coordinates). -/
+@[deprecated QOU.MathlibExt.YoungDiagramCells.content (since := "2026-12-30")]
 def content (i j : ℕ) : ℤ := (j : ℤ) - (i : ℤ)
 
 /-- Axial distance between integers `k` and `k+1` in a tableau:
 `d := c(cell of k+1) − c(cell of k)`. The Hoefsmit matrix entries
 for `ρ_λ(σ_k)` are rational functions of this scalar. -/
+@[deprecated QOU.MathlibExt.YoungDiagramCells.axialDistance (since := "2026-12-30")]
 def axialDistance {n : ℕ} {lam : Partition n}
     (T : StandardYoungTableau lam) (k : Fin n) : ℤ :=
   if h : k.val + 1 < n then

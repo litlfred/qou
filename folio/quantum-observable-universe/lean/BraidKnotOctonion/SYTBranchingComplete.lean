@@ -37,7 +37,7 @@ theorem removableCornerIdxs_eq_corners (l : List ℕ) : removableCornerIdxs l = 
 
 /-- `decrementRow` and `removeCorner` give the same standard-tableau count: they differ only by the
 trailing `0`-length row that `removeCorner` filters, which leaves `numSYTenum` unchanged. -/
-theorem numSYTenum_decrementRow (l : List ℕ) (i : ℕ) (hl : List.Sorted (· ≥ ·) l)
+theorem numSYTenum_decrementRow (l : List ℕ) (i : ℕ) (hl : List.Pairwise (· ≥ ·) l)
     (hi : i ∈ removableCornerIdxs l) :
     numSYTenum (decrementRow l i) = numSYTenum (removeCorner l i) := by
   have heq : removeCorner l i = (decrementRow l i).filter (· != 0) := rfl
@@ -47,7 +47,7 @@ theorem numSYTenum_decrementRow (l : List ℕ) (i : ℕ) (hl : List.Sorted (· �
 satisfies the corner-removal recursion `numSYTenum m = ∑_{i corner} numSYTenum (m⁻ⁱ)` — the hard
 bijection half of `numSYTenum_eq_dimHLF_of_branchings`.  Proved by transporting `cornerRecursion_proof`
 onto the scaffold's `branchSum` vocabulary. -/
-theorem numSYTenum_branching (m : List ℕ) (hm : List.Sorted (· ≥ ·) m) (hsz : 0 < sz m) :
+theorem numSYTenum_branching (m : List ℕ) (hm : List.Pairwise (· ≥ ·) m) (hsz : 0 < sz m) :
     numSYTenum m = branchSum numSYTenum m := by
   rw [cornerRecursion_proof m hm hsz]
   unfold branchSum
@@ -61,8 +61,8 @@ theorem numSYTenum_branching (m : List ℕ) (hm : List.Sorted (· ≥ ·) m) (hs
 `numSYTenum_branching` into the scaffold's composition leaves only (A) `dimHLF_branching` as a
 hypothesis — `numSYTenum = dimHLF` for every sorted shape, conditional on (A) alone. -/
 theorem numSYTenum_eq_dimHLF_of_dimHLF_branching
-    (hA : ∀ m, List.Sorted (· ≥ ·) m → 0 < sz m → dimHLF m = branchSum dimHLF m)
-    (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) : numSYTenum l = dimHLF l :=
+    (hA : ∀ m, List.Pairwise (· ≥ ·) m → 0 < sz m → dimHLF m = branchSum dimHLF m)
+    (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) : numSYTenum l = dimHLF l :=
   numSYTenum_eq_dimHLF_of_branchings numSYTenum_branching hA l hl
 
 end QOU.Mathlib.SYTEnum

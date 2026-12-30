@@ -87,7 +87,7 @@ theorem push_span (v : Fin N → S) : push φ (S ∙ v) = R ∙ vecMap φ v := b
 
 theorem push_smul (g : GL S (Fin N → S)) (L : Submodule S (Fin N → S)) : push φ (g • L) = mapGL φ N g • push φ L := by
   have h (h : GL R (Fin N → R)) (s : Set (Fin N → R)) : h • span R s = span R ((h • ·) '' s) :=
-    map_span (DistribMulAction.toLinearMap R _ h) s
+    map_span (DistribSMul.toLinearMap R _ h) s
   rw [push, push, h, Set.image_image]
   refine congrArg _ (Set.ext fun w => ⟨?_, ?_⟩)
   · rintro ⟨_, ⟨v, hv, rfl⟩, rfl⟩

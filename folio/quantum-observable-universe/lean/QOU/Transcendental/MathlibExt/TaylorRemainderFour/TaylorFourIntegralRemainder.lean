@@ -35,7 +35,7 @@ theorem taylor_four_integral_remainder {f f₁ f₂ f₃ f₄ f₅ : ℝ → ℝ
     have hbx : HasDerivAt (fun s : ℝ => b - s) (-1) x := by
       simpa using (hasDerivAt_id x).const_sub b
     have hp : ∀ n : ℕ, HasDerivAt (fun s : ℝ => (b - s) ^ (n + 1))
-        ((n + 1 : ℕ) * (b - x) ^ n * (-1)) x := fun n => by simpa using hbx.pow (n + 1)
+        ((n + 1 : ℕ) * (b - x) ^ n * (-1)) x := fun n => by first | exact hbx.pow (n + 1) | simpa [Function.comp_def] using hbx.pow (n + 1) | (convert hbx.pow (n + 1) using 2 <;> simp [Function.comp_def])
     have h2 := (hp 1).div_const 2
     have h3 := (hp 2).div_const 6
     have h4 := (hp 3).div_const 24

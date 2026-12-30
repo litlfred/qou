@@ -1,0 +1,45 @@
+{
+ "D1_support_in_{1,T0T1,T1T0}": true,
+ "D2_coefficient_of_1_in_linking_numbers": {
+  "a": "-1/2",
+  "aa": "1/2",
+  "b": "-1/2",
+  "bb": "1/2",
+  "c": "-1/2",
+  "cc": "1/2"
+ },
+ "D3_sum_of_3cycle_coefficients_in_linking_numbers": {
+  "ab": "1",
+  "ac": "1",
+  "b": "-1",
+  "bc": "1"
+ },
+ "D4_difference_all_features": {
+  "ab": "-1",
+  "ac": "-1",
+  "b": "-1",
+  "bc": "-1",
+  "m": "2"
+ },
+ "D4_difference_in_linking_numbers_only": null,
+ "D4_difference_with_A_only": null,
+ "D4_difference_with_m_only": {
+  "ab": "-1",
+  "ac": "-1",
+  "b": "-1",
+  "bc": "-1",
+  "m": "2"
+ },
+ "coefficient_of_T0T1": {
+  "b": "-1",
+  "m": "1"
+ },
+ "coefficient_of_T1T0": {
+  "ab": "1",
+  "ac": "1",
+  "bc": "1",
+  "m": "-1"
+ },
+ "max_length": 8,
+ "pure_words": 3329
+}

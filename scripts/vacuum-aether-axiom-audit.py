@@ -716,7 +716,7 @@ def run_selftest() -> int:
 
     # 5. Monograph field_on_ring_algebra detection (aether-parameter-formal-group.md pattern)
     r_md = classify_md_block(
-        "folio/quantum-observable-universe/quantum-observable-universes/aether-parameter-formal-group.md",
+        "folio/meqou-foundations/quantum-observable-universes/aether-parameter-formal-group.md",
         "*For units $q, q'$ of a field, put $\\hbar_q = 1 - q^{-1}$.*",
         "export default lemma({ label: 'lem:test' })",
     )

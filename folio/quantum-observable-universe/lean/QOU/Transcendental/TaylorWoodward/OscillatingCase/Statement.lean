@@ -19,7 +19,7 @@ tetrahedron with the shifted edge lengths `2π (k j_ab + 1/2) / r(k)` and its ex
 The paper prints `+ 2 Vol` in the phase. With exterior angles Schläfli's formula is `2 dVol = ∑ l dθ`, so only the
 minus sign gives a phase whose derivative in `l` is the angle.
 
--- Ref: [arxiv-math-0305113v3] Taylor, Woodward, Theorem 9.0.6 (a)
+-- Ref: [taylor-woodward2005] Taylor, Woodward, Theorem 9.0.6 (a)
 -/
 
 namespace QOU.TaylorWoodward

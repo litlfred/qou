@@ -12,7 +12,7 @@ set_option linter.unusedSectionVars false
 /-!
 # Hadji–Morton in the Homfly skein of the annulus
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus
 -/
 
 namespace QOU.OrientedSkein.OS
@@ -135,9 +135,9 @@ Cited result: arxiv-math-0408078v2#theorem:3.1 -/
 theorem merE_A {N : ℕ} (star : Fin N → Bool) (w : Fin N → ℤ) :
     merE hδ (A hδ H star w) = value s v δ star w • A hδ H star w := by
   letI := Letters.braided (good hδ)
-  exact meridian_det_left (skein_E (good hδ)) (skein_F (good hδ)) hH (morton_annulus_comm (good hδ)) hδ
+  exact End.ext (meridian_det_left (skein_E (good hδ)) (skein_F (good hδ)) hH (morton_annulus_comm (good hδ)) hδ
     (loopE (dim_loop (good hδ))) (loopE_E (cup_frame (good hδ)))
-    (loopE_F (cup_frame (good hδ)) (cap_frame (good hδ))) star w
+    (loopE_F (cup_frame (good hδ)) (cap_frame (good hδ))) star w)
 
 /-- **Hadji–Morton, Theorem 3.1**, in the Homfly skein of the annulus, for `φ`.
 
@@ -145,8 +145,8 @@ Cited result: arxiv-math-0408078v2#theorem:3.1 -/
 theorem merF_A {N : ℕ} (star : Fin N → Bool) (w : Fin N → ℤ) :
     merF hδ (A hδ H star w) = value s⁻¹ v⁻¹ δ star w • A hδ H star w := by
   letI := Letters.braided (good hδ)
-  exact meridian_det_right (skein_E (good hδ)) (skein_F (good hδ)) hH (morton_annulus_comm (good hδ)) hδ
-    (loopF (dim_loop (good hδ))) (loopF_F (cap_frame (good hδ))) loopF_E star w
+  exact End.ext (meridian_det_right (skein_E (good hδ)) (skein_F (good hδ)) hH (morton_annulus_comm (good hδ)) hδ
+    (loopF (dim_loop (good hδ))) (loopF_F (cap_frame (good hδ))) loopF_E star w)
 
 end
 

@@ -1,3 +1,4 @@
+/- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import MathlibExt.Electrical.MarkovKron
 
 /-!
@@ -27,6 +28,7 @@ Over a commutative ring `k`; no inverse beyond those assumed. The existence of `
 Hecke tower is the hypothesis-carrying input, as in `MarkovKron`.
 -/
 
+set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 namespace MathlibExt.Electrical
@@ -34,7 +36,7 @@ namespace MathlibExt.Electrical
 open Finset
 
 variable {k A B : Type*} [CommRing k] [Ring A] [Ring B] [Algebra k A] [Algebra k B]
-variable (ι : B →ₐ[k] A) (E : A →ₗ[k] B)
+variable (ι : B →ₐ[k] A) (E : A →+ B)
 
 /-- **Block reduction through the old strands.** With `L_BU a i = ι (X a i)` and
 `L_UB j b = ι (Y j b)`, `E (L_ab − Σ L_ai M_ij L_jb) = E L_ab − Σ X_ai · E M_ij · Y_jb`. -/
@@ -52,11 +54,12 @@ variable (s : A) (h z : k) (hs : s * s = h • s + 1) (hEs : E s = z • 1)
 include hs hEs
 
 /-- **The general product rule on `span {1, s}`, with its defect.** -/
-theorem condExp_span_mul (hret : ∀ x, E (ι x) = x) (c d e f : k) :
+theorem condExp_span_mul (hsm : ∀ (r : k) (a : A), E (r • a) = r • E a)
+    (hret : ∀ x, E (ι x) = x) (c d e f : k) :
     E ((c • (1 : A) + d • s) * (e • (1 : A) + f • s))
       = E (c • (1 : A) + d • s) * E (e • (1 : A) + f • s)
         + (d * f * (1 + h * z - z ^ 2)) • (1 : B) := by
-  have hm := fun c d => (condExp_newStrand_moments s h hs ι E hret z hEs c d).1
+  have hm := fun c d => (condExp_newStrand_moments s h hs ι E hsm hret z hEs c d).1
   rw [span_one_s_mul, hs, smul_add, smul_smul,
     show (c * e) • (1 : A) + (c * f + d * e) • s + ((d * f * h) • s + (d * f) • (1 : A))
       = (c * e + d * f) • (1 : A) + (c * f + d * e + d * f * h) • s by module,
@@ -68,6 +71,7 @@ theorem condExp_span_mul (hret : ∀ x, E (ι x) = x) (c d e f : k) :
 entries in `span {1, s} = k[s]` (`L_ij = a_ij + b_ij s`, `M_ij = c_ij + d_ij s`), then `E M`
 inverts `E L_UU`. -/
 theorem condExp_blockInverse {U : Type*} [Fintype U] [DecidableEq U]
+    (hsm : ∀ (r : k) (a : A), E (r • a) = r • E a)
     (hret : ∀ x, E (ι x) = x) (hz : 1 + h * z - z ^ 2 = 0) (a b c d : U → U → k)
     (hinv : ∀ i l, ∑ j, (c i j • (1 : A) + d i j • s) * (a j l • (1 : A) + b j l • s)
       = if i = l then 1 else 0) (i l : U) :
@@ -76,7 +80,7 @@ theorem condExp_blockInverse {U : Type*} [Fintype U] [DecidableEq U]
   have hE1 : E 1 = 1 := by rw [← map_one ι, hret]
   have := congrArg E (hinv i l)
   rw [map_sum] at this
-  simp only [condExp_span_mul ι E s h z hs hEs hret, hz, mul_zero, zero_smul, add_zero] at this
+  simp only [condExp_span_mul ι E s h z hs hEs hsm hret, hz, mul_zero, zero_smul, add_zero] at this
   rw [this]
   split_ifs <;> simp [hE1]
 

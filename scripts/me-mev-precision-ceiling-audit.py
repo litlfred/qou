@@ -126,10 +126,13 @@ def scan_repo(root: Path) -> tuple[int, list[dict[str, object]]]:
     acc = root / "ACCURACY.md"
     if acc.is_file():
         targets.append(acc)
-    folio_qou = root / "folio" / "quantum-observable-universe"
-    if folio_qou.is_dir():
-        for ext in ("*.md", "*.ts"):
-            targets.extend(sorted(folio_qou.rglob(ext)))
+    paper_dirs = [root / "folio" / "quantum-observable-universe"]
+    if (root / "folio").is_dir():
+        paper_dirs.extend(sorted(p for p in (root / "folio").glob("meqou-*") if p.is_dir()))
+    for pdir in paper_dirs:
+        if pdir.is_dir():
+            for ext in ("*.md", "*.ts"):
+                targets.extend(sorted(pdir.rglob(ext)))
     findings: list[dict[str, object]] = []
     for p in targets:
         rel = str(p.relative_to(root))
@@ -160,9 +163,13 @@ def run_selftest() -> int:
             print(f"SELFTEST FAIL: clean fixture flagged {f_clean}", file=sys.stderr)
             return 1
 
-        # 12-sig-digit inline MeV and 12-sig-digit table MeV must BOTH fire
+        # 12-sig-digit inline MeV and 12-sig-digit table MeV must BOTH fire (across legacy and meqou-* roots)
         (td / "folio" / "quantum-observable-universe" / "bad.md").write_text(
-            "Inline over-claim: 105.658397811 MeV.\n\n"
+            "Inline over-claim: 105.658397811 MeV.\n",
+            encoding="utf-8",
+        )
+        (td / "folio" / "meqou-foundations").mkdir(parents=True)
+        (td / "folio" / "meqou-foundations" / "bad_table.md").write_text(
             "| Nuclide | Mass (MeV) |\n"
             "|---|---:|\n"
             "| p | 938.272089427 |\n",

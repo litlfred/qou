@@ -76,7 +76,7 @@ theorem acts_mem {S : Subgroup G} {Y : Fin (n + 1) → G} (h : ∀ k, Y k ∈ S)
     intro k
     obtain ⟨i, _ | _⟩ := g <;> by_cases h2 : k = i.succ <;> by_cases h1 : k = i.castSucc
     all_goals first
-      | (exact absurd (h1.symm.trans h2) (Fin.castSucc_lt_succ _).ne)
+      | (exact absurd (h1.symm.trans h2) (Fin.castSucc_lt_succ (i := _)).ne)
       | (subst h1; simp only [acts, act, put_castSucc]
          first | exact ih _ | exact S.mul_mem (S.mul_mem (ih _) (ih _)) (S.inv_mem (ih _)))
       | (subst h2; simp only [acts, act, put_succ]
@@ -91,7 +91,7 @@ theorem neg_one_pow_components {R : Type*} [CommRing R] (w : Word n) :
     | nil => simp [perm]
     | cons g w ih =>
       have hs : Equiv.Perm.sign (Equiv.swap g.1.castSucc g.1.succ) = -1 :=
-        Equiv.Perm.sign_swap (Fin.castSucc_lt_succ _).ne
+        Equiv.Perm.sign_swap (Fin.castSucc_lt_succ (i := _)).ne
       have hp : perm (g :: w) = Equiv.swap g.1.castSucc g.1.succ * perm w := by simp [perm]
       rw [hp, Equiv.Perm.sign_mul, hs, Units.val_mul, ih, List.length_cons, pow_succ]
       simp

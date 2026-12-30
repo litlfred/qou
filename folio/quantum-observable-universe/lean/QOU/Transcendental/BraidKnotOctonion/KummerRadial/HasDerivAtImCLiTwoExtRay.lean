@@ -50,7 +50,7 @@ theorem hasDerivAt_im_cLiTwoExt_ray (hφ0 : 0 < φ) (hφ1 : φ < π) (hr : 0 < r
   rw [hval] at hcomp
   have him : HasDerivAt (fun s : ℝ => (QOU.MathlibExt.cLiTwoExt (ray φ s)).im)
       ((-(Complex.log (1 - ray φ r)) / (r : ℂ)).im) r := by
-    simpa [Function.comp] using Complex.imCLM.hasFDerivAt.comp_hasDerivAt r hcomp
+    simpa [Function.comp_def, Complex.imCLM_apply] using Complex.imCLM.hasFDerivAt.comp_hasDerivAt r hcomp
   have hfin : (-(Complex.log (1 - ray φ r)) / (r : ℂ)).im = tetAngle₂ (ray φ r) / r := by
     rw [tetAngle₂_eq hz, Complex.div_ofReal_im, Complex.neg_im]
   rwa [hfin] at him

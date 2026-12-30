@@ -2,6 +2,9 @@ import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.RingTheory.PowerBasis
 import Mathlib.Tactic.LinearCombination
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The loop extension of the vacuum ring, without dividing by two
 
@@ -79,7 +82,8 @@ noncomputable def qInv : Ext d := -q d - AdjoinRoot.of (loopPoly d) d
 
 theorem q_sq : q d ^ 2 + AdjoinRoot.of (loopPoly d) d * q d + 1 = 0 := by
   have h := AdjoinRoot.eval₂_root (loopPoly d)
-  simpa [loopPoly, q] using h
+  simpa [loopPoly, q, Polynomial.eval₂_add, Polynomial.eval₂_mul, Polynomial.eval₂_X_pow,
+    Polynomial.eval₂_C, Polynomial.eval₂_X, Polynomial.eval₂_one] using h
 
 /-- `q · q⁻¹ = 1`. -/
 theorem q_mul_qInv : q d * qInv d = 1 := by
@@ -89,7 +93,7 @@ theorem qInv_mul_q : qInv d * q d = 1 := by
   rw [mul_comm, q_mul_qInv]
 
 /-- `q` is a unit of the loop extension. -/
-theorem isUnit_q : IsUnit (q d) := isUnit_of_mul_eq_one _ _ (q_mul_qInv d)
+theorem isUnit_q : IsUnit (q d) := IsUnit.of_mul_eq_one _ (q_mul_qInv d)
 
 /-- `q + q⁻¹ = −d`. -/
 theorem q_add_qInv : q d + qInv d = -AdjoinRoot.of (loopPoly d) d := by
@@ -100,9 +104,12 @@ theorem qInv_sq : qInv d ^ 2 + AdjoinRoot.of (loopPoly d) d * qInv d + 1 = 0 := 
 
 /-- **The mirror involution** `σ : q ↦ q⁻¹`, an `R`-algebra map. -/
 noncomputable def mirror : Ext d →ₐ[R] Ext d :=
-  AdjoinRoot.liftHom (loopPoly d) (qInv d) (by
-    simpa [loopPoly, Polynomial.aeval_def, Algebra.algebraMap_eq_smul_one, Algebra.smul_def]
-      using qInv_sq d)
+  AdjoinRoot.liftAlgHom (loopPoly d) (Algebra.ofId R (Ext d)) (qInv d) (by
+    simp only [loopPoly, Polynomial.eval₂_add, Polynomial.eval₂_mul, Polynomial.eval₂_X_pow,
+      Polynomial.eval₂_C, Polynomial.eval₂_X, Polynomial.eval₂_one, Algebra.ofId_apply,
+      AdjoinRoot.algebraMap_eq]
+    have e : (↑(Algebra.ofId R (Ext d)) : R →+* Ext d) d = AdjoinRoot.of (loopPoly d) d := rfl
+    linear_combination qInv_sq d + qInv d * e)
 
 theorem mirror_q : mirror d (q d) = qInv d := by
   simp [mirror, q]
@@ -282,7 +289,7 @@ theorem coords_unique (hf : f.Monic) (h2 : f.natDegree = 2) (x : AdjoinRoot f) :
       AdjoinRoot.mk f (C ((p %ₘ f).coeff 1) * X + C ((p %ₘ f).coeff 0)) := by
     refine AdjoinRoot.mk_eq_mk.mpr ⟨p /ₘ f, ?_⟩
     have e1 := eq_X_add_C_of_natDegree_le_one hdeg
-    have e2 := modByMonic_add_div p hf
+    have e2 := modByMonic_add_div p f
     linear_combination e1 - e2
   refine ⟨fun i => (p %ₘ f).coeff i, ?_, ?_⟩
   · beta_reduce
@@ -346,7 +353,7 @@ theorem q_mem_span_one_h_iff :
         ∑ i, (fun i : Fin 2 => if (i : ℕ) = 0 then a + b * d else 2 * b) i • basis d i := by
       rw [h_eq, hd]
       simp only [Fin.sum_univ_two, basis_zero, basis_one, Fin.val_zero, Fin.val_one,
-        if_true, one_ne_zero, if_false, Algebra.smul_def, map_add, map_mul, map_ofNat, mul_one]
+        ite_true, one_ne_zero, ite_false, Algebra.smul_def, map_add, map_mul, map_ofNat, mul_one]
       ring
     exact coord_one_q d _ (e.symm.trans hab)
   · rintro ⟨c, hc⟩

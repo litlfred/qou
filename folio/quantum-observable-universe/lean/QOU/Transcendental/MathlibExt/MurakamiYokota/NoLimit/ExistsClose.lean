@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.MurakamiYokota.NoLimit.IsOpenLarge
+import Mathlib.Data.Rat.Floor
 
 /-!
 # A parameter for which the limit does not exist: `exists_close`
@@ -25,7 +26,8 @@ theorem exists_close {x y : ℝ} (hx : 0 ≤ x) (hxy : x < y) (hy : y ≤ 1 / 2)
     (Rat.num_pos.2 hr0).le).symm⟩
   have hp0 : 0 < p := by have := Rat.num_pos.2 hr0; omega
   have hps : p < r.den := by
-    have := Rat.lt_one_iff_num_lt_denom.1 hr1
+    have := Rat.num_lt_succ_floor_mul_den r
+    rw [Int.floor_eq_zero_iff.2 ⟨hr0.le, hr1⟩, zero_add, one_mul] at this
     omega
   obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_lt hps
   have hr : (r : ℝ) = p / (p + k + 1) := by

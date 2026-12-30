@@ -36,7 +36,7 @@ theorem mem_of_coeff_mem (I : TwoSidedIdeal (TwistedGroupAlgebra F)) (a : Twiste
   rw [e]
   refine sum_mem fun x _ => ?_
   have := I.mul_mem_right _ (of F x 1) (h x)
-  simpa using this
+  first | exact this | (simp at this; exact this) | (convert this using 2) | simpa using this
 
 /-- If every ideal contains the constant term of each of its members, it contains all their
 coefficients. -/
@@ -69,7 +69,7 @@ noncomputable def coeffIdeal (J : Ideal R) : TwoSidedIdeal (TwistedGroupAlgebra 
 
 theorem mem_coeffIdeal (J : Ideal R) (a : TwistedGroupAlgebra F) :
     a ∈ coeffIdeal F J ↔ ∀ x, a x ∈ J := by
-  rw [coeffIdeal, TwoSidedIdeal.mem_mk']; rfl
+  first | (rw [coeffIdeal]; rfl) | (rw [coeffIdeal]; erw [TwoSidedIdeal.mem_mk']; rfl) | simp [coeffIdeal]
 
 /-- If every two-sided ideal contains the constant term of each of its members, the two-sided ideals
 of `R_F[G]` are the ideals of `R`. -/
@@ -156,7 +156,7 @@ theorem const_mem_of_isAltercommutative [DecidableEq G] (sq : ∀ x : G, x * x =
     simpa [h0] using key y hy
   · push_neg at h
     have fin : (Set.univ : Set G).Finite := by
-      refine ((Finsupp.finite_support (α := G) (M := R) a).insert 1).subset fun x _ => ?_
+      refine (((Finsupp.fun_support_eq (α := G) (M := R) a) ▸ (Finsupp.support (α := G) (M := R) a).finite_toSet).insert 1).subset fun x _ => ?_
       rcases eq_or_ne x 1 with rfl | hx
       · exact Set.mem_insert _ _
       · exact Set.mem_insert_of_mem _ (h x hx)

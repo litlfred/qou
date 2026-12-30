@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lychagin1998",
+  "type": "article-journal",
+  "title": "Calculus and quantizations over Hopf algebras",
+  "author": [
+    {
+      "family": "Lychagin",
+      "given": "Valentin"
+    }
+  ],
+  "container-title": "Acta Applicandae Mathematicae",
+  "issued": {
+    "date-parts": [
+      [
+        1998
+      ]
+    ]
+  },
+  "volume": "51",
+  "page": "303-352",
+  "DOI": "10.1023/A:1005927508200",
+  "URL": "https://arxiv.org/abs/hep-th/9406097",
+  "note": "arXiv:hep-th/9406097 (1994)."
+}

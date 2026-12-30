@@ -52,8 +52,8 @@ theorem dG_le_dbl {a e : ℝ → M} {A E : ℝ}
       have h6 := mul_le_mul_of_nonneg_left h5 (mul_nonneg (by norm_num : (0 : ℝ) ≤ 6)
         (ker_nonneg (k (a s) - k (e t))))
       linarith
-    · rw [gD_right hy]; exact zero_le _
-  · rw [gD_left hx]; exact zero_le _
+    · rw [gD_right hy]; exact zero_le
+  · rw [gD_left hx]; exact zero_le
 
 end
 

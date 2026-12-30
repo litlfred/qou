@@ -2,6 +2,9 @@
 import BraidKnotOctonion.QuantumGLActionEnd
 import BraidKnotOctonion.JimboGL
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The `gl_d` Jimbo action on operators: Markov trace and kernel
 

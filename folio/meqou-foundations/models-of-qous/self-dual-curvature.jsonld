@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/ex-self-dual-curvature",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:self-dual-curvature",
+  "kind": "example",
+  "title": "Self-duality of the curvature",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-categorical-self-duality",
+    "papers/meqou-foundations/blocks/ex-c-quantum-observable-universe"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-categorical-self-duality",
+  "cites": [
+    "references/blair2010",
+    "references/dragomir-tomassini2006"
+  ],
+  "tags": [
+    "self-duality",
+    "archimedean"
+  ],
+  "leanRef": "qou:QOU.self_dual_curvature",
+  "text": "self-dual-curvature.md",
+  "leanSource": "self-dual-curvature.lean",
+  "provenance": "authored"
+}

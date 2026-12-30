@@ -25,10 +25,15 @@
 #              the LaTeX PDF (scripts/build-paper-pdf.sh; pandoc PDF is not
 #              used for this paper, see that script's header) and the Word
 #              .docx (document-export.ts docx), plus an index.html listing them.
+#              scripts/site-pdf-prebuild.sh builds them, reusing a paper's last
+#              build when its inputs are unchanged; build-site.sh starts it
+#              concurrently with the render, so this usually only waits and copies.
 #   accuracy   (site) the 80-dps accuracy scorecard QA gate + HTML, /en/accuracy/
 #              (no redirect from /accuracy/: owner, 2026-11-28, a clean break).
 #   beans      (site) the work plan, /en/beans/ (no redirect from /beans/: owner,
-#              2026-12-01, clean break; cat-harness-tools beans-board.ts).
+#              2026-12-01, clean break; cat-harness-tools beans-board.ts), and
+#              assets/work-items/blocks.json, the open work items per content
+#              block that the block panel's 🐞 Bugs pane reads (owner, 2026-12-27).
 #   qa         (site) the integrated QA panel, /en/qa/ (no redirect from /qa/:
 #              owner, 2026-12-01, clean break; qa-page-standalone.ts).
 #   lean       (site) the Lean library render, one sub-KG per Lake package
@@ -103,6 +108,9 @@ set -euo pipefail
 STEP=${1:?step}
 if [ "$STEP" = qa-fetch ]; then
   ROOT=$(git rev-parse --show-toplevel); cd "$ROOT"
+  # publish-main-local.sh fetches once BEFORE it starts the QA writers beside
+  # the site build, so the fetch never races the writers over test/results.
+  if [ "${QOU_QA_FETCHED:-0}" = 1 ]; then echo "== site-step qa-fetch: already fetched before the QA writers started"; exit 0; fi
   . scripts/lib/platform-root.sh
   PLAT=$(qou_platform_root "$ROOT") || { echo "::warning::site-step qa-fetch: no platform mounted; QA pages will say not published"; exit 0; }
   TMP=$(mktemp -d)
@@ -241,37 +249,44 @@ export)
     out="$DIR/en/$s/export"; mkdir -p "$out"
     pdf="$s-public-comment-latest.pdf"; docx="$s-public-comment-latest.docx"
     # A missing export is a QA finding, never a refused publish (owner ruling
-    # 2026-11-27: the only pre-publish red gate is the KG JSON-LD check). The
-    # site runner has no LaTeX, so the PDF comes from, in order: an earlier
-    # build in $PDFDIR, a local LaTeX build when latexmk exists, or the copy
-    # paper-pdf.yml published on GitHub Pages (papers/<slug>/<slug>.pdf).
+    # 2026-11-27: the only pre-publish red gate is the KG JSON-LD check).
+    # scripts/site-pdf-prebuild.sh builds both files, reusing a paper's last
+    # build when its inputs did not change. build-site.sh starts it before the
+    # render (QOU_PDF_PREBUILT=1) and it holds <slug>.pending while it works on
+    # this paper, so wait for it; otherwise run it here for this paper. With no
+    # LaTeX here the PDF is the copy paper-pdf.yml published on GitHub Pages
+    # (papers/<slug>/<slug>.pdf).
     mkdir -p "$PDFDIR"
-    if [ ! -f "$PDFDIR/$s.pdf" ] && command -v latexmk >/dev/null 2>&1; then
-      echo "== site-step export: LaTeX PDF for $s"
-      if bash scripts/build-paper-pdf.sh --paper "$s" --out-dir "$PDFDIR/$s" >"$PDFDIR.$s.log" 2>&1; then
-        cp "$PDFDIR/$s/main.pdf" "$PDFDIR/$s.pdf"
-      else
-        echo "::warning::site-step export: build-paper-pdf.sh --paper $s failed; see $PDFDIR.$s.log"
-      fi
+    if [ "${QOU_PDF_PREBUILT:-0}" = 1 ]; then
+      waited=0
+      while [ -f "$PDFDIR/$s.pending" ] && [ "$waited" -lt "${QOU_PDF_WAIT:-7200}" ]; do sleep 10; waited=$((waited + 10)); done
+      [ "$waited" -gt 0 ] && echo "== site-step export: waited ${waited}s for the concurrent PDF build of $s"
+    else
+      echo "== site-step export: PDF and Word for $s"
+      bash scripts/site-pdf-prebuild.sh --paper "$s" | sed 's/^/  /'
     fi
     if [ ! -f "$PDFDIR/$s.pdf" ] && pages_pdf "$s" "$PDFDIR/$s.pdf"; then
       echo "== site-step export: PDF for $s from GitHub Pages (papers/$s/$s.pdf)"
     fi
     if [ -f "$PDFDIR/$s.pdf" ]; then
       cp "$PDFDIR/$s.pdf" "$out/$pdf"
+      # What this PDF was built from, so the next build, even in a fresh
+      # container, can reuse it when nothing changed (build-paper-pdf.sh, "Reuse").
+      r="$PDFDIR/$s/reuse"
+      if [ -s "$r/key" ] && cmp -s "$r/main.pdf" "$PDFDIR/$s.pdf"; then
+        mkdir -p "$out/reuse"; cp "$r/key" "$r/built-at" "$out/reuse/" 2>/dev/null
+        gzip -9c "$r/main.log" > "$out/reuse/main.log.gz"
+      fi
     else
       echo "::warning::site-step export: no PDF for $s (no LaTeX here and none on GitHub Pages); the export page lists the Word file only"
     fi
-    echo "== site-step export: Word for $s"
     # The Word file is document-export's editing copy (`docx`; Track Changes on, one
-    # bookmark per block). Its `release` review copy needs LibreOffice for its PDF,
-    # which this paper does not use (the PDF is LaTeX).
-    if bun run --preload ./scripts/preload-registry.ts "$PLAT/folio-assistant-core/scripts/document-export.ts" docx --document "$s" --repo "$ROOT" \
-      --out "$PDFDIR/docx-$s" --allow-dirty >"$PDFDIR.$s.docx.log" 2>&1; then
+    # bookmark per block).
+    if [ -f "$PDFDIR/docx-$s/$s-offline-latest.docx" ]; then
       cp "$PDFDIR/docx-$s/$s-offline-latest.docx" "$out/$docx"
     else
-      echo "::warning::site-step export: document-export docx --document $s failed:"
-      tail -n 5 "$PDFDIR.$s.docx.log" | sed 's/^/  /'
+      echo "::warning::site-step export: no Word file for $s; see $PDFDIR/$s.docx.log"
+      tail -n 5 "$PDFDIR/$s.docx.log" 2>/dev/null | sed 's/^/  /'
     fi
     python3 -I scripts/site-extras.py --export-index "$out" --paper "$s"
   done
@@ -298,7 +313,11 @@ beans)
     exit 0
   fi
   [ -d beans/defs ] || bun "$TOOLS/branch-store.ts" mount --id beans >/dev/null 2>&1 || bun "$TOOLS/state-mount.ts" >/dev/null || true
-  set +e; bun run "$BOARD" --repo . --out "$DIR/en/beans" --title "Work plan"; rc=$?; set -e
+  # --blocks-out: the open work items about each content block, for the block
+  # panel's 🐞 Bugs pane and badge (owner, 2026-12-27; cat-harness-tools#2747).
+  # The site chrome names this path in <meta name="fa-block-work-src">.
+  set +e; bun run "$BOARD" --repo . --out "$DIR/en/beans" --title "Work plan" \
+    --blocks-out "$DIR/assets/work-items/blocks.json"; rc=$?; set -e
   [ "$rc" = 3 ] && { echo "== site-step beans SKIPPED: no bean store is mounted."; exit 0; }
   exit "$rc"
   ;;
@@ -330,7 +349,27 @@ lean)
         n="not yet in the Lean store"
       fi
       title=$(python3 -I -c 'import json,sys;d=json.load(open("qou.json"));print(next((x["coverage"]["visualiser"][0]["title"] for x in d["directories"] if x["path"]==f"folio/{sys.argv[1]}/lean/"),sys.argv[1]))' "$paper")
-      LIST="$LIST<li><a href=\"$pkg/\">$title</a> — Lake package <code>$pkg</code>, <a href=\"../$paper/\">its paper</a>; $n</li>"
+      if [ -f "folio/$paper/$paper.ts" ]; then
+        paper_links=", <a href=\"../$paper/\">its paper</a>"
+      elif [ "$paper" = "quantum-observable-universe" ]; then
+        vol_links=""
+        for vp in \
+          "meqou-foundations:Foundations" \
+          "meqou-geometry-and-mass:Geometry &amp; Mass" \
+          "meqou-standard-model:Standard Model" \
+          "meqou-empirics:Empirics" \
+          "meqou-annexes:Annexes"; do
+          vs=${vp%%:*}; vl=${vp#*:}
+          if [ -f "folio/$vs/$vs.ts" ]; then
+            [ -n "$vol_links" ] && vol_links="$vol_links, "
+            vol_links="${vol_links}<a href=\"../$vs/\">$vl</a>"
+          fi
+        done
+        paper_links=${vol_links:+, papers: $vol_links}
+      else
+        paper_links=""
+      fi
+      LIST="$LIST<li><a href=\"$pkg/\">$title</a> — Lake package <code>$pkg</code>${paper_links}; $n</li>"
       echo "== site-step lean: sub-KG $pkg -> /en/lean/$pkg/ ($n)"
     done
     rm -rf "$STAGE"

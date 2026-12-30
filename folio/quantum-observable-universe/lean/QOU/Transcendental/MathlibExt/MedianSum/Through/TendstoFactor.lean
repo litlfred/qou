@@ -65,7 +65,7 @@ theorem tendsto_factor {p : ℝ} (hp : 0 < p) {σ : ℝ} (hσ : σ = 1 ∨ σ = 
           tendsto_nhdsWithin_iff.2 ⟨hc0, by
             filter_upwards [hsm] with δ hδ
             rw [him, one_mul]; positivity⟩
-        simpa using h2.comp h3
+        simpa [Function.comp_def] using h2.comp h3
       · have h2 := tendsto_log_nhdsWithin_im_neg_of_re_neg_of_im_zero hre (ofReal_im _)
         rw [hn] at h2
         have h3 : Tendsto (fun δ : ℝ => 1 - exp (-((x : ℂ) + ((-1 : ℝ) * δ : ℝ) * I))) (𝓝[>] 0)
@@ -74,7 +74,7 @@ theorem tendsto_factor {p : ℝ} (hp : 0 < p) {σ : ℝ} (hσ : σ = 1 ∨ σ = 
             filter_upwards [hsm] with δ hδ
             rw [him, neg_one_mul, Real.sin_neg]
             exact mul_neg_of_pos_of_neg (Real.exp_pos _) (neg_neg_of_pos hδ)⟩
-        simpa [sub_eq_add_neg] using h2.comp h3
+        simpa [sub_eq_add_neg, Function.comp_def] using h2.comp h3
     have h4 := (continuous_exp.tendsto _).comp (hl.mul_const (p : ℂ))
     have h5 : (Real.exp (-x) - 1 : ℝ) ≠ 0 := by linarith
     have h6 : exp ((Real.log (Real.exp (-x) - 1) + σ * Real.pi * I) * p) =

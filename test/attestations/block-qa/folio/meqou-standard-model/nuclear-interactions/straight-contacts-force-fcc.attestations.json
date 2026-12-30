@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/nuclear-interactions/straight-contacts-force-fcc",
+    "path": "folio/meqou-standard-model/nuclear-interactions/straight-contacts-force-fcc"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "116584cba516",
+          "ts": "a64264c83371",
+          "lean": "cf79cbbeb20e",
+          "lean_statement": "d1979aa53a22"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a38b24c3ca7b1ee1ba3a7d45d58ea62c154ed152",
+        "evidence": "The three bullets are Packing.straight, the chain hypothesis (Touch, from the origin) and Tet S 0 0 0; the spacing is Packing.apart. Step 1 is tet_steps, tet_all and based (the set Forced); step 2 is big, big_bound and at_origin, with the same seven inequalities; step 3 is at_other, other_bound and other_pos; step 4 is step and on_fcc; the converse is fcc_packing, fcc_tet and fcc_joined. Space is R cubed for an ordered commutative ring R in the Lean, the real case in the text."
+      }
+    ]
+  }
+}

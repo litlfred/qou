@@ -160,9 +160,14 @@ theorem DualLeft.shift (h : I.DualLeft) (n : ℤ) : (I.shift n).DualLeft where
       have h1 : eps (R := R) n • I.d (φ x) = m.negOnePow • φ (eps (R := R) n • I.d x) := hd x
       have h2 := congrArg (eps (R := R) n • ·) h1
       beta_reduce at h2
-      rw [negOnePow_smul (R := R), LinearMap.map_smul_of_tower, smul_comm (eps (R := R) m), smul_smul, smul_smul,
-        eps_mul_self, one_smul, one_smul] at h2
-      rw [negOnePow_smul (R := R)]; exact h2
+      rw [negOnePow_smul (R := R), ← algebraMap_smul S (eps (R := R) n) (I.d x)] at h2
+      erw [map_smul] at h2
+      rw [algebraMap_smul] at h2
+      simp only [smul_smul, ← mul_assoc, eps_mul_self, one_mul, one_smul] at h2
+      rw [negOnePow_smul (R := R)]; refine h2.trans ?_
+      erw [smul_smul]
+      rw [mul_comm (eps (R := R) m), ← mul_assoc, eps_mul_self, one_mul]
+      rfl
     obtain ⟨b, hb, hm, ψ, h1, h2⟩ := h.surj m g φ (fun p k x hx => by
       have := hφ (p - n) k x (by change x ∈ I.gr (p - n + n, k); rwa [sub_add_cancel])
       change φ x ∈ I.gr (p - n + m + n, k + g) at this

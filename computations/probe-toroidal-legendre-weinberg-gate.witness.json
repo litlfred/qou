@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-04T02:45:20.765815+00:00",
-  "commitSha": "f68011f9635c68119bbc721bc9f52007c0b8e07e",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-29T18:10:44.659582+00:00",
+  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
   "assertions": [
     {
       "name": "closed_form_P2_sympy_exact (W = T(2,4))",
@@ -81,11 +81,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 700,
+  "durationMs": 866,
   "computation": "probe-toroidal-legendre-weinberg-gate",
   "scriptFile": "probe_toroidal_legendre_weinberg_gate.py",
-  "scriptHash": "aefd10371fa2",
-  "scriptCommitSha": "0679303635d3c7aa42dbcc3d0bf161ab56a6e235",
+  "scriptHash": "fe8f9ed3c32b",
+  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -93,14 +93,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -116,17 +114,17 @@
     "cosh_eta0 (argument of Q_{nu-1/2})": "1.0054484333535611498762459890459314079446203742421",
     "compute_dps": 70,
     "m_W_GeV (PDG 2022)": "80.379",
-    "m_Z_GeV (PDG 2022)": "91.1876"
+    "m_Z_GeV (PDG 2022)": "91.188"
   },
   "data": {
     "categorical_cosh_ratio_P_W_over_P_Z": "0.8908356691463663217108009035384993561436352101436",
-    "sm_cos_theta_W_mW_over_mZ": "0.88146853300229417157595988928319201294912904824779",
-    "gap_cosh_vs_sm_rel": "0.0106267391215515694103662458043",
+    "sm_cos_theta_W_mW_over_mZ": "0.88146466640347414133438610343466245558626135017765",
+    "gap_cosh_vs_sm_rel": "0.0106311722977251787676446931645",
     "Q_9_2_at_cosh_eta0": "0.88728166658966193231114749124394906131195602964546",
     "Q_13_2_at_cosh_eta0": "0.62839571098333013447286633278401604374522565590277",
     "toroidal_legendre_ratio_nu5_over_nu7": "1.4119791893570060275679379782496696204495204242627",
     "deviation_vs_categorical_cosh_ratio_rel": "0.585005224038704991540913278893",
-    "deviation_vs_sm_cos_theta_W_rel": "0.601848661060860707889549523948",
+    "deviation_vs_sm_cos_theta_W_rel": "0.601855687668254962637817444365",
     "verdict": "no-reduction found (gate closed for now)",
     "verdict_scope": "Scope-limited stop, NOT a general refutation of toroidal-Legendre machinery. Excluded (scope (b), invariant cited): the same-index bare replacement Q_{5-1/2}/Q_{7-1/2} for cosh(5 eta_0)/cosh(7 eta_0), by degree-monotonicity of Q_nu at fixed argument > 1. Not excluded: toroidal-Legendre structures at the colored/large-N saddle level (where the Askey two-saddle table actually operates), or index assignments derived from a future colored-level analysis."
   },

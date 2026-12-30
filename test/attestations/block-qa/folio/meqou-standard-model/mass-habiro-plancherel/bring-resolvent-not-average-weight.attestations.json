@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-habiro-plancherel/bring-resolvent-not-average-weight",
+    "path": "folio/meqou-standard-model/mass-habiro-plancherel/bring-resolvent-not-average-weight"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "639e7a120d06",
+          "ts": "d5254bf6116b",
+          "lean": "6c7a5b56d8d9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T11:13:02Z",
+        "reviewed_tree": "77395e80a91141e7aed6077e843517ea293b9f89",
+        "evidence": "Items 1-4 are the conjuncts of resolvent_not_average_weight: nineAverage_blind, resolvent_eq_one_iff, resolvent_bar_iff, resolvent_excluded. F and its bar image are given by their defining relations, as in the narrative; the bar relation uses h(q^-1) = -h. The narrative compares inverses in item 3, the Lean the same identity multiplied out."
+      }
+    ]
+  }
+}

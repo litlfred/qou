@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-quantum-observable-universe-exists",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quantum-observable-universe-exists",
+  "kind": "proposition",
+  "title": "Existence of a quantum observable universe",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/def-quantum-universe",
+    "papers/meqou-foundations/blocks/thm-comodule-universe",
+    "papers/meqou-foundations/blocks/thm-aether-filtration",
+    "papers/meqou-foundations/blocks/prop-objects-with-duals",
+    "papers/meqou-foundations/blocks/prop-oq-su2-universal-frame",
+    "papers/meqou-foundations/blocks/prop-weight-model"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-quantum-observable-universe-exists"
+  ],
+  "cites": [
+    "references/woronowicz1988",
+    "references/kassel1995",
+    "references/chari1994guide",
+    "references/majid1995"
+  ],
+  "tags": [
+    "existence",
+    "quantum-observable-universe",
+    "woronowicz"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.Transmutation.comodule_universe_noether",
+  "text": "quantum-observable-universe-exists.md",
+  "provenance": "authored"
+}

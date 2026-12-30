@@ -1,4 +1,5 @@
 {
+ "scriptFile": "hilbert_level_weights_probe.py",
  "tl3_hilbert_by_length": "[(0, 1), (1, 2), (2, 2)]",
  "bulk_values": {
   "P": "0.5",

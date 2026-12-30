@@ -90,8 +90,9 @@ theorem sum_subgroup_char {G : Type} [Group G] (V : FDRep ℂ G) (H : Subgroup G
   have hav := FDRep.average_char_eq_finrank_invariants W
   have hW : ∀ h : H, W.character h = V.character h := fun h => rfl
   refine ⟨Module.finrank ℂ (Representation.invariants W.ρ), ?_⟩
-  rw [← hav]
-  simp only [hW, smul_eq_mul, ← mul_assoc, mul_invOf_self, one_mul]
+  rw [← hav, Nat.card_eq_fintype_card, ← mul_assoc,
+    mul_inv_cancel₀ (Nat.cast_ne_zero.2 Fintype.card_ne_zero), one_mul]
+  simp only [hW]
 
 variable (V : FDRep ℂ A5)
 
@@ -141,7 +142,7 @@ theorem finrank_ne_six [CategoryTheory.Simple V] : Module.finrank ℂ V.V ≠ 6 
   push_cast at h1 h2 h4 h0
   -- norm identity
   have hn := sum_normSq_character V
-  rw [sum_rep (fun g => Complex.normSq (V.character g)) (fun g => by dsimp only; rw [hrep g]) Finset.univ,
+  rw [sum_rep (fun g => Complex.normSq (V.character g)) (fun g => by (try dsimp only); rw [hrep g]) Finset.univ,
     image_rep, Finset.sum_insert (by decide), Finset.sum_insert (by decide),
     Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_singleton, card1,
     card_t, card_c, card_f, card_f2, card_A5, hχ1] at hn

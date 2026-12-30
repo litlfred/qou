@@ -1,0 +1,111 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/transient-trace-not-dilogarithm",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/transient-trace-not-dilogarithm"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e695fb7b9fd1",
+          "ts": "05f481043e6f"
+        },
+        "result": "pass",
+        "evidence": "Checked against the Lean. Item 1: transient_trace_not_dilog.1 for any additive f into an ordered ring (additive_not_pos) with positivity of F on (0,1] (series_pos, prod_pos). Item 2: transient_trace_not_dilog.2, equal ranks give equal trTrans (trTrans_eq_of_rank_eq from trTrans_eq) and F is injective (series_strictMono, prod_strictMono). Series coefficients: isDilogCoeff_of_monotone with qInteger_mono, p=1 and p=1/q give the two q-integers. The gap (z-w)(1-c_2(z+w)) is partialSum_gap, the product gap p(z-w) is prod_gap. Hypotheses agree: q>1, coordinates in (0,1], jet level finite free with square-zero differentials. The real functions exist: the series is absolutely convergent there and prop:quantum-dilog-convergence covers the product. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T11:48:20.000Z",
+        "reviewed_sha": "459ccb27fb2e996e6e51e57bbcc4f3f2ae49fc67",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e695fb7b9fd1",
+          "ts": "05f481043e6f"
+        },
+        "result": "pass",
+        "evidence": "Checked against the Lean. Item 1: transient_trace_not_dilog.1 for any additive f into an ordered ring (additive_not_pos) with positivity of F on (0,1] (series_pos, prod_pos). Item 2: transient_trace_not_dilog.2, equal ranks give equal trTrans (trTrans_eq_of_rank_eq from trTrans_eq) and F is injective (series_strictMono, prod_strictMono). Series coefficients: isDilogCoeff_of_monotone with qInteger_mono, p=1 and p=1/q give the two q-integers. The gap (z-w)(1-c_2(z+w)) is partialSum_gap, the product gap p(z-w) is prod_gap. Hypotheses agree: q>1, coordinates in (0,1], jet level finite free with square-zero differentials. The real functions exist: the series is absolutely convergent there and prop:quantum-dilog-convergence covers the product. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T11:49:09.000Z",
+        "reviewed_sha": "459ccb27fb2e996e6e51e57bbcc4f3f2ae49fc67",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e695fb7b9fd1",
+          "ts": "8ae4e52e224f"
+        },
+        "result": "pass",
+        "evidence": "Checked against the Lean. Item 1: transient_trace_not_dilog first part for any additive f into an ordered ring, second part for the transient trace of a jet level (additive_not_pos) with positivity of F on (0,1] (series_pos, prod_pos). Item 2: transient_trace_not_dilog third part, equal ranks give equal trTrans (trTrans_eq, equal_multiples_not_dilog) and F is injective (series_strictMono, prod_strictMono). Series coefficients: isDilogCoeff_of_monotone with qInteger_mono, p=1 and p=1/q give the two q-integers. The gap (z-w)(1-c_2(z+w)) is partialSum_gap, the product gap p(z-w) is prod_gap. Hypotheses agree: q>1, coordinates in (0,1], jet level finite free with square-zero differentials. The real functions exist: the series is absolutely convergent there and prop:quantum-dilog-convergence covers the product. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T11:58:44.000Z",
+        "reviewed_sha": "b24008582990bfc892b2bfb3d019f61613fa04b3",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "e695fb7b9fd1",
+          "ts": "05f481043e6f"
+        },
+        "result": "pass",
+        "evidence": "Checked against the Lean. Item 1: transient_trace_not_dilog.1 for any additive f into an ordered ring (additive_not_pos) with positivity of F on (0,1] (series_pos, prod_pos). Item 2: transient_trace_not_dilog.2, equal ranks give equal trTrans (trTrans_eq_of_rank_eq from trTrans_eq) and F is injective (series_strictMono, prod_strictMono). Series coefficients: isDilogCoeff_of_monotone with qInteger_mono, p=1 and p=1/q give the two q-integers. The gap (z-w)(1-c_2(z+w)) is partialSum_gap, the product gap p(z-w) is prod_gap. Hypotheses agree: q>1, coordinates in (0,1], jet level finite free with square-zero differentials. The real functions exist: the series is absolutely convergent there and prop:quantum-dilog-convergence covers the product. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T11:48:20.000Z",
+        "reviewed_sha": "459ccb27fb2e996e6e51e57bbcc4f3f2ae49fc67",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e695fb7b9fd1",
+          "ts": "05f481043e6f"
+        },
+        "result": "pass",
+        "evidence": "Checked against the Lean. Item 1: transient_trace_not_dilog.1 for any additive f into an ordered ring (additive_not_pos) with positivity of F on (0,1] (series_pos, prod_pos). Item 2: transient_trace_not_dilog.2, equal ranks give equal trTrans (trTrans_eq_of_rank_eq from trTrans_eq) and F is injective (series_strictMono, prod_strictMono). Series coefficients: isDilogCoeff_of_monotone with qInteger_mono, p=1 and p=1/q give the two q-integers. The gap (z-w)(1-c_2(z+w)) is partialSum_gap, the product gap p(z-w) is prod_gap. Hypotheses agree: q>1, coordinates in (0,1], jet level finite free with square-zero differentials. The real functions exist: the series is absolutely convergent there and prop:quantum-dilog-convergence covers the product. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T11:49:09.000Z",
+        "reviewed_sha": "459ccb27fb2e996e6e51e57bbcc4f3f2ae49fc67",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e695fb7b9fd1",
+          "ts": "8ae4e52e224f"
+        },
+        "result": "pass",
+        "evidence": "Checked against the Lean. Item 1: transient_trace_not_dilog first part for any additive f into an ordered ring, second part for the transient trace of a jet level (additive_not_pos) with positivity of F on (0,1] (series_pos, prod_pos). Item 2: transient_trace_not_dilog third part, equal ranks give equal trTrans (trTrans_eq, equal_multiples_not_dilog) and F is injective (series_strictMono, prod_strictMono). Series coefficients: isDilogCoeff_of_monotone with qInteger_mono, p=1 and p=1/q give the two q-integers. The gap (z-w)(1-c_2(z+w)) is partialSum_gap, the product gap p(z-w) is prod_gap. Hypotheses agree: q>1, coordinates in (0,1], jet level finite free with square-zero differentials. The real functions exist: the series is absolutely convergent there and prop:quantum-dilog-convergence covers the product. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T11:58:44.000Z",
+        "reviewed_sha": "b24008582990bfc892b2bfb3d019f61613fa04b3",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qbeta_5two_route9_bloch_torsion_rationality_probe.py",
   "probe": "qbeta_5two_route9_bloch_torsion_rationality",
   "bean": "qou-b7cy",
   "parent_bean": "qou-0yqu",

@@ -31,6 +31,8 @@ open ConvergentSeries GenericSolution PowerSeries QOU.Mass.QuantumSl2 QOU.Braids
 
 variable {m n : ℕ}
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 theorem polynomial_formal (ν : Fin (n + 1) → ℕ) {N : ℕ}
     (hN : ∀ {κ : ℂ} (hκ : GenericParameter.NotRootOfUnity (qC κ)) (j : Fin m), (rowsC m hκ ν).E j ^ N = 0) :
     ∃ U : (Module.End KS (rows KS m ν))ˣ, (∀ μ, Commute ((rowsClassical KS m ν).P μ) (U : Module.End KS (rows KS m ν))) ∧ ∀ j : Fin m,

@@ -1,6 +1,9 @@
 import HeckeTemperleyLieb.TLRectBraided
 import Mathlib.CategoryTheory.Idempotents.Karoubi
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Karoubi envelope of a braided monoidal category is braided monoidal (M10, part 3)
 
@@ -159,6 +162,7 @@ instance monoidal : MonoidalCategory (Karoubi C) where
       P.idem, associator_naturality_assoc]
     simp only [tensorHom_comp_tensorHom, Karoubi.idem]
     rw [tensorHom_comp P.p, id_tensorHom, tensorHom_id, pentagon_assoc]
+    rfl
   triangle P Q := by
     ext
     simp only [Karoubi.comp_f, tensHom_f, assocHom_f, tensObj_X, Karoubi.id_f, lHom_f,
@@ -325,4 +329,4 @@ theorem karoubi_braiding_sq_ne_id :
   intro h
   have h' := congrArg Karoubi.Hom.f h
   rw [Karoubi.comp_f, karoubiKaufBraided_one_one, Karoubi.id_f] at h'
-  exact kauf_sq_ne_id_rat (by simpa using h')
+  exact kauf_sq_ne_id_rat (by simp at h'; exact h')

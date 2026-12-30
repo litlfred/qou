@@ -727,7 +727,7 @@
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (6 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "MathlibExt/Electrical/Exhaustion.lean": {
+  "ElectricalNetworks/Exhaustion.lean": {
    "field-class": 1,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
@@ -743,103 +743,103 @@
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (80 errors; first: failed to synthesize HDiv K K ?m.19). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "MathlibExt/Electrical/Harmonic.lean": {
+  "ElectricalNetworks/Harmonic.lean": {
    "field-class": 1,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
-  "MathlibExt/Electrical/KenyonWilson.lean": {
+  "ElectricalNetworks/KenyonWilson.lean": {
    "field-class": 3,
    "pr": "issue #17776 — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] The Laplacian identities are over a commutative ring (grove_response, grove_resistance). Only their connected-network form is field-bound: it divides grove sums that are positive by order, and uses effRes and the Kron reduction, which divide by arbitrary positive conductances."
   },
-  "MathlibExt/Electrical/Kirchhoff.lean": {
+  "ElectricalNetworks/Kirchhoff.lean": {
    "field-class": 1,
    "field-tactic": 1,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
-  "MathlibExt/Electrical/Kron.lean": {
+  "ElectricalNetworks/Kron.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (69 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "MathlibExt/Electrical/KronGroebnerElimination.lean": {
+  "ElectricalNetworks/KronGroebnerElimination.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (29 errors; first: failed to synthesize HDiv K K ?m.10). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "MathlibExt/Electrical/KronSchur.lean": {
+  "ElectricalNetworks/KronSchur.lean": {
    "field-class": 1,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
-  "MathlibExt/Electrical/KronTrans.lean": {
+  "ElectricalNetworks/KronTrans.lean": {
    "field-class": 1,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
-  "MathlibExt/Electrical/LadderContinuedFraction.lean": {
+  "ElectricalNetworks/LadderContinuedFraction.lean": {
    "field-class": 2,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (33 errors; first: failed to synthesize HDiv K K ?m.58). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "MathlibExt/Electrical/NonabelianKron.lean": {
+  "ElectricalNetworks/NonabelianKron.lean": {
    "field-class": 1,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
-  "MathlibExt/Electrical/Pushforward.lean": {
+  "ElectricalNetworks/Pushforward.lean": {
    "field-class": 1,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
-  "MathlibExt/Electrical/Reactance.lean": {
+  "ElectricalNetworks/Reactance.lean": {
    "field-class": 1,
    "pr": "issue #17776 — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Foster's canonical form A*w - B/w + sum rho*w/(p^2 - w^2) is a function on all regular frequencies w; its poles, slope and sign changes divide by every nonzero difference p^2 - w^2 and use the order."
   },
-  "MathlibExt/Electrical/RefinementTower.lean": {
+  "ElectricalNetworks/RefinementTower.lean": {
    "field-class": 2,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
-  "MathlibExt/Electrical/RingKirchhoff.lean": {
+  "ElectricalNetworks/RingKirchhoff.lean": {
    "field-class": 1,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
-  "MathlibExt/Electrical/SeriesParallel.lean": {
+  "ElectricalNetworks/SeriesParallel.lean": {
    "field-class": 1,
    "pr": "issue #17776 — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Resistor-network statement over a strictly ordered field: series and parallel laws for effRes, which divides by arbitrary positive conductances; a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
-  "MathlibExt/Electrical/SeriesSubdivision.lean": {
+  "ElectricalNetworks/SeriesSubdivision.lean": {
    "field-class": 2,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
-  "MathlibExt/Electrical/StarMesh.lean": {
+  "ElectricalNetworks/StarMesh.lean": {
    "field-class": 1,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
-  "MathlibExt/Electrical/StellarAll.lean": {
+  "ElectricalNetworks/StellarAll.lean": {
    "field-class": 1,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
-  "MathlibExt/Electrical/StellarMany.lean": {
+  "ElectricalNetworks/StellarMany.lean": {
    "field-class": 1,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
-  "MathlibExt/Electrical/StellarRefinement.lean": {
+  "ElectricalNetworks/StellarRefinement.lean": {
    "field-class": 1,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
-  "MathlibExt/Electrical/StellarTower.lean": {
+  "ElectricalNetworks/StellarTower.lean": {
    "field-class": 2,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
@@ -1081,7 +1081,7 @@
    "pr": "lane 2, SU(2) representations (bean su2p) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-22 (bean su2p). The group SL2 K, its product and its unipotents are over any commutative ring. A field is used for two things that fail over a general ring: the unipotents generate SL2 (an entry is divided by; false over general rings), and exp(t e) divides by factorials (characteristic 0)."
   },
-  "MathlibExt/SL2ClebschGordan.lean": {
+  "MathlibExt/SL2GroupClebschGordan.lean": {
    "field-class": 1,
    "pr": "lane 2, SU(2) representations (bean su2p) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-22 (bean su2p). Clebsch-Gordan for the group rests on the exponentials and on generation by unipotents of SL2BinaryForms; the ring-level statement for sl_2, with the units it needs, is Sl2Mod.su2_clebsch_gordan. Simplicity of V(n) is a statement about subspaces over a field."

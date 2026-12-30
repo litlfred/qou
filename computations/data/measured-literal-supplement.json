@@ -8,7 +8,7 @@
     "_source": "R. L. Workman et al. / S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024): Electroweak Model review (alpha, sin^2 theta), CKM review (V_ud, V_us), Baryon Listings summary (g_A), Leptonic decays of charged pseudoscalar mesons review (f_pi, f_K), Muon anomalous magnetic moment review (a_mu)",
     "values": {
       "alpha_em_inv_MZ": {"quantity": "1/alpha_hat(M_Z), MSbar", "value": "127.930", "unit": ""},
-      "sin2_theta_W_MSbar": {"quantity": "sin^2 theta_hat_W(M_Z), MSbar", "value": "0.23122", "unit": ""},
+      "sin2_theta_W_MSbar": {"quantity": "sin^2 theta_hat_W(M_Z), MSbar", "value": "0.23129", "unit": ""},
       "sin2_theta_eff_lept": {"quantity": "sin^2 theta_eff^lept", "value": "0.23153", "unit": ""},
       "V_ud": {"quantity": "|V_ud|", "value": "0.97367", "unit": ""},
       "V_us": {"quantity": "|V_us|", "value": "0.22431", "unit": ""},

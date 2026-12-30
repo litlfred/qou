@@ -2,6 +2,9 @@ import QOU.Core.TwoBridgePotential
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Group.Indicator
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.Core.TwoBridgeKnot — for a knot, the arc graph is connected
 

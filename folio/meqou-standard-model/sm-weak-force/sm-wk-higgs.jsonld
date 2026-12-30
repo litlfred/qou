@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prose-sm-wk-higgs",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:sm-wk-higgs",
+  "kind": "prose",
+  "title": "Mass",
+  "cites": [
+    "references/klute2020-mit-8701",
+    "references/tong-sm-lectures",
+    "references/englert-brout1964",
+    "references/higgs1964",
+    "references/guralnik-hagen-kibble1964",
+    "references/anderson1963"
+  ],
+  "text": "sm-wk-higgs.md",
+  "provenance": "authored"
+}

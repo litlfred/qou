@@ -1,0 +1,61 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/shape-field-is-invariant-trace-field",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/shape-field-is-invariant-trace-field"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6b5726707b87",
+          "ts": "01954c3bef73",
+          "lean": "9b8e5d83e3db",
+          "lean_statement": "c2c055422d16"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "5ba28752ec050ea054153a2ae51b57a94f72f94a",
+        "evidence": "Item 1: Triangulation.tr_mem_of_shapes. Item 2: shape_mem_of_traces, via crossRatio_mem_of_traces with the identities tr_parabolic_mul and tr_parabolic_mul_mul; the sign convention B_pqr=[p,q][q,r][p,r] agrees. Item 3: shapeField_eq_traceField, shapeField_eq. Item 4: ofPairings, invariant_ofPairings, IsCusp.act, shapeField_of_pairings. Item 5: FigureEight.traceField_eq (2 invertible, w^2=w-1), pairings a^-1 and b a^-1 as in adjacent_first, adjacent_second. For a field, different points = invertible determinant and InvClosed subrings = subfields; IsCusp (square is unipotent and nontrivial) holds for a parabolic element in characteristic not 2. Proof text follows the Lean."
+      },
+      {
+        "field_hash": {
+          "md": "c100bcbac53d",
+          "ts": "1ee61740939d",
+          "lean": "9b8e5d83e3db",
+          "lean_statement": "c2c055422d16"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "fc28d75044d22f7cfebfb144f52856ed38f5f8ad",
+        "evidence": "Items 1-4 as before (Nonempty is now said in the text): tr_mem_of_shapes, shape_mem_of_traces, shapeField_eq_traceField, shapeField_eq, ofPairings, shapeField_of_pairings. Item 5: FigureEight.traceField_eq. Item 6: FiveTwo.traceField_eq with u^3=u^2-2u+1, group (1 1;0 1),(1 0;-u 1), tetrahedra tet, pairings pairH, pairA, pairE, shape 1-u; point images in the proof text checked by exact calculation. Scope names what is not in Lean: hyperbolic manifolds, discriminant."
+      },
+      {
+        "field_hash": {
+          "md": "02dd68ef480c",
+          "ts": "b0206015e10c",
+          "lean": "ea91d83aa6a1",
+          "lean_statement": "27790f522e28"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "44e6d8da981977896994b381d0e8475f484f6167",
+        "evidence": "Read page, proof page and Lean statement item by item on 2026-12-28: the named theorem states every item, same hypotheses and constants; compiled with lean-direct, axioms propext, Classical.choice, Quot.sound"
+      }
+    ]
+  }
+}

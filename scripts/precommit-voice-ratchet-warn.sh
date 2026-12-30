@@ -31,7 +31,7 @@ cd "$(git rev-parse --show-toplevel 2>/dev/null)" 2>/dev/null || exit 0
 
 touched="$( { git diff --cached --name-only; git diff --name-only; \
               git ls-files --others --exclude-standard; } 2>/dev/null \
-  | grep -E '^folio/quantum-observable-universe/.*\.md$' | sort -u )"
+  | grep -E '^folio/(quantum-observable-universe|meqou-[^/]+)/.*\.md$' | sort -u )"
 [ -z "$touched" ] && exit 0
 
 ratchet="folio/pipeline/voice-leak-ratchet.ts"

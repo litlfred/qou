@@ -59,9 +59,9 @@ theorem map_trivialMap_starHom (h : ∀ γ, f (α γ) = Units.map (θ : A' →* 
     rfl
   let i := coeffRepOneIso (F := F) f
   let i' := coeffRepOneIso (F := F) f'
-  have h₀ : (Action.res _ α).map i.hom ≫ groupCohomology.trivialRes ℝ α F =
+  have h₀ : (Rep.resFunctor α).map i.hom ≫ groupCohomology.trivialRes ℝ α F =
       EquivariantMap.coeffId (F := F) (σ := 1) (σ' := 1) (ρ := Units.map (θ : A' →* A)) (fun _ => rfl) h ≫ i'.hom :=
-    Action.hom_ext _ _ (ModuleCat.hom_ext (LinearMap.ext fun (v : F) => rfl))
+    Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun (v : F) => rfl))
   have h₃ := LinearMap.congr_fun (congrArg ModuleCat.Hom.hom
     (groupCohomology.map_square i.hom i'.hom _ _ h₀ n)) (unitaryInvariantsMap f hf hA n β)
   rw [trivialMap_apply, trivialMap_apply, ← h₂]

@@ -1,6 +1,9 @@
 import QOU.BraidsAndKnots.AssociatorLaws.StrandWords
 import BraidKnotOctonion.BMWStructure
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The corrected cap of a self-dual object is a scalar multiple of the undeformed one
 
@@ -117,9 +120,10 @@ def threeIso (X : C) : (X ⊗ X) ⊗ X ≅ strandPow X 3 :=
 omit [Preadditive C] [Linear K C] [Linear ℚ C] [MonoidalPreadditive C] [MonoidalLinear K C]
   [SymmetricCategory C] in
 theorem conj_strand_zero {X : C} (f : X ⊗ X ⟶ X ⊗ X) :
-    conj (threeIso X) (strand f 2 0) = f ▷ X := by
+    conj (threeIso X) (End.of (strand f 2 0)) = End.of (f ▷ X) := by
+  refine End.ext ?_
   change ((α_ X X X).hom ≫ X ◁ X ◁ (ρ_ X).inv) ≫ head f (X ⊗ 𝟙_ C) ≫
-    (X ◁ X ◁ (ρ_ X).hom ≫ (α_ X X X).inv) = _
+    (X ◁ X ◁ (ρ_ X).hom ≫ (α_ X X X).inv) = f ▷ X
   rw [head, show X ◁ X ◁ (ρ_ X).inv = (α_ X X X).inv ≫ (X ⊗ X) ◁ (ρ_ X).inv ≫
     (α_ X X (X ⊗ 𝟙_ C)).hom by monoidal, show X ◁ X ◁ (ρ_ X).hom = (α_ X X (X ⊗ 𝟙_ C)).inv ≫
       (X ⊗ X) ◁ (ρ_ X).hom ≫ (α_ X X X).hom by monoidal]
@@ -130,7 +134,8 @@ theorem conj_strand_zero {X : C} (f : X ⊗ X ⟶ X ⊗ X) :
 omit [Preadditive C] [Linear K C] [Linear ℚ C] [MonoidalPreadditive C] [MonoidalLinear K C]
   [SymmetricCategory C] in
 theorem conj_strand_one {X : C} (f : X ⊗ X ⟶ X ⊗ X) :
-    conj (threeIso X) (strand f 2 1) = conj (α_ X X X) (X ◁ f) := by
+    conj (threeIso X) (End.of (strand f 2 1)) = conj (α_ X X X) (End.of (X ◁ f)) := by
+  refine End.ext ?_
   change ((α_ X X X).hom ≫ X ◁ X ◁ (ρ_ X).inv) ≫ (X ◁ head f (𝟙_ C)) ≫
     (X ◁ X ◁ (ρ_ X).hom ≫ (α_ X X X).inv) = (α_ X X X).hom ≫ X ◁ f ≫ (α_ X X X).inv
   have : X ◁ (ρ_ X).inv ≫ head f (𝟙_ C) ≫ X ◁ (ρ_ X).hom = f := by simp [head]
@@ -146,7 +151,7 @@ theorem isBMWRep_symmetric (hs : s * s = 1)
     (hη : η_ X X ≫ (β_ X X).hom = (algebraMap ℚ K s) • η_ X X)
     (hδ : η_ X X ≫ ε_ X X = δ₀ • 𝟙 (𝟙_ C)) (n : ℕ) :
     IsBMWRep (K := K) (A := End (strandPow X (n + 1))) n 0 (algebraMap ℚ K s) (algebraMap ℚ K s) δ₀
-      (strand (β_ X X).hom n) (strand (capCup X) n) :=
+      (fun i => End.of (strand (β_ X X).hom n i)) (fun i => End.of (strand (capCup X) n i)) :=
   isBMWRep_strand X (r := ⟨algebraMap ℚ K s, algebraMap ℚ K s, by rw [← map_mul, hs, map_one],
     by rw [← map_mul, hs, map_one]⟩) hη hδ
     (by rw [zero_smul, zero_smul, sub_zero, sub_eq_zero,
@@ -157,18 +162,21 @@ theorem isBMWRep_symmetric (hs : s * s = 1)
 theorem exists_zigzag_scalar (hs : s * s = 1)
     (hη : η_ X X ≫ (β_ X X).hom = (algebraMap ℚ K s) • η_ X X)
     (hδ : η_ X X ≫ ε_ X X = δ₀ • 𝟙 (𝟙_ C))
-    (ht : (I.t X X : X ⊗ X ⟶ X ⊗ X) = (β_ X X).hom - s • capCup X) :
+    (ht : (I.t X X).asHom = (β_ X X).hom - s • capCup X) :
     ∃ a : K, (show X ⟶ X from zigX (D := Deformed (drinfeld hE hΦ I hN)) (X := X) (Y := X)
         (unitC X X) (counitC X X)) = a • 𝟙 X ∧
-      ∀ (b e : Fin 2 → End (strandPow X 3)), b = strand (β_ X X).hom 2 → e = strand (capCup X) 2 →
+      ∀ (b e : Fin 2 → End (strandPow X 3)), (b = fun i => End.of (strand (β_ X X).hom 2 i)) →
+        (e = fun i => End.of (strand (capCup X) 2 i)) →
         e 1 * eval (h • (1 : End (strandPow X 3)) * (b 0 - s • e 0))
           (h • (1 : End (strandPow X 3)) * (b 1 - s • e 1)) Φ * e 0 = a • (e 1 * e 0) := by
-  let b : Fin 2 → End (strandPow X 3) := strand (β_ X X).hom 2
-  let e : Fin 2 → End (strandPow X 3) := strand (capCup X) 2
+  let b : Fin 2 → End (strandPow X 3) := fun i => End.of (strand (β_ X X).hom 2 i)
+  let e : Fin 2 → End (strandPow X 3) := fun i => End.of (strand (capCup X) 2 i)
   let o : End (strandPow X 3) := 1
   let S : Subalgebra K (End (strandPow X 3)) := Algebra.adjoin K {b 0, b 1, e 0, e 1}
-  have hb : ∀ i, b i ∈ S := fun i => Algebra.subset_adjoin (by fin_cases i <;> simp)
-  have he : ∀ i, e i ∈ S := fun i => Algebra.subset_adjoin (by fin_cases i <;> simp)
+  have hb : ∀ i, b i ∈ S := Fin.forall_fin_two.2
+    ⟨Algebra.subset_adjoin (.inl rfl), Algebra.subset_adjoin (.inr (.inl rfl))⟩
+  have he : ∀ i, e i ∈ S := Fin.forall_fin_two.2
+    ⟨Algebra.subset_adjoin (.inr (.inr (.inl rfl))), Algebra.subset_adjoin (.inr (.inr (.inr rfl)))⟩
   have hQ : ∀ (a : ℚ) {x : End (strandPow X 3)}, x ∈ S → a • x ∈ S := fun a x hx => by
     haveI : IsScalarTower ℚ K (End (strandPow X 3)) := .rat
     rw [← algebraMap_smul K a x]; exact S.smul_mem hx _
@@ -186,9 +194,9 @@ theorem exists_zigzag_scalar (hs : s * s = 1)
   refine ⟨a, ?_, fun b' e' hb' he' => by subst hb' he'; exact ha⟩
   let ι := threeIso X
   have c1 (f g : X ⊗ X ⟶ X ⊗ X) (i : Fin 2) :
-      conj ι (h • o * ((show End (strandPow X 3) from strand f 2 i) -
-        s • (show End (strandPow X 3) from strand g 2 i))) =
-      conj ι (strand (h • (f - s • g)) 2 i) :=
+      conj ι (h • o * ((End.of (strand f 2 i) : End (strandPow X 3)) -
+        s • (End.of (strand g 2 i) : End (strandPow X 3)))) =
+      conj ι (End.of (strand (h • (f - s • g)) 2 i)) :=
     congrArg (conj ι) (strand_scale_sub h s f g 2 i).symm
   have hA : conj ι (h • o * (b 0 - s • e 0)) = (I.scale h).t12 X X X := by
     refine (c1 _ _ 0).trans ((conj_strand_zero _).trans ?_)
@@ -200,14 +208,14 @@ theorem exists_zigzag_scalar (hs : s * s = 1)
   rw [conj_mul, conj_mul, conj_eval, hA, hB] at h1
   have h2 : conj ι (a • (e 1 * e 0)) = a • (conj ι (e 1) * conj ι (e 0)) := by
     rw [← conj_mul]
-    change ι.hom ≫ (a • _) ≫ ι.inv = a • (ι.hom ≫ _ ≫ ι.inv)
-    rw [Linear.smul_comp, Linear.comp_smul]
-  rw [h2, show conj ι (e 0) = capCup X ▷ X from conj_strand_zero _,
-    show conj ι (e 1) = conj (α_ X X X) (X ◁ capCup X) from conj_strand_one _] at h1
-  let P : (X ⊗ X) ⊗ X ⟶ (X ⊗ X) ⊗ X := eval ((I.scale h).t12 X X X) ((I.scale h).t23 X X X) Φ
+    refine End.ext ?_
+    exact (congrArg (ι.hom ≫ ·) (Linear.smul_comp _ _ _ _ _ _)).trans (Linear.comp_smul _ _ _ _ _ _)
+  rw [h2, show conj ι (e 0) = End.of (capCup X ▷ X) from conj_strand_zero _,
+    show conj ι (e 1) = conj (α_ X X X) (End.of (X ◁ capCup X)) from conj_strand_one _] at h1
+  let P : (X ⊗ X) ⊗ X ⟶ (X ⊗ X) ⊗ X := (eval ((I.scale h).t12 X X X) ((I.scale h).t23 X X X) Φ).asHom
   have h3 : capCup X ▷ X ≫ P ≫ (α_ X X X).hom ≫ X ◁ capCup X ≫ (α_ X X X).inv =
       a • (capCup X ▷ X ≫ 𝟙 _ ≫ (α_ X X X).hom ≫ X ◁ capCup X ≫ (α_ X X X).inv) := by
-    rw [Category.id_comp]; exact h1
+    rw [Category.id_comp]; exact congrArg End.asHom h1
   have h4 := zigzag_cancel P
   have h5 := zigzag_cancel (𝟙 ((X ⊗ X) ⊗ X))
   rw [h3, Linear.smul_comp, Linear.comp_smul, h5] at h4
@@ -224,17 +232,19 @@ the scalar `a` of `exists_zigzag_scalar`. -/
 theorem capCup_deformed (hs : s * s = 1)
     (hη : η_ X X ≫ (β_ X X).hom = (algebraMap ℚ K s) • η_ X X)
     (hδ : η_ X X ≫ ε_ X X = δ₀ • 𝟙 (𝟙_ C))
-    (ht : (I.t X X : X ⊗ X ⟶ X ⊗ X) = (β_ X X).hom - s • capCup X) :
+    (ht : (I.t X X).asHom = (β_ X X).hom - s • capCup X) :
     ∃ a a' : K, (a * a') • 𝟙 X = 𝟙 X ∧
-      (∀ (b e : Fin 2 → End (strandPow X 3)), b = strand (β_ X X).hom 2 → e = strand (capCup X) 2 →
+      (∀ (b e : Fin 2 → End (strandPow X 3)), (b = fun i => End.of (strand (β_ X X).hom 2 i)) →
+        (e = fun i => End.of (strand (capCup X) 2 i)) →
         e 1 * eval (h • (1 : End (strandPow X 3)) * (b 0 - s • e 0))
           (h • (1 : End (strandPow X 3)) * (b 1 - s • e 1)) Φ * e 0 = a • (e 1 * e 0)) ∧
       ∀ (n : ℕ) (i : Fin n),
-        (show End (strandPow X (n + 1)) from deformedStrand (drinfeld hE hΦ I hN)
+        End.of (deformedStrand (drinfeld hE hΦ I hN)
           ((show X ⊗ X ⟶ 𝟙_ C from (dualPairing (drinfeld hE hΦ I hN)
             (drinfeld_unipotent hE hΦ I hN) X X).evaluation') ≫ η_ X X) n i) =
-        a' • deformedAt Φ s (h • (1 : End (strandPow X (n + 1)))) n (strand (capCup X) n)
-          (strand (β_ X X).hom n) (strand (capCup X) n) i := by
+        a' • deformedAt Φ s (h • (1 : End (strandPow X (n + 1)))) n
+          (fun i => End.of (strand (capCup X) n i)) (fun i => End.of (strand (β_ X X).hom n i))
+          (fun i => End.of (strand (capCup X) n i)) i := by
   obtain ⟨a, ha, hx⟩ := exists_zigzag_scalar hE hΦ I hN hs hη hδ ht
   let F := drinfeld hE hΦ I hN
   have hF : F.Unipotent (NilIdeal.ofNilpotent C h ⟨N, hN⟩) := drinfeld_unipotent hE hΦ I hN
@@ -242,7 +252,7 @@ theorem capCup_deformed (hs : s * s = 1)
   haveI := isIso_zigX F hF X X
   rw [ha] at hz
   obtain ⟨n, hn⟩ := (NilIdeal.ofNilpotent C h ⟨N, hN⟩).nil hz
-  have h1 : (show End X from a • 𝟙 X - 𝟙 X) = algebraMap K (End X) (a - 1) := by
+  have h1 : End.of (a • 𝟙 X - 𝟙 X) = algebraMap K (End X) (a - 1) := by
     rw [map_sub, map_one, Algebra.algebraMap_eq_smul_one]; rfl
   rw [h1, ← map_pow, Algebra.algebraMap_eq_smul_one] at hn
   let a' : K := ∑ i ∈ Finset.range n, (1 - a) ^ i
@@ -251,7 +261,7 @@ theorem capCup_deformed (hs : s * s = 1)
     have h3 : (1 - a) ^ n = (-1) ^ n * (a - 1) ^ n := by rw [← mul_pow]; ring
     rw [← h3]; linear_combination -this
   have h4 : (a * a') • 𝟙 X = 𝟙 X := by
-    rw [h2, sub_smul, one_smul, mul_smul, show (a - 1) ^ n • 𝟙 X = 0 from hn, smul_zero, sub_zero]
+    rw [h2, sub_smul, one_smul, mul_smul, show (a - 1) ^ n • 𝟙 X = 0 from congrArg End.asHom hn, smul_zero, sub_zero]
   refine ⟨a, a', h4, hx, fun n i => ?_⟩
   let z : X ⟶ X := zigX (D := Deformed F) (X := X) (Y := X) (unitC X X) (counitC X X)
   let w : X ⟶ X := inv (zigX (D := Deformed F) (X := X) (Y := X) (unitC X X) (counitC X X))
@@ -272,6 +282,6 @@ theorem capCup_deformed (hs : s * s = 1)
   rw [h6, strand_deformed hE hΦ I hN s (capCup X) ht, ← deformedAt_smul]
   congr 1
   funext j
-  exact map_smul (strandHom (K := K) X n j) a' (show End (X ⊗ X) from capCup X)
+  exact map_smul (strandHom (K := K) X n j) a' (End.of (capCup X))
 
 end QOU.KZ.AssociatorLaws

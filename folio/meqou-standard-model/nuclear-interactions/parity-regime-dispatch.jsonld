@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-parity-regime-dispatch",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:parity-regime-dispatch",
+  "kind": "remark",
+  "title": "Parity regime dispatch for Q-values",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-parity-regime-selection",
+    "papers/meqou-standard-model/blocks/prop-branching-qvalue-factorization",
+    "papers/meqou-standard-model/blocks/prop-confinement-lp",
+    "papers/meqou-standard-model/blocks/def-Q-value-transition"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/thm-parity-regime-selection",
+  "tags": [
+    "parity",
+    "regime-selection",
+    "q-value",
+    "empirical-comparison"
+  ],
+  "text": "parity-regime-dispatch.md",
+  "provenance": "authored"
+}

@@ -144,7 +144,7 @@ theorem liftsThrough_of_finite (hfin : ∀ n x, {y | π n y = x}.Finite) {v : X 
         refine (hfin n x).induction_on_subset (motive := fun S _ => ∃ M, ∀ y ∈ S,
           ¬ Reaches π M (n + 1) y) _ ⟨0, fun _ hy => absurd hy (Set.notMem_empty _)⟩ ?_
         rintro a S ha _ _ ⟨M, hM⟩
-        obtain ⟨m, hm⟩ := not_forall.mp (hno a ha)
+        obtain ⟨m, hm⟩ := hno a ha
         refine ⟨max m M, fun y hy hr => ?_⟩
         rcases Set.mem_insert_iff.mp hy with rfl | hy
         · exact hm (hr.mono (le_max_left _ _))
