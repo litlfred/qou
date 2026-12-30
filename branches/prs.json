@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T18:30:39Z",
- "generatedBy": "preview-index.yml run 52813241829",
+ "generatedAt": "2026-12-30T18:33:43Z",
+ "generatedBy": "preview-index.yml run 52813705002",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,23 @@
   }
  },
  "prs": [
+  {
+   "number": 21895,
+   "title": "bib(references): fix wrong Brown-Zhang DOI and enrich 24 disjoint CSL-JSON records from Samples 26-27 (qou-au9r)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4bb79d15106e2defbc33433c693ee56fa5ff0ac3",
+   "branch": "claude/bibliography-csl-hygiene-batch10-2026-12-30",
+   "updatedAt": "2026-12-30T18:31:11Z",
+   "createdAt": "2026-12-30T18:31:08Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
   {
    "number": 21893,
    "title": "docs(vol2,vol3): integrate Dec 30 flagship results across disjoint folio blocks (#21835, #21836, #21837, #21849, #21851, #21852, #21862)",
@@ -319,20 +336,6 @@
    "branch": "antigravity/w6-excited-hadrons-heavy-baryons-2026-12-30",
    "updatedAt": "2026-12-30T18:13:10Z",
    "createdAt": "2026-12-30T18:13:09Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21859,
-   "title": "feat(f26): Two-stage QCD dimensional transmutation (M_GUT/m_p) & non-fitted Stage-2 induced-gravity/spectral-action/aether-cell UV census (M_Pl/M_GUT)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5cd7202907b1dbe5b115fb8b3477f513c83fafc9",
-   "branch": "antigravity/w11-gn-mpl-dimensional-transmutation-and-induced-gravity-2026-12-30",
-   "updatedAt": "2026-12-30T18:10:32Z",
-   "createdAt": "2026-12-30T17:52:33Z",
    "author": "litlfred",
    "thread": {}
   },
