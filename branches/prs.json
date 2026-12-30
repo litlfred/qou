@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T04:58:51Z",
- "generatedBy": "preview-index.yml run 52682890703",
+ "generatedAt": "2026-12-30T05:19:16Z",
+ "generatedBy": "preview-index.yml run 52685572084",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,40 @@
   }
  },
  "prs": [
+  {
+   "number": 21713,
+   "title": "chore(audits): Wave-6 q0Anchor/helium-CWD fixes, 5-vol mirror-drift fix & 3 baseline shrinks (qou-rlqb)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "73e9566ba9c464f46da689f27e76e9eebc9f8cab",
+   "branch": "claude/stabilize-precision-compute-ratchets-wave6-2026-12-30",
+   "updatedAt": "2026-12-30T05:09:07Z",
+   "createdAt": "2026-12-30T05:09:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
+   }
+  },
+  {
+   "number": 21711,
+   "title": "chore(bib): fix 15 CSL-JSON metadata defects and 3 disjoint Lean -- Ref comments",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "bd4543ac254bf5ad1c564579ece2e7142d72e5d5",
+   "branch": "claude/bibliography-csl-hygiene-and-au3d-refs-2026-12-30",
+   "updatedAt": "2026-12-30T05:01:44Z",
+   "createdAt": "2026-12-30T05:01:42Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
   {
    "number": 21709,
    "title": "chore(qa): post-#21664 meqou-* audit scopes, 3 retired orphaned attestation stores, and 5 cold QA reviews (qou-5vkl)",
