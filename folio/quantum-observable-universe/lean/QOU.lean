@@ -5636,6 +5636,7 @@ import QOU.Nuclear.DeuteronBondDrop
 import QOU.Nuclear.DilogTheory
 import QOU.Nuclear.DilogarithmSaddleOscillatorScaleAndStokesK4
 import QOU.Nuclear.DirectURCAAndNeutronStarCrustCoreBridge
+import QOU.Nuclear.DirectUrcaNeutronStarCoolingAndSN1987ABridge
 import QOU.Nuclear.DiscriminantCurveInQ
 import QOU.Nuclear.DoubleLambdaXiHypernucleiAndOctetNS
 import QOU.Nuclear.Driver14CharacterVarietyDTMenu
