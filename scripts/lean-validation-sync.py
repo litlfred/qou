@@ -56,6 +56,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAPER = ROOT / "folio" / "quantum-observable-universe"
 LEAN_ROOT = PAPER / "lean"
 sys.path.insert(0, str(ROOT / "scripts" / "lib"))
+from paper_roots import paper_roots  # noqa: E402
 from qou_lean_libs import LOCAL_LIBS  # noqa: E402  (read from the lakefile)
 STD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 LEAN_BLOCK = re.compile(r"lean:\s*\{(.*?)\}", re.S)
@@ -87,14 +88,17 @@ elab "#axmod " n:ident : command => do
 
 
 def blocks():
-    for ts in sorted(glob.glob(str(PAPER / "*" / "*.ts"))):
-        src = open(ts, encoding="utf-8").read()
-        m = LEAN_BLOCK.search(src)
-        if not m:
-            continue
-        v = re.search(r'validation:\s*"([a-z_]+)"', m.group(1))
-        r = re.search(r'ref:\s*"([^"]+)"', m.group(1))
-        yield ts, (v.group(1) if v else None), (r.group(1) if r else None)
+    for paper in paper_roots(ROOT):
+        for ts in sorted(glob.glob(str(paper / "*" / "*.ts"))):
+            if Path(ts).parent.name == "lean":
+                continue
+            src = open(ts, encoding="utf-8").read()
+            m = LEAN_BLOCK.search(src)
+            if not m:
+                continue
+            v = re.search(r'validation:\s*"([a-z_]+)"', m.group(1))
+            r = re.search(r'ref:\s*"([^"]+)"', m.group(1))
+            yield ts, (v.group(1) if v else None), (r.group(1) if r else None)
 
 
 def main() -> int:
