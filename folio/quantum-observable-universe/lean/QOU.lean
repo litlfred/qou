@@ -5777,6 +5777,7 @@ import QOU.Nuclear.MirrorOddSpinOrbit
 import QOU.Nuclear.ModularLevelWeight
 import QOU.Nuclear.ModularRayDiagonalPrune
 import QOU.Nuclear.MonodromyTraceInvariance
+import QOU.Nuclear.MultipoleDeformationBeta4GammaBeta3AndCollectiveZPE
 import QOU.Nuclear.N43N44N47AetherRingAndSpinOrbitUnificationBridge
 import QOU.Nuclear.N43N47F26DenseMatterRmfAndNeutronStarBridge
 import QOU.Nuclear.N43N47MicroscopicSigmaOmegaAndHe5Bridge
