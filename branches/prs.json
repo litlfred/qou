@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T19:41:03Z",
- "generatedBy": "preview-index.yml run 52825490894",
+ "generatedAt": "2026-12-30T19:44:02Z",
+ "generatedBy": "preview-index.yml run 52825549397",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,65 @@
   }
  },
  "prs": [
+  {
+   "number": 21977,
+   "title": "fix(computations): Wave 16 q0Anchor='independent' stamp + float64 cleanup across 19 probes",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "f62d8b05b4a2421fae3781cb6d23cd8f56d3998b",
+   "branch": "claude/stabilize-witness-assertions-q0-wave16-2026-12-30",
+   "updatedAt": "2026-12-30T19:42:35Z",
+   "createdAt": "2026-12-30T19:42:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
+   }
+  },
+  {
+   "number": 21976,
+   "title": "feat(casimir): Stage-T2 Casimir vacuum energy (\u03c0\u00b2/240), PFA sphere-plate (\u03c0\u00b3/360), 300 K thermal crossover & 4D A_4* UV clearance",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2c4fe4e6c7912c8c7cfb2bf8e1759bddd4d2a1b7",
+   "branch": "antigravity/w14d-casimir-vacuum-pfa-uv-2026-12-30",
+   "updatedAt": "2026-12-30T19:41:58Z",
+   "createdAt": "2026-12-30T19:41:57Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21878,
+   "title": "feat(standard_model,lean): cosmological constant Koszul vacuum audit, #21770 neutrino coincidence & DESI w(z) Reeb-clock bounds",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "efd946131673174b16451ad244b30b0404c9f2d5",
+   "branch": "antigravity/w12-cosmological-constant-koszul-audit-2026-12-30",
+   "updatedAt": "2026-12-30T19:41:48Z",
+   "createdAt": "2026-12-30T18:15:36Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21975,
+   "title": "docs(folio): Wave-7 strictly disjoint Vol 3/4 integration (#21953, #21955, #21957, #21959, #21961, #21962, #21964)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a5d2994260066bcdc2e3c765a118d57d318c451f",
+   "branch": "antigravity/w7-vol34-wave7-nuclear-cocoon-eh-hawking-pipi-2026-12-30",
+   "updatedAt": "2026-12-30T19:41:21Z",
+   "createdAt": "2026-12-30T19:41:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21973,
    "title": "bib(references): Batch-14 CSL-JSON Crossref metadata hygiene across 32 disjoint records (qou-au9r)",
@@ -1102,20 +1161,6 @@
    "branch": "antigravity/w7-vol1-anick-koszul-and-time-terminology-2026-12-30",
    "updatedAt": "2026-12-30T18:18:29Z",
    "createdAt": "2026-12-30T18:18:28Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21878,
-   "title": "feat(standard_model,lean): cosmological constant Koszul vacuum audit, #21770 neutrino coincidence & DESI w(z) Reeb-clock bounds",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5f4b6cef8f88416daf7a69efa4b202dc858ce0ea",
-   "branch": "antigravity/w12-cosmological-constant-koszul-audit-2026-12-30",
-   "updatedAt": "2026-12-30T18:15:37Z",
-   "createdAt": "2026-12-30T18:15:36Z",
    "author": "litlfred",
    "thread": {}
   },
