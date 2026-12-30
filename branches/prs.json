@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T19:35:23Z",
- "generatedBy": "preview-index.yml run 52824498324",
+ "generatedAt": "2026-12-30T19:41:03Z",
+ "generatedBy": "preview-index.yml run 52825490894",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,65 @@
   }
  },
  "prs": [
+  {
+   "number": 21973,
+   "title": "bib(references): Batch-14 CSL-JSON Crossref metadata hygiene across 32 disjoint records (qou-au9r)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "0c38f80b6457a83963467f3182fdd0325b92baa7",
+   "branch": "claude/bibliography-csl-hygiene-batch14-2026-12-30",
+   "updatedAt": "2026-12-30T19:39:00Z",
+   "createdAt": "2026-12-30T19:38:57Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 21972,
+   "title": "Isoscalar giant monopole resonance (GMR), nuclear incompressibility (K_inf, K_tau), & Sn/Pb RCNP/TAMU bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1380c1cdcc8ae194e7104f5b58757d4021596770",
+   "branch": "antigravity/w9-gmr-incompressibility-2026-12-30",
+   "updatedAt": "2026-12-30T19:38:58Z",
+   "createdAt": "2026-12-30T19:38:57Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21971,
+   "title": "alpha(qou-afb4): infinite-volume Huang-Tropp localization, unitary Carr\u00e9 du Champ & Landau-gauge Ward reduction",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "17740fdecf16cc09d693f6adcc83f40299c7cc99",
+   "branch": "antigravity/alpha-infvol-unconditional-tphys-2026-12-30",
+   "updatedAt": "2026-12-30T19:38:17Z",
+   "createdAt": "2026-12-30T19:38:16Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21969,
+   "title": "Open F-Table Structural Bridges Sweep: pure Stage-T2 closures and obstructions (F48 15-orbit Cl(A4*), F41, F42, F44, F45, F33, F38, F49) + Complete F-Table Ledger",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c9fdbf214a544cb0fcd9e553874c5c89d7b6074e",
+   "branch": "antigravity/w10-open-ftable-bridges-sweep-2026-12-30",
+   "updatedAt": "2026-12-30T19:35:20Z",
+   "createdAt": "2026-12-30T19:35:19Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21968,
    "title": "feat(kaon,ckm,lean): Kaon K_{l3}, Ademollo\u2013Gatto, Callan\u2013Treiman & first-row CKM unitarity (CAA) audit",
@@ -751,23 +810,6 @@
    "createdAt": "2026-12-30T18:53:52Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21915,
-   "title": "qa(qou-vstf): Batch 7 cold re-review of 30 disjoint stale trap-* block-qa stores",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d79749d44e72aad1daecb8397a0d99edc20f94ca",
-   "branch": "claude/vstf-batch7-trap-rereview-2026-12-30",
-   "updatedAt": "2026-12-30T18:51:39Z",
-   "createdAt": "2026-12-30T18:51:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
-   }
   },
   {
    "number": 21914,
