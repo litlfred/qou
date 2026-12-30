@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T19:21:35Z",
- "generatedBy": "preview-index.yml run 52821796781",
+ "generatedAt": "2026-12-30T19:24:42Z",
+ "generatedBy": "preview-index.yml run 52822457316",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,62 @@
   }
  },
  "prs": [
+  {
+   "number": 21953,
+   "title": "Nuclear symmetry energy (J, L, K_sym), S_2n magic shell gaps, & GW170817 r-process waiting-point bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1675ab7c8dc54c270cf8c4ea0596a9c29ef1e257",
+   "branch": "antigravity/w9-symmetry-energy-rprocess-2026-12-30",
+   "updatedAt": "2026-12-30T19:23:32Z",
+   "createdAt": "2026-12-30T19:23:31Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21952,
+   "title": "docs(vol1,vol2,vol3,vol4): Wave-5 disjoint integration of 12/12 active N-table (#21927), QCD crossover/GMOR (#21934), bright sirens (#21936), 21-cm ladder (#21937) & Baldin sum rule (#21941)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "0520260efb2ebc5e942aa715794239460503baef",
+   "branch": "antigravity/w7-vol1234-wave5-ntable-qcd-gw-21cm-baldin-2026-12-30",
+   "updatedAt": "2026-12-30T19:23:14Z",
+   "createdAt": "2026-12-30T19:23:13Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21951,
+   "title": "feat(standard_model,lean): DESI 2024 DR1 BAO (7 bins), Alcock-Paczynski F_AP, closed-form Pfaff 2F1 growth f*sigma_8 & S_8 tension audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9bcae0b9aad91a74a24cc033d958b8cf03a5fc49",
+   "branch": "antigravity/w12-desi-bao-ap-s8-growth-2026-12-30",
+   "updatedAt": "2026-12-30T19:22:15Z",
+   "createdAt": "2026-12-30T19:22:15Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21950,
+   "title": "StandardModel: Pion\u2013Nucleon Scattering (Weinberg\u2013Tomozawa), Goldberger\u2013Treiman & GMO Sum Rule, Adler\u2013Weisberger (g_A > 1), & \u03c3_{\u03c0N} Tension / DM f_N Audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "982fc01e94cda968bfd3d58bf80bcf759d758252",
+   "branch": "antigravity/w4-m17-pin-scattering-gmo-sigma-2026-12-30",
+   "updatedAt": "2026-12-30T19:22:09Z",
+   "createdAt": "2026-12-30T19:22:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21949,
    "title": "gravity: Kerr frame-dragging (GP-B/LAGEOS/LARES), exact ISCO radiative efficiency, and Penrose extraction ceiling",
@@ -760,23 +816,6 @@
    "createdAt": "2026-12-30T18:35:11Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21895,
-   "title": "bib(references): fix wrong Brown-Zhang DOI and enrich 24 disjoint CSL-JSON records from Samples 26-27 (qou-au9r)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4bb79d15106e2defbc33433c693ee56fa5ff0ac3",
-   "branch": "claude/bibliography-csl-hygiene-batch10-2026-12-30",
-   "updatedAt": "2026-12-30T18:31:11Z",
-   "createdAt": "2026-12-30T18:31:08Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
   },
   {
    "number": 21893,
