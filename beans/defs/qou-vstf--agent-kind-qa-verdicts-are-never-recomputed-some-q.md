@@ -307,3 +307,7 @@ Key findings:
 - Cold-adjudicated `33` stale `block-qa` verdicts across `25` strictly file-disjoint `.attestations.json` stores (`5` legacy `.qa.json` histories merged via copy-never-strip; `0` `.md`/`.ts`/`.lean`/`.qa.json` edits or deletions):
   * Drained `100%` of remaining disjoint stale `wall-side-proof` (`1/1`), `da-*` (`5/5` stores / `9` verdicts), and `expo-milnor-clarity` (`5/5` stores) fails (`10` unique non-trap stores) plus `15` disjoint `trap-*` stores.
   * Verdict breakdown: `16 pass`, `1 n/a` (`electroweak-higgs-torus-link-triplet` `expo-milnor-clarity`, `kind: identification`), `16` honest fresh-hash `fail` verdicts where live defects or `[qsb4 triage]` / `qou-aw45` flags remain.
+
+### Wave 9 / Batch 7 Progress (2026-12-30T18:51:45Z, Sibling S7)
+- Opened Ready PR `#21915` (`Closes #21903`, branch `claude/vstf-batch7-trap-rereview-2026-12-30`, HEAD `d79749d44e72aad1daecb8397a0d99edc20f94ca`, `merge-guard` `9/9 PASS`).
+- Cold-adjudicated `46` stale `trap-*` verdicts across `30` strictly file-disjoint `.attestations.json` stores in `meqou-annexes` and `meqou-empirics` (`0` `.md`/`.ts`/`.lean`/`.qa.json` edits or deletions): `20 pass` and `26` honest fresh-hash `fail` verdicts (`480 -> 450` remaining disjoint stale `trap-*` stores).
