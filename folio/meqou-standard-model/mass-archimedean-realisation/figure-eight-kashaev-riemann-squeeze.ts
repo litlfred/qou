@@ -12,7 +12,7 @@ export default lemma({
     "figure-eight",
   ],
   lean: {
-    ref: "qou:QOU.Knot.FigureEightVolume.abs_deviation_le_masterErr",
+    ref: "qou:QOU.Knot.FigureEightVolume.figure_eight_kashaev_riemann_squeeze_package",
     validation: "leanok",
   },
   uses: [
