@@ -800,7 +800,13 @@ def main() -> None:
                 print(f"[DRY-RUN] Zero-PDG LR_Doublet linear: {ew_diag_table['LR_Doublet_kH15_21767__linear_1_plus_drho']}")
                 print(f"[DRY-RUN] allPassed = {all_ok} ({len(wb.assertions)}/{len(wb.assertions)} assertions)")
             else:
-                out_path = wb.save()
+                out_path = wb.save(
+                    {
+                        "q0Anchor": "proton",
+                        "q0Value": fmt_mp(q0_m),
+                        "q0AnchorReason": "evaluates proton-anchored q0 via qou_substrate.constants.q_at(WORK_DPS)",
+                    }
+                )
                 print(f"[WITNESS] wrote {out_path} (allPassed={all_ok})")
     finally:
         flint.ctx.dps = prev_flint_dps
