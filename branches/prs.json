@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T20:23:46Z",
- "generatedBy": "preview-index.yml run 52832714485",
+ "generatedAt": "2026-12-30T20:30:34Z",
+ "generatedBy": "preview-index.yml run 52833849470",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,18 +110,35 @@
  },
  "prs": [
   {
-   "number": 21890,
-   "title": "mass: pure-glue QCD & SU(7)_dark glueballs, f_0(1500)/f_0(1710) mixing, & exotic multi-quark thresholds Koszul bridge",
+   "number": 21891,
+   "title": "feat(standard_model,lean): Starobinsky-Higgs inflation (n_s, r), #21830 vacuum-stability tension & NANOGrav 15-yr / EPTA GW audit",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "a242a895acf287589cded7ab35e0a1de4c580717",
-   "branch": "antigravity/w6-glueballs-and-exotic-hadrons-2026-12-30",
-   "updatedAt": "2026-12-30T20:23:14Z",
-   "createdAt": "2026-12-30T18:25:43Z",
+   "head": "5f548c5864ed927d842541ce08dc70eae5d1ca10",
+   "branch": "antigravity/w12-inflation-primordial-gw-pta-2026-12-30",
+   "updatedAt": "2026-12-30T20:29:36Z",
+   "createdAt": "2026-12-30T18:26:12Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 22029,
+   "title": "qa(attestations): cold re-review 30 disjoint stale trap-* stores (qou-vstf Batch 14)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c9c8b98fff14a6b81b6582dae58e4a0b1a6601d9",
+   "branch": "claude/vstf-batch14-trap-rereview-2026-12-30",
+   "updatedAt": "2026-12-30T20:24:12Z",
+   "createdAt": "2026-12-30T20:24:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
+   }
   },
   {
    "number": 22027,
@@ -1686,20 +1703,6 @@
    "branch": "antigravity/n43-atlas-k4-superheavy-2026-12-30",
    "updatedAt": "2026-12-30T18:27:48Z",
    "createdAt": "2026-12-30T18:27:47Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21891,
-   "title": "feat(standard_model,lean): Starobinsky-Higgs inflation (n_s, r), #21830 vacuum-stability tension & NANOGrav 15-yr / EPTA GW audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4c761094f464e4eef66d3b87e290aa0e20d44e4a",
-   "branch": "antigravity/w12-inflation-primordial-gw-pta-2026-12-30",
-   "updatedAt": "2026-12-30T18:26:13Z",
-   "createdAt": "2026-12-30T18:26:12Z",
    "author": "litlfred",
    "thread": {}
   },
