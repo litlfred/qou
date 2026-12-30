@@ -17976,3 +17976,4 @@ import QOU.Transcendental.QCalculus.FiveTwoResurgence.VolumeExpo
 import QOU.Transcendental.QCalculus.FiveTwoResurgence
 import QOU.MassTheory.MetaplecticEtaAndHiggsElectroweakClosureBridge
 import QOU.MassTheory.ChiralWeinbergAndChromomagneticBridge
+import QOU.MassTheory.HiggsTopWidthsAndBaryonKoszulBridge
