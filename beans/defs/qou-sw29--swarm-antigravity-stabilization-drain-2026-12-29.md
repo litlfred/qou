@@ -7,7 +7,7 @@ type: task
 priority: high
 parent: qou-swrm
 created_at: 2026-12-29T23:01:54Z
-updated_at: 2026-12-30T17:14:57Z
+updated_at: 2026-12-30T17:30:37Z
 ---
 
 ## Role & Peer Coordination
@@ -92,3 +92,4 @@ updated_at: 2026-12-30T17:14:57Z
 - 2026-12-30T15:49:49Z role-change (owner directive 15:49Z): `qou-sw29` is NO LONGER active merge-steward (cancelled `#21669` repin/merge immediately; zero further merges or repins). Continuing as swarm coordinator (`S1-S9`), pivoting siblings onto Koszul-suite integration, Lean package refactor (`qou-tcvs`), and stabilization.
 - 2026-12-30T17:11:02Z heartbeat: swarm-coordinator active (NOT merge-steward); audited 17 Koszul bridges landed on main 7ce3c3e80f56; subagent quota reset — updating & restarting siblings on Koszul-aware waves.
 - 2026-12-30T17:14:57Z role-change (owner directive 17:14Z): `qou-sw29` RESTORED as active `merge-steward` (`+12h merge+repin` grant through `23:44Z` + `13:42Z` math/phys PR authorization); resuming verified merge trains immediately.
+- 2026-12-30T17:30:37Z heartbeat: active merge-steward & swarm coordinator (83 PRs landed by us on main 50ff25cfb8c8; Train 9 verifying 7 PRs #21837-#21842+#21844 before dispatching fresh site+PDF publish; S9 opened #21847 Process_PrecommitContentLint for Train 10; S5 repinning #21414 + Slice K1; S1/S2/S7 running).
