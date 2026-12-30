@@ -51,3 +51,12 @@ On the L1 rows of the 2542-nucleus scoring set:
 
 A failed prediction is reported as failed. Nothing is wired. A needed coefficient is a measurement of
 the gap, not a model.
+
+## Addendum, 2026-12-30: Coulomb premise check (owner choice "Check the Coulomb premise first")
+
+Written before the re-run. The E1 reading rests on one premise: that the producer's projected Coulomb
+coefficient `coul_c0` is the uniform-sphere direct `c1`. The re-run records `coul_c0` and the mean signed
+residual per band, with and without E1.
+
+- **H6** `|coul_c0 − c1| / c1 < 2 %`.
+- **H7** With E1, the mean signed residual at A 151–270 exceeds +20 MeV.
