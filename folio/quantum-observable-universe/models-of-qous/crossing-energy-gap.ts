@@ -7,8 +7,6 @@ export default proposition({
     ref: "qou:QOU.Torsion.crossing_energy_gap",
     validation: "leanok",
   },
-  uses: [
-    "rem:aether-gm-torsion",
-  ],
+  uses: [],
   tags: ["crossing-energy", "positivity", "gm-torsion", "symmetric-point"],
 });

@@ -11,7 +11,6 @@ export default remark({
   tags: ["hopf-algebra", "dilogarithm", "habiro-ring", "q-series", "archimedean"],
   uses: [
     "def:q-dilogarithm",
-    "def:habiro-ring",
   ],
   cites: [
     "habiro2004cyclotomic",

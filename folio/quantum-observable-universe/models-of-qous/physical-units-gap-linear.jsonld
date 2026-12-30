@@ -13,9 +13,6 @@
   "label": "prop:physical-units-gap-linear",
   "kind": "proposition",
   "title": "The physically normalised gap vanishes linearly at $q = 1$",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/def-crossing-energy"
-  ],
   "tags": [
     "symmetric-point",
     "mass-gap",

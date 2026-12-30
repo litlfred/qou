@@ -8,7 +8,6 @@ export default proof({
     "def:hecke-normal-form",
     "prop:nuclear-groebner-reduction",
     "thm:groebner-shirshov-energy",
-    "thm:optimal-normal-form-valley",
   ],
   authorNotes: [
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): after \"is treated separately\": \" in the [optimal normal form](#thm:optimal-normal-form-valley)\" (later section). Reversed: that theorem now links back to prop:shell-closure-normal-form." },

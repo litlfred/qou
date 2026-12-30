@@ -14,8 +14,7 @@
   "kind": "remark",
   "title": "Handed energy on the tetrahedron",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-tetrahedron-mirror-invariance",
-    "papers/quantum-observable-universe/blocks/prop-chiral-holonomy-charge-symmetry"
+    "papers/quantum-observable-universe/blocks/prop-tetrahedron-mirror-invariance"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-tetrahedron-mirror-invariance",
   "tags": [

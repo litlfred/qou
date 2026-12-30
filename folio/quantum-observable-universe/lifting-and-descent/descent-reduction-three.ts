@@ -7,7 +7,6 @@ export default remark({
   tags: ["descent", "dimension-reduction", "reeb", "contact"],
   uses: [
     "ex:q-reeb-vector-field",
-    "prop:brings-is-qou",
     "rem:descent-reduction-two",
   ],
   authorNotes: [

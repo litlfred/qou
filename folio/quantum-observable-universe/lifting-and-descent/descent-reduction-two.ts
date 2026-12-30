@@ -7,7 +7,6 @@ export default remark({
   tags: ["descent", "dimension-reduction", "surface", "brings-surface"],
   uses: [
     "ex:q-reeb-vector-field",
-    "prop:brings-is-qou",
     "rem:descent-reduction",
   ],
   authorNotes: [

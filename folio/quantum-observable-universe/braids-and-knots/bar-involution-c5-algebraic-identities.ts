@@ -7,7 +7,6 @@ export default remark({
     "Bar-symmetric algebraic identities: half-step factorization of $h$, Hoefsmit-Quantum-2 ($b^2 = 1 - 1/[2]_q^2$), and the $c_5$ closed form",
   uses: [
     "def:bar-involution",
-    "prop:c5-involution-leibniz-decomposition",
   ],
   authorNotes: [
     {

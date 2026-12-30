@@ -14,8 +14,7 @@
   "kind": "conjecture",
   "title": "Complex-volume unification: binding $\\mathfrak{E}_{\\mathrm{bind}}$ and $\\beta$-decay $\\mathfrak{Q}_\\beta$ are $\\operatorname{Re}$/$\\operatorname{Im}$ of one $\\mathfrak{V}=E_0\\,\\mathrm{tr}_M((\\Pi_{\\text{free}}-\\mathbf{1})\\circ\\mathcal{M})$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov",
-    "papers/quantum-observable-universe/blocks/prop-block-multiplicativity-v-free"
+    "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov"
   ],
   "cites": [
     "references/neumann-cspaper",

@@ -10,7 +10,6 @@ export default theorem({
     validation: "not_checked",
   },
   uses: [
-    "prop:jucys-murphy-central-elements-qou",
     "prop:hoefsmit-seminormal-form",
     "prop:bar-fixed-normal-forms",
   ],

@@ -35,7 +35,6 @@ export default definition({
     "prop:tangent-torsor-lifting",
     "def:quantum-characteristic-classes",
     "prop:descent-condition",
-    "def:local-cohomology-group",
   ],
   tags: [
     "blowup",

@@ -7,7 +7,6 @@ export default example({
   lean: { ref: "qou:QOU.FluidDynamics.ElectronPairPressure.volume_defect", validation: "leanok" },
   uses: [
     "ex:two-photon-crystal-pressure",
-    "def:electron-knot",
     "def:quantum-pressure",
     "prop:interacting-quantum-pressure",
   ],

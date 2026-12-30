@@ -8,6 +8,5 @@ export default remark({
   uses: [
     "def:q-dilogarithm",
     "def:categorical-laplace",
-    "prop:q-heat-kernel-peter-weyl",
   ],
 });

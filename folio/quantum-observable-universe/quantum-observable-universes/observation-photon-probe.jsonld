@@ -14,8 +14,7 @@
   "kind": "remark",
   "title": "The probe space $W_1$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-observation",
-    "papers/quantum-observable-universe/blocks/def-photon"
+    "papers/quantum-observable-universe/blocks/def-observation"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-observation",
   "tags": [

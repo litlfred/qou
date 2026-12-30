@@ -1,0 +1,61 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/vertex-sum-is-weighted-character-sum-proof",
+    "path": "folio/quantum-observable-universe/mass-theory/vertex-sum-is-weighted-character-sum-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c50699f3a47e",
+          "ts": "880de1ace064",
+          "lean": "41883a4381ec",
+          "lean_statement": "5505fa09a7b7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8c195b733ed3e4ba6b7a8af1a625d1dff6d4552d",
+        "evidence": "Compared item by item. Item 1 = ocneanu_frobenius_markov_H3_universal; its three functions of the six coefficients are the characters by characters_word, and rho_sigma gives the printed 2x2 matrices. Item 2 = wtrace_eq_characters for every d, k and CommRing; wtrace_eq_trace, tr2_eq_trace say the sums are traces; jEnd_single is the printed braiding; schur3/21/111 are the printed sums. Item 3 = wtrace_two, wtrace_three and the partition_unification theorems. Proof text: diagonal entries = diag_s0..diag_s010, shapes S_0..S_3 = s_0..s_3, schur21_eq, wtrace_word."
+      },
+      {
+        "field_hash": {
+          "md": "5816f4bfc9ff",
+          "ts": "929590265756",
+          "lean": "41883a4381ec",
+          "lean_statement": "5505fa09a7b7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "fac89cbe32be625b55448704edba5b9e2b8bd262",
+        "evidence": "Compared the proof with the Lean after linking the basis theorem: only the first sentence changed; tables and case analysis match wtrace_word and characters_word."
+      },
+      {
+        "field_hash": {
+          "md": "5816f4bfc9ff",
+          "ts": "929590265756",
+          "lean": "41883a4381ec",
+          "lean_statement": "5505fa09a7b7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "b1fa9464b47ba4ed747ff2932ae4db2467fa94e0",
+        "evidence": "Re-read after merging main (2026-12-27): the merged text keeps main's wording and this branch's link to the proof; statement, proof and Lean agree."
+      }
+    ]
+  }
+}

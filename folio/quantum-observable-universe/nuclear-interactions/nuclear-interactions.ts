@@ -357,6 +357,32 @@ export default chapter({
       ],
     }),
 
+    // Moved from fluid-dynamics when that chapter went to Volume 1 (bean qou-v5c1):
+    // these blocks use nuclear words, so they stay with the nuclei.
+    section({
+      title: "$q$-Hydrodynamic models of nuclear matter",
+      label: "sec:q-hydrodynamics-nuclear-matter",
+      blocks: [
+        "equatorial-polar-kinetic-and-simplicial-hodge",
+        "equatorial-polar-kinetic-and-simplicial-hodge-proof",
+        "equatorial-polar-simplicial-hodge-trace-reading",
+        "linear-spectral-measure",
+        "three-strand-port-cap",
+        "star-homogenized-one-cell-kinetic-binding",
+        "one-cell-edge-share-rule",
+        "half-twist-dihedral-framing-and-pion-sphere-ladder",
+        "pauli-ladder-fermi-spacing",
+        "half-twist-dihedral-framing-and-pion-sphere-ladder-proof",
+        "one-nuclear-density",
+        "decay-energy-scale",
+        "t1-interface-pairing",
+        "tfcg-half-twist-k2-pion-sphere-unification",
+        "fold-level-ladder-scaling",
+        "fold-level-ladder-scaling-proof",
+        "unimodular-td-cometric-viscosity-reconciliation",
+      ],
+    }),
+
     section({
       title: "Transfer Matrices, Symbolic Neutron $Q$-Values, and Counit Reduction",
       label: "sec:transfer-beta-decay",
@@ -500,8 +526,6 @@ export default chapter({
         "type-b-fold-not-parity-proof",
         "bar-involution-plancherel",
         "bar-involution-plancherel-proof",
-        "bar-fixed-normal-forms",
-        "bar-fixed-normal-forms-proof",
         "mirror-baseline-cancellation",
         "mirror-baseline-cancellation-proof",
         "isovector-chiral-residue",
@@ -653,6 +677,7 @@ export default chapter({
         "closed-layer-edge-classes-proof",
         "closed-shell-mean-index",
         "closed-shell-mean-index-proof",
+        "uniform-sphere-fcc-charge",
         "uniform-ball-against-separated-charges",
         "uniform-ball-against-separated-charges-proof",
       ],

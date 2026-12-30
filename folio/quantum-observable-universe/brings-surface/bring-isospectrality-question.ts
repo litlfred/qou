@@ -4,7 +4,7 @@ export default remark({
   label: "rem:bring-isospectrality-question",
   renamedFrom: ["conj:bring-isospectrality-question"],
   title: "Spectral rigidity of Bring's surface (open)",
-  uses: ["prop:photon-response-determines-q", "prop:photons-cannot-hear-tl-kernel", "def:photon", "def:categorical-dirac-operator", "prop:photon-filtration-depth-bounds", "prop:photon-stopping-depth-upper-bound"],
+  uses: ["prop:photon-response-determines-q", "prop:photons-cannot-hear-tl-kernel", "def:photon", "def:categorical-dirac-operator", "prop:photon-filtration-depth-bounds"],
   cites: ["kac1966", "sunada1985", "cook2021"],
   tags: ["bring-surface", "isospectral", "spectral-geometry", "open-problem", "conjectural-framing"],
   authorNotes: [

@@ -10,7 +10,6 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [
-    "prop:jucys-murphy-central-elements-qou",
     "prop:hecke-baer-star-generic",
     // Was conj:explicit-central-idempotent (conditional). Promoted to a
     // theorem 2026-11-20 (owner ruling); this block is now unconditional.

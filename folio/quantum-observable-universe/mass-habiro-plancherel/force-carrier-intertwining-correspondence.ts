@@ -9,7 +9,7 @@ export default remark({
   label: "rem:force-carrier-channels-generic-q",
   renamedFrom: ["conj:force-carrier-intertwining-correspondence"],
   title: "The force carriers $T_{2,9}$ and $T_{3,5}$ on four strands meet every Wedderburn block",
-  uses: ["conj:e-hartree-categorical-derivation"],
+  uses: [],
   tags: [
     "force-carrier",
     "wedderburn-channel",

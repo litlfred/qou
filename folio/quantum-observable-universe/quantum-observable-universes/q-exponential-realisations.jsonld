@@ -15,8 +15,7 @@
   "title": "Realisations of $\\exp_q$: universal property, base rings, the Habiro ring, and the Reeb flow",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-exponential",
-    "papers/quantum-observable-universe/blocks/def-categorical-laplace",
-    "papers/quantum-observable-universe/blocks/def-habiro-ring"
+    "papers/quantum-observable-universe/blocks/def-categorical-laplace"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-q-exponential",
   "tags": [

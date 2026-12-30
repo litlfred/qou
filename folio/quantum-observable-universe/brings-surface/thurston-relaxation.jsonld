@@ -13,8 +13,7 @@
   "label": "sec:thurston-relaxation",
   "kind": "prose",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-product-zeros-not-cusps",
-    "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor"
+    "papers/quantum-observable-universe/blocks/prop-q-product-zeros-not-cusps"
   ],
   "text": "thurston-relaxation.md",
   "provenance": "authored"

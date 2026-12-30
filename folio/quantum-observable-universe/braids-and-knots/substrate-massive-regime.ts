@@ -7,7 +7,7 @@ export default proposition({
   lean: { ref: "qou:QOU.OneDim.one_lt_anisotropy" },
   title:
     "The Temperley--Lieb anisotropy $\\Delta = \\tfrac{1}{2}(q + q^{-1})$ exceeds unity for every positive $q \\neq 1$",
-  uses: ["def:two-row-stratum", "prop:convention-d-kills-antisymmetriser"],
+  uses: [],
   cites: ["jones1985", "jimbo1986"],
   tags: [
     "temperley-lieb",

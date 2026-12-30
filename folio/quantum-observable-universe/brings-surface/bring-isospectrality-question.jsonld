@@ -18,8 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-photons-cannot-hear-tl-kernel",
     "papers/quantum-observable-universe/blocks/def-photon",
     "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
-    "papers/quantum-observable-universe/blocks/prop-photon-filtration-depth-bounds",
-    "papers/quantum-observable-universe/blocks/prop-photon-stopping-depth-upper-bound"
+    "papers/quantum-observable-universe/blocks/prop-photon-filtration-depth-bounds"
   ],
   "cites": [
     "references/kac1966",

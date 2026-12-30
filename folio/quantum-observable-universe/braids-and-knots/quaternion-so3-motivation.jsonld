@@ -13,9 +13,6 @@
   "label": "rem:quaternion-so3-motivation",
   "kind": "remark",
   "title": "From $\\mathrm{SU}(2)$ to quaternions via $\\mathrm{SO}(3)$",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/rem-brings-qou-4tuple"
-  ],
   "interprets": "papers/quantum-observable-universe/blocks/def-su2-generators",
   "text": "quaternion-so3-motivation.md",
   "provenance": "authored"

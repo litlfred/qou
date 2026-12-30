@@ -13,8 +13,6 @@ export default proposition({
   lean: { ref: "qou:QOU.BringsSurface.lagrange_resolvent_transform_bring",
     validation: "not_checked",
   },
-  uses: [
-    "def:brings-surface",
-  ],
+  uses: [],
   examples: ["rem:lagrange-resolvents"],
 });

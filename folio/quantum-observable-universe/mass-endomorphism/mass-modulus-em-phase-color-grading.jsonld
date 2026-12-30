@@ -15,8 +15,7 @@
   "title": "Mass is the modulus, electromagnetism the phase, color the $S_3$ grading of one trace",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-color-pair-s5-factorization",
-    "papers/quantum-observable-universe/blocks/conj-binding-qbeta-complex-volume",
-    "papers/quantum-observable-universe/blocks/conj-bar-parity-split"
+    "papers/quantum-observable-universe/blocks/conj-binding-qbeta-complex-volume"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-color-pair-s5-factorization",
   "cites": [

@@ -15,8 +15,7 @@
   "title": "Constraint equations in color tube coordinates",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-aggregate-color-quantities",
-    "papers/quantum-observable-universe/blocks/prop-x5-bring-weight-identification",
-    "papers/quantum-observable-universe/blocks/rem-u1-phase-tube"
+    "papers/quantum-observable-universe/blocks/prop-x5-bring-weight-identification"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-color-tube-coordinates",
   "text": "color-tube-constraints.md",

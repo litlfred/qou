@@ -13,9 +13,6 @@
   "label": "rem:swampland-emergent-coupling",
   "kind": "remark",
   "title": "Swampland correspondence: the electromagnetic coupling and the Emergence Proposal",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/prop-alpha-em-categorical-trace-ratio"
-  ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-alpha-em-categorical-trace-ratio",
   "cites": [
     "references/heidenreich2018",

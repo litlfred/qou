@@ -18,8 +18,7 @@
     "papers/quantum-observable-universe/blocks/def-q-dilogarithm",
     "papers/quantum-observable-universe/blocks/prop-five-term-not-rank-one",
     "papers/quantum-observable-universe/blocks/prop-categorical-fourier-exists",
-    "papers/quantum-observable-universe/blocks/conj-vertex-is-exceptional-divisor",
-    "papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity"
+    "papers/quantum-observable-universe/blocks/conj-vertex-is-exceptional-divisor"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-vertex-is-exceptional-divisor",
   "tags": [

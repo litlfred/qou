@@ -13,8 +13,7 @@
   "label": "prose:bring-harmonics-sunset-orbifolds-intro",
   "kind": "prose",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-torus-knot-generators",
-    "papers/quantum-observable-universe/blocks/def-photon"
+    "papers/quantum-observable-universe/blocks/prop-torus-knot-generators"
   ],
   "text": "bring-harmonics-sunset-orbifolds-intro.md",
   "provenance": "authored"

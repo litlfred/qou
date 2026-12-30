@@ -8,6 +8,5 @@ export default remark({
   uses: [
     "def:braid-twist-flip",
     "def:su2-generators",
-    "rem:braid-group-action",
   ],
 });

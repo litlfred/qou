@@ -7,7 +7,6 @@ export default example({
   lean: { ref: "qou:QOU.FluidDynamics.ElectronPhotonCrystalPressure.electron_photon_order", validation: "leanok" },
   uses: [
     "ex:electron-crystal-pressure",
-    "def:electron-knot",
     "def:photon",
     "prop:photon-gauge-blind-readout",
     "prop:crystal-photon-collision-invariant",

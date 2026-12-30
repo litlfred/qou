@@ -14,9 +14,7 @@
   "kind": "remark",
   "title": "Open questions, structural value, and the Picard–Lefschetz archimedean realisation",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-gb-spectral-sequence",
-    "papers/quantum-observable-universe/blocks/thm-frobenius-codim-universal",
-    "papers/quantum-observable-universe/blocks/conj-mass-formula-regime-switching"
+    "papers/quantum-observable-universe/blocks/prop-gb-spectral-sequence"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-gb-spectral-sequence",
   "cites": [

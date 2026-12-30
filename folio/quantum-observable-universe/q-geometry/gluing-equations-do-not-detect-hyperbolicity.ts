@@ -24,7 +24,7 @@ export default theorem({
     ref: "qou:QOU.MassTheory.Backing.GluingEquationsDoNotDetectHyperbolicity.flat_solution_not_hyperbolic",
     validation: "leanok",
   },
-  uses: ["thm:flat-tetrahedron-zero-volume", "prop:torus-links-not-hyperbolic", "prop:gluing-criterion"],
+  uses: ["thm:flat-tetrahedron-zero-volume", "prop:gluing-criterion"],
   proofs: ["prf:gluing-equations-do-not-detect-hyperbolicity"],
   authorNotes: [
     {

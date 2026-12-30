@@ -10,6 +10,5 @@ export default proof({
     "prop:five-two-volume-constant",
     "prop:five-two-four-ideal-tetrahedra",
     "thm:ideal-tetrahedron-volume",
-    "prop:ideal-gluing-presentation",
   ],
 });

@@ -17,8 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form",
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
     "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction",
-    "papers/quantum-observable-universe/blocks/thm-groebner-shirshov-energy",
-    "papers/quantum-observable-universe/blocks/thm-optimal-normal-form-valley"
+    "papers/quantum-observable-universe/blocks/thm-groebner-shirshov-energy"
   ],
   "text": "shell-closure-normal-form-proof.md",
   "provenance": "authored"

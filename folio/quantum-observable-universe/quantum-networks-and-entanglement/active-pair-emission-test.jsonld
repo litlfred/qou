@@ -15,7 +15,6 @@
   "title": "The emitting word passes the test on block characters",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-fixed-strand-q-ilp",
-    "papers/quantum-observable-universe/blocks/def-confined-particle",
     "papers/quantum-observable-universe/blocks/prop-active-pair-crossings"
   ],
   "proofs": [

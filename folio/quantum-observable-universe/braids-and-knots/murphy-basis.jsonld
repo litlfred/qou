@@ -14,8 +14,7 @@
   "kind": "proposition",
   "title": "The Murphy basis of the Iwahori–Hecke algebra $H_n(q)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-hecke-relations-from-braiding",
-    "papers/quantum-observable-universe/blocks/def-parabolic-hecke-subalgebra"
+    "papers/quantum-observable-universe/blocks/prop-hecke-relations-from-braiding"
   ],
   "cites": [
     "references/murphy1995",

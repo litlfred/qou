@@ -14,8 +14,7 @@
   "kind": "remark",
   "title": "Native algebraic home of $\\mathrm{Li}_2^q$, the Schwarz–Christoffel polylogarithmic staircase, and concave chord-sum telescoping",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-q-dilogarithm",
-    "papers/quantum-observable-universe/blocks/def-habiro-ring"
+    "papers/quantum-observable-universe/blocks/def-q-dilogarithm"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-q-dilogarithm",
   "cites": [

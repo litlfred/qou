@@ -14,8 +14,7 @@
   "kind": "remark",
   "title": "Cohomological address of an NS counter-example",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-blowup-yekutieli",
-    "papers/quantum-observable-universe/blocks/def-local-cohomology-group"
+    "papers/quantum-observable-universe/blocks/def-blowup-yekutieli"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-blowup-yekutieli",
   "tags": [

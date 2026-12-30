@@ -8,10 +8,6 @@ export default conjecture({
     "def:dequantised-action",
     "lem:degree-max-plus-homomorphism",
     "def:categorical-action",
-    "rem:gluon-stabiliser-ledger",
-    "rem:ilp-covalent-bond",
-    "rem:knot-operator-selection-postulate",
-    "prop:even-twist-action-convexity",
   ],
   authorNotes: [
     {

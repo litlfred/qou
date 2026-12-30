@@ -6,7 +6,6 @@ export default remark({
   interprets: "thm:borromean-character-fibre",
   uses: [
     "thm:borromean-word-minimal",
-    "def:crossing-energy",
     "def:f-bor-borromean-observable",
   ],
   tags: ["borromean", "selection-rule", "crossing-energy"],

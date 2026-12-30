@@ -14,10 +14,7 @@
   "kind": "remark",
   "title": "Abelian instance: the Bring's-surface DFT and Briggs--Klein smoothness",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-categorical-fourier",
-    "papers/quantum-observable-universe/blocks/def-briggs-klein-chart",
-    "papers/quantum-observable-universe/blocks/rem-lagrange-resolvents",
-    "papers/quantum-observable-universe/blocks/rem-brings-smoothness"
+    "papers/quantum-observable-universe/blocks/def-categorical-fourier"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-categorical-fourier",
   "tags": [

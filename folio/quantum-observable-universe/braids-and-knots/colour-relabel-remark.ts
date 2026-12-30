@@ -5,5 +5,5 @@ export default remark({
   label: "rem:colour-relabel",
   title: "Colour-tube sheets and the ordered colour basis",
   tags: ["colour", "quantum-group", "brings-surface"],
-  uses: ["prop:colour-relabel-singlet", "def:color-tube-fibers"],
+  uses: ["prop:colour-relabel-singlet"],
 });

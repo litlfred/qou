@@ -15,8 +15,7 @@
   "title": "The Gröbner--Shirshov basis of the Hecke algebra over any commutative ring",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-gs-composition-diamond",
-    "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
-    "papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form"
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-hecke-groebner-shirshov-basis"

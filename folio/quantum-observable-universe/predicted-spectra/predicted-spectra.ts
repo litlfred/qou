@@ -283,8 +283,6 @@ export default chapter({
           blocks: [
             "zeeman-spin-factor-intro",
             "zeeman-lande-spin-half",
-            "curved-hodge-dirac-square",
-            "twisted-plaquette-curvature",
             "dirac-square-spin-factor",
           ],
         }),

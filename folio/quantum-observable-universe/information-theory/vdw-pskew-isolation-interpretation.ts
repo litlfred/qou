@@ -20,7 +20,6 @@ export default remark({
     "rem:im-q-vs-p-skew",
     "thm:em-spectral-completeness",
     "cor:gauge-coupling-uniqueness",
-    "prop:alpha-em-categorical-trace-ratio",
     "prop:alpha-em-habiro-bar-involution",
   ],
 });

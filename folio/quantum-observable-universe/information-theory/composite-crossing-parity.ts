@@ -26,7 +26,6 @@ export default conjecture({
   },
   uses: [
     "def:borromean-quark",
-    "prop:shell-structure-eigenvalues",
     "rem:noble-gas-characterization",
   ],
 });

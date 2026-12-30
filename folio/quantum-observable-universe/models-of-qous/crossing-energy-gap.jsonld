@@ -13,9 +13,6 @@
   "label": "prop:crossing-energy-gap",
   "kind": "proposition",
   "title": "Crossing-energy gap positivity and $\\mu_2$-vanishing",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/rem-aether-gm-torsion"
-  ],
   "tags": [
     "crossing-energy",
     "positivity",

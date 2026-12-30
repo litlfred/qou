@@ -15,7 +15,7 @@ export default proposition({
     ref: "qou:QOU.Knot.FigureEightComplexVolume.leading_complex_volume",
     validation: "leanok",
   },
-  uses: ["prop:figure-eight-kashaev-habiro-reading"],
+  uses: [],
   cites: ["neumann-zagier1985", "murakami2006", "murakami2004", "murakami-murakami2001"],
   authorNotes: [
     { kind: "note", date: "2026-12-14", body: "The identification of tau from the A-polynomial is not formalised (moved from prose)." },

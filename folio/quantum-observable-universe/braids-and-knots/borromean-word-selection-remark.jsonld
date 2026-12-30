@@ -15,7 +15,6 @@
   "title": "Selection criteria for the Borromean braid word",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-borromean-word-minimal",
-    "papers/quantum-observable-universe/blocks/def-crossing-energy",
     "papers/quantum-observable-universe/blocks/def-f-bor-borromean-observable"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-borromean-character-fibre",

@@ -15,8 +15,7 @@
   "title": "Proof of Explicit central primitive idempotents $e_\\lambda$ via Jucys–Murphy elements",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-explicit-central-idempotent",
-    "papers/quantum-observable-universe/blocks/thm-explicit-central-idempotent-cross-checks",
-    "papers/quantum-observable-universe/blocks/prop-jucys-murphy-central-elements-qou"
+    "papers/quantum-observable-universe/blocks/thm-explicit-central-idempotent-cross-checks"
   ],
   "text": "explicit-central-idempotent-proof.md",
   "provenance": "authored"

@@ -8,7 +8,6 @@ export default remark({
   uses: [
     "prop:color-pair-s5-factorization",
     "conj:binding-qbeta-complex-volume",
-    "conj:bar-parity-split",
   ],
   tags: [
     "color",

@@ -9,7 +9,5 @@ export default remark({
     "def:q-logarithm",
     "rem:q-exp-finite-field-obstruction",
     "rem:q-exp-p-adic",
-    "def:habiro-ring",
-    "prop:q-exponential-taylor",
   ],
 });

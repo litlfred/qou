@@ -238,9 +238,10 @@ export default chapter({
       renamedFrom: ["sec:volume-indices"],
       blocks: [
         "definition-index",
-        "volume-index-i",
-        "volume-index-ii",
-        "volume-index-iii",
+        "volume-index-0",
+        "volume-index-1",
+        "volume-index-2",
+        "volume-index-3",
       ],
     }),
   ],
