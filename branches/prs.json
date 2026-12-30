@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T20:55:22Z",
- "generatedBy": "preview-index.yml run 52837960561",
+ "generatedAt": "2026-12-30T21:01:48Z",
+ "generatedBy": "preview-index.yml run 52838943529",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -1647,20 +1647,6 @@
    "branch": "antigravity/w7-vol34-wave2-empirical-integration-2026-12-30",
    "updatedAt": "2026-12-30T18:37:53Z",
    "createdAt": "2026-12-30T18:37:52Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21897,
-   "title": "gravity: PPN precision gravity, binary-pulsar quadrupole decay, and GW170817 4D A4* lattice dispersion bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "169ab4e16cafc9c442c9ee7a32b5a3889965a6b4",
-   "branch": "antigravity/w11-ppn-pulsar-gw170817-a4star-2026-12-30",
-   "updatedAt": "2026-12-30T18:35:12Z",
-   "createdAt": "2026-12-30T18:35:11Z",
    "author": "litlfred",
    "thread": {}
   },
