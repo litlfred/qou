@@ -841,6 +841,21 @@
         "severity": "minor",
         "evidence": "'They function independently of whether the volumes are transcendental, algebraic, or rational.' The third item is a subset of the second -- rational numbers ARE algebraic -- so the list is a reflex three rather than a partition. The dichotomy transcendental/algebraic is exhaustive on its own.",
         "notes": "PROPOSED (not applied -- the item names number-theoretic classes, so it is math-adjacent and I do not edit math): '...whether the volumes are transcendental or algebraic.'"
+      },
+      {
+        "field_hash": {
+          "md": "8f95a4e08519",
+          "ts": "7701795e500d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: hyperbolic-volume-transcendence.md:60-61 still retains the non-disjoint triple 'whether the volumes are transcendental, algebraic, or rational' (where rational is a subset of algebraic)."
       }
     ],
     "trap-closing-aphorism": [
@@ -932,6 +947,21 @@
         "severity": "minor",
         "evidence": "'The mathematical hardness is entirely external.' Checked what the superlative asserts rather than judging it as decoration, and the block's own next paragraph refutes it: it describes two framework-internal reductions, one of which 'pairs with a single QOU-native surreal bridge lemma' and 'the skein engine executes this computation natively'. So part of the hardness is by the block's own account internal. 'Entirely' is the carrier, not the decoration. ('strictly on the proved numerical distinctness' and 'suffices for all mass predictions' in the closing paragraph are the same de-hedging register.)",
         "notes": "PROPOSED (not applied -- this is a scope claim about the framework, so the fix changes a claim, not a construction): 'The framework supplies only the choice of the three knots; the transcendence itself is an external open problem.'"
+      },
+      {
+        "field_hash": {
+          "md": "8f95a4e08519",
+          "ts": "7701795e500d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: hyperbolic-volume-transcendence.md:56 still asserts 'The mathematical hardness is entirely external.'"
       }
     ],
     "trap-nonspeakable": [
@@ -951,6 +981,20 @@
         "severity": "minor",
         "evidence": "'This reduction converts an external problem into an incremental research target natively structured on the framework's jet-order filtration.' Eleven consecutive nouns and modifiers after the verb, with 'natively structured on' modifying 'target' at four words' remove; it parses on the page and stalls aloud. Same paragraph: 'It replaces Grothendieck-period machinery with a finite per-order Groebner--Shirshov independence computation.'",
         "notes": "PROPOSED: 'This reduction turns an external problem into an incremental target, structured on the framework's own jet-order filtration.'"
+      },
+      {
+        "field_hash": {
+          "md": "8f95a4e08519",
+          "ts": "7701795e500d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: the 11-noun 'converts an external problem into an incremental research target natively structured on...' paragraph was relocated out of the block prose into authorNotes."
       }
     ]
   }
