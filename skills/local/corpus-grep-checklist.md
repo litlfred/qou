@@ -285,12 +285,20 @@ corpus — run the **corpus-grep checklist**:
    The trail to it ran `qou-8pl3` → `qou-8p1i` (scrapped) → `qou-dwsh`,
    i.e. through exactly the two statuses this note says to read.
 
-7. **The block's own QA sidecar — read it before any grep (owner-approved
-   2026-11-22, bean `qou-tv74`).** When the item is about a specific content
-   block, open `<block>.qa.json` beside its `.md` and read every entry whose
-   `reviewer.kind` is `"agent"`:
+7. **The block's own QA sidecar / attestation store — read it before any grep
+   (owner-approved 2026-11-22, bean `qou-tv74`; updated 2026-12-30 for central
+   attestations & `#21664` 5-volume split).** When the item is about a specific
+   content block, inspect its central attestation file under
+   `test/attestations/block-qa/folio/<paper>/<chapter>/<block>.attestations.json`
+   (e.g. `<paper>` in `meqou-{foundations,geometry-and-mass,standard-model,empirics,annexes}`)
+   as well as any legacy beside-the-block `<block>.qa.json`:
 
    ```sh
+   # Central attestation store (current default):
+   jq -r '.attestations[] | "\(.criterion) [\(.verdict)] \(.timestamp) (\(.reviewer)): \(.rationale // "")"' \
+     test/attestations/block-qa/folio/<paper>/<chapter>/<block>.attestations.json
+
+   # Legacy beside-the-block sidecar (if still unmigrated):
    jq -r '.criteria | to_entries[] | .key as $k | .value[]
           | select(.reviewer.kind=="agent")
           | "\($k) [\(.result)] \(.reviewed_at): \(.evidence // .notes // "")"' \

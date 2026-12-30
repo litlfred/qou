@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cheeger1970",
+  "type": "chapter",
+  "title": "A lower bound for the smallest eigenvalue of the Laplacian",
+  "author": [
+    {
+      "family": "Cheeger",
+      "given": "Jeff"
+    }
+  ],
+  "container-title": "Problems in Analysis: A Symposium in Honor of Salomon Bochner",
+  "editor": [
+    {
+      "family": "Gunning",
+      "given": "Robert C."
+    }
+  ],
+  "collection-title": "Princeton Mathematical Series",
+  "collection-number": "31",
+  "publisher": "Princeton University Press",
+  "page": "195-199",
+  "issued": {
+    "date-parts": [
+      [
+        1970
+      ]
+    ]
+  },
+  "DOI": "10.1515/9781400869312-013",
+  "URL": "https://zbmath.org/?q=an:0212.44903",
+  "note": "VERIFIED 2026-12-29 against zbMATH Zbl 0212.44903 (title, author, Problems in Analysis, Symposium in Honor of S. Bochner, Princeton 1969, pp. 195-199, 1970) and OpenAlex records of the digital edition (chapter DOI 10.1515/9781400869312-013; volume DOI 10.1515/9781400869312, editor R. C. Gunning, PMS-31). Cited in lean-electrical-networks/chapter-04-weighted-graphs.md for Cheeger's inequality, of which the chapter proves a discrete form (the original is for Riemannian manifolds). Light ingest: metadata only."
+}

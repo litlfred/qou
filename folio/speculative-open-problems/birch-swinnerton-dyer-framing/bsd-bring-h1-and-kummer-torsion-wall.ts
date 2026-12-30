@@ -17,8 +17,8 @@ export default remark({
   uses: [
     "sec:bsd-framing-intro",
     "rem:rh-cech-patching",
-    "quantum-observable-universe:def:categorical-mordell-weil",
-    "quantum-observable-universe:prop:bring-frobenius-traces",
+    "meqou-annexes:def:categorical-mordell-weil",
+    "meqou-foundations:prop:bring-frobenius-traces",
   ],
   cites: ["tate1974"],
   tags: ["birch-swinnerton-dyer", "kummer-obstruction", "commring", "brings-surface", "rung-2b"],

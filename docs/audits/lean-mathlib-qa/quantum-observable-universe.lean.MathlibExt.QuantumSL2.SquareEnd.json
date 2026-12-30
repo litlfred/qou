@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/MathlibExt/QuantumSL2/SquareEnd.lean",
+  "verdicts": {
+    "Rel.smul_eq_zero": {
+      "hash": "502a9e94a262",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `smul_eq_zero` (Mathlib/Algebra/NoZeroSMulDivisors/Defs.lean:67); the statements differ: local `theorem Rel.smul_eq_zero (h : Rel q a b c d) (h4 : IsUnit ((q : R) ^ 4 - 1)) {r : R} (h1 : r • (b * d) = 0) (h2 : r • (b`. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

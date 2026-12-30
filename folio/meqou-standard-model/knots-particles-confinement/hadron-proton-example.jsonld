@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/ex-hadron-proton",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:hadron-proton",
+  "kind": "example",
+  "title": "The proton as a Borromean hadron",
+  "uses": [
+    "papers/meqou-standard-model/blocks/ex-crossing-energy-trefoil",
+    "papers/meqou-standard-model/blocks/def-borromean-baryon",
+    "papers/meqou-standard-model/blocks/def-crossing-energy",
+    "papers/meqou-standard-model/blocks/rem-borromean-topological-confinement",
+    "papers/meqou-geometry-and-mass/blocks/def-mass-identity",
+    "papers/meqou-foundations/blocks/def-f-bor-borromean-observable"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-hadron",
+  "cites": [
+    "references/dgkmsv2013"
+  ],
+  "tags": [
+    "hadron",
+    "proton",
+    "borromean",
+    "example"
+  ],
+  "text": "hadron-proton-example.md",
+  "provenance": "authored"
+}

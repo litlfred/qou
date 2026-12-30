@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-observation-closure-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:observation-closure-reading",
+  "kind": "remark",
+  "title": "Observations are read out through closed diagrams",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-observation",
+    "papers/meqou-foundations/blocks/thm-categorical-trace-properties",
+    "papers/meqou-foundations/blocks/prop-closed-diagram-observer-independence"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-observation",
+  "tags": [
+    "observation",
+    "closure",
+    "trace",
+    "interpretation"
+  ],
+  "text": "observation-closure-reading.md",
+  "provenance": "authored"
+}

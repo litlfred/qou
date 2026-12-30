@@ -1,0 +1,30 @@
+m -0.95 t 0.1 wave: P 0.0991 +- 0.0003, t*P 0.0099, det<0 0.000, claim holds
+m -0.95 t 0.1 random potential: P 0.1461 +- 0.0006, t*P 0.0146, det<0 0.000, claim holds
+m -0.95 t 1.0 wave: P 0.0798 +- 0.0005, t*P 0.0798, det<0 0.000, claim holds
+m -0.95 t 1.0 random potential: P 0.1112 +- 0.0013, t*P 0.1112, det<0 0.000, claim holds
+m -0.95 t 5.0 wave: P 0.0162 +- 0.0010, t*P 0.0810, det<0 0.000, claim holds
+m -0.95 t 5.0 random potential: P 0.0165 +- 0.0021, t*P 0.0827, det<0 0.000, claim holds
+m -0.6 t 0.1 wave: P 0.0628 +- 0.0002, t*P 0.0063, det<0 0.000, claim holds
+m -0.6 t 0.1 random potential: P 0.0994 +- 0.0006, t*P 0.0099, det<0 0.000, claim holds
+m -0.6 t 1.0 wave: P 0.0464 +- 0.0003, t*P 0.0464, det<0 0.000, claim holds
+m -0.6 t 1.0 random potential: P 0.0657 +- 0.0009, t*P 0.0657, det<0 0.000, claim holds
+m -0.6 t 5.0 wave: P 0.0075 +- 0.0003, t*P 0.0377, det<0 0.000, claim holds
+m -0.6 t 5.0 random potential: P 0.0070 +- 0.0009, t*P 0.0350, det<0 0.000, claim holds
+m -0.3 t 0.1 wave: P 0.0399 +- 0.0001, t*P 0.0040, det<0 0.000, claim holds
+m -0.3 t 0.1 random potential: P 0.0656 +- 0.0006, t*P 0.0066, det<0 0.000, claim holds
+m -0.3 t 1.0 wave: P 0.0275 +- 0.0001, t*P 0.0275, det<0 0.000, claim holds
+m -0.3 t 1.0 random potential: P 0.0398 +- 0.0007, t*P 0.0398, det<0 0.000, claim holds
+m -0.3 t 5.0 wave: P 0.0048 +- 0.0001, t*P 0.0242, det<0 0.000, claim holds
+m -0.3 t 5.0 random potential: P 0.0037 +- 0.0005, t*P 0.0183, det<0 0.000, claim holds
+m 0 t 0.1 wave: P 0.0250 +- 0.0001, t*P 0.0025, det<0 0.000, claim holds
+m 0 t 0.1 random potential: P 0.0411 +- 0.0005, t*P 0.0041, det<0 0.000, claim holds
+m 0 t 1.0 wave: P 0.0165 +- 0.0001, t*P 0.0165, det<0 0.000, claim holds
+m 0 t 1.0 random potential: P 0.0244 +- 0.0005, t*P 0.0244, det<0 0.000, claim holds
+m 0 t 5.0 wave: P 0.0027 +- 0.0001, t*P 0.0135, det<0 0.000, claim holds
+m 0 t 5.0 random potential: P 0.0035 +- 0.0003, t*P 0.0173, det<0 0.000, claim holds
+m 0.3 t 0.1 wave: P 0.0158 +- 0.0000, t*P 0.0016, det<0 0.000, claim holds
+m 0.3 t 0.1 random potential: P 0.0264 +- 0.0004, t*P 0.0026, det<0 0.000, claim holds
+m 0.3 t 1.0 wave: P 0.0103 +- 0.0001, t*P 0.0103, det<0 0.000, claim holds
+m 0.3 t 1.0 random potential: P 0.0150 +- 0.0004, t*P 0.0150, det<0 0.000, claim holds
+m 0.3 t 5.0 wave: P 0.0018 +- 0.0001, t*P 0.0090, det<0 0.000, claim holds
+m 0.3 t 5.0 random potential: P 0.0015 +- 0.0002, t*P 0.0077, det<0 0.000, claim holds

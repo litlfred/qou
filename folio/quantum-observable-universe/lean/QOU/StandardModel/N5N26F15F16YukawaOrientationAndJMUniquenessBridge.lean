@@ -119,9 +119,8 @@ def borromeanCore (q qi : R) : R := 3 - (q - qi) ^ 4 * qInt3 q qi
 def borromeanDeltaNP (q qi : R) : R := (q - qi) * borromeanCore q qi
 
 private theorem pow_mul_pow_eq_one {q qi : R} (hq : q * qi = 1) (n : ℕ) :
-    q ^ n * qi ^ n = 1 := by
-  calc q ^ n * qi ^ n = (q * qi) ^ n := by ring
-    _ = 1 := by rw [hq, one_pow]
+    q ^ n * qi ^ n = 1 :=
+  _root_.pow_mul_pow_eq_one n hq
 
 /-- Exact `q`-tracelessness of all four `B-L` lepton slot assignments on `4_C` of `U_q(sl₄)`. -/
 theorem qTrace4_all_four_slots_zero {q qi : R} (hq : q * qi = 1) :

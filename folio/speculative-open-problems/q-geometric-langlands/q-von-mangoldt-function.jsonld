@@ -14,8 +14,8 @@
   "kind": "definition",
   "title": "The $q$-von Mangoldt function",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-brings-coordinate-ring",
-    "papers/quantum-observable-universe/blocks/def-aether-parameter-planck"
+    "papers/meqou-foundations/blocks/def-brings-coordinate-ring",
+    "papers/meqou-foundations/blocks/def-aether-parameter-planck"
   ],
   "tags": [
     "von-mangoldt",

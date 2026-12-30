@@ -1,0 +1,60 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/basic-module-crystal-base",
+    "path": "folio/meqou-foundations/braids-and-knots/basic-module-crystal-base"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "df5cd4dda916",
+          "ts": "55b5c7a288fa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18549",
+          "version": "v1"
+        },
+        "reviewed_tree": "d16513c0c417af8bcb4b8f0f45c8fb444e7e32e5",
+        "evidence": "MathlibExt/MisraMiwa/{FockSpace,RibbonOperator,SingularVectors,HighestWeightCrystal,HighestWeightSerre,BasicCrystal,BasicSerre,Partition}.lean",
+        "notes": "Each part of the statement and each step of the proof was compared with the Lean theorems named in the author note; hypotheses (commutative ring, unit q in the Jacobson radical of A, e different from 1) agree."
+      },
+      {
+        "field_hash": {
+          "md": "df5cd4dda916",
+          "ts": "34addad913a9",
+          "lean": "04861ccab794",
+          "lean_statement": "2a2496ff5e71"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "4e6c16fcac3e67bfe2cae5d1552fb368ba139651",
+        "evidence": "lean.ref now names one theorem that states every item of the page; compared item by item; compiled with lean-direct, standard axioms only"
+      },
+      {
+        "field_hash": {
+          "md": "df5cd4dda916",
+          "ts": "34addad913a9",
+          "lean": "626ec400e9de",
+          "lean_statement": "a375d2fe6a3e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "9605b5c9c266db2c3129873f1799c6d25e69520b",
+        "evidence": "Second reader's clause: basic_module_crystal_base item 2 now contains Integrable for the module of the empty partition (weight shifts of E i and F i, E_i F_i - F_i E_i = [<h_i, mu>] on weight mu, local nilpotence). Compiled from source; axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

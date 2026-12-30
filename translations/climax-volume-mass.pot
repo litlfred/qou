@@ -14,42 +14,42 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+#: folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts
 msgctxt "title"
 msgid "q-Hyperbolic Geometry"
 msgstr ""
 
-#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+#: folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts
 msgctxt "title"
 msgid "Categorical Mobius energy and self-avoidance"
 msgstr ""
 
-#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+#: folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts
 msgctxt "title"
 msgid "Crossing energy, skein asymmetry, and the Coulomb–strong ratio"
 msgstr ""
 
-#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+#: folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts
 msgctxt "title"
 msgid "Lagrange Resolvents and $q$-Deformed Kinematics"
 msgstr ""
 
-#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+#: folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts
 msgctxt "title"
 msgid "Knot-operator energy"
 msgstr ""
 
-#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+#: folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts
 msgctxt "title"
 msgid "Braiding Relations and the Spectral Filter"
 msgstr ""
 
-#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+#: folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts
 msgctxt "title"
 msgid "Задачи: trefoil crossing energy and building-block $q$-momenta"
 msgstr ""
 
-#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+#: folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts
 msgctxt "title"
 msgid "Notes et remarques: crossing weights and the three energy terms"
 msgstr ""

@@ -14,27 +14,27 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
 msgctxt "title"
 msgid "Organic Chemistry from Hopf Chains"
 msgstr ""
 
-#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
 msgctxt "title"
 msgid "Covalent bonding as shared sub-Hopf links"
 msgstr ""
 
-#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
 msgctxt "title"
 msgid "Molecular Hopf chains and rings"
 msgstr ""
 
-#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
 msgctxt "title"
 msgid "Linear $\\mathrm{C}_6$, benzene, and the cyclisation barrier"
 msgstr ""
 
-#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
 msgctxt "title"
 msgid "Organic chain taxonomy and the four-strand confinement toolbox"
 msgstr ""

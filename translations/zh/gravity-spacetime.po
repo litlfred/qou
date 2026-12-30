@@ -10,17 +10,17 @@ msgstr ""
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts
+#: folio/meqou-standard-model/gravity-spacetime/gravity-spacetime.ts
 msgctxt "title"
 msgid "Gravity and Spacetime Emergence"
 msgstr "引力与时空的涌现"
 
-#: folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts
+#: folio/meqou-standard-model/gravity-spacetime/gravity-spacetime.ts
 msgctxt "title"
 msgid "Kinematics and positioning against canonical quantum-gravity programmes"
 msgstr "运动学及相对于主流量子引力纲领的定位"
 
-#: folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts
+#: folio/meqou-standard-model/gravity-spacetime/gravity-spacetime.ts
 msgctxt "title"
 msgid "Routes to a gravitational coupling"
 msgstr "通向引力耦合的若干路径"

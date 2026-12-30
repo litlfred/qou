@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-r-matrix-braiding-structure",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:r-matrix-braiding-structure",
+  "kind": "proposition",
+  "title": "Yang--Baxter equation and braid operator from the $R$-matrix",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-su2",
+    "papers/meqou-foundations/blocks/def-braid-twist-flip"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-r-matrix-braiding-structure"
+  ],
+  "examples": [
+    "papers/meqou-foundations/blocks/rem-r-matrix-braiding",
+    "papers/meqou-standard-model/blocks/rem-skein-crossing-asymmetry"
+  ],
+  "cites": [
+    "references/kassel1995"
+  ],
+  "tags": [
+    "r-matrix",
+    "yang-baxter",
+    "quantum-group",
+    "braiding"
+  ],
+  "leanRef": "qou:QOU.Mass.QuantumSl2.Alg.uq_rMatrix_braiding_structure",
+  "text": "r-matrix-braiding-structure.md",
+  "leanSource": "r-matrix-braiding-structure.lean",
+  "provenance": "authored"
+}

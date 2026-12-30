@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/ex-bring-pentagonal-facet-lids",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:bring-pentagonal-facet-lids",
+  "kind": "example",
+  "title": "Lids over the pentagonal faces of Bring's surface",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-facet-lid-cone-conductance",
+    "papers/meqou-foundations/blocks/def-brings-surface",
+    "papers/meqou-geometry-and-mass/blocks/def-facet-lids"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-facet-lid-cone-conductance",
+  "tags": [
+    "electrical-network",
+    "facet-lid",
+    "brings-surface"
+  ],
+  "text": "bring-pentagonal-facet-lids.md",
+  "provenance": "authored"
+}

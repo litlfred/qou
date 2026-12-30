@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-q-turbulence-prediction",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:q-turbulence-prediction",
+  "kind": "remark",
+  "title": "Testable prediction: high-wavenumber deviations from Kolmogorov scaling",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/conj-q-turbulence-spectrum"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/conj-q-turbulence-spectrum",
+  "tags": [
+    "prediction",
+    "turbulence",
+    "BEC",
+    "falsifiable"
+  ],
+  "text": "q-turbulence-prediction.md",
+  "provenance": "authored"
+}

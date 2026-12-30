@@ -6,112 +6,112 @@ msgstr ""
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Bring's Surface"
 msgstr "La superficie de Bring"
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Bring's surface from symmetry constraints and algebraic substructure"
 msgstr "La superficie de Bring a partir de restricciones de simetría y subestructura algebraica"
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Bring's surface as a QOU"
 msgstr "La superficie de Bring como QOU"
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Color tube coordinates and elliptic fibration"
 msgstr "Coordenadas del tubo de color y fibración elíptica"
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Bundle structures and smoothness"
 msgstr "Estructuras de fibrado y suavidad"
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Quaternionic spectral resolvents and tetraplectic abelianisation"
 msgstr "Resolventes espectrales cuaterniónicas y abelianización tetrapléctica"
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Seiberg--Witten residue periods and the Descartes elliptic curve"
 msgstr "Períodos de residuos de Seiberg--Witten y la curva elíptica de Descartes"
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "The Descartes condition $\\\\chi = -6$"
 msgstr "La condición de Descartes $\\\\chi = -6$"
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Descartes condition: leptons and chirality"
 msgstr "Condición de Descartes: leptones y quiralidad"
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Torus-knot generators and the Hecke photon vertex"
 msgstr "Generadores de nudos tóricos y el vértice fotónico de Hecke"
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Harmonic types, spectral sunsets, and orbifold quotients on Bring"
 msgstr "Tipos armónicos, diagramas espectrales de puesta de sol y cocientes orbifold sobre Bring"
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Photon stopping depth, cohomological embedding, and Chebyshev genus"
 msgstr "Profundidad de frenado del fotón, inmersión cohomológica y género de Chebyshev"
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "The genus-ideal filtration"
 msgstr "La filtración por ideales de género"
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "The unit particle as a cohomological defect"
 msgstr "La partícula unidad como defecto cohomológico"
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "The Descartes theorem"
 msgstr "El teorema de Descartes"
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Orbital normal-bundle harmonics, icosahedral ADE, and Hurwitz dart walks"
 msgstr "Armónicos orbitales del fibrado normal, clasificación ADE icosaédrica y paseos de dardos de Hurwitz"
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Two-photon Hecke normal-form channels and colour content"
 msgstr "Canales en forma normal de Hecke de dos fotones y contenido de color"
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Bring fibres, the inter-nucleon channel, and charge conjugation"
 msgstr "Fibras de Bring, el canal entre nucleones y la conjugación de carga"
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Задачи: Bring's surface as a concrete genus-4 curve"
 msgstr "Задачи: la superficie de Bring como curva concreta de género 4"
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Compléments sur la surface de Bring: Complements on Bring's Surface"
 msgstr "Compléments sur la surface de Bring: Complementos sobre la superficie de Bring"
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Compléments sur le cône tétraplectique: Complements on Bring's Cone"
 msgstr "Compléments sur le cône tétraplectique: Complementos sobre el cono de Bring"
 
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Compléments sur la filtration de genre: Complements on Genus Filtration"
 msgstr "Compléments sur la filtration de genre: Complementos sobre la filtración por género"

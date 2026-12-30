@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-projective-line-object-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:projective-line-object-remark",
+  "kind": "remark",
+  "title": "The projective line object under the fibre functor",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-projective-line-object"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-projective-line-object",
+  "tags": [
+    "projective-line"
+  ],
+  "text": "projective-line-object-remark.md",
+  "provenance": "authored"
+}

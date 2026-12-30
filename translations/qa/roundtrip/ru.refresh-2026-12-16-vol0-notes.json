@@ -5,7 +5,7 @@
  "note": "Refresh 2026-12-16 (Volume 0 Slice B: authors-note, notation, appendix-formalisation-notes, appendix-classical-results; 22 new/changed segments). Agent translations back-translated blind by a separate agent session (target text only, zero English msgids) and adjudicated against the English source. Unreviewed by a person.",
  "payloads": [
   {
-   "block": "folio/quantum-observable-universe/authors-note/authors-note.ts",
+   "block": "folio/meqou-foundations/authors-note/authors-note.ts",
    "line": 16,
    "segment": "S01",
    "locale": "ru",
@@ -27,7 +27,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/authors-note/authors-note.ts",
+   "block": "folio/meqou-foundations/authors-note/authors-note.ts",
    "line": 20,
    "segment": "S02",
    "locale": "ru",
@@ -49,7 +49,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/authors-note/authors-note-verification.md",
+   "block": "folio/meqou-foundations/authors-note/authors-note-verification.md",
    "line": 5,
    "segment": "S03",
    "locale": "ru",
@@ -73,7 +73,7 @@
    ]
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation.ts",
+   "block": "folio/meqou-annexes/notation/notation.ts",
    "line": 89,
    "segment": "S04",
    "locale": "ru",
@@ -95,7 +95,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation.ts",
+   "block": "folio/meqou-annexes/notation/notation.ts",
    "line": 105,
    "segment": "S05",
    "locale": "ru",
@@ -117,7 +117,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation.ts",
+   "block": "folio/meqou-annexes/notation/notation.ts",
    "line": 132,
    "segment": "S06",
    "locale": "ru",
@@ -139,7 +139,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation.ts",
+   "block": "folio/meqou-annexes/notation/notation.ts",
    "line": 152,
    "segment": "S07",
    "locale": "ru",
@@ -161,7 +161,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation.ts",
+   "block": "folio/meqou-annexes/notation/notation.ts",
    "line": 169,
    "segment": "S08",
    "locale": "ru",
@@ -183,7 +183,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation.ts",
+   "block": "folio/meqou-annexes/notation/notation.ts",
    "line": 190,
    "segment": "S09",
    "locale": "ru",
@@ -205,7 +205,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation.ts",
+   "block": "folio/meqou-annexes/notation/notation.ts",
    "line": 215,
    "segment": "S10",
    "locale": "ru",
@@ -227,7 +227,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation.ts",
+   "block": "folio/meqou-annexes/notation/notation.ts",
    "line": 235,
    "segment": "S11",
    "locale": "ru",
@@ -249,7 +249,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/appendix-formalisation-notes.ts",
    "line": 15,
    "segment": "S12",
    "locale": "ru",
@@ -271,7 +271,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/appendix-formalisation-notes.ts",
    "line": 61,
    "segment": "S13",
    "locale": "ru",
@@ -293,7 +293,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-classical-results/appendix-classical-results.ts",
+   "block": "folio/meqou-annexes/appendix-classical-results/appendix-classical-results.ts",
    "line": 11,
    "segment": "S14",
    "locale": "ru",
@@ -315,7 +315,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-classical-results/appendix-classical-results.ts",
+   "block": "folio/meqou-annexes/appendix-classical-results/appendix-classical-results.ts",
    "line": 14,
    "segment": "S15",
    "locale": "ru",
@@ -337,7 +337,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md",
+   "block": "folio/meqou-annexes/appendix-classical-results/classical-results-background.md",
    "line": 1,
    "segment": "S16",
    "locale": "ru",
@@ -359,7 +359,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md",
+   "block": "folio/meqou-annexes/appendix-classical-results/classical-results-background.md",
    "line": 3,
    "segment": "S17",
    "locale": "ru",
@@ -381,7 +381,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md",
+   "block": "folio/meqou-annexes/appendix-classical-results/classical-results-background.md",
    "line": 5,
    "segment": "S18",
    "locale": "ru",
@@ -405,7 +405,7 @@
    ]
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md",
+   "block": "folio/meqou-annexes/appendix-classical-results/classical-results-background.md",
    "line": 7,
    "segment": "S19",
    "locale": "ru",
@@ -427,7 +427,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md",
+   "block": "folio/meqou-annexes/appendix-classical-results/classical-results-background.md",
    "line": 9,
    "segment": "S20",
    "locale": "ru",
@@ -449,7 +449,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md",
+   "block": "folio/meqou-annexes/appendix-classical-results/classical-results-background.md",
    "line": 11,
    "segment": "S21",
    "locale": "ru",
@@ -471,7 +471,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md",
+   "block": "folio/meqou-annexes/appendix-classical-results/classical-results-background.md",
    "line": 13,
    "segment": "S22",
    "locale": "ru",

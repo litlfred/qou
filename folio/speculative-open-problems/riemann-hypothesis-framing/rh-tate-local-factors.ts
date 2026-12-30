@@ -17,7 +17,7 @@ export default remark({
   ],
   uses: [
     "conj:classical-riemann-hypothesis",
-    "quantum-observable-universe:def:classical-riemann-zeta",
+    "meqou-geometry-and-mass:def:classical-riemann-zeta",
   ],
   cites: ["tate1967"],
   tags: ["riemann-hypothesis", "functional-equation", "tate-thesis", "algebraic"],

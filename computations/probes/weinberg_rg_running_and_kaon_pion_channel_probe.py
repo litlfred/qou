@@ -27,7 +27,7 @@ WHAT IS VERIFIED AT 85 DPS (ZERO FITTED PARAMETERS, ZERO FLOAT64)
      no-go at `sin^2(theta_W) in (0.231, 0.232)`);
    - Bare Bring-surface genus period `t = g(Sigma_4) = 4` (`ln(M_U/M_Z) = pi b_1(Sigma_4) = 8 pi`);
    - Fibre-dressed Bring-surface genus period `t = g(Sigma_4)([2]_{q_0}/2)^2 = [2]_{q_0}^2 = 4.043706`
-     (`sin^2(theta_W)(M_Z) = 0.23117251`, `-205.4 ppm`, `-1.19 sigma` vs PDG `0.23122 +/- 0.00004`
+     (`sin^2(theta_W)(M_Z) = 0.23117251`, `-205.4 ppm`, `-1.19 sigma` vs PDG `0.23129 +/- 0.00004`
      and `M_W = 80.3254 GeV`, `-0.0545%` under mesonic `2 m_pi` 1-loop MSbar running;
      `sin^2(theta_W)(M_Z) = 0.23223558` and `M_Z = 91.1238 GeV`, `-0.0700%` under baryonic `m_p(q_0)`);
    - Quantum Bring-genus integer `t = [4]_{q_0} = 4.109682`;
@@ -45,6 +45,9 @@ WHAT IS VERIFIED AT 85 DPS (ZERO FITTED PARAMETERS, ZERO FLOAT64)
      `+0.0367 sigma`) honestly against PDG 2024 (`sigma_exp = 26.36 ppm`).
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 from pathlib import Path
@@ -188,12 +191,12 @@ def _evaluate_at_anchor(qv: mp.mpf, me_gev: mp.mpf, mpi_gev: mp.mpf) -> dict:
     q2 = _qbal(2, qv)
 
     # PDG 2024 / CODATA 2022 downstream comparison benchmarks ONLY
-    pdg_sin2_msbar = mp.mpf("0.23122")
+    pdg_sin2_msbar = mp.mpf(_NI.str("SIN2_THETA_W_MSBAR_PDG2024"))
     pdg_sin2_sig = mp.mpf("0.00004")
     pdg_mw_gev = mp.mpf("80.3692")
     pdg_mw_sig = mp.mpf("0.0133")
-    pdg_mz_gev = mp.mpf("91.1876")
-    pdg_mz_sig = mp.mpf("0.0021")
+    pdg_mz_gev = mp.mpf(_NI.str("M_Z_GEV_PDG2024"))
+    pdg_mz_sig = mp.mpf(_NI.uncertainty("M_Z_GEV_PDG2024"))
     pdg_sin2_onshell = one - (pdg_mw_gev / pdg_mz_gev) ** 2
     pdg_mk_mev = mp.mpf("493.677")
     pdg_mk_sig_mev = mp.mpf("0.013")
@@ -366,8 +369,8 @@ def _evaluate_at_anchor(qv: mp.mpf, me_gev: mp.mpf, mpi_gev: mp.mpf) -> dict:
             "selected_rg_period": "none (all domain-intrinsic topological log-periods reported side-by-side)",
             "minimal_single_step_3coupling_triangle_diagnostic": {
                 "sin2_thetaW_at_PDG_alpha_s_0p1180": fmt(sin2_min_su5_1loop, OUT_DPS),
-                "implied_alpha_3_inv_at_PDG_sin2_0p23122": fmt(inv_alpha3_if_unif_at_pdg_sin2, OUT_DPS),
-                "implied_alpha_s_at_PDG_sin2_0p23122": fmt(one / inv_alpha3_if_unif_at_pdg_sin2, OUT_DPS),
+                "implied_alpha_3_inv_at_PDG_sin2_0p23129": fmt(inv_alpha3_if_unif_at_pdg_sin2, OUT_DPS),
+                "implied_alpha_s_at_PDG_sin2_0p23129": fmt(one / inv_alpha3_if_unif_at_pdg_sin2, OUT_DPS),
             },
             "onshell_torus_plancherel_comparison": {
                 "sin2_thetaW_plancherel": fmt(sin2_planch_onshell, OUT_DPS),

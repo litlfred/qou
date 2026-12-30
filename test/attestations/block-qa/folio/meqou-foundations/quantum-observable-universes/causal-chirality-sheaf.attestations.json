@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/causal-chirality-sheaf",
+    "path": "folio/meqou-foundations/quantum-observable-universes/causal-chirality-sheaf"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "685bf8b8ff63",
+          "ts": "9dd0701e2a24",
+          "lean": "e5dec719ee41",
+          "lean_statement": "3814e1424a3a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-2026-12-13",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T23:23:41.301Z",
+        "reviewed_sha": "175428e04193e76d90a09d2b4b3951fbc9d3938e",
+        "evidence": "Item 1 (roots form a presheaf) is VacuumPresheaf.roots, restriction preserves the root equation via map_add/map_mul and res_delta. Item 2 is roots_isJoinSheaf (hV : V.toPresheaf.IsJoinSheaf), equivalent by PrefixPresheaf.isJoinSheaf_iff to UniqueInitial plus BinaryGluing, exactly the .md hypotheses. Narrative proof matches roots_uniqueInitial, roots_binaryGluing, eq_zero_of_res. No sorry, axiom or native_decide."
+      },
+      {
+        "field_hash": {
+          "md": "685bf8b8ff63",
+          "ts": "e4342c1eb0e6",
+          "lean": "a02b60f98beb",
+          "lean_statement": "ac9983a340cc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "be4844e5f6618593de90d398a070f98143eb17b9",
+        "evidence": "One bundling Lean theorem states every item; compiled with lean-direct, standard axioms only (issue 21094)"
+      }
+    ]
+  }
+}

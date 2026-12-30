@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-color-sector-coords-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:color-sector-coords-remark",
+  "kind": "remark",
+  "title": "The color twist and the tiling of the exceptional divisor",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/def-color-sector-coords",
+    "papers/meqou-foundations/blocks/def-exceptional-divisor",
+    "papers/meqou-geometry-and-mass/blocks/rem-chirality-trefoil"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/def-color-sector-coords",
+  "text": "color-sector-coords-remark.md",
+  "provenance": "authored"
+}

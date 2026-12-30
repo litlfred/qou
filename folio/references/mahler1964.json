@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mahler1964",
+  "type": "article-journal",
+  "title": "An inequality for the discriminant of a polynomial",
+  "author": [
+    {
+      "family": "Mahler",
+      "given": "Kurt"
+    }
+  ],
+  "container-title": "Michigan Mathematical Journal",
+  "volume": "11",
+  "issue": "3",
+  "page": "257-262",
+  "issued": {
+    "date-parts": [
+      [
+        1964
+      ]
+    ]
+  },
+  "DOI": "10.1307/mmj/1028999140",
+  "note": "Bibliographic fields verified 2026-12-29 against the DOI record (OpenAlex)."
+}

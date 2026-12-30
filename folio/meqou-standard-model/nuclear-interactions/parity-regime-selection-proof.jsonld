@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-parity-regime-selection",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:parity-regime-selection",
+  "kind": "proof",
+  "title": "Proof of Parity regime selection for Q-values",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-parity-regime-selection",
+    "papers/meqou-standard-model/blocks/def-spectator-normalization",
+    "papers/meqou-standard-model/blocks/prop-branching-qvalue-factorization"
+  ],
+  "text": "parity-regime-selection-proof.md",
+  "provenance": "authored"
+}

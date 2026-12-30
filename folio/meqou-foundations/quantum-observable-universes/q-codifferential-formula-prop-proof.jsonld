@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-q-codifferential-formula",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:q-codifferential-formula",
+  "kind": "proof",
+  "title": "Proof of the closed formula for the q-codifferential",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-q-codifferential-formula",
+    "papers/meqou-foundations/blocks/def-categorical-q-ext-deriv",
+    "papers/meqou-foundations/blocks/ex-reeb-decomposition"
+  ],
+  "text": "q-codifferential-formula-prop-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/thm-weinberg-dim5-rg-and-chiral-ckm-alpha",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:weinberg-dim5-rg-and-chiral-ckm-alpha",
+  "kind": "theorem",
+  "title": "Dimension-five Weinberg-operator coefficient identities: $mathrm{SU}(2)_L$ elimination, positivity and Higgs-leg cancellation",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-aether-parameter",
+    "papers/meqou-annexes/blocks/thm-two-stage-weinberg-chiral-threshold-rg",
+    "papers/meqou-annexes/blocks/thm-weinberg-rg-and-strange-meson-channel",
+    "papers/meqou-annexes/blocks/thm-higgs-plancherel-and-spectral-quartic"
+  ],
+  "proofs": [
+    "papers/meqou-annexes/blocks/prf-weinberg-dim5-rg-and-chiral-ckm-alpha"
+  ],
+  "cites": [
+    "references/babu-leung-pantaleone1993",
+    "references/antusch-drees-kersten-lindner-ratz2001"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "weinberg-operator",
+    "renormalization-group"
+  ],
+  "leanRef": "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.weinberg_dim5_coefficient_identities_statement",
+  "text": "weinberg-dim5-rg-and-chiral-ckm-alpha.md",
+  "leanSource": "weinberg-dim5-rg-and-chiral-ckm-alpha.lean",
+  "provenance": "authored"
+}

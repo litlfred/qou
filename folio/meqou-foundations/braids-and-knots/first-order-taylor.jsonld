@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-first-order-taylor",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:first-order-taylor",
+  "kind": "remark",
+  "title": "First-order approximation",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-su2-basis"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-su2-basis",
+  "tags": [
+    "lie-algebra",
+    "baker-campbell-hausdorff"
+  ],
+  "text": "first-order-taylor.md",
+  "provenance": "authored"
+}

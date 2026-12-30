@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prf-sm-grid-terms",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sm-grid-terms",
+  "kind": "proof",
+  "title": "Proof of the labels, weak currents and one-loop sums from the grid",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-sm-grid-terms",
+    "papers/meqou-standard-model/blocks/prop-sm-constituents-complete",
+    "papers/meqou-foundations/blocks/def-exterior-states"
+  ],
+  "leanRef": "qou:QOU.StandardModel.TermAddresses.terms_from_the_grid",
+  "leanVerified": true,
+  "text": "sm-grid-terms-proof.md",
+  "provenance": "authored"
+}

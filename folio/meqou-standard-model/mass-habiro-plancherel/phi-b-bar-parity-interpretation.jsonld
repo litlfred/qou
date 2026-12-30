@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-phi-b-bar-parity-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:phi-b-bar-parity-interpretation",
+  "kind": "remark",
+  "title": "Bar-parity decomposition: sinh/cosh interpretation and the $c_k$ ladder",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-phi-b-bar-parity-decomposition",
+    "papers/meqou-geometry-and-mass/blocks/conj-binding-qbeta-complex-volume"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-phi-b-bar-parity-decomposition",
+  "tags": [
+    "bar-involution",
+    "sinh-cosh",
+    "complex-volume",
+    "qbeta",
+    "ck-ladder"
+  ],
+  "text": "phi-b-bar-parity-interpretation.md",
+  "provenance": "authored"
+}

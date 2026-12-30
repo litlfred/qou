@@ -207,7 +207,7 @@ originally written chases the wrong knot and is retired.
 |----------|---------|--------|
 | c_3 ← cinquefoil T(2,5)? | **NO** | [`docs/audits/2026-06-03-l2-closure-habiro-3-q-25-universal-template.md`](../audits/2026-06-03-l2-closure-habiro-3-q-25-universal-template.md) — "NOT yet derived for Q_β" |
 | c_3 ← any single knot? | **NO — open** | [`docs/audits/2026-05-19-qbeta-ladder-knot-operator-general-statement.md`](../audits/2026-05-19-qbeta-ladder-knot-operator-general-statement.md) — knot-operator `T_β` unidentified |
-| structural source of c_3? | **Hopf link** (2-strand sub-braid windings) | [`q-beta-c3-hopf-three-fold-markov.md`](../../folio/quantum-observable-universe/mass-theory/q-beta-c3-hopf-three-fold-markov.md) — `c_3 = J_Hopf(q=1) = -2`, proven categorically (Facts 1–4) |
+| structural source of c_3? | **Hopf link** (2-strand sub-braid windings) | [`q-beta-c3-hopf-three-fold-markov.md`](../../folio/meqou-standard-model/mass-theory/q-beta-c3-hopf-three-fold-markov.md) — `c_3 = J_Hopf(q=1) = -2`, proven categorically (Facts 1–4) |
 | is `/25` a knot assignment? | **NO — fibre constant** `[5]_q²│_{q=1}` | [`qbeta_composite4_fibre_root_of_unity_probe.py`](../../computations/qbeta/qbeta_composite4_fibre_root_of_unity_probe.py) (#1811) |
 | is the real-q `[3]_q/25` form derived? | **NO — FALSIFIED** | [`docs/audits/2026-06-04-c3-habiro-3rung-crossanchor-rigidity-falsification.md`](../audits/2026-06-04-c3-habiro-3rung-crossanchor-rigidity-falsification.md) — rigid; swings **4.7M× less** than empirical c_3 |
 

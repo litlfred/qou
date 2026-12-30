@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prose-active-pairs-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:active-pairs-intro",
+  "kind": "prose",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-fixed-strand-q-ilp",
+    "papers/meqou-foundations/blocks/prop-pair-activation",
+    "papers/meqou-foundations/blocks/prop-active-pair-crossings",
+    "papers/meqou-foundations/blocks/prop-active-pair-emission-test",
+    "papers/meqou-foundations/blocks/prop-active-pair-order"
+  ],
+  "text": "active-pairs-intro.md",
+  "provenance": "authored"
+}

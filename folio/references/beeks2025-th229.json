@@ -1,0 +1,82 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "beeks2025-th229",
+  "type": "article-journal",
+  "title": "Fine-structure constant sensitivity of the Th-229 nuclear clock transition",
+  "author": [
+    {
+      "family": "Beeks",
+      "given": "Kjeld"
+    },
+    {
+      "family": "Kazakov",
+      "given": "Georgy A."
+    },
+    {
+      "family": "Schaden",
+      "given": "Fabian"
+    },
+    {
+      "family": "Morawetz",
+      "given": "Ira"
+    },
+    {
+      "family": "Toscani De Col",
+      "given": "L."
+    },
+    {
+      "family": "Riebner",
+      "given": "Thomas"
+    },
+    {
+      "family": "Bartokos",
+      "given": "Michael"
+    },
+    {
+      "family": "Šikorský",
+      "given": "Tomáš"
+    },
+    {
+      "family": "Schumm",
+      "given": "Thorsten"
+    },
+    {
+      "family": "Zhang",
+      "given": "Chuankun"
+    },
+    {
+      "family": "Ooi",
+      "given": "Tian"
+    },
+    {
+      "family": "Higgins",
+      "given": "Jacob S."
+    },
+    {
+      "family": "Doyle",
+      "given": "Jack F."
+    },
+    {
+      "family": "Ye",
+      "given": "Jun"
+    },
+    {
+      "family": "Safronova",
+      "given": "Marianna S."
+    }
+  ],
+  "container-title": "Nature Communications",
+  "volume": "16",
+  "issue": "1",
+  "page": "9147",
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "DOI": "10.1038/s41467-025-64191-7",
+  "URL": "https://arxiv.org/abs/2407.17300",
+  "note": "arXiv:2407.17300. Bibliographic fields verified 2026-12-29 against the DOI record (OpenAlex) and the arXiv record."
+}
