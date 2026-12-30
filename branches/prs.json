@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T14:39:06Z",
- "generatedBy": "preview-index.yml run 52771773689",
+ "generatedAt": "2026-12-30T14:42:21Z",
+ "generatedBy": "preview-index.yml run 52772225486",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,18 @@
   }
  },
  "prs": [
+  {
+   "number": 21819,
+   "title": "StandardModel: Pseudoscalar Decay Constants, ABJ Pivotal eta-eta' Mixing, Marciano K/pi & B_s/B_d Locks",
+   "stage": "ready",
+   "labels": [],
+   "head": "24362313c13e7219dc2af5f9b0472949cc6e1350",
+   "branch": "antigravity/w7-pseudoscalar-decay-constants-and-flavor-locks",
+   "updatedAt": "2026-12-30T14:41:22Z",
+   "createdAt": "2026-12-30T14:41:22Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21818,
    "title": "mass: chiral-partner q-Weinberg sum rules, d0g2/d0g7 propagation & HQET chromomagnetic bridge",
@@ -320,104 +332,6 @@
    "thread": {}
   },
   {
-   "number": 21807,
-   "title": "StandardModel: SU(6)xSU(3) Goldstone Baryon Cloud, Recoil Obstruction Breaking & F31 Functorial Unit-Weight Bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3b8622f97253a885f14efac4b60a54b7748efcc4",
-   "branch": "antigravity/w7-su3-goldstone-cloud-and-f31-unit-weight",
-   "updatedAt": "2026-12-30T14:14:34Z",
-   "createdAt": "2026-12-30T14:11:40Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21806,
-   "title": "core(photon-koszul,bsm): photon-twisted Koszul on (V,W,W*), photon-vs-itself dichotomy, simplification pullbacks, & 85-dps BSM sandbox",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "096ba62bc0e1024b27d7f0cb206cd0dfc05181a2",
-   "branch": "antigravity/w11-bsm-sandbox-and-pullbacks-2026-12-30",
-   "updatedAt": "2026-12-30T14:14:12Z",
-   "createdAt": "2026-12-30T14:11:29Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21805,
-   "title": "sm(charge): generic SU(r_V) nonet HVP sum rules (qou-d0g7) & zero-fit QOU muon g-2 (a_\u03bc^{HVP,LO} = 713.62\u00d710\u207b\u00b9\u2070, +0.07\u03c3 WP2025 Lattice)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5233fefbf41a98f07aeab69edd9f39e64af7ce45",
-   "branch": "antigravity/hvp-spectral-weight-qou-d0g7-and-muon-g2-2026-12-30",
-   "updatedAt": "2026-12-30T14:13:43Z",
-   "createdAt": "2026-12-30T14:10:12Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21804,
-   "title": "mass: self-dual W\u2297W* Koszul shift-Laplacian & squared-mass bridge for qqbar mesons",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6041bfe7cf93bf78f828437f12780cec953dc19d",
-   "branch": "antigravity/koszul-self-dual-qqbar-mesons-2026-12-30",
-   "updatedAt": "2026-12-30T14:11:23Z",
-   "createdAt": "2026-12-30T14:09:03Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21800,
-   "title": "alpha(qou-afb4): disjoint-link cyclic Schatten crossing of t_phys (6.16x) & unconditional Gaussian tail (173,882x gain)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "59825fef625149d6aa6df3bb8c7420372a08a90d",
-   "branch": "antigravity/alpha-cyclic-wick-schatten-crossing-tphys-2026-12-30",
-   "updatedAt": "2026-12-30T14:07:20Z",
-   "createdAt": "2026-12-30T14:04:25Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21801,
-   "title": "scorecard(f-table): fix stale Retired labels on active F23/F24/F25/F28/F29 & wire F41-F49 into ACCURACY.md \u00a72e",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ef83be5e58fa9bb9491344376d4089f71c1cdcb4",
-   "branch": "antigravity/fix-stale-f23-f29-scorecard-template-2026-12-30",
-   "updatedAt": "2026-12-30T14:07:05Z",
-   "createdAt": "2026-12-30T14:06:00Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21798,
-   "title": "core(generic-pullback): Layer-1 coupled-Koszul & fundamental-strand QOU pullback foundations, 21-PR audit, & BSM knobs",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2cc22c3d0b3e2109326ef4a2e6aac373c8ea25f6",
-   "branch": "antigravity/w11-generic-qou-pullback-2026-12-30",
-   "updatedAt": "2026-12-30T14:03:06Z",
-   "createdAt": "2026-12-30T13:59:08Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21746,
    "title": "lean,alpha: photon-vertex \u03c3\u2080\u03c3\u2081\u207b\u00b9 cubic bar-odd -h\u00b2 extraction, qou-afb0 non-perturbative bridge, and 85-dps certified witness",
    "stage": "merge",
@@ -442,34 +356,6 @@
    "branch": "antigravity/muon-41-instanton-resurgence-2026-12-30",
    "updatedAt": "2026-12-30T14:01:11Z",
    "createdAt": "2026-12-30T13:05:17Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21796,
-   "title": "feat(beta,lean): pure U_q(sl_2) & coupled (V, W) exact-sequence axial quenching bridge for qou-d0g1 (F41)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3cb01773016fc8872b7ea031f5e82e9108ed7feb",
-   "branch": "antigravity/qou-d0g1-axial-koszul-exact-sequence-2026-12-30",
-   "updatedAt": "2026-12-30T14:01:02Z",
-   "createdAt": "2026-12-30T13:58:25Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21793,
-   "title": "sm(charge): generic SU(r_V)\u00d7SU(r_W) discrete q0-ladder VP (qou-d0g7 audit) & downstream EWPO closure (M_W, M_Z, hat_rho, Delta_r, Gamma_Z)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e26ce7f2fea5b7d461d8a54d8a2c10c0f9e54d74",
-   "branch": "antigravity/discrete-vp-qou-d0g7-and-ewpo-closure-2026-12-30",
-   "updatedAt": "2026-12-30T13:57:17Z",
-   "createdAt": "2026-12-30T13:54:34Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -3303,6 +3189,21 @@
     "qa": "",
     "build": "",
     "anyFail": false
+   }
+  },
+  {
+   "number": 20129,
+   "title": "Core KG backfill shards 4-6: 7 blocks (qou-whlc)",
+   "stage": "ready",
+   "labels": [],
+   "head": "fa73a041b0e94a32d120c4dac849c302bcdf78bf",
+   "branch": "claude/core-kg-backfill-s456-2026-12-26",
+   "updatedAt": "2026-12-26T21:11:53Z",
+   "createdAt": "2026-12-26T21:11:52Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
    }
   },
   {
