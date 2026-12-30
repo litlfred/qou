@@ -5105,6 +5105,7 @@ import QOU.MassTheory.MuonConditional.ReadoutRealQ
 import QOU.MassTheory.MuonConditional.TorsionChart
 import QOU.MassTheory.MuonConeBlochMass
 import QOU.MassTheory.MuonFigureEightAndYeClosureBridge
+import QOU.MassTheory.MuonFigureEightInstantonResurgenceBridge
 import QOU.MassTheory.MuonGapBorelPadeAndHVPSchemeBridge
 import QOU.MassTheory.MuonDressingDichotomy
 import QOU.MassTheory.MuonElectronUnit
