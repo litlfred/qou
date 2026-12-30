@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T13:14:44Z",
- "generatedBy": "preview-index.yml run 52757223369",
+ "generatedAt": "2026-12-30T13:31:00Z",
+ "generatedBy": "preview-index.yml run 52760063307",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,13 +110,127 @@
  },
  "prs": [
   {
+   "number": 21775,
+   "title": "qa(block-qa): qou-vstf Batch 4A cold re-review of 3 missing-field_hash + 15 stale proof-* fail blocks",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7e1b02e811d39a0d908cc3278e8a1365f50e0cb6",
+   "branch": "claude/vstf-batch4a-proof-qa-rereview-2026-12-30",
+   "updatedAt": "2026-12-30T13:30:21Z",
+   "createdAt": "2026-12-30T13:30:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
+   }
+  },
+  {
+   "number": 21774,
+   "title": "foundations(qou-0fgy,N73): adelic cyclotomic \u03a6\u2084/\u03a6\u2088 least-action refutation & N73 Higgs Reeb sign dichotomy",
+   "stage": "ready",
+   "labels": [],
+   "head": "d720b541b9ac5dd59b462b230b5a4c0b8c21cc20",
+   "branch": "antigravity/adelic-least-action-and-n73-reeb-sign-2026-12-30",
+   "updatedAt": "2026-12-30T13:29:59Z",
+   "createdAt": "2026-12-30T13:29:59Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21773,
+   "title": "bib(references): enrich 21 disjoint CSL-JSON records from cold citation audit samples 16\u201317 (qou-au9r, qou-augc, qou-auhc)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a02c0b226eef20b1d55f1831d82531f276452982",
+   "branch": "claude/bibliography-csl-hygiene-batch5-2026-12-30",
+   "updatedAt": "2026-12-30T13:29:42Z",
+   "createdAt": "2026-12-30T13:29:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 21766,
+   "title": "alpha(qou-afb4): all-orders A4* operator-norm convergence (||T(A)||<=5<delta_f), walk-norm no-go & heavy-strand closure",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9f427ddac3e448c07d3c8c8603682a59c63038a5",
+   "branch": "antigravity/alpha-qou-afb4-all-orders-operator-tail-2026-12-30",
+   "updatedAt": "2026-12-30T13:29:27Z",
+   "createdAt": "2026-12-30T13:16:24Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21770,
+   "title": "StandardModel: All-Six-Quark Unified Mass Bridge (m_u, m_d, m_d-m_u, m_t), Dirac Scalar-Axial-Tensor Sum Rule & 3-Flavor Neutrino r_nu / 0nu-beta-beta No-Cancellation",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6a346a8305ce87a119675647ac491e79458b7ec0",
+   "branch": "antigravity/w7-light-top-quarks-and-neutrino-mass-bridge",
+   "updatedAt": "2026-12-30T13:29:20Z",
+   "createdAt": "2026-12-30T13:26:04Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21769,
+   "title": "alpha(F36): two-copy Woronowicz Haar selection of q^-1/([9]_q [10]_q), Form-B doublet link & Form-C residual audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "d5d456e836c14854eaa5abc7d2c69944a68fa11b",
+   "branch": "antigravity/alpha-f36-two-copy-woronowicz-haar-2026-12-30",
+   "updatedAt": "2026-12-30T13:28:30Z",
+   "createdAt": "2026-12-30T13:25:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21754,
+   "title": "feat(beta): wire #18902/#18907/#18908 into ACCURACY.md Table 3.4a and close pure-QOU Cloudy-Bag n-p EM & 1u quenching",
+   "stage": "ready",
+   "labels": [],
+   "head": "b600a2f973878d44c408ce1c664feacaf358aad2",
+   "branch": "antigravity/beta-decay-accuracy-closer-2026-12-30",
+   "updatedAt": "2026-12-30T13:28:04Z",
+   "createdAt": "2026-12-30T12:51:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21746,
+   "title": "lean,alpha: photon-vertex \u03c3\u2080\u03c3\u2081\u207b\u00b9 cubic bar-odd -h\u00b2 extraction, qou-afb0 non-perturbative bridge, and 85-dps certified witness",
+   "stage": "ready",
+   "labels": [],
+   "head": "6915ce8113d7a54e66f6e0be7ae86f48d56d73d7",
+   "branch": "antigravity/alpha-photon-vertex-cubic-and-nonpert-bridge-2026-12-30",
+   "updatedAt": "2026-12-30T13:27:03Z",
+   "createdAt": "2026-12-30T12:30:36Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21765,
    "title": "Carrier bridges, part 3: ChebyshevSeq and the recursion copies added since 17 December",
-   "stage": "draft",
-   "labels": [],
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
    "head": "3909536e856d0f98b5a566b4663f1287d0fa20fa",
    "branch": "claude/vacuum-ring-carrier-bridges-recent-2026-12-30",
-   "updatedAt": "2026-12-30T13:13:36Z",
+   "updatedAt": "2026-12-30T13:26:44Z",
    "createdAt": "2026-12-30T13:13:35Z",
    "author": "litlfred",
    "thread": {
@@ -125,15 +239,27 @@
    }
   },
   {
+   "number": 21768,
+   "title": "lean,comp(mass): Dedekind S-duality collapse of muon screening, Koszul vs Jackson readout dichotomy, and tau/Koide seam bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "f0b27b7b9008604d06d9125fcd922134603ce12c",
+   "branch": "antigravity/muon-screening-and-tau-seam-2026-12-30",
+   "updatedAt": "2026-12-30T13:24:10Z",
+   "createdAt": "2026-12-30T13:21:16Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21501,
    "title": "More pages fully proved in Lean, with corrections (issues 21420\u201321478)",
    "stage": "ready",
-   "labels": [
-    "needs-repin"
-   ],
+   "labels": [],
    "head": "dead94eb323c2824f89d72fa8b9b020e23a73645",
    "branch": "claude/twenty-two-proved-pages-2026-12-29",
-   "updatedAt": "2026-12-30T13:12:21Z",
+   "updatedAt": "2026-12-30T13:22:30Z",
    "createdAt": "2026-12-29T08:32:25Z",
    "author": "litlfred",
    "thread": {
@@ -142,40 +268,44 @@
    }
   },
   {
-   "number": 21764,
-   "title": "StandardModel: Pure Hodge-Dual Two-Sector PMNS Closure (Zero C_5), SO(10) 54/45 Seesaw Discriminator & SU(6) Chiral Pion-Cloud Baryon Bridge",
-   "stage": "ready",
-   "labels": [],
-   "head": "1e734463d107cf8fc697d3018fac47a6d429eb95",
-   "branch": "antigravity/w7-pmns-seesaw-baryon-bridge",
-   "updatedAt": "2026-12-30T13:12:19Z",
-   "createdAt": "2026-12-30T13:12:19Z",
+   "number": 21767,
+   "title": "sm(charge): zero-fit QOU alpha_MSbar(M_Z) hadronic VP closure (128.505 -> 127.953, +0.26sigma) & 2-loop 3-stage Weinberg audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "08a1bb3f9a2e022168ee3918aa831c70794f6d96",
+   "branch": "antigravity/alpha-mz-hadronic-vp-and-weinberg-closure-2026-12-30",
+   "updatedAt": "2026-12-30T13:20:23Z",
+   "createdAt": "2026-12-30T13:17:11Z",
    "author": "litlfred",
    "thread": {}
   },
   {
    "number": 21757,
    "title": "alpha(qou-afb4): spin-1/2 dressed ceiling, exact A4* Clifford sign anatomy & dynamical -h^2 bridge",
-   "stage": "ready",
-   "labels": [],
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
    "head": "4a6a8525a3bbb8e85f6f85a3822b87ccbbacd019",
    "branch": "antigravity/alpha-spin-half-dressed-ceiling-qou-afb4-2026-12-30",
-   "updatedAt": "2026-12-30T13:11:43Z",
+   "updatedAt": "2026-12-30T13:16:51Z",
    "createdAt": "2026-12-30T13:03:39Z",
    "author": "litlfred",
    "thread": {}
   },
   {
-   "number": 21754,
-   "title": "feat(beta): wire #18902/#18907/#18908 into ACCURACY.md Table 3.4a and close pure-QOU Cloudy-Bag n-p EM & 1u quenching",
+   "number": 21764,
+   "title": "StandardModel: Pure Hodge-Dual Two-Sector PMNS Closure (Zero C_5), SO(10) 54/45 Seesaw Discriminator & SU(6) Chiral Pion-Cloud Baryon Bridge",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "b600a2f973878d44c408ce1c664feacaf358aad2",
-   "branch": "antigravity/beta-decay-accuracy-closer-2026-12-30",
-   "updatedAt": "2026-12-30T13:11:36Z",
-   "createdAt": "2026-12-30T12:51:37Z",
+   "head": "1e734463d107cf8fc697d3018fac47a6d429eb95",
+   "branch": "antigravity/w7-pmns-seesaw-baryon-bridge",
+   "updatedAt": "2026-12-30T13:15:19Z",
+   "createdAt": "2026-12-30T13:12:19Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -381,20 +511,6 @@
    "branch": "antigravity/charge-isospin-weinberg-arakelov-closure-2026-12-30",
    "updatedAt": "2026-12-30T12:39:04Z",
    "createdAt": "2026-12-30T12:32:45Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21746,
-   "title": "lean,alpha: photon-vertex \u03c3\u2080\u03c3\u2081\u207b\u00b9 cubic bar-odd -h\u00b2 extraction, qou-afb0 non-perturbative bridge, and 85-dps certified witness",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8e6b3d942bac6f769061fd5c9956ea96c1f57cc4",
-   "branch": "antigravity/alpha-photon-vertex-cubic-and-nonpert-bridge-2026-12-30",
-   "updatedAt": "2026-12-30T12:39:01Z",
-   "createdAt": "2026-12-30T12:30:36Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -887,40 +1003,6 @@
    }
   },
   {
-   "number": 21723,
-   "title": "lean,qa(le2r): extend prop:lr-coefficient-hecke Lean proof to include q = 1, 0-strand boundary cases, and both vanishing clauses",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "fc4b1a948eedc2059c75a57f1f40d8cce6e0d709",
-   "branch": "claude/le2r-hecke-lr-q1-and-vanishing-2026-12-30",
-   "updatedAt": "2026-12-30T11:30:34Z",
-   "createdAt": "2026-12-30T11:30:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 21721,
-   "title": "lean,qa(lk0b,rlct): bundle q-ilp-crystal-limit, promote 6 sidecar theorems to library, and repair speculative lean.refs",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "0d1eac0e1edc8854efb280e61099b35e2f77a3a4",
-   "branch": "claude/lk0b-rlct-repair-stale-lean-refs-2026-12-30",
-   "updatedAt": "2026-12-30T11:30:26Z",
-   "createdAt": "2026-12-30T11:30:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
    "number": 21719,
    "title": "lean,qa(ub5w,ub6z,6nsn): scope per-item hypotheses (non-vacuous over Z) and bundle 5 propositions",
    "stage": "merge",
@@ -948,23 +1030,6 @@
    "branch": "claude/ub3r-ub4p-bundle-omitted-conjuncts-2026-12-30",
    "updatedAt": "2026-12-30T11:27:53Z",
    "createdAt": "2026-12-30T11:27:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 21715,
-   "title": "lean,qa(stabilization): bundle omitted conjuncts, scope hypotheses, and wire 6 propositions (qou-ox30, qou-1u28, qou-i1li, qou-066y, qou-3zu1, qou-nqy2)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a3c1d6d4db36b313a2eb09fffe60e759b0594d78",
-   "branch": "claude/bundle-wave4-omitted-conjuncts-2026-12-30",
-   "updatedAt": "2026-12-30T11:27:47Z",
-   "createdAt": "2026-12-30T11:27:45Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
