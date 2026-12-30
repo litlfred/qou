@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T13:34:01Z",
- "generatedBy": "preview-index.yml run 52760573797",
+ "generatedAt": "2026-12-30T13:37:20Z",
+ "generatedBy": "preview-index.yml run 52760627678",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -112,24 +112,14 @@
   {
    "number": 21778,
    "title": "sm(charge): SO(10) Weinberg-Hall threshold sensitivity, simultaneous (sin\u00b2\u03b8_W, \u03b1_s) closure at \u03b1_MSbar\u207b\u00b9(M_Z)=127.9533, & Super-K proton-decay audit",
-   "stage": "ready",
-   "labels": [],
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
    "head": "d4c047d09188d4995b5c47b67bfeb9fcfe965e63",
    "branch": "antigravity/so10-heavy-threshold-and-weinberg-alphas-closure-2026-12-30",
-   "updatedAt": "2026-12-30T13:33:09Z",
+   "updatedAt": "2026-12-30T13:36:42Z",
    "createdAt": "2026-12-30T13:33:09Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21777,
-   "title": "feat(beta,lean): pure-QOU two-sector dm_np (cavity g_S + Cloudy-Bag EM), Stage-T2 1u Lean 4.35, Unimodular-Cup Ft/tau_n & qou-d0g1 discrete-N obstruction",
-   "stage": "ready",
-   "labels": [],
-   "head": "83f6f25a90379fbb22bd0a7b7b9f29e5c8e3ad50",
-   "branch": "antigravity/beta-two-sector-dmnp-and-1u-lean-2026-12-30",
-   "updatedAt": "2026-12-30T13:31:55Z",
-   "createdAt": "2026-12-30T13:31:55Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -142,8 +132,60 @@
    ],
    "head": "5dd903805ff4723cc78cd8761176be28043374f2",
    "branch": "antigravity/charge-isospin-weinberg-arakelov-closure-2026-12-30",
-   "updatedAt": "2026-12-30T13:31:34Z",
+   "updatedAt": "2026-12-30T13:35:09Z",
    "createdAt": "2026-12-30T12:32:45Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21746,
+   "title": "lean,alpha: photon-vertex \u03c3\u2080\u03c3\u2081\u207b\u00b9 cubic bar-odd -h\u00b2 extraction, qou-afb0 non-perturbative bridge, and 85-dps certified witness",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6915ce8113d7a54e66f6e0be7ae86f48d56d73d7",
+   "branch": "antigravity/alpha-photon-vertex-cubic-and-nonpert-bridge-2026-12-30",
+   "updatedAt": "2026-12-30T13:35:08Z",
+   "createdAt": "2026-12-30T12:30:36Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21774,
+   "title": "foundations(qou-0fgy,N73): adelic cyclotomic \u03a6\u2084/\u03a6\u2088 least-action refutation & N73 Higgs Reeb sign dichotomy",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "d720b541b9ac5dd59b462b230b5a4c0b8c21cc20",
+   "branch": "antigravity/adelic-least-action-and-n73-reeb-sign-2026-12-30",
+   "updatedAt": "2026-12-30T13:35:04Z",
+   "createdAt": "2026-12-30T13:29:59Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21779,
+   "title": "qa(qou-d0g8): conceptual 10-orbit reason-bearing proof of A4* L<=7 spin-1/2 loop positivity",
+   "stage": "ready",
+   "labels": [],
+   "head": "b7e618fc705cf28566ad8dfb998de6722e2ab181",
+   "branch": "antigravity/alpha-qou-d0g8-ten-orbit-reason-proof-2026-12-30",
+   "updatedAt": "2026-12-30T13:34:06Z",
+   "createdAt": "2026-12-30T13:34:06Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21777,
+   "title": "feat(beta,lean): pure-QOU two-sector dm_np (cavity g_S + Cloudy-Bag EM), Stage-T2 1u Lean 4.35, Unimodular-Cup Ft/tau_n & qou-d0g1 discrete-N obstruction",
+   "stage": "ready",
+   "labels": [],
+   "head": "83f6f25a90379fbb22bd0a7b7b9f29e5c8e3ad50",
+   "branch": "antigravity/beta-two-sector-dmnp-and-1u-lean-2026-12-30",
+   "updatedAt": "2026-12-30T13:31:55Z",
+   "createdAt": "2026-12-30T13:31:55Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -175,18 +217,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
    }
-  },
-  {
-   "number": 21774,
-   "title": "foundations(qou-0fgy,N73): adelic cyclotomic \u03a6\u2084/\u03a6\u2088 least-action refutation & N73 Higgs Reeb sign dichotomy",
-   "stage": "ready",
-   "labels": [],
-   "head": "d720b541b9ac5dd59b462b230b5a4c0b8c21cc20",
-   "branch": "antigravity/adelic-least-action-and-n73-reeb-sign-2026-12-30",
-   "updatedAt": "2026-12-30T13:29:59Z",
-   "createdAt": "2026-12-30T13:29:59Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21773,
@@ -256,18 +286,6 @@
    "branch": "antigravity/beta-decay-accuracy-closer-2026-12-30",
    "updatedAt": "2026-12-30T13:28:04Z",
    "createdAt": "2026-12-30T12:51:37Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21746,
-   "title": "lean,alpha: photon-vertex \u03c3\u2080\u03c3\u2081\u207b\u00b9 cubic bar-odd -h\u00b2 extraction, qou-afb0 non-perturbative bridge, and 85-dps certified witness",
-   "stage": "ready",
-   "labels": [],
-   "head": "6915ce8113d7a54e66f6e0be7ae86f48d56d73d7",
-   "branch": "antigravity/alpha-photon-vertex-cubic-and-nonpert-bridge-2026-12-30",
-   "updatedAt": "2026-12-30T13:27:03Z",
-   "createdAt": "2026-12-30T12:30:36Z",
    "author": "litlfred",
    "thread": {}
   },
