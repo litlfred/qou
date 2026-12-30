@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T15:34:40Z",
- "generatedBy": "preview-index.yml run 52781773677",
+ "generatedAt": "2026-12-30T15:37:34Z",
+ "generatedBy": "preview-index.yml run 52782186767",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,28 +110,26 @@
  },
  "prs": [
   {
-   "number": 21833,
-   "title": "Core(BBN/Lepto): Generic N_gen Primordial BBN (#21821/#21826), Seesaw Leptogenesis eta_B (#21770/#21764/#21830) & SU(7)_dark ADM Co-Genesis Pullback",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d22c790cf9f2b946d2e9bc392de85b02efa18d00",
-   "branch": "antigravity/w11-generic-bbn-leptogenesis-bridge-2026-12-30",
-   "updatedAt": "2026-12-30T15:34:09Z",
-   "createdAt": "2026-12-30T15:29:59Z",
+   "number": 21836,
+   "title": "feat(fluid,lean): A4*/FCC 4th-rank isotropy, standing-wave ensemble pullback & Chapman-Enskog NS viscosity bridge",
+   "stage": "ready",
+   "labels": [],
+   "head": "90bc9d3e8cf7800a8ed1e1d0b93798d0cae4fb1e",
+   "branch": "antigravity/w12-a4star-fluid-isotropy-ns-viscosity-2026-12-30",
+   "updatedAt": "2026-12-30T15:37:11Z",
+   "createdAt": "2026-12-30T15:37:11Z",
    "author": "litlfred",
    "thread": {}
   },
   {
-   "number": 21834,
-   "title": "mass: closed-EW Higgs/top partial widths & qou-d0g6 baryon octet/decuplet Koszul skein-loop bridge",
+   "number": 21835,
+   "title": "feat(molecular): coupled core-valence Koszul derivation of Row 2\u20135 hydride angles & H\u2082O L_vap cooperativity (Lean T2 + 100/85-dps witness)",
    "stage": "ready",
    "labels": [],
-   "head": "d23149cc8918eb0e04dc511f79f782f1a1a3d3f8",
-   "branch": "antigravity/higgs-top-widths-and-baryon-koszul-2026-12-30",
-   "updatedAt": "2026-12-30T15:31:43Z",
-   "createdAt": "2026-12-30T15:31:43Z",
+   "head": "4b38f1e49804205f294492483742f2de964f8459",
+   "branch": "antigravity/w7-core-valence-koszul-molecular-angles",
+   "updatedAt": "2026-12-30T15:36:09Z",
+   "createdAt": "2026-12-30T15:36:09Z",
    "author": "litlfred",
    "thread": {}
   },
