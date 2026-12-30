@@ -9,10 +9,10 @@ Follows `2026-12-29-fine-structure-spin-half-near-one-loop.md`, which compares e
 
         P(a) ≥ X(a) - C(m) √t
 
-   for every `t`, every `a`, every space box, the time length taken to infinity first. A static external charge `σ`, with potential `a = Gσ`, costs `(t/2) σ·Gσ (1 - tP(a))`, by second-order perturbation in the Coulomb energy. So the charge seen from far away is screened by at least the one-loop amount, up to that error: `t(1 - tP) ≤ t(1 - tX) + C t^{5/2}`.
+   for every `t`, every `a`, every cubic space box, with `C(m)` independent of its side, the time length taken to infinity first. A static external charge `σ`, with potential `a = Gσ`, costs `(t/2) σ·Gσ (1 - tP(a))`, by second-order perturbation in the Coulomb energy. So the charge seen from far away is screened by at least the one-loop amount, up to that error: `t(1 - tP) ≤ t(1 - tX) + C t^{5/2}`.
 3. **The other side, `P ≤ X + error`, stays open.** Section 4 says where it stalls.
 
-**Status.** By hand. Step 1 is tested in one space dimension, where there is no photon oscillator, and the stability of the sea in three dimensions at `λ = 0` (section 5). The floor itself is not tested in three dimensions. Nothing here is in Lean. The constants are not computed, so no number at `q₀` follows.
+**Status.** By hand. The script of section 5 tests step 1 in one space dimension, where there is no photon oscillator, and the stability of the sea in three dimensions at `λ = 0`; the readers' own tests go a little further (section 5). The floor itself is not tested in three dimensions. Nothing here is in Lean. The constants are not computed, so no number at `q₀` follows.
 
 **Change of setting.** Part 2 is not for the lattice in time used before, but for its limit of continuous time. The strand, the photon and `r = 1` in space are unchanged. Why it was needed: section 4.
 
@@ -22,7 +22,7 @@ Take `b = cos(k x_1) e_2`, `k = 2π/L`, in the box of side `L`, with the convent
 
 *Ceiling.* `P ≤ 1/t`. This is section 3d of the negative-mass note with axis 0 as time. Its proof uses the shift `A → A + b`, which respects the convention since `b` has mean zero, and the positive time step, which exists since the convention is local in time.
 
-*One loop.* At `m = 0`, `X ≥ c log L - c'`. By the symmetry of the axes let the field vary along time instead, `cos(k x_0) e_2`. Axis 2 is periodic, so `b` is not a potential on the time links and 3c of that note does not apply directly. Write `k̂² X(k) = Π(k)`, `k̂² = 2 - 2cos k`. By the pair sum of 3c, now with the current in place of the charge, `Π(k)` is a constant independent of `k` minus pair terms with denominators `w_i² + w_j² - 2 w_i w_j cos k`. So `Π(k) - Π(0)` is a sum of non-negative terms over pairs with space momentum `p`. `Π(0)` is the response to a constant field: a Riemann sum of the total derivative `∂² log D(p)/∂p_2²`, with `D ~ p²` at 0. It is `O(L^{-2})`, so `Π(0)/k̂²` stays bounded and goes into `c'`. For `1/L ≤ |p| ≤ 1` the energies are of order `|p|`, the current couples with strength of order one outside a cone of directions, and with the factor `k²` of the field strength taken out the term is of order `L^{-3} |p|^{-3}`. The sum over `p` is a logarithm. The known coefficient is `1/(6π²)`, and Z1 finds it.
+*One loop.* At `m = 0`, `X ≥ c log L - c'`. By the symmetry of the axes let the field vary along time instead, `cos(k x_0) e_2`. Axis 2 is periodic, so `b` is not a potential on the time links and 3c of that note does not apply directly. Write `k̂² X(k) = Π(k)`, `k̂² = 2 - 2cos k`. By the pair sum of 3c, now with the current in place of the charge, `Π(k)` is a constant independent of `k` minus pair terms with denominators `w_i² + w_j² - 2 w_i w_j cos k`. So `Π(k) - Π(0)` is a sum of non-negative terms over pairs with space momentum `p` (pairs with `w_i = w_j` enter only at `k = 0`, with the same sign). `Π(0)` is the response to a constant field: a Riemann sum of the total derivative `∂² log D(p)/∂p_2²`, with `D ~ p²` at 0. It is `O(L^{-2})`, so `Π(0)/k̂²` stays bounded and goes into `c'`. For `1/L ≤ |p| ≤ 1` the energies are of order `|p|`, the current couples with strength of order one outside a cone of directions, and with the factor `k²` of the field strength taken out the term is of order `L^{-3} |p|^{-3}`. The sum over `p` is a logarithm. The known coefficient is `1/(6π²)`, and Z1 finds it.
 
 So `X - P ≥ c log L - c' - 1/t`, unbounded in `L`. ∎
 
@@ -32,7 +32,7 @@ So `X - P ≥ c log L - c' - 1/t`, unbounded in `L`. ∎
 
 ## 3. The floor at a gap
 
-**Setting.** Space is the periodic box of side `L`, `D - 1 = 3`. With `E_l = -i ∂/∂A_l`,
+**Setting.** Space is the periodic box of side `L`, `D - 1 = 3`, fermions antiperiodic along each axis as before (the proof does not use this for cubic boxes). With `E_l = -i ∂/∂A_l`,
 
     H = (t/2) Σ_l E_l² + (1/2t) Σ_p F_p² + ψ†h(A)ψ,
     h(A) = γ_0 [ m + 3 - ½ Σ_i (T_i + T_i†) + ½ Σ_i γ_i (T_i - T_i†) ],
@@ -72,7 +72,9 @@ The kernels of `p` and of `e^{-s|h|}` decay exponentially because of the gap. So
 
 Write `Tr|h|` as an integral over `ω` of `log det(1 + h²/ω²)/2π` and use the stability argument of section 3 of that note for `ω² + h_λ²`, which has the gap. The hopping of `h_λ` has range `|z|`, but `|λ| e^{c|z|} ≤ c'` keeps the operator with exponential weights close to that of `h(0)`, so the minimiser `u_x` still decays exponentially. The bound and `Tr|h_λ|` agree at `A = 0`, so they have the same derivative there. It is a linear function of `A` invariant under translations, so it is a combination of the sums `Σ_l A_l` over the links of each direction, and these vanish because there are no constant modes. Then `(1/2t)F² - CF²` only lowers the photon frequencies by a factor `1 - O(t)`, which costs `C t V`.
 
-*No boundary error.* In step 5 an error `e^{-cL} V` would be divided by `√t`, so it must not occur here, and it does not. Do not cut `u_x`. Take the box centred at `x` and the gauge along coordinate paths inside it. A link inside the box is bounded by a sum of `|F_p|`, as before. A link that closes a loop round the torus carries the phase `θ` of that loop up to fluxes. The mean of `θ` over all parallel loops is `L` times the constant part of `A`, which is zero, so `θ` is itself a weighted sum of fluxes. Hence `|A_l| ≤ C L^n Σ|F_p|` there for some power `n`, and the weight `e^{-cL}` of `|u_x|²` absorbs it. The bound is `C Σ F_p²` in every box, `C` independent of `L`. The same remark bounds the phases of winding loops in the remainder of step 3.
+*No boundary error.* In step 5 an error `e^{-cL} V` would be divided by `√t`, so it must not occur here, and it does not. Do not cut `u_x`. Take the box centred at `x` and the gauge along coordinate paths inside it. A link inside the box is bounded by a sum of `|F_p|`, as before. A link that closes a loop round the torus carries the phase `θ` of that loop up to fluxes. The mean of `θ` over all parallel loops is `L` times the constant part of `A`, which is zero, so `θ` is itself a weighted sum of fluxes. Hence `|A_l| ≤ C L^n Σ|F_p|` there for some power `n`. Every term that contains such a link has weight at most `C e^{-cL}`: from the decay of `u_x`, and for a long hop of `λO_z` also from `|λ| ≤ c' e^{-c|z|}`. This absorbs the power of `L`. The bound is `C Σ F_p²` in every cubic box, `C` independent of `L`. For unequal sides the same argument needs a power of the longest side times `e^{-c · shortest side}` to stay bounded.
+
+In step 3 a loop that winds round the torus has length at least `L`, so its kernel carries a factor `e^{-cL}`. Its phase is at most `C L^n Σ|F_p|` over the whole box. The remainder there is then not local, but `⟨F_p²⟩ ≤ C t` holds at every place (step 5), so step 6 is unchanged.
 
 **Step 5, expectation values.** `E(λ) ≤ E(0) + λ ⟨O_z⟩`. With step 4 and `e(λ) ≥ e(0) + λ⟨O_z⟩_free - Cλ²V`, for `λ = ±√t e^{-c|z|}`,
 
@@ -103,7 +105,7 @@ Rules written before the run: `computations/probes/fine_structure_bound/zero-fie
 
 Z1 is for the infinite box, not for the finite boxes of section 2. Steps 5 and 6 are not tested in three dimensions.
 
-**Independent check.** A separate reader (another AI agent) rederived both results and found no fatal error. It found two gaps, now filled with its arguments: the logarithm in section 2, and the boundary error in step 4. It also corrected the statement on Z3 and several wordings. Its own code, not kept here, found: `X` at `m = 0` on antiperiodic boxes falls up to side 8 and then rises, from side 12 to 48 at 0.91 to 0.997 of the slope `1/(6π²)` in `log L`; the stability bound with `λ` = 0.1 and 0.25 in three dimensions, no violation; and `P ≥ O` with a **dynamical photon** on a 2 by 2 torus in two space dimensions, 12 runs, no violation, `X - P` proportional to `t`. The repairs have not been read by a further reader. No person has reviewed this.
+**Independent check.** A separate reader (another AI agent) rederived both results and found no fatal error. It found two gaps, now filled with its arguments: the logarithm in section 2, and the boundary error in step 4. It also corrected the statement on Z3 and several wordings. Its own code, not kept here, found: `X` at `m = 0` on antiperiodic boxes falls up to side 8 and then rises, from side 12 to 48 at 0.91 to 0.997 of the slope `1/(6π²)` in `log L`; the stability bound with `λ` = 0.1 and 0.25 in three dimensions, no violation; and the floor of step 1 with a **dynamical photon** on a 2 by 2 torus in two space dimensions, 12 runs, no violation, `X - P` proportional to `t`. A further reader (another AI agent) checked these two repairs, by hand and with its own code. It confirmed them for cubic boxes and asked for the restriction to equal sides. In long thin boxes with periodic fermions it found the ratio of step 4 growing with the length (0.5 and 2.2 on `2 × 2 × 8` and `2 × 2 × 16` at `m = -0.5`), so some restriction is needed there. No person has reviewed this.
 
 ## 6. Literature
 
