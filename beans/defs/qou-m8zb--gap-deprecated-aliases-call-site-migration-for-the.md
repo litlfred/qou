@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T19:50:56Z
-updated_at: 2026-12-27T15:10:00Z
+updated_at: 2026-12-30T03:05:00Z
 parent: qou-5vkl
 ---
 
@@ -77,3 +77,12 @@ On origin/main 801f7d798f the canonical module is `HeckeTemperleyLieb/YoungDiagr
 
 ## 2026-12-27 15:10Z owner card: "Deprecate names only"
 Owner chose to mark the old names @[deprecated] and leave call sites unchanged; verify with the library sweep on the fresh cache, then a Lean PR. Claimed by thread "Drain stability beans, slice 3 of 5".
+
+## 2026-12-30 Ready PR #21690 (Lean v4.35.0 @[deprecated] aliases) + #21664 rebase note
+- Session: `https://claude.ai/code/session_553e3ab2d4054519984f5c6e8f19df5d`
+- Authored Ready PR `#21690` (`1459e14594a64436d55d5df91e3aaea46fa92061`, `Closes #21689`, `merge:guard` `9/9 PASS`) on `claude/m8zb-deprecate-cellcontent-copies-2026-12-30` off `origin/main` (`6e5cfaac663`), attaching `Lean v4.35.0` `@[deprecated QOU.MathlibExt.YoungDiagramCells.{content,axialDistance} (since := "2026-12-30")]` attributes to all `20` remaining in-repo duplicate declarations (`17` cell-content + `3` `axialDistance`) across `17` `.lean` files (`0` call-site edits; `8` upstream `MathlibContrib`-migrated modules left untouched).
+- Verified on `Lean v4.35.0` (`-j 1`) across `76` library modules + `10` consumers + `14`-bridge co-import harness (`0` errors, `0 sorry`), `16/16` strangler ratchets clean, `lean-best-practices-lint.py --diff` (`critical=0, major=0`), and `KG-UPDATE: PASS`.
+- **Rebase note against open PR `#21664` (`claude/meqou-paper-folders-2026-12-29`, `5fc6a431d088`, 5-volume MEQOU paper split):** `14` of `#21690`'s `17` files live under `folio/quantum-observable-universe/lean/` and stay at identical paths in `#21664`. If `#21664` merges before `#21690`, only the `3` standalone content-block sidecar `.lean` files move via pure `git mv`:
+  1. `folio/quantum-observable-universe/mass-theory/jucys-murphy-central-elements-qou.lean` -> `folio/meqou-standard-model/mass-archimedean-realisation/jucys-murphy-central-elements-qou.lean`
+  2. `folio/quantum-observable-universe/mass-habiro-plancherel/y-lambda-recipe-from-partition.lean` -> `folio/meqou-standard-model/mass-habiro-plancherel/y-lambda-recipe-from-partition.lean`
+  3. `folio/quantum-observable-universe/mass-habiro-plancherel/y-lambda-closed-form-wenzl-bridge.lean` -> `folio/meqou-standard-model/mass-habiro-plancherel/y-lambda-closed-form-wenzl-bridge.lean`

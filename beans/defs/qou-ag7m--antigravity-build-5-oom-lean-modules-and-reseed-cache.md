@@ -8,7 +8,7 @@ priority: normal
 owner: Antigravity
 parent: qou-ahxm
 created_at: 2026-11-21T05:45:00Z
-updated_at: 2026-12-29T08:20:00Z
+updated_at: 2026-12-30T03:05:00Z
 ---
 
 Owner instruction (2026-11-21 04:42 Copenhagen): put things that fail because of a
@@ -128,3 +128,31 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 
 ## 2026-12-29 owner card: "Stop; hand reseed to cache lane"
 - This thread stops. The reseed is handed to the Lean cache lane: build current main (one heavy module at a time, or on a larger machine) and seed cat/folio-assistant-sci/lake-cache/qou-v4-24-0. Use the memory-heavy list above.
+
+## 2026-12-30 Lean v4.35.0 17-module compile & peak-RSS verification (origin/main @ 6e5cfaac663)
+- Session: `https://claude.ai/code/session_553e3ab2d4054519984f5c6e8f19df5d` (Antigravity macOS 24 GB RAM host, `Lean v4.35.0`, `-j 1`, `LEAN_NUM_THREADS=1`, `nice -n 15`, `/usr/bin/time -l`, isolated `/tmp/lean-ovl-ag7m` overlay with `< 400 MiB` temporary `.olean` cone cap, cleaned on exit).
+- Multi-part `Lean v4.35.0` overlay artifact support (`.olean`, `.olean.server`, `.olean.private`, `.ir`, `.ir.sig` + `mathlib-contrib-direct`) authored in Ready PR `#21692` (`fc6468e30cfb28e4a6bf5975435d0a192deace39`, `Closes #21691`).
+- Verdict: **`16 / 16` non-root modules (`5/5` original OOM targets + `11/11` non-root downstream targets) compiled `PASS` (`exit 0`, `0 sorry`, `0` source errors)** on `Lean v4.35.0`. Target `#17` (`QOU.lean` root aggregator) was deferred per the `400 MiB` temporary `.olean` cap (`27,430` local imports + `813` Batch-6 `MathlibContrib` modules).
+
+| # | Legacy `QOU.*` Name | Current `origin/main` Module (`File Path`) | `MathlibContrib` vs `QOU` | Exit | Wall Time | Peak RSS | Error / Notes |
+|---:|---|---|---|---:|---:|---:|---|
+| 1 | `QOU.BraidsAndKnots.YoungDiagramKernel` | `MathlibContrib.QuantumAlgebra.YoungDiagramKernel` + shim `HeckeTemperleyLieb.YoungDiagramKernel` (`HeckeTemperleyLieb/YoungDiagramKernel.lean`) | `MathlibContrib` + `QOU` shim | `0` | `89.58 s` (shim `10.62 s`) | `5,249.1 MiB` (`5.13 GiB`; shim `1,414.1 MiB`) | `PASS` (`0 sorry`) |
+| 2 | `QOU.Interactions.GramMatrixH3Symbolic` | `QOU.Confinement.GramMatrixH3Symbolic` (`QOU/Confinement/GramMatrixH3Symbolic.lean`, `898 L`) | `QOU` | `0` | `45.08 s` | `4,171.8 MiB` (`4.07 GiB`) | `PASS` (`0 sorry`; dep `HeckeH3GramNondegeneracy`: `22.64 s`, `5,131.9 MiB`) |
+| 3 | `QOU.Mathlib.SYTEnumerationN7` | `BraidKnotOctonion.SYTEnumerationN7` (`BraidKnotOctonion/SYTEnumerationN7.lean`, `42 L`) | `QOU` | `0` | `60.89 s` | `8,554.8 MiB` (`8.35 GiB`) | `PASS` (`0 sorry`; highest single-module RSS, exceeds `6 GB` web cgroup) |
+| 4 | `QOU.Knot.GeneratedGluingHigh` | `MathlibContrib.LowDimTopology.GeneratedGluingHigh` + shim `BraidKnotOctonion.GeneratedGluingHigh` (`BraidKnotOctonion/GeneratedGluingHigh.lean`) | `MathlibContrib` + `QOU` shim | `0` | `95.74 s` (shim `6.83 s`) | `6,697.5 MiB` (`6.54 GiB`; shim `2,157.1 MiB`) | `PASS` (`0 sorry`; exceeds `6 GB` web cgroup) |
+| 5 | `QOU.Machinery.HeckeH4Semisimple` | `HeckeTemperleyLieb.HeckeH4Semisimple` (`HeckeTemperleyLieb/HeckeH4Semisimple.lean`, `852 L`) | `QOU` | `0` | `37.43 s` (`1,353.3 s` 17-mod H4 cone) | `5,756.5 MiB` (`5.62 GiB`; cone peak `6,871.0 MiB` / `6.71 GiB`) | `PASS` (`0 sorry`; `394.8 MiB` H4 cone `.olean`s; peak on `HeckeH4WedderburnMulC`) |
+| 6 | `QOU.Archimedean.spectrahedral_phase_collapse` | `QOU.MassTheory.spectrahedral_phase_collapse` (`QOU/MassTheory/spectrahedral_phase_collapse.lean`) | `QOU` | `0` | `6.58 s` | `2,859.9 MiB` (`2.79 GiB`) | `PASS` (`0 sorry`) |
+| 7 | `QOU.BraidKnot.WedderburnUnconditional` | `BraidKnotOctonion.WedderburnUnconditional` (`BraidKnotOctonion/WedderburnUnconditional.lean`) | `QOU` | `0` | `4.97 s` | `2,943.4 MiB` (`2.87 GiB`) | `PASS` (`0 sorry`) |
+| 8 | `QOU.BraidsAndKnots.HookArmLeg` | `BraidKnotOctonion.HookArmLeg` (`BraidKnotOctonion/HookArmLeg.lean`) | `QOU` | `0` | `2.65 s` | `2,884.5 MiB` (`2.82 GiB`) | `PASS` (`0 sorry`) |
+| 9 | `QOU.BraidsAndKnots.PlancherelNormalisation` | `BraidKnotOctonion.PlancherelNormalisation` (`BraidKnotOctonion/PlancherelNormalisation.lean`) | `QOU` | `0` | `2.99 s` | `2,991.9 MiB` (`2.92 GiB`) | `PASS` (`0 sorry`) |
+| 10 | `QOU.BraidsAndKnots.SecondMomentKernelVanishes` | `BraidKnotOctonion.SecondMomentKernelVanishes` (`BraidKnotOctonion/SecondMomentKernelVanishes.lean`) | `QOU` | `0` | `2.94 s` | `3,002.1 MiB` (`2.93 GiB`) | `PASS` (`0 sorry`) |
+| 11 | `QOU.BraidsAndKnots.YoungDiagramKernelDimPos` | `BraidKnotOctonion.YoungDiagramKernelDimPos` (`BraidKnotOctonion/YoungDiagramKernelDimPos.lean`) | `QOU` | `0` | `2.92 s` | `2,864.2 MiB` (`2.80 GiB`) | `PASS` (`0 sorry`) |
+| 12 | `QOU.BraidsAndKnots.YoungDiagramKernelPincer` | `BraidKnotOctonion.YoungDiagramKernelPincer` (`BraidKnotOctonion/YoungDiagramKernelPincer.lean`) | `QOU` | `0` | `3.70 s` | `2,967.0 MiB` (`2.90 GiB`) | `PASS` (`0 sorry`) |
+| 13 | `QOU.BraidsAndKnots.YoungDiagramTailFirstInstance` | `BraidKnotOctonion.YoungDiagramTailFirstInstance` (`BraidKnotOctonion/YoungDiagramTailFirstInstance.lean`) | `QOU` | `0` | `2.53 s` | `2,894.9 MiB` (`2.83 GiB`) | `PASS` (`0 sorry`) |
+| 14 | `QOU.BraidsAndKnots.YoungDiagramTransposeBridge` | `HeckeTemperleyLieb.YoungDiagramTransposeBridge` (`HeckeTemperleyLieb/YoungDiagramTransposeBridge.lean`) | `QOU` | `0` | `1.96 s` | `1,503.0 MiB` (`1.47 GiB`) | `PASS` (`0 sorry`) |
+| 15 | `QOU.Interactions.GramQuotientDetD` | `QOU.Confinement.GramQuotientDetD` (`QOU/Confinement/GramQuotientDetD.lean`) | `QOU` | `0` | `5.87 s` | `3,167.1 MiB` (`3.09 GiB`) | `PASS` (`0 sorry`) |
+| 16 | `QOU.Knot.GeneratedCertifiedHigh` | `BraidKnotOctonion.GeneratedCertifiedHigh` (`BraidKnotOctonion/GeneratedCertifiedHigh.lean`) | `QOU` | `0` | `7.95 s` | `2,508.9 MiB` (`2.45 GiB`) | `PASS` (`0 sorry`) |
+| 17 | `QOU` | `QOU` (`QOU.lean`, `17,936 L` root aggregator) | `QOU` root | skipped | — | — | Stopped per `400 MiB` temporary `.olean` cap (`27,430` local imports [`24,108` non-shim, `~8–12 GB` `.olean`s] + `813` unbuilt Batch-6 `MathlibContrib` `.olean`s) |
+
+- **`HeckeTemperleyLieb.HeckeH4*` 17-module cone breakdown (`-j 1`):** `HeckeH4BlockMap211` (`428.55 s`, `6,185.6 MiB`), `HeckeH4BlockMap31` (`397.11 s`, `5,476.8 MiB`), `HeckeH4WedderburnCoord` (`235.82 s`, `3,446.0 MiB`), `HeckeH4WedderburnMulC` (`60.10 s`, **`6,871.0 MiB`**), `HeckeH4WedderburnMulB` (`46.96 s`, `5,567.5 MiB`), `HeckeH4AlgebraLaws` (`46.01 s`, `5,556.5 MiB`), `HeckeH4WedderburnMulA` (`43.96 s`, `5,490.3 MiB`), `HeckeH4Semisimple` (`37.43 s`, `5,756.5 MiB`), `HeckeH4BlockMap22` (`32.99 s`, `3,494.9 MiB`), `HeckeH4Characters` (`13.59 s`, `3,186.1 MiB`), `HeckeH4StabilizationRung` (`4.97 s`, `1,652.9 MiB`), `MatrixSemisimple` (`3.39 s`, `2,838.6 MiB`), `HeckeH4WedderburnInv` (`3.21 s`, `2,877.2 MiB`), `MatrixSemisimpleGeneral` (`2.90 s`, `2,862.8 MiB`), `HeckeH4Wedderburn` (`2.83 s`, `2,860.9 MiB`), `HeckeH4BlockRep` (`2.61 s`, `2,836.4 MiB`).
+- **Cache-lane note (`MathlibContrib` Batch-5 vs Batch-6 `.olean` delta):** `lake-manifest.json` (`8d623620a9d`, *"Lean split batch 6: 1,000 modules now live in MathlibContrib"*) pins `litlfred/mathlib4` (`MathlibContrib`) at `bee7336fc2d1cdc09b329999206db79f5d2eac62` (checked out in `.lake/packages/mathlib-contrib-src`), whereas `.lake/packages/mathlib-contrib-direct` was prebuilt at Batch-5 `b3d19a12c9f55e013fcfdb2c2fa46d59fdf55d4c` (`3,378` `.olean`s, missing `813` Batch-6 `.olean`s). All `5` Batch-6 modules in `qou-ag7m`'s dependency cone (`ShapeParameter`, `SYTEnumeration`, `SYTHookFormulaRows`, `SYTHookFormulaBetaProd`, `IdentityIPlancherelConditional`) compiled `exit 0` from `mathlib-contrib-src` on `Lean v4.35.0`. Reseeding `mathlib-contrib-direct` to `bee7336fc2d1` belongs to the cache lane per the `2026-12-29` owner card above.
