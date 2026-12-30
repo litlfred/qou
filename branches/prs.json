@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T15:37:34Z",
- "generatedBy": "preview-index.yml run 52782186767",
+ "generatedAt": "2026-12-30T15:41:43Z",
+ "generatedBy": "preview-index.yml run 52783020685",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -112,24 +112,26 @@
   {
    "number": 21836,
    "title": "feat(fluid,lean): A4*/FCC 4th-rank isotropy, standing-wave ensemble pullback & Chapman-Enskog NS viscosity bridge",
-   "stage": "ready",
-   "labels": [],
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
    "head": "90bc9d3e8cf7800a8ed1e1d0b93798d0cae4fb1e",
    "branch": "antigravity/w12-a4star-fluid-isotropy-ns-viscosity-2026-12-30",
-   "updatedAt": "2026-12-30T15:37:11Z",
+   "updatedAt": "2026-12-30T15:40:51Z",
    "createdAt": "2026-12-30T15:37:11Z",
    "author": "litlfred",
    "thread": {}
   },
   {
-   "number": 21835,
-   "title": "feat(molecular): coupled core-valence Koszul derivation of Row 2\u20135 hydride angles & H\u2082O L_vap cooperativity (Lean T2 + 100/85-dps witness)",
+   "number": 21837,
+   "title": "feat(qed-hadron): Complete Lamb shift & Rydberg suite, individual nucleon moments (mu_p, mu_n via J_z = S_z + L_z = 1/2), and discrete Regge HVP attack on qou-d0g7 (F47)",
    "stage": "ready",
    "labels": [],
-   "head": "4b38f1e49804205f294492483742f2de964f8459",
-   "branch": "antigravity/w7-core-valence-koszul-molecular-angles",
-   "updatedAt": "2026-12-30T15:36:09Z",
-   "createdAt": "2026-12-30T15:36:09Z",
+   "head": "cd5f5b6859e19343825b4199985a25413a8de7d9",
+   "branch": "antigravity/lamb-rydberg-nucleon-moments-and-discrete-hvp-f47-2026-12-30",
+   "updatedAt": "2026-12-30T15:40:38Z",
+   "createdAt": "2026-12-30T15:40:38Z",
    "author": "litlfred",
    "thread": {}
   },
