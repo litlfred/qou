@@ -1,7 +1,7 @@
 {
   "$schema": "folio-reference/v1",
   "id": "ariki2007finite",
-  "type": "article",
+  "type": "chapter",
   "title": "Finite dimensional Hecke algebras",
   "author": [
     {
@@ -12,10 +12,15 @@
   "issued": {
     "date-parts": [
       [
-        2007
+        2008
       ]
     ]
   },
   "number": "arXiv:0708.0446",
-  "URL": "https://arxiv.org/abs/0708.0446"
+  "URL": "https://arxiv.org/abs/0708.0446",
+  "container-title": "Trends in Representation Theory of Algebras and Related Topics",
+  "collection-title": "EMS Series of Congress Reports",
+  "publisher": "European Mathematical Society",
+  "page": "1-48",
+  "DOI": "10.4171/062-1/1"
 }
