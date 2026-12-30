@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T17:59:09Z",
- "generatedBy": "preview-index.yml run 52807779744",
+ "generatedAt": "2026-12-30T18:02:06Z",
+ "generatedBy": "preview-index.yml run 52807859710",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,48 @@
   }
  },
  "prs": [
+  {
+   "number": 21864,
+   "title": "feat(nuclear): Mission 3 \u2014 Pure Tier-1 N48 K_4 quartet pairing, U_q(sl_2) Wigner cusp, native HVH & 2pi-diffuseness, 1.61 MeV RMS & Z=2..118 dripline atlas",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ac86f2f61499d5c88cd2a5851a836d0d912ca1a1",
+   "branch": "antigravity/target5-n48-wigner-k4-dripline-2026-12-30",
+   "updatedAt": "2026-12-30T18:00:02Z",
+   "createdAt": "2026-12-30T17:59:59Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21863,
+   "title": "docs,lean(vol2,vol3): consolidate confinement levels & Vol 2/3 Koszul applications (#21842 blueprint)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6dddf0aab25ecc84a6518aa89c22b43557361254",
+   "branch": "antigravity/w7-vol23-koszul-consolidation-2026-12-30",
+   "updatedAt": "2026-12-30T17:59:30Z",
+   "createdAt": "2026-12-30T17:59:29Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21862,
+   "title": "feat(fluid,lean): Standing waves, solitons, Peregrine breathers & vortex Kelvin modes on isotropic A_4* (D4Q31) / D3Q19 aether (Q#68)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ab6117ba46a932011591e995d48be9ed4bd2a934",
+   "branch": "antigravity/w8-aether-fluid-solitons-2026-12-30",
+   "updatedAt": "2026-12-30T17:59:01Z",
+   "createdAt": "2026-12-30T17:59:00Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21861,
    "title": "sm(beta): Pure-vector pion beta decay (PIBETA), Solar pp fusion S_11(0) axial lift, and COHERENT CEvNS weak scattering",
