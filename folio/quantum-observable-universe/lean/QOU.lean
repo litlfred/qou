@@ -4623,6 +4623,7 @@ import QOU.GrobnerShirshov.StrongMultiplicativity
 import QOU.GrobnerShirshov.TensorPresentation
 import QOU.GrobnerShirshov.UqSu2PBWCorollary
 import QOU.GrobnerShirshov.GSConfinementKoszulUnification
+import QOU.GrobnerShirshov.Vol23KoszulApplicationCorollaries
 import QOU.GrothendieckChern
 import QOU.Information.AdjointTraceSpinOne
 import QOU.Information.IdealGasSiteCounting
