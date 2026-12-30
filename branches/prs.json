@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T19:18:42Z",
- "generatedBy": "preview-index.yml run 52821666971",
+ "generatedAt": "2026-12-30T19:21:35Z",
+ "generatedBy": "preview-index.yml run 52821796781",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,82 @@
   }
  },
  "prs": [
+  {
+   "number": 21949,
+   "title": "gravity: Kerr frame-dragging (GP-B/LAGEOS/LARES), exact ISCO radiative efficiency, and Penrose extraction ceiling",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ea1660c4932e14583f49bd6daba7e81e9db445e6",
+   "branch": "antigravity/w11-kerr-frame-dragging-isco-penrose-2026-12-30",
+   "updatedAt": "2026-12-30T19:19:06Z",
+   "createdAt": "2026-12-30T19:19:05Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21948,
+   "title": "bib(references): enrich 32 disjoint CSL-JSON records and fix chari1994guide wrong-book DOI URL (Batch 13, qou-au9r)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "abb455438c713935cbdb0d98046b2ff4e16467a1",
+   "branch": "claude/bibliography-csl-hygiene-batch13-2026-12-30",
+   "updatedAt": "2026-12-30T19:19:02Z",
+   "createdAt": "2026-12-30T19:18:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 21946,
+   "title": "feat(tau,hvp,lean): exclusive hadronic tau decays & exact CVC isospin-breaking HVP audit (Koszul m_rho)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e147f406b9a829aaa21da005ece5272f64133159",
+   "branch": "antigravity/w5-tau-exclusive-cvc-isospin-2026-12-30",
+   "updatedAt": "2026-12-30T19:18:59Z",
+   "createdAt": "2026-12-30T19:18:58Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21945,
+   "title": "feat(hqet): HQET spin-flavor 1/m_Q hyperfine invariant, Bjorken/Uraltsev sum rules, and exclusive vs. inclusive |V_cb|/|V_ub| audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "76c9e17b229f687a399ec725a807787aeee34ea8",
+   "branch": "antigravity/w6-hqet-spin-flavor-vcb-audit-2026-12-30",
+   "updatedAt": "2026-12-30T19:18:49Z",
+   "createdAt": "2026-12-30T19:18:47Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21944,
+   "title": "qa(qou-vstf): Batch 9 cold re-review of 30 disjoint stale trap-* block-qa stores",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "0be035f6c690675838a31a29d43b2772934f9a5d",
+   "branch": "claude/vstf-batch9-trap-rereview-2026-12-30",
+   "updatedAt": "2026-12-30T19:18:42Z",
+   "createdAt": "2026-12-30T19:18:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
+   }
+  },
   {
    "number": 21943,
    "title": "Weak Equivalence Principle (MICROSCOPE 2022), sub-mm Yukawa screening (E\u00f6t-Wash & Casimir), & local \u2207q(x) dilaton-coupling closure",
