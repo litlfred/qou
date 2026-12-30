@@ -57,6 +57,22 @@
         },
         "reviewed_tree": "afa7e86563f441743e9c2c48bd57a48b975267b7",
         "evidence": "Every item of the statement compared with the conjuncts of the single Lean theorem now named by lean.ref (bean qou-tnpg); compiled, axioms propext, Classical.choice, Quot.sound only."
+      },
+      {
+        "field_hash": {
+          "md": "79a9e3f1bb23",
+          "ts": "dd5f0a8532db",
+          "lean": "4447ad04483a",
+          "lean_statement": "5cfdfd1e68ab"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip verification (qou-ksa9): lem:degree-max-plus-homomorphism hypotheses (CommRing R, Nontrivial R, PositiveCone R C with C.zero_not_mem, C.add_mem, C.mul_mem, and positive-cone leading coefficients leadCoeff_mem P, leadCoeff_mem Q) and all 3 conclusions (natDegree_mul_of_cone, natDegree_add_of_lt, natDegree_add_of_eq_of_cone) match QOU.LeastAction.DegreeMaxPlus.degree_max_plus_homomorphism_cone (0 sorry) and degree-max-plus-homomorphism-proof.md step-for-step."
       }
     ]
   }
