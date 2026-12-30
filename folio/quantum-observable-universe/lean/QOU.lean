@@ -6664,6 +6664,7 @@ import QOU.StandardModel.MatterPairChannelClasses
 import QOU.StandardModel.MirrorInvariantNeutron
 import QOU.StandardModel.MiyazawaMagneticMecAndTwoStageBottomRG
 import QOU.StandardModel.MolienWeylSeriesKaonChannelAndDim6QOrder
+import QOU.StandardModel.MuonicHydrogenPositroniumAndWeakChargeBridge
 import QOU.StandardModel.MuCapAndRadiativeNeutronDecayBridge
 import QOU.StandardModel.MuTauReflectionRows
 import QOU.StandardModel.MuonLeptonRadiativeBridge
