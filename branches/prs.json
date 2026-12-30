@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T20:20:48Z",
- "generatedBy": "preview-index.yml run 52832239293",
+ "generatedAt": "2026-12-30T20:23:46Z",
+ "generatedBy": "preview-index.yml run 52832714485",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,37 @@
   }
  },
  "prs": [
+  {
+   "number": 21890,
+   "title": "mass: pure-glue QCD & SU(7)_dark glueballs, f_0(1500)/f_0(1710) mixing, & exotic multi-quark thresholds Koszul bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a242a895acf287589cded7ab35e0a1de4c580717",
+   "branch": "antigravity/w6-glueballs-and-exotic-hadrons-2026-12-30",
+   "updatedAt": "2026-12-30T20:23:14Z",
+   "createdAt": "2026-12-30T18:25:43Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22027,
+   "title": "bib(references): extract 4 inline fluid-dynamics JSONs and repair/enrich 32 CSL-JSON entries (Batch 16, qou-au9r 100%)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "8fb258cc2c829e33bcab57703a0c183c5539f655",
+   "branch": "claude/bibliography-csl-hygiene-batch16-2026-12-30",
+   "updatedAt": "2026-12-30T20:20:50Z",
+   "createdAt": "2026-12-30T20:20:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
   {
    "number": 22026,
    "title": "Black-hole superradiance Regge plane (Cygnus X-1, M33 X-7, GRS 1915+105, GW150914, Sgr A*, M87*) and axion-free Strong-CP falsification audit",
@@ -1669,34 +1700,6 @@
    "branch": "antigravity/w12-inflation-primordial-gw-pta-2026-12-30",
    "updatedAt": "2026-12-30T18:26:13Z",
    "createdAt": "2026-12-30T18:26:12Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21890,
-   "title": "mass: pure-glue QCD & SU(7)_dark glueballs, f_0(1500)/f_0(1710) mixing, & exotic multi-quark thresholds Koszul bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1066fa88cd95585c8103c665ddd7cde12f819400",
-   "branch": "antigravity/w6-glueballs-and-exotic-hadrons-2026-12-30",
-   "updatedAt": "2026-12-30T18:25:44Z",
-   "createdAt": "2026-12-30T18:25:43Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21889,
-   "title": "sm(clock): Th-229 nuclear clock (8.3557 eV JILA/PTB 2024) Coulomb amplification and optical-clock Reeb-clock drift ladder (Lean T2 + 105-dps witness)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "bfc7934f7a6d0ea30664d2c7060c08d06192bdcb",
-   "branch": "antigravity/w4-m12-th229-nuclear-clock-2026-12-30",
-   "updatedAt": "2026-12-30T18:25:36Z",
-   "createdAt": "2026-12-30T18:25:34Z",
    "author": "litlfred",
    "thread": {}
   },
