@@ -625,6 +625,21 @@
         "severity": "major",
         "evidence": "Closing sentence 'This is the same cardinality-robust, energy-pending split that governs the bond model.' restates the sentence immediately before it, which already says the cardinality is robust and the energy partition awaits w_perp.",
         "notes": "PROPOSED (not applied): delete the closing sentence, or replace it with a bare cross-reference to the bond model. Also the coined pair 'cardinality-robust, energy-pending' is the block's one non-speakable construction."
+      },
+      {
+        "field_hash": {
+          "md": "fe5209631890",
+          "ts": "217bf3470fc1"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch20",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: assembly-emission-ledger.md:11 still ends on 'This is the same cardinality-robust, energy-pending split that governs the bond model.', restating the immediately preceding clause word-for-word in substance."
       }
     ],
     "trap-performed-warmth": [
