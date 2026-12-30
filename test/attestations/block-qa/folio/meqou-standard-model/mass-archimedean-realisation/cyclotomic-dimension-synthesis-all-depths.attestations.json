@@ -973,6 +973,21 @@
         "severity": "major",
         "evidence": "The closing paragraph opens and closes on self-assessment rather than content: 'This structurally completes the cyclotomic framework at all depths.' ... 'The residual dimensions cleanly match Beilinson's predictions without relying on heuristic fits.' Neither adds anything the formula and the three mechanism sentences have not already said.",
         "notes": "Structural - not applied, because the fix is not just deletion. The 'completes ... at all depths' claim is also false as stated: the block's own proof gives the lower bound only conditional on Beilinson (n >= 3), unconditionally only at n = 2 via Bloch-Suslin. Proposed: drop the first and last sentences and add the conditionality to the statement, which currently reads 'bounds unconditionally' over an equality."
+      },
+      {
+        "field_hash": {
+          "md": "d3d5bdd12722",
+          "ts": "a2a708702cb8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review of cyclotomic-dimension-synthesis-all-depths.md: self-assessing 'structurally completes the cyclotomic framework at all depths' and 'cleanly match Beilinson's predictions' sentences removed.",
+        "notes": "qou-vstf Batch 13 cold re-review."
       }
     ],
     "trap-performed-warmth": [
@@ -1009,6 +1024,21 @@
         "severity": "minor",
         "evidence": "'structurally completes ... at all depths', 'cleanly match', 'without relying on heuristic fits' - three unqualified maximal claims in four sentences, the first contradicted by the block's own Beilinson-conditional proof.",
         "notes": "Same rewrite as above."
+      },
+      {
+        "field_hash": {
+          "md": "d3d5bdd12722",
+          "ts": "a2a708702cb8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review of cyclotomic-dimension-synthesis-all-depths.md: demoted to conjecture with explicit distinction between upper-bound counting, Borel's lattice rank, and open Q-linear independence.",
+        "notes": "qou-vstf Batch 13 cold re-review."
       }
     ],
     "trap-nonspeakable": [

@@ -27,5 +27,6 @@
   "URL": "https://doi.org/10.1016/j.physletb.2005.09.075",
   "_comment": [
     "arXiv:hep-ph/0508044. theta13 = theta12^e sin(theta23) from a 1-2 charged-lepton rotation."
-  ]
+  ],
+  "issue": "1-2"
 }

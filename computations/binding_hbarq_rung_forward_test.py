@@ -134,12 +134,12 @@ def main() -> int:
         # closed check: rho/hbar2 must equal M_need exactly
         assert mp.fabs(rho / hbar2 - M_need) < mp.mpf("1e-40")
         rows[k] = M_need
-        print(f"  {k:<5}{float(B):>10.3f}{float(vol):>11.4f}{float(M_need):>16.3f}{d['A']-1:>7}")
+        print(f"  {k:<5}{mp.nstr(B, 5):>10s}{mp.nstr(vol, 5):>11s}{mp.nstr(M_need, 5):>16s}{d['A']-1:>7}")
     # single alpha-alpha bond
     B_aa = mp.mpf(B_ALPHA_ALPHA); vol_aa = VOL_7_SQ_1_MPF
     M_aa = B_aa / (me * vol_aa)
     rows["a-a"] = M_aa
-    print(f"  {'α–α':<5}{float(B_aa):>10.3f}{float(vol_aa):>11.4f}{float(M_aa):>16.3f}{1:>7}")
+    print(f"  {'α–α':<5}{mp.nstr(B_aa, 5):>10s}{mp.nstr(vol_aa, 5):>11s}{mp.nstr(M_aa, 5):>16s}{1:>7}")
     print("  ⇒ ρ/ℏ_q² = M_need identically; ρ_αα≈ℏ_q² is just M(single α–α bond)≈1,")
     print("    NOT a universal law — multi-bond M_need = 2.0 (³H,³He), 7.6 (⁴He).")
 
@@ -211,7 +211,10 @@ def main() -> int:
                 "⁴He 7.56) while single α–α bond M_need ≈ 1 — so ρ_binding = M·ℏ_q², not a universal "
                 "ℏ_q² (corrects Lane 2). Non-circular survivor: mass multiplier m_p/(m_e·Vol) > 100 "
                 "(O(1/ℏ_q²)) vs binding O(1) — mass classical, binding O(ℏ_q²) quantum. No fit."))
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates M_need = B/(m_e*Vol) and hbar_q^2 at canonical proton pin q_parameter.Q_MP",
+    })
     print(f"\nWitness: {out.name}")
     return 0
 

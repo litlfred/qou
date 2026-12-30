@@ -5,16 +5,20 @@
   "title": "Reduced hadronic uncertainty in the determination of $V_{ud}$",
   "author": [
     {
-      "literal": "Seng"
+      "family": "Seng",
+      "given": "Chien-Yeah"
     },
     {
-      "literal": "Gorchtein"
+      "family": "Gorchtein",
+      "given": "Mikhail"
     },
     {
-      "literal": "Patel"
+      "family": "Patel",
+      "given": "Hiren H."
     },
     {
-      "literal": "Ramsey-Musolf"
+      "family": "Ramsey-Musolf",
+      "given": "Michael J."
     }
   ],
   "container-title": "Physical Review Letters",
@@ -27,5 +31,9 @@
   },
   "volume": "121",
   "page": "241804",
-  "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. arXiv:1807.10197. Title confirmed from a search result; journal fields from memory, unverified. Inner gamma-W box Delta_R^V."
+  "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. arXiv:1807.10197. Title confirmed from a search result; journal fields from memory, unverified. Inner gamma-W box Delta_R^V.",
+  "issue": "24",
+  "publisher": "American Physical Society",
+  "DOI": "10.1103/PhysRevLett.121.241804",
+  "URL": "https://doi.org/10.1103/PhysRevLett.121.241804"
 }
