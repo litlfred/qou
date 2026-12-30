@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T18:45:26Z",
- "generatedBy": "preview-index.yml run 52815847702",
+ "generatedAt": "2026-12-30T18:48:17Z",
+ "generatedBy": "preview-index.yml run 52816237632",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,65 @@
   }
  },
  "prs": [
+  {
+   "number": 21911,
+   "title": "bib(references): enrich 29 disjoint CSL-JSON metadata records from cold audit Samples 28-29 (qou-au9r)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a1e4b853e805a624a46582e7d87cfffcc1ae2aa5",
+   "branch": "claude/bibliography-csl-hygiene-batch11-2026-12-30",
+   "updatedAt": "2026-12-30T18:46:38Z",
+   "createdAt": "2026-12-30T18:46:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 21909,
+   "title": "gravity: BH ringdown QNMs (GW150914), Kerr shadows (EHT M87*/Sgr A*), and A4* horizon echo spectroscopy",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9b6f70c2bdced87f2ea5f92fd75b819f8e567cef",
+   "branch": "antigravity/w11-bh-qnm-shadow-echo-spectroscopy-2026-12-30",
+   "updatedAt": "2026-12-30T18:46:35Z",
+   "createdAt": "2026-12-30T18:46:34Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21863,
+   "title": "docs,lean(vol2,vol3): consolidate confinement levels & Vol 2/3 Koszul applications (#21842 blueprint)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6dddf0aab25ecc84a6518aa89c22b43557361254",
+   "branch": "antigravity/w7-vol23-koszul-consolidation-2026-12-30",
+   "updatedAt": "2026-12-30T18:46:15Z",
+   "createdAt": "2026-12-30T17:59:29Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21908,
+   "title": "feat(nuclear): zero-fit #21820 neutron star EOS, TOV structure, direct-URCA & GW170817 bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "184f8ebff3948c8d75821c10d685b071ff85f7af",
+   "branch": "antigravity/w8-neutron-star-eos-tov-2026-12-30",
+   "updatedAt": "2026-12-30T18:45:37Z",
+   "createdAt": "2026-12-30T18:45:36Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21907,
    "title": "nuclear: GDR E_GDR(A), TRK sum rule, Migdal-Droplet dipole polarizability (48Ca..208Pb), & prolate splitting (Lean T2 + 115/95-dps witness)",
@@ -514,20 +573,6 @@
    "thread": {}
   },
   {
-   "number": 21867,
-   "title": "sm(neutrino): Long-baseline oscillations (T2K, NOvA, Hyper-K, DUNE), reactor JUNO mass ordering, and Solar MSW upturn (Lean T2 + 105-dps witness)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "9f2f114a3d05f03fbe8518b329921552c18ff138",
-   "branch": "antigravity/w4-m10-neutrino-msw-dune-juno-2026-12-30",
-   "updatedAt": "2026-12-30T18:06:33Z",
-   "createdAt": "2026-12-30T18:06:32Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21866,
    "title": "feat(standard_model,lean): strong-CP real-q orientation lock, SM EDMs (d_n, d_e, d_199Hg) & complex-q CP-phase bounds",
    "stage": "merge",
@@ -538,20 +583,6 @@
    "branch": "antigravity/w12-strong-cp-edm-2026-12-30",
    "updatedAt": "2026-12-30T18:04:22Z",
    "createdAt": "2026-12-30T18:04:21Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21863,
-   "title": "docs,lean(vol2,vol3): consolidate confinement levels & Vol 2/3 Koszul applications (#21842 blueprint)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6dddf0aab25ecc84a6518aa89c22b43557361254",
-   "branch": "antigravity/w7-vol23-koszul-consolidation-2026-12-30",
-   "updatedAt": "2026-12-30T17:59:30Z",
-   "createdAt": "2026-12-30T17:59:29Z",
    "author": "litlfred",
    "thread": {}
   },
