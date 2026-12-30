@@ -558,6 +558,21 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "evidence": "Gap: lean.ref nuclear_groebner_reduction is a def (Prop), not a theorem. heckeCompleted_isGrobnerShirshovBasis and heckeCompleted_normalForm_unique back the narrative but only over R with real q>0, q!=1, not over Z[q,q^-1] as stated; generalising the GS library is needed.",
         "notes": "Gap: lean.ref nuclear_groebner_reduction is a def (Prop), not a theorem. heckeCompleted_isGrobnerShirshovBasis and heckeCompleted_normalForm_unique back the narrative but only over R with real q>0, q!=1, not over Z[q,q^-1] as stated; generalising the GS library is needed."
+      },
+      {
+        "field_hash": {
+          "md": "ff4d0ffe7abf",
+          "ts": "91f12f0044c5"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind proof (prf:nuclear-groebner-reduction, companion proof block for prop:nuclear-groebner-reduction); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ]
   }

@@ -264,6 +264,23 @@
         "reviewed_sha": "06a3439cc5ff0cdc91182a4199f03868f80ab9b8",
         "severity": "major",
         "evidence": "nuclear_knot_classification proves classifyByMassNumber A = borromean for A >= 4, a lookup unrelated to the md claim (a(N) = product of (1 - eps_i)). eps_i ('Frobenius norm deviation') is not defined; the A=3 row lists one pair where A=3 has three; the factor targets the empirical BW formula."
+      },
+      {
+        "field_hash": {
+          "md": "d9f7cddcfc5a",
+          "ts": "13ca9515d76e",
+          "lean": "45f4bd4a9849",
+          "lean_statement": "4b155e0e62a1"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind conjecture (conj:nuclear-word-classification, tracked by qou-mpjo); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-rater-strategy-clarity": [
