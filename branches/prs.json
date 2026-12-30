@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T20:10:23Z",
- "generatedBy": "preview-index.yml run 52830397717",
+ "generatedAt": "2026-12-30T20:20:48Z",
+ "generatedBy": "preview-index.yml run 52832239293",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,180 @@
   }
  },
  "prs": [
+  {
+   "number": 22026,
+   "title": "Black-hole superradiance Regge plane (Cygnus X-1, M33 X-7, GRS 1915+105, GW150914, Sgr A*, M87*) and axion-free Strong-CP falsification audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "eaa9774573e819b539afeb38ffcb375091a84998",
+   "branch": "antigravity/w12-bh-superradiance-regge-axion-free-2026-12-30",
+   "updatedAt": "2026-12-30T20:18:48Z",
+   "createdAt": "2026-12-30T20:18:46Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22025,
+   "title": "docs(folio): Wave-11 strictly disjoint Vol 1/2/3/4 integration (#22007-#22011 + cross-volume syntheses)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b5da5fe607cdb01cc4cfc57c81bb8c0edb09c7b2",
+   "branch": "antigravity/w7-vol14-wave11-bell-espresso-redshift-schmidt-planck-2026-12-30",
+   "updatedAt": "2026-12-30T20:16:57Z",
+   "createdAt": "2026-12-30T20:16:56Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22024,
+   "title": "gravity: Strong Equivalence Principle (LLR Nordtvedt), Mercury/J_2 separation, and secular Gdot/G",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "80df0501757a45f6b597f27aeb6d88c15f2bb132",
+   "branch": "antigravity/w11-sep-nordtvedt-gdot-mercury-2026-12-30",
+   "updatedAt": "2026-12-30T20:16:06Z",
+   "createdAt": "2026-12-30T20:16:05Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22023,
+   "title": "StandardModel: Neutral charm mixing (exact GIM), direct charm CP violation (\u0394A_CP), & unitarity-triangle angle \u03b3 closure",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c4b2b1dcbd43c3d3bf9e7b5d905d46df36db2375",
+   "branch": "antigravity/w5-charm-mixing-directcp-gamma-2026-12-30",
+   "updatedAt": "2026-12-30T20:15:36Z",
+   "createdAt": "2026-12-30T20:15:35Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22021,
+   "title": "feat(standard_model): Cosmic Neutrino Background (C\u03bdB), Exact e+e- Reheating (4/11), N_eff = 3.044, SU(7)_dark Ceiling & PTOLEMY Kinematics Bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "42d0e322f7ff509d4c370a6141f325127258dca6",
+   "branch": "antigravity/w4-m22-cnb-neff-reheating-2026-12-30",
+   "updatedAt": "2026-12-30T20:15:21Z",
+   "createdAt": "2026-12-30T20:15:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22020,
+   "title": "feat(nuclear): white-dwarf Chandrasekhar mass limit, exact gamma=4/3 virial instability, Fe-56 core collapse, & HST Sirius B / 40 Eri B / Procyon B benchmarks",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "bf8e15a82867ce6e2fec7665c0f5899c787f789c",
+   "branch": "antigravity/w8-white-dwarf-chandrasekhar-2026-12-30",
+   "updatedAt": "2026-12-30T20:15:00Z",
+   "createdAt": "2026-12-30T20:14:59Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22019,
+   "title": "feat(nuclear,lean,docs): Nuclear rotational bands (R_4/2 triad), superfluid moment of inertia bracket & B(E2)/Grodzins product rule",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1b3e051bd1049ad4162395499c53886ee3332a33",
+   "branch": "antigravity/w9-nuclear-rotational-superfluid-grodzins-2026-12-30",
+   "updatedAt": "2026-12-30T20:14:54Z",
+   "createdAt": "2026-12-30T20:14:53Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22018,
+   "title": "feat(qcd): Stage-T2 quarkonium Van Royen-Weisskopf widths, wf-free hyperfine & Mackenzie-Lepage bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "8d426633589fbef0332ce055e25e24125393f0ad",
+   "branch": "antigravity/w6-quarkonium-leptonic-hyperfine-2026-12-30",
+   "updatedAt": "2026-12-30T20:14:14Z",
+   "createdAt": "2026-12-30T20:14:12Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22017,
+   "title": "fix(computations): Wave 17 q0Anchor stamp + float64 cleanup across 19 probes",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "edc0c9a2f2790e86d640825a1c26c21bc6019fe3",
+   "branch": "claude/stabilize-witness-assertions-q0-wave17-2026-12-30",
+   "updatedAt": "2026-12-30T20:12:31Z",
+   "createdAt": "2026-12-30T20:12:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
+   }
+  },
+  {
+   "number": 22016,
+   "title": "qa(attestations): cold re-review 30 disjoint stale trap-* stores (qou-vstf Batch 13)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4cf6c64f02edbcc79d88c8ba00a9ed108603908d",
+   "branch": "claude/vstf-batch13-trap-rereview-2026-12-30",
+   "updatedAt": "2026-12-30T20:11:51Z",
+   "createdAt": "2026-12-30T20:11:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
+   }
+  },
+  {
+   "number": 22015,
+   "title": "Empirical probes of QOU microscopic horizon wall (d_wall <= 141.4 xi_GP): GW echoes, ergoregion stability, EHT thermalization, & LISA/ET/CE tidal bounds",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c97fe5ee685e07f5b4ecdeffa0c9120523ae9a87",
+   "branch": "antigravity/w12-horizon-wall-echo-empirical-bounds-2026-12-30",
+   "updatedAt": "2026-12-30T20:11:04Z",
+   "createdAt": "2026-12-30T20:11:02Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22014,
+   "title": "feat(generic-qou-wave2): pure Stage-T2 [CommRing R] Weinberg angle, 1-loop unification, baryon hyper-stability & Witten SU(2) parity",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "147c5819ac604e5eb7848f2a234bd20e042ca84a",
+   "branch": "antigravity/w10-generic-qou-weinberg-stability-2026-12-30",
+   "updatedAt": "2026-12-30T20:10:30Z",
+   "createdAt": "2026-12-30T20:10:28Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22012,
    "title": "docs(folio): Wave-10 strictly disjoint Vol 1/3/4 integration (#21991, #21993, #21995, #21996, #21997, #21998, #21999, #22000, #22002)",
@@ -1523,20 +1697,6 @@
    "branch": "antigravity/w4-m12-th229-nuclear-clock-2026-12-30",
    "updatedAt": "2026-12-30T18:25:36Z",
    "createdAt": "2026-12-30T18:25:34Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21888,
-   "title": "feat(nuclear,lean): Zero-fit nuclear fission barriers (0.81 MeV RIPL-3), #21820 Bohr-Wheeler fissility (47.98), double-humped isomers & Hill-Wheeler SF half-lives",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7b2836e62c65da025b217704784804577b8f5f97",
-   "branch": "antigravity/w8-nuclear-fission-barriers-sf-2026-12-30",
-   "updatedAt": "2026-12-30T18:24:00Z",
-   "createdAt": "2026-12-30T18:23:58Z",
    "author": "litlfred",
    "thread": {}
   },
