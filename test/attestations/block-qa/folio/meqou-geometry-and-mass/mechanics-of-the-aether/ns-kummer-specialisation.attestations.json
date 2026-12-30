@@ -179,6 +179,22 @@
         "severity": "major",
         "evidence": "ns_kummer_specialisation.lean:47 class field 'kappa_iff_dvd : ∀ n, 1 ≤ n → (kappa_vanishes n ↔ (n:ℤ) ∣ chi_A)' assumes item 3, the cohomological content (Kummer sequence, partial_n[xi] = kappa_0 mod n, H^2(S,mu_n) ≅ Z/n); kappa_vanishes is an abstract Prop. Item 1 is its contrapositive, item 3 restates it, item 2 is proved as 'unbounded' only (no primes). The .md's Kummer/Poincare-Hopf argument is not formalised; hypothesis assumes the conclusion of (iii).",
         "notes": "Narrow .md Lean claim to the arithmetic (divisor set of nonzero chi is finite, non-divisors unbounded), or define kappa_vanishes as ((n:ℤ) ∣ chi) via a modelled H^2(S,mu_n) ≅ ZMod n."
+      },
+      {
+        "field_hash": {
+          "md": "e02eb9060fbc",
+          "ts": "8f98da95ab36",
+          "lean": "cdbd02eceb9e"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind conjecture (conj:ns-kummer-specialisation, renamed from prop:ns-kummer-specialisation); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-rater-strategy-clarity": [

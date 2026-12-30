@@ -82,6 +82,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "Ref `chi_block_antipode_pairing` exists in both the sibling and lean/QOU/BraidKnot/QBetaPerBlockChiClosedForms.lean:198; in both, `chi_block_3/21/111` are defined as the claimed closed forms, so the pairing and the q = 1 vanishing are identities between the stated rational functions (claimed value taken as definition). Δ_{T_β} is never constructed from Hoefsmit matrices, here or in the statement. The library copy's `chi_block_21` docstring says twice \"this is the GROUPED-frame form\" above a body that is the borromean form. Proof: proves only the pairing and the vanishing. The closed forms, which are the main claim, are not derived. Checked by hand: P(1) = −1; q⁶χ_bor = −Pχ_grp; the O(w) coefficients −2, −1, −2. Extension 4 builds z(q) = √q/(1+q) (convention C) and says the canonical weights \"require √q\". Under D they are rational: y_(3) = (q⁴+1)/(q²+1)², y_(2,1) = q²/(q²+1)², y_(1³) = 0 (sympy solve; Lean `canonicalInstance` already exists)"
+      },
+      {
+        "field_hash": {
+          "md": "9ce09233f7a8",
+          "ts": "01e0ccbb090a",
+          "lean": "a202463fd206",
+          "lean_statement": "68018a806821"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind conjecture (conj:qbeta-per-block-chi-closed-forms); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-statement-integrity": [
