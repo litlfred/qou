@@ -70,12 +70,14 @@ section WalkGramMultiplicativity
 
 variable {R A : Type*} [CommRing R] [Ring A] [StarRing A] [Algebra R A]
 
+omit [StarRing A] in
 private theorem anticomm_swap_local (g h : A) (c : R)
     (hac : g * h + h * g = (2 * c) • (1 : A)) :
     h * g = (2 * c) • (1 : A) - g * h := by
   rw [← hac]
   abel
 
+omit [StarRing A] in
 private theorem clifford_reflection_local (g h : A) (c : R) (hg : g * g = 1)
     (hac : g * h + h * g = (2 * c) • (1 : A)) :
     g * h * g = (2 * c) • g - h := by
@@ -85,6 +87,7 @@ private theorem clifford_reflection_local (g h : A) (c : R) (hg : g * g = 1)
     _ = (2 * c) • g - h := by
           rw [mul_sub, mul_smul_comm, mul_one, ← mul_assoc, hg, one_mul]
 
+omit [StarRing A] in
 private theorem cleared_corner_sandwich_local (g h : A) (c : R) (hg : g * g = 1)
     (hac : g * h + h * g = (2 * c) • (1 : A)) :
     (1 + g) * (1 + h) * (1 + g) = (2 + 2 * c) • (1 + g) := by
@@ -96,6 +99,7 @@ private theorem cleared_corner_sandwich_local (g h : A) (c : R) (hg : g * g = 1)
   simp only [add_smul, smul_add, two_smul]
   abel
 
+omit [StarRing A] in
 private theorem cleared_proj_sq_local (g : A) (hg : g * g = 1) :
     (1 + g) * (1 + g) = (2 : R) • (1 + g) := by
   simp only [mul_add, add_mul, one_mul, mul_one, hg, two_smul]
@@ -184,6 +188,7 @@ private theorem walkHead_valid (g0 : A) (steps : List (A × R)) (h : IsCliffordW
       rcases hd with ⟨g, c⟩
       exact ⟨h.1, h.2.1⟩
 
+omit [CommRing R] [StarRing A] [Algebra R A] in
 private theorem clearedWalkProd_factor_head (g0 : A) (steps : List (A × R)) :
     ∃ X : A, clearedWalkProd g0 steps = (1 + walkHead g0 steps) * X := by
   cases steps with
@@ -310,7 +315,7 @@ theorem cleared_axis_hop_unitary (g u : A)
             rw [hpp, hpm, hmp, hmm]; simp only [mul_zero, zero_mul, add_zero]
       _ = (star u * u + star u * g * u + star u * g * u + star u * u)
           + (u * star u - u * g * star u - u * g * star u + u * star u) := by
-            simp only [mul_add, add_mul, mul_sub, sub_mul, mul_one, one_mul]; abel
+            simp only [mul_add, add_mul, mul_sub, sub_mul, mul_one]
       _ = (1 + g + g + 1) + (1 - g - g + 1) := by rw [hu1, hu2, hsug, hugsu]
       _ = 1 + 1 + 1 + 1 := by abel
       _ = 4 := h4
@@ -328,7 +333,7 @@ theorem cleared_axis_hop_unitary (g u : A)
               simp only [sub_mul, mul_sub, one_mul, mul_one, mul_assoc]
               rw [← mul_assoc g (star u) (star u), hgsu, mul_assoc (star u) g (star u), hgsu]
             rw [hu2, hu1, mul_one, h1, h2]
-            simp only [mul_assoc]
+            simp only [mul_assoc, mul_one]
       _ = (1 + g + g + 1) + (1 - g - g + 1) := by
             rw [hpp, hpm, hmp, hmm]; simp only [mul_zero, add_zero]
       _ = 1 + 1 + 1 + 1 := by abel
@@ -374,7 +379,7 @@ theorem cleared_axis_current_unitary (g u : A)
             rw [hpp, hpm, hmp, hmm]; simp only [mul_zero, zero_mul, sub_zero]
       _ = (star u * u + star u * g * u + star u * g * u + star u * u)
           + (u * star u - u * g * star u - u * g * star u + u * star u) := by
-            simp only [mul_add, add_mul, mul_sub, sub_mul, mul_one, one_mul]; abel
+            simp only [mul_add, add_mul, mul_sub, sub_mul, mul_one]
       _ = (1 + g + g + 1) + (1 - g - g + 1) := by rw [hu1, hu2, hsug, hugsu]
       _ = 1 + 1 + 1 + 1 := by abel
       _ = 4 := h4
@@ -392,7 +397,7 @@ theorem cleared_axis_current_unitary (g u : A)
               simp only [sub_mul, mul_sub, one_mul, mul_one, mul_assoc]
               rw [← mul_assoc g (star u) (star u), hgsu, mul_assoc (star u) g (star u), hgsu]
             rw [hu2, hu1, mul_one, h1, h2]
-            simp only [mul_assoc]
+            simp only [mul_assoc, mul_one]
       _ = (1 + g + g + 1) + (1 - g - g + 1) := by
             rw [hpp, hpm, hmp, hmm]; simp only [mul_zero, sub_zero]
       _ = 1 + 1 + 1 + 1 := by abel
@@ -414,6 +419,7 @@ theorem hop_operator_norm_and_gap_pos (n0 n1 n2 n3 n4 Tnorm δf : R)
     Tnorm ≤ 5 ∧ 0 < δf - 5 ∧ Tnorm < δf := by
   exact ⟨by linarith, by linarith, by linarith⟩
 
+omit [LinearOrder R] [IsStrictOrderedRing R] in
 /-- Exact finite-partial-sum geometric tail identity over any commutative ring. -/
 theorem geometric_tail_identity (r : R) (N M : ℕ) :
     (1 - r) * (∑ k ∈ Finset.range M, r ^ (N + k)) = r ^ N - r ^ (N + M) := by
@@ -435,6 +441,7 @@ theorem geometric_tail_upper_bound (r : R) (hr0 : 0 ≤ r) (N M : ℕ) :
   have hnonneg : 0 ≤ r ^ (N + M) := pow_nonneg hr0 (N + M)
   linarith
 
+omit [LinearOrder R] [IsStrictOrderedRing R] in
 /-- Exact finite-partial-sum weighted geometric tail identity (for the second-derivative
 polarization series `∑_{L ≥ N} L r^L`). -/
 theorem weighted_geometric_tail_identity (r : R) (N M : ℕ) :
