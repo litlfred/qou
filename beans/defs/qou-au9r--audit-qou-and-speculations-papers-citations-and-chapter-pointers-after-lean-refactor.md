@@ -9,7 +9,7 @@ tags:
     - lean-hierarchy
     - citations
 created_at: 2026-12-28T04:30:00Z
-updated_at: 2026-12-30T02:02:00Z
+updated_at: 2026-12-30T02:44:00Z
 parent: qou-tcvs
 # unblocked 2026-12-29 (core #1028, sci #386, qou #21091 merged)
 ---
@@ -85,3 +85,18 @@ Ran all five repository bibliography/citation gates read-only on `origin/main` @
   - **Category A (`18` keys, `750` sites = `82.4%`):** Already in `folio/references/` under canonical keys (`0406276v1` [`681`] -> `deturck-gluck2008`, `arxiv-math-0408078v2` [`29`] -> `hadji-morton-2009`, `arxiv-math-0102098v1` [`9`] -> `morton-2001-skein-murphy`, `reyes-carocca-2022` [`9`] -> `reyescarocca2022`, `arxiv-math-0305113v3` [`7`] -> `taylor-woodward2005`, `feng-rowell-ming2022` [`2`] -> `feng-rowell-ming2022-braided-su-n-k`, `sumino2009` [`2`] -> `sumino2009family`, plus `11` 1-site keys).
   - **Category C (`1` key, `10` sites = `1.1%`):** Promoted internal block label `conj:pentagon-uv-commutation` [`10`] -> `prop:pentagon-uv-commutation`.
   - **Category B (`125` keys, `150` sites = `16.5%`):** Genuinely missing `folio/references/<key>.json` entries (with all `-- Ref:` bibliographic metadata extracted and `13` false-friend near-collision guards documented).
+
+## 2026-12-30 02:44Z — Sample 4 (`[300:420]`, 120 `\cite` occurrences) + Ready PR `#21697` Draining `760 / 910` Dangling `.lean` Keys
+
+### Item 1 — Sample 4 (`[300:420]`, `120` `\cite` uses across `112` distinct keys) Cold Round-Trip Verification
+- **Sampling slice:** `[300:420]` of the exact same `4,709`-element `sha256(f"{rel_path}:{occ_idx_in_file}:{cite_key}")` array (`115` QOU + `5` Speculations; cumulative cold-audited across Samples 1–4 = **`420 / 4,709` occurrences**; Sample 5 continues at `[420:540]`).
+- **Verdict breakdown (`120` uses):**
+  - **`118 / 120` (`98.3%`) `supported`** (including direct held-library primary-source verification on `gueritaud2006` `[301]`, `ram1991` `[307]`, `riera-rodriguez-1992` `[319]`, `habiro2000` §6 $t(e_n) = (-1)^n A^{n(n+2)} e_n$ `[336]`, `yekutieli2015` `[348]`, `murakami2006` `[351]`, `takata2004` Thm 2.2 & §4 `[358]`, `bettin-drappeau2019` `[361]`, `habiro2008` `[368]`, `yekutieli2009` `[369]`, `faddeev-kashaev-volkov2000` §6.1 eq. 20 & §6.5 `[379]`, `dimofte-gaiotto-gukov2013` `[383]`, `arxiv-hep-th-0306165v1` §5.2 eqs. 5.12–5.13 `[384]`, `garoufalidis-kashaev2015` `[385]`, `faddeev_kashaev1994` `[391]`, `baseilhac-benedetti-fibred` `[392]`, `mathas1999` `[406]`, `neumann-reid` §3.2 Prop. 3.4 `[411]`, `murakami-murakami-okamoto-takata-yokota2002` `[412]`).
+  - **`1 / 120` (`0.8%`) `misattributed`:**
+    1. `[317]` `introduction/accuracy-dashboard.md:34` (`\cite{pauling1931}`) — Experimental Reference column attributes modern SI gas-phase bond dissociation energies $D_{298}^\circ(\mathrm{C{-}C}/\mathrm{C{=}C}/\mathrm{C{\equiv}C}) = 377 / 728 / 965\;\mathrm{kJ/mol}$ and homologous $n$-alkane increment $\Delta_f H^\circ(\mathrm{CH_2}) = -20.6 \pm 0.3\;\mathrm{kJ/mol}$ (`NIST_GAS_PHASE_COMPARATORS` in `computations/chemistry/organic_toolbox_95dps.py`) to Pauling's 1931 JACS hybridisation paper (plus companion missing thermochemistry citation on `observations/organic-gb-confinement-toolbox-comparison.md` at `[376]`).
+  - **`1 / 120` (`0.8%`) `narrow / attribution-and-dimension-vacuity`:**
+    2. `[350]` `quantum-observable-universes/levi-generalisation.md:2` (`\cite{kohn-rossi1965, dragomir-tomassini2006}`) — cites `kohn-rossi1965` (boundary $bM$ of a complex $(n+1)$-manifold) for abstract compact CR $(2n+1)$-manifold tangential cohomology finite-dimensionality in $0 < j < n$ (Kohn 1965 Minneapolis / `dragomir-tomassini2006` Ch. 5, $n \ge 2$) and states $0 < j < n$ as required by *"The QOU framework"*, whereas every explicit CR model of `ex:c-quantum-observable-universe` in the paper has $2n + 1 = 3$ ($n = 1$), where $0 < j < 1$ is empty (companion to `qou-au3c` Item 1).
+  - **Defect bean filed:** **`qou-au4c`** (including `folio/references/takata2004.json` missing `issued` / ALL-CAPS normalization; plus companion `brings-surface/fourier-mukai-and-orlov.md:3` appended to **`qou-au2c`** Item 1).
+
+### Dangling `.lean` Citation Drain (`qou-au3d` Category A + C)
+- Opened Ready Non-Math PR **[`litlfred/qou#21697`](https://github.com/litlfred/qou/pull/21697)** (`Closes #21693`, `ca31cae62b1ed25e433dd0b52961cd9573e1bd0b`, `9/9 PASS` on `merge-guard`) repointing all `760` Category A+C `-- Ref:` comments across `752` disjoint library `.lean` files (`check-citation-keys.py` unresolved **`910 -> 150`, `-83.5%`**; `0` code edits; `0` `#21664` overlap).

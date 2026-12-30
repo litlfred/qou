@@ -2,7 +2,7 @@
 # qou-au3d
 $schema: bean/1.0.0
 title: 'Drain all 910 dangling .lean -- Ref: [key] citation sites (144 distinct keys -> 0) via verified canonical repoints and missing references/*.json registrations'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -11,7 +11,7 @@ tags:
     - qa-drain
     - stabilization
 created_at: 2026-12-30T02:02:00Z
-updated_at: 2026-12-30T02:02:00Z
+updated_at: 2026-12-30T02:44:00Z
 parent: qou-5vkl
 ---
 
@@ -195,3 +195,12 @@ Done when:
 - Category A (`750` sites) and Category C (`10` sites) `.lean` `-- Ref:` comments are repointed (`0` Lean code/signature changes);
 - Category B (`150` sites / `125` keys; `124` if `deligne-milne1982` repoints to `deligne-milne-ogus-shih1982` Ch. II) entries are registered in `folio/references/<key>.json` + `folio/schema/references.ts` `ORDER` with verified metadata;
 - `python3 scripts/check-citation-keys.py --strict` exits **`0`** (`0` dangling citation keys across the entire corpus).
+
+
+## 2026-12-30 02:44Z — Category A (`750` sites) + Category C (`10` sites) Drained in Ready PR `#21697` (`910 -> 150`)
+
+- Opened **Ready Non-Math Comment-Provenance PR [`litlfred/qou#21697`](https://github.com/litlfred/qou/pull/21697)** (`Closes #21693`, branch `claude/au3d-repoint-dangling-lean-ref-comments-2026-12-30` @ `ca31cae62b1ed25e433dd0b52961cd9573e1bd0b`, **`9/9 PASS`** on `merge-guard.ts`):
+  - Repointed **100% of Category A (`18` keys, `750` sites)** and **100% of Category C (`1` key, `10` sites)** across `752` disjoint library `.lean` files under `folio/quantum-observable-universe/lean/` (`+760 / -760` pure `-- Ref:` comment lines; `0` Lean code/import/declaration edits; `0` `.md`/`.ts`/`references.ts` edits; `0` overlap with `#21664` or sibling worktrees).
+  - `python3 scripts/check-citation-keys.py`: corpus-wide unresolved sites reduced **`910 -> 150` (`-760` sites = `-83.5%`)**; resolved `references.ts` entries `21,501 -> 22,251`; resolved block labels `11 -> 21`.
+  - `strangler-ratchet-diff.py --fast --jobs 1 --base origin/main`: **16/16 ratchets clean**; `kg-update-check.sh --check`: **KG-UPDATE: PASS**.
+- **Remaining after `#21697` merges:** Only **Category B (`125` distinct keys across `150` sites)** below — registering missing `folio/references/<key>.json` files + `folio/schema/references.ts` `ORDER` slots (respecting the 11 near-collision guards) once `#21664` lands.
