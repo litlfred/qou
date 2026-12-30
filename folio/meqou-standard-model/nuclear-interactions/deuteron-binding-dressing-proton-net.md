@@ -18,7 +18,7 @@ $$
 
 Here $\chi_{(3)}(T_w) = q^{\ell(w)}$, $\chi_{(1,1,1)}(T_w) = (-q^{-1})^{\ell(w)}$, and $\chi_{(2,1)}$ takes the values $2, h, h, -1, -1, 0$ on $\gamma, \sigma_0, \sigma_1, L_+, L_-, \sigma_0\sigma_1\sigma_0$. The proton's trivial character is $\chi_{(3)}(p) = q\,(q - \tfrac h2)$.
 
-With the decay scale fixed by the [symbolic $Q$-value](../nuclear-interactions/neutron-qvalue-symbolic.md), $\mathfrak{Q}_\beta = |\mathrm{tr}_M(n - p)|\,E_0$, the statement reads
+With the decay scale fixed by the [symbolic $Q$-value](neutron-qvalue-symbolic.md), $\mathfrak{Q}_\beta = |\mathrm{tr}_M(n - p)|\,E_0$, the statement reads
 
 $$
 \mathfrak{Q}_\beta \;=\; \frac{h}{q}\;E_0\;y_{(3)}\,\chi_{(3)}(p),

@@ -20,7 +20,7 @@
     "papers/meqou-geometry-and-mass/blocks/def-gravitational-constant",
     "papers/meqou-standard-model/blocks/conj-lqg-entropy-qdim-partition-pole",
     "papers/meqou-foundations/blocks/rem-archimedean-realisations",
-    "papers/meqou-standard-model/blocks/prose-cr-structure-lorentzian-lift"
+    "papers/meqou-geometry-and-mass/blocks/prose-cr-structure-lorentzian-lift"
   ],
   "interprets": "papers/meqou-standard-model/blocks/conj-gravitational-coupling-fefferman",
   "cites": [

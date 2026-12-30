@@ -14,10 +14,10 @@ export default conjecture({
     "meqou-foundations:def:q-yang-mills-levi",
     "meqou-foundations:prop:einstein-equation-frame-variation",
     "meqou-geometry-and-mass:def:gravitational-constant",
-    "prose:cr-structure-lorentzian-lift",
+    "meqou-geometry-and-mass:prose:cr-structure-lorentzian-lift",
     "rem:gravitational-coupling-routes",
-    "prop:gravitational-coupling-scale",
-    "prop:scalar-curvature-coupling-no-source",
+    "meqou-geometry-and-mass:prop:gravitational-coupling-scale",
+    "meqou-geometry-and-mass:prop:scalar-curvature-coupling-no-source",
   ],
   cites: ["fefferman1976", "lee1986", "graham1987", "cap-gover2006"],
   authorNotes: [

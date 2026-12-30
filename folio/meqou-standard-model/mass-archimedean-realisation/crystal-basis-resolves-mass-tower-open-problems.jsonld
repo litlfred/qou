@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Crystal-basis correspondence (Brundan-Kleshchev + Type-B folding) reduces three mass-tower open problems to crystal-graph combinatorics",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-lusztig-canonical-basis-q-eq-1"
+    "papers/meqou-geometry-and-mass/blocks/prop-lusztig-canonical-basis-q-eq-1"
   ],
   "cites": [
     "references/brundankleshchev2009",

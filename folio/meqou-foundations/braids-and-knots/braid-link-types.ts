@@ -4,7 +4,7 @@ export default remark({
   label: "rem:braid-link-types",
   title:
     "Two-strand braid closure $\\widehat{\\sigma^2}$ as the Hopf link with classical Jones value $-2$",
-  interprets: "meqou-standard-model:rem:markov-closure-map-axiomatic",
+  interprets: "meqou-geometry-and-mass:rem:markov-closure-map-axiomatic",
   uses: [],
   cites: ["jones1985"],
   tags: [

@@ -20,7 +20,7 @@ export default remark({
     "meqou-geometry-and-mass:def:gravitational-constant",
     "conj:lqg-entropy-qdim-partition-pole",
     "meqou-foundations:rem:archimedean-realisations",
-    "prose:cr-structure-lorentzian-lift",
+    "meqou-geometry-and-mass:prose:cr-structure-lorentzian-lift",
   ],
   cites: [
     "lee1986",

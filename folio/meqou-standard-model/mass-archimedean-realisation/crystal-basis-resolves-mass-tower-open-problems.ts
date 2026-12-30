@@ -6,7 +6,7 @@ export default conjecture({
   title:
     "Crystal-basis correspondence (Brundan-Kleshchev + Type-B folding) reduces three mass-tower open problems to crystal-graph combinatorics",
   uses: [
-    "prop:lusztig-canonical-basis-q-eq-1",
+    "meqou-geometry-and-mass:prop:lusztig-canonical-basis-q-eq-1",
   ],
   cites: [
     "brundankleshchev2009",

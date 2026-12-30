@@ -1,3 +1,0 @@
-This section uses [*Mechanics of the Aether*](#meqou-geometry-and-mass:chap:mechanics-of-the-aether).
-
-The off-diagonal Hoefsmit coupling on $V_{(2,1)}$ satisfies $b(q)^2 = 1 - 1/[2]_q^2$, so it is unchanged by the bar involution $q \mapsto q^{-1}$. [The decomposition proposition](#prop:c5-involution-leibniz-decomposition) proves this and evaluates the combination $c_5^{\mathrm{dec}} = -b^2 - \tfrac12 = -\tfrac32 + 1/[2]_q^2$, at $q = 1$ and at the silver ratio among others. The polynomial bar involution itself is developed in [The classical limit](#meqou-geometry-and-mass:sec:aether-classical-limit). A table lists the bar-skew skein parameters.

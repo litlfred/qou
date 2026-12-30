@@ -21,8 +21,6 @@ export default chapter({
       blocks: [
         "stochastic-mechanics-intro",
         "stochastic-mechanics-chapter-thread",
-        "gibbs-weight",
-        "vertex-factor",
       ],
     }),
     section({
@@ -30,9 +28,6 @@ export default chapter({
       label: "sec:bar-leibniz-c5-bratteli-walks",
       renamedFrom: ["sec:markov-axioms-braid-link"],
       blocks: [
-        "c5-leibniz-decomposition-intro",
-        "c5-involution-leibniz-decomposition",
-        "c5-involution-leibniz-decomposition-proof",
         "bar-involution-table3-data",
       ],
     }),
@@ -40,9 +35,6 @@ export default chapter({
       title: "The Markov closure of $\\sigma_1^2$",
       label: "sec:markov-axioms-braid-link-markov-closure-map",
       blocks: [
-        "markov-closure-ck-extraction-intro",
-        "F3-eps6-leading-eq-neg-2b-cubed",
-        "markov-closure-map-axiomatic",
         "braid-group-n-strand-table2-data",
       ],
     }),
@@ -61,14 +53,8 @@ export default chapter({
       label: "sec:canonical-basis-reverse-limits",
       renamedFrom: ["sec:stochastic-mechanics-orphan-reconnect", "sec:classical-limit-implications"],
       blocks: [
-        "canonical-basis-reverse-limits-intro",
-        "lusztig-canonical-basis-q-eq-1",
-        "lusztig-canonical-basis-q-eq-1-proof",
         "phi-q-aj-machinery-identification",
         "phi-q-aj-machinery-identification-details",
-        "reverse-limit-q-to-infinity",
-        "jackson-depth-filtration",
-        "graded-baer-star-Hq",
         "outro-stochastic-mechanics",
       ],
     }),

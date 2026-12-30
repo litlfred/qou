@@ -322,5 +322,65 @@ export default chapter({
         "big-bang-state",
       ],
     }),
+    section({
+      title: "Kinematics and positioning against canonical quantum-gravity programmes",
+      label: "sec:aether-lqg-comparison",
+      blocks: [
+        "intro-gravity-spacetime-lqg-comparison",
+        "lqg-adm-ashtekar-comparison",
+        "lqg-quantum-group-hyperbolic-observables-prior-art",
+        "q-holography-two-regime-prior-art",
+        "cr-structure-lorentzian-lift",
+      ],
+    }),
+    section({
+      title: "Routes to a gravitational coupling",
+      label: "sec:aether-gravitational-coupling-routes",
+      blocks: [
+        "gravitational-coupling-routes-intro",
+        "gravitational-coupling-scale",
+        "gravitational-coupling-scale-proof",
+        "scalar-curvature-coupling-no-source",
+        "scalar-curvature-coupling-no-source-proof",
+      ],
+    }),
+    section({
+      title: "The stochastic reading",
+      label: "sec:aether-stochastic-reading",
+      blocks: [
+        "gibbs-weight",
+        "vertex-factor",
+      ],
+    }),
+    section({
+      title: "A bar-invariant combination of the Hoefsmit coupling",
+      label: "sec:aether-bar-leibniz-c5",
+      blocks: [
+        "c5-leibniz-decomposition-intro",
+        "c5-involution-leibniz-decomposition",
+        "c5-involution-leibniz-decomposition-proof",
+      ],
+    }),
+    section({
+      title: "The Markov closure of $\\sigma_1^2$",
+      label: "sec:aether-markov-closure-sigma1-squared",
+      blocks: [
+        "markov-closure-ck-extraction-intro",
+        "F3-eps6-leading-eq-neg-2b-cubed",
+        "markov-closure-map-axiomatic",
+      ],
+    }),
+    section({
+      title: "Lusztig canonical basis, the AJ correspondence, and the reverse limit",
+      label: "sec:aether-canonical-basis-reverse-limits",
+      blocks: [
+        "canonical-basis-reverse-limits-intro",
+        "lusztig-canonical-basis-q-eq-1",
+        "lusztig-canonical-basis-q-eq-1-proof",
+        "reverse-limit-q-to-infinity",
+        "jackson-depth-filtration",
+        "graded-baer-star-Hq",
+      ],
+    }),
   ],
 });

@@ -1,6 +1,6 @@
 The chapter collects exact computations in the Hecke algebra on two and three strands, and places the values of $q$ at which the picture degenerates. The classical limit $q \to 1$ itself, with the bar involution and Bratteli walks it uses, is developed in [The classical limit](#meqou-geometry-and-mass:sec:aether-classical-limit); the opening section of this chapter holds only this overview.
 
-[The first of these sections](#sec:bar-leibniz-c5-bratteli-walks) shows that the square of the Hoefsmit coupling on $V_{(2,1)}$ is $1 - 1/[2]_q^2$, hence bar-invariant, which is [the decomposition proposition](#prop:c5-involution-leibniz-decomposition).
+[The first of these sections](#sec:bar-leibniz-c5-bratteli-walks) shows that the square of the Hoefsmit coupling on $V_{(2,1)}$ is $1 - 1/[2]_q^2$, hence bar-invariant, which is [the decomposition proposition](#meqou-geometry-and-mass:prop:c5-involution-leibniz-decomposition).
 
 [The Markov closure section](#sec:markov-axioms-braid-link-markov-closure-map) turns to closed braids: the closure of $\sigma_1^2$ is the Hopf link, whose Jones polynomial has the value $-2$ at $q = 1$.
 
