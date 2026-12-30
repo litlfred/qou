@@ -38,10 +38,12 @@ The Lean split thread moves library files into litlfred/mathlib4 and leaves one-
 - [x] Owner decisions: numbering mapping and front matter; real paper directories
 - [ ] Wait for the in-flight chapter moves (qou-v5c1, qou-es2v) and the notation PR (qou-estr)
 - [ ] Detangle: clear the 143 forward edges and the 23 edges into the comparison volume (`check-meqou-volumes.ts --strict` green)
-- [ ] Renumber meqou-volumes.ts to 0, 1, 2, 3 + Annexes
-- [ ] Create the five paper manifests and directories; move chapters; codemod cross-paper refs to `paper-dir:label`
+- [x] Renumber meqou-volumes.ts to 0, 1, 2, 3 + Annexes
+- [x] Create the five paper manifests and directories; move chapters; codemod cross-paper refs to `paper-dir:label` (PR 21664)
 - [ ] folio.ts, identity, site and PDF build for five papers; landing page
 - [ ] Lean: move content-block siblings, re-run lean-content-sweep on moved files
-- [ ] KG regenerate (`scripts/kg-update-check.sh --check`), validator clean on all five
+- [x] KG regenerate (`scripts/kg-update-check.sh --check`); preflight passes on all five (validator: only pre-repin items left)
 
 2026-12-29 22:55Z: detangle PR 21627 done through group 5. 108 uncited links cut, 51 blocks moved, 5 uses entries cut; forward links 198 -> 47 (5 from provable blocks), links into Empirics 3; 7 declared cross-paper dependencies (plan doc). Next: create the five paper folders (do not move lean/), codemod paper-dir:label links, Vol 1/2 intros.
+
+2026-12-30 01:45Z: PR 21664 (issue 21655, stacked on 21640) is ready: five folders folio/meqou-{foundations,geometry-and-mass,standard-model,empirics,annexes}, lean/ untouched at folio/quantum-observable-universe/lean. origin/main merged in; main's new chapter appendix-closed-access-index is Annex K. All five preflights pass, KG check passes, strangler clean. About 620 review sidecars had their md hash carried where the text differs only in link targets. Waiting on: cat-harness-tools PR 2777 + repin (qualified refterms, 2 simulator refs). Stacked on 21664: 21674 (gravity/stochastic to Vol 1), 21682 (measurement to Vol 0). Scripts: /mnt/project-files/meqou-split/. Still open: site/PDF per paper, Vol 1/2 intros, "Volume I/II/III" prose, README links.
