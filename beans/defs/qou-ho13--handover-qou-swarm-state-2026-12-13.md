@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-30T13:03:52Z
+updated_at: 2026-12-30T13:17:58Z
 parent: qou-swrm
 related:
     - qou-sw29
@@ -118,6 +118,22 @@ Merge steward: thread cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2. Queue
 - **N26:** the character rework covers 59 net blocks. The silver-ratio proposition was retired to fsh-guts and leaves no trace in the paper.
 - **Weak-mixing thread:** using the Jones-closure binding route with placement averaging, plus a one-sided weak-vertex arm. The backups are kept.
 - **Owner standing:** merge everything that is green and ready. The owner also asked about a merge train.
+
+## 2d. Coordinator session fold-in (2026-12-30; owner card: "A Fold into qou-ho13")
+
+- **Session:** `https://claude.ai/code/session_01EucfRmMzrEARLFNgZfhwsQ`
+- **Authority:** Relay only — no merges, no re-pins, no publish (active `merge-steward` lane remains `qou-sw29` / `session_92bff8c9777d458aa3808dd5bf5cc0f3`).
+- **Children** (all briefed 2026-12-30 on `main` `1416b836a5` and the merge rules):
+  - `session_01EucfRqfVRenZDWsqBJLfS1` — N-table (`qou-nt68`, `qou-n18r`); baseline 19 vs 12 counted
+  - `session_01EucfRoSvKFzH2GwGT1vKdZ` — vacuum strata (`qou-dq3c`); PR `#21749` ready; `Chebyshev.S` canonical
+  - `session_01EucfRpt9tZKHoAX6iuAxzo` — 6j / q-Racah (`qou-q6j3`); porting eigencolumn bridge to `v4.35`
+  - `session_01EucfRq5DQ2E9WYR3PV4nNj` — filtration (`qou-fst0`); degree-2 for every word
+  - `session_01EucfRoPjLK5N2ghvXT4GRo` — Conditional-rows audit; sampling 20 rows
+  - `session_01EucfRny51KLFhBaEx13gAW` — main review; per-PR review of the Wave PRs
+  - `session_01EucfRqm6G9mfzrAwgFGDgH` — aether editor; draft PR `#21745`
+  - `session_01EucfRosd83tRSqn9uD9X2X` — `M_tower`; no reply yet
+  - `session_01EucfRpmx5vQ5s5BZrP4uTV` — holography / q-NS (`qou-sscx`); no reply yet
+  - `session_01EucfRm6SxmV46zcaaJMjVb` — `ν_q`; no reply yet
 
 ## 3. Thread sections (generated from section files; do not hand-edit between the markers)
 
