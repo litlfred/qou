@@ -12,7 +12,7 @@ export default definition({
     validation: "leanok",
   },
   uses: [
-    "rem:bundle-category",
+    "meqou-foundations:rem:bundle-category",
     "def:jet-horizon",
     "meqou-foundations:def:observation",
   ],

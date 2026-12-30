@@ -7856,7 +7856,7 @@
         "lake_parent_declares": false,
         "grep_hits": [
           "folio/meqou-standard-model/knots-particles-confinement/hadron.lean",
-          "folio/meqou-standard-model/measurement-observation/bundle-initial-conditions.lean",
+          "folio/meqou-foundations/measurement-observation/bundle-initial-conditions.lean",
           "folio/meqou-foundations/lifting-and-descent/localized-knot.lean"
         ],
         "grep_hit": true,
@@ -16441,7 +16441,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/meqou-standard-model/measurement-observation/bundle-initial-conditions.ts",
+        "path": "folio/meqou-foundations/measurement-observation/bundle-initial-conditions.ts",
         "ref": "qou:QOU.BundleInitialConditions",
         "kind": "definition",
         "pkg": "qou",
@@ -16452,7 +16452,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/meqou-standard-model/measurement-observation/bundle-initial-conditions.lean"
+          "folio/meqou-foundations/measurement-observation/bundle-initial-conditions.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -16460,7 +16460,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/meqou-standard-model/measurement-observation/bundle-isotopy-equivalence.ts",
+        "path": "folio/meqou-foundations/measurement-observation/bundle-isotopy-equivalence.ts",
         "ref": "qou:QOU.BundleIsotopyEquiv",
         "kind": "definition",
         "pkg": "qou",
@@ -16471,7 +16471,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/meqou-standard-model/measurement-observation/bundle-isotopy-equivalence.lean"
+          "folio/meqou-foundations/measurement-observation/bundle-isotopy-equivalence.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -16479,7 +16479,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/meqou-standard-model/measurement-observation/sorting-color-energy.ts",
+        "path": "folio/meqou-foundations/measurement-observation/sorting-color-energy.ts",
         "ref": "qou:QOU.BraidKnot.sorting_color_energy",
         "kind": "proposition",
         "pkg": "qou",
@@ -16498,7 +16498,7 @@
         "resolved_via": "lake_root"
       },
       {
-        "path": "folio/meqou-standard-model/measurement-observation/torsion-knot-flow.ts",
+        "path": "folio/meqou-foundations/measurement-observation/torsion-knot-flow.ts",
         "ref": "qou:QOU.ParticleState",
         "kind": "definition",
         "pkg": "qou",
@@ -16509,7 +16509,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/meqou-standard-model/measurement-observation/torsion-knot-flow.lean"
+          "folio/meqou-foundations/measurement-observation/torsion-knot-flow.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -18980,7 +18980,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/meqou-standard-model/measurement-observation/double-slit-q-phase.ts",
+        "path": "folio/meqou-foundations/measurement-observation/double-slit-q-phase.ts",
         "ref": "qou:QOU.Experimental.double_slit_q_phase",
         "kind": "definition",
         "pkg": "qou",
@@ -18991,7 +18991,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/meqou-standard-model/measurement-observation/double-slit-q-phase.lean"
+          "folio/meqou-foundations/measurement-observation/double-slit-q-phase.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,

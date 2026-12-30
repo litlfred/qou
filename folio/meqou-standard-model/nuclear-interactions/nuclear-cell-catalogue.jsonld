@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "The cell catalogue of nuclear binding: where the light-nucleus gap sits",
   "uses": [
-    "papers/meqou-standard-model/blocks/thm-cell-expansion-exhaustive",
-    "papers/meqou-standard-model/blocks/thm-cell-expansion-connected",
-    "papers/meqou-standard-model/blocks/rem-cell-expansion-catalogue"
+    "papers/meqou-foundations/blocks/thm-cell-expansion-exhaustive",
+    "papers/meqou-foundations/blocks/thm-cell-expansion-connected",
+    "papers/meqou-foundations/blocks/rem-cell-expansion-catalogue"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/thm-cell-expansion-connected",
+  "interprets": "papers/meqou-foundations/blocks/thm-cell-expansion-connected",
   "tags": [
     "cell-expansion",
     "nuclear-binding",

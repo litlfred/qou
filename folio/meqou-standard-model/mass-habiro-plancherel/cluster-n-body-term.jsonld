@@ -17,9 +17,9 @@
     "papers/meqou-foundations/blocks/thm-jones-markov-trace"
   ],
   "foreshadows": [
-    "papers/meqou-standard-model/blocks/def-cell-term",
-    "papers/meqou-standard-model/blocks/thm-cell-expansion-exhaustive",
-    "papers/meqou-standard-model/blocks/thm-cell-expansion-connected"
+    "papers/meqou-foundations/blocks/def-cell-term",
+    "papers/meqou-foundations/blocks/thm-cell-expansion-exhaustive",
+    "papers/meqou-foundations/blocks/thm-cell-expansion-connected"
   ],
   "tags": [
     "cluster-expansion",

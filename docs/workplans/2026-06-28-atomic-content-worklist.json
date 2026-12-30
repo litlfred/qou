@@ -1248,7 +1248,7 @@
   "criteria": [
    "clarity-defterm-bold"
   ],
-  "mdPath": "folio/meqou-standard-model/measurement-observation/bundle-isotopy-equivalence.md",
+  "mdPath": "folio/meqou-foundations/measurement-observation/bundle-isotopy-equivalence.md",
   "chapter": "measurement-observation"
  },
  {
@@ -1257,7 +1257,7 @@
   "criteria": [
    "clarity-defterm-bold"
   ],
-  "mdPath": "folio/meqou-standard-model/measurement-observation/torsion-knot-flow.md",
+  "mdPath": "folio/meqou-foundations/measurement-observation/torsion-knot-flow.md",
   "chapter": "measurement-observation"
  },
  {
@@ -6179,7 +6179,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/meqou-standard-model/measurement-observation/observation-braid.md",
+  "mdPath": "folio/meqou-foundations/measurement-observation/observation-braid.md",
   "chapter": "measurement-observation"
  },
  {

@@ -189,6 +189,7 @@ export default chapter({
         "terminal-resolution",
         "terminal-resolution-proof",
         "terminal-resolution-scope",
+        "quarks-borromean-picture",
         "neutron-proton-mass-splitting",
       ],
     }),

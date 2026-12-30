@@ -7,7 +7,7 @@ export default remark({
   uses: [
     "meqou-standard-model:ex:photon-wavefront",
     "meqou-standard-model:rem:breit-wheeler-vertex",
-    "meqou-standard-model:def:double-slit-q-phase",
+    "meqou-foundations:def:double-slit-q-phase",
   ],
   tags: ["double-slit", "q-deformation", "scattering", "reeb", "torsion", "dirac", "wavefront", "color-content"],
   simulator: { ref: "sim:q-double-slit" },

@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7186e315b862",
+          "ts": "1867ce6d7990",
+          "lean": "4a3ca5298c04",
+          "lean_statement": "78d68c756ace"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T13:46:52.264Z",
+        "reviewed_sha": "219885717d84372a9dd846b04ab0b4c8db7db045",
+        "notes": "Displayed identity sum_i T_i(u_i phi(v_{i+1}) - phi(v_i)) = (H - 1) phi(v_0) is TwistedCellDirac.plaquette_curvature (phi k = phi 0 encodes v_k = v_0, transport = empty product at 0); the iff with H = 1 is plaquette_flat_iff (lean.ref), proved with phi = 1 exactly as the narrative says. Telescoping proof is explanatory and matches. lean-verify exit 0. Non-vacuous. Notes: lean.ref names only the iff; the displayed equation is plaquette_curvature in the same module (consider a bundled statement). 'U(1)' and 'Peierls phases in a magnetic field' are readings: the Lean takes u_i in any commutative ring with no unit-modulus or unit condition, and no field B appears; the identification of this face map with d_1 of a twisted complex in prop:curved-hodge-dirac-square is by the narrative's definition, not a Lean instance."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T13:46:52.264Z"
+}

@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/rem-knot-factorization",
     "papers/meqou-standard-model/blocks/rem-jet-planck-steps",
-    "papers/meqou-standard-model/blocks/rem-observation-braid",
+    "papers/meqou-foundations/blocks/rem-observation-braid",
     "papers/meqou-geometry-and-mass/blocks/def-operational-entropy"
   ],
   "cites": [

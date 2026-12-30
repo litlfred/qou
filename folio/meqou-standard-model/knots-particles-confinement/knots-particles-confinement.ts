@@ -68,6 +68,9 @@ export default chapter({
       blocks: [
         "nucleon-derivation-intro",
         "crossing-energy",
+        "observation-intent-energy",
+        "adiabatic-boundary-observational-uncertainty",
+        "adiabatic-boundary-observational-uncertainty-proof",
         "crossing-energy-crossing-sum",
         "unit-circle-photonic-sector",
         "antiparticle-crossing-reversal",

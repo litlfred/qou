@@ -50,7 +50,7 @@ export default paper({
   chapters: [
     chapterRef({
       dir: "particles-defined",
-      partSummary: "Opens with definitions of the photon, hadron, electron, neutron and the rest, then explains the Standard Model and the eightfold way for a reader with only a passing acquaintance with them; nuclei, molecules and organic chemistry follow, and gravity, fluids, stochastic mechanics, information and measurement close it.",
+      partSummary: "Opens with definitions of the photon, hadron, electron, neutron and the rest, then explains the Standard Model and the eightfold way for a reader with only a passing acquaintance with them; nuclei, molecules and organic chemistry follow, and gravity, fluids, stochastic mechanics and information close it.",
     }), // Particles: every particle definition with a plain-words paragraph (owner tap 2026-12-18)
     chapterRef({ dir: "sm-forces-and-charges" }), // SM guide 1: forces, gauge groups, charges, handedness (owner 2026-12-18)
     chapterRef({ dir: "sm-qed" }), // SM guide 2: light and charge, QED
@@ -68,6 +68,5 @@ export default paper({
     chapterRef({ dir: "gravity-spacetime" }), // Gravity emergence: contact geometry + geodesic Madelung
     chapterRef({ dir: "stochastic-mechanics" }), // [NEW Ch 18 — Phase 6 scaffold] Markov-trace stochastic dynamics, Nelson, Itô
     chapterRef({ dir: "information-theory" }), // Information-theoretic perspectives
-    chapterRef({ dir: "measurement-observation" }), // [NEW Ch 20 — Phase 6 scaffold] Quantum measurement as fibre-functor behaviour
   ],
 });

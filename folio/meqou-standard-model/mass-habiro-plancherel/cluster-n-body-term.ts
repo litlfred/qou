@@ -5,7 +5,7 @@ export default definition({
   defines: ["cluster-n-body-term"],
   title: "The $n$-body term of a nucleus, by cluster (Möbius) expansion",
   uses: ["meqou-foundations:thm:jones-markov-trace"],
-  foreshadows: ["def:cell-term", "thm:cell-expansion-exhaustive", "thm:cell-expansion-connected"],
+  foreshadows: ["meqou-foundations:def:cell-term", "meqou-foundations:thm:cell-expansion-exhaustive", "meqou-foundations:thm:cell-expansion-connected"],
   lean: { ref: "qou:QOU.Core.CellExpansion.cellTerm", validation: "not_checked" },
   tags: ["cluster-expansion", "body-order", "mobius-inversion", "nuclear-core"],
   authorNotes: [

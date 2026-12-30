@@ -65,7 +65,7 @@ At the proton-pinned local ambient patch parameter $q_0 \approx 1.109978582751$ 
 
 [*Information-Theoretic Perspectives*](#meqou-standard-model:chap:info-theory) shows the mechanics is Turing-complete. From the causal speed $c_q = 1/(q - 1)$ ([information speed of light](#def:information-speed-of-light)) it derives rest energy $E(0) = m_{\mathrm{in}} c_q^{2}$ ([mass–energy equivalence](#prop:mass-energy)), and the same for a whole braid under one stated identification ([rest energy of a braid class](#meqou-standard-model:cor:braid-rest-energy)).
 
-[*Measurement and Observation*](#meqou-standard-model:chap:measurement-observation) puts the observer inside the theory: a measurement is an open braid map.
+[*Measurement and Observation*](#chap:measurement-observation) puts the observer inside the theory: a measurement is an open braid map.
 
 **Annexes.**
 The [Reference Atlas](#meqou-annexes:app:knot-periodic-table) tabulates braids, particles, nuclei and molecules. Further annexes hold the [algorithms](#meqou-annexes:app:mass-binding-algorithms), the [Standard Model ledger](#meqou-annexes:app:standard-model), the [non-Archimedean and surreal extensions](#meqou-annexes:app:surreals), the [formal verification architecture](#meqou-annexes:app:formalisation-notes), the [notation and glossary](#meqou-annexes:chap:notation) and the [classical results used by reference](#meqou-annexes:app:classical-results). Analogical readings of open problems (Yang–Mills, the Riemann hypothesis, Birch and Swinnerton-Dyer, P versus NP, Collatz) live in a companion paper, so that proved algebra here stays separate from unproved analogy.

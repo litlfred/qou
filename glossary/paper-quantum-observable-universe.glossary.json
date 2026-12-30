@@ -542,7 +542,7 @@
       "definition": "Let $\\mathbb{P}(V)$ be the projective line, with a reference point in an affine chart. A **bundle initial condition** is a formal sum of localized hadrons and photons at base points,",
       "notation": "bundle-initial-conditions",
       "scopeNote": "Defined at def:bundle-initial-conditions (definition) in \"Measurement and Observation\", section \"State-bundle initial conditions and projective observation\"; Lean: qou:QOU.BundleInitialConditions.",
-      "source": "folio/meqou-standard-model/measurement-observation/bundle-initial-conditions.md#def:bundle-initial-conditions",
+      "source": "folio/meqou-foundations/measurement-observation/bundle-initial-conditions.md#def:bundle-initial-conditions",
       "status": "authored"
     },
     {
@@ -551,7 +551,7 @@
       "definition": "Two bundle initial conditions are **isotopy equivalent** if they are related by a permutation of indices and an ambient isotopy within each fibre:",
       "notation": "bundle-isotopy-equivalence",
       "scopeNote": "Defined at def:bundle-isotopy-equivalence (definition) in \"Measurement and Observation\", section \"Intention and the Energetic Cost of Observation\"; Lean: qou:QOU.BundleIsotopyEquiv.",
-      "source": "folio/meqou-standard-model/measurement-observation/bundle-isotopy-equivalence.md#def:bundle-isotopy-equivalence",
+      "source": "folio/meqou-foundations/measurement-observation/bundle-isotopy-equivalence.md#def:bundle-isotopy-equivalence",
       "status": "authored"
     },
     {
@@ -839,7 +839,7 @@
       "definition": "Let $O$ assign a value in an abelian group to every finite cluster $S$ of sites, with $O(\\varnothing)$ allowed to be anything. The **cell term** of $O$ on $S$ is the Möbius cumulant",
       "notation": "cell-term",
       "scopeNote": "Defined at def:cell-term (definition) in \"Measurement and Observation\", section \"The cell expansion of an observable\"; Lean: qou:QOU.Core.CellExpansion.cellTerm.",
-      "source": "folio/meqou-standard-model/measurement-observation/cell-term.md#def:cell-term",
+      "source": "folio/meqou-foundations/measurement-observation/cell-term.md#def:cell-term",
       "status": "authored"
     },
     {
@@ -1226,7 +1226,7 @@
       "definition": "Fix a relation *apart* between disjoint clusters that is **hereditary**: if $A$ and $B$ are apart, so are any $A' \\subseteq A$ and $B' \\subseteq B$. For nucleons on a lattice, $A$ and $B$ are apart when no site of $A$ is adjacent to a site of $B$. For the components of a link, they are apart when a sphere separates the sublinks they span. A cluster is **connected** when it is nonempty and does not split as the union of two nonempty apart parts. An observable is **separable** when $O(\\varnothing) = 0$ and $O(A \\cup B) = O(A) + O(B)$ for disjoint apart clusters $A$ and $B$.",
       "notation": "connected-cluster",
       "scopeNote": "Defined at def:cell-term (definition) in \"Measurement and Observation\", section \"The cell expansion of an observable\"; Lean: qou:QOU.Core.CellExpansion.cellTerm.",
-      "source": "folio/meqou-standard-model/measurement-observation/cell-term.md#def:cell-term",
+      "source": "folio/meqou-foundations/measurement-observation/cell-term.md#def:cell-term",
       "status": "authored"
     },
     {
@@ -1541,7 +1541,7 @@
       "definition": "Along each slit trajectory $\\gamma_i$, the [$q$-exterior derivative](#def:categorical-q-ext-deriv) $d_q = q^{-1}d + (1 - q^{-1})\\pi_V \\circ d$ splits the accumulated **$q$-deformed path phase** into horizontal and vertical parts:",
       "notation": "double-slit-q-phase",
       "scopeNote": "Defined at def:double-slit-q-phase (definition) in \"Measurement and Observation\", section \"State-bundle initial conditions and projective observation\"; Lean: qou:QOU.Experimental.double_slit_q_phase.",
-      "source": "folio/meqou-standard-model/measurement-observation/double-slit-q-phase.md#def:double-slit-q-phase",
+      "source": "folio/meqou-foundations/measurement-observation/double-slit-q-phase.md#def:double-slit-q-phase",
       "status": "authored"
     },
     {
@@ -5258,7 +5258,7 @@
       "definition": "Fix a relation *apart* between disjoint clusters that is **hereditary**: if $A$ and $B$ are apart, so are any $A' \\subseteq A$ and $B' \\subseteq B$. For nucleons on a lattice, $A$ and $B$ are apart when no site of $A$ is adjacent to a site of $B$. For the components of a link, they are apart when a sphere separates the sublinks they span. A cluster is **connected** when it is nonempty and does not split as the union of two nonempty apart parts. An observable is **separable** when $O(\\varnothing) = 0$ and $O(A \\cup B) = O(A) + O(B)$ for disjoint apart clusters $A$ and $B$.",
       "notation": "separable-observable",
       "scopeNote": "Defined at def:cell-term (definition) in \"Measurement and Observation\", section \"The cell expansion of an observable\"; Lean: qou:QOU.Core.CellExpansion.cellTerm.",
-      "source": "folio/meqou-standard-model/measurement-observation/cell-term.md#def:cell-term",
+      "source": "folio/meqou-foundations/measurement-observation/cell-term.md#def:cell-term",
       "status": "authored"
     },
     {
@@ -5312,7 +5312,7 @@
       "definition": "Let $\\sigma_i$ be the Hecke generator acting on $V \\otimes V$, where $V$ is the fundamental representation, with eigenvalue $q$ on the symmetric (ordered) channel $\\mathrm{Sym}^2(V)$ and $-q^{-1}$ on the antisymmetric (disordered) channel $\\bigwedge^2(V)$. The **sorting energy** of one sorting operation at $\\sigma_i$ is the eigenvalue gap between the two channels:",
       "notation": "sorting-energy",
       "scopeNote": "Defined at def:sorting-color-energy-gap (definition) in \"Measurement and Observation\", section \"Intention and the Energetic Cost of Observation\"; Lean: qou:QOU.SortingColorEnergyGap.",
-      "source": "folio/meqou-standard-model/measurement-observation/sorting-color-energy-gap.md#def:sorting-color-energy-gap",
+      "source": "folio/meqou-foundations/measurement-observation/sorting-color-energy-gap.md#def:sorting-color-energy-gap",
       "status": "authored"
     },
     {
@@ -5591,7 +5591,7 @@
       "definition": "Given a bundle initial condition $\\mathcal{S}_0 = \\{(p_i, K_i)\\}_{i=1}^{N}$, the **torsion-driven knot flow** is the one-parameter family of bundle states",
       "notation": "torsion-knot-flow",
       "scopeNote": "Defined at def:torsion-knot-flow (definition) in \"Measurement and Observation\", section \"Intention and the Energetic Cost of Observation\"; Lean: qou:QOU.ParticleState.",
-      "source": "folio/meqou-standard-model/measurement-observation/torsion-knot-flow.md#def:torsion-knot-flow",
+      "source": "folio/meqou-foundations/measurement-observation/torsion-knot-flow.md#def:torsion-knot-flow",
       "status": "authored"
     },
     {

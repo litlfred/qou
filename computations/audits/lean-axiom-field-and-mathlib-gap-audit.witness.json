@@ -655,7 +655,7 @@
    "name": "QOU.BundleInitialConditions",
    "short": "BundleInitialConditions",
    "kind": "structure",
-   "file": "folio/meqou-standard-model/measurement-observation/bundle-initial-conditions.lean",
+   "file": "folio/meqou-foundations/measurement-observation/bundle-initial-conditions.lean",
    "line": 62,
    "prop_fields": 1,
    "fields": 2,

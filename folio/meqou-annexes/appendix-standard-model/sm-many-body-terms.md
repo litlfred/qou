@@ -1,4 +1,4 @@
-*For each sector $s$ fix a hereditary relation* apart *between disjoint clusters of bodies, and take [cell terms and connected clusters](#meqou-standard-model:def:cell-term) as defined there.*
+*For each sector $s$ fix a hereditary relation* apart *between disjoint clusters of bodies, and take [cell terms and connected clusters](#meqou-foundations:def:cell-term) as defined there.*
 
 1. *The addresses. Let $O = \sum_s O_s$ be a finite sum over sectors $s$ in which each $O_s$ is separable for its own relation: it vanishes on the empty cluster and adds up over clusters that are apart for $s$. Then for every finite set $X$ of bodies*
 $$

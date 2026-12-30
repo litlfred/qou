@@ -14,7 +14,7 @@ export default definition({
     // conj:crystal-graph-realization removed (qou-tm3c): the definition does not mention crystals.
     "rem:knot-factorization",
     "rem:jet-planck-steps",
-    "rem:observation-braid",
+    "meqou-foundations:rem:observation-braid",
     "meqou-geometry-and-mass:def:operational-entropy",
   ],
   cites: [

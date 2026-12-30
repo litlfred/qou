@@ -72,6 +72,7 @@ export const meqouVolumes: MeqouVolume[] = [
       "lifting-and-descent",
       "braids-and-knots",
       "quantum-networks-and-entanglement",
+      "measurement-observation",
     ],
     summary: ["introduction", "authors-note"],
     // Owner, 2026-11-28 18:52Z: the outline of the front matter. Dense
@@ -130,7 +131,6 @@ export const meqouVolumes: MeqouVolume[] = [
       "gravity-spacetime",
       "stochastic-mechanics",
       "information-theory",
-      "measurement-observation",
     ],
   },
   {

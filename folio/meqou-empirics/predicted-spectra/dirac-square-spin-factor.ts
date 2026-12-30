@@ -11,7 +11,7 @@ export default proposition({
     ref: "qou:QOU.Observations.PauliSpinFactor.g_factor_statement",
     validation: "not_checked",
   },
-  uses: ["meqou-standard-model:prop:curved-hodge-dirac-square", "prop:zeeman-lande-spin-half"],
+  uses: ["meqou-foundations:prop:curved-hodge-dirac-square", "prop:zeeman-lande-spin-half"],
   cites: ["dirac1928", "lichnerowicz1963"],
   tags: ["dirac", "g-factor", "spin", "curvature", "zeeman", "classical-recovery"],
   authorNotes: [

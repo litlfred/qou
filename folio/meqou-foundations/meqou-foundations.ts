@@ -137,5 +137,6 @@ export default paper({
     chapterRef({ dir: "lifting-and-descent" }), // Yekutieli tower / brane tower (descent, jets, Gröbner-Shirshov filtration)
     chapterRef({ dir: "braids-and-knots" }), // Braids, knots, Hecke quotient, Jones-Markov trace, quantum groups
     chapterRef({ dir: "quantum-networks-and-entanglement" }), // Quantum Networks and Entanglement: electrical networks, Kron reduction (Schur complement), Kron-exact Kennelly refinement, network towers (owner, 2026-11-30)
+    chapterRef({ dir: "measurement-observation" }), // Measurement and Observation: measurement as fibre-functor behaviour (moved from Volume 2, bean qou-v5c1)
   ],
 });
