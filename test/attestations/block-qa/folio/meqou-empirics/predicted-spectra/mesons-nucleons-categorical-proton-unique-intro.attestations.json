@@ -599,6 +599,21 @@
         "severity": "major",
         "evidence": "The preamble was four sentences and three of them said the same thing. Sentence 1 states the claim ('Borromean linking establishes the categorical proton's uniqueness'); sentence 2 restated it with a vaguer noun and a definite article with no antecedent ('This linking provides the structural anchor' \u2014 'structural anchor' occurs nowhere else in content/, so it is not a term of art); sentence 4 restates it a third time, upgraded to a universal ('Every bound-state assignment factors through this two-stage construction').",
         "notes": "PARTIALLY FIXED. Sentence 2 deleted \u2014 pure prose, no math, no claim lost, and its definite description resolved to nothing. before -> \"Borromean linking establishes the categorical proton's uniqueness. This linking provides the structural anchor. The construction extends to the neutron. Every bound-state assignment factors through this two-stage construction.\" ; after -> \"Borromean linking establishes the categorical proton's uniqueness. The construction extends to the neutron. Every bound-state assignment factors through this two-stage construction.\" Sentence 4 NOT fixed: it is the preamble's only forward-looking sentence, so deleting it would leave a two-sentence stub, and rewriting it is an author call. Proposed: replace with a pointer to what the section actually does, e.g. 'The Borromean construction is given first for the proton and then extended to the neutron.'"
+      },
+      {
+        "field_hash": {
+          "md": "f91967df06ac",
+          "ts": "18e3bae0c26e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 8): completely rewritten into clear three-paragraph section prose removing the repetitive four-sentence preamble."
       }
     ],
     "trap-performed-warmth": [
@@ -636,6 +651,21 @@
         "severity": "minor",
         "evidence": "'Every bound-state assignment factors through this two-stage construction.' A universal quantifier over all bound-state assignments, asserted in a section preamble that proves nothing and cites nothing. The chapter itself does not support it: rem:knot-formula-table assigns nuclear composites as iterated Hopf linkings of nucleons rather than through the Borromean two-stage construction, and the meson blocks assign mesons via the Hopf link L_H, not via B_3.",
         "notes": "flagged, not fixed (same sentence as the restatement entry; one edit resolves both). Proposed: either scope it to what the section covers ('Both nucleon assignments factor through this two-stage construction') or drop the sentence."
+      },
+      {
+        "field_hash": {
+          "md": "f91967df06ac",
+          "ts": "18e3bae0c26e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 8): the unqualified universal 'Every bound-state assignment factors through this two-stage construction.' was removed."
       }
     ],
     "trap-nonspeakable": [

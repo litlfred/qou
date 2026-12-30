@@ -646,6 +646,21 @@
         "severity": "major",
         "evidence": "Section 'Color is not the phase' closed with 'Mass, electromagnetism, and color form one trace object read on its modulus, its spacetime phase, and its color grading.' -- restates the three table rows and the section header 'Three readings of one trace' verbatim in content, adding nothing.",
         "notes": "FIXED: sentence deleted. before -> '...not a relation internal to the U(1) phase. Mass, electromagnetism, and color form one trace object read on its modulus, its spacetime phase, and its color grading.' after -> '...not a relation internal to the U(1) phase.' Math delimiters re-checked: $$ count 2 (balanced)."
+      },
+      {
+        "field_hash": {
+          "md": "c1dc962256f8",
+          "ts": "763ef52b1825"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "evidence": "Cold re-review of mass-modulus-em-phase-color-grading.md: trailing restatement sentence at the end of 'Color is not the phase' removed.",
+        "notes": "qou-vstf Batch 12 cold re-review."
       }
     ],
     "trap-performed-warmth": [
@@ -701,6 +716,21 @@
         "severity": "minor",
         "evidence": "Copula flood: 'forms' substituted for 'is/is due to' throughout the literature section, producing sentences that do not parse aloud -- 'The complexified continuation of the phase forms Witten \\cite{witten2011}' and 'The quantum dilogarithm controlling the asymptotics forms Faddeev-Kashaev \\cite{faddeev1994}' have no predicate noun; also 'the bar-involution structure of the root-of-unity asymptotics forms the quantum-modularity of Zagier'.",
         "notes": "PROPOSED (not applied -- 15 'forms' occurrences, beyond the 2-sentence inline budget and looks like a corpus-wide de-hedging sweep artifact): restore the copula, e.g. 'forms Witten \\cite{witten2011}' -> 'is due to Witten \\cite{witten2011}'; 'forms Faddeev-Kashaev' -> 'is due to Faddeev-Kashaev'; 'The individual ingredients form classical results' -> 'are classical results'."
+      },
+      {
+        "field_hash": {
+          "md": "c1dc962256f8",
+          "ts": "763ef52b1825"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "evidence": "Cold re-review of mass-modulus-em-phase-color-grading.md: 'forms'-for-'is/is due to' substitutions in the literature section repaired ('are classical', 'is due to Witten', 'is the quantum modularity of Zagier', 'is that of Faddeev-Kashaev').",
+        "notes": "qou-vstf Batch 12 cold re-review."
       }
     ]
   }
