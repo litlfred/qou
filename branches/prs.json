@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T02:53:22Z",
- "generatedBy": "preview-index.yml run 52666234302",
+ "generatedAt": "2026-12-30T03:27:00Z",
+ "generatedBy": "preview-index.yml run 52670823342",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,69 @@
   }
  },
  "prs": [
+  {
+   "number": 21705,
+   "title": "Target 5 step 11: cell over-counting at heavy A (scope a, nothing wired)",
+   "stage": "ready",
+   "labels": [],
+   "head": "c5fdeca7efbae7bf1d45f3a37089451612a9824c",
+   "branch": "claude/project-thread-7376v6",
+   "updatedAt": "2026-12-30T03:03:29Z",
+   "createdAt": "2026-12-30T02:57:10Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21703,
+   "title": "lean(electrical): restate TetFlipWindow and MarkovKron* ring-first at Stage T2 (qou-en18)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a8f5d8d78b010c097c0b65c1c0a921339cb256b5",
+   "branch": "claude/en18-electrical-ringfirst-2026-12-30",
+   "updatedAt": "2026-12-30T02:55:42Z",
+   "createdAt": "2026-12-30T02:55:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_61627919c59b4302a5e0f204c5ba1f13"
+   }
+  },
+  {
+   "number": 21701,
+   "title": "lean(sm3f): prove 3 letters from degree 3 under N0+N2 and add S0/S2 clauses to StandardModel.Axioms",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1717082e6f8769ac21523cb812ad352177d77711",
+   "branch": "claude/sm3f-degree3-letters-axioms-2026-12-30",
+   "updatedAt": "2026-12-30T02:55:37Z",
+   "createdAt": "2026-12-30T02:55:35Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
+   }
+  },
+  {
+   "number": 21699,
+   "title": "chore(computations): Wave-5 zero-drift precision/cwd fixes & short-decimal-padding shrink (qou-rlqb)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "dbe8ec78ffa647271302da46ca0ea4c952e61d58",
+   "branch": "claude/stabilize-precision-compute-ratchets-wave5-2026-12-30",
+   "updatedAt": "2026-12-30T02:53:09Z",
+   "createdAt": "2026-12-30T02:53:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
+   }
+  },
   {
    "number": 21697,
    "title": "lean(citations): repoint 760 dangling -- Ref: comments to canonical keys (qou-au3d)",
@@ -489,21 +552,6 @@
    }
   },
   {
-   "number": 21640,
-   "title": "Move the fluid dynamics chapter to Volume 1",
-   "stage": "draft",
-   "labels": [],
-   "head": "b215a4fc4922205e029b528ab9bd7b281a417b4e",
-   "branch": "claude/fluid-dynamics-to-volume-i-2026-12-29",
-   "updatedAt": "2026-12-29T23:02:18Z",
-   "createdAt": "2026-12-29T23:02:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
-   }
-  },
-  {
    "number": 21627,
    "title": "MEQOU split step 2: detangle the volumes (108 links cut, 51 blocks moved, 198 to 47 forward)",
    "stage": "ready",
@@ -512,21 +560,6 @@
    "branch": "claude/meqou-detangle-2026-12-29",
    "updatedAt": "2026-12-29T22:49:39Z",
    "createdAt": "2026-12-29T22:14:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuCLUXQXrfzmVenvGHZmjakE"
-   }
-  },
-  {
-   "number": 21606,
-   "title": "MEQOU split step 1: rulings and Vol 0-3 renumbering",
-   "stage": "ready",
-   "labels": [],
-   "head": "804734054971ad548e742be832604f048f32ed6d",
-   "branch": "claude/meqou-four-papers-2026-12-29",
-   "updatedAt": "2026-12-29T22:06:40Z",
-   "createdAt": "2026-12-29T20:46:09Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
