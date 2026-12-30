@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T03:44:43Z",
- "generatedBy": "preview-index.yml run 52673250310",
+ "generatedAt": "2026-12-30T04:02:08Z",
+ "generatedBy": "preview-index.yml run 52675489268",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,85 @@
   }
  },
  "prs": [
+  {
+   "number": 21687,
+   "title": "Pull the Galois braid cells and the Reeb divisor up to Volume 1",
+   "stage": "draft",
+   "labels": [],
+   "head": "d75d616323505df70d4022dd8036ea39e57f232e",
+   "branch": "claude/pull-up-galois-braid-cells-2026-12-30",
+   "updatedAt": "2026-12-30T04:01:34Z",
+   "createdAt": "2026-12-30T01:43:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
+   }
+  },
+  {
+   "number": 21682,
+   "title": "Move the measurement chapter to Volume 0 (Foundations)",
+   "stage": "draft",
+   "labels": [],
+   "head": "0fde8c622089369c34d37ff9d9c598bfc487dbd6",
+   "branch": "claude/measurement-to-foundations-2026-12-30",
+   "updatedAt": "2026-12-30T04:01:31Z",
+   "createdAt": "2026-12-30T01:24:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
+   }
+  },
+  {
+   "number": 21674,
+   "title": "Move gravity and stochastic mechanics general results into the aether chapter",
+   "stage": "draft",
+   "labels": [],
+   "head": "ccce4fb4f641934092d12ecba39815fcf7e23a1a",
+   "branch": "claude/gravity-stochastic-into-aether-2026-12-30",
+   "updatedAt": "2026-12-30T04:01:28Z",
+   "createdAt": "2026-12-30T01:04:54Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
+   }
+  },
+  {
+   "number": 21658,
+   "title": "chore(qa): resolve F29 regression on n47 probe, shrink clean baselines, and restamp 102 citation-drift QA verdicts (qou-5vkl)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a9ac8b7807597ca2f5f4a6203c4d5d5d321cc1ba",
+   "branch": "claude/stabilize-f29-and-ratchet-shrinks-2026-12-29",
+   "updatedAt": "2026-12-30T03:56:51Z",
+   "createdAt": "2026-12-30T00:16:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_07f1ab4f40d2427a81101017b4d5f3de"
+   }
+  },
+  {
+   "number": 21684,
+   "title": "qa(stabilization): cold 3-round-trip independent attestations on 14 propositions",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1711e900c32d3b91854dd35538247bedcdbfd745",
+   "branch": "claude/stabilize-wave5-cold-qa-attestations-2026-12-30",
+   "updatedAt": "2026-12-30T03:52:34Z",
+   "createdAt": "2026-12-30T01:32:45Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
   {
    "number": 21707,
    "title": "fix(lean): resolve MathlibExt SL2ClebschGordan vs Sl2ClebschGordan case collision (SL2GroupClebschGordan & Sl2LieClebschGordan)",
@@ -241,51 +320,6 @@
    }
   },
   {
-   "number": 21687,
-   "title": "Pull the Galois braid cells and the Reeb divisor up to Volume 1",
-   "stage": "draft",
-   "labels": [],
-   "head": "46d6b2e37374bed01d0e878aa5873ecbe989079d",
-   "branch": "claude/pull-up-galois-braid-cells-2026-12-30",
-   "updatedAt": "2026-12-30T01:53:04Z",
-   "createdAt": "2026-12-30T01:43:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
-   }
-  },
-  {
-   "number": 21682,
-   "title": "Move the measurement chapter to Volume 0 (Foundations)",
-   "stage": "draft",
-   "labels": [],
-   "head": "507e1200d314b11279015da005f15e34d15f2e39",
-   "branch": "claude/measurement-to-foundations-2026-12-30",
-   "updatedAt": "2026-12-30T01:53:03Z",
-   "createdAt": "2026-12-30T01:24:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
-   }
-  },
-  {
-   "number": 21674,
-   "title": "Move gravity and stochastic mechanics general results into the aether chapter",
-   "stage": "draft",
-   "labels": [],
-   "head": "14f7abe4d669882017f3dffa711f291aa729d024",
-   "branch": "claude/gravity-stochastic-into-aether-2026-12-30",
-   "updatedAt": "2026-12-30T01:53:03Z",
-   "createdAt": "2026-12-30T01:04:54Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
-   }
-  },
-  {
    "number": 21690,
    "title": "lean(m8zb): attach @[deprecated] to remaining duplicate cellContent and axialDistance helpers",
    "stage": "merge",
@@ -317,38 +351,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_07f1ab4f40d2427a81101017b4d5f3de"
-   }
-  },
-  {
-   "number": 21664,
-   "title": "Split MEQOU into five papers: meqou-foundations, -geometry-and-mass, -standard-model, -empirics, -annexes",
-   "stage": "ready",
-   "labels": [],
-   "head": "5fc6a431d0884a55de77469f5d0ed95e57700254",
-   "branch": "claude/meqou-paper-folders-2026-12-29",
-   "updatedAt": "2026-12-30T01:39:38Z",
-   "createdAt": "2026-12-30T00:49:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJzNFJ6cv7xjqSpYxUk"
-   }
-  },
-  {
-   "number": 21684,
-   "title": "qa(stabilization): cold 3-round-trip independent attestations on 14 propositions",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b866cff0ecd09be9b279befc8b79c6f3be313ec9",
-   "branch": "claude/stabilize-wave5-cold-qa-attestations-2026-12-30",
-   "updatedAt": "2026-12-30T01:32:51Z",
-   "createdAt": "2026-12-30T01:32:45Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
    }
   },
   {
@@ -483,23 +485,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 21658,
-   "title": "chore(qa): resolve F29 regression on n47 probe, shrink clean baselines, and restamp 102 citation-drift QA verdicts (qou-5vkl)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "bcca5fd7774a65a94f0c74bd5f037338039dcc4d",
-   "branch": "claude/stabilize-f29-and-ratchet-shrinks-2026-12-29",
-   "updatedAt": "2026-12-30T00:16:41Z",
-   "createdAt": "2026-12-30T00:16:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_07f1ab4f40d2427a81101017b4d5f3de"
    }
   },
   {
