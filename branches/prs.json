@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T22:42:56Z",
- "generatedBy": "preview-index.yml run 52855124874",
+ "generatedAt": "2026-12-30T22:46:31Z",
+ "generatedBy": "preview-index.yml run 52855588274",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,20 @@
   }
  },
  "prs": [
+  {
+   "number": 22043,
+   "title": "StandardModel: GHZ Mermin Nonlocality, Peres-Mermin 3\u00d73 Contextuality & SU(2) Entanglement-Braid YBE",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "83675833cba82f39fcac320a7be16dcb0e3a41c1",
+   "branch": "antigravity/w14g-ghz-peres-mermin-braid-2026-12-30",
+   "updatedAt": "2026-12-30T22:45:09Z",
+   "createdAt": "2026-12-30T22:45:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22041,
    "title": "feat(standard-model): Oklo 149Sm (1.80 Gyr) & 187Re/187Os (4.56 Gyr) Coupled QOU Bounds & Unbroken 8-Epoch 13.8-Gyr Ladder",
@@ -1292,23 +1306,6 @@
    "createdAt": "2026-12-30T18:04:21Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21935,
-   "title": "qa(qou-vstf): Batch 8 cold re-review of 30 disjoint stale trap-* block-qa stores",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "970c8cc6d7e2d944a6b1913049aea183e1dcbc19",
-   "branch": "claude/vstf-batch8-trap-rereview-2026-12-30",
-   "updatedAt": "2026-12-30T19:05:53Z",
-   "createdAt": "2026-12-30T19:05:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
-   }
   },
   {
    "number": 21934,
