@@ -17978,3 +17978,4 @@ import QOU.Transcendental.QCalculus.FiveTwoResurgence
 import QOU.MassTheory.MetaplecticEtaAndHiggsElectroweakClosureBridge
 import QOU.MassTheory.ChiralWeinbergAndChromomagneticBridge
 import QOU.MassTheory.HiggsTopWidthsAndBaryonKoszulBridge
+import QOU.StandardModel.A4StarFluidIsotropyAndEnsembleNSViscosityBridge
