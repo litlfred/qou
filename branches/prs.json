@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T15:41:43Z",
- "generatedBy": "preview-index.yml run 52783020685",
+ "generatedAt": "2026-12-30T15:46:03Z",
+ "generatedBy": "preview-index.yml run 52783869950",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,16 +110,38 @@
  },
  "prs": [
   {
-   "number": 21836,
-   "title": "feat(fluid,lean): A4*/FCC 4th-rank isotropy, standing-wave ensemble pullback & Chapman-Enskog NS viscosity bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "90bc9d3e8cf7800a8ed1e1d0b93798d0cae4fb1e",
-   "branch": "antigravity/w12-a4star-fluid-isotropy-ns-viscosity-2026-12-30",
-   "updatedAt": "2026-12-30T15:40:51Z",
-   "createdAt": "2026-12-30T15:37:11Z",
+   "number": 21840,
+   "title": "mass: chiral cubic & 3-body GMO breaking (qou-d0g6) + closed-EW W/Z precision widths & SU(r_W) exclusions",
+   "stage": "ready",
+   "labels": [],
+   "head": "159c92d3dc082253fa38ed18d7bfff5f7ca28100",
+   "branch": "antigravity/gmo-chiral-3body-and-wz-precision-2026-12-30",
+   "updatedAt": "2026-12-30T15:44:12Z",
+   "createdAt": "2026-12-30T15:44:12Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21839,
+   "title": "alpha: historic unconditional all-field crossing of t_phys = 4\u03c0 \u03b1 = 0.09170 on 4\u2074 A\u2084* (qou-afb4)",
+   "stage": "ready",
+   "labels": [],
+   "head": "783b4f347b454aea039b047c2326008ccdfccd09",
+   "branch": "antigravity/alpha-unconditional-crossing-tphys-a4star-2026-12-30",
+   "updatedAt": "2026-12-30T15:43:26Z",
+   "createdAt": "2026-12-30T15:43:26Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21838,
+   "title": "feat(grobner-shirshov): full Anick\u2013Koszul homological unification, Bring\u2013Hecke Hilbert factorization & 5 cubic-braid spectral theorems (Stage-T2 Lean v4.35.0)",
+   "stage": "ready",
+   "labels": [],
+   "head": "617bb41581d52f2e90f525f80483eb3ebd0e74c2",
+   "branch": "antigravity/w10-anick-koszul-gs-unification-2026-12-30",
+   "updatedAt": "2026-12-30T15:42:37Z",
+   "createdAt": "2026-12-30T15:42:37Z",
    "author": "litlfred",
    "thread": {}
   },
