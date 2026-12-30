@@ -9,7 +9,7 @@ tags:
     - lean-hierarchy
     - citations
 created_at: 2026-12-28T04:30:00Z
-updated_at: 2026-12-30T02:45:00Z
+updated_at: 2026-12-30T03:05:00Z
 parent: qou-tcvs
 # unblocked 2026-12-29 (core #1028, sci #386, qou #21091 merged)
 ---
@@ -100,3 +100,17 @@ Ran all five repository bibliography/citation gates read-only on `origin/main` @
 
 ### Dangling `.lean` Citation Drain (`qou-au3d` Category A + C)
 - Opened Ready Non-Math PR **[`litlfred/qou#21697`](https://github.com/litlfred/qou/pull/21697)** (`Closes #21693`, `ca31cae62b1ed25e433dd0b52961cd9573e1bd0b`, `9/9 PASS` on `merge-guard`) repointing all `760` Category A+C `-- Ref:` comments across `752` disjoint library `.lean` files (`check-citation-keys.py` unresolved **`910 -> 150`, `-83.5%`**; `0` code edits; `0` `#21664` overlap).
+
+## 2026-12-30 03:05Z — Sample 5 (`[420:540]`, 120 `\cite` occurrences) Cold Round-Trip Verification (`origin/main` @ `6e5cfaac6633`)
+
+### Item 1 — Sample 5 (`[420:540]`, `120` `\cite` uses across `104` distinct keys; `[420]` `173221378b955554` .. `[539]` `1de8bdd95199ecd9`)
+- **Sampling slice:** `[420:540]` of the exact same `4,709`-element `sha256(f"{rel_path}:{occ_idx_in_file}:{cite_key}")` array (`111` QOU + `9` Speculations; cumulative cold-audited across Samples 1–5 = **`540 / 4,709` occurrences [`11.5%`]**; Sample 6 continues at `[540:660]`).
+- **Verdict breakdown (`120` uses):**
+  - **`116 / 120` (`96.7%`) `supported`** (including direct held-library primary-source verification on `murakami2006` Conj. 2.1 & eq. `(2.3)` `[429]`, `hikami2006` Faddeev quantum dilogarithm `[436]`, `shoji2019` Thm. 2.1 Springer correspondence `[441]`, `morita2011` §1 Hahn–Exton $q$-Bessel connection formula `[458]`, `neumann2004` §1 extended Bloch group `[479]`, `morita2012` p. 6 Ramanujan/$q$-Airy connection formula `[482]`, `kimlee2018` §3 Prop. 3.1 `[525]`, `thurston1978` Ch. 6 Gromov invariant `[529]`, `goerner2015` `[533]`, `ito-rosengren-terwilliger2014` Thm. 16.33 & Cor. 16.34 `[534]`, `fortierbourque2023` `[537]`).
+  - **`2 / 120` (`1.7%`) `misattributed / CR-rank-and-Levi-form-error`:**
+    1. `[539]` `q-geometry/brings-qou-axiom-map.md:10` (`\cite{dragomir-tomassini2006}`) — calls $L_\varTheta = -i\,d\varTheta|_{H \times H}$ alternating on the real rank-$2$ distribution $H = \ker\varTheta$ (conflating the real alternating $2$-form $d\varTheta|_H$ with the Hermitian Levi form $L_\varTheta(Z, W) = -i\,d\varTheta(Z, \overline{W})$) and asserts an alternating $2$-form on complex-rank-$1$ $(H, J)$ ($H_{1,0} \cong \mathbb{C}^1$, structure group $\mathrm{U}(1)$) furnishes the $\mathrm{SL}(2, \mathbb{C})$ symplectic pairing selecting $\mathrm{SU}(2) \subset \mathrm{GL}(2, \mathbb{C})$ on the rank-$2$ complex state bundle $\mathcal{S}_p \cong \mathbb{C}^2$.
+    2. `[444]` `quantum-observable-universes/archimedean-realisations.md:3` (`\cite{webster1978,dragomir-tomassini2006}`, second key `dragomir-tomassini2006`) — companion second-key occurrence of the CR rank-$4$ vs rank-$2$ / $\mathrm{U}(2)$ vs $\mathrm{SU}(2)$ sentence already filed at `[276]` (`webster1978`) in **`qou-au3c` Item 1**.
+  - **`2 / 120` (`1.7%`) `narrow / mathematical-and-dataset-scope-drift`:**
+    3. `[490]` `models-of-qous/self-dual-curvature.md:3` (`\cite{blair2010,dragomir-tomassini2006}`) — cites Blair and Dragomir–Tomassini on the $5\mathrm{D}$ horizontal Yang–Mills functional ($\dim_{\mathbb{R}} H = 4$) and asserts on line 5 that $\int \lVert F_A^+ \rVert^2$ is a topological invariant equal to the second Chern number $c_2(P)$ (even in $4\mathrm{D}$ the topological invariant is $\int (\lVert F_A^+ \rVert^2 - \lVert F_A^- \rVert^2)$, while on a $5$-manifold $c_2(P) \in H^4(M^5; \mathbb{Z})$ is a $4$-class and $d(\mathrm{tr}(F_A \wedge F_A) \wedge \varTheta) = \mathrm{tr}(F_A \wedge F_A) \wedge d\varTheta \neq 0$ without the basic contact-instanton condition).
+    4. `[520]` `introduction/accuracy-dashboard.md:37` (`\cite{pdg2024}`) — cites `\cite{pdg2024}` alone for `$+5.419 / -23.740\;\mathrm{fm}; 11.2 / 2.5$`: PDG 2024 tabulates proton polarizabilities $(11.2, 2.5)$, whereas $(a_t, a_s) = (+5.419, -23.740)\;\mathrm{fm}$ are the Nijmegen / Klarsfeld–Martorell–Sprung (1984) / Machleidt (2001) empirical $np$ scattering lengths (`nijmegen_a_t_np_fm` / `nijmegen_a_s_np_fm` in `miyazawa_mu_twostage_mb_and_cat6_scales_probe.py:78-81`, also uncited in `miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison.md:7`).
+  - **Defect bean filed:** **`qou-au5c`** (also recording `[536]` `rho-k-graded-expansion-accuracy.md:15` stale muon-anchor prose and missing `issued`/ALL-CAPS metadata in `murakami2004a.json`, `morita2011.json`, `morita2012.json`).
