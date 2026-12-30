@@ -1880,7 +1880,7 @@ import MathlibExt.RothTaylorBound
 import MathlibExt.RothVariableSplit
 import MathlibExt.SL2BinaryForms
 import MathlibExt.SL2ChebyshevTrace
-import MathlibExt.SL2ClebschGordan
+import MathlibExt.SL2GroupClebschGordan
 import MathlibExt.SL2ZPresentation
 import MathlibExt.SchenstedCascadeRightInverse
 import MathlibExt.SchenstedDescent
