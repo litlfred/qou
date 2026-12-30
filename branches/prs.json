@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T23:27:50Z",
- "generatedBy": "preview-index.yml run 52861872689",
+ "generatedAt": "2026-12-30T23:39:05Z",
+ "generatedBy": "preview-index.yml run 52863466284",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,177 @@
   }
  },
  "prs": [
+  {
+   "number": 22107,
+   "title": "Foundations: Incremental Spatial-Channel Construction (d = 1..5) and Generic-QOU Root N18 Pullback",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "0408dc8ff2bdfe4b0a2abfc84cf584cbd0b885e2",
+   "branch": "antigravity/w4-m28-channel-dim-n18-pullback-2026-12-30",
+   "updatedAt": "2026-12-30T23:38:11Z",
+   "createdAt": "2026-12-30T23:38:10Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22106,
+   "title": "feat(nuclear): beyond-ETF 4-term pullback (T10-T13) completing 13/13 H_QOU accounting",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "78a3b1c60ab6d07abb1e99e7715813878c51090f",
+   "branch": "antigravity/w9-beyond-etf-4term-pullback-2026-12-30",
+   "updatedAt": "2026-12-30T23:37:52Z",
+   "createdAt": "2026-12-30T23:37:51Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22105,
+   "title": "feat(foundations): Track-2 Pillar 1B generic-QOU discrete symmetry (Z2 inversion, C, P, T, CPT) exhaustion",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ec139958e9939e2d2022233a82a8965da83c00dc",
+   "branch": "antigravity/w6-generic-qou-discrete-symmetry-cpt-exhaustion-2026-12-30",
+   "updatedAt": "2026-12-30T23:37:35Z",
+   "createdAt": "2026-12-30T23:37:34Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22104,
+   "title": "Track-2 Pillar 2B: Discrete QOU Osterwalder\u2013Schrader Reflection Positivity vs. Continuum Weyl-C\u00b2 Stelle Spin-2 Ghost & Honest Regulator Audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ec661385ea48f17aa5241516a82cdcbd5eb0ea4b",
+   "branch": "antigravity/w5-os-reflection-positivity-stelle-ghost-2026-12-30",
+   "updatedAt": "2026-12-30T23:36:47Z",
+   "createdAt": "2026-12-30T23:36:46Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22103,
+   "title": "feat(standard-model): classical Cartan gauge-group chirality exhaustion and minimal SM selection",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2d717fce9007f2e299efbf52cef24cb786c4012b",
+   "branch": "antigravity/w14l-classical-gauge-group-exhaustion-2026-12-30",
+   "updatedAt": "2026-12-30T23:33:37Z",
+   "createdAt": "2026-12-30T23:33:36Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22102,
+   "title": "qa(attestations): drain 30 stale trap-* stores in qou-vstf batch 19 (118 -> 88)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e170917473e08ae72d18dfd9c0f0b925bccaabae",
+   "branch": "claude/vstf-batch19-trap-rereview-2026-12-30",
+   "updatedAt": "2026-12-30T23:33:14Z",
+   "createdAt": "2026-12-30T23:33:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
+   }
+  },
+  {
+   "number": 22101,
+   "title": "docs(folio): Wave-16 strictly disjoint Vol 1-4 Track-2 & Generic-QOU integration (#22066, #22077, #22080-#22081, #22085, #22087-#22090)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c6e3467bdccc7eb6800e8d662c0ccdcaac501b36",
+   "branch": "antigravity/w7-vol1234-wave16-track2-generic-genus-2026-12-30",
+   "updatedAt": "2026-12-30T23:32:48Z",
+   "createdAt": "2026-12-30T23:32:47Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22100,
+   "title": "Pillar 4B: Exact S_k-Equivariant Cohomology (HH^2)^{S_k} & Hyperoctahedral B_k Collapse of Multi-Sector Deformations to Unique Universal q",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9365c37a6060ae69081d66217f0a2eedfbd9a938",
+   "branch": "antigravity/w11-sk-equivariant-cohomology-universal-q-collapse-2026-12-30",
+   "updatedAt": "2026-12-30T23:31:52Z",
+   "createdAt": "2026-12-30T23:31:51Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22099,
+   "title": "feat(standard_model): generic-QOU first-principles pullback of top fan-out open roots N48 (19) & F39 (14)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "fa7f91f8dc2cc88e7a6789ee7e7bc422a295bcba",
+   "branch": "antigravity/w13-n48-f39-generic-qou-pullback-2026-12-30",
+   "updatedAt": "2026-12-30T23:31:28Z",
+   "createdAt": "2026-12-30T23:31:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22098,
+   "title": "Generic-QOU (r_V, N_g, N_H) Sphaleron Chemical Equilibrium, Sakharov Exhaustion & (r_V, r_D) ADM Cogenesis Pullback",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6b6a8dc60ee12287e6e0b65ce0828332c454f9c3",
+   "branch": "antigravity/w12-generic-sphaleron-sakharov-cogenesis-2026-12-30",
+   "updatedAt": "2026-12-30T23:29:21Z",
+   "createdAt": "2026-12-30T23:29:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22097,
+   "title": "feat(foundations): generalized Bring power-sum curve tower B_N (N=3..9) & minimal-hyperbolic N=5 uniqueness (zero SM assumptions)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "545cfa96e65e73ad21569022c3ad56f272c8671f",
+   "branch": "antigravity/w8-generalized-bring-tower-n5-2026-12-30",
+   "updatedAt": "2026-12-30T23:28:30Z",
+   "createdAt": "2026-12-30T23:28:29Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22096,
+   "title": "feat(qou): Track-2 Pillar 6 \u2014 Generic Hecke H_n(q) sector exhaustion, Burnside/Plancherel completeness (n=2..5, all ranks r), & exotic sector fate",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "48863aef04eb408993a0d85ba4ebe26c98f00e89",
+   "branch": "antigravity/w10-generic-qou-hecke-exhaustion-2026-12-30",
+   "updatedAt": "2026-12-30T23:27:55Z",
+   "createdAt": "2026-12-30T23:27:54Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22094,
    "title": "feat(standard-model): First-principles generic QOU (d, r_V, r_W, N_g) Molien/Chevalley operator-basis exhaustion & unwanted terms",
@@ -1058,20 +1229,6 @@
    "branch": "antigravity/w7-vol14-wave10-generic-koszul-sub150-qcd-lrd-gzk-eb-bd-sno-bcs-2026-12-30",
    "updatedAt": "2026-12-30T20:09:45Z",
    "createdAt": "2026-12-30T20:09:44Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21886,
-   "title": "feat(standard_model,lean,skills): JWST LRD on-demand DJA data harness, empirical 3x3 Wronskian bounds & Stage-T2 Lean bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7e3cf628bf462eef077392be373b7bf53f5096d1",
-   "branch": "antigravity/w13-jwst-lrd-wronskian-harness-2026-12-30",
-   "updatedAt": "2026-12-30T20:09:17Z",
-   "createdAt": "2026-12-30T18:22:26Z",
    "author": "litlfred",
    "thread": {}
   },
