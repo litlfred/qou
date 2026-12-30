@@ -4590,6 +4590,7 @@ import QOU.FluidDynamics.yekutieli_obstruction_level
 import QOU.GaussManin.TwistedLegendrePicardFuchs
 import QOU.GaussManin.WeierstrassConnection
 import QOU.Gravity.EinsteinBianchiHalf
+import QOU.Gravity.EquivalencePrincipleYukawaAndDilatonQBridge
 import QOU.Gravity.N28F26BlackHoleThermoKssAndAreaSpectrumBridge
 import QOU.Gravity.N28PalatiniBicovariantUniquenessBridge
 import QOU.Gravity.PalatiniFrameVariation
