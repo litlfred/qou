@@ -653,6 +653,22 @@
         "severity": "minor",
         "evidence": "'Jones-faithfulness STRICTLY fails for Bring-embeddable knots at crossing 11' ('strictly fails' is not a scale - failure is binary), and 'The open challenge remains locating non-mutant Jones-coincident pairs above 11 crossings to construct a DEFINITIVE falsification target.' Also 'proved that distinct prime knots up to 10 crossings possess unique Jones polynomials' upgrades a computer census to a theorem: Hoste-Thistlethwaite-Weeks (1998) is an enumeration of the first 1,701,936 knots, not a Jones-faithfulness theorem, and the .ts title correspondingly reads 'theorem at crossing <= 10'.",
         "notes": "proposed: 'strictly fails' -> 'fails'; 'a definitive falsification target' -> 'a falsification target'; 'The Hoste-Thistlethwaite-Weeks enumeration proved that' -> 'The Hoste-Thistlethwaite-Weeks census found no two distinct prime knots up to 10 crossings sharing a Jones polynomial'. Flagged not fixed: the third edit changes an attributed theorem into an attributed computation."
+      },
+      {
+        "field_hash": {
+          "md": "138e2a105432",
+          "ts": "add6b4e04dc0"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/jones-faithfulness-crossing-8.md:1,3 still asserts 'The Hoste-Thistlethwaite-Weeks enumeration proved...' and 'Jones-faithfulness strictly fails ... to construct a definitive falsification target.'",
+        "notes": "Cold re-review (qou-vstf Batch 14): 'strictly fails' and 'definitive falsification target' intensifiers remain in live .md."
       }
     ],
     "trap-nonspeakable": [
