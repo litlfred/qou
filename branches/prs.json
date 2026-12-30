@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T18:27:48Z",
- "generatedBy": "preview-index.yml run 52812840286",
+ "generatedAt": "2026-12-30T18:30:39Z",
+ "generatedBy": "preview-index.yml run 52813241829",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,34 @@
   }
  },
  "prs": [
+  {
+   "number": 21893,
+   "title": "docs(vol2,vol3): integrate Dec 30 flagship results across disjoint folio blocks (#21835, #21836, #21837, #21849, #21851, #21852, #21862)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6306eedd185e1b06e2e070f78cc16943a263672b",
+   "branch": "antigravity/w7-vol23-flagship-results-integration-2026-12-30",
+   "updatedAt": "2026-12-30T18:29:39Z",
+   "createdAt": "2026-12-30T18:29:38Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21892,
+   "title": "nuclear: Mission 2 \u2014 correlated K_4 occupancy sum rule, Walecka-free 2,548-nuclide P4 atlas, & 85-dps superheavy shells (Z=114/120/126, N=184)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3e46c4d42b30554f78a2c395dcbf8e76a57a69d6",
+   "branch": "antigravity/n43-atlas-k4-superheavy-2026-12-30",
+   "updatedAt": "2026-12-30T18:27:48Z",
+   "createdAt": "2026-12-30T18:27:47Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21891,
    "title": "feat(standard_model,lean): Starobinsky-Higgs inflation (n_s, r), #21830 vacuum-stability tension & NANOGrav 15-yr / EPTA GW audit",
@@ -265,23 +293,6 @@
    "createdAt": "2026-12-30T18:15:36Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21877,
-   "title": "qa(attestations): qou-vstf Batch 5 cold re-review 20 stale proof-*, wall-side-proof, and voice-* blocks",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d794d2b7a912d969901ed82ebb306df79f70d9d5",
-   "branch": "claude/vstf-batch5-cold-rereview-2026-12-30",
-   "updatedAt": "2026-12-30T18:15:17Z",
-   "createdAt": "2026-12-30T18:15:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
-   }
   },
   {
    "number": 21860,
