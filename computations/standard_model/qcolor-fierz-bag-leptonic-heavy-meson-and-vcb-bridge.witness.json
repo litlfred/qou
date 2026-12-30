@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-30T15:15:41.155626+00:00",
-  "commitSha": "138f62f007fa45d5bdda862b0109222e7bc2fd17",
+  "computedAt": "2026-12-30T15:27:23.162106+00:00",
+  "commitSha": "ee3fa866f0de475daf95b9e8849e2a8c0c32abf0",
   "assertions": [
     {
       "name": "dual_engine_flint_vs_mpmath_agreement",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 35,
+  "durationMs": 56,
   "computation": "qcolor-fierz-bag-leptonic-heavy-meson-and-vcb-bridge",
   "scriptFile": "qcolor_fierz_bag_leptonic_heavy_meson_and_vcb_probe.py",
-  "scriptHash": "893cd506d240",
-  "scriptCommitSha": "138f62f007fa45d5bdda862b0109222e7bc2fd17",
+  "scriptHash": "38d1701ffcd4",
+  "scriptCommitSha": "ee3fa866f0de475daf95b9e8849e2a8c0c32abf0",
   "precisionMetadata": {
     "compute_dps": 100,
     "output_dps": 60,
@@ -333,7 +333,7 @@
       ]
     },
     "global_flint_vs_mpmath_max_diff": "3.60041028254e-99",
-    "runtime_seconds_str": "0.0966285"
+    "runtime_seconds_str": "0.0603132"
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
