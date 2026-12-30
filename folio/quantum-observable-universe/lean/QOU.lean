@@ -3096,6 +3096,7 @@ import QOU.BraidsAndKnots.HeckeWeightSpaceSymmetry
 import QOU.BraidsAndKnots.HeckeWordFirstOrderLinking
 import QOU.BraidsAndKnots.HeckeWordTransferBraid
 import QOU.BraidsAndKnots.HeckeWordTransferEngine
+import QOU.BraidsAndKnots.HeckeWordTransferSecondOrder
 import QOU.BraidsAndKnots.HiggsCategoricalMassFormula
 import QOU.BraidsAndKnots.HomflySplit
 import QOU.BraidsAndKnots.Weaving.PositivityN5
