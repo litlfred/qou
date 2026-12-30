@@ -87,6 +87,21 @@
         "severity": "minor",
         "evidence": "Spaced em-dash appended an afterthought naming the table's own layout: 'closing the shell - the concluding n_out = 0 cell.'",
         "notes": "FIXED: '...closing the shell - the concluding $n_{\\mathrm{out}} = 0$ cell.' -> '...closing the shell ($n_{\\mathrm{out}} = 0$).'"
+      },
+      {
+        "field_hash": {
+          "md": "b962ed22e059",
+          "ts": "97d184e0055b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): the appended em-dash clause '- the concluding n_out = 0 cell' was replaced by '(n_out = 0)'; 0 em-dashes remain."
       }
     ],
     "trap-triples": [
@@ -142,6 +157,21 @@
         "severity": "minor",
         "evidence": "'the concluding ... cell' described the table's layout instead of the physics.",
         "notes": "FIXED by the same edit as trap-em-dash."
+      },
+      {
+        "field_hash": {
+          "md": "b962ed22e059",
+          "ts": "97d184e0055b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): table-layout narration ('the concluding ... cell') was removed."
       }
     ],
     "trap-thesis-restatement": [
