@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T23:17:02Z",
- "generatedBy": "preview-index.yml run 52860274674",
+ "generatedAt": "2026-12-30T23:22:11Z",
+ "generatedBy": "preview-index.yml run 52860990884",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,79 @@
   }
  },
  "prs": [
+  {
+   "number": 22085,
+   "title": "Pillar 4: Exact First-Principles Hochschild & Koszul Cohomology Exhaustion (HH^0, HH^1, HH^2) & Multi-Sector Kunneth Obstruction",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "891d6e38f82619012fa2089b59285048f20e0380",
+   "branch": "antigravity/w11-hochschild-koszul-cohomology-exhaustion-2026-12-30",
+   "updatedAt": "2026-12-30T23:21:38Z",
+   "createdAt": "2026-12-30T23:21:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21876,
+   "title": "mass: excited hadron resonances (Roper N*(1440), \u0394(1232), \u039b(1405)) & heavy-light/doubly-heavy baryons Koszul bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c70821352e1113826494f97090e801687ae40823",
+   "branch": "antigravity/w6-excited-hadrons-heavy-baryons-2026-12-30",
+   "updatedAt": "2026-12-30T23:21:37Z",
+   "createdAt": "2026-12-30T18:13:09Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22082,
+   "title": "qa(attestations): cold re-review 30 disjoint stale trap-* stores (qou-vstf Batch 18)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "51fa71d190694ebc6864a4e7c90a74cc9a89e3ed",
+   "branch": "claude/vstf-batch18-trap-rereview-2026-12-30",
+   "updatedAt": "2026-12-30T23:20:04Z",
+   "createdAt": "2026-12-30T23:20:02Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
+   }
+  },
+  {
+   "number": 22081,
+   "title": "F27 Thermal-Leptogenesis eta_B Prefactor & F22 Exact Analytic Three-Loop QCD Closure",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6da63f24f71588f11b56c1fe5c1d7dc336b80c62",
+   "branch": "antigravity/w12-f27-leptogenesis-f22-3loop-qcd-2026-12-30",
+   "updatedAt": "2026-12-30T23:17:37Z",
+   "createdAt": "2026-12-30T23:17:36Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22080,
+   "title": "feat(nuclear): F28 multi-isotope bag-free HFS (H, CREMA mu-p 2S, D) & F37 3D FCC O(k^4) quartic isotropy",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "564c7bf41b46f046bc26ecbdcca700d960928489",
+   "branch": "antigravity/w8-f28-multi-isotope-f37-fcc-k4-2026-12-30",
+   "updatedAt": "2026-12-30T23:17:13Z",
+   "createdAt": "2026-12-30T23:17:12Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22077,
    "title": "feat(generic-genus-f36): pure Stage-T2 [CommRing R] F36 genus pullback, F3 ratio & fourfold Bring g=4 lock",
@@ -1574,20 +1647,6 @@
    "thread": {}
   },
   {
-   "number": 21876,
-   "title": "mass: excited hadron resonances (Roper N*(1440), \u0394(1232), \u039b(1405)) & heavy-light/doubly-heavy baryons Koszul bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "16c93eced1f5209b2fa9b9ef8f2f86f862c5000d",
-   "branch": "antigravity/w6-excited-hadrons-heavy-baryons-2026-12-30",
-   "updatedAt": "2026-12-30T19:15:21Z",
-   "createdAt": "2026-12-30T18:13:09Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21942,
    "title": "docs(vol3,vol4): Wave-4 disjoint integration of 11 nuclear, astro, flavor, cosmology & strong-field closures",
    "stage": "merge",
@@ -1612,20 +1671,6 @@
    "branch": "antigravity/w4-m16-nucleon-polarizabilities-baldin-2026-12-30",
    "updatedAt": "2026-12-30T19:11:17Z",
    "createdAt": "2026-12-30T19:11:15Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21872,
-   "title": "feat(f26,a4star): Exact 4D A_4* simplicial Regge-Einstein-Hilbert hinge action vs CFL Wilson plaquette action & non-fitted UV prefactor census",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6bfc6bc64afef8c4122b138ece59d82524222a2d",
-   "branch": "antigravity/w11-f26-a4star-regge-action-2026-12-30",
-   "updatedAt": "2026-12-30T19:10:44Z",
-   "createdAt": "2026-12-30T18:07:41Z",
    "author": "litlfred",
    "thread": {}
   },
