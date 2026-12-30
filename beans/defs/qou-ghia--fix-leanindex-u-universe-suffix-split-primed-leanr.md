@@ -2,7 +2,7 @@
 # qou-ghia
 $schema: bean/1.0.0
 title: "Fix LeanIndex .{u} universe suffix split, primed lean.ref quote regex, and lean-ref-check MathlibContrib indexing"
-status: todo
+status: in-progress
 type: bug
 priority: high
 parent: qou-5vkl
@@ -16,7 +16,7 @@ targets:
   - "def:skew-poisson"
   - "prop:aether-parameter-unique"
 created_at: 2026-12-30T02:05:00Z
-updated_at: 2026-12-30T02:05:00Z
+updated_at: 2026-12-30T02:28:30Z
 ---
 
 ## Defect & Evidence (surfaced during S6 Wave-5 corpus-wide `lean.ref` resolver audit on `origin/main @ 6e5cfaac6633`; companion to `qou-f4ej`)
@@ -39,6 +39,14 @@ Cross-checking all `3,417` `lean.ref` declarations across `7,611` blocks in `fol
 
 3. **`scripts/lean-ref-check.py:85-89,188-197` omits `MathlibContrib` and `"fothleitner2003"` (`458` false `missing` + `71` `external`):**
    - `PACKAGES` omits `"fothleitner2003": "folio/fothleitner2003-quaternionic-flags"` (present in `schemas/lean-packages.ts:53-57`), and `build_index()` does not walk `scripts/lib/mathlib_contrib_src.py` (`CONTRIB.modules(ROOT)`), causing 458 `MathlibContrib`-migrated block refs to report `missing`.
+
+## Progress (`2026-12-30T02:28Z`, Ready PR `#21696` @ `9b220da7cd674d39161fa0f46749e62d59fa801b`)
+
+- **Local `litlfred/qou` `scripts/` half completed and opened as Ready PR `#21696`** (`claude/ghia-fix-lean-ref-universe-prime-scripts-2026-12-30`, `Closes #21694`, `merge-guard` `9/9 PASS`, `16/16` strangler ratchets clean, `KG-UPDATE: PASS`):
+  1. `scripts/result-completeness-ratchet.py`: strips trailing `.` on universe-polymorphic declarations (`theorem foo_package.{u}`) in `LeanIndex`, preserves primed `lean.ref` strings (`VacuumEpsilon'`, `IsStrictlyNoncommutative'`, `aether_parameter_unique'`) in `LEAN_REF_RE` (preserving single capturing group `1` for `proved-result-axiom-audit.py:291`), and passes `--selftest` (`--check`: `127 -> 127`, `0` new regressions).
+  2. `scripts/lean-ref-check.py`: indexes `MathlibContrib` (`CONTRIB.modules(ROOT)`), registers `fothleitner2003` + `speculative-open-problems` + all 9 `qou` `[[lean_lib]]` root prefixes (incl. `ElectricalNetworks`), preserves primed `BLOCK_REF_RE`/`LABEL_RE`, and passes `--selftest`. Measured before -> after: indexed files `33,311 -> 37,755` (`214,814 -> 267,044` decls); `block` `decl` `2,728 -> 3,307` (`+579`), **`block` `missing` `436 -> 1` (`-435`)**; `glossary` `missing` `29 -> 9`; **`tag` `missing` `13 -> 0`**; **`doc` `missing` `1 -> 0`**.
+  3. `scripts/check-wall-side.ts` & `scripts/check-base-ring.ts`: `extractManifestLeanRef` inside `lean: { ... }` with paired quote backreference + `--selftest`.
+- **Remaining upstream platform half (`litlfred/cat-harness` / `cat-harness-tools`):** `cat-harness-tools/pipeline/qa-utils.ts:1058`, `cat-harness-tools/pipeline/qa-agent-entry.ts:169`, and `cat-harness-tools/src/qa-agent-write.ts:170` paired-quote `lean.ref` regex fix.
 
 ## Done when
 - [ ] `scripts/result-completeness-ratchet.py` strips `.{...}` universe parameters before `d.split(".")`, resolving all 16 `.{u}` theorems cleanly.
