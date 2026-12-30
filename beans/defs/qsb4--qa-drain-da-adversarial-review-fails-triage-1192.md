@@ -10,7 +10,7 @@ tags:
     - lean-proof-progress-table
     - reorg-2026-10-04
 created_at: 2026-07-02T16:43:24Z
-updated_at: 2026-12-23T17:40:00Z
+updated_at: 2026-12-30T01:49:00Z
 parent: qou-5vkl
 targets:
     - 'prop:confinement-phase-stratification'
@@ -40,3 +40,24 @@ Category: content/exposition (owner-scoped). Verdict: open; content-wide reorg o
 2026-12-23: the owner approved the corrections and the merges on a card. PR #18477 (cleanup), PR #18562 (eighteen corrected pages, stacked on it) and PR #18494 (q* values) are with the merge steward.
 
 2026-12-24: PR #18477, PR #18562 and PR #18494 are merged. Left for this item: the five blocks listed above that need a decision or other work.
+
+## 2026-12-30 01:49Z — Live Re-Measurement on `origin/main` @ `6e5cfaac6633` (`1,192 -> 96 -> 12` live `da-*` fails across `7` live blocks)
+
+Scanned all `4,788` `test/attestations/block-qa/**/*.attestations.json` files and `283` legacy `folio/**/*.qa.json` files across all `14` `da-*` criteria (latest-timestamp verdict per `(block, criterion)`), plus `scripts/reaudit-proof-deterministic.py` dry-run:
+
+- **Deterministic proof criteria:** `0` remaining `proof-no-decide-masking` fails and `0` remaining `proof-no-trivial-true` fails corpus-wide.
+- **Total latest-wins `da-*` `fail` verdicts:** **`12` across `7` live blocks** (`+ 3` orphaned `da-non-sequitur` fails on `3` deleted/retired proof blocks = `15` files/verdicts total), down from `1,192` (July) and `96` (Dec 23):
+  1. **5 known owner-decision / tracked QOU blocks from Dec-24 triage (`9` fails, all `2026-12-23` `[qsb4 triage]`):**
+     - `folio/quantum-observable-universe/mass-theory/three-calibration-inputs-proof` (`1`: `da-non-sequitur` — value ring $\mathbb{Z}[q_0^{1/2}, q_0^{-1/2}]$ vs $m_e/(q_0(q_0-1))$ and $m_e\cdot 8G$; owner choice of value ring).
+     - `folio/quantum-observable-universe/measurement-observation/observation-braid` (`2`: `da-false-claim`, `da-physical-implausibility` — observer interaction reading; owner choice).
+     - `folio/quantum-observable-universe/measurement-observation/observation-intent-energy` (`2`: `da-false-claim`, `da-physical-implausibility` — intent raising $q$; owner choice).
+     - `folio/quantum-observable-universe/observations/n-v-tower-depth-ninety` (`2`: `da-hidden-dof`, `da-empirical-fragility` — $90$ chosen by residual; tracked by `qou-aw45`).
+     - `folio/quantum-observable-universe/observations/q-plancherel-asymptotic-skeleton` (`2`: `da-lean-narrative-divergence`, `da-referee-verdict` — Lean variance majorant $1/\sqrt{n-3}$ no longer stated on page).
+  2. **1 stale July-7 false-compile-error QOU block (`2` fails — mechanical cleanup filed in `qou-au2d`):**
+     - `folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace` (`2`: `da-reproducibility`, `da-referee-verdict` dated `2026-07-07T14:26:55Z` by `gemini-3.1-pro`, citing `jones-markov-trace.lean:38:13: error: unexpected token 'section'; expected 'lemma'` — the July statement-extractor parse artifact handled by `scripts/reaudit-da-compile-claims.py`; `jones-markov-trace.ts` now points at 0-sorry `qou:QOU.SchurWeyl.JonesMarkovCommRing.jones_markov_trace_commRing`).
+  3. **1 Speculations block (`1` fail from `2026-11-15`, issue `#8030`):**
+     - `folio/speculative-open-problems/q-geometric-langlands/q-hecke-eigenvalue-proof` (`1`: `da-non-sequitur` by `agent:sidecar-review-2026-11-15` — braided vs symmetric Tannaka reconstruction of $\check{G}_q$ at generic $q$).
+  4. **3 orphaned `.attestations.json` files for deleted/retired proof blocks (`3` `da-non-sequitur` fails — `fsh-guts` retirement filed in `qou-au2d`):**
+     - `folio/quantum-observable-universe/mass-theory/unified-iterative-correction-proof`
+     - `folio/quantum-observable-universe/mass-theory/wedderburn-bratteli-recursion-proof`
+     - `folio/quantum-observable-universe/nuclear-interactions/q-beta-spectral-bridge-proof`

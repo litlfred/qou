@@ -9,7 +9,7 @@ tags:
     - lean-hierarchy
     - citations
 created_at: 2026-12-28T04:30:00Z
-updated_at: 2026-12-28T04:30:00Z
+updated_at: 2026-12-30T01:49:00Z
 parent: qou-tcvs
 # unblocked 2026-12-29 (core #1028, sci #386, qou #21091 merged)
 ---
@@ -35,3 +35,34 @@ Thread "Drain work items on epics" (session_01VQDpPgC7vfZYWKm3GpA2b3). Unblocked
 ## 2026-12-29 11:0xZ
 Item 2: only the Electrical Networks volume exists; 13 QOU blocks (networks section, Bring Ihara run, colour-tower-ladder) have Lean in it, none in Speculations. Proposal /mnt/project-files/citation-audit-2026-12-29/section-pointers-proposal.md, owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMGbyRMKnqF6h1d6hMXbY2sT.
 Item 1: 4,453 \cite uses in the two papers; check-citation-keys.py finds no dangling key in either paper. Sample 1 (60 uses, sha256 order): 4 doubtful attributions, all in physics blocks (/mnt/project-files/citation-audit-2026-12-29/sample-1.md). Scope card cmsg_01CLiYvjTLE97k3bqmy2GDQMJmrcHNrmu6S2EC9mf75JWv.
+
+## 2026-12-30 01:49Z — Read-only 5-gate bibliography audit + Sample 2 (`[60:180]`, 120 `\cite` occurrences) (`origin/main` @ `6e5cfaac6633`)
+
+Ran all five repository bibliography/citation gates read-only on `origin/main` @ `6e5cfaac6633ef78351df2c6806714e3587112ec` (resolving `library/` against the full local `793`-document `/Users/litlfred/space_cats/qou/library` tree; zero `folio/` edits while PR `#21664` is open):
+
+1. **`scripts/check-citation-keys.py`:**
+   - **QOU + Speculations (`folio/quantum-observable-universe/` + `folio/speculative-open-problems/`):** `entry = 20,919` (`md-cite = 4,737` [QOU `4,388`, Speculations `349`; `4,709` external `\cite` key uses excluding `leitner2026`/`manuscript` and `lean/`], `ts-cites = 5,920`, `lean-ref = 10,262`); `sentinel = 36`; `block-label = 11`; `cross-paper = 6`; `in-repo-pointer = 17`; **`dangling = 908` (`0` `md-cite`, `0` `ts-cites`, `908` `lean-ref` comments — top keys: `0406276v1` [681], `arxiv-math-0408078v2` [29], `conj:pentagon-uv-commutation` [10], `reyes-carocca-2022` [9], `arxiv-math-0102098v1` [9], `arxiv-math-0305113v3` [7], `birmanwenzl1989` [6])**.
+   - **Corpus-wide (`folio/`):** `entry = 21,501` (`md-cite = 4,864`, `ts-cites = 6,232`, `lean-ref = 10,405`), `dangling = 910` (`0` `md-cite`, `0` `ts-cites`, `910` `lean-ref`).
+2. **`scripts/audit-open-access-bibliography.py --check` & `--summary`:**
+   - `--check` exits **`1` (DRIFT)** on generated non-OA tables in `authors-note/authors-note-open-access.md` and `appendix-closed-access-index/closed-access-reference-index.md` (tracked for post-`#21664` `--write-md` refresh in **`qou-au2d`**).
+   - `--summary`: `3,228` total corpus entries; `1,865` cited (`monograph = 1,560`, `lean-only = 305`); `475` Open Access; `1,390` Non-Open-Access (Springer Nature `343` [`no-preprint = 250`], Elsevier `246` [`181`], APS `234` [`188`], AMS `87` [`63`], Other `73` [`62`], CUP `70` [`63`]).
+3. **`scripts/data-source-cite-audit.py --check`:**
+   - Exits **`0`**: `0 finding(s), 0 unknown edition(s)`.
+4. **`scripts/cited-source-availability-audit.py` (resolved against full `793`-doc `library/`):**
+   - `2,136` cited bibliography keys (`3,469` self-reference citations to `leitner2026`, `manuscript` excluded); source ledger `571` rows across `538` files in `test/attestations/bib-verification/`.
+   - Breakdown: `reachable = 285` keys (`3,687` cites), `recovered = 2` keys (`7` cites), `ledger-external = 139` keys (`3,075` cites), `ledger-file-missing = 18` keys (`139` cites), `ledger-absent = 1,692` keys (`7,236` cites).
+5. **`scripts/library-claim-citation-audit.py --scan folio/quantum-observable-universe --scan folio/speculative-open-problems --overview`:**
+   - `defect = 0`, `not-held = 1,612`, `unknown-reference = 181`, `paper-only = 272`, `not-extracted = 26`, `extracted = 12`, `stated = 5`, `partial = 5`, `proved = 321`; `building on an external result = 13`.
+
+### Item 1 — Sample 2 (`[60:180]`, `120` `\cite` uses across `104` distinct keys) Cold Round-Trip Verification
+- **Reproducible sampling formula:** All `4,709` external `\cite[tp]?\*?(?:\[[^\]]*\])*\{...\}` key occurrences in `.md` files of `folio/quantum-observable-universe/` and `folio/speculative-open-problems/` (excluding `/lean/` and self-keys `leitner2026`, `manuscript`), sorted by `(sha256(f"{rel_path}:{occ_idx_in_file}:{cite_key}").hexdigest(), rel_path, occ_idx_in_file)`, slicing `[60:180]` (Sample 3 will continue cleanly at `[180:300]`).
+- **Verdict breakdown (`120` uses = `112` QOU + `8` Speculations):**
+  - **`115 / 120` (`95.8%`) `supported`** (including direct held-library verification on `gavrilik2001` §2 p. 2 `[125]`, `futer-kalfagianni-purcell2010` §§2.3 & 5.3 `[165]`, `habiro2000` §3 eq. (6) `[167]`, `yekutieli2010` Thm. 4.17 `[123]`, `taylor-woodward2005` Prop. 4.1.1 `[126]`, `beardon1983` Thms. 7.13.1 & 10.4.3 `[111]`, `lawler-limic2010` Ch. 4 `[137]`, `kostant1999` rank-1 cubic Dirac `[107]`, `garoufalidis-gu-marino2023peacock` `[122,132,173]`, `dimofte-garoufalidis-2013` `[85]`, `aiston-morton-1997` `[98]`, `mathas1999` `[159]`, `bach2013` `[163]`, `gasser-leutwyler-rusetsky-2020-epjc` `[130]`).
+  - **`1 / 120` (`0.8%`) `misattributed / false-without-hypothesis`:**
+    1. `[75]` `notation/glossary-fourier-mukai-transform.md:1` (`\cite{orlov1997}` + `folio/references/orlov1997.json` `note`) — states *"every fully faithful exact functor between such categories is a Fourier–Mukai transform with a unique kernel"*, omitting **over a field**, omitting **admitting right and left adjoints** (counterexamples without adjoints: Canonaco–Stellari 2007), and writing *unique kernel* instead of *unique up to isomorphism* (knock-on of Q126, which updated `brings-surface/fourier-mukai-and-orlov.md:3`).
+  - **`4 / 120` (`3.3%`) `narrow / attribution-scope-drift`:**
+    2. `[60]` `observations/isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.md:3` (`\cite{thomas1927-tf}`, plus companion knock-on at `nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.md:4` seen in `[95]`) — attaches `\cite{thomas1927-tf}` to the variational trial constant $c_{\mathrm{TF}}^{\mathrm{var}} = \frac{1225}{144(12\pi)^{2/3}} = 0.756635$ (Thomas 1927 formulates the functional/ODE, exact constant $\approx 0.768745$), and in `lipkin-nogami-shared-core-qbeta-qalpha-conjecture.md:4` cites `\cite{thomas1927-tf}` alone for the full `TFSD` expression including Scott's $-\tfrac{1}{2}Z^2$ (`scott1952`) and Dirac–Schwinger $+\tfrac{22}{9\pi^2}(4/3)^{1/3}Z^{5/3}$ (knock-on of Q82).
+    3. `[143]` `introduction/intro-named-choices.md:163` (`\cite{walton-wang2016}` / `\cite{zhang1998}`, plus companion `quantum-observable-universes/qou-axioms-notes.md:7`) — omits **$n \ge 2$** ($n = 1$ gives $k[x]/(x^2)$, Noetherian of infinite global dimension) and calls all $n \ge 2$ cases "Artin–Schelter regular algebras of global dimension two" (Artin–Schelter regularity requires polynomial growth, holding only at $n = 2$; for $n \ge 3$ they are Zhang's and Walton–Wang's *non-Noetherian global-dimension-two regular algebras*).
+    4. `[177]` `observations/sdp-regime-switch-interpretation.md:15` (`\cite{codata2022}`) — surviving retired muon-anchor prose equating `#aether-parameter` $q_0$ with `SnapPy Vol(4_1) and CODATA m_\mu/m_e` instead of the proton Borromean calibration (`m_p/m_e`, F35) or distinguishing a legacy muon-anchored table evaluation point.
+    5. `[179]` `q-geometry/huygens-q-geodesic-caustic-and-belt-folding.md:36` (`\cite{mayer1949,haxel-jensen-suess1949}`) — citation placed after `with heavy belt carriers (T_{2,9}, T_{3,4}) at 82 and (T_{2,9}, T_{3,5}) at 126`, visually attributing torus-knot belt carriers to Mayer and Haxel–Jensen–Suess instead of placing the citation immediately after `$[2, 8, 20, 28, 50, 82, 126]$`.
+  - **Defect bean filed:** **`qou-au2c`** (plus **`qou-au2d`** for post-`#21664` OA table sync).

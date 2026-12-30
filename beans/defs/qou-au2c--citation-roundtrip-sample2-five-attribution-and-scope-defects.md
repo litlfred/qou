@@ -1,0 +1,61 @@
+---
+# qou-au2c
+$schema: bean/1.0.0
+title: 'Citation round-trip QA (qou-au9r Sample 2): 5 attribution/scope defects (Orlov adjoint hypothesis, Thomas-Fermi variational/TFSD attribution, Walton-Wang n>=2, SDP muon-q0 prose, Mayer belt placement)'
+status: open
+type: bug
+priority: normal
+tags:
+    - citations
+    - qa-drain
+    - stabilization
+created_at: 2026-12-30T01:49:00Z
+updated_at: 2026-12-30T01:49:00Z
+parent: qou-5vkl
+---
+
+Uncovered during cold round-trip citation verification Sample 2 (`[60:180]`, `120` external `\cite{...}` uses across QOU and Speculations in deterministic `sha256(f"{rel}:{occ_idx}:{key}")` order on `origin/main` @ `6e5cfaac6633`; `115 / 120` supported, `1` false-without-hypothesis, `4` narrow/attribution-drift; filed without `folio/` edits while PR `#21664` is open; see `qou-au9r`).
+
+### 1. `[75]` `orlov1997` — missing field & adjoint hypotheses + `unique up to isomorphism` (knock-on of Q126)
+- **Files:**
+  - `folio/quantum-observable-universe/notation/glossary-fourier-mukai-transform.md:1`
+  - `folio/references/orlov1997.json` (`note` field)
+- **Current text (`glossary-fourier-mukai-transform.md:1`):**
+  > `For smooth projective varieties $X$, $Y$ and an object $K$ of $D^{b}(X \times Y)$, the functor $\Phi_{K} \colon D^{b}(X) \to D^{b}(Y)$, $E \mapsto Rp_{Y*}\bigl(p_{X}^{*}E \otimes^{L} K\bigr)$... By Orlov's theorem \cite{orlov1997} every fully faithful exact functor between such categories is a Fourier–Mukai transform with a unique kernel.`
+- **Defect:** Orlov (1997, Thm. 2.2) proves representability for smooth projective varieties **over a field** only for fully faithful exact functors $D^b(X) \to D^b(Y)$ **admitting right and left adjoints** (in particular exact equivalences; over a field of characteristic $0$ one adjoint suffices by Bondal–Van den Bergh 2003), with kernel $K$ unique **up to isomorphism**. Without the adjoint hypothesis the statement is false (Canonaco–Stellari 2007). Note `folio/quantum-observable-universe/brings-surface/fourier-mukai-and-orlov.md:3` was already fixed under Q126 to state `admitting a right adjoint` and `unique up to isomorphism`, leaving the glossary entry and `orlov1997.json`'s `note` out of sync.
+
+### 2. `[60]` & `[95]` `thomas1927-tf` — variational constant vs Thomas (1927) & `TFSD` missing Scott / Dirac–Schwinger citations (knock-on of Q82)
+- **Files:**
+  - `folio/quantum-observable-universe/observations/isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.md:3`
+  - `folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.md:4`
+- **Current text:**
+  - `isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.md:3`: `c_{\mathrm{TF}}^{\mathrm{var}} = \frac{1225}{144(12\pi)^{2/3}} = 0.756635 (a variational Thomas--Fermi constant \cite{thomas1927-tf})`
+  - `lipkin-nogami-shared-core-qbeta-qalpha-conjecture.md:4`: `Combining the variational Thomas--Fermi--Dirac--Schwinger neutral-atom electron binding $B_e^{\mathrm{TFSD}}(Z) = m_e \alpha_{\mathrm{EM}}(q_0)^2\bigl(\tfrac{1225}{144(12\pi)^{2/3}} Z^{7/3} - \tfrac{1}{2} Z^2 + \tfrac{22}{9\pi^2}(4/3)^{1/3} Z^{5/3}\bigr)$ \cite{thomas1927-tf}`
+- **Defect:** Thomas (1927) formulates the Thomas–Fermi functional and differential equation (exact neutral-atom constant $\approx 0.768745$), not the rational trial-density variational constant $\frac{1225}{144(12\pi)^{2/3}} = 0.756635$ (reword to `a variational constant for the Thomas--Fermi functional \cite{thomas1927-tf}`); and in `lipkin-nogami-shared-core-qbeta-qalpha-conjecture.md:4`, citing `\cite{thomas1927-tf}` alone for the full `TFSD` polynomial attributes Scott's $-\tfrac{1}{2}Z^2$ inner-shell shift (`\cite{scott1952}`, already in `folio/references/`) and the Dirac–Schwinger $+\tfrac{22}{9\pi^2}(4/3)^{1/3}Z^{5/3}$ term to Thomas (1927).
+
+### 3. `[143]` `walton-wang2016` / `zhang1998` — missing $n \ge 2$ hypothesis and AS-regular vs non-Noetherian global-dimension-2 distinction
+- **Files:**
+  - `folio/quantum-observable-universe/introduction/intro-named-choices.md:163`
+  - `folio/quantum-observable-universe/quantum-observable-universes/qou-axioms-notes.md:7` (`n \ge 2` is stated here, but calls all $n \ge 2$ cases "Artin–Schelter regular algebras of global dimension two")
+- **Current text (`intro-named-choices.md:163`):**
+  > `The quadratic algebras $k\langle x_1, \dots, x_n\rangle/(\sum E_{ij} x_i x_j)$ with $E$ invertible are the Artin–Schelter regular algebras of global dimension two, Noetherian exactly when $n = 2$ \cite{zhang1998}; the universal quantum groups coacting on them are Noetherian of finite Gelfand–Kirillov dimension in the same case \cite{walton-wang2016}.`
+- **Defect:** (i) **$n \ge 2$ is required**: at $n = 1$, $k[x_1]/(e_{11} x_1^2) \cong k[x]/(x^2)$ is Noetherian and has *infinite* global dimension, falsifying both "of global dimension two" and "Noetherian exactly when $n = 2$"; (ii) Artin–Schelter regularity (Artin–Schelter 1987) includes finite Gelfand–Kirillov dimension (polynomial growth), which holds only at $n = 2$ — for $n \ge 3$ these algebras have exponential growth and are Zhang's (1998) and Walton–Wang's (2016, Thms. 0.2–0.3, over an algebraically closed field $k$) *non-Noetherian global-dimension-two regular algebras*.
+
+### 4. `[177]` `codata2022` in `sdp-regime-switch-interpretation.md:15` — retired muon-anchor `$m_\mu/m_e$` attribution for `$q_0$`
+- **File:** `folio/quantum-observable-universe/observations/sdp-regime-switch-interpretation.md:15`
+- **Current text:**
+  > `- As $q$ is held fixed at $q_0$ (the :refterm[aether deformation parameter]{#aether-parameter} from SnapPy $\mathrm{Vol}(4_1)$ and CODATA \cite{codata2022} $m_\mu/m_e$), the $(Z, N)$ scan functions as a categorical probe of the Standard Model's discrete nuclear-structure hierarchy.`
+- **Defect:** Identical to the retired muon-anchor prose class: `#def:aether-parameter` $q_0$ is pinned in the current framework from the proton Borromean relation (`m_p/m_e`, row F35 of `intro-named-choices.md`), not from `Vol(4_1)` and `m_\mu/m_e` (or, if `tbl:sdp-regime-switch-table-data` was evaluated at the legacy muon-anchored $q_0 \approx 1.11$, the prose must state that historical evaluation point rather than equating it with `#aether-parameter`).
+
+### 5. `[179]` `mayer1949,haxel-jensen-suess1949` — citation placed after torus-knot heavy belt carriers
+- **File:** `folio/quantum-observable-universe/q-geometry/huygens-q-geodesic-caustic-and-belt-folding.md:36`
+- **Current text:**
+  > `reproducing $[2, 8, 20, 28, 50, 82, 126]$ on $K = 0, \dots, 6$ with heavy belt carriers $(T_{2,9}, T_{3,4})$ at $82$ and $(T_{2,9}, T_{3,5})$ at $126$ \cite{mayer1949,haxel-jensen-suess1949}.`
+- **Defect:** Placing `\cite{mayer1949,haxel-jensen-suess1949}` at the end of the `with heavy belt carriers ...` clause visually attributes the model's torus-knot belt carriers $(T_{2,9}, T_{3,4})$ and $(T_{2,9}, T_{3,5})$ to Mayer (1949) and Haxel–Jensen–Suess (1949). Move the citation immediately after `$[2, 8, 20, 28, 50, 82, 126]$`.
+
+### Minor `folio/references/` metadata hygiene notes from Sample 2
+- `folio/references/gavrilik2001.json`: missing `"issued": { "date-parts": [[2001]] }` (noted in its `note` field as March 2001 arXiv submission, omitted from CSL `issued`).
+- `folio/references/habiro2000.json`: `note` still says `"Exact formula NOT transcribed into the corpus yet (PDF unavailable in-sandbox; bean n920)"`, whereas `library/1172-3/` is now ingested and `folio/quantum-observable-universe/mass-archimedean-realisation/nucleon-colour-trace-habiro.md:3` transcribes eq. (6).
+
+Done when:
+- All 5 prose/citation attribution items above (plus the 3 `folio/references/{orlov1997,gavrilik2001,habiro2000}.json` metadata notes) are updated after PR `#21664` lands (with owner card where block prose meaning/scope is narrowed, per `ask-owner-before-changing.md`).
