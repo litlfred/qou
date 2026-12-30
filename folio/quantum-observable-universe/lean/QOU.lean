@@ -6321,6 +6321,7 @@ import QOU.StandardModel.AnomalyFreeHyperchargeUniqueness
 import QOU.StandardModel.AnomalyInvertibleClassLeptonNumber
 import QOU.StandardModel.AntiparticleDual
 import QOU.StandardModel.AtomicParityViolationMollerAndWeakRunningBridge
+import QOU.StandardModel.AxialQuenchingKoszulExactSequenceBridge
 import QOU.StandardModel.AxialVectorCoincidence
 import QOU.StandardModel.BBNFreezeoutDeuteriumBottleneckAndHelium4Bridge
 import QOU.StandardModel.BBNPrimordialHeliumBridge
