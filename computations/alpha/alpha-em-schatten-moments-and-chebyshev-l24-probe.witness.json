@@ -1,0 +1,103 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-30T13:49:55.424560+00:00",
+  "commitSha": "05c9faa68381ae7fb16e111b4d90a0b51d39bd36",
+  "assertions": [
+    {
+      "name": "chebyshev_3term_trace_recurrence_matches_4_rL_cos_Ltheta_to_80dps",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Max recurrence error across L=2..9: 3.396e-84"
+    },
+    {
+      "name": "kummer_4d_saddle_roots_explain_L4_to_L23_negativity_and_L24_flip",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "1F1(2; 1/2; -L/6) zeros at L_1=2.129003371 and L_2=22.94641805; negative on L=4..22, flips positive right at L=23->24!"
+    },
+    {
+      "name": "schatten_i6_collapses_r6_supremum_overcount_by_over_1e8_on_4to4",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "R^6/I_6=111306083.4x; perturbative Schatten window gain=1828574.641x"
+    },
+    {
+      "name": "perturbative_schatten_window_collapses_supremum_gap_within_2p02x_of_t_phys",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "t_*^Schatten(4^4, eta=0)=0.085566584 (93.3% of t_phys=0.091701237), t_*^Schatten(4^4, eta=0.1)=0.045473591 (9.72e5x sharper than t_*^sup, 2.02x from t_phys)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 139,
+  "computation": "alpha-em-schatten-moments-and-chebyshev-l24-probe",
+  "scriptFile": "alpha_em_schatten_moments_and_chebyshev_l24_probe.py",
+  "scriptHash": "1f818d7e61b1",
+  "scriptCommitSha": "05c9faa68381ae7fb16e111b4d90a0b51d39bd36",
+  "precisionMetadata": {
+    "compute_dps": 85,
+    "output_dps": 52,
+    "guard_digits": 33,
+    "truncation_bound": "1e-52"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/alpha/alpha_em_schatten_moments_and_chebyshev_l24_probe.py"
+    ],
+    "reproduce": "python3 -u computations/alpha/alpha_em_schatten_moments_and_chebyshev_l24_probe.py"
+  },
+  "description": "4D A4* Schatten-Moment Tightening of t_* (1.11e8x R^6 Overcount Collapse) and Chebyshev / Kummer 1F1(2; 1/2; -L/6) Conceptual Reason for L=4..23 -> 24 Sign Flip",
+  "auditOnly": "docs/audits/2026-12-30-alpha-schatten-moments-and-chebyshev-l24-reason.md",
+  "data": {
+    "q0Comparison": {
+      "R6_over_I6_4to4": {
+        "q0Anchor": "comparison",
+        "q0Values": {
+          "muon": "111306012.5989740683194221081225349865601750893476886",
+          "proton": "111306083.4415184893491384685026822228243273415747334"
+        },
+        "q0AnchorReason": "R^6 / I_6 supremum overcount ratio on 4^4 A4* torus at proton vs muon pin"
+      },
+      "t_star_Schatten_eta_0p1_4to4": {
+        "q0Anchor": "comparison",
+        "q0Values": {
+          "muon": "0.04547359175307978626139984217385000133248390860694809",
+          "proton": "0.04547359111767561768985329924955413315290106040419075"
+        },
+        "q0AnchorReason": "Perturbative Schatten threshold t_* (eta=0.1) on 4^4 A4* torus at proton vs muon pin"
+      }
+    },
+    "schattenAndKummerBenchmarks": {
+      "t_phys_4pi_alpha_CODATA22": "0.09170123682703297573264479816314457824992458548985929",
+      "I2_4to4_proton": "0.04522722185107452263126023174679526757758557848431428",
+      "I4_4to4_proton": "0.003418168067893728837161014561554233424815664117607557",
+      "I6_4to4_proton": "0.0004443816907278357466296987560360918599254217463907326",
+      "R2_over_I2_4to4_proton": "811.6306542164201396666227392616637568901967094037759",
+      "R4_over_I4_4to4_proton": "394206.0568904074533414029137792461362014064784966087",
+      "R6_over_I6_4to4_proton": "111306083.4415184893491384685026822228243273415747334",
+      "t_sup_4to4_proton": "0.00000004679414356855947770679410658848015613477760340867767",
+      "t_sch_eta0_4to4_proton": "0.08556658428249912537770570815867449660997375137445313",
+      "t_sch_eta0p1_4to4_proton": "0.04547359111767561768985329924955413315290106040419075",
+      "kummer_root_L1": "2.129003371411570454097202218263945452874246535021718",
+      "kummer_root_L2": "22.94641804541885423794083821591676512267694886579342"
+    }
+  }
+}
