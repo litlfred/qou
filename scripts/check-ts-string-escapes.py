@@ -365,28 +365,18 @@ def main() -> int:
         print(f"ts-string-escapes\t{len(findings)}")
         return 0
 
-    if title_findings:
-        print(f"check-ts-string-escapes: FAIL — {len(title_findings)} CRITICAL title escape finding(s):")
-        for f in title_findings:
-            print("  " + f.format())
-    non_title = [f for f in findings if not f.in_title]
-    files_non_title = len({f.path for f in non_title})
-    if non_title:
+    if findings:
         print(
-            f"check-ts-string-escapes: {len(non_title)} legacy non-title manifest string finding(s) across "
-            f"{files_non_title} file(s) (ratcheted in scripts/lint-baseline.json under `ts-string-escapes`):"
+            f"check-ts-string-escapes: FAIL — {len(findings)} escape finding(s) across "
+            f"{len({f.path for f in findings})} file(s) ({len(title_findings)} in title):"
         )
-        for f in non_title[:25]:
+        for f in findings[:30]:
             print("  " + f.format())
-        if len(non_title) > 25:
-            print(f"  ... and {len(non_title) - 25} more")
-    else:
-        print(f"check-ts-string-escapes: PASS — 0 findings across {len(targets)} manifest .ts files.")
-
-    if title_findings or (args.strict and non_title):
+        if len(findings) > 30:
+            print(f"  ... and {len(findings) - 30} more")
         return 1
-    if not title_findings:
-        print(f"check-ts-string-escapes: PASS — 0 critical title escape findings across {len(targets)} manifest .ts files.")
+
+    print(f"check-ts-string-escapes: PASS — 0 findings across {len(targets)} manifest .ts files.")
     return 0
 
 
