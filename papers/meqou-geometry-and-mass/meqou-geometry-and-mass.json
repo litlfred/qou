@@ -1,10 +1,10 @@
 {
   "$schema": "folio-paper-pdf/v1",
   "paper": "meqou-geometry-and-mass",
-  "commit": "b58f2fbe5e75daab204a57006962fbd03a5be7a7",
-  "commitDate": "2026-12-30T12:38:45-05:00",
+  "commit": "ab7393d790e4424e2981a7fca2b10234311ee967",
+  "commitDate": "2026-12-30T13:45:42-05:00",
   "pages": 455,
-  "bytes": 6191192,
+  "bytes": 6194723,
   "latexErrors": 0,
   "undefinedCitations": 0,
   "undefinedReferences": 0,
