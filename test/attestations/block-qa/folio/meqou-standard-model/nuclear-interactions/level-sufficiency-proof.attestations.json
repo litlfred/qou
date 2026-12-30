@@ -187,7 +187,7 @@
       },
       {
         "field_hash": {
-          "md": "201ce7d72540",
+          "md": "e68e3da4e88e",
           "ts": "0234b3383e08"
         },
         "result": "pass",
@@ -509,7 +509,7 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "201ce7d72540",
+          "md": "e68e3da4e88e",
           "ts": "0234b3383e08"
         },
         "result": "pass",

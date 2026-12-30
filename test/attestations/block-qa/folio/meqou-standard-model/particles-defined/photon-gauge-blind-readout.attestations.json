@@ -10,7 +10,7 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "34f20ea22493",
+          "md": "8cd86ec9e542",
           "ts": "8b4783434324",
           "lean": "b1d100c75703",
           "lean_statement": "c26bbdce3748"
@@ -27,7 +27,7 @@
       },
       {
         "field_hash": {
-          "md": "34f20ea22493",
+          "md": "8cd86ec9e542",
           "ts": "8b4783434324",
           "lean": "91249195fb77",
           "lean_statement": "6183cbbe16f6"
@@ -45,7 +45,7 @@
       },
       {
         "field_hash": {
-          "md": "34f20ea22493",
+          "md": "8cd86ec9e542",
           "ts": "31329f653a8f",
           "lean": "181ab598cac0",
           "lean_statement": "2fa9f8af496d"
@@ -61,7 +61,7 @@
       },
       {
         "field_hash": {
-          "md": "34f20ea22493",
+          "md": "8cd86ec9e542",
           "ts": "31329f653a8f",
           "lean": "5172f4793a30",
           "lean_statement": "8dbbc5d13d45"
@@ -77,7 +77,7 @@
       },
       {
         "field_hash": {
-          "md": "34f20ea22493",
+          "md": "8cd86ec9e542",
           "ts": "31329f653a8f",
           "lean": "44b64b56d3e5",
           "lean_statement": "20e5cd67a4f4"

@@ -10,7 +10,7 @@
     "da-referee-verdict": [
       {
         "field_hash": {
-          "md": "325aa8a749ca",
+          "md": "918dd9d4a2b6",
           "ts": "695f2106adf5",
           "lean": "1391cad2a27f"
         },
@@ -27,7 +27,7 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "325aa8a749ca",
+          "md": "918dd9d4a2b6",
           "ts": "695f2106adf5",
           "lean": "1391cad2a27f",
           "lean_statement": "e991de257728"

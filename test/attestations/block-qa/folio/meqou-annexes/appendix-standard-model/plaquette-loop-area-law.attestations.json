@@ -10,7 +10,7 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "7f5b40f286c8",
+          "md": "13ee27b9d417",
           "ts": "f68429faabf7",
           "lean": "645c09417411",
           "lean_statement": "1e12ff722d27"
@@ -26,7 +26,7 @@
       },
       {
         "field_hash": {
-          "md": "7f5b40f286c8",
+          "md": "13ee27b9d417",
           "ts": "17e9774e3dbd",
           "lean": "ffb91f80f33a",
           "lean_statement": "23ed3152559b"

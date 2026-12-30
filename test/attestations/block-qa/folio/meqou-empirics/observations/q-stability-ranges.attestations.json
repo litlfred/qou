@@ -22,7 +22,7 @@
     "voice-scholarly-default": [
       {
         "field_hash": {
-          "md": "7846d137b85e",
+          "md": "7dcfd4e79338",
           "ts": "2cdae7168e90"
         },
         "result": "pass",
@@ -39,7 +39,7 @@
     "voice-ai-slop": [
       {
         "field_hash": {
-          "md": "7846d137b85e",
+          "md": "7dcfd4e79338",
           "ts": "2cdae7168e90"
         },
         "result": "pass",
@@ -308,7 +308,7 @@
     "trap-negation-contrast": [
       {
         "field_hash": {
-          "md": "7846d137b85e",
+          "md": "7dcfd4e79338",
           "ts": "2cdae7168e90"
         },
         "result": "pass",
@@ -325,7 +325,7 @@
     "trap-rhetorical-pivot": [
       {
         "field_hash": {
-          "md": "7846d137b85e",
+          "md": "7dcfd4e79338",
           "ts": "2cdae7168e90"
         },
         "result": "pass",
@@ -342,7 +342,7 @@
     "trap-em-dash": [
       {
         "field_hash": {
-          "md": "7846d137b85e",
+          "md": "7dcfd4e79338",
           "ts": "2cdae7168e90"
         },
         "result": "pass",
@@ -359,7 +359,7 @@
     "trap-triples": [
       {
         "field_hash": {
-          "md": "7846d137b85e",
+          "md": "7dcfd4e79338",
           "ts": "2cdae7168e90"
         },
         "result": "pass",
@@ -376,7 +376,7 @@
     "trap-closing-aphorism": [
       {
         "field_hash": {
-          "md": "7846d137b85e",
+          "md": "7dcfd4e79338",
           "ts": "2cdae7168e90"
         },
         "result": "pass",
@@ -393,7 +393,7 @@
     "trap-meta-commentary": [
       {
         "field_hash": {
-          "md": "7846d137b85e",
+          "md": "7dcfd4e79338",
           "ts": "2cdae7168e90"
         },
         "result": "pass",
@@ -410,7 +410,7 @@
     "trap-thesis-restatement": [
       {
         "field_hash": {
-          "md": "7846d137b85e",
+          "md": "7dcfd4e79338",
           "ts": "2cdae7168e90"
         },
         "result": "pass",
@@ -427,7 +427,7 @@
     "trap-performed-warmth": [
       {
         "field_hash": {
-          "md": "7846d137b85e",
+          "md": "7dcfd4e79338",
           "ts": "2cdae7168e90"
         },
         "result": "pass",
@@ -444,7 +444,7 @@
     "trap-superlative": [
       {
         "field_hash": {
-          "md": "7846d137b85e",
+          "md": "7dcfd4e79338",
           "ts": "2cdae7168e90"
         },
         "result": "pass",
@@ -461,7 +461,7 @@
     "trap-nonspeakable": [
       {
         "field_hash": {
-          "md": "7846d137b85e",
+          "md": "7dcfd4e79338",
           "ts": "2cdae7168e90"
         },
         "result": "pass",
