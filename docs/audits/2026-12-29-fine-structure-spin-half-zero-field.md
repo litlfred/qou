@@ -92,7 +92,7 @@ What would settle it is a multi-scale expansion for the massless photon with sig
 
 Rules written before the run: `computations/probes/fine_structure_bound/zero-field-rules.md`. Script `zero_field.py`, output `zero-field-output.txt`.
 
-- Z1: at `m = 0`, `X(k)` rises by `log 2/(6π²)` at each halving of `k`, within 2% on the finer mesh, down to `k = 2^-7`.
+- Z1: at `m = 0`, `X(k)` rises by `log 2/(6π²)` at each halving of `k`, within about 2% on the finer mesh, down to `k = 2^-7`.
 - Z2: step 1 with the `G` of step 2, exact many-body matrices, **one** space dimension, sides 3 to 6, `m` = 0.5, 0.2, -0.3, -0.7, `t` up to 1: 96 cases, no violation. At `t = 0` floor, `P` and `X` agree to 1e-14.
 - Z3: in those cases `X - P` grows like `t`, not `√t`, for small `t`. It also grows with the side, as expected in one dimension, where the Coulomb force does not fall off. So this says nothing about uniformity in three dimensions.
 - Z4: stability of the sea at `λ = 0`, three dimensions, sides 3 and 4: the ratio to `Σ F²` is negative in every case.
