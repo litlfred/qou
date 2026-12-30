@@ -21,6 +21,15 @@ export default remark({
     "higgs",
     "benchmarks",
   ],
+  computation: {
+    engine: "mpmath",
+    script:
+      "computations/nuclear/ntable_tier2_n44_fcc_cluster_n47_f4_probe.py",
+    witness:
+      "computations/nuclear/ntable-tier2-n44-fcc-cluster-n47-f4.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
     {
       kind: "status",

@@ -20,6 +20,7 @@ export default definition({
   computation: {
     engine: "python",
     script: "computations/probes/qbeta_d_frame_ck_ladder_exact_probe.py",
+    witness: "computations/probes/qbeta-d-frame-ck-ladder-exact.witness.json",
     status: "experimental",
   },
   authorNotes: [

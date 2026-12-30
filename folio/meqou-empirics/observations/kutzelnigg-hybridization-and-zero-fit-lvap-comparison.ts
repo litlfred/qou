@@ -28,6 +28,15 @@ export default remark({
     "bloch-group",
     "empirical-comparison",
   ],
+  computation: {
+    engine: "python",
+    status: "verified",
+    script: "computations/probes/molecular_lvap_h2s_and_bloch_b3_probe.py",
+    witness: [
+      "computations/probes/molecular-lvap-h2s-and-bloch-b3-probe.witness.json",
+      "computations/nuclear/triton-axial-mec-and-zerofit-h2o-lvap.witness.json",
+    ],
+  },
   authorNotes: [
     {
       kind: "status",

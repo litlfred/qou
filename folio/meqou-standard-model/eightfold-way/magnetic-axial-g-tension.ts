@@ -13,6 +13,8 @@ export default remark({
   computation: {
     engine: "mpmath",
     script: "computations/probes/magnetic_moment_definition/magnetic_moment_definition_probe.py",
+    witness:
+      "computations/probes/magnetic_moment_definition/magnetic-moment-definition.witness.json",
     status: "verified",
   },
   tags: ["magnetic-moment", "axial-coupling", "comparison"],

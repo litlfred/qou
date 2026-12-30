@@ -25,6 +25,12 @@ export default remark({
     "jarlskog-invariant",
     "empirical-comparison",
   ],
+  computation: {
+    engine: "mpmath",
+    script: "computations/standard_model/ckm_full_3gen_jarlskog_probe.py",
+    witness: "computations/standard_model/ckm-full-3gen-jarlskog.witness.json",
+    status: "verified",
+  },
   authorNotes: [
     {
       kind: "status",

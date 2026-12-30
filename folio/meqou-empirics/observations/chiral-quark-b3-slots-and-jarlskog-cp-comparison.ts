@@ -23,6 +23,15 @@ export default remark({
     "cp-violation",
     "benchmarks",
   ],
+  computation: {
+    engine: "mpmath",
+    script:
+      "computations/eightfold_way/sm_wall3_chiral_b3_jarlskog_probe.py",
+    witness:
+      "computations/eightfold_way/sm-wall3-chiral-b3-jarlskog.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
     {
       kind: "status",

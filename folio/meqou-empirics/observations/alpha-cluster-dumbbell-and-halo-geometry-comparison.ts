@@ -31,6 +31,14 @@ export default remark({
     "r-matrix",
     "benchmarks",
   ],
+  computation: {
+    engine: "mpmath",
+    script: "computations/probes/alpha_cluster_dumbbell_be8_and_halo_probe.py",
+    witness:
+      "computations/probes/alpha-cluster-dumbbell-be8-and-halo-probe.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
     {
       kind: "status",

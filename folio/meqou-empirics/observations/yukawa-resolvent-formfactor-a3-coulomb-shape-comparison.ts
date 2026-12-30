@@ -23,6 +23,15 @@ export default remark({
     "cal-pi",
     "benchmarks",
   ],
+  computation: {
+    engine: "mpmath",
+    script:
+      "computations/eightfold_way/eightfold_yukawa_resolvent_formfactor_a3_cde_probe.py",
+    witness:
+      "computations/eightfold_way/eightfold-yukawa-resolvent-formfactor-a3-cde.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
     {
       kind: "status",
