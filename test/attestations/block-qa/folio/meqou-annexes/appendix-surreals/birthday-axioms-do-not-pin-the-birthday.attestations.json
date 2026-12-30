@@ -7,6 +7,62 @@
     "path": "folio/meqou-annexes/appendix-surreals/birthday-axioms-do-not-pin-the-birthday"
   },
   "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bb9a3ddb0bf4",
+          "ts": "cf9d6dd4cbcb",
+          "lean": "486a0224f1e3",
+          "lean_statement": "1acc12e01b5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:36.432Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "notes": "Lean birthday_axioms_do_not_pin_the_birthday (QOU/Observations/BirthdayFaithful.lean:230, sorry-free, std axioms) gives one BirthdayField structure on ℝ* (the six axioms of BirthdayField, birthday = flatBirthday) with birthday ≤ 1 everywhere and failing birthday n = n (at n = 2), plus birthday (n : K) ≤ n in every model by induction via birthday_add_le and birthday_one: exactly the statement's flat-model independence and upper bound, by the narrative's route. Minor: part 2 is stated for K : Type (universe 0) only."
+      },
+      {
+        "field_hash": {
+          "md": "3eadf288821e",
+          "ts": "cf9d6dd4cbcb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:surreals-agreement-review-2026-12-07 at 2026-12-07T23:52:36.432Z (md hash bb9a3ddb0bf4) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:surreals-agreement-review-2026-12-07",
+          "reviewed_at": "2026-12-07T23:52:36.432Z",
+          "md": "bb9a3ddb0bf4"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "b269a3eac2bc",
+          "ts": "cf9d6dd4cbcb",
+          "lean": "486a0224f1e3",
+          "lean_statement": "1acc12e01b5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T23:10:16.080Z",
+        "reviewed_sha": "2e7a35721695d1840855af7e0c261a86962e2bea",
+        "notes": "RT-3 pass 27-29 fix (owner card 2026-12-22 23:07Z): wording or scope corrected; the Lean statement is unchanged and still matches the corrected statement."
+      }
+    ],
     "trap-negation-contrast": [
       {
         "field_hash": {
@@ -62,6 +118,23 @@
         "severity": "minor",
         "evidence": "5 spaced em-dashes in 475 words (~1 per 95); several append afterthoughts rather than mark parentheticals ('- they are all upper bounds, and correspondingly weak'; '- a point worth keeping separate')",
         "notes": "proposed: convert the two appended-afterthought dashes to full stops or semicolons; the two true parentheticals are fine"
+      },
+      {
+        "field_hash": {
+          "md": "b269a3eac2bc",
+          "ts": "cf9d6dd4cbcb",
+          "lean": "dcbba6d1fa29",
+          "lean_statement": "3574fd44fc93"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 6): folio/meqou-annexes/appendix-surreals/birthday-axioms-do-not-pin-the-birthday.md still has 5 spaced em-dashes in ~475 words, including appended afterthought dashes ('— they are all upper bounds, and correspondingly weak'; '— a point worth keeping separate')."
       }
     ],
     "trap-triples": [
@@ -119,6 +192,23 @@
         "severity": "major",
         "evidence": "block-final clause narrates its own emphasis: '- a point worth keeping separate, because the limit-transfer results are sometimes read as needing the surreal carrier'",
         "notes": "proposed: 'The limit-transfer results are sometimes read as needing the surreal carrier when they need only its birthday-free part.' (state it; drop 'a point worth keeping separate')"
+      },
+      {
+        "field_hash": {
+          "md": "b269a3eac2bc",
+          "ts": "cf9d6dd4cbcb",
+          "lean": "dcbba6d1fa29",
+          "lean_statement": "3574fd44fc93"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 6): folio/meqou-annexes/appendix-surreals/birthday-axioms-do-not-pin-the-birthday.md:47 still narrates its own emphasis ('— a point worth keeping separate, because the limit-transfer results are sometimes read as needing the surreal carrier')."
       }
     ],
     "trap-thesis-restatement": [
@@ -195,62 +285,6 @@
         "severity": "minor",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
         "notes": "no manufactured construction of this class found; no fix needed"
-      }
-    ],
-    "proof-narrative-lean-equiv": [
-      {
-        "field_hash": {
-          "md": "bb9a3ddb0bf4",
-          "ts": "cf9d6dd4cbcb",
-          "lean": "486a0224f1e3",
-          "lean_statement": "1acc12e01b5c"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:surreals-agreement-review-2026-12-07",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-07T23:52:36.432Z",
-        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
-        "notes": "Lean birthday_axioms_do_not_pin_the_birthday (QOU/Observations/BirthdayFaithful.lean:230, sorry-free, std axioms) gives one BirthdayField structure on ℝ* (the six axioms of BirthdayField, birthday = flatBirthday) with birthday ≤ 1 everywhere and failing birthday n = n (at n = 2), plus birthday (n : K) ≤ n in every model by induction via birthday_add_le and birthday_one: exactly the statement's flat-model independence and upper bound, by the narrative's route. Minor: part 2 is stated for K : Type (universe 0) only."
-      },
-      {
-        "field_hash": {
-          "md": "3eadf288821e",
-          "ts": "cf9d6dd4cbcb"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:format-carryforward-2026-12-18",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-18T14:16:51.870479Z",
-        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
-        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:surreals-agreement-review-2026-12-07 at 2026-12-07T23:52:36.432Z (md hash bb9a3ddb0bf4) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
-        "carried_from": {
-          "reviewer": "agent:surreals-agreement-review-2026-12-07",
-          "reviewed_at": "2026-12-07T23:52:36.432Z",
-          "md": "bb9a3ddb0bf4"
-        }
-      },
-      {
-        "field_hash": {
-          "md": "b269a3eac2bc",
-          "ts": "cf9d6dd4cbcb",
-          "lean": "486a0224f1e3",
-          "lean_statement": "1acc12e01b5c"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:illustrations-thread-2026-12-22",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-22T23:10:16.080Z",
-        "reviewed_sha": "2e7a35721695d1840855af7e0c261a86962e2bea",
-        "notes": "RT-3 pass 27-29 fix (owner card 2026-12-22 23:07Z): wording or scope corrected; the Lean statement is unchanged and still matches the corrected statement."
       }
     ]
   }

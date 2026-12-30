@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-30T15:37:30.274619+00:00",
-  "commitSha": "653284ca44a084658d25bae6a10ab8d937b44c30",
+  "computedAt": "2026-12-30T18:04:02.817290+00:00",
+  "commitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
   "assertions": [
     {
       "name": "regime_I_all_chains_on_koszul_diagonal",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 110,
+  "durationMs": 14,
   "computation": "anick-koszul-gs-unification",
   "scriptFile": "anick_koszul_gs_unification_probe.py",
-  "scriptHash": "beee662e1945",
-  "scriptCommitSha": "653284ca44a084658d25bae6a10ab8d937b44c30",
+  "scriptHash": "6466238dc346",
+  "scriptCommitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -68,13 +68,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -509,5 +511,7 @@
       "quantized_spectral_polynomial": "(e1 + e2 - (delta + 1)*I)*(e1 + e2 - (delta - 1)*I) = 0",
       "exact_symbolic_verified": true
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact integer and SymPy polynomial Anick-Koszul and Nil-Coxeter combinatorics; never reads q0"
 }
