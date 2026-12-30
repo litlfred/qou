@@ -1,3 +1,4 @@
+/- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.RingTheory.PowerSeries.Order
 import QOU.Nuclear.TetrahedronEdgeQWeylBridge
@@ -36,31 +37,9 @@ set_option autoImplicit false
 
 namespace QOU.Nuclear.TetrahedronEdgeQWeylBridge
 
-open PowerSeries Matrix
+open PowerSeries
 open QOU.QBeta.TetBlockFactorisation
 open QOU.Archimedean.TetraplecticNahmQuadraticClassification
-
-/-- Equality of principal left ideals `A · Â_Δ = A · Â'_Δ = A · Â''_Δ` in any `R`-algebra `A`,
-since `-ẑ`, `-qHalf • ẑ'`, and `-ẑ''` are invertible in `A`. -/
-theorem QWeylTetrahedron.ahatOp_leftIdeal_equiv
-    {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] {qHalf : Rˣ}
-    (T : QWeylTetrahedron R A qHalf) (x : A) :
-    ((∃ u : A, x = u * T.ahatOp) ↔ (∃ v : A, x = v * T.ahatOp')) ∧
-      ((∃ v : A, x = v * T.ahatOp') ↔ (∃ w : A, x = w * T.ahatOp'')) := by
-  have hcyc : ∀ (a b c : A),
-      (∃ u1 : A, b = u1 * a) → (∃ u2 : A, c = u2 * b) → (∃ u3 : A, a = u3 * c) →
-      ((∃ u : A, x = u * a) ↔ (∃ v : A, x = v * b)) := by
-    intro a b c ⟨u1, hb⟩ ⟨u2, hc⟩ ⟨u3, ha⟩
-    constructor
-    · rintro ⟨u, rfl⟩
-      exact ⟨u * u3 * u2, by rw [ha, hc]; simp [mul_assoc]⟩
-    · rintro ⟨v, rfl⟩
-      exact ⟨v * u1, by rw [hb]; simp [mul_assoc]⟩
-  have h1 : ∃ u1 : A, T.ahatOp' = u1 * T.ahatOp := ⟨-(T.z : A), T.ahatOp'_eq_neg_z_mul_ahatOp⟩
-  have h2 : ∃ u2 : A, T.ahatOp'' = u2 * T.ahatOp' :=
-    ⟨-((qHalf : R) • (T.zp : A)), T.ahatOp''_eq_neg_qHalf_zp_mul_ahatOp'⟩
-  have h3 : ∃ u3 : A, T.ahatOp = u3 * T.ahatOp'' := ⟨-(T.zpp : A), T.ahatOp_eq_neg_zpp_mul_ahatOp''⟩
-  exact ⟨hcyc _ _ _ h1 h2 h3, hcyc _ _ _ h2 h3 h1⟩
 
 /-- Direct action of `seqZpp q` (`x ↦ q⁻¹ x`) on mapped `bDeltaN N` and `bDeltaInf` whenever
 `φ : PowerSeries ℤ →+* R` sends `X ↦ (q : R)`. -/
@@ -120,26 +99,7 @@ theorem exists_injective_laurent_recipient_for_blocks :
 /-- **Complete Master Theorem for `prop:tetrahedron-edge-q-weyl-bridge`.** -/
 theorem tetrahedron_edge_q_weyl_bridge_complete :
     -- Item 1: non-vacuity on End_R(ℤ → R) + Z₃ triality & Â-ideal on arbitrary R-algebras A
-    ((∀ (R : Type) [CommRing R] (qHalf : Rˣ),
-        Nonempty (QWeylTetrahedron R (Module.End R (ℤ → R)) qHalf)) ∧
-      (∀ (R : Type) [CommRing R] (qHalf : Rˣ) (A : Type) [Ring A] [Algebra R A]
-          (T : QWeylTetrahedron R A qHalf),
-        T.rotate.rotate.rotate = T ∧
-        (T.zp : A) * T.zpp * T.z = -((qHalf : R) • (1 : A)) ∧
-        (T.zpp : A) * T.z * T.zp = -((qHalf : R) • (1 : A)) ∧
-        T.ahatOp' = -(T.z : A) * T.ahatOp ∧
-        T.ahatOp'' = -((qHalf : R) • (T.zp : A)) * T.ahatOp' ∧
-        T.ahatOp = -(T.zpp : A) * T.ahatOp'' ∧
-        (∀ x : A,
-          ((∃ u : A, x = u * T.ahatOp) ↔ (∃ v : A, x = v * T.ahatOp')) ∧
-          ((∃ v : A, x = v * T.ahatOp') ↔ (∃ w : A, x = w * T.ahatOp''))) ∧
-        (∀ (M : Type) [AddCommGroup M] [Module A M] (B : M),
-          (T.ahatOp • B = 0 ↔ T.ahatOp' • B = 0) ∧
-          (T.ahatOp' • B = 0 ↔ T.ahatOp'' • B = 0))) ∧
-      (∀ (R : Type) [CommRing R] (A : Type) [Ring A] [Algebra R A]
-          (T1 : QWeylTetrahedron R A 1),
-        T1.ahatOp' = (T1.z : A) + ↑T1.zp⁻¹ - 1 ∧
-        T1.ahatOp'' = (T1.zp : A) + ↑T1.zpp⁻¹ - 1)) ∧
+    type_of% qweyl_tetrahedron_item1_complete ∧
     -- Item 2: both second-order Jet2 Heisenberg shadow and first-order Jet1 derivation shadow
     (∀ (R : Type) [CommRing R] (A : Type) [Ring A] [Algebra R A],
       (∀ (Z Z' Z₂ Z'₂ : A) (q₁ ħ : R),
@@ -173,29 +133,8 @@ theorem tetrahedron_edge_q_weyl_bridge_complete :
       (∀ (R : Type) [CommRing R] [Algebra ℚ R],
         X * d⁄dX (tetBulkDilog R) = tetBoundaryLog R)) ∧
     -- Item 4: Weyl monomial braiding, m × n Neumann–Zagier gluing, and m = n adjugate corollary
-    ((∀ (n : ℕ) (R : Type) [CommRing R] (q : Rˣ) (a b a' b' : Fin n → ℤ),
-        weylMonomial q a b * weylMonomial q a' b' =
-          ((q ^ sympPair a b a' b' : Rˣ) : R) • (weylMonomial q a' b' * weylMonomial q a b)) ∧
-      (∀ (m n : ℕ) (R : Type) [CommRing R] [Nontrivial R] (q : Rˣ),
-        (∀ d : ℤ, q ^ d = 1 → d = 0) →
-        ∀ (A B : Matrix (Fin m) (Fin n) ℤ),
-          ((∀ i k, weylMonomial q (A i) (B i) * weylMonomial q (A k) (B k) =
-            weylMonomial q (A k) (B k) * weylMonomial q (A i) (B i)) ↔ (A * Bᵀ).IsSymm)) ∧
-      (∀ (n : ℕ) (R : Type) [CommRing R] [Nontrivial R] (q : Rˣ),
-        (∀ d : ℤ, q ^ d = 1 → d = 0) →
-        ∀ (A B : Matrix (Fin n) (Fin n) ℤ),
-          (∀ i k, weylMonomial q (A i) (B i) * weylMonomial q (A k) (B k) =
-            weylMonomial q (A k) (B k) * weylMonomial q (A i) (B i)) →
-          clearedNahmForm A B = -B.adjugate * A ∧
-          (B.det • clearedNahmForm A B).IsSymm)) := by
-  refine ⟨⟨nonempty_qWeylTetrahedron, ?_, ?_⟩, ?_, ?_, ?_⟩
-  · intro R _ qHalf A _ _ T
-    exact ⟨T.rotate_three, T.prod_cyclic_rot1, T.prod_cyclic_rot2,
-      T.ahatOp'_eq_neg_z_mul_ahatOp, T.ahatOp''_eq_neg_qHalf_zp_mul_ahatOp',
-      T.ahatOp_eq_neg_zpp_mul_ahatOp'', T.ahatOp_leftIdeal_equiv,
-      fun M _ _ B => T.ahatOp_smul_eq_zero_iff B⟩
-  · intro R _ A _ _ T1
-    exact T1.classical_triality_at_one
+    type_of% neumann_zagier_gluing_and_nahm_symmetry_complete := by
+  refine ⟨qweyl_tetrahedron_item1_complete, ?_, ?_, neumann_zagier_gluing_and_nahm_symmetry_complete⟩
   · intro R _ A _ _
     exact ⟨fun Z Z' Z₂ Z'₂ q₁ ħ => jet2_qweyl_iff_heisenberg Z Z' Z₂ Z'₂ q₁ ħ,
       fun z Z' ħ => jet1_qweyl_iff_derivation z Z' ħ⟩
@@ -205,8 +144,5 @@ theorem tetrahedron_edge_q_weyl_bridge_complete :
       fun N n => ⟨ahat_bDeltaN_eq_qPow_rem N n, qPow_dvd_ahat_bDeltaN N n⟩,
       ahat_bDeltaInf_eq_zero,
       eulerDeriv_tetBulkDilog⟩
-  · refine ⟨fun _ _ _ q a b a' b' => weylMonomial_braiding q a b a' b',
-      fun _ _ _ _ _ _ hq A B => glued_weylMonomials_commute_iff_isSymm hq A B,
-      fun _ _ _ _ _ hq A B hcomm => ⟨rfl, clearedNahmForm_symm_of_commuting_glued_monomials hq hcomm⟩⟩
 
 end QOU.Nuclear.TetrahedronEdgeQWeylBridge

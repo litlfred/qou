@@ -1,17 +1,20 @@
+/- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice
 
 /-!
-# Co-Located Complete Proof Bundle for `prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb`
+# Complete Proof Bundle for `prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb`
 
-Extends [`QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice`](../../quantum-observable-universe/lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean)
+Extends [`QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice`](KashiwaraCrystalAndA3D3RootLattice.lean)
 with the explicit `ℚ`-dual weight-lattice isomorphism `P(A₃) ≃ D₃*` and the exact characterization
 of `D₃*` as the body-centered cubic (`BCC`) half-integer lattice
 `ℤ³ ∪ (ℤ³ + (1/2, 1/2, 1/2)) = {½ a | a ∈ ℤ³, a₀ ≡ a₁ ≡ a₂ (mod 2)}`, then bundles all three
-items of [`prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb`](kashiwara-crystal-a3-d3-and-watson-fcc-coulomb.md)
+items of `prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb`
 into `kashiwara_crystal_a3_d3_and_watson_fcc_coulomb_complete` (`0 ℝ`, `0 sorry`).
 
 -- Ref: [leitner2026] prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb — content block
 -/
+
+set_option autoImplicit false
 
 namespace QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice
 
@@ -38,14 +41,17 @@ theorem a3ToD3VecQ_preserves_inner {μ ν : Fin 4 → ℚ}
   have hμ3 : μ 3 = -(μ 0 + μ 1 + μ 2) := by linarith
   have hν3 : ν 3 = -(ν 0 + ν 1 + ν 2) := by linarith
   rw [Fin.sum_univ_three, Fin.sum_univ_four]
-  simp only [a3ToD3VecQ, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+  dsimp only [a3ToD3VecQ]
+  change (μ 0 + μ 1) * (ν 0 + ν 1) + (μ 0 + μ 2) * (ν 0 + ν 2) + (μ 0 + μ 3) * (ν 0 + ν 3) =
+    μ 0 * ν 0 + μ 1 * ν 1 + μ 2 * ν 2 + μ 3 * ν 3
   rw [hμ3, hν3]
   ring
 
 /-- Left and right inverse laws for `a3ToD3VecQ` and `d3ToA3VecQ`. -/
 theorem d3ToA3VecQ_zero_sum (w : Fin 3 → ℚ) :
     d3ToA3VecQ w 0 + d3ToA3VecQ w 1 + d3ToA3VecQ w 2 + d3ToA3VecQ w 3 = 0 := by
-  simp only [d3ToA3VecQ, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+  let s := (w 0 + w 1 + w 2) / 2
+  change s + (w 0 - s) + (w 1 - s) + (w 2 - s) = 0
   ring
 
 theorem a3ToD3VecQ_d3ToA3VecQ (w : Fin 3 → ℚ) :
@@ -93,7 +99,11 @@ theorem d3DualLatticeQ_eq_bccHalfLatticeQ :
     rcases hw _ h110 with ⟨k01, hk01⟩
     rcases hw _ h011 with ⟨k12, hk12⟩
     rw [Fin.sum_univ_three] at ha0 ha1 ha2 hk01 hk12
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at ha0 ha1 ha2 hk01 hk12
+    change w 0 * ((2 : ℤ) : ℚ) + w 1 * ((0 : ℤ) : ℚ) + w 2 * ((0 : ℤ) : ℚ) = (a0 : ℚ) at ha0
+    change w 0 * ((0 : ℤ) : ℚ) + w 1 * ((2 : ℤ) : ℚ) + w 2 * ((0 : ℤ) : ℚ) = (a1 : ℚ) at ha1
+    change w 0 * ((0 : ℤ) : ℚ) + w 1 * ((0 : ℤ) : ℚ) + w 2 * ((2 : ℤ) : ℚ) = (a2 : ℚ) at ha2
+    change w 0 * ((1 : ℤ) : ℚ) + w 1 * ((1 : ℤ) : ℚ) + w 2 * ((0 : ℤ) : ℚ) = (k01 : ℚ) at hk01
+    change w 0 * ((0 : ℤ) : ℚ) + w 1 * ((1 : ℤ) : ℚ) + w 2 * ((1 : ℤ) : ℚ) = (k12 : ℚ) at hk12
     have hw0 : w 0 = (a0 : ℚ) / 2 := by push_cast at ha0; linarith
     have hw1 : w 1 = (a1 : ℚ) / 2 := by push_cast at ha1; linarith
     have hw2 : w 2 = (a2 : ℚ) / 2 := by push_cast at ha2; linarith
