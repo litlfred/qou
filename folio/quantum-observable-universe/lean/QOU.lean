@@ -5541,6 +5541,7 @@ import QOU.Nuclear.BetaAnalogIsospinSplit
 import QOU.Nuclear.BetaAverageVsArranged
 import QOU.Nuclear.BetaDifferenceIsospinSlope
 import QOU.Nuclear.BetaScaleIndependence
+import QOU.Nuclear.BeyondETFShellPairingSU4WignerAndRPACorrelationPullbackBridge
 import QOU.Nuclear.BondEnergyPerContact
 import QOU.Nuclear.BetaStepScale
 import QOU.Nuclear.BirkhoffAmplitudeE
