@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T02:46:41Z",
- "generatedBy": "preview-index.yml run 52665376429",
+ "generatedAt": "2026-12-30T02:53:22Z",
+ "generatedBy": "preview-index.yml run 52666234302",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -304,18 +304,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_07f1ab4f40d2427a81101017b4d5f3de"
    }
-  },
-  {
-   "number": 21677,
-   "title": "Target 5 step 10b: Coulomb premise holds; heavy over-binding is ~29 MeV with exchange",
-   "stage": "ready",
-   "labels": [],
-   "head": "fcdc608228ffa192257d9ba556b840de5fba803a",
-   "branch": "claude/project-thread-7376v6",
-   "updatedAt": "2026-12-30T01:09:28Z",
-   "createdAt": "2026-12-30T01:09:28Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21673,
