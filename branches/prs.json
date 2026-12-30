@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T12:29:02Z",
- "generatedBy": "preview-index.yml run 52749792785",
+ "generatedAt": "2026-12-30T13:11:43Z",
+ "generatedBy": "preview-index.yml run 52756749732",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,407 @@
  },
  "prs": [
   {
+   "number": 21763,
+   "title": "bib(references): enrich 23 disjoint CSL-JSON records from Samples 14-15 Crossref audit (qou-au9r, qou-auec, qou-aufc)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "93f33f46b91e8b9d1fdd74ff325a631b08842bbd",
+   "branch": "claude/bibliography-csl-hygiene-batch4-2026-12-30",
+   "updatedAt": "2026-12-30T13:10:23Z",
+   "createdAt": "2026-12-30T13:10:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 21759,
+   "title": "mass(muon-4_1): discrete-chart half-density Jacobian, 4_1 complex-saddle parity, & instanton resurgence bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e4a5e3b3fdc415abdfaf00a94cdcef50d80cbf61",
+   "branch": "antigravity/muon-41-instanton-resurgence-2026-12-30",
+   "updatedAt": "2026-12-30T13:07:46Z",
+   "createdAt": "2026-12-30T13:05:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21761,
+   "title": "Audit: per-PR review of the 12-24..26 Wave bridges (26 bridges, report only)",
+   "stage": "draft",
+   "labels": [],
+   "head": "6e3efc86a8977062f2eca6270a22243561e4687e",
+   "branch": "claude/wave-bridges-review-2026-12-30",
+   "updatedAt": "2026-12-30T13:07:35Z",
+   "createdAt": "2026-12-30T13:07:35Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21758,
+   "title": "Imported formulas on the accuracy page: per-row ledger of the 84 Bridge-module rows",
+   "stage": "draft",
+   "labels": [],
+   "head": "004610727ecb6e030182b6fbb1aba6b33c89bcb9",
+   "branch": "claude/imported-formula-ledger-2026-12-30",
+   "updatedAt": "2026-12-30T13:04:19Z",
+   "createdAt": "2026-12-30T13:04:19Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21757,
+   "title": "alpha(qou-afb4): spin-1/2 dressed ceiling, exact A4* Clifford sign anatomy & dynamical -h^2 bridge",
+   "stage": "ready",
+   "labels": [],
+   "head": "240cb7763bc5134efa049cddff359b9d723becfc",
+   "branch": "antigravity/alpha-spin-half-dressed-ceiling-qou-afb4-2026-12-30",
+   "updatedAt": "2026-12-30T13:03:39Z",
+   "createdAt": "2026-12-30T13:03:39Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21755,
+   "title": "sm(weinberg): exact 2-loop 3-stage LR running, #20190 rematching/D-parity audit, and F8<->F40 reduction",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ca1f6297697f9ba7813b10cf176c784904e83c3f",
+   "branch": "antigravity/weinberg-3stage-2loop-and-f8-s5-closure-2026-12-30",
+   "updatedAt": "2026-12-30T13:02:58Z",
+   "createdAt": "2026-12-30T13:00:33Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21501,
+   "title": "More pages fully proved in Lean, with corrections (issues 21420\u201321478)",
+   "stage": "ready",
+   "labels": [
+    "needs-repin"
+   ],
+   "head": "d644974c866913a8672ff467a378b5b647c77adb",
+   "branch": "claude/twenty-two-proved-pages-2026-12-29",
+   "updatedAt": "2026-12-30T12:58:35Z",
+   "createdAt": "2026-12-29T08:32:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
+   }
+  },
+  {
+   "number": 20814,
+   "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "needs-repin"
+   ],
+   "head": "a50c7340c29394f387a0a4532942c9ed41d09a70",
+   "branch": "claude/project-thread-ggi35j",
+   "updatedAt": "2026-12-30T12:58:08Z",
+   "createdAt": "2026-12-27T14:45:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
+   }
+  },
+  {
+   "number": 21751,
+   "title": "Filtration story: degree 2 for every word length (Lean), and the degree-2 symbol of every pure three-strand word (probe, audit)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4383ef523d58870e92d7e276fbdf7bcf4780e06f",
+   "branch": "claude/filtration-story-second-order-all-lengths-2026-12-30",
+   "updatedAt": "2026-12-30T12:55:48Z",
+   "createdAt": "2026-12-30T12:41:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRq5DQ2E9WYR3PV4nNj"
+   }
+  },
+  {
+   "number": 21754,
+   "title": "feat(beta): wire #18902/#18907/#18908 into ACCURACY.md Table 3.4a and close pure-QOU Cloudy-Bag n-p EM & 1u quenching",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b600a2f973878d44c408ce1c664feacaf358aad2",
+   "branch": "antigravity/beta-decay-accuracy-closer-2026-12-30",
+   "updatedAt": "2026-12-30T12:54:57Z",
+   "createdAt": "2026-12-30T12:51:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21753,
+   "title": "mass(F31/F33): FKP deck-group uniqueness, canonical 12 tetrahedra, & connected H\u2084(q) braid-axis bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "28b5e68d2b04a737c32e4f23d1237c5ff99c4c26",
+   "branch": "antigravity/mass-f31-f33-2026-12-30",
+   "updatedAt": "2026-12-30T12:49:15Z",
+   "createdAt": "2026-12-30T12:47:02Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21752,
+   "title": "lean,alpha: F36 two-prime Markov/single-Haar obstruction, product-Haar uniqueness, and K\u00e4ll\u00e9n\u2013Lehmann vs one-loop ceiling sign dichotomy",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c68fa68f9acf2646bb587bd8f3f12daaf43f9cd0",
+   "branch": "antigravity/alpha-f36-haar-obstruction-and-screening-sign-2026-12-30",
+   "updatedAt": "2026-12-30T12:45:42Z",
+   "createdAt": "2026-12-30T12:43:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21750,
+   "title": "sm(ckm-mass): Unimodular quantum-cup CKM closure (all 13 PDG <=1.12\u03c3, zero N40), #20201 GMO nonet lift, & #20164/#21339 BD-1 x SO(10) bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c2a75188b1a6d876c0c366f6679265c42cdb6add",
+   "branch": "antigravity/w7-ckm-mass-derivation",
+   "updatedAt": "2026-12-30T12:45:37Z",
+   "createdAt": "2026-12-30T12:41:33Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21513,
+   "title": "Lean: one rule for the surface constants of 1/\u03b1 and the electroweak relation",
+   "stage": "ready",
+   "labels": [],
+   "head": "4cee1b78852daf56132b908ab16b20edd2b66524",
+   "branch": "claude/surface-constant-carriers",
+   "updatedAt": "2026-12-30T12:44:32Z",
+   "createdAt": "2026-12-29T09:06:08Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 21486,
+   "title": "A charged strand does not supply the constant term of 1/\u03b1 (Lean and note)",
+   "stage": "ready",
+   "labels": [],
+   "head": "70d12d4fd704b71275feaf23e02694cacdbb7afc",
+   "branch": "claude/constant-term-response",
+   "updatedAt": "2026-12-30T12:44:32Z",
+   "createdAt": "2026-12-29T08:07:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 21421,
+   "title": "Muon gap: five leads tested, and no map joins the muon and tau words (Lean)",
+   "stage": "ready",
+   "labels": [],
+   "head": "4ced62d2fda15acd2b83a22ef5a97ae0efa1fcdd",
+   "branch": "claude/muon-five-leads",
+   "updatedAt": "2026-12-30T12:44:32Z",
+   "createdAt": "2026-12-28T21:28:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 21747,
+   "title": "StandardModel: EM/isospin nucleon moments (\u03bc_p/\u03bc_n), #21053/F8 Weinberg criterion & v_weak Arakelov-Hodge tail closure",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "07c153b737353a1a94341811f17d5e2322998f24",
+   "branch": "antigravity/charge-isospin-weinberg-arakelov-closure-2026-12-30",
+   "updatedAt": "2026-12-30T12:39:04Z",
+   "createdAt": "2026-12-30T12:32:45Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21746,
+   "title": "lean,alpha: photon-vertex \u03c3\u2080\u03c3\u2081\u207b\u00b9 cubic bar-odd -h\u00b2 extraction, qou-afb0 non-perturbative bridge, and 85-dps certified witness",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "8e6b3d942bac6f769061fd5c9956ea96c1f57cc4",
+   "branch": "antigravity/alpha-photon-vertex-cubic-and-nonpert-bridge-2026-12-30",
+   "updatedAt": "2026-12-30T12:39:01Z",
+   "createdAt": "2026-12-30T12:30:36Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21749,
+   "title": "Carrier lint: restore the baseline swept off main",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ebfc31703fe1683e9fb2b1f0952a4b9afd1eb863",
+   "branch": "claude/carrier-lint-baseline-restore-2026-12-30",
+   "updatedAt": "2026-12-30T12:38:46Z",
+   "createdAt": "2026-12-30T12:37:57Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSvKFzH2GwGT1vKdZ"
+   }
+  },
+  {
+   "number": 20405,
+   "title": "audit(n18): Verma exterior cube vanishes at every depth for almost every weight; \u03bb = \u22121 exact to depth 40",
+   "stage": "ready",
+   "labels": [],
+   "head": "a7aea2a11f4dbca7610aa83305c266bd9cc6ac16",
+   "branch": "claude/verma-every-depth-generic",
+   "updatedAt": "2026-12-30T12:37:07Z",
+   "createdAt": "2026-12-27T03:29:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+   }
+  },
+  {
+   "number": 21748,
+   "title": "content,qa(qou-sm3f): wire post-#21664 paper blocks and 4-key attestations for letters-of-degree-three and def:standard-model",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c0ac5d5e95af5935ea03af3f3412937afd1b27cd",
+   "branch": "claude/sm3f-post-split-paper-ts-wiring-2026-12-30",
+   "updatedAt": "2026-12-30T12:34:16Z",
+   "createdAt": "2026-12-30T12:34:13Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
+   }
+  },
+  {
+   "number": 21499,
+   "title": "math(mass-tower): exterior cube of the slot module vanishes at \u03bb = \u22121, every depth, generic q",
+   "stage": "ready",
+   "labels": [],
+   "head": "60dac4ed00920a89dd28b9b8d2d274f3aad42814",
+   "branch": "claude/verma-cube-lambda-minus-one-proof",
+   "updatedAt": "2026-12-30T12:32:10Z",
+   "createdAt": "2026-12-29T08:28:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+   }
+  },
+  {
+   "number": 21511,
+   "title": "Confinement: SU(3) area law on the full four-dimensional lattice for beta up to 3/10",
+   "stage": "ready",
+   "labels": [],
+   "head": "28f6e846353ef539e5b75c172309988808840f6d",
+   "branch": "claude/confinement-time-layers-2026-12-29",
+   "updatedAt": "2026-12-30T12:32:07Z",
+   "createdAt": "2026-12-29T09:02:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
+   }
+  },
+  {
+   "number": 21440,
+   "title": "Derive the photon pair loop in a field from a phase on the links",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "43b79ddf614902742333c4279f4e4920cf1acfdd",
+   "branch": "claude/project-thread-7slu9k",
+   "updatedAt": "2026-12-30T12:31:57Z",
+   "createdAt": "2026-12-28T22:27:10Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21656,
+   "title": "One spin 1/2 strand at vanishing field: no uniform constant at zero mass, one-loop floor at a gap",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "151c3bf787394be1c1a439ee06a2fd55291fbf97",
+   "branch": "claude/fine-structure-spin-half-zero-field-2026-12-29",
+   "updatedAt": "2026-12-30T12:31:55Z",
+   "createdAt": "2026-12-30T00:11:34Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9g5EQ79ercrzuSuHihRkFi"
+   }
+  },
+  {
+   "number": 21651,
+   "title": "One spin 1/2 strand near zero mass: vacuum energy within C t of one loop",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "dafc49d237d8342edb4afe899bf803544f4cfc70",
+   "branch": "claude/fine-structure-spin-half-near-one-loop-2026-12-29",
+   "updatedAt": "2026-12-30T12:31:51Z",
+   "createdAt": "2026-12-29T23:54:42Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9g5EQ79ercrzuSuHihRkFi"
+   }
+  },
+  {
+   "number": 21705,
+   "title": "Target 5 step 11: cell over-counting at heavy A (scope a, nothing wired)",
+   "stage": "ready",
+   "labels": [],
+   "head": "c5fdeca7efbae7bf1d45f3a37089451612a9824c",
+   "branch": "claude/project-thread-7376v6",
+   "updatedAt": "2026-12-30T12:31:46Z",
+   "createdAt": "2026-12-30T02:57:10Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21745,
    "title": "Paper prose: six remaining 'substrate' uses become 'aether'",
    "stage": "draft",
@@ -136,23 +537,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
-   }
-  },
-  {
-   "number": 21741,
-   "title": "scripts,scorecard: fix post-#21664 /en/lean/ dead link, meqou-* generator paths, and 3 db095685eb1 witness stamps",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "df05c7d363e7683efa0bfc54fa76774f6b1b20b9",
-   "branch": "claude/post-split-site-and-scorecard-generator-2026-12-30",
-   "updatedAt": "2026-12-30T12:23:45Z",
-   "createdAt": "2026-12-30T12:23:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
    }
   },
   {
@@ -204,57 +588,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 21656,
-   "title": "One spin 1/2 strand at vanishing field: no uniform constant at zero mass, one-loop floor at a gap",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "151c3bf787394be1c1a439ee06a2fd55291fbf97",
-   "branch": "claude/fine-structure-spin-half-zero-field-2026-12-29",
-   "updatedAt": "2026-12-30T12:08:34Z",
-   "createdAt": "2026-12-30T00:11:34Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9g5EQ79ercrzuSuHihRkFi"
-   }
-  },
-  {
-   "number": 21651,
-   "title": "One spin 1/2 strand near zero mass: vacuum energy within C t of one loop",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "dafc49d237d8342edb4afe899bf803544f4cfc70",
-   "branch": "claude/fine-structure-spin-half-near-one-loop-2026-12-29",
-   "updatedAt": "2026-12-30T12:08:30Z",
-   "createdAt": "2026-12-29T23:54:42Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9g5EQ79ercrzuSuHihRkFi"
-   }
-  },
-  {
-   "number": 21501,
-   "title": "More pages fully proved in Lean, with corrections (issues 21420\u201321478)",
-   "stage": "ready",
-   "labels": [
-    "needs-repin"
-   ],
-   "head": "7d4243ca161df08042a859c3c10e2471bdd47861",
-   "branch": "claude/twenty-two-proved-pages-2026-12-29",
-   "updatedAt": "2026-12-30T12:08:29Z",
-   "createdAt": "2026-12-29T08:32:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu13brdowhb1cgNeyZKu6r99"
    }
   },
   {
@@ -578,24 +911,6 @@
    }
   },
   {
-   "number": 20814,
-   "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "needs-repin"
-   ],
-   "head": "800eb75d1c2920cd6f08a12037d448d89491dbb6",
-   "branch": "claude/project-thread-ggi35j",
-   "updatedAt": "2026-12-30T12:07:55Z",
-   "createdAt": "2026-12-27T14:45:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
-   }
-  },
-  {
    "number": 21734,
    "title": "scripts(qou-5vkl,qou-f4ej): migrate 16 disjoint audit/QA scripts to post-#21664 meqou-* paper roots and FQN lookup",
    "stage": "merge",
@@ -610,40 +925,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_d366d3f8742e4f4da683407b1186f947"
-   }
-  },
-  {
-   "number": 21731,
-   "title": "docs,scripts(qou-c69j): record Dec-30 owner rulings/+12h grant and upgrade lean-validation-sync.py for meqou-* & MathlibContrib",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7ab4546eef59e7512c71fbb18268add508a486cd",
-   "branch": "claude/c69j-sync-tooling-and-merge-grant-2026-12-30",
-   "updatedAt": "2026-12-30T12:01:18Z",
-   "createdAt": "2026-12-30T12:01:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
-   }
-  },
-  {
-   "number": 21730,
-   "title": "chore(bib): fix 18 disjoint CSL-JSON metadata defects from citation Samples 9-11",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b219828f7c4741d4baa469f82642607de61838e7",
-   "branch": "claude/bibliography-csl-hygiene-batch2-2026-12-30",
-   "updatedAt": "2026-12-30T11:53:12Z",
-   "createdAt": "2026-12-30T11:52:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
    }
   },
   {
@@ -979,18 +1260,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_61627919c59b4302a5e0f204c5ba1f13"
    }
-  },
-  {
-   "number": 21705,
-   "title": "Target 5 step 11: cell over-counting at heavy A (scope a, nothing wired)",
-   "stage": "ready",
-   "labels": [],
-   "head": "c5fdeca7efbae7bf1d45f3a37089451612a9824c",
-   "branch": "claude/project-thread-7376v6",
-   "updatedAt": "2026-12-30T03:03:29Z",
-   "createdAt": "2026-12-30T02:57:10Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21703,
@@ -1334,21 +1603,6 @@
    }
   },
   {
-   "number": 21499,
-   "title": "math(mass-tower): exterior cube of the slot module vanishes at \u03bb = \u22121, every depth, generic q",
-   "stage": "ready",
-   "labels": [],
-   "head": "60dac4ed00920a89dd28b9b8d2d274f3aad42814",
-   "branch": "claude/verma-cube-lambda-minus-one-proof",
-   "updatedAt": "2026-12-29T10:15:41Z",
-   "createdAt": "2026-12-29T08:28:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   }
-  },
-  {
    "number": 21526,
    "title": "References: add the 16 entries the Electrical Networks volume cites",
    "stage": "ready",
@@ -1481,21 +1735,6 @@
    }
   },
   {
-   "number": 20405,
-   "title": "audit(n18): Verma exterior cube vanishes at every depth for almost every weight; \u03bb = \u22121 exact to depth 40",
-   "stage": "ready",
-   "labels": [],
-   "head": "8cfaf8b8bb81700eb987a0ec7a33d46436d1c875",
-   "branch": "claude/verma-every-depth-generic",
-   "updatedAt": "2026-12-29T09:44:15Z",
-   "createdAt": "2026-12-27T03:29:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   }
-  },
-  {
    "number": 21334,
    "title": "Use MathlibContrib for 268 more general Lean files",
    "stage": "draft",
@@ -1588,21 +1827,6 @@
    }
   },
   {
-   "number": 21513,
-   "title": "Lean: one rule for the surface constants of 1/\u03b1 and the electroweak relation",
-   "stage": "ready",
-   "labels": [],
-   "head": "2028346b8bc17db999f4d112fadc13b8f08353f6",
-   "branch": "claude/surface-constant-carriers",
-   "updatedAt": "2026-12-29T09:06:10Z",
-   "createdAt": "2026-12-29T09:06:08Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
    "number": 21481,
    "title": "Area law for SU(3) at every coupling on a lattice of fixed width (Lean)",
    "stage": "ready",
@@ -1656,21 +1880,6 @@
    "branch": "claude/confinement-noncommuting-2026-12-27",
    "updatedAt": "2026-12-29T09:05:36Z",
    "createdAt": "2026-12-27T04:11:50Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
-   }
-  },
-  {
-   "number": 21511,
-   "title": "Confinement: SU(3) area law on the full four-dimensional lattice for beta up to 3/10",
-   "stage": "ready",
-   "labels": [],
-   "head": "28f6e846353ef539e5b75c172309988808840f6d",
-   "branch": "claude/confinement-time-layers-2026-12-29",
-   "updatedAt": "2026-12-29T09:02:29Z",
-   "createdAt": "2026-12-29T09:02:29Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
@@ -1764,21 +1973,6 @@
    "thread": {}
   },
   {
-   "number": 21486,
-   "title": "A charged strand does not supply the constant term of 1/\u03b1 (Lean and note)",
-   "stage": "ready",
-   "labels": [],
-   "head": "108491393d9d8e56706e9e516b8aac2f6a9879c6",
-   "branch": "claude/constant-term-response",
-   "updatedAt": "2026-12-29T08:46:19Z",
-   "createdAt": "2026-12-29T08:07:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
    "number": 21491,
    "title": "Warn when a PR has no project-thread link",
    "stage": "merge",
@@ -1793,21 +1987,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuRAX3YRAcaqmKJK6Ta6G4rY"
-   }
-  },
-  {
-   "number": 21421,
-   "title": "Muon gap: five leads tested, and no map joins the muon and tau words (Lean)",
-   "stage": "ready",
-   "labels": [],
-   "head": "5008e2179dba665cdc6b3b71685861812f139902",
-   "branch": "claude/muon-five-leads",
-   "updatedAt": "2026-12-29T08:45:50Z",
-   "createdAt": "2026-12-28T21:28:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
    }
   },
   {
@@ -2288,20 +2467,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
    }
-  },
-  {
-   "number": 21440,
-   "title": "Derive the photon pair loop in a field from a phase on the links",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "43b79ddf614902742333c4279f4e4920cf1acfdd",
-   "branch": "claude/project-thread-7slu9k",
-   "updatedAt": "2026-12-28T22:27:14Z",
-   "createdAt": "2026-12-28T22:27:10Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21431,
