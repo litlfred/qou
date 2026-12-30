@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T15:04:02Z",
- "generatedBy": "preview-index.yml run 52775704689",
+ "generatedAt": "2026-12-30T15:06:46Z",
+ "generatedBy": "preview-index.yml run 52776357577",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,28 +110,44 @@
  },
  "prs": [
   {
-   "number": 21821,
-   "title": "beta(qou-d0g4): triple-identity FCC-bond / Jones\u2013Wenzl 1u & GT quenching (zero LM-RPA) + bag-free, VMD-free, Cloudy-Bag-free end-to-end beta closure",
+   "number": 21820,
+   "title": "feat(nuclear): Tier-1 Turaev-Viro N44 edge-hinge gluing proofs & zero-fit Target 5 P4 light+heavy closure (0.128% all, 6.83% A=2-16, 0.080% A>=151, cm=0)",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "547b03127939e153443872c17a0b4646e1709162",
-   "branch": "antigravity/qou-d0g4-discrete-1u-quenching-and-pure-beta-closure-2026-12-30",
-   "updatedAt": "2026-12-30T15:03:33Z",
-   "createdAt": "2026-12-30T14:50:07Z",
+   "head": "8f821c9cf256817024c49355c2e1998d38c34179",
+   "branch": "antigravity/target5-tv-n44-light-heavy-closure-2026-12-30",
+   "updatedAt": "2026-12-30T15:06:25Z",
+   "createdAt": "2026-12-30T14:48:21Z",
    "author": "litlfred",
    "thread": {}
   },
   {
-   "number": 21820,
-   "title": "feat(nuclear): Tier-1 Turaev-Viro N44 edge-hinge gluing proofs & zero-fit Target 5 P4 light+heavy closure (0.128% all, 6.83% A=2-16, 0.080% A>=151, cm=0)",
-   "stage": "ready",
-   "labels": [],
-   "head": "8f821c9cf256817024c49355c2e1998d38c34179",
-   "branch": "antigravity/target5-tv-n44-light-heavy-closure-2026-12-30",
-   "updatedAt": "2026-12-30T15:02:58Z",
-   "createdAt": "2026-12-30T14:48:21Z",
+   "number": 21774,
+   "title": "foundations(qou-0fgy,N73): adelic cyclotomic \u03a6\u2084/\u03a6\u2088 least-action refutation & N73 Higgs Reeb sign dichotomy",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5522df8fc82a97682371c2ed9341ebac42f11f50",
+   "branch": "antigravity/adelic-least-action-and-n73-reeb-sign-2026-12-30",
+   "updatedAt": "2026-12-30T15:04:53Z",
+   "createdAt": "2026-12-30T13:29:59Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21746,
+   "title": "lean,alpha: photon-vertex \u03c3\u2080\u03c3\u2081\u207b\u00b9 cubic bar-odd -h\u00b2 extraction, qou-afb0 non-perturbative bridge, and 85-dps certified witness",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2b1f1e4d64fdf24d2cb0a95daef8eff759bcdf60",
+   "branch": "antigravity/alpha-photon-vertex-cubic-and-nonpert-bridge-2026-12-30",
+   "updatedAt": "2026-12-30T15:04:21Z",
+   "createdAt": "2026-12-30T12:30:36Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -151,18 +167,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_d366d3f8742e4f4da683407b1186f947"
    }
-  },
-  {
-   "number": 21824,
-   "title": "feat(sm): 11.4 ppb Muonium HFS test of Koszul muon screening (120x\u2013162x collapse) & zero-fit QOU tau g-2",
-   "stage": "ready",
-   "labels": [],
-   "head": "10320b43b4ea9edec90eba760d00fd869dbdb1cc",
-   "branch": "antigravity/muonium-hfs-koszul-screening-and-tau-g2-2026-12-30",
-   "updatedAt": "2026-12-30T15:01:41Z",
-   "createdAt": "2026-12-30T15:01:41Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21790,
@@ -247,20 +251,6 @@
    "thread": {}
   },
   {
-   "number": 21774,
-   "title": "foundations(qou-0fgy,N73): adelic cyclotomic \u03a6\u2084/\u03a6\u2088 least-action refutation & N73 Higgs Reeb sign dichotomy",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d720b541b9ac5dd59b462b230b5a4c0b8c21cc20",
-   "branch": "antigravity/adelic-least-action-and-n73-reeb-sign-2026-12-30",
-   "updatedAt": "2026-12-30T14:21:40Z",
-   "createdAt": "2026-12-30T13:29:59Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21811,
    "title": "Lean split batch 7: 1,000 modules now live in MathlibContrib",
    "stage": "draft",
@@ -274,20 +264,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_d366d3f8742e4f4da683407b1186f947"
    }
-  },
-  {
-   "number": 21746,
-   "title": "lean,alpha: photon-vertex \u03c3\u2080\u03c3\u2081\u207b\u00b9 cubic bar-odd -h\u00b2 extraction, qou-afb0 non-perturbative bridge, and 85-dps certified witness",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6915ce8113d7a54e66f6e0be7ae86f48d56d73d7",
-   "branch": "antigravity/alpha-photon-vertex-cubic-and-nonpert-bridge-2026-12-30",
-   "updatedAt": "2026-12-30T14:01:12Z",
-   "createdAt": "2026-12-30T12:30:36Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21758,
