@@ -70,6 +70,7 @@ relation would make the count meaningless).
 
 import json
 import os
+import shutil
 import sys
 import tempfile
 import importlib.util
@@ -95,6 +96,7 @@ except SystemExit:
     pass
 finally:
     os.chdir(_cwd)
+    shutil.rmtree(_tmp, ignore_errors=True)
 
 R, sigma, teich = m3.R, m3.sigma, m3.teich
 ALPHA_P, Z1_P, Z2_P = m3.alpha_F, m3.z1, m3.z2
@@ -281,7 +283,12 @@ from qou_substrate.witness import WitnessBuilder as _WB
 import os as _os  # noqa: E402 -- provenance stamp
 witness.setdefault("scriptFile", _os.path.basename(__file__))
 _WB.stamp_staleness_metadata(
-    witness, script_path=__file__, engine=None, q0_anchor=False)
+    witness,
+    script_path=__file__,
+    engine=None,
+    q0_anchor="independent",
+    q0_anchor_reason="exact F_25 vs p-adic field-element collision measurement; never reads q0",
+)
 from qou_substrate.witness import atomic_write_json as _atomic_write_json
 _atomic_write_json(
     os.path.join(HERE, "gswz_epsm_residue_model_insufficient.witness.json"),

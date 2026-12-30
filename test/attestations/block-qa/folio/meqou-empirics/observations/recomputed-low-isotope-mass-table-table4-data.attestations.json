@@ -168,6 +168,21 @@
         "severity": "major",
         "evidence": "This 'table' block contains NO TABLE. Its entire .md is the single sentence 'The canonical values are rigorously evaluated via formal trace definitions.' -- the token-substitution sweep artefact that has replaced the table wholesale. The parent block still says '## Performance summary / See [Table 4](#tbl:recomputed-low-isotope-mass-table-table4-data).', so the reader is sent to a table that no longer exists.",
         "notes": "PROPOSED (not applied -- content recovery, not a trap fix): restore the performance-summary table from git history, or delete the block and the parent's pointer. The same sentence occurs in five .md files in this chapter and has eaten a second table (rho-k-graded-expansion-table1-data.md); see the batch summary."
+      },
+      {
+        "field_hash": {
+          "md": "20a40d5d7cad",
+          "ts": "564677d9d8e4"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/observations/recomputed-low-isotope-mass-table-table4-data.md:1 still contains no table, only the single sweep-artefact sentence 'The canonical values are rigorously evaluated via formal trace definitions.'"
       }
     ],
     "trap-superlative": [
@@ -187,6 +202,21 @@
         "severity": "minor",
         "evidence": "'The canonical values are **rigorously** evaluated via formal trace definitions.' -- an unqualified rigour claim that is also the block's entire content and names no trace definition, no script and no value.",
         "notes": "Same artefact as above; recorded here so the criterion carries it too."
+      },
+      {
+        "field_hash": {
+          "md": "20a40d5d7cad",
+          "ts": "564677d9d8e4"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/observations/recomputed-low-isotope-mass-table-table4-data.md:1 still consists solely of the unqualified claim 'The canonical values are rigorously evaluated via formal trace definitions.'"
       }
     ]
   }
