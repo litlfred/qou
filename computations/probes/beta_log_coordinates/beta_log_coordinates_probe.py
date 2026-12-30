@@ -3,13 +3,18 @@
 Exact: inputs are Fractions of their recorded decimal strings. T1 (coordinate invariance of dQ/drho) is checked
 symbolically with sympy (chain rule through ln and o = (1-rho)/(1+rho)), not by finite differences. The one square
 root (the correlation) is an integer square root at display. No working precision is set."""
-import json, os, hashlib, datetime
+import json, os, hashlib, datetime, pathlib
 from fractions import Fraction as F
 import sys
 import sympy as sp
+for _qou_anc in pathlib.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in sys.path:
+            sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _exact_display import show, signed_sqrt
-from qou_substrate.witness import atomic_write_json
+from qou_substrate.witness import WitnessBuilder, atomic_write_json
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 fr = lambda x: F(str(x))
@@ -76,8 +81,10 @@ out = dict(
          med_best_case_reduction_B_over_dB=show(med([abs(t["Bp"] / t["dB"]) for t in T]), 6),
          med_F2_naive=show(med(f2_naive), 6), med_F2_best=show(med(f2_best), 6), med_F1_AME=show(med(F1), 6),
          med_F2_best_over_F1=show(med([a / b for a, b in zip(f2_best, F1)]), 6)))
+out["preregistered_outcomes"] = {
+    "T2_expect_corr_gt_0p9": bool(_sxy > 0 and corr_sq > F(81, 100)),
+}
 checks = dict(T1_coordinate_invariant=bool(t1 == 0 and t1b == 0),
-              T2_expect_corr_gt_0p9=bool(_sxy > 0 and corr_sq > F(81, 100)),
               T2_diff_part_dominates=bool(S("diff") / tot2 > F(1, 2)),
               T3_F2_below_F1_even_naive=bool(med(f2_naive) < med(F1) / 1000))
 wit = {"engine": "python", "computation": "beta-log-coordinates", "scriptFile": "beta_log_coordinates_probe.py",
@@ -85,5 +92,6 @@ wit = {"engine": "python", "computation": "beta-log-coordinates", "scriptFile": 
        "computedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(), "q0Anchor": "proton",
        "description": "Beta-minus Q as binding-ratio quotient in log coordinates: coordinate invariance, common-mode vs differential model error, calibration floor. Measured values are scoring inputs only.",
        "assertions": [{"name": k, "passed": v} for k, v in checks.items()], "allPassed": all(checks.values()), "data": out}
+WitnessBuilder.stamp_staleness_metadata(wit, script_path=__file__, engine="python")
 atomic_write_json(os.path.join(HERE, "beta-log-coordinates.witness.json"), wit)
 print(json.dumps(out, indent=1)); print(checks)
