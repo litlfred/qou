@@ -5,7 +5,7 @@
     "docId": "arxiv-math-9804015v2",
     "dir": "library/arxiv-math-9804015v2"
   },
-  "type": "article",
+  "type": "article-journal",
   "title": "Representations of compact quantum groups and subfactors",
   "author": [
     {
@@ -16,11 +16,14 @@
   "issued": {
     "date-parts": [
       [
-        1998
+        1999
       ]
     ]
   },
   "number": "arXiv:math/9804015v2",
   "URL": "https://arxiv.org/abs/math/9804015",
-  "note": "Metadata read from page 1 of the held text (library/arxiv-math-9804015v2): arXiv:math/9804015v2 [math.QA], 28 Oct 1998. Section 6 (Theorem 6.1, Proposition 6.1, Corollary 6.2) is the Kesten-type result. HUMAN-REVIEW: unreviewed."
+  "note": "J. Reine Angew. Math. 509 (1999), 167-198; arXiv:math/9804015v2 [math.QA] (28 Oct 1998, preprint year retained in key; held at library/arxiv-math-9804015v2). Section 6 (Theorem 6.1, Proposition 6.1, Corollary 6.2) is the Kesten-type coamenability result.",
+  "container-title": "Journal für die reine und angewandte Mathematik",
+  "volume": "509",
+  "page": "167-198"
 }

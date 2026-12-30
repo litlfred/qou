@@ -17,7 +17,7 @@ set_option linter.unusedSectionVars false
 
 All of this holds over every commutative ring, for parameters with `Good q qi t ti δ`.
 
--- Ref: [arxiv-math-0102098v1] Morton, Skein theory and the Murphy operators
+-- Ref: [morton-2001-skein-murphy] Morton, Skein theory and the Murphy operators
 -/
 
 namespace QOU.OrientedSkein.OS

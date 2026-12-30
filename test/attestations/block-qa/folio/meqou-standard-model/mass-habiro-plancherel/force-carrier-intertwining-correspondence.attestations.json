@@ -186,6 +186,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "force-carrier-intertwining-correspondence.lean:55-57 `theorem force_carrier_intertwining_correspondence (n p q : ℕ) (hp : p ≤ n) (hq : Nat.gcd p q = 1) : p + (n - p) * 1 = n` — partition-sum arithmetic only; the Wedderburn-weight selection (.md:1-6) is unencoded; .md:9 support is one empirical n=4 evaluation",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "a3ef2664626e",
+          "ts": "328089df84c5",
+          "lean": "1ca2f016450b",
+          "lean_statement": "c5de8f8a297c"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind remark (rem:force-carrier-channels-generic-q, renamed from conj:force-carrier-intertwining-correspondence); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-rater-strategy-clarity": [

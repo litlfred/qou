@@ -458,6 +458,23 @@
         "severity": "major",
         "evidence": "Full read at b7fc183094e: statement restated from isotopic closures to equal Markov traces for braids with the same Hecke image, with the non-isotopy caveat (mutants share HOMFLY-PT). The new claim is true because tr_M factors through H_n(q).",
         "notes": "Consistent with proof-narrative-lean-equiv fail/major on this block: the Lean does not derive the .md claim (structure extensionality / rfl on a definition / weaker statement / unfolding / unconstrained context, as recorded there). Disclosed in the block's authorNotes or Lean docstring."
+      },
+      {
+        "field_hash": {
+          "md": "cc3d410e22ab",
+          "ts": "2b68a7289e47",
+          "lean": "f7542f2342f3",
+          "lean_statement": "0bd0ccdb384e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4a",
+          "version": "v1"
+        },
+        "reviewed_tree": "a72fc378a70020f5ef5900ab191db6e2e896aeb1",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 4A): lean.ref QOU.BraidKnot.AtomWordUnique.atom_word_unique_markov (atom-word-unique.lean:160-174) proves over [CommRing K] for unit q not a root of unity that equal Hecke images under heckeRep : BraidGroup n ->* (Hecke K q qi n)^x imply equal exponentSum (via 1D character sigma_i |-> q), equal MarkovTraceFamily values, and equal normalisedMarkovTrace for all d, c. Matches .md and -proof.md."
       }
     ],
     "proof-no-self-assuming-projection": [

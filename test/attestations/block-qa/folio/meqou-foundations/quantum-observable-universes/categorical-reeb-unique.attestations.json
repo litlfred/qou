@@ -214,6 +214,23 @@
         "severity": "major",
         "evidence": "categorical-reeb-unique.md:1 'Therefore, the categorical Reeb derivation is unique.' vs categorical-reeb-unique.lean:90-93 'theorem CategoricalReeb.not_unique_unconstrained : ¬ ∀ (r₁ r₂ : CategoricalReeb (Type)) ... HEq r₁.xi r₂.xi ∧ HEq r₁.theta r₂.theta'",
         "notes": "The lean.ref proves the NEGATION of uniqueness for the unconstrained structure (Bool counterexample); the .md asserts uniqueness under the vertical-generator, normalisation and Maurer-Cartan conditions, which is not formalised anywhere. The narrative 'Proof sketch' admits neither the invertibility of wt_{≠0}∘d nor uniqueness of the lift is proved. Statement and Lean say opposite things; the result is open (bean qou-n2un)."
+      },
+      {
+        "field_hash": {
+          "md": "22e62c344cf4",
+          "ts": "319bdade8e47",
+          "lean": "cdfa07fd8c2e",
+          "lean_statement": "66ee91f82504"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind conjecture (conj:categorical-reeb-unique, tracking ['qou-n2un']); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-rater-strategy-clarity": [

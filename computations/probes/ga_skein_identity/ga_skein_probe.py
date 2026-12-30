@@ -1,8 +1,10 @@
 import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
 _REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 3))
 import sys, json
-from qou_substrate.witness import q0_stamped  # noqa: E402  (q0-anchor refill ratchet)
+from pathlib import Path
+_HERE = Path(__file__).resolve().parent
 sys.path.insert(0, _os_rr.path.join(_REPO, "tools/qou-substrate/python"))
+from qou_substrate.witness import q0_stamped  # noqa: E402  (q0-anchor refill ratchet)
 import sympy as sp
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps; set_compute_dps()
@@ -28,4 +30,6 @@ for name, k, ref in (("53", sp.Rational(5, 12), "1.254504"), ("sG", sp.Rational(
     out[f"I3_{name}_g_at_q0"] = mp.nstr(g, 10); out[f"I3_{name}_rel_vs_recorded"] = mp.nstr(abs(g - mp.mpf(ref))/mp.mpf(ref), 4)
 out["I3_pass"] = bool(all(mp.mpf(out[f"I3_{x}_rel_vs_recorded"]) < mp.mpf("1e-6") for x in ("53", "sG")))
 out["seen_after_the_fact_k_for_PDG_1.2754"] = mp.nstr((mp.mpf("1.2754") - mp.mpf(5)/4)/((1/V2n - 1)/4), 6)
-print(json.dumps(out, indent=1, default=_mpf_strict_json_default)); json.dump(q0_stamped(out, "proton"), open("ga_skein.witness.json", "w"), indent=1, default=_mpf_strict_json_default)
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+with (_HERE / "ga_skein.witness.json").open("w", encoding="utf-8") as _wf:
+    json.dump(q0_stamped({"scriptFile": Path(__file__).name, **out}, "proton"), _wf, indent=1, default=_mpf_strict_json_default)

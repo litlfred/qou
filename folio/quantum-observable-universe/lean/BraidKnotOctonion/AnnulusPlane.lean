@@ -15,7 +15,7 @@ In a ribbon category a picture in the annulus becomes a picture in the plane whe
 `plane` is this map, a homomorphism of algebras from `Ann R C` to `End (𝟙_ C)`. The closed row idempotent
 with `n + 1` strands and the one with `n` strands satisfy the recursion `plane_row`.
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §3
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §3
 -/
 
 namespace QOU.OrientedSkein.AnnulusRow

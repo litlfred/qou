@@ -213,6 +213,23 @@
         "reviewed_sha": "677b0a1284456bd582792110bdc22f48ab47322d",
         "severity": "major",
         "evidence": "Re-read 2026-11-17. trace_collapse is eigenbasis_decomposition again: a partition-count bound returned from a structure field. The collapse of the path integral to a finite weighted sum over V_lambda (x) S_lambda is not encoded, and the path integral itself has no Lean counterpart."
+      },
+      {
+        "field_hash": {
+          "md": "3257c3614129",
+          "ts": "9067ef30fb97",
+          "lean": "a445ac5e4490",
+          "lean_statement": "abf8288d2825"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind definition (def:feynman-trace-collapse); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-rater-strategy-clarity": [

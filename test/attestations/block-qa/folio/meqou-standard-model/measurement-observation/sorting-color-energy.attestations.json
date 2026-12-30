@@ -195,6 +195,21 @@
         "severity": "major",
         "evidence": "lean/QOU/BraidKnot/sorting_color_energy.lean carried claim_eigenvalues (item (1) verbatim) as a class field and sorting_color_energy was a def whose body was that field - AGENTS.md 3b-cond item 5. Separately, five of the eight data fields (V, V_sq, Sym2, Wedge2, sigma) never appear in the claim at all: claim_eigenvalues mentions only sym_eigenvalue, wedge_eigenvalue and q. So the class looked like it axiomatised a representation and in fact axiomatised two ring elements. Item (2) of the proposition (sorting as the projection from Wedge2 to Sym2) had no encoding whatever.",
         "notes": "Repaired to 1a disposition 3, and this file does NOT stop at naming. Item (1) is derivable and is now derived sorry-free: heckeRelation_q and heckeRelation_neg_qInv show q and -q^-1 are roots of the manuscripts own ground relation; eq_or_eq_of_heckeRelation shows they are the ONLY roots over a ring without zero divisors; sorting_color_energy_of_heckeRelation concludes the blocks claim from the relation plus the channel identification. The NoZeroDivisors hypothesis is justified by a witness rather than asserted (ZMod 8, x = 3 satisfies the relation and is neither root). Severity major rather than critical because the derivable half is now derived. Still unencoded: item (2) entirely, and the representation theory - nothing constructs V, the tensor square, the Sym2 + Wedge2 decomposition, sigma, or a proof that sigma satisfies the Hecke relation and acts by a scalar on each summand. Side fix: six .md paths named braids-and-knots/, which does not hold this block - it is in measurement-observation/. Third wrong chapter found this session. Verified lean-direct exit 0. Bean qou-z9ws."
+      },
+      {
+        "field_hash": {
+          "md": "f0986fc9127d",
+          "ts": "76786724adf0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4a",
+          "version": "v1"
+        },
+        "reviewed_tree": "a72fc378a70020f5ef5900ab191db6e2e896aeb1",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 4A): lean.ref QOU.BraidKnot.sorting_color_energy_every_item (MathlibContrib/LowDimTopology/SortingInversionMinimality.lean:161-227) proves items 1-3 over [CommRing R] [AddCommGroup M] [Module R M] for units q and s = q + q^-1: complementary orthogonal spectral idempotents e_+, e_- onto Sym = ker(sigma - q) and Alt = ker(sigma + q^-1), invariance of Sym/Alt under Algebra.adjoin R {sigma} with e_+ T e_- = 0, and adjacent-swap minimality inv(w) + energy inv(w)*(q + q^-1)."
       }
     ],
     "proof-no-self-assuming-projection": [

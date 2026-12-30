@@ -160,6 +160,8 @@ def main() -> int:
         "4": abs(sym3_low_rel) > mpf("0.5"),
     }
 
+    from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
+
     w = WitnessBuilder("beta-em-radiative-bound-probe", engine="mpmath")
     w.set_description(
         "EXPLORATORY bound on EM and radiative corrections to free-neutron beta decay. "
@@ -171,7 +173,7 @@ def main() -> int:
     w.add_data("bounds", out)
     record_outcomes(w, outcomes, HERE / "PREREGISTRATION.md", ["1", "2", "3", "4"],
                     source="beta_em_radiative_bound_probe")
-    w.save()
+    w.save({"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
     print(json.dumps(out, indent=1))
     print("outcomes", outcomes)
     return 0

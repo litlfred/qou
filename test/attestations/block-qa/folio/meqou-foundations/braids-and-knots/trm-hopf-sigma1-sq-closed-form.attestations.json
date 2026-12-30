@@ -728,6 +728,23 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "TrMHopfSigma1SqClosedForm (lean/BraidKnotOctonion/TrMHopfSigma1SqClosedForm.lean:35): the trace value is a class field equal to the closed form by assumption, instantiated by rfl; MarkovTraceTower.trM_sigma1_sq is likewise defined to be the closed form (HnMarkovTrace.lean:110). The trace is never computed from H_n(q); the only proved content is a field_simp rational identity. Definitional laundering.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "07bdfffda3b5",
+          "ts": "4b864476af4e",
+          "lean": "0d50ab7ee095",
+          "lean_statement": "5e345e9c579d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4a",
+          "version": "v1"
+        },
+        "reviewed_tree": "a72fc378a70020f5ef5900ab191db6e2e896aeb1",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 4A): lean.ref QOU.Braiding.trM_sigma1_sq_closed_form (trm-hopf-sigma1-sq-closed-form.lean:22-37) proves over [CommRing K] [Ring A] [Algebra K A] both trM_sigma_sq_of_quadratic (tr(sigma^2) = (q - qi)*z + 1 from Hecke quadratic relation) and fraction-free (q^2 + 1) * tr(sigma^2) = q^4 + 1 from q * qi = 1 and (q^2 + 1) * z = q^3, replacing retired self-assuming TrMHopfSigma1SqClosedForm."
       }
     ]
   }

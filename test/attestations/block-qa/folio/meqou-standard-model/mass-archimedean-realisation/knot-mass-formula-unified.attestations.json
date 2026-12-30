@@ -38,6 +38,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "knot-mass-formula-unified.lean structure fields `unified_identity : total_mass = descended - tower + frobenius_correction`, `tower_is_li2q_sum : tower = (∑ i, li2q (-(vhat i))) + z ^ 2 * …` (md:9-11 has '− z² Σ'); :196 `knot_mass_unified (U) (hn : U.n = 3)` rewrites the fields, n = 3 only",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "fdeef066a42d",
+          "ts": "58487d37c46a",
+          "lean": "d12e81072440",
+          "lean_statement": "8f801a81b20b"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind conjecture (conj:knot-mass-formula-unified, renamed from thm:knot-mass-formula-unified); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "milnor-amalgamated-flow": [

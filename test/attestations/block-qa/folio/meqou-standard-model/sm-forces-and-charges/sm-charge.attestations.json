@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "13295b338de46e4508fbed338ef9acaf793c0f63",
         "evidence": "Fresh reviewer compared statement, narrative proof and Lean conjunct by conjunct and recomputed every sum and case; they agree."
+      },
+      {
+        "field_hash": {
+          "md": "c249541eb49c",
+          "ts": "8b43349c9c41",
+          "lean": "3ab5acc59f27",
+          "lean_statement": "c01893be20f9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-s2-wave4-20261230",
+          "version": "v1"
+        },
+        "reviewed_tree": "1cc77fec8a54bffbb1124931c120c74f211430d1",
+        "evidence": "Cold 3-round-trip independent verification (RT-1/RT-2/RT-3): all 4 TFAE conditions plus the y != 0 single-Higgs equivalence of sm-charge.md match QOU.StandardModel.StrandGrid.charges_fixed (StandardModelCharges.lean:99-111) over ℤ: TFAE [antiparticles in odd half, 3a + 2b = 0, 16-state charge sum = 0, ∃ k, a = -2k ∧ b = 3k] ∧ (b != 0 -> (one_higgs ↔ 3a + 2b = 0)); -proof.md matches antiparticles_iff, anomalies.1, charges_of_neutral, and one_higgs_iff (0 sorry)."
       }
     ]
   }
