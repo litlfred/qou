@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T17:18:35Z",
- "generatedBy": "preview-index.yml run 52800520324",
+ "generatedAt": "2026-12-30T17:21:38Z",
+ "generatedBy": "preview-index.yml run 52800963605",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,23 +109,6 @@
   }
  },
  "prs": [
-  {
-   "number": 21669,
-   "title": "qa(attestations): migrate 8 legacy .qa.json stores and cold-review 15 result-completeness blocks (qou-5vkl)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ba353be9b8f1ef29dba56296ac7f918ce8e0592e",
-   "branch": "claude/stabilize-result-completeness-migrations-reviews-2026-12-30",
-   "updatedAt": "2026-12-30T15:47:00Z",
-   "createdAt": "2026-12-30T00:55:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_07f1ab4f40d2427a81101017b4d5f3de"
-   }
-  },
   {
    "number": 21841,
    "title": "Core(Hilbert/Bring): Generic Aether Hilbert-Poincare Series, Bring H_{H_3}/(1-t)^2 Factorization & Loop-Koszul Jacobi Triple-Product Theta Bridge",
