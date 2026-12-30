@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T17:50:55Z",
- "generatedBy": "preview-index.yml run 52806339809",
+ "generatedAt": "2026-12-30T17:53:44Z",
+ "generatedBy": "preview-index.yml run 52806711490",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,20 @@
  },
  "prs": [
   {
+   "number": 21859,
+   "title": "feat(f26): Two-stage QCD dimensional transmutation (M_GUT/m_p) & non-fitted Stage-2 induced-gravity/spectral-action/aether-cell UV census (M_Pl/M_GUT)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "95add6286e9cfc1bbeb8a4393e937fe05c054f3f",
+   "branch": "antigravity/w11-gn-mpl-dimensional-transmutation-and-induced-gravity-2026-12-30",
+   "updatedAt": "2026-12-30T17:52:35Z",
+   "createdAt": "2026-12-30T17:52:33Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21858,
    "title": "stabilize(witnesses): Wave 11 fix 4 NEW Koszul q0Anchor stamps + drain 8 zero-drift q0-anchor-missing pairs",
    "stage": "merge",
@@ -175,48 +189,6 @@
    }
   },
   {
-   "number": 21852,
-   "title": "feat(nuclear,lean): Zero-fit alpha-decay Pauli-switch S_alpha WKB half-lives (0.415 dex / 507) & 1,051-emitter macro-micro Q_alpha (11.70%, Stage-T2 Lean)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6dfb7e8c8e78ce2eadf0eebf088b7fb088f9bb07",
-   "branch": "antigravity/w8-alpha-decay-qalpha-wkb-2026-12-30",
-   "updatedAt": "2026-12-30T17:45:02Z",
-   "createdAt": "2026-12-30T17:45:01Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21851,
-   "title": "feat(standard_model,lean): Bring (V\u2192W) sector chart-transition Jacobian (CKM closure) & Koide \u03c4_K modular isogeny obstruction (F33)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "737dcf5c1ddd502cef557490df51aa3d32bc7b45",
-   "branch": "antigravity/w7-bring-vw-chart-koide-isogeny",
-   "updatedAt": "2026-12-30T17:44:36Z",
-   "createdAt": "2026-12-30T17:44:35Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21849,
-   "title": "sm(beta): Double-beta (2\u03bd\u03b2\u03b2) fourth-power Q1^4 quenching & zero-fit 0\u03bd\u03b2\u03b2 discovery targets (LEGEND-1000, nEXO, CUPID, CUORE)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "967a9766f74a47dd36ce9632a2d46fce0afe8936",
-   "branch": "antigravity/w4-m8-double-beta-2nubb-0nubb-2026-12-30",
-   "updatedAt": "2026-12-30T17:42:08Z",
-   "createdAt": "2026-12-30T17:42:06Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21414,
    "title": "Torsion polynomial of Dehn surgeries: chain complex and duality with sign",
    "stage": "merge",
@@ -229,23 +201,6 @@
    "createdAt": "2026-12-28T21:00:26Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21848,
-   "title": "stabilize(witnesses): Wave 10 zero-drift drain of 12 qou-ad4t / q0-anchor-missing / bare-json.dumps pairs",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "aaf5ebeb3df01956aa2d2267f13a4941e170e729",
-   "branch": "claude/stabilize-witness-assertions-q0-wave10-2026-12-30",
-   "updatedAt": "2026-12-30T17:34:18Z",
-   "createdAt": "2026-12-30T17:34:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
-   }
   },
   {
    "number": 21811,
