@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T15:06:46Z",
- "generatedBy": "preview-index.yml run 52776357577",
+ "generatedAt": "2026-12-30T15:09:52Z",
+ "generatedBy": "preview-index.yml run 52777234537",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,16 +110,40 @@
  },
  "prs": [
   {
-   "number": 21820,
-   "title": "feat(nuclear): Tier-1 Turaev-Viro N44 edge-hinge gluing proofs & zero-fit Target 5 P4 light+heavy closure (0.128% all, 6.83% A=2-16, 0.080% A>=151, cm=0)",
+   "number": 21825,
+   "title": "Core(Gravity/Cosmo): Generic d-dim & (r_V,r_W) Gravity, Planck-Hierarchy, Koszul-Supertrace/N73/ker(eps_0) CC, Dark-Energy & Sphaleron/ADM Pullback",
+   "stage": "ready",
+   "labels": [],
+   "head": "7b02559c7103c20ba1a69b56b681346a9cbc5845",
+   "branch": "antigravity/w11-generic-gravity-cosmo-pullback-2026-12-30",
+   "updatedAt": "2026-12-30T15:08:39Z",
+   "createdAt": "2026-12-30T15:08:39Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21794,
+   "title": "lean,comp(mass): coupled Koszul mapping-cone bridge for qou-d0g5 & Tier-1/Tier-2 EW boson mass audit (M_W, M_Z, m_H)",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "8f821c9cf256817024c49355c2e1998d38c34179",
-   "branch": "antigravity/target5-tv-n44-light-heavy-closure-2026-12-30",
-   "updatedAt": "2026-12-30T15:06:25Z",
-   "createdAt": "2026-12-30T14:48:21Z",
+   "head": "b680d50cd4b8248050aaefc2857b64e1cd218aa6",
+   "branch": "antigravity/koszul-41-cusp-and-ew-boson-masses-2026-12-30",
+   "updatedAt": "2026-12-30T15:08:30Z",
+   "createdAt": "2026-12-30T13:56:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21816,
+   "title": "nuclear: native QOU on-site exclusion spin-orbit & 7/7 magic bridge (N43/N44/N48, 0 external fields)",
+   "stage": "ready",
+   "labels": [],
+   "head": "726d1d9da1834460202c2f1460bf9dc40b814fbe",
+   "branch": "antigravity/n43-n48-nuclear-spin-orbit-2026-12-30",
+   "updatedAt": "2026-12-30T15:08:23Z",
+   "createdAt": "2026-12-30T14:26:29Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -134,20 +158,6 @@
    "branch": "antigravity/adelic-least-action-and-n73-reeb-sign-2026-12-30",
    "updatedAt": "2026-12-30T15:04:53Z",
    "createdAt": "2026-12-30T13:29:59Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21746,
-   "title": "lean,alpha: photon-vertex \u03c3\u2080\u03c3\u2081\u207b\u00b9 cubic bar-odd -h\u00b2 extraction, qou-afb0 non-perturbative bridge, and 85-dps certified witness",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2b1f1e4d64fdf24d2cb0a95daef8eff759bcdf60",
-   "branch": "antigravity/alpha-photon-vertex-cubic-and-nonpert-bridge-2026-12-30",
-   "updatedAt": "2026-12-30T15:04:21Z",
-   "createdAt": "2026-12-30T12:30:36Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -169,34 +179,6 @@
    }
   },
   {
-   "number": 21790,
-   "title": "alpha(qou-afb4,qou-d0g8): 4D Schatten-moment tightening (1.83e6x gain) & Chebyshev/Kummer L=24 conceptual reason",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a869a68a76891db7781adb7f67892ed67e865f9f",
-   "branch": "antigravity/alpha-schatten-moments-and-chebyshev-l24-reason-2026-12-30",
-   "updatedAt": "2026-12-30T15:01:37Z",
-   "createdAt": "2026-12-30T13:52:57Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21768,
-   "title": "lean,comp(mass): Dedekind S-duality collapse of muon screening, Koszul vs Jackson readout dichotomy, and tau/Koide seam bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "29a1e53419567cd9991dc98b0a04d8a0a15f93c0",
-   "branch": "antigravity/muon-screening-and-tau-seam-2026-12-30",
-   "updatedAt": "2026-12-30T15:00:31Z",
-   "createdAt": "2026-12-30T13:21:16Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21817,
    "title": "foundations(N71,F39): pure [CommRing R] U_q(sl_2) skew-Howe completion & exact crossing-direction lock (alpha = q iff)",
    "stage": "merge",
@@ -211,18 +193,6 @@
    "thread": {}
   },
   {
-   "number": 21816,
-   "title": "nuclear: native QOU on-site exclusion spin-orbit & 7/7 magic bridge (N43/N44/N48, 0 external fields)",
-   "stage": "ready",
-   "labels": [],
-   "head": "77d552fb099581ebc9382ec8e99742af5865db05",
-   "branch": "antigravity/n43-n48-nuclear-spin-orbit-2026-12-30",
-   "updatedAt": "2026-12-30T14:26:29Z",
-   "createdAt": "2026-12-30T14:26:29Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21803,
    "title": "foundations(N20,N18): pure [CommRing R] Quantum Torus slot-level polynomial independence & scalar-exchange unification",
    "stage": "merge",
@@ -233,20 +203,6 @@
    "branch": "antigravity/n20-n18-quantum-torus-level-degree-2026-12-30",
    "updatedAt": "2026-12-30T14:21:43Z",
    "createdAt": "2026-12-30T14:06:03Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21794,
-   "title": "lean,comp(mass): coupled Koszul mapping-cone bridge for qou-d0g5 & Tier-1/Tier-2 EW boson mass audit (M_W, M_Z, m_H)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "63ddcfa1a7576ac19f73da9632436ac5844dc7ca",
-   "branch": "antigravity/koszul-41-cusp-and-ew-boson-masses-2026-12-30",
-   "updatedAt": "2026-12-30T14:21:42Z",
-   "createdAt": "2026-12-30T13:56:17Z",
    "author": "litlfred",
    "thread": {}
   },
