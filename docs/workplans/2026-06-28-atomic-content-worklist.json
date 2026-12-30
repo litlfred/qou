@@ -5846,7 +5846,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/meqou-standard-model/stochastic-mechanics/markov-closure-map-axiomatic.md",
+  "mdPath": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/markov-closure-map-axiomatic.md",
   "chapter": "stochastic-mechanics"
  },
  {
@@ -6485,7 +6485,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/meqou-standard-model/stochastic-mechanics/F3-eps6-leading-eq-neg-2b-cubed.md",
+  "mdPath": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/F3-eps6-leading-eq-neg-2b-cubed.md",
   "chapter": "stochastic-mechanics"
  },
  {
@@ -6719,7 +6719,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/meqou-standard-model/gravity-spacetime/lqg-adm-ashtekar-comparison.md",
+  "mdPath": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/lqg-adm-ashtekar-comparison.md",
   "chapter": "gravity-spacetime"
  },
  {

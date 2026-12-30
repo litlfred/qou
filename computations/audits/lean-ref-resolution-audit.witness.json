@@ -24903,7 +24903,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/meqou-standard-model/stochastic-mechanics/c5-involution-leibniz-decomposition.ts",
+        "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/c5-involution-leibniz-decomposition.ts",
         "ref": "qou:QOU.BraidKnot.c5_decomposition_via_quantum_two",
         "kind": "proposition",
         "pkg": "qou",
@@ -24914,7 +24914,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/meqou-standard-model/stochastic-mechanics/c5-involution-leibniz-decomposition.lean"
+          "folio/meqou-geometry-and-mass/mechanics-of-the-aether/c5-involution-leibniz-decomposition.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -24999,7 +24999,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/meqou-standard-model/stochastic-mechanics/graded-baer-star-Hq.ts",
+        "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/graded-baer-star-Hq.ts",
         "ref": "qou:QOU.BraidKnot.GradedBaerStarHq",
         "kind": "conjecture",
         "pkg": "qou",
@@ -25056,7 +25056,7 @@
         "resolved_via": "lake_parent"
       },
       {
-        "path": "folio/meqou-standard-model/stochastic-mechanics/lusztig-canonical-basis-q-eq-1.ts",
+        "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/lusztig-canonical-basis-q-eq-1.ts",
         "ref": "qou:QOU.BraidsAndKnots.LusztigCanonicalBasisQEq1",
         "kind": "conjecture",
         "pkg": "qou",
@@ -25067,7 +25067,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/meqou-standard-model/stochastic-mechanics/lusztig-canonical-basis-q-eq-1.lean"
+          "folio/meqou-geometry-and-mass/mechanics-of-the-aether/lusztig-canonical-basis-q-eq-1.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -25210,7 +25210,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/meqou-standard-model/stochastic-mechanics/reverse-limit-q-to-infinity.ts",
+        "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/reverse-limit-q-to-infinity.ts",
         "ref": "qou:QOU.IwahoriHecke.TypeA.ReverseLimitQToInfinity",
         "kind": "conjecture",
         "pkg": "qou",

@@ -1946,7 +1946,7 @@
       "definition": "For the doublet $V=\\mathbb{C}^2$ with $K=\\mathrm{diag}(q,q^{-1})$, the **Gibbs weight** of the up state is $p_+=q/(q+q^{-1})$ and of the down state $p_-=q^{-1}/(q+q^{-1})$. They sum to $1$, and $p_+/p_-=q^2$. On $V^{\\otimes n}$ the Gibbs weight of a basis vector is the product of its leg weights.",
       "notation": "gibbs-weight",
       "scopeNote": "Defined at def:gibbs-weight (definition) in \"Stochastic Mechanics\", section \"The stochastic reading\"; Lean: qou:QOU.Nuclear.GibbsVertexState.gibbsUp.",
-      "source": "folio/meqou-standard-model/stochastic-mechanics/gibbs-weight.md#def:gibbs-weight",
+      "source": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/gibbs-weight.md#def:gibbs-weight",
       "status": "authored"
     },
     {
@@ -2522,7 +2522,7 @@
       "definition": "The **Jackson depth filtration** is",
       "notation": "jackson-depth-filtration",
       "scopeNote": "Defined at def:jackson-depth-filtration (definition) in \"Stochastic Mechanics\", section \"Lusztig canonical basis, the AJ correspondence, and the reverse limit\"; Lean: qou:QOU.JacksonDepthFiltration.",
-      "source": "folio/meqou-standard-model/stochastic-mechanics/jackson-depth-filtration.md#def:jackson-depth-filtration",
+      "source": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/jackson-depth-filtration.md#def:jackson-depth-filtration",
       "status": "authored"
     },
     {
@@ -5789,7 +5789,7 @@
       "definition": "For a vertex vector $v$ on $n$ doublet legs, the **vertex factor** is the uniform weight $2^{-n}$ divided by the Gibbs weight of the leg states of $v$ (see [Gibbs weight](#def:gibbs-weight)). It is multiplicative over legs and depends only on the total weight $m$ of $v$: $[2]^2/(4q^{m})$ for two legs. Both legs up give $(1+o)^{-2}$, both down $(1-o)^{-2}$, and any weight-zero vector (including the singlet) gives $1/(1-o^2)$.",
       "notation": "vertex-factor",
       "scopeNote": "Defined at def:vertex-factor (definition) in \"Stochastic Mechanics\", section \"The stochastic reading\"; Lean: qou:QOU.Nuclear.GibbsVertexState.legWeight.",
-      "source": "folio/meqou-standard-model/stochastic-mechanics/vertex-factor.md#def:vertex-factor",
+      "source": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/vertex-factor.md#def:vertex-factor",
       "status": "authored"
     },
     {

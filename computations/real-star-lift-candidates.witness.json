@@ -366,7 +366,7 @@
       "folio/meqou-standard-model/mass-theory/trace-ratio-observable.lean",
       "folio/meqou-foundations/quantum-observable-universes/q-gaussian-obstruction-at-q0.lean",
       "folio/meqou-foundations/quantum-observable-universes/substrate-radial-coordinate.lean",
-      "folio/meqou-standard-model/stochastic-mechanics/markov-closure-map-axiomatic.lean",
+      "folio/meqou-geometry-and-mass/mechanics-of-the-aether/markov-closure-map-axiomatic.lean",
       "folio/meqou-standard-model/stochastic-mechanics/phi-q-aj-machinery-identification.lean"
     ],
     "already_generic_files": [
