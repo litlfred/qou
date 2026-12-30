@@ -6313,6 +6313,7 @@ import QOU.RealAlgebraic.Definable
 import QOU.RealAlgebraic.SignFamilies
 import QOU.RealAlgebraic.SignMatching
 import QOU.Spacetime.OpenInterfaceClosures
+import QOU.StandardModel.A4StarLevel5ModularThetaAndMassBridge
 import QOU.StandardModel.ABJAnomalyWZWTwoPhotonDecaysBridge
 import QOU.StandardModel.AllElevenHardRootAndFrontierAttacksCapstone
 import QOU.StandardModel.AlphaEmBlochCatalanConditionalDischarge
