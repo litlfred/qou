@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T22:06:53Z",
- "generatedBy": "preview-index.yml run 52849452386",
+ "generatedAt": "2026-12-30T22:11:16Z",
+ "generatedBy": "preview-index.yml run 52850159222",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -1273,23 +1273,6 @@
    "createdAt": "2026-12-30T18:07:41Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21939,
-   "title": "Wire proton-12 cusp-neutral Koszul augmentation & diquark bridges into Vol II/III",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c50de17b51a400040df1293386aa3df00be260bc",
-   "branch": "claude/koszul-slice-k3-paper-wiring-2026-12-30",
-   "updatedAt": "2026-12-30T19:10:07Z",
-   "createdAt": "2026-12-30T19:10:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
-   }
   },
   {
    "number": 21937,
