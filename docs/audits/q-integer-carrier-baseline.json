@@ -1,0 +1,218 @@
+{
+ "schema": "q-integer-carrier-lint/v1",
+ "carriers": {
+  "HeckeTemperleyLieb/TLLoopValueRigidity.lean": {
+   "recursion": [
+    "U",
+    "V"
+   ],
+   "adjoinroot": 0
+  },
+  "HeckeTemperleyLieb/TemperleyLiebMarkovNondegenerate.lean": {
+   "recursion": [
+    "qint"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/BraidsAndKnots/BraidDispersion.lean": {
+   "recursion": [
+    "fusionPerron"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/Confinement/PhotonVertexSiteRule.lean": {
+   "recursion": [
+    "chebTrace"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/Core/DenominatorFreeCommRingFormulations.lean": {
+   "recursion": [
+    "chebChordPoly"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/Core/HuygensQGeodesicAndTetrahedralReggeBridge.lean": {
+   "recursion": [
+    "chebT",
+    "chebU"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/Core/KashaevLevelProduct.lean": {
+   "recursion": [
+    "sineSeq"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/Core/QStepIdentities.lean": {
+   "recursion": [
+    "bal"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/Core/TarskiSignKashaev.lean": {
+   "recursion": [
+    "dicksonC"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/EightfoldWay/CrossingEnergySecondOrderDiscriminator.lean": {
+   "recursion": [
+    "qCheb"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/EightfoldWay/FlavourCartanWignerRowCapAndSpinorDoubleCover.lean": {
+   "recursion": [
+    "wQInt"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/EightfoldWay/GarsideAmphichiralityAndTreeLevelStrongCpVanishing.lean": {
+   "recursion": [
+    "hookCheb",
+    "hookChebQuot",
+    "qIntLaurent"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/EightfoldWay/MesonFusionReadingNotSelected.lean": {
+   "recursion": [
+    "qn"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/EightfoldWay/QGaussianWedderburnJucysAndQuantumWeights.lean": {
+   "recursion": [
+    "balQInt"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/EightfoldWay/StateSumLatticeGaugeFrobeniusAndBringWeierstrass.lean": {
+   "recursion": [
+    "balancedQDim"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/EightfoldWay/ThreeGenerationBringGenusAndAdamsCablingPrimitivity.lean": {
+   "recursion": [
+    "adamsLucas",
+    "adamsLucasPoly"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/MassTheory/DeuteronConwaySkeinJet.lean": {
+   "recursion": [
+    "qBal"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/MassTheory/MTower/KenyonLambdaDividedPower.lean": {
+   "recursion": [
+    "lamIntPoly"
+   ],
+   "adjoinroot": 1
+  },
+  "QOU/MassTheory/PhotonCartanSplit.lean": {
+   "recursion": [
+    "qint"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/Nuclear/FlavourC1LabelledTrace.lean": {
+   "recursion": [
+    "chebC"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/Nuclear/NucleonSpectralVariety.lean": {
+   "recursion": [
+    "U"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/Nuclear/SpectralDualityTransfer.lean": {
+   "recursion": [
+    "chebU",
+    "dick",
+    "dickPoly"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/Observations/QCltTouchardRiordanMarkovTower.lean": {
+   "recursion": [
+    "chebQInt"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/PreTranscription/T2VacuumAetherHypothesisStrata.lean": {
+   "recursion": [
+    "chebS",
+    "chebU"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/StandardModel/BosonLadderWeinbergBarGradingAndPlancherelN12.lean": {
+   "recursion": [
+    "plancherelTwoP"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/StandardModel/ElectroweakConditionalDischarge.lean": {
+   "recursion": [
+    "chebB"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/StandardModel/HadronBondMassTowerAndDiracSquareBridges.lean": {
+   "recursion": [
+    "qBal"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/StandardModel/HeckeRelationsFromBraiding.lean": {
+   "recursion": [],
+   "adjoinroot": 1
+  },
+  "QOU/StandardModel/LeptonLadderSeifertRibbonGenusCutoffN5.lean": {
+   "recursion": [
+    "adamsChebyshevV"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/StandardModel/LongWavelengthEffectiveActionSu2AndFluxTube.lean": {
+   "recursion": [
+    "su2QDim"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/StandardModel/MolienWeylSeriesKaonChannelAndDim6QOrder.lean": {
+   "recursion": [
+    "qBal"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/StandardModel/VacuumAetherElectroweakEightfoldHiggsAndGeorgiJarlskog.lean": {
+   "recursion": [
+    "uCheb"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/StandardModel/VacuumRingDescent.lean": {
+   "recursion": [
+    "chebS",
+    "chebU"
+   ],
+   "adjoinroot": 0
+  },
+  "QOU/Units/HeckeLongWavelength.lean": {
+   "recursion": [
+    "B",
+    "cheb",
+    "lap"
+   ],
+   "adjoinroot": 0
+  }
+ }
+}
