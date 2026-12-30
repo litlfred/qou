@@ -25,7 +25,8 @@
   "dcterms:issued": "2014",
   "dcterms:isPartOf": "Acta Mathematica Vietnamica",
   "bibo:volume": "39",
+  "bibo:issue": "4",
   "bibo:pages": "425-480",
   "bibo:doi": "10.1007/s40306-014-0092-x",
-  "dcterms:identifier": "https://arxiv.org/abs/1409.1198"
+  "dcterms:identifier": "https://doi.org/10.1007/s40306-014-0092-x"
 }

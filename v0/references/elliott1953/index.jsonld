@@ -22,5 +22,7 @@
   "dcterms:issued": "1953",
   "dcterms:isPartOf": "Proceedings of the Royal Society of London A",
   "bibo:volume": "218",
-  "bibo:pages": "345-370"
+  "bibo:issue": "1134",
+  "bibo:pages": "345-370",
+  "bibo:doi": "10.1098/rspa.1953.0109"
 }

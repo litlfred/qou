@@ -25,5 +25,6 @@
   "bibo:volume": "171",
   "bibo:issue": "2",
   "bibo:pages": "1237-1265",
+  "bibo:doi": "10.4007/annals.2010.171.1237",
   "dcterms:identifier": "https://arxiv.org/abs/math/0608400"
 }

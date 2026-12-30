@@ -22,6 +22,7 @@
   "dcterms:issued": "2023",
   "dcterms:isPartOf": "European Physical Journal C",
   "bibo:volume": "83",
+  "bibo:issue": "12",
   "bibo:pages": "1164",
   "bibo:doi": "10.1140/epjc/s10052-023-12021-9"
 }

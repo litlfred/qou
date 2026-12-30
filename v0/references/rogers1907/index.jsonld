@@ -22,5 +22,7 @@
   "dcterms:issued": "1907",
   "dcterms:isPartOf": "Proceedings of the London Mathematical Society",
   "bibo:volume": "4",
-  "bibo:pages": "169-189"
+  "bibo:issue": "1",
+  "bibo:pages": "169-189",
+  "bibo:doi": "10.1112/plms/s2-4.1.169"
 }

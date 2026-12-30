@@ -13,13 +13,18 @@
   "@id": "https://litlfred.github.io/qou/v0/references/reyescarocca2022",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
-  "dcterms:title": "INFINITELY MANY RIEMANN SURFACES WITH A TRANSITIVE ACTION ON THE WEIERSTRASS POINTS",
+  "dcterms:title": "Infinitely many Riemann surfaces with a transitive action on the Weierstrass points",
   "dcterms:creator": [
     "Reyes-Carocca, Sebastián",
     "Speziali, Pietro"
   ],
-  "dcterms:issued": "2022",
+  "dcterms:issued": "2024",
+  "dcterms:isPartOf": "Bulletin of the London Mathematical Society",
+  "bibo:volume": "56",
+  "bibo:issue": "8",
+  "bibo:pages": "2625-2633",
+  "bibo:doi": "10.1112/blms.13088",
   "dcterms:identifier": "https://arxiv.org/abs/2211.08164"
 }

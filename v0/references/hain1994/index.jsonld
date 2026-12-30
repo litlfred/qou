@@ -24,5 +24,7 @@
   "dcterms:isPartOf": "Motives (Seattle, WA, 1991), Part 2",
   "bibo:volume": "55",
   "bibo:pages": "3-42",
+  "bibo:doi": "10.1090/pspum/055.2/1265550",
+  "bibo:isbn": "978-0-8218-1637-0",
   "dcterms:identifier": "https://arxiv.org/abs/alg-geom/9202022"
 }

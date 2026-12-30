@@ -21,5 +21,6 @@
   ],
   "dcterms:issued": "1981",
   "dcterms:publisher": "North Holland",
+  "bibo:isbn": "978-0-444-00550-2",
   "dcterms:identifier": "https://www.sciencedirect.com/book/9780444005502/polylogarithms-and-associated-functions"
 }

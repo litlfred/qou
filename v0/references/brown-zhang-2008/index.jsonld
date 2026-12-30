@@ -23,7 +23,8 @@
   "dcterms:issued": "2008",
   "dcterms:isPartOf": "Journal of Algebra",
   "bibo:volume": "320",
+  "bibo:issue": "5",
   "bibo:pages": "1814-1850",
-  "bibo:doi": "10.1016/j.jalgebra.2008.03.028",
+  "bibo:doi": "10.1016/j.jalgebra.2007.03.050",
   "dcterms:identifier": "https://arxiv.org/abs/math/0603732"
 }

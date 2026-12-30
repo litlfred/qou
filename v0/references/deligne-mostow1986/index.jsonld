@@ -21,5 +21,8 @@
     "Mostow, G. D."
   ],
   "dcterms:issued": "1986",
-  "dcterms:isPartOf": "Publications mathématiques de l'IHÉS"
+  "dcterms:isPartOf": "Publications mathématiques de l'IHÉS",
+  "bibo:volume": "63",
+  "bibo:pages": "5-89",
+  "bibo:doi": "10.1007/BF02831622"
 }

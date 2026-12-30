@@ -22,6 +22,7 @@
   "dcterms:issued": "2003",
   "dcterms:isPartOf": "Bulletin of the American Mathematical Society",
   "bibo:volume": "40",
+  "bibo:issue": "4",
   "bibo:pages": "441-478",
   "bibo:doi": "10.1090/S0273-0979-03-00991-1"
 }

@@ -27,5 +27,6 @@
   "dcterms:issued": "1956",
   "dcterms:publisher": "Princeton University Press",
   "dcterms:isPartOf": "Linear Inequalities and Related Systems",
-  "bibo:pages": "53-97"
+  "bibo:pages": "53-97",
+  "bibo:doi": "10.1515/9781400881987-005"
 }

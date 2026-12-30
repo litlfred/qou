@@ -23,6 +23,7 @@
   "dcterms:issued": "2024",
   "dcterms:isPartOf": "European Journal of Mathematics",
   "bibo:volume": "10",
+  "bibo:issue": "1",
   "bibo:pages": "3",
   "bibo:doi": "10.1007/s40879-023-00706-0",
   "dcterms:identifier": "https://arxiv.org/abs/2208.13692"

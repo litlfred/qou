@@ -22,5 +22,8 @@
   "dcterms:issued": "1990",
   "dcterms:isPartOf": "Modern Physics Letters A",
   "bibo:volume": "5",
-  "bibo:pages": "693-703"
+  "bibo:issue": "9",
+  "bibo:pages": "693-703",
+  "bibo:doi": "10.1142/S0217732390000780",
+  "dcterms:identifier": "https://doi.org/10.1142/S0217732390000780"
 }

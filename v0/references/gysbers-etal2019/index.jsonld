@@ -32,6 +32,7 @@
   "dcterms:issued": "2019",
   "dcterms:isPartOf": "Nature Physics",
   "bibo:volume": "15",
+  "bibo:issue": "5",
   "bibo:pages": "428-431",
   "bibo:doi": "10.1038/s41567-019-0450-7",
   "dcterms:identifier": "https://doi.org/10.1038/s41567-019-0450-7"

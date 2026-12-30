@@ -149,7 +149,7 @@
     {
      "path": "folio/meqou-foundations/quantum-networks-and-entanglement",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/bf67ad72bccb1c4e8eb2c2119cd58b22fbc720b6/folio/meqou-foundations/quantum-networks-and-entanglement"
+     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-foundations/quantum-networks-and-entanglement"
     }
    ]
   }
@@ -161,7 +161,8 @@
    "Vassily Gorbounov",
    "Dmitry Talalaev"
   ],
-  "issued": "2019",
+  "issued": "2020",
+  "container": "Journal of Physics A: Mathematical and Theoretical",
   "url": "https://arxiv.org/abs/1905.03522"
  }
 }

@@ -17,10 +17,13 @@
   ],
   "dcterms:title": "Tri-bimaximal-Cabibbo Mixing",
   "dcterms:creator": [
-    "King, S. F."
+    "King, Stephen F."
   ],
   "dcterms:issued": "2012",
   "dcterms:isPartOf": "Physics Letters B",
+  "bibo:volume": "718",
+  "bibo:issue": "1",
+  "bibo:pages": "136-142",
   "bibo:doi": "10.1016/j.physletb.2012.10.028",
   "dcterms:identifier": "https://doi.org/10.1016/j.physletb.2012.10.028"
 }

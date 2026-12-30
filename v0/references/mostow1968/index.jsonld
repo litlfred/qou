@@ -23,5 +23,6 @@
   "dcterms:isPartOf": "Publications mathématiques de l'IHÉS",
   "bibo:volume": "34",
   "bibo:pages": "53-104",
+  "bibo:doi": "10.1007/BF02684590",
   "dcterms:identifier": "https://www.numdam.org/item/PMIHES_1968__34__53_0/"
 }

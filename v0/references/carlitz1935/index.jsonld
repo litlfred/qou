@@ -21,5 +21,8 @@
   ],
   "dcterms:issued": "1935",
   "dcterms:isPartOf": "Duke Mathematical Journal",
-  "bibo:volume": "1"
+  "bibo:volume": "1",
+  "bibo:issue": "2",
+  "bibo:pages": "137-168",
+  "bibo:doi": "10.1215/S0012-7094-35-00114-4"
 }

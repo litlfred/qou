@@ -25,6 +25,8 @@
   "dcterms:issued": "2018",
   "dcterms:isPartOf": "Physical Review Letters",
   "bibo:volume": "121",
+  "bibo:issue": "24",
   "bibo:pages": "241804",
+  "bibo:doi": "10.1103/PhysRevLett.121.241804",
   "dcterms:identifier": "https://arxiv.org/abs/1807.10197"
 }

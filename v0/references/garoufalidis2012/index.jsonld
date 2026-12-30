@@ -13,12 +13,17 @@
   "@id": "https://litlfred.github.io/qou/v0/references/garoufalidis2012",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "The 3D index of an ideal triangulation and angle structures",
   "dcterms:creator": [
     "Garoufalidis, Stavros"
   ],
-  "dcterms:issued": "2012",
+  "dcterms:issued": "2016",
+  "dcterms:isPartOf": "The Ramanujan Journal",
+  "bibo:volume": "40",
+  "bibo:issue": "3",
+  "bibo:pages": "573-604",
+  "bibo:doi": "10.1007/s11139-016-9771-7",
   "dcterms:identifier": "https://arxiv.org/abs/1208.1663"
 }

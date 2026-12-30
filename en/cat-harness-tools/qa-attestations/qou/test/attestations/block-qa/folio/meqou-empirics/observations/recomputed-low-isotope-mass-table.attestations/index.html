@@ -820,6 +820,21 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;The sentence &#39;The canonical values are rigorously evaluated via formal trace definitions.&#39; appears THREE TIMES in this one .md and is the ENTIRE content of two sections: &#39;### Atomic-mass chain&#39; and the opening of &#39;## Structural notes&#39;. It is the documented token-substitution sweep artefact (a script name replaced by &#39;formal trace definitions&#39;), and here it has overwritten section bodies rather than a phrase. Corroborating evidence that content was destroyed rather than merely padded: the &#39;## Structural notes&#39; numbered list starts at &#39;**2. The Delta column is the prediction target.**&#39; -- item 1 is GONE, replaced by the boilerplate sentence.&quot;,
       &quot;notes&quot;: &quot;PROPOSED (not applied -- restoring destroyed sections is content recovery, not a trap fix): recover items 1 and the &#39;Atomic-mass chain&#39; body from git history. CORPUS SCOPE, measured: the same sentence occurs in FIVE distinct .md files, all in this chapter -- recomputed-low-isotope-mass-table.md (x3), recomputed-low-isotope-mass-table-table4-data.md (the WHOLE file), q-hecke-seminormal-character-closure.md, chi-per-irrep-cyclotomic-closed-forms.md, rho-k-graded-expansion-table1-data.md. Two of those five are table-data blocks whose entire table has been replaced by it, and the parent blocks still say &#39;See Table 4&#39; / cite the table.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;4627e192b366&quot;,
+        &quot;ts&quot;: &quot;9f1f57c26cc8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch7&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;61f7e1d00f31b0f83784a4703f6efac202f8e6b3&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 7): all three sweep-artefact occurrences of &#39;The canonical values are rigorously evaluated via formal trace definitions.&#39; were removed and replaced by substantive Channel decomposition and Pole order sections.&quot;
     }
   ],
   &quot;trap-performed-warmth&quot;: [
@@ -857,6 +872,21 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;&#39;agree to **machine epsilon**&#39; and &#39;These orders are **rigorously exact**&#39; and &#39;The canonical values are **rigorously** evaluated&#39;.&quot;,
       &quot;notes&quot;: &quot;REPORT ONLY, not fixed (math + doctrine). FOUR findings. (1) The machine-epsilon claim is refuted by the block&#39;s own cited witness, same defect as q-hecke-seminormal-character-closure.md: Table 1 prints |tr_M| = 1.0653062286 / 0.9232332972 / 0.3882864715 / 0.1040521187 / 0.2065408586 with rel errs ~1e-15, while computations/tr-m-q-hecke-seminormal.witness.json records 1.14575978 / 0.98774376 / 0.57517233 / 0.22931015 / 0.40376714 with rel errs 7.8e-8 / 6.9e-8 / 1.5e-7 / 1.9e-7 / 2.5e-7. Seven orders of magnitude, and the witness&#39;s own assertions gate only at 1e-3 and 1e-6. .ts status is &#39;verified&#39;. (2) CAL DOCTRINE SLIP: &#39;using only the electron mass (CAL-1) and the substrate parameter q_0 (CAL-2)&#39;. Per AGENTS.md CAL-2 is the decay width D_beta, whose numerical PROXY is Q_beta; q_0 is pinned BY CAL-2, it is not CAL-2. And &#39;we do not use Q_beta as an input. Rather, Q_beta becomes an output&#39; overstates: AGENTS.md states plainly that Q_beta reproduced from q_0 is a 0.17% CROSS-CHECK, &#39;not a fourth input&#39; -- the honest framing under the ideal 3-CAL. (Under the 2026-08-07 proton pin it IS a prediction, but then q_0 is not CAL-2 either; the block cannot have it both ways.) (3) TABLE 3 SIGN ERROR: the Net row gives Delta_i = h(h-2)/2 = -0.18722 and E_0 = 4.18598 MeV, so the Delta_i*E_0 entry is -0.7836, printed &#39;+0.7836&#39; -- and the column&#39;s own three preceding entries (+0.0915, -0.4376, -0.4376) sum to -0.7837. (4) EVERYTHING ELSE RECOMPUTED AND CORRECT, do not re-flag: Q_beta = m_e|q_0^2-2q_0-1|(q_0+1)/(2q_0^3) = 0.7836458 MeV; h = 0.2090603, h^2/2 = 0.0218531, -h/2 = -0.1045301, E_0 = 4.1859814, per-channel products 0.09148 / -0.43757; the 6-term 0.18829*E_0 = 0.788178 = the quoted 0.7882 and its +0.747%; the tightening factor 0.747/0.168 = 4.45; the pole identities 18(1)+21(0)+1 = 19 and 18(1)+21(1)+1 = 40; and EVERY cell of Table 2 (D 938.272088+939.565421 = 1877.837509, Delta +2.224566, +0.1186%; T 2817.402929, +8.481796, +0.3020%; He-3 2816.109597, +7.717990, +0.2748%; He-4 3755.675017, +28.295639, +0.7591%), all six CODATA reference masses, and all four binding values. PIN NOTE: Q_beta = 0.7836458 is IDENTICAL to 8 digits at the proton, muon and old-muon pins, so 0.7836 discriminates none of them (it does exclude the erroneous 1.1097, which gives 0.784157). One loose thread I could not settle: the quoted error &#39;+0.168% (+1.31 keV)&#39; reproduces the 6-digit TRUNCATION q_0 = 1.10997 (0.1680%, 1.315 keV) more closely than any canonical pin (0.1661%, 1.299 keV) -- either a truncated input or rounding; worth one check, not a claim.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;4627e192b366&quot;,
+        &quot;ts&quot;: &quot;9f1f57c26cc8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch7&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;61f7e1d00f31b0f83784a4703f6efac202f8e6b3&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 7): &#39;machine epsilon&#39;, &#39;rigorously exact&#39;, &#39;rigorously evaluated&#39;, and the CAL-1/CAL-2 mislabelling were all repaired, and honest Q_beta residuals (+18.80% / -58.40%) are reported directly.&quot;
     }
   ],
   &quot;trap-nonspeakable&quot;: [

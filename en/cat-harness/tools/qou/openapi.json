@@ -47,6 +47,9 @@
       "name": "one-voice-style-guide"
     },
     {
+      "name": "precommit-content-lint"
+    },
+    {
       "name": "proof-narrative-lean-equivalence"
     },
     {
@@ -23007,6 +23010,41 @@
         },
         "x-satisfies": [
           "bib-qa"
+        ]
+      }
+    },
+    "/tools/ts-string-escapes-check": {
+      "post": {
+        "operationId": "ts-string-escapes-check",
+        "summary": "Check folio/**/*.ts string literals for unescaped LaTeX backslashes",
+        "description": "Scan string literals across `folio/**/*.ts` block manifests for invalid JSON escapes (`\\mathrm`, `\\alpha`, `\\{`) that crash `site-publish.yml` (`lean-kg-ingest.ts:307` `JSON.parse`, issue #21695) or drop backslashes, and for silent JS control-character LaTeX collisions (`\\tau`->TAB, `\\nu`->LF, `\\frac`->FF, `\\rho`->CR, `\\beta`->BS, `\\varphi`->VT). Activity `Task_TsManifests` of `processes/tools/precommit-content-lint.bpmn`. Exit 0 when no critical `title:` escapes exist; writes nothing.",
+        "tags": [
+          "precommit-content-lint"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "ts-string-escapes-check/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/ts-string-escapes-check.jsonld",
+        "x-invoke": {
+          "shell": "python3 scripts/check-ts-string-escapes.py --all"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "precommit-content-lint"
         ]
       }
     },

@@ -24,6 +24,7 @@
   "dcterms:issued": "2004",
   "dcterms:isPartOf": "Physics Letters B",
   "bibo:volume": "600",
+  "bibo:issue": "3-4",
   "bibo:pages": "239-247",
   "bibo:doi": "10.1016/j.physletb.2004.09.006",
   "dcterms:identifier": "https://arxiv.org/abs/hep-ph/0407313"

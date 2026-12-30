@@ -13,7 +13,7 @@
   "@id": "https://litlfred.github.io/qou/v0/references/garoufalidis-goerner-zickert2012",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "Gluing equations for PGL(n,C)-representations of 3-manifolds",
   "dcterms:creator": [
@@ -21,6 +21,11 @@
     "Goerner, Matthias",
     "Zickert, Christian K."
   ],
-  "dcterms:issued": "2012",
+  "dcterms:issued": "2015",
+  "dcterms:isPartOf": "Algebraic & Geometric Topology",
+  "bibo:volume": "15",
+  "bibo:issue": "1",
+  "bibo:pages": "565-622",
+  "bibo:doi": "10.2140/agt.2015.15.565",
   "dcterms:identifier": "https://arxiv.org/abs/1207.6711"
 }

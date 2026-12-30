@@ -347,6 +347,90 @@
       &quot;reviewed_at&quot;: &quot;2026-12-11T18:36:29.091Z&quot;,
       &quot;reviewed_sha&quot;: &quot;47b430a65224a41cbd04141eea4de7edda13a3e0&quot;,
       &quot;evidence&quot;: &quot;Re-reviewed after the dead class HeckeBranchingTraceDecomposition (q : R) and branch_trace / branch_trace_character were removed (archived in fsh-guts). lean.ref hecke_branching_trace_decomposition is unchanged, over any CommRing R: h1, h2 are the statement&#39;s two branched-basis bullets (blockDiagonal&#39; of rho_mu p kron 1 and 1 kron rho_nu p on Sigma p, Tmu p x Tnu p); conclusion 1 is tr(M1 M_I M2) = sum_p tr(blockDiag&#39; M_I p * (rho_mu p kron rho_nu p)), conclusion 2 the beta1 = beta2 = 1 corollary tr M_I = sum_p tr A_p(I). Proof: trace cyclicity, mixed-product rule, trace_mul_blockDiagonal&#39;. lean-verify exit 0, sorry-free. The Halverson-Ram existence of the branched basis is outside the italic statement and cited (bean qou-ihyq).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;408fc5527f6b&quot;,
+        &quot;ts&quot;: &quot;abaf6c814e37&quot;,
+        &quot;lean&quot;: &quot;b26a517f5cdc&quot;,
+        &quot;lean_statement&quot;: &quot;3e6d21608a82&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session_01Qmmkt85ToaaBtxQ34JPSN2&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T16:04:34.635Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e44348259ab86558a49aab4a59f76d5244398fd5&quot;,
+      &quot;notes&quot;: &quot;Read statement, proof Steps 1-5 and the Lean. Steps 1-4 = branch_trace_of_branching / hecke_branching_trace_decomposition (h1, h2 hypotheses). New one-strand sentence and Step 5 = hecke_branching_trace_decomposition_one_strand via seminormal_heckeIncl_branched (block preservation + compression) and scalar_branched. m &gt;= 2 remains cited (Halverson-Ram), as the statement says.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;408fc5527f6b&quot;,
+        &quot;ts&quot;: &quot;0fc76a779841&quot;,
+        &quot;lean&quot;: &quot;aedc5bbb984c&quot;,
+        &quot;lean_statement&quot;: &quot;019372131f5e&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session_01Qmmkt85ToaaBtxQ34JPSN2&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T16:25:17.865Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;f1a122ce4ac6563673f72bc43f93d376bbe9580b&quot;,
+      &quot;notes&quot;: &quot;Re-review after moving the coordinate lemmas into the sibling: Step 5 = hecke_branching_trace_decomposition_one_strand with seminormal_heckeIncl_branched and seminormal_scalar_branched (scalar as the seminormal image of algebraMap r).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;be1dda194fcd&quot;,
+        &quot;ts&quot;: &quot;10317f6b166d&quot;,
+        &quot;lean&quot;: &quot;187f0fff296f&quot;,
+        &quot;lean_statement&quot;: &quot;645984d1f354&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session_01Qmmkt85ToaaBtxQ34JPSN2&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T23:25:31.711Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;4e21ba6decae5bd1786cd9d3d59900261cf7a09d&quot;,
+      &quot;notes&quot;: &quot;Step 6 (branched basis for every split) matches hecke_branching_trace_decomposition_general: commuting matrix units of the two factors, joint isotypic iso (HeckeBranched.branchedEquiv), coordinates via a basis of each multiplicity space (branchedCoord), blocks rho_mu(x) x 1 and 1 x rho_nu(y) (toMatrix_left/right); LR multiplicity in char 0 is finrank_M_eq_lrCoeff.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;be1dda194fcd&quot;,
+        &quot;ts&quot;: &quot;226b0e184157&quot;,
+        &quot;lean&quot;: &quot;1bce39dd8c14&quot;,
+        &quot;lean_statement&quot;: &quot;62e9c0721d27&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session_01Qmmkt85ToaaBtxQ34JPSN2&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-23T00:20:11.544Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ae3258a7c64b7920170ee82879c54323af67d103&quot;,
+      &quot;notes&quot;: &quot;Step 6 (every split) matches hecke_branching_trace_decomposition_general: commuting matrix units of the two factors give the joint decomposition HeckeBranched.phi of V_lambda into blocks V_mu x V_nu x M_munu; with block inclusions and projections summing to 1 and D = rho(beta2)rho(beta1) acting blockwise, tr(XD) = sum tr(pi X iota D_munu) (LinearMap.trace_comp_eq_sum_blocks, by inserting the identity and cyclicity), giving branching_trace and branching_character; no basis is chosen. LR multiplicity in char 0 is finrank_M_eq_lrCoeff.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;025146bd33a6&quot;,
+        &quot;ts&quot;: &quot;6875e48bf00b&quot;,
+        &quot;lean&quot;: &quot;1bce39dd8c14&quot;,
+        &quot;lean_statement&quot;: &quot;62e9c0721d27&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s6-cold-independent-review-2026-12-30&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;c942ae527a57a0b6578eb971eec39a9335621004&quot;,
+      &quot;evidence&quot;: &quot;Cold 3-round-trip review of prop:hecke-branching-trace-decomposition (.md, prf:hecke-branching-trace-decomposition, and sibling hecke-branching-trace-decomposition.lean): QOU.MassEndomorphism.hecke_branching_trace_decomposition proves over [CommRing R] (0 sorry) both conjuncts of the proposition under the branched-basis hypothesis (tr ρ_λ(β_1 I β_2) = ∑_p tr(A_p(I) · (ρ_μ(β_1) ⊗ ρ_ν(β_2))) and χ^λ(I) = ∑_p tr A_p(I)), with the post-statement one-strand Pieri and semisimple instantiations also verified in the same module.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

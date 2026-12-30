@@ -334,6 +334,23 @@
       &quot;severity&quot;: &quot;critical&quot;,
       &quot;evidence&quot;: &quot;lean/QOU/BraidKnot/knot_factor_spectral_derivation.lean did not derive the spectral formula. KnotFactorSpectralContext carried ten fields of which eight were DATA - q, Partition, partitions, plancherelWeight, chi_beta, chi_beta_mirror, chi_one, knotFactor - and two were the claims; knot_factor_spectral_derivation was a def whose body was ctx.claim_knot_factor_spectral. The 2026-08-30 pass removed the sibling projection on the stated ground that \&quot;the content stays in the class field ... which asserts the same proposition under the same hypotheses\&quot;. That ground is wrong here: a field is a hypothesis only when it constrains the class PARAMETERS, and the sole parameter n does not appear in the identity, so the binder assumed nothing about caller data.&quot;,
       &quot;notes&quot;: &quot;Repaired to 1a disposition 3. Naming recovers content here (unlike six-term) because the two named propositions COMBINE: knotFactor_eq_one_of_trivial_braid derives a_K = 1 for a braid with the identity character, from the spectral formula plus the normalisation, using the chi_one non-vanishing the class carried as chi_one_ne_zero. That is the propositions own unknot consistency check and it is sorry-free. Verdict stays fail: H_n(R,q), beta_K and its mirror, the characters chi_lambda, the Gram pairing, and the definition w_lambda = dim_q^2(V_lambda)/[n]_q! that makes the weights PLANCHEREL rather than arbitrary reals summing to one are all unencoded. The class field q was unused by the identity and is gone with it. Side fix: five .md paths in the file named braids-and-knots/, a chapter that does not hold this block - it is in mass-theory/. Verified lean-direct exit 0. Bean qou-z9ws.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;105ca199fb29&quot;,
+        &quot;ts&quot;: &quot;d1fbeeded2ce&quot;,
+        &quot;lean&quot;: &quot;f3986817b90b&quot;,
+        &quot;lean_statement&quot;: &quot;abd2adfb8646&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch5&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;930cb7606492b0efc009124708b326abfb3402fc&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 5): lean.ref QOU.MassTheory.Backing.KnotFactorSpectralDerivation.knot_factor_spectral_derivation proves sorry-free over [CommRing R] (with Ring.inverse) both the central-projection spectral identity tau(pi(b)*b&#39;)*tau(1)^-1 = tau(pi(b)*pi(b&#39;)) = sum_l tau(e_l)*chi_l(b)*chi_l(b&#39;)/d_l^2 with sum_l tau(e_l) = 1 and a_1 = 1, and two-row survival markov_trace_two_row on H_{n+1}(K,q) at z = q^3/(q^2+1), replacing retired KnotFactorSpectralContext.&quot;
     }
   ],
   &quot;proof-no-self-assuming-projection&quot;: [

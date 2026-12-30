@@ -22,6 +22,7 @@
   "dcterms:issued": "1985",
   "dcterms:isPartOf": "Communications in Mathematical Physics",
   "bibo:volume": "97",
+  "bibo:issue": "1-2",
   "bibo:pages": "211-225",
   "bibo:doi": "10.1007/BF01206187",
   "dcterms:identifier": "https://doi.org/10.1007/BF01206187"

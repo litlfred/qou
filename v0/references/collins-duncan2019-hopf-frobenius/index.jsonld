@@ -20,7 +20,10 @@
     "Collins, Joseph",
     "Duncan, Ross"
   ],
-  "dcterms:issued": "2019",
-  "dcterms:isPartOf": "Quantum Physics and Logic (QPL 2019)",
-  "dcterms:identifier": "https://arxiv.org/abs/1905.00797"
+  "dcterms:issued": "2020",
+  "dcterms:isPartOf": "Electronic Proceedings in Theoretical Computer Science",
+  "bibo:volume": "318",
+  "bibo:pages": "150-180",
+  "bibo:doi": "10.4204/EPTCS.318.10",
+  "dcterms:identifier": "https://doi.org/10.4204/EPTCS.318.10"
 }

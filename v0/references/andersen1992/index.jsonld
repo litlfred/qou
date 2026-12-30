@@ -22,7 +22,8 @@
   "dcterms:issued": "1992",
   "dcterms:isPartOf": "Communications in Mathematical Physics",
   "bibo:volume": "149",
+  "bibo:issue": "1",
   "bibo:pages": "149-159",
   "bibo:doi": "10.1007/BF02096627",
-  "dcterms:identifier": "https://link.springer.com/article/10.1007/BF02096627"
+  "dcterms:identifier": "https://doi.org/10.1007/BF02096627"
 }

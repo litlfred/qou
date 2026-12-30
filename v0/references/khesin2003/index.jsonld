@@ -22,5 +22,8 @@
   "dcterms:issued": "2003",
   "dcterms:isPartOf": "Moscow Mathematical Journal",
   "bibo:volume": "3",
-  "bibo:pages": "989-1011"
+  "bibo:issue": "3",
+  "bibo:pages": "989-1011",
+  "bibo:doi": "10.17323/1609-4514-2003-3-3-989-1011",
+  "dcterms:identifier": "https://doi.org/10.17323/1609-4514-2003-3-3-989-1011"
 }

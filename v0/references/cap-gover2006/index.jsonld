@@ -13,13 +13,18 @@
   "@id": "https://litlfred.github.io/qou/v0/references/cap-gover2006",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "A holonomy characterisation of Fefferman spaces",
   "dcterms:creator": [
     "Čap, Andreas",
     "Gover, A. Rod"
   ],
-  "dcterms:issued": "2006",
+  "dcterms:issued": "2010",
+  "dcterms:isPartOf": "Annals of Global Analysis and Geometry",
+  "bibo:volume": "38",
+  "bibo:issue": "4",
+  "bibo:pages": "399-412",
+  "bibo:doi": "10.1007/s10455-010-9220-6",
   "dcterms:identifier": "https://arxiv.org/abs/math/0611939"
 }

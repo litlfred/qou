@@ -24,5 +24,9 @@
   ],
   "dcterms:issued": "2007",
   "dcterms:isPartOf": "Duke Mathematical Journal",
-  "dcterms:identifier": "https://arxiv.org/abs/math/0411497"
+  "bibo:volume": "137",
+  "bibo:issue": "3",
+  "bibo:pages": "537-584",
+  "bibo:doi": "10.1215/S0012-7094-07-13734-7",
+  "dcterms:identifier": "https://doi.org/10.1215/S0012-7094-07-13734-7"
 }

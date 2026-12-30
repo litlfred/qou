@@ -22,5 +22,6 @@
   "dcterms:issued": "2010",
   "dcterms:publisher": "American Mathematical Society",
   "dcterms:isPartOf": "Quanta of Maths",
-  "bibo:pages": "659-675"
+  "bibo:pages": "659-675",
+  "bibo:isbn": "978-0-8218-5203-3"
 }

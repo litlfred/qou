@@ -15,12 +15,16 @@
     "fabio:Work",
     "bibo:AcademicArticle"
   ],
-  "dcterms:title": "Diamonds's Temperature: Unruh effect for bounded trajectories and thermal time hypothesis",
+  "dcterms:title": "Diamond's temperature: Unruh effect for bounded trajectories and thermal time hypothesis",
   "dcterms:creator": [
     "Martinetti, P.",
     "Rovelli, C."
   ],
   "dcterms:issued": "2003",
+  "dcterms:isPartOf": "Classical and Quantum Gravity",
+  "bibo:volume": "20",
+  "bibo:issue": "22",
+  "bibo:pages": "4919-4931",
   "bibo:doi": "10.1088/0264-9381/20/22/015",
   "dcterms:identifier": "https://arxiv.org/abs/gr-qc/0212074"
 }

@@ -20,5 +20,9 @@
     "Zhao, Jianqiang"
   ],
   "dcterms:issued": "2010",
-  "dcterms:isPartOf": "Documenta Mathematica"
+  "dcterms:isPartOf": "Documenta Mathematica",
+  "bibo:volume": "15",
+  "bibo:pages": "1-34",
+  "bibo:doi": "10.4171/dm/291",
+  "dcterms:identifier": "https://arxiv.org/abs/0707.1459"
 }

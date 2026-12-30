@@ -25,6 +25,7 @@
   "dcterms:issued": "2002",
   "dcterms:isPartOf": "Journal of Algebra",
   "bibo:volume": "252",
+  "bibo:issue": "2",
   "bibo:pages": "258-292",
   "bibo:doi": "10.1016/S0021-8693(02)00071-6",
   "dcterms:identifier": "https://www2.math.uconn.edu/~khlee/Papers/GS-Hecke.pdf"

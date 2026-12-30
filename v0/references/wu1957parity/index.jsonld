@@ -26,6 +26,7 @@
   "dcterms:issued": "1957",
   "dcterms:isPartOf": "Physical Review",
   "bibo:volume": "105",
-  "bibo:pages": "1413",
+  "bibo:issue": "4",
+  "bibo:pages": "1413-1415",
   "bibo:doi": "10.1103/PhysRev.105.1413"
 }

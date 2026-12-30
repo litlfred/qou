@@ -23,6 +23,7 @@
   "dcterms:issued": "1938",
   "dcterms:isPartOf": "Physical Review",
   "bibo:volume": "54",
+  "bibo:issue": "9",
   "bibo:pages": "681-692",
   "bibo:doi": "10.1103/PhysRev.54.681"
 }

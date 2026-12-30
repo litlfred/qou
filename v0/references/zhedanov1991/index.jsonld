@@ -22,6 +22,8 @@
   "dcterms:issued": "1991",
   "dcterms:isPartOf": "Theoretical and Mathematical Physics",
   "bibo:volume": "89",
+  "bibo:issue": "2",
   "bibo:pages": "1146-1157",
-  "bibo:doi": "10.1007/BF01015906"
+  "bibo:doi": "10.1007/BF01015906",
+  "dcterms:identifier": "https://doi.org/10.1007/BF01015906"
 }

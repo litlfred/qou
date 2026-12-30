@@ -24,5 +24,6 @@
   "bibo:volume": "35",
   "bibo:issue": "2",
   "bibo:pages": "253-310",
+  "bibo:doi": "10.14321/realanalexch.35.2.0253",
   "dcterms:identifier": "https://arxiv.org/abs/0801.4877"
 }

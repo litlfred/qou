@@ -22,5 +22,7 @@
   ],
   "dcterms:issued": "2005",
   "dcterms:publisher": "American Mathematical Society",
+  "bibo:doi": "10.1090/ulect/037",
+  "bibo:isbn": "978-0-8218-3834-1",
   "dcterms:identifier": "https://bookstore.ams.org/ULECT/37"
 }

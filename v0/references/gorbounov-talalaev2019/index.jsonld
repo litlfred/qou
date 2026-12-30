@@ -13,13 +13,18 @@
   "@id": "https://litlfred.github.io/qou/v0/references/gorbounov-talalaev2019",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "Electrical varieties as vertex integrable statistical models",
   "dcterms:creator": [
     "Gorbounov, Vassily",
     "Talalaev, Dmitry"
   ],
-  "dcterms:issued": "2019",
+  "dcterms:issued": "2020",
+  "dcterms:isPartOf": "Journal of Physics A: Mathematical and Theoretical",
+  "bibo:volume": "53",
+  "bibo:issue": "45",
+  "bibo:pages": "454001",
+  "bibo:doi": "10.1088/1751-8121/abb54e",
   "dcterms:identifier": "https://arxiv.org/abs/1905.03522"
 }

@@ -24,5 +24,6 @@
   "bibo:volume": "274",
   "bibo:issue": "2",
   "bibo:pages": "543-563",
+  "bibo:doi": "10.1016/j.jalgebra.2003.12.009",
   "dcterms:identifier": "https://arxiv.org/abs/math/0110129"
 }

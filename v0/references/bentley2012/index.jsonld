@@ -20,7 +20,11 @@
     "Bentley, I.",
     "Frauendorf, S."
   ],
-  "dcterms:issued": "2012",
+  "dcterms:issued": "2013",
+  "dcterms:isPartOf": "Physical Review C",
+  "bibo:volume": "88",
+  "bibo:issue": "1",
+  "bibo:pages": "014322",
   "bibo:doi": "10.1103/PhysRevC.88.014322",
   "dcterms:identifier": "https://arxiv.org/abs/1202.2795"
 }

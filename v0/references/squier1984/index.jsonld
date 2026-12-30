@@ -22,5 +22,7 @@
   "dcterms:issued": "1984",
   "dcterms:isPartOf": "Proceedings of the American Mathematical Society",
   "bibo:volume": "90",
-  "bibo:issue": "2"
+  "bibo:issue": "2",
+  "bibo:pages": "199-202",
+  "bibo:doi": "10.1090/S0002-9939-1984-0727232-8"
 }

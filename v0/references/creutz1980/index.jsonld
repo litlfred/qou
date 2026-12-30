@@ -22,6 +22,7 @@
   "dcterms:issued": "1980",
   "dcterms:isPartOf": "Physical Review Letters",
   "bibo:volume": "45",
+  "bibo:issue": "5",
   "bibo:pages": "313-316",
   "bibo:doi": "10.1103/PhysRevLett.45.313",
   "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.45.313"

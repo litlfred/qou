@@ -24,6 +24,8 @@
   "dcterms:issued": "2009",
   "dcterms:isPartOf": "Nature",
   "bibo:volume": "462",
+  "bibo:issue": "7271",
   "bibo:pages": "331-334",
-  "bibo:doi": "10.1038/nature08574"
+  "bibo:doi": "10.1038/nature08574",
+  "dcterms:identifier": "https://doi.org/10.1038/nature08574"
 }

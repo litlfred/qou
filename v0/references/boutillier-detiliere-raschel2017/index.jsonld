@@ -24,6 +24,8 @@
   "dcterms:issued": "2017",
   "dcterms:isPartOf": "Inventiones Mathematicae",
   "bibo:volume": "208",
+  "bibo:issue": "1",
   "bibo:pages": "109-189",
+  "bibo:doi": "10.1007/s00222-016-0687-z",
   "dcterms:identifier": "https://arxiv.org/abs/1504.00792"
 }

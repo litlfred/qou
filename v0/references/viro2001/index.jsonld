@@ -24,5 +24,7 @@
   "dcterms:isPartOf": "European Congress of Mathematics (Barcelona, 2000), Vol. I, Progress in Mathematics",
   "bibo:volume": "201",
   "bibo:pages": "135-146",
+  "bibo:doi": "10.1007/978-3-0348-8268-2_8",
+  "bibo:isbn": "978-3-0348-8268-2",
   "dcterms:identifier": "https://arxiv.org/abs/math/0005163"
 }

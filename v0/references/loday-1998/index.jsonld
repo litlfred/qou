@@ -20,6 +20,7 @@
     "Loday, Jean-Louis"
   ],
   "dcterms:issued": "1998",
+  "dcterms:publisher": "Springer",
   "bibo:volume": "301",
   "bibo:doi": "10.1007/978-3-662-11389-9",
   "dcterms:identifier": "https://doi.org/10.1007/978-3-662-11389-9"

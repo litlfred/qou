@@ -287,9 +287,9 @@ is <code class="language-plaintext highlighter-rouge">satisfies</code>, and it r
 to do that</em>, never <em>this skill is a tool</em>.</p>
 
 <div class="tg-grid">
-<a class="tg-stat" href="#every-tool"><b>482</b><span>Tool nodes</span></a>
-<a class="tg-stat" href="#does-every-satisfies-name-a-skill-that-exists"><b>16</b><span>skills satisfied</span></a>
-<a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>482</b><span>invoked as a shell command</span></a>
+<a class="tg-stat" href="#every-tool"><b>483</b><span>Tool nodes</span></a>
+<a class="tg-stat" href="#does-every-satisfies-name-a-skill-that-exists"><b>17</b><span>skills satisfied</span></a>
+<a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>483</b><span>invoked as a shell command</span></a>
 <a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>0</b><span>reachable over MCP</span></a>
 </div>
 
@@ -314,7 +314,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
   <tbody>
     <tr>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
-      <td>482</td>
+      <td>483</td>
     </tr>
   </tbody>
 </table></div>
@@ -329,7 +329,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">none</code></td>
-      <td>482</td>
+      <td>483</td>
     </tr>
   </tbody>
 </table></div>
@@ -342,7 +342,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
 </h2>
     
 
-<p>Yes — all <strong>16</strong> skills named across <strong>482</strong> tools resolve to a
+<p>Yes — all <strong>17</strong> skills named across <strong>483</strong> tools resolve to a
 skill document in this checkout. A <code class="language-plaintext highlighter-rouge">satisfies</code> pointing at nothing would be a
 tool advertising a capability the graph cannot locate.</p>
 <h2 id="every-tool">
@@ -354,7 +354,7 @@ tool advertising a capability the graph cannot locate.</p>
 </h2>
     
 
-<div class="tg-filter" id="tg-filter" role="group" aria-label="Filter by how a tool is reached"><span>Reached as:</span><button type="button" aria-pressed="true" data-surface="">all</button><button type="button" aria-pressed="false" data-surface="action">github action (32)</button><button type="button" aria-pressed="false" data-surface="shell">cli (482)</button><span><span id="tg-shown">482</span> of 482 shown</span></div>
+<div class="tg-filter" id="tg-filter" role="group" aria-label="Filter by how a tool is reached"><span>Reached as:</span><button type="button" aria-pressed="true" data-surface="">all</button><button type="button" aria-pressed="false" data-surface="action">github action (32)</button><button type="button" aria-pressed="false" data-surface="shell">cli (483)</button><span><span id="tg-shown">483</span> of 483 shown</span></div>
 
 <div class="table-wrapper"><table>
   <thead>
@@ -4215,6 +4215,14 @@ tool advertising a capability the graph cannot locate.</p>
       <td><code class="language-plaintext highlighter-rouge">bib-qa</code></td>
       <td>0 in / 0 out</td>
       <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">pass</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="ts-string-escapes-check"></a><a href="ts-string-escapes-check/"><code class="language-plaintext highlighter-rouge">ts-string-escapes-check</code></a> · <a href="https://litlfred.github.io/qou/tools/ts-string-escapes-check.jsonld">JSON-LD</a><br />Check folio/<em>*/</em>.ts string literals for unescaped LaTeX backslashes</td>
+      <td>Scan string literals across <code class="language-plaintext highlighter-rouge">folio/**/*.ts</code> block manifests for invalid JSON escapes (<code class="language-plaintext highlighter-rouge">\\mathrm</code>, <code class="language-plaintext highlighter-rouge">\\alpha</code>, <code class="language-plaintext highlighter-rouge">\\{</code>) that crash <code class="language-plaintext highlighter-rouge">site-publish.yml</code> (<code class="language-plaintext highlighter-rouge">lean-kg-ingest.ts:307</code> <code class="language-plaintext highlighter-rouge">JSON.parse</code>, issue #21695) or drop backslashes, and for silent JS control-character LaTeX collisions (<code class="language-plaintext highlighter-rouge">\\tau</code>-&gt;TAB, <code class="language-plaintext highlighter-rouge">\\nu</code>-&gt;LF, <code class="language-plaintext highlighter-rouge">\\frac</code>-&gt;FF, <code class="language-plaintext highlighter-rouge">\\rho</code>-&gt;CR, <code class="language-plaintext highlighter-rouge">\\beta</code>-&gt;BS, <code class="language-plaintext highlighter-rouge">\\varphi</code>-&gt;VT). Activity <code class="language-plaintext highlighter-rouge">Task_TsManifests</code> of <code class="language-plaintext highlighter-rouge">processes/tools/precommit-content-lint.bpmn</code>. Exit 0 when no critical <code class="language-plaintext highlighter-rouge">title:</code> escapes exist; writes nothing.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">precommit-content-lint</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
       <td><a id="witness-refresh-plan"></a><a href="witness-refresh-plan/"><code class="language-plaintext highlighter-rouge">witness-refresh-plan</code></a> · <a href="https://litlfred.github.io/qou/tools/witness-refresh-plan.jsonld">JSON-LD</a><br />Plan a witness refresh</td>

@@ -13,11 +13,18 @@
   "@id": "https://litlfred.github.io/qou/v0/references/gelca-nagasato",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "Some results about the Kauffman bracket skein module of the twist knot exterior",
   "dcterms:creator": [
     "Gelca, Razvan",
     "Nagasato, Fumikazu"
-  ]
+  ],
+  "dcterms:issued": "2006",
+  "dcterms:isPartOf": "Journal of Knot Theory and Its Ramifications",
+  "bibo:volume": "15",
+  "bibo:issue": "8",
+  "bibo:pages": "1095-1106",
+  "bibo:doi": "10.1142/S0218216506004968",
+  "dcterms:identifier": "https://doi.org/10.1142/S0218216506004968"
 }

@@ -22,5 +22,7 @@
   "dcterms:issued": "1967",
   "dcterms:isPartOf": "Nuclear Physics A",
   "bibo:volume": "95",
-  "bibo:pages": "420-442"
+  "bibo:issue": "2",
+  "bibo:pages": "420-442",
+  "bibo:doi": "10.1016/0375-9474(67)90510-6"
 }

@@ -22,5 +22,8 @@
   "dcterms:issued": "1913",
   "dcterms:isPartOf": "Proceedings of the American Academy of Arts and Sciences",
   "bibo:volume": "49",
-  "bibo:pages": "521-568"
+  "bibo:issue": "9",
+  "bibo:pages": "521-568",
+  "bibo:doi": "10.2307/20025482",
+  "dcterms:identifier": "https://doi.org/10.2307/20025482"
 }

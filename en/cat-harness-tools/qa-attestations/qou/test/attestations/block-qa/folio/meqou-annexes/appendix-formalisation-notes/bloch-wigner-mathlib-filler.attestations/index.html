@@ -802,6 +802,21 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;The closing paragraph restates the block&#39;s opening purpose (&#39;This filler assigns every Bloch-Wigner value ... an explicit Lean carrier&#39;) after three table pointers have already delivered it, then immediately undercuts it (&#39;The substantive mathematical content awaits formalization&#39;), leaving the reader with a summary that contradicts itself.&quot;,
       &quot;notes&quot;: &quot;proposed: keep only the honest half - &#39;The substantive mathematical content awaits formalisation; see Table 3 for what remains blocked.&#39; Not fixed inline because collapsing the paragraph removes the completeness claim, which is a scope decision. Minor: trailing whitespace at the end of the &#39;Their shape parameters are roots of unity. &#39; line.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f110d3e58562&quot;,
+        &quot;ts&quot;: &quot;93c547c21404&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch6&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;0ec393173f2815e9255785c954ae410d618c89cd&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 6): folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler.md:19 still restates the opening carrier-assignment claim as a closing summary after three See Table lines and immediately undercuts it.&quot;
     }
   ],
   &quot;trap-performed-warmth&quot;: [
@@ -853,6 +868,21 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;Three unqualified maximal claims in a block whose own last sentence concedes the opposite: &#39;This filler assigns EVERY Bloch-Wigner value in the alpha_EM chain an explicit Lean carrier&#39;; &#39;The mathematical hierarchy Cl_2 -&gt; D -&gt; hyperbolic volumes is COMPLETELY populated&#39;; and, mid-block, &#39;EVERY hyperbolic knot embeddable in Bring&#39;s surface has unit-circle shape parameters&#39; - a universal quantification over an infinite family, asserted with no proof, no citation and no uses[] edge, immediately after the restriction it is meant to justify.&quot;,
       &quot;notes&quot;: &quot;proposed: &#39;The filler supplies Lean carriers for the Bloch-Wigner values used in the alpha_EM chain; the hierarchy Cl_2 -&gt; D -&gt; hyperbolic volumes now has a carrier at each level, though the substantive content awaits formalisation.&#39; And the &#39;every hyperbolic knot&#39; sentence needs either a proof reference or downgrading to &#39;the hyperbolic knots used here have unit-circle shape parameters&#39;. Not fixed inline: the universal claim is load-bearing (it is what makes the unit-circle restriction sufficient), so weakening it is a mathematical decision.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f110d3e58562&quot;,
+        &quot;ts&quot;: &quot;93c547c21404&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch6&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;0ec393173f2815e9255785c954ae410d618c89cd&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 6): both &#39;completely populated&#39; and the false universal &#39;every hyperbolic knot embeddable in Bring&#39;s surface&#39; were removed and scoped to the alpha_EM chain with explicit qualification that substantive theorems are not yet formalised.&quot;
     }
   ],
   &quot;trap-nonspeakable&quot;: [

@@ -130,8 +130,10 @@
       "dcterms:issued": "2009",
       "dcterms:isPartOf": "Nature",
       "bibo:volume": "462",
+      "bibo:issue": "7271",
       "bibo:pages": "331-334",
-      "bibo:doi": "10.1038/nature08574"
+      "bibo:doi": "10.1038/nature08574",
+      "dcterms:identifier": "https://doi.org/10.1038/nature08574"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/abe1977",
@@ -1395,9 +1397,10 @@
       "dcterms:issued": "1992",
       "dcterms:isPartOf": "Communications in Mathematical Physics",
       "bibo:volume": "149",
+      "bibo:issue": "1",
       "bibo:pages": "149-159",
       "bibo:doi": "10.1007/BF02096627",
-      "dcterms:identifier": "https://link.springer.com/article/10.1007/BF02096627"
+      "dcterms:identifier": "https://doi.org/10.1007/BF02096627"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/andersen-hansen2006",
@@ -1740,6 +1743,7 @@
       "dcterms:issued": "2005",
       "dcterms:isPartOf": "Physics Letters B",
       "bibo:volume": "631",
+      "bibo:issue": "1-2",
       "bibo:pages": "42-47",
       "bibo:doi": "10.1016/j.physletb.2005.09.075",
       "dcterms:identifier": "https://doi.org/10.1016/j.physletb.2005.09.075"
@@ -2007,13 +2011,17 @@
       "@id": "https://litlfred.github.io/qou/v0/references/ariki2007finite",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:Chapter"
       ],
       "dcterms:title": "Finite dimensional Hecke algebras",
       "dcterms:creator": [
         "Ariki, Susumu"
       ],
-      "dcterms:issued": "2007",
+      "dcterms:issued": "2008",
+      "dcterms:publisher": "European Mathematical Society",
+      "dcterms:isPartOf": "Trends in Representation Theory of Algebras and Related Topics",
+      "bibo:pages": "1-48",
+      "bibo:doi": "10.4171/062-1/1",
       "dcterms:identifier": "https://arxiv.org/abs/0708.0446"
     },
     {
@@ -2188,6 +2196,7 @@
       "dcterms:issued": "1925",
       "dcterms:isPartOf": "Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg",
       "bibo:volume": "4",
+      "bibo:issue": "1",
       "bibo:pages": "47-72",
       "bibo:doi": "10.1007/BF02950718"
     },
@@ -2218,7 +2227,9 @@
       "dcterms:issued": "1990",
       "dcterms:publisher": "Birkhäuser",
       "dcterms:isPartOf": "The Grothendieck Festschrift, Vol. I",
-      "bibo:pages": "33-85"
+      "bibo:pages": "33-85",
+      "bibo:doi": "10.1007/978-0-8176-4574-8_3",
+      "bibo:isbn": "978-0-8176-4566-3"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/artin-tate-vandenbergh1991",
@@ -2336,7 +2347,8 @@
       "dcterms:issued": "1989",
       "dcterms:publisher": "Springer",
       "dcterms:isPartOf": "q-Series and Partitions (IMA Volumes in Mathematics and Its Applications 18)",
-      "bibo:pages": "151-158"
+      "bibo:pages": "151-158",
+      "bibo:doi": "10.1007/978-1-4684-0637-5_12"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1910.09966v1",
@@ -2507,6 +2519,7 @@
       "dcterms:issued": "2023",
       "dcterms:isPartOf": "European Physical Journal C",
       "bibo:volume": "83",
+      "bibo:issue": "12",
       "bibo:pages": "1164",
       "bibo:doi": "10.1140/epjc/s10052-023-12021-9"
     },
@@ -2694,6 +2707,9 @@
       ],
       "dcterms:issued": "2021",
       "dcterms:isPartOf": "Mathematische Annalen",
+      "bibo:volume": "379",
+      "bibo:issue": "3-4",
+      "bibo:pages": "1533-1551",
       "bibo:doi": "10.1007/s00208-020-02124-z",
       "dcterms:identifier": "https://arxiv.org/abs/1907.02982"
     },
@@ -2978,6 +2994,7 @@
       "dcterms:issued": "2010",
       "dcterms:isPartOf": "Bulletin of the American Mathematical Society",
       "bibo:volume": "47",
+      "bibo:issue": "3",
       "bibo:pages": "483-552",
       "bibo:doi": "10.1090/S0273-0979-10-01294-2",
       "dcterms:identifier": "https://arxiv.org/abs/0904.1556"
@@ -3168,14 +3185,18 @@
       "@id": "https://litlfred.github.io/qou/v0/references/balagovic-kolb-2015",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Universal K-matrix for quantum symmetric pairs",
       "dcterms:creator": [
         "Balagović, Martina",
         "Kolb, Stefan"
       ],
-      "dcterms:issued": "2015",
+      "dcterms:issued": "2019",
+      "dcterms:isPartOf": "Journal für die reine und angewandte Mathematik",
+      "bibo:volume": "747",
+      "bibo:pages": "299-353",
+      "bibo:doi": "10.1515/crelle-2016-0012",
       "dcterms:identifier": "https://arxiv.org/abs/1507.06276"
     },
     {
@@ -3215,6 +3236,7 @@
       "bibo:volume": "171",
       "bibo:issue": "2",
       "bibo:pages": "1237-1265",
+      "bibo:doi": "10.4007/annals.2010.171.1237",
       "dcterms:identifier": "https://arxiv.org/abs/math/0608400"
     },
     {
@@ -3328,7 +3350,7 @@
       "@id": "https://litlfred.github.io/qou/v0/references/banicavergnioux2009",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Growth estimates for discrete quantum groups",
       "dcterms:creator": [
@@ -3336,6 +3358,11 @@
         "Vergnioux, Roland"
       ],
       "dcterms:issued": "2009",
+      "dcterms:isPartOf": "Infinite Dimensional Analysis, Quantum Probability and Related Topics",
+      "bibo:volume": "12",
+      "bibo:issue": "2",
+      "bibo:pages": "321-340",
+      "bibo:doi": "10.1142/S0219025709003677",
       "dcterms:identifier": "https://arxiv.org/abs/math/0611232"
     },
     {
@@ -3823,19 +3850,6 @@
       "bibo:doi": "10.1007/s00023-019-00821-3"
     },
     {
-      "@id": "https://litlfred.github.io/qou/v0/references/baseilhac2026",
-      "@type": [
-        "fabio:Work",
-        "bibo:Article"
-      ],
-      "dcterms:title": "VOLUME CONJECTURE AND QUANTUM HYPERBOLIC INVARIANTS: THE FIGURE EIGHT KNOT COMPLEMENT",
-      "dcterms:creator": [
-        "BASEILHAC, STÉPHANE",
-        "ARIBI, FATHI BEN"
-      ],
-      "dcterms:identifier": "https://arxiv.org/abs/2604.16077"
-    },
-    {
       "@id": "https://litlfred.github.io/qou/v0/references/baseilhac-benedetti2007",
       "@type": [
         "fabio:Work",
@@ -3849,7 +3863,9 @@
       "dcterms:issued": "2007",
       "dcterms:isPartOf": "Algebraic & Geometric Topology",
       "bibo:volume": "7",
-      "bibo:pages": "845-917"
+      "bibo:issue": "2",
+      "bibo:pages": "845-917",
+      "bibo:doi": "10.2140/agt.2007.7.845"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/baseilhac-benedetti-fibred",
@@ -3869,6 +3885,20 @@
       "bibo:pages": "1-32",
       "bibo:doi": "10.1007/s10711-017-0315-0",
       "dcterms:identifier": "https://arxiv.org/abs/1704.05667"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/baseilhac2026",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Volume conjecture and quantum hyperbolic invariants: the figure eight knot complement",
+      "dcterms:creator": [
+        "Baseilhac, Stéphane",
+        "Ben Aribi, Fathi"
+      ],
+      "dcterms:issued": "2026-04",
+      "dcterms:identifier": "https://arxiv.org/abs/2604.16077"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/bass1992",
@@ -4198,7 +4228,8 @@
       "dcterms:issued": "1997",
       "dcterms:isPartOf": "Reviews of Modern Physics",
       "bibo:volume": "69",
-      "bibo:pages": "731",
+      "bibo:issue": "3",
+      "bibo:pages": "731-808",
       "bibo:doi": "10.1103/RevModPhys.69.731"
     },
     {
@@ -4424,9 +4455,10 @@
       "dcterms:issued": "2014",
       "dcterms:isPartOf": "Acta Mathematica Vietnamica",
       "bibo:volume": "39",
+      "bibo:issue": "4",
       "bibo:pages": "425-480",
       "bibo:doi": "10.1007/s40306-014-0092-x",
-      "dcterms:identifier": "https://arxiv.org/abs/1409.1198"
+      "dcterms:identifier": "https://doi.org/10.1007/s40306-014-0092-x"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/beliakova-blanchet-gainutdinov2021-modified-trace",
@@ -4514,6 +4546,7 @@
       "bibo:volume": "274",
       "bibo:issue": "2",
       "bibo:pages": "543-563",
+      "bibo:doi": "10.1016/j.jalgebra.2003.12.009",
       "dcterms:identifier": "https://arxiv.org/abs/math/0110129"
     },
     {
@@ -4772,7 +4805,11 @@
         "Bentley, I.",
         "Frauendorf, S."
       ],
-      "dcterms:issued": "2012",
+      "dcterms:issued": "2013",
+      "dcterms:isPartOf": "Physical Review C",
+      "bibo:volume": "88",
+      "bibo:issue": "1",
+      "bibo:pages": "014322",
       "bibo:doi": "10.1103/PhysRevC.88.014322",
       "dcterms:identifier": "https://arxiv.org/abs/1202.2795"
     },
@@ -4791,7 +4828,9 @@
       "dcterms:issued": "1991",
       "dcterms:isPartOf": "Physics Letters B",
       "bibo:volume": "267",
-      "bibo:pages": "95-99"
+      "bibo:issue": "1",
+      "bibo:pages": "95-99",
+      "bibo:doi": "10.1016/0370-2693(91)90530-4"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/bento-silva-trautner2024",
@@ -4899,9 +4938,10 @@
       "dcterms:issued": "2006",
       "dcterms:isPartOf": "Algebras and Representation Theory",
       "bibo:volume": "9",
+      "bibo:issue": "1",
       "bibo:pages": "67-97",
       "bibo:doi": "10.1007/s10468-005-9002-1",
-      "dcterms:identifier": "https://arxiv.org/abs/math/0310070"
+      "dcterms:identifier": "https://doi.org/10.1007/s10468-005-9002-1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/bergeron2018",
@@ -5093,13 +5133,18 @@
       "@id": "https://litlfred.github.io/qou/v0/references/besser2000",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Finite and p-adic polylogarithms",
       "dcterms:creator": [
         "Besser, Amnon"
       ],
-      "dcterms:issued": "2000",
+      "dcterms:issued": "2002",
+      "dcterms:isPartOf": "Compositio Mathematica",
+      "bibo:volume": "130",
+      "bibo:issue": "2",
+      "bibo:pages": "215-223",
+      "bibo:doi": "10.1023/A:1013727116183",
       "dcterms:identifier": "https://arxiv.org/abs/math/0006051"
     },
     {
@@ -5908,7 +5953,10 @@
       "dcterms:issued": "1913",
       "dcterms:isPartOf": "Proceedings of the American Academy of Arts and Sciences",
       "bibo:volume": "49",
-      "bibo:pages": "521-568"
+      "bibo:issue": "9",
+      "bibo:pages": "521-568",
+      "bibo:doi": "10.2307/20025482",
+      "dcterms:identifier": "https://doi.org/10.2307/20025482"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/birman-ko-lee1998",
@@ -6935,7 +6983,7 @@
       "dcterms:isPartOf": "Physical Review",
       "bibo:volume": "110",
       "bibo:issue": "4",
-      "bibo:pages": "936",
+      "bibo:pages": "936-938",
       "bibo:doi": "10.1103/PhysRev.110.936"
     },
     {
@@ -6966,6 +7014,7 @@
       "dcterms:issued": "1939",
       "dcterms:isPartOf": "Physical Review",
       "bibo:volume": "56",
+      "bibo:issue": "5",
       "bibo:pages": "426-450",
       "bibo:doi": "10.1103/PhysRev.56.426"
     },
@@ -7635,7 +7684,9 @@
       "dcterms:issued": "2017",
       "dcterms:isPartOf": "Inventiones Mathematicae",
       "bibo:volume": "208",
+      "bibo:issue": "1",
       "bibo:pages": "109-189",
+      "bibo:doi": "10.1007/s00222-016-0687-z",
       "dcterms:identifier": "https://arxiv.org/abs/1504.00792"
     },
     {
@@ -7790,6 +7841,7 @@
       "dcterms:issued": "1991",
       "dcterms:isPartOf": "Communications in Mathematical Physics",
       "bibo:volume": "137",
+      "bibo:issue": "3",
       "bibo:pages": "519-531",
       "bibo:doi": "10.1007/BF02100275"
     },
@@ -7869,6 +7921,7 @@
       "dcterms:issued": "2024",
       "dcterms:isPartOf": "European Journal of Mathematics",
       "bibo:volume": "10",
+      "bibo:issue": "1",
       "bibo:pages": "3",
       "bibo:doi": "10.1007/s40879-023-00706-0",
       "dcterms:identifier": "https://arxiv.org/abs/2208.13692"
@@ -8191,13 +8244,18 @@
       "@id": "https://litlfred.github.io/qou/v0/references/bridgeland2016",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
-      "dcterms:title": "RIEMANN-HILBERT PROBLEMS FROM DONALDSON-THOMAS THEORY",
+      "dcterms:title": "Riemann-Hilbert problems from Donaldson-Thomas theory",
       "dcterms:creator": [
-        "BRIDGELAND, TOM"
+        "Bridgeland, Tom"
       ],
-      "dcterms:issued": "2016",
+      "dcterms:issued": "2019",
+      "dcterms:isPartOf": "Inventiones Mathematicae",
+      "bibo:volume": "216",
+      "bibo:issue": "1",
+      "bibo:pages": "69-124",
+      "bibo:doi": "10.1007/s00222-018-0843-8",
       "dcterms:identifier": "https://arxiv.org/abs/1611.03697"
     },
     {
@@ -8407,13 +8465,18 @@
       "@id": "https://litlfred.github.io/qou/v0/references/broda2002",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:Chapter"
       ],
       "dcterms:title": "Non-Abelian Stokes theorem in action",
       "dcterms:creator": [
         "Broda, Bogusław"
       ],
       "dcterms:issued": "2002",
+      "dcterms:publisher": "John Wiley & Sons",
+      "dcterms:isPartOf": "Modern Nonlinear Optics, Part 2 (Advances in Chemical Physics)",
+      "bibo:volume": "119",
+      "bibo:pages": "429-468",
+      "bibo:doi": "10.1002/0471231487.ch5",
       "dcterms:identifier": "https://arxiv.org/abs/math-ph/0012035"
     },
     {
@@ -8483,18 +8546,6 @@
       "dcterms:identifier": "https://arxiv.org/abs/1512.04993"
     },
     {
-      "@id": "https://litlfred.github.io/qou/v0/references/brown-motivic-p1-three-points",
-      "@type": [
-        "fabio:Work",
-        "bibo:Article"
-      ],
-      "dcterms:title": "Motivic periods and $P^1$ minus 3 points",
-      "dcterms:creator": [
-        "Brown, Francis"
-      ],
-      "dcterms:identifier": "https://arxiv.org/abs/1407.5165"
-    },
-    {
       "@id": "https://litlfred.github.io/qou/v0/references/brown2012-mtm-over-z",
       "@type": [
         "fabio:Work",
@@ -8513,6 +8564,19 @@
       "dcterms:identifier": "https://arxiv.org/abs/1102.1312"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/brown-motivic-p1-three-points",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Motivic periods and $P^1$ minus 3 points",
+      "dcterms:creator": [
+        "Brown, Francis"
+      ],
+      "dcterms:issued": "2014",
+      "dcterms:identifier": "https://arxiv.org/abs/1407.5165"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/brown-zhang-2008",
       "@type": [
         "fabio:Work",
@@ -8526,8 +8590,9 @@
       "dcterms:issued": "2008",
       "dcterms:isPartOf": "Journal of Algebra",
       "bibo:volume": "320",
+      "bibo:issue": "5",
       "bibo:pages": "1814-1850",
-      "bibo:doi": "10.1016/j.jalgebra.2008.03.028",
+      "bibo:doi": "10.1016/j.jalgebra.2007.03.050",
       "dcterms:identifier": "https://arxiv.org/abs/math/0603732"
     },
     {
@@ -9043,6 +9108,9 @@
       ],
       "dcterms:issued": "2003",
       "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "656",
+      "bibo:issue": "1-2",
+      "bibo:pages": "3-22",
       "bibo:doi": "10.1016/S0550-3213(03)00088-9",
       "dcterms:identifier": "https://doi.org/10.1016/S0550-3213(03)00088-9"
     },
@@ -9491,14 +9559,19 @@
       "@id": "https://litlfred.github.io/qou/v0/references/cap-gover2006",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "A holonomy characterisation of Fefferman spaces",
       "dcterms:creator": [
         "Čap, Andreas",
         "Gover, A. Rod"
       ],
-      "dcterms:issued": "2006",
+      "dcterms:issued": "2010",
+      "dcterms:isPartOf": "Annals of Global Analysis and Geometry",
+      "bibo:volume": "38",
+      "bibo:issue": "4",
+      "bibo:pages": "399-412",
+      "bibo:doi": "10.1007/s10455-010-9220-6",
       "dcterms:identifier": "https://arxiv.org/abs/math/0611939"
     },
     {
@@ -9620,7 +9693,10 @@
       ],
       "dcterms:issued": "1935",
       "dcterms:isPartOf": "Duke Mathematical Journal",
-      "bibo:volume": "1"
+      "bibo:volume": "1",
+      "bibo:issue": "2",
+      "bibo:pages": "137-168",
+      "bibo:doi": "10.1215/S0012-7094-35-00114-4"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/carlson1914",
@@ -10358,7 +10434,7 @@
       "@id": "https://litlfred.github.io/qou/v0/references/charles-livine2015",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Closure constraints for hyperbolic tetrahedra",
       "dcterms:creator": [
@@ -10366,7 +10442,12 @@
         "Livine, Etera R."
       ],
       "dcterms:issued": "2015",
-      "dcterms:identifier": "https://arxiv.org/abs/1501.00855"
+      "dcterms:isPartOf": "Classical and Quantum Gravity",
+      "bibo:volume": "32",
+      "bibo:issue": "13",
+      "bibo:pages": "135003",
+      "bibo:doi": "10.1088/0264-9381/32/13/135003",
+      "dcterms:identifier": "https://doi.org/10.1088/0264-9381/32/13/135003"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/charlier-claeys2015",
@@ -11504,7 +11585,8 @@
       "dcterms:isPartOf": "Inventiones Mathematicae",
       "bibo:volume": "82",
       "bibo:issue": "3",
-      "bibo:pages": "527-541"
+      "bibo:pages": "527-541",
+      "bibo:doi": "10.1007/BF01388868"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/cochran1990",
@@ -11692,9 +11774,12 @@
         "Collins, Joseph",
         "Duncan, Ross"
       ],
-      "dcterms:issued": "2019",
-      "dcterms:isPartOf": "Quantum Physics and Logic (QPL 2019)",
-      "dcterms:identifier": "https://arxiv.org/abs/1905.00797"
+      "dcterms:issued": "2020",
+      "dcterms:isPartOf": "Electronic Proceedings in Theoretical Computer Science",
+      "bibo:volume": "318",
+      "bibo:pages": "150-180",
+      "bibo:doi": "10.4204/EPTCS.318.10",
+      "dcterms:identifier": "https://doi.org/10.4204/EPTCS.318.10"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/comes2011",
@@ -12073,7 +12158,9 @@
       "dcterms:issued": "1997",
       "dcterms:isPartOf": "Proceedings of the Royal Society of London. Series A",
       "bibo:volume": "453",
-      "bibo:pages": "2369-2389"
+      "bibo:issue": "1966",
+      "bibo:pages": "2369-2389",
+      "bibo:doi": "10.1098/rspa.1997.0126"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/cook2021",
@@ -12529,6 +12616,7 @@
       "dcterms:issued": "1980",
       "dcterms:isPartOf": "Physical Review Letters",
       "bibo:volume": "45",
+      "bibo:issue": "5",
       "bibo:pages": "313-316",
       "bibo:doi": "10.1103/PhysRevLett.45.313",
       "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.45.313"
@@ -12679,7 +12767,8 @@
       "dcterms:isPartOf": "Advances in Mathematics",
       "bibo:volume": "59",
       "bibo:issue": "1",
-      "bibo:pages": "64-70"
+      "bibo:pages": "64-70",
+      "bibo:doi": "10.1016/0001-8708(86)90037-X"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/culler2024",
@@ -12761,6 +12850,7 @@
       "dcterms:issued": "2005",
       "dcterms:isPartOf": "Nuclear Physics B",
       "bibo:volume": "710",
+      "bibo:issue": "1-2",
       "bibo:pages": "485-498",
       "bibo:doi": "10.1016/j.nuclphysb.2005.01.012",
       "dcterms:identifier": "https://doi.org/10.1016/j.nuclphysb.2005.01.012"
@@ -13828,7 +13918,9 @@
         "Shih, Kuang-yen"
       ],
       "dcterms:issued": "1982",
-      "dcterms:publisher": "Springer"
+      "dcterms:publisher": "Springer",
+      "bibo:doi": "10.1007/978-3-540-38955-2",
+      "bibo:isbn": "978-3-540-11174-0"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/deligne-mostow1986",
@@ -13842,7 +13934,10 @@
         "Mostow, G. D."
       ],
       "dcterms:issued": "1986",
-      "dcterms:isPartOf": "Publications mathématiques de l'IHÉS"
+      "dcterms:isPartOf": "Publications mathématiques de l'IHÉS",
+      "bibo:volume": "63",
+      "bibo:pages": "5-89",
+      "bibo:doi": "10.1007/BF02831622"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/deligne1990",
@@ -13909,7 +14004,8 @@
       "dcterms:isPartOf": "Publications Mathématiques de l'IHÉS",
       "bibo:volume": "112",
       "bibo:pages": "101-141",
-      "bibo:doi": "10.1007/s10240-010-0027-6"
+      "bibo:doi": "10.1007/s10240-010-0027-6",
+      "dcterms:identifier": "https://doi.org/10.1007/s10240-010-0027-6"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/delius-gould-zhang1994",
@@ -14225,7 +14321,7 @@
       "dcterms:issued": "2016",
       "dcterms:isPartOf": "Progress in Particle and Nuclear Physics",
       "bibo:volume": "90",
-      "bibo:pages": "1",
+      "bibo:pages": "1-74",
       "bibo:doi": "10.1016/j.ppnp.2016.04.003",
       "dcterms:identifier": "https://doi.org/10.1016/j.ppnp.2016.04.003"
     },
@@ -14326,7 +14422,7 @@
       "@id": "https://litlfred.github.io/qou/v0/references/divizio-ramis-sauloy-zhang",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Équations aux q-différences",
       "dcterms:creator": [
@@ -14334,7 +14430,11 @@
         "Ramis, Jean-Pierre",
         "Sauloy, Jacques",
         "Zhang, Changgui"
-      ]
+      ],
+      "dcterms:issued": "2003-04",
+      "dcterms:isPartOf": "Gazette des Mathématiciens",
+      "bibo:volume": "96",
+      "bibo:pages": "20-49"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/divizio-zhang2009",
@@ -14511,20 +14611,6 @@
       "bibo:pages": "363-443"
     },
     {
-      "@id": "https://litlfred.github.io/qou/v0/references/dimofte-gukov2010",
-      "@type": [
-        "fabio:Work",
-        "bibo:Article"
-      ],
-      "dcterms:title": "Quantum field theory and the volume conjecture",
-      "dcterms:creator": [
-        "Dimofte, Tudor",
-        "Gukov, Sergei"
-      ],
-      "dcterms:issued": "2010",
-      "dcterms:identifier": "https://arxiv.org/abs/1003.4808"
-    },
-    {
       "@id": "https://litlfred.github.io/qou/v0/references/dimofte-gaiotto2011",
       "@type": [
         "fabio:Work",
@@ -14537,6 +14623,25 @@
       ],
       "dcterms:issued": "2011",
       "dcterms:identifier": "https://arxiv.org/abs/1108.4389"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/dimofte-gukov2010",
+      "@type": [
+        "fabio:Work",
+        "bibo:Chapter"
+      ],
+      "dcterms:title": "Quantum field theory and the volume conjecture",
+      "dcterms:creator": [
+        "Dimofte, Tudor",
+        "Gukov, Sergei"
+      ],
+      "dcterms:issued": "2011",
+      "dcterms:publisher": "American Mathematical Society",
+      "dcterms:isPartOf": "Topology and Physics (Contemporary Mathematics)",
+      "bibo:volume": "541",
+      "bibo:pages": "41-67",
+      "bibo:doi": "10.1090/conm/541/10678",
+      "dcterms:identifier": "https://arxiv.org/abs/1003.4808"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/dimofte-gaiotto-gukov2013",
@@ -14668,9 +14773,10 @@
       "dcterms:issued": "2019",
       "dcterms:isPartOf": "Physical Review D",
       "bibo:volume": "100",
+      "bibo:issue": "11",
       "bibo:pages": "115005",
       "bibo:doi": "10.1103/PhysRevD.100.115005",
-      "dcterms:identifier": "https://arxiv.org/abs/1903.12588"
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.100.115005"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/ding-iohara1997",
@@ -15662,6 +15768,7 @@
       "dcterms:issued": "2007",
       "dcterms:isPartOf": "Mathematische Annalen",
       "bibo:volume": "339",
+      "bibo:issue": "4",
       "bibo:pages": "757-782",
       "bibo:doi": "10.1007/s00208-007-0109-z",
       "dcterms:identifier": "https://arxiv.org/abs/math/0510607"
@@ -15852,19 +15959,6 @@
       "dcterms:identifier": "https://doi.org/10.1007/s00453-026-01372-w"
     },
     {
-      "@id": "https://litlfred.github.io/qou/v0/references/dupuis-girelli2013",
-      "@type": [
-        "fabio:Work",
-        "bibo:Article"
-      ],
-      "dcterms:title": "Observables in loop quantum gravity with a cosmological constant",
-      "dcterms:creator": [
-        "Dupuis, Maïté",
-        "Girelli, Florian"
-      ],
-      "dcterms:issued": "2013"
-    },
-    {
       "@id": "https://litlfred.github.io/qou/v0/references/dupuis-girelli-livine2014",
       "@type": [
         "fabio:Work",
@@ -15878,6 +15972,25 @@
       ],
       "dcterms:issued": "2014",
       "dcterms:identifier": "https://arxiv.org/abs/1403.7482"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/dupuis-girelli2013",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Observables in loop quantum gravity with a cosmological constant",
+      "dcterms:creator": [
+        "Dupuis, Maïté",
+        "Girelli, Florian"
+      ],
+      "dcterms:issued": "2014",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "90",
+      "bibo:issue": "10",
+      "bibo:pages": "104037",
+      "bibo:doi": "10.1103/PhysRevD.90.104037",
+      "dcterms:identifier": "https://arxiv.org/abs/1311.6841"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/dusenbury2025",
@@ -15948,7 +16061,7 @@
       "@id": "https://litlfred.github.io/qou/v0/references/dvorak-kolmogorov2024",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Duality theory in linear optimization and its extensions — formally verified",
       "dcterms:creator": [
@@ -15956,7 +16069,10 @@
         "Kolmogorov, Vladimir"
       ],
       "dcterms:issued": "2024",
-      "dcterms:identifier": "https://arxiv.org/abs/2409.08119"
+      "dcterms:isPartOf": "Annals of Formalized Mathematics",
+      "bibo:volume": "2",
+      "bibo:doi": "10.46298/afm.14253",
+      "dcterms:identifier": "https://doi.org/10.46298/afm.14253"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/dyatlov-zworski2019",
@@ -16135,6 +16251,7 @@
       "bibo:volume": "35",
       "bibo:issue": "2",
       "bibo:pages": "253-310",
+      "bibo:doi": "10.14321/realanalexch.35.2.0253",
       "dcterms:identifier": "https://arxiv.org/abs/0801.4877"
     },
     {
@@ -16571,20 +16688,6 @@
       "dcterms:identifier": "https://arxiv.org/abs/1309.0865"
     },
     {
-      "@id": "https://litlfred.github.io/qou/v0/references/elias-hogancamp-full-twists",
-      "@type": [
-        "fabio:Work",
-        "bibo:Article"
-      ],
-      "dcterms:title": "Categorical diagonalization of full twists",
-      "dcterms:creator": [
-        "Elias, Ben",
-        "Hogancamp, Matthew"
-      ],
-      "dcterms:issued": "2017",
-      "dcterms:identifier": "https://arxiv.org/abs/1801.00191"
-    },
-    {
       "@id": "https://litlfred.github.io/qou/v0/references/elias-etal2020",
       "@type": [
         "fabio:Work",
@@ -16601,6 +16704,25 @@
       "dcterms:publisher": "Springer",
       "bibo:doi": "10.1007/978-3-030-48826-0",
       "dcterms:identifier": "https://doi.org/10.1007/978-3-030-48826-0"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/elias-hogancamp-full-twists",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Categorical diagonalization of full twists",
+      "dcterms:creator": [
+        "Elias, Ben",
+        "Hogancamp, Matthew"
+      ],
+      "dcterms:issued": "2025",
+      "dcterms:isPartOf": "Duke Mathematical Journal",
+      "bibo:volume": "174",
+      "bibo:issue": "12",
+      "bibo:pages": "2513-2650",
+      "bibo:doi": "10.1215/00127094-2024-0078",
+      "dcterms:identifier": "https://arxiv.org/abs/1801.00191"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/elkies1999",
@@ -16650,7 +16772,9 @@
       "dcterms:issued": "1953",
       "dcterms:isPartOf": "Proceedings of the Royal Society of London A",
       "bibo:volume": "218",
-      "bibo:pages": "345-370"
+      "bibo:issue": "1134",
+      "bibo:pages": "345-370",
+      "bibo:doi": "10.1098/rspa.1953.0109"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/elliott-skyrme1955",
@@ -17029,7 +17153,9 @@
         "Ostrik, Victor"
       ],
       "dcterms:issued": "2015",
-      "dcterms:publisher": "American Mathematical Society"
+      "dcterms:publisher": "American Mathematical Society",
+      "bibo:doi": "10.1090/surv/205",
+      "dcterms:identifier": "https://doi.org/10.1090/surv/205"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/etingof-semenyakin2020-quantum-groups-intro",
@@ -17190,6 +17316,7 @@
       "dcterms:issued": "1995",
       "dcterms:isPartOf": "Letters in Mathematical Physics",
       "bibo:volume": "34",
+      "bibo:issue": "3",
       "bibo:pages": "249-254",
       "bibo:doi": "10.1007/BF01872779",
       "dcterms:identifier": "https://doi.org/10.1007/BF01872779"
@@ -17684,6 +17811,7 @@
       "dcterms:issued": "1991",
       "dcterms:isPartOf": "Communications in Mathematical Physics",
       "bibo:volume": "140",
+      "bibo:issue": "3",
       "bibo:pages": "481-521",
       "bibo:doi": "10.1007/BF02099132",
       "dcterms:identifier": "https://doi.org/10.1007/BF02099132"
@@ -18788,14 +18916,19 @@
       "@id": "https://litlfred.github.io/qou/v0/references/francaviglia2003",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Hyperbolic volume of representations of fundamental groups of cusped 3-manifolds",
       "dcterms:creator": [
         "Francaviglia, Stefano"
       ],
       "dcterms:issued": "2003",
-      "dcterms:identifier": "https://arxiv.org/abs/math/0305275"
+      "dcterms:isPartOf": "International Mathematics Research Notices",
+      "bibo:volume": "2004",
+      "bibo:issue": "9",
+      "bibo:pages": "425-459",
+      "bibo:doi": "10.1155/S1073792804131619",
+      "dcterms:identifier": "https://doi.org/10.1155/S1073792804131619"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/francis-graham2006",
@@ -19087,6 +19220,7 @@
       "dcterms:issued": "2002",
       "dcterms:isPartOf": "Communications in Mathematical Physics",
       "bibo:volume": "228",
+      "bibo:issue": "1",
       "bibo:pages": "177-199",
       "bibo:doi": "10.1007/s002200200636",
       "dcterms:identifier": "https://doi.org/10.1007/s002200200636"
@@ -19169,16 +19303,18 @@
       "@id": "https://litlfred.github.io/qou/v0/references/frenkel2007",
       "@type": [
         "fabio:Work",
-        "bibo:AcademicArticle"
+        "bibo:Chapter"
       ],
       "dcterms:title": "Lectures on the Langlands Program and Conformal Field Theory",
       "dcterms:creator": [
         "Frenkel, Edward"
       ],
       "dcterms:issued": "2007",
+      "dcterms:publisher": "Springer",
       "dcterms:isPartOf": "Frontiers in Number Theory, Physics, and Geometry II",
       "bibo:pages": "387-533",
       "bibo:doi": "10.1007/978-3-540-30308-4_11",
+      "bibo:isbn": "978-3-540-30307-7",
       "dcterms:identifier": "https://arxiv.org/abs/hep-th/0512172"
     },
     {
@@ -20070,6 +20206,7 @@
       "bibo:volume": "78",
       "bibo:issue": "3",
       "bibo:pages": "429-464",
+      "bibo:doi": "10.4310/jdg/1207834551",
       "dcterms:identifier": "https://arxiv.org/abs/math/0612138"
     },
     {
@@ -20672,50 +20809,10 @@
       "dcterms:issued": "2011",
       "dcterms:isPartOf": "Geometry & Topology",
       "bibo:volume": "15",
+      "bibo:issue": "4",
       "bibo:pages": "2135-2180",
-      "dcterms:identifier": "https://arxiv.org/abs/math/0508100"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/v0/references/garoufalidis-goerner-zickert2012",
-      "@type": [
-        "fabio:Work",
-        "bibo:Article"
-      ],
-      "dcterms:title": "Gluing equations for PGL(n,C)-representations of 3-manifolds",
-      "dcterms:creator": [
-        "Garoufalidis, Stavros",
-        "Goerner, Matthias",
-        "Zickert, Christian K."
-      ],
-      "dcterms:issued": "2012",
-      "dcterms:identifier": "https://arxiv.org/abs/1207.6711"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/v0/references/garoufalidis2012",
-      "@type": [
-        "fabio:Work",
-        "bibo:Article"
-      ],
-      "dcterms:title": "The 3D index of an ideal triangulation and angle structures",
-      "dcterms:creator": [
-        "Garoufalidis, Stavros"
-      ],
-      "dcterms:issued": "2012",
-      "dcterms:identifier": "https://arxiv.org/abs/1208.1663"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/v0/references/garoufalidis2013",
-      "@type": [
-        "fabio:Work",
-        "bibo:Article"
-      ],
-      "dcterms:title": "FROM STATE INTEGRALS TO q-SERIES",
-      "dcterms:creator": [
-        "Garoufalidis, Stavros",
-        "Kashaev, Rinat"
-      ],
-      "dcterms:issued": "2013",
-      "dcterms:identifier": "https://arxiv.org/abs/1304.2705"
+      "bibo:doi": "10.2140/gt.2011.15.2135",
+      "dcterms:identifier": "https://doi.org/10.2140/gt.2011.15.2135"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/garoufalidis-hodgson-rubinstein-segerman2015",
@@ -20758,6 +20855,26 @@
       "dcterms:identifier": "https://arxiv.org/abs/1411.6062"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/garoufalidis-goerner-zickert2012",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Gluing equations for PGL(n,C)-representations of 3-manifolds",
+      "dcterms:creator": [
+        "Garoufalidis, Stavros",
+        "Goerner, Matthias",
+        "Zickert, Christian K."
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:isPartOf": "Algebraic & Geometric Topology",
+      "bibo:volume": "15",
+      "bibo:issue": "1",
+      "bibo:pages": "565-622",
+      "bibo:doi": "10.2140/agt.2015.15.565",
+      "dcterms:identifier": "https://arxiv.org/abs/1207.6711"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/garoufalidis-thurston-zickert2011",
       "@type": [
         "fabio:Work",
@@ -20798,6 +20915,24 @@
       "dcterms:identifier": "https://doi.org/10.2140/agt.2015.15.371"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/garoufalidis2012",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The 3D index of an ideal triangulation and angle structures",
+      "dcterms:creator": [
+        "Garoufalidis, Stavros"
+      ],
+      "dcterms:issued": "2016",
+      "dcterms:isPartOf": "The Ramanujan Journal",
+      "bibo:volume": "40",
+      "bibo:issue": "3",
+      "bibo:pages": "573-604",
+      "bibo:doi": "10.1007/s11139-016-9771-7",
+      "dcterms:identifier": "https://arxiv.org/abs/1208.1663"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/garoufalidis-hodgson-hoffman-rubinstein2016",
       "@type": [
         "fabio:Work",
@@ -20823,6 +20958,25 @@
       "dcterms:creator": [
         "Garoufalidis, Stavros",
         "Kashaev, Rinat M."
+      ],
+      "dcterms:issued": "2017",
+      "dcterms:isPartOf": "Mathematical Research Letters",
+      "bibo:volume": "24",
+      "bibo:issue": "3",
+      "bibo:pages": "781-801",
+      "bibo:doi": "10.4310/MRL.2017.v24.n3.a8",
+      "dcterms:identifier": "https://arxiv.org/abs/1304.2705"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/garoufalidis2013",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "From state integrals to q-series",
+      "dcterms:creator": [
+        "Garoufalidis, Stavros",
+        "Kashaev, Rinat"
       ],
       "dcterms:issued": "2017",
       "dcterms:isPartOf": "Mathematical Research Letters",
@@ -20893,6 +21047,7 @@
       "dcterms:issued": "2021",
       "dcterms:isPartOf": "Communications in Mathematical Physics",
       "bibo:volume": "386",
+      "bibo:issue": "1",
       "bibo:pages": "469-493",
       "bibo:doi": "10.1007/s00220-021-04076-0",
       "dcterms:identifier": "https://arxiv.org/abs/2007.10190"
@@ -20980,7 +21135,9 @@
       "dcterms:isPartOf": "Pure and Applied Mathematics Quarterly",
       "bibo:volume": "19",
       "bibo:issue": "5",
-      "bibo:pages": "2307-2334"
+      "bibo:pages": "2307-2334",
+      "bibo:doi": "10.4310/PAMQ.2023.v19.n5.a2",
+      "dcterms:identifier": "https://doi.org/10.4310/PAMQ.2023.v19.n5.a2"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/garoufalidis-yoon-2024",
@@ -21177,7 +21334,7 @@
       "@id": "https://litlfred.github.io/qou/v0/references/gasser-rusetsky-scimemi2003",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Electromagnetic corrections in hadronic processes",
       "dcterms:creator": [
@@ -21187,6 +21344,9 @@
       ],
       "dcterms:issued": "2003",
       "dcterms:isPartOf": "European Physical Journal C",
+      "bibo:volume": "32",
+      "bibo:issue": "1",
+      "bibo:pages": "97-114",
       "bibo:doi": "10.1140/epjc/s2003-01383-1",
       "dcterms:identifier": "https://arxiv.org/abs/hep-ph/0305260"
     },
@@ -21226,6 +21386,7 @@
       "dcterms:issued": "2020",
       "dcterms:isPartOf": "European Physical Journal C",
       "bibo:volume": "80",
+      "bibo:issue": "12",
       "bibo:pages": "1121",
       "bibo:doi": "10.1140/epjc/s10052-020-08615-2",
       "dcterms:identifier": "https://arxiv.org/abs/2008.05806"
@@ -21560,6 +21721,7 @@
       "dcterms:issued": "2009",
       "dcterms:isPartOf": "Compositio Mathematica",
       "bibo:volume": "145",
+      "bibo:issue": "1",
       "bibo:pages": "196-212",
       "bibo:doi": "10.1112/S0010437X08003795"
     },
@@ -21615,13 +21777,20 @@
       "@id": "https://litlfred.github.io/qou/v0/references/gelca-nagasato",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Some results about the Kauffman bracket skein module of the twist knot exterior",
       "dcterms:creator": [
         "Gelca, Razvan",
         "Nagasato, Fumikazu"
-      ]
+      ],
+      "dcterms:issued": "2006",
+      "dcterms:isPartOf": "Journal of Knot Theory and Its Ramifications",
+      "bibo:volume": "15",
+      "bibo:issue": "8",
+      "bibo:pages": "1095-1106",
+      "bibo:doi": "10.1142/S0218216506004968",
+      "dcterms:identifier": "https://doi.org/10.1142/S0218216506004968"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/gelfand-naimark1943",
@@ -22404,6 +22573,7 @@
       "dcterms:issued": "1931",
       "dcterms:isPartOf": "Monatshefte für Mathematik und Physik",
       "bibo:volume": "38",
+      "bibo:issue": "1",
       "bibo:pages": "173-198",
       "bibo:doi": "10.1007/BF01700692",
       "dcterms:identifier": "https://doi.org/10.1007/BF01700692"
@@ -22490,6 +22660,9 @@
       ],
       "dcterms:issued": "2003",
       "dcterms:isPartOf": "Physics Letters B",
+      "bibo:volume": "562",
+      "bibo:issue": "3-4",
+      "bibo:pages": "307-315",
       "bibo:doi": "10.1016/S0370-2693(03)00564-1",
       "dcterms:identifier": "https://doi.org/10.1016/S0370-2693(03)00564-1"
     },
@@ -22546,7 +22719,8 @@
       "dcterms:issued": "1956",
       "dcterms:publisher": "Princeton University Press",
       "dcterms:isPartOf": "Linear Inequalities and Related Systems",
-      "bibo:pages": "53-97"
+      "bibo:pages": "53-97",
+      "bibo:doi": "10.1515/9781400881987-005"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/golterman-peris2000",
@@ -22562,6 +22736,7 @@
       "dcterms:issued": "2000",
       "dcterms:isPartOf": "Physical Review D",
       "bibo:volume": "61",
+      "bibo:issue": "3",
       "bibo:pages": "034018",
       "bibo:doi": "10.1103/PhysRevD.61.034018",
       "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.61.034018"
@@ -22638,6 +22813,7 @@
       "bibo:volume": "46",
       "bibo:issue": "5",
       "bibo:pages": "747-813",
+      "bibo:doi": "10.24033/asens.2201",
       "dcterms:identifier": "https://arxiv.org/abs/1107.5588"
     },
     {
@@ -22659,7 +22835,7 @@
       "@id": "https://litlfred.github.io/qou/v0/references/gonzalez-alonso-martin-camalich2014",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Isospin breaking in the nucleon mass and the sensitivity of β decays to new physics",
       "dcterms:creator": [
@@ -22669,6 +22845,7 @@
       "dcterms:issued": "2014",
       "dcterms:isPartOf": "Physical Review Letters",
       "bibo:volume": "112",
+      "bibo:issue": "4",
       "bibo:pages": "042501",
       "bibo:doi": "10.1103/PhysRevLett.112.042501",
       "dcterms:identifier": "https://arxiv.org/abs/1309.4434"
@@ -22788,14 +22965,19 @@
       "@id": "https://litlfred.github.io/qou/v0/references/gorbounov-talalaev2019",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Electrical varieties as vertex integrable statistical models",
       "dcterms:creator": [
         "Gorbounov, Vassily",
         "Talalaev, Dmitry"
       ],
-      "dcterms:issued": "2019",
+      "dcterms:issued": "2020",
+      "dcterms:isPartOf": "Journal of Physics A: Mathematical and Theoretical",
+      "bibo:volume": "53",
+      "bibo:issue": "45",
+      "bibo:pages": "454001",
+      "bibo:doi": "10.1088/1751-8121/abb54e",
       "dcterms:identifier": "https://arxiv.org/abs/1905.03522"
     },
     {
@@ -23920,6 +24102,7 @@
       "dcterms:issued": "2005",
       "dcterms:isPartOf": "Communications in Mathematical Physics",
       "bibo:volume": "255",
+      "bibo:issue": "3",
       "bibo:pages": "577-627",
       "bibo:doi": "10.1007/s00220-005-1312-y",
       "dcterms:identifier": "https://arxiv.org/abs/hep-th/0306165"
@@ -24164,6 +24347,7 @@
       "dcterms:issued": "2019",
       "dcterms:isPartOf": "Nature Physics",
       "bibo:volume": "15",
+      "bibo:issue": "5",
       "bibo:pages": "428-431",
       "bibo:doi": "10.1038/s41567-019-0450-7",
       "dcterms:identifier": "https://doi.org/10.1038/s41567-019-0450-7"
@@ -24459,6 +24643,7 @@
       "dcterms:issued": "1938",
       "dcterms:isPartOf": "Physical Review",
       "bibo:volume": "54",
+      "bibo:issue": "9",
       "bibo:pages": "681-692",
       "bibo:doi": "10.1103/PhysRev.54.681"
     },
@@ -24535,6 +24720,8 @@
       "dcterms:isPartOf": "Motives (Seattle, WA, 1991), Part 2",
       "bibo:volume": "55",
       "bibo:pages": "3-42",
+      "bibo:doi": "10.1090/pspum/055.2/1265550",
+      "bibo:isbn": "978-0-8218-1637-0",
       "dcterms:identifier": "https://arxiv.org/abs/alg-geom/9202022"
     },
     {
@@ -25056,6 +25243,7 @@
       "dcterms:publisher": "Springer",
       "bibo:volume": "52",
       "bibo:doi": "10.1007/978-1-4757-3849-0",
+      "bibo:isbn": "978-1-4757-3849-0",
       "dcterms:identifier": "https://doi.org/10.1007/978-1-4757-3849-0"
     },
     {
@@ -26121,14 +26309,20 @@
       "@id": "https://litlfred.github.io/qou/v0/references/hodgson2012",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:Chapter"
       ],
       "dcterms:title": "On the number of hyperbolic 3-manifolds of a given volume",
       "dcterms:creator": [
         "Hodgson, Craig",
         "Masai, Hidetoshi"
       ],
-      "dcterms:issued": "2012",
+      "dcterms:issued": "2013",
+      "dcterms:publisher": "American Mathematical Society",
+      "dcterms:isPartOf": "Geometry and Topology Down Under",
+      "bibo:volume": "597",
+      "bibo:pages": "295-320",
+      "bibo:doi": "10.1090/conm/597/11767",
+      "bibo:isbn": "978-0-8218-8480-5",
       "dcterms:identifier": "https://arxiv.org/abs/1203.6551"
     },
     {
@@ -26830,6 +27024,7 @@
       "dcterms:issued": "2006",
       "dcterms:isPartOf": "Compositio Mathematica",
       "bibo:volume": "142",
+      "bibo:issue": "2",
       "bibo:pages": "307-338",
       "bibo:doi": "10.1112/S0010437X0500182X",
       "dcterms:identifier": "https://doi.org/10.1112/S0010437X0500182X"
@@ -26946,14 +27141,19 @@
       "@id": "https://litlfred.github.io/qou/v0/references/inoue-kabaya2010",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Quandle homology and complex volume",
       "dcterms:creator": [
         "Inoue, Ayumu",
         "Kabaya, Yuichi"
       ],
-      "dcterms:issued": "2010",
+      "dcterms:issued": "2014",
+      "dcterms:isPartOf": "Geometriae Dedicata",
+      "bibo:volume": "171",
+      "bibo:issue": "1",
+      "bibo:pages": "265-292",
+      "bibo:doi": "10.1007/s10711-013-9898-2",
       "dcterms:identifier": "https://arxiv.org/abs/1012.2923"
     },
     {
@@ -28028,6 +28228,7 @@
       "dcterms:issued": "1974",
       "dcterms:isPartOf": "Nuclear Physics B",
       "bibo:volume": "75",
+      "bibo:issue": "3",
       "bibo:pages": "531-538",
       "bibo:doi": "10.1016/0550-3213(74)90093-5",
       "dcterms:identifier": "https://doi.org/10.1016/0550-3213(74)90093-5"
@@ -28555,6 +28756,7 @@
       "dcterms:issued": "2002",
       "dcterms:isPartOf": "Journal of Algebra",
       "bibo:volume": "252",
+      "bibo:issue": "2",
       "bibo:pages": "258-292",
       "bibo:doi": "10.1016/S0021-8693(02)00071-6",
       "dcterms:identifier": "https://www2.math.uconn.edu/~khlee/Papers/GS-Hecke.pdf"
@@ -28857,7 +29059,8 @@
       "dcterms:isPartOf": "Journal of Mathematical Sciences",
       "bibo:volume": "115",
       "bibo:issue": "1",
-      "bibo:pages": "2033-2036"
+      "bibo:pages": "2033-2036",
+      "bibo:doi": "10.1023/A:1022608131142"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/kashaev-luo-vartanov2016",
@@ -28891,6 +29094,7 @@
       "dcterms:issued": "1997",
       "dcterms:isPartOf": "Letters in Mathematical Physics",
       "bibo:volume": "39",
+      "bibo:issue": "3",
       "bibo:pages": "269-275",
       "bibo:doi": "10.1023/A:1007364912784"
     },
@@ -28957,6 +29161,7 @@
       "dcterms:issued": "1990",
       "dcterms:isPartOf": "Communications in Mathematical Physics",
       "bibo:volume": "133",
+      "bibo:issue": "2",
       "bibo:pages": "249-260",
       "bibo:doi": "10.1007/BF02097367"
     },
@@ -29057,6 +29262,7 @@
       ],
       "dcterms:issued": "2008",
       "dcterms:publisher": "Springer",
+      "bibo:doi": "10.1007/978-0-387-68548-9",
       "bibo:isbn": "9780387338415"
     },
     {
@@ -29614,6 +29820,7 @@
       "dcterms:issued": "2002",
       "dcterms:isPartOf": "Inventiones Mathematicae",
       "bibo:volume": "150",
+      "bibo:issue": "2",
       "bibo:pages": "409-439",
       "bibo:doi": "10.1007/s00222-002-0249-4",
       "dcterms:identifier": "https://arxiv.org/abs/math-ph/0202018"
@@ -29826,7 +30033,10 @@
       "dcterms:issued": "2003",
       "dcterms:isPartOf": "Moscow Mathematical Journal",
       "bibo:volume": "3",
-      "bibo:pages": "989-1011"
+      "bibo:issue": "3",
+      "bibo:pages": "989-1011",
+      "bibo:doi": "10.17323/1609-4514-2003-3-3-989-1011",
+      "dcterms:identifier": "https://doi.org/10.17323/1609-4514-2003-3-3-989-1011"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/khovanov2000",
@@ -30148,10 +30358,13 @@
       ],
       "dcterms:title": "Tri-bimaximal-Cabibbo Mixing",
       "dcterms:creator": [
-        "King, S. F."
+        "King, Stephen F."
       ],
       "dcterms:issued": "2012",
       "dcterms:isPartOf": "Physics Letters B",
+      "bibo:volume": "718",
+      "bibo:issue": "1",
+      "bibo:pages": "136-142",
       "bibo:doi": "10.1016/j.physletb.2012.10.028",
       "dcterms:identifier": "https://doi.org/10.1016/j.physletb.2012.10.028"
     },
@@ -30380,6 +30593,7 @@
         "Klein-Kreisler, M.",
         "Ruiz-Altaba, M."
       ],
+      "dcterms:issued": "1996",
       "dcterms:identifier": "https://arxiv.org/abs/hep-ph/9612303"
     },
     {
@@ -30921,6 +31135,8 @@
       "dcterms:issued": "2014",
       "dcterms:isPartOf": "Advances in Mathematics",
       "bibo:volume": "267",
+      "bibo:pages": "395-469",
+      "bibo:doi": "10.1016/j.aim.2014.08.010",
       "dcterms:identifier": "https://arxiv.org/abs/1207.6036"
     },
     {
@@ -31455,9 +31671,10 @@
       "dcterms:issued": "2004",
       "dcterms:isPartOf": "Letters in Mathematical Physics",
       "bibo:volume": "67",
+      "bibo:issue": "1",
       "bibo:pages": "49-59",
       "bibo:doi": "10.1023/B:MATH.0000027748.64886.23",
-      "dcterms:identifier": "https://arxiv.org/abs/math/0305071"
+      "dcterms:identifier": "https://doi.org/10.1023/B:MATH.0000027748.64886.23"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/kramer2021",
@@ -33542,13 +33759,17 @@
       "@id": "https://litlfred.github.io/qou/v0/references/letzter2001",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:Chapter"
       ],
       "dcterms:title": "Coideal subalgebras and quantum symmetric pairs",
       "dcterms:creator": [
         "Letzter, Gail"
       ],
-      "dcterms:issued": "2001",
+      "dcterms:issued": "2002",
+      "dcterms:publisher": "Cambridge University Press",
+      "dcterms:isPartOf": "New Directions in Hopf Algebras",
+      "bibo:volume": "43",
+      "bibo:pages": "117-165",
       "dcterms:identifier": "https://arxiv.org/abs/math/0103228"
     },
     {
@@ -33706,6 +33927,7 @@
       ],
       "dcterms:issued": "1981",
       "dcterms:publisher": "North Holland",
+      "bibo:isbn": "978-0-444-00550-2",
       "dcterms:identifier": "https://www.sciencedirect.com/book/9780444005502/polylogarithms-and-associated-functions"
     },
     {
@@ -34157,6 +34379,7 @@
       "dcterms:issued": "1996",
       "dcterms:isPartOf": "Physics Letters B",
       "bibo:volume": "383",
+      "bibo:issue": "4",
       "bibo:pages": "405-414",
       "bibo:doi": "10.1016/0370-2693(96)00775-7",
       "dcterms:identifier": "https://doi.org/10.1016/0370-2693(96)00775-7"
@@ -34329,6 +34552,7 @@
       "dcterms:issued": "2000",
       "dcterms:isPartOf": "Nature",
       "bibo:volume": "406",
+      "bibo:issue": "6799",
       "bibo:pages": "1047-1054",
       "bibo:doi": "10.1038/35023282",
       "dcterms:identifier": "https://arxiv.org/abs/quant-ph/9908043"
@@ -34417,6 +34641,7 @@
         "Loday, Jean-Louis"
       ],
       "dcterms:issued": "1998",
+      "dcterms:publisher": "Springer",
       "bibo:volume": "301",
       "bibo:doi": "10.1007/978-3-662-11389-9",
       "dcterms:identifier": "https://doi.org/10.1007/978-3-662-11389-9"
@@ -34656,7 +34881,11 @@
       ],
       "dcterms:issued": "2007",
       "dcterms:isPartOf": "Duke Mathematical Journal",
-      "dcterms:identifier": "https://arxiv.org/abs/math/0411497"
+      "bibo:volume": "137",
+      "bibo:issue": "3",
+      "bibo:pages": "537-584",
+      "bibo:doi": "10.1215/S0012-7094-07-13734-7",
+      "dcterms:identifier": "https://doi.org/10.1215/S0012-7094-07-13734-7"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/lu-liu-ding2020-modular-texture-zeros",
@@ -35226,6 +35455,7 @@
       ],
       "dcterms:issued": "1995",
       "dcterms:publisher": "Oxford University Press",
+      "bibo:isbn": "978-0-19-850450-4",
       "dcterms:identifier": "https://global.oup.com/academic/product/symmetric-functions-and-hall-polynomials-9780198504504"
     },
     {
@@ -35562,7 +35792,8 @@
       ],
       "dcterms:issued": "1995",
       "dcterms:publisher": "Cambridge University Press",
-      "bibo:isbn": "978-0-521-46032-7"
+      "bibo:doi": "10.1017/CBO9780511613104",
+      "bibo:isbn": "978-0-521-46032-3"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/majid-markl1996-glueing",
@@ -35596,6 +35827,7 @@
       "dcterms:issued": "1998",
       "dcterms:isPartOf": "Journal of Geometry and Physics",
       "bibo:volume": "25",
+      "bibo:issue": "1-2",
       "bibo:pages": "119-140",
       "bibo:doi": "10.1016/S0393-0440(97)00025-9",
       "dcterms:identifier": "https://arxiv.org/abs/q-alg/9608016"
@@ -36226,12 +36458,16 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "Diamonds's Temperature: Unruh effect for bounded trajectories and thermal time hypothesis",
+      "dcterms:title": "Diamond's temperature: Unruh effect for bounded trajectories and thermal time hypothesis",
       "dcterms:creator": [
         "Martinetti, P.",
         "Rovelli, C."
       ],
       "dcterms:issued": "2003",
+      "dcterms:isPartOf": "Classical and Quantum Gravity",
+      "bibo:volume": "20",
+      "bibo:issue": "22",
+      "bibo:pages": "4919-4931",
       "bibo:doi": "10.1088/0264-9381/20/22/015",
       "dcterms:identifier": "https://arxiv.org/abs/gr-qc/0212074"
     },
@@ -36248,6 +36484,7 @@
       "dcterms:issued": "2003",
       "dcterms:isPartOf": "Algebraic & Geometric Topology",
       "bibo:volume": "3",
+      "bibo:issue": "1",
       "bibo:pages": "537-556",
       "bibo:doi": "10.2140/agt.2003.3.537",
       "dcterms:identifier": "https://doi.org/10.2140/agt.2003.3.537"
@@ -36954,6 +37191,7 @@
       "dcterms:issued": "2003",
       "dcterms:isPartOf": "Algebraic & Geometric Topology",
       "bibo:volume": "3",
+      "bibo:issue": "1",
       "bibo:pages": "557-568",
       "bibo:doi": "10.2140/agt.2003.3.557",
       "dcterms:identifier": "https://doi.org/10.2140/agt.2003.3.557"
@@ -37677,7 +37915,7 @@
       "@id": "https://litlfred.github.io/qou/v0/references/mohamed-hirani-samtaney2016",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Discrete exterior calculus discretization of incompressible Navier--Stokes equations over surface simplicial meshes",
       "dcterms:creator": [
@@ -37802,7 +38040,9 @@
       "dcterms:issued": "1952",
       "dcterms:isPartOf": "Annals of Mathematics",
       "bibo:volume": "56",
-      "bibo:pages": "96-114"
+      "bibo:issue": "1",
+      "bibo:pages": "96-114",
+      "bibo:doi": "10.2307/1969769"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/moller1995",
@@ -38298,7 +38538,8 @@
       "dcterms:isPartOf": "Mathematical Proceedings of the Cambridge Philosophical Society",
       "bibo:volume": "117",
       "bibo:issue": "1",
-      "bibo:pages": "129-135"
+      "bibo:pages": "129-135",
+      "bibo:doi": "10.1017/S0305004100072959"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/morton1999",
@@ -38421,6 +38662,7 @@
       "dcterms:isPartOf": "Publications mathématiques de l'IHÉS",
       "bibo:volume": "34",
       "bibo:pages": "53-104",
+      "bibo:doi": "10.1007/BF02684590",
       "dcterms:identifier": "https://www.numdam.org/item/PMIHES_1968__34__53_0/"
     },
     {
@@ -38496,6 +38738,7 @@
       "bibo:volume": "150",
       "bibo:issue": "2",
       "bibo:pages": "151-201",
+      "bibo:doi": "10.1006/aima.1999.1860",
       "dcterms:identifier": "https://arxiv.org/abs/math/9812040"
     },
     {
@@ -39533,7 +39776,10 @@
         "Neshveyev, Sergey",
         "Tuset, Lars"
       ],
-      "dcterms:issued": "2014"
+      "dcterms:issued": "2013",
+      "dcterms:publisher": "Société Mathématique de France",
+      "bibo:volume": "20",
+      "bibo:isbn": "978-2-85629-777-3"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/nest-tsygan-1995",
@@ -39702,6 +39948,7 @@
       "dcterms:issued": "2004",
       "dcterms:isPartOf": "Geometry & Topology",
       "bibo:volume": "8",
+      "bibo:issue": "1",
       "bibo:pages": "413-474",
       "bibo:doi": "10.2140/gt.2004.8.413",
       "dcterms:identifier": "https://arxiv.org/abs/math/0307092"
@@ -40386,7 +40633,8 @@
       "dcterms:issued": "1985",
       "dcterms:isPartOf": "Journal für die reine und angewandte Mathematik",
       "bibo:volume": "357",
-      "bibo:pages": "138-160"
+      "bibo:pages": "138-160",
+      "bibo:doi": "10.1515/crll.1985.357.138"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/oeis-A006752",
@@ -40443,9 +40691,10 @@
       ],
       "dcterms:issued": "2005",
       "dcterms:publisher": "Marcel Dekker",
-      "dcterms:isPartOf": "Hopf algebras in noncommutative geometry",
+      "dcterms:isPartOf": "Hopf Algebras in Noncommutative Geometry and Physics",
       "bibo:volume": "239",
-      "bibo:pages": "245-255",
+      "bibo:pages": "245-256",
+      "bibo:doi": "10.1201/9780429187629-14",
       "dcterms:identifier": "https://arxiv.org/abs/math/0210244"
     },
     {
@@ -40866,13 +41115,18 @@
       "@id": "https://litlfred.github.io/qou/v0/references/osipov2024-cubic",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
-      "dcterms:title": "Ratios of the light quark masses: Cubic curve vs ellipse",
+      "dcterms:title": "Ratios of the light quark masses: Cubic curve versus ellipse",
       "dcterms:creator": [
         "Osipov, A. A."
       ],
       "dcterms:issued": "2024",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "110",
+      "bibo:issue": "1",
+      "bibo:pages": "014044",
+      "bibo:doi": "10.1103/PhysRevD.110.014044",
       "dcterms:identifier": "https://arxiv.org/abs/2404.13618"
     },
     {
@@ -40907,6 +41161,7 @@
       "dcterms:issued": "1973",
       "dcterms:isPartOf": "Communications in Mathematical Physics",
       "bibo:volume": "31",
+      "bibo:issue": "2",
       "bibo:pages": "83-112",
       "bibo:doi": "10.1007/BF01645738"
     },
@@ -41309,6 +41564,7 @@
       "dcterms:issued": "2004",
       "dcterms:isPartOf": "Physics Letters B",
       "bibo:volume": "600",
+      "bibo:issue": "3-4",
       "bibo:pages": "239-247",
       "bibo:doi": "10.1016/j.physletb.2004.09.006",
       "dcterms:identifier": "https://arxiv.org/abs/hep-ph/0407313"
@@ -42096,6 +42352,8 @@
       ],
       "dcterms:issued": "2005",
       "dcterms:publisher": "American Mathematical Society",
+      "bibo:doi": "10.1090/ulect/037",
+      "bibo:isbn": "978-0-8218-3834-1",
       "dcterms:identifier": "https://bookstore.ams.org/ULECT/37"
     },
     {
@@ -42179,7 +42437,7 @@
       "@id": "https://litlfred.github.io/qou/v0/references/ponce2016",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "EPW: Electron-phonon coupling, transport and superconducting properties using maximally localized Wannier functions",
       "dcterms:creator": [
@@ -42189,6 +42447,10 @@
         "Giustino, Feliciano"
       ],
       "dcterms:issued": "2016",
+      "dcterms:isPartOf": "Computer Physics Communications",
+      "bibo:volume": "209",
+      "bibo:pages": "116-133",
+      "bibo:doi": "10.1016/j.cpc.2016.07.028",
       "dcterms:identifier": "https://arxiv.org/abs/1604.03525"
     },
     {
@@ -42205,9 +42467,10 @@
       "dcterms:issued": "2001",
       "dcterms:isPartOf": "Communications in Mathematical Physics",
       "bibo:volume": "224",
+      "bibo:issue": "3",
       "bibo:pages": "613-655",
       "bibo:doi": "10.1007/PL00005590",
-      "dcterms:identifier": "https://arxiv.org/abs/math/0007097"
+      "dcterms:identifier": "https://doi.org/10.1007/PL00005590"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/pontryagin1934",
@@ -42235,7 +42498,9 @@
       "dcterms:issued": "1994",
       "dcterms:isPartOf": "Acta Mathematica",
       "bibo:volume": "172",
-      "bibo:pages": "163-255"
+      "bibo:issue": "2",
+      "bibo:pages": "163-255",
+      "bibo:doi": "10.1007/BF02392646"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/porta-shaul-yekutieli2014-completion-torsion",
@@ -43329,6 +43594,7 @@
       "bibo:volume": "24",
       "bibo:issue": "10",
       "bibo:pages": "1931-1943",
+      "bibo:doi": "10.1088/0954-3899/24/10/009",
       "dcterms:identifier": "https://arxiv.org/abs/nucl-th/9709034"
     },
     {
@@ -43615,14 +43881,19 @@
       "@id": "https://litlfred.github.io/qou/v0/references/reyescarocca2022",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
-      "dcterms:title": "INFINITELY MANY RIEMANN SURFACES WITH A TRANSITIVE ACTION ON THE WEIERSTRASS POINTS",
+      "dcterms:title": "Infinitely many Riemann surfaces with a transitive action on the Weierstrass points",
       "dcterms:creator": [
         "Reyes-Carocca, Sebastián",
         "Speziali, Pietro"
       ],
-      "dcterms:issued": "2022",
+      "dcterms:issued": "2024",
+      "dcterms:isPartOf": "Bulletin of the London Mathematical Society",
+      "bibo:volume": "56",
+      "bibo:issue": "8",
+      "bibo:pages": "2625-2633",
+      "bibo:doi": "10.1112/blms.13088",
       "dcterms:identifier": "https://arxiv.org/abs/2211.08164"
     },
     {
@@ -44211,7 +44482,9 @@
       "dcterms:issued": "1907",
       "dcterms:isPartOf": "Proceedings of the London Mathematical Society",
       "bibo:volume": "4",
-      "bibo:pages": "169-189"
+      "bibo:issue": "1",
+      "bibo:pages": "169-189",
+      "bibo:doi": "10.1112/plms/s2-4.1.169"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/rolfsen",
@@ -44780,7 +45053,10 @@
       "dcterms:issued": "1990",
       "dcterms:isPartOf": "Modern Physics Letters A",
       "bibo:volume": "5",
-      "bibo:pages": "693-703"
+      "bibo:issue": "9",
+      "bibo:pages": "693-703",
+      "bibo:doi": "10.1142/S0217732390000780",
+      "dcterms:identifier": "https://doi.org/10.1142/S0217732390000780"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/rutherford1948",
@@ -45115,6 +45391,7 @@
       "dcterms:issued": "2003",
       "dcterms:isPartOf": "Bulletin of the American Mathematical Society",
       "bibo:volume": "40",
+      "bibo:issue": "4",
       "bibo:pages": "441-478",
       "bibo:doi": "10.1090/S0273-0979-03-00991-1"
     },
@@ -45187,7 +45464,9 @@
       "dcterms:isPartOf": "Annales de l'Institut Fourier",
       "bibo:volume": "50",
       "bibo:issue": "4",
-      "bibo:pages": "1021-"
+      "bibo:pages": "1021-1071",
+      "bibo:doi": "10.5802/aif.1784",
+      "dcterms:identifier": "https://www.numdam.org/item/AIF_2000__50_4_1021_0/"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/sauloy2004",
@@ -45453,6 +45732,7 @@
       "dcterms:creator": [
         "Schlesinger, Karl-Georg"
       ],
+      "dcterms:issued": "2001",
       "dcterms:identifier": "https://arxiv.org/abs/math/0111022"
     },
     {
@@ -45631,7 +45911,7 @@
       "dcterms:isPartOf": "Annalen der Physik",
       "bibo:volume": "368",
       "bibo:issue": "21",
-      "bibo:pages": "397--426",
+      "bibo:pages": "397-426",
       "bibo:doi": "10.1002/andp.19203682102",
       "dcterms:identifier": "https://doi.org/10.1002/andp.19203682102"
     },
@@ -45975,7 +46255,10 @@
       "dcterms:issued": "1935",
       "dcterms:isPartOf": "Mathematische Annalen",
       "bibo:volume": "110",
-      "bibo:pages": "571-592"
+      "bibo:issue": "1",
+      "bibo:pages": "571-592",
+      "bibo:doi": "10.1007/BF01448044",
+      "dcterms:identifier": "https://doi.org/10.1007/BF01448044"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/seifert1950",
@@ -46110,7 +46393,9 @@
       "dcterms:issued": "2018",
       "dcterms:isPartOf": "Physical Review Letters",
       "bibo:volume": "121",
+      "bibo:issue": "24",
       "bibo:pages": "241804",
+      "bibo:doi": "10.1103/PhysRevLett.121.241804",
       "dcterms:identifier": "https://arxiv.org/abs/1807.10197"
     },
     {
@@ -47336,7 +47621,9 @@
       "dcterms:issued": "1984",
       "dcterms:isPartOf": "Proceedings of the American Mathematical Society",
       "bibo:volume": "90",
-      "bibo:issue": "2"
+      "bibo:issue": "2",
+      "bibo:pages": "199-202",
+      "bibo:doi": "10.1090/S0002-9939-1984-0727232-8"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/squier1987",
@@ -47717,7 +48004,9 @@
       "dcterms:issued": "1967",
       "dcterms:isPartOf": "Nuclear Physics A",
       "bibo:volume": "95",
-      "bibo:pages": "420-442"
+      "bibo:issue": "2",
+      "bibo:pages": "420-442",
+      "bibo:doi": "10.1016/0375-9474(67)90510-6"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/rayleigh1877",
@@ -48837,6 +49126,7 @@
       "dcterms:issued": "2001",
       "dcterms:isPartOf": "Linear Algebra and its Applications",
       "bibo:volume": "330",
+      "bibo:issue": "1-3",
       "bibo:pages": "149-203",
       "bibo:doi": "10.1016/S0024-3795(01)00242-7"
     },
@@ -48844,14 +49134,19 @@
       "@id": "https://litlfred.github.io/qou/v0/references/terashima-yamazaki2013",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "6j symbols for the modular double, quantum hyperbolic geometry, and supersymmetric gauge theories",
       "dcterms:creator": [
         "Teschner, J.",
         "Vartanov, G. S."
       ],
-      "dcterms:issued": "2013",
+      "dcterms:issued": "2014",
+      "dcterms:isPartOf": "Letters in Mathematical Physics",
+      "bibo:volume": "104",
+      "bibo:issue": "5",
+      "bibo:pages": "527-551",
+      "bibo:doi": "10.1007/s11005-014-0684-3",
       "dcterms:identifier": "https://arxiv.org/abs/1202.4698"
     },
     {
@@ -49366,14 +49661,18 @@
       "@id": "https://litlfred.github.io/qou/v0/references/toledano-laredo2000",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "A Kohno-Drinfeld theorem for quantum Weyl groups",
       "dcterms:creator": [
         "Toledano Laredo, Valerio"
       ],
-      "dcterms:issued": "2000",
-      "dcterms:isPartOf": "arXiv",
+      "dcterms:issued": "2002",
+      "dcterms:isPartOf": "Duke Mathematical Journal",
+      "bibo:volume": "112",
+      "bibo:issue": "3",
+      "bibo:pages": "421-451",
+      "bibo:doi": "10.1215/S0012-9074-02-11232-0",
       "dcterms:identifier": "https://arxiv.org/abs/math/0009181"
     },
     {
@@ -49994,14 +50293,16 @@
       "dcterms:issued": "1990",
       "dcterms:isPartOf": "Israel Journal of Mathematics",
       "bibo:volume": "72",
+      "bibo:issue": "1-2",
       "bibo:pages": "252-256",
-      "bibo:doi": "10.1007/BF02764622"
+      "bibo:doi": "10.1007/BF02764622",
+      "dcterms:identifier": "https://doi.org/10.1007/BF02764622"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/uzan2011",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Varying constants, gravitation and cosmology",
       "dcterms:creator": [
@@ -50760,13 +51061,18 @@
       "@id": "https://litlfred.github.io/qou/v0/references/virelizier2003-kirby-elements",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Kirby elements and quantum invariants",
       "dcterms:creator": [
         "Virelizier, Alexis"
       ],
-      "dcterms:issued": "2003",
+      "dcterms:issued": "2006",
+      "dcterms:isPartOf": "Proceedings of the London Mathematical Society",
+      "bibo:volume": "93",
+      "bibo:issue": "2",
+      "bibo:pages": "474-514",
+      "bibo:doi": "10.1112/S0024611506015905",
       "dcterms:identifier": "https://arxiv.org/abs/math/0312337"
     },
     {
@@ -50784,6 +51090,8 @@
       "dcterms:isPartOf": "European Congress of Mathematics (Barcelona, 2000), Vol. I, Progress in Mathematics",
       "bibo:volume": "201",
       "bibo:pages": "135-146",
+      "bibo:doi": "10.1007/978-3-0348-8268-2_8",
+      "bibo:isbn": "978-3-0348-8268-2",
       "dcterms:identifier": "https://arxiv.org/abs/math/0005163"
     },
     {
@@ -51651,7 +51959,8 @@
       "dcterms:issued": "1967",
       "dcterms:isPartOf": "Physical Review Letters",
       "bibo:volume": "18",
-      "bibo:pages": "507",
+      "bibo:issue": "13",
+      "bibo:pages": "507-509",
       "bibo:doi": "10.1103/PhysRevLett.18.507",
       "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.18.507"
     },
@@ -51912,6 +52221,7 @@
       "dcterms:issued": "1917",
       "dcterms:isPartOf": "Proceedings of the London Mathematical Society",
       "bibo:volume": "s2-16",
+      "bibo:issue": "1",
       "bibo:pages": "301-314",
       "bibo:doi": "10.1112/plms/s2-16.1.301",
       "dcterms:identifier": "https://doi.org/10.1112/plms/s2-16.1.301"
@@ -52593,7 +52903,8 @@
       "dcterms:issued": "1957",
       "dcterms:isPartOf": "Physical Review",
       "bibo:volume": "105",
-      "bibo:pages": "1413",
+      "bibo:issue": "4",
+      "bibo:pages": "1413-1415",
       "bibo:doi": "10.1103/PhysRev.105.1413"
     },
     {
@@ -53197,20 +53508,6 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/0505170"
     },
     {
-      "@id": "https://litlfred.github.io/qou/v0/references/yekutieli2008",
-      "@type": [
-        "fabio:Work",
-        "bibo:AcademicArticle"
-      ],
-      "dcterms:title": "Twisted Deformation Quantization of Algebraic Varieties (Survey)",
-      "dcterms:creator": [
-        "Yekutieli, Amnon"
-      ],
-      "dcterms:issued": "2008",
-      "dcterms:isPartOf": "arXiv preprint",
-      "dcterms:identifier": "https://arxiv.org/abs/0801.3233"
-    },
-    {
       "@id": "https://litlfred.github.io/qou/v0/references/yekutieli2010",
       "@type": [
         "fabio:Work",
@@ -53245,6 +53542,23 @@
       "bibo:pages": "2338-2360",
       "bibo:doi": "10.1016/j.jpaa.2012.03.002",
       "dcterms:identifier": "https://arxiv.org/abs/1103.1035"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/yekutieli2008",
+      "@type": [
+        "fabio:Work",
+        "bibo:Chapter"
+      ],
+      "dcterms:title": "Twisted Deformation Quantization of Algebraic Varieties (Survey)",
+      "dcterms:creator": [
+        "Yekutieli, Amnon"
+      ],
+      "dcterms:issued": "2012",
+      "dcterms:publisher": "American Mathematical Society",
+      "dcterms:isPartOf": "Noncommutative Geometry and Physics: Renormalization, Motives, Index Theory",
+      "bibo:pages": "279-297",
+      "bibo:doi": "10.1090/conm/562/11142",
+      "dcterms:identifier": "https://arxiv.org/abs/0801.3233"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/yekutieli2013-duality-tilting-dg",
@@ -53666,6 +53980,7 @@
       "dcterms:issued": "1991",
       "dcterms:isPartOf": "Inventiones Mathematicae",
       "bibo:volume": "104",
+      "bibo:issue": "1",
       "bibo:pages": "449-465",
       "bibo:doi": "10.1007/BF01245085"
     },
@@ -53762,7 +54077,8 @@
       "dcterms:issued": "2010",
       "dcterms:publisher": "American Mathematical Society",
       "dcterms:isPartOf": "Quanta of Maths",
-      "bibo:pages": "659-675"
+      "bibo:pages": "659-675",
+      "bibo:isbn": "978-0-8218-5203-3"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/zamolodchikov-zamolodchikov1979",
@@ -53979,7 +54295,11 @@
         "Zhao, Jianqiang"
       ],
       "dcterms:issued": "2010",
-      "dcterms:isPartOf": "Documenta Mathematica"
+      "dcterms:isPartOf": "Documenta Mathematica",
+      "bibo:volume": "15",
+      "bibo:pages": "1-34",
+      "bibo:doi": "10.4171/dm/291",
+      "dcterms:identifier": "https://arxiv.org/abs/0707.1459"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/zhao-tang-wan-2021",
@@ -54067,8 +54387,10 @@
       "dcterms:issued": "1991",
       "dcterms:isPartOf": "Theoretical and Mathematical Physics",
       "bibo:volume": "89",
+      "bibo:issue": "2",
       "bibo:pages": "1146-1157",
-      "bibo:doi": "10.1007/BF01015906"
+      "bibo:doi": "10.1007/BF01015906",
+      "dcterms:identifier": "https://doi.org/10.1007/BF01015906"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/zhou-wang-sun2025",
@@ -54200,6 +54522,7 @@
       "dcterms:issued": "1985",
       "dcterms:isPartOf": "Communications in Mathematical Physics",
       "bibo:volume": "97",
+      "bibo:issue": "1-2",
       "bibo:pages": "211-225",
       "bibo:doi": "10.1007/BF01206187",
       "dcterms:identifier": "https://doi.org/10.1007/BF01206187"

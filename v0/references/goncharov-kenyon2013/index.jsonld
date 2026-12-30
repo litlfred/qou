@@ -25,5 +25,6 @@
   "bibo:volume": "46",
   "bibo:issue": "5",
   "bibo:pages": "747-813",
+  "bibo:doi": "10.24033/asens.2201",
   "dcterms:identifier": "https://arxiv.org/abs/1107.5588"
 }

@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 110560,
+ "pages": 110590,
  "unresolved": [
   {
    "page": "ar/meqou-annexes/index.hydrated.html",
@@ -601,6 +601,10 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-foundations/braids-and-knots/gs-confluence.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/meqou-foundations/braids-and-knots/gs-diamond-lemma.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",

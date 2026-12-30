@@ -22,7 +22,8 @@
   "dcterms:issued": "2004",
   "dcterms:isPartOf": "Letters in Mathematical Physics",
   "bibo:volume": "67",
+  "bibo:issue": "1",
   "bibo:pages": "49-59",
   "bibo:doi": "10.1023/B:MATH.0000027748.64886.23",
-  "dcterms:identifier": "https://arxiv.org/abs/math/0305071"
+  "dcterms:identifier": "https://doi.org/10.1023/B:MATH.0000027748.64886.23"
 }

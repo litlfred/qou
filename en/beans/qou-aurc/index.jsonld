@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-aurc",
+  "dcterms:title": "Cold citation-support audit Sample 27 ([3060:3180]) findings: 120/120 sampled occurrences supported; minor externalized locator at mirror-3d-3d-correspondence.md:61",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-12-30T18:32:00Z",
+  "dcterms:modified": "2026-12-30T18:32:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tcvs/",
+    "dcterms:identifier": "qou-tcvs",
+    "dcterms:title": "Lean refactor: light papers, core and theme packages, write-ups"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-au9r/",
+      "dcterms:identifier": "qou-au9r",
+      "dcterms:title": "Audit the QOU and Speculations papers: citations right, and each relevant section points to its library chapters"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-aurc--cold-citation-audit-sample27-findings.md"
+  },
+  "dcterms:description": "## Summary\n\nCold primary-source round-trip citation audit **Sample 27 (`[3060:3180]` of `4,706` external `\\cite` occurrences, SHA-256 slice `a53844aaf2a33be0 .. ac543930b128d800` on `origin/main @ 4b4031c3ccf7`, continuing seamlessly from `[3059] = a530fbb93207eac7`; Sample 28 continues after `[3179] = ac543930b128d800`)**:\n\n- **Slice composition:** `120` occurrences (`113` QOU across `folio/meqou-*/`, `7` Speculations across `folio/speculative-open-problems/`, `97` unique bibliography keys).\n- **Support verdict:** **`120 / 120` (`100.00%`) sampled occurrences clean / supported** against held `library/` primary sources (`yekutieli2008` §§2, 5; `zagier-dilogarithm` §1; `garoufalidis-zagier2023` `library/arxiv-2304.09377v2/` §§1, 2.3, 4; `gavrilik2001` §5; `dubois2007` §3.3; `bridgeland2016` §3.2; `crew2023` Thm. 1.2; `sniady2006asymptotics` Prop. 3.4; `arxiv-1803.04009v2` §§2.3, 4.1; `codata2022` `library/revmodphys97025002pdf/`; `pdg2024`) and publisher records (`antusch-drees-kersten-lindner-ratz2001` below eq. (21); `milnor-stasheff1974` Cor. 11.12; `klute2020-mit-8701` Chs. 4 & 6).\n- **Disjoint CSL-JSON metadata enrichments:** Shipped in Ready PR **[`#21895`](https://github.com/litlfred/qou/pull/21895)** (`Closes #21894`, `4bb79d15106e2defbc33433c693ee56fa5ff0ac3`, 24 disjoint `folio/references/*.json` records).\n\n## Optional LaTeX Locator Formatting Hygiene (Requires Content Card Before Editing `folio/**/*.md`)\n\n1. **`[3172]` (`abeb45c009fb9978` / `[3172]` slice entry) — `folio/speculative-open-problems/q-geometric-langlands/mirror-3d-3d-correspondence.md:61` (`\\cite{arxiv-1803.04009v2} (§2.3, §4.1)`):**\n   - Both `§2.3` and `§4.1` of Gang–Yonekura (2018, `arXiv:1803.04009v2`) substantively support the claim, but the section locator `(§2.3, §4.1)` is written in running parentheses outside `\\cite{...}` rather than as optional citation brackets `\\cite[§2.3, §4.1]{arxiv-1803.04009v2}`.\n\n## Done When\n- [ ] Optional LaTeX locator bracket polish `\\cite[§2.3, §4.1]{arxiv-1803.04009v2}` applied at `mirror-3d-3d-correspondence.md:61` during next speculative-open-problems prose pass."
+}

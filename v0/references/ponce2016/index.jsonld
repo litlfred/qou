@@ -13,7 +13,7 @@
   "@id": "https://litlfred.github.io/qou/v0/references/ponce2016",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "EPW: Electron-phonon coupling, transport and superconducting properties using maximally localized Wannier functions",
   "dcterms:creator": [
@@ -23,5 +23,9 @@
     "Giustino, Feliciano"
   ],
   "dcterms:issued": "2016",
+  "dcterms:isPartOf": "Computer Physics Communications",
+  "bibo:volume": "209",
+  "bibo:pages": "116-133",
+  "bibo:doi": "10.1016/j.cpc.2016.07.028",
   "dcterms:identifier": "https://arxiv.org/abs/1604.03525"
 }

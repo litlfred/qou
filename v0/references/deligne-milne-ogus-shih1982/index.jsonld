@@ -23,5 +23,7 @@
     "Shih, Kuang-yen"
   ],
   "dcterms:issued": "1982",
-  "dcterms:publisher": "Springer"
+  "dcterms:publisher": "Springer",
+  "bibo:doi": "10.1007/978-3-540-38955-2",
+  "bibo:isbn": "978-3-540-11174-0"
 }

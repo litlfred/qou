@@ -23,6 +23,7 @@
   "dcterms:issued": "2005",
   "dcterms:isPartOf": "Physics Letters B",
   "bibo:volume": "631",
+  "bibo:issue": "1-2",
   "bibo:pages": "42-47",
   "bibo:doi": "10.1016/j.physletb.2005.09.075",
   "dcterms:identifier": "https://doi.org/10.1016/j.physletb.2005.09.075"

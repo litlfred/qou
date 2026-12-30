@@ -21,8 +21,9 @@
   ],
   "dcterms:issued": "2005",
   "dcterms:publisher": "Marcel Dekker",
-  "dcterms:isPartOf": "Hopf algebras in noncommutative geometry",
+  "dcterms:isPartOf": "Hopf Algebras in Noncommutative Geometry and Physics",
   "bibo:volume": "239",
-  "bibo:pages": "245-255",
+  "bibo:pages": "245-256",
+  "bibo:doi": "10.1201/9780429187629-14",
   "dcterms:identifier": "https://arxiv.org/abs/math/0210244"
 }

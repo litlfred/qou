@@ -13,12 +13,17 @@
   "@id": "https://litlfred.github.io/qou/v0/references/osipov2024-cubic",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
-  "dcterms:title": "Ratios of the light quark masses: Cubic curve vs ellipse",
+  "dcterms:title": "Ratios of the light quark masses: Cubic curve versus ellipse",
   "dcterms:creator": [
     "Osipov, A. A."
   ],
   "dcterms:issued": "2024",
+  "dcterms:isPartOf": "Physical Review D",
+  "bibo:volume": "110",
+  "bibo:issue": "1",
+  "bibo:pages": "014044",
+  "bibo:doi": "10.1103/PhysRevD.110.014044",
   "dcterms:identifier": "https://arxiv.org/abs/2404.13618"
 }

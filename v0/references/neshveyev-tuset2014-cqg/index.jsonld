@@ -20,5 +20,8 @@
     "Neshveyev, Sergey",
     "Tuset, Lars"
   ],
-  "dcterms:issued": "2014"
+  "dcterms:issued": "2013",
+  "dcterms:publisher": "Société Mathématique de France",
+  "bibo:volume": "20",
+  "bibo:isbn": "978-2-85629-777-3"
 }

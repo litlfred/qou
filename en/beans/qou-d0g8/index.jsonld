@@ -8,7 +8,7 @@
   "dcterms:identifier": "qou-d0g8",
   "dcterms:title": "QA audit & conceptual reason-bearing proof replacing brute-force 113,600-walk Cl(A4*) search (PR #21757) and L=4..24 trace census (PR #21766)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "open",
+  "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-30T13:20:00Z",
   "dcterms:modified": "2026-12-30T13:20:00Z",

@@ -24,5 +24,6 @@
   "dcterms:isPartOf": "Journal of Mathematical Sciences",
   "bibo:volume": "115",
   "bibo:issue": "1",
-  "bibo:pages": "2033-2036"
+  "bibo:pages": "2033-2036",
+  "bibo:doi": "10.1023/A:1022608131142"
 }

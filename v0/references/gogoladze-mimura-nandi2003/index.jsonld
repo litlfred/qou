@@ -23,6 +23,9 @@
   ],
   "dcterms:issued": "2003",
   "dcterms:isPartOf": "Physics Letters B",
+  "bibo:volume": "562",
+  "bibo:issue": "3-4",
+  "bibo:pages": "307-315",
   "bibo:doi": "10.1016/S0370-2693(03)00564-1",
   "dcterms:identifier": "https://doi.org/10.1016/S0370-2693(03)00564-1"
 }

@@ -24,5 +24,7 @@
   "dcterms:isPartOf": "Pure and Applied Mathematics Quarterly",
   "bibo:volume": "19",
   "bibo:issue": "5",
-  "bibo:pages": "2307-2334"
+  "bibo:pages": "2307-2334",
+  "bibo:doi": "10.4310/PAMQ.2023.v19.n5.a2",
+  "dcterms:identifier": "https://doi.org/10.4310/PAMQ.2023.v19.n5.a2"
 }

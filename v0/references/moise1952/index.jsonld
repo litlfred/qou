@@ -22,5 +22,7 @@
   "dcterms:issued": "1952",
   "dcterms:isPartOf": "Annals of Mathematics",
   "bibo:volume": "56",
-  "bibo:pages": "96-114"
+  "bibo:issue": "1",
+  "bibo:pages": "96-114",
+  "bibo:doi": "10.2307/1969769"
 }

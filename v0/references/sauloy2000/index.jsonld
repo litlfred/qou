@@ -23,5 +23,7 @@
   "dcterms:isPartOf": "Annales de l'Institut Fourier",
   "bibo:volume": "50",
   "bibo:issue": "4",
-  "bibo:pages": "1021-"
+  "bibo:pages": "1021-1071",
+  "bibo:doi": "10.5802/aif.1784",
+  "dcterms:identifier": "https://www.numdam.org/item/AIF_2000__50_4_1021_0/"
 }

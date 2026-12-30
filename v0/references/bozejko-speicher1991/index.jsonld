@@ -23,6 +23,7 @@
   "dcterms:issued": "1991",
   "dcterms:isPartOf": "Communications in Mathematical Physics",
   "bibo:volume": "137",
+  "bibo:issue": "3",
   "bibo:pages": "519-531",
   "bibo:doi": "10.1007/BF02100275"
 }

@@ -13,7 +13,7 @@
   "@id": "https://litlfred.github.io/qou/v0/references/banicavergnioux2009",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "Growth estimates for discrete quantum groups",
   "dcterms:creator": [
@@ -21,5 +21,10 @@
     "Vergnioux, Roland"
   ],
   "dcterms:issued": "2009",
+  "dcterms:isPartOf": "Infinite Dimensional Analysis, Quantum Probability and Related Topics",
+  "bibo:volume": "12",
+  "bibo:issue": "2",
+  "bibo:pages": "321-340",
+  "bibo:doi": "10.1142/S0219025709003677",
   "dcterms:identifier": "https://arxiv.org/abs/math/0611232"
 }

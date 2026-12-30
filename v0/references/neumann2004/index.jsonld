@@ -22,6 +22,7 @@
   "dcterms:issued": "2004",
   "dcterms:isPartOf": "Geometry & Topology",
   "bibo:volume": "8",
+  "bibo:issue": "1",
   "bibo:pages": "413-474",
   "bibo:doi": "10.2140/gt.2004.8.413",
   "dcterms:identifier": "https://arxiv.org/abs/math/0307092"

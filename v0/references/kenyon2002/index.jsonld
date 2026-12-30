@@ -22,6 +22,7 @@
   "dcterms:issued": "2002",
   "dcterms:isPartOf": "Inventiones Mathematicae",
   "bibo:volume": "150",
+  "bibo:issue": "2",
   "bibo:pages": "409-439",
   "bibo:doi": "10.1007/s00222-002-0249-4",
   "dcterms:identifier": "https://arxiv.org/abs/math-ph/0202018"

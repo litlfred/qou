@@ -416,6 +416,72 @@
       &quot;reviewed_sha&quot;: &quot;27d5b1cc8ff8adabb5571ed160d6f611d5656a64&quot;,
       &quot;evidence&quot;: &quot;Read full block in context (kind conjecture); no nonspeakable syntax construction present.&quot;
     }
+  ],
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a843a183e737&quot;,
+        &quot;ts&quot;: &quot;f9558784fe40&quot;,
+        &quot;lean&quot;: &quot;5987cd5b72c0&quot;,
+        &quot;lean_statement&quot;: &quot;a26a8f54ccb0&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer-h&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T19:43:03.642Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9628da335b435c7bdcc5ba3d3e227645a61524d9&quot;,
+      &quot;notes&quot;: &quot;Still a conjecture; the new &#39;What is proved, on the trace&#39; paragraph (md:11-18) is true and does not overclaim: the product formula is AtomTraceFactorisation.tr_atomWord, affinity of orders is AtomTracePoleOrder.v_tr_atomWord_canonical (canonical p..pn..n order, as in W(Z,N)); each nucleon word does contain exactly two letters sigma + a, a=-h/2, i.e. (sigma+sigma^-1)/2 (NucleonWordTraceClosedForm.protonWord/neutronWord), and the paragraph explicitly says the volume claim does not follow. Nits: &#39;logarithm wherever defined&#39; is affine only up to branch choice; &#39;split along one shared strand&#39; is loose (blocks sit on disjoint windows joined by one crossing sigma_{3k+2}; the HOMFLY multiplicativity is for that connected sum). Pre-existing: lean.ref is an axiom (JSJ_volume_additivity), as the ts records.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;28c4bb02edcf&quot;,
+        &quot;ts&quot;: &quot;f9558784fe40&quot;,
+        &quot;lean&quot;: &quot;5987cd5b72c0&quot;,
+        &quot;lean_statement&quot;: &quot;a26a8f54ccb0&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:thread-nuclear-pullbacks&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T19:44:00.314Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9628da335b435c7bdcc5ba3d3e227645a61524d9&quot;,
+      &quot;notes&quot;: &quot;Independent reviewer agent:independent-reviewer-h found no errors; its minor points (averaged shift a = -h/2 named in the statement, stale Lean scope comment, two loose JSJ phrases, Hoefsmit citation) are fixed in this state. Lean sorry-free, axioms propext/Classical.choice/Quot.sound.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3aa20c06d795&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer-a7a6e471&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-27T02:56:53.400Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;3c69c6d759e1d471e5455203c9e9c568d38f5617&quot;,
+      &quot;notes&quot;: &quot;Blind review of prop:branch-mean-volume-linearity against QOU.MassTheory.BranchMeanVolume.branch_mean_linkVol: statements equivalent for m &gt;= 1 (Lean multiplies both sides by card beta); shared branch set beta and arbitrary joining signs are explicit; proof steps match linkVol_atom (two_species + linkVol_join) and branch_mean_two_species; no sorry, no self-assuming hypothesis; hyperbolic identification correctly marked unused. Three nits (m &gt;= 1, connected-sum sentence marked as geometric gloss, joining averaged letters double branch count without changing the mean) were fixed in the .md before this entry was recorded.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ae63252b424c&quot;,
+        &quot;ts&quot;: &quot;786de4729ea4&quot;,
+        &quot;lean&quot;: &quot;ef0fd0ba25b4&quot;,
+        &quot;lean_statement&quot;: &quot;2a890ef60e77&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s6-cold-independent-review-2026-12-30&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;c942ae527a57a0b6578eb971eec39a9335621004&quot;,
+      &quot;evidence&quot;: &quot;Cold 3-round-trip review of prop:branch-mean-volume-linearity (.md, prf:branch-mean-volume-linearity, and QOU/MassTheory/BranchMeanVolume.lean): QOU.MassTheory.branch_mean_linkVol proves over ℝ (0 sorry) Fintype.card β • ∑ b, linkVol (atom p n (s b) b) = Fintype.card β ^ (Z + N) • (Z • ∑ c, linkVol (p c) + N • ∑ c, linkVol (n c)) for any finite branch type β and arbitrary crossing-sign assignment s, matching the two-step single-crossing additivity and uniform branch-counting proof 1-to-1 after dividing by m^(Z+N+1) for m = |β| ≥ 1.&quot;
+    }
   ]
 }</pre></dd>
 </dl>

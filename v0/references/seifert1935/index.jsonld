@@ -22,5 +22,8 @@
   "dcterms:issued": "1935",
   "dcterms:isPartOf": "Mathematische Annalen",
   "bibo:volume": "110",
-  "bibo:pages": "571-592"
+  "bibo:issue": "1",
+  "bibo:pages": "571-592",
+  "bibo:doi": "10.1007/BF01448044",
+  "dcterms:identifier": "https://doi.org/10.1007/BF01448044"
 }

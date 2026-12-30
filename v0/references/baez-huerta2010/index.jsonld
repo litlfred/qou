@@ -23,6 +23,7 @@
   "dcterms:issued": "2010",
   "dcterms:isPartOf": "Bulletin of the American Mathematical Society",
   "bibo:volume": "47",
+  "bibo:issue": "3",
   "bibo:pages": "483-552",
   "bibo:doi": "10.1090/S0273-0979-10-01294-2",
   "dcterms:identifier": "https://arxiv.org/abs/0904.1556"

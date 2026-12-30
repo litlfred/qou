@@ -24,6 +24,7 @@
   "dcterms:issued": "2002",
   "dcterms:isPartOf": "Communications in Mathematical Physics",
   "bibo:volume": "228",
+  "bibo:issue": "1",
   "bibo:pages": "177-199",
   "bibo:doi": "10.1007/s002200200636",
   "dcterms:identifier": "https://doi.org/10.1007/s002200200636"

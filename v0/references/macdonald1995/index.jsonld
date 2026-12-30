@@ -21,5 +21,6 @@
   ],
   "dcterms:issued": "1995",
   "dcterms:publisher": "Oxford University Press",
+  "bibo:isbn": "978-0-19-850450-4",
   "dcterms:identifier": "https://global.oup.com/academic/product/symmetric-functions-and-hall-polynomials-9780198504504"
 }

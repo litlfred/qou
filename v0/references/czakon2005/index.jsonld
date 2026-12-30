@@ -22,6 +22,7 @@
   "dcterms:issued": "2005",
   "dcterms:isPartOf": "Nuclear Physics B",
   "bibo:volume": "710",
+  "bibo:issue": "1-2",
   "bibo:pages": "485-498",
   "bibo:doi": "10.1016/j.nuclphysb.2005.01.012",
   "dcterms:identifier": "https://doi.org/10.1016/j.nuclphysb.2005.01.012"

@@ -23,5 +23,7 @@
     "Ostrik, Victor"
   ],
   "dcterms:issued": "2015",
-  "dcterms:publisher": "American Mathematical Society"
+  "dcterms:publisher": "American Mathematical Society",
+  "bibo:doi": "10.1090/surv/205",
+  "dcterms:identifier": "https://doi.org/10.1090/surv/205"
 }

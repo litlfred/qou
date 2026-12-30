@@ -442,6 +442,21 @@
       },
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;The statement asks for elements of Z[q^(1/2), q^(-1/2)], but m_e/(q(q-1)) and the binding scale m_e*8G, both used in the paper, are not of that form.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a30157a0786c&quot;,
+        &quot;ts&quot;: &quot;6e96c6ce0011&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch6&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;0ec393173f2815e9255785c954ae410d618c89cd&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 6): the Z[q^(1/2), q^(-1/2)] ring-membership issue belongs to parent conj:three-calibration-inputs (tracked by qou-ro86 with fresh proof-no-false-premise: fail), whereas prf:three-calibration-inputs-sketch (sketch: true) argues only for the choice of three empirical calibration proxies (m_e, m_p/m_e, m_pi) and makes no Z[q^(+-1/2)] membership deduction.&quot;
     }
   ],
   &quot;da-lean-narrative-divergence&quot;: [
@@ -887,6 +902,21 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;&#39;The modulus q_0 is pinned canonical by the dimensionless ratio m_mu/m_e&#39; - &#39;pinned canonical by&#39; is not grammatical; it is the documented sweep substitution of &#39;canonical&#39; for &#39;numerical(ly)&#39;. The same construction recurs in the sibling statement block (&#39;pinned canonical through its proxy m_mu/m_e&#39;).&quot;,
       &quot;notes&quot;: &quot;NOT FIXED (the word is semantically loaded in this corpus and I did not want to guess). Proposed: &#39;pinned numerically by the dimensionless ratio m_mu/m_e&#39;, and the matching repair in prop:three-calibration-inputs. STALE-FIGURE FLAG for the report: &#39;the proton ratio m_p/m_e (6 x 10^-11)&#39; quotes the superseded 0.06 ppb precision; the live figure is 0.017 ppb = 1.7e-11 (AGENTS.md re-pin note, corrected 2026-08-21). Also &#39;the m_mu/m_e ratio dimensionalises to Vol(4_1)&#39; - the ratio is dimensionless.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a30157a0786c&quot;,
+        &quot;ts&quot;: &quot;6e96c6ce0011&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch6&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;0ec393173f2815e9255785c954ae410d618c89cd&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 6): folio/meqou-standard-model/mass-theory/three-calibration-inputs-proof.md:10 still contains the ungrammatical sweep substitution &#39;The modulus q_0 is pinned canonical by the dimensionless ratio m_p/m_e&#39;.&quot;
     }
   ]
 }</pre></dd>

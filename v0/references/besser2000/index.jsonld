@@ -13,12 +13,17 @@
   "@id": "https://litlfred.github.io/qou/v0/references/besser2000",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "Finite and p-adic polylogarithms",
   "dcterms:creator": [
     "Besser, Amnon"
   ],
-  "dcterms:issued": "2000",
+  "dcterms:issued": "2002",
+  "dcterms:isPartOf": "Compositio Mathematica",
+  "bibo:volume": "130",
+  "bibo:issue": "2",
+  "bibo:pages": "215-223",
+  "bibo:doi": "10.1023/A:1013727116183",
   "dcterms:identifier": "https://arxiv.org/abs/math/0006051"
 }

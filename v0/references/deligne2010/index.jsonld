@@ -23,5 +23,6 @@
   "dcterms:isPartOf": "Publications Mathématiques de l'IHÉS",
   "bibo:volume": "112",
   "bibo:pages": "101-141",
-  "bibo:doi": "10.1007/s10240-010-0027-6"
+  "bibo:doi": "10.1007/s10240-010-0027-6",
+  "dcterms:identifier": "https://doi.org/10.1007/s10240-010-0027-6"
 }

@@ -23,5 +23,6 @@
   "dcterms:isPartOf": "Inventiones Mathematicae",
   "bibo:volume": "82",
   "bibo:issue": "3",
-  "bibo:pages": "527-541"
+  "bibo:pages": "527-541",
+  "bibo:doi": "10.1007/BF01388868"
 }

@@ -13,12 +13,16 @@
   "@id": "https://litlfred.github.io/qou/v0/references/letzter2001",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:Chapter"
   ],
   "dcterms:title": "Coideal subalgebras and quantum symmetric pairs",
   "dcterms:creator": [
     "Letzter, Gail"
   ],
-  "dcterms:issued": "2001",
+  "dcterms:issued": "2002",
+  "dcterms:publisher": "Cambridge University Press",
+  "dcterms:isPartOf": "New Directions in Hopf Algebras",
+  "bibo:volume": "43",
+  "bibo:pages": "117-165",
   "dcterms:identifier": "https://arxiv.org/abs/math/0103228"
 }

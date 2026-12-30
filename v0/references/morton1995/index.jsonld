@@ -23,5 +23,6 @@
   "dcterms:isPartOf": "Mathematical Proceedings of the Cambridge Philosophical Society",
   "bibo:volume": "117",
   "bibo:issue": "1",
-  "bibo:pages": "129-135"
+  "bibo:pages": "129-135",
+  "bibo:doi": "10.1017/S0305004100072959"
 }

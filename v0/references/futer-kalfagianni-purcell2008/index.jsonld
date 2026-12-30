@@ -26,5 +26,6 @@
   "bibo:volume": "78",
   "bibo:issue": "3",
   "bibo:pages": "429-464",
+  "bibo:doi": "10.4310/jdg/1207834551",
   "dcterms:identifier": "https://arxiv.org/abs/math/0612138"
 }

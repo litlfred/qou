@@ -107,6 +107,50 @@ With two-sided step <code class="language-math math-inline">h = q - q^{-1}</code
 </ul>
 <pre><code class="language-math math-display">  \chi_{(2,1)}(V_0^3;\, q) \;=\; -(1 + h^2)\bigl((1 + h^2)^2 - 3\bigr) \;=\; 2 - 3h^4 - h^6 .</code></pre>
 <p>Consequently <code class="language-math math-inline">\mathrm{confined}(\mathcal{B}_3, q)</code> holds for <code class="language-math math-inline">q > 1</code> if and only if <code class="language-math math-inline">(1 + h^2)^2 \le 3</code>, i.e. <code class="language-math math-inline">h^2 \le \sqrt{3} - 1</code> (<code class="language-math math-inline">1 &#x3C; q \le q_N = \tfrac{1}{2}(\sqrt{\sqrt{3} - 1} + \sqrt{\sqrt{3} + 3}) \approx 1.51546</code>), whereas a two-nucleon bonded pair in <code class="language-math math-inline">H_6(q)</code> deconfines earlier at <code class="language-math math-inline">q_D \approx 1.49375 &#x3C; q_N</code>. Different quantum regimes <code class="language-math math-inline">q</code> therefore admit distinct confined particle spectra: above <code class="language-math math-inline">q_D</code> composite nuclei dissociate into isolated nucleons, and above <code class="language-math math-inline">q_N</code> baryons themselves deconfine while the electron (<code class="language-math math-inline">\chi_{(2,1)} = 0</code>) persists at every <code class="language-math math-inline">q</code> (the muon and tau words have <code class="language-math math-inline">\chi_{(2,1)} &#x3C; 0</code> for <code class="language-math math-inline">q > 1</code>).</p>
+<p><strong>Koszul-determinant equivalence and consolidated four-level confinement ladder.</strong>
+Over any strictly ordered commutative ring with <code class="language-math math-inline">qp = 1</code>, <code class="language-math math-inline">[2]_q = q + p</code>, photon-twisted Koszul determinant <code class="language-math math-inline">\det_{(2,1)}(I - V_\gamma) = [3]_q = q^2 + 1 + p^2 = 3 + h^2</code>, and self-dual <code class="language-math math-inline">W \otimes W^*</code> Koszul shift-Laplacian <code class="language-math math-inline">K_{W,W^*} = [2]_q - 2</code> (satisfying <code class="language-math math-inline">h^2 = K_{W,W^*}([2]_q + 2)</code> and <code class="language-math math-inline">1 + h^2 = [3]_q - 2 > 0</code>), the baryon character factors identically as</p>
+<pre><code class="language-math math-display">  \chi_{(2,1)}(V_0^3;\, q) \;=\; ([3]_q - 2)\Bigl(3 - ([3]_q - 2)^2\Bigr) \;\ge\; 0
+  \;\Longleftrightarrow\;
+  ([3]_q - 2)^2 \;\le\; 3
+  \;\Longleftrightarrow\;
+  \det_{(2,1)}(I - V_\gamma) = [3]_q \;\le\; 2 + \sqrt{3} ,</code></pre>
+<p>which holds strictly throughout the algebraic interior window <code class="language-math math-inline">1 &#x3C; q \le \tfrac{5}{4}</code> containing <code class="language-math math-inline">q_0</code>. Meanwhile leptons sit on <code class="language-math math-inline">\chi_{(2,1)}(\Delta_3) = 0</code> with strictly positive chiral Koszul factor <code class="language-math math-inline">(1 - p)^2 > 0</code> for all <code class="language-math math-inline">q > 1</code>, and a single Borromean step has <code class="language-math math-inline">\chi_{(2,1)}(V_0) = -([3]_q - 2) &#x3C; 0</code> (an always-unconfined odd-degree Koszul cocycle). All four confinement levels (<code class="language-math math-inline">\ell = 0, 1, 2, 3</code>) instantiate the same pair <code class="language-math math-inline">(K_{W,W^*}, [3]_q)</code> and the same coupled Koszul augmentation sequence <code class="language-math math-inline">0 \to \ker(\varepsilon) \to \mathcal{B}_{\mathrm{bulk}} \to \mathcal{Z}_{\mathrm{core}} \to 0</code>:</p>
+<table>
+<thead>
+<tr>
+<th align="center">Level <code class="language-math math-inline">\ell</code></th>
+<th align="left">Physical objects</th>
+<th align="left">Gröbner–Shirshov / Anick regime</th>
+<th align="left">Coupled Koszul &#x26; <code class="language-math math-inline">(K_{W,W^*}, [3]_q)</code> instantiation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center"><code class="language-math math-inline">0</code></td>
+<td align="left">Quarks, gluons, single step <code class="language-math math-inline">V_0</code></td>
+<td align="left">Unconfined (<code class="language-math math-inline">\chi_{(2,1)}(V_0) = -([3]_q - 2) &#x3C; 0</code>)</td>
+<td align="left">Odd-degree Koszul cocycle; colour rank <code class="language-math math-inline">r_W \in \{0, 3\}</code></td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">1</code></td>
+<td align="left">Leptons (<code class="language-math math-inline">V</code>), mesons (<code class="language-math math-inline">W \otimes W^*</code>), baryons (<code class="language-math math-inline">\mathcal{B}_3 = V_0^3</code>)</td>
+<td align="left">Leptons/mesons: quadratic Koszul; baryons: cubic braid (off-diagonal Anick chains)</td>
+<td align="left">Lepton <code class="language-math math-inline">(1 - p)^2</code>; meson <code class="language-math math-inline">[3]_q(m_\rho^2 - m_\pi^2) = [2]_q m_p^2</code>; baryon <code class="language-math math-inline">\ker(\varepsilon_0)</code> subtraction <code class="language-math math-inline">-12</code> and <code class="language-math math-inline">[3]_q \le 2 + \sqrt{3}</code>; Higgs lift <code class="language-math math-inline">[3]_q^2 - 9 = K_{W,W^*}([2]_q + 2)([3]_q + 3)</code></td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">2</code></td>
+<td align="left">Nuclei (<code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code>, <code class="language-math math-inline">K_4</code> clusters) and atoms</td>
+<td align="left">Cubic braid locks overlap <code class="language-math math-inline">\cos^2\theta = 1/[2]_q^2 = s_4^2</code></td>
+<td align="left">Tetrahedral hinge share <code class="language-math math-inline">s_4 = 1/[2]_q</code> and Gamow–Teller / <code class="language-math math-inline">1u</code> quenching <code class="language-math math-inline">Q_1 = 1 - s_4^2 = [3]_q/[2]_q^2</code>; high-<code class="language-math math-inline">q</code> dissociation threshold <code class="language-math math-inline">q_D &#x3C; q_N</code></td>
+</tr>
+<tr>
+<td align="center"><code class="language-math math-inline">3</code></td>
+<td align="left">Molecules (main-group hydrides, <code class="language-math math-inline">\mathrm{H_2O}</code> networks)</td>
+<td align="left">Core–valence Pauli quotient</td>
+<td align="left"><code class="language-math math-inline">0 \to \ker(\varepsilon_{\mathrm{core}}) \to \Lambda_q(V_{\mathrm{core}} \oplus V_{\mathrm{val}}) \to \Lambda_q(V_{\mathrm{core}}) \to 0</code> with Kutzelnigg stiffness <code class="language-math math-inline">\kappa_p(n) = (n - 2)[3]_q</code> and <code class="language-math math-inline">K_4</code> cooperativity <code class="language-math math-inline">1 + K_{W,W^*} = [2]_q - 1</code></td>
+</tr>
+</tbody>
+</table>
 <p><strong>Canonical representative.</strong>
 <em>Among all closed-braid words in <code class="language-math math-inline">[K]_M</code>, one chooses the one with the shortlex-minimal Gröbner--Shirshov normal form as the canonical representative <code class="language-math math-inline">\mathrm{GS}(P)</code>. One computes the witness data <code class="language-math math-inline">k_{\max}(P, q)</code> on this representative. Two particles are equal if and only if their names are equal, which occurs if and only if <code class="language-math math-inline">\mathrm{GS}(P_1) = \mathrm{GS}(P_2)</code>.</em></p>
 </div>

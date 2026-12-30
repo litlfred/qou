@@ -21,5 +21,6 @@
   ],
   "dcterms:issued": "1995",
   "dcterms:publisher": "Cambridge University Press",
-  "bibo:isbn": "978-0-521-46032-7"
+  "bibo:doi": "10.1017/CBO9780511613104",
+  "bibo:isbn": "978-0-521-46032-3"
 }

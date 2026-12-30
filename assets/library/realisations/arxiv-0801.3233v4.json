@@ -50,12 +50,12 @@
     {
      "path": "folio/meqou-foundations/lifting-and-descent",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/bf67ad72bccb1c4e8eb2c2119cd58b22fbc720b6/folio/meqou-foundations/lifting-and-descent"
+     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-foundations/lifting-and-descent"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/bf67ad72bccb1c4e8eb2c2119cd58b22fbc720b6/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
+     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
     }
    ]
   }
@@ -66,8 +66,8 @@
   "authors": [
    "Amnon Yekutieli"
   ],
-  "issued": "2008",
-  "container": "arXiv preprint",
+  "issued": "2012",
+  "container": "Noncommutative Geometry and Physics: Renormalization, Motives, Index Theory",
   "url": "https://arxiv.org/abs/0801.3233"
  }
 }

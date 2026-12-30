@@ -24,5 +24,6 @@
   "bibo:volume": "150",
   "bibo:issue": "2",
   "bibo:pages": "151-201",
+  "bibo:doi": "10.1006/aima.1999.1860",
   "dcterms:identifier": "https://arxiv.org/abs/math/9812040"
 }

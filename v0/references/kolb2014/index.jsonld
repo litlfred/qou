@@ -22,5 +22,7 @@
   "dcterms:issued": "2014",
   "dcterms:isPartOf": "Advances in Mathematics",
   "bibo:volume": "267",
+  "bibo:pages": "395-469",
+  "bibo:doi": "10.1016/j.aim.2014.08.010",
   "dcterms:identifier": "https://arxiv.org/abs/1207.6036"
 }

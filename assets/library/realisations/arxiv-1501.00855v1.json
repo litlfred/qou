@@ -30,7 +30,7 @@
     {
      "path": "folio/meqou-geometry-and-mass/q-geometry",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/bf67ad72bccb1c4e8eb2c2119cd58b22fbc720b6/folio/meqou-geometry-and-mass/q-geometry"
+     "href": "https://github.com/litlfred/qou/tree/c5f1fca4767309a69b3b09b8ce2a15f6f0e1407d/folio/meqou-geometry-and-mass/q-geometry"
     }
    ]
   }
@@ -43,6 +43,7 @@
    "Etera R. Livine"
   ],
   "issued": "2015",
-  "url": "https://arxiv.org/abs/1501.00855"
+  "container": "Classical and Quantum Gravity",
+  "url": "https://doi.org/10.1088/0264-9381/32/13/135003"
  }
 }

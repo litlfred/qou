@@ -24,7 +24,8 @@
   "dcterms:issued": "2019",
   "dcterms:isPartOf": "Physical Review D",
   "bibo:volume": "100",
+  "bibo:issue": "11",
   "bibo:pages": "115005",
   "bibo:doi": "10.1103/PhysRevD.100.115005",
-  "dcterms:identifier": "https://arxiv.org/abs/1903.12588"
+  "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.100.115005"
 }

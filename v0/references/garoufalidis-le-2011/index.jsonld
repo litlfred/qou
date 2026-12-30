@@ -23,6 +23,8 @@
   "dcterms:issued": "2011",
   "dcterms:isPartOf": "Geometry & Topology",
   "bibo:volume": "15",
+  "bibo:issue": "4",
   "bibo:pages": "2135-2180",
-  "dcterms:identifier": "https://arxiv.org/abs/math/0508100"
+  "bibo:doi": "10.2140/gt.2011.15.2135",
+  "dcterms:identifier": "https://doi.org/10.2140/gt.2011.15.2135"
 }

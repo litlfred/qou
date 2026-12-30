@@ -23,7 +23,8 @@
   "dcterms:issued": "2006",
   "dcterms:isPartOf": "Algebras and Representation Theory",
   "bibo:volume": "9",
+  "bibo:issue": "1",
   "bibo:pages": "67-97",
   "bibo:doi": "10.1007/s10468-005-9002-1",
-  "dcterms:identifier": "https://arxiv.org/abs/math/0310070"
+  "dcterms:identifier": "https://doi.org/10.1007/s10468-005-9002-1"
 }

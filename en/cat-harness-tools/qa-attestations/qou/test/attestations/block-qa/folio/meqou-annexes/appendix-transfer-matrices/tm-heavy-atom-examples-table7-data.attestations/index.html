@@ -389,6 +389,21 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;&#39;Exact computation cost ... with no approximation or truncation&#39; plus a &#39;Wall-clock time (modern hardware) | &lt; 1 ms&#39; row. The same table states a max polynomial degree of 44,099 over 21,945 matrix multiplications; schoolbook or FFT polynomial arithmetic at that size is ~1e10 coefficient operations, so &lt;1 ms is unreachable unless the product is evaluated numerically at q0, which the degree row contradicts.&quot;,
       &quot;notes&quot;: &quot;PROPOSED (structural, math-adjacent - not applied): either drop the wall-clock row or state which arithmetic it times (numeric evaluation at q0 vs symbolic polynomial).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;aebfdd1f5dc6&quot;,
+        &quot;ts&quot;: &quot;77e897d7b9e7&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch7&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;61f7e1d00f31b0f83784a4703f6efac202f8e6b3&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 7): folio/meqou-annexes/appendix-transfer-matrices/tm-heavy-atom-examples-table7-data.md:1-9 still pairs &#39;with no approximation or truncation&#39; and max polynomial degree &lt;= 44,099 across 21,945 matrix multiplications with &#39;Wall-clock time (modern hardware) | &lt; 1 ms&#39; without distinguishing numeric q_0 evaluation from symbolic polynomial arithmetic.&quot;
     }
   ],
   &quot;trap-nonspeakable&quot;: [

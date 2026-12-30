@@ -23,7 +23,8 @@
   "dcterms:issued": "2001",
   "dcterms:isPartOf": "Communications in Mathematical Physics",
   "bibo:volume": "224",
+  "bibo:issue": "3",
   "bibo:pages": "613-655",
   "bibo:doi": "10.1007/PL00005590",
-  "dcterms:identifier": "https://arxiv.org/abs/math/0007097"
+  "dcterms:identifier": "https://doi.org/10.1007/PL00005590"
 }

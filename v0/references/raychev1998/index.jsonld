@@ -27,5 +27,6 @@
   "bibo:volume": "24",
   "bibo:issue": "10",
   "bibo:pages": "1931-1943",
+  "bibo:doi": "10.1088/0954-3899/24/10/009",
   "dcterms:identifier": "https://arxiv.org/abs/nucl-th/9709034"
 }

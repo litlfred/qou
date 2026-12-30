@@ -15,10 +15,11 @@
     "fabio:Work",
     "bibo:Article"
   ],
-  "dcterms:title": "VOLUME CONJECTURE AND QUANTUM HYPERBOLIC INVARIANTS: THE FIGURE EIGHT KNOT COMPLEMENT",
+  "dcterms:title": "Volume conjecture and quantum hyperbolic invariants: the figure eight knot complement",
   "dcterms:creator": [
-    "BASEILHAC, STÉPHANE",
-    "ARIBI, FATHI BEN"
+    "Baseilhac, Stéphane",
+    "Ben Aribi, Fathi"
   ],
+  "dcterms:issued": "2026-04",
   "dcterms:identifier": "https://arxiv.org/abs/2604.16077"
 }

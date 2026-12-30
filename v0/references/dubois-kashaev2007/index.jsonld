@@ -23,6 +23,7 @@
   "dcterms:issued": "2007",
   "dcterms:isPartOf": "Mathematische Annalen",
   "bibo:volume": "339",
+  "bibo:issue": "4",
   "bibo:pages": "757-782",
   "bibo:doi": "10.1007/s00208-007-0109-z",
   "dcterms:identifier": "https://arxiv.org/abs/math/0510607"

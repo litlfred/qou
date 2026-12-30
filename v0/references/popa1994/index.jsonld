@@ -22,5 +22,7 @@
   "dcterms:issued": "1994",
   "dcterms:isPartOf": "Acta Mathematica",
   "bibo:volume": "172",
-  "bibo:pages": "163-255"
+  "bibo:issue": "2",
+  "bibo:pages": "163-255",
+  "bibo:doi": "10.1007/BF02392646"
 }

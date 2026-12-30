@@ -13,13 +13,17 @@
   "@id": "https://litlfred.github.io/qou/v0/references/toledano-laredo2000",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "A Kohno-Drinfeld theorem for quantum Weyl groups",
   "dcterms:creator": [
     "Toledano Laredo, Valerio"
   ],
-  "dcterms:issued": "2000",
-  "dcterms:isPartOf": "arXiv",
+  "dcterms:issued": "2002",
+  "dcterms:isPartOf": "Duke Mathematical Journal",
+  "bibo:volume": "112",
+  "bibo:issue": "3",
+  "bibo:pages": "421-451",
+  "bibo:doi": "10.1215/S0012-9074-02-11232-0",
   "dcterms:identifier": "https://arxiv.org/abs/math/0009181"
 }

@@ -13,13 +13,19 @@
   "@id": "https://litlfred.github.io/qou/v0/references/hodgson2012",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:Chapter"
   ],
   "dcterms:title": "On the number of hyperbolic 3-manifolds of a given volume",
   "dcterms:creator": [
     "Hodgson, Craig",
     "Masai, Hidetoshi"
   ],
-  "dcterms:issued": "2012",
+  "dcterms:issued": "2013",
+  "dcterms:publisher": "American Mathematical Society",
+  "dcterms:isPartOf": "Geometry and Topology Down Under",
+  "bibo:volume": "597",
+  "bibo:pages": "295-320",
+  "bibo:doi": "10.1090/conm/597/11767",
+  "bibo:isbn": "978-0-8218-8480-5",
   "dcterms:identifier": "https://arxiv.org/abs/1203.6551"
 }

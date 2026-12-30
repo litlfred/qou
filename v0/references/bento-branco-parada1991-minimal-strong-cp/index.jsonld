@@ -24,5 +24,7 @@
   "dcterms:issued": "1991",
   "dcterms:isPartOf": "Physics Letters B",
   "bibo:volume": "267",
-  "bibo:pages": "95-99"
+  "bibo:issue": "1",
+  "bibo:pages": "95-99",
+  "bibo:doi": "10.1016/0370-2693(91)90530-4"
 }

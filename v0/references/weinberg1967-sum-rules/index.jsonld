@@ -22,7 +22,8 @@
   "dcterms:issued": "1967",
   "dcterms:isPartOf": "Physical Review Letters",
   "bibo:volume": "18",
-  "bibo:pages": "507",
+  "bibo:issue": "13",
+  "bibo:pages": "507-509",
   "bibo:doi": "10.1103/PhysRevLett.18.507",
   "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.18.507"
 }

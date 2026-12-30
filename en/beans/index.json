@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1606,
+      "count": 1618,
       "unit": "open beans"
     }
   },
@@ -8820,14 +8820,14 @@
     {
       "id": "qou-066y",
       "title": "Bundle Item 1 and restore 20*q <= 23 domain on Item 3 in prop:proton-identity-second-mass-functional",
-      "status": "in-progress",
+      "status": "completed",
       "type": "bug",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T02:05:00Z",
-      "updatedAt": "2026-12-30T11:35:00Z",
+      "updatedAt": "2026-12-30T17:35:00Z",
       "preview": "## Defect & Evidence (surfaced during S6 Wave-4 cold `proof-narrative-lean-equiv` screen, `origin/main @ 6e5cfaac6633`)\n\n- **Content block:** `folio/quantum-observable-universe/mass-archimedean-realisation/proton-identity-second-mass-functional.{ts,md}` (`prop:proton-identity-second-mass-functional`).\n- **Paper statement (`.md:3-5`):** States three numbered items:\n  1. $P$ is not a ruled-tower res",
       "file": "beans/defs/qou-066y--bundle-item-1-and-restore-20q-23-domain-on-item-3.md",
       "page": "qou-066y/"
@@ -13511,14 +13511,14 @@
     {
       "id": "qou-1u28",
       "title": "Bundle Items 1-3 of prop:muon-lepton-relation-pre-archimedean in MuonBlochRelation.lean",
-      "status": "in-progress",
+      "status": "completed",
       "type": "bug",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T02:05:00Z",
-      "updatedAt": "2026-12-30T11:35:00Z",
+      "updatedAt": "2026-12-30T17:35:00Z",
       "preview": "## Defect & Evidence (surfaced during S6 Wave-4 cold `proof-narrative-lean-equiv` screen, `origin/main @ 6e5cfaac6633`)\n\n- **Content block:** `folio/quantum-observable-universe/particles-defined/muon-lepton-relation-pre-archimedean.{ts,md}` (`prop:muon-lepton-relation-pre-archimedean`).\n- **Paper statement (`.md:7-9`):** Asserts three numbered items over a commutative ring:\n  1. *Readout* (MuonBlo",
       "file": "beans/defs/qou-1u28--bundle-items-1-3-of-propmuon-lepton-relation-pre-a.md",
       "page": "qou-1u28/"
@@ -14683,14 +14683,14 @@
     {
       "id": "qou-2b8w",
       "title": "Resolve MathlibExt/SL2ClebschGordan.lean vs Sl2ClebschGordan.lean git-index case collision (macOS APFS / Windows + prop:sym2-adjoint-traceless-spin-two)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "bug",
       "priority": "high",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T01:02:06Z",
-      "updatedAt": "2026-12-30T03:32:00Z",
+      "updatedAt": "2026-12-30T17:35:00Z",
       "preview": "## Defect & Evidence (`origin/main @ 5927ad3d795`)\n\nTwo distinct Lean modules differing only in letter case are tracked simultaneously in the git index under `folio/quantum-observable-universe/lean/MathlibExt/`:\n\n1. `100644 blob 0583e2b07c867230769cea7117e65bc0fd8aad76` — `folio/quantum-observable-universe/lean/MathlibExt/SL2ClebschGordan.lean` (`270` lines, `namespace SL2`): proves group-level `S",
       "file": "beans/defs/qou-2b8w--resolve-mathlibextsl2clebschgordanlean-vs-sl2clebs.md",
       "page": "qou-2b8w/"
@@ -18732,14 +18732,14 @@
     {
       "id": "qou-3zu1",
       "title": "Bundle all 5 claims of prop:q-laplacian-diagonal-by-degree in QuantumPlaneCovariant",
-      "status": "in-progress",
+      "status": "completed",
       "type": "bug",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T02:05:00Z",
-      "updatedAt": "2026-12-30T11:35:00Z",
+      "updatedAt": "2026-12-30T17:35:00Z",
       "preview": "## Defect & Evidence (surfaced during S6 Wave-4 cold `proof-narrative-lean-equiv` screen, `origin/main @ 6e5cfaac6633`)\n\n- **Content block:** `folio/quantum-observable-universe/dynamics-of-the-vacuum/q-laplacian-diagonal-by-degree.{ts,md}` (`prop:q-laplacian-diagonal-by-degree`).\n- **Paper statement (`.md:1-5`):** Asserts five distinct mathematical claims:\n  1. Monomial action formula for $\\Delta_",
       "file": "beans/defs/qou-3zu1--bundle-all-5-claims-of-propq-laplacian-diagonal-by.md",
       "page": "qou-3zu1/"
@@ -33522,14 +33522,14 @@
     {
       "id": "qou-96s3",
       "title": "Bundle omitted already-proved conjuncts in 5 proved propositions (reeb-operations-per-planck, mirror-self-pairing, type-b-folding-half-twist, discrete-energy-circulation, full-twist-block-support)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T01:22:00Z",
-      "updatedAt": "2026-12-30T11:35:00Z",
+      "updatedAt": "2026-12-30T17:35:00Z",
       "preview": "## Defects & Evidence (surfaced during S6 Wave-3 cold `proof-narrative-lean-equiv` review, `origin/main @ 6e5cfaac6633`)\n\nFive `proved here` propositions point `lean.ref` at a theorem covering only part of the `.md` statement while the remaining conjuncts are already proved in sibling Lean declarations (`0` `.md` narrowing needed — pure Lean package-theorem bundling + `lean.ref` update):\n\n| Block ",
       "file": "beans/defs/qou-96s3--bundle-omitted-already-proved-conjuncts-in-5-prove.md",
       "page": "qou-96s3/"
@@ -39568,7 +39568,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T01:49:00Z",
-      "updatedAt": "2026-12-30T04:38:00Z",
+      "updatedAt": "2026-12-30T17:35:00Z",
       "preview": "Mechanical cleanups measured read-only on `origin/main` @ `6e5cfaac6633` (`2026-12-30`, Wave-6 `qou-au9r` + `qsb4` audit), deferred from editing `folio/` and `test/attestations/` until PR `#21664` (5-volume paper split) lands:\n\n1. **Generated non-OA bibliography table drift (`scripts/audit-open-access-bibliography.py --check` currently exits `1`):**\n   - `folio/quantum-observable-universe/authors-",
       "file": "beans/defs/qou-au2d--post-21664-oa-bibliography-table-sync-and-stale-da-sidecar-hygiene.md",
       "page": "qou-au2d/"
@@ -39619,6 +39619,23 @@
       "page": "qou-au4c/"
     },
     {
+      "id": "qou-au4d",
+      "title": "Cold citation-support audit Sample 36 ([4143:4263]) findings: 120/120 sampled occurrences supported; Batch-15 CSL-JSON enrichments shipped in PR #21990",
+      "status": "todo",
+      "type": "bug",
+      "priority": "low",
+      "parent": "qou-tcvs",
+      "blocking": [
+        "qou-au9r"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-30T19:54:00Z",
+      "updatedAt": "2026-12-30T19:54:00Z",
+      "preview": "## Summary\n\nCold primary-source round-trip citation audit **Sample 36 (`[4143:4263]` of `4,709` live external `\\cite` occurrences on `origin/main @ 4ec73ad17ac0`, SHA-256 slice `dfe3b814ce6e58ca .. e65f52e14d5594bb`, continuing seamlessly right after Wave-26 anchor `[4142] = dfceeb15326e1919`; Sample 37 continues at `[4263:4383]`)**:\n\n- **Slice composition:** `120` occurrences (`114` QOU across `f",
+      "file": "beans/defs/qou-au4d--cold-citation-audit-sample36-findings.md",
+      "page": "qou-au4d/"
+    },
+    {
       "id": "qou-au5c",
       "title": "Citation round-trip Sample 5 ([420:540]): fix CR rank-2/rank-4 Levi & 5D contact Yang-Mills attributions, Nijmegen np scattering-length source, and 3 reference metadata records",
       "status": "todo",
@@ -39632,6 +39649,23 @@
       "preview": "Cold round-trip citation verification Sample 5 (`[420:540]` of `4,709` external `\\cite` occurrences across QOU and Speculations in deterministic `sha256` order, audited under `qou-au9r` Item 1 on `origin/main` @ `6e5cfaac6633ef78351df2c6806714e3587112ec`; zero `folio/` prose edits while PR `#21664` is open) verified **`116 / 120` (`96.7%`)** occurrences as supported and uncovered **4** citation-su",
       "file": "beans/defs/qou-au5c--citation-roundtrip-sample5-cr-levi-5d-ym-and-np-scattering-defects.md",
       "page": "qou-au5c/"
+    },
+    {
+      "id": "qou-au5d",
+      "title": "Cold citation-support audit Sample 37 ([4263:4383]) findings: 120/120 sampled occurrences supported; wenzl1990 wrong-paper DOI repaired in PR #21990",
+      "status": "todo",
+      "type": "bug",
+      "priority": "low",
+      "parent": "qou-tcvs",
+      "blocking": [
+        "qou-au9r"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-30T19:54:00Z",
+      "updatedAt": "2026-12-30T19:54:00Z",
+      "preview": "## Summary\n\nCold primary-source round-trip citation audit **Sample 37 (`[4263:4383]` of `4,709` live external `\\cite` occurrences on `origin/main @ 4ec73ad17ac0`, SHA-256 slice `e66088efb25050f0 .. ed8275bec3cc5910`, continuing seamlessly from `[4262] = e65f52e14d5594bb`; Wave 28 / Sample 38 continues right after `[4382] = ed8275bec3cc5910`, with only `326` occurrences `[4383:4709]` remaining to `",
+      "file": "beans/defs/qou-au5d--cold-citation-audit-sample37-findings.md",
+      "page": "qou-au5d/"
     },
     {
       "id": "qou-au5j",
@@ -39664,6 +39698,23 @@
       "page": "qou-au6c/"
     },
     {
+      "id": "qou-au6d",
+      "title": "Cold citation-support audit Sample 38 ([4383:4503]) findings: 120/120 supported; nicolaescu2005 wrong-paper DOI & squier1987 dead-404 DOI repaired in PR #22027",
+      "status": "todo",
+      "type": "bug",
+      "priority": "low",
+      "parent": "qou-tcvs",
+      "blocking": [
+        "qou-au9r"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-30T20:14:00Z",
+      "updatedAt": "2026-12-30T20:14:00Z",
+      "preview": "## Summary\n\nCold primary-source round-trip citation audit **Sample 38 (`[4383:4503]` of `4,709` live external `\\cite` occurrences on `origin/main @ 5184043d46fb`, SHA-256 slice `ed911503d0ee5c9f .. f373d378d5158955`, continuing seamlessly right after Wave-27 anchor `[4382] = ed8275bec3cc5910`; Sample 39 continues at `[4503:4623]`)**:\n\n- **Slice composition:** `120` occurrences (`111` QOU across `f",
+      "file": "beans/defs/qou-au6d--cold-citation-audit-sample38-findings.md",
+      "page": "qou-au6d/"
+    },
+    {
       "id": "qou-au7c",
       "title": "Citation round-trip Sample 7 ([660:780]): fix atomic-mass-gb-nf muon-pin overclaim, 4_1 simple-vs-double-pole prose, duplicate garoufalidis2013 key, Roberts TF constant cite, and 5 ref cleanups",
       "status": "todo",
@@ -39679,6 +39730,23 @@
       "page": "qou-au7c/"
     },
     {
+      "id": "qou-au7d",
+      "title": "Cold citation-support audit Sample 39 ([4503:4623]) findings: 120/120 supported; enciso2017 extracted from references.ts + nekrasov2002/negadi1992 enriched in PR #22027",
+      "status": "todo",
+      "type": "bug",
+      "priority": "low",
+      "parent": "qou-tcvs",
+      "blocking": [
+        "qou-au9r"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-30T20:14:00Z",
+      "updatedAt": "2026-12-30T20:14:00Z",
+      "preview": "## Summary\n\nCold primary-source round-trip citation audit **Sample 39 (`[4503:4623]` of `4,709` live external `\\cite` occurrences on `origin/main @ 5184043d46fb`, SHA-256 slice `f377a93260188e01 .. fb026e9c49d4f3b9`, continuing seamlessly right after `[4502] = f373d378d5158955`; Sample 40 concludes the entire monograph at `[4623:4709]`)**:\n\n- **Slice composition:** `120` occurrences (`114` QOU acr",
+      "file": "beans/defs/qou-au7d--cold-citation-audit-sample39-findings.md",
+      "page": "qou-au7d/"
+    },
+    {
       "id": "qou-au8c",
       "title": "Citation round-trip Sample 8 ([780:900]): fix water-vaporization CODATA misattribution, instanton dim(H)=4 hypothesis, recomputed-low-isotope CAL-2 mp wording, and 2 missing inline cites",
       "status": "todo",
@@ -39692,6 +39760,23 @@
       "preview": "Cold round-trip citation verification Sample 8 (`[780:900]` of `4,706` external `\\cite` occurrences across `folio/meqou-*` and `folio/speculative-open-problems/` on `origin/main` @ `1416b836a58edb38e00fac849ad1028ba4913e71`, audited under `qou-au9r` Item 1 with canonical `folio/meqou-<vol>/<rest> -> folio/quantum-observable-universe/<rest>` hash-key normalization preserving continuity with Samples",
       "file": "beans/defs/qou-au8c--citation-roundtrip-sample8-water-lvap-codata-instanton-dim-and-calibration-defects.md",
       "page": "qou-au8c/"
+    },
+    {
+      "id": "qou-au8d",
+      "title": "Cold citation-support audit Sample 40 ([4623:4709], 100.00% completion!) findings: 86/86 supported; gromov1982 wrong-paper DOI & ebin-marsden1970 extraction repaired in PR #22027",
+      "status": "todo",
+      "type": "bug",
+      "priority": "low",
+      "parent": "qou-tcvs",
+      "blocking": [
+        "qou-au9r"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-30T20:14:00Z",
+      "updatedAt": "2026-12-30T20:14:00Z",
+      "preview": "## Summary\n\nCold primary-source round-trip citation audit **Sample 40 (`[4623:4709]` of `4,709` live external `\\cite` occurrences on `origin/main @ 5184043d46fb`, SHA-256 slice `fb0f21f28e523579 .. ffee9bf40b8c947e`, continuing seamlessly right after `[4622] = fb026e9c49d4f3b9` to reach `4,709 / 4,709 = 100.00%` cold primary-source audit completion across the entire 5-volume QOU monograph and Spec",
+      "file": "beans/defs/qou-au8d--cold-citation-audit-sample40-100pct-completion.md",
+      "page": "qou-au8d/"
     },
     {
       "id": "qou-au9c",
@@ -39719,6 +39804,11 @@
         "qou-mvm4"
       ],
       "blockedBy": [
+        "qou-au4d",
+        "qou-au5d",
+        "qou-au6d",
+        "qou-au7d",
+        "qou-au8d",
         "qou-auac",
         "qou-aubc",
         "qou-aucc",
@@ -39728,10 +39818,26 @@
         "qou-augc",
         "qou-auhc",
         "qou-auic",
-        "qou-aujc"
+        "qou-aujc",
+        "qou-aukc",
+        "qou-aulc",
+        "qou-aumc",
+        "qou-aunc",
+        "qou-auoc",
+        "qou-aupc",
+        "qou-auqc",
+        "qou-aurc",
+        "qou-ausc",
+        "qou-autc",
+        "qou-auuc",
+        "qou-auvc",
+        "qou-auwc",
+        "qou-auxc",
+        "qou-auyc",
+        "qou-auzc"
       ],
       "createdAt": "2026-12-28T04:30:00Z",
-      "updatedAt": "2026-12-30T12:13:00Z",
+      "updatedAt": "2026-12-30T19:19:00Z",
       "preview": "Owner, verbatim (2026-12-28T04:24:46Z): \"after lean refactor completes, then the QOU and\nspectulations papers need audits to make sure citations are right and that in the begining of each\nrelevenat section the reader is referred to the requiste chapters.\"\n\nStart only after the refactor trio has merged (core #1028, then sci #386, then qou #21091).\n\nDone when:\n- every citation in the QOU and Specula",
       "file": "beans/defs/qou-au9r--audit-qou-and-speculations-papers-citations-and-chapter-pointers-after-lean-refactor.md",
       "page": "qou-au9r/"
@@ -39952,6 +40058,108 @@
       "page": "qou-aujc/"
     },
     {
+      "id": "qou-aukc",
+      "title": "Citation-support audit Sample 20 ([2220:2340]) findings: dimofte-gukov2010 §3.2->§3.3.1 locator, intro-particles-as-knots 'Joel Avrin'->Jack S. Avrin, universal-braid-branching retired muon pin, and adjacent Kang-Lee-Lee-Oh coauthor names",
+      "status": "todo",
+      "type": "bug",
+      "priority": "normal",
+      "parent": "qou-tcvs",
+      "blocking": [
+        "qou-au9r"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-30T17:27:00Z",
+      "updatedAt": "2026-12-30T17:27:00Z",
+      "preview": "## Context\n\nCold round-trip primary-source audit of `qou-au9r` **Sample 20 (`[2220:2340]`)** across `folio/meqou-*/` and `folio/speculative-open-problems/` in the canonical deterministic SHA-256 order (`4,706` external `\\cite` occurrences total on `origin/main @ 50ff25cfb8c8`, bit-for-bit identical external `\\cite` stream to `cb9556410d7b`; verified continuity `[2219] = 78871f6386de47b5`, `[2220] ",
+      "file": "beans/defs/qou-aukc--citation-support-audit-sample-20-findings-2220-2340.md",
+      "page": "qou-aukc/"
+    },
+    {
+      "id": "qou-aulc",
+      "title": "Citation-support audit Sample 21 ([2340:2460]) findings: 120/120 sampled occurrences supported, referenced-only library pointers, and cross-ref to nuclear-regimes-shadow-price-kinks-prior-art.md:7",
+      "status": "todo",
+      "type": "task",
+      "priority": "low",
+      "parent": "qou-tcvs",
+      "blocking": [
+        "qou-au9r"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-30T17:27:00Z",
+      "updatedAt": "2026-12-30T17:27:00Z",
+      "preview": "## Context\n\nCold round-trip primary-source audit of `qou-au9r` **Sample 21 (`[2340:2460]`)** across `folio/meqou-*/` and `folio/speculative-open-problems/` in the canonical deterministic SHA-256 order (`4,706` external `\\cite` occurrences total on `origin/main @ 50ff25cfb8c8`, crossing **50%** cumulative coverage at `2,460 / 4,706` = **`52.27%`**; `[2340] = 7ed2d36397ebfb07` .. `[2459] = 856f752ba",
+      "file": "beans/defs/qou-aulc--citation-support-audit-sample-21-findings-2340-2460.md",
+      "page": "qou-aulc/"
+    },
+    {
+      "id": "qou-aumc",
+      "title": "Citation-support audit Sample 22 ([2460:2580]) findings: hartshorne-1977 Ch. I Ex. 7.2(b) arithmetic-vs-geometric genus locator narrowing and adjacent raw Witten-Veneziano citation",
+      "status": "todo",
+      "type": "bug",
+      "priority": "normal",
+      "parent": "qou-tcvs",
+      "blocking": [
+        "qou-au9r"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-30T17:49:00Z",
+      "updatedAt": "2026-12-30T17:49:00Z",
+      "preview": "## Context\n\nCold round-trip primary-source audit of `qou-au9r` **Sample 22 (`[2460:2580]`)** across `folio/meqou-*/` and `folio/speculative-open-problems/` in the canonical deterministic SHA-256 order (`4,706` external `\\cite` occurrences total on `origin/main @ 690f6fe66fe1`, bit-for-bit identical external `\\cite` stream to `50ff25cfb8c8`; verified continuity `[2459] = 856f752ba0809650`, `[2460] ",
+      "file": "beans/defs/qou-aumc--citation-support-audit-sample-22-findings-2460-2580.md",
+      "page": "qou-aumc/"
+    },
+    {
+      "id": "qou-aunc",
+      "title": "Citation-support audit Sample 23 ([2580:2700]) findings: 120/120 sampled occurrences supported; adjacent un-keyed Haxel-Jensen-Suess (1949) prose citation",
+      "status": "todo",
+      "type": "bug",
+      "priority": "low",
+      "parent": "qou-tcvs",
+      "blocking": [
+        "qou-au9r"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-30T17:49:00Z",
+      "updatedAt": "2026-12-30T17:49:00Z",
+      "preview": "## Context\n\nCold round-trip primary-source audit of `qou-au9r` **Sample 23 (`[2580:2700]`)** across `folio/meqou-*/` and `folio/speculative-open-problems/` in the canonical deterministic SHA-256 order (`4,706` external `\\cite` occurrences total on `origin/main @ 690f6fe66fe1`; `[2580] = 8ba6d3014ca156f8` .. `[2699] = 92b88b80af2235d3`, `QOU = 105`, `Spec = 15`, `unique_keys = 102`; Sample 24 conti",
+      "file": "beans/defs/qou-aunc--citation-support-audit-sample-23-findings-2580-2700.md",
+      "page": "qou-aunc/"
+    },
+    {
+      "id": "qou-auoc",
+      "title": "Cold citation-support audit Sample 24 ([2700:2820]) findings: Malkin Ch. 2 vs Ch. 3 locator and Dimofte-Garoufalidis Thms. 1.3-1.4 / §5.1 overclaim",
+      "status": "todo",
+      "type": "bug",
+      "priority": "normal",
+      "parent": "qou-tcvs",
+      "blocking": [
+        "qou-au9r"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-30T18:07:00Z",
+      "updatedAt": "2026-12-30T18:07:00Z",
+      "preview": "## Summary\n\nCold primary-source round-trip citation audit **Sample 24 (`[2700:2820]` of `4,706` external `\\cite` occurrences, SHA-256 slice `92b9c96f651cfc50 .. 985a388165e01cda` on `origin/main @ f9e0a965ad63`, continuing seamlessly from `[2699] = 92b88b80af2235d3`)**:\n\n- **Slice composition:** `120` occurrences (`111` QOU across `folio/meqou-*/`, `9` Speculations across `speculations/folio/`, `1",
+      "file": "beans/defs/qou-auoc--cold-citation-audit-sample24-findings.md",
+      "page": "qou-auoc/"
+    },
+    {
+      "id": "qou-aupc",
+      "title": "Cold citation-support audit Sample 25 ([2820:2940]) findings: wrong-paper Besser (2000) citation for rigid cohomology and Frobenius weight-2 action",
+      "status": "todo",
+      "type": "bug",
+      "priority": "normal",
+      "parent": "qou-tcvs",
+      "blocking": [
+        "qou-au9r"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-30T18:07:00Z",
+      "updatedAt": "2026-12-30T18:07:00Z",
+      "preview": "## Summary\n\nCold primary-source round-trip citation audit **Sample 25 (`[2820:2940]` of `4,706` external `\\cite` occurrences, SHA-256 slice `986a568a05b5e5de .. 9e4dd8de5ccadf43` on `origin/main @ f9e0a965ad63`)**:\n\n- **Slice composition:** `120` occurrences (`110` QOU across `folio/meqou-*/`, `10` Speculations across `speculations/folio/`, `110` unique bibliography keys).\n- **Support verdict:** *",
+      "file": "beans/defs/qou-aupc--cold-citation-audit-sample25-findings.md",
+      "page": "qou-aupc/"
+    },
+    {
       "id": "qou-auq3",
       "title": "Prove hecke_is_gs_basis — the GS route is the only path from n<=4 to general n",
       "status": "completed",
@@ -39965,6 +40173,176 @@
       "preview": "`content/unital-groebner-bases/lean/UGB/GrobnerShirshov/HeckeGS.lean:156`:\n\n```lean\n/-- **Theorem** (Bokut & Shiao 2001, Theorem 3.5):\n    The Hecke relations form a GS basis for `H_n(q)`. -/\n-- Ref: [bokutchen2014] https://doi.org/10.1007/s13373-014-0054-6\naxiom hecke_is_gs_basis (n : ℕ) (hp : HeckeParams) :\n    IsGrobnerShirshovBasis (HeckeGen n) ℝ (heckeOrder n) (heckeRewritingSystem n hp)\n```\n",
       "file": "beans/defs/qou-auq3--prove-hecke-is-gs-basis-the-gs-route-is-the-only-p.md",
       "page": "qou-auq3/"
+    },
+    {
+      "id": "qou-auqc",
+      "title": "Cold citation-support audit Sample 26 ([2940:3060]) findings: Zagier (2010) 7-cumulant published extent vs 8th cumulant Garoufalidis (2018)",
+      "status": "todo",
+      "type": "bug",
+      "priority": "normal",
+      "parent": "qou-tcvs",
+      "blocking": [
+        "qou-au9r"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-30T18:32:00Z",
+      "updatedAt": "2026-12-30T18:32:00Z",
+      "preview": "## Summary\n\nCold primary-source round-trip citation audit **Sample 26 (`[2940:3060]` of `4,706` external `\\cite` occurrences, SHA-256 slice `9e929f83dc3b6c62 .. a530fbb93207eac7` on `origin/main @ 4b4031c3ccf7`, continuing seamlessly from `[2939] = 9e4dd8de5ccadf43`)**:\n\n- **Slice composition:** `120` occurrences (`114` QOU across `folio/meqou-*/`, `6` Speculations across `folio/speculative-open-p",
+      "file": "beans/defs/qou-auqc--cold-citation-audit-sample26-findings.md",
+      "page": "qou-auqc/"
+    },
+    {
+      "id": "qou-aurc",
+      "title": "Cold citation-support audit Sample 27 ([3060:3180]) findings: 120/120 sampled occurrences supported; minor externalized locator at mirror-3d-3d-correspondence.md:61",
+      "status": "todo",
+      "type": "bug",
+      "priority": "low",
+      "parent": "qou-tcvs",
+      "blocking": [
+        "qou-au9r"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-30T18:32:00Z",
+      "updatedAt": "2026-12-30T18:32:00Z",
+      "preview": "## Summary\n\nCold primary-source round-trip citation audit **Sample 27 (`[3060:3180]` of `4,706` external `\\cite` occurrences, SHA-256 slice `a53844aaf2a33be0 .. ac543930b128d800` on `origin/main @ 4b4031c3ccf7`, continuing seamlessly from `[3059] = a530fbb93207eac7`; Sample 28 continues after `[3179] = ac543930b128d800`)**:\n\n- **Slice composition:** `120` occurrences (`113` QOU across `folio/meqou",
+      "file": "beans/defs/qou-aurc--cold-citation-audit-sample27-findings.md",
+      "page": "qou-aurc/"
+    },
+    {
+      "id": "qou-ausc",
+      "title": "Cold citation-support audit Sample 28 ([3183:3303]) findings: 120/120 sampled occurrences supported; referenced-only library pointers and externalized Boyd-Vandenberghe locator",
+      "status": "todo",
+      "type": "bug",
+      "priority": "low",
+      "parent": "qou-tcvs",
+      "blocking": [
+        "qou-au9r"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-30T18:47:00Z",
+      "updatedAt": "2026-12-30T18:47:00Z",
+      "preview": "## Summary\n\nCold primary-source round-trip citation audit **Sample 28 (`[3183:3303]` of `4,709` live external `\\cite` occurrences on `origin/main @ 6cdefd2602a5`, SHA-256 slice `ac78271efb5251db .. b32b86b2f497da73`, continuing seamlessly right after Wave-22 anchor `[3182] = ac543930b128d800` with zero skipped or duplicated citations)**:\n\n- **Slice composition:** `120` occurrences (`113` QOU acros",
+      "file": "beans/defs/qou-ausc--cold-citation-audit-sample28-findings.md",
+      "page": "qou-ausc/"
+    },
+    {
+      "id": "qou-autc",
+      "title": "Cold citation-support audit Sample 29 ([3303:3423]) findings: Forster (1981) German-edition p. 204 vs p. 229 locator and wrong Kang-Lee-Lee-Oh / Bokut-Shiao author names in prose",
+      "status": "todo",
+      "type": "bug",
+      "priority": "normal",
+      "parent": "qou-tcvs",
+      "blocking": [
+        "qou-au9r"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-30T18:47:00Z",
+      "updatedAt": "2026-12-30T18:47:00Z",
+      "preview": "## Summary\n\nCold primary-source round-trip citation audit **Sample 29 (`[3303:3423]` of `4,709` live external `\\cite` occurrences on `origin/main @ 6cdefd2602a5`, SHA-256 slice `b358ddb216c2eeb8 .. ba3fa8fcef1a4dbb`, continuing seamlessly from `[3302] = b32b86b2f497da73`; Sample 30 continues after `[3422] = ba3fa8fcef1a4dbb`)**:\n\n- **Slice composition:** `120` occurrences (`114` QOU across `folio/",
+      "file": "beans/defs/qou-autc--cold-citation-audit-sample29-findings.md",
+      "page": "qou-autc/"
+    },
+    {
+      "id": "qou-auuc",
+      "title": "Cold citation-support audit Sample 30 ([3423:3543]) findings: 120/120 sampled occurrences supported; 3 referenced-only library stubs",
+      "status": "todo",
+      "type": "bug",
+      "priority": "low",
+      "parent": "qou-tcvs",
+      "blocking": [
+        "qou-au9r"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-30T19:03:00Z",
+      "updatedAt": "2026-12-30T19:03:00Z",
+      "preview": "## Summary\n\nCold primary-source round-trip citation audit **Sample 30 (`[3423:3543]` of `4,709` live external `\\cite` occurrences on `origin/main @ ab7393d790e4`, SHA-256 slice `ba75ec65ce879a3e .. c07a452ada656059`, continuing seamlessly right after Wave-23 continuity anchor `[3422] = ba3fa8fcef1a4dbb`)**:\n\n- **Slice composition:** `120` occurrences (`112` QOU across `folio/meqou-*/`, `8` Specula",
+      "file": "beans/defs/qou-auuc--cold-citation-audit-sample30-findings.md",
+      "page": "qou-auuc/"
+    },
+    {
+      "id": "qou-auvc",
+      "title": "Cold citation-support audit Sample 31 ([3543:3663]) findings: 120/120 sampled occurrences supported; adjacent intro-named-choices.md:54 N46 Zhang (1998) vs Walton-Wang (2016) scope blur",
+      "status": "todo",
+      "type": "bug",
+      "priority": "low",
+      "parent": "qou-tcvs",
+      "blocking": [
+        "qou-au9r"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-30T19:03:00Z",
+      "updatedAt": "2026-12-30T19:03:00Z",
+      "preview": "## Summary\n\nCold primary-source round-trip citation audit **Sample 31 (`[3543:3663]` of `4,709` live external `\\cite` occurrences on `origin/main @ ab7393d790e4`, SHA-256 slice `c080a3d76787c873 .. c5b4855337197e50`, continuing seamlessly from `[3542] = c07a452ada656059`; Sample 32 continues after `[3662] = c5b4855337197e50`)**:\n\n- **Slice composition:** `120` occurrences (`107` QOU across `folio/",
+      "file": "beans/defs/qou-auvc--cold-citation-audit-sample31-findings.md",
+      "page": "qou-auvc/"
+    },
+    {
+      "id": "qou-auwc",
+      "title": "Cold citation-support audit Sample 32 ([3663:3783]) findings: retired muon-pin q_0 calibration source row in w-boson-mass-discrepancy-table1-data.md:3",
+      "status": "todo",
+      "type": "bug",
+      "priority": "normal",
+      "parent": "qou-tcvs",
+      "blocking": [
+        "qou-au9r"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-30T19:19:00Z",
+      "updatedAt": "2026-12-30T19:19:00Z",
+      "preview": "## Summary\n\nCold primary-source round-trip citation audit **Sample 32 (`[3663:3783]` of `4,709` live external `\\cite` occurrences on `origin/main @ 82a059491c57`, SHA-256 slice `c5c6c848215b8370 .. cc52f79e4d69bcd2`, continuing seamlessly right after Wave-24 continuity anchor `[3662] = c5b4855337197e50`)**:\n\n- **Slice composition:** `120` occurrences (`111` QOU across `folio/meqou-*/`, `9` Specula",
+      "file": "beans/defs/qou-auwc--cold-citation-audit-sample32-findings.md",
+      "page": "qou-auwc/"
+    },
+    {
+      "id": "qou-auxc",
+      "title": "Cold citation-support audit Sample 33 ([3783:3903]) findings: 120/120 sampled occurrences supported; chari1994guide wrong-book DOI URL repaired in PR #21948",
+      "status": "todo",
+      "type": "bug",
+      "priority": "low",
+      "parent": "qou-tcvs",
+      "blocking": [
+        "qou-au9r"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-30T19:19:00Z",
+      "updatedAt": "2026-12-30T19:19:00Z",
+      "preview": "## Summary\n\nCold primary-source round-trip citation audit **Sample 33 (`[3783:3903]` of `4,709` live external `\\cite` occurrences on `origin/main @ 82a059491c57`, SHA-256 slice `cc5b34bf2a309e02 .. d214d098de8c3f2d`, continuing seamlessly from `[3782] = cc52f79e4d69bcd2`; Sample 34 continues after `[3902] = d214d098de8c3f2d`)**:\n\n- **Slice composition:** `120` occurrences (`109` QOU across `folio/",
+      "file": "beans/defs/qou-auxc--cold-citation-audit-sample33-findings.md",
+      "page": "qou-auxc/"
+    },
+    {
+      "id": "qou-auyc",
+      "title": "Cold citation-support audit Sample 34 ([3903:4023]) findings: 119/120 supported; missing folio/references/enciso2017.json + duplicate garoufalidis2013/garoufalidis-kashaev2017",
+      "status": "todo",
+      "type": "bug",
+      "priority": "normal",
+      "parent": "qou-tcvs",
+      "blocking": [
+        "qou-au9r"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-30T19:39:00Z",
+      "updatedAt": "2026-12-30T19:39:00Z",
+      "preview": "## Summary\n\nCold primary-source round-trip citation audit **Sample 34 (`[3903:4023]` of `4,709` live external `\\cite` occurrences on `origin/main @ 8dcaf0ce2213`, SHA-256 slice `d21813c675527b3d .. d892920eb90c60e4`, continuing seamlessly after Wave-25 anchor `[3902] = d214d098de8c3f2d`; Sample 35 continues at `[4023:4143]`)**:\n\n- **Slice composition:** `120` occurrences (`115` QOU across `folio/m",
+      "file": "beans/defs/qou-auyc--cold-citation-audit-sample34-findings.md",
+      "page": "qou-auyc/"
+    },
+    {
+      "id": "qou-auzc",
+      "title": "Cold citation-support audit Sample 35 ([4023:4143]) findings: 118/120 supported; missing constantin1993 & beiraodaveiga2002 JSONs (plus complete 4-key corpus census)",
+      "status": "todo",
+      "type": "bug",
+      "priority": "normal",
+      "parent": "qou-tcvs",
+      "blocking": [
+        "qou-au9r"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-30T19:39:00Z",
+      "updatedAt": "2026-12-30T19:39:00Z",
+      "preview": "## Summary\n\nCold primary-source round-trip citation audit **Sample 35 (`[4023:4143]` of `4,709` live external `\\cite` occurrences on `origin/main @ 8dcaf0ce2213`, SHA-256 slice `d8c975d6926cac27 .. dfceeb15326e1919`, continuing seamlessly from `[4022] = d892920eb90c60e4`; Sample 36 / Wave 27 continues right after `[4142] = dfceeb15326e1919`)**:\n\n- **Slice composition:** `120` occurrences (`115` QO",
+      "file": "beans/defs/qou-auzc--cold-citation-audit-sample35-findings.md",
+      "page": "qou-auzc/"
     },
     {
       "id": "qou-av0r",
@@ -48035,7 +48413,7 @@
     {
       "id": "qou-d0g1",
       "title": "Derive g_A lower-Dirac fraction P_L (3 Q_A + 4 P_L = 3) from QOU postulates without imported spherical MIT/Borromean cavity BC",
-      "status": "open",
+      "status": "todo",
       "type": "task",
       "priority": "high",
       "parent": "qou-s028",
@@ -48050,7 +48428,7 @@
     {
       "id": "qou-d0g2",
       "title": "Derive low-Q^2 inner gamma-W box Delta_R^V from QOU postulates without imported VMD/dipole dispersion ansatz",
-      "status": "open",
+      "status": "todo",
       "type": "task",
       "priority": "high",
       "parent": "qou-s028",
@@ -48065,7 +48443,7 @@
     {
       "id": "qou-d0g3",
       "title": "Derive n-p EM self-energy (-0.8854 MeV) from QOU postulates without imported Cloudy-Bag/Cottingham dispersion formula",
-      "status": "open",
+      "status": "todo",
       "type": "task",
       "priority": "high",
       "parent": "qou-s028",
@@ -48080,7 +48458,7 @@
     {
       "id": "qou-d0g4",
       "title": "Derive first-forbidden unique (1u) beta quenching from QOU postulates without imported Landau-Migdal RPA model",
-      "status": "open",
+      "status": "todo",
       "type": "task",
       "priority": "medium",
       "parent": "qou-s028",
@@ -48095,7 +48473,7 @@
     {
       "id": "qou-d0g5",
       "title": "Derive MuonModularSaddleScreeningPremise (unit Stokes multiplier S_inst = 1 multiplicative readout) from QOU discrete axioms",
-      "status": "open",
+      "status": "in-progress",
       "type": "task",
       "priority": "high",
       "parent": "qou-s028",
@@ -48110,7 +48488,7 @@
     {
       "id": "qou-d0g6",
       "title": "Derive baryon octet/decuplet pion-cloud splitting & negative GMO from QOU postulates without imported SU(6) Cloudy Bag model",
-      "status": "open",
+      "status": "in-progress",
       "type": "task",
       "priority": "high",
       "parent": "qou-s028",
@@ -48125,7 +48503,7 @@
     {
       "id": "qou-d0g7",
       "title": "Derive Delta alpha_had^(5) and alpha_MSbar^{-1}(M_Z) from QOU postulates without imported Kallen-Sabry / VMD-SVZ / 3-loop CKT / DFS OS-to-MSbar formulas",
-      "status": "open",
+      "status": "todo",
       "type": "task",
       "priority": "high",
       "parent": "qou-s028",
@@ -48140,7 +48518,7 @@
     {
       "id": "qou-d0g8",
       "title": "QA audit & conceptual reason-bearing proof replacing brute-force 113,600-walk Cl(A4*) search (PR #21757) and L=4..24 trace census (PR #21766)",
-      "status": "open",
+      "status": "todo",
       "type": "task",
       "priority": "high",
       "parent": "qou-s028",
@@ -54392,7 +54770,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-28T05:20:00Z",
-      "updatedAt": "2026-12-30T03:05:00Z",
+      "updatedAt": "2026-12-30T17:35:00Z",
       "preview": "Split from qou-en17 on the swarm manager's A+B choice (2026-12-28 04:24Z, for the owner's 01:29Z ask \"do lean refactor so paper content is light\"): leave these in `MathlibExt/Electrical/` (one in `ToricConicOpt/`) with this bean saying why, and restate only the two Facet files.\n\nWhy each stays (measured with `scripts/strangler-ratchet-diff.py`, slice 4 of the stability drain, bean qou-en17 2026-12",
       "file": "beans/defs/qou-en18--gap-eight-electrical-modules-stay-in-mathlibext.md",
       "page": "qou-en18/"
@@ -55825,14 +56203,14 @@
     {
       "id": "qou-f4ej",
       "title": "Tighten resolveCanonicalFormal bare-name fallback: qou:QOU.CanonicalAction.proportional_iff resolves to SpiderMovePartition.lean",
-      "status": "todo",
+      "status": "in-progress",
       "type": "bug",
       "priority": "high",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T01:22:00Z",
-      "updatedAt": "2026-12-30T02:05:00Z",
+      "updatedAt": "2026-12-30T17:35:00Z",
       "preview": "## Defect & Evidence (surfaced during S6 Wave-3 cold `proof-narrative-lean-equiv` review, `origin/main @ 6e5cfaac6633`)\n\n`folio/quantum-observable-universe/quantum-observable-universes/qou-canonical-action-scale.ts:6` sets:\n`lean: { ref: \"qou:QOU.CanonicalAction.proportional_iff\", validation: \"leanok\" }`\n(`authorNotes` line 14 records `QOU.CanonicalAction.proportional_iff`, `not_proportional`, `no",
       "file": "beans/defs/qou-f4ej--tighten-resolvecanonicalformal-bare-name-fallback.md",
       "page": "qou-f4ej/"
@@ -56399,14 +56777,14 @@
     {
       "id": "qou-fb5o",
       "title": "Bundle Items 1-3 of prop:charm-lock-coefficient-from-bar-even-mass in BarEvenVertexConjugateMass.lean and migrate legacy .qa.json",
-      "status": "todo",
+      "status": "completed",
       "type": "bug",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T03:58:37Z",
-      "updatedAt": "2026-12-30T03:58:37Z",
+      "updatedAt": "2026-12-30T17:35:00Z",
       "preview": "Live root-cause finding from Wave-7 `result-completeness-ratchet.py --check` non-SHA `NEW` audit on `origin/main` @ `0eccf6c1084` (`agreement|quantum-observable-universe|prop:charm-lock-coefficient-from-bar-even-mass stale`).\n\n## Evidence on `origin/main` @ `0eccf6c1084`\n- **Statement (`folio/quantum-observable-universe/eightfold-way/charm-lock-coefficient-from-bar-even-mass.md:1-19`):** asserts t",
       "file": "beans/defs/qou-fb5o--bundle-items-1-3-of-propcharm-lock-coefficient-fro.md",
       "page": "qou-fb5o/"
@@ -58630,14 +59008,14 @@
     {
       "id": "qou-fw9n",
       "title": "Bundle all 5 claims of lem:figure-eight-kashaev-riemann-squeeze into one Lean package theorem",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T01:02:06Z",
-      "updatedAt": "2026-12-30T11:35:00Z",
+      "updatedAt": "2026-12-30T17:35:00Z",
       "preview": "## Defect & Evidence (`origin/main @ 5927ad3d795`)\n\nCold 3-round-trip `proof-narrative-lean-equiv` review of `lem:figure-eight-kashaev-riemann-squeeze` (`folio/quantum-observable-universe/mass-archimedean-realisation/figure-eight-kashaev-riemann-squeeze.{md,ts}`, currently `NEW ... agreement:stale` in `scripts/result-completeness-ratchet.py --check`) found a Class B partial-`lean.ref` mismatch:\n\n-",
       "file": "beans/defs/qou-fw9n--bundle-all-5-claims-of-lemfigure-eight-kashaev-rie.md",
       "page": "qou-fw9n/"
@@ -60821,7 +61199,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T02:05:00Z",
-      "updatedAt": "2026-12-30T02:28:30Z",
+      "updatedAt": "2026-12-30T17:35:00Z",
       "preview": "## Defect & Evidence (surfaced during S6 Wave-5 corpus-wide `lean.ref` resolver audit on `origin/main @ 6e5cfaac6633`; companion to `qou-f4ej`)\n\nCross-checking all `3,417` `lean.ref` declarations across `7,611` blocks in `folio/` against live `resolveCanonicalLean`, `scripts/result-completeness-ratchet.py` (`LeanIndex`), and `scripts/lean-ref-check.py` (`Index`) exposed three local script/platform",
       "file": "beans/defs/qou-ghia--fix-leanindex-u-universe-suffix-split-primed-leanr.md",
       "page": "qou-ghia/"
@@ -63745,16 +64123,16 @@
     },
     {
       "id": "qou-hd30--handover-qou-swarm-state-2026-12-30",
-      "title": "Living Handover — Antigravity QOU Swarm & Active Merge Manager (2026-12-30)",
-      "status": "active",
-      "type": "handover",
+      "title": "Handover — QOU Swarm State (2026-12-30)",
+      "status": "in-progress",
+      "type": "",
       "priority": "",
       "parent": "qou-s028",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "",
-      "updatedAt": "",
-      "preview": "# Antigravity QOU Swarm — Living Handover Snapshot (`2026-12-30 15:30 UTC`)\n\n- **Remote Living Bean (`origin/cat/cat-harness/beans`):** [`qou-hd30`](https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hd30--handover-qou-swarm-state-2026-12-30.md) (parent `qou-s028`, supersedes `qou-hd24`; mirrored at `beans/notes/handover-2026-12-30-antigravity-swarm.md`)\n- **GitHub Handover ",
+      "updatedAt": "2026-12-30T20:07:00Z",
+      "preview": "# QOU Swarm Living Handover — 2026-12-30 `20:07 UTC`\n\n> **Role Boundary (2026-12-30T17:25Z Owner Ruling):** **STRICT NON-MERGE-MANAGER MODE.** Never run `gh pr merge` or merge trains. Only ship verified Ready PRs (`isDraft: false`, label `ready-to-merge`), resolve any 1-line `QOU.lean` conflicts via `FETCH_HEAD`, prune worktrees, and hand off to the external active Merge Manager.\n> **Synced Living",
       "file": "beans/defs/qou-hd30--handover-qou-swarm-state-2026-12-30.md",
       "page": "qou-hd30--handover-qou-swarm-state-2026-12-30/"
     },
@@ -64962,7 +65340,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T23:00:00Z",
-      "updatedAt": "2026-12-30T16:35:48Z",
+      "updatedAt": "2026-12-30T21:42:46Z",
       "preview": "User, 2026-12-13 22:51Z, verbatim: \"update/start a handover bean. ask siblongs to contribute.  have them upate every 15 minutes\".\n\n**Purpose.** When the QOU coordinator (or any thread) is recycled, read THIS bean first. It supersedes **qou-cohd** (2026-12-04, last section refresh 2026-12-06, 1476 lines), which stays as history and holds the standing user rules (its section 0); those rules still ap",
       "file": "beans/defs/qou-ho13--handover-qou-swarm-state-2026-12-13.md",
       "page": "qou-ho13/"
@@ -66056,14 +66434,14 @@
     {
       "id": "qou-i1li",
       "title": "Scope (1 + q^2) unit hypothesis hdinv solely to Item 3 in thm:markov-trace-ring-level-unique",
-      "status": "in-progress",
+      "status": "completed",
       "type": "bug",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T02:05:00Z",
-      "updatedAt": "2026-12-30T11:35:00Z",
+      "updatedAt": "2026-12-30T17:35:00Z",
       "preview": "## Defect & Evidence (surfaced during S6 Wave-4 cold `proof-narrative-lean-equiv` screen, `origin/main @ 6e5cfaac6633`)\n\n- **Content block:** `folio/quantum-observable-universe/quantum-observable-universes/markov-trace-ring-level-unique.{ts,md}` (`thm:markov-trace-ring-level-unique`).\n- **Paper statement (`.md:1-9`):** States Items 1 (*Decomposition*) and 2 (*Uniqueness for any $z \\in R$*) uncondi",
       "file": "beans/defs/qou-i1li--scope-1-q2-unit-hypothesis-hdinv-solely-to-item-3.md",
       "page": "qou-i1li/"
@@ -75028,14 +75406,14 @@
     {
       "id": "qou-ksa9",
       "title": "Post-#21664 cold attestation refresh for 3 verified-equivalent agreement:stale blocks (degree-max-plus-homomorphism, max-plus-composition, murphy-basis)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T03:58:38Z",
-      "updatedAt": "2026-12-30T04:38:00Z",
+      "updatedAt": "2026-12-30T17:35:00Z",
       "preview": "Mechanical post-`#21664` cold-attestation follow-up completing 8/8 (`100%`) `qou-5vkl` child-bean coverage of the non-(#21658 + #21669) `result-completeness-ratchet.py --check` `NEW` blocks on `origin/main` @ `0eccf6c1084`.\n\n## Cold Equivalence Verification on `origin/main` @ `0eccf6c1084` (Zero Math/Lean Defects)\nAll 3 remaining `agreement:stale` blocks not covered by `#21658` (`102`), `#21669` (",
       "file": "beans/defs/qou-ksa9--post-21664-cold-attestation-refresh-for-3-verified.md",
       "page": "qou-ksa9/"
@@ -76870,14 +77248,14 @@
     {
       "id": "qou-le2r",
       "title": "Extend prop:lr-coefficient-hecke Lean proof to include q = 1 and the two vanishing clauses",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T01:02:07Z",
-      "updatedAt": "2026-12-30T11:35:00Z",
+      "updatedAt": "2026-12-30T17:35:00Z",
       "preview": "## Defect & Evidence (`origin/main @ 5927ad3d795`)\n\nCold 3-round-trip `proof-narrative-lean-equiv` review of `prop:lr-coefficient-hecke` (`folio/quantum-observable-universe/mass-habiro-plancherel/lr-coefficient-hecke.{md,ts}`, currently `NEW ... agreement:stale` in `scripts/result-completeness-ratchet.py --check`) found a Class B domain & conjunction gap between `.md` and `lean.ref`:\n\n- `lr-coeffi",
       "file": "beans/defs/qou-le2r--extend-proplr-coefficient-hecke-lean-proof-to-incl.md",
       "page": "qou-le2r/"
@@ -77305,14 +77683,14 @@
     {
       "id": "qou-lk0b",
       "title": "Fix prop:q-ilp-crystal-limit lean.ref module typo (ConfinementConeILP -> ConfinementILPPartition)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "bug",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T01:22:00Z",
-      "updatedAt": "2026-12-30T11:35:00Z",
+      "updatedAt": "2026-12-30T17:35:00Z",
       "preview": "## Defect & Evidence (surfaced during S6 Wave-3 cold `proof-narrative-lean-equiv` review, `origin/main @ 6e5cfaac6633`)\n\nIn `folio/quantum-observable-universe/quantum-networks-and-entanglement/q-ilp-crystal-limit.ts`:\n- Line 5 sets `lean: { ref: \"qou:QOU.PreTranscription.ConfinementConeILP.partitionFn_ground_state\", validation: \"leanok\" }`.\n- `resolveCanonicalFormal` matches the module prefix `QOU",
       "file": "beans/defs/qou-lk0b--fix-propq-ilp-crystal-limit-leanref-module-typo-co.md",
       "page": "qou-lk0b/"
@@ -79793,14 +80171,14 @@
     {
       "id": "qou-m8zb",
       "title": "GAP: deprecated aliases + call-site migration for the 10 cellContent / 3 axialDistance copies (cdup follow-up)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-24T19:50:56Z",
-      "updatedAt": "2026-12-30T03:05:00Z",
+      "updatedAt": "2026-12-30T17:35:00Z",
       "preview": "Follow-up to `qou-cdup`, opened from PR #5704 (additive tranche). Two halves of\nthe bean's suggested disposition were **not** done there, deliberately, and this\nrecords why so the next agent does not redo the reasoning.\n\n## What #5704 did do\n\nAdded `axialDistance` to `QOU.MathlibExt.YoungDiagramCells` and bridged every\nremaining copy. Measured from the tree, the counts in `cdup` were understated:\n",
       "file": "beans/defs/qou-m8zb--gap-deprecated-aliases-call-site-migration-for-the.md",
       "page": "qou-m8zb/"
@@ -85368,14 +85746,14 @@
     {
       "id": "qou-nqy2",
       "title": "Bundle Items 1-3 of prop:chern-simons-orientation (mirror, translate, exists_add_eq, amphichiral)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "bug",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T02:05:00Z",
-      "updatedAt": "2026-12-30T11:35:00Z",
+      "updatedAt": "2026-12-30T17:35:00Z",
       "preview": "## Defect & Evidence (surfaced during S6 Wave-4 cold `proof-narrative-lean-equiv` screen, `origin/main @ 6e5cfaac6633`)\n\n- **Content block:** `folio/quantum-observable-universe/appendix-surreals/chern-simons-orientation.{ts,md}` (`prop:chern-simons-orientation`).\n- **Paper statement (`.md:3-8`):** States three numbered items:\n  1. Complex volume under reflection $\\mathbb{H}^3/\\bar{\\Gamma}$ gives $",
       "file": "beans/defs/qou-nqy2--bundle-items-1-3-of-propchern-simons-orientation-m.md",
       "page": "qou-nqy2/"
@@ -89242,14 +89620,14 @@
     {
       "id": "qou-ox30",
       "title": "Bundle telescoped product tr_atomWord_telescope into prop:operator-valued-combiner-convergence lean.ref",
-      "status": "in-progress",
+      "status": "completed",
       "type": "bug",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T02:05:00Z",
-      "updatedAt": "2026-12-30T11:35:00Z",
+      "updatedAt": "2026-12-30T17:35:00Z",
       "preview": "## Defect & Evidence (surfaced during S6 Wave-4 cold `proof-narrative-lean-equiv` screen, `origin/main @ 6e5cfaac6633`)\n\n- **Content block:** `folio/quantum-observable-universe/mass-habiro-plancherel/operator-valued-combiner-convergence.{ts,md}` (`prop:operator-valued-combiner-convergence`).\n- **Paper statement (`.md:7,13`):** States two equations in the Proposition — (1) the single-step colimit r",
       "file": "beans/defs/qou-ox30--bundle-telescoped-product-tr-atomword-telescope-in.md",
       "page": "qou-ox30/"
@@ -98815,7 +99193,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T02:05:00Z",
-      "updatedAt": "2026-12-30T11:35:00Z",
+      "updatedAt": "2026-12-30T17:35:00Z",
       "preview": "## Defect & Evidence (surfaced during S6 Wave-5 corpus-wide `lean.ref` audit on `origin/main @ 6e5cfaac6633`; sequence after `#21664` and `qou-f4ej`)\n\nEven after `resolveCanonicalFormal` (`qou-f4ej`), `qou-2b8w` (`SL2ClebschGordan` case collision, which also restores `prop:sym2-adjoint-traceless-spin-two` `qou:SL2.unitary_sym2_adjoint` on macOS APFS), and `qou-lk0b` (`prop:q-ilp-crystal-limit`) la",
       "file": "beans/defs/qou-rlct--repair-staledangling-corpus-leanrefs-8-sidecar-onl.md",
       "page": "qou-rlct/"
@@ -102584,7 +102962,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-29T20:20:00Z",
-      "updatedAt": "2026-12-30T11:35:00Z",
+      "updatedAt": "2026-12-30T17:35:00Z",
       "preview": "Left open by qou-sm3a. The definition (`def:standard-model`, axioms S0, S1, S2) is in `main` with [PR #21578](https://github.com/litlfred/qou/pull/21578).\n\n- [ ] Independent review of `prop:sm-pair-terms` and `prop:sm-constituents-complete` against their Lean. The last agreement verdicts are the authoring agent's own. *(Ready PR [`litlfred/qou#21647`](https://github.com/litlfred/qou/pull/21647) @ ",
       "file": "beans/defs/qou-sm3f--standard-model-axioms-lean-gaps-and-review.md",
       "page": "qou-sm3f/"
@@ -103636,7 +104014,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-29T23:01:54Z",
-      "updatedAt": "2026-12-30T15:49:49Z",
+      "updatedAt": "2026-12-30T21:00:24Z",
       "preview": "## Role & Peer Coordination\n- **Coordinator session:** `92bff8c9-777d-458a-a380-8dd5bf5cc0f3` (Antigravity local Mac swarm, 8 cores / 24 GB RAM; max `<= 3` concurrent Lean `v4.35.0` workers at `LEAN_NUM_THREADS=1 -j 1 nice -n 15` + `2` lightweight non-Lean hygiene workers).\n- **Merge boundary (`STRICT`):** Non-merge worker swarm (`#never-self-merge`). Active peer swarm manager & merge steward rema",
       "file": "beans/defs/qou-sw29--swarm-antigravity-stabilization-drain-2026-12-29.md",
       "page": "qou-sw29/"
@@ -109334,14 +109712,14 @@
     {
       "id": "qou-ub3r",
       "title": "Bundle multi-item lean.ref targets in MathlibExt/StrandsJoined.lean and MathlibExt/ExteriorStatesOfASum.lean",
-      "status": "in-progress",
+      "status": "completed",
       "type": "bug",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T00:46:00Z",
-      "updatedAt": "2026-12-30T11:35:00Z",
+      "updatedAt": "2026-12-30T17:35:00Z",
       "preview": "## Defect (surfaced during S2 Wave-2 cold `proof-narrative-lean-equiv` review, 2026-12-30)\n\nThree multi-item `proved here` propositions point `lean.ref` at a single-item helper theorem even though the sibling theorems proving the remaining items already exist in the same `.lean` file (`0` new mathematical proofs needed — purely bundling + `lean.ref` update):\n\n1. **`folio/quantum-observable-univers",
       "file": "beans/defs/qou-ub3r--bundle-multi-item-lean-refs-in-strandsjoined-and-exteriorstatesofasum.md",
       "page": "qou-ub3r/"
@@ -109349,14 +109727,14 @@
     {
       "id": "qou-ub4p",
       "title": "Bundle omitted already-proved conjuncts in tetrahedral_sweedler_euler_package and bring_quotient_genus",
-      "status": "in-progress",
+      "status": "completed",
       "type": "bug",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T00:46:00Z",
-      "updatedAt": "2026-12-30T11:35:00Z",
+      "updatedAt": "2026-12-30T17:35:00Z",
       "preview": "## Defect (surfaced during S2 Wave-3 cold `proof-narrative-lean-equiv` review, 2026-12-30)\n\nTwo `proved here` propositions point `lean.ref` at package/main theorems that omit already-proved sibling conjuncts from the same module or directory:\n\n1. **`folio/quantum-observable-universe/appendix-standard-model/tetrahedral-drift-sweedler-mean-and-euler-operator.ts` (`prop:tetrahedral-drift-sweedler-mea",
       "file": "beans/defs/qou-ub4p--bundle-omitted-conjuncts-in-tetrahedral-sweedler-and-bring-quotient-genus.md",
       "page": "qou-ub4p/"
@@ -109364,14 +109742,14 @@
     {
       "id": "qou-ub5w",
       "title": "Scope hqp: q != p to Item 2 of sum_over_orderings and bundle omitted clauses in muon-cone-bloch-mass and markov-loop-product-inverse-square",
-      "status": "in-progress",
+      "status": "completed",
       "type": "bug",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T01:07:00Z",
-      "updatedAt": "2026-12-30T11:35:00Z",
+      "updatedAt": "2026-12-30T17:35:00Z",
       "preview": "## Defects (surfaced during S2 Wave-4 cold `proof-narrative-lean-equiv` review, 2026-12-30)\n\n1. **`folio/quantum-observable-universe/knots-particles-confinement/singlet-sum-over-orderings.{ts,md}` (`prop:singlet-sum-over-orderings`) — Class-B hypothesis scope leak (`hqp : q != p`):**\n   - In `singlet-sum-over-orderings.md`, `Let q != q^{-1}` is scoped solely to Item 2; Items 1 and 3 hold for every",
       "file": "beans/defs/qou-ub5w--scope-q-ne-p-on-sum-over-orderings-and-bundle-muon-markov-lean-refs.md",
       "page": "qou-ub5w/"
@@ -109394,14 +109772,14 @@
     {
       "id": "qou-ub6z",
       "title": "Scope 0 < qT < 1 to Item 2 of split_tate_and_colour_curve_disjoint_from_negative_rational_j so Items 1 and 3 are non-vacuous over Z",
-      "status": "in-progress",
+      "status": "completed",
       "type": "bug",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T01:26:00Z",
-      "updatedAt": "2026-12-30T11:35:00Z",
+      "updatedAt": "2026-12-30T17:35:00Z",
       "preview": "## Defect (surfaced during S2 Wave-5 cold `proof-narrative-lean-equiv` review, 2026-12-30)\n\n- In `folio/quantum-observable-universe/eightfold-way/split-tate-colour-curve-negative-j-disjointness.md` (`prop:split-tate-colour-curve-negative-j-disjointness`), the preamble quantifies over any strict linearly ordered commutative ring $R$ with $N_\\Sigma < 0 < D_\\Sigma$, while `0 < q_T < 1` is scoped sole",
       "file": "beans/defs/qou-ub6z--scope-qt-interval-to-item2-in-split-tate-colour-curve-disjointness.md",
       "page": "qou-ub6z/"
@@ -131398,6 +131776,41 @@
       ]
     },
     {
+      "blocker": "qou-au4d",
+      "blocked": "qou-au9r",
+      "declaredOn": [
+        "blocking"
+      ]
+    },
+    {
+      "blocker": "qou-au5d",
+      "blocked": "qou-au9r",
+      "declaredOn": [
+        "blocking"
+      ]
+    },
+    {
+      "blocker": "qou-au6d",
+      "blocked": "qou-au9r",
+      "declaredOn": [
+        "blocking"
+      ]
+    },
+    {
+      "blocker": "qou-au7d",
+      "blocked": "qou-au9r",
+      "declaredOn": [
+        "blocking"
+      ]
+    },
+    {
+      "blocker": "qou-au8d",
+      "blocked": "qou-au9r",
+      "declaredOn": [
+        "blocking"
+      ]
+    },
+    {
       "blocker": "qou-au9r",
       "blocked": "qou-mvm4",
       "declaredOn": [
@@ -131469,6 +131882,118 @@
     },
     {
       "blocker": "qou-aujc",
+      "blocked": "qou-au9r",
+      "declaredOn": [
+        "blocking"
+      ]
+    },
+    {
+      "blocker": "qou-aukc",
+      "blocked": "qou-au9r",
+      "declaredOn": [
+        "blocking"
+      ]
+    },
+    {
+      "blocker": "qou-aulc",
+      "blocked": "qou-au9r",
+      "declaredOn": [
+        "blocking"
+      ]
+    },
+    {
+      "blocker": "qou-aumc",
+      "blocked": "qou-au9r",
+      "declaredOn": [
+        "blocking"
+      ]
+    },
+    {
+      "blocker": "qou-aunc",
+      "blocked": "qou-au9r",
+      "declaredOn": [
+        "blocking"
+      ]
+    },
+    {
+      "blocker": "qou-auoc",
+      "blocked": "qou-au9r",
+      "declaredOn": [
+        "blocking"
+      ]
+    },
+    {
+      "blocker": "qou-aupc",
+      "blocked": "qou-au9r",
+      "declaredOn": [
+        "blocking"
+      ]
+    },
+    {
+      "blocker": "qou-auqc",
+      "blocked": "qou-au9r",
+      "declaredOn": [
+        "blocking"
+      ]
+    },
+    {
+      "blocker": "qou-aurc",
+      "blocked": "qou-au9r",
+      "declaredOn": [
+        "blocking"
+      ]
+    },
+    {
+      "blocker": "qou-ausc",
+      "blocked": "qou-au9r",
+      "declaredOn": [
+        "blocking"
+      ]
+    },
+    {
+      "blocker": "qou-autc",
+      "blocked": "qou-au9r",
+      "declaredOn": [
+        "blocking"
+      ]
+    },
+    {
+      "blocker": "qou-auuc",
+      "blocked": "qou-au9r",
+      "declaredOn": [
+        "blocking"
+      ]
+    },
+    {
+      "blocker": "qou-auvc",
+      "blocked": "qou-au9r",
+      "declaredOn": [
+        "blocking"
+      ]
+    },
+    {
+      "blocker": "qou-auwc",
+      "blocked": "qou-au9r",
+      "declaredOn": [
+        "blocking"
+      ]
+    },
+    {
+      "blocker": "qou-auxc",
+      "blocked": "qou-au9r",
+      "declaredOn": [
+        "blocking"
+      ]
+    },
+    {
+      "blocker": "qou-auyc",
+      "blocked": "qou-au9r",
+      "declaredOn": [
+        "blocking"
+      ]
+    },
+    {
+      "blocker": "qou-auzc",
       "blocked": "qou-au9r",
       "declaredOn": [
         "blocking"
@@ -133742,14 +134267,14 @@
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
         "epics": 22,
-        "total": 964,
-        "closed": 778,
-        "open": 177,
-        "inProgress": 112,
-        "todo": 59,
+        "total": 985,
+        "closed": 796,
+        "open": 189,
+        "inProgress": 99,
+        "todo": 84,
         "draft": 6,
-        "unclassified": 9,
-        "share": 0.8146596858638744,
+        "unclassified": 0,
+        "share": 0.8081218274111676,
         "page": "qou-5vkl/"
       },
       {
@@ -133770,8 +134295,8 @@
       }
     ],
     "orphanOpen": 0,
-    "openTotal": 1606,
-    "coveredOpen": 1599,
+    "openTotal": 1618,
+    "coveredOpen": 1611,
     "duplicateIds": 0
   }
 }

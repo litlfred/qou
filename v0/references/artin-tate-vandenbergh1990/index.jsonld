@@ -24,5 +24,7 @@
   "dcterms:issued": "1990",
   "dcterms:publisher": "Birkhäuser",
   "dcterms:isPartOf": "The Grothendieck Festschrift, Vol. I",
-  "bibo:pages": "33-85"
+  "bibo:pages": "33-85",
+  "bibo:doi": "10.1007/978-0-8176-4574-8_3",
+  "bibo:isbn": "978-0-8176-4566-3"
 }

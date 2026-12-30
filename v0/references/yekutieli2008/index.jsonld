@@ -13,13 +13,16 @@
   "@id": "https://litlfred.github.io/qou/v0/references/yekutieli2008",
   "@type": [
     "fabio:Work",
-    "bibo:AcademicArticle"
+    "bibo:Chapter"
   ],
   "dcterms:title": "Twisted Deformation Quantization of Algebraic Varieties (Survey)",
   "dcterms:creator": [
     "Yekutieli, Amnon"
   ],
-  "dcterms:issued": "2008",
-  "dcterms:isPartOf": "arXiv preprint",
+  "dcterms:issued": "2012",
+  "dcterms:publisher": "American Mathematical Society",
+  "dcterms:isPartOf": "Noncommutative Geometry and Physics: Renormalization, Motives, Index Theory",
+  "bibo:pages": "279-297",
+  "bibo:doi": "10.1090/conm/562/11142",
   "dcterms:identifier": "https://arxiv.org/abs/0801.3233"
 }
