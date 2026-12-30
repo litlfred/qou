@@ -6325,6 +6325,7 @@ import QOU.RealAlgebraic.SignMatching
 import QOU.Spacetime.OpenInterfaceClosures
 import QOU.StandardModel.A4StarLevel5ModularThetaAndMassBridge
 import QOU.StandardModel.ABJAnomalyWZWTwoPhotonDecaysBridge
+import QOU.StandardModel.AetherFluidSolitonsBreathersAndKelvinModesBridge
 import QOU.StandardModel.AllElevenHardRootAndFrontierAttacksCapstone
 import QOU.StandardModel.AlphaEmBlochCatalanConditionalDischarge
 import QOU.StandardModel.AlphaEmConditionalReduction
