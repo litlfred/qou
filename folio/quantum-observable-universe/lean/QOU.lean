@@ -1924,7 +1924,7 @@ import MathlibExt.SingularSphere
 import MathlibExt.SingularSphereBase
 import MathlibExt.SingularSubdivision
 import MathlibExt.Sl2Classification
-import MathlibExt.Sl2ClebschGordan
+import MathlibExt.Sl2LieClebschGordan
 import MathlibExt.Sl2HighestWeight
 import MathlibExt.Sl2Modules
 import MathlibExt.Sl2SymSquareSpinOne

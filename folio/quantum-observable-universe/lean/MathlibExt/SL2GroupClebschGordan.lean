@@ -12,7 +12,7 @@ import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 * `SL2.eq_bot_or_top_of_unitary_stable`: a subspace of `V(n)` stable under `unitary K` is `0` or
   everything, as soon as `K` has a primitive `(2n+2)`-th root of unity `ω` with `ω ω̄ = 1`.
 
-The first two are the theorems of `MathlibExt.Sl2ClebschGordan` and `MathlibExt.Sl2SymSquareSpinOne`
+The first two are the theorems of `MathlibExt.Sl2LieClebschGordan` and `MathlibExt.Sl2SymSquareSpinOne`
 for the Lie algebra, carried to the group by `Integrates.intertwines`. The last one is direct: the
 diagonal elements separate the weights, and one rotation, by `(3/5, 4/5)`, joins them.
 
