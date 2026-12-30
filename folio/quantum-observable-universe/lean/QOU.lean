@@ -6927,6 +6927,7 @@ import QOU.StandardModel.TwoStageWeinbergThresholdRG
 import QOU.StandardModel.TypeBFoldingChiralityObstruction
 import QOU.StandardModel.TypeBMuonEquipartitionDischarge
 import QOU.StandardModel.UniformLoopBound
+import QOU.StandardModel.UnimodularCupCKMAndMassBridge
 import QOU.StandardModel.UpWordHolonomy
 import QOU.StandardModel.UqGl5KleinGroupAndPremiseBAuditBridge
 import QOU.StandardModel.VacuumMagneticVertex
