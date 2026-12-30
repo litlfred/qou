@@ -6670,6 +6670,7 @@ import QOU.StandardModel.LightTopQuarkAndNeutrinoMassBridge
 import QOU.StandardModel.LongBaselineNeutrinoCPBridge
 import QOU.StandardModel.LongWavelengthEffectiveActionSu2AndFluxTube
 import QOU.StandardModel.LowQ2HadronicF3Box
+import QOU.StandardModel.MWTopHelicityAndRTauBridge
 import QOU.StandardModel.MagneticCupTraceWeight
 import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.NeutralChargeExtension
