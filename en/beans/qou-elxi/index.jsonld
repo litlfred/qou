@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-elxi",
+  "dcterms:title": "The Frobenius pairing and the Frobenius relation of SU(2)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T23:05:00Z",
+  "dcterms:modified": "2026-12-30T00:01:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-elxi.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21453\n\nPages: frobenius-pairing-su2, frobenius-relation-su2.\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its claims.\n- [ ] Second reading (signed 2026-12-28 at be3281c41969, also valid at cd68b678a223); owner card (wording changes); merged.\n\n## Second reading, 2026-12-28 (thread \"Prove cited formal-group results in Lean\")\n\nRead at be3281c41969, the two pages against their theorems. Both compile here and use only `propext`, `Classical.choice`,\n`Quot.sound`. No open clause.\n\n`frobenius-pairing-su2` (`frobenius_pairing_every_item`): the unit quaternions map bijectively onto `SU(2)`, the normalised Haar measure\nis unique, the pairing is non-degenerate, the coefficients are orthogonal with `1/(2j+1)` and are a basis, `conj D` goes to the\ncoordinate functional over `2j+1`, the image is the span of the coordinate functionals, and the snake sum is finite for each `f`. The\nthree spin one half values agree. The two corrections are right: the image is not the full dual, and the coevaluation is an infinite sum.\nThe sentence on the deformation is not in the theorem. I compared it with `prop:quantum-peter-weyl`, which it now links: the quantum\ndimension and the weight by the row index `m` agree.\n`frobenius-relation-su2` (`frobenius_relation_every_item`): the dual comultiplication and its uniqueness, integration over the diagonal,\nthe relation on both sides, `Delta(1)` not an element of `A (x) A`, the difference from the group comultiplication, and the element for\na finite group. The factor `|G|` is right for the mean value.\n\nSuggestions, not clauses: state that `quat` is a homeomorphism onto `SU(2)`, so that Haar measure on the unit quaternions is visibly the\none of `SU(2)` (it follows, because the entries are continuous and the sphere is compact); and take `R` and `X` in any universe in the\nfinite-group item, where they are now in `Type`.\n\nAlso valid at cd68b678a223: in the finite-group item of `frobenius_relation_every_item` the ring and the set are now in any universes.\nNothing else in that statement changed, no page of this bean changed, and the theorem compiles here on the standard axioms. That the unit\nquaternions are homeomorphic to `SU(2)` is now the first item of `brane_tower_every_item` (bean qou-elxj)."
+}

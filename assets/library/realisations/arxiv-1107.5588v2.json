@@ -218,6 +218,25 @@
     {
      "layer": "L3",
      "form": "lean",
+     "name": "MathlibExt.Electrical.Cited.gkFour",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/ElectricalNetworks/CitedStarTriangle.lean",
+      "line": 288
+     },
+     "package": "qou",
+     "module": "ElectricalNetworks.CitedStarTriangle",
+     "href": "en/lean/qou/#/m/ElectricalNetworks.CitedStarTriangle/MathlibExt.Electrical.Cited.gkFour",
+     "description": {
+      "layer": "L2",
+      "text": "The new triangle-face coordinates after the four mutations of GK Lemma 5.11 (proof, p. 60):\n`X₁⁽⁴⁾ = (1+X₁+X₁X₃)/(X₃(1+X₂+X₁X₂))` and cyclically."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
      "name": "MathlibExt.Cluster.StarTriangle.seqE_eq",
      "keyword": "theorem",
      "status": "proved",
@@ -271,25 +290,6 @@
       "text": "**Lemma 5.11: the `X`-diagram.** The four mutations map the image under `i` of the conductances\nof the triangle graph to the image under `i` of those of the star graph, given by (50)."
      },
      "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "MathlibExt.Electrical.Cited.gkFour",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/ElectricalNetworks/CitedStarTriangle.lean",
-      "line": 288
-     },
-     "package": "qou",
-     "module": "ElectricalNetworks.CitedStarTriangle",
-     "href": "en/lean/qou/#/m/ElectricalNetworks.CitedStarTriangle/MathlibExt.Electrical.Cited.gkFour",
-     "description": {
-      "layer": "L2",
-      "text": "The new triangle-face coordinates after the four mutations of GK Lemma 5.11 (proof, p. 60):\n`X₁⁽⁴⁾ = (1+X₁+X₁X₃)/(X₃(1+X₂+X₁X₂))` and cyclically."
-     },
-     "usedBy": []
     }
    ],
    "pages": "58-60",
@@ -330,25 +330,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "MathlibExt.Cluster.SpiderMove.quantum_hamiltonian_eq",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/Cluster/QuantumSpiderMove.lean",
-      "line": 231
-     },
-     "package": "qou",
-     "module": "MathlibExt.Cluster.QuantumSpiderMove",
-     "href": "en/lean/qou/#/m/MathlibExt.Cluster.QuantumSpiderMove/MathlibExt.Cluster.SpiderMove.quantum_hamiltonian_eq",
-     "description": {
-      "layer": "L2",
-      "text": "**Goncharov–Kenyon, Proposition 4.9: the quantum spider move preserves the quantum\nHamiltonians.** The quantum mutation at the face `w` sends the quantum Hamiltonian of the graph\nafter the move to the quantum Hamiltonian of the graph before the move. The outside graph `L` is\narbitrary, and `g` selects the homology class. `X` is any realisation of the quantum torus in an\nalgebra in which the factors `1 + q ^ (2 i + 1) X_w` are units."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "MathlibExt.Cluster.SpiderGraph.spider_casimir",
      "keyword": "theorem",
      "status": "proved",
@@ -362,6 +343,25 @@
      "description": {
       "layer": "L2",
       "text": "**Goncharov–Kenyon, Proposition 4.9, for the Casimirs.** A cycle `z` of the graph after the move\nthat pairs to zero with all cycles gives a central element. The quantum cluster transformation\nsends it to the basis element of the same class, which is central before the move."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Cluster.SpiderMove.quantum_hamiltonian_eq",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Cluster/QuantumSpiderMove.lean",
+      "line": 231
+     },
+     "package": "qou",
+     "module": "MathlibExt.Cluster.QuantumSpiderMove",
+     "href": "en/lean/qou/#/m/MathlibExt.Cluster.QuantumSpiderMove/MathlibExt.Cluster.SpiderMove.quantum_hamiltonian_eq",
+     "description": {
+      "layer": "L2",
+      "text": "**Goncharov–Kenyon, Proposition 4.9: the quantum spider move preserves the quantum\nHamiltonians.** The quantum mutation at the face `w` sends the quantum Hamiltonian of the graph\nafter the move to the quantum Hamiltonian of the graph before the move. The outside graph `L` is\narbitrary, and `g` selects the homology class. `X` is any realisation of the quantum torus in an\nalgebra in which the factors `1 + q ^ (2 i + 1) X_w` are units."
      },
      "usedBy": []
     }
@@ -656,14 +656,14 @@
       "href": "en/lean/qou/#/m/MathlibExt.Cluster.QuantumSpiderGraph/MathlibExt.Cluster.SpiderGraph.spider_hamiltonian"
      },
      {
-      "name": "MathlibExt.Cluster.SpiderMove.quantum_hamiltonian_eq",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.Cluster.QuantumSpiderMove/MathlibExt.Cluster.SpiderMove.quantum_hamiltonian_eq"
-     },
-     {
       "name": "MathlibExt.Cluster.SpiderGraph.spider_casimir",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.Cluster.QuantumSpiderTorus/MathlibExt.Cluster.SpiderGraph.spider_casimir"
+     },
+     {
+      "name": "MathlibExt.Cluster.SpiderMove.quantum_hamiltonian_eq",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.Cluster.QuantumSpiderMove/MathlibExt.Cluster.SpiderMove.quantum_hamiltonian_eq"
      }
     ]
    },
@@ -756,6 +756,11 @@
     "block": "lem-sec-070-01",
     "lean": [
      {
+      "name": "MathlibExt.Electrical.Cited.gkFour",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/ElectricalNetworks.CitedStarTriangle/MathlibExt.Electrical.Cited.gkFour"
+     },
+     {
       "name": "MathlibExt.Cluster.StarTriangle.seqE_eq",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.Cluster.StarTriangleMutations/MathlibExt.Cluster.StarTriangle.seqE_eq"
@@ -769,11 +774,6 @@
       "name": "MathlibExt.Cluster.StarTriangle.seqX_star",
       "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.Cluster.StarTriangleMutations/MathlibExt.Cluster.StarTriangle.seqX_star"
-     },
-     {
-      "name": "MathlibExt.Electrical.Cited.gkFour",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/ElectricalNetworks.CitedStarTriangle/MathlibExt.Electrical.Cited.gkFour"
      }
     ]
    },
@@ -931,22 +931,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Cluster",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/34ebbd0a6ca191cdc497b5b2f74dcebb4628314e/folio/quantum-observable-universe/lean/MathlibExt/Cluster"
+     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/MathlibExt/Cluster"
     },
     {
      "path": "folio/quantum-observable-universe/lean/ElectricalNetworks",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/34ebbd0a6ca191cdc497b5b2f74dcebb4628314e/folio/quantum-observable-universe/lean/ElectricalNetworks"
+     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/ElectricalNetworks"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/34ebbd0a6ca191cdc497b5b2f74dcebb4628314e/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/quantum-observable-universes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/34ebbd0a6ca191cdc497b5b2f74dcebb4628314e/folio/quantum-observable-universe/quantum-observable-universes"
+     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/quantum-observable-universes"
     }
    ]
   }

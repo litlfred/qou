@@ -21,7 +21,9 @@
     "references/feng-rowell-ming2022-braided-su-n-k",
     "references/kerler1993-braided-tensorcategories",
     "references/wenzl1988",
-    "references/jimbo1986"
+    "references/jimbo1986",
+    "references/futer-kalfagianni-purcell2010",
+    "references/gueritaud2006"
   ],
   "defines": [
     "named-choice-n1",

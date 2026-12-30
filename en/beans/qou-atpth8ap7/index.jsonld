@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-23T06:49:30Z",
-  "dcterms:modified": "2026-12-23T06:49:30Z",
+  "dcterms:modified": "2026-12-30T00:01:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-trd0/",
+    "dcterms:identifier": "qou-trd0",
+    "dcterms:title": "Witness, probe and QA-gate integrity"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-atpth8ap7--848-review-records-name-the-blocks-old-path-new-re.md"
   },

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-elxl",
+  "dcterms:title": "Handed holonomy on isospin blocks",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-29T00:24:00Z",
+  "dcterms:modified": "2026-12-30T00:01:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-elxl.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21459\n\nPages: tetrahedron-mirror-invariance-remark.\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its claims.\n- [ ] Second reading (signed 2026-12-29 at f2dac49ba7ae); owner card (wording changes); merged.\n\n## Second reading, 2026-12-28 (thread \"Prove cited formal-group results in Lean\")\n\nRead at 2f74af4a2257, `tetrahedron-mirror-invariance-remark` against `cycle_holonomy_every_item`. The theorem compiles here and uses only\n`propext`, `Classical.choice`, `Quot.sound`.\n\nAgree: the `n`-cycle has `n`-th power `q^{2c}` on every shape with `n` boxes (`n + 1` in Lean), and the mirror `q^{-2c}`; over a domain an\neigenvalue of the cycle or of its mirror is a root of unity if and only if `c = 0`; one row acts by `q^{n-1}`, so `q^2` for `(3)`; the\nfour triangles `123, 234, 124, 134` have cube `1` on `(2,2)`, and the four-cycle has fourth power `1`; the five content sums.\n`GenericUnits` over a field is \"`q` is not a root of unity\". The twist is `iota^{j^2} A^{j(j+2)}` with `j = n + 1`, `q = A^2`, so\n`theta_2 = q^4`.\n\nOpen:\n1. Lean, item 3. The page says that every cycle holonomy, the faces included, has the property for both orientations. The mirror is\nstated for the `n`-cycle but not for the four faces of the tetrahedron. Add that the four mirror triangles (each generator replaced by\nits inverse) also have cube `1`. The first is `(sigma_2 sigma_1)^{-1}`, and the others are conjugates as before.\n2. Page, last sentence. The general statement is on every shape, and there \"for three and four strands these are the blocks of higher\nisospin\" is false: `(1,1,1)`, `(2,1,1)`, `(1,1,1,1)` have `c = -3, -2, -6`. They are no isospin blocks. Restrict the sentence to shapes with\nat most two rows.\n3. Page, first paragraph. `theta_j` is proportional to `q^{j(j+2)/2}` only with a factor that depends on the parity of `j`: it is `1` for\neven `j` and `iota` for odd `j`. Say \"`theta_j = q^{j(j+2)/2}` up to a fourth root of unity\".\n\nSettled at f2dac49ba7ae. Clause 1: item 3 now has the four mirror triangles, every generator replaced by its inverse, with cube `1`.\nClause 2: the last sentence is restricted to shapes with at most two rows. Clause 3: `theta_j = q^{j(j+2)/2}` up to a fourth root of\nunity. The theorem compiles here on `propext`, `Classical.choice`, `Quot.sound`."
+}

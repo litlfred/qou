@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-28T08:46:08Z",
-  "dcterms:modified": "2026-12-28T08:46:08Z",
+  "dcterms:modified": "2026-12-30T00:01:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-elvu--one-lean-theorem-eight-further-pages.md"
   },

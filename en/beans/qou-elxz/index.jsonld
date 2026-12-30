@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-elxz",
+  "dcterms:title": "The SU(2) example of the deformation parameter",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-29T03:33:00Z",
+  "dcterms:modified": "2026-12-30T00:01:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-elxz.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21474\n\nPage: substrate-parameter-su2.\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its claims.\n- [ ] Second reading (signed 2026-12-29 at 8960d86265e6); owner card (wording changes); merged.\n\n## Second reading, 2026-12-28 (thread \"Prove cited formal-group results in Lean\")\n\nRead at 8960d86265e6: `ex:aether-parameter-su2`, page substrate-parameter-su2, against `deformation_parameter_every_item`. It compiles here and uses\nonly `propext`, `Classical.choice`, `Quot.sound`.\n\nAgree. The base change along a ring homomorphism, on the generators; the seven relations; commutative exactly for `q = 1`, and then the coordinate\nring of `SL_2`; the quantum integers at `exp(pi i / N)`, `N >= 3`; the `N - 1` simple objects, the decomposition of every object, the dimensions\n`[2j + 1]` for the twist without signs, and modularity. The page names the category, as `def:observable-mtc`. Modularity is proved, in the theorem and in\n`prop:observable-mtc-modular`; only the step from a modular category to a topological quantum field theory is cited, and the page says so.\n\nRemark, not a condition: the clauses over every commutative ring are stated for rings in `Type`. The lemmas behind them hold in every universe."
+}

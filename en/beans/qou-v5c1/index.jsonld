@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-29T16:38:00Z",
-  "dcterms:modified": "2026-12-29T20:20:00Z",
+  "dcterms:modified": "2026-12-30T00:01:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-aajn/",
+    "dcterms:identifier": "qou-aajn",
+    "dcterms:title": "Stability Epic: Paper 5-Step / Archimedean-Wall Reorganization, Remark Purge, & Unwired-Lean Exposition Drain"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v5c1--move-five-chapters-general-theory-to-volume-i.md"
   },

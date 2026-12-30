@@ -10,7 +10,12 @@
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
   "dcterms:created": "2026-12-29T21:35:47Z",
-  "dcterms:modified": "2026-12-29T21:35:47Z",
+  "dcterms:modified": "2026-12-30T00:01:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i1xm--lean-definition-for-defbraid-depth-pr-21562-follow.md"
   },

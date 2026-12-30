@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-25T18:10:00Z",
-  "dcterms:modified": "2026-12-25T18:10:00Z",
+  "dcterms:modified": "2026-12-30T00:01:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nt00/",
+    "dcterms:identifier": "qou-nt00",
+    "dcterms:title": "Milestone: N-table to zero — strangle the named-choice register"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n371--issue-18371-status-check-2026-12-25.md"
   },

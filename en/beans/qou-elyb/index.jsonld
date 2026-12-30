@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-elyb",
+  "dcterms:title": "Surreal numbers born by day omega, and the false birthday claims",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-29T04:12:00Z",
+  "dcterms:modified": "2026-12-30T00:01:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-elyb--numbers-born-by-day-omega.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21476\n\nPages: birthday-grading, birthday-grading-substrate, birthday-grading-remark, birthday-grading-archimedean, standard-part-classical-limit, standard-part-functor, surreal-blowup-examples.\n\n## Done when\n- [x] One Lean theorem states the corrected claims (birthday_strata_every_item, difference_quotient_every_item).\n- [ ] Second reading; owner card (wording changes); merged."
+}

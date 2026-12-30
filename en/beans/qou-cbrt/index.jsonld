@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cbrt",
+  "dcterms:title": "Cube root of q from the volume form of colour",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-29T17:40:00Z",
+  "dcterms:modified": "2026-12-29T18:53:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cbrt.md"
+  },
+  "dcterms:description": "Thread \"Prove colour gives a cube root of q\". Branch claude/cube-root-of-q-2026-12-29, PR https://github.com/litlfred/qou/pull/21567 (owner tap 2026-12-29 17:41Z). Audit docs/audits/2026-12-29-cube-root-of-q.md.\n\n## Done\n- [x] Lean MathlibExt/StrandRootOfQ: r^k q = 1 for a volume form of degree k with crossing r c_q; k = 3 gives the cube root. No sorry.\n- [x] Meaning of the choice, dual, mirror image, same-q question, hypercharge Z/6 lemma, effect on N44.\n\n- [x] Page thm:volume-form-root-of-q.\n- [x] N44 narrowed: branch claude/n44-narrowing-2026-12-29, Lean MathlibExt/CellSplit, audit docs/audits/2026-12-29-n44-narrowed.md. PR https://github.com/litlfred/qou/pull/21570 (owner tap 18:03Z). Merged 2026-12-29 18:51Z.\n\n## Not done\n- [x] PR 21567: reviewed by two fresh reviewers, record in the block attestations. Merged 2026-12-29 18:24Z.\n- Open, optional: the unit value of the volume form is derived from N0 by hand, not in Lean."
+}

@@ -12,25 +12,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "MathlibExt.OrderPolytopeQEhrhart.kimSong",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/OrderPolytopeQEhrhart.lean",
-      "line": 123
-     },
-     "package": "qou",
-     "module": "MathlibExt.OrderPolytopeQEhrhart",
-     "href": "en/lean/qou/#/m/MathlibExt.OrderPolytopeQEhrhart/MathlibExt.OrderPolytopeQEhrhart.kimSong",
-     "description": {
-      "layer": "L2",
-      "text": "**Kim and Song, Proposition 2.2.** If `E([n])` is the weighted count of the lattice points of\nthe `n`-fold order polytope for every `n`, then\n`[m]! E = Σ_π q^(maj π) ∏ᵢ ([i - des π] + q^(i - des π) x)`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "QOU.MassTheory.QEhrhart.kimSong_one_element",
      "keyword": "theorem",
      "status": "partial",
@@ -44,6 +25,25 @@
      "description": {
       "layer": "L2",
       "text": "**Kim–Song Prop. 2.2 for the one-element poset.** The order polytope is `[0, 1]`, and the\nformula gives `E(x) = 1 + q x`; this equals Chapoton's segment polynomial for `a = 0, c = 1`.\n\nProved in part. Missing: posets with more than one element."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.OrderPolytopeQEhrhart.kimSong",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/OrderPolytopeQEhrhart.lean",
+      "line": 123
+     },
+     "package": "qou",
+     "module": "MathlibExt.OrderPolytopeQEhrhart",
+     "href": "en/lean/qou/#/m/MathlibExt.OrderPolytopeQEhrhart/MathlibExt.OrderPolytopeQEhrhart.kimSong",
+     "description": {
+      "layer": "L2",
+      "text": "**Kim and Song, Proposition 2.2.** If `E([n])` is the weighted count of the lattice points of\nthe `n`-fold order polytope for every `n`, then\n`[m]! E = Σ_π q^(maj π) ∏ᵢ ([i - des π] + q^(i - des π) x)`."
      },
      "usedBy": []
     }
@@ -136,14 +136,14 @@
     "pages": "4-7",
     "lean": [
      {
-      "name": "MathlibExt.OrderPolytopeQEhrhart.kimSong",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.OrderPolytopeQEhrhart/MathlibExt.OrderPolytopeQEhrhart.kimSong"
-     },
-     {
       "name": "QOU.MassTheory.QEhrhart.kimSong_one_element",
       "status": "partial",
       "href": "en/lean/qou/#/m/QOU.MassTheory.QEhrhartSegment/QOU.MassTheory.QEhrhart.kimSong_one_element"
+     },
+     {
+      "name": "MathlibExt.OrderPolytopeQEhrhart.kimSong",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.OrderPolytopeQEhrhart/MathlibExt.OrderPolytopeQEhrhart.kimSong"
      }
     ]
    },
@@ -155,14 +155,14 @@
     "pages": "4-7",
     "lean": [
      {
-      "name": "MathlibExt.OrderPolytopeQEhrhart.kimSong",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.OrderPolytopeQEhrhart/MathlibExt.OrderPolytopeQEhrhart.kimSong"
-     },
-     {
       "name": "QOU.MassTheory.QEhrhart.kimSong_one_element",
       "status": "partial",
       "href": "en/lean/qou/#/m/QOU.MassTheory.QEhrhartSegment/QOU.MassTheory.QEhrhart.kimSong_one_element"
+     },
+     {
+      "name": "MathlibExt.OrderPolytopeQEhrhart.kimSong",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.OrderPolytopeQEhrhart/MathlibExt.OrderPolytopeQEhrhart.kimSong"
      }
     ]
    },

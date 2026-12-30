@@ -39,25 +39,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "MathlibExt.QEhrhartPolynomial.chapoton",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartPolynomial.lean",
-      "line": 363
-     },
-     "package": "qou",
-     "module": "MathlibExt.QEhrhartPolynomial",
-     "href": "en/lean/qou/#/m/MathlibExt.QEhrhartPolynomial/MathlibExt.QEhrhartPolynomial.chapoton",
-     "description": {
-      "layer": "L2",
-      "text": "**Chapoton's theorem.** Let `s` list the vertices of a lattice polytope and let the integral form\n`ℓ` be non-negative at the vertices, with largest value `m`, and take different values at the ends of\nevery edge. There is a polynomial `L` over `ℚ(q)` with `L([t]) = Σ q^ℓ(x)`, over the lattice points\n`x` of the `t`-fold polytope, for every `t ≥ 0`. It is unique and has degree `m`. A product of\nfactors `1 - q^j` with `1 ≤ j ≤ m` clears the denominators of its coefficients, so these have poles\nonly at roots of unity of order at most `m`. The source prints \"less than `m`\", which fails for the\nsegment `[0, 2]`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "QOU.MassTheory.QEhrhart.chapoton_segment",
      "keyword": "theorem",
      "status": "partial",
@@ -71,6 +52,25 @@
      "description": {
       "layer": "L2",
       "text": "**Chapoton Thm 2.1, segment case.** For every dilation `n`, `L([n]_q) = W(n[a, a+c], q)`.\n\nProved in part. Missing: lattice polytopes other than a segment."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.QEhrhartPolynomial.chapoton",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartPolynomial.lean",
+      "line": 363
+     },
+     "package": "qou",
+     "module": "MathlibExt.QEhrhartPolynomial",
+     "href": "en/lean/qou/#/m/MathlibExt.QEhrhartPolynomial/MathlibExt.QEhrhartPolynomial.chapoton",
+     "description": {
+      "layer": "L2",
+      "text": "**Chapoton's theorem.** Let `s` list the vertices of a lattice polytope and let the integral form\n`ℓ` be non-negative at the vertices, with largest value `m`, and take different values at the ends of\nevery edge. There is a polynomial `L` over `ℚ(q)` with `L([t]) = Σ q^ℓ(x)`, over the lattice points\n`x` of the `t`-fold polytope, for every `t ≥ 0`. It is unique and has degree `m`. A product of\nfactors `1 - q^j` with `1 ≤ j ≤ m` clears the denominators of its coefficients, so these have poles\nonly at roots of unity of order at most `m`. The source prints \"less than `m`\", which fails for the\nsegment `[0, 2]`."
      },
      "usedBy": []
     }
@@ -166,14 +166,14 @@
     "pages": "5-6",
     "lean": [
      {
-      "name": "MathlibExt.QEhrhartPolynomial.chapoton",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/MathlibExt.QEhrhartPolynomial/MathlibExt.QEhrhartPolynomial.chapoton"
-     },
-     {
       "name": "QOU.MassTheory.QEhrhart.chapoton_segment",
       "status": "partial",
       "href": "en/lean/qou/#/m/QOU.MassTheory.QEhrhartSegment/QOU.MassTheory.QEhrhart.chapoton_segment"
+     },
+     {
+      "name": "MathlibExt.QEhrhartPolynomial.chapoton",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.QEhrhartPolynomial/MathlibExt.QEhrhartPolynomial.chapoton"
      }
     ]
    },

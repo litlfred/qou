@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tclu",
+  "dcterms:title": "Time clean-ups: pages about time follow the definitions of time and interaction",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T06:25:00Z",
+  "dcterms:modified": "2026-12-30T00:01:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-aajn/",
+    "dcterms:identifier": "qou-aajn",
+    "dcterms:title": "Stability Epic: Paper 5-Step / Archimedean-Wall Reorganization, Remark Purge, & Unwired-Lean Exposition Drain"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tclu--time-clean-ups-follow-the-definitions-of-time-and-interaction.md"
+  },
+  "dcterms:description": "Issue #21231. Four drafts in order, each opened after #21201 is in main: (1) direction and reversal, (2) fibre loop as the shadow of time, charge open, thermal circle, (3) step counts and Planck time with two merges, (4) names (pair coordinates). List of pages: https://claude.ai/artifact/98AUYnV2gKoBA3W1nozxMd\n\nStep 1 is on claude/project-thread-woydgz: lem:full-turn-reversal and nine pages.\n\n## Done when\n\nThe four pull requests are merged, and the pages on gravity's time direction are settled by N28.\n\n## 2026-12-28: the four clean-ups are merged\n\n#21243, #21244, #21245 and #21246 are in main (owner tap, DR-3641). Issue #21231 is closed.\n\nStill open, so this bean stays in progress:\n- the pages on gravity's time direction wait for their recheck (N28);\n- charge on the fibre loop is left open (owner);\n- two Lean files keep older time wording: the `comp_time` field in `computational-spacetime-observer.lean`, and `information-theoretic-time.lean`. No approval for these yet.\n\n## 2026-12-29 tracker hygiene (qou-w3yy)\nRe-issued bean ID from duplicate `qou-tcl4` (already owned since 2026-11-27 by `qou-tcl4--g4-flavour-rank-one-a-ge-2.md`) to `qou-tclu`, and set `parent: qou-aajn`."
+}

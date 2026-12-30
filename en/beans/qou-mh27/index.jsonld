@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-27T02:35:00Z",
-  "dcterms:modified": "2026-12-27T03:35:00Z",
+  "dcterms:modified": "2026-12-30T00:01:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-swrm/",
+    "dcterms:identifier": "qou-swrm",
+    "dcterms:title": "Milestone: Swarm management (one handover work item per live swarm)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mh27--handover-qou-merge-queue-2026-12-27.md"
   },

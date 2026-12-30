@@ -12,19 +12,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "deligneGoncharovBound_one",
-     "keyword": "theorem",
-     "status": "partial",
+     "name": "DeligneGoncharovBound",
+     "keyword": "def",
+     "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PolylogAtRoots/WeightOneBound.lean",
-      "line": 30
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PolylogAtRoots/Span.lean",
+      "line": 41
      },
      "package": "qou",
-     "module": "QOU.Transcendental.MathlibExt.PolylogAtRoots.WeightOneBound",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.PolylogAtRoots.WeightOneBound/deligneGoncharovBound_one",
+     "module": "QOU.Transcendental.MathlibExt.PolylogAtRoots.Span",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.PolylogAtRoots.Span/DeligneGoncharovBound",
      "description": {
       "layer": "L2",
-      "text": "**The bound of Deligne and Goncharov holds in weight one**, for every level `N`: the values of the convergent\nwords of weight one at the `N`-th roots of unity span a rational space of dimension at most `D(1, N)`.\n\nProved in part. Missing: the weights above one at a general level."
+      "text": "**The bound of Deligne and Goncharov**: the values of weight `w` at the `N`-th roots of unity span a rational space\nof dimension at most `D(w, N)`, for every `N ≥ 1`."
      },
      "usedBy": [
       {
@@ -68,19 +68,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "DeligneGoncharovBound",
-     "keyword": "def",
-     "status": "stated",
+     "name": "deligneGoncharovBound_one",
+     "keyword": "theorem",
+     "status": "partial",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PolylogAtRoots/Span.lean",
-      "line": 41
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PolylogAtRoots/WeightOneBound.lean",
+      "line": 30
      },
      "package": "qou",
-     "module": "QOU.Transcendental.MathlibExt.PolylogAtRoots.Span",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.PolylogAtRoots.Span/DeligneGoncharovBound",
+     "module": "QOU.Transcendental.MathlibExt.PolylogAtRoots.WeightOneBound",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.PolylogAtRoots.WeightOneBound/deligneGoncharovBound_one",
      "description": {
       "layer": "L2",
-      "text": "**The bound of Deligne and Goncharov**: the values of weight `w` at the `N`-th roots of unity span a rational space\nof dimension at most `D(w, N)`, for every `N ≥ 1`."
+      "text": "**The bound of Deligne and Goncharov holds in weight one**, for every level `N`: the values of the convergent\nwords of weight one at the `N`-th roots of unity span a rational space of dimension at most `D(1, N)`.\n\nProved in part. Missing: the weights above one at a general level."
      },
      "usedBy": [
       {
@@ -128,9 +128,9 @@
     "pages": "2-2",
     "lean": [
      {
-      "name": "deligneGoncharovBound_one",
-      "status": "partial",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.PolylogAtRoots.WeightOneBound/deligneGoncharovBound_one"
+      "name": "DeligneGoncharovBound",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.PolylogAtRoots.Span/DeligneGoncharovBound"
      },
      {
       "name": "deligneGoncharovBound_small",
@@ -138,9 +138,9 @@
       "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.PolylogAtRoots.SmallWeight/deligneGoncharovBound_small"
      },
      {
-      "name": "DeligneGoncharovBound",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.PolylogAtRoots.Span/DeligneGoncharovBound"
+      "name": "deligneGoncharovBound_one",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.PolylogAtRoots.WeightOneBound/deligneGoncharovBound_one"
      }
     ]
    }
@@ -157,12 +157,12 @@
     {
      "path": "folio/quantum-observable-universe/appendix-surreals",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/34ebbd0a6ca191cdc497b5b2f74dcebb4628314e/folio/quantum-observable-universe/appendix-surreals"
+     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/appendix-surreals"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PolylogAtRoots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/34ebbd0a6ca191cdc497b5b2f74dcebb4628314e/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PolylogAtRoots"
+     "href": "https://github.com/litlfred/qou/tree/4eaa1f927b6f58261489bd7d0a1e14195636de53/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/PolylogAtRoots"
     }
    ]
   }

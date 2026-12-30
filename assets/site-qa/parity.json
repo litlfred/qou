@@ -2,22 +2,31 @@
  "$schema": "site-parity-report/v1",
  "outcome": "published-with-shortfall",
  "shortfall": [
-  "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, code/, content/, drafts/, fred2005-formal-groups/, lean/, papers/, python-api/, rust-api/, schema-docs/ (against the last clean publish)"
+  "directories the current root serves and the candidate does not: qa-data/",
+  "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, content/, drafts/, fred2005-formal-groups/, lean/, papers/, python-api/, rust-api/, schema-docs/ (against the last clean publish)"
  ],
  "droppedByRuling": [
   {
    "what": "cat-harness-tools/",
    "ruling": "owner, 2026-11-10: the base IG's pages should not be in an IG's site, only cross referenced — another layer's pages are linked on its own site, not copied into a scoped (IG) site"
+  },
+  {
+   "what": "code/",
+   "ruling": "owner, 2026-11-10: the base IG's pages should not be in an IG's site, only cross referenced — another layer's pages are linked on its own site, not copied into a scoped (IG) site"
+  },
+  {
+   "what": "the theme's side bar (#site-nav)",
+   "ruling": "owner, 2026-10-15, \"Replace sidebar after build\": the rail pass replaces the theme's side bar on every page (one rail everywhere)"
   }
  ],
  "current": {
-  "pages": 110245,
+  "pages": 112317,
   "counts": {
-   "siteNav": 0,
-   "search": 88595,
-   "navbarRow": 88595,
-   "rail": 95537,
-   "translationMeta": 7757
+   "siteNav": 1,
+   "search": 89707,
+   "navbarRow": 89707,
+   "rail": 96679,
+   "translationMeta": 8706
   },
   "dirs": [
    "about",
@@ -27,6 +36,7 @@
    "attestation",
    "cat-harness",
    "cat-harness-tools",
+   "code",
    "computations",
    "contributing",
    "directory",
@@ -43,6 +53,7 @@
    "ns",
    "payload",
    "process",
+   "qa-data",
    "qou",
    "quantum-observable-universe",
    "ru",
@@ -66,12 +77,12 @@
   ]
  },
  "candidate": {
-  "pages": 110547,
+  "pages": 110595,
   "counts": {
    "siteNav": 0,
-   "search": 88800,
-   "navbarRow": 88800,
-   "rail": 95748,
+   "search": 88842,
+   "navbarRow": 88842,
+   "rail": 95793,
    "translationMeta": 7836
   },
   "dirs": [

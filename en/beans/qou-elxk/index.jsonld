@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-elxk",
+  "dcterms:title": "Existence of a Haar integral",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T23:47:00Z",
+  "dcterms:modified": "2026-12-30T00:01:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-elxk.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21457\n\nPages: haar-integral-hypotheses.\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its claims.\n- [ ] Second reading (signed 2026-12-29 at 2f74af4a2257); owner card (wording changes); merged.\n\n## Second reading, 2026-12-28 (thread \"Prove cited formal-group results in Lean\")\n\nRead at 2a34fcd3941f, `haar-integral-hypotheses` against `haar_integral_every_item`. The theorem compiles here and uses only `propext`,\n`Classical.choice`, `Quot.sound`.\n\n`IsInvariantOn D p` is right: for `x` in `D` it says `p(x_1) x_2 = p(x) 1`, with `Delta x` taken in `D (x) A`. That is a map of right\ncomodules `D -> K`. The lift `t` exists because `D` is a subcoalgebra, and it is unique because `A` is free over `K`, so the condition is\nneither empty nor too strong. Part 5 does mean non-split: a comodule projection of `D` onto `K 1` would be such a `p` with `p(1) = 1`,\nand every such `p` has `p(1) = 0`.\n\nAgree: the finite case over a commutative ring and rank one over a field; uniqueness, and kernels as subcoalgebra complements of the line\nof `1`, which is the projection in the page; integral if and only if a direct sum of simple subcoalgebras (independent, with supremum\neverything); `qSqNum q N` is `[N+1]_{q^2}`, so the shift is right; over a field, `q` not a root of unity gives all `q^n - 1` units; the\ncases `q^2 = 1` and `q` a root of unity with `q^2 != 1`. The correction for `q = 1` and `q = -1` in characteristic zero is right.\n\nOpen:\n1. Second bullet, the sentence on Peter-Weyl. The page has fixed an arbitrary field `k`, and says that for the coordinate algebra of\n`SU(2)` the sum of simple subcoalgebras is the Peter-Weyl decomposition. In characteristic `p` this is false: by the last bullet with\n`q = 1`, `[p] = p = 0`, so that algebra is not cosemisimple. The linked example is over the complex numbers. Say \"over `C`\" (or\n\"in characteristic zero\" only if that is what is proved) in this sentence. No change in Lean is needed.\n\nSettled at 2f74af4a2257. Clause 1: the Peter-Weyl sentence now says \"over C\", which is the case of the linked example. The next sentence\nis general again, \"the Haar integral of a cosemisimple `A` is the projection onto `k 1`\", and that is the item on kernels and complements\ntogether with uniqueness. No Lean file of this bean changed since 2a34fcd3941f, where the theorem compiled here on the standard axioms."
+}

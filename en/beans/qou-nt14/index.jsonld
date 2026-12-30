@@ -11,14 +11,14 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T16:30:00Z",
-  "dcterms:modified": "2026-12-11T16:30:00Z",
+  "dcterms:modified": "2026-12-30T00:01:49Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-nt00/",
-    "dcterms:identifier": "qou-nt00",
-    "dcterms:title": "Milestone: N-table to zero — strangle the named-choice register"
+    "@id": "../qou-0uga/",
+    "dcterms:identifier": "qou-0uga",
+    "dcterms:title": "Physics: Standard Model and named choices"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nt14--n-table-production-nuclear-arm-selected-constants.md"
   },
-  "dcterms:description": "Epic for the register group \"Production nuclear arm\" of the N-table milestone qou-nt00. Its children are one task per open named choice (decision-log records, kind named-choice)."
+  "dcterms:description": "Epic for the register group \"Production nuclear arm\" of the N-table milestone qou-nt00. Its children are one task per open named choice (decision-log records, kind named-choice).\n\n## 2026-12-29 tracker hygiene (qou-w3yy)\nRe-pointed `parent` from epic `qou-nt00` to nearest legal milestone ancestor `qou-0uga` (`epic` requires a `milestone` parent)."
 }

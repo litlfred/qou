@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-09-05T09:51:36Z",
-  "dcterms:modified": "2026-09-05T11:44:45Z",
+  "dcterms:modified": "2026-12-30T00:01:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-4cu3/",
+    "dcterms:identifier": "qou-4cu3",
+    "dcterms:title": "EPIC: the q-integer convention axis — Gaussian bracket vs classical (q^n-1)/(q-1), and qInt naming both"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8bxv--two-skein-normalisations-are-live-agents-7a-mandat.md"
   },

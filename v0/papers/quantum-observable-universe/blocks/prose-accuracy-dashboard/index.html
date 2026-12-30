@@ -119,6 +119,10 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><strong>Accuracy dashboard.</strong></p>
 <p>The model takes three measured inputs: the electron mass, the proton-to-electron mass ratio (which fixes <code class="language-math math-inline">q_0</code>), and the charged-pion mass. Every other entry below is computed from those three and compared with experiment. The full scorecard, with every observable, its uncertainty and its source, is <a href="https://github.com/litlfred/qou/blob/main/ACCURACY.md">ACCURACY.md</a> in the repository; this table is generated from the same computations and changes when they do.</p>
+<p>The table is in three parts by how each value was made, so an agreement that rests on a conjecture or a choice is never read beside one that does not.</p>
+<p><strong>Part 1. Derived from the calibrations, with no named conjecture and no choice</strong> (<code class="language-math math-inline">0</code> rows)</p>
+<p>No row is in this part yet. The three measured inputs fix the scale and <code class="language-math math-inline">q_0</code>; every other value below rests on a named conjecture, an identification or a choice.</p>
+<p><strong>Part 2. Conditional on a named conjecture or identification</strong> (<code class="language-math math-inline">34</code> rows)</p>
 <table>
 <thead>
 <tr>
@@ -140,27 +144,11 @@ addEventListener("DOMContentLoaded", () => {
 <td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
 </tr>
 <tr>
-<td>Muon mass, Type-B boundary pole (MeV)</td>
-<td><code class="language-math math-inline">105.6583754</code></td>
-<td><code class="language-math math-inline">105.6583755</code> <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span></td>
-<td><code class="language-math math-inline">-1.025</code> ppb (<code class="language-math math-inline">0.047\sigma</code>)</td>
-<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-selected">selected</a>; depends on rows <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-p">proton-to-electron mass ratio</a>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-e">electron mass</a></td>
-<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-within-1-sigma">within 1σ</a></td>
-</tr>
-<tr>
 <td>Tau-to-electron mass ratio</td>
 <td><code class="language-math math-inline">3477.44</code></td>
 <td><code class="language-math math-inline">3477.23</code> <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span></td>
 <td><code class="language-math math-inline">+61</code> ppm (<code class="language-math math-inline">0.9\sigma</code>)</td>
 <td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:lepton-equipartition">lepton-equipartition</a>; depends on rows <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-e">electron mass</a>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-mu">muon mass</a></td>
-<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-within-1-sigma">within 1σ</a></td>
-</tr>
-<tr>
-<td>Kaon-to-pion mass ratio</td>
-<td><code class="language-math math-inline">3.5371186</code></td>
-<td><code class="language-math math-inline">3.5371184</code> <span class="cite" data-keys="pdg2024">[<a href="../../../../../en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span></td>
-<td><code class="language-math math-inline">+51</code> ppb</td>
-<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-selected">selected</a></td>
 <td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-within-1-sigma">within 1σ</a></td>
 </tr>
 <tr>
@@ -380,22 +368,6 @@ addEventListener("DOMContentLoaded", () => {
 <td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
 </tr>
 <tr>
-<td>Deuteron binding, <code class="language-math math-inline">K_A</code> plaquette (MeV)</td>
-<td><code class="language-math math-inline">2.265</code></td>
-<td><code class="language-math math-inline">2.22457</code> <span class="cite" data-keys="ame2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span></td>
-<td><code class="language-math math-inline">+1.808\%</code></td>
-<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-selected">selected</a></td>
-<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
-</tr>
-<tr>
-<td>Helium-4 binding (MeV)</td>
-<td><code class="language-math math-inline">29.33</code></td>
-<td><code class="language-math math-inline">28.29566</code> <span class="cite" data-keys="ame2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span></td>
-<td><code class="language-math math-inline">+3.652\%</code></td>
-<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-selected">selected</a></td>
-<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
-</tr>
-<tr>
 <td>Helium-3–tritium Coulomb split, Watson–FCC Thomson–blob (MeV)</td>
 <td><code class="language-math math-inline">0.7578</code></td>
 <td><code class="language-math math-inline">0.7638</code> <span class="cite" data-keys="ame2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span></td>
@@ -434,6 +406,53 @@ addEventListener("DOMContentLoaded", () => {
 <td>median <code class="language-math math-inline">17.93\%</code> in <code class="language-math math-inline">Q_\alpha</code> (<code class="language-math math-inline">0.844\;\mathrm{dex}</code> <code class="language-math math-inline">6</code>-emitter WKB)</td>
 <td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a> on <a href="../../../../../en/quantum-observable-universe/#conj:lipkin-nogami-shared-core-qbeta-qalpha">lipkin-nogami-shared-core-qbeta-qalpha</a>, raw Thomas <code class="language-math math-inline">D_{\mathrm{Thomas}}(q_0) = (q_0 - 1)/(4q_0^2)</code> (<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-named-choice-n43">N43</a>(b)+(d)), selected constant <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-named-choice-n52">N52</a> (<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-named-choice-n51">N51</a>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-named-choice-n54">N54</a> derived)</td>
 <td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-not-compared">not compared</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Part 3. Resting on a selection (a choice or fit) or not yet classified</strong> (<code class="language-math math-inline">4</code> rows)</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Model</th>
+<th>Experiment</th>
+<th>Difference</th>
+<th>How it was made</th>
+<th>Agreement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Muon mass, Type-B boundary pole (MeV)</td>
+<td><code class="language-math math-inline">105.6583754</code></td>
+<td><code class="language-math math-inline">105.6583755</code> <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span></td>
+<td><code class="language-math math-inline">-1.025</code> ppb (<code class="language-math math-inline">0.047\sigma</code>)</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-selected">selected</a>; depends on rows <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-p">proton-to-electron mass ratio</a>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-row-m-e">electron mass</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-within-1-sigma">within 1σ</a></td>
+</tr>
+<tr>
+<td>Kaon-to-pion mass ratio</td>
+<td><code class="language-math math-inline">3.5371186</code></td>
+<td><code class="language-math math-inline">3.5371184</code> <span class="cite" data-keys="pdg2024">[<a href="../../../../../en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span></td>
+<td><code class="language-math math-inline">+51</code> ppb</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-selected">selected</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-within-1-sigma">within 1σ</a></td>
+</tr>
+<tr>
+<td>Deuteron binding, <code class="language-math math-inline">K_A</code> plaquette (MeV)</td>
+<td><code class="language-math math-inline">2.265</code></td>
+<td><code class="language-math math-inline">2.22457</code> <span class="cite" data-keys="ame2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span></td>
+<td><code class="language-math math-inline">+1.808\%</code></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-selected">selected</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
+</tr>
+<tr>
+<td>Helium-4 binding (MeV)</td>
+<td><code class="language-math math-inline">29.33</code></td>
+<td><code class="language-math math-inline">28.29566</code> <span class="cite" data-keys="ame2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span></td>
+<td><code class="language-math math-inline">+3.652\%</code></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-selected">selected</a></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-discrepant">discrepant</a></td>
 </tr>
 </tbody>
 </table>

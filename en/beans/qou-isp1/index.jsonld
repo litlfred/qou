@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-isp1",
+  "dcterms:title": "Independent strands: definition and splitting theorem in Volume I",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-29T16:36:30Z",
+  "dcterms:modified": "2026-12-30T00:01:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-isp1.md"
+  },
+  "dcterms:description": "Thread \"Prove independent strands always split\". PR: https://github.com/litlfred/qou/pull/21559 (branch claude/independent-strands-split-2026-12-29, head b1365fbaa509). Opened on the owner's tap, 2026-12-29 16:30Z.\n\n## Done\n- [x] Lean: MathlibExt/StrandsSplit and MathlibExt/StrandsSplitSimple compile, no sorry, standard axioms only.\n- [x] Pages def:independent-strands, prop:strands-split, prop:independent-strands-meet, prop:simple-strands-split, and a scope remark.\n- [x] Three strands, with the charge line L: L against V, then L with V against W.\n- [x] Audit docs/audits/2026-12-29-separated-strands.md, with the counterexample Sym^2 V tensor J.\n- [x] Strangler ratchets, paper preflight and KG check clean at b1365fbaa509.\n\n## Waits on\n- [ ] PR 21515, then PR 21525, merged. After that, retarget 21559 to main, regenerate the volume index and the KG nodes, and hand the head to the merge manager.\n\n## Not done, optional\n- check-sidecars.sh timed out, so it has no result for this branch.\n- The counterexamples were not checked against N1, W0 and W1.\n- The unit is written as a raw empty-set glyph; the notation work may replace it with its macro.\n\n## 2026-12-29 status-lag close (qou-y48h Batch 2)\nVerified 100% landed on `origin/main` (`728e4fdb41c8`) via merged PR `#21559` (`merge_commit_sha=169ca762e82906ac071663ede79e0a28c2b1c198`): `MathlibExt/StrandsSplit.lean` and `MathlibExt/StrandsSplitSimple.lean` (`0 sorry`), `def:independent-strands`, `prop:strands-split`, `prop:independent-strands-meet`, `prop:simple-strands-split`, and `docs/audits/2026-12-29-separated-strands.md` are all live on `origin/main`. Rule §13a verified (`0` open conjecture references)."
+}

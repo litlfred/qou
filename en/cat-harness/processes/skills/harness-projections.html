@@ -234,7 +234,7 @@
 
 <p><strong>Skill <code class="language-plaintext highlighter-rouge">harness-projections</code>:</strong> Who may write under <code class="language-plaintext highlighter-rouge">.claude/</code>, and when. The generated projections of the knowledge graph (<code class="language-plaintext highlighter-rouge">.claude/commands/*.md</code> from <code class="language-plaintext highlighter-rouge">skill:commands</code>, the assembled agent memory under <code class="language-plaintext highlighter-rouge">.claude/agents/</code> and <code class="language-plaintext highlighter-rouge">.claude/agent-memory/</code>) are written by CI, which commits them to the PR branch, and never by an agent. A hand-edited <code class="language-plaintext highlighter-rouge">.claude/</code> file (<code class="language-plaintext highlighter-rouge">settings.json</code>, its hooks, a hand-written command or agent definition) changes only with the owner’s explicit consent to that change: the agent shows the exact diff and the reason, asks first, and records the consent. Read before staging any path under <code class="language-plaintext highlighter-rouge">.claude/</code>.</p>
 
-<p><strong>Named by:</strong> <a href="../human-translation-workflow.html">Human Translation Workflow</a>, <a href="../translation-review-adjudication.html">Translation review and adjudication</a>, <a href="../kg-separation-cutover.html">Cut over to the separated graph</a>, <a href="../kg-separation-move.html">Move the graph into its repositories</a>, <a href="../kg-separation-prepare.html">Prepare a graph to stand alone</a>, <a href="../kg-to-portal.html">KG to public portal</a>, <a href="../mount-dependency.html">Remote-mount a dependency</a>, <a href="../mount-subgraph.html">Mount a declared subgraph</a>, <a href="../slice-sqlite-publish.html">Build and publish a per-slice SQLite file</a>, <a href="../sub-kg-lifecycle.html">A sub-KG is staged in place, then leaves for its own repository</a>, <a href="../actor-role-administration.html">Actor and role administration</a>, <a href="../render-kg-to-cdn.html">Render a Knowledge Graph to a CDN</a>, <a href="../archimate-publish.html">Publish an ArchiMate model — every picture derived from it</a>, <a href="../harness-default-rendering.html">A harness’s default rendering</a>, <a href="../staging-render-log.html">Render log — the publish branch keeps its own history</a>, <a href="../web-app-publish.html">Publish a web app — declared, translated, built at its own route</a>, <a href="../folio-review-publish.html">Review and publish a folio</a>, <a href="../visual-business-diagram.html">Draw a business diagram</a>, <a href="../visual-computed.html">Draw a math or data visual</a>, <a href="../formalized-publication-authoring.html">Formalized Scientific Publication Authoring</a>, <a href="../lean-docs-publish.html">Publish a folio’s Lean render with the harness chrome</a>, <a href="../atomic-mass-drift-check.html">Is AtomicMass.lean still in sync with its data table?</a></p>
+<p><strong>Named by:</strong> <a href="../atomic-mass-drift-check.html">Is AtomicMass.lean still in sync with its data table?</a></p>
 
 <p><code class="language-plaintext highlighter-rouge">.claude/</code> is what the Claude Code harness reads before any skill is loaded:
 the slash commands a person can type, the memory injected into a subagent, and
@@ -246,7 +246,7 @@ config files, and some of them are projections of the graph: CI writes the
 projections, and a person consents to each hand edit. <code class="language-plaintext highlighter-rouge">.claude/</code> is named here
 because it is the agent-host directory the generators write. Which files a Tool reads, and which of them are
 generated, belongs to that Tool’s adapter. Securing what the agent may do at
-all is <a href="agent-permissions.html"><code class="language-plaintext highlighter-rouge">agent-permissions</code></a>.</p>
+all is <a href="https://github.com/litlfred/cat-harness/blob/main/skills/conduct/conduct-core/agent-permissions.md"><code class="language-plaintext highlighter-rouge">agent-permissions</code></a>.</p>
 <h2 id="two-kinds-of-file-two-writers">
   
   
@@ -284,7 +284,7 @@ all is <a href="agent-permissions.html"><code class="language-plaintext highligh
 <p><strong>The rule for a projection: edit the source, not the projection.</strong> To change a
 slash command, change the skill’s <code class="language-plaintext highlighter-rouge">user_invocable</code> or description. To change
 what a subagent remembers, add or edit a node under <code class="language-plaintext highlighter-rouge">memory/</code>
-(<a href="agent-memory.html"><code class="language-plaintext highlighter-rouge">agent-memory</code></a>). Push the source change and let CI write
+(<a href="https://github.com/litlfred/cat-harness/blob/main/skills/conduct/conduct-core/agent-memory.md"><code class="language-plaintext highlighter-rouge">agent-memory</code></a>). Push the source change and let CI write
 the projection. You may run a generator locally in its <code class="language-plaintext highlighter-rouge">--check</code> form, or into
 a scratch tree, to see what it would write. Do not stage or commit anything it
 writes under <code class="language-plaintext highlighter-rouge">.claude/</code>.</p>
@@ -317,7 +317,7 @@ it.</li>
 the change does to every later session (a hook that runs on every tool call;
 a permission that stops a prompt).</li>
   <li><strong>Ask, and wait.</strong> The order is context, diff, recommendation, question
-(<a href="interaction-modality.html"><code class="language-plaintext highlighter-rouge">interaction-modality</code></a> §4.1). “Go ahead”
+(<a href="https://github.com/litlfred/cat-harness/blob/main/skills/conduct/conduct-core/interaction-modality.md"><code class="language-plaintext highlighter-rouge">interaction-modality</code></a> §4.1). “Go ahead”
 discharges this question, for this diff only.</li>
   <li>
     <p><strong>Record the consent</strong> in the commit that makes the change, and as a comment
@@ -335,7 +335,7 @@ on the PR:</p>
 
 <p><strong>A standing waiver does not reach this.</strong> Consent is per change, so there is
 no gate class for it in
-<a href="confirmation-waiver.html"><code class="language-plaintext highlighter-rouge">confirmation-waiver</code></a>’s table, and a waiver that
+<a href="https://github.com/litlfred/cat-harness/blob/main/skills/conduct/conduct-core/confirmation-waiver.md"><code class="language-plaintext highlighter-rouge">confirmation-waiver</code></a>’s table, and a waiver that
 claims one is not a waiver. A broad instruction such as “fix the hooks” or “make
 the session start work” authorises the investigation. It does not authorise the
 edit. Bring the diff back.</p>

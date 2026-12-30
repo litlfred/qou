@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-22T15:16:37Z",
-  "dcterms:modified": "2026-12-22T15:16:37Z",
+  "dcterms:modified": "2026-12-30T00:01:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8ffl/",
+    "dcterms:identifier": "qou-8ffl",
+    "dcterms:title": "EPIC: Multi-Crossing H_4(q) Full-Twist + Groebner-Shirshov Nuclear Compute & Paper/Lean Derivations (^4He, ^12C, ^56Fe..^238U) & Retirement of alpha_cluster_recursion.py"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yrxx--re-derive-the-atom-tower-on-the-full-twist-nucleon.md"
   },

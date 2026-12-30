@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-elxn",
+  "dcterms:title": "Compatibility of the braid action with the lifting theorem",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-29T00:38:00Z",
+  "dcterms:modified": "2026-12-30T00:01:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-elxn.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21462\n\nPages: braid-lifting-compatibility.\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its claims.\n- [ ] Second reading (signed 2026-12-29 at b68361b3fc6b); owner card (wording changes); merged.\n\n## Second reading, 2026-12-28 (thread \"Prove cited formal-group results in Lean\")\n\nRead at f2dac49ba7ae, `braid-lifting-compatibility` against `braid_lifting_every_item`. The theorem compiles here and uses only `propext`,\n`Classical.choice`, `Quot.sound`.\n\nAgree: naturality for every morphism, so for `l_n` and for `r_n`; the tensor powers intertwine every braid (`k = n + 1` strands); the\naction on the lower level from the action on the next one; the maps into the limit intertwine the actions, for every colimit. The\nsentence on uniqueness is item 5: the diagram over the natural numbers is filtered, \"preserves direct limits in each variable\" is the\ntwo hypotheses on `tensorLeft` and `tensorRight`, and uniqueness is for each braid among all endomorphisms, which is stronger than among\nactions. The correction from `A_infinity` to its tensor powers, and the condition that the limit exists in `C`, are right.\n\nOpen:\n1. \"As the tensor product of modules does\" is not in the theorem. It is true, and short: over a commutative ring `R`, `tensorLeft W` on\n`ModuleCat R` is a left adjoint (`ihom.adjunction W`), and `tensorRight W` is isomorphic to it by `BraidedCategory.tensorLeftIsoTensorRight`.\nBoth statements compile here for diagrams over the natural numbers. Add them as an item.\n\nSettled at b68361b3fc6b. Clause 1: item 6 states, for modules over every commutative ring, that the tensor product preserves colimits in\neach variable, for the same small shapes as item 4. The theorem compiles here on `propext`, `Classical.choice`, `Quot.sound`."
+}

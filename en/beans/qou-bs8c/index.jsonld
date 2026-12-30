@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-28T17:50:44Z",
-  "dcterms:modified": "2026-12-28T19:06:27Z",
+  "dcterms:modified": "2026-12-30T00:01:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-xst1/",
+    "dcterms:identifier": "qou-xst1",
+    "dcterms:title": "Exchange Stokes: one statement for non-abelian Stokes, edge gluing and the folding, from the D² pairing"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bs8c--gap-from-least-categorical-action-to-the-q-ilp-fol.md"
   },
