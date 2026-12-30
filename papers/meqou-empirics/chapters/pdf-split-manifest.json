@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 141,
+  "total_pages": 142,
   "outputs": [
     {
       "slug": "predicted-spectra",
@@ -25,7 +25,7 @@
       "title": "Pre-Registered Predictions and Falsifiers",
       "pages": [
         126,
-        133
+        134
       ],
       "path": "predictions-and-falsifiers.pdf"
     },
@@ -33,8 +33,8 @@
       "slug": "glossary",
       "title": "Glossary of Definitions",
       "pages": [
-        134,
-        141
+        135,
+        142
       ],
       "path": "glossary.pdf"
     },
