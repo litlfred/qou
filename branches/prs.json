@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T13:51:58Z",
- "generatedBy": "preview-index.yml run 52763597963",
+ "generatedAt": "2026-12-30T13:54:47Z",
+ "generatedBy": "preview-index.yml run 52764069722",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,64 @@
   }
  },
  "prs": [
+  {
+   "number": 21792,
+   "title": "lean,qa(qou-rlct): promote remaining 2 Tier-(d) sidecar theorems to Stage-T2 library modules",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "dfe9c6e3ea8da4e28857700395941764b2c6a543",
+   "branch": "claude/rlct-promote-remaining-2-sidecars-2026-12-30",
+   "updatedAt": "2026-12-30T13:54:32Z",
+   "createdAt": "2026-12-30T13:54:30Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
+   }
+  },
+  {
+   "number": 21791,
+   "title": "MassTheory(F31): Cusp-Neutrality Derivation of ker(eps_0), 4-Sector (V, W) Scan & Zero-F30 Heavy-Hadron Spectroscopy",
+   "stage": "ready",
+   "labels": [],
+   "head": "6c9ee75023f372afefc6254f2a65b0fd50349b93",
+   "branch": "antigravity/w7-vw-koszul-cusp-neutrality-and-hadrons",
+   "updatedAt": "2026-12-30T13:53:05Z",
+   "createdAt": "2026-12-30T13:53:05Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21790,
+   "title": "alpha(qou-afb4,qou-d0g8): 4D Schatten-moment tightening (1.83e6x gain) & Chebyshev/Kummer L=24 conceptual reason",
+   "stage": "ready",
+   "labels": [],
+   "head": "dd247409cfc84396302b54444009cbf790b7ae72",
+   "branch": "antigravity/alpha-schatten-moments-and-chebyshev-l24-reason-2026-12-30",
+   "updatedAt": "2026-12-30T13:52:58Z",
+   "createdAt": "2026-12-30T13:52:57Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21789,
+   "title": "qa(attestations): qou-vstf Batch 4B cold re-review 18 stale proof-* fail blocks",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "0a982163193025947023063dbe0e7c20011424e8",
+   "branch": "claude/vstf-batch4b-proof-qa-rereview-2026-12-30",
+   "updatedAt": "2026-12-30T13:52:26Z",
+   "createdAt": "2026-12-30T13:52:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
+   }
+  },
   {
    "number": 21758,
    "title": "Accuracy page: status word External formula for 80 rows, and a ledger of imported formulas",
@@ -327,23 +385,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
-   }
-  },
-  {
-   "number": 21773,
-   "title": "bib(references): enrich 21 disjoint CSL-JSON records from cold citation audit samples 16\u201317 (qou-au9r, qou-augc, qou-auhc)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a02c0b226eef20b1d55f1831d82531f276452982",
-   "branch": "claude/bibliography-csl-hygiene-batch5-2026-12-30",
-   "updatedAt": "2026-12-30T13:29:42Z",
-   "createdAt": "2026-12-30T13:29:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
    }
   },
   {
@@ -636,23 +677,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
-   "number": 21749,
-   "title": "Carrier lint: restore the baseline swept off main",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ebfc31703fe1683e9fb2b1f0952a4b9afd1eb863",
-   "branch": "claude/carrier-lint-baseline-restore-2026-12-30",
-   "updatedAt": "2026-12-30T12:38:46Z",
-   "createdAt": "2026-12-30T12:37:57Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSvKFzH2GwGT1vKdZ"
    }
   },
   {
@@ -1127,40 +1151,6 @@
    }
   },
   {
-   "number": 21713,
-   "title": "chore(audits): Wave-6 q0Anchor/helium-CWD fixes, 5-vol mirror-drift fix & 3 baseline shrinks (qou-rlqb)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "73e9566ba9c464f46da689f27e76e9eebc9f8cab",
-   "branch": "claude/stabilize-precision-compute-ratchets-wave6-2026-12-30",
-   "updatedAt": "2026-12-30T05:09:07Z",
-   "createdAt": "2026-12-30T05:09:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
-   }
-  },
-  {
-   "number": 21711,
-   "title": "chore(bib): fix 15 CSL-JSON metadata defects and 3 disjoint Lean -- Ref comments",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "bd4543ac254bf5ad1c564579ece2e7142d72e5d5",
-   "branch": "claude/bibliography-csl-hygiene-and-au3d-refs-2026-12-30",
-   "updatedAt": "2026-12-30T05:01:44Z",
-   "createdAt": "2026-12-30T05:01:42Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
    "number": 21687,
    "title": "Pull the Galois braid cells and the Reeb divisor up to Volume 1",
    "stage": "draft",
@@ -1206,57 +1196,6 @@
    }
   },
   {
-   "number": 21678,
-   "title": "qa(attestations): migrate and cold-review 15 legacy .qa.json proved blocks to 4-key attestations (qou-5vkl)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "58c5043e7d71912cfed4b11cc3afbd7f86895f40",
-   "branch": "claude/stabilize-qa-store-migrations-batch2-2026-12-30",
-   "updatedAt": "2026-12-30T04:10:59Z",
-   "createdAt": "2026-12-30T01:11:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_07f1ab4f40d2427a81101017b4d5f3de"
-   }
-  },
-  {
-   "number": 21690,
-   "title": "lean(m8zb): attach @[deprecated] to remaining duplicate cellContent and axialDistance helpers",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "be619c53e2870168f621aeb61bbca6ae206186ff",
-   "branch": "claude/m8zb-deprecate-cellcontent-copies-2026-12-30",
-   "updatedAt": "2026-12-30T04:10:58Z",
-   "createdAt": "2026-12-30T01:50:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_553e3ab2d4054519984f5c6e8f19df5d"
-   }
-  },
-  {
-   "number": 21684,
-   "title": "qa(stabilization): cold 3-round-trip independent attestations on 14 propositions",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3d62dea0af0e4b736a30d490ef81fce4a9bbfb85",
-   "branch": "claude/stabilize-wave5-cold-qa-attestations-2026-12-30",
-   "updatedAt": "2026-12-30T04:10:09Z",
-   "createdAt": "2026-12-30T01:32:45Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
    "number": 21669,
    "title": "qa(attestations): migrate 8 legacy .qa.json stores and cold-review 15 result-completeness blocks (qou-5vkl)",
    "stage": "merge",
@@ -1274,23 +1213,6 @@
    }
   },
   {
-   "number": 21680,
-   "title": "qa(stabilization): cold 3-round-trip independent attestations on 11 results",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "00fe27c960c30d53d5ac0612099490f435401809",
-   "branch": "claude/stabilize-wave4-cold-qa-attestations-2026-12-30",
-   "updatedAt": "2026-12-30T04:09:46Z",
-   "createdAt": "2026-12-30T01:17:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
    "number": 21707,
    "title": "fix(lean): resolve MathlibExt SL2ClebschGordan vs Sl2ClebschGordan case collision (SL2GroupClebschGordan & Sl2LieClebschGordan)",
    "stage": "merge",
@@ -1305,74 +1227,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_61627919c59b4302a5e0f204c5ba1f13"
-   }
-  },
-  {
-   "number": 21703,
-   "title": "lean(electrical): restate TetFlipWindow and MarkovKron* ring-first at Stage T2 (qou-en18)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a8f5d8d78b010c097c0b65c1c0a921339cb256b5",
-   "branch": "claude/en18-electrical-ringfirst-2026-12-30",
-   "updatedAt": "2026-12-30T02:55:42Z",
-   "createdAt": "2026-12-30T02:55:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_61627919c59b4302a5e0f204c5ba1f13"
-   }
-  },
-  {
-   "number": 21699,
-   "title": "chore(computations): Wave-5 zero-drift precision/cwd fixes & short-decimal-padding shrink (qou-rlqb)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "dbe8ec78ffa647271302da46ca0ea4c952e61d58",
-   "branch": "claude/stabilize-precision-compute-ratchets-wave5-2026-12-30",
-   "updatedAt": "2026-12-30T02:53:09Z",
-   "createdAt": "2026-12-30T02:53:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
-   }
-  },
-  {
-   "number": 21697,
-   "title": "lean(citations): repoint 760 dangling -- Ref: comments to canonical keys (qou-au3d)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ca31cae62b1ed25e433dd0b52961cd9573e1bd0b",
-   "branch": "claude/au3d-repoint-dangling-lean-ref-comments-2026-12-30",
-   "updatedAt": "2026-12-30T02:43:18Z",
-   "createdAt": "2026-12-30T02:43:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 21673,
-   "title": "Drain disjoint post-hoc comparison MIX regression in n20_f5 Weinberg period probe (qou-5vkl)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2774e07b1c15ee290d91aa06d98eedd3785be6aa",
-   "branch": "claude/stabilize-measured-input-ratchet-2026-12-30",
-   "updatedAt": "2026-12-30T01:04:18Z",
-   "createdAt": "2026-12-30T01:04:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
    }
   },
   {
