@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T21:06:14Z",
- "generatedBy": "preview-index.yml run 52839708951",
+ "generatedAt": "2026-12-30T21:10:54Z",
+ "generatedBy": "preview-index.yml run 52840477304",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,20 @@
   }
  },
  "prs": [
+  {
+   "number": 21902,
+   "title": "feat(ntable,lean): active counted N-table reduction (N69, N28, N47, N5, N18(1)) in pure Stage-T2 [CommRing R]",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b6dfa497519fd1d9fd3d6966542e8974baad2c31",
+   "branch": "antigravity/w10-ntable-n69-n28-n47-closure-2026-12-30",
+   "updatedAt": "2026-12-30T21:10:23Z",
+   "createdAt": "2026-12-30T18:41:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22030,
    "title": "feat(composite-pdf): Option P2 Phase 3 \u2014 repin platform & declare meqou-complete CompositePublication",
@@ -1622,34 +1636,6 @@
    "branch": "antigravity/w5-chiral-anomaly-hlbl-g2-2026-12-30",
    "updatedAt": "2026-12-30T18:43:00Z",
    "createdAt": "2026-12-30T18:42:59Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21902,
-   "title": "feat(ntable,lean): active counted N-table reduction (N69, N28, N47, N5, N18(1)) in pure Stage-T2 [CommRing R]",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "167d97b910a820c541152cb990f3c33b26f1ed3e",
-   "branch": "antigravity/w10-ntable-n69-n28-n47-closure-2026-12-30",
-   "updatedAt": "2026-12-30T18:41:45Z",
-   "createdAt": "2026-12-30T18:41:44Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21900,
-   "title": "StandardModel: Precision EW Collider Benchmarks \u2014 M_W Custodial Audit, Top t\u2192bW Helicity Fractions, & Hadronic \u03c4 R_\u03c4 / 4-Loop \u03b1_s Running",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "cb104294db2a99652ee195906a5995e709c6d438",
-   "branch": "antigravity/w4-m13-mw-top-helicity-rtau-2026-12-30",
-   "updatedAt": "2026-12-30T18:40:45Z",
-   "createdAt": "2026-12-30T18:40:44Z",
    "author": "litlfred",
    "thread": {}
   },
