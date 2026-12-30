@@ -1,0 +1,2646 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T17:39:49.631189+00:00",
+  "commitSha": "2257a9903b99adfbcf54d291a70dc973759df1cd",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy exact polynomial-ring verification of Stage-T2 Lean module"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_under_1e80",
+      "computed": "4.8125355480745097824e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Independent python-flint (120 dps) vs mpmath (110 dps) cross-certification"
+    },
+    {
+      "name": "flint_ball_radius_under_1e80",
+      "computed": "9.6031451485291782835e-120",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "python-flint rigorous arb interval enclosure"
+    },
+    {
+      "name": "fourth_power_quenching_hierarchy_exact",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "81/256=0.3164 < Q1^4=0.32099077 < q_surf^4=0.58981044 < 1; lengthening: q_surf^-4=1.69546x, Q1^-4=3.11535x, Q1^-8=9.70543x; triple_id_err=0.0"
+    },
+    {
+      "name": "twonu_effective_nme_and_gA_bench",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "q_surf vs q_F(0.88)=-0.4146526561%, D3*Q1 vs 48Ca(0.98)=-2.022198265%, D3*Q1 vs Horoi(0.94)=2.147069894%, max_Barabash_Meff_rel_err=1.08236%"
+    },
+    {
+      "name": "zeronu_all_NO_windows_clear_current_limits",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 4 isotopes x 5 #21770 NO arms x 2 PMNS octants x 4 axial arms strictly clear 90% CL limits"
+    },
+    {
+      "name": "zeronu_exact_isotope_and_2nu_0nu_cancellations",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "max_isotope_ratio_err=2.8535792e-111, max_2nu_0nu_gA4_cancel_err=3.1210907e-111"
+    },
+    {
+      "name": "anti_fit_and_honest_non_retirement",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "selected='none', fitted_parameters=0, fake_retirements=0, qou-d0g1..d0g4 all OPEN"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 15,
+  "computation": "double-beta-fourth-power-quenching-and-0nu-discovery",
+  "scriptFile": "double_beta_fourth_power_quenching_and_0nu_discovery_probe.py",
+  "scriptHash": "2a78f856ffa4",
+  "scriptCommitSha": "2257a9903b99adfbcf54d291a70dc973759df1cd",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 85,
+    "guard_digits": 25,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/double_beta_fourth_power_quenching_and_0nu_discovery_probe.py",
+      "--write"
+    ],
+    "reproduce": "python3 -u computations/standard_model/double_beta_fourth_power_quenching_and_0nu_discovery_probe.py --write"
+  },
+  "description": "Certified 85-dps dual FLINT+mpmath witness for double-beta (2nubb) fourth-power axial quenching (Q1=[3]_q/[2]_q^2, q_surf=1-s4^2/2, Q1^2) across 6 flagship isotopes and zero-fit 0nubb discovery half-life windows (76Ge LEGEND-1000, 136Xe nEXO, 100Mo CUPID, 130Te CUORE) using #21770 zero-cancellation normal ordering and #21822 PMNS. selected=none, fitted_parameters=0, fake_retirements=0.",
+  "parameters": {
+    "work_dps": 110,
+    "out_dps": 85,
+    "flint_dps": 120,
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0
+  },
+  "data": {
+    "anti_fit_declaration": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "q0Anchor": "proton",
+      "comparison_boundary_isolated": true,
+      "open_workitems": {
+        "qou-d0g1": "OPEN (bare K3 / D3 axial derivation from microscopic braid dynamics open)",
+        "qou-d0g2": "OPEN (microscopic Koszul gamma-W box matching open)",
+        "qou-d0g3": "OPEN (microscopic braided 1-photon EM self-energy open)",
+        "qou-d0g4": "OPEN (microscopic many-body derivation of 2nubb/0nubb Q1/q_surf quenching open)"
+      }
+    },
+    "lean_companion_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/DoubleBetaFourthPowerQuenchingAnd0nuDiscoveryBridge.lean",
+    "lean_commring_symbolic_verification": {
+      "defects_by_theorem": {
+        "fourth_power_sub_factorization": 0,
+        "q_bulk_fourth_power_triple_identity_q2": 0,
+        "q_bulk_fourth_power_triple_identity_q3": 0,
+        "q_surf_fourth_power_cleared_identity": 0,
+        "zeronu_quenching_half_life_lengthening": 0,
+        "zeronu_isotope_ratio_cancellation_with_gA": 0,
+        "twonu_over_zeronu_gA4_cancellation": 0
+      },
+      "total_defects": 0
+    },
+    "precision_certification": {
+      "work_dps": 110,
+      "output_dps": 85,
+      "flint_dps": 120,
+      "certified_quantity_count": 132,
+      "max_dual_engine_rel_diff": "4.8125355480745097824e-110",
+      "max_flint_rel_ball_radius": "9.6031451485291782835e-120",
+      "triple_identity_4th_power_err": "0.0",
+      "max_isotope_ratio_cancellation_err": "2.8535792252006365068e-111",
+      "max_2nu_0nu_gA4_cancellation_err": "3.12109070969673083e-111"
+    },
+    "q0_proton": "1.1099785827513808075916690956107688798744991218735787360728142402",
+    "part1_tier1_fourth_power_quenching_ladder": {
+      "epistemic_tier": "Tier-1 exact closed-form QOU algebra",
+      "q2_proton": "2.010896866707122299752491978091862815889240748484132916763932425908050125108114345747",
+      "q3_proton": "3.043706208532521989402019335677388309768213960713506109035950796869077378907994946571",
+      "s4_fcc_edge_share": "0.4972905456049155559958392316648696318481907303285139763485275550767600541763473207338",
+      "q_bulk_Q1": "0.7527021132519654015937793516202361378301755988749046813260281571031679641636802336367",
+      "q_surf_midpoint": "0.8763510566259827007968896758101180689150877994374523406630140785515839820818401168183",
+      "q_bulk2_Q1_sq": "0.566560471293974549428549134840957935233064331645053306117036382534727810297520221961",
+      "q_bulk_Q1_fourth": "0.3209907676328505594589241930759897542157407974693993518905584393364641502820626179153",
+      "q_surf_fourth": "0.5898104440322859974502932934997329390922442934014519696588341479623880527416866043898",
+      "q_bulk2_fourth": "0.1030350729055266623546981940681094264438437499636449768057656669756342034702491077445",
+      "half_life_lengthening_surf": "1.695459973823828022292615683715567028950992558483061663488088897904362969868535486988",
+      "half_life_lengthening_bulk_Q1": "3.115354399051752867543625091604591975194863308785348879214252312171093337235110319773",
+      "half_life_lengthening_bulk2_Q1sq": "9.705433031691108248128471866373275160469711352841419091457063467037441244746750425774",
+      "ratio_surf_over_bulk_fourth": "1.837468561422649861968723593342995028705686598862306979882614790494747965460257433431",
+      "axial_coupling_by_quenching_matrix": {
+        "D0_K3_bare": {
+          "g_A_free": "1.259091425546534624020350949509633991244237206949510604481894269571763069968317516511",
+          "regimes": {
+            "Q0_unquenched": {
+              "description": "Free-nucleon axial coupling (q = 1)",
+              "q_factor": "1.0",
+              "q_fourth_power": "1.0",
+              "half_life_lengthening_factor": "1.0",
+              "g_A_eff": "1.259091425546534624020350949509633991244237206949510604481894269571763069968317516511",
+              "g_A_eff_fourth": "2.513211657551402855866222578771070632873972137107776173414789067643163031170918160145"
+            },
+            "Q_surf_FCC_midpoint": {
+              "description": "Surface FCC midpoint / high-q fundamental medium q_surf = 1 - s_4^2/2 = 0.87635",
+              "q_factor": "0.8763510566259827007968896758101180689150877994374523406630140785515839820818401168183",
+              "q_fourth_power": "0.5898104440322859974502932934997329390922442934014519696588341479623880527416866043898",
+              "half_life_lengthening_factor": "1.695459973823828022292615683715567028950992558483061663488088897904362969868535486988",
+              "g_A_eff": "1.103406101166420446014623197600191960885114729216628100104041230818574910347354465498",
+              "g_A_eff_fourth": "1.482318483687510416409076718278822595836952811090842632712098750126821478946743236899"
+            },
+            "Q_bulk_Q1_FCC_JW": {
+              "description": "Bulk FCC / Jones-Wenzl triple identity Q_1 = [3]_q/[2]_q^2 = 1 - s_4^2 = 0.75270",
+              "q_factor": "0.7527021132519654015937793516202361378301755988749046813260281571031679641636802336367",
+              "q_fourth_power": "0.3209907676328505594589241930759897542157407974693993518905584393364641502820626179153",
+              "half_life_lengthening_factor": "3.115354399051752867543625091604591975194863308785348879214252312171093337235110319773",
+              "g_A_eff": "0.947720776786306268008895445690749930525992251483745595726188192065386750726391414486",
+              "g_A_eff_fourth": "0.8067177391812535481505847354925275158468524591722261555066447456716159687109309325111"
+            },
+            "Q_bulk2_Q1_sq": {
+              "description": "Double-bulk iterated Q_1^2 = 0.56656 (truncated-ISM model-space benchmark)",
+              "q_factor": "0.566560471293974549428549134840957935233064331645053306117036382534727810297520221961",
+              "q_fourth_power": "0.1030350729055266623546981940681094264438437499636449768057656669756342034702491077445",
+              "half_life_lengthening_factor": "9.705433031691108248128471866373275160469711352841419091457063467037441244746750425774",
+              "g_A_eff": "0.7133514314598469235171700832523785056429676349217413754043954217023466547312401236063",
+              "g_A_eff_fourth": "0.2589489463628283010086224235059130441488542932653822845451328859893874473740490009711"
+            }
+          }
+        },
+        "D1_Koszul_linear": {
+          "g_A_free": "1.272811576982795813013770187307799678847219327574137604415334885377767376830831208798",
+          "regimes": {
+            "Q0_unquenched": {
+              "description": "Free-nucleon axial coupling (q = 1)",
+              "q_factor": "1.0",
+              "q_fourth_power": "1.0",
+              "half_life_lengthening_factor": "1.0",
+              "g_A_eff": "1.272811576982795813013770187307799678847219327574137604415334885377767376830831208798",
+              "g_A_eff_fourth": "2.624559768456163780761306335449729125194819628285761575155887451514890877768613469816"
+            },
+            "Q_surf_FCC_midpoint": {
+              "description": "Surface FCC midpoint / high-q fundamental medium q_surf = 1 - s_4^2/2 = 0.87635",
+              "q_factor": "0.8763510566259827007968896758101180689150877994374523406630140785515839820818401168183",
+              "q_fourth_power": "0.5898104440322859974502932934997329390922442934014519696588341479623880527416866043898",
+              "half_life_lengthening_factor": "1.695459973823828022292615683715567028950992558483061663488088897904362969868535486988",
+              "g_A_eff": "1.115429770374656433132234827716748337486637947852427107636482559364316725584314882116",
+              "g_A_eff_fourth": "1.547992762422403684060062808313808350973496656573730218673400523269833186960588247783"
+            },
+            "Q_bulk_Q1_FCC_JW": {
+              "description": "Bulk FCC / Jones-Wenzl triple identity Q_1 = [3]_q/[2]_q^2 = 1 - s_4^2 = 0.75270",
+              "q_factor": "0.7527021132519654015937793516202361378301755988749046813260281571031679641636802336367",
+              "q_fourth_power": "0.3209907676328505594589241930759897542157407974693993518905584393364641502820626179153",
+              "half_life_lengthening_factor": "3.115354399051752867543625091604591975194863308785348879214252312171093337235110319773",
+              "g_A_eff": "0.9580479637665170532506994681256969961260565681307166108576302333508660743377985554344",
+              "g_A_eff_fourth": "0.8424594547750405356650593541067654724893436687468748087866627410390869940623172076961"
+            },
+            "Q_bulk2_Q1_sq": {
+              "description": "Double-bulk iterated Q_1^2 = 0.56656 (truncated-ISM model-space benchmark)",
+              "q_factor": "0.566560471293974549428549134840957935233064331645053306117036382534727810297520221961",
+              "q_fourth_power": "0.1030350729055266623546981940681094264438437499636449768057656669756342034702491077445",
+              "half_life_lengthening_factor": "9.705433031691108248128471866373275160469711352841419091457063467037441244746750425774",
+              "g_A_eff": "0.7211247269237997645688680468282091039108548748262260978688852164797930686973693576603",
+              "g_A_eff_fourth": "0.2704217070877930112750629049004212591955747111390008259885515929254729950415274381038"
+            }
+          }
+        },
+        "D3_a1_W5_PCAC": {
+          "g_A_free": "1.275647351193151751745043590649816712106618527648667285021564260329041330018053764804",
+          "regimes": {
+            "Q0_unquenched": {
+              "description": "Free-nucleon axial coupling (q = 1)",
+              "q_factor": "1.0",
+              "q_fourth_power": "1.0",
+              "half_life_lengthening_factor": "1.0",
+              "g_A_eff": "1.275647351193151751745043590649816712106618527648667285021564260329041330018053764804",
+              "g_A_eff_fourth": "2.648027715895152868004877822890120512575749022223790702962254932660755409035392237356"
+            },
+            "Q_surf_FCC_midpoint": {
+              "description": "Surface FCC midpoint / high-q fundamental medium q_surf = 1 - s_4^2/2 = 0.87635",
+              "q_factor": "0.8763510566259827007968896758101180689150877994374523406630140785515839820818401168183",
+              "q_fourth_power": "0.5898104440322859974502932934997329390922442934014519696588341479623880527416866043898",
+              "half_life_lengthening_factor": "1.695459973823828022292615683715567028950992558483061663488088897904362969868535486988",
+              "g_A_eff": "1.117914904100254571774306352639437230792781540473530526799446931414396140776373564152",
+              "g_A_eff_fourth": "1.561834402921920186609527262164525725045325055703467941318218349733649225933585820447"
+            },
+            "Q_bulk_Q1_FCC_JW": {
+              "description": "Bulk FCC / Jones-Wenzl triple identity Q_1 = [3]_q/[2]_q^2 = 1 - s_4^2 = 0.75270",
+              "q_factor": "0.7527021132519654015937793516202361378301755988749046813260281571031679641636802336367",
+              "q_fourth_power": "0.3209907676328505594589241930759897542157407974693993518905584393364641502820626179153",
+              "half_life_lengthening_factor": "3.115354399051752867543625091604591975194863308785348879214252312171093337235110319773",
+              "g_A_eff": "0.960182457007357391803569114629057749478944553298393768577329602499750951534693363501",
+              "g_A_eff_fourth": "0.8499924492382490321501201527781693628449548285178668842270292622010594867597845421732"
+            },
+            "Q_bulk2_Q1_sq": {
+              "description": "Double-bulk iterated Q_1^2 = 0.56656 (truncated-ISM model-space benchmark)",
+              "q_factor": "0.566560471293974549428549134840957935233064331645053306117036382534727810297520221961",
+              "q_fourth_power": "0.1030350729055266623546981940681094264438437499636449768057656669756342034702491077445",
+              "half_life_lengthening_factor": "9.705433031691108248128471866373275160469711352841419091457063467037441244746750425774",
+              "g_A_eff": "0.7227313644969023237398759354578853175072596802911499409430629445050429212716011775064",
+              "g_A_eff_fourth": "0.2728397287631123196031618500471818943537082629116186561350641439431285890176811820879"
+            }
+          }
+        }
+      },
+      "suhonen2017_benchmark_rel_errs_pct": {
+        "q_surf_vs_qF_0p88_pct": "-0.4146526561",
+        "D3_q_surf_vs_gAF_1p10_pct": "1.628627645",
+        "D3_Q1_vs_48Ca_pf_0p98_pct": "-2.022198265",
+        "D3_Q1_vs_Horoi_A130_136_0p94_pct": "2.147069894",
+        "D3_Q1sq_vs_Caurier_76Ge_82Se_0p76_pct": "-4.903767829",
+        "D3_Q1sq_vs_Caurier_130Te_0p72_pct": "0.3793561801"
+      }
+    },
+    "part2_twonu_six_isotope_benchmark": {
+      "48Ca": {
+        "epistemic_tier": "Tier-2 quarantined (continuum Dirac-Coulomb G_2nu & experimental T_1/2^2nu)",
+        "experiment": "NEMO-3 / ELEGANT-VI / TGV (Barabash 2020)",
+        "T12_2nu_exp_yr": "5.3e19",
+        "G2nu_KI12_yr_inv": "0.00000000000000001555",
+        "M2nu_eff_from_G_KI12": "0.03483348033576851965771511121487465102262550242222654206162239258744945185151473749905",
+        "M2nu_eff_Barabash2020_ref": "0.0348",
+        "M2nu_eff_rel_diff_vs_Barabash2020_pct": "0.096207861",
+        "implied_bare_M2nu_at_D3_gA_using_G_KI12": {
+          "Q0_unquenched": "0.02140600415185227879866738085602326593224531185643431715302641248915155401610711080573",
+          "Q_surf_FCC_midpoint": "0.02787272154162041188477639065079793582314078528381862816083396996839436593955605059907",
+          "Q_bulk_Q1_FCC_JW": "0.03778238199880559629482371711166851133784131158080067549668947165044701703988217174119",
+          "Q_bulk2_Q1_sq": "0.06668728920059308285111196004387379111872812601039372477663532374663495610837004859476"
+        }
+      },
+      "76Ge": {
+        "epistemic_tier": "Tier-2 quarantined (continuum Dirac-Coulomb G_2nu & experimental T_1/2^2nu)",
+        "experiment": "GERDA / HdM (Barabash 2020)",
+        "T12_2nu_exp_yr": "1.88e21",
+        "G2nu_KI12_yr_inv": "0.00000000000000000004817",
+        "M2nu_eff_from_G_KI12": "0.1050830700014737535908540519240347079385690352094778357579426624214041573863113841614",
+        "M2nu_eff_Barabash2020_ref": "0.1051",
+        "M2nu_eff_rel_diff_vs_Barabash2020_pct": "0.016108467",
+        "implied_bare_M2nu_at_D3_gA_using_G_KI12": {
+          "Q0_unquenched": "0.06457605186327422579291781673380372095172219775526289498002887534512655900638934785817",
+          "Q_surf_FCC_midpoint": "0.0840843671277403148390117597798309006214042603470898797547092182398254873616083388763",
+          "Q_bulk_Q1_FCC_JW": "0.1139790986755362105301287738139550619436151106069796461071220917250435353486671384148",
+          "Q_bulk2_Q1_sq": "0.201177287245645501725856078708755412681803526327869181313231552040909046042100154834"
+        },
+        "G2nu_QOU_Dirac_point_yr_inv": "0.000000000000000000052757737732619866805538242205319059568260024930294",
+        "M2nu_eff_from_G_QOU_Dirac": "0.1004102372122132653223820457973841858266413371714436360260981008673597853077141701502",
+        "implied_bare_M2nu_at_D3_Q1_using_G_QOU_Dirac": "0.1089106773820401917071468009361276260686402166783758009451518661295403555699067300016"
+      },
+      "82Se": {
+        "epistemic_tier": "Tier-2 quarantined (continuum Dirac-Coulomb G_2nu & experimental T_1/2^2nu)",
+        "experiment": "CUPID-0 / NEMO-3 (Barabash 2020)",
+        "T12_2nu_exp_yr": "0.87e20",
+        "G2nu_KI12_yr_inv": "0.000000000000000001596",
+        "M2nu_eff_from_G_KI12": "0.08486408444122359891888113805201937543822974913849954176535750455796379644758668973955",
+        "M2nu_eff_Barabash2020_ref": "0.0849",
+        "M2nu_eff_rel_diff_vs_Barabash2020_pct": "0.042303367",
+        "implied_bare_M2nu_at_D3_gA_using_G_KI12": {
+          "Q0_unquenched": "0.05215100318375624819109887378980632509490256733385073504102307527891685818008629622201",
+          "Q_surf_FCC_midpoint": "0.06790573240784955719914486786566778617514679555691237665465574860229569399411880846509",
+          "Q_bulk_Q1_FCC_JW": "0.09204843229646416998467496173022977353855973359383167008084360921525325704016619512252",
+          "Q_bulk2_Q1_sq": "0.162468857183476997105911776661112725009487944021590474130017153720772793370027585997"
+        },
+        "G2nu_QOU_Dirac_point_yr_inv": "0.000000000000000001776407164386465173344034470268663079342201977363",
+        "M2nu_eff_from_G_QOU_Dirac": "0.08043945429608972032852245288124695802882447454650229030270136867471817620788998031623",
+        "implied_bare_M2nu_at_D3_Q1_using_G_QOU_Dirac": "0.08724922576483263690943775863764087709937646772791897106133652369757072203457634583747"
+      },
+      "100Mo": {
+        "epistemic_tier": "Tier-2 quarantined (continuum Dirac-Coulomb G_2nu & experimental T_1/2^2nu)",
+        "experiment": "CUPID-Mo / NEMO-3 (Barabash 2020)",
+        "T12_2nu_exp_yr": "7.06e18",
+        "G2nu_KI12_yr_inv": "0.000000000000000003308",
+        "M2nu_eff_from_G_KI12": "0.2069259220344810466227137193256948586250668181748345266211090990555673241228247212257",
+        "M2nu_eff_Barabash2020_ref": "0.2071",
+        "M2nu_eff_rel_diff_vs_Barabash2020_pct": "0.084055029",
+        "implied_bare_M2nu_at_D3_gA_using_G_KI12": {
+          "Q0_unquenched": "0.1271609125329806515415116799744922448123910965488880655493324950670378237738756023858",
+          "Q_surf_FCC_midpoint": "0.1655760075942723711065392736084784211555970727347369503675962370281383358244855797875",
+          "Q_bulk_Q1_FCC_JW": "0.2244436719041768874507169188915778698123925090649050906439057177481994634407057146643",
+          "Q_bulk2_Q1_sq": "0.3961513082470564472247803868154809360917235911006257842826808968025500688803179339408"
+        },
+        "G2nu_QOU_Dirac_point_yr_inv": "0.0000000000000000038158544435451972953490956752411898254995371924427",
+        "M2nu_eff_from_G_QOU_Dirac": "0.1926645220401494304220911739026079124033469764589828631505954816086036935394771426043",
+        "implied_bare_M2nu_at_D3_Q1_using_G_QOU_Dirac": "0.2089749430482116235717980954236554388505382993397055341519427090940973742853824070574"
+      },
+      "130Te": {
+        "epistemic_tier": "Tier-2 quarantined (continuum Dirac-Coulomb G_2nu & experimental T_1/2^2nu)",
+        "experiment": "CUORE / NEMO-3 (Barabash 2020)",
+        "T12_2nu_exp_yr": "7.91e20",
+        "G2nu_KI12_yr_inv": "0.000000000000000001529",
+        "M2nu_eff_from_G_KI12": "0.02875464535121932471923495327559229373106673449707357041989951688196358293834263324378",
+        "M2nu_eff_Barabash2020_ref": "0.0288",
+        "M2nu_eff_rel_diff_vs_Barabash2020_pct": "0.15748142",
+        "implied_bare_M2nu_at_D3_gA_using_G_KI12": {
+          "Q0_unquenched": "0.01767041512476133777816601872301825903890147698162902496905540675569955232431447092944",
+          "Q_surf_FCC_midpoint": "0.02300861743291272338037767574453984432725804851041585027115111659860522842801639213007",
+          "Q_bulk_Q1_FCC_JW": "0.03118893043209254534673183795973410523419603775720200143162481258207716227438565222523",
+          "Q_bulk2_Q1_sq": "0.05504960549199586212572703554273634711078498615210071879352307348691313460507337261201"
+        },
+        "G2nu_QOU_Dirac_point_yr_inv": "0.0000000000000000018875346692491567948826019880324739516544411792769",
+        "M2nu_eff_from_G_QOU_Dirac": "0.02588000105001297385191027344484572701062175895124818472413382222807254773181495397173",
+        "implied_bare_M2nu_at_D3_Q1_using_G_QOU_Dirac": "0.02807092706142901854908172532444613798763632309221391928070899129998924951588119878196"
+      },
+      "136Xe": {
+        "epistemic_tier": "Tier-2 quarantined (continuum Dirac-Coulomb G_2nu & experimental T_1/2^2nu)",
+        "experiment": "KamLAND-Zen / EXO-200 (Barabash 2020)",
+        "T12_2nu_exp_yr": "2.18e21",
+        "G2nu_KI12_yr_inv": "0.000000000000000001433",
+        "M2nu_eff_from_G_KI12": "0.01789157848907182771547692051445106796421437709078091607486653856252198001598640975199",
+        "M2nu_eff_Barabash2020_ref": "0.0177",
+        "M2nu_eff_rel_diff_vs_Barabash2020_pct": "1.0823643",
+        "implied_bare_M2nu_at_D3_gA_using_G_KI12": {
+          "Q0_unquenched": "0.01099480154519600759024831695056556395233138409529889067831706623044940532359773010845",
+          "Q_surf_FCC_midpoint": "0.01431631236267457929614712095386172588500633829600151309084541802760730330830054614",
+          "Q_bulk_Q1_FCC_JW": "0.01940622775903310509758234984024145336797988878880044739843466890011360588728706027344",
+          "Q_bulk2_Q1_sq": "0.0342527033605273920715544571812212958630988903675394632642776746618362747355041528192"
+        },
+        "G2nu_QOU_Dirac_point_yr_inv": "0.000000000000000001792046045112458425325907442367814541510936636336",
+        "M2nu_eff_from_G_QOU_Dirac": "0.01599915961136497502660636048858513129907179387252526512932359489535814227526762119351",
+        "implied_bare_M2nu_at_D3_Q1_using_G_QOU_Dirac": "0.017353602174392574601546550289998242237376292884796362814428121280460928199770109777"
+      }
+    },
+    "part3_zeronu_discovery_targets_NO": {
+      "epistemic_tier": "Hybrid: Tier-1 QOU m_bb (#21770/#21822) + Tier-1 QOU g_A & Q1/q_surf (#21821/#21826) + QOU FCC closure NMEs (#424ced9b49) + Tier-2 quarantined Kotila-Iachello G_0nu",
+      "m_e_QOU_meV": "510998950.6682277794879659565297022114890580193192566766559177711654386128244020589687",
+      "by_neutrino_arm_21770": {
+        "F3_markov_m1_zero": {
+          "m1_meV": "0.0",
+          "m2_meV": "8.738827633680836158966417482711734824567687173342488013519561779680543457367422903259",
+          "m3_meV": "50.53236820364456152197256000000000000000000000000000000000000000000000000000000000000",
+          "sum_mnu_meV": "59.27119583732539768093897748271173482456768717334248801351956177968054345736742290326",
+          "pmns_octants": {
+            "Hodge_Cup_A_upper": {
+              "m_bb_min_meV": "1.425524650985876501839538868646411025757521414985817618393900080557226912087010905298",
+              "m_bb_max_meV": "3.687677242601696932561359705498914327970720440587483838924392075589575991295712089033",
+              "by_axial_arm": {
+                "D3_unquenched": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "84489101249492011291027997885.80779862079349049865732188625262139366066451720318838391",
+                    "T12_0nu_jj_mbbMax_yr": "337956404997968045164111991543.2311944831739619946292875450104855746426580688127535356",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2261606400132711502996961647856.164528118471867256057980108609619993492526546077120134",
+                    "envelope_short_to_long_yr": [
+                      "8.44891e+28",
+                      "2.26161e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "469.384",
+                    "ratio_shortest_over_next_gen_target": "6.49916"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "28453957219899001540354222238.20724543482066253371457182398275921543218624403848086806",
+                    "T12_0nu_jj_mbbMax_yr": "113815828879596006161416888952.8289817392826501348582872959310368617287449761539234722",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "761656246852464529437257520203.5875013789592942698887423776331397878843392628159881229",
+                    "envelope_short_to_long_yr": [
+                      "2.8454e+28",
+                      "7.61656e+29"
+                    ],
+                    "clearance_over_current_90CL_limit": "74.8788",
+                    "ratio_shortest_over_next_gen_target": "2.1077"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "8390707287431314779612482266.592927869352876295080856071235598541214021873592756531538",
+                    "T12_0nu_jj_mbbMax_yr": "33562829149725259118449929066.37171147741150518032342428494239416485608749437102612615",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "224602664985845615905715165861.5536338024454775556356568594609347840887498619049917373",
+                    "envelope_short_to_long_yr": [
+                      "8.39071e+27",
+                      "2.24603e+29"
+                    ],
+                    "clearance_over_current_90CL_limit": "4661.5",
+                    "ratio_shortest_over_next_gen_target": "5.99336"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "15890544974250035614924242019.76302695458934189477249252541760168650598879624769346292",
+                    "T12_0nu_jj_mbbMax_yr": "63562179897000142459696968079.05210781835736757908997010167040674602395518499077385165",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "425358509960202129315928500328.0455124376137031981134344310813241029578963052900660062",
+                    "envelope_short_to_long_yr": [
+                      "1.58905e+28",
+                      "4.25359e+29"
+                    ],
+                    "clearance_over_current_90CL_limit": "418.172",
+                    "ratio_shortest_over_next_gen_target": "176.562"
+                  }
+                },
+                "D3_q_surf_high_q": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "143247889392862480914851592733.0388826244916502133023311760033280994626626070003034088",
+                    "T12_0nu_jj_mbbMax_yr": "572991557571449923659406370932.1555304979666008532093247040133123978506504280012136352",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "3834463127968808969113671772637.217844581433128602679917162281428263872185373606740218",
+                    "envelope_short_to_long_yr": [
+                      "1.43248e+29",
+                      "3.83446e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "795.822",
+                    "ratio_shortest_over_next_gen_target": "11.0191"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "48242545563234283517204015671.50606915566667696197548645095083155288205476555539095853",
+                    "T12_0nu_jj_mbbMax_yr": "192970182252937134068816062686.024276622666707847901945803803326211528219062221563834",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "1291357680351234605574432482938.844661721792852000802486714912713793187248694361335748",
+                    "envelope_short_to_long_yr": [
+                      "4.82425e+28",
+                      "1.29136e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "126.954",
+                    "ratio_shortest_over_next_gen_target": "3.57352"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "14226108357911699985837058199.69704645385027245202881567588525746066247132269295056817",
+                    "T12_0nu_jj_mbbMax_yr": "56904433431646799943348232798.78818581540108980811526270354102984264988529077180227269",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "380804828497663822622612319785.4689712010749320123533557957791574166774780136067889186",
+                    "envelope_short_to_long_yr": [
+                      "1.42261e+28",
+                      "3.80805e+29"
+                    ],
+                    "clearance_over_current_90CL_limit": "7903.39",
+                    "ratio_shortest_over_next_gen_target": "10.1615"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "26941782966088327318216764228.19862076968858384621870890145992101171299237794867504682",
+                    "T12_0nu_jj_mbbMax_yr": "107767131864353309272867056912.7944830787543353848748356058396840468519695117947001872",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "721178328162866793270373833766.8874992780055335622819949699008633948675578762144448494",
+                    "envelope_short_to_long_yr": [
+                      "2.69418e+28",
+                      "7.21178e+29"
+                    ],
+                    "clearance_over_current_90CL_limit": "708.994",
+                    "ratio_shortest_over_next_gen_target": "299.353"
+                  }
+                },
+                "D3_Q1_bulk": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "263213493249533887156706631729.9658363183829171983028570478048570167366867623597297463",
+                    "T12_0nu_jj_mbbMax_yr": "1052853972998135548626826526919.863345273531668793211428191219428066946747049438918985",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "7045705447577041581121369140492.639722970291907309188034757389947816227824659826240683",
+                    "envelope_short_to_long_yr": [
+                      "2.63213e+29",
+                      "7.04571e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "1462.3",
+                    "ratio_shortest_over_next_gen_target": "20.2472"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "88644160795442738663543710148.35405105629668382212353323606419480366323557492753493682",
+                    "T12_0nu_jj_mbbMax_yr": "354576643181770954654174840593.4162042251867352884941329442567792146529422997101397471",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2372829139197073170630955422442.642419383844698427089446419513564195476729928259076992",
+                    "envelope_short_to_long_yr": [
+                      "8.86442e+28",
+                      "2.37283e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "233.274",
+                    "ratio_shortest_over_next_gen_target": "6.56623"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "26140026859054747071863224767.72135363186753566978945225106536138916698764741018839662",
+                    "T12_0nu_jj_mbbMax_yr": "104560107436218988287452899070.8854145274701426791578090042614455566679505896407535865",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "699716900402401244217691780577.8731050761175619723940105138419509231123604585487329902",
+                    "envelope_short_to_long_yr": [
+                      "2.614e+28",
+                      "6.99717e+29"
+                    ],
+                    "clearance_over_current_90CL_limit": "14522.2",
+                    "ratio_shortest_over_next_gen_target": "18.6714"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "49504679188859571448109286913.20739271368115619032460167335552218828816751463233695879",
+                    "T12_0nu_jj_mbbMax_yr": "198018716755438285792437147652.8295708547246247612984066934220887531526700585293478351",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "1325142505178614541118068789299.961209534263801269554371086651995870088783012121643759",
+                    "envelope_short_to_long_yr": [
+                      "4.95047e+28",
+                      "1.32514e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "1302.75",
+                    "ratio_shortest_over_next_gen_target": "550.052"
+                  }
+                },
+                "D1_Q1_bulk": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "265567061455163395083897740867.6927226450730890796388607024466638021843775125484985169",
+                    "T12_0nu_jj_mbbMax_yr": "1062268245820653580335590963470.770890580292356318555442809786655208737510050193994068",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "7108705820859300400382386068532.095933471539176091457194095883488276225997693207928575",
+                    "envelope_short_to_long_yr": [
+                      "2.65567e+29",
+                      "7.10871e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "1475.37",
+                    "ratio_shortest_over_next_gen_target": "20.4282"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "89436787631883363251793154592.52350472022871836969696706889772463586549203976286445577",
+                    "T12_0nu_jj_mbbMax_yr": "357747150527533453007172618370.0940188809148734787878682755908985434619681590514578229",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2394046194411302219043853937342.398903355675048345954405439481054015202742563423101134",
+                    "envelope_short_to_long_yr": [
+                      "8.94368e+28",
+                      "2.39405e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "235.36",
+                    "ratio_shortest_over_next_gen_target": "6.62495"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "26373762353957539523228273972.31761891824320507009729806171720429366715709846097765033",
+                    "T12_0nu_jj_mbbMax_yr": "105495049415830158092913095889.2704756729728202803891922468688171746686283938439106013",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "705973538044330480339012239482.694168763622534511196527894686817242822689964328415948",
+                    "envelope_short_to_long_yr": [
+                      "2.63738e+28",
+                      "7.05974e+29"
+                    ],
+                    "clearance_over_current_90CL_limit": "14652.1",
+                    "ratio_shortest_over_next_gen_target": "18.8384"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "49947333695398608813752680597.76567370523052548575185461060685014232790306224784395027",
+                    "T12_0nu_jj_mbbMax_yr": "199789334781594435255010722391.062694820922101943007418442427400569311612248991375801",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "1336991492210445386312132669317.693313915558325143920112170795921179851308563937887955",
+                    "envelope_short_to_long_yr": [
+                      "4.99473e+28",
+                      "1.33699e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "1314.4",
+                    "ratio_shortest_over_next_gen_target": "554.97"
+                  }
+                }
+              }
+            },
+            "Hodge_Cup_G_lower": {
+              "m_bb_min_meV": "1.4601192876410044051691729980353788971221677158629621970424690412823718048657296622",
+              "m_bb_max_meV": "3.677605241874689738183656639595014573464078399927411962912797256662945315581536713163",
+              "by_axial_arm": {
+                "D3_unquenched": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "84952522161406582533697464181.17442806500521496720108326617528881619802856526570305958",
+                    "T12_0nu_jj_mbbMax_yr": "339810088645626330134789856724.6977122600208598688043330647011552647921142610628122383",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2155707398803239680501778567446.073703385637663740299971337791232548363675243250315714",
+                    "envelope_short_to_long_yr": [
+                      "8.49525e+28",
+                      "2.15571e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "471.958",
+                    "ratio_shortest_over_next_gen_target": "6.53481"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "28610026566210139808037368159.27193682762307668033053596814995562857860694200757568429",
+                    "T12_0nu_jj_mbbMax_yr": "114440106264840559232149472637.0877473104923067213221438725998225143144277680303027371",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "725991935019381374298528511522.3118393850945411693410991206732221931892282325378936452",
+                    "envelope_short_to_long_yr": [
+                      "2.861e+28",
+                      "7.25992e+29"
+                    ],
+                    "clearance_over_current_90CL_limit": "75.2895",
+                    "ratio_shortest_over_next_gen_target": "2.11926"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "8436730137304783370023461701.765473544838499068677342527277617435110645117713363461231",
+                    "T12_0nu_jj_mbbMax_yr": "33746920549219133480093846807.06189417935399627470937010911046974044258047085345384492",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "214085716538696165320748754555.6037776877084562123542399376075455051752370429012365436",
+                    "envelope_short_to_long_yr": [
+                      "8.43673e+27",
+                      "2.14086e+29"
+                    ],
+                    "clearance_over_current_90CL_limit": "4687.07",
+                    "ratio_shortest_over_next_gen_target": "6.02624"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "15977704273306145937201435765.19903545962925459157596145560679792359271611241301409222",
+                    "T12_0nu_jj_mbbMax_yr": "63910817093224583748805743060.79614183851701836630384582242719169437086444965205636884",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "405441232838447279771543660654.8052746981955785515056693199430945935444250085045485638",
+                    "envelope_short_to_long_yr": [
+                      "1.59777e+28",
+                      "4.05441e+29"
+                    ],
+                    "clearance_over_current_90CL_limit": "420.466",
+                    "ratio_shortest_over_next_gen_target": "177.53"
+                  }
+                },
+                "D3_q_surf_high_q": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "144033601000046574385606164192.920040451901777682806514966346552462873744674590157852",
+                    "T12_0nu_jj_mbbMax_yr": "576134404000186297542424656771.6801618076071107312260598653862098514949786983606314079",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "3654915609946773144013706023985.307505171352120384396953257120173398510443166278049672",
+                    "envelope_short_to_long_yr": [
+                      "1.44034e+29",
+                      "3.65492e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "800.187",
+                    "ratio_shortest_over_next_gen_target": "11.0795"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "48507154893045667955041355401.50125891580460862123795923806088649596705728462302711309",
+                    "T12_0nu_jj_mbbMax_yr": "194028619572182671820165421606.0050356632184344849518369522435459838682291384921084523",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "1230890267144270599372292159775.03119232150644530280100539251495971469578483139099246",
+                    "envelope_short_to_long_yr": [
+                      "4.85072e+28",
+                      "1.23089e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "127.65",
+                    "ratio_shortest_over_next_gen_target": "3.59312"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "14304138257753469008943135038.55791525942124021534242848877366272865809340053925415746",
+                    "T12_0nu_jj_mbbMax_yr": "57216553031013876035772540154.23166103768496086136971395509465091463237360215701662983",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "362973763358753266367091806392.5127044108577269949287816260646262870828626058694034229",
+                    "envelope_short_to_long_yr": [
+                      "1.43041e+28",
+                      "3.62974e+29"
+                    ],
+                    "clearance_over_current_90CL_limit": "7946.74",
+                    "ratio_shortest_over_next_gen_target": "10.2172"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "27089558068984503323675682446.05220097983216608184674396720611158024452200346722116296",
+                    "T12_0nu_jj_mbbMax_yr": "108358232275938013294702729784.2088039193286643273869758688244463209780880138688846518",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "687409382015374387328562792661.0933970302253646886320762962687298788517841674763265452",
+                    "envelope_short_to_long_yr": [
+                      "2.70896e+28",
+                      "6.87409e+29"
+                    ],
+                    "clearance_over_current_90CL_limit": "712.883",
+                    "ratio_shortest_over_next_gen_target": "300.995"
+                  }
+                },
+                "D3_Q1_bulk": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "264657213626079521550827110812.793438629859137087501025252223760423967359875493396697",
+                    "T12_0nu_jj_mbbMax_yr": "1058628854504318086203308443251.173754519436548350004101008895041695869439501973586788",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "6715792527930084113575647041918.282803177376561923458329532556178333620408198495347925",
+                    "envelope_short_to_long_yr": [
+                      "2.64657e+29",
+                      "6.71579e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "1470.32",
+                    "ratio_shortest_over_next_gen_target": "20.3582"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "89130372120030274724674898823.77292172887202994313501462105058059277004136638421057852",
+                    "T12_0nu_jj_mbbMax_yr": "356521488480121098898699595295.0916869154881197725400584842023223710801654655368423139",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2261722168438724079130384456463.411524166309168236143122435286366069837089784253058824",
+                    "envelope_short_to_long_yr": [
+                      "8.91304e+28",
+                      "2.26172e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "234.554",
+                    "ratio_shortest_over_next_gen_target": "6.60225"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "26283404346864955852841880531.75126476672522437999059930511473204312017558193396922456",
+                    "T12_0nu_jj_mbbMax_yr": "105133617387459823411367522127.0050590669008975199623972204589281724807023277358768983",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "666952878792973702087435088740.4096556723334091900635913268085961981552838350349571693",
+                    "envelope_short_to_long_yr": [
+                      "2.62834e+28",
+                      "6.66953e+29"
+                    ],
+                    "clearance_over_current_90CL_limit": "14601.9",
+                    "ratio_shortest_over_next_gen_target": "18.7739"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "49776211294592292032104096230.40645672872635578811566269004813610430726042320777166432",
+                    "T12_0nu_jj_mbbMax_yr": "199104845178369168128416384921.6258269149054231524626507601925444172290416928310866572",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "1263093128280222735785674480140.118929025733461988445067861997029757734185996589032733",
+                    "envelope_short_to_long_yr": [
+                      "4.97762e+28",
+                      "1.26309e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "1309.9",
+                    "ratio_shortest_over_next_gen_target": "553.069"
+                  }
+                },
+                "D1_Q1_bulk": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "267023691102940181619723089049.2052486338368424522790715825595958785230270701441224512",
+                    "T12_0nu_jj_mbbMax_yr": "1068094764411760726478892356196.820994535347369809116286330238383514092108280576489805",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "6775842928744284984067891350428.173871693845079981435419749588881074087687678648314974",
+                    "envelope_short_to_long_yr": [
+                      "2.67024e+29",
+                      "6.77584e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "1483.46",
+                    "ratio_shortest_over_next_gen_target": "20.5403"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "89927346497703070775474135281.60586969816025970686568795498099968289855740137403668249",
+                    "T12_0nu_jj_mbbMax_yr": "359709385990812283101896541126.4234787926410388274627518199239987315942296054961467298",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2281945741781745444106770165969.545999220327274497658788009872185148951324907191526255",
+                    "envelope_short_to_long_yr": [
+                      "8.99273e+28",
+                      "2.28195e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "236.651",
+                    "ratio_shortest_over_next_gen_target": "6.66128"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "26518421875954321060005725962.25058743537300727982466946878497748567086873414045159629",
+                    "T12_0nu_jj_mbbMax_yr": "106073687503817284240022903849.0023497414920291192986778751399099426834749365618063852",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "672916551364622889571770409221.0982219759952917499899760816874255148032816540814075976",
+                    "envelope_short_to_long_yr": [
+                      "2.65184e+28",
+                      "6.72917e+29"
+                    ],
+                    "clearance_over_current_90CL_limit": "14732.5",
+                    "ratio_shortest_over_next_gen_target": "18.9417"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "50221293751624939940286014616.75049416829325163395632088134979486267032775777351979954",
+                    "T12_0nu_jj_mbbMax_yr": "200885175006499759761144058467.0019766731730065358252835253991794506813110310940791981",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "1274387290257896006349467375732.804349440223564803333057941192736061659132713325320376",
+                    "envelope_short_to_long_yr": [
+                      "5.02213e+28",
+                      "1.27439e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "1321.61",
+                    "ratio_shortest_over_next_gen_target": "558.014"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "F3_markov_m1_over_m2_q3inv2": {
+          "m1_meV": "0.9432953921454910641749892285829366170620568350739884826598375632804823934372887512486",
+          "m2_meV": "8.738827633680836158966417482711734824567687173342488013519561779680543457367422903259",
+          "m3_meV": "50.53236820364456152197256000000000000000000000000000000000000000000000000000000000000",
+          "sum_mnu_meV": "60.21449122947088874511396671129467144162974400841647649617939934296102585080471165451",
+          "pmns_octants": {
+            "Hodge_Cup_A_upper": {
+              "m_bb_min_meV": "0.7793104432077095556896969556716598972000929342314210924081911151797943371248779885867",
+              "m_bb_max_meV": "4.333891450379863878711201618473665456528148921341880364910101040967008566257845005744",
+              "by_axial_arm": {
+                "D3_unquenched": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "61171684193155776328931684543.88476956055413513253217191106088751988677445739613174133",
+                    "T12_0nu_jj_mbbMax_yr": "244686736772623105315726738175.5390782422165405301286876442435500795470978295845269653",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "7567379182129332908070496485308.347507712502522647041471823112394406207793215699590199",
+                    "envelope_short_to_long_yr": [
+                      "6.11717e+28",
+                      "7.56738e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "339.843",
+                    "ratio_shortest_over_next_gen_target": "4.70551"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "20601195412901751102991452259.3490801708694267465542437888780601639646891360919864596",
+                    "T12_0nu_jj_mbbMax_yr": "82404781651607004411965809037.39632068347770698621697515551224065585875654436794583836",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2548516676479109204972206422369.239232908980488300898377296659380382546225464673901546",
+                    "envelope_short_to_long_yr": [
+                      "2.06012e+28",
+                      "2.54852e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "54.2137",
+                    "ratio_shortest_over_next_gen_target": "1.52601"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "6075028480043693035853545466.949665079438678774797958277861442720169654666610615182319",
+                    "T12_0nu_jj_mbbMax_yr": "24300113920174772143414181867.79866031775471509919183311144577088067861866644246072928",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "751524903345215575456140388620.3877038313654380560296077361682901243282789336126623133",
+                    "envelope_short_to_long_yr": [
+                      "6.07503e+27",
+                      "7.51525e+29"
+                    ],
+                    "clearance_over_current_90CL_limit": "3375.02",
+                    "ratio_shortest_over_next_gen_target": "4.33931"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "11505050763311395767745519651.91820552392513815955045524191944455003412005438697764078",
+                    "T12_0nu_jj_mbbMax_yr": "46020203053245583070982078607.6728220957005526382018209676777782001364802175479105631",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "1423257881223498218962271176391.118667145736887636852498048240543604343868154362796549",
+                    "envelope_short_to_long_yr": [
+                      "1.15051e+28",
+                      "1.42326e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "302.764",
+                    "ratio_shortest_over_next_gen_target": "127.834"
+                  }
+                },
+                "D3_q_surf_high_q": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "103714142080887366928600536340.7706214950753485192813245707141105758062626019334385724",
+                    "T12_0nu_jj_mbbMax_yr": "414856568323549467714402145363.0824859803013940771252982828564423032250504077337542897",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "12830188510047979880377135364226.43389968168809744984244134066786144502804092400764776",
+                    "envelope_short_to_long_yr": [
+                      "1.03714e+29",
+                      "1.28302e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "576.19",
+                    "ratio_shortest_over_next_gen_target": "7.97801"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "34928502235497968850605163639.48479596715086695524470771657398103012138103714450541207",
+                    "T12_0nu_jj_mbbMax_yr": "139714008941991875402420654557.9391838686034678209788308662959241204855241485780216482",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "4320908017592859681089762977023.281409439290931733953870510986893715436515840205113371",
+                    "envelope_short_to_long_yr": [
+                      "3.49285e+28",
+                      "4.32091e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "91.9171",
+                    "ratio_shortest_over_next_gen_target": "2.5873"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "10299967627753889531474250948.9306801794545124343183251297030874456702772230794767195",
+                    "T12_0nu_jj_mbbMax_yr": "41199870511015558125897003795.72272071781804973727330051881234978268110889231790687799",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "1274180392953634084068585350087.791610362658467384627226656841466906097813461597515578",
+                    "envelope_short_to_long_yr": [
+                      "1.03e+28",
+                      "1.27418e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "5722.2",
+                    "ratio_shortest_over_next_gen_target": "7.35712"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "19506353066005751675689108660.6018433968997185326498182817768492460340727308051110892",
+                    "T12_0nu_jj_mbbMax_yr": "78025412264023006702756434642.40737358759887413059927312710739698413629092322044435678",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2413076770043749222788053432408.758269201727250162773130397043189224103061246174030591",
+                    "envelope_short_to_long_yr": [
+                      "1.95064e+28",
+                      "2.41308e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "513.325",
+                    "ratio_shortest_over_next_gen_target": "216.737"
+                  }
+                },
+                "D3_Q1_bulk": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "190571475448552423548066250040.0161549781868279273380236738030836272607767372977382836",
+                    "T12_0nu_jj_mbbMax_yr": "762285901794209694192265000160.0646199127473117093520946952123345090431069491909531343",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "23575068024339273034558009171501.23581349214244461033893066866302395264461817919757495",
+                    "envelope_short_to_long_yr": [
+                      "1.90571e+29",
+                      "2.35751e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "1058.73",
+                    "ratio_shortest_over_next_gen_target": "14.6593"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "64180024755308262590951764007.96468016132138861225978086175136595219301515186253234378",
+                    "T12_0nu_jj_mbbMax_yr": "256720099021233050363807056031.858720645285554449039123447005463808772060607450129375",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "7939532639125945739302098929334.249816601305435124740228384392081229313427553640169729",
+                    "envelope_short_to_long_yr": [
+                      "6.418e+28",
+                      "7.93953e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "168.895",
+                    "ratio_shortest_over_next_gen_target": "4.75408"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "18925866699668802955703458904.0457607655420858109356168877866823595289523866385156834",
+                    "T12_0nu_jj_mbbMax_yr": "75703466798675211822813835616.18304306216834324374246755114672943811580954655406273359",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2341266413633460727379163982437.17941942572701608799517981337304035561465203892007545",
+                    "envelope_short_to_long_yr": [
+                      "1.89259e+28",
+                      "2.34127e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "10514.4",
+                    "ratio_shortest_over_next_gen_target": "13.5185"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "35842310506795883980112324380.01746548682316764972312775541901098121022627111389173029",
+                    "T12_0nu_jj_mbbMax_yr": "143369242027183535920449297520.0698619472926705988925110216760439248409050844555669211",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "4433952701254702355220156921058.74948667546482979176458524119105180370864929089820839",
+                    "envelope_short_to_long_yr": [
+                      "3.58423e+28",
+                      "4.43395e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "943.219",
+                    "ratio_shortest_over_next_gen_target": "398.248"
+                  }
+                },
+                "D1_Q1_bulk": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "192275502700264799888473094425.2854630193723877609649529017557943557880440315856444996",
+                    "T12_0nu_jj_mbbMax_yr": "769102010801059199553892377701.1418520774895510438598116070231774231521761263425779983",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "23785868503686416185484360515378.45242746513464390344196192003723390104024829624007231",
+                    "envelope_short_to_long_yr": [
+                      "1.92276e+29",
+                      "2.37859e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "1068.2",
+                    "ratio_shortest_over_next_gen_target": "14.7904"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "64753901359565045909997482575.5828589888861979756978248118686799457601809101990562923",
+                    "T12_0nu_jj_mbbMax_yr": "259015605438260183639989930302.3314359555447919027912992474747197830407236407962251691",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "8010525320224135048096353403754.660884467474142627216136677547844538986041267919959085",
+                    "envelope_short_to_long_yr": [
+                      "6.47539e+28",
+                      "8.01053e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "170.405",
+                    "ratio_shortest_over_next_gen_target": "4.79659"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "19095095554840351580428869793.46138286190535134749154020744872838376860020252311789666",
+                    "T12_0nu_jj_mbbMax_yr": "76380382219361406321715479173.84553144762140538996616082979491353507440081009247158663",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2362201245370266817023160780325.221821766651634901979407726600872788058849575680565946",
+                    "envelope_short_to_long_yr": [
+                      "1.90951e+28",
+                      "2.3622e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "10608.4",
+                    "ratio_shortest_over_next_gen_target": "13.6394"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "36162800620671323122750428115.21767738120398123679707170089883377341782440467175066856",
+                    "T12_0nu_jj_mbbMax_yr": "144651202482685292491001712460.8707095248159249471882868035953350936712976186870026742",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "4473599643264034999465525224519.541574520413150988332441255039633645707048199468198116",
+                    "envelope_short_to_long_yr": [
+                      "3.61628e+28",
+                      "4.4736e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "951.653",
+                    "ratio_shortest_over_next_gen_target": "401.809"
+                  }
+                }
+              }
+            },
+            "Hodge_Cup_G_lower": {
+              "m_bb_min_meV": "0.8148117040254365303288607840630856544300022204923481160212937854031010773359687398665",
+              "m_bb_max_meV": "4.322912825490257613023968853567307816156243895298026043933972512542216043111297635496",
+              "by_axial_arm": {
+                "D3_unquenched": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "61482786353835816569362368309.12843450931246760603454485623772883886164419426717467953",
+                    "T12_0nu_jj_mbbMax_yr": "245931145415343266277449473236.5137380372498704241381794249509153554465767770686987181",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "6922324768172192977202849046878.264726448189525028940081434054123452824078732509443762",
+                    "envelope_short_to_long_yr": [
+                      "6.14828e+28",
+                      "6.92232e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "341.571",
+                    "ratio_shortest_over_next_gen_target": "4.72945"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "20705967359106602385342631481.7426938828028286456688917147277736788125690057040531228",
+                    "T12_0nu_jj_mbbMax_yr": "82823869436426409541370525926.97077553121131458267556685891109471525027602281621249117",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2331277406232358460885020580088.313294232802737455461680296207039262096361159829556059",
+                    "envelope_short_to_long_yr": [
+                      "2.0706e+28",
+                      "2.33128e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "54.4894",
+                    "ratio_shortest_over_next_gen_target": "1.53378"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "6105924384108826362752607714.941097437567247210364684075177930333764331324416226062565",
+                    "T12_0nu_jj_mbbMax_yr": "24423697536435305451010430859.76438975026898884145873630071172133505732529766490425026",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "687463826923095955270088786862.20037284508349982410577866800782891697157171396962318",
+                    "envelope_short_to_long_yr": [
+                      "6.10592e+27",
+                      "6.87464e+29"
+                    ],
+                    "clearance_over_current_90CL_limit": "3392.18",
+                    "ratio_shortest_over_next_gen_target": "4.36137"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "11563562249441120264714796143.84219156909582805492759077245417001828694756648795702055",
+                    "T12_0nu_jj_mbbMax_yr": "46254248997764481058859184575.36876627638331221971036308981668007314779026595182808217",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "1301937308223722565198089703567.644266819788829536158558171936572980593858290489847802",
+                    "envelope_short_to_long_yr": [
+                      "1.15636e+28",
+                      "1.30194e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "304.304",
+                    "ratio_shortest_over_next_gen_target": "128.484"
+                  }
+                },
+                "D3_q_surf_high_q": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "104241603342090484294044054043.3693788101855575587208859347936841721072770210927755522",
+                    "T12_0nu_jj_mbbMax_yr": "416966413368361937176176216173.4775152407422302348835437391747366884291080843711022088",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "11736524570245262687909619151294.52294787186546865907003454210009249214518014916996415",
+                    "envelope_short_to_long_yr": [
+                      "1.04242e+29",
+                      "1.17365e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "579.12",
+                    "ratio_shortest_over_next_gen_target": "8.01858"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "35106138876667917523483000293.81891192087176601313868925837074132318865486203056695677",
+                    "T12_0nu_jj_mbbMax_yr": "140424555506671670093932001175.275647683487064052554757033482965292754619448122267827",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "3952587530146796162810301224202.18214434990047934908991401099091126216139664892764185",
+                    "envelope_short_to_long_yr": [
+                      "3.51061e+28",
+                      "3.95259e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "92.3846",
+                    "ratio_shortest_over_next_gen_target": "2.60045"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "10352350396451423983682856375.59311679023143031691878360006005417463674347578722599821",
+                    "T12_0nu_jj_mbbMax_yr": "41409401585805695934731425502.37246716092572126767513440024021669854697390314890399283",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "1165567401999860906330401126972.168679478114944263065811431677552167054387713383083824",
+                    "envelope_short_to_long_yr": [
+                      "1.03524e+28",
+                      "1.16557e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "5751.31",
+                    "ratio_shortest_over_next_gen_target": "7.39454"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "19605556948747647647717729509.69102679278188004035631564443599149820168952622097727771",
+                    "T12_0nu_jj_mbbMax_yr": "78422227794990590590870918038.7641071711275201614252625777439659928067581048839091108",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2207382594521257776133164878426.9739377086355400371392581799953932964781000587326517",
+                    "envelope_short_to_long_yr": [
+                      "1.96056e+28",
+                      "2.20738e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "515.936",
+                    "ratio_shortest_over_next_gen_target": "217.84"
+                  }
+                },
+                "D3_Q1_bulk": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "191540668933381492171503208055.3616204502056508107684998083472941909358168825244806685",
+                    "T12_0nu_jj_mbbMax_yr": "766162675733525968686012832221.4464818008226032430739992333891767637432675300979226742",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "21565494918190146737826973265987.01662720207662151276066399230591505091610244418365662",
+                    "envelope_short_to_long_yr": [
+                      "1.91541e+29",
+                      "2.15655e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "1064.11",
+                    "ratio_shortest_over_next_gen_target": "14.7339"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "64506426498814759637219528743.30952763480015862399899662289255578191085855318267139811",
+                    "T12_0nu_jj_mbbMax_yr": "258025705995259038548878114973.2381105392006344959959864915702231276434342127306855923",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "7262755322915938238075207409424.947249256335257638656946892480445120960479459556549702",
+                    "envelope_short_to_long_yr": [
+                      "6.45064e+28",
+                      "7.26276e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "169.754",
+                    "ratio_shortest_over_next_gen_target": "4.77825"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "19022118390310796999810680900.38258795812069193744196657386919492143849414319376633597",
+                    "T12_0nu_jj_mbbMax_yr": "76088473561243187999242723601.53035183248276774976786629547677968575397657277506534389",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2141693457393819843325562925358.971594106930008954316487427247919493622338937831108406",
+                    "envelope_short_to_long_yr": [
+                      "1.90221e+28",
+                      "2.14169e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "10567.8",
+                    "ratio_shortest_over_next_gen_target": "13.5872"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "36024594522505176813595074355.62562854807366688380077163106651287381957151573936199555",
+                    "T12_0nu_jj_mbbMax_yr": "144098378090020707254380297422.5025141922946675352030865242660514952782860629574479821",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "4055996120464371958708039173014.219202410393516975437886287639574259439093173597891352",
+                    "envelope_short_to_long_yr": [
+                      "3.60246e+28",
+                      "4.056e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "948.016",
+                    "ratio_shortest_over_next_gen_target": "400.273"
+                  }
+                },
+                "D1_Q1_bulk": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "193253362393436137835082667584.434307700119113277962333112785763610879237011720097094",
+                    "T12_0nu_jj_mbbMax_yr": "773013449573744551340330670337.7372308004764531118493324511430544435169480468803883758",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "21758326457909119472400068182848.77944052208938088103699557557481329616102038746564989",
+                    "envelope_short_to_long_yr": [
+                      "1.93253e+29",
+                      "2.17583e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "1073.63",
+                    "ratio_shortest_over_next_gen_target": "14.8656"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "65083221679761115041985391941.89081698851522661854737148045331224834979749325591856061",
+                    "T12_0nu_jj_mbbMax_yr": "260332886719044460167941567767.5632679540609064741894859218132489933991899730236742423",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "7327696484564807058303919084069.215687101382385878121991652814677012814387672301944681",
+                    "envelope_short_to_long_yr": [
+                      "6.50832e+28",
+                      "7.3277e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "171.272",
+                    "ratio_shortest_over_next_gen_target": "4.82098"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "19192207896340462244219278819.81491700568920532389268425699168163870064786231471273844",
+                    "T12_0nu_jj_mbbMax_yr": "76768831585361848976877115279.25966802275682129557073702796672655480259144925885095377",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2160843773607845302539487006378.171961680689937675321909658900085301907878142036525587",
+                    "envelope_short_to_long_yr": [
+                      "1.91922e+28",
+                      "2.16084e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "10662.3",
+                    "ratio_shortest_over_next_gen_target": "13.7087"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "36346714559901904206515899668.85826405429588678973234706076921083413420785158262602849",
+                    "T12_0nu_jj_mbbMax_yr": "145386858239607616826063598675.4330562171835471589293882430768433365368314063305041139",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "4092263499440386829400580423591.642533703008967265723307706597850407336910421459494508",
+                    "envelope_short_to_long_yr": [
+                      "3.63467e+28",
+                      "4.09226e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "956.492",
+                    "ratio_shortest_over_next_gen_target": "403.852"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "F3_markov_m1_over_m2_ad": {
+          "m1_meV": "0.9085209423059839123126707323111815892117878981367560844873974584522445909206109800197",
+          "m2_meV": "8.738827633680836158966417482711734824567687173342488013519561779680543457367422903259",
+          "m3_meV": "50.53236820364456152197256000000000000000000000000000000000000000000000000000000000000",
+          "sum_mnu_meV": "60.17971677963138159325164821502291641377947507147924409800695923813278804828803388328",
+          "pmns_octants": {
+            "Hodge_Cup_A_upper": {
+              "m_bb_min_meV": "0.8031330376368496741143209307132506537258573995920636280866552222599375990660987735365",
+              "m_bb_max_meV": "4.310068855950723760286577643432074700002384455981237829231636933886865304316624220794",
+              "by_axial_arm": {
+                "D3_unquenched": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "61849768732086598084667834473.09080774094721376885919255440793686046867693593691489108",
+                    "T12_0nu_jj_mbbMax_yr": "247399074928346392338671337892.3632309637888550754367702176317474418747077437476595643",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "7125108880280733858486736900553.000093808059798173299119672111960974446247431155769081",
+                    "envelope_short_to_long_yr": [
+                      "6.18498e+28",
+                      "7.12511e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "343.61",
+                    "ratio_shortest_over_next_gen_target": "4.75767"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "20829558458275352436356521280.64955594304590190215940791143330622190365726362580574363",
+                    "T12_0nu_jj_mbbMax_yr": "83318233833101409745426085122.59822377218360760863763164573322488761462905450322297448",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2399570361956589429670707343627.192778098580819808679039870525075528775150634695827167",
+                    "envelope_short_to_long_yr": [
+                      "2.08296e+28",
+                      "2.39957e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "54.8146",
+                    "ratio_shortest_over_next_gen_target": "1.54293"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "6142369815176377475624592618.368805441314104824486165556839938255041571251375318627786",
+                    "T12_0nu_jj_mbbMax_yr": "24569479260705509902498370473.47522176525641929794466222735975302016628500550127451114",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "707602544249724553217971846958.5709599449478262578165951647402054973667481652760222767",
+                    "envelope_short_to_long_yr": [
+                      "6.14237e+27",
+                      "7.07603e+29"
+                    ],
+                    "clearance_over_current_90CL_limit": "3412.43",
+                    "ratio_shortest_over_next_gen_target": "4.38741"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "11632583577637416397520725875.31689083694948701947118701278906776238078762363392558856",
+                    "T12_0nu_jj_mbbMax_yr": "46530334310549665590082903501.26756334779794807788474805115627104952315049453570235422",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "1340076547556008685316768590351.846701581969826440819763969376186422572851469451557114",
+                    "envelope_short_to_long_yr": [
+                      "1.16326e+28",
+                      "1.34008e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "306.121",
+                    "ratio_shortest_over_next_gen_target": "129.251"
+                  }
+                },
+                "D3_q_surf_high_q": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "104863807275513360476103340747.7051198866211416692454356440847102250430192384992918922",
+                    "T12_0nu_jj_mbbMax_yr": "419455229102053441904413362990.8204795464845666769817425763388409001720769539971675689",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "12080336915652697617591339152166.454760290939226942499425884059943033517631579069215",
+                    "envelope_short_to_long_yr": [
+                      "1.04864e+29",
+                      "1.20803e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "582.577",
+                    "ratio_shortest_over_next_gen_target": "8.06645"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "35315682638429424618219920407.62210987067631346941896281599006911201118479497733723097",
+                    "T12_0nu_jj_mbbMax_yr": "141262730553717698472879681630.4884394827052538776758512639602764480447391799093489238",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "4068375503071352647244255913516.326998839888375316272689949510335529042967279614116719",
+                    "envelope_short_to_long_yr": [
+                      "3.53157e+28",
+                      "4.06838e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "92.936",
+                    "ratio_shortest_over_next_gen_target": "2.61598"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "10414142166055212322086894338.84643230877896283580641240326755417172429077177461095483",
+                    "T12_0nu_jj_mbbMax_yr": "41656568664220849288347577355.38572923511585134322564961307021668689716308709844381932",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "1199711791151312100854853265766.042256367096875054109082714053232770324950027137620724",
+                    "envelope_short_to_long_yr": [
+                      "1.04141e+28",
+                      "1.19971e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "5785.63",
+                    "ratio_shortest_over_next_gen_target": "7.43867"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "19722579848044625732048839740.41389180191489790588994023890768371332164796005361182517",
+                    "T12_0nu_jj_mbbMax_yr": "78890319392178502928195358961.65556720765959162355976095563073485328659184021444730065",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2272046148241236313488716955278.822036295050706872162561937725896288656030123508192845",
+                    "envelope_short_to_long_yr": [
+                      "1.97226e+28",
+                      "2.27205e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "519.015",
+                    "ratio_shortest_over_next_gen_target": "219.14"
+                  }
+                },
+                "D3_Q1_bulk": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "192683949099839538680810435115.4089695456227485035391438153078961919453902110431837224",
+                    "T12_0nu_jj_mbbMax_yr": "770735796399358154723241740461.6358781824909940141565752612315847677815608441727348898",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "22197239293905293397099974996069.38099174468659387550106114670301043813203299597837917",
+                    "envelope_short_to_long_yr": [
+                      "1.92684e+29",
+                      "2.21972e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "1070.47",
+                    "ratio_shortest_over_next_gen_target": "14.8218"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "64891456573293766545761976092.98873475698172278681608110635060790770910520949439749975",
+                    "T12_0nu_jj_mbbMax_yr": "259565826293175066183047904371.9549390279268911472643244254024316308364208379775899989",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "7475512082955667773865487134768.248459729869885732846710916810804040842851298356135172",
+                    "envelope_short_to_long_yr": [
+                      "6.48915e+28",
+                      "7.47551e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "170.767",
+                    "ratio_shortest_over_next_gen_target": "4.80677"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "19135658824312429781020373884.70052040485221833196388166208008946272675394303521780896",
+                    "T12_0nu_jj_mbbMax_yr": "76542635297249719124081495538.80208161940887332785552664832035785090701577214087123582",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2204432699008592002152006306807.261786672443207809639835417595790020137538806526971781",
+                    "envelope_short_to_long_yr": [
+                      "1.91357e+28",
+                      "2.20443e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "10630.9",
+                    "ratio_shortest_over_next_gen_target": "13.6683"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "36239620420929902758094543747.37732337979234167893130505580417809668798035142674132801",
+                    "T12_0nu_jj_mbbMax_yr": "144958481683719611032378174989.509293519169366715725220223216712386751921405706965312",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "4174813367494697160747786264881.99873322460571645022852908025243025228521914038239847",
+                    "envelope_short_to_long_yr": [
+                      "3.62396e+28",
+                      "4.17481e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "953.674",
+                    "ratio_shortest_over_next_gen_target": "402.662"
+                  }
+                },
+                "D1_Q1_bulk": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "194406865393901221841327669788.907735548048960691580563215822869286483355458117295476",
+                    "T12_0nu_jj_mbbMax_yr": "777627461575604887365310679155.6309421921958427663222528632914771459334218324691819041",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "22395719683378936010885534924919.75278307537800918883089075915274281232789945329868235",
+                    "envelope_short_to_long_yr": [
+                      "1.94407e+29",
+                      "2.23957e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "1080.04",
+                    "ratio_shortest_over_next_gen_target": "14.9544"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "65471694566120004771933487808.23396545544014026990840598249489176662523072183159474623",
+                    "T12_0nu_jj_mbbMax_yr": "261886778264480019087733951232.9358618217605610796336239299795670665009228873263789848",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "7542355645350715440579550118794.276574363176407463972559485549670058720886739252093426",
+                    "envelope_short_to_long_yr": [
+                      "6.54717e+28",
+                      "7.54236e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "172.294",
+                    "ratio_shortest_over_next_gen_target": "4.84976"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "19306763571438668601837428796.53910250564495394823299193837342398072219400679983964655",
+                    "T12_0nu_jj_mbbMax_yr": "77227054285754674407349715186.15641002257981579293196775349369592288877602719935858618",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2224144008819438307280508394326.241314521843572229102304174945291789287169529932833739",
+                    "envelope_short_to_long_yr": [
+                      "1.93068e+28",
+                      "2.22414e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "10726.0",
+                    "ratio_shortest_over_next_gen_target": "13.7905"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "36563663148959513392335369161.86625287666516055580164703758813327969539524464083893393",
+                    "T12_0nu_jj_mbbMax_yr": "146254652595838053569341476647.4650115066606422232065881503525331187815809785633557357",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "4212143171088229225061566078979.578624441834756565834057914022756524910131982488437265",
+                    "envelope_short_to_long_yr": [
+                      "3.65637e+28",
+                      "4.21214e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "962.202",
+                    "ratio_shortest_over_next_gen_target": "406.263"
+                  }
+                }
+              }
+            },
+            "Hodge_Cup_G_lower": {
+              "m_bb_min_meV": "0.8386008758843742450763686319109654994292158883792646194143269963955264457051612928768",
+              "m_bb_max_meV": "4.299123653631319898276461005719427971157030227411109540540939301549790674742105082486",
+              "by_axial_arm": {
+                "D3_unquenched": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "62165098099541532625937640590.16330132637910729982681923738414432464348483851628688118",
+                    "T12_0nu_jj_mbbMax_yr": "248660392398166130503750562360.6532053055164291993072769495365772985739393540651475247",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "6535154580613204497775960830895.483176401783708324477375854768597197170772423182788723",
+                    "envelope_short_to_long_yr": [
+                      "6.21651e+28",
+                      "6.53515e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "345.362",
+                    "ratio_shortest_over_next_gen_target": "4.78193"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "20935754029053713226242371868.63228390538845309595171831860562111241709157081324641863",
+                    "T12_0nu_jj_mbbMax_yr": "83743016116214852904969487474.52913562155381238380687327442248444966836628325298567449",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2200887524097235530867935857816.329631463170776324908104043799448389679730939726798438",
+                    "envelope_short_to_long_yr": [
+                      "2.09358e+28",
+                      "2.20089e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "55.0941",
+                    "ratio_shortest_over_next_gen_target": "1.5508"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "6173685527881525160511788161.187750850454854106410411949625308403933129532333007144964",
+                    "T12_0nu_jj_mbbMax_yr": "24694742111526100642047152644.75100340181941642564164779850123361573251812933202857986",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "649013521899323603074492732023.8912581010798606015884952248928337231225059584486236508",
+                    "envelope_short_to_long_yr": [
+                      "6.17369e+27",
+                      "6.49014e+29"
+                    ],
+                    "clearance_over_current_90CL_limit": "3429.83",
+                    "ratio_shortest_over_next_gen_target": "4.40978"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "11691890108552545286605013115.90200041117293058842245711763403196216702268024910564873",
+                    "T12_0nu_jj_mbbMax_yr": "46767560434210181146420052463.60800164469172235368982847053612784866809072099642259491",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "1229119096322907501484050829624.227642692606516751437900292530703649511802908122591403",
+                    "envelope_short_to_long_yr": [
+                      "1.16919e+28",
+                      "1.22912e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "307.681",
+                    "ratio_shortest_over_next_gen_target": "129.91"
+                  }
+                },
+                "D3_q_surf_high_q": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "105398435596604388041322593828.3992893828961852094692653654674998071285971851974777981",
+                    "T12_0nu_jj_mbbMax_yr": "421593742386417552165290375313.5971575315847408378770614618699992285143887407899111926",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "11080093014181133494765813644676.43922247047013146017424627260966867279623019977474277",
+                    "envelope_short_to_long_yr": [
+                      "1.05398e+29",
+                      "1.10801e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "585.547",
+                    "ratio_shortest_over_next_gen_target": "8.10757"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "35495732978081510679074615778.09023277508380221710089611005234357041061639772017989402",
+                    "T12_0nu_jj_mbbMax_yr": "141982931912326042716298463112.360931100335208868403584440209374281642465590880719576",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "3731516703995088618805508286766.831696837701057659479032522708663481254737577726044293",
+                    "envelope_short_to_long_yr": [
+                      "3.54957e+28",
+                      "3.73152e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "93.4098",
+                    "ratio_shortest_over_next_gen_target": "2.62931"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "10467236703498556534531316957.06271649214600054771439018390690755327823888738477961485",
+                    "T12_0nu_jj_mbbMax_yr": "41868946813994226138125267828.25086596858400219085756073562763021311295554953911845939",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "1100376448850737630974427146935.91408485779380983403075443600185255822316494126925962",
+                    "envelope_short_to_long_yr": [
+                      "1.04672e+28",
+                      "1.10038e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "5815.13",
+                    "ratio_shortest_over_next_gen_target": "7.4766"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "19823131697397572205700051883.72246078655764690289756142516615385602548194911636832739",
+                    "T12_0nu_jj_mbbMax_yr": "79292526789590288822800207534.88984314623058761159024570066461542410192779646547330954",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2083922230878003906033434164500.275725817537564713758091558344258437449839913528090234",
+                    "envelope_short_to_long_yr": [
+                      "1.98231e+28",
+                      "2.08392e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "521.661",
+                    "ratio_shortest_over_next_gen_target": "220.257"
+                  }
+                },
+                "D3_Q1_bulk": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "193666311831890475637198882960.1842205594932868476713739702885689144630897373841313012",
+                    "T12_0nu_jj_mbbMax_yr": "774665247327561902548795531840.7368822379731473906854958811542756578523589495365252049",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "20359322571196559739020515249335.16186651409516660351450489251275268734729708992644344",
+                    "envelope_short_to_long_yr": [
+                      "1.93666e+29",
+                      "2.03593e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "1075.92",
+                    "ratio_shortest_over_next_gen_target": "14.8974"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "65222293411877944611850187599.44682853627400037483633240340444088789041234683910892098",
+                    "T12_0nu_jj_mbbMax_yr": "260889173647511778447400750397.7873141450960014993453296136177635515616493873564356838",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "6856544630014443455341545470093.387024119132188902485648956143358094229092118616254933",
+                    "envelope_short_to_long_yr": [
+                      "6.52223e+28",
+                      "6.85654e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "171.638",
+                    "ratio_shortest_over_next_gen_target": "4.83128"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "19233218367647852489010028063.33403878165448922096926289486436436511077097425215008028",
+                    "T12_0nu_jj_mbbMax_yr": "76932873470591409956040112253.33615512661795688387705157945745746044308389700860032112",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2021907130493128932795528174519.171471168848337374418178181630136977543152623323640249",
+                    "envelope_short_to_long_yr": [
+                      "1.92332e+28",
+                      "2.02191e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "10685.1",
+                    "ratio_shortest_over_next_gen_target": "13.738"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "36424381282908848321394183656.09984020337126934547806354681852243936319932715895290564",
+                    "T12_0nu_jj_mbbMax_yr": "145697525131635393285576734624.3993608134850773819122541872740897574527973086358116225",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "3829141583688085047005776382718.537386921036095276046905978040443743720566408549744075",
+                    "envelope_short_to_long_yr": [
+                      "3.64244e+28",
+                      "3.82914e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "958.536",
+                    "ratio_shortest_over_next_gen_target": "404.715"
+                  }
+                },
+                "D1_Q1_bulk": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "195398012089357707039329209206.2301136773857894753644906360644224049537838295613835977",
+                    "T12_0nu_jj_mbbMax_yr": "781592048357430828157316836824.9204547095431579014579625442576896198151353182455343909",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "20541368915782308976240658860650.96657311296248799815236845884437873101633190899681324",
+                    "envelope_short_to_long_yr": [
+                      "1.95398e+29",
+                      "2.05414e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "1085.54",
+                    "ratio_shortest_over_next_gen_target": "15.0306"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "65805489638550517317288325705.47437464512608586331840392643058565439015637551798154138",
+                    "T12_0nu_jj_mbbMax_yr": "263221958554202069269153302821.8974985805043434532736157057223426175606255020719261654",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "6917853589682339618178197777489.31976867259688153826915366664838929013218933431882173",
+                    "envelope_short_to_long_yr": [
+                      "6.58055e+28",
+                      "6.91785e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "173.172",
+                    "ratio_shortest_over_next_gen_target": "4.87448"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "19405195460019448109760001647.40918568460432139197513214550148663282954531132911174891",
+                    "T12_0nu_jj_mbbMax_yr": "77620781840077792439040006589.63674273841728556790052858200594653131818124531644699563",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2039986356897197971735295883582.515410645047742095761802975688573079882194550846510319",
+                    "envelope_short_to_long_yr": [
+                      "1.94052e+28",
+                      "2.03999e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "10780.7",
+                    "ratio_shortest_over_next_gen_target": "13.8609"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "36750076081601820048867308538.98067013526160059157426968419273197547590789849310295262",
+                    "T12_0nu_jj_mbbMax_yr": "147000304326407280195469234155.9226805410464023662970787367709279019036315939724118104",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "3863380504250103224566861394411.771131674495840281096605271779539738076573078965261437",
+                    "envelope_short_to_long_yr": [
+                      "3.67501e+28",
+                      "3.86338e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "967.107",
+                    "ratio_shortest_over_next_gen_target": "408.334"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "F3_markov_geometric_seesaw_ladder": {
+          "m1_meV": "1.511251325159068122574183571247687473479454558164131995414534628183715712104647202724",
+          "m2_meV": "8.738827633680836158966417482711734824567687173342488013519561779680543457367422903259",
+          "m3_meV": "50.53236820364456152197256000000000000000000000000000000000000000000000000000000000000",
+          "sum_mnu_meV": "60.78244716248446580351316105395942229804714173150662000893409640786425916947207010598",
+          "pmns_octants": {
+            "Hodge_Cup_A_upper": {
+              "m_bb_min_meV": "0.3902263913175566774652346552424997786605312508581321611055975538281358839496191065535",
+              "m_bb_max_meV": "4.722975502270016756935663918902825575067710604715169296212694602318667019433103887777",
+              "by_axial_arm": {
+                "D3_unquenched": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "51508050268679854260574623648.21933247940727919696007370581890219043670846859087255253",
+                    "T12_0nu_jj_mbbMax_yr": "206032201074719417042298494592.8773299176291167878402948232756087617468338743634902101",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "30180971316347590750376605921309.49319523811700888894765924635276833678374313083892398",
+                    "envelope_short_to_long_yr": [
+                      "5.15081e+28",
+                      "3.0181e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "286.156",
+                    "ratio_shortest_over_next_gen_target": "3.96216"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "17346709068398757261183434892.57117222680145389100641882086301890397786468508271850241",
+                    "T12_0nu_jj_mbbMax_yr": "69386836273595029044733739570.28468890720581556402567528345207561591145874033087400962",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "10164246677857950640648780215397.37914577797305356920972281632809774088828439492881733",
+                    "envelope_short_to_long_yr": [
+                      "1.73467e+28",
+                      "1.01642e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "45.6492",
+                    "ratio_shortest_over_next_gen_target": "1.28494"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "5115322170069705532219226568.447210519304540612500209778491303073745399952625386957822",
+                    "T12_0nu_jj_mbbMax_yr": "20461288680278822128876906273.78884207721816245000083911396521229498159981050154783129",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2997306069312174255924206944915.787074067231580875566169597440464760570649243320768595",
+                    "envelope_short_to_long_yr": [
+                      "5.11532e+27",
+                      "2.99731e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "2841.85",
+                    "ratio_shortest_over_next_gen_target": "3.6538"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "9687533388637034558787209266.361312423442643604277227802174597628373812218573908997015",
+                    "T12_0nu_jj_mbbMax_yr": "38750133554548138235148837065.44524969377057441710891120869839051349524887429563598805",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "5676378076892553356737445093070.739269258785950355445478266357313543692986406066340389",
+                    "envelope_short_to_long_yr": [
+                      "9.68753e+27",
+                      "5.67638e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "254.935",
+                    "ratio_shortest_over_next_gen_target": "107.639"
+                  }
+                },
+                "D3_q_surf_high_q": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "87329837560252363635272942608.05812728773696591744202185616741605221064534785609607467",
+                    "T12_0nu_jj_mbbMax_yr": "349319350241009454541091770432.2325091509478636697680874246696642088425813914243842987",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "51170628837992390582665367524456.25577718789452804756585292781373268762032991151569733",
+                    "envelope_short_to_long_yr": [
+                      "8.73298e+28",
+                      "5.11706e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "485.166",
+                    "ratio_shortest_over_next_gen_target": "6.71768"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "29410650903036917164383950507.00939325342757308010572166922244819554594035430452542881",
+                    "T12_0nu_jj_mbbMax_yr": "117642603612147668657535802028.0375730137102923204228866768897927821837614172181017152",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "17233073406379971929743718270834.97703282858254822372427657527694225315398738920963121",
+                    "envelope_short_to_long_yr": [
+                      "2.94107e+28",
+                      "1.72331e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "77.3964",
+                    "ratio_shortest_over_next_gen_target": "2.17857"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "8672823992566830096532457112.771357822522236005746174936686695260902186565307326165655",
+                    "T12_0nu_jj_mbbMax_yr": "34691295970267320386129828451.08543129008894402298469974674678104360874626122930466262",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "5081812469818019823807653179427.294638207182193459675743553136755641820538632141912621",
+                    "envelope_short_to_long_yr": [
+                      "8.67282e+27",
+                      "5.08181e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "4818.24",
+                    "ratio_shortest_over_next_gen_target": "6.19487"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "16424825105516006592295958398.0350196897858070872401874460655892611369639302373723405",
+                    "T12_0nu_jj_mbbMax_yr": "65699300422064026369183833592.14007875914322834896074978426235704454785572094948936196",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "9624071825662399762986681415995.137866685837334330754911024325210103309961362653915861",
+                    "envelope_short_to_long_yr": [
+                      "1.64248e+28",
+                      "9.62407e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "432.232",
+                    "ratio_shortest_over_next_gen_target": "182.498"
+                  }
+                },
+                "D3_Q1_bulk": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "160465830991110605196345417359.0614418704554743871102959025275159354137651731703286711",
+                    "T12_0nu_jj_mbbMax_yr": "641863323964442420785381669436.2457674818218975484411836101100637416550606926813146843",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "94024421758038239268110355250080.6700231569206328536027491314141842014503419282718717",
+                    "envelope_short_to_long_yr": [
+                      "1.60466e+29",
+                      "9.40244e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "891.477",
+                    "ratio_shortest_over_next_gen_target": "12.3435"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "54041146405307002256495646932.35148512514253767008632398212091244790399771926277263499",
+                    "T12_0nu_jj_mbbMax_yr": "216164585621228009025982587729.4059405005701506803452959284836497916159908770510905398",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "31665230600911931337469959553762.65184850012987469497271540391891703278294943905490945",
+                    "envelope_short_to_long_yr": [
+                      "5.40411e+28",
+                      "3.16652e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "142.214",
+                    "ratio_shortest_over_next_gen_target": "4.00305"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "15936041425093615857144390056.81894161889058813453066655958177761081911211627701017939",
+                    "T12_0nu_jj_mbbMax_yr": "63744165700374463428577560227.27576647556235253812266623832711044327644846510804071757",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "9337670648336200156440846438674.24762383704537445156690812421522575884014269381986278",
+                    "envelope_short_to_long_yr": [
+                      "1.5936e+28",
+                      "9.33767e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "8853.36",
+                    "ratio_shortest_over_next_gen_target": "11.3829"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "30180099758251119859319334479.50794672844164863175063148032375801563033198150123156889",
+                    "T12_0nu_jj_mbbMax_yr": "120720399033004479437277337918.0317869137665945270025259212950320625213279260049262755",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "17683929412528145192995173497913.54049972893443338361388049802955553646865285217625455",
+                    "envelope_short_to_long_yr": [
+                      "3.01801e+28",
+                      "1.76839e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "794.213",
+                    "ratio_shortest_over_next_gen_target": "335.334"
+                  }
+                },
+                "D1_Q1_bulk": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "161900663503866920224442138421.4036902024767342555146856724130945905431671085806528085",
+                    "T12_0nu_jj_mbbMax_yr": "647602654015467680897768553685.614760809906937022058742689652378362172668434322611234",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "94865157112713336265663223464153.80373983809669191169076096667666598561609117317850528",
+                    "envelope_short_to_long_yr": [
+                      "1.61901e+29",
+                      "9.48652e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "899.448",
+                    "ratio_shortest_over_next_gen_target": "12.4539"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "54524364504824114181735764605.71007609190157573422130892861312945346059626810943132528",
+                    "T12_0nu_jj_mbbMax_yr": "218097458019296456726943058422.840304367606302936885235714452517813842385072437725301",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "31948370644555438031028929879682.51236288989751967273728478573590529748644127644085036",
+                    "envelope_short_to_long_yr": [
+                      "5.45244e+28",
+                      "3.19484e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "143.485",
+                    "ratio_shortest_over_next_gen_target": "4.03884"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "16078536249194969204091840516.80887892136898089587341739926631312055005628247819290752",
+                    "T12_0nu_jj_mbbMax_yr": "64314144996779876816367362067.23551568547592358349366959706525248220022512991277163006",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "9421165018177374217647407479540.777270777353564124833666466537162394722490952238917308",
+                    "envelope_short_to_long_yr": [
+                      "1.60785e+28",
+                      "9.42117e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "8932.52",
+                    "ratio_shortest_over_next_gen_target": "11.4847"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "30449960251939440374741015773.42326878608344028478382986102049134713918267838792513271",
+                    "T12_0nu_jj_mbbMax_yr": "121799841007757761498964063093.6930751443337611391353194440819653885567307135517005308",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "17842053274272822100837252178626.45871592038980063152581635129460773851449592407103549",
+                    "envelope_short_to_long_yr": [
+                      "3.045e+28",
+                      "1.78421e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "801.315",
+                    "ratio_shortest_over_next_gen_target": "338.333"
+                  }
+                }
+              }
+            },
+            "Hodge_Cup_G_lower": {
+              "m_bb_min_meV": "0.4262735284073922604967123971321729435557801552679800679841481276141742445374114505885",
+              "m_bb_max_meV": "4.711451001108301882856117240498220527030465960522394091971118170331142875909854924774",
+              "by_axial_arm": {
+                "D3_unquenched": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "51760342219428167255845823216.66162058383573405636944993043585611826040972527067778413",
+                    "T12_0nu_jj_mbbMax_yr": "207041368877712669023383292866.6464823353429362254777997217434244730416389010827111365",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "25292383629142548667077134591479.83783169028356007765785313857292914703774888693478311",
+                    "envelope_short_to_long_yr": [
+                      "5.17603e+28",
+                      "2.52924e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "287.557",
+                    "ratio_shortest_over_next_gen_target": "3.98156"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "17431675108602203331634794778.17633767798808223808620037573318864308090192714950331623",
+                    "T12_0nu_jj_mbbMax_yr": "69726700434408813326539179112.70535071195232895234480150293275457232360770859801326487",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "8517884450537020269139959857675.345875083521250186861373131774908252013401042242948004",
+                    "envelope_short_to_long_yr": [
+                      "1.74317e+28",
+                      "8.51788e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "45.8728",
+                    "ratio_shortest_over_next_gen_target": "1.29124"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "5140377566308955503621925341.505280346892775609152408189036049531952373242390061770626",
+                    "T12_0nu_jj_mbbMax_yr": "20561510265235822014487701366.0211213875711024366096327561441981278094929695602470825",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2511814950035710566481134602018.089786315516333545330516074385057721185136080846294725",
+                    "envelope_short_to_long_yr": [
+                      "5.14038e+27",
+                      "2.51181e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "2855.77",
+                    "ratio_shortest_over_next_gen_target": "3.6717"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "9734983965465503863120050752.364817156473376150511600013650036383607379587296907290661",
+                    "T12_0nu_jj_mbbMax_yr": "38939935861862015452480203009.45926862589350460204640005460014553442951834918762916263",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "4756942062598771888366129501565.418390296239327888522905273943139560664913484318313713",
+                    "envelope_short_to_long_yr": [
+                      "9.73498e+27",
+                      "4.75694e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "256.184",
+                    "ratio_shortest_over_next_gen_target": "108.166"
+                  }
+                },
+                "D3_q_surf_high_q": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "87757588464464060894856328452.44222019320079730974924154116280658057977172590596992431",
+                    "T12_0nu_jj_mbbMax_yr": "351030353857856243579425313809.7688807728031892389969661646512263223190869036238796972",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "42882224085808241960496420156262.6255832603712707217068707496519893554091507858339001",
+                    "envelope_short_to_long_yr": [
+                      "8.77576e+28",
+                      "4.28822e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "487.542",
+                    "ratio_shortest_over_next_gen_target": "6.75058"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "29554707423336166158361209086.22116234753413780519402574151453620228906590472721378295",
+                    "T12_0nu_jj_mbbMax_yr": "118218829693344664633444836344.8846493901365512207761029660581448091562636189088551318",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "14441732147541888122019425901918.89370290071652281244275339899660945918131263570266919",
+                    "envelope_short_to_long_yr": [
+                      "2.95547e+28",
+                      "1.44417e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "77.7755",
+                    "ratio_shortest_over_next_gen_target": "2.18924"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "8715304414018774492118666691.273080492743197269368397477152889021079339079498319528137",
+                    "T12_0nu_jj_mbbMax_yr": "34861217656075097968474666765.09232197097278907747358990861155608431735631799327811255",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "4258681709437845728734863891667.291156987334547112562077549005518667512248937842611339",
+                    "envelope_short_to_long_yr": [
+                      "8.7153e+27",
+                      "4.25868e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "4841.84",
+                    "ratio_shortest_over_next_gen_target": "6.22522"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "16505275659263528699516688290.16540312102432094963721635449332444987303626702825948155",
+                    "T12_0nu_jj_mbbMax_yr": "66021102637054114798066753160.66161248409728379854886541797329779949214506811303792616",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "8065204864935180267273699217303.16029051711432638520011792545427707246808910391781262",
+                    "envelope_short_to_long_yr": [
+                      "1.65053e+28",
+                      "8.0652e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "434.349",
+                    "ratio_shortest_over_next_gen_target": "183.392"
+                  }
+                },
+                "D3_Q1_bulk": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "161251809829719710259901815360.3703205733875599086938969542431787660586320585376632042",
+                    "T12_0nu_jj_mbbMax_yr": "645007239318878841039607261441.4812822935502396347755878169727150642345282341506528168",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "78794738601553776967871903734381.15138085815648744771212321226621686095393393461370702",
+                    "envelope_short_to_long_yr": [
+                      "1.61252e+29",
+                      "7.87947e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "895.843",
+                    "ratio_shortest_over_next_gen_target": "12.404"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "54305845732424816063259910136.3182937633822799574021437739475958495357567865726536004",
+                    "T12_0nu_jj_mbbMax_yr": "217223382929699264253039640545.2731750535291198296085750957903833981430271462906144015",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "26536228793595028953537884092557.92445979940873581419822412667902010690552009548971501",
+                    "envelope_short_to_long_yr": [
+                      "5.43058e+28",
+                      "2.65362e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "142.91",
+                    "ratio_shortest_over_next_gen_target": "4.02266"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "16014097863987548000617234825.96281142673702267135317097350111117313047673226565933715",
+                    "T12_0nu_jj_mbbMax_yr": "64056391455950192002468939303.85124570694809068541268389400444469252190692906263734858",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "7825193754197709746781080039412.709882361399435915037173933690112920387448546391604711",
+                    "envelope_short_to_long_yr": [
+                      "1.60141e+28",
+                      "7.82519e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "8896.72",
+                    "ratio_shortest_over_next_gen_target": "11.4386"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "30327925121511234878426594340.99444955199099113029203195547158407204485242760458098509",
+                    "T12_0nu_jj_mbbMax_yr": "121311700486044939513706377363.9777982079639645211681278218863362881794097104183239403",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "14819560380751402766897331445745.44877769957708323291043668240156943318386553902983369",
+                    "envelope_short_to_long_yr": [
+                      "3.03279e+28",
+                      "1.48196e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "798.103",
+                    "ratio_shortest_over_next_gen_target": "336.977"
+                  }
+                },
+                "D1_Q1_bulk": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "162693670305906054617752954962.0977925763519657469362943078197203061849988913968787208",
+                    "T12_0nu_jj_mbbMax_yr": "650774681223624218471011819848.3911703054078629877451772312788812247399955655875148831",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "79499295154692541439241262362161.44240795737848962291840145324377211454128048466367399",
+                    "envelope_short_to_long_yr": [
+                      "1.62694e+29",
+                      "7.94993e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "903.854",
+                    "ratio_shortest_over_next_gen_target": "12.5149"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "54791430685983735795442768149.44921734543143720146890226233111919455440933507445320069",
+                    "T12_0nu_jj_mbbMax_yr": "219165722743934943181771072597.7968693817257488058756090493244767782176373402978128027",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "26773506995464059209234135071599.51001423280481073382622365607163956414259667079219893",
+                    "envelope_short_to_long_yr": [
+                      "5.47914e+28",
+                      "2.67735e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "144.188",
+                    "ratio_shortest_over_next_gen_target": "4.05862"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "16157290643009666970332050131.47362824706187212896404865019807122365848846013922052936",
+                    "T12_0nu_jj_mbbMax_yr": "64629162572038667881328200525.89451298824748851585619460079228489463395384055688211746",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "7895164054714599948038406287999.016349728105133392843561376443575831143011612955013977",
+                    "envelope_short_to_long_yr": [
+                      "1.61573e+28",
+                      "7.89516e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "8976.27",
+                    "ratio_shortest_over_next_gen_target": "11.5409"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "30599107420820761916862278997.63135402523427740177735127895498204561813456542905472883",
+                    "T12_0nu_jj_mbbMax_yr": "122396429683283047667449115990.5254161009371096071094051158199281824725382617162189153",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "14952071999752929739967854663373.94583844522035862526281928397644145356438118164087715",
+                    "envelope_short_to_long_yr": [
+                      "3.05991e+28",
+                      "1.49521e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "805.24",
+                    "ratio_shortest_over_next_gen_target": "339.99"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "F3_classical4_geometric_seesaw_ladder": {
+          "m1_meV": "1.544457285543123575103893750496450338291998362788483511110400390414380701303236470579",
+          "m2_meV": "8.834312889402691235793109295202166160414657391272348877654547773589258987025939973192",
+          "m3_meV": "50.53236820364456152197256000000000000000000000000000000000000000000000000000000000000",
+          "sum_mnu_meV": "60.91113837859037633286956304569861649870665575406083238876494816400363968832917644377",
+          "pmns_octants": {
+            "Hodge_Cup_A_upper": {
+              "m_bb_min_meV": "0.3954131402465432305284405942866256692747992973811985248119778064612679297786579954755",
+              "m_bb_max_meV": "4.77365842039853640270411473182961637665126393453127612727364485601871992811976833311",
+              "by_axial_arm": {
+                "D3_unquenched": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "50420113285606224643341318421.38241837099839231280060821549163807704066497620608620921",
+                    "T12_0nu_jj_mbbMax_yr": "201680453142424898573365273685.5296734839935692512024328619665523081626599048243448368",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "29394379232452178143776759259829.27312582154487695368007876238631754915311339523943279",
+                    "envelope_short_to_long_yr": [
+                      "5.04201e+28",
+                      "2.93944e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "280.112",
+                    "ratio_shortest_over_next_gen_target": "3.87847"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "16980317286304742334403003312.78977749048217561641453745458699623239351779167794820945",
+                    "T12_0nu_jj_mbbMax_yr": "67921269145218969337612013251.15910996192870246565814981834798492957407116671179283775",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "9899340824041617781311174084251.741117535173115601879380162116641129880546528731416667",
+                    "envelope_short_to_long_yr": [
+                      "1.69803e+28",
+                      "9.89934e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "44.685",
+                    "ratio_shortest_over_next_gen_target": "1.2578"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "5007277929603875884857800958.476314628229792858828524902749145208994869911829138132355",
+                    "T12_0nu_jj_mbbMax_yr": "20029111718415503539431203833.90525851291917143531409961099658083597947964731655252942",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2919188728341918575490311021616.048037035435977175210202346204892716823466928625518483",
+                    "envelope_short_to_long_yr": [
+                      "5.00728e+27",
+                      "2.91919e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "2781.82",
+                    "ratio_shortest_over_next_gen_target": "3.57663"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "9482916327939098038423010548.035738464829343810808389684464611032087579706518642329152",
+                    "T12_0nu_jj_mbbMax_yr": "37931665311756392153692042192.14295385931737524323355873785844412835031882607456931659",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "5528437375657975324358655538495.530692660843291615477646732029306486500714905045893593",
+                    "envelope_short_to_long_yr": [
+                      "9.48292e+27",
+                      "5.52844e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "249.55",
+                    "ratio_shortest_over_next_gen_target": "105.366"
+                  }
+                },
+                "D3_q_surf_high_q": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "85485283951408373134282019401.39698165614374361667427178316390438388228296153799597103",
+                    "T12_0nu_jj_mbbMax_yr": "341941135805633492537128077605.5879266245749744666970871326556175355291318461519838841",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "49836993444021043989029146878975.53707671382700494297596253746104831518233093268618452",
+                    "envelope_short_to_long_yr": [
+                      "8.54853e+28",
+                      "4.9837e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "474.918",
+                    "ratio_shortest_over_next_gen_target": "6.57579"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "28789448301758532915936423686.83167938425058108550639279949430359704557648133815067869",
+                    "T12_0nu_jj_mbbMax_yr": "115157793207034131663745694747.3267175370023243420255711979772143881823059253526027147",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "16783936134402753407448921523501.73254220199235387493106780266125408214340269920534148",
+                    "envelope_short_to_long_yr": [
+                      "2.87894e+28",
+                      "1.67839e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "75.7617",
+                    "ratio_shortest_over_next_gen_target": "2.13255"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "8489639307454819182251382690.578435488322653571110145395015197636977485576089872084318",
+                    "T12_0nu_jj_mbbMax_yr": "33958557229819276729005530762.31374195329061428444058158006079054790994230435948833727",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "4949367644941403079537819711840.534997125888599527596039456257308662229908183053827718",
+                    "envelope_short_to_long_yr": [
+                      "8.48964e+27",
+                      "4.94937e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "4716.47",
+                    "ratio_shortest_over_next_gen_target": "6.06403"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "16077905069141174509881450944.72691053717938519524285279364336169110235965493997135056",
+                    "T12_0nu_jj_mbbMax_yr": "64311620276564698039525803778.90764214871754078097141117457344676440943861975988540223",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "9373244288219743330228680604161.986071233096850732304000919124041875984532643496712141",
+                    "envelope_short_to_long_yr": [
+                      "1.60779e+28",
+                      "9.37324e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "423.103",
+                    "ratio_shortest_over_next_gen_target": "178.643"
+                  }
+                },
+                "D3_Q1_bulk": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "157076521725001080768820133064.4540071640110130721645442829062489317299050674064039155",
+                    "T12_0nu_jj_mbbMax_yr": "628306086900004323075280532257.8160286560440522886581771316249957269196202696256156621",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "91573908649215380152290763196310.22681749957744641545888815754321044049322761337160008",
+                    "envelope_short_to_long_yr": [
+                      "1.57077e+29",
+                      "9.15739e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "872.647",
+                    "ratio_shortest_over_next_gen_target": "12.0828"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "52899706155184001597410782201.05528659488604572815794847506027981603182025287796073808",
+                    "T12_0nu_jj_mbbMax_yr": "211598824620736006389643128804.2211463795441829126317939002411192641272810115118429522",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "30839954983890658188520212481024.19206800547735072394669448313323355674854372274077727",
+                    "envelope_short_to_long_yr": [
+                      "5.28997e+28",
+                      "3.084e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "139.21",
+                    "ratio_shortest_over_next_gen_target": "3.9185"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "15599445325266188056786674379.97971487694761260157824868895272342772814292580886803199",
+                    "T12_0nu_jj_mbbMax_yr": "62397781301064752227146697519.91885950779045040631299475581089371091257170323547212795",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "9094307446502288397846276705487.886711214322349664762709864461594805025215827868920633",
+                    "envelope_short_to_long_yr": [
+                      "1.55994e+28",
+                      "9.09431e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "8666.36",
+                    "ratio_shortest_over_next_gen_target": "11.1425"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "29542645098084763790740508715.98357871716364373033794296055182222295959212360729212109",
+                    "T12_0nu_jj_mbbMax_yr": "118170580392339055162962034863.9343148686545749213517718422072888918383684944291684843",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "17223041698138201433399842894800.8976388734382026564684835324327961288802670627052924",
+                    "envelope_short_to_long_yr": [
+                      "2.95426e+28",
+                      "1.7223e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "777.438",
+                    "ratio_shortest_over_next_gen_target": "328.252"
+                  }
+                },
+                "D1_Q1_bulk": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "158481048152650282908256041031.5319907041809216492267479251473482865928679646754703061",
+                    "T12_0nu_jj_mbbMax_yr": "633924192610601131633024164126.1279628167236865969069917005893931463714718587018812243",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "92392732324252776748877677567860.59194268178817596484101374085084770325820610906338241",
+                    "envelope_short_to_long_yr": [
+                      "1.58481e+29",
+                      "9.23927e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "880.45",
+                    "ratio_shortest_over_next_gen_target": "12.1908"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "53372717872618837637267293228.96811336990580829506563472324690886303897172513006343436",
+                    "T12_0nu_jj_mbbMax_yr": "213490871490475350549069172915.8724534796232331802625388929876354521558869005202537373",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "31115715685278100726290614060755.13434182188806356556935473253504760479013586638217184",
+                    "envelope_short_to_long_yr": [
+                      "5.33727e+28",
+                      "3.11157e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "140.455",
+                    "ratio_shortest_over_next_gen_target": "3.95353"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "15738930418107519334765389929.62649770053056501276507722267138148252146389489843577682",
+                    "T12_0nu_jj_mbbMax_yr": "62955721672430077339061559718.50599080212226005106030889068552593008585557959374310726",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "9175625742893787569460802307259.728796452562556558369337760564329193612835917302315448",
+                    "envelope_short_to_long_yr": [
+                      "1.57389e+28",
+                      "9.17563e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "8743.85",
+                    "ratio_shortest_over_next_gen_target": "11.2421"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "29806805682539040677905244053.54622686512152309135385672452855453074029350845431912077",
+                    "T12_0nu_jj_mbbMax_yr": "119227222730156162711620976214.1849074604860923654154268981142181229611740338172764831",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "17377044454017211076577678324983.16345994606370063028085619441130560208811569339404716",
+                    "envelope_short_to_long_yr": [
+                      "2.98068e+28",
+                      "1.7377e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "784.39",
+                    "ratio_shortest_over_next_gen_target": "331.187"
+                  }
+                }
+              }
+            },
+            "Hodge_Cup_G_lower": {
+              "m_bb_min_meV": "0.4316261663231414193302607026460086880726703375451091413305486244483302470104400252438",
+              "m_bb_max_meV": "4.762235978109969312760321895912899867072025360338952941339015929630647899050541682594",
+              "by_axial_arm": {
+                "D3_unquenched": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "50662273280683712280366934545.55786945879356959459292782917350999056457629906763358918",
+                    "T12_0nu_jj_mbbMax_yr": "202649093122734849121467738182.2314778351742783783717113166940399622583051962705343567",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "24668966673376630684437371469287.69635685615111124757811657411845446369607181463882805",
+                    "envelope_short_to_long_yr": [
+                      "5.06623e+28",
+                      "2.4669e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "281.457",
+                    "ratio_shortest_over_next_gen_target": "3.8971"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "17061871120330728194317375302.38861795617705780791769401932278204008925980847405241595",
+                    "T12_0nu_jj_mbbMax_yr": "68247484481322912777269501209.55447182470823123167077607729112816035703923389620966378",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "8307932171163830086848186208912.162360101372248711570736968728957279503132426461779431",
+                    "envelope_short_to_long_yr": [
+                      "1.70619e+28",
+                      "8.30793e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "44.8997",
+                    "ratio_shortest_over_next_gen_target": "1.26384"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "5031327109975920895132307630.989169565721299484512439979226491288855117418482270594387",
+                    "T12_0nu_jj_mbbMax_yr": "20125308439903683580529230523.95667826288519793804975991690596515542046967392908237755",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "2449902713824240813783235053645.371811317349473944197934744966270479794819448211870612",
+                    "envelope_short_to_long_yr": [
+                      "5.03133e+27",
+                      "2.4499e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "2795.18",
+                    "ratio_shortest_over_next_gen_target": "3.59381"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "9528461306354478221783041003.266925549603109265454244543123315668263651511889736495686",
+                    "T12_0nu_jj_mbbMax_yr": "38113845225417912887132164013.06770219841243706181697817249326267305460604755894598273",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "4639691020431153529815321888925.664629540840201410098841419315393708684450005019868712",
+                    "envelope_short_to_long_yr": [
+                      "9.52846e+27",
+                      "4.63969e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "250.749",
+                    "ratio_shortest_over_next_gen_target": "105.872"
+                  }
+                },
+                "D3_q_surf_high_q": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "85895856530323628646084380504.86828129067123533309370153611679468735012708375267616136",
+                    "T12_0nu_jj_mbbMax_yr": "343583426121294514584337522019.4731251626849413323748061444671787494005083350107046454",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "41825245590304028105597473618980.67380857460996513976103551053299276559239930808123189",
+                    "envelope_short_to_long_yr": [
+                      "8.58959e+28",
+                      "4.18252e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "477.199",
+                    "ratio_shortest_over_next_gen_target": "6.60737"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "28927719563061463717081234761.10525161347307413357344946958634015555892660179846123525",
+                    "T12_0nu_jj_mbbMax_yr": "115710878252245854868324939044.421006453892296534293797878345360622235706407193844941",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "14085766461451566067535308275781.07599940997655126241394045788341633221583094012594948",
+                    "envelope_short_to_long_yr": [
+                      "2.89277e+28",
+                      "1.40858e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "76.1256",
+                    "ratio_shortest_over_next_gen_target": "2.14279"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "8530413730178891134029842728.412181817172734696469274993069172870707172901374432974362",
+                    "T12_0nu_jj_mbbMax_yr": "34121654920715564536119370913.64872726869093878587709997227669148282869160549773189745",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "4153711991051372564421558054819.251887628647884798587135503199550801682824228016273184",
+                    "envelope_short_to_long_yr": [
+                      "8.53041e+27",
+                      "4.15371e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "4739.12",
+                    "ratio_shortest_over_next_gen_target": "6.09315"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "16155124757053121807839085755.46667511942762192225076910756364211468205037619333620534",
+                    "T12_0nu_jj_mbbMax_yr": "64620499028212487231356343021.86670047771048768900307643025456845872820150477334482134",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "7866410416050853489430145504602.729872200592649495276480279829890904240537746184960228",
+                    "envelope_short_to_long_yr": [
+                      "1.61551e+28",
+                      "7.86641e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "425.135",
+                    "ratio_shortest_over_next_gen_target": "179.501"
+                  }
+                },
+                "D3_Q1_bulk": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "157830935930940082698845611654.4694267035170635940323692425904006929610921134357981046",
+                    "T12_0nu_jj_mbbMax_yr": "631323743723760330795382446617.8777068140682543761294769703616027718443684537431924183",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "76852573845964972351245708523167.32191756141679235823272113305618114610970965147997442",
+                    "envelope_short_to_long_yr": [
+                      "1.57831e+29",
+                      "7.68526e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "876.839",
+                    "ratio_shortest_over_next_gen_target": "12.1408"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "53153775250776393171176840373.41952786301318829658305197053934719308389747768776259005",
+                    "T12_0nu_jj_mbbMax_yr": "212615101003105572684707361493.6781114520527531863322078821573887723355899107510503601",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "25882153036458818323966712272394.5644712253698380788634612358212445096307805650814284",
+                    "envelope_short_to_long_yr": [
+                      "5.31538e+28",
+                      "2.58822e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "139.878",
+                    "ratio_shortest_over_next_gen_target": "3.93732"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "15674367045131827550217686133.56500839185334498564711076565451948565049522963427598972",
+                    "T12_0nu_jj_mbbMax_yr": "62697468180527310200870744534.26003356741337994258844306261807794260198091853710395887",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "7632315196761176222698254740261.846980124228377000214480329150710306469946740413022718",
+                    "envelope_short_to_long_yr": [
+                      "1.56744e+28",
+                      "7.63232e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "8707.98",
+                    "ratio_shortest_over_next_gen_target": "11.196"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "29684533846945835577463814629.90908744941016430132746302259929608016723933968337029985",
+                    "T12_0nu_jj_mbbMax_yr": "118738135387783342309855258519.6363497976406572053098520903971843206689573587334811994",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "14454281830741110340578260931549.56023113568814924188828107994372499041197746128174395",
+                    "envelope_short_to_long_yr": [
+                      "2.96845e+28",
+                      "1.44543e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "781.172",
+                    "ratio_shortest_over_next_gen_target": "329.828"
+                  }
+                },
+                "D1_Q1_bulk": {
+                  "76Ge": {
+                    "next_gen_experiment": "LEGEND-1000",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "159242208081489174246223362380.8891272579665637938737222507026719583962680499358123666",
+                    "T12_0nu_jj_mbbMax_yr": "636968832325956696984893449523.5565090318662551754948890028106878335850721997432494665",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "77539764202703939946637911814565.17711772176494882102995253904353069183154564840913759",
+                    "envelope_short_to_long_yr": [
+                      "1.59242e+29",
+                      "7.75398e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "884.679",
+                    "ratio_shortest_over_next_gen_target": "12.2494"
+                  },
+                  "136Xe": {
+                    "next_gen_experiment": "nEXO",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "53629058770230331648798494037.14673450741386555247507642403274210441648957491291299241",
+                    "T12_0nu_jj_mbbMax_yr": "214516235080921326595193976148.5869380296554622099003056961309684176659582996516519696",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "26113582708729066093458476514046.84805533583736684235085102482132679141164245410207454",
+                    "envelope_short_to_long_yr": [
+                      "5.36291e+28",
+                      "2.61136e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "141.129",
+                    "ratio_shortest_over_next_gen_target": "3.97252"
+                  },
+                  "100Mo": {
+                    "next_gen_experiment": "CUPID",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "15814522063270718253604357993.84482602727837515880633121344298601478061663334542048512",
+                    "T12_0nu_jj_mbbMax_yr": "63258088253082873014417431975.37930410911350063522532485377194405912246653338168194049",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "7700560840860471791112433871399.736454046564794406722843522033332208416824368168217602",
+                    "envelope_short_to_long_yr": [
+                      "1.58145e+28",
+                      "7.70056e+30"
+                    ],
+                    "clearance_over_current_90CL_limit": "8785.85",
+                    "ratio_shortest_over_next_gen_target": "11.2961"
+                  },
+                  "130Te": {
+                    "next_gen_experiment": "CUORE final / SNO+",
+                    "T12_0nu_shortest_Msu4_mbbMax_yr": "29949963153774232469889469234.82990054939253951275824635647128720181104254757165852815",
+                    "T12_0nu_jj_mbbMax_yr": "119799852615096929879557876939.3196021975701580510329854258851488072441701902866341126",
+                    "T12_0nu_longest_Mjj_mbbMin_yr": "14583527249477259410807955211247.73744248494849728781367645748188280444961362158668567",
+                    "envelope_short_to_long_yr": [
+                      "2.995e+28",
+                      "1.45835e+31"
+                    ],
+                    "clearance_over_current_90CL_limit": "788.157",
+                    "ratio_shortest_over_next_gen_target": "332.777"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "comparison_boundary": {
+      "policy_note": "Published Barabash (2020) 2nubb half-lives, Kotila-Iachello (2012) phase-space factors (Tier-2 continuum Dirac-Coulomb), Suhonen (2017) empirical shell-model g_A^eff benchmarks, Engel-Menendez (2017) NME bands, and GERDA/LEGEND/KamLAND-Zen/CUORE/nEXO/CUPID limits and sensitivities recorded strictly for post-hoc comparison or quarantined Tier-2 evaluation.",
+      "suhonen2017_front_phys_5_55": {
+        "q_F_fundamental_nuclear_medium_A50_150": "0.88",
+        "gA_F_fundamental_nuclear_medium": "1.10",
+        "gA_eff_1s0d_Siiskonen": "1.00",
+        "gA_eff_1p0f_48Ca_Siiskonen": "0.98",
+        "gA_eff_A67_80_Kumar": "0.869",
+        "gA_eff_A67_80_Kumar_unc": "0.019",
+        "gA_eff_A76_82_Caurier2012_ISM": "0.76",
+        "gA_eff_A128_130_Caurier2012_ISM": "0.72",
+        "gA_eff_A130_136_Horoi2013_ISM": "0.94",
+        "gA_eff_A136_Caurier2012_ISM": "0.57",
+        "menendez_engel_0nubb_2bc_quenching_pct_band": [
+          "10",
+          "22"
+        ]
+      },
+      "barabash2020_universe6_159_and_kotila_iachello2012": {
+        "48Ca": {
+          "T12_2nu_yr": "5.3e19",
+          "T12_2nu_unc_plus_yr": "1.2e19",
+          "T12_2nu_unc_minus_yr": "0.8e19",
+          "G2nu_KI12_1e21_yr_inv": "15550",
+          "M2nu_eff_Barabash_KI12": "0.0348",
+          "experiment": "NEMO-3 / ELEGANT-VI / TGV (Barabash 2020)"
+        },
+        "76Ge": {
+          "T12_2nu_yr": "1.88e21",
+          "T12_2nu_unc_yr": "0.08e21",
+          "G2nu_KI12_1e21_yr_inv": "48.17",
+          "M2nu_eff_Barabash_KI12": "0.1051",
+          "experiment": "GERDA / HdM (Barabash 2020)"
+        },
+        "82Se": {
+          "T12_2nu_yr": "0.87e20",
+          "T12_2nu_unc_plus_yr": "0.02e20",
+          "T12_2nu_unc_minus_yr": "0.01e20",
+          "G2nu_KI12_1e21_yr_inv": "1596",
+          "M2nu_eff_Barabash_KI12": "0.0849",
+          "experiment": "CUPID-0 / NEMO-3 (Barabash 2020)"
+        },
+        "100Mo": {
+          "T12_2nu_yr": "7.06e18",
+          "T12_2nu_unc_plus_yr": "0.15e18",
+          "T12_2nu_unc_minus_yr": "0.13e18",
+          "G2nu_KI12_1e21_yr_inv": "3308",
+          "G2nu_KI12_SSD_1e21_yr_inv": "4134",
+          "M2nu_eff_Barabash_KI12": "0.2071",
+          "M2nu_eff_Barabash_SSD": "0.1852",
+          "experiment": "CUPID-Mo / NEMO-3 (Barabash 2020)"
+        },
+        "130Te": {
+          "T12_2nu_yr": "7.91e20",
+          "T12_2nu_unc_yr": "0.21e20",
+          "G2nu_KI12_1e21_yr_inv": "1529",
+          "M2nu_eff_Barabash_KI12": "0.0288",
+          "experiment": "CUORE / NEMO-3 (Barabash 2020)"
+        },
+        "136Xe": {
+          "T12_2nu_yr": "2.18e21",
+          "T12_2nu_unc_yr": "0.05e21",
+          "G2nu_KI12_1e21_yr_inv": "1433",
+          "M2nu_eff_Barabash_KI12": "0.0177",
+          "experiment": "KamLAND-Zen / EXO-200 (Barabash 2020)"
+        }
+      },
+      "zeronu_experiments_and_targets_yr": {
+        "76Ge": {
+          "current_limit_90CL_yr": "1.8e26",
+          "current_experiment": "GERDA Phase II (PRL 125, 252502, 2020)",
+          "next_gen_sensitivity_yr": "1.3e28",
+          "next_gen_experiment": "LEGEND-1000",
+          "G0nu_KI12_1e15_yr_inv": "2.363",
+          "EngelMenendez2017_NME_band": [
+            "2.8",
+            "6.0"
+          ]
+        },
+        "136Xe": {
+          "current_limit_90CL_yr": "3.8e26",
+          "current_experiment": "KamLAND-Zen 800 (2024)",
+          "next_gen_sensitivity_yr": "1.35e28",
+          "next_gen_experiment": "nEXO",
+          "G0nu_KI12_1e15_yr_inv": "14.58",
+          "EngelMenendez2017_NME_band": [
+            "1.6",
+            "4.8"
+          ]
+        },
+        "100Mo": {
+          "current_limit_90CL_yr": "1.8e24",
+          "current_experiment": "CUPID-Mo (PRL 126, 181802, 2021)",
+          "next_gen_sensitivity_yr": "1.4e27",
+          "next_gen_experiment": "CUPID",
+          "G0nu_KI12_1e15_yr_inv": "15.92",
+          "EngelMenendez2017_NME_band": [
+            "2.2",
+            "6.6"
+          ]
+        },
+        "130Te": {
+          "current_limit_90CL_yr": "3.8e25",
+          "current_experiment": "CUORE (2024)",
+          "next_gen_sensitivity_yr": "9.0e25",
+          "next_gen_experiment": "CUORE final / SNO+",
+          "G0nu_KI12_1e15_yr_inv": "14.22",
+          "EngelMenendez2017_NME_band": [
+            "1.8",
+            "5.4"
+          ]
+        }
+      }
+    },
+    "upstream_witness_hashes": {
+      "discrete_fcc_koszul_d0g4": {
+        "commitSha": "6cc1c00924d4b1bf5c2881faf053862624aa5f2c",
+        "sha256": "012e380ce1e4d9d9ca6d400e4f8a92d16dc24ff9b130accab2fa65c8a1e77b22"
+      },
+      "pion_axial_dressing_mucap_dns": {
+        "commitSha": "f970def628d69924faed05e86fac591f74cf0a6c",
+        "sha256": "bb83fa77b3fd1a8e71cc69aa137d926206450ea76a7495f3cb99c448ffd35790"
+      },
+      "light_top_quark_and_neutrino_mass_bridge": {
+        "commitSha": "a6e4940d134f2bcdfe8e3cd2a1726a902d95da15",
+        "sha256": "875211fc65f2e145467e66fd251b090ded135b386797506d0997d8ac51a7f788"
+      },
+      "hodge_dual_pmns_bridge": {
+        "commitSha": "499798ae8bda5bbc2cfa01ca1c938dc5b3a34405",
+        "sha256": "4b6236fe29daac8a34c48cfa8509c05e2e83b60477b3c7480739f6bfdaf3477a"
+      },
+      "double_beta_phase_space_bridge": {
+        "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
+        "sha256": "afbe2c57e3496d9fcc4c3528d6d2ebdd77384a6befa6c180602b3cb836488872"
+      },
+      "qou_fcc_closure_nmes": {
+        "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+        "sha256": "85378f40427f57394c535aed954865cabac5fa8dc41c4f54c30229ee5da8e539"
+      },
+      "quantum_metrology_m_e": {
+        "commitSha": "d10250aef6b074c62b33f43ef60f04380a4f04fe",
+        "sha256": "9f79b11e84ea94f761535744b0ed8f3d2845854948de4ed8ed5f3a1107bd649c"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357",
+  "q0AnchorReason": "Proton anchor q_0=1.1099785827... fixes [2]_q, [3]_q, s_4=1/[2]_q, Q_1=[3]_q/[2]_q^2, q_surf=1-s_4^2/2, and all #21770/#21822/#21826 anchors"
+}
