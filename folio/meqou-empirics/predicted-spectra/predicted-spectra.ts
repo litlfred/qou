@@ -84,6 +84,7 @@ export default chapter({
         "borromean-closure-position-symmetry",
         "antiparticle-mirror-volume",
         "chirality-trefoil-electron-positron",
+        "proton-twelve-koszul-augmentation-and-cusp-neutrality-comparison",
       ],
     }),
     section({
