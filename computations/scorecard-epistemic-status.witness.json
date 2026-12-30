@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-29T19:05:36.240179+00:00",
-  "commitSha": "70a157dc8431d48cb7ee31a437bb43c976c61307",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T12:12:40.804106+00:00",
+  "commitSha": "1416b836a58edb38e00fac849ad1028ba4913e71",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 7,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "8aa15ea8b844",
-  "scriptCommitSha": "108543242f2d04c22efc3df853f20799ad4ebaf2",
+  "scriptHash": "23adbac172ad",
+  "scriptCommitSha": "db095685eb1887f9a9d4123407349bbf97221889",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -28,13 +28,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -1761,7 +1763,7 @@
           {
             "label": "conj:lamb-self-energy-real-state",
             "md": "folio/meqou-empirics/observations/lamb-self-energy-real-state.md",
-            "lean_ref": "qou:QOU.StandardModel.LambSelfEnergyRealState.RealStateCutMoment",
+            "lean_ref": "qou:QOU.StandardModel.LambSelfEnergyRealState.RealStateCutIdentity",
             "title": "The Lamb self-energy term from real states"
           }
         ],
@@ -1778,7 +1780,7 @@
           {
             "label": "conj:lamb-self-energy-real-state",
             "md": "folio/meqou-empirics/observations/lamb-self-energy-real-state.md",
-            "lean_ref": "qou:QOU.StandardModel.LambSelfEnergyRealState.RealStateCutMoment",
+            "lean_ref": "qou:QOU.StandardModel.LambSelfEnergyRealState.RealStateCutIdentity",
             "title": "The Lamb self-energy term from real states"
           }
         ],
