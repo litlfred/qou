@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T14:15:40Z",
- "generatedBy": "preview-index.yml run 52767440789",
+ "generatedAt": "2026-12-30T14:20:47Z",
+ "generatedBy": "preview-index.yml run 52768525064",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,20 @@
   }
  },
  "prs": [
+  {
+   "number": 21809,
+   "title": "lean,comp(sm): Exact Jacobi/q-theta unitary flavor mixing, Jarlskog a_nu-invariance, Dedekind eta/j locks & zero-fit Bring-curve modular/genus-4 Riemann theta bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "cb24b22fdb9c8f383f9bb47ce7735c0bf4dfc808",
+   "branch": "antigravity/w12-theta-bring-modular-flavor-2026-12-30",
+   "updatedAt": "2026-12-30T14:19:59Z",
+   "createdAt": "2026-12-30T14:17:05Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21808,
    "title": "qa(attestations): qou-vstf Batch 4D drain final 21 demoted + 14 standalone proof blocks",
