@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T12:26:07Z",
- "generatedBy": "preview-index.yml run 52749360082",
+ "generatedAt": "2026-12-30T12:29:02Z",
+ "generatedBy": "preview-index.yml run 52749792785",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,35 @@
   }
  },
  "prs": [
+  {
+   "number": 21745,
+   "title": "Paper prose: six remaining 'substrate' uses become 'aether'",
+   "stage": "draft",
+   "labels": [],
+   "head": "16bed5002762843d196d6ff8c169473067dfc83e",
+   "branch": "claude/aether-sweep-five-folios-2026-12-30",
+   "updatedAt": "2026-12-30T12:28:03Z",
+   "createdAt": "2026-12-30T12:28:03Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21744,
+   "title": "compute,audits(qou-ad4t,qou-agvb): Wave-7 witness assertion & provenance ratchet drain (104 -> 76 baseline, NOT_A_PRODUCER 5 -> 1)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4a9e6f70e1b4b3c0864aff00567a4caf9669dc82",
+   "branch": "claude/stabilize-witness-assertions-and-provenance-wave7-2026-12-30",
+   "updatedAt": "2026-12-30T12:27:39Z",
+   "createdAt": "2026-12-30T12:27:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
+   }
+  },
   {
    "number": 21741,
    "title": "scripts,scorecard: fix post-#21664 /en/lean/ dead link, meqou-* generator paths, and 3 db095685eb1 witness stamps",
@@ -618,40 +647,6 @@
    }
   },
   {
-   "number": 21727,
-   "title": "lean,qa(qou-fb5o): bundle Items 1-3 of prop:charm-lock-coefficient-from-bar-even-mass and migrate QA store",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "172ed7aaeb3b75f29dcc7e4866970056078088a0",
-   "branch": "claude/fb5o-charm-lock-bar-even-package-2026-12-30",
-   "updatedAt": "2026-12-30T11:48:09Z",
-   "createdAt": "2026-12-30T11:48:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
-   }
-  },
-  {
-   "number": 21725,
-   "title": "skills/local: document Lean v4.35.0 5-artifact overlays, 4-key QA preload, and post-#21664 ops traps (qou-nu9d)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "90364b3dd347d7cc4aede85b3cabcb2e811fd2a8",
-   "branch": "claude/nu9d-lean-v435-and-split-ops-skills-2026-12-30",
-   "updatedAt": "2026-12-30T11:41:09Z",
-   "createdAt": "2026-12-30T11:40:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
-   }
-  },
-  {
    "number": 21723,
    "title": "lean,qa(le2r): extend prop:lr-coefficient-hecke Lean proof to include q = 1, 0-strand boundary cases, and both vanishing clauses",
    "stage": "merge",
@@ -785,23 +780,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
-   }
-  },
-  {
-   "number": 21688,
-   "title": "chore(qa,beans): skip beans/defs/README.md in check-beans.sh and cold-review 15 Wave-4 proved blocks",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "da279d79632b0c0574a56472451240af88c10ba3",
-   "branch": "claude/stabilize-check-beans-readme-and-qa-batch3-2026-12-30",
-   "updatedAt": "2026-12-30T04:11:59Z",
-   "createdAt": "2026-12-30T01:44:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_07f1ab4f40d2427a81101017b4d5f3de"
    }
   },
   {
