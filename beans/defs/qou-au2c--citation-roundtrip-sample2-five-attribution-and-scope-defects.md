@@ -57,8 +57,7 @@ Uncovered during cold round-trip citation verification Sample 2 (`[60:180]`, `12
 - **Defect:** Placing `\cite{mayer1949,haxel-jensen-suess1949}` at the end of the `with heavy belt carriers ...` clause visually attributes the model's torus-knot belt carriers $(T_{2,9}, T_{3,4})$ and $(T_{2,9}, T_{3,5})$ to Mayer (1949) and Haxel–Jensen–Suess (1949). Move the citation immediately after `$[2, 8, 20, 28, 50, 82, 126]$`.
 
 ### Minor `folio/references/` metadata hygiene notes from Sample 2
-- `folio/references/gavrilik2001.json`: missing `"issued": { "date-parts": [[2001]] }` (noted in its `note` field as March 2001 arXiv submission, omitted from CSL `issued`).
-- `folio/references/habiro2000.json`: `note` still says `"Exact formula NOT transcribed into the corpus yet (PDF unavailable in-sandbox; bean n920)"`, whereas `library/1172-3/` is now ingested and `folio/quantum-observable-universe/mass-archimedean-realisation/nucleon-colour-trace-habiro.md:3` transcribes eq. (6).
+- `folio/references/gavrilik2001.json` & `folio/references/habiro2000.json`: **Queued in Ready PR [`litlfred/qou#21711`](https://github.com/litlfred/qou/pull/21711)** (`bd4543ac254b`, `9/9 PASS` on `merge-guard`) — promoted `gavrilik2001.json` to `article-journal` with Crossref-verified *Nucl. Phys. B Proc. Suppl.* **102–103** (2001), 298–305 (`DOI: 10.1016/S0920-5632(01)01570-5`, `issued: 2001`), and updated `habiro2000.json`'s `note` to record the held `library/1172-3/1172-3.pdf` scan.
 
 Done when:
-- All 5 prose/citation attribution items above (plus the 3 `folio/references/{orlov1997,gavrilik2001,habiro2000}.json` metadata notes) are updated after PR `#21664` lands (with owner card where block prose meaning/scope is narrowed, per `ask-owner-before-changing.md`).
+- All 5 prose/citation attribution items above (plus `folio/references/orlov1997.json`'s `note` and merging Ready PR `#21711` for `gavrilik2001.json` / `habiro2000.json`) are updated (with owner card where block prose meaning/scope is narrowed, per `ask-owner-before-changing.md`).
