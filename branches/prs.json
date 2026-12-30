@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T19:51:35Z",
- "generatedBy": "preview-index.yml run 52827249735",
+ "generatedAt": "2026-12-30T20:02:18Z",
+ "generatedBy": "preview-index.yml run 52829081819",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,222 @@
   }
  },
  "prs": [
+  {
+   "number": 21885,
+   "title": "feat(gravity,a4star): Discrete A_4* horizon entropy, Bekenstein-Hawking matching, Kerr-Newman Smarr/First Law, & Hawking merger/graybody bounds",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "d5e51cba00c7bc0930f5eb4566190d3228ef2d01",
+   "branch": "antigravity/w11-a4star-bh-entropy-hawking-2026-12-30",
+   "updatedAt": "2026-12-30T20:01:56Z",
+   "createdAt": "2026-12-30T18:21:24Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22003,
+   "title": "qa(attestations): cold re-review 30 disjoint stale trap-* stores (qou-vstf Batch 12)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5a0c50ae0fec6902737a00625490439725d043f6",
+   "branch": "claude/vstf-batch12-trap-rereview-2026-12-30",
+   "updatedAt": "2026-12-30T20:01:39Z",
+   "createdAt": "2026-12-30T20:01:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
+   }
+  },
+  {
+   "number": 22002,
+   "title": "feat(bmixing,cp,lean): neutral B_{d,s} oscillations, chi_{d,s}, sin(2 beta) & phi_s zero-fit bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5e33afdb1c68e89ec634841b3193a89f108ffdb4",
+   "branch": "antigravity/w5-b-oscillations-sin2beta-phis-2026-12-30",
+   "updatedAt": "2026-12-30T20:01:11Z",
+   "createdAt": "2026-12-30T20:01:10Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22001,
+   "title": "docs(folio): Wave-9 strictly disjoint Vol 1/3/4 integration (#21979, #21980, #21981, #21982, #21983, #21985, #21986, #21989)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "29726cc9d2af36bce5ab840747eaa20997ae1f23",
+   "branch": "antigravity/w7-vol14-wave9-f4149-metrology-adler-isgqr-bms-cmb-bsg-ab-2026-12-30",
+   "updatedAt": "2026-12-30T20:01:10Z",
+   "createdAt": "2026-12-30T20:01:09Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22000,
+   "title": "feat(nuclear): Mission 5 \u2014 Strutinsky-Renormalized Collective ZPE Shatters Zero-Fit Global RMS < 1.500 MeV (1.478 MeV / 8.81 ppm, 0.0972% 2D, 22 Lean Theorems)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "77a40266a2b36f3f71b85bbe5f895de26722753f",
+   "branch": "antigravity/target5-strutinsky-renorm-zpe-sub15mev-2026-12-30",
+   "updatedAt": "2026-12-30T20:01:10Z",
+   "createdAt": "2026-12-30T20:01:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21999,
+   "title": "feat(generic-qou): pure Stage-T2 [CommRing R] coupled (V,W,W*) Koszul pullback & BSM rank architecture",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2f6ff2de64325a268169b4559448f1444da5f458",
+   "branch": "antigravity/w10-generic-qou-koszul-bsm-2026-12-30",
+   "updatedAt": "2026-12-30T19:59:25Z",
+   "createdAt": "2026-12-30T19:59:24Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21998,
+   "title": "Cosmic birefringence (C_ell^EB rotation beta), 2x2 Faraday separation, and axion-free beta=0 falsification audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "beb230f6f5a2a32b98bc2f933831a432877feb7e",
+   "branch": "antigravity/w12-cosmic-birefringence-faraday-parity-2026-12-30",
+   "updatedAt": "2026-12-30T19:58:59Z",
+   "createdAt": "2026-12-30T19:58:58Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21997,
+   "title": "feat(qcd): Stage-T2 asymptotic-freedom Casimir/Banks-Zaks windows & 4-decade M_tau-to-2TeV QCD running",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "14e449da07228bbadd2b577d79d416e5267f3e99",
+   "branch": "antigravity/w6-qcd-asymptotic-freedom-tev-2026-12-30",
+   "updatedAt": "2026-12-30T19:58:49Z",
+   "createdAt": "2026-12-30T19:58:48Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21996,
+   "title": "gravity: UHECR GZK cutoff, exact quartic LIV destruction, and 4D A_4^* continuum protection",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ea1833fb711fcd4f450a481e3de893ec4a017d6e",
+   "branch": "antigravity/w11-gzk-cutoff-uhecr-a4star-liv-2026-12-30",
+   "updatedAt": "2026-12-30T19:58:38Z",
+   "createdAt": "2026-12-30T19:58:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21995,
+   "title": "feat(standard_model): BCS Superconductivity Universal Ratios, Ideal 3D BEC Critical Threshold & U(1) Fluxoid/London Coherence Bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "f4eabba53807eff3153d02f7440bcede3ed7c0c9",
+   "branch": "antigravity/w4-m20-bcs-bec-coherence-2026-12-30",
+   "updatedAt": "2026-12-30T19:57:45Z",
+   "createdAt": "2026-12-30T19:57:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21993,
+   "title": "JWST LRD broad-line peak-shape cuspiness (beta), GR-subtracted causal red-lag, & M_BH scaling test",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "493cc149bf73463cdb5debf4c77ae00ccaf9a26a",
+   "branch": "antigravity/w13-jwst-lrd-peak-shape-mbh-scaling-2026-12-30",
+   "updatedAt": "2026-12-30T19:55:21Z",
+   "createdAt": "2026-12-30T19:55:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21992,
+   "title": "docs(folio): Wave-8 strictly disjoint Vol 1/4 integration (#21966, #21967, #21968, #21969, #21971, #21972, #21976, #21978)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7a5a406d47ee0f500552f37fd5584724bf09de58",
+   "branch": "antigravity/w7-vol14-wave8-uncond-cl-bbn-gmr-dis-k3-dd-casimir-2026-12-30",
+   "updatedAt": "2026-12-30T19:54:23Z",
+   "createdAt": "2026-12-30T19:54:22Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21991,
+   "title": "feat(nuclear): Solar pp-CNO luminosity sum rule, SNO NC triangle & Gamow q_0-thermostat bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e4a6c444ca4dad9cd048e83a4da5e36127d92f43",
+   "branch": "antigravity/w8-solar-luminosity-cno-sno-nc-2026-12-30",
+   "updatedAt": "2026-12-30T19:54:21Z",
+   "createdAt": "2026-12-30T19:54:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21990,
+   "title": "bib(references): Batch-15 CSL-JSON Crossref metadata hygiene & wenzl1990 DOI repair (qou-au9r)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6a3a3204641d07860a240cb25b1f8a179ccfbfcb",
+   "branch": "claude/bibliography-csl-hygiene-batch15-2026-12-30",
+   "updatedAt": "2026-12-30T19:53:23Z",
+   "createdAt": "2026-12-30T19:53:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 21989,
+   "title": "feat(monopole): Stage-T2 Aharonov-Bohm flux (h/e vs h/2e), Dirac-Schwinger (4\u03b1\u03b1_g=n\u00b2), Witten \u03b8=0 & GUT monopole bounds",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "54fba1b923e7ddb8072149fe91e7de66a8e82560",
+   "branch": "antigravity/w14e-aharonov-bohm-dirac-monopole-2026-12-30",
+   "updatedAt": "2026-12-30T19:51:45Z",
+   "createdAt": "2026-12-30T19:51:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21988,
    "title": "qa(attestations): cold re-review 30 disjoint stale trap-* stores (qou-vstf Batch 11)",
@@ -1251,34 +1467,6 @@
    "branch": "antigravity/w13-jwst-lrd-wronskian-harness-2026-12-30",
    "updatedAt": "2026-12-30T18:22:27Z",
    "createdAt": "2026-12-30T18:22:26Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21885,
-   "title": "feat(gravity,a4star): Discrete A_4* horizon entropy, Bekenstein-Hawking matching, Kerr-Newman Smarr/First Law, & Hawking merger/graybody bounds",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c31c3afd018ad307f14cbc103246505d89f35d97",
-   "branch": "antigravity/w11-a4star-bh-entropy-hawking-2026-12-30",
-   "updatedAt": "2026-12-30T18:21:25Z",
-   "createdAt": "2026-12-30T18:21:24Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21883,
-   "title": "feat(hvp,lean): Poisson / Fricke S-duality discrete-to-continuum hadronic VP bridge (qou-d0g7 / F47)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "dd1ab6821c424039f98b2058ce20dff91ae1d862",
-   "branch": "antigravity/poisson-fricke-sduality-hvp-f47-2026-12-30",
-   "updatedAt": "2026-12-30T18:18:51Z",
-   "createdAt": "2026-12-30T18:18:50Z",
    "author": "litlfred",
    "thread": {}
   },
