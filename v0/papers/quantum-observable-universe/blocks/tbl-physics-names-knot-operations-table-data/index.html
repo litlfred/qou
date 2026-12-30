@@ -42,7 +42,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -101,7 +101,7 @@ addEventListener("DOMContentLoaded", () => {
 <tr>
 <td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-gluon">Gluon</a></td>
 <td>State of a quark strand and an antiquark strand in the colour octet <code class="language-math math-inline">\mathrm{Ad} \subset W \otimes W^*</code> and the isospin singlet; not a braid word</td>
-<td>Element of <code class="language-math math-inline">\mathrm{Ad} \boxtimes \mathbf 1</code></td>
+<td>Element of <code class="language-math math-inline">\mathrm{Ad} \boxtimes \emptystrand</code></td>
 <td>Definition only</td>
 <td><a href="../../../../../en/quantum-observable-universe/#def:gluon">gluon</a></td>
 </tr>

@@ -45,7 +45,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -81,12 +81,12 @@ framework asks of axiom W2:</p>
 </thead>
 <tbody>
 <tr>
-<td>epimorphism onto <code class="language-math math-inline">\mathbf{1}</code></td>
+<td>epimorphism onto <code class="language-math math-inline">\emptystrand</code></td>
 <td><code class="language-math math-inline">\binom{N}{2} \neq 0</code></td>
 <td><code class="language-math math-inline">N \geq 2</code>, so the colour fibre <code class="language-math math-inline">N = 3</code> is admitted</td>
 </tr>
 <tr>
-<td><strong>isomorphism</strong> <code class="language-math math-inline">\Lambda^2 V \cong \mathbf{1}</code></td>
+<td><strong>isomorphism</strong> <code class="language-math math-inline">\Lambda^2 V \cong \emptystrand</code></td>
 <td><code class="language-math math-inline">\binom{N}{2} = 1</code></td>
 <td><code class="language-math math-inline">\mathbf{N = 2}</code></td>
 </tr>

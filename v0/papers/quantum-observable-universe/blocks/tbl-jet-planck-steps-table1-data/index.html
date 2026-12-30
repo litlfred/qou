@@ -42,7 +42,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -83,7 +83,7 @@ addEventListener("DOMContentLoaded", () => {
 <td align="center">0</td>
 <td>value</td>
 <td align="center">—</td>
-<td><code class="language-math math-inline">\varnothing</code></td>
+<td><code class="language-math math-inline">\emptystrand</code></td>
 <td><strong><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-photon">Photon</a></strong></td>
 <td>(self)</td>
 <td>No knot, no transport; fiber value only</td>
@@ -92,7 +92,7 @@ addEventListener("DOMContentLoaded", () => {
 <td align="center">1</td>
 <td>linear</td>
 <td align="center">0</td>
-<td><code class="language-math math-inline">0_1</code></td>
+<td><code class="language-math math-inline">\unknot</code></td>
 <td><strong><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-neutrino-knot">Neutrino</a></strong> <code class="language-math math-inline">\nu</code></td>
 <td><code class="language-math math-inline">\nu^{\sigma}</code> (orientation)</td>
 <td>Unknot; amphichiral; framing distinguishes <code class="language-math math-inline">\nu/\nu^{\sigma}</code></td>

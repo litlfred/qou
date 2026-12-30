@@ -50,7 +50,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -72,10 +72,10 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-time-difference-by-parts</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:time-difference-by-parts">en/quantum-observable-universe/#prop:time-difference-by-parts</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition I.1.28</span> <strong>Integration by parts for the time difference.</strong> Let <code class="language-math math-inline">\mathbf{C}</code> and <code class="language-math math-inline">T</code> be as in the definition of the <a href="../../../../../en/quantum-observable-universe/#def:time-difference">time difference</a>. Let <code class="language-math math-inline">A</code> be an object with a pairing <code class="language-math math-inline">A \otimes A \to \mathbf{1}</code>, written <code class="language-math math-inline">a \otimes b \mapsto \int ab</code>. For morphisms <code class="language-math math-inline">a \colon X \to A</code> and <code class="language-math math-inline">b \colon Y \to A</code> the symbol <code class="language-math math-inline">\int ab</code> is the pairing composed with <code class="language-math math-inline">a \otimes b</code>.</p>
+<p><span class="fa-block-kind">Proposition I.1.28</span> <strong>Integration by parts for the time difference.</strong> Let <code class="language-math math-inline">\mathbf{C}</code> and <code class="language-math math-inline">T</code> be as in the definition of the <a href="../../../../../en/quantum-observable-universe/#def:time-difference">time difference</a>. Let <code class="language-math math-inline">A</code> be an object with a pairing <code class="language-math math-inline">A \otimes A \to \emptystrand</code>, written <code class="language-math math-inline">a \otimes b \mapsto \int ab</code>. For morphisms <code class="language-math math-inline">a \colon X \to A</code> and <code class="language-math math-inline">b \colon Y \to A</code> the symbol <code class="language-math math-inline">\int ab</code> is the pairing composed with <code class="language-math math-inline">a \otimes b</code>.</p>
 <ol>
 <li>
-<p><em><strong>(Total differences.)</strong></em> For every morphism <code class="language-math math-inline">I \colon A \to \mathbf{1}</code>, <code class="language-math math-inline">I \circ d_T = 0</code>. Written as an integral, <code class="language-math math-inline">\int d_T a = 0</code>.</p>
+<p><em><strong>(Total differences.)</strong></em> For every morphism <code class="language-math math-inline">I \colon A \to \emptystrand</code>, <code class="language-math math-inline">I \circ d_T = 0</code>. Written as an integral, <code class="language-math math-inline">\int d_T a = 0</code>.</p>
 </li>
 <li>
 <p><em><strong>(By parts for time.)</strong></em> If <code class="language-math math-inline">\int (Ta)\, b = \int a\, (Tb)</code>, then</p>

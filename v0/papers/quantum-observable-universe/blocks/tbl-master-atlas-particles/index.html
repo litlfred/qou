@@ -50,7 +50,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -97,7 +97,7 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 <tr>
 <td><code class="language-math math-inline">\nu_e</code> (<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-neutrino-knot">neutrino</a>, <code class="language-math math-inline">\mathcal{L}_0</code>)</td>
-<td>Closed single-strand unknot <code class="language-math math-inline">0_1</code></td>
+<td>Closed single-strand unknot <code class="language-math math-inline">\unknot</code></td>
 <td><code class="language-math math-inline">\mathfrak{m}_\nu</code>: topological twist floor; <em>Open</em></td>
 <td><em>Open</em></td>
 <td><code class="language-math math-inline">&#x3C; 8.0 \times 10^{-7}\;\mathrm{MeV}</code> (<a href="../../../../../en/quantum-observable-universe/#cite:pdg2024">pdg2024</a>)</td>

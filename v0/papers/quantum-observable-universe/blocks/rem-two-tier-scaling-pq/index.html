@@ -51,7 +51,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -88,7 +88,7 @@ dimension</strong> of the fundamental fibre,</p>
 <p>In Hecke language, <code class="language-math math-inline">[N]_q</code> is the Markov-trace normalisation that
 ensures invariance under stabilisation <code class="language-math math-inline">\beta \mapsto \beta\sigma_n^{\pm 1}</code>
 (<a href="../../../../../en/quantum-observable-universe/#prop:markov-trace-axiomatic-closed-form">axiomatic Markov closed form</a>).
-Physically, it acts as a vacuum subtraction: <code class="language-math math-inline">P_K(q)</code> measures the
+Physically, it acts as a vacuum-loop subtraction: <code class="language-math math-inline">P_K(q)</code> measures the
 <em>excess</em> topological complexity of the knot <code class="language-math math-inline">K</code> relative to the
 unbraided aether, not the absolute count of strands. Without
 this normalisation the polynomial would grow with every additional

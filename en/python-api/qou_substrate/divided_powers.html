@@ -119,17 +119,17 @@ working.</p>
 
                         <label class="view-source-button" for="mod-divided_powers-view-source"><span>View Source</span></label>
 
-                        <div class="pdoc-code codehilite"><pre><span></span><span id="L-1"><a href="#L-1"><span class="linenos"> 1</span></a><span class="sd">&quot;&quot;&quot;Deprecated alias of :mod:`qou_substrate.divided_power`.</span>
+                        <div class="pdoc-code codehilite"><pre><span></span><span id="L-1"><a href="#L-1"><span class="linenos"> 1</span></a><span class="sd">"""Deprecated alias of :mod:`qou_substrate.divided_power`.</span>
 </span><span id="L-2"><a href="#L-2"><span class="linenos"> 2</span></a>
 </span><span id="L-3"><a href="#L-3"><span class="linenos"> 3</span></a><span class="sd">The dyadic-Todd and Bernoulli recurrences that lived here were merged into</span>
 </span><span id="L-4"><a href="#L-4"><span class="linenos"> 4</span></a><span class="sd">``divided_power`` (#11252, PR 4b), with no code change. Import them from</span>
 </span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a><span class="sd">there; this module re-exports the same objects so existing callers keep</span>
 </span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a><span class="sd">working.</span>
-</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a><span class="sd">&quot;&quot;&quot;</span>
+</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a><span class="sd">"""</span>
 </span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a>
-</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a><span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 </span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a>
-</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a><span class="kn">from</span> <span class="nn">.divided_power</span> <span class="kn">import</span> <span class="p">(</span>
+</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">.divided_power</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
 </span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a>    <span class="n">bernoulli_minus_table</span> <span class="k">as</span> <span class="n">bernoulli_minus_table</span><span class="p">,</span>
 </span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a>    <span class="n">bernoulli_prime_table</span> <span class="k">as</span> <span class="n">bernoulli_prime_table</span><span class="p">,</span>
 </span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a>    <span class="n">dyadic_todd_int_table</span> <span class="k">as</span> <span class="n">dyadic_todd_int_table</span><span class="p">,</span>
@@ -138,11 +138,11 @@ working.</p>
 </span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a><span class="p">)</span>
 </span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a>
 </span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
-</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a>    <span class="s2">&quot;dyadic_todd_int_table&quot;</span><span class="p">,</span>
-</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a>    <span class="s2">&quot;bernoulli_prime_table&quot;</span><span class="p">,</span>
-</span><span id="L-22"><a href="#L-22"><span class="linenos">22</span></a>    <span class="s2">&quot;bernoulli_minus_table&quot;</span><span class="p">,</span>
-</span><span id="L-23"><a href="#L-23"><span class="linenos">23</span></a>    <span class="s2">&quot;hurwitz_moments_from_cumulants&quot;</span><span class="p">,</span>
-</span><span id="L-24"><a href="#L-24"><span class="linenos">24</span></a>    <span class="s2">&quot;todd_dp_eval_mp&quot;</span><span class="p">,</span>
+</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a>    <span class="s2">"dyadic_todd_int_table"</span><span class="p">,</span>
+</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a>    <span class="s2">"bernoulli_prime_table"</span><span class="p">,</span>
+</span><span id="L-22"><a href="#L-22"><span class="linenos">22</span></a>    <span class="s2">"bernoulli_minus_table"</span><span class="p">,</span>
+</span><span id="L-23"><a href="#L-23"><span class="linenos">23</span></a>    <span class="s2">"hurwitz_moments_from_cumulants"</span><span class="p">,</span>
+</span><span id="L-24"><a href="#L-24"><span class="linenos">24</span></a>    <span class="s2">"todd_dp_eval_mp"</span><span class="p">,</span>
 </span><span id="L-25"><a href="#L-25"><span class="linenos">25</span></a><span class="p">]</span>
 </span></pre></div>
 
@@ -159,8 +159,8 @@ working.</p>
 
     </div>
     <a class="headerlink" href="#dyadic_todd_int_table"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="dyadic_todd_int_table-538"><a href="#dyadic_todd_int_table-538"><span class="linenos">538</span></a><span class="k">def</span> <span class="nf">dyadic_todd_int_table</span><span class="p">(</span><span class="n">max_n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
-</span><span id="dyadic_todd_int_table-539"><a href="#dyadic_todd_int_table-539"><span class="linenos">539</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute `d_n = 2^n (2^n - 1) B&#39;_n` (`0 &lt;= n &lt;= max_n`) via Lean&#39;s pure-`Z` `dyadicToddInt`.&quot;&quot;&quot;</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="dyadic_todd_int_table-538"><a href="#dyadic_todd_int_table-538"><span class="linenos">538</span></a><span class="k">def</span><span class="w"> </span><span class="nf">dyadic_todd_int_table</span><span class="p">(</span><span class="n">max_n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+</span><span id="dyadic_todd_int_table-539"><a href="#dyadic_todd_int_table-539"><span class="linenos">539</span></a><span class="w">    </span><span class="sd">"""Compute `d_n = 2^n (2^n - 1) B'_n` (`0 &lt;= n &lt;= max_n`) via Lean's pure-`Z` `dyadicToddInt`."""</span>
 </span><span id="dyadic_todd_int_table-540"><a href="#dyadic_todd_int_table-540"><span class="linenos">540</span></a>    <span class="k">if</span> <span class="n">max_n</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
 </span><span id="dyadic_todd_int_table-541"><a href="#dyadic_todd_int_table-541"><span class="linenos">541</span></a>        <span class="k">return</span> <span class="p">[]</span>
 </span><span id="dyadic_todd_int_table-542"><a href="#dyadic_todd_int_table-542"><span class="linenos">542</span></a>    <span class="n">d</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">max_n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
@@ -191,8 +191,8 @@ working.</p>
 
     </div>
     <a class="headerlink" href="#bernoulli_prime_table"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="bernoulli_prime_table-553"><a href="#bernoulli_prime_table-553"><span class="linenos">553</span></a><span class="k">def</span> <span class="nf">bernoulli_prime_table</span><span class="p">(</span><span class="n">max_n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Fraction</span><span class="p">]:</span>
-</span><span id="bernoulli_prime_table-554"><a href="#bernoulli_prime_table-554"><span class="linenos">554</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Exact `B&#39;_0 .. B&#39;_{max_n}` (`B&#39;_1 = +1/2`) from `dyadic_todd_int_table` (`1` division per `n`).&quot;&quot;&quot;</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="bernoulli_prime_table-553"><a href="#bernoulli_prime_table-553"><span class="linenos">553</span></a><span class="k">def</span><span class="w"> </span><span class="nf">bernoulli_prime_table</span><span class="p">(</span><span class="n">max_n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Fraction</span><span class="p">]:</span>
+</span><span id="bernoulli_prime_table-554"><a href="#bernoulli_prime_table-554"><span class="linenos">554</span></a><span class="w">    </span><span class="sd">"""Exact `B'_0 .. B'_{max_n}` (`B'_1 = +1/2`) from `dyadic_todd_int_table` (`1` division per `n`)."""</span>
 </span><span id="bernoulli_prime_table-555"><a href="#bernoulli_prime_table-555"><span class="linenos">555</span></a>    <span class="k">if</span> <span class="n">max_n</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
 </span><span id="bernoulli_prime_table-556"><a href="#bernoulli_prime_table-556"><span class="linenos">556</span></a>        <span class="k">return</span> <span class="p">[]</span>
 </span><span id="bernoulli_prime_table-557"><a href="#bernoulli_prime_table-557"><span class="linenos">557</span></a>    <span class="n">d</span> <span class="o">=</span> <span class="n">dyadic_todd_int_table</span><span class="p">(</span><span class="n">max_n</span><span class="p">)</span>
@@ -224,8 +224,8 @@ working.</p>
 
     </div>
     <a class="headerlink" href="#bernoulli_minus_table"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="bernoulli_minus_table-569"><a href="#bernoulli_minus_table-569"><span class="linenos">569</span></a><span class="k">def</span> <span class="nf">bernoulli_minus_table</span><span class="p">(</span><span class="n">max_n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Fraction</span><span class="p">]:</span>
-</span><span id="bernoulli_minus_table-570"><a href="#bernoulli_minus_table-570"><span class="linenos">570</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Exact classical `B_0 .. B_{max_n}` (`B_1 = -1/2`, `B_n = (-1)^n B&#39;_n`).&quot;&quot;&quot;</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="bernoulli_minus_table-569"><a href="#bernoulli_minus_table-569"><span class="linenos">569</span></a><span class="k">def</span><span class="w"> </span><span class="nf">bernoulli_minus_table</span><span class="p">(</span><span class="n">max_n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Fraction</span><span class="p">]:</span>
+</span><span id="bernoulli_minus_table-570"><a href="#bernoulli_minus_table-570"><span class="linenos">570</span></a><span class="w">    </span><span class="sd">"""Exact classical `B_0 .. B_{max_n}` (`B_1 = -1/2`, `B_n = (-1)^n B'_n`)."""</span>
 </span><span id="bernoulli_minus_table-571"><a href="#bernoulli_minus_table-571"><span class="linenos">571</span></a>    <span class="n">bp</span> <span class="o">=</span> <span class="n">bernoulli_prime_table</span><span class="p">(</span><span class="n">max_n</span><span class="p">)</span>
 </span><span id="bernoulli_minus_table-572"><a href="#bernoulli_minus_table-572"><span class="linenos">572</span></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">bp</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
 </span><span id="bernoulli_minus_table-573"><a href="#bernoulli_minus_table-573"><span class="linenos">573</span></a>        <span class="n">bp</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">bp</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
@@ -249,12 +249,12 @@ working.</p>
 
     </div>
     <a class="headerlink" href="#hurwitz_moments_from_cumulants"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="hurwitz_moments_from_cumulants-577"><a href="#hurwitz_moments_from_cumulants-577"><span class="linenos">577</span></a><span class="k">def</span> <span class="nf">hurwitz_moments_from_cumulants</span><span class="p">(</span><span class="n">kappa</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
-</span><span id="hurwitz_moments_from_cumulants-578"><a href="#hurwitz_moments_from_cumulants-578"><span class="linenos">578</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Exact integer Hurwitz moment-cumulant recursion (`moment_cumulant_ode`, `mu_0 = 1`).</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="hurwitz_moments_from_cumulants-577"><a href="#hurwitz_moments_from_cumulants-577"><span class="linenos">577</span></a><span class="k">def</span><span class="w"> </span><span class="nf">hurwitz_moments_from_cumulants</span><span class="p">(</span><span class="n">kappa</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+</span><span id="hurwitz_moments_from_cumulants-578"><a href="#hurwitz_moments_from_cumulants-578"><span class="linenos">578</span></a><span class="w">    </span><span class="sd">"""Exact integer Hurwitz moment-cumulant recursion (`moment_cumulant_ode`, `mu_0 = 1`).</span>
 </span><span id="hurwitz_moments_from_cumulants-579"><a href="#hurwitz_moments_from_cumulants-579"><span class="linenos">579</span></a>
 </span><span id="hurwitz_moments_from_cumulants-580"><a href="#hurwitz_moments_from_cumulants-580"><span class="linenos">580</span></a><span class="sd">    Given divided-power cumulants `[kappa_0, kappa_1, ..., kappa_N]` (`kappa_0 = 0`), returns</span>
 </span><span id="hurwitz_moments_from_cumulants-581"><a href="#hurwitz_moments_from_cumulants-581"><span class="linenos">581</span></a><span class="sd">    `[mu_0, mu_1, ..., mu_N]` solving `mu_{n+1} = sum_{i=0}^n C(n, i) kappa_{i+1} mu_{n-i}` in `Z`.</span>
-</span><span id="hurwitz_moments_from_cumulants-582"><a href="#hurwitz_moments_from_cumulants-582"><span class="linenos">582</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="hurwitz_moments_from_cumulants-582"><a href="#hurwitz_moments_from_cumulants-582"><span class="linenos">582</span></a><span class="sd">    """</span>
 </span><span id="hurwitz_moments_from_cumulants-583"><a href="#hurwitz_moments_from_cumulants-583"><span class="linenos">583</span></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">kappa</span><span class="p">:</span>
 </span><span id="hurwitz_moments_from_cumulants-584"><a href="#hurwitz_moments_from_cumulants-584"><span class="linenos">584</span></a>        <span class="k">return</span> <span class="p">[]</span>
 </span><span id="hurwitz_moments_from_cumulants-585"><a href="#hurwitz_moments_from_cumulants-585"><span class="linenos">585</span></a>    <span class="n">n_max</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">kappa</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
@@ -287,8 +287,8 @@ working.</p>
 
     </div>
     <a class="headerlink" href="#todd_dp_eval_mp"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="todd_dp_eval_mp-595"><a href="#todd_dp_eval_mp-595"><span class="linenos">595</span></a><span class="k">def</span> <span class="nf">todd_dp_eval_mp</span><span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="s2">&quot;mp.mpf&quot;</span><span class="p">,</span> <span class="n">order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">36</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;mp.mpf&quot;</span><span class="p">:</span>
-</span><span id="todd_dp_eval_mp-596"><a href="#todd_dp_eval_mp-596"><span class="linenos">596</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Evaluate `Todd(t) = t / (1 - exp(-t))` via divided-power basis `gamma_n(t) = t^n / n!`.&quot;&quot;&quot;</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="todd_dp_eval_mp-595"><a href="#todd_dp_eval_mp-595"><span class="linenos">595</span></a><span class="k">def</span><span class="w"> </span><span class="nf">todd_dp_eval_mp</span><span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="s2">"mp.mpf"</span><span class="p">,</span> <span class="n">order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">36</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"mp.mpf"</span><span class="p">:</span>
+</span><span id="todd_dp_eval_mp-596"><a href="#todd_dp_eval_mp-596"><span class="linenos">596</span></a><span class="w">    </span><span class="sd">"""Evaluate `Todd(t) = t / (1 - exp(-t))` via divided-power basis `gamma_n(t) = t^n / n!`."""</span>
 </span><span id="todd_dp_eval_mp-597"><a href="#todd_dp_eval_mp-597"><span class="linenos">597</span></a>    <span class="n">bp</span> <span class="o">=</span> <span class="n">bernoulli_prime_table</span><span class="p">(</span><span class="n">order</span><span class="p">)</span>
 </span><span id="todd_dp_eval_mp-598"><a href="#todd_dp_eval_mp-598"><span class="linenos">598</span></a>    <span class="n">total</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 </span><span id="todd_dp_eval_mp-599"><a href="#todd_dp_eval_mp-599"><span class="linenos">599</span></a>    <span class="n">gamma_n</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># gamma_0(t) = 1</span>

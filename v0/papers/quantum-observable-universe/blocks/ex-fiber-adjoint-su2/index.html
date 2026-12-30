@@ -47,7 +47,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -74,7 +74,7 @@ addEventListener("DOMContentLoaded", () => {
   \frac{v v^{\dagger}}{\lVert v \rVert^2}
   - \tfrac{1}{2}\mathrm{id}_V
   \in \mathfrak{su}(2).</code></pre>
-<p>This identifies <code class="language-math math-inline">\mathbb{P}^1(\mathbb{C})</code> with the unit 2-sphere <code class="language-math math-inline">S^2 \subset \mathfrak{su}(2)</code>, the coadjoint orbit of <code class="language-math math-inline">\tfrac{1}{2}\mathrm{diag}(i, -i)</code>. Observability immediately follows: any <code class="language-math math-inline">G</code>-fixed point in <code class="language-math math-inline">\mathfrak{su}(2)</code> would be a scalar matrix, but the only traceless scalar is zero, ensuring <code class="language-math math-inline">\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0</code>.</p>
+<p>This identifies <code class="language-math math-inline">\mathbb{P}^1(\mathbb{C})</code> with the unit 2-sphere <code class="language-math math-inline">S^2 \subset \mathfrak{su}(2)</code>, the coadjoint orbit of <code class="language-math math-inline">\tfrac{1}{2}\mathrm{diag}(i, -i)</code>. Observability immediately follows: any <code class="language-math math-inline">G</code>-fixed point in <code class="language-math math-inline">\mathfrak{su}(2)</code> would be a scalar matrix, but the only traceless scalar is zero, ensuring <code class="language-math math-inline">\mathrm{Hom}(\emptystrand, \mathrm{Ad}(A)) = 0</code>.</p>
 </div>
 <div class="fa-block fa-block-example" markdown="1">
 

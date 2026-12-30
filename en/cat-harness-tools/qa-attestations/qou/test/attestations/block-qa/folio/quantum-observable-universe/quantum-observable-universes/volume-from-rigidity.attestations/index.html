@@ -201,6 +201,244 @@
   &quot;path&quot;: &quot;folio/quantum-observable-universe/quantum-observable-universes/volume-from-rigidity&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;4ba2ae8b2e73&quot;,
+        &quot;ts&quot;: &quot;f69e1c2097ad&quot;,
+        &quot;lean&quot;: &quot;d7dcab7cf284&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-15T21:55:15.062Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2ddd93430a21609842c768a1e983ab7fda5cf639&quot;,
+      &quot;severity&quot;: &quot;critical&quot;,
+      &quot;evidence&quot;: &quot;`ctx.claim_rank_eq_two` is self-assuming. Counterexample: the defining representation ℂ⁴ of Sp(4) is simple and symplectically self-dual (φ^∨ = −φ), with rank 4 ≠ 2, and Λ²ℂ⁴ has dimension 6. The proof never shows rank 2.&quot;,
+      &quot;notes&quot;: &quot;Hand review 2026-11-15 (statement vs Lean); issue #8020. &quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2fa0858c1da6&quot;,
+        &quot;ts&quot;: &quot;f69e1c2097ad&quot;,
+        &quot;lean&quot;: &quot;f7c79a4a4f66&quot;,
+        &quot;lean_statement&quot;: &quot;57f2a6660992&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-21&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-21T08:07:44.853Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b0af11457ef9bb444f5b04ca38c5e93b52e59fdd&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;[full review 2026-11-21; Lean changed] The Lean now derives, rather than assumes, rank(V) = 2: SymplecticSelfDualContext carries exterior_rank_eq_one : C(rank V, 2) = 1, and exteriorSquareDim_eq_one_iff (sorry-free) gives rank V = 2. That is a correct conditional. But the md headline is unchanged: &#39;This alternating condition forces rank(V) = 2&#39;. Symplectic self-duality alone does not force it. The defining representation C^4 of Sp(4) is simple with phi^vee = -phi, rank 4, and Lambda^2 C^4 has dimension 6, so epsilon: Lambda^2 V -&gt; 1 is an epimorphism but not an isomorphism. The md calls epsilon an epimorphism, then needs rank(Lambda^2 V) = 1 for non-degeneracy. The Lean takes that rank equality as a hypothesis, so the Lean proves the conditional while the md claims the unconditional. Also rank(Lambda^2 V) = C(rank V, 2) assumes a symmetric setting with integer dimensions; for a general rigid monoidal category it is not automatic.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;90c141fae81d&quot;,
+        &quot;ts&quot;: &quot;298b874d9be6&quot;,
+        &quot;lean&quot;: &quot;3f122931f9ec&quot;,
+        &quot;lean_statement&quot;: &quot;0cb15192b2c0&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-drain-nz-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:46:42.327Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;dff81ab26e4444b824776e740a1e8c3330b879a5&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;volume-from-rigidity.lean:180-185 &#39;theorem volume_from_rigidity_conditional {R M} ... (B : M →ₗ[R] M →ₗ[R] R) (hskew ...) {n s : ℕ} [RankNaturality n s 1] : (∀ v, B v v = 0) ∧ n = 2&#39; — n is not tied to M (no finrank M = n), and r = 1 (Λ²V ≅ 1) is put in as the class index rather than derived from ε being an isomorphism; the factorisation through Λ²V, ε epi, and the rigid-category setting are not formalised.&quot;,
+      &quot;notes&quot;: &quot;Both conjuncts are correct and match the narrative&#39;s two steps (skew ⇒ alternating with 2 invertible; RankNaturality with antisymmetric rank 1 ⇒ n = 2 via C(n,2)=1), no sorry/axiom in the cone by grep, but they are juxtaposed rather than linked. Proposed fix: state over a free M with Module.finrank R M = n, lift B to ε on exteriorPower R 2 M (AlternatingMap lift), take ε an isomorphism to obtain the antisymmetric rank 1 instance, and conclude finrank M = 2 under RankNaturality.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;4cc10555660b&quot;,
+        &quot;ts&quot;: &quot;cad5da9c8f11&quot;,
+        &quot;lean&quot;: &quot;3f122931f9ec&quot;,
+        &quot;lean_statement&quot;: &quot;0cb15192b2c0&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-drain-nz-review3-2026-12-08&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:42:36.644Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;bafe5a6303bbbad1885238259c71cb04603a87e8&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;volume-from-rigidity.ts:14 &#39;title: \&quot;Volume form from rigidity and symplectic self-duality\&quot;&#39; vs volume-from-rigidity.lean:184 &#39;(forall v, B v v = 0) /\\ n = 2&#39;&quot;,
+      &quot;notes&quot;: &quot;Both items match volume_from_rigidity_conditional exactly (skew with 2 invertible implies alternating; RankNaturality n s 1 implies n = 2), with no sorry/axiom, and the factorisation through Lambda^2 V is correctly a marked remark. But the title &#39;Volume form from rigidity and symplectic self-duality&#39; promises the factorisation epsilon: Lambda^2 V -&gt; 1, which is remark content, not the proved statement (the two items are independent facts). Fix: retitle, e.g. &#39;Skew pairings are alternating; antisymmetric rank one forces rank two&#39;.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;4cc10555660b&quot;,
+        &quot;ts&quot;: &quot;f51ba3cc871a&quot;,
+        &quot;lean&quot;: &quot;3f122931f9ec&quot;,
+        &quot;lean_statement&quot;: &quot;0cb15192b2c0&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-drain-nz-review4-2026-12-08&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T01:04:42.898Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;1d94e3f5fa47daa8aa9211f13ee2440695b82d4b&quot;,
+      &quot;notes&quot;: &quot;volume_from_rigidity_conditional matches items 1-2 exactly (skew bilinear B on an R-module with 2 invertible is alternating; RankNaturality n s 1 gives n = 2) and the title now names only those two facts. Factorisation through Lambda^2 V is a marked remark; the proof explains the construction and why alternation alone does not fix the rank, and its last paragraph says precisely what is proved. Cone sorry/axiom-free (the SymplecticSelfDualContext stub is outside it).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;b9f52cd3e499&quot;,
+        &quot;ts&quot;: &quot;8a5cc98c1556&quot;,
+        &quot;lean&quot;: &quot;3f122931f9ec&quot;,
+        &quot;lean_statement&quot;: &quot;0cb15192b2c0&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:agreement-rereview-14399&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T21:13:48.707Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;30ba64612d15b4ff3b78a873ef6e4ec4b06780f2&quot;,
+      &quot;notes&quot;: &quot;PR #14399 changed only the status header at .md:1: link text `conj:fibre-rank-naturality` became &#39;rank-naturality conjecture&#39;, same anchor. The dependence on the rank-naturality hypothesis is still stated at .md:1. Statement, proof, .ts and Lean volume_from_rigidity_of_growth (lean/QOU/BraidsAndKnots/FibreRankGrowthDischarge.lean) are unchanged; agreement carries over.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ffae09fbbd02&quot;,
+        &quot;ts&quot;: &quot;8a5cc98c1556&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-15279-5a1c37cc&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-16T21:52:06.295Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;56253b9b75e755722c0162f0d9155c024f2bbb98&quot;,
+      &quot;notes&quot;: &quot;Independent subagent re-review (session 5a1c37cc, #15279): edit strictly inside post-statement Remark (removing premature q symbol before sec:aether-parameter); proved statement (lines 1-6) untouched, prior agreement with volume-from-rigidity.lean preserved.&quot;
+    },
+    {
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-27&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-27T01:36:51Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;f7981fe678e30547aa69a9cf930fe5199853d824&quot;,
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ce563745a1ef&quot;,
+        &quot;ts&quot;: &quot;43dbfa71caee&quot;,
+        &quot;proof_md&quot;: &quot;e4df9f182484&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Items 1 and 2 and the proof were compared with volume_from_rigidity_conditional and checked by hand. The factorisation through the exterior square and the identification of n with the rank of V are marked as not part of the proved statement. The opening and the end of the rank paragraph now say that the condition on the ranks holds for two fundamental strands if the fibre is free of finite rank and delta and delta^2 - 4 are not zero divisors, which is what thm:channel-ranks proves; a first reading at 7849b9ed61 had found these conditions missing. The Lean was compiled at 7849b9ed61 (no error, no sorry; only propext, Classical.choice and Quot.sound) and no Lean file changed up to this commit.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2f8f19a12adb&quot;,
+        &quot;ts&quot;: &quot;8a5cc98c1556&quot;,
+        &quot;lean&quot;: &quot;3f122931f9ec&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-n46-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T19:24:39.605Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;52abbd29141425038cece0504c3d1f046581c4bc&quot;,
+      &quot;evidence&quot;: &quot;The .md statement matches the sibling volume-from-rigidity.lean declaration volume_from_rigidity_conditional (compiles): [CommRing R] [Invertible 2], B skew =&gt; B v v = 0 (alternating_of_skew), and [RankNaturality n s 1] =&gt; n = 2. The block .ts lean.ref, though, is QOU.BraidsAndKnots.FibreRankGrowth.volume_from_rigidity_of_growth (FibreRankGrowthDischarge.lean, compiles once its olean is built). That declaration takes (2 regular, B skew, FibreRanks n d, d &gt;= 0, PolyBounded d) and concludes alternating, n = 2 and exteriorSquareDim n = 1, with no RankNaturality hypothesis. So item 2&#39;s stated premise (rank-naturality with r = 1) is not the hypothesis of the referenced declaration (Class C hypothesis mismatch between the .md and the lean.ref; it predates this PR). The PR edits (header and last sentence of the proof&#39;s rank paragraph) say rank-naturality is implied by condition 3(b) and that &#39;given it the rank is two by growth alone&#39;. The 3(b) -&gt; growth step is cited, not formalised: VacuumRingNoetherianRank.eq_two_of_noetherian with the named hypotheses CupHilbert and NoetherianSubexp, neither instantiated.&quot;,
+      &quot;notes&quot;: &quot;Fix: either point lean.ref at QOU.volume_from_rigidity_conditional (exact match to the statement) and cite volume_from_rigidity_of_growth as the growth route, or add a growth version of item 2 to the statement. Lean&#39;s 2-regular is weaker than the narrative&#39;s 2-invertible, which is fine. In the 3(b) mention, name the cited steps (zhang1998, Stephenson-Zhang).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2f8f19a12adb&quot;,
+        &quot;ts&quot;: &quot;f02225f6fcb3&quot;,
+        &quot;lean&quot;: &quot;3f122931f9ec&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-n46-2026-12-18b&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T19:26:37.348Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;52abbd29141425038cece0504c3d1f046581c4bc&quot;,
+      &quot;evidence&quot;: &quot;lean.ref qou:QOU.volume_from_rigidity_conditional (sibling .lean line ~180, compiles clean) matches the statement exactly: CommRing R with Invertible 2, R-module M, bilinear B with B w v = -B v w gives (forall v, B v v = 0) [item 1, alternating_of_skew], and RankNaturality n s 1 (s + r = n^2, s - r = n, r = 1) gives n = 2 [item 2]. The proof&#39;s &#39;What is proved&#39; paragraph gives the same two derivations (2B(v,v)=0; 2r = n(n-1), (n-2)(n+1)=0). The factorisation through Lambda^2 V, epi property of epsilon, and n = rank V are correctly labelled as remark, outside the formal statement.&quot;,
+      &quot;notes&quot;: &quot;Warn for framing, not the formal match: (1) The statement header says the lemma is &#39;derived from the Noetherian vacuum ring (3(b)) through the equivalent rank-naturality conjecture&#39;. The formal content is conditional on RankNaturality as a hypothesis. Noetherian -&gt; n = 2 goes through cited steps (named hypotheses CupHilbert/NoetherianSubexp in VacuumRingNoetherianRank.lean with no instances), and no Lean equivalence between 3(b) and rank-naturality exists (rankNaturality_of_polyBounded needs PolyBounded plus s+1=n^2; subexp_of_two gives only subexponential growth, not Noetherian). Suggest &#39;conditional on rank-naturality, which follows from 3(b) via cited steps&#39;. (2) The .ts 2026-12-08 status authorNote still says lean.ref is volume_from_rigidity_of_growth, which is stale after the re-point. (3) The statement links N46 to conj:fibre-polynomial-growth, but the proof uses refterm #named-choice-n46, which is inconsistent. (4) lean.validation is still not_checked even though the target compiles.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;feeda99b644b&quot;,
+        &quot;ts&quot;: &quot;9cbf6b694f00&quot;,
+        &quot;lean&quot;: &quot;3f122931f9ec&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-n46-2026-12-18c&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T19:28:51.337Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;52abbd29141425038cece0504c3d1f046581c4bc&quot;,
+      &quot;evidence&quot;: &quot;lean.ref QOU.volume_from_rigidity_conditional (sibling volume-from-rigidity.lean, compiles clean with lean-direct): [CommRing R][Module R M][Invertible (2:R)], B : M-&gt;M-&gt;R bilinear, hskew B w v = -B v w, [RankNaturality n s 1] =&gt; (forall v, B v v = 0) and n = 2. Statement items 1 (alternating, 2 invertible) and 2 (s+r=n^2, s-r=n, r=1 =&gt; n=2) match hypotheses, generality and conclusion; categorical factorisation through Lambda^2 V, epi-ness of epsilon and n=rank V are correctly labelled remark-only and the proof&#39;s &#39;What is proved&#39; paragraph says so. Header chain checked: composed eq_two_of_noetherian (CupHilbert=Zhang1998, NoetherianSubexp=Stephenson-Zhang1997) -&gt; rank_quantum_plane (a k = k+1, PolyBounded) -&gt; rankNaturality_of_polyBounded in a 7-line scratch theorem rn_of_noeth : RankNaturality n s 1 (extra inputs: ranks &gt;= 0, span s+1=n^2); compiles, axioms propext/Classical.choice/Quot.sound only. No single composed theorem exists in the repo.&quot;,
+      &quot;notes&quot;: &quot;Nits: (i) .lean module docstring still states the old unconditional claim (epsilon iso forces rank(V)=2) and the legacy SymplecticSelfDualContext/volume_from_rigidity remain; not the ref but stale. (ii) .ts 2026-12-07 status still describes lean.ref as volume_from_rigidity_of_growth (superseded by 2026-12-18 note).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;7686efd9f2a6&quot;,
+        &quot;ts&quot;: &quot;9cbf6b694f00&quot;,
+        &quot;lean&quot;: &quot;3f122931f9ec&quot;,
+        &quot;lean_statement&quot;: &quot;0cb15192b2c0&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:vacuum-algebra-qu-sweep-2026-12-19&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-19T00:46:38.158Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;1bdf5173d72d2764064ba19eeb11911d012ea442&quot;,
+      &quot;evidence&quot;: &quot;Re-read after the owner-approved rename (card 2026-12-18 19:15Z): the only change is the term &#39;Noetherian vacuum ring&#39; -&gt; &#39;Noetherian vacuum algebra&#39; in the attribution clause, naming condition 3(b); the statement, narrative proof and lean.ref are unchanged, and the previous pass of 2026-12-18 still describes them.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;25d8b104cd27&quot;,
+        &quot;ts&quot;: &quot;43dbfa71caee&quot;,
+        &quot;lean&quot;: &quot;405e411b0d6b&quot;,
+        &quot;lean_statement&quot;: &quot;0cb15192b2c0&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:notation-carry-over-2026-12-29&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;2464e24eb376c203d86f9a6d4c79b24a5927e97a&quot;,
+      &quot;evidence&quot;: &quot;Carried over, not a fresh review. The pass of agent:independent-review-2026-12-27 at 2026-12-27T01:36:51Z (md ce563745a1ef) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29.&quot;
+    }
+  ],
   &quot;voice-branch-jargon&quot;: [
     {
       &quot;result&quot;: &quot;pass&quot;,
@@ -356,160 +594,6 @@
       &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.015988Z&quot;,
       &quot;reviewed_sha&quot;: &quot;b4ea040723a1332bd55c196ec3957bef43bc0abd&quot;,
       &quot;notes&quot;: &quot;Proof machinery matches the statement regime.&quot;
-    }
-  ],
-  &quot;proof-narrative-lean-equiv&quot;: [
-    {
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.&quot;,
-      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
-        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
-        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
-        &quot;agent_date&quot;: &quot;2026-07-08&quot;
-      }
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;4ba2ae8b2e73&quot;,
-        &quot;ts&quot;: &quot;f69e1c2097ad&quot;,
-        &quot;lean&quot;: &quot;d7dcab7cf284&quot;
-      },
-      &quot;result&quot;: &quot;fail&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-15&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-11-15T21:55:15.062Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;2ddd93430a21609842c768a1e983ab7fda5cf639&quot;,
-      &quot;severity&quot;: &quot;critical&quot;,
-      &quot;evidence&quot;: &quot;`ctx.claim_rank_eq_two` is self-assuming. Counterexample: the defining representation ℂ⁴ of Sp(4) is simple and symplectically self-dual (φ^∨ = −φ), with rank 4 ≠ 2, and Λ²ℂ⁴ has dimension 6. The proof never shows rank 2.&quot;,
-      &quot;notes&quot;: &quot;Hand review 2026-11-15 (statement vs Lean); issue #8020. &quot;
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;2fa0858c1da6&quot;,
-        &quot;ts&quot;: &quot;f69e1c2097ad&quot;,
-        &quot;lean&quot;: &quot;f7c79a4a4f66&quot;,
-        &quot;lean_statement&quot;: &quot;57f2a6660992&quot;
-      },
-      &quot;result&quot;: &quot;fail&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-21&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-11-21T08:07:44.853Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;b0af11457ef9bb444f5b04ca38c5e93b52e59fdd&quot;,
-      &quot;severity&quot;: &quot;major&quot;,
-      &quot;evidence&quot;: &quot;[full review 2026-11-21; Lean changed] The Lean now derives, rather than assumes, rank(V) = 2: SymplecticSelfDualContext carries exterior_rank_eq_one : C(rank V, 2) = 1, and exteriorSquareDim_eq_one_iff (sorry-free) gives rank V = 2. That is a correct conditional. But the md headline is unchanged: &#39;This alternating condition forces rank(V) = 2&#39;. Symplectic self-duality alone does not force it. The defining representation C^4 of Sp(4) is simple with phi^vee = -phi, rank 4, and Lambda^2 C^4 has dimension 6, so epsilon: Lambda^2 V -&gt; 1 is an epimorphism but not an isomorphism. The md calls epsilon an epimorphism, then needs rank(Lambda^2 V) = 1 for non-degeneracy. The Lean takes that rank equality as a hypothesis, so the Lean proves the conditional while the md claims the unconditional. Also rank(Lambda^2 V) = C(rank V, 2) assumes a symmetric setting with integer dimensions; for a general rigid monoidal category it is not automatic.&quot;
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;90c141fae81d&quot;,
-        &quot;ts&quot;: &quot;298b874d9be6&quot;,
-        &quot;lean&quot;: &quot;3f122931f9ec&quot;,
-        &quot;lean_statement&quot;: &quot;0cb15192b2c0&quot;
-      },
-      &quot;result&quot;: &quot;warn&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:rc-drain-nz-2026-12-07&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-07T23:46:42.327Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;dff81ab26e4444b824776e740a1e8c3330b879a5&quot;,
-      &quot;severity&quot;: &quot;major&quot;,
-      &quot;evidence&quot;: &quot;volume-from-rigidity.lean:180-185 &#39;theorem volume_from_rigidity_conditional {R M} ... (B : M →ₗ[R] M →ₗ[R] R) (hskew ...) {n s : ℕ} [RankNaturality n s 1] : (∀ v, B v v = 0) ∧ n = 2&#39; — n is not tied to M (no finrank M = n), and r = 1 (Λ²V ≅ 1) is put in as the class index rather than derived from ε being an isomorphism; the factorisation through Λ²V, ε epi, and the rigid-category setting are not formalised.&quot;,
-      &quot;notes&quot;: &quot;Both conjuncts are correct and match the narrative&#39;s two steps (skew ⇒ alternating with 2 invertible; RankNaturality with antisymmetric rank 1 ⇒ n = 2 via C(n,2)=1), no sorry/axiom in the cone by grep, but they are juxtaposed rather than linked. Proposed fix: state over a free M with Module.finrank R M = n, lift B to ε on exteriorPower R 2 M (AlternatingMap lift), take ε an isomorphism to obtain the antisymmetric rank 1 instance, and conclude finrank M = 2 under RankNaturality.&quot;
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;4cc10555660b&quot;,
-        &quot;ts&quot;: &quot;cad5da9c8f11&quot;,
-        &quot;lean&quot;: &quot;3f122931f9ec&quot;,
-        &quot;lean_statement&quot;: &quot;0cb15192b2c0&quot;
-      },
-      &quot;result&quot;: &quot;warn&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:rc-drain-nz-review3-2026-12-08&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-08T00:42:36.644Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;bafe5a6303bbbad1885238259c71cb04603a87e8&quot;,
-      &quot;severity&quot;: &quot;minor&quot;,
-      &quot;evidence&quot;: &quot;volume-from-rigidity.ts:14 &#39;title: \&quot;Volume form from rigidity and symplectic self-duality\&quot;&#39; vs volume-from-rigidity.lean:184 &#39;(forall v, B v v = 0) /\\ n = 2&#39;&quot;,
-      &quot;notes&quot;: &quot;Both items match volume_from_rigidity_conditional exactly (skew with 2 invertible implies alternating; RankNaturality n s 1 implies n = 2), with no sorry/axiom, and the factorisation through Lambda^2 V is correctly a marked remark. But the title &#39;Volume form from rigidity and symplectic self-duality&#39; promises the factorisation epsilon: Lambda^2 V -&gt; 1, which is remark content, not the proved statement (the two items are independent facts). Fix: retitle, e.g. &#39;Skew pairings are alternating; antisymmetric rank one forces rank two&#39;.&quot;
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;4cc10555660b&quot;,
-        &quot;ts&quot;: &quot;f51ba3cc871a&quot;,
-        &quot;lean&quot;: &quot;3f122931f9ec&quot;,
-        &quot;lean_statement&quot;: &quot;0cb15192b2c0&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:rc-drain-nz-review4-2026-12-08&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-08T01:04:42.898Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;1d94e3f5fa47daa8aa9211f13ee2440695b82d4b&quot;,
-      &quot;notes&quot;: &quot;volume_from_rigidity_conditional matches items 1-2 exactly (skew bilinear B on an R-module with 2 invertible is alternating; RankNaturality n s 1 gives n = 2) and the title now names only those two facts. Factorisation through Lambda^2 V is a marked remark; the proof explains the construction and why alternation alone does not fix the rank, and its last paragraph says precisely what is proved. Cone sorry/axiom-free (the SymplecticSelfDualContext stub is outside it).&quot;
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;b9f52cd3e499&quot;,
-        &quot;ts&quot;: &quot;8a5cc98c1556&quot;,
-        &quot;lean&quot;: &quot;3f122931f9ec&quot;,
-        &quot;lean_statement&quot;: &quot;0cb15192b2c0&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:agreement-rereview-14399&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-14T21:13:48.707Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;30ba64612d15b4ff3b78a873ef6e4ec4b06780f2&quot;,
-      &quot;notes&quot;: &quot;PR #14399 changed only the status header at .md:1: link text `conj:fibre-rank-naturality` became &#39;rank-naturality conjecture&#39;, same anchor. The dependence on the rank-naturality hypothesis is still stated at .md:1. Statement, proof, .ts and Lean volume_from_rigidity_of_growth (lean/QOU/BraidsAndKnots/FibreRankGrowthDischarge.lean) are unchanged; agreement carries over.&quot;
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;ffae09fbbd02&quot;,
-        &quot;ts&quot;: &quot;8a5cc98c1556&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:independent-review-15279-5a1c37cc&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-16T21:52:06.295Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;56253b9b75e755722c0162f0d9155c024f2bbb98&quot;,
-      &quot;notes&quot;: &quot;Independent subagent re-review (session 5a1c37cc, #15279): edit strictly inside post-statement Remark (removing premature q symbol before sec:aether-parameter); proved statement (lines 1-6) untouched, prior agreement with volume-from-rigidity.lean preserved.&quot;
-    },
-    {
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:independent-review-2026-12-27&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-27T01:36:51Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;f7981fe678e30547aa69a9cf930fe5199853d824&quot;,
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;ce563745a1ef&quot;,
-        &quot;ts&quot;: &quot;43dbfa71caee&quot;,
-        &quot;proof_md&quot;: &quot;e4df9f182484&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;evidence&quot;: &quot;Items 1 and 2 and the proof were compared with volume_from_rigidity_conditional and checked by hand. The factorisation through the exterior square and the identification of n with the rank of V are marked as not part of the proved statement. The opening and the end of the rank paragraph now say that the condition on the ranks holds for two fundamental strands if the fibre is free of finite rank and delta and delta^2 - 4 are not zero divisors, which is what thm:channel-ranks proves; a first reading at 7849b9ed61 had found these conditions missing. The Lean was compiled at 7849b9ed61 (no error, no sorry; only propext, Classical.choice and Quot.sound) and no Lean file changed up to this commit.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

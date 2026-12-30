@@ -48,7 +48,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -102,7 +102,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><strong>The assignment gap.</strong>
 Within the Bring-surface torus-knot generator set <code class="language-math math-inline">\mathcal{G}</code> (which supplies the quark-generation winding partners and the two-strand backup lepton tower alongside the primary three-strand charged-lepton link ladder <code class="language-math math-inline">2^2_1, 4^2_1, 5^2_1</code>), the mapping uses:</p>
 <ul>
-<li><code class="language-math math-inline">T_{1,0}</code>: <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-neutrino-knot">neutrino</a> <code class="language-math math-inline">\nu</code> (genus 0)</li>
+<li><code class="language-math math-inline">\unknot</code>: <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-neutrino-knot">neutrino</a> <code class="language-math math-inline">\nu</code> (genus 0)</li>
 <li><code class="language-math math-inline">T_{2,3}</code>: winding partner of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-up-quark">up quark</a> <code class="language-math math-inline">\mathfrak{u}</code>; two-strand backup <code class="language-math math-inline">e^-</code> (primary <code class="language-math math-inline">e^-: \sigma_0\sigma_1\sigma_0 \to 2^2_1</code>, genus 1)</li>
 <li><code class="language-math math-inline">T_{2,5}</code>: winding partner of the charm quark <code class="language-math math-inline">\mathfrak{c}</code>; two-strand backup <code class="language-math math-inline">\mu^-</code> (primary <code class="language-math math-inline">\mu^-: \sigma_0^4\sigma_1^{-1} \to 4^2_1</code>, genus 2)</li>
 <li><code class="language-math math-inline">T_{2,7}</code>: winding partner of <code class="language-math math-inline">\mathfrak{b}^{\sigma}</code>; two-strand backup <code class="language-math math-inline">\tau^-</code> (primary <code class="language-math math-inline">\tau^-: \sigma_0^6\sigma_1^{-1} \to T(2,6)</code>, genus 3)</li>

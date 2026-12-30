@@ -46,7 +46,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -79,7 +79,7 @@ addEventListener("DOMContentLoaded", () => {
 <ol start="3">
 <li><em>the pairing <code class="language-math math-inline">(x, y) \mapsto \int xy</code> is degenerate on <code class="language-math math-inline">H_n(K, q)</code> itself; a witness is the central idempotent of the three-row shape <code class="language-math math-inline">(n-2, 1, 1)</code>, whose Ocneanu weight vanishes at this <code class="language-math math-inline">z</code>.</em></li>
 </ol>
-<p><em>Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> form a quantum observable universe, and let <code class="language-math math-inline">\varrho \colon \mathbf{1} \to A</code> form a closed cycle representing the knot <code class="language-math math-inline">\mathcal{K}</code> with braid representative <code class="language-math math-inline">\beta_\mathcal{K} \in B_n</code>. The single-level categorical mass is defined by</em></p>
+<p><em>Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> form a quantum observable universe, and let <code class="language-math math-inline">\varrho \colon \emptystrand \to A</code> form a closed cycle representing the knot <code class="language-math math-inline">\mathcal{K}</code> with braid representative <code class="language-math math-inline">\beta_\mathcal{K} \in B_n</code>. The single-level categorical mass is defined by</em></p>
 <pre><code class="language-math math-display">  \mathfrak{m}_{q,\mathcal{K}}\big|_{\text{single level}}
   \;:=\; \int_A \rho(\beta_\mathcal{K}) \;\in\; K,</code></pre>
 <p><em>where <code class="language-math math-inline">\rho(\beta_\mathcal{K})</code> denotes the image of the braid in <code class="language-math math-inline">A</code> under <code class="language-math math-inline">\sigma_i \mapsto T_i</code>.</em></p>

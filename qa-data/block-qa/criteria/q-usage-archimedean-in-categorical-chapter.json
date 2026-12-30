@@ -1,0 +1,13 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "q-usage-archimedean-in-categorical-chapter",
+ "family": "q-usage",
+ "commit": "34ebbd0a6ca191cdc497b5b2f74dcebb4628314e",
+ "counts": {
+  "pass": 7
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "human:pass": 7
+ }
+}

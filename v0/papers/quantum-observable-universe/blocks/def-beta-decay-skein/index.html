@@ -55,7 +55,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -87,7 +87,7 @@ addEventListener("DOMContentLoaded", () => {
   \sqcup
   e^-
   \sqcup
-  K_{0_1}^{\sigma}.</code></pre>
+  T_{1,0}^{\sigma}.</code></pre>
 <p>The arrow is a reduction, not an equality of links: the closure of a braid on three strands has at most three components, fewer than the products on the right. The extra strands are not created. They are there from the start as inactive pairs, each a strand and an antistrand in the singlet (<a href="../../../../../en/quantum-observable-universe/#def:fixed-strand-q-ilp">q-ILP with a fixed number of strands</a>). For one nucleon the count is <code class="language-math math-inline">3 + 4 = 3 + 3 + 1</code>: the neutron and two inactive pairs become the proton, the electron and the antineutrino.</p>
 <p>The weak vertex is not a word of the nucleon sector (<a href="../../../../../en/quantum-observable-universe/#rem:beta-decay-skein-separation">why</a>).</p>
 <p>A <code class="language-math math-inline">\beta^+</code> transition is the mirror operation. It inserts the conjugate <code class="language-math math-inline">T_{3,5}^{\sigma}</code> braid with <code class="language-math math-inline">q \leftrightarrow q^{-1}</code>:</p>
@@ -97,7 +97,7 @@ addEventListener("DOMContentLoaded", () => {
   \sqcup
   e^+
   \sqcup
-  K_{0_1}.</code></pre>
+  T_{1,0}.</code></pre>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 

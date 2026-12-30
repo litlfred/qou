@@ -44,7 +44,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -72,7 +72,7 @@ addEventListener("DOMContentLoaded", () => {
 <li><code class="language-math math-inline">\mathrm{tr} \colon \mathrm{End}_{\mathbf{C}}(A) \to R</code> is the categorical trace.</li>
 <li><code class="language-math math-inline">R_{\int} \in \mathrm{End}_{\mathbf{C}}(A)</code> is the Frobenius--Ricci endomorphism: the curvature of the Frobenius form <code class="language-math math-inline">\int_A</code>, defined by <code class="language-math math-inline">R_{\int} = (\mathrm{id}_A \otimes \int_A) \circ F_{\nabla_{\int}}</code>, where <code class="language-math math-inline">\nabla_{\int}(a) = \int_A(a_{(1)}) \otimes a_{(2)} - a \otimes 1</code>.</li>
 <li><code class="language-math math-inline">\mathrm{tr}_A \colon \mathrm{End}_{\mathbf{C}}(A \otimes \Omega^{\bullet}(A)) \to \mathrm{End}_{\mathbf{C}}(\Omega^{\bullet}(A))</code> is the partial trace over the <code class="language-math math-inline">A</code> factor.</li>
-<li><code class="language-math math-inline">\psi^* = \int_A \circ\, \mu \circ ((S \circ \psi) \otimes \mathrm{id}_A) \circ \ell_A^{-1} \colon A \to \mathbf{1}</code> is the adjoint section, with <code class="language-math math-inline">\ell_A</code> the left unitor (<code class="language-math math-inline">\psi^*(a) = \int_A S(\psi)\,a</code>).</li>
+<li><code class="language-math math-inline">\psi^* = \int_A \circ\, \mu \circ ((S \circ \psi) \otimes \mathrm{id}_A) \circ \ell_A^{-1} \colon A \to \emptystrand</code> is the adjoint section, with <code class="language-math math-inline">\ell_A</code> the left unitor (<code class="language-math math-inline">\psi^*(a) = \int_A S(\psi)\,a</code>).</li>
 <li><code class="language-math math-inline">D_\nabla = q^{-1}\nabla + (1 - q^{-1})\iota_\xi\nabla</code> is the <code class="language-math math-inline">q</code>-deformed covariant derivative.</li>
 </ul>
 <div class="fa-block fa-block-proposition" markdown="1">

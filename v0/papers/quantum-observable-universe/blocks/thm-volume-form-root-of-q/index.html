@@ -52,7 +52,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -77,7 +77,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><span class="fa-block-kind">Theorem I.3.24</span> <strong>A volume form of degree <code class="language-math math-inline">k</code> gives a <code class="language-math math-inline">k</code>-th root of <code class="language-math math-inline">q</code>.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring and let <code class="language-math math-inline">\tau</code> be a monoidal functor from a braided category to the <code class="language-math math-inline">R</code>-modules. Let <code class="language-math math-inline">Y</code> be an object, let <code class="language-math math-inline">\tau(Y)</code> have a basis <code class="language-math math-inline">(e_i)</code>, and let <code class="language-math math-inline">q, r \in R</code>. Let <code class="language-math math-inline">k \ge 2</code> and let <code class="language-math math-inline">i_1, \dots, i_k</code> be indices with</p>
 <pre><code class="language-math math-display">  \tau(\beta_{Y,Y})(e_{i_a} \otimes e_{i_k}) = r\, e_{i_k} \otimes e_{i_a} \quad (a &#x3C; k), \qquad \tau(\beta_{Y,Y})(e_{i_k} \otimes e_{i_k}) = r q\, e_{i_k} \otimes e_{i_k} .</code></pre>
 <ol>
-<li>If there is a morphism <code class="language-math math-inline">\nu \colon Y^{\otimes k} \to \mathbf{1}</code> whose transcription takes a unit value on <code class="language-math math-inline">e_{i_1} \otimes \cdots \otimes e_{i_k}</code>, then</li>
+<li>If there is a morphism <code class="language-math math-inline">\nu \colon Y^{\otimes k} \to \emptystrand</code> whose transcription takes a unit value on <code class="language-math math-inline">e_{i_1} \otimes \cdots \otimes e_{i_k}</code>, then</li>
 </ol>
 <pre><code class="language-math math-display">  r^k q = 1 .</code></pre>
 <p>So <code class="language-math math-inline">r^{-1}</code> is a <code class="language-math math-inline">k</code>-th root of <code class="language-math math-inline">q</code> in <code class="language-math math-inline">R</code>.

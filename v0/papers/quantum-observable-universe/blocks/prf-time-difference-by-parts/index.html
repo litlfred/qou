@@ -41,7 +41,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -64,7 +64,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:time-difference-by-parts">en/quantum-observable-universe/#prf:time-difference-by-parts</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proof</span> <strong>of integration by parts for the time difference.</strong> A difference is a step minus the identity. So moving a difference across the pairing means moving the step, and then accounting for the term <code class="language-math math-inline">\int ab</code>. If the step moves across by itself, that term is subtracted on both sides. If the step acts on both factors at once, the term changes sides, and this gives the minus sign.</p>
-<p><em>Item 1.</em> The integral ends at <code class="language-math math-inline">\mathbf{1}</code>, and the unit has no time. So a turn of <code class="language-math math-inline">a</code> slides through <code class="language-math math-inline">I</code> and disappears, <code class="language-math math-inline">I \circ T_A = I</code>.</p>
+<p><em>Item 1.</em> The integral ends at <code class="language-math math-inline">\emptystrand</code>, and the unit has no time. So a turn of <code class="language-math math-inline">a</code> slides through <code class="language-math math-inline">I</code> and disappears, <code class="language-math math-inline">I \circ T_A = I</code>.</p>
 <p><em>Item 2.</em> Subtract <code class="language-math math-inline">\int ab</code> from both sides of <code class="language-math math-inline">\int (Ta)\, b = \int a\, (Tb)</code>. The same term is subtracted on the left, where it completes <code class="language-math math-inline">d_T a</code>, and on the right, where it completes <code class="language-math math-inline">d_T b</code>, so no sign appears.</p>
 <p><em>Item 3.</em> Now the step acts on both factors at once, and the two sides are completed by different terms:</p>
 <pre><code class="language-math math-display">  \int (\varphi(a) - a)\, \varphi(b) = \int \varphi(a)\,\varphi(b) - \int a\, \varphi(b) = \int ab - \int a\, \varphi(b) = - \int a\, (\varphi(b) - b) .</code></pre>

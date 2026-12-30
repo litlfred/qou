@@ -45,7 +45,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -73,7 +73,7 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  \mathbf M(W) = \sum_{k \ge 0} \bigl(f\bigl(x_k(W)\bigr) - f(1)\bigr)\,[V_k]
   \;\in\; K_0(\mathrm{Rep}\,U_q(\mathfrak{sl}_2)) \otimes \mathbb R .</code></pre>
 <p><em>Its coefficient on <code class="language-math math-inline">[V_k]</code> is the colour-<code class="language-math math-inline">k</code> slot. A</em> state <em>is an additive map <code class="language-math math-inline">\varphi : K_0 \otimes \mathbb R \to \mathbb R</code> with <code class="language-math math-inline">\varphi[V_0] = 1</code>, and the scalar mass in the state <code class="language-math math-inline">\varphi</code> is <code class="language-math math-inline">\varphi(\mathbf M(W))</code>.</em></p>
-<p>Equivalently, with the slot arguments collected as <code class="language-math math-inline">\sum_k [V_k] \otimes x_k(W)</code> and the vacuum-subtracted slot map <code class="language-math math-inline">S : x \mapsto f(x) - f(1)</code> applied coefficientwise, <code class="language-math math-inline">\mathbf M(W) = S\bigl(\sum_k [V_k] \otimes x_k(W)\bigr)</code>, and the vacuum, with every <code class="language-math math-inline">x_k = 1</code>, has <code class="language-math math-inline">\mathbf M = 0</code>. The scalar mass of the colour–fidelity tower is the Markov state applied to <code class="language-math math-inline">\mathbf M(W)</code>:</p>
+<p>Equivalently, with the slot arguments collected as <code class="language-math math-inline">\sum_k [V_k] \otimes x_k(W)</code> and the vacuum-loop-subtracted slot map <code class="language-math math-inline">S : x \mapsto f(x) - f(1)</code> applied coefficientwise, <code class="language-math math-inline">\mathbf M(W) = S\bigl(\sum_k [V_k] \otimes x_k(W)\bigr)</code>, and the vacuum, with every <code class="language-math math-inline">x_k = 1</code>, has <code class="language-math math-inline">\mathbf M = 0</code>. The scalar mass of the colour–fidelity tower is the Markov state applied to <code class="language-math math-inline">\mathbf M(W)</code>:</p>
 <pre><code class="language-math math-display">  \mathcal M(W) = \varphi_{\mathrm{M}}\bigl(\mathbf M(W)\bigr),
   \qquad
   \varphi_{\mathrm{M}}[V_k] = \tau(P_k) = \frac{[k+1]_q}{[2]_q^{\,k}},</code></pre>

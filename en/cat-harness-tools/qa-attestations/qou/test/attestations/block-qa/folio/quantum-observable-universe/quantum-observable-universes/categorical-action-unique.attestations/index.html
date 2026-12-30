@@ -407,6 +407,22 @@
       &quot;reviewed_sha&quot;: &quot;0c251307f48d7ea058125d623513c5727532312a&quot;,
       &quot;evidence&quot;: &quot;categorical-action-unique.md:1 &#39;computing S_Phi with D_2 and the transported transposition (phi (x) id_A) o swap o (id_A (x) phi^{-1}) gives the same morphism 1 -&gt; 1 as computing it with D_1 and swap&#39;; categorical-action-unique.lean:67-70 &#39;theorem CategoricalAction.unique (p₁ : ExactPairing A D₁) (p₂ : ExactPairing A D₂) (Φ) (swap) : categoricalAction p₂ Φ (transportSwap p₁ p₂ swap) = categoricalAction p₁ Φ swap&#39;&quot;,
       &quot;notes&quot;: &quot;Lean statement matches the .md exactly: arbitrary monoidal category, two exact pairings, transportSwap = (A ◁ φ⁻¹) ≫ swap ≫ (φ ▷ A) with φ = rightDualIso, conclusion equality of 1 -&gt; 1 morphisms; no sorry, Mathlib-only cone. The narrative proof gives the same argument as the Lean (mate identities coevaluation_comp_rightAdjointMate / rightAdjointMate_comp_evaluation at f = id, interchange law whisker_exchange, φ⁻¹φ = id). Not vacuous: categoricalAction is a definition, not a structure field. Minor: the .md does not say the category need only be monoidal (Lean has no rigidity/braiding assumption), which is a harmless generalisation.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;647970efa9f6&quot;,
+        &quot;ts&quot;: &quot;bb58b05a00e3&quot;,
+        &quot;lean&quot;: &quot;6ea666ffa156&quot;,
+        &quot;lean_statement&quot;: &quot;3f69007b36a6&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:notation-carry-over-2026-12-29&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;c51413679f9afa0388b32acc0a5c4ff71c7d689a&quot;,
+      &quot;evidence&quot;: &quot;Carried over, not a fresh review. The pass of agent:rc-drain-qou-universes-review-2026-12-07 at 2026-12-07T23:52:46.341Z (md 09d9e7eea555) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

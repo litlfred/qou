@@ -52,7 +52,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -105,8 +105,8 @@ sign that takes the even part (rather than the odd part) as matter.</p>
 strands of <code class="language-math math-inline">S</code>, and the pair <code class="language-math math-inline">\nu^c \nu^c</code> carries the inverse of the charge of the determinant
 <code class="language-math math-inline">\Lambda^2 V \otimes \Lambda^3 C</code>. A Majorana mass term for <code class="language-math math-inline">\nu^c</code> is allowed under one premise: the joint
 volume form of <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-named-choice-n34">N34</a> holds for the strands with every charge that the couplings
-preserve. In a universe with <code class="language-math math-inline">\mathrm{id}_{\mathbf 1} \neq 0</code> the form is a nonzero morphism from the determinant to
-<code class="language-math math-inline">\mathbf 1</code>, so it holds for charged strands exactly when the determinant is neutral, and that is exactly when the
+preserve. In a universe with <code class="language-math math-inline">\mathrm{id}_{\emptystrand} \neq 0</code> the form is a nonzero morphism from the determinant to
+<code class="language-math math-inline">\emptystrand</code>, so it holds for charged strands exactly when the determinant is neutral, and that is exactly when the
 pair is neutral. The size of the mass is not determined.</p>
 <p>The premise is a reading of N34 and is not proved here. For integer charges the form leaves exactly the multiples
 of hypercharge. The couplings also preserve <code class="language-math math-inline">B - L</code>, which is nonzero on the determinant, so <code class="language-math math-inline">B - L</code> breaks the

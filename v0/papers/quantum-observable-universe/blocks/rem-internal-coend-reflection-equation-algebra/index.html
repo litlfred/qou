@@ -54,7 +54,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -81,7 +81,7 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">\mathfrak{F}_{\mathcal{A}} \;=\; \int^{X \in \mathcal{A}} X^{\vee} \otimes X .</code></pre>
 <p>Lyubashenko <span class="cite" data-keys="lyubashenko1995">[<a href="../../../../../en/folio-assistant-core/bibliography/references/lyubashenko1995/">Lyubashenko 1995</a>]</span> and Majid <span class="cite" data-keys="majid1995">[<a href="../../../../../en/folio-assistant-core/bibliography/references/majid1995/">Majid 1995</a>]</span> showed that <code class="language-math math-inline">\mathfrak{F}_{\mathcal{A}}</code> is a Hopf algebra in <code class="language-math math-inline">\mathcal{A}</code> itself (a braided Hopf algebra):</p>
 <ul>
-<li>its counit is induced by the evaluations <code class="language-math math-inline">X^{\vee} \otimes X \to \mathbf{1}</code>;</li>
+<li>its counit is induced by the evaluations <code class="language-math math-inline">X^{\vee} \otimes X \to \emptystrand</code>;</li>
 <li>its product uses the braiding.</li>
 </ul>
 <p>For <code class="language-math math-inline">\mathcal{A} = \mathrm{Rep}_q(G)</code> it is the reflection equation algebra, a quantization of the coordinate ring <code class="language-math math-inline">\mathcal{O}(G)</code> with the Semenov-Tian-Shansky Poisson bracket.</p>

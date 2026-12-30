@@ -49,7 +49,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -79,8 +79,8 @@ Let <code class="language-math math-inline">\mathcal{S}_c \cong \mathbb{P}^1(\ma
   T_{m_1,n_1} \mathbin{\cup_{\mathrm{Hopf}}} T_{m_2,n_2},</code></pre>
 <p>producing a two-component link in <code class="language-math math-inline">S^3</code> fibered over <code class="language-math math-inline">\mathcal{S}_c</code>. This is the colorless <code class="language-math math-inline">U(1)</code> binding operation:</p>
 <ul>
-<li><strong>Degree 0</strong>: A single unknot <code class="language-math math-inline">T_{1,0}</code> sits on <code class="language-math math-inline">\mathcal{S}_c</code> with trivial braiding, corresponding to the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-neutrino-knot">neutrino</a> at rest.</li>
-<li><strong>Degree 1</strong>: An excited unknot <code class="language-math math-inline">T_{1,0}</code> at Reeb degree <code class="language-math math-inline">\deg\alpha_V = 1</code> acquires a unit of weight along the fibre.</li>
+<li><strong>Degree 0</strong>: A single unknot <code class="language-math math-inline">\unknot</code> sits on <code class="language-math math-inline">\mathcal{S}_c</code> with trivial braiding, corresponding to the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-neutrino-knot">neutrino</a> at rest.</li>
+<li><strong>Degree 1</strong>: An excited unknot <code class="language-math math-inline">\unknot</code> at Reeb degree <code class="language-math math-inline">\deg\alpha_V = 1</code> acquires a unit of weight along the fibre.</li>
 <li><strong>Linking</strong>: Two such unknots Hopf-link on <code class="language-math math-inline">\mathcal{S}_c</code>, producing the simplest non-trivial bound state. The Hopf link contributes a binding energy <code class="language-math math-inline">\mathcal{M}(\mathcal{L}_{\mathrm{Hopf}})</code> invisible to the <code class="language-math math-inline">\mathbb{P}^1(\mathbb{C})</code> base but detectable via the Skein polynomial.</li>
 </ul>
 <p>Iterating Hopf linking builds the leptonic and mesonic sectors.</p>

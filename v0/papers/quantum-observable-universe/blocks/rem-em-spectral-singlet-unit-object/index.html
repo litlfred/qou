@@ -48,7 +48,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -72,7 +72,7 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Remark II.9.76</span> <strong>The singlet summand <code class="language-math math-inline">V_-</code> and the unit object.</strong> In <a href="../../../../../en/quantum-observable-universe/#thm:em-spectral-completeness">two-strand spectral completeness</a> the summand
 <code class="language-math math-inline">V_-</code>, the image of <code class="language-math math-inline">e_-</code>, has endomorphism ring <code class="language-math math-inline">R</code>. It is a copy of the unit object,
-<code class="language-math math-inline">V_- \cong \mathbf{1}</code>, and so <code class="language-math math-inline">\mathrm{tr}_q(e_-) = 1</code>, once the self-duality pairing of
+<code class="language-math math-inline">V_- \cong \emptystrand</code>, and so <code class="language-math math-inline">\mathrm{tr}_q(e_-) = 1</code>, once the self-duality pairing of
 <code class="language-math math-inline">A</code> is the volume pairing of axiom W2 of the
 <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">quantum observable universe</a>. The reason is that the
 singlet idempotent is then the cup–cap divided by the loop.</p>
@@ -81,7 +81,7 @@ singlet idempotent is then the cup–cap divided by the loop.</p>
 <code class="language-math math-inline">(\lambda_+ - \lambda_-)\, e_- = \lambda_+\,\mathrm{id} - c_{A,A}</code>. One loop closes in
 <code class="language-math math-inline">P^2</code>, so <code class="language-math math-inline">P^2 = [2]_q P</code>, and the categorical trace gives <code class="language-math math-inline">\mathrm{tr}_q(P) =
 \mathrm{ev}_A \circ \mathrm{coev}_A = [2]_q</code>. Axiom W2 says that the braiding acts on the
-antisymmetric quotient <code class="language-math math-inline">\Lambda^2 V \cong \mathbf{1}</code> by the antisymmetric eigenvalue; with
+antisymmetric quotient <code class="language-math math-inline">\Lambda^2 V \cong \emptystrand</code> by the antisymmetric eigenvalue; with
 <code class="language-math math-inline">\mathrm{ev}_A</code> that quotient map, the cap and the cup lie in the antisymmetric channel,
 <code class="language-math math-inline">c_{A,A} P = P\, c_{A,A} = \lambda_- P</code>. Then
 <code class="language-math math-inline">(\lambda_+ - \lambda_-)\, e_- P = (\lambda_+ - \lambda_-) P</code>, so <code class="language-math math-inline">e_- P = P = P e_-</code>: the
@@ -89,11 +89,11 @@ cup–cap sits in the corner <code class="language-math math-inline">e_- E e_-</
 <code class="language-math math-inline">P = \rho\, e_-</code> for some <code class="language-math math-inline">\rho \in R</code>, and <code class="language-math math-inline">P^2 = [2]_q P</code> forces <code class="language-math math-inline">\rho^2 = [2]_q \rho</code>. As
 <code class="language-math math-inline">P \neq 0</code>, <code class="language-math math-inline">\rho = [2]_q</code>:</p>
 <pre><code class="language-math math-display">  e_- \;=\; \frac{\mathrm{coev}_A \circ \mathrm{ev}_A}{[2]_q} .</code></pre>
-<p>So <code class="language-math math-inline">V_-</code> is the image of <code class="language-math math-inline">\mathrm{coev}_A \colon \mathbf{1} \to A \otimes A</code>, a copy of
-<code class="language-math math-inline">\mathbf{1}</code>, and <code class="language-math math-inline">\mathrm{tr}_q(e_-) = [2]_q / [2]_q = 1</code>. By item 4,
+<p>So <code class="language-math math-inline">V_-</code> is the image of <code class="language-math math-inline">\mathrm{coev}_A \colon \emptystrand \to A \otimes A</code>, a copy of
+<code class="language-math math-inline">\emptystrand</code>, and <code class="language-math math-inline">\mathrm{tr}_q(e_-) = [2]_q / [2]_q = 1</code>. By item 4,
 <code class="language-math math-inline">\mathrm{tr}_q(e_+) = [3]_q</code>, <code class="language-math math-inline">w_+ = [3]_q/[2]_q^{\,2}</code> and <code class="language-math math-inline">w_- = 1/[2]_q^{\,2}</code>. The channel
 of the cup is the one input that decides this: a cup in the symmetric channel,
-<code class="language-math math-inline">c_{A,A} P = \lambda_+ P</code>, would give <code class="language-math math-inline">e_- P = 0</code> and <code class="language-math math-inline">V_+ \cong \mathbf{1}</code> instead, and it is
+<code class="language-math math-inline">c_{A,A} P = \lambda_+ P</code>, would give <code class="language-math math-inline">e_- P = 0</code> and <code class="language-math math-inline">V_+ \cong \emptystrand</code> instead, and it is
 axiom W2 that names the volume quotient antisymmetric.</p>
 <p>The integer-power Iwahori–Hecke relation <code class="language-math math-inline">\sigma^2 = (q - q^{-1})\sigma + 1</code> has
 eigenvalues <code class="language-math math-inline">q</code> and <code class="language-math math-inline">-q^{-1}</code> and the same idempotents built from them. It comes from

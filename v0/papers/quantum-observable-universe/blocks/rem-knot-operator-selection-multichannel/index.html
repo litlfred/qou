@@ -41,7 +41,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -83,7 +83,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>For Breit--Wheeler pair production <code class="language-math math-inline">\gamma\gamma \to e^-e^+</code>, the full interaction is</p>
 <pre><code class="language-math math-display">  \mathcal{S}(\gamma_1, \gamma_2)
   =
-  \underbrace{d_{\mathrm{triv}}(q) \cdot P_{T_{1,0}}}_{\text{elastic: polarisation change}}
+  \underbrace{d_{\mathrm{triv}}(q) \cdot P_{\unknot}}_{\text{elastic: polarisation change}}
   +
   \underbrace{d_{\Box}(q) \cdot P_{T_{2,1}}}_{\text{single crossing}}
   +
@@ -99,7 +99,7 @@ addEventListener("DOMContentLoaded", () => {
 <li>pass through the cinquefoil operator <code class="language-math math-inline">T_{2,5}</code>, suppressed by higher crossing energy; the muon braid assignment on this channel remains open, so this is not established as a <code class="language-math math-inline">\mu^-\mu^+</code> channel.</li>
 </ul>
 <p>These events occur in a single interaction. The quantum dimension <code class="language-math math-inline">d_\lambda(q)</code> weights each channel. The branching ratios depend entirely on <code class="language-math math-inline">q</code> and the incoming photon polarisation content <code class="language-math math-inline">\varphi_0, \varphi_1</code>.</p>
-<p>Experiments detect the dominant channel, which carries the largest weight. Which channel that is depends on <code class="language-math math-inline">q</code>; it is decided at the comparison with measurement, by evaluating the weights at the observed value of <code class="language-math math-inline">q</code>, and is not part of <a href="../../../../../en/quantum-observable-universe/#prop:knot-operator-selection">knot operator selection</a>. The subdominant channels contribute to radiative corrections, vacuum polarisation, and the running of coupling constants. The elastic channel (<code class="language-math math-inline">T_{1,0}</code>) is always present: photon--photon scattering without pair creation is the leading process, and pair creation is a threshold-activated subdominant channel.</p>
+<p>Experiments detect the dominant channel, which carries the largest weight. Which channel that is depends on <code class="language-math math-inline">q</code>; it is decided at the comparison with measurement, by evaluating the weights at the observed value of <code class="language-math math-inline">q</code>, and is not part of <a href="../../../../../en/quantum-observable-universe/#prop:knot-operator-selection">knot operator selection</a>. The subdominant channels contribute to radiative corrections, vacuum polarisation, and the running of coupling constants. The elastic channel (<code class="language-math math-inline">\unknot</code>) is always present: photon--photon scattering without pair creation is the leading process, and pair creation is a threshold-activated subdominant channel.</p>
 </div>
 
 </section>

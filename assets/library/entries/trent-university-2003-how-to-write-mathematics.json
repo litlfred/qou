@@ -1,0 +1,99 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "trent-university-2003-how-to-write-mathematics",
+  "blocks": [
+    {
+      "id": "library/trent-university-2003-how-to-write-mathematics/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 3,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "How to write mathematics\nEﬀective mathematical communication is an important skill, yet is rarely taught. Eﬀective\ncommunication is important for three reasons:\n1. It helps others (e.g. your peers, your teachers, your markers) to understand and ap-\npreciate your ideas.\n2. It enables you to understand your ideas, six months later, when you can’t remember\nwhat you were thinking when you wrote them.\n3. It enhances your ability to communicate in nonmathematical spheres:\n• To clearly express scientiﬁc ideas.\n• To write good computer code and clear documentation or speciﬁcations for such\ncode.\n• To",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/trent-university-2003-how-to-write-mathematics/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Notational Simplicity:",
+      "pageStart": 3,
+      "pageEnd": 4,
+      "target": "../sections/sec-000-i-notational-simplicity.md",
+      "narrative": null,
+      "content": "essential information. Avoid attaching extra subscripts, superscripts, tildes, hats, primes,\n\narguments, or other dongles, unless they are strictly necessary to avoid ambiguity.\nSometimes, you must choose between:\n\n(A) Notation which is technically correct, but horribly complex and confusing.\n(B) Notation which is technically incorrect, but much simpler to read, and whose meaning\nis obvious to anyone with half a brain.\nIn such a situation, you should always choose (B), but you must explicitly point out that\nyou are using a ‘technically incorrect’ notation. This is sometimes called ‘abusing not",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/trent-university-2003-how-to-write-mathematics/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Notational Mimesis:",
+      "pageStart": 4,
+      "pageEnd": 5,
+      "target": "../sections/sec-001-ii-notational-mimesis.md",
+      "narrative": null,
+      "content": "Notational Mimesis:\nNotational relationships should reﬂect mathematical relation-\nships.\nThis mnemonic device helps the reader remember the meanings of myriad symbols.\nIn particular:\n1. Use a speciﬁc font to denote objects of a particular type. For example, in linear alge-\nbra, you might denote vectors by bold-faced lower-case letters (u, v, w, . . .), matrices\nby bold-faced upper-case letters (A, B, C, . . .),\nscalars by lower-case roman letters\n(r, s, t, . . .), and vector (sub)spaces by upper-case ‘blackboard’ font (U, V, W, . . .).\n2. Use letters which stand for descriptive words. Hence, ‘",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/trent-university-2003-how-to-write-mathematics/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Notational Consistency:",
+      "pageStart": 5,
+      "pageEnd": 6,
+      "target": "../sections/sec-002-iii-notational-consistency.md",
+      "narrative": null,
+      "content": "The same notational conventions should be used through-\nout the text.\nDecide at the outset what conventions you will use, and stick to them. For\nexample, if, on page 1, you use ‘f’, ‘g’, and ‘h’ for functions, and ‘U’, ‘V’, and ‘W’ for open\nsets, then on page 10, do not suddenly switch to ‘φ’, ‘ψ’, and ‘ξ’ for your functions and ‘X’,\n‘Y’, and ‘Z’ for sets.\nWhenever possible, conform to the notational conventions established in prior literature.\nIf everyone else uses ‘φ’ for to mean a morphism and ‘K’ to mean its kernel, do not insist on\nusing ‘f’ and ‘X’ instead, unless you have a very good re",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/trent-university-2003-how-to-write-mathematics/blocks/figure-vfig-p006",
+      "types": [
+        "folio-assistant-core:Figure",
+        "doco:Figure"
+      ],
+      "kind": "figure",
+      "title": "",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../figures/vfig-p006.png",
+      "narrative": "draft",
+      "content": "Figure 1: four side-by-side framed panels (A)-(D) illustrating visual diagrams in abstract mathematics. Panel (A) is a Venn diagram inside a stippled outer circle X containing two overlapping diagonally hatched circles A and B with marked point x in their intersection, and a smaller stippled circle C inside B \\ A. Panel (B) depicts a function f from a stippled circle A (with marked points a_1, a_2) into a diagonally hatched circle B, mapping A onto a nested stippled image circle C with f(a_1) = b_1 and f(a_2) = b_2. Panel (C) depicts a group homomorphism phi from a stippled upper rectangle G onto a lower horizontal stippled bar H: two bold vertical fibers in G -- the kernel K through marked identity e_G and the coset gK through marked element g -- project by downward dashed arrows onto marked points e_H and h in H. Panel (D) is a commuting square with diagonal: vertices A_1 (top left), A_2 (top right), B_1 (bottom left), and B_2 (bottom right), top arrow phi : A_1 -> A_2, left arrow psi_1 : A_1 -> B_1, right arrow psi_2 : A_2 -> B_2, bottom arrow tilde-phi : B_1 -> B_2, and diagonal arrow chi : A_1 -> B_2.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    }
+  ]
+}

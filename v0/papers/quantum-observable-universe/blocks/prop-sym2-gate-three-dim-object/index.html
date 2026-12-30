@@ -48,7 +48,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -80,7 +80,7 @@ dimension. In particular no such <code class="language-math math-inline">W</code
 underlying space, not the quantum dimension.</p>
 <p>The <em>symmetric-square gate</em> asks that <code class="language-math math-inline">\mathrm{Sym}^2 W</code> contain no copy of the unit. The rank-three
 object of <a href="../../../../../en/quantum-observable-universe/#def:flavoured-quantum-observable-universe">the flavoured universe</a> must pass it, since
-<code class="language-math math-inline">\mathrm{Hom}(\mathbb{1}, W \otimes W) = 0</code>.</p>
+<code class="language-math math-inline">\mathrm{Hom}(\emptystrand, W \otimes W) = 0</code>.</p>
 <p>With the input above, a multiplicity space of dimension <code class="language-math math-inline">m</code> contributes <code class="language-math math-inline">\binom{m+1}{2}</code> singlets to
 <code class="language-math math-inline">\mathrm{Sym}^2 W</code> when <code class="language-math math-inline">2j</code> is even and <code class="language-math math-inline">\binom{m}{2}</code> when <code class="language-math math-inline">2j</code> is odd, and the cross terms
 contribute none:</p>

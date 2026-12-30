@@ -39,7 +39,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -75,7 +75,7 @@ addEventListener("DOMContentLoaded", () => {
 <tr>
 <td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-bra-ket">Categorical bra–ket</a> and Frobenius pairing</td>
 <td>delimiters <code class="language-math math-inline">\lvert\,\cdot\,\rangle</code>, <code class="language-math math-inline">\langle\,\cdot\,\rvert</code>, <code class="language-math math-inline">\langle\cdot,\cdot\rangle_F</code></td>
-<td><code class="language-math math-inline">\langle x, y \rangle_F \in R</code> (default comma-form bilinear pairing); <code class="language-math math-inline">\lvert\psi\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X)</code>, <code class="language-math math-inline">\langle\phi\rvert \in \operatorname{Hom}_{\mathbf{C}}(X, \mathbf{1})</code>, <code class="language-math math-inline">\langle\phi \mid f \mid \psi\rangle \in \operatorname{End}_{\mathbf{C}}(\mathbf{1}) \cong R</code> (typed exception in physical state/register contexts with carrier <code class="language-math math-inline">X</code> declared).</td>
+<td><code class="language-math math-inline">\langle x, y \rangle_F \in R</code> (default comma-form bilinear pairing); <code class="language-math math-inline">\lvert\psi\rangle \in \operatorname{Hom}_{\mathbf{C}}(\emptystrand, X)</code>, <code class="language-math math-inline">\langle\phi\rvert \in \operatorname{Hom}_{\mathbf{C}}(X, \emptystrand)</code>, <code class="language-math math-inline">\langle\phi \mid f \mid \psi\rangle \in \operatorname{End}_{\mathbf{C}}(\emptystrand) \cong R</code> (typed exception in physical state/register contexts with carrier <code class="language-math math-inline">X</code> declared).</td>
 </tr>
 <tr>
 <td>Categories</td>
@@ -88,9 +88,19 @@ addEventListener("DOMContentLoaded", () => {
 <td><code class="language-math math-inline">\mathrm{Rep}(\mathrm{SU}_q(2))</code></td>
 </tr>
 <tr>
+<td>Empty strand, the unit for <code class="language-math math-inline">\otimes</code></td>
+<td><code class="language-math math-inline">\emptystrand</code></td>
+<td><code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(\emptystrand, X)</code>, <code class="language-math math-inline">\operatorname{End}_{\mathbf{C}}(\emptystrand)</code>, <code class="language-math math-inline">T_{\emptystrand} = \mathrm{id}</code>. The empty knot has the same symbol. A bold <code class="language-math math-inline">\mathbf{1}</code> is the identity element of an algebra such as <code class="language-math math-inline">H_n(q)</code>, or the trivial representation beside <code class="language-math math-inline">\mathbf{3}</code> and <code class="language-math math-inline">\mathbf{8}</code>; <code class="language-math math-inline">\emptystrand_R</code> is the unit of the target of a transcription. The empty set is recognised by its place: it is a set, never an object between arrows.</td>
+</tr>
+<tr>
+<td>Unknot</td>
+<td><code class="language-math math-inline">\unknot</code></td>
+<td>One closed strand: <code class="language-math math-inline">\mathfrak{m}(\unknot) = 1</code>. It is not the empty strand: "the vacuum" always means <code class="language-math math-inline">\emptystrand</code>, and the unknot is called the vacuum loop. As an argument it goes in brackets, <code class="language-math math-inline">f(\unknot)</code>, because <code class="language-math math-inline">\circ</code> is composition. The torus-knot name <code class="language-math math-inline">T_{1,0}</code> is kept where the mirror <code class="language-math math-inline">T_{1,0}^{\sigma}</code> stands beside it.</td>
+</tr>
+<tr>
 <td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-vacuum-monoid">Vacuum monoid</a> / <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-vacuum-ring">vacuum ring</a> of closed diagrams</td>
 <td>roman, written out</td>
-<td><code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(\mathbf{1})</code> (never <code class="language-math math-inline">E_0</code>, which is the hadronic energy scale); categorical trace <code class="language-math math-inline">\operatorname{tr}(f)</code> and dimension <code class="language-math math-inline">d_X = \operatorname{tr}(\mathrm{id}_X)</code> in it.</td>
+<td><code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(\emptystrand)</code> (never <code class="language-math math-inline">E_0</code>, which is the hadronic energy scale); categorical trace <code class="language-math math-inline">\operatorname{tr}(f)</code> and dimension <code class="language-math math-inline">d_X = \operatorname{tr}(\mathrm{id}_X)</code> in it.</td>
 </tr>
 <tr>
 <td>Lie algebras</td>

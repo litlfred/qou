@@ -51,7 +51,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -74,10 +74,10 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:categorical-laplace">en/quantum-observable-universe/#def:categorical-laplace</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Definition I.3.222</span> <strong>Categorical Laplace transform.</strong> The <strong><dfn class="defterm" id="term-categorical-laplace">categorical Laplace transform</dfn></strong> is the linear map</p>
-<pre><code class="language-math math-display">  \mathcal{L}\colon \mathrm{End}_{\mathbf{C}}(A) \;\longrightarrow\; \bigl\{\, s \mapsto \mathcal{L}[f](s) \in \mathrm{End}(\mathbf{1}) \,\bigr\}</code></pre>
+<pre><code class="language-math math-display">  \mathcal{L}\colon \mathrm{End}_{\mathbf{C}}(A) \;\longrightarrow\; \bigl\{\, s \mapsto \mathcal{L}[f](s) \in \mathrm{End}(\emptystrand) \,\bigr\}</code></pre>
 <p>defined by the Hopf pairing against the grouplike <a href="../../../../../en/quantum-observable-universe/#def:q-exponential"><code class="language-math math-inline">q</code>-exponential</a> <code class="language-math math-inline">\exp_q(-s\cdot) \in G(\mathcal{H}_q)</code>:</p>
-<pre><code class="language-math math-display">  \mathcal{L}[f](s) \;=\; \operatorname{tr}\bigl(\exp_q(-s\cdot)  \cdot  f\bigr) \;\in\; \mathrm{End}(\mathbf{1}).</code></pre>
-<p>For each <code class="language-math math-inline">s</code> the value is a scalar, because the <a href="../../../../../en/quantum-observable-universe/#def:categorical-trace">categorical trace</a> <code class="language-math math-inline">\operatorname{tr}</code> takes <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(A)</code> to <code class="language-math math-inline">\mathrm{End}(\mathbf{1})</code>.</p>
+<pre><code class="language-math math-display">  \mathcal{L}[f](s) \;=\; \operatorname{tr}\bigl(\exp_q(-s\cdot)  \cdot  f\bigr) \;\in\; \mathrm{End}(\emptystrand).</code></pre>
+<p>For each <code class="language-math math-inline">s</code> the value is a scalar, because the <a href="../../../../../en/quantum-observable-universe/#def:categorical-trace">categorical trace</a> <code class="language-math math-inline">\operatorname{tr}</code> takes <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(A)</code> to <code class="language-math math-inline">\mathrm{End}(\emptystrand)</code>.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 

@@ -50,7 +50,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -105,7 +105,7 @@ addEventListener("DOMContentLoaded", () => {
 <tr>
 <td align="left">the total change of <code class="language-math math-inline">f</code> around a circle is <code class="language-math math-inline">0</code></td>
 <td align="left"><code class="language-math math-inline">\int d_T a = 0</code></td>
-<td align="left"><code class="language-math math-inline">T</code> is natural and <code class="language-math math-inline">T_{\varnothing} = \mathrm{id}</code>, so <code class="language-math math-inline">\int Ta = \int a</code> (<a href="../../../../../en/quantum-observable-universe/#prop:time-difference-by-parts">proof</a>)</td>
+<td align="left"><code class="language-math math-inline">T</code> is natural and <code class="language-math math-inline">T_{\emptystrand} = \mathrm{id}</code>, so <code class="language-math math-inline">\int Ta = \int a</code> (<a href="../../../../../en/quantum-observable-universe/#prop:time-difference-by-parts">proof</a>)</td>
 </tr>
 <tr>
 <td align="left"><code class="language-math math-inline">\int f'' g = \int f g''</code></td>

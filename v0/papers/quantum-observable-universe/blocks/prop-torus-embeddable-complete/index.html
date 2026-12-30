@@ -63,7 +63,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -87,7 +87,7 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proposition I.9.97</span> <strong>Completeness of torus knots embeddable in the Bring's surface.</strong> The generator set <code class="language-math math-inline">\mathcal{G}</code> is exactly the complete list of torus knots embeddable in the genus-<code class="language-math math-inline">4</code> fiber of <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brings-surface">Bring's surface</a>. Let <code class="language-math math-inline">T_{m,n}</code> be a torus knot with <code class="language-math math-inline">\gcd(m,n) = 1</code> and <code class="language-math math-inline">1 &#x3C; m &#x3C; n</code>. It embeds in <code class="language-math math-inline">\Sigma_4</code> if and only if <code class="language-math math-inline">(m,n)</code> belongs to:</p>
 <pre><code class="language-math math-display">  \{(2,3),(2,5),(2,7),(2,9),(3,4),(3,5)\}.</code></pre>
-<p>Together with the unknot <code class="language-math math-inline">T_{1,0}</code>, these are the only localized torus knots in the Descartes universe.</p>
+<p>Together with the unknot <code class="language-math math-inline">\unknot</code>, these are the only localized torus knots in the Descartes universe.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 

@@ -40,7 +40,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -64,8 +64,8 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><strong>Carriers.</strong></p>
 <p><strong>One strand around another.</strong> In particle physics a force is carried by a particle. Two electrons repel because they exchange photons; quarks attract because they exchange gluons; a neutron turns into a proton because a down quark emits a <code class="language-math math-inline">W</code> boson. All three pictures have one shape. A strand <code class="language-math math-inline">Y</code> and its mirror partner <code class="language-math math-inline">Y^*</code> form a pair, and the pair splits into two parts:</p>
-<pre><code class="language-math math-display">  Y^* \otimes Y \;=\; \mathbf{1} \oplus G .</code></pre>
-<p>The part <code class="language-math math-inline">\mathbf{1}</code> is the vacuum. It can only multiply a state by a number, and by a phase when there is no force. The rest, <code class="language-math math-inline">G</code>, is the <em>carrier</em>: a strand can absorb it and come out in a different state. When the strand has <code class="language-math math-inline">k</code> states, the pair has <code class="language-math math-inline">k^2</code> and the carrier has <code class="language-math math-inline">k^2 - 1</code>. For the strands used here the number of states equals the degree.</p>
+<pre><code class="language-math math-display">  Y^* \otimes Y \;=\; \emptystrand \oplus G .</code></pre>
+<p>The part <code class="language-math math-inline">\emptystrand</code> is the vacuum. It can only multiply a state by a number, and by a phase when there is no force. The rest, <code class="language-math math-inline">G</code>, is the <em>carrier</em>: a strand can absorb it and come out in a different state. When the strand has <code class="language-math math-inline">k</code> states, the pair has <code class="language-math math-inline">k^2</code> and the carrier has <code class="language-math math-inline">k^2 - 1</code>. For the strands used here the number of states equals the degree.</p>
 <table>
 <thead>
 <tr>

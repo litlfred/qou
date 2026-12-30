@@ -51,7 +51,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -76,9 +76,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><strong>Transfer matrices of knot pairs.</strong></p>
 <p>A <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-transfer-matrix-operator">transfer matrix</a> records how a single crossing between two knotted strands acts on the Hecke chain. Each knot pair contributes a <code class="language-math math-inline">2 \times 2</code> block determined by its <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-chebyshev-torus-coefficients">crossing coefficients</a> <code class="language-math math-inline">c</code> and <code class="language-math math-inline">d</code>. Every nuclear and electromagnetic crossing reduces to one of just three classes (summarised at the end of this section). This section lists every transfer matrix for each knot pair over <code class="language-math math-inline">\mathbb{Z}[q^{\pm 1/2}]</code>.</p>
 <p><strong>1. Trivial transfer matrices</strong></p>
-<p><strong>1a. Unknot--unknot (vacuum--vacuum)</strong>
-Knots: <code class="language-math math-inline">K_1 = T_{1,0}</code>, <code class="language-math math-inline">K_2 = T_{1,0}</code>.
-Jones polynomials: <code class="language-math math-inline">J_{T_{1,0}}(q) = 1</code>, <code class="language-math math-inline">J_{T_{1,0} \# T_{1,0}}(q) = 1</code>.
+<p><strong>1a. Unknot--unknot (two vacuum loops)</strong>
+Knots: <code class="language-math math-inline">K_1 = \unknot</code>, <code class="language-math math-inline">K_2 = \unknot</code>.
+Jones polynomials: <code class="language-math math-inline">J_{\unknot}(q) = 1</code>, <code class="language-math math-inline">J_{\unknot \# \unknot}(q) = 1</code>.
 Crossing coefficients: <code class="language-math math-inline">c = 1</code>, <code class="language-math math-inline">d = 0</code>.</p>
 <pre><code class="language-math math-display">  T_{\nu\nu}(q) = \begin{pmatrix} q - q^{-1} &#x26; 1 \\ 1 &#x26; 0 \end{pmatrix}</code></pre>
 <p>This is the simplest non-identity transfer matrix.</p>
@@ -114,7 +114,7 @@ Opposite-chirality pair <code class="language-math math-inline">e^- = \sigma_0\s
 <pre><code class="language-math math-display">  T_{e^-e^+}(q) = T_{\mathrm{mix}}(q) = \begin{pmatrix} \frac{q - q^{-1}}{2} &#x26; 1 \\ 1 &#x26; -\frac{q - q^{-1}}{2} \end{pmatrix}</code></pre>
 <p><strong>4. Higher-generation transfer matrices</strong></p>
 <p><strong>4a. Unknot--trefoil (general: any partner with unknot)</strong>
-For any knot <code class="language-math math-inline">K</code> paired with the unknot <code class="language-math math-inline">T_{1,0}</code>, the connected sum gives <code class="language-math math-inline">c = 1</code>. In the nuclear context, the unknot contributes <code class="language-math math-inline">c = 1, d = 0</code>. Therefore <code class="language-math math-inline">T_{T_{1,0}, K}(q) = T_{pp}(q)</code> for every knot <code class="language-math math-inline">K</code>. The unknot is universally invisible.</p>
+For any knot <code class="language-math math-inline">K</code> paired with the unknot <code class="language-math math-inline">\unknot</code>, the connected sum gives <code class="language-math math-inline">c = 1</code>. In the nuclear context, the unknot contributes <code class="language-math math-inline">c = 1, d = 0</code>. Therefore <code class="language-math math-inline">T_{\unknot, K}(q) = T_{pp}(q)</code> for every knot <code class="language-math math-inline">K</code>. The unknot is universally invisible.</p>
 <p><strong>4b. Cinquefoil--cinquefoil (<code class="language-math math-inline">\mathfrak{b}</code>-<code class="language-math math-inline">\mathfrak{b}</code>)</strong>
 Knots: <code class="language-math math-inline">K_1 = T_{2,5}</code>, <code class="language-math math-inline">K_2 = T_{2,5}</code> (lepton partners; the quarks are unknot strands).
 <code class="language-math math-inline">c = 1, d = 0</code>. Thus <code class="language-math math-inline">T_{\mathfrak{b}\mathfrak{b}}(q) = T_{pp}(q)</code>. All same-chirality identical-knot pairs give <code class="language-math math-inline">T_{pp}</code>.</p>

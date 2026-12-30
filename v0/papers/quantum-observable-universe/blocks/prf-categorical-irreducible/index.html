@@ -39,7 +39,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -62,7 +62,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:categorical-irreducible">en/quantum-observable-universe/#prf:categorical-irreducible</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proof</span> <strong>of irreducibility from Schur's lemma.</strong> This is Schur's lemma: a simple object has no proper non-zero subobject, so a non-zero morphism between two simple objects is an isomorphism.</p>
-<p>Let <code class="language-math math-inline">s \colon \mathbf{1} \to \mathrm{Ad}(A)</code> be a morphism and suppose <code class="language-math math-inline">s \neq 0</code>. Its kernel is a subobject of the simple object <code class="language-math math-inline">\mathbf{1}</code> and is not all of <code class="language-math math-inline">\mathbf{1}</code>, because <code class="language-math math-inline">s \neq 0</code>; so the kernel is zero and <code class="language-math math-inline">s</code> is a monomorphism. A non-zero monomorphism into the simple object <code class="language-math math-inline">\mathrm{Ad}(A)</code> is an isomorphism. That contradicts <code class="language-math math-inline">\mathrm{Ad}(A) \not\cong \mathbf{1}</code>, so <code class="language-math math-inline">s = 0</code>.</p>
+<p>Let <code class="language-math math-inline">s \colon \emptystrand \to \mathrm{Ad}(A)</code> be a morphism and suppose <code class="language-math math-inline">s \neq 0</code>. Its kernel is a subobject of the simple object <code class="language-math math-inline">\emptystrand</code> and is not all of <code class="language-math math-inline">\emptystrand</code>, because <code class="language-math math-inline">s \neq 0</code>; so the kernel is zero and <code class="language-math math-inline">s</code> is a monomorphism. A non-zero monomorphism into the simple object <code class="language-math math-inline">\mathrm{Ad}(A)</code> is an isomorphism. That contradicts <code class="language-math math-inline">\mathrm{Ad}(A) \not\cong \emptystrand</code>, so <code class="language-math math-inline">s = 0</code>.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 

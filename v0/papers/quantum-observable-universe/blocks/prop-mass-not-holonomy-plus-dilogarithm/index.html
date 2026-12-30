@@ -49,7 +49,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -76,10 +76,10 @@ addEventListener("DOMContentLoaded", () => {
 <p><em>of the <a href="../../../../../en/quantum-observable-universe/#def:mass-identity">mass</a>, where the first term depends only on the core <code class="language-math math-inline">\varrho_0</code> of <code class="language-math math-inline">\varrho</code>, and the number <code class="language-math math-inline">N</code> and the coordinates <code class="language-math math-inline">z_i</code> may depend on <code class="language-math math-inline">\varrho</code>.</em></p>
 <ol>
 <li><em>Read <code class="language-math math-inline">\mathfrak{m}</code> as an additive function of the cycle. Suppose that <code class="language-math math-inline">\mathrm{Hol}(\varrho_0) + \mathrm{Hol}((-\varrho)_0) \ge 0</code>, which holds when the holonomy term is odd in the cycle and when it is a norm. If <code class="language-math math-inline">N \ge 1</code> for <code class="language-math math-inline">\varrho</code>, then the splitting does not hold at both <code class="language-math math-inline">\varrho</code> and <code class="language-math math-inline">-\varrho</code>.</em></li>
-<li><em>Read <code class="language-math math-inline">\mathfrak{m}</code> on braid classes. Suppose that the unknot is its own core and has no dilogarithm terms, so that <code class="language-math math-inline">\mathfrak{m}(\text{unknot}) = \mathrm{Hol}(\text{unknot})</code>. Then the splitting does not hold for either trefoil with unknot core, for any <code class="language-math math-inline">N \ge 0</code> and any coordinates.</em></li>
+<li><em>Read <code class="language-math math-inline">\mathfrak{m}</code> on braid classes. Suppose that the unknot is its own core and has no dilogarithm terms, so that <code class="language-math math-inline">\mathfrak{m}(\unknot) = \mathrm{Hol}(\unknot)</code>. Then the splitting does not hold for either trefoil with unknot core, for any <code class="language-math math-inline">N \ge 0</code> and any coordinates.</em></li>
 </ol>
 <p>The reason in item 2 is that dilogarithms only add mass, and a trefoil has less mass than the unknot. With <code class="language-math math-inline">t = q^{-2}</code> for the closure of <code class="language-math math-inline">\sigma^3</code> and <code class="language-math math-inline">t = q^2</code> for the closure of <code class="language-math math-inline">\sigma^{-3}</code>,</p>
-<pre><code class="language-math math-display">  \mathfrak{m}(\text{unknot}) = 1, \qquad
+<pre><code class="language-math math-display">  \mathfrak{m}(\unknot) = 1, \qquad
   \mathfrak{m}(\text{trefoil}) = t + t^3 - t^4 = 1 - (1 - t)(1 - t^3) &#x3C; 1 .</code></pre>
 <p>A splitting with coefficients of both signs in front of the dilogarithms is not excluded.</p>
 </div>

@@ -53,7 +53,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -78,7 +78,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><span class="fa-block-kind">Proposition I.1.22</span> <strong>Calculus of turns and meetings.</strong> Let <code class="language-math math-inline">\mathbf{C}</code> be a balanced braided monoidal category, with <a href="../../../../../en/quantum-observable-universe/#def:categorical-time">clock</a> <code class="language-math math-inline">T^{n}</code> and meeting time <code class="language-math math-inline">M</code>. For all integers <code class="language-math math-inline">n</code> and all objects <code class="language-math math-inline">X, Y, Z</code>:</p>
 <ol>
 <li>every morphism <code class="language-math math-inline">f \colon X \to Y</code> commutes with the clock, <code class="language-math math-inline">f \circ T_X^{n} = T_Y^{n} \circ f</code>;</li>
-<li>the vacuum has no time: <code class="language-math math-inline">T_{\mathbf{1}}^{n} = \mathrm{id}_{\mathbf{1}}</code> and <code class="language-math math-inline">M_{X, \mathbf{1}} = \mathrm{id}</code>;</li>
+<li>the vacuum has no time: <code class="language-math math-inline">T_{\emptystrand}^{n} = \mathrm{id}_{\emptystrand}</code> and <code class="language-math math-inline">M_{X, \emptystrand} = \mathrm{id}</code>;</li>
 <li>the time of a pair is the time of the meetings and of the two parts,</li>
 </ol>
 <pre><code class="language-math math-display">  T_{X \otimes Y}^{n} \;=\; M_{X,Y}^{n} \circ (T_X^{n} \otimes T_Y^{n});</code></pre>

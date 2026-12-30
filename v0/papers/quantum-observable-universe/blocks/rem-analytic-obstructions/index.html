@@ -58,7 +58,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -106,7 +106,7 @@ topology on <code class="language-math math-inline">\mathbf{No}</code> is totall
 <code class="language-math math-inline">C(\mathbf{No})</code> contains functions whose "support" violates
 well-ordering.</li>
 </ul>
-<p>No measure on all of <code class="language-math math-inline">C(\mathbf{No})</code> is postulated; none is known to exist. Manufacturing one via a categorical proxy (e.g. asserting the Frobenius pairing <code class="language-math math-inline">\int_A : A \otimes A \to \mathbf{1}</code> at <code class="language-math math-inline">A = C(\mathbf{No})</code>) smuggles the obstruction into the axiom. Instead, each genuine use of an analytic structure in this paper is audited to determine whether the use lifts to <code class="language-math math-inline">\mathbf{No}</code> on the CEF-positive side (algebraic / transserial) or requires a custom workaround. The audit follows.</p>
+<p>No measure on all of <code class="language-math math-inline">C(\mathbf{No})</code> is postulated; none is known to exist. Manufacturing one via a categorical proxy (e.g. asserting the Frobenius pairing <code class="language-math math-inline">\int_A : A \otimes A \to \emptystrand</code> at <code class="language-math math-inline">A = C(\mathbf{No})</code>) smuggles the obstruction into the axiom. Instead, each genuine use of an analytic structure in this paper is audited to determine whether the use lifts to <code class="language-math math-inline">\mathbf{No}</code> on the CEF-positive side (algebraic / transserial) or requires a custom workaround. The audit follows.</p>
 <p><strong>1. Lebesgue measure: one genuine use, no others</strong></p>
 <p>Lebesgue, Haar, and Hausdorff measures are evaluated throughout this paper. Almost all instances are <em>categorical</em> or <em>algebraic</em> upon inspection:</p>
 <p>See <a href="../../../../../en/quantum-observable-universe/#tbl:analytic-obstructions-table1-data">Table 1</a>.</p>

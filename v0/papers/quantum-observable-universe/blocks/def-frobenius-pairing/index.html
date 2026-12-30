@@ -52,7 +52,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -75,7 +75,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:frobenius-pairing">en/quantum-observable-universe/#def:frobenius-pairing</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Definition I.1.47</span> <strong>Frobenius pairing.</strong> The Frobenius pairing makes the finite truncations of <code class="language-math math-inline">A</code> self-dual. The motivating instance is the Haar pairing on the coordinate ring of <code class="language-math math-inline">\mathrm{SU}(2)</code> (see <a href="../../../../../en/quantum-observable-universe/#ex:frobenius-pairing-su2">example</a>).</p>
-<p>Let <code class="language-math math-inline">(\mathbf{C}, A)</code> be a <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a> with multiplication <code class="language-math math-inline">\mu \colon A \otimes A \to A</code> and an <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">invariant integral</a> <code class="language-math math-inline">\int_A \colon A \to \varnothing</code>. The <strong><dfn class="defterm" id="term-frobenius-pairing">Frobenius pairing</dfn></strong> <code class="language-math math-inline">\int ab</code> is the composite:</p>
+<p>Let <code class="language-math math-inline">(\mathbf{C}, A)</code> be a <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a> with multiplication <code class="language-math math-inline">\mu \colon A \otimes A \to A</code> and an <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">invariant integral</a> <code class="language-math math-inline">\int_A \colon A \to \emptystrand</code>. The <strong><dfn class="defterm" id="term-frobenius-pairing">Frobenius pairing</dfn></strong> <code class="language-math math-inline">\int ab</code> is the composite:</p>
 <div class="fa-tex"><a id="eq:frobenius-pairing"></a><div class="tex-ph"><strong>[Diagram: not yet rendered]</strong><details><summary>LaTeX source</summary><pre>\begin{equation}\label{eq:frobenius-pairing}
 \begin{tikzcd}[column sep=2.5em]
   A \otimes A \ar[r, &quot;\mu&quot;]
@@ -83,11 +83,11 @@ addEventListener("DOMContentLoaded", () => {
   &amp; \varnothing
 \end{tikzcd}
 \end{equation}</pre></details></div></div>
-<p>The Frobenius pairing is <em>non-degenerate</em>, or <em>perfect</em>, on <code class="language-math math-inline">A</code> when it induces an isomorphism <code class="language-math math-inline">A \xrightarrow{ \sim } A^{\vee}</code>. Equivalently, the snake identities hold: there exists a coevaluation <code class="language-math math-inline">\tilde{\eta} \colon \varnothing \to A \otimes A</code> such that the composites</p>
-<pre><code class="language-math math-display">A \xrightarrow{\rho^{-1}} A \otimes \varnothing
+<p>The Frobenius pairing is <em>non-degenerate</em>, or <em>perfect</em>, on <code class="language-math math-inline">A</code> when it induces an isomorphism <code class="language-math math-inline">A \xrightarrow{ \sim } A^{\vee}</code>. Equivalently, the snake identities hold: there exists a coevaluation <code class="language-math math-inline">\tilde{\eta} \colon \emptystrand \to A \otimes A</code> such that the composites</p>
+<pre><code class="language-math math-display">A \xrightarrow{\rho^{-1}} A \otimes \emptystrand
   \xrightarrow{\mathrm{id} \otimes \tilde{\eta}} A \otimes A \otimes A
   \xrightarrow{\alpha^{-1}} (A \otimes A) \otimes A
-  \xrightarrow{(\int_A \circ \mu) \otimes \mathrm{id}} \varnothing \otimes A
+  \xrightarrow{(\int_A \circ \mu) \otimes \mathrm{id}} \emptystrand \otimes A
   \xrightarrow{\lambda_A} A</code></pre>
 <p>and its mirror equal <code class="language-math math-inline">\mathrm{id}_A</code>. The same definition applies to a subobject of <code class="language-math math-inline">A</code>, with the pairing restricted to it. An aether of infinite rank has no coevaluation, and there the pairing is perfect on finite truncations. For <code class="language-math math-inline">\mathbf{C} = \mathrm{Rep}(\mathrm{SU}(2))</code> and <code class="language-math math-inline">A = \mathcal{O}(\mathrm{SU}(2))</code> it is the <code class="language-math math-inline">L^2</code> pairing of the Haar integral, under which the matrix coefficients of the spin-<code class="language-math math-inline">j</code> representation pair with weight <code class="language-math math-inline">1/(2j+1)</code>, the inverse of its dimension.</p>
 </div>

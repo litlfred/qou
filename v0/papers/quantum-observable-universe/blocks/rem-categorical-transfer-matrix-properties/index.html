@@ -64,7 +64,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -141,7 +141,7 @@ and knots with crossing number <code class="language-math math-inline">\leq k</c
 <code class="language-math math-inline">\mathcal{S}_0 = \sum_i (p_i, K_i)</code>
 at any reference point in the affine chart may contain
 arbitrarily many constituents --- including hadrons and photons
-(<code class="language-math math-inline">K = \varnothing</code>) --- each carrying only zeroth-order fibre data.
+(<code class="language-math math-inline">K = \emptystrand</code>) --- each carrying only zeroth-order fibre data.
 The subsequent configurations <code class="language-math math-inline">\mathcal{S}_1, \mathcal{S}_2, \ldots</code>
 represent the forward light cone of interactions from that
 reference point; <code class="language-math math-inline">\mathcal{S}_{-1}, \mathcal{S}_{-2}, \ldots</code>

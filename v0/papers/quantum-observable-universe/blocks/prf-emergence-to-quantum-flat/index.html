@@ -43,7 +43,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -68,7 +68,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><span class="fa-block-kind">Proof</span> <strong>of From Tannakian emergence to 2-group quantum flatness.</strong> The proposition connects two conditions on a connection: quantum flatness, which is a statement about a <code class="language-math math-inline">2</code>-connection <code class="language-math math-inline">(A, B)</code> for the <code class="language-math math-inline">2</code>-group <code class="language-math math-inline">\mathrm{INN}(G_q)</code>, and the instanton equation <code class="language-math math-inline">F_A^- = 0</code>, which is a statement about <code class="language-math math-inline">A</code> alone. Steps 1 and 2 identify the Lie algebra in which <code class="language-math math-inline">A</code> and <code class="language-math math-inline">B</code> take values. Step 3 shows that flatness together with simplicity of <code class="language-math math-inline">B</code> gives the instanton equation, and Step 4 runs the argument backwards, which is the direction the statement asserts.</p>
 <p><em>Step 1: The volume constraint determines the Lie algebra.</em>
 The categorical volume constraint provides a non-degenerate epimorphism
-<code class="language-math math-inline">\epsilon \colon \Lambda^2 V \to \mathbf{1}</code>. Under the forgetful functor
+<code class="language-math math-inline">\epsilon \colon \Lambda^2 V \to \emptystrand</code>. Under the forgetful functor
 <code class="language-math math-inline">\tau</code>, this endows the rank-<code class="language-math math-inline">2</code> module <code class="language-math math-inline">\tau(V)</code> with a
 <code class="language-math math-inline">q</code>-antisymmetric pairing whose invariance algebra is
 <code class="language-math math-inline">\mathfrak{su}_q(2)</code>. This is the Lie algebra of the reconstructed

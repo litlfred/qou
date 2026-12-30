@@ -51,7 +51,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -74,10 +74,10 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:localized-knot">en/quantum-observable-universe/#def:localized-knot</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Definition I.5.92</span> <strong>Localized knot (knot at a point).</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> carrying the <a href="../../../../../en/quantum-observable-universe/#def:projective-line-object">projective line object</a> <code class="language-math math-inline">\mathbb{P}(V) = G/T</code>. A <strong><dfn class="defterm" id="term-localized-knot">localized knot</dfn></strong> is a pair</p>
-<pre><code class="language-math math-display">  (p, K) \in \mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, A^{\mathrm{co}T}) \times \mathrm{Knot}</code></pre>
+<pre><code class="language-math math-display">  (p, K) \in \mathrm{Hom}_{\mathbf{C}}(\emptystrand, A^{\mathrm{co}T}) \times \mathrm{Knot}</code></pre>
 <p>where:</p>
 <ol>
-<li><code class="language-math math-inline">p \colon \mathbf{1} \to A^{\mathrm{co}T}</code> is a <a href="../../../../../en/quantum-observable-universe/#def:categorical-point">categorical point</a> of the projective line;</li>
+<li><code class="language-math math-inline">p \colon \emptystrand \to A^{\mathrm{co}T}</code> is a <a href="../../../../../en/quantum-observable-universe/#def:categorical-point">categorical point</a> of the projective line;</li>
 <li><code class="language-math math-inline">K</code> is a knot type, an equivalence class of smooth embeddings <code class="language-math math-inline">S^1 \hookrightarrow S^3</code> under ambient isotopy.</li>
 </ol>
 </div>

@@ -39,7 +39,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -78,7 +78,7 @@ The involution <code class="language-math math-inline">S^2 = \mathrm{id}</code> 
 algebra <code class="language-math math-inline">S^2</code> is conjugation by the pivotal element, which is the identity
 only in the involutory case.</p>
 <p><strong>Scalars.</strong> For <code class="language-math math-inline">r \in R</code>, <code class="language-math math-inline">S(r \cdot 1) = r\,S(1) = r \cdot 1</code>, so on
-<code class="language-math math-inline">\mathrm{End}(\mathbf{1}) \cong R</code> the dagger is <code class="language-math math-inline">S</code> and fixes every scalar.</p>
+<code class="language-math math-inline">\mathrm{End}(\emptystrand) \cong R</code> the dagger is <code class="language-math math-inline">S</code> and fixes every scalar.</p>
 <p><strong>Positivity.</strong> Evaluating the composite gives <code class="language-math math-inline">f^{\dagger} \circ f = \int_A \mu(S(f) \otimes f) = h(f, f)</code>,
 which is positive for <code class="language-math math-inline">f \neq 0</code> by hypothesis.</p>
 <p>Positivity does not follow from non-degeneracy of the pairing: a

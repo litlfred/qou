@@ -41,7 +41,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -65,7 +65,7 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proof (sketch; cited):</span> <strong>Conditional on the Wigner-axiom inputs: the obstruction is a single integer <code class="language-math math-inline">\chi_A</code>.</strong> <em>What the axioms supply, and what they do not.</em> Three facts are relevant to the hypothesis of the Wigner–Euler conjecture.</p>
 <p><strong>Step 1: Observability kills <code class="language-math math-inline">HH^0</code>.</strong>
-The QOU axiom <code class="language-math math-inline">\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0</code>
+The QOU axiom <code class="language-math math-inline">\mathrm{Hom}(\emptystrand, \mathrm{Ad}(A)) = 0</code>
 (<a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">observability</a>) is the statement</p>
 <pre><code class="language-math math-display">HH^0(\mathcal{U}_q, \mathrm{Ad}) = \mathrm{Ad}^G = 0.</code></pre>
 <p>The adjoint representation of a semisimple group has no invariant vectors (equivalently: <code class="language-math math-inline">\mathfrak{g}</code> has trivial centre).</p>

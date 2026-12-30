@@ -35,7 +35,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -58,7 +58,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#sec:tm-knot-pairs-intro">en/quantum-observable-universe/#sec:tm-knot-pairs-intro</a>.</p>
 <section class="fa-node-text">
 <p>Every interaction in this framework is a crossing between two knotted strands. The knot polynomial that records such a crossing is an unbounded object whose degree grows with knot complexity. A <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-transfer-matrix-operator">transfer matrix</a> trades this unbounded data for a fixed-size operator: to each pair of knots one assigns a <code class="language-math math-inline">2 \times 2</code> matrix over <code class="language-math math-inline">\mathbb{Z}[q^{\pm 1/2}]</code>. This compresses the polynomial content into four Laurent-polynomial entries obtained from the Hecke reduction. The payoff is composition: because every crossing carries a matrix of the same shape, a chain of crossings becomes a matrix product, and interactions of very different physical character can be iterated on equal footing.</p>
-<p>The smallest case makes the compression visible. Two unknotted strands (the vacuum--vacuum pair) carry no knotting at all, yet their crossing does not reduce to the identity. The Hecke relation still fires, producing the simplest non-identity transfer matrix. That a genuinely empty configuration produces a non-trivial matrix indicates the transfer matrix records the crossing itself, not merely the knots.</p>
+<p>The smallest case makes the compression visible. Two unknotted strands (a pair of vacuum loops) carry no knotting at all, yet their crossing does not reduce to the identity. The Hecke relation still fires, producing the simplest non-identity transfer matrix. That an unknotted configuration produces a non-trivial matrix indicates the transfer matrix records the crossing itself, not merely the knots.</p>
 <p>This section builds the catalogue crossing type by crossing type. It begins with the trivial matrices, passes to the nuclear matrices, then to the electromagnetic matrices, and closes by sorting the entire list into a short classification.</p>
 
 </section>

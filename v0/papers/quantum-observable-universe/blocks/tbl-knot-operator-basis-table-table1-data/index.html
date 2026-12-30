@@ -42,7 +42,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -68,7 +68,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><strong>Table 336.</strong> <em>Multiplication table of the six-element <code class="language-math math-inline">H_3(q)</code> normal-form basis</em> <a href="../../../../../en/quantum-observable-universe/#tbl:knot-operator-basis-table-table1-data" class="block-anchor" aria-label="Link to Table 336" title="Link to Table 336"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a></p>
 <p><strong>Table L.1 — normal-form (NF) basis multiplication.</strong> This table
 records the raw product <code class="language-math math-inline">b_i \cdot b_j</code> of the NF basis operators —
-the case of the identity operator <code class="language-math math-inline">\beta(T_{1,0}) = \mathbf{1}</code> —
+the case of the identity operator <code class="language-math math-inline">\beta(\unknot) = \mathbf{1}</code> —
 re-expanded in the same basis. Reading the row <code class="language-math math-inline">b_i</code> against the
 column <code class="language-math math-inline">b_j</code> gives the coefficient of that column operator in the
 product <code class="language-math math-inline">b_i \cdot b_j</code>; every entry is exact in <code class="language-math math-inline">h</code>, and "—" marks a

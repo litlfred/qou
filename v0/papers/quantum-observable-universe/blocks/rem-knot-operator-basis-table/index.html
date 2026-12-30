@@ -49,7 +49,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -93,8 +93,8 @@ whose closure is the Hopf link <code class="language-math math-inline">T(2,2)</c
 whose closure is the <code class="language-math math-inline">T(2,4)</code> torus link.  Both closures have two
 components, as every odd-length word in <code class="language-math math-inline">B_3</code> does.</p>
 <hr>
-<p><strong>Table L.1: NF basis multiplication table (<code class="language-math math-inline">T_{1,0}</code> — identity operator)</strong></p>
-<p>The identity operator <code class="language-math math-inline">\beta(T_{1,0}) = \mathbf{1}</code> gives
+<p><strong>Table L.1: NF basis multiplication table (<code class="language-math math-inline">\unknot</code> — identity operator)</strong></p>
+<p>The identity operator <code class="language-math math-inline">\beta(\unknot) = \mathbf{1}</code> gives
 the raw product <code class="language-math math-inline">b_i \cdot b_j</code>.  Every entry below is <strong>exact
 in <code class="language-math math-inline">h</code></strong>.</p>
 <p>See <a href="../../../../../en/quantum-observable-universe/#tbl:knot-operator-basis-table-table1-data">Table 1</a>.</p>
@@ -104,7 +104,7 @@ in <code class="language-math math-inline">h</code></strong>.</p>
 <p><strong><code class="language-math math-inline">e^-</code> channel universality under <code class="language-math math-inline">T_{2,2}^{(3)}</code></strong>: When the
 electron operator <code class="language-math math-inline">\beta(T_{2,2}^{(3)}) = e^-</code> is inserted, the
 <code class="language-math math-inline">e^-</code> coefficient is always nonzero (36/36 pairs).  In contrast, under the
-identity operator <code class="language-math math-inline">T_{1,0}</code>, only 19/36 pairs produce a nonzero
+identity operator <code class="language-math math-inline">\unknot</code>, only 19/36 pairs produce a nonzero
 <code class="language-math math-inline">e^-</code> coefficient, leaving the channel closed for the remaining
 pairs.</p>
 </li>
@@ -125,7 +125,7 @@ Negative NF coefficients arise only from inverse elements
 <p><code class="language-math math-inline">\beta(T_{2,2}^{(3)}) = \sigma_0\sigma_1\sigma_0 = e^-</code>, whose
 closure in <code class="language-math math-inline">B_3</code> is the Hopf link.</p>
 <p>The product <code class="language-math math-inline">b_i \cdot e^- \cdot b_j</code> is computed by composing
-the <code class="language-math math-inline">T_{1,0}</code> table entries.  Key entries (symbolic in <code class="language-math math-inline">h</code>):</p>
+the <code class="language-math math-inline">\unknot</code> table entries.  Key entries (symbolic in <code class="language-math math-inline">h</code>):</p>
 <p>See <a href="../../../../../en/quantum-observable-universe/#tbl:knot-operator-basis-table-table2-data">Table 2</a>.</p>
 <p><strong>All 36 pairs produce nonzero <code class="language-math math-inline">e^-</code> coefficient under <code class="language-math math-inline">T_{2,2}^{(3)}</code>.</strong></p>
 <p>The electron operator <strong>unconditionally opens the electron

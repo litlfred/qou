@@ -42,7 +42,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -65,7 +65,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:observability-q-independent">en/quantum-observable-universe/#prf:observability-q-independent</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proof:</span> <strong>Section-independence of observability.</strong> Within its scope (a fixed base category, with the section changing only the differential) the proposition holds by definition: the two Hom-spaces are literally the same space. It makes no claim about a category that varies with <code class="language-math math-inline">q</code>. The point is that a section <code class="language-math math-inline">q</code> touches only the differential layer, while observability is a condition on a morphism space of <code class="language-math math-inline">\mathbf{C}</code> that the differential never enters; so the condition cannot see which section is chosen.</p>
-<p>The space <code class="language-math math-inline">\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, \mathrm{Ad}(A))</code>
+<p>The space <code class="language-math math-inline">\mathrm{Hom}_{\mathbf{C}}(\emptystrand, \mathrm{Ad}(A))</code>
 is computed in the category <code class="language-math math-inline">\mathbf{C}</code>.  Over the
 <a href="../../../../../en/quantum-observable-universe/#def:aether-line-bundle">aether line bundle</a> the triple
 <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> is the base datum, held fixed, and a section
@@ -82,10 +82,10 @@ the section <code class="language-math math-inline">q</code>.</p>
 <p>The subscript <code class="language-math math-inline">\mathbf{C}_q</code> in the notation
 <code class="language-math math-inline">\mathrm{Hom}_{\mathbf{C}_q}</code> refers to the category equipped
 with the differential <code class="language-math math-inline">d_q</code>.  But
-<code class="language-math math-inline">\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A))</code> involves no
+<code class="language-math math-inline">\mathrm{Hom}(\emptystrand, \mathrm{Ad}(A))</code> involves no
 differential — it is a morphism space in the underlying
 <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-monoidal-category">monoidal category</a>, which is the same for all <code class="language-math math-inline">q</code>.</p>
-<p>The observability axiom of <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">a QOU</a> is the vanishing <code class="language-math math-inline">\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0</code> and nothing else. The two Hom-spaces in the statement are the same space, so if one vanishes so does the other, for any pair of sections, <code class="language-math math-inline">q = 1</code> included.</p>
+<p>The observability axiom of <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">a QOU</a> is the vanishing <code class="language-math math-inline">\mathrm{Hom}(\emptystrand, \mathrm{Ad}(A)) = 0</code> and nothing else. The two Hom-spaces in the statement are the same space, so if one vanishes so does the other, for any pair of sections, <code class="language-math math-inline">q = 1</code> included.</p>
 <p><strong>Corollary.</strong>  The QOU axioms (no hidden symmetry,
 volume form) are properties of the
 <a href="../../../../../en/quantum-observable-universe/#def:aether-line-bundle">aether line bundle</a> base

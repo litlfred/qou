@@ -57,7 +57,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -87,7 +87,7 @@ addEventListener("DOMContentLoaded", () => {
 </ol>
 <pre><code class="language-math math-display">  \operatorname{tr}\bigl(\beta \cdot c^{\pm 1}_{V,V}\bigr) \;=\; \operatorname{tr}\bigl((\mathrm{id}_X \otimes \kappa^{\pm}_V) \circ \beta\bigr).</code></pre>
 <ol start="4">
-<li><strong>Scalar curl.</strong> If the curl is a closed diagram acting on <code class="language-math math-inline">V</code>, <code class="language-math math-inline">\operatorname{ptr}_V(c) = s \cdot \mathrm{id}_V</code> with <code class="language-math math-inline">s \in \mathrm{End}_{\mathbf{C}}(\mathbf{1})</code>, then <code class="language-math math-inline">\operatorname{tr}(\beta \cdot c) = s \circ \operatorname{tr}(\beta)</code>.</li>
+<li><strong>Scalar curl.</strong> If the curl is a closed diagram acting on <code class="language-math math-inline">V</code>, <code class="language-math math-inline">\operatorname{ptr}_V(c) = s \cdot \mathrm{id}_V</code> with <code class="language-math math-inline">s \in \mathrm{End}_{\mathbf{C}}(\emptystrand)</code>, then <code class="language-math math-inline">\operatorname{tr}(\beta \cdot c) = s \circ \operatorname{tr}(\beta)</code>.</li>
 <li><strong>Stabilisation without a crossing.</strong> <code class="language-math math-inline">\operatorname{tr}(\beta \otimes \mathrm{id}_V) = \operatorname{tr}(\beta)\, d_V</code>.</li>
 </ol>
 <p>So the closure is invariant under the first Markov move and changes under the second by the curl, a Reidemeister-I loop. When the curl is a scalar (item 4), as for the generator of a Temperley–Lieb category, the second move multiplies the closure by that scalar, and dividing by its power along the writhe gives an invariant of unframed links.</p>

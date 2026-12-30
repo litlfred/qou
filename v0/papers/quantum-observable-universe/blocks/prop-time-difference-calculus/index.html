@@ -50,7 +50,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -72,13 +72,13 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-time-difference-calculus</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:time-difference-calculus">en/quantum-observable-universe/#prop:time-difference-calculus</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition I.1.26</span> <strong>The Leibniz rule for the time difference.</strong> Let <code class="language-math math-inline">\mathbf{C}</code> be as in the definition of the <a href="../../../../../en/quantum-observable-universe/#def:time-difference">time difference</a>. Let <code class="language-math math-inline">A</code> be an object with a product <code class="language-math math-inline">\mu \colon A \otimes A \to A</code> and a two-sided unit <code class="language-math math-inline">\eta \colon \mathbf{1} \to A</code>. Associativity is not used.</p>
+<p><span class="fa-block-kind">Proposition I.1.26</span> <strong>The Leibniz rule for the time difference.</strong> Let <code class="language-math math-inline">\mathbf{C}</code> be as in the definition of the <a href="../../../../../en/quantum-observable-universe/#def:time-difference">time difference</a>. Let <code class="language-math math-inline">A</code> be an object with a product <code class="language-math math-inline">\mu \colon A \otimes A \to A</code> and a two-sided unit <code class="language-math math-inline">\eta \colon \emptystrand \to A</code>. Associativity is not used.</p>
 <ol>
 <li>
 <p><em><strong>(Composition.)</strong></em> For <code class="language-math math-inline">P \colon X \to Y</code> and <code class="language-math math-inline">Q \colon Y \to Z</code>, <code class="language-math math-inline">\; d_T(Q \circ P) = Q \circ d_T(P) = d_T(Q) \circ P</code>.</p>
 </li>
 <li>
-<p><em><strong>(The vacuum.)</strong></em> <code class="language-math math-inline">d_T(x) = 0</code> for every morphism <code class="language-math math-inline">x</code> that starts or ends at <code class="language-math math-inline">\mathbf{1}</code>.</p>
+<p><em><strong>(The vacuum.)</strong></em> <code class="language-math math-inline">d_T(x) = 0</code> for every morphism <code class="language-math math-inline">x</code> that starts or ends at <code class="language-math math-inline">\emptystrand</code>.</p>
 </li>
 <li>
 <p><em><strong>(Side by side.)</strong></em> For <code class="language-math math-inline">P \colon X \to X'</code> and <code class="language-math math-inline">Q \colon Y \to Y'</code>,</p>
@@ -94,7 +94,7 @@ addEventListener("DOMContentLoaded", () => {
 <li><em><strong>(One-forms.)</strong></em> Let <code class="language-math math-inline">\mathrm{d}a = a \otimes 1 - 1 \otimes a</code> be the universal difference <code class="language-math math-inline">\mathrm{d} \colon A \to A \otimes A</code>. Then <code class="language-math math-inline">\mu \circ \mathrm{d} = 0</code>, and</li>
 </ol>
 <pre><code class="language-math math-display">  d_T = \mu \circ (T_A \otimes \mathrm{id}_A) \circ \mathrm{d} .</code></pre>
-<p>By item 1, <code class="language-math math-inline">d_T</code> is not a derivation for composition: a process followed by another is differentiated once, at either place. The Leibniz rule belongs to products. By item 2 an element in the sense of a morphism <code class="language-math math-inline">\mathbf{1} \to A</code> has no time difference, so in item 4 the letters <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code> stand for morphisms from arbitrary objects.</p>
+<p>By item 1, <code class="language-math math-inline">d_T</code> is not a derivation for composition: a process followed by another is differentiated once, at either place. The Leibniz rule belongs to products. By item 2 an element in the sense of a morphism <code class="language-math math-inline">\emptystrand \to A</code> has no time difference, so in item 4 the letters <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code> stand for morphisms from arbitrary objects.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 

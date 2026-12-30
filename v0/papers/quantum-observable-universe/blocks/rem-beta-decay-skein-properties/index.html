@@ -56,7 +56,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -116,7 +116,7 @@ A <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-s
 </tr>
 <tr>
 <td align="center"><code class="language-math math-inline">0</code></td>
-<td>Antineutrino <code class="language-math math-inline">K_{0_1}^{\sigma}</code> (mirror unknot)</td>
+<td>Antineutrino <code class="language-math math-inline">T_{1,0}^{\sigma}</code> (mirror unknot)</td>
 <td>Trivial topology</td>
 </tr>
 <tr>
@@ -156,8 +156,8 @@ A <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-s
 <td align="center">positron <code class="language-math math-inline">e^+ = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}</code> with dual weights (<a href="../../../../../en/quantum-observable-universe/#def:antiparticle">antiparticle</a>); the involution sends the electron's word to the positron's, and the dual weights complete <code class="language-math math-inline">C</code></td>
 </tr>
 <tr>
-<td align="center">antineutrino <code class="language-math math-inline">K_{0_1}^{\sigma}</code></td>
-<td align="center">neutrino <code class="language-math math-inline">K_{0_1}</code></td>
+<td align="center">antineutrino <code class="language-math math-inline">T_{1,0}^{\sigma}</code></td>
+<td align="center">neutrino <code class="language-math math-inline">T_{1,0}</code></td>
 </tr>
 <tr>
 <td align="center"><code class="language-math math-inline">\mathcal{S}_{ab}(q)</code></td>
@@ -176,7 +176,7 @@ A <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-s
 <p><strong>The lepton pair from <code class="language-math math-inline">T_{3,5}</code> decomposition</strong></p>
 <p>Gröbner–Shirshov reduction decomposes the <code class="language-math math-inline">T_{3,5}</code> braid <code class="language-math math-inline">(\sigma_1 \sigma_2)^5</code> into the lepton pair and a reduction residue. In the generators <code class="language-math math-inline">\sigma_0, \sigma_1</code> the vertex is <code class="language-math math-inline">(\sigma_0\sigma_1)^5</code>, and the electron word <code class="language-math math-inline">e^- = \sigma_0\sigma_1\sigma_0</code> (<a href="../../../../../en/quantum-observable-universe/#def:electron-knot">electron</a>) is a braid factor of it:</p>
 <pre><code class="language-math math-display">  (\sigma_0\sigma_1)^5 = e^- \cdot \bigl(e^- \cdot (\sigma_0\sigma_1)^2\bigr)</code></pre>
-<p>The proof is the braid relation once: <code class="language-math math-inline">e^- \cdot e^- = \sigma_0\sigma_1\sigma_0 \cdot \sigma_1\sigma_0\sigma_1 = (\sigma_0\sigma_1)^3</code>, the full twist. So the electron accounts for <code class="language-math math-inline">3</code> of the <code class="language-math math-inline">10</code> crossings as an identity of braids, not only as a count. The antineutrino unknot <code class="language-math math-inline">K_{0_1}</code> accounts for <code class="language-math math-inline">0</code>. The remaining <code class="language-math math-inline">7</code> crossings, <code class="language-math math-inline">e^- \cdot (\sigma_0\sigma_1)^2</code>, are the weak vertex residue. They are absorbed into R2 moves during re-reduction. The mirror vertex factors the same way through the positron: <code class="language-math math-inline">(\sigma_0^{-1}\sigma_1^{-1})^5 = e^+ \cdot \bigl(e^+ \cdot (\sigma_0^{-1}\sigma_1^{-1})^2\bigr)</code>.</p>
+<p>The proof is the braid relation once: <code class="language-math math-inline">e^- \cdot e^- = \sigma_0\sigma_1\sigma_0 \cdot \sigma_1\sigma_0\sigma_1 = (\sigma_0\sigma_1)^3</code>, the full twist. So the electron accounts for <code class="language-math math-inline">3</code> of the <code class="language-math math-inline">10</code> crossings as an identity of braids, not only as a count. The antineutrino unknot <code class="language-math math-inline">T_{1,0}</code> accounts for <code class="language-math math-inline">0</code>. The remaining <code class="language-math math-inline">7</code> crossings, <code class="language-math math-inline">e^- \cdot (\sigma_0\sigma_1)^2</code>, are the weak vertex residue. They are absorbed into R2 moves during re-reduction. The mirror vertex factors the same way through the positron: <code class="language-math math-inline">(\sigma_0^{-1}\sigma_1^{-1})^5 = e^+ \cdot \bigl(e^+ \cdot (\sigma_0^{-1}\sigma_1^{-1})^2\bigr)</code>.</p>
 <pre><code class="language-math math-display">  L_0^{-} =  e^- \sqcup T_{1,0}^{\sigma}
   \qquad (\beta^- \text{ decay: } e^- + \nu_e^{\sigma})</code></pre>
 <pre><code class="language-math math-display">  L_0^{+} =  e^+ \sqcup T_{1,0}

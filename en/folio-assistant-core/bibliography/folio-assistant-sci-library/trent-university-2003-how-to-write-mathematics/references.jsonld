@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/folio-assistant-sci/v0/references/trent-university-2003-how-to-write-mathematics",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "How to write mathematics",
+      "dcterms:creator": [
+        "Effective mathematical communication is an important skill, yet is rarely taught. Effective"
+      ],
+      "dcterms:issued": "D:20030307",
+      "dcterms:source": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/trent-university-2003-how-to-write-mathematics/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/folio-assistant-sci/v0/folio-assistant-sci/library/trent-university-2003-how-to-write-mathematics"
+    }
+  ]
+}

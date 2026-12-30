@@ -201,6 +201,90 @@
   &quot;path&quot;: &quot;folio/quantum-observable-universe/brings-surface/torus-knot-generators&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:54:12.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2d27509d46140959fa502e6297efcd396d4c2290&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5015d6f4706c&quot;,
+        &quot;ts&quot;: &quot;befda4d6e2a6&quot;,
+        &quot;lean&quot;: &quot;991c006af635&quot;,
+        &quot;lean_statement&quot;: &quot;b478e4142b09&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-15T22:00:11.322Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;[sidecar review 2026-11-15, issue #8030] Lean genuinely proves that every coprime (m,n), 2 ≤ m &lt; n, with ⌊(m−1)(n−1)/2⌋ ≤ 4 lies in {(2,3),(2,5),(2,7),(2,9),(3,4),(3,5)}. I checked the count by hand: six pairs, so the arithmetic is right. Not encoded: \&quot;exactly six\&quot; (only containment), | 𝒢&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;90922e701406&quot;,
+        &quot;ts&quot;: &quot;516dba3c1e60&quot;,
+        &quot;lean&quot;: &quot;9f5d405c57c8&quot;,
+        &quot;lean_statement&quot;: &quot;d03f5ae8df41&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:bring-math-reviewer-2026-12-08&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:18:27.741Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7a0030159be64765ec8812b681d477fd579e76f5&quot;,
+      &quot;evidence&quot;: &quot;QOU.Torsion.torus_knot_generators proves finiteness of torusKnotPairs g for every g, the g=4 set equals the six pairs, and with the unknot card 7; bounds by parity lemma + omega, enumeration by decide. Embedding criterion imposed as definition, disclosed in proof.&quot;,
+      &quot;notes&quot;: &quot;Independent reviewer (did not author these changes); thread &#39;Drain Bring&#39;s surface proofs&#39;, bean qou-lfe3, branch claude/bring-surface-math-2026-12-08.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;75ce6045ca88&quot;,
+        &quot;ts&quot;: &quot;516dba3c1e60&quot;,
+        &quot;lean&quot;: &quot;9f5d405c57c8&quot;,
+        &quot;lean_statement&quot;: &quot;d03f5ae8df41&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:illustrations-thread-2026-12-22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T11:39:37.019Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;898bd5ac9fd40d29e99cf54f6809f3807148244d&quot;,
+      &quot;notes&quot;: &quot;Statement now says the generators are the torus knots with Seifert genus at most g = 4 (T_{m,n} is a generator only if (m-1)(n-1)/2 &lt;= 4), seven with the unknot. Lean torus_knot_generators: torusKnotPairs g finite, torusKnotPairs 4 = bringsTorusKnotFinset, fullTorusGeneratorFinset 4 has card 7. Same content; the removed &#39;cannot embed&#39; wording was never formalised. Owner card 2026-12-22 11:25Z (audit fixes, passes 16-20).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;bda60bd645cb&quot;,
+        &quot;ts&quot;: &quot;cb78f254c454&quot;,
+        &quot;lean&quot;: &quot;9f5d405c57c8&quot;,
+        &quot;lean_statement&quot;: &quot;d03f5ae8df41&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:notation-carry-over-2026-12-29&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;c51413679f9afa0388b32acc0a5c4ff71c7d689a&quot;,
+      &quot;evidence&quot;: &quot;Carried over, not a fresh review. The pass of agent:illustrations-thread-2026-12-22 at 2026-12-22T11:39:37.019Z (md 75ce6045ca88) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29.&quot;
+    }
+  ],
   &quot;voice-branch-jargon&quot;: [
     {
       &quot;result&quot;: &quot;pass&quot;,
@@ -465,74 +549,6 @@
       &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:55.002985Z&quot;,
       &quot;reviewed_sha&quot;: &quot;fcfffff2d6161119deebf0b79b76012244c907be&quot;,
       &quot;notes&quot;: &quot;Narrative proof (&#39;Genus bound from χ=-6&#39;) is Seifert-genus arithmetic and crossing-change inequalities; Lean proof uses nlinarith/interval_cases/omega over ℕ — no IVT/continuity/Real machinery. Method matches the algebraic/combinatorial statement.&quot;
-    }
-  ],
-  &quot;proof-narrative-lean-equiv&quot;: [
-    {
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)&quot;,
-      &quot;reviewed_at&quot;: &quot;2026-07-08T00:54:12.000Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;2d27509d46140959fa502e6297efcd396d4c2290&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
-        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
-        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
-        &quot;agent_date&quot;: &quot;2026-07-08&quot;
-      }
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;5015d6f4706c&quot;,
-        &quot;ts&quot;: &quot;befda4d6e2a6&quot;,
-        &quot;lean&quot;: &quot;991c006af635&quot;,
-        &quot;lean_statement&quot;: &quot;b478e4142b09&quot;
-      },
-      &quot;result&quot;: &quot;warn&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-15&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-11-15T22:00:11.322Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
-      &quot;severity&quot;: &quot;minor&quot;,
-      &quot;evidence&quot;: &quot;[sidecar review 2026-11-15, issue #8030] Lean genuinely proves that every coprime (m,n), 2 ≤ m &lt; n, with ⌊(m−1)(n−1)/2⌋ ≤ 4 lies in {(2,3),(2,5),(2,7),(2,9),(3,4),(3,5)}. I checked the count by hand: six pairs, so the arithmetic is right. Not encoded: \&quot;exactly six\&quot; (only containment), | 𝒢&quot;
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;90922e701406&quot;,
-        &quot;ts&quot;: &quot;516dba3c1e60&quot;,
-        &quot;lean&quot;: &quot;9f5d405c57c8&quot;,
-        &quot;lean_statement&quot;: &quot;d03f5ae8df41&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:bring-math-reviewer-2026-12-08&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-08T00:18:27.741Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;7a0030159be64765ec8812b681d477fd579e76f5&quot;,
-      &quot;evidence&quot;: &quot;QOU.Torsion.torus_knot_generators proves finiteness of torusKnotPairs g for every g, the g=4 set equals the six pairs, and with the unknot card 7; bounds by parity lemma + omega, enumeration by decide. Embedding criterion imposed as definition, disclosed in proof.&quot;,
-      &quot;notes&quot;: &quot;Independent reviewer (did not author these changes); thread &#39;Drain Bring&#39;s surface proofs&#39;, bean qou-lfe3, branch claude/bring-surface-math-2026-12-08.&quot;
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;75ce6045ca88&quot;,
-        &quot;ts&quot;: &quot;516dba3c1e60&quot;,
-        &quot;lean&quot;: &quot;9f5d405c57c8&quot;,
-        &quot;lean_statement&quot;: &quot;d03f5ae8df41&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:illustrations-thread-2026-12-22&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-22T11:39:37.019Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;898bd5ac9fd40d29e99cf54f6809f3807148244d&quot;,
-      &quot;notes&quot;: &quot;Statement now says the generators are the torus knots with Seifert genus at most g = 4 (T_{m,n} is a generator only if (m-1)(n-1)/2 &lt;= 4), seven with the unknot. Lean torus_knot_generators: torusKnotPairs g finite, torusKnotPairs 4 = bringsTorusKnotFinset, fullTorusGeneratorFinset 4 has card 7. Same content; the removed &#39;cannot embed&#39; wording was never formalised. Owner card 2026-12-22 11:25Z (audit fixes, passes 16-20).&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

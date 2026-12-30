@@ -56,7 +56,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -78,8 +78,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-neutrino-knot</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:neutrino-knot">en/quantum-observable-universe/#def:neutrino-knot</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition II.1.33</span> <strong>Neutrino.</strong> The <strong><dfn class="defterm" id="term-neutrino-knot">neutrino</dfn></strong> corresponds to the unknot <code class="language-math math-inline">K_{0_1}</code>.</p>
-<pre><code class="language-math math-display">  \nu =  K_{0_1} \qquad \text{(unknot, circle ○)}</code></pre>
+<p><span class="fa-block-kind">Definition II.1.33</span> <strong>Neutrino.</strong> The <strong><dfn class="defterm" id="term-neutrino-knot">neutrino</dfn></strong> corresponds to the unknot <code class="language-math math-inline">\unknot</code>, called <code class="language-math math-inline">0_1</code> in the knot tables.</p>
+<pre><code class="language-math math-display">  \nu =  \unknot \qquad \text{(unknot)}</code></pre>
 <p>The unknot has Seifert genus <code class="language-math math-inline">0</code>, crossing number <code class="language-math math-inline">0</code>, and a trivial Skein polynomial <code class="language-math math-inline">J_\nu(q) = 1</code>. Its <a href="../../../../../en/quantum-observable-universe/#def:vacuum-volume-scale">vacuum volume scale</a> is <code class="language-math math-inline">0</code>, and it carries no tree-level ring mass either (below).</p>
 <p>The neutrino is drawn as a simple circle.</p>
 <p>The neutrino is counted as one strand: its coarse strand count is <code class="language-math math-inline">n_0 = 1</code> (<a href="../../../../../en/quantum-observable-universe/#def:confined-particle">confined particle</a>). The strand carries one full twist, so its closure is the unknot with framing <code class="language-math math-inline">+1</code>. The antineutrino is the dual strand with one full twist; its mirror picture has framing <code class="language-math math-inline">-1</code>, and there framing, not knot type, distinguishes the two. The closure of <code class="language-math math-inline">\sigma_0 \in B_2</code> is another diagram of the same framed unknot, with a curl in place of the twist: there the writhe is <code class="language-math math-inline">\mathrm{Wr} = +1</code> and the twist <code class="language-math math-inline">\mathrm{Tw} = 0</code>, while on one strand <code class="language-math math-inline">\mathrm{Wr} = 0</code> and <code class="language-math math-inline">\mathrm{Tw} = +1</code>. Only the framing <code class="language-math math-inline">\mathrm{Lk} = \mathrm{Tw} + \mathrm{Wr}</code> is an invariant, so the geometric twist does not carry the charge.</p>

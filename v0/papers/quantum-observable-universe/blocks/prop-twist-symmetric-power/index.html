@@ -52,7 +52,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -81,7 +81,7 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">T_Z = c^{\,a}\, u^{\,a(a-1)}\; \mathrm{id}_Z .</code></pre>
 <ol start="2">
 <li>
-<p><em><strong>(The value of <code class="language-math math-inline">c</code>.)</strong></em> <em>If <code class="language-math math-inline">\eta \colon \mathbf{1} \to V \otimes V</code> satisfies <code class="language-math math-inline">\beta_{V,V} \circ \eta = v\, \eta</code>, then <code class="language-math math-inline">c^2 v^2\, \eta = \eta</code>. In particular let <code class="language-math math-inline">u</code> be a unit, and let the braiding have the Kauffman form <code class="language-math math-inline">\beta_{V,V} = u\, \mathrm{id} + u^{-1}\, \eta \circ \epsilon</code> with <code class="language-math math-inline">\epsilon \circ \eta = -(u^2 + u^{-2})</code>. Then <code class="language-math math-inline">v = -u^{-3}</code> and <code class="language-math math-inline">c^2\, \eta = u^6\, \eta</code>.</em></p>
+<p><em><strong>(The value of <code class="language-math math-inline">c</code>.)</strong></em> <em>If <code class="language-math math-inline">\eta \colon \emptystrand \to V \otimes V</code> satisfies <code class="language-math math-inline">\beta_{V,V} \circ \eta = v\, \eta</code>, then <code class="language-math math-inline">c^2 v^2\, \eta = \eta</code>. In particular let <code class="language-math math-inline">u</code> be a unit, and let the braiding have the Kauffman form <code class="language-math math-inline">\beta_{V,V} = u\, \mathrm{id} + u^{-1}\, \eta \circ \epsilon</code> with <code class="language-math math-inline">\epsilon \circ \eta = -(u^2 + u^{-2})</code>. Then <code class="language-math math-inline">v = -u^{-3}</code> and <code class="language-math math-inline">c^2\, \eta = u^6\, \eta</code>.</em></p>
 </li>
 <li>
 <p><em><strong>(The case of <code class="language-math math-inline">\mathfrak{sl}_2</code>.)</strong></em> <em>If <code class="language-math math-inline">c = u^3</code>, then <code class="language-math math-inline">T_Z = u^{a(a+2)}\, \mathrm{id}_Z</code>.</em></p>

@@ -49,7 +49,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -73,9 +73,9 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><strong>Physics notation and bra–ket slot operators.</strong></p>
 <p>Across this monograph, <strong>standard mathematical notation is the default</strong>, and Volume I uses it throughout: module elements are written <code class="language-math math-inline">v_T \in S_\lambda</code>, algebra elements <code class="language-math math-inline">x \in A</code>, bilinear <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-frobenius-pairing">Frobenius forms</a> in comma notation <code class="language-math math-inline">\langle x, \Phi y \rangle_F</code>, morphisms explicitly as <code class="language-math math-inline">f \colon X \to Y</code> in <code class="language-math math-inline">\mathbf{C}</code>, scalar multiples of the identity as <code class="language-math math-inline">c \cdot \mathrm{id}_X</code>, jet truncation orders as ideal membership <code class="language-math math-inline">\in (h_{\mathrm{A}})^k \triangleleft R</code>, and involutions or duals with distinct symbols (<code class="language-math math-inline">\bar{x}</code>, <code class="language-math math-inline">f^\dagger</code>, <code class="language-math math-inline">f^\vee</code>).</p>
-<p>In explicitly physical state-and-register contexts (multi-particle spin--isospin configurations, two-state site fibres in lattice or quantum-circuit registers, and direct comparisons with standard quantum-mechanical amplitudes), <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-bra-ket">categorical bra–ket notation</a> <span class="cite" data-keys="dirac1939 abramsky-coecke2004 selinger2007 coecke2017">[<a href="../../../../../en/folio-assistant-core/bibliography/references/dirac1939/">Dirac 1939</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/abramsky-coecke2004/">Abramsky and Coecke 2004</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/selinger2007/">Selinger 2007</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/coecke2017/">Coecke and Kissinger 2017</a>]</span> and standard physics operator shorthands are admitted as <strong>formally grounded exceptions</strong>. Every such expression denotes a morphism in the ambient monoidal category <code class="language-math math-inline">(\mathbf{C}, \otimes, \mathbf{1})</code> with scalar ring <code class="language-math math-inline">R := \operatorname{End}_{\mathbf{C}}(\mathbf{1})</code> (or its <code class="language-math math-inline">R</code>-module image under the fibre functor <code class="language-math math-inline">\tau</code>), requiring neither complex numbers nor a Hilbert space, provided the carrier object <code class="language-math math-inline">X \in \mathrm{Ob}(\mathbf{C})</code> and the costate convention (<code class="language-math math-inline">R</code>-bilinear Frobenius currying versus <code class="language-math math-inline">\bar{q}</code>-semilinear dagger) are specified by context.</p>
+<p>In explicitly physical state-and-register contexts (multi-particle spin--isospin configurations, two-state site fibres in lattice or quantum-circuit registers, and direct comparisons with standard quantum-mechanical amplitudes), <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-bra-ket">categorical bra–ket notation</a> <span class="cite" data-keys="dirac1939 abramsky-coecke2004 selinger2007 coecke2017">[<a href="../../../../../en/folio-assistant-core/bibliography/references/dirac1939/">Dirac 1939</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/abramsky-coecke2004/">Abramsky and Coecke 2004</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/selinger2007/">Selinger 2007</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/coecke2017/">Coecke and Kissinger 2017</a>]</span> and standard physics operator shorthands are admitted as <strong>formally grounded exceptions</strong>. Every such expression denotes a morphism in the ambient monoidal category <code class="language-math math-inline">(\mathbf{C}, \otimes, \emptystrand)</code> with scalar ring <code class="language-math math-inline">R := \operatorname{End}_{\mathbf{C}}(\emptystrand)</code> (or its <code class="language-math math-inline">R</code>-module image under the fibre functor <code class="language-math math-inline">\tau</code>), requiring neither complex numbers nor a Hilbert space, provided the carrier object <code class="language-math math-inline">X \in \mathrm{Ob}(\mathbf{C})</code> and the costate convention (<code class="language-math math-inline">R</code>-bilinear Frobenius currying versus <code class="language-math math-inline">\bar{q}</code>-semilinear dagger) are specified by context.</p>
 <p><strong>Bra--ket slot operators</strong></p>
-<p>Fix the ambient monoidal category <code class="language-math math-inline">(\mathbf{C}, \otimes, \mathbf{1})</code> and its scalars <code class="language-math math-inline">R := \operatorname{End}_{\mathbf{C}}(\mathbf{1})</code>. Every symbol in a bracket is a morphism of <code class="language-math math-inline">\mathbf{C}</code>, and its domain and codomain say where it lives:</p>
+<p>Fix the ambient monoidal category <code class="language-math math-inline">(\mathbf{C}, \otimes, \emptystrand)</code> and its scalars <code class="language-math math-inline">R := \operatorname{End}_{\mathbf{C}}(\emptystrand)</code>. Every symbol in a bracket is a morphism of <code class="language-math math-inline">\mathbf{C}</code>, and its domain and codomain say where it lives:</p>
 <table>
 <thead>
 <tr>
@@ -88,22 +88,22 @@ addEventListener("DOMContentLoaded", () => {
 <tr>
 <td><code class="language-math math-inline">\lvert\psi\rangle</code></td>
 <td>ket on <code class="language-math math-inline">X</code> (a <em>state</em> of <code class="language-math math-inline">X</code> in the sense of <a href="../../../../../en/quantum-observable-universe/#def:categorical-bra-ket">categorical bra--ket notation</a>: a generalized element)</td>
-<td><code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X)</code></td>
+<td><code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(\emptystrand, X)</code></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">\lvert\chi\rangle</code></td>
 <td>ket on <code class="language-math math-inline">Y</code></td>
-<td><code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, Y)</code></td>
+<td><code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(\emptystrand, Y)</code></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">\langle\phi\rvert</code></td>
 <td>bra (effect, costate) on <code class="language-math math-inline">X</code></td>
-<td><code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(X, \mathbf{1})</code></td>
+<td><code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(X, \emptystrand)</code></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">\langle\eta\rvert</code></td>
 <td>bra on <code class="language-math math-inline">Y</code></td>
-<td><code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(Y, \mathbf{1})</code></td>
+<td><code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(Y, \emptystrand)</code></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">f</code></td>
@@ -113,12 +113,12 @@ addEventListener("DOMContentLoaded", () => {
 <tr>
 <td><code class="language-math math-inline">\langle\phi \mid \psi\rangle</code>, <code class="language-math math-inline">s</code></td>
 <td>scalar</td>
-<td><code class="language-math math-inline">R = \operatorname{End}_{\mathbf{C}}(\mathbf{1})</code></td>
+<td><code class="language-math math-inline">R = \operatorname{End}_{\mathbf{C}}(\emptystrand)</code></td>
 </tr>
 </tbody>
 </table>
 <p>The bracket is composition through the shared object: the bra is the left factor, the ket is the right factor, and the bar marks the object <code class="language-math math-inline">X</code> at which they meet,</p>
-<pre><code class="language-math math-display">\langle\phi \mid \psi\rangle := \langle\phi\rvert \circ \lvert\psi\rangle \colon \mathbf{1} \to X \to \mathbf{1}, \qquad \langle\eta \mid f \mid \psi\rangle := \langle\eta\rvert \circ f \circ \lvert\psi\rangle \in R .</code></pre>
+<pre><code class="language-math math-display">\langle\phi \mid \psi\rangle := \langle\phi\rvert \circ \lvert\psi\rangle \colon \emptystrand \to X \to \emptystrand, \qquad \langle\eta \mid f \mid \psi\rangle := \langle\eta\rvert \circ f \circ \lvert\psi\rangle \in R .</code></pre>
 <p>A bracket therefore reads right to left, like <code class="language-math math-inline">\circ</code>. An empty slot <code>−</code> replaces one factor; the result is the map on that Hom-set given by composing with the factors that remain. These maps act on Hom-sets of <code class="language-math math-inline">\mathbf{C}</code> and are not themselves morphisms of <code class="language-math math-inline">\mathbf{C}</code>, except in the last row. When <code class="language-math math-inline">\mathbf{C}</code> is <code class="language-math math-inline">R</code>-linear, composition is <code class="language-math math-inline">R</code>-bilinear, so each map below except the dagger row is <code class="language-math math-inline">R</code>-linear.</p>
 <table>
 <thead>
@@ -131,17 +131,17 @@ addEventListener("DOMContentLoaded", () => {
 <tbody>
 <tr>
 <td><code class="language-math math-inline">\langle\phi \mid - \rangle</code></td>
-<td><code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X) \to R</code></td>
-<td><code class="language-math math-inline">\lvert\xi\rangle \mapsto \langle\phi\rvert \circ \lvert\xi\rangle</code>, post-composition <code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, \langle\phi\rvert)</code></td>
+<td><code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(\emptystrand, X) \to R</code></td>
+<td><code class="language-math math-inline">\lvert\xi\rangle \mapsto \langle\phi\rvert \circ \lvert\xi\rangle</code>, post-composition <code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(\emptystrand, \langle\phi\rvert)</code></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">\langle - \mid \psi \rangle</code></td>
-<td><code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(X, \mathbf{1}) \to R</code></td>
-<td><code class="language-math math-inline">\langle\zeta\rvert \mapsto \langle\zeta\rvert \circ \lvert\psi\rangle</code>, pre-composition <code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(\lvert\psi\rangle, \mathbf{1})</code></td>
+<td><code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(X, \emptystrand) \to R</code></td>
+<td><code class="language-math math-inline">\langle\zeta\rvert \mapsto \langle\zeta\rvert \circ \lvert\psi\rangle</code>, pre-composition <code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(\lvert\psi\rangle, \emptystrand)</code></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">\lvert\chi\rangle\langle\phi \mid - \rangle</code></td>
-<td><code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X) \to \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, Y)</code></td>
+<td><code class="language-math math-inline">\operatorname{Hom}_{\mathbf{C}}(\emptystrand, X) \to \operatorname{Hom}_{\mathbf{C}}(\emptystrand, Y)</code></td>
 <td><code class="language-math math-inline">\lvert\xi\rangle \mapsto (\lvert\chi\rangle \circ \langle\phi\rvert) \circ \lvert\xi\rangle = \lvert\chi\rangle \circ \langle\phi \mid \xi\rangle</code></td>
 </tr>
 <tr>
@@ -156,8 +156,8 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 </tbody>
 </table>
-<p><strong>Kets in the left slot need a dagger.</strong> The left slot of <code class="language-math math-inline">\langle - \mid \psi\rangle</code> accepts a bra. A ket <code class="language-math math-inline">\lvert\xi\rangle</code> can be placed there only through a costate convention: either an identity-on-objects contravariant involution <code class="language-math math-inline">(-)^{\dagger}</code> on <code class="language-math math-inline">\mathbf{C}</code>, giving <code class="language-math math-inline">\langle - \mid \psi\rangle_{\mathrm{ket}} := \langle - \mid \psi\rangle \circ (-)^{\dagger} \colon \lvert\xi\rangle \mapsto (\lvert\xi\rangle)^{\dagger} \circ \lvert\psi\rangle</code>, or currying along a pairing <code class="language-math math-inline">p \colon X \otimes Y \to \mathbf{1}</code> as in <a href="../../../../../en/quantum-observable-universe/#def:categorical-bra-ket">categorical bra--ket notation</a>. The pairing route is <code class="language-math math-inline">R</code>-linear in both slots. The dagger route is conjugate-linear in the left slot exactly when the dagger is: if <code class="language-math math-inline">(s \cdot g)^{\dagger} = \bar{s} \cdot g^{\dagger}</code> for an involution <code class="language-math math-inline">s \mapsto \bar{s}</code> of <code class="language-math math-inline">R</code>, then <code class="language-math math-inline">\langle s \cdot \xi \mid \psi\rangle = \bar{s}\,\langle\xi \mid \psi\rangle</code>. For the bar involution <code class="language-math math-inline">\bar{q} = q^{-1}</code> this is the <code class="language-math math-inline">\bar{q}</code>-semilinearity of physics inner products; it is an assumption on the dagger, not a consequence of the notation.</p>
-<p><strong>States.</strong> "State" here means a ket, a morphism <code class="language-math math-inline">\mathbf{1} \to X</code>. No normalization <code class="language-math math-inline">\langle\psi \mid \psi\rangle = 1_R</code> and no positivity is part of the definition: <code class="language-math math-inline">R</code> carries no order, and the Frobenius forms of this monograph have nontrivial radicals, so <code class="language-math math-inline">\langle x \mid x\rangle_p</code> can vanish for <code class="language-math math-inline">\lvert x\rangle \neq 0</code>. With <code class="language-math math-inline">X = Y</code> and a dagger, <code class="language-math math-inline">\omega_\psi(g) := (\lvert\psi\rangle)^{\dagger} \circ g \circ \lvert\psi\rangle</code> is an <code class="language-math math-inline">R</code>-linear functional on <code class="language-math math-inline">\operatorname{End}_{\mathbf{C}}(X)</code> with <code class="language-math math-inline">\omega_\psi(\mathrm{id}_X) = \langle\psi \mid \psi\rangle</code>; it is unital when <code class="language-math math-inline">\psi</code> is normalized, and no positivity is asserted.</p>
+<p><strong>Kets in the left slot need a dagger.</strong> The left slot of <code class="language-math math-inline">\langle - \mid \psi\rangle</code> accepts a bra. A ket <code class="language-math math-inline">\lvert\xi\rangle</code> can be placed there only through a costate convention: either an identity-on-objects contravariant involution <code class="language-math math-inline">(-)^{\dagger}</code> on <code class="language-math math-inline">\mathbf{C}</code>, giving <code class="language-math math-inline">\langle - \mid \psi\rangle_{\mathrm{ket}} := \langle - \mid \psi\rangle \circ (-)^{\dagger} \colon \lvert\xi\rangle \mapsto (\lvert\xi\rangle)^{\dagger} \circ \lvert\psi\rangle</code>, or currying along a pairing <code class="language-math math-inline">p \colon X \otimes Y \to \emptystrand</code> as in <a href="../../../../../en/quantum-observable-universe/#def:categorical-bra-ket">categorical bra--ket notation</a>. The pairing route is <code class="language-math math-inline">R</code>-linear in both slots. The dagger route is conjugate-linear in the left slot exactly when the dagger is: if <code class="language-math math-inline">(s \cdot g)^{\dagger} = \bar{s} \cdot g^{\dagger}</code> for an involution <code class="language-math math-inline">s \mapsto \bar{s}</code> of <code class="language-math math-inline">R</code>, then <code class="language-math math-inline">\langle s \cdot \xi \mid \psi\rangle = \bar{s}\,\langle\xi \mid \psi\rangle</code>. For the bar involution <code class="language-math math-inline">\bar{q} = q^{-1}</code> this is the <code class="language-math math-inline">\bar{q}</code>-semilinearity of physics inner products; it is an assumption on the dagger, not a consequence of the notation.</p>
+<p><strong>States.</strong> "State" here means a ket, a morphism <code class="language-math math-inline">\emptystrand \to X</code>. No normalization <code class="language-math math-inline">\langle\psi \mid \psi\rangle = 1_R</code> and no positivity is part of the definition: <code class="language-math math-inline">R</code> carries no order, and the Frobenius forms of this monograph have nontrivial radicals, so <code class="language-math math-inline">\langle x \mid x\rangle_p</code> can vanish for <code class="language-math math-inline">\lvert x\rangle \neq 0</code>. With <code class="language-math math-inline">X = Y</code> and a dagger, <code class="language-math math-inline">\omega_\psi(g) := (\lvert\psi\rangle)^{\dagger} \circ g \circ \lvert\psi\rangle</code> is an <code class="language-math math-inline">R</code>-linear functional on <code class="language-math math-inline">\operatorname{End}_{\mathbf{C}}(X)</code> with <code class="language-math math-inline">\omega_\psi(\mathrm{id}_X) = \langle\psi \mid \psi\rangle</code>; it is unital when <code class="language-math math-inline">\psi</code> is normalized, and no positivity is asserted.</p>
 <p><strong>Translation of standard physics shorthands into pre-Archimedean mathematics</strong></p>
 <table>
 <thead>
@@ -185,7 +185,7 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 <tr>
 <td>Operator plus scalar <code class="language-math math-inline">f + c</code></td>
-<td><code class="language-math math-inline">f + c \cdot \mathrm{id}_X \in \operatorname{End}_{\mathbf{C}}(X)</code> via unit ring map <code class="language-math math-inline">R = \operatorname{End}_{\mathbf{C}}(\mathbf{1}) \to \operatorname{End}_{\mathbf{C}}(X)</code></td>
+<td><code class="language-math math-inline">f + c \cdot \mathrm{id}_X \in \operatorname{End}_{\mathbf{C}}(X)</code> via unit ring map <code class="language-math math-inline">R = \operatorname{End}_{\mathbf{C}}(\emptystrand) \to \operatorname{End}_{\mathbf{C}}(X)</code></td>
 <td>Used in <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hecke-algebra">Hecke</a> relations such as <code class="language-math math-inline">\sigma_i^2 = h_{\mathrm{A}}\sigma_i + \mathbf{1}</code> where <code class="language-math math-inline">1</code> denotes <code class="language-math math-inline">\mathrm{id}_X</code></td>
 </tr>
 <tr>

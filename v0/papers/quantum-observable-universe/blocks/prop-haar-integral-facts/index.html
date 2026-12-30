@@ -50,7 +50,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -73,11 +73,11 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:haar-integral-facts">en/quantum-observable-universe/#prop:haar-integral-facts</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proposition I.1.41</span> <strong>One-sided invariance of an integral is enough.</strong> For an integral whose value on the unit is invertible, only one half of the invariance has to be checked. The other half, and the invariance under the antipode, follow.</p>
-<p>Let <code class="language-math math-inline">A</code> be a Hopf object in a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braided-monoidal-category">braided monoidal category</a> <code class="language-math math-inline">\mathbf{C}</code>, with coproduct <code class="language-math math-inline">\Delta</code>, unit <code class="language-math math-inline">\eta</code> and antipode <code class="language-math math-inline">S</code>. Let <code class="language-math math-inline">\int \colon A \to \varnothing</code> satisfy <code class="language-math math-inline">(\mathrm{id}_A \otimes \int) \circ \Delta = \eta \circ \int</code>, with <code class="language-math math-inline">\int \circ\, \eta</code> invertible. Then:</p>
+<p>Let <code class="language-math math-inline">A</code> be a Hopf object in a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braided-monoidal-category">braided monoidal category</a> <code class="language-math math-inline">\mathbf{C}</code>, with coproduct <code class="language-math math-inline">\Delta</code>, unit <code class="language-math math-inline">\eta</code> and antipode <code class="language-math math-inline">S</code>. Let <code class="language-math math-inline">\int \colon A \to \emptystrand</code> satisfy <code class="language-math math-inline">(\mathrm{id}_A \otimes \int) \circ \Delta = \eta \circ \int</code>, with <code class="language-math math-inline">\int \circ\, \eta</code> invertible. Then:</p>
 <ol>
 <li><code class="language-math math-inline">\int \circ\, S = \int</code>;</li>
 <li><code class="language-math math-inline">(\int \otimes\, \mathrm{id}_A) \circ \Delta = \eta \circ \int</code>;</li>
-<li>if <code class="language-math math-inline">J \colon A \to \varnothing</code> also satisfies <code class="language-math math-inline">(\mathrm{id}_A \otimes J) \circ \Delta = \eta \circ J</code>, and <code class="language-math math-inline">J \circ \eta = \int \circ\, \eta</code>, then <code class="language-math math-inline">J = \int</code>.</li>
+<li>if <code class="language-math math-inline">J \colon A \to \emptystrand</code> also satisfies <code class="language-math math-inline">(\mathrm{id}_A \otimes J) \circ \Delta = \eta \circ J</code>, and <code class="language-math math-inline">J \circ \eta = \int \circ\, \eta</code>, then <code class="language-math math-inline">J = \int</code>.</li>
 </ol>
 <p>So such an <code class="language-math math-inline">\int</code> is an <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">invariant integral</a>, and it is fixed by its value on the unit. The antipode is not assumed invertible.</p>
 </div>

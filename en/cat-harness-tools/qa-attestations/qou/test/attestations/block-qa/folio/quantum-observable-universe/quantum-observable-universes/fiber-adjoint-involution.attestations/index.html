@@ -490,6 +490,22 @@
       },
       &quot;result&quot;: &quot;pass&quot;,
       &quot;evidence&quot;: &quot;STATEMENT: agrees with QOU.FiberAdjointInvolution.fiber_adjoint_involution. (1) K commutative, A finitely generated and projective, and the pairing map onto the dual (every linear form is represented); the conclusion is Function.Bijective of a K-linear map. For a field the text says that this hypothesis &#39;says&#39; non-degeneracy: pairing_surjective proves non-degenerate implies onto, and the converse is the injectivity in item 1. (2) Both Set.BijOn statements and Set.InvOn agree, with 2 t = 1. (3) maxTrivSubmodule = bot iff (2c = 0 implies c = 0), which is &#39;2 is not a zero divisor&#39;, with 0 counted as a zero divisor in a nonzero ring.\nPROOF, checked by hand. (1) phi s = id gives s^v phi^v = id on the double dual, so s^v is onto; s^v phi is an onto endomorphism of the finitely generated module A, hence injective. This is the argument of MathlibExt.bijective_of_surjective_dual. The counterexample in the author note (n -&gt; 2n on Z) is right. (2) (2 rho - 1)^2 = 1, (X + 1)^2 = 2(X + 1), the two traces, and the scaling by t. (3) The brackets with E_01 and E_10 leave c times the identity, which is traceless exactly when 2c = 0.\nNOT FORMALISED, and the author note says so: the identification of the fibre with A and the composite in the diagram. The use of self-adjoint projectors on C^2 as P(V) is by reference to the projector orbit theorem.\nCOMPILED at the reviewed commit, with no error and no sorry: DualSurjective, exists_axiom_2_observability and the block file. #print axioms of fiber_adjoint_involution and pairing_surjective: propext, Classical.choice, Quot.sound. NOT compiled: the root QOU.lean.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;89bfbcd5b06b&quot;,
+        &quot;ts&quot;: &quot;d393cba7889b&quot;,
+        &quot;lean&quot;: &quot;88f6b0e0fb91&quot;,
+        &quot;lean_statement&quot;: &quot;bb8a28a93d7e&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:notation-carry-over-2026-12-29&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;c51413679f9afa0388b32acc0a5c4ff71c7d689a&quot;,
+      &quot;evidence&quot;: &quot;Carried over, not a fresh review. The pass of agent:independent-review-2026-12-23 at 2026-12-23T08:03:07Z (md c5cd0f82afb5) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

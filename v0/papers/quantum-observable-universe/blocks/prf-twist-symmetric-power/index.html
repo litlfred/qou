@@ -41,7 +41,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -70,7 +70,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><em>Item 1.</em> By hypothesis each crossing multiplies <code class="language-math math-inline">\iota</code> by <code class="language-math math-inline">u</code>, so <code class="language-math math-inline">\Delta^2_a \circ \iota = u^{a(a-1)}\, \iota</code>. The time operator is natural, so</p>
 <pre><code class="language-math math-display">\iota \circ T_Z = T_{V^{\otimes a}} \circ \iota = c^{\,a}\, u^{a(a-1)}\, \iota ,</code></pre>
 <p>and <code class="language-math math-inline">\iota</code> can be cancelled because it is a monomorphism.</p>
-<p><em>Item 2.</em> The time operator of the unit object is the identity: the monodromy of <code class="language-math math-inline">\mathbf{1}</code> with itself is trivial, so balancing and naturality give <code class="language-math math-inline">T_{\mathbf{1}} \circ T_{\mathbf{1}} = T_{\mathbf{1}}</code>, and <code class="language-math math-inline">T_{\mathbf{1}}</code> is invertible. By naturality <code class="language-math math-inline">\eta = \eta \circ T_{\mathbf{1}} = T_{V \otimes V} \circ \eta</code>, and <code class="language-math math-inline">T_{V \otimes V} = c^2 \beta_{V,V}^2</code> gives <code class="language-math math-inline">\eta = c^2 v^2\, \eta</code>. For the Kauffman form,</p>
+<p><em>Item 2.</em> The time operator of the unit object is the identity: the monodromy of <code class="language-math math-inline">\emptystrand</code> with itself is trivial, so balancing and naturality give <code class="language-math math-inline">T_{\emptystrand} \circ T_{\emptystrand} = T_{\emptystrand}</code>, and <code class="language-math math-inline">T_{\emptystrand}</code> is invertible. By naturality <code class="language-math math-inline">\eta = \eta \circ T_{\emptystrand} = T_{V \otimes V} \circ \eta</code>, and <code class="language-math math-inline">T_{V \otimes V} = c^2 \beta_{V,V}^2</code> gives <code class="language-math math-inline">\eta = c^2 v^2\, \eta</code>. For the Kauffman form,</p>
 <pre><code class="language-math math-display">\beta_{V,V} \circ \eta = u\, \eta - u^{-1}(u^2 + u^{-2})\, \eta = -u^{-3}\, \eta ,</code></pre>
 <p>so <code class="language-math math-inline">c^2 u^{-6}\, \eta = \eta</code>.</p>
 <p><em>Items 3 and 4.</em> These are item 1 with <code class="language-math math-inline">3a + a(a-1) = a(a+2)</code>, and with <code class="language-math math-inline">8a + 2a(a-1) = 2a(a+3)</code>.</p>

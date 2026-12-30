@@ -54,7 +54,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -77,9 +77,9 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:left-trace-equals-right-trace">en/quantum-observable-universe/#prop:left-trace-equals-right-trace</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proposition I.1.43</span> <strong>A loop has one value.</strong> A loop can be closed on its left or on its right. If a strand and its antiparticle keep the same time, both ways give the same number.</p>
-<p>Let <code class="language-math math-inline">(\mathbf{C}, A)</code> be a <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a>, and let <code class="language-math math-inline">\lambda \colon A \to \varnothing</code> be a map, for example an invariant integral. Let <code class="language-math math-inline">j \colon B \to A</code> be a morphism, and let <code class="language-math math-inline">k = \lambda \circ \mu \circ (j \otimes j) \colon B \otimes B \to \varnothing</code> be the pairing <code class="language-math math-inline">\lambda(ab)</code> restricted to <code class="language-math math-inline">B</code>. Suppose:</p>
+<p>Let <code class="language-math math-inline">(\mathbf{C}, A)</code> be a <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a>, and let <code class="language-math math-inline">\lambda \colon A \to \emptystrand</code> be a map, for example an invariant integral. Let <code class="language-math math-inline">j \colon B \to A</code> be a morphism, and let <code class="language-math math-inline">k = \lambda \circ \mu \circ (j \otimes j) \colon B \otimes B \to \emptystrand</code> be the pairing <code class="language-math math-inline">\lambda(ab)</code> restricted to <code class="language-math math-inline">B</code>. Suppose:</p>
 <ol>
-<li><code class="language-math math-inline">k</code> is perfect: there is <code class="language-math math-inline">c \colon \varnothing \to B \otimes B</code> with which it satisfies both <a href="../../../../../en/quantum-observable-universe/#def:snake-identity">snake identities</a>. So <code class="language-math math-inline">B</code> is its own antiparticle.</li>
+<li><code class="language-math math-inline">k</code> is perfect: there is <code class="language-math math-inline">c \colon \emptystrand \to B \otimes B</code> with which it satisfies both <a href="../../../../../en/quantum-observable-universe/#def:snake-identity">snake identities</a>. So <code class="language-math math-inline">B</code> is its own antiparticle.</li>
 <li>A turn can be moved across it, <code class="language-math math-inline">k \circ (T_B \otimes \mathrm{id}_B) = k \circ (\mathrm{id}_B \otimes T_B)</code>.</li>
 </ol>
 <p>Then for every <code class="language-math math-inline">f \colon B \to B</code></p>

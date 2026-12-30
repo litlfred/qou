@@ -49,7 +49,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -77,7 +77,7 @@ addEventListener("DOMContentLoaded", () => {
 <ol>
 <li>invariance under framed Markov moves and conjugation, which leads to coloured traces (<a href="../../../../../en/quantum-observable-universe/#prop:mtower-framed-colour-tower">framed colour tower</a>);</li>
 <li>extensivity on the prime (connected-sum) decomposition;</li>
-<li>vacuum subtraction (<a href="../../../../../en/quantum-observable-universe/#prop:mtower-markov-moves">Markov moves</a>, item 3);</li>
+<li>vacuum-loop subtraction (<a href="../../../../../en/quantum-observable-universe/#prop:mtower-markov-moves">Markov moves</a>, item 3);</li>
 <li>a derived slot functional <code class="language-math math-inline">f</code>.</li>
 </ol>
 <p>The downward reading <code class="language-math math-inline">\sum_k g(1/R_k)</code> binds, but it fails the Markov moves and conjugation, so it is not a carried form. The ribbon variants of the colour tower are research forms. Under the upward reading the binding is non-positive (<a href="../../../../../en/quantum-observable-universe/#prop:mtower-pairing-telescope">telescoping</a>, item 4).</p>

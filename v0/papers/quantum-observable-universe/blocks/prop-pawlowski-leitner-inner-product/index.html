@@ -56,7 +56,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -84,16 +84,16 @@ addEventListener("DOMContentLoaded", () => {
   \mathrm{tr}_{V_j}\!\bigl(\phi^{\dagger} \circ \psi\bigr)
   = 
   \widetilde{\mathrm{ev}}_{V_j} \circ \bigl((\phi^{\dagger} \circ \psi) \otimes \mathrm{id}_{V_j^{\vee}}\bigr) \circ \mathrm{coev}_{V_j}.</code></pre>
-<div class="fa-tex"><a id="eq:pawlei-inner-product-diagram"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/quantum-observable-universes/rendered/pawlowski-leitner-inner-product-0.svg" alt="\begin{equation}\label{eq:pawlei-inner-product-diagram}
+<div class="fa-tex"><a id="eq:pawlei-inner-product-diagram"></a><div class="tex-ph"><strong>[Diagram: not yet rendered]</strong><details><summary>LaTeX source</summary><pre>\begin{equation}\label{eq:pawlei-inner-product-diagram}
 \begin{tikzcd}[row sep=2.5em, column sep=3em]
-  \mathbf{1} \ar[r, &quot;\mathrm{coev}_{V_j}&quot;]
+  \varnothing \ar[r, &quot;\mathrm{coev}_{V_j}&quot;]
   &amp; V_j \otimes V_j^{\vee}
     \ar[r, &quot;(\phi^{\dagger} \circ \psi) \otimes \mathrm{id}&quot;]
   &amp; V_j \otimes V_j^{\vee}
     \ar[r, &quot;\widetilde{\mathrm{ev}}_{V_j}&quot;]
-  &amp; \mathbf{1}
+  &amp; \varnothing
 \end{tikzcd}
-\end{equation}" loading="lazy"></div>
+\end{equation}</pre></details></div></div>
 <p>Then:</p>
 <ol>
 <li><code class="language-math math-inline">\langle \cdot, \cdot \rangle_{\mathrm{PL}}</code> is conjugate-symmetric, <code class="language-math math-inline">\overline{\langle \phi, \psi \rangle_{\mathrm{PL}}} = \langle \psi, \phi \rangle_{\mathrm{PL}}</code>, and positive-definite: <code class="language-math math-inline">\langle \phi, \phi \rangle_{\mathrm{PL}} \geq 0</code>, with equality only for <code class="language-math math-inline">\phi = 0</code>. This holds on all linear maps <code class="language-math math-inline">V_j \to V_{1/2}^{\otimes n}</code>, hence on <code class="language-math math-inline">\mathrm{Hom}_{\mathrm{SU}(2)}(V_j, V_{1/2}^{\otimes n})</code>.</li>

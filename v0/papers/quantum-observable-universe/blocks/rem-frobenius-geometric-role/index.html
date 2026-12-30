@@ -45,7 +45,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -70,7 +70,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><span class="fa-block-kind">Remark I.1.102</span> <strong>Frobenius structure as categorical integration.</strong> The Frobenius structure on <code class="language-math math-inline">A</code> provides <em>integration</em> in the categorical calculus. A <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-universe">quantum universe</a> with an invariant integral pairs:</p>
 <ul>
 <li><strong>Differentiation</strong>: the Kähler differentials <code class="language-math math-inline">\Omega^1(A)</code> measure infinitesimal change within <code class="language-math math-inline">A</code>.</li>
-<li><strong>Integration</strong>: the Frobenius form <code class="language-math math-inline">\int_A \colon A \to \mathbf{1}</code> assigns a scalar to each element of <code class="language-math math-inline">A</code>.</li>
+<li><strong>Integration</strong>: the Frobenius form <code class="language-math math-inline">\int_A \colon A \to \emptystrand</code> assigns a scalar to each element of <code class="language-math math-inline">A</code>.</li>
 </ul>
 <p>Non-degeneracy of the <a href="../../../../../en/quantum-observable-universe/#def:frobenius-pairing">Frobenius pairing</a> means the measure is faithful: <code class="language-math math-inline">\int_A ab = 0</code> for all <code class="language-math math-inline">b</code> implies <code class="language-math math-inline">a = 0</code>. Differentiation and integration are therefore both internal to <code class="language-math math-inline">A</code>.</p>
 </div>

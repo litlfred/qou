@@ -50,7 +50,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -74,8 +74,8 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proposition I.1.86</span> <strong>Existence of the categorical Hodge star.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A)</code> be a <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a> of dimension <code class="language-math math-inline">n</code> with an invariant integral <code class="language-math math-inline">\int_A</code> and volume form <code class="language-math math-inline">\mathrm{vol} \in \Omega^n(A)</code>, and fix <code class="language-math math-inline">0 \leq k \leq n</code>. Assume:</p>
 <ol>
-<li>the volume form gives an isomorphism <code class="language-math math-inline">\mathrm{vol} \colon \mathbf{1} \xrightarrow{\sim} \Omega^n(A)</code>;</li>
-<li>the wedge pairing <code class="language-math math-inline">\varepsilon \colon \Omega^k(A) \otimes \Omega^{n-k}(A) \xrightarrow{\wedge} \Omega^n(A) \cong \mathbf{1}</code> is the evaluation of a duality: there is a coevaluation <code class="language-math math-inline">\eta \colon \mathbf{1} \to \Omega^{n-k}(A) \otimes \Omega^k(A)</code> satisfying the <a href="../../../../../en/quantum-observable-universe/#def:snake-identity">snake identities</a> with <code class="language-math math-inline">\varepsilon</code>.</li>
+<li>the volume form gives an isomorphism <code class="language-math math-inline">\mathrm{vol} \colon \emptystrand \xrightarrow{\sim} \Omega^n(A)</code>;</li>
+<li>the wedge pairing <code class="language-math math-inline">\varepsilon \colon \Omega^k(A) \otimes \Omega^{n-k}(A) \xrightarrow{\wedge} \Omega^n(A) \cong \emptystrand</code> is the evaluation of a duality: there is a coevaluation <code class="language-math math-inline">\eta \colon \emptystrand \to \Omega^{n-k}(A) \otimes \Omega^k(A)</code> satisfying the <a href="../../../../../en/quantum-observable-universe/#def:snake-identity">snake identities</a> with <code class="language-math math-inline">\varepsilon</code>.</li>
 </ol>
 <p>Then the <a href="../../../../../en/quantum-observable-universe/#def:categorical-hodge-star">categorical Hodge star</a> <code class="language-math math-inline">\star \colon \Omega^k(A) \to \Omega^{n-k}(A)</code> exists as a morphism in <code class="language-math math-inline">\mathbf{C}</code>. Uniqueness is the next proposition.</p>
 </div>

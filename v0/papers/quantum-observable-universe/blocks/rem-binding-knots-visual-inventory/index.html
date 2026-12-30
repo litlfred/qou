@@ -53,7 +53,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -77,7 +77,7 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Remark II.7.199</span> <strong>Visual inventory of binding knots.</strong> This remark collects diagrams of the knots and links that act as binding operators across the QOU framework. Each entry shows the standard diagram (TikZ), its braid word in <code class="language-math math-inline">B_n</code>, and its entry point in the binding pipeline. For per-particle context, see the knot-particle dictionary.</p>
 <p><strong>Trivial: the unknot</strong></p>
-<p>The unknot <code class="language-math math-inline">0_1 = T_{1,0}</code> is a single unknotted circle, the trivial element of every braid group. It carries zero crossings. Hence it has zero <code class="language-math math-inline">q</code>-deformed crossing energy, <code class="language-math math-inline">\mathfrak{E}_\times(q) = \frac{1}{2}(q - q^{-1}) \cdot 0 = 0</code>, and its bare mass vanishes. It plays two disjoint roles:</p>
+<p>The unknot <code class="language-math math-inline">\unknot</code> is a single unknotted circle, the trivial element of every braid group. It carries zero crossings. Hence it has zero <code class="language-math math-inline">q</code>-deformed crossing energy, <code class="language-math math-inline">\mathfrak{E}_\times(q) = \frac{1}{2}(q - q^{-1}) \cdot 0 = 0</code>, and its bare mass vanishes. It plays two disjoint roles:</p>
 <ol>
 <li><strong>Neutrino <code class="language-math math-inline">\nu</code></strong>: a single unknot in <code class="language-math math-inline">H_1(q)</code>. Its mass arises entirely from Reeb-divisor coupling, not from the knot itself.</li>
 <li><strong>Each quark inside the Borromean baryon</strong>: the three strands of <code class="language-math math-inline">\mathcal{B}_3</code> are individually unknotted. Only their joint closure is non-trivial.</li>

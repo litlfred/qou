@@ -47,7 +47,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -70,7 +70,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#ex:irreducible-connection">en/quantum-observable-universe/#ex:irreducible-connection</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Example I.4.15</span> <strong>Irreducibility of the connection.</strong> An <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-instanton">instanton</a> in the archimedean regime cannot reduce to an abelian <code class="language-math math-inline">\mathrm{U}(1)</code> sub-bundle. Its gauge orbit must remain free. This geometric fact specialises the categorical irreducibility axiom: every instanton connection <code class="language-math math-inline">A</code> on <code class="language-math math-inline">P</code> is irreducible.</p>
-<p>The vanishing cohomology <code class="language-math math-inline">H^0(M, \mathrm{Ad}(P)) = 0</code> provides the archimedean instance of <code class="language-math math-inline">\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, \mathrm{Ad}(A)) = 0</code>. Concretely, a non-zero section <code class="language-math math-inline">s \in H^0(M, \mathrm{Ad}(P))</code> furnishes an <code class="language-math math-inline">\mathrm{Ad}</code>-invariant direction in <code class="language-math math-inline">\mathfrak{su}(2)</code> at every point. This reduces the connection to <code class="language-math math-inline">\mathrm{U}(1)</code>. The QOU vanishing axiom forbids this, forcing the gauge orbit of <code class="language-math math-inline">A</code> to be free.</p>
+<p>The vanishing cohomology <code class="language-math math-inline">H^0(M, \mathrm{Ad}(P)) = 0</code> provides the archimedean instance of <code class="language-math math-inline">\mathrm{Hom}_{\mathbf{C}}(\emptystrand, \mathrm{Ad}(A)) = 0</code>. Concretely, a non-zero section <code class="language-math math-inline">s \in H^0(M, \mathrm{Ad}(P))</code> furnishes an <code class="language-math math-inline">\mathrm{Ad}</code>-invariant direction in <code class="language-math math-inline">\mathfrak{su}(2)</code> at every point. This reduces the connection to <code class="language-math math-inline">\mathrm{U}(1)</code>. The QOU vanishing axiom forbids this, forcing the gauge orbit of <code class="language-math math-inline">A</code> to be free.</p>
 </div>
 <div class="fa-block fa-block-example" markdown="1">
 

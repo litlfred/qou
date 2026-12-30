@@ -53,7 +53,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -81,7 +81,7 @@ Hecke algebra <code class="language-math math-inline">H_n(R, q)</code>
 (<a href="../../../../../en/quantum-observable-universe/#rem:hecke-algebra-from-braiding">Hecke algebra</a>) and Markov trace
 <code class="language-math math-inline">\mathrm{tr}_M \colon H_n(R, q) \to k</code>
 (<a href="../../../../../en/quantum-observable-universe/#thm:markov-trace-ring-level">Jones--Markov trace</a>).</p>
-<p>Let <code class="language-math math-inline">\varrho \colon \mathbf{1} \to A</code> be a vortex morphism with braid
+<p>Let <code class="language-math math-inline">\varrho \colon \emptystrand \to A</code> be a vortex morphism with braid
 representative <code class="language-math math-inline">\beta \in B_n</code>.  The <strong>mass integrand</strong>
 (<a href="../../../../../en/quantum-observable-universe/#def:mass-identity">mass identity</a>) is the composition</p>
 <pre><code class="language-math math-display">  \alpha_\varrho
@@ -89,7 +89,7 @@ representative <code class="language-math math-inline">\beta \in B_n</code>.  Th
   (\textstyle\int_A \otimes \mathrm{id})
   \circ \Delta
   \circ \varrho
-  \colon \mathbf{1} \to A,</code></pre>
+  \colon \emptystrand \to A,</code></pre>
 <p>and <code class="language-math math-inline">L_{\alpha_\varrho} \in \mathrm{End}_{\mathbf{C}}(A)</code> is left multiplication by <code class="language-math math-inline">\alpha_\varrho</code> in the Frobenius--Hopf algebra <code class="language-math math-inline">A</code>.</p>
 <p>The <strong><dfn class="defterm" id="term-hecke-mass-element">Hecke mass element</dfn></strong> of the vortex <code class="language-math math-inline">\varrho</code> is</p>
 <pre><code class="language-math math-display">  \Phi_{\mathrm{mass}}(\beta)

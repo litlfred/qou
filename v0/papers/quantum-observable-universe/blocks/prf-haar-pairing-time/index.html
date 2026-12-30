@@ -44,7 +44,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -94,7 +94,7 @@ addEventListener("DOMContentLoaded", () => {
   = h\bigl(b\, (m(a) \cdot u)\bigr)
   = h\bigl((\upsilon' \cdot m(a))\, b\bigr)
   = \int ab .</code></pre>
-<p><strong>The invariant integral.</strong> The functional <code class="language-math math-inline">h</code> is invariant on both sides for the coproduct of <code class="language-math math-inline">A</code>, which is the coproduct of <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code>, and it is a map of comodules <code class="language-math math-inline">A \to \varnothing</code> by the <a href="../../../../../en/quantum-observable-universe/#prf:comodule-universe">proof of the theorem on the comodule universe</a>. For one loop, one value: on a finite truncation the pairing is perfect, and by item 1 a turn can be moved across it.</p>
+<p><strong>The invariant integral.</strong> The functional <code class="language-math math-inline">h</code> is invariant on both sides for the coproduct of <code class="language-math math-inline">A</code>, which is the coproduct of <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code>, and it is a map of comodules <code class="language-math math-inline">A \to \emptystrand</code> by the <a href="../../../../../en/quantum-observable-universe/#prf:comodule-universe">proof of the theorem on the comodule universe</a>. For one loop, one value: on a finite truncation the pairing is perfect, and by item 1 a turn can be moved across it.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 

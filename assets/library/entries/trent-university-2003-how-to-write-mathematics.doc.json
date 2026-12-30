@@ -1,0 +1,432 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "trent-university-2003-how-to-write-mathematics",
+  "title": "How to write mathematics",
+  "variant": "pdf",
+  "pages": 6,
+  "tocSource": "inferred",
+  "tocMethod": "font",
+  "toc": [
+    {
+      "level": 1,
+      "title": "Notational Simplicity:",
+      "number": "I",
+      "page": 3,
+      "pageLabel": null,
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-000-i-notational-simplicity"
+    },
+    {
+      "level": 1,
+      "title": "Notational Mimesis:",
+      "number": "II",
+      "page": 4,
+      "pageLabel": null,
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-001-ii-notational-mimesis"
+    },
+    {
+      "level": 1,
+      "title": "Notational Consistency:",
+      "number": "III",
+      "page": 5,
+      "pageLabel": null,
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-002-iii-notational-consistency"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 3,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 1156,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "siegel property",
+          "heading": false
+        },
+        {
+          "term": "eﬀective communication",
+          "heading": false
+        },
+        {
+          "term": "cos",
+          "heading": false
+        },
+        {
+          "term": "foobaz condition",
+          "heading": false
+        },
+        {
+          "term": "receding foobaz",
+          "heading": false
+        },
+        {
+          "term": "eﬀective mathematical",
+          "heading": false
+        },
+        {
+          "term": "mathematical symbols",
+          "heading": false
+        },
+        {
+          "term": "condition implies",
+          "heading": false
+        }
+      ],
+      "extract": "How to write mathematics Eﬀective mathematical communication is an important skill, yet is rarely taught. Eﬀective communication is important for three reasons: 1. It helps others (e.g. your peers, your teachers, your markers) to understand and ap- preciate your ideas. 2. It enables you to understand your ideas, six months later, when you can’t remember what you were thinking when you wrote them. 3. It enhances your",
+      "extractCut": true,
+      "blocks": [
+        "library/trent-university-2003-how-to-write-mathematics/blocks/prose-sec-front-matter"
+      ]
+    },
+    {
+      "id": "sec-000-i-notational-simplicity",
+      "number": "I",
+      "title": "Notational Simplicity:",
+      "level": 1,
+      "pageStart": 3,
+      "pageEnd": 4,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 307,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "receding foobaz",
+          "heading": false
+        },
+        {
+          "term": "siegel property",
+          "heading": false
+        },
+        {
+          "term": "foobaz condition",
+          "heading": false
+        },
+        {
+          "term": "subsequence",
+          "heading": false
+        },
+        {
+          "term": "ﬁxed point",
+          "heading": false
+        },
+        {
+          "term": "drop",
+          "heading": false
+        },
+        {
+          "term": "arguments",
+          "heading": false
+        },
+        {
+          "term": "notation",
+          "heading": false
+        }
+      ],
+      "extract": "essential information. Avoid attaching extra subscripts, superscripts, tildes, hats, primes, arguments, or other dongles, unless they are strictly necessary to avoid ambiguity. Sometimes, you must choose between: (A) Notation which is technically correct, but horribly complex and confusing. (B) Notation which is technically incorrect, but much simpler to read, and whose meaning is obvious to anyone with half a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-ii-notational-mimesis",
+      "number": "II",
+      "title": "Notational Mimesis:",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 5,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 611,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "consecutive letters",
+          "heading": false
+        },
+        {
+          "term": "denote objects",
+          "heading": false
+        },
+        {
+          "term": "notational",
+          "heading": true
+        },
+        {
+          "term": "distinguish elements",
+          "heading": false
+        },
+        {
+          "term": "entries",
+          "heading": false
+        },
+        {
+          "term": "vector",
+          "heading": false
+        },
+        {
+          "term": "mimesis",
+          "heading": true
+        },
+        {
+          "term": "indexing",
+          "heading": false
+        }
+      ],
+      "extract": "Notational Mimesis: Notational relationships should reﬂect mathematical relation- ships. This mnemonic device helps the reader remember the meanings of myriad symbols. In particular: 1. Use a speciﬁc font to denote objects of a particular type. For example, in linear alge- bra, you might denote vectors by bold-faced lower-case letters (u, v, w, . . .), matrices by bold-faced upper-case letters (A, B, C, . . .),",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-iii-notational-consistency",
+      "number": "III",
+      "title": "Notational Consistency:",
+      "level": 1,
+      "pageStart": 5,
+      "pageEnd": 6,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 433,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "pictures",
+          "heading": false
+        },
+        {
+          "term": "notational conventions",
+          "heading": false
+        },
+        {
+          "term": "symbolism",
+          "heading": false
+        },
+        {
+          "term": "functions",
+          "heading": false
+        },
+        {
+          "term": "figure",
+          "heading": false
+        },
+        {
+          "term": "diagram",
+          "heading": false
+        },
+        {
+          "term": "page",
+          "heading": false
+        },
+        {
+          "term": "kernel",
+          "heading": false
+        }
+      ],
+      "extract": "The same notational conventions should be used through- out the text. Decide at the outset what conventions you will use, and stick to them. For example, if, on page 1, you use ‘f’, ‘g’, and ‘h’ for functions, and ‘U’, ‘V’, and ‘W’ for open sets, then on page 10, do not suddenly switch to ‘φ’, ‘ψ’, and ‘ξ’ for your functions and ‘X’, ‘Y’, and ‘Z’ for sets. Whenever possible, conform to the notational conventions",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "siegel property",
+      "heading": false
+    },
+    {
+      "term": "receding foobaz",
+      "heading": false
+    },
+    {
+      "term": "foobaz condition",
+      "heading": false
+    },
+    {
+      "term": "mathematical symbols",
+      "heading": false
+    },
+    {
+      "term": "condition implies",
+      "heading": false
+    },
+    {
+      "term": "notational conventions",
+      "heading": false
+    },
+    {
+      "term": "eﬀective communication",
+      "heading": false
+    },
+    {
+      "term": "cos",
+      "heading": false
+    },
+    {
+      "term": "consecutive letters",
+      "heading": false
+    },
+    {
+      "term": "denote objects",
+      "heading": false
+    },
+    {
+      "term": "pictures",
+      "heading": false
+    },
+    {
+      "term": "sequence",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 3,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 4,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 5,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 6,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "",
+      "page": 6,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    }
+  ],
+  "images": [
+    {
+      "id": "vfig-p006",
+      "file": "figures/vfig-p006.png",
+      "page": 6,
+      "shows": [
+        "1"
+      ],
+      "narratives": {
+        "en": "Figure 1: four side-by-side framed panels (A)-(D) illustrating visual diagrams in abstract mathematics. Panel (A) is a Venn diagram inside a stippled outer circle X containing two overlapping diagonally hatched circles A and B with marked point x in their intersection, and a smaller stippled circle C inside B \\ A. Panel (B) depicts a function f from a stippled circle A (with marked points a_1, a_2) into a diagonally hatched circle B, mapping A onto a nested stippled image circle C with f(a_1) = b_1 and f(a_2) = b_2. Panel (C) depicts a group homomorphism phi from a stippled upper rectangle G onto a lower horizontal stippled bar H: two bold vertical fibers in G -- the kernel K through marked identity e_G and the coset gK through marked element g -- project by downward dashed arrows onto marked points e_H and h in H. Panel (D) is a commuting square with diagonal: vertices A_1 (top left), A_2 (top right), B_1 (bottom left), and B_2 (bottom right), top arrow phi : A_1 -> A_2, left arrow psi_1 : A_1 -> B_1, right arrow psi_2 : A_2 -> B_2, bottom arrow tilde-phi : B_1 -> B_2, and diagonal arrow chi : A_1 -> B_2.",
+        "ar": "الشكل 1: أربع لوحات متجاورة مؤطرة (A)–(D) توضح المخططات البصرية في الرياضيات المجردة. اللوحة (A) مخطط فن داخل دائرة خارجية منقطة X تحتوي على دائرتين متقاطعتين مظللتين قطرياً A وB مع نقطة x في تقاطعهما ودائرة أصغر C داخل B \\ A. اللوحة (B) تصور دالة f من دائرة منقطة A (تحوي النقطتين a_1 وa_2) إلى دائرة B، ترسل A إلى دائرة الصورة C بحيث f(a_1) = b_1 وf(a_2) = b_2. اللوحة (C) تصور تشاكلاً زمرياً phi من مستطيل علوي G إلى شريط أفقي سفلي H مع ليفين عموديين في G هما النواة K المارة بـ e_G والمجموعة المرافقة gK المارة بـ g يسقطان بأسهم متقطعة على e_H وh. اللوحة (D) مربع تبديلي مع قطر بين الرؤوس A_1 وA_2 وB_1 وB_2 والأسهم phi وpsi_1 وpsi_2 وtilde-phi والقطر chi : A_1 -> B_2.",
+        "zh": "图 1：并排四个带框面板 (A)–(D)，展示抽象数学中的可视化图示。面板 (A) 为点状外圆 X 内的文氏图，包含两个斜线填充的相交圆 A 与 B（交集中标有点 x）以及位于 B \\ A 内的较小点状圆 C。面板 (B) 描绘从点状圆 A（标有点 a_1, a_2）到斜线圆 B 的函数 f，将 A 映到嵌套像圆 C 且 f(a_1) = b_1、f(a_2) = b_2。面板 (C) 描绘从上方点状矩形 G 到下方水平条 H 的群同态 phi：G 中两条粗垂直纤维（过单位元 e_G 的核 K 与过元素 g 的陪集 gK）经向下虚线箭头投射到 H 中的 e_H 与 h。面板 (D) 为带对角线的交换方块：顶点 A_1、A_2、B_1、B_2 由箭头 phi : A_1 -> A_2、psi_1 : A_1 -> B_1、psi_2 : A_2 -> B_2、tilde-phi : B_1 -> B_2 及对角线箭头 chi : A_1 -> B_2 连接。",
+        "fr": "Figure 1 : quatre panneaux encadrés côte à côte (A)-(D) illustrant des diagrammes visuels en mathématiques abstraites. Le panneau (A) est un diagramme de Venn dans un cercle extérieur pointillé X contenant deux cercles hachurés A et B qui se coupent (avec un point x dans leur intersection) et un petit cercle pointillé C dans B \\ A. Le panneau (B) représente une fonction f d'un cercle pointillé A (avec les points a_1, a_2) vers un cercle hachuré B, envoyant A sur un cercle image imbriqué C avec f(a_1) = b_1 et f(a_2) = b_2. Le panneau (C) représente un homomorphisme de groupes phi d'un rectangle supérieur G sur une barre horizontale inférieure H : deux fibres verticales en gras dans G — le noyau K passant par e_G et la classe gK passant par g — se projettent par des flèches pointillées vers e_H et h. Le panneau (D) est un carré commutatif avec diagonale reliant A_1, A_2, B_1 et B_2 par les flèches phi, psi_1, psi_2, tilde-phi et la diagonale chi : A_1 -> B_2.",
+        "ru": "Рисунок 1: четыре расположенные рядом панели в рамках (A)–(D), иллюстрирующие диаграммы в абстрактной математике. Панель (A) — диаграмма Венна внутри внешнего круга X с двумя пересекающимися заштрихованными кругами A и B (с точкой x в пересечении) и меньшим кругом C внутри B \\ A. Панель (B) изображает функцию f из круга A (с точками a_1, a_2) в заштрихованный круг B с вложенным кругом образа C, где f(a_1) = b_1 и f(a_2) = b_2. Панель (C) изображает гомоморфизм групп phi из верхнего прямоугольника G на нижнюю горизонтальную полосу H: два жирных вертикальных слоя в G — ядро K через e_G и смежный класс gK через g — проектируются пунктирными стрелками в точки e_H и h. Панель (D) — коммутативный квадрат с диагональю между вершинами A_1, A_2, B_1 и B_2 со стрелками phi, psi_1, psi_2, tilde-phi и диагональю chi : A_1 -> B_2.",
+        "es": "Figura 1: cuatro paneles enmarcados contiguos (A)-(D) que ilustran diagramas visuales en matemáticas abstractas. El panel (A) es un diagrama de Venn dentro de un círculo exterior punteado X que contiene dos círculos rayados superpuestos A y B (con el punto x en su intersección) y un círculo menor C dentro de B \\ A. El panel (B) representa una función f de un círculo punteado A (con puntos a_1, a_2) hacia un círculo rayado B, enviando A sobre un círculo imagen anidado C con f(a_1) = b_1 y f(a_2) = b_2. El panel (C) representa un homomorfismo de grupos phi desde un rectángulo superior G sobre una barra horizontal inferior H: dos fibras verticales gruesas en G — el núcleo K que pasa por e_G y la clase lateral gK que pasa por g — se proyectan mediante flechas discontinuas sobre e_H y h. El panel (D) es un cuadrado conmutativo con diagonal entre los vértices A_1, A_2, B_1 y B_2 con flechas phi, psi_1, psi_2, tilde-phi y la diagonal chi : A_1 -> B_2."
+      },
+      "state": "draft"
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 3,
+      "note": "contents from inferred"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 4
+    },
+    {
+      "kind": "figures",
+      "state": "partial",
+      "count": 10,
+      "note": "10 kept (10 raster, 0 vector); 1 vector render(s) not yet inspected; 1 caption(s) read off the pages"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted",
+      "note": "no table backend installed"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "no layer in this composition fills the `library-entry-arms` pipeline slot"
+    },
+    {
+      "kind": "glossary",
+      "state": "not-extracted",
+      "note": "no layer in this composition fills the `library-entry-arms` pipeline slot"
+    },
+    {
+      "kind": "footnotes",
+      "state": "partial",
+      "note": "no footnote linked to a mark; 47 mark(s) with no note found, kept for a reader to judge"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 4 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/folio-assistant-sci",
+    "branch": "main",
+    "dir": "library/trent-university-2003-how-to-write-mathematics"
+  }
+}

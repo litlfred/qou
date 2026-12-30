@@ -51,7 +51,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -106,13 +106,13 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 <tr>
 <td>Neutrino</td>
-<td><code class="language-math math-inline">T_{1,0}</code> (unknot)</td>
+<td><code class="language-math math-inline">\unknot</code> (unknot)</td>
 <td>None</td>
 <td><strong>No</strong></td>
 </tr>
 </tbody>
 </table>
-<p>No lighter charged lepton exists. The neutrino <code class="language-math math-inline">T_{1,0}</code> cannot absorb the electron's topological charge.</p>
+<p>No lighter charged lepton exists. The neutrino <code class="language-math math-inline">\unknot</code> cannot absorb the electron's topological charge.</p>
 <p><strong>Electron survival to heat death</strong></p>
 <p>The <a href="../../../../../en/quantum-observable-universe/#rem:time-reversal-energy-barrier">energy barrier against chirality reversal</a> holds throughout the observable era (<code class="language-math math-inline">1 &#x3C; q &#x3C; \infty</code>). The electron persists from pair production to the cosmological boundary.</p>
 <p>As the universe approaches heat death (<code class="language-math math-inline">q \to 1</code>):</p>

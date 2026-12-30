@@ -47,7 +47,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -76,7 +76,7 @@ addEventListener("DOMContentLoaded", () => {
 <ul>
 <li>If it is fundamental, then <a href="../../../../../en/quantum-observable-universe/#prop:fundamental-strand-degree">it has at most as many letters as its degree</a>, and exactly as many in degrees two and three. With at least three letters it is not its own antistrand.</li>
 <li>So a strand with four or five letters, as in <a href="../../../../../en/quantum-observable-universe/#rem:sm-fc-other-forces">the theories of Pati and Salam and of Georgi and Glashow</a>, can be fundamental only with degree at least four or five. The axioms allow every degree, and the Standard Model uses degrees two and three.</li>
-<li>If it is not fundamental, these axioms do not bound its degree or its number of letters. The line <code class="language-math math-inline">L</code> is of this kind: it has no volume form, because no power of <code class="language-math math-inline">L</code> is <code class="language-math math-inline">\mathbf 1</code>.</li>
+<li>If it is not fundamental, these axioms do not bound its degree or its number of letters. The line <code class="language-math math-inline">L</code> is of this kind: it has no volume form, because no power of <code class="language-math math-inline">L</code> is <code class="language-math math-inline">\emptystrand</code>.</li>
 </ul>
 </li>
 <li><strong>It is built from the strands, but a computed quantity does not agree.</strong> Then the constituents are not at fault. A formula, one of its inputs, or one of the assumptions behind it has to change. Which terms a formula may contain is settled only for <a href="../../../../../en/quantum-observable-universe/#rem:sm-term-completeness-by-formula">the formulas listed as complete</a>.</li>

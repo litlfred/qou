@@ -39,7 +39,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -62,7 +62,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:objects-with-duals">en/quantum-observable-universe/#prf:objects-with-duals</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Proof</span> <strong>that the objects with duals are those with finitely generated projective fibre.</strong> A dual writes the identity of <code class="language-math math-inline">F(W)</code> as a finite sum of maps of rank one, and a module with this property is a direct summand of a free module of finite rank. The polynomials in the generators of <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code> are too many for this.</p>
-<p><strong>Item 1.</strong> Let <code class="language-math math-inline">W^{\vee}</code> be a right dual of <code class="language-math math-inline">W</code>, with coevaluation <code class="language-math math-inline">\mathbf{1} \to W \otimes W^{\vee}</code> and evaluation <code class="language-math math-inline">W^{\vee} \otimes W \to \mathbf{1}</code>. The functor <code class="language-math math-inline">F</code> is strong monoidal, so it carries them to maps</p>
+<p><strong>Item 1.</strong> Let <code class="language-math math-inline">W^{\vee}</code> be a right dual of <code class="language-math math-inline">W</code>, with coevaluation <code class="language-math math-inline">\emptystrand \to W \otimes W^{\vee}</code> and evaluation <code class="language-math math-inline">W^{\vee} \otimes W \to \emptystrand</code>. The functor <code class="language-math math-inline">F</code> is strong monoidal, so it carries them to maps</p>
 <pre><code class="language-math math-display">  c \colon R \to F(W) \otimes_R F(W^{\vee}), \qquad e \colon F(W^{\vee}) \otimes_R F(W) \to R</code></pre>
 <p>that satisfy the same snake identity. The element <code class="language-math math-inline">c(1)</code> of the tensor product is a finite sum <code class="language-math math-inline">\sum_{i=1}^{n} x_i \otimes y_i</code>. The snake identity says that every <code class="language-math math-inline">x \in F(W)</code> is recovered from its values under the <code class="language-math math-inline">n</code> linear functionals <code class="language-math math-inline">e(y_i \otimes -)</code>:</p>
 <pre><code class="language-math math-display">  x = \sum_{i=1}^{n} e(y_i \otimes x)\, x_i . \tag{1}</code></pre>

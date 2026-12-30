@@ -12,7 +12,7 @@
   ],
   "label": "rem:observability-independent-motivation",
   "kind": "remark",
-  "title": "Independent motivation for observability: why $\\mathrm{Hom}(\\mathbf{1}, \\mathrm{Ad}(A)) = 0$ is not an NS assumption",
+  "title": "Independent motivation for observability: why $\\mathrm{Hom}(\\varnothing, \\mathrm{Ad}(A)) = 0$ is not an NS assumption",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-ns-singularity-descartes"
   ],

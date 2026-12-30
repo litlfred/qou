@@ -45,7 +45,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -126,8 +126,8 @@ the crossing satisfies a Hecke relation with two eigenvalues: the one that
 axiom W2 gives the volume form, and <code class="language-math math-inline">p</code> with <code class="language-math math-inline">p^4 \neq 1</code>. That relation
 remains a premise: it is not one of the axioms.</p>
 <p>The reason is a quarter turn. Write <code class="language-math math-inline">B</code> for the crossing of <code class="language-math math-inline">V</code> with itself,
-<code class="language-math math-inline">\varepsilon : V \otimes V \to \mathbf 1</code> for the volume form,
-<code class="language-math math-inline">\eta : \mathbf 1 \to V \otimes V</code> for the coform, dual to <code class="language-math math-inline">\varepsilon</code> by the
+<code class="language-math math-inline">\varepsilon : V \otimes V \to \emptystrand</code> for the volume form,
+<code class="language-math math-inline">\eta : \emptystrand \to V \otimes V</code> for the coform, dual to <code class="language-math math-inline">\varepsilon</code> by the
 two snake identities (<a href="../../../../../en/quantum-observable-universe/#def:fundamental-object">fundamental object</a>), and <code class="language-math math-inline">U = \eta\varepsilon</code>
 for the cup–cap. Bending one strand of a crossing around with <code class="language-math math-inline">\eta</code> and
 <code class="language-math math-inline">\varepsilon</code> gives, by naturality of the braiding, the inverse crossing
@@ -138,7 +138,7 @@ cup–cap. Now suppose the relation is <code class="language-math math-inline">(
 the formula for <code class="language-math math-inline">B^{-1}</code> by <code class="language-math math-inline">B</code> gives a linear relation between <code class="language-math math-inline">B</code>, <code class="language-math math-inline">1</code> and
 <code class="language-math math-inline">U</code>, and eliminating <code class="language-math math-inline">U</code> leaves <code class="language-math math-inline">(1 - p^3 s^{-1})(B + s^{-1}) = 0</code>. The crossing
 is not a scalar, since a scalar crossing would make <code class="language-math math-inline">V \otimes V</code> factor through
-<code class="language-math math-inline">\mathbf 1</code>, which rank two forbids. So over a domain, where the free
+<code class="language-math math-inline">\emptystrand</code>, which rank two forbids. So over a domain, where the free
 fibre makes the endomorphisms of <code class="language-math math-inline">V \otimes V</code> torsion-free, <code class="language-math math-inline">s = p^3</code>. If also
 <code class="language-math math-inline">p^4 \neq 1</code>, the linear relation can be solved for <code class="language-math math-inline">B</code>:</p>
 <pre><code class="language-math math-display">  B \;=\; p + p^{-1}\,U ,</code></pre>

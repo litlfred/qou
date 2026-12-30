@@ -52,7 +52,7 @@ addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
   // page can hold ~80,000 equations, and rendering them up front measured 78 s
   // before the page was usable (qou, 2026-10-05).
-  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
   const render = (el) => {
     const display = el.classList.contains("math-display");
     const out = document.createElement(display ? "div" : "span");
@@ -88,7 +88,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><strong>The Bekenstein--Hawking entropy</strong> <span class="cite" data-keys="bekenstein1973 hawking1975">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bekenstein1973/">Bekenstein 1973</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/hawking1975/">Hawking 1975</a>]</span> <code class="language-math math-inline">S = A / (4\ell_P^2)</code> counts the independent degree <code class="language-math math-inline">\geq 1</code> sections on the horizon surface <code class="language-math math-inline">\mathcal{H}</code>. In the QOU framework, the area <code class="language-math math-inline">A</code> is the rank of <code class="language-math math-inline">\Gamma(\mathcal{H}, A_1/A_0)</code>. This rank measures the dimension of the first-order jet data that the horizon can support.</p>
 </li>
 <li>
-<p><strong>No photons escape.</strong> Photons are degree-<code class="language-math math-inline">0</code> objects (<code class="language-math math-inline">K = \varnothing</code>, step <code class="language-math math-inline">0</code> in the jet-Planck correspondence). The horizon ideal blocks them alongside all other degree-<code class="language-math math-inline">0</code> data. What an external observer detects as "thermal photons" are degree-<code class="language-math math-inline">1</code> winding modes lacking knot identity. These are the Hawking quanta.</p>
+<p><strong>No photons escape.</strong> Photons are degree-<code class="language-math math-inline">0</code> objects (<code class="language-math math-inline">K = \emptystrand</code>, step <code class="language-math math-inline">0</code> in the jet-Planck correspondence). The horizon ideal blocks them alongside all other degree-<code class="language-math math-inline">0</code> data. What an external observer detects as "thermal photons" are degree-<code class="language-math math-inline">1</code> winding modes lacking knot identity. These are the Hawking quanta.</p>
 </li>
 </ol>
 </div>
