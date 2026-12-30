@@ -5858,6 +5858,7 @@ import QOU.Nuclear.OctahedralShelling
 import QOU.Nuclear.CellWeightShelling
 import QOU.Nuclear.IsospinCellWeight
 import QOU.Nuclear.BondGraphUndetermined
+import QOU.Nuclear.CorrelatedK4OccupancyAndSuperheavyShellBridge
 import QOU.Nuclear.CountEnergyMaps
 import QOU.Nuclear.EmissionPositive
 import QOU.Nuclear.FilledLevelIsospinEnergy
