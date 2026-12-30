@@ -130,14 +130,12 @@ noncomputable def tmap {S' : Type*} [CommRing S'] [Algebra R S'] (g : S →ₐ[R
   map_add' := map_add _
   map_smul' s v := by
     induction v with
-    | zero => simp
     | tmul s' a => simp [TensorProduct.smul_tmul']
     | add x y hx hy => rw [smul_add, map_add, hx, hy, map_add, smul_add]
 
 theorem tmap_along {S' : Type*} [CommRing S'] [Algebra R S'] (g : S →ₐ[R] S') (c : Sˣ) (X : (Module.End R A)ˣ) :
     Along (tmap (A := A) g) (scaleHom S (c, X)) (scaleHom S' (Units.map (g : S →* S') c, X)) := fun v => by
   induction v with
-  | zero => simp
   | tmul s a =>
     rw [scaleHom_tmul]
     show TensorProduct.map g.toLinearMap LinearMap.id _ =
@@ -188,11 +186,9 @@ theorem formUp_dual {B : A →ₗ[R] A →ₗ[R] R} {X X' : Fin n → (Module.En
     IsDualTuple (formUp S B) (fun k => scaleHom S (c⁻¹, X k)) fun k => scaleHom S (c, X' k) := by
   intro k v v'
   induction v with
-  | zero => simp
   | add x y hx hy => rw [smul_add, map_add, LinearMap.add_apply, hx, hy, map_add, LinearMap.add_apply]
   | tmul s a =>
     induction v' with
-    | zero => simp
     | add x y hx hy => rw [smul_add, map_add, hx, hy, map_add]
     | tmul s' a' =>
       rw [scaleHom_tmul, scaleHom_tmul, formUp_tmul, formUp_tmul, h k]

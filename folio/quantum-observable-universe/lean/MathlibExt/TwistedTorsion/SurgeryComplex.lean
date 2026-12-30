@@ -116,9 +116,9 @@ def affGroup (r : G →* (Module.End R M)ˣ) : Subgroup (Equiv.Perm M × G) wher
     show p.1⁻¹ a = r p.2⁻¹ • a + p.1⁻¹ 0
     refine p.1.injective ?_
     have h0 := h (p.1⁻¹ 0)
-    rw [Equiv.Perm.apply_inv_self] at h0
-    rw [Equiv.Perm.apply_inv_self, h (r p.2⁻¹ • a + p.1⁻¹ 0), smul_add, map_inv, smul_inv_smul, add_assoc, ← h0,
-      add_zero]
+    rw [show p.1 (p.1⁻¹ 0) = 0 from p.1.apply_symm_apply 0] at h0
+    rw [show p.1 (p.1⁻¹ a) = a from p.1.apply_symm_apply a, h (r p.2⁻¹ • a + p.1⁻¹ 0), smul_add, map_inv,
+      smul_inv_smul, add_assoc, ← h0, add_zero]
 
 /-- The value on the word `μ ^ a λ ^ b` of the cocycle with the values `z` on the strands. -/
 noncomputable def torusValue (w : Word n) (X : Fin (n + 1) → (Module.End R M)ˣ) (z : Fin (n + 1) → M) (k : Fin (n + 1))
@@ -168,7 +168,7 @@ theorem torusValue_along (j : M →ₗ[R] M') {X : Fin (n + 1) → (Module.End R
       mul_mem' := fun {p q} hp hq a => (congrArg p.2 (hq a)).trans (hp _)
       inv_mem' := fun {p} hp a => by
         show p.2⁻¹ (j a) = j (p.1⁻¹ a)
-        rw [Equiv.Perm.inv_eq_iff_eq, hp, Equiv.Perm.apply_inv_self] }
+        rw [Equiv.Perm.inv_eq_iff_eq, hp, show p.1 (p.1⁻¹ a) = a from p.1.apply_symm_apply a] }
   have h0 := torusWord_mem (K := K) (x := fun k => (aff (X k) (z k), aff (X' k) (j (z k))))
     (fun k a => by show X' k • j a + j (z k) = j (X k • a + z k); rw [map_add, h k]) w k a b
   have h1 := map_torusWord (MonoidHom.fst (Equiv.Perm M) (Equiv.Perm M')) w
