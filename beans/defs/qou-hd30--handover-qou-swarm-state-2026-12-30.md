@@ -10,67 +10,44 @@ tags:
     - accuracy
     - lean
 created_at: 2026-12-30T11:47:55Z
-updated_at: 2026-12-30T12:08:28Z
+updated_at: 2026-12-30T12:30:40Z
 parent: qou-s028
 related: [qou-hd24]
 ---
 
 # QOU Swarm — Living Handover Document (Dec 30, 2026)
 
-**Last Synced:** `2026-12-30T12:07:30Z` (`04:07 PST`)  
+**Last Synced:** `2026-12-30T12:30:00Z` (`04:30 PST`)  
 **Remote Living Handover Bean (`origin/cat/cat-harness/beans`):** [`qou-hd30`](https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hd30--handover-qou-swarm-state-2026-12-30.md) (parent `qou-s028`, supersedes `qou-hd24`; mirrored at [`beans/notes/handover-2026-12-30-antigravity-swarm.md`](https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/notes/handover-2026-12-30-antigravity-swarm.md))  
 **GitHub Handover Work Item:** [#18883 — Living Swarm Handover & Recovery Ledger](https://github.com/litlfred/qou/issues/18883)  
-**Primary Repository:** [`litlfred/qou`](https://github.com/litlfred/qou) (`origin/main` @ `1416b836a58edb38e00fac849ad1028ba4913e71` — post-`#21664` 5-paper `meqou-*` split, Lean `v4.35.0`, `MathlibContrib`)  
-**Secondary Repository:** [`litlfred/quantum-topology`](https://github.com/litlfred/quantum-topology) (PRs `#1`–`#15` all merged on Dec 25, live GitHub Pages at `https://litlfred.github.io/quantum-topology/`)
+**Primary Repository:** [`litlfred/qou`](https://github.com/litlfred/qou) (post-`#21664` 5-paper `meqou-*` split, Lean `v4.35.0`, `MathlibContrib`)  
+**Secondary Repository:** [`litlfred/quantum-topology`](https://github.com/litlfred/quantum-topology) (PRs `#1`–`#15` merged Dec 25, live Pages at `https://litlfred.github.io/quantum-topology/`)
 
 ---
 
-## 1. Active User Directives & Non-Negotiable Rules
-1. **NON-MERGE-MANAGER MODE (`11:50 UTC` Owner Directive — STRICT):** Another author/agent is the Merge Manager. **NEVER call `gh pr merge` on ANY PR!** Verify CI/KG/audits cleanly, **mark completed PRs Ready for Merge (`gh pr ready`)**, and leave a crisp readiness summary comment for the external Merge Manager.
-2. **Dec 30 Priority Directive:** **Prioritize fixing compute accuracy for `alpha`, `beta`, `binding`, `mass`, and `charge`, and close derivation gaps.**
-3. **Remote Bean Handover Mandate:** ALWAYS sync this handover document remotely as bean **`qou-hd30`** on `origin/cat/cat-harness/beans` (via GitHub Contents API `gh api -X PUT`) on every 20-minute report so any picking-up agent immediately sees full live state.
-4. **Plain-English Descriptions Everywhere:** NEVER cite bare PR numbers or bean IDs — ALWAYS include plain-English descriptions.
-5. **Handover Links in Every Update:** Link ALL THREE: Bean `qou-hd30`, GitHub Issue `#18883`, and local `swarm_handover.md`.
-6. **Dec 30 Repo Architecture Rules:**
-   - 5-paper split (`#21664`): `folio/meqou-{foundations,geometry-and-mass,standard-model,empirics,annexes}`, root `ACCURACY.md`, active N-table at `folio/meqou-foundations/introduction/intro-named-choices.md` (**`12` active counted choices**: `N71, N5, N69, N18, N20, N64, N73, N28, N47, N43, N44, N48`).
-   - Lean toolchain on `main`: **`leanprover/lean4:v4.35.0`** (`1,000+` general modules in `MathlibContrib`).
-   - NEVER force-push on `claude/*`, NEVER touch `deploy/*` or `.github/CODEOWNERS`, shrink-only `*baseline*.json`, `KG-UPDATE: PASS`, `Paper preflight` green, `0` unexpected deletions, strict 2-step witnesses (`0` raw float64, `selected = "none"`), single-branch `--depth=1` fetch only, `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1 nice -n 15`, clean temporary worktrees after pushing, NEVER call the `swarm` tool.
+## 1. Non-Negotiable User Directives
+1. **NON-MERGE-MANAGER MODE (STRICT):** Another author/agent is the Merge Manager. **NEVER call `gh pr merge` on ANY PR!** Verify CI/KG/audits cleanly, **mark PRs Ready for Merge (`gh pr ready`)**, and leave a crisp readiness summary comment for the external Merge Manager.
+2. **PRIORITY FOCUS:** **Fix compute accuracy for `alpha`, `beta`, `binding`, `mass`, and `charge`, and close derivation gaps** (zero fitted parameters, `selected = "none"`).
+3. **MATH & PHYSICS PROGRESS IN EVERY UPDATE:** Every status update MUST explain in plain English the concrete equations, theorems, numerical residuals, and obstructions each worker proved/tested/found — never cryptic bare PR IDs or mere assignment lists.
+4. **KEEP FOREGROUND OPEN & SYNC HANDOVER BEAN REMOTELY:** Always keep the foreground open and push this handover remotely as bean **`qou-hd30`** on `origin/cat/cat-harness/beans` + `#18883` + `swarm_handover.md` every 20 minutes.
 
 ---
 
-## 2. Live Telemetry Snapshot (`2026-12-30T12:07Z`)
-- **`origin/main` Head:** `1416b836a58e` (`#21664` *Split MEQOU into five papers*)
-- **Live Workflows:** `paper-pdf.yml` (`52743456122`, `11:47 UTC`) **SUCCESS** · `site-publish.yml` (`52738707197`, `11:16 UTC`) **SUCCESS**!
-- **Open PR Queue (`litlfred/qou`):** `100` open (`89` Ready, `11` Drafts; `0` merges by us — strict non-merge-manager compliance).
-  - **Already Verified `MERGEABLE` & Ready for External Merge Manager (by Worker 3):** `#21707` (*`SL2ClebschGordan` case collision*), `#21705` (*Target 5 step 11: cell over-counting at heavy $A$*), `#21651` & `#21656` (*spin-1/2 `1/α` bounds — `#21656` stacks 4 commits atop `#21651`*), `#21647` (*SM axioms cold QA*), `#21723`, `#21721`, `#21713`.
-  - **Conflicting `claude/*` domain PRs audited by Worker 3:** `#21513` (*surface constants of `1/α` & EW*), `#21511` (*4D $SU(3)$ area law*), `#21499` (*slot exterior cube*), `#21486` (*charged strand constant term*), `#21440` (*photon pair loop*).
-- **VM Health:** Disk **`9.5 GB` free (`90%` used)** on `/` (watch closely — old Dec 24 Lean `v4.24.0` `/tmp/qou-lean-oleans` `9.0 GB` can be purged safely if disk drops below `8 GB` since `main` is now `v4.35.0`!), RAM **`13 GB` available / `15 GB` total**, **`10/10` Dec 30 workers actively running (`0` idle, `0` errors)**.
+## 2. Live Telemetry & VM Health (`2026-12-30T12:30Z`)
+- **External Merge Manager Landings (`12:22–12:27 UTC`, `8` PRs):** `#21701` (*prove 3 letters from degree 3 under `N0+N2` & add `S0`/`S2` clauses to `StandardModel.Axioms`*), `#21727` (*bundle Items 1–3 of `prop:charm-lock-coefficient-from-bar-even-mass`*), `#21658` (*resolve `F29` regression on `n47` probe & shrink baselines*), `#21692` (*Lean `v4.35.0` 5-artifact overlay support*), `#21725`, `#21696`, `#21709`, `#21688`.
+- **Live Publish Builds:** `paper-pdf.yml` (`52743456122`) **SUCCESS** · `site-publish.yml` (`52748904797`) **SUCCESS**.
+- **VM Health:** Rescued disk from `100%` (`0` free) → **`9.6 GB` free (`90%`)** by deleting obsolete Dec 24 Lean `v4.24.0` caches (`11.3 GB`). All workers MUST remove temporary worktrees immediately after pushing (`2.7 GB` reclaimed per worker!). RAM: `9.7 GB` available / `15 GB`. **`10/10` workers actively running (`0` errors)**.
 
 ---
 
-## 3. Active 10-Worker Dec 30 Roster (`alpha`, `beta`, `binding`, `mass`, `charge` + Derivation Gaps)
-| # | Role | `conversationId` | Pillar(s) | Live Progress (`12:07 UTC`) |
-|---|---|---|---|---|
-| **1** | `Binding & Target 5 Heavy-A Accuracy` | `5fc76d77770747e65e86581979ff4f59` | Binding, $\beta$, $\alpha$ | Running — synthesizing `#21705` (*heavy-$A$ cell over-counting*), `#21677` (*`~29 MeV` Coulomb exchange*), `#21604` (*Pauli switch pairing*), & Canted-AFM (`w1-qbeta-bugs`) |
-| **2** | `Alpha 1/α Accuracy & Derivation Closer` | `6b72fb065f27ef629086f90bb521bba4` | Alpha (`1/α`) | Running — closing `1/α` Form B bar-odd loop sign, Form C Bloch-$B_3(\mathbb{C})$, `F36` torus-knot factorizability, & `qou-afb0` follow-ons |
-| **3** | `PR Readiness & Unblocking Steward` | `3554156d0dd874702222292d98660d36` | Readiness (NO merges) | Running — auditing open domain PRs (`#21707`, `#21705`, `#21651`/`#21656`, `#21513`, `#21486`, `#21440`, `#21499`, `#21511`) & verifying incoming `antigravity/*` PRs |
-| **4** | `Beta Decay Accuracy & Derivation Closer` | `5b3139117e8ccc23d76bebfe9eb78601` | Beta ($\tau_n, Q_\beta, g_A, \Delta m_{np}$) | Running — integrating `#18902`/`#18905`/`#18907`/`#18908` with `#21587` (*beta EM inventory*) & `#21595` (*atomic electron binding*) into `meqou-*` & `ACCURACY.md` |
-| **5** | `Charge, μ_p/μ_n, sin²θ_W & v_weak Closer` | `8aacc2bdd020e39a3f53c240ea2b3a48` | Charge, EM | **Committing closure PR now!** Zero-fit Cloudy-Bag chiral pion-cloud isovector exchange at $R_{\mathrm{Bor}}$ for `-96,165σ` $\mu_p/\mu_n$ + `v_weak` / $\sin^2\theta_W$ |
-| **6** | `Mass: Proton/Muon/Tau Seam F31/F33 Closer` | `4c89fb40ecd6ded81cfe30be7e24fe2d` | Mass ($m_p, m_\mu, m_\tau$) | Running — linking `#21636`/`#21637` (`2` covering ratio & `12` Guéritaud tetrahedra) to QOU axioms & attacking `+211 ppb` muon tension |
-| **7** | `Mass & Mixing: Quarks, Hadrons & CKM |V_us|` | `26250b6c92a6f2bd745916e3aa4511fc` | Mass, Beta Mixing | Running — closing last `4.5%` CKM `√q_0` / $m_d/m_s$ wall (retiring Selected `N40`) & heavy-quark/GMO accuracy |
-| **8** | `Alpha-Decay Q_α & WKB T_1/2 Accuracy` | `91532b4db7b107ec9a7c86a9a8c5434e` | Alpha Decay | Running — deriving zero-fit $S_\alpha$ preformation & `<15%` $Q_\alpha$ across 1,051 emitters using `arm_levels_probe.py` + `#21604` + `#21677`/`#21705` |
-| **9** | `Reopened N43/N48 & Nuclear Spin-Orbit Derivation` | `27bffbf30e8633865df1e4b962665dfb` | Binding, Shells | **Checking `QOU.lean` registration now!** Closing reopened `N43` (`7/7` magic numbers) using ONLY QOU objects (zero external Walecka QHD-I field) |
-| **10** | `Foundations & Active N/F-Table Derivation Closer` | `4c2c4d9d607acda22c272daa75b18d9c` | Mass, Charge, SM | Running — attacking active N/F choices (`N73` Higgs Reeb sign, `F39`, `F40`, Adelic Least Action `qou-0fgy`) |
-
----
-
-## 4. Falsified / Excluded Routes (DO NOT REPEAT)
-- Neumann–Zagier Dehn-filling cusp-cutoff on $4_1(p,q)$ (`0/12` zero-fit scales within `1σ`).
-- Single-scale R2 $T^3$ second-order $\Delta m_{np}$ shifts (`#18900` Lean-proved 5 obstructions).
-- One-body Dirac cavity / light-cone Melosh recoil for $\mu_p/\mu_n$ (`#18908` Lean-proved strictly drives $\mu_p/\mu_n$ more negative).
-- All $q$-deformed substitutes for integer `12` in `F31` (`38×–6,800×` worse).
-- Raw central `TL_4`/`TL_6` traces (`#18898` Lean-proved isospin inversion).
-- External Walecka QHD-I vector field for `N43` (honestly reopened Dec 29).
-- Discrete $s$-channel Regge towers for low-$Q^2$ $F_3^{(0)}$ (superseded by `#18905`/`#18907`).
-- Adelic least action with $q^2 + 1$ as a test (`#21652` proved empty feasible set).
+## 3. Concrete Mathematical & Physical Progress Across All 10 Workers (`12:30 UTC`)
+1. **W2 (`Alpha 1/α` — `6b72fb06`):** Passed (`allPassed: True`) 85-dps witness `alpha_em_photon_vertex_and_nonpert_bridge_probe.witness.json` + audit: **12/12 exact symbolic $H_3(q)$ doublet photon-vertex ($\sigma_0\sigma_1^{-1}$) cubic bar-odd `-h²` scalar extractions pass**, and the proton-pin cubic secant bracket linking Form C (`-0.024 ppb`) and Form B (`-0.365 ppb`) passes against Dec 29's `qou-afb0` bounds.
+2. **W4 (`Beta Decay` — `5b313911`):** Passed (`allPassed: True`) preregistered 110-dps `flint.arb` witness (`beta-decay-unified-closure-cottingham-em-and-1u-quenching.witness.json`, ball radius `2.02e-101`, `0` SymPy defects) unifying: exact $1u$ lepton trace/Wigner-$9j$/HO radial quenching for `${}^{137}\mathrm{Cs}`, Option-4 $\tau_n/\mathcal{F}t$ + Borromean-cavity $g_A$ (`#18908`) + Weinberg/Reeb $\Delta_R^V < 1\sigma$ (`#18907`), and pure-QOU Cloudy-Bag $n\text{–}p$ EM self-energy inside $\Delta m_{np}$; wiring `generate-accuracy-scorecard.py`.
+3. **W5 (`Charge / μ_p/μ_n / sin²θ_W / v_weak` — `8aacc2bd`):** Committed (`07c153b7373`) **12 pure Stage-T2 `[CommRing R]` theorems** (`QOU.StandardModel.ChargeIsospinWeinbergArakelovClosure.lean`, `0 sorryAx`) + 85-dps witness + audit covering isospin-breaking nucleon magnetic moments ($\mu_p/\mu_n$), `#21053`/`F8` Weinberg mixing angle $\sin^2\theta_W = 3/8$ criterion, and $v_{\mathrm{weak}}$ Arakelov–Hodge & free-law tail closure; running final hygiene checks before push.
+4. **W6 (`Mass F31/F33 Seam` — `4c89fb40`):** Built & passed (`allPassed: True`) `QOU.MassTheory.ProtonMuonSeamFKPCoveringAndAxisBridge.lean` (pure Stage-T2 `[CommRing R]`, `0 sorryAx`) + 85-dps witness + audit establishing FKP covering-degree `2` uniqueness, Guéritaud canonical `12` tetrahedra, and a connected $H_4(q)$ braid-axis obstruction on the `+211 ppb` (`+9.70σ`) muon seam.
+5. **W7 (`Mass & CKM |V_us|` — `26250b6c`):** Committed Step 1 (`75fc9f9fad3`) + passed (`allPassed: True`) 85-dps witness `unimodular-cup-ckm-and-mass-bridge.witness.json`: Unimodular quantum-cup CKM closure across 8 zero-fit arms (`||V†V - I_3||_∞ = 4.29e-101`, Stage-T2 identities exact to `2.86e-101`), plus GMO nonet lift & $\mathrm{BD}_1 \times \mathrm{SO}(10)$ mass bridge.
+6. **W9 (`Reopened N43/N48 Spin-Orbit` — `27bffbf3`):** Built `QOU.Nuclear.NativeOnSiteExclusionSpinOrbitMagicBridge.lean` (composing `SuperTime` `#21358` + `SpinOrbitGammaZeroGrading` + `BorromeanPointReflection` `#21341` — deriving spin-orbit natively from QOU's own on-site colour-spin exclusion WITHOUT importing external Walecka QHD-I fields!) and checking 85-dps radial Dirac–Woods–Saxon ODE convergence.
+7. **W10 (`Foundations / Adelic / N73` — `4c2c4d9d`):** Built two pure `[CommRing R]` Lean modules + audit: (i) `AdelicCyclotomicObstruction.lean` (**exact algebraic refutation of `conj:adelic-least-action`** at BOTH $\Phi_4(q)=q^2+1$ and $\Phi_8(q)=q^4+1$ on strictly non-cancelling positive pure-braid feasible sets, plus triviality at $\Phi_1,\Phi_2$), and (ii) `N73HiggsReebSignDichotomy.lean` (algebraic dichotomy for active named choice `N73` Higgs Reeb minus sign).
+8. **W1 (`Binding & Target 5 Heavy-A` — `5fc76d77`) & W8 (`Alpha Decay Q_α & WKB` — `91532b4d`):** Synthesizing heavy-$A$ cell over-counting (`#21705`) + Coulomb exchange (`#21677` `~29 MeV`) + Pauli-switch pairing (`#21604`) + Canted-AFM `(1 - I²)` across all 2,548 nuclides and 1,051 $\alpha$-emitters.
+9. **W3 (`PR Readiness Steward` — `3554156d`):** Verifying open domain PRs (`#21707`, `#21705`, `#21651`/`#21656`, `#21513`, `#21486`, `#21440`, `#21499`, `#21511`) & standing ready to mark incoming `antigravity/*` PRs Ready for the external Merge Manager.
 
