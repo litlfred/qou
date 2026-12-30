@@ -186,7 +186,7 @@ noncomputable def pawLeiDim (twice_j : ℕ) (n : ℕ) : ℕ :=
 
 /-- When `n = 2j` (the minimal tensor power), the intertwiner space
     is one-dimensional — there is a unique embedding up to scalar. -/
--- Ref: [leitnerpawloski2004] Leitner & Pawloski, "Unital Gröbner Bases over Arbitrary Commutative Ground Rings," arXiv:math/0409565
+-- Ref: [leitner2026] Pawlowski–Leitner basis (the author's construction)
 -- Auxiliary: n / 2 + (n + 1) / 2 = n for all n : ℕ.
 private lemma half_sum (n : ℕ) : n / 2 + (n + 1) / 2 = n := by omega
 

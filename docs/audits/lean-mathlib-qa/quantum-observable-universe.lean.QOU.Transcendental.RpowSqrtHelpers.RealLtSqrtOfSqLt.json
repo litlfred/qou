@@ -1,0 +1,21 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/RpowSqrtHelpers/RealLtSqrtOfSqLt.lean",
+  "verdicts": {
+    "Real.lt_sqrt_of_sq_lt": {
+      "hash": "479d5e38dce3",
+      "reuse": {
+        "result": "yes",
+        "route": "Real.lt_sqrt_of_sq_lt (Mathlib drops the 0 <= a hypothesis) (Mathlib/Data/Real/Sqrt.lean:366)",
+        "checked": "read",
+        "evidence": "Local statement `theorem Real.lt_sqrt_of_sq_lt (a x : ℝ) (ha : 0 ≤ a) (hsq : a^2 < x) : a < Real.sqrt x` is Mathlib `Real.lt_sqrt_of_sq_lt` or a one-line instance of it at the pinned rev; read, not compiled."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

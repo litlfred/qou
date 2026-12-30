@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/conj-bar-even-vertex-conjugate-mass",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:bar-even-vertex-conjugate-mass",
+  "kind": "conjecture",
+  "title": "Premise B: the mass squared of a Yukawa vertex is its coupling times the coupling of its conjugate block, and is bar-even",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-bar-involution",
+    "papers/meqou-standard-model/blocks/def-antiparticle",
+    "papers/meqou-geometry-and-mass/blocks/prop-t-from-trace-cyclicity",
+    "papers/meqou-foundations/blocks/prop-q-integers-over-vacuum-ring"
+  ],
+  "cites": [
+    "references/georgi-jarlskog1979"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "quarks",
+    "yukawa-couplings",
+    "georgi-jarlskog",
+    "conditional-hypothesis",
+    "bar-involution"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BarEvenVertexConjugateMass.BarEvenVertexConjugateMass",
+  "text": "bar-even-vertex-conjugate-mass.md",
+  "leanSource": "bar-even-vertex-conjugate-mass.lean",
+  "provenance": "authored"
+}

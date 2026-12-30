@@ -1,52 +1,9 @@
-import Mathlib.Analysis.Complex.ExponentialBounds
-import QOU.Core.A2MomentSkeletonWitness
+import MathlibContrib.LowDimTopology.YoungDiagramKernelA2MomentSkeleton
 
 /-!
-# The A2 moment skeleton alone cannot prove A2
+# `QOU.Transcendental.BraidsAndKnots.YoungDiagramKernelA2MomentSkeleton` (import shim)
 
-Covariance-kernel epic, leg A2 (bean `qou-ogrk`). Write `ν_v = Cov_Planch(N_v, ω₃)`
-for the hook-length counts. The A2 leg is `Σ_v ν_v · log v ≥ 0`. The corpus has
-measured the moment skeleton `M_0 = Σ ν_v = 0` and `M_k = Σ v^k ν_v > 0` for
-`k = 1..12`, `n ≤ 40`, and it records that this skeleton does not close A2.
-
-This file proves that statement as a theorem. Even positivity of EVERY moment
-`M_k`, `k ≥ 1`, together with `M_0 = 0`, does not imply `Σ ν_v log v ≥ 0`. A
-three-point signed measure on `{1, 2, 100}`, with weights `97, −99, 2`, has all of these
-properties and `Σ ν_v log v < 0`. Its mass and its integer moments are facts about integers and
-live in `QOU.Core.A2MomentSkeletonWitness`, over any ordered commutative ring; this module keeps
-the logarithmic moment.
-
-Scope (b), structural exclusion of a METHOD: no argument that uses only the signs
-of the integer moments of `ν` can prove A2. It says nothing about the sign of A2
-itself, which stays open; a proof must use structure of the Plancherel `ν` beyond
-its moment signs. Pure mathematics: no physical input, no fitted value.
-
-Archimedean step: T3 `log_moment_neg`. The remaining 1 statement(s) of this file are one per module in the `YoungDiagramKernelA2MomentSkeleton/` chain; import `QOU.Transcendental.BraidsAndKnots.YoungDiagramKernelA2MomentSkeleton.MomentsDoNotImplyA2` for all of them.
-
+This module moved to `MathlibContrib.LowDimTopology.YoungDiagramKernelA2MomentSkeleton` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.BraidsAndKnots.YoungDiagramKernelA2MomentSkeleton` lines keep working.
 -/
-
-namespace QOU.BraidsAndKnots.A2MomentSkeleton
-
-export QOU.Core.A2MomentSkeletonWitness (pt pt_pos moment_zero moment_pos)
-
-/-- The witness weights on the points `1, 2, 100`, as real numbers. -/
-abbrev ν : Fin 3 → ℝ := QOU.Core.A2MomentSkeletonWitness.w
-
-theorem log_moment_neg : ∑ i, ν i * Real.log (pt i) < 0 := by
-  simp only [Fin.sum_univ_three, ν, QOU.Core.A2MomentSkeletonWitness.w, pt]
-  push_cast
-  have hl2 := Real.log_two_gt_d9
-  have he := Real.exp_one_gt_d9
-  have h100 : Real.log 100 < 5 := by
-    rw [Real.log_lt_iff_lt_exp (by norm_num)]
-    have h5 : Real.exp 5 = Real.exp 1 ^ 5 := by
-      rw [← Real.exp_nat_mul]; norm_num
-    rw [h5]
-    calc (100 : ℝ) < 2.7182818283 ^ 5 := by norm_num
-      _ < Real.exp 1 ^ 5 := by
-        exact pow_lt_pow_left₀ he (by norm_num) (by norm_num)
-  simp only [Real.log_one, mul_zero, zero_add]
-  linarith
-
-
-end QOU.BraidsAndKnots.A2MomentSkeleton

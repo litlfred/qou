@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/simple-strands-split",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/simple-strands-split"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5924eeaa88ea",
+          "ts": "02a4f4eaa6ea",
+          "lean": "c67a8cdaf1d5",
+          "lean_statement": "5968899c20d9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "19e58574cbb1ffbde4a8284a9ae0839a59572c09",
+        "evidence": "Fresh reviewer compared statement, narrative proof and Lean item by item; statement and Lean agree, examples checked by hand."
+      }
+    ]
+  }
+}

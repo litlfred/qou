@@ -14,52 +14,52 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
 msgid "Stochastic Mechanics"
 msgstr ""
 
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
 msgid "Stochastic Markov kernels, pilot-wave scope, and the logarithmic-mean chain rule"
 msgstr ""
 
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
 msgid "Markov braid-closure axioms and polynomial bar-involution tables"
 msgstr ""
 
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
 msgid "Leibniz bar decomposition of $c_5$ and Temperley--Lieb Bratteli walks"
 msgstr ""
 
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
 msgid "The Markov closure map and $c_k$ extraction"
 msgstr ""
 
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
 msgid "The classical-limit functor, quantum-gap collapse, and Hochschild deformation tower"
 msgstr ""
 
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
 msgid "Wigner obstruction reduction and twisted Hochschild tables"
 msgstr ""
 
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
 msgid "The Reeb infinitesimal and motivic-Galois braid commutation"
 msgstr ""
 
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
 msgid "Classical limit: implications"
 msgstr ""
 
-#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+#: folio/meqou-standard-model/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
 msgid "Lusztig canonical basis, the AJ correspondence, and the reverse limit"
 msgstr ""

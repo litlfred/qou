@@ -14,8 +14,8 @@
   "kind": "conjecture",
   "title": "Tannaka--Krein duality for the aether",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation",
-    "papers/quantum-observable-universe/blocks/def-local-cohomology-group"
+    "papers/meqou-foundations/blocks/def-categorical-reeb-derivation",
+    "papers/meqou-geometry-and-mass/blocks/def-local-cohomology-group"
   ],
   "cites": [
     "references/reshetikhin1991"

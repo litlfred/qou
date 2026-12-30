@@ -9,9 +9,9 @@ BEFORE running any numerical evaluation.
 References:
   - Roger Bach, Damian Pope, Sy-Hwang Liou & Herman Batelaan,
     "Controlled double-slit electron diffraction", New J. Phys. 15, 033018 (2013)
-  - `folio/quantum-observable-universe/observations/proton-gravity-tests-intro.md`
-  - `folio/quantum-observable-universe/observations/w-boson-mass-discrepancy.md`
-  - `folio/quantum-observable-universe/observations/double-slit-analytical.md`
+  - `folio/meqou-empirics/observations/proton-gravity-tests-intro.md`
+  - `folio/meqou-empirics/observations/w-boson-mass-discrepancy.md`
+  - `folio/meqou-empirics/observations/double-slit-analytical.md`
 
 Precision & anti-fit discipline:
   - `mpmath` at `workdps = 80` (`OUT_DPS = 50` serialized),

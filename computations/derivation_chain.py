@@ -92,7 +92,7 @@ from q_parameter import Q as Q_0  # noqa: E402
 # hold and has NOT been re-established for the convention-D values now here
 # (2026-08-30, bean qou-46ab) — do not cite it as current cross-validation. The Lean theorem
 # `qou_markov_trace_is_jones_markov`
-# (`folio/quantum-observable-universe/mass-theory/markov-trace-frobenius-selection.lean`,
+# (`folio/meqou-standard-model/mass-theory/markov-trace-frobenius-selection.lean`,
 # sorry-free, axiomatising Wenzl / Jones Markov-trace uniqueness via a
 # `MarkovTraceUniqueness` class) proves τ_M is *the* unique
 # non-degenerate Frobenius form on H_n(q).  `from_scratch/` (different

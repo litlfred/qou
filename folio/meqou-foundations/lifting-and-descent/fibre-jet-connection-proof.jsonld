@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-fibre-jet-connection",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fibre-jet-connection",
+  "kind": "proof",
+  "title": "Proof of the connection on the first jets of a fibre bundle",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-fibre-jet-connection",
+    "papers/meqou-foundations/blocks/prf-jet-prolongation-C"
+  ],
+  "text": "fibre-jet-connection-proof.md",
+  "provenance": "authored"
+}

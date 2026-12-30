@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prf-tarski-sign-decision-depth",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:tarski-sign-decision-depth",
+  "kind": "proof",
+  "title": "Proof that finite-$ signs are decided at a finite birthday",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-tarski-sign-decision-depth",
+    "papers/meqou-annexes/blocks/def-birthday-grading",
+    "papers/meqou-annexes/blocks/def-sign-sequence-of-braid",
+    "papers/meqou-annexes/blocks/thm-conway-gonshor-sign-expansion"
+  ],
+  "leanVerified": true,
+  "text": "tarski-sign-decision-depth-proof.md",
+  "provenance": "authored"
+}

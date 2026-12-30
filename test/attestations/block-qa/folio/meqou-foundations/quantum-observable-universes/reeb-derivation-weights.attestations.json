@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/reeb-derivation-weights",
+    "path": "folio/meqou-foundations/quantum-observable-universes/reeb-derivation-weights"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4ef1a41fcc0a",
+          "ts": "05475fd4beb3",
+          "lean": "8bf3d93e79e5",
+          "lean_statement": "c9ce72e74db3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "02f09f2f47c5f24aeb738dec39a5f690bd19f600",
+        "evidence": "ReebEpsilon.derivation_weights",
+        "notes": "Parts 1 to 3 are the five clauses of the Lean theorem; the proof text follows weight_pos and weight_neg."
+      }
+    ]
+  }
+}

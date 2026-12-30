@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-symmetric-point-resolution-loss",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:symmetric-point-resolution-loss",
+  "kind": "remark",
+  "title": "The symmetric point loses resolution, not spectrum",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-symmetric-point-channel-collapse",
+    "papers/meqou-foundations/blocks/prop-physical-units-gap-linear",
+    "papers/meqou-foundations/blocks/prop-crossing-energy-gap"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-symmetric-point-channel-collapse",
+  "tags": [
+    "symmetric-point",
+    "degeneration",
+    "plancherel",
+    "stratification"
+  ],
+  "text": "symmetric-point-resolution-loss.md",
+  "provenance": "authored"
+}

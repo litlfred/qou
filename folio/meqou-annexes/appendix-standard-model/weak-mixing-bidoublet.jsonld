@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prop-weak-mixing-bidoublet",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:weak-mixing-bidoublet",
+  "kind": "proposition",
+  "title": "$W$ and $Z$ masses on the Higgs bidoublet, for every $q$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-weak-triplet-vertex",
+    "papers/meqou-standard-model/blocks/def-higgs-bidoublet-vacuum"
+  ],
+  "tags": [
+    "electroweak",
+    "weinberg-angle",
+    "custodial",
+    "w-boson",
+    "z-boson",
+    "hypercharge"
+  ],
+  "leanRef": "qou:QOU.StandardModel.WeakMixingBidoublet.weak_mixing_bidoublet",
+  "text": "weak-mixing-bidoublet.md",
+  "provenance": "authored"
+}

@@ -15,13 +15,13 @@
   "title": "Surreal-order relabelling of the crossing-energy gap, and why it does not prove a Yang--Mills mass gap",
   "uses": [
     "papers/speculative-open-problems/blocks/conj-yang-mills-mass-gap",
-    "papers/quantum-observable-universe/blocks/def-reeb-epsilon",
-    "papers/quantum-observable-universe/blocks/def-q-from-epsilon",
-    "papers/quantum-observable-universe/blocks/thm-quantum-gap-collapse",
-    "papers/quantum-observable-universe/blocks/prop-surreal-rate-calculus",
-    "papers/quantum-observable-universe/blocks/lem-surreal-squeeze",
-    "papers/quantum-observable-universe/blocks/rem-conway-normal-form",
-    "papers/quantum-observable-universe/blocks/rem-calculus-up-to-epsilon"
+    "papers/meqou-foundations/blocks/def-reeb-epsilon",
+    "papers/meqou-foundations/blocks/def-q-from-epsilon",
+    "papers/meqou-foundations/blocks/thm-quantum-gap-collapse",
+    "papers/meqou-annexes/blocks/prop-surreal-rate-calculus",
+    "papers/meqou-annexes/blocks/lem-surreal-squeeze",
+    "papers/meqou-annexes/blocks/rem-conway-normal-form",
+    "papers/meqou-annexes/blocks/rem-calculus-up-to-epsilon"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-yang-mills-mass-gap",
   "cites": [

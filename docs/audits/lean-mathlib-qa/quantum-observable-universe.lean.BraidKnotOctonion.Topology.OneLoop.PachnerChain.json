@@ -1,0 +1,21 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/BraidKnotOctonion/Topology/OneLoop/PachnerChain.lean",
+  "verdicts": {
+    "sign_mul_self": {
+      "hash": "e124f6438acc",
+      "reuse": {
+        "result": "yes",
+        "route": "Int.units_mul_self, then map by Int.cast (Mathlib/Data/Sign/Basic.lean:106)",
+        "checked": "read",
+        "evidence": "Local statement `theorem sign_mul_self (ε : ℤˣ) : ((ε : ℤ) : A) * ((ε : ℤ) : A) = 1` is Mathlib `sign_mul_self` or a one-line instance of it at the pinned rev; read, not compiled."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

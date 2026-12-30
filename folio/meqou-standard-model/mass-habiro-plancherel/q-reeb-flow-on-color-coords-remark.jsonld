@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-q-reeb-flow-on-color-coords-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:q-reeb-flow-on-color-coords-remark",
+  "kind": "remark",
+  "title": "Latitude, composition and the Heisenberg commutator for the q-Reeb flow",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/def-q-reeb-flow-on-color-coords",
+    "papers/meqou-geometry-and-mass/blocks/def-color-sector-coords",
+    "papers/meqou-foundations/blocks/def-reeb-bundle",
+    "papers/meqou-foundations/blocks/ex-q-reeb-flow"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/def-q-reeb-flow-on-color-coords",
+  "text": "q-reeb-flow-on-color-coords-remark.md",
+  "provenance": "authored"
+}

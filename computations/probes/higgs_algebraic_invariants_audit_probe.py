@@ -33,6 +33,9 @@ zero inline CODATA literals, zero fitted parameters):
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 from pathlib import Path
 import sys
@@ -238,7 +241,7 @@ def main() -> None:
     mh_sig24 = mp.mpf("0.11")
     mh_pdg22 = mp.mpf("125.25")
     mw_pdg = mp.mpf("80.3692")
-    mz_pdg = mp.mpf("91.1876")
+    mz_pdg = mp.mpf(_NI.str("M_Z_GEV_PDG2024"))
     lam_pdg24 = (mh_pdg24**2) / (two * (v_pdg**2))
     lam_sig24 = (mh_pdg24 * mh_sig24) / (v_pdg**2)
     lam_pdg22 = (mh_pdg22**2) / (two * (v_pdg**2))

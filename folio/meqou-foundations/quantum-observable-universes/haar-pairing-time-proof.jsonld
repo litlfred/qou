@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-haar-pairing-time",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:haar-pairing-time",
+  "kind": "proof",
+  "title": "Proof of the time rules for the Haar pairing",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-haar-pairing-time",
+    "papers/meqou-foundations/blocks/prf-comodule-universe"
+  ],
+  "cites": [
+    "references/majid1995",
+    "references/klimyk-schmudgen1997"
+  ],
+  "text": "haar-pairing-time-proof.md",
+  "provenance": "authored"
+}

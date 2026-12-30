@@ -43,9 +43,11 @@ convergence-side lock).
   4. Exact finite-level `N18 + N24` passivity: for every `0 ≤ x < 1` and every `M ≥ 1`,
      `P_M(1; q) - P_M(x; q) ≥ (1 - x) S_M(q) > 0`, so every strictly monotone logarithmic readout
      has strictly positive excitation energy `ΔE_M(x) > 0` above the `x = 1` vacuum.
-- **What stays conditional (why `N18` and `N32` remain active choices):**
+- **What stays conditional (why `N18` remains an active choice):**
   - `N18`: adopting the Verma single-step shift-invariance / log-determinant readout axiom itself.
-  - `N32`: adopting CPT mass equality / opposite-algebra (`Vac(V)^op`) antiparticle readout.
+  - `N32` kept the antiparticle readout until 2026-12-29. Since then the antiparticle is the dual
+    process, its mass equality is proved (`QOU.StandardModel.AntiparticleDual`), and `N32` only names
+    the root `q`.
 -/
 
 set_option autoImplicit false

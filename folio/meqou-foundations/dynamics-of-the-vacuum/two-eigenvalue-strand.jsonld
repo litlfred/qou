@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-two-eigenvalue-strand",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:two-eigenvalue-strand",
+  "kind": "proposition",
+  "title": "The antisymmetriser and the coform of a strand of degree k",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-strand-degree"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-two-eigenvalue-strand"
+  ],
+  "tags": [
+    "exterior-power",
+    "degree",
+    "hecke",
+    "volume-form",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:MathlibExt.ForceOfAStrand.exists_unique_coform",
+  "text": "two-eigenvalue-strand.md",
+  "provenance": "authored"
+}
