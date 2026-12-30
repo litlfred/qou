@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T23:22:11Z",
- "generatedBy": "preview-index.yml run 52860990884",
+ "generatedAt": "2026-12-30T23:27:50Z",
+ "generatedBy": "preview-index.yml run 52861872689",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,138 @@
  },
  "prs": [
   {
+   "number": 22094,
+   "title": "feat(standard-model): First-principles generic QOU (d, r_V, r_W, N_g) Molien/Chevalley operator-basis exhaustion & unwanted terms",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "36f9ee6535c97a8b4117a8bb8e38b2268f38e91f",
+   "branch": "antigravity/w6-molien-chevalley-operator-exhaustion-2026-12-30",
+   "updatedAt": "2026-12-30T23:27:23Z",
+   "createdAt": "2026-12-30T23:27:22Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22093,
+   "title": "bibliography,qa(stabilization): sync OA tables and remediate 4 attested cold-audit citations (qou-au2d, qou-au9r Batch 3)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "fe4cfe7690099e71682a1087a57139dad926f4b3",
+   "branch": "claude/fix-cold-audit-citations-oa-and-attested-2026-12-30",
+   "updatedAt": "2026-12-30T23:27:17Z",
+   "createdAt": "2026-12-30T23:27:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22092,
+   "title": "stabilize(witness): Wave 20 zero-drift q0Anchor + float64 drain across 20 pairs (qou-po7i)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5585fefd5d6af90b7b4ebef5a61c7de5f4d6095b",
+   "branch": "claude/stabilize-witness-assertions-q0-wave20-2026-12-30",
+   "updatedAt": "2026-12-30T23:26:47Z",
+   "createdAt": "2026-12-30T23:26:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
+   }
+  },
+  {
+   "number": 22091,
+   "title": "Precision Electron g-2: Exact 1/2/3-Loop Analytic QED, 4/5-Loop Remainder Certification, and Rb-QOU-Cs Bracketing at QOU Form-C alpha(0)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "23e316d1c0ac8fec60f07e9e62bc0d10879174e3",
+   "branch": "antigravity/w4-m27-electron-g2-3loop-exact-2026-12-30",
+   "updatedAt": "2026-12-30T23:26:38Z",
+   "createdAt": "2026-12-30T23:26:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22090,
+   "title": "StandardModel: Pillar 2 \u2014 Blind generic QOU (r_V, N_g, N_H) spectral-action heat-kernel expansion (a_0..a_6) & unwanted-term ledger",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9fcf6129414cd77c350d55b324a05221b56dcea1",
+   "branch": "antigravity/w5-spectral-action-heat-kernel-unwanted-2026-12-30",
+   "updatedAt": "2026-12-30T23:23:56Z",
+   "createdAt": "2026-12-30T23:23:55Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22089,
+   "title": "feat(standard-model): generic-r_V chiral matter anomaly exhaustion and SM uniqueness",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b33390bc96f303fa6ea664853a9a9dfc9b5d709f",
+   "branch": "antigravity/w14k-chiral-anomaly-exhaustion-2026-12-30",
+   "updatedAt": "2026-12-30T23:23:55Z",
+   "createdAt": "2026-12-30T23:23:54Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22088,
+   "title": "feat(nuclear): first-principles single-Hamiltonian Wigner-Kirkwood (ETF) nuclear pullback",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "13e2120ee0aca9641966414496d9019331f0e2b4",
+   "branch": "antigravity/w9-single-hamiltonian-wk-etf-2026-12-30",
+   "updatedAt": "2026-12-30T23:23:46Z",
+   "createdAt": "2026-12-30T23:23:45Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22087,
+   "title": "feat(standard_model): unified 114-node (115 F-slot + N-node) cross-table F+N dependency DAG & 24-root kernel bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "dc4babe943eba057b4c1e0b2b8830a57d50a3424",
+   "branch": "antigravity/w13-unified-fn-115-dag-2026-12-30",
+   "updatedAt": "2026-12-30T23:22:58Z",
+   "createdAt": "2026-12-30T23:22:57Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22086,
+   "title": "docs(folio): Wave-15 strictly disjoint Vol 1-4 integration (#22063-#22065, #22067-#22068, #22071-#22075)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "cddc54b14b980e70515369a6f5cbc5fe163fd7e8",
+   "branch": "antigravity/w7-vol1234-wave15-ntable-ftable-master-2026-12-30",
+   "updatedAt": "2026-12-30T23:22:34Z",
+   "createdAt": "2026-12-30T23:22:34Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22085,
    "title": "Pillar 4: Exact First-Principles Hochschild & Koszul Cohomology Exhaustion (HH^0, HH^1, HH^2) & Multi-Sector Kunneth Obstruction",
    "stage": "merge",
@@ -120,20 +252,6 @@
    "branch": "antigravity/w11-hochschild-koszul-cohomology-exhaustion-2026-12-30",
    "updatedAt": "2026-12-30T23:21:38Z",
    "createdAt": "2026-12-30T23:21:37Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21876,
-   "title": "mass: excited hadron resonances (Roper N*(1440), \u0394(1232), \u039b(1405)) & heavy-light/doubly-heavy baryons Koszul bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c70821352e1113826494f97090e801687ae40823",
-   "branch": "antigravity/w6-excited-hadrons-heavy-baryons-2026-12-30",
-   "updatedAt": "2026-12-30T23:21:37Z",
-   "createdAt": "2026-12-30T18:13:09Z",
    "author": "litlfred",
    "thread": {}
   },
