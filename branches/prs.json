@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T19:00:33Z",
- "generatedBy": "preview-index.yml run 52818500704",
+ "generatedAt": "2026-12-30T19:06:07Z",
+ "generatedBy": "preview-index.yml run 52819490723",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,138 @@
   }
  },
  "prs": [
+  {
+   "number": 21934,
+   "title": "feat(qcd-thermo): QCD deconfinement T_c, GMOR chiral condensate, and SU(7)_dark first-order PT & GW peak",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "72bf049f2e0ac013285de5fb5ae3a54309f9f47e",
+   "branch": "antigravity/w6-qcd-tc-chiral-condensate-dark-pt-2026-12-30",
+   "updatedAt": "2026-12-30T19:05:27Z",
+   "createdAt": "2026-12-30T19:05:26Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21930,
+   "title": "docs(build): standalone human build & verification guide (HOW-TO-BUILD.md) + live build fixes & visualizer links",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "519f7f8e6ab5b8b18277c401326fb27124066ff9",
+   "branch": "claude/how-to-build-and-verify-docs-2026-12-30",
+   "updatedAt": "2026-12-30T19:04:05Z",
+   "createdAt": "2026-12-30T19:03:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_d366d3f8742e4f4da683407b1186f947"
+   }
+  },
+  {
+   "number": 21929,
+   "title": "bib(references): enrich 32 disjoint CSL-JSON records with Crossref DOIs and journal venues (Batch 12, qou-au9r)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b0e72c59e16281d8aa9bf589b2978b40b7e85e81",
+   "branch": "claude/bibliography-csl-hygiene-batch12-2026-12-30",
+   "updatedAt": "2026-12-30T19:03:30Z",
+   "createdAt": "2026-12-30T19:03:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 21927,
+   "title": "Active N-Table Wave 2: pure Stage-T2 closures and obstructions for N64, N18(3), N73, N48, N44, N43",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9b1a7c4cf15b0a6ffa45714345781bdb4e4d728c",
+   "branch": "antigravity/w10-ntable-wave2-n64-sweep-2026-12-30",
+   "updatedAt": "2026-12-30T19:03:15Z",
+   "createdAt": "2026-12-30T19:03:13Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21926,
+   "title": "feat(nuclear): Hoyle state 3-alpha K_4 resonances, 8Be threshold & QOU q_0-sensitivity bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b50121a0dccbf7d67841440a08dd3f6264ea47ea",
+   "branch": "antigravity/w8-hoyle-state-triple-alpha-q-sensitivity-2026-12-30",
+   "updatedAt": "2026-12-30T19:03:08Z",
+   "createdAt": "2026-12-30T19:03:06Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21925,
+   "title": "feat(jwst): sub-parsec inner-throat halo subtraction, tau=7.2494 Balmer absorption deblending & broad Paschen bounds",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7c56c809001780c1c48c1859fc2b9d068f3e6417",
+   "branch": "antigravity/w13-jwst-inner-throat-halo-subtraction-2026-12-30",
+   "updatedAt": "2026-12-30T19:03:01Z",
+   "createdAt": "2026-12-30T19:03:00Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21924,
+   "title": "Strong-field horizon & throat quantum-pressure (\u2207P_Q) & local \u2207q(x) empirical census + horizon-to-parsec radial gradient bounds",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "d588cab4c5d8edb901b5eb498d1097a2b1669d44",
+   "branch": "antigravity/w14-strong-field-horizon-qp-census-2026-12-30",
+   "updatedAt": "2026-12-30T19:02:28Z",
+   "createdAt": "2026-12-30T19:02:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21923,
+   "title": "Nuclear charge radii across 33 Angeli-Marinova benchmarks, quadrupole lift, & 40Ca-48Ca anomaly bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "fa50fc4c2323470263d980ea74035d191c01ff27",
+   "branch": "antigravity/w9-nuclear-charge-radii-ca48-anomaly-2026-12-30",
+   "updatedAt": "2026-12-30T19:02:01Z",
+   "createdAt": "2026-12-30T19:01:59Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21921,
+   "title": "StandardModel: Lepton Flavor Universality (R(D), R(D*), R_K, R_{K*}, R_{e/\u03bc}(\u03c0,K)) & Exact Leptonic-GIM cLFV Ceiling (MEG II 2024 / Mu3e / Mu2e / COMET)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3bef66dc5109d8b8f913487e33498b57dd6b54eb",
+   "branch": "antigravity/w4-m15-lfu-and-clfv-2026-12-30",
+   "updatedAt": "2026-12-30T19:01:29Z",
+   "createdAt": "2026-12-30T19:01:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21920,
    "title": "gravity: gravitational lensing sum rules, TDCOSMO MST degeneracy, and chromatic nabla P_Q delay null bound",
@@ -589,20 +721,6 @@
    "branch": "antigravity/w6-excited-hadrons-heavy-baryons-2026-12-30",
    "updatedAt": "2026-12-30T18:13:10Z",
    "createdAt": "2026-12-30T18:13:09Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21875,
-   "title": "feat(standard_model,lean,docs): General QOU calibration-count theorem N_cal = 2 + k_conf^(light-quark) + (m_irr - 1)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f0bd1bbfc36ab8d9af3db5369c5c7690429677fc",
-   "branch": "antigravity/w7-general-qou-calibration-count-2026-12-30",
-   "updatedAt": "2026-12-30T18:09:33Z",
-   "createdAt": "2026-12-30T18:09:32Z",
    "author": "litlfred",
    "thread": {}
   },
