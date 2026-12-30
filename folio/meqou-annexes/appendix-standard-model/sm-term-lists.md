@@ -1,4 +1,4 @@
-The [addresses](#prop:sm-many-body-terms) say where a term can sit in general. For a mass, a binding energy, a decay and a loop of charge more is known about the form of the quantity, and the list becomes short enough to write down. Each item below states the form it assumes. [Cell terms](#meqou-standard-model:def:cell-term) $\varphi_O$ are the unique terms with $O(X) = \sum_{T \subseteq X} \varphi_O(T)$.
+The [addresses](#prop:sm-many-body-terms) say where a term can sit in general. For a mass, a binding energy, a decay and a loop of charge more is known about the form of the quantity, and the list becomes short enough to write down. Each item below states the form it assumes. [Cell terms](#meqou-foundations:def:cell-term) $\varphi_O$ are the unique terms with $O(X) = \sum_{T \subseteq X} \varphi_O(T)$.
 
 1. *Elementary masses. Take two positions of the [matter grid](#meqou-standard-model:prop:sm-constituents-complete) whose product contains a colour singlet.*
    - *With no Higgs factor the hypercharges must cancel and the two positions must not form a weak doublet. Only $(0,0)$ with itself does this, the right-handed neutrino.*
