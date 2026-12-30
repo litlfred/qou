@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T19:44:02Z",
- "generatedBy": "preview-index.yml run 52825549397",
+ "generatedAt": "2026-12-30T19:51:35Z",
+ "generatedBy": "preview-index.yml run 52827249735",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,152 @@
  },
  "prs": [
   {
+   "number": 21988,
+   "title": "qa(attestations): cold re-review 30 disjoint stale trap-* stores (qou-vstf Batch 11)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2ba4d1d20b7f72b991c7f8f32ea5923cd37d02d3",
+   "branch": "claude/vstf-batch11-trap-rereview-2026-12-30",
+   "updatedAt": "2026-12-30T19:50:37Z",
+   "createdAt": "2026-12-30T19:50:35Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
+   }
+  },
+  {
+   "number": 21987,
+   "title": "docs(koszul): wire photon-twisted BSM & generic gravity/Koszul-supertrace pullbacks (Slice K4)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "69d1e8f6da603258213f49a2078382c8c9bedea3",
+   "branch": "claude/koszul-slice-k4-bsm-gravity-paper-wiring-2026-12-30",
+   "updatedAt": "2026-12-30T19:50:35Z",
+   "createdAt": "2026-12-30T19:50:33Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
+   }
+  },
+  {
+   "number": 21986,
+   "title": "feat(bsgamma,kaon,lean): radiative B -> X_s gamma (C_7^{eff} & M_{H^+} floor) & finite 1-loop ChPT K_S -> gamma gamma closure",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7650c0cb1184b080dfe9885ccd020f1c2e23a735",
+   "branch": "antigravity/w5-bsgamma-ksgg-2026-12-30",
+   "updatedAt": "2026-12-30T19:50:09Z",
+   "createdAt": "2026-12-30T19:50:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21985,
+   "title": "CMB spectral distortions (mu & y), 217.5 GHz tSZ null crossing, and SU(7)_dark / Silk-damping audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "94c44f40d86203c2ab3ca486cf86626c903f0824",
+   "branch": "antigravity/w12-cmb-spectral-distortions-tsz-null-2026-12-30",
+   "updatedAt": "2026-12-30T19:49:40Z",
+   "createdAt": "2026-12-30T19:49:39Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21983,
+   "title": "Giant quadrupole resonance (GQR, m*/m), quadrupole EWSR, & pygmy dipole resonance (PDR) bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b33fd29a6b3f61795d78c9934191368b2112daf8",
+   "branch": "antigravity/w9-gqr-effmass-pdr-2026-12-30",
+   "updatedAt": "2026-12-30T19:48:52Z",
+   "createdAt": "2026-12-30T19:48:51Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21982,
+   "title": "feat(ftable-wave2): pure Stage-T2 [CommRing R] closures & obstructions for F43, F46, F47, F31, F36, F26",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "923e8a3c06456cd66aac2ea44085104cd582e05d",
+   "branch": "antigravity/w10-open-ftable-wave2-remaining-2026-12-30",
+   "updatedAt": "2026-12-30T19:47:38Z",
+   "createdAt": "2026-12-30T19:47:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21981,
+   "title": "feat(qcd): Stage-T2 4-loop Adler R(s) threshold staircase, Drell-Yan 1/N_c law & Z-pole R_l^0 color scaling",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "fe9d6d471622158118ecf4e88c17f1e26f6f559a",
+   "branch": "antigravity/w6-adler-r-staircase-drell-yan-2026-12-30",
+   "updatedAt": "2026-12-30T19:47:34Z",
+   "createdAt": "2026-12-30T19:47:33Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21980,
+   "title": "feat(standard_model): Quantum Metrology Triangle, Integer/Laughlin QHE Plateaus, Z_0 = 2\u03b1R_K Lock & \u03b1-Recoil Precision Cross-Check",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b7506ac2bdce488cd78ef76108b62ac7f13e65ab",
+   "branch": "antigravity/w4-m19-qmt-qhe-josephson-2026-12-30",
+   "updatedAt": "2026-12-30T19:46:27Z",
+   "createdAt": "2026-12-30T19:46:26Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21979,
+   "title": "gravity: Christodoulou nonlinear GW memory, BMS flux-balance, and LIGO/LISA/PTA horizon",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4c054d4a70912641f2c1609d3de421c4346932b7",
+   "branch": "antigravity/w11-christodoulou-gw-memory-bms-2026-12-30",
+   "updatedAt": "2026-12-30T19:46:12Z",
+   "createdAt": "2026-12-30T19:45:55Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21978,
+   "title": "feat(nuclear): Precision BBN light elements, honest 7Li problem & z=4e8 QOU q_0-sensitivity bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4c8696d5613612032d01c32e2861f5278855eade",
+   "branch": "antigravity/w8-precision-bbn-lithium-q-sensitivity-2026-12-30",
+   "updatedAt": "2026-12-30T19:44:10Z",
+   "createdAt": "2026-12-30T19:44:09Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21977,
    "title": "fix(computations): Wave 16 q0Anchor='independent' stamp + float64 cleanup across 19 probes",
    "stage": "merge",
@@ -137,20 +283,6 @@
    "branch": "antigravity/w14d-casimir-vacuum-pfa-uv-2026-12-30",
    "updatedAt": "2026-12-30T19:41:58Z",
    "createdAt": "2026-12-30T19:41:57Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21878,
-   "title": "feat(standard_model,lean): cosmological constant Koszul vacuum audit, #21770 neutrino coincidence & DESI w(z) Reeb-clock bounds",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "efd946131673174b16451ad244b30b0404c9f2d5",
-   "branch": "antigravity/w12-cosmological-constant-koszul-audit-2026-12-30",
-   "updatedAt": "2026-12-30T19:41:48Z",
-   "createdAt": "2026-12-30T18:15:36Z",
    "author": "litlfred",
    "thread": {}
   },
