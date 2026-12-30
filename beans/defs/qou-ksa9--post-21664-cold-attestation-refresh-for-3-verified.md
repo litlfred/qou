@@ -2,7 +2,7 @@
 # qou-ksa9
 $schema: bean/1.0.0
 title: Post-#21664 cold attestation refresh for 3 verified-equivalent agreement:stale blocks (degree-max-plus-homomorphism, max-plus-composition, murphy-basis)
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - qa-drain
     - stabilization
 created_at: 2026-12-30T03:58:38Z
-updated_at: 2026-12-30T03:58:38Z
+updated_at: 2026-12-30T04:38:00Z
 parent: qou-5vkl
 ---
 
@@ -27,3 +27,7 @@ All 3 remaining `agreement:stale` blocks not covered by `#21658` (`102`), `#2166
 
 ## Post-`#21664` Action
 - Once `#21664` merges, record 4-key (`md`, `ts`, `lean`, `proof_md`) cold 3-round-trip `proof-narrative-lean-equiv` attestations for `lem:degree-max-plus-homomorphism`, `prop:max-plus-composition`, and `prop:murphy-basis` (and when rebasing `#21658` onto post-`#21640` `main`, run `python3 scripts/attestation-subject-paths.py --fix` on the 2 moved stores `torus-link-simplicial-volume-zero` and `reeb-hodge-continuum-maxwell-limit`).
+
+## 2026-12-30 Wave-11 Execution (Ready PR `#21709` @ `a2b06defe881`)
+- Recorded cold 3-round-trip 4-key (`md`, `ts`, `lean`, `lean_statement`) `proof-narrative-lean-equiv` `pass` attestations across all 3 post-`#21664` `folio/meqou-foundations/` stores (`degree-max-plus-homomorphism`, `max-plus-composition`, `murphy-basis`) and verified `result-completeness-ratchet.py --check --paths ...` (`0` findings).
+- Packaged in file-disjoint Ready Non-Math PR **`#21709`** (`claude/post-meqou-split-audit-and-qa-hygiene-2026-12-30`, `Closes #21708`, head `a2b06defe881065d506ea7a86a4372ac4008fcb6`, `9/9 PASS` on `merge-guard.ts`). Close once `#21709` merges onto `origin/main`.

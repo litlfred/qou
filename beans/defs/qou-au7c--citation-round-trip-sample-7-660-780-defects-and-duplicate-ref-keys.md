@@ -1,0 +1,52 @@
+---
+# qou-au7c
+$schema: bean/1.0.0
+title: 'Citation round-trip Sample 7 ([660:780]): fix atomic-mass-gb-nf muon-pin overclaim, 4_1 simple-vs-double-pole prose, duplicate garoufalidis2013 key, Roberts TF constant cite, and 5 ref cleanups'
+status: todo
+type: bug
+priority: normal
+tags:
+    - citations
+    - stabilization
+created_at: 2026-12-30T04:33:00Z
+updated_at: 2026-12-30T04:33:00Z
+parent: qou-5vkl
+---
+
+Cold round-trip citation verification Sample 7 (`[660:780]` of `4,706` external `\cite` occurrences across `folio/meqou-*` and `folio/speculative-open-problems/` on `origin/main` @ `1416b836a58edb38e00fac849ad1028ba4913e71`, audited under `qou-au9r` Item 1 with canonical `folio/meqou-<vol>/<rest> -> folio/quantum-observable-universe/<rest>` hash-key normalization preserving bit-for-bit continuity with Samples 1–6: `[540] = 1e33be898b44b886`, `[659] = 241d3ee0fb5710fa`, `0` overlap) verified **`116 / 120` (`96.7%`)** occurrences as supported and uncovered **4** citation-scope / prose-currency / duplicate-key defects (`3` new + `1` companion to `qou-au2c` Item 3) plus **5** `folio/references/*.json` / raw-parenthetical cleanups:
+
+## 1. `[703]` `codata2022` (`folio/meqou-standard-model/mass-archimedean-realisation/atomic-mass-gb-nf-interpretation.md:10`, plus lines `9, 69, 103-107, 116, 123-124`) — Retired Muon-Pin Presented as Active "Exact Canonical Derivation Matching CODATA" (`narrow / calibration-and-overclaim-defect`)
+
+- **Current text (`atomic-mass-gb-nf-interpretation.md:9-10, 103-107, 123-124`):**
+  > `| **(constituent)** ... | $m_e$, $\mathcal{B}_K$, $q_0$, $m_\mu$ | $0.18\%$ mean error, $Z\!=\!1\!\dots\!20$, utilizing the exact muon-anchored Hecke energy |`
+  > `| **(muon-anchored)** $m_{\mathfrak{p}} = 2(m_\mu F_{\mathrm{Bor}} - 6m_e)$ | $m_e$, $q_0$, $m_\mu$ | Exact canonical derivation matching CODATA \cite{codata2022} ([unified mass formula](#conj:knot-mass-formula-unified)) |`
+  > *"The definitive resolution is the **muon-anchored Hecke energy** identity: $m_{\mathfrak{p}} = 2(m_\mu \cdot F_{\mathrm{Bor}} - 6 m_e)$, which fixes the nucleon-mass ratio $m_{\mathfrak{p}}/m_e$ natively (through the muon ratio $m_\mu/m_e$) without empirical proton calibration fits."*
+- **Concrete defects:**
+  1. Under active `CAL-1/2/3` (`qou_substrate.q_parameter`), $q_0$ is pinned by the proton Borromean assembly (`m_p/m_e`), $m_\mu$ is a *derived* conditional observable (`conj:muon-lepton-relation`), and the muon-anchored calibration is retired / on hold (`m_\mu` is not a calibration input).
+  2. Even as a conditional relation, $m_{\mathfrak{p}} = 2(m_\mu F_{\mathrm{Bor}} - 6 m_e)$ is **not** an *"Exact canonical derivation matching CODATA \cite{codata2022}"*: it is conditional on `conj:knot-mass-formula-unified` / `conj:muon-lepton-relation` and has a nonzero residual ($\sim 25\;\mathrm{ppb}$ on $m_\mu$ at proton $q_0$).
+  3. Line `69` also writes raw unlinked `\[Wenzl 1988]` instead of `\cite{wenzl1988}`.
+
+## 2. `[746]` `garoufalidis-kashaev2017` (`folio/meqou-standard-model/mass-archimedean-realisation/state-integral-residue-holomorphic-blocks.md:3`, companion `[723]` `beem-dimofte-pasquetti2014`) — Simple-Pole vs Double-Pole State-Integral Conflation on $4_1$ (`narrow / pole-order-precision`)
+
+- **Current text (`state-integral-residue-holomorphic-blocks.md:3`):**
+  > *"On Thurston's ideal triangulation of the figure-eight complement $S^3 \setminus 4_1$ into [two regular ideal tetrahedra](#meqou-geometry-and-mass:thm:figure-eight-complement), the dihedral angle structure examined in [the ideal-tetrahedron law of sines](#meqou-geometry-and-mass:thm:ideal-tetrahedron-law-of-sines) acquires a quantum counterpart in the Andersen–Kashaev state integral \cite{andersen-kashaev2014}. Closing the integration contour in the upper half-plane replaces Faddeev's quantum dilogarithm by a sum of **simple-pole residues** at $X = q^{-m}$ ($m \ge 0$), factoring the partition function into a bilinear pairing of holomorphic blocks \cite{beem-dimofte-pasquetti2014,garoufalidis-kashaev2017}."*
+- **Primary-source evidence (`library/arxiv-1304.2705v1/sections/sec-002-13-the-case-of-the-41-knot.md` Cor. 1.2 & `sec-005-21-a-residue-computation.md` eqs. `(eq.III)`–`(eq.FABmn)`):**
+  - While a *single* ideal-tetrahedron factor $\Phi_b(x)$ ($B = 1$, whose truncated $(X;q)_{M+1}$ puncture at $X = q^{-m}$ is proved algebraically in Item 1 of the block) has simple poles, the **Andersen–Kashaev figure-eight state integral** $\mathcal{I}_{4_1} = \mathcal{I}_{1,2}$ contains $\Phi_b(x)^2$ ($B = 2$) and therefore has **double poles** `(1 - e^{b^{-1}w})^{-2}` on the two-index lattice $x_{m,n} = c_b + i b m + i b^{-1} n$ ($m, n \ge 0$) — which is why taking $\operatorname{Res}_{w=0} F_{1,2,m,n}(w)$ extracts a derivative in $w$ and produces the second series $G(q)$ (carrying $1 + 2m - 4 E_1^{(m)}(q)$) alongside $g(q)$ in $\mathcal{I}_{4_1}(b) \propto b\,G(q)g(\tilde q) - b^{-1}G(\tilde q)g(q)$ (as `garoufalidis-kashaev2017.json`'s own `note` records).
+- **Fix:** Clarify in `state-integral-residue-holomorphic-blocks.md:3` that a single $\Phi_b$ factor has simple poles (giving the single-tetrahedron residue factor of Item 1), whereas the two-tetrahedron $4_1$ integrand $\Phi_b^2$ has double poles on $c_b + i b \mathbb{N} + i b^{-1}\mathbb{N}$ whose residues produce the $(g, G)$ bilinear block pair of `garoufalidis-kashaev2017`.
+
+## 3. `[774]` `garoufalidis2013` (`folio/meqou-standard-model/mass-archimedean-realisation/stokes-dt-bps-bridge.md:15`) vs `[746]` `garoufalidis-kashaev2017` — Duplicate Bibliography Record for `arXiv:1304.2705` (`duplicate-reference-key`)
+
+- `folio/references/garoufalidis2013.json` (`"FROM STATE INTEGRALS TO q-SERIES"`, `issued: 2013`, `URL: https://arxiv.org/abs/1304.2705`, ALL-CAPS title, no journal/volume/pages/DOI) and `folio/references/garoufalidis-kashaev2017.json` (`"From State Integrals to q-Series"`, *Mathematical Research Letters* 24(3), 781–801, 2017, DOI `10.4310/MRL.2017.v24.n3.a8`, `URL: https://arxiv.org/abs/1304.2705`) are duplicate bibliography entries for the exact same Garoufalidis–Kashaev paper (`docId: arxiv-1304.2705v1`).
+- **Blast radius (2 blocks):** `folio/meqou-standard-model/mass-archimedean-realisation/stokes-dt-bps-bridge.{md,ts}` and `folio/speculative-open-problems/q-geometric-langlands/modular-s-transform-q-q-tilde.{md,ts}`. Repoint both to `garoufalidis-kashaev2017` and retire `folio/references/garoufalidis2013.json` via `scripts/retire-to-fsh-guts.sh`.
+
+## 4. `[706]` / `[739]` (`isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.md:3`, `isobaric-qbeta-wigner-tfs-conjecture.md:3`, plus `lipkin-nogami-shared-core-qbeta-qalpha-conjecture.md:4`) — Variational Constant $c_{\mathrm{TF}}^{\mathrm{var}} = \frac{1225}{144(12\pi)^{2/3}}$ Cited Only to `\cite{thomas1927-tf}` (`companion to qou-au2c Item 3`)
+
+- Attaches `\cite{thomas1927-tf}` directly to the closed-form rational screening constant $c_{\mathrm{TF}}^{\mathrm{var}} = \frac{1225}{144(12\pi)^{2/3}} \approx 0.756635$. L. H. Thomas (1927) introduced the Thomas–Fermi functional and numerically integrated the exact TF ODE ($c_{\mathrm{TF}} \approx 0.768745$), whereas $\frac{1225}{144(12\pi)^{2/3}}$ is R. E. Roberts's variational trial-function constant from $\phi(x) = (1 + a\sqrt{x})e^{-a\sqrt{x}}$ (`roberts_thomas_fermi_virial_c_TF`, R. E. Roberts, *Phys. Rev.* 170, 8–11, 1968, DOI `10.1103/PhysRev.170.8`).
+
+## 5. Reference Metadata & Raw-Parenthetical Cleanups Surfaced in `[660:780]`
+
+1. **`folio/references/kashaev-tirkkonen2014.json` (`[719]`):** Key carries wrong year `2014` for Kashaev & Tirkkonen, *"A proof of the volume conjecture on torus knots"*, *Zap. Nauchn. Sem. POMI* 269 (2000), 262–268; English transl. *J. Math. Sci.* 115(1) (2003), 2033–2036, DOI `10.1023/A:1022521608092` (explicitly noted in `kashaev-tirkkonen2014.json`; cited in 3 blocks: `torus-knot-kashaev-invariants`, `b1-torus-knot-rows-theorem`, `modular-s-transform-q-q-tilde`).
+2. **`folio/references/klein1888.json` (`[725]`):** Key year `1888` (Morrice English translation) disagrees with `issued: 1884` and German title *"Vorlesungen über das Ikosaeder..."*; `publisher: "B. G. Teubner"` (Leipzig, 1884) is omitted.
+3. **`folio/references/an-juno2016.json` (`[668]`) & `folio/references/pdg2024.json` (`[686, 695, 696, 742]`):** Second `author` element has empty `family`/`given` (or literal collaboration dict lacking `family`/`literal` formatting), rendering a trailing comma (`An, Fengpeng, :`, `Navas, S., :`).
+4. **`folio/references/garoufalidis-gu-marino2023peacock.json` (`[690]`):** `note` refers to `eq. (5.59a)` / `(5.60)` and `§5.6`, whereas in `library/arxiv-2012.00062v3` global equation numbers `(59a)` and `(60)` are in `§3.1` (*The $4_1$ knot when $u = 0$*).
+5. **Raw inline parentheticals in `[745]` `folio/meqou-empirics/observations/fine-structure-data.md:5-6`:** `(Parker et al., 2018)` (*Science* 360, 191–195, 2018, Cs-133 recoil $\alpha^{-1}$) and `(Morel et al., 2020)` (*Nature* 588, 61–65, 2020, Rb-87 recoil $\alpha^{-1}$) appear as unlinked prose parentheticals rather than `\cite{...}` bibliography entries.

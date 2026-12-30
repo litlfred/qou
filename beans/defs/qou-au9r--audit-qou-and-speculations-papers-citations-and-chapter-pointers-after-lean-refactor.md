@@ -9,7 +9,7 @@ tags:
     - lean-hierarchy
     - citations
 created_at: 2026-12-28T04:30:00Z
-updated_at: 2026-12-30T04:04:00Z
+updated_at: 2026-12-30T04:38:00Z
 parent: qou-tcvs
 # unblocked 2026-12-29 (core #1028, sci #386, qou #21091 merged)
 ---
@@ -127,3 +127,14 @@ Ran all five repository bibliography/citation gates read-only on `origin/main` @
     3. `[641]` `quantum-observable-universes/qou-axioms-notes.md:7` (`\cite{zhang1998}`, plus `folio/references/zhang1998.json` `note`) — companion occurrence of **`qou-au2c` Item 3** (`zhang1998.json` `note` itself calls $n \ge 2$ Artin–Schelter regular, whereas Artin–Schelter regularity requires polynomial growth by definition, holding only at $n = 2$).
     4. `[548]` `speculative-open-problems/p-vs-np-framing/pnp-cost-model-identification.md:4` (`\cite{freedman2003, aharonov2009}`, second key `freedman2003`) — second-key occurrence of **`qou-au3c` Item 3**.
   - **Defect bean filed:** **`qou-au6c`** (also recording metadata cleanups on `nogga2003.json`, `crampe-poulain-dandecy2020.json`, and `sniady2006asymptotics.json`, plus confirming `dumbrajs1983` and `ericson-weise1988` exist in `folio/references/` to close `qou-au5c` Item 3).
+
+## 2026-12-30 Wave-11 Sample 7 (`[660:780]` of `4,706`, Cumulative `780 / 4,706` = `16.6%`) + Post-`#21664` OA-Audit Root Fix (`#21709`)
+- **Post-`#21664` `meqou-*` hash-continuity check:** Normalizing `folio/meqou-<vol>/<rest>` to `folio/quantum-observable-universe/<rest>` in the deterministic `sha256(f"{canonical_rel}:{occ_idx}:{cite_key}")` key preserves **100% continuity** across `#21664` (`4,706` total external `\cite` occurrences on `origin/main @ 1416b836a58`, `[540] = 1e33be898b44b886` and `[659] = 241d3ee0fb5710fa` bit-for-bit identical to Sample 6, `0` overlap with `[0:660]`). Also updated `scripts/audit-open-access-bibliography.py` in Ready PR **`#21709`** (`a2b06defe881`, `9/9 PASS`) to scan all 5 `folio/meqou-*` paper roots (`1,865` cited references).
+- **Sample 7 (`[660:780]`, `120` occurrences: `QOU = 112`, `Speculations = 8`, `105` distinct keys):**
+  - **`116 / 120` (`96.7%`) verified as supported** (including held primary-source checks on `garoufalidis-gu-marino2023peacock` §3.1 eqs. `(51), (59a), (60)` `[690]`, `kangleeleeoh2002` §4 Prop. 4.3 `[691]`, `garoufalidis-kashaev-descendants2023` Abstract & §3 `[697]`, `bezdek-reid2013` Thm. 1(i) `[698]`, `ito-rosengren-terwilliger2014` Def. 4.1 `[712]`, `yekutieli2015-twisted-dq` Thms. 0.10.1 & 11.1 `[721]`, `malkin2021` Ch. 1 `[728]`, `dimofte-gukov2010` §2.2 eqs. `(2.15)`–`(2.17)` `[732]`, `squier1984` Theorem p. 199 & §3 eq. `(6)` p. 201 `[747]`, `taylor-woodward2005` Thm. 9.0.6 `[752]`, `arxiv-hep-th-0306165v1` §5.3 `[773]`, `garoufalidis2013` §1.1 & §1.3–1.4 `[774]`).
+  - **`4 / 120` (`3.3%`) `narrow / calibration-pole-duplicate-and-attribution-drift`:**
+    1. `[703]` `meqou-standard-model/mass-archimedean-realisation/atomic-mass-gb-nf-interpretation.md:10` (`\cite{codata2022}`, plus lines `9, 69, 103-107, 116, 123-124`) — presents retired muon-anchored calibration (`m_\mu` as input) as active *"Exact canonical derivation matching CODATA \cite{codata2022}"* / *"The definitive resolution"*, plus raw unlinked `\[Wenzl 1988]` on line 69.
+    2. `[746]` `meqou-standard-model/mass-archimedean-realisation/state-integral-residue-holomorphic-blocks.md:3` (`\cite{beem-dimofte-pasquetti2014,garoufalidis-kashaev2017}`) — describes the two-tetrahedron $4_1$ Andersen–Kashaev contour evaluation as *"a sum of simple-pole residues at $X = q^{-m}$"*, whereas in `library/arxiv-1304.2705v1` (§1.3 Cor. 1.2 & §2.1 eq. `(eq.FABmn)` at $(A,B)=(1,2)$) $\Phi_b(x)^2$ has **double poles** `(1 - e^{b^{-1}w})^{-2}` on $c_b + i b\mathbb{N} + i b^{-1}\mathbb{N}$ (producing the derivative block $G(q)$ alongside $g(q)$).
+    3. `[774]` `meqou-standard-model/mass-archimedean-realisation/stokes-dt-bps-bridge.md:15` (`\cite{garoufalidis2013}`) — `folio/references/garoufalidis2013.json` (`arXiv:1304.2705`) is an incomplete ALL-CAPS duplicate of `folio/references/garoufalidis-kashaev2017.json` (*Math. Res. Lett.* 24(3), 781–801, 2017, `arXiv:1304.2705`; 2 blocks to repoint).
+    4. `[706]` / `[739]` (`isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.md:3`, `isobaric-qbeta-wigner-tfs-conjecture.md:3`, companion to `qou-au2c` Item 3) — cites `\cite{thomas1927-tf}` alone for Roberts's 1968 variational trial constant $c_{\mathrm{TF}}^{\mathrm{var}} = rac{1225}{144(12\pi)^{2/3}}$ (*Phys. Rev.* 170, 8–11, 1968).
+  - **Defect bean filed:** **`qou-au7c`** (also recording metadata/raw-cite cleanups on `kashaev-tirkkonen2014.json`, `klein1888.json`, `an-juno2016.json`, `pdg2024.json`, `garoufalidis-gu-marino2023peacock.json`, and `observations/fine-structure-data.md:5-6`).
