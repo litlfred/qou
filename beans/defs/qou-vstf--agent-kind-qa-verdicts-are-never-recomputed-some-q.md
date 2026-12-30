@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-09-04T22:05:10Z
-updated_at: 2026-12-30T11:55:00Z
+updated_at: 2026-12-30T12:21:00Z
 parent: qou-5vkl
 ---
 
@@ -262,3 +262,9 @@ Key findings:
 2. **Batch 2 (Orphaned `.attestations.json` retirement — `138` files):** Remove the `135` blockless `.attestations.json` stores across `meqou-*` + `speculative-open-problems` and the `3` remaining `quantum-observable-universe/appendix-qvalues/*.attestations.json` stores (after `#21709` removes `q-geometric-langlands/*`).
 3. **Batch 3 (Stale `trap-*` / exposition `fail` re-adjudication — `715` stale `fail`s incl. `338` quote-absent):** Cold-review drained `trap-superlative` (`301`), `trap-nonspeakable` (`117`), `trap-thesis-restatement` (`98`), `trap-closing-aphorism` (`64`), `trap-em-dash` (`37`), `trap-meta-commentary` (`33`), `trap-negation-contrast` (`29`), `trap-triples` (`20`), `trap-rhetorical-pivot` (`9`), `expo-milnor-clarity` (`5`), `voice-statement-no-interpretation` (`2`).
 4. **Batch 4 (Stale `proof-*` & missing-`field_hash` `fail` re-adjudication — `131` stale `fail`s):** Cold-review the remaining stale `proof-narrative-lean-equiv` (`86` gross, `~65` net of open PRs), `wall-side-proof` (`17`), `proof-statement-integrity` (`14`), `proof-substantive` (`12`), and the `3` missing-`field_hash` `proof-no-false-premise` fails (`jet-filtration-binding-extensive`, `magic-A-binding-formula`, `three-calibration-inputs`).
+
+### 2026-12-30T12:21Z — Batch 2 Ready PR #21740 Opened (Worker S7, `qou-sw29`)
+- Opened file-disjoint Ready PR **#21740** (Closes #21739, head `5a0064d2ae6342d1141c0864494a9a39ec6804da`, `merge-guard` `9/9 PASS`):
+  - Archived **`137`** verified orphaned/superseded `.attestations.json` stores (`131` across `meqou-*` + `speculative-open-problems`, `6` under `quantum-observable-universe/{appendix-qvalues,q-geometric-langlands}`) byte-identically to `cat/cat-harness/fsh-guts @ d155f88d242` (`fsh-guts/deprecated/orphaned-attestations/`) via `scripts/retire-to-fsh-guts.sh` (`fsh-guts-deletion-guard.py --base origin/main`: `OK`).
+  - Relocated **`1`** 4-key byte-matching moved store (`sdp-weak-duality-proof.attestations.json`: `appendix-mass-binding-algorithms -> appendix-finite-duality`) and updated `subject.id`/`subject.path`.
+  - Combined with `#21709` (`3` stores), **`141 / 141` (`100%`)** of MEQOU + `speculative-open-problems` + legacy `quantum-observable-universe` blockless `.attestations.json` stores are retired or relocated (leaving only 1 companion-paper store `unital-groebner-bases/unital-groebner-bases-chapter/buchberger-converse.attestations.json`).
