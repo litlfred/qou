@@ -243,6 +243,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/beta-decay-unified-closure-cottingham-em-and-1u-quenching.witness.json", "§3.4a, §4 (zero-fit unified beta closure combining Bring 3A/3B |V_ud| x Dirac-cavity g_A^(0) x LowQ2HadronicF3Box Delta_R^V x Option-4 recoil, pure-QOU Cloudy-Bag GLR n-p EM self-energy -0.885 MeV +0.72 sigma BMW2015 inside [-1.30,-0.58] MeV, & exact 1u Wigner-9j tetrahedral + HO + Landau-Migdal quenching, selected = none, conditional)"),
     ("computations/nuclear/wave2-cm-recoil-bohr-wheeler-2548-binding.witness.json", "§3.1b, §3.2c, §3.4b, §3.5b, §4 (zero-fit Wave-2 HO CM recoil + deformed Nilsson AM-GM + Bohr-Wheeler Coulomb + 2-body Casimir 2,542/2,548 binding 0.1145% med / 9.87 ppm rest-mass, bare two-mass 1,009 Q_beta 13.28% & 1,051 Q_alpha 14.73%, S_2n 3.24%, S_2p 5.62%, 37-mirror Coulomb 3.73% & 0.0 strong mirror, selected = none, conditional)"),
     ("computations/nuclear/target5-heavy-a-n44-hinge-exchange-synthesis.witness.json", "§3.1b, §3.2c, §3.4b, §3.5b, §4 (zero-fit zero-recoil Target 5 synthesis: N44 edge-share hinges + Slater Coulomb exchange + Pauli-switch PS1 + Canted AFM (1-I^2) + all3 FCC + consistent RMF C_SO(15.818 MeV/A); closes +28.87 MeV heavy over-binding by 98.4%-99.0% with 0.2199% / 0.1981% binding, 13.64% bare Q_beta, 12.90% bare Q_alpha, 1.92% mirror Coulomb & 0.0 strong mirror, selected = none, conditional)"),
+    ("computations/nuclear/target5-tv-n44-light-heavy-closure.witness.json", "§3.1b, §3.2c, §3.4b, §3.5b, §4 (zero-fit cm=0 Target 5 P4 light+heavy closure: Tier-1 Turaev-Viro N44 edge-hinge gluing s(e) = u^(4-k)/[2]_q + capped A >= 16 closed-Td FCC + zero-mean binomial Kramers + Canted AFM + Pauli-switch PS1 & Tier-2 Slater exchange + consistent RMF C_SO, cross-checked by pure Tier-1 Kenyon-Reeb C_K: 2,542 binding 0.1279% med / 11.02 ppm rest-mass, A = 2..16 6.83%, A = 151..270 0.0795%, 1,009 Q_beta 13.55%, 1,051 Q_alpha 12.66%, 37-mirror 1.92% & 0.0 strong mirror, selected = none, conditional)"),
     ("computations/nuclear/superheavy-magic-and-charge-radii.witness.json", "§3.2c, §3.3a, §4 (zero-fit continuum 2pi-diffuseness nuclear charge radii 0.628% med across 15 Angeli-Marinova benchmarks, 48Ca neutron skin +0.29 sigma CREX, 208Pb -1.26 sigma PREX-2, & superheavy 45-subshell Z=126/N=184 island with universal Z=120 exclusion, selected = none, conditional)"),
     ("computations/standard_model/muon-lepton-radiative-bridge.witness.json", "§3.1a, §4 (zero-fit three-pin (m_p, m_mu, 1/alpha) obstruction triangle refuting Route I at -3520.5 sigma & Route II at +520.1 sigma, isolating Route III decoupled muon shift -211.21 ppb, & Koide pole-mass radiative bridge R2a +0.44 sigma PDG24, selected = none, conditional)"),
     ("computations/standard_model/bring-curve-cp-and-heavy-quark-bridge.witness.json", "§3.1a, §3.4a, §4 (zero-fit Bring-curve CKM CP & Unitarity Triangle |V_td/V_ts| +0.01 sigma, |V_td| +0.08 sigma, |V_cb| +0.48 sigma, J_CP -0.86 sigma, gamma -0.50 sigma, alpha_UT -0.32 sigma, & heavy-quark 2-loop GBGS m_t^pole -0.195 sigma / m_c(m_c) +0.589 sigma F11 bridge, selected = none, conditional)"),
@@ -1490,6 +1491,16 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     _t5_a5 = t5nh["arms"]["arm_5_all3_canted_afm_dedup_p3_ps1"]
     _t5_a6 = t5nh["arms"]["arm_6_all3_canted_afm_6v_hinge_p3_ps1"]
     _t5_vc = t5nh["verification_checks"]
+    t5tv = loaded["computations/nuclear/target5-tv-n44-light-heavy-closure.witness.json"]["data"]
+    _t5p4_a0 = t5tv["arms"]["arm_0_L1_slater_exchange_unshared_ref"]
+    _t5p4_a1 = t5tv["arms"]["arm_1_tv_n44_all4_odd_mid_ref"]
+    _t5p4_a2 = t5tv["arms"]["arm_2_sym_binom_kramers_all4"]
+    _t5p4_a3 = t5tv["arms"]["arm_3_capped_a16_raw_kramers_p2_ps1"]
+    _t5p4_a4 = t5tv["arms"]["arm_4_capped_a16_sym_binom_p3_no_ps1"]
+    _t5p4_a5 = t5tv["arms"]["arm_5_capped_a16_sym_binom_p3_ps1"]
+    _t5p4_a7 = t5tv["arms"]["arm_7_kenyon_reeb_crosscheck"]
+    _t5p4_vc = t5tv["verification_checks"]
+    _t5p4_dc = t5tv["derived_constants_85dps"]
     _t5_dc = t5nh["derived_constants_85dps"]
     shcr = loaded["computations/nuclear/superheavy-magic-and-charge-radii.witness.json"]["data"]
     mlrb = loaded["computations/standard_model/muon-lepton-radiative-bridge.witness.json"]["data"]
@@ -1939,6 +1950,18 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"closes `+28.87 MeV` heavy-$A$ exchange over-binding by **`{_fmt_fixed(_m(_t5_vc['heavy_overbinding_closure_pct_arm3']), 1)}%`**; "
         f"exact mirror strong symmetry `{_t5_vc['max_mirror_strong_diff_MeV_all_8_arms']}` across `{_t5_vc['n_mirror_doublets_checked']}` $T=\\tfrac{{1}}{{2}}$ doublets, "
         f"mirror Coulomb **`{_fmt_fixed(_m(_t5_a5['mirror_37_coulomb_median_pct']), 2)}%`** med) |"
+    )
+    mass_band_rows.append(
+        f"| Zero-CM-recoil (`cm = 0`) Turaev–Viro N44 edge-hinge gluing + capped $A\\ge 16$ closed-$T_d$ FCC + zero-mean binomial Kramers + Slater exchange arm (`0` fit, `selected = none`; "
+        f"Tier-1 Kenyon–Reeb $C_K(q_0)$ Arm 7 `{_fmt_fixed(_m(_t5p4_a7['rest_mass_2542_median_ppm']), 2)} ppm`, "
+        f"Arm 4 without Pauli-switch `{_fmt_fixed(_m(_t5p4_a4['rest_mass_2542_median_ppm']), 2)} ppm`, "
+        f"Arm 5 RMF + Pauli-switch shown; [witness](computations/nuclear/target5-tv-n44-light-heavy-closure.witness.json)) | `{int(_t5p4_a5['n_2542'])}` | "
+        f"— | **`{_fmt_fixed(_m(_t5p4_a5['rest_mass_2542_median_pct']), 5)}%`** (**`{_fmt_fixed(_m(_t5p4_a5['rest_mass_2542_median_ppm']), 3)} ppm`**) | "
+        f"`{_fmt_ppq(_m(_t5p4_a5['rest_mass_2542_median_pct']) / HUNDRED)}` | — | — | "
+        f"**[Conditional](folio/meqou-annexes/notation/glossary-estimate-status.md)** (`0` fit, `cm = 0`, Tier-1 `QOU.Nuclear.TuraevViroN44HingeGluingAndLightClusterClosure` + Tier-2 zero-fit Slater exchange / RMF / Strutinsky–Nilsson / TFSD; "
+        f"`2,548`-nuclide med `{_fmt_fixed(_m(_t5p4_a5['rest_mass_2548_median_pct']), 5)}%`; "
+        f"binding **`{_fmt_fixed(_m(_t5p4_a5['binding_2542_median_pct']), 4)}%`** all / **`{_fmt_fixed(_m(_t5p4_a5['band_A_2_16_median_pct']), 2)}%`** $A=2\\text{{--}}16$ / **`{_fmt_fixed(_m(_t5p4_a5['band_A_151_270_median_pct']), 4)}%`** $A=151\\text{{--}}270$ passing all three Target 5 P4 gates; "
+        f"bit-exact `{_t5p4_vc['max_mirror_strong_diff_MeV_all_8_arms']}` strong mirror symmetry & **`{_fmt_fixed(_m(_t5p4_a5['mirror_37_coulomb_median_pct']), 2)}%`** mirror Coulomb across `{_t5p4_vc['n_mirror_doublets_checked']}` doublets) |"
     )
 
     cond_ledger_rows: list[str] = []
@@ -2484,6 +2507,20 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"exact `{_t5_vc['max_mirror_strong_diff_MeV_all_8_arms']}` strong mirror symmetry & **`{_fmt_fixed(_m(_t5_a5['mirror_37_coulomb_median_pct']), 2)}%`** mirror Coulomb across `{_t5_vc['n_mirror_doublets_checked']}` doublets) | `{int(_t5_a5['n_2542'])}` | — | — | "
         f"**`{_fmt_fixed(_m(_t5_a5['binding_2542_mean_pct']), 3)}%` / `{_fmt_fixed(_m(_t5_a5['binding_2542_median_pct']), 4)}%`** | "
         f"`{_fmt_ppq(_m(_t5_a5['binding_2542_median_pct']) / HUNDRED)}` | **[Conditional]({gl_rel})** (`QOU.Nuclear.Target5HeavyAN44HingeExchangeSynthesis`, [witness](computations/nuclear/target5-heavy-a-n44-hinge-exchange-synthesis.witness.json)) |"
+    )
+    binding_3d_band_rows.append(
+        f"| **Full `2,548`-nuclide ($A = 2\\dots 270$) zero-CM-recoil (`cm = 0`) Turaev–Viro N44 edge-hinge gluing + capped $A \\ge 16$ closed-$T_d$ FCC + zero-mean binomial Kramers + Slater exchange binding** (`0` fit, `0` mass switches, `selected = none`; "
+        f"Tier-1 N44 edge share $s_4 = 1/[2]_{{q_0}}$ removes `{_fmt_fixed(_m(_t5p4_dc['bulk_hinge_removal_fraction']) * HUNDRED, 2)}%` bulk hinge weight, collapsing Slater-exchange heavy-$A$ residual `+{_fmt_fixed(_m(_t5p4_a0['mean_signed_residual_A_151_270_MeV']), 2)}` $\\to$ `+{_fmt_fixed(_m(_t5p4_a5['mean_signed_residual_A_151_270_MeV']), 2)} MeV` and `A >= 50` RMS `{_fmt_fixed(_m(_t5p4_a0['rms_residual_A_ge_50_MeV']), 2)}` $\\to$ **`{_fmt_fixed(_m(_t5p4_a5['rms_residual_A_ge_50_MeV']), 2)} MeV`** (**`{_fmt_fixed(_m(_t5p4_vc['rms_A_ge_50_collapse_factor_arm0_to_arm5']), 2)}x`**); "
+        f"Arm 5 RMF + Pauli-switch **`{_fmt_fixed(_m(_t5p4_a5['binding_2542_median_pct']), 4)}%`** (`2,548` med `{_fmt_fixed(_m(_t5p4_a5['binding_2548_median_pct']), 4)}%`, `{int(_t5p4_a5['within_0p5pct_2542_count'])}/{int(_t5p4_a5['n_2542'])}` $\\le 0.5\\%$, `{int(_t5p4_a5['within_1pct_2542_count'])}/{int(_t5p4_a5['n_2542'])}` $\\le 1\\%$); "
+        f"Arm 4 without Pauli-switch **`{_fmt_fixed(_m(_t5p4_a4['binding_2542_median_pct']), 4)}%`**; "
+        f"pure Tier-1 Kenyon–Reeb $C_K(q_0)$ Arm 7 **`{_fmt_fixed(_m(_t5p4_a7['binding_2542_median_pct']), 4)}%`** (zero RMF solve); "
+        f"bands $A=2\\text{{--}}16$ **`{_fmt_fixed(_m(_t5p4_a5['band_A_2_16_median_pct']), 2)}%`** (Arm 3 `{_fmt_fixed(_m(_t5p4_a3['band_A_2_16_median_pct']), 2)}%`, Arm 4 `{_fmt_fixed(_m(_t5p4_a4['band_A_2_16_median_pct']), 2)}%`, vs odd-only midpoint `{_fmt_fixed(_m(_t5p4_a1['band_A_2_16_median_pct']), 2)}%`), "
+        f"$17\\text{{--}}56$ `{_fmt_fixed(_m(_t5p4_a5['band_A_17_56_median_pct']), 2)}%`, $57\\text{{--}}150$ `{_fmt_fixed(_m(_t5p4_a5['band_A_57_150_median_pct']), 3)}%`, $151\\text{{--}}270$ **`{_fmt_fixed(_m(_t5p4_a5['band_A_151_270_median_pct']), 4)}%`** (Arm 4 **`{_fmt_fixed(_m(_t5p4_a4['band_A_151_270_median_pct']), 4)}%`**) — `4` arms pass all three Target 5 P4 gates simultaneously; "
+        f"$S_{{2n}}$ `{_fmt_fixed(_m(_t5p4_a5['s2n_median_pct']), 2)}%`, $S_{{2p}}$ `{_fmt_fixed(_m(_t5p4_a5['s2p_median_pct']), 2)}%`; "
+        f"bit-exact `{_t5p4_vc['max_mirror_strong_diff_MeV_all_8_arms']}` strong mirror symmetry & **`{_fmt_fixed(_m(_t5p4_a5['mirror_37_coulomb_median_pct']), 2)}%`** mirror Coulomb across `{_t5p4_vc['n_mirror_doublets_checked']}` doublets; "
+        f"bare two-mass `1,009` $Q_{{\\beta^-}}$ **`{_fmt_fixed(_m(_t5p4_a5['qbeta_1009_bare_two_mass_median_pct']), 2)}%`** & `1,051` $Q_\\alpha$ **`{_fmt_fixed(_m(_t5p4_a5['qalpha_1051_bare_two_mass_median_pct']), 2)}%`** (Arm 4 **`{_fmt_fixed(_m(_t5p4_a4['qalpha_1051_bare_two_mass_median_pct']), 2)}%`**)) | `{int(_t5p4_a5['n_2542'])}` | — | — | "
+        f"**`{_fmt_fixed(_m(_t5p4_a5['binding_2542_mean_pct']), 3)}%` / `{_fmt_fixed(_m(_t5p4_a5['binding_2542_median_pct']), 4)}%`** | "
+        f"`{_fmt_ppq(_m(_t5p4_a5['binding_2542_median_pct']) / HUNDRED)}` | **[Conditional]({gl_rel})** (Tier-1 `QOU.Nuclear.TuraevViroN44HingeGluingAndLightClusterClosure` + Tier-2 zero-fit Slater/RMF/Strutinsky/TFSD, [witness](computations/nuclear/target5-tv-n44-light-heavy-closure.witness.json)) |"
     )
     _sh_rmf = shcr["superheavy_island_of_stability_45_subshells"]["walecka_qhd1_C_SO_RMF"]
     _sh_ck = shcr["superheavy_island_of_stability_45_subshells"]["kenyon_reeb_C_K_q0"]
@@ -5641,6 +5678,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"zero-recoil synthesis (N44 edge-share hinges + Slater Coulomb exchange + Pauli-switch `PS1` + Canted-AFM $(1-I^2)$ + Kramers deduplication) collapses `L1+exchange` `{_fmt_fixed(_m(_t5_a1['qbeta_1009_bare_two_mass_median_pct']), 2)}%` $\\to$ **`{_fmt_fixed(_m(_t5_a5['qbeta_1009_bare_two_mass_median_pct']), 2)}%`** "
         f"(Arm 5, signed med `{_fmt_fixed(_m(_t5_a5['qbeta_1009_bare_two_mass_signed_median_keV']), 1, signed=True)} keV`, $\\mathrm{{ee}}\\to\\mathrm{{oo}}$ `{_fmt_fixed(_m(_t5_a5['qbeta_ee_to_oo_median_pct']), 2)}%`, $\\mathrm{{oo}}\\to\\mathrm{{ee}}$ `{_fmt_fixed(_m(_t5_a5['qbeta_oo_to_ee_median_pct']), 2)}%`, odd-$A$ `{_fmt_fixed(_m(_t5_a5['qbeta_odd_A_median_pct']), 2)}%`) alongside **`{_fmt_fixed(_m(_t5_a5['binding_2542_median_pct']), 4)}%`** binding & **`{_fmt_fixed(_m(_t5_a5['mirror_37_coulomb_median_pct']), 2)}%`** mirror Coulomb (`0.0` strong) |"
     )
+    beta_band_rows.append(
+        f"| **Zero-CM-recoil (`cm = 0`) Turaev–Viro N44 edge-hinge gluing + capped $A \\ge 16$ closed-$T_d$ FCC + zero-mean binomial Kramers + Pauli-switch + Slater exchange bare two-mass $Q_{{\\beta^-}}$ (`0` fit, `selected = none`)** | `1009` | "
+        f"**`{int(_t5p4_a5['qbeta_1009_bare_two_mass_exothermic_count'])}/1009`** (`{int(_t5p4_a7['qbeta_1009_bare_two_mass_exothermic_count'])}/1009` Tier-1 $C_K$) | `—` | "
+        f"**`{_fmt_fixed(_m(_t5p4_a5['qbeta_1009_bare_two_mass_median_pct']), 2)}%`** (Tier-1 $C_K$ `{_fmt_fixed(_m(_t5p4_a7['qbeta_1009_bare_two_mass_median_pct']), 2)}%`, all-shells `{_fmt_fixed(_m(_t5p4_a2['qbeta_1009_bare_two_mass_median_pct']), 2)}%`) | `{_fmt_ppq(_m(_t5p4_a5['qbeta_1009_bare_two_mass_median_pct']) / HUNDRED)}` | "
+        f"**[Conditional]({gl_rel})** (`0` fit, `cm = 0`, Tier-1 `QOU.Nuclear.TuraevViroN44HingeGluingAndLightClusterClosure` + Tier-2 zero-fit Slater/RMF/Strutinsky/TFSD, [witness](computations/nuclear/target5-tv-n44-light-heavy-closure.witness.json)): "
+        f"bare two-mass subtraction collapses Slater-exchange unshared-hinge `{_fmt_fixed(_m(_t5p4_a0['qbeta_1009_bare_two_mass_median_pct']), 2)}%` $\\to$ **`{_fmt_fixed(_m(_t5p4_a5['qbeta_1009_bare_two_mass_median_pct']), 2)}%`** "
+        f"(`{_fmt_fixed(_m(_t5p4_a5['qbeta_1009_bare_two_mass_median_abs_keV']), 1)} keV` med $\\lvert\\Delta Q\\rvert$; Arm 4 without Pauli-switch `{_fmt_fixed(_m(_t5p4_a4['qbeta_1009_bare_two_mass_median_pct']), 2)}%`) from the exact same `{_fmt_fixed(_m(_t5p4_a5['binding_2542_median_pct']), 4)}%` Target 5 P4 binding functional with bit-exact `0.0` mirror strong symmetry |"
+    )
 
     # ── Category 5: Alpha-decay Gamow WKB & 1,051 derived Q_alpha ────────────
     alpha_gamow_rows: list[str] = []
@@ -6033,6 +6078,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"**Med `{_fmt_fixed(_m(_t5_a5['qalpha_1051_bare_two_mass_median_pct']), 2)}%`** (Arm 6 `{_fmt_fixed(_m(_t5_a6['qalpha_1051_bare_two_mass_median_pct']), 2)}%`, Arm 3 `{_fmt_fixed(_m(_t5_a3['qalpha_1051_bare_two_mass_median_pct']), 2)}%`) | "
         f"`{_fmt_ppq(_m(_t5_a5['qalpha_1051_bare_two_mass_median_pct']) / HUNDRED)}` | **[Conditional]({gl_rel})** (`0` fitted/selected parameters, `QOU.Nuclear.Target5HeavyAN44HingeExchangeSynthesis`, [witness](computations/nuclear/target5-heavy-a-n44-hinge-exchange-synthesis.witness.json)): "
         f"3-term FCC leptodermous curvature + N44 edge-share hinges + consistent RMF $C_{{\\mathrm{{SO}}}}(15.818\\;\\mathrm{{MeV}}/A)$ + Slater Coulomb exchange + Kramers-dedup `PS1` cuts bare two-mass `1,051` $Q_\\alpha$ to **`{_fmt_fixed(_m(_t5_a5['qalpha_1051_bare_two_mass_median_pct']), 2)}%`** (`-23 keV` signed bias; Arm 6 `{_fmt_fixed(_m(_t5_a6['qalpha_1051_bare_two_mass_median_pct']), 2)}%` / `-11 keV`) with zero CM recoil |"
+    )
+    alpha_derived_rows.append(
+        f"| **Zero-CM-recoil (`cm = 0`) Turaev–Viro N44 edge-hinge gluing + capped $A \\ge 16$ closed-$T_d$ FCC + zero-mean binomial Kramers + Slater exchange bare two-mass $Q_\\alpha$ (`0` fit, `selected = none`)** | `N = 1051` | "
+        f"**`{int(_t5p4_a5['qalpha_1051_bare_two_mass_exothermic_count'])}/1051`** exo (`{int(_t5p4_a7['qalpha_1051_bare_two_mass_exothermic_count'])}/1051` Tier-1 $C_K$) | "
+        f"Med $\\lvert\\Delta Q_\\alpha\\rvert = {_fmt_fixed(_m(_t5p4_a5['qalpha_1051_bare_two_mass_median_abs_MeV']), 3)}\\;\\mathrm{{MeV}}$ (Arm 4 `{_fmt_fixed(_m(_t5p4_a4['qalpha_1051_bare_two_mass_median_abs_MeV']), 3)} MeV`) | "
+        f"**Med `{_fmt_fixed(_m(_t5p4_a5['qalpha_1051_bare_two_mass_median_pct']), 2)}%`** (Arm 4 **`{_fmt_fixed(_m(_t5p4_a4['qalpha_1051_bare_two_mass_median_pct']), 2)}%`**, Tier-1 $C_K$ `{_fmt_fixed(_m(_t5p4_a7['qalpha_1051_bare_two_mass_median_pct']), 2)}%`) | "
+        f"`{_fmt_ppq(_m(_t5p4_a5['qalpha_1051_bare_two_mass_median_pct']) / HUNDRED)}` | **[Conditional]({gl_rel})** (`0` fit, `cm = 0`, Tier-1 `QOU.Nuclear.TuraevViroN44HingeGluingAndLightClusterClosure` + Tier-2 zero-fit Slater/RMF/Strutinsky/TFSD, [witness](computations/nuclear/target5-tv-n44-light-heavy-closure.witness.json)): "
+        f"bare two-mass subtraction $B(Z-2,N-2)+B(^4\\mathrm{{He}})-B(Z,N)$ improves Slater-exchange unshared-hinge `{_fmt_fixed(_m(_t5p4_a0['qalpha_1051_bare_two_mass_median_pct']), 2)}%` $\\to$ **`{_fmt_fixed(_m(_t5p4_a5['qalpha_1051_bare_two_mass_median_pct']), 2)}%`** (Arm 5) / **`{_fmt_fixed(_m(_t5p4_a4['qalpha_1051_bare_two_mass_median_pct']), 2)}%`** (Arm 4) alongside `{_fmt_fixed(_m(_t5p4_a5['binding_2542_median_pct']), 4)}%` all-nuclide binding |"
     )
 
     part_c_by_nuc = {h["nuclide"]: h for h in ad["part_c_derived_qalpha_benchmark"]["heavy_emitters"]}
