@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T23:47:15Z",
- "generatedBy": "preview-index.yml run 52864365813",
+ "generatedAt": "2026-12-30T23:56:17Z",
+ "generatedBy": "preview-index.yml run 52865934694",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,163 @@
   }
  },
  "prs": [
+  {
+   "number": 22130,
+   "title": "docs(folio): Wave-18 General Tower & Track-2 Pillars Vol 1-4 integration (#22103-#22107, #22109-#22113)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "20b1e8131cf77b76b0e015a6c2698224db9ee05c",
+   "branch": "antigravity/w7-vol1234-wave18-general-tower-and-pillars-2026-12-30",
+   "updatedAt": "2026-12-30T23:54:00Z",
+   "createdAt": "2026-12-30T23:53:58Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22129,
+   "title": "feat(qou): General Tower Pillar T1 \u2014 Dual surface tower (B_N & H_g) period matrices, 2g calibrations, theta & Schottky exhaustion",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "aab40f71deca2358561758a2adb4eadda0a3a965",
+   "branch": "antigravity/w10-general-tower-t1-period-schottky-2026-12-30",
+   "updatedAt": "2026-12-30T23:53:43Z",
+   "createdAt": "2026-12-30T23:53:42Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22128,
+   "title": "Track-2 Pillar 12: Generic-QOU Str(1) Diophantine Exhaustion & 2-Loop SM RG Veltman Str(M\u00b2) Audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4ee7ac5e03a1ea0dc94b71bc83d7b6af4fe3f0fe",
+   "branch": "antigravity/w5-supertrace-diophantine-veltman-2026-12-30",
+   "updatedAt": "2026-12-30T23:53:24Z",
+   "createdAt": "2026-12-30T23:53:23Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22127,
+   "title": "General Tower Pillar T3: A_{d+1}* Fluid Isotropy, d-Dim Tangherlini Gravity/Hawking/Smarr & Friedmann Cosmology (d=1..6)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4ef023044264a45c1a8dd46879b367ef808cbee9",
+   "branch": "antigravity/w11-general-tower-t3-adstar-fluid-gravity-cosmo-2026-12-30",
+   "updatedAt": "2026-12-30T23:53:20Z",
+   "createdAt": "2026-12-30T23:53:19Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22126,
+   "title": "feat(nuclear): Track-1 differential nuclear precision audit (S2n, S2p, delta_2n, Delta5, Qbeta, Garvey-Kelson)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "cc3f888a30f7de95991f3292b7117b0ee9ff71a9",
+   "branch": "antigravity/w9-differential-sep-shellgap-stagger-2026-12-30",
+   "updatedAt": "2026-12-30T23:53:19Z",
+   "createdAt": "2026-12-30T23:53:18Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22125,
+   "title": "qa(attestations): drain 30 stale trap-* stores in qou-vstf batch 21 (71 -> 41)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1b2bf2e302272f6a7bfc7546229b7a81c29094c2",
+   "branch": "claude/vstf-batch21-trap-rereview-2026-12-30",
+   "updatedAt": "2026-12-30T23:53:09Z",
+   "createdAt": "2026-12-30T23:53:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
+   }
+  },
+  {
+   "number": 22124,
+   "title": "feat(foundations): general-tower Cl(1,d) Bott mod-8 spinor and anomaly parity exhaustion (Pillar T5)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6e689c7f465f0f62b1cbdbf3e64dfa089f6cfccb",
+   "branch": "antigravity/w14n-general-tower-clifford-bott-spinor-2026-12-30",
+   "updatedAt": "2026-12-30T23:52:41Z",
+   "createdAt": "2026-12-30T23:52:40Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22123,
+   "title": "Generic-(r_V, N_g) Higgs Quartic Stability-Triviality Window, 2-Loop RG Metastability & QOU Near-Criticality Audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "cd3d39a0080a94762f3ee7e371e164d181c36a13",
+   "branch": "antigravity/w12-generic-higgs-stability-metastability-2026-12-30",
+   "updatedAt": "2026-12-30T23:52:24Z",
+   "createdAt": "2026-12-30T23:52:23Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22121,
+   "title": "feat(foundations): General Tower Pillar T2 coupling, curvature & Yang-Mills dimension ladder across B_N and H_g",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "14a0b0296c997aa2cf2a02e4b71b01c35615ebe3",
+   "branch": "antigravity/w13-general-tower-pillar-t2-2026-12-30",
+   "updatedAt": "2026-12-30T23:51:35Z",
+   "createdAt": "2026-12-30T23:51:34Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22120,
+   "title": "StandardModel: Hydrogen 1S-2S (15-Digit Benchmark), Rydberg R_inf, Exact Dirac-Sommerfeld, and Exotic 1S-2S Ladder at QOU Form-C alpha(0)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2e0cacf6eb331bb0fb7e3c072d2323873f879c32",
+   "branch": "antigravity/w4-m29-hydrogen-1s2s-exotic-qed-2026-12-30",
+   "updatedAt": "2026-12-30T23:50:03Z",
+   "createdAt": "2026-12-30T23:50:02Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22119,
+   "title": "feat(standard-model): Generic-(r_V, N_g) 9-channel Higgs decay suite, W-t interference, 9x N_g=4 exclusion & LHC audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "47ca4af8dc19d735e3b0a9221a880e8041105c56",
+   "branch": "antigravity/w6-generic-qou-higgs-decay-lhc-audit-2026-12-30",
+   "updatedAt": "2026-12-30T23:48:36Z",
+   "createdAt": "2026-12-30T23:48:35Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22117,
    "title": "qa(attestations): drain 30 stale trap-* stores in qou-vstf batch 20",
@@ -1140,23 +1297,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
-   }
-  },
-  {
-   "number": 22035,
-   "title": "docs(koszul): wire coupled-strand/non-Abelian Koszul pullback & SU(3) Goldstone/unit-weight bridges (Slice K5)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a7f02140b5ac52b860ab9b553fd9927083368389",
-   "branch": "claude/koszul-slice-k5-paper-wiring-2026-12-30",
-   "updatedAt": "2026-12-30T22:20:13Z",
-   "createdAt": "2026-12-30T22:20:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
    }
   },
   {
