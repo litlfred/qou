@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-standard-model/photon-twisted-koszul-and-generic-bsm-pullback",
+    "path": "folio/meqou-annexes/appendix-standard-model/photon-twisted-koszul-and-generic-bsm-pullback"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e657ff64929a",
+          "ts": "ca5aea71473d",
+          "lean": "78d601dfc64d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-0b4ef62b",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold-reviewed 1-to-1 equivalence between Items 1-4 of photon-twisted-koszul-and-generic-bsm-pullback.md and all 6 conjuncts of QOU.Core.GenericBSMDeformationAndPhotonKoszulBridge.photon_twisted_koszul_and_generic_bsm_package ([CommRing R] [Ring A] [Algebra R A], [CommRing R], and [IsStrictOrderedRing R]; 0 sorry, 0 custom axioms, 0 [Field] binders, 0 empirical literals) plus step-by-step verification of photon-twisted-koszul-and-generic-bsm-pullback-proof.md and 85-dps witness parity."
+      }
+    ]
+  }
+}
