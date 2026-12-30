@@ -15,6 +15,7 @@
   "title": "Premise $P_f$ from slot additivity, for either statistic",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-mtower-radial-trace-log",
+    "papers/meqou-standard-model/blocks/prop-mtower-verma-bar-and-framing-selection",
     "papers/meqou-geometry-and-mass/blocks/def-mass-identity",
     "papers/meqou-standard-model/blocks/rem-mtower-assumed-principles"
   ],

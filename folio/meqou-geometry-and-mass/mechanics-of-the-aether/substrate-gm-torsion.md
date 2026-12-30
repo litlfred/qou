@@ -1,4 +1,4 @@
-The [aether deformation parameter](#meqou-foundations:def:aether-parameter) is an element of $\mathrm{End}(\mathbf{1}) \cong k^\times$, giving the fibre coordinate on a $\mathbb{G}_m$-family, and lies outside the torsion subgroup of $\mathbb{G}_m$.
+The [aether deformation parameter](#meqou-foundations:def:aether-parameter) is an element of $\mathrm{End}(\emptystrand) \cong k^\times$, giving the fibre coordinate on a $\mathbb{G}_m$-family, and lies outside the torsion subgroup of $\mathbb{G}_m$.
 
 **The multiplicative group scheme.**
 The aether deformation parameter is a section $q \colon M \to \mathbb{G}_m(k)$ where $\mathbb{G}_m(k) = k^\times$. The $\mathbb{G}_m$-family of operators

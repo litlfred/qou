@@ -1,8 +1,8 @@
 A loop can be closed on its left or on its right. If a strand and its antiparticle keep the same time, both ways give the same number.
 
-Let $(\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe), and let $\lambda \colon A \to \varnothing$ be a map, for example an invariant integral. Let $j \colon B \to A$ be a morphism, and let $k = \lambda \circ \mu \circ (j \otimes j) \colon B \otimes B \to \varnothing$ be the pairing $\lambda(ab)$ restricted to $B$. Suppose:
+Let $(\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe), and let $\lambda \colon A \to \emptystrand$ be a map, for example an invariant integral. Let $j \colon B \to A$ be a morphism, and let $k = \lambda \circ \mu \circ (j \otimes j) \colon B \otimes B \to \emptystrand$ be the pairing $\lambda(ab)$ restricted to $B$. Suppose:
 
-1. $k$ is perfect: there is $c \colon \varnothing \to B \otimes B$ with which it satisfies both [snake identities](#def:snake-identity). So $B$ is its own antiparticle.
+1. $k$ is perfect: there is $c \colon \emptystrand \to B \otimes B$ with which it satisfies both [snake identities](#def:snake-identity). So $B$ is its own antiparticle.
 2. A turn can be moved across it, $k \circ (T_B \otimes \mathrm{id}_B) = k \circ (\mathrm{id}_B \otimes T_B)$.
 
 Then for every $f \colon B \to B$

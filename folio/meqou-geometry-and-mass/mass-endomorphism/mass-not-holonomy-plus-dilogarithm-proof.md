@@ -2,7 +2,7 @@ Quantum dilogarithms are positive on $(0,1]$, as shown in the proof that [a tran
 
 *Item 1.* An additive mass satisfies $\mathfrak{m}(\varrho) + \mathfrak{m}(-\varrho) = 0$. Add the splittings at $\varrho$ and at $-\varrho$. The two holonomy terms add up to a number $\ge 0$ by assumption, the sum for $-\varrho$ is $\ge 0$, and the sum for $\varrho$ is $> 0$ because $N \ge 1$. The total is positive, not zero.
 
-*Item 2.* The core of the trefoil is the unknot, so the first term of its splitting is $\mathrm{Hol}(\text{unknot}) = \mathfrak{m}(\text{unknot})$. The splitting then says that the trefoil has at least the mass of the unknot. We compute both masses from the trace.
+*Item 2.* The core of the trefoil is the unknot, so the first term of its splitting is $\mathrm{Hol}(\unknot) = \mathfrak{m}(\unknot)$. The splitting then says that the trefoil has at least the mass of the unknot. We compute both masses from the trace.
 
 Write $h = q - q^{-1}$. On two strands the braid generator satisfies $\sigma^2 = h\sigma + 1$, and the trace is fixed by $\int_A 1 = 1$ and $\int_A \sigma = z$ with $(1+q^2)\,z = q^3$. A knot that closes a two-strand braid $\beta$ has mass $(1+q^2)\,q^{-1-2w(\beta)} \int_A \beta$.
 

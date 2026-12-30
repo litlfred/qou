@@ -12,10 +12,11 @@
   ],
   "label": "prf:mtower-markov-moves",
   "kind": "proof",
-  "title": "Proof of the Markov-move, cumulant and Ursell statements",
+  "title": "Proof of the Markov-move statement",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-mtower-markov-moves"
   ],
+  "leanRef": "qou:QOU.MassTheory.Backing.MtowerMarkovMoves.mtower_markov_moves_slot_ratios",
   "text": "mtower-markov-moves-proof.md",
   "provenance": "authored"
 }

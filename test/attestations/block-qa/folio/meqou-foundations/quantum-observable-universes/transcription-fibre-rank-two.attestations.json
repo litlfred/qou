@@ -217,6 +217,22 @@
         },
         "reviewed_tree": "fd489c4b81e2e7d19c009230d69197a47c55deef",
         "evidence": "Review of the change by the authoring thread, 2026-12-29 (not independent). The earlier review covers the statement; since then only the sentence that names axiom N0 moved from the Noetherian case to the growth case. Both cases are in the Lean theorem."
+      },
+      {
+        "field_hash": {
+          "md": "0cf38643d6d8",
+          "ts": "b9018f6f2539",
+          "lean": "9e883dbde110",
+          "lean_statement": "2dafdd2e091e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "761491dc39490442b3deb19891c0f3d6d2b5e278",
+        "evidence": "Carried over, not a fresh review. The pass by agent:authoring-thread-delta (md c212769b5222) stands: since then only notation changed, the empty strand to \\emptystrand and the unknot to \\unknot. A script checked that the text is otherwise identical after normalising those symbols. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29 13:44Z."
       }
     ]
   }

@@ -18,7 +18,8 @@
     "papers/meqou-standard-model/blocks/prop-fermion-boson-knot-link",
     "papers/meqou-standard-model/blocks/rem-fermion-boson-weight",
     "papers/meqou-standard-model/blocks/prop-skein-generation",
-    "papers/meqou-standard-model/blocks/rem-knot-particle-dictionary"
+    "papers/meqou-standard-model/blocks/rem-knot-particle-dictionary",
+    "papers/meqou-geometry-and-mass/blocks/prop-skein-bar-antisymmetry"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-knot-particle-generation",
   "tags": [

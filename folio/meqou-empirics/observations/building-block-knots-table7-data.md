@@ -1,6 +1,6 @@
 | Particle | Knot | $n_c$ | $\mathrm{Vol}$ | $\mathfrak{E}_{\mathrm{cross}}(q)$ | $\mathfrak{S}_q(K)$ | Mass ($\mu_0$ units) |
 |----------|------|:-----:|:---------------:|:-----------------------:|:---------:|:--------------------:|
-| $\nu$ | $0_1$ | $0$ | $0$ | $0$ | $0$ | $0$ |
+| $\nu$ | $\unknot$ | $0$ | $0$ | $0$ | $0$ | $0$ |
 | $e^-$ (alt. $B_2$) | $T_{2,3}$ (primary $2^2_1$) | $3$ | $0$ | $3q = 3.330$ | $3\mathfrak{E}_{\times}$ | $3\mathfrak{E}_{\times}\mu_0$ |
 | $e^+$ (alt. $B_2$) | $T_{2,3}^{\sigma}$ (primary $(2^2_1)^{\sigma}$) | $3$ | $0$ | $3q^{-1} = 2.703$ | $3\mathfrak{E}_{\times}$ | $3\mathfrak{E}_{\times}\mu_0$ |
 | $\mu^-$ | $4^2_1 = T(2,4)$ (alt. $T_{2,5}$) | $4$ (alt. $5$) | $0$ | $5\mathfrak{E}_{\times}$ (alt.) | via $4_1$ (Higgs mass mechanism) period coupling | $207.1\mu_0$ ($+211\;\mathrm{ppb}$ at :refterm[proton]{#meqou-standard-model:categorical-proton} $q_0$) |

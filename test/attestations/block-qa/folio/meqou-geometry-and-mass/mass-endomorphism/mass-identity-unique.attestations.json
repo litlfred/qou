@@ -230,6 +230,22 @@
         "reviewed_at": "2026-12-07T19:01:06.188Z",
         "reviewed_sha": "b01730556f1525975cab76be163ffa1dc99b0218",
         "notes": "lean.ref repointed from MassIdentity.unique ((c•f)x = c·f x, vacuous for the claim) to new QOU.MassIdentity.scaling_of_induced_comultiplication (sibling .lean, sorry-free, axioms propext/Quot.sound): with Δ(x) = Σ x e_i ⊗ d_i induced by ε through dual families (ε(e_i d_j) = δ_ij) and ε non-degenerate against e, replacing ε by cε (c a unit) forces the new dual family to be c⁻¹d (dual_smul), leaves Ψ = (ε⊗id)∘Δ unchanged and multiplies m(ϱ) = ε(Ψϱ) by c. Δ is written in these coordinates rather than as a tensor-product map. Not formalised: the appeal to prop:frobenius-pairing-unique (any two Frobenius forms differ by a unit). The |φ(·)| comparison form is QOU.Transcendental.MassTheory.MassComparison.comparedMass_scale."
+      },
+      {
+        "field_hash": {
+          "md": "568a6f1d4065",
+          "ts": "eaf3359c5e25",
+          "lean": "a90ec961a1b4",
+          "lean_statement": "85fb72476987"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:lean-backing-mass-endo-2026-12-07 at 2026-12-07T19:01:06.188Z (md 11f81a545b29) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
       }
     ],
     "proof-rater-strategy-clarity": [

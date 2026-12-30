@@ -75,7 +75,7 @@ above, which requires $\Delta L = 0$ under Markov moves.
 *Minimal-level normal forms.* The escape from the first refutation was that
 states are Gröbner--Shirshov normal forms, with the observable evaluated at the
 lowest level of the :refterm[aether]{#meqou-annexes:aether} tower. That closes the escape rather than opening
-it. The neutrino words $\sigma_1^{\pm 1}$ close to $K_{0_1} = T_{2,1}$, the **unknot**, whose
+it. The neutrino words $\sigma_1^{\pm 1}$ close to $\unknot = T_{2,1}$, the **unknot**, whose
 braid index is $1$: its minimal-level normal form is the *empty* word, and so is
 its mirror's. At the level where the framework says observables live, $\nu_e$
 and $\nu_e^{\sigma}$ are the **same state**, and no function of the state can
@@ -104,7 +104,7 @@ crossing sum.
 The charged lepton carries $L = \pm 1$. The neutrino carries $L = \mp 1$. Each pair sums to zero.
 
 **The $\chi = -6$ constraint.**
-In the Descartes universe, the Euler characteristic $\chi_{\mathrm{eu}}(M_0) = -6$ constrains :refterm[Bring's surface]{#meqou-foundations:brings-surface}. The :refterm[torus knot generators]{#meqou-standard-model:torus-knot-generators} $T(2, n)$ with odd $n \leq 7$ exhaust the fermion spectrum. In the two-strand torus-knot model the electron ($T_{2,3}$) and neutrino ($K_{0_1} = T_{2,1}$) are the lowest torus knots in this sequence, and the smoothing $L_0^{-}$ decomposes into those single-component closures. **This selection does not hold for the three-strand electron braid.** The closure of $\sigma_0\sigma_1\sigma_0$ is the Hopf link, which has two components and is not a $T(2,n)$ with odd $n$. So the $\chi = -6$ constraint, as stated, does not select the electron. This concerns only the genus-exhaustion argument above, not lepton number, whose conservation clauses above do not use it.
+In the Descartes universe, the Euler characteristic $\chi_{\mathrm{eu}}(M_0) = -6$ constrains :refterm[Bring's surface]{#meqou-foundations:brings-surface}. The :refterm[torus knot generators]{#meqou-standard-model:torus-knot-generators} $T(2, n)$ with odd $n \leq 7$ exhaust the fermion spectrum. In the two-strand torus-knot model the electron ($T_{2,3}$) and neutrino ($\unknot = T_{2,1}$) are the lowest torus knots in this sequence, and the smoothing $L_0^{-}$ decomposes into those single-component closures. **This selection does not hold for the three-strand electron braid.** The closure of $\sigma_0\sigma_1\sigma_0$ is the Hopf link, which has two components and is not a $T(2,n)$ with odd $n$. So the $\chi = -6$ constraint, as stated, does not select the electron. This concerns only the genus-exhaustion argument above, not lepton number, whose conservation clauses above do not use it.
 
 **Which moves conserve lepton number.**
 In the Standard Model, lepton number conservation is an accidental symmetry. Here, skein smoothings, Hecke reductions and Markov moves conserve it, by the three clauses above. The Skein relation is the operation among them that changes crossing type, and it always produces exactly one lepton pair. The Iwahori–Hecke algebra contains no mechanism to produce an odd number of leptons.

@@ -15,7 +15,7 @@
   "title": "Derivation of knot-eigenbasis completeness",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/cor-descartes-knot-eigenbasis",
-    "papers/meqou-geometry-and-mass/blocks/cor-descartes-braid-structure",
+    "papers/meqou-geometry-and-mass/blocks/prop-descartes-rho3-faithful",
     "papers/meqou-foundations/blocks/thm-jones-markov-trace",
     "papers/meqou-foundations/blocks/prop-knot-eigenbasis-complete",
     "papers/meqou-geometry-and-mass/blocks/prop-descartes-knot-eigenbasis-general-q"

@@ -8,6 +8,6 @@
 The [axioms of a quantum observable universe](#meqou-foundations:def:quantum-observable-universe) cannot be weakened by allowing an infinitesimal error:
 
 - Suppose that a pairing on $\mathcal{O}^n$ has, in some basis, the identity matrix up to infinitesimal entries. By part 1 with $M = \mathcal{O}^n$ that matrix is invertible, so the pairing is perfect. So the Frobenius axiom up to $\varepsilon$ describes the same algebras as the strict axiom.
-- By part 2 the condition $\dim \mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) \leq \varepsilon$ says that the dimension is $0$, which is the strict axiom. A condition on the size of the elements does not help, because a nonzero vector of infinitesimal size has a multiple of size $1$.
+- By part 2 the condition $\dim \mathrm{Hom}(\emptystrand, \mathrm{Ad}(A)) \leq \varepsilon$ says that the dimension is $0$, which is the strict axiom. A condition on the size of the elements does not help, because a nonzero vector of infinitesimal size has a multiple of size $1$.
 - By part 3 a parameter $q(x) = 1 + \varepsilon(x)$ with $\varepsilon(x)$ infinitesimal cannot also have the form $q(x) = q_0 + \delta(x)$ with $\delta(x)$ infinitesimal and $q_0 \neq 1$ real. One can ask instead that $\varepsilon(x)$ has the coefficient $q_0 - 1$ at $\omega^{-1}$. Every function $(q_0 - 1)\omega^{-1} + \delta(x)\omega^{-2}$ with $\delta$ real then qualifies, so nothing is determined.
 - By part 4 the cells of $H_n$ at a $p$-th root of unity are not indexed by the $p^n$ nimbers with $n$ digits in base $p$, already for $n = 1$.

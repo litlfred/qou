@@ -282,6 +282,22 @@
           "reviewed_at": "2026-12-07T20:10:26.772Z",
           "md": "16b40aef1849"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a448011b13c3",
+          "ts": "03f200b425f3",
+          "lean": "85d25a0ba5f9",
+          "lean_statement": "6e3386967bd7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-splits",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b2c2872590baef396e76254fc7e06147ccbf07c",
+        "evidence": "Change of variables x=1/(2w)-1 carrying the half-integer toroidal Legendre operator to the w-operator; lean.ref repointed to toroidal_ode_to_markov_w which states this; lean-direct exit 0, standard axioms."
       }
     ]
   }

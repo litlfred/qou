@@ -1,7 +1,7 @@
-The **:defterm[neutrino]{#neutrino-knot}** corresponds to the unknot $K_{0_1}$.
+The **:defterm[neutrino]{#neutrino-knot}** corresponds to the unknot $\unknot$, called $0_1$ in the knot tables.
 
 $$
-  \nu =  K_{0_1} \qquad \text{(unknot, circle ○)}
+  \nu =  \unknot \qquad \text{(unknot)}
 $$
 
 The unknot has Seifert genus $0$, crossing number $0$, and a trivial Skein polynomial $J_\nu(q) = 1$. Its [vacuum volume scale](#def:vacuum-volume-scale) is $0$, and it carries no tree-level ring mass either (below).

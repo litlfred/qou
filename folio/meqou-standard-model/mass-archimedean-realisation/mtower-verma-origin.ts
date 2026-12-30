@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:mtower-verma-origin",
   lean: { ref: "qou:QOU.MassTheory.Backing.MtowerVermaOrigin.mtower_verma_origin" },
   title: "Premise $P_f$ from slot additivity, for either statistic",
-  uses: ["prop:mtower-radial-trace-log","meqou-geometry-and-mass:def:mass-identity","rem:mtower-assumed-principles"],
+  uses: ["prop:mtower-radial-trace-log", "prop:mtower-verma-bar-and-framing-selection","meqou-geometry-and-mass:def:mass-identity","rem:mtower-assumed-principles"],
   tags: ["mass-tower","verma-module","conditional"],
   authorNotes: [
     { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Lean support cited there: QOU.MassTheory.MTower.VermaWeight.bar_covariant_iff." },

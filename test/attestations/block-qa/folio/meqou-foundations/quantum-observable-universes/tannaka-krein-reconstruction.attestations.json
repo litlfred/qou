@@ -282,6 +282,22 @@
         "reviewed_sha": "eae31ed1fec9673acd66b7351fc9ec7b6d10eaf0",
         "evidence": "Compared the changed remark and the changed Lean file with the statement and the proof.",
         "notes": "Statement, narrative proof and the theorem tannaka_krein_reconstruction are unchanged. The remark after the statement now links prop:tannaka-krein-equivalence, which proves what the remark cited before. The Lean file lost the unused structure TannakaKreinReconstruction and gained nothing."
+      },
+      {
+        "field_hash": {
+          "md": "a0a56605ee27",
+          "ts": "273b82d7435a",
+          "lean": "c62d175664f8",
+          "lean_statement": "d941754e0d19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:cited-results-in-lean at 2026-12-23T09:00:52.000Z (md 82632d13716e) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
       }
     ],
     "proof-rater-strategy-clarity": [

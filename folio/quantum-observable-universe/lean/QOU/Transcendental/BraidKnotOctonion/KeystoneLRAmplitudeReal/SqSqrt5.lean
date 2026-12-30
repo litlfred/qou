@@ -1,20 +1,9 @@
-import BraidKnotOctonion.KeystoneLRModulusFold
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import MathlibContrib.LowDimTopology.KeystoneLRAmplitudeReal.SqSqrt5
 
 /-!
-# `KeystoneLRAmplitudeReal`, step 1 of 11: `sq_sqrt5`
+# `QOU.Transcendental.BraidKnotOctonion.KeystoneLRAmplitudeReal.SqSqrt5` (import shim)
 
-Split from `QOU.Transcendental.BraidKnotOctonion.KeystoneLRAmplitudeReal` so that each module carries one archimedean step
-(strangler ratchet `transcendental-per-theorem`). The overview is in the root file.
-Names and namespaces are unchanged.
-
-Archimedean step: T3 sq_sqrt5
+This module moved to `MathlibContrib.LowDimTopology.KeystoneLRAmplitudeReal.SqSqrt5` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.BraidKnotOctonion.KeystoneLRAmplitudeReal.SqSqrt5` lines keep working.
 -/
-
-namespace QOU.BraidKnot.KeystoneLRAmplitudeReal
-
-open Real
-
-/-- `√5 ^ 2 = 5`. -/
-lemma sq_sqrt5 : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
-end QOU.BraidKnot.KeystoneLRAmplitudeReal

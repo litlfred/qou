@@ -1,12 +1,12 @@
-Let $(\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) with an invariant integral whose [Frobenius pairing](#def:frobenius-pairing) $\int_A \circ \mu \colon A \otimes A \to \varnothing$ is perfect on $A$, and with [higher forms](#def:higher-forms) $\Omega^k(A)$. The quantum universe is equipped with an internal Poisson structure as follows. 
+Let $(\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) with an invariant integral whose [Frobenius pairing](#def:frobenius-pairing) $\int_A \circ \mu \colon A \otimes A \to \emptystrand$ is perfect on $A$, and with [higher forms](#def:higher-forms) $\Omega^k(A)$. The quantum universe is equipped with an internal Poisson structure as follows. 
 
 An **:defterm[internal Poisson object]{#poisson-object}** on $A$ is a morphism
 
 $$
-\pi \colon \varnothing \longrightarrow \Lambda^2\bigl(\Omega^1(A)^{\vee}\bigr)
+\pi \colon \emptystrand \longrightarrow \Lambda^2\bigl(\Omega^1(A)^{\vee}\bigr)
 $$
 
-in $\mathbf{C}$ (a *bivector*). It contracts a pair of differentials to a scalar, defining the bracket $\{f, g\} := \langle \pi, df \wedge dg \rangle$ for $f, g \colon \varnothing \to A$.
+in $\mathbf{C}$ (a *bivector*). It contracts a pair of differentials to a scalar, defining the bracket $\{f, g\} := \langle \pi, df \wedge dg \rangle$ for $f, g \colon \emptystrand \to A$.
 
 **Construction via pullback.** The Frobenius self-duality $A \xrightarrow{ \sim } A^{\vee}$ induces an identification $\Omega^1(A)^{\vee} \cong \Omega^1(A)$. Composing with the exterior square gives the *Poisson bivector object*
 
@@ -16,7 +16,7 @@ $$
 =  \Omega^2(A).
 $$
 
-A global section $\pi \colon \varnothing \to \Pi$ defines a *Poisson bracket* on $A$ by the composite:
+A global section $\pi \colon \emptystrand \to \Pi$ defines a *Poisson bracket* on $A$ by the composite:
 
 ```tex
 \begin{equation}\label{eq:poisson-bracket-pullback}

@@ -122,6 +122,22 @@
         },
         "reviewed_tree": "b01123c65c138fdabe088afa4110b1b828706b05",
         "evidence": "Compared item by item: the theorem named by lean.ref states every item of the page, and its proof follows the page's proof."
+      },
+      {
+        "field_hash": {
+          "md": "5deb0abc54c3",
+          "ts": "5d7873575ef6",
+          "lean": "b7dbc43fd3c8",
+          "lean_statement": "f2f743731765"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:claude-opus-5-6 at None (md 27b0e7a02d56) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
       }
     ]
   }

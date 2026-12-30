@@ -269,6 +269,22 @@
         "reviewed_at": "2026-12-11T15:38:48.322Z",
         "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
         "evidence": "md items 1-3 vs bring-trefoil-cinquefoil-channel.lean bring_trefoil_cinquefoil_channel_statement: genus chain 1<2<=4 and distinctness; order_five_acts_trivially_on_three (any group of order 5 on a 3-set); Gauss sum = +sqrt5 via cos(2pi/5)=(sqrt5-1)/4 and g^2=5. Embedding itself is by reference to prop:torus-embeddable-complete, and the proof says the formal check covers the genus part only. Galois-uniqueness moved to the interpretation remark. Axioms standard."
+      },
+      {
+        "field_hash": {
+          "md": "3315b38c295c",
+          "ts": "ecf2583edbf9",
+          "lean": "4534ce35800d",
+          "lean_statement": "888c1a471c8b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-splits",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b2c2872590baef396e76254fc7e06147ccbf07c",
+        "evidence": "Narrowed to the genus arithmetic on Sigma_4; embedding cited from prop:torus-embeddable-complete; lean.ref bring_trefoil_cinquefoil_channel matches; lean-direct exit 0, no axioms."
       }
     ],
     "proof-rater-strategy-clarity": [

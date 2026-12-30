@@ -1,7 +1,7 @@
 | Particle | Symbol | Knot formula | $g$ | Crossings |
 |----------|--------|-------------|:---:|:---------:|
-| :refterm[Photon]{#meqou-standard-model:photon} | $\gamma$ | $\mathbf{1}_{B_4}$ (4-strand id; closure $= 4 \cdot 0_1$) | $0$ | $0$ |
-| :refterm[Neutrino]{#meqou-standard-model:neutrino-knot} | $\nu$ | $T_{1,0} = 0_1$ (1-strand) | $0$ | $0$ |
+| :refterm[Photon]{#meqou-standard-model:photon} | $\gamma$ | $\mathbf{1}_{B_4}$ (4-strand id; closure $= 4 \cdot \unknot$) | $0$ | $0$ |
+| :refterm[Neutrino]{#meqou-standard-model:neutrino-knot} | $\nu$ | $\unknot$ (1-strand) | $0$ | $0$ |
 | :refterm[Electron]{#meqou-standard-model:electron-knot} | $e^-$ | $\sigma_0\sigma_1\sigma_0$, closure Hopf link $T_{2,2}$ (backup: $T_{2,3}$) | $0$ | $2$ |
 | Muon | $\mu^-$ | $T_{2,5}$ (two-strand torus-knot model; three-strand word $4^2_1$) | $2$ | $5$ |
 | Tau | $\tau^-$ | $T_{2,7}$ (two-strand torus-knot model; three-strand word $\sigma_0^6\sigma_1^{-1} \to T(2,6)$) | $3$ | $7$ |

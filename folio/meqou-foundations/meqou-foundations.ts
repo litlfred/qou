@@ -53,7 +53,7 @@ export default paper({
     "connection $\\nabla$, canonical on modules that are free over $A$.  The categorical Dirac " +
     "operator $\\mathcal{D}_\\nabla = q^{-1}\\nabla + (1 - q^{-1})\\,\\iota_\\xi\\nabla \\colon A \\to " +
     "A$ weighs $\\nabla$ against its part along the internal time flow $\\xi$.  With a state " +
-    "$\\psi \\colon \\mathbf{1} \\to A$ it gives the categorical Lagrangian " +
+    "$\\psi \\colon \\emptystrand \\to A$ it gives the categorical Lagrangian " +
     "$\\mathcal{L}_q(\\nabla, \\psi) = \\mathcal{D}_\\nabla^{2} + \\psi^{\\ast} \\otimes " +
     "\\mathcal{D}_\\nabla\\psi \\in \\mathrm{End}_{\\mathbf{C}}(A)$, and the action $\\mathfrak{S}_q " +
     "= \\mathrm{tr}(\\mathcal{L}_q)$ is proved to be its categorical trace.\n\n" +
@@ -81,10 +81,13 @@ export default paper({
     "cancellation, and $27$ interaction terms matching the Standard Model with massive " +
     "neutrinos; the inputs these steps rest on are named in the text.  The numbers use three " +
     "measured calibrations and one fitted whole number, the $12$ in the proton identity that " +
-    "fixes $q$ at $q_0 \\approx 1.10998$.  With these, the tau-to-electron mass ratio is " +
-    "derived within its experimental error bar.  The fine-structure constant, the electroweak " +
-    "scale, the electron's magnetic anomaly $\\alpha/2\\pi$ and nuclear binding energies across " +
-    "the chart of nuclides follow conditionally on named premises.  For the fine-structure " +
+    "fixes $q$ at $q_0 \\approx 1.10998$.  No value on the accuracy scorecard is yet derived " +
+    "from these alone: each comparison with experiment rests on a named conjecture, an " +
+    "identification or a choice, and the scorecard is set out in those parts.  Conditionally " +
+    "on named conjectures, the tau-to-electron mass ratio falls within its experimental error " +
+    "bar, and the fine-structure constant, the electroweak scale, the electron's magnetic " +
+    "anomaly $\\alpha/2\\pi$ and nuclear binding energies across the chart of nuclides " +
+    "follow.  For the fine-structure " +
     "constant the conjectured form is the two-loop fixed-point equation $\\alpha^{-1} = " +
     "q[9]_q[10]_q + \\tfrac{2}{3\\pi} + \\alpha H_q(1 - h^2\\alpha) + c_2\\alpha^2$ on Bring's " +
     "surface, with $h = q - q^{-1}$, $H_q$ the Habiro norm and $c_2$ a weight-three Bloch " +
@@ -108,6 +111,11 @@ export default paper({
     frakI: { tex: "\\mathfrak{I}",  unicode: "ℑ" },
     frakK: { tex: "\\mathfrak{K}",  unicode: "𝔎" },
     frakP: { tex: "\\mathfrak{P}",  unicode: "𝔓" },
+    // The empty strand, the unit for ⊗, and the unknot. Content writes these two
+    // names, so each symbol is chosen here once. Diagrams drawn with tikz and block
+    // titles write the glyph itself. The empty set stays \varnothing or \emptyset.
+    emptystrand: { tex: "\\varnothing", unicode: "∅" },
+    unknot: { tex: "{\\bigcirc}", unicode: "◯" },
     // ω-adic order (leading exponent in Conway normal form).
     // Direct analogue of p-adic ord_p; used in the surreal-numbers
     // appendix as the surreal replacement for classical Big-O.

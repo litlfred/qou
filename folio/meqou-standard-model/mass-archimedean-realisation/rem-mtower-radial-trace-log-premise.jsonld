@@ -15,6 +15,7 @@
   "title": "Premise $P_f$ and the reading of the radial trace-log identities",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-mtower-radial-trace-log",
+    "papers/meqou-standard-model/blocks/prop-mtower-verma-bar-and-framing-selection",
     "papers/meqou-geometry-and-mass/blocks/def-mass-identity"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-mtower-radial-trace-log",

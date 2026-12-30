@@ -10,7 +10,7 @@ Both saturate the Seifert genus limit of :refterm[Bring's surface]{#meqou-founda
 **The assignment gap.**
 Within the Bring-surface torus-knot generator set $\mathcal{G}$ (which supplies the quark-generation winding partners and the two-strand backup lepton tower alongside the primary three-strand charged-lepton link ladder $2^2_1, 4^2_1, 5^2_1$), the mapping uses:
 
-- $T_{1,0}$: :refterm[neutrino]{#neutrino-knot} $\nu$ (genus 0)
+- $\unknot$: :refterm[neutrino]{#neutrino-knot} $\nu$ (genus 0)
 - $T_{2,3}$: winding partner of the :refterm[up quark]{#up-quark} $\mathfrak{u}$; two-strand backup $e^-$ (primary $e^-: \sigma_0\sigma_1\sigma_0 \to 2^2_1$, genus 1)
 - $T_{2,5}$: winding partner of the charm quark $\mathfrak{c}$; two-strand backup $\mu^-$ (primary $\mu^-: \sigma_0^4\sigma_1^{-1} \to 4^2_1$, genus 2)
 - $T_{2,7}$: winding partner of $\mathfrak{b}^{\sigma}$; two-strand backup $\tau^-$ (primary $\tau^-: \sigma_0^6\sigma_1^{-1} \to T(2,6)$, genus 3)

@@ -131,6 +131,7 @@ and shows `—` for a chapter that has not been published.
 | H | The $q$-Series Stokes Data of $4_1$ and $5_2$ | [`appendix-knot-stokes-data/`](folio/meqou-annexes/appendix-knot-stokes-data/) | [appendix-knot-stokes-data.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-knot-stokes-data.pdf) |
 | I | Finite Duality over Ordered Rings | [`appendix-finite-duality/`](folio/meqou-annexes/appendix-finite-duality/) | [appendix-finite-duality.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-finite-duality.pdf) |
 | J | Transfer Matrices, Interaction Matrices and Pauli Witnesses | [`appendix-transfer-matrices/`](folio/meqou-annexes/appendix-transfer-matrices/) | [appendix-transfer-matrices.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-transfer-matrices.pdf) |
+| K | Index of Closed-Access References | [`appendix-closed-access-index/`](folio/meqou-annexes/appendix-closed-access-index/) | [appendix-closed-access-index.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-closed-access-index.pdf) |
 
 ### Speculative Formulations of Classical Open Problems in the Quantum Observable Universe
 
@@ -218,9 +219,9 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| Models and Empirics of Quantum Observable Universes | Provable claims | 1764 | 1548 | **1548 sorry-free (87.8%)** |
-| | Conjectures (open) | 253 | 189 | **138 class-axiomatised (54.5%)** |
-| | Definitions | 384 | 360 | — |
+| Models and Empirics of Quantum Observable Universes | Provable claims | 1784 | 1518 | **1518 sorry-free (85.1%)** |
+| | Conjectures (open) | 254 | 189 | **138 class-axiomatised (54.3%)** |
+| | Definitions | 395 | 360 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
 | | Definitions | 12 | 12 | — |
@@ -1483,6 +1484,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.StrandDuality` | `StrandDuality.lean` |
 | `MathlibExt.StrandMoves` | `StrandMoves.lean` |
 | `MathlibExt.StrandRootOfQ` | `StrandRootOfQ.lean` |
+| `MathlibExt.StrandsJoined` | `StrandsJoined.lean` |
 | `MathlibExt.StrandsSplit` | `StrandsSplit.lean` |
 | `MathlibExt.StrandsSplitSimple` | `StrandsSplitSimple.lean` |
 | `MathlibExt.StrandTowerTrace` | `StrandTowerTrace.lean` |

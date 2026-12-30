@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:casimir-epsilon-vacuum",
   title:
-    "Casimir force as $\\mathrm{st}$-image of $\\varepsilon$-vacuum density gradient",
+    "Casimir force as $\\mathrm{st}$-image of $\\varepsilon$-vacuum-loop density gradient",
   lean: {
     ref: "qou:QOU.AppendixSurreals.CasimirEpsilonVacuum",
     validation: "stub",

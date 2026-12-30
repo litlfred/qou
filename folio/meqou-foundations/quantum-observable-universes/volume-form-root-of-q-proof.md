@@ -1,6 +1,6 @@
 A strand can be slid past the volume form. After the slide the form has ended on the unit object, which crosses everything trivially, so the crossings on the way must multiply to $1$.
 
-**Item 1.** Write $P = Y^{\otimes k}$, $j = i_k$ and $x = e_{i_1} \otimes \cdots \otimes e_{i_k}$. The braiding is natural, so $(\mathrm{id}_Y \otimes \nu) \circ \beta_{P,Y} = \beta_{\mathbf{1},Y} \circ (\nu \otimes \mathrm{id}_Y)$, and $\beta_{\mathbf{1},Y}$ is the canonical isomorphism. By the hexagon axiom $\beta_{P,Y}$ carries the last strand past the factors of $P$ one at a time, starting with the last factor. Apply this to $x \otimes e_j$. The first crossing is $e_j \otimes e_j \mapsto r q\, e_j \otimes e_j$. Each of the other $k - 1$ crossings is $e_{i_a} \otimes e_j \mapsto r\, e_j \otimes e_{i_a}$. So
+**Item 1.** Write $P = Y^{\otimes k}$, $j = i_k$ and $x = e_{i_1} \otimes \cdots \otimes e_{i_k}$. The braiding is natural, so $(\mathrm{id}_Y \otimes \nu) \circ \beta_{P,Y} = \beta_{\emptystrand,Y} \circ (\nu \otimes \mathrm{id}_Y)$, and $\beta_{\emptystrand,Y}$ is the canonical isomorphism. By the hexagon axiom $\beta_{P,Y}$ carries the last strand past the factors of $P$ one at a time, starting with the last factor. Apply this to $x \otimes e_j$. The first crossing is $e_j \otimes e_j \mapsto r q\, e_j \otimes e_j$. Each of the other $k - 1$ crossings is $e_{i_a} \otimes e_j \mapsto r\, e_j \otimes e_{i_a}$. So
 $$
   \tau(\beta_{P,Y})(x \otimes e_j) = r^k q\; e_j \otimes x .
 $$

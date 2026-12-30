@@ -19,7 +19,7 @@ export default remark({
   uses: [
     "meqou-foundations:prop:quantum-schur-weyl-duality",
     "meqou-foundations:def:localized-knot",
-    "meqou-geometry-and-mass:cor:descartes-braid-structure",
+    "meqou-geometry-and-mass:prop:descartes-rho3-faithful",
     "meqou-foundations:prop:knot-eigenbasis-complete",
     "def:antiparticle",
   ],

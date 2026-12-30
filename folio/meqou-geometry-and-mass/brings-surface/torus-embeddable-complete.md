@@ -2,4 +2,4 @@ The generator set $\mathcal{G}$ is exactly the complete list of torus knots embe
 $$
   \{(2,3),(2,5),(2,7),(2,9),(3,4),(3,5)\}.
 $$
-Together with the unknot $T_{1,0}$, these are the only localized torus knots in the Descartes universe.
+Together with the unknot $\unknot$, these are the only localized torus knots in the Descartes universe.

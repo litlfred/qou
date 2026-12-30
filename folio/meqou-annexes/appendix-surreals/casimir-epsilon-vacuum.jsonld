@@ -12,7 +12,7 @@
   ],
   "label": "conj:casimir-epsilon-vacuum",
   "kind": "conjecture",
-  "title": "Casimir force as $\\mathrm{st}$-image of $\\varepsilon$-vacuum density gradient",
+  "title": "Casimir force as $\\mathrm{st}$-image of $\\varepsilon$-vacuum-loop density gradient",
   "uses": [
     "papers/meqou-annexes/blocks/conj-vacuum-epsilon",
     "papers/meqou-annexes/blocks/prop-standard-part-of-universe",

@@ -34,6 +34,11 @@ export default paper({
     frakI: { tex: "\\mathfrak{I}",  unicode: "ℑ" },
     frakK: { tex: "\\mathfrak{K}",  unicode: "𝔎" },
     frakP: { tex: "\\mathfrak{P}",  unicode: "𝔓" },
+    // The empty strand, the unit for ⊗, and the unknot. Content writes these two
+    // names, so each symbol is chosen here once. Diagrams drawn with tikz and block
+    // titles write the glyph itself. The empty set stays \varnothing or \emptyset.
+    emptystrand: { tex: "\\varnothing", unicode: "∅" },
+    unknot: { tex: "{\\bigcirc}", unicode: "◯" },
     // ω-adic order (leading exponent in Conway normal form).
     // Direct analogue of p-adic ord_p; used in the surreal-numbers
     // appendix as the surreal replacement for classical Big-O.

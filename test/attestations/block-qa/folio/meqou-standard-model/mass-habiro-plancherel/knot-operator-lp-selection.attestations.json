@@ -7,91 +7,6 @@
     "path": "folio/meqou-standard-model/mass-habiro-plancherel/knot-operator-lp-selection"
   },
   "criteria": {
-    "proof-no-trivial-true": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Lean file checked on branch. No 'proof-no-trivial-true' issue detected. Agent confirms clean.",
-        "reviewed_at": "2026-07-08T00:39:08.000Z",
-        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
-        "field_hash": {
-          "md": "7e676c0137d2",
-          "ts": "7981ac8fea2d",
-          "lean": "9bd261c4d6b1",
-          "lean_statement": "e81a208c572f"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:readjudicate-2026-11-20",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-11-20T17:43:43.004Z",
-        "reviewed_sha": "08a520eec3ff0f69f02772f35d377a90cf9e65b3",
-        "evidence": "Conclusion is a substantive existential."
-      },
-      {
-        "field_hash": {
-          "md": "4f29173248d9",
-          "ts": "99b2d9ec63a3",
-          "lean": "7a72cc4f48c0",
-          "lean_statement": "d84acd51847b"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:readjudicate-2026-11-21",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-11-21T02:47:20.771Z",
-        "reviewed_sha": "3e1f7a5efbebdb61116ff7d6893e8feba6184b47",
-        "severity": "Conclusions are substantive inequalities and products equal to zero."
-      }
-    ],
-    "voice-scholarly-default": [
-      {
-        "field_hash": {
-          "md": "7e676c0137d2",
-          "ts": "04bb82ed1f52",
-          "lean": "f1c5d1904903"
-        },
-        "result": "pass",
-        "notes": "Agentic heuristic check: pass.",
-        "reviewed_at": "2026-07-19T17:19:09.000Z",
-        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
-        "reviewer": {
-          "kind": "agent",
-          "id": "one-voice-audit",
-          "version": "gemini-3.1-pro"
-        }
-      }
-    ],
-    "voice-ai-slop": [
-      {
-        "field_hash": {
-          "md": "7e676c0137d2",
-          "ts": "04bb82ed1f52",
-          "lean": "f1c5d1904903"
-        },
-        "result": "pass",
-        "notes": "Agentic heuristic check: pass.",
-        "reviewed_at": "2026-07-19T17:19:09.000Z",
-        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
-        "reviewer": {
-          "kind": "agent",
-          "id": "one-voice-audit",
-          "version": "gemini-3.1-pro"
-        }
-      }
-    ],
     "proof-narrative-lean-equiv": [
       {
         "result": "pass",
@@ -193,6 +108,107 @@
         "reviewed_at": "2026-12-22T11:39:36.994Z",
         "reviewed_sha": "898bd5ac9fd40d29e99cf54f6809f3807148244d",
         "notes": "Added a parenthetical that G non-degenerate does not occur on H3 at the canonical z. No change to what is claimed or formalised. Owner card 2026-12-22 11:25Z (audit fixes, passes 16-20)."
+      },
+      {
+        "field_hash": {
+          "md": "444e0b784e0a",
+          "ts": "702021ea79f4",
+          "lean": "585ea10a4053",
+          "lean_statement": "e1fa181baabb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:illustrations-thread-2026-12-22 at 2026-12-22T11:39:36.994Z (md b3fb4b4850f9) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      }
+    ],
+    "proof-no-trivial-true": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Lean file checked on branch. No 'proof-no-trivial-true' issue detected. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:39:08.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7e676c0137d2",
+          "ts": "7981ac8fea2d",
+          "lean": "9bd261c4d6b1",
+          "lean_statement": "e81a208c572f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:readjudicate-2026-11-20",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T17:43:43.004Z",
+        "reviewed_sha": "08a520eec3ff0f69f02772f35d377a90cf9e65b3",
+        "evidence": "Conclusion is a substantive existential."
+      },
+      {
+        "field_hash": {
+          "md": "4f29173248d9",
+          "ts": "99b2d9ec63a3",
+          "lean": "7a72cc4f48c0",
+          "lean_statement": "d84acd51847b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:readjudicate-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T02:47:20.771Z",
+        "reviewed_sha": "3e1f7a5efbebdb61116ff7d6893e8feba6184b47",
+        "severity": "Conclusions are substantive inequalities and products equal to zero."
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "7e676c0137d2",
+          "ts": "04bb82ed1f52",
+          "lean": "f1c5d1904903"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "7e676c0137d2",
+          "ts": "04bb82ed1f52",
+          "lean": "f1c5d1904903"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
       }
     ],
     "milnor-amalgamated-flow": [

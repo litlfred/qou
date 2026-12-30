@@ -15,6 +15,7 @@
   "title": "The chiral channel and the Bring constant $1/\\sqrt5$",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-bring-trefoil-cinquefoil-channel",
+    "papers/meqou-geometry-and-mass/blocks/lem-quintic-gauss-sum-sqrt5",
     "papers/meqou-geometry-and-mass/blocks/rem-color-tube-cubic",
     "papers/meqou-geometry-and-mass/blocks/def-hyperelliptic-quintic",
     "papers/meqou-foundations/blocks/prop-lagrange-resolvent-transform",

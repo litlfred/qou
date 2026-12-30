@@ -43,6 +43,21 @@
         "reviewed_at": "2026-12-08T01:25:20.691Z",
         "reviewed_sha": "7c258d1083ad4a0851d1af5803aaf1b724fe3259",
         "notes": "formal_borel_divided_power_basis now also bundles (toHurwitz2 f)_m = m! (toHurwitz f)_m and toQHurwitz q (geom 1) m = qFactPoly q m, so all four items (LinearEquiv formalBorel, borelConv intertwining, geom->expDPScaled, factorial taming, dpDeriv, gamma1 product, Q-algebra compatibility, double-factorial, q-specialisation, Gevrey-1 iff) match the statement and the narrative's coefficientwise proof. Sorry-free, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "d5ed96f746c3",
+          "ts": "134b55750f79",
+          "lean": "8237d9c4d06a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank4",
+          "version": "v1"
+        },
+        "reviewed_tree": "1a40a3a395ccada341c37ad6cf07b4bdd9ed5ab4",
+        "evidence": "Item 4 second bullet now writes the geometric q-integer {n}_q = sum_{j<n} q^j and {n}_q!; Lean MathlibExt/FormalBorelDividedPower qIntPoly q n = sum_{j in range n} q^j, qFactPoly = prod qIntPoly (k+1), toQHurwitz q f n = qFactPoly q n * coeff n f, with toQHurwitz_geomSeries_one and toQHurwitz_at_one_eq_toHurwitz giving the two stated facts. Glyph change only; claim unchanged."
       }
     ]
   }

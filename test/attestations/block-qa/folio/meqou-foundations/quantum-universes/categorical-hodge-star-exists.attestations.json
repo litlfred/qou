@@ -166,6 +166,38 @@
     ],
     "proof-narrative-lean-equiv": [
       {
+        "field_hash": {
+          "md": "4f227ce4829b",
+          "ts": "30c0a08e1fa2",
+          "lean": "4f35974ef9d8",
+          "lean_statement": "c0596a392256"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "dd70c4a92850f6e686ab1f0a3f498aec3e83df92",
+        "evidence": "Independent review 2026-12-29 (separate reviewing agent, sources read, not compiled by it): PASS. existsUnique_of_exactPairing is hypotheses 1 and 2 and holds for every g; same mate in the narrative."
+      },
+      {
+        "field_hash": {
+          "md": "59ba15c45b3b",
+          "ts": "30c0a08e1fa2",
+          "lean": "4f35974ef9d8",
+          "lean_statement": "c0596a392256"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:independent-review-2026-12-22-universe-am at 2026-12-22T16:38:28.968Z (md 1fd0ade5c4d7) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      },
+      {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
         "reviewed_at": "2026-07-08T00:54:12.000Z",
@@ -250,7 +282,7 @@
       },
       {
         "field_hash": {
-          "md": "4f227ce4829b",
+          "md": "11ee647c109a",
           "ts": "30c0a08e1fa2",
           "lean": "4f35974ef9d8",
           "lean_statement": "c0596a392256"
@@ -258,11 +290,11 @@
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:session",
+          "id": "agent:notation-carry-over-2026-12-29",
           "version": "v1"
         },
-        "reviewed_tree": "dd70c4a92850f6e686ab1f0a3f498aec3e83df92",
-        "evidence": "Independent review 2026-12-29 (separate reviewing agent, sources read, not compiled by it): PASS. existsUnique_of_exactPairing is hypotheses 1 and 2 and holds for every g; same mate in the narrative."
+        "reviewed_tree": "e36aeada946221f69d53e6efbf13966cf3386c15",
+        "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md 4f227ce4829b) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -902,6 +934,19 @@
     ],
     "expo-milnor-clarity": [
       {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      },
+      {
         "field_hash": {
           "md": "fc18d990c3f7",
           "ts": "109691e68ab1",
@@ -919,19 +964,6 @@
         },
         "reviewed_at": "2026-10-10T12:00:00.000Z",
         "reviewed_sha": "2a34fae18ddada8e2c9c253e21edde777dfb97fd"
-      },
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
-        "reviewed_at": "2026-07-19T17:16:30.000Z",
-        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-19"
-        }
       }
     ],
     "milnor-brevity": [

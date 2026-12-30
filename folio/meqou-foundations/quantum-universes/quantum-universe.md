@@ -1,4 +1,4 @@
-A **:defterm[quantum universe]{#quantum-universe}** is a pair $(\mathbf{C}, A)$ of a :refterm[braided monoidal category]{#meqou-annexes:braided-monoidal-category} $\mathbf{C}$, with braiding $\beta_{X,Y} \colon X \otimes Y \to Y \otimes X$, and a Hopf object $A$ of $\mathbf{C}$, the :refterm[aether]{#meqou-annexes:aether}, that satisfies two axioms, Time and Frame. Here $\varnothing$ is the unit object of $\otimes$, the empty strand, written like the empty knot, with $\varnothing \otimes X = X = X \otimes \varnothing$ up to the structure isomorphisms of $\mathbf{C}$.
+A **:defterm[quantum universe]{#quantum-universe}** is a pair $(\mathbf{C}, A)$ of a :refterm[braided monoidal category]{#meqou-annexes:braided-monoidal-category} $\mathbf{C}$, with braiding $\beta_{X,Y} \colon X \otimes Y \to Y \otimes X$, and a Hopf object $A$ of $\mathbf{C}$, the :refterm[aether]{#meqou-annexes:aether}, that satisfies two axioms, Time and Frame. Here $\emptystrand$ is the unit object of $\otimes$, the empty strand, written like the empty knot, with $\emptystrand \otimes X = X = X \otimes \emptystrand$ up to the structure isomorphisms of $\mathbf{C}$.
 
 1. **(Time)** $\mathbf{C}$ has a **time operator**: isomorphisms $T_X \colon X \to X$, natural in $X$, with
 $$
@@ -26,18 +26,18 @@ $$
   \delta_{X \otimes Y} &= (\mu \otimes \mathrm{id}_{X \otimes Y}) \circ (\mathrm{id}_A \otimes \beta_{X,A} \otimes \mathrm{id}_Y) \circ (\delta_X \otimes \delta_Y).
 \end{aligned}
 $$
-Here a *Hopf object* has an associative unital product $(\mu, \eta)$, a coassociative counital coproduct $(\Delta, \varepsilon)$ with $\Delta$ and $\varepsilon$ multiplicative for the braided product on $A \otimes A$, and an antipode $S$. In the literature the time operator is called the *twist*, and $\mathbf{C}$ with $T$ a *balanced* category \cite{joyal1993}. The empty strand has no time, $T_{\varnothing} = \mathrm{id}$. This follows from the rule for a pair: nothing meets the empty strand, $M_{\varnothing,\varnothing} = \mathrm{id}$, so naturality for $\varnothing \otimes \varnothing \cong \varnothing$ gives $T_{\varnothing} = T_{\varnothing} \circ T_{\varnothing}$, and $T_{\varnothing}$ is invertible.
+Here a *Hopf object* has an associative unital product $(\mu, \eta)$, a coassociative counital coproduct $(\Delta, \varepsilon)$ with $\Delta$ and $\varepsilon$ multiplicative for the braided product on $A \otimes A$, and an antipode $S$. In the literature the time operator is called the *twist*, and $\mathbf{C}$ with $T$ a *balanced* category \cite{joyal1993}. The empty strand has no time, $T_{\emptystrand} = \mathrm{id}$. This follows from the rule for a pair: nothing meets the empty strand, $M_{\emptystrand,\emptystrand} = \mathrm{id}$, so naturality for $\emptystrand \otimes \emptystrand \cong \emptystrand$ gives $T_{\emptystrand} = T_{\emptystrand} \circ T_{\emptystrand}$, and $T_{\emptystrand}$ is invertible.
 
-So the category leaves [no choice in the aether or in its operations](#prop:strands-determine-aether). It also fixes what it costs to exchange two elements of $A$: one turn of time. For every map $f \colon A \to \varnothing$,
+So the category leaves [no choice in the aether or in its operations](#prop:strands-determine-aether). It also fixes what it costs to exchange two elements of $A$: one turn of time. For every map $f \colon A \to \emptystrand$,
 $$
   f \circ \mu \circ \beta_{A,A} \circ (\mathrm{id}_A \otimes T_A) \;=\; f \circ \mu . \tag{1}
 $$
 
-**Pairings and integrals.** A **pairing** of $X$ and $Y$ is any map $e \colon X \otimes Y \to \varnothing$. An **invariant integral** on $A$ is a map $\int \colon A \to \varnothing$ with
+**Pairings and integrals.** A **pairing** of $X$ and $Y$ is any map $e \colon X \otimes Y \to \emptystrand$. An **invariant integral** on $A$ is a map $\int \colon A \to \emptystrand$ with
 $$
   (\mathrm{id}_A \otimes \textstyle\int) \circ \Delta \;=\; \eta \circ \int \;=\; (\int \otimes\, \mathrm{id}_A) \circ \Delta .
 $$
-It gives the pairing $\int ab$, that is, $\int \circ\, \mu \colon A \otimes A \to \varnothing$. The integral is written $\int_A$ when the aether has to be named. A quantum universe need not have an integral. Results that use one say so, and [observability](#def:quantum-observable-universe) asks for one.
+It gives the pairing $\int ab$, that is, $\int \circ\, \mu \colon A \otimes A \to \emptystrand$. The integral is written $\int_A$ when the aether has to be named. A quantum universe need not have an integral. Results that use one say so, and [observability](#def:quantum-observable-universe) asks for one.
 
 **Chosen frames.** Several constructions need less. A pair $(\mathbf{C}, A)$ is a **:defterm[quantum universe with a chosen frame]{#chosen-frame}** if $\mathbf{C}$ has a time operator, $A$ is a Hopf object, and the $\delta_X$ are any coassociative and counital coactions of $A$, natural in $X$ but not necessarily universal. Every quantum universe is one.
 

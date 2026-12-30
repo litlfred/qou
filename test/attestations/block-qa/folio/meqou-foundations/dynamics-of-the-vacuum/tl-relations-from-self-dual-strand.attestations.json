@@ -56,6 +56,22 @@
         },
         "reviewed_tree": "152198cac7b704eb58d6de4cc2cee76c41360018",
         "evidence": "Read each statement and proof against its Lean theorem: sdp_weak_duality (three parts and optimality, the same completion of squares), torus_knot_inflections (derivatives, cross product, velocity, zero set, number), inertia_central (four parts), tl_relations (three relations)."
+      },
+      {
+        "field_hash": {
+          "md": "02ad089b35d8",
+          "ts": "25492445d04a",
+          "lean": "d9933e480245",
+          "lean_statement": "d9f446f69c67"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:claude-opus-5-5 at 2026-12-27T14:08:23.000Z (md 7f4fa831b393) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
       }
     ]
   }

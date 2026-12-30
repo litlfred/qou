@@ -1,6 +1,6 @@
 | Claim | Computed | Expected | Tolerance | Source |
 |-------|----------|----------|-----------|--------|
-| $\mathrm{Vol}(0_1)$ — unknot | $0$ | $0$ | $10^{-10}$ | Trivial |
+| $\mathrm{Vol}(\unknot)$ — unknot | $0$ | $0$ | $10^{-10}$ | Trivial |
 | $\mathrm{Vol}(3_1)$ — trefoil | $0$ | $0$ | $10^{-10}$ | Torus knot |
 | $\mathrm{Vol}(4_1)$ — figure-eight | ${{ qou.computations.substrate.knot-volumes.assertions.2.computed | precision: 12 }}$ | ${{ qou.computations.substrate.knot-volumes.assertions.2.expected | precision: 15 }}$ | $10^{-10}$ | OEIS A091518 |
 | $\mathrm{Vol}(5_1)$ — cinquefoil | $0$ | $0$ | $10^{-10}$ | Torus knot |

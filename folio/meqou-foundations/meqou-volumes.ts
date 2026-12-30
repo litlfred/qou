@@ -11,7 +11,7 @@
  * numbers, and nothing in Volumes 0-2 cites them. Epic bean qou-mvsp.
  *
  * This file is DATA ONLY and changes nothing that is rendered. The paper
- * manifest (./meqou-foundations.ts) still lists every chapter in its
+ * manifest (../quantum-observable-universe/meqou-foundations.ts) still lists every chapter in its
  * current order. Two things stand between this map and separate volume PDFs,
  * and `scripts/check-meqou-volumes.ts` measures the first:
  *
@@ -163,4 +163,6 @@ export const annexes: Record<string, string> = {
   "appendix-knot-stokes-data": "2",
   "appendix-finite-duality": "2",
   "appendix-transfer-matrices": "2",
+  // Moved out of the Author's Note (referee critique 2026-12-29); it travels with Volume 0.
+  "appendix-closed-access-index": "0",
 };

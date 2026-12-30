@@ -2,7 +2,7 @@
 
 - Cavendish-type torsion balance experiments (e.g., Eöt-Wash group).
 - Casimir force measurements at micrometre scales.
-  See [Casimir force as $\mathrm{st}$-image of $\varepsilon$-vacuum density gradient](../../meqou-annexes/appendix-surreals/casimir-epsilon-vacuum.md) for the QOU prediction. The textbook $F_{\text{Cas}}/A \approx -\pi^{2}\hbar c/(240\, d^{4})$ forms the standard-part of an $\omega \cdot \varepsilon$ surreal product under the $\varepsilon$-relaxed vacuum axiom.
+  See [Casimir force as $\mathrm{st}$-image of $\varepsilon$-vacuum-loop density gradient](../../meqou-annexes/appendix-surreals/casimir-epsilon-vacuum.md) for the QOU prediction. The textbook $F_{\text{Cas}}/A \approx -\pi^{2}\hbar c/(240\, d^{4})$ forms the standard-part of an $\omega \cdot \varepsilon$ surreal product under the $\varepsilon$-relaxed vacuum axiom.
 - Neutron interferometry (gravity resonance spectroscopy).
 
 **Planned observations**

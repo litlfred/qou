@@ -1,11 +1,11 @@
-Let $Y$ be an object of an $R$-linear :refterm[monoidal category]{#meqou-annexes:monoidal-category} with unit $\varnothing$. A **:defterm[volume form of degree $k$]{#volume-form-of-degree}** on $Y$, for $k \ge 2$, consists of
-- an epimorphism $\pi \colon Y^{\otimes k} \twoheadrightarrow \Lambda^k Y$ and an isomorphism $\Lambda^k Y \cong \varnothing$;
-- a coform $\eta \colon \varnothing \to Y^{\otimes k}$.
+Let $Y$ be an object of an $R$-linear :refterm[monoidal category]{#meqou-annexes:monoidal-category} with unit $\emptystrand$. A **:defterm[volume form of degree $k$]{#volume-form-of-degree}** on $Y$, for $k \ge 2$, consists of
+- an epimorphism $\pi \colon Y^{\otimes k} \twoheadrightarrow \Lambda^k Y$ and an isomorphism $\Lambda^k Y \cong \emptystrand$;
+- a coform $\eta \colon \emptystrand \to Y^{\otimes k}$.
 
-In degree two, $\eta$ and the composite $\epsilon \colon Y \otimes Y \twoheadrightarrow \Lambda^2 Y \cong \varnothing$ are required to satisfy the two [snake identities](#def:snake-identity). For $k \ge 3$ no relation between $\eta$ and $\pi$ is asked. An object with a volume form of degree two is called a **:defterm[fundamental object]{#fundamental-object}**.
+In degree two, $\eta$ and the composite $\epsilon \colon Y \otimes Y \twoheadrightarrow \Lambda^2 Y \cong \emptystrand$ are required to satisfy the two [snake identities](#def:snake-identity). For $k \ge 3$ no relation between $\eta$ and $\pi$ is asked. An object with a volume form of degree two is called a **:defterm[fundamental object]{#fundamental-object}**.
 
 **Vacuum rings.** Let $\tau$ be a strong monoidal functor to $R$-modules, and write $\mathsf{T}(Y)$ for the tensor algebra of $\tau(Y)$. The **:defterm[vacuum rings]{#vacuum-ring-of-a-strand}** of $Y$ with its volume form are
-- $\mathsf{T}(Y)/(\tau(c))$, for every pairing $e \colon Y \otimes Y \to \varnothing$ and coform $c \colon \varnothing \to Y \otimes Y$ that satisfy the snake identities;
+- $\mathsf{T}(Y)/(\tau(c))$, for every pairing $e \colon Y \otimes Y \to \emptystrand$ and coform $c \colon \emptystrand \to Y \otimes Y$ that satisfy the snake identities;
 - $\mathsf{T}(Y)/(\partial_2\eta)$, the ring of the volume form. Here $\partial_j\eta \subseteq \tau(Y)^{\otimes j}$, for $0 \le j \le k$, is spanned by the :defterm[mixed partials]{#mixed-partials} of $\eta$ that have length $j$: apply functionals on $\tau(Y)$ to the first $k - j$ factors of $\tau(\eta)$. The relations are the mixed partials of length two.
 
 In degree two $\partial_2\eta$ is spanned by $\tau(\eta)$ itself, and in degree three by its first derivatives.
@@ -34,4 +34,4 @@ In degree two, W2 reads $\pi \circ \beta_{Y,Y} = -s^{-1}\,\pi$. The volume form 
 $$
   \mathrm{Vac}_k(V) = \operatorname{coker}\Big(\bigoplus_{i=0}^{k-2} V^{\otimes i} \otimes \eta \otimes V^{\otimes (k-2-i)} \colon \bigoplus_{i=0}^{k-2} V^{\otimes (k-2)} \longrightarrow V^{\otimes k}\Big)
 $$
-in degree $k$, and multiplication induced by $V^{\otimes j} \otimes V^{\otimes k} = V^{\otimes (j+k)}$, so that $\mathrm{Vac}(V)$ is the tensor algebra of $V$ modulo $\eta$ in any additive completion in which these cokernels exist. Its degree-zero piece is the unit $\varnothing$, whose endomorphisms form the [vacuum ring](#cor:vacuum-ring) $\mathrm{End}(\varnothing)$. A strong monoidal functor that preserves these cokernels sends it to $R\langle \tau(V)\rangle/(\tau(\eta))$, the first of the vacuum rings above.
+in degree $k$, and multiplication induced by $V^{\otimes j} \otimes V^{\otimes k} = V^{\otimes (j+k)}$, so that $\mathrm{Vac}(V)$ is the tensor algebra of $V$ modulo $\eta$ in any additive completion in which these cokernels exist. Its degree-zero piece is the unit $\emptystrand$, whose endomorphisms form the [vacuum ring](#cor:vacuum-ring) $\mathrm{End}(\emptystrand)$. A strong monoidal functor that preserves these cokernels sends it to $R\langle \tau(V)\rangle/(\tau(\eta))$, the first of the vacuum rings above.

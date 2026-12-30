@@ -5,7 +5,7 @@ $$
     \neq  \mathrm{id}_{\mathbf{V}_1 \otimes \mathbf{V}_1}
 $$
 
-by [item 5 of modularity](#prop:observable-mtc-modular). The same holds for every $\mathbf{V}_i$ with $0 < i < N - 2$: on the summand $\mathbf{V}_j$ of $\mathbf{V}_i \otimes \mathbf{V}_i$ the square of the braiding is the twist of $\mathbf{V}_j$ divided by the square of the twist of $\mathbf{V}_i$, and the summands $\mathbf{V}_0$ and $\mathbf{V}_2$ have the different twists $1$ and $q^4$. The last object $\mathbf{V}_{N-2}$ is special. Its square $\mathbf{V}_{N-2} \otimes \mathbf{V}_{N-2}$ is $\mathbf{1}$, and the square of its braiding is the sign $(-1)^N$. So for even $N$ it is a non-trivial simple object whose braiding does square to the identity. At $N = 4$ this is the fermion of the Ising category \cite{kitaev2006}.
+by [item 5 of modularity](#prop:observable-mtc-modular). The same holds for every $\mathbf{V}_i$ with $0 < i < N - 2$: on the summand $\mathbf{V}_j$ of $\mathbf{V}_i \otimes \mathbf{V}_i$ the square of the braiding is the twist of $\mathbf{V}_j$ divided by the square of the twist of $\mathbf{V}_i$, and the summands $\mathbf{V}_0$ and $\mathbf{V}_2$ have the different twists $1$ and $q^4$. The last object $\mathbf{V}_{N-2}$ is special. Its square $\mathbf{V}_{N-2} \otimes \mathbf{V}_{N-2}$ is $\emptystrand$, and the square of its braiding is the sign $(-1)^N$. So for even $N$ it is a non-trivial simple object whose braiding does square to the identity. At $N = 4$ this is the fermion of the Ising category \cite{kitaev2006}.
 
 This non-symmetry is the defining feature of a modular (non-symmetric) tensor category and the prerequisite for anyonic statistics.
 

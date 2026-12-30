@@ -55,6 +55,22 @@
         },
         "reviewed_tree": "44e6d8da981977896994b381d0e8475f484f6167",
         "evidence": "Read page, proof page and Lean statement item by item on 2026-12-28: the named theorem states every item, same hypotheses and constants; compiled with lean-direct, axioms propext, Classical.choice, Quot.sound"
+      },
+      {
+        "field_hash": {
+          "md": "d522bd510ee3",
+          "ts": "32b7ae1aedac",
+          "lean": "ec05abfc0dcb",
+          "lean_statement": "38bee9831a8f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:author-session at 2026-12-27T23:20:09.000Z (md 26db30f98a5e) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
       }
     ],
     "proof-substantive": [

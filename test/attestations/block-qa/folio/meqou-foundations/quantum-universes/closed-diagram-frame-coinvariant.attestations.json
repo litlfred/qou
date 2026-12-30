@@ -38,6 +38,22 @@
         "reviewed_sha": "33c4f95a28d3a5935ffa86a5907d2a8bc3158772",
         "evidence": "Only change, in the paragraph after the statement: the parenthetical forward pointer to the ribbon-functional proposition is removed. Statement unchanged.",
         "notes": "Re-review after PR #14455 (narrative QA drain wave 2: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "06b7483c9b96",
+          "ts": "df253dc92767",
+          "lean": "d12e3f5f99c8",
+          "lean_statement": "3ec595034d98"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:agreement-rereview-14455 at 2026-12-14T23:09:38.061Z (md 44a6c71c9f34) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
       }
     ],
     "proof-substantive": [

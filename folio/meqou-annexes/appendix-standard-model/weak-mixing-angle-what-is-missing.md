@@ -4,7 +4,7 @@
 
 - With $\ell^2 q = 1$ there is no hypercharge: $r = 0$.
 - With $\ell = 1$, $r = 1$ and $\sin^2\theta_W = \tfrac12$.
-- With $\ell^5 q = 1$, $r = \tfrac35$ and $\sin^2\theta_W = \tfrac38$. This is the scale for which the [joint volume form](#prop:joint-volume-form-charges) $\Lambda^5(V \oplus W^{*}) \cong \mathbf 1$ crosses every strand trivially, when $V$ and $W$ carry the same scale $\ell$ and the same $q$.
+- With $\ell^5 q = 1$, $r = \tfrac35$ and $\sin^2\theta_W = \tfrac38$. This is the scale for which the [joint volume form](#prop:joint-volume-form-charges) $\Lambda^5(V \oplus W^{*}) \cong \emptystrand$ crosses every strand trivially, when $V$ and $W$ carry the same scale $\ell$ and the same $q$.
 
 The last value agrees with the trace of the charges over one generation, reached here from the crossing.
 

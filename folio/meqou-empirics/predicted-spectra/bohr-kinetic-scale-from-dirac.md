@@ -1,4 +1,4 @@
-*Let $\mathbf{C}$ be a preadditive monoidal category with additive tensor product, and let $k = \mathrm{End}_{\mathbf{C}}(\mathbf{1})$ be its [vacuum ring](#meqou-foundations:cor:vacuum-ring). Let $m, c, \hbar, \alpha, u \in k$, with $\hbar$, $c$, $\alpha$ and $2$ units, and suppose that $u$ inverts twice the rest energy, $u\,(2mc^2) = 1$. Put*
+*Let $\mathbf{C}$ be a preadditive monoidal category with additive tensor product, and let $k = \mathrm{End}_{\mathbf{C}}(\emptystrand)$ be its [vacuum ring](#meqou-foundations:cor:vacuum-ring). Let $m, c, \hbar, \alpha, u \in k$, with $\hbar$, $c$, $\alpha$ and $2$ units, and suppose that $u$ inverts twice the rest energy, $u\,(2mc^2) = 1$. Put*
 
 $$
   \tau = u\,c^2\hbar^2, \qquad \kappa = \alpha\,\hbar\,c .

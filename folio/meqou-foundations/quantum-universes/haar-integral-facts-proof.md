@@ -1,4 +1,4 @@
-The function $g = \int \circ\, S$ is invariant on the other side from $\int$. Integrating one coproduct with both of them gives the same number twice, once as $g$ and once as $\int$, so the two agree. Write $\Delta a = a_{(1)} \otimes a_{(2)}$; the crossings of $\mathbf{C}$ that this notation hides only move maps into $\varnothing$ past other strands, where they act trivially.
+The function $g = \int \circ\, S$ is invariant on the other side from $\int$. Integrating one coproduct with both of them gives the same number twice, once as $g$ and once as $\int$, so the two agree. Write $\Delta a = a_{(1)} \otimes a_{(2)}$; the crossings of $\mathbf{C}$ that this notation hides only move maps into $\emptystrand$ past other strands, where they act trivially.
 
 *The invariance of $g$.* The antipode reverses the coproduct, $\Delta \circ S = (S \otimes S) \circ \beta_{A,A} \circ \Delta$. Putting $S(a)$ into the invariance of $\int$ therefore gives
 $$

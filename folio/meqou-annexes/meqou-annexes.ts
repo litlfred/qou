@@ -34,6 +34,11 @@ export default paper({
     frakI: { tex: "\\mathfrak{I}",  unicode: "ℑ" },
     frakK: { tex: "\\mathfrak{K}",  unicode: "𝔎" },
     frakP: { tex: "\\mathfrak{P}",  unicode: "𝔓" },
+    // The empty strand, the unit for ⊗, and the unknot. Content writes these two
+    // names, so each symbol is chosen here once. Diagrams drawn with tikz and block
+    // titles write the glyph itself. The empty set stays \varnothing or \emptyset.
+    emptystrand: { tex: "\\varnothing", unicode: "∅" },
+    unknot: { tex: "{\\bigcirc}", unicode: "◯" },
     // ω-adic order (leading exponent in Conway normal form).
     // Direct analogue of p-adic ord_p; used in the surreal-numbers
     // appendix as the surreal replacement for classical Big-O.
@@ -53,5 +58,6 @@ export default paper({
     chapterRef({ dir: "appendix-knot-stokes-data" }),          // Annex H: q-Series Stokes Data of 4_1 and 5_2 (companion to Annex A; qou-mba8 split, owner 2026-12-27)
     chapterRef({ dir: "appendix-finite-duality" }),            // Annex I: Finite Duality over Ordered Rings (qou-mba8 split)
     chapterRef({ dir: "appendix-transfer-matrices" }),         // Annex J: Transfer Matrices, Interaction Matrices and Pauli Witnesses (qou-mba8 split)
+    chapterRef({ dir: "appendix-closed-access-index" }),       // Annex K: Index of Closed-Access References (moved from the Author's Note, referee critique 2026-12-29)
   ],
 });

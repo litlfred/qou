@@ -21,6 +21,8 @@
     "papers/meqou-standard-model/blocks/def-nuclear-isospin",
     "papers/meqou-annexes/blocks/prop-sm-isospin-from-strands",
     "papers/meqou-annexes/blocks/prop-sm-isospin-from-colour",
+    "papers/meqou-annexes/blocks/prop-sm-bond-from-colour",
+    "papers/meqou-annexes/blocks/prop-sm-term-lists",
     "papers/meqou-standard-model/blocks/conj-proton-borromean-assembly",
     "papers/meqou-empirics/blocks/conj-muon-lepton-relation",
     "papers/meqou-empirics/blocks/rem-alpha-decay-gamow-tunneling",

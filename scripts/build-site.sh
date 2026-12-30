@@ -26,7 +26,7 @@
 # Environment: SITE_DIR (default _site), SITE_WORK (default build/site-work:
 # Jekyll source, gems, logs, timings.tsv), QOU_PDF_DIR (prebuilt <slug>.pdf
 # files; default build/site-pdf, built concurrently by site-pdf-prebuild.sh),
-# QOU_PDF_CONCURRENT (1 default; 0 = build the PDF in the export step, after the
+# QOU_PDF_CONCURRENT (1 default with >= 24 GB, else 0 (scripts/lib/mem-guard.sh); 0 = build the PDF in the export step, after the
 # render), QOU_LEAN_RENDERER (store|verso).
 set -euo pipefail
 ROOT=$(git rev-parse --show-toplevel)
@@ -50,11 +50,20 @@ fi
 PDFDIR=${QOU_PDF_DIR:-$ROOT/build/site-pdf}
 export QOU_PDF_DIR=$PDFDIR
 PREBUILD_PID=
-if [ "${QOU_PDF_CONCURRENT:-1}" = 1 ]; then
+# Only with memory to spare (scripts/lib/mem-guard.sh; default threshold 24 GB).
+. scripts/lib/mem-guard.sh
+OVERLAP_OK=1; qou_overlap_allowed || OVERLAP_OK=0
+[ -n "${QOU_PDF_CONCURRENT:-}" ] || QOU_PDF_CONCURRENT=$OVERLAP_OK
+# The platform runner's pool of site steps beside the render (cat-harness-tools
+# scripts/lib/site-step-pool.ts) defaults to one lane per core but one: off
+# here too unless set explicitly (SITE_STEP_JOBS=0 runs the steps serially).
+if [ "$OVERLAP_OK" = 0 ] && [ -z "${SITE_STEP_JOBS:-}" ]; then export SITE_STEP_JOBS=0; fi
+if [ "$QOU_PDF_CONCURRENT" = 1 ]; then
   mkdir -p "$PDFDIR"
   echo "== build-site: PDF and Word exports building concurrently (log $PDFDIR/prebuild.log)"
   setsid bash scripts/site-pdf-prebuild.sh >"$PDFDIR/prebuild.log" 2>&1 &
   PREBUILD_PID=$!
+  export QOU_PDF_PREBUILT=1   # the export step waits for it instead of building
   # Never leave a stale marker behind: the export step would wait on it.
   trap '[ -n "$PREBUILD_PID" ] && kill -- "-$PREBUILD_PID" 2>/dev/null; rm -f "$PDFDIR"/*.pending' EXIT
 fi

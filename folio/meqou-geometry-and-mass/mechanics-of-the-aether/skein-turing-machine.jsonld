@@ -13,6 +13,9 @@
   "label": "rem:skein-turing-machine",
   "kind": "remark",
   "title": "A Turing machine is a braid; its Skein decomposition is the path integral",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-skein-bar-antisymmetry"
+  ],
   "interprets": "papers/meqou-standard-model/blocks/conj-quantum-computational-universality",
   "tags": [
     "turing-machine",

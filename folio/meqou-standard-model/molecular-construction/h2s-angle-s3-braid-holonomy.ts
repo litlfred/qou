@@ -65,6 +65,7 @@ export default conjecture({
     "prop:chirality-residue-mass-term",
     "meqou-foundations:def:bar-involution",
     "meqou-geometry-and-mass:prop:bring-trefoil-cinquefoil-channel",
+    "meqou-geometry-and-mass:lem:quintic-gauss-sum-sqrt5",
   ],
   tags: [
     "H2S",

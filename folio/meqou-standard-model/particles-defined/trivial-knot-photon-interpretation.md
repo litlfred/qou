@@ -1,6 +1,6 @@
 This remark expands the product $\gamma(\varphi)\,\gamma(\psi)$ of two :refterm[photons]{#photon} in the normal-form basis of $H_3(q)$. No crossing is inserted between the two factors, so every term of the product comes from their colour weights. The $16$ cross-terms reduce to normal form by the Hecke and braid relations.
 
-Here "trivial" refers to the identity element $\mathbf{1} = T_e \in H_n(R, q)$, carrying no crossings and no closed strand. It is *not* the unknot $0_1 = T_{1,0}$, which is a closed strand and denotes the :refterm[neutrino]{#neutrino-knot} ([torus-knot generators](#meqou-geometry-and-mass:prop:torus-knot-generators)). See the photon-versus-unknot rule in the [notation collisions](#meqou-annexes:prose:notation-collisions).
+Here "trivial" refers to the identity element $\mathbf{1} = T_e \in H_n(R, q)$, carrying no crossings and no closed strand. It is *not* the unknot $\unknot$, which is a closed strand and denotes the :refterm[neutrino]{#neutrino-knot} ([torus-knot generators](#meqou-geometry-and-mass:prop:torus-knot-generators)). See the photon-versus-unknot rule in the [notation collisions](#meqou-annexes:prose:notation-collisions).
 
 See [Table 1](#tbl:trivial-knot-photon-interpretation-table1-data).
 See [Table 2](#tbl:trivial-knot-photon-interpretation-table2-data).

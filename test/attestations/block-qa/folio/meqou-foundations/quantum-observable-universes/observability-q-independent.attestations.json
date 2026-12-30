@@ -76,6 +76,22 @@
         "notes": "Content is definitional (Iff.rfl), matching the statement's own 'triviality' remark; displayed Hom equality lives in sibling lemma layerHom_eq, not the referenced decl.",
         "reviewed_at": "2026-12-25T18:02:01.000Z",
         "reviewed_sha": "a9764db2c5a9258e90ce1b605b273be5a2da336b"
+      },
+      {
+        "field_hash": {
+          "md": "4bf2b829d714",
+          "ts": "af7b9fbce822",
+          "lean": "352568c6f1fc",
+          "lean_statement": "26cb728524ef"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "2464e24eb376c203d86f9a6d4c79b24a5927e97a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:skf0-independent-review at 2026-12-25T18:02:01.000Z (md 94a4fb8a3afe) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
       }
     ],
     "proof-statement-integrity": [

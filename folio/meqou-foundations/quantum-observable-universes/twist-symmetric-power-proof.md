@@ -13,7 +13,7 @@ $$
 $$
 and $\iota$ can be cancelled because it is a monomorphism.
 
-*Item 2.* The time operator of the unit object is the identity: the monodromy of $\mathbf{1}$ with itself is trivial, so balancing and naturality give $T_{\mathbf{1}} \circ T_{\mathbf{1}} = T_{\mathbf{1}}$, and $T_{\mathbf{1}}$ is invertible. By naturality $\eta = \eta \circ T_{\mathbf{1}} = T_{V \otimes V} \circ \eta$, and $T_{V \otimes V} = c^2 \beta_{V,V}^2$ gives $\eta = c^2 v^2\, \eta$. For the Kauffman form,
+*Item 2.* The time operator of the unit object is the identity: the monodromy of $\emptystrand$ with itself is trivial, so balancing and naturality give $T_{\emptystrand} \circ T_{\emptystrand} = T_{\emptystrand}$, and $T_{\emptystrand}$ is invertible. By naturality $\eta = \eta \circ T_{\emptystrand} = T_{V \otimes V} \circ \eta$, and $T_{V \otimes V} = c^2 \beta_{V,V}^2$ gives $\eta = c^2 v^2\, \eta$. For the Kauffman form,
 $$
 \beta_{V,V} \circ \eta = u\, \eta - u^{-1}(u^2 + u^{-2})\, \eta = -u^{-3}\, \eta ,
 $$

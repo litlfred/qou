@@ -12,7 +12,7 @@
   ],
   "label": "prop:observability-q-independent",
   "kind": "proposition",
-  "title": "Observability is a base property: $\\mathrm{Hom}(\\mathbf{1}, \\mathrm{Ad}(A)) = 0$ is independent of the aether section",
+  "title": "Observability is a base property: $\\mathrm{Hom}(\\varnothing, \\mathrm{Ad}(A)) = 0$ is independent of the aether section",
   "uses": [
     "papers/meqou-foundations/blocks/def-aether-line-bundle"
   ],

@@ -12,7 +12,7 @@ $$
   = 
   (q^{1/2} - q^{-1/2})
   \left[
-    T_{2,3} \sqcup K_{0_1}
+    T_{2,3} \sqcup \unknot
   \right]
 $$
 

@@ -2,9 +2,9 @@ A :refterm[transfer matrix]{#meqou-standard-model:transfer-matrix-operator} reco
 
 **1. Trivial transfer matrices**
 
-**1a. Unknot--unknot (vacuum--vacuum)**
-Knots: $K_1 = T_{1,0}$, $K_2 = T_{1,0}$.
-Jones polynomials: $J_{T_{1,0}}(q) = 1$, $J_{T_{1,0} \# T_{1,0}}(q) = 1$.
+**1a. Unknot--unknot (two vacuum loops)**
+Knots: $K_1 = \unknot$, $K_2 = \unknot$.
+Jones polynomials: $J_{\unknot}(q) = 1$, $J_{\unknot \# \unknot}(q) = 1$.
 Crossing coefficients: $c = 1$, $d = 0$.
 
 $$
@@ -78,7 +78,7 @@ $$
 **4. Higher-generation transfer matrices**
 
 **4a. Unknot--trefoil (general: any partner with unknot)**
-For any knot $K$ paired with the unknot $T_{1,0}$, the connected sum gives $c = 1$. In the nuclear context, the unknot contributes $c = 1, d = 0$. Therefore $T_{T_{1,0}, K}(q) = T_{pp}(q)$ for every knot $K$. The unknot is universally invisible.
+For any knot $K$ paired with the unknot $\unknot$, the connected sum gives $c = 1$. In the nuclear context, the unknot contributes $c = 1, d = 0$. Therefore $T_{\unknot, K}(q) = T_{pp}(q)$ for every knot $K$. The unknot is universally invisible.
 
 **4b. Cinquefoil--cinquefoil ($\mathfrak{b}$-$\mathfrak{b}$)**
 Knots: $K_1 = T_{2,5}$, $K_2 = T_{2,5}$ (lepton partners; the quarks are unknot strands).

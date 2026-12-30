@@ -123,6 +123,22 @@
         "reviewed_sha": "834386a47e6f4880fa2dd22b4b1351b227d90ada",
         "evidence": "QOU.Archimedean.torus_embeddable_iff proves for coprime 2<=m<n: genus<=4 iff (m,n) in the six pairs; forward by interval_cases, reverse by evaluation. Embeddability = genus bound, disclosed caveat.",
         "notes": "Independent reviewer (did not author these changes); thread 'Drain Bring's surface proofs', bean qou-lfe3, branch claude/bring-surface-math-2026-12-08."
+      },
+      {
+        "field_hash": {
+          "md": "a0564cf3e052",
+          "ts": "50666c9a8b76",
+          "lean": "eafda7622365",
+          "lean_statement": "5bb62bf3e52f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:bring-math-reviewer-2026-12-08 at 2026-12-08T00:25:07.733Z (md 26cfe349bfd4) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
       }
     ],
     "milnor-amalgamated-flow": [

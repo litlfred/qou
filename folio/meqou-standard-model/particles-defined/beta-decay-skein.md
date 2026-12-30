@@ -15,7 +15,7 @@ $$
   \sqcup
   e^-
   \sqcup
-  K_{0_1}^{\sigma}.
+  T_{1,0}^{\sigma}.
 $$
 
 The arrow is a reduction, not an equality of links: the closure of a braid on three strands has at most three components, fewer than the products on the right. The extra strands are not created. They are there from the start as inactive pairs, each a strand and an antistrand in the singlet ([q-ILP with a fixed number of strands](#meqou-foundations:def:fixed-strand-q-ilp)). For one nucleon the count is $3 + 4 = 3 + 3 + 1$: the neutron and two inactive pairs become the proton, the electron and the antineutrino.
@@ -31,5 +31,5 @@ $$
   \sqcup
   e^+
   \sqcup
-  K_{0_1}.
+  T_{1,0}.
 $$

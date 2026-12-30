@@ -2,7 +2,7 @@ Each row names a content block in which measure-theoretic language — Lebesgue,
 
 | Reference | What is actually used |
 |---|---|
-| [Integral notation and the Frobenius form](#meqou-foundations:sec:frobenius-integration) | Calls $\int_A$ a "categorical Haar measure" *by analogy*. The actual object is the Frobenius counit $A \to \mathbf{1}$, purely categorical — survives over any field. |
+| [Integral notation and the Frobenius form](#meqou-foundations:sec:frobenius-integration) | Calls $\int_A$ a "categorical Haar measure" *by analogy*. The actual object is the Frobenius counit $A \to \emptystrand$, purely categorical — survives over any field. |
 | [Categorical Laplace transform](#meqou-foundations:def:categorical-laplace) | Compares to Haar on $\mathbb{R}_{\geq 0}$ as motivation; the categorical Laplace transform is defined over any ground ring. |
 | [Julia set of the Reeb flow on the exceptional divisor](#meqou-standard-model:rem:julia-set-reeb) | Mentions the Julia measure $\mu_J$ and Hausdorff dimension $d_H(q)$. The dimension is given by the **rational formula** $d_H(q) = (2q-1)^2/q^3$ (see [birthday grading](#def:birthday-grading)), so it lifts to $\mathbf{No}$ exactly. The measure itself is used only for intuitive language. |
 | [Step count, phase, and the continuous limit](#meqou-standard-model:rem:information-theoretic-time-properties), [Two scattering modes and band-width anomalies](#meqou-empirics:rem:double-slit-two-modes) | Interpretive prose; no measure-theoretic computation is performed. |

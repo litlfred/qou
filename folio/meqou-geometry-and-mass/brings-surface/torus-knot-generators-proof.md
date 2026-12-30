@@ -8,6 +8,6 @@ The idea is that the genus bound is a bound on a product, and a product of two p
 $$
 (2,3),\ (2,5),\ (2,7),\ (2,9),\ (3,4),\ (3,5).
 $$
-With $m = 2$ the bound reads $n \le 9$ and coprimality keeps the odd $n$. With $m = 3$ it reads $n \le 5$. With $m \ge 4$ the smallest admissible product is already $3 \cdot 4 > 8$. The unknot $T_{1,0}$ is not of the form $2 \le m < n$, so adjoining it gives a seventh generator and $|\mathcal{G}| = 7$.
+With $m = 2$ the bound reads $n \le 9$ and coprimality keeps the odd $n$. With $m = 3$ it reads $n \le 5$. With $m \ge 4$ the smallest admissible product is already $3 \cdot 4 > 8$. The unknot $\unknot$ is not of the form $2 \le m < n$, so adjoining it gives a seventh generator and $|\mathcal{G}| = 7$.
 
 The "only if" direction of the embedding condition is the criterion the statement imposes. The proof shows which pairs it admits and does not derive the criterion from the geometry of $M_0$.

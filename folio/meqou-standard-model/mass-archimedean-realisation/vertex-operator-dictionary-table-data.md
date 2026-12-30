@@ -7,7 +7,7 @@
 | Modes $a_m$ | Operators $x \mapsto E_n(a\,\sigma_n^{m}\,\iota(x))$ on $H_n$, through the conditional expectation of the Markov trace | [vertex operator](#meqou-foundations:def:vertex-operator) |
 | $L_0$ (conformal weight operator) | Reeb weight: zero-mode of $\xi_q$ | [Reeb bundle](#meqou-foundations:def:reeb-bundle) |
 | $L_{-1}$ (translation) | Inclusion $\iota\colon H_n \to H_{n+1}$ (add a strand) | [vertex operator](#meqou-foundations:def:vertex-operator) |
-| Vacuum $\lvert 0 \rangle$ | Unknot $1 \in H_0$ | identity of the ground ring |
+| Vacuum $\lvert 0 \rangle$ | Unit $1 \in H_0$ (the empty strand $\emptystrand$) | identity of the ground ring |
 | OPE singularity $(z - w)^{-n}$ | Strand collision on $\mathcal{S}_p$; Skein resolution | [vertex operator](#meqou-foundations:def:vertex-operator) |
 | OPE channels | Hecke eigenvalues $q$ (bosonic) and $-q^{-1}$ (fermionic) | [fermion action](#meqou-foundations:rem:observation-fermion-action) |
 | Contour integral $\oint$ | Integration around Reeb fibre of $\mathcal{R}_p$ | [Reeb bundle](#meqou-foundations:def:reeb-bundle) |

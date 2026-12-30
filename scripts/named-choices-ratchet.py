@@ -23,6 +23,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 REG = ROOT / "folio/meqou-foundations/introduction/intro-named-choices.md"
 BASE = ROOT / "scripts/named-choices-baseline.json"
+KEY_RESULTS = ROOT / "folio/meqou-foundations/introduction/intro-key-results.md"
+NUMBER_WORDS = {w: i for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen "
+    "fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())}
 
 
 def active_ids(text):
@@ -84,6 +88,13 @@ def main():
     if stated != count:
         errs.append(f"stated count {stated} != {count} counted choices "
                     f"({len(ids)} active IDs {ids}; not counted {conv})")
+    # Key Results restates the count; it drifted to "ten" while the register
+    # said 12 (referee critique 2026-12-29), so check it against the register.
+    if KEY_RESULTS.exists():
+        for w in re.findall(r"(\w+) (?:independent )?active choices", KEY_RESULTS.read_text()):
+            n = NUMBER_WORDS.get(w.lower(), int(w) if w.isdigit() else None)
+            if n is not None and n != stated:
+                errs.append(f"{KEY_RESULTS.name} says {w} active choices, register says {stated}")
     new = [i for i in ids if i not in bset]
     if new:
         errs.append(f"new active choices not in baseline: {new}")

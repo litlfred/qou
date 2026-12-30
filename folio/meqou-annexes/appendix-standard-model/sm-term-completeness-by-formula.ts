@@ -12,6 +12,8 @@ export default remark({
     "meqou-standard-model:def:nuclear-isospin",
     "prop:sm-isospin-from-strands",
     "prop:sm-isospin-from-colour",
+    "prop:sm-bond-from-colour",
+    "prop:sm-term-lists",
     "meqou-standard-model:conj:proton-borromean-assembly",
     "meqou-empirics:conj:muon-lepton-relation",
     "meqou-empirics:rem:alpha-decay-gamow-tunneling",

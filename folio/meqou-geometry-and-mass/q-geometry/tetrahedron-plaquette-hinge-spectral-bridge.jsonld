@@ -19,7 +19,7 @@
     "papers/meqou-foundations/blocks/prop-kron-groebner-elimination",
     "papers/meqou-foundations/blocks/prop-suq2-kirchhoff-gyrator-right-hand-rule",
     "papers/meqou-foundations/blocks/prop-electrical-collision-rewrite-bridge",
-    "papers/meqou-geometry-and-mass/blocks/prop-high-energy-impact-folding-rebound"
+    "papers/meqou-geometry-and-mass/blocks/prop-qtetrahedron-hinge-fold-stokes"
   ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-tetrahedron-plaquette-hinge-spectral-bridge"

@@ -53,6 +53,22 @@
         },
         "reviewed_tree": "c389f5ac7630d446cd4c45dd4998eaae794f23c1",
         "evidence": "Review by the authoring thread, 2026-12-29 (not independent). Items 1 to 4 match MathlibExt.Noether.fundamental_strand_degree. The proof of item 2 follows pow_eq_sum and norm_root_le_one: powers of an inverse root are combinations of the sizes."
+      },
+      {
+        "field_hash": {
+          "md": "1f6c4d4d492c",
+          "ts": "09f8fd2eb960",
+          "lean": "2aeaea6383aa",
+          "lean_statement": "54dfbc6a08e3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "761491dc39490442b3deb19891c0f3d6d2b5e278",
+        "evidence": "Carried over, not a fresh review. The pass by agent:authoring-thread-strands-of-degree-k (md 66f382e5e6b4) stands: since then only notation changed, the empty strand to \\emptystrand and the unknot to \\unknot. A script checked that the text is otherwise identical after normalising those symbols. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29 13:44Z."
       }
     ],
     "proof-substantive": [

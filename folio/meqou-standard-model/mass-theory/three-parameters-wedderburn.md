@@ -46,7 +46,7 @@ $$
 $$
 
 The on-shell condition $\star_q F = F$, observability
-$\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$, and gauge
+$\mathrm{Hom}(\emptystrand, \mathrm{Ad}(A)) = 0$, and gauge
 invariance reduce each component to one real scalar:
 
 | Component | Raw dim | $-$ Ad | $-$ $\star$ | $-$ gauge | Surviving |

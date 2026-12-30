@@ -178,7 +178,8 @@ rings and narrower rational brackets, is itself fundamental to how
 mathematics resolves structure. Monotonic refinement of precision is
 therefore built directly into $\tau$ rather than erased by assuming
 infinite precision from the start
-([aether transcription into counting rings](#thm:ontological-transcription-counting-ring)).
+([aether transcription into counting rings](#thm:ontological-transcription-counting-ring);
+[disjoint brackets separate classes](#cor:accuracy-brackets-separate-classes)).
 None of time, distance, mass, or energy is assumed in advance as an
 infinitely resolved continuum: every observable enters through $\tau$
 over $R$ and sharpens coherently as precision increases. The paper aims

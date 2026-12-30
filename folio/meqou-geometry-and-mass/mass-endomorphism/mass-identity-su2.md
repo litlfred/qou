@@ -1,6 +1,6 @@
 One computes the [mass](#def:mass-identity) of a function on $G = \mathrm{SU}(2)$, at the base of the [brane tower for SU(2)](#meqou-foundations:ex:recursive-brane-tower-su2).
 
-**Setup.** Let $A = \mathcal{O}(\mathrm{SU}(2))$ with the functional $\int_A f = \int_{\mathrm{SU}(2)} f\, d\mu$, where $\mu$ is the normalised Haar measure, and with the comultiplication $\Delta(f)(x, y) = f(xy)$. After the fibre functor, a cycle $\varrho \colon \mathbf{1} \to A$ is a function on the group. In $\mathrm{Rep}(\mathrm{SU}(2))$ with the conjugation action it is a class function, which covers the characters below. The computation holds for every function.
+**Setup.** Let $A = \mathcal{O}(\mathrm{SU}(2))$ with the functional $\int_A f = \int_{\mathrm{SU}(2)} f\, d\mu$, where $\mu$ is the normalised Haar measure, and with the comultiplication $\Delta(f)(x, y) = f(xy)$. After the fibre functor, a cycle $\varrho \colon \emptystrand \to A$ is a function on the group. In $\mathrm{Rep}(\mathrm{SU}(2))$ with the conjugation action it is a class function, which covers the characters below. The computation holds for every function.
 
 **The mass integrand.** The endomorphism $\Psi = (\int_A \otimes \mathrm{id}) \circ \Delta$ averages over left translations. By invariance of the Haar measure,
 $$

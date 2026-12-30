@@ -539,6 +539,22 @@
         "reviewed_at": "2026-12-07T19:01:00.965Z",
         "reviewed_sha": "b01730556f1525975cab76be163ffa1dc99b0218",
         "notes": "lean.ref repointed from coevaluation_contractionAction_massless (two of the three displayed identities) to new QOU.Variational.pairing_gauge_fluctuation_massless (lean/QOU/Variational/PairingGaugeFluctuationMassless.lean), which states all three: S(δ_fλ)=0, δS/δT(δ_fλ)=0, S(T+δ_fλ)=S(T); the braided case is pairing_gauge_fluctuation_massless_braided. The general criterion is QuadraticAction.isInvariantAlong_iff and invariantSubmodule in TwistedFrobeniusHopf/PairingGaugeFluctuation.lean. Generic CommRing, no hypothesis on 2, sorry-free."
+      },
+      {
+        "field_hash": {
+          "md": "99e48112661f",
+          "ts": "81cf7d1f74b8",
+          "lean": "3ed8a77b52a4",
+          "lean_statement": "10f7fba551ba"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:lean-backing-mass-endo-2026-12-07 at 2026-12-07T19:01:00.965Z (md 90c91b47d08a) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
       }
     ]
   }

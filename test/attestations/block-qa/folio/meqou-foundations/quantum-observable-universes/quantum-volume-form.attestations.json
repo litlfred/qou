@@ -56,6 +56,22 @@
         },
         "reviewed_tree": "ad7e08483d9ccc94fce983144a7d85d9b346c613",
         "evidence": "The label of the cited axiom of def:quantum-observable-universe changed (N1, W2, W3). Statement, proof and Lean theorem are otherwise unchanged. Self-check 2026-12-29 by the agent that made the edit, by diff after an independent read-only review of the previous version; the edited text itself was not independently re-reviewed."
+      },
+      {
+        "field_hash": {
+          "md": "6f6849b58c9d",
+          "ts": "c78e624158bc",
+          "lean": "a16b7b056609",
+          "lean_statement": "6364240fba78"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md 57b725ca7b13) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
       }
     ]
   }

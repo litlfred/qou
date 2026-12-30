@@ -6,6 +6,7 @@ export default remark({
   title: "The chiral channel and the Bring constant $1/\\sqrt5$",
   uses: [
     "prop:bring-trefoil-cinquefoil-channel",
+    "lem:quintic-gauss-sum-sqrt5",
     "rem:color-tube-cubic",
     "def:hyperelliptic-quintic",
     "meqou-foundations:prop:lagrange-resolvent-transform",

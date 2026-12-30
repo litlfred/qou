@@ -71,6 +71,22 @@
         },
         "reviewed_tree": "07a618aca20d4c03330c4bd6ae1484661c1913d2",
         "evidence": "Recorded by the authoring agent, not by an independent reviewer. Re-read on 2026-12-29 against Axioms.complete (Lean unchanged, recompiled): items 1-6 are unchanged and match the conjuncts. Only the sentence after the items changed: the state count now follows from the two-eigenvalue clause of S0 and a free fibre, which Lean does not state."
+      },
+      {
+        "field_hash": {
+          "md": "6accdfa3279e",
+          "ts": "7fa744759a4b",
+          "lean": "b0420eda2d3b",
+          "lean_statement": "ea69326a75f9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "761491dc39490442b3deb19891c0f3d6d2b5e278",
+        "evidence": "Carried over, not a fresh review. The pass by agent:authoring-agent (md 7c5c174bb5f2) stands: since then only notation changed, the empty strand to \\emptystrand and the unknot to \\unknot. A script checked that the text is otherwise identical after normalising those symbols. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29 13:44Z."
       }
     ]
   }

@@ -12,11 +12,11 @@
   ],
   "label": "prf:weinberg-dim5-rg-and-chiral-ckm-alpha",
   "kind": "proof",
-  "title": "Cleared one-loop Weinberg-operator linear elimination, Dashen-cancelled chiral meson combinations, Kaplan--Manohar ordered-ring inequalities, and skew-Cayley determinant multiplicativity",
+  "title": "Linear elimination of the cleared one-loop coefficients and ordered-ring positivity",
   "uses": [
     "papers/meqou-annexes/blocks/thm-weinberg-dim5-rg-and-chiral-ckm-alpha"
   ],
-  "leanRef": "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.weinberg_dim5_rg_and_chiral_quark_ratio_package",
+  "leanRef": "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.weinberg_dim5_coefficient_identities_statement",
   "leanVerified": true,
   "text": "weinberg-dim5-rg-and-chiral-ckm-alpha-proof.md",
   "provenance": "authored"

@@ -28,5 +28,5 @@ export const paperIdentity: {
   // Observable Universes" (2026-11-28, owner ruling, MEQOU). Earlier the same day it
   // was "Mechanics and Elements of Quantum Observable Worlds" (MEQOW); before
   // that "On the Mechanics of Quantum Observables" (2026-11-27), and before
-  // that "On the Mechanics of Quantum Observable Universes". The volume split is declared in ../quantum-observable-universe/meqou-volumes.ts.
+  // that "On the Mechanics of Quantum Observable Universes". The volume split is declared in ../meqou-foundations/meqou-volumes.ts.
 };

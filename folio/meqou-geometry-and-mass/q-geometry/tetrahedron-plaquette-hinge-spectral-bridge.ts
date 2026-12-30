@@ -10,7 +10,7 @@ export default theorem({
     "meqou-foundations:prop:kron-groebner-elimination",
     "meqou-foundations:prop:suq2-kirchhoff-gyrator-right-hand-rule",
     "meqou-foundations:prop:electrical-collision-rewrite-bridge",
-    "prop:high-energy-impact-folding-rebound",
+    "prop:qtetrahedron-hinge-fold-stokes",
   ],
   cites: [
     "weyl1923",

@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Strangelet interactions descend from the degree-2 fiber via double beta decay",
   "uses": [
-    "papers/meqou-empirics/blocks/rem-strangelet-witten-stability"
+    "papers/meqou-empirics/blocks/rem-strangelet-witten-stability",
+    "papers/meqou-geometry-and-mass/blocks/prop-skein-bar-antisymmetry"
   ],
   "tags": [
     "strangelet",

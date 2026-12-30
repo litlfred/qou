@@ -22,7 +22,7 @@ Because $e(\xi) = 0$, the unit tangent bundle of $\Sigma_1$ is trivial and admit
 Because $\Sigma_1$ has genus $g = 1$, the Seifert-genus bound $g(K) \leq g(\Sigma_1)$ admits only genus-$1$ prime torus knots (such as the trefoil $T_{2,3}$), excluding the higher-genus carriers $T_{2,5}$ and $T_{2,7}$. Since $\pi_1(\Sigma_1) = \mathbb{Z}^2$ is abelian, every $\mathrm{SU}(2)$ representation factors through a $\mathrm{U}(1)$ subgroup, reducing the holonomy group to an abelian torus.
 
 **The torus also fails observability.**
-Over $\Sigma_1$, flat $\mathrm{SU}(2)$ connections have holonomy contained in $\mathrm{U}(1) \subset \mathrm{SU}(2)$ and are therefore **reducible**: $H^0(\Sigma_1, \mathrm{Ad}(P)) \neq 0$, since the Cartan subalgebra $\mathfrak{u}(1) \subset \mathfrak{su}(2)$ supplies a nonzero parallel section. Consequently $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) \neq 0$, so the observability axiom fails and the torus is a quantum pre-universe (QPU) rather than a QOU.
+Over $\Sigma_1$, flat $\mathrm{SU}(2)$ connections have holonomy contained in $\mathrm{U}(1) \subset \mathrm{SU}(2)$ and are therefore **reducible**: $H^0(\Sigma_1, \mathrm{Ad}(P)) \neq 0$, since the Cartan subalgebra $\mathfrak{u}(1) \subset \mathfrak{su}(2)$ supplies a nonzero parallel section. Consequently $\mathrm{Hom}(\emptystrand, \mathrm{Ad}(A)) \neq 0$, so the observability axiom fails and the torus is a quantum pre-universe (QPU) rather than a QOU.
 
 **Contrast with the Descartes universe.**
 

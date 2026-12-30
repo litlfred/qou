@@ -12,13 +12,10 @@
   ],
   "label": "prop:high-energy-impact-folding-rebound",
   "kind": "proposition",
-  "title": "High-energy q-tetrahedron hinge folding, non-abelian Stokes folding cost, network-pleating stiffening, and two-stage rebound",
+  "title": "Network-pleating stiffening and two-stage fold-then-rebound",
   "uses": [
     "papers/meqou-foundations/blocks/def-electrical-network",
-    "papers/meqou-foundations/blocks/prop-kron-reduction",
-    "papers/meqou-foundations/blocks/prop-kennelly-stellar-exact",
-    "papers/meqou-foundations/blocks/prop-electrical-collision-rewrite-bridge",
-    "papers/meqou-foundations/blocks/def-brings-surface"
+    "papers/meqou-geometry-and-mass/blocks/prop-qtetrahedron-hinge-fold-stokes"
   ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-high-energy-impact-folding-rebound"

@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring and let $\tau$ be a monoidal functor from a braided category $\mathbf{C}$ to the $R$-modules. Let $V_0 \in \mathbf{C}$ with $V = \tau(V_0)$ free of rank two. Let $\eta \colon \mathbf{1} \to V_0 \otimes V_0$ and $\epsilon \colon V_0 \otimes V_0 \to \mathbf{1}$ satisfy the [snake identity](#def:snake-identity) $(\mathrm{id} \otimes \epsilon) \circ (\eta \otimes \mathrm{id}) = \mathrm{id}_{V_0}$, and let $\delta \in R$ be the transcription of the loop $\epsilon \circ \eta$. Suppose that
+Let $R$ be a commutative ring and let $\tau$ be a monoidal functor from a braided category $\mathbf{C}$ to the $R$-modules. Let $V_0 \in \mathbf{C}$ with $V = \tau(V_0)$ free of rank two. Let $\eta \colon \emptystrand \to V_0 \otimes V_0$ and $\epsilon \colon V_0 \otimes V_0 \to \emptystrand$ satisfy the [snake identity](#def:snake-identity) $(\mathrm{id} \otimes \epsilon) \circ (\eta \otimes \mathrm{id}) = \mathrm{id}_{V_0}$, and let $\delta \in R$ be the transcription of the loop $\epsilon \circ \eta$. Suppose that
 $$
   \tau(\beta_{V_0,V_0}) = a \cdot \mathrm{id}_{V \otimes V} + b \cdot \tau(\eta \circ \epsilon), \qquad a, b \in R .
 $$

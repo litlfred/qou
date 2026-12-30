@@ -103,7 +103,7 @@ vector space of dimension $\dim \mathrm{End}(A) = (\dim A)^2$.
 For $H_3(R, q)$ this is $6^2 = 36$ in principle.  The on-shell
 constraint $\star_q F_\nabla = F_\nabla$
 ([instanton on-shell](#meqou-foundations:rem:instanton-on-shell)) and gauge
-invariance $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$
+invariance $\mathrm{Hom}(\emptystrand, \mathrm{Ad}(A)) = 0$
 ([observability](#meqou-foundations:def:quantum-observable-universe)) eliminate
 all but three real parameters:
 

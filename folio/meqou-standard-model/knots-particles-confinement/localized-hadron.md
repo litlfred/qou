@@ -1,7 +1,7 @@
 Let $p$ be a :refterm[categorical point]{#meqou-foundations:categorical-point} of the projective line $\mathbb{P}(V)$. A **:defterm[localized hadron]{#localized-hadron}** at $p$ is a morphism in $\mathbf{C}$:
 
 $$
-  H_p  \colon  \mathbf{1}
+  H_p  \colon  \emptystrand
    \longrightarrow 
   \mathrm{Sym}^n\!\bigl(\mathcal{K}_p\bigr)
   \otimes

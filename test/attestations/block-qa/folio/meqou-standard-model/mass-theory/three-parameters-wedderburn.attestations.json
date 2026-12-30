@@ -7,6 +7,86 @@
     "path": "folio/meqou-standard-model/mass-theory/three-parameters-wedderburn"
   },
   "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] The block successfully satisfies proof-narrative-lean-equiv.",
+        "reviewed_at": "2026-07-07T23:31:26Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "8ae2aef964fc",
+          "ts": "99c8be9f6f48",
+          "lean": "0a78dc63f05c",
+          "lean_statement": "6d5b1c794d5a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:40:18.669Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Ref HeckeTemperleyLieb.three_parameters_wedderburn is vacuous (partitionCountOfThree = 3 := rfl). The claim (H_3 tensor k is iso to M1+M2+M1 at generic q) needs H_3 as a 6-dim presented algebra plus density/dimension count; not formalised in this pass. The 2-dim block's Hecke/braid relations are verified in Backing/Gen3MesonPhiHeckeSeifert (sigma1, sigma2)."
+      },
+      {
+        "field_hash": {
+          "md": "0cacadc09b5c",
+          "ts": "613e48e6c6b8",
+          "lean": "67dbafc2520a",
+          "lean_statement": "dff1577cc84b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-lane1-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:10:35.530Z",
+        "reviewed_sha": "cda3c58ecd3237219727f6b3035a693e41b418cb",
+        "evidence": "three_parameters_wedderburn_ring gives the isomorphism H_3 = K x End(K^2) x K sending each generator to (q, S_i, -1/q) with S_i satisfying the quadratic relation, under the same unit condition; the narrative builds the same three representations.",
+        "notes": "Author's own reading, not an independent review."
+      },
+      {
+        "field_hash": {
+          "md": "9cbe66cfc7e1",
+          "ts": "613e48e6c6b8",
+          "lean": "67dbafc2520a",
+          "lean_statement": "dff1577cc84b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "49d73b53b5531aa8e3ce41e5ce17cdbef948a2c7",
+        "evidence": "Carried over, not a fresh review. The pass of agent:author-review-lane1-2026-12-22 at 2026-12-22T18:10:35.530Z (md 0cacadc09b5c) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      }
+    ],
     "voice-scholarly-default": [
       {
         "field_hash": {
@@ -59,52 +139,6 @@
           "md": "1ad9fdbefe3c",
           "ts": "51ed23d9b785"
         }
-      }
-    ],
-    "proof-narrative-lean-equiv": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.",
-        "reviewed_at": "2026-07-08T00:35:07.000Z",
-        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] The block successfully satisfies proof-narrative-lean-equiv.",
-        "reviewed_at": "2026-07-07T23:31:26Z",
-        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07"
-        }
-      },
-      {
-        "field_hash": {
-          "md": "8ae2aef964fc",
-          "ts": "99c8be9f6f48",
-          "lean": "0a78dc63f05c",
-          "lean_statement": "6d5b1c794d5a"
-        },
-        "result": "fail",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:lean-backing-mass-theory",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-07T18:40:18.669Z",
-        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
-        "severity": "major",
-        "evidence": "Ref HeckeTemperleyLieb.three_parameters_wedderburn is vacuous (partitionCountOfThree = 3 := rfl). The claim (H_3 tensor k is iso to M1+M2+M1 at generic q) needs H_3 as a 6-dim presented algebra plus density/dimension count; not formalised in this pass. The 2-dim block's Hecke/braid relations are verified in Backing/Gen3MesonPhiHeckeSeifert (sigma1, sigma2)."
       }
     ],
     "proof-statement-integrity": [

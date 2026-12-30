@@ -1,4 +1,4 @@
-A **:refterm[monoidal category]{#meqou-annexes:monoidal-category}** $(\mathbf{C}, \otimes, \mathbf{1})$ is a category equipped with a bifunctor $\otimes \colon \mathbf{C} \times \mathbf{C} \to \mathbf{C}$, a unit object $\mathbf{1}$, and natural isomorphisms expressing associativity and unitality:
+A **:refterm[monoidal category]{#meqou-annexes:monoidal-category}** $(\mathbf{C}, \otimes, \emptystrand)$ is a category equipped with a bifunctor $\otimes \colon \mathbf{C} \times \mathbf{C} \to \mathbf{C}$, a unit object $\emptystrand$ (the empty strand; most books write $\mathbf{1}$), and natural isomorphisms expressing associativity and unitality:
 
 ```tex
 \begin{equation}\label{eq:monoidal-axioms}
@@ -14,10 +14,10 @@ A **:refterm[monoidal category]{#meqou-annexes:monoidal-category}** $(\mathbf{C}
 \qquad
 \begin{gathered}
 \begin{tikzcd}[column sep=2.5em]
-  \mathbf{1} \otimes X
+  \varnothing \otimes X
     \ar[r, "\ell_X", "\sim"']
   & X
-  & X \otimes \mathbf{1}
+  & X \otimes \varnothing
     \ar[l, "\rho_X"', "\sim"]
 \end{tikzcd}
 \\[-0.5em]
@@ -26,7 +26,7 @@ A **:refterm[monoidal category]{#meqou-annexes:monoidal-category}** $(\mathbf{C}
 \end{equation}
 ```
 
-The category is *:defterm[rigid]{#rigid-monoidal-category}* if every object $V$ has a dual $V^{\vee}$ together with morphisms $\mathrm{ev}_V \colon V \otimes V^{\vee} \to \mathbf{1}$ and $\mathrm{coev}_V \colon \mathbf{1} \to V^{\vee} \otimes V$ satisfying the [snake identities](#def:snake-identity).
+The category is *:defterm[rigid]{#rigid-monoidal-category}* if every object $V$ has a dual $V^{\vee}$ together with morphisms $\mathrm{ev}_V \colon V \otimes V^{\vee} \to \emptystrand$ and $\mathrm{coev}_V \colon \emptystrand \to V^{\vee} \otimes V$ satisfying the [snake identities](#def:snake-identity).
 
 The category $\mathbf{C}$ is *$R$-linear* for a commutative ring $R$ [without quasi-zeros](#meqou-annexes:rem:glossary-no-quasi-zeros) if every :refterm[hom-set]{#meqou-annexes:hom-set} is an $R$-module and composition is $R$-bilinear.
 

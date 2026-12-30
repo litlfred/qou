@@ -12,9 +12,10 @@
   ],
   "label": "prf:descartes-braid-structure",
   "kind": "proof",
-  "title": "Proof of Braid-group structure of a Descartes universe",
+  "title": "Proof: the binary dihedral image and its colour sectors",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/cor-descartes-braid-structure"
+    "papers/meqou-geometry-and-mass/blocks/cor-descartes-braid-structure",
+    "papers/meqou-geometry-and-mass/blocks/prop-descartes-rho3-faithful"
   ],
   "text": "descartes-braid-structure-proof.md",
   "provenance": "authored"

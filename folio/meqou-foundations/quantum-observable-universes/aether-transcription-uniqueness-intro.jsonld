@@ -14,7 +14,11 @@
   "kind": "prose",
   "uses": [
     "papers/meqou-foundations/blocks/def-aether-parameter",
-    "papers/meqou-foundations/blocks/rem-q-generic-ground-ring"
+    "papers/meqou-foundations/blocks/rem-q-generic-ground-ring",
+    "papers/meqou-foundations/blocks/thm-ontological-transcription-counting-ring",
+    "papers/meqou-foundations/blocks/ex-dyadic-and-jet-blindness",
+    "papers/meqou-foundations/blocks/cor-accuracy-brackets-separate-classes",
+    "papers/meqou-foundations/blocks/rem-quantum-universe-vacuum-transcription-faithful"
   ],
   "text": "aether-transcription-uniqueness-intro.md",
   "provenance": "authored"

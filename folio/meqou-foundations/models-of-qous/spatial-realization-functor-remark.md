@@ -5,12 +5,12 @@ The [spatial realization](#def:spatial-realization-functor) realises the algebra
    $$
      A / \mathfrak{m}_p^2
       \cong 
-     \mathbf{1} \oplus \mathfrak{m}_p / \mathfrak{m}_p^2.
+     \emptystrand \oplus \mathfrak{m}_p / \mathfrak{m}_p^2.
    $$
 
 2. **Kähler differentials.** The module $\Omega^1(A)$ of Kähler differentials exists in $\mathbf{C}$ by hypothesis. Under the fibre functor, $\tau(\Omega^1(A))$ maps to sections of the cotangent bundle $\Gamma(T^* M)$.
 
-3. **The Reeb derivation.** The generator $\xi$ satisfies the Cartan relations $\iota_\xi \varTheta_A = \mathrm{id}_{\mathbf{1}}$ and $\iota_\xi d\varTheta_A = 0$ within the non-commutative differential calculus.
+3. **The Reeb derivation.** The generator $\xi$ satisfies the Cartan relations $\iota_\xi \varTheta_A = \mathrm{id}_{\emptystrand}$ and $\iota_\xi d\varTheta_A = 0$ within the non-commutative differential calculus.
 
 ```tex
 \begin{equation}\label{eq:spatial-realization-diagram}

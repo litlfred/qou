@@ -22,7 +22,7 @@ $$
 
 In the normal-form basis of $H_3(R,q)$ the support of $\gamma(\varphi)$ is therefore contained in $\{\mathbf{1}, \sigma_0, \sigma_1, L_+\}$.
 
-The :defterm[bare photon]{#bare-photon} is the class of $\gamma(0,0,0) = \mathbf{1}$, which is $\{\mathbf{1}\}$: the empty knot. Its representative is the identity element, not the unknot $0_1$, which is a closed strand and denotes the :refterm[neutrino]{#neutrino-knot} ([notation](#meqou-annexes:prose:notation-collisions)).
+The :defterm[bare photon]{#bare-photon} is the class of $\gamma(0,0,0) = \mathbf{1}$, which is $\{\mathbf{1}\}$: the empty knot. Its representative is the identity element, not the unknot $\unknot$, which is a closed strand and denotes the :refterm[neutrino]{#neutrino-knot} ([notation](#meqou-annexes:prose:notation-collisions)).
 
 Three consequences of the definition fix how the word is used elsewhere:
 

@@ -12,11 +12,14 @@
   ],
   "label": "prop:toroidal-harmonics-delta-lambda",
   "kind": "proposition",
-  "title": "A toroidal-harmonic change of variables and the Markov loop values",
+  "title": "A toroidal-harmonic change of variables for the half-integer Legendre equation",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-markov-loop-product-inverse-square"
+  ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-toroidal-harmonics-delta-lambda"
   ],
-  "leanRef": "qou:QOU.MassTheory.Backing.ToroidalHarmonicsDeltaLambda.toroidal_harmonics_delta_lambda",
+  "leanRef": "qou:QOU.QBeta.toroidal_ode_to_markov_w",
   "text": "toroidal-harmonics-delta-lambda.md",
   "meta": {
     "is_mathematics": true

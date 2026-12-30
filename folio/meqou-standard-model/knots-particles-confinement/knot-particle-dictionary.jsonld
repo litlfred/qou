@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality",
     "papers/meqou-foundations/blocks/def-localized-knot",
-    "papers/meqou-geometry-and-mass/blocks/cor-descartes-braid-structure",
+    "papers/meqou-geometry-and-mass/blocks/prop-descartes-rho3-faithful",
     "papers/meqou-foundations/blocks/prop-knot-eigenbasis-complete",
     "papers/meqou-standard-model/blocks/def-antiparticle"
   ],

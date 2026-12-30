@@ -3,7 +3,7 @@ $$
   \tau(\beta_{Y,Y})(e_{i_a} \otimes e_{i_k}) = r\, e_{i_k} \otimes e_{i_a} \quad (a < k), \qquad \tau(\beta_{Y,Y})(e_{i_k} \otimes e_{i_k}) = r q\, e_{i_k} \otimes e_{i_k} .
 $$
 
-1. If there is a morphism $\nu \colon Y^{\otimes k} \to \mathbf{1}$ whose transcription takes a unit value on $e_{i_1} \otimes \cdots \otimes e_{i_k}$, then
+1. If there is a morphism $\nu \colon Y^{\otimes k} \to \emptystrand$ whose transcription takes a unit value on $e_{i_1} \otimes \cdots \otimes e_{i_k}$, then
 $$
   r^k q = 1 .
 $$

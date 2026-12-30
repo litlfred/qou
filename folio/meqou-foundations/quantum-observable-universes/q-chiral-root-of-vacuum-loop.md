@@ -1,4 +1,4 @@
-In braided monoidal terms the parameter $q$ is not a new kind of object. It is a scalar of the [vacuum ring](#cor:vacuum-ring) $E_0 = \mathrm{End}_{\mathbf{C}}(\mathbf{1})$ together with a choice of handedness.
+In braided monoidal terms the parameter $q$ is not a new kind of object. It is a scalar of the [vacuum ring](#cor:vacuum-ring) $E_0 = \mathrm{End}_{\mathbf{C}}(\emptystrand)$ together with a choice of handedness.
 
 Start from the closed loop. Its value $d$ lies in $E_0$, and by the [loop-lift proposition](#prop:loop-parameter-lift) the parameter $q$ is a root of
 $$
