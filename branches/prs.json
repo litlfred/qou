@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T13:57:41Z",
- "generatedBy": "preview-index.yml run 52764086860",
+ "generatedAt": "2026-12-30T14:07:06Z",
+ "generatedBy": "preview-index.yml run 52766153194",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,129 @@
  },
  "prs": [
   {
+   "number": 21803,
+   "title": "foundations(N20,N18): pure [CommRing R] Quantum Torus slot-level polynomial independence & scalar-exchange unification",
+   "stage": "ready",
+   "labels": [],
+   "head": "65444d116aa178c5a2006e520fff788263998816",
+   "branch": "antigravity/n20-n18-quantum-torus-level-degree-2026-12-30",
+   "updatedAt": "2026-12-30T14:06:03Z",
+   "createdAt": "2026-12-30T14:06:03Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21801,
+   "title": "scorecard(f-table): fix stale Retired labels on active F23/F24/F25/F28/F29 & wire F41-F49 into ACCURACY.md \u00a72e",
+   "stage": "ready",
+   "labels": [],
+   "head": "ef83be5e58fa9bb9491344376d4089f71c1cdcb4",
+   "branch": "antigravity/fix-stale-f23-f29-scorecard-template-2026-12-30",
+   "updatedAt": "2026-12-30T14:06:00Z",
+   "createdAt": "2026-12-30T14:06:00Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21800,
+   "title": "alpha(qou-afb4): disjoint-link cyclic Schatten crossing of t_phys (6.16x) & unconditional Gaussian tail (173,882x gain)",
+   "stage": "ready",
+   "labels": [],
+   "head": "59825fef625149d6aa6df3bb8c7420372a08a90d",
+   "branch": "antigravity/alpha-cyclic-wick-schatten-crossing-tphys-2026-12-30",
+   "updatedAt": "2026-12-30T14:04:25Z",
+   "createdAt": "2026-12-30T14:04:25Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21799,
+   "title": "qa(attestations): qou-vstf Batch 4C drain 40 demoted proof-narrative-lean-equiv fail blocks",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2e80d485b18252d1ad2c6c72eafc8a6b3f2fbb05",
+   "branch": "claude/vstf-batch4c-demoted-proof-qa-drain-2026-12-30",
+   "updatedAt": "2026-12-30T14:03:28Z",
+   "createdAt": "2026-12-30T14:03:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
+   }
+  },
+  {
+   "number": 21798,
+   "title": "core(generic-pullback): Layer-1 coupled-Koszul & fundamental-strand QOU pullback foundations, 21-PR audit, & BSM knobs",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2cc22c3d0b3e2109326ef4a2e6aac373c8ea25f6",
+   "branch": "antigravity/w11-generic-qou-pullback-2026-12-30",
+   "updatedAt": "2026-12-30T14:03:06Z",
+   "createdAt": "2026-12-30T13:59:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21746,
+   "title": "lean,alpha: photon-vertex \u03c3\u2080\u03c3\u2081\u207b\u00b9 cubic bar-odd -h\u00b2 extraction, qou-afb0 non-perturbative bridge, and 85-dps certified witness",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6915ce8113d7a54e66f6e0be7ae86f48d56d73d7",
+   "branch": "antigravity/alpha-photon-vertex-cubic-and-nonpert-bridge-2026-12-30",
+   "updatedAt": "2026-12-30T14:01:12Z",
+   "createdAt": "2026-12-30T12:30:36Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21759,
+   "title": "mass(muon-4_1): discrete-chart half-density Jacobian, 4_1 complex-saddle parity, & instanton resurgence bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e4a5e3b3fdc415abdfaf00a94cdcef50d80cbf61",
+   "branch": "antigravity/muon-41-instanton-resurgence-2026-12-30",
+   "updatedAt": "2026-12-30T14:01:11Z",
+   "createdAt": "2026-12-30T13:05:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21796,
+   "title": "feat(beta,lean): pure U_q(sl_2) & coupled (V, W) exact-sequence axial quenching bridge for qou-d0g1 (F41)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3cb01773016fc8872b7ea031f5e82e9108ed7feb",
+   "branch": "antigravity/qou-d0g1-axial-koszul-exact-sequence-2026-12-30",
+   "updatedAt": "2026-12-30T14:01:02Z",
+   "createdAt": "2026-12-30T13:58:25Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21794,
+   "title": "lean,comp(mass): coupled Koszul mapping-cone bridge for qou-d0g5 & Tier-1/Tier-2 EW boson mass audit (M_W, M_Z, m_H)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "63ddcfa1a7576ac19f73da9632436ac5844dc7ca",
+   "branch": "antigravity/koszul-41-cusp-and-ew-boson-masses-2026-12-30",
+   "updatedAt": "2026-12-30T13:58:59Z",
+   "createdAt": "2026-12-30T13:56:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21793,
    "title": "sm(charge): generic SU(r_V)\u00d7SU(r_W) discrete q0-ladder VP (qou-d0g7 audit) & downstream EWPO closure (M_W, M_Z, hat_rho, Delta_r, Gamma_Z)",
    "stage": "merge",
@@ -120,18 +243,6 @@
    "branch": "antigravity/discrete-vp-qou-d0g7-and-ewpo-closure-2026-12-30",
    "updatedAt": "2026-12-30T13:57:17Z",
    "createdAt": "2026-12-30T13:54:34Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21794,
-   "title": "lean,comp(mass): coupled Koszul mapping-cone bridge for qou-d0g5 & Tier-1/Tier-2 EW boson mass audit (M_W, M_Z, m_H)",
-   "stage": "ready",
-   "labels": [],
-   "head": "63ddcfa1a7576ac19f73da9632436ac5844dc7ca",
-   "branch": "antigravity/koszul-41-cusp-and-ew-boson-masses-2026-12-30",
-   "updatedAt": "2026-12-30T13:56:17Z",
-   "createdAt": "2026-12-30T13:56:17Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -162,40 +273,6 @@
    "createdAt": "2026-12-30T13:52:57Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21792,
-   "title": "lean,qa(qou-rlct): promote remaining 2 Tier-(d) sidecar theorems to Stage-T2 library modules",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "dfe9c6e3ea8da4e28857700395941764b2c6a543",
-   "branch": "claude/rlct-promote-remaining-2-sidecars-2026-12-30",
-   "updatedAt": "2026-12-30T13:54:33Z",
-   "createdAt": "2026-12-30T13:54:30Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
-   }
-  },
-  {
-   "number": 21789,
-   "title": "qa(attestations): qou-vstf Batch 4B cold re-review 18 stale proof-* fail blocks",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "0a982163193025947023063dbe0e7c20011424e8",
-   "branch": "claude/vstf-batch4b-proof-qa-rereview-2026-12-30",
-   "updatedAt": "2026-12-30T13:52:26Z",
-   "createdAt": "2026-12-30T13:52:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
-   }
   },
   {
    "number": 21758,
@@ -239,23 +316,6 @@
    "createdAt": "2026-12-30T12:51:37Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21788,
-   "title": "bib(references): enrich 24 disjoint CSL-JSON records from cold citation audit samples 18\u201319 (qou-au9r, qou-auic, qou-aujc)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "953b4a886ccc4b49dbfd8ecaab5f49eb377a680e",
-   "branch": "claude/bibliography-csl-hygiene-batch6-2026-12-30",
-   "updatedAt": "2026-12-30T13:49:49Z",
-   "createdAt": "2026-12-30T13:49:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
   },
   {
    "number": 21777,
@@ -314,23 +374,6 @@
    "thread": {}
   },
   {
-   "number": 21781,
-   "title": "fix(provenance,witnesses): Wave-8 zero-drift Category-3 qou-ad4t, q0Anchor drain, and worktree root guard",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "cca42f46a8ea63c120656e9be2465508ac4bbd13",
-   "branch": "claude/stabilize-witness-assertions-q0-wave8-2026-12-30",
-   "updatedAt": "2026-12-30T13:39:47Z",
-   "createdAt": "2026-12-30T13:39:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
-   }
-  },
-  {
    "number": 21779,
    "title": "qa(qou-d0g8): conceptual 10-orbit reason-bearing proof of A4* L<=7 spin-1/2 loop positivity",
    "stage": "merge",
@@ -373,20 +416,6 @@
    "thread": {}
   },
   {
-   "number": 21746,
-   "title": "lean,alpha: photon-vertex \u03c3\u2080\u03c3\u2081\u207b\u00b9 cubic bar-odd -h\u00b2 extraction, qou-afb0 non-perturbative bridge, and 85-dps certified witness",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6915ce8113d7a54e66f6e0be7ae86f48d56d73d7",
-   "branch": "antigravity/alpha-photon-vertex-cubic-and-nonpert-bridge-2026-12-30",
-   "updatedAt": "2026-12-30T13:35:08Z",
-   "createdAt": "2026-12-30T12:30:36Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21774,
    "title": "foundations(qou-0fgy,N73): adelic cyclotomic \u03a6\u2084/\u03a6\u2088 least-action refutation & N73 Higgs Reeb sign dichotomy",
    "stage": "merge",
@@ -399,23 +428,6 @@
    "createdAt": "2026-12-30T13:29:59Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21775,
-   "title": "qa(block-qa): qou-vstf Batch 4A cold re-review of 3 missing-field_hash + 15 stale proof-* fail blocks",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7e1b02e811d39a0d908cc3278e8a1365f50e0cb6",
-   "branch": "claude/vstf-batch4a-proof-qa-rereview-2026-12-30",
-   "updatedAt": "2026-12-30T13:30:21Z",
-   "createdAt": "2026-12-30T13:30:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
-   }
   },
   {
    "number": 21766,
@@ -544,20 +556,6 @@
    "branch": "antigravity/w7-pmns-seesaw-baryon-bridge",
    "updatedAt": "2026-12-30T13:15:19Z",
    "createdAt": "2026-12-30T13:12:19Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21759,
-   "title": "mass(muon-4_1): discrete-chart half-density Jacobian, 4_1 complex-saddle parity, & instanton resurgence bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e4a5e3b3fdc415abdfaf00a94cdcef50d80cbf61",
-   "branch": "antigravity/muon-41-instanton-resurgence-2026-12-30",
-   "updatedAt": "2026-12-30T13:07:46Z",
-   "createdAt": "2026-12-30T13:05:17Z",
    "author": "litlfred",
    "thread": {}
   },
