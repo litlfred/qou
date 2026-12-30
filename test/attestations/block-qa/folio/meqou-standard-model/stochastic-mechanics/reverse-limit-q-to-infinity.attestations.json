@@ -186,6 +186,22 @@
         "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
         "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QuantumStrings.reverse_crystal (declared in folio/quantum-observable-universe/lean/MathlibExt/CrystalBase.lean; lean hash is the sibling .lean). Lean: a crystal base maps under the bar involution sigma to a crystal base of the bar lattice, bijectively on the base, intertwining the Kashiwara operators via psi and preserving weight spaces. The edit rewords the opening ('Below, that counterpart is defined and shown to be a crystal with the same graph'); same claim.",
         "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
+      },
+      {
+        "field_hash": {
+          "md": "4f7da4a04261",
+          "ts": "62337d1b488a",
+          "lean": "d34cdf99ad06",
+          "lean_statement": "2b8f8e7ee978"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (2b8f8e7ee978) is unchanged since prior pass (agent:claude-opus-5-5, md=ede8b3f36203), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ],
     "voice-scholarly-default": [

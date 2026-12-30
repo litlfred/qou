@@ -150,6 +150,20 @@
         },
         "reviewed_tree": "8da8c55ec5259d9827b9c6c643ce0a02162858f0",
         "notes": "Re-read against qou_is_ccc_statement: CCC-1 is N.map g = N, CCC-3 is the two quotient clauses. Only the closing sentence outside the statement changed: CCC-2 is now proved separately under a continuity hypothesis."
+      },
+      {
+        "field_hash": {
+          "md": "ef030ba29fc1",
+          "ts": "73bc14b412a9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (a925fbda889c) is unchanged since prior pass (agent:session, md=da99155d24fb), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ],
     "proof-statement-integrity": [

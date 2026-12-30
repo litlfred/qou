@@ -512,6 +512,22 @@
         },
         "reviewed_tree": "6d70241a6c876f2d5af32647b99f57c16ffa38b4",
         "evidence": "Read against BraidClosureQuantumTrace.braid_closure_is_quantum_trace: state sum = trace, stabilisations, Markov trace."
+      },
+      {
+        "field_hash": {
+          "md": "341a415bca80",
+          "ts": "be2c566c1435",
+          "lean": "b22ce09eddb8",
+          "lean_statement": "b9cc82811e80"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (b9cc82811e80) is unchanged since prior pass (agent:claude-opus-5-6, md=bf9ac5dd2207), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ],
     "proof-no-decide-masking": [

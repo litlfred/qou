@@ -58,6 +58,22 @@
         "reviewed_at": "2026-12-18T14:45:10.571648Z",
         "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
         "evidence": "Diff since the reviewer-nuclear-r2 pass (c61ec1d1366): one phrase each in .md item 2 and the proof, 'Convention-D' -> 'two-row Markov' for the same hypothesis (q^2+1)z = q^3; .ts, sibling .lean, -proof.lean and QOU/Nuclear/NeutronProtonIsospinTwoRowBridge.lean unchanged in substance. The r2 evidence (items 1-4 at the same generality in NeutronProtonIsospinTwoRowBridge.lean:1218-1292) still applies; re-checked item 2's hypothesis wording matches the Lean hypothesis. Rebuilt QOU.Nuclear.NeutronProtonIsospinTwoRowBridge from worktree source with lean-direct, rc=0; #print axioms neutron_proton_isospin_two_row_and_em_bridge_full_package = propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "d15d88148c4b",
+          "ts": "6021abe0021d",
+          "lean": "fe33c2b5bfa6",
+          "lean_statement": "6e6485fcc3b5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (6e6485fcc3b5) is unchanged since prior pass (agent:restale-review-rs4-2026-12-18, md=ad32d3cc74c3), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ]
   }

@@ -39,6 +39,20 @@
         },
         "reviewed_tree": "772f7280eb116f27ba8dfc4ee52b93d38d56fe84",
         "evidence": "Page, proof and Lean statement read side by side: the named theorem states every item of the page with the same hypotheses, and the narrative proof follows the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "6db496390075",
+          "ts": "3a231c6dbe67"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (46736586a14c) is unchanged since prior pass (agent:claude-opus-5-6, md=96a72ac9342d), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ]
   }

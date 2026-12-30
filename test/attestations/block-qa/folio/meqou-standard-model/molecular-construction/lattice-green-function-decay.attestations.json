@@ -38,6 +38,20 @@
         },
         "reviewed_tree": "8b318cbac4f8d228d46d6ffd9855a3c9fb9a2c72",
         "evidence": "Item 4 now in primitive coordinates n with position X(n), matching fccPos in LatticeGreen/Decay/CubicAndTetrahedral.lean."
+      },
+      {
+        "field_hash": {
+          "md": "d26e2288c222",
+          "ts": "e78277300987"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (6d0ba3938bd5) is unchanged since prior pass (agent:rt3-rank6bc-review-2026-12-29, md=b8c7e81fab06), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ]
   }

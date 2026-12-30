@@ -40,6 +40,21 @@
         "reviewed_sha": "fe2371e4125ce21ecbce1966475c3294fca72a97",
         "evidence": "Read statement, narrative proof and QOU/Core/SpectralDualityAndClarkResolvent.lean side by side.",
         "notes": "Reviewed by the agent that edited the block. Item 1 non-collision: clearedCauchyNumerator_eval_pole_ne_zero, with regular differences of poles over any commutative ring; the other items are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "716484897ad0",
+          "ts": "5c892adc9da2",
+          "lean": "8993d8a4c31d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (unchanged) is unchanged since prior pass (agent:cited-results-in-lean, md=a4c3fb268295), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ]
   }

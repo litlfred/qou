@@ -39,6 +39,20 @@
         },
         "reviewed_tree": "f5fb5a77c7ce41c4ac562a92f6379a6471d57bf2",
         "evidence": "Statement and proof against hecke_semisimple_criterion (HeckeSplittingUniform.lean): splitting over any commutative ring in which q and the sums [k] for 2<=k<=n are units, q^2 = 1 included; both use the seminormal matrices with a_d, c_d divided by [d]. Independent reading 2026-12-23 by the thread 'Fix the unit behind the linear spectral measure' passed; its fixes are applied and the changed passages were read again against the Lean. Compiles; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "08ed751a67d3",
+          "ts": "c1d68a11928b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (b1a4b8883621) is unchanged since prior pass (agent:session, md=4183df834cde), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ],
     "proof-substantive": [

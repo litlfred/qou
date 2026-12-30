@@ -75,6 +75,22 @@
         "reviewed_tree": "7da3257c563e4b0400cb29222c5159670dcbe37d",
         "evidence": "Diff since the last review changes only the name given to T(2,8): Higgs mass word in place of doublet word or carrier. No hypothesis, formula or conclusion changed.",
         "notes": "Lean statement and narrative proof unchanged; agreement carried over after reading the diff."
+      },
+      {
+        "field_hash": {
+          "md": "6e8afc95180d",
+          "ts": "e1d1cf797286",
+          "lean": "031e6fa7f2de",
+          "lean_statement": "bbd2937c4e6c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (bbd2937c4e6c) is unchanged since prior pass (agent:session, md=2a87afa6492a), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ]
   }
