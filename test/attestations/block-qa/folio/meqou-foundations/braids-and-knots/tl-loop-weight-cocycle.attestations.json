@@ -87,6 +87,22 @@
         },
         "reviewed_tree": "477f1c98057d29fb9866d0e88f3ee241333eb181",
         "evidence": "Re-read after a namespace change only (QOU.MathlibExt to MathlibExt in three library files and four opens; no statement or proof step changed). loop_weight_class states items 1 and 2 of the page, and the proof page follows the library files CellChain, CellDeformation and CentralCornerRadical step by step. The spanning statement is cited outside the items."
+      },
+      {
+        "field_hash": {
+          "md": "f47502cbd2de",
+          "ts": "566c54545500",
+          "lean": "e38f3a460e7e",
+          "lean_statement": "844a569d0218"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-cold-independent-review-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip review of prop:tl-loop-weight-cocycle (.md, prf:tl-loop-weight-cocycle, and HeckeTemperleyLieb/TLLoopWeightBlocks.lean): QOU.HeckeTemperleyLieb.TLLoopWeightBlocks.loop_weight_class proves both claims (0 sorry): (1) Hochschild 2-cocycle identity φ(a, bc) - φ(ab, c) = a φ(b, c) - φ(a, b) c over every [CommRing K], loop weight δ, and composable triple in the Temperley-Lieb category, and (2) non-triviality (non-coboundary) of φ restricted to any non-semisimple block β End(n) over a field K with n! ≠ 0, δ ≠ 0, and δ^2 ≠ 4."
       }
     ]
   }
