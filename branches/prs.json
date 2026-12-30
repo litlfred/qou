@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T15:21:46Z",
- "generatedBy": "preview-index.yml run 52779276236",
+ "generatedAt": "2026-12-30T15:24:42Z",
+ "generatedBy": "preview-index.yml run 52779403258",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,18 +109,6 @@
   }
  },
  "prs": [
-  {
-   "number": 21830,
-   "title": "mass: Mp2(Z)/S-duality uniqueness of E_eta (qou-d0g5/F45) & closed Higgs/top/RGE/STU EW stack",
-   "stage": "ready",
-   "labels": [],
-   "head": "c0e2137a2fdcd63c0fade0e857299c46bee67983",
-   "branch": "antigravity/metaplectic-eta-and-higgs-ew-closure-2026-12-30",
-   "updatedAt": "2026-12-30T15:20:13Z",
-   "createdAt": "2026-12-30T15:20:13Z",
-   "author": "litlfred",
-   "thread": {}
-  },
   {
    "number": 21829,
    "title": "feat(standard-model): native q-color Fierz bag parameters, heavy-meson leptonic LFU, & |V_cb| diagnostic (Lean T2 + 100/85-dps witness)",
