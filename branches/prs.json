@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-29T23:59:23Z",
- "generatedBy": "preview-index.yml run 52640971110",
+ "generatedAt": "2026-12-30T00:32:50Z",
+ "generatedBy": "preview-index.yml run 52646433638",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,68 @@
  },
  "prs": [
   {
+   "number": 21658,
+   "title": "chore(qa): resolve F29 regression on n47 probe, shrink clean baselines, and restamp 102 citation-drift QA verdicts (qou-5vkl)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "bcca5fd7774a65a94f0c74bd5f037338039dcc4d",
+   "branch": "claude/stabilize-f29-and-ratchet-shrinks-2026-12-29",
+   "updatedAt": "2026-12-30T00:16:41Z",
+   "createdAt": "2026-12-30T00:16:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_07f1ab4f40d2427a81101017b4d5f3de"
+   }
+  },
+  {
+   "number": 21656,
+   "title": "One spin 1/2 strand at vanishing field: no uniform constant at zero mass, one-loop floor at a gap",
+   "stage": "draft",
+   "labels": [],
+   "head": "151c3bf787394be1c1a439ee06a2fd55291fbf97",
+   "branch": "claude/fine-structure-spin-half-zero-field-2026-12-29",
+   "updatedAt": "2026-12-30T00:16:10Z",
+   "createdAt": "2026-12-30T00:11:34Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9g5EQ79ercrzuSuHihRkFi"
+   }
+  },
+  {
+   "number": 21651,
+   "title": "One spin 1/2 strand near zero mass: vacuum energy within C t of one loop",
+   "stage": "ready",
+   "labels": [],
+   "head": "dafc49d237d8342edb4afe899bf803544f4cfc70",
+   "branch": "claude/fine-structure-spin-half-near-one-loop-2026-12-29",
+   "updatedAt": "2026-12-30T00:10:18Z",
+   "createdAt": "2026-12-29T23:54:42Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9g5EQ79ercrzuSuHihRkFi"
+   }
+  },
+  {
+   "number": 21632,
+   "title": "Target 5 step 8: strand recoil mode and anisotropic site spread (preregistered)",
+   "stage": "ready",
+   "labels": [],
+   "head": "c56b50af1af981a4890fd0de10d94c610f9c8f9a",
+   "branch": "claude/project-thread-7376v6",
+   "updatedAt": "2026-12-30T00:08:28Z",
+   "createdAt": "2026-12-29T22:41:34Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJyEJ2UuvgWAFQEchBV"
+   }
+  },
+  {
    "number": 21654,
    "title": "Drain SCRIPT_MISSING 8->0, lock in saddle-exactness drains, and clear fmin false-fits (qou-7aum, qou-sdx0)",
    "stage": "merge",
@@ -139,36 +201,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_0151ZZJy1wdPaZygJSSxcwHd"
-   }
-  },
-  {
-   "number": 21651,
-   "title": "One spin 1/2 strand near zero mass: vacuum energy within C t of one loop",
-   "stage": "draft",
-   "labels": [],
-   "head": "dafc49d237d8342edb4afe899bf803544f4cfc70",
-   "branch": "claude/fine-structure-spin-half-near-one-loop-2026-12-29",
-   "updatedAt": "2026-12-29T23:54:43Z",
-   "createdAt": "2026-12-29T23:54:42Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9g5EQ79ercrzuSuHihRkFi"
-   }
-  },
-  {
-   "number": 21632,
-   "title": "Target 5 step 8: strand recoil mode and anisotropic site spread (preregistered)",
-   "stage": "ready",
-   "labels": [],
-   "head": "f9cdc5714fb94139aceb77753368b4838b9486ba",
-   "branch": "claude/project-thread-7376v6",
-   "updatedAt": "2026-12-29T23:49:28Z",
-   "createdAt": "2026-12-29T22:41:34Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJyEJ2UuvgWAFQEchBV"
    }
   },
   {
