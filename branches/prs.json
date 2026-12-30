@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T23:44:09Z",
- "generatedBy": "preview-index.yml run 52864235174",
+ "generatedAt": "2026-12-30T23:47:15Z",
+ "generatedBy": "preview-index.yml run 52864365813",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,23 @@
   }
  },
  "prs": [
+  {
+   "number": 22117,
+   "title": "qa(attestations): drain 30 stale trap-* stores in qou-vstf batch 20",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "48e10c99075d7d6e317245b5b7bda3fddbbd058e",
+   "branch": "claude/vstf-batch20-trap-rereview-2026-12-30",
+   "updatedAt": "2026-12-30T23:44:02Z",
+   "createdAt": "2026-12-30T23:43:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
+   }
+  },
   {
    "number": 22116,
    "title": "feat(standard-model): exceptional Lie chirality exhaustion and GUT leptoquark obstruction",
