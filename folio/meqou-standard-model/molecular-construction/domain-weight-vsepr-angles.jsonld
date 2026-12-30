@@ -15,7 +15,9 @@
   "title": "Bond angles from the $q^{\\ell}$ domain weight",
   "uses": [
     "papers/meqou-standard-model/blocks/def-h2o-molecular-braid",
-    "papers/meqou-standard-model/blocks/prop-h2o-bond-angle-shift"
+    "papers/meqou-standard-model/blocks/prop-h2o-bond-angle-shift",
+    "papers/meqou-standard-model/blocks/prop-kutzelnigg-hybridization-and-zero-fit-lvap",
+    "papers/meqou-standard-model/blocks/thm-core-valence-koszul-hybridization-and-bond-angles"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-symmetric-block-domain-weight",
   "tags": [

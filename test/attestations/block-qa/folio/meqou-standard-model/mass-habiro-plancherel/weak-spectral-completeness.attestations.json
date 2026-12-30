@@ -1317,6 +1317,21 @@
         "reviewed_sha": "3e1f7a5efbebdb61116ff7d6893e8feba6184b47",
         "severity": "major",
         "evidence": "Merged text is not coherent in notation and framing: (1) folio/meqou-standard-model/mass-theory/weak-spectral-completeness.md:135-141 Step 1 speaks of 'w_±^{(k)} ... acting on V⊗V for the k-th host's natural representation V_k' and uses σ_1 ∈ B_2 for every host, while the statement and the 'Statement (formal)' section use e^±(σ_i) in an abstract R-algebra with σ_1, σ_3, σ_5 — V_k is never defined and contradicts the three-commuting-copies framing; (2) folio/meqou-standard-model/mass-theory/weak-spectral-completeness.md:89 'The torus link T(2,2k) = σ^{2k}' equates a link with a braid element, which thm:hoefsmit-ew-cell-content now explicitly refuses to state (closure = T(2,2k) is not proved); (3) folio/meqou-standard-model/mass-theory/weak-spectral-completeness.md:76 a second section titled 'Statement (formal)' after the italic proposition statement, which is exposition rather than a statement; (4) e_W, e_Z but e_{T(2,8)} (explained at :116, still asymmetric)."
+      },
+      {
+        "field_hash": {
+          "md": "df2b167b0070",
+          "ts": "0e2b188d1994"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 6): all four coherence defects flagged on 2026-11-21 were repaired: e^pm(sigma_i) notation is used consistently across statement and proof, sigma^(2k) is distinguished from its closure T(2,2k), the duplicate Statement (formal) heading was removed, and e_{T(2,8)} vs e_H is explicitly disambiguated."
       }
     ],
     "milnor-brevity": [
@@ -2808,6 +2823,21 @@
         "reviewed_sha": "3e1f7a5efbebdb61116ff7d6893e8feba6184b47",
         "severity": "major",
         "evidence": "folio/meqou-standard-model/mass-theory/weak-spectral-completeness.md:241-243 the block ends with the boilerplate paragraph '**Archimedean specialisation.** What follows sits on the archimedean side of the substrate wall ...' and nothing follows it. The one archimedean statement (the factor ~22 at q0, :213-217; verified 21.974 at the proton q0) sits earlier, on the generic side of that marker. The marker is dangling."
+      },
+      {
+        "field_hash": {
+          "md": "df2b167b0070",
+          "ts": "0e2b188d1994"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 6): the dangling Archimedean specialisation marker and ~22 at q0 paragraph flagged on 2026-11-21 were removed in the 2026-12-11 split (rem:weak-spectral-completeness-ranks); both .md and -proof.md are strictly generic CommRing R algebra matching QOU.Conjectures.weak_spectral_completeness_full."
       }
     ]
   }

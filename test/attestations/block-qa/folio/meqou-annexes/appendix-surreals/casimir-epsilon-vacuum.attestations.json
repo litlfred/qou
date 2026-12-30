@@ -619,6 +619,23 @@
         "severity": "minor",
         "evidence": "'This mechanism resolves the cosmological-constant puzzle in surreal language' - maximum-strength claim stated indicatively inside a conjecture block",
         "notes": "proposed: condition it - 'If the conjecture holds, the cosmological-constant puzzle is recast in surreal language: ...'. Claim strength at stake, not edited."
+      },
+      {
+        "field_hash": {
+          "md": "09b79a9b8b0a",
+          "ts": "88e2fa1fe534",
+          "lean": "94eb459f8892",
+          "lean_statement": "e957582be869"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 6): rewritten with explicit Conjecture, Open, and Falsification sections; the indicative overclaim 'This mechanism resolves the cosmological-constant puzzle in surreal language' was removed."
       }
     ],
     "trap-nonspeakable": [

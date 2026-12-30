@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-30T15:41:39.440846+00:00",
-  "commitSha": "a13ad78897800ab69c611965c55cb426b1e7b50b",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T18:04:14.763459+00:00",
+  "commitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
   "assertions": [
     {
       "name": "sympy_exact_stage_t2_identities_zero_defects",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 100,
+  "durationMs": 13,
   "computation": "chiral-three-body-gmo-and-wz-precision",
   "scriptFile": "chiral_three_body_gmo_and_wz_precision_probe.py",
-  "scriptHash": "328d25eb0d6a",
-  "scriptCommitSha": "a13ad78897800ab69c611965c55cb426b1e7b50b",
+  "scriptHash": "3a840a0325c0",
+  "scriptCommitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,
@@ -50,13 +50,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -210,5 +212,8 @@
         "N_nu_inferred_from_LEP_ratio": "2.9933"
       }
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "q0AnchorReason": "evaluates proton-anchored q0 via qou_substrate.constants.q_at(WORK_DPS)"
 }
