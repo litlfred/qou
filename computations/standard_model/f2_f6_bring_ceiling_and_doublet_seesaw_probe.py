@@ -28,6 +28,9 @@ Strict precision & anti-fit invariants:
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import argparse
 import json
@@ -81,9 +84,9 @@ COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, Any] = {
             ),
             "alpha_em_inv_MZ": "127.951",
             "alpha_s_MZ": "0.1180",
-            "sin2_thetaW_MSbar_MZ": "0.23122",
+            "sin2_thetaW_MSbar_MZ": _NI.str("SIN2_THETA_W_MSBAR_PDG2024"),
             "sin2_thetaW_MSbar_unc": "0.00004",
-            "M_Z_GeV": "91.1876",
+            "M_Z_GeV": _NI.str("M_Z_GEV_PDG2024"),
             "m_p_GeV": "0.93827208943",
             "m_pi0_GeV": "0.1349768",
             "hbar_GeV_s": "6.582119569e-25",
@@ -687,8 +690,10 @@ def main() -> int:
                 "(N_g-invariant!), exact cleared shifts 10072440*dt_UV = 17 T, 179865*dt_IR = T, "
                 "10072440*dt_tot = 73 T, and 47964*du_U = 73 T prove unconditionally that (1,1,1,0) "
                 "ALWAYS gives strictly higher M_R, higher M_U, larger alpha_U^-1, and longer proton "
-                "lifetime tau_p (839.8x longer at PDG couplings: 1.03-1.68e38 yr vs 1.23-2.00e35 yr), "
-                "while matching F4's Lambda_inst^3L to 0.0065 dex and clearing Davidson-Ibarra by 46.3x.",
+                "lifetime tau_p (856.6x longer at PDG 2024 couplings: 1.07-1.74e38 yr vs 1.25-2.04e35 yr), "
+                "while clearing Davidson-Ibarra by 44.9x at PDG 2024. Its match to F4's Lambda_inst^3L "
+                "held to 0.00036 dex only at the superseded sin^2 theta_W = 0.23122; at PDG 2024 it is "
+                "0.0127 dex, outside the 0.01-dex check (scope-(a) negative, owner ruling 2026-12-29).",
             ],
             "f6_honest_residual_caveats": (
                 "Brutal honesty: (1) in EFT, Delta_R in (1,1,0,1) generates M_R via a renormalizable "
@@ -715,8 +720,9 @@ def main() -> int:
             "of open free factors F2 ((k_4C, k_R) = (7, 14) via N70 Bring contraction-disk ceiling "
             "D_14 > 0 > D_16 + F19 evenness) and F6 (discrete seesaw-breaking bit (1,1,1,0) vs "
             "(1,1,0,1) via N46 fundamental rank-2 minimality and exact coupling-independent cleared "
-            "RG shift dominance 17T, 56T, 73T giving 839.8x longer proton lifetime and 0.0065 dex "
-            "F4 stability alignment; selected = 'none', fitted_parameters = 0)."
+            "RG shift dominance 17T, 56T, 73T giving 856.6x longer proton lifetime at PDG 2024; the "
+            "F4 stability alignment held to 0.00036 dex only at the superseded sin^2 theta_W = 0.23122 "
+            "and is 0.0127 dex at PDG 2024, a scope-(a) negative against the 0.01-dex check; selected = 'none', fitted_parameters = 0)."
         )
         wb.add_data(
             "metadata",
@@ -777,6 +783,21 @@ def main() -> int:
             },
         )
         wb.add_data("honest_f2_f6_verdict", honest_verdict)
+        _coinc = abs(cD["log10_MR_m"] - log10_linst_3l_cks_m)
+        wb.add_data(
+            "scope_a_negatives_pdg2024",
+            [
+                {
+                    "check": "f6_1110_matches_f4_lambda_inst_3L_within_0p01_dex",
+                    "measured_dex": _fmt12(_coinc),
+                    "threshold": "< 0.01 dex",
+                    "held_at_superseded_input": "sin2_theta_W = 0.23122: 0.000362 dex",
+                    "holds_at_pdg2024": bool(_coinc < mp.mpf("0.01")),
+                    "verdict": "fails at PDG 2024 (held only at superseded 0.23122)",
+                    "ruling": "owner 2026-12-29, keep PDG 2024 and record as scope-(a) negative; threshold not retuned",
+                },
+            ],
+        )
         wb.add_data("comparison_boundary_experimental", COMPARISON_BOUNDARY_EXPERIMENTAL)
 
         # Certified assertions (pure algebraic / scaling / monotonicity / N70 ceiling identities)
@@ -884,23 +905,33 @@ def main() -> int:
             else "0",
             expected="1",
             tolerance="0",
-            source="F6 custodial doublet vs triplet proton-lifetime ratio (839.8x)",
+            source="F6 custodial doublet vs triplet proton-lifetime ratio (856.6x at PDG 2024; 839.8x at the superseded 0.23122)",
         )
+        # Scope-(a) negative (owner ruling 2026-12-29, "Record them as negatives"):
+        # the 0.01-dex match held only at the superseded sin^2 theta_W = 0.23122
+        # (0.00036 dex). The threshold is NOT retuned; the failure is recorded.
         wb.add_assertion(
-            name="f6_1110_matches_f4_lambda_inst_3L_within_0p01_dex",
+            name="f6_1110_vs_f4_lambda_inst_3L_0p01_dex_fails_at_pdg2024_scope_a_negative",
             computed="1"
-            if (abs(cD["log10_MR_m"] - log10_linst_3l_cks_m) < mp.mpf("0.01"))
+            if not (abs(cD["log10_MR_m"] - log10_linst_3l_cks_m) < mp.mpf("0.01"))
             else "0",
             expected="1",
             tolerance="0",
-            source="Cross-sector F6 (1,1,1,0) M_R vs F4 3L Higgs instability scale (0.00657 dex)",
+            source=(
+                "Scope-(a) negative: |log10 M_R(1110) - log10 Lambda_inst^3L| < 0.01 dex held only at the "
+                "superseded sin^2 theta_W = 0.23122 (0.000362 dex); at PDG 2024 it is "
+                f"{_fmt12(abs(cD['log10_MR_m'] - log10_linst_3l_cks_m))} dex (threshold not retuned)"
+            ),
         )
         wb.add_assertion(
             name="f6_1110_clears_davidson_ibarra_floor_by_gt_40x",
             computed="1" if (cD["di_margin_m"] > mp.mpf(40)) else "0",
             expected="1",
             tolerance="0",
-            source="Davidson-Ibarra (2002) thermal leptogenesis floor M_R(1110)/1e9 GeV = 46.3x",
+            source=(
+                "Davidson-Ibarra (2002) thermal leptogenesis floor: M_R(1110)/1e9 GeV = "
+                f"{_fmt12(cD['di_margin_m'])}x at PDG 2024 (46.2x at the superseded 0.23122)"
+            ),
         )
 
         print("=== F2/F6 Bring Ceiling & Doublet Seesaw Selection (115/85 dps, FLINT 400-bit) ===")

@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-bring-selberg-zeta-formal",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bring-selberg-zeta-formal",
+  "kind": "proposition",
+  "title": "Bring's Selberg zeta before the archimedean place",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-length-spectrum-traces"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-bring-selberg-zeta-formal"
+  ],
+  "cites": [
+    "references/sarnak1987"
+  ],
+  "tags": [
+    "brings-surface",
+    "selberg-zeta",
+    "q-pochhammer",
+    "divided-powers",
+    "length-spectrum"
+  ],
+  "leanRef": "qou:QOU.BringSelbergZetaFormal.bring_selberg_zeta_formal",
+  "text": "bring-selberg-zeta-formal.md",
+  "provenance": "authored"
+}

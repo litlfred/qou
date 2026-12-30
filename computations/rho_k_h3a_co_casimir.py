@@ -75,7 +75,7 @@ fails the residual will be visible.
 REFERENCES
 ==========
 
-  - Theorem: ``folio/quantum-observable-universe/braids-and-knots/
+  - Theorem: ``folio/meqou-foundations/braids-and-knots/
     frobenius-codim-universal.md``  (``thm:frobenius-codim-universal``).
   - Lean: ``frobenius-codim-universal.lean``
     (``frobenius_codim_universal``, ``frobenius_codim_tau_invariant``,
@@ -429,7 +429,7 @@ def main() -> int:
                 "qou:QOU.BraidKnot.codim_block_contribution",
             ],
             "narrative_md": (
-                "folio/quantum-observable-universe/braids-and-knots/"
+                "folio/meqou-foundations/braids-and-knots/"
                 "frobenius-codim-universal.md"
             ),
             "rationale": (

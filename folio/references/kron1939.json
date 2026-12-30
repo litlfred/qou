@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kron1939",
+  "type": "book",
+  "title": "Tensor Analysis of Networks",
+  "author": [
+    {
+      "family": "Kron",
+      "given": "G."
+    }
+  ],
+  "publisher": "John Wiley & Sons",
+  "publisher-place": "New York",
+  "collection-title": "General Electric Series",
+  "issued": {
+    "date-parts": [
+      [
+        1939
+      ]
+    ]
+  },
+  "URL": "https://zbmath.org/?q=an:0022.16801",
+  "note": "VERIFIED 2026-12-29 against zbMATH Zbl 0022.16801 and JFM 65.1516.01 (author G. Kron, title, General Electric Series, New York: John Wiley & Sons; London: Chapman & Hall, xxiv+635 p., 1939). Cited in lean-electrical-networks/chapter-05-kron-reduction.md for Kron reduction, eliminating interior vertices to a network on the accessible set. Light ingest: metadata only."
+}

@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prop-q-above-one-from-mass-relations",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-above-one-from-mass-relations",
+  "kind": "proposition",
+  "title": "The two mass relations give $q > 1$",
+  "uses": [
+    "papers/meqou-empirics/blocks/conj-muon-lepton-relation",
+    "papers/meqou-standard-model/blocks/conj-proton-borromean-assembly",
+    "papers/meqou-foundations/blocks/def-f-bor-borromean-observable",
+    "papers/meqou-empirics/blocks/prop-sign-of-q-from-lepton-relation"
+  ],
+  "proofs": [
+    "papers/meqou-empirics/blocks/prf-q-above-one-from-mass-relations"
+  ],
+  "tags": [
+    "calibration",
+    "proton-mass",
+    "provable"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2QAboveOne.q_above_one",
+  "text": "q-above-one-from-mass-relations.md",
+  "provenance": "authored"
+}

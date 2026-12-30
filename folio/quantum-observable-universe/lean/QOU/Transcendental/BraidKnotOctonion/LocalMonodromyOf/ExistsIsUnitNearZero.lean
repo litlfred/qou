@@ -1,5 +1,8 @@
 import QOU.Transcendental.BraidKnotOctonion.LocalMonodromyOf.MonodromyRelation
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Local monodromy for any residues, step 9: `H(ε)` is a unit for small `ε`
 

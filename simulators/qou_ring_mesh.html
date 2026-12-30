@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="qu">
 <head>
 <meta charset="utf-8">
+<script src="lib/qou-theme.js"></script>
+<link rel="stylesheet" href="lib/qou-ui.css">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ring Mesh Stepper</title>
 <script src="lib/figure-provenance.js"></script>
@@ -584,9 +586,8 @@ function bInit() {
   if (qs.get("flip")) bFlip = +qs.get("flip");
   bDraw();
 }
-window.addEventListener("message", (e) => {
-  if (e.data && e.data.type === "folio-theme") { document.documentElement.dataset.theme = e.data.theme; paintRamp(); if (eng) { draw(); bDraw(); } }
-});
+// lib/qou-theme.js sets data-theme (from a host's folio-theme message too) and announces it.
+window.addEventListener("qou-theme", () => { paintRamp(); if (eng) { draw(); bDraw(); } });
 init();
 </script>
 </body>

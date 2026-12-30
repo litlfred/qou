@@ -70,7 +70,7 @@ theorem exists_cusp_model {T Y : ℝ} (hT : 0 < T) (hY : 0 < Y) {w : (Fin 3 → 
   have hPu : ∀ t, IsUnitary (P t) := fun t => isUnitary_tilt _ _ _
   have hPs : ∀ i j, ContDiff ℝ (⊤ : ℕ∞) fun p : Fin 3 → ℝ => P (p 2) i j := by
     have hθ : ContDiff ℝ (⊤ : ℕ∞) fun p : Fin 3 → ℝ => θ (p 2) :=
-      contDiff_const.mul (contDiff_const.sub (Real.smoothTransition.contDiff.comp (((contDiff_apply ℝ ℝ 2).div_const _).sub contDiff_const)))
+      contDiff_const.mul (contDiff_const.sub (Real.smoothTransition.contDiff.comp (((contDiff_apply ℝ (fun _ => ℝ) 2).div_const _).sub contDiff_const)))
     have hc : ContDiff ℝ (⊤ : ℕ∞) fun p : Fin 3 → ℝ => ((Real.cos (θ (p 2)) : ℝ) : ℂ) := Complex.ofRealCLM.contDiff.comp (Real.contDiff_cos.comp hθ)
     have hs : ContDiff ℝ (⊤ : ℕ∞) fun p : Fin 3 → ℝ => ((Real.sin (θ (p 2)) : ℝ) : ℂ) := Complex.ofRealCLM.contDiff.comp (Real.contDiff_sin.comp hθ)
     have he := fun p : Fin 3 → ℝ => tilt_entries (Real.cos (θ (p 2))) (Real.sin (θ (p 2))) (Real.cos_sq_add_sin_sq _)
@@ -92,8 +92,8 @@ theorem exists_cusp_model {T Y : ℝ} (hT : 0 < T) (hY : 0 < Y) {w : (Fin 3 → 
   refine ⟨fun p => P (p 2) * rotation (v p), fun p => (hPu _).mul (isUnitary_rotation _), fun i j => ?_, fun p q h1 h2 h3 n h4 => ?_,
     fun p hp q h1 h2 => ?_, fun p hp => ?_, fun p hp => ?_, fun p hp ht => ⟨v p, hv p, by show P (p 2) * _ = _; rw [hP1 _ ht.le]⟩⟩
   · have ha : ContDiffOn ℝ (⊤ : ℕ∞) a {p | 0 < p 2 ∧ p 2 < 5 * T} := by
-      refine hu.comp (ContDiffOn.prodMk ((contDiff_apply ℝ ℝ 1).div_const Y).contDiffOn
-        (contDiffOn_const.div (contDiff_apply ℝ ℝ 2).contDiffOn fun p hp => ne_of_gt hp.1)) fun p hp => hr p hp.1 hp.2
+      refine hu.comp (ContDiffOn.prodMk ((contDiff_apply ℝ (fun _ => ℝ) 1).div_const Y).contDiffOn
+        (contDiffOn_const.div (contDiff_apply ℝ (fun _ => ℝ) 2).contDiffOn fun p hp => ne_of_gt hp.1)) fun p hp => hr p hp.1 hp.2
     exact (hmul (contDiffOn_circ ha fun p hp => ha0 p hp.1 hp.2) i j).congr fun p hp => by
       show (P (p 2) * rotation (v p)) i j = _
       rw [hsmall p hp.1 hp.2]

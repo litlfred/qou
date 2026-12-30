@@ -10,6 +10,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 
 /-!
 # `HyperbolicMetric`, step 33 of 35: `pathLenH_ge_logHeight`

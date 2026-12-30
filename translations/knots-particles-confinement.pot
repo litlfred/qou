@@ -14,97 +14,97 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Knots, Particles, and Confinement"
 msgstr ""
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Interactions are pairwise"
 msgstr ""
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Nucleon derivation from pair production"
 msgstr ""
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Hadron Algebra and Knot Factorisation"
 msgstr ""
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Skein Generation and Particle Correspondence"
 msgstr ""
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence"
 msgstr ""
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder"
 msgstr ""
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Borromean Baryons and Reidemeister Invariance"
 msgstr ""
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Confinement level and the cemetery group"
 msgstr ""
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Lepton–meson structural parallel"
 msgstr ""
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Spin Involution, Far-Commuting Torus Links, and Hoefsmit Electroweak Content"
 msgstr ""
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Electroweak Charge-Spin Assignment, Slot Obstructions, and Vacuum Idempotents"
 msgstr ""
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Confined Particles, Collision Gaps, and Dirichlet Separation"
 msgstr ""
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "The Confinement Category, Shell-Dressed Atoms, and Photon-Pair $q$-Normals"
 msgstr ""
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Atom and isotope words"
 msgstr ""
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Magic shells and the $\\\\kappa$ coupling"
 msgstr ""
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Categorical neutron and meson"
 msgstr ""
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Задачи: Hecke elements and normal form of the proton and neutron"
 msgstr ""
 
-#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+#: folio/meqou-standard-model/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
 msgid "Notes et remarques: quarks, hadrons and binding knots"
 msgstr ""

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prop-chern-simons-orientation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:chern-simons-orientation",
+  "kind": "proposition",
+  "title": "The Chern–Simons invariant changes sign with the orientation",
+  "uses": [
+    "papers/meqou-annexes/blocks/thm-complex-volume-rogers",
+    "papers/meqou-annexes/blocks/def-special-singular-frame-field",
+    "papers/meqou-annexes/blocks/thm-chern-simons-exists"
+  ],
+  "proofs": [
+    "papers/meqou-annexes/blocks/prf-chern-simons-orientation"
+  ],
+  "cites": [
+    "references/mostow1968",
+    "references/prasad1973"
+  ],
+  "tags": [
+    "hyperbolic-volume",
+    "chern-simons",
+    "chirality"
+  ],
+  "leanRef": "qou:QOU.HyperbolicVolume.Neumann.chern_simons_orientation",
+  "text": "chern-simons-orientation.md",
+  "provenance": "authored"
+}

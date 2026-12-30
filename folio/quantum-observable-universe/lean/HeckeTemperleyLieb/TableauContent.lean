@@ -21,6 +21,7 @@ the weight tie is over a generic `[Field R]`. No archimedean structure.
 -- Ref: [sagan2001] The Symmetric Group, §3.3 (contents, axial distance, seminormal form)
 -/
 import Mathlib.Tactic
+import MathlibContrib.QuantumAlgebra.YoungDiagramCells
 import HeckeTemperleyLieb.SeminormalWeight
 
 namespace QOU.BraidKnot.TableauContent
@@ -37,11 +38,13 @@ namespace QOU.BraidKnot.TableauContent
     extract this pair primitive here and have `Hoefsmit` depend on it, not to pull
     the heavy cone into the combinatorial base; tracked as a follow-up, not done in
     this PR to avoid coupling the brick to `Hoefsmit`'s dependencies. -/
+@[deprecated QOU.MathlibExt.YoungDiagramCells.content (since := "2026-12-30")]
 def content (cell : ℕ × ℕ) : ℤ := (cell.2 : ℤ) - (cell.1 : ℤ)
 
 /-- **Axial distance** between two cells: the difference of their contents. For the
     boxes holding `i` and `i+1` in a standard tableau this is the `ρ` of the
     seminormal weight `a_ρ`. -/
+@[deprecated QOU.MathlibExt.YoungDiagramCells.axialDistance (since := "2026-12-30")]
 def axialDistance (a b : ℕ × ℕ) : ℤ := content b - content a
 
 @[simp] theorem content_row_step (i j : ℕ) :

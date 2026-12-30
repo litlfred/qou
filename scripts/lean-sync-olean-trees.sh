@@ -49,9 +49,12 @@ if [ "${1:-}" = "--selftest" ]; then
   T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
   rt="$T/.lake/packages"; pp="$T/folio/paper/lean/.lake/packages"
   mk() { mkdir -p "$(dirname "$1")"; printf '%s' "$2" > "$1"; }
-  # mathlib: root has A, paper has B  -> both must end with A and B
+  # mathlib: root has A (+ v4.35 .olean.server/.private), paper has B -> both must end with A and B + companions
   mk "$rt/mathlib/.lake/build/lib/lean/Mathlib/A.olean" xx
+  mk "$rt/mathlib/.lake/build/lib/lean/Mathlib/A.olean.server" xs
+  mk "$rt/mathlib/.lake/build/lib/lean/Mathlib/A.olean.private" xp
   mk "$pp/mathlib/.lake/build/lib/lean/Mathlib/B.olean" yy
+  mk "$pp/mathlib/.lake/build/lib/lean/Mathlib/B.olean.server" ys
   # batteries: paper only, plus a 0-byte corruption in root
   mk "$pp/batteries/.lake/build/lib/lean/Batteries/C.olean" zz
   mk "$rt/batteries/.lake/build/lib/lean/Batteries/C.olean" ""
@@ -60,9 +63,10 @@ if [ "${1:-}" = "--selftest" ]; then
   chk() { if [ "$2" = "$3" ]; then echo "  ok   $1"; else echo "  FAIL $1: got '$2' want '$3'"; fail=1; fi; }
   chk "mathlib root has union"  "$(cd "$rt/mathlib/.lake/build/lib/lean" && find . -name '*.olean' | sort | tr '\n' ' ')" "./Mathlib/A.olean ./Mathlib/B.olean "
   chk "mathlib paper has union" "$(cd "$pp/mathlib/.lake/build/lib/lean" && find . -name '*.olean' | sort | tr '\n' ' ')" "./Mathlib/A.olean ./Mathlib/B.olean "
-  chk "no Batteries in mathlib" "$(find "$rt/mathlib" "$pp/mathlib" -name 'C.olean' | wc -l)" "0"
-  chk "no Mathlib in batteries" "$(find "$rt/batteries" "$pp/batteries" -name 'A.olean' -o -name 'B.olean' | wc -l)" "0"
-  chk "0-byte olean repaired"   "$(stat -c%s "$rt/batteries/.lake/build/lib/lean/Batteries/C.olean")" "2"
+  chk "v4.35 .olean.server synced" "$(cd "$pp/mathlib/.lake/build/lib/lean" && find . -name '*.olean.server' | sort | tr '\n' ' ')" "./Mathlib/A.olean.server ./Mathlib/B.olean.server "
+  chk "no Batteries in mathlib" "$(find "$rt/mathlib" "$pp/mathlib" -name 'C.olean' | wc -l | tr -d ' ')" "0"
+  chk "no Mathlib in batteries" "$(find "$rt/batteries" "$pp/batteries" \( -name 'A.olean' -o -name 'B.olean' \) | wc -l | tr -d ' ')" "0"
+  chk "0-byte olean repaired"   "$(wc -c < "$rt/batteries/.lake/build/lib/lean/Batteries/C.olean" | tr -d ' ')" "2"
   [ "$fail" -eq 0 ] && echo "selftest: PASS" || { echo "selftest: FAIL"; cat "$T/log"; }
   exit "$fail"
 fi
@@ -115,7 +119,7 @@ for pkg in $(printf '%s\n' "${!TREES[@]}" | sort); do
         fi
         [ "$DRY" -eq 0 ] && { mkdir -p "$(dirname "$t")"; ln "$s" "$t" 2>/dev/null || cp "$s" "$t"; }
         linked=$((linked + 1))
-      done < <(cd "$src" && find . -name '*.olean' -o -name '*.ilean' | sed 's|^\./||')
+      done < <(cd "$src" && find . \( -name '*.olean' -o -name '*.olean.server' -o -name '*.olean.private' -o -name '*.ir' -o -name '*.ir.sig' -o -name '*.ilean' \) -type f | sed 's|^\./||')
     done
   done
 

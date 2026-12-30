@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:q-redei-triple-symbol",
   title: "Speculative $q$-deformed Rédei triple symbol from continued-fraction links",
-  uses: ["quantum-observable-universe:prop:stern-brocot-lawvere-cuts"],
+  uses: ["meqou-annexes:prop:stern-brocot-lawvere-cuts"],
   cites: [
     "kim2020-arith-cs1",
     "chung-kim-kim-park-yoo2024",

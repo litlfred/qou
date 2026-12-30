@@ -1,0 +1,13 @@
+Each assertion of the [aether transcription theorem](#thm:ontological-transcription-counting-ring) follows from the functoriality of commutative ring homomorphisms and the universal property of quotients.
+
+**Equivalence relation and quotient descent.** Reflexivity, symmetry, and transitivity of $\sim_R$ hold pointwise in $w \in \mathcal{A}$ because equality in $R$ is an equivalence relation. Specializing the quantifier $\forall w \in \mathcal{A}$ to the vacuum probe $w = e$ and applying $e \circ x = x$ yields
+
+$$
+  x \sim_R y \;\Longrightarrow\; \tau_R(x) = \tau_R(e \circ x) = \tau_R(e \circ y) = \tau_R(y),
+$$
+
+so $\tau_R \colon \mathcal{A} \to R$ is constant on $\sim_R$-classes and descends uniquely to $\bar{\tau}_R \colon \mathcal{M}_R \to R$. Whenever $\tau_{\mathcal{U}}(w \circ x) = \tau_{\mathcal{U}}(w)\,\tau_{\mathcal{U}}(x)$ is multiplicative, $\rho_R$ preserves products, giving the converse implication $\tau_R(x) = \tau_R(y) \implies \tau_R(w)\,\tau_R(x) = \tau_R(w)\,\tau_R(y) \implies x \sim_R y$; hence $x \sim_R y \iff \tau_R(x) = \tau_R(y)$ for multiplicative processes.
+
+**1. Base-change naturality.** Given $f \colon R' \to R$ with $f \circ \rho_{R'} = \rho_R$, associative composition gives $f(\tau_{R'}(x)) = (f \circ \rho_{R'})(\tau_{\mathcal{U}}(x)) = \rho_R(\tau_{\mathcal{U}}(x)) = \tau_R(x)$ for every $x \in \mathcal{A}$. If $x \sim_{R'} y$, applying $f$ to $\tau_{R'}(w \circ x) = \tau_{R'}(w \circ y)$ yields $\tau_R(w \circ x) = \tau_R(w \circ y)$ for every $w \in \mathcal{A}$, so $x \sim_R y$ and the identity on $\mathcal{A}$ descends to a surjection $\mathcal{M}_{R'} \twoheadrightarrow \mathcal{M}_R$.
+
+**2. Constructive counting towers and permanent separation.** By coherence $\pi_N \circ \rho_{N+1} = \rho_N$ and Part 1, $x \sim_{R_{N+1}} y$ implies $x \sim_{R_N} y$ for every $N \geq 0$. Induction along $M \leq N$ gives $x \sim_{R_N} y \implies x \sim_{R_M} y$, whose contrapositive is permanent separation: $x \not\sim_{R_M} y \implies x \not\sim_{R_N} y$ for all $N \geq M$. Passing to quotients yields the canonical maps $\Pi_{N,M}([x]_{R_N}) = [x]_{R_M}$, which are surjective because every class in $\mathcal{M}_{R_M}$ has the form $[x]_{R_M} = \Pi_{N,M}([x]_{R_N})$, and compose by $\Pi_{M,K}(\Pi_{N,M}([x]_{R_N})) = [x]_{R_K} = \Pi_{N,K}([x]_{R_N})$. If $x \sim_{R_M} y$ while $x \not\sim_{R_N} y$, then $[x]_{R_N} \neq [y]_{R_N}$ in $\mathcal{M}_{R_N}$ whereas $\Pi_{N,M}([x]_{R_N}) = [x]_{R_M} = [y]_{R_M} = \Pi_{N,M}([y]_{R_N})$ in $\mathcal{M}_{R_M}$, so $\Pi_{N,M}$ is not injective. [Dyadic and jet blindness](#ex:dyadic-and-jet-blindness) supplies such pairs $(0, 2^N)$ for $\{\mathbb{Z}/2^N\mathbb{Z}\}$ and $(0, \varepsilon^{N+1})$ for $\{R_0[\varepsilon]/(\varepsilon^{N+1})\}$ at every $N \geq 0$.

@@ -2,6 +2,9 @@ import MathlibExt.AlternatingClasses
 import MathlibExt.ConfigurationMap
 import MathlibExt.FibredContraction
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Values of cocycles on fibred chains
 
@@ -45,8 +48,8 @@ noncomputable section
 
 /-- The restriction of the exact sequence for the configurations. -/
 abbrev resSequence (n : ℕ) : ShortComplex (Rep k K) :=
-  ShortComplex.mk ((Action.res _ P.f).map (L.incl k (n + 1))) ((Action.res _ P.f).map (L.toZ k n))
-    (Action.Hom.ext (ModuleCat.hom_ext (LinearMap.ext fun z => Subtype.ext z.2.2)))
+  ShortComplex.mk ((Rep.resFunctor P.f).map (L.incl k (n + 1))) ((Rep.resFunctor P.f).map (L.toZ k n))
+    (Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun z => Subtype.ext z.2.2)))
 
 theorem resSequence_shortExact (h : L.GeneralPosition) (n : ℕ) : (P.resSequence k n).ShortExact where
   exact := (Rep.exact_iff _).2 fun x hx => ⟨⟨x.1, x.2, congrArg Subtype.val hx⟩, rfl⟩
@@ -87,21 +90,21 @@ theorem lin_mem_cycles (n : ℕ) : ∀ z ∈ L.cycles k n, P.lin k z ∈ Y.cycle
     exact h⟩
 
 /-- The map on chains. -/
-def C (n : ℕ) : (Action.res _ P.f).obj (L.C k n) ⟶ (Action.res _ P.j).obj (Y.C k n) where
-  hom := ModuleCat.ofHom ((P.lin k).restrict (P.lin_mem k n))
-  comm s := ModuleCat.hom_ext (LinearMap.ext fun z => Subtype.ext (P.lin_rep k s z.1))
+def C (n : ℕ) : (Rep.resFunctor P.f).obj (L.C k n) ⟶ (Rep.resFunctor P.j).obj (Y.C k n) :=
+  Rep.ofHom ⟨(P.lin k).restrict (P.lin_mem k n),
+    fun s => LinearMap.ext fun z => Subtype.ext (P.lin_rep k s z.1)⟩
 
 /-- The map on cycles. -/
-def Z (n : ℕ) : (Action.res _ P.f).obj (L.Z k n) ⟶ (Action.res _ P.j).obj (Y.Z k n) where
-  hom := ModuleCat.ofHom ((P.lin k).restrict (P.lin_mem_cycles k n))
-  comm s := ModuleCat.hom_ext (LinearMap.ext fun z => Subtype.ext (P.lin_rep k s z.1))
+def Z (n : ℕ) : (Rep.resFunctor P.f).obj (L.Z k n) ⟶ (Rep.resFunctor P.j).obj (Y.Z k n) :=
+  Rep.ofHom ⟨(P.lin k).restrict (P.lin_mem_cycles k n),
+    fun s => LinearMap.ext fun z => Subtype.ext (P.lin_rep k s z.1)⟩
 
 /-- The restriction of the coefficients to `K`. -/
-def toL (n q : ℕ) : groupHomology ((Action.res _ P.f).obj (L.Z k n)) q →ₗ[k] groupHomology (L.Z k n) q :=
+def toL (n q : ℕ) : groupHomology ((Rep.resFunctor P.f).obj (L.Z k n)) q →ₗ[k] groupHomology (L.Z k n) q :=
   (groupHomology.map P.f (𝟙 _) q).hom
 
 /-- The map to the fibred cycles on homology. -/
-def toY (n q : ℕ) : groupHomology ((Action.res _ P.f).obj (L.Z k n)) q →ₗ[k] groupHomology (Y.Z k n) q :=
+def toY (n q : ℕ) : groupHomology ((Rep.resFunctor P.f).obj (L.Z k n)) q →ₗ[k] groupHomology (Y.Z k n) q :=
   (groupHomology.map P.j (P.Z k n) q).hom
 
 section Connecting
@@ -109,8 +112,8 @@ section Connecting
 variable (h : L.GeneralPosition) (h' : ∀ v, (Y.fib v).GeneralPosition)
 
 /-- The connecting map over `K`. -/
-def conK (n q : ℕ) : groupHomology ((Action.res _ P.f).obj (L.Z k n)) (q + 1) →ₗ[k]
-    groupHomology ((Action.res _ P.f).obj (L.Z k (n + 1))) q :=
+def conK (n q : ℕ) : groupHomology ((Rep.resFunctor P.f).obj (L.Z k n)) (q + 1) →ₗ[k]
+    groupHomology ((Rep.resFunctor P.f).obj (L.Z k (n + 1))) q :=
   (δ (P.resSequence_shortExact k h n) (q + 1) q rfl).hom
 
 theorem toL_conK (n q : ℕ) (y) : P.toL k (n + 1) q (P.conK k h n q y) = Config.con k h n q (P.toL k n (q + 1) y) :=
@@ -121,7 +124,8 @@ theorem toY_conK (n q : ℕ) (y) :
     P.toY k (n + 1) q (P.conK k h n q y) = Fibred.con k h' n q (P.toY k n (q + 1) y) :=
   congrArg (fun F => F.hom y) (map_δ P.j (P.resSequence_shortExact k h n) (Fibred.sequence_shortExact k h' n)
     (P.Z k (n + 1)) (P.C k (n + 1)) (P.Z k n) rfl
-    (Action.Hom.ext (ModuleCat.hom_ext (LinearMap.ext fun z => Subtype.ext (P.bdF_lin k z.1)))) (q + 1) q rfl)
+    (Rep.hom_ext (Representation.IntertwiningMap.ext
+      (LinearMap.ext fun z => Subtype.ext (P.bdF_lin k z.1)))) (q + 1) q rfl)
 
 end Connecting
 
@@ -137,31 +141,32 @@ def valueY : groupHomology (Y.Z k n) 0 →ₗ[k] M := OrderedClique.coinv k _ (F
 
 theorem valueY_toY (hP : ∀ x ∈ L.S (n + 1), ψ P.v₀ (P.p ∘ x) = ψ₀ x) (y) :
     valueY k h' hψ hg (P.toY k n 0 y) = Config.value k h hψ₀ (P.toL k n 0 y) := by
-  obtain ⟨a, rfl⟩ := (ModuleCat.epi_iff_surjective (H0π ((Action.res _ P.f).obj (L.Z k n)))).1 inferInstance y
-  have e₁ : P.toY k n 0 ((H0π ((Action.res _ P.f).obj (L.Z k n))).hom a) = (H0π (Y.Z k n)).hom ((P.Z k n).hom.hom a) :=
+  obtain ⟨a, rfl⟩ := (ModuleCat.epi_iff_surjective (H0π ((Rep.resFunctor P.f).obj (L.Z k n)))).1 inferInstance y
+  have e₁ : P.toY k n 0 ((H0π ((Rep.resFunctor P.f).obj (L.Z k n))).hom a) = (H0π (Y.Z k n)).hom ((P.Z k n).hom a) :=
     Config.map_H0π P.j (P.Z k n) a
-  have e₂ : P.toL k n 0 ((H0π ((Action.res _ P.f).obj (L.Z k n))).hom a) = (H0π (L.Z k n)).hom a :=
+  have e₂ : P.toL k n 0 ((H0π ((Rep.resFunctor P.f).obj (L.Z k n))).hom a) = (H0π (L.Z k n)).hom a :=
     Config.map_H0π (B := L.Z k n) P.f (𝟙 _) a
   refine (congrArg _ e₁).trans (((OrderedClique.coinv_π k _ _ _).trans ?_).trans (congrArg _ e₂).symm)
   refine Eq.trans ?_ (OrderedClique.coinv_π k _ _ _).symm
   obtain ⟨a, ha⟩ := a
   obtain ⟨w, hw, rfl⟩ := Config.exists_bd_eq k h ha
-  let F₁ : L.chains k (n + 1) →ₗ[k] M := (Fibred.exists_value k h' hψ hg).choose.hom.hom ∘ₗ (P.Z k n).hom.hom ∘ₗ
-    (L.toZ k n).hom.hom
-  let F₂ : L.chains k (n + 1) →ₗ[k] M := (Config.exists_value k h hψ₀).choose.hom.hom ∘ₗ (L.toZ k n).hom.hom
+  let F₁ : L.chains k (n + 1) →ₗ[k] M := (Fibred.exists_value k h' hψ hg).choose.hom.toLinearMap ∘ₗ (P.Z k n).hom.toLinearMap ∘ₗ
+    (L.toZ k n).hom.toLinearMap
+  let F₂ : L.chains k (n + 1) →ₗ[k] M := (Config.exists_value k h hψ₀).choose.hom.toLinearMap ∘ₗ (L.toZ k n).hom.toLinearMap
   have e : F₁ = F₂ := L.chains_ext k fun x hx => by
     have h₁ := (Fibred.exists_value k h' hψ hg).choose_spec P.v₀ (P.p ∘ x) (P.mem hx)
     have h₂ := (Config.exists_value k h hψ₀).choose_spec x hx
     refine Eq.trans ?_ ((h₁.trans (hP x hx)).trans h₂.symm)
-    refine congrArg (Fibred.exists_value k h' hψ hg).choose.hom.hom (Subtype.ext ?_)
+    refine congrArg (Fibred.exists_value k h' hψ hg).choose.hom (Subtype.ext ?_)
     change P.lin k (bd k (wedge k x)) = Fibred.bdF k (single P.v₀ (wedge k (P.p ∘ x)))
     rw [← bdF_lin, ← mapHom_wedge]
     rfl
   exact LinearMap.congr_fun e ⟨w, hw⟩
 
 omit [Algebra ℚ k] in
-theorem hmap_H0π {A B : Rep k G} (φ : A ⟶ B) (a : A) : hmap φ 0 ((H0π A).hom a) = (H0π B).hom (φ.hom.hom a) := by
-  have h : H0π A ≫ (functor k G 0).map φ = φ.hom ≫ H0π B := H0π_comp_map (A := A) (B := B) (MonoidHom.id G) φ
+theorem hmap_H0π {A B : Rep k G} (φ : A ⟶ B) (a : A) : hmap φ 0 ((H0π A).hom a) = (H0π B).hom (φ.hom a) := by
+  have h : H0π A ≫ (functor k G 0).map φ = Rep.Hom.toModuleCatHom φ ≫ H0π B :=
+    H0π_comp_map (A := A) (B := B) (MonoidHom.id G) φ
   exact congrArg (fun F => F.hom a) h
 
 omit [Algebra ℚ k] in
@@ -180,15 +185,15 @@ theorem valueY_contraction {X : Config G V} (c : Contraction X Y) (hX : X.Genera
   · refine LinearMap.mem_ker.2 ?_
     change valueY k h' hψ hg (hmap (c.Z k n) 0 _) = 0
     have e : hmap (c.Z k n) 0 (Config.bdClass k X hx) =
-        (H0π (Y.Z k n)).hom ((c.Z k n).hom.hom ((X.toZ k (n + 1)).hom.hom ⟨wedge k x, Config.wedge_mem k hx⟩)) :=
+        (H0π (Y.Z k n)).hom ((c.Z k n).hom ((X.toZ k (n + 1)).hom ⟨wedge k x, Config.wedge_mem k hx⟩)) :=
       hmap_H0π k (c.Z k n) _
     refine (congrArg _ e).trans ((OrderedClique.coinv_π k _ _ _).trans ?_)
-    let F : Y.chains k (n + 1) →ₗ[k] M := (Fibred.exists_value k h' hψ hg).choose.hom.hom ∘ₗ (Y.toZ k n).hom.hom
-    have hz : (c.Z k n).hom.hom ((X.toZ k (n + 1)).hom.hom ⟨wedge k x, Config.wedge_mem k hx⟩) =
-        (Y.toZ k n).hom.hom ((c.C k (n + 1)).hom.hom ⟨wedge k x, Config.wedge_mem k hx⟩) :=
-      congrArg (fun F => F.hom.hom ⟨wedge k x, Config.wedge_mem k hx⟩) (c.toZ_Z k n)
+    let F : Y.chains k (n + 1) →ₗ[k] M := (Fibred.exists_value k h' hψ hg).choose.hom.toLinearMap ∘ₗ (Y.toZ k n).hom.toLinearMap
+    have hz : (c.Z k n).hom ((X.toZ k (n + 1)).hom ⟨wedge k x, Config.wedge_mem k hx⟩) =
+        (Y.toZ k n).hom ((c.C k (n + 1)).hom ⟨wedge k x, Config.wedge_mem k hx⟩) :=
+      congrArg (fun F => F.hom ⟨wedge k x, Config.wedge_mem k hx⟩) (c.toZ_Z k n)
     rw [hz]
-    have hs : (c.C k (n + 1)).hom.hom ⟨wedge k x, Config.wedge_mem k hx⟩ = (-1 : k) ^ (n + 1) •
+    have hs : (c.C k (n + 1)).hom ⟨wedge k x, Config.wedge_mem k hx⟩ = (-1 : k) ^ (n + 1) •
         ∑ i : Fin (n + 2), (-1 : k) ^ (i : ℕ) • (⟨single (x i) (wedge k (c.op (x i) ∘ x ∘ i.succAbove)),
           Fibred.single_mem (Fibred.wedge_mem k (c.mem hx i))⟩ : Y.chains k (n + 1)) := Subtype.ext (by
       change (-1 : k) ^ (n + 1) • contract k c.op (wedge k x) = (-1 : k) ^ (n + 1) • Submodule.subtype _ (∑ i, _)
@@ -205,8 +210,8 @@ end Values
 section Main
 
 /-- The map `k → Z_0` for the family. -/
-def unitY {x₀ : Fin 0 → U} (hx₀ : x₀ ∈ L.S 0) : Rep.trivial k K k ⟶ (Action.res _ P.f).obj (L.Z k 0) :=
-  (Action.res _ P.f).map (Config.unit k hx₀)
+def unitY {x₀ : Fin 0 → U} (hx₀ : x₀ ∈ L.S 0) : Rep.trivial k K k ⟶ (Rep.resFunctor P.f).obj (L.Z k 0) :=
+  (Rep.resFunctor P.f).map (Config.unit k hx₀)
 
 variable {P} in
 /-- **The vanishing of the value.** -/
@@ -221,21 +226,22 @@ theorem value_eq_zero [Algebra ℚ k] {M : Type u} [AddCommGroup M] [Module k M]
     (hw : Config.classOf k P.j 3 hx₁ hf w = hmap (X.incl k 1) 3 y) :
     Config.value k h hψ₀ (Config.con k h 2 0 (Config.con k h 1 1 (Config.con k h 0 2 (hmap (Config.unit k hx₀) 3
       (KTheory.homologyMap k P.f 3 w))))) = 0 := by
-  let t : groupHomology ((Action.res _ P.f).obj (L.Z k 0)) 3 := hmap (P.unitY k hx₀) 3 w
+  let t : groupHomology ((Rep.resFunctor P.f).obj (L.Z k 0)) 3 := hmap (P.unitY k hx₀) 3 w
   have e₁ : P.toL k 0 3 t = hmap (Config.unit k hx₀) 3 (KTheory.homologyMap k P.f 3 w) :=
     (Config.hmap_map P.f (P.unitY k hx₀) (𝟙 _) 3 w).trans
       (Config.map_hmap (A := Rep.trivial k K k) (B := Rep.trivial k H k) P.f (𝟙 _) (Config.unit k hx₀) 3 w).symm
   let u : X.C k 1 ⟶ Y.Z k 0 :=
-    { hom := ModuleCat.ofHom ((contract k c.op).restrict fun z hz v => ⟨c.contract_mem k 0 z hz v, by
+    Rep.ofHom ⟨(contract k c.op).restrict fun z hz v => ⟨c.contract_mem k 0 z hz v, by
         have h₀ := c.contract_mem k 0 z hz v
         have hle : (Y.fib v).chains k 0 ≤ LinearMap.ker (bd k (V := W)) := Submodule.span_le.2 (by
           rintro _ ⟨x, -, rfl⟩
           change bd k (wedge k x) = 0
           rw [wedge_zero, bd_one])
-        exact hle h₀⟩)
-      comm := fun g => ModuleCat.hom_ext (LinearMap.ext fun z => Subtype.ext (contract_rep k c.op c.op_smul g z.1)) }
+        exact hle h₀⟩,
+      fun g => LinearMap.ext fun z => Subtype.ext (contract_rep k c.op c.op_smul g z.1)⟩
   have e₂ : P.toY k 0 3 t = hmap (c.Z k 0) 3 y := by
-    have hu : X.incl k 1 ≫ u = c.Z k 0 := Action.Hom.ext (ModuleCat.hom_ext (LinearMap.ext fun z => Subtype.ext (by
+    have hu : X.incl k 1 ≫ u = c.Z k 0 :=
+      Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun z => Subtype.ext (by
       change contract k c.op z.1 = (-1 : k) ^ 0 • contract k c.op z.1
       rw [pow_zero, one_smul])))
     rw [← hu, hmap_comp, ← hw]

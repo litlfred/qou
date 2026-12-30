@@ -76,7 +76,7 @@ theorem IsOhtsuki.unique {L : ColouredJones ι} {f : ι → ℤ} (hf : ∀ j, f 
   have hfK : ∀ j, ¬ (K : ℤ) ∣ f j := fun j h => by
     have h1 := Nat.le_of_dvd (Int.natAbs_pos.2 (hf j)) (Int.natCast_dvd.1 h)
     have h2 := single_le_sum (f := fun j => (f j).natAbs) (fun _ _ => Nat.zero_le _) (mem_univ j)
-    simp only at h2
+    beta_reduce at h2
     omega
   obtain ⟨R, _, _, _, ζ, hζ⟩ := exists_root K
   have h2 : K ≠ 2 := by omega
@@ -134,7 +134,7 @@ theorem exp_ev_add {a b : ℚ⟦X⟧} (ha : QuantumDilog.Ord 1 a) (hb : QuantumD
   have h0 : ∀ c : ℚ⟦X⟧, coeff 0 (QuantumDilog.ev c (exp ℚ)) = 1 := fun c => by
     rw [QuantumDilog.ev, coeff_mk, zero_add, sum_range_one, pow_zero, coeff_smul, coeff_exp]; simp
   rw [← sub_eq_zero]
-  refine QuantumDilog.eq_zero_of_derivative_eq (M := d⁄dX ℚ a + d⁄dX ℚ b) ?_ ?_
+  refine QuantumDilog.eq_zero_of_derivative_eq (M := d⁄dX a + d⁄dX b) ?_ ?_
   · rw [map_sub, h0, coeff_zero_mul, h0, h0]; norm_num
   · rw [map_sub, Derivation.leibniz, QuantumDilog.derivative_ev (ha.add hb),
       QuantumDilog.derivative_ev ha, QuantumDilog.derivative_ev hb, QuantumDilog.derivative_exp',

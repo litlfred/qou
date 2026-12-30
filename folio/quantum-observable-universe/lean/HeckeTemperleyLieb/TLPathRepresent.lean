@@ -180,7 +180,7 @@ theorem algebra_six (T : MarkovTower δ ε) (hε : δ * ε = 1)
       obj T hε hg l (by omega)) B fun l => if (l : ℕ) = 0 ∨ (l : ℕ) = 6 then 1 else 0 := by
   obtain ⟨B, hB, ⟨R⟩⟩ := exists_monObj (actionSix T hε hg h0) hε 0 hg hq hδ hι h0 hz hℓ
     (μ := vecSix hg) (fun _ _ _ => rfl) (fun i => if i = 0 ∨ i = 6 then 1 else 0) rfl
-    (fun i _ => by dsimp only; split_ifs <;> omega)
+    (fun i _ => by (try dsimp only); split_ifs <;> omega)
     (fun i _ hi => if_neg (by omega)) (by decide) fun n hn => by
       refine (rk_end_six hg h0 n (by omega) 0).trans ?_
       funext _
@@ -200,7 +200,7 @@ theorem algebra_eight (T : MarkovTower δ ε) (hε : δ * ε = 1)
   obtain ⟨B, hB, ⟨R⟩⟩ := exists_monObj (actionEight T hε hg h0) hε 0 hg hq hδ hι h0 hz hℓ
     (μ := vecEight hg) (fun _ _ _ => rfl)
     (fun i => if i = 0 ∨ i = 10 ∨ i = 18 ∨ i = 28 then 1 else 0) rfl
-    (fun i _ => by dsimp only; split_ifs <;> omega)
+    (fun i _ => by (try dsimp only); split_ifs <;> omega)
     (fun i _ hi => if_neg (by omega)) (by decide) fun n hn => by
       refine (rk_end_eight hg h0 n (by omega) 0).trans ?_
       funext _

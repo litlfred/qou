@@ -67,7 +67,9 @@ mkdir -p "$OUT"
 # Clean any previous paper's generated chapters, .aux/.bbl/.fdb_latexmk, and
 # logs when a single $OUT (e.g. paper-pdf.yml's build/paper) is reused across
 # multiple papers; keep only lean-data/ (the conditional HTTP cache).
-find "$OUT" -mindepth 1 -maxdepth 1 ! -name lean-data -exec rm -rf {} +
+# Also keep reuse/: the last PDF built here and the key of what it was built
+# from (see "Reuse" below).
+find "$OUT" -mindepth 1 -maxdepth 1 ! -name lean-data ! -name reuse -exec rm -rf {} +
 PRE="$OUT/preamble.tex"
 # The layout must follow the template's own \geometry call, so it is inserted
 # just before the line that marks the end of the template's preamble body.
@@ -570,6 +572,47 @@ for f in pathlib.Path(sys.argv[1]).glob("*.tex"):
 print(f"==> {n} tall table(s) set as longtable")
 PY8
 
+# A table of plain l/c/r columns (no p{...}, so the longtable pass above leaves
+# it alone) can also pass \maxdimen when it has hundreds of rows: the index of
+# propositions in notation.md reached about 1,400 rows on 2026-12-28 and
+# pdflatex aborted with "Dimension too large" then "TeX capacity exceeded" at
+# its \end{adjustbox}. Such a table is one row per line, so split it into boxes
+# of CHUNK rows, each repeating the header, which keeps its look and its width
+# scaling. A table whose body is not one row per line is left alone.
+python3 -I - "$OUT/chapters" <<'PY9'
+import pathlib, re, sys
+pat = re.compile(
+    r"\\begin\{adjustbox\}\{max width=\\linewidth\}\n"
+    r"\\begin\{tabular\}\{([lcr ]+)\}\n"
+    r"(.*?)\\end\{tabular\}\n\\end\{adjustbox\}",
+    re.S,
+)
+CHUNK = 150
+n = 0
+for f in pathlib.Path(sys.argv[1]).glob("*.tex"):
+    s = f.read_text(encoding="utf-8")
+    def sub(m):
+        global n
+        lines = m.group(2).rstrip("\n").split("\n")
+        if "\\midrule" not in lines or lines[-1].strip() != "\\bottomrule":
+            return m.group(0)
+        h = lines.index("\\midrule")
+        head, body = lines[:h + 1], lines[h + 1:-1]
+        if len(body) <= CHUNK or not all(l.rstrip().endswith("\\\\") for l in body):
+            return m.group(0)
+        n += 1
+        out = []
+        for i in range(0, len(body), CHUNK):
+            out.append("\\begin{adjustbox}{max width=\\linewidth}\n\\begin{tabular}{" + m.group(1) + "}\n"
+                       + "\n".join(head + body[i:i + CHUNK] + ["\\bottomrule"])
+                       + "\n\\end{tabular}\n\\end{adjustbox}")
+        return "\n\n".join(out)
+    t = pat.sub(sub, s)
+    if t != s:
+        f.write_text(t, encoding="utf-8")
+print(f"==> {n} very long plain table(s) split into boxes")
+PY9
+
 # A sentence that continues after display math ("... the composites $$...$$
 # and its mirror equal id") is written in markdown with a blank line after the
 # display, which LaTeX reads as a new, indented paragraph. Fold the blank line
@@ -626,11 +669,79 @@ for line in open(src, encoding="utf-8"):
 open(dst, "w", encoding="utf-8").writelines(out)
 PY
 
+# Reuse (owner, 2026-12-29: "don't need full site rebuilds all the time.. if
+# one paper changes, only that paper"). latexmk is most of this script's time,
+# and its input is now fully on disk: every generated .tex, the bibliography
+# copy and the Lean link table in $OUT (which already carry every content
+# block, Liquid value and witness the paper prints), plus the figure files the
+# .tex names by path. The key is a hash of those, the engine and the TeX
+# versions. When it equals the key saved beside the last PDF built in this
+# out dir, that PDF and its log are copied back and latexmk is skipped; the
+# log gate and render QA below still run on them. Keying on the generated
+# LaTeX, not on a list of source paths, means nothing the paper reads can be
+# left out of the key by mistake. The commit sha and its date are masked out
+# first (the title page prints them, so every commit would differ), so a
+# reused PDF's title page names the commit it was built at, an earlier one
+# whose output is the same. QOU_PDF_REUSE=0 always runs latexmk.
+KEY=$(python3 -I - "$OUT" "$ROOT" "$PAPER" "$ENGINE" "$BUILD_DATE" "$(git -C "$ROOT" rev-parse HEAD)" <<'PYK'
+import hashlib, pathlib, re, subprocess, sys
+out, root, paper, engine, date, sha = sys.argv[1:7]
+out, h = pathlib.Path(out), hashlib.sha256()
+# The checkout path is masked too, so a key computed in another container
+# (the one that published the last PDF) can match this one.
+mask = re.compile(rb"|".join([re.escape(root.encode()), re.escape(date.encode())] + [re.escape(sha[:n].encode()) for n in range(40, 6, -1)]))
+h.update(f"recipe 1\nengine {engine}\n".encode())
+for cmd in (["pdflatex", "--version"], ["lualatex", "--version"], ["latexmk", "-v"], ["bibtex", "--version"]):
+    try:
+        h.update(subprocess.run(cmd, capture_output=True, text=True).stdout.split("\n", 1)[0].encode() + b"\n")
+    except OSError:
+        h.update(b"missing\n")
+for f in sorted(p for p in out.rglob("*") if p.is_file() and p.suffix != ".log" and p.relative_to(out).parts[0] not in ("lean-data", "reuse", "figures", "assets")):
+    h.update(str(f.relative_to(out)).encode() + b"\0" + mask.sub(b"@", f.read_bytes()) + b"\0")
+# Files the .tex names by path rather than holds: the figure and asset trees,
+# and the paper's own directory. A change not yet committed there forces a build.
+paths = [d for d in ("figures", "assets", f"folio/{paper}") if (pathlib.Path(root) / d).exists()]
+git = lambda *a: subprocess.run(["git", "-C", root, *a, "--", *paths], capture_output=True, text=True, check=True).stdout
+if git("status", "--porcelain"):
+    print("dirty"); sys.exit()
+h.update(git("ls-files", "-s").encode())
+print(h.hexdigest())
+PYK
+)
+# The key of this paper's inputs, for any other export built from them
+# (scripts/site-pdf-prebuild.sh keys the Word file on it).
+printf '%s\n' "$KEY" > input.key
 if [ "$TEX_ONLY" = 1 ]; then
   echo "==> --tex-only: LaTeX sources in $OUT; latexmk skipped"
   exit 0
 fi
 
+REUSE=$OUT/reuse
+# A fresh container has no earlier build: seed reuse/ from the published site,
+# where the export step puts the key, log and build stamp of the PDF it
+# published (en/<slug>/export/reuse/). Only an exact key match is taken.
+if [ "${QOU_PDF_REUSE:-1}" != 0 ] && [ "$KEY" != dirty ] && [ "$(cat "$REUSE/key" 2>/dev/null)" != "$KEY" ]; then
+  pub="$PAGES_BASE/en/$PAPER/export"
+  if [ "$(curl -fsSL --max-time 30 "$pub/reuse/key" 2>/dev/null)" = "$KEY" ]; then
+    mkdir -p "$REUSE.new"
+    if curl -fsSL --max-time 600 -o "$REUSE.new/main.pdf" "$pub/$PAPER-public-comment-latest.pdf" \
+       && head -c 5 "$REUSE.new/main.pdf" | grep -q '%PDF-' \
+       && curl -fsSL --max-time 120 "$pub/reuse/main.log.gz" | gunzip > "$REUSE.new/main.log" \
+       && curl -fsSL --max-time 30 -o "$REUSE.new/built-at" "$pub/reuse/built-at"; then
+      printf '%s\n' "$KEY" > "$REUSE.new/key"
+      rm -rf "$REUSE"; mv "$REUSE.new" "$REUSE"
+      echo "==> seeded the PDF build cache from the published site ($pub)"
+    fi
+    rm -rf "$REUSE.new"
+  fi
+fi
+if [ "${QOU_PDF_REUSE:-1}" != 0 ] && [ "$KEY" != dirty ] && [ -s "$REUSE/main.pdf" ] && [ -s "$REUSE/main.log" ] \
+   && [ "$(cat "$REUSE/key" 2>/dev/null)" = "$KEY" ]; then
+  cp "$REUSE/main.pdf" main.pdf; cp "$REUSE/main.log" main.log
+  echo "==> reused PDF: inputs unchanged since $(cat "$REUSE/built-at" 2>/dev/null) (key ${KEY:0:12}); latexmk skipped"
+  rc=0
+else
+[ "$KEY" = dirty ] && echo "==> uncommitted figure or paper changes: building"
 echo "==> latexmk ($ENGINE)"
 set +e
 # -f: carry on past an error. Without it one bad bibliography title stops the run
@@ -639,6 +750,13 @@ set +e
 latexmk -"$ENGINE" -f -interaction=nonstopmode -file-line-error main.tex > latexmk.log 2>&1
 rc=$?
 set -e
+if [ -f main.pdf ] && [ -f main.log ] && [ "$KEY" != dirty ]; then
+  mkdir -p "$REUSE"; rm -f "$REUSE/key"
+  cp main.pdf "$REUSE/main.pdf"; cp main.log "$REUSE/main.log"
+  printf '%s (%s)\n' "$BUILD_DATE" "$(git -C "$ROOT" rev-parse --short HEAD)" > "$REUSE/built-at"
+  printf '%s\n' "$KEY" > "$REUSE/key"
+fi
+fi
 
 L=main.log
 [ -f "$L" ] || { echo "no main.log (latexmk exit $rc)"; tail -30 latexmk.log; exit 1; }

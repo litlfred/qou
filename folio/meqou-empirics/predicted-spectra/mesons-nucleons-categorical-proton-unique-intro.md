@@ -1,0 +1,5 @@
+This section uses [*Particles*](#meqou-standard-model:chap:particles-defined) and [*Knots, Particles, and Confinement*](#meqou-standard-model:chap:knots-particles-confinement).
+
+Existence of the proton leaves two questions open. Is its normal form forced, and how does the neutron differ from it? This section answers both, and then uses the same words to compare particles with antiparticles.
+
+The two nucleons differ in the orientation of the internal twist of the Borromean word. The section proves [uniqueness of the proton](#meqou-standard-model:prop:categorical-proton-unique), constructs the [neutron](#meqou-standard-model:prop:categorical-neutron-exists) and proves [its uniqueness](#meqou-standard-model:prop:categorical-neutron-unique), and checks that the closed words do not depend on where the quark labels are placed ([position symmetry](#rem:borromean-closure-position-symmetry)). The last two remarks treat crossing reversal, whose statement is proved in Volume II ([crossing reversal](#meqou-standard-model:prop:antiparticle-crossing-reversal)). They cover the mirror complement and the antilepton charge, and the electron–positron mirror pair.

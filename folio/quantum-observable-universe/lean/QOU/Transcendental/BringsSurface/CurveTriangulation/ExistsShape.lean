@@ -42,7 +42,7 @@ theorem IsModel.exists_shape (h : IsModel E) {t : Fin 3 → ℝ} (ht : t ∈ std
     have hv : ∀ x, ∏ i, (x - v i) = x ^ 5 + a * x - b := by
       intro x
       have h1 : p = (p.roots.map fun r => Polynomial.X - Polynomial.C r).prod :=
-        Polynomial.eq_prod_roots_of_monic_of_splits_id hm (IsAlgClosed.splits p)
+        (IsAlgClosed.splits p).eq_prod_roots_of_monic hm
       have h2 : p.eval x = ∏ i, (x - v i) := by
         have h3 : ∏ i, (x - v i) = (l.map fun r => x - r).prod := by
           rw [← (finCongr hlen).prod_comp, ← Fin.prod_univ_fun_getElem]; rfl

@@ -5,6 +5,9 @@ import BraidKnotOctonion.AnnulusTower
 import BraidKnotOctonion.AnnulusBend
 import MathlibExt.MixedJacobiTrudi
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -17,7 +20,7 @@ row `i` is `h_{w_i}, h_{w_i + 1}, …` for `E`, or `h*_{w_i}, h*_{w_i - 1}, …`
 `F` if `star i`. Every such determinant is an eigenvector of the two meridian maps
 (`meridian_det_left`, `meridian_det_right`).
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus,
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus,
 Theorem 3.1
 -/
 
@@ -39,8 +42,9 @@ noncomputable abbrev Ann (R : Type r) [CommRing R] (C : Type w) [Category.{v} C]
 
 noncomputable instance : CommRing (Ann R C) where
   mul_comm X Y := by
-    change Y ≫ X = X ≫ Y
-    have := sideR_natural X Y
+    refine End.ext ?_
+    change Y.asHom ≫ X.asHom = X.asHom ≫ Y.asHom
+    have := sideR_natural X.asHom Y.asHom
     rwa [sideR_unit] at this
 
 /-- the skein of the annulus with two boundary points, when it is commutative -/
@@ -73,7 +77,7 @@ variable {s v : Rˣ} {E F : C} {H : ∀ n, Hecke R (s : R) ((s⁻¹ : Rˣ) : R) 
 /-- the closed row idempotents `h_n`, with `h_n = 0` for `n < 0` -/
 noncomputable def hZ (h : Skein (s : R) ((s⁻¹ : Rˣ) : R) E)
     (H : ∀ n, Hecke R (s : R) ((s⁻¹ : Rˣ) : R) n) : ℤ → Ann R C :=
-  ext0 (hh R (rowM h H))
+  ext0 fun n => End.of (hh R (rowM h H) n)
 
 /-- **The determinant `A_w`** of Hadji and Morton -/
 noncomputable def det (hE : Skein (s : R) ((s⁻¹ : Rˣ) : R) E)
@@ -99,35 +103,37 @@ section Bent
 variable (R) (E F) [ExactPairing F E]
 
 /-- bend the strand `F` in the annulus -/
-noncomputable def bendA : End (⟨F⟩ : HTr R C) → End (⟨E⟩ : HTr R C) :=
-  bend ((incl (R := R)).map (η_ F E)) (incl.map (ε_ F E))
+noncomputable def bendA : End (⟨F⟩ : HTr R C) → End (⟨E⟩ : HTr R C) := fun f =>
+  End.of (bend ((incl (R := R)).map (η_ F E)) (incl.map (ε_ F E)) f.asHom)
 
 theorem bendA_one : bendA R E F 1 = 1 := by
   letI := pairA R F E
   letI : HasRightDual (⟨F⟩ : HTr R C) := ⟨⟨E⟩⟩
-  exact rightAdjointMate_id (X := (⟨F⟩ : HTr R C))
+  exact End.ext (rightAdjointMate_id (X := (⟨F⟩ : HTr R C)))
 
 theorem bendA_comp (f g : (⟨F⟩ : HTr R C) ⟶ ⟨F⟩) :
-    bendA R E F (f ≫ g) = bendA R E F f * bendA R E F g := by
-  exact bend_comp' (pairA R F E).coevaluation_evaluation' (pairA R F E).evaluation_coevaluation' f g
+    bendA R E F (End.of (f ≫ g)) = bendA R E F (End.of f) * bendA R E F (End.of g) := by
+  exact End.ext (bend_comp' (pairA R F E).coevaluation_evaluation' (pairA R F E).evaluation_coevaluation' f g)
 
-theorem bendA_sideL (X : Ann R C) : bendA R E F (sideL ⟨F⟩ X) = sideR ⟨E⟩ X := by
-  have := bend_sideL (n := (incl (R := R)).map (η_ F E)) (e := incl.map (ε_ F E)) X (𝟙 (⟨F⟩ : HTr R C))
+theorem bendA_sideL (X : Ann R C) : bendA R E F (End.of (sideL ⟨F⟩ X.asHom)) = End.of (sideR ⟨E⟩ X.asHom) := by
+  have := bend_sideL (n := (incl (R := R)).map (η_ F E)) (e := incl.map (ε_ F E)) X.asHom (𝟙 (⟨F⟩ : HTr R C))
   rw [Category.comp_id] at this
-  have h1 : bend ((incl (R := R)).map (η_ F E)) (incl.map (ε_ F E)) (𝟙 _) = 𝟙 _ := bendA_one R E F
-  rw [h1, Category.comp_id] at this; exact this
+  have h1 : bend ((incl (R := R)).map (η_ F E)) (incl.map (ε_ F E)) (𝟙 _) = 𝟙 _ :=
+    congrArg End.asHom (bendA_one R E F)
+  rw [h1, Category.comp_id] at this; exact End.ext this
 
-theorem bendA_sideR (X : Ann R C) : bendA R E F (sideR ⟨F⟩ X) = sideL ⟨E⟩ X := by
-  have := bend_sideR (n := (incl (R := R)).map (η_ F E)) (e := incl.map (ε_ F E)) X (𝟙 (⟨F⟩ : HTr R C))
+theorem bendA_sideR (X : Ann R C) : bendA R E F (End.of (sideR ⟨F⟩ X.asHom)) = End.of (sideL ⟨E⟩ X.asHom) := by
+  have := bend_sideR (n := (incl (R := R)).map (η_ F E)) (e := incl.map (ε_ F E)) X.asHom (𝟙 (⟨F⟩ : HTr R C))
   rw [Category.comp_id] at this
-  have h1 : bend ((incl (R := R)).map (η_ F E)) (incl.map (ε_ F E)) (𝟙 _) = 𝟙 _ := bendA_one R E F
-  rw [h1, Category.comp_id] at this; exact this
+  have h1 : bend ((incl (R := R)).map (η_ F E)) (incl.map (ε_ F E)) (𝟙 _) = 𝟙 _ :=
+    congrArg End.asHom (bendA_one R E F)
+  rw [h1, Category.comp_id] at this; exact End.ext this
 
 theorem bendA_add (f g : End (⟨F⟩ : HTr R C)) :
-    bendA R E F (f + g) = bendA R E F f + bendA R E F g := bend_add _ _
+    bendA R E F (f + g) = bendA R E F f + bendA R E F g := End.ext (bend_add _ _)
 
 theorem bendA_smul (c : R) (f : End (⟨F⟩ : HTr R C)) : bendA R E F (c • f) = c • bendA R E F f :=
-  bend_smul _ _
+  End.ext (bend_smul _ _)
 
 variable {R} {E F} (hF : Skein (s : R) ((s⁻¹ : Rˣ) : R) F)
   (hH : RowIdempotents R (s : R) ((s⁻¹ : Rˣ) : R) hF.su H)
@@ -135,28 +141,26 @@ variable {R} {E F} (hF : Skein (s : R) ((s⁻¹ : Rˣ) : R) F)
 variable (E H) in
 /-- the bent sequence `y*_n` -/
 noncomputable def ys (n : ℕ) : End (⟨E⟩ : HTr R C) :=
-  bendA R E F (yy (s : R) ((s⁻¹ : Rˣ) : R) (rowM hF H) n)
+  bendA R E F (End.of (yy (s : R) ((s⁻¹ : Rˣ) : R) (rowM hF H) n))
 
 include hH
 
 /-- **Hadji–Morton (8)** -/
-theorem ys_L (n : ℕ) : ys E H hF (n + 1) = (s : R) • (bendA R E F (turn R F) * ys E H hF n) +
-    sideRHom R (⟨E⟩ : HTr R C) (hh R (rowM hF H) (n + 1)) := by
+theorem ys_L (n : ℕ) : ys E H hF (n + 1) = (s : R) • (bendA R E F (End.of (turn R F)) * ys E H hF n) +
+    sideRHom R (⟨E⟩ : HTr R C) (End.of (hh R (rowM hF H) (n + 1))) := by
   obtain ⟨T⟩ := Tower.ofNeg hF hH
   rw [ys, yy_succ_L hF.su T]
-  refine (bendA_add R E F _ _).trans (congrArg₂ (· + ·) ((bendA_smul R E F _ _).trans ?_)
-    (bendA_sideL R E F _))
-  rw [bendA_comp]; rfl
+  exact (bendA_add R E F _ _).trans (congrArg₂ (· + ·) ((bendA_smul R E F _ _).trans
+    (congrArg ((s : R) • ·) (bendA_comp R E F _ _))) (bendA_sideL R E F _))
 
 /-- **Hadji–Morton (9)** -/
 theorem ys_R (n : ℕ) : ys E H hF (n + 1) =
-    ((s⁻¹ : Rˣ) : R) • (bendA R E F (turn R F) * ys E H hF n) +
-      sideLHom R (⟨E⟩ : HTr R C) (hh R (rowM hF H) (n + 1)) := by
+    ((s⁻¹ : Rˣ) : R) • (bendA R E F (End.of (turn R F)) * ys E H hF n) +
+      sideLHom R (⟨E⟩ : HTr R C) (End.of (hh R (rowM hF H) (n + 1))) := by
   obtain ⟨T⟩ := Tower.ofPos hF hH
   rw [ys, yy_succ_R hF.su T]
-  refine (bendA_add R E F _ _).trans (congrArg₂ (· + ·) ((bendA_smul R E F _ _).trans ?_)
-    (bendA_sideR R E F _))
-  rw [bendA_comp]; rfl
+  exact (bendA_add R E F _ _).trans (congrArg₂ (· + ·) ((bendA_smul R E F _ _).trans
+    (congrArg (((s⁻¹ : Rˣ) : R) • ·) (bendA_comp R E F _ _))) (bendA_sideR R E F _))
 
 theorem ys_zero : ys E H hF 0 = 1 := by
   obtain ⟨T⟩ := Tower.ofNeg hF hH
@@ -170,13 +174,13 @@ theorem hZ_left {A B : C} {δ : R} (hE : Skein (s : R) ((s⁻¹ : Rˣ) : R) A)
     (hH : RowIdempotents R (s : R) ((s⁻¹ : Rˣ) : R) hE.su H)
     {cup : 𝟙_ C ⟶ A ⊗ B} {cap : A ⊗ B ⟶ 𝟙_ C} (hl : cup ≫ cap = δ • 𝟙 _)
     (h1 : ptrR cup cap (β_ A A).inv = (v : R) • 𝟙 _) (n : ℤ) :
-    meridian (D := HTr R C) (A := ⟨A⟩) (B := ⟨B⟩) (incl.map cup) (incl.map cap) (hZ hE H n) =
-      ((v : R) * (((s ^ (1 - 2 * n) : Rˣ) : R) - s) + δ) • hZ hE H n := by
+    meridian (D := HTr R C) (A := ⟨A⟩) (B := ⟨B⟩) (incl.map cup) (incl.map cap) (hZ hE H n).asHom =
+      ((v : R) * (((s ^ (1 - 2 * n) : Rˣ) : R) - s) + δ) • (hZ hE H n).asHom := by
   obtain ⟨Tn⟩ := Tower.ofNeg hE hH
   obtain ⟨Tp⟩ := Tower.ofPos hE hH
-  refine ext0_smul (φ := meridianL (D := HTr R C) (A := ⟨A⟩) (B := ⟨B⟩) R (incl.map cup) (incl.map cap))
+  refine congrArg End.asHom (ext0_smul (φ := meridianL (D := HTr R C) (A := ⟨A⟩) (B := ⟨B⟩) R (incl.map cup) (incl.map cap))
     (d := fun n => (v : R) * (((s ^ (1 - 2 * n) : Rˣ) : R) - s) + δ)
-    (fun n => ?_) (meridian_left hE.su (rowM_zero hE) hl h1 Tn Tp) n
+    (fun n => ?_) (fun n => End.ext (meridian_left hE.su (rowM_zero hE) hl h1 Tn Tp n)) n)
   have := zp s⁻¹ n (-1)
   rw [show -1 + 2 * (n : ℤ) = -(1 - 2 * n) by ring, inv_zpow', neg_neg, inv_zpow', neg_neg,
     zpow_one] at this
@@ -187,13 +191,13 @@ theorem hZ_right {A B : C} {δ : R} (hF : Skein (s : R) ((s⁻¹ : Rˣ) : R) B)
     (hH : RowIdempotents R (s : R) ((s⁻¹ : Rˣ) : R) hF.su H)
     {cup : 𝟙_ C ⟶ A ⊗ B} {cap : A ⊗ B ⟶ 𝟙_ C} (hl : cup ≫ cap = δ • 𝟙 _)
     (h2 : ptrL cup cap (β_ B B).hom = ((v⁻¹ : Rˣ) : R) • 𝟙 _) (n : ℤ) :
-    meridian (D := HTr R C) (A := ⟨A⟩) (B := ⟨B⟩) (incl.map cup) (incl.map cap) (hZ hF H n) =
-      (((v⁻¹ : Rˣ) : R) * (((s ^ (2 * n - 1) : Rˣ) : R) - ((s⁻¹ : Rˣ) : R)) + δ) • hZ hF H n := by
+    meridian (D := HTr R C) (A := ⟨A⟩) (B := ⟨B⟩) (incl.map cup) (incl.map cap) (hZ hF H n).asHom =
+      (((v⁻¹ : Rˣ) : R) * (((s ^ (2 * n - 1) : Rˣ) : R) - ((s⁻¹ : Rˣ) : R)) + δ) • (hZ hF H n).asHom := by
   obtain ⟨Tn⟩ := Tower.ofNeg hF hH
   obtain ⟨Tp⟩ := Tower.ofPos hF hH
-  refine ext0_smul (φ := meridianL (D := HTr R C) (A := ⟨A⟩) (B := ⟨B⟩) R (incl.map cup) (incl.map cap))
+  refine congrArg End.asHom (ext0_smul (φ := meridianL (D := HTr R C) (A := ⟨A⟩) (B := ⟨B⟩) R (incl.map cup) (incl.map cap))
     (d := fun n => ((v⁻¹ : Rˣ) : R) * (((s ^ (2 * n - 1) : Rˣ) : R) - ((s⁻¹ : Rˣ) : R)) + δ)
-    (fun n => ?_) (meridian_right hF.su (rowM_zero hF) hl h2 Tn Tp) n
+    (fun n => ?_) (fun n => End.ext (meridian_right hF.su (rowM_zero hF) hl h2 Tn Tp n)) n)
   have := zp s n (-1)
   rw [show -1 + 2 * (n : ℤ) = 2 * n - 1 by ring, zpow_neg_one] at this
   beta_reduce
@@ -218,22 +222,26 @@ theorem relations [ExactPairing F E] (comm : ∀ x y : End (⟨E⟩ : HTr R C), 
   obtain ⟨Tn⟩ := Tower.ofNeg hE hH
   obtain ⟨Tp⟩ := Tower.ofPos hE hH
   letI := annE E comm
-  let a : (End (⟨E⟩ : HTr R C))ˣ := Units.mkOfMulEqOne (turn R E) (bendA R E F (turn R F))
-    ((mul_comm _ _).trans turn_bend)
-  have hy0 := yy_zero (s := (s : R)) (rowM_zero hE) Tn
+  let a : (End (⟨E⟩ : HTr R C))ˣ := Units.mkOfMulEqOne (End.of (turn R E)) (bendA R E F (End.of (turn R F)))
+    ((mul_comm _ _).trans (End.ext turn_bend))
+  have hy0 := congrArg End.of (yy_zero (s := (s : R)) (rowM_zero hE) Tn)
   have hy0' := ys_zero (E := E) hF hH
-  have c : ∀ n, turn R E ≫ yy (s : R) ((s⁻¹ : Rˣ) : R) (rowM hE H) n =
-      Mul.mul (α := End (⟨E⟩ : HTr R C)) a (yy (s : R) ((s⁻¹ : Rˣ) : R) (rowM hE H) n) := fun n =>
-    comm (yy (s : R) ((s⁻¹ : Rˣ) : R) (rowM hE H) n) (turn R E)
-  refine ⟨a, ext0 (yy (s : R) ((s⁻¹ : Rˣ) : R) (rowM hE H)), ext0 (ys E H hF), ?_, ?_, ?_, ?_⟩
+  have c : ∀ n, End.of (turn R E ≫ yy (s : R) ((s⁻¹ : Rˣ) : R) (rowM hE H) n) =
+      Mul.mul (α := End (⟨E⟩ : HTr R C)) a (End.of (yy (s : R) ((s⁻¹ : Rˣ) : R) (rowM hE H) n)) :=
+    fun n => comm (End.of (yy (s : R) ((s⁻¹ : Rˣ) : R) (rowM hE H) n)) (End.of (turn R E))
+  refine ⟨a, ext0 fun n => End.of (yy (s : R) ((s⁻¹ : Rˣ) : R) (rowM hE H) n), ext0 (ys E H hF), ?_, ?_, ?_, ?_⟩
   · refine ext0_rec (a := fun z => ((s⁻¹ : Rˣ) : R) • ((a : End (⟨E⟩ : HTr R C)) * z)) (by simp)
       (map_zero _) ?_ fun n => ?_
     · rw [hy0, hh_zero (rowM_zero hE)]; exact (map_one (sideRHom R (⟨E⟩ : HTr R C))).symm
-    · rw [yy_succ_R hE.su Tp, c]; rfl
+    · rw [yy_succ_R hE.su Tp]
+      exact congrArg (fun z => ((s⁻¹ : Rˣ) : R) • z + sideRHom R (⟨E⟩ : HTr R C)
+        (End.of (hh R (rowM hE H) (n + 1)))) (c n)
   · refine ext0_rec (a := fun z => (s : R) • ((a : End (⟨E⟩ : HTr R C)) * z)) (by simp)
       (map_zero _) ?_ fun n => ?_
     · rw [hy0, hh_zero (rowM_zero hE)]; exact (map_one (sideLHom R (⟨E⟩ : HTr R C))).symm
-    · rw [yy_succ_L hE.su Tn, c]; rfl
+    · rw [yy_succ_L hE.su Tn]
+      exact congrArg (fun z => (s : R) • z + sideLHom R (⟨E⟩ : HTr R C)
+        (End.of (hh R (rowM hE H) (n + 1)))) (c n)
   · refine ext0_rec (a := fun z => (s : R) • (((a⁻¹ : (End (⟨E⟩ : HTr R C))ˣ) : End (⟨E⟩ : HTr R C)) * z))
       (by simp) (map_zero _) ?_ fun n => ?_
     · rw [hy0', hh_zero (rowM_zero hF)]; exact (map_one (sideRHom R (⟨E⟩ : HTr R C))).symm
@@ -254,15 +262,15 @@ theorem meridian_det_left {cup : 𝟙_ C ⟶ E ⊗ F} {cap : E ⊗ F ⟶ 𝟙_ C
     (h2 : ptrL cup cap (β_ F F).hom = ((v⁻¹ : Rˣ) : R) • 𝟙 _)
     {N : ℕ} (star : Fin N → Bool) (w : Fin N → ℤ) :
     meridian (D := HTr R C) (A := ⟨E⟩) (B := ⟨F⟩) (incl.map cup) (incl.map cap)
-      (det hE hF H star w) = value s v δ star w • det hE hF H star w := by
+      (det hE hF H star w).asHom = value s v δ star w • (det hE hF H star w).asHom := by
   letI := annE E comm
   obtain ⟨a, y, ys, r1, r2, r3, r4⟩ := relations hE hF hH comm
-  refine mixed_eigen (l := sideRHom R (⟨E⟩ : HTr R C)) (r := sideLHom R (⟨E⟩ : HTr R C))
+  refine congrArg End.asHom (mixed_eigen (l := sideRHom R (⟨E⟩ : HTr R C)) (r := sideLHom R (⟨E⟩ : HTr R C))
     (cl := closeRL (D := HTr R C) (A := ⟨E⟩) (B := ⟨F⟩) R (incl.map cup) (incl.map cap))
-    (fun Y X => closeR_sideR_comp X Y) ?_ r1 r2 r3 r4 (hZ_left hE hH hl h1) (hZ_right hF hH hl h2)
-    hδ star w
+    (fun Y X => End.ext (closeR_sideR_comp X.asHom Y.asHom)) ?_ r1 r2 r3 r4
+    (fun n => End.ext (hZ_left hE hH hl h1 n)) (fun n => End.ext (hZ_right hF hH hl h2 n)) hδ star w)
   rw [Algebra.algebraMap_eq_smul_one]
-  exact closeR_id.trans (incl_loop hl)
+  exact End.ext (closeR_id.trans (incl_loop hl))
 
 /-- **Hadji–Morton, Theorem 3.1**, for the loop with `F` on the left (the map `φ`). -/
 theorem meridian_det_right {cup : 𝟙_ C ⟶ F ⊗ E} {cap : F ⊗ E ⟶ 𝟙_ C} (hl : cup ≫ cap = δ • 𝟙 _)
@@ -270,22 +278,24 @@ theorem meridian_det_right {cup : 𝟙_ C ⟶ F ⊗ E} {cap : F ⊗ E ⟶ 𝟙_ 
     (h2 : ptrL cup cap (β_ E E).hom = ((v⁻¹ : Rˣ) : R) • 𝟙 _)
     {N : ℕ} (star : Fin N → Bool) (w : Fin N → ℤ) :
     meridian (D := HTr R C) (A := ⟨F⟩) (B := ⟨E⟩) (incl.map cup) (incl.map cap)
-      (det hE hF H star w) = value s⁻¹ v⁻¹ δ star w • det hE hF H star w := by
+      (det hE hF H star w).asHom = value s⁻¹ v⁻¹ δ star w • (det hE hF H star w).asHom := by
   letI := annE E comm
   obtain ⟨a, y, ys, r1, r2, r3, r4⟩ := relations hE hF hH comm
   have key := mixed_eigen (s := s⁻¹) (v := v⁻¹) (l := sideLHom R (⟨E⟩ : HTr R C))
     (r := sideRHom R (⟨E⟩ : HTr R C)) (h := hZ hE H) (hs := hZ hF H) (y := y) (ys := ys) (a := a) (δ := δ)
     (cl := closeLL (D := HTr R C) (A := ⟨F⟩) (B := ⟨E⟩) R (incl.map cup) (incl.map cap))
-    (fun Y X => closeL_sideL_comp X Y) ?_ (by rw [inv_inv]; exact r2) r1 r4 (by rw [inv_inv]; exact r3)
+    (fun Y X => End.ext (closeL_sideL_comp X.asHom Y.asHom)) ?_ (by rw [inv_inv]; exact r2) r1 r4 (by rw [inv_inv]; exact r3)
     ?_ ?_ (by rw [inv_inv, inv_inv]; linear_combination -hδ) star w
-  · exact (closeL_sideR _).symm.trans key
+  · exact (closeL_sideR _).symm.trans (congrArg End.asHom key)
   · rw [Algebra.algebraMap_eq_smul_one]
-    exact closeL_id.trans (incl_loop hl)
+    exact End.ext (closeL_id.trans (incl_loop hl))
   · intro n
-    refine ((closeL_sideR _).trans (hZ_right hE hH hl h2 n)).trans ?_
+    refine End.ext (((closeL_sideR _).trans (hZ_right hE hH hl h2 n)).trans
+      (congrArg (· • (hZ hE H n).asHom) ?_))
     rw [inv_zpow', neg_sub]
   · intro n
-    refine ((closeL_sideR _).trans (hZ_left hF hH hl h1 n)).trans ?_
+    refine End.ext (((closeL_sideR _).trans (hZ_left hF hH hl h1 n)).trans
+      (congrArg (· • (hZ hF H n).asHom) ?_))
     rw [inv_zpow', neg_sub, inv_inv, inv_inv]
 
 end Main

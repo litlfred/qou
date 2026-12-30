@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qbeta_5two_route35_inversion_shape_probe.py",
   "probe": "qbeta_5two_route35_inversion_shape",
   "bean": "qou-invr",
   "cross_ref": "qou-rstq",

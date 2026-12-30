@@ -594,6 +594,20 @@
         },
         "reviewed_tree": "08d8c3ad531d85e9daeb7aa2960c3d72f3a32c2f",
         "notes": "level_iff_dvd states the three parts: unique degree, level n exactly when n divides the degree, nesting by divisibility. The narrative proof uses the same steps: logarithm of the lifted function, integer period, degree of a gauge factor is zero, n-th root of the exponential."
+      },
+      {
+        "field_hash": {
+          "md": "7926d1c98445",
+          "ts": "8a0271abeae5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (63f320a5f058) is unchanged since prior pass (agent:session, md=fb4ecb4f860b), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ],
     "proof-statement-integrity": [

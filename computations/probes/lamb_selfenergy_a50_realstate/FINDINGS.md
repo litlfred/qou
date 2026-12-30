@@ -191,3 +191,14 @@ factor L(k) inside it.
 1. Done (stage3_realstate_cut.py).
 2. P4 holds at that precision, state the result in Lean as a conditional theorem
    on premises R-a…R-e (ask the owner before the math PR).
+
+## Stage 5 (2026-12-29): the moment of the literature cut is exact
+
+`stage5_exact_moment.py`: the cut of the literature electron factor has a closed form with no
+logarithms (arctangents and square roots only), and its moment is exactly
+K = π(95 + 192 ln 2)/768. Derivation: docs/audits/2026-12-29-lamb-real-state-moment-exact.md.
+All checks pass; the 50-digit quadrature agrees to 1.9e-28.
+
+So the conjecture now rests on one pointwise statement: the real-state cut equals that closed form
+for every t > 0 (stage 3: 1e-19 to 1e-28 at 4814 points). Next step: evaluate the two-body
+phase-space integrals of stage 3 in closed form.

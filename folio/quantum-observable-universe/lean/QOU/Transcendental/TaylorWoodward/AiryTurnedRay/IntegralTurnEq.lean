@@ -23,7 +23,7 @@ theorem integral_turn_eq {θ : ℝ} (h0 : 0 ≤ θ) (hθ : θ < Real.pi / 3) : �
     have ax : |x| ≤ Real.pi / 3 := by rw [abs_of_nonneg hx.1]; linarith [hx.2]
     have h := hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := volume.restrict (Ioi (0 : ℝ))) (𝕜 := ℝ) (x₀ := x)
       (F := fun x (v : ℝ) => turn x v) (F' := fun x (v : ℝ) => I / 3 * ((1 - exp (I * x) * v ^ 3) * turn x v))
-      (bound := fun v => K * Real.exp (-1 * v)) (ε := Real.pi / 3 - θ) (by linarith)
+      (bound := fun v => K * Real.exp (-1 * v)) (s := Metric.ball x (Real.pi / 3 - θ)) (Metric.ball_mem_nhds x (by linarith))
       (Eventually.of_forall fun x => (continuous_turn x).aestronglyMeasurable) (integrable_turn ax)
       ((integrable_turn' ax).const_mul (I / 3)).aestronglyMeasurable ?_ (integrable_expDecay K)
       (Eventually.of_forall fun v x _ => hasDerivAt_turn x v)

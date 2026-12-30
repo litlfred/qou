@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-vertex-operator-dictionary",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:vertex-operator-dictionary",
+  "kind": "remark",
+  "title": "VOA--QOU dictionary",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-reeb-time-loop",
+    "papers/meqou-foundations/blocks/def-reeb-bundle",
+    "papers/meqou-foundations/blocks/def-vertex-operator",
+    "papers/meqou-foundations/blocks/rem-observation-fermion-action"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-vertex-operator",
+  "cites": [
+    "references/frenkel2004"
+  ],
+  "tags": [
+    "vertex-operator",
+    "VOA",
+    "dictionary",
+    "conformal-weight",
+    "central-charge",
+    "interpretation"
+  ],
+  "text": "vertex-operator-dictionary.md",
+  "provenance": "authored"
+}

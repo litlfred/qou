@@ -60,7 +60,7 @@ include hρ in
 theorem eq_zero_of_negl (hε : δ * ε = 1) {k : ℕ} (hS : ∀ m ≤ k, JWSpec δ m)
     (hτ : ∀ m < k, IsUnit (T.τ m (jw δ m))) (hk : ρ k (jw δ k) = 0) (N : ℕ) (x : TLFin K δ N)
     (hx : Negl T N x) : ρ N x = 0 := by
-  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
+  have hδ : IsUnit δ := IsUnit.of_mul_eq_one (a := δ) ε hε
   induction N using Nat.strong_induction_on with
   | _ N ih =>
   -- the part in the ideal of the generators

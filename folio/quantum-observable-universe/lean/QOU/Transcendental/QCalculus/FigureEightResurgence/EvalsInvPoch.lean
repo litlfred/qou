@@ -41,7 +41,9 @@ theorem evals_inv_poch {ρ : ℝ} {κ : ℂ} (hρ : 0 ≤ ρ) (h1 : ρ < 1) (hκ
     have r := evals_mul hρ hκ ih (evals_geometric hρ h1 hκ n g)
     rw [e, map_mul, pow_succ]
     convert r using 1
-    rw [qPochFin, qPochFin, Finset.prod_range_succ, mul_inv, pow_succ']
+    · rfl
+    · rw [pow_succ]
+    · rw [qPochFin, qPochFin, Finset.prod_range_succ, mul_inv, pow_succ']
 
 
 end QOU.QCalculus.FigureEightResurgence

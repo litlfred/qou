@@ -439,7 +439,7 @@ in this checkout and `lake` was not run.
 
 ## 2026-11-24 — Compact 9-Block $\mathcal{L}_0\text{--}\mathcal{L}_4$ Algorithms Annex Overhaul (`qou-mba8`, `qou-nmjd`)
 
-Rebuilt `folio/quantum-observable-universe/appendix-mass-binding-algorithms/` from 22 sprawling blocks (4 sections, 1,527 `.md` lines) and 5 scattered procedural blocks in Chapters 7 and 12 into a single cohesive 9-block section (`sec:mba-canonical-chain`, `"Multi-Layer Computational and Dual-Certificate Procedures"`) organized across the five discrete confinement layers $\mathcal{L}_0\text{--}\mathcal{L}_4$:
+Rebuilt `folio/meqou-annexes/appendix-mass-binding-algorithms/` from 22 sprawling blocks (4 sections, 1,527 `.md` lines) and 5 scattered procedural blocks in Chapters 7 and 12 into a single cohesive 9-block section (`sec:mba-canonical-chain`, `"Multi-Layer Computational and Dual-Certificate Procedures"`) organized across the five discrete confinement layers $\mathcal{L}_0\text{--}\mathcal{L}_4$:
 
 - **Retained/standardized 9 blocks in `appendix-mass-binding-algorithms/`:**
   1. `mba-intro` (`prose:mba-intro`, absorbing `mba-chain-map`): 2-paragraph scope, $\mathcal{L}_0\text{--}\mathcal{L}_4$ architecture, and 80-dps certification contract.
@@ -517,7 +517,7 @@ its `paperRef` are removed. Its extracted content is held by the library entry
 
 ## 2026-12-09 — `mass-theory` Four-Tier Archimedean-Wall Reorganization, Lab-Log Retirement & Story-Lead Closure (`qou-aajn`: `qou-ylm8`, `qou-r8nu` Phase 1, `qou-6dtd`)
 
-Reorganized `folio/quantum-observable-universe/mass-theory/` under strict `DO-NOT-TOUCH-DERIVATIONS` discipline (`0` alterations to mathematical definition, lemma, proposition, theorem, corollary, conjecture, or proof statements):
+Reorganized `folio/meqou-standard-model/mass-theory/` under strict `DO-NOT-TOUCH-DERIVATIONS` discipline (`0` alterations to mathematical definition, lemma, proposition, theorem, corollary, conjecture, or proof statements):
 
 ### 1. Construction-History, Lab-Log & Superseded Sketch Retirement (`qou-ylm8` → `fsh-guts/retired-blocks/mass-theory/`)
 

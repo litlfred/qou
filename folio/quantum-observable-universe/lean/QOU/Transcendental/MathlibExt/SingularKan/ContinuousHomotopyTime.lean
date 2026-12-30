@@ -40,7 +40,7 @@ theorem continuous_homotopy_time {A B Y : Type*} [TopologicalSpace A] [Topologic
   · exact F.continuous.continuousAt.comp (h.prodMk hq.continuousAt)
   · let G : C(B, C(I, Y)) := (F.comp ⟨Prod.swap, continuous_swap⟩).curry
     refine tendsto_nhds.mpr fun U hU hUa => ?_
-    have hO : IsOpen {g : C(I, Y) | Set.MapsTo g Set.univ U} :=
+    have hO : IsOpen (setOf fun g : C(I, Y) => Set.MapsTo g Set.univ U) :=
       ContinuousMap.isOpen_setOf_mapsTo isCompact_univ hU
     refine Filter.mem_of_superset ((hO.preimage (G.continuous.comp hq)).mem_nhds ?_)
       fun b hb => hb (Set.mem_univ (φ b))

@@ -86,9 +86,9 @@ theorem word_mono (V : C) (m : ℕ) : Word V (m + 1) (2 * (m + 1)) (mono (tpow V
   | succ m ih =>
     have h := (Word.single (Crossing.last (V := V) m)).comp
       (ih.whisker.comp (Word.single (Crossing.last (V := V) m)))
-    rw [← mono_tensor] at h
-    convert h using 1
-    ring
+    rw [show 2 * (m + 1 + 1) = 1 + (2 * (m + 1) + 1) by ring,
+      show mono (tpow V (m + 1)) V = _ from mono_tensor (tpow V m) V]
+    exact h
 
 variable (V) in
 /-- The full twist braid on `m + 1` strands. -/
@@ -103,7 +103,7 @@ theorem word_fullTwist (V : C) (m : ℕ) : Word V m (m * (m + 1)) (fullTwist V m
   | succ m ih =>
     have h := ih.whisker.comp (word_mono V m)
     convert h using 1
-    ring
+    all_goals first | rfl | ring | simp [fullTwist]
 
 /-- The component of a twist, as an endomorphism of `X`. -/
 def tw (T : Twist C) (X : C) : X ⟶ X := T.θ.hom.app X
@@ -145,6 +145,7 @@ theorem twist_tpow (T : Twist C) {c : k} (hV : T.θ.hom.app V = c • 𝟙 V) (m
     rw [tw_tensor, ih, hV, tensorHom_def, MonoidalLinear.whiskerLeft_smul, whiskerLeft_id,
       MonoidalLinear.smul_whiskerRight]
     simp only [Linear.smul_comp, Linear.comp_smul, Category.comp_id, smul_smul, ← pow_succ']
+    try rfl
 
 omit [MonoidalPreadditive C] [MonoidalLinear k C] in
 /-- A morphism on which every crossing acts by `u` is multiplied by `u ^ l` by a word of length

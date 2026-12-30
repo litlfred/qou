@@ -1,0 +1,107 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/fundamental-strand-degree",
+    "path": "folio/meqou-foundations/quantum-observable-universes/fundamental-strand-degree"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8a0a672a50bb",
+          "ts": "10699865e1a4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "999d7611d7a3b08d38359371d510ef75aaef41eb",
+        "evidence": "Independent review 2026-12-29: statement, narrative proof and the Lean theorem in lean.ref have the same items."
+      },
+      {
+        "field_hash": {
+          "md": "66f382e5e6b4",
+          "ts": "09f8fd2eb960",
+          "lean": "e29375438ddf",
+          "lean_statement": "2343389eeb3e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-thread-strands-of-degree-k",
+          "version": "v1"
+        },
+        "reviewed_tree": "c389f5ac7630d446cd4c45dd4998eaae794f23c1",
+        "evidence": "Review by the authoring thread, 2026-12-29 (not independent). Compared item by item with MathlibExt.Noether.fundamental_strand_degree: item 1 is the antistrand bound; item 2 is n <= degree, equality iff the partials of length j have rank choose(k,j) at every residue field, and the size of the ring; item 3 is degree two and three; item 4 is the coform with two mixed terms, N0 and N2. Fundamental strand is the structure with N0, N1, N2, W2, W3. The proof follows the Lean route (growth, recursion of the exact chain, roots)."
+      },
+      {
+        "field_hash": {
+          "md": "66f382e5e6b4",
+          "ts": "09f8fd2eb960",
+          "lean": "2aeaea6383aa",
+          "lean_statement": "54dfbc6a08e3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-thread-strands-of-degree-k",
+          "version": "v1"
+        },
+        "reviewed_tree": "c389f5ac7630d446cd4c45dd4998eaae794f23c1",
+        "evidence": "Review by the authoring thread, 2026-12-29 (not independent). Items 1 to 4 match MathlibExt.Noether.fundamental_strand_degree. The proof of item 2 follows pow_eq_sum and norm_root_le_one: powers of an inverse root are combinations of the sizes."
+      },
+      {
+        "field_hash": {
+          "md": "1f6c4d4d492c",
+          "ts": "09f8fd2eb960",
+          "lean": "2aeaea6383aa",
+          "lean_statement": "54dfbc6a08e3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "761491dc39490442b3deb19891c0f3d6d2b5e278",
+        "evidence": "Carried over, not a fresh review. The pass by agent:authoring-thread-strands-of-degree-k (md 66f382e5e6b4) stands: since then only notation changed, the empty strand to \\emptystrand and the unknot to \\unknot. A script checked that the text is otherwise identical after normalising those symbols. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29 13:44Z."
+      },
+      {
+        "field_hash": {
+          "md": "1f6c4d4d492c",
+          "ts": "6b0a9e8c617d",
+          "lean": "3b3b7cda9eb9",
+          "lean_statement": "6b7c9f540226"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-sm3f-reviewer-279d9ac0",
+          "version": "v1"
+        },
+        "reviewed_tree": "ecf97a72f0b41136d072a0e6339e704b21654d08",
+        "evidence": "3-round-trip audit confirms equivalence across all four items between prop:fundamental-strand-degree (fundamental-strand-degree.md, fundamental-strand-degree-proof.md) and MathlibExt.Noether.fundamental_strand_degree (MathlibExt/NoetherAxioms.lean:594-608, 0 sorry). Lean's ambient binders ([CommRing R], braided B, R-linear balanced braided C, G : B ⥤ C, strong monoidal F : C ⥤ ModuleCat R, S : FundamentalStrand G F Y, and Basis (Fin n) R (F.obj (G.obj Y))) assume no extra hypotheses beyond the paper's def:quantum-universe-model, and all four conclusions match quantifier-for-quantifier: n ≤ 2 under Snakes, n ≤ S.degree with residue-field binomial-rank ↔ and polynomial Hilbert-dimension implication, n = 2 at degree 2 and n = 3 ∧ ∀ e c, ¬ Snakes e c at degree 3, and NoetherAxioms F T for any degree-2 (Z, T) with antidiagonal snake coforms in a 2-letter basis. The narrative proof explains the exact-chain recursion mechanism and unfolds FundamentalStrand.nontrivial, VolumeFormGrowth, RegularRank, and noetherAxioms_of_two_letters."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "8a0a672a50bb",
+          "ts": "10699865e1a4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "999d7611d7a3b08d38359371d510ef75aaef41eb",
+        "evidence": "Independent review 2026-12-29: the proof was recomputed step by step; no gap."
+      }
+    ]
+  }
+}

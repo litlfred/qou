@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/q-above-one-from-mass-relations",
+    "path": "folio/meqou-empirics/observations/q-above-one-from-mass-relations"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3569d8893e7d",
+          "ts": "b45f32f4aa04",
+          "lean": "210e023708d0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-28T04:13:20Z",
+        "reviewed_tree": "984f86818c61b435d8c9097e89707de51a467eec",
+        "evidence": "Items 1 to 3 are the conjuncts of q_above_one in order, with p the inverse of q and cleared p the polynomial of item 1. The absolute value in item 3 is the one in F_Bor. The proof uses the same factorisation and the same kind of bounds as the Lean. The reading, with the names of the masses, stands outside the proposition. Reviewed by the agent that wrote both, so not an independent reading."
+      }
+    ]
+  }
+}

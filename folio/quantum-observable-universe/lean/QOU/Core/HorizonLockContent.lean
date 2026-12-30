@@ -1,5 +1,5 @@
 import QOU.Core.ReebLengthTimeAndLightConeEntropy
-import Mathlib.Combinatorics.Enumerative.Catalan
+import Mathlib.Combinatorics.Enumerative.Catalan.Basic
 
 /-!
 # What the light-cone horizon conjecture does and does not assert

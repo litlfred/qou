@@ -56,7 +56,7 @@ theorem tendsto_βmat (c : ℂ) (X Y : Obj) :
       atTop (𝓝 (βmat c X Y)) := by
   -- the truncations converge to `exp(x/2)`
   have hE : ∀ x : EndL (Leaves (tensor X Y)),
-      Tendsto (fun N => expHalfT N x) atTop (𝓝 (NormedSpace.exp ℂ ((1 / 2 : ℂ) • x))) := by
+      Tendsto (fun N => expHalfT N x) atTop (𝓝 (NormedSpace.exp ((1 / 2 : ℂ) • x))) := by
     intro x
     have h := (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) ((1 / 2 : ℂ) • x)).tendsto_sum_nat
     refine h.congr fun N => ?_
@@ -75,7 +75,7 @@ theorem tendsto_βmat (c : ℂ) (X Y : Obj) :
       ((-(c * r)) • (1 : EndL (Leaves (tensor X Y)))) :=
     (Commute.one_right _).smul_right _ |>.smul_left _
   have hβ : βmat c X Y = glScalar c X Y • (reidx (swapLegs X Y) *
-      NormedSpace.exp ℂ ((1 / 2 : ℂ) •
+      NormedSpace.exp ((1 / 2 : ℂ) •
         ((2 * Real.pi * Complex.I * c) • tB ℂ 2 (bL X Y) (bR X Y)))) := by
     rw [βmat, hsplit, expi_add hcomm, expi_smul_one, Matrix.mul_smul, Matrix.mul_one,
       ← Matrix.mul_smul, glScalar]
@@ -86,7 +86,7 @@ theorem tendsto_βmat (c : ℂ) (X Y : Obj) :
   rw [hβ]
   have hc : Continuous fun M : EndL (Leaves (tensor X Y)) =>
       glScalar c X Y • (reidx (swapLegs X Y) * M) :=
-    (continuous_const.matrix_mul continuous_id).const_smul _
+    (continuous_const_smul _).comp (continuous_const.matrix_mul continuous_id)
   exact (hc.tendsto _).comp (hE _)
 
 end QOU.KZ.Drinfeld

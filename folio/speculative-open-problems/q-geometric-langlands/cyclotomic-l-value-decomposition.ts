@@ -35,7 +35,7 @@ export default proposition({
   // cut 2026-11-21: the proof never uses it, and keeping it would make this
   // proposition downstream of a conjecture.
   uses: [
-    "quantum-observable-universe:prop:jonquiere-cyclotomic-tate-rationality",
+    "meqou-standard-model:prop:jonquiere-cyclotomic-tate-rationality",
   ],
   authorNotes: [
     {

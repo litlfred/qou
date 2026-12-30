@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "alekseev-faddeev1992",
+  "type": "article-journal",
+  "title": "An involution and dynamics for the $q$-deformed quantum top",
+  "author": [
+    {
+      "family": "Alekseev",
+      "given": "Anton Yu."
+    },
+    {
+      "family": "Faddeev",
+      "given": "Ludwig D."
+    }
+  ],
+  "container-title": "Zapiski Nauchnykh Seminarov POMI",
+  "issued": {
+    "date-parts": [
+      [
+        1992
+      ]
+    ]
+  },
+  "volume": "200",
+  "page": "3-16",
+  "URL": "https://arxiv.org/abs/hep-th/9406196",
+  "note": "English translation: J. Math. Sci. 77 (1995) 3137-3145. arXiv:hep-th/9406196."
+}

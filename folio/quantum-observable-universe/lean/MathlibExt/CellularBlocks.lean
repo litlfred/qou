@@ -220,7 +220,7 @@ def Linked : Λ → Λ → Prop :=
   Relation.ReflTransGen fun j k => CommonFactor Aᵐᵒᵖ (D.Cell j) (D.Cell k)
 
 theorem Linked.symm {j k : Λ} (h : D.Linked j k) : D.Linked k j :=
-  Relation.ReflTransGen.symmetric (fun _ _ h => CommonFactor.symm h) h
+  (@Relation.ReflTransGen.stdSymm _ _ ⟨fun _ _ h => CommonFactor.symm h⟩).symm _ _ h
 
 /-- An element of `A` that kills the basis of a cell module kills the cell module. -/
 theorem smul_eq_zero_of_basis {b : Aᵐᵒᵖ} (h : ∀ t : T l, b • D.e t = 0) (x : D.Cell l) :
@@ -305,7 +305,7 @@ theorem c_mul_mem_above {b : A} (h : ∀ x : D.Cell l, op b • x = 0) (s t : T 
     intro v
     have := congrFun (h (D.e t)) v
     rw [op_smul_apply] at this
-    simpa [e_apply] using this
+    exact Eq.trans (by simp [e_apply]) this
   simpa [h2] using h1
 
 omit [∀ l, DecidableEq (T l)] in
@@ -385,10 +385,10 @@ theorem exists_central [Finite Λ] {X : Set Λ}
     refine ⟨fun l hl x => ?_, fun l hl x => ?_⟩
     · have := hone l _ _ (hpow l _ _ (hone l _ _ (hpow l b 1 (fun x => by
         rw [hb1 l hl, one_smul]) (n + 1))) (n + 1)) x
-      simpa using this
+      exact this.trans (by simp)
     · have := hone l _ _ (hpow l _ _ (hone l _ _ (hpow l b 0 (fun x => by
         rw [hb2 l hl, zero_smul]) (n + 1))) (n + 1)) x
-      simpa using this
+      exact this.trans (by simp)
   -- the two one-sided idempotents
   have hstar1 : D.star 1 = 1 := by
     have h := D.star_mul' (D.star 1) 1

@@ -50,7 +50,7 @@ variable (W : Fin n × Fin 4 → ℂ × ℂ) (g₀ : SL2C)
 /-- The weights of the centre of a link triangle. -/
 theorem exists_weight_pos (m : Fin 4) : ∃ w : Fin 4 → ℝ, IsWeight m w ∧ ∀ k, k ≠ m → 0 < w k := by
   refine ⟨fun k => if k = m then 0 else 1 / 3, ⟨fun k => ?_, if_pos rfl, ?_⟩, fun k hk => ?_⟩
-  · dsimp only; split_ifs <;> norm_num
+  · (try dsimp only); split_ifs <;> norm_num
   · rw [Fin.sum_univ_four]
     fin_cases m <;> norm_num [Fin.ext_iff]
   · dsimp only; rw [if_neg hk]; norm_num
@@ -238,7 +238,7 @@ theorem eq_of_labelRel (hwf : G.WellFormed) (hpp : ∀ i k, pair (G.partner i k)
   have h3 : (J i).1 = u.1.1 := h1.symm.trans h
   have hc : (d i).1 = d₀.1 ∧ (d i).2.1 = d₀.2.1 := by
     have := congrArg (fun j : LinkIdx G pair c₀ => j.1.1) h3
-    dsimp only at this
+    try dsimp only at this
     rw [(J i).2] at this
     exact Prod.ext_iff.1 this
   have h4 : X i = x := by

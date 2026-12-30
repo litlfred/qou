@@ -54,7 +54,7 @@ theorem transition (x : C.Space) {u : E6} (hu : u ∈ C.φ.target) :
   refine ⟨(C.sec ((chartAt E6 x).symm u))⁻¹ * C.sec x, ?_, ?_, (C.hasMFDerivAt_symm x hu).mfderiv⟩
   all_goals
     have h1 : ((C.sec ((chartAt E6 x).symm u))⁻¹ * C.sec x) • (C.φ.symm u : C.Space) = C.base := by
-      rw [mul_smul, ← C.chartAt_symm_apply, C.sec_inv_smul]
+      rw [mul_smul, ← C.chartAt_symm_apply]; erw [C.sec_inv_smul]
   · exact h1 ▸ C.mem
   · exact (congrArg C.φ h1).trans C.zero
 

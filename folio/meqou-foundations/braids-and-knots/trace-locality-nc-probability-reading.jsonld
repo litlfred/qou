@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-trace-locality-nc-probability-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:trace-locality-nc-probability-reading",
+  "kind": "remark",
+  "title": "Non-commutative probability reading of the locality/non-locality reconciliation",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-trace-locality-meets-gs-non-locality",
+    "papers/meqou-foundations/blocks/rem-non-commutative-probability-dictionary"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-trace-locality-meets-gs-non-locality",
+  "tags": [
+    "locality",
+    "markov-property",
+    "non-commutative-probability",
+    "grobner-shirshov"
+  ],
+  "text": "trace-locality-nc-probability-reading.md",
+  "provenance": "authored"
+}

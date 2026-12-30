@@ -3,6 +3,9 @@ import QOU.BraidsAndKnots.Drinfeld.DualsAlgebra
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Natural
 import Mathlib.CategoryTheory.Monoidal.Category
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `D_ℏ` is a monoidal category
 

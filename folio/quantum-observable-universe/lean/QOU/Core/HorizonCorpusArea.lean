@@ -27,7 +27,7 @@ This is a scope-(a) negative: these corpus areas, alone, do not give `S = A/4`. 
 corpus area does is open.
 
 -- Ref: [leitner2026] gravity-spacetime, cr-structure-lorentzian-lift
--- Ref: [ashtekar-baez-corichi-krasnov1998] Phys. Rev. Lett. 80 (1998), 904–907.
+-- Ref: [ashtekar-baez-corichi-krasnov-1998] Phys. Rev. Lett. 80 (1998), 904–907.
 -- Ref: [kaul-majumdar2000] Phys. Rev. Lett. 84 (2000), 5255–5257.
 -- Ref: [frodden-ghosh-perez2011] Phys. Rev. D 87 (2013), 121503.
 -/

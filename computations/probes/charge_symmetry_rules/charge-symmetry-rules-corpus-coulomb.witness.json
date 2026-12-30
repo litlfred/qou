@@ -1,4 +1,5 @@
 {
+ "scriptFile": "charge_symmetry_rules_probe.py",
  "nuclei": 562,
  "mean_abs_rel_err": {
   "R0": "0.43142",

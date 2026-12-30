@@ -20,9 +20,9 @@ variable {F K : SSet.{u}} {n m l : ℕ}
 
 theorem scale_ne_zero {t : simplex.{u} m} (h : t ≠ bary m) : scale t ≠ 0 := by
   intro h0
-  rw [scale, Finset.sum_eq_zero_iff] at h0
+  rw [scale, Finset.sum_eq_zero_iff_of_nonneg fun i _ => sub_nonneg.mpr (minCoord_le t i)] at h0
   have e (i : Fin (m + 1)) : t.down.1 i = minCoord t :=
-    le_antisymm (tsub_eq_zero_iff_le.mp (h0 i (Finset.mem_univ i))) (minCoord_le t i)
+    sub_eq_zero.mp (h0 i (Finset.mem_univ i))
   exact h (eq_bary t fun i j => (e i).trans (e j).symm)
 
 end SSet

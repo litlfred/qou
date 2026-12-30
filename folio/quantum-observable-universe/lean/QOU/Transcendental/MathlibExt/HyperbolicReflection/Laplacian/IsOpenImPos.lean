@@ -20,7 +20,7 @@ open UpperHalfPlane
 `-y² (∂²/∂x² + ∂²/∂y²)`. -/
 def IsEigen (l : ℝ) (f : ℍ → ℝ) : Prop :=
   ContDiffOn ℝ 2 (fun z : ℂ => f (ofComplex z)) {z | 0 < z.im} ∧
-    ∀ z : ℍ, -(z.im ^ 2) * InnerProductSpace.laplacian (fun w : ℂ => f (ofComplex w)) (z : ℂ) =
+    ∀ z : ℍ, -(z.im ^ 2) * Laplacian.laplacian (fun w : ℂ => f (ofComplex w)) (z : ℂ) =
       l * f z
 
 /-- The upper half-plane is open. -/

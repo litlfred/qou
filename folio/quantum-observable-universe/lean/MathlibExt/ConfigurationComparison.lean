@@ -213,13 +213,13 @@ theorem value_coeffMap {n : ℕ} {ψ₀ : List V → M₀} {ψ : (Fin (n + 1) �
       τ (OrderedClique.coinv k₀ _ (OrderedClique.exists_cycValue hT hG h₀ h₁ h₂).choose y) := by
   obtain ⟨a, rfl⟩ := (ModuleCat.epi_iff_surjective (H0π _)).1 inferInstance y
   obtain ⟨w, hw, hwa⟩ := h₁ a.1 a.2.1 a.2.2
-  have ha : (OrderedClique.toCyc k₀ hT hG n).hom.hom ⟨w, hw⟩ = a := Subtype.ext hwa
+  have ha : (OrderedClique.toCyc k₀ hT hG n).hom ⟨w, hw⟩ = a := Subtype.ext hwa
   have hφ := (OrderedClique.exists_cycValue hT hG h₀ h₁ h₂).choose_spec
   rw [coeffMap_H0π, OrderedClique.coinv_π, ← ha]
-  refine Eq.trans ?_ (congrArg τ (congrArg (fun F => F.hom.hom ⟨w, hw⟩) hφ)).symm
+  refine Eq.trans ?_ (congrArg τ (congrArg (fun F => F.hom ⟨w, hw⟩) hφ)).symm
   change _ = τ (OrderedClique.value k₀ ψ₀ w)
-  let F : X.chains k (n + 1) →ₗ[k] M := value k hX h ∘ₗ (H0π (X.Z k n)).hom ∘ₗ (X.toZ k n).hom.hom
-  have hF : value k hX h ((H0π (X.Z k n)).hom (P.Z k₀ k hG n ((OrderedClique.toCyc k₀ hT hG n).hom.hom ⟨w, hw⟩))) =
+  let F : X.chains k (n + 1) →ₗ[k] M := value k hX h ∘ₗ (H0π (X.Z k n)).hom ∘ₗ (X.toZ k n).hom.toLinearMap
+  have hF : value k hX h ((H0π (X.Z k n)).hom (P.Z k₀ k hG n ((OrderedClique.toCyc k₀ hT hG n).hom ⟨w, hw⟩))) =
       F (P.C k₀ k hG (n + 1) ⟨w, hw⟩) :=
     congrArg (fun z => value k hX h ((H0π (X.Z k n)).hom z)) (Subtype.ext (bd_toChains P.pt w).symm)
   refine hF.trans ?_

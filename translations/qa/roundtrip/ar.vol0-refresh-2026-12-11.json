@@ -4,7 +4,7 @@
  "note": "Refresh 2026-12-11: full translation of MEQOU Vol 0 (introduction, authors-note, appendix-formalisation-notes, notation, appendix-classical-results). Agent translation; back-translated blind by separate agents that saw only the target text; adjudicated against the English by agents that never saw the target. Round 1 = seeded sample; round 2 = re-check of fixed strings + fresh seeded sample; round 3 = the 14 table cells re-extracted after the splitTableCells fix.",
  "payloads": [
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-math-highlights.md",
+   "block": "folio/meqou-foundations/introduction/intro-math-highlights.md",
    "line": 26,
    "segment": "introduction#214",
    "round": 1,
@@ -30,7 +30,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/li11-depth-reduction.md",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.md",
    "line": 14,
    "segment": "appendix-formalisation-notes#91",
    "round": 1,
@@ -54,7 +54,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1179,
    "segment": "notation#2629",
    "round": 1,
@@ -78,7 +78,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 69,
    "segment": "introduction#430",
    "round": 1,
@@ -102,7 +102,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 509,
    "segment": "notation#2183",
    "round": 1,
@@ -126,7 +126,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 318,
    "segment": "notation#2505",
    "round": 1,
@@ -150,7 +150,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-26-parameters.md",
    "line": 35,
    "segment": "introduction#744",
    "round": 1,
@@ -174,7 +174,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/intro-glossary-std-groups.md",
+   "block": "folio/meqou-annexes/notation/intro-glossary-std-groups.md",
    "line": 1,
    "segment": "notation#1881",
    "round": 1,
@@ -200,7 +200,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-26-parameters.md",
    "line": 38,
    "segment": "introduction#320",
    "round": 1,
@@ -224,7 +224,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/glossary-reeb-gauge-group.ts",
+   "block": "folio/meqou-annexes/notation/glossary-reeb-gauge-group.ts",
    "line": 5,
    "segment": "notation#3584",
    "round": 1,
@@ -250,7 +250,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1090,
    "segment": "notation#1880",
    "round": 1,
@@ -274,7 +274,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 35,
    "segment": "introduction#558",
    "round": 1,
@@ -298,7 +298,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 393,
    "segment": "notation#1808",
    "round": 1,
@@ -322,7 +322,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1176,
    "segment": "notation#2609",
    "round": 1,
@@ -346,7 +346,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.ts",
+   "block": "folio/meqou-foundations/introduction/intro-worked-miniature.ts",
    "line": 9,
    "segment": "introduction#949",
    "round": 1,
@@ -372,7 +372,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1010,
    "segment": "notation#2285",
    "round": 1,
@@ -398,7 +398,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md",
+   "block": "folio/meqou-foundations/introduction/intro-gg-hadron-highlights.md",
    "line": 14,
    "segment": "introduction#939",
    "round": 1,
@@ -422,7 +422,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 761,
    "segment": "notation#2927",
    "round": 1,
@@ -446,7 +446,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 46,
    "segment": "introduction#273",
    "round": 1,
@@ -472,7 +472,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/intro-glossary-std-categories.md",
+   "block": "folio/meqou-annexes/notation/intro-glossary-std-categories.md",
    "line": 1,
    "segment": "notation#2061",
    "round": 1,
@@ -496,7 +496,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 566,
    "segment": "notation#2370",
    "round": 1,
@@ -522,7 +522,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 918,
    "segment": "notation#3420",
    "round": 1,
@@ -546,7 +546,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1061,
    "segment": "notation#2817",
    "round": 1,
@@ -572,7 +572,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 437,
    "segment": "notation#1950",
    "round": 1,
@@ -598,7 +598,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 52,
    "segment": "introduction#107",
    "round": 1,
@@ -622,7 +622,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-26-parameters.md",
    "line": 22,
    "segment": "introduction#580",
    "round": 1,
@@ -646,7 +646,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-eightfold-status.md",
+   "block": "folio/meqou-foundations/introduction/intro-eightfold-status.md",
    "line": 10,
    "segment": "introduction#178",
    "round": 1,
@@ -672,7 +672,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/glossary-partition.md",
+   "block": "folio/meqou-annexes/notation/glossary-partition.md",
    "line": 1,
    "segment": "notation#78",
    "round": 1,
@@ -696,7 +696,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 451,
    "segment": "notation#1989",
    "round": 1,
@@ -722,7 +722,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/chapter-overview.md",
+   "block": "folio/meqou-foundations/introduction/chapter-overview.md",
    "line": 37,
    "segment": "introduction#240",
    "round": 1,
@@ -748,7 +748,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 713,
    "segment": "notation#2780",
    "round": 1,
@@ -774,7 +774,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-register-table3-data.md",
+   "block": "folio/meqou-annexes/notation/notation-register-table3-data.md",
    "line": 22,
    "segment": "notation#2959",
    "round": 1,
@@ -798,7 +798,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-26-parameters.md",
    "line": 37,
    "segment": "introduction#370",
    "round": 1,
@@ -822,7 +822,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 360,
    "segment": "notation#1583",
    "round": 1,
@@ -848,7 +848,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 192,
    "segment": "notation#2966",
    "round": 1,
@@ -874,7 +874,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 175,
    "segment": "notation#2837",
    "round": 1,
@@ -898,7 +898,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-26-parameters.md",
    "line": 33,
    "segment": "introduction#325",
    "round": 1,
@@ -922,7 +922,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md",
+   "block": "folio/meqou-foundations/introduction/intro-physics-notation-translation.md",
    "line": 5,
    "segment": "introduction#764",
    "round": 1,
@@ -946,7 +946,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-collisions.md",
+   "block": "folio/meqou-annexes/notation/notation-collisions.md",
    "line": 208,
    "segment": "notation#2208",
    "round": 1,
@@ -970,7 +970,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/commring-constructivist-trust-boundary.md",
    "line": 22,
    "segment": "appendix-formalisation-notes#217",
    "round": 1,
@@ -996,7 +996,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/glossary-chebyshev-polynomial.md",
+   "block": "folio/meqou-annexes/notation/glossary-chebyshev-polynomial.md",
    "line": 1,
    "segment": "notation#19",
    "round": 1,
@@ -1020,7 +1020,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/mathlib-upstreaming-laurent-pl-links.md",
    "line": 5,
    "segment": "appendix-formalisation-notes#66",
    "round": 1,
@@ -1044,7 +1044,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-proof.md",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/bloch-group-quotient-construction-proof.md",
    "line": 9,
    "segment": "appendix-formalisation-notes#268",
    "round": 1,
@@ -1070,7 +1070,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 68,
    "segment": "introduction#797",
    "round": 1,
@@ -1096,7 +1096,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-collisions.md",
+   "block": "folio/meqou-annexes/notation/notation-collisions.md",
    "line": 47,
    "segment": "notation#134",
    "round": 1,
@@ -1120,7 +1120,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 780,
    "segment": "notation#3018",
    "round": 1,
@@ -1144,7 +1144,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 699,
    "segment": "notation#2741",
    "round": 1,
@@ -1168,7 +1168,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 854,
    "segment": "notation#3267",
    "round": 1,
@@ -1192,7 +1192,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
+   "block": "folio/meqou-foundations/introduction/accuracy-dashboard.md",
    "line": 16,
    "segment": "introduction#114",
    "round": 1,
@@ -1218,7 +1218,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 33,
    "segment": "introduction#691",
    "round": 1,
@@ -1244,7 +1244,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-register-table3-data.md",
+   "block": "folio/meqou-annexes/notation/notation-register-table3-data.md",
    "line": 15,
    "segment": "notation#1678",
    "round": 1,
@@ -1270,7 +1270,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-collisions.md",
+   "block": "folio/meqou-annexes/notation/notation-collisions.md",
    "line": 152,
    "segment": "notation#1853",
    "round": 1,
@@ -1294,7 +1294,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-register-table1-data.ts",
+   "block": "folio/meqou-annexes/notation/notation-register-table1-data.ts",
    "line": 4,
    "segment": "notation#3539",
    "round": 1,
@@ -1318,7 +1318,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 691,
    "segment": "notation#2723",
    "round": 1,
@@ -1342,7 +1342,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 220,
    "segment": "notation#3129",
    "round": 1,
@@ -1368,7 +1368,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1327,
    "segment": "notation#1992",
    "round": 1,
@@ -1392,7 +1392,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 431,
    "segment": "notation#1938",
    "round": 1,
@@ -1416,7 +1416,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1052,
    "segment": "notation#1873",
    "round": 1,
@@ -1442,7 +1442,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1035,
    "segment": "notation#3076",
    "round": 1,
@@ -1466,7 +1466,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
+   "block": "folio/meqou-foundations/introduction/accuracy-dashboard.md",
    "line": 86,
    "segment": "introduction#186",
    "round": 1,
@@ -1490,7 +1490,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-hecke-temperley-lieb.md",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/lean-lib-hecke-temperley-lieb.md",
    "line": 4,
    "segment": "appendix-formalisation-notes#50",
    "round": 1,
@@ -1514,7 +1514,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 45,
    "segment": "introduction#839",
    "round": 1,
@@ -1538,7 +1538,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 380,
    "segment": "notation#1714",
    "round": 1,
@@ -1562,7 +1562,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/glossary-q-bit-skein.md",
+   "block": "folio/meqou-annexes/notation/glossary-q-bit-skein.md",
    "line": 23,
    "segment": "notation#2320",
    "round": 1,
@@ -1586,7 +1586,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 20,
    "segment": "introduction#576",
    "round": 1,
@@ -1612,7 +1612,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1371,
    "segment": "notation#2824",
    "round": 1,
@@ -1638,7 +1638,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 373,
    "segment": "notation#1681",
    "round": 1,
@@ -1664,7 +1664,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-26-parameters.md",
    "line": 43,
    "segment": "introduction#841",
    "round": 1,
@@ -1688,7 +1688,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 765,
    "segment": "notation#2938",
    "round": 1,
@@ -1712,7 +1712,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
+   "block": "folio/meqou-foundations/introduction/accuracy-dashboard.md",
    "line": 69,
    "segment": "introduction#11",
    "round": 1,
@@ -1736,7 +1736,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 57,
    "segment": "introduction#490",
    "round": 1,
@@ -1762,7 +1762,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-compact-quantum-metrics.md",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/lean-lib-compact-quantum-metrics.md",
    "line": 5,
    "segment": "appendix-formalisation-notes#52",
    "round": 1,
@@ -1786,7 +1786,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 685,
    "segment": "notation#2712",
    "round": 1,
@@ -1810,7 +1810,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 640,
    "segment": "notation#2526",
    "round": 1,
@@ -1834,7 +1834,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1155,
    "segment": "notation#2436",
    "round": 1,
@@ -1858,7 +1858,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-26-parameters.md",
    "line": 47,
    "segment": "introduction#649",
    "round": 1,
@@ -1882,7 +1882,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/chapter-overview.md",
+   "block": "folio/meqou-foundations/introduction/chapter-overview.md",
    "line": 51,
    "segment": "introduction#248",
    "round": 1,
@@ -1906,7 +1906,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/glossary-representation.md",
+   "block": "folio/meqou-annexes/notation/glossary-representation.md",
    "line": 1,
    "segment": "notation#89",
    "round": 1,
@@ -1930,7 +1930,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1163,
    "segment": "notation#2516",
    "round": 1,
@@ -1954,7 +1954,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 872,
    "segment": "notation#3310",
    "round": 1,
@@ -1978,7 +1978,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
+   "block": "folio/meqou-foundations/introduction/accuracy-dashboard.md",
    "line": 7,
    "segment": "introduction#135",
    "round": 1,
@@ -2002,7 +2002,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
+   "block": "folio/meqou-foundations/introduction/accuracy-dashboard.md",
    "line": 19,
    "segment": "introduction#132",
    "round": 1,
@@ -2026,7 +2026,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/glossary-categorical-transport.md",
+   "block": "folio/meqou-annexes/notation/glossary-categorical-transport.md",
    "line": 9,
    "segment": "notation#3749",
    "round": 1,
@@ -2050,7 +2050,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/q-beta-bar-even-kernel-typeclass.md",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/q-beta-bar-even-kernel-typeclass.md",
    "line": 3,
    "segment": "appendix-formalisation-notes#252",
    "round": 1,
@@ -2076,7 +2076,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 66,
    "segment": "introduction#421",
    "round": 1,
@@ -2102,7 +2102,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
+   "block": "folio/meqou-foundations/introduction/accuracy-dashboard.md",
    "line": 76,
    "segment": "introduction#146",
    "round": 1,
@@ -2126,7 +2126,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-register-table3-data.md",
+   "block": "folio/meqou-annexes/notation/notation-register-table3-data.md",
    "line": 6,
    "segment": "notation#1733",
    "round": 1,
@@ -2150,7 +2150,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/glossary-q-bit-skein.md",
+   "block": "folio/meqou-annexes/notation/glossary-q-bit-skein.md",
    "line": 41,
    "segment": "notation#3282",
    "round": 1,
@@ -2174,7 +2174,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 18,
    "segment": "introduction#910",
    "round": 1,
@@ -2200,7 +2200,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 950,
    "segment": "notation#3668",
    "round": 1,
@@ -2224,7 +2224,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 838,
    "segment": "notation#3238",
    "round": 1,
@@ -2250,7 +2250,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/glossary-prime-number.md",
+   "block": "folio/meqou-annexes/notation/glossary-prime-number.md",
    "line": 1,
    "segment": "notation#85",
    "round": 1,
@@ -2274,7 +2274,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 72,
    "segment": "introduction#625",
    "round": 1,
@@ -2300,7 +2300,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 104,
    "segment": "notation#2271",
    "round": 1,
@@ -2326,7 +2326,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/glossary-q-bit-skein.ts",
+   "block": "folio/meqou-annexes/notation/glossary-q-bit-skein.ts",
    "line": 5,
    "segment": "notation#3547",
    "round": 1,
@@ -2350,7 +2350,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-26-parameters.md",
    "line": 33,
    "segment": "introduction#373",
    "round": 1,
@@ -2374,7 +2374,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 320,
    "segment": "notation#2668",
    "round": 1,
@@ -2398,7 +2398,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 407,
    "segment": "notation#1838",
    "round": 1,
@@ -2422,7 +2422,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1026,
    "segment": "notation#2846",
    "round": 1,
@@ -2446,7 +2446,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-register-table6-data.md",
+   "block": "folio/meqou-annexes/notation/notation-register-table6-data.md",
    "line": 3,
    "segment": "notation#1621",
    "round": 1,
@@ -2470,7 +2470,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/q-step-identities.md",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/q-step-identities.md",
    "line": 3,
    "segment": "appendix-formalisation-notes#63",
    "round": 1,
@@ -2494,7 +2494,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/chapter-overview.md",
+   "block": "folio/meqou-foundations/introduction/chapter-overview.md",
    "line": 1,
    "segment": "introduction#913",
    "round": 1,
@@ -2518,7 +2518,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 818,
    "segment": "notation#3187",
    "round": 1,
@@ -2542,7 +2542,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 61,
    "segment": "introduction#612",
    "round": 1,
@@ -2566,7 +2566,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1277,
    "segment": "notation#3639",
    "round": 1,
@@ -2590,7 +2590,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-braid-knot-octonion.ts",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/lean-lib-braid-knot-octonion.ts",
    "line": 5,
    "segment": "appendix-formalisation-notes#305",
    "round": 1,
@@ -2614,7 +2614,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 775,
    "segment": "notation#2990",
    "round": 1,
@@ -2640,7 +2640,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 48,
    "segment": "notation#1928",
    "round": 1,
@@ -2664,7 +2664,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 750,
    "segment": "notation#2906",
    "round": 1,
@@ -2688,7 +2688,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-collisions.md",
+   "block": "folio/meqou-annexes/notation/notation-collisions.md",
    "line": 172,
    "segment": "notation#3309",
    "round": 1,
@@ -2712,7 +2712,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/glossary-linear-map.md",
+   "block": "folio/meqou-annexes/notation/glossary-linear-map.md",
    "line": 1,
    "segment": "notation#63",
    "round": 1,
@@ -2736,7 +2736,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
+   "block": "folio/meqou-foundations/introduction/accuracy-dashboard.md",
    "line": 67,
    "segment": "introduction#7",
    "round": 1,
@@ -2760,7 +2760,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-eightfold-status.md",
+   "block": "folio/meqou-foundations/introduction/intro-eightfold-status.md",
    "line": 12,
    "segment": "introduction#877",
    "round": 1,
@@ -2784,7 +2784,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1181,
    "segment": "notation#2631",
    "round": 1,
@@ -2810,7 +2810,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-collisions.md",
+   "block": "folio/meqou-annexes/notation/notation-collisions.md",
    "line": 14,
    "segment": "notation#1719",
    "round": 1,
@@ -2834,7 +2834,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 441,
    "segment": "notation#1956",
    "round": 1,
@@ -2858,7 +2858,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 55,
    "segment": "introduction#664",
    "round": 1,
@@ -2884,7 +2884,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1095,
    "segment": "notation#1930",
    "round": 1,
@@ -2908,7 +2908,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 374,
    "segment": "notation#1682",
    "round": 1,
@@ -2934,7 +2934,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1128,
    "segment": "notation#2155",
    "round": 1,
@@ -2958,7 +2958,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1326,
    "segment": "notation#1990",
    "round": 1,
@@ -2982,7 +2982,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 939,
    "segment": "notation#3647",
    "round": 1,
@@ -3006,7 +3006,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 494,
    "segment": "notation#2138",
    "round": 1,
@@ -3030,7 +3030,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 47,
    "segment": "introduction#982",
    "round": 1,
@@ -3054,7 +3054,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-collisions.md",
+   "block": "folio/meqou-annexes/notation/notation-collisions.md",
    "line": 99,
    "segment": "notation#1599",
    "round": 1,
@@ -3078,7 +3078,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
+   "block": "folio/meqou-foundations/introduction/accuracy-dashboard.md",
    "line": 67,
    "segment": "introduction#99",
    "round": 1,
@@ -3104,7 +3104,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-collisions.md",
+   "block": "folio/meqou-annexes/notation/notation-collisions.md",
    "line": 52,
    "segment": "notation#2666",
    "round": 1,
@@ -3130,7 +3130,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-twisted-frobenius-hopf.ts",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/lean-lib-twisted-frobenius-hopf.ts",
    "line": 5,
    "segment": "appendix-formalisation-notes#301",
    "round": 1,
@@ -3154,7 +3154,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 72,
    "segment": "introduction#101",
    "round": 1,
@@ -3178,7 +3178,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-register-table1-data.md",
+   "block": "folio/meqou-annexes/notation/notation-register-table1-data.md",
    "line": 3,
    "segment": "notation#2268",
    "round": 1,
@@ -3202,7 +3202,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
+   "block": "folio/meqou-foundations/introduction/accuracy-dashboard.md",
    "line": 32,
    "segment": "introduction#131",
    "round": 1,
@@ -3226,7 +3226,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1073,
    "segment": "notation#1579",
    "round": 1,
@@ -3250,7 +3250,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/glossary-q-bit.md",
+   "block": "folio/meqou-annexes/notation/glossary-q-bit.md",
    "line": 1,
    "segment": "notation#1802",
    "round": 1,
@@ -3274,7 +3274,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 794,
    "segment": "notation#3094",
    "round": 1,
@@ -3298,7 +3298,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
+   "block": "folio/meqou-foundations/introduction/accuracy-dashboard.md",
    "line": 1,
    "segment": "introduction#907",
    "round": 1,
@@ -3322,7 +3322,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-collisions.md",
+   "block": "folio/meqou-annexes/notation/notation-collisions.md",
    "line": 74,
    "segment": "notation#3635",
    "round": 1,
@@ -3348,7 +3348,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md",
+   "block": "folio/meqou-foundations/introduction/intro-gg-hadron-highlights.md",
    "line": 21,
    "segment": "introduction#454",
    "round": 1,
@@ -3372,7 +3372,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 654,
    "segment": "notation#2581",
    "round": 1,
@@ -3396,7 +3396,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 947,
    "segment": "notation#3665",
    "round": 1,
@@ -3420,7 +3420,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 302,
    "segment": "notation#2067",
    "round": 1,
@@ -3446,7 +3446,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 120,
    "segment": "notation#2442",
    "round": 1,
@@ -3472,7 +3472,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
+   "block": "folio/meqou-foundations/introduction/accuracy-dashboard.md",
    "line": 92,
    "segment": "introduction#541",
    "round": 1,
@@ -3498,7 +3498,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 64,
    "segment": "introduction#970",
    "round": 1,
@@ -3522,7 +3522,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md",
+   "block": "folio/meqou-foundations/introduction/intro-gg-hadron-highlights.md",
    "line": 8,
    "segment": "introduction#792",
    "round": 1,
@@ -3546,7 +3546,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1031,
    "segment": "notation#2914",
    "round": 1,
@@ -3570,7 +3570,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/lean-community-libraries-dag.md",
    "line": 31,
    "segment": "appendix-formalisation-notes#150",
    "round": 1,
@@ -3596,7 +3596,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/glossary-monoidal-intro.md",
+   "block": "folio/meqou-annexes/notation/glossary-monoidal-intro.md",
    "line": 3,
    "segment": "notation#2318",
    "round": 1,
@@ -3622,7 +3622,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 1,
    "segment": "introduction#754",
    "round": 1,
@@ -3646,7 +3646,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
+   "block": "folio/meqou-foundations/introduction/accuracy-dashboard.md",
    "line": 71,
    "segment": "introduction#103",
    "round": 1,
@@ -3672,7 +3672,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 336,
    "segment": "notation#3276",
    "round": 1,
@@ -3698,7 +3698,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1386,
    "segment": "notation#3136",
    "round": 1,
@@ -3724,7 +3724,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 39,
    "segment": "notation#1857",
    "round": 1,
@@ -3748,7 +3748,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 237,
    "segment": "notation#3236",
    "round": 1,
@@ -3772,7 +3772,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/glossary-symmetric-group.md",
+   "block": "folio/meqou-annexes/notation/glossary-symmetric-group.md",
    "line": 1,
    "segment": "notation#104",
    "round": 1,
@@ -3796,7 +3796,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1039,
    "segment": "notation#3291",
    "round": 1,
@@ -3820,7 +3820,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-sources.md",
+   "block": "folio/meqou-annexes/notation/notation-sources.md",
    "line": 62,
    "segment": "notation#3203",
    "round": 1,
@@ -3844,7 +3844,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 67,
    "segment": "introduction#908",
    "round": 1,
@@ -3870,7 +3870,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-26-parameters.md",
    "line": 48,
    "segment": "introduction#350",
    "round": 1,
@@ -3894,7 +3894,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/chapter-overview.md",
+   "block": "folio/meqou-foundations/introduction/chapter-overview.md",
    "line": 46,
    "segment": "introduction#238",
    "round": 1,
@@ -3918,7 +3918,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 493,
    "segment": "notation#2137",
    "round": 1,
@@ -3942,7 +3942,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1122,
    "segment": "notation#2140",
    "round": 1,
@@ -3966,7 +3966,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 370,
    "segment": "notation#1655",
    "round": 1,
@@ -3992,7 +3992,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1083,
    "segment": "notation#1848",
    "round": 1,
@@ -4018,7 +4018,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-register-table3-data.md",
+   "block": "folio/meqou-annexes/notation/notation-register-table3-data.md",
    "line": 6,
    "segment": "notation#2673",
    "round": 1,
@@ -4042,7 +4042,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 561,
    "segment": "notation#2355",
    "round": 1,
@@ -4066,7 +4066,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 866,
    "segment": "notation#3299",
    "round": 1,
@@ -4092,7 +4092,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-collisions.md",
+   "block": "folio/meqou-annexes/notation/notation-collisions.md",
    "line": 383,
    "segment": "notation#746",
    "round": 1,
@@ -4118,7 +4118,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/glossary-q-bit-skein.md",
+   "block": "folio/meqou-annexes/notation/glossary-q-bit-skein.md",
    "line": 31,
    "segment": "notation#2865",
    "round": 1,
@@ -4142,7 +4142,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/glossary-q-bit-skein.md",
+   "block": "folio/meqou-annexes/notation/glossary-q-bit-skein.md",
    "line": 11,
    "segment": "notation#3072",
    "round": 1,
@@ -4166,7 +4166,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-collisions.md",
+   "block": "folio/meqou-annexes/notation/notation-collisions.md",
    "line": 30,
    "segment": "notation#1676",
    "round": 1,
@@ -4192,7 +4192,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 245,
    "segment": "notation#3292",
    "round": 1,
@@ -4216,7 +4216,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/mass-side-kernel-formalize-first-gates.ts",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/mass-side-kernel-formalize-first-gates.ts",
    "line": 7,
    "segment": "appendix-formalisation-notes#314",
    "round": 1,
@@ -4242,7 +4242,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 651,
    "segment": "notation#2560",
    "round": 1,
@@ -4268,7 +4268,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-26-parameters.md",
    "line": 48,
    "segment": "introduction#611",
    "round": 1,
@@ -4294,7 +4294,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-register-table6-data.md",
+   "block": "folio/meqou-annexes/notation/notation-register-table6-data.md",
    "line": 4,
    "segment": "notation#1728",
    "round": 1,
@@ -4318,7 +4318,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 49,
    "segment": "introduction#495",
    "round": 1,
@@ -4344,7 +4344,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1310,
    "segment": "notation#1771",
    "round": 1,
@@ -4368,7 +4368,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/volume-index-iv.md",
+   "block": "folio/meqou-annexes/notation/volume-index-iv.md",
    "line": 85,
    "segment": "notation#3011",
    "round": 1,
@@ -4392,7 +4392,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 111,
    "segment": "notation#2322",
    "round": 1,
@@ -4416,7 +4416,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 602,
    "segment": "notation#2419",
    "round": 1,
@@ -4440,7 +4440,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 553,
    "segment": "notation#2328",
    "round": 1,
@@ -4464,7 +4464,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 57,
    "segment": "introduction#511",
    "round": 1,
@@ -4490,7 +4490,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-collisions.md",
+   "block": "folio/meqou-annexes/notation/notation-collisions.md",
    "line": 176,
    "segment": "notation#3069",
    "round": 1,
@@ -4514,7 +4514,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-collisions.md",
+   "block": "folio/meqou-annexes/notation/notation-collisions.md",
    "line": 364,
    "segment": "notation#3067",
    "round": 1,
@@ -4538,7 +4538,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 727,
    "segment": "notation#2828",
    "round": 1,
@@ -4562,7 +4562,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 332,
    "segment": "notation#3081",
    "round": 1,
@@ -4586,7 +4586,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
+   "block": "folio/meqou-foundations/introduction/accuracy-dashboard.md",
    "line": 41,
    "segment": "introduction#337",
    "round": 1,
@@ -4610,7 +4610,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 68,
    "segment": "introduction#200",
    "round": 1,
@@ -4634,7 +4634,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 456,
    "segment": "notation#2018",
    "round": 1,
@@ -4660,7 +4660,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-proof.md",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/upstream-mathlib-additions-proof.md",
    "line": 3,
    "segment": "appendix-formalisation-notes#5",
    "round": 1,
@@ -4684,7 +4684,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 985,
    "segment": "notation#3757",
    "round": 1,
@@ -4710,7 +4710,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 15,
    "segment": "introduction#659",
    "round": 1,
@@ -4736,7 +4736,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 559,
    "segment": "notation#2347",
    "round": 1,
@@ -4762,7 +4762,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-register-table1-data.md",
+   "block": "folio/meqou-annexes/notation/notation-register-table1-data.md",
    "line": 3,
    "segment": "notation#1608",
    "round": 1,
@@ -4788,7 +4788,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md",
    "line": 5,
    "segment": "appendix-formalisation-notes#72",
    "round": 1,
@@ -4812,7 +4812,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 687,
    "segment": "notation#2718",
    "round": 1,
@@ -4836,7 +4836,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/volume-index-vi.ts",
+   "block": "folio/meqou-annexes/notation/volume-index-vi.ts",
    "line": 6,
    "segment": "notation#3595",
    "round": 1,
@@ -4860,7 +4860,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/intro-lean-mathlib-upstreaming.md",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/intro-lean-mathlib-upstreaming.md",
    "line": 1,
    "segment": "appendix-formalisation-notes#158",
    "round": 1,
@@ -4886,7 +4886,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 345,
    "segment": "notation#3418",
    "round": 1,
@@ -4910,7 +4910,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 474,
    "segment": "notation#2101",
    "round": 1,
@@ -4934,7 +4934,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-math-highlights.md",
+   "block": "folio/meqou-foundations/introduction/intro-math-highlights.md",
    "line": 26,
    "segment": "introduction#214",
    "round": 2,
@@ -4958,7 +4958,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/intro-glossary-std-groups.md",
+   "block": "folio/meqou-annexes/notation/intro-glossary-std-groups.md",
    "line": 1,
    "segment": "notation#1881",
    "round": 2,
@@ -4984,7 +4984,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/glossary-reeb-gauge-group.ts",
+   "block": "folio/meqou-annexes/notation/glossary-reeb-gauge-group.ts",
    "line": 5,
    "segment": "notation#3584",
    "round": 2,
@@ -5008,7 +5008,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.ts",
+   "block": "folio/meqou-foundations/introduction/intro-worked-miniature.ts",
    "line": 9,
    "segment": "introduction#949",
    "round": 2,
@@ -5032,7 +5032,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1010,
    "segment": "notation#2285",
    "round": 2,
@@ -5056,7 +5056,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 46,
    "segment": "introduction#273",
    "round": 2,
@@ -5082,7 +5082,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 566,
    "segment": "notation#2370",
    "round": 2,
@@ -5106,7 +5106,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1061,
    "segment": "notation#2817",
    "round": 2,
@@ -5130,7 +5130,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 437,
    "segment": "notation#1950",
    "round": 2,
@@ -5154,7 +5154,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-eightfold-status.md",
+   "block": "folio/meqou-foundations/introduction/intro-eightfold-status.md",
    "line": 10,
    "segment": "introduction#178",
    "round": 2,
@@ -5178,7 +5178,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 451,
    "segment": "notation#1989",
    "round": 2,
@@ -5202,7 +5202,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/chapter-overview.md",
+   "block": "folio/meqou-foundations/introduction/chapter-overview.md",
    "line": 37,
    "segment": "introduction#240",
    "round": 2,
@@ -5228,7 +5228,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 713,
    "segment": "notation#2780",
    "round": 2,
@@ -5254,7 +5254,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 360,
    "segment": "notation#1583",
    "round": 2,
@@ -5278,7 +5278,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 192,
    "segment": "notation#2966",
    "round": 2,
@@ -5302,7 +5302,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/commring-constructivist-trust-boundary.md",
    "line": 22,
    "segment": "appendix-formalisation-notes#217",
    "round": 2,
@@ -5328,7 +5328,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-proof.md",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/bloch-group-quotient-construction-proof.md",
    "line": 9,
    "segment": "appendix-formalisation-notes#268",
    "round": 2,
@@ -5352,7 +5352,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 68,
    "segment": "introduction#797",
    "round": 2,
@@ -5376,7 +5376,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
+   "block": "folio/meqou-foundations/introduction/accuracy-dashboard.md",
    "line": 16,
    "segment": "introduction#114",
    "round": 2,
@@ -5400,7 +5400,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 33,
    "segment": "introduction#691",
    "round": 2,
@@ -5424,7 +5424,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-register-table3-data.md",
+   "block": "folio/meqou-annexes/notation/notation-register-table3-data.md",
    "line": 15,
    "segment": "notation#1678",
    "round": 2,
@@ -5448,7 +5448,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 220,
    "segment": "notation#3129",
    "round": 2,
@@ -5472,7 +5472,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1052,
    "segment": "notation#1873",
    "round": 2,
@@ -5496,7 +5496,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 20,
    "segment": "introduction#576",
    "round": 2,
@@ -5520,7 +5520,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1371,
    "segment": "notation#2824",
    "round": 2,
@@ -5546,7 +5546,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 373,
    "segment": "notation#1681",
    "round": 2,
@@ -5570,7 +5570,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 57,
    "segment": "introduction#490",
    "round": 2,
@@ -5596,7 +5596,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/q-beta-bar-even-kernel-typeclass.md",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/q-beta-bar-even-kernel-typeclass.md",
    "line": 3,
    "segment": "appendix-formalisation-notes#252",
    "round": 2,
@@ -5622,7 +5622,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 66,
    "segment": "introduction#421",
    "round": 2,
@@ -5648,7 +5648,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 18,
    "segment": "introduction#910",
    "round": 2,
@@ -5674,7 +5674,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 838,
    "segment": "notation#3238",
    "round": 2,
@@ -5698,7 +5698,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 72,
    "segment": "introduction#625",
    "round": 2,
@@ -5724,7 +5724,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 104,
    "segment": "notation#2271",
    "round": 2,
@@ -5750,7 +5750,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 775,
    "segment": "notation#2990",
    "round": 2,
@@ -5774,7 +5774,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1181,
    "segment": "notation#2631",
    "round": 2,
@@ -5798,7 +5798,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 55,
    "segment": "introduction#664",
    "round": 2,
@@ -5824,7 +5824,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 374,
    "segment": "notation#1682",
    "round": 2,
@@ -5848,7 +5848,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
+   "block": "folio/meqou-foundations/introduction/accuracy-dashboard.md",
    "line": 67,
    "segment": "introduction#99",
    "round": 2,
@@ -5872,7 +5872,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-collisions.md",
+   "block": "folio/meqou-annexes/notation/notation-collisions.md",
    "line": 52,
    "segment": "notation#2666",
    "round": 2,
@@ -5898,7 +5898,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-collisions.md",
+   "block": "folio/meqou-annexes/notation/notation-collisions.md",
    "line": 74,
    "segment": "notation#3635",
    "round": 2,
@@ -5924,7 +5924,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 302,
    "segment": "notation#2067",
    "round": 2,
@@ -5948,7 +5948,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 120,
    "segment": "notation#2442",
    "round": 2,
@@ -5972,7 +5972,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
+   "block": "folio/meqou-foundations/introduction/accuracy-dashboard.md",
    "line": 92,
    "segment": "introduction#541",
    "round": 2,
@@ -5998,7 +5998,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/lean-community-libraries-dag.md",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/lean-community-libraries-dag.md",
    "line": 31,
    "segment": "appendix-formalisation-notes#150",
    "round": 2,
@@ -6022,7 +6022,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/glossary-monoidal-intro.md",
+   "block": "folio/meqou-annexes/notation/glossary-monoidal-intro.md",
    "line": 3,
    "segment": "notation#2318",
    "round": 2,
@@ -6048,7 +6048,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
+   "block": "folio/meqou-foundations/introduction/accuracy-dashboard.md",
    "line": 71,
    "segment": "introduction#103",
    "round": 2,
@@ -6072,7 +6072,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 336,
    "segment": "notation#3276",
    "round": 2,
@@ -6096,7 +6096,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1386,
    "segment": "notation#3136",
    "round": 2,
@@ -6120,7 +6120,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 67,
    "segment": "introduction#908",
    "round": 2,
@@ -6146,7 +6146,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 370,
    "segment": "notation#1655",
    "round": 2,
@@ -6170,7 +6170,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1083,
    "segment": "notation#1848",
    "round": 2,
@@ -6194,7 +6194,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 866,
    "segment": "notation#3299",
    "round": 2,
@@ -6218,7 +6218,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-collisions.md",
+   "block": "folio/meqou-annexes/notation/notation-collisions.md",
    "line": 383,
    "segment": "notation#746",
    "round": 2,
@@ -6244,7 +6244,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-collisions.md",
+   "block": "folio/meqou-annexes/notation/notation-collisions.md",
    "line": 30,
    "segment": "notation#1676",
    "round": 2,
@@ -6268,7 +6268,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/mass-side-kernel-formalize-first-gates.ts",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/mass-side-kernel-formalize-first-gates.ts",
    "line": 7,
    "segment": "appendix-formalisation-notes#314",
    "round": 2,
@@ -6294,7 +6294,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 651,
    "segment": "notation#2560",
    "round": 2,
@@ -6318,7 +6318,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-26-parameters.md",
    "line": 48,
    "segment": "introduction#611",
    "round": 2,
@@ -6342,7 +6342,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 49,
    "segment": "introduction#495",
    "round": 2,
@@ -6366,7 +6366,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 57,
    "segment": "introduction#511",
    "round": 2,
@@ -6390,7 +6390,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 456,
    "segment": "notation#2018",
    "round": 2,
@@ -6414,7 +6414,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 985,
    "segment": "notation#3757",
    "round": 2,
@@ -6438,7 +6438,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 15,
    "segment": "introduction#659",
    "round": 2,
@@ -6462,7 +6462,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 559,
    "segment": "notation#2347",
    "round": 2,
@@ -6486,7 +6486,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-register-table1-data.md",
+   "block": "folio/meqou-annexes/notation/notation-register-table1-data.md",
    "line": 3,
    "segment": "notation#1608",
    "round": 2,
@@ -6510,7 +6510,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/intro-lean-mathlib-upstreaming.md",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/intro-lean-mathlib-upstreaming.md",
    "line": 1,
    "segment": "appendix-formalisation-notes#158",
    "round": 2,
@@ -6534,7 +6534,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-math-highlights.md",
+   "block": "folio/meqou-foundations/introduction/intro-math-highlights.md",
    "line": 17,
    "segment": "introduction#725",
    "round": 2,
@@ -6558,7 +6558,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/glossary-compact-closed-category.md",
+   "block": "folio/meqou-annexes/notation/glossary-compact-closed-category.md",
    "line": 1,
    "segment": "notation#24",
    "round": 2,
@@ -6582,7 +6582,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 867,
    "segment": "notation#3300",
    "round": 2,
@@ -6606,7 +6606,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 48,
    "segment": "introduction#690",
    "round": 2,
@@ -6632,7 +6632,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/three-substantive-mathlib-fillers.md",
    "line": 61,
    "segment": "appendix-formalisation-notes#271",
    "round": 2,
@@ -6656,7 +6656,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1396,
    "segment": "notation#3417",
    "round": 2,
@@ -6682,7 +6682,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 105,
    "segment": "notation#2277",
    "round": 2,
@@ -6706,7 +6706,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-math-highlights.md",
+   "block": "folio/meqou-foundations/introduction/intro-math-highlights.md",
    "line": 10,
    "segment": "introduction#232",
    "round": 2,
@@ -6730,7 +6730,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-collisions.md",
+   "block": "folio/meqou-annexes/notation/notation-collisions.md",
    "line": 285,
    "segment": "notation#2807",
    "round": 2,
@@ -6756,7 +6756,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 44,
    "segment": "introduction#675",
    "round": 2,
@@ -6782,7 +6782,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 744,
    "segment": "notation#2892",
    "round": 2,
@@ -6806,7 +6806,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md",
+   "block": "folio/meqou-foundations/introduction/intro-physics-notation-translation.md",
    "line": 12,
    "segment": "introduction#492",
    "round": 2,
@@ -6830,7 +6830,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1134,
    "segment": "notation#2184",
    "round": 2,
@@ -6854,7 +6854,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 795,
    "segment": "notation#3095",
    "round": 2,
@@ -6878,7 +6878,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 689,
    "segment": "notation#2721",
    "round": 2,
@@ -6902,7 +6902,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-sources.md",
+   "block": "folio/meqou-annexes/notation/notation-sources.md",
    "line": 58,
    "segment": "notation#3729",
    "round": 2,
@@ -6926,7 +6926,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-math-highlights.md",
+   "block": "folio/meqou-foundations/introduction/intro-math-highlights.md",
    "line": 9,
    "segment": "introduction#449",
    "round": 2,
@@ -6950,7 +6950,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 894,
    "segment": "notation#3357",
    "round": 2,
@@ -6976,7 +6976,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 64,
    "segment": "introduction#872",
    "round": 2,
@@ -7000,7 +7000,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 833,
    "segment": "notation#3232",
    "round": 2,
@@ -7026,7 +7026,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 15,
    "segment": "introduction#935",
    "round": 2,
@@ -7052,7 +7052,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1244,
    "segment": "notation#3174",
    "round": 2,
@@ -7078,7 +7078,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 971,
    "segment": "notation#3693",
    "round": 2,
@@ -7102,7 +7102,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-sources.md",
+   "block": "folio/meqou-annexes/notation/notation-sources.md",
    "line": 31,
    "segment": "notation#1900",
    "round": 2,
@@ -7126,7 +7126,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 700,
    "segment": "notation#2743",
    "round": 2,
@@ -7150,7 +7150,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1080,
    "segment": "notation#1831",
    "round": 2,
@@ -7174,7 +7174,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 549,
    "segment": "notation#2308",
    "round": 2,
@@ -7198,7 +7198,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1123,
    "segment": "notation#2143",
    "round": 2,
@@ -7222,7 +7222,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-26-parameters.md",
    "line": 33,
    "segment": "introduction#992",
    "round": 2,
@@ -7248,7 +7248,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 11,
    "segment": "introduction#666",
    "round": 2,
@@ -7274,7 +7274,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/glossary-monoidal-functor.md",
+   "block": "folio/meqou-annexes/notation/glossary-monoidal-functor.md",
    "line": 1,
    "segment": "notation#72",
    "round": 2,
@@ -7298,7 +7298,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-register-table10-data.md",
+   "block": "folio/meqou-annexes/notation/notation-register-table10-data.md",
    "line": 4,
    "segment": "notation#2671",
    "round": 2,
@@ -7322,7 +7322,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/formalisation-coverage.md",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/formalisation-coverage.md",
    "line": 3,
    "segment": "appendix-formalisation-notes#153",
    "round": 2,
@@ -7346,7 +7346,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 6,
    "segment": "introduction#782",
    "round": 2,
@@ -7370,7 +7370,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/glossary-knot.md",
+   "block": "folio/meqou-annexes/notation/glossary-knot.md",
    "line": 1,
    "segment": "notation#58",
    "round": 2,
@@ -7394,7 +7394,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 450,
    "segment": "notation#1984",
    "round": 2,
@@ -7418,7 +7418,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1015,
    "segment": "notation#2353",
    "round": 2,
@@ -7442,7 +7442,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-collisions.md",
+   "block": "folio/meqou-annexes/notation/notation-collisions.md",
    "line": 9,
    "segment": "notation#1638",
    "round": 2,
@@ -7466,7 +7466,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler.md",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler.md",
    "line": 9,
    "segment": "appendix-formalisation-notes#265",
    "round": 2,
@@ -7490,7 +7490,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 485,
    "segment": "notation#2119",
    "round": 2,
@@ -7514,7 +7514,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-proof.md",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/bloch-group-quotient-construction-proof.md",
    "line": 1,
    "segment": "appendix-formalisation-notes#201",
    "round": 2,
@@ -7538,7 +7538,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 625,
    "segment": "notation#2492",
    "round": 2,
@@ -7562,7 +7562,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1234,
    "segment": "notation#3075",
    "round": 2,
@@ -7588,7 +7588,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 922,
    "segment": "notation#3430",
    "round": 2,
@@ -7614,7 +7614,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-26-parameters.md",
    "line": 48,
    "segment": "introduction#826",
    "round": 2,
@@ -7640,7 +7640,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-26-parameters.md",
    "line": 36,
    "segment": "introduction#369",
    "round": 2,
@@ -7664,7 +7664,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1255,
    "segment": "notation#3274",
    "round": 2,
@@ -7690,7 +7690,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 477,
    "segment": "notation#2105",
    "round": 2,
@@ -7714,7 +7714,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/glossary-std-intro.md",
+   "block": "folio/meqou-annexes/notation/glossary-std-intro.md",
    "line": 1,
    "segment": "notation#3320",
    "round": 2,
@@ -7738,7 +7738,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-table2-data.md",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/upstream-mathlib-additions-table2-data.md",
    "line": 5,
    "segment": "appendix-formalisation-notes#89",
    "round": 2,
@@ -7762,7 +7762,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 711,
    "segment": "notation#2777",
    "round": 2,
@@ -7786,7 +7786,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md",
+   "block": "folio/meqou-foundations/introduction/intro-physics-notation-translation.md",
    "line": 20,
    "segment": "introduction#973",
    "round": 2,
@@ -7812,7 +7812,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 71,
    "segment": "introduction#529",
    "round": 2,
@@ -7838,7 +7838,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 301,
    "segment": "notation#1922",
    "round": 2,
@@ -7862,7 +7862,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 733,
    "segment": "notation#2850",
    "round": 2,
@@ -7886,7 +7886,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
+   "block": "folio/meqou-foundations/introduction/accuracy-dashboard.md",
    "line": 10,
    "segment": "introduction#121",
    "round": 2,
@@ -7910,7 +7910,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 63,
    "segment": "introduction#904",
    "round": 2,
@@ -7934,7 +7934,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 653,
    "segment": "notation#2568",
    "round": 2,
@@ -7958,7 +7958,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/commring-constructivist-trust-boundary.md",
    "line": 9,
    "segment": "appendix-formalisation-notes#232",
    "round": 2,
@@ -7984,7 +7984,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-collisions.md",
+   "block": "folio/meqou-annexes/notation/notation-collisions.md",
    "line": 224,
    "segment": "notation#2789",
    "round": 2,
@@ -8010,7 +8010,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 785,
    "segment": "notation#3049",
    "round": 2,
@@ -8036,7 +8036,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-observation-as-cut.md",
+   "block": "folio/meqou-foundations/introduction/intro-observation-as-cut.md",
    "line": 1,
    "segment": "introduction#417",
    "round": 2,
@@ -8062,7 +8062,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 339,
    "segment": "notation#3319",
    "round": 2,
@@ -8086,7 +8086,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1273,
    "segment": "notation#3613",
    "round": 2,
@@ -8110,7 +8110,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 976,
    "segment": "notation#3707",
    "round": 2,
@@ -8134,7 +8134,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/glossary-estimate-status.md",
+   "block": "folio/meqou-annexes/notation/glossary-estimate-status.md",
    "line": 9,
    "segment": "notation#32",
    "round": 2,
@@ -8158,7 +8158,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-collisions.md",
+   "block": "folio/meqou-annexes/notation/notation-collisions.md",
    "line": 115,
    "segment": "notation#2255",
    "round": 2,
@@ -8184,7 +8184,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 199,
    "segment": "notation#3009",
    "round": 2,
@@ -8208,7 +8208,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1142,
    "segment": "notation#2245",
    "round": 2,
@@ -8234,7 +8234,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 935,
    "segment": "notation#3628",
    "round": 2,
@@ -8258,7 +8258,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/glossary-categorical-q-torsion-leaf.md",
+   "block": "folio/meqou-annexes/notation/glossary-categorical-q-torsion-leaf.md",
    "line": 3,
    "segment": "notation#2571",
    "round": 2,
@@ -8282,7 +8282,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.md",
+   "block": "folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler-table2-data.md",
    "line": 6,
    "segment": "appendix-formalisation-notes#132",
    "round": 2,
@@ -8306,7 +8306,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 606,
    "segment": "notation#2432",
    "round": 2,
@@ -8330,7 +8330,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-substrate-parameter.md",
+   "block": "folio/meqou-foundations/introduction/intro-substrate-parameter.md",
    "line": 53,
    "segment": "introduction#1005",
    "round": 2,
@@ -8356,7 +8356,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-26-parameters.md",
    "line": 23,
    "segment": "introduction#477",
    "round": 2,
@@ -8380,7 +8380,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 891,
    "segment": "notation#3354",
    "round": 2,
@@ -8404,7 +8404,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md",
+   "block": "folio/meqou-foundations/introduction/intro-physics-notation-translation.md",
    "line": 29,
    "segment": "introduction#868",
    "round": 2,
@@ -8428,7 +8428,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 977,
    "segment": "notation#3710",
    "round": 2,
@@ -8454,7 +8454,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/glossary-s3-group.md",
+   "block": "folio/meqou-annexes/notation/glossary-s3-group.md",
    "line": 1,
    "segment": "notation#2578",
    "round": 2,
@@ -8478,7 +8478,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 1,
    "segment": "introduction#539",
    "round": 2,
@@ -8502,7 +8502,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 350,
    "segment": "notation#3644",
    "round": 2,
@@ -8526,7 +8526,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 306,
    "segment": "notation#2301",
    "round": 2,
@@ -8552,7 +8552,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 463,
    "segment": "notation#2048",
    "round": 2,
@@ -8576,7 +8576,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1400,
    "segment": "notation#3629",
    "round": 2,
@@ -8600,7 +8600,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 816,
    "segment": "notation#3168",
    "round": 2,
@@ -8624,7 +8624,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 516,
    "segment": "notation#2211",
    "round": 2,
@@ -8648,7 +8648,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md",
+   "block": "folio/meqou-foundations/introduction/intro-gg-hadron-highlights.md",
    "line": 6,
    "segment": "introduction#712",
    "round": 2,
@@ -8672,7 +8672,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1188,
    "segment": "notation#2647",
    "round": 2,
@@ -8698,7 +8698,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 703,
    "segment": "notation#2751",
    "round": 2,
@@ -8724,7 +8724,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 38,
    "segment": "introduction#679",
    "round": 2,
@@ -8748,7 +8748,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 778,
    "segment": "notation#3000",
    "round": 2,
@@ -8772,7 +8772,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-register-table3-data.md",
+   "block": "folio/meqou-annexes/notation/notation-register-table3-data.md",
    "line": 26,
    "segment": "notation#1778",
    "round": 2,
@@ -8798,7 +8798,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/volume-index-ii.ts",
+   "block": "folio/meqou-annexes/notation/volume-index-ii.ts",
    "line": 6,
    "segment": "notation#3591",
    "round": 2,
@@ -8822,7 +8822,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-collisions.md",
+   "block": "folio/meqou-annexes/notation/notation-collisions.md",
    "line": 105,
    "segment": "notation#2549",
    "round": 2,
@@ -8846,7 +8846,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-register-table4-data.md",
+   "block": "folio/meqou-annexes/notation/notation-register-table4-data.md",
    "line": 11,
    "segment": "notation#1586",
    "round": 2,
@@ -8872,7 +8872,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 1003,
    "segment": "notation#2111",
    "round": 2,
@@ -8896,7 +8896,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-math-highlights.md",
+   "block": "folio/meqou-foundations/introduction/intro-math-highlights.md",
    "line": 23,
    "segment": "introduction#981",
    "round": 2,
@@ -8920,7 +8920,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/notation-sources.md",
+   "block": "folio/meqou-annexes/notation/notation-sources.md",
    "line": 10,
    "segment": "notation#2950",
    "round": 2,
@@ -8946,7 +8946,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 147,
    "segment": "notation#2624",
    "round": 2,
@@ -8970,7 +8970,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro.md",
+   "block": "folio/meqou-foundations/introduction/intro.md",
    "line": 141,
    "segment": "introduction#732",
    "round": 2,
@@ -8996,7 +8996,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-26-parameters.md",
    "line": 36,
    "segment": "introduction#275",
    "round": 3,
@@ -9020,7 +9020,7 @@
    "fixedAfter": null
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-26-parameters.md",
    "line": 46,
    "segment": "introduction#283",
    "round": 3,
@@ -9046,7 +9046,7 @@
    "fixedAfter": null
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-26-parameters.md",
    "line": 48,
    "segment": "introduction#347",
    "round": 3,
@@ -9070,7 +9070,7 @@
    "fixedAfter": null
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-26-parameters.md",
    "line": 48,
    "segment": "introduction#350",
    "round": 3,
@@ -9094,7 +9094,7 @@
    "fixedAfter": null
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-26-parameters.md",
    "line": 42,
    "segment": "introduction#487",
    "round": 3,
@@ -9118,7 +9118,7 @@
    "fixedAfter": null
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md",
+   "block": "folio/meqou-foundations/introduction/intro-physics-notation-translation.md",
    "line": 11,
    "segment": "introduction#494",
    "round": 3,
@@ -9142,7 +9142,7 @@
    "fixedAfter": null
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md",
+   "block": "folio/meqou-foundations/introduction/intro-gg-hadron-highlights.md",
    "line": 10,
    "segment": "introduction#524",
    "round": 3,
@@ -9168,7 +9168,7 @@
    "fixedAfter": null
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 37,
    "segment": "introduction#587",
    "round": 3,
@@ -9192,7 +9192,7 @@
    "fixedAfter": null
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md",
+   "block": "folio/meqou-foundations/introduction/intro-gg-hadron-highlights.md",
    "line": 8,
    "segment": "introduction#707",
    "round": 3,
@@ -9218,7 +9218,7 @@
    "fixedAfter": null
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 37,
    "segment": "introduction#752",
    "round": 3,
@@ -9242,7 +9242,7 @@
    "fixedAfter": null
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+   "block": "folio/meqou-foundations/introduction/intro-sm-completeness-synopsis.md",
    "line": 37,
    "segment": "introduction#824",
    "round": 3,
@@ -9266,7 +9266,7 @@
    "fixedAfter": null
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-eightfold-status.md",
+   "block": "folio/meqou-foundations/introduction/intro-eightfold-status.md",
    "line": 9,
    "segment": "introduction#892",
    "round": 3,
@@ -9292,7 +9292,7 @@
    "fixedAfter": null
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-eightfold-status.md",
+   "block": "folio/meqou-foundations/introduction/intro-eightfold-status.md",
    "line": 9,
    "segment": "introduction#920",
    "round": 3,
@@ -9318,7 +9318,7 @@
    "fixedAfter": null
   },
   {
-   "block": "folio/quantum-observable-universe/notation/definition-index.md",
+   "block": "folio/meqou-annexes/notation/definition-index.md",
    "line": 18,
    "segment": "notation#1762",
    "round": 3,

@@ -60,7 +60,7 @@ than six at level 7, or none at all if the all-levels family is available instea
 fit; nothing wired; L2 unchanged.
 
 -- Ref: [leitner2026] docs/coordination/s5-so3-keystone.md
--- Ref: [habiro2004] https://doi.org/10.1007/s00222-007-0071-0
+-- Ref: [habiro2008] https://doi.org/10.1007/s00222-007-0071-0
 
 Archimedean step: T3 `electron_block_pinned_level6`. The remaining 2 statement(s) of this file are one per module in the `KeystoneN5LevelSixSuffices/` chain; import `QOU.Transcendental.BraidsAndKnots.KeystoneN5LevelSixSuffices.ElectronBlockPinnedAllRoots` for all of them.
 

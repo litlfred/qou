@@ -1,0 +1,197 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-30T13:01:05.276185+00:00",
+  "commitSha": "7d1ed669568aeca3de0ca59d7af2b1707459126a",
+  "assertions": [
+    {
+      "name": "cl_a4star_5_generator_relations_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact Q arithmetic: 25/25 Cl(A4*) anticommutation pairs verified"
+    },
+    {
+      "name": "exact_rhombus_pentagon_and_l8_sign_flip_traces",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "rhombus=-15/32, pentagon=-19/128, double_rhombus=+225/2048, w8_max=+75/256"
+    },
+    {
+      "name": "exhaustive_a4star_le7_100pct_positive_loop_weights",
+      "computed": "12560",
+      "expected": "12560",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 12560/12560 walks (L=4..7) have tr<0 (w>0); neg=0, zero=0"
+    },
+    {
+      "name": "exhaustive_a4star_l8_first_negative_sector_quantified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "L=8: 74400 w>0 (-547875/64) vs 26640 w<0 (+172275/128), max_tr=+75/256"
+    },
+    {
+      "name": "a4star_corner_row_sum_exceeds_physical_gap_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "delta_f(q_p)=5.16505201231068269 < row_sum=6.61176740295155743"
+    },
+    {
+      "name": "a4star_short_loop_positive_dominance_over_l8_negative_sector",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "W_pos(L<=7)/W_neg(L=8)=63.5354994274, W_pos(L<=8)/W_neg(L=8)=69.8959696059"
+    },
+    {
+      "name": "dynamical_neg_h2_ordering_and_form_b_sublinear_curvature",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "FormB=137.035999126951 < FormA=137.035999313169 < PlusH2=137.035999499387; 2*h^2/H_q=1.09250439177"
+    },
+    {
+      "name": "a4star_mc_21626_sublinear_curvature_threshold_cleared",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "2*(4*pi*kappa_Xnu)/C0=11.62903341, 2*(4*pi*kappa_P)/C0=12.30945558"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 17,
+  "computation": "alpha-em-spin-half-dressed-ceiling-qou-afb4-probe",
+  "scriptFile": "alpha_em_spin_half_dressed_ceiling_qou_afb4_probe.py",
+  "scriptHash": "b03fcb15dbec",
+  "scriptCommitSha": "7d1ed669568aeca3de0ca59d7af2b1707459126a",
+  "precisionMetadata": {
+    "compute_dps": 85,
+    "output_dps": 52,
+    "guard_digits": 33,
+    "truncation_bound": "1e-52"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/alpha/alpha_em_spin_half_dressed_ceiling_qou_afb4_probe.py"
+    ],
+    "reproduce": "python3 -u computations/alpha/alpha_em_spin_half_dressed_ceiling_qou_afb4_probe.py"
+  },
+  "description": "Spin-1/2 Dressed One-Loop Ceiling (qou-afb4), A4* Clifford Sign Anatomy, and Dynamical -h^2 Loop-Sign Bridge",
+  "auditOnly": "docs/audits/2026-12-30-alpha-spin-half-dressed-ceiling-qou-afb4.md",
+  "data": {
+    "q0Comparison": {
+      "delta_f": {
+        "q0Anchor": "comparison",
+        "q0Values": {
+          "muon": "5.165052030699120351149894150811891695214543292100039",
+          "proton": "5.165052012310682687360109893735670583013727596028619"
+        },
+        "q0AnchorReason": "A4* Wilson spin-1/2 gap delta_f(q_0) at proton vs muon pin"
+      },
+      "W_pos_le7_over_W_neg_8": {
+        "q0Anchor": "comparison",
+        "q0Values": {
+          "muon": "63.53550016989273609363325608139500322835440119054797",
+          "proton": "63.53549942739900543555807629945643289391422822061306"
+        },
+        "q0AnchorReason": "A4* positive (L<=7) to negative (L=8) loop weight ratio at proton vs muon pin"
+      },
+      "FormB_sublinear_ratio_2h2_over_Hq": {
+        "q0Anchor": "comparison",
+        "q0Values": {
+          "muon": "1.092504634543222995549125976658839638275967296986224",
+          "proton": "1.092504391769249342400035368025943845335977341200586"
+        },
+        "q0AnchorReason": "Form B unit-invariant sublinear curvature ratio 2*h^2/H_q at proton vs muon pin"
+      }
+    },
+    "a4starBenchmarks": {
+      "delta_f_proton": "5.165052012310682687360109893735670583013727596028619",
+      "delta_f_muon": "5.165052030699120351149894150811891695214543292100039",
+      "cornerRowSum": "6.611767402951557430196177619138609925685502619981887",
+      "W_pos_le7_proton": "0.02110285214411861584675759710050175857679578784176472",
+      "W_pos_8_proton": "0.002112583720179987031800499947782713503506117980868907",
+      "W_neg_8_proton": "0.0003321426971426030261496063230702869895656093772796632",
+      "ratio_le7_vs_neg8_proton": "63.53549942739900543555807629945643289391422822061306",
+      "ratio_le8_vs_neg8_proton": "69.89596960589269285392986558983518779160687079788777",
+      "FormA_proton": "137.0359993131690075022036578649181983715074426855331",
+      "FormB_proton": "137.0359991269509124201727004964200067399556755057180",
+      "PlusH2_proton": "137.0359994993871015720303755550466457175527931285098",
+      "sublinear_ratio_form_b_proton": "1.092504391769249342400035368025943845335977341200586",
+      "sublinear_ratio_a4_mc_21626_Xnu": "11.62903340775750991774643114132564933157048510303091",
+      "sublinear_ratio_a4_mc_21626_P": "12.30945557523268337038053083576491604777939646544229"
+    },
+    "exactWalkSummary": {
+      "4": {
+        "totalWalks": 80,
+        "positiveLoopWeightCount": 80,
+        "zeroTraceCount": 0,
+        "negativeLoopWeightCount": 0,
+        "minTraceExact": "-15/32",
+        "maxTraceExact": "-15/32",
+        "sumNegTraceExact": "-75/2",
+        "sumPosTraceExact": "0"
+      },
+      "5": {
+        "totalWalks": 240,
+        "positiveLoopWeightCount": 240,
+        "zeroTraceCount": 0,
+        "negativeLoopWeightCount": 0,
+        "minTraceExact": "-19/128",
+        "maxTraceExact": "-19/128",
+        "sumNegTraceExact": "-285/8",
+        "sumPosTraceExact": "0"
+      },
+      "6": {
+        "totalWalks": 2160,
+        "positiveLoopWeightCount": 2160,
+        "zeroTraceCount": 0,
+        "negativeLoopWeightCount": 0,
+        "minTraceExact": "-125/256",
+        "maxTraceExact": "-35/256",
+        "sumNegTraceExact": "-2175/4",
+        "sumPosTraceExact": "0"
+      },
+      "7": {
+        "totalWalks": 10080,
+        "positiveLoopWeightCount": 10080,
+        "zeroTraceCount": 0,
+        "negativeLoopWeightCount": 0,
+        "minTraceExact": "-5/32",
+        "maxTraceExact": "-5/512",
+        "sumNegTraceExact": "-26775/32",
+        "sumPosTraceExact": "0"
+      },
+      "8": {
+        "totalWalks": 101040,
+        "positiveLoopWeightCount": 74400,
+        "zeroTraceCount": 0,
+        "negativeLoopWeightCount": 26640,
+        "minTraceExact": "-125/256",
+        "maxTraceExact": "75/256",
+        "sumNegTraceExact": "-547875/64",
+        "sumPosTraceExact": "172275/128"
+      }
+    }
+  }
+}

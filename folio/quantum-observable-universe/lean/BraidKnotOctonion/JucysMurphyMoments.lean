@@ -42,26 +42,26 @@ theorem finrank_specht_ne_zero (μ : YoungDiagram) :
 
 /-- A class function acts on `S^ν` by a scalar. -/
 theorem trace_mul_central {q : ℕ} (ν : PartitionIndex q) (y f : MonoidAlgebra ℂ (Perm (Fin q)))
-    (hf : ∀ τ σ, f (τ * σ * τ⁻¹) = f σ) :
+    (hf : ∀ τ σ, f.coeff (τ * σ * τ⁻¹) = f.coeff σ) :
     LinearMap.trace ℂ _ ((spechtRepAt (k := ℂ) ν.2).asAlgebraHom (y * f)) =
-      (∑ σ, f σ * nchar (spechtRepAt (k := ℂ) ν.2) σ) *
+      (∑ σ, f.coeff σ * nchar (spechtRepAt (k := ℂ) ν.2) σ) *
         LinearMap.trace ℂ _ ((spechtRepAt (k := ℂ) ν.2).asAlgebraHom y) := by
   set ρ := spechtRepAt (k := ℂ) ν.2
   haveI := spechtSubmodule_nontrivial (k := ℂ) ν.1
-  have hfs : ρ.asAlgebraHom f = ∑ σ, f σ • ρ σ := by
+  have hfs : ρ.asAlgebraHom f = ∑ σ, f.coeff σ • ρ σ := by
     rw [Representation.asAlgebraHom_def, MonoidAlgebra.lift_apply, Finsupp.sum_fintype]
     exact fun _ => zero_smul _ _
   have hG : (Fintype.card (Perm (Fin q)) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 Fintype.card_ne_zero
   have h1 : (Fintype.card (Perm (Fin q)) : ℂ) • ρ.asAlgebraHom f =
-      (Fintype.card (Perm (Fin q)) : ℂ) • (∑ σ, f σ * nchar ρ σ) • 1 := by
-    calc _ = ∑ τ : Perm (Fin q), ∑ σ, f σ • ρ (τ * σ * τ⁻¹) := by
+      (Fintype.card (Perm (Fin q)) : ℂ) • (∑ σ, f.coeff σ * nchar ρ σ) • 1 := by
+    calc _ = ∑ τ : Perm (Fin q), ∑ σ, f.coeff σ • ρ (τ * σ * τ⁻¹) := by
           rw [Nat.cast_smul_eq_nsmul, ← card_univ, ← sum_const]
           refine sum_congr rfl fun τ _ => ?_
           rw [hfs]
           exact Fintype.sum_equiv (MulAut.conj τ⁻¹).toEquiv _ _ fun σ => by
             have h2 : (MulAut.conj τ⁻¹).toEquiv σ = τ⁻¹ * σ * τ := by simp
             have h3 : τ * (τ⁻¹ * σ * τ) * τ⁻¹ = σ := by group
-            have h4 : f (τ⁻¹ * σ * τ) = f σ := by simpa using hf τ⁻¹ σ
+            have h4 : f.coeff (τ⁻¹ * σ * τ) = f.coeff σ := by simpa using hf τ⁻¹ σ
             rw [h2, h3, h4]
       _ = _ := by
           rw [sum_comm]
@@ -75,7 +75,7 @@ theorem trace_mul_central {q : ℕ} (ν : PartitionIndex q) (y f : MonoidAlgebra
 /-- **Moments of the last Jucys–Murphy element.** -/
 theorem moment_jucysMurphy_last (q l : ℕ) (μ : PartitionIndex q) :
     ((q : ℂ) + 1) * finrank ℂ (SpechtSubmodule (k := ℂ) μ.1) *
-        ∑ σ : Perm (Fin q), (jucysMurphy (k := ℂ) (q + 1) (Fin.last q) ^ l) (incl q σ) *
+        ∑ σ : Perm (Fin q), (jucysMurphy (k := ℂ) (q + 1) (Fin.last q) ^ l).coeff (incl q σ) *
           nchar (spechtRepAt (k := ℂ) μ.2) σ =
       ∑ s : {s : ℕ × ℕ // IsAddableCell μ.1 s},
         (finrank ℂ (SpechtSubmodule (k := ℂ) (addCell μ.1 s.1 s.2)) : ℂ) *
@@ -111,7 +111,7 @@ theorem moment_jucysMurphy_last (q l : ℕ) (μ : PartitionIndex q) :
       exact h (Subtype.ext e)
   -- the coefficient of the identity from `S_q`
   have h1 := factorial_mul_coeff_one q (y * restr q (J ^ l))
-  have hcen : ∀ τ σ, restr q (J ^ l) (τ * σ * τ⁻¹) = restr q (J ^ l) σ := fun τ σ => by
+  have hcen : ∀ τ σ, (restr q (J ^ l)).coeff (τ * σ * τ⁻¹) = (restr q (J ^ l)).coeff σ := fun τ σ => by
     rw [restr_apply, restr_apply]; exact pow_jucysMurphy_last_conj l τ σ
   simp only [trace_mul_central _ y _ hcen, hy.trace, hsum, mul_ite, mul_one, mul_zero,
     sum_ite_eq', mem_univ, if_true, restr_apply] at h1
@@ -124,7 +124,7 @@ theorem moment_jucysMurphy_last (q l : ℕ) (μ : PartitionIndex q) :
   push_cast at h2
   rw [← mul_assoc] at h2
   refine h2.trans ?_
-  let f : {ν : YoungDiagram // ν.cells.card = q} → (ℕ × ℕ) → ℂ := fun ν s =>
+  let f : PartitionIndex q → (ℕ × ℕ) → ℂ := fun ν s =>
     if ν = μ then (finrank ℂ (SpechtSubmodule (k := ℂ) (addCellOrSelf ν.1 s)) : ℂ) *
       (cellContent s : ℂ) ^ l else 0
   have h3 := sum_corner_eq_sum_addable q f
@@ -153,13 +153,18 @@ theorem moment_jucysMurphy_last (q l : ℕ) (μ : PartitionIndex q) :
     congr 1
     · exact hφ _ _ fun i hi => contentVec_insertMax c.1 c.2 R (by omega)
     · exact congrArg (fun z : ℤ => (z : ℂ) ^ l) (contentVec_insertMax_top c.1 c.2 R hL.symm)
-  rw [Fintype.sum_congr _ _ h5, ← sum_mul, hsum ⟨eraseCorner L.1 c.1 c.2, he⟩]
-  change _ = ite _ _ _
+  have h8 := hsum ⟨eraseCorner L.1 c.1 c.2, he⟩
+  rw [Fintype.sum_congr _ _ h5, ← sum_mul]
+  let ν₀ : PartitionIndex q := ⟨eraseCorner L.1 c.1 c.2, he⟩
+  change _ = ite (ν₀ = μ) _ _
   have h6 : addCellOrSelf (eraseCorner L.1 c.1 c.2) c.1 = L.1 := by
     rw [addCellOrSelf_of (isAddableCell_eraseCorner c.1 c.2), addCell_eraseCorner]
-  simp only [Equiv.refl_apply]
-  split_ifs with h7
-  · rw [one_mul, h6]
-  · rw [zero_mul, mul_zero]
+  have h6' := congrArg (fun ν => (finrank ℂ (SpechtSubmodule (k := ℂ) ν) : ℂ)) h6
+  by_cases h7 : ν₀ = μ
+  · refine Eq.trans ?_ (if_pos h7).symm
+    rw [h8.trans (if_pos h7), one_mul]
+    exact congrArg (· * (cellContent c.1 : ℂ) ^ l) h6'.symm
+  · refine Eq.trans ?_ (if_neg h7).symm
+    rw [h8.trans (if_neg h7), zero_mul, mul_zero]
 
 end QOU.BraidKnot.GelfandZetlinTrace

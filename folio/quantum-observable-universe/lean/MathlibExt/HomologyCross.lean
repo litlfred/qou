@@ -1,5 +1,8 @@
 import MathlibExt.CrossProduct
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The cross product in the homology of simplicial sets
 
@@ -163,12 +166,12 @@ theorem cross_point_left {q : ℕ} (v : K _⦋0⦌) (y : H k L q) :
 
 /-- The projection of a product to its first factor. -/
 def fst (K L : SSet.{u}) : K ⊗ L ⟶ K where
-  app _ x := x.1
+  app _ := TypeCat.ofHom fun x => x.1
   naturality _ _ _ := rfl
 
 /-- The projection of a product to its second factor. -/
 def snd (K L : SSet.{u}) : K ⊗ L ⟶ L where
-  app _ x := x.2
+  app _ := TypeCat.ofHom fun x => x.2
   naturality _ _ _ := rfl
 
 /-- The cross product with the class of a vertex, projected to the first factor. -/

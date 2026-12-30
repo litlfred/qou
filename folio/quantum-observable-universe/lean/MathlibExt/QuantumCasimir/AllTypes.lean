@@ -55,7 +55,7 @@ instance : IsDomain R := IsLocalization.isDomain_localization powers_le
 instance : IsPrincipalIdealRing R := ⟨fun J => by
   obtain ⟨g, hg⟩ := IsPrincipalIdealRing.principal (J.comap (algebraMap ℚ[X] R))
   refine ⟨algebraMap ℚ[X] R g, ?_⟩
-  rw [← IsLocalization.map_comap (Submonoid.powers (X : ℚ[X])) R J, hg]
+  rw [← IsLocalization.map_under (Submonoid.powers (X : ℚ[X])) R J, Ideal.under, hg]
   change Ideal.map _ (Ideal.span {g}) = Ideal.span _
   rw [Ideal.map_span, Set.image_singleton]⟩
 

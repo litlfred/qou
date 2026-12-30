@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/particles-defined/meson-pair-state",
+    "path": "folio/meqou-standard-model/particles-defined/meson-pair-state"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "137ee519a344",
+          "ts": "1e28d1079795",
+          "lean": "f154f0c81839"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reader-subagent-2026-12-27",
+          "version": "claude-opus-5-6"
+        },
+        "reviewed_at": "2026-12-27T14:34:00.000Z",
+        "reviewed_sha": "f3bf646df252c52209e12c77a6e76ac5dc18b14d",
+        "evidence": "Independent review by a Claude subagent of the authoring thread, at f3bf646df2: pass. The statement, the narrative proof and meson_pair_state were compared clause by clause, and every clause of items 1-3 has a matching conjunct or definition under the single hypothesis q * qi = 1. The identities σs = −q⁻¹s, (q−σ)du = −q⁻¹s and σ²du = h·ud + (1+h²)du were checked by hand. Both Lean files compile, and the theorem depends only on propext, Classical.choice and Quot.sound. The first pass found a letter convention that contradicted def:quark and a proof sentence with no Lean counterpart; both are corrected."
+      }
+    ]
+  }
+}

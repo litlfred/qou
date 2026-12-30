@@ -128,9 +128,26 @@ theorem sum_frobCount₁ [Fintype k] [IsScalarTower k[X] F E] [IsScalarTower k F
     ∑ τ : E ≃ₐ[F] E, frobCount k (chart₁ k E) τ = Module.finrank F E * Ps.card :=
   sum_frobCount k (A := chart₁ k F) (K := F) (L := E) (B := chart₁ k E) Ps hPs
 
+
+/-- An injective structure map into a domain gives no zero smul divisors. -/
+theorem noZeroSMulDivisors_of_algebraMap_injective' {R A : Type*} [CommRing R] [CommRing A]
+    [IsDomain A] [Algebra R A] (h : Function.Injective (algebraMap R A)) : NoZeroSMulDivisors R A :=
+  ⟨fun {c x} hc => by
+    rw [Algebra.smul_def] at hc
+    rcases mul_eq_zero.1 hc with h' | h'
+    · exact Or.inl (h (h'.trans (map_zero _).symm))
+    · exact Or.inr h'⟩
+
+/-- No zero smul divisors into a nontrivial algebra makes the structure map injective. -/
+theorem algebraMap_injective_of_noZeroSMulDivisors' {R A : Type*} [CommRing R] [CommRing A]
+    [Nontrivial A] [Algebra R A] [NoZeroSMulDivisors R A] : Function.Injective (algebraMap R A) :=
+  (injective_iff_map_eq_zero _).2 fun r hr => by
+    rw [Algebra.algebraMap_eq_smul_one] at hr
+    exact (NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero hr).resolve_right one_ne_zero
+
 variable (F E) in
 /-- `Gal(E / F)` inside `Gal(E / k(x))`. -/
-def galEmb : (E ≃ₐ[F] E) ↪ (E ≃ₐ[RatFunc k] E) :=
+noncomputable def galEmb : (E ≃ₐ[F] E) ↪ (E ≃ₐ[RatFunc k] E) :=
   ⟨fun τ => τ.restrictScalars (RatFunc k), AlgEquiv.restrictScalars_injective _⟩
 
 omit [Finite k] [IsScalarTower k[X] (RatFunc k) F] [IsScalarTower k k[X] F]
@@ -171,7 +188,7 @@ theorem sum_frobCount_sub [Fintype k] [IsScalarTower k[X] F E] [IsScalarTower k 
     (finite_ratIdeals k (R := k[X]) (ratPlaces₁ k) (mem_ratPlaces₁ k))
   obtain ⟨Ps₂, hPs₂, hcard₂⟩ := exists_ratIdeals k (A := chart₂ k F)
     (bot_not_maximal_of_integral (R := RatFunc.inftyRing k)
-      (NoZeroSMulDivisors.iff_algebraMap_injective.1 inferInstance) hbot₂)
+      algebraMap_injective_of_noZeroSMulDivisors' hbot₂)
     (finite_ratIdeals k (R := RatFunc.inftyRing k) _ (mem_ratPlaces₂ k))
   rw [Finset.sum_add_distrib, ← Nat.cast_sum, ← Nat.cast_sum, sum_frobCount₁ (E := E) Ps₁ hPs₁,
     sum_frobCount₂ (E := E) Ps₂ hPs₂, hcard₁, hcard₂]
@@ -198,10 +215,10 @@ theorem lowerBound
   haveI : FiniteDimensional F E := Module.Finite.right (RatFunc k) F E
   haveI : IsGalois F E := IsGalois.tower_top_of_isGalois (RatFunc k) F E
   haveI : NoZeroSMulDivisors (chart₁ k F) (chart₁ k E) :=
-    NoZeroSMulDivisors.iff_algebraMap_injective.2 fun x y h =>
+    noZeroSMulDivisors_of_algebraMap_injective' fun x y h =>
       Subtype.ext ((algebraMap F E).injective (congrArg Subtype.val h))
   haveI : NoZeroSMulDivisors (chart₂ k F) (chart₂ k E) :=
-    NoZeroSMulDivisors.iff_algebraMap_injective.2 fun x y h =>
+    noZeroSMulDivisors_of_algebraMap_injective' fun x y h =>
       Subtype.ext ((algebraMap F E).injective (congrArg Subtype.val h))
   have hdE : Module.finrank (RatFunc k) E = Module.finrank (RatFunc k) F * Module.finrank F E :=
     (Module.finrank_mul_finrank _ F E).symm

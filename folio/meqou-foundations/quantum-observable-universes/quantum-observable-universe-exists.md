@@ -1,0 +1,5 @@
+Let $R \neq 0$ be a commutative Noetherian ring that contains a unit $s$, put $q = s^2$, and let every $q^n - 1$, $n \ge 1$, be a unit of $R$. Then there is a [quantum observable universe](#def:quantum-observable-universe) over $R$, with a universal frame. For example, there is one over $\mathbb{Q}$ with $q = 4$.
+
+One such universe is given by quantum $\mathrm{SU}(2)$ \cite{chari1994guide, kassel1995}. Its category consists of all comodules of $\mathcal{O}_q(\mathrm{SU}(2))$, the functor $\tau$ is the forgetful one, and the Hopf–Haar object is the braided form of $\mathcal{O}_q(\mathrm{SU}(2))$: the same coalgebra with the adjoint coaction and Majid's transmuted product \cite{majid1995}. This object has infinite rank \cite{woronowicz1988}, so it [has no dual](#prop:objects-with-duals), and axiom W0 does not ask for one; it is a [union of levels that have duals](#thm:aether-filtration).
+
+**What the hypothesis is for.** If only $q^2 \neq 1$ is asked, the [weight model](#prop:weight-model) satisfies every axiom except N1. Whether a universe exists over every ring with such a $q$ is not settled here.

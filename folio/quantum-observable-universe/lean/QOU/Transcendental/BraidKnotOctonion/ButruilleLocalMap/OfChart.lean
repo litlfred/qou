@@ -58,7 +58,8 @@ theorem isNKHomothetyNear_of_chart [IsManifold 𝓘(ℝ, E6) ∞ N] [IsManifold 
   · refine (congrArg₂ (fun a b : E6 => SM.g ((chartAt E6 x).symm (h (chartAt E6 o y))) a b)
       (e v) (e w)).trans ((k3 _ _).trans (congrArg (c * ·) ?_))
     change SN.g ((chartAt E6 o).symm (chartAt E6 o y)) (dChartSymm o _ _) (dChartSymm o _ _) = _
-    rw [(chartAt E6 o).left_inv h1, e1, e1]
+    rw [(chartAt E6 o).left_inv h1]
+    exact congrArg₂ (fun a b : E6 => (SN.g y : E6 →L[ℝ] E6 →L[ℝ] ℝ) a b) (e1 v) (e1 w)
   · refine (e _).trans ?_
     rw [e2, k4, map_smul, e3]
     exact congrArg (fun a : E6 => s • SM.J ((chartAt E6 x).symm (h (chartAt E6 o y))) a) (e v).symm
