@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/reisz1988",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "A power counting theorem for Feynman integrals on the lattice",
+  "dcterms:creator": [
+    "Reisz, Thomas"
+  ],
+  "dcterms:issued": "1988",
+  "dcterms:isPartOf": "Communications in Mathematical Physics",
+  "bibo:volume": "116",
+  "bibo:issue": "1",
+  "bibo:pages": "81-126",
+  "bibo:doi": "10.1007/bf01239027"
+}

@@ -21,7 +21,7 @@
     "papers/quantum-observable-universe/blocks/prf-habiro-residue-sum-equivalence"
   ],
   "cites": [
-    "references/habiro2004",
+    "references/habiro2004cyclotomic",
     "references/jones1987"
   ],
   "tags": [

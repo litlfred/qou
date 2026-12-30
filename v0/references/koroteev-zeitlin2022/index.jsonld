@@ -20,7 +20,11 @@
     "Koroteev, Peter",
     "Zeitlin, Anton M."
   ],
-  "dcterms:issued": "2022",
+  "dcterms:issued": "2023",
   "dcterms:isPartOf": "Journal für die reine und angewandte Mathematik (Crelle's Journal)",
+  "bibo:volume": "2023",
+  "bibo:issue": "795",
+  "bibo:pages": "271-296",
+  "bibo:doi": "10.1515/crelle-2022-0084",
   "dcterms:identifier": "https://arxiv.org/abs/2108.04184"
 }

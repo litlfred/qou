@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1558,
+      "count": 1562,
       "unit": "open beans"
     }
   },
@@ -37410,7 +37410,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-29T21:10:00Z",
-      "updatedAt": "2026-12-29T21:10:00Z",
+      "updatedAt": "2026-12-29T21:55:00Z",
       "preview": "Owner, 2026-12-29 20:42Z: \"start working on this.. put as epic under SM/phys mileston\". 20:44Z: \"go\" on the normal form route.\n\nAim: say \"complete up to order n, with a proved error\" for the strength of the electric force, for an exactly stated quantity.\n\nThe quantity is the change of strength between two scales. The bare value is one number at one scale and drops out of that change.\n\nChildren: qo",
       "file": "beans/defs/qou-afb0--epic-fine-structure-corrections-complete-with-a-bound.md",
       "page": "qou-afb0/"
@@ -37425,7 +37425,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-29T21:10:00Z",
-      "updatedAt": "2026-12-29T21:10:00Z",
+      "updatedAt": "2026-12-29T21:55:00Z",
       "preview": "Branch claude/fine-structure-remainder-bound-2026-12-29. Thread \"Bound the fine-structure constant's correction series\". Notes: /mnt/project-files/fine-structure-bound-2026-12-29/.\n\n## 2026-12-29\nProved in Lean: the ceiling (response_le_one_loop) and the order-n envelope (order_n_envelope, not uniform in the volume). By hand still: -log det as a positive loop sum, the Gaussian average as positive ",
       "file": "beans/defs/qou-afb1--bound-on-everything-beyond-order-n.md",
       "page": "qou-afb1/"
@@ -37470,7 +37470,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-29T21:10:00Z",
-      "updatedAt": "2026-12-29T21:10:00Z",
+      "updatedAt": "2026-12-29T22:12:00Z",
       "preview": "Branch claude/fine-structure-remainder-bound-2026-12-29. Thread \"Bound the fine-structure constant's correction series\". Notes: /mnt/project-files/fine-structure-bound-2026-12-29/.\n\n## 2026-12-29\nUpper side proved for loops of either sign, with the sum of the sizes of the loops (one_loop_ceiling); weaker than one loop. Open: choose the lattice form of the spin 1/2 strand, compute that sum, and pro",
       "file": "beans/defs/qou-afb4--the-bound-for-spin-one-half.md",
       "page": "qou-afb4/"
@@ -37493,15 +37493,15 @@
     {
       "id": "qou-afb6",
       "title": "Two-sided bound uniform in volume, with the observed gap held fixed instead of the bare gap",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "high",
       "parent": "qou-afb0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-29T21:10:00Z",
-      "updatedAt": "2026-12-29T21:10:00Z",
-      "preview": "Branch claude/fine-structure-remainder-bound-2026-12-29. Thread \"Bound the fine-structure constant's correction series\". Notes: /mnt/project-files/fine-structure-bound-2026-12-29/.\n\n## 2026-12-29\nBy hand (Brascamp-Lieb): P >= X - tB/2 - t g^2/(1 - t g) when t g < 1. Useless at q0 with the bare gap: loops are about 120 links long and the photon shifts the gap.",
+      "updatedAt": "2026-12-29T21:50:00Z",
+      "preview": "Branch claude/fine-structure-remainder-bound-2026-12-29. Thread \"Bound the fine-structure constant's correction series\". Notes: /mnt/project-files/fine-structure-bound-2026-12-29/.\n\n## 2026-12-29\nBy hand (Brascamp-Lieb): P >= X - tB/2 - t g^2/(1 - t g) when t g < 1. Useless at q0 with the bare gap: loops are about 120 links long and the photon shifts the gap.\n\n## 2026-12-29 (from the afb6 thread, ",
       "file": "beans/defs/qou-afb6--two-sided-bound-with-the-observed-gap-held-fixed.md",
       "page": "qou-afb6/"
     },
@@ -39463,9 +39463,7 @@
       "blocking": [
         "qou-mvm4"
       ],
-      "blockedBy": [
-        "merge of core #1028, sci #386, qou #21091"
-      ],
+      "blockedBy": [],
       "createdAt": "2026-12-28T04:30:00Z",
       "updatedAt": "2026-12-28T04:30:00Z",
       "preview": "Owner, verbatim (2026-12-28T04:24:46Z): \"after lean refactor completes, then the QOU and\nspectulations papers need audits to make sure citations are right and that in the begining of each\nrelevenat section the reader is referred to the requiste chapters.\"\n\nStart only after the refactor trio has merged (core #1028, then sci #386, then qou #21091).\n\nDone when:\n- every citation in the QOU and Specula",
@@ -46587,6 +46585,24 @@
       "preview": "## Gap\nNon-abelian part of the SU(2)_L curvature (row 2); no vertex word, no su(2) structure-constant file.\n\n## Lean class / file\nnone\n\n## What would discharge it\nBuild su(2) structure constants on the weak doublet and a fused vertex word; prove the coupling g_WWgamma = e relation structurally. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premis",
       "file": "beans/defs/qou-cr2v--sm-gap-triple-gauge-vertices-w-w-gamma-and-w-w-z.md",
       "page": "qou-cr2v/"
+    },
+    {
+      "id": "qou-cr35--post-refactor-rebuild-all-v435-caches-qou-mathlib4",
+      "title": "Post-refactor full v4.35.0 cache rebuild across litlfred/qou, litlfred/mathlib4 (MathlibContrib), and satellite Lean packages",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [
+        "qou-mvsp",
+        "qou-tcvs"
+      ],
+      "createdAt": "2026-12-29T23:18:09Z",
+      "updatedAt": "2026-12-29T23:18:09Z",
+      "preview": "## Owner Directive (2026-12-29)\nOnce the in-flight Lean (`qou-tcvs` `MathlibContrib` migration) and paper (`qou-mvsp` multi-volume split) refactors stabilize on `main`, rebuild **all** `v4.35.0` caches across `litlfred/qou`, `litlfred/mathlib4`, and pinned satellite packages.\n\n## Full Cache Rebuild Checklist (Execute Once `qou-mvsp` + `qou-tcvs` Stabilize)\n1. **`litlfred/mathlib4` (`MathlibContrib",
+      "file": "beans/defs/qou-cr35--post-refactor-rebuild-all-v435-caches-qou-mathlib4.md",
+      "page": "qou-cr35--post-refactor-rebuild-all-v435-caches-qou-mathlib4/"
     },
     {
       "id": "qou-cr3v",
@@ -63760,7 +63776,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T23:00:00Z",
-      "updatedAt": "2026-12-29T21:23:49Z",
+      "updatedAt": "2026-12-29T23:15:39Z",
       "preview": "User, 2026-12-13 22:51Z, verbatim: \"update/start a handover bean. ask siblongs to contribute.  have them upate every 15 minutes\".\n\n**Purpose.** When the QOU coordinator (or any thread) is recycled, read THIS bean first. It supersedes **qou-cohd** (2026-12-04, last section refresh 2026-12-06, 1476 lines), which stays as history and holds the standing user rules (its section 0); those rules still ap",
       "file": "beans/defs/qou-ho13--handover-qou-swarm-state-2026-12-13.md",
       "page": "qou-ho13/"
@@ -64850,6 +64866,21 @@
       "preview": "",
       "file": "beans/defs/qou-i140--roast-adversarially-review-the-counterfactual-mach.md",
       "page": "qou-i140/"
+    },
+    {
+      "id": "qou-i1xm",
+      "title": "Lean definition for def:braid-depth (PR 21562 follow-up)",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-29T21:35:47Z",
+      "updatedAt": "2026-12-29T21:35:47Z",
+      "preview": "def:braid-depth (folio/quantum-observable-universe/dynamics-of-the-vacuum/braid-depth.ts) has no lean field and no sibling .lean; qou rules require one for a definition block. Owner tapped 2026-12-29 21:33Z: mark PR 21562 ready, braid-depth Lean as follow-up. Also: rem:braid-depth-scope writes step_cube as [M_{X,Y}, M_{Y,Z}] while the Lean (HeckeTemperleyLieb/BorromeanMoves.lean:49) is in diagram ",
+      "file": "beans/defs/qou-i1xm--lean-definition-for-defbraid-depth-pr-21562-follow.md",
+      "page": "qou-i1xm/"
     },
     {
       "id": "qou-i229",
@@ -81127,10 +81158,12 @@
       "type": "epic",
       "priority": "high",
       "parent": "qou-5vkl",
-      "blocking": [],
+      "blocking": [
+        "qou-cr35--post-refactor-rebuild-all-v435-caches-qou-mathlib4"
+      ],
       "blockedBy": [],
       "createdAt": "2026-12-29T20:55:00Z",
-      "updatedAt": "2026-12-29T20:46:00Z",
+      "updatedAt": "2026-12-29T22:55:00Z",
       "preview": "Owner, 2026-12-29 20:38-20:41Z, verbatim: *\"I want to split QOU paper into 3 papers on for each volume. also I want Vol 0, 1 2 numbering. need to detangle (I think largley ok). may impact lean refactor\"*; *\"and then a fouth \"paper\" which is MEQOU: Annexes\"*; *\"so we have MEQOU: 0, 1, 2, Annexes\"*; *\"do Vol split properly and put it as epic on stability mileston\"*.\n\nThread: https://claude.ai/code/p",
       "file": "beans/defs/qou-mvsp--split-meqou-into-four-papers-vol-0-1-2-and-annexes.md",
       "page": "qou-mvsp/"
@@ -97874,6 +97907,21 @@
       "page": "qou-rrgk/"
     },
     {
+      "id": "qou-rrjd",
+      "title": "GAP: strand-network spring has no derived MeV unit or inertia (Volume One)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-29T21:45:00Z",
+      "updatedAt": "2026-12-29T21:45:00Z",
+      "preview": "Owner question 2026-12-29 21:17Z (thread \"Fit light and heavy nuclei together\"): \"So we are missing something like a spring constant derivation in the qou/ volume One?\"\n\nWhat Volume One has (derived, dimensionless): the open TL / massive Kenyon chain mass m^2 = [2]_q - 2 = (q-1)^2/q > 0 (Lean MassiveKenyonChain.mass_sq) and its full harmonic spectrum [2]_q - 2cos(pi m/N); the stiffness family V(c)",
+      "file": "beans/defs/qou-rrjd--gap-strand-network-spring-has-no-derived-mev-unit.md",
+      "page": "qou-rrjd/"
+    },
+    {
       "id": "qou-rs25",
       "title": "Ramis-Sauloy Proposition 2.5: the unique summation of the formal gauge transformation in the direction c",
       "status": "completed",
@@ -102168,6 +102216,21 @@
       "page": "qou-svnb/"
     },
     {
+      "id": "qou-sw29",
+      "title": "Swarm (Antigravity, non-merge): drain qou-5vkl stabilization milestone alongside qou-ho13 (2026-12-29)",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-swrm",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-29T23:01:54Z",
+      "updatedAt": "2026-12-29T23:18:09Z",
+      "preview": "## Role & Peer Coordination\n- **Coordinator session:** `92bff8c9-777d-458a-a380-8dd5bf5cc0f3` (Antigravity local Mac swarm, 8 cores / 24 GB RAM; max `<= 3` concurrent Lean `v4.35.0` workers at `LEAN_NUM_THREADS=1 -j 1 nice -n 15` + `2` lightweight non-Lean hygiene workers).\n- **Merge boundary (`STRICT`):** Non-merge worker swarm (`#never-self-merge`). Active peer swarm manager & merge steward rema",
+      "file": "beans/defs/qou-sw29--swarm-antigravity-stabilization-drain-2026-12-29.md",
+      "page": "qou-sw29/"
+    },
+    {
       "id": "qou-sw44",
       "title": "Quantum Schur-Weyl duality in the form of Crampe-Poulain d Andecy Theorem 4.4, in one Lean theorem",
       "status": "completed",
@@ -104162,7 +104225,9 @@
       "type": "epic",
       "priority": "high",
       "parent": "qou-5vkl",
-      "blocking": [],
+      "blocking": [
+        "qou-cr35--post-refactor-rebuild-all-v435-caches-qou-mathlib4"
+      ],
       "blockedBy": [],
       "createdAt": "2026-12-28T01:32:09Z",
       "updatedAt": "2026-12-28T16:10:00Z",
@@ -129483,13 +129548,6 @@
       ]
     },
     {
-      "blocker": "merge of core #1028, sci #386, qou #21091",
-      "blocked": "qou-au9r",
-      "declaredOn": [
-        "blocked_by"
-      ]
-    },
-    {
       "blocker": "qou-0c19",
       "blocked": "qou-qqlr",
       "declaredOn": [
@@ -130533,6 +130591,13 @@
       ]
     },
     {
+      "blocker": "qou-mvsp",
+      "blocked": "qou-cr35--post-refactor-rebuild-all-v435-caches-qou-mathlib4",
+      "declaredOn": [
+        "blocked_by"
+      ]
+    },
+    {
       "blocker": "qou-n4r9",
       "blocked": "qou-s028",
       "declaredOn": [
@@ -130934,6 +130999,13 @@
     {
       "blocker": "qou-tcpx",
       "blocked": "qou-4iop",
+      "declaredOn": [
+        "blocked_by"
+      ]
+    },
+    {
+      "blocker": "qou-tcvs",
+      "blocked": "qou-cr35--post-refactor-rebuild-all-v435-caches-qou-mathlib4",
       "declaredOn": [
         "blocked_by"
       ]
@@ -132041,12 +132113,6 @@
       "bean": "qou-zefj",
       "blocks": "qou-bukc",
       "detail": "is completed but still blocks `qou-bukc`, which is todo"
-    },
-    {
-      "kind": "blocking-unknown",
-      "bean": "merge of core #1028, sci #386, qou #21091",
-      "blocks": "qou-au9r",
-      "detail": "is named as blocking `qou-au9r` (in `qou-au9r`'s blocked_by:) but is not a bean in this store"
     }
   ],
   "planFindings": [],
@@ -132125,8 +132191,8 @@
         "total": 584,
         "closed": 358,
         "open": 226,
-        "inProgress": 44,
-        "todo": 182,
+        "inProgress": 45,
+        "todo": 181,
         "draft": 0,
         "unclassified": 0,
         "share": 0.613013698630137,
@@ -132138,14 +132204,14 @@
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
         "epics": 22,
-        "total": 898,
+        "total": 900,
         "closed": 760,
-        "open": 138,
-        "inProgress": 97,
-        "todo": 35,
+        "open": 140,
+        "inProgress": 98,
+        "todo": 36,
         "draft": 6,
         "unclassified": 0,
-        "share": 0.8463251670378619,
+        "share": 0.8444444444444444,
         "page": "qou-5vkl/"
       },
       {
@@ -132165,9 +132231,9 @@
         "page": "qou-stm0/"
       }
     ],
-    "orphanOpen": 59,
-    "openTotal": 1557,
-    "coveredOpen": 1491,
+    "orphanOpen": 61,
+    "openTotal": 1561,
+    "coveredOpen": 1493,
     "duplicateIds": 2
   }
 }

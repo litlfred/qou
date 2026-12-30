@@ -17,6 +17,13 @@
     "dcterms:identifier": "qou-5vkl",
     "dcterms:title": "Stability, platform & swarm"
   },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-cr35--post-refactor-rebuild-all-v435-caches-qou-mathlib4/",
+      "dcterms:identifier": "qou-cr35--post-refactor-rebuild-all-v435-caches-qou-mathlib4",
+      "dcterms:title": "Post-refactor full v4.35.0 cache rebuild across litlfred/qou, litlfred/mathlib4 (MathlibContrib), and satellite Lean packages"
+    }
+  ],
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tcvs--lean-refactor-light-papers-core-and-theme-packages.md"
   },

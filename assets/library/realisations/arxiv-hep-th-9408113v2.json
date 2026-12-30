@@ -62,7 +62,16 @@
       "layer": "L2",
       "text": "**Kirillov (1995), Lemma 9.** Let `a b = q b a`, with `a` and `b` without constant term, over a\ncommutative ring in which `1 - qⁿ` is a unit for every `n ≥ 1`. Then\n\n* (2.57) `e_q(b) e_q(a) = e_q(a + b)`;\n* (2.58) `e_q(a) e_q(b) = e_q(b - ba) e_q(a)`;\n* (2.59) `e_q(a) e_q(b) = e_q(a + b - ba)`;\n* (2.60) `e_q(a) e_q(b) = e_q(b) e_q(-ba) e_q(a)`;\n* (2.61) `e_q(a) e_q(b) = e_q(b) e_q(a - ba)`."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prf:faddeev-kashaev-pentagon-quantum-plane",
+       "title": "Proof of the Faddeev–Kashaev pentagon in the corpus normalisation",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-habiro-plancherel/faddeev-kashaev-pentagon-quantum-plane-proof.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prf:faddeev-kashaev-pentagon-quantum-plane"
+      }
+     ]
     }
    ],
    "pages": "79-89",
@@ -543,32 +552,27 @@
    "remark": 8
   },
   "citedBy": {
-   "files": 7,
+   "files": 6,
    "places": [
     {
      "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/mass-habiro-plancherel"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/lean/MathlibExt"
-    },
-    {
-     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/mass-archimedean-realisation"
     },
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/mass-endomorphism"
     }
    ]
   }

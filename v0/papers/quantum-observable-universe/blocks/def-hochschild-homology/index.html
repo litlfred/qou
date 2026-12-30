@@ -32,7 +32,8 @@
     "papers/quantum-observable-universe/blocks/rem-trace-ledger"
   ],
   "cites": [
-    "references/weibel1994"
+    "references/weibel1994",
+    "references/gerstenhaber1964"
   ],
   "tags": [
     "hochschild-homology",
@@ -87,7 +88,7 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  b(a_0 \otimes a_1 \otimes \cdots \otimes a_n)
   = \sum_{i=0}^{n-1} (-1)^{i}\, a_0 \otimes \cdots \otimes a_i a_{i+1} \otimes \cdots \otimes a_n
   \;+\; (-1)^{n}\, a_n a_0 \otimes a_1 \otimes \cdots \otimes a_{n-1},</code></pre>
-<p>whose last term wraps the tensor around: it is the cyclic structure of the complex, and the reason its homology deserves the name of a trace. The companion groups <code class="language-math math-inline">HH^{n}(A, M) = \operatorname{Ext}^{n}_{A^{e}}(A, M)</code>, for a bimodule <code class="language-math math-inline">M</code>, are the Hochschild cohomology; <code class="language-math math-inline">HH^{n}(A) := HH^{n}(A, A)</code>, and it is <code class="language-math math-inline">HH^{2}(A, M)</code> that classifies first-order deformations of the multiplication of <code class="language-math math-inline">A</code> with values in <code class="language-math math-inline">M</code> <span class="cite" data-keys="weibel1994">[<a href="../../../../../en/folio-assistant-core/bibliography/references/weibel1994/">Weibel 1994</a>]</span>.</p>
+<p>whose last term wraps the tensor around: it is the cyclic structure of the complex, and the reason its homology deserves the name of a trace. The companion groups <code class="language-math math-inline">HH^{n}(A, M) = \operatorname{Ext}^{n}_{A^{e}}(A, M)</code>, for a bimodule <code class="language-math math-inline">M</code>, are the Hochschild cohomology; <code class="language-math math-inline">HH^{n}(A) := HH^{n}(A, A)</code>, and it is <code class="language-math math-inline">HH^{2}(A, M)</code> that classifies first-order deformations of the multiplication of <code class="language-math math-inline">A</code> with values in <code class="language-math math-inline">M</code> <span class="cite" data-keys="gerstenhaber1964 weibel1994">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gerstenhaber1964/">Gerstenhaber 1964</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/weibel1994/">Weibel 1994</a>]</span>.</p>
 <p>In degree zero <code class="language-math math-inline">HH_0(A) = A/[A,A]</code> is the cocenter, through which every symmetric trace factors, and for commutative <code class="language-math math-inline">A</code> one has <code class="language-math math-inline">HH_1(A) = \Omega^1_{A/R}</code>; the category version <code class="language-math math-inline">HH_0(\mathbf{C})</code> is the target of the character map (<a href="../../../../../en/quantum-observable-universe/#rem:hochschild-homology-low-degrees">low degrees and the category version</a>).</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
@@ -101,7 +102,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Hochschild homology</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-quantum-universe</dd>
 <dt>foreshadows</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-chern-character</li><li>papers/quantum-observable-universe/blocks/rem-hkr-theorem</li><li>papers/quantum-observable-universe/blocks/rem-trace-ledger</li></ul></dd>
-<dt>cites</dt><dd>references/weibel1994</dd>
+<dt>cites</dt><dd><ul><li>references/weibel1994</li><li>references/gerstenhaber1964</li></ul></dd>
 <dt>tags</dt><dd><ul><li>hochschild-homology</li><li>homological-algebra</li><li>trace</li><li>cocenter</li></ul></dd>
 <dt>defines</dt><dd>hochschild-homology</dd>
 <dt>leanRef</dt><dd>qou:QOU.QuantumUniverses.HochschildZero</dd>

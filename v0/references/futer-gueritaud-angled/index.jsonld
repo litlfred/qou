@@ -20,5 +20,9 @@
     "Futer, David",
     "Guéritaud, François"
   ],
-  "dcterms:isPartOf": "Contemporary Mathematics"
+  "dcterms:issued": "2011",
+  "dcterms:publisher": "American Mathematical Society",
+  "dcterms:isPartOf": "Interactions Between Hyperbolic Geometry, Quantum Topology and Number Theory",
+  "bibo:pages": "159-182",
+  "bibo:doi": "10.1090/conm/541/10683"
 }

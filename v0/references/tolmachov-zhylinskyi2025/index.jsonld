@@ -15,12 +15,12 @@
     "fabio:Work",
     "bibo:AcademicArticle"
   ],
-  "dcterms:title": "Generalized Markov traces and Jucys-Murphy elements",
+  "dcterms:title": "Generalised Markov traces and Jucys–Murphy elements",
   "dcterms:creator": [
     "Tolmachov, Kostiantyn",
     "Zhylinskyi, Heorhii"
   ],
-  "dcterms:issued": "2025",
+  "dcterms:issued": "2026",
   "dcterms:isPartOf": "Glasgow Mathematical Journal",
   "bibo:pages": "1-10",
   "bibo:doi": "10.1017/S0017089526101050",

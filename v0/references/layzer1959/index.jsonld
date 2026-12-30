@@ -22,8 +22,8 @@
   "dcterms:issued": "1959",
   "dcterms:isPartOf": "Annals of Physics",
   "bibo:volume": "8",
-  "bibo:issue": "3",
+  "bibo:issue": "2",
   "bibo:pages": "271-296",
-  "bibo:doi": "10.1016/0003-4916(59)90023-4",
-  "dcterms:identifier": "https://doi.org/10.1016/0003-4916(59)90023-4"
+  "bibo:doi": "10.1016/0003-4916(59)90023-5",
+  "dcterms:identifier": "https://doi.org/10.1016/0003-4916(59)90023-5"
 }

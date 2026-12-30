@@ -19,5 +19,7 @@
   "dcterms:creator": [
     "Garoufalidis, Stavros",
     "Wheeler, Campbell"
-  ]
+  ],
+  "dcterms:issued": "2022",
+  "dcterms:identifier": "https://arxiv.org/abs/2203.17029"
 }

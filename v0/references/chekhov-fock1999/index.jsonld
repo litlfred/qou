@@ -15,10 +15,10 @@
     "fabio:Work",
     "bibo:AcademicArticle"
   ],
-  "dcterms:title": "Quantum Teichmüller spaces",
+  "dcterms:title": "A quantum Teichmüller space",
   "dcterms:creator": [
-    "Chekhov, Leonid O.",
-    "Fock, Vladimir V."
+    "Fock, Vladimir V.",
+    "Chekhov, Leonid O."
   ],
   "dcterms:issued": "1999",
   "dcterms:isPartOf": "Theoretical and Mathematical Physics",

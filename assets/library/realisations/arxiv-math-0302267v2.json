@@ -176,17 +176,17 @@
     {
      "path": "folio/quantum-observable-universe/appendix-surreals",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/appendix-surreals"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/appendix-surreals"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/mass-archimedean-realisation"
     },
     {
      "path": "folio/speculative-open-problems/riemann-hypothesis-framing",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/speculative-open-problems/riemann-hypothesis-framing"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/speculative-open-problems/riemann-hypothesis-framing"
     }
    ]
   }
@@ -198,6 +198,8 @@
    "Pierre Deligne",
    "Alexander B. Goncharov"
   ],
+  "issued": "2005",
+  "container": "Annales Scientifiques de l'École Normale Supérieure",
   "url": "https://arxiv.org/abs/math/0302267"
  }
 }

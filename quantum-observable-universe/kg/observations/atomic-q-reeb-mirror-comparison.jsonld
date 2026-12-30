@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/prop-no-free-scale"
   ],
   "cites": [
-    "references/ame2020"
+    "references/ame2020",
+    "references/ame2020tables"
   ],
   "tags": [
     "mass-theory",

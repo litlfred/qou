@@ -21,5 +21,9 @@
   ],
   "dcterms:issued": "2012",
   "dcterms:isPartOf": "Communications in Mathematical Physics",
-  "dcterms:identifier": "https://arxiv.org/abs/1101.1869"
+  "bibo:volume": "312",
+  "bibo:issue": "3",
+  "bibo:pages": "833-845",
+  "bibo:doi": "10.1007/s00220-011-1391-x",
+  "dcterms:identifier": "https://arxiv.org/abs/1104.3615"
 }

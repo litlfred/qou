@@ -13,12 +13,17 @@
   "@id": "https://litlfred.github.io/qou/v0/references/bruguieres-virelizier2008",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
-  "dcterms:title": "CATEGORICAL CENTERS AND RESHETIKHIN-TURAEV INVARIANTS",
+  "dcterms:title": "Categorical centers and Reshetikhin-Turaev invariants",
   "dcterms:creator": [
     "Bruguières, Alain",
     "Virelizier, Alexis"
   ],
+  "dcterms:issued": "2008",
+  "dcterms:isPartOf": "Acta Mathematica Vietnamica",
+  "bibo:volume": "33",
+  "bibo:issue": "3",
+  "bibo:pages": "255-277",
   "dcterms:identifier": "https://arxiv.org/abs/0812.2426"
 }

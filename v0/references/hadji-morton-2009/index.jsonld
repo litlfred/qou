@@ -20,6 +20,11 @@
     "Hadji, Richard J.",
     "Morton, Hugh R."
   ],
-  "dcterms:issued": "2009",
+  "dcterms:issued": "2006",
+  "dcterms:isPartOf": "Mathematical Proceedings of the Cambridge Philosophical Society",
+  "bibo:volume": "141",
+  "bibo:issue": "1",
+  "bibo:pages": "81-100",
+  "bibo:doi": "10.1017/S0305004105009047",
   "dcterms:identifier": "https://arxiv.org/abs/math/0408078"
 }

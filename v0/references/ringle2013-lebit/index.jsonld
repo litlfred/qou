@@ -15,11 +15,11 @@
     "fabio:Work",
     "bibo:AcademicArticle"
   ],
-  "dcterms:title": "Penning trap mass spectrometry at NSCL and FRIB",
+  "dcterms:title": "Penning trap mass spectrometry of rare isotopes produced via projectile fragmentation at the LEBIT facility",
   "dcterms:creator": [
     "Ringle, Ryan",
-    "Bollen, Georg",
-    "Schwarz, Stefan"
+    "Schwarz, Stefan",
+    "Bollen, Georg"
   ],
   "dcterms:issued": "2013",
   "dcterms:isPartOf": "International Journal of Mass Spectrometry",

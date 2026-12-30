@@ -24,18 +24,20 @@
     {
      "path": "folio/speculative-open-problems/q-geometric-langlands",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/speculative-open-problems/q-geometric-langlands"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/speculative-open-problems/q-geometric-langlands"
     }
    ]
   }
  },
  "source": {
-  "title": "TRIANGULATION INDEPENDENT PTOLEMY VARIETIES",
+  "title": "Triangulation independent Ptolemy varieties",
   "reference": "goerner2015",
   "authors": [
-   "MATTHIAS GOERNER",
-   "CHRISTIAN K. ZICKERT"
+   "Matthias Goerner",
+   "Christian K. Zickert"
   ],
+  "issued": "2018",
+  "container": "Mathematische Zeitschrift",
   "url": "https://arxiv.org/abs/1507.03238"
  }
 }

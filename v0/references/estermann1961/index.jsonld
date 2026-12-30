@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/estermann1961",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "On Kloosterman's sum",
+  "dcterms:creator": [
+    "Estermann, Theodor"
+  ],
+  "dcterms:issued": "1961",
+  "dcterms:isPartOf": "Mathematika",
+  "bibo:volume": "8",
+  "bibo:issue": "1",
+  "bibo:pages": "83-86",
+  "bibo:doi": "10.1112/S0025579300002187"
+}

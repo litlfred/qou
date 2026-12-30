@@ -68,16 +68,7 @@
       "layer": "L2",
       "text": "**Gangl, Theorem 17**: Goncharov's conjecture holds for `V₀`. There is a combination of at most `122`\nvalues of `Li₄` with the symbol of `I_{3,1}(V₀(x, y), z)` modulo products."
      },
-     "usedBy": [
-      {
-       "label": "conj:gb-depth-period-correspondence",
-       "title": "GS-depth $\\\\leftrightarrow$ Goncharov period-depth correspondence",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-archimedean-realisation/gb-depth-period-correspondence.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#conj:gb-depth-period-correspondence"
-      }
-     ]
+     "usedBy": []
     }
    ],
    "excerpt": {
@@ -128,22 +119,22 @@
     {
      "path": "folio/quantum-observable-universe/appendix-formalisation-notes",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/appendix-formalisation-notes"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/appendix-formalisation-notes"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Polylog",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/lean/MathlibExt/Polylog"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/lean/MathlibExt/Polylog"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/LiOneOne",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/LiOneOne"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/LiOneOne"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/mass-archimedean-realisation"
     }
    ]
   }

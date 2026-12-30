@@ -13,9 +13,9 @@
   "@id": "https://litlfred.github.io/qou/v0/references/crew2023",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
-  "dcterms:title": "RESURGENCE, HABIRO ELEMENTS AND STRANGE IDENTITIES",
+  "dcterms:title": "Resurgence, Habiro elements and strange identities",
   "dcterms:creator": [
     "Crew, Samuel",
     "Fantini, Veronica",
@@ -23,6 +23,11 @@
     "Osburn, Robert",
     "Wheeler, Campbell"
   ],
-  "dcterms:issued": "2023",
+  "dcterms:issued": "2025",
+  "dcterms:isPartOf": "Communications in Number Theory and Physics",
+  "bibo:volume": "19",
+  "bibo:issue": "2",
+  "bibo:pages": "289-317",
+  "bibo:doi": "10.4310/CNTP.250531025857",
   "dcterms:identifier": "https://arxiv.org/abs/2304.07001"
 }

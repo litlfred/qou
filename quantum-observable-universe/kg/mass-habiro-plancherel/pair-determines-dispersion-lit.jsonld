@@ -28,7 +28,7 @@
     "references/heckman-opdam1987",
     "references/koornwinder1990",
     "references/koelink1994",
-    "references/koelink-stokman-2003",
+    "references/stokman2005",
     "references/letzter2001",
     "references/kolb2014",
     "references/cherednik1995",
@@ -37,7 +37,7 @@
     "references/rosso-jones1993",
     "references/garoufalidis-le-2005",
     "references/hikami2004torus",
-    "references/tran2014"
+    "references/tran2013"
   ],
   "tags": [
     "askey-scheme",

@@ -1,0 +1,25 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/cremona1997",
+  "@type": [
+    "fabio:Work",
+    "bibo:Book"
+  ],
+  "dcterms:title": "Algorithms for Modular Elliptic Curves",
+  "dcterms:creator": [
+    "Cremona, J. E."
+  ],
+  "dcterms:issued": "1997",
+  "dcterms:publisher": "Cambridge University Press",
+  "bibo:isbn": "0-521-59820-6"
+}

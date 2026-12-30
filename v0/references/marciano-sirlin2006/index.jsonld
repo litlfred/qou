@@ -17,10 +17,13 @@
   ],
   "dcterms:title": "Improved calculation of electroweak radiative corrections and the value of $V_{ud}$",
   "dcterms:creator": [
-    "Marciano, Sirlin"
+    "Marciano, W. J.",
+    "Sirlin, A."
   ],
   "dcterms:issued": "2006",
   "dcterms:isPartOf": "Physical Review Letters",
   "bibo:volume": "96",
-  "bibo:pages": "032002"
+  "bibo:issue": "3",
+  "bibo:pages": "032002",
+  "bibo:doi": "10.1103/PhysRevLett.96.032002"
 }

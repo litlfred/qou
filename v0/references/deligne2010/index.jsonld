@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/deligne2010",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Le groupe fondamental unipotent motivique de $\\mathbb{G}_m - \\mu_N$, pour $N = 2, 3, 4, 6$ ou $8$",
+  "dcterms:creator": [
+    "Deligne, Pierre"
+  ],
+  "dcterms:issued": "2010",
+  "dcterms:isPartOf": "Publications Mathématiques de l'IHÉS",
+  "bibo:volume": "112",
+  "bibo:pages": "101-141",
+  "bibo:doi": "10.1007/s10240-010-0027-6"
+}

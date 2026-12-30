@@ -269,28 +269,28 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-surreals",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/appendix-surreals"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/appendix-surreals"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta/Corollary15",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta/Corollary15"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta/Corollary15"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/mass-archimedean-realisation"
     }
    ]
   }
  },
  "source": {
-  "title": "RESURGENCE, HABIRO ELEMENTS AND STRANGE IDENTITIES",
+  "title": "Resurgence, Habiro elements and strange identities",
   "reference": "crew2023",
   "authors": [
    "Samuel Crew",
@@ -299,7 +299,8 @@
    "Robert Osburn",
    "Campbell Wheeler"
   ],
-  "issued": "2023",
+  "issued": "2025",
+  "container": "Communications in Number Theory and Physics",
   "url": "https://arxiv.org/abs/2304.07001"
  }
 }

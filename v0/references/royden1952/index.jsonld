@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/royden1952",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Harmonic functions on open Riemann surfaces",
+  "dcterms:creator": [
+    "Royden, H. L."
+  ],
+  "dcterms:issued": "1952",
+  "dcterms:isPartOf": "Transactions of the American Mathematical Society",
+  "bibo:volume": "73",
+  "bibo:pages": "40-94",
+  "bibo:doi": "10.2307/1990823",
+  "dcterms:identifier": "https://zbmath.org/?q=an:0049.17806"
+}

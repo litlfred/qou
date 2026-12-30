@@ -25,6 +25,8 @@
   "dcterms:issued": "1995",
   "dcterms:isPartOf": "Atomic Data and Nuclear Data Tables",
   "bibo:volume": "59",
-  "bibo:pages": "185",
+  "bibo:issue": "2",
+  "bibo:pages": "185-381",
+  "bibo:doi": "10.1006/adnd.1995.1002",
   "dcterms:identifier": "https://arxiv.org/abs/nucl-th/9308022"
 }

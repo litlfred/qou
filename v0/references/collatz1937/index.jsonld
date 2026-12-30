@@ -19,7 +19,10 @@
   "dcterms:creator": [
     "Collatz, Lothar"
   ],
-  "dcterms:issued": "1937",
-  "dcterms:isPartOf": "Journal für die reine und angewandte Mathematik",
-  "dcterms:identifier": "https://en.wikipedia.org/wiki/Collatz_conjecture"
+  "dcterms:issued": "1986",
+  "dcterms:isPartOf": "J. Qufu Norm. Univ., Nat. Sci. Ed.",
+  "bibo:volume": "12",
+  "bibo:issue": "3",
+  "bibo:pages": "9-11",
+  "dcterms:language": "zh"
 }

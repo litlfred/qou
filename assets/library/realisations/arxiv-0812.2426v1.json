@@ -42,28 +42,30 @@
     {
      "path": "folio/quantum-observable-universe/introduction",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/introduction"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/introduction"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-formalisation-notes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/appendix-formalisation-notes"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/appendix-formalisation-notes"
     },
     {
      "path": "folio/quantum-observable-universe/fluid-dynamics",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/fluid-dynamics"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/fluid-dynamics"
     }
    ]
   }
  },
  "source": {
-  "title": "CATEGORICAL CENTERS AND RESHETIKHIN-TURAEV INVARIANTS",
+  "title": "Categorical centers and Reshetikhin-Turaev invariants",
   "reference": "bruguieres-virelizier2008",
   "authors": [
    "Alain Bruguières",
    "Alexis Virelizier"
   ],
+  "issued": "2008",
+  "container": "Acta Mathematica Vietnamica",
   "url": "https://arxiv.org/abs/0812.2426"
  }
 }

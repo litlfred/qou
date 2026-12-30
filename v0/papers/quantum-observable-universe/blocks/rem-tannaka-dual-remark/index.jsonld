@@ -18,6 +18,7 @@
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-tannaka-dual",
   "cites": [
+    "references/saavedra-rivano1972",
     "references/deligne1990"
   ],
   "tags": [

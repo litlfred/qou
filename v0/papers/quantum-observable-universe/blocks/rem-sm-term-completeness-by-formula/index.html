@@ -31,6 +31,8 @@
     "papers/quantum-observable-universe/blocks/def-nuclear-isospin",
     "papers/quantum-observable-universe/blocks/prop-sm-isospin-from-strands",
     "papers/quantum-observable-universe/blocks/prop-sm-isospin-from-colour",
+    "papers/quantum-observable-universe/blocks/prop-sm-bond-from-colour",
+    "papers/quantum-observable-universe/blocks/prop-sm-term-lists",
     "papers/quantum-observable-universe/blocks/conj-proton-borromean-assembly",
     "papers/quantum-observable-universe/blocks/conj-muon-lepton-relation",
     "papers/quantum-observable-universe/blocks/rem-alpha-decay-gamow-tunneling",
@@ -82,7 +84,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-sm-term-completeness-by-formula</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:sm-term-completeness-by-formula">en/quantum-observable-universe/#rem:sm-term-completeness-by-formula</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark C.131</span> <strong>Formula by formula.</strong> <strong>How to read the table.</strong> The three results above say which terms can occur, under the assumptions listed at the end. They do not settle the size of a term. The last column says what is missing before a list can be called complete.</p>
+<p><span class="fa-block-kind">Remark C.142</span> <strong>Formula by formula.</strong> <strong>How to read the table.</strong> The results above say which terms can occur, under the assumptions listed at the end. They do not settle the size of a term. The last column says what is missing before a list can be called complete.</p>
 <table>
 <thead>
 <tr>
@@ -94,6 +96,12 @@ addEventListener("DOMContentLoaded", () => {
 </thead>
 <tbody>
 <tr>
+<td>Elementary fermion mass</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:sm-term-lists">four pairs with one Higgs factor, the right-handed neutrino with itself, and the lepton doublet with itself with two Higgs factors</a></td>
+<td>the grid fixes the pairs</td>
+<td>the list of pairs is complete with no or one Higgs factor, and for two weak doublets with two; more factors are not listed, and the sizes are not fixed</td>
+</tr>
+<tr>
 <td>Charged lepton mass</td>
 <td>the lepton is a link of two components, so one term for each component and one for the pair</td>
 <td>for the muon, a <a href="../../../../../en/quantum-observable-universe/#conj:muon-lepton-relation">relation</a> read from a different knot</td>
@@ -101,15 +109,15 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 <tr>
 <td>Proton mass</td>
-<td>in the link picture the three components are unlinked in pairs, so one term on all three; in the sector picture two quarks also have a colour factor</td>
+<td>in the link picture the three components are unlinked in pairs, so <a href="../../../../../en/quantum-observable-universe/#prop:sm-term-lists">three single terms and one on all three</a>; in the sector picture two quarks also have a colour factor</td>
 <td>a <a href="../../../../../en/quantum-observable-universe/#conj:proton-borromean-assembly">term on the whole Borromean link, and a constant <code class="language-math math-inline">-12\,m_e</code></a></td>
-<td>the formula is a hypothesis; the constant is not explained by either picture; it is not shown that the formula adds up over parts</td>
+<td>the formula is a hypothesis, and it is not shown that it adds up over parts. If it does, the constant is shared between the three single terms and the term on all three, and the lists do not say how</td>
 </tr>
 <tr>
 <td>Binding of a nucleus</td>
-<td>colour gives no pair factor between nucleons, because they are neutral; the weak sector may give one; terms on larger clusters</td>
+<td>colour gives no pair factor between nucleons, because they are neutral; the weak sector may give one; for the cells of the formula, <a href="../../../../../en/quantum-observable-universe/#prop:sm-term-lists">terms on clusters near one cell</a></td>
 <td>electric repulsion on pairs, and <a href="../../../../../en/quantum-observable-universe/#alg:tetrahedral-simplicial-nuclear-binding">bonds, triangles, tetrahedra, hinges and a shift for closed belts</a></td>
-<td>not complete, see below</td>
+<td>the list for the bonds, triangles, tetrahedra and hinges of the formula is complete; the formula itself is not shown to be, see below</td>
 </tr>
 <tr>
 <td>Beta decay</td>
@@ -119,15 +127,15 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 <tr>
 <td>Alpha decay</td>
-<td>the energy released is a difference of three bindings</td>
+<td>the energy released has <a href="../../../../../en/quantum-observable-universe/#prop:sm-term-lists">one term for each cluster that meets both the alpha particle and the rest, and the energies of settling</a>; among them are <code class="language-math math-inline">2(Z-2)</code> electric pairs</td>
 <td><a href="../../../../../en/quantum-observable-universe/#rem:alpha-decay-gamow-tunneling">that energy, and tunnelling through the electric barrier</a></td>
 <td>the open terms of binding, the contact radius, the rate of attempts, and the chance that the alpha particle forms</td>
 </tr>
 <tr>
 <td>Fine-structure constant <code class="language-math math-inline">\alpha</code></td>
-<td>the response of every charged particle, to every order in <code class="language-math math-inline">\alpha</code></td>
+<td>the response of every charged particle, to every order in <code class="language-math math-inline">\alpha</code>; <a href="../../../../../en/quantum-observable-universe/#prop:sm-term-lists">loops with an odd number of photons give nothing</a></td>
 <td><a href="../../../../../en/quantum-observable-universe/#conj:alpha-em-two-loop-bloch-schwinger">terms up to the second order</a></td>
-<td>the formula is a conjecture, and no bound on the higher orders is known</td>
+<td>the list has terms at every order, see below; the formula is a conjecture, and no bound on the higher orders is known</td>
 </tr>
 <tr>
 <td>Running couplings, one loop</td>
@@ -137,13 +145,15 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 </tbody>
 </table>
-<p><strong>Why binding is not complete.</strong></p>
+<p><strong>Binding.</strong> The <a href="../../../../../en/quantum-observable-universe/#alg:tetrahedral-simplicial-nuclear-binding">formula</a> is a sum over electric pairs and over cells: bonds, triangles, tetrahedra and hinges, each weighted by a cap that sees the neighbours of its corners, and a shift for closed belts. With the sites and the kinds of nucleon held fixed, the part from the first four kinds of cell has the form of item 3 of the <a href="../../../../../en/quantum-observable-universe/#prop:sm-term-lists">lists</a>. So all terms of that part are known. They sit on clusters made of one cell and some neighbours of its corners. A cluster in which every site has at most three neighbours has a term only if it is a cell. The first new terms are on five sites. Take a site with four neighbours that do not touch each other, and bonds of equal strength. Each bond has weight <code class="language-math math-inline">\sqrt{3/4}</code>, and the term on these five sites is <code class="language-math math-inline">\sqrt{12} - 4 \approx -0.54</code> bonds. So these terms are not small, and they belong to the formula. The shift for closed belts is switched on by a count over the whole nucleus, so its neighbourhood is the whole nucleus, and the lists put no bound on its clusters. What is not shown is that the formula has every term that nature allows:</p>
 <ul>
-<li><em>The bond uses other labels.</em> The bond between two nucleons is read in the channels of <a href="../../../../../en/quantum-observable-universe/#def:nuclear-isospin">nuclear isospin</a>, the weight of a module <code class="language-math math-inline">F</code> that is a second copy of the module of <code class="language-math math-inline">V</code> and is kept separate from it. The cells of the nucleus are also sorted by spin. <a href="../../../../../en/quantum-observable-universe/#def:standard-model">The definition of the Standard Model</a> has no strands beyond <code class="language-math math-inline">L</code>, <code class="language-math math-inline">V</code> and <code class="language-math math-inline">W</code>, so the three sectors do not reach the bond as it stands. <a href="../../../../../en/quantum-observable-universe/#prop:sm-isospin-from-strands">Within one generation the weight of <code class="language-math math-inline">F</code> comes from the three strands, but no exact symmetry exchanges the right-handed up and down quarks</a>, as long as hypercharge tells them apart. Conservation of charge alone allows the bond and leaves six entries for a pair of nucleons. The exact symmetry of <code class="language-math math-inline">F</code> would leave two, and it is a further assumption.</li>
-<li><em>Larger clusters.</em> The cap on bonds for each nucleon couples a nucleon to all its neighbours. It makes terms on larger clusters that are not listed or bounded. The terms of octahedra and of quartets are open as well.</li>
+<li><em>The bond uses other labels.</em> The bond between two nucleons is read in the channels of <a href="../../../../../en/quantum-observable-universe/#def:nuclear-isospin">nuclear isospin</a>, the weight of a module <code class="language-math math-inline">F</code> that is a second copy of the module of <code class="language-math math-inline">V</code> and is kept separate from it. The cells of the nucleus are also sorted by spin. <a href="../../../../../en/quantum-observable-universe/#def:standard-model">The definition of the Standard Model</a> has no strands beyond <code class="language-math math-inline">L</code>, <code class="language-math math-inline">V</code> and <code class="language-math math-inline">W</code>, so the three sectors do not reach the bond as it stands. <a href="../../../../../en/quantum-observable-universe/#prop:sm-isospin-from-strands">Within one generation the weight of <code class="language-math math-inline">F</code> comes from the three strands, but no exact symmetry exchanges the right-handed up and down quarks</a>, as long as hypercharge tells them apart. Conservation of charge alone allows the bond and leaves six entries for a pair of nucleons. The exact symmetry of <code class="language-math math-inline">F</code> would leave two, and it is a further assumption. The <code class="language-math math-inline">q</code> of the bond <a href="../../../../../en/quantum-observable-universe/#prop:sm-bond-from-colour">is the <code class="language-math math-inline">q</code> of colour</a>, if quarks are antisymmetric for the braiding of colour, one rule of exchange holds for all quarks wherever they are, and the bond respects that exchange. Colour alone does not force the second condition. Two numbers for each pair stay open.</li>
+<li><em>Larger clusters.</em> The terms made by the cap are listed. That the cap is <code class="language-math math-inline">\min(1, 3/\deg)</code> is a condition of the formula and is not derived. The terms of octahedra and of quartets are open.</li>
 <li><em>The weak sector.</em> No pair term of the weak sector between nucleons is in the formula, and none is shown to be zero.</li>
 <li><em>The electric term.</em> It is assumed to be a sum over pairs. Then it has no terms on three or more protons, by <a href="../../../../../en/quantum-observable-universe/#prop:sm-many-body-terms">the count for pairs</a>. That it has this form is not derived from the sectors, because electric charge combines hypercharge with weak isospin.</li>
 </ul>
+<p><strong>Alpha decay.</strong> Held in place, the rest of the nucleus and the alpha particle lose the terms on clusters that meet both. The two parts then settle, and this is a separate term. The <a href="../../../../../en/quantum-observable-universe/#rem:alpha-decay-gamow-tunneling">formula</a> takes the energy released as a difference of three bindings, so it has both. The rate is not a sum of terms. It is a product of the chance that the alpha particle forms, the rate of attempts and the chance to pass the barrier. The first factor is read off as what is left when the other two are divided out. So it also takes up the errors of the other two, and it is larger than one for three of the six nuclides in the <a href="../../../../../en/quantum-observable-universe/#rem:alpha-decay-gamow-tunneling">table</a>. The list of factors is therefore not shown to be complete.</p>
+<p><strong>The fine-structure constant.</strong> The constant <code class="language-math math-inline">1/\alpha</code> is a bare value plus the response of the vacuum. The bare value is one term, which these lists do not explain. Suppose the response is computed from closed loops of charged particles joined by photons. A loop with <code class="language-math math-inline">k</code> photon ends gives a sum of <code class="language-math math-inline">Q^k</code> weighted by mass, and it vanishes for odd <code class="language-math math-inline">k</code>. Leave out diagrams that fall apart when one photon is cut. Then the response has at order <code class="language-math math-inline">\alpha^0</code> in <code class="language-math math-inline">1/\alpha</code> one loop with two ends, the order <code class="language-math math-inline">\alpha</code> one loop with four, and the order <code class="language-math math-inline">\alpha^2</code> either one loop with six or a loop with four and a loop with two. At every order there is at least one allowed term, a single loop with all the ends, so the list does not stop. The <a href="../../../../../en/quantum-observable-universe/#conj:alpha-em-two-loop-bloch-schwinger">formula</a> stops at <code class="language-math math-inline">\alpha^2</code> in <code class="language-math math-inline">1/\alpha</code>, and its coefficients are not sorted by these loops. Corrections from the strong and weak sectors come on top.</p>
 <p><strong>What is assumed throughout.</strong></p>
 <ul>
 <li>The three strands and their independence, as in <a href="../../../../../en/quantum-observable-universe/#def:standard-model">axiom S0</a>.</li>
@@ -159,7 +169,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>rem:sm-term-completeness-by-formula</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Formula by formula</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-sm-pair-terms</li><li>papers/quantum-observable-universe/blocks/prop-sm-many-body-terms</li><li>papers/quantum-observable-universe/blocks/prop-sm-grid-terms</li><li>papers/quantum-observable-universe/blocks/def-standard-model</li><li>papers/quantum-observable-universe/blocks/def-nuclear-isospin</li><li>papers/quantum-observable-universe/blocks/prop-sm-isospin-from-strands</li><li>papers/quantum-observable-universe/blocks/prop-sm-isospin-from-colour</li><li>papers/quantum-observable-universe/blocks/conj-proton-borromean-assembly</li><li>papers/quantum-observable-universe/blocks/conj-muon-lepton-relation</li><li>papers/quantum-observable-universe/blocks/rem-alpha-decay-gamow-tunneling</li><li>papers/quantum-observable-universe/blocks/conj-decay-energy-scale</li><li>papers/quantum-observable-universe/blocks/conj-alpha-em-two-loop-bloch-schwinger</li><li>papers/quantum-observable-universe/blocks/alg-tetrahedral-simplicial-nuclear-binding</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-sm-pair-terms</li><li>papers/quantum-observable-universe/blocks/prop-sm-many-body-terms</li><li>papers/quantum-observable-universe/blocks/prop-sm-grid-terms</li><li>papers/quantum-observable-universe/blocks/def-standard-model</li><li>papers/quantum-observable-universe/blocks/def-nuclear-isospin</li><li>papers/quantum-observable-universe/blocks/prop-sm-isospin-from-strands</li><li>papers/quantum-observable-universe/blocks/prop-sm-isospin-from-colour</li><li>papers/quantum-observable-universe/blocks/prop-sm-bond-from-colour</li><li>papers/quantum-observable-universe/blocks/prop-sm-term-lists</li><li>papers/quantum-observable-universe/blocks/conj-proton-borromean-assembly</li><li>papers/quantum-observable-universe/blocks/conj-muon-lepton-relation</li><li>papers/quantum-observable-universe/blocks/rem-alpha-decay-gamow-tunneling</li><li>papers/quantum-observable-universe/blocks/conj-decay-energy-scale</li><li>papers/quantum-observable-universe/blocks/conj-alpha-em-two-loop-bloch-schwinger</li><li>papers/quantum-observable-universe/blocks/alg-tetrahedral-simplicial-nuclear-binding</li></ul></dd>
 <dt>tags</dt><dd><ul><li>completeness</li><li>mass</li><li>binding</li><li>beta-decay</li><li>alpha-decay</li><li>fine-structure</li><li>running-coupling</li></ul></dd>
 <dt>text</dt><dd>sm-term-completeness-by-formula.md</dd>
 <dt>provenance</dt><dd>authored</dd>

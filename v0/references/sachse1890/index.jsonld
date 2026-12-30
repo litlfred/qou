@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/sachse1890",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Ueber die geometrischen Isomerien der Hexamethylenderivate",
+  "dcterms:creator": [
+    "Sachse, H."
+  ],
+  "dcterms:issued": "1890",
+  "dcterms:isPartOf": "Berichte der deutschen chemischen Gesellschaft",
+  "bibo:volume": "23",
+  "bibo:issue": "1",
+  "bibo:pages": "1363-1370",
+  "bibo:doi": "10.1002/cber.189002301216"
+}

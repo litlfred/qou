@@ -21,7 +21,7 @@
   "interprets": "papers/speculative-open-problems/blocks/conj-p-vs-np-boundary",
   "cites": [
     "references/jaeger1990",
-    "references/grochow2017"
+    "references/burgisser2019"
   ],
   "tags": [
     "P-vs-NP",

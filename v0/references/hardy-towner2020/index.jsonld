@@ -17,10 +17,13 @@
   ],
   "dcterms:title": "Superallowed $0^+ \\to 0^+$ nuclear beta decays: 2020 critical survey, with implications for $V_{ud}$ and CKM unitarity",
   "dcterms:creator": [
-    "Hardy, Towner"
+    "Hardy, J. C.",
+    "Towner, I. S."
   ],
   "dcterms:issued": "2020",
   "dcterms:isPartOf": "Physical Review C",
   "bibo:volume": "102",
-  "bibo:pages": "045501"
+  "bibo:issue": "4",
+  "bibo:pages": "045501",
+  "bibo:doi": "10.1103/PhysRevC.102.045501"
 }

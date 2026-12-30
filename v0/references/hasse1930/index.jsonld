@@ -22,6 +22,7 @@
   "dcterms:issued": "1930",
   "dcterms:isPartOf": "Mathematische Zeitschrift",
   "bibo:volume": "32",
-  "bibo:pages": "456-464",
+  "bibo:issue": "1",
+  "bibo:pages": "458-464",
   "bibo:doi": "10.1007/BF01194645"
 }

@@ -13,11 +13,17 @@
   "@id": "https://litlfred.github.io/qou/v0/references/lovejoy-osburn",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "The colored Jones polynomial and Kontsevich-Zagier series for double twist knots",
   "dcterms:creator": [
     "Lovejoy, Jeremy",
     "Osburn, Robert"
-  ]
+  ],
+  "dcterms:issued": "2021",
+  "dcterms:isPartOf": "Journal of Knot Theory and Its Ramifications",
+  "bibo:volume": "30",
+  "bibo:issue": "5",
+  "bibo:pages": "2150031",
+  "bibo:doi": "10.1142/S0218216521500310"
 }

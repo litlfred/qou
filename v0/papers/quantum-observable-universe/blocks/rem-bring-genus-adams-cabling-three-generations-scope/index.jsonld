@@ -19,9 +19,10 @@
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-bring-genus-adams-cabling-three-generations",
   "cites": [
-    "references/bring1786",
-    "references/klein1884ikosaeder",
-    "references/seifert1935"
+    "references/seifert1950",
+    "references/edge1978",
+    "references/riera-rodriguez-1992",
+    "references/braden-disney-hogg-2022"
   ],
   "tags": [
     "eightfold-way",

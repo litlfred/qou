@@ -17,8 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-sw-period-residue-sum-circle"
   ],
   "cites": [
-    "references/ahlfors1979",
-    "references/forster1981"
+    "references/ahlfors1979"
   ],
   "text": "sw-period-residue-sum-circle-proof.md",
   "provenance": "authored"

@@ -22,9 +22,10 @@
     "González-Meneses, Juan"
   ],
   "dcterms:issued": "2007",
-  "dcterms:isPartOf": "Groups, Geometry, and Dynamics",
-  "bibo:volume": "1",
-  "bibo:issue": "3",
-  "bibo:pages": "221-279",
+  "dcterms:isPartOf": "Journal of Algebra",
+  "bibo:volume": "316",
+  "bibo:issue": "2",
+  "bibo:pages": "746-776",
+  "bibo:doi": "10.1016/j.jalgebra.2007.02.002",
   "dcterms:identifier": "https://arxiv.org/abs/math/0609616"
 }

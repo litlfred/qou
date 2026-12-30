@@ -36,7 +36,8 @@
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-q-navier-stokes",
   "cites": [
-    "references/cardona2021"
+    "references/cardona2021",
+    "references/etnyre-ghrist2000"
   ],
   "tags": [
     "q-deformation",
@@ -81,7 +82,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-q-metric-contact-deformation</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:q-metric-contact-deformation">en/quantum-observable-universe/#rem:q-metric-contact-deformation</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark II.16.77</span> <strong><code class="language-math math-inline">q</code>-deformation as a contact metric change (Miranda picture).</strong> The Cardona–Miranda–Peralta-Salas–Presas <span class="cite" data-keys="cardona2021">[<a href="../../../../../en/folio-assistant-core/bibliography/references/cardona2021/">Cardona et al. 2021</a>]</span> procedure bridges steady Euler flow and contact-Reeb flow through a <strong>conformal change of metric</strong>. Given a divergence-free, non-vanishing Euler field <code class="language-math math-inline">X</code> on <code class="language-math math-inline">(M^3, g)</code>, rescaling <code class="language-math math-inline">X \mapsto X / |X|_g^2</code> and factoring the metric maps <code class="language-math math-inline">X</code> to the Reeb vector field of a contact form on <code class="language-math math-inline">(M^3, \tilde g)</code>. The dynamical universality derives from the contact structure, not the initial metric.</p>
+<p><span class="fa-block-kind">Remark II.16.77</span> <strong><code class="language-math math-inline">q</code>-deformation as a contact metric change (Miranda picture).</strong> The Cardona–Miranda–Peralta-Salas–Presas <span class="cite" data-keys="cardona2021">[<a href="../../../../../en/folio-assistant-core/bibliography/references/cardona2021/">Cardona et al. 2021</a>]</span> procedure bridges steady Euler flow and contact-Reeb flow through a <strong>conformal change of metric</strong>. Given a non-vanishing rotational Beltrami field <code class="language-math math-inline">X</code> on <code class="language-math math-inline">(M^3, g)</code>, a steady Euler field with <code class="language-math math-inline">\operatorname{curl} X = f X</code> for a function <code class="language-math math-inline">f</code> without zeros, the form <code class="language-math math-inline">g(X, \cdot)</code> is contact and the rescaling <code class="language-math math-inline">X \mapsto X / |X|_g^2</code> maps <code class="language-math math-inline">X</code> to its Reeb vector field, for a metric <code class="language-math math-inline">\tilde g</code> adapted to that form; conversely every Reeb field is such a Beltrami field for an adapted metric <span class="cite" data-keys="etnyre-ghrist2000">[<a href="../../../../../en/folio-assistant-core/bibliography/references/etnyre-ghrist2000/">Etnyre and Ghrist 2000</a>]</span>. The dynamical universality derives from the contact structure, not the initial metric.</p>
 <p>The QOU executes exactly this operation via the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether deformation parameter</a> <code class="language-math math-inline">q</code>. The <a href="../../../../../en/quantum-observable-universe/#def:q-navier-stokes"><code class="language-math math-inline">q</code>-Navier–Stokes equation</a> replaces the classical Riemannian inner product with the <code class="language-math math-inline">q</code>-deformed <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-frobenius-pairing">Frobenius pairing</a> (<a href="../../../../../en/quantum-observable-universe/#def:frobenius-hopf-aether">Frobenius–Hopf aether</a>). This gives a one-parameter family of metrics between:</p>
 <ul>
 <li>the <strong>full Levi-Civita connection</strong> (the "Euler-side" geometry representing Riemannian fluid flow), and</li>
@@ -136,7 +137,7 @@ The <a href="../../../../../en/quantum-observable-universe/#rem:q-ns-research-pr
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-reeb-contact-universal-computer</dd>
 <dt>foreshadows</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-ns-obstruction</li><li>papers/quantum-observable-universe/blocks/prop-core-levi-form</li><li>papers/quantum-observable-universe/blocks/rem-hyperbolic-overlap-saturation</li><li>papers/quantum-observable-universe/blocks/rem-townsend-biot-savart-strain</li><li>papers/quantum-observable-universe/blocks/rem-q-ns-research-programme</li><li>papers/quantum-observable-universe/blocks/conj-q-ns-wellposedness</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-q-navier-stokes</dd>
-<dt>cites</dt><dd>references/cardona2021</dd>
+<dt>cites</dt><dd><ul><li>references/cardona2021</li><li>references/etnyre-ghrist2000</li></ul></dd>
 <dt>tags</dt><dd><ul><li>q-deformation</li><li>contact-geometry</li><li>metric-change</li><li>reeb</li><li>miranda</li><li>fluid-dynamics</li></ul></dd>
 <dt>text</dt><dd>q-metric-contact-deformation.md</dd>
 <dt>provenance</dt><dd>authored</dd>

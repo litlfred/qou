@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/atlas2023-wr-heavy-neutrino",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Search for heavy Majorana or Dirac neutrinos and right-handed $W$ gauge bosons in final states with charged leptons and jets in $pp$ collisions at $\\sqrt{s} = 13$ TeV with the ATLAS detector",
+  "dcterms:creator": [
+    "ATLAS Collaboration"
+  ],
+  "dcterms:issued": "2023",
+  "dcterms:isPartOf": "European Physical Journal C",
+  "bibo:volume": "83",
+  "bibo:pages": "1164",
+  "bibo:doi": "10.1140/epjc/s10052-023-12021-9"
+}

@@ -22,10 +22,9 @@
     "papers/quantum-observable-universe/blocks/prf-bring-genus-adams-cabling-three-generations"
   ],
   "cites": [
-    "references/bring1786",
-    "references/klein1884ikosaeder",
-    "references/seifert1935",
-    "references/jones1987"
+    "references/seifert1950",
+    "references/edge1978",
+    "references/braden-disney-hogg-2022"
   ],
   "tags": [
     "eightfold-way",

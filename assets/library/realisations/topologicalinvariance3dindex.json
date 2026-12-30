@@ -157,12 +157,12 @@
    "remark": 21
   },
   "citedBy": {
-   "files": 3,
+   "files": 2,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
-     "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/lean/QOU/Nuclear"
     }
    ]
   }

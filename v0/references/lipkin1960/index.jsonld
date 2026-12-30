@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/lipkin1960",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Collective motion in many-particle systems",
+  "dcterms:creator": [
+    "Lipkin, Harry J"
+  ],
+  "dcterms:issued": "1960",
+  "dcterms:isPartOf": "Annals of Physics",
+  "bibo:volume": "9",
+  "bibo:issue": "2",
+  "bibo:pages": "272-291",
+  "bibo:doi": "10.1016/0003-4916(60)90032-4"
+}

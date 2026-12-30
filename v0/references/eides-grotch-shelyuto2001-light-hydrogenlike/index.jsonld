@@ -21,5 +21,11 @@
     "Grotch, Howard",
     "Shelyuto, Valery A."
   ],
-  "dcterms:issued": "2001"
+  "dcterms:issued": "2001",
+  "dcterms:isPartOf": "Physics Reports",
+  "bibo:volume": "342",
+  "bibo:issue": "2-3",
+  "bibo:pages": "63-261",
+  "bibo:doi": "10.1016/S0370-1573(00)00077-6",
+  "dcterms:identifier": "https://arxiv.org/abs/hep-ph/0002158"
 }

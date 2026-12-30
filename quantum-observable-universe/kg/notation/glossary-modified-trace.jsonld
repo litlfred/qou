@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Modified trace",
   "cites": [
-    "references/geer-patureau-mirand-turaev-2009"
+    "references/geer-patureau-mirand-turaev-2009",
+    "references/geer-patureau-mirand-virelizier2011"
   ],
   "tags": [
     "glossary",

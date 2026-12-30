@@ -20,5 +20,11 @@
     "Deligne, Pierre",
     "Goncharov, Alexander B."
   ],
+  "dcterms:issued": "2005",
+  "dcterms:isPartOf": "Annales Scientifiques de l'École Normale Supérieure",
+  "bibo:volume": "38",
+  "bibo:issue": "1",
+  "bibo:pages": "1-56",
+  "bibo:doi": "10.1016/j.ansens.2004.11.001",
   "dcterms:identifier": "https://arxiv.org/abs/math/0302267"
 }

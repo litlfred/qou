@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-frame-soldering-details",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:frame-soldering-details",
+  "kind": "remark",
+  "title": "The soldering of the frame: what is derived",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-frame-connection",
+    "papers/quantum-observable-universe/blocks/prop-einstein-equation-frame-variation",
+    "papers/quantum-observable-universe/blocks/prop-qou-canonical-action"
+  ],
+  "cites": [
+    "references/bhowmick-mukhopadhyay2019",
+    "references/heckenberger-schmudgen1997",
+    "references/heckenberger-schmudgen1998"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "named-choice"
+  ],
+  "text": "frame-soldering-details.md",
+  "provenance": "authored"
+}

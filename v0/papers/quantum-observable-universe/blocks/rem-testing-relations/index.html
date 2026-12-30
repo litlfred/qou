@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:testing-relations</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-testing-relations",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:testing-relations",
+  "kind": "remark",
+  "title": "How experiment tests the relations of the Standard Model",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-beyond-by-relation",
+    "papers/quantum-observable-universe/blocks/rem-joined-strands-su5",
+    "papers/quantum-observable-universe/blocks/rem-beyond-standard-model-evidence",
+    "papers/quantum-observable-universe/blocks/rem-w-r-searches"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/rem-beyond-by-relation",
+  "cites": [
+    "references/nath2006",
+    "references/takenaka2020-superk",
+    "references/macro2002-monopoles",
+    "references/cms2020-dijet",
+    "references/atlas2019-dilepton",
+    "references/janot-jadach2020",
+    "references/kamlandzen2024",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "comparison",
+    "falsifiability",
+    "beyond-standard-model"
+  ],
+  "text": "testing-relations.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-testing-relations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:testing-relations</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-testing-relations</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:testing-relations">en/quantum-observable-universe/#rem:testing-relations</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark III.3.1</span> <strong>How experiment tests the relations of the Standard Model.</strong> <a href="../../../../../en/quantum-observable-universe/#rem:beyond-by-relation">The table by relation</a> says which assumption of the Standard Model each theory changes. This remark says how measurement can decide. Nothing here enters a proof.</p>
+<p><strong>Do the strands <code class="language-math math-inline">W</code> and <code class="language-math math-inline">V</code> mix?</strong> The theory with one strand of degree five, <a href="../../../../../en/quantum-observable-universe/#rem:joined-strands-su5"><code class="language-math math-inline">\mathrm{SU}(5)</code></a>, has three tests.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>If the strands are joined</th>
+<th>What is measured</th>
+<th>What it excludes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proton decay, <code class="language-math math-inline">p \to e^+\pi^0</code></td>
+<td>It happens. The lifetime grows with the fourth power of the mass <code class="language-math math-inline">M_X</code> of the new bosons <span class="cite" data-keys="nath2006">[<a href="../../../../../en/folio-assistant-core/bibliography/references/nath2006/">Nath and Fileviez Perez 2006</a>]</span>.</td>
+<td>None seen: more than <code class="language-math math-inline">2.4 \times 10^{34}</code> years at <code class="language-math math-inline">90\%</code> confidence <span class="cite" data-keys="takenaka2020-superk">[<a href="../../../../../en/folio-assistant-core/bibliography/references/takenaka2020-superk/">Takenaka and Super-Kamiokande Collaboration 2020</a>]</span>.</td>
+<td>Joining at too low an energy. A ten times larger <code class="language-math math-inline">M_X</code> gives a <code class="language-math math-inline">10^4</code> times longer lifetime.</td>
+</tr>
+<tr>
+<td>The three couplings</td>
+<td>They meet at one energy, up to the effect of heavy particles.</td>
+<td>They do not meet with the known particles alone. A ratio of slopes would have to be <code class="language-math math-inline">0.719(5)</code> and is <code class="language-math math-inline">0.53</code>. In the minimal model it is at most <code class="language-math math-inline">0.60</code>, once its heavy particles are heavy enough for the bound on proton decay <span class="cite" data-keys="nath2006">[<a href="../../../../../en/folio-assistant-core/bibliography/references/nath2006/">Nath and Fileviez Perez 2006</a>]</span>.</td>
+<td>The minimal model only. More particles can change the slopes.</td>
+</tr>
+<tr>
+<td>Magnetic monopoles</td>
+<td>They exist, with a mass above <code class="language-math math-inline">M_X</code>.</td>
+<td>None seen: a flux below <code class="language-math math-inline">1.4 \times 10^{-16}\;\mathrm{cm}^{-2}\,\mathrm{s}^{-1}\,\mathrm{sr}^{-1}</code> at <code class="language-math math-inline">90\%</code> confidence <span class="cite" data-keys="macro2002-monopoles">[<a href="../../../../../en/folio-assistant-core/bibliography/references/macro2002-monopoles/">MACRO Collaboration 2002</a>]</span>.</td>
+<td>No model by itself, because the theory does not fix how many there are.</td>
+</tr>
+</tbody>
+</table>
+<p>So the minimal <code class="language-math math-inline">\mathrm{SU}(5)</code> is excluded, and joined strands in general are not. The test is also one-sided. Seeing no decay moves the joining to a higher energy and never proves the strands independent. That is why independence is an axiom.</p>
+<p>A decay that is seen would show a process beyond the three forces. It would not by itself prove that the strands are joined, because <a href="../../../../../en/quantum-observable-universe/#rem:joined-strands-su5">the axioms leave room for such a coefficient</a>. The proportions of the decay modes, couplings that meet, and monopoles would have to agree with it.</p>
+<p><strong>The other rows.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Theory</th>
+<th>What to look for</th>
+<th>What is measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pati and Salam, F19</td>
+<td><code class="language-math math-inline">K_L \to \mu e</code></td>
+<td>None seen. The comparison is in <a href="../../../../../en/quantum-observable-universe/#rem:beyond-standard-model-evidence">the next remark</a>.</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\mathrm{SO}(10)</code></td>
+<td>Proton decay, and a heavy partner of the neutrino</td>
+<td>As for <code class="language-math math-inline">\mathrm{SU}(5)</code>.</td>
+</tr>
+<tr>
+<td>Left and right, F6</td>
+<td>The boson <code class="language-math math-inline">W_R</code></td>
+<td>None seen, <a href="../../../../../en/quantum-observable-universe/#rem:w-r-searches">with limits</a> that depend on the mass of the heavy neutrino.</td>
+</tr>
+<tr>
+<td>Chiral colour</td>
+<td>A heavy partner of the gluon that decays to two jets</td>
+<td>None seen. Masses from <code class="language-math math-inline">1.8</code> to <code class="language-math math-inline">6.6\;\mathrm{TeV}</code> are excluded at <code class="language-math math-inline">95\%</code> confidence in the benchmark model <span class="cite" data-keys="cms2020-dijet">[<a href="../../../../../en/folio-assistant-core/bibliography/references/cms2020-dijet/">CMS Collaboration 2020</a>]</span>.</td>
+</tr>
+<tr>
+<td>Elliptic colour</td>
+<td>Colour conserved only modulo <code class="language-math math-inline">3</code>, and gluons with a mass</td>
+<td>No sign of either. The strong force is described by exact <code class="language-math math-inline">\mathrm{SU}(3)</code> with eight massless gluons <span class="cite" data-keys="pdg2024">[<a href="../../../../../en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span>.</td>
+</tr>
+<tr>
+<td>A further line</td>
+<td>A <code class="language-math math-inline">Z'</code> boson that decays to two leptons</td>
+<td>None seen. Masses below <code class="language-math math-inline">4.8\;\mathrm{TeV}</code> are excluded for the benchmark <code class="language-math math-inline">Z'_\chi</code> <span class="cite" data-keys="atlas2019-dilepton">[<a href="../../../../../en/folio-assistant-core/bibliography/references/atlas2019-dilepton/">ATLAS Collaboration 2019</a>]</span>. The limit falls with the coupling, so a hidden line stays possible.</td>
+</tr>
+<tr>
+<td>A fourth generation</td>
+<td>A fourth light neutrino in the decay of the <code class="language-math math-inline">Z</code> boson</td>
+<td>The number of light neutrinos is <code class="language-math math-inline">2.9963(74)</code> <span class="cite" data-keys="janot-jadach2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/janot-jadach2020/">Janot and Jadach 2020</a>]</span>. This excludes a fourth generation with a light neutrino, not one with a heavy neutrino.</td>
+</tr>
+<tr>
+<td>Heavy neutrino mass, F10</td>
+<td>Double beta decay without neutrinos</td>
+<td>None seen: a half-life above <code class="language-math math-inline">3.8 \times 10^{26}</code> years for <code class="language-math math-inline">^{136}\mathrm{Xe}</code> at <code class="language-math math-inline">90\%</code> confidence <span class="cite" data-keys="kamlandzen2024">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kamlandzen2024/">Abe et al. 2025</a>]</span>.</td>
+</tr>
+<tr>
+<td>Equal weights, F8</td>
+<td><code class="language-math math-inline">\sin^2\theta_W</code> at the <code class="language-math math-inline">Z</code> mass</td>
+<td>In <a href="../../../../../en/quantum-observable-universe/#rem:beyond-standard-model-evidence">the next remark</a>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predictions-and-falsifiers/testing-relations.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predictions-and-falsifiers/testing-relations.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:testing-relations</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>How experiment tests the relations of the Standard Model</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-beyond-by-relation</li><li>papers/quantum-observable-universe/blocks/rem-joined-strands-su5</li><li>papers/quantum-observable-universe/blocks/rem-beyond-standard-model-evidence</li><li>papers/quantum-observable-universe/blocks/rem-w-r-searches</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/rem-beyond-by-relation</dd>
+<dt>cites</dt><dd><ul><li>references/nath2006</li><li>references/takenaka2020-superk</li><li>references/macro2002-monopoles</li><li>references/cms2020-dijet</li><li>references/atlas2019-dilepton</li><li>references/janot-jadach2020</li><li>references/kamlandzen2024</li><li>references/pdg2024</li></ul></dd>
+<dt>tags</dt><dd><ul><li>comparison</li><li>falsifiability</li><li>beyond-standard-model</li></ul></dd>
+<dt>text</dt><dd>testing-relations.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

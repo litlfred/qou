@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/kohn-rossi1965",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "On the Extension of Holomorphic Functions from the Boundary of a Complex Manifold",
+  "dcterms:creator": [
+    "Kohn, J. J.",
+    "Rossi, Hugo"
+  ],
+  "dcterms:issued": "1965",
+  "dcterms:isPartOf": "Annals of Mathematics",
+  "bibo:volume": "81",
+  "bibo:issue": "2",
+  "bibo:pages": "451",
+  "bibo:doi": "10.2307/1970624"
+}

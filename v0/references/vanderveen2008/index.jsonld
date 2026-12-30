@@ -20,9 +20,9 @@
     "van der Veen, Roland"
   ],
   "dcterms:issued": "2008",
-  "dcterms:isPartOf": "Algebraic & Geometric Topology",
-  "bibo:volume": "8",
-  "bibo:pages": "603-624",
-  "bibo:doi": "10.2140/agt.2008.8.603",
+  "dcterms:isPartOf": "Acta Mathematica Vietnamica",
+  "bibo:volume": "33",
+  "bibo:issue": "3",
+  "bibo:pages": "421-431",
   "dcterms:identifier": "https://arxiv.org/abs/math/0611181"
 }

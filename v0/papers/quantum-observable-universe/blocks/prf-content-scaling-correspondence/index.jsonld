@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding"
   ],
   "cites": [
-    "references/ram1997"
+    "references/ram1997",
+    "references/mathas1999"
   ],
   "text": "content-scaling-correspondence-proof.md",
   "provenance": "authored"

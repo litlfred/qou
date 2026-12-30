@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/prop-habiro-tail-archimedean-action"
   ],
   "cites": [
-    "references/lindemann1882"
+    "references/lindemann1882",
+    "references/kontsevich-zagier2001"
   ],
   "leanVerified": true,
   "text": "grothendieck-period-proton-pin-bridge-proof.md",

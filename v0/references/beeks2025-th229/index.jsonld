@@ -1,0 +1,43 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/beeks2025-th229",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Fine-structure constant sensitivity of the Th-229 nuclear clock transition",
+  "dcterms:creator": [
+    "Beeks, Kjeld",
+    "Kazakov, Georgy A.",
+    "Schaden, Fabian",
+    "Morawetz, Ira",
+    "Toscani De Col, L.",
+    "Riebner, Thomas",
+    "Bartokos, Michael",
+    "Šikorský, Tomáš",
+    "Schumm, Thorsten",
+    "Zhang, Chuankun",
+    "Ooi, Tian",
+    "Higgins, Jacob S.",
+    "Doyle, Jack F.",
+    "Ye, Jun",
+    "Safronova, Marianna S."
+  ],
+  "dcterms:issued": "2025",
+  "dcterms:isPartOf": "Nature Communications",
+  "bibo:volume": "16",
+  "bibo:issue": "1",
+  "bibo:pages": "9147",
+  "bibo:doi": "10.1038/s41467-025-64191-7",
+  "dcterms:identifier": "https://arxiv.org/abs/2407.17300"
+}

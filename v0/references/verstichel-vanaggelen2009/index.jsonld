@@ -15,7 +15,7 @@
     "fabio:Work",
     "bibo:AcademicArticle"
   ],
-  "dcterms:title": "Variational determination of the two-particle density matrix as a quantum many-body technique",
+  "dcterms:title": "Variational determination of the second-order density matrix for the isoelectronic series of beryllium, neon, and silicon",
   "dcterms:creator": [
     "Verstichel, Brecht",
     "van Aggelen, Helen",
@@ -24,10 +24,10 @@
     "Bultinck, Patrick"
   ],
   "dcterms:issued": "2009",
-  "dcterms:isPartOf": "Physical Review C",
+  "dcterms:isPartOf": "Physical Review A",
   "bibo:volume": "80",
   "bibo:issue": "3",
-  "bibo:pages": "034308",
-  "bibo:doi": "10.1103/PhysRevC.80.034308",
-  "dcterms:identifier": "https://arxiv.org/abs/0906.0384"
+  "bibo:pages": "032508",
+  "bibo:doi": "10.1103/PhysRevA.80.032508",
+  "dcterms:identifier": "https://arxiv.org/abs/0909.0225"
 }

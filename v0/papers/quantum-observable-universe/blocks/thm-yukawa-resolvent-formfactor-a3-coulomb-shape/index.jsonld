@@ -21,9 +21,7 @@
     "papers/quantum-observable-universe/blocks/prf-yukawa-resolvent-formfactor-a3-coulomb-shape"
   ],
   "cites": [
-    "references/bozejko-speicher1991",
-    "references/nolen-schiffer1969",
-    "references/koelink-swarttouw-1994"
+    "references/bozejko-speicher1991"
   ],
   "tags": [
     "mirror-nuclei",

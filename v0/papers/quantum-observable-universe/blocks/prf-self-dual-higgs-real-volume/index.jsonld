@@ -21,7 +21,7 @@
     "papers/quantum-observable-universe/blocks/prop-chern-simons-orientation"
   ],
   "cites": [
-    "references/murakami-murakami2001",
+    "references/masbaum2003",
     "references/neumann-reid"
   ],
   "leanRef": "qou:QOU.Knot.SelfDuality.cs_mod_period_zero_or_half",

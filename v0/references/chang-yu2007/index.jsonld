@@ -23,6 +23,8 @@
   "dcterms:issued": "2007",
   "dcterms:isPartOf": "Advances in Mathematics",
   "bibo:volume": "216",
+  "bibo:issue": "1",
   "bibo:pages": "321-345",
-  "dcterms:identifier": "https://arxiv.org/abs/math/0609347"
+  "bibo:doi": "10.1016/j.aim.2007.05.012",
+  "dcterms:identifier": "https://doi.org/10.1016/j.aim.2007.05.012"
 }

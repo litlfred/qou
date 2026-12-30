@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:extensivity-details</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-extensivity-details",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:extensivity-details",
+  "kind": "remark",
+  "title": "Extensivity of the energy: what is derived",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-slot-cost",
+    "papers/quantum-observable-universe/blocks/rem-mtower-assumed-principles",
+    "papers/quantum-observable-universe/blocks/thm-trace-energy-rule"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "named-choice"
+  ],
+  "text": "extensivity-details.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-extensivity-details/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:extensivity-details</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-extensivity-details</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:extensivity-details">en/quantum-observable-universe/#rem:extensivity-details</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark C.66</span> <strong>Extensivity of the energy: what is derived.</strong> This page holds the full statement behind <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-named-choice-n18">N18</a> of the <a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">named choices</a>. The table keeps only what is assumed, and the name used there is a definition, the <a href="../../../../../en/quantum-observable-universe/#def:slot-cost">cost of a slot</a>.</p>
+<p>Extensivity: the energy is a logarithm of a weight, and it adds over independent parts. Four things are chosen. (1) <em>Logarithm.</em> The cost of a slot is <code class="language-math math-inline">\lambda</code> times the logarithm of its joint factor <code class="language-math math-inline">\prod_m (1 + x K_m)</code>. (2) <em>Sign.</em> <code class="language-math math-inline">\lambda > 0</code>, so every word lies at or below the vacuum (absorbs former <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-named-choice-n24">N24</a>). (3) <em>Independent levels</em>, the <em>level premise</em>. Distinct levels of a slot exchange by a scalar flip, so every set of distinct levels is a basis state (absorbs former <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-named-choice-n17">N17</a>). The braiding of the slot module does not give this. (4) <em>Piece by piece.</em> The mass rule is applied separately to each piece of a link: first the split components, then the prime pieces. Derived, not chosen: the order in which a word is reduced to normal form does not change its total weight, and the weights of independent parts multiply. The Markov trace is a total of this kind, so <code class="language-math math-inline">-\log</code> of the trace adds over separate parts wherever the trace is positive. The mass rule is not <code class="language-math math-inline">-\log</code> of the trace, so (4) does not follow. The definitions name no energy, and no polynomial in the mass <code class="language-math math-inline">\mathfrak m</code> adds over independent particles, so for an energy read from the trace the choice cannot be dropped (<a href="../../../../../en/quantum-observable-universe/#thm:trace-energy-rule">rules for an additive energy</a>). What is proved about the slot, the levels and the gluing of pieces is with the <a href="../../../../../en/quantum-observable-universe/#rem:mtower-assumed-principles">assumed principles</a>, items 2, 3 and 9. The scale of the electroweak trace (former <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-named-choice-n15">N15</a>) is not a separate choice: the normalised trace on <code class="language-math math-inline">V_1</code> is forced (<a href="../../../../../en/quantum-observable-universe/#ident:electroweak-higgs-torus-link-triplet">electroweak triplet</a>, Scope).</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/extensivity-details.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/extensivity-details.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:extensivity-details</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Extensivity of the energy: what is derived</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-slot-cost</li><li>papers/quantum-observable-universe/blocks/rem-mtower-assumed-principles</li><li>papers/quantum-observable-universe/blocks/thm-trace-energy-rule</li></ul></dd>
+<dt>tags</dt><dd><ul><li>appendix</li><li>standard-model</li><li>named-choice</li></ul></dd>
+<dt>text</dt><dd>extensivity-details.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

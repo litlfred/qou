@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/freedman-larsen-wang2002-universal",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "A modular functor which is universal for quantum computation",
+  "dcterms:creator": [
+    "Freedman, Michael H.",
+    "Larsen, Michael",
+    "Wang, Zhenghan"
+  ],
+  "dcterms:issued": "2002",
+  "dcterms:isPartOf": "Communications in Mathematical Physics",
+  "bibo:volume": "227",
+  "bibo:issue": "3",
+  "bibo:pages": "605-622",
+  "bibo:doi": "10.1007/s002200200645"
+}

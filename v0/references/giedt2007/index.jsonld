@@ -21,6 +21,9 @@
   ],
   "dcterms:issued": "2007",
   "dcterms:isPartOf": "Nuclear Physics B",
+  "bibo:volume": "782",
+  "bibo:issue": "1-2",
+  "bibo:pages": "134-158",
   "bibo:doi": "10.1016/j.nuclphysb.2007.05.012",
   "dcterms:identifier": "https://arxiv.org/abs/hep-lat/0606003"
 }

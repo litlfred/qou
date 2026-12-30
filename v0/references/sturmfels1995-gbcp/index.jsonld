@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/sturmfels1995-gbcp",
+  "@type": [
+    "fabio:Work",
+    "bibo:Book"
+  ],
+  "dcterms:title": "Gröbner Bases and Convex Polytopes",
+  "dcterms:creator": [
+    "Sturmfels, Bernd"
+  ],
+  "dcterms:issued": "1995",
+  "dcterms:publisher": "American Mathematical Society",
+  "bibo:doi": "10.1090/ulect/008",
+  "bibo:isbn": "9781470421571"
+}

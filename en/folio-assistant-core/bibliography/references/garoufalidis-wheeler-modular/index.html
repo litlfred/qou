@@ -240,12 +240,13 @@
     
 
 <section class="fa-bib-detail" data-fa-bib-key="garoufalidis-wheeler-modular">
-<p class="fa-bib-cite">Garoufalidis, Stavros; Wheeler, Campbell. <cite>Modular q-holonomic modules</cite>.</p>
+<p class="fa-bib-cite">Garoufalidis, Stavros; Wheeler, Campbell (2022). <cite>Modular q-holonomic modules</cite>.</p>
 <dl class="fa-bib-fields">
 <dt>Title</dt><dd>Modular q-holonomic modules</dd>
 <dt>Authors</dt><dd>Garoufalidis, Stavros; Wheeler, Campbell</dd>
+<dt>Issued</dt><dd>2022</dd>
 <dt>Type</dt><dd>article</dd>
-<dt>Note</dt><dd>PDF library/modularqholonomicmodules/ - No year printed on the held copy.</dd>
+<dt>Note</dt><dd>PDF library/modularqholonomicmodules/ - No year printed on the held copy; arXiv:2203.17029 (2022), verified 2026-12-29 against the arXiv record.</dd>
 </dl>
 <h3>
   
@@ -255,7 +256,11 @@
   
 </h3>
     
-<p>No link to the work is recorded for this reference.</p>
+<ul class="fa-bib-sources">
+<li><a href="https://arxiv.org/abs/2203.17029" rel="noopener">arxiv.org/abs/2203.17029</a> <small>(canonical)</small></li>
+<li><a href="https://arxiv.org/pdf/2203.17029" rel="noopener">arXiv PDF</a> <small>(arxiv)</small></li>
+<li><a href="https://export.arxiv.org/pdf/2203.17029" rel="noopener">arXiv PDF (export mirror)</a> <small>(mirror)</small></li>
+</ul>
 <h3>
   
   
@@ -273,6 +278,33 @@
 <li><a href="../../../../../en/quantum-observable-universe/index.html#prop:garoufalidis-wheeler-modularity-on-generators">Modularity of a pair of fundamental solutions is checked on $S$ and $T$, and a cocycle trivial at $T$ extends from $S$ to every $\gamma$</a> <small>(quantum-observable-universe, <code>prop:garoufalidis-wheeler-modularity-on-generators</code>)</small></li>
 <li><a href="../../../../../en/quantum-observable-universe/index.html#prop:garoufalidis-wheeler-pochhammer-monodromy">Garoufalidis–Wheeler Theorem 1.5, monodromy part: the monodromy of the $q$-Pochhammer difference equation is $1$</a> <small>(quantum-observable-universe, <code>prop:garoufalidis-wheeler-pochhammer-monodromy</code>)</small></li>
 </ol>
+<details class="fa-bib-pdf">
+<summary>View the PDF <small>(open access, 2 copies, tried in order)</small></summary>
+<figure class="pdf-viewer pdf-mirrors" data-fa-pdf-viewer="" style="margin:1rem 0">
+<p class="pdf-status" role="status" aria-live="polite" style="font-size:.9em;margin:.2rem 0">2 copies, tried in order when this panel opens.</p>
+<iframe title="Modular q-holonomic modules (PDF viewer)" data-mirrors="[{&quot;src&quot;:&quot;https://arxiv.org/pdf/2203.17029&quot;,&quot;label&quot;:&quot;arXiv PDF&quot;},{&quot;src&quot;:&quot;https://export.arxiv.org/pdf/2203.17029&quot;,&quot;label&quot;:&quot;arXiv PDF (export mirror)&quot;}]" data-hash="" style="width:100%;height:80vh;border:1px solid #ccc" loading="lazy" allow="fullscreen" src="about:blank"></iframe>
+<figcaption style="font-size:.9em">Search, page jump, print and download are in the viewer's toolbar. The copies: <a href="https://arxiv.org/pdf/2203.17029" target="_blank" rel="noopener">arXiv PDF</a> &middot; <a href="https://export.arxiv.org/pdf/2203.17029" target="_blank" rel="noopener">arXiv PDF (export mirror)</a></figcaption>
+<script>(function(){
+var fig=document.currentScript.parentNode,f=fig.querySelector("iframe[data-mirrors]"),st=fig.querySelector(".pdf-status");
+if(!f||!st)return;
+var m=location.pathname.match(new RegExp("^(.*\\/)en\\/folio-assistant-core\\/bibliography\\/"));
+if(!m||m[1]==null){st.textContent="The viewer could not find this site's root from the page address. Use the links below.";return;}
+var v=m[1]+"assets/vendor/pdfjs/web/viewer.html";
+var ms=[];try{ms=JSON.parse(f.getAttribute("data-mirrors"))||[];}catch(e){}
+var lm=Date.parse(document.lastModified);
+function open(src){f.src=v+"?src="+encodeURIComponent(src)+"&v="+"d9bac61a04"+"."+(lm>0?lm.toString(36):"0")+f.getAttribute("data-hash");}
+function say(t){st.textContent=t;}
+function probe(src){return fetch(src,{headers:{Range:"bytes=0-4"},cache:"no-cache"}).then(function(r){if(!r.ok&&r.status!==206)throw new Error("HTTP "+r.status);return r.arrayBuffer();}).then(function(b){var h=String.fromCharCode.apply(null,new Uint8Array(b).slice(0,5));if(h!=="%PDF-")throw new Error("not a PDF");});}
+function tryAt(i,failed){
+if(i>=ms.length){st.innerHTML="";st.appendChild(document.createTextNode("None of the "+ms.length+" copies could be opened here:"));var ul=document.createElement("ul");failed.forEach(function(x){var li=document.createElement("li"),a=document.createElement("a");a.href=x.m.src;a.target="_blank";a.rel="noopener";a.textContent=x.m.label;li.appendChild(a);li.appendChild(document.createTextNode(": "+x.why));ul.appendChild(li);});st.appendChild(ul);f.hidden=true;return;}
+var m=ms[i];say("Loading from "+m.label+" ("+(i+1)+" of "+ms.length+")"+(failed.length?"; "+failed.map(function(x){return x.m.label+" failed ("+x.why+")";}).join("; "):"")+"…");
+probe(m.src).then(function(){say("Showing the copy from "+m.label+" ("+(i+1)+" of "+ms.length+")."+(failed.length?" Passed over: "+failed.map(function(x){return x.m.label+" ("+x.why+")";}).join("; ")+".":""));open(m.src);},function(e){failed.push({m:m,why:String(e&&e.message||e).indexOf("Failed to fetch")>=0?"could not be read from this page (offline, or no cross-origin access)":String(e&&e.message||e)});tryAt(i+1,failed);});}
+var d=f.closest?f.closest("details"):null;
+if(d&&!d.open){d.addEventListener("toggle",function h(){if(d.open){d.removeEventListener("toggle",h);tryAt(0,[]);}});return;}
+tryAt(0,[]);
+})();</script>
+</figure>
+</details>
 <div class="fa-bib-real" data-fa-bib-library="modularqholonomicmodules" hidden=""></div>
 <h3>
   
@@ -287,7 +319,7 @@
 <li>provenance: authored</li>
 <li>read from <code>folio/references/garoufalidis-wheeler-modular.json</code> (qou, sub-graph references)</li>
 </ul>
-<p><strong>Export:</strong> <a download="garoufalidis-wheeler-modular.bib" href="data:application/x-bibtex;charset=utf-8,%40article%7Bgaroufalidis-wheeler-modular%2C%0A%20%20author%20%3D%20%7BGaroufalidis%2C%20Stavros%20and%20Wheeler%2C%20Campbell%7D%2C%0A%20%20title%20%20%3D%20%7B%7BModular%20q-holonomic%20modules%7D%7D%2C%0A%20%20note%20%20%20%3D%20%7BPDF%20library%2Fmodularqholonomicmodules%2F%20-%20No%20year%20printed%20on%20the%20held%20copy.%7D%2C%0A%7D%0A">BibTeX</a> · <a download="garoufalidis-wheeler-modular.ris" href="data:application/x-research-info-systems;charset=utf-8,TY%20%20-%20JOUR%0D%0AID%20%20-%20garoufalidis-wheeler-modular%0D%0AAU%20%20-%20Garoufalidis%2C%20Stavros%0D%0AAU%20%20-%20Wheeler%2C%20Campbell%0D%0ATI%20%20-%20Modular%20q-holonomic%20modules%0D%0AER%20%20-%20%0D%0A">RIS</a> · <a download="garoufalidis-wheeler-modular.csl.json" href="data:application/vnd.citationstyles.csl+json;charset=utf-8,%5B%0A%20%20%7B%0A%20%20%20%20%22id%22%3A%20%22garoufalidis-wheeler-modular%22%2C%0A%20%20%20%20%22type%22%3A%20%22article%22%2C%0A%20%20%20%20%22title%22%3A%20%22Modular%20q-holonomic%20modules%22%2C%0A%20%20%20%20%22author%22%3A%20%5B%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22family%22%3A%20%22Garoufalidis%22%2C%0A%20%20%20%20%20%20%20%20%22given%22%3A%20%22Stavros%22%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22family%22%3A%20%22Wheeler%22%2C%0A%20%20%20%20%20%20%20%20%22given%22%3A%20%22Campbell%22%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%5D%2C%0A%20%20%20%20%22note%22%3A%20%22PDF%20library%2Fmodularqholonomicmodules%2F%20-%20No%20year%20printed%20on%20the%20held%20copy.%22%0A%20%20%7D%0A%5D%0A">CSL-JSON</a> · <a download="garoufalidis-wheeler-modular.dc.xml" href="data:application/xml;charset=utf-8,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%0A%3C!--%20Dublin%20Core%20rendering%20of%20garoufalidis-wheeler-modular%2C%20generated%20by%20folio-assistant-core%2Fscripts%2Fdc-render.ts.%20Do%20not%20edit.%20--%3E%0A%3Cmetadata%20xmlns%3D%22https%3A%2F%2Flitlfred.github.io%2Ffolio-assistant-core%2Fv0%2Fns%2Fdspace%2F%22%0A%20%20%20%20xmlns%3Adc%3D%22http%3A%2F%2Fpurl.org%2Fdc%2Felements%2F1.1%2F%22%0A%20%20%20%20xmlns%3Adcterms%3D%22http%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%22%0A%20%20%20%20xmlns%3Axsi%3D%22http%3A%2F%2Fwww.w3.org%2F2001%2FXMLSchema-instance%22%3E%0A%20%20%3Cdcterms%3Atitle%3EModular%20q-holonomic%20modules%3C%2Fdcterms%3Atitle%3E%0A%20%20%3Cdcterms%3Acreator%3EGaroufalidis%2C%20Stavros%3C%2Fdcterms%3Acreator%3E%0A%20%20%3Cdcterms%3Acreator%3EWheeler%2C%20Campbell%3C%2Fdcterms%3Acreator%3E%0A%20%20%3Cdcterms%3Atype%3Earticle%3C%2Fdcterms%3Atype%3E%0A%3C%2Fmetadata%3E%0A">DC XML</a></p>
+<p><strong>Export:</strong> <a download="garoufalidis-wheeler-modular.bib" href="data:application/x-bibtex;charset=utf-8,%40article%7Bgaroufalidis-wheeler-modular%2C%0A%20%20author%20%3D%20%7BGaroufalidis%2C%20Stavros%20and%20Wheeler%2C%20Campbell%7D%2C%0A%20%20title%20%20%3D%20%7B%7BModular%20q-holonomic%20modules%7D%7D%2C%0A%20%20year%20%20%20%3D%20%7B2022%7D%2C%0A%20%20url%20%20%20%20%3D%20%7Bhttps%3A%2F%2Farxiv.org%2Fabs%2F2203.17029%7D%2C%0A%20%20note%20%20%20%3D%20%7BPDF%20library%2Fmodularqholonomicmodules%2F%20-%20No%20year%20printed%20on%20the%20held%20copy%3B%20arXiv%3A2203.17029%20(2022)%2C%20verified%202026-12-29%20against%20the%20arXiv%20record.%7D%2C%0A%7D%0A">BibTeX</a> · <a download="garoufalidis-wheeler-modular.ris" href="data:application/x-research-info-systems;charset=utf-8,TY%20%20-%20JOUR%0D%0AID%20%20-%20garoufalidis-wheeler-modular%0D%0AAU%20%20-%20Garoufalidis%2C%20Stavros%0D%0AAU%20%20-%20Wheeler%2C%20Campbell%0D%0ATI%20%20-%20Modular%20q-holonomic%20modules%0D%0APY%20%20-%202022%0D%0ADA%20%20-%202022%0D%0AUR%20%20-%20https%3A%2F%2Farxiv.org%2Fabs%2F2203.17029%0D%0AER%20%20-%20%0D%0A">RIS</a> · <a download="garoufalidis-wheeler-modular.csl.json" href="data:application/vnd.citationstyles.csl+json;charset=utf-8,%5B%0A%20%20%7B%0A%20%20%20%20%22id%22%3A%20%22garoufalidis-wheeler-modular%22%2C%0A%20%20%20%20%22type%22%3A%20%22article%22%2C%0A%20%20%20%20%22title%22%3A%20%22Modular%20q-holonomic%20modules%22%2C%0A%20%20%20%20%22author%22%3A%20%5B%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22family%22%3A%20%22Garoufalidis%22%2C%0A%20%20%20%20%20%20%20%20%22given%22%3A%20%22Stavros%22%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22family%22%3A%20%22Wheeler%22%2C%0A%20%20%20%20%20%20%20%20%22given%22%3A%20%22Campbell%22%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%5D%2C%0A%20%20%20%20%22issued%22%3A%20%7B%0A%20%20%20%20%20%20%22date-parts%22%3A%20%5B%0A%20%20%20%20%20%20%20%20%5B%0A%20%20%20%20%20%20%20%20%20%202022%0A%20%20%20%20%20%20%20%20%5D%0A%20%20%20%20%20%20%5D%0A%20%20%20%20%7D%2C%0A%20%20%20%20%22URL%22%3A%20%22https%3A%2F%2Farxiv.org%2Fabs%2F2203.17029%22%2C%0A%20%20%20%20%22note%22%3A%20%22PDF%20library%2Fmodularqholonomicmodules%2F%20-%20No%20year%20printed%20on%20the%20held%20copy%3B%20arXiv%3A2203.17029%20(2022)%2C%20verified%202026-12-29%20against%20the%20arXiv%20record.%22%0A%20%20%7D%0A%5D%0A">CSL-JSON</a> · <a download="garoufalidis-wheeler-modular.dc.xml" href="data:application/xml;charset=utf-8,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%0A%3C!--%20Dublin%20Core%20rendering%20of%20garoufalidis-wheeler-modular%2C%20generated%20by%20folio-assistant-core%2Fscripts%2Fdc-render.ts.%20Do%20not%20edit.%20--%3E%0A%3Cmetadata%20xmlns%3D%22https%3A%2F%2Flitlfred.github.io%2Ffolio-assistant-core%2Fv0%2Fns%2Fdspace%2F%22%0A%20%20%20%20xmlns%3Adc%3D%22http%3A%2F%2Fpurl.org%2Fdc%2Felements%2F1.1%2F%22%0A%20%20%20%20xmlns%3Adcterms%3D%22http%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%22%0A%20%20%20%20xmlns%3Axsi%3D%22http%3A%2F%2Fwww.w3.org%2F2001%2FXMLSchema-instance%22%3E%0A%20%20%3Cdcterms%3Atitle%3EModular%20q-holonomic%20modules%3C%2Fdcterms%3Atitle%3E%0A%20%20%3Cdcterms%3Acreator%3EGaroufalidis%2C%20Stavros%3C%2Fdcterms%3Acreator%3E%0A%20%20%3Cdcterms%3Acreator%3EWheeler%2C%20Campbell%3C%2Fdcterms%3Acreator%3E%0A%20%20%3Cdcterms%3Aissued%20xsi%3Atype%3D%22dcterms%3AW3CDTF%22%3E2022%3C%2Fdcterms%3Aissued%3E%0A%20%20%3Cdcterms%3Aidentifier%20xsi%3Atype%3D%22dcterms%3AURI%22%3Ehttps%3A%2F%2Farxiv.org%2Fabs%2F2203.17029%3C%2Fdcterms%3Aidentifier%3E%0A%20%20%3Cdcterms%3Atype%3Earticle%3C%2Fdcterms%3Atype%3E%0A%3C%2Fmetadata%3E%0A">DC XML</a></p>
 <p><a href="../">All references of references</a></p>
 </section>
 <style>

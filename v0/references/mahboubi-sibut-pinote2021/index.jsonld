@@ -15,15 +15,15 @@
     "fabio:Work",
     "bibo:AcademicArticle"
   ],
-  "dcterms:title": "A formal proof of irrationality of zeta(3)",
+  "dcterms:title": "A formal proof of the irrationality of $\\zeta(3)$",
   "dcterms:creator": [
     "Mahboubi, Assia",
     "Sibut-Pinote, Thomas"
   ],
   "dcterms:issued": "2021",
-  "dcterms:isPartOf": "Journal of Automated Reasoning",
-  "bibo:volume": "65",
-  "bibo:issue": "2",
-  "bibo:pages": "229-259",
-  "bibo:doi": "10.1007/s10817-020-09582-z"
+  "dcterms:isPartOf": "Logical Methods in Computer Science",
+  "bibo:volume": "17",
+  "bibo:issue": "1",
+  "bibo:pages": "1-25",
+  "bibo:doi": "10.23638/LMCS-17(1:16)2021"
 }

@@ -1,0 +1,36 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cr35--post-refactor-rebuild-all-v435-caches-qou-mathlib4",
+  "dcterms:title": "Post-refactor full v4.35.0 cache rebuild across litlfred/qou, litlfred/mathlib4 (MathlibContrib), and satellite Lean packages",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-29T23:18:09Z",
+  "dcterms:modified": "2026-12-29T23:18:09Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-mvsp/",
+      "dcterms:identifier": "qou-mvsp",
+      "dcterms:title": "Split MEQOU into five papers: Vol 0-3 and Annexes"
+    },
+    {
+      "@id": "../qou-tcvs/",
+      "dcterms:identifier": "qou-tcvs",
+      "dcterms:title": "Lean refactor: light papers, core and theme packages, write-ups"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cr35--post-refactor-rebuild-all-v435-caches-qou-mathlib4.md"
+  },
+  "dcterms:description": "## Owner Directive (2026-12-29)\nOnce the in-flight Lean (`qou-tcvs` `MathlibContrib` migration) and paper (`qou-mvsp` multi-volume split) refactors stabilize on `main`, rebuild **all** `v4.35.0` caches across `litlfred/qou`, `litlfred/mathlib4`, and pinned satellite packages.\n\n## Full Cache Rebuild Checklist (Execute Once `qou-mvsp` + `qou-tcvs` Stabilize)\n1. **`litlfred/mathlib4` (`MathlibContrib` + `Mathlib` `v4.35.0`):**\n   - Repin `litlfred/qou` root + paper `lakefile.toml` / `lake-manifest.json` to the settled `litlfred/mathlib4` commit.\n   - Build & seed prebuilt `v4.35.0` `.olean` cache for `MathlibContrib` (and trigger `litlfred/mathlib4` cache workflow / seed `cat/folio-assistant-sci/lake-cache/mathlib-contrib-v4-35-0` so `scripts/lean-mathlib-contrib-direct.sh` restores in seconds instead of compiling `1,000+` modules from source).\n2. **`litlfred/qou` Orphan `lake-cache` Family (`.github/workflows/lake-cache-refresh.yml` + `.github/lake-packages.json`):**\n   - Audit `.github/lake-packages.json` against all post-refactor `folio/*/lean` packages (`mathlib` workspace root incl. `CombinatorialGames` + `schoenflies-lean` + `MathlibContrib`, `qou` incl. `ElectricalNetworks`, `ugb`, `leitner2005`, `folio/lean-electrical-networks` if standalone).\n   - Seed clean, uniformly traced `cat/folio-assistant-sci/lake-cache/{mathlib,qou,ugb,leitner2005}-v4-35-0` + `qou-v4-35-0-lean-direct-refresh` (with `.srcsha` stamps) and verify `scripts/lean-cache-restore.sh` restores both mathlib and paper oleans cleanly.\n   - Refresh `cat/folio-assistant-sci/lean-docs` (`qou-docgen4-v4-35-0`) and run `lean-validation-sync.py --write` (`qou-c69j`).\n3. **Satellite & Compute/Render Caches:**\n   - Verify `litlfred/schoenflies-lean` (`lean_action_ci.yml`) on settled `v4.35.0` pin and refresh any stale `cat/qou/trace-cache` / LaTeX volume build caches post-`qou-mvsp`."
+}

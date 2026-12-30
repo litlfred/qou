@@ -30,7 +30,6 @@
     "references/wigner1937",
     "references/cottingham1963",
     "references/walker-loud-carlson-miller2012",
-    "references/thomas1927",
     "references/nilsson1955",
     "references/strutinsky1967",
     "references/gallagher-moszkowski1958",
@@ -40,7 +39,12 @@
     "references/myers-swiatecki1969",
     "references/davies-nix1976",
     "references/nolen-schiffer1969",
-    "references/froman1957"
+    "references/froman1957",
+    "references/thomas1927-tf",
+    "references/ame2020tables",
+    "references/scott1952",
+    "references/lipkin1960",
+    "references/nogami1964"
   ],
   "tags": [
     "beta-decay",

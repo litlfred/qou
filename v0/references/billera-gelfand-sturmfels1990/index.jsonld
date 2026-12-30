@@ -21,10 +21,10 @@
     "Gel'fand, Israel M.",
     "Sturmfels, Bernd"
   ],
-  "dcterms:issued": "1990",
+  "dcterms:issued": "1993",
   "dcterms:isPartOf": "Journal of Combinatorial Theory, Series B",
-  "bibo:volume": "50",
-  "bibo:issue": "1",
-  "bibo:pages": "70-83",
-  "bibo:doi": "10.1016/0095-8956(90)90098-K"
+  "bibo:volume": "57",
+  "bibo:issue": "2",
+  "bibo:pages": "258-268",
+  "bibo:doi": "10.1006/jctb.1993.1020"
 }

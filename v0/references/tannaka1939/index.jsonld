@@ -22,6 +22,5 @@
   "dcterms:issued": "1939",
   "dcterms:isPartOf": "Tôhoku Mathematical Journal",
   "bibo:volume": "45",
-  "bibo:pages": "1-12",
-  "bibo:doi": "10.2748/tmj/1178225951"
+  "bibo:pages": "1-12"
 }

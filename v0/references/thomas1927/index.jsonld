@@ -20,7 +20,9 @@
     "Thomas, L. H."
   ],
   "dcterms:issued": "1927",
-  "dcterms:isPartOf": "Philosophical Magazine",
+  "dcterms:isPartOf": "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science",
   "bibo:volume": "3",
-  "bibo:pages": "1"
+  "bibo:issue": "13",
+  "bibo:pages": "1-22",
+  "bibo:doi": "10.1080/14786440108564170"
 }

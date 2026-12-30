@@ -13,11 +13,17 @@
   "@id": "https://litlfred.github.io/qou/v0/references/tran2014",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
-  "dcterms:title": "THE STRONG AJ CONJECTURE FOR CABLES OF TORUS KNOTS",
+  "dcterms:title": "The strong AJ conjecture for cables of torus knots",
   "dcterms:creator": [
-    "TRAN, ANH T."
+    "Tran, Anh T."
   ],
+  "dcterms:issued": "2015",
+  "dcterms:isPartOf": "Journal of Knot Theory and Its Ramifications",
+  "bibo:volume": "24",
+  "bibo:issue": "14",
+  "bibo:pages": "1550072",
+  "bibo:doi": "10.1142/S0218216515500728",
   "dcterms:identifier": "https://arxiv.org/abs/1404.0331"
 }

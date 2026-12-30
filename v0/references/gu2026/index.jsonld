@@ -24,6 +24,9 @@
   "dcterms:issued": "2026",
   "dcterms:publisher": "Springer Nature",
   "dcterms:isPartOf": "Nature Materials",
+  "bibo:volume": "25",
+  "bibo:issue": "5",
+  "bibo:pages": "767-774",
   "bibo:doi": "10.1038/s41563-026-02538-1",
   "dcterms:identifier": "https://www.nature.com/articles/s41563-026-02538-1"
 }

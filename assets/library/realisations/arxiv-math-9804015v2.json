@@ -409,22 +409,27 @@
    "remark": 4
   },
   "citedBy": {
-   "files": 14,
+   "files": 15,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/Kesten",
      "files": 8,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/Kesten"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/Kesten"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/CompactQuantum",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/lean/MathlibExt/CompactQuantum"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/lean/MathlibExt/CompactQuantum"
     },
     {
      "path": "folio/quantum-observable-universe/mechanics-of-the-aether",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/mechanics-of-the-aether"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/mechanics-of-the-aether"
+    },
+    {
+     "path": "folio/speculative-open-problems/yang-mills-framing",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/speculative-open-problems/yang-mills-framing"
     }
    ]
   }

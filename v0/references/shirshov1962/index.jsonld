@@ -20,5 +20,7 @@
     "Shirshov, A. I."
   ],
   "dcterms:issued": "1962",
-  "dcterms:isPartOf": "Sibirskii Matematicheskii Zhurnal"
+  "dcterms:isPartOf": "Sibirskii Matematicheskii Zhurnal",
+  "bibo:volume": "3",
+  "bibo:pages": "292-296"
 }

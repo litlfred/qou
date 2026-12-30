@@ -35,13 +35,14 @@
   "interprets": "papers/quantum-observable-universe/blocks/thm-toric-diophantine-stoichiometry",
   "cites": [
     "references/deloera-hemmecke-koeppe2013",
-    "references/hemmecke-koeppe-weismantel2014",
+    "references/graver1975",
     "references/sturmfels-thomas1997",
     "references/birch1963",
     "references/horn-jackson1972",
     "references/feinberg1972",
     "references/gatermann-huber2002",
-    "references/craciun-dickenstein-shiu-sturmfels2009"
+    "references/craciun-dickenstein-shiu-sturmfels2009",
+    "references/sturmfels1995-gbcp"
   ],
   "tags": [
     "stoichiometry",
@@ -91,7 +92,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><strong>Smith normal form, lattice saturation, and the toric test-set hierarchy</strong></p>
 <p>Computing <code class="language-math math-inline">\ker_{\mathbb{Z}}(A_{\mathrm{chem}})</code> via Hermite or Smith normal form <code class="language-math math-inline">U A_{\mathrm{chem}} V = \mathrm{diag}(d_1, \dots, d_r, 0, \dots, 0)</code> yields a saturated free sublattice of <code class="language-math math-inline">\mathbb{Z}^M</code>: even when invariant factors carry prime torsion in <code class="language-math math-inline">\mathbb{Z}^E / A_{\mathrm{chem}}\mathbb{Z}^M</code> (for instance <code class="language-math math-inline">\mathrm{SNF}(A_{\mathrm{CHO}}) = \mathrm{diag}(1, 1, 2)</code> owing to even hydrogen parity across <code class="language-math math-inline">(\mathrm{C},\mathrm{H}_2,\mathrm{O}_2,\mathrm{CO},\mathrm{CO}_2,\mathrm{H}_2\mathrm{O},\mathrm{CH}_4)</code>), the kernel <code class="language-math math-inline">\ker_{\mathbb{Z}}(A_{\mathrm{chem}})</code> is torsion-free and generates the prime toric ideal</p>
 <pre><code class="language-math math-display">  I_{A_{\mathrm{chem}}} := \bigl\langle x^{\nu_+} - x^{\nu_-} \;:\; \nu_+ - \nu_- \in \ker_{\mathbb{Z}}(A_{\mathrm{chem}})\bigr\rangle \subset k[x_1, \dots, x_M].</code></pre>
-<p>Inside <code class="language-math math-inline">\ker_{\mathbb{Z}}(A_{\mathrm{CHO}}) \cong \mathbb{Z}^4</code>, the support-minimal elementary circuits <code class="language-math math-inline">\mathrm{Circ}(A_{\mathrm{CHO}})</code>, the universal Gröbner basis <code class="language-math math-inline">\mathrm{UGB}(I_{A_{\mathrm{CHO}}})</code>, and the conformal-minimal Graver basis <code class="language-math math-inline">\mathcal{G}(A_{\mathrm{CHO}})</code> <span class="cite" data-keys="deloera-hemmecke-koeppe2013 hemmecke-koeppe-weismantel2014">[<a href="../../../../../en/folio-assistant-core/bibliography/references/deloera-hemmecke-koeppe2013/">De Loera et al. 2013</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/hemmecke-koeppe-weismantel2014/">Hemmecke et al. 2014</a>]</span> form a strict chain of unoriented reaction pairs:</p>
+<p>Inside <code class="language-math math-inline">\ker_{\mathbb{Z}}(A_{\mathrm{CHO}}) \cong \mathbb{Z}^4</code>, the support-minimal elementary circuits <code class="language-math math-inline">\mathrm{Circ}(A_{\mathrm{CHO}})</code>, the universal Gröbner basis <code class="language-math math-inline">\mathrm{UGB}(I_{A_{\mathrm{CHO}}})</code>, and the conformal-minimal Graver basis <code class="language-math math-inline">\mathcal{G}(A_{\mathrm{CHO}})</code> <span class="cite" data-keys="graver1975">[<a href="../../../../../en/folio-assistant-core/bibliography/references/graver1975/">Graver 1975</a>]</span> (see <span class="cite" data-keys="deloera-hemmecke-koeppe2013 sturmfels1995-gbcp">[<a href="../../../../../en/folio-assistant-core/bibliography/references/deloera-hemmecke-koeppe2013/">De Loera et al. 2013</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/sturmfels1995-gbcp/">Sturmfels 1995</a>]</span>) form a strict chain of unoriented reaction pairs:</p>
 <pre><code class="language-math math-display">  \bigl|\mathrm{Circ}(A_{\mathrm{CHO}})\bigr| = 20
   \;&#x3C;\;
   \bigl|\mathrm{UGB}(I_{A_{\mathrm{CHO}}})\bigr| = 32
@@ -115,7 +116,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Gröbner test sets, Sturmfels–Thomas enthalpy normal forms, and Birch mass-action toric equilibria</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-h2-molecular-braid</li><li>papers/quantum-observable-universe/blocks/def-co-molecular-braid</li><li>papers/quantum-observable-universe/blocks/def-co2-molecular-braid</li><li>papers/quantum-observable-universe/blocks/def-ch4-molecular-braid</li><li>papers/quantum-observable-universe/blocks/def-h2o-molecular-braid</li><li>papers/quantum-observable-universe/blocks/def-iterated-confinement-layer</li><li>papers/quantum-observable-universe/blocks/thm-toric-diophantine-stoichiometry</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/thm-toric-diophantine-stoichiometry</dd>
-<dt>cites</dt><dd><ul><li>references/deloera-hemmecke-koeppe2013</li><li>references/hemmecke-koeppe-weismantel2014</li><li>references/sturmfels-thomas1997</li><li>references/birch1963</li><li>references/horn-jackson1972</li><li>references/feinberg1972</li><li>references/gatermann-huber2002</li><li>references/craciun-dickenstein-shiu-sturmfels2009</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/deloera-hemmecke-koeppe2013</li><li>references/graver1975</li><li>references/sturmfels-thomas1997</li><li>references/birch1963</li><li>references/horn-jackson1972</li><li>references/feinberg1972</li><li>references/gatermann-huber2002</li><li>references/craciun-dickenstein-shiu-sturmfels2009</li><li>references/sturmfels1995-gbcp</li></ul></dd>
 <dt>tags</dt><dd><ul><li>stoichiometry</li><li>groebner-basis</li><li>graver-basis</li><li>toric-geometry</li><li>mass-action</li><li>birch-theorem</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.MathlibInfra.ConfinementLayerTower.toric_hom_vanishes_on_binomial_of_kernel</dd>
 <dt>text</dt><dd>toric-chemical-groebner-geometry.md</dd>

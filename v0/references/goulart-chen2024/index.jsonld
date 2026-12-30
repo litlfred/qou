@@ -20,8 +20,11 @@
     "Goulart, Paul J.",
     "Chen, Yuwen"
   ],
-  "dcterms:issued": "2024",
+  "dcterms:issued": "2026",
   "dcterms:isPartOf": "Mathematical Programming Computation",
+  "bibo:volume": "18",
+  "bibo:issue": "4",
+  "bibo:pages": "1279-1361",
   "bibo:doi": "10.1007/s12532-026-00320-7",
   "dcterms:identifier": "https://arxiv.org/abs/2405.12762"
 }

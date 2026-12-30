@@ -19,12 +19,12 @@
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-q-dilogarithm",
   "cites": [
-    "references/habiro2004",
+    "references/habiro2004cyclotomic",
     "references/zagier-dilogarithm",
-    "references/jackson1905",
     "references/faddeev_kashaev1994",
     "references/murakami-murakami2001",
-    "references/garoufalidis-le-2011"
+    "references/garoufalidis-le-2011",
+    "references/jackson1910"
   ],
   "tags": [
     "hopf-algebra",

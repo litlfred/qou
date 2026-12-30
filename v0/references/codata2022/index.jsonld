@@ -17,10 +17,17 @@
   ],
   "dcterms:title": "CODATA Recommended Values of the Fundamental Physical Constants: 2022",
   "dcterms:creator": [
-    "CODATA Task Group on Fundamental Constants"
+    "Mohr, Peter J.",
+    "Newell, David B.",
+    "Taylor, Barry N.",
+    "Tiesinga, Eite"
   ],
-  "dcterms:issued": "2022",
+  "dcterms:issued": "2025",
   "dcterms:publisher": "NIST Standard Reference Database",
+  "dcterms:isPartOf": "Reviews of Modern Physics",
+  "bibo:volume": "97",
+  "bibo:issue": "2",
+  "bibo:pages": "025002",
   "bibo:doi": "10.1103/RevModPhys.97.025002",
   "dcterms:identifier": "https://physics.nist.gov/cgi-bin/cuu/Value?mmusme"
 }

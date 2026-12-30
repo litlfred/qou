@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/grothendieck1967-ega4-4",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Éléments de géométrie algébrique : IV. Étude locale des schémas et des morphismes de schémas, Quatrième partie",
+  "dcterms:creator": [
+    "Grothendieck, Alexander"
+  ],
+  "dcterms:issued": "1967",
+  "dcterms:isPartOf": "Publications Mathématiques de l'IHÉS",
+  "bibo:volume": "32",
+  "bibo:pages": "5-361",
+  "bibo:doi": "10.1007/bf02732123"
+}

@@ -13,11 +13,18 @@
   "@id": "https://litlfred.github.io/qou/v0/references/baseilhac-benedetti-fibred",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "On the quantum Teichmüller invariants of fibred cusped 3-manifolds",
   "dcterms:creator": [
     "Baseilhac, Stéphane",
     "Benedetti, Riccardo"
-  ]
+  ],
+  "dcterms:issued": "2018",
+  "dcterms:isPartOf": "Geometriae Dedicata",
+  "bibo:volume": "197",
+  "bibo:issue": "1",
+  "bibo:pages": "1-32",
+  "bibo:doi": "10.1007/s10711-017-0315-0",
+  "dcterms:identifier": "https://arxiv.org/abs/1704.05667"
 }

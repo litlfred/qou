@@ -22,7 +22,6 @@
     "papers/quantum-observable-universe/blocks/prf-maximal-torus-kms-csco-and-sl3-modular"
   ],
   "cites": [
-    "references/temperley-lieb1971",
     "references/woronowicz1987",
     "references/bichon2003",
     "references/bichon-derijdt-vaes2006",

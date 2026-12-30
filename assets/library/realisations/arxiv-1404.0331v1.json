@@ -382,32 +382,29 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 3,
+   "files": 2,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
-    },
-    {
-     "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     }
    ]
   }
  },
  "source": {
-  "title": "THE STRONG AJ CONJECTURE FOR CABLES OF TORUS KNOTS",
+  "title": "The strong AJ conjecture for cables of torus knots",
   "reference": "tran2014",
   "authors": [
-   "ANH T. TRAN"
+   "Anh T. Tran"
   ],
+  "issued": "2015",
+  "container": "Journal of Knot Theory and Its Ramifications",
   "url": "https://arxiv.org/abs/1404.0331"
  }
 }

@@ -22,5 +22,7 @@
   "dcterms:issued": "1995",
   "dcterms:isPartOf": "Annals of Mathematics",
   "bibo:volume": "141",
-  "dcterms:identifier": "https://arxiv.org/abs/q-alg/9412016"
+  "bibo:issue": "1",
+  "bibo:pages": "191-216",
+  "bibo:doi": "10.2307/2118632"
 }

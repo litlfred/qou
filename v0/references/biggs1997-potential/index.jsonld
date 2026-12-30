@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/biggs1997-potential",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Algebraic Potential Theory on Graphs",
+  "dcterms:creator": [
+    "Biggs, Norman"
+  ],
+  "dcterms:issued": "1997",
+  "dcterms:isPartOf": "Bulletin of the London Mathematical Society",
+  "bibo:volume": "29",
+  "bibo:issue": "6",
+  "bibo:pages": "641-682",
+  "bibo:doi": "10.1112/s0024609397003305"
+}

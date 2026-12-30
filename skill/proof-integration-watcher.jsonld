@@ -10,7 +10,7 @@
       "title": "Proof Integration Watcher (qou overlay)",
       "description": "qou overlay of the folio-assistant-sci `proof-integration-watcher` skill: run the proof QA suite on every narrative-proof or Lean-proof change on main and on open pull requests. Holds only qou's extra gates, thresholds measured here and the post-publication check.",
       "instructionsPath": "skills/local/proof-integration-watcher.md",
-      "instructionLines": 64,
+      "instructionLines": 65,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,

@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/pradhan-nogami-law1973",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Study of approximations in the nuclear pairing-force problem",
+  "dcterms:creator": [
+    "Pradhan, H.C.",
+    "Nogami, Y.",
+    "Law, J."
+  ],
+  "dcterms:issued": "1973",
+  "dcterms:isPartOf": "Nuclear Physics A",
+  "bibo:volume": "201",
+  "bibo:issue": "2",
+  "bibo:pages": "357-368",
+  "bibo:doi": "10.1016/0375-9474(73)90071-7"
+}

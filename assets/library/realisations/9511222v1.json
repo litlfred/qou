@@ -172,16 +172,7 @@
       "layer": "L2",
       "text": "**Halverson–Ram, Theorem 2.4 (r = 1), part 1.** Each seminormal module `S^λ` is simple."
      },
-     "usedBy": [
-      {
-       "label": "prop:hecke-branching-trace-decomposition",
-       "title": "Hecke branching trace decomposition: $\\\\mathrm{tr}_{V_\\\\lambda}(\\\\rho_\\\\lambda(\\\\beta_1 I \\\\beta_2)) = \\\\sum_{\\\\mu,\\\\nu} \\\\mathrm{tr}\\\\,A^\\\\lambda_{\\\\mu,\\\\nu}(I) \\\\cdot (\\\\rho_\\\\mu(\\\\beta_1) \\\\otimes \\\\rho_\\\\nu(\\\\beta_2))$",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-endomorphism/hecke-branching-trace-decomposition.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:hecke-branching-trace-decomposition"
-      }
-     ]
+     "usedBy": []
     },
     {
      "layer": "L3",
@@ -200,16 +191,7 @@
       "layer": "L2",
       "text": "**Halverson–Ram, Theorem 2.4 (r = 1), part 2.** `S^λ ≇ S^μ` for `λ ≠ μ`."
      },
-     "usedBy": [
-      {
-       "label": "prop:hecke-branching-trace-decomposition",
-       "title": "Hecke branching trace decomposition: $\\\\mathrm{tr}_{V_\\\\lambda}(\\\\rho_\\\\lambda(\\\\beta_1 I \\\\beta_2)) = \\\\sum_{\\\\mu,\\\\nu} \\\\mathrm{tr}\\\\,A^\\\\lambda_{\\\\mu,\\\\nu}(I) \\\\cdot (\\\\rho_\\\\mu(\\\\beta_1) \\\\otimes \\\\rho_\\\\nu(\\\\beta_2))$",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-endomorphism/hecke-branching-trace-decomposition.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:hecke-branching-trace-decomposition"
-      }
-     ]
+     "usedBy": []
     },
     {
      "layer": "L3",
@@ -228,16 +210,7 @@
       "layer": "L2",
       "text": "**Halverson–Ram, Theorem 2.4 (r = 1), part 3.** For `q` not a root of unity, every simple\n`H_{n+1}(q)`-module is isomorphic to a seminormal module `S^λ`, `λ ⊢ n+1`."
      },
-     "usedBy": [
-      {
-       "label": "prop:hecke-branching-trace-decomposition",
-       "title": "Hecke branching trace decomposition: $\\\\mathrm{tr}_{V_\\\\lambda}(\\\\rho_\\\\lambda(\\\\beta_1 I \\\\beta_2)) = \\\\sum_{\\\\mu,\\\\nu} \\\\mathrm{tr}\\\\,A^\\\\lambda_{\\\\mu,\\\\nu}(I) \\\\cdot (\\\\rho_\\\\mu(\\\\beta_1) \\\\otimes \\\\rho_\\\\nu(\\\\beta_2))$",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-endomorphism/hecke-branching-trace-decomposition.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:hecke-branching-trace-decomposition"
-      }
-     ]
+     "usedBy": []
     },
     {
      "layer": "L3",
@@ -256,16 +229,7 @@
       "layer": "L2",
       "text": "**Halverson–Ram, Theorem 2.4, part 1**: the seminormal modules are simple. The hypothesis on\n`R` says that `R` is a field; it is needed, because `I • V` is a submodule for every ideal `I`"
      },
-     "usedBy": [
-      {
-       "label": "prop:hecke-branching-trace-decomposition",
-       "title": "Hecke branching trace decomposition: $\\\\mathrm{tr}_{V_\\\\lambda}(\\\\rho_\\\\lambda(\\\\beta_1 I \\\\beta_2)) = \\\\sum_{\\\\mu,\\\\nu} \\\\mathrm{tr}\\\\,A^\\\\lambda_{\\\\mu,\\\\nu}(I) \\\\cdot (\\\\rho_\\\\mu(\\\\beta_1) \\\\otimes \\\\rho_\\\\nu(\\\\beta_2))$",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-endomorphism/hecke-branching-trace-decomposition.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:hecke-branching-trace-decomposition"
-      }
-     ]
+     "usedBy": []
     },
     {
      "layer": "L3",
@@ -284,16 +248,7 @@
       "layer": "L2",
       "text": "**Halverson–Ram, Theorem 2.4, part 2**: the seminormal modules of different `r`-partitions are"
      },
-     "usedBy": [
-      {
-       "label": "prop:hecke-branching-trace-decomposition",
-       "title": "Hecke branching trace decomposition: $\\\\mathrm{tr}_{V_\\\\lambda}(\\\\rho_\\\\lambda(\\\\beta_1 I \\\\beta_2)) = \\\\sum_{\\\\mu,\\\\nu} \\\\mathrm{tr}\\\\,A^\\\\lambda_{\\\\mu,\\\\nu}(I) \\\\cdot (\\\\rho_\\\\mu(\\\\beta_1) \\\\otimes \\\\rho_\\\\nu(\\\\beta_2))$",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-endomorphism/hecke-branching-trace-decomposition.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:hecke-branching-trace-decomposition"
-      }
-     ]
+     "usedBy": []
     },
     {
      "layer": "L3",
@@ -312,16 +267,7 @@
       "layer": "L2",
       "text": "**Halverson–Ram, Theorem 2.4, part 3**: over a field every simple module of the Ariki–Koike\nalgebra is isomorphic to a seminormal module. For every commutative ring see `exists_iso_tensor`."
      },
-     "usedBy": [
-      {
-       "label": "prop:hecke-branching-trace-decomposition",
-       "title": "Hecke branching trace decomposition: $\\\\mathrm{tr}_{V_\\\\lambda}(\\\\rho_\\\\lambda(\\\\beta_1 I \\\\beta_2)) = \\\\sum_{\\\\mu,\\\\nu} \\\\mathrm{tr}\\\\,A^\\\\lambda_{\\\\mu,\\\\nu}(I) \\\\cdot (\\\\rho_\\\\mu(\\\\beta_1) \\\\otimes \\\\rho_\\\\nu(\\\\beta_2))$",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-endomorphism/hecke-branching-trace-decomposition.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:hecke-branching-trace-decomposition"
-      }
-     ]
+     "usedBy": []
     }
    ],
    "pages": "4-4",
@@ -558,22 +504,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Confinement",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/lean/QOU/Confinement"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/lean/QOU/Confinement"
     },
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/mass-endomorphism"
     },
     {
      "path": "folio/quantum-observable-universe/nuclear-interactions",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/nuclear-interactions"
+     "href": "https://github.com/litlfred/qou/tree/43838685800ca544bc6ff5af49888aca03b9a946/folio/quantum-observable-universe/nuclear-interactions"
     }
    ]
   }
@@ -587,6 +533,6 @@
   ],
   "issued": "1996",
   "container": "Transactions of the American Mathematical Society",
-  "url": "https://doi.org/10.1090/S0002-9947-96-01622-1"
+  "url": "https://doi.org/10.1090/S0002-9947-96-01491-2"
  }
 }

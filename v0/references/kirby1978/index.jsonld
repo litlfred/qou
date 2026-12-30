@@ -13,10 +13,16 @@
   "@id": "https://litlfred.github.io/qou/v0/references/kirby1978",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "A Calculus for Framed Links in $S^3$",
   "dcterms:creator": [
     "Kirby, Robion"
-  ]
+  ],
+  "dcterms:issued": "1978",
+  "dcterms:isPartOf": "Inventiones Mathematicae",
+  "bibo:volume": "45",
+  "bibo:issue": "1",
+  "bibo:pages": "35-56",
+  "bibo:doi": "10.1007/BF01406222"
 }

@@ -23,5 +23,6 @@
   "dcterms:issued": "1969",
   "dcterms:isPartOf": "Annual Review of Nuclear Science",
   "bibo:volume": "19",
-  "bibo:pages": "471"
+  "bibo:pages": "471-526",
+  "bibo:doi": "10.1146/annurev.ns.19.120169.002351"
 }

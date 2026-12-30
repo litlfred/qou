@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/frampton-glashow1987",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Chiral color: an alternative to the standard model",
+  "dcterms:creator": [
+    "Frampton, Paul H.",
+    "Glashow, Sheldon L."
+  ],
+  "dcterms:issued": "1987",
+  "dcterms:isPartOf": "Physics Letters B",
+  "bibo:volume": "190",
+  "bibo:pages": "157"
+}

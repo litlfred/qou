@@ -2375,14 +2375,8 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 1,
-   "places": [
-    {
-     "path": "folio/quantum-observable-universe/eightfold-way",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ad552ef761b02ccf05a5d45302bb836679b5f5d1/folio/quantum-observable-universe/eightfold-way"
-    }
-   ]
+   "files": 0,
+   "places": []
   }
  },
  "source": {

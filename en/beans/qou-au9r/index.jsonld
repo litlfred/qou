@@ -17,12 +17,6 @@
     "dcterms:identifier": "qou-tcvs",
     "dcterms:title": "Lean refactor: light papers, core and theme packages, write-ups"
   },
-  "dcterms:requires": [
-    {
-      "@id": "../merge of core #1028, sci #386, qou #21091/",
-      "dcterms:identifier": "merge of core #1028, sci #386, qou #21091"
-    }
-  ],
   "dcterms:isRequiredBy": [
     {
       "@id": "../qou-mvm4/",
