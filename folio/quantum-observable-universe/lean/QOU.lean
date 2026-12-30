@@ -5720,6 +5720,7 @@ import QOU.Nuclear.HeckeSeriesCollapse
 import QOU.Nuclear.HexadecapoleAndHeavyMonopoleQAlpha
 import QOU.Nuclear.HigherCellStateKeyedProjectors
 import QOU.Nuclear.HolonomySpectrumSignObstruction
+import QOU.Nuclear.HoyleStateTripleAlphaAndQSensitivityBridge
 import QOU.Nuclear.HvhEffectiveMassQuadratic
 import QOU.Nuclear.HydrogenCaptureFactor
 import QOU.Nuclear.HydrogenFlavourSplit
