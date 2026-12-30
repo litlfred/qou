@@ -373,6 +373,21 @@
         "severity": "minor",
         "evidence": "Sentence 3 is a bare three-item list \u2014 'the derivation steps, the canonical knot identification, and the binding energy analysis' \u2014 carried by a semantically empty verb ('The sequence details ...'). The first item ('the derivation steps') is a tautology in a block whose first sentence already says it surveys the derivation, so the list is a rhetorical shape rather than a real enumeration of three distinct parts. Kept as a fail because fixing it needs the chapter's actual section list, which is beyond a prose-only edit.",
         "notes": "Proposed (structural, not applied): replace sentence 3 with a pointer to the sections it actually indexes, e.g. 'Sections 1-3 give the derivation chain, the canonical-knot identification, and the binding analysis in turn.' \u2014 or drop it, since sentences 1-2 already state the scope. Requires checking mass-theory.ts section order, so not fixed inline."
+      },
+      {
+        "field_hash": {
+          "md": "f4a07476b753",
+          "ts": "9c6a9ded485d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review of derivation-audit-intro.md: rewritten to trace the eleven-step pre-archimedean derivation chain and its conjecture boundary at Step 10; vacuous three-item 'The sequence details...' sentence removed.",
+        "notes": "qou-vstf Batch 13 cold re-review."
       }
     ],
     "trap-closing-aphorism": [
