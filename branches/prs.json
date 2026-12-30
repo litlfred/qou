@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T20:50:32Z",
- "generatedBy": "preview-index.yml run 52837142700",
+ "generatedAt": "2026-12-30T20:55:22Z",
+ "generatedBy": "preview-index.yml run 52837960561",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -1675,20 +1675,6 @@
    "branch": "antigravity/w7-vol23-flagship-results-integration-2026-12-30",
    "updatedAt": "2026-12-30T18:29:39Z",
    "createdAt": "2026-12-30T18:29:38Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21892,
-   "title": "nuclear: Mission 2 \u2014 correlated K_4 occupancy sum rule, Walecka-free 2,548-nuclide P4 atlas, & 85-dps superheavy shells (Z=114/120/126, N=184)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3e46c4d42b30554f78a2c395dcbf8e76a57a69d6",
-   "branch": "antigravity/n43-atlas-k4-superheavy-2026-12-30",
-   "updatedAt": "2026-12-30T18:27:48Z",
-   "createdAt": "2026-12-30T18:27:47Z",
    "author": "litlfred",
    "thread": {}
   },
