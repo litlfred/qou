@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T22:38:18Z",
- "generatedBy": "preview-index.yml run 52854473897",
+ "generatedAt": "2026-12-30T22:42:56Z",
+ "generatedBy": "preview-index.yml run 52855124874",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,34 @@
  },
  "prs": [
   {
+   "number": 22041,
+   "title": "feat(standard-model): Oklo 149Sm (1.80 Gyr) & 187Re/187Os (4.56 Gyr) Coupled QOU Bounds & Unbroken 8-Epoch 13.8-Gyr Ladder",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2273a109bf185d04e2ef6d00e963ca3efbed9d6c",
+   "branch": "antigravity/w13-oklo-sm149-re187-coupled-q-drift-2026-12-30",
+   "updatedAt": "2026-12-30T22:41:04Z",
+   "createdAt": "2026-12-30T22:41:03Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22040,
+   "title": "feat(generic-qou-wave3): pure Stage-T2 [CommRing R] generic A_d* isotropy, Hodge self-duality & fivefold d=4 spacetime lock",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9119a370ba06b98fe7567a279205797f43c55286",
+   "branch": "antigravity/w10-generic-dim-adstar-d4-2026-12-30",
+   "updatedAt": "2026-12-30T22:40:38Z",
+   "createdAt": "2026-12-30T22:40:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22038,
    "title": "qa(attestations): cold re-review 30 disjoint stale trap-* stores (qou-vstf Batch 15)",
    "stage": "merge",
@@ -118,7 +146,7 @@
    ],
    "head": "432e883e29b48a02bd9c3e220d5fc2049c39f67a",
    "branch": "claude/vstf-batch15-trap-rereview-2026-12-30",
-   "updatedAt": "2026-12-30T22:38:01Z",
+   "updatedAt": "2026-12-30T22:38:18Z",
    "createdAt": "2026-12-30T22:38:00Z",
    "author": "litlfred",
    "thread": {
@@ -223,23 +251,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
-   }
-  },
-  {
-   "number": 22027,
-   "title": "bib(references): extract 4 inline fluid-dynamics JSONs and repair/enrich 32 CSL-JSON entries (Batch 16, qou-au9r 100%)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8fb258cc2c829e33bcab57703a0c183c5539f655",
-   "branch": "claude/bibliography-csl-hygiene-batch16-2026-12-30",
-   "updatedAt": "2026-12-30T20:20:50Z",
-   "createdAt": "2026-12-30T20:20:48Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
    }
   },
   {
