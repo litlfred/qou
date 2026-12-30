@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T14:54:59Z",
- "generatedBy": "preview-index.yml run 52774580689",
+ "generatedAt": "2026-12-30T14:57:49Z",
+ "generatedBy": "preview-index.yml run 52775028785",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,20 @@
  },
  "prs": [
   {
+   "number": 21822,
+   "title": "lean,comp(sm): Exact Bring cubic theta-orbit field (t^3+5t-10=0), Frobenius quartic S_5 identities, Klein octahedral X(4) j-invariant & zero-fit q_0-deformation census",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b607ddfbdd79f2d1a0c6234b91c7717c10bc6119",
+   "branch": "antigravity/w12-bring-cubic-q0-theta-bridge-2026-12-30",
+   "updatedAt": "2026-12-30T14:57:31Z",
+   "createdAt": "2026-12-30T14:53:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21817,
    "title": "foundations(N71,F39): pure [CommRing R] U_q(sl_2) skew-Howe completion & exact crossing-direction lock (alpha = q iff)",
    "stage": "merge",
@@ -120,32 +134,6 @@
    "branch": "antigravity/n71-flavour-doublet-and-crossing-lock-2026-12-30",
    "updatedAt": "2026-12-30T14:53:52Z",
    "createdAt": "2026-12-30T14:33:25Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21822,
-   "title": "lean,comp(sm): Exact Bring cubic theta-orbit field (t^3+5t-10=0), Frobenius quartic S_5 identities, Klein octahedral X(4) j-invariant & zero-fit q_0-deformation census",
-   "stage": "ready",
-   "labels": [],
-   "head": "b607ddfbdd79f2d1a0c6234b91c7717c10bc6119",
-   "branch": "antigravity/w12-bring-cubic-q0-theta-bridge-2026-12-30",
-   "updatedAt": "2026-12-30T14:53:17Z",
-   "createdAt": "2026-12-30T14:53:17Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21819,
-   "title": "StandardModel: Pseudoscalar Decay Constants, ABJ Pivotal eta-eta' Mixing, Marciano K/pi & B_s/B_d Locks",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "24362313c13e7219dc2af5f9b0472949cc6e1350",
-   "branch": "antigravity/w7-pseudoscalar-decay-constants-and-flavor-locks",
-   "updatedAt": "2026-12-30T14:50:09Z",
-   "createdAt": "2026-12-30T14:41:22Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -174,20 +162,6 @@
    "thread": {}
   },
   {
-   "number": 21818,
-   "title": "mass: chiral-partner q-Weinberg sum rules, d0g2/d0g7 propagation & HQET chromomagnetic bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3274cec9d50c518da343b3d6a20e8a1a91c4226f",
-   "branch": "antigravity/koszul-weinberg-chromo-bridge-2026-12-30",
-   "updatedAt": "2026-12-30T14:37:12Z",
-   "createdAt": "2026-12-30T14:34:56Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21816,
    "title": "nuclear: native QOU on-site exclusion spin-orbit & 7/7 magic bridge (N43/N44/N48, 0 external fields)",
    "stage": "ready",
@@ -198,23 +172,6 @@
    "createdAt": "2026-12-30T14:26:29Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21812,
-   "title": "Lean: fusion step is a tridiagonal eigen-equation (qInt bridge)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ba1f7468adfcc265065e4d00dbe5d449ece8cc29",
-   "branch": "claude/fusion-step-eigencolumn-bridge",
-   "updatedAt": "2026-12-30T14:22:38Z",
-   "createdAt": "2026-12-30T14:21:45Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
-   }
   },
   {
    "number": 21803,
