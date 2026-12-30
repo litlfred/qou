@@ -1,0 +1,106 @@
+# One spin 1/2 strand: the response at vanishing field (2026-12-29)
+
+Follows `2026-12-29-fine-structure-spin-half-near-one-loop.md`, which compares energies in a background of fixed size and leaves open the limit of vanishing background, the response `P`. `X` is its one-loop value. Wilson fermions, `r = 1`, one strand of bare mass `m`, photon Gaussian of strength `t`.
+
+## 1. Outcome
+
+1. **At zero mass the statement `|P - X| ≤ C t` is false.** Four dimensions, the model of the earlier notes. At `m = 0` and any fixed `t`, `X - P` is unbounded over volumes and slow backgrounds. For small `|m|` any constant that works for all small `t` must grow at least like `(log 1/|m|)²`.
+2. **With a gap there is a floor.** Three space dimensions, **time made continuous** (section 3), any `m` except 0, -2, -4, -6, so also `-1 < m < 0`. For a static electric potential `a`
+
+        P(a) ≥ X(a) - C(m) √t
+
+   for every `t`, every `a`, every volume. So the charge seen from far away is screened by at least the one-loop amount, up to that error: `t(1 - tP) ≤ t(1 - tX) + C t^{5/2}`.
+3. **The other side, `P ≤ X + error`, stays open.** Section 4 says where it stalls.
+
+**Status.** By hand. The inequalities are tested numerically (section 5). Nothing here is in Lean. No second reader yet. The constants are not computed, so no number at `q₀` follows.
+
+**Change of setting.** Part 2 is not for the lattice in time used before, but for its limit of continuous time. The strand, the photon and `r = 1` in space are unchanged. Why it was needed: section 4.
+
+## 2. Zero mass: why no uniform constant exists
+
+Take `b = cos(k x_1) e_2`, `k = 2π/L`, in the box of side `L`, with the convention of the near-one-loop note (constant parts of the photon removed on every slice, total fluxes zero). `b` is static and has no time component.
+
+*Ceiling.* `P ≤ 1/t`. This is section 3d of the negative-mass note with axis 0 as time. Its proof uses the shift `A → A + b`, which respects the convention since `b` has mean zero, and the positive time step, which exists since the convention is local in time.
+
+*One loop.* At `m = 0`, `X ≥ c log L - c'`. By the symmetry of the axes let the field vary along time instead, `cos(k x_0) e_2`. Then `X` is `P` at `t = 0`, a sum of non-negative terms over pairs with space momentum `p` (3c of that note). For `1/L ≤ |p| ≤ 1` the energies are of order `|p|`, the current couples with strength of order one outside a cone of directions, and with the factor `k²` of the field strength taken out the term is of order `L^{-3} |p|^{-3}`. The sum over `p` is a logarithm. The known coefficient is `1/(6π²)`, and Z1 finds it.
+
+So `X - P ≥ c log L - c' - 1/t`, unbounded in `L`. ∎
+
+*Near zero mass.* For `L → ∞` first, `X ≥ c log(1/|m|) - c'`. If `X - P ≤ C(m) t` for all `t` up to `2/X`, then at `t = 2/X` we get `X/2 ≤ 2 C(m)/X`, so `C(m) ≥ X²/4`. ∎
+
+*What this means.* `P` counts chains of loops too: with `Π` the part that does not fall apart when one photon line is cut, `P = Π/(1 + tΠ)`. Already for `Π = X` the difference is `-tX²/(1 + tX)`. Comparing `Π` with `X` removes this chain. It does not remove the shift of the critical mass by the photon, which is of order `t`; so near `m = 0` one should also compare at equal distance from the critical mass. That is an expectation, not proved here.
+
+## 3. The floor at a gap
+
+**Setting.** Space is the periodic box of side `L`, `D - 1 = 3`. With `E_l = -i ∂/∂A_l`,
+
+    H = (t/2) Σ_l E_l² + (1/2t) Σ_p F_p² + ψ†h(A)ψ,
+    h(A) = γ_0 [ m + 3 - ½ Σ_i (T_i + T_i†) + ½ Σ_i γ_i (T_i - T_i†) ],
+
+on states that obey Gauss's law, no constant modes, no total flux. The Coulomb energy sits in the longitudinal part of `E`. `h(0)² = Σ sin² p_i + (m + Σ(1 - cos p_i))²` has a gap `μ > 0` unless `m` is 0, -2, -4, -6.
+
+`E_0` is the lowest energy, `ρ` the normalised projector on the lowest states. `ρ` is invariant under translations. For `a` with `Y = Σ_x a(x) q_x`, coupling `iεY`, and `⟨Y⟩ = 0` by charge conjugation,
+
+    P(a) = 2 ⟨ Y (H - E_0)^{-1} Y ⟩ / |∇a|².
+
+**Step 1, a variational bound.** For every hermitian `G`, take `iGψ` as trial vector for the inverse:
+
+    |∇a|² P(a) ≥ 2 ⟨ i[Y,G] ⟩ - ⟨ [G,[H,G]] ⟩.
+
+Only commutators occur. If `G` is a sum of local terms, so is the right side. This is the point of the proof: no control of the soft photons in `(H - E_0)^{-1}` is needed.
+
+**Step 2, the choice of `G`.** At `t = 0` the best choice is `G_0 = ψ†gψ`, `g` the part of `a` between filled and empty levels, divided by the sum of the two energies (and a factor `±i`). With it the right side is exactly `|∇a|² X(a)`. That part of `a` is `[p,[p,a]]`, `p` the projector on the filled levels, and
+
+    [p,a](x,y) = p(x,y) (a(y) - a(x)).
+
+The kernels of `p` and of `e^{-s|h|}` decay exponentially because of the gap. So `|g(x,y)| ≤ C e^{-c|x-y|}` times a local average of `|∇a|`: only the field of `a` enters, however long its wave. For `t > 0` put the phase of `A` along a path from `x` to `y` on `g(x,y)`. Then `G` obeys Gauss's law.
+
+**Step 3, what has to be compared.** The right side of step 1 is a sum of
+
+- `ψ†o_Aψ`, with a kernel quadratic in `∇a` and exponentially decaying. It is the kernel `o_0` at `A = 0` with phases along paths, up to a remainder that is at most a local average of `|F|` times such a kernel;
+- terms from the electric energy, `t J_l²` and `t (E_l K_l + K_l E_l)`, where `J_l = ∂G/∂A_l` and `K_l = i[G, J_l]` are bounded, local, linear and quadratic in `∇a`.
+
+**Step 4, energies.** Let `O_z = Σ_x ψ†_x U_A(x,x+z) ψ_{x+z}`, a spin matrix included, plus its adjoint. Let `E(λ)` be the lowest energy of `H + λ O_z`, `e(λ)` that of the free sea with `h(0) + λ o_z`, and `E_ph` that of the photon. Then
+
+    E(0) ≤ E_ph + e(0) + C t V,        E(λ) ≥ E_ph + e(λ) - C t V   for |λ| e^{c|z|} ≤ c'.
+
+*Upper side:* the trial state sea times photon ground state, as in section 2 of the near-one-loop note. *Lower side:* for each `A`
+
+    -½ Tr|h_λ(A)| ≥ -½ Tr|h_λ(0)| - C Σ_p F_p².
+
+Write `Tr|h|` as an integral over `ω` of `log det(1 + h²/ω²)/2π` and use the stability argument of section 3 of that note for `ω² + h_λ²`, which has the gap and an exponentially decaying minimiser. The term linear in `F` is the derivative at `A = 0`; it is invariant under translations, so it is a multiple of the total flux, which is zero. Then `(1/2t)F² - CF²` only lowers the photon frequencies by a factor `1 - O(t)`, which costs `C t V`.
+
+**Step 5, expectation values.** `E(λ) ≤ E(0) + λ ⟨O_z⟩`. With step 4 and `e(λ) ≥ e(0) + λ⟨O_z⟩_free - Cλ²V`, for `λ = ±√t e^{-c|z|}`,
+
+    |⟨O_z⟩ - ⟨O_z⟩_free| ≤ C √t e^{c|z|} V,
+
+with `c` as small as we like. The same energy bounds give, with invariance under translations, `⟨F_p²⟩ ≤ C t` and `⟨E_l²⟩ ≤ C/t` at every place.
+
+**Step 6, sum.** Insert this in step 3. The first terms give `|∇a|² X(a)` up to `C√t |∇a|²`. The remainder is at most `C ⟨F_p²⟩^{1/2} ≤ C√t` per unit of `|∇a|²`. The electric terms are at most `C t` and `C t ⟨E_l²⟩^{1/2} ≤ C√t`. For `t` not small the claim is trivial, since `X ≤ C` and `P ≥ 0`. ∎
+
+The rate `√t` comes from step 5 and is probably not the true one: the tests show an error proportional to `t`.
+
+## 4. Where the other side stalls
+
+- **Electric.** An upper bound on `⟨Y (H - E_0)^{-1} Y⟩` needs `±εY ≤ (H - E_0) + ε² C`, with energies counted from the true lowest energy. Our energy bounds have an error `C t V` that does not vanish with `ε`.
+- **Magnetic.** For a static magnetic background a trial state bounds `P` from above. The rotation of the sea it needs has the size of the potential `b`, not of its field strength. So the same argument can give at best an error `C√t/k²` for a wave of wave number `k`, useless for `k → 0`. Not worked out.
+- **Both at once.** With discrete time the two responses are the same by symmetry of the axes, so a ceiling on one and a floor on the other would close the gap. But there the exponentials of the Coulomb energy do not split, and step 1 produces squares of sums over all space, whose size is not controlled. This is also why time was made continuous.
+
+What would settle it is a multi-scale expansion for the massless photon with signed weights, as named in the negative-mass note.
+
+## 5. Tests
+
+Rules written before the run: `computations/probes/fine_structure_bound/zero-field-rules.md`. Script `zero_field.py`, output `zero-field-output.txt`.
+
+- Z1: at `m = 0`, `X(k)` rises by `log 2/(6π²)` at each halving of `k`, within 2% on the finer mesh, down to `k = 2^-7`.
+- Z2: step 1 with the `G` of step 2, exact many-body matrices, **one** space dimension, sides 3 to 6, `m` = 0.5, 0.2, -0.3, -0.7, `t` up to 1: 96 cases, no violation. At `t = 0` floor, `P` and `X` agree to 1e-14.
+- Z3: in those cases `X - P` grows like `t`, not `√t`, for small `t`. It also grows with the side, as expected in one dimension, where the Coulomb force does not fall off. So this says nothing about uniformity in three dimensions.
+- Z4: stability of the sea at `λ = 0`, three dimensions, sides 3 and 4: the ratio to `Σ F²` is negative in every case.
+
+Steps 4 to 6 are not tested in three dimensions, and the stability bound with `λ ≠ 0` is not tested.
+
+## 6. Literature
+
+Bounds of the form of step 1 are standard: a variational principle for second-order energies with a trial vector made by a one-body operator (Hylleraas; Feynman for excitations). Cited from memory. No search was made for this use of it. The logarithm at zero mass is the textbook running of the charge.
+
+No measured value enters.
