@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T00:32:50Z",
- "generatedBy": "preview-index.yml run 52646433638",
+ "generatedAt": "2026-12-30T00:40:39Z",
+ "generatedBy": "preview-index.yml run 52647589765",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,53 @@
  },
  "prs": [
   {
+   "number": 21661,
+   "title": "No photon field raises the determinant of a spin 1/2 strand (Lean)",
+   "stage": "ready",
+   "labels": [],
+   "head": "767e99398478b848540d84a4460508f54c7ccc47",
+   "branch": "claude/near-one-loop-lean-2026-12-29",
+   "updatedAt": "2026-12-30T00:37:34Z",
+   "createdAt": "2026-12-30T00:37:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLoRjnhC2Viod8g53XmQRoC"
+   }
+  },
+  {
+   "number": 21656,
+   "title": "One spin 1/2 strand at vanishing field: no uniform constant at zero mass, one-loop floor at a gap",
+   "stage": "ready",
+   "labels": [],
+   "head": "151c3bf787394be1c1a439ee06a2fd55291fbf97",
+   "branch": "claude/fine-structure-spin-half-zero-field-2026-12-29",
+   "updatedAt": "2026-12-30T00:35:53Z",
+   "createdAt": "2026-12-30T00:11:34Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9g5EQ79ercrzuSuHihRkFi"
+   }
+  },
+  {
+   "number": 21660,
+   "title": "qa(sm,foundations): independent 3-round-trip attestations for 6 Dec-29 propositions",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7501c2c4de259bbbb4bc93412346658319b3289f",
+   "branch": "claude/stabilize-sm-foundations-qa-attestations-2026-12-29",
+   "updatedAt": "2026-12-30T00:34:36Z",
+   "createdAt": "2026-12-30T00:34:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
    "number": 21658,
    "title": "chore(qa): resolve F29 regression on n47 probe, shrink clean baselines, and restamp 102 citation-drift QA verdicts (qou-5vkl)",
    "stage": "merge",
@@ -124,21 +171,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_07f1ab4f40d2427a81101017b4d5f3de"
-   }
-  },
-  {
-   "number": 21656,
-   "title": "One spin 1/2 strand at vanishing field: no uniform constant at zero mass, one-loop floor at a gap",
-   "stage": "draft",
-   "labels": [],
-   "head": "151c3bf787394be1c1a439ee06a2fd55291fbf97",
-   "branch": "claude/fine-structure-spin-half-zero-field-2026-12-29",
-   "updatedAt": "2026-12-30T00:16:10Z",
-   "createdAt": "2026-12-30T00:11:34Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9g5EQ79ercrzuSuHihRkFi"
    }
   },
   {
@@ -157,21 +189,6 @@
    }
   },
   {
-   "number": 21632,
-   "title": "Target 5 step 8: strand recoil mode and anisotropic site spread (preregistered)",
-   "stage": "ready",
-   "labels": [],
-   "head": "c56b50af1af981a4890fd0de10d94c610f9c8f9a",
-   "branch": "claude/project-thread-7376v6",
-   "updatedAt": "2026-12-30T00:08:28Z",
-   "createdAt": "2026-12-29T22:41:34Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJyEJ2UuvgWAFQEchBV"
-   }
-  },
-  {
    "number": 21654,
    "title": "Drain SCRIPT_MISSING 8->0, lock in saddle-exactness drains, and clear fmin false-fits (qou-7aum, qou-sdx0)",
    "stage": "merge",
@@ -186,21 +203,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
-   }
-  },
-  {
-   "number": 21652,
-   "title": "Probe: no feasible set where q\u00b2+1 is a test (adelic least action)",
-   "stage": "ready",
-   "labels": [],
-   "head": "08bab9782c1ed8646e6fc25d763c17d61ca078c6",
-   "branch": "claude/project-thread-nq2nnn",
-   "updatedAt": "2026-12-29T23:55:41Z",
-   "createdAt": "2026-12-29T23:55:35Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJy1wdPaZygJSSxcwHd"
    }
   },
   {
