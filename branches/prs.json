@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T22:11:16Z",
- "generatedBy": "preview-index.yml run 52850159222",
+ "generatedAt": "2026-12-30T22:16:19Z",
+ "generatedBy": "preview-index.yml run 52850980779",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -663,23 +663,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
-   }
-  },
-  {
-   "number": 21987,
-   "title": "docs(koszul): wire photon-twisted BSM & generic gravity/Koszul-supertrace pullbacks (Slice K4)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "69d1e8f6da603258213f49a2078382c8c9bedea3",
-   "branch": "claude/koszul-slice-k4-bsm-gravity-paper-wiring-2026-12-30",
-   "updatedAt": "2026-12-30T19:50:35Z",
-   "createdAt": "2026-12-30T19:50:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
    }
   },
   {
