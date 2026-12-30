@@ -4,8 +4,6 @@ Let $H_n(q)$ be the Hecke algebra over the Laurent ring $\mathbb{Z}[q, q^{-1}]$ 
 2. *Two strands.* No balanced-writhe neutral state exists on two strands.
 3. *The N26 class on three strands.* The vertex cube $V^3 = (\sigma_0\sigma_1^{-1})^3$, the class N26 selects among non-split pure three-strand braids with zero pairwise linking, is not in the Hecke kernel; its image already differs from $1$ over any domain in which $q^2 \ne 1$.
 
-4. *Three strands.* No balanced-writhe neutral state exists on three strands: [the Hecke representation of $B_3$ is faithful](#prop:gauge-hecke-braid-three-faithful), so only the trivial braid is in the Hecke kernel.
-
-Items 1 and 2 hold over every commutative ring in which $q$ is a unit of infinite order.
+More is true on three strands at generic $q$: [the Hecke representation of $B_3$ is faithful](#prop:gauge-hecke-braid-three-faithful), so only the trivial braid is in the Hecke kernel, and no balanced-writhe neutral state exists on three strands.
 
 *Conjectural reading.* A balanced-writhe neutral state is the reading of row 36 of the [completeness table](#conj:physics-sm-completeness-against-qou): a pure-braid class in the sense of named choice N26 with trivial image under the Standard Model gauge representation, the gauge action being realised through $H_n(q)$ ([Hecke realization](#conj:gauge-hecke-realization)). This reading depends on both conjectures; the proposition does not.
