@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "base-ring",
+  "title": "Generic base ring, not ℝ, on the algebraic side (AGENTS.md §7c)",
+  "mode": "strict",
+  "because": "",
+  "command": "python3 scripts/base-ring-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 16.0,
+  "output_sha256": "8cd74174a06a8b1d2d656f4301da0669f382d018106afa26e9ed377a42a719a9",
+  "output_head": "STALE QOU/Nuclear/SilverRatioCounitExclusion.lean  field-class: 1 -> 0  (run --shrink)\nSTALE QOU/Nuclear/StokesIndexCount52.lean  field-class: 1 -> 0  (run --shrink)\nSTALE QOU/Nuclear/WeylBalancedReleaseParity.lean  field-class: 2 -> 0  (run --shrink)\nSTALE QOU/Observations/BlowupCalculus.lean  field-class: 4 -> 0  (run --shrink)\nSTALE QOU/Observations/CasimirZetaPrefactor.lean  field-class: 1 -> 0  (run --shrink)\nSTALE QOU/Observations/ConditionalRowConjectures.lean  field-class: 2 -> 0  (run --shrink)\nSTALE QOU/Observations/QPlancherelAsymptoticSkeleton.lean  field-class: 1 -> 0  (run --shrink)\nSTALE QOU/StandardModel/HiggsSplitLinkBond.lean  field-class: 2 -> 0  (run --shrink)\nSTALE QOU/StandardModel/PhotonWeightsForced.lean  field-class: 1 -> 0  (run --shrink)\nSTALE QOU/StandardModel/Su3Su2U1Z6GroupAndCommutant.lean  field-class: 3 -> 0  (run --shrink)\nSTALE ToricConicOpt/ConfinementLayerTower.lean  field-class: 3 -> 0  (run --shrink)\nSTALE ToricConicOpt/ConfinementLayerTower.lean  field-tactic: 1 -> 0  (run --shrink)\nSTALE ToricConicOpt/SymmetryReducedDualCertificate.lean  field-class: 5 -> 0  (run --shrink)\nalgebraic side: 939 files (baseline 473, field-bound exceptions 595); totals {'field-class': 1903, 'field-tactic': 49}; grew 5, stale 135",
+  "counts": {
+    "fail": 1
+  }
+}

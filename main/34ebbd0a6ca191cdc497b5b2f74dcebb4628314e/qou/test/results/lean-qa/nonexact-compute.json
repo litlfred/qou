@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "nonexact-compute",
+  "title": "Compute in exact form (no new root finders, fits, quadrature, truncations, typed-in floats)",
+  "mode": "strict",
+  "because": "owner 2026-12-04: \"strangle on non0exact is not just saddles, all comptue\"; milestone qou-sdx0",
+  "command": "python3 scripts/nonexact-compute-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 26.5,
+  "output_sha256": "2fadbadb04dd8a71fc63a3229776fa3f4c08d85c5b2499047978612f3e2628bf",
+  "output_head": "[python] drained 1 (file, cluster) counts; --rebaseline to lock in\n[python] non-exact compute gate RED (milestone qou-sdx0). Produce the value in\n  exact form (closed form, algebraic number, exact rational, closed-form cut),\n  or list it with a reason in scripts/nonexact-compute-exclusions.json.\n  NEW   computations/nuclear/atomic_electron_binding_qbeta_ablation_probe.py  {'precision': 1}\n  NEW   computations/probes/covariance_kernel_a2_weight2_closed_form_probe.py  {'fit': 2}\n  NEW   computations/probes/covariance_kernel_a2_weight3_probe.py  {'fit': 2}\n  NEW   computations/probes/fine_structure_bound/a4star.py  {'quadrature': 2, 'grid': 1, 'literal': 1}\n  NEW   computations/probes/fine_structure_bound/spin_check.py  {'grid': 1}\n  NEW   computations/probes/fine_structure_bound/two_sided.py  {'precision': 2}\n  NEW   computations/probes/lamb_selfenergy_a50_realstate/stage5_exact_moment.py  {'quadrature': 1, 'precision': 1}\n  NEW   computations/probes/spin_half_loop_bound/polarisation.py  {'literal': 1}\n[rust] non-exact compute gate green: 39 files in baseline, 0 new, 0 grown\n[lean] non-exact compute gate green: 0 files in baseline, 0 new, 0 grown",
+  "counts": {
+    "fail": 1
+  }
+}

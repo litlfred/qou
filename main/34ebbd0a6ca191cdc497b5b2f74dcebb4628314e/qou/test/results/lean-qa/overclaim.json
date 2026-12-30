@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "overclaim",
+  "title": "Axioms stated for more than their subject",
+  "mode": "census",
+  "because": "",
+  "command": "python3 folio-assistant-sci/scripts/lean-assertion-audits.py --root folio/quantum-observable-universe --audit wide-axiom",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 7.9,
+  "output_sha256": "12833d9f076747c32acba8c8fbfec0d55898952c74308e8af1e6a992d3d071c4",
+  "output_head": "33198 Lean files\nwide-axiom: 0 strong, 0 medium, 0 weak",
+  "counts": {
+    "pass": 1
+  }
+}

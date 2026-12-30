@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "definition-collapsed",
+  "title": "Theorems made true by a local definition",
+  "mode": "census",
+  "because": "",
+  "command": "python3 folio-assistant-sci/scripts/lean-local-definition-audits.py --root folio/quantum-observable-universe --audit definition-collapsed",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 19.4,
+  "output_sha256": "036d4e446ce4c8f2d1c17e50fd01a8d20710e0465e3b0b2e53c2b784519458fc",
+  "output_head": "33198 Lean files\ndefinition-collapsed: 24 strong, 0 medium, 17892 weak\n  strong  map_kernel_newton_eq_zero  lean/ElectricalNetworks/IharaBass/KernelNewton.lean:116\n      states `f x - (body of f x) = 0` over kerEnd\n  strong  hwCoef_rec  lean/MathlibExt/Sl2ClebschGordan.lean:109\n      states `f x - (body of f x) = 0` over hwCoef\n  strong  canonicalBundleDegree_eq_neg_euler  lean/QOU/BringsSurface/BringLiftingObstructionRoutes.lean:85\n      the proof unfolds canonicalBundleDegree, surfaceEulerChar\n  strong  w2_tangent_vanishes_all_genera  lean/QOU/BringsSurface/BringLiftingObstructionRoutes.lean:93\n      the proof unfolds mod2StiefelWhitney, surfaceEulerChar, tangentW2\n  strong  w2_odd_degree_bundle_one  lean/QOU/BringsSurface/BringLiftingObstructionRoutes.lean:108\n      the proof unfolds mod2StiefelWhitney\n  strong  integral_euler_zero_iff_torus  lean/QOU/BringsSurface/BringLiftingObstructionRoutes.lean:178\n      the proof unfolds surfaceEulerChar",
+  "counts": {
+    "warn": 1
+  }
+}

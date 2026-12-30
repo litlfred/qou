@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "proved-result-axiom",
+  "title": "Proved-here results rest on a sorry-free, axiom-clean Lean theorem (static: ref kind, own sorry, import-cone sorry/axiom/native_decide)",
+  "mode": "strict",
+  "because": "owner rulings 2026-11-27 (one non-constructive axiom, Coev, a class), 2026-11-28 (Lean with a human equivalent), 2026-12-07 (issue #13032)",
+  "command": "python3 scripts/proved-result-axiom-audit.py --check",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 59.7,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output_head": "",
+  "counts": {
+    "pass": 1
+  }
+}

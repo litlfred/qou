@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "q-integer-carriers",
+  "title": "No new q-integer recursion or aether-ring carrier (canonical + bridges)",
+  "mode": "warn",
+  "because": "owner 2026-12-17: 'A Canonical + bridges'; canonical u_n is Polynomial.Chebyshev.S, canonical aether ring is the pair ring AetherExt",
+  "command": "python3 scripts/q-integer-carrier-lint.py --check",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 60.2,
+  "output_sha256": "9e4186bb83beab4fe7f101999d4413a3dde6bdb148263bf124809dc64257dfd4",
+  "output_head": "no baseline at docs/audits/q-integer-carrier-baseline.json; run --write",
+  "counts": {
+    "warn": 1
+  }
+}

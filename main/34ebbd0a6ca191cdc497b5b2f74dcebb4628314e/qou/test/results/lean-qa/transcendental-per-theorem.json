@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "transcendental-per-theorem",
+  "title": "Per-theorem transcendental strangler (each Transcendental module reduces to one archimedean statement)",
+  "mode": "strict",
+  "because": "owner 2026-12-04: strangle each transcendental proof individually; tiny-Transcendental layout card; merge-time warning like every strangler",
+  "command": "python3 scripts/transcendental-per-theorem-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 508.8,
+  "output_sha256": "220292fa451e44b3127bfbd19fe348e4226cd57382118e067b481b5c46456661",
+  "output_head": "DRAINED QOU/Transcendental/MathlibExt/LatticeGreen/Decay/CubicAndTetrahedral.lean  2 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/MathlibExt/LatticeGreen/Decay/GaussianLimit.lean  13 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/MathlibExt/LatticeGreen/Decay/GreenEquation.lean  5 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/MathlibExt/LatticeGreen/Decay/Symbol.lean  12 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/MathlibExt/LatticeGreen/Decay/Tilt.lean  20 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/MathlibExt/PrincipalBundle/ConnectionSmooth.lean  8 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/MathlibExt/PrincipalBundle/SU2.lean  11 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/MathlibExt/SerreCubePairBridge.lean  25 -> 24  (lower the baseline)\nDRAINED QOU/Transcendental/MathlibExt/TypeThree/Transport.lean  27 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/Observations/DiophantineBirthdayReal.lean  1 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/Observations/QCltMarkovJonesRoot.lean  12 -> 7  (lower the baseline)\nDRAINED QOU/Transcendental/Observations/QCltMarkovJonesSymmetric.lean  12 -> 3  (lower the baseline)\nDRAINED QOU/Transcendental/QPlancherelSqrtBridge.lean  1 -> 0  (lower the baseline)\nper-theorem debt: 2576 (baseline 2639), grew 210, drained 55, bridge leaks 0",
+  "counts": {
+    "fail": 1
+  }
+}

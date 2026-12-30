@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "self-assuming-tactic",
+  "title": "Self-assuming projections in tactic mode",
+  "mode": "census",
+  "because": "",
+  "command": "python3 folio-assistant-sci/scripts/lean-shape-audits.py --root folio/quantum-observable-universe --audit tactic-projection",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 11.7,
+  "output_sha256": "06b58b6c70d2bedb7b690a94c7958a4a1a28e6f88e6d280c9d918047a4dcb717",
+  "output_head": "33198 Lean files\ntactic-projection: 33 candidates\n  StarHomogenizedBinding.qbeta  fluid-dynamics/star-homogenized-one-cell-kinetic-binding.lean:39\n      context h\n  BeasleyWittenLocalization.globalDim_ne  lean/BraidKnotOctonion/WLambdaMTCLocalizationObligation.lean:127\n      context h\n  isHeckeOfFullRank_succ  lean/HeckeTemperleyLieb/FullRank.lean:210\n      context hBrank\n  hgB  lean/HeckeTemperleyLieb/KaroubiTLDecomp.lean:86\n      context fin, dec\n  trivially_inhabited  lean/QOU/BraidsAndKnots/ColorFlavorIsospinSelection.lean:115\n      context h\n  like_nucleon_forced_to_altT1  lean/QOU/BraidsAndKnots/ColorFlavorIsospinSelection.lean:130\n      context h",
+  "counts": {
+    "warn": 1
+  }
+}

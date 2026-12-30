@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "saddle-exactness-prose",
+  "title": "Saddle locations in exact form: paper prose and compute (census ratchet)",
+  "mode": "warn",
+  "because": "milestone qou-sdx0",
+  "command": "python3 scripts/saddle-exactness-audit.py --check --scope paper,compute",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 3.4,
+  "output_sha256": "16d84df7a3f285a896eaa805a14775e5ecb00f1b19d0d76567325820216114c1",
+  "output_head": "[compute] drained: computations/qbeta/kc21_kc22_glyph_and_anchor_robustness_check.py  (1 -> 0); --rebaseline to lock in\n[compute] drained: computations/qbeta/qbeta_c3_borel_pade_resummation_probe.py  (2 -> 0); --rebaseline to lock in\n[compute] drained: computations/qbeta/qbeta_c3_phib_quantum_saddle_probe.py  (2 -> 1); --rebaseline to lock in\n[compute] drained: computations/qbeta/qbeta_ohtsuki_kappa_vs_ck_direct_comparison.py  (1 -> 0); --rebaseline to lock in\n[compute] drained: computations/qbeta/qbeta_phib_2loop_nz_saddle_a1_probe.py  (2 -> 1); --rebaseline to lock in\n[compute] drained: computations/whitehead_saddle.py  (4 -> 0); --rebaseline to lock in\n[compute] drained: docs/audits/scripts/qbeta_borel_pade_action.py  (1 -> 0); --rebaseline to lock in\n[compute] drained: docs/audits/scripts/qbeta_ohtsuki_deformed_meridian_rungs.py  (1 -> 0); --rebaseline to lock in\n[compute] saddle-exactness gate RED: a saddle location in a non-exact form.\n  Give the closed form (or the Z-polynomial and a root selector) and prove the\n  critical equation there, or exclude the marker WITH a reason in\n  scripts/saddle-exactness-exclusions.json. Milestone qou-sdx0.\n  NEW   computations/standard_model/muon_gap_borel_pade_and_hvp_scheme_probe.py  | 23 compute:rootfinder: zero iterative root finders (`polyroots` / `findroot` / `newton`).\n  NEW   computations/standard_model/resurgent_41_state_integral_test_probe.py  | 281 compute:rootfinder: def bisect_G0_zero_arb(a: arb, b: arb, iters: int = 85) -> arb:",
+  "counts": {
+    "warn": 1
+  }
+}

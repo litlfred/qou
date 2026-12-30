@@ -1,0 +1,19 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "cell-expansion",
+  "node": "Task_Staleness",
+  "title": "Cell-term expansion complete and current (warn)",
+  "verdict": "warn",
+  "reason": "gate exited 1 (warn: reported, not failed)",
+  "mode": "warn",
+  "exit_codes": [
+    0,
+    1
+  ],
+  "seconds": 1.6,
+  "output_sha256": "eff75215e5b7691038366f343f674a94f5c6d16789ca040dffd6614669d0358f",
+  "output_head": "PASS  [self-test] invariants pass on an unmodified copy\nPASS  [self-test] corrupted octahedron cell caught\nPASS  [self-test] corrupted A\u22644 tetra cell caught\nPASS  [self-test] prose check flags a number that no longer matches\nPASS  [self-test] Lean: sorry caught\nPASS  [self-test] Lean: private axiom caught\nPASS  [self-test] Lean: attributed axiom caught\nPASS  [self-test] Lean: missing theorem caught\nPASS  [self-test] Lean: commented sorry ignored\nPASS  [self-test] disconnected cell detected\nPASS  [self-test] cubic observable has a rank-3 cell\nPASS  [self-test] sorry detector fires\n\n12/12 checks pass\nPASS  [identities] exhaustive: sum of cell terms = O(X)\nPASS  [identities] unique: recovered cells = planted cells\nPASS  [identities] residual cells = missing cells\nPASS  [identities] rank truncation: rank-3 observable has no cell above 3\nPASS  [identities] separable \u21d2 cells vanish off connected clusters\nPASS  [identities] known positive: non-separable observable has a disconnected cell\nPASS  [identities] exhaustive over \u211a\nPASS  [invariants] FCC shape counts 1,1,4,20,131,1211  ([1, 1, 4, 20, 131, 1211])\nPASS  [invariants] production model exhaustive on Z=1 N=1\nPASS  [invariants] production model exhaustive on Z=1 N=2\nPASS  [invariants] production model exhaustive on Z=2 N=2\nPASS  [invariants] production model exhaustive on Z=6 N=6\nPASS  [invariants] Coulomb exactly two-body (ranks 3\u20136 below 1e-30; structural)  (max 9.2e-39)\nPASS  [invariants] Z=6 N=6 hidden cells rank 5/6 = -406.42/811.24  (-406.42087/811.2437054)\nPASS  [invariants] Z=8 N=8 hidden cells rank 5/6 = -1037.51/2543.3  (-1037.51281/2543.30226)\nPASS  [invariants] bulk-frozen cap: rank-5 cells vanish\nPASS  [invariants] bulk cap without hinges: nothing above rank 4\nPASS  [invariants] simplex arm: no non-clique cells\nPASS  [invariants] sublink expansions exhaustive (all words; structural)  (electron (Hopf), muon T(2,4), tau s1^6 s2^-1, proton (Borromean))\nPASS  [invariants] Borromean pair cells exactly 1\nPASS  [invariants] trace: one pair cell of 1 bond\nPASS  [invariants] trace: no face or tetrahedron cells\nPASS  [invariants] trace: octahedron cell +3 bonds, \u03bd3 = 9\nPASS  [invariants] trace A\u22644: pair 2.9532, tetra \u22120.460/\u22120.419\nPASS  [invariants] spin-1/2 sector: one bond reads exactly 1 for every order\nPASS  [invariants] unitary shadow: spin-1/2 sector still exactly 1 bond in modulus\nPASS  [invariants] exchange sectors recombine to exactly 1 bond\nPASS  [invariants] OPE: every arm has pp = nn = 0 (1S0 unbound) and pn > 0  (7 arms)\nPASS  [invariants] literal cells: 4He missing by rank sums to data \u2212 trace\nPASS  [invariants] trace: one bond reads exactly 1 for all labels, ports, mirror bits  (3.1e-57)\nPASS  [invariants] 208Pb: 111 octahedra worth 125.58 MeV  (111, 125.583)\nPASS  [invariants] measured-only AME summary present, estimated entries excluded\nPASS  [independent] fixed FCC animals = reference [1, 6, 50, 475, 4881]  ([1, 6, 50, 475, 4881])\nPASS  [independent] free shapes \u00d7 O_h orbit sizes = fixed counts (Burnside)  ([1, 6, 50, 475, 4881])\nPASS  [independent] bracket: unknot = d (\u03c31, \u03c31\u207b\u00b9)\nPASS  [independent] bracket: Markov stabilisation",
+  "counts": {
+    "warn": 1
+  }
+}

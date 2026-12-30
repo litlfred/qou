@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "sibling-hypothesis",
+  "title": "Hypotheses that a sibling block proves (advisory)",
+  "mode": "census",
+  "because": "",
+  "command": "python3 folio-assistant-sci/scripts/lean-restatement-audits.py --root folio/quantum-observable-universe --audit sibling-hypothesis",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 9.2,
+  "output_sha256": "c91bef4379e05ba9651d7f5cbfdcdd981e0d3ce3109eca4d0b3ffa3eb85d24c9",
+  "output_head": "33198 Lean files\nsibling-hypothesis: 15 candidates\n  trWord_add  mass-endomorphism/markov-trace-hecke-functional.lean:101\n      (hw : Supp N w) is proved by Supp.mono in markov-trace-recursive-reducer.lean\n  trWord_add  mass-endomorphism/markov-trace-hecke-functional.lean:101\n      (hw : Supp N w) is proved by supp_split_low in markov-trace-recursive-reducer.lean\n  trWord_congr  mass-endomorphism/markov-trace-hecke-functional.lean:108\n      (hN : Supp N w) is proved by Supp.mono in markov-trace-recursive-reducer.lean\n  trWord_congr  mass-endomorphism/markov-trace-hecke-functional.lean:108\n      (hN : Supp N w) is proved by supp_split_low in markov-trace-recursive-reducer.lean\n  trWord_congr  mass-endomorphism/markov-trace-hecke-functional.lean:108\n      (hM : Supp M w) is proved by Supp.mono in markov-trace-recursive-reducer.lean\n  trWord_congr  mass-endomorphism/markov-trace-hecke-functional.lean:108\n      (hM : Supp M w) is proved by supp_split_low in markov-trace-recursive-reducer.lean",
+  "counts": {
+    "warn": 1
+  }
+}

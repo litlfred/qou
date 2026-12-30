@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "pre-transcription",
+  "title": "Pre-transcription functor boundaries (Bruguières–Bressler T0..T4 zones and stage non-regression)",
+  "mode": "strict",
+  "because": "owner 2026-12-08: stability milestone qou-5vkl / qou-pt00 functor-boundary strangulation (Bruguières-Bressler T0..T4 + T5 Archimedean)",
+  "command": "python3 scripts/pre-transcription-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 22.1,
+  "output_sha256": "90b9fdd5f3d222c4ce8ee565bb5d054b5bb469ec1b0d7a3042311a465b917e47",
+  "output_head": "DRAINED  QOU/StandardModel/GaugeHeckeHookExteriorBurau.lean  stage: 3 -> 0  (run --shrink)\nDRAINED  QOU/StandardModel/HiggsS5EquivarianceTest.lean  stage: 3 -> 0  (run --shrink)\nDRAINED  QOU/StandardModel/HiggsSplitLinkBond.lean  stage: 4 -> 0  (run --shrink)\nDRAINED  QOU/StandardModel/IotaOddTrace.lean  stage: 4 -> 0  (run --shrink)\nDRAINED  QOU/StandardModel/MatterPairChannelClasses.lean  stage: 3 -> 0  (run --shrink)\nDRAINED  QOU/StandardModel/PhotonWeightsForced.lean  stage: 4 -> 0  (run --shrink)\nDRAINED  QOU/StandardModel/RankTwoColourJunction/DeligneFactorInstance.lean  stage: 4 -> 3  (run --shrink)\nDRAINED  QOU/StandardModel/SpinorMinkowski.lean  stage: 4 -> 0  (run --shrink)\nDRAINED  QOU/StandardModel/StokesMatrixDescent.lean  stage: 3 -> 0  (run --shrink)\nDRAINED  QOU/StandardModel/Su3Su2U1Z6GroupAndCommutant.lean  stage: 4 -> 0  (run --shrink)\nDRAINED  QOU/StandardModel/TwoPhotonIndependence.lean  stage: 3 -> 0  (run --shrink)\nDRAINED  QOU/StandardModel/su2_emergence_dagger_unitarity.lean  stage: 4 -> 0  (run --shrink)\nDRAINED  QOU/StandardModel/su2_emergence_volume_determinant.lean  stage: 4 -> 0  (run --shrink)\npre-transcription: T0=2477 T1=43 T2=2848 T3=323 T4=878 T5=20057; zone violations 0, new 16, grew 0, drained 276",
+  "counts": {
+    "fail": 1
+  }
+}

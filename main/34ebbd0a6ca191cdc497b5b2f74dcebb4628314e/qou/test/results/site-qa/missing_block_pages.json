@@ -1,0 +1,186 @@
+{
+  "$schema": "qou-site-render-qa/v1",
+  "axis": "site-build",
+  "check": "missing_block_pages",
+  "subject": {
+    "kind": "site",
+    "id": "Blocks with no page at their IRI"
+  },
+  "ghPages": "8341bb29a46315eea2470d1cba1345f0634eca47",
+  "written_at": "2026-12-30T00:02:06Z",
+  "count": 39,
+  "baseline": 1,
+  "state": "worse",
+  "counts": {
+    "warn": 39
+  },
+  "criteria": {
+    "missing_block_pages": {
+      "result": "warn",
+      "findings": [
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-bring-wall-lattice/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/bring-wall-lattice.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-charge-average-details/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/charge-average-details.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-constituent-rule-details/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/constituent-rule-details.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-effective-action-details/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/effective-action-details.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-extensivity-details/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/extensivity-details.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-frame-connection/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/frame-connection.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-frame-soldering-details/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/frame-soldering-details.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-lepton-ladder-details/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/lepton-ladder-details.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-nuclear-length-details/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/nuclear-length-details.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-sm-bond-from-colour/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/sm-bond-from-colour-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-sm-bond-from-colour/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/sm-bond-from-colour.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-sm-term-lists/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/sm-term-lists-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-sm-term-lists/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/sm-term-lists.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-average-over-strands/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/average-over-strands.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-bodies-by-turns/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/bodies-by-turns.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-braid-depth-scope/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/braid-depth-scope.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-braid-depth/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/braid-depth.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-held-by-a-force/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/held-by-a-force.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-strand-pair-endomorphisms/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/strand-pair-endomorphisms-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-strand-pair-endomorphisms/",
+          "detail": "no page for folio/quantum-observable-universe/dynamics-of-the-vacuum/strand-pair-endomorphisms.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-electroweak-triplet-carrier-details/",
+          "detail": "no page for folio/quantum-observable-universe/knots-particles-confinement/electroweak-triplet-carrier-details.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-singlet-sum-over-orderings/",
+          "detail": "no page for folio/quantum-observable-universe/knots-particles-confinement/singlet-sum-over-orderings-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-singlet-sum-over-orderings/",
+          "detail": "no page for folio/quantum-observable-universe/knots-particles-confinement/singlet-sum-over-orderings.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-slot-cost/",
+          "detail": "no page for folio/quantum-observable-universe/mass-archimedean-realisation/slot-cost.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-wigner-su4-alpha-cluster-probe/",
+          "detail": "no page for folio/quantum-observable-universe/nuclear-interactions/audit/wigner-su4-alpha-cluster-probe.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-nuclear-length-unit/",
+          "detail": "no page for folio/quantum-observable-universe/nuclear-interactions/nuclear-length-unit.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-charged-lepton-braids/",
+          "detail": "no page for folio/quantum-observable-universe/particles-defined/charged-lepton-braids.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-hadron-braids/",
+          "detail": "no page for folio/quantum-observable-universe/particles-defined/hadron-braids.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-beyond-standard-model-evidence/",
+          "detail": "no page for folio/quantum-observable-universe/predictions-and-falsifiers/beyond-sm-evidence.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-testing-relations/",
+          "detail": "no page for folio/quantum-observable-universe/predictions-and-falsifiers/testing-relations.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-w-r-searches/",
+          "detail": "no page for folio/quantum-observable-universe/predictions-and-falsifiers/w-r-searches.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-facet-lids/",
+          "detail": "no page for folio/quantum-observable-universe/q-geometry/facet-lids.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-beyond-by-relation/",
+          "detail": "no page for folio/quantum-observable-universe/sm-forces-and-charges/beyond-by-relation.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-further-line/",
+          "detail": "no page for folio/quantum-observable-universe/sm-forces-and-charges/further-line-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-further-line/",
+          "detail": "no page for folio/quantum-observable-universe/sm-forces-and-charges/further-line.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-joined-strands-su5/",
+          "detail": "no page for folio/quantum-observable-universe/sm-forces-and-charges/joined-strands-su5.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-beyond-standard-model/",
+          "detail": "no page for folio/quantum-observable-universe/sm-forces-and-charges/sm-beyond-table.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-strands-joined/",
+          "detail": "no page for folio/quantum-observable-universe/sm-forces-and-charges/strands-joined-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-strands-joined/",
+          "detail": "no page for folio/quantum-observable-universe/sm-forces-and-charges/strands-joined.jsonld"
+        }
+      ]
+    },
+    "ratchet": {
+      "result": "warn",
+      "findings": [
+        "rose 1 -> 39 (warn-only)"
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "result-completeness",
+  "title": "Every result is proved here (statement + narrative proof + resolving Lean, agreeing per its QA report), a tracked conjecture, or provedIn an external paper",
+  "mode": "strict",
+  "because": "owner 2026-12-07: \"commit check that a results schema has all of the narrative statement, the narrative proof and a lean proof and that they are consistent\"; issue #13032",
+  "command": "python3 scripts/result-completeness-ratchet.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 10.8,
+  "output_sha256": "a377029f744336474db75789211d3f1a39768223b1f069ba7402c50c1a350a34",
+  "output_head": "NEW folio/quantum-observable-universe/mass-archimedean-realisation/state-integral-residue-holomorphic-blocks.ts agreement:stale\nNEW folio/quantum-observable-universe/eightfold-way/strange-fusion-pair-selection-and-dashen-shift.ts agreement:stale\nNEW folio/quantum-observable-universe/particles-defined/surface-symmetry-skin-and-alpha-quartet.ts agreement:stale\nNEW folio/quantum-observable-universe/mass-habiro-plancherel/torus-knot-coloured-jones.ts agreement:stale\nNEW folio/quantum-observable-universe/knots-particles-confinement/two-component-seifert-orbital-and-spin-stats.ts agreement:stale\nNEW folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-rg.ts agreement:stale\nNEW folio/quantum-observable-universe/mass-archimedean-realisation/type-b-muon-equipartition-discharge.ts agreement:stale\nNEW folio/quantum-observable-universe/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld.ts agreement:stale\nNEW folio/quantum-observable-universe/mass-archimedean-realisation/volume-conjecture-figure-eight-borromean.ts agreement:stale\nNEW folio/quantum-observable-universe/nuclear-interactions/yukawa-resolvent-formfactor-a3-coulomb-shape.ts agreement:stale\nNEW folio/speculative-open-problems/q-geometric-langlands/spectral-half-line.ts agreement:stale\nNEW folio/speculative-open-problems/q-geometric-langlands/q-gl-kummer-filtration.ts agreement:stale\nNEW folio/speculative-open-problems/q-geometric-langlands/q-gl-obstruction-calc.ts agreement:stale\n126 result block(s) are not complete and consistent. Each must be (a) statement + narrative proof + resolving lean.ref with a current agreeing QA verdict, (b) a conjecture with a bean / tracking[] or a citation, or (c) provedIn an external paper. Skill: skills/local/result-completeness.md",
+  "counts": {
+    "fail": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "mathlib-qa",
+  "title": "Agent audit: Lean theorems that could reuse Mathlib or should go upstream",
+  "mode": "census",
+  "because": "owner 2026-12-28: \"can this proof use mathlib core/contrib results or contribute to them? should be on each lean block\"",
+  "command": "python3 scripts/lean-mathlib-qa-audit.py --check",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 0.3,
+  "output_sha256": "85abaab0b2324b940a21d340d67f29867cecf8fc0019d76bb0c59b8f797f15b1",
+  "output_head": "MOVED folio/quantum-observable-universe/lean/BraidKnotOctonion/BrunnianIsotypeExclusion.lean -> MathlibContrib.LowDimTopology.BrunnianIsotypeExclusion (litlfred/mathlib4; re-audit there)\nMOVED folio/quantum-observable-universe/lean/BraidKnotOctonion/lagrange_resolvent_transform.lean -> MathlibContrib.LowDimTopology.LagrangeResolventTransform (litlfred/mathlib4; re-audit there)\nMOVED folio/quantum-observable-universe/lean/HeckeTemperleyLieb/GenericParameter.lean -> MathlibContrib.QuantumAlgebra.GenericParameter (litlfred/mathlib4; re-audit there)\nMOVED folio/quantum-observable-universe/lean/MathlibExt/BinaryIcosahedral.lean -> MathlibContrib.GroupTheory.SpecificGroups.BinaryIcosahedral (litlfred/mathlib4; re-audit there)\nMOVED folio/quantum-observable-universe/lean/MathlibExt/CategoryTheory/KaroubiMonoidal.lean -> MathlibContrib.CategoryTheory.KaroubiMonoidal (litlfred/mathlib4; re-audit there)\nMOVED folio/quantum-observable-universe/lean/MathlibExt/DedekindApprox.lean -> MathlibContrib.RingTheory.DedekindApprox (litlfred/mathlib4; re-audit there)\nMOVED folio/quantum-observable-universe/lean/MathlibExt/EndEntries.lean -> MathlibContrib.Algebra.BigOperators.EndEntries (litlfred/mathlib4; re-audit there)\nMOVED folio/quantum-observable-universe/lean/MathlibExt/InvolutionNumbers.lean -> MathlibContrib.GroupTheory.Perm.InvolutionNumbers (litlfred/mathlib4; re-audit there)\nMOVED folio/quantum-observable-universe/lean/MathlibExt/KanComplex/HomotopyGroup.lean -> MathlibContrib.LowDimTopology.KanComplex.HomotopyGroup (litlfred/mathlib4; re-audit there)\nMOVED folio/quantum-observable-universe/lean/MathlibExt/KashaevJones/Fibre.lean -> MathlibContrib.LowDimTopology.KashaevJones.Fibre (litlfred/mathlib4; re-audit there)\nMOVED folio/quantum-observable-universe/lean/MathlibExt/LongExactSequence.lean -> MathlibContrib.LinearAlgebra.Quotient.LongExactSequence (litlfred/mathlib4; re-audit there)\nMOVED folio/quantum-observable-universe/lean/MathlibExt/OrbitCount.lean -> MathlibContrib.GroupTheory.Perm.OrbitCount (litlfred/mathlib4; re-audit there)\nMOVED folio/quantum-observable-universe/lean/MathlibExt/PlaceNorm.lean -> MathlibContrib.LinearAlgebra.Span.PlaceNorm (litlfred/mathlib4; re-audit there)\nMOVED folio/quantum-observable-universe/lean/MathlibExt/QuantumExterior.lean -> MathlibContrib.QuantumAlgebra.QuantumGroups.QuantumExterior (litlfred/mathlib4; re-audit there)",
+  "counts": {
+    "warn": 1
+  }
+}

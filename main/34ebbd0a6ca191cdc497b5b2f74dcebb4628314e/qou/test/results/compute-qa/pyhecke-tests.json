@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "pyhecke-tests",
+  "node": "Task_LpDual",
+  "title": "Unit tests \u2014 provenance, the rescue, and every backend site",
+  "verdict": "pass",
+  "reason": "",
+  "mode": "strict",
+  "exit_codes": [
+    0
+  ],
+  "seconds": 55.9,
+  "output_sha256": "df458c6ec209828cf928fba54d04036603651a5891c41c5c28451f3d74d16448",
+  "output_head": "........sssss........................................................... [ 25%]\n....sssssssss.....................ssss..sss..........................sss [ 50%]\nsssssssssssssssssssssssssssss...sssss..ss............................... [ 75%]\n.......................................................................  [100%]\n======================= STRUCTURAL SKIP (bean qou-mt4n) ========================\n58 Rust/Python contract test(s) did NOT run, because the Rust binaries or the pyhecke_native wheel are not built here.\nA green run here says nothing about that contract; build them with: bash scripts/build-pyhecke-native.sh  and  cargo build --release (in crates/hecke-engine).\n227 passed, 60 skipped in 55.17s",
+  "counts": {
+    "pass": 1
+  }
+}

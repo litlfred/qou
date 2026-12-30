@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "proof-pullback",
+  "title": "Agent audit: proofs that could be pulled back to an earlier stage or made simpler",
+  "mode": "census",
+  "because": "owner 2026-12-23: \"Set up qa agentic audit for proofs if they could be pulled back or simpler\"",
+  "command": "python3 scripts/proof-pullback-audit.py --check",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 0.1,
+  "output_sha256": "1ca8ed00133d6f2db886331f5618f2bde5ad34498fef01896696dc207863c4a7",
+  "output_head": "proof-pullback-audit: 0 proofs audited; 0 open proposals; none; 0 malformed",
+  "counts": {
+    "pass": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "coev-routing",
+  "title": "Coev routing (non-constructive content in QOU/Transcendental/ goes through a rate, a resolution or a named [Coev] conjecture)",
+  "mode": "strict",
+  "because": "owner rulings 2026-11-27, 2026-11-30, epic qou-dk7p",
+  "command": "python3 scripts/coev-routing-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 24.3,
+  "output_sha256": "0dbd3caeb38024d17625830f1065c3499363344ddf45ffb0fad564af5c049636",
+  "output_head": "NEW       StandardModel/ChargedLoopBound.lean::loopSum  ['limit-existence']\nunrouted transcendental quantities in QOU/Transcendental/: 1 (baseline 0), new 1, gone 0; [Coev] binders outside a named conjecture: 0",
+  "counts": {
+    "fail": 1
+  }
+}

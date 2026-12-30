@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "local-classical",
+  "title": "Local classical use only shrinks (classical tactic, open Classical, Classical.* constants)",
+  "mode": "strict",
+  "because": "owner 2026-11-29 constructive strangler (milestone qou-ifwe, epic qou-4ljd); card 2026-12-05 \"Add Decidable hypotheses\"",
+  "command": "python3 scripts/local-classical-ratchet.py --check",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 23.8,
+  "output_sha256": "8bff5ba5f57ce1efb21ae7b1ff31430c5a3ed1538f24eace5632b2bf673183e0",
+  "output_head": "SHRANK lean/QOU/Core/FiltrationDepth.lean  open: 1 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/QOU/Core/FiltrationDepth.lean  tactic: 1 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/QOU/Core/OpenProblemChecks.lean  tactic: 1 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/QOU/Core/QLiouville.lean  open: 2 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/QOU/Core/QLiouville.lean  tactic: 3 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/QOU/InformationTheory/CMBFunctor.lean  open: 1 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/QOU/Nuclear/SU4FourRowHankelNormalization.lean  tactic: 1 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/QOU/Transcendental/BraidKnotOctonion/PLPush.lean  constant: 2 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/QOU/Transcendental/BraidKnotOctonion/PLPush.lean  tactic: 1 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/ToricConicOpt/CollisionBarrier.lean  open: 1 -> 0  (run --shrink to lower the baseline)\nSHRANK lean/ToricConicOpt/CollisionBarrier.lean  tactic: 1 -> 0  (run --shrink to lower the baseline)\nSHRANK mass-endomorphism/quantum-dilogarithm.lean  open: 1 -> 0  (run --shrink to lower the baseline)\nSHRANK mass-theory/hoefsmit-scattering-pipeline.lean  tactic: 1 -> 0  (run --shrink to lower the baseline)\nlocal classical uses: 450 in 185 files (baseline 500 in 210); new/grew 0, shrank 33",
+  "counts": {
+    "pass": 1
+  }
+}

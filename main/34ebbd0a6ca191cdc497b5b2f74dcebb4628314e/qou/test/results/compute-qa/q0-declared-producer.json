@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "q0-declared-producer",
+  "node": "Task_Staleness",
+  "title": "Undeclared-q0-anchor producer ratchet (strict; qou-po7i)",
+  "verdict": "fail",
+  "reason": "gate exited 1",
+  "mode": "strict",
+  "exit_codes": [
+    1
+  ],
+  "seconds": 2.0,
+  "output_sha256": "185890a5657fa8f58dcbb9c2f0b70219da6ee2bded1c59e94f382d794e71eba9",
+  "output_head": "NEW computations/nuclear/atomic_electron_binding_qbeta_ablation_probe.py  undeclared-q0-anchor\nNEW computations/probes/beta_em_radiative_bound/beta_em_radiative_bound_probe.py  undeclared-q0-anchor\nNEW computations/probes/bulk_gap_surface_share/surface_share_arms.py  undeclared-q0-anchor\nNEW computations/probes/comparison_bases/extract_ln_arm4_dec_bases.py  undeclared-q0-anchor\nNEW computations/probes/comparison_bases/extract_ln_arm4_snapshot.py  undeclared-q0-anchor\nNEW computations/probes/comparison_bases/extract_mass_table_snapshot.py  undeclared-q0-anchor\nNEW computations/probes/lamb_selfenergy_a50_realstate/stage1_selfenergy_realstate.py  undeclared-q0-anchor\nNEW computations/probes/lamb_selfenergy_a50_realstate/stage2b_virtuality_dispersion.py  undeclared-q0-anchor\nNEW computations/probes/lamb_selfenergy_a50_realstate/stage3_realstate_cut.py  undeclared-q0-anchor\nNEW computations/probes/lamb_selfenergy_a50_realstate/stage5_exact_moment.py  undeclared-q0-anchor\nNEW computations/probes/pinned_inputs.py  undeclared-q0-anchor\nNEW computations/proton_twelve/qanalog_of_twelve_probe.py  undeclared-q0-anchor\nNEW computations/standard_model/neutrino_juno_comparison.py  undeclared-q0-anchor\nq0-declared: 1375 undeclared, baseline 1598, 13 new, 236 drained",
+  "counts": {
+    "fail": 1
+  }
+}

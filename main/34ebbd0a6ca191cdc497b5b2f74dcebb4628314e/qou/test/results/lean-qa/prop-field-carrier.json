@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "prop-field-carrier",
+  "title": "Bare `Prop` fields beside a sibling that asserts them",
+  "mode": "census",
+  "because": "",
+  "command": "python3 folio-assistant-sci/scripts/lean-assertion-audits.py --root folio/quantum-observable-universe --audit self-proved-field",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 10.6,
+  "output_sha256": "a29564e9e6c9394d79f1f9597635ffb72c073b9250f8ba3e376e220f2c146d85",
+  "output_head": "33198 Lean files\nself-proved-field: 6 strong, 0 medium, 7 weak\n  strong  QOUFluidUniverse.observability  lean/QOU/FluidDynamics/qou_ns_in_qou.lean:91\n      proved by its own field observability_holds, which a proof uses\n  strong  ComplexityDictionary.witnessVerifiable  lean/QOU/InformationTheory/JetHorizonScaffold.lean:74\n      proved by its own field witnesses_leak, which a proof uses\n  strong  KnotParticleGenerationContext.particle_spectrum_generated  lean/QOU/LiftingDescent/KnotParticleGeneration.lean:27\n      proved by its own field generation_active, which a proof uses\n  strong  BraneBoundaryContext.brane_boundary_regular  lean/QOU/LiftingDescent/brane_boundary_structure.lean:51\n      proved by its own field boundary_active, which a proof uses\n  strong  MassDecompositionCategoricalContext.mass_decomposes  lean/QOU/LiftingDescent/mass_decomposition_categorical.lean:28\n      proved by its own field decomposition_active, which a proof uses\n  strong  WeakEquivInvarianceContext.weak_equiv_invariant  lean/QOU/LiftingDescent/weak_equiv_invariance.lean:29\n      proved by its own field invariance_active, which a proof uses",
+  "counts": {
+    "warn": 1
+  }
+}

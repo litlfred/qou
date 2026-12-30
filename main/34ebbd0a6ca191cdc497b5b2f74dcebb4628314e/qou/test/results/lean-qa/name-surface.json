@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "name-surface",
+  "title": "One Lean name stated differently in two blocks",
+  "mode": "census",
+  "because": "",
+  "command": "python3 folio-assistant-sci/scripts/lean-name-audits.py --root folio/quantum-observable-universe --audit block-clash",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 19.8,
+  "output_sha256": "f97a5a5fb8dc28a9502a9d912bd966538300e3add39a10b2b50a4d656583e0ca",
+  "output_head": "33198 Lean files\nblock-clash: 0 strong, 0 medium, 40 weak",
+  "counts": {
+    "pass": 1
+  }
+}
