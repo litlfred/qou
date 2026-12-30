@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T15:27:58Z",
- "generatedBy": "preview-index.yml run 52780039340",
+ "generatedAt": "2026-12-30T15:31:22Z",
+ "generatedBy": "preview-index.yml run 52781146725",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,16 +110,26 @@
  },
  "prs": [
   {
-   "number": 21831,
-   "title": "feat(ew-qed): Muonic Hydrogen 2S-2P Lamb shift, Positronium 1S HFS, and low-Q^2 parity-violating weak charges (Q_W(p), Q_W(e), Q_W(^{133}Cs))",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f1206d6b2034fbf89ac615f98c3598864b507261",
-   "branch": "antigravity/muh-lamb-positronium-and-apv-weak-charges-2026-12-30",
-   "updatedAt": "2026-12-30T15:27:10Z",
-   "createdAt": "2026-12-30T15:24:34Z",
+   "number": 21833,
+   "title": "Core(BBN/Lepto): Generic N_gen Primordial BBN (#21821/#21826), Seesaw Leptogenesis eta_B (#21770/#21764/#21830) & SU(7)_dark ADM Co-Genesis Pullback",
+   "stage": "ready",
+   "labels": [],
+   "head": "d22c790cf9f2b946d2e9bc392de85b02efa18d00",
+   "branch": "antigravity/w11-generic-bbn-leptogenesis-bridge-2026-12-30",
+   "updatedAt": "2026-12-30T15:29:59Z",
+   "createdAt": "2026-12-30T15:29:59Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21832,
+   "title": "sm(beta): Triton MEC & atomic-screening audit, light mirror GT tower + 3-channel |V_ud|, and exact JTW neutron correlation sum rules",
+   "stage": "ready",
+   "labels": [],
+   "head": "477be4762f07d42d5fe155207212e8771f8c2c9f",
+   "branch": "antigravity/w4-m7-triton-mirror-gt-and-neutron-corr-2026-12-30",
+   "updatedAt": "2026-12-30T15:29:59Z",
+   "createdAt": "2026-12-30T15:29:59Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -128,9 +138,9 @@
    "title": "feat(standard-model): native q-color Fierz bag parameters, heavy-meson leptonic LFU, & |V_cb| diagnostic (Lean T2 + 100/85-dps witness)",
    "stage": "ready",
    "labels": [],
-   "head": "4ba0c65eb504726887770ea2deb202a877927b15",
+   "head": "f1d8917808e0363be8f9ac726296b244b1d3688c",
    "branch": "antigravity/w7-qcolor-fierz-bag-leptonic-vcb",
-   "updatedAt": "2026-12-30T15:18:54Z",
+   "updatedAt": "2026-12-30T15:29:32Z",
    "createdAt": "2026-12-30T15:18:54Z",
    "author": "litlfred",
    "thread": {}
