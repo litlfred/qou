@@ -908,6 +908,23 @@
         "severity": "minor",
         "evidence": "Opening universal is unqualified and the block later contradicts it: 'every spectral operator O_q of this paper (Hecke generators, transfer matrices, q-Hamiltonians, Feynman integrals, vortex operators) has eigenvalues lambda_i(q) that are rational in epsilon' — but the Proof strategy section carries a 'Transcendental case (speculative)' for 'operators whose entries involve the quantum dilogarithm or other transcendentals', and the conjecture's own item 4 classifies transcendental ord_omega. Secondary: 'This is a substantive conceptual simplification' is an unqualified self-assessment.",
         "notes": "Proposed: scope the opener to the algebraic case — 'every spectral operator of this paper whose matrix entries lie in Q(q) has eigenvalues rational in epsilon; operators built from the quantum dilogarithm are the transcendental case treated below.'"
+      },
+      {
+        "field_hash": {
+          "md": "4de834c2c845",
+          "ts": "b52cb1128247",
+          "lean": "4f902b07d2f4",
+          "lean_statement": "e41bd3cc5a25"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 6): restated and proved (2026-12-27, prop:spectral-normal-form) over an ordered field K containing R and an infinite element; the unqualified universal opener and self-assessment were removed."
       }
     ],
     "trap-nonspeakable": [
