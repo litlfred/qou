@@ -9,20 +9,50 @@ import { folio, paperRef } from "./schema/builders";
 export default folio({
   title: "litlfred's Papers",
   papers: [
+    // MEQOU is five papers (owner rulings 2026-12-29, epic bean qou-mvsp).
+    // Each title MUST equal the paper manifest's title: paperIdentity.title in
+    // meqou-foundations/identity.ts, plus ", <volume>" for all but Volume 0's
+    // own manifest. Literals, not imports: the README generator reads this file
+    // as text (S3, bean qou-4rhu).
     paperRef({
-      dir: "quantum-observable-universe",
-      // MUST equal paperIdentity.title in quantum-observable-universe/identity.ts,
-      // the one holder of the paper's identity (bean qou-yqko). It is a literal,
-      // not an import, because the platform's README generator reads this file
-      // as text and cannot follow an import; an import made the README fall back
-      // to the directory name (S3, bean qou-4rhu). It read "Quantum Observable
-      // Universe" until 2026-10-05, the same drift identity.ts was made to end.
-      title: "Models and Empirics of Quantum Observable Universes",
+      dir: "meqou-foundations",
+      title: "Models and Empirics of Quantum Observable Universes, Volume 0: Foundations",
       description:
-        "A framework for quantum physics via rigid monoidal categories, " +
-        "higher-form symmetries, and observable algebras.",
-      tags: ["quantum", "category-theory", "formalization"],
-      url: "/viewer/#/view/quantum-observable-universe",
+        "The axioms: quantum universes, the vacuum, observable universes, models, lifting and descent, braids and knots, and quantum networks.",
+      tags: ["quantum", "category-theory", "formalization", "meqou"],
+      url: "/viewer/#/view/meqou-foundations",
+    }),
+    paperRef({
+      dir: "meqou-geometry-and-mass",
+      title: "Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass",
+      description:
+        "Quantum geometry, Bring's surface, the mass endomorphism, the aether and its fluid dynamics; no particle is named.",
+      tags: ["quantum", "category-theory", "formalization", "meqou"],
+      url: "/viewer/#/view/meqou-geometry-and-mass",
+    }),
+    paperRef({
+      dir: "meqou-standard-model",
+      title: "Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter",
+      description:
+        "Particle definitions, the Standard Model and the eightfold way, mass, nuclei, molecules, and the emergence chapters.",
+      tags: ["quantum", "category-theory", "formalization", "meqou"],
+      url: "/viewer/#/view/meqou-standard-model",
+    }),
+    paperRef({
+      dir: "meqou-empirics",
+      title: "Models and Empirics of Quantum Observable Universes, Volume 3: Empirics",
+      description:
+        "The model's results set beside experimental data, over the real numbers.",
+      tags: ["quantum", "category-theory", "formalization", "meqou"],
+      url: "/viewer/#/view/meqou-empirics",
+    }),
+    paperRef({
+      dir: "meqou-annexes",
+      title: "Models and Empirics of Quantum Observable Universes, Annexes",
+      description:
+        "Reference atlas, algorithms, Standard Model ledger, surreal lift, formalisation notes, notation and classical results.",
+      tags: ["quantum", "category-theory", "formalization", "meqou"],
+      url: "/viewer/#/view/meqou-annexes",
     }),
     paperRef({
       dir: "speculative-open-problems",

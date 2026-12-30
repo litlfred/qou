@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-integral-shuffle-lie-denominators",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:integral-shuffle-lie-denominators",
+  "kind": "remark",
+  "title": "Exponentials of Lie series have denominators",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-integral-shuffle-character-trivial",
+    "papers/meqou-foundations/blocks/prop-exponential-of-lie-series",
+    "papers/meqou-foundations/blocks/prop-lie-series-and-shuffles"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-integral-shuffle-character-trivial",
+  "tags": [
+    "shuffle-algebra",
+    "lie-series",
+    "integrality"
+  ],
+  "text": "integral-shuffle-lie-denominators.md",
+  "provenance": "authored"
+}

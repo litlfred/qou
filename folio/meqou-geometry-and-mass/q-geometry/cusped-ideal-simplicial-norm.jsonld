@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-cusped-ideal-simplicial-norm",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:cusped-ideal-simplicial-norm",
+  "kind": "theorem",
+  "title": "Hyperbolic 3-manifolds with cusps: the norm of a cycle of ideal tetrahedra is its volume divided by that of the regular ideal tetrahedron",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-rivin-concavity-one-tetrahedron",
+    "papers/meqou-geometry-and-mass/blocks/thm-kummer-bloch-wigner-identity"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-cusped-ideal-simplicial-norm"
+  ],
+  "cites": [
+    "references/thurston1978",
+    "references/gromov1982",
+    "references/frigerio-moraschini2021"
+  ],
+  "tags": [
+    "simplicial-volume",
+    "hyperbolic-volume",
+    "smearing",
+    "cusps",
+    "ideal-tetrahedra",
+    "regular-ideal-tetrahedron"
+  ],
+  "leanRef": "qou:QOU.HyperbolicVolume.CuspSystem.isGLB_l1",
+  "text": "cusped-ideal-simplicial-norm.md",
+  "provenance": "authored"
+}

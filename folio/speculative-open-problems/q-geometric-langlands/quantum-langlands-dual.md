@@ -1,6 +1,6 @@
 The Iwahori–Hecke algebra $H_n(q)$ admits a quantum Langlands dual $H_n(q^{-1})$ obtained by inverting the deformation parameter, by analogy with the deformed-$W$-algebra duality $W_{q,t}(\mathfrak{g}) \simeq W_{t,q}(\mathfrak{g})$, which holds for simply-laced $\mathfrak{g}$, where ${}^L\mathfrak{g} = \mathfrak{g}$; for non-simply-laced $\mathfrak{g}$, $W_{q,t}(\mathfrak{g})$ is not isomorphic to $W_{t,q}({}^L\mathfrak{g})$ \cite[§1, §4.1]{frenkel-reshetikhin1998}. Under Cartan-folding, we conjecture that a duality of this kind satisfies:
 
-1. It is distinct from the [bar involution](#quantum-observable-universe:def:bar-involution) $\bar q = q^{-1}$. Langlands duality acts on the Hecke algebra structure at fixed generators, whereas the bar involution acts on the generator action at fixed root data.
+1. It is distinct from the [bar involution](#meqou-foundations:def:bar-involution) $\bar q = q^{-1}$. Langlands duality acts on the Hecke algebra structure at fixed generators, whereas the bar involution acts on the generator action at fixed root data.
 2. It coincides with the reverse-limit $q \to \infty$ for non-classical specialisations.
 3. For non-simply-laced types, it yields a genuinely distinct dual algebra.
 

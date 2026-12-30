@@ -373,7 +373,7 @@ def main() -> int:
     w.add_data("prior_art", [
         "folio/quantum-observable-universe/lean/QOU/Observations/"
         "centered_hecke_variance_positive.lean — names psi as the z<1 threshold",
-        "folio/quantum-observable-universe/predicted-spectra/"
+        "folio/meqou-empirics/predicted-spectra/"
         "spectrahedral-phase-collapse.md — psi as convention-C Gram degeneracy "
         "at u = 1/psi, multiplicity 5"])
     for n, ok, _ in checks:

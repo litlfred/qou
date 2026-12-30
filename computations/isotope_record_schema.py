@@ -244,7 +244,7 @@ CANONICAL_INTERFACE_PN = (
 # the *uniform-flavor* channel assignment (one Hecke generator per
 # inter-nucleon arc, indexed only by the pair of nucleon types).  Per
 # `conj:inter-nucleon-channel-color-tube`
-# (`folio/quantum-observable-universe/braids-and-knots/`),
+# (`folio/meqou-foundations/braids-and-knots/`),
 # this is the **flavor-only projection** of a categorically-refined
 # Bring color-tube weighted assignment that averages over the 9 color-
 # pair couplings (3 colors per nucleon × 3 colors per nucleon) on each

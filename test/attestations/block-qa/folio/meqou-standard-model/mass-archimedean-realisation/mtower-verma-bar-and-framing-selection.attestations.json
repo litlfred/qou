@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-archimedean-realisation/mtower-verma-bar-and-framing-selection",
+    "path": "folio/meqou-standard-model/mass-archimedean-realisation/mtower-verma-bar-and-framing-selection"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "34a3a82d4e39",
+          "ts": "dfa8f09b9a9a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-splits",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b2c2872590baef396e76254fc7e06147ccbf07c",
+        "evidence": "Verma weight sums, bar selection of lambda=-1 and framing from the two Markov stabilisations at z=q^3/(q^2+1); mtower_verma_bar_framing_statement projects conjuncts 8-14; not lean-direct checked (TraceLogSeries shim)."
+      }
+    ]
+  }
+}

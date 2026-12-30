@@ -1,0 +1,61 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/vortex-lines-move-with-the-fluid-proof",
+    "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/vortex-lines-move-with-the-fluid-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "199ffeb845ed",
+          "ts": "b96958e665c5",
+          "lean": "40048dace7b6",
+          "lean_statement": "6425a5529e55"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0abe47463f31a7cc14d047c52fbdb0b190b8b6ba",
+        "evidence": "Each step of the narrative is one Lean step: hasDerivAt_space, vform_flow, form_eq, mass_flow, triple_smul, vortexLine_flow, flow_injective"
+      },
+      {
+        "field_hash": {
+          "md": "46a8a831f30c",
+          "ts": "b96958e665c5",
+          "lean": "40048dace7b6",
+          "lean_statement": "6425a5529e55"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e0ac1de63848ac29c6ffc44c2d33c579543f51de",
+        "evidence": "Re-read after the second reader's condition: item 4 (ambient isotopy) argued by cutting off the velocity field, not formalised and said so in the notes; other items unchanged against Lean"
+      },
+      {
+        "field_hash": {
+          "md": "7b9cfbdce7e8",
+          "ts": "b96958e665c5",
+          "lean": "40048dace7b6",
+          "lean_statement": "6425a5529e55"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "5f98a9f945361db16a9f247f3259ba8728f51c26",
+        "evidence": "Items 1 to 4 read against vorticity_flow, vortexLine_flow, link_isotopy, particles_distinct with mass_flow, and vform_flow; the narrative of item 3 follows ambient_isotopy (nearest point of a cube) and bounded_flow"
+      }
+    ]
+  }
+}

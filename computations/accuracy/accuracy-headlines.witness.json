@@ -368,7 +368,7 @@
     "zpole_sin2_theta_eff_l_world_sigma": "0.060727159731800000000"
   },
   "estimateStatus": {
-    "description": "The two axes of the estimate status for each scored row id: how the value was made (derivation_status, from computations/scorecard-epistemic-status.witness.json) and how well it agrees with the measurement (agreement, read off |pull| by the Decision_Agreement rule: by-construction, within-1-sigma, within-3-sigma, discrepant, not-compared). Terms: folio/quantum-observable-universe/notation/glossary-estimate-status.md",
+    "description": "The two axes of the estimate status for each scored row id: how the value was made (derivation_status, from computations/scorecard-epistemic-status.witness.json) and how well it agrees with the measurement (agreement, read off |pull| by the Decision_Agreement rule: by-construction, within-1-sigma, within-3-sigma, discrepant, not-compared). Terms: folio/meqou-annexes/notation/glossary-estimate-status.md",
     "rows": {
       "bbn_mass5_gap": {
         "derivation_status": "conditional",

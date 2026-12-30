@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-archimedean-realisations",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:archimedean-realisations",
+  "kind": "remark",
+  "title": "Archimedean realisations of categorical structures",
+  "uses": [
+    "papers/meqou-foundations/blocks/ex-c-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/prop-fiber-adjoint-involution",
+    "papers/meqou-foundations/blocks/prop-variational-equations"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-fiber-adjoint-involution",
+  "cites": [
+    "references/dragomir-tomassini2006",
+    "references/webster1978"
+  ],
+  "tags": [
+    "archimedean",
+    "realisations"
+  ],
+  "text": "archimedean-realisations.md",
+  "provenance": "authored"
+}

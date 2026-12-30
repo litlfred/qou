@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/weight-model",
+    "path": "folio/meqou-foundations/quantum-observable-universes/weight-model"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e1f64d16c5ae",
+          "ts": "7e611ca41d5e",
+          "lean": "cd0347a18321",
+          "lean_statement": "862c1dfe94c7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-thread-strands-of-degree-k",
+          "version": "v1"
+        },
+        "reviewed_tree": "c389f5ac7630d446cd4c45dd4998eaae794f23c1",
+        "evidence": "Review by the authoring thread, 2026-12-29 (not independent). Compared with exists_weight_model: the model of exists_qouModel_timeMoves, N0 and N2 for every volume form of degree two on the doublet, and the failure of N1. Items 1 to 3 are read off the definition of qouModel, as recorded in the block."
+      },
+      {
+        "field_hash": {
+          "md": "e1f64d16c5ae",
+          "ts": "ecde263d3494",
+          "lean": "b0a6087a2836",
+          "lean_statement": "862c1dfe94c7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-thread-strands-of-degree-k",
+          "version": "v1"
+        },
+        "reviewed_tree": "c389f5ac7630d446cd4c45dd4998eaae794f23c1",
+        "evidence": "Review by the authoring thread, 2026-12-29 (not independent). Compared with exists_weight_model: the model, N0 and N2 for every volume form of degree two on the doublet, and the failure of N1. Items 1 to 3 are read off the definition of qouModel, as recorded in the block."
+      }
+    ]
+  }
+}

@@ -1,7 +1,0 @@
-This section uses [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement), [*Mass Analysis*](#chap:mass-theory), [*Nuclear Interactions and Binding*](#chap:nuclear-interactions) and [*Information-Theoretic Perspectives*](#chap:info-theory).
-
-In Volume II the strange quark's partner knot has five crossings, where the down quark's has three. The two extra crossings cost energy, and that cost decides whether strange matter is stable. This section asks what happens when high density pays the cost, as in neutron stars.
-
-The input is [the strangelet crossing energy](#prop:strangelet-crossing-energy) of Volume II. [The quark-charge remark](#rem:strangelet-quark-charges) reads it as a model of strange quark matter. [The Witten comparison](#rem:strangelet-witten-stability) sets it beside Witten's hypothesis that such matter is the true ground state.
-
-The second half turns to pairing. At high density, freed quark strands can re-pair into Hopf links. [The diquark remark](#rem:hopf-diquark-remark) gives the colour-antitriplet structure. [Its physical reading](#rem:hopf-diquark-physical) contrasts the diquark with the Borromean baryon, in which no two strands are linked. [The crossing-energy example](#ex:hopf-diquark-crossing-energy) computes the energy of one Hopf diquark. These are readings. The next section asks where strange quark matter could be seen, in neutron-star mergers.

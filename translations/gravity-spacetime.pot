@@ -14,17 +14,17 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts
+#: folio/meqou-standard-model/gravity-spacetime/gravity-spacetime.ts
 msgctxt "title"
 msgid "Gravity and Spacetime Emergence"
 msgstr ""
 
-#: folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts
+#: folio/meqou-standard-model/gravity-spacetime/gravity-spacetime.ts
 msgctxt "title"
 msgid "Kinematics and positioning against canonical quantum-gravity programmes"
 msgstr ""
 
-#: folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts
+#: folio/meqou-standard-model/gravity-spacetime/gravity-spacetime.ts
 msgctxt "title"
 msgid "Routes to a gravitational coupling"
 msgstr ""

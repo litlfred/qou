@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Named choices (the N-table) as open questions in the decision log.
 
-Reads the register folio/quantum-observable-universe/introduction/
+Reads the register folio/meqou-foundations/introduction/
 intro-named-choices.md (owned by the named-choices work; this script only
 reads it) and writes one decision record per table row under milestone
 qou-nt00 ("N-table to zero"):
@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-REG = ROOT / "folio/quantum-observable-universe/introduction/intro-named-choices.md"
+REG = ROOT / "folio/meqou-foundations/introduction/intro-named-choices.md"
 OUT = ROOT / "decisions/records"
 MAP = ROOT / "decisions/backfill-map.json"
 MILESTONE = "qou-nt00"

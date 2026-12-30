@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ratchet for the register of named choices (milestone: N-table to zero).
 
-Reads folio/quantum-observable-universe/introduction/intro-named-choices.md,
+Reads folio/meqou-foundations/introduction/intro-named-choices.md,
 collects the active choice IDs (every N-ID in the ID column outside the
 "Retired" group; a condensed row "N16–N21" counts each ID), and checks:
 
@@ -21,9 +21,9 @@ import argparse, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REG = ROOT / "folio/quantum-observable-universe/introduction/intro-named-choices.md"
+REG = ROOT / "folio/meqou-foundations/introduction/intro-named-choices.md"
 BASE = ROOT / "scripts/named-choices-baseline.json"
-KEY_RESULTS = ROOT / "folio/quantum-observable-universe/introduction/intro-key-results.md"
+KEY_RESULTS = ROOT / "folio/meqou-foundations/introduction/intro-key-results.md"
 NUMBER_WORDS = {w: i for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen "
     "fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())}

@@ -14,92 +14,92 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
 msgid "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations"
 msgstr ""
 
-#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
 msgid "Motivation, scope, and survival across the lift"
 msgstr ""
 
-#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
 msgid "Transcendental accounting and discharge"
 msgstr ""
 
-#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
 msgid "Theorem-level rows of the depth correspondence"
 msgstr ""
 
-#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
 msgid "Status of the depth correspondence"
 msgstr ""
 
-#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
 msgid "Surreal construction as a grading"
 msgstr ""
 
-#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
 msgid "Standard-part replaces classical limits"
 msgstr ""
 
-#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
 msgid "Saddle cut separation, torsion denominators, and divided-power Borel recurrences"
 msgstr ""
 
-#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
 msgid "Conway normal form and asymptotic notation"
 msgstr ""
 
-#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
 msgid "Named surreal endpoints and $(1 + \\varepsilon)$-relaxed equalities"
 msgstr ""
 
-#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
 msgid "Conjectural reformulations"
 msgstr ""
 
-#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
 msgid "Surreal rate calculus and the squeeze inequality"
 msgstr ""
 
-#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
 msgid "Categorical Hom invariants and affine $[2]_q$-division dynamics in $\\mathbb{Z}[q^{\\pm 1}]$"
 msgstr ""
 
-#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
 msgid "Archimedean specialisation: Écalle--Borel resummation and standard-part functor at $q_0$"
 msgstr ""
 
-#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
 msgid "Archimedean specialisation: Diophantine birthday and characteristic-$p$ companions"
 msgstr ""
 
-#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
 msgid "Archimedean specialisation: reflection positivity, Wenzl unitarity, and outlook"
 msgstr ""
 
-#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
 msgid "Задачи: birthdays of the aether parameters at $q = 1 + \\varepsilon$"
 msgstr ""
 
-#: folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts
+#: folio/meqou-annexes/appendix-surreals/appendix-surreals.ts
 msgctxt "title"
 msgid "Notes et remarques: birthday grading and the surreal blow-up"
 msgstr ""

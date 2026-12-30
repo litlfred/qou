@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-sm-fc-other-forces",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:sm-fc-other-forces",
+  "kind": "remark",
+  "title": "Other possible forces",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-standard-model/blocks/rem-sm-axioms-account"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-standard-model",
+  "cites": [
+    "references/pati-salam1974",
+    "references/georgi-glashow1974"
+  ],
+  "tags": [
+    "beyond-standard-model",
+    "force",
+    "open-question"
+  ],
+  "text": "sm-fc-other-forces.md",
+  "provenance": "authored"
+}

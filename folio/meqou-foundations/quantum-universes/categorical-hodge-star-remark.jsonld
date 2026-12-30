@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-categorical-hodge-star-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:categorical-hodge-star-remark",
+  "kind": "remark",
+  "title": "The square of the categorical Hodge star",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-categorical-hodge-star",
+    "papers/meqou-foundations/blocks/prop-quantum-hodge-square"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-categorical-hodge-star",
+  "tags": [
+    "hodge-star"
+  ],
+  "text": "categorical-hodge-star-remark.md",
+  "provenance": "authored"
+}

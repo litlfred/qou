@@ -1,3 +1,0 @@
-This section uses [*Post-Wall Archimedean Period and Three-Calibration Realisation*](#chap:mass-archimedean-realisation).
-
-This section collects two further reformulations, both proved. The [spectral normal form](#prop:spectral-normal-form) reads gap closure and singularity formation as $q \to 1$ from exponents, and shows that the exponents of eigenvalues are rational, with denominators at most the size of the matrix. The [volume conjecture at infinite indices](#prop:kashaev-standard-part) replaces the limit in that conjecture by the standard part of its values at all infinite indices, and shows that one index is not enough.

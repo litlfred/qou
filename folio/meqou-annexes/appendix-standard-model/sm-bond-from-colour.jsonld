@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prop-sm-bond-from-colour",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sm-bond-from-colour",
+  "kind": "proposition",
+  "title": "The $q$ of the nuclear bond from the $q$ of colour",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-sm-isospin-from-strands",
+    "papers/meqou-annexes/blocks/prop-sm-isospin-from-colour",
+    "papers/meqou-foundations/blocks/prop-quantum-skew-howe-duality",
+    "papers/meqou-standard-model/blocks/def-nuclear-isospin"
+  ],
+  "proofs": [
+    "papers/meqou-annexes/blocks/prf-sm-bond-from-colour"
+  ],
+  "cites": [
+    "references/cautis-kamnitzer-morrison2014",
+    "references/kleinkreisler1996"
+  ],
+  "tags": [
+    "isospin",
+    "colour",
+    "nuclear-bond",
+    "skew-howe-duality",
+    "exterior-algebra"
+  ],
+  "leanRef": "qou:QOU.SkewHowe.BondFromColour.bond_from_colour",
+  "text": "sm-bond-from-colour.md",
+  "provenance": "authored"
+}

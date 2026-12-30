@@ -1,5 +1,0 @@
-This section uses [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement).
-
-The torus link $T(2,8)$ is the mass word of the Higgs boson, and the figure-eight knot $4_1$ is the Higgs mass mechanism. This section records the topological fact that one candidate rests on, and states that candidate as a conjecture.
-
-[The torus-link proposition](#prop:torus-link-t2n-genus) concerns the closure $T(2,n)$ of $\sigma_1^{\,n} \in B_2$. It computes the number of components, read off from the permutation of the braid, and the genus of the Seifert surface. Its proof is complete for every $n \ge 1$ and uses no measured input. For $n = 8$ the link has two components and genus $3$. [The Higgs conjecture](#conj:higgs-t28) takes $T(2,8)$ as the mass word of the Higgs boson, the genus-$3$ link on :refterm[Bring's surface]{#brings-surface} whose Seifert surface spans all three exceptional divisors. The conjecture is an identification, not a theorem; the doublet itself is [one strand](#prop:higgs-doublet-one-strand), not this word.

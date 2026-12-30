@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-strands-determine-aether",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:strands-determine-aether",
+  "kind": "proposition",
+  "title": "The strands determine the aether",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-universal-frame",
+    "papers/meqou-foundations/blocks/def-quantum-universe",
+    "papers/meqou-foundations/blocks/prop-haar-integral-facts"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-strands-determine-aether"
+  ],
+  "cites": [
+    "references/majid1995",
+    "references/lyubashenko1995"
+  ],
+  "tags": [
+    "frame",
+    "coend",
+    "time-operator",
+    "haar-integral",
+    "braided"
+  ],
+  "leanRef": "qou:QOU.Core.FunctorialModels.strands_determine",
+  "text": "strands-determine-aether.md",
+  "provenance": "authored"
+}

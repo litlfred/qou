@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-sector-independence",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sector-independence",
+  "kind": "proposition",
+  "title": "Independence is decided on the strands",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-strand-sector",
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-foundations/blocks/prop-phase-or-force"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-sector-independence"
+  ],
+  "tags": [
+    "sector",
+    "transparency",
+    "determinant",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:MathlibExt.ForceOfAStrand.independent_sectors",
+  "text": "sector-independence.md",
+  "provenance": "authored"
+}
