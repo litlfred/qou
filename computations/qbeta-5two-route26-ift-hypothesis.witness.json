@@ -1,5 +1,4 @@
 {
-  "scriptFile": "qbeta_5two_route26_ift_hypothesis_probe.py",
   "probe": "qbeta_5two_route26_ift_hypothesis",
   "bean": "qou-trns",
   "dps": 70,
@@ -142,5 +141,15 @@
     "envelope_collapse_verified": "G6: d/dphi V(x, y(phi)) = (partial V/partial x) * dx/dphi to better than 1e-10 by finite differences. The dy/dphi term drops because partial V/partial y = 0 on the curve.",
     "what_remains": "assembling the collapse over the three roots in Lean (G6 is numerical), and gluing across phi_0 with ConstantOffOnePoint. The Vieta sum is now Lean-proved in FiveTwoEnvelopeSum, conditional on the branch pinning, which G8 shows holds on [0,pi) and FAILS at the endpoint -- forced, and harmless because pi is an endpoint.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route26_ift_hypothesis_probe.py",
+  "scriptHash": "b24992054705",
+  "scriptCommitSha": "4dcf25e7f78e283bfcda59762f36898b4215b03f",
+  "commitSha": "4dcf25e7f78e283bfcda59762f36898b4215b03f",
+  "engine": "mpmath",
+  "computedAt": "2026-12-30T17:44:20.046417+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

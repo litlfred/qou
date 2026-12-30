@@ -1,0 +1,214 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T15:41:39.440846+00:00",
+  "commitSha": "a13ad78897800ab69c611965c55cb426b1e7b50b",
+  "assertions": [
+    {
+      "name": "sympy_exact_stage_t2_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy ring verification of all 3 algebraic pillars of ChiralThreeBodyGMOAndWZPrecisionBridge.lean"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000037036482198957076634",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Max relative discrepancy across all 27 pure derived quantities (120-dps Arb vs 115-dps mpmath)"
+    },
+    {
+      "name": "flint_arb_certified_ball_radii",
+      "computed": "3.8365112541261528456e-119",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Max certified relative FLINT Arb ball radius across all 27 pure derived quantities"
+    },
+    {
+      "name": "pure_mathematical_ordering_certificates",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "56-plet weights exact, 4m_K^3-3m_eta^3-m_pi^3<0, GMO_56<GMO_8<0<GMO_2b, Dec2_3b<Dec1_3b<0, W/Z r_W monotonicity"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 100,
+  "computation": "chiral-three-body-gmo-and-wz-precision",
+  "scriptFile": "chiral_three_body_gmo_and_wz_precision_probe.py",
+  "scriptHash": "328d25eb0d6a",
+  "scriptCommitSha": "a13ad78897800ab69c611965c55cb426b1e7b50b",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/chiral_three_body_gmo_and_wz_precision_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/chiral_three_body_gmo_and_wz_precision_probe.py"
+  },
+  "description": "Zero-fit dual 120-dps python-flint + 115-dps mpmath + exact SymPy witness (85-dps output) certifying QOU.MassTheory.ChiralThreeBodyGMOAndWZPrecisionBridge: zero-calculus cubic chiral Jensen flip (4 m_K^3 - 3 m_eta^3 - m_pi^3 < 0) & SU(6) 1:2:3 GMO bracket (-7.30 to -43.05 MeV, midpoint -25.17 vs PDG -25.80 MeV), 3-body Borromean decuplet asymmetry (DecCur2 < DecCur1 < 0), and closed-EW W/Z precision widths & generic SU(r_W) exclusions (0 measurement gates, selected='none').",
+  "data": {
+    "policy_and_governance": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "fake_retirements": 0,
+      "measurement_based_pass_fail_gates": 0,
+      "flint_dps": 120,
+      "work_dps_mpmath": 115,
+      "output_dps": 85
+    },
+    "sympy_certifications": {
+      "pillar1_cubic_chiral_jensen_defect": 0,
+      "pillar2_borromean_3body_defect": 0,
+      "pillar3_wz_generic_color_defect": 0
+    },
+    "pillar1_and_2_chiral_and_3body_gmo_85dps": {
+      "cubic_chiral_invariant_MeV3_85dps": "-60598279.65689198357557708221083879830613810318119691973238893411523003109875020293955",
+      "GMO_2body_B3_MeV_85dps": "10.57811913798205111646530997059614841512159406414319011807010595335233984237396753235",
+      "GMO_chiral_8only_MeV_85dps": "-17.87487383013002415237769040244356340434263472255295504105424570865859872179102047285",
+      "GMO_chiral_10only_MeV_85dps": "-35.74974766026004830475538080488712680868526944510591008210849141731719744358204094571",
+      "GMO_chiral_56plet_MeV_85dps": "-53.62462149039007245713307120733069021302790416765886512316273712597579616537306141856",
+      "GMO_total_8only_MeV_85dps": "-7.296754692147973035912380431847414989221040658409764922984139755306258879417052940508",
+      "GMO_total_56plet_MeV_85dps": "-43.04650235240802134066776123673454179790631010351567500509263117262345632299909388621",
+      "GMO_total_8_56_midpoint_MeV_85dps": "-25.17162852227799718829007083429097839356367538096271996403838546396485760120807341336",
+      "GMO_3body_h0sq_MeV_85dps": "-1.123817481055171669958351382236451849131404908870394604661329276364687744419388280845",
+      "DecCur1_3body_h0sq_MeV_85dps": "-0.5619087405275858349791756911182259245657024544351973023306646381823438722096941404223",
+      "DecCur2_3body_h0sq_MeV_85dps": "-0.8370826713774440582015001918361036777783151543641795374449312222355178095346985514128"
+    },
+    "pillar3_wz_precision_85dps": {
+      "W_boson_by_rW": {
+        "rW_2": {
+          "G_tot": "1.620052015842098396534066601395896015965852151975128193175645099255125075303926211261",
+          "BR_l": "13.96970601296122650592457276468673929618278961020966982796306656760144219245604913396",
+          "BR_h": "58.09088196111632048222628170593978211145163116937099051611080029719567342263185259813"
+        },
+        "rW_3": {
+          "G_tot": "2.090603267957857822530677836957064195915112225004290937034451543588326551036747836978",
+          "BR_l": "10.82541615326486936309124050723053278769774329688334834270048555517427030911359211964",
+          "BR_h": "67.52375154020539191072627847830840163690677010934995497189854333447718907265922364108"
+        },
+        "rW_4": {
+          "G_tot": "2.561154520073617248527289072518232375864372298033453680893257987921528026769569462694",
+          "BR_l": "8.836503307254104719647736736230997669453000789006069741513755506029261215028752871596",
+          "BR_h": "73.49049007823768584105678979130700699164099763298179077545873348191221635491374138521"
+        }
+      },
+      "Z_boson_rW3": {
+        "Gamma_Z_GeV_85dps": "2.502481911452620007843430922148991667086252201137324847715146820297396703546625741617",
+        "R_l_85dps": "20.74856941375826532381029167142584573327280083087072499005830501934682877832079102106",
+        "R_b_85dps": "0.2167835852311632277274842441835278745696765746288117568199966840263537816482851678621",
+        "R_c_85dps": "0.1711357417258920814097728393611680171213433944546942432550590314197797087822224119629",
+        "Gamma_inv_over_Gamma_l_85dps": "5.956296775382871723466994785749856062622526869908424532259300462158904502749514171377",
+        "R_l_rW2_85dps": "13.83237960917217688254019444761723048884853388724714999337220334623121918554719401404",
+        "R_l_rW4_85dps": "27.66475921834435376508038889523446097769706777449429998674440669246243837109438802808"
+      }
+    },
+    "dual_engine_certification": {
+      "num_certified_quantities": 27,
+      "max_rel_diff_flint_vs_mpmath": "0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000037036482199",
+      "max_flint_arb_rel_radius": "3.83651125413e-119"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Owner Ruling #23: PDG 2024 and LEP/SLD electroweak values enter strictly as post-derivation comparison targets; zero experimental targets enter any algebraic proof, arm selection, or pass/fail gate.",
+      "sources": {
+        "PDG_2024_baryons": {
+          "citation": "S. Navas et al. (PDG 2024), Phys. Rev. D 110, 030001 (2024)",
+          "GMO_MeV": "-25.795492",
+          "DecCur1_MeV": "-3.74",
+          "DecCur2_MeV": "-9.78"
+        },
+        "PDG_2024_and_LEP_WZ": {
+          "citation": "S. Navas et al. (PDG 2024) & ALEPH/DELPHI/L3/OPAL/SLD EW Working Group (Phys. Rept. 427, 257)",
+          "Gamma_W_GeV": "2.085",
+          "Gamma_W_unc_GeV": "0.042",
+          "BR_W_lnu_pct": "10.86",
+          "BR_W_lnu_unc_pct": "0.09",
+          "BR_W_had_pct": "67.41",
+          "BR_W_had_unc_pct": "0.27",
+          "Gamma_Z_GeV": "2.4955",
+          "Gamma_Z_unc_GeV": "0.0023",
+          "R_l": "20.767",
+          "R_l_unc": "0.025",
+          "R_b": "0.21629",
+          "R_b_unc": "0.00066",
+          "R_c": "0.1721",
+          "R_c_unc": "0.0030",
+          "Gamma_inv_over_Gamma_l": "5.943",
+          "Gamma_inv_over_Gamma_l_unc": "0.016",
+          "N_nu_LEP": "2.9840",
+          "N_nu_LEP_unc": "0.0082"
+        }
+      },
+      "diagnostic_gmo_chiral_vs_PDG24": {
+        "GMO_2body_B3_MeV": "10.5781",
+        "GMO_total_8only_MeV": "-7.29675",
+        "GMO_total_56plet_MeV": "-43.0465",
+        "GMO_total_midpoint_MeV": "-25.1716",
+        "GMO_PDG_MeV": "-25.795492",
+        "GMO_midpoint_rel_err_pct": "-2.4185"
+      },
+      "diagnostic_W_boson_by_rW_vs_PDG24": {
+        "rW_2": {
+          "Gamma_W_GeV": "1.62005",
+          "Gamma_W_pull_sigma": "-11.07",
+          "BR_lnu_pct": "13.9697",
+          "BR_lnu_pull_sigma": "34.552",
+          "BR_had_pct": "58.0909",
+          "BR_had_pull_sigma": "-34.515"
+        },
+        "rW_3": {
+          "Gamma_W_GeV": "2.0906",
+          "Gamma_W_pull_sigma": "0.13341",
+          "BR_lnu_pct": "10.8254",
+          "BR_lnu_pull_sigma": "-0.38426",
+          "BR_had_pct": "67.5238",
+          "BR_had_pull_sigma": "0.4213"
+        },
+        "rW_4": {
+          "Gamma_W_GeV": "2.56115",
+          "Gamma_W_pull_sigma": "11.337",
+          "BR_lnu_pct": "8.8365",
+          "BR_lnu_pull_sigma": "-22.483",
+          "BR_had_pct": "73.4905",
+          "BR_had_pull_sigma": "22.52"
+        }
+      },
+      "diagnostic_Z_boson_vs_LEP": {
+        "Gamma_Z_GeV": "2.50248",
+        "Gamma_Z_pull_sigma": "3.0356",
+        "R_l": "20.7486",
+        "R_l_pull_sigma": "-0.73722",
+        "R_l_rW2_pull_sigma": "-277.38",
+        "R_l_rW4_pull_sigma": "275.91",
+        "R_b": "0.216784",
+        "R_b_pull_sigma": "0.74786",
+        "R_c": "0.171136",
+        "R_c_pull_sigma": "-0.32142",
+        "Gamma_inv_over_Gamma_l": "5.9563",
+        "Gamma_inv_over_Gamma_l_pull_sigma": "0.83105",
+        "N_nu_inferred_from_LEP_ratio": "2.9933"
+      }
+    }
+  }
+}

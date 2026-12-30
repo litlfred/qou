@@ -61,6 +61,15 @@ base_tree() {
 cleanup() { [ -n "$BASE_TREE" ] && git -C "$ROOT" worktree remove --force "$BASE_TREE" 2>/dev/null; }
 trap cleanup EXIT
 
+echo "== 0. folio/**/*.ts string literal escapes (Process_PrecommitContentLint)"
+if [ -n "$BASE" ]; then
+  python3 -I "$ROOT/scripts/check-ts-string-escapes.py" --base "$BASE"; rc=$?
+else
+  python3 -I "$ROOT/scripts/check-ts-string-escapes.py" --all; rc=$?
+fi
+[ $rc -eq 1 ] && echo "   fix: escape LaTeX backslashes as \\\\mathrm, \\\\tau, \\\\frac in folio/**/*.ts string literals (#21695)"
+note $rc
+
 echo "== 1. references.bib matches folio/references"
 bun run "$ROOT/scripts/check-references-bib.ts"; rc=$?
 if [ $rc -eq 1 ] && [ -n "$BASE" ] && base_tree; then
