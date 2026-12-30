@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 982,
+  "total_pages": 984,
   "outputs": [
     {
       "slug": "particles-defined",
@@ -16,7 +16,7 @@
       "title": "Forces and Charges",
       "pages": [
         57,
-        63
+        65
       ],
       "path": "sm-forces-and-charges.pdf"
     },
@@ -24,8 +24,8 @@
       "slug": "sm-qed",
       "title": "QED",
       "pages": [
-        64,
-        65
+        66,
+        67
       ],
       "path": "sm-qed.pdf"
     },
@@ -33,8 +33,8 @@
       "slug": "sm-qcd",
       "title": "QCD",
       "pages": [
-        66,
-        67
+        68,
+        69
       ],
       "path": "sm-qcd.pdf"
     },
@@ -42,8 +42,8 @@
       "slug": "sm-weak-force",
       "title": "The Weak Force",
       "pages": [
-        68,
-        69
+        70,
+        71
       ],
       "path": "sm-weak-force.pdf"
     },
@@ -51,8 +51,8 @@
       "slug": "sm-one-generation",
       "title": "One Generation",
       "pages": [
-        70,
-        72
+        72,
+        74
       ],
       "path": "sm-one-generation.pdf"
     },
@@ -60,8 +60,8 @@
       "slug": "knots-particles-confinement",
       "title": "Knots, Particles, and Confinement",
       "pages": [
-        73,
-        174
+        75,
+        176
       ],
       "path": "knots-particles-confinement.pdf"
     },
@@ -69,8 +69,8 @@
       "slug": "eightfold-way",
       "title": "The Eightfold Way and Flavor Structure",
       "pages": [
-        175,
-        246
+        177,
+        248
       ],
       "path": "eightfold-way.pdf"
     },
@@ -78,8 +78,8 @@
       "slug": "mass-theory",
       "title": "Mass Analysis",
       "pages": [
-        247,
-        330
+        249,
+        332
       ],
       "path": "mass-theory.pdf"
     },
@@ -87,8 +87,8 @@
       "slug": "mass-habiro-plancherel",
       "title": "Habiro Completion, Plancherel\u2013Wenzl Measure and the Crystal Tower",
       "pages": [
-        331,
-        455
+        333,
+        457
       ],
       "path": "mass-habiro-plancherel.pdf"
     },
@@ -96,8 +96,8 @@
       "slug": "mass-archimedean-realisation",
       "title": "Post-Wall Archimedean Period and Three-Calibration Realisation",
       "pages": [
-        456,
-        655
+        458,
+        657
       ],
       "path": "mass-archimedean-realisation.pdf"
     },
@@ -105,8 +105,8 @@
       "slug": "nuclear-interactions",
       "title": "Nuclear Interactions and Binding",
       "pages": [
-        656,
-        855
+        658,
+        857
       ],
       "path": "nuclear-interactions.pdf"
     },
@@ -114,8 +114,8 @@
       "slug": "molecular-construction",
       "title": "Molecular Construction from Nucleon Braids",
       "pages": [
-        856,
-        886
+        858,
+        888
       ],
       "path": "molecular-construction.pdf"
     },
@@ -123,8 +123,8 @@
       "slug": "organic-chemistry",
       "title": "Organic Chemistry from Hopf Chains",
       "pages": [
-        887,
-        892
+        889,
+        894
       ],
       "path": "organic-chemistry.pdf"
     },
@@ -132,8 +132,8 @@
       "slug": "gravity-spacetime",
       "title": "Gravity and Spacetime Emergence",
       "pages": [
-        893,
-        899
+        895,
+        901
       ],
       "path": "gravity-spacetime.pdf"
     },
@@ -141,8 +141,8 @@
       "slug": "stochastic-mechanics",
       "title": "Stochastic Mechanics",
       "pages": [
-        900,
-        908
+        902,
+        910
       ],
       "path": "stochastic-mechanics.pdf"
     },
@@ -150,8 +150,8 @@
       "slug": "information-theory",
       "title": "Information-Theoretic Perspectives",
       "pages": [
-        909,
-        947
+        911,
+        949
       ],
       "path": "information-theory.pdf"
     },
@@ -159,8 +159,8 @@
       "slug": "measurement-observation",
       "title": "Measurement and Observation",
       "pages": [
-        948,
-        956
+        950,
+        958
       ],
       "path": "measurement-observation.pdf"
     },
@@ -168,8 +168,8 @@
       "slug": "glossary",
       "title": "Glossary of Definitions",
       "pages": [
-        957,
-        982
+        959,
+        984
       ],
       "path": "glossary.pdf"
     },

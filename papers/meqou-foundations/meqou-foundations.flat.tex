@@ -341,7 +341,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 0: Foundations}
 \author{Frederick Leitner}
-\date{2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/2cbe887b92037f0ba3100fd3c6ffbd45832e37c1}{\texttt{2cbe887b9}})}
+\date{2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/cb9556410d7bcc59da8f19ea13703f97448f7db3}{\texttt{cb9556410}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -360,7 +360,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 0: Foundations}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/2cbe887b92037f0ba3100fd3c6ffbd45832e37c1}{\texttt{2cbe887b9}})}
+{\large 2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/cb9556410d7bcc59da8f19ea13703f97448f7db3}{\texttt{cb9556410}})}
 \end{center}
 
 \vspace{0.8em}
@@ -6105,7 +6105,7 @@ Two scalars are needed, because strands of different degree have in general diff
 
 \begin{proposition}[{The exterior states of a sum split}]
   \label{prop:exterior-states-of-a-sum}
-  \blockannot[compiled]{prop:exterior-states-of-a-sum}{MathlibExt.ForceOfAStrand.exterior_states_of_a_sum}{meqou-foundations/dynamics-of-the-vacuum/exterior-states-of-a-sum-splitting.md}
+  \blockannot[compiled]{prop:exterior-states-of-a-sum}{MathlibExt.ForceOfAStrand.exterior_states_of_a_sum_complete}{meqou-foundations/dynamics-of-the-vacuum/exterior-states-of-a-sum-splitting.md}
   \uses{def:exterior-states-of-a-sum, prop:raising-maps, def:strand-degree}
 \emph{Let $X$ and $Y$ be strands whose exterior powers exist and have duals. Then:}
 
@@ -6269,7 +6269,7 @@ The last statement is general algebra: the elements commuting with a fixed set f
 
 \begin{proposition}[{The $q$-Laplacian on the quantum plane is diagonal by degree}]
   \label{prop:q-laplacian-diagonal-by-degree}
-  \blockannot[drafted]{prop:q-laplacian-diagonal-by-degree}{QOU.QuantumGroup.QuantumPlaneCovariant.casimir_on_degree}{meqou-foundations/dynamics-of-the-vacuum/q-laplacian-diagonal-by-degree.md}
+  \blockannot[compiled]{prop:q-laplacian-diagonal-by-degree}{QOU.QuantumGroup.QuantumPlaneCovariant.q_laplacian_diagonal_by_degree}{meqou-foundations/dynamics-of-the-vacuum/q-laplacian-diagonal-by-degree.md}
   \uses{def:covariant-q-laplacian, prop:quantum-plane-module-algebra, def:quantum-plane-covariant-action}
 On the quantum plane, with the \hyperref[def:quantum-plane-covariant-action]{covariant action}, the \hyperref[def:covariant-q-laplacian]{covariant $q$-Laplacian} acts on each monomial by
 \[
@@ -7551,7 +7551,7 @@ Causal chirality descent is not an axiom here: it is condition (3) on \hyperref[
 
 \begin{proposition}[{The degree of a fundamental strand bounds its rank}]
   \label{prop:fundamental-strand-degree}
-  \blockannot[drafted]{prop:fundamental-strand-degree}{MathlibExt.Noether.fundamental_strand_degree}{meqou-foundations/quantum-observable-universes/fundamental-strand-degree.md}
+  \blockannot[compiled]{prop:fundamental-strand-degree}{MathlibExt.Noether.fundamental_strand_degree}{meqou-foundations/quantum-observable-universes/fundamental-strand-degree.md}
   \uses{def:fundamental-object, def:quantum-universe-model, prop:transcription-fibre-rank-two}
 Let $(\mathbf{C}, A, \tau)$ be a model of a \hyperref[def:quantum-universe-model]{quantum universe} over a commutative ring $R$, and let $Y_{\mathrm f}$ be a \hyperref[def:fundamental-object]{fundamental strand} of degree $k$ whose fibre is free of finite rank $n$. Write $Y$ for its image in $\mathcal{D}_R$, and call $Y$ \emph{its own antistrand} if there are a pairing $Y \otimes Y \to \emptystrand$ and a coform $\emptystrand \to Y \otimes Y$ that satisfy the snake identities.
 
@@ -7565,9 +7565,9 @@ Let $(\mathbf{C}, A, \tau)$ be a model of a \hyperref[def:quantum-universe-model
 So the size of a strand does not have to be assumed next to its degree. A strand of degree three has three states and is bigger than every strand of degree two.
 \end{proposition}
 
-\begin{proof}[{Proof of the degree and rank of a fundamental strand}]
+\begin{proof}[{Proof (Lean verified) of the degree and rank of a fundamental strand}]
   \label{prf:fundamental-strand-degree}
-  \blockannot[drafted]{prf:fundamental-strand-degree}{MathlibExt.Noether.fundamental_strand_degree}{meqou-foundations/quantum-observable-universes/fundamental-strand-degree-proof.md}
+  \blockannot[compiled]{prf:fundamental-strand-degree}{MathlibExt.Noether.fundamental_strand_degree}{meqou-foundations/quantum-observable-universes/fundamental-strand-degree-proof.md}
   \uses{prop:fundamental-strand-degree, def:fundamental-object, prop:transcription-fibre-rank-two}
 An exact chain can be counted, because in each degree the ranks of its terms cancel. This turns N2 into a recursion for the size of the ring, whose coefficients are the numbers of mixed partials. N0 forbids exponential growth, and the recursion then leaves few possibilities.
 
@@ -7587,6 +7587,26 @@ An exact chain can be counted, because in each degree the ranks of its terms can
   0 \to B \otimes \eta \to B \otimes \tau(Z) \to B \to \kappa \to 0, \qquad b \otimes \eta \mapsto u\,b x \otimes y + v\,b y \otimes x, \qquad b \otimes z \mapsto b z .
 \]
 It is exact at $\kappa$ and at $B$, because the letters generate the part of positive degree. The first map is injective: multiplying a word $y^i x^j$ by $x$ on the right gives the word $y^i x^{j+1}$. In degree $t$ the dimensions $t - 1$, $2t$ and $t + 1$ satisfy $(t - 1) - 2t + (t + 1) = 0$, so the chain is also exact in the middle.
+\end{proof}
+
+\begin{corollary}[{Three letters from degree three under N0 and N2}]
+  \label{cor:letters-of-degree-three}
+  \blockannot[compiled]{cor:letters-of-degree-three}{MathlibExt.Noether.NoetherAxioms.letters_of_degree_three}{meqou-foundations/quantum-observable-universes/letters-of-degree-three.md}
+  \uses{def:fundamental-object, def:snake-identity, prop:fundamental-strand-degree}
+\emph{Let $R$ be a nonzero commutative ring, let $\mathbf{C}$ be a \refterm{meqou-annexes:monoidal-category}{monoidal category} with unit $\emptystrand$, and let $F \colon \mathbf{C} \to\allowbreak{} \mathrm{Mod}_R$ be a strong monoidal functor. Let $Y$ be an object of $\mathbf{C}$ whose fibre $F(Y)$ is free of finite rank $n$ over $R$, and let $Y$ carry a \hyperref[def:fundamental-object]{volume form} of degree three that satisfies axioms N0 and N2 with respect to $F$. Then $n = 3$, and no pairing $Y \otimes Y \to \emptystrand$ and coform $\emptystrand \to Y \otimes Y$ satisfy the \hyperref[def:snake-identity]{snake identities}.}
+
+In particular, three letters and non-self-duality follow from degree three under N0 and N2 alone, without braiding, time, N1, W2 or W3.
+\end{corollary}
+
+\begin{proof}[{Proof (Lean verified) of three letters from degree three under N0 and N2}]
+  \label{prf:letters-of-degree-three}
+  \blockannot[compiled]{prf:letters-of-degree-three}{MathlibExt.Noether.NoetherAxioms.letters_of_degree_three}{meqou-foundations/quantum-observable-universes/letters-of-degree-three-proof.md}
+  \uses{cor:letters-of-degree-three, prop:fundamental-strand-degree, def:fundamental-object}
+In \hyperref[prop:fundamental-strand-degree]{the proof for a fundamental strand}, chirality W3 enters only to show that the ground ring $R$ is nonzero; once $R$ is nonzero by hypothesis, the residue-field rank recursion uses only axioms N0 and N2 and requires neither a braiding nor a twist nor axioms N1, W2 and W3.
+
+Since $R$ is nonzero, it has at least one prime ideal $\mathfrak{p}$ with residue field $\kappa$. By N0 and N2 at $\mathfrak{p}$, the base-changed fibre $\kappa \otimes_R F(Y)$ has a $\kappa$-basis of some finite size $m$ in which every vacuum ring has polynomial growth and the chain of the volume form is exact. Extending the free $R$-basis of $F(Y)$ of size $n$ along $R \to \kappa$ gives a $\kappa$-basis of $\kappa \otimes_R F(Y)$ of size $n$, so vector-space dimension over $\kappa$ gives $m = n$.
+
+If a pairing $e \colon Y \otimes Y \to\allowbreak{} \emptystrand$ and a coform $c \colon \emptystrand \to\allowbreak{} Y \otimes Y$ satisfied the snake identities, the matrix of $c$ over $\kappa$ would be invertible, and polynomial growth N0 of the pairing ring $\mathsf{T}(Y)/(c)$ would force $n \le 2$, as in item 1 of \hyperref[prop:fundamental-strand-degree]{the degree bound}. On the other hand, in degree three the exactness of the three-step chain of the volume form (N2) together with polynomial growth of the volume-form ring (N0) forces $n = 3$, as in item 3 of \hyperref[prop:fundamental-strand-degree]{the degree bound}. Because $3 \not\le 2$, no pairing and coform on $Y$ can satisfy the snake identities.
 \end{proof}
 
 \phantomsection\label{rem:fundamental-strand-degree-scope}\begin{theorem}[{The volume form as a stationary action}]
@@ -18485,7 +18505,7 @@ The tower of the previous section is built from the tangent algebra rather than 
 
 \begin{proposition}[{Jet object splitting and the failure of Hopf inheritance}]
   \label{prop:categorical-jet-prolongation}
-  \blockannot[compiled]{prop:categorical-jet-prolongation}{QOU.LiftingDescent.JetProlongation.categorical_jet_prolongation}{meqou-foundations/lifting-and-descent/categorical-jet-prolongation.md}
+  \blockannot[drafted]{prop:categorical-jet-prolongation}{QOU.LiftingDescent.JetProlongation.categorical_jet_prolongation}{meqou-foundations/lifting-and-descent/categorical-jet-prolongation.md}
   \uses{def:categorical-jet, lem:jet-prolongation-categorical-jet, prop:jet-prolongation}
 Let $(\mathbf{C}, A)$ be a \hyperref[def:quantum-universe]{quantum universe} whose category $\mathbf{C}$ is abelian with $\otimes$ biadditive and right exact in each variable (so that $\ker m$, its square $I^2$ and the quotient $(A \otimes A)/I^2$ exist, and the quotient is again an algebra), and let $R :=\allowbreak{} \mathrm{End}_{\mathbf{C}}(\emptystrand)$, a commutative ring, with $A$ commutative; let $I =\allowbreak{} \ker(m \colon A \otimes A \to\allowbreak{} A)$, and let $J^1(A) = (A \otimes A)/I^2$ be the \hyperref[def:categorical-jet]{jet object}. The section $\ell \colon A \to J^1(A)$, $a \mapsto [a \otimes 1]$, and the jet evaluation $j^1 \colon J^1(A) \to A$ induced by $m$ are algebra maps with $j^1 \circ \ell = \mathrm{id}_A$, so $A$ is a direct summand of $J^1(A)$ (\hyperref[lem:jet-prolongation-categorical-jet]{jet object splitting}). The jet object does not in general inherit the Frobenius–Hopf structure of $A$: over a field $k$ of characteristic zero and for $A = k[t, t^{-1}]$ with $t$ group-like, whose normalised Haar integral is the coefficient of $t^0$, or $A = k[X]$ with $X$ primitive, no multiplicative comultiplication on $J^1(A)$ is compatible with both jet sections $a \mapsto [a \otimes 1]$ and $a \mapsto [1 \otimes a]$. The prolongation object of the \refterm{meqou-annexes:brane}{brane} tower is therefore the tangent algebra $T(A) =\allowbreak{} \mathrm{Sym}_A(\Omega^1_{A/R})$, of which $J^1(A)$ is the degree-$\le 1$ part (\hyperref[prop:jet-prolongation]{jet prolongation}).
 
@@ -27273,7 +27293,7 @@ For part 4, $3n = 1$ has no integer solution because $3$ does not divide $1$. Th
 
 \begin{proposition}[{Crystal limit of the q-ILP partition function}]
   \label{prop:q-ilp-crystal-limit}
-  \blockannot[drafted]{prop:q-ilp-crystal-limit}{QOU.PreTranscription.ConfinementConeILP.partitionFn_ground_state}{meqou-foundations/quantum-networks-and-entanglement/q-ilp-crystal-limit.md}
+  \blockannot[compiled]{prop:q-ilp-crystal-limit}{QOU.PreTranscription.ConfinementILPPartition.q_ilp_crystal_limit}{meqou-foundations/quantum-networks-and-entanglement/q-ilp-crystal-limit.md}
   \uses{def:confinement-ilp}
 Let $S$ be a finite set of feasible points of a \hyperref[def:confinement-ilp]{confinement ILP} with cost $c : S \to \mathbb{N}$, and let
 \[
@@ -27290,7 +27310,7 @@ be its \emph{$q$-partition function}, so that $Z = \sum_{s \in S} q^{-c(s)}$.
 So the ILP optimum and its degeneracy are the leading term of $Z$ in the crystal limit $q \to \infty$. The ILP pick is the ground state. The rest of $Z$ records the excited points and so measures the spread around that pick; it does not replace the pick.
 \end{proposition}
 
-\begin{proof}[{Proof of the crystal limit of the q-ILP partition function}]
+\begin{proof}[{Proof (Lean verified) of the crystal limit of the q-ILP partition function}]
   \label{prf:q-ilp-crystal-limit}
   \blockannot[drafted]{prf:q-ilp-crystal-limit}{QOU.PreTranscription.ConfinementConeILP.partitionFn_ground_state}{meqou-foundations/quantum-networks-and-entanglement/q-ilp-crystal-limit-proof.md}
   \uses{prop:q-ilp-crystal-limit}

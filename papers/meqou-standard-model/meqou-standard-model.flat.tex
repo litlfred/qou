@@ -341,7 +341,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter}
 \author{Frederick Leitner}
-\date{2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/2cbe887b92037f0ba3100fd3c6ffbd45832e37c1}{\texttt{2cbe887b9}})}
+\date{2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/cb9556410d7bcc59da8f19ea13703f97448f7db3}{\texttt{cb9556410}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -360,7 +360,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/2cbe887b92037f0ba3100fd3c6ffbd45832e37c1}{\texttt{2cbe887b9}})}
+{\large 2026-12-30 (commit \href{https://github.com/litlfred/qou/commit/cb9556410d7bcc59da8f19ea13703f97448f7db3}{\texttt{cb9556410}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1754,7 +1754,7 @@ Every step is an identity in $B_3$ or in $\mathrm{SL}_2(\mathbb{Z})$; the volume
 
 \begin{proposition}[{The lepton relation for the muon before the archimedean step}]
   \label{prop:muon-lepton-relation-pre-archimedean}
-  \blockannot[drafted]{prop:muon-lepton-relation-pre-archimedean}{QOU.MassTheory.MuonRelation.MuonBlochRelation.toLeptonRelation}{meqou-standard-model/particles-defined/muon-lepton-relation-pre-archimedean.md}
+  \blockannot[drafted]{prop:muon-lepton-relation-pre-archimedean}{QOU.MassTheory.MuonRelation.muon_lepton_relation_pre_archimedean}{meqou-standard-model/particles-defined/muon-lepton-relation-pre-archimedean.md}
   \uses{meqou-foundations:prop:pre-archimedean-figure-eight-bloch-class, rem:vol41-from-connector}
 Let $K$ be a commutative ring, $q \in K$ with $\hbar_q = 1 - q^{-1}$ a unit, and $m_e \in K$. Let $F$ be a nontrivial commutative ring with an element $\zeta$ satisfying $\zeta^2 - \zeta + 1 = 0$, so that $2[\zeta]$ is the Bloch class of the figure-eight complement in the Bloch group $B(F)$. Let $E$ be a commutative $K$-algebra, with $K$ acting through $K \to E$, and $\iota \colon P(F) \to E$ an additive map from the pre-Bloch group. Say that $\mu \in E$ satisfies the \textbf{pre-archimedean lepton relation} when
 \[
@@ -2848,7 +2848,7 @@ The even part of $\Lambda(W \oplus V)$ consists of the levels $\Lambda^0$, $\Lam
 \[
   \Lambda^i W \otimes \Lambda^j V \otimes L^{\otimes (ix + jy)}, \qquad 0 \le i \le 3, \quad 0 \le j \le 2, \quad i + j \text{ even},
 \]
-each once. When the fibre of $W$ is free of finite rank, the levels of $W$ have $1, 3, 3, 1$ states and those of $V$ have $1, 2, 1$, so there are \hyperref[prop:sm-constituents-complete]{sixteen states}. The rule that exchanges a strand of $W$ with a strand of $V$ is not a further choice: for independent elementary strands it is the crossing, up to a number that does not change the result.
+each once, where $L^{\otimes (-m)}$ denotes $(L^*)^{\otimes m}$ for $m > 0$. When the fibre of $W$ is free of finite rank, the levels of $W$ have $1, 3, 3, 1$ states and those of $V$ have $1, 2, 1$, so there are \hyperref[prop:sm-constituents-complete]{sixteen states} in each generation and forty-eight across the three generations. The rule that exchanges a strand of $W$ with a strand of $V$ is not a further choice: for independent elementary strands it is the crossing, up to a number that does not change the result.
 
 The sectors $\langle L \rangle$, $\langle V \rangle$ and $\langle W \rangle$ are \defterm{hypercharge-force}{the hypercharge sector}, \defterm{weak-force}{the weak sector} and \defterm{strong-force}{the strong sector}, and the weak and the strong force are the forces of $V$ and $W$. That these are the forces and the matter of physics is an identification, not a theorem.
 \end{definition}
@@ -2980,12 +2980,47 @@ Both items are checks over the six matter positions $(0,0)$, $(0,2)$, $(1,1)$, $
 \emph{Item 2.} \hyperref[prop:sm-charge]{The antiparticle of an even state is an odd one}. It can agree with an even state only because $\Lambda^3 W$ and $\Lambda^2 V$ are $\varnothing$, so that some levels look alike. A state with colour does not agree with its opposite: colour $1$ goes to colour $2$. The doublet at $(1,1)$ would need a doublet of colour $2$, and there is none among matter. The state at $(2,0)$ or $(2,2)$ would need a state of colour $1$ without weak part, and there is none. The doublet at $(3,1)$ has charge $-3k$, and the only colourless doublet is itself, with a charge that is not $+3k$. The state at $(0,2)$ has charge $6k$, and the colourless states without weak part have charges $0$ and $6k$, not $-6k$. Here $k \neq 0$. What is left is $(0,0)$, with charge $0$, which is its own antiparticle.
 \end{proof}
 
-\phantomsection\label{sec:sm-fc-assumptions}\phantomsection\label{rem:sm-axioms-account}\phantomsection\label{rem:sm-fc-other-forces}\section{Beyond the Standard Model}
+\section{What follows, and other forces}
+\label{sec:sm-fc-assumptions}
+\sectionannot{sec:sm-fc-assumptions}
+\begin{proposition}[{Three generations from the axioms}]
+  \label{prop:sm-three-generations-complete}
+  \blockannot[compiled]{prop:sm-three-generations-complete}{QOU.StandardModel.Axioms.three_generations_complete}{meqou-standard-model/sm-forces-and-charges/sm-three-generations-complete.md}
+  \uses{def:standard-model, prop:sm-charge, prop:sm-anomalies, meqou-foundations:def:strand-degree, meqou-foundations:def:strand-sector, meqou-foundations:def:strand-force, meqou-foundations:def:independent-strands, meqou-foundations:def:elementary-strand, meqou-foundations:prop:two-eigenvalue-strand, meqou-foundations:prop:sector-independence}
+\emph{Let $\mathbf{C}$ be an $R$-linear braided monoidal category over a commutative ring $R$ with $R$-bilinear tensor product, and let $L$, $V$ and $W$ be objects of $\mathbf{C}$ with duals $L^*$, $V^*$ and $W^*$. Suppose that $(L, V, W)$ satisfies the three axioms of \hyperref[def:standard-model]{the Standard Model}: $L$ is a line, $V$ has degree two with antisymmetry scalar $a \in R$ and $\Lambda^2 V \cong \emptystrand$, $W$ has degree three with antisymmetry scalar $b \in R$ and $\Lambda^3 W \cong \emptystrand$, all three are elementary, $L$ is independent of $V$ and $\{L, V\}$ is independent of $W$, and the crossings of $V$ and of $W$ with themselves each have two eigenvalues as in axiom S0; the whole numbers $x$ and $y$ are not both zero, on the positions $p =\allowbreak{} (i, j) \in \{0, 1, 2, 3\} \times \{0, 1, 2\}$ with $\mathrm{size}(i, j) =\allowbreak{} \binom{3}{i}\binom{2}{j}$, charge $c(p) = ix + jy$ and matter defined by $i + j$ even, every matter position has a non-matter position with the opposite charge, colour $i \bmod 3$ and weak part $j \bmod 2$ as in axiom S1; $n_{\mathrm{gen}} = 3$ as in axiom S2; and for each $g \in \{0, \dots, n_{\mathrm{gen}} -\allowbreak{} 1\}$ and each position $p = (i, j)$ the constituent $M_g(p)$ is isomorphic to $(\Lambda^i W \otimes \Lambda^j V) \otimes L^{\otimes c(p)}$ for exterior powers $\Lambda^i W$ and $\Lambda^j V$ that have duals, where $L^{\otimes (-m)} =\allowbreak{} (L^*)^{\otimes m}$ for $m > 0$. Write $y_6(i, j) = 3j - 2i$. Then:}
+
+\begin{enumerate}
+  \item \emph{Generations, multiplets and state count. $n_{\mathrm{gen}} = 3$, the $n_{\mathrm{gen}}$ generations contain $18$ matter positions in total, and $\sum_{g, p\text{ matter}} \mathrm{size}(p) =\allowbreak{} 48$.}
+  \item \emph{Charges, duals, sector spread and universal phases. There is a whole number $k \neq 0$ with $x = -2k$ and $y = 3k$. For every generation $g$ and every position $p = (i, j)$, the object $M_g(p)$ has a dual, is a direct summand of a finite sum of products $A \otimes (B \otimes E)$ with $A$ in $\langle L \rangle$, $B$ in $\langle V \rangle$ and $E$ in $\langle W \rangle$ (sectors of $(L, L^*)$, $(V, V^*)$ and $(W, W^*)$), and every natural family of endomorphisms $\varphi_X \colon X \to X$ with $\varphi_{\emptystrand} =\allowbreak{} \mathrm{id}_{\emptystrand}$ and $\varphi_{X \otimes X'} =\allowbreak{} \varphi_X \otimes \varphi_{X'}$ that acts on $W$ by $r_W \in R$, on $V$ by $r_V \in R$ and on $L$ by a unit $r_L \in R^\times$ acts on $M_g(p)$ by $(r_W^i r_V^j r_L^{k\, y_6(p)}) \cdot \mathrm{id}_{M_g(p)}$.}
+  \item \emph{Three-generation anomaly cancellation. Over every commutative ring $S$, all four sums over the $n_{\mathrm{gen}}$ generations and all matter positions $p = (i, j)$ vanish in $S$:}
+\end{enumerate}
+\[
+  \sum_{g, p} \mathrm{size}(p)\,c(p) = 0, \qquad
+  \sum_{g, p} \mathrm{size}(p)\,c(p)^3 = 0, \qquad
+  \sum_{\substack{g, p \\ i \in \{1, 2\}}} \binom{2}{j} c(p) = 0, \qquad
+  \sum_{\substack{g, p \\ j = 1}} \binom{3}{i} c(p) = 0 .
+\]
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) of three generations from the axioms}]
+  \label{prf:sm-three-generations-complete}
+  \blockannot[compiled]{prf:sm-three-generations-complete}{QOU.StandardModel.Axioms.three_generations_complete}{meqou-standard-model/sm-forces-and-charges/sm-three-generations-complete-proof.md}
+  \uses{prop:sm-three-generations-complete, def:standard-model, prop:sm-charge, prop:sm-anomalies, meqou-foundations:prop:two-eigenvalue-strand, meqou-foundations:prop:sector-independence}
+Each generation is assembled from exterior powers of $W$ and $V$ tensored with signed powers of $L$. The two-eigenvalue condition of axiom S0 splits those exterior powers off tensor powers of $W$ and $V$, placing every constituent inside the three sectors, while the antiparticle matching of axiom S1 fixes the ratio $x : y = -2 : 3$ across all three copies of axiom S2.
+
+\emph{Item 1.} Axiom S2 gives $n_{\mathrm{gen}} = 3$. On the $4 \times 3$ grid of positions $(i, j)$, finite evaluation checks that $i + j$ is even at six positions, with $\binom{3}{i}\binom{2}{j}$ summing to $1 + 1 + 6 + 3 + 3 + 2 = 16$ in each generation. Summing over the three generations gives $3 \times 6 = 18$ matter positions and $3 \times 16 = 48$ states.
+
+\emph{Item 2.} Because every matter position has a non-matter partner with the opposite charge, colour modulo $3$ and weak part modulo $2$, \hyperref[prop:sm-charge]{the equivalence on charges} gives $3x + 2y = 0$ and an integer $k$ with $x = -2k$ and $y = 3k$; since $x$ and $y$ are not both zero, $k \neq 0$, and $c(i, j) = -2ki + 3kj = k\,y_6(i, j)$. Fix a generation $g$ and a position $p = (i, j)$, so $M_g(p) \cong\allowbreak{} (\Lambda^i W \otimes \Lambda^j V) \otimes L^{\otimes c(p)}$ with $\Lambda^i W$ and $\Lambda^j V$ having duals. Induction on tensor powers gives a dual for every $L^{\otimes n}$ ($n \ge 0$) and, by swapping the pairing of $(L, L^*)$ to $(L^*, L)$, for every $(L^*)^{\otimes m}$ ($m > 0$), so $L^{\otimes c(p)}$ has a dual. Tensor products of objects with duals have duals, and transporting the pairing along the isomorphism gives a dual of $M_g(p)$. Next, because the self-crossings of $W$ and $V$ have two eigenvalues with the required quantum integers invertible, the antisymmetriser splits $\Lambda^i W$ off $W^{\otimes i}$ ($i \le 3$) and $\Lambda^j V$ off $V^{\otimes j}$ ($j \le 2$) as direct summands, so $\Lambda^i W \in \langle W \rangle$ and $\Lambda^j V \in \langle V \rangle$, while $L^{\otimes c(p)} \in \langle L \rangle$ by definition of the signed tensor powers. Reordering factors with the braiding as in sector independence and transporting across the isomorphism expresses $M_g(p)$ as a direct summand of a finite sum of products $A \otimes (B \otimes E)$ with $A \in \langle L \rangle$, $B \in \langle V \rangle$ and $E \in \langle W \rangle$. Finally, let $\varphi$ be a natural family multiplying along $\otimes$ with $\varphi_{\emptystrand} =\allowbreak{} \mathrm{id}_{\emptystrand}$, $\varphi_W = r_W\,\mathrm{id}_W$, $\varphi_V = r_V\,\mathrm{id}_V$ and $\varphi_L = r_L\,\mathrm{id}_L$ ($r_L \in R^\times$). Naturality on the projections $W^{\otimes i} \twoheadrightarrow \Lambda^i W$ and $V^{\otimes j} \twoheadrightarrow \Lambda^j V$ gives $\varphi_{\Lambda^i W} =\allowbreak{} r_W^i\,\mathrm{id}$ and $\varphi_{\Lambda^j V} =\allowbreak{} r_V^j\,\mathrm{id}$. Naturality on the evaluation $L^* \otimes L \to \emptystrand$ gives $r_L\,\varphi_{L^*} =\allowbreak{} \mathrm{id}_{L^*}$, hence $\varphi_{L^*} =\allowbreak{} r_L^{-1}\,\mathrm{id}_{L^*}$, and induction gives $\varphi_{L^{\otimes z}} =\allowbreak{} r_L^z\,\mathrm{id}$ for all $z \in \mathbb{Z}$, in particular at $z = c(p) = k\,y_6(p)$. Multiplicativity on $(\Lambda^i W \otimes \Lambda^j V) \otimes L^{\otimes c(p)}$ and naturality along the isomorphism give $\varphi_{M_g(p)} =\allowbreak{} (r_W^i r_V^j r_L^{k\, y_6(p)})\,\mathrm{id}_{M_g(p)}$.
+
+\emph{Item 3.} Over any commutative ring $S$, substituting $x = -2k$ and $y = 3k$ gives $3x + 2y = 0$ in $S$. By \hyperref[prop:sm-anomalies]{the anomaly factorisation}, each of the four single-generation sums is a multiple of $3x + 2y$ and therefore vanishes in $S$; summing three zeros over $g \in \{0, 1, 2\}$ gives zero for all four sums.
+\end{proof}
+
+\phantomsection\label{rem:sm-axioms-account}\phantomsection\label{rem:sm-fc-other-forces}\section{Beyond the Standard Model}
 \label{sec:sm-beyond}
 \sectionannot{sec:sm-beyond}
 \phantomsection\label{rem:beyond-by-relation}\begin{proposition}[{When two strands are parts of one}]
   \label{prop:strands-joined}
-  \blockannot[compiled]{prop:strands-joined}{MathlibExt.StrandsJoined.joined_crossing}{meqou-standard-model/sm-forces-and-charges/strands-joined.md}
+  \blockannot[compiled]{prop:strands-joined}{MathlibExt.StrandsJoined.strands_joined_complete}{meqou-standard-model/sm-forces-and-charges/strands-joined.md}
   \uses{meqou-foundations:def:independent-strands}
 Let $\mathbf{C}$ be a braided monoidal category linear over a commutative ring $R$, with $R$-bilinear tensor product.
 
@@ -3036,7 +3071,7 @@ So $a\,\beta_{X,Y} = 0$. The crossing is invertible, so $a \cdot \mathrm{id}_{X 
 
 \phantomsection\label{rem:joined-strands-su5}\begin{proposition}[{The charges of a further line}]
   \label{prop:further-line}
-  \blockannot[compiled]{prop:further-line}{MathlibExt.StrandsJoined.further_line}{meqou-standard-model/sm-forces-and-charges/further-line.md}
+  \blockannot[compiled]{prop:further-line}{MathlibExt.StrandsJoined.further_line_complete}{meqou-standard-model/sm-forces-and-charges/further-line.md}
   \uses{def:standard-model, prop:sm-anomalies}
 Let $R$ be a commutative ring. Give the state at levels $(i, j)$ the charge $c + ix + jy$ with $c, x, y \in R$, and put $D = 2c + 3x + 2y$. This is the charge of the matter under a further line that may also count the matter as a whole, by the constant $c$. \emph{For the sixteen states with $i + j$ even:}
 
@@ -22332,7 +22367,7 @@ Here the parity is taken with respect to the bar-involution $\sigma$, $q \mapsto
 
 \begin{proposition}[{Littlewood-Richardson coefficient $c^\lambda_{\mu\nu}$ for Iwahori-Hecke branching}]
   \label{prop:lr-coefficient-hecke}
-  \blockannot[compiled]{prop:lr-coefficient-hecke}{QOU.SchurWeyl.HeckeLR.pairMult_eq_lrCoeff}{meqou-standard-model/mass-habiro-plancherel/lr-coefficient-hecke.md}
+  \blockannot[compiled]{prop:lr-coefficient-hecke}{QOU.SchurWeyl.HeckeLR.lr_coefficient_hecke}{meqou-standard-model/mass-habiro-plancherel/lr-coefficient-hecke.md}
 \emph{Let $q \in \mathbb{C}^\times$ be either $1$ or not a root of unity (for instance any real $q > 0$), so that the Iwahori-Hecke algebras involved are semisimple. Let $\mu \vdash n_1$, $\nu \vdash n_2$, and $\lambda \vdash n_1 + n_2$ be partitions. The \textbf{Littlewood-Richardson coefficient} $c^\lambda_{\mu\nu}$ is the multiplicity of the irreducible Iwahori-Hecke module $V_\lambda$ in the restriction:}
 \[
   V_\lambda \;\downarrow_{\mathbf{H}_{n_1}(q) \otimes \mathbf{H}_{n_2}(q)} \;=\; \bigoplus_{\substack{\mu \vdash n_1 \\ \nu \vdash n_2}} c^\lambda_{\mu\nu} \cdot (V_\mu \boxtimes V_\nu)
@@ -24960,7 +24995,7 @@ Together, the two cases give pole order $1$ when $\rho \le -1$ and $0$ when $\rh
 
 \begin{proposition}[{Combiner recursion: the Markov trace of the atomic braid peels one nucleon at a time}]
   \label{prop:operator-valued-combiner-convergence}
-  \blockannot[drafted]{prop:operator-valued-combiner-convergence}{QOU.Mass.CombinerRecursion.tr_atomWord_succ_colimit}{meqou-standard-model/mass-habiro-plancherel/operator-valued-combiner-convergence.md}
+  \blockannot[drafted]{prop:operator-valued-combiner-convergence}{QOU.Mass.CombinerRecursion.operator_valued_combiner_convergence}{meqou-standard-model/mass-habiro-plancherel/operator-valued-combiner-convergence.md}
   \uses{def:atomic-braid}
 Let $\mathcal{B}_K \in \mathbf{H}_{3A}(q)$ be the electron-free nuclear core of the \refterm{atomic-braid}{atomic braid} of $A$ nucleons, three strands per nucleon. Nucleon $k$ is a word $B_k$ in the generators on strands $3k, 3k+1, 3k+2$, the proton word or the neutron word, and nucleons $k$ and $k+1$ are joined by the single interface letter $s_k = \sigma_{3k+2} + d_k$, one crossing plus a scalar:
 \[
@@ -26965,7 +27000,7 @@ proofs \cite{andersen-hansen2006}.
 
 \begin{lemma}[{A uniform Riemann-sum bound for the log-sine sums, and the squeeze $\frac{2\pi}{N}\log\langle 4_1\rangle_N \to 2\,\mathrm{Cl}_2(\pi/3)$}]
   \label{lem:figure-eight-kashaev-riemann-squeeze}
-  \blockannot[compiled]{lem:figure-eight-kashaev-riemann-squeeze}{QOU.Knot.FigureEightVolume.abs_deviation_le_masterErr}{meqou-standard-model/mass-archimedean-realisation/figure-eight-kashaev-riemann-squeeze.md}
+  \blockannot[compiled]{lem:figure-eight-kashaev-riemann-squeeze}{QOU.Knot.FigureEightVolume.figure_eight_kashaev_riemann_squeeze_package}{meqou-standard-model/mass-archimedean-realisation/figure-eight-kashaev-riemann-squeeze.md}
   \uses{lem:figure-eight-kashaev-saddle, meqou-geometry-and-mass:prop:figure-eight-kashaev-habiro-reading}
 \emph{For $N \ge 2$ put $h = \pi/N$ and}
 \[
@@ -26985,9 +27020,7 @@ point, and}
 \frac{2\pi}{N}\,\log \langle 4_1 \rangle_N \;\longrightarrow\; 2\,\mathrm{Cl}_2(\pi/3) \qquad (N \to \infty).
 \]
 
-\emph{Proof.} The bound compares each log-sine Riemann sum with the integral
-$-\tfrac12\mathrm{Cl}_2(2kh) =\allowbreak{} \int_0^{kh} \log(2\sin t)\,dt$; the error term $E(N)$ does not
-depend on $k$, which is the point. The grid bound is item 4 of the
+\emph{Proof.} Write $f(t) = \log(2\sin t)$ and $c_N =\allowbreak{} h\bigl(\lvert f(h)\rvert +\allowbreak{} \log 2\bigr)$. Since $h = \pi/N \ge 0$ and $\log 2 \ge 0$, every summand of $E(N)$ is non-negative, giving $E(N) \ge 0$. As $N \to \infty$, $h \to 0^+$ so $\mathrm{Cl}_2(2h) \to\allowbreak{} \mathrm{Cl}_2(0) =\allowbreak{} 0$ by continuity of $\mathrm{Cl}_2$, while $\sin h / h \to 1$ implies $h\log(2\sin h) =\allowbreak{} h\log(2\sin h / h) +\allowbreak{} h\log h \to\allowbreak{} 0$; thus $c_N \to 0$ and $E(N) \to 0$. For the uniform Riemann-sum bound ($N \ge 4$, $1 \le k \le N - 1$), compare the log-sine sum with $-\tfrac12\mathrm{Cl}_2(2kh) =\allowbreak{} \int_0^{kh} f(t)\,dt$, noting that $\lvert f(t)\rvert \le\allowbreak{} \lvert f(h)\rvert +\allowbreak{} \log 2$ on $[h, \pi - h]$: on the rising half $(0, \pi/2]$ ($k + 1 \le \lfloor N/2\rfloor$), $f$ increases monotonically, so integral comparison leaves only the first cell $[0, h]$ and one endpoint term, bounded by $\bigl\vert \tfrac12\mathrm{Cl}_2(2h)\bigr\vert  +\allowbreak{} h\lvert f(h)\rvert +\allowbreak{} c_N$; each of the two midpoint steps $k = \lfloor N/2\rfloor$ and $k = \lfloor N/2\rfloor + 1$ straddling $\pi/2$ adds at most $2c_N$; and on the falling half $[\pi/2, \pi)$ ($k \ge \lfloor N/2\rfloor + 2$), $f$ decreases monotonically, so comparing the tail from $\lfloor N/2\rfloor + 2$ to $k$ adds at most $2c_N$, giving $1 + 2 + 2 + 2 = 7$ copies of $c_N$ uniformly in $k$. The grid bound is item 4 of the
 \hyperref[lem:figure-eight-kashaev-saddle]{saddle lemma}. For the limit, the upper envelope uses
 $\log\langle 4_1 \rangle_N \le\allowbreak{} \log N +\allowbreak{} \log \max_k P_N(k)$ and
 $\log P_N(k) =\allowbreak{} 2\sum_{j \le k} \log(2\sin jh)$, so that
@@ -27773,7 +27806,7 @@ For the bond, close the top cable of $Y$ first: by hypothesis this leaves $\mu P
 
 \phantomsection\label{rem:mtower-network-reading}\phantomsection\label{rem:mtower-ladder-log-det}\begin{proposition}[{Colour-tower recurrences and the $q$-Askey degree-span obstruction for the nucleon coloured Jones polynomials}]
   \label{prop:mtower-nucleon-colour-recurrence-and-jtp}
-  \blockannot[compiled]{prop:mtower-nucleon-colour-recurrence-and-jtp}{QOU.MassTheory.MTower.NucleonColourTowerRecurrence.nucleon_colour_tower_statement}{meqou-standard-model/mass-archimedean-realisation/mtower-nucleon-colour-recurrence-and-jtp.md}
+  \blockannot[drafted]{prop:mtower-nucleon-colour-recurrence-and-jtp}{QOU.MassTheory.MTower.NucleonColourTowerRecurrence.nucleon_colour_tower_statement}{meqou-standard-model/mass-archimedean-realisation/mtower-nucleon-colour-recurrence-and-jtp.md}
   \uses{meqou-foundations:rem:colour-tower-ladder, thm:mtower-jacobi-triple-product-rothe, prop:mtower-framed-colour-tower, rem:mtower-ladder-log-det}
 \emph{Let $R$ be a commutative ring and $q \in R^\times$ a unit, and write $z_k = q^k$ for the $q$-holonomic shift coordinate \cite{garoufalidis-le-2005}.}
 
@@ -38376,7 +38409,7 @@ and every term from an unchanged chain is zero. The same reason gives $F = 1$ in
 
 \begin{proposition}[{The proton identity is a second mass functional}]
   \label{prop:proton-identity-second-mass-functional}
-  \blockannot[drafted]{prop:proton-identity-second-mass-functional}{QOU.MassTheory.MTower.ProtonSecondFunctional.identity_split}{meqou-standard-model/mass-archimedean-realisation/proton-identity-second-mass-functional.md}
+  \blockannot[drafted]{prop:proton-identity-second-mass-functional}{QOU.MassTheory.MTower.ProtonSecondFunctional.proton_identity_second_mass_functional}{meqou-standard-model/mass-archimedean-realisation/proton-identity-second-mass-functional.md}
   \uses{conj:proton-borromean-assembly, meqou-foundations:def:f-bor-borromean-observable, rem:calibration-inputs}
 Call a map $P$ from braid words to masses a \emph{mass functional of pole order two} when $\hbar_q^2 P(W)$ has a nonzero limit as $q \to 1$; the ruled mass tower has pole order at most one. Write the \hyperref[conj:proton-borromean-assembly]{proton identity} as $P(\beta_{\mathrm{Bor}}) = P_2 + P_0$, with pole term $\hbar_q^2 P_2 =\allowbreak{} 2\,v\,F_{\mathrm{Bor}}(q)\, m_e$, where $v = \mathrm{Vol}(4_1)$ and $F_{\mathrm{Bor}}$ is the Borromean observable, and constant $P_0 = -12\, m_e$. On $1 < q \le 21/20$ and for $v \ge 2$:
 
@@ -41326,7 +41359,7 @@ The groups are not equal: $\mathrm{SU}(4)$ has dimension $15$ and $\mathrm{SU}(2
 
 \phantomsection\label{rem:alpha-wigner-supermultiplet-context}\begin{proposition}[{$Q(A_3) \simeq_{\mathbb{Z}} D_3$ root-lattice isometry, Kashiwara crystal saturation, and Watson--Cserti $12$-neighbour harmonic identity}]
   \label{prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb}
-  \blockannot[compiled]{prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb}{QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.kashiwara_crystal_a3_d3_and_watson_fcc_coulomb_complete}{meqou-standard-model/nuclear-interactions/kashiwara-crystal-a3-d3-and-watson-fcc-coulomb.md}
+  \blockannot[drafted]{prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb}{QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.kashiwara_crystal_a3_d3_and_watson_fcc_coulomb_complete}{meqou-standard-model/nuclear-interactions/kashiwara-crystal-a3-d3-and-watson-fcc-coulomb.md}
   \uses{conj:wigner-su4-from-spin-isospin}
 Let $Q(A_3) =\allowbreak{} \{v \in \mathbb{Z}^4 \mid v_0 +\allowbreak{} v_1 +\allowbreak{} v_2 +\allowbreak{} v_3 =\allowbreak{} 0\}$ denote the root lattice of Wigner's spin--isospin Lie algebra $\mathfrak{sl}_4$ [@wigner1937; @cook-dallacasa1987], and let $D_3 =\allowbreak{} \{(x, y, z) \in \mathbb{Z}^3 \mid 2 \mid x +\allowbreak{} y +\allowbreak{} z\}$ denote the even-coordinate-sum face-centered cubic ($\mathrm{FCC}$) lattice with $12$-element nearest-neighbour shell $\mathcal{N}_{12} =\allowbreak{} \{(\pm 1, \pm 1, 0), (\pm 1, 0, \pm 1), (0, \pm 1, \pm 1)\}$.
 
@@ -41356,7 +41389,7 @@ Let $Q(A_3) =\allowbreak{} \{v \in \mathbb{Z}^4 \mid v_0 +\allowbreak{} v_1 +\al
 \end{enumerate}
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): Root-hyperplane basis change, finite crystal evaluation, and $12$-neighbour ring reduction}]
+\begin{proof}[{Proof: Root-hyperplane basis change, finite crystal evaluation, and $12$-neighbour ring reduction}]
   \label{prf:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb}
   \blockannot[drafted]{prf:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb}{QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.kashiwara_crystal_a3_d3_and_watson_fcc_coulomb_package}{meqou-standard-model/nuclear-interactions/kashiwara-crystal-a3-d3-and-watson-fcc-coulomb-proof.md}
   \uses{prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb}
@@ -45944,7 +45977,7 @@ A Markov trace is fixed by its data. The Jones normal form reduces any element t
 
 \begin{proposition}[{The diagram fold of the Hecke algebra on $n$ generators is conjugation by the half twist}]
   \label{prop:type-b-folding-half-twist}
-  \blockannot[drafted]{prop:type-b-folding-half-twist}{QOU.BraidsAndKnots.HalfTwist.halfTwist_mul_eq_fold_mul}{meqou-standard-model/nuclear-interactions/type-b-folding-half-twist.md}
+  \blockannot[compiled]{prop:type-b-folding-half-twist}{QOU.BraidsAndKnots.HalfTwist.halfTwist_folding_complete}{meqou-standard-model/nuclear-interactions/type-b-folding-half-twist.md}
 \emph{Let $K$ be a commutative ring, $q \in K$, and $H$ the Hecke algebra over $K$ with generators $\sigma_0, \dots, \sigma_{n-1}$, relations $\sigma_i^2 = (q-1)\sigma_i + q$, the braid relations and far commutation. Let $\Delta = Q_n Q_{n-1} \cdots Q_1$ with $Q_k =\allowbreak{} \sigma_0 \sigma_1 \cdots \sigma_{k-1}$, the positive half twist. Then:}
 
 \begin{enumerate}
@@ -49189,7 +49222,7 @@ M_q(a, b)\,M_q(a', b') = q^{\langle (a, b), (a', b') \rangle_{\mathrm{NZ}}}\,M_q
 When $R$ is nontrivial and $q \in R^\times$ has trivial torsion ($q^d = 1 \Rightarrow d = 0$ for $d \in \mathbb{Z}$), integer gluing matrices $A, B \in M_{m \times n}(\mathbb{Z})$ yield pairwise commuting edge operators $M_q(A_i, B_i)\,M_q(A_k, B_k) =\allowbreak{} M_q(A_k, B_k)\,M_q(A_i, B_i)$ for all $1 \le i, k \le m$ if and only if $A B^{\mathsf{T}} =\allowbreak{} (A B^{\mathsf{T}})^{\mathsf{T}}$ \cite{neumann-zagier1985}; for $m = n$, this forces $(\det B)\,(-(\mathrm{adj}\,B)\,A)$ to be symmetric.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified) of the tetrahedral edge $q$-Weyl algebra and symplectic gluing proposition}]
+\begin{proof}[{Proof of the tetrahedral edge $q$-Weyl algebra and symplectic gluing proposition}]
   \label{prf:tetrahedron-edge-q-weyl-bridge}
   \blockannot[drafted]{prf:tetrahedron-edge-q-weyl-bridge}{QOU.Nuclear.TetrahedronEdgeQWeylBridge.tetrahedron_edge_q_weyl_bridge_package}{meqou-standard-model/nuclear-interactions/tetrahedron-edge-q-weyl-bridge-proof.md}
   \uses{prop:tetrahedron-edge-q-weyl-bridge, meqou-foundations:def:quantum-observable-universe, meqou-foundations:def:categorical-lagrangian, meqou-foundations:def:categorical-action, meqou-geometry-and-mass:def:quantum-bloch-group, prop:quantum-dilog-convergence}
