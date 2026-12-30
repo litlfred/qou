@@ -6755,6 +6755,7 @@ import QOU.StandardModel.NucleonBraidStatistics
 import QOU.StandardModel.NucleonCloudyBagRadii
 import QOU.StandardModel.NucleonCovariantAxial
 import QOU.StandardModel.NucleonEMAxialRadiiAndOctetSumRulesBridge
+import QOU.StandardModel.NucleonPolarizabilitiesAndBaldinSumRuleBridge
 import QOU.StandardModel.NucleonPolarizabilitiesAndPCACBridge
 import QOU.StandardModel.NucleonRelativisticDiracQuenching
 import QOU.StandardModel.NucleonTwoBodyPionCloudMoments
