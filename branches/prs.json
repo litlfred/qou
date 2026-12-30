@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T18:55:05Z",
- "generatedBy": "preview-index.yml run 52817483680",
+ "generatedAt": "2026-12-30T19:00:33Z",
+ "generatedBy": "preview-index.yml run 52818500704",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,51 @@
  },
  "prs": [
   {
+   "number": 21920,
+   "title": "gravity: gravitational lensing sum rules, TDCOSMO MST degeneracy, and chromatic nabla P_Q delay null bound",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a1ee75f1aaac664c8d82343f61e5e611c75fd5c4",
+   "branch": "antigravity/w11-gravitational-lensing-tdcosmo-2026-12-30",
+   "updatedAt": "2026-12-30T18:57:16Z",
+   "createdAt": "2026-12-30T18:57:16Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21919,
+   "title": "feat(standard_model,lean): CMB recombination (z_*=1089.9), closed-form sound horizon (r_s, theta_s), SU(7)_dark Delta N_eff & Hubble-tension audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "73467fb3470fe5611eea5abf10a2bdf2eaa6028d",
+   "branch": "antigravity/w12-cmb-sound-horizon-hubble-tension-2026-12-30",
+   "updatedAt": "2026-12-30T18:55:57Z",
+   "createdAt": "2026-12-30T18:55:56Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21918,
+   "title": "stabilize(witness): Wave 14 q0-anchor-missing drain (-15) + float64/import-math cleanup (-48 sites)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "0cd9fd23474ed03f53e1f2a76d1337bf26a12fe7",
+   "branch": "claude/stabilize-witness-assertions-q0-wave14-2026-12-30",
+   "updatedAt": "2026-12-30T18:55:28Z",
+   "createdAt": "2026-12-30T18:55:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
+   }
+  },
+  {
    "number": 21916,
    "title": "docs(vol1,vol3,vol4): Wave-3 disjoint integration of active N-table (#21902) & empirical closures (#21897, #21900, #21904, #21905, #21906)",
    "stage": "merge",
@@ -151,20 +196,6 @@
    "branch": "antigravity/w4-m14-rare-fcnc-na62-belle2-2026-12-30",
    "updatedAt": "2026-12-30T18:50:56Z",
    "createdAt": "2026-12-30T18:50:55Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21863,
-   "title": "docs,lean(vol2,vol3): consolidate confinement levels & Vol 2/3 Koszul applications (#21842 blueprint)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6dddf0aab25ecc84a6518aa89c22b43557361254",
-   "branch": "antigravity/w7-vol23-koszul-consolidation-2026-12-30",
-   "updatedAt": "2026-12-30T18:49:21Z",
-   "createdAt": "2026-12-30T17:59:29Z",
    "author": "litlfred",
    "thread": {}
   },
