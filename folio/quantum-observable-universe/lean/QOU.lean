@@ -6870,6 +6870,7 @@ import QOU.StandardModel.QOUSubstrateWeakCurrentAndG2Bridge
 import QOU.StandardModel.QWalkNeutrinoStabilisation
 import QOU.StandardModel.QouQk25KR14F19ReconciliationBridge
 import QOU.StandardModel.QuantumHallJosephsonAndImpedanceBridge
+import QOU.StandardModel.QuantumHallJosephsonMetrologyTriangleBridge
 import QOU.StandardModel.QuantumMetrologyAndAlphaRecoilBridge
 import QOU.StandardModel.QuarkBraidChargeObstruction
 import QOU.StandardModel.QuarkCrossingMixedChannels
