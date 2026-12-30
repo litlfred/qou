@@ -152,3 +152,66 @@ All 20 arms are in the witness.
 Target 5 stays open. What remains of the heavy term after the recoil (about 4 MeV, if the largest route is
 right) has no derived carrier yet. The strand-frequency unit itself rests on two premises not derived here,
 the length ℓ and the convention c. Bean `qou-rrjd` is updated.
+
+## Step 10: literature search for a second heavy term (owner choice "Search for a second heavy term")
+
+Preregistration `computations/nuclear/PREREGISTRATION_heavy_second_term_literature.md` was pushed
+(3da5927415) before the probe ran. Probe `heavy_second_term_literature_probe.py`, witness
+`heavy-second-term-literature.witness.json`.
+
+**Literature.** Beyond volume, surface, direct Coulomb, symmetry and pairing, the macroscopic expansions
+carry three more terms that bear on a flat heavy offset:
+- Coulomb exchange (Slater; FRDM's c4 term, Möller et al. 1995);
+- the congruence energy (Myers and Swiatecki, Nucl. Phys. A 612, 249, 1997);
+- surface symmetry (droplet model).
+
+The A^0 routes already excluded are curvature/Euler, shape, smoothing, zero-point and recoil (steps 4b
+to 9).
+
+**Results** (median |error| %, 2542 nuclei):
+
+| arm | A 2–16 | A 17–56 | A 57–150 | A 151–270 | all |
+|---|---|---|---|---|---|
+| L1 | 8.29 | 1.011 | 0.645 | 0.390 | 0.508 |
+| L1 + Coulomb exchange (derived, c1 = 0.7371, c4 = 0.5629 MeV from r0_fcc = 1.172 fm) | 7.45 | 2.117 | 2.038 | 1.885 | 1.974 |
+| L1 + congruence (published −10 e^{−4.2\|I\|}, diagnostic only) | 5.20 | 2.859 | 1.277 | 0.699 | 0.974 |
+
+**Needed single-shape coefficient on A ≥ 50.** This is a measurement of the gap, not an arm. Before any
+correction the rms residual is 5.88 MeV.
+
+| shape | needed coefficient | rms after (MeV) |
+|---|---|---|
+| constant | +5.586 MeV | **1.85** |
+| A^{-1/3} | +27.98 MeV | 1.99 |
+| e^{−4.2\|I\|} | +10.09 MeV | 1.91 |
+| Z^{4/3}A^{-1/3} | +0.108 MeV | 2.65 |
+| I²A^{2/3} | +4.11 MeV | 4.16 |
+
+| | prediction | outcome |
+|---|---|---|
+| H1 | Coulomb exchange worsens heavy | held (0.390 → 1.885) |
+| H2 | congruence worsens heavy | held (0.390 → 0.699) |
+| H3 | no arm meets P4 | held |
+| H4 | residual anticorrelates with Z^{4/3}A^{-1/3} at A ≥ 150 | held (r = −0.240) |
+| H5 | surface-symmetry coefficient needed positive | held (+4.11 MeV) |
+
+**Reading.**
+1. **No literature term has the needed sign.** Both terms with a derived or published coefficient are
+   attractive, and the gap needs repulsion.
+2. **Coulomb exchange matters most, because the model omits it.** The model's Coulomb is the direct
+   `Z(Z−1)` site sum with no exchange. The textbook exchange on the model's own radius adds 23.6 MeV of
+   binding at ²⁰⁸Pb. So with the Coulomb term completed, the strong part over-binds heavy nuclei by
+   about 25 to 30 MeV, not 6. That makes the missing repulsion about 4 to 5 times larger than it looked.
+   - This depends on one premise: that the uniform-sphere `c1` matches the producer's projected site-sum
+     coefficient. That premise is unchecked here.
+   - The residual's fall above A ≈ 200 (r = −0.24 with the exchange shape) fits a Coulomb term missing in
+     this direction.
+3. **The +10 MeV needed congruence coefficient is not a finding.** It equals the published −10 MeV in size
+   with the opposite sign. But for heavy nuclei e^{−4.2|I|} ≈ 0.4 to 0.6, so it is the constant in
+   disguise. It fits no better than the constant (rms 1.91 vs 1.85), and it was one of five shapes tried.
+4. **The best single description of the gap is still a constant**, +5.6 MeV with 1.85 MeV rms. Surface
+   symmetry describes it worst. Candidates are now exhausted at the macroscopic-term level. A repulsive
+   term of this size would have to come from inside the bond model, for example a three-body or saturation
+   term over-counted in the cells (beans qou-brng, qou-o16c).
+
+Target 5 stays open. Nothing is wired.
