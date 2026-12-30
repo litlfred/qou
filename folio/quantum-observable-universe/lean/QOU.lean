@@ -5842,6 +5842,7 @@ import QOU.Nuclear.NoGluonLeastAction
 import QOU.Nuclear.NormalFormLengthInvariants
 import QOU.Nuclear.NuclearChargeRadiiAndCa48AnomalyBridge
 import QOU.Nuclear.NuclearDripLinesAndRProcessPeaks
+import QOU.Nuclear.NuclearMagneticMomentsSchmidtSachsAndQuadrupoleBridge
 import QOU.Nuclear.NuclearPairingOddEvenStaggeringAndBCSGapBridge
 import QOU.Nuclear.NuclearRotationalBandsAndBCSCrankingBridge
 import QOU.Nuclear.NucleonChargeSumsSectorOnly
