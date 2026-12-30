@@ -293,6 +293,21 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "evidence": "Gap: QOU.Confinement.confinement_operator_selection rests on the context class BorromeanConfinement, and crossing-minimality (borromean_crossing_minimal) is proved by native_decide, which qou-lean-rules forbids; the narrative's Rolfsen-table argument is not formalised.",
         "notes": "Gap: QOU.Confinement.confinement_operator_selection rests on the context class BorromeanConfinement, and crossing-minimality (borromean_crossing_minimal) is proved by native_decide, which qou-lean-rules forbids; the narrative's Rolfsen-table argument is not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "075ae5dee5a7",
+          "ts": "efb94effb2a6"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind proof (prf:confinement-operator-selection, companion proof block for prop:confinement-operator-selection); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ]
   }

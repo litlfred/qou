@@ -1,0 +1,330 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-30T13:32:07.388320+00:00",
+  "commitSha": "293da5bee91d6a7df8a12fe49d1023f1332e8332",
+  "assertions": [
+    {
+      "name": "exact_collapse_of_12560_walks_to_10_canonical_orbits",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 12560 closed non-backtracking walks (L=4..7) collapse to exactly 10 orbits"
+    },
+    {
+      "name": "all_10_orbits_strictly_negative_with_holonomy_half_angle_gt_95_deg",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 10 orbits have tr <= -5/512 < 0 and spinor half-angle >= 95.2051 deg > 90 deg"
+    },
+    {
+      "name": "orbit9_exact_corner_sandwich_reduction_3_over_8",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "tr(O9)=-15/256 == (3/8) * tr([0,2,3,5,4])=(3/8)*(-5/32)"
+    },
+    {
+      "name": "l8_double_winding_flips_holonomy_cos_to_plus_one",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "L=8 double-wound rhombus tr=225/2048 (cos=+1) & figure-8 W8 tr=75/256 (cos=+1)"
+    },
+    {
+      "name": "ten_orbit_sums_match_exact_length_sums_L4_to_L7",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "L=4:-75/2, L=5:-285/8, L=6:-2175/4, L=7:-26775/32"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 57,
+  "computation": "alpha-em-qou-d0g8-ten-orbit-reason-probe",
+  "scriptFile": "alpha_em_qou_d0g8_ten_orbit_reason_probe.py",
+  "scriptHash": "9da24d2490c9",
+  "scriptCommitSha": "293da5bee91d6a7df8a12fe49d1023f1332e8332",
+  "precisionMetadata": {
+    "compute_dps": 85,
+    "output_dps": 52,
+    "guard_digits": 33,
+    "truncation_bound": "1e-52"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/alpha/alpha_em_qou_d0g8_ten_orbit_reason_probe.py"
+    ],
+    "reproduce": "python3 -u computations/alpha/alpha_em_qou_d0g8_ten_orbit_reason_probe.py"
+  },
+  "description": "qou-d0g8 Conceptual 10-Orbit Reason Proof of A4* L<=7 Spin-1/2 Loop Positivity, Spinor Holonomy Half-Angles (>95 deg), and L=8 Double-Winding Berry-Phase Flip",
+  "auditOnly": "docs/audits/2026-12-30-alpha-qou-d0g8-ten-orbit-reason-proof.md",
+  "data": {
+    "q0Comparison": {
+      "W_pos_le7_from_10_orbits": {
+        "q0Anchor": "comparison",
+        "q0Values": {
+          "muon": "0.02110285178969539522800161961073987067571854388064827",
+          "proton": "0.02110285214411861584675759710050175857679578784176472"
+        },
+        "q0AnchorReason": "Cumulative L<=7 positive fermion loop weight reconstructed from the 10 canonical orbits"
+      }
+    },
+    "tenCanonicalOrbits": [
+      {
+        "word": [
+          0,
+          1,
+          5,
+          6
+        ],
+        "reducedLength": 4,
+        "exactTrace": "-15/32",
+        "exactEvNormSq": "225/4096",
+        "cosHalfAngle": "-1.00000000000000000",
+        "halfAngleDeg": "180.000000000",
+        "countsByL": {
+          "4": 80,
+          "5": 0,
+          "6": 240,
+          "7": 0
+        }
+      },
+      {
+        "word": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "reducedLength": 5,
+        "exactTrace": "-19/128",
+        "exactEvNormSq": "243/32768",
+        "cosHalfAngle": "-0.861857502090377479",
+        "halfAngleDeg": "149.525787239",
+        "countsByL": {
+          "4": 0,
+          "5": 240,
+          "6": 0,
+          "7": 0
+        }
+      },
+      {
+        "word": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "reducedLength": 6,
+        "exactTrace": "-55/512",
+        "exactEvNormSq": "2025/262144",
+        "cosHalfAngle": "-0.611111111111111111",
+        "halfAngleDeg": "127.669886964",
+        "countsByL": {
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 3360
+        }
+      },
+      {
+        "word": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7
+        ],
+        "reducedLength": 6,
+        "exactTrace": "-5/32",
+        "exactEvNormSq": "2025/262144",
+        "cosHalfAngle": "-0.888888888888888889",
+        "halfAngleDeg": "152.733955549",
+        "countsByL": {
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 1680
+        }
+      },
+      {
+        "word": [
+          0,
+          1,
+          2,
+          5,
+          6,
+          7
+        ],
+        "reducedLength": 6,
+        "exactTrace": "-45/256",
+        "exactEvNormSq": "2025/262144",
+        "cosHalfAngle": "-1.00000000000000000",
+        "halfAngleDeg": "180.000000000",
+        "countsByL": {
+          "4": 0,
+          "5": 0,
+          "6": 360,
+          "7": 0
+        }
+      },
+      {
+        "word": [
+          0,
+          1,
+          2,
+          5,
+          7,
+          6
+        ],
+        "reducedLength": 6,
+        "exactTrace": "-35/256",
+        "exactEvNormSq": "2025/262144",
+        "cosHalfAngle": "-0.777777777777777778",
+        "halfAngleDeg": "141.057558731",
+        "countsByL": {
+          "4": 0,
+          "5": 0,
+          "6": 720,
+          "7": 0
+        }
+      },
+      {
+        "word": [
+          0,
+          1,
+          5,
+          2,
+          6,
+          7
+        ],
+        "reducedLength": 6,
+        "exactTrace": "-75/256",
+        "exactEvNormSq": "5625/262144",
+        "cosHalfAngle": "-1.00000000000000000",
+        "halfAngleDeg": "180.000000000",
+        "countsByL": {
+          "4": 0,
+          "5": 0,
+          "6": 720,
+          "7": 0
+        }
+      },
+      {
+        "word": [
+          0,
+          6,
+          2,
+          5,
+          1,
+          7
+        ],
+        "reducedLength": 6,
+        "exactTrace": "-125/256",
+        "exactEvNormSq": "15625/262144",
+        "cosHalfAngle": "-1.00000000000000000",
+        "halfAngleDeg": "180.000000000",
+        "countsByL": {
+          "4": 0,
+          "5": 0,
+          "6": 120,
+          "7": 0
+        }
+      },
+      {
+        "word": [
+          0,
+          1,
+          0,
+          2,
+          3,
+          5,
+          4
+        ],
+        "reducedLength": 7,
+        "exactTrace": "-15/256",
+        "exactEvNormSq": "6075/2097152",
+        "cosHalfAngle": "-0.544331053951817355",
+        "halfAngleDeg": "122.978962047",
+        "countsByL": {
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 3360
+        }
+      },
+      {
+        "word": [
+          0,
+          1,
+          2,
+          0,
+          3,
+          5,
+          4
+        ],
+        "reducedLength": 7,
+        "exactTrace": "-5/512",
+        "exactEvNormSq": "6075/2097152",
+        "cosHalfAngle": "-0.0907218423253028925",
+        "halfAngleDeg": "95.2051354997",
+        "countsByL": {
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 1680
+        }
+      }
+    ],
+    "l8DoubleWindingSignFlips": {
+      "doubleWoundRhombus": {
+        "word": [
+          0,
+          1,
+          5,
+          6,
+          0,
+          1,
+          5,
+          6
+        ],
+        "exactTrace": "225/2048",
+        "cosHalfAngle": "1.000000000000000000000000000000000000000000000000000"
+      },
+      "maximalFigureEightW8": {
+        "word": [
+          0,
+          0,
+          9,
+          5,
+          4,
+          4,
+          5,
+          9
+        ],
+        "exactTrace": "75/256",
+        "cosHalfAngle": "1.000000000000000000000000000000000000000000000000000"
+      }
+    }
+  }
+}

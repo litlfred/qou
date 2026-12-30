@@ -75,6 +75,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "\"Proposition (Conjecture …)\"; no proof. Ref resolves to the sibling class `QOU.ShellNeutrality.SaturatedShellConjecture`, whose fields `neutrality_left/right` are the claim, over a free monoid `Endo` with free `fullTwist`, `phi` (nothing ties `phi` to Φ_n or `fullTwist` to Δ_n²). The sibling docstring's \"equivalently, Φ_n is supported on self-conjugate partitions (content-sum zero)\" is false: λ = (6,3,2,2,2) ⊢ 15 has content sum 0 and is not self-conjugate (also (5,5,2,1,1,1) ⊢ 15, (7,2,2,2,2,1) ⊢ 16). The same false implication is a class field in the library `QOU.BraidKnot.ShellNeutrality.KappaZeroImpliesSelfConjugate` (lean/QOU/BraidKnot/ShellNeutrality.lean:298), gated only by the empty `class Saturated : Prop` (any instance `⟨⟩` exists), and `YoungDiagram` is any content multiset, so the file's own counterexample {1,2,−3} already refutes it; that class is uninhabitable, and the library `SaturatedShellConjecture` extends it"
+      },
+      {
+        "field_hash": {
+          "md": "5ae7d6ed47a8",
+          "ts": "8f0e24c99d54",
+          "lean": "4359e7548e81",
+          "lean_statement": "23cb73d76116"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind conjecture (conj:categorical-neutrality-saturated-shells); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-statement-integrity": [

@@ -1,0 +1,148 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-30T13:38:52.888961+00:00",
+  "commitSha": "4af7b57a6197a09c79d249a46a517d158560aa6b",
+  "assertions": [
+    {
+      "name": "generic_adstar_d2_to_d6_rhombus_negative_and_min_double_winding",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "For all d in 2..6: rhombus eig = -(d^2-1)/(4 d^2) < 0; min double-winding = 8 for d >= 3 (6 at d=2)"
+    },
+    {
+      "name": "exact_85dps_a4star_4to4_torus_link_and_rhombus_variances",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "L=4 A4* torus (85 dps): G_link=0.139872233072917, G_rhombus=0.581767703726806, kappa_rh=0.290883851863"
+    },
+    {
+      "name": "faa_di_bruno_resolvent_bound_positive_and_beats_1e12_by_40000x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Certified window t_*=4.679414357e-8 (46794.144x sharper than 1e-12; t_phys/t_*=1959673.4 remaining to t_phys=0.091701237)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 44,
+  "computation": "alpha-em-qou-afb4-small-t-window-and-adstar-generic-probe",
+  "scriptFile": "alpha_em_qou_afb4_small_t_window_and_adstar_generic_probe.py",
+  "scriptHash": "b33505b9005b",
+  "scriptCommitSha": "4af7b57a6197a09c79d249a46a517d158560aa6b",
+  "precisionMetadata": {
+    "compute_dps": 85,
+    "output_dps": 52,
+    "guard_digits": 33,
+    "truncation_bound": "1e-52"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/alpha/alpha_em_qou_afb4_small_t_window_and_adstar_generic_probe.py"
+    ],
+    "reproduce": "python3 -u computations/alpha/alpha_em_qou_afb4_small_t_window_and_adstar_generic_probe.py"
+  },
+  "description": "Generic A_d* Pullback (d=2..6) and Certified Small-t Analytic Window (0 < t < t_*) from Faa di Bruno Uniform Resolvent Bound at Physical q_0",
+  "auditOnly": "docs/audits/2026-12-30-alpha-qou-afb4-small-t-window-and-adstar-generic.md",
+  "data": {
+    "q0Comparison": {
+      "certified_t_star_4to4": {
+        "q0Anchor": "comparison",
+        "q0Values": {
+          "muon": "0.00000004679417257968144009675457663040100992195027709503763",
+          "proton": "0.00000004679414356855947770679410658848015613477760340867767"
+        },
+        "q0AnchorReason": "Certified small-t analytic window t_* = c_1 / C_2 at proton vs muon pin"
+      },
+      "faa_C2_resolvent_bound": {
+        "q0Anchor": "comparison",
+        "q0Values": {
+          "muon": "53855.56547883746091374320727189430564583451791510778",
+          "proton": "53855.59886785282286600537041931841052768114295128980"
+        },
+        "q0AnchorReason": "Faa di Bruno uniform resolvent second-derivative bound C_2 at proton vs muon pin"
+      }
+    },
+    "genericAdStarTable": [
+      {
+        "dimension": 2,
+        "axes": 3,
+        "dotProduct": "-1/2",
+        "hopNormBound": 3,
+        "planarRhombusEigenvalue": "-3/16",
+        "bipartite": false,
+        "shortestOddCycle": 3,
+        "minDoubleWindingLength": 6
+      },
+      {
+        "dimension": 3,
+        "axes": 4,
+        "dotProduct": "-1/3",
+        "hopNormBound": 4,
+        "planarRhombusEigenvalue": "-2/9",
+        "bipartite": true,
+        "shortestOddCycle": null,
+        "minDoubleWindingLength": 8
+      },
+      {
+        "dimension": 4,
+        "axes": 5,
+        "dotProduct": "-1/4",
+        "hopNormBound": 5,
+        "planarRhombusEigenvalue": "-15/64",
+        "bipartite": false,
+        "shortestOddCycle": 5,
+        "minDoubleWindingLength": 8
+      },
+      {
+        "dimension": 5,
+        "axes": 6,
+        "dotProduct": "-1/5",
+        "hopNormBound": 6,
+        "planarRhombusEigenvalue": "-6/25",
+        "bipartite": true,
+        "shortestOddCycle": null,
+        "minDoubleWindingLength": 8
+      },
+      {
+        "dimension": 6,
+        "axes": 7,
+        "dotProduct": "-1/6",
+        "hopNormBound": 7,
+        "planarRhombusEigenvalue": "-35/144",
+        "bipartite": false,
+        "shortestOddCycle": 7,
+        "minDoubleWindingLength": 8
+      }
+    ],
+    "smallTWindowBenchmarks": {
+      "G_link_L4_85dps": "0.1398722330729166666666666666666666666666666666666667",
+      "G_rhombus_L4_85dps": "0.5817677037268055697712048927905475957292350324097719",
+      "kappa_rhombus_L4_85dps": "0.2908838518634027848856024463952737978646175162048860",
+      "t_phys_4pi_alpha_CODATA22": "0.09170123682703297573264479816314457824992458548985929",
+      "c1_raw_from_21626": "0.002520126625393054260038538110430809457204567755252288",
+      "R_resolvent_proton": "6.058696201277861322214628717050142283456742675112824",
+      "P2_R_proton": "42.76649586065664839790505146066740596419790509871547",
+      "P4_R_proton": "11016.60550505803009788627636576012987077101794159458",
+      "P6_R_proton": "9441164.772788886070989355031377971213101446963943537",
+      "C2_certified_L4_proton": "53855.59886785282286600537041931841052768114295128980",
+      "t_star_certified_L4_proton": "0.00000004679414356855947770679410658848015613477760340867767",
+      "improvement_over_1e12": "46794.14356855947770679410658848015613477760340867767",
+      "ratio_t_phys_over_t_star": "1959673.365806530753085239838971251554141816144568795"
+    }
+  }
+}

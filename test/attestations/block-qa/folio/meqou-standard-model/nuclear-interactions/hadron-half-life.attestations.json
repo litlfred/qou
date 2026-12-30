@@ -256,6 +256,23 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "severity": "major",
         "evidence": "lean.ref QOU.Archimedean.hadron_half_life is a def (ln 2 / betaRate) over BetaRateData, with |W|^2 as positive data; it matches the model formula but none of the proof's computed content is formal: the closed form of t_1, the connected part t_2, t_2 = 0 for one charge type, and the strand-type table. The Lean docstrings still describe the one-term vertex factor. Formalising needs the Jimbo representation of H_3(q) on weight spaces of V^{x3}; not done here (gap)."
+      },
+      {
+        "field_hash": {
+          "md": "738d726d8bac",
+          "ts": "50a13631f3ef",
+          "lean": "e9174fe6d424",
+          "lean_statement": "1ec9ef0ffd6c"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind definition (def:hadron-half-life, renamed from prop:hadron-half-life); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-rater-strategy-clarity": [
