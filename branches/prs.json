@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T12:09:10Z",
- "generatedBy": "preview-index.yml run 52746714414",
+ "generatedAt": "2026-12-30T12:23:08Z",
+ "generatedBy": "preview-index.yml run 52748942915",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,57 @@
   }
  },
  "prs": [
+  {
+   "number": 21740,
+   "title": "chore(qa): retire 137 orphaned block-qa attestation stores to fsh-guts and relocate sdp-weak-duality-proof (qou-vstf)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5a0064d2ae6342d1141c0864494a9a39ec6804da",
+   "branch": "claude/vstf-retire-orphan-attestations-2026-12-30",
+   "updatedAt": "2026-12-30T12:20:05Z",
+   "createdAt": "2026-12-30T12:20:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
+   }
+  },
+  {
+   "number": 21738,
+   "title": "qa(attestations): Batch 4 legacy .qa.json migration & cold 4-key review across 15 proved blocks (qou-5vkl)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5ff992851141143484b3e714800ab63c1d2e7658",
+   "branch": "claude/stabilize-qa-store-migrations-batch4-2026-12-30",
+   "updatedAt": "2026-12-30T12:14:26Z",
+   "createdAt": "2026-12-30T12:14:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_07f1ab4f40d2427a81101017b4d5f3de"
+   }
+  },
+  {
+   "number": 21736,
+   "title": "bib(references): populate Crossref/publisher CSL-JSON metadata on 22 entries (qou-au9r, qou-aucc, qou-audc)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "f379be603f6b8ebdea75f65edb7e3249d03c6b11",
+   "branch": "claude/bibliography-csl-hygiene-batch3-2026-12-30",
+   "updatedAt": "2026-12-30T12:12:41Z",
+   "createdAt": "2026-12-30T12:12:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
   {
    "number": 21656,
    "title": "One spin 1/2 strand at vanishing field: no uniform constant at zero mass, one-loop floor at a gap",
