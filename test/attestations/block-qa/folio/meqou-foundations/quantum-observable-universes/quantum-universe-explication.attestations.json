@@ -499,6 +499,21 @@
         "severity": "minor",
         "evidence": "'Every subsequent physical feature - commutators, Reeb derivations, and action traces - is governed strictly by this single categorical parameter.'",
         "notes": "FLAGGED, not fixed. Refuted by the three-calibration discipline in AGENTS.md: CAL-1 (m_e) fixes the MeV unit and CAL-3's proxy m_pi is recorded as SDP-validated independent of (m_e, q_0). q alone therefore does not govern every subsequent feature. proposed: '... by this single categorical parameter together with the three calibration inputs'."
+      },
+      {
+        "field_hash": {
+          "md": "6af854019552",
+          "ts": "2ceadbe39d18"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of quantum-universe-explication.md: rewritten into a four-group section roadmap; 'Every subsequent physical feature ... is governed strictly by this single categorical parameter.' removed.",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ],
     "trap-nonspeakable": [
