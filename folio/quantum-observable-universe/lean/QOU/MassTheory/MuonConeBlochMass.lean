@@ -122,6 +122,10 @@ theorem coneBlochMass_model :
 
 end Mass
 
+section Bundled
+
+universe u
+
 /-- **Bundled statement of `prop:muon-cone-bloch-mass`.** Over any commutative ring `R`, with
 `coneSeries R = (∑ pⁿ)² ∈ R⟦p⟧`:
 1. (*Counting.*) For every `n : ℕ`, the coefficient of `pⁿ` in `coneSeries R` is `n + 1`, equal to
@@ -135,7 +139,7 @@ end Mass
 4. (*Existence of such a ring.*) `K = ℤ⟦p⟧[p⁻¹]` (`Localization.Away (X : ℤ⟦X⟧)`) is a nontrivial
    ring into which `ℤ⟦p⟧` embeds injectively, with `q = p⁻¹` satisfying
    `algebraMap ℤ⟦X⟧ K X = Ring.inverse q`. -/
-theorem muon_cone_bloch_mass.{u} (R : Type u) [CommRing R] :
+theorem muon_cone_bloch_mass (R : Type u) [CommRing R] :
     (∀ n : ℕ, coeff n (coneSeries R) = n + 1 ∧ (Finset.antidiagonal n).card = n + 1) ∧
     (1 - X) ^ 2 * coneSeries R = 1 ∧
     (∀ {K E F : Type u} [CommRing K] [CommRing E] [Algebra K E]
@@ -157,5 +161,7 @@ theorem muon_cone_bloch_mass.{u} (R : Type u) [CommRing R] :
   refine ⟨q, ?_, hq, hnt⟩
   exact IsLocalization.injective (Localization.Away (X : ℤ⟦X⟧))
     (powers_le_nonZeroDivisors_of_noZeroDivisors X_ne_zero)
+
+end Bundled
 
 end QOU.MassTheory.MuonRelation

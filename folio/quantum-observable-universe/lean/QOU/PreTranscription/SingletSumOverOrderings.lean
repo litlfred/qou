@@ -28,6 +28,9 @@ def six {X : Type*} (x0 x1 x2 x3 x4 x5 : X) : Fin 6 → X
 /-- The six positive lifts. -/
 def words (a b : A) : Fin 6 → A := six 1 a b (a * b) (b * a) (a * b * a)
 
+/-- The number of crossings of each of the six positive lifts (`0, 1, 1, 2, 2, 3`). -/
+def wordLen : Fin 6 → ℕ := six 0 1 1 2 2 3
+
 /-- The parity of the number of crossings. -/
 def sgn : Fin 6 → R := six 1 (-1) (-1) 1 1 (-1)
 
@@ -345,7 +348,9 @@ theorem uniform (H : IsHecke q p a b C) (hqp : q ≠ p) {s t : Bool} {x y : R}
 
 /-- Both facts together. The first excludes the odd powers `u = q ^ n` and `u = p ^ n` for every
 unit `q`, the second (under `q ≠ p`) leaves `u = 1` and `u = q ^ 6`. The last clause writes the
-value `c` of the singlet through the weight `-p` of one positive crossing. -/
+singlet `S = alt (-p) a b` over the six word lengths `0, 1, 1, 2, 2, 3` and equates its scalar
+`c = (1 + p ^ 2) * (1 + p ^ 2 + p ^ 4)` (satisfying `q ^ 3 * c = [3]_q!`) to
+`1 + 2 * x ^ 2 + 2 * x ^ 4 + x ^ 6 = ∑ i, x ^ (2 * wordLen i)` at `x = -p`. -/
 theorem sum_over_orderings (H : IsHecke q p a b C) :
     (∀ θ : R →+* R, θ q = -q → ∀ w : Fin 6 → A, (∀ i, w i ∈ braids q p a b) → w 0 = 1 →
       (∀ c d : Fin 6 → R, ∑ i, c i • w i = ∑ i, d i • w i → c = d) →
@@ -362,8 +367,11 @@ theorem sum_over_orderings (H : IsHecke q p a b C) :
         (s = true → x = -p ∧ y = -p ∧ stateSum x y (cr q p s a) (cr q p t b) = alt (-p) a b) ∧
         (s = false → x = -q ∧ y = -q ∧
           stateSum x y (cr q p s a) (cr q p t b) = q ^ 6 • alt (-p) a b)) ∧
-    alt (-p) a b * alt (-p) a b
-      = (1 + 2 * (-p) ^ 2 + 2 * (-p) ^ 4 + (-p) ^ 6) • alt (-p) a b := by
+    (alt (-p) a b = ∑ i : Fin 6, (-p) ^ wordLen i • words a b i ∧
+      alt (-p) a b * alt (-p) a b = ((1 + p ^ 2) * (1 + p ^ 2 + p ^ 4)) • alt (-p) a b ∧
+      q ^ 3 * ((1 + p ^ 2) * (1 + p ^ 2 + p ^ 4)) = (q + p) * (q ^ 2 + 1 + p ^ 2) ∧
+      (1 + p ^ 2) * (1 + p ^ 2 + p ^ 4) = 1 + 2 * (-p) ^ 2 + 2 * (-p) ^ 4 + (-p) ^ 6 ∧
+      1 + 2 * (-p) ^ 2 + 2 * (-p) ^ 4 + (-p) ^ 6 = ∑ i : Fin 6, (-p) ^ (2 * wordLen i)) := by
   refine ⟨fun θ hq w hw w0 hi c u c0 h => ?_,
     fun hqp s t x y hbr h1 h2 => uniform H hqp hbr h1 h2, ?_⟩
   · have e := scale_even H hq hw w0 hi c0 h
@@ -371,8 +379,11 @@ theorem sum_over_orderings (H : IsHecke q p a b C) :
     rcases hu with rfl | rfl
     · exact (odd_power H.unit hq hn).1 e
     · exact (odd_power H.unit hq hn).2 e
-  · rw [alt_sq H.unit H.ha H.hb H.hab]
-    congr 1
-    ring
+  · refine ⟨?_, alt_sq H.unit H.ha H.hb H.hab, ?_, by ring, ?_⟩
+    · simp only [alt, words, wordLen, six, Fin.sum_univ_six]
+      module
+    · linear_combination (p^5*q^2 + p^4*q + 2*p^3*q^2 + p^3 + 2*p^2*q + 2*p*q^2 + p + q) * H.unit
+    · simp only [Fin.sum_univ_six, wordLen, six]
+      ring
 
 end QOU.PreTranscription.SingletSumOverOrderings
