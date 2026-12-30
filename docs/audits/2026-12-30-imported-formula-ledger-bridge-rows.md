@@ -154,3 +154,12 @@ give; their sources are to be cited per entry in the next pass.
 | 996 | Conditional | Heavy-meson HQET leptonic $R_{\tau/\mu}(D_s^+)$ & zero-quadrature $R(D), R(D^*)$ | `QOU.StandardModel.HeavyMesonLeptonicHQETBridge` | module not found under `folio/` | `computations/standard_model/heavy_meson_leptonic_hqet_bridge_probe.py` | 20: `flag2024_f_B_MeV`, `flag2024_f_B_unc_MeV`, `flag2024_f_Bs_MeV`, `flag2024_f_Bs_unc_MeV`, `flag2024_f_D_MeV` … | no |
 | 997 | Conditional | MuCap hydrogen capture $\Lambda_S(\mu^- p \to n \nu_\mu)$ & RDK-II radiative neutron decay | `QOU.StandardModel.MuCapAndRadiativeNeutronDecayBridge` | 13 theorems, e.g. `mucap_kinematics_spacelike_Q2_pos`, `mucap_static_limit_singlet_triplet`, `mucap_static_hyperfine_statistical_sum_rule`; hypothesis classes: none | `computations/standard_model/mucap_and_radiative_neutron_decay_bridge_probe.py` | 5: `CMS_2007_Delta_RC_outer_plus_VP`, `CMS_2007_PRL99_032003_Lambda_S_s_inv`, `CODATA_m_mu_MeV`, `NIST_RDK2_2016_PRL117_172501_APD_0p4_14p1keV`, `NIST_RDK2_2016_PRL117_172501_BGO_14p1_782keV` | no |
 | 998 | Conditional | Neutron $\beta$-decay correlations ($a_0, A_0, B_0, C_0$), Mostovoi identity, & Fierz $b$ | `QOU.StandardModel.NeutronBetaCorrelationsAndFierzBridge` | 17 theorems, e.g. `mostovoi_linear_sum_rule`, `mostovoi_linear_sum_rule_cleared`, `mostovoi_quadratic_identity`; hypothesis classes: none | `computations/standard_model/neutron_beta_correlations_and_fierz_bridge_probe.py` | 5: `PDG_2024_B0`, `exp_linear_sum_1_plus_A0_minus_B0_minus_a0`, `exp_linear_sum_pull_sigma`, `exp_linear_sum_unc`, `exp_quadratic_a0B0_minus_A0sq_minus_A0` | no |
+
+## 8. Owner answer, 2026-12-30
+
+Asked which status word the 80 Conditional rows of this ledger should carry, the owner tapped, verbatim:
+*"1 External formula (Recommended)"*. Applied in the same pull request: the 80 rows read External formula,
+the term is defined in `rem:glossary-estimate-status`, and the page's status table has a line for it. The
+"Status" column of section 7 shows the label before this change. No number on the page changed. The
+4 Selected rows are unchanged. Ten of the 80 modules carry a hypothesis class; those rows may hold a real
+model hypothesis and are to be looked at first when the remaining rows are read.
