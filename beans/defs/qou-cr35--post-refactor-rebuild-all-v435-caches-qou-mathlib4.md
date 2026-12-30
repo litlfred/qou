@@ -1,4 +1,6 @@
 ---
+# qou-cr35
+$schema: bean/1.0.0
 title: "Post-refactor full v4.35.0 cache rebuild across litlfred/qou, litlfred/mathlib4 (MathlibContrib), and satellite Lean packages"
 status: todo
 type: task
@@ -8,7 +10,7 @@ blocked_by:
   - qou-mvsp
   - qou-tcvs
 created_at: 2026-12-29T23:18:09Z
-updated_at: 2026-12-29T23:18:09Z
+updated_at: 2026-12-30T00:46:00Z
 ---
 
 ## Owner Directive (2026-12-29)
