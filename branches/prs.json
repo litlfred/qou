@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T14:20:47Z",
- "generatedBy": "preview-index.yml run 52768525064",
+ "generatedAt": "2026-12-30T14:32:49Z",
+ "generatedBy": "preview-index.yml run 52770639660",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,176 @@
  },
  "prs": [
   {
+   "number": 21815,
+   "title": "StandardModel: Bag-Free Nucleon EM/Axial Radii, Weinberg 2:3:4 Hierarchy & SU(6)xSU(3) Octet Charge-Radius Sum Rules",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "19e1cb71122965482936d6e597506bf047c40624",
+   "branch": "antigravity/w7-nucleon-em-axial-radii-bridge",
+   "updatedAt": "2026-12-30T14:29:43Z",
+   "createdAt": "2026-12-30T14:25:52Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21814,
+   "title": "beta(qou-d0g1,d0g2,d0g3): photon-twisted Koszul complex on H3(q) & V\u2295W*, discrete \u03b3W box \u0394_R^V, n\u2013p EM self-energy, & spin-j bar-parity K3 selection",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "457b9258a48b7e88864b99d805f2a69346f706e8",
+   "branch": "antigravity/qou-d0g2-discrete-gammaw-box-and-d0g1-spin-j-2026-12-30",
+   "updatedAt": "2026-12-30T14:29:40Z",
+   "createdAt": "2026-12-30T14:24:28Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21810,
+   "title": "core(nonabelian-af,wdark): SU(r)-twisted Koszul Casimir algebra, universal AF sign theorem, & W_dark ADM audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e9b50e9dff754529865094103728dee644ead68c",
+   "branch": "antigravity/w11-nonabelian-koszul-af-wdm-2026-12-30",
+   "updatedAt": "2026-12-30T14:27:05Z",
+   "createdAt": "2026-12-30T14:20:46Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21813,
+   "title": "sm(charge): electron g_e-2 sub-ppt Form-C lock (-0.39\u03c3 / -44 ppt Fan 2023), #21804 Koszul m_\u03c1 HVP cross-pollination & g_{\u03c1\u03b3} flux audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3450af582c094c4e9e232bad26928c5da2503700",
+   "branch": "antigravity/electron-ge2-and-koszul-mrho-hvp-2026-12-30",
+   "updatedAt": "2026-12-30T14:27:03Z",
+   "createdAt": "2026-12-30T14:23:04Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21816,
+   "title": "nuclear: native QOU on-site exclusion spin-orbit & 7/7 magic bridge (N43/N44/N48, 0 external fields)",
+   "stage": "ready",
+   "labels": [],
+   "head": "77d552fb099581ebc9382ec8e99742af5865db05",
+   "branch": "antigravity/n43-n48-nuclear-spin-orbit-2026-12-30",
+   "updatedAt": "2026-12-30T14:26:29Z",
+   "createdAt": "2026-12-30T14:26:29Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21812,
+   "title": "Lean: fusion step is a tridiagonal eigen-equation (qInt bridge)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ba1f7468adfcc265065e4d00dbe5d449ece8cc29",
+   "branch": "claude/fusion-step-eigencolumn-bridge",
+   "updatedAt": "2026-12-30T14:22:38Z",
+   "createdAt": "2026-12-30T14:21:45Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
+  },
+  {
+   "number": 21803,
+   "title": "foundations(N20,N18): pure [CommRing R] Quantum Torus slot-level polynomial independence & scalar-exchange unification",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "65444d116aa178c5a2006e520fff788263998816",
+   "branch": "antigravity/n20-n18-quantum-torus-level-degree-2026-12-30",
+   "updatedAt": "2026-12-30T14:21:43Z",
+   "createdAt": "2026-12-30T14:06:03Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21794,
+   "title": "lean,comp(mass): coupled Koszul mapping-cone bridge for qou-d0g5 & Tier-1/Tier-2 EW boson mass audit (M_W, M_Z, m_H)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "63ddcfa1a7576ac19f73da9632436ac5844dc7ca",
+   "branch": "antigravity/koszul-41-cusp-and-ew-boson-masses-2026-12-30",
+   "updatedAt": "2026-12-30T14:21:42Z",
+   "createdAt": "2026-12-30T13:56:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21790,
+   "title": "alpha(qou-afb4,qou-d0g8): 4D Schatten-moment tightening (1.83e6x gain) & Chebyshev/Kummer L=24 conceptual reason",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "dd247409cfc84396302b54444009cbf790b7ae72",
+   "branch": "antigravity/alpha-schatten-moments-and-chebyshev-l24-reason-2026-12-30",
+   "updatedAt": "2026-12-30T14:21:41Z",
+   "createdAt": "2026-12-30T13:52:57Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21774,
+   "title": "foundations(qou-0fgy,N73): adelic cyclotomic \u03a6\u2084/\u03a6\u2088 least-action refutation & N73 Higgs Reeb sign dichotomy",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "d720b541b9ac5dd59b462b230b5a4c0b8c21cc20",
+   "branch": "antigravity/adelic-least-action-and-n73-reeb-sign-2026-12-30",
+   "updatedAt": "2026-12-30T14:21:40Z",
+   "createdAt": "2026-12-30T13:29:59Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21768,
+   "title": "lean,comp(mass): Dedekind S-duality collapse of muon screening, Koszul vs Jackson readout dichotomy, and tau/Koide seam bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "f0b27b7b9008604d06d9125fcd922134603ce12c",
+   "branch": "antigravity/muon-screening-and-tau-seam-2026-12-30",
+   "updatedAt": "2026-12-30T14:21:39Z",
+   "createdAt": "2026-12-30T13:21:16Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21811,
+   "title": "Lean split batch 7: 1,000 modules now live in MathlibContrib",
+   "stage": "draft",
+   "labels": [],
+   "head": "b9cced62cb384a7ef9168d0939ae6790e0dcfdaf",
+   "branch": "claude/mathlib-contrib-batch7-2026-12-30",
+   "updatedAt": "2026-12-30T14:20:47Z",
+   "createdAt": "2026-12-30T14:20:47Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_d366d3f8742e4f4da683407b1186f947"
+   }
+  },
+  {
    "number": 21809,
    "title": "lean,comp(sm): Exact Jacobi/q-theta unitary flavor mixing, Jarlskog a_nu-invariance, Dedekind eta/j locks & zero-fit Bring-curve modular/genus-4 Riemann theta bridge",
    "stage": "merge",
@@ -197,20 +367,6 @@
    "thread": {}
   },
   {
-   "number": 21803,
-   "title": "foundations(N20,N18): pure [CommRing R] Quantum Torus slot-level polynomial independence & scalar-exchange unification",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "65444d116aa178c5a2006e520fff788263998816",
-   "branch": "antigravity/n20-n18-quantum-torus-level-degree-2026-12-30",
-   "updatedAt": "2026-12-30T14:09:28Z",
-   "createdAt": "2026-12-30T14:06:03Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21800,
    "title": "alpha(qou-afb4): disjoint-link cyclic Schatten crossing of t_phys (6.16x) & unconditional Gaussian tail (173,882x gain)",
    "stage": "merge",
@@ -237,23 +393,6 @@
    "createdAt": "2026-12-30T14:06:00Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21799,
-   "title": "qa(attestations): qou-vstf Batch 4C drain 40 demoted proof-narrative-lean-equiv fail blocks",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2e80d485b18252d1ad2c6c72eafc8a6b3f2fbb05",
-   "branch": "claude/vstf-batch4c-demoted-proof-qa-drain-2026-12-30",
-   "updatedAt": "2026-12-30T14:03:28Z",
-   "createdAt": "2026-12-30T14:03:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
-   }
   },
   {
    "number": 21798,
@@ -312,20 +451,6 @@
    "thread": {}
   },
   {
-   "number": 21794,
-   "title": "lean,comp(mass): coupled Koszul mapping-cone bridge for qou-d0g5 & Tier-1/Tier-2 EW boson mass audit (M_W, M_Z, m_H)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "63ddcfa1a7576ac19f73da9632436ac5844dc7ca",
-   "branch": "antigravity/koszul-41-cusp-and-ew-boson-masses-2026-12-30",
-   "updatedAt": "2026-12-30T13:58:59Z",
-   "createdAt": "2026-12-30T13:56:17Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21793,
    "title": "sm(charge): generic SU(r_V)\u00d7SU(r_W) discrete q0-ladder VP (qou-d0g7 audit) & downstream EWPO closure (M_W, M_Z, hat_rho, Delta_r, Gamma_Z)",
    "stage": "merge",
@@ -350,20 +475,6 @@
    "branch": "antigravity/w7-vw-koszul-cusp-neutrality-and-hadrons",
    "updatedAt": "2026-12-30T13:55:58Z",
    "createdAt": "2026-12-30T13:53:05Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21790,
-   "title": "alpha(qou-afb4,qou-d0g8): 4D Schatten-moment tightening (1.83e6x gain) & Chebyshev/Kummer L=24 conceptual reason",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "dd247409cfc84396302b54444009cbf790b7ae72",
-   "branch": "antigravity/alpha-schatten-moments-and-chebyshev-l24-reason-2026-12-30",
-   "updatedAt": "2026-12-30T13:55:46Z",
-   "createdAt": "2026-12-30T13:52:57Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -495,20 +606,6 @@
    "thread": {}
   },
   {
-   "number": 21774,
-   "title": "foundations(qou-0fgy,N73): adelic cyclotomic \u03a6\u2084/\u03a6\u2088 least-action refutation & N73 Higgs Reeb sign dichotomy",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d720b541b9ac5dd59b462b230b5a4c0b8c21cc20",
-   "branch": "antigravity/adelic-least-action-and-n73-reeb-sign-2026-12-30",
-   "updatedAt": "2026-12-30T13:35:04Z",
-   "createdAt": "2026-12-30T13:29:59Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21766,
    "title": "alpha(qou-afb4): all-orders A4* operator-norm convergence (||T(A)||<=5<delta_f), walk-norm no-go & heavy-strand closure",
    "stage": "merge",
@@ -566,20 +663,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoSvKFzH2GwGT1vKdZ"
    }
-  },
-  {
-   "number": 21768,
-   "title": "lean,comp(mass): Dedekind S-duality collapse of muon screening, Koszul vs Jackson readout dichotomy, and tau/Koide seam bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f0b27b7b9008604d06d9125fcd922134603ce12c",
-   "branch": "antigravity/muon-screening-and-tau-seam-2026-12-30",
-   "updatedAt": "2026-12-30T13:24:10Z",
-   "createdAt": "2026-12-30T13:21:16Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21501,
