@@ -341,11 +341,11 @@ instance : Algebra R (QuantumTorus R u) where
           simp [Finsupp.smul_single]
     · simp
 
-/-- Coordinate extraction as an `R`-linear map `QuantumTorus R u →ₗ[R] R`. -/
-def coeffLinear (u : Rˣ) (a b : ℤ) : QuantumTorus R u →ₗ[R] R where
+/-- Coordinate extraction as an additive homomorphism `QuantumTorus R u →+ R`. -/
+def coeffAddHom (u : Rˣ) (a b : ℤ) : QuantumTorus R u →+ R where
   toFun f := f.coeff a b
+  map_zero' := coeff_zero a b
   map_add' f g := coeff_add f g a b
-  map_smul' r f := coeff_smul r f a b
 
 /-! ### Generators and Fundamental Quantum-Torus Relations -/
 
@@ -547,19 +547,19 @@ theorem monomial_powers_linearIndependent (u : Rˣ) {a b : ℤ} (hab : a ≠ 0 �
   rw [linearIndependent_iff]
   intro l hl
   ext k
-  have hcoeff := congrArg (coeffLinear u ((k : ℤ) * a) ((k : ℤ) * b)) hl
+  have hcoeff := congrArg (coeffAddHom u ((k : ℤ) * a) ((k : ℤ) * b)) hl
   rw [map_zero, Finsupp.linearCombination_apply, Finsupp.sum, map_sum] at hcoeff
   have hterm :
       ∑ j ∈ l.support,
-          coeffLinear u ((k : ℤ) * a) ((k : ℤ) * b) (l j • (monomial u a b (c : R)) ^ j) =
+          coeffAddHom u ((k : ℤ) * a) ((k : ℤ) * b) (l j • (monomial u a b (c : R)) ^ j) =
         l k * (((c ^ k * u ^ (a * b * (triPred k : ℤ))) : Rˣ) : R) := by
     by_cases hk : k ∈ l.support
     · rw [Finset.sum_eq_single k]
-      · simp [coeffLinear, monomial_pow_eq]
+      · simp [coeffAddHom, coeff_smul, monomial_pow_eq]
       · intro j _ hjk
         have hne : ((j : ℤ) * a, (j : ℤ) * b) ≠ ((k : ℤ) * a, (k : ℤ) * b) :=
           fun heq => hjk (bidegree_mul_injective hab heq)
-        simp [coeffLinear, monomial_pow_eq, coeff_monomial_ne _ hne]
+        simp [coeffAddHom, coeff_smul, monomial_pow_eq, coeff_monomial_ne _ hne]
       · intro hnk; exact absurd hk hnk
     · have hlk : l k = 0 := Finsupp.notMem_support_iff.mp hk
       rw [hlk, zero_mul]
@@ -568,7 +568,7 @@ theorem monomial_powers_linearIndependent (u : Rˣ) {a b : ℤ} (hab : a ≠ 0 �
       have hjk : j ≠ k := fun h => hk (h ▸ hj)
       have hne : ((j : ℤ) * a, (j : ℤ) * b) ≠ ((k : ℤ) * a, (k : ℤ) * b) :=
         fun heq => hjk (bidegree_mul_injective hab heq)
-      simp [coeffLinear, monomial_pow_eq, coeff_monomial_ne _ hne]
+      simp [coeffAddHom, coeff_smul, monomial_pow_eq, coeff_monomial_ne _ hne]
   rw [hterm] at hcoeff
   let unitK : Rˣ := c ^ k * u ^ (a * b * (triPred k : ℤ))
   have hcancel : l k * (unitK : R) = 0 := hcoeff
