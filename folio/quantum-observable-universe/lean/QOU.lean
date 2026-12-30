@@ -5202,6 +5202,7 @@ import QOU.MassTheory.SaddleQShiftOffset
 import QOU.MassTheory.SaturationRhoCap
 import QOU.MassTheory.SecondArgBondNotPairFunction
 import QOU.MassTheory.SelectionRuleQuantumIntegerForm
+import QOU.MassTheory.SelfDualMesonKoszulSquaredMassBridge
 import QOU.MassTheory.ShellLadderPremises
 import QOU.MassTheory.SigmaJGeometricCarrier
 import QOU.MassTheory.SkeinMassLinkingCommRing
