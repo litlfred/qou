@@ -301,6 +301,22 @@
         "reviewed_sha": "fe2371e4125ce21ecbce1966475c3294fca72a97",
         "evidence": "Read statement, narrative proof and the block Lean file side by side.",
         "notes": "Reviewed by the agent that edited the block. q_laplacian_spectral_tower_statement: any nonzero commutative ring, q^{2r} = 1, q^{2k} - 1 regular for 0 < k < r; regular_of_primitive for a domain. The Kazhdan-Lusztig identification is a remark outside the statement."
+      },
+      {
+        "field_hash": {
+          "md": "1c5091b91692",
+          "ts": "dc62ab8e9033",
+          "lean": "b41666e46ad7",
+          "lean_statement": "18eb1a0446a0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (18eb1a0446a0) is unchanged since prior pass (agent:cited-results-in-lean, md=b98c3341da95), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ],
     "proof-rater-strategy-clarity": [

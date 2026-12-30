@@ -70,6 +70,20 @@
         },
         "reviewed_tree": "08d05d155607a478a7a513d0c46063335202798e",
         "evidence": "Items 1-3 unchanged and equal to five_two_bloch_class_statement. Only the remark changed: both triangulations of H^3/Gamma link to prop:five-two-four-ideal-tetrahedra, items 3 and 4, where they are proved; that the quotient is the knot complement stays cited."
+      },
+      {
+        "field_hash": {
+          "md": "9ca239436f14",
+          "ts": "076f2c7ac15c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (3296165683a7) is unchanged since prior pass (agent:claude-opus-5-6, md=255e4da3bd80), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ]
   }

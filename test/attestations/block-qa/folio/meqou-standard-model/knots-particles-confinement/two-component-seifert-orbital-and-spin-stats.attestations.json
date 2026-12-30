@@ -44,6 +44,22 @@
         "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
         "evidence": "two-component-seifert-orbital-and-spin-stats.lean two_component_seifert_orbital_and_spin_stats_complete bundles all four items (permutation cycle partition, cellular Seifert genus/Betti + n^2 orbital sum, dipole selection & transfer matrix, iterated Clebsch-Gordan ribbon 2pi sign) matching statement and proof (0 sorry).",
         "notes": "Created co-located complete bundle and repointed lean.ref."
+      },
+      {
+        "field_hash": {
+          "md": "d146e9548d68",
+          "ts": "50014c46d709",
+          "lean": "3b6e8445423d",
+          "lean_statement": "4cc1e7884022"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (4cc1e7884022) is unchanged since prior pass (agent:w9p5-slice-e-drain, md=7d53b112eb23), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ],
     "proof-substantive": [

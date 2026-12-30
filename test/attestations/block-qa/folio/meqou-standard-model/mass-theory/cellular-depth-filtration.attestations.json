@@ -129,6 +129,22 @@
         },
         "reviewed_tree": "f5fb5a77c7ce41c4ac562a92f6379a6471d57bf2",
         "evidence": "Statement against cellular_depth_filtration: #(e_lambda) = e_lambda' is proved in HashBlockIdempotent.lean by the eigenvalue q[-c] of the hash of the Jucys-Murphy element, as in the text. Independent reading 2026-12-23 by the thread 'Fix the unit behind the linear spectral measure' passed; its fixes are applied and the changed passages were read again against the Lean."
+      },
+      {
+        "field_hash": {
+          "md": "fd394ff76e0a",
+          "ts": "0f321835827c",
+          "lean": "657c98bed343",
+          "lean_statement": "03d73a998a4d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (03d73a998a4d) is unchanged since prior pass (agent:session, md=a43a291f83aa), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ]
   }

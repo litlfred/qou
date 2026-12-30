@@ -72,6 +72,22 @@
         },
         "reviewed_tree": "93f21137e0c4a6c6d7f7e8ca0bcd933c37f5c70a",
         "evidence": "ComplexifiedCartanModularDoubleHitchinBridge.lean complexified_cartan_statement now compiles (Mathlib PowerSeries.Trunc/Derivative built privately; axioms std). New item-4 sentence = last conjunct (∀ g ≥ 1, Nat.card of refinements with arf 0/1 = evenSpinCount/oddSpinCount = 2^{g−1}(2^g±1)) via spinCounts_eq_arf_counts / ThetaArfCount.card_arf_refinements_closed; symp is the standard symplectic form on (F2×F2)^g, IsRefinement is Q(x+y)=Q(x)+Q(y)+ω(x,y), arf = Σ Q(e_i)Q(f_i) as stated; 136/120 at g=4 with evenSpinCount 4 = 136 conjunct (bring_theta_arf_counts also). Theta-characteristic identification correctly left to the remark (cited). Observation, not blocking and pre-existing: item 2's 'φ(b)^2 = 1 and image order ≤ 10' are proved in the file (no_order_four_in_A5, imageSubgroup_subset_dihedralTen) but the bundle conjunct states only imageSubgroup ≠ ⊤; adding the two conjuncts would make the bundle cover item 2 verbatim."
+      },
+      {
+        "field_hash": {
+          "md": "fd577518a3aa",
+          "ts": "55e99bf17415",
+          "lean": "a84bc273f349",
+          "lean_statement": "129bd3327f47"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (129bd3327f47) is unchanged since prior pass (agent:fill-lean-review-R14-2026-12-26, md=61e7171d18c0), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ]
   }

@@ -63,6 +63,22 @@
           "reviewed_at": "2026-12-08T01:25:14.283Z",
           "md": "40e7339fc853"
         }
+      },
+      {
+        "field_hash": {
+          "md": "286b2f6236b8",
+          "ts": "e72af5e6d8e4",
+          "lean": "7eadf7a897d7",
+          "lean_statement": "51bd325bbe8b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (51bd325bbe8b) is unchanged since prior pass (agent:format-carryforward-2026-12-18, md=13154d6266ec), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ]
   }

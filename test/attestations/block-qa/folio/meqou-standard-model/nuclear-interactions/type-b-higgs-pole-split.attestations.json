@@ -41,6 +41,22 @@
         "reviewed_at": "2026-12-08T20:48:23.888Z",
         "reviewed_sha": "35f59e555b86b97bedb9a8b4197dcc327777aede",
         "evidence": "Verified 1-to-1 correspondence between Items 1-4 of prop:type-b-higgs-pole-split (and prf:type-b-higgs-pole-split) and the four conjuncts of QOU.Nuclear.TypeBHiggsPoleSplit.type_b_higgs_pole_split_package over [CommRing R] (0 sorry, 0 custom axioms, 0 R, 0 [Field])."
+      },
+      {
+        "field_hash": {
+          "md": "68b02b9f2178",
+          "ts": "d77c32995d03",
+          "lean": "eef73b660597",
+          "lean_statement": "82c251b35bf8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (82c251b35bf8) is unchanged since prior pass (agent:writer-a3, md=36d66b3d179d), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ]
   }

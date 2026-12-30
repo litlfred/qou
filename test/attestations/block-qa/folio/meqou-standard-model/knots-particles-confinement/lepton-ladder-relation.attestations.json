@@ -75,6 +75,20 @@
         "reviewed_tree": "d3ca8049e03e40a9da2d0460a2eeeda2588005c8",
         "evidence": "Statement and proof read clause by clause against the theorem named in lean.ref",
         "notes": "Recurrence, rung identifications, relation, evaluations with Phi_12 and Phi_20, Fibonacci expansion of every rung and the product formula for odd n are conjuncts of the Lean theorem. Reviewed by the author of the text, not by an independent reader."
+      },
+      {
+        "field_hash": {
+          "md": "1be78edf3783",
+          "ts": "cb229abf3270"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (unchanged) is unchanged since prior pass (agent:author-review-18260, md=d2c3ab2b3975), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ]
   }

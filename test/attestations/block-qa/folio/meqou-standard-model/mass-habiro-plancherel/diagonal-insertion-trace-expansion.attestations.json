@@ -42,6 +42,22 @@
         "reviewed_at": "2026-12-09T14:00:37.085Z",
         "reviewed_sha": "8ec7f2ade681d3d1a21c8342dba3d6c335ba2453",
         "notes": "Verified narrative-Lean equivalence preserved unchanged under explicit carrier-object typing and :refterm{#categorical-bra-ket} linkage."
+      },
+      {
+        "field_hash": {
+          "md": "84b93292e75a",
+          "ts": "129578bf86ab",
+          "lean": "dd8fdf9fd867",
+          "lean_statement": "bdf598262f7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (bdf598262f7c) is unchanged since prior pass (proof-narrative-lean-equivalence:slot14, md=e63aea8620f4), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ]
   }

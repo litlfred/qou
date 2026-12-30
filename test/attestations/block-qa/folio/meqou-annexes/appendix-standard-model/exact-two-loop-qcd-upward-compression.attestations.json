@@ -101,6 +101,21 @@
         "reviewed_at": "2026-12-26T09:32:41.154034Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "Since the last agent pass (independent-reviewer-alpha-s-6) only the Empirical comparison paragraph changed (471da207176: model-threshold figures added). Math unchanged: StrongCouplingBetaCascade.lean:184 strong_coupling_beta_cascade_master carries items 1,2,4 (CKS step from hypothesis hmatch, cited); item-3 derivative QCDTwoLoopExactIntegralReal; integrated identity/Lambert-W cited, bean qou-nm1o. New figures checked against strong-coupling-upward-rg-audit.witness.json: 0.114996->0.11500, 0.116730->0.11673, midpoint 0.115863 (-2.3746 sigma), alpha_s(m_tau) 0.29482 and 0.31490. Compiled with lean-direct against an overlay /tmp/r3/ov with every stale/missing QOU dependency rebuilt from current sources (exit 0); #print axioms = propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "abcff5a18bcc",
+          "ts": "50e4bffde35d",
+          "lean": "eabfb4d2c74f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (unchanged) is unchanged since prior pass (agent:restale-review-r3-2026-12-26, md=75b90da86a32), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ]
   }
