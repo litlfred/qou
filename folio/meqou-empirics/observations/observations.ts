@@ -710,6 +710,7 @@ export default chapter({
       blocks: [
         "comparisons-molecular-construction-intro",
         "kutzelnigg-hybridization-and-zero-fit-lvap-comparison",
+        "core-valence-koszul-hybridization-and-bond-angles-comparison",
       ],
     }),
 
