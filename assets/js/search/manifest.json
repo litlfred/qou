@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "95b3b9ed66ff764199255dcaf355a8b4eec714197bab858922a87a672cc58331",
+    "sha256": "8c45313354716e158189354f8613c83643fb6abca4441b9f40318131c9fa1117",
     "entries": 14190,
-    "bytes": 79488508
+    "bytes": 79495203
   },
   "scopes": [
     {
@@ -19,7 +19,7 @@
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
       "entries": 10851,
-      "bytes": 57207391
+      "bytes": 57207582
     },
     {
       "id": "doc-en-fothleitner2003-quaternionic-flags",
@@ -62,10 +62,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-meqou-foundations.json",
       "entries": 106,
-      "bytes": 3418021,
+      "bytes": 3424525,
       "index": {
         "path": "assets/js/search/doc-en-meqou-foundations.idx.json",
-        "bytes": 8745811
+        "bytes": 8761730
       }
     },
     {
@@ -148,5 +148,5 @@
     "zh"
   ],
   "sourcePrefixed": true,
-  "base": "https://raw.githubusercontent.com/litlfred/qou/8551036d57f169bebd1a6e4732a0c63a9a6dbdf2/search-index/"
+  "base": "https://raw.githubusercontent.com/litlfred/qou/5c6df02f6bb2b8345af0fc0dbc66ad8aec14075d/search-index/"
 }

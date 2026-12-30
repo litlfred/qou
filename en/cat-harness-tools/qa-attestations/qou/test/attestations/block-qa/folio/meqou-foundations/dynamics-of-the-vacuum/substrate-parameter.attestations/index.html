@@ -736,6 +736,23 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;The ring-level content agrees, but the block&#39;s Lean ref does not point at it. substrate-parameter.ts: lean.ref &#39;qou:QOU.AetherParameter&#39;, which is &#39;structure AetherParameter (M) where field : M -&gt; R_q&#39; with R_q = LaurentPolynomial Z (substrate-parameter.lean): a field over a space M valued in Z[q,q^-1], with no d, no pi_V and no unit condition. The re-based narrative says none of that: R any commutative ring, q a unit, d_q = q^-1 d + (1 - q^-1) pi_V o d for any idempotent pi_V. The declaration that says exactly what the narrative says is QOU.AetherParameterRing.aether_parameter_ring (uniqueness via dq_universal, q d_q = pi_H o d + q pi_V o d, determination of q when pi_H o d is torsion-free, d_q = d at q = 1), which agrees item by item. Fix: repoint lean.ref to qou:QOU.AetherParameterRing.aether_parameter_ring (or a def of d_q) and keep AetherParameter / ArchimedeanAetherField as the realisation in rem:aether-parameter-limits-and-lusztig.&quot;,
       &quot;notes&quot;: &quot;Independent reviewer (did not author). Compiled QOU.Core.AetherParameterRing with lean-direct-cone -j 1 (10/10 OK); no sorry. A definition, so result-completeness does not gate on this verdict.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;c705aa524a1c&quot;,
+        &quot;ts&quot;: &quot;9e4e674e8c0c&quot;,
+        &quot;lean&quot;: &quot;687be33fe3f3&quot;,
+        &quot;lean_statement&quot;: &quot;3c50294433a7&quot;
+      },
+      &quot;result&quot;: &quot;n/a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch4c&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;1ce092a1668991e20209ab3149fca4fd76163a78&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 4C): .ts manifest is kind definition (def:aether-parameter, renamed from def:substrate-parameter); proof-narrative-lean-equiv has applies_to [&#39;theorem&#39;, &#39;lemma&#39;, &#39;proposition&#39;, &#39;corollary&#39;].&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

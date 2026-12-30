@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1607,
+      "count": 1606,
       "unit": "open beans"
     }
   },
@@ -63744,19 +63744,19 @@
       "page": "qou-hd2t/"
     },
     {
-      "id": "qou-hd30",
-      "title": "Handover: QOU Swarm & Active Merge Manager 2026-12-30 (80 PRs Landed, 29 Ours on Main, Train 6 Running)",
-      "status": "in-progress",
-      "type": "task",
-      "priority": "high",
+      "id": "qou-hd30--handover-qou-swarm-state-2026-12-30",
+      "title": "Living Handover — Antigravity QOU Swarm & Active Merge Manager (2026-12-30)",
+      "status": "active",
+      "type": "handover",
+      "priority": "",
       "parent": "qou-s028",
       "blocking": [],
       "blockedBy": [],
-      "createdAt": "2026-12-30T11:45:00Z",
-      "updatedAt": "2026-12-30T14:48:00Z",
-      "preview": "# QOU Swarm & Active Merge-Manager Living Handover — 2026-12-30 14:48 UTC (06:48 PST)\n\n- **Repository:** `https://github.com/litlfred/qou` (**`80` PRs landed on `origin/main` today — `29` of our Dec 30 PRs now MERGED on `origin/main`!**)\n- **Mode:** **ACTIVE MERGE MANAGER + SWARM MANAGER** (authorized `14:19 UTC` under `13:42Z` + `14:19Z` owner rulings; Worker 3 running strangler/KG/preflight-gate",
+      "createdAt": "",
+      "updatedAt": "",
+      "preview": "# Antigravity QOU Swarm — Living Handover Snapshot (`2026-12-30 15:30 UTC`)\n\n- **Remote Living Bean (`origin/cat/cat-harness/beans`):** [`qou-hd30`](https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hd30--handover-qou-swarm-state-2026-12-30.md) (parent `qou-s028`, supersedes `qou-hd24`; mirrored at `beans/notes/handover-2026-12-30-antigravity-swarm.md`)\n- **GitHub Handover ",
       "file": "beans/defs/qou-hd30--handover-qou-swarm-state-2026-12-30.md",
-      "page": "qou-hd30/"
+      "page": "qou-hd30--handover-qou-swarm-state-2026-12-30/"
     },
     {
       "id": "qou-hdgf",
@@ -64962,7 +64962,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T23:00:00Z",
-      "updatedAt": "2026-12-30T14:42:43Z",
+      "updatedAt": "2026-12-30T16:35:48Z",
       "preview": "User, 2026-12-13 22:51Z, verbatim: \"update/start a handover bean. ask siblongs to contribute.  have them upate every 15 minutes\".\n\n**Purpose.** When the QOU coordinator (or any thread) is recycled, read THIS bean first. It supersedes **qou-cohd** (2026-12-04, last section refresh 2026-12-06, 1476 lines), which stays as history and holds the standing user rules (its section 0); those rules still ap",
       "file": "beans/defs/qou-ho13--handover-qou-swarm-state-2026-12-13.md",
       "page": "qou-ho13/"
@@ -103636,7 +103636,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-29T23:01:54Z",
-      "updatedAt": "2026-12-30T14:40:54Z",
+      "updatedAt": "2026-12-30T15:49:49Z",
       "preview": "## Role & Peer Coordination\n- **Coordinator session:** `92bff8c9-777d-458a-a380-8dd5bf5cc0f3` (Antigravity local Mac swarm, 8 cores / 24 GB RAM; max `<= 3` concurrent Lean `v4.35.0` workers at `LEAN_NUM_THREADS=1 -j 1 nice -n 15` + `2` lightweight non-Lean hygiene workers).\n- **Merge boundary (`STRICT`):** Non-merge worker swarm (`#never-self-merge`). Active peer swarm manager & merge steward rema",
       "file": "beans/defs/qou-sw29--swarm-antigravity-stabilization-drain-2026-12-29.md",
       "page": "qou-sw29/"
@@ -133744,12 +133744,12 @@
         "epics": 22,
         "total": 964,
         "closed": 778,
-        "open": 178,
-        "inProgress": 113,
+        "open": 177,
+        "inProgress": 112,
         "todo": 59,
         "draft": 6,
-        "unclassified": 8,
-        "share": 0.8138075313807531,
+        "unclassified": 9,
+        "share": 0.8146596858638744,
         "page": "qou-5vkl/"
       },
       {
@@ -133770,8 +133770,8 @@
       }
     ],
     "orphanOpen": 0,
-    "openTotal": 1607,
-    "coveredOpen": 1600,
+    "openTotal": 1606,
+    "coveredOpen": 1599,
     "duplicateIds": 0
   }
 }

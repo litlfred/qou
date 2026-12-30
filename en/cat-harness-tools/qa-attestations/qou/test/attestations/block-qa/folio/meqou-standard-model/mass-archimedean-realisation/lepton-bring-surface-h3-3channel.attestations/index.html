@@ -232,6 +232,57 @@
       &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
       &quot;evidence&quot;: &quot;lepton-bring-surface-h3-3channel.lean:80-91 `noncomputable def lepton_V_hat_h3_3channel` = md:3-11 formula; :88 `std_markov_traced := z * a_n + b_n`&quot;,
       &quot;notes&quot;: &quot;Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ea778daaf8fb&quot;,
+        &quot;ts&quot;: &quot;3bcb972d49c6&quot;,
+        &quot;lean&quot;: &quot;9e7618ca9d43&quot;,
+        &quot;lean_statement&quot;: &quot;6bf7afafb31f&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer-h&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T19:43:03.694Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9628da335b435c7bdcc5ba3d3e227645a61524d9&quot;,
+      &quot;notes&quot;: &quot;md formula (W_sym q^n + W_std (a_n h + 2 b_n) + W_alt (-q^-1)^n, n=2m+1) matches def lepton_V_hat_h3_3channel term by term (W_sym=W_alt=W_1D_irrep). chi_std_pow (q^n+(-q^-1)^n = a_n h + 2 b_n via q_root, neg_qinv_root, hecke_ab_correct) and lepton_V_hat_eq_character_sum state what md:15 says; std_term_vs_character_n1 and chi_std_electron check at n=1,3. Numerics at q0 = Q_50_DIGIT_STR = 1.10997858...: V_e = 0.524362 (md 0.524 correct), T(2,7) = 1.313676 (md 1.314 correct), T(2,5)=0.899. No measured value in an argument. Minor: the seminormal eigenvalue fact (sigma_1 acts by q / -q^-1) is cited to Hoefsmit in the Lean docstring but uncited in md:15. Lean not compiled here (no Mathlib cache in container).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;b96065ef638d&quot;,
+        &quot;ts&quot;: &quot;29dbedd494dc&quot;,
+        &quot;lean&quot;: &quot;9e7618ca9d43&quot;,
+        &quot;lean_statement&quot;: &quot;6bf7afafb31f&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:thread-nuclear-pullbacks&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T19:44:00.365Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9628da335b435c7bdcc5ba3d3e227645a61524d9&quot;,
+      &quot;notes&quot;: &quot;Independent reviewer agent:independent-reviewer-h found no errors; its minor points (averaged shift a = -h/2 named in the statement, stale Lean scope comment, two loose JSJ phrases, Hoefsmit citation) are fixed in this state. Lean sorry-free, axioms propext/Classical.choice/Quot.sound.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0f2a724c1afb&quot;,
+        &quot;ts&quot;: &quot;285a6e3d7a78&quot;,
+        &quot;lean&quot;: &quot;a22cc231151f&quot;,
+        &quot;lean_statement&quot;: &quot;cff565358eb2&quot;
+      },
+      &quot;result&quot;: &quot;n/a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch4c&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;1ce092a1668991e20209ab3149fca4fd76163a78&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 4C): .ts manifest is kind identification (ident:lepton-bring-surface-h3-3channel, split 2026-12-16 from conj:lepton-bring-surface-h3-3channel); proof-narrative-lean-equiv has applies_to [&#39;theorem&#39;, &#39;lemma&#39;, &#39;proposition&#39;, &#39;corollary&#39;].&quot;
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [

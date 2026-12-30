@@ -235,6 +235,21 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;no-free-scale-proof.md closing paragraph claims items 2-4 are checked &#39;over a commutative ring (a domain for the sign in item 3)&#39;, but the referenced no_free_scale_statement assumes [IsDomain R] for all conjuncts, and the closing group sentence and the eigenvalue/q ↦ -q step are not in the Lean. The item-by-item arguments themselves are correct and explanatory; Item 1 also writes λ^{-l}λ^{2l}λ^{-2l} using the length scale λ as the group parameter, which conflates notation.&quot;,
       &quot;notes&quot;: &quot;Lean (preferred, keeps generality): drop the global [IsDomain R] from no_free_scale_statement and take the sign conjuncts under an explicit domain hypothesis (e.g. &#39;IsDomain R → (l = 1 ∨ l = -1) ∧ (l = -1 → h&#39; = -h)&#39; or a hdom : ∀ a b : R, a*b = 0 → a = 0 ∨ b = 0), add hecke_rescale_rigid&#39;s &#39;l^2 = 1 ∧ l*h&#39; = l^2*h&#39; as a conjunct, and add hh : h*q = q^2 - 1 (q*qi = 1) with conjunct h&#39; * (-q) = (-q)^2 - 1 for the q ↦ -q reading. Wording: move the &#39;Consequently ... generates {q, q⁻¹, -q, -q⁻¹}&#39; sentence into the Reading paragraph (or state the domain hypothesis in the header), and say &#39;weight l on lengths and -l on energies&#39;.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5107bf73babe&quot;,
+        &quot;ts&quot;: &quot;eb118f3266b1&quot;
+      },
+      &quot;result&quot;: &quot;n/a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch4d&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;1ce092a1668991e20209ab3149fca4fd76163a78&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 4D): .ts manifest is kind proof (prf:no-free-scale, companion proof block for prop:no-free-scale); proof-narrative-lean-equiv has applies_to [&#39;theorem&#39;, &#39;lemma&#39;, &#39;proposition&#39;, &#39;corollary&#39;].&quot;
     }
   ],
   &quot;proof-substantive&quot;: [

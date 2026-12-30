@@ -499,37 +499,37 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy",
      "files": 28,
-     "href": "https://github.com/litlfred/qou/tree/6eb7321b9738408d8c00952e752eae46b9734839/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy"
+     "href": "https://github.com/litlfred/qou/tree/bf67ad72bccb1c4e8eb2c2119cd58b22fbc720b6/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 24,
-     "href": "https://github.com/litlfred/qou/tree/6eb7321b9738408d8c00952e752eae46b9734839/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/bf67ad72bccb1c4e8eb2c2119cd58b22fbc720b6/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/QMat",
      "files": 14,
-     "href": "https://github.com/litlfred/qou/tree/6eb7321b9738408d8c00952e752eae46b9734839/folio/quantum-observable-universe/lean/MathlibExt/QMat"
+     "href": "https://github.com/litlfred/qou/tree/bf67ad72bccb1c4e8eb2c2119cd58b22fbc720b6/folio/quantum-observable-universe/lean/MathlibExt/QMat"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 7,
-     "href": "https://github.com/litlfred/qou/tree/6eb7321b9738408d8c00952e752eae46b9734839/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/bf67ad72bccb1c4e8eb2c2119cd58b22fbc720b6/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/CasimirRoots",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/6eb7321b9738408d8c00952e752eae46b9734839/folio/quantum-observable-universe/lean/MathlibExt/CasimirRoots"
+     "href": "https://github.com/litlfred/qou/tree/bf67ad72bccb1c4e8eb2c2119cd58b22fbc720b6/folio/quantum-observable-universe/lean/MathlibExt/CasimirRoots"
     },
     {
      "path": "folio/meqou-geometry-and-mass/brings-surface",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/6eb7321b9738408d8c00952e752eae46b9734839/folio/meqou-geometry-and-mass/brings-surface"
+     "href": "https://github.com/litlfred/qou/tree/bf67ad72bccb1c4e8eb2c2119cd58b22fbc720b6/folio/meqou-geometry-and-mass/brings-surface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KZHolonomy/Cabling",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/6eb7321b9738408d8c00952e752eae46b9734839/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KZHolonomy/Cabling"
+     "href": "https://github.com/litlfred/qou/tree/bf67ad72bccb1c4e8eb2c2119cd58b22fbc720b6/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KZHolonomy/Cabling"
     }
    ]
   }

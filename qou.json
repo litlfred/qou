@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/6eb7321b9738408d8c00952e752eae46b9734839",
-  "sourceCommitSha": "6eb7321b9738408d8c00952e752eae46b9734839",
-  "sourceTree": "040ff5760fe7b703beed26d8c685e8b1ca5bdaa8",
-  "sourceCommitAt": "2026-12-30T09:13:12-05:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/bf67ad72bccb1c4e8eb2c2119cd58b22fbc720b6",
+  "sourceCommitSha": "bf67ad72bccb1c4e8eb2c2119cd58b22fbc720b6",
+  "sourceTree": "048abf735bd09891e6eb20ce7c985524178f17d0",
+  "sourceCommitAt": "2026-12-30T10:15:44-05:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -655,7 +655,7 @@
       "title": "QOU branch, PR and merge workflow",
       "description": "\"How work moves to main in qou: fast merges with one pre-merge gate, rebuilding the site after every merge, sibling-intent coordination, branch naming, combining related work, and the branch + PR rules.\"",
       "instructionsPath": "skills/local/qou-merge-workflow.md",
-      "instructionLines": 602,
+      "instructionLines": 611,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,
@@ -1291,7 +1291,7 @@
       "title": "Document intake (qou overlay)",
       "description": "qou overlay of the folio-assistant-core `document-intake` skill: turn an uploaded or fetched document in library/ into structured content. Use when a paper, scan or guideline is added or a cited result needs its source. Holds only qou's folder, fetch routes, licence rule, ledger rows, Lean pages, usefulness report and re-scan rule.",
       "instructionsPath": "skills/local/document-intake.md",
-      "instructionLines": 457,
+      "instructionLines": 464,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
@@ -54038,7 +54038,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 60135,
+      "fileCount": 60180,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -54104,7 +54104,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 18085,
+      "fileCount": 18173,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -54443,7 +54443,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 32224,
+      "fileCount": 32269,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {

@@ -408,6 +408,23 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;categorical-reeb-exists.md:1 &#39;there exists a unique categorical Reeb derivation (ξ, Θ_A) on A satisfying ... wt_{≠0}∘d = ι_ξ dΘ_A and ... Θ_A(ξ) = id_1&#39; vs categorical-reeb-exists.lean:178-194 &#39;theorem categorical_reeb_exists ... ∃ (reeb : CategoricalReeb C), reeb.forms = wd.forms ∧ HEq reeb.proj_V wd.proj_V := ⟨{ ... xi := 0, theta := 0, d := 0, contract_xi := 0 ...}⟩&#39; (zero witness; normalisation field is ξ≫θ=θ, not θ(ξ)=id; no uniqueness)&quot;,
       &quot;notes&quot;: &quot;Class A/A2+B: the Lean existence is witnessed by the zero Reeb structure, which the CategoricalReeb fields do not exclude, so it says nothing about ξ being the torus generator; the .md also asserts uniqueness, which the Lean does not state (and which is refuted in the unconstrained structure, see prop:categorical-reeb-unique). The narrative &#39;Proof sketch&#39; itself states it does not verify either constraint. Type must grow (record the torus action / Θ_A(ξ)=id) before a faithful Lean statement exists; bean qou-n2un.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2753c9f59f1f&quot;,
+        &quot;ts&quot;: &quot;37df7aefc1a9&quot;,
+        &quot;lean&quot;: &quot;4242f4cd38d9&quot;,
+        &quot;lean_statement&quot;: &quot;1dd5f7cf83b3&quot;
+      },
+      &quot;result&quot;: &quot;n/a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch4c&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;1ce092a1668991e20209ab3149fca4fd76163a78&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 4C): .ts manifest is kind conjecture (conj:categorical-reeb-exists, tracking [&#39;qou-n2un&#39;]); proof-narrative-lean-equiv has applies_to [&#39;theorem&#39;, &#39;lemma&#39;, &#39;proposition&#39;, &#39;corollary&#39;].&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

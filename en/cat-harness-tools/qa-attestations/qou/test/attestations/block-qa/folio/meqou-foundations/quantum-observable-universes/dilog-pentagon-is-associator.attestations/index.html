@@ -796,6 +796,21 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;lean/QOU/Core/DilogPentagonAssociator.lean:81 &#39;structure QDilogData (H : Type*) [Add H] where args : DilogArgs H; eval : H -&gt; H; five_term : FiveTerm args eval&#39; and :101 &#39;theorem pentagon_iff_isDilog ... : FiveTerm A f &lt;-&gt; exists L : QDilogData H, L.args = A and L.eval = f&#39; proved by &#39;&lt;&lt;A, f, hf&gt;, rfl, rfl&gt;&#39; / &#39;L.five_term&#39;; the .md itself says &#39;a q-dilogarithm datum is defined by this pentagon, so it restates that definition&#39;.&quot;,
       &quot;notes&quot;: &quot;Definitional laundering: the structure&#39;s field is the claim, so the biconditional is a field projection and carries no content (the .ts caveat of 2026-11-21 concedes this). The .md and the Lean agree with each other, but the block is titled and kinded as a proposition &#39;pentagon coherence is equivalent to being a q-dilogarithm&#39; while neither proves anything beyond the definition; the substantive categorical-to-scalar descent is cited, not proved. DilogArgs also leaves complement/division abstract rather than 1-x and x/y.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;8f9e6fce7cf9&quot;,
+        &quot;ts&quot;: &quot;db64e02c41d7&quot;
+      },
+      &quot;result&quot;: &quot;n/a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch4c&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;1ce092a1668991e20209ab3149fca4fd76163a78&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 4C): .ts manifest is kind conjecture (conj:dilog-pentagon-is-associator, restated 2026-12-08, tracking [&#39;qou-61dc&#39;]); proof-narrative-lean-equiv has applies_to [&#39;theorem&#39;, &#39;lemma&#39;, &#39;proposition&#39;, &#39;corollary&#39;].&quot;
     }
   ]
 }</pre></dd>

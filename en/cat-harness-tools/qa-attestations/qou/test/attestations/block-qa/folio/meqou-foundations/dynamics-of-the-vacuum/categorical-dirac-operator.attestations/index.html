@@ -737,6 +737,23 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;categorical-dirac-operator.md defines the Reeb term as a specific morphism, &#39;P = x- o x+ = mu o (1_A (x) iota) o nabla&#39;, for a chosen interior product iota. The Lean structure QOU.CategoricalDiracOperator (categorical-dirac-operator.lean) has no iota field and leaves &#39;reeb : fh.obj --&gt; fh.obj&#39; free; dirac_formula only pins dirac = qinv . nablaEndo + (1 - qinv) . reeb. So the Lean definition admits a Dirac operator with any Reeb term, while the narrative&#39;s has P determined by (nabla, iota). The link exists only in the sibling proposition (CategoricalDirac.exists, reebTerm_eq_even_laplacian), not in the definition. Fix options: add &#39;iota : connection.Omega1 --&gt; fh.obj&#39; and &#39;reeb_eq : reeb = CategoricalDirac.reebTerm connection iota&#39; to the structure, or reword the definition so P is any endomorphism with the Reeb term as the named instance.&quot;,
       &quot;notes&quot;: &quot;Independent reviewer (did not author). The q-part agrees (q a unit, q*qinv = 1, the combination q^-1 N + (1 - q^-1) P). Not compiled here; read carefully.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;44c97718d7b8&quot;,
+        &quot;ts&quot;: &quot;cce38f17c9f6&quot;,
+        &quot;lean&quot;: &quot;95769e93bb4c&quot;,
+        &quot;lean_statement&quot;: &quot;759a525534b4&quot;
+      },
+      &quot;result&quot;: &quot;n/a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch4c&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;1ce092a1668991e20209ab3149fca4fd76163a78&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 4C): .ts manifest is kind definition (def:categorical-dirac-operator); proof-narrative-lean-equiv has applies_to [&#39;theorem&#39;, &#39;lemma&#39;, &#39;proposition&#39;, &#39;corollary&#39;].&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [
