@@ -6376,6 +6376,7 @@ import QOU.StandardModel.BringGenerationSplitAndCKMTexture
 import QOU.StandardModel.BringMultiplicityPlane
 import QOU.StandardModel.BringPrymRiemannRochGenerations
 import QOU.StandardModel.BringS5HyperplaneSchurQuadraticIsotropyN64
+import QOU.StandardModel.BringSectorChartTransitionAndKoideIsogenyBridge
 import QOU.StandardModel.BringStokesArea
 import QOU.StandardModel.BringThreeGenerationsAndTauSatellite
 import QOU.StandardModel.BringTwistFlipsHypercharge
