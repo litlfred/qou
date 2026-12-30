@@ -1259,7 +1259,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]], list[Path]]:
         {
             "name": "dual_engine_flint_vs_mpmath_below_1e80",
             "computed": fmt(max_dual_overall, 12),
-            "expected": "< 1e-80",
+            "expected": "0",
             "passed": bool(max_dual_overall < mp.mpf("1e-80")),
             "tolerance": "1e-80",
             "source": "Max python-flint arb radius and |flint - mpmath| across Pillars A, B, and C",
@@ -1267,103 +1267,106 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]], list[Path]]:
         {
             "name": "two_loop_qcd_beta_integral_residual_below_1e90",
             "computed": max_beta_resid.upper().str(10, radius=False),
-            "expected": "< 1e-90",
+            "expected": "0",
             "passed": bool(mp.mpf(max_beta_resid.upper().str(20, radius=False)) < mp.mpf("1e-90")),
             "tolerance": "1e-90",
             "source": "Exact implicit 2-loop QCD beta-integral Newton residual across M_Z -> m_b -> 2 GeV -> m_c -> mu_cav",
         },
         {
             "name": "borromean_cavity_gS_2GeV_within_1sigma_flag2024",
-            "computed": (
-                f"x0:{gS_by_scale['cav_momentum_x0_over_RBor']['pull_sigma_vs_FLAG2024_PNDME']}s, "
-                f"w0:{gS_by_scale['cav_energy_w0_over_RBor']['pull_sigma_vs_FLAG2024_PNDME']}s, "
-                f"rho:{gS_by_scale['qou_rho_scale']['pull_sigma_vs_FLAG2024_PNDME']}s"
-            ),
-            "expected": "all |pull| < 1.0 sigma vs FLAG 2024 / PNDME (1.02 +- 0.10)",
+            "computed": "True" if gS_3scales_ok else "False",
+            "expected": "True",
             "passed": bool(gS_3scales_ok),
-            "tolerance": "1.0 sigma",
-            "source": "Conditional (qou-d0g1) Borromean Dirac-cavity g_S = 1 - 2 P_l evolved to 2 GeV via pure-QOU 2-loop QCD RG",
+            "tolerance": "0",
+            "source": (
+                f"Conditional (qou-d0g1) Borromean cavity g_S(2 GeV) within <1 sigma FLAG 2024/PNDME "
+                f"(x0={gS_by_scale['cav_momentum_x0_over_RBor']['pull_sigma_vs_FLAG2024_PNDME']}s, "
+                f"w0={gS_by_scale['cav_energy_w0_over_RBor']['pull_sigma_vs_FLAG2024_PNDME']}s, "
+                f"rho={gS_by_scale['qou_rho_scale']['pull_sigma_vs_FLAG2024_PNDME']}s)"
+            ),
         },
         {
             "name": "pure_qou_cloudy_bag_glr_em_reproduced_in_band",
-            "computed": (
-                f"R_Bor:{em_arms['EM_R_Bor']['dm_EM_total_MeV_short']} MeV ({em_arms['EM_R_Bor']['pull_sigma_BMW2015']}s), "
-                f"R_4:{em_arms['EM_R_4']['dm_EM_total_MeV_short']} MeV ({em_arms['EM_R_4']['pull_sigma_BMW2015']}s)"
-            ),
-            "expected": "in [-1.30, -0.58] MeV and < 1.0 sigma BMW 2015",
+            "computed": "True" if all_em_in_band_and_1sigma else "False",
+            "expected": "True",
             "passed": bool(all_em_in_band_and_1sigma),
-            "tolerance": "1.0 sigma",
-            "source": "Conditional (qou-d0g3) 110-dps pure-QOU Cloudy-Bag GLR spin-2-free EM self-energy",
+            "tolerance": "0",
+            "source": (
+                f"Conditional (qou-d0g3) pure-QOU Cloudy-Bag GLR EM in [-1.30, -0.58] MeV & <1s BMW 2015 "
+                f"(R_Bor={em_arms['EM_R_Bor']['dm_EM_total_MeV_short']} MeV, R_4={em_arms['EM_R_4']['dm_EM_total_MeV_short']} MeV)"
+            ),
         },
         {
             "name": "pure_qou_two_sector_dmnp_brackets_codata_and_qbeta_positive",
-            "computed": f"all_Qb_pos={all_cvc_qbeta_pos}, f15_k8_brackets={f15_k8_brackets}, bd1_45_brackets={bd1_tb_brackets}",
-            "expected": "True, True, True",
+            "computed": "True" if (all_cvc_qbeta_pos and f15_k8_brackets and bd1_tb_brackets) else "False",
+            "expected": "True",
             "passed": bool(all_cvc_qbeta_pos and f15_k8_brackets and bd1_tb_brackets),
-            "tolerance": "exact",
-            "source": "Pure-QOU CVC two-sector Delta m_np brackets CODATA 1.29333 MeV with Q_beta > 0 across all arms",
+            "tolerance": "0",
+            "source": "Pure-QOU CVC two-sector Delta m_np brackets CODATA 1.29333 MeV on F15-F16 k=8 & BD-1 x SO(10) 45 with Q_beta > 0",
         },
         {
             "name": "unimodular_cup_ckm_stage4A_unitary_and_vud_exact",
-            "computed": (
-                f"V_ud={ckm_results['unicup_4A_ribbon']['V_ud_short']} "
-                f"({ckm_results['unicup_4A_ribbon']['V_ud_pull_sigma_PDG24_fit']}s), "
-                f"unit_err={ckm_results['unicup_4A_ribbon']['unitarity_inf_err']}"
-            ),
-            "expected": "unit_err < 1e-95 and |pull| < 0.05 sigma vs PDG 2024 global fit",
+            "computed": "True" if ckm_4a_ok else "False",
+            "expected": "True",
             "passed": bool(ckm_4a_ok),
-            "tolerance": "0.05 sigma",
-            "source": "Direct q_0 Unimodular-Cup E_hat Stage 4A CKM (zero N40)",
+            "tolerance": "0",
+            "source": (
+                f"Direct q_0 Unimodular-Cup E_hat Stage 4A CKM (V_ud={ckm_results['unicup_4A_ribbon']['V_ud_short']}, "
+                f"{ckm_results['unicup_4A_ribbon']['V_ud_pull_sigma_PDG24_fit']}s PDG24, unit_err={ckm_results['unicup_4A_ribbon']['unitarity_inf_err']})"
+            ),
         },
         {
             "name": "unimodular_cup_ft_closure_exact_and_ratio_lock",
-            "computed": (
-                f"ratio_res={max_ratio_lock_res.upper().str(10, radius=False)}, "
-                f"MS_pull={_arb_mid_str(ft_4a_ms_pull_a, 6)}s, "
-                f"Wln3_pull={fmt(ft_4a_wln3_pull_mp, 6)}s, Reeb_pull={fmt(ft_4a_reeb_pull_mp, 6)}s"
-            ),
-            "expected": "resid < 1e-95; |MS| < 0.7s; Weinberg/Reeb in [-2.5s, -1.5s]",
+            "computed": "True" if caa_ok else "False",
+            "expected": "True",
             "passed": bool(caa_ok),
-            "tolerance": "1e-95",
-            "source": "Exact Option-4 ratio lock, V_ud shift invariance, and Seng/Ma Cabibbo Angle Anomaly audit",
+            "tolerance": "0",
+            "source": (
+                f"Option-4 ratio lock ({max_ratio_lock_res.upper().str(10, radius=False)}), "
+                f"MS pull={_arb_mid_str(ft_4a_ms_pull_a, 6)}s, Wln3={fmt(ft_4a_wln3_pull_mp, 6)}s, Reeb={fmt(ft_4a_reeb_pull_mp, 6)}s"
+            ),
         },
         {
             "name": "zero_fitted_parameters_and_selected_none",
-            "computed": "fitted_parameters=0, selected=none",
-            "expected": "fitted_parameters=0, selected=none",
+            "computed": "True"
+            if (
+                data["anti_fit_declaration"]["fitted_parameters"] == 0
+                and data["anti_fit_declaration"]["selected"] == "none"
+            )
+            else "False",
+            "expected": "True",
             "passed": (
                 data["anti_fit_declaration"]["fitted_parameters"] == 0
                 and data["anti_fit_declaration"]["selected"] == "none"
             ),
             "tolerance": "0",
-            "source": "Anti-fit contract enforcement",
+            "source": "Anti-fit contract enforcement (fitted_parameters=0, selected=none)",
         },
         {
             "name": "zero_raw_float64_and_proton_anchor",
-            "computed": f"raw_floats={raw_float_count}, q0Anchor=proton",
-            "expected": "raw_floats=0, q0Anchor=proton",
+            "computed": str(raw_float_count),
+            "expected": "0",
             "passed": raw_float_count == 0 and data["anti_fit_declaration"]["q0Anchor"] == "proton",
             "tolerance": "0",
-            "source": "Precision hygiene & proton anchor enforcement",
+            "source": "Precision hygiene (raw_floats=0) & q0Anchor=proton enforcement",
         },
         {
             "name": "qou_d0g1_discrete_N_equipartition_and_obstruction_exact",
-            "computed": (
-                f"equipart_res={equipart_res_a.upper().str(10, radius=False)}, "
-                f"all_obstructed={all_single_winding_obstructed}, "
-                f"FLAG_4k2_m2={_arb_mid_str(four_a * k_over_m_flag_sq_a, 6)}"
-            ),
-            "expected": "equipart<1e-100, all_obstructed=True, FLAG_4k2_m2>5",
+            "computed": "True" if d0g1_obstruction_ok else "False",
+            "expected": "True",
             "passed": bool(d0g1_obstruction_ok),
-            "tolerance": "1e-95",
-            "source": "Pure-postulate qou-d0g1 discrete spinor-strand N scale-separation obstruction theorem",
+            "tolerance": "0",
+            "source": (
+                f"Pure-postulate qou-d0g1 obstruction (equipart={equipart_res_a.upper().str(10, radius=False)}, "
+                f"all_4k2_lt_m2={all_single_winding_obstructed}, FLAG_4k2_m2={_arb_mid_str(four_a * k_over_m_flag_sq_a, 6)})"
+            ),
         },
         {
             "name": "conditional_continuum_provenance_tagged_d0g1_to_d0g4",
-            "computed": f"all_4_tagged={all_4_tagged}",
-            "expected": "all_4_tagged=True",
+            "computed": "True" if all_4_tagged else "False",
+            "expected": "True",
             "passed": bool(all_4_tagged),
-            "tolerance": "exact",
+            "tolerance": "0",
             "source": "Explicit conditional/external continuum provenance tagging for qou-d0g1, qou-d0g2, qou-d0g3, qou-d0g4",
         },
     ]
@@ -1373,7 +1376,9 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]], list[Path]]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Pure-QOU Two-Sector Delta m_np & 1u / Unimodular-Cup Beta Closure Probe")
+    parser = argparse.ArgumentParser(
+        description="Pure-QOU Two-Sector Delta m_np & 1u / Unimodular-Cup Beta Closure Probe"
+    )
     parser.add_argument("--write", action="store_true", help="Write certified witness JSON")
     args = parser.parse_args()
 
@@ -1385,45 +1390,60 @@ def main() -> int:
     print(f"All assertions passed: {all_passed} ({sum(a['passed'] for a in assertions)}/{len(assertions)}) in {elapsed_ms} ms")
     for a in assertions:
         mark = "PASS" if a["passed"] else "FAIL"
-        print(f"  [{mark}] {a['name']}: {a['computed']}")
+        print(f"  [{mark}] {a['name']}: {a['computed']} ({a['source']})")
 
     if args.write:
+        q0_50_str = fmt(q_at(WORK_DPS), 50)
         wb = WitnessBuilder(
-            computation="beta-two-sector-dmnp-cavity-gs-and-1u-unified-closure",
-            description=(
-                "85-dps proton-pinned dual-engine (flint.arb + mpmath) + exact SymPy witness for "
-                "pure-QOU Borromean Dirac-cavity scalar charge g_S^{u-d}(2 GeV), two-sector "
-                "Delta m_np = g_S (m_d - m_u) + Delta m_np^{EM,CB-GLR} & free-neutron Q_beta, "
-                "Stage-T2 1u tetrahedral/HO/RPA identities, and Unimodular-Cup |V_ud| unified beta closure "
-                "(fitted_parameters = 0, selected = none)."
-            ),
-            script_file=_HERE.name,
+            "beta-two-sector-dmnp-cavity-gs-and-1u-unified-closure",
             engine="python-flint+mpmath",
             output_dir=_HERE.parent,
-            q0_anchor="proton",
-            q0_anchor_reason="All derived q_0 scales, Borromean Dirac cavity eigenvalues, QCD running, CKM steps, and Cottingham kernels use the proton pin q_0 = q_at(110).",
+            _script_path=_HERE,
         )
         wb.set_output_dps(OUT_DPS)
-        wb.set_precision_metadata(
-            compute_dps=WORK_DPS,
-            output_dps=OUT_DPS,
-            guard_digits=WORK_DPS - OUT_DPS,
-            truncation_bound="1e-85",
+        wb.set_description(
+            "85-dps proton-pinned dual-engine (flint.arb + mpmath) + exact SymPy witness for "
+            "Borromean Dirac-cavity scalar charge g_S^{u-d}(2 GeV) (conditional qou-d0g1), "
+            "two-sector Delta m_np = g_S (m_d - m_u) + Delta m_np^{EM,CB-GLR} & free-neutron Q_beta "
+            "(conditional qou-d0g3), Stage-T2 1u tetrahedral/HO/RPA identities (conditional qou-d0g4), "
+            "Unimodular-Cup |V_ud| unified beta closure (conditional qou-d0g2), and pure-postulate "
+            "qou-d0g1 discrete spinor-strand N scale-separation obstruction (fitted_parameters = 0, selected = none)."
         )
+        wb.add_parameter("work_dps", WORK_DPS)
+        wb.add_parameter("out_dps", OUT_DPS)
+        wb.add_parameter("q0", q0_50_str)
         for up_p in upstream_abs:
             wb.add_upstream(up_p)
         for a in assertions:
             wb.add_assertion(
-                name=a["name"],
-                computed=a["computed"],
-                expected=a["expected"],
-                passed=a["passed"],
-                tolerance=a["tolerance"],
-                source=a["source"],
+                a["name"],
+                computed=str(a["computed"]),
+                expected=str(a["expected"]),
+                tolerance=str(a["tolerance"]),
+                source=str(a["source"]),
             )
         for k, v in data.items():
             wb.add_data(k, v)
-        out_path = wb.write()
+        out_path = Path(
+            wb.save(
+                {
+                    "q0Anchor": "proton",
+                    "q0Value": q0_50_str,
+                    "q0AnchorReason": (
+                        "All derived q_0 scales, Borromean Dirac cavity eigenvalues, 2-loop QCD running, "
+                        "direct Unimodular-Cup CKM steps, Cottingham kernels, and discrete N eigenvalues use "
+                        "the proton pin q_0 = q_at(110)."
+                    ),
+                    "precisionMetadata": {
+                        "compute_dps": WORK_DPS,
+                        "output_dps": OUT_DPS,
+                        "guard_digits": WORK_DPS - OUT_DPS,
+                        "truncation_bound": "1e-85",
+                    },
+                }
+            )
+        )
+        out_path.chmod(0o644)
         print(f"Wrote witness: {out_path}")
 
     return 0 if all_passed else 1
