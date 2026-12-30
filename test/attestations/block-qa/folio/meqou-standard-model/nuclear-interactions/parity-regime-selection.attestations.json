@@ -1086,6 +1086,20 @@
         "severity": "minor",
         "evidence": "Regime 1: 'The factorization $a^Z b^{N-1}(a-b)$ is positive'.",
         "notes": "PROOF GAP: the theorem's displayed statement is only sign$(a^Z b^{N-1}) = (-1)^{A-1}$, and the proof establishes only that. Positivity of the full factorization additionally needs $a > b$, which is never stated or proved. It does hold -- I recomputed a = -h/2 = -0.1045302 and b = -3(q^2-1)(q^2+1)^2/(4q^3) = -0.6340338 from def:per-nucleon-channel-decomposition, giving a - b = +0.5295 -- but the block must say so."
+      },
+      {
+        "field_hash": {
+          "md": "1d997d2d5b95",
+          "ts": "429cd47ab31c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: narrowed to (-1)^{A-1} a^Z b^{N-1} > 0 for a < 0, b < 0 (removing the unproved (a - b) positivity claim) and verifying a < 0, b < 0 for all q > 1."
       }
     ],
     "trap-nonspeakable": [

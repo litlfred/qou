@@ -694,6 +694,20 @@
         "severity": "minor",
         "evidence": "Full-context read of prop:confinement-lp (primal, dual, B_3 vertex, caveat, quadratic extension). Verified the LP duality by hand: for min c^T x s.t. 1^T x = n, Gx >= 0 the dual is max n*y_0 s.t. y_0 + (G^T y)_j <= t_j, y >= 0 - exactly the displayed dual (the boundedness constraint x >= -M contributes no dual term as written, a minor omission). The signature (5,0,1) for the star pairing is consistent with the one-dimensional radical I verified independently for H_3 under convention D. TWO SELF-CONTRADICTIONS reported: (i) the Caveat section still says 'the Gram matrix acquires a negative eigenvalue' while the Quadratic-extension section, updated 2026-08-09, withdraws exactly that indefinite reading and states the form is positive SEMIdefinite, (5,0,1); (ii) the opening claims the LP recasting provides 'a rigorous proof of uniqueness', which the Caveat then denies by making B_3 only a local minimum with the global minimum elsewhere at tr_M = 0.",
         "notes": "'providing a rigorous proof of uniqueness' in the opening sentence is an unqualified maximum-strength claim that the block itself refutes four sections later ('The Borromean solution B_3 is a local minimum', global minimum at tr_M = 0), and no uniqueness argument appears anywhere in the block. NOT applied - correcting it requires deciding what the LP actually establishes. Proposed: 'providing an LP-duality characterisation of the selected operator', with the uniqueness claim dropped or scoped to the active-set vertex."
+      },
+      {
+        "field_hash": {
+          "md": "7dd11113ba5d",
+          "ts": "78251efb3d9c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely rewritten; 'providing a rigorous proof of uniqueness' and the contradictory negative-eigenvalue caveat were removed, and .md:38-42 proves explicitly that the LP optimum at z = q^3/(q^2+1) is 0 and does not alone select B_3."
       }
     ],
     "trap-nonspeakable": [
