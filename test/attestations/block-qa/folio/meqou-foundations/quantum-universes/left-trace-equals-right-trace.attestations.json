@@ -1,0 +1,61 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-universes/left-trace-equals-right-trace",
+    "path": "folio/meqou-foundations/quantum-universes/left-trace-equals-right-trace"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8574c840fc60",
+          "ts": "568af26bde5d",
+          "lean": "336e5708f7f3",
+          "lean_statement": "4effeac06928"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f12f8bd19f3a13a7700af8e538166344e7a47e0b",
+        "evidence": "Independent review 2026-12-29 (read-only subagent, own calculation, Lean statement read): equations (1), (2) and the loop chain redone by hand; statement matches QOU.Core.FunctorialModels.ThreeAxiomUniverse.traces_eq (snakes, any j : B to A, any f)."
+      },
+      {
+        "field_hash": {
+          "md": "876a08c9e009",
+          "ts": "f0e8cd126b0d",
+          "lean": "c4767c9968ed",
+          "lean_statement": "2b2f7f1fd13f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "dd70c4a92850f6e686ab1f0a3f498aec3e83df92",
+        "evidence": "Independent review 2026-12-29 (separate reviewing agent, sources read, not compiled by it): PASS. StrandUniverse.traces_eq has the same two snakes and hypothesis 2; ObservableUniverse.traces_eq gives the W0 sentence."
+      },
+      {
+        "field_hash": {
+          "md": "4c9393a805a8",
+          "ts": "f0e8cd126b0d",
+          "lean": "c4767c9968ed",
+          "lean_statement": "2b2f7f1fd13f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "d7c37b5e2ef8a5b359c15213a725e649a7f0bcb4",
+        "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md 876a08c9e009) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29."
+      }
+    ]
+  }
+}

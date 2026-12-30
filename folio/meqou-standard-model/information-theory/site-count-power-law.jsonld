@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-site-count-power-law",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:site-count-power-law",
+  "kind": "proposition",
+  "title": "A constant correction to the ideal gas law needs a power law in the site count",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/def-quantum-pressure"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-site-count-power-law"
+  ],
+  "tags": [
+    "ideal-gas",
+    "statistical-mechanics",
+    "equation-of-state",
+    "obstruction"
+  ],
+  "leanRef": "qou:QOU.Information.SiteCountPowerLaw.power_law_every_item",
+  "text": "site-count-power-law.md",
+  "provenance": "authored"
+}

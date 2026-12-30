@@ -1,0 +1,78 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/figure-eight-quartic-complex-volume",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/figure-eight-quartic-complex-volume"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c006d5545211",
+          "ts": "d83230c84dd6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:26:56.917Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "Verified 1-to-1 against QOU.Knot.FigureEightQuarticCoefficient (FigureEightQuarticCoefficient.lean:72-112, sorry-free): a2_eq_neg_tau_div_four, a4_eq_neg_v3_div_eight, V41quartic_even, and imV41quartic matching the explicitly scoped statement and proof."
+      },
+      {
+        "field_hash": {
+          "md": "d10f88f883f8",
+          "ts": "ff89421e7a62",
+          "lean": "535928544204",
+          "lean_statement": "b61e7236a66c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14397",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:14:17.227Z",
+        "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
+        "notes": "Re-review after PR #14397 (jargon/one-voice, #14394). Only change: the remark after the proof (lines 28-34) no longer says 'not formalised'/'the formalisation checks'; it now says what is proved (a_2 = -tau/4, a_4 = -v_3/8, the imaginary-part formula) and that tau, v_3 are inputs to the lemma; the a_6 value is marked numerical; the formalisation status moved to a .ts authorNote. Statement and proof (lines 1-27) unchanged; lean.ref QOU.Knot.FigureEightQuarticCoefficient.a4_eq_neg_v3_div_eight (lean/QOU/Transcendental/BraidKnotOctonion/FigureEightQuarticCoefficient.lean) still proves exactly these relations from tau, v_3 as definitions. Scope (inputs, stops at u^4, no closed form) remains in mathematical words. Earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "068ea6a42d1f",
+          "ts": "ff89421e7a62",
+          "lean": "21873712dda4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T14:08:23.000Z",
+        "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
+        "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.Knot.FigureEightQuarticCoefficient.a₄_eq_neg_v₃_div_eight (read from folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightQuarticCoefficient/A₄EqNegV₃DivEight.lean). Lean: a4 = -v3/8. The edit deletes the redundant tag '; a numerical value' inside a parenthesis about the sixth coefficient; the numbers 0.01844 i and sqrt3/90 ≈ 0.01925 and the conclusion that the closed form is not the sixth coefficient are unchanged.",
+        "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
+      },
+      {
+        "field_hash": {
+          "md": "554886b34454",
+          "ts": "4f0718afd91e",
+          "lean": "3f033d6e39b6",
+          "lean_statement": "1c2c28dc80d5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "b00aec6b0f5eb1d607d1476ae6fd7834e33caf34",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

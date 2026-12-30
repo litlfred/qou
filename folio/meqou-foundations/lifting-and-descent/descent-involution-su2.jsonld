@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/ex-descent-involution-su2",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:descent-involution-su2",
+  "kind": "example",
+  "title": "Descent projection for $\\mathrm{SU}(2)$",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-descent-involution",
+    "papers/meqou-foundations/blocks/ex-jet-prolongation-su2"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-descent-involution",
+  "tags": [
+    "su2",
+    "descent",
+    "involution",
+    "equivariant"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.SL2Coordinate.descent_every_item",
+  "text": "descent-involution-su2.md",
+  "provenance": "authored"
+}

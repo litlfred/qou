@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/thm-aether-parameter-unique",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:aether-parameter-unique",
+  "kind": "theorem",
+  "title": "Uniqueness of the aether deformation parameter",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-aether-parameter-exists",
+    "papers/meqou-foundations/blocks/prop-braiding-eigenvalue-extraction",
+    "papers/meqou-foundations/blocks/prop-positive-definite-dagger"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-aether-parameter-unique"
+  ],
+  "tags": [
+    "uniqueness",
+    "substrate",
+    "deformation"
+  ],
+  "leanRef": "qou:QOU.AetherParameterAlgebra.aether_parameter_every_item",
+  "text": "substrate-parameter-unique.md",
+  "leanSource": "substrate-parameter-unique.lean",
+  "provenance": "authored"
+}

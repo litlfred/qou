@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/volume-form-root-of-q",
+    "path": "folio/meqou-foundations/quantum-observable-universes/volume-form-root-of-q"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "894082d624a6",
+          "ts": "e4ce2b428d52",
+          "lean": "d8a928e1c52d",
+          "lean_statement": "7eec95920f75"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "2c252fb58ae712f58f401dda943031c22157119b",
+        "evidence": "PASS by two fresh reviewers who did not write the block and saw only the page, the proof and the two Lean files (the second also the model paragraph of def:flavoured-quantum-observable-universe). Items 1 to 4 match the Lean statement; the written proof was recomputed with a computer algebra system; the first reviewer compiled both Lean files (axioms propext, Classical.choice, Quot.sound).",
+        "notes": "Reviewer 1: six minor points, among them a false remark that the theorem does not apply to the diagonal model; all fixed. Reviewer 2 read the fixed text and passed it with minor points: p^6 = 1 exception, chirality only for q^2 != 1, basis 1, x to be named, k-th root sentence not in Lean but immediate. The first three were then applied in the reviewer's wording; the text after that last edit was not read again by a reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "620555e2144e",
+          "ts": "e4ce2b428d52",
+          "lean": "d8a928e1c52d",
+          "lean_statement": "7eec95920f75"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "d7c37b5e2ef8a5b359c15213a725e649a7f0bcb4",
+        "evidence": "Carried over, not a fresh review. The pass of agent:independent-review-2026-12-29 at None (md 7939c67712f4) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29."
+      }
+    ]
+  }
+}

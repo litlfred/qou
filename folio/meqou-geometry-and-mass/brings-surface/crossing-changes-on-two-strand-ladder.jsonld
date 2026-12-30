@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-crossing-changes-on-two-strand-ladder",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:crossing-changes-on-two-strand-ladder",
+  "kind": "proposition",
+  "title": "Crossing changes along the two-strand torus ladder",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-generation-completeness"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-crossing-changes-on-two-strand-ladder"
+  ],
+  "tags": [
+    "brings-surface",
+    "braids",
+    "crossing-change",
+    "unknotting"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.two_strand_ladder_every_item",
+  "text": "crossing-changes-on-two-strand-ladder.md",
+  "provenance": "authored"
+}

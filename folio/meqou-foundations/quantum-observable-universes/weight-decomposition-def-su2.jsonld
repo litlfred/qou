@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/ex-weight-decomposition-def-su2",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:weight-decomposition-def-su2",
+  "kind": "example",
+  "title": "Horizontal and vertical $1$-forms on $\\mathrm{SU}(2)$",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-weight-decomposition",
+    "papers/meqou-foundations/blocks/ex-maximal-torus-su2",
+    "papers/meqou-foundations/blocks/ex-higher-forms-su2"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-weight-decomposition",
+  "tags": [
+    "su2",
+    "weight",
+    "decomposition"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.SL2Coordinate.weight_decomposition_every_item",
+  "text": "weight-decomposition-def-su2.md",
+  "provenance": "authored"
+}

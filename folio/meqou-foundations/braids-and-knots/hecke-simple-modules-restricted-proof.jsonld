@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-hecke-simple-modules-restricted",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-simple-modules-restricted",
+  "kind": "proof",
+  "title": "Proof of the classification of the simple modules of $H_n(R, q)$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-simple-modules-restricted",
+    "papers/meqou-foundations/blocks/prop-murphy-basis",
+    "papers/meqou-foundations/blocks/prop-hecke-standard-basis"
+  ],
+  "cites": [
+    "references/dipper-james1986",
+    "references/azumaya1951"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.MurphyRestricted.simple_modules_every_item",
+  "leanVerified": true,
+  "text": "hecke-simple-modules-restricted-proof.md",
+  "provenance": "authored"
+}

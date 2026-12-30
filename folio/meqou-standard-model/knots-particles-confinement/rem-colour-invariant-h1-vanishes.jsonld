@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-colour-invariant-h1-vanishes",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:colour-invariant-h1-vanishes",
+  "kind": "remark",
+  "title": "Colour-invariant classes in the first cohomology of Bring's surface vanish",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-three-generations-even-ladder",
+    "papers/meqou-foundations/blocks/def-brings-surface"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-three-generations-even-ladder",
+  "tags": [
+    "leptons",
+    "generations",
+    "s5",
+    "conditional"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.ColourInvariantPieces.colour_invariant_every_item",
+  "text": "rem-colour-invariant-h1-vanishes.md",
+  "provenance": "authored"
+}

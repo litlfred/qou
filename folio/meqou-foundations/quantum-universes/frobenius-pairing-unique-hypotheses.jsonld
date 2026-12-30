@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-frobenius-pairing-unique-hypotheses",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:frobenius-pairing-unique-hypotheses",
+  "kind": "remark",
+  "title": "Both hypotheses of Frobenius-pairing uniqueness are needed",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-frobenius-pairing-unique"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-frobenius-pairing-unique",
+  "tags": [
+    "uniqueness",
+    "frobenius-pairing",
+    "counterexample"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.FrobeniusPairingHypotheses.pairing_hypotheses_every_item",
+  "text": "frobenius-pairing-unique-hypotheses.md",
+  "provenance": "authored"
+}

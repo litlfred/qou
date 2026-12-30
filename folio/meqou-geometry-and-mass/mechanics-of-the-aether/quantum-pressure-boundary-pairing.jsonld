@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-quantum-pressure-boundary-pairing",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quantum-pressure-boundary-pairing",
+  "kind": "proposition",
+  "title": "The boundary pairing of the quantum pressure on a network",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/def-quantum-pressure",
+    "papers/meqou-foundations/blocks/def-categorical-q-ext-deriv",
+    "papers/meqou-foundations/blocks/def-frobenius-pairing",
+    "papers/meqou-foundations/blocks/prop-kron-reduction",
+    "papers/meqou-geometry-and-mass/blocks/prop-discrete-quantum-pressure"
+  ],
+  "cites": [
+    "references/curtis-ingerman-morrow1998",
+    "references/dorfler-bullo2013",
+    "references/yekutieli2015"
+  ],
+  "tags": [
+    "quantum-pressure",
+    "boundary",
+    "frobenius",
+    "kron-reduction",
+    "electrical-network",
+    "dirichlet-to-neumann"
+  ],
+  "leanRef": "qou:QOU.Information.BoundaryPairing.boundary_pairing_every_item",
+  "text": "quantum-pressure-boundary-pairing.md",
+  "provenance": "authored"
+}

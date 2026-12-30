@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-reeb-bundle-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:reeb-bundle-remark",
+  "kind": "remark",
+  "title": "The three structures of the Reeb bundle",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-reeb-bundle",
+    "papers/meqou-foundations/blocks/def-exceptional-divisor",
+    "papers/meqou-foundations/blocks/ex-q-reeb-vector-field"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-reeb-bundle",
+  "text": "reeb-bundle-remark.md",
+  "provenance": "authored"
+}

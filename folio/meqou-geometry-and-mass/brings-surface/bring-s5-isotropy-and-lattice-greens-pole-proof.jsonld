@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-bring-s5-isotropy-and-lattice-greens-pole",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-s5-isotropy-and-lattice-greens-pole",
+  "kind": "proof",
+  "title": "Transposition two-transitivity on $R^5$, Newton polarization on $W_4$, discrete Helmholtz pole cancellation, and Bernoulli growing-mode exclusion",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-bring-s5-isotropy-and-lattice-greens-pole",
+    "papers/meqou-geometry-and-mass/blocks/thm-hyperelliptic-z5-classification"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BringS5IsotropyEveryItem.bring_isotropy_green_every_item",
+  "leanVerified": true,
+  "text": "bring-s5-isotropy-and-lattice-greens-pole-proof.md",
+  "provenance": "authored"
+}

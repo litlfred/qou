@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "obukhov1941",
+  "type": "article-journal",
+  "title": "On the distribution of energy in the spectrum of turbulent flow",
+  "author": [
+    {
+      "family": "Obukhov",
+      "given": "A. M."
+    }
+  ],
+  "container-title": "Doklady Akademii Nauk SSSR",
+  "volume": "32",
+  "page": "22-24",
+  "issued": {
+    "date-parts": [
+      [
+        1941
+      ]
+    ]
+  },
+  "URL": "https://en.wikipedia.org/wiki/Alexander_Obukhov",
+  "note": "Checked 2026-12-29 against two secondary references: Comptes Rendus (Doklady) de l'Académie des Sciences de l'URSS 32, 19 (Edinburgh turbulence notes) and, for the Russian original, Dokl. Akad. Nauk SSSR 32, 22-24 (biography at the URL). Full text not read."
+}

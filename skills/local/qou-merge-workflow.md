@@ -301,7 +301,7 @@ ephemeral.
    rather than restating the policy in their own words.
 
 8b. **Generated indices are regenerated, never merged by hand.** On a
-   conflict in `folio/quantum-observable-universe/notation/definition-index.md`,
+   conflict in `folio/meqou-annexes/notation/definition-index.md`,
    `volume-index-*.md` or `notation-sources.md`, resolve the conflict, then run
    `bun scripts/gen-volume-indices.ts` and commit its output;
    `bun scripts/gen-volume-indices.ts --check` must exit 0 before the head
@@ -586,7 +586,7 @@ and must not weaken it.
   prepares the merge of) a PR whose author is not `litlfred`, it must, in the
   same PR or an immediate follow-up: add the contributor to
   `paperIdentity.authors` in
-  [`folio/quantum-observable-universe/identity.ts`](../../folio/quantum-observable-universe/identity.ts)
+  [`folio/meqou-foundations/identity.ts`](../../folio/meqou-foundations/identity.ts)
   and a row to [`CONTRIBUTORS.md`](../../CONTRIBUTORS.md) naming the PR. Ask the
   contributor how they want to be named; default to their GitHub login.
 - **Agent attribution is not authorship.** Commits and PRs written by agents

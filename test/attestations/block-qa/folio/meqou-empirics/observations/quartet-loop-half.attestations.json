@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/quartet-loop-half",
+    "path": "folio/meqou-empirics/observations/quartet-loop-half"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3fd82f527ac7",
+          "ts": "9cb31a92af9f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-main-health-2026-12-24",
+          "version": "v1"
+        },
+        "reviewed_tree": "df171e2640e2ce3651d5848e67446e1b68784dbc",
+        "evidence": "Independent review of QOU.Nuclear.QuartetLoopHalf vs narrative statement and proof. Under QuartetBondsCloseLoop q ub uQ ((q^2+1)^2*ub = 2*q^2, (q^2+1)*uQ = 2*q): item 1 matches quartet_share_eq_loop_mul ((q^2+1)*(q*uQ) = (q^2+1)^2*ub); item 2 matches loop_increment ((q^2+1)^2*(uQ-ub) = 2*q*(q^2-q+1)); item 3 matches loop_increment_half_defect ((q^2+1)^2*(1-2*(uQ-ub)) = (q-1)^4), loop_increment_le_half (2*(uQ-ub) <= 1), and loop_increment_eq_half_iff (2*(uQ-ub) = 1 <-> q = 1) over an ordered commutative ring. Non-vacuous, no sorry or axiom."
+      },
+      {
+        "field_hash": {
+          "md": "3fd82f527ac7",
+          "ts": "57d6949a1f1c",
+          "lean": "0d939add0633",
+          "lean_statement": "5442b05a3c0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "d46d9fe90b3756644660c6deccc78f2ca108150a",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

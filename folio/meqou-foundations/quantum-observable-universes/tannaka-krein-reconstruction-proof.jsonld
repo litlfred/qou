@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-tannaka-krein-reconstruction",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:tannaka-krein-reconstruction",
+  "kind": "proof",
+  "title": "Proof of Tannaka--Krein reconstruction of the quantum gauge group",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-tannaka-krein-reconstruction",
+    "papers/meqou-foundations/blocks/prop-braiding-eigenvalue-extraction",
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/def-quantum-su2"
+  ],
+  "leanRef": "qou:QOU.tannaka_krein_every_item",
+  "text": "tannaka-krein-reconstruction-proof.md",
+  "provenance": "authored"
+}

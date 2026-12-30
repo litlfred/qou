@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/knots-particles-confinement/nucleon-word-characters",
+    "path": "folio/meqou-standard-model/knots-particles-confinement/nucleon-word-characters"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "93dd3967ce3a",
+          "ts": "7281119bd240",
+          "lean": "6bf39b4c1900",
+          "lean_statement": "50317d413c15"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0cf0518d0f466db7f141d23185ee3c800fb30e65",
+        "evidence": "Statement, narrative proof and QOU.Confinement.four_term_pair_nucleon read together. All five identities match, with q*qi = 1 for the unit q. Limit: Lean takes the character values of the letters as definitions (symUp = q, symDown = q - h, symMixed2 = 2q - h, and the alternating ones) and proves the products; that sigma -> q and sigma -> -q^-1 extend to ring maps on H_3(q) is argued in the narrative only. Not compiled in this review."
+      },
+      {
+        "field_hash": {
+          "md": "93dd3967ce3a",
+          "ts": "5e442aa0565d",
+          "lean": "a8300635f527",
+          "lean_statement": "7f4fc7f13611"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "98c1aec3ca3d63b8212ba88c9d079842dfbfdcd6",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

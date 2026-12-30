@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-markov-gram-star-positive",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:markov-gram-star-positive",
+  "kind": "proof",
+  "title": "Proof that the Markov–Gram star form is positive semidefinite",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-markov-gram-star-positive",
+    "papers/meqou-geometry-and-mass/blocks/prop-frobenius-gram-matrix",
+    "papers/meqou-geometry-and-mass/blocks/prop-h3-markov-wenzl-weights",
+    "papers/meqou-foundations/blocks/prop-hoefsmit-seminormal-form"
+  ],
+  "cites": [
+    "references/grcar2011"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.ThreeStrandGram.star_form_every_item",
+  "text": "markov-gram-star-positive-proof.md",
+  "provenance": "authored"
+}

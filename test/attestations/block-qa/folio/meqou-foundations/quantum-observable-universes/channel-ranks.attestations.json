@@ -1,0 +1,93 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/channel-ranks",
+    "path": "folio/meqou-foundations/quantum-observable-universes/channel-ranks"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T01:21:46Z",
+        "reviewed_sha": "7849b9ed6105ac8775f433fb1054957713929f66",
+        "field_hash": {
+          "md": "730ed26cca6f",
+          "ts": "0b96cff0ecda",
+          "proof_md": "b246b159a3ab"
+        },
+        "result": "pass",
+        "evidence": "Full reading at 6d287b74ea, then the changes up to this commit. Items 1 and 2 are channels_of_self_dual, item 3 is channel_ranks, condition (N) is rankNaturality_iff, the example is channel_ranks_super; all four were compiled at this commit and depend only on propext, Classical.choice and Quot.sound. The proof was checked by hand. Not vacuous: thm:universe-with-given-loop-value gives models with delta and delta^2 - 4 not zero divisors, for example the rationals with a = 2. A first reading found two sentences without a needed condition; both now carry it (delta and delta^2 - 4 not zero divisors for the channel ranks of the crossing; an algebraically closed field for the occurrence of every rank n >= 2, which is cited, not proved). Two-strand chirality is a hypothesis in Lean and part of the definition in the text; the author note says so."
+      },
+      {
+        "field_hash": {
+          "md": "e36de563b896",
+          "ts": "be9480cd628f",
+          "lean": "75975b69def0",
+          "lean_statement": "80bf3bf8e1ad"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "9e756c7864f884a71e14a8fb09b5fe76abdadb66",
+        "evidence": "Items 1 to 3 and the example are unchanged and match channel_ranks. Only the sentence on every rank changed: it now links prop:fibre-functors-from-forms (exists_fibre_complex, exists_fibre_of_root) in place of a citation, and names the crossing of the Temperley-Lieb category."
+      },
+      {
+        "field_hash": {
+          "md": "f7bbcd673866",
+          "ts": "be9480cd628f",
+          "lean": "75975b69def0",
+          "lean_statement": "80bf3bf8e1ad"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:voice-restale-review-2026-12-27b",
+          "version": "v1"
+        },
+        "reviewed_tree": "47b0c70d40eef97ab31625736124e03038c8b75b",
+        "evidence": "Voice-only edit on top of current main text; statement, proof and Lean unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "f7bbcd673866",
+          "ts": "096694cbab66",
+          "lean": "19f259ee1a27",
+          "lean_statement": "7b5eb45b8077"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e70d73ba12093ec851a62b91bf966875cc2e914a",
+        "evidence": "Read the page, its proof and the Lean theorem named by lean.ref side by side on 2026-12-28 (issue 21150): the theorem is one conjunction with a conjunct for each item of the statement, under the hypotheses the page states; the proof in the text uses the same steps as the Lean proof. Axioms propext, Classical.choice, Quot.sound at most."
+      },
+      {
+        "field_hash": {
+          "md": "130664ccda39",
+          "ts": "096694cbab66",
+          "lean": "3d26c3d4d214",
+          "lean_statement": "7b5eb45b8077"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:claude-opus-5-6 at None (md f7bbcd673866) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      }
+    ]
+  }
+}

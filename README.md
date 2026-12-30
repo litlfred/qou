@@ -9,7 +9,7 @@ with machine-checked **Lean 4** formalization, **content-object architecture**
 platform for browsing, reviewing, and exploring the work.
 
 > **This is a work in progress.** Meaningful contributions are welcome.
-> Start with the [Authors' Note](folio/quantum-observable-universe/authors-note/authors-note-status.md),
+> Start with the [Authors' Note](folio/meqou-foundations/authors-note/authors-note-status.md),
 > which says where the open problems are and how the model's numbers compare
 > with experiment, then read [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -22,7 +22,7 @@ platform for browsing, reviewing, and exploring the work.
 | **Lean library** | [Rendered declarations and source](https://litlfred.github.io/qou/en/lean/) |
 | **QA reports** | [`qa-reports` branch](https://github.com/litlfred/qou/tree/cat/cat-harness/qa-reports), one report per commit |
 | **Workplan** | [Plans and work](https://litlfred.github.io/qou/en/beans/): the open work items, rendered (source: the [`cat/cat-harness/beans`](../../tree/cat/cat-harness/beans) branch) |
-| **Status and accuracy** | [Authors' Note: a work in progress](folio/quantum-observable-universe/authors-note/authors-note-status.md) |
+| **Status and accuracy** | [Authors' Note: a work in progress](folio/meqou-foundations/authors-note/authors-note-status.md) |
 | **How to contribute** | [CONTRIBUTING.md](CONTRIBUTING.md) · [Contributors](CONTRIBUTORS.md) |
 | **License** | [CC BY 4.0](LICENSE) |
 | **Observational scorecard** | [ACCURACY.md](ACCURACY.md) (`1 ppQ` floor & CODATA / PDG / AME2020 comparison) |
@@ -62,7 +62,7 @@ and shows `—` for a chapter that has not been published.
 
 <!-- folio:toc:begin -->
 
-### The Mechanics, Elements, and Empirics of Quantum Observable Universes
+### Models and Empirics of Quantum Observable Universes
 
 [`folio/quantum-observable-universe/`](folio/quantum-observable-universe/) · [full PDF](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/quantum-observable-universe.pdf)
 
@@ -70,67 +70,68 @@ and shows `—` for a chapter that has not been published.
 
 | # | Chapter | Source | PDF |
 |---|---------|--------|-----|
-| — | Introduction | [`introduction/`](folio/quantum-observable-universe/introduction/) | [introduction.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/introduction.pdf) |
-| — | Author's Note | [`authors-note/`](folio/quantum-observable-universe/authors-note/) | [authors-note.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/authors-note.pdf) |
+| — | Introduction | [`introduction/`](folio/meqou-foundations/introduction/) | [introduction.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/introduction.pdf) |
+| — | Author's Note | [`authors-note/`](folio/meqou-foundations/authors-note/) | [authors-note.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/authors-note.pdf) |
 
 #### Vol I · Mechanics
 
 | # | Chapter | Source | PDF |
 |---|---------|--------|-----|
-| I.1 | Quantum Universes | [`quantum-universes/`](folio/quantum-observable-universe/quantum-universes/) | [quantum-universes.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/quantum-universes.pdf) |
-| I.2 | Dynamics of the Vacuum | [`dynamics-of-the-vacuum/`](folio/quantum-observable-universe/dynamics-of-the-vacuum/) | [dynamics-of-the-vacuum.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/dynamics-of-the-vacuum.pdf) |
-| I.3 | Quantum Observable Universes | [`quantum-observable-universes/`](folio/quantum-observable-universe/quantum-observable-universes/) | [quantum-observable-universes.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/quantum-observable-universes.pdf) |
-| I.4 | Models of QOUs | [`models-of-qous/`](folio/quantum-observable-universe/models-of-qous/) | [models-of-qous.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/models-of-qous.pdf) |
-| I.5 | Lifting and Descent | [`lifting-and-descent/`](folio/quantum-observable-universe/lifting-and-descent/) | [lifting-and-descent.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/lifting-and-descent.pdf) |
-| I.6 | Braids and Knots | [`braids-and-knots/`](folio/quantum-observable-universe/braids-and-knots/) | [braids-and-knots.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/braids-and-knots.pdf) |
-| I.7 | Quantum Networks and Entanglement | [`quantum-networks-and-entanglement/`](folio/quantum-observable-universe/quantum-networks-and-entanglement/) | [quantum-networks-and-entanglement.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/quantum-networks-and-entanglement.pdf) |
-| I.8 | $q$-Geometry | [`q-geometry/`](folio/quantum-observable-universe/q-geometry/) | [q-geometry.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/q-geometry.pdf) |
-| I.9 | Bring's Surface | [`brings-surface/`](folio/quantum-observable-universe/brings-surface/) | [brings-surface.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/brings-surface.pdf) |
-| I.10 | The Mass Endomorphism | [`mass-endomorphism/`](folio/quantum-observable-universe/mass-endomorphism/) | [mass-endomorphism.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mass-endomorphism.pdf) |
-| I.11 | q-Hyperbolic Geometry | [`climax-volume-mass/`](folio/quantum-observable-universe/climax-volume-mass/) | [climax-volume-mass.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/climax-volume-mass.pdf) |
-| I.12 | Mechanics of the Aether | [`mechanics-of-the-aether/`](folio/quantum-observable-universe/mechanics-of-the-aether/) | [mechanics-of-the-aether.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mechanics-of-the-aether.pdf) |
+| I.1 | Quantum Universes | [`quantum-universes/`](folio/meqou-foundations/quantum-universes/) | [quantum-universes.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/quantum-universes.pdf) |
+| I.2 | Dynamics of the Vacuum | [`dynamics-of-the-vacuum/`](folio/meqou-foundations/dynamics-of-the-vacuum/) | [dynamics-of-the-vacuum.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/dynamics-of-the-vacuum.pdf) |
+| I.3 | Quantum Observable Universes | [`quantum-observable-universes/`](folio/meqou-foundations/quantum-observable-universes/) | [quantum-observable-universes.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/quantum-observable-universes.pdf) |
+| I.4 | Models of QOUs | [`models-of-qous/`](folio/meqou-foundations/models-of-qous/) | [models-of-qous.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/models-of-qous.pdf) |
+| I.5 | Lifting and Descent | [`lifting-and-descent/`](folio/meqou-foundations/lifting-and-descent/) | [lifting-and-descent.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/lifting-and-descent.pdf) |
+| I.6 | Braids and Knots | [`braids-and-knots/`](folio/meqou-foundations/braids-and-knots/) | [braids-and-knots.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/braids-and-knots.pdf) |
+| I.7 | Quantum Networks and Entanglement | [`quantum-networks-and-entanglement/`](folio/meqou-foundations/quantum-networks-and-entanglement/) | [quantum-networks-and-entanglement.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/quantum-networks-and-entanglement.pdf) |
+| I.8 | $q$-Geometry | [`q-geometry/`](folio/meqou-geometry-and-mass/q-geometry/) | [q-geometry.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/q-geometry.pdf) |
+| I.9 | Bring's Surface | [`brings-surface/`](folio/meqou-geometry-and-mass/brings-surface/) | [brings-surface.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/brings-surface.pdf) |
+| I.10 | The Mass Endomorphism | [`mass-endomorphism/`](folio/meqou-geometry-and-mass/mass-endomorphism/) | [mass-endomorphism.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mass-endomorphism.pdf) |
+| I.11 | q-Hyperbolic Geometry | [`climax-volume-mass/`](folio/meqou-geometry-and-mass/climax-volume-mass/) | [climax-volume-mass.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/climax-volume-mass.pdf) |
+| I.12 | Mechanics of the Aether | [`mechanics-of-the-aether/`](folio/meqou-geometry-and-mass/mechanics-of-the-aether/) | [mechanics-of-the-aether.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mechanics-of-the-aether.pdf) |
 
-#### Vol II · Elements
+#### Vol II · The Standard Model and Matter
 
 | # | Chapter | Source | PDF |
 |---|---------|--------|-----|
-| II.1 | Particles | [`particles-defined/`](folio/quantum-observable-universe/particles-defined/) | [particles-defined.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/particles-defined.pdf) |
-| II.2 | Forces and Charges | [`sm-forces-and-charges/`](folio/quantum-observable-universe/sm-forces-and-charges/) | [sm-forces-and-charges.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/sm-forces-and-charges.pdf) |
-| II.3 | QED | [`sm-qed/`](folio/quantum-observable-universe/sm-qed/) | [sm-qed.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/sm-qed.pdf) |
-| II.4 | QCD | [`sm-qcd/`](folio/quantum-observable-universe/sm-qcd/) | [sm-qcd.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/sm-qcd.pdf) |
-| II.5 | The Weak Force | [`sm-weak-force/`](folio/quantum-observable-universe/sm-weak-force/) | [sm-weak-force.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/sm-weak-force.pdf) |
-| II.6 | One Generation | [`sm-one-generation/`](folio/quantum-observable-universe/sm-one-generation/) | [sm-one-generation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/sm-one-generation.pdf) |
-| II.7 | Knots, Particles, and Confinement | [`knots-particles-confinement/`](folio/quantum-observable-universe/knots-particles-confinement/) | [knots-particles-confinement.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/knots-particles-confinement.pdf) |
-| II.8 | The Eightfold Way and Flavor Structure | [`eightfold-way/`](folio/quantum-observable-universe/eightfold-way/) | [eightfold-way.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/eightfold-way.pdf) |
-| II.9 | Mass Analysis | [`mass-theory/`](folio/quantum-observable-universe/mass-theory/) | [mass-theory.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mass-theory.pdf) |
-| II.10 | Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower | [`mass-habiro-plancherel/`](folio/quantum-observable-universe/mass-habiro-plancherel/) | [mass-habiro-plancherel.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mass-habiro-plancherel.pdf) |
-| II.11 | Post-Wall Archimedean Period and Three-Calibration Realisation | [`mass-archimedean-realisation/`](folio/quantum-observable-universe/mass-archimedean-realisation/) | [mass-archimedean-realisation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mass-archimedean-realisation.pdf) |
-| II.12 | Nuclear Interactions and Binding | [`nuclear-interactions/`](folio/quantum-observable-universe/nuclear-interactions/) | [nuclear-interactions.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/nuclear-interactions.pdf) |
-| II.13 | Molecular Construction from Nucleon Braids | [`molecular-construction/`](folio/quantum-observable-universe/molecular-construction/) | [molecular-construction.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/molecular-construction.pdf) |
-| II.14 | Organic Chemistry from Hopf Chains | [`organic-chemistry/`](folio/quantum-observable-universe/organic-chemistry/) | [organic-chemistry.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/organic-chemistry.pdf) |
-| II.15 | Gravity and Spacetime Emergence | [`gravity-spacetime/`](folio/quantum-observable-universe/gravity-spacetime/) | [gravity-spacetime.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/gravity-spacetime.pdf) |
-| II.16 | Fluid Dynamics of the Brane | [`fluid-dynamics/`](folio/quantum-observable-universe/fluid-dynamics/) | [fluid-dynamics.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/fluid-dynamics.pdf) |
-| II.17 | Stochastic Mechanics | [`stochastic-mechanics/`](folio/quantum-observable-universe/stochastic-mechanics/) | [stochastic-mechanics.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/stochastic-mechanics.pdf) |
-| II.18 | Information-Theoretic Perspectives | [`information-theory/`](folio/quantum-observable-universe/information-theory/) | [information-theory.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/information-theory.pdf) |
-| II.19 | Measurement and Observation | [`measurement-observation/`](folio/quantum-observable-universe/measurement-observation/) | [measurement-observation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/measurement-observation.pdf) |
+| II.1 | Particles | [`particles-defined/`](folio/meqou-standard-model/particles-defined/) | [particles-defined.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/particles-defined.pdf) |
+| II.2 | Forces and Charges | [`sm-forces-and-charges/`](folio/meqou-standard-model/sm-forces-and-charges/) | [sm-forces-and-charges.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/sm-forces-and-charges.pdf) |
+| II.3 | QED | [`sm-qed/`](folio/meqou-standard-model/sm-qed/) | [sm-qed.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/sm-qed.pdf) |
+| II.4 | QCD | [`sm-qcd/`](folio/meqou-standard-model/sm-qcd/) | [sm-qcd.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/sm-qcd.pdf) |
+| II.5 | The Weak Force | [`sm-weak-force/`](folio/meqou-standard-model/sm-weak-force/) | [sm-weak-force.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/sm-weak-force.pdf) |
+| II.6 | One Generation | [`sm-one-generation/`](folio/meqou-standard-model/sm-one-generation/) | [sm-one-generation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/sm-one-generation.pdf) |
+| II.7 | Knots, Particles, and Confinement | [`knots-particles-confinement/`](folio/meqou-standard-model/knots-particles-confinement/) | [knots-particles-confinement.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/knots-particles-confinement.pdf) |
+| II.8 | The Eightfold Way and Flavor Structure | [`eightfold-way/`](folio/meqou-standard-model/eightfold-way/) | [eightfold-way.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/eightfold-way.pdf) |
+| II.9 | Mass Analysis | [`mass-theory/`](folio/meqou-standard-model/mass-theory/) | [mass-theory.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mass-theory.pdf) |
+| II.10 | Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower | [`mass-habiro-plancherel/`](folio/meqou-standard-model/mass-habiro-plancherel/) | [mass-habiro-plancherel.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mass-habiro-plancherel.pdf) |
+| II.11 | Post-Wall Archimedean Period and Three-Calibration Realisation | [`mass-archimedean-realisation/`](folio/meqou-standard-model/mass-archimedean-realisation/) | [mass-archimedean-realisation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mass-archimedean-realisation.pdf) |
+| II.12 | Nuclear Interactions and Binding | [`nuclear-interactions/`](folio/meqou-standard-model/nuclear-interactions/) | [nuclear-interactions.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/nuclear-interactions.pdf) |
+| II.13 | Molecular Construction from Nucleon Braids | [`molecular-construction/`](folio/meqou-standard-model/molecular-construction/) | [molecular-construction.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/molecular-construction.pdf) |
+| II.14 | Organic Chemistry from Hopf Chains | [`organic-chemistry/`](folio/meqou-standard-model/organic-chemistry/) | [organic-chemistry.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/organic-chemistry.pdf) |
+| II.15 | Gravity and Spacetime Emergence | [`gravity-spacetime/`](folio/meqou-standard-model/gravity-spacetime/) | [gravity-spacetime.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/gravity-spacetime.pdf) |
+| II.16 | Fluid Dynamics of the Brane | [`fluid-dynamics/`](folio/meqou-geometry-and-mass/fluid-dynamics/) | [fluid-dynamics.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/fluid-dynamics.pdf) |
+| II.17 | Stochastic Mechanics | [`stochastic-mechanics/`](folio/meqou-standard-model/stochastic-mechanics/) | [stochastic-mechanics.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/stochastic-mechanics.pdf) |
+| II.18 | Information-Theoretic Perspectives | [`information-theory/`](folio/meqou-standard-model/information-theory/) | [information-theory.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/information-theory.pdf) |
+| II.19 | Measurement and Observation | [`measurement-observation/`](folio/meqou-standard-model/measurement-observation/) | [measurement-observation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/measurement-observation.pdf) |
 
 #### Vol III · Empirics
 
 | # | Chapter | Source | PDF |
 |---|---------|--------|-----|
-| III.1 | Predicted Particle Spectra | [`predicted-spectra/`](folio/quantum-observable-universe/predicted-spectra/) | [predicted-spectra.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/predicted-spectra.pdf) |
-| III.2 | Physical Observations | [`observations/`](folio/quantum-observable-universe/observations/) | [observations.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/observations.pdf) |
-| III.3 | Pre-Registered Predictions and Falsifiers | [`predictions-and-falsifiers/`](folio/quantum-observable-universe/predictions-and-falsifiers/) | [predictions-and-falsifiers.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/predictions-and-falsifiers.pdf) |
-| A | Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas | [`appendix-knot-periodic-table/`](folio/quantum-observable-universe/appendix-knot-periodic-table/) | [appendix-knot-periodic-table.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-knot-periodic-table.pdf) |
-| B | Computational and Dual-Certificate Algorithms | [`appendix-mass-binding-algorithms/`](folio/quantum-observable-universe/appendix-mass-binding-algorithms/) | [appendix-mass-binding-algorithms.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-mass-binding-algorithms.pdf) |
-| C | Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger | [`appendix-standard-model/`](folio/quantum-observable-universe/appendix-standard-model/) | [appendix-standard-model.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-standard-model.pdf) |
-| D | Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations | [`appendix-surreals/`](folio/quantum-observable-universe/appendix-surreals/) | [appendix-surreals.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-surreals.pdf) |
-| E | Formal Verification Architecture, MathlibExt, and Reservoir Libraries | [`appendix-formalisation-notes/`](folio/quantum-observable-universe/appendix-formalisation-notes/) | [appendix-formalisation-notes.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-formalisation-notes.pdf) |
-| F | Notation Register, Categorical Glossary, and Index of Definitions | [`notation/`](folio/quantum-observable-universe/notation/) | [notation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/notation.pdf) |
-| G | Classical Results Used by Reference | [`appendix-classical-results/`](folio/quantum-observable-universe/appendix-classical-results/) | [appendix-classical-results.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-classical-results.pdf) |
-| H | The $q$-Series Stokes Data of $4_1$ and $5_2$ | [`appendix-knot-stokes-data/`](folio/quantum-observable-universe/appendix-knot-stokes-data/) | — |
-| I | Finite Duality over Ordered Rings | [`appendix-finite-duality/`](folio/quantum-observable-universe/appendix-finite-duality/) | — |
-| J | Transfer Matrices, Interaction Matrices and Pauli Witnesses | [`appendix-transfer-matrices/`](folio/quantum-observable-universe/appendix-transfer-matrices/) | — |
+| III.1 | Predicted Particle Spectra | [`predicted-spectra/`](folio/meqou-empirics/predicted-spectra/) | [predicted-spectra.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/predicted-spectra.pdf) |
+| III.2 | Physical Observations | [`observations/`](folio/meqou-empirics/observations/) | [observations.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/observations.pdf) |
+| III.3 | Pre-Registered Predictions and Falsifiers | [`predictions-and-falsifiers/`](folio/meqou-empirics/predictions-and-falsifiers/) | [predictions-and-falsifiers.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/predictions-and-falsifiers.pdf) |
+| A | Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas | [`appendix-knot-periodic-table/`](folio/meqou-annexes/appendix-knot-periodic-table/) | [appendix-knot-periodic-table.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-knot-periodic-table.pdf) |
+| B | Computational and Dual-Certificate Algorithms | [`appendix-mass-binding-algorithms/`](folio/meqou-annexes/appendix-mass-binding-algorithms/) | [appendix-mass-binding-algorithms.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-mass-binding-algorithms.pdf) |
+| C | Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger | [`appendix-standard-model/`](folio/meqou-annexes/appendix-standard-model/) | [appendix-standard-model.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-standard-model.pdf) |
+| D | Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations | [`appendix-surreals/`](folio/meqou-annexes/appendix-surreals/) | [appendix-surreals.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-surreals.pdf) |
+| E | Formal Verification Architecture, MathlibExt, and Reservoir Libraries | [`appendix-formalisation-notes/`](folio/meqou-annexes/appendix-formalisation-notes/) | [appendix-formalisation-notes.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-formalisation-notes.pdf) |
+| F | Notation Register, Categorical Glossary, and Index of Definitions | [`notation/`](folio/meqou-annexes/notation/) | [notation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/notation.pdf) |
+| G | Classical Results Used by Reference | [`appendix-classical-results/`](folio/meqou-annexes/appendix-classical-results/) | [appendix-classical-results.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-classical-results.pdf) |
+| H | The $q$-Series Stokes Data of $4_1$ and $5_2$ | [`appendix-knot-stokes-data/`](folio/meqou-annexes/appendix-knot-stokes-data/) | [appendix-knot-stokes-data.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-knot-stokes-data.pdf) |
+| I | Finite Duality over Ordered Rings | [`appendix-finite-duality/`](folio/meqou-annexes/appendix-finite-duality/) | [appendix-finite-duality.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-finite-duality.pdf) |
+| J | Transfer Matrices, Interaction Matrices and Pauli Witnesses | [`appendix-transfer-matrices/`](folio/meqou-annexes/appendix-transfer-matrices/) | [appendix-transfer-matrices.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-transfer-matrices.pdf) |
+| K | Index of Closed-Access References | [`appendix-closed-access-index/`](folio/meqou-annexes/appendix-closed-access-index/) | [appendix-closed-access-index.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/appendix-closed-access-index.pdf) |
 
 ### Speculative Formulations of Classical Open Problems in the Quantum Observable Universe
 
@@ -218,9 +219,9 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1728 | 1708 | **1708 sorry-free (98.8%)** |
-| | Conjectures (open) | 253 | 216 | **170 class-axiomatised (67.2%)** |
-| | Definitions | 375 | 369 | — |
+| Models and Empirics of Quantum Observable Universes | Provable claims | 1784 | 1518 | **1518 sorry-free (85.1%)** |
+| | Conjectures (open) | 254 | 189 | **138 class-axiomatised (54.3%)** |
+| | Definitions | 395 | 360 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
 | | Definitions | 12 | 12 | — |
@@ -243,7 +244,7 @@ by Lean modulo a single, named, axiomatised input.
 
 <!-- folio:lean-modules:begin -->
 
-**The Mechanics, Elements, and Empirics of Quantum Observable Universes**
+**Models and Empirics of Quantum Observable Universes**
 
 | Module | Source |
 |--------|--------|
@@ -409,6 +410,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.CechNerveNormalize` | `CechNerveNormalize.lean` |
 | `MathlibExt.CellChain` | `CellChain.lean` |
 | `MathlibExt.CellDeformation` | `CellDeformation.lean` |
+| `MathlibExt.CellSplit` | `CellSplit.lean` |
 | `MathlibExt.CellularAlgebra` | `CellularAlgebra.lean` |
 | `MathlibExt.CellularBlocks` | `CellularBlocks.lean` |
 | `MathlibExt.CellularEulerFibration` | `CellularEulerFibration.lean` |
@@ -492,6 +494,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.CoveringCompHomeomorph` | `CoveringCompHomeomorph.lean` |
 | `MathlibExt.CoveringMonodromy` | `CoveringMonodromy.lean` |
 | `MathlibExt.CoveringVoltage` | `CoveringVoltage.lean` |
+| `MathlibExt.CriticalPointAlgebra` | `CriticalPointAlgebra.lean` |
 | `MathlibExt.CrossAutomorphism` | `CrossAutomorphism.lean` |
 | `MathlibExt.CrossedGroupoid` | `CrossedGroupoid.lean` |
 | `MathlibExt.CrossedGroupoidDefinitions` | `CrossedGroupoidDefinitions.lean` |
@@ -571,11 +574,13 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.DualFamily` | `DualFamily.lean` |
 | `MathlibExt.DualizableFibre` | `DualizableFibre.lean` |
 | `MathlibExt.DualSurjective` | `DualSurjective.lean` |
+| `MathlibExt.DualTrace` | `DualTrace.lean` |
 | `MathlibExt.DworkExp` | `DworkExp.lean` |
 | `MathlibExt.EDCoherentLocality` | `EDCoherentLocality.lean` |
 | `MathlibExt.EigenvalueRankShift` | `EigenvalueRankShift.lean` |
 | `MathlibExt.EigenvectorSum` | `EigenvectorSum.lean` |
 | `MathlibExt.EilenbergZilber` | `EilenbergZilber.lean` |
+| `MathlibExt.ElementaryStrand` | `ElementaryStrand.lean` |
 | `MathlibExt.EmbeddingLocalHomology` | `EmbeddingLocalHomology.lean` |
 | `MathlibExt.EmodEqOfCastSub` | `EmodEqOfCastSub.lean` |
 | `MathlibExt.EmptyPolytopeSpecialValue` | `EmptyPolytopeSpecialValue.lean` |
@@ -598,12 +603,15 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.EulerCharExactSequence` | `EulerCharExactSequence.lean` |
 | `MathlibExt.EulerCharFinite` | `EulerCharFinite.lean` |
 | `MathlibExt.EulerSeriesSquare` | `EulerSeriesSquare.lean` |
+| `MathlibExt.ExactChain` | `ExactChain.lean` |
 | `MathlibExt.ExistsMinOfFinite` | `ExistsMinOfFinite.lean` |
 | `MathlibExt.ExpandHom` | `ExpandHom.lean` |
 | `MathlibExt.ExpGridTerm` | `ExpGridTerm.lean` |
 | `MathlibExt.ExtensionClass` | `ExtensionClass.lean` |
 | `MathlibExt.ExteriorContactProjection` | `ExteriorContactProjection.lean` |
 | `MathlibExt.ExteriorPairing` | `ExteriorPairing.lean` |
+| `MathlibExt.ExteriorStates` | `ExteriorStates.lean` |
+| `MathlibExt.ExteriorStatesOfASum` | `ExteriorStatesOfASum.lean` |
 | `MathlibExt.ExteriorTop` | `ExteriorTop.lean` |
 | `MathlibExt.ExteriorWedgeBasis` | `ExteriorWedgeBasis.lean` |
 | `MathlibExt.FaceCount` | `FaceCount.lean` |
@@ -658,6 +666,9 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.FlagValue` | `FlagValue.lean` |
 | `MathlibExt.FlatOfRegularComplete` | `FlatOfRegularComplete.lean` |
 | `MathlibExt.FlipCommutator` | `FlipCommutator.lean` |
+| `MathlibExt.ForceDegree` | `ForceDegree.lean` |
+| `MathlibExt.ForceOfAStrand` | `ForceOfAStrand.lean` |
+| `MathlibExt.ForceSector` | `ForceSector.lean` |
 | `MathlibExt.FormalBorelDividedPower` | `FormalBorelDividedPower.lean` |
 | `MathlibExt.FormalExtension` | `FormalExtension.lean` |
 | `MathlibExt.FormalIntertwine` | `FormalIntertwine.lean` |
@@ -682,6 +693,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.FundamentalClass` | `FundamentalClass.lean` |
 | `MathlibExt.FundamentalComoduleMaps` | `FundamentalComoduleMaps.lean` |
 | `MathlibExt.FundamentalGroupProd` | `FundamentalGroupProd.lean` |
+| `MathlibExt.FundamentalStrand` | `FundamentalStrand.lean` |
 | `MathlibExt.GAlgebraNoetherian` | `GAlgebraNoetherian.lean` |
 | `MathlibExt.GAlgebraTools` | `GAlgebraTools.lean` |
 | `MathlibExt.GammaRationalRelations` | `GammaRationalRelations.lean` |
@@ -694,6 +706,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.GaussSumSpectralDual` | `GaussSumSpectralDual.lean` |
 | `MathlibExt.GeneralizedWeylAlgebra` | `GeneralizedWeylAlgebra.lean` |
 | `MathlibExt.GeneralLinearStability` | `GeneralLinearStability.lean` |
+| `MathlibExt.GeneratedByStrands` | `GeneratedByStrands.lean` |
 | `MathlibExt.GenericConeDecomposition` | `GenericConeDecomposition.lean` |
 | `MathlibExt.GenericIntertwiner` | `GenericIntertwiner.lean` |
 | `MathlibExt.GenericSolution` | `GenericSolution.lean` |
@@ -705,6 +718,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.GlueMatrixUnits` | `GlueMatrixUnits.lean` |
 | `MathlibExt.GNSPreForm` | `GNSPreForm.lean` |
 | `MathlibExt.GolodShafarevich` | `GolodShafarevich.lean` |
+| `MathlibExt.GolodShafarevichDegree` | `GolodShafarevichDegree.lean` |
 | `MathlibExt.GradedCommutativeSeries` | `GradedCommutativeSeries.lean` |
 | `MathlibExt.GradedQuantumTorus` | `GradedQuantumTorus.lean` |
 | `MathlibExt.GradingOfCoaction` | `GradingOfCoaction.lean` |
@@ -757,8 +771,10 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.HbarQCanonical` | `HbarQCanonical.lean` |
 | `MathlibExt.HeckeBraidingSelfDual` | `HeckeBraidingSelfDual.lean` |
 | `MathlibExt.HeckeFlip` | `HeckeFlip.lean` |
+| `MathlibExt.HeckeLineDegree` | `HeckeLineDegree.lean` |
 | `MathlibExt.HermiteFract` | `HermiteFract.lean` |
 | `MathlibExt.HermitianPart` | `HermitianPart.lean` |
+| `MathlibExt.HiddenCharge` | `HiddenCharge.lean` |
 | `MathlibExt.HiggsZOrdering` | `HiggsZOrdering.lean` |
 | `MathlibExt.HigherDerivation` | `HigherDerivation.lean` |
 | `MathlibExt.HigherKGroup` | `HigherKGroup.lean` |
@@ -770,6 +786,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.HodgeGramLift` | `HodgeGramLift.lean` |
 | `MathlibExt.HomogeneousCoordinates` | `HomogeneousCoordinates.lean` |
 | `MathlibExt.HomogeneousRegular` | `HomogeneousRegular.lean` |
+| `MathlibExt.HomogeneousRelationGrowth` | `HomogeneousRelationGrowth.lean` |
 | `MathlibExt.HomologicalStability` | `HomologicalStability.lean` |
 | `MathlibExt.HomologyBialgebra` | `HomologyBialgebra.lean` |
 | `MathlibExt.HomologyCoalgebra` | `HomologyCoalgebra.lean` |
@@ -858,6 +875,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.LadderCyclotomic` | `LadderCyclotomic.lean` |
 | `MathlibExt.LagrangeCoeffSum` | `LagrangeCoeffSum.lean` |
 | `MathlibExt.LagrangeCornerNodeSum` | `LagrangeCornerNodeSum.lean` |
+| `MathlibExt.LanternRelation` | `LanternRelation.lean` |
 | `MathlibExt.LatticeComplex` | `LatticeComplex.lean` |
 | `MathlibExt.LatticeConeCount` | `LatticeConeCount.lean` |
 | `MathlibExt.LatticeConeReciprocity` | `LatticeConeReciprocity.lean` |
@@ -989,6 +1007,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.MixedJacobiTrudi` | `MixedJacobiTrudi.lean` |
 | `MathlibExt.MixedJacobiTrudiSpan` | `MixedJacobiTrudiSpan.lean` |
 | `MathlibExt.MixedJacobiTrudiValue` | `MixedJacobiTrudiValue.lean` |
+| `MathlibExt.MixedPartialRing` | `MixedPartialRing.lean` |
 | `MathlibExt.MixedStar` | `MixedStar.lean` |
 | `MathlibExt.MixingRephasing` | `MixingRephasing.lean` |
 | `MathlibExt.MoebiusAtCusp` | `MoebiusAtCusp.lean` |
@@ -1020,6 +1039,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.NestedSums` | `NestedSums.lean` |
 | `MathlibExt.NewtonEquivariance` | `NewtonEquivariance.lean` |
 | `MathlibExt.NewtonPolynomialRing` | `NewtonPolynomialRing.lean` |
+| `MathlibExt.NoetherAxioms` | `NoetherAxioms.lean` |
 | `MathlibExt.NoetherianRetract` | `NoetherianRetract.lean` |
 | `MathlibExt.NonAbelianStokes` | `NonAbelianStokes.lean` |
 | `MathlibExt.NoncommMaximalProlongation` | `NoncommMaximalProlongation.lean` |
@@ -1071,6 +1091,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.PairPartitionWeight` | `PairPartitionWeight.lean` |
 | `MathlibExt.PairPatternWeight` | `PairPatternWeight.lean` |
 | `MathlibExt.PairPatternWords` | `PairPatternWords.lean` |
+| `MathlibExt.PairTerms` | `PairTerms.lean` |
 | `MathlibExt.PairwiseCumulantVanishing` | `PairwiseCumulantVanishing.lean` |
 | `MathlibExt.PartialProducts` | `PartialProducts.lean` |
 | `MathlibExt.PartialProductSum` | `PartialProductSum.lean` |
@@ -1261,6 +1282,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.RegTraceMatrix` | `RegTraceMatrix.lean` |
 | `MathlibExt.RegularHom` | `RegularHom.lean` |
 | `MathlibExt.RegularQuotient` | `RegularQuotient.lean` |
+| `MathlibExt.RegularRank` | `RegularRank.lean` |
 | `MathlibExt.RegularRootOfUnity` | `RegularRootOfUnity.lean` |
 | `MathlibExt.RelativeChains` | `RelativeChains.lean` |
 | `MathlibExt.RelativeCycleLift` | `RelativeCycleLift.lean` |
@@ -1347,6 +1369,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.SeparatedIndex` | `SeparatedIndex.lean` |
 | `MathlibExt.SeparatedRepresentation` | `SeparatedRepresentation.lean` |
 | `MathlibExt.SeparatedWronskian` | `SeparatedWronskian.lean` |
+| `MathlibExt.SerreCriticalRing` | `SerreCriticalRing.lean` |
 | `MathlibExt.SetAction` | `SetAction.lean` |
 | `MathlibExt.SheafCohomologyVanishing` | `SheafCohomologyVanishing.lean` |
 | `MathlibExt.ShiftedIntegerProducts` | `ShiftedIntegerProducts.lean` |
@@ -1445,6 +1468,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.StackGerbeCentralExtensionTheorem417` | `StackGerbeCentralExtensionTheorem417.lean` |
 | `MathlibExt.StandardForm` | `StandardForm.lean` |
 | `MathlibExt.StandardFormValue` | `StandardFormValue.lean` |
+| `MathlibExt.StandardModelStrands` | `StandardModelStrands.lean` |
 | `MathlibExt.StarConvexRay` | `StarConvexRay.lean` |
 | `MathlibExt.StarGramSchmidt` | `StarGramSchmidt.lean` |
 | `MathlibExt.StarGramSchmidtTriangular` | `StarGramSchmidtTriangular.lean` |
@@ -1454,8 +1478,15 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.StereographicCaps` | `StereographicCaps.lean` |
 | `MathlibExt.StickelbergerCongruence` | `StickelbergerCongruence.lean` |
 | `MathlibExt.StickelbergerLeadingTerm` | `StickelbergerLeadingTerm.lean` |
+| `MathlibExt.StrandAntisymmetriser` | `StrandAntisymmetriser.lean` |
 | `MathlibExt.StrandCategory` | `StrandCategory.lean` |
+| `MathlibExt.StrandDimension` | `StrandDimension.lean` |
+| `MathlibExt.StrandDuality` | `StrandDuality.lean` |
 | `MathlibExt.StrandMoves` | `StrandMoves.lean` |
+| `MathlibExt.StrandRootOfQ` | `StrandRootOfQ.lean` |
+| `MathlibExt.StrandsJoined` | `StrandsJoined.lean` |
+| `MathlibExt.StrandsSplit` | `StrandsSplit.lean` |
+| `MathlibExt.StrandsSplitSimple` | `StrandsSplitSimple.lean` |
 | `MathlibExt.StrandTowerTrace` | `StrandTowerTrace.lean` |
 | `MathlibExt.StrandWords` | `StrandWords.lean` |
 | `MathlibExt.StrangeSumRootOfUnity` | `StrangeSumRootOfUnity.lean` |
@@ -1556,6 +1587,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.ThreeSymmetricUnique` | `ThreeSymmetricUnique.lean` |
 | `MathlibExt.ThreeTermForm` | `ThreeTermForm.lean` |
 | `MathlibExt.TiltDerivativeCovariance` | `TiltDerivativeCovariance.lean` |
+| `MathlibExt.TimeCommutator` | `TimeCommutator.lean` |
 | `MathlibExt.TimeDifference` | `TimeDifference.lean` |
 | `MathlibExt.TimeSlots` | `TimeSlots.lean` |
 | `MathlibExt.TimeSymmetricPairing` | `TimeSymmetricPairing.lean` |
@@ -1612,6 +1644,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.UnitScalars` | `UnitScalars.lean` |
 | `MathlibExt.UnitsExtend` | `UnitsExtend.lean` |
 | `MathlibExt.UnitSpecialization` | `UnitSpecialization.lean` |
+| `MathlibExt.UniversalFrame` | `UniversalFrame.lean` |
 | `MathlibExt.UniversalUnit` | `UniversalUnit.lean` |
 | `MathlibExt.UqMinus` | `UqMinus.lean` |
 | `MathlibExt.UqMinusA2Noetherian` | `UqMinusA2Noetherian.lean` |
@@ -1635,6 +1668,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.VacuumAlgebraNoetherianIff` | `VacuumAlgebraNoetherianIff.lean` |
 | `MathlibExt.VacuumAlgebraQuantumPlane` | `VacuumAlgebraQuantumPlane.lean` |
 | `MathlibExt.VacuumAlgebraRankTwo` | `VacuumAlgebraRankTwo.lean` |
+| `MathlibExt.VacuumLevelPolynomial` | `VacuumLevelPolynomial.lean` |
 | `MathlibExt.VacuumSnake` | `VacuumSnake.lean` |
 | `MathlibExt.ValuationOfRoots` | `ValuationOfRoots.lean` |
 | `MathlibExt.VandermondeUpdateRatio` | `VandermondeUpdateRatio.lean` |
@@ -1662,6 +1696,11 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.VoltageStep` | `VoltageStep.lean` |
 | `MathlibExt.VoltageTorus` | `VoltageTorus.lean` |
 | `MathlibExt.VoltageTorusPeel` | `VoltageTorusPeel.lean` |
+| `MathlibExt.VolumeFormAction` | `VolumeFormAction.lean` |
+| `MathlibExt.VolumeFormActionChain` | `VolumeFormActionChain.lean` |
+| `MathlibExt.VolumeFormChain` | `VolumeFormChain.lean` |
+| `MathlibExt.VolumeFormGrowth` | `VolumeFormGrowth.lean` |
+| `MathlibExt.VolumeFormRing` | `VolumeFormRing.lean` |
 | `MathlibExt.VonStaudtClausen` | `VonStaudtClausen.lean` |
 | `MathlibExt.VortexLinkTopology` | `VortexLinkTopology.lean` |
 | `MathlibExt.WallCrossing` | `WallCrossing.lean` |
@@ -1853,28 +1892,28 @@ A quark is a single strand with a weight, so it has no word of its own.
 
 | Particle | Braid word or element | Closure | Status | Defined in |
 |---|---|---|---|---|
-| electron e⁻ | σ₀σ₁σ₀ ∈ B₃ | Hopf link T(2,2) | Ruled | [`def:electron-knot`](folio/quantum-observable-universe/particles-defined/electron-knot.md) |
-| positron e⁺ | σ₀⁻¹σ₁⁻¹σ₀⁻¹ ∈ B₃ | Hopf link T(2,2), mirror image | Ruled | [`def:positron-knot`](folio/quantum-observable-universe/particles-defined/positron-knot.md) |
-| muon μ⁻ | σ₀⁴σ₁⁻¹ ∈ B₃ | T(2,4) | Ruled | [`def:muon`](folio/quantum-observable-universe/particles-defined/muon.md) |
-| tau lepton τ⁻ | σ₀⁶σ₁⁻¹ ∈ B₃ | T(2,6) | Ruled | [`def:tau-lepton`](folio/quantum-observable-universe/particles-defined/tau-lepton.md) |
-| neutrino ν | σ₀ ∈ B₂ | unknot | Ruled | [`def:neutrino-knot`](folio/quantum-observable-universe/particles-defined/neutrino-knot.md) |
-| antineutrino ν̄ | σ₀⁻¹ ∈ B₂ | unknot | Ruled | [`def:antineutrino-knot`](folio/quantum-observable-universe/particles-defined/antineutrino-knot.md) |
-| photon γ | 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹ | — | Ruled | [`def:photon`](folio/quantum-observable-universe/particles-defined/photon.md) |
-| W boson W⁺ | σ₀⁴ ∈ B₂ | T(2,4) | Conditional | [`def:w-boson`](folio/quantum-observable-universe/particles-defined/w-boson.md) |
-| W⁻ boson | σ₀⁻⁴ ∈ B₂ | T(2,4), mirror image | Conditional | [`def:w-boson`](folio/quantum-observable-universe/particles-defined/w-boson.md) |
-| Z boson | σ₀⁶ ∈ B₂ | T(2,6) | Conditional | [`def:z-boson`](folio/quantum-observable-universe/particles-defined/z-boson.md) |
-| Higgs doublet | σ₀⁸ ∈ B₂ | T(2,8) | Open | [`def:higgs-boson`](folio/quantum-observable-universe/particles-defined/higgs-boson.md) |
-| Higgs mass mechanism 𝔎_H | σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃ | figure-eight 4₁ | Open | [`def:higgs-field`](folio/quantum-observable-universe/particles-defined/higgs-field.md) |
-| pion π⁺ | σ₀² ∈ B₂ | Hopf link T(2,2) | Ruled | [`def:categorical-meson`](folio/quantum-observable-universe/particles-defined/categorical-meson.md) |
-| pion π⁻ | σ₀⁻² ∈ B₂ | Hopf link T(2,2), mirror image | Ruled | [`def:categorical-meson`](folio/quantum-observable-universe/particles-defined/categorical-meson.md) |
-| proton | σ₀σ₁⁻¹σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃ | Borromean rings | Ruled | [`def:categorical-proton`](folio/quantum-observable-universe/particles-defined/categorical-proton.md) |
-| neutron | σ₀σ₁⁻¹σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃ | Borromean rings | Defined | [`def:categorical-neutron`](folio/quantum-observable-universe/particles-defined/categorical-neutron.md) |
-| antimuon μ⁺ | σ₀⁻⁴σ₁ ∈ B₃ | T(2,4), mirror image | Ruled | [`def:antiparticle`](folio/quantum-observable-universe/particles-defined/antiparticle.md) |
-| antitau τ⁺ | σ₀⁻⁶σ₁ ∈ B₃ | T(2,6), mirror image | Ruled | [`def:antiparticle`](folio/quantum-observable-universe/particles-defined/antiparticle.md) |
-| antiproton p̄ | σ₀⁻¹σ₁σ₀⁻¹σ₁σ₀⁻¹σ₁ ∈ B₃ | Borromean rings | Ruled | [`def:antiparticle`](folio/quantum-observable-universe/particles-defined/antiparticle.md) |
-| antineutron n̄ | σ₀⁻¹σ₁σ₀⁻¹σ₁σ₀⁻¹σ₁ ∈ B₃ | Borromean rings | Ruled | [`def:antiparticle`](folio/quantum-observable-universe/particles-defined/antiparticle.md) |
-| gluon octet | a common ad-eigenvector of the Jucys–Murphy elements on the (3,1) block of H₄(q) | — | Open | [`def:gluon`](folio/quantum-observable-universe/particles-defined/gluon.md) |
-| graviton G | — | — | Open | [`def:graviton`](folio/quantum-observable-universe/knots-particles-confinement/graviton.md) |
+| electron e⁻ | σ₀σ₁σ₀ ∈ B₃ | Hopf link T(2,2) | Ruled | [`def:electron-knot`](folio/meqou-standard-model/particles-defined/electron-knot.md) |
+| positron e⁺ | σ₀⁻¹σ₁⁻¹σ₀⁻¹ ∈ B₃ | Hopf link T(2,2), mirror image | Ruled | [`def:positron-knot`](folio/meqou-standard-model/particles-defined/positron-knot.md) |
+| muon μ⁻ | σ₀⁴σ₁⁻¹ ∈ B₃ | T(2,4) | Ruled | [`def:muon`](folio/meqou-standard-model/particles-defined/muon.md) |
+| tau lepton τ⁻ | σ₀⁶σ₁⁻¹ ∈ B₃ | T(2,6) | Ruled | [`def:tau-lepton`](folio/meqou-standard-model/particles-defined/tau-lepton.md) |
+| neutrino ν | σ₀ ∈ B₂ | unknot | Ruled | [`def:neutrino-knot`](folio/meqou-standard-model/particles-defined/neutrino-knot.md) |
+| antineutrino ν̄ | σ₀⁻¹ ∈ B₂ | unknot | Ruled | [`def:antineutrino-knot`](folio/meqou-standard-model/particles-defined/antineutrino-knot.md) |
+| photon γ | 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹ | — | Ruled | [`def:photon`](folio/meqou-standard-model/particles-defined/photon.md) |
+| W boson W⁺ | σ₀⁴ ∈ B₂ | T(2,4) | Conditional | [`def:w-boson`](folio/meqou-standard-model/particles-defined/w-boson.md) |
+| W⁻ boson | σ₀⁻⁴ ∈ B₂ | T(2,4), mirror image | Conditional | [`def:w-boson`](folio/meqou-standard-model/particles-defined/w-boson.md) |
+| Z boson | σ₀⁶ ∈ B₂ | T(2,6) | Conditional | [`def:z-boson`](folio/meqou-standard-model/particles-defined/z-boson.md) |
+| Higgs doublet | σ₀⁸ ∈ B₂ | T(2,8) | Open | [`def:higgs-boson`](folio/meqou-standard-model/particles-defined/higgs-boson.md) |
+| Higgs mass mechanism 𝔎_H | σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃ | figure-eight 4₁ | Open | [`def:higgs-field`](folio/meqou-standard-model/particles-defined/higgs-field.md) |
+| pion π⁺ | σ₀² ∈ B₂ | Hopf link T(2,2) | Ruled | [`def:categorical-meson`](folio/meqou-standard-model/particles-defined/categorical-meson.md) |
+| pion π⁻ | σ₀⁻² ∈ B₂ | Hopf link T(2,2), mirror image | Ruled | [`def:categorical-meson`](folio/meqou-standard-model/particles-defined/categorical-meson.md) |
+| proton | σ₀σ₁⁻¹σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃ | Borromean rings | Ruled | [`def:categorical-proton`](folio/meqou-standard-model/particles-defined/categorical-proton.md) |
+| neutron | σ₀σ₁⁻¹σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃ | Borromean rings | Defined | [`def:categorical-neutron`](folio/meqou-standard-model/particles-defined/categorical-neutron.md) |
+| antimuon μ⁺ | σ₀⁻⁴σ₁ ∈ B₃ | T(2,4), mirror image | Ruled | [`def:antiparticle`](folio/meqou-standard-model/particles-defined/antiparticle.md) |
+| antitau τ⁺ | σ₀⁻⁶σ₁ ∈ B₃ | T(2,6), mirror image | Ruled | [`def:antiparticle`](folio/meqou-standard-model/particles-defined/antiparticle.md) |
+| antiproton p̄ | σ₀⁻¹σ₁σ₀⁻¹σ₁σ₀⁻¹σ₁ ∈ B₃ | Borromean rings | Ruled | [`def:antiparticle`](folio/meqou-standard-model/particles-defined/antiparticle.md) |
+| antineutron n̄ | σ₀⁻¹σ₁σ₀⁻¹σ₁σ₀⁻¹σ₁ ∈ B₃ | Borromean rings | Ruled | [`def:antiparticle`](folio/meqou-standard-model/particles-defined/antiparticle.md) |
+| gluon octet | a common ad-eigenvector of the Jucys–Murphy elements on the (3,1) block of H₄(q) | — | Open | [`def:gluon`](folio/meqou-standard-model/particles-defined/gluon.md) |
+| graviton G | — | — | Open | [`def:graviton`](folio/meqou-standard-model/knots-particles-confinement/graviton.md) |
 
 Status: **Ruled**, an owner ruling (a working conjecture); **Defined**, a definition block of the paper; **Conditional**, on a named conjecture or choice; **Open**, not identified.
 

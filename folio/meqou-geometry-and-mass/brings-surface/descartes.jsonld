@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-descartes",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:descartes",
+  "kind": "theorem",
+  "title": "Descartes theorem",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-brings-is-qou",
+    "papers/meqou-geometry-and-mass/blocks/rem-brings-is-qou-passage",
+    "papers/meqou-geometry-and-mass/blocks/prop-genus-maximal-descent",
+    "papers/meqou-foundations/blocks/lem-riemann-hurwitz",
+    "papers/meqou-foundations/blocks/prop-quantum-gauge-group-maximal-torus"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-descartes"
+  ],
+  "cites": [
+    "references/riera-rodriguez-1992",
+    "references/edge1978",
+    "references/rodriguez-gonzalez1986"
+  ],
+  "tags": [
+    "archimedean-universe",
+    "terminal-object",
+    "brings-surface"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.BringUniverseObject.descartes_every_item",
+  "text": "descartes.md",
+  "leanSource": "descartes.lean",
+  "provenance": "authored"
+}

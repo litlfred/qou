@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/nuclear-interactions/level-filling-symmetry-energy",
+    "path": "folio/meqou-standard-model/nuclear-interactions/level-filling-symmetry-energy"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d2cbeb2fddfe",
+          "ts": "b8803a923c7e",
+          "lean": "07b00545f136",
+          "lean_statement": "70848df93878"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "93eb570e0cdcee9b109944320669b64166369432",
+        "evidence": "Independent review agent, 2026-12-26: statement and written proof correct and matching the Lean theorem (no Lean build run in the review). Formulas checked on random spectra. It found that the commentary applied (c) to a finite isobar without a degree bound; the author then added the bound and the remark that only Z <= m is used (Lean assumes all Z). Those edits were not re-reviewed."
+      },
+      {
+        "field_hash": {
+          "md": "39e3e01b4934",
+          "ts": "5bec113142cd",
+          "lean": "6c2ac50e022d",
+          "lean_statement": "4f21fbcba95d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1aff17824d89f385a1ed7a581504a2027d1ea9f1",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-quantum-observable-universe-exists",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:quantum-observable-universe-exists",
+  "kind": "proof",
+  "title": "Proof of existence of quantum observable universes",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-quantum-observable-universe-exists",
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/thm-comodule-universe",
+    "papers/meqou-foundations/blocks/prop-oq-su2-universal-frame"
+  ],
+  "leanRef": "qou:QOU.CartanUniverse.universe_exists_every_item",
+  "text": "quantum-observable-universe-exists-proof.md",
+  "provenance": "authored"
+}

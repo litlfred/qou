@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-sign-line-bar-normaliser",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sign-line-bar-normaliser",
+  "kind": "proposition",
+  "title": "The bar-invariant generator of the colour-singlet line has normaliser $[3]_q!$",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-f-bor-borromean-observable",
+    "papers/meqou-foundations/blocks/def-bar-involution"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-sign-line-bar-normaliser"
+  ],
+  "cites": [
+    "references/kazhdan-lusztig1979"
+  ],
+  "tags": [
+    "proton",
+    "schur-element",
+    "kazhdan-lusztig",
+    "bar-involution"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.SignLineBar.sign_line_every_item",
+  "text": "sign-line-bar-normaliser.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/log-mean-chain-rule",
+    "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/log-mean-chain-rule"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "80e16bd82cad",
+          "ts": "3878b857a681"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:25:38.945Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "Verified 1-to-1 against QOU.PhotonDiscussionChecks.logMean_mul_log_sub (PhotonDiscussionChecks.lean:38, sorry-free): Real.log_injOn_pos gives log y - log x != 0 for 0 < x, 0 < y, x != y, and field_simp closes logMean x y * (log y - log x) = y - x; inline Proof polished in Milnor voice."
+      },
+      {
+        "field_hash": {
+          "md": "80e16bd82cad",
+          "ts": "66dad77e440e",
+          "lean": "2ddd15b4af6c",
+          "lean_statement": "13e1643f3f3f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "b00aec6b0f5eb1d607d1476ae6fd7834e33caf34",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

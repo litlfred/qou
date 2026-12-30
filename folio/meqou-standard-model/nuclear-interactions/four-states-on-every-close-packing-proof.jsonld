@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-four-states-on-every-close-packing",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:four-states-on-every-close-packing",
+  "kind": "proof",
+  "title": "Proof: Every close packing can carry the four spin-isospin states",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-four-states-on-every-close-packing"
+  ],
+  "text": "four-states-on-every-close-packing-proof.md",
+  "provenance": "authored"
+}

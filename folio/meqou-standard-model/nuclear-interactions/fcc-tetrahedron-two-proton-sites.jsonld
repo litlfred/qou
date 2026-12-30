@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-fcc-tetrahedron-two-proton-sites",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fcc-tetrahedron-two-proton-sites",
+  "kind": "proposition",
+  "title": "With two of the four parity classes of the FCC lattice as proton sites, every nearest-neighbour tetrahedron holds two protons and two neutrons",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-tetrahedral-simplicial-network-saturation"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-fcc-tetrahedron-two-proton-sites"
+  ],
+  "tags": [
+    "fcc-lattice",
+    "alpha-cluster",
+    "quartet"
+  ],
+  "leanRef": "qou:QOU.Nuclear.AlphaStepLabelling.fcc_tetrahedron_every_item",
+  "text": "fcc-tetrahedron-two-proton-sites.md",
+  "provenance": "authored"
+}

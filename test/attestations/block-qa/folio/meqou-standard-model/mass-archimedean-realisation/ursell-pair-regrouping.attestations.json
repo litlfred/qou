@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-archimedean-realisation/ursell-pair-regrouping",
+    "path": "folio/meqou-standard-model/mass-archimedean-realisation/ursell-pair-regrouping"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5cbed04e4ab6",
+          "ts": "92a5a2350c7f",
+          "lean": "3563e3a1abd8",
+          "lean_statement": "dae6d9740751"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-splits",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b2c2872590baef396e76254fc7e06147ccbf07c",
+        "evidence": "Pair regrouping, identity slot, constant shift and Mobius coefficient match ursell_regrouping's four conjuncts; verified 2026-11-30, not re-checked here."
+      }
+    ]
+  }
+}

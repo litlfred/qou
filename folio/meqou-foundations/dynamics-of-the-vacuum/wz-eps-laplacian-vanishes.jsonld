@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-wz-eps-laplacian-vanishes",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:wz-eps-laplacian-vanishes",
+  "kind": "proposition",
+  "title": "The second-order Wess–Zumino Laplacian vanishes on the quantum plane",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-wess-zumino-derivatives",
+    "papers/meqou-foundations/blocks/def-covariant-q-laplacian"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-wz-eps-laplacian-vanishes"
+  ],
+  "cites": [
+    "references/wess-zumino1991"
+  ],
+  "tags": [
+    "quantum-plane",
+    "differential-calculus",
+    "laplacian",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.QuantumGroup.QuantumPlaneWZ.wz_eps_every_item",
+  "text": "wz-eps-laplacian-vanishes.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-mass-not-holonomy-plus-dilogarithm",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:mass-not-holonomy-plus-dilogarithm",
+  "kind": "proof",
+  "title": "Proof that the mass is not a core holonomy plus quantum dilogarithms",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-mass-not-holonomy-plus-dilogarithm",
+    "papers/meqou-geometry-and-mass/blocks/prop-transient-trace-not-dilogarithm",
+    "papers/meqou-geometry-and-mass/blocks/def-mass-identity"
+  ],
+  "text": "mass-not-holonomy-plus-dilogarithm-proof.md",
+  "provenance": "authored"
+}

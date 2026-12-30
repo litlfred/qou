@@ -21,7 +21,7 @@
 A "fibre" here is the **physical** optical fibre (a 1D waveguide that
 carries information), NOT the categorical fibre functor τ. The section
 belongs in the **information-theory** chapter
-(`folio/quantum-observable-universe/information-theory/`).
+(`folio/meqou-standard-model/information-theory/`).
 
 Core questions to answer in QOU terms:
 

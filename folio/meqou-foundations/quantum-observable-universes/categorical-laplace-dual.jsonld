@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-categorical-laplace-dual",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:categorical-laplace-dual",
+  "kind": "proposition",
+  "title": "The categorical Laplace transform is multiplicative on moment sequences",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-categorical-laplace",
+    "papers/meqou-foundations/blocks/prop-categorical-laplace-exists",
+    "papers/meqou-foundations/blocks/prop-q-exponential-exists"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-categorical-laplace-dual"
+  ],
+  "tags": [
+    "laplace",
+    "convolution",
+    "dual-coalgebra"
+  ],
+  "leanRef": "qou:QOU.Core.LaplaceProductObstruction.dual_laplace_every_item",
+  "text": "categorical-laplace-dual.md",
+  "provenance": "authored"
+}

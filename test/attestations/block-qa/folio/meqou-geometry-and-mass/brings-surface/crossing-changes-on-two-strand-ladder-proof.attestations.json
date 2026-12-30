@@ -1,0 +1,61 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/crossing-changes-on-two-strand-ladder-proof",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/crossing-changes-on-two-strand-ladder-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "35850a0c7caf",
+          "ts": "8caa592d43ef",
+          "lean": "f7623875d104",
+          "lean_statement": "8680a15db3f2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e99540b4640a211e617ff50f2c31da4410bc376f",
+        "evidence": "The Lean reference names one theorem that states every part of the page; page, proof and Lean compared part by part"
+      },
+      {
+        "field_hash": {
+          "md": "ff72b5479f51",
+          "ts": "2083febf70d0",
+          "lean": "b83eaa6e776a",
+          "lean_statement": "764032218fd4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8e754368fd2fbb317ac8bfe27944897edf277d9f",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "47e6205d4255",
+          "ts": "2083febf70d0",
+          "lean": "b83eaa6e776a",
+          "lean_statement": "764032218fd4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "9f07967673818567d0f49568d9933c00a4ebba63",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

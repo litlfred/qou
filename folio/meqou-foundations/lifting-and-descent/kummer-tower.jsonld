@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-kummer-tower",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:kummer-tower",
+  "kind": "remark",
+  "title": "The Kummer tower and persistence of the obstruction",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-qu-to-qou"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-quantum-characteristic-classes",
+  "tags": [
+    "kummer",
+    "filtration",
+    "obstruction",
+    "euler-characteristic"
+  ],
+  "leanRef": "qou:MathlibExt.RootsOfUnityLevels.kummer_levels_every_item",
+  "text": "kummer-tower.md",
+  "provenance": "authored"
+}

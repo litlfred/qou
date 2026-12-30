@@ -93,7 +93,7 @@ should become real conditional theorems:
 
 The file already contains a real symbolic derivation of
 `Q_β^{pred} = m_e · |q_0² − 2q_0 − 1| · (q_0 + 1) / (2 q_0³) ≈ 0.7836 MeV`
-([`recomputed-low-isotope-mass-table.md`](../../folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table.md)).
+([`recomputed-low-isotope-mass-table.md`](../../folio/meqou-geometry-and-mass/mass-endomorphism/recomputed-low-isotope-mass-table.md)).
 A strengthened version could read:
 
 ```lean

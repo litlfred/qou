@@ -7,7 +7,7 @@ started)
 ## 0. Context and the resolved dichotomy
 
 Two candidate routes were proposed for making the
-[`conj:yang-mills-mass-gap`](../../folio/quantum-observable-universe/models-of-qous/yang-mills-mass-gap.md)
+[`conj:yang-mills-mass-gap`](../../folio/meqou-foundations/models-of-qous/yang-mills-mass-gap.md)
 claim rigorous:
 
 - **Route 1** — prove the gap at |q| ≠ 1, then transfer it through q → 1

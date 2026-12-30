@@ -1,0 +1,62 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-theory/photon-vertex-lie-invisible",
+    "path": "folio/meqou-standard-model/mass-theory/photon-vertex-lie-invisible"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bdf1d1484209",
+          "ts": "66a3ddaa72ed",
+          "lean": "d0ddaec131d3",
+          "lean_statement": "1bdb795b8793"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a2d3ced3-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:01:05.677Z",
+        "reviewed_sha": "4d9f099f131eb66fe0fa11651b349607efedba7c",
+        "evidence": "PhotonVertexLieInvisible.lean:113 proves (i) aba=bab and [a,b] commuting with b imply a=b, (ii) every map from B_3 to a group with gamma_3 = bot kills sigma0 sigma1^-1, (iii) gamma_2(B_3) = gamma_3(B_3), with B_3 the Artin presentation. Narrative algebra matches TransferMatrixLie.lean:137-149 and the cyclic-quotient argument. Minor: narrative compresses cyclic => abelian => gamma_2 <= gamma_3."
+      },
+      {
+        "field_hash": {
+          "md": "ea00f79f03b9",
+          "ts": "5fd4d9aabe39",
+          "lean": "7bd2f5f95bf9",
+          "lean_statement": "2c096397a5d1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "3249e9c6ef97ed507b39a265a8f3ca7744da185f",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "a0b1793103d4",
+          "ts": "5fd4d9aabe39",
+          "lean": "7bd2f5f95bf9",
+          "lean_statement": "2c096397a5d1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "eba172c3790fe56b7691e404475d7f1fd16e4940",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

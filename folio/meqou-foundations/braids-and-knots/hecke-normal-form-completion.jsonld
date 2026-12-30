@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-hecke-normal-form-completion",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:hecke-normal-form-completion",
+  "kind": "remark",
+  "title": "Hecke normal form: the n = 4 obstruction and the Bokut–Shiao completion",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-hecke-normal-form",
+    "papers/meqou-foundations/blocks/prop-hecke-groebner-shirshov-basis",
+    "papers/meqou-foundations/blocks/prop-hecke-standard-basis"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-hecke-normal-form",
+  "cites": [
+    "references/bokut2001",
+    "references/kimlee2018",
+    "references/bergman1978",
+    "references/hermann1926",
+    "references/shirshov1962"
+  ],
+  "leanRef": "qou:QOU.GrobnerShirshov.HeckeNormalFormCompletion.normal_form_completion_every_item",
+  "text": "hecke-normal-form-completion.md",
+  "provenance": "authored"
+}

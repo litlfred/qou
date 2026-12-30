@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-observation-brings",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:observation-brings",
+  "kind": "remark",
+  "title": "Observations on the Bring's surface",
+  "uses": [
+    "papers/meqou-foundations/blocks/rem-two-observer-parallelogram"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-observation",
+  "tags": [
+    "archimedean-universe",
+    "observation",
+    "brings-surface"
+  ],
+  "text": "observation-brings.md",
+  "provenance": "authored"
+}

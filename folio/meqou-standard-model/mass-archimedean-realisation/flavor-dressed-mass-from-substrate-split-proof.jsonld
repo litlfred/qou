@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-flavor-dressed-mass-from-aether-split",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:flavor-dressed-mass-from-aether-split",
+  "kind": "proof",
+  "title": "Proof of the aether-pure dressed-quark mass splitting",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-flavor-dressed-mass-from-aether-split",
+    "papers/meqou-standard-model/blocks/ident-flavor-split-aether-mass",
+    "papers/meqou-standard-model/blocks/lem-pair-skein-mass-formula",
+    "papers/meqou-standard-model/blocks/prop-terminal-resolution",
+    "papers/meqou-standard-model/blocks/def-flavor-dressing-functor"
+  ],
+  "text": "flavor-dressed-mass-from-substrate-split-proof.md",
+  "provenance": "authored"
+}

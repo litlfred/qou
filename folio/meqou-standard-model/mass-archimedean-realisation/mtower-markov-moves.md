@@ -1,0 +1,5 @@
+*Let $q > 0$ be real. At the two-row Markov parameter $z = q^3/(q^2+1)$, $\bar z = 1/(q(q^2+1))$, $h = q - q^{-1}$ (so $z, \bar z \neq 0$). Work in a tower $H_0 \subset H_1 \subset \cdots \subset H_{n+1}$ with trace $\tau$, conditional expectations $E_k$ onto $H_k$ and norm $N(y) = \tau(y^\dagger y)$. Assume that the star fixes the generator, $\sigma_n^\dagger = \sigma_n$; that $\sigma_n^2 = 1 + h\sigma_n$; that the Markov rule $E_n(a\,\sigma_n) = z\,a$ holds for $a \in H_n$; that the expectations satisfy the tower property $E_k \circ E_n = E_k$ for $k \le n$; and that $x \in H_n$ has $N(x) \neq 0$. Then the move $x \mapsto x\sigma_n^{\pm 1}$ leaves the slot ratios $R_k$, $k < n$, of $x$ unchanged and appends the ratio*
+$$
+  R_+ = \frac{1 + hz}{z^2} = [4]_q\,q^{-3}, \qquad R_- = \frac{1 - h\bar z}{\bar z^2} = [4]_q\,q^{3},
+$$
+*independent of $x$. $R_+$ equals the framing-corrected form $[4]_q/q^3$ of the electron, $R_+R_- = [4]_q^2$, and, since $[4]_q = q^3 + q + q^{-1} + q^{-3} > 0$, the ratios $R_\pm/[4]_q$ are defined and mutually inverse, so every $g$ with $g(t) = g(1/t)$ gives the two moves the same appended term.*

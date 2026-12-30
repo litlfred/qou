@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/surface-state-sum-depends-on-genus",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/surface-state-sum-depends-on-genus"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d7a72bec3a3f",
+          "ts": "a7dce6c795c1",
+          "lean": "41883a4381ec",
+          "lean_statement": "5505fa09a7b7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ca68fee1453573da6d861812c4d69e29a05a51a1",
+        "evidence": "Independent review agent, 2026-12-26, against the .lean statements; reported wording and scope fixes applied. Items 1-2 match stateSum2D_eq_migdalRusakov2D_and_bring_invariance and fhk_pachner_22_flip_invariance."
+      },
+      {
+        "field_hash": {
+          "md": "d7a72bec3a3f",
+          "ts": "4b77e896c216",
+          "lean": "746add4242b5",
+          "lean_statement": "2231acaebbeb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2aba4c34c7dfc0d178e37185c46afb1dffdae889",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

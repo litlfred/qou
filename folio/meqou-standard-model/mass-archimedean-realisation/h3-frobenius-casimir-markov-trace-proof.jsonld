@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-h3-frobenius-casimir-markov-trace",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:h3-frobenius-casimir-markov-trace",
+  "kind": "proof",
+  "title": "Proof of the $H_3$ Frobenius Casimir trace formulas",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-h3-frobenius-casimir-markov-trace"
+  ],
+  "leanRef": "qou:QOU.MassCore.H3FrobeniusCasimir.h3_casimir_every_item",
+  "text": "h3-frobenius-casimir-markov-trace-proof.md",
+  "provenance": "authored"
+}

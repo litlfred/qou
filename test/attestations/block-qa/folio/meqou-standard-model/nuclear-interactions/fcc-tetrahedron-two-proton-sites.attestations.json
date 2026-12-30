@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/nuclear-interactions/fcc-tetrahedron-two-proton-sites",
+    "path": "folio/meqou-standard-model/nuclear-interactions/fcc-tetrahedron-two-proton-sites"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "73827630da3f",
+          "ts": "04a3e74db00e",
+          "lean": "05be03961017",
+          "lean_statement": "f7a83377e5f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "144e3e2de12a9ca796089adfafa639c294637b1a",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `AlphaStepLabelling.cls_ne_of_NN` (a), `tetrahedron_two_protons` with `two_p_of_four_distinct` (b), `face_of_quartet_mixed` (faces). The proton classes in Lean are the two named in the statement; the remark on any two classes follows from the proof of (b)."
+      },
+      {
+        "field_hash": {
+          "md": "73827630da3f",
+          "ts": "25c471286652",
+          "lean": "c92d011a77f3",
+          "lean_statement": "7c4c78eff813"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "dac44c0aa917f267c4c4d16ce0aaf25071104927",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

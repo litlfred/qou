@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-q-heat-kernel-spectral-decomposition",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-heat-kernel-spectral-decomposition",
+  "kind": "proposition",
+  "title": "Spectral decomposition of the $q$-heat flow on $H_n(q)$",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-q-heat-kernel-peter-weyl",
+    "papers/meqou-geometry-and-mass/blocks/prop-blockwise-functional-calculus"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-q-heat-kernel-spectral-decomposition"
+  ],
+  "tags": [
+    "q-heat-equation",
+    "heat-kernel",
+    "hecke",
+    "wedderburn",
+    "archimedean"
+  ],
+  "leanRef": "qou:QOU.Core.HeckeTowerRates.HeckeBlocks.hecke_heat_every_item",
+  "text": "q-heat-kernel-spectral-decomposition.md",
+  "provenance": "authored"
+}

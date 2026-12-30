@@ -234,8 +234,8 @@ def _main() -> int:
         "data": {
             "corpus_assertion": "Q_beta = hbar/D_beta, D_beta = 'the neutron beta-decay width'",
             "corpus_sites": [
-                "folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.md:3",
-                "folio/quantum-observable-universe/observations/three-calibration-discipline-discussion.md:7",
+                "folio/meqou-empirics/observations/epistemic-status-of-calibrations.md:3",
+                "folio/meqou-empirics/observations/three-calibration-discipline-discussion.md:7",
                 "docs/canonical-derivation-cheat-sheet.md:134",
                 "docs/canonical-derivation-cheat-sheet.md:490",
             ],

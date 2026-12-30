@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/nuclear-interactions/uniform-ball-against-separated-charges",
+    "path": "folio/meqou-standard-model/nuclear-interactions/uniform-ball-against-separated-charges"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b0826bc05b2c",
+          "ts": "f95259807cc7",
+          "lean": "600caf2fd228",
+          "lean_statement": "1927258df122"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "9a94a482da7d3e32fe75eeda2cf771909896281e",
+        "evidence": "Independent review agent, 2026-12-26: statement and written proof correct and matching the Lean theorem (no Lean build run in the review). Numerical bounds rechecked. Wording of the commentary was then tightened by the author (A an integer, points that are sites); not re-reviewed."
+      },
+      {
+        "field_hash": {
+          "md": "b0826bc05b2c",
+          "ts": "564ab3134d7c",
+          "lean": "06bbe6360e26",
+          "lean_statement": "afeada3f5059"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "dac44c0aa917f267c4c4d16ce0aaf25071104927",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

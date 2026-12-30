@@ -1,0 +1,63 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-networks-and-entanglement/ohm-local-yang-baxter",
+    "path": "folio/meqou-foundations/quantum-networks-and-entanglement/ohm-local-yang-baxter"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "139093012e6a",
+          "ts": "705918befe84"
+        },
+        "result": "pass",
+        "evidence": "phi12, phi13, phi23 and ohm_local_yang_baxter are the statement's matrices, order and parameters over any CommRing; the unit hypothesis is satisfiable; entry-by-entry proof agrees.",
+        "notes": "Independent read by a reviewer agent that did not write the text. The Ohm's-law paragraph is a cited interpretation, not in the Lean.",
+        "reviewed_at": "2026-12-22T15:10:59.000Z",
+        "reviewed_sha": "730713c11f1dac24bb7a50ebb3ac7eee580ebc22",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a76c259a",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "139093012e6a",
+          "ts": "432f24a77150",
+          "lean": "e3ca62fe00b5",
+          "lean_statement": "4077069da89e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "257c916ba1735a7bdb34bcebee26d67927debcce",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "139093012e6a",
+          "ts": "705918befe84"
+        },
+        "result": "pass",
+        "evidence": "phi12, phi13, phi23 and ohm_local_yang_baxter are the statement's matrices, order and parameters over any CommRing; the unit hypothesis is satisfiable; entry-by-entry proof agrees.",
+        "notes": "Independent read by a reviewer agent that did not write the text. The Ohm's-law paragraph is a cited interpretation, not in the Lean.",
+        "reviewed_at": "2026-12-22T15:10:59.000Z",
+        "reviewed_sha": "730713c11f1dac24bb7a50ebb3ac7eee580ebc22",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a76c259a",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

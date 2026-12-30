@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-categorical-connection-exists-braided",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:categorical-connection-exists-braided",
+  "kind": "proof",
+  "title": "Proof of existence and universality of the universal first-order calculus",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-categorical-connection-exists-braided",
+    "papers/meqou-foundations/blocks/def-categorical-connection"
+  ],
+  "leanRef": "qou:QOU.CategoricalConnection.UniversalCalculus.universal_calculus_every_item",
+  "text": "categorical-connection-exists-braided-proof.md",
+  "provenance": "authored"
+}

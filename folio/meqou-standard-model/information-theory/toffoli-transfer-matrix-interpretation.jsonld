@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-toffoli-transfer-matrix-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:toffoli-transfer-matrix-interpretation",
+  "kind": "remark",
+  "title": "Explicit q-AND amplitudes at the aether value $q_0$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-toffoli-transfer-matrix",
+    "papers/meqou-standard-model/blocks/prop-local-aether-q"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-toffoli-transfer-matrix",
+  "text": "toffoli-transfer-matrix-interpretation.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-haar-integral-hypotheses",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:haar-integral-hypotheses",
+  "kind": "remark",
+  "title": "Existence of an invariant integral",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-universe",
+    "papers/meqou-foundations/blocks/def-frobenius-hopf-aether"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-quantum-universe",
+  "cites": [
+    "references/larson-sweedler1969",
+    "references/sweedler1969",
+    "references/klimyk-schmudgen1997"
+  ],
+  "tags": [
+    "haar-integral",
+    "cosemisimple",
+    "root-of-unity",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.HaarIntegral.haar_integral_every_item",
+  "text": "haar-integral-hypotheses.md",
+  "provenance": "authored"
+}

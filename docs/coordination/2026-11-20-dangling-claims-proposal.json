@@ -8052,7 +8052,7 @@
   },
   {
    "id": "qou-nrty",
-   "title": "Cross-check 0806.3105v3.pdf at folio/quantum-observable-universe/appendix-standard-model/sm-hyp…",
+   "title": "Cross-check 0806.3105v3.pdf at folio/meqou-annexes/appendix-standard-model/sm-hyp…",
    "type": "task",
    "priority": "normal",
    "root_milestone": "qou-0uga",
@@ -24092,7 +24092,7 @@
   },
   {
    "id": "qou-6m79",
-   "title": "Remark interpreting [gauthier2019] at folio/quantum-observable-universe/observations/bec-vortex…",
+   "title": "Remark interpreting [gauthier2019] at folio/meqou-empirics/observations/bec-vortex…",
    "type": "task",
    "priority": "normal",
    "root_milestone": "qou-lpep",
@@ -24346,7 +24346,7 @@
   },
   {
    "id": "qou-8j99",
-   "title": "Remark interpreting [finster2022] at folio/quantum-observable-universe/observations/cfs-compari…",
+   "title": "Remark interpreting [finster2022] at folio/meqou-empirics/observations/cfs-compari…",
    "type": "task",
    "priority": "normal",
    "root_milestone": "qou-lpep",
@@ -25302,7 +25302,7 @@
   },
   {
    "id": "qou-ylh9",
-   "title": "Cite [garoufalidis2004] at folio/quantum-observable-universe/stochastic-mechanics/phi-q-aj-mach…",
+   "title": "Cite [garoufalidis2004] at folio/meqou-standard-model/stochastic-mechanics/phi-q-aj-mach…",
    "type": "task",
    "priority": "normal",
    "root_milestone": "qou-lpep",
@@ -25414,7 +25414,7 @@
   },
   {
    "id": "qou-1rgm",
-   "title": "Cite squier-burau-unitary-1984.pdf at folio/quantum-observable-universe/information-theory/q-ga…",
+   "title": "Cite squier-burau-unitary-1984.pdf at folio/meqou-standard-model/information-theory/q-ga…",
    "type": "task",
    "priority": "normal",
    "root_milestone": "qou-lpep",
@@ -25752,7 +25752,7 @@
   },
   {
    "id": "qou-4kmu",
-   "title": "Cite 1203.6551v1.pdf at folio/quantum-observable-universe/mass-theory/hyperbolic-knot-positive-…",
+   "title": "Cite 1203.6551v1.pdf at folio/meqou-standard-model/mass-theory/hyperbolic-knot-positive-…",
    "type": "task",
    "priority": "normal",
    "root_milestone": "qou-lpep",
@@ -25946,7 +25946,7 @@
   },
   {
    "id": "qou-7neb",
-   "title": "Cite nrarith.pdf at folio/quantum-observable-universe/braids-and-knots/cusp-shape-bar-parity.md",
+   "title": "Cite nrarith.pdf at folio/meqou-foundations/braids-and-knots/cusp-shape-bar-parity.md",
    "type": "task",
    "priority": "normal",
    "root_milestone": "qou-lpep",
@@ -26087,7 +26087,7 @@
   },
   {
    "id": "qou-8d5e",
-   "title": "Remark interpreting 1108.5286v3.pdf at folio/quantum-observable-universe/braids-and-knots/marko…",
+   "title": "Remark interpreting 1108.5286v3.pdf at folio/meqou-foundations/braids-and-knots/marko…",
    "type": "task",
    "priority": "normal",
    "root_milestone": "qou-lpep",
@@ -26200,7 +26200,7 @@
   },
   {
    "id": "qou-906a",
-   "title": "Remark interpreting [diaconis-ram2000] at folio/quantum-observable-universe/mass-theory/hecke-m…",
+   "title": "Remark interpreting [diaconis-ram2000] at folio/meqou-standard-model/mass-theory/hecke-m…",
    "type": "task",
    "priority": "normal",
    "root_milestone": "qou-lpep",
@@ -26580,7 +26580,7 @@
   },
   {
    "id": "qou-cc4t",
-   "title": "Remark interpreting 1203.6551v1.pdf at folio/quantum-observable-universe/information-theory/qua…",
+   "title": "Remark interpreting 1203.6551v1.pdf at folio/meqou-standard-model/information-theory/qua…",
    "type": "task",
    "priority": "normal",
    "root_milestone": "qou-lpep",
@@ -26640,7 +26640,7 @@
   },
   {
    "id": "qou-cmjv",
-   "title": "Cross-check [zhao2010-standard-relations] at folio/quantum-observable-universe/mass-theory/cl3-…",
+   "title": "Cross-check [zhao2010-standard-relations] at folio/meqou-standard-model/mass-theory/cl3-…",
    "type": "task",
    "priority": "normal",
    "root_milestone": "qou-lpep",
@@ -27234,7 +27234,7 @@
   },
   {
    "id": "qou-k0ff",
-   "title": "Remark interpreting 1311.6841v1.pdf at folio/quantum-observable-universe/observations/cfs-compa…",
+   "title": "Remark interpreting 1311.6841v1.pdf at folio/meqou-empirics/observations/cfs-compa…",
    "type": "task",
    "priority": "normal",
    "root_milestone": "qou-lpep",
@@ -27314,7 +27314,7 @@
   },
   {
    "id": "qou-njry",
-   "title": "Cite nrarith.pdf at folio/quantum-observable-universe/braids-and-knots/self-dual-higgs-real-vol…",
+   "title": "Cite nrarith.pdf at folio/meqou-foundations/braids-and-knots/self-dual-higgs-real-vol…",
    "type": "task",
    "priority": "normal",
    "root_milestone": "qou-lpep",

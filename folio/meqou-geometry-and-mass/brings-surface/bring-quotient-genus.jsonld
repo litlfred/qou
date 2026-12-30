@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-bring-quotient-genus",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bring-quotient-genus",
+  "kind": "proposition",
+  "title": "The quotients of Bring's surface: genus and holomorphic differentials",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/rem-brings-curve",
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-holomorphic-differentials",
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-orbifold-signatures"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-bring-quotient-genus"
+  ],
+  "cites": [
+    "references/chevalley-weil1934"
+  ],
+  "tags": [
+    "brings-surface",
+    "riemann-surface",
+    "holomorphic-differentials",
+    "quotient",
+    "genus"
+  ],
+  "leanRef": "qou:RiemannSurfaceField.bring_quotient_genus",
+  "text": "bring-quotient-genus.md",
+  "provenance": "authored"
+}

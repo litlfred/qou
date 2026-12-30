@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-no-volume-mass-element",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:no-volume-mass-element",
+  "kind": "proof",
+  "title": "Proof that no Hecke element completes the mass to a vacuum volume scale",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-no-volume-mass-element",
+    "papers/meqou-standard-model/blocks/prop-vacuum-volume-scale-not-mass",
+    "papers/meqou-geometry-and-mass/blocks/prop-braid-trace-never-zero"
+  ],
+  "leanRef": "qou:QOU.Torsion.NoVolumeMassElement.no_volume_mass_every_item",
+  "text": "no-volume-mass-element-proof.md",
+  "provenance": "authored"
+}

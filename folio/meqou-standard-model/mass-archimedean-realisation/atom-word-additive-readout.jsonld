@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-atom-word-additive-readout",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:atom-word-additive-readout",
+  "kind": "proposition",
+  "title": "Additive readouts of the atom word carry no surface, Coulomb or shell term",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-mass-categorical-descent"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-atom-word-additive-readout"
+  ],
+  "tags": [
+    "mass",
+    "binding",
+    "trace",
+    "liquid-drop",
+    "surface-term",
+    "shell-term"
+  ],
+  "leanRef": "qou:QOU.Nuclear.AtomWordAdditiveReadout.atom_word_readout_every_item",
+  "text": "atom-word-additive-readout.md",
+  "provenance": "authored"
+}

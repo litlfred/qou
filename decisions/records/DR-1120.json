@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L8",
-      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L8"
+      "ref": "folio/meqou-foundations/introduction/intro-named-choices.md#L8",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/meqou-foundations/introduction/intro-named-choices.md#L8"
     },
     {
       "kind": "decision",
@@ -65,7 +65,7 @@
     }
   ],
   "extensions": {
-    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "register": "folio/meqou-foundations/introduction/intro-named-choices.md",
     "order": 3,
     "groupCell": "Lepton words",
     "group": "Lepton words",
@@ -87,7 +87,7 @@
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L8",
+  "targetLabel": "folio/meqou-foundations/introduction/intro-named-choices.md#L8",
   "tags": {
     "roles": [
       "adjudicator",

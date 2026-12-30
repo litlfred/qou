@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-standard-model/dashen-chiral-mass-extraction",
+    "path": "folio/meqou-annexes/appendix-standard-model/dashen-chiral-mass-extraction"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b8e2ce3d9f50",
+          "ts": "3097391e811e",
+          "lean": "4ae7f4d066af",
+          "lean_statement": "2539435f868a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-splits",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b2c2872590baef396e76254fc7e06147ccbf07c",
+        "evidence": "Statement and proof match weinberg_dashen_chiral_quark_extraction (Dashen mass extraction identities); lean-direct exit 0, standard axioms."
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-variational-equations",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:variational-equations",
+  "kind": "proof",
+  "title": "Proof of Variational equations of the categorical action",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-variational-equations",
+    "papers/meqou-foundations/blocks/prop-positive-definite-dagger"
+  ],
+  "leanRef": "qou:QOU.VariationalEquations.variational_equations",
+  "text": "variational-equations-proof.md",
+  "provenance": "authored"
+}

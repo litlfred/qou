@@ -1,0 +1,73 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-habiro-plancherel/order-of-magnitude-screen-proof",
+    "path": "folio/meqou-standard-model/mass-habiro-plancherel/order-of-magnitude-screen-proof"
+  },
+  "criteria": {
+    "da-non-sequitur": [
+      {
+        "field_hash": {
+          "md": "92b64b6b9e00",
+          "ts": "0b0c779e25be"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-17T00:43:10.917Z",
+        "reviewed_sha": "0eba507a077106abc6597936dd5f1cfb3cff653b",
+        "evidence": "Steps follow; the not_screen_pow_of_le argument is the stated monotonicity bound."
+      },
+      {
+        "field_hash": {
+          "md": "f4095de46592",
+          "ts": "81249e4ee36e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:17:57.390Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-17 review: the Lean declaration list removed and its hypotheses restated in prose (field; Archimedean for item 5); argument unchanged. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Steps follow; the not_screen_pow_of_le argument is the stated monotonicity bound."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8321bcca3d80",
+          "ts": "6efded0fba99"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "d46d9fe90b3756644660c6deccc78f2ca108150a",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "f57a4710fd6c",
+          "ts": "6efded0fba99"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a424efc1b817392b9fdaf817eccd334a6a001475",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

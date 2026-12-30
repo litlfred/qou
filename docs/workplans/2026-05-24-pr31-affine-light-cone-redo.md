@@ -93,10 +93,10 @@ Per AGENTS.md §3a (remark authoring convention): the figure itself is a `diagra
 | `figures/reeb-dimension.{svg,pdf}` | F2 output | new |
 | `figures/bring-fibre-q0.{svg,pdf}` | F3 output | new |
 | `figures/bring-fibre-qhalf.{svg,pdf}` | F4 output | new |
-| `folio/quantum-observable-universe/quantum-observable-universes/affine-light-cone-figure.{ts,md}` | F1 content block | new |
-| `folio/quantum-observable-universe/quantum-observable-universes/reeb-dimension-figure.{ts,md}` | F2 content block | new |
-| `folio/quantum-observable-universe/braids-and-knots/bring-fibre-q0-figure.{ts,md}` | F3 content block | new |
-| `folio/quantum-observable-universe/braids-and-knots/bring-fibre-qhalf-figure.{ts,md}` | F4 content block | new |
+| `folio/meqou-foundations/quantum-observable-universes/affine-light-cone-figure.{ts,md}` | F1 content block | new |
+| `folio/meqou-foundations/quantum-observable-universes/reeb-dimension-figure.{ts,md}` | F2 content block | new |
+| `folio/meqou-foundations/braids-and-knots/bring-fibre-q0-figure.{ts,md}` | F3 content block | new |
+| `folio/meqou-foundations/braids-and-knots/bring-fibre-qhalf-figure.{ts,md}` | F4 content block | new |
 | `.gitignore` | add `!figures/*.{svg,pdf}` exception (if missing) | modify |
 
 ## Phased delivery (one PR per phase OR one batched PR; author decides)

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-fake-degree-euler-not-concentrated",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fake-degree-euler-not-concentrated",
+  "kind": "proposition",
+  "title": "The coinvariant Euler characteristic of $V_\\lambda$ is concentrated only for $(2,2)$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-delta-lambda-dt-index-unification"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-fake-degree-euler-not-concentrated"
+  ],
+  "cites": [
+    "references/macdonald1995",
+    "references/billey-konvalinka-swanson2020"
+  ],
+  "tags": [
+    "fake-degree",
+    "major-index",
+    "coinvariant-algebra",
+    "delta-lambda",
+    "limitative"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.FakeDegreeParity.fake_degree_every_item",
+  "text": "fake-degree-euler-not-concentrated.md",
+  "provenance": "authored"
+}

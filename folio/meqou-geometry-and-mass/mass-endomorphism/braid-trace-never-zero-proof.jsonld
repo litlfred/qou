@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-braid-trace-never-zero",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:braid-trace-never-zero",
+  "kind": "proof",
+  "title": "Proof that the trace and the mass of a braid are never zero",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-braid-trace-never-zero",
+    "papers/meqou-geometry-and-mass/blocks/def-mass-identity"
+  ],
+  "leanRef": "qou:QOU.Torsion.BraidTraceNeverZero.braid_trace_never_zero_every_item",
+  "text": "braid-trace-never-zero-proof.md",
+  "provenance": "authored"
+}

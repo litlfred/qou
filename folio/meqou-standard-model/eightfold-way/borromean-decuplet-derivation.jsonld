@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-borromean-decuplet",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:borromean-decuplet",
+  "kind": "proposition",
+  "title": "The baryon decuplet as symmetric Borromean channel",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-schur-weyl-eightfold",
+    "papers/meqou-standard-model/blocks/def-borromean-baryon"
+  ],
+  "cites": [
+    "references/greenberg1964",
+    "references/han-nambu1965"
+  ],
+  "leanRef": "qou:QuantumWeight.QWt.decuplet_every_item",
+  "text": "borromean-decuplet-derivation.md",
+  "provenance": "authored"
+}

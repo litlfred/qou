@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-markov-block-measure",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:markov-block-measure",
+  "kind": "proof",
+  "title": "Proof: normalisation, expectation, and the position of the unit",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/lem-markov-block-measure"
+  ],
+  "leanRef": "qou:QOU.MassTheory.BlockMeasure.FrobeniusPairingData.block_measure_every_item",
+  "text": "markov-block-measure-proof.md",
+  "provenance": "authored"
+}

@@ -8,7 +8,7 @@ but the next section makes it concrete by instantiating the
 correspondence as $q$-opers.
 
 The section opens with the Definition: $q$-Langlands dual group, the deformation
-of the classical dual that carries the [aether deformation parameter](#quantum-observable-universe:def:aether-parameter) on the
+of the classical dual that carries the [aether deformation parameter](#meqou-foundations:def:aether-parameter) on the
 spectral side. The Conjecture: $q$-Geometric Langlands correspondence
 then states the equivalence itself — between $q$-$\mathcal{D}$-modules
 on $\mathrm{Bun}_{G_q}$ and quasi-coherent sheaves on
@@ -21,7 +21,7 @@ of $d_q^2 = 0$.
 The section then turns to the levels organised by this
 obstruction. The Proposition: Kummer filtration on $q$-local systems
 reads the Kummer reduction as the level-$n$ lifting obstruction of
-$q$-local systems through the [brane](#quantum-observable-universe:rem:glossary-brane) tower, pinning the correspondence
+$q$-local systems through the [brane](#meqou-annexes:rem:glossary-brane) tower, pinning the correspondence
 to the arithmetic locus where the quantum integer $[n]_q$ is nonzero.
 Three propositions on the normalisation close the section. A normalised
 equivalence is unique, the fibre functor alone does not normalise it,

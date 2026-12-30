@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/two-ended-share-half",
+    "path": "folio/meqou-empirics/observations/two-ended-share-half"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1a4771b4cc96",
+          "ts": "26f6cf064fd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-main-health-2026-12-24",
+          "version": "v1"
+        },
+        "reviewed_tree": "df171e2640e2ce3651d5848e67446e1b68784dbc",
+        "evidence": "Independent review of QOU.Nuclear.TwoEndedProjectorShare vs narrative statement and proof. Item 1: two_ended_budget (d*u = 2*(d*s)) and two_ended_budget_six (12*s = 3 -> 12*u = 6) match exactly under BondEnergyCountsBothEnds s s u. Item 2: two_ended_projector_share ((q^2+1)^2*u = 2*q^2), two_ended_share_le_half (2*u <= 1), and two_ended_share_eq_half_iff (2*u = 1 <-> q^2 = 1) over an ordered commutative ring match the narrative statement and algebraic proof ((q^2+1)^2*(1-2u) = (q^2-1)^2) step by step. Non-vacuous, no sorry or axiom."
+      },
+      {
+        "field_hash": {
+          "md": "1a4771b4cc96",
+          "ts": "fd2330589b6f",
+          "lean": "2b5c86c3a20d",
+          "lean_statement": "1812d3238301"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "dac44c0aa917f267c4c4d16ce0aaf25071104927",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

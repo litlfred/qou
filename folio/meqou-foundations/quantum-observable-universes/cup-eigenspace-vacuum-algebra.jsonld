@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-cup-eigenspace-vacuum-algebra",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:cup-eigenspace-vacuum-algebra",
+  "kind": "proposition",
+  "title": "The cup eigenspace is the line Rη at every rank, and the vacuum algebra is the quantum symmetric algebra",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-cup-eigenspace-vacuum-algebra"
+  ],
+  "tags": [
+    "vacuum-algebra",
+    "braiding",
+    "eigenspace",
+    "noetherian"
+  ],
+  "leanRef": "qou:CupEigenspace.cup_eigenspace_vacuum_algebra",
+  "text": "cup-eigenspace-vacuum-algebra.md",
+  "provenance": "authored"
+}

@@ -1,144 +1,28 @@
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+import MathlibContrib.LinearAlgebra.Matrix.BondLetterPositiveBasisNoGo
 
 /-!
-# No letter-wise positive basis for nucleon bond words (bean `qou-brng`)
+# `QOU.Nuclear.BondLetterPositiveBasisNoGo` (import shim)
 
-The bond letters are `V(s) = σ_s σ_{s+1}⁻¹` with `σ = q - e`, `σ⁻¹ = q⁻¹ - e` (convention D,
-`σ - σ⁻¹ = h = q - q⁻¹`, loop value `d = q + q⁻¹`). On the two-dimensional `(2,1)` block of `TL_3`
-(the `p21` nucleon block) the generators act by `e₁ = !![d, 1; 0, 0]`, `e₂ = !![0, 0; 1, d]`.
-
-What this file proves, over a commutative ring and then over an ordered commutative ring:
-
-* `trace_V`: the `(2,1)` character of one letter is `tr V = 1 - q² - q⁻² = -(1 + h²)`, and
-  `det V = 1`; so `tr V < 0` in every ordered commutative ring.
-* A nonnegative combination of matrices with nonnegative trace has
-  nonnegative trace. Hence (`V_not_in_cone`) no basis whose members have nonnegative `(2,1)`
-  character can expand a letter `V(s)` with nonnegative coefficients.
-* The Temperley–Lieb diagram basis `1, e₁, e₂, e₁e₂, e₂e₁` and the Kazhdan–Lusztig basis
-  `C'_1 = 1`, `C'_s = d - e_s`, `C'_{s₁s₂} = C'_{s₁} C'_{s₂}`, `C'_{w₀}` all have nonnegative `(2,1)`
-  characters (`2, d, d, 1, 1` and `2, d, d, 1, 1, 0`) when `d ≥ 0`, and `C'_{w₀}` acts by zero on the
-  block. So neither basis makes a bond letter positive (`V_not_TL_positive`, `V_not_KL_positive`).
-* The obstruction is letter-wise only: `trace_V_cube` shows the nucleon factor `V³` has
-  `(2,1)` character `(1 + h²)(3 - (1 + h²)²)`, positive exactly when `(1 + h²)² < 3`
-  (`trace_V_cube_pos`). The sign of a word's character is a property of the whole word, which is
-  why the one-sign decomposition of a reading-3 passer is its irreducible (Gelfand–Tsetlin) one.
-
-Human statement: computations/probes/bond_word_positive_basis/README.md. Mathlib only; no
-measured value enters; nothing fitted.
+This module moved to `MathlibContrib.LinearAlgebra.Matrix.BondLetterPositiveBasisNoGo` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Nuclear.BondLetterPositiveBasisNoGo` lines keep working.
 -/
 
 namespace QOU.Nuclear.BondLetterPositiveBasisNoGo
 
 open Matrix
 
-section Ring
-
-variable {R : Type*} [CommRing R]
-
-/-- `e₁` on the `(2,1)` block of `TL_3`, loop value `d`. -/
-def e1 (d : R) : Matrix (Fin 2) (Fin 2) R := !![d, 1; 0, 0]
-
-/-- `e₂` on the `(2,1)` block of `TL_3`, loop value `d`. -/
-def e2 (d : R) : Matrix (Fin 2) (Fin 2) R := !![0, 0; 1, d]
-
-theorem e1_sq (d : R) : e1 d * e1 d = d • e1 d := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [e1, Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem e2_sq (d : R) : e2 d * e2 d = d • e2 d := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [e2, Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem e1_e2_e1 (d : R) : e1 d * e2 d * e1 d = e1 d := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [e1, e2, Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem e2_e1_e2 (d : R) : e2 d * e1 d * e2 d = e2 d := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [e1, e2, Matrix.mul_apply, Fin.sum_univ_two]
-
-/-- `σ = q - e` and `σ⁻¹ = q⁻¹ - e`, with `qi` standing for `q⁻¹`. -/
-def sig (q : R) (e : Matrix (Fin 2) (Fin 2) R) : Matrix (Fin 2) (Fin 2) R := q • 1 - e
-
-/-- The bond letter `V = σ₁ σ₂⁻¹` on the `(2,1)` block. -/
-def V (q qi : R) : Matrix (Fin 2) (Fin 2) R := sig q (e1 (q + qi)) * sig qi (e2 (q + qi))
-
-/-- The `(2,1)` character of one bond letter: `tr V = 1 - q² - q⁻²`. -/
-theorem trace_V (q qi : R) : (V q qi).trace = 1 - q ^ 2 - qi ^ 2 := by
-  simp [V, sig, e1, e2, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
-  ring
-
-/-- Same, as `-(1 + h²)` with `h = q - q⁻¹`. -/
-theorem trace_V_eq_neg (q qi : R) (hq : q * qi = 1) :
-    (V q qi).trace = -(1 + (q - qi) ^ 2) := by
-  rw [trace_V q qi]; linear_combination (-2 : R) * hq
-
-theorem det_V (q qi : R) (hq : q * qi = 1) : (V q qi).det = 1 := by
-  simp [V, sig, e1, e2, Matrix.det_fin_two]
-  linear_combination (q * qi + 1) * hq
-
-/-- Cayley–Hamilton for a `2 × 2` matrix of determinant one: `M² = (tr M) M - 1`. -/
-theorem sq_of_det_one (M : Matrix (Fin 2) (Fin 2) R) (h : M.det = 1) :
-    M * M = M.trace • M - 1 := by
-  rw [Matrix.det_fin_two] at h
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two] <;>
-    first | ring1 | linear_combination h | linear_combination -h
-
-/-- Trace recursion: `tr V^(k+2) = (tr V) tr V^(k+1) - tr V^k`. -/
-theorem trace_pow_succ_succ (M : Matrix (Fin 2) (Fin 2) R) (h : M.det = 1) (k : ℕ) :
-    (M ^ (k + 2)).trace = M.trace * (M ^ (k + 1)).trace - (M ^ k).trace := by
-  have : M ^ (k + 2) = M.trace • M ^ (k + 1) - M ^ k := by
-    rw [pow_add M k 2, pow_two, sq_of_det_one M h, mul_sub, mul_smul_comm, mul_one, ← pow_succ]
-  rw [this, Matrix.trace_sub, Matrix.trace_smul, smul_eq_mul]
-
-/-- The nucleon factor `V³` on the `(2,1)` block: `tr V³ = c³ - 3c`, `c = tr V`. -/
-theorem trace_V_cube (q qi : R) (hq : q * qi = 1) :
-    ((V q qi) ^ 3).trace = (1 + (q - qi) ^ 2) * (3 - (1 + (q - qi) ^ 2) ^ 2) := by
-  have h3 := trace_pow_succ_succ (V q qi) (det_V q qi hq) 1
-  have h2 := trace_pow_succ_succ (V q qi) (det_V q qi hq) 0
-  simp only [pow_zero, Matrix.trace_one, Fintype.card_fin, pow_one, zero_add] at h2 h3
-  rw [show (1 : ℕ) + 2 = 3 from rfl] at h3
-  rw [h3, h2, trace_V_eq_neg q qi hq]
-  push_cast; ring
-
-/-! ### Kazhdan–Lusztig elements on the `(2,1)` block -/
-
-/-- `C'_s = σ_s + q⁻¹ = d - e_s`. -/
-def C1 (d : R) : Matrix (Fin 2) (Fin 2) R := d • 1 - e1 d
-def C2 (d : R) : Matrix (Fin 2) (Fin 2) R := d • 1 - e2 d
-
-/-- `C'_{w₀} = C'_1 C'_2 C'_1 - C'_1` acts by zero on the `(2,1)` block. -/
-theorem C_w0_zero (d : R) : C1 d * C2 d * C1 d - C1 d = 0 := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [C1, C2, e1, e2, Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem trace_C1 (d : R) : (C1 d).trace = d := by
-  simp [C1, e1, Matrix.trace_fin_two]; ring
-
-theorem trace_C2 (d : R) : (C2 d).trace = d := by
-  simp [C2, e2, Matrix.trace_fin_two]; ring
-
-theorem trace_C1C2 (d : R) : (C1 d * C2 d).trace = 1 := by
-  simp [C1, C2, e1, e2, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem trace_C2C1 (d : R) : (C2 d * C1 d).trace = 1 := by
-  simp [C1, C2, e1, e2, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem trace_e1e2 (d : R) : (e1 d * e2 d).trace = 1 := by
-  simp [e1, e2, Matrix.trace_fin_two]
-
-theorem trace_e2e1 (d : R) : (e2 d * e1 d).trace = 1 := by
-  simp [e1, e2, Matrix.trace_fin_two]
-
-end Ring
-
 section Ordered
 
 variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-! The cone results over an ordered commutative ring with a unit `q`. The moved module
+`MathlibContrib.LinearAlgebra.Matrix.BondLetterPositiveBasisNoGo` states them over an ordered field
+with `q⁻¹`, under the same names, so the ring versions live in `CommRingForm`; `bond_letter_every_item` is stated inside that
+namespace (so its names resolve to the ring versions) and keeps its original full name. -/
+
+namespace CommRingForm
+
 
 section Cone
 
@@ -211,7 +95,7 @@ theorem trace_V_cube_pos (q qi : K) (hqi : q * qi = 1) (hw : (1 + (q - qi) ^ 2) 
 no expansion with nonnegative coefficients in any family with nonnegative traces, in particular in
 the diagram basis or the Kazhdan–Lusztig basis, and the trace of the cube. The letter is
 `V = (q - e₁)(q⁻¹ - e₂)`, over an ordered commutative ring. -/
-theorem bond_letter_every_item (q qi : K) (hq : 0 < q) (hqi : q * qi = 1) :
+theorem _root_.QOU.Nuclear.BondLetterPositiveBasisNoGo.bond_letter_every_item (q qi : K) (hq : 0 < q) (hqi : q * qi = 1) :
     ((∀ e ∈ [e1 (q + qi), e2 (q + qi)], e * e = (q + qi) • e) ∧
       e1 (q + qi) * e2 (q + qi) * e1 (q + qi) = e1 (q + qi) ∧
       e2 (q + qi) * e1 (q + qi) * e2 (q + qi) = e2 (q + qi) ∧
@@ -229,6 +113,8 @@ theorem bond_letter_every_item (q qi : K) (hq : 0 < q) (hqi : q * qi = 1) :
     fun _ b c hb hc => V_not_in_cone _ b q qi hqi c (fun i _ => hb i) (fun i _ => hc i),
     V_not_TL_positive q qi hq hqi, V_not_KL_positive q qi hq hqi,
     trace_V_cube q qi hqi, trace_V_cube_pos q qi hqi⟩
+
+end CommRingForm
 
 end Ordered
 

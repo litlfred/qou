@@ -13,7 +13,7 @@
   },
   "flagged_files": [
     {
-      "path": "content/quantum-observable-universe/braids-and-knots/atom-knot-mass-derivation-proof.md",
+      "path": "content/meqou-foundations/braids-and-knots/atom-knot-mass-derivation-proof.md",
       "match_count": 8,
       "triage_summary": {
         "proof-input": 0,
@@ -80,7 +80,7 @@
       ]
     },
     {
-      "path": "content/quantum-observable-universe/braids-and-knots/skein-generation-proof.md",
+      "path": "content/meqou-foundations/braids-and-knots/skein-generation-proof.md",
       "match_count": 3,
       "triage_summary": {
         "proof-input": 0,
@@ -112,7 +112,7 @@
       ]
     },
     {
-      "path": "content/quantum-observable-universe/braids-and-knots/skein-mass-from-linking-proof.md",
+      "path": "content/meqou-foundations/braids-and-knots/skein-mass-from-linking-proof.md",
       "match_count": 2,
       "triage_summary": {
         "proof-input": 0,
@@ -137,7 +137,7 @@
       ]
     },
     {
-      "path": "content/quantum-observable-universe/information-theory/local-substrate-q-proof.md",
+      "path": "content/meqou-standard-model/information-theory/local-substrate-q-proof.md",
       "match_count": 8,
       "triage_summary": {
         "proof-input": 0,
@@ -204,7 +204,7 @@
       ]
     },
     {
-      "path": "content/quantum-observable-universe/observations/nucleon-borromean-topology-proof.md",
+      "path": "content/meqou-empirics/observations/nucleon-borromean-topology-proof.md",
       "match_count": 1,
       "triage_summary": {
         "proof-input": 0,
@@ -222,7 +222,7 @@
       ]
     },
     {
-      "path": "content/quantum-observable-universe/observations/skein-mass-relation-proof.md",
+      "path": "content/meqou-empirics/observations/skein-mass-relation-proof.md",
       "match_count": 8,
       "triage_summary": {
         "proof-input": 0,

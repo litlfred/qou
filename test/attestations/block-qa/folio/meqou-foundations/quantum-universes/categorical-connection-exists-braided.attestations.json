@@ -1,0 +1,62 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-universes/categorical-connection-exists-braided",
+    "path": "folio/meqou-foundations/quantum-universes/categorical-connection-exists-braided"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b9f5e3666f12",
+          "ts": "f30f917f5aaa",
+          "lean": "0954579cdae8",
+          "lean_statement": "e047b668b810"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R8-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:18:37.730Z",
+        "reviewed_sha": "09b2f4ff5a67accbe1459cf7d78ee63a714171bb",
+        "evidence": "categorical-connection-exists-braided.lean:301 universal_calculus (compiled in private overlay, axioms propext/Classical.choice/Quot.sound). Hypotheses Mon C in a Preadditive MonoidalPreadditive monoidal category + HasKernel mu = the .md's 'preadditive, otimes additive in each variable, mu has a kernel'; no braiding used, as the .md says. Item 1 = omegaBimod (Bimod structure on ker mu, actions corestricted outer multiplications); item 2 = isDerivation_d (IsDerivation is the bimodule Leibniz triangle mu>>d = (A◁d)>>actL + (d▷A)>>actR); item 3 = exists_universal (ExistsUnique bimodule morphism phi with d>>phi = delta); item 4 = d_eq_zero_iff (stronger: iff). Conclusion not assumed; IsDerivation is a Prop def, not a class field. Trace tau of the QU not used (not needed)."
+      },
+      {
+        "field_hash": {
+          "md": "b9f5e3666f12",
+          "ts": "779ebf4d4582",
+          "lean": "1e493d479f4f",
+          "lean_statement": "0e2be4530e87"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "89c63b2aa76ab41919fbeb8d4d05f57abb53ea56",
+        "evidence": "Lean QOU.CategoricalConnection.UniversalCalculus.connections_affine_space compiled with standard axioms (propext, Classical.choice, Quot.sound); items 1 and 2, nonemptiness and the general bimodule case match its conjuncts."
+      },
+      {
+        "field_hash": {
+          "md": "b9f5e3666f12",
+          "ts": "87fa4be64128",
+          "lean": "7c8f2c29ff5c",
+          "lean_statement": "5c67b0752e1a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "24a86a9ac6959afbf758b44ecde82f4c69aef4d7",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

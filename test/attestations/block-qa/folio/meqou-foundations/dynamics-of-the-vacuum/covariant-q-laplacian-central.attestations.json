@@ -1,0 +1,81 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/covariant-q-laplacian-central",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/covariant-q-laplacian-central"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "85a8b060942f",
+          "ts": "171215ea085e",
+          "lean": "127172a2dd4e",
+          "lean_statement": "955c499c8bbe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T20:12:15.804Z",
+        "reviewed_sha": "7b0eb5f2889e03c4ced3cfdf7ab27c64d175f11a",
+        "evidence": "Statement equals casimir_isEndo (commutes with E,F,Kp,Km for any RepIn, q*qi=1) plus IsEndo.commute_casimir and commute_casimir_of_mem_adjoin (centralizer subalgebra). Proof's E-commutator coefficients match the linear_combination in casimir_comm_E; K case matches hFE."
+      },
+      {
+        "field_hash": {
+          "md": "8fee329c9637",
+          "ts": "171215ea085e",
+          "lean": "e6352eebd471",
+          "lean_statement": "c0df061ed65b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_tree": "1c3fe13ee52669fa5447eb290f40adb40db68d34",
+        "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23 'Fix all 43, one PR'): statement edited and re-read against its Lean; hypotheses and conclusion now match the formal statement."
+      },
+      {
+        "field_hash": {
+          "md": "8fee329c9637",
+          "ts": "22aca7492554",
+          "lean": "1cf8f95b8f5c",
+          "lean_statement": "4071b4b76c2c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "24a86a9ac6959afbf758b44ecde82f4c69aef4d7",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "85a8b060942f",
+          "ts": "171215ea085e",
+          "lean": "127172a2dd4e",
+          "lean_statement": "955c499c8bbe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T20:12:19.829Z",
+        "reviewed_sha": "7b0eb5f2889e03c4ced3cfdf7ab27c64d175f11a",
+        "evidence": "casimir_comm_E/F are genuine ring computations using the EF and KE/KF relations; casimir is the explicit cleared Casimir, not a tautology."
+      }
+    ]
+  }
+}

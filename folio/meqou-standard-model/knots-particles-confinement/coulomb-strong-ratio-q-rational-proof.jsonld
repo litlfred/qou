@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-coulomb-strong-ratio-q-rational",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:coulomb-strong-ratio-q-rational",
+  "kind": "proof",
+  "title": "Proof of Coulomb/strong ratio $\\tanh(\\ln q)$ is the q-rational $(q^2-1)/(q^2+1)$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-coulomb-strong-ratio-q-rational"
+  ],
+  "leanRef": "qou:QOU.Braiding.coulomb_strong_ratio_every_item",
+  "text": "coulomb-strong-ratio-q-rational-proof.md",
+  "provenance": "authored"
+}

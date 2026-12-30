@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-brings-is-qou",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:brings-is-qou",
+  "kind": "proof",
+  "title": "Proof of Bring's surface is a quantum observable universe",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-brings-is-qou",
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/thm-qu-to-qou",
+    "papers/meqou-foundations/blocks/prop-yekutieli-lifting",
+    "papers/meqou-geometry-and-mass/blocks/lem-brings-euler-characteristic",
+    "papers/meqou-geometry-and-mass/blocks/lem-brings-riemann-hurwitz"
+  ],
+  "cites": [
+    "references/woronowicz1987-twisted-su2"
+  ],
+  "leanRef": "qou:QOU.Brings.brings_qou_every_item",
+  "text": "brings-is-qou-proof.md",
+  "provenance": "authored"
+}

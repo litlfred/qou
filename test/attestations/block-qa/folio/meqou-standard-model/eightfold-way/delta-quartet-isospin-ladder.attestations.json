@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/eightfold-way/delta-quartet-isospin-ladder",
+    "path": "folio/meqou-standard-model/eightfold-way/delta-quartet-isospin-ladder"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b065087f0fa4",
+          "ts": "cba6bba33292",
+          "lean": "9b0eb1909ddf",
+          "lean_statement": "828d0b884493"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:42.185Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Exposition: ok. Statement (commutative semiring with strong rank condition, Sym^3 of free rank-2 = degree-3 forms, dim 4; 2I_3 = n_u - n_d takes exactly 3,1,-1,-3, odd, injective) matches quadruplet_dim (via general finrank_homogeneousSubmodule = C(N+n-1,n), stars-and-bars through wdEquivSym, not a hardcoded table) plus twoI3_quartetPoint, twoI3_mem_ladder, twoI3_odd, twoI3_injOn in the same file; hypotheses [CommSemiring K] [StrongRankCondition K] match the .md. No sorry/axiom. Inline proof explains stars-and-bars and n_u + n_d = 3 => 2I_3 = 3 - 2n_d."
+      },
+      {
+        "field_hash": {
+          "md": "b065087f0fa4",
+          "ts": "2cd56c0f27d4",
+          "lean": "7d4ae94f36fe",
+          "lean_statement": "533dcf22a6cb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "010ad14da477a5da45d0c960b5bd37d77c7fd027",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

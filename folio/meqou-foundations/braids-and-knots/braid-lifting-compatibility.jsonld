@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-braid-lifting-compatibility",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:braid-lifting-compatibility",
+  "kind": "remark",
+  "title": "Compatibility with the lifting theorem",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-braid-action-tensor",
+    "papers/meqou-foundations/blocks/prop-jet-prolongation"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-braid-action-tensor",
+  "tags": [
+    "braid-group",
+    "jet-prolongation",
+    "direct-limit"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.BraidLifting.braid_lifting_every_item",
+  "text": "braid-lifting-compatibility.md",
+  "provenance": "authored"
+}
