@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T19:06:07Z",
- "generatedBy": "preview-index.yml run 52819490723",
+ "generatedAt": "2026-12-30T19:18:42Z",
+ "generatedBy": "preview-index.yml run 52821666971",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,169 @@
   }
  },
  "prs": [
+  {
+   "number": 21943,
+   "title": "Weak Equivalence Principle (MICROSCOPE 2022), sub-mm Yukawa screening (E\u00f6t-Wash & Casimir), & local \u2207q(x) dilaton-coupling closure",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "47f495384d7a963bf74641cf6fd59bb00fab6e9a",
+   "branch": "antigravity/w14b-equivalence-principle-yukawa-q-2026-12-30",
+   "updatedAt": "2026-12-30T19:17:35Z",
+   "createdAt": "2026-12-30T19:17:34Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21876,
+   "title": "mass: excited hadron resonances (Roper N*(1440), \u0394(1232), \u039b(1405)) & heavy-light/doubly-heavy baryons Koszul bridge",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "16c93eced1f5209b2fa9b9ef8f2f86f862c5000d",
+   "branch": "antigravity/w6-excited-hadrons-heavy-baryons-2026-12-30",
+   "updatedAt": "2026-12-30T19:15:21Z",
+   "createdAt": "2026-12-30T18:13:09Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21942,
+   "title": "docs(vol3,vol4): Wave-4 disjoint integration of 11 nuclear, astro, flavor, cosmology & strong-field closures",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "862d483110a09da5618a6b515aec0a1040eea239",
+   "branch": "antigravity/w7-vol234-wave4-nuclear-astro-flavor-cosmo-2026-12-30",
+   "updatedAt": "2026-12-30T19:13:09Z",
+   "createdAt": "2026-12-30T19:13:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21941,
+   "title": "StandardModel: Nucleon EM Polarizabilities (\u03b1_E1, \u03b2_M1), Baldin Sum Rule, Compton Angular Separation, & Chiral Pion-Cloud / \u0394(1232) Paramagnetism",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4d26fc4ad70c9f8d538dc37dc00e4311900f1d63",
+   "branch": "antigravity/w4-m16-nucleon-polarizabilities-baldin-2026-12-30",
+   "updatedAt": "2026-12-30T19:11:17Z",
+   "createdAt": "2026-12-30T19:11:15Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21940,
+   "title": "stabilize(witness): Wave 15 drain 11 NEW q0_anchor_ratchet --strict failures + 2 q0-independent pairs",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "aee790b04e3084c56ea032e71be511865a114b0b",
+   "branch": "claude/stabilize-witness-assertions-q0-wave15-2026-12-30",
+   "updatedAt": "2026-12-30T19:11:11Z",
+   "createdAt": "2026-12-30T19:11:08Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
+   }
+  },
+  {
+   "number": 21872,
+   "title": "feat(f26,a4star): Exact 4D A_4* simplicial Regge-Einstein-Hilbert hinge action vs CFL Wilson plaquette action & non-fitted UV prefactor census",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6bfc6bc64afef8c4122b138ece59d82524222a2d",
+   "branch": "antigravity/w11-f26-a4star-regge-action-2026-12-30",
+   "updatedAt": "2026-12-30T19:10:44Z",
+   "createdAt": "2026-12-30T18:07:41Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21939,
+   "title": "Wire proton-12 cusp-neutral Koszul augmentation & diquark bridges into Vol II/III",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c50de17b51a400040df1293386aa3df00be260bc",
+   "branch": "claude/koszul-slice-k3-paper-wiring-2026-12-30",
+   "updatedAt": "2026-12-30T19:10:07Z",
+   "createdAt": "2026-12-30T19:10:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c3211a7b4b504053ad28b23bd64a4ac1"
+   }
+  },
+  {
+   "number": 21937,
+   "title": "feat(standard_model,lean): 21-cm Cosmic Dawn (EDGES/SARAS 3/HERA), SU(7)_dark Lyman-alpha WDM floor & cosmic |Delta q/q_0|(z) ladder",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c6ce576890ea65ce9b41181816f3ace2be97c888",
+   "branch": "antigravity/w12-cosmic-dawn-21cm-dm-structure-2026-12-30",
+   "updatedAt": "2026-12-30T19:08:59Z",
+   "createdAt": "2026-12-30T19:08:58Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21936,
+   "title": "gravity: bright standard sirens (GW170817/NGC 4993), 4D A4* GW damping, running Planck mass (alpha_M), and GWTC-3 m_g bound",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "76820a0aeff8ad6f53d635125036129e1f525c44",
+   "branch": "antigravity/w11-standard-siren-gw-damping-2026-12-30",
+   "updatedAt": "2026-12-30T19:08:19Z",
+   "createdAt": "2026-12-30T19:08:18Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21866,
+   "title": "feat(standard_model,lean): strong-CP real-q orientation lock, SM EDMs (d_n, d_e, d_199Hg) & complex-q CP-phase bounds",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2d416bf2315626f8c08c21c086909c1edf4f93a2",
+   "branch": "antigravity/w12-strong-cp-edm-2026-12-30",
+   "updatedAt": "2026-12-30T19:06:00Z",
+   "createdAt": "2026-12-30T18:04:21Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21935,
+   "title": "qa(qou-vstf): Batch 8 cold re-review of 30 disjoint stale trap-* block-qa stores",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "970c8cc6d7e2d944a6b1913049aea183e1dcbc19",
+   "branch": "claude/vstf-batch8-trap-rereview-2026-12-30",
+   "updatedAt": "2026-12-30T19:05:53Z",
+   "createdAt": "2026-12-30T19:05:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
+   }
+  },
   {
    "number": 21934,
    "title": "feat(qcd-thermo): QCD deconfinement T_c, GMOR chiral condensate, and SU(7)_dark first-order PT & GW peak",
@@ -652,23 +815,6 @@
    "thread": {}
   },
   {
-   "number": 21884,
-   "title": "stabilize(witnesses): Wave 13 zero-drift q0-anchor and float64/math hygiene drain (14 pairs)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f4850d53dc7d769ddd2ab5c6f1ceda2977c5c829",
-   "branch": "claude/stabilize-witness-assertions-q0-wave13-2026-12-30",
-   "updatedAt": "2026-12-30T18:20:09Z",
-   "createdAt": "2026-12-30T18:20:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
-   }
-  },
-  {
    "number": 21883,
    "title": "feat(hvp,lean): Poisson / Fricke S-duality discrete-to-continuum hadronic VP bridge (qou-d0g7 / F47)",
    "stage": "merge",
@@ -707,48 +853,6 @@
    "branch": "antigravity/w12-cosmological-constant-koszul-audit-2026-12-30",
    "updatedAt": "2026-12-30T18:15:37Z",
    "createdAt": "2026-12-30T18:15:36Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21876,
-   "title": "mass: excited hadron resonances (Roper N*(1440), \u0394(1232), \u039b(1405)) & heavy-light/doubly-heavy baryons Koszul bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b7b9674935672d260380a4856ce6bca6c803fc59",
-   "branch": "antigravity/w6-excited-hadrons-heavy-baryons-2026-12-30",
-   "updatedAt": "2026-12-30T18:13:10Z",
-   "createdAt": "2026-12-30T18:13:09Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21872,
-   "title": "feat(f26,a4star): Exact 4D A_4* simplicial Regge-Einstein-Hilbert hinge action vs CFL Wilson plaquette action & non-fitted UV prefactor census",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "9ee89c4c41148ad71f965f92c3e1e95c4e6b0e26",
-   "branch": "antigravity/w11-f26-a4star-regge-action-2026-12-30",
-   "updatedAt": "2026-12-30T18:07:42Z",
-   "createdAt": "2026-12-30T18:07:41Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21866,
-   "title": "feat(standard_model,lean): strong-CP real-q orientation lock, SM EDMs (d_n, d_e, d_199Hg) & complex-q CP-phase bounds",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "68cbd42c059280792c4e8029eae01ab0e96ee0f2",
-   "branch": "antigravity/w12-strong-cp-edm-2026-12-30",
-   "updatedAt": "2026-12-30T18:04:22Z",
-   "createdAt": "2026-12-30T18:04:21Z",
    "author": "litlfred",
    "thread": {}
   },
