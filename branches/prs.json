@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T22:59:58Z",
- "generatedBy": "preview-index.yml run 52857647402",
+ "generatedAt": "2026-12-30T23:05:20Z",
+ "generatedBy": "preview-index.yml run 52858479961",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,121 @@
   }
  },
  "prs": [
+  {
+   "number": 22066,
+   "title": "feat(ftable-f1-f2-f4-deep): Koszul screening sign s=-1, BPS lambda_0=1/8 pullback & higher-genus seesaw ladder",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1568551df6d11916cc0d393c870e59009cca3d02",
+   "branch": "antigravity/w10-f1-f2-f4-deep-obstruction-2026-12-30",
+   "updatedAt": "2026-12-30T23:03:38Z",
+   "createdAt": "2026-12-30T23:03:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22065,
+   "title": "feat(nuclear): Target 5 Mission 6 \u2014 Gauss-law proton shell quenching & positive-S4 (4/4 heavy bands <1.50 MeV, 1.368 MeV zero-fit RMS)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "16373955ec2420d41e455bcf850da55bbf5126e0",
+   "branch": "antigravity/target5-actinide-coulomb-shell-quenching-2026-12-30",
+   "updatedAt": "2026-12-30T23:03:32Z",
+   "createdAt": "2026-12-30T23:03:30Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22064,
+   "title": "feat(standard_model): complete N1-N74 master dependency DAG & remaining N-table formal closure (66/66 Lean coverage)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1514fc426f7d45dcaaec5498b3707123f6e26a0d",
+   "branch": "antigravity/w13-ntable-complete-dag-closure-2026-12-30",
+   "updatedAt": "2026-12-30T23:03:29Z",
+   "createdAt": "2026-12-30T23:03:28Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22063,
+   "title": "StandardModel: Formal Closure & Invariance Audit of All 7 Uncounted N-Table Entries (N12, N26, N72, N74 + N32, N37, N45)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a2e8be050062edc08913d1c3af35baae0b5a8bf1",
+   "branch": "antigravity/w14i-uncounted-ntable-closure-2026-12-30",
+   "updatedAt": "2026-12-30T23:02:54Z",
+   "createdAt": "2026-12-30T23:02:53Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22062,
+   "title": "docs(folio): Wave-13 strictly disjoint Vol 1-4 integration (#22040, #22041, #22043, #22047, #22050-#22053)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "f01df52864e13d381bd380709359d2d8d5996951",
+   "branch": "antigravity/w7-vol1234-wave13-d4-oklo-ghz-f3f10-2026-12-30",
+   "updatedAt": "2026-12-30T23:02:23Z",
+   "createdAt": "2026-12-30T23:02:22Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22060,
+   "title": "citations(stabilization): remediate Batch 2 of 17 cold-audit citation, duplicate-key, and hypothesis defects (qou-au9r)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a3502cf37e3b800a8d6238b09b37a9fe31406fdc",
+   "branch": "claude/fix-cold-audit-citation-defects-batch2-2026-12-30",
+   "updatedAt": "2026-12-30T23:02:21Z",
+   "createdAt": "2026-12-30T23:02:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22059,
+   "title": "feat(standard_model): F29 7-Domain Discrete-to-Continuum Bridge Reduction & Remaining F-Table Sweep (F15, F20, F31, F32, F33, F35)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ab08f9ece2b12aae68b1eaef9ca25ef44d5b9404",
+   "branch": "antigravity/w4-m25-f29-ftable-sweep-2026-12-30",
+   "updatedAt": "2026-12-30T23:02:12Z",
+   "createdAt": "2026-12-30T23:02:11Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22058,
+   "title": "gravity: F26 Planck-clock dilation geometric census and G_N / alpha_s(M_Z) precision-amplification wall",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3623699477e3bbff362a9a82e1b9da8966b004e3",
+   "branch": "antigravity/w11-f26-lambda-clock-geometric-census-2026-12-30",
+   "updatedAt": "2026-12-30T23:00:49Z",
+   "createdAt": "2026-12-30T23:00:48Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22057,
    "title": "qa(attestations): cold re-review 30 disjoint stale trap-* stores (qou-vstf Batch 16)",
@@ -695,23 +810,6 @@
    "createdAt": "2026-12-30T20:05:14Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22003,
-   "title": "qa(attestations): cold re-review 30 disjoint stale trap-* stores (qou-vstf Batch 12)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5a0c50ae0fec6902737a00625490439725d043f6",
-   "branch": "claude/vstf-batch12-trap-rereview-2026-12-30",
-   "updatedAt": "2026-12-30T20:01:39Z",
-   "createdAt": "2026-12-30T20:01:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_42024de57490424f92155486c12fbd5a"
-   }
   },
   {
    "number": 22002,
