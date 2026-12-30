@@ -5500,6 +5500,7 @@ import QOU.Molecular.SigmaPiMixingBraid
 import QOU.Molecular.VibrationalLadder
 import QOU.Nuclear.A3AntiSelfAdjointLift
 import QOU.Nuclear.A3OffBlockDerivation
+import QOU.Nuclear.ActinideCoulombDiffusenessAndShellQuenchingBridge
 import QOU.Nuclear.ActivationCost
 import QOU.Nuclear.ActivePairOrder
 import QOU.Nuclear.AdmissibleAgreementDeterminesClass
