@@ -13,7 +13,7 @@ level $\ell = 1$ except the :refterm[neutrino]{#neutrino-knot} at $\ell = 0$:
 flavored Borromean rings),
 **neutrons** as $B_3(\mathrm{udd})$,
 **electrons** as the word $\sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the Hopf link (the simulator still draws the backup reading, the trefoil $3_1$, closure of $\sigma_1^3$ in $B_2$),
-and **neutrinos** as unknots $0_1$ (vacuum drag).
+and **neutrinos** as unknots $\unknot$ (vacuum drag).
 The :refterm[fermion--boson decomposition]{#fermion-boson-decomposition} classifies the $T(2,n)$ entries via
 [fermions are knots, bosons are antiparallel links](#rem:fermion-boson-weight), which rests on the [component count](#prop:fermion-boson-knot-link):
 in the $T(2,n)$ family, fermions are single-component odd-$n$ torus knots and bosons are

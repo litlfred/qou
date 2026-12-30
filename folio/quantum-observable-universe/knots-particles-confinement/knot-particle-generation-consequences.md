@@ -21,8 +21,8 @@ $$
   \bigr\rangle
   \Big/
   \bigl(
-    qL_+ - q^{-1}L_- - (q^{1/2} - q^{-1/2})L_0
+    L_+ - L_- - (q - q^{-1})L_0
   \bigr),
 $$
 
-where $\mathcal{G}$ is the torus knot generator set. The quotient applies the HOMFLY-PT Skein relation at every crossing. Every particle in the knot--particle dictionary is a word in this presentation.
+where $\mathcal{G}$ is the torus knot generator set. The quotient applies the [Skein relation](#prop:skein-bar-antisymmetry) $L_+ - L_- = (q - q^{-1})L_0$ at every crossing. Every particle in the knot--particle dictionary is a word in this presentation.

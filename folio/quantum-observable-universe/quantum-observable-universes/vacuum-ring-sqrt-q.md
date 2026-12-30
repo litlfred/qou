@@ -2,7 +2,7 @@ Let $R$ be a commutative ring and let $\tau$ be a monoidal functor from a braide
 $$
   c_q(e_i \otimes e_i) = q\, e_i \otimes e_i, \qquad c_q(e_0 \otimes e_1) = e_1 \otimes e_0, \qquad c_q(e_1 \otimes e_0) = e_0 \otimes e_1 + (q - q^{-1})\, e_1 \otimes e_0 ,
 $$
-and that $q^2 - 1$ is not a zero divisor. Let $\eta \colon \varnothing \to V_0 \otimes V_0$ and $\epsilon \colon V_0 \otimes V_0 \to \varnothing$ satisfy the [snake identity](#def:snake-identity) $(\mathrm{id} \otimes \epsilon) \circ (\eta \otimes \mathrm{id}) = \mathrm{id}_{V_0}$.
+and that $q^2 - 1$ is not a zero divisor. Let $\eta \colon \emptystrand \to V_0 \otimes V_0$ and $\epsilon \colon V_0 \otimes V_0 \to \emptystrand$ satisfy the [snake identity](#def:snake-identity) $(\mathrm{id} \otimes \epsilon) \circ (\eta \otimes \mathrm{id}) = \mathrm{id}_{V_0}$.
 
 1. $r^2 q = 1$. So $u = r q$ is a unit of $R$ with $u^2 = q$, and $\tau(\beta_{V_0,V_0}) = u^{-1} c_q$.
 2. The loop $\epsilon \circ \eta$ transcribes to the scalar $-(q + q^{-1})$.

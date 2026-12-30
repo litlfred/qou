@@ -71,6 +71,54 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "c8fa48418ea4",
+          "ts": "81c6268656e1",
+          "lean": "6870e5543902",
+          "lean_statement": "89f00bba5fbb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "d7c37b5e2ef8a5b359c15213a725e649a7f0bcb4",
+        "evidence": "Carried over, not a fresh review. The pass of agent:claude-opus-5-5:rename-review at None (md 90082921c4a9) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29."
+      },
+      {
+        "field_hash": {
+          "md": "5822af3c228a",
+          "ts": "130dd65e712a",
+          "lean": "04b6ecdf573f",
+          "lean_statement": "d536773a3f56"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-splits",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b2c2872590baef396e76254fc7e06147ccbf07c",
+        "evidence": "Base-change naturality and counting towers; ontological_transcription_naturality_and_towers states exactly these; lean-direct exit 0, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "1f822badbbb1",
+          "ts": "130dd65e712a",
+          "lean": "04b6ecdf573f",
+          "lean_statement": "d536773a3f56"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-splits",
+          "version": "v1"
+        },
+        "reviewed_tree": "a57bc34b689fbeaefc484c5a84088fb980ae1bcd",
+        "evidence": "Items 1 and 3 (naturality/surjectivity, refinement towers) match ontological_transcription_naturality_and_towers; notation \\emptystrand_R from main only renames the unit object."
       }
     ],
     "proof-substantive": [

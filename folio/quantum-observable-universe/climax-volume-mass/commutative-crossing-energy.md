@@ -17,11 +17,11 @@ $$
    \mathrm{U}_q(1).
 $$
 
-Each inclusion identifies a different categorical coordinate on $\mathrm{End}(\mathbf{1})$. The value $-1$ generates $\mathbb{Z}_2$; $i$ generates the quarter-turn subgroup $\mu_4 = \{\pm 1, \pm i\} \subset \mathrm{U}(1)$, at $\varTheta = \pi/2$; and $q$ generates $\mathrm{U}_q(1)$ off-locus. The standard non-commutative deformation $\mathrm{SU}(2) \rightsquigarrow \mathrm{SU}_q(2)$ acts on the second inclusion. The commutative-limit *enlargement* $\mathbb{Z}_2 \hookrightarrow \mathrm{U}(1)$ acts on the first. These are the two mechanisms to escape the $q = 1$ degeneracy of $q - q^{-1}$.
+Each inclusion identifies a different categorical coordinate on $\mathrm{End}(\emptystrand)$. The value $-1$ generates $\mathbb{Z}_2$; $i$ generates the quarter-turn subgroup $\mu_4 = \{\pm 1, \pm i\} \subset \mathrm{U}(1)$, at $\varTheta = \pi/2$; and $q$ generates $\mathrm{U}_q(1)$ off-locus. The standard non-commutative deformation $\mathrm{SU}(2) \rightsquigarrow \mathrm{SU}_q(2)$ acts on the second inclusion. The commutative-limit *enlargement* $\mathbb{Z}_2 \hookrightarrow \mathrm{U}(1)$ acts on the first. These are the two mechanisms to escape the $q = 1$ degeneracy of $q - q^{-1}$.
 
 **Three categorical readings of $i$ on $\mathbb{P}(V)$.**
 
-1. *Algebraic.* $i = \sqrt{\lambda_-} \in \mathrm{End}_{R[i]}(\mathbf{1})$ is the categorical square root of the antisymmetric braiding eigenvalue. This single datum appears in three faces: Wick rotation, CR complex structure, and arrow of time. All reduce to the binary choice of braiding orientation $c_{V,V}$ vs $c_{V,V}^{-1}$ ([braiding-orientation origin of $i$](#rem:i-as-braiding-orientation)).
+1. *Algebraic.* $i = \sqrt{\lambda_-} \in \mathrm{End}_{R[i]}(\emptystrand)$ is the categorical square root of the antisymmetric braiding eigenvalue. This single datum appears in three faces: Wick rotation, CR complex structure, and arrow of time. All reduce to the binary choice of braiding orientation $c_{V,V}$ vs $c_{V,V}^{-1}$ ([braiding-orientation origin of $i$](#rem:i-as-braiding-orientation)).
 2. *Geometric.* $J = i \cdot \mathrm{id}_V \in \mathrm{End}_{R[i]}(V)$ is an endomorphism with $J^2 = -\mathrm{id}_V$, descending to a complex structure on $\mathbb{P}(V) = \mathrm{Proj}(\mathrm{Sym}\, V^\vee)$ over $R[i]$. In the archimedean realisation, this recovers the standard complex structure on the exceptional divisor $\mathcal{S}_p \cong \mathbb{P}^1(\mathbb{C}) \cong S^2$ ([the exceptional divisor](#def:exceptional-divisor)).
 3. *Equivariant.* The maximal torus $\mathrm{U}(1) \subset \mathrm{SU}(2)$ acts on $\mathbb{P}(V)$ with $i$ as the quarter-turn generator. The orbit space is $[0, \pi]$ with phase fibre $\varphi \in S^1$ over the interior ([$\mathrm{U}(1)$-equivariant reduction](#prop:u1-equivariant-reduction)).
 
@@ -31,7 +31,7 @@ The three readings coincide because each computes the same categorical datum: a 
 
 **Half-twist and ribbon structures.** The ribbon element $v = q^{1/2}$ is *not* required for the categorical-coordinate construction. It appears only when $\mathbf{C}$ carries an additional ribbon twist $\varTheta_V = q^{1/2}\,\mathrm{id}_V$ for framed-link invariants or Reshetikhin--Turaev TQFT ([ribbon-element structure](#rem:sqrt-q-ribbon-structure)). The square root of $\lambda_-$ is taken within $R[i]$, not from a ribbon datum, and it does not depend on the eigenvalue-labelling convention $q := \lambda_+$ ([unit-circle braiding convention](#rem:braiding-unit-circle-convention)).
 
-**Crossing energy in the commutative limit.** Setting $q = e^{i\varTheta}$ on the unit circle of $\mathrm{End}(\mathbf{1})$ gives
+**Crossing energy in the commutative limit.** Setting $q = e^{i\varTheta}$ on the unit circle of $\mathrm{End}(\emptystrand)$ gives
 
 $$
   q - q^{-1}  =  2i \sin\varTheta,

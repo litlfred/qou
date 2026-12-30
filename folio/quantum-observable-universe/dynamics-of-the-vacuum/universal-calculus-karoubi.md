@@ -1,4 +1,4 @@
-*Let $(\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) whose category is preadditive with biadditive $\otimes$, with multiplication $\mu \colon A \otimes A \to A$ and unit $\eta \colon \mathbf{1} \to A$. Put $\sigma = (\eta \otimes \mathrm{id}_A) \circ \lambda_A^{-1} \colon A \to A \otimes A$ and*
+*Let $(\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) whose category is preadditive with biadditive $\otimes$, with multiplication $\mu \colon A \otimes A \to A$ and unit $\eta \colon \emptystrand \to A$. Put $\sigma = (\eta \otimes \mathrm{id}_A) \circ \lambda_A^{-1} \colon A \to A \otimes A$ and*
 
 $$
   p \;=\; \mathrm{id}_{A \otimes A} - \sigma \circ \mu .

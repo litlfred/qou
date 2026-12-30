@@ -4,7 +4,7 @@ export default remark({
   label: "rem:mtower-radial-trace-log-premise",
   title: "Premise $P_f$ and the reading of the radial trace-log identities",
   interprets: "prop:mtower-radial-trace-log",
-  uses: ["prop:mtower-radial-trace-log", "def:mass-identity"],
+  uses: ["prop:mtower-radial-trace-log", "prop:mtower-verma-bar-and-framing-selection", "def:mass-identity"],
   tags: ["mass-tower", "verma-module", "q-dilogarithm", "bar-involution", "open-derivation"],
   authorNotes: [
     { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Lean support cited there: SlotFockTrace.cost_union, SlotFockTrace.det_one_add_prodMap." },

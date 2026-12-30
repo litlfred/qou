@@ -12,14 +12,15 @@
   ],
   "label": "thm:ontological-transcription-counting-ring",
   "kind": "theorem",
-  "title": "Aether transcription into counting rings and monotonic observational refinement",
+  "title": "Aether transcription into counting rings: base-change naturality and counting towers",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-vacuum-monoid",
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
     "papers/quantum-observable-universe/blocks/def-quantum-universe-model",
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
-    "papers/quantum-observable-universe/blocks/rem-q-generic-ground-ring"
+    "papers/quantum-observable-universe/blocks/rem-q-generic-ground-ring",
+    "papers/quantum-observable-universe/blocks/ex-dyadic-and-jet-blindness"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-ontological-transcription-counting-ring"
@@ -37,7 +38,7 @@
     "observational-accuracy",
     "lawvere-cuts"
   ],
-  "leanRef": "qou:QOU.Core.OntologicalTranscriptionAndCountingTower.ontological_transcription_counting_ring",
+  "leanRef": "qou:QOU.Core.OntologicalTranscriptionAndCountingTower.ontological_transcription_naturality_and_towers",
   "text": "ontological-transcription-counting-ring.md",
   "provenance": "authored"
 }

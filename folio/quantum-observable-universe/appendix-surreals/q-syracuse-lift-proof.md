@@ -1,3 +1,5 @@
+Here $\{n\}_q = 1 + q + \cdots + q^{n-1}$ is the geometric $q$-integer, as in the statement.
+
 *Item 1.* Applying $\mathrm{ev}_1$ to $\{2\}_q P_{j+1} = P_j$ gives $2\,\mathrm{ev}_1(P_{j+1}) = \mathrm{ev}_1(P_j)$, so $\mathrm{ev}_1(P_j)$ is even and $\mathrm{ev}_1(P_{j+1}) = \mathrm{ev}_1(P_j)/2$. Applying $\mathrm{ev}_1$ to $\{2\}_q P_{j+1} = \{3\}_q P_j + 1$ gives $2\,\mathrm{ev}_1(P_{j+1}) = 3\,\mathrm{ev}_1(P_j) + 1$, so $\mathrm{ev}_1(P_j)$ is odd and $\mathrm{ev}_1(P_{j+1}) = T(\mathrm{ev}_1(P_j))$.
 
 *Item 2.* Set $D_j = P_{N+K+j} - P_{N+j}$. Because steps $N + K + j$ and $N + j$ have identical type, subtracting the two step equations cancels the $+1$ term:

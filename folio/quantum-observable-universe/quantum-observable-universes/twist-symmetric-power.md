@@ -6,7 +6,7 @@ $$
 T_Z = c^{\,a}\, u^{\,a(a-1)}\; \mathrm{id}_Z .
 $$
 
-2. ***(The value of $c$.)*** *If $\eta \colon \mathbf{1} \to V \otimes V$ satisfies $\beta_{V,V} \circ \eta = v\, \eta$, then $c^2 v^2\, \eta = \eta$. In particular let $u$ be a unit, and let the braiding have the Kauffman form $\beta_{V,V} = u\, \mathrm{id} + u^{-1}\, \eta \circ \epsilon$ with $\epsilon \circ \eta = -(u^2 + u^{-2})$. Then $v = -u^{-3}$ and $c^2\, \eta = u^6\, \eta$.*
+2. ***(The value of $c$.)*** *If $\eta \colon \emptystrand \to V \otimes V$ satisfies $\beta_{V,V} \circ \eta = v\, \eta$, then $c^2 v^2\, \eta = \eta$. In particular let $u$ be a unit, and let the braiding have the Kauffman form $\beta_{V,V} = u\, \mathrm{id} + u^{-1}\, \eta \circ \epsilon$ with $\epsilon \circ \eta = -(u^2 + u^{-2})$. Then $v = -u^{-3}$ and $c^2\, \eta = u^6\, \eta$.*
 
 3. ***(The case of $\mathfrak{sl}_2$.)*** *If $c = u^3$, then $T_Z = u^{a(a+2)}\, \mathrm{id}_Z$.*
 

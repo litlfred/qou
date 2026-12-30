@@ -3,12 +3,9 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:high-energy-impact-folding-rebound",
   of: "prop:high-energy-impact-folding-rebound",
-  title: "Proof of q-tetrahedron hinge Stokes cost, Rayleigh pleating stiffening, and two-stage fold-then-rebound",
+  title: "Rayleigh pleating stiffening and two-stage fold-then-rebound",
   uses: [
     "prop:high-energy-impact-folding-rebound",
-    "prop:kron-reduction",
-    "prop:kennelly-stellar-exact",
-    "prop:electrical-collision-rewrite-bridge",
   ],
   lean: { ref: "qou:QOU.QuantumNetworks.high_energy_impact_folding_rebound" },
   authorNotes: [

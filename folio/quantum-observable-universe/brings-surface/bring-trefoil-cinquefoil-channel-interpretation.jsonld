@@ -15,6 +15,7 @@
   "title": "The chiral channel and the Bring constant $1/\\sqrt5$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bring-trefoil-cinquefoil-channel",
+    "papers/quantum-observable-universe/blocks/lem-quintic-gauss-sum-sqrt5",
     "papers/quantum-observable-universe/blocks/rem-color-tube-cubic",
     "papers/quantum-observable-universe/blocks/def-hyperelliptic-quintic",
     "papers/quantum-observable-universe/blocks/prop-lagrange-resolvent-transform",

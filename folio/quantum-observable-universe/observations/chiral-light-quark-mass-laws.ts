@@ -12,7 +12,7 @@ export default conjecture({
     ref: "qou:QOU.StandardModel.QuarkMassConditionalConjectures.ChiralLightQuarkMassLaws",
   },
   uses: [
-    "thm:weinberg-dim5-rg-and-chiral-ckm-alpha",
+    "lem:dashen-chiral-mass-extraction",
     "def:aether-parameter",
     "prop:strange-ratio-from-kaon-pion-core",
   ],

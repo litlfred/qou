@@ -19,7 +19,7 @@ export default remark({
   uses: [
     "prop:quantum-schur-weyl-duality",
     "def:localized-knot",
-    "cor:descartes-braid-structure",
+    "prop:descartes-rho3-faithful",
     "prop:knot-eigenbasis-complete",
     "def:antiparticle",
   ],

@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-skew-cayley-ckm-cleared-unitarity",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:skew-cayley-ckm-cleared-unitarity",
+  "kind": "proof",
+  "title": "Polynomial expansion and determinant multiplicativity",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-skew-cayley-ckm-cleared-unitarity"
+  ],
+  "leanRef": "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.skewCayley_ckm_cleared_statement",
+  "leanVerified": true,
+  "text": "skew-cayley-ckm-cleared-unitarity-proof.md",
+  "provenance": "authored"
+}

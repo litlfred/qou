@@ -1,37 +1,39 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 
 /-!
 # QOU.Archimedean.strangelet_double_beta
 
 Strangelet interactions descend from the degree-2 fiber via double beta
-decay.  The Skein crossing-change amplitude s = q^{1/2} − q^{−1/2}
-gives the double-beta rate Γ_{2β} ∝ s⁴, and s ≈ 0.104 is
-numerically the EM/strong ratio.
+decay.  The Skein relation `L₊ − L₋ = (q − q⁻¹) L₀` gives the
+crossing-change amplitude `s = q − q⁻¹`, and two crossing changes give the
+double-beta rate `Γ_{2β} ∝ s⁴`.
 
-LaTeX label: `prop:strangelet-double-beta`
+LaTeX label: `rem:strangelet-double-beta`
 
 ## References
 - [leitner2026] Ch. 7, §strangelet-double-beta
 
-**Ground ring**: `ℝ` (archimedean realisation).
-Evaluates formal results at q₀ ≈ 1.1098 for comparison with
-experimental data. NOT part of the formal proof chain.
-See `GroundRingAnnotations.lean`.
+**Ground ring**: any field (the amplitude needs only `q⁻¹`); the
+positivity statement needs an ordered field.
 -/
 
 namespace QOU.Archimedean
 
-/-- The Skein amplitude for a single crossing change:
-    s(q) = q^{1/2} − q^{−1/2}. -/
+variable {R : Type*}
+
+/-- The Skein amplitude for a single crossing change, read off the Skein
+    relation `L₊ − L₋ = (q − q⁻¹) L₀`: `s(q) = q − q⁻¹`. -/
 -- Ref: [leitner2026] Ch. 7, §strangelet-double-beta
-noncomputable def skein_amplitude (q : ℝ) : ℝ :=
-  q ^ (1/2 : ℝ) - q ^ (-(1/2 : ℝ))
+def skein_amplitude [Field R] (q : R) : R :=
+  q - q⁻¹
 
 /-- The double beta decay rate is proportional to s⁴. -/
 -- Ref: [leitner2026] Ch. 7, §strangelet-double-beta
-noncomputable def double_beta_rate (q : ℝ) : ℝ :=
+def double_beta_rate [Field R] (q : R) : R :=
   (skein_amplitude q) ^ 4
 
 /-- The Skein descent: the minimal path from the degree-2 fiber
@@ -61,27 +63,37 @@ theorem sub_pow_four_mul_of_mul_eq_one {R : Type*} [CommRing R] {u v : R} (h : u
   calc (u - v) ^ 4 * (u ^ 2) ^ 2 = (u ^ 2 - u * v) ^ 4 := by ring
     _ = (u ^ 2 - 1) ^ 4 := by rw [h]
 
-/-- **The double-beta rate in closed form**: `double_beta_rate q = (q − 1)⁴/q²` for `q > 0`,
-    a rational function of `q` although the amplitude is not. That the rate is the fourth power
-    of the amplitude, one square for each of the two crossing changes, is the definition of
+/-- **The double-beta rate in closed form**: `double_beta_rate q · q⁴ = (q² − 1)⁴` for
+    `q ≠ 0`, i.e. the rate is `(q² − 1)⁴ / q⁴`. That the rate is the fourth power of the
+    amplitude, one square for each of the two crossing changes, is the definition of
     `double_beta_rate`; the descent argument for it is in the narrative. -/
 -- Ref: [leitner2026] Ch. 7, §strangelet-double-beta
-theorem strangelet_double_beta {q : ℝ} (hq : 0 < q) :
-    double_beta_rate q = (q - 1) ^ 4 / q ^ 2 := by
-  rw [eq_div_iff (pow_ne_zero 2 hq.ne')]
-  have h := sub_pow_four_mul_of_mul_eq_one
-    (mul_inv_cancel₀ (Real.rpow_pos_of_pos hq (1 / 2)).ne')
-  have h2 : (q ^ (_ : ℝ)) ^ 2 = q := Real.rpow_inv_natCast_pow hq.le two_ne_zero
-  rw [← Real.rpow_neg hq.le] at h
-  simp only [Nat.cast_ofNat, ← one_div] at h2
-  rwa [h2] at h
+theorem strangelet_double_beta [Field R] {q : R} (hq : q ≠ 0) :
+    double_beta_rate q * q ^ 4 = (q ^ 2 - 1) ^ 4 := by
+  have h := sub_pow_four_mul_of_mul_eq_one (mul_inv_cancel₀ hq)
+  unfold double_beta_rate skein_amplitude
+  calc (q - q⁻¹) ^ 4 * q ^ 4 = (q - q⁻¹) ^ 4 * (q ^ 2) ^ 2 := by ring
+    _ = (q ^ 2 - 1) ^ 4 := h
 
-/-- The rate is positive away from the classical point `q = 1`. -/
+/-- The rate is positive away from the classical point `q = 1`, for `q > 0`. -/
 -- Ref: [leitner2026] Ch. 7, §strangelet-double-beta
-theorem double_beta_rate_pos {q : ℝ} (hq : 0 < q) (h1 : q ≠ 1) : 0 < double_beta_rate q := by
-  rw [strangelet_double_beta hq]
-  have := sub_ne_zero.mpr h1
-  positivity
+theorem double_beta_rate_pos [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+    {q : R} (hq : 0 < q) (h1 : q ≠ 1) : 0 < double_beta_rate q := by
+  have hs : skein_amplitude q ≠ 0 := by
+    intro h0
+    unfold skein_amplitude at h0
+    have hq2 : q * q = 1 := by
+      have : q = q⁻¹ := sub_eq_zero.mp h0
+      calc q * q = q * q⁻¹ := by rw [← this]
+        _ = 1 := mul_inv_cancel₀ hq.ne'
+    have : (q - 1) * (q + 1) = 0 := by linear_combination hq2
+    rcases mul_eq_zero.mp this with h | h
+    · exact h1 (sub_eq_zero.mp h)
+    · linarith
+  unfold double_beta_rate
+  have : skein_amplitude q ^ 4 = (skein_amplitude q ^ 2) ^ 2 := by ring
+  rw [this]
+  exact pow_pos (sq_pos_of_ne_zero hs) 2
 
 /-- The descent path goes cinquefoil → figure-eight → trefoil:
     5 → 4 → 3 crossings. -/

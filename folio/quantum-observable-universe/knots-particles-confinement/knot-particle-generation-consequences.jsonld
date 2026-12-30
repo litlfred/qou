@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link",
     "papers/quantum-observable-universe/blocks/rem-fermion-boson-weight",
     "papers/quantum-observable-universe/blocks/prop-skein-generation",
-    "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary"
+    "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary",
+    "papers/quantum-observable-universe/blocks/prop-skein-bar-antisymmetry"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-knot-particle-generation",
   "tags": [

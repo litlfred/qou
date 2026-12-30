@@ -24,9 +24,9 @@ components, as every odd-length word in $B_3$ does.
 
 ---
 
-**Table L.1: NF basis multiplication table ($T_{1,0}$ — identity operator)**
+**Table L.1: NF basis multiplication table ($\unknot$ — identity operator)**
 
-The identity operator $\beta(T_{1,0}) = \mathbf{1}$ gives
+The identity operator $\beta(\unknot) = \mathbf{1}$ gives
 the raw product $b_i \cdot b_j$.  Every entry below is **exact
 in $h$**.
 
@@ -37,7 +37,7 @@ See [Table 1](#tbl:knot-operator-basis-table-table1-data).
 1. **$e^-$ channel universality under $T_{2,2}^{(3)}$**: When the
    electron operator $\beta(T_{2,2}^{(3)}) = e^-$ is inserted, the
    $e^-$ coefficient is always nonzero (36/36 pairs).  In contrast, under the
-   identity operator $T_{1,0}$, only 19/36 pairs produce a nonzero
+   identity operator $\unknot$, only 19/36 pairs produce a nonzero
    $e^-$ coefficient, leaving the channel closed for the remaining
    pairs.
 
@@ -58,7 +58,7 @@ $\beta(T_{2,2}^{(3)}) = \sigma_0\sigma_1\sigma_0 = e^-$, whose
 closure in $B_3$ is the Hopf link.
 
 The product $b_i \cdot e^- \cdot b_j$ is computed by composing
-the $T_{1,0}$ table entries.  Key entries (symbolic in $h$):
+the $\unknot$ table entries.  Key entries (symbolic in $h$):
 
 See [Table 2](#tbl:knot-operator-basis-table-table2-data).
 

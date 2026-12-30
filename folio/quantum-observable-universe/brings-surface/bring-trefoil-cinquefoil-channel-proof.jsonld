@@ -12,12 +12,10 @@
   ],
   "label": "prf:bring-trefoil-cinquefoil-channel",
   "kind": "proof",
-  "title": "Proof of the trefoil and cinquefoil channel in Bring's surface",
+  "title": "Seifert genera of the trefoil and the cinquefoil",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bring-trefoil-cinquefoil-channel",
-    "papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete",
-    "papers/quantum-observable-universe/blocks/prop-x5-z5-automorphism",
-    "papers/quantum-observable-universe/blocks/prop-lagrange-resolvent-transform"
+    "papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete"
   ],
   "text": "bring-trefoil-cinquefoil-channel-proof.md",
   "provenance": "authored"

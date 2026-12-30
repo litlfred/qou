@@ -1,4 +1,4 @@
-*Flat connections.* The star is linear, so it fixes the zero two-form: if $F_\nabla = 0$ then $\star_q F_\nabla = 0 = F_\nabla$. For the zero connection both sides of the Leibniz rule are zero, and its square is zero. On $A = \mathbf{1}$ there is no other connection, because a derivation kills the unit. Curvature therefore needs a larger algebra.
+*Flat connections.* The star is linear, so it fixes the zero two-form: if $F_\nabla = 0$ then $\star_q F_\nabla = 0 = F_\nabla$. For the zero connection both sides of the Leibniz rule are zero, and its square is zero. On $A = \emptystrand$ there is no other connection, because a derivation kills the unit. Curvature therefore needs a larger algebra.
 
 *Constant gauge fields.* Let $\mathrm{d}x_0, \dots, \mathrm{d}x_3$ be the basis of $\Omega^1$. Four derivations $D_0, \dots, D_3$ of $A$ define $\nabla a = \sum_m D_m a \otimes \mathrm{d}x_m$, and the Leibniz rule for $\nabla$ is the one for the $D_m$. This is the covariant derivative of a gauge field that is the same at every point of four-space, so squaring it leaves only commutators:
 $$

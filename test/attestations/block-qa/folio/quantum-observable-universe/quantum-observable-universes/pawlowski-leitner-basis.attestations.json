@@ -231,6 +231,22 @@
         "reviewed_at": "2026-12-08T00:42:03.023Z",
         "reviewed_sha": "bafe5a6303bbbad1885238259c71cb04603a87e8",
         "notes": "pawLei_dim/ballot_hook prove ballot(a,b)(a+1)!b!=(a-b+1)(a+b)! for b<=a with ballot defined by exactly the stated recursion; the spin form is a substitution; tableau/SU(2)/PawLei material is in a marked Remark; the induction narrative (widened range b<=a+1, combination (a+2)*ih1+(b+1)*ih2) is correct and explanatory."
+      },
+      {
+        "field_hash": {
+          "md": "6c7c5303c396",
+          "ts": "ff0d761d1b1b",
+          "lean": "27da7f7b7c9b",
+          "lean_statement": "c2725250c942"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:rc-drain-nz-review3-2026-12-08 at 2026-12-08T00:42:03.023Z (md 7ef2635a9455) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
       }
     ],
     "proof-rater-strategy-clarity": [

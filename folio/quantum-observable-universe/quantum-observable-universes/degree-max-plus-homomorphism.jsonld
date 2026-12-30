@@ -23,7 +23,7 @@
     "degree",
     "provable"
   ],
-  "leanRef": "qou:QOU.LeastAction.DegreeMaxPlus.degree_max_plus_homomorphism",
+  "leanRef": "qou:QOU.LeastAction.DegreeMaxPlus.degree_max_plus_homomorphism_cone",
   "text": "degree-max-plus-homomorphism.md",
   "leanSource": "degree-max-plus-homomorphism.lean",
   "provenance": "authored"

@@ -77,6 +77,8 @@ FluidDynamics PreTranscription EightfoldWay Confinement LiftingDescent Gravity
 QuantumObservableUniverses Molecular QBeta Probes Audit DiscussionReview Electromagnetism
 LeastAction MathlibExt Mathlib Chemistry Cosmology Leptons Spacetime Units Interactions
 Transcendental MathlibInfra BraidKnot Photon GaugeGroups
+BraidKnotOctonion HeckeTemperleyLieb QCalculus ToricConicOpt TwistedFrobeniusHopf
+CompactQuantumMetrics Electrical
 """.split())
 NS_RX = re.compile(r"^\s*namespace\s+(\S+)", re.M)
 IMP_RX = re.compile(r"^\s*(?:public\s+)?import\s+([\w.]+)", re.M)

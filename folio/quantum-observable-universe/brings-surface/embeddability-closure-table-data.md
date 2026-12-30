@@ -1,6 +1,6 @@
 | Knot | Type | $g(K)$ | Embeddable? | Source |
 |------|------|--------|-------------|--------|
-| $0_1$ (unknot) | Generator $T_{1,0}$ | $0$ | Yes | Generator |
+| $\unknot$ (unknot) | Generator | $0$ | Yes | Generator |
 | $3_1$ (trefoil) | Generator $T_{2,3}$ | $1$ | Yes | Generator |
 | $4_1$ (figure-eight) | Skein descendant | $1$ | Yes | $(T_{2,3} \cup_H T_{2,3})^{\sigma}$ |
 | $5_1$ (cinquefoil) | Generator $T_{2,5}$ | $2$ | Yes | Generator |

@@ -32,8 +32,8 @@ $\mathrm{SU}(2)$ anomaly vertex preserve, equal on all generations, is a constan
 strands of $S$, and the pair $\nu^c \nu^c$ carries the inverse of the charge of the determinant
 $\Lambda^2 V \otimes \Lambda^3 C$. A Majorana mass term for $\nu^c$ is allowed under one premise: the joint
 volume form of :refterm[N34]{#named-choice-n34} holds for the strands with every charge that the couplings
-preserve. In a universe with $\mathrm{id}_{\mathbf 1} \neq 0$ the form is a nonzero morphism from the determinant to
-$\mathbf 1$, so it holds for charged strands exactly when the determinant is neutral, and that is exactly when the
+preserve. In a universe with $\mathrm{id}_{\emptystrand} \neq 0$ the form is a nonzero morphism from the determinant to
+$\emptystrand$, so it holds for charged strands exactly when the determinant is neutral, and that is exactly when the
 pair is neutral. The size of the mass is not determined.
 
 The premise is a reading of N34 and is not proved here. For integer charges the form leaves exactly the multiples

@@ -364,5 +364,69 @@ theorem high_energy_impact_folding_rebound :
     exact bipyramid_yekutieli_holonomy_split g_pos_1 g_pos_2 g_pos_3 g_neg_1 g_neg_2 g_neg_3
       b₁₂ b₂₃ b₃₁
 
+/-- **Kite tails, the amphichiral bipyramid and Pachner $2 \to 3$ stiffening (`prop:bipyramid-pachner-stiffening`).** -/
+theorem bipyramid_pachner_stiffening_statement :
+    (∀ {G : Type} [Group G] (tail : List G) (W₁ W₂ H₁ H₂ : G),
+       holonomy (tail ++ (tail.map (·⁻¹)).reverse) = 1 ∧
+       (W₁ * H₁ * W₁⁻¹) * (W₂ * H₂ * W₂⁻¹)
+         = W₁ * (H₁ * ((W₁⁻¹ * W₂) * H₂ * (W₁⁻¹ * W₂)⁻¹)) * W₁⁻¹ ∧
+       ((W₁ * H₁ * W₁⁻¹) * (W₂ * H₂ * W₂⁻¹) = 1 ↔
+         (W₁⁻¹ * W₂) * H₂ * (W₁⁻¹ * W₂)⁻¹ = H₁⁻¹)) ∧
+    (∀ {A M : Type} [Ring A] [StarRing A] {W : A},
+       star W * W = 1 → W * star W = 1 → ∀ (H : A) (τ : A → M),
+       (∀ a b : A, τ (a * b) = τ (b * a)) →
+       τ (star (1 - W * H * star W) * (1 - W * H * star W)) = τ (star (1 - H) * (1 - H))) ∧
+    (∀ {R : Type} [CommRing R] (R_tail R_unfold R_fold : R),
+       (R_tail + R_unfold) - (R_tail + R_fold) = R_unfold - R_fold) ∧
+    (∀ {R : Type} [CommRing R] {q qinv V_pos V_neg φ_eq : R},
+       (q + qinv) * φ_eq = q * V_pos + qinv * V_neg →
+       ∀ (c_eq : Fin 3 → Fin 3 → R) (i j : Fin 3),
+       c_eq i j * (φ_eq - φ_eq) = 0 ∧
+       q * (φ_eq - V_pos) + qinv * (φ_eq - V_neg) + ∑ k : Fin 3, c_eq i k * (φ_eq - φ_eq) = 0) ∧
+    (∀ {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+       {q qinv : K} (hq : q * qinv = 1) (hq_pos : 0 < q) (hq_ne : q ≠ 1)
+       (c_eq : Fin 3 → Fin 3 → K)
+       (heq_symm : ∀ r s, c_eq r s = c_eq s r)
+       (heq_nn : ∀ r s, 0 ≤ c_eq r s) (hqinv_pos : 0 < qinv),
+       let two_q := qIntSym q qinv 2
+       let N_bip := bipyramidNet q qinv 0 c_eq (le_of_lt hq_pos) (le_of_lt hqinv_pos)
+         le_rfl heq_symm heq_nn
+       let N_p23 := bipyramidNet q qinv 1 c_eq (le_of_lt hq_pos) (le_of_lt hqinv_pos)
+         zero_le_one heq_symm heq_nn
+       ((5 : ℤ) - 9 + 7 - 2 = 1 ∧ (5 : ℤ) - 10 + 9 - 3 = 1) ∧
+       N_bip.effCond 0 1 = 3 / two_q ∧
+       N_p23.effCond 0 1 = (3 + two_q) / two_q ∧
+       N_p23.effCond 0 1 / N_bip.effCond 0 1 = 1 + two_q / 3) ∧
+    (∀ {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+       {q qinv : K}, q * qinv = 1 → 0 < q → q ≠ 1 →
+       (5 / 3 : K) < 1 + qIntSym q qinv 2 / 3) ∧
+    (∀ {R : Type} [CommRing R] [Invertible (2 : R)] (a q qinv : R),
+       offset (chiralitySwapLM (R := R)) (a, a) = 0 ∧
+       ((q, qinv) - chiralitySwapLM (q, qinv)).1 = stepTwo q qinv ∧
+       (q, qinv) + chiralitySwapLM (q, qinv) = (qIntSym q qinv 2, qIntSym q qinv 2) ∧
+       offset (chiralitySwapLM (R := R)) ((q, qinv) + chiralitySwapLM (q, qinv)) = 0) ∧
+    (∀ {G : Type} [Group G] (g_pos_1 g_pos_2 g_pos_3 g_neg_1 g_neg_2 g_neg_3 b₁₂ b₂₃ b₃₁ : G),
+       let K_pos_12 := g_pos_1⁻¹ * holonomy [g_pos_1, b₁₂, g_pos_2⁻¹] * g_pos_1
+       let K_pos_23 := g_pos_1⁻¹ * holonomy [g_pos_2, b₂₃, g_pos_3⁻¹] * g_pos_1
+       let K_pos_31 := g_pos_1⁻¹ * holonomy [g_pos_3, b₃₁, g_pos_1⁻¹] * g_pos_1
+       let K_neg_12 := g_neg_1⁻¹ * holonomy [g_neg_1, b₁₂, g_neg_2⁻¹] * g_neg_1
+       let K_neg_23 := g_neg_1⁻¹ * holonomy [g_neg_2, b₂₃, g_neg_3⁻¹] * g_neg_1
+       let K_neg_31 := g_neg_1⁻¹ * holonomy [g_neg_3, b₃₁, g_neg_1⁻¹] * g_neg_1
+       let H_eq := holonomy [b₁₂, b₂₃, b₃₁]
+       let L₁₂ := K_pos_12 * K_neg_12⁻¹
+       K_pos_12 * K_pos_23 * K_pos_31 = H_eq ∧
+       K_neg_12 * K_neg_23 * K_neg_31 = H_eq ∧
+       (K_pos_12 * K_pos_23 * K_pos_31) * (K_neg_12 * K_neg_23 * K_neg_31)⁻¹ = 1 ∧
+       L₁₂ = b₁₂ * (g_pos_2⁻¹ * g_pos_1) * (g_neg_1⁻¹ * g_neg_2) * b₁₂⁻¹ ∧
+       (g_pos_1 = g_neg_1 ∧ g_pos_2 = g_neg_2 → L₁₂ = 1)) :=
+  ⟨high_energy_impact_folding_rebound.{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}.2.2.2.2.2.2.2.2.1,
+    high_energy_impact_folding_rebound.{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    high_energy_impact_folding_rebound.{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    high_energy_impact_folding_rebound.{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    high_energy_impact_folding_rebound.{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    high_energy_impact_folding_rebound.{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}.2.2.2.2.2.2.2.2.2.1,
+    high_energy_impact_folding_rebound.{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    high_energy_impact_folding_rebound.{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
+
 end QOU.QuantumNetworks
 

@@ -213,6 +213,22 @@
         "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
         "evidence": "categorical-action-unique.md:1 'computing S_Phi with D_2 and the transported transposition (phi (x) id_A) o swap o (id_A (x) phi^{-1}) gives the same morphism 1 -> 1 as computing it with D_1 and swap'; categorical-action-unique.lean:67-70 'theorem CategoricalAction.unique (p₁ : ExactPairing A D₁) (p₂ : ExactPairing A D₂) (Φ) (swap) : categoricalAction p₂ Φ (transportSwap p₁ p₂ swap) = categoricalAction p₁ Φ swap'",
         "notes": "Lean statement matches the .md exactly: arbitrary monoidal category, two exact pairings, transportSwap = (A ◁ φ⁻¹) ≫ swap ≫ (φ ▷ A) with φ = rightDualIso, conclusion equality of 1 -> 1 morphisms; no sorry, Mathlib-only cone. The narrative proof gives the same argument as the Lean (mate identities coevaluation_comp_rightAdjointMate / rightAdjointMate_comp_evaluation at f = id, interchange law whisker_exchange, φ⁻¹φ = id). Not vacuous: categoricalAction is a definition, not a structure field. Minor: the .md does not say the category need only be monoidal (Lean has no rigidity/braiding assumption), which is a harmless generalisation."
+      },
+      {
+        "field_hash": {
+          "md": "647970efa9f6",
+          "ts": "bb58b05a00e3",
+          "lean": "6ea666ffa156",
+          "lean_statement": "3f69007b36a6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:rc-drain-qou-universes-review-2026-12-07 at 2026-12-07T23:52:46.341Z (md 09d9e7eea555) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
       }
     ],
     "proof-rater-strategy-clarity": [

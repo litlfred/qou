@@ -21,7 +21,7 @@ $\{\ \gamma,\ \sigma_0,\ \sigma_1,\ L_+,\ L_-,\ e^-\ \}$ ($L_\pm$ being the two 
 See [Table](#tbl:particle-nf-table-table-data).
 
 **Quark knot type** ([Borromean baryon](#def:borromean-baryon)).
-Quarks are **unknots** $K_{0_1}$ Borromean-linked in the
+Quarks are **unknots** $\unknot$ Borromean-linked in the
 :refterm[exceptional divisor]{#exceptional-divisor}.  The up/down flavour arises from the
 **crossing orientation** of each unknot within $\mathcal{B}_3$:
 $\mathfrak{u} = \sigma$ (positive), $\mathfrak{d} = \sigma^{-1}$

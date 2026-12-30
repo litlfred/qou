@@ -87,7 +87,13 @@ export PLATFORM_DIR=$PLAT
 QA_ARGS=(); [ "$DEPLOY" = 1 ] || QA_ARGS=(--no-publish)
 QA_DIR=test/results
 rm -rf "$SITE"
-if [ "${QOU_QA_OVERLAP:-1}" = 1 ]; then
+# Beside the render only with memory to spare (scripts/lib/mem-guard.sh): the
+# overlap OOM-killed site:document in a 15 GB container (2026-12-29).
+. scripts/lib/mem-guard.sh
+if [ -z "${QOU_QA_OVERLAP:-}" ]; then
+  if qou_overlap_allowed; then QOU_QA_OVERLAP=1; else QOU_QA_OVERLAP=0; fi
+fi
+if [ "$QOU_QA_OVERLAP" = 1 ]; then
   # The QA writers (about an hour on 2026-12-29) and the site build run AT THE
   # SAME TIME (owner, 2026-12-29, card "Both"). The site reads only the
   # PUBLISHED QA: its /en/qa/ page loads qa-reports main/<HEAD> in the browser,

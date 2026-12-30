@@ -155,6 +155,8 @@ export default chapter({
       blocks: [
         "archimedean-condition-leptons-intro",
         "chirality-trefoil",
+        "descartes-rho3-faithful",
+        "descartes-rho3-faithful-proof",
         "descartes-braid-structure",
         "descartes-braid-structure-proof",
         "descartes-knot-eigenbasis",
@@ -287,6 +289,8 @@ export default chapter({
         "torus-embeddable-complete-proof",
         "bring-trefoil-cinquefoil-channel",
         "bring-trefoil-cinquefoil-channel-proof",
+        "quintic-gauss-sum-sqrt5",
+        "quintic-gauss-sum-sqrt5-proof",
         "bring-trefoil-cinquefoil-channel-interpretation",
         "generation-completeness",
         "generation-completeness-proof",

@@ -1,18 +1,18 @@
 A schedule of $N$ three-crossing gates is a braid $\beta$ on $n$ strands with $c = 3N$ crossings. Closing the braid yields a link $L = \hat{\beta}$. The Skein polynomial $P_L(q)$ forms the output of the computation.
 
 **The Skein decomposition is the discrete path integral.**
-At each crossing of $L$, the Skein relation resolves the link into three branches:
+At each crossing of $L$, the [Skein relation](#prop:skein-bar-antisymmetry) resolves the link into three branches:
 $$
-  q L_+ - q^{-1} L_- = s L_0
+  L_+ - L_- = s L_0
 $$
-where $s = q^{1/2} - q^{-1/2}$. Each resolution replaces one crossing with a positive ($L_+$), negative ($L_-$), or smoothed ($L_0$) outcome. Iterating over all $c$ crossings constructs a resolution tree with $3^c$ leaves, each representing one discrete history. 
+where $s = q - q^{-1}$. Each resolution replaces one crossing with a positive ($L_+$), negative ($L_-$), or smoothed ($L_0$) outcome. Iterating over all $c$ crossings constructs a resolution tree with $3^c$ leaves, each representing one discrete history. 
 
 This is read as a path integral in which each resolution counts as one Planck step. Each tree path is one discrete history. The Skein polynomial sums over all $3^c$ histories, weighted by their crossing signs, yielding the partition function of the computation.
 
 | Path integral | Skein decomposition |
 | ------------- | ------------------- |
 | History | Resolution path through the tree |
-| Action weight $e^{iS/\hbar}$ | Skein weight $q^{\pm 1}$ or $s$ per crossing |
+| Action weight $e^{iS/\hbar}$ | Skein weight $\pm 1$ or $s$ per crossing |
 | Partition function $Z$ | Skein polynomial $P_L(q) = \sum_{\text{paths}}(\text{weights})$ |
 | Path integral measure | Markov trace $\mathrm{tr}_M$ |
 | Planck step | One crossing resolution |

@@ -13,7 +13,7 @@ $$
 
 *Its coefficient on $[V_k]$ is the colour-$k$ slot. A* state *is an additive map $\varphi : K_0 \otimes \mathbb R \to \mathbb R$ with $\varphi[V_0] = 1$, and the scalar mass in the state $\varphi$ is $\varphi(\mathbf M(W))$.*
 
-Equivalently, with the slot arguments collected as $\sum_k [V_k] \otimes x_k(W)$ and the vacuum-subtracted slot map $S : x \mapsto f(x) - f(1)$ applied coefficientwise, $\mathbf M(W) = S\bigl(\sum_k [V_k] \otimes x_k(W)\bigr)$, and the vacuum, with every $x_k = 1$, has $\mathbf M = 0$. The scalar mass of the colour–fidelity tower is the Markov state applied to $\mathbf M(W)$:
+Equivalently, with the slot arguments collected as $\sum_k [V_k] \otimes x_k(W)$ and the vacuum-loop-subtracted slot map $S : x \mapsto f(x) - f(1)$ applied coefficientwise, $\mathbf M(W) = S\bigl(\sum_k [V_k] \otimes x_k(W)\bigr)$, and the vacuum, with every $x_k = 1$, has $\mathbf M = 0$. The scalar mass of the colour–fidelity tower is the Markov state applied to $\mathbf M(W)$:
 
 $$
   \mathcal M(W) = \varphi_{\mathrm{M}}\bigl(\mathbf M(W)\bigr),
