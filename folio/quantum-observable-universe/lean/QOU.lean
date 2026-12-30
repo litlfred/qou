@@ -3867,6 +3867,7 @@ import QOU.Core.GenericBBNAndLeptogenesisPullback
 import QOU.Core.GrothendieckPeriodConjecture
 import QOU.Core.GrothendieckPeriodDischargeAlgebra
 import QOU.Core.GrothendieckPeriodDownstreamConjectures
+import QOU.Core.GenericAetherHilbertSeriesAndBringThetaFactorizationBridge
 import QOU.Core.GroupAlgebraObservableUniverse
 import CompactQuantumMetrics.WeightModelNoether
 import QOU.Core.GroupAlgebraQuantumUniverse
