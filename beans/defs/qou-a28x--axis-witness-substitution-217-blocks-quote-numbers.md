@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T03:43:44Z
-updated_at: 2026-12-27T14:15:00Z
+updated_at: 2026-12-30T11:55:00Z
 parent: qou-5vkl
 targets:
     - 'prop:markov-trace-recursive-reducer'
@@ -546,3 +546,47 @@ Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.
 Found before migrating: the q_0 source row and its design note call the PROTON pin 1.10997858275138 (compute default, rulings 2026-08-07 / R2) "the frozen pin the owner ruling retired". Corrected the notes on PR https://github.com/litlfred/qou/pull/20783 (4adb7e1a54). The 137-block migration waits on the owner choice of which pin a bare q_0 quote references (card in the thread). No defining witness for the proton pin exists yet.
 
 2026-12-27T15:40:00Z: owner card 15:07Z chose "Two rows: q0 proton, q0^(mu) muon". constant-sources.json now has q_0 (new witness q0-proton-pin-50-digit) and q_0_mu (q-pinning-50-digit); six bare-q_0 block quotes re-pointed, printed digits unchanged. PR #20831. Ruling in owner-rulings.md. Rest of the axis (217 blocks) stays open.
+
+
+## 2026-12-30 — Post-#21664 5-Volume Live Census (`origin/main @ 1416b836a58`)
+
+Measured read-only via `bun folio/pipeline/witness-substitution-audit.ts` (`--selftest`: `34/34` pass; `--suggest` indexing `5,201` `.witness.json` files / `460,521` distinct 4-dp buckets) across all five post-`#21664` MEQOU paper directories (`folio/quantum-observable-universe/` now holds only `lean/`):
+
+| MEQOU Volume (`folio/<paper>`) | Blocks Scanned | In-Scope (Quoting `>=4dp`) | Failing Blocks (`unsourced` + `undeclared`) | `unsourced-literal` Blocks (Literals) | `no-witness-declared` Blocks | `externally-attributed` Blocks (Literals, non-failing) |
+|---|---:|---:|---:|---:|---:|---:|
+| `meqou-foundations` (Vol 0) | 1,429 | 13 | **12** | 1 (1) | 11 | 0 (0) |
+| `meqou-geometry-and-mass` (Vol 1) | 1,067 | 44 | **34** | 4 (7) | 30 | 0 (0) |
+| `meqou-standard-model` (Vol 2) | 2,390 | 199 | **171** | 36 (151) | 135 | 6 (9) |
+| `meqou-empirics` (Vol 3) | 411 | 129 | **86** | 32 (214) | 54 | 28 (101) |
+| `meqou-annexes` (Annexes) | 628 | 37 | **29** | 10 (9,500) | 19 | 10 (33) |
+| **5-Volume MEQOU Total** | **5,925** | **422** | **332** | **83 (9,873)** | **249** | **44 (143)** |
+| *Full `folio/` (incl. 4 sibling papers)* | *6,248* | *427* | *337* | *84 (9,874)* | *253* | *44 (143)* |
+
+### `--suggest` Classification of `no-witness-declared` Blocks by Volume
+
+- `meqou-foundations`: `2` `PARTIAL`, `1` `ORPHAN`, `5` `COMMON`
+- `meqou-geometry-and-mass`: `1` `AMBIGUOUS`, `2` `PARTIAL`, `18` `COMMON`
+- `meqou-standard-model`: **`2` `UNIQUE`**, `6` `WEAK`, `15` `AMBIGUOUS`, `9` `PARTIAL`, `5` `ORPHAN`, `63` `COMMON`
+- `meqou-empirics`: `1` `WEAK`, `7` `AMBIGUOUS`, `12` `PARTIAL`, `1` `ORPHAN`, `32` `COMMON`
+- `meqou-annexes`: `4` `AMBIGUOUS`, `1` `PARTIAL`, `11` `COMMON`
+- **5-Volume `--suggest` Totals:** `0` `CONFIDENT`, **`2` `UNIQUE`** (`>=10dp`, single candidate witness), `7` `WEAK`, `27` `AMBIGUOUS`, `26` `PARTIAL`, `7` `ORPHAN`, **`129` `COMMON`** (shared constants carried by `>3` witnesses; route via `folio/values/constant-sources.json` + `:val` / Liquid refs per PR `#20831`).
+
+### Top Mechanical Non-Value-Moving Fixes (Zero Numeric Drift)
+
+1. **Exact `UNIQUE` (`>=10dp`, single witness in corpus) — declare existing `computation.witness` in `.ts`:**
+   - `rem:toffoli-lp-stability-spectrum` (`folio/meqou-standard-model/quantum-circuits/toffoli-lp-stability-spectrum.ts`, `1/1` literal at `10dp`) -> `computations/toffoli-lp-stability.witness.json`
+   - `rem:derived-mass-formula-light-isotopes-context` (`folio/meqou-standard-model/...`, `1/1` literal at `16dp`) -> `computations/cal4-disguise-hunt.witness.json`
+2. **Blocks that ALREADY declare `computation.script` in `.ts` whose sibling `.witness.json` exists on disk (missing `witness: [...]` field):**
+   - `def:qbeta-d-frame-ck-ladder` (`folio/meqou-geometry-and-mass/mass-endomorphism/def-qbeta-d-frame-ck-ladder.ts`, declares `script: "computations/probes/qbeta_d_frame_ck_ladder_exact_probe.py"`) -> add `witness: ["computations/probes/qbeta-d-frame-ck-ladder-exact.witness.json"]`
+   - `rem:magnetic-axial-g-tension` (`folio/meqou-standard-model/eightfold-way/magnetic-axial-g-tension.ts`, declares `script: "computations/probes/magnetic_moment_definition/magnetic_moment_definition_probe.py"`) -> add `witness: ["computations/probes/magnetic_moment_definition/magnetic-moment-definition.witness.json"]` (covers `2/4` literals; remaining `1` in `computations/standard_model/rare-kaon-kpinunu-and-bsgamma-bridge.witness.json`)
+3. **High-coverage `PARTIAL` comparison blocks missing their primary producer witness in `.ts` `computation.witness`:**
+   - `rem:complex-skew-cayley-full-ckm-jarlskog-comparison` (`23/48` literals in `computations/standard_model/ckm-full-3gen-jarlskog.witness.json`)
+   - `rem:kutzelnigg-hybridization-and-zero-fit-lvap-comparison` (`18/22` literals in `computations/probes/molecular-lvap-h2s-and-bloch-b3-probe.witness.json` + `1` in `computations/nuclear/triton-axial-mec-and-zerofit-h2o-lvap.witness.json`)
+   - `rem:yukawa-resolvent-formfactor-a3-coulomb-shape-comparison` (`11/22` literals in `computations/eightfold_way/eightfold-yukawa-resolvent-formfactor-a3-cde.witness.json`)
+   - `rem:alpha-cluster-dumbbell-and-halo-geometry-comparison` (`8/33` literals in `computations/probes/alpha-cluster-dumbbell-be8-and-halo-probe.witness.json`)
+   - `rem:chiral-quark-b3-slots-and-jarlskog-cp-comparison` (`7/9` literals in `computations/eightfold_way/sm-wall3-chiral-b3-jarlskog.witness.json`)
+   - `rem:fcc-simplicial-dihedral-closure-and-geometric-ratios-comparison` (`5/7` literals in `computations/nuclear/ntable-tier2-n44-fcc-cluster-n47-f4.witness.json`)
+4. **Dominant `unsourced-literal` outlier (`95.9%` of all unsourced literals corpus-wide):**
+   - `rem:recursive-atom-atlas-registry` (`folio/meqou-annexes/appendix-knot-periodic-table/recursive-atom-atlas-registry.md`): **`9,471` of `9,873` unsourced literals** (also has a malformed string `## Per-element coverage` parsed inside its `witnesses` array alongside `canonical-isotope-witness-Z00..Z118.witness.json`). Fixing its `.ts` witness array / generated-atlas block provenance drains `95.9%` of the literal count in one block.
+
+Session: https://claude.ai/code/session_d366d3f8742e4f4da683407b1186f947
