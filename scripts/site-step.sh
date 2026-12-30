@@ -349,7 +349,27 @@ lean)
         n="not yet in the Lean store"
       fi
       title=$(python3 -I -c 'import json,sys;d=json.load(open("qou.json"));print(next((x["coverage"]["visualiser"][0]["title"] for x in d["directories"] if x["path"]==f"folio/{sys.argv[1]}/lean/"),sys.argv[1]))' "$paper")
-      LIST="$LIST<li><a href=\"$pkg/\">$title</a> — Lake package <code>$pkg</code>, <a href=\"../$paper/\">its paper</a>; $n</li>"
+      if [ -f "folio/$paper/$paper.ts" ]; then
+        paper_links=", <a href=\"../$paper/\">its paper</a>"
+      elif [ "$paper" = "quantum-observable-universe" ]; then
+        vol_links=""
+        for vp in \
+          "meqou-foundations:Foundations" \
+          "meqou-geometry-and-mass:Geometry &amp; Mass" \
+          "meqou-standard-model:Standard Model" \
+          "meqou-empirics:Empirics" \
+          "meqou-annexes:Annexes"; do
+          vs=${vp%%:*}; vl=${vp#*:}
+          if [ -f "folio/$vs/$vs.ts" ]; then
+            [ -n "$vol_links" ] && vol_links="$vol_links, "
+            vol_links="${vol_links}<a href=\"../$vs/\">$vl</a>"
+          fi
+        done
+        paper_links=${vol_links:+, papers: $vol_links}
+      else
+        paper_links=""
+      fi
+      LIST="$LIST<li><a href=\"$pkg/\">$title</a> — Lake package <code>$pkg</code>${paper_links}; $n</li>"
       echo "== site-step lean: sub-KG $pkg -> /en/lean/$pkg/ ($n)"
     done
     rm -rf "$STAGE"

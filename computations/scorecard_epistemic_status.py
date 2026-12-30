@@ -1041,11 +1041,25 @@ def _unescape(s: str) -> str:
         return s
 
 
+_MEQOU_PAPERS = (
+    "meqou-foundations",
+    "meqou-geometry-and-mass",
+    "meqou-standard-model",
+    "meqou-empirics",
+    "meqou-annexes",
+)
+
+
 def _conjecture_index() -> dict[str, dict[str, str]]:
     """conj:/ident: label -> {md, lean_ref, title} for every conjecture or identification block."""
     import re
     out: dict[str, dict[str, str]] = {}
-    for ts in sorted((REPO / "folio/quantum-observable-universe").rglob("*.ts")):
+    ts_files = []
+    for paper in _MEQOU_PAPERS:
+        pdir = REPO / "folio" / paper
+        if pdir.is_dir():
+            ts_files.extend(sorted(pdir.glob("*/*.ts")))
+    for ts in ts_files:
         txt = ts.read_text(encoding="utf-8")
         if "conjecture(" not in txt and "identification(" not in txt:
             continue
@@ -1060,7 +1074,24 @@ def _conjecture_index() -> dict[str, dict[str, str]]:
     return out
 
 
+def _basis_contains_excerpt(p: Path, excerpt: str, contrib_mods: dict[str, Path]) -> bool:
+    txt = p.read_text(encoding="utf-8")
+    if excerpt in txt:
+        return True
+    if p.suffix == ".lean":
+        import re
+        for mod in re.findall(r"^\s*import\s+(MathlibContrib\.\S+)", txt, re.M):
+            target = contrib_mods.get(mod)
+            if target is not None and target.is_file() and excerpt in target.read_text(encoding="utf-8"):
+                return True
+    return False
+
+
 def main() -> int:
+    sys.path.insert(0, str(REPO / "scripts" / "lib"))
+    import mathlib_contrib_src  # noqa: PLC0415
+    contrib_mods = mathlib_contrib_src.modules(REPO)
+
     failures: list[str] = []
     rows_out: dict[str, dict[str, str]] = {}
     for rid, (status, basis, excerpt, gloss) in ROWS.items():
@@ -1071,7 +1102,7 @@ def main() -> int:
             failures.append(f"{rid}: basis {basis} is a generated output (circular)")
         elif not p.is_file():
             failures.append(f"{rid}: basis file missing: {basis}")
-        elif excerpt not in p.read_text(encoding="utf-8"):
+        elif not _basis_contains_excerpt(p, excerpt, contrib_mods):
             failures.append(f"{rid}: basis {basis} no longer contains {excerpt!r}")
         concept = status.lower()
         rows_out[rid] = {"status": status, "derivation_status": concept,

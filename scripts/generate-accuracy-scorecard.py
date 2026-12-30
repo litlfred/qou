@@ -7510,7 +7510,74 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "zpole_sin2_theta_eff_l_world_sigma": _hv(abs(_m(zpas["zpole_arms_85dps"]["Arm2_QOU_DGG_GambinoSirlin"]["sin2_eff_l_pull_world_sigma"]))),
     })
 
+    dashboard = _qualify_dashboard_cross_paper_links(dashboard)
+
     return rendered, dashboard, errors
+
+
+_DASHBOARD_PAPER = "meqou-foundations"
+_MEQOU_PAPERS = (
+    "meqou-foundations",
+    "meqou-geometry-and-mass",
+    "meqou-standard-model",
+    "meqou-empirics",
+    "meqou-annexes",
+)
+_CROSS_PAPER_MAP_CACHE: tuple[dict[str, str], dict[str, str]] | None = None
+
+
+def _cross_paper_maps() -> tuple[dict[str, str], dict[str, str]]:
+    """Return `(label_to_paper, slug_to_paper)` across the 5 split `meqou-*` papers."""
+    global _CROSS_PAPER_MAP_CACHE
+    if _CROSS_PAPER_MAP_CACHE is not None:
+        return _CROSS_PAPER_MAP_CACHE
+    label_to_paper: dict[str, str] = {}
+    slug_to_paper: dict[str, str] = {}
+    for p in _MEQOU_PAPERS:
+        pdir = REPO_ROOT / "folio" / p
+        if not pdir.is_dir():
+            continue
+        for ts in sorted(pdir.glob("*/*.ts")):
+            src = ts.read_text(encoding="utf-8", errors="replace")
+            lm = re.search(r'\blabel:\s*"([^"]+)"', src)
+            if lm:
+                label_to_paper.setdefault(lm.group(1), p)
+            dm = re.search(r"\bdefines:\s*\[([^\]]*)\]", src, re.S)
+            if dm:
+                for slug in re.findall(r'"([^"]+)"', dm.group(1)):
+                    slug_to_paper.setdefault(slug, p)
+    _CROSS_PAPER_MAP_CACHE = (label_to_paper, slug_to_paper)
+    return _CROSS_PAPER_MAP_CACHE
+
+
+def _qualify_dashboard_cross_paper_links(dashboard: str) -> str:
+    """Qualify `](#<label>)` and `{#<slug>}` targets inside `meqou-foundations` `accuracy-dashboard.md`
+    that live in sibling `meqou-*` volumes after the `#21664` five-paper split."""
+    label_to_paper, slug_to_paper = _cross_paper_maps()
+
+    def repl_label(m: re.Match[str]) -> str:
+        target = m.group(1)
+        if target.startswith("meqou-"):
+            return m.group(0)
+        owner = label_to_paper.get(target)
+        if owner and owner != _DASHBOARD_PAPER:
+            return f"](#{owner}:{target})"
+        return m.group(0)
+
+    def repl_slug(m: re.Match[str]) -> str:
+        slug = m.group(1)
+        if ":" in slug:
+            return m.group(0)
+        if slug.startswith("estimate-status-"):
+            return f"{{#meqou-annexes:{slug}}}"
+        owner = slug_to_paper.get(slug)
+        if owner and owner != _DASHBOARD_PAPER:
+            return f"{{#{owner}:{slug}}}"
+        return m.group(0)
+
+    out = re.sub(r"\]\(#([A-Za-z0-9_.:-]+)\)", repl_label, dashboard)
+    out = re.sub(r"\{#([A-Za-z0-9_.:-]+)\}", repl_slug, out)
+    return out
 
 
 _DEP_SLUGS: list[str] = []  # glossary slugs row-<id>, set by render_all (the dashboard defines them)
@@ -7531,7 +7598,7 @@ def dashboard_manifest() -> str:
         "export default prose({\n"
         '  label: "prose:accuracy-dashboard",\n'
         '  title: "Accuracy dashboard",\n'
-        '  uses: ["rem:glossary-estimate-status"],\n'
+        '  uses: ["meqou-annexes:rem:glossary-estimate-status"],\n'
         "  defines: [\n" + defs + "  ],\n"
         "});\n"
     )
