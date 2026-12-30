@@ -4623,6 +4623,7 @@ import QOU.GrobnerShirshov.StrongMultiplicativity
 import QOU.GrobnerShirshov.TensorPresentation
 import QOU.GrobnerShirshov.UqSu2PBWCorollary
 import QOU.GrobnerShirshov.GSConfinementKoszulUnification
+import QOU.GrobnerShirshov.Vol23KoszulApplicationCorollaries
 import QOU.GrothendieckChern
 import QOU.Information.AdjointTraceSpinOne
 import QOU.Information.IdealGasSiteCounting
@@ -5822,6 +5823,8 @@ import QOU.Nuclear.NeutronRadiativeSplitFreedom
 import QOU.Nuclear.NeutronRateDoubled
 import QOU.Nuclear.NeutronReleaseClassical
 import QOU.Nuclear.NeutronSkinAndPygmyDipoleResonanceBridge
+import QOU.Nuclear.NeutronStarEOSTOVAndGW170817Bridge
+import QOU.Nuclear.NuclearGDRAndDipolePolarizabilityBridge
 import QOU.Nuclear.NeutronStarFModeAsteroseismologyAndFPeakBridge
 import QOU.Nuclear.NeutronStarRMFEosAndCausality
 import QOU.Nuclear.NeutronStaticReading
@@ -5836,6 +5839,7 @@ import QOU.Nuclear.NuclearPairingOddEvenStaggeringAndBCSGapBridge
 import QOU.Nuclear.NuclearRotationalBandsAndBCSCrankingBridge
 import QOU.Nuclear.NucleonChargeSumsSectorOnly
 import QOU.Nuclear.NucleonContactGeometry
+import QOU.Nuclear.NuclearFissionBarriersAndSpontaneousFissionBridge
 import QOU.Nuclear.NucleonEMMagneticSign
 import QOU.Nuclear.NucleonEMSharedCell
 import QOU.Nuclear.NucleonFlavourIsDetermined
@@ -5856,10 +5860,12 @@ import QOU.Nuclear.OctahedralShelling
 import QOU.Nuclear.CellWeightShelling
 import QOU.Nuclear.IsospinCellWeight
 import QOU.Nuclear.BondGraphUndetermined
+import QOU.Nuclear.CorrelatedK4OccupancyAndSuperheavyShellBridge
 import QOU.Nuclear.CountEnergyMaps
 import QOU.Nuclear.EmissionPositive
 import QOU.Nuclear.FilledLevelIsospinEnergy
 import QOU.Nuclear.NativeOnSiteExclusionSpinOrbitMagicBridge
+import QOU.Nuclear.N48QuartetWignerPairingAndNativeSpinOrbit
 import QOU.Nuclear.PairBlockingWigner
 import QOU.Nuclear.OctahedralWeightRules
 import QOU.Nuclear.OctahedronCosetClasses
@@ -6324,6 +6330,7 @@ import QOU.RealAlgebraic.SignMatching
 import QOU.Spacetime.OpenInterfaceClosures
 import QOU.StandardModel.A4StarLevel5ModularThetaAndMassBridge
 import QOU.StandardModel.ABJAnomalyWZWTwoPhotonDecaysBridge
+import QOU.StandardModel.AetherFluidSolitonsBreathersAndKelvinModesBridge
 import QOU.StandardModel.AllElevenHardRootAndFrontierAttacksCapstone
 import QOU.StandardModel.AlphaEmBlochCatalanConditionalDischarge
 import QOU.StandardModel.AlphaEmConditionalReduction
@@ -6582,6 +6589,7 @@ import QOU.StandardModel.GaugeHeckeHookExteriorBurau
 import QOU.StandardModel.GaugeSelfCouplingValue
 import QOU.StandardModel.GaugeYukawaFourFermionClosureBridge
 import QOU.StandardModel.Gen1QuarkRays
+import QOU.StandardModel.GeneralQouCalibrationCountBridge
 import QOU.StandardModel.GeorgiJarlskogTextureExact
 import QOU.StandardModel.GmoNonetEpsilonSize
 import QOU.StandardModel.GmoNonetRungCurvature
@@ -6635,6 +6643,7 @@ import QOU.StandardModel.JointVolumeFormBox
 import QOU.StandardModel.KLMuMuUnitarityAndGIMFCNCBridge
 import QOU.StandardModel.KaonDecaysAndVectorMesonKSRFBridge
 import QOU.StandardModel.KaonEpsPrimeDeltaIHalfAndVusBridge
+import QOU.StandardModel.KingPlotAPVAndNeutronSkinBridge
 import QOU.StandardModel.KoideFiniteQSectorDriftExclusion
 import QOU.StandardModel.KoideIdempotentRankProtectionAndWhiteheadBridge
 import QOU.StandardModel.KoideQVersion
@@ -6663,6 +6672,7 @@ import QOU.StandardModel.LightTopQuarkAndNeutrinoMassBridge
 import QOU.StandardModel.LongBaselineNeutrinoCPBridge
 import QOU.StandardModel.LongWavelengthEffectiveActionSu2AndFluxTube
 import QOU.StandardModel.LowQ2HadronicF3Box
+import QOU.StandardModel.MWTopHelicityAndRTauBridge
 import QOU.StandardModel.MagneticCupTraceWeight
 import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.NeutralChargeExtension
@@ -6736,6 +6746,7 @@ import QOU.StandardModel.NeutralVLineCoev
 import QOU.StandardModel.NeutralVLineSearch
 import QOU.StandardModel.NeutrinoKnotWordRingMass
 import QOU.StandardModel.NeutrinoMSWAndMajoranaBridge
+import QOU.StandardModel.NeutrinoMSWDuneHyperKAndJunoBridge
 import QOU.StandardModel.NeutrinoMassScaleZeroNuBetaBetaAndLeptogenesisBridge
 import QOU.StandardModel.NeutrinoScatteringCEvNSAndIBDBridge
 import QOU.StandardModel.NeutrinoUnknotSweedlerMassLift
@@ -6798,6 +6809,7 @@ import QOU.StandardModel.PhotonVertexConjugacyGauge
 import QOU.StandardModel.PhotonWave
 import QOU.StandardModel.PhotonWaveInvariant
 import QOU.StandardModel.PhotonWeightsForced
+import QOU.StandardModel.PibetaSolarPPAndCoherentCevnsBridge
 import QOU.StandardModel.PionAnomalyDecaysAndScatteringBridge
 import QOU.StandardModel.PionAxialDressingMuCapGPAndSuperallowedDNSBridge
 import QOU.StandardModel.PionBetaCVCAndWeakMagnetismBridge
@@ -6944,6 +6956,7 @@ import QOU.StandardModel.Su3Su2U1Z6GroupAndCommutant
 import QOU.StandardModel.SunyaevZeldovichAndCMBDistortionsBridge
 import QOU.StandardModel.SuperallowedFtAndSolarPPBridge
 import QOU.StandardModel.TauPositivityThreshold
+import QOU.StandardModel.Th229NuclearClockAndOpticalClockQDriftBridge
 import QOU.StandardModel.ThermalFreezeOutAndStrongCPCosmologyBridge
 import QOU.StandardModel.ThetaFunctionFlavorAndBringModularBridge
 import QOU.StandardModel.ThetaQcdFramingCp
@@ -17985,10 +17998,20 @@ import QOU.MassTheory.MetaplecticEtaAndHiggsElectroweakClosureBridge
 import QOU.MassTheory.ChiralWeinbergAndChromomagneticBridge
 import QOU.MassTheory.HiggsTopWidthsAndBaryonKoszulBridge
 import QOU.StandardModel.A4StarFluidIsotropyAndEnsembleNSViscosityBridge
+import QOU.StandardModel.N69N28N47ActiveNTableClosureBridge
 import QOU.StandardModel.F26DimensionalTransmutationAndInducedGravityBridge
 import QOU.MassTheory.ChiralThreeBodyGMOAndWZPrecisionBridge
+import QOU.MassTheory.QuarkoniaEtaPrimeProtonSpinKoszulBridge
 import QOU.StandardModel.QuantumPressureChromaticRedshiftAndWronskianBridge
+import QOU.Gravity.PPNBinaryPulsarAndGW170817A4StarBridge
+import QOU.StandardModel.InflationPrimordialGWAndPTABridge
+import QOU.MassTheory.GlueballsDarkYMAndExoticHadronsKoszulBridge
+import QOU.Gravity.A4StarHorizonEntropyAndHawkingBoundsBridge
+import QOU.StandardModel.PoissonFrickeSDualityHvpBridge
+import QOU.StandardModel.CosmologicalConstantKoszulVacuumAndDESIBridge
 import QOU.BraidsAndKnots.CupKoszul
 import QOU.StandardModel.AdStarGenericAndSmallTWindowBridge
 import QOU.StandardModel.N20QuantumTorusLevelDegree
 import QOU.Gravity.BlackHoleQNMShadowAndA4StarEchoBridge
+import QOU.StandardModel.SU7DarkDMDirectDetectionAndSIDMBridge
+import QOU.StandardModel.ChiralAnomalyTwoPhotonAndHlblG2Bridge

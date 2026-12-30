@@ -112,3 +112,21 @@ satisfy the QOU axioms.
 **Comparison with the Standard Model**
 
 How these three calibrations stand against the twenty-six free parameters of the Standard Model, and why a fourth calibration would falsify the framework, is explained in [calibration inputs](#rem:calibration-inputs).
+
+**General QOU calibration count and BSM benchmarks**
+
+Beyond the Standard Model on Bring's curve, any Quantum Observable Universe with $k_{\mathrm{conf}}^{(\text{light-quark})}$ unbroken asymptotically free gauge sectors carrying light fundamental matter and $m_{\mathrm{irr}} \ge 1$ distinct $G$-isotypic irreducible Hodge blocks on $H^1(\Sigma_g; \mathbb{R})$ obeys
+
+$$
+  N_{\mathrm{cal}}(\mathrm{QOU}) \;=\; 2 + k_{\mathrm{conf}}^{(\text{light-quark})} + (m_{\mathrm{irr}} - 1).
+$$
+
+Once $\mathrm{Cal}_q$ fixes $q > 1$, the single deformation parameter locks the chiral lepton Koszul determinant $(1 - q^{-1})^2$, the self-dual shift-Laplacian $K_{W,W^*} = [2]_q - 2$, the photon-twisted Koszul determinant $[3]_q = 3 + K_{W,W^*}([2]_q + 2)$, and the Higgs residual excess $[3]_q^2 - 9 = K_{W,W^*}([2]_q + 2)([3]_q + 3)$ simultaneously across $(V, W, W^*)$, so only light-quark confinement cusps ($\mathrm{Vol}(\mathrm{Hopf}) = 0$) and additional $G$-isotypic Hodge blocks add independent calibrations:
+
+| QOU Architecture | $k_{\mathrm{conf}}^{(\text{light-quark})}$ | $m_{\mathrm{irr}}$ | $N_{\mathrm{cal}}$ | Structural Shift vs SM + Bring |
+|---|---:|---:|---:|---|
+| Pure non-confining QOU on Bring | $0$ | $1$ | $2$ | Universal floor ($\mathrm{Cal}_{\mathrm{unit}}, \mathrm{Cal}_q$ only) |
+| **Standard Model + Bring ($\mathrm{Aut} = S_5$)** | **$1$** | **$1$** | **$3$** | **Strict confining minimum ($N_{\mathrm{cal}} = 3 \iff k_{\mathrm{conf}} = m_{\mathrm{irr}} = 1$)** |
+| **SM + Bring + pure Yang–Mills $\mathrm{SU}(7)_{\mathrm{dark}}$** | **$1$** | **$1$** | **$3$** | **$+0$ (pure YM has $n_{\text{light}} = 0$, no Hopf cusp)** |
+| SM + Bring + light-quark dark QCD / technicolor | $2$ | $1$ | $4$ | $+1$ (second light-quark confining cusp) |
+| SM + lower-symmetry surface ($2$ Hodge blocks) | $1$ | $2$ | $4$ | $+1$ (one extra relative Hodge-block modulus) |

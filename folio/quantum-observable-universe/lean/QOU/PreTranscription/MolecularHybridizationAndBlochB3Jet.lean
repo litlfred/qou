@@ -13,6 +13,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import QOU.Molecular.CoreValenceKoszulHybridizationAndBondAnglesBridge
 
 /-!
 # Stage-`T2` Molecular Hybridization Switch, Zero-Fit Water Latent-Heat Scaling, & Weight-3 Bloch-`B₃` Jet Algebra
@@ -235,15 +236,13 @@ theorem q_clebsch_gordan_inner_shells_one_two {R : Type*} [CommRing R]
 
 /-- **Exact Square-Completion Lower Bound `[3]_q ≥ 3` (`threeQ_ge_three`):**
 Over any strict ordered commutative ring with `q * q_inv = 1`, `[3]_q - 3 = (q - q⁻¹)² ≥ 0`,
-so `3 ≤ [3]_q` unconditionally (and `3 < [3]_q` whenever `q ≠ q_inv`). -/
+so `3 ≤ [3]_q` unconditionally (and `3 < [3]_q` whenever `q ≠ q_inv`).
+Pulled back onto `CoreValenceKoszulHybridizationAndBondAnglesBridge.spin1_quantum_dim_excess_square`. -/
 theorem threeQ_sub_three_eq_hA_sq {R : Type*} [CommRing R]
     (q q_inv : R) (hq : q * q_inv = 1) :
-    threeQ q q_inv - 3 = (hA q q_inv) ^ 2 := by
-  unfold threeQ hA
-  calc
-    q ^ 2 + 1 + q_inv ^ 2 - 3
-        = (q - q_inv) ^ 2 + 2 * (q * q_inv - 1) := by ring
-    _ = (q - q_inv) ^ 2 := by rw [hq]; ring
+    threeQ q q_inv - 3 = (hA q q_inv) ^ 2 :=
+  QOU.Molecular.CoreValenceKoszulHybridizationAndBondAnglesBridge.spin1_quantum_dim_excess_square
+    q q_inv (threeQ q q_inv) hq rfl
 
 theorem threeQ_ge_three {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (q q_inv : R) (hq : q * q_inv = 1) :
@@ -278,6 +277,32 @@ For principal shell `n`, the closed inner shells `1 ≤ k ≤ n - 1` contain `n 
 `p`-subshells, each of `q`-Clebsch–Gordan dimension `[3]_q = q² + 1 + q⁻²`. -/
 def kutzelniggInnerPCore {R : Type*} [CommRing R] (n : ℕ) (q q_inv : R) : R :=
   ((n - 2 : ℕ) : R) * threeQ q q_inv
+
+/-- **Pullback of `kutzelniggInnerPCore`, Homopair Coulson Factorization, and `H₂O` Cooperativity
+onto `CoreValenceKoszulHybridizationAndBondAnglesBridge`:**
+Identifies `kutzelniggInnerPCore n q q_inv` with the Schur `l = 1` valence-`p` projection `κ_p`
+of the coupled core–valence Koszul rank decomposition (`n_p = n - 2`, `d_3 = [3]_q`), links
+homopair Coulson orthogonality to `coulson_orthogonality_homopair_factorization`, and links the
+tetrahedral `K_4` hydrogen-bond cooperativity factor `[2]_q - 1` to `q (([2]_q - 1) - 1) = (q - 1)²`. -/
+theorem kutzelnigg_and_water_cooperativity_koszul_pullback {R : Type*} [CommRing R]
+    (n : ℕ) (nS nD d1 d5 f_s cos_th : R) (q q_inv : R) (hq : q * q_inv = 1) :
+    ((nS * d1 + ((n - 2 : ℕ) : R) * threeQ q q_inv + nD * d5) -
+        kutzelniggInnerPCore n q q_inv = nS * d1 + nD * d5) ∧
+    ((1 - f_s) * (1 - f_s) * cos_th ^ 2 - f_s * f_s =
+      ((1 - f_s) * cos_th + f_s) * ((1 - f_s) * cos_th - f_s)) ∧
+    q * ((twoQ q q_inv - 1) - 1) = (q - 1) ^ 2 := by
+  have hdec :=
+    QOU.Molecular.CoreValenceKoszulHybridizationAndBondAnglesBridge.core_valence_koszul_exact_rank_decomposition
+      (1 : R) 1 1 nS ((n - 2 : ℕ) : R) nD d1 (threeQ q q_inv) d5
+      (nS * d1 + ((n - 2 : ℕ) : R) * threeQ q q_inv + nD * d5)
+      (kutzelniggInnerPCore n q q_inv) (by ring) rfl rfl
+  have hhom :=
+    QOU.Molecular.CoreValenceKoszulHybridizationAndBondAnglesBridge.coulson_orthogonality_homopair_factorization
+      f_s cos_th
+  have hcoop :=
+    QOU.Molecular.CoreValenceKoszulHybridizationAndBondAnglesBridge.water_k4_koszul_cooperativity_identity
+      q q_inv (twoQ q q_inv) (twoQ q q_inv - 1) hq rfl rfl
+  exact ⟨hdec.2.1, hhom, hcoop⟩
 
 /-- **Row-2 vs Row-3+ Discrete `sp³ → pure-p` Hybridization Crossover (`kutzelnigg_sp3_crossover_dichotomy`):**
 Comparing `kutzelniggInnerPCore n q q_inv` against the dimensionless Pauling 2-bond `sp³`
