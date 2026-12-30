@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T14:07:06Z",
- "generatedBy": "preview-index.yml run 52766153194",
+ "generatedAt": "2026-12-30T14:09:58Z",
+ "generatedBy": "preview-index.yml run 52766277798",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -112,36 +112,54 @@
   {
    "number": 21803,
    "title": "foundations(N20,N18): pure [CommRing R] Quantum Torus slot-level polynomial independence & scalar-exchange unification",
-   "stage": "ready",
-   "labels": [],
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
    "head": "65444d116aa178c5a2006e520fff788263998816",
    "branch": "antigravity/n20-n18-quantum-torus-level-degree-2026-12-30",
-   "updatedAt": "2026-12-30T14:06:03Z",
+   "updatedAt": "2026-12-30T14:09:28Z",
    "createdAt": "2026-12-30T14:06:03Z",
    "author": "litlfred",
    "thread": {}
   },
   {
-   "number": 21801,
-   "title": "scorecard(f-table): fix stale Retired labels on active F23/F24/F25/F28/F29 & wire F41-F49 into ACCURACY.md \u00a72e",
+   "number": 21804,
+   "title": "mass: self-dual W\u2297W* Koszul shift-Laplacian & squared-mass bridge for qqbar mesons",
    "stage": "ready",
    "labels": [],
-   "head": "ef83be5e58fa9bb9491344376d4089f71c1cdcb4",
-   "branch": "antigravity/fix-stale-f23-f29-scorecard-template-2026-12-30",
-   "updatedAt": "2026-12-30T14:06:00Z",
-   "createdAt": "2026-12-30T14:06:00Z",
+   "head": "6041bfe7cf93bf78f828437f12780cec953dc19d",
+   "branch": "antigravity/koszul-self-dual-qqbar-mesons-2026-12-30",
+   "updatedAt": "2026-12-30T14:09:03Z",
+   "createdAt": "2026-12-30T14:09:03Z",
    "author": "litlfred",
    "thread": {}
   },
   {
    "number": 21800,
    "title": "alpha(qou-afb4): disjoint-link cyclic Schatten crossing of t_phys (6.16x) & unconditional Gaussian tail (173,882x gain)",
-   "stage": "ready",
-   "labels": [],
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
    "head": "59825fef625149d6aa6df3bb8c7420372a08a90d",
    "branch": "antigravity/alpha-cyclic-wick-schatten-crossing-tphys-2026-12-30",
-   "updatedAt": "2026-12-30T14:04:25Z",
+   "updatedAt": "2026-12-30T14:07:20Z",
    "createdAt": "2026-12-30T14:04:25Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21801,
+   "title": "scorecard(f-table): fix stale Retired labels on active F23/F24/F25/F28/F29 & wire F41-F49 into ACCURACY.md \u00a72e",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ef83be5e58fa9bb9491344376d4089f71c1cdcb4",
+   "branch": "antigravity/fix-stale-f23-f29-scorecard-template-2026-12-30",
+   "updatedAt": "2026-12-30T14:07:05Z",
+   "createdAt": "2026-12-30T14:06:00Z",
    "author": "litlfred",
    "thread": {}
   },
