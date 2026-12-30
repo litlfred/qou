@@ -3,7 +3,7 @@
  "probe": "gswz_epsm_descent_m3_probe",
  "engine": "python3-int-exact",
  "scriptFile": "gswz_epsm_descent_m3_probe.py",
- "commitSha": "",
+ "commitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
  "beans": [
   "qou-y3xv",
   "qou-9p9y"
@@ -39,5 +39,11 @@
   "nu_obstruction_dlog": 0,
   "eps3_xi_class": "CANONICAL-LAYER OBSTRUCTED: r = (0, 1) with n = (2,1) gives per-factor exponents not divisible by 3; a canonical cube root of sigma(P)/P needs canonical cube roots of the base elements (1-z_i) \u2014 queued (CGZ square-argument route)"
  },
- "scope": "scope-(a): m = 3 equivariant descent with the shift exponents, canonical-root integrality, ambiguity subgroup, and x_1-twist covariance all MEASURED; the value is reported as well-defined only if the ambiguity subgroup is trivial, else as conventional under the stated pinning; no printed target exists"
+ "scope": "scope-(a): m = 3 equivariant descent with the shift exponents, canonical-root integrality, ambiguity subgroup, and x_1-twist covariance all MEASURED; the value is reported as well-defined only if the ambiguity subgroup is trivial, else as conventional under the stated pinning; no printed target exists",
+ "scriptHash": "c899289df290",
+ "scriptCommitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
+ "computedAt": "2026-12-30T17:29:26.547629+00:00",
+ "durationMs": 0,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }
