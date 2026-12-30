@@ -6719,6 +6719,7 @@ import QOU.StandardModel.NucleonCovariantAxial
 import QOU.StandardModel.NucleonPolarizabilitiesAndPCACBridge
 import QOU.StandardModel.NucleonRelativisticDiracQuenching
 import QOU.StandardModel.NucleonTwoBodyPionCloudMoments
+import QOU.StandardModel.ChargeIsospinWeinbergArakelovClosure
 import QOU.StandardModel.OctonionColourTripletComplexType
 import QOU.StandardModel.OctonionColourTripletSplitting
 import QOU.StandardModel.OctonionCubeRootPhase
