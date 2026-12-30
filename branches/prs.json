@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T14:42:21Z",
- "generatedBy": "preview-index.yml run 52772225486",
+ "generatedAt": "2026-12-30T14:54:59Z",
+ "generatedBy": "preview-index.yml run 52774580689",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,14 +110,66 @@
  },
  "prs": [
   {
-   "number": 21819,
-   "title": "StandardModel: Pseudoscalar Decay Constants, ABJ Pivotal eta-eta' Mixing, Marciano K/pi & B_s/B_d Locks",
+   "number": 21817,
+   "title": "foundations(N71,F39): pure [CommRing R] U_q(sl_2) skew-Howe completion & exact crossing-direction lock (alpha = q iff)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4f2ed2b344e76937af1846384208b4f777742da8",
+   "branch": "antigravity/n71-flavour-doublet-and-crossing-lock-2026-12-30",
+   "updatedAt": "2026-12-30T14:53:52Z",
+   "createdAt": "2026-12-30T14:33:25Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21822,
+   "title": "lean,comp(sm): Exact Bring cubic theta-orbit field (t^3+5t-10=0), Frobenius quartic S_5 identities, Klein octahedral X(4) j-invariant & zero-fit q_0-deformation census",
    "stage": "ready",
    "labels": [],
+   "head": "b607ddfbdd79f2d1a0c6234b91c7717c10bc6119",
+   "branch": "antigravity/w12-bring-cubic-q0-theta-bridge-2026-12-30",
+   "updatedAt": "2026-12-30T14:53:17Z",
+   "createdAt": "2026-12-30T14:53:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21819,
+   "title": "StandardModel: Pseudoscalar Decay Constants, ABJ Pivotal eta-eta' Mixing, Marciano K/pi & B_s/B_d Locks",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
    "head": "24362313c13e7219dc2af5f9b0472949cc6e1350",
    "branch": "antigravity/w7-pseudoscalar-decay-constants-and-flavor-locks",
-   "updatedAt": "2026-12-30T14:41:22Z",
+   "updatedAt": "2026-12-30T14:50:09Z",
    "createdAt": "2026-12-30T14:41:22Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21821,
+   "title": "beta(qou-d0g4): triple-identity FCC-bond / Jones\u2013Wenzl 1u & GT quenching (zero LM-RPA) + bag-free, VMD-free, Cloudy-Bag-free end-to-end beta closure",
+   "stage": "ready",
+   "labels": [],
+   "head": "781f92d497845a032c27ba0c7af9b3c048f83f74",
+   "branch": "antigravity/qou-d0g4-discrete-1u-quenching-and-pure-beta-closure-2026-12-30",
+   "updatedAt": "2026-12-30T14:50:07Z",
+   "createdAt": "2026-12-30T14:50:07Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21820,
+   "title": "feat(nuclear): Tier-1 Turaev-Viro N44 edge-hinge gluing proofs & zero-fit Target 5 P4 light+heavy closure (0.128% all, 6.83% A=2-16, 0.080% A>=151, cm=0)",
+   "stage": "ready",
+   "labels": [],
+   "head": "c41db5fa2420e11d5762d2701f17fdfd281bf05e",
+   "branch": "antigravity/target5-tv-n44-light-heavy-closure-2026-12-30",
+   "updatedAt": "2026-12-30T14:48:21Z",
+   "createdAt": "2026-12-30T14:48:21Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -132,74 +184,6 @@
    "branch": "antigravity/koszul-weinberg-chromo-bridge-2026-12-30",
    "updatedAt": "2026-12-30T14:37:12Z",
    "createdAt": "2026-12-30T14:34:56Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21817,
-   "title": "foundations(N71,F39): pure [CommRing R] U_q(sl_2) skew-Howe completion & exact crossing-direction lock (alpha = q iff)",
-   "stage": "ready",
-   "labels": [],
-   "head": "4f2ed2b344e76937af1846384208b4f777742da8",
-   "branch": "antigravity/n71-flavour-doublet-and-crossing-lock-2026-12-30",
-   "updatedAt": "2026-12-30T14:33:25Z",
-   "createdAt": "2026-12-30T14:33:25Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21815,
-   "title": "StandardModel: Bag-Free Nucleon EM/Axial Radii, Weinberg 2:3:4 Hierarchy & SU(6)xSU(3) Octet Charge-Radius Sum Rules",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "19e1cb71122965482936d6e597506bf047c40624",
-   "branch": "antigravity/w7-nucleon-em-axial-radii-bridge",
-   "updatedAt": "2026-12-30T14:29:43Z",
-   "createdAt": "2026-12-30T14:25:52Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21814,
-   "title": "beta(qou-d0g1,d0g2,d0g3): photon-twisted Koszul complex on H3(q) & V\u2295W*, discrete \u03b3W box \u0394_R^V, n\u2013p EM self-energy, & spin-j bar-parity K3 selection",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "457b9258a48b7e88864b99d805f2a69346f706e8",
-   "branch": "antigravity/qou-d0g2-discrete-gammaw-box-and-d0g1-spin-j-2026-12-30",
-   "updatedAt": "2026-12-30T14:29:40Z",
-   "createdAt": "2026-12-30T14:24:28Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21810,
-   "title": "core(nonabelian-af,wdark): SU(r)-twisted Koszul Casimir algebra, universal AF sign theorem, & W_dark ADM audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e9b50e9dff754529865094103728dee644ead68c",
-   "branch": "antigravity/w11-nonabelian-koszul-af-wdm-2026-12-30",
-   "updatedAt": "2026-12-30T14:27:05Z",
-   "createdAt": "2026-12-30T14:20:46Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21813,
-   "title": "sm(charge): electron g_e-2 sub-ppt Form-C lock (-0.39\u03c3 / -44 ppt Fan 2023), #21804 Koszul m_\u03c1 HVP cross-pollination & g_{\u03c1\u03b3} flux audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3450af582c094c4e9e232bad26928c5da2503700",
-   "branch": "antigravity/electron-ge2-and-koszul-mrho-hvp-2026-12-30",
-   "updatedAt": "2026-12-30T14:27:03Z",
-   "createdAt": "2026-12-30T14:23:04Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -318,20 +302,6 @@
    }
   },
   {
-   "number": 21809,
-   "title": "lean,comp(sm): Exact Jacobi/q-theta unitary flavor mixing, Jarlskog a_nu-invariance, Dedekind eta/j locks & zero-fit Bring-curve modular/genus-4 Riemann theta bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "cb24b22fdb9c8f383f9bb47ce7735c0bf4dfc808",
-   "branch": "antigravity/w12-theta-bring-modular-flavor-2026-12-30",
-   "updatedAt": "2026-12-30T14:19:59Z",
-   "createdAt": "2026-12-30T14:17:05Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21746,
    "title": "lean,alpha: photon-vertex \u03c3\u2080\u03c3\u2081\u207b\u00b9 cubic bar-odd -h\u00b2 extraction, qou-afb0 non-perturbative bridge, and 85-dps certified witness",
    "stage": "merge",
@@ -342,20 +312,6 @@
    "branch": "antigravity/alpha-photon-vertex-cubic-and-nonpert-bridge-2026-12-30",
    "updatedAt": "2026-12-30T14:01:12Z",
    "createdAt": "2026-12-30T12:30:36Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21759,
-   "title": "mass(muon-4_1): discrete-chart half-density Jacobian, 4_1 complex-saddle parity, & instanton resurgence bridge",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e4a5e3b3fdc415abdfaf00a94cdcef50d80cbf61",
-   "branch": "antigravity/muon-41-instanton-resurgence-2026-12-30",
-   "updatedAt": "2026-12-30T14:01:11Z",
-   "createdAt": "2026-12-30T13:05:17Z",
    "author": "litlfred",
    "thread": {}
   },
