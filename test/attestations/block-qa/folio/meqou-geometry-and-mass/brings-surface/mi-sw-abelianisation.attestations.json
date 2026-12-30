@@ -1034,6 +1034,23 @@
         "severity": "major",
         "evidence": "vacuous: conclusion is the single field of class MISWAbelianisation (BringsSurfaceRoot.lean ~206) with no instance; Cartan hypothesis absent; .ts validation: stub.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "f22780a38d9b",
+          "ts": "41bc679070da",
+          "lean": "432dd9721cdc",
+          "lean_statement": "d952020560c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4a",
+          "version": "v1"
+        },
+        "reviewed_tree": "a72fc378a70020f5ef5900ab191db6e2e896aeb1",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 4A): lean.ref QOU.Transcendental.BringsSurface.cartan_abelianisation (QOU/Transcendental/BringsSurface/CartanAbelianisation.lean:33-49) proves all 3 items over a complex Banach algebra A: convergence of path-ordered eulerOrderedProd to exp((int_0^1 a(t) dt) • H), circle integral evaluation exp((2*pi*I * sum_{n_i=-1} c_i) • H) via residue theorem, and integer difference R_k = R_l + m for H = ![1,-1] when holonomy is circle-independent. Zero sorry."
       }
     ]
   }
