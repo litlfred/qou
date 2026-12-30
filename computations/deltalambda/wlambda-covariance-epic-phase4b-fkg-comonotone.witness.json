@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T02:36:37.848391+00:00",
-  "commitSha": "206760d8eafd7b0ffd0057a7894e30b7f879ed73",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T18:16:31.867225+00:00",
+  "commitSha": "5bc34bfab119248aa69e2e2c52dfcbe6bed203bf",
   "assertions": [
     {
       "name": "covariance_epic_phase4b_off_the_shelf_closers_eliminated",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 20,
+  "durationMs": 4,
   "computation": "wlambda-covariance-epic-phase4b-fkg-comonotone",
   "scriptFile": "wlambda_covariance_epic_phase4b_fkg_comonotone.py",
-  "scriptHash": "3d6487c3fdb8",
-  "scriptCommitSha": "206760d8eafd7b0ffd0057a7894e30b7f879ed73",
+  "scriptHash": "5b0f65b00232",
+  "scriptCommitSha": "5bc34bfab119248aa69e2e2c52dfcbe6bed203bf",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,12 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -111,5 +114,7 @@
     ],
     "chebyshev_eliminated": true,
     "dimension_not_sidestepped_note": "Sln h = ln k! - ln f; still the log-dimension, not in algebra A"
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact S_k dominance-lattice FKG and Chebyshev comonotonicity tests; never reads q0"
 }

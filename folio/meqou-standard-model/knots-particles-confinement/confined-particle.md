@@ -35,5 +35,25 @@ $$
 
 Consequently $\mathrm{confined}(\mathcal{B}_3, q)$ holds for $q > 1$ if and only if $(1 + h^2)^2 \le 3$, i.e. $h^2 \le \sqrt{3} - 1$ ($1 < q \le q_N = \tfrac{1}{2}(\sqrt{\sqrt{3} - 1} + \sqrt{\sqrt{3} + 3}) \approx 1.51546$), whereas a two-nucleon bonded pair in $H_6(q)$ deconfines earlier at $q_D \approx 1.49375 < q_N$. Different quantum regimes $q$ therefore admit distinct confined particle spectra: above $q_D$ composite nuclei dissociate into isolated nucleons, and above $q_N$ baryons themselves deconfine while the electron ($\chi_{(2,1)} = 0$) persists at every $q$ (the muon and tau words have $\chi_{(2,1)} < 0$ for $q > 1$).
 
+**Koszul-determinant equivalence and consolidated four-level confinement ladder.**
+Over any strictly ordered commutative ring with $qp = 1$, $[2]_q = q + p$, photon-twisted Koszul determinant $\det_{(2,1)}(I - V_\gamma) = [3]_q = q^2 + 1 + p^2 = 3 + h^2$, and self-dual $W \otimes W^*$ Koszul shift-Laplacian $K_{W,W^*} = [2]_q - 2$ (satisfying $h^2 = K_{W,W^*}([2]_q + 2)$ and $1 + h^2 = [3]_q - 2 > 0$), the baryon character factors identically as
+
+$$
+  \chi_{(2,1)}(V_0^3;\, q) \;=\; ([3]_q - 2)\Bigl(3 - ([3]_q - 2)^2\Bigr) \;\ge\; 0
+  \;\Longleftrightarrow\;
+  ([3]_q - 2)^2 \;\le\; 3
+  \;\Longleftrightarrow\;
+  \det_{(2,1)}(I - V_\gamma) = [3]_q \;\le\; 2 + \sqrt{3} ,
+$$
+
+which holds strictly throughout the algebraic interior window $1 < q \le \tfrac{5}{4}$ containing $q_0$. Meanwhile leptons sit on $\chi_{(2,1)}(\Delta_3) = 0$ with strictly positive chiral Koszul factor $(1 - p)^2 > 0$ for all $q > 1$, and a single Borromean step has $\chi_{(2,1)}(V_0) = -([3]_q - 2) < 0$ (an always-unconfined odd-degree Koszul cocycle). All four confinement levels ($\ell = 0, 1, 2, 3$) instantiate the same pair $(K_{W,W^*}, [3]_q)$ and the same coupled Koszul augmentation sequence $0 \to \ker(\varepsilon) \to \mathcal{B}_{\mathrm{bulk}} \to \mathcal{Z}_{\mathrm{core}} \to 0$:
+
+| Level $\ell$ | Physical objects | Gröbner–Shirshov / Anick regime | Coupled Koszul & $(K_{W,W^*}, [3]_q)$ instantiation |
+| :---: | :--- | :--- | :--- |
+| $0$ | Quarks, gluons, single step $V_0$ | Unconfined ($\chi_{(2,1)}(V_0) = -([3]_q - 2) < 0$) | Odd-degree Koszul cocycle; colour rank $r_W \in \{0, 3\}$ |
+| $1$ | Leptons ($V$), mesons ($W \otimes W^*$), baryons ($\mathcal{B}_3 = V_0^3$) | Leptons/mesons: quadratic Koszul; baryons: cubic braid (off-diagonal Anick chains) | Lepton $(1 - p)^2$; meson $[3]_q(m_\rho^2 - m_\pi^2) = [2]_q m_p^2$; baryon $\ker(\varepsilon_0)$ subtraction $-12$ and $[3]_q \le 2 + \sqrt{3}$; Higgs lift $[3]_q^2 - 9 = K_{W,W^*}([2]_q + 2)([3]_q + 3)$ |
+| $2$ | Nuclei ($\Lambda_{\mathrm{FCC}}$, $K_4$ clusters) and atoms | Cubic braid locks overlap $\cos^2\theta = 1/[2]_q^2 = s_4^2$ | Tetrahedral hinge share $s_4 = 1/[2]_q$ and Gamow–Teller / $1u$ quenching $Q_1 = 1 - s_4^2 = [3]_q/[2]_q^2$; high-$q$ dissociation threshold $q_D < q_N$ |
+| $3$ | Molecules (main-group hydrides, $\mathrm{H_2O}$ networks) | Core–valence Pauli quotient | $0 \to \ker(\varepsilon_{\mathrm{core}}) \to \Lambda_q(V_{\mathrm{core}} \oplus V_{\mathrm{val}}) \to \Lambda_q(V_{\mathrm{core}}) \to 0$ with Kutzelnigg stiffness $\kappa_p(n) = (n - 2)[3]_q$ and $K_4$ cooperativity $1 + K_{W,W^*} = [2]_q - 1$ |
+
 **Canonical representative.**
 *Among all closed-braid words in $[K]_M$, one chooses the one with the shortlex-minimal Gröbner--Shirshov normal form as the canonical representative $\mathrm{GS}(P)$. One computes the witness data $k_{\max}(P, q)$ on this representative. Two particles are equal if and only if their names are equal, which occurs if and only if $\mathrm{GS}(P_1) = \mathrm{GS}(P_2)$.*

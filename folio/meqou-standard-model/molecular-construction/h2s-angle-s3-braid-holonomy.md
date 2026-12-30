@@ -7,7 +7,7 @@ $$
         \mathrm{tr}_{M,(2,1)}\bigl(\beta_{3p_z}\bigr)\Bigr].
 $$
 
-*Equivalently, $\Delta\theta$ is the bar-anti-symmetric ($P_{\mathrm{skew}}$, odd-in-$h$) part of the chiral lone's S$^3$ braid holonomy. This is the chiral channel the framework otherwise projects away. It vanishes for the bar-symmetric (self-dual, palindromic) lone pairs of $\mathrm{H_2O}$, which is why $\mathrm{H_2O}$'s angle is the clean $q^2$ prediction with no residual.*
+*Equivalently, $\Delta\theta$ is the bar-anti-symmetric ($P_{\mathrm{skew}}$, odd-in-$h$) part of the chiral lone's S$^3$ braid holonomy. This is the chiral channel the framework otherwise projects away. It vanishes for the bar-symmetric (self-dual, palindromic) lone pairs of $\mathrm{H_2O}$, which is why $\mathrm{H_2O}$ carries no chiral holonomy term beyond its bar-symmetric $sp^3$ rehybridization.*
 
 **Concrete realisation**
 
@@ -24,7 +24,9 @@ $$
 | $\mathrm{H_2Se}$ | $4$ | $90.97^\circ$ | $91.0^\circ$ |
 | $\mathrm{H_2Te}$ | $5$ | $90.54^\circ$ | $90.0^\circ$ |
 
-$\mathrm{H_2S}$ and $\mathrm{H_2Se}$ match the observation within $0.1^\circ$. The coefficient is the Bring (quintic) constant $1/\sqrt5$, the $S^3$-embedding chiral curvature surfacing as the quintic $\sqrt5$ of Bring's surface. The size dependence is inverse-square in the $s$–$p$ gap. The concrete content of the conjecture is that the chiral residue is the $1/\sqrt5$ Bring curvature, inverse-square in central-atom size. This is a Bring-grounded near-match constrained by two data points. The exact $\zeta_\ell$ monodromy remains the formal target.
+Both $\mathrm{H_2S}$ and $\mathrm{H_2Se}$ match the observation within $0.1^\circ$. The coefficient is the Bring (quintic) constant $1/\sqrt5$, the $S^3$-embedding chiral curvature surfacing as the quintic $\sqrt5$ of Bring's surface. The size dependence is inverse-square in the $s$–$p$ gap. The concrete content of the conjecture is that the chiral residue is the $1/\sqrt5$ Bring curvature, inverse-square in central-atom size. This is a Bring-grounded near-match constrained by two data points. The exact $\zeta_\ell$ monodromy remains the formal target.
+
+Independently of this open $\zeta_\ell$ holonomy identification, [the coupled core--valence Koszul hybridization theorem](#thm:core-valence-koszul-hybridization-and-bond-angles) and [the row-$2$ Coulson--Bent rehybridization theorem](#thm:row2-coulson-bent-and-bcs-alpha-preformation) derive a parameter-free algebraic bond-angle curve across Rows $2$--$5$ without the two-point $1/\sqrt5$ ansatz: spin-$1$ Schur projection fixes the inner-$p$ barrier $\kappa_p(n, q) = (n - 2)[3]_q$ (excluding filled inner $d$-shells), strict Pauling--Coulson monotonicity governs the heavy-hydride opening above $90^\circ$ as $n$ increases, and heteroleptic $K_4$ trace conservation supplies the $3 : 4$ second-row closing of $\mathrm{NH_3}$ and $\mathrm{H_2O}$ ([compared across twelve hydrides in Volume III](#meqou-empirics:rem:core-valence-koszul-hybridization-and-bond-angles-comparison)). What remains open in the conjecture above is specifically whether the $\zeta_5$ Chern--Simons monodromy on $V_{(2,1)}$ reproduces the third-row chiral phase.
 
 The value $\sqrt5$ is [the quadratic Gauss sum of $\mathbb{Z}_5$](#meqou-geometry-and-mass:lem:quintic-gauss-sum-sqrt5), and its geometry is [the trefoil and cinquefoil on $\Sigma_4$](#meqou-geometry-and-mass:prop:bring-trefoil-cinquefoil-channel): the chiral channel is the trefoil $T_{2,3}$ (Seifert genus $1$) and the $\zeta_5$ is the cinquefoil $T_{2,5}$ (genus $2$). These are distinct torus knots sharing Bring's $\Sigma_4$ (genus $4$) and linked by $\mathrm{Aut}(B) = S_5$.
 
