@@ -21,10 +21,14 @@ is a function on words (`coefficients`). The axioms ask, over every residue fiel
 **N1** (no hidden symmetry) is `HiddenFree`: a state of `Y ⊗ Y*` that closes to zero is zero, and the closing
 map is not a monomorphism.
 
-`FundamentalStrand` collects them with antisymmetry (W2) and chirality (W3).
-`FundamentalStrand.degree_and_size`: the size of the fibre is at most the degree, with equality only for the
-ranks of the polynomial ring; it is the degree for `k = 2, 3`; a strand of degree three is not its own
-antistrand.
+`NoetherAxioms.degree_and_size`, `NoetherAxioms.letters_of_degree_two`,
+`NoetherAxioms.letters_of_degree_three`: under N0 and N2 alone over any nonzero commutative ring,
+the size of a free fibre is at most the degree (with equality iff the partials have binomial ranks),
+equals `2` in degree two, and equals `3` (three letters, with no self-pairing) in degree three.
+`dualBasis_of_exactPairing`, `NoetherAxioms.exterior_ranks_of_degree_three`: dual fibres inherit
+free rank `n`, giving exterior-level sizes `1, 3, 3, 1` once `Λ² W ≅ W'`.
+`FundamentalStrand` collects N0, N1, N2 with antisymmetry (W2) and chirality (W3), and
+`FundamentalStrand.degree_and_size` derives `[Nontrivial R]` from W3.
 
 `noetherAxioms_of_two_letters`: N0 and N2 hold in degree two when the coforms are antidiagonal in one basis.
 `axioms_of_one_state`: if there is one state up to scalars, N1 says that the loop value is not a zero divisor.
@@ -309,6 +313,213 @@ theorem axioms_of_one_state [Nontrivial R] (hs : Snakes e c) (hst : ∀ s : 𝟙
 
 end OneState
 
+section RankFromNoether
+
+variable {R : Type w} [CommRing R] {C : Type u} [Category.{v} C] [MonoidalCategory C]
+  (F : C ⥤ ModuleCat.{w} R) [F.Monoidal]
+
+omit [MonoidalCategory C] [F.Monoidal] in
+/-- The size of a free fibre is the same over every nonzero `R`-algebra. -/
+theorem letters_eq_of_basis {Y : C} {n m : ℕ} (b : Basis (Fin n) R (F.obj Y))
+    {κ : Type w} [CommRing κ] [Nontrivial κ] [Algebra R κ]
+    (b' : Basis (Fin m) κ (κ ⊗[R] F.obj Y)) : m = n := by
+  have h := finrank_eq_card_basis b'
+  rw [finrank_eq_card_basis (Algebra.TensorProduct.basis κ b)] at h
+  simpa using h.symm
+
+/-- **Degree and fibre size from N0 and N2 alone**, over any nonzero commutative ring `R`
+(without N1, W2, W3, braiding or balance):
+1. A pairing and coform satisfying the snake identities force `n ≤ 2`.
+2. `n ≤ S.degree`, with equality iff the partials of length `j` have dimension `S.degree.choose j`
+   over every residue field, in which case the part of degree `t` has the polynomial-ring dimension.
+3. If `S.degree = 2`, then `n = 2`.
+4. If `S.degree = 3`, then `n = 3` (three letters) and `Y` has no self-pairing with snakes. -/
+theorem NoetherAxioms.degree_and_size [Nontrivial R] {Y : C} {S : VolumeForm Y}
+    (hS : NoetherAxioms F S) {n : ℕ} (b : Basis (Fin n) R (F.obj Y)) :
+    ((∃ e c, Snakes (Y := Y) e c) → n ≤ 2) ∧
+    (n ≤ S.degree ∧ ∀ (p : PrimeSpectrum R) (m : ℕ)
+      (b' : Basis (Fin m) p.asIdeal.ResidueField (p.asIdeal.ResidueField ⊗[R] F.obj Y)),
+      AxiomsAt F S b' →
+        (n = S.degree ↔ ∀ j, finrank p.asIdeal.ResidueField
+          (L (coefficients F Y b' S.coform) S.degree j) = S.degree.choose j) ∧
+        (n = S.degree → ∀ t, finrank p.asIdeal.ResidueField
+          ((formChain (coefficients F Y b' S.coform) S.degree).B t) =
+            (S.degree - 1 + t).choose (S.degree - 1))) ∧
+    (S.degree = 2 → n = 2) ∧
+    (S.degree = 3 → n = 3 ∧ ∀ e c, ¬ Snakes (Y := Y) e c) := by
+  obtain ⟨p⟩ : Nonempty (PrimeSpectrum R) := inferInstance
+  obtain ⟨m, b', h⟩ := hS p
+  obtain rfl := letters_eq_of_basis F b b'
+  have one : (∃ e c, Snakes (Y := Y) e c) → m ≤ 2 := fun ⟨e, c, hs⟩ => by
+    simpa using card_le_two_of_continuum _ (h.continuum_pairing e c hs)
+  have three : S.degree = 3 → m = 3 := fun h3 => by
+    have he := h.exact; have hc := h.continuum
+    rw [h3] at he hc
+    simpa using card_eq_three he hc
+  refine ⟨one, ⟨?_, fun q m' b'' h' => ?_⟩, fun h2 => ?_,
+    fun h3 => ⟨three h3, fun e c hs => ?_⟩⟩
+  · simpa using card_le_degree h.exact h.continuum
+  · obtain rfl := letters_eq_of_basis F b b''
+    have := ranks_binomial h'.exact h'.continuum
+    rw [Fintype.card_fin] at this
+    exact ⟨this, fun hn t => sizes_binomial (m := S.index + 1) h'.exact h'.continuum
+      ((Fintype.card_fin _).trans hn) t⟩
+  · have he := h.exact; have hc := h.continuum
+    rw [h2] at he hc
+    simpa using card_eq_two he hc
+  · have := one ⟨e, c, hs⟩; have := three h3; omega
+
+/-- **Two letters follow from degree two under N0 and N2**, over any nonzero commutative ring. -/
+theorem NoetherAxioms.letters_of_degree_two [Nontrivial R] {Y : C} {S : VolumeForm Y}
+    (hS : NoetherAxioms F S) (h2 : S.degree = 2) {n : ℕ} (b : Basis (Fin n) R (F.obj Y)) :
+    n = 2 :=
+  (hS.degree_and_size F b).2.2.1 h2
+
+/-- **Three letters follow from degree three under N0 and N2**, over any nonzero commutative ring,
+and a strand of degree three is not its own antistrand (`qou-sm3f`). -/
+theorem NoetherAxioms.letters_of_degree_three [Nontrivial R] {Y : C} {S : VolumeForm Y}
+    (hS : NoetherAxioms F S) (h3 : S.degree = 3) {n : ℕ} (b : Basis (Fin n) R (F.obj Y)) :
+    n = 3 ∧ ∀ e c, ¬ Snakes (Y := Y) e c :=
+  (hS.degree_and_size F b).2.2.2 h3
+
+/-- The vacuum fibre `F (𝟙_ C)` is free of rank one over `R`. -/
+noncomputable def unitBasis : Basis (Fin 1) R (F.obj (𝟙_ C)) :=
+  (Basis.singleton (Fin 1) R).map (Functor.Monoidal.εIso F).toLinearEquiv
+
+/-- Over any commutative ring `R`, if `F Y` has a free basis of `n` letters and `D` is a dual of `Y`
+in `C`, then `F D` has an explicit free basis of `n` letters. -/
+noncomputable def dualBasis_of_exactPairing {Y D : C} [ExactPairing Y D] {n : ℕ}
+    (b : Basis (Fin n) R (F.obj Y)) : Basis (Fin n) R (F.obj D) := by
+  let η' : 𝟙_ (ModuleCat.{w} R) ⟶ tensorObj (F.obj Y) (F.obj D) :=
+    Functor.LaxMonoidal.ε F ≫ F.map (η_ Y D) ≫ Functor.OplaxMonoidal.δ F Y D
+  let ε' : tensorObj (F.obj D) (F.obj Y) ⟶ 𝟙_ (ModuleCat.{w} R) :=
+    Functor.LaxMonoidal.μ F D Y ≫ F.map (ε_ Y D) ≫ Functor.OplaxMonoidal.η F
+  let proj : Fin n → (F.obj Y ⊗[R] F.obj D →ₗ[R] F.obj D) := fun i =>
+    (TensorProduct.lid R (F.obj D)).toLinearMap ∘ₗ (b.coord i).rTensor (F.obj D)
+  let d : Fin n → F.obj D := fun i => proj i (η'.hom (1 : R))
+  have hdecomp : ∀ t : F.obj Y ⊗[R] F.obj D, t = ∑ i : Fin n, b i ⊗ₜ[R] proj i t := by
+    intro t
+    induction t using TensorProduct.inductionOn with
+    | tmul y z =>
+      have hy : ∑ i : Fin n, (b.coord i y) • b i = y := b.sum_repr y
+      calc y ⊗ₜ[R] z = (∑ i : Fin n, (b.coord i y) • b i) ⊗ₜ[R] z := by rw [hy]
+        _ = ∑ i : Fin n, b i ⊗ₜ[R] ((b.coord i y) • z) := by
+          rw [TensorProduct.sum_tmul]
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [TensorProduct.smul_tmul]
+        _ = ∑ i : Fin n, b i ⊗ₜ[R] proj i (y ⊗ₜ[R] z) := rfl
+    | add s t hs ht =>
+      simp only [map_add, TensorProduct.tmul_add, Finset.sum_add_distrib]
+      rw [← hs, ← ht]
+  have hη : η'.hom (1 : R) = ∑ i : Fin n, b i ⊗ₜ[R] d i := hdecomp (η'.hom (1 : R))
+  have hsL : (λ_ (F.obj Y)).inv ≫ η' ▷ F.obj Y ≫ (α_ (F.obj Y) (F.obj D) (F.obj Y)).hom ≫
+      F.obj Y ◁ ε' ≫ (ρ_ (F.obj Y)).hom = 𝟙 (F.obj Y) := by
+    have h : (λ_ Y).inv ≫ η_ Y D ▷ Y ≫ (α_ Y D Y).hom ≫ Y ◁ ε_ Y D ≫ (ρ_ Y).hom = 𝟙 Y := by
+      rw [ExactPairing.evaluation_coevaluation_assoc, Iso.inv_hom_id_assoc, Iso.inv_hom_id]
+    have hm := congrArg F.map h
+    simp only [Functor.map_comp, Functor.Monoidal.map_whiskerLeft,
+      Functor.Monoidal.map_whiskerRight, Functor.Monoidal.map_leftUnitor_inv,
+      Functor.Monoidal.map_rightUnitor, Functor.Monoidal.map_associator,
+      CategoryTheory.Functor.map_id] at hm
+    rw [← hm]
+    simp only [η', ε', MonoidalCategory.comp_whiskerRight, MonoidalCategory.whiskerLeft_comp,
+      Category.assoc, Functor.Monoidal.μ_δ_assoc]
+  have hsR : (ρ_ (F.obj D)).inv ≫ F.obj D ◁ η' ≫ (α_ (F.obj D) (F.obj Y) (F.obj D)).inv ≫
+      ε' ▷ F.obj D ≫ (λ_ (F.obj D)).hom = 𝟙 (F.obj D) := by
+    have h : (ρ_ D).inv ≫ D ◁ η_ Y D ≫ (α_ D Y D).inv ≫ ε_ Y D ▷ D ≫ (λ_ D).hom = 𝟙 D := by
+      rw [ExactPairing.coevaluation_evaluation_assoc, Iso.inv_hom_id_assoc, Iso.inv_hom_id]
+    have hm := congrArg F.map h
+    simp only [Functor.map_comp, Functor.Monoidal.map_whiskerLeft,
+      Functor.Monoidal.map_whiskerRight, Functor.Monoidal.map_rightUnitor_inv,
+      Functor.Monoidal.map_leftUnitor, Functor.Monoidal.map_associator_inv,
+      CategoryTheory.Functor.map_id] at hm
+    rw [← hm]
+    simp only [η', ε', MonoidalCategory.whiskerLeft_comp, MonoidalCategory.comp_whiskerRight,
+      Category.assoc, Functor.Monoidal.μ_δ_assoc]
+  have horth : ∀ i j : Fin n, ε'.hom (d i ⊗ₜ[R] b j) = if i = j then 1 else 0 := by
+    intro i j
+    have hx := congrArg (fun φ : F.obj Y ⟶ F.obj Y => (b.coord i) (φ.hom (b j))) hsL
+    have key : ∀ t : F.obj Y ⊗[R] F.obj D,
+        (ρ_ (F.obj Y)).hom.hom ((F.obj Y ◁ ε').hom
+          ((α_ (F.obj Y) (F.obj D) (F.obj Y)).hom.hom (t ⊗ₜ[R] b j))) =
+        TensorProduct.rid R (F.obj Y)
+          ((LinearMap.lTensor (F.obj Y) ε'.hom)
+            (TensorProduct.assoc R (F.obj Y) (F.obj D) (F.obj Y) (t ⊗ₜ[R] b j))) := fun _ => rfl
+    have h0 : (λ_ (F.obj Y)).inv.hom (b j) = (1 : R) ⊗ₜ[R] b j := rfl
+    simp only [ModuleCat.hom_comp, LinearMap.comp_apply, h0, ModuleCat.hom_id,
+      LinearMap.id_apply] at hx
+    have hx' := (congrArg (b.coord i) (key (η'.hom (1 : R)))).symm.trans hx
+    rw [hη] at hx'
+    simp only [TensorProduct.sum_tmul, map_sum, TensorProduct.assoc_tmul, LinearMap.lTensor_tmul,
+      TensorProduct.rid_tmul, map_smul, Basis.coord_apply, Basis.repr_self,
+      Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero] at hx'
+    rw [Finset.sum_ite_eq' Finset.univ i] at hx'
+    simpa [eq_comm] using hx'
+  have hspan : ∀ z : F.obj D, ∑ i : Fin n, (ε'.hom (z ⊗ₜ[R] b i)) • d i = z := by
+    intro z
+    have hz := congrArg (fun φ : F.obj D ⟶ F.obj D => φ.hom z) hsR
+    have key : ∀ t : F.obj Y ⊗[R] F.obj D,
+        (λ_ (F.obj D)).hom.hom ((ε' ▷ F.obj D).hom
+          ((α_ (F.obj D) (F.obj Y) (F.obj D)).inv.hom (z ⊗ₜ[R] t))) =
+        TensorProduct.lid R (F.obj D)
+          ((LinearMap.rTensor (F.obj D) ε'.hom)
+            ((TensorProduct.assoc R (F.obj D) (F.obj Y) (F.obj D)).symm (z ⊗ₜ[R] t))) := fun _ => rfl
+    have h0 : (ρ_ (F.obj D)).inv.hom z = z ⊗ₜ[R] (1 : R) := rfl
+    simp only [ModuleCat.hom_comp, LinearMap.comp_apply, h0, ModuleCat.hom_id,
+      LinearMap.id_apply] at hz
+    have hz' := (key (η'.hom (1 : R))).symm.trans hz
+    rw [hη] at hz'
+    simpa only [TensorProduct.tmul_sum, map_sum, TensorProduct.assoc_symm_tmul,
+      LinearMap.rTensor_tmul, TensorProduct.lid_tmul] using hz'
+  refine Basis.mk (v := d) ?_ ?_
+  · rw [Fintype.linearIndependent_iff]
+    intro c hc j
+    let evalJ : F.obj D →ₗ[R] R := ε'.hom ∘ₗ (TensorProduct.mk R (F.obj D) (F.obj Y)).flip (b j)
+    have hj := congrArg evalJ hc
+    simp only [evalJ, map_sum, map_smul, map_zero, LinearMap.comp_apply, LinearMap.flip_apply,
+      TensorProduct.mk_apply, horth, smul_eq_mul, mul_ite, mul_one, mul_zero,
+      Finset.sum_ite_eq', Finset.mem_univ, ite_true] at hj
+    exact hj
+  · intro z _
+    rw [← hspan z]
+    exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
+
+/-- **Exterior-level fibre sizes `1, 2, 1` in degree two under N0 and N2.** -/
+theorem NoetherAxioms.exterior_ranks_of_degree_two [Nontrivial R] {V E₀ E₁ E₂ : C}
+    {SV : VolumeForm V} (hV : NoetherAxioms F SV) (h2 : SV.degree = 2) {nV : ℕ}
+    (bV : Basis (Fin nV) R (F.obj V)) (i₀ : E₀ ≅ 𝟙_ C) (i₁ : E₁ ≅ V) (i₂ : E₂ ≅ 𝟙_ C) :
+    nV = 2 ∧
+    Nonempty (Basis (Fin (Nat.choose 2 0)) R (F.obj E₀)) ∧
+    Nonempty (Basis (Fin (Nat.choose 2 1)) R (F.obj E₁)) ∧
+    Nonempty (Basis (Fin (Nat.choose 2 2)) R (F.obj E₂)) := by
+  obtain rfl := hV.letters_of_degree_two F h2 bV
+  exact ⟨rfl,
+    ⟨(unitBasis F).map (F.mapIso i₀.symm).toLinearEquiv⟩,
+    ⟨bV.map (F.mapIso i₁.symm).toLinearEquiv⟩,
+    ⟨(unitBasis F).map (F.mapIso i₂.symm).toLinearEquiv⟩⟩
+
+/-- **Exterior-level fibre sizes `1, 3, 3, 1` in degree three under N0, N2 and volume duality
+(`E₂ ≅ W'`).** Three letters (`nW = 3`) and non-self-duality follow from `SW.degree = 3` under N0
+and N2, and the dual-fibre basis gives three states at level two as well (`rem:sm-axioms-account`). -/
+theorem NoetherAxioms.exterior_ranks_of_degree_three [Nontrivial R] {W W' E₀ E₁ E₂ E₃ : C}
+    [ExactPairing W W'] {SW : VolumeForm W} (hW : NoetherAxioms F SW) (h3 : SW.degree = 3)
+    {nW : ℕ} (bW : Basis (Fin nW) R (F.obj W))
+    (i₀ : E₀ ≅ 𝟙_ C) (i₁ : E₁ ≅ W) (i₂ : E₂ ≅ W') (i₃ : E₃ ≅ 𝟙_ C) :
+    nW = 3 ∧
+    (∀ e c, ¬ Snakes (Y := W) e c) ∧
+    Nonempty (Basis (Fin (Nat.choose 3 0)) R (F.obj E₀)) ∧
+    Nonempty (Basis (Fin (Nat.choose 3 1)) R (F.obj E₁)) ∧
+    Nonempty (Basis (Fin (Nat.choose 3 2)) R (F.obj E₂)) ∧
+    Nonempty (Basis (Fin (Nat.choose 3 3)) R (F.obj E₃)) := by
+  obtain ⟨rfl, hns⟩ := hW.letters_of_degree_three F h3 bW
+  exact ⟨rfl, hns,
+    ⟨(unitBasis F).map (F.mapIso i₀.symm).toLinearEquiv⟩,
+    ⟨bW.map (F.mapIso i₁.symm).toLinearEquiv⟩,
+    ⟨(dualBasis_of_exactPairing F bW).map (F.mapIso i₂.symm).toLinearEquiv⟩,
+    ⟨(unitBasis F).map (F.mapIso i₃.symm).toLinearEquiv⟩⟩
+
+end RankFromNoether
+
 section Strand
 
 variable {R : Type w} [CommRing R] {B : Type u₀} [Category.{v₀} B] [MonoidalCategory B] [BraidedCategory B]
@@ -372,31 +583,8 @@ theorem degree_and_size {n : ℕ} (b : Basis (Fin n) R (F.obj (G.obj Y))) :
           S.degree).B t) = (S.degree - 1 + t).choose (S.degree - 1))) ∧
     (S.degree = 2 → n = 2) ∧
     (S.degree = 3 → n = 3 ∧ ∀ e c, ¬ Snakes (Y := G.obj Y) e c) := by
-  haveI := S.nontrivial
-  obtain ⟨p⟩ : Nonempty (PrimeSpectrum R) := inferInstance
-  obtain ⟨m, b', h⟩ := S.noether p
-  obtain rfl := letters_eq b b'
-  have one : (∃ e c, Snakes (Y := G.obj Y) e c) → m ≤ 2 := fun ⟨e, c, hs⟩ => by
-    simpa using card_le_two_of_continuum _ (h.continuum_pairing e c hs)
-  have three : S.degree = 3 → m = 3 := fun h3 => by
-    have h3' : S.form.degree = 3 := h3
-    have he := h.exact; have hc := h.continuum
-    rw [h3'] at he hc
-    simpa using card_eq_three he hc
-  refine ⟨one, ⟨?_, fun q m' b'' h' => ?_⟩, fun h2 => ?_,
-    fun h3 => ⟨three h3, fun e c hs => ?_⟩⟩
-  · change m ≤ S.form.degree
-    simpa using card_le_degree h.exact h.continuum
-  · obtain rfl := letters_eq b b''
-    have := ranks_binomial h'.exact h'.continuum
-    rw [Fintype.card_fin] at this
-    exact ⟨this, fun hn t => sizes_binomial (m := S.form.index + 1) h'.exact h'.continuum
-      ((Fintype.card_fin _).trans hn) t⟩
-  · have h2' : S.form.degree = 2 := h2
-    have he := h.exact; have hc := h.continuum
-    rw [h2'] at he hc
-    simpa using card_eq_two he hc
-  · have := one ⟨e, c, hs⟩; have := three h3; omega
+  have := S.nontrivial
+  exact S.noether.degree_and_size F b
 
 end FundamentalStrand
 
