@@ -709,6 +709,22 @@
         "severity": "major",
         "evidence": "'the partial ladder Q_{N=2}(q_0) evaluates to within 5.6 ppm of Q_beta^CODATA with zero CODATA input' is unqualified on two counts that I verified against the block's own witness (computations/qbeta/qbeta-symbolic-chain-alpha-b.witness.json). (1) CONVENTION. That witness computes z = 1/(sqrt(q) + 1/sqrt(q)) = 0.4993203342, which is convention C - excised by the owner ruling of 2026-08-15 in favour of D (z = q^3/(q^2+1) = 0.6126880371). z is load-bearing here, not cosmetic: alpha = (z-1)h/2 feeds alpha_eff = alpha - b*hbar^2/2 and hence the cos(alpha_eff) factor of the displayed ladder. I reproduced the witness exactly under C at the muon pin (eps_N0 = 1681.9, eps_N1 = 78.156, eps_N2 = 5.60699 ppm, all matching to the digits recorded) and then re-ran the identical chain under D: eps_N1 = 679.36 and eps_N2 = 606.76 ppm. The headline 5.6 ppm is therefore 108x worse under the canonical convention, and the block carries no C-conditional label. (2) 'zero CODATA input' - q_0 itself is pinned on a CODATA mass ratio, so the honest claim is 'no fit to the CODATA Q_beta value'.",
         "notes": "PROPOSED (not applied - every part of this is math): (a) add the C-conditional scope the AGENTS.md c_k banner requires ('convention-C frame; not yet re-derived under D'), and record the D figure alongside; (b) reword 'zero CODATA input' to 'without fitting to Q_beta^CODATA'. NOTE what is NOT affected: c_2 = -1 itself is z-free (b and hbar_q do not involve z), so the ring identity survives convention D unchanged - only the ladder it sits in, and the 5.6 ppm, are C-framed. SEPARATE defect in the .ts, not fixed: computation.status is 'verified' but the witness records allPassed: false (assertion alpha_q0_matches_probe_n3_witness computed 5.82e-09 against tolerance 1e-30). The authorNotes also cite that passing assertion's tolerance as 1e-20; the witness records tolerance 0."
+      },
+      {
+        "field_hash": {
+          "md": "bd2e16e2f892",
+          "ts": "6d1cb26869b0",
+          "lean": "431acb46faf8",
+          "lean_statement": "3de5f7112205"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review: 'zero CODATA input' removed and 5.6 ppm explicitly scoped to the retired z = 1 base alongside the canonical z = q^3/(q^2+1) -43.2% diagnostic."
       }
     ],
     "trap-nonspeakable": [
