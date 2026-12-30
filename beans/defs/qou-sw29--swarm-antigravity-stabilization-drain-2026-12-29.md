@@ -7,7 +7,7 @@ type: task
 priority: high
 parent: qou-swrm
 created_at: 2026-12-29T23:01:54Z
-updated_at: 2026-12-30T22:30:22Z
+updated_at: 2026-12-30T22:45:22Z
 ---
 
 ## Role & Peer Coordination
@@ -111,3 +111,4 @@ updated_at: 2026-12-30T22:30:22Z
 - `2026-12-30T22:01:01Z`: active `merge-steward`; Train 13 DONE (27/33 landed, 138/138 total on `f26333ebed41`); Option P2 Phase 3 `#22030` opened & leading Train 14; subagents auto-resume at `22:11Z`.
 - `2026-12-30T22:15:42Z`: active `merge-steward`; Train 14 rolling (`#21930` HOW-TO-BUILD + `#21939` Slice K3 landed, `140+` total); `Site publish 52850753212` running; 4 active siblings resumed post-429; `#22030` Option P2 awaiting owner workflow-scope tap.
 - `2026-12-30T22:30:22Z`: active `merge-steward`; Train 14 rolling (`145+` PRs landed); `S5` Slice K5 `#22035` ready, building K6; `S1` Wave 18 `#22036` (142 total drains) ready, building Wave 19; `S2` Wave 29 citation fixes; `S7` Batch 15.
+- `2026-12-30T22:45:22Z`: active `merge-steward`; Train 14 rolling (`145+` PRs landed); `S2` Wave 29 citation fixes `#22037` ready, running Wave 30 + ratchet lock fix; `S7` Batch 15 `#22038` ready (208->178); `S5` Slice K6; `S1` Wave 19.
