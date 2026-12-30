@@ -187,7 +187,14 @@ def main() -> int:
                 "halves-mixed-drift=%s. Scope-(a), fit-free, nothing wired."
                 % (ks[0], kmax, {n: mp.nstr(v, 4) for n, v in drifts.items()},
                    best[1], stabilized)))
-    out = wb.save()
+    out = wb.save(
+        {
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "exact Q(sqrt(3)) D-ladder 2-adic parity and 3-adic normalization Gevrey analysis; never reads q0"
+            ),
+        }
+    )
     print(f"\nWitness: {out}")
     return 0 if ok else 1
 
