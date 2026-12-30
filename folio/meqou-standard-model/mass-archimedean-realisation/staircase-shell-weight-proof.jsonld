@@ -17,6 +17,7 @@
     "papers/meqou-standard-model/blocks/prop-staircase-shell-weight",
     "papers/meqou-standard-model/blocks/prop-markov-weight-vanishing-order"
   ],
+  "leanRef": "qou:QOU.MassTheory.StaircaseShellWeight.staircase_shell_every_item",
   "text": "staircase-shell-weight-proof.md",
   "provenance": "authored"
 }

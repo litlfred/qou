@@ -30,7 +30,7 @@
     "two-row",
     "quantum-group"
   ],
-  "leanRef": "qou:QOU.Nuclear.TwoRowSpinDuality.jm_spectral",
+  "leanRef": "qou:QOU.Nuclear.TwoRowSpinDuality.two_row_spin_every_item",
   "text": "two-row-content-spin-casimir.md",
   "provenance": "authored"
 }

@@ -1,7 +1,6 @@
 Algebraic rearrangement of the 3-term recursion
 $4(n+1)\, a_{n+1} + 6n\, a_n + (2n-1)\, a_{n-1} = 0$ from
-[Per-block character closed forms for $\chi_\lambda(\Delta_{T_\beta})(q)$ over $H_3(q)$](../../meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms.md)
-§Extension #5, dividing through by $4(n+1)$ (positive for $n \geq 0$).
+[Per-block character closed forms: extensions](../../meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms-extensions.md), Extension 5, dividing through by $4(n+1)$ (positive for $n \geq 0$).
 
 **Structural relationship to the constant-kernel recursion**
 
@@ -46,14 +45,16 @@ shapes differ). However:
    and if $F(q)$'s $q$-difference equation has constant Laurent
    coefficients in $\xi$, then the resulting constant-kernel recursion
    would inherit its kernel from $F$ — **not** from the $z$-recursion.
-2. The $z$-recursion's role in this picture is **upstream auxiliary
-   data**: the Markov parameter $z(q)$ enters $\Delta\mathrm{tr}_M(q)$
-   through the canonical Wenzl weights $y_\lambda(q)$
-   (see [Per-block character closed forms for $\chi_\lambda(\Delta_{T_\beta})(q)$ over $H_3(q)$](../../meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms.md)
-   §Extension #4), and the $z$-Taylor expansion is what one would
-   eventually convolve against the per-block characters to recover
-   the f-map. The $z$-recursion is a structural input to the f-map
-   derivation, not a substitute for the ladder $c_k$ recursion.
+2. The $z$-recursion's role in this picture is **auxiliary**. The
+   function of this recursion satisfies $(1+q)^2\,z(q)^2 = q$. It is not
+   the canonical Markov parameter $q^3/(q^2+1)$, and that parameter is the
+   one that enters $\Delta\mathrm{tr}_M(q)$ through the canonical Wenzl
+   weights $y_\lambda(q)$ (see
+   [Per-block character closed forms: extensions](../../meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms-extensions.md),
+   Extension 4). To recover the f-map one would eventually convolve the
+   Taylor expansions of those weights against the per-block characters.
+   The numbers $a_n$ are not the coefficients of those weights, and the
+   $z$-recursion is not a substitute for the ladder $c_k$ recursion.
 
 **Pending claims**
 

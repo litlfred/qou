@@ -17,6 +17,7 @@
     "papers/meqou-geometry-and-mass/blocks/prop-q-fourier-model-spectral-sobolev",
     "papers/meqou-geometry-and-mass/blocks/def-q-fourier-model"
   ],
+  "leanRef": "qou:MathlibExt.DiagonalOperator.QFourier.q_fourier_model_every_item",
   "text": "q-fourier-model-spectral-sobolev-proof.md",
   "provenance": "authored"
 }

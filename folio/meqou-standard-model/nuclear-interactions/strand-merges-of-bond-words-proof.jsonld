@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-strand-merges-of-bond-words"
   ],
-  "leanRef": "qou:QOU.Nuclear.StrandRoutingVertexBound.merges_word_le",
+  "leanRef": "qou:QOU.Nuclear.StrandRoutingVertexBound.strand_merges_every_item",
   "text": "strand-merges-of-bond-words-proof.md",
   "provenance": "authored"
 }

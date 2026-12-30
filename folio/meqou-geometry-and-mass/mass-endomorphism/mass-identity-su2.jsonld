@@ -24,6 +24,7 @@
     "frobenius",
     "trace"
   ],
+  "leanRef": "qou:QOU.SU2.mass_every_item",
   "text": "mass-identity-su2.md",
   "provenance": "authored"
 }

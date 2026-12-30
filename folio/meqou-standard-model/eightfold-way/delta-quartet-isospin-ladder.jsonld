@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-schur-weyl-eightfold"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.SymmetricChannelDimension.quadruplet_dim",
+  "leanRef": "qou:QOU.EightfoldWay.SymmetricChannelDimension.delta_quartet_every_item",
   "text": "delta-quartet-isospin-ladder.md",
   "provenance": "authored"
 }

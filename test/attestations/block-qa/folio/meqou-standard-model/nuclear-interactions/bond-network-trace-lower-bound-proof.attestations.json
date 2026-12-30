@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/bond-network-trace-lower-bound-proof",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/bond-network-trace-lower-bound-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4ac78b7462d2",
+          "ts": "14ed3cfd2eb9",
+          "lean": "225e0dae68eb",
+          "lean_statement": "14676a988ef0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "d46d9fe90b3756644660c6deccc78f2ca108150a",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

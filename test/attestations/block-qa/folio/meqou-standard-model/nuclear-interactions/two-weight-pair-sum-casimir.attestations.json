@@ -23,6 +23,38 @@
         },
         "reviewed_tree": "be9fb70957c10bbe41ea2f16b6e3caf69323ba0f",
         "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free, an identity over the integers with s = 2S and t = 2T (the operator form of the statement is proved here and not in Lean): `NucleonSU4TwoCoupling.pairSum32` (the sum rules for A, B and X are hypotheses there and are derived in the proof here), `pair_irreps` (the projections), `su4_limit` (equal strengths)."
+      },
+      {
+        "field_hash": {
+          "md": "c9c8ca26ea40",
+          "ts": "31094db61695",
+          "lean": "71319a0d5fb7",
+          "lean_statement": "110466ea9f5b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "d88fd29b95634ca8d08dbeae101954537648a00b",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "c9c8ca26ea40",
+          "ts": "5075049a0df3",
+          "lean": "71319a0d5fb7",
+          "lean_statement": "110466ea9f5b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1aff17824d89f385a1ed7a581504a2027d1ea9f1",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

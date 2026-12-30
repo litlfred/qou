@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/level-filling-symmetry-energy-proof",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/level-filling-symmetry-energy-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9f7e95029e6a",
+          "ts": "9e56c3aae773",
+          "lean": "6c2ac50e022d",
+          "lean_statement": "4f21fbcba95d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1aff17824d89f385a1ed7a581504a2027d1ea9f1",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

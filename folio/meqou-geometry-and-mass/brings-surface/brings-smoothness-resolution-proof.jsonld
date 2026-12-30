@@ -17,6 +17,7 @@
     "papers/meqou-geometry-and-mass/blocks/prop-brings-smoothness-resolution",
     "papers/meqou-geometry-and-mass/blocks/prop-color-elliptic"
   ],
+  "leanRef": "qou:QOU.BraidKnotOctonion.BringSmoothRing.bring_smooth_every_item",
   "text": "brings-smoothness-resolution-proof.md",
   "provenance": "authored"
 }

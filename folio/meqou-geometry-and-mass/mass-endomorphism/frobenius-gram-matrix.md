@@ -35,7 +35,6 @@ $$
 
 What this gives for the rank, the spectra and the signatures of the bilinear and the star pairings is in [the Gram spectra remark](#rem:frobenius-gram-matrix-spectra).
 
-The Markov-trace computation of the NF basis elements, the
-operator-identification via the Frobenius dual, and the annihilation
-identity $e^- \cdot e^+ = 1$ are collected in
+The Markov traces of the NF basis elements, the coefficients of some
+braid words in this basis, and the inverse of $e^-$ are collected in
 [the Frobenius Gram-matrix context](#rem:frobenius-gram-matrix-context).

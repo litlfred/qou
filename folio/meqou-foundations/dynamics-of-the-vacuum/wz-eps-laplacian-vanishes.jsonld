@@ -29,7 +29,7 @@
     "laplacian",
     "ring-first"
   ],
-  "leanRef": "qou:QOU.QuantumGroup.QuantumPlaneWZ.epsLaplacian_eq_zero",
+  "leanRef": "qou:QOU.QuantumGroup.QuantumPlaneWZ.wz_eps_every_item",
   "text": "wz-eps-laplacian-vanishes.md",
   "provenance": "authored"
 }

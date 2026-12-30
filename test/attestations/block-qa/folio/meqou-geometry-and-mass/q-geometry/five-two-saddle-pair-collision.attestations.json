@@ -42,6 +42,22 @@
         "reviewed_at": "2026-12-14T21:12:32.266Z",
         "reviewed_sha": "141202c7d38dac6f8bc8c60ff6376c31dbb8f5f7",
         "notes": "Re-review after PR #14401 (jargon and one-voice fixes, group A, #14394; owner card 2026-12-14). Changes: two 'we have' phrases made impersonal in the proof (five-two-saddle-pair-collision.md:24,30), and the closing sentence naming the Lean declarations (collision_eq_arccos = uniqueness and location, exists_collision and pairDisc_arccos_collCos = existence) moved to a .ts authorNote. No mathematical scope was lost: the statement (exactly one zero, at arccos c*) is fully proved, and the narrative proof still gives both halves (Existence and Location paragraphs, md:24-34). Lean: collision_eq_arccos (lean/QOU/Transcendental/Nuclear/FiveTwoCollisionExact.lean:45) follows the Location paragraph step by step (pairDisc * t^2 (t-1)^2 = quartic, W >= 0 gives t >= 1/2, quartic injective there so t = t*, cubic linear in c gives cos phi = c*, arccos); existence is exists_collision (FiveTwoEnvelopeInstance.lean:78) and pairDisc_arccos_collCos (FiveTwoCollisionExact/PairDiscArccosCollCos.lean:19). The lean.ref names the uniqueness half only, as before this PR."
+      },
+      {
+        "field_hash": {
+          "md": "a20bdd25a5c6",
+          "ts": "bea0f3a92849",
+          "lean": "54544afd4082",
+          "lean_statement": "1029b8f76c1a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2dc83b4626e68d1ca05feefafb8cf4877112caa7",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

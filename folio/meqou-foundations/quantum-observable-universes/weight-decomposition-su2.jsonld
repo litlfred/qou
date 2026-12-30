@@ -24,6 +24,7 @@
     "constructive",
     "peter-weyl"
   ],
+  "leanRef": "qou:QOU.BraidKnot.SL2Coordinate.weight_projector_every_item",
   "text": "weight-decomposition-su2.md",
   "provenance": "authored"
 }

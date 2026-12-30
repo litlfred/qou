@@ -19,6 +19,7 @@
     "papers/meqou-standard-model/blocks/def-parabolic-hecke-subalgebra",
     "papers/meqou-foundations/blocks/prop-hecke-standard-basis"
   ],
+  "leanRef": "qou:QOU.BraidKnotOctonion.AssemblyProjector.assembly_projector_every_item",
   "text": "assembly-projector-exists-proof.md",
   "provenance": "authored"
 }

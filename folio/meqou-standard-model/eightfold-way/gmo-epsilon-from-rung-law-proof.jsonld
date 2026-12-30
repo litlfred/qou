@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-gmo-epsilon-from-rung-law"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.GmoEpsilonFromRungLaw.rung_second_diff",
+  "leanRef": "qou:QOU.EightfoldWay.GmoEpsilonFromRungLaw.gmo_epsilon_every_item",
   "text": "gmo-epsilon-from-rung-law-proof.md",
   "provenance": "authored"
 }

@@ -9,10 +9,11 @@ export default proposition({
   title: "One generation cancels the mod-16 anomaly only with the neutral singlet",
   uses: ["conj:sm-hypercharge-invariant", "prop:hypercharge-glue-witt-class"],
   lean: {
-    ref: "qou:QOU.StandardModel.HyperchargeZ16.nu_with_singlet",
+    ref: "qou:QOU.StandardModel.HyperchargeZ16.weyl_count_every_item",
   },
   tags: ["appendix", "standard-model", "witt-group", "anomaly"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.StandardModel.HyperchargeZ16.weyl_count_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21237." },
     {
       kind: "status",
       date: "2026-12-04",

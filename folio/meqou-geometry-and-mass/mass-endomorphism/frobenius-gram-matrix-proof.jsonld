@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-frobenius-gram-matrix"
   ],
+  "leanRef": "qou:QOU.BraidKnot.ThreeStrandGram.gram_every_item",
   "text": "frobenius-gram-matrix-proof.md",
   "provenance": "authored"
 }

@@ -60,6 +60,22 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "Statement (σ R-linear, σ²=id; even+odd=2x, σ even=even, σ odd=−odd) matches evenPart_add_oddPart, evenPart_fixed, oddPart_anti over a CommRing module with hσ : ∀ y, σ (σ y) = y; narrative proof gives the same three one-line computations, without division.",
         "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      },
+      {
+        "field_hash": {
+          "md": "4c02bc5a212a",
+          "ts": "511cb530c863",
+          "lean": "a4f08c534037",
+          "lean_statement": "bbe13cdbffd9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2aba4c34c7dfc0d178e37185c46afb1dffdae889",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

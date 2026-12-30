@@ -26,7 +26,7 @@
     "uniqueness",
     "normalisation"
   ],
-  "leanRef": "qou:QOU.CanonicalAction.proportional_iff",
+  "leanRef": "qou:QOU.CanonicalAction.action_scale_every_item",
   "text": "qou-canonical-action-scale.md",
   "provenance": "authored"
 }

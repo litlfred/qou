@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/quantum-pressure-boundary-pairing",
-    "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/quantum-pressure-boundary-pairing"
+    "id": "folio/quantum-observable-universe/mechanics-of-the-aether/quantum-pressure-boundary-pairing",
+    "path": "folio/quantum-observable-universe/mechanics-of-the-aether/quantum-pressure-boundary-pairing"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
@@ -38,6 +38,38 @@
         "reviewed_at": "2026-12-14T21:12:56.987Z",
         "reviewed_sha": "afa7b7c2b03b5c4b5fba4d0bfd96712a5cd1b34e",
         "notes": "Re-review after PR #14398 (jargon and one-voice fixes, issue #14394). .md:58, the post-proof 'Abelian or non-abelian' commentary: the Lean file and declaration names were moved to the .ts note and cite{yekutieli2015} was added (present in references.bib). The commentary is outside statement (a)-(h); the statement, the proof (.md:50) and BoundaryPairing.lean:254 energy_eq_terminal_flux are unchanged, so the agreement holds. Side note: the claim that the class function is not determined by face holonomies now has no in-prose justification."
+      },
+      {
+        "field_hash": {
+          "md": "bcd21fc4b4b6",
+          "ts": "11e9aa0f46ed",
+          "lean": "2c3ee5b1c967",
+          "lean_statement": "19f9cb90072e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "010ad14da477a5da45d0c960b5bd37d77c7fd027",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "a149aca6902c",
+          "ts": "386dd5f4500c",
+          "lean": "d222d57ecd02",
+          "lean_statement": "e42331f7c7dc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "372ce15a3e6307b4b6bc5d455f1f72cc68fc4f57",
+        "evidence": "Independent review by a reviewer agent that did not write the change, 2026-12-29: Only the edge transports T_xy and d_T of item (f) were renamed W_xy and d_W; item (f) matches covCobound and trace_wilson."
       },
       {
         "field_hash": {

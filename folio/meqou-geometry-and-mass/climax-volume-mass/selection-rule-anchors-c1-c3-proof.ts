@@ -5,7 +5,7 @@ export default proof({
   title: "Proof of the selection-rule anchors at c = 1 and c = 3",
   uses: ["prop:selection-rule-anchors-c1-c3"],
   lean: {
-    ref: "qou:QOU.Mass.selection_rule_c3_anchor_derived",
+    ref: "qou:QOU.Mass.SelectionRule.selection_rule_every_item",
     validation: "not_checked",
   },
 });

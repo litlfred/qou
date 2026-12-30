@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-annexes/appendix-standard-model/balanced-writhe-neutral-state-low-strands",
-    "path": "folio/meqou-annexes/appendix-standard-model/balanced-writhe-neutral-state-low-strands"
+    "id": "folio/quantum-observable-universe/appendix-standard-model/balanced-writhe-neutral-state-low-strands",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/balanced-writhe-neutral-state-low-strands"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
@@ -56,6 +56,22 @@
         },
         "reviewed_tree": "49effed3605a29059780389478f3b0467f2a3289",
         "evidence": "Statement and Lean package unchanged; the added sentence on three strands is prop:gauge-hecke-braid-three-faithful at generic q. The proof page credits Magnus-Peluso as prior work and says that the proof here does not use their theorem, as the second reader asked."
+      },
+      {
+        "field_hash": {
+          "md": "ba0f52ac6793",
+          "ts": "27ed1eae4361",
+          "lean": "e04d0a5795d0",
+          "lean_statement": "5fbd388db628"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "73f9e8eab41b210209bbbbcaf91180591910cb9a",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       },
       {
         "field_hash": {

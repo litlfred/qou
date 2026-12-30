@@ -14,4 +14,5 @@ export default proof({
     "shi2002",
     "aharonov2003",
   ],
+  lean: { ref: "qou:QOU.Information.GameOfLife.q_game_of_life_every_item" },
 });

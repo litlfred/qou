@@ -50,6 +50,8 @@ export default chapter({
         "braid-closure",
         "markov-moves-trace-identities",
         "markov-moves-trace-identities-proof",
+        "curl-is-twist",
+        "curl-is-twist-proof",
         "markov-curl-twist",
         "universal-temperley-lieb-vacuum-ring",
         "self-dual-loop-sign",

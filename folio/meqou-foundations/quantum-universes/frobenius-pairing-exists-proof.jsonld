@@ -18,6 +18,7 @@
     "papers/meqou-foundations/blocks/def-quantum-universe",
     "papers/meqou-foundations/blocks/def-snake-identity"
   ],
+  "leanRef": "qou:QOU.FrobeniusPairing.frobenius_pairing_every_item",
   "text": "frobenius-pairing-exists-proof.md",
   "provenance": "authored"
 }

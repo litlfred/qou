@@ -18,6 +18,7 @@
     "papers/meqou-geometry-and-mass/blocks/prop-bring-h1-mod-two",
     "papers/meqou-geometry-and-mass/blocks/prop-bring-h1-cup-form"
   ],
+  "leanRef": "qou:QOU.BringsSurface.BringH1ThetaModel.theta_model_every_item",
   "text": "bring-h1-theta-model-proof.md",
   "provenance": "authored"
 }

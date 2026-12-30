@@ -27,7 +27,7 @@
     "mass-formula",
     "exclusion"
   ],
-  "leanRef": "qou:QOU.Eightfold.GellMannOkuboSecondOrder.gmo_second_order",
+  "leanRef": "qou:QOU.Eightfold.GellMannOkuboSecondOrder.gmo_second_order_every_item",
   "text": "octet-mass-formula-second-order.md",
   "provenance": "authored"
 }

@@ -17,6 +17,7 @@
     "papers/meqou-foundations/blocks/cor-vacuum-ring",
     "papers/meqou-foundations/blocks/prop-vacuum-monoid"
   ],
+  "leanRef": "qou:QOU.BraidKnotOctonion.VacuumRingModule.vacuum_ring_every_item",
   "text": "vacuum-ring-proof.md",
   "provenance": "authored"
 }

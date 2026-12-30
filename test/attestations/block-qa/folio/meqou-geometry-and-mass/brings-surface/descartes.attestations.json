@@ -408,6 +408,38 @@
       },
       {
         "field_hash": {
+          "md": "14cabc4f41c5",
+          "ts": "dbf550c2557c",
+          "lean": "705c7b197be0",
+          "lean_statement": "01ba6eb19183"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1b3809c8068c9e8ab06a799592ccf1146017648e",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "14cabc4f41c5",
+          "ts": "dbf550c2557c",
+          "lean": "705c7b197be0",
+          "lean_statement": "01ba6eb19183"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "380636469b135cbfef6400a6f2e63492e157fe36",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
           "md": "ae6e8b29a582",
           "ts": "c7e6813c804f",
           "lean": "705c7b197be0",
@@ -421,6 +453,38 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (01ba6eb19183) is unchanged since prior pass (claude-opus-5-6, md=e17dd6bc11db), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "14cabc4f41c5",
+          "ts": "dbf550c2557c",
+          "lean": "705c7b197be0",
+          "lean_statement": "01ba6eb19183"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "ab071b2ec622b82ff6ad0a61ec1b55442cbbd113",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "22ac2ba5b267",
+          "ts": "5e0a39371003",
+          "lean": "705c7b197be0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-30T13:30:00Z",
+        "reviewed_tree": "d644974c866913a8672ff467a378b5b647c77adb",
+        "evidence": "Independent review 2026-12-30: descartes_every_item states items 1-3 (unique equivariant isomorphism and existence with chi = -6; every base map lifts, lifts gauge-related, every object terminal mod gauge; no terminal object before the gauge quotient). Lean objects carry less structure, so the page's category is a full subcategory and the items transfer."
       }
     ],
     "proof-rater-strategy-clarity": [

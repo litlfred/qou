@@ -21,6 +21,7 @@
     "category-theory",
     "involutive"
   ],
+  "leanRef": "qou:QOU.BraidKnot.AntipodeTwistDagger.dagger_every_item",
   "text": "involutive-structure-example.md",
   "provenance": "authored"
 }

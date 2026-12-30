@@ -8,4 +8,6 @@ Embedding $T_{m,n}$ in $\Sigma_4$ is governed by genus: the knot embeds exactly 
 
 *From the list to embedding.* Each of the six pairs has genus $1, 2, 3, 4, 3, 4$ respectively, all at most $4$, so each of them embeds.
 
-The two directions together give the equivalence. Adding the unknot $\unknot$, which is not of the form $1 < m < n$, completes the list of localized torus knots. $\square$
+The two directions together give the equivalence. Since $T_{m,n} = T_{n,m}$, and since $T_{m,1}$ and $T_{1,n}$ are the unknot, adding $T_{1,0}$ completes the list of localized torus knots.
+
+*The knots are different.* A torus knot $T_{m,n}$ with $m, n \geq 2$ determines the pair $\{m, n\}$, because its [Jones polynomial](#meqou-standard-model:rem:torus-knot-prime-powers) does. The unknot has genus $0$ and the six others have positive genus. The same argument counts the torus knots of genus at most $N$ for every $N$: there is one more than the number of coprime pairs $2 \leq m < n$ with $(m-1)(n-1) \leq 2N$. $\square$

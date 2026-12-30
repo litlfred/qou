@@ -77,6 +77,37 @@
         "reviewed_at": "2026-11-21T08:18:25.014Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-18 review: removed a sentence pointing to the screening-rule remark (lambda = 10, measured target), which was outside the statement. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: screen_mul no longer assumes 0 <= lam, matching item 1. lean-direct -DautoImplicit=false exit 0."
+      },
+      {
+        "field_hash": {
+          "md": "80876533e627",
+          "ts": "0ac20e8592a6",
+          "lean": "a475ca692bbf",
+          "lean_statement": "94e9f1f70739"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "d46d9fe90b3756644660c6deccc78f2ca108150a",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "b4f0b562bdc0",
+          "ts": "0ac20e8592a6",
+          "lean": "4a14f8039d37"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a424efc1b817392b9fdaf817eccd334a6a001475",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

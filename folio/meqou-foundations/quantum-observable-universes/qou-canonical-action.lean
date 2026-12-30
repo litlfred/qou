@@ -164,4 +164,39 @@ theorem not_unique_up_to_scalar :
     simp [vacuum, this]
 
 -- Ref: [leitner2026] meqou-foundations/quantum-observable-universes/qou-canonical-action.ts
+
+/-- **Every item of the page on the scale of the Frobenius form.** The action is the state-independent
+part `V = q tr(R_∫) + tr(𝒟²)` plus the coupling. If the coupling is not a zero divisor for one state,
+the action for `λ ∫` and the curvature `R'` is `μ` times the action for `∫` and `R_∫` exactly when
+`μ = λ` and `V(R') = λ V(R_∫)`; so with `R' = R_∫` and `(λ − 1) V ≠ 0` it is not a multiple. Over `ℤ`,
+with `𝒟 = S = ∫ = id`, `R_∫ = 0` and `λ = 2`, for every `q`, the two actions are `1 + 2 ψ²` and
+`1 + ψ²`, and the first is not a multiple of the second. -/
+theorem action_scale_every_item :
+    (∀ {R A : Type*} [CommRing R] [Ring A] [Algebra R A] [Module.Finite R A] [Module.Free R A]
+      (q a b : R) (X Y Rint S : Module.End R A) (f : A →ₗ[R] R),
+      (∀ ψ, total q a b X Y Rint S f ψ =
+        q * LinearMap.trace R A Rint + LinearMap.trace R A (twoTerm a b X Y ^ 2)
+          + f (S ψ * twoTerm a b X Y ψ)) ∧
+      ∀ lam : R, (∃ ψ, f (S ψ * twoTerm a b X Y ψ) ∈ nonZeroDivisors R) →
+        (∀ (Rint' : Module.End R A) (mu : R),
+          (∀ ψ, total q a b X Y Rint' S (lam • f) ψ = mu * total q a b X Y Rint S f ψ) ↔
+            mu = lam ∧ vacuum q a b X Y Rint' = lam * vacuum q a b X Y Rint) ∧
+        ((lam - 1) * vacuum q a b X Y Rint ≠ 0 →
+          ¬ ∃ mu : R, ∀ ψ,
+            total q a b X Y Rint S (lam • f) ψ = mu * total q a b X Y Rint S f ψ)) ∧
+    (∀ q ψ : ℤ,
+      total q 1 0 LinearMap.id 0 0 LinearMap.id ((2 : ℤ) • LinearMap.id) ψ = 1 + 2 * ψ ^ 2 ∧
+      total q 1 0 LinearMap.id 0 0 LinearMap.id LinearMap.id ψ = 1 + ψ ^ 2) ∧
+    ¬ ∃ mu : ℤ, ∀ ψ : ℤ, 1 + 2 * ψ ^ 2 = mu * (1 + ψ ^ 2) := by
+  refine ⟨fun q a b X Y Rint S f => ⟨fun ψ => total_eq q a b X Y Rint S f ψ, fun lam h =>
+    ⟨fun Rint' mu => proportional_iff q a b X Y Rint Rint' S f lam h mu,
+      fun hv => not_proportional q a b X Y Rint S f lam h hv⟩⟩, fun q ψ => ?_, ?_⟩
+  · have h1 : (twoTerm (1 : ℤ) 0 (LinearMap.id : Module.End ℤ ℤ) 0) = 1 := by
+      ext; simp [twoTerm]
+    constructor <;> rw [total_eq, vacuum, h1] <;> simp <;> ring
+  · rintro ⟨mu, h⟩
+    have h0 := h 0
+    have h1 := h 1
+    omega
+
 end QOU.CanonicalAction

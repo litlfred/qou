@@ -2,13 +2,14 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   label: "lem:jet-prolongation-categorical-jet",
-  lean: { ref: "qou:JetModuleSplitting.jetRetract_comp_jetSection" },
+  lean: { ref: "qou:JetModuleSplitting.jet_every_item" },
   title: "The base object is a direct summand of the jet object $J^1(S)$",
   tags: ["kahler-differential", "jet-bundle", "direct-summand"],
   uses: ["def:categorical-jet"],
   examples: ["rem:jet-comul-does-not-restrict"],
   proofs: ["prf:jet-prolongation-categorical-jet"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: JetModuleSplitting.jet_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21255." },
     {
       kind: "refined-framing",
       date: "2026-11-22",

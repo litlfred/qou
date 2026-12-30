@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "144e3e2de12a9ca796089adfafa639c294637b1a",
         "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `AlphaSeniorityPreformation.fockInner_symPairVec_self`, `pairCreate_symPairVec`, `coherent_pair_overlap_sq_commRing` (a), `omega_mul_orbitalCreate_eq_pairCreate` (b); normalised forms `coherent_pair_overlap_sq_field`, `single_orbital_overlap_sq_field`."
+      },
+      {
+        "field_hash": {
+          "md": "d1f1c15038e3",
+          "ts": "a5f66aaac37f",
+          "lean": "0a579a4adac4",
+          "lean_statement": "caf24bf6ebd7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "dac44c0aa917f267c4c4d16ce0aaf25071104927",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

@@ -4,6 +4,7 @@ export default remark({
   interprets: "lem:genus-from-hecke-completeness",
   label: "rem:torus-evaluation-block-rank",
   title: "The torus-knot evaluation matrix is block-diagonal, so its rank is bounded below five",
+  lean: { ref: "qou:QOU.BraidKnot.TorusEvaluation.torus_evaluation_every_item" },
   tags: ["torus-knot", "hecke-algebra", "rank", "genus", "structural-obstruction"],
   uses: ["lem:genus-from-hecke-completeness"],
   computation: {
@@ -12,6 +13,7 @@ export default remark({
     status: "verified",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "Bean qou-elxb. Lean: BraidKnotOctonion/TorusEvaluationRanks.lean, over every field with q^4 and q^6 different from 1. The page said that the self-consistent criterion has no fixed point. That is false: it is met at genus two, and at no other genus g >= 1. The ranks at every genus are now proved; they rested on a symbolic computation for g = 1 to 7." },
     {
       kind: "note",
       date: "2026-09-15",

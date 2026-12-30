@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-dq-squared"
   ],
+  "leanRef": "qou:QOU.dq_squared_every_item",
   "text": "dq-squared-proof.md",
   "provenance": "authored"
 }

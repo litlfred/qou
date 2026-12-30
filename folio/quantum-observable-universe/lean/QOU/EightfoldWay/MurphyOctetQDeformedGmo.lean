@@ -813,4 +813,79 @@ theorem sigma2_block6 (q : R) :
 
 end Bridge
 
+/-- **Every item of the page on the `q`-deformed octet relation.** First the construction: the two
+crossings on the six words of content `uds` are the restriction of the three-strand braiding, and the
+octet projectors come from the Hecke sums. (1) The projectors are idempotent up to a factor and commute
+with the crossings. (2) The three differences of masses for the forward orientation, and (3) for the
+reversed one. (4) At `q = 1` the forward octet combination is `12 (w_u − w_d)`. (5) The signs over an
+ordered ring with `1 < q` and `0 < δ`. -/
+theorem q_deformed_gmo_every_item :
+    (∀ {R : Type*} [CommRing R] (q a δ : R),
+      -- the construction
+      ((fun i j : Fin 6 => sigma1ThreeCleared q (udsEmb i) (udsEmb j)) = blk6S1 q) ∧
+      ((fun i j : Fin 6 => sigma2ThreeCleared q (udsEmb i) (udsEmb j)) = blk6S2 q) ∧
+      (smulTab (q ^ 2 + 1) (octetProj6 q) = octetProj6Full q) ∧
+      (smulTab (q ^ 2 + 1) (octetProj3N q) = octetProj3Full q 0 (q ^ 2 - 1)) ∧
+      (smulTab (q ^ 2 + 1) (octetProj3Xi q) = octetProj3Full q (q ^ 2 - 1) 0) ∧
+      (mul6 (blk6S1 q) (blk6S1inv q) = smulTab (q ^ 2) id6) ∧
+      (mul6 (blk6S2 q) (blk6S2inv q) = smulTab (q ^ 2) id6) ∧
+      -- item 1
+      (mul6 (octetProj6 q) (octetProj6 q) = smulTab (q ^ 4 + q ^ 2 + 1) (octetProj6 q)) ∧
+      (mul6 (octetProj6 q) (blk6S1 q) = mul6 (blk6S1 q) (octetProj6 q)) ∧
+      (mul6 (octetProj6 q) (blk6S2 q) = mul6 (blk6S2 q) (octetProj6 q)) ∧
+      (mul6 (isoSinglet6 q) (isoSinglet6 q) = smulTab (q ^ 2 + 1) (isoSinglet6 q)) ∧
+      (mul6 (FE6 q) (blk6S1 q) = mul6 (blk6S1 q) (FE6 q)) ∧
+      (mul6 (FE6 q) (blk6S2 q) = mul6 (blk6S2 q) (FE6 q)) ∧
+      -- item 2
+      (∀ A B : R, massSigmaPlus q A B = massN q A B) ∧
+      (massXi q a (a + δ) - massN q a a =
+        q ^ 4 * (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) * δ * (q ^ 2 + 3)) ∧
+      (2 * (massN q a a + massXi q a (a + δ)) - 3 * massLambda q a a (a + δ) -
+        massSigmaPlus q a (a + δ) =
+        q ^ 4 * (q ^ 2 + 1) * δ * (q ^ 2 - 1) ^ 2 * (2 * q ^ 2 + 3)) ∧
+      (massSigma0 q a a (a + δ) - massLambda q a a (a + δ) =
+        -(3 * q ^ 4 * (q ^ 2 + 1) * δ * (q ^ 4 - 1))) ∧
+      -- item 3
+      (massXiRev q a (a + δ) - massNRev q a a =
+        q ^ 2 * (q ^ 2 + 1) * δ * (2 * q ^ 8 + q ^ 6 + 3 * q ^ 4 + 4 * q ^ 2 + 2)) ∧
+      (2 * (massNRev q a a + massXiRev q a (a + δ)) - 3 * massLambdaRev q a a (a + δ) -
+        massNRev q a (a + δ) =
+        -(q ^ 2 * (q ^ 2 + 1) * δ * (q ^ 2 - 1) ^ 2 * (q ^ 4 + q ^ 2 + 3))) ∧
+      (massSigma0Rev q a a (a + δ) - massLambdaRev q a a (a + δ) =
+        q ^ 2 * (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) * δ * (q ^ 4 - 1)) ∧
+      -- item 4
+      (∀ wu wd ws : R, murphyCommonDenom (1 : R) = 12 ∧
+        2 * (massN 1 wu wd + massXi 1 wu ws) - 3 * massLambda 1 wu wd ws -
+        massSigmaPlus 1 wu ws = 12 * (wu - wd))) ∧
+    -- item 5
+    ∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (χ : Bool) (q a δ : R),
+      1 < q → 0 < δ →
+      (massNχ χ q a a < massXiχ χ q a (a + δ) ∧
+        (0 < gmoχ χ q a δ ↔ χ = true) ∧
+        (massSigma0χ χ q a a (a + δ) < massLambdaχ χ q a a (a + δ) ↔ χ = true)) ∧
+      (0 < gmoχ χ q a δ ↔ massSigma0χ χ q a a (a + δ) < massLambdaχ χ q a a (a + δ)) :=
+  ⟨fun q a δ => ⟨(sigma1_block6 q),
+      (sigma2_block6 q),
+      (octetProj6_mul_q2_add_one_eq_full q),
+      (octetProj3N_mul_q2_add_one q),
+      (octetProj3Xi_mul_q2_add_one q),
+      (blk6S1_mul_inv q),
+      (blk6S2_mul_inv q),
+      (octetProj6_idem q),
+      (octetProj6_comm_s1 q),
+      (octetProj6_comm_s2 q),
+      (isoSinglet6_idem q),
+      (FE_comm_s1 q),
+      (FE_comm_s2 q),
+      (fun A B => massSigmaPlus_eq_massN q A B),
+      (xi_minus_n q a δ),
+      (gmo_isospin_symmetric q a δ),
+      (sigma0_minus_lambda q a δ),
+      (xi_minus_n_rev q a δ),
+      (gmo_isospin_symmetric_rev q a δ),
+      (sigma0_minus_lambda_rev q a δ),
+      (fun wu wd ws => gmo_at_one wu wd ws)⟩,
+    fun χ q a δ hq hδ => ⟨signs_of_orientation χ q a δ hq hδ,
+      gmo_sign_iff_lambda_above_sigma0 χ q a δ hq hδ⟩⟩
+
 end QOU.EightfoldWay.MurphyOctetQDeformedGmo

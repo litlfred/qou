@@ -231,6 +231,22 @@
         "reviewed_tree": "ea477cc78dd0c47d3586587af8a00c067227d73c",
         "evidence": "categorical-fourier-transform-exists.md vs fourier_exists",
         "notes": "Item 1 is the first conjunct, for every generator and endomorphism with an R-linear trace; item 2 is the bijection and product conjuncts. Lean needs only i*i=-1 and the grouplike relation. Proof: rescaling by -i, as in the text."
+      },
+      {
+        "field_hash": {
+          "md": "2f03b365cf20",
+          "ts": "c8360e30b1e8",
+          "lean": "7df6009d5229",
+          "lean_statement": "022b90c20e1a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "100f8a1a8139759970c130f8759f068a8a67004b",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-mixed-cable-recoupling-defect"
   ],
-  "leanRef": "qou:QOU.StandardModel.N18Recoupling.mixed_cable_defect",
+  "leanRef": "qou:QOU.StandardModel.N18Recoupling.mixed_cable_every_item",
   "leanVerified": true,
   "text": "mixed-cable-recoupling-defect-proof.md",
   "provenance": "authored"

@@ -122,6 +122,22 @@
         "reviewed_at": "2026-12-07T23:46:20.535Z",
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "notes": "QOU.U1Reduction.u1EquivariantReduction on the model S² ⊂ ℂ×ℝ with rot u (w,z) = (u w, z): height is a complete orbit invariant (sameOrbit_iff), image is [-1,1] (height_image, ≅ [0,π] via z = cos φ), fixed points are the poles (fixed_iff), action is free over the interior (free_interior) — matching the md's orbit space and free U(1)-bundle over the interior, and the sketch's argument. Sorry/axiom-free by grep; the orbit-space iso is set-level (no quotient topology) and the observable-algebra descent is narrative only — minor, not a disagreement."
+      },
+      {
+        "field_hash": {
+          "md": "c7c120121588",
+          "ts": "b92f06706599",
+          "lean": "f83a7f95c345",
+          "lean_statement": "77c88b0f136a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "38e08c6ed33e523745640a28496d7f11c8f96877",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-statement-integrity": [

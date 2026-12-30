@@ -29,6 +29,7 @@ export default proposition({
     requires: ["mpmath", "sympy"],
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QuantumWeight.QWt.decuplet_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21251." },
     { kind: "status", date: "2026-12-25", body: "Hypercharge convention (owner card 2026-12-25, \"Q = T₃ + Y everywhere\"; docs/audits/2026-12-25-hypercharge-pdg-convention.md). Flavour hypercharge Y renamed Y_s." },
     { kind: "note", date: "2026-12-07", body: "Statement fix (review ew.json, verdict disagree): the headline said the decuplet 'is realized by the Borromean baryon', which the body itself denies as a selection and no Lean carries; it now states the proved content (symmetric channel of dimension 10 with distinct decuplet weights at $\\dim V = 3$, 4 at $\\dim V = 2$) and calls the Borromean baryon a consistent carrier, not a selector. `lean.ref` repointed from `RowCapObstruction.eightfold_channels_at_three` (binomial arithmetic on definitions encoding the answer) to `HyperbolicMesonClaspAndDiquarkSplit.quantum_cube_3x3x3_and_decuplet_10` (finrank of degree-3 forms, quantum-dimension identity, Ocneanu normalisation). Added the $[3]_q \\neq 0$ hypothesis for the Ocneanu normalisation and relabelled the $q_0$ numbers as quantum dimensions, not weights. Proof now says the Hecke symmetriser step is not formalised." },
     { kind: "note", date: "2026-12-07", body: "Provenance relocated from the block prose by the voice-leak drain (qou-d4kh, 2026-12-07); see docs/coordination/owner-rulings.md for each ruling: triple since the 2026-12-05 owner ruling, so" },
@@ -46,5 +47,5 @@ export default proposition({
   // normalisation when [3]_q ≠ 0. It does NOT formalise the Borromean
   // realisation (a consistent carrier only, as the statement says), the
   // Hecke-symmetriser computation, nor quantum Schur-Weyl duality itself.
-  lean: { ref: "qou:QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit.quantum_cube_3x3x3_and_decuplet_10" },
+  lean: { ref: "qou:QuantumWeight.QWt.decuplet_every_item" },
 });

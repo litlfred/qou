@@ -18,6 +18,7 @@
     "papers/meqou-foundations/blocks/prop-braiding-eigenvalue-extraction",
     "papers/meqou-foundations/blocks/def-aether-parameter"
   ],
+  "leanRef": "qou:QOU.Core.ParameterOrdered.parameter_exists_every_item",
   "text": "substrate-parameter-exists-proof.md",
   "provenance": "authored"
 }

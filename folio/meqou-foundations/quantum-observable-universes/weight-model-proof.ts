@@ -3,6 +3,7 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:weight-model",
   title: "Proof for the weight model",
+  lean: { ref: "qou:QOU.CartanUniverse.universe_exists_every_item" },
   uses: [
     "prop:weight-model",
     "def:quantum-observable-universe",

@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-q-zero-complex-extension"
   ],
+  "leanRef": "qou:QOU.BraidKnot.QZeroComplexExtension.q_zero_complex_extension_every_item",
   "text": "q-zero-complex-extension-proof.md",
   "provenance": "authored"
 }

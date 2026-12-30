@@ -1,6 +1,7 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 
 
 /-!
@@ -205,5 +206,41 @@ theorem descartes_elliptic_curve_statement (q : ℝ) (hq : 0 < q) :
   · rw [colourCubic_shift, ← hp, ← hr]
   · rw [← hp]; exact sp
   · rw [← hr]; exact sr
+
+/-- **`prop:descartes-elliptic-curve`, every item.** Every `q > 0` is the square `s s` of a unique
+`s > 0`, and `s` is the parameter here. With `z = s − s⁻¹`: the shift `X = x − (z+1)/3` carries the colour cubic to `x³ + p x + r`; `p` and `r` are
+given by the forms in `s` and by the forms in `q` and `s`; the discriminant of `y² = x³ + p x + r` is
+`−16(4p³ + 27r²)`, and the cubic is an elliptic curve exactly when it is nonzero. -/
+theorem descartes_elliptic_curve_every_item (s : ℝ) (hs : 0 < s) :
+    let q := s * s
+    let z := s - s⁻¹
+    let p := weierstrass_p q
+    let r := weierstrass_r q
+    (∀ x : ℝ, colourCubic (x - (z + 1) / 3) z = x ^ 3 + p * x + r) ∧
+    p = (2 * s ^ 4 + s ^ 3 - 2 * s ^ 2 - s + 2) / (3 * s ^ 2) ∧
+    r = 5 * (s ^ 2 + s - 1) * (4 * s ^ 4 - s ^ 3 - 4 * s ^ 2 + s + 4) / (27 * s ^ 3) ∧
+    p = 2 * (q ^ 2 - q + 1) / (3 * q) + (q - 1) / (3 * s) ∧
+    r = 20 * (q - 1) ^ 3 / (27 * (q * s)) + 5 * (q - 1) ^ 2 / (9 * q) + 5 * (s - 1 / s) / 9 + 20 / 27 ∧
+    (WeierstrassCurve.mk 0 0 0 p r).Δ = -16 * (4 * p ^ 3 + 27 * r ^ 2) ∧
+    ((WeierstrassCurve.mk 0 0 0 p r).IsElliptic ↔ -16 * (4 * p ^ 3 + 27 * r ^ 2) ≠ 0) := by
+  have hq : 0 < s * s := mul_pos hs hs
+  have e : (s * s) ^ (1 / 2 : ℝ) = s := by rw [← Real.sqrt_eq_rpow, Real.sqrt_mul_self hs.le]
+  have e2 : (s * s) ^ (-(1 / 2 : ℝ)) = 1 / s := by rw [Real.rpow_neg hq.le, e, one_div]
+  have e3 : (s * s) ^ (3 / 2 : ℝ) = s * s * s := by
+    rw [show (3 / 2 : ℝ) = 1 + 1 / 2 by norm_num, Real.rpow_add hq, Real.rpow_one, e]
+  have H := descartes_elliptic_curve_statement (s * s) hq
+  simp only [e] at H
+  obtain ⟨h1, h2, h3⟩ := H
+  intro q z p r
+  have hΔ : (WeierstrassCurve.mk 0 0 0 p r).Δ = -16 * (4 * p ^ 3 + 27 * r ^ 2) := by
+    simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
+      WeierstrassCurve.b₈]
+    ring
+  refine ⟨h1, h2, h3, ?_, ?_, hΔ, ?_⟩
+  · show weierstrass_p (s * s) = _
+    rw [weierstrass_p, e]
+  · show weierstrass_r (s * s) = _
+    rw [weierstrass_r, e, e2, e3]
+  · rw [WeierstrassCurve.isElliptic_iff, hΔ, isUnit_iff_ne_zero]
 
 end QOU.Archimedean

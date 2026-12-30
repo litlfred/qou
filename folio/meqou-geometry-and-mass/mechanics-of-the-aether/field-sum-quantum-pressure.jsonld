@@ -34,7 +34,7 @@
     "divided-powers",
     "causal-cone"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.FieldSumPressure.causal_truncation",
+  "leanRef": "qou:QOU.FluidDynamics.FieldSumPressure.field_sum_every_item",
   "text": "field-sum-quantum-pressure.md",
   "provenance": "authored"
 }

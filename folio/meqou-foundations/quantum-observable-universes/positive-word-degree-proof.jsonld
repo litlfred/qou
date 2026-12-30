@@ -17,6 +17,7 @@
     "papers/meqou-foundations/blocks/prop-positive-word-degree",
     "papers/meqou-foundations/blocks/lem-degree-max-plus-homomorphism"
   ],
+  "leanRef": "qou:QOU.LeastAction.PositiveWordDegree.positive_word_every_item",
   "text": "positive-word-degree-proof.md",
   "provenance": "authored"
 }

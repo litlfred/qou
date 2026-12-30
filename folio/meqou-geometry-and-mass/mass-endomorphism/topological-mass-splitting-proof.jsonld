@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-topological-mass"
   ],
+  "leanRef": "qou:MathlibExt.AugmentedMassSplit.topological_mass_every_item",
   "text": "topological-mass-splitting-proof.md",
   "provenance": "authored"
 }

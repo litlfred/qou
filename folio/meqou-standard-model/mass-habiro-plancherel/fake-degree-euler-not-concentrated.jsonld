@@ -30,7 +30,7 @@
     "delta-lambda",
     "limitative"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.FakeDegreeParity.euler_tableaux_ne_concentrated",
+  "leanRef": "qou:QOU.BraidsAndKnots.FakeDegreeParity.fake_degree_every_item",
   "text": "fake-degree-euler-not-concentrated.md",
   "provenance": "authored"
 }

@@ -12,7 +12,7 @@
   ],
   "label": "prop:y-lambda-cyclotomic-factorization",
   "kind": "proposition",
-  "title": "Cyclotomic factorisation of $y_\\lambda$ at $H_n(R, q)$ for small $n$ via Wenzl-bridge",
+  "title": "Cyclotomic factorisation of $y_\\lambda$ at $H_n(R, q)$ via the Wenzl bridge",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-y-lambda-closed-form-wenzl-bridge"
   ],
@@ -29,7 +29,7 @@
     "q-rational",
     "principal-specialization"
   ],
-  "leanRef": "qou:QOU.MassTheory.Backing.YLambdaCyclotomicFactorization.y_lambda_cyclotomic_factorization",
+  "leanRef": "qou:QOU.MassTheory.Backing.YLambdaCyclotomicFactorization.y_lambda_cyclotomic_every_item",
   "text": "y-lambda-cyclotomic-factorization.md",
   "leanSource": "y-lambda-cyclotomic-factorization.lean",
   "provenance": "authored"

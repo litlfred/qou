@@ -24,7 +24,7 @@
     "octahedra",
     "euler-characteristic"
   ],
-  "leanRef": "qou:QOU.Nuclear.FccOctahedralCavities.euler_density_with_octahedra",
+  "leanRef": "qou:QOU.Nuclear.FccOctahedralCavities.fcc_octahedral_holes_every_item",
   "text": "fcc-octahedral-holes.md",
   "provenance": "authored"
 }

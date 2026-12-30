@@ -32,7 +32,7 @@
     "conditional-expectation",
     "quantum-dimension"
   ],
-  "leanRef": "qou:QOU.QuantumObservableUniverses.VertexOperatorTowerGraph.mode_eq_left_mul",
+  "leanRef": "qou:QOU.QuantumObservableUniverses.VertexOperatorTowerGraph.path_action_every_item",
   "text": "vertex-operator-path-action.md",
   "provenance": "authored"
 }

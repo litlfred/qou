@@ -3,6 +3,7 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:brings-is-qou",
   title: "Proof of Bring's surface is a quantum observable universe",
+  lean: { ref: "qou:QOU.Brings.brings_qou_every_item" },
   uses: [
     "prop:brings-is-qou",
     "meqou-foundations:def:quantum-observable-universe",

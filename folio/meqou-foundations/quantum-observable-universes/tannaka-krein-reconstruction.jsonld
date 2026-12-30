@@ -32,7 +32,7 @@
     "hopf-algebra",
     "fibre-functor"
   ],
-  "leanRef": "qou:QOU.tannaka_krein_reconstruction",
+  "leanRef": "qou:QOU.tannaka_krein_every_item",
   "text": "tannaka-krein-reconstruction.md",
   "leanSource": "tannaka-krein-reconstruction.lean",
   "provenance": "authored"

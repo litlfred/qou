@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "ad28d46463cddec4eaeb500d773054038649d195",
         "evidence": "Independent review agent, 2026-12-26, compared statement and proof with the Lean theorem statements and recomputed the identities (partly in Python); it did not compile Lean. It found the statement and the proof correct. It found the commentary wrong on the product formula: the conjugation of the index matrix was missing and the normalisation is not the printed one. Changed afterwards: that commentary was corrected as proposed. Changes made after the review were not re-reviewed."
+      },
+      {
+        "field_hash": {
+          "md": "08b15af4323f",
+          "ts": "34cfa0e7aa9b",
+          "lean": "ba9f40760990",
+          "lean_statement": "76fab6fe4d11"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "dab8aaad5b6d38b8cb781f64a69c5526064a0942",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

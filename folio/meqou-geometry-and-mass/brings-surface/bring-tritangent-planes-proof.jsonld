@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-bring-tritangent-planes"
   ],
+  "leanRef": "qou:BringTritangentPlanes.tritangent_every_item",
   "text": "bring-tritangent-planes-proof.md",
   "provenance": "authored"
 }

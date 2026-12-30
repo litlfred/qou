@@ -22,7 +22,7 @@
     "color",
     "hecke"
   ],
-  "leanRef": "qou:QOU.HeckeTemperleyLieb.ProductCrossing.prod_crossing_cubic",
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.ProductCrossing.product_crossing_every_item",
   "text": "sm-colour-product-crossing-not-hecke.md",
   "provenance": "authored"
 }

@@ -490,6 +490,50 @@
         "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
         "evidence": "Full read (proof, ~0.45kB). The Diophantine enumeration is correct and complete: (m-1)(n-1) = 8 with m <= n gives only (2,9) and (3,5), both coprime. One terminology slip: T_{m,n} = T_{n,m} is the transpose equivalence, not mirror symmetry (the mirror is T_{m,-n}) - reported as a minor anomaly."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d1a626a9583c",
+          "ts": "8280c2e06a44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "63847c87d8fb94229fa2332c9f2fd7c1a17a22d8",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "d1a626a9583c",
+          "ts": "8280c2e06a44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8a8a1ddb48664c1fd44b78f3fb29a36a54c2a72c",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "50f29297ffdb",
+          "ts": "8280c2e06a44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a41e30271f0033a362790cc4a83c02d0f4149302",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

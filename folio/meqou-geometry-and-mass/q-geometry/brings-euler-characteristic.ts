@@ -2,7 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   label: "lem:brings-euler-characteristic",
-  lean: { ref: "qou:QOU.ArchimedeanUniverse.brings_euler_characteristic",
+  lean: { ref: "qou:QOU.BraidKnotOctonion.BringEuler.bring_euler_every_item",
     validation: "not_checked",
   },
   title: "Euler characteristic of Bring's surface",
@@ -11,6 +11,7 @@ export default lemma({
   foreshadows: ["rem:three-euler-characteristics", "rem:euler-characteristic-of-the-regular-representation"],
   proofs: ["prf:brings-euler-characteristic"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.BraidKnotOctonion.BringEuler.bring_euler_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21263." },
     {
       kind: "status",
       date: "2026-09-15",

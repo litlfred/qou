@@ -5,5 +5,5 @@ export default proof({
   of: "prop:octet-mass-formula-second-order",
   title: "Proof that the second-order octet formulas are vacuous",
   uses: ["prop:octet-mass-formula-second-order"],
-  lean: { ref: "qou:QOU.Eightfold.GellMannOkuboSecondOrder.meson_octet_second_order_surjective" },
+  lean: { ref: "qou:QOU.Eightfold.GellMannOkuboSecondOrder.gmo_second_order_every_item" },
 });

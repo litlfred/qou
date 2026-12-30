@@ -138,6 +138,22 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "QOU.BraidKnot.meson_EM_closed_form (braids-and-knots/meson-em-sinh-closed-form.lean:66): CommRing R, [Invertible (2:R)], q : R-units, hbarQ q = (q-1) q^-1, proves 1 + hbar - hbar^2 * (1/2) = (3q^2-1) * (1/2) * (q^-1)^2; the intermediate spellings are meson_EM_closed_form_planck (:85) and meson_EM_closed_form_inverse (:78). Same hypotheses and generality as the .md (commutative ring, 2 invertible, q a unit). Sorry-free, linear_combination over the unit relation; narrative proof expands hbar^2 and clears q^2, matching.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "6ae900ca8eef",
+          "ts": "4949f53caec7",
+          "lean": "52a4165174f9",
+          "lean_statement": "4a330f331d37"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1053056ad7a02b584c2818131a36d42c18c6e796",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-statement-integrity": [

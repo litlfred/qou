@@ -5,12 +5,13 @@ export default proposition({
   title: "All braids on $n$ strands lie in the same filtration levels",
   proofs: ["prf:confinement-level-all-braids"],
   lean: {
-    ref: "qou:QOU.SchurWeyl.ConfinementLevelOfBraids.braid_mem_iff",
+    ref: "qou:QOU.SchurWeyl.ConfinementLevelOfBlocks.confinement_every_item",
     validation: "validated",
   },
   uses: ["def:confinement-level", "prop:confinement-level-exists"],
   tags: ["confinement", "filtration", "braid"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.SchurWeyl.ConfinementLevelOfBlocks.confinement_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21249." },
     { kind: "status", date: "2026-12-24", body: "Reworded as the reason the confinement level is read from the trace: the statement about membership in J^\u2113 is unchanged (owner card 2026-12-24 01:31Z, \"Restate on block energies\", then \"Go ahead, merge on pass\"; bean qou-31mb)." },
     {
       kind: "status",

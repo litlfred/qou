@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/thm-curl-is-twist",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:curl-is-twist",
+  "kind": "theorem",
+  "title": "Pivotal structures are twists, and the curl is the twist",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-markov-moves-trace-identities",
+    "papers/meqou-foundations/blocks/def-categorical-trace",
+    "papers/meqou-foundations/blocks/def-rigid-monoidal-category"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-curl-is-twist"
+  ],
+  "cites": [
+    "references/joyal1993",
+    "references/turaev1994",
+    "references/egno2015"
+  ],
+  "tags": [
+    "category-theory",
+    "braid",
+    "ribbon",
+    "pivotal",
+    "twist",
+    "markov",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T0CharacterTwist.pivotal_structures_are_twists",
+  "text": "curl-is-twist.md",
+  "provenance": "authored"
+}

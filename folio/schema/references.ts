@@ -1448,6 +1448,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Kohno 1987 (KZ connection / quantum braid monodromy) ──────
   { id: "kohno1987" },
 
+  // ── Kohno 1985 (graded Lie algebra of the pure braid group) ───
+  { id: "kohno1985" },
+
   // Note: a duplicate entry id "murakami2001" was removed here.
   // The canonical key is `murakami-murakami2001` (defined above at
   // line ~2393), following the `authorYEAR` hyphen convention for

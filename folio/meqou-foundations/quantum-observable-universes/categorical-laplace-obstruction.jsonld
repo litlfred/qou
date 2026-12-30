@@ -27,7 +27,7 @@
     "convolution",
     "obstruction"
   ],
-  "leanRef": "qou:QOU.Core.LaplaceProductObstruction.generator_eq_zero",
+  "leanRef": "qou:QOU.Core.LaplaceProductObstruction.laplace_obstruction_every_item",
   "text": "categorical-laplace-obstruction.md",
   "provenance": "authored"
 }

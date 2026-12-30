@@ -43,6 +43,38 @@
         "reviewed_at": "2026-12-08T00:27:47.725Z",
         "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
         "evidence": "DiscreteQuantumPressure.lean:412 tower_quantum_pressure (a)-(d) match .md: (a) qp_levelGauge with 'κ A B ≠ 0 → lvl B = lvl A + 1', result '(∑ B, κ A B) - g (lvl A + 1) * Ring.inverse (g (lvl A)) * c'; (b) qp_force_eq_deg_sub; (c) qp_up_sub_down with reversed weights 'fun X Y => κ Y X'; (d) plancherel_mass_conserved by Finset.sum_comm double count. Pieri/branching enter only as eigen-hypotheses, as the .md states. Corner count is a Remark with an informal argument and is not claimed in the proposition; ts authorNote says it is not formalised. Sorry-free. Narrative opens with the unifying mechanism (pressure = degree minus eigenvalue)."
+      },
+      {
+        "field_hash": {
+          "md": "ad884b14c8b5",
+          "ts": "b6e132edd349",
+          "lean": "da4993281f97",
+          "lean_statement": "950ce788c2f4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8e754368fd2fbb317ac8bfe27944897edf277d9f",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "bc4b90bdc46c",
+          "ts": "b6e132edd349",
+          "lean": "da4993281f97",
+          "lean_statement": "950ce788c2f4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "9f07967673818567d0f49568d9933c00a4ebba63",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

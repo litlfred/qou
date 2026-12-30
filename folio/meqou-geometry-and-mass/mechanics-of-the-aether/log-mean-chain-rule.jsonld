@@ -18,7 +18,7 @@
     "nelson",
     "logarithmic-mean"
   ],
-  "leanRef": "qou:QOU.PhotonDiscussionChecks.logMean_mul_log_sub",
+  "leanRef": "qou:QOU.Transcendental.FluidDynamics.LogMean.chain_rule_every_item",
   "text": "log-mean-chain-rule.md",
   "provenance": "authored"
 }

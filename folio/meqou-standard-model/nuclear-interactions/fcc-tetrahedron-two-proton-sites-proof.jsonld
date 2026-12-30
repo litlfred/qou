@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-fcc-tetrahedron-two-proton-sites"
   ],
-  "leanRef": "qou:QOU.Nuclear.AlphaStepLabelling.tetrahedron_two_protons",
+  "leanRef": "qou:QOU.Nuclear.AlphaStepLabelling.fcc_tetrahedron_every_item",
   "text": "fcc-tetrahedron-two-proton-sites-proof.md",
   "provenance": "authored"
 }

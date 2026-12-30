@@ -23,6 +23,7 @@
     "obstruction",
     "euler-characteristic"
   ],
+  "leanRef": "qou:MathlibExt.RootsOfUnityLevels.kummer_levels_every_item",
   "text": "kummer-tower.md",
   "provenance": "authored"
 }

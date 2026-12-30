@@ -23,7 +23,7 @@
     "collision",
     "deformed-saddle"
   ],
-  "leanRef": "qou:QOU.QBeta.FiveTwoDeformedSaddle.collision_eq_arccos",
+  "leanRef": "qou:QOU.QBeta.FiveTwoDeformedSaddle.collision_every_item",
   "text": "five-two-saddle-pair-collision.md",
   "provenance": "authored"
 }

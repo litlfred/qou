@@ -93,4 +93,27 @@ theorem meson_EM_closed_form_planck (q : Rˣ) :
       + 2 * ⅟(2 : R) * ((↑q⁻¹ : R))) * hqi
     + (((↑q⁻¹ : R)) - 1) * h2
 
+/-- **`prop:meson-em-sinh-closed-form`, every item.** For a unit `q` of a commutative ring in
+which `2` is invertible, with `ℏ_q = (q − 1) q⁻¹`, the four expressions of the chain agree; the
+last one is `(3q² − 1)/(2q²)`: it is the only element `E` with `(2q²) E = 3q² − 1`. -/
+theorem meson_EM_every_item (q : Rˣ) :
+    hbarQ q = ((q : R) - 1) * ((↑q⁻¹ : R)) ∧
+    1 + hbarQ q - (hbarQ q) ^ 2 * ⅟(2 : R) = 1 + (1 - ((↑q⁻¹ : R)) ^ 2) * ⅟(2 : R) ∧
+    1 + (1 - ((↑q⁻¹ : R)) ^ 2) * ⅟(2 : R) = (3 - ((↑q⁻¹ : R)) ^ 2) * ⅟(2 : R) ∧
+    (3 - ((↑q⁻¹ : R)) ^ 2) * ⅟(2 : R) = (3 * (q : R) ^ 2 - 1) * (⅟(2 : R) * ((↑q⁻¹ : R)) ^ 2) ∧
+    ∀ E : R, 2 * (q : R) ^ 2 * E = 3 * (q : R) ^ 2 - 1 ↔
+      E = 1 + hbarQ q - (hbarQ q) ^ 2 * ⅟(2 : R) := by
+  have h2 : (2 : R) * ⅟(2 : R) = 1 := mul_invOf_self 2
+  have hq : (q : R) * ((↑q⁻¹ : R)) = 1 := q.mul_inv
+  have hq2 : (q : R) ^ 2 * ((↑q⁻¹ : R)) ^ 2 = 1 := by rw [← mul_pow, hq, one_pow]
+  refine ⟨rfl, meson_EM_closed_form_planck q, by linear_combination (-1 : R) * h2, ?_, fun E => ?_⟩
+  · rw [← mul_assoc]; exact (meson_EM_closed_form_inverse q).symm
+  · rw [meson_EM_closed_form q]
+    constructor
+    · intro h
+      linear_combination (⅟(2 : R) * ((↑q⁻¹ : R)) ^ 2) * h
+        - E * (2 * ⅟(2 : R)) * hq2 - E * h2
+    · rintro rfl
+      linear_combination (3 * (q : R) ^ 2 - 1) * (2 * ⅟(2 : R)) * hq2 + (3 * (q : R) ^ 2 - 1) * h2
+
 end QOU.BraidKnot

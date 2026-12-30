@@ -356,6 +356,24 @@
         "reviewed_sha": "5f20285e49ed8b7568b7270a94df2e8de615d60e",
         "evidence": "Removed the 'real period witnesses' / 'chirality-twisted witnesses' labels; all terms are defined in the cited blocks."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "95dd87fd450f",
+          "ts": "275b5ee9116d",
+          "lean": "604b856e190b",
+          "lean_statement": "dd4b12018268"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "7af07279523cb01595384d90d48bde1a2b49e1ee",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

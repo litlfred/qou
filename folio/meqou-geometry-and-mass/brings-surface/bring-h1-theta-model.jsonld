@@ -30,7 +30,7 @@
     "characteristic-two",
     "symmetric-group"
   ],
-  "leanRef": "qou:QOU.BringsSurface.BringH1ThetaModel.cup_eq_omega",
+  "leanRef": "qou:QOU.BringsSurface.BringH1ThetaModel.theta_model_every_item",
   "text": "bring-h1-theta-model.md",
   "provenance": "authored"
 }

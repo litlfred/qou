@@ -29,7 +29,7 @@
     "electromagnetism",
     "complex-volume"
   ],
-  "leanRef": "qou:QOU.MassEndomorphism.colorPairEmbed_injective",
+  "leanRef": "qou:QOU.MassEndomorphism.color_pair_every_item",
   "text": "color-pair-s5-factorization.md",
   "leanSource": "color-pair-s5-factorization.lean",
   "provenance": "authored"

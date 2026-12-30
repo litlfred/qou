@@ -13,10 +13,11 @@ export default proposition({
   uses: ["meqou-foundations:def:quantum-observable-universe"],
   cites: ["baez-huerta2010"],
   lean: {
-    ref: "qou:QOU.EightfoldWay.NeutralLeptonFixesCharges.neutral_lepton_iff",
+    ref: "qou:QOU.EightfoldWay.NeutralLeptonFixesCharges.neutral_lepton_every_item",
   },
   tags: ["appendix", "standard-model", "hypercharge", "charge-quantisation"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item: QOU.EightfoldWay.NeutralLeptonFixesCharges.neutral_lepton_every_item (QOU/EightfoldWay/NeutralLeptonEveryItem.lean); before, it named neutral_lepton_iff only. The field of the earlier version is now a commutative ring with a unit 6, and item 2 is for an integral domain with 5 not zero. Axioms propext, Classical.choice, Quot.sound at most. Issue #21321." },
     {
       kind: "status",
       date: "2026-11-27",

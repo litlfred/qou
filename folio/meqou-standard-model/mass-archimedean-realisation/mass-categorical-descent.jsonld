@@ -28,7 +28,7 @@
     "casimir",
     "wedderburn"
   ],
-  "leanRef": "qou:QOU.MassTheory.DescentReadout.transient_vanishes_iff_isTrace",
+  "leanRef": "qou:QOU.MassTheory.DescentReadout.mass_categorical_descent_every_item",
   "text": "mass-categorical-descent.md",
   "provenance": "authored"
 }

@@ -22,6 +22,7 @@
     "invariant-trace-field",
     "hyperbolic-knots"
   ],
+  "leanRef": "qou:QOU.BraidKnot.ShapeFieldDegrees.shape_field_degrees_every_item",
   "text": "hyperbolic-knot-shape-field-degrees.md",
   "provenance": "authored"
 }

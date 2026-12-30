@@ -30,7 +30,7 @@
     "lattice-gauge",
     "pachner-moves"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.StateSumLatticeGaugeFrobeniusAndBringWeierstrass.stateSum2D_eq_migdalRusakov2D_and_bring_invariance",
+  "leanRef": "qou:QOU.EightfoldWay.StateSumLatticeGaugeFrobeniusAndBringWeierstrass.state_sum_every_item",
   "text": "surface-state-sum-depends-on-genus.md",
   "provenance": "authored"
 }

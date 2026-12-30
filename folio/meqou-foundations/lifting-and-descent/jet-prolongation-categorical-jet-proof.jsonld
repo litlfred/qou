@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/lem-jet-prolongation-categorical-jet"
   ],
+  "leanRef": "qou:JetModuleSplitting.jet_every_item",
   "text": "jet-prolongation-categorical-jet-proof.md",
   "provenance": "authored"
 }

@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-golden-quartet-galois"
   ],
+  "leanRef": "qou:QOU.Archimedean.GoldenQuartetGalois.golden_quartet_galois_every_item",
   "text": "golden-quartet-galois-proof.md",
   "provenance": "authored"
 }

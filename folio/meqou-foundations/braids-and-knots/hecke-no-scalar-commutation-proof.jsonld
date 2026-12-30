@@ -17,6 +17,7 @@
     "papers/meqou-foundations/blocks/prop-hecke-no-scalar-commutation",
     "papers/meqou-foundations/blocks/thm-markov-trace-ring-level"
   ],
+  "leanRef": "qou:HeckeTemperleyLieb.HeckeNoScalarCommutation.no_scalar_commutation_every_item",
   "text": "hecke-no-scalar-commutation-proof.md",
   "provenance": "authored"
 }

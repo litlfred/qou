@@ -22,7 +22,7 @@
     "mass-law",
     "exclusion"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.PionKaonMassLaws.laws_iff",
+  "leanRef": "qou:QOU.EightfoldWay.PionKaonMassLaws.chiral_mass_laws_every_item",
   "text": "chiral-mass-laws-content.md",
   "provenance": "authored"
 }

@@ -489,4 +489,91 @@ theorem rydberg_scale_balance_statement
     rwa [← mul_assoc] at this
   · rw [scaleEnergy_at_min _ _ h2 hK hκu, mul_assoc]
 
+/-- **Every item of the page on the content ladder.** Let `F` be a field, `q ≠ 0` not a root of
+unity, and `a ≥ b ≥ 0` with `a + b = n + 1`. In the Hecke algebra on `n + 1` strands the product of
+the Murphy elements `L 0 = 1`, `L (i + 1) = σ i · L i · σ i` is the full twist, it is central, and it
+acts on the seminormal representation of the diagram `(a, b)` by `q ^ (2 c)`, with `c` the sum of the
+contents. With `k = a + b` and `m = a − b + 1`: `4 c − k² + 4 k + 1 = m²`; and every `m ≥ 1` occurs,
+at the diagram `(m − 1)`. -/
+theorem content_ladder_every_item :
+    (∀ {F : Type*} [CommRing F] (hF : IsField F),
+      letI := hF.toField
+      ∀ (q : F) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q)
+        (a b n : ℕ) (hab : b ≤ a), a + b = n + 1 →
+        ∃ hN : (YoungDiagram.ofRowLens [a, b] (List.sortedGE_iff_pairwise.mpr (by simpa using hab))).cells.card = n + 1,
+        (QOU.SchurWeyl.qJM F q q⁻¹ n 0 = 1 ∧ ∀ i : Fin n, QOU.SchurWeyl.qJM F q q⁻¹ n (i + 1) =
+          QOU.SchurWeyl.Hecke.σ F q q⁻¹ n i * QOU.SchurWeyl.qJM F q q⁻¹ n i *
+            QOU.SchurWeyl.Hecke.σ F q q⁻¹ n i) ∧
+        QOU.SchurWeyl.murphyProd F q q⁻¹ n n = QOU.SchurWeyl.FullTwist.fullTwist F q q⁻¹ n n ∧
+        (∀ x, Commute (QOU.SchurWeyl.murphyProd F q q⁻¹ n n) x) ∧
+        QOU.SchurWeyl.SeminormalRep.seminormalRep q hq0 hq2 n hN
+          (QOU.SchurWeyl.murphyProd F q q⁻¹ n n) = (q ^ (2 * contentSum a b)) • 1) ∧
+    (∀ a b : ℕ, contentSum a b = ∑ j ∈ range a, (j : ℤ) + ∑ j ∈ range b, ((j : ℤ) - 1) ∧
+      4 * contentSum a b - ((a : ℤ) + b) ^ 2 + 4 * ((a : ℤ) + b) + 1 = ((a : ℤ) - b + 1) ^ 2) ∧
+    ∀ m : ℕ, 1 ≤ m →
+      4 * contentSum (m - 1) 0 - ((m - 1 : ℕ) : ℤ) ^ 2 + 4 * ((m - 1 : ℕ) : ℤ) + 1 = (m : ℤ) ^ 2 := by
+  refine ⟨fun {F} _ hF => ?_, fun a b => ⟨rfl, four_contentSum_two_row a b⟩, fun m hm => ?_⟩
+  · letI := hF.toField
+    intro q hq0 hq2 a b n hab h
+    have hN : (YoungDiagram.ofRowLens [a, b] (List.sortedGE_iff_pairwise.mpr (by simpa using hab))).cells.card = n + 1 := by
+      have h0 := QOU.SchurWeyl.MurphyTwoRow.sum_cellsOfRowLens [a, b] 0
+      have h1 := QOU.SchurWeyl.MurphyTwoRow.sum_cellsOfRowLens [a, b] 1
+      simp [List.mapIdx_cons, Finset.sum_sub_distrib] at h0 h1
+      change (YoungDiagram.cellsOfRowLens [a, b]).card = n + 1
+      have h2 : ((YoungDiagram.cellsOfRowLens [a, b]).card : ℤ) = n + 1 := by
+        linarith
+      exact_mod_cast h2
+    have e := QOU.SchurWeyl.FullTwist.fullTwist_eq_murphyProd F q q⁻¹ n n le_rfl
+    refine ⟨hN, ⟨?_, fun i => ?_⟩, e.symm, fun x => ?_, ?_⟩
+    · rw [QOU.SchurWeyl.qJM]
+    · rw [QOU.SchurWeyl.qJM, dif_pos i.2]
+    · rw [← e]; exact QOU.SchurWeyl.FullTwist.fullTwist_central F q q⁻¹ n x
+    · exact (murphyProd_twoRow_pauli q hq0 hq2 a b n hab hN).1
+  · have := four_contentSum_two_row (m - 1) 0
+    push_cast [Nat.cast_sub hm] at this ⊢
+    linear_combination this
+
+/-- `4 [1/2]_q [3/2]_q + 1 - 4 = (s² - 1)⁴ / (s⁴ - 1)²` with `q = s²`, cleared of the denominator. -/
+theorem knLevel_two_formula {F : Type*} [CommRing F] (s : F) (hs : IsUnit s)
+    (hd : IsUnit (s ^ 4 - 1)) : (knLevel s 2 - 4) * (s ^ 4 - 1) ^ 2 = (s ^ 2 - 1) ^ 4 := by
+  have e : knLevel s 2 = 4 * ((s ^ 1 - Ring.inverse s ^ 1) * Ring.inverse (s ^ 2 - Ring.inverse s ^ 2)) *
+      ((s ^ 3 - Ring.inverse s ^ 3) * Ring.inverse (s ^ 2 - Ring.inverse s ^ 2)) + 1 := rfl
+  rw [e, pow_one, pow_one]
+  have hsi := Ring.mul_inverse_cancel s hs
+  set si := Ring.inverse s
+  clear_value si
+  have h5 : s ^ 4 - 1 = s ^ 2 * (s ^ 2 - si ^ 2) := by linear_combination (s * si + 1) * hsi
+  have hu : IsUnit (s ^ 2 - si ^ 2) := isUnit_of_mul_isUnit_right (h5 ▸ hd)
+  have hdi := Ring.mul_inverse_cancel _ hu
+  set di := Ring.inverse (s ^ 2 - si ^ 2)
+  clear_value di
+  rw [h5]
+  linear_combination s ^ 4 * 4 * (s - si) * (s ^ 3 - si ^ 3) *
+      ((s ^ 2 - si ^ 2) * di + 1) * hdi
+    - (2 * s ^ 2 - s * si - 1) * (2 * s ^ 4 - 2 * s ^ 3 * si + s ^ 2 * si ^ 2 - 2 * s ^ 2 + 1) * hsi
+
+/-- **Every item of the `q`-dimension ladder statement.** For the ladder `E n = c / [n]_q²`, with
+`[n]_q = q^{n-1} + q^{n-3} + ⋯ + q^{1-n}`, the ratio `E 2 / E 1` is `1 / (q + q⁻¹)²`, and it is not
+`1/4` for `q > 0`, `q ≠ 1`. The ladder of Kibler and Négadi, with `q = s²`, has
+`4 [1/2]_q [3/2]_q + 1 - 4 = (s² - 1)⁴ / (s⁴ - 1)²`, and its ratio is not `1/4` either. -/
+theorem qdim_ladder_every_item (q : Kˣ) (hq : 0 < (q : K)) (hq1 : (q : K) ≠ 1)
+    (h2 : IsUnit (2 : K)) (c : K) (hc : IsUnit c) (E : ℕ → K)
+    (hE : ∀ n, E n = c * Ring.inverse
+      ((∑ i ∈ range n, ((q ^ ((n : ℤ) - 1 - 2 * i) : Kˣ) : K)) ^ 2)) :
+    E 2 * Ring.inverse (E 1) = Ring.inverse (((q : K) + ↑q⁻¹) ^ 2) ∧
+    E 2 * Ring.inverse (E 1) ≠ Ring.inverse 4 ∧
+    ∀ s : K, 0 < s → s ≠ 1 → IsUnit s →
+      (IsUnit (s ^ 4 - 1) → (knLevel s 2 - 4) * (s ^ 4 - 1) ^ 2 = (s ^ 2 - 1) ^ 4) ∧
+      knLevel s 1 * Ring.inverse (knLevel s 2) ≠ Ring.inverse 4 := by
+  have e1 : E 1 = c := by rw [hE]; simp
+  have e2 : E 2 = c * Ring.inverse (((q : K) + ↑q⁻¹) ^ 2) := by
+    rw [hE, sum_range_succ, sum_range_one]; norm_num
+  have e : E 2 * Ring.inverse (E 1) = Ring.inverse (((q : K) + ↑q⁻¹) ^ 2) := by
+    rw [e1, e2, mul_right_comm, Ring.mul_inverse_cancel c hc, one_mul]
+  have h4 : IsUnit (4 : K) := by
+    rw [show (4 : K) = 2 * 2 by norm_num]; exact h2.mul h2
+  refine ⟨e, ?_, fun s hs hs1 hsu => ⟨knLevel_two_formula s hsu, kn_ratio_ne_rydberg s hs hs1 hsu h4⟩⟩
+  rw [e, ← Ring.inverse_unit q]
+  exact qdim_ladder_ne_rydberg (q : K) hq hq1 q.isUnit h2
+
 end QOU.Observations.RydbergContentLadder

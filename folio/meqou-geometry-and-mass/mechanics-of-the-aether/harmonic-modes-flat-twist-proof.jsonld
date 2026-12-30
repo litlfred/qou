@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-harmonic-modes-flat-twist"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.TwistedHarmonic.bring_twisted_H1_pos",
+  "leanRef": "qou:QOU.FluidDynamics.TwistedHarmonic.flat_twist_every_item",
   "text": "harmonic-modes-flat-twist-proof.md",
   "provenance": "authored"
 }

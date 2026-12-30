@@ -134,4 +134,12 @@ theorem QCasimirEigenvalue_classical_limit (j : ℤ) :
   rw [hCast] at hj1
   exact hj.mul hj1
 
+/-- **Every item of `prop:q-casimir-classical-limit`.** As `q → 1`, `[n]_q → n` for every integer `n`,
+and `[j]_q [j+1]_q → j (j + 1)`. -/
+theorem q_casimir_classical_every_item :
+    (∀ n : ℤ, Tendsto (fun q : ℝ => qNumberSym q n) (𝓝[≠] 1) (𝓝 (n : ℝ))) ∧
+    ∀ j : ℤ, Tendsto (fun q : ℝ => qNumberSym q j * qNumberSym q (j + 1)) (𝓝[≠] 1)
+      (𝓝 ((j : ℝ) * (j + 1))) :=
+  ⟨qNumberSym_classical_limit, QCasimirEigenvalue_classical_limit⟩
+
 end QOU

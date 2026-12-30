@@ -28,7 +28,7 @@
     "stokes",
     "five-two"
   ],
-  "leanRef": "qou:QOU.QBeta.FiveTwoWSeries.H_rec",
+  "leanRef": "qou:QOU.QBeta.FiveTwoWSeries.series_every_item",
   "text": "fivetwo-series-recursion.md",
   "provenance": "authored"
 }

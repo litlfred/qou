@@ -17,9 +17,13 @@
     "papers/meqou-foundations/blocks/def-virtual-subword"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-virtual-subword",
+  "cites": [
+    "references/jones1987"
+  ],
   "tags": [
     "definition-commentary"
   ],
+  "leanRef": "qou:QOU.Transcendental.Observations.VirtualSubwordRemark.virtual_subword_remark_every_item",
   "text": "virtual-subword-remark.md",
   "provenance": "authored"
 }

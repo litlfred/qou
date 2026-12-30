@@ -6,7 +6,7 @@ export default proof({
   title: "Temperley–Lieb sandwich, the squared recoupling matrix, and the four transition weights",
   uses: ["prop:mixed-cable-recoupling-defect"],
   lean: {
-    ref: "qou:QOU.StandardModel.N18Recoupling.mixed_cable_defect",
+    ref: "qou:QOU.StandardModel.N18Recoupling.mixed_cable_every_item",
     validation: "leanok",
   },
   authorNotes: [

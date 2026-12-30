@@ -576,5 +576,30 @@ theorem connections_affine_space [BraidedCategory C] :
     fun _ _ => rfl, fun _ => Iff.rfl, fun δ₁ δ₂ h₁ h₂ => derivation_affine A M δ₁ δ₂ h₁ h₂,
     fun δ ω hδ hω => hadd hδ hω, hzero⟩
 
-end QOU.CategoricalConnection.UniversalCalculus
+/-- **Every item of `prop:categorical-connection-exists-braided`.** For a monoid object `A` of a preadditive
+monoidal category whose multiplication `μ` has a kernel `ι : Ω ⟶ A ⊗ A`, and `d : A ⟶ Ω` the corestriction of
+`1 ⊗ id - id ⊗ 1`:
+1. `Ω` is a bimodule object, with the actions `a (x ⊗ y) = ax ⊗ y` and `(x ⊗ y) b = x ⊗ yb`;
+2. `d` satisfies the Leibniz rule;
+3. every morphism from `A` to a bimodule object that satisfies the Leibniz rule factors through `d` by exactly
+   one bimodule morphism;
+4. `d = 0` only when `Ω = 0`. So `A` has a connection, `d`, which is not zero when `Ω` is not. -/
+theorem universal_calculus_every_item :
+    (ι A ≫ μ[A.X] = 0 ∧
+      d A ≫ ι A = (λ_ A.X).inv ≫ (η[A.X] ▷ A.X) - (ρ_ A.X).inv ≫ (A.X ◁ η[A.X])) ∧
+    ∃ (Ω : Bimod A A) (e : Ω.X = Omega A),
+      (Ω.actLeft ≫ eqToHom e ≫ ι A =
+        (A.X ◁ (eqToHom e ≫ ι A)) ≫ (α_ A.X A.X A.X).inv ≫ (μ[A.X] ▷ A.X) ∧
+       Ω.actRight ≫ eqToHom e ≫ ι A =
+        ((eqToHom e ≫ ι A) ▷ A.X) ≫ (α_ A.X A.X A.X).hom ≫ (A.X ◁ μ[A.X])) ∧
+      IsDerivation A Ω (d A ≫ eqToHom e.symm) ∧
+      (∀ (M : Bimod A A) (δ : A.X ⟶ M.X), IsDerivation A M δ →
+        ∃! φ : Ω ⟶ M, (d A ≫ eqToHom e.symm) ≫ φ.hom = δ) ∧
+      (d A = 0 ↔ IsZero (Omega A)) := by
+  refine ⟨⟨kernel.condition _, d_ι A⟩, omegaBimod A, rfl, ⟨?_, ?_⟩, ?_, fun M δ h => ?_, d_eq_zero_iff A⟩
+  · simpa using actL_ι A
+  · simpa using actR_ι A
+  · simpa using isDerivation_d A
+  · simpa using exists_universal A M δ h
 
+end QOU.CategoricalConnection.UniversalCalculus

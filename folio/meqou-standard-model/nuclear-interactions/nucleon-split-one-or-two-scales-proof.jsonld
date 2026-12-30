@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-nucleon-split-one-or-two-scales"
   ],
-  "leanRef": "qou:QOU.Nuclear.NucleonSplitTwoScale.ratio_sq_two_scale",
+  "leanRef": "qou:QOU.Nuclear.NucleonSplitTwoScale.nucleon_split_scales_every_item",
   "text": "nucleon-split-one-or-two-scales-proof.md",
   "provenance": "authored"
 }

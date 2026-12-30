@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Van der Waals as the bar-odd ($P_{\\mathrm{skew}}$, sinh) channel",
   lean: {
-    ref: "qou:QOU.VdwPskew.hopf_bar_even_odd_decomposition",
+    ref: "qou:QOU.VdwPskew.vdw_pskew_every_item",
     validation: "trivial",
   },
   computation: {
@@ -37,5 +37,6 @@ export default proposition({
   ],
   authorNotes: [
     { kind: "caveat", date: "2026-12-29", body: "The Lean `hopf_bar_even_odd_decomposition` is the `ring` identity `2(q²a + q_i²b) = (q² + q_i²)(a + b) + (q² − q_i²)(a − b)`; `q_i = q⁻¹` is not assumed, so the bar-even and bar-odd naming is not used by the proof. Marked trivial under the owner ruling of 2026-12-22 (RT-3 rank 3, owner card 2026-12-29); bean qou-da6d." },
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.VdwPskew.vdw_pskew_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21256." },
   ],
 });

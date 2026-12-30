@@ -25,7 +25,7 @@
     "topological-decomposition",
     "descent-involution"
   ],
-  "leanRef": "qou:MathlibExt.AugmentedMassSplit.mass_split",
+  "leanRef": "qou:MathlibExt.AugmentedMassSplit.topological_mass_every_item",
   "text": "topological-mass.md",
   "leanSource": "topological-mass.lean",
   "provenance": "authored"

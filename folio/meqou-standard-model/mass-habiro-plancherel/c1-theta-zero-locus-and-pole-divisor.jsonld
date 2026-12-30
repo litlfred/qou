@@ -23,7 +23,7 @@
     "connection-matrix",
     "c1"
   ],
-  "leanRef": "qou:QOU.QBeta.C1Analytic.connChi_c1ConnMatrix_eq_closedForm",
+  "leanRef": "qou:QOU.QBeta.C1Analytic.c1_connection_every_item",
   "text": "c1-theta-zero-locus-and-pole-divisor.md",
   "provenance": "authored"
 }

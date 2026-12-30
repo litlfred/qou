@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-q-exponential-unique"
   ],
+  "leanRef": "qou:QOU.QCalculus.QExponentialUnique.q_exponential_unique_every_item",
   "text": "q-exponential-unique-proof.md",
   "provenance": "authored"
 }

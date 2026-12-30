@@ -82,4 +82,26 @@ theorem glue_common_orientation (n : ZMod 30) :
       Isotropic (qor true true true) (diagFamily n) := by
   rw [glue_orientations_iff, glue_orientations_iff]; simp
 
+/-- **Every item of the page.** The six elements `j (1, 1, n)` are different, and they are isotropic
+for the form with the orientations `ε₃`, `ε₂`, `ε_Y` exactly when these agree and `n = ±5`. For each
+of the two factors, the sum of two copies of its form has no isotropic subgroup but `0`, while a
+Lagrangian would have `3` or `2` elements: twice the Witt class is not zero, so the order of the
+class is greater than two. Reversal of all three orientations keeps the glue. -/
+theorem glue_every_item :
+    (∀ n, Function.Injective (diagFamily n)) ∧
+    (∀ (e₃ e₂ eY : Bool) (n : ZMod 30),
+      Isotropic (qor e₃ e₂ eY) (diagFamily n) ↔ (e₃ = e₂ ∧ e₂ = eY) ∧ (n = 5 ∨ n = -5)) ∧
+    (Nat.card (ZMod 3 × ZMod 3) = 3 ^ 2 ∧ ∀ L : AddSubgroup (ZMod 3 × ZMod 3),
+      (∀ x ∈ L, 20 * ((x.1.val : ZMod 60) ^ 2 + (x.2.val : ZMod 60) ^ 2) = 0) → L = ⊥) ∧
+    (Nat.card (ZMod 2 × ZMod 2) = 2 ^ 2 ∧ ∀ L : AddSubgroup (ZMod 2 × ZMod 2),
+      (∀ x ∈ L, 15 * ((x.1.val : ZMod 60) ^ 2 + (x.2.val : ZMod 60) ^ 2) = 0) → L = ⊥) ∧
+    ∀ (e₃ e₂ eY : Bool) (n : ZMod 30), Isotropic (qor (!e₃) (!e₂) (!eY)) (diagFamily n) ↔
+      Isotropic (qor e₃ e₂ eY) (diagFamily n) := by
+  refine ⟨diagFamily_injective, glue_orientations_iff, ⟨by simp, fun L hL => ?_⟩,
+    ⟨by simp, fun L hL => ?_⟩, fun a b c n => ?_⟩
+  · exact (AddSubgroup.eq_bot_iff_forall L).2 fun x hx => su3_order_gt_two x (hL x hx)
+  · exact (AddSubgroup.eq_bot_iff_forall L).2 fun x hx => su2_order_gt_two x (hL x hx)
+  · rw [glue_orientations_iff, glue_orientations_iff]
+    cases a <;> cases b <;> cases c <;> simp
+
 end QOU.StandardModel.HyperchargeWitt

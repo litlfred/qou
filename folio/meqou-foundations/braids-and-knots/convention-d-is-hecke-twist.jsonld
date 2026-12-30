@@ -16,11 +16,10 @@
   "uses": [
     "papers/meqou-foundations/blocks/rem-exclusion-forces-convention-d",
     "papers/meqou-foundations/blocks/thm-vacuum-ring-sqrt-q",
-    "papers/meqou-foundations/blocks/prop-temperley-lieb-sum-open-xxz-chain"
+    "papers/meqou-foundations/blocks/prop-temperley-lieb-sum-open-xxz-chain",
+    "papers/meqou-foundations/blocks/thm-curl-is-twist"
   ],
   "cites": [
-    "references/turaev1994",
-    "references/kassel1995",
     "references/jones1985",
     "references/goodman-delaharpe-jones1989"
   ],

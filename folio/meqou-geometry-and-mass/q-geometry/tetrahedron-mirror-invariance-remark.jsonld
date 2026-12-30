@@ -23,6 +23,7 @@
     "framing",
     "isospin-tower"
   ],
+  "leanRef": "qou:QOU.SchurWeyl.CycleHolonomy.cycle_holonomy_every_item",
   "text": "tetrahedron-mirror-invariance-remark.md",
   "provenance": "authored"
 }

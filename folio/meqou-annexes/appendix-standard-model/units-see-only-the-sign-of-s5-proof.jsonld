@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-annexes/blocks/prop-units-see-only-the-sign-of-s5"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.s5_hom_to_units_swap_eq_swap01",
+  "leanRef": "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.units_see_sign_every_item",
   "text": "units-see-only-the-sign-of-s5-proof.md",
   "provenance": "authored"
 }

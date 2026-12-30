@@ -23,6 +23,7 @@
     "genus",
     "finiteness"
   ],
+  "leanRef": "qou:QOU.Torsion.torus_knot_generators_every_item",
   "text": "torus-knot-generators-proof.md",
   "provenance": "authored"
 }

@@ -23,7 +23,7 @@
     "linked-cluster",
     "separability"
   ],
-  "leanRef": "qou:QOU.Core.CellExpansion.separable_iff_cellTerm",
+  "leanRef": "qou:QOU.Core.CellExpansion.connected_expansion_every_item",
   "text": "cell-expansion-connected.md",
   "provenance": "authored"
 }

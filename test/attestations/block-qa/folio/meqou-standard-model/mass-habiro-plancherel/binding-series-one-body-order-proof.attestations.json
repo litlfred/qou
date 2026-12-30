@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/binding-series-one-body-order-proof",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/binding-series-one-body-order-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b5d03cfe2013",
+          "ts": "4338c0e4556d",
+          "lean": "83e2b474e732",
+          "lean_statement": "9897b992e21e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "9dcd9c4522beaf4e6b543549d4e58770328b1580",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

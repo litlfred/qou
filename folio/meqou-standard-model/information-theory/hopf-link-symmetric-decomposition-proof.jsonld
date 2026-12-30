@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-hopf-link-symmetric-decomposition"
   ],
+  "leanRef": "qou:QOU.HopfSymmetric.hopf_symmetric_every_item",
   "text": "hopf-link-symmetric-decomposition-proof.md",
   "provenance": "authored"
 }

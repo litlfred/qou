@@ -5,4 +5,4 @@
 
 *Then at most one of the terms $B_n$ is non-zero.*
 
-The first condition says that the terms are the periods of an operator of finite rank. The second is a $q$-difference equation of finite depth. Each condition alone allows many series: the first allows every sequence with a constant-coefficient recurrence, and the second allows for example $B_n = 1/((1-q)(1-q^2)\cdots(1-q^n))$ with $R = 1 - x$ over a field. Together they leave only $G = c\,x^k$ with $R = q^k$.
+The first condition says that the terms are the periods of an operator of finite rank. The second is a $q$-difference equation of finite depth. Each condition alone allows many series: the first allows every sequence with a constant-coefficient recurrence, and the second allows for example $B_n = 1/((1-q)(1-q^2)\cdots(1-q^n))$ with $R = 1 - x$ over a field. Together they leave only $G = 0$ and $G = c\,x^k$ with $c \neq 0$ and $R = q^k$.

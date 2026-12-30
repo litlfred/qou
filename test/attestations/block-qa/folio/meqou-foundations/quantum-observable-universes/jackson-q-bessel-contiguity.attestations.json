@@ -597,6 +597,24 @@
         "reviewed_sha": "68031f32c0586642741cfebfcaec38d457fedf93",
         "evidence": "Short sentences; no stalling noun chains."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8381101d42fb",
+          "ts": "f093b2c7b1f4",
+          "lean": "a7137382a817",
+          "lean_statement": "29a644036072"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2aba4c34c7dfc0d178e37185c46afb1dffdae889",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

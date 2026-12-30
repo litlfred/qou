@@ -24,7 +24,7 @@
     "identity",
     "lean"
   ],
-  "leanRef": "qou:QOU.Braiding.coulomb_strong_ratio_q_rational",
+  "leanRef": "qou:QOU.Braiding.coulomb_strong_ratio_every_item",
   "text": "coulomb-strong-ratio-q-rational.md",
   "leanSource": "coulomb-strong-ratio-q-rational.lean",
   "provenance": "authored"

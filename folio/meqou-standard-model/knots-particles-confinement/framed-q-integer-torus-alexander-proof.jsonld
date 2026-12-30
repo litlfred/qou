@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-framed-q-integer-torus-alexander"
   ],
+  "leanRef": "qou:QOU.BraidsAndKnots.QIntegerAlexanderTorus.framed_q_integer_every_item",
   "text": "framed-q-integer-torus-alexander-proof.md",
   "provenance": "authored"
 }

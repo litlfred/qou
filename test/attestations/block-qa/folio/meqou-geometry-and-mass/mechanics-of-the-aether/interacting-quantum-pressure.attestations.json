@@ -23,6 +23,38 @@
         "reviewed_sha": "73cbabe87747f0d41c6b4a3a51ee98c8a2fb938b",
         "evidence": "QOU/Information/InteractingQuantumPressure.lean lean-verify exit 0 sorry-free; (a) boltz_add/boltz_sum/pairEnergy_eq_dot, (b) interactingZ_free/_eq_partitionZ/pairZ_zero, (c) pairEnergy_add_single/pairEnergy_of_solve, (d) insertion_energy/insertion_boltz/interactingZ_step",
         "notes": "Ring-first restatement 2026-12-11: kernel G : V → V → R, entrywise solve/left-inverse in (c), region block as additive self-adjoint scalar-commuting operator with left inverse in (d); narrative updated to match each hypothesis."
+      },
+      {
+        "field_hash": {
+          "md": "4a16e5281ddf",
+          "ts": "7cc6ff79f9dd",
+          "lean": "4b693e90aec9",
+          "lean_statement": "5151357b99e2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2dc83b4626e68d1ca05feefafb8cf4877112caa7",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "4a16e5281ddf",
+          "ts": "7cc6ff79f9dd",
+          "lean": "e6c21067697e",
+          "lean_statement": "97872c7f8f8d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0804733f3edd338a969f76e3b1a08d78fc5550e9",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

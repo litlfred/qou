@@ -55,6 +55,22 @@
         },
         "reviewed_tree": "2c73facc08ce1121d3903863dc818c0acd89e64a",
         "evidence": "Item 1: tritangent_complete, for A an integral domain of characteristic 0 (Touches: three nonzero vectors over A on the curve, tangent line contained, pairwise non-proportional by 2x2 minors, form not constant on the hyperplane). Item 2: tritangents_eq gives equality with the list and ncard = 120 over A; orbit sizes 20,20,20,60 and Weierstrass counts are tritangent_planes, over a field, as the page says. Items 3, 4: IsBring.tritangent_theta and IsBring.mem_tritangents over an algebraically closed field. Proof text follows the Lean: list, theta classes, injectivity, count, transfer to A by clearing denominators."
+      },
+      {
+        "field_hash": {
+          "md": "f612734c2afd",
+          "ts": "9b19c28b99ad",
+          "lean": "cd53a26b5be1",
+          "lean_statement": "0c05575d8042"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "d46d9fe90b3756644660c6deccc78f2ca108150a",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

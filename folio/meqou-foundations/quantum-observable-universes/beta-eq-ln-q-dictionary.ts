@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.Transcendental.Core.BetaDictionary.beta_dictionary_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21249." },
     { kind: "status", date: "2026-12-23", body: "The $O(\\hbar_q^2)$ is replaced by the series and a two-sided bound. Lean: `log_mul_planckTime_bounds` in `QOU/Transcendental/MassTheory/LogHbarBounds.lean`." },
     {
       kind: "note",
@@ -14,6 +15,6 @@ export default proposition({
   title: "The $\\beta = \\ln q$ partition-function dictionary",
   tags: ["partition-function", "markov-trace", "temperature", "wedderburn", "categorical"],
   proofs: ["prf:beta-eq-ln-q-dictionary"],
-  lean: { ref: "qou:QOU.Thermo.boltzmann_energyOf", validation: "not_checked" },
+  lean: { ref: "qou:QOU.Transcendental.Core.BetaDictionary.beta_dictionary_every_item", validation: "not_checked" },
   uses: ["prop:q-exp-entire"],
 });

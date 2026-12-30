@@ -7,7 +7,7 @@ export default proof({
     "eigenvalues, and Reshetikhin–Turaev spin–statistics",
   of: "thm:two-component-seifert-orbital-and-spin-stats",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats.electron_hopf_and_excited_shells_fermionic",
+    ref: "qou:QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats.two_component_seifert_every_item",
     validation: "leanok",
   },
   uses: ["thm:two-component-seifert-orbital-and-spin-stats"],

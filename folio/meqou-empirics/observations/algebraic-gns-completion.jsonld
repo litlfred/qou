@@ -31,6 +31,7 @@
     "temperley-lieb",
     "hilbert-space"
   ],
+  "leanRef": "qou:QOU.SchurWeyl.HeckeStar.markov_hilbert_space_every_item",
   "text": "algebraic-gns-completion.md",
   "provenance": "authored"
 }

@@ -110,6 +110,38 @@
         },
         "reviewed_tree": "f48daa017e62ac33f252553341af6868e3fcf51d",
         "notes": "Read against tr_casimir_D: computation in the regular module over a commutative ring with q, q^2+1, q^4+q^2+1 units; same steps."
+      },
+      {
+        "field_hash": {
+          "md": "71c0cc983158",
+          "ts": "1c645b2cfe85",
+          "lean": "1274735629fb",
+          "lean_statement": "aee888df2cc4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "010ad14da477a5da45d0c960b5bd37d77c7fd027",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "71c0cc983158",
+          "ts": "1c645b2cfe85",
+          "lean": "97c3a4d1949b",
+          "lean_statement": "b61e70558478"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2aba4c34c7dfc0d178e37185c46afb1dffdae889",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

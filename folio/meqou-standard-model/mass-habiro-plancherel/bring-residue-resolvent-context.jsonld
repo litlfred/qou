@@ -27,6 +27,7 @@
     "resolvent",
     "alpha-shift"
   ],
+  "leanRef": "qou:QOU.BraidKnot.ResolventContext.resolvent_context_every_item",
   "text": "bring-residue-resolvent-context.md",
   "provenance": "authored"
 }

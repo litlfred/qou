@@ -521,6 +521,40 @@
         "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
         "evidence": "Full read (two-sentence proof plus an embedded corollary with one display). Clean formal prose: none of the ten constructions is present; the proof ends on the QED box and the corollary on its display. Math verified: g(T(2,9))=(2-1)(9-1)/2=4 and g(T(3,5))=(3-1)(5-1)/2=4, both matching the ambient genus; crossing numbers 9 and 10 are correct by Murasugi min(p(q-1),q(p-1)); [9]_q and [10]_q are Laurent polynomials so the product does lie in R."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c8a62c6ab2fb",
+          "ts": "8b688a8a5bf1",
+          "lean": "fd6bfa416e6f",
+          "lean_statement": "572bb74d156f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "38e08c6ed33e523745640a28496d7f11c8f96877",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "844c1373931e",
+          "ts": "8b688a8a5bf1",
+          "lean": "fd6bfa416e6f",
+          "lean_statement": "572bb74d156f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "c5c0ed1c65083276df7c8f563798951ba9d406b5",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

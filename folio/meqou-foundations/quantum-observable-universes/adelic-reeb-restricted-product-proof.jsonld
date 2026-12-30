@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-adelic-reeb-restricted-product"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.adelic_reeb_squeeze_local_to_global",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.adelic_order_every_item",
   "text": "adelic-reeb-restricted-product-proof.md",
   "provenance": "authored"
 }

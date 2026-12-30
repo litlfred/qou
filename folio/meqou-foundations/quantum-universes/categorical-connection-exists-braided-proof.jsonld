@@ -17,6 +17,7 @@
     "papers/meqou-foundations/blocks/prop-categorical-connection-exists-braided",
     "papers/meqou-foundations/blocks/def-categorical-connection"
   ],
+  "leanRef": "qou:QOU.CategoricalConnection.UniversalCalculus.universal_calculus_every_item",
   "text": "categorical-connection-exists-braided-proof.md",
   "provenance": "authored"
 }

@@ -5,13 +5,17 @@ import Mathlib.LinearAlgebra.BilinearForm.Properties
 
 
 /-!
-# QOU.Core.variational_equations — Three variational equations
+# QOU.Core.variational_equations — Variational equations of the action
 
-From δS_q = 0, three variational equations emerge:
+The theorem `QOU.VariationalEquations.variational_equations` derives two equations from the action:
 
-1. Gravity: R_λ - ½ tr(R_λ) id_A = T_q[∇, ψ]  (Einstein)
-2. Gauge: d_∇ ⋆_q F_∇ = ⋆_q J_ψ  (Yang–Mills, (n−1)-forms)
-3. Matter: D_∇ ψ = 0  (transport)
+1. Matter: `D_∇ ψ = 0` (transport), from the variation of `ψ*`.
+2. Gauge, abelian and on a finite cochain complex: `d₁ᵀ d₁ A = J` (discrete Ampère law), from the
+   variation of the potential.
+
+The gravity equation is not derived here. The structures `GravitationalEquation`, `GaugeEquation`,
+`MatterEquation` and `UnifiedAction` only record data for three equations; they prove nothing about
+an action.
 
 LaTeX label: `prop:variational-equations`
 
@@ -39,8 +43,7 @@ def q_param : R_q := LaurentPolynomial.T 1
 /-- The inverse indeterminate `q⁻¹` of `R_q`. -/
 def q_inv_param : R_q := LaurentPolynomial.T (-1)
 
-/-- **Variational equations**: the three Euler–Lagrange equations
-    from the unified categorical action S_q. -/
+/-- Labels for the three kinds of equation. They carry no derivation from an action. -/
 -- Ref: [leitner2026] §1
 inductive VariationalEquationType
   | gravity    -- Einstein field equation
@@ -101,7 +104,10 @@ theorem matter_eq_zero_source (m : MatterEquation) :
     m.kinematic = 0 := by
   rw [m.equation, m.source_zero]
 
-/-- All three equations emerge from a single variational principle. -/
+/-- Data for a gravity, a gauge and a matter equation with the same parameter `q`. This is a record;
+    it does not say that the three equations follow from one action. In this file the matter equation
+    and the abelian gauge equation are derived (`variational_equations`), and the gravity equation is
+    not. -/
 -- Ref: [leitner2026] §1
 structure UnifiedAction where
   /-- The substrate parameter. (Positivity `0 < q` is archimedean and
@@ -123,7 +129,7 @@ namespace QOU.VariationalEquations
 /-- **Item (3), the transport equation.** If the first variation
 `δ ↦ ⟨D_∇ψ, δ⟩` of the matter term vanishes in every direction and the
 pairing is non-degenerate, then `D_∇ψ = 0`. -/
-theorem transport_of_variation {K M : Type*} [Field K] [AddCommGroup M] [Module K M]
+theorem transport_of_variation {K M : Type*} [CommRing K] [AddCommGroup M] [Module K M]
     (B : LinearMap.BilinForm K M) (hB : B.Nondegenerate) (Dψ : M)
     (h : ∀ δ : M, B Dψ δ = 0) : Dψ = 0 :=
   hB.1 Dψ h
@@ -131,34 +137,46 @@ theorem transport_of_variation {K M : Type*} [Field K] [AddCommGroup M] [Module 
 /-- **First variation of the matter term.** The matter term `ψ* ↦ ⟨D_∇ψ, ψ*⟩` is linear in
 `ψ*`, so its change under `ψ* ↦ ψ* + δ` is `⟨D_∇ψ, δ⟩`; if that change is zero for every `δ`
 and the pairing is non-degenerate, then `D_∇ψ = 0`. -/
-theorem transport_of_first_variation {K M : Type*} [Field K] [AddCommGroup M] [Module K M]
+theorem transport_of_first_variation {K M : Type*} [CommRing K] [AddCommGroup M] [Module K M]
     (B : LinearMap.BilinForm K M) (hB : B.Nondegenerate) (Dψ ψs : M)
     (h : ∀ δ : M, B Dψ (ψs + δ) - B Dψ ψs = 0) : Dψ = 0 :=
   transport_of_variation B hB Dψ (fun δ => by
     have := h δ
     rwa [map_add, add_sub_cancel_left] at this)
 
-/-- **The variational equations (`prop:variational-equations`).** The abelian finite gauge
-equation: on a cochain complex with coboundary `d₁`, twice the gauge action
-`S(A) = ‖d₁ A‖² − 2⟨A, J⟩` changes under `A ↦ A + t a` by `2t⟨d₁ᵀ d₁ A − J, a⟩ + t²‖d₁ a‖²`,
-and the first variation vanishes in every direction iff `d₁ᵀ d₁ A = J` (Ampère). The
-transport equation: if the first variation of the matter term in `ψ*` vanishes in every
-direction and the pairing is non-degenerate, then `D_∇ψ = 0`. -/
-theorem variational_equations {K : Type*} [Field K] {E F : Type*} [Fintype E] [Fintype F]
-    [DecidableEq E] (d1 : Matrix F E K) (J A : E → K)
-    {M : Type*} [AddCommGroup M] [Module K M] (B : LinearMap.BilinForm K M)
-    (hB : B.Nondegenerate) (Dψ ψs : M) :
-    (∀ (a : E → K) (t : K),
-        QOU.Electromagnetism.DiscreteAmpere.gaugeAction d1 J (A + t • a) =
-          QOU.Electromagnetism.DiscreteAmpere.gaugeAction d1 J A
-            + 2 * t * ((d1.transpose.mulVec (d1.mulVec A) - J) ⬝ᵥ a)
-            + t ^ 2 * ((d1.mulVec a) ⬝ᵥ (d1.mulVec a))) ∧
-      ((∀ a : E → K, (d1.transpose.mulVec (d1.mulVec A) - J) ⬝ᵥ a = 0) ↔
-        d1.transpose.mulVec (d1.mulVec A) = J) ∧
-      ((∀ δ : M, B Dψ (ψs + δ) - B Dψ ψs = 0) → Dψ = 0) :=
-  ⟨fun a t => QOU.Electromagnetism.DiscreteAmpere.gaugeAction_expand d1 J A a t,
-    QOU.Electromagnetism.DiscreteAmpere.ampere_euler_lagrange d1 J A,
-    transport_of_first_variation B hB Dψ ψs⟩
+open QOU.Electromagnetism.DiscreteAmpere in
+/-- **The variational equations, every item, over a commutative ring `K`.**
+
+1. `A` is a `K`-algebra with a functional `φ = ∫_A` and an additive map `star` such that `(x, y) ↦ φ(x* y)` is non-degenerate. The
+   action is `S(∇, ψ, p) = Sg ∇ + φ(p · D ∇ ψ)`, where `p` stands for `ψ*` and is varied independently. The change under
+   `ψ* ↦ ψ* + (δψ)*` is exactly `φ((δψ)* · D ∇ ψ)`, and it is `0` for every `δψ` exactly when `D ∇ ψ = 0`.
+2. On a finite cochain complex, `S(A) = ‖d₁ A‖² - 2⟨A, J⟩` has the displayed expansion along `A + t a`. The pairing in the
+   coefficient of `2t` is `0` for every `a` exactly when `d₁ᵀ d₁ A = J`. If `2` is not a zero divisor, the same holds for the
+   coefficient of `t`. -/
+theorem variational_equations {K : Type*} [CommRing K]
+    {A Conn : Type*} [Ring A] [Algebra K A] (φ : A →ₗ[K] K) (star : A →+ A)
+    (hφ : ∀ y : A, (∀ x : A, φ (star x * y) = 0) → y = 0) (D : Conn → A → A) (Sg : Conn → K)
+    {E F : Type*} [Fintype E] [Fintype F] [DecidableEq E] (d1 : Matrix F E K) (J : E → K) :
+    (∀ (nabla : Conn) (ψ p δψ : A),
+      (Sg nabla + φ ((p + star δψ) * D nabla ψ)) - (Sg nabla + φ (p * D nabla ψ)) = φ (star δψ * D nabla ψ)) ∧
+    (∀ (nabla : Conn) (ψ p : A),
+      (∀ δψ, Sg nabla + φ ((p + star δψ) * D nabla ψ) = Sg nabla + φ (p * D nabla ψ)) ↔ D nabla ψ = 0) ∧
+    (∀ (a P : E → K) (t : K), gaugeAction d1 J (P + t • a) =
+      gaugeAction d1 J P + 2 * t * ((d1.transpose.mulVec (d1.mulVec P) - J) ⬝ᵥ a)
+        + t ^ 2 * ((d1.mulVec a) ⬝ᵥ (d1.mulVec a))) ∧
+    (∀ P : E → K, (∀ a : E → K, (d1.transpose.mulVec (d1.mulVec P) - J) ⬝ᵥ a = 0) ↔
+      d1.transpose.mulVec (d1.mulVec P) = J) ∧
+    ((∀ x : K, 2 * x = 0 → x = 0) → ∀ P : E → K,
+      (∀ a : E → K, 2 * ((d1.transpose.mulVec (d1.mulVec P) - J) ⬝ᵥ a) = 0) ↔ d1.transpose.mulVec (d1.mulVec P) = J) := by
+  have h1 : ∀ (nabla : Conn) (ψ p δψ : A),
+      (Sg nabla + φ ((p + star δψ) * D nabla ψ)) - (Sg nabla + φ (p * D nabla ψ)) = φ (star δψ * D nabla ψ) :=
+    fun nabla ψ p δψ => by rw [add_mul, map_add]; ring
+  refine ⟨h1, fun nabla ψ p => ⟨fun h => hφ _ fun x => ?_, fun h δψ => ?_⟩, fun a P t => gaugeAction_expand d1 J P a t,
+    fun P => ampere_euler_lagrange d1 J P, fun h2 P => ⟨fun h => ?_, fun h a => ?_⟩⟩
+  · rw [← h1 nabla ψ p x, h x, sub_self]
+  · rw [h, mul_zero, mul_zero]
+  · exact (ampere_euler_lagrange d1 J P).1 fun a => h2 _ (h a)
+  · rw [(ampere_euler_lagrange d1 J P).2 h a, mul_zero]
 
 -- Ref: [leitner2026] meqou-foundations/quantum-observable-universes/variational-equations.ts
 end QOU.VariationalEquations

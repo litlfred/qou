@@ -10,7 +10,7 @@ In the surreal lift, the inner integrand at $s = t$ evaluates to $1/0^2 = \omega
 
 **Vacuum normalisation.** The empty-link Markov trace evaluates to $\mathrm{tr}_M(1) = z = q^3/(q^2+1)$. At $q = 1 + \varepsilon$, this is exactly $\tfrac12 + \varepsilon + \dfrac{\varepsilon^2}{2(q^2+1)}$, so the correction to the first-order value is a positive infinitesimal of order exactly $\varepsilon^2$. In the unnormalised convention $\mathrm{tr}_M(1) = 1$, normalisation factors become $1/0$. The named-surreal calculus makes these distinctions explicit.
 
-The blow-up calculus respects the :refterm[birthday grading]{#birthday-grading}. The counterterm $C(\omega)$ has the same birthday as $X(\omega)$. Their difference lives at a strictly lower birthday. The standard part collapses it to $\mathbb{R}$. This provides a birthday-graded refinement of BPHZ subtraction, where each subtraction reduces the birthday by a controlled ordinal amount.
+The [birthday grading](#def:birthday-grading) does not measure this subtraction. If the counterterm $C(\omega)$ is chosen so that $X(\omega) - C(\omega)$ is finite, then the standard part of this difference is the renormalised value. The birthday of the difference is at most the natural sum of the two birthdays, but it can be larger than $\omega$: the finite number $4 + 2/\omega$ is born after day $\omega$ ([proof](#rem:birthday-grading-remark)).
 
 The QOU mass formula contains no divergences. The blow-up calculus serves three secondary purposes:
 1. **Möbius energy comparison**: This turns the informal classical $\infty$ into a named $\omega^2$.

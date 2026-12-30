@@ -25,6 +25,7 @@
     "frobenius-hopf-object",
     "conditional-identification"
   ],
+  "leanRef": "qou:QOU.BringsSurface.RegularRepresentationDimension.regular_representation_every_item",
   "text": "euler-characteristic-of-the-regular-representation.md",
   "provenance": "authored"
 }

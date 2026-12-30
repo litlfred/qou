@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-lepton-connector-monodromy"
   ],
-  "leanRef": "qou:QOU.Observations.TauConnectorMonodromy.connector_conj",
+  "leanRef": "qou:QOU.Observations.TauConnectorMonodromy.lepton_connector_every_item",
   "text": "lepton-connector-monodromy-proof.md",
   "provenance": "authored"
 }

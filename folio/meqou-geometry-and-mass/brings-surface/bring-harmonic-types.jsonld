@@ -34,7 +34,7 @@
     "spectral-geometry",
     "combinatorial-map"
   ],
-  "leanRef": "qou:QOU.Brings.HarmonicTypes.class_function_expansion",
+  "leanRef": "qou:QOU.BraidKnotOctonion.BringHarmonicTypes.bring_harmonic_types_every_item",
   "text": "bring-harmonic-types.md",
   "provenance": "authored"
 }

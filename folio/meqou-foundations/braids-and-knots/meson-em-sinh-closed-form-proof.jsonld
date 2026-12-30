@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-meson-em-sinh-closed-form"
   ],
+  "leanRef": "qou:QOU.BraidKnot.meson_EM_every_item",
   "text": "meson-em-sinh-closed-form-proof.md",
   "provenance": "authored"
 }

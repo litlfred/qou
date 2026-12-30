@@ -31,7 +31,7 @@
     "substrate-parameter",
     "categorical"
   ],
-  "leanRef": "qou:QOU.SpectralChartCorrespondence.spectral_chart_correspondence",
+  "leanRef": "qou:QOU.SpectralChartCorrespondence.spectral_chart_every_item",
   "text": "spectral-chart-correspondence.md",
   "leanSource": "spectral-chart-correspondence.lean",
   "provenance": "authored"

@@ -2,12 +2,13 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   label: "lem:bring-map-euler-characteristic",
-  lean: { ref: "qou:QOU.BringsSurface.BringMapChain.bring_chi" },
+  lean: { ref: "qou:QOU.BringsSurface.BringMapChain.bring_map_every_item" },
   title: "Euler characteristic of the Bring map",
   tags: ["euler-characteristic", "brings-surface", "combinatorial-map"],
   uses: ["lem:brings-euler-characteristic"],
   proofs: ["prf:bring-map-euler-characteristic"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.BringsSurface.BringMapChain.bring_map_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21242." },
     {
       kind: "status",
       date: "2026-11-27",

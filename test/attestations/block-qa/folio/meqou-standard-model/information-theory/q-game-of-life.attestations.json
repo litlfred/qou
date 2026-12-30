@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-standard-model/information-theory/q-game-of-life",
-    "path": "folio/meqou-standard-model/information-theory/q-game-of-life"
+    "id": "folio/quantum-observable-universe/information-theory/q-game-of-life",
+    "path": "folio/quantum-observable-universe/information-theory/q-game-of-life"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -133,6 +133,51 @@
         },
         "reviewed_tree": "9e6a2f7b8ff9068ebd22e3972bdacfc78560eac6",
         "evidence": "Only item 2 changed: universality at q = 1 is now stated for finite bit functions, which is reversible_toffoli. Lean ref qGameOfLife_reversible_and_well_defined still proves item 4 and the well-definedness condition as written."
+      },
+      {
+        "field_hash": {
+          "md": "9548137c3ac5",
+          "ts": "248802dc86bd",
+          "lean": "eabd0e91b6b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "6aa6a2a843306b9f57516260f2887a54db443237",
+        "evidence": "Items 1 to 3 now take the ordinary Toffoli gate at q = 1 by definition and the braid for q != 1. qGameOfLife_reversible_and_well_defined proves item 4 for any gates with g^2 = (q - 1/q) g + 1, which covers the crossings and, at q = 1, the Toffoli gate (g^2 = 1), and the zero and sign facts of the well-definedness condition. The limit statement in item 1 is braid_at_one and toffoli_not_braided."
+      },
+      {
+        "field_hash": {
+          "md": "53e8b0c15497",
+          "ts": "253c831e787d",
+          "lean": "eabd0e91b6b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "259be3989695a6fa6f2a51f78ce6f341b580ebfc",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "e27bd57f4e36",
+          "ts": "57930e71ff57",
+          "lean": "eabd0e91b6b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "b0038a092396f2b61fb34f854b7a378c721e1cef",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       },
       {
         "field_hash": {

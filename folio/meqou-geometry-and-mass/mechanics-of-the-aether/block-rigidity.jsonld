@@ -13,13 +13,16 @@
   "label": "prop:block-rigidity",
   "kind": "proposition",
   "title": "Derivations and automorphisms respect the blocks",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-explicit-central-idempotent"
+  ],
   "tags": [
     "inner-automorphism",
     "outer-automorphism",
     "derivation",
     "Wedderburn"
   ],
-  "leanRef": "qou:QOU.Information.block_rigidity",
+  "leanRef": "qou:QOU.GoldmanIwahori.block_rigidity_every_item",
   "text": "block-rigidity.md",
   "provenance": "authored"
 }

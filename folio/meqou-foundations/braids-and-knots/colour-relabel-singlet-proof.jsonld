@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-colour-relabel-singlet"
   ],
+  "leanRef": "qou:QOU.Braiding.ColourRelabel.relabel_singlet_every_item",
   "text": "colour-relabel-singlet-proof.md",
   "provenance": "authored"
 }

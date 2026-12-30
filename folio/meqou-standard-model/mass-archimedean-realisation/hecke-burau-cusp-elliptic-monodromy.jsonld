@@ -19,7 +19,7 @@
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-hecke-burau-cusp-elliptic-monodromy"
   ],
-  "leanRef": "qou:QOU.GaussManin.HeckeBurauCusp.b0_at_cusp",
+  "leanRef": "qou:QOU.GaussManin.HeckeBurauCusp.hecke_burau_every_item",
   "text": "hecke-burau-cusp-elliptic-monodromy.md",
   "provenance": "authored"
 }

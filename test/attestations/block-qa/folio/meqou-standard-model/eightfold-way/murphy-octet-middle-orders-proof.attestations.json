@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/murphy-octet-middle-orders-proof",
+    "path": "folio/quantum-observable-universe/eightfold-way/murphy-octet-middle-orders-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c980ab2b62e0",
+          "ts": "6b2605c18480",
+          "lean": "17b2caa54e22",
+          "lean_statement": "2d4ec25dbca4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2dc83b4626e68d1ca05feefafb8cf4877112caa7",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

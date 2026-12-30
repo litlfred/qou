@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-ohm-local-yang-baxter"
   ],
-  "leanRef": "qou:MathlibExt.Electrical.BraidFamily.ohm_local_yang_baxter",
+  "leanRef": "qou:MathlibExt.Electrical.BraidFamily.ohm_every_item",
   "text": "ohm-local-yang-baxter-proof.md",
   "provenance": "authored"
 }

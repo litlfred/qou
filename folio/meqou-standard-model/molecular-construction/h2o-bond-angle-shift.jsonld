@@ -24,7 +24,7 @@
     "harmonic",
     "lone-pair"
   ],
-  "leanRef": "qou:QOU.Molecular.bond_angle_shift",
+  "leanRef": "qou:QOU.Molecular.bond_angle_every_item",
   "text": "h2o-bond-angle-shift.md",
   "leanSource": "h2o-bond-angle-shift.lean",
   "provenance": "authored"

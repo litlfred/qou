@@ -28,7 +28,7 @@
     "tangent-space",
     "trace"
   ],
-  "leanRef": "qou:QOU.StandardModel.PhotonLieClosure.elem_mem_gW_iff",
+  "leanRef": "qou:QOU.StandardModel.PhotonLieClosure.photon_trace_kernel_every_item",
   "text": "photon-lie-closure-trace-kernel.md",
   "provenance": "authored"
 }

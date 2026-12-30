@@ -22,6 +22,7 @@
   "cites": [
     "references/grcar2011"
   ],
+  "leanRef": "qou:QOU.BraidKnot.ThreeStrandGram.star_form_every_item",
   "text": "markov-gram-star-positive-proof.md",
   "provenance": "authored"
 }

@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-oq-su2-cartan-functional-unique"
   ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.cartan_every_item",
   "text": "oq-su2-cartan-functional-unique-proof.md",
   "provenance": "authored"
 }

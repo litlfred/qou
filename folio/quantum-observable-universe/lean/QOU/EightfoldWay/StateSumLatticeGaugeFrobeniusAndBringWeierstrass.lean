@@ -677,4 +677,34 @@ theorem bring_weierstrass_nondivisibility_obstructions :
 
 end BringWeierstrassSixtyOrbits
 
+/-- **Every item of the surface state-sum page.** Let `d r` be invertible with inverse `dInv r`.
+1. If `V − E + F = 2 − 2g` with `g ≥ 1`, the state sum is `∑ r, d_r^{2 − 2g} w_r`; the cell
+   structures `(30, 60, 24)`, `(24, 60, 30)`, `(4, 30, 20)`, `(1, 8, 1)` all give `∑ r, d_r^{−6} w_r`.
+2. If `C` is cyclically invariant, `g` symmetric and the glued contraction associative, gluing two
+   triangles along either diagonal of a quadrilateral gives the same value.
+3. Subdividing a triangle into three (one more vertex, three more edges, two more faces) does not
+   change the state sum. -/
+theorem state_sum_every_item {R : Type*} [CommRing R] {m : ℕ} :
+    (∀ d dInv w : Fin m → R, (∀ r, d r * dInv r = 1) →
+      (∀ g V E F : ℕ, 1 ≤ g → (V : ℤ) - E + F = 2 - 2 * g →
+        ∑ r, d r ^ V * dInv r ^ E * d r ^ F * w r = ∑ r, dInv r ^ (2 * g - 2) * w r) ∧
+      (∑ r, d r ^ 30 * dInv r ^ 60 * d r ^ 24 * w r = ∑ r, dInv r ^ 6 * w r) ∧
+      (∑ r, d r ^ 24 * dInv r ^ 60 * d r ^ 30 * w r = ∑ r, dInv r ^ 6 * w r) ∧
+      (∑ r, d r ^ 4 * dInv r ^ 30 * d r ^ 20 * w r = ∑ r, dInv r ^ 6 * w r) ∧
+      (∑ r, d r ^ 1 * dInv r ^ 8 * d r ^ 1 * w r = ∑ r, dInv r ^ 6 * w r) ∧
+      ∀ V E F : ℕ, ∑ r, d r ^ (V + 1) * dInv r ^ (E + 3) * d r ^ (F + 2) * w r =
+        ∑ r, d r ^ V * dInv r ^ E * d r ^ F * w r) ∧
+    ∀ (C : Fin m → Fin m → Fin m → R) (g : Fin m → Fin m → R), (∀ i j k, C i j k = C j k i) →
+      (∀ a b, g a b = g b a) →
+      (∀ i j k l, ∑ a, ∑ a', C i j a * g a a' * C a' k l = ∑ b, ∑ b', C j k b * g b b' * C i b' l) →
+      ∀ i j k l, ∑ a, ∑ a', C i j a * g a a' * C a' k l =
+        ∑ b, ∑ b', C j k b * g b b' * C b' l i := by
+  refine ⟨fun d dInv w h => ?_, fun C g hc hs ha i j k l =>
+    fhk_pachner_22_flip_invariance ⟨C, g, hc, hs, ha⟩ i j k l⟩
+  obtain ⟨h1, h2, h3, h4, h5⟩ := stateSum2D_eq_migdalRusakov2D_and_bring_invariance d dInv w h
+  refine ⟨fun g V E F hg e => h1 g V E F (by omega), h2, h3, h4, h5, fun V E F => ?_⟩
+  refine Finset.sum_congr rfl fun r _ => ?_
+  have k : d r ^ 3 * dInv r ^ 3 = 1 := by rw [← mul_pow, h r, one_pow]
+  linear_combination d r ^ V * dInv r ^ E * d r ^ F * w r * k
+
 end QOU.EightfoldWay.StateSumLatticeGaugeFrobeniusAndBringWeierstrass

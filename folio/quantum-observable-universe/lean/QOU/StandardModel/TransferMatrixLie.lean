@@ -23,7 +23,7 @@ matrix and the photon vertex relative to a Lie algebra.
   braid relation `aba = bab`, `(ab⁻¹)³ = a²b²a⁻²b⁻²`, the group commutator of the pure-braid
   generators `A₀₁ = a²`, `A₁₂ = b²`. So the Borromean word `V³` lies in the commutator
   subgroup of the pure braid group, and its leading term in Kohno's associated graded is the
-  Lie bracket `[t₀₁, t₁₂]` (Kohno's theorem is cited, not proved here).
+  Lie bracket `[t₀₁, t₁₂]` (`HeckeTemperleyLieb.KohnoThree.cube_leading`).
 * **R2, `eq_of_braid_of_commutator_central`, `vertex_trivial_of_commutator_central`.** If
   `aba = bab` and the commutator `⁅a, b⁆` commutes with `b`, then `a = b`. Hence every
   map of `B₃` to a group of nilpotency class at most two sends the vertex `ab⁻¹` to `1`: the

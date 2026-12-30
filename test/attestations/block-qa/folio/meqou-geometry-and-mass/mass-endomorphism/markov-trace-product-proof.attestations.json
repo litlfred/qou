@@ -691,6 +691,40 @@
         "evidence": "Speakable.",
         "notes": "SWEEP DAMAGE + CONVENTION-C, reported out of criterion (see the batch findings): 'canonical at $q_0$:' opens a sentence with the bare lowercase 'canonical' substituted for 'Numerically', and the three numbers on that line (z^3 ~ 0.1245, hz^2+z ~ 0.5514, '4.4x off') are all CONVENTION-C values, contradicting the sibling theorem markov-trace-product.md which declares z = q^3/(q^2+1) convention D. Recomputed at the proton pin q0=1.1099785827513808: z_C=0.499320334184 -> z_C^3=0.124491, h z_C^2+z_C=0.551443, ratio 4.43; z_D=0.612688037146 -> z_D^3=0.229995, h z_D^2+z_D=0.691166, ratio 3.005. The 4.4x is load-bearing (it is the caveat's quantitative content) and is 3.0x under production convention D."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "858a0a4e6462",
+          "ts": "9061680cac10",
+          "lean": "e591b405b1f4",
+          "lean_statement": "a0fc380aaf9e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "c129eb759eb189cbf1a694932e8f4f26f970f0f3",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "465cc10a7637",
+          "ts": "9061680cac10",
+          "lean": "e591b405b1f4",
+          "lean_statement": "a0fc380aaf9e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a92ebd0aa376bc4623ed48d8ff9ed79226d6241a",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

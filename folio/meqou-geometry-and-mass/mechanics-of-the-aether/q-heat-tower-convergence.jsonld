@@ -27,7 +27,7 @@
     "convergence",
     "archimedean"
   ],
-  "leanRef": "qou:QOU.Core.HeckeTowerRates.heat_series_summable",
+  "leanRef": "qou:QOU.Core.HeckeTowerRates.heat_series_every_item",
   "text": "q-heat-tower-convergence.md",
   "provenance": "authored"
 }

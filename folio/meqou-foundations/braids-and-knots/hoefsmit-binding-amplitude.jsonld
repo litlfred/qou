@@ -27,7 +27,7 @@
     "q-integer",
     "lepton-meson-bridge"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.hoefsmit_block_hecke_iff",
+  "leanRef": "qou:QOU.BraidsAndKnots.hoefsmit_binding_every_item",
   "text": "hoefsmit-binding-amplitude.md",
   "leanSource": "hoefsmit-binding-amplitude.lean",
   "provenance": "authored"

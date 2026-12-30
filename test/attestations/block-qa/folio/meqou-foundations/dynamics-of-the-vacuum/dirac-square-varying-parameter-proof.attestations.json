@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/dynamics-of-the-vacuum/dirac-square-varying-parameter-proof",
+    "path": "folio/quantum-observable-universe/dynamics-of-the-vacuum/dirac-square-varying-parameter-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4fb3d6097a47",
+          "ts": "9f055af58c48",
+          "lean": "503eb5ef4a8c",
+          "lean_statement": "33b516a62e31"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "d46d9fe90b3756644660c6deccc78f2ca108150a",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "4fb3d6097a47",
+          "ts": "9f055af58c48"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a424efc1b817392b9fdaf817eccd334a6a001475",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

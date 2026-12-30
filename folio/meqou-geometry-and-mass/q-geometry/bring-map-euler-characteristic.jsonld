@@ -24,7 +24,7 @@
     "brings-surface",
     "combinatorial-map"
   ],
-  "leanRef": "qou:QOU.BringsSurface.BringMapChain.bring_chi",
+  "leanRef": "qou:QOU.BringsSurface.BringMapChain.bring_map_every_item",
   "text": "bring-map-euler-characteristic.md",
   "provenance": "authored"
 }

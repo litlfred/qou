@@ -18,6 +18,7 @@
     "papers/meqou-geometry-and-mass/blocks/lem-topological-mass-eigenspace-decomp",
     "papers/meqou-geometry-and-mass/blocks/lem-topological-mass-transient-localisation"
   ],
+  "leanRef": "qou:QOU.LiftingDescent.ArchimedeanBound.topological_mass_archimedean_bound",
   "leanVerified": true,
   "text": "topological-mass-proof.md",
   "provenance": "authored"

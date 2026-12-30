@@ -28,7 +28,7 @@
     "two-row-markov-trace",
     "hecke-algebra"
   ],
-  "leanRef": "qou:QOU.MassCore.H3FrobeniusCasimir.tr_casimir_D",
+  "leanRef": "qou:QOU.MassCore.H3FrobeniusCasimir.h3_casimir_every_item",
   "text": "h3-frobenius-casimir-markov-trace.md",
   "leanSource": "h3-frobenius-casimir-markov-trace.lean",
   "provenance": "authored"

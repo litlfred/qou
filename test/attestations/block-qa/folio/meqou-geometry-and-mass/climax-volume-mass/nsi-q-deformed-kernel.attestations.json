@@ -196,6 +196,38 @@
         "reviewed_at": "2026-12-08T00:06:50.291Z",
         "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
         "evidence": "Read statement, proof and QOU/BraidsAndKnots/nsi_q_deformed_kernel.lean. nsi_q_deformed_kernel: under (K) as the hypothesis hK, |K_cat| exceeds every M near separation |hbar_q| (both signs of hbar via nsi_q_kernel_hard_singularity_abs), over an ordered field with q != 0,1; qDeformedKernel_one is the q=1 reduction the proof mentions. The proof states (K) is assumed. Simplicity of the pole is argued by the factorisation in the narrative."
+      },
+      {
+        "field_hash": {
+          "md": "33dc7807d4de",
+          "ts": "1056498ab9b6",
+          "lean": "8d80fd40a7ad",
+          "lean_statement": "a4f1eefdd74d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "57444c7dc4ca671e46b0a87519a6d1075a173f64",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "33dc7807d4de",
+          "ts": "1056498ab9b6",
+          "lean": "8d80fd40a7ad",
+          "lean_statement": "a4f1eefdd74d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "d5795773f42257e7397933938ce423c6ac96c621",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-rater-strategy-clarity": [

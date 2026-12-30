@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-trace-locality-meets-gs-non-locality"
   ],
+  "leanRef": "qou:QOU.SchurWeyl.MarkovLocality.markov_locality_every_item",
   "text": "trace-locality-meets-gs-nonlocality-proof.md",
   "provenance": "authored"
 }

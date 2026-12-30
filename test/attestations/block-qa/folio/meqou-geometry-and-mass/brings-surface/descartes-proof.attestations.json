@@ -732,6 +732,54 @@
         },
         "reviewed_tree": "833116da4907b53ceb9a2c60bfd3622407f20222",
         "evidence": "Lean compiled with exit 0 (axioms propext, Classical.choice, Quot.sound); page read against the Lean statement on 2026-12-27"
+      },
+      {
+        "field_hash": {
+          "md": "9eeea83841b8",
+          "ts": "6c3febe91053",
+          "lean": "e85a8f1c0699",
+          "lean_statement": "69ca393082d5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1b3809c8068c9e8ab06a799592ccf1146017648e",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "8b2734081059",
+          "ts": "6c3febe91053",
+          "lean": "6b19ea0ad657",
+          "lean_statement": "9142a542262b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "380636469b135cbfef6400a6f2e63492e157fe36",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "8b2734081059",
+          "ts": "6c3febe91053",
+          "lean": "c06b58c94702",
+          "lean_statement": "0d88bc6926d9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "ab071b2ec622b82ff6ad0a61ec1b55442cbbd113",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

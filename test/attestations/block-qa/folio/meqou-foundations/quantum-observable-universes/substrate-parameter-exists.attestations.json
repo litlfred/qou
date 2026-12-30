@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-foundations/quantum-observable-universes/substrate-parameter-exists",
-    "path": "folio/meqou-foundations/quantum-observable-universes/substrate-parameter-exists"
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter-exists",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter-exists"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -231,6 +231,22 @@
         "reviewed_at": "2026-12-08T00:42:26.313Z",
         "reviewed_sha": "bafe5a6303bbbad1885238259c71cb04603a87e8",
         "notes": "aether_parameter_exists_statement takes exactly the stated hypotheses (invertible braiding with T^2 != 1, quadratic relation, lambda+ lambda- = -1, q = lambda+ a unit) and proves the Hecke relation, q^2 != 1, the Hecke relation of T^-1 at q^-1, and, along an injective map into an ordered field with phi q > 0, not-a-root-of-unity and exactly one of q, q^-1 exceeding 1; no sorry/axiom. The derivation of the quadratic relation is a marked remark and Step 1 of the proof says it is not proved; Steps 2-4 explain the argument."
+      },
+      {
+        "field_hash": {
+          "md": "fab967908188",
+          "ts": "fa2177144874",
+          "lean": "3d7a2c80145c",
+          "lean_statement": "5b9cfdd14722"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "44bab85e7f60e2fe7acc7a920f838fd88179f384",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       },
       {
         "field_hash": {

@@ -20,7 +20,7 @@
     "papers/meqou-geometry-and-mass/blocks/rem-shadow-price-rationality",
     "papers/meqou-standard-model/blocks/def-confinement-level"
   ],
-  "leanRef": "qou:QOU.BraidKnot.ConfinementLocalConstancy",
+  "leanRef": "qou:QOU.Transcendental.Confinement.LevelLocallyConstant.level_locally_constant",
   "text": "confinement-local-constancy-proof.md",
   "provenance": "authored"
 }

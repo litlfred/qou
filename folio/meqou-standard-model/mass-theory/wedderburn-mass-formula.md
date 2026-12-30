@@ -19,7 +19,7 @@ $\lambda_i^{\mathrm{alt}} = \varepsilon^{\mathrm{alt}}(X_{(i)})$. Then:*
 2. *$\det M_i = \lambda_i^{\mathrm{sym}}\lambda_i^{\mathrm{alt}}$ and $\operatorname{tr} M_i = \lambda_i^{\mathrm{sym}} + \lambda_i^{\mathrm{alt}}$, so $\lambda_i^{\mathrm{sym}}$ and $\lambda_i^{\mathrm{alt}}$ are the eigenvalues of $M_i$.*
 3. *$\tau_z(X_{(i)}) = z\,(M_i)_{12} + (M_i)_{22}$.*
 
-*At a real point ($R \to \mathbb{R}$) where all $\lambda_i^{\mathrm{sym}}, \lambda_i^{\mathrm{alt}}$ are nonzero, define*
+*At a real point ($R \to \mathbb{R}$) where all $\lambda_i^{\mathrm{sym}}$, $\lambda_i^{\mathrm{alt}}$ and $\tau_z(X_{(i)})$ are nonzero, define*
 
 $$
   \Phi_1 = \sum_i \ln\bigl\lvert z\,(M_i)_{12} + (M_i)_{22} \bigr\rvert,
@@ -60,9 +60,13 @@ no fitted parameter besides $\alpha$.*
 
 *The blocks read here are the two one-dimensional **extremal** blocks $(n)$
 and $(1^n)$, through $\Phi_2$ and $\Phi_3$, together with the Markov-trace
-readout $\Phi_1$. For $n = 3$ the extremal blocks $(3)$, $(2,1)$, $(1^3)$ are
+readout $\Phi_1$. For $n = 3$ the blocks $(3)$, $(2,1)$, $(1^3)$ are
 all the Wedderburn blocks of $H_3(q)$
-([three-parameter decomposition](#prop:three-parameters-wedderburn)).
-For every $n \ge 4$ the blocks $(n)$, $(n-1,1)$, $(1^n)$ are not all of them: $(n-2, 2)$ and $(n-2, 1, 1)$ are further
-partitions of $n$, hence further blocks of the split semisimple $H_n(q)$ at
-generic $q$ \cite[Ch. 7–8]{geckpfeiffer2000}.*
+([three-parameter decomposition](#prop:three-parameters-wedderburn)), of sizes $1$, $2$ and $1$.
+At generic $q$ the algebra $H_n(q)$ is a product of matrix algebras, one for each partition of $n$
+\cite[Ch. 7–8]{geckpfeiffer2000}. For every $n \ge 4$ the blocks $(n)$, $(n-1,1)$, $(1^n)$ are not all of them:
+$(n-2, 2)$ and $(n-2, 1, 1)$ are further partitions of $n$, hence further blocks. Here $q$ is generic when
+$q$ and all $1 - q^m$, $m \neq 0$, are units of $R$ and, for any two partitions $\lambda \neq \mu$ of $n$, the difference
+$\sum_{c \in \lambda} q^{2m\,\mathrm{ct}(c)} - \sum_{c \in \mu} q^{2m\,\mathrm{ct}(c)}$ is a unit for some $m \geq 0$, where the content
+$\mathrm{ct}(c)$ of a box is its column minus its row. Over a field of characteristic $0$ this says that $q \neq 0$ is
+not a root of unity.*

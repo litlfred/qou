@@ -24,7 +24,7 @@
     "pairing",
     "isobaric"
   ],
-  "leanRef": "qou:QOU.Nuclear.WignerRangeFromPairStrength.localized_iff_deep_strength_zero",
+  "leanRef": "qou:QOU.Nuclear.WignerRangeFromPairStrength.wigner_range_every_item",
   "text": "wigner-term-range-active-orbitals.md",
   "provenance": "authored"
 }

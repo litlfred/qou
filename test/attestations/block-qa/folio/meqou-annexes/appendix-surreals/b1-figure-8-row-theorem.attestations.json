@@ -122,6 +122,54 @@
         },
         "reviewed_tree": "dcd2bc9f1d6614b26e53b68e436ee6b6ba0a9201",
         "evidence": "Read against Lean: only a citation of thurston1978 became a link to thm:figure-eight-complement, proved by QOU.Core.FigureEightComplement.figureEight_complement (complement of the drawn figure-eight knot = two regular ideal tetrahedra, complete, volume 2 Cl_2(pi/3)). The statement of this block and its Lean theorem are unchanged and still agree."
+      },
+      {
+        "field_hash": {
+          "md": "f732557a9aba",
+          "ts": "04bab1858f7b",
+          "lean": "fdf065183553",
+          "lean_statement": "f93b552983c0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "c5c0ed1c65083276df7c8f563798951ba9d406b5",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "f732557a9aba",
+          "ts": "04bab1858f7b",
+          "lean": "adb594ddd84f",
+          "lean_statement": "0d6ccdc24e5a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "ab744662cd5eede97e9a0cb69b6a003d9a6fecf0",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "f732557a9aba",
+          "ts": "47d2ef9f9d4e",
+          "lean": "3966bbe44898",
+          "lean_statement": "8f6385d9a0ec"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "af0783388695a209ad99fdc1721abecf0feac6c9",
+        "evidence": "The theorem named in lean.ref states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-statement-integrity": [

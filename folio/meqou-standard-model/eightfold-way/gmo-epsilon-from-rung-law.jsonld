@@ -27,7 +27,7 @@
     "second-order",
     "scope"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.GmoEpsilonFromRungLaw.epsilon_sign_of_rung_law",
+  "leanRef": "qou:QOU.EightfoldWay.GmoEpsilonFromRungLaw.gmo_epsilon_every_item",
   "text": "gmo-epsilon-from-rung-law.md",
   "provenance": "authored"
 }

@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:proton-borromean-assembly-pre-archimedean",
   title: "The proton identity before the archimedean step",
-  lean: { ref: "qou:QOU.MassTheory.ProtonRelation.ProtonBlochRelation.toProtonIdentity" },
+  lean: { ref: "qou:QOU.MassTheory.ProtonRelation.proton_bloch_every_item" },
   uses: [
     "conj:proton-borromean-assembly",
     "prop:muon-lepton-relation-pre-archimedean",
@@ -15,6 +15,7 @@ export default proposition({
   tags: ["proton-mass", "muon-mass", "bloch-group", "pre-archimedean", "ring-first"],
   proofs: ["prf:proton-borromean-assembly-pre-archimedean"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item: QOU.MassTheory.ProtonRelation.proton_bloch_every_item (QOU/MassTheory/ProtonBlochEveryItem.lean); before, it named toProtonIdentity only. Axioms propext, Classical.choice, Quot.sound at most. Issue #21321." },
     {
       kind: "status",
       date: "2026-12-15",

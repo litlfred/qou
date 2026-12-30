@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-color-elliptic"
   ],
+  "leanRef": "qou:QOU.BraidKnotOctonion.ColourCurve.color_elliptic_every_item",
   "text": "color-elliptic-proof.md",
   "provenance": "authored"
 }

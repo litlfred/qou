@@ -32,7 +32,7 @@
     "rapidity",
     "narrowed-probe"
   ],
-  "leanRef": "qou:QOU.VdwPskew.hopf_bar_even_odd_decomposition",
+  "leanRef": "qou:QOU.VdwPskew.vdw_pskew_every_item",
   "text": "vdw-pskew-isolation.md",
   "leanSource": "vdw-pskew-isolation.lean",
   "provenance": "authored"

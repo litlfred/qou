@@ -325,4 +325,148 @@ theorem cupZ_periods (z w : Z1 R) :
   exact Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => by ring
 
 end Cup
+
+section CupEvery
+
+variable {R : Type*} [CommRing R] (h2 : (2 : R) = 0)
+
+/-- The matrix of the cup form in period coordinates: `1` at `((a, j), (b, k))` when `a ≠ b` and
+`j ≠ k`. -/
+def cupMat (p q : Fin 2 × Fin 4) : R := if p.1 ≠ q.1 ∧ p.2 ≠ q.2 then 1 else 0
+
+include h2 in
+theorem cupMat_sq (p r : Fin 2 × Fin 4) :
+    ∑ q, cupMat (R := R) p q * cupMat q r = if p = r then 1 else 0 := by
+  have h : ∀ p r : Fin 2 × Fin 4, (∑ q : Fin 2 × Fin 4, (if p.1 ≠ q.1 ∧ p.2 ≠ q.2 then (1 : ℤ) else 0) *
+      (if q.1 ≠ r.1 ∧ q.2 ≠ r.2 then 1 else 0)) =
+      (if p = r then 1 else 0) + 2 * (if p.1 = r.1 then 1 else 0) := by decide
+  have e := congrArg (Int.cast : ℤ → R) (h p r)
+  push_cast at e
+  simp only [cupMat]
+  rw [h2, zero_mul, add_zero] at e
+  exact e
+
+/-! ## The tables are the fan triangulation
+
+The triangle `t = 3 f + i` lies in the pentagon `f`, its least vertex is the least vertex `v₀` of the
+pentagon, and its other two vertices are `v_{i+1}`, `v_{i+2}` in the order of the boundary. A cochain
+has on each edge the value summed along the arc of the boundary. -/
+
+/-- The least dart of the vertex of the dart `n`. -/
+def lv (n : ℕ) : ℕ := min (min n (rS n)) (min (rS (rS n)) (rS (rS (rS n))))
+/-- The dart `k` steps further round the pentagon. -/
+def stepF (n : ℕ) : ℕ → ℕ
+  | 0 => n
+  | k + 1 => rF (stepF n k)
+/-- The arc of `k` darts from `n` round the pentagon, as a function on darts. -/
+def arcOf (n k m : ℕ) : ℤ := recSum (fun j => if m = stepF n j then 1 else 0) k
+/-- The edge `e` is the edge of the map under the dart `n`, in one of its two directions. -/
+def IsSide (e n : ℕ) : Prop :=
+  (∀ m : Fin 120, arcB e m = arcOf n 1 m) ∨ ∀ m : Fin 120, arcB e m = arcOf (rA n) 1 m
+/-- The edge `e` carries the arc from the vertex `v₀` of `n` to `v_k`; `v₀ v₄` is the last side. -/
+def IsRay (e n k : ℕ) : Prop :=
+  if k = 1 then IsSide e n else if k = 4 then IsSide e (stepF n 4)
+    else ∀ m : Fin 120, arcB e m = arcOf n k m
+instance (e n : ℕ) : Decidable (IsSide e n) := by unfold IsSide; infer_instance
+instance (e n k : ℕ) : Decidable (IsRay e n k) := by unfold IsRay; infer_instance
+
+/-- **The tables are the fan triangulation.** -/
+theorem fan_cert : ∀ t : Fin 72, ∃ n : Fin 120, ft n = t.val / 3 ∧
+    (∀ k : Fin 4, lv n < lv (stepF n (k + 1))) ∧ tri t 0 = lv n ∧ tri t 1 < tri t 2 ∧
+    IsSide (te t 1) (stepF n (t.val % 3 + 1)) ∧
+    ((tri t 1 = lv (stepF n (t.val % 3 + 1)) ∧ tri t 2 = lv (stepF n (t.val % 3 + 2)) ∧
+        IsRay (te t 0) n (t.val % 3 + 1) ∧ IsRay (te t 2) n (t.val % 3 + 2)) ∨
+      (tri t 1 = lv (stepF n (t.val % 3 + 2)) ∧ tri t 2 = lv (stepF n (t.val % 3 + 1)) ∧
+        IsRay (te t 0) n (t.val % 3 + 2) ∧ IsRay (te t 2) n (t.val % 3 + 1))) := by
+  decide +kernel
+
+/-- The `108` edges have different pairs of ends, and every edge is on a triangle (`edge_two`). -/
+theorem edg_injective : ∀ e e' : Fin 108, edg e 0 = edg e' 0 → edg e 1 = edg e' 1 → e = e' := by
+  decide +kernel
+
+section Fan
+
+variable {R : Type*} [CommRing R]
+
+/-- On an edge with the arc of `k` darts from `n` the value is the sum of `z` along the arc. -/
+theorem u_arc (z : Dart → R) (e n k : ℕ) (h : ∀ m : Fin 120, arcB e m = arcOf n k m) :
+    u z e = ∑ j ∈ Finset.range k, ∑ g, (if (code g : ℕ) = stepF n j then z g else 0) := by
+  simp only [u, h, arcOf, recSum_eq]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun g _ => ?_
+  push_cast
+  rw [Finset.sum_mul]
+  exact Finset.sum_congr rfl fun j _ => by split_ifs <;> simp
+
+end Fan
+
+include h2 in
+/-- **Every item of the page.** Over a commutative ring with `2 = 0`: the `72` triangles are
+those of the fan of each pentagon from its least vertex `v₀`, with the vertices `v₀, v_{i+1}, v_{i+2}`,
+and different edges, `108` in number, have different pairs of ends; the cup form is the sum over the
+triangles, and on an edge a cochain has the sum of its values along the arc of the pentagon; `⟨z ⌣ w, [Bring]⟩ = ∑_{a ≠ b} ∑_{j ≠ k} z_{a,j} w_{b,k}`
+for all cocycles; the value depends only on the classes; the matrix of the form in period
+coordinates is its own inverse; and the form is nondegenerate: a cocycle that pairs to zero with
+every cocycle, on either side, is a coboundary. -/
+theorem cup_form_every_item :
+    (∀ t : Fin 72, ∃ n : Fin 120, ft n = t.val / 3 ∧
+      (∀ k : Fin 4, lv n < lv (stepF n (k + 1))) ∧ tri t 0 = lv n ∧ tri t 1 < tri t 2 ∧
+      IsSide (te t 1) (stepF n (t.val % 3 + 1)) ∧
+      ((tri t 1 = lv (stepF n (t.val % 3 + 1)) ∧ tri t 2 = lv (stepF n (t.val % 3 + 2)) ∧
+          IsRay (te t 0) n (t.val % 3 + 1) ∧ IsRay (te t 2) n (t.val % 3 + 2)) ∨
+        (tri t 1 = lv (stepF n (t.val % 3 + 2)) ∧ tri t 2 = lv (stepF n (t.val % 3 + 1)) ∧
+          IsRay (te t 0) n (t.val % 3 + 2) ∧ IsRay (te t 2) n (t.val % 3 + 1)))) ∧
+    (∀ e e' : Fin 108, edg e 0 = edg e' 0 → edg e 1 = edg e' 1 → e = e') ∧
+    (∀ (z : Dart → R) (e n k : ℕ), (∀ m : Fin 120, arcB e m = arcOf n k m) →
+      u z e = ∑ j ∈ Finset.range k, ∑ g, (if (code g : ℕ) = stepF n j then z g else 0)) ∧
+    (∀ (z : Dart → R) (w : Dart → R), cupZ z w = ∑ t : Fin 72, u z (te t 0) * u w (te t 1)) ∧
+    (∀ z w : Z1 R, cupZ (z : Dart → R) w = ∑ p : Fin 2 × Fin 4, ∑ q : Fin 2 × Fin 4,
+      (if p.1 ≠ q.1 ∧ p.2 ≠ q.2 then period2 z p * period2 w q else 0)) ∧
+    (∀ (z w : Z1 R) (f g : C0 R),
+      cupZ ((z : Dart → R) + (d0 f : Dart → R)) ((w : Dart → R) + (d0 g : Dart → R)) = cupZ z w) ∧
+    (∀ p r : Fin 2 × Fin 4, ∑ q, cupMat (R := R) p q * cupMat q r = if p = r then 1 else 0) ∧
+    (∀ z : Z1 R, (∀ w : Z1 R, cupZ (z : Dart → R) w = 0) → ∃ f : C0 R, (z : Dart → R) = d0 f) ∧
+    ∀ w : Z1 R, (∀ z : Z1 R, cupZ (z : Dart → R) w = 0) → ∃ f : C0 R, (w : Dart → R) = d0 f := by
+  have hper : ∀ z : Z1 R, (∀ p, period2 z p = 0) → ∃ f : C0 R, (z : Dart → R) = d0 f := fun z h => by
+    obtain ⟨f, hf⟩ := eq_periods_sub_d0 h2 z
+    refine ⟨-f, ?_⟩
+    rw [hf, map_neg]
+    simp [h]
+  have hsym : ∀ p q : Fin 2 × Fin 4, cupMat (R := R) p q = cupMat q p := fun p q => by
+    simp only [cupMat, ne_comm (a := p.1), ne_comm (a := p.2)]
+  have hinv : ∀ v : Fin 2 × Fin 4 → R, (∀ q, ∑ p, v p * cupMat p q = 0) → ∀ r, v r = 0 := fun v h r => by
+    have h1 : ∑ q, (∑ p, v p * cupMat p q) * cupMat (R := R) q r = v r := by
+      simp only [Finset.sum_mul, mul_assoc]
+      rw [Finset.sum_comm]
+      simp only [← Finset.mul_sum, cupMat_sq h2, mul_ite, mul_one, mul_zero]
+      simp
+    rw [← h1]; simp [h]
+  have hR : ∀ (z : Z1 R) q, cupZ (z : Dart → R) (zR2 q) = ∑ p, period2 z p * cupMat p q := fun z q => by
+    have h := cupZ_periods h2 z ⟨zR2 q, zR2_mem h2 q⟩
+    simp only [period2_zR2 h2, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
+      if_true] at h
+    rw [h]
+    exact Finset.sum_congr rfl fun p _ => by simp only [cupMat]; ring
+  have hL : ∀ (w : Z1 R) p, cupZ (zR2 p : Dart → R) w = ∑ q, period2 w q * cupMat q p := fun w p => by
+    have h := cupZ_periods h2 ⟨zR2 p, zR2_mem h2 p⟩ w
+    rw [Finset.sum_comm] at h
+    simp only [period2_zR2 h2, mul_ite, mul_one, mul_zero, ite_mul, zero_mul, Finset.sum_ite_eq',
+      Finset.mem_univ, if_true] at h
+    rw [h]
+    exact Finset.sum_congr rfl fun q _ => by rw [hsym q p]; simp only [cupMat]; split_ifs <;> ring
+  refine ⟨fan_cert, edg_injective, u_arc, fun _ _ => rfl, fun z w => ?_, fun z w f g => ?_,
+    cupMat_sq h2, fun z h => ?_, fun w h => ?_⟩
+  · rw [cupZ_periods h2]
+    exact Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => by split_ifs <;> ring
+  · have hw : (w : Dart → R) + (d0 g : Dart → R) ∈ Z1 R := by
+      exact (Z1 R).add_mem w.2 (B1_le_Z1 (mem_B1.2 ⟨g, rfl⟩))
+    have e1 : cupZ ((z : Dart → R) + (d0 f : Dart → R)) ((w : Dart → R) + (d0 g : Dart → R)) =
+        cupZ (z : Dart → R) ((w : Dart → R) + (d0 g : Dart → R)) := by
+      rw [← cupL_apply, LinearMap.map_add₂, cupL_apply, cupL_apply, cupZ_d0_left h2 f hw, add_zero]
+    rw [e1, ← cupL_apply, map_add, cupL_apply, cupL_apply, cupZ_d0_right h2 z.2 g, add_zero]
+  · exact hper z (hinv _ fun q => by rw [← hR]; exact h ⟨zR2 q, zR2_mem h2 q⟩)
+  · exact hper w (hinv _ fun p => by rw [← hL]; exact h ⟨zR2 p, zR2_mem h2 p⟩)
+
+end CupEvery
+
 end QOU.BringsSurface.BringH1Cup

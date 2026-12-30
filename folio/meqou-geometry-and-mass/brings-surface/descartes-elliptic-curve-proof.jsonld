@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-descartes-elliptic-curve"
   ],
+  "leanRef": "qou:QOU.Archimedean.descartes_elliptic_curve_every_item",
   "text": "descartes-elliptic-curve-proof.md",
   "provenance": "authored"
 }

@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-murphy-octet-middle-orders"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.MurphyOctetMiddleOrders.gmo_lock_fails_USD",
+  "leanRef": "qou:QOU.EightfoldWay.MurphyOctetMiddleOrders.murphy_orders_every_item",
   "text": "murphy-octet-middle-orders-proof.md",
   "provenance": "authored"
 }

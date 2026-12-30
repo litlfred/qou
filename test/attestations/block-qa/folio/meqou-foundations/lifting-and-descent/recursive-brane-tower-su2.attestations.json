@@ -701,6 +701,56 @@
         "reviewed_sha": "34c9a233637cf2fe4120081bfce029f7116c81d6",
         "evidence": "Full-block read in context (agent:q15): prose parses aloud; no stalling noun chains."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c6fe74b3df11",
+          "ts": "f87d0845e4ae",
+          "lean": "fc33a0be7504",
+          "lean_statement": "982ee43a097d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "7d1d718a13d4b21ea5b24884fda497cca3ca4447",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "c6fe74b3df11",
+          "ts": "f87d0845e4ae",
+          "lean": "06b848a9cca4",
+          "lean_statement": "250347e0457a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "399ad8199ef903c2a4eb75cee815515bcb2d71dc",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "c6fe74b3df11",
+          "ts": "f87d0845e4ae",
+          "lean": "06b848a9cca4",
+          "lean_statement": "250347e0457a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "c0882c1cd38601beabdf6838bb283b76e123d843",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

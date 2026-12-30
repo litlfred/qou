@@ -186,6 +186,24 @@
         "severity": "minor",
         "evidence": "Full-context read of the whole block against this category. Read for aloud-parseability; no noun-chain that stalls when spoken."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bc0bcb3bb35d",
+          "ts": "e7efe2a0f794",
+          "lean": "8b37c357397a",
+          "lean_statement": "8646288db994"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "3bfd1280de9301136a7ec17599232712b9895ede",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

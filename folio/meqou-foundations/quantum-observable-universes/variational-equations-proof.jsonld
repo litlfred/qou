@@ -17,6 +17,7 @@
     "papers/meqou-foundations/blocks/prop-variational-equations",
     "papers/meqou-foundations/blocks/prop-positive-definite-dagger"
   ],
+  "leanRef": "qou:QOU.VariationalEquations.variational_equations",
   "text": "variational-equations-proof.md",
   "provenance": "authored"
 }

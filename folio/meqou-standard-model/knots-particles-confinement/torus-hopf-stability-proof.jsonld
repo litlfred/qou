@@ -18,6 +18,7 @@
     "papers/meqou-standard-model/blocks/def-crossing-energy",
     "papers/meqou-standard-model/blocks/def-hadron"
   ],
+  "leanRef": "qou:QOU.Archimedean.torus_hopf_every_item",
   "text": "torus-hopf-stability-proof.md",
   "provenance": "authored"
 }

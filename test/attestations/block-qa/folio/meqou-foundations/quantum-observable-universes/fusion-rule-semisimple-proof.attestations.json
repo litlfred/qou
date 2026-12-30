@@ -37,6 +37,22 @@
         "reviewed_at": "2026-12-14T22:08:54.138Z",
         "reviewed_sha": "67cbb2738b231ba401ef599140f9051a70232507",
         "evidence": "Re-read after the notation-only change (V -> V0 in C, V = tau(V0) for the fibre; owner card 2026-12-14). The objects and hypotheses are unchanged and still match fusion_of_monoidal_fibre (TLRectFibreFusion.lean:162): IsDomain, hg ([2],[3],[4] units), c*delta=1, injective F into the rank-two fibre, hcomod, hfac/hunit (cup-cap factors through the unit), conclusion End(X⊗X) ≃ₐ K×K; e ↦ (delta,0) is fusionSplit_cupCap."
+      },
+      {
+        "field_hash": {
+          "md": "104fdc728193",
+          "ts": "9f2e5405f229",
+          "lean": "e74e74f7a9f3",
+          "lean_statement": "0e2003b640a6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0804733f3edd338a969f76e3b1a08d78fc5550e9",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

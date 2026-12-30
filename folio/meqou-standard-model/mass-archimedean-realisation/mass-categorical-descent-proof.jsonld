@@ -19,7 +19,7 @@
     "papers/meqou-standard-model/blocks/thm-wedderburn-mass-formula",
     "papers/meqou-foundations/blocks/prop-hecke-semisimple-criterion"
   ],
-  "leanRef": "qou:QOU.MassTheory.DescentReadout.Markov.atomReadout_cocentre",
+  "leanRef": "qou:QOU.MassTheory.DescentReadout.mass_categorical_descent_every_item",
   "text": "mass-categorical-descent-proof.md",
   "provenance": "authored"
 }

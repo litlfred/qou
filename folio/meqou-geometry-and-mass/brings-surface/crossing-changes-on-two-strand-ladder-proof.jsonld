@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-crossing-changes-on-two-strand-ladder"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.two_strand_ladder_distance",
+  "leanRef": "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.two_strand_ladder_every_item",
   "text": "crossing-changes-on-two-strand-ladder-proof.md",
   "provenance": "authored"
 }

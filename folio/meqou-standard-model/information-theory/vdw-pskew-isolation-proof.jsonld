@@ -17,6 +17,7 @@
     "papers/meqou-standard-model/blocks/prop-vdw-pskew-isolation",
     "papers/meqou-standard-model/blocks/prop-hopf-link-symmetric-decomposition"
   ],
+  "leanRef": "qou:QOU.VdwPskew.vdw_pskew_every_item",
   "text": "vdw-pskew-isolation-proof.md",
   "provenance": "authored"
 }

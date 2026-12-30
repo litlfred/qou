@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/lem-pn-crossing-trace-average"
   ],
-  "leanRef": "qou:QOU.Confinement.PnCrossing.pn_trace_average",
+  "leanRef": "qou:QOU.Confinement.PnCrossing.pn_crossing_every_item",
   "text": "pn-crossing-trace-average-proof.md",
   "provenance": "authored"
 }

@@ -69,4 +69,20 @@ theorem strandCount_of_genus (n g : ℕ)
     (hn : n = g + 1) : n = 5 := by
   rw [hn, bring_genus_eq_four g hg]
 
+open QOU.BringsSurface.BringMapChain CombinatorialMapEuler in
+/-- **Every item of the page.** If the relabellings of `n` strands are in bijection with `S₅`, then
+`n = 5`, which is odd, and three colour strands leave two; the second route: if `n - 1` is the genus
+of the Bring map, with `χ = -6 = 2 - 2g`, then `g = 4` and `n = 5`. -/
+theorem strand_count_every_item :
+    (∀ n : ℕ, Nonempty (Equiv.Perm (Fin n) ≃ Equiv.Perm (Fin 5)) ↔ n = 5) ∧
+    (∀ n : ℕ, Nonempty (Equiv.Perm (Fin n) ≃ Equiv.Perm (Fin 5)) → Odd n ∧
+      ∀ colour isospin : ℕ, colour + isospin = n → colour = 3 → isospin = 2) ∧
+    (numCycles σ : ℤ) - numCycles α + numCycles (σ * α) = -6 ∧
+    ∀ n g : ℕ, (numCycles σ : ℤ) - numCycles α + numCycles (σ * α) = 2 - 2 * g → n = g + 1 →
+      g = 4 ∧ n = 5 := by
+  refine ⟨fun n => ⟨fun ⟨e⟩ => strandCount_eq_five e, fun h => ⟨by rw [h]⟩⟩, fun n ⟨e⟩ => ?_, bring_chi,
+    fun n g hg hn => ⟨bring_genus_eq_four g hg, strandCount_of_genus n g hg hn⟩⟩
+  obtain rfl := strandCount_eq_five e
+  exact ⟨five_odd, fun c i h hc => isospin_count c i h hc⟩
+
 end QOU.StandardModel.StrandCount

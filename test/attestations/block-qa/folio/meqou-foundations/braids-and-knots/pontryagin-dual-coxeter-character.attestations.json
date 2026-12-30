@@ -121,6 +121,22 @@
         "reviewed_sha": "993ab3fdbebfeb432cfc17cb9443c6cff70c132d",
         "evidence": "QOU.BraidsAndKnots.pontryagin_dual_coxeter_character (pontryagin-dual-coxeter-character.lean:204), n >= 2: abelianizationPermEquivSign : Abelianization (Perm (Fin n)) ≃* ℤˣ sending [g] to sign g (S_n^ab ≅ Z/2, line 189, via commutator_perm_eq_alternatingGroup for every n); every character S_n^ab →* ℂˣ is 1 or sign∘iso; sign∘iso ≠ 1. So Hom(S_n^ab, ℂˣ) = {1, sign} ≅ Z/2 with sign the unique non-trivial character: exactly the statement. Compiles sorry-free (scripts/lean-verify.sh).",
         "notes": "Independent reviewer (did not author this block or its Lean); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "10d4e23ab521",
+          "ts": "486442dd34d8",
+          "lean": "bfb3913ca3c3",
+          "lean_statement": "bd424ce656f2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "ab744662cd5eede97e9a0cb69b6a003d9a6fecf0",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-statement-integrity": [

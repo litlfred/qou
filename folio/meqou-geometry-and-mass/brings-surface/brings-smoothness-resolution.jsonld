@@ -23,7 +23,7 @@
     "branch-point",
     "color"
   ],
-  "leanRef": "qou:QOU.BringsSurface.bring_transverse_in_P4",
+  "leanRef": "qou:QOU.BraidKnotOctonion.BringSmoothRing.bring_smooth_every_item",
   "text": "brings-smoothness-resolution.md",
   "leanSource": "brings-smoothness-resolution.lean",
   "provenance": "authored"

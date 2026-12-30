@@ -32,7 +32,7 @@
     "covariance",
     "ring-first"
   ],
-  "leanRef": "qou:QOU.QuantumGroup.CovariantQLaplacian.transfer_commute_casimir",
+  "leanRef": "qou:QOU.QuantumGroup.CovariantQLaplacian.transfer_commutes_every_item",
   "text": "transfer-commutes-q-laplacian.md",
   "provenance": "authored"
 }

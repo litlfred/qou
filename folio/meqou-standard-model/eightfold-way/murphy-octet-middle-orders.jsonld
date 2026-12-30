@@ -28,7 +28,7 @@
     "lambda-sigma",
     "scope"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.MurphyOctetMiddleOrders.lambda_order_of_orientation",
+  "leanRef": "qou:QOU.EightfoldWay.MurphyOctetMiddleOrders.murphy_orders_every_item",
   "text": "murphy-octet-middle-orders.md",
   "provenance": "authored"
 }

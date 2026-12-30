@@ -29,7 +29,7 @@
     "stokes",
     "five-two"
   ],
-  "leanRef": "qou:QOU.QBeta.FiveTwoIndex.stokes52_matches_S0px52",
+  "leanRef": "qou:QOU.QBeta.FiveTwoIndex.constants_every_item",
   "text": "fivetwo-constants-from-index.md",
   "provenance": "authored"
 }

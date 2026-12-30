@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/wigner-coefficient-from-channel-split-proof",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/wigner-coefficient-from-channel-split-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bfd1a05ddb5f",
+          "ts": "17533a6369b1",
+          "lean": "0c67e643a995",
+          "lean_statement": "eba4f023a697"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "b9ffcf23d44e48e235419633e7f8d06443370d68",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "e926e7c32d8e",
+          "ts": "17533a6369b1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d6d198c3676cdfbccc130664c2e8cab8212f1f4",
+        "evidence": "The theorem named in lean.ref states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

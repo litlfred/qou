@@ -22,6 +22,7 @@
     "mean-value-theorem",
     "deformed-saddle"
   ],
+  "leanRef": "qou:QOU.QBeta.FiveTwoDeformedSaddle.envelope_every_item",
   "text": "fivetwo-envelope-transport-proof.md",
   "provenance": "authored"
 }

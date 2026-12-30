@@ -24,6 +24,7 @@
     "s5",
     "conditional"
   ],
+  "leanRef": "qou:QOU.BringsSurface.ColourInvariantPieces.colour_invariant_every_item",
   "text": "rem-colour-invariant-h1-vanishes.md",
   "provenance": "authored"
 }

@@ -27,7 +27,7 @@
     "vertex",
     "golden-ratio"
   ],
-  "leanRef": "qou:QOU.MassTheory.Backing.PhotonVertexSl2.photon_vertex_sl2",
+  "leanRef": "qou:QOU.Transcendental.MassTheory.photon_vertex_sl2_every_item",
   "text": "photon-vertex-sl2.md",
   "provenance": "authored"
 }

@@ -5,6 +5,5 @@ export default remark({
   title: "The curl is the time operator in a ribbon category",
   tags: ["category-theory", "braid", "ribbon", "markov"],
   interprets: "thm:markov-moves-trace-identities",
-  uses: ["thm:markov-moves-trace-identities"],
-  cites: ["turaev1994", "kassel1995", "egno2015"],
+  uses: ["thm:markov-moves-trace-identities", "thm:curl-is-twist"],
 });

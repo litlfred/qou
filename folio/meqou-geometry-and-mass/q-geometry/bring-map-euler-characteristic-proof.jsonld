@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/lem-bring-map-euler-characteristic"
   ],
+  "leanRef": "qou:QOU.BringsSurface.BringMapChain.bring_map_every_item",
   "text": "bring-map-euler-characteristic-proof.md",
   "provenance": "authored"
 }

@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-bond-network-trace-lower-bound"
   ],
-  "leanRef": "qou:QOU.Nuclear.BondNetwork.traceT_lower",
+  "leanRef": "qou:QOU.Nuclear.BondNetwork.bond_network_every_item",
   "text": "bond-network-trace-lower-bound-proof.md",
   "provenance": "authored"
 }

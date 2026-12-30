@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-joint-galois-braid-figure-8-verified"
   ],
-  "leanRef": "qou:QOU.BringsSurface.HoefsmitBarSelfDual.figure_8_bar_equivariant",
+  "leanRef": "qou:QOU.BringsSurface.HoefsmitBarSelfDual.bar_braid_every_item",
   "text": "joint-galois-braid-figure-8-verified-proof.md",
   "provenance": "authored"
 }

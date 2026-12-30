@@ -25,7 +25,7 @@
     "holonomy",
     "electroweak"
   ],
-  "leanRef": "qou:QOU.StandardModel.BringStokesArea.stokes_area_on_bring",
+  "leanRef": "qou:QOU.StandardModel.BringStokesArea.stokes_area_every_item",
   "text": "stokes-area-on-bring.md",
   "provenance": "authored"
 }

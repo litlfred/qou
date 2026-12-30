@@ -29,7 +29,7 @@
     "cup-cap",
     "tree"
   ],
-  "leanRef": "qou:QOU.Nuclear.BondedNucleusElement.tr_bondedElement",
+  "leanRef": "qou:QOU.Nuclear.BondedNucleusElement.bonded_tree_every_item",
   "text": "bonded-tree-trace.md",
   "provenance": "authored"
 }

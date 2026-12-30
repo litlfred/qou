@@ -10,4 +10,5 @@ export default proof({
     "prop:h3-markov-wenzl-weights",
     "meqou-foundations:prop:hoefsmit-seminormal-form",
   ],
+  lean: { ref: "qou:QOU.BraidKnot.ThreeStrandGram.star_form_every_item" },
 });

@@ -17,6 +17,7 @@
     "papers/meqou-standard-model/blocks/lem-degree-one-braid-trivial-volume",
     "papers/meqou-geometry-and-mass/blocks/thm-closed-braid-simplicial-volume"
   ],
+  "leanRef": "qou:QOU.Photon.degree_one_braid_every_item",
   "text": "degree-one-braid-trivial-volume-proof.md",
   "provenance": "authored"
 }

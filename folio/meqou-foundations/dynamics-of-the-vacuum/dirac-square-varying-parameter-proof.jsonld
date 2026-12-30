@@ -15,7 +15,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-dirac-square-varying-parameter"
   ],
-  "leanRef": "qou:QOU.PreTranscription.T2DiracVaryingParameter.dirac_square_varying_parameter",
+  "leanRef": "qou:QOU.PreTranscription.T2DiracVaryingParameter.dirac_varying_every_item",
   "leanVerified": true,
   "text": "dirac-square-varying-parameter-proof.md",
   "provenance": "authored"

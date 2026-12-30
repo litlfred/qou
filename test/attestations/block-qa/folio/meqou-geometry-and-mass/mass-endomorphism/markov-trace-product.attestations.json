@@ -55,6 +55,38 @@
         "reviewed_at": "2026-12-07T23:38:46.299Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "evidence": "markov_trace_product (MarkovTraceProduct.lean) proves tr(chainListWord) = prod (z a_i + b_i) for every Markov trace from the Markov axiom by induction, as the narrative does; a_i, b_i are the reduced letters a_i sigma_i + b_i the statement introduces. Rotation invariance is tr_mul_comm. The counterexample sigma0 sigma1 sigma0 sigma1 is tr_interleaved_sigma01_sq_sub_grouped and markov_interleaved_defect_cleared (BlockMultiplicativityVFree.lean)."
+      },
+      {
+        "field_hash": {
+          "md": "8d47c7ba91ff",
+          "ts": "9199d0b7497b",
+          "lean": "e591b405b1f4",
+          "lean_statement": "a0fc380aaf9e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "c129eb759eb189cbf1a694932e8f4f26f970f0f3",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "8d47c7ba91ff",
+          "ts": "9199d0b7497b",
+          "lean": "e591b405b1f4",
+          "lean_statement": "a0fc380aaf9e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a92ebd0aa376bc4623ed48d8ff9ed79226d6241a",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "milnor-amalgamated-flow": [

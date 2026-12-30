@@ -18,6 +18,7 @@
     "papers/meqou-foundations/blocks/prop-colour-singlet-flavour-generator",
     "papers/meqou-foundations/blocks/prop-colour-relabel-singlet"
   ],
+  "leanRef": "qou:QOU.Braiding.ColourRelabel.braid_commuting_every_item",
   "text": "colour-braid-commuting-singlet-proof.md",
   "provenance": "authored"
 }

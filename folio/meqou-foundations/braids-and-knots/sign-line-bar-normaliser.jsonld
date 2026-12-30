@@ -29,7 +29,7 @@
     "kazhdan-lusztig",
     "bar-involution"
   ],
-  "leanRef": "qou:QOU.MassTheory.ProtonNormaliserBarSchur.bar_normaliser_vs_production",
+  "leanRef": "qou:QOU.SchurWeyl.SignLineBar.sign_line_every_item",
   "text": "sign-line-bar-normaliser.md",
   "provenance": "authored"
 }

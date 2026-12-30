@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-closed-bond-cycle-negative-trace"
   ],
-  "leanRef": "qou:QOU.Nuclear.BondWordReadingsTrace.tr_ggE_neg",
+  "leanRef": "qou:QOU.Nuclear.BondWordReadingsTrace.closed_bond_cycle_every_item",
   "text": "closed-bond-cycle-negative-trace-proof.md",
   "provenance": "authored"
 }

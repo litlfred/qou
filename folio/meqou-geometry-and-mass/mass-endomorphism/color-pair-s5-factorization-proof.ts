@@ -14,4 +14,5 @@ export default proof({
         "of the three parts is in the derivation block that follows the statement.",
     },
   ],
+  lean: { ref: "qou:QOU.MassEndomorphism.color_pair_every_item" },
 });

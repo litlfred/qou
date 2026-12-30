@@ -9,5 +9,5 @@ export default proof({
     "prop:muon-lepton-relation-pre-archimedean",
     "meqou-foundations:prop:pre-archimedean-figure-eight-bloch-class",
   ],
-  lean: { ref: "qou:QOU.MassTheory.ProtonRelation.ProtonBlochRelation.eq_two_pin" },
+  lean: { ref: "qou:QOU.MassTheory.ProtonRelation.proton_bloch_every_item" },
 });

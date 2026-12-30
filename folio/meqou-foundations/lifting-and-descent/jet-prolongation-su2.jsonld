@@ -24,6 +24,7 @@
     "frobenius-hopf",
     "prolongation"
   ],
+  "leanRef": "qou:QOU.BraidKnot.SL2Coordinate.jet_every_item",
   "text": "jet-prolongation-su2.md",
   "provenance": "authored"
 }

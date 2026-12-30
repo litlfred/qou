@@ -32,7 +32,7 @@
     "symmetry",
     "linear-programming"
   ],
-  "leanRef": "qou:QOU.Knot.M004AngleStructure.fixed_iff_line",
+  "leanRef": "qou:QOU.Knot.M004AngleStructure.symmetric_optimum_every_item",
   "text": "m004-angle-structure-symmetric-optimum.md",
   "provenance": "authored"
 }

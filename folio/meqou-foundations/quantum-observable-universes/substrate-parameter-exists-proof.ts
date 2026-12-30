@@ -4,6 +4,7 @@ export default proof({
   label: "prf:aether-parameter-exists",
   renamedFrom: ["prf:substrate-parameter-exists"],
   title: "Proof of existence of the aether deformation parameter",
+  lean: { ref: "qou:QOU.Core.ParameterOrdered.parameter_exists_every_item" },
   uses: [
     "thm:aether-parameter-exists",
     "prop:braiding-eigenvalue-extraction",

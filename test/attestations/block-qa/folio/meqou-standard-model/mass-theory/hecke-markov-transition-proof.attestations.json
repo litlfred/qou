@@ -721,6 +721,40 @@
         "evidence": "Short proof sentences; reads aloud.",
         "notes": "FIXED inline (typo, pure prose): \"peeling generators / From right to left\" -> \"peeling generators / from right to left\" (spurious mid-sentence capital). $$ delimiters re-verified balanced. Separate (non-trap) findings, verified: (1) recomputed the Shannon entropy at the proton pin q_0 = 1.1099785827513808: p_+ = 0.5519818550, p_- = 0.4480181450, H = 0.6877331765 vs ln 2 = 0.6931471806, i.e. 99.22% of the maximum — \"close to the maximum ln 2\" is CORRECT. (2) \"the canonical evaluation is given in Chapter 7\" reads as the documented canonical-for-numerical token substitution (\"the numerical evaluation\"). (3) The same sentence hard-codes \"Chapter 7\" for a link targeting #chap:observations, but the paper manifest annotates observations as Ch 14 (Chapter 7 in the current ordering is a different chapter). Proposed fix: drop the hard-coded number and cite the chapter by name/label."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "50357fee3895",
+          "ts": "0367f23df90f",
+          "lean": "cd83b2759333",
+          "lean_statement": "aa7cfa596714"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "ab744662cd5eede97e9a0cb69b6a003d9a6fecf0",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "60b1e1860003",
+          "ts": "0367f23df90f",
+          "lean": "25118121fe78",
+          "lean_statement": "aa7cfa596714"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1aff17824d89f385a1ed7a581504a2027d1ea9f1",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

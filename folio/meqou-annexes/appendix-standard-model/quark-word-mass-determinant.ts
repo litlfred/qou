@@ -16,10 +16,11 @@ export default proposition({
     "prose:sm-params-theta-qcd",
   ],
   lean: {
-    ref: "qou:QOU.StandardModel.QuarkWords.det_square_of_generation_weights",
+    ref: "qou:QOU.StandardModel.QuarkWords.quark_word_determinant_every_item",
   },
   tags: ["standard-model", "quarks", "strong-cp"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item: QOU.StandardModel.QuarkWords.quark_word_determinant_every_item (QOU/StandardModel/QuarkWordDeterminantEveryItem.lean); before, it named det_square_of_generation_weights only. Axioms propext, Classical.choice, Quot.sound at most. Issue #21321." },
     {
       kind: "status",
       date: "2026-12-05",
@@ -37,7 +38,7 @@ export default proposition({
       kind: "status",
       date: "2026-12-26",
       body:
-        "Premise restated (owner card 2026-12-26, \"Per-generation weights + Lean PR\", decision " +
+        "(Superseded 2026-12-28.) Premise restated (owner card 2026-12-26, \"Per-generation weights + Lean PR\", decision " +
         "cmsg_01CLiYvjTLE97k3bqmy2GDQM1uHMv7qCcTpoAKP3aw8ppu): shared weights w+, w- replaced by a " +
         "per-generation dual pair x_k, x_k^-1 (massUpGen, massDownGen). The square and theta-bar = 0 " +
         "hold (det_square_of_generation_weights, det_product_nonneg_of_generation_weights, " +

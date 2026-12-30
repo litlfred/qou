@@ -26,7 +26,7 @@
     "convolution",
     "dual-coalgebra"
   ],
-  "leanRef": "qou:QOU.Core.LaplaceProductObstruction.dualLaplace_ring_iso",
+  "leanRef": "qou:QOU.Core.LaplaceProductObstruction.dual_laplace_every_item",
   "text": "categorical-laplace-dual.md",
   "provenance": "authored"
 }

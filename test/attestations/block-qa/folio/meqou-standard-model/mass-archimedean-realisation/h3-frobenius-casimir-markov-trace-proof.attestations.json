@@ -38,6 +38,36 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-17 review: list of Lean declaration names removed; associativity sentence reworded (still cited as a standard fact). No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Proof states both gaps explicitly; steps follow; c_lambda d_lambda = 6 at q = 1 is consistent."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "152307d9baf4",
+          "ts": "a93512bfb587"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "010ad14da477a5da45d0c960b5bd37d77c7fd027",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "152307d9baf4",
+          "ts": "a93512bfb587"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2aba4c34c7dfc0d178e37185c46afb1dffdae889",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

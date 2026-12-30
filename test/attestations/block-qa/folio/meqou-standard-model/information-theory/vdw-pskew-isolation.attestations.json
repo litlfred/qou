@@ -86,6 +86,22 @@
         "reviewed_at": "2026-12-09T23:26:55.956Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "Verified 1-to-1 against QOU.VdwPskew.hopf_bar_even_odd_decomposition and vdw_is_bar_odd_residual (vdw-pskew-isolation.lean:56,66, sorry-free over [CommRing R]): 2*(q^2*a + qi^2*b) = (q^2 + qi^2)*(a + b) + (q^2 - qi^2)*(a - b) and bar-odd residual isolation under a + b = 1."
+      },
+      {
+        "field_hash": {
+          "md": "dc47887cb8b7",
+          "ts": "7c480d635e97",
+          "lean": "259da483471d",
+          "lean_statement": "3607ff0f0414"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2d4ad4dc1099d8621b2524934ca2bfedda904f53",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-statement-integrity": [

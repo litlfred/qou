@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-spectral-chart-correspondence"
   ],
+  "leanRef": "qou:QOU.SpectralChartCorrespondence.spectral_chart_every_item",
   "text": "spectral-chart-correspondence-proof.md",
   "provenance": "authored"
 }

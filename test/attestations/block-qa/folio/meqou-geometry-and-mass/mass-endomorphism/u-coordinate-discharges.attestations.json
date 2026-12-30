@@ -675,6 +675,24 @@
         "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
         "evidence": "Full read (remark, ~2.0kB). All six table identities re-derived symbolically and every one is exact: b^2 = [3]_q/[2]_q^2 = (u^2+u+1)/(u+1)^2; dim_q^2 V_{(2,1)} = [2]_q^2 = u+2+u^{-1}; q(q-q^{-1}) = u-1; sigma eigenvalues squared q^2 = u and q^{-2} = u^{-1}; sum of squared q-dimensions 1 + [2]_q^2 + 1 = u+4+u^{-1}. Mathematically the cleanest block in the batch."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4f71d900f765",
+          "ts": "aa2e917e987f",
+          "lean": "9a37df0b3edf",
+          "lean_statement": "c99e3f4ebe4b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "7d8ff31034b543a99fab32a8a0be4493ec370759",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

@@ -751,6 +751,54 @@
         "reviewed_at": "2026-12-07T19:04:13.031Z",
         "reviewed_sha": "1a9f91891e6ef84b50d66e7753a0f10ba120a59f",
         "notes": "Statement fix 14: the unproved heat-kernel decomposition (old part 1) moved to conj:q-heat-kernel-spectral-decomposition; the proposition is now the content-Casimir eigenvalue formula only, and lean.ref is QOU.reeb_weight_summand_eq_symInt. The narrative's eigenvalue computation on a Jucys-Murphy weight vector matches reeb_weight_summand_eq_symInt together with the library reebLaplacianB_smul_of_weight (summand (a-b)(qa - q^-1 b)) and contentCasimir_comm_σ (centrality). The Reeb-holonomy identification of the full twists is an assumption the proof states, and the weight-1 argument is a short derivation in the narrative, not in Lean."
+      },
+      {
+        "field_hash": {
+          "md": "47a0aa02a25d",
+          "ts": "18009c8fe10d",
+          "lean": "0f0c0a50163b",
+          "lean_statement": "1ac06dfc160e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "c5c0ed1c65083276df7c8f563798951ba9d406b5",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "47a0aa02a25d",
+          "ts": "18009c8fe10d",
+          "lean": "3567a6b161c1",
+          "lean_statement": "a05b324d9152"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "ab744662cd5eede97e9a0cb69b6a003d9a6fecf0",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "47a0aa02a25d",
+          "ts": "18009c8fe10d",
+          "lean": "3567a6b161c1",
+          "lean_statement": "a05b324d9152"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1aff17824d89f385a1ed7a581504a2027d1ea9f1",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

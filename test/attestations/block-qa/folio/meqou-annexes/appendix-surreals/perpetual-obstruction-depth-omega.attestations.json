@@ -726,6 +726,40 @@
         "reviewed_sha": "3e49f58e1fa5d5c2efdf9a964179fd4213f0194e",
         "evidence": "Prose parses aloud; no noun-chain stalls"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4d500fd8678c",
+          "ts": "4180c283070e",
+          "lean": "c76974625ed5",
+          "lean_statement": "ead78c12fdf4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "af882bab39185c3635a234ac16bdac2bac982eae",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "2a11d044b963",
+          "ts": "4180c283070e",
+          "lean": "c76974625ed5",
+          "lean_statement": "ead78c12fdf4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "af91537d74b6dfce189754d2026e9c813b8b89b4",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

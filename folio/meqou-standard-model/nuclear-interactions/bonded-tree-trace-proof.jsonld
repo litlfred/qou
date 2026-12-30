@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-bonded-tree-trace"
   ],
-  "leanRef": "qou:QOU.Nuclear.BondedNucleusElement.tr_bondedElement",
+  "leanRef": "qou:QOU.Nuclear.BondedNucleusElement.bonded_tree_every_item",
   "text": "bonded-tree-trace-proof.md",
   "provenance": "authored"
 }

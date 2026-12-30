@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/bring-reflection-parity-proof",
+    "path": "folio/quantum-observable-universe/brings-surface/bring-reflection-parity-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6dffc737978d",
+          "ts": "a8e10714e594",
+          "lean": "3ae2609d5f7b",
+          "lean_statement": "73cf15994c3c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a2e7e87fdaffbe1be2c4b8208511fb03955224a4",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "6dffc737978d",
+          "ts": "a8e10714e594",
+          "lean": "d8bad7e845c0",
+          "lean_statement": "825084f6406c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "c5c0ed1c65083276df7c8f563798951ba9d406b5",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

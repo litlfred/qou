@@ -220,4 +220,29 @@ theorem spanningTrees_ratio [DecidablePred (SimpleGraph.IsTree (V := Fin 30))]
   rw [bring_spanningTrees, bringDual_spanningTrees]
   norm_num
 
+/-- **Every item of the page.** `Γ` has `30` vertices of degree `4` and `60` edges; `Γ*` has `24`
+vertices of degree `5`. The numbers of spanning trees are `2²⁵ 3⁴ 5³ 7⁴` and `2²⁵ 3⁴ 5⁷`, they are
+the determinants of the reduced Laplacians, and `5⁴ τ(Γ) = 7⁴ τ(Γ*)`. -/
+theorem spanning_trees_every_item [DecidablePred (SimpleGraph.IsTree (V := Fin 30))]
+    [∀ T : SimpleGraph (Fin 30), Fintype T.edgeSet]
+    [DecidablePred (SimpleGraph.IsTree (V := Fin 24))]
+    [∀ T : SimpleGraph (Fin 24), Fintype T.edgeSet] :
+    ((∀ i : Fin 30, (Finset.univ.filter fun j => bringGraph.Adj i j).card = 4) ∧
+      (Finset.univ.filter fun p : Fin 30 × Fin 30 => p.1 < p.2 ∧ bringGraph.Adj p.1 p.2).card = 60) ∧
+    ((∀ i j : Fin 24, bringDualGraph.Adj i j ↔ shared i j ≠ 0) ∧
+      ∀ i : Fin 24, (Finset.univ.filter fun j => bringDualGraph.Adj i j).card = 5) ∧
+    Nat.card {T : SimpleGraph (Fin 30) // T.IsTree ∧ T ≤ bringGraph} =
+      2 ^ 25 * 3 ^ 4 * 5 ^ 3 * 7 ^ 4 ∧
+    Nat.card {T : SimpleGraph (Fin 24) // T.IsTree ∧ T ≤ bringDualGraph} = 2 ^ 25 * 3 ^ 4 * 5 ^ 7 ∧
+    5 ^ 4 * Nat.card {T : SimpleGraph (Fin 30) // T.IsTree ∧ T ≤ bringGraph} =
+      7 ^ 4 * Nat.card {T : SimpleGraph (Fin 24) // T.IsTree ∧ T ≤ bringDualGraph} ∧
+    ((graphNet ℤ bringGraph).redLap 29).det =
+      Nat.card {T : SimpleGraph (Fin 30) // T.IsTree ∧ T ≤ bringGraph} ∧
+    ((graphNet ℤ bringDualGraph).redLap 23).det =
+      Nat.card {T : SimpleGraph (Fin 24) // T.IsTree ∧ T ≤ bringDualGraph} :=
+  ⟨⟨by decide +kernel, by decide +kernel⟩, ⟨fun _ _ => Iff.rfl, by decide +kernel⟩,
+    bring_spanningTrees, bringDual_spanningTrees, spanningTrees_ratio,
+    by rw [det_bring, bring_spanningTrees]; norm_num,
+    by rw [det_bringDual, bringDual_spanningTrees]; norm_num⟩
+
 end QOU.Brings.SpanningTreeCount

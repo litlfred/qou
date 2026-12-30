@@ -5,8 +5,9 @@ export default theorem({
   title: "Separable observables are exactly those whose cell terms live on connected clusters",
   tags: ["cell-expansion", "connected-cluster", "linked-cluster", "separability"],
   uses: ["def:cell-term", "thm:cell-expansion-exhaustive"],
-  lean: { ref: "qou:QOU.Core.CellExpansion.separable_iff_cellTerm", validation: "not_checked" },
+  lean: { ref: "qou:QOU.Core.CellExpansion.connected_expansion_every_item", validation: "not_checked" },
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.Core.CellExpansion.connected_expansion_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21247." },
     {
       kind: "status",
       date: "2026-12-11",

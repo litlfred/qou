@@ -18,6 +18,7 @@
     "papers/meqou-geometry-and-mass/blocks/prop-x5-z5-automorphism",
     "papers/meqou-foundations/blocks/prop-lagrange-resolvent-transform"
   ],
+  "leanRef": "qou:QOU.BraidKnotOctonion.QuinticBringWeight.weight_match_every_item",
   "text": "x5-bring-weight-identification-proof.md",
   "provenance": "authored"
 }

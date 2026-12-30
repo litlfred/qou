@@ -157,6 +157,38 @@
         },
         "reviewed_tree": "914d06011b7217741de3bc5a054eac186397a888",
         "evidence": "Clause by clause: 'at most once, so no complete hyperbolic structure of finite volume' is the first part of QOU.Photon.support_words_not_hyperbolic; clause 1 (a missing generator: split, no complete structure of any volume, any word) its second part; clause 2 (each once: the unknot) its third part; closure of one crossing = U_(n-1) is one_crossing_unlink; the photon's vertex word is vertex_word_unknot. No hypotheses beyond the statement; axioms propext, Classical.choice, Quot.sound. The proof text follows the Lean steps."
+      },
+      {
+        "field_hash": {
+          "md": "7183208e49a2",
+          "ts": "84ae91b33f1b",
+          "lean": "5c958359038c",
+          "lean_statement": "30b0dba210c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1aff17824d89f385a1ed7a581504a2027d1ea9f1",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "3892596e5ae7",
+          "ts": "84ae91b33f1b",
+          "lean": "5c958359038c",
+          "lean_statement": "30b0dba210c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "3249e9c6ef97ed507b39a265a8f3ca7744da185f",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "milnor-amalgamated-flow": [

@@ -42,6 +42,22 @@
         "reviewed_tree": "d4daecbe33c67f4ebed93869ccdc37510b05b922",
         "evidence": "braid_commuting_fixes_singlet: [CommRing K], IsUnit q, IsUnit (q^2+1), Phi K-linear commuting with R12 and R23, conclusion Phi(eps) = Phi(eps)(0,1,2) * eps. swap_braid_commuting_imp gives the last claim, q^2 = 1, under the same hypotheses. The narrative step 'the common -q^{-1} tensors are the multiples of eps' is singlet_unique, proved for units q and q^2+1.",
         "notes": "Re-review after 'field' became 'commutative ring' and 'nonzero' became 'unit'. Same agent that made the wording change, so not an independent review. Lean compiled with no error on 2026-12-23."
+      },
+      {
+        "field_hash": {
+          "md": "a6a485eca6bb",
+          "ts": "b72d251ec36c",
+          "lean": "a92de8fe87b1",
+          "lean_statement": "fead0f57666b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2d4ad4dc1099d8621b2524934ca2bfedda904f53",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

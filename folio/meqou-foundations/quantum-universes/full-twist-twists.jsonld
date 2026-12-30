@@ -31,7 +31,7 @@
     "full-twist",
     "pre-transcription"
   ],
-  "leanRef": "qou:QOU.PreTranscription.T0FullTwist.full_twist_on_hom",
+  "leanRef": "qou:QOU.PreTranscription.T0FullTwist.full_twist_every_item",
   "text": "full-twist-twists.md",
   "provenance": "authored"
 }

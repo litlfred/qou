@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/lem-brings-euler-characteristic"
   ],
+  "leanRef": "qou:QOU.BraidKnotOctonion.BringEuler.bring_euler_every_item",
   "text": "brings-euler-characteristic-proof.md",
   "provenance": "authored"
 }

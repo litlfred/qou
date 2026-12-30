@@ -29,7 +29,7 @@
     "normal-form",
     "inductive"
   ],
-  "leanRef": "qou:QOU.Interactions.SeparatedSupportCount.card_support_eq",
+  "leanRef": "qou:QOU.Interactions.SeparatedSupportCount.separated_support_every_item",
   "text": "separated-support-count.md",
   "provenance": "authored"
 }

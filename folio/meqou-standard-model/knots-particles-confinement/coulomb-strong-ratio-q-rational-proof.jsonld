@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-coulomb-strong-ratio-q-rational"
   ],
+  "leanRef": "qou:QOU.Braiding.coulomb_strong_ratio_every_item",
   "text": "coulomb-strong-ratio-q-rational-proof.md",
   "provenance": "authored"
 }

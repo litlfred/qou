@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "$(T_{2,9}, T_{3,5})$ is the unique pair of genus-$4$ torus knots",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-torus-knot-genus-four-unique"
+    "papers/meqou-standard-model/blocks/prop-torus-knot-genus-four-unique",
+    "papers/meqou-geometry-and-mass/blocks/lem-bring-map-euler-characteristic"
   ],
   "tags": [
     "force-carrier",
@@ -24,7 +25,7 @@
     "uniqueness",
     "number-theoretic"
   ],
-  "leanRef": "qou:QOU.Archimedean.force_carrier_bring_uniqueness_statement",
+  "leanRef": "qou:QOU.BraidKnotOctonion.ForceCarrier.force_carrier_bring_every_item",
   "text": "force-carrier-bring-uniqueness.md",
   "provenance": "authored"
 }

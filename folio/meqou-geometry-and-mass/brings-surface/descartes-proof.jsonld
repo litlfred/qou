@@ -18,13 +18,15 @@
     "papers/meqou-geometry-and-mass/blocks/rem-brings-is-qou-passage",
     "papers/meqou-foundations/blocks/lem-riemann-hurwitz",
     "papers/meqou-foundations/blocks/thm-riemann-surface-euler-characteristic",
-    "papers/meqou-foundations/blocks/prop-quantum-gauge-group-maximal-torus"
+    "papers/meqou-foundations/blocks/prop-quantum-gauge-group-maximal-torus",
+    "papers/meqou-foundations/blocks/thm-comodule-universe"
   ],
   "cites": [
     "references/edge1978",
     "references/riera-rodriguez-1992",
     "references/neshveyev-tuset2010-autoequivalences"
   ],
+  "leanRef": "qou:QOU.BringsSurface.BringUniverseObject.descartes_every_item",
   "text": "descartes-proof.md",
   "provenance": "authored"
 }

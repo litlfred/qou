@@ -244,4 +244,40 @@ theorem twoI3_injOn : Set.InjOn twoI3 (weightDiagram 2 3) := by
   · exact h0
   · exact h1
 
+/-- **Every item of the page.** The forms of degree `3` in two variables have rank `4`. The label
+`2I₃ = n_u - n_d` of the monomials of degree `3` takes exactly the values `3, 1, -1, -3`, is odd at
+every monomial, separates the monomials, and is `3 - 2k` at `u^(3-k) d^k`; these four are all the
+monomials of degree `3`. -/
+theorem delta_quartet_every_item (K : Type*) [CommSemiring K] [StrongRankCondition K] :
+    Module.finrank K (homogeneousSubmodule (Fin 2) K 3) = 4 ∧
+    twoI3 '' weightDiagram 2 3 = {3, 1, -1, -3} ∧
+    (∀ w ∈ weightDiagram 2 3, ¬ (2 ∣ twoI3 w)) ∧
+    Set.InjOn twoI3 (weightDiagram 2 3) ∧
+    (∀ k : Fin 4, twoI3 (quartetPoint k) = 3 - 2 * (k : ℤ)) ∧
+    Set.range quartetPoint = weightDiagram 2 3 := by
+  have hr : ∀ w ∈ weightDiagram 2 3, ∃ k, quartetPoint k = w := fun w hw => by
+    have h : ∃ k : Fin 4, twoI3 (quartetPoint k) = twoI3 w := by
+      rcases twoI3_mem_ladder hw with h | h | h | h <;> rw [h]
+      · exact ⟨0, by rw [twoI3_quartetPoint]; rfl⟩
+      · exact ⟨1, by rw [twoI3_quartetPoint]; rfl⟩
+      · exact ⟨2, by rw [twoI3_quartetPoint]; rfl⟩
+      · exact ⟨3, by rw [twoI3_quartetPoint]; rfl⟩
+    obtain ⟨k, hk⟩ := h
+    exact ⟨k, twoI3_injOn (quartetPoint_mem k) hw hk⟩
+  refine ⟨quadruplet_dim, ?_, fun w hw => twoI3_odd hw, twoI3_injOn, twoI3_quartetPoint, ?_⟩
+  · ext z
+    constructor
+    · rintro ⟨w, hw, rfl⟩
+      simpa using twoI3_mem_ladder hw
+    · intro hz
+      have h : ∃ k : Fin 4, z = 3 - 2 * (k : ℤ) := by
+        rcases hz with h | h | h | h
+        · exact ⟨0, by rw [h]; rfl⟩
+        · exact ⟨1, by rw [h]; rfl⟩
+        · exact ⟨2, by rw [h]; rfl⟩
+        · exact ⟨3, by rw [h]; rfl⟩
+      obtain ⟨k, rfl⟩ := h
+      exact ⟨quartetPoint k, quartetPoint_mem k, twoI3_quartetPoint k⟩
+  · exact Set.Subset.antisymm (by rintro _ ⟨k, rfl⟩; exact quartetPoint_mem k) hr
+
 end QOU.EightfoldWay.SymmetricChannelDimension

@@ -1,8 +1,8 @@
 Continuing the [jet prolongation for SU(2)](#ex:jet-prolongation-su2), one describes the levels of the explicit :refterm[brane]{#meqou-annexes:brane} tower for $G = \mathrm{SU}(2)$.
 
-**Level 0.** $A_0 = \mathcal{O}(\mathrm{SU}(2))$, the coordinate ring of polynomial functions on $\mathrm{SU}(2)$. As an $\mathrm{SU}(2) \times \mathrm{SU}(2)$ representation it decomposes by the Peter–Weyl theorem as $A_0 \cong \bigoplus_{j} V_j \otimes V_j^*$ over $j \in \tfrac12 \mathbb{Z}_{\geq 0}$, where $V_j$ denotes the spin-$j$ representation of dimension $2j + 1$.
+**Level 0.** $A_0 = \mathcal{O}(\mathrm{SU}(2))$, the coordinate ring over $\mathbb{C}$ of polynomial functions on $\mathrm{SU}(2)$. As an $\mathrm{SU}(2) \times \mathrm{SU}(2)$ representation it decomposes by the Peter–Weyl theorem as $A_0 \cong \bigoplus_{j} V_j \otimes V_j^*$ over $j \in \tfrac12 \mathbb{Z}_{\geq 0}$, where $V_j$ denotes the spin-$j$ representation of dimension $2j + 1$. The isomorphism sends $v \otimes \lambda$ to the matrix coefficient $x \mapsto \lambda(x v)$.
 
-**Level 1.** $A_1 = T(A_0) = \mathrm{Sym}_{A_0}(\Omega^1_{A_0})$. The module $\Omega^1_{A_0}$ is free on the left-invariant forms $\omega_1, \omega_2, \omega_3$, which span a copy of $\mathfrak{su}(2)^* \cong V_1$ under right translation. Hence
+**Level 1.** $A_1 = T(A_0) = \mathrm{Sym}_{A_0}(\Omega^1_{A_0})$. The module $\Omega^1_{A_0}$ is free on the left-invariant forms $\omega_1, \omega_2, \omega_3$, which span over $\mathbb{C}$ a copy of $\mathfrak{su}(2)_{\mathbb{C}}^* \cong V_1$ under right translation. Hence
 $$
   A_1 = A_0[\omega_1, \omega_2, \omega_3] \cong \bigoplus_{d \geq 0} A_0 \otimes \mathrm{Sym}^d(V_1) = \mathcal{O}(T\,\mathrm{SU}(2)),
   \qquad

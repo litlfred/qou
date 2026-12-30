@@ -27,7 +27,7 @@
     "divergence-theorem",
     "graph-laplacian"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.CausalConeBoundaryFlux.net_qpGrad_flux_eq_boundary_flux",
+  "leanRef": "qou:QOU.FluidDynamics.CausalConeBoundaryFlux.boundary_flux_every_item",
   "text": "pressure-gradient-boundary-flux.md",
   "provenance": "authored"
 }

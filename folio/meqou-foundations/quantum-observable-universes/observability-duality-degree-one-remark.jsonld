@@ -26,6 +26,7 @@
     "observability",
     "duality"
   ],
+  "leanRef": "qou:QOU.VariationalBicomplex.observability_duality_every_item",
   "text": "observability-duality-degree-one-remark.md",
   "provenance": "authored"
 }

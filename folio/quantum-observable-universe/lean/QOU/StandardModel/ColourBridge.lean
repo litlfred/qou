@@ -1064,6 +1064,44 @@ theorem sig_comm_skewPow_braided [BraidedCategory C] {l r P : X ⟶ X}
   sig_comm_skewPow hP (BraidedCategory.braiding_naturality l l).symm
     (BraidedCategory.braiding_naturality r r).symm
 
+variable (X) in
+/-- **Every item of the proposition on skew-primitives and braids.** The iterated coproduct of `P`
+has the stated recursion, is `P` on one strand and `P ⊗ r + l ⊗ P` on two strands up to the unitor.
+If a crossing commutes with `P ⊗ r + l ⊗ P`, `l ⊗ l` and `r ⊗ r`, every braid generator commutes
+with the iterated coproduct on `n + 2` strands. For the braiding of a braided category, the
+commutation with `P ⊗ r + l ⊗ P` alone is enough. -/
+theorem skew_every_item (l r P : X ⟶ X) :
+    skewPow l r P 0 = 0 ∧
+    (∀ m, skewPow l r P (m + 1) = P ⊗ₘ gpow r m + l ⊗ₘ skewPow l r P m) ∧
+    skewPow l r P 1 = (ρ_ X).hom ≫ P ≫ (ρ_ X).inv ∧
+    skewPow l r P 2 = X ◁ (ρ_ X).hom ≫ (P ⊗ₘ r + l ⊗ₘ P) ≫ X ◁ (ρ_ X).inv ∧
+    (∀ c : X ⊗ X ⟶ X ⊗ X,
+      c ≫ (P ⊗ₘ r + l ⊗ₘ P) = (P ⊗ₘ r + l ⊗ₘ P) ≫ c →
+      c ≫ (l ⊗ₘ l) = (l ⊗ₘ l) ≫ c → c ≫ (r ⊗ₘ r) = (r ⊗ₘ r) ≫ c →
+      ∀ i n, sig c i n ≫ skewPow l r P (n + 2) = skewPow l r P (n + 2) ≫ sig c i n) ∧
+    (∀ [BraidedCategory C],
+      (β_ X X).hom ≫ (P ⊗ₘ r + l ⊗ₘ P) = (P ⊗ₘ r + l ⊗ₘ P) ≫ (β_ X X).hom →
+      ∀ i n, sig (β_ X X).hom i n ≫ skewPow l r P (n + 2) =
+        skewPow l r P (n + 2) ≫ sig (β_ X X).hom i n) := by
+  have one : ∀ f g : X ⟶ X, skewPow g f P 1 = (ρ_ X).hom ≫ P ≫ (ρ_ X).inv := by
+    intro f g
+    change P ⊗ₘ 𝟙 (𝟙_ C) + g ⊗ₘ (0 : 𝟙_ C ⟶ 𝟙_ C) = _
+    rw [tensor_zero, add_zero, tensorHom_id, ← rightUnitor_naturality_assoc, Iso.hom_inv_id,
+      Category.comp_id]
+  have grp : ∀ f : X ⟶ X, gpow f 1 = (ρ_ X).hom ≫ f ≫ (ρ_ X).inv := by
+    intro f
+    change f ⊗ₘ 𝟙 (𝟙_ C) = _
+    rw [tensorHom_id, ← rightUnitor_naturality_assoc, Iso.hom_inv_id, Category.comp_id]
+  have conj : ∀ f g : X ⟶ X, f ⊗ₘ ((ρ_ X).hom ≫ g ≫ (ρ_ X).inv) =
+      X ◁ (ρ_ X).hom ≫ (f ⊗ₘ g) ≫ X ◁ (ρ_ X).inv := by
+    intro f g
+    rw [← id_tensorHom, ← id_tensorHom, tensorHom_comp_tensorHom, tensorHom_comp_tensorHom,
+      Category.id_comp, Category.comp_id]
+  refine ⟨rfl, fun _ => rfl, one r l, ?_, fun c h hl hr i n => sig_comm_skewPow h hl hr i n,
+    fun h i n => sig_comm_skewPow_braided h i n⟩
+  change P ⊗ₘ gpow r 1 + l ⊗ₘ skewPow l r P 1 = _
+  rw [grp, one, conj, conj, Preadditive.add_comp, Preadditive.comp_add]
+
 end QOU.StandardModel.BraidedColour
 
 /-!

@@ -15,4 +15,4 @@ Equivalently $\Delta_\mu(f)(x, y) = f(x)\,\delta_{x = y}$, where $\delta_{x = y}
 
 Both sides equal $(f \cdot h)(x)\, \delta_{x = z}$, so the Frobenius relation holds.
 
-**Interpretation.** The diagonal comultiplication records a function together with the constraint that its two output copies coincide. Multiplying two functions and then duplicating along the diagonal gives the same diagonal-supported element as duplicating one factor first and then multiplying. This is the compatibility of $\mu$ with the pairing-dual $\Delta_\mu$ that makes $A$ a Frobenius algebra.
+**Interpretation.** The diagonal comultiplication records a function together with the constraint that its two output copies coincide. Multiplying two functions and then duplicating along the diagonal gives the same diagonal-supported element as duplicating one factor first and then multiplying. This is the compatibility of $\mu$ with the pairing-dual $\Delta_\mu$ that makes $A$ a Frobenius algebra, with $\Delta_\mu$ valued in distributions when the group is infinite.

@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-categorical-laplace-dual"
   ],
+  "leanRef": "qou:QOU.Core.LaplaceProductObstruction.dual_laplace_every_item",
   "text": "categorical-laplace-dual-proof.md",
   "provenance": "authored"
 }

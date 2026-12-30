@@ -27,7 +27,7 @@
     "temperley-lieb",
     "branching"
   ],
-  "leanRef": "qou:QOU.Nuclear.SpectralDualityTransfer.markov_weights_eq_qdim",
+  "leanRef": "qou:QOU.Nuclear.SpectralDualityTransfer.tower_trace_weights_every_item",
   "text": "tower-trace-weights-quantum-dimensions.md",
   "provenance": "authored"
 }

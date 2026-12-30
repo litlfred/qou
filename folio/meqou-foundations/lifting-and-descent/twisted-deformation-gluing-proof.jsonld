@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-twisted-deformation-gluing"
   ],
+  "leanRef": "qou:QOU.LiftingDescent.gluing_every_item",
   "text": "twisted-deformation-gluing-proof.md",
   "provenance": "authored"
 }

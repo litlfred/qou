@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-geometry-and-mass/q-geometry/brings-is-qou",
-    "path": "folio/meqou-geometry-and-mass/q-geometry/brings-is-qou"
+    "id": "folio/quantum-observable-universe/q-geometry/brings-is-qou",
+    "path": "folio/quantum-observable-universe/q-geometry/brings-is-qou"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -155,6 +155,39 @@
         },
         "result": "pass",
         "evidence": "The five items and their proofs agree with QOU.Brings.brings_qou_data. The introductory sentences now say that these are data of a quantum observable universe, referred to by the definition and by the structural properties, which is accurate for all five. Lean read, not recompiled here; no Lean file changed."
+      },
+      {
+        "field_hash": {
+          "md": "327c13bee2ae",
+          "ts": "a71f80f03e15",
+          "lean": "30451ccbdf64",
+          "lean_statement": "e5675fb4cf3a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "ee59e6f02652c6ed5e46a23284d8c528ab98342e",
+        "evidence": "lean ref of prop:brings-is-qou, unchanged",
+        "notes": "Only the last, referring sentence changed; items 1 to 5 still match Lean."
+      },
+      {
+        "field_hash": {
+          "md": "318475b45dc8",
+          "ts": "2b6d3b0f3341",
+          "lean": "447b9efcf961",
+          "lean_statement": "33b62ea20a28"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "44bab85e7f60e2fe7acc7a920f838fd88179f384",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       },
       {
         "field_hash": {

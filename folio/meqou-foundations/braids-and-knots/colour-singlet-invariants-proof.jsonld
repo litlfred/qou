@@ -17,6 +17,7 @@
     "papers/meqou-foundations/blocks/prop-colour-singlet-invariants",
     "papers/meqou-foundations/blocks/prop-colour-singlet-flavour-generator"
   ],
+  "leanRef": "qou:QOU.Braiding.JimboGl3Invariants.singlet_every_item",
   "text": "colour-singlet-invariants-proof.md",
   "provenance": "authored"
 }

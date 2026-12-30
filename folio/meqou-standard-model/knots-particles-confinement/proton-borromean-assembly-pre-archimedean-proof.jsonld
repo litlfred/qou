@@ -18,7 +18,7 @@
     "papers/meqou-standard-model/blocks/prop-muon-lepton-relation-pre-archimedean",
     "papers/meqou-foundations/blocks/prop-pre-archimedean-figure-eight-bloch-class"
   ],
-  "leanRef": "qou:QOU.MassTheory.ProtonRelation.ProtonBlochRelation.eq_two_pin",
+  "leanRef": "qou:QOU.MassTheory.ProtonRelation.proton_bloch_every_item",
   "text": "proton-borromean-assembly-pre-archimedean-proof.md",
   "provenance": "authored"
 }

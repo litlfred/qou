@@ -7,16 +7,16 @@ $$
   S_n^{\mathrm{ab}} = S_n / A_n \xrightarrow{\ \sim\ } \{\pm 1\}, \qquad [g] \mapsto \mathrm{sgn}(g).
 $$
 
-**Step 3: the characters.** A character of $S_n^{\mathrm{ab}}$ with values in $\mathbb{C}^\times$ is the same thing as a homomorphism $\chi \colon S_n \to \mathbb{C}^\times$, by the universal property of the abelianisation. Three facts pin $\chi$ down:
+**Step 3: the characters.** A character of $S_n^{\mathrm{ab}}$ with values in $K^\times$ is the same thing as a homomorphism $\chi \colon S_n \to K^\times$, by the universal property of the abelianisation. Three facts pin $\chi$ down:
 
-- Any two transpositions are conjugate in $S_n$, and $\mathbb{C}^\times$ is commutative, so $\chi$ takes one value $u$ on all transpositions.
-- A transposition is its own inverse, so $u^2 = \chi(\tau^2) = \chi(1) = 1$ and $u = \pm 1$.
+- Any two transpositions are conjugate in $S_n$, and $K^\times$ is commutative, so $\chi$ takes one value $u$ on all transpositions.
+- A transposition is its own inverse, so $u^2 = \chi(\tau^2) = \chi(1) = 1$. In a domain $(u-1)(u+1) = 0$ gives $u = \pm 1$.
 - The transpositions generate $S_n$.
 
-If $u = 1$, then $\chi$ agrees with the trivial character on a generating set, so $\chi = 1$. If $u = -1$, then $\chi$ agrees with $\mathrm{sgn}$ (viewed in $\mathbb{C}^\times$) on a generating set, so $\chi = \mathrm{sgn}$. The sign character is not trivial, because it sends $(0\;1)$ to $-1$. So
+If $u = 1$, then $\chi$ agrees with the trivial character on a generating set, so $\chi = 1$. If $u = -1$, then $\chi$ agrees with $\mathrm{sgn}$ (viewed in $K^\times$) on a generating set, so $\chi = \mathrm{sgn}$. The sign character is not trivial, because it sends $(0\;1)$ to $-1 \neq 1$. So
 $$
-  \widehat{S_n^{\mathrm{ab}}} = \mathrm{Hom}(S_n^{\mathrm{ab}}, \mathbb{C}^\times) = \{1, \mathrm{sgn}\} \cong \mathbb{Z}/2,
+  \widehat{S_n^{\mathrm{ab}}} = \mathrm{Hom}(S_n^{\mathrm{ab}}, K^\times) = \{1, \mathrm{sgn}\} \cong \mathbb{Z}/2,
 $$
 and the unique non-trivial character is the sign.
 
-Putting Steps 2 and 3 together, both $S_n^{\mathrm{ab}}$ and its character group are the two-element group, and the only non-trivial element on each side is the sign. Under these identifications the evaluation pairing $S_n^{\mathrm{ab}} \times \widehat{S_n^{\mathrm{ab}}} \to \mathbb{C}^\times$ sends $([g], \mathrm{sgn})$ to $\mathrm{sgn}(g)$, so the self-duality is canonical: no choice of generator is involved. ∎
+**Step 4: the isomorphisms are unique.** Both $S_n^{\mathrm{ab}}$ and its character group have two elements. An isomorphism between two groups of order two sends the neutral element to the neutral element and the other element to the other one, so there is exactly one. For $S_n^{\mathrm{ab}}$ and $\{\pm 1\}$ it is the sign, and between $S_n^{\mathrm{ab}}$ and its character group it sends the class of the transpositions to the sign character. No choice of a generator is involved, so the self-duality is canonical. ∎

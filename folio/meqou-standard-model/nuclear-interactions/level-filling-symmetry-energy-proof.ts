@@ -5,5 +5,5 @@ export default proof({
   of: "prop:level-filling-symmetry-energy",
   title: "Proof: Symmetry energy and odd–even term of filled levels",
   uses: ["prop:level-filling-symmetry-energy"],
-  lean: { ref: "qou:QOU.Nuclear.LevelFilling.sym_eq_sum" },
+  lean: { ref: "qou:QOU.Nuclear.LevelFilling.level_filling_every_item" },
 });

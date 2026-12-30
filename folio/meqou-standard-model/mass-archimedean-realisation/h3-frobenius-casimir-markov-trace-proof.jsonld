@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-h3-frobenius-casimir-markov-trace"
   ],
+  "leanRef": "qou:QOU.MassCore.H3FrobeniusCasimir.h3_casimir_every_item",
   "text": "h3-frobenius-casimir-markov-trace-proof.md",
   "provenance": "authored"
 }

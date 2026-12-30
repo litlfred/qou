@@ -31,7 +31,7 @@
     "theta-characteristics",
     "symmetric-group"
   ],
-  "leanRef": "qou:BringTritangentPlanes.tritangents_eq",
+  "leanRef": "qou:BringTritangentPlanes.tritangent_every_item",
   "text": "bring-tritangent-planes.md",
   "provenance": "authored"
 }

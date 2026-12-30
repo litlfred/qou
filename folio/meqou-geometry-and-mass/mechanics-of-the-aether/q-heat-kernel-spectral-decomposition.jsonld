@@ -27,7 +27,7 @@
     "wedderburn",
     "archimedean"
   ],
-  "leanRef": "qou:QOU.Core.HeckeTowerRates.heat_exists_unique",
+  "leanRef": "qou:QOU.Core.HeckeTowerRates.HeckeBlocks.hecke_heat_every_item",
   "text": "q-heat-kernel-spectral-decomposition.md",
   "provenance": "authored"
 }

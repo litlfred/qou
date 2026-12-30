@@ -17,6 +17,7 @@
     "papers/meqou-foundations/blocks/prop-categorical-fourier-exists",
     "papers/meqou-foundations/blocks/prop-categorical-laplace-dual"
   ],
+  "leanRef": "qou:QOU.Core.LaplaceProductObstruction.fourier_every_item",
   "text": "categorical-fourier-transform-exists-proof.md",
   "provenance": "authored"
 }

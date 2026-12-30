@@ -3,11 +3,12 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:qou-canonical-action-scale",
   title: "The canonical action and the scale of the Frobenius form",
-  lean: { ref: "qou:QOU.CanonicalAction.proportional_iff", validation: "leanok" },
+  lean: { ref: "qou:QOU.CanonicalAction.action_scale_every_item", validation: "leanok" },
   uses: ["prop:qou-canonical-action", "sec:categorical-action-notation"],
   proofs: ["prf:qou-canonical-action-scale"],
   renamedFrom: ["conj:qou-canonical-action-unique"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.CanonicalAction.action_scale_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21252." },
     {
       kind: "status",
       date: "2026-12-22",

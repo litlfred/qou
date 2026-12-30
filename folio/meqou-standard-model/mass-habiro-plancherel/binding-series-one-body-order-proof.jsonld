@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-binding-series-one-body-order"
   ],
+  "leanRef": "qou:QCalculus.PolynomialKernel.binding_series_every_item",
   "text": "binding-series-one-body-order-proof.md",
   "provenance": "authored"
 }

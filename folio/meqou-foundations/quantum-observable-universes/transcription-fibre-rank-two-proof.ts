@@ -3,6 +3,7 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:transcription-fibre-rank-two",
   title: "Proof of fibre rank two from polynomial growth or classical specialization, and rational emergent unitarity",
+  lean: { ref: "qou:MathlibExt.ExteriorSquareRank.transcription_fibre_every_item" },
   uses: [
     "prop:transcription-fibre-rank-two",
     "def:quantum-observable-universe",

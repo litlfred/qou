@@ -114,6 +114,8 @@ open TensorProduct
 
 namespace QOU.FrobeniusPairing
 
+universe u v
+
 variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
 
 /-- The Frobenius pairing `a ↦ (b ↦ ∫(a b))`, as a map `A → A^∨`. -/
@@ -142,5 +144,31 @@ theorem pairing_bijective [F : FrobeniusCopairingData R A]
     | zero => simp
     | tmul x y => simp [mul_comm]
     | add x y hx hy => simp_all [add_mul]
+
+open CategoryTheory MonoidalCategory in
+/-- **Every item of the page.** In every quantum universe the pairing `μ ≫ ∫_A` and some coevaluation
+`𝟙 → A ⊗ A` satisfy the two snake identities. For an algebra over a commutative ring with a form `ε`
+and a copairing satisfying both snake identities, `a ↦ ε (a · _)` is a bijection onto the dual. -/
+theorem frobenius_pairing_every_item :
+    (∀ {k : Type*} [CommRing k] (qu : QOU.QuantumUniverse.{u, v} k),
+      letI := qu.catInst
+      letI := qu.monInst
+      letI := qu.braidedInst
+      let X := qu.frobHopf.obj
+      let pr : X ⊗ X ⟶ 𝟙_ qu.C := qu.frobHopf.mul ≫ qu.frobHopf.frobeniusForm
+      ∃ η : 𝟙_ qu.C ⟶ X ⊗ X,
+        (ρ_ X).inv ≫ (X ◁ η) ≫ (α_ X X X).inv ≫ (pr ▷ X) ≫ (λ_ X).hom = 𝟙 X ∧
+        (λ_ X).inv ≫ (η ▷ X) ≫ (α_ X X X).hom ≫ (X ◁ pr) ≫ (ρ_ X).hom = 𝟙 X) ∧
+    ∀ {R A : Type*} [CommRing R] [Ring A] [Algebra R A] [F : FrobeniusCopairingData R A],
+      (∀ b : A, TensorProduct.lid R A
+        (LinearMap.rTensor A (F.ε ∘ₗ LinearMap.mulRight R b) F.γ) = b) →
+      (∀ a b : A, pairing (R := R) F.ε a b = F.ε (a * b)) ∧
+        Function.Bijective (pairing (R := R) (A := A) F.ε) :=
+  ⟨fun qu =>
+    letI := qu.catInst
+    letI := qu.monInst
+    letI := qu.braidedInst
+    ⟨qu.frobHopf.coevaluation, qu.frobHopf.pairing_snake_left, qu.frobHopf.pairing_snake_right⟩,
+    fun h => ⟨fun _ _ => rfl, pairing_bijective h⟩⟩
 
 end QOU.FrobeniusPairing

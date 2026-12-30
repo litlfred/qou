@@ -42,6 +42,22 @@
         "reviewed_tree": "73fe49f935968f04b1fe8ec84147c0570c0cd9bf",
         "evidence": "lean/HeckeTemperleyLieb/BlockEnergyLevel.lean",
         "notes": "Statement on membership in J^l unchanged; matches braid_mem_iff."
+      },
+      {
+        "field_hash": {
+          "md": "cb685b0c7b7a",
+          "ts": "cc0b0518f2d1",
+          "lean": "6f07078235a2",
+          "lean_statement": "507133b08035"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "710112fea1e6150d69ff36662c9748d059a8a389",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

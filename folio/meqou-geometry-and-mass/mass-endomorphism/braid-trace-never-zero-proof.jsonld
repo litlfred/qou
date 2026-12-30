@@ -17,6 +17,7 @@
     "papers/meqou-geometry-and-mass/blocks/prop-braid-trace-never-zero",
     "papers/meqou-geometry-and-mass/blocks/def-mass-identity"
   ],
+  "leanRef": "qou:QOU.Torsion.BraidTraceNeverZero.braid_trace_never_zero_every_item",
   "text": "braid-trace-never-zero-proof.md",
   "provenance": "authored"
 }

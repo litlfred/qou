@@ -20,7 +20,7 @@
     "screen",
     "no-fit"
   ],
-  "leanRef": "qou:QOU.MassCore.OrderOfMagnitudeScreen.not_screen_pow_of_le",
+  "leanRef": "qou:QOU.MassCore.OrderOfMagnitudeScreen.order_of_magnitude_screen_every_item",
   "text": "order-of-magnitude-screen.md",
   "leanSource": "order-of-magnitude-screen.lean",
   "provenance": "authored"

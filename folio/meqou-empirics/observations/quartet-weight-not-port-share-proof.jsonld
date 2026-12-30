@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-empirics/blocks/prop-quartet-weight-not-port-share"
   ],
-  "leanRef": "qou:QOU.Nuclear.QuartetK4Share.quartet_reallocation_lt_w4",
+  "leanRef": "qou:QOU.Nuclear.QuartetK4Share.quartet_share_every_item",
   "text": "quartet-weight-not-port-share-proof.md",
   "provenance": "authored"
 }

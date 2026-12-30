@@ -25,7 +25,7 @@
     "completeness",
     "genus"
   ],
-  "leanRef": "qou:QOU.Archimedean.genus_from_hecke_completeness",
+  "leanRef": "qou:QOU.Archimedean.genus_from_hecke_every_item",
   "text": "genus-from-hecke-completeness.md",
   "provenance": "authored"
 }

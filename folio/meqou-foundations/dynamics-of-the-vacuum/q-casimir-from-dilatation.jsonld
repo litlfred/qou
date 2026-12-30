@@ -31,7 +31,7 @@
     "casimir",
     "ring-first"
   ],
-  "leanRef": "qou:QOU.QuantumGroup.QuantumPlaneWZ.casimir_sq",
+  "leanRef": "qou:QOU.QuantumGroup.QuantumPlaneWZ.casimir_dilatation_every_item",
   "text": "q-casimir-from-dilatation.md",
   "provenance": "authored"
 }

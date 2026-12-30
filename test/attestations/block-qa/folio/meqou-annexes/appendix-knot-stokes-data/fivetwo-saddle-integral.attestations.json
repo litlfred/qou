@@ -23,6 +23,38 @@
           "id": "agent:independent-review-a535bfd6",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a2a1c661af25",
+          "ts": "c1eb17f0ab6d",
+          "lean": "7be0bd918359",
+          "lean_statement": "3aa4559c90f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "24a86a9ac6959afbf758b44ecde82f4c69aef4d7",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "a2a1c661af25",
+          "ts": "c1eb17f0ab6d",
+          "lean": "921e0fc70f0e",
+          "lean_statement": "b61cb4e112aa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "100f8a1a8139759970c130f8759f068a8a67004b",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-substantive": [

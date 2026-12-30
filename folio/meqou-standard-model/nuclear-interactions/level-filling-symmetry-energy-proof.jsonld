@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-level-filling-symmetry-energy"
   ],
-  "leanRef": "qou:QOU.Nuclear.LevelFilling.sym_eq_sum",
+  "leanRef": "qou:QOU.Nuclear.LevelFilling.level_filling_every_item",
   "text": "level-filling-symmetry-energy-proof.md",
   "provenance": "authored"
 }

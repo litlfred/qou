@@ -17,6 +17,7 @@
     "papers/meqou-foundations/blocks/lem-bar-involution-parity-decomposition",
     "papers/meqou-foundations/blocks/def-bar-involution"
   ],
+  "leanRef": "qou:QOU.Mass.parity_decomposition_every_item",
   "text": "bar-involution-parity-decomposition-proof.md",
   "provenance": "authored"
 }

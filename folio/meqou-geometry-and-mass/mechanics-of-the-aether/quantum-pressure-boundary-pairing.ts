@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:quantum-pressure-boundary-pairing",
   title: "The boundary pairing of the quantum pressure on a network",
   lean: {
-    ref: "qou:QOU.Information.BoundaryPairing.energy_eq_terminal_flux",
+    ref: "qou:QOU.Information.BoundaryPairing.boundary_pairing_every_item",
     validation: "not_checked",
   },
   uses: [
@@ -17,6 +17,7 @@ export default proposition({
   cites: ["curtis-ingerman-morrow1998", "dorfler-bullo2013", "yekutieli2015"],
   tags: ["quantum-pressure", "boundary", "frobenius", "kron-reduction", "electrical-network", "dirichlet-to-neumann"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.Information.BoundaryPairing.boundary_pairing_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21237." },
     { kind: "note", date: "2026-12-14", body: "Relocated from the block prose by the jargon/voice drain (2026-12-14): (Yekutieli; `MathlibExt/NonAbelianStokes.lean`); gauge- and basepoint-invariance: `classFun_gaugeHol_closed`; not determined by face holonomies: `perm3_fixCount_product_not_determined`." },
     {
       kind: "note",

@@ -18,9 +18,6 @@
     "papers/meqou-standard-model/blocks/prop-beta-stability"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-chiral-holonomy-charge-symmetry",
-  "cites": [
-    "references/kassel2008"
-  ],
   "tags": [
     "isospin",
     "charge-symmetry",

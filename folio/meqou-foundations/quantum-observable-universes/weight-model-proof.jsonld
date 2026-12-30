@@ -21,6 +21,7 @@
   "cites": [
     "references/kassel1995"
   ],
+  "leanRef": "qou:QOU.CartanUniverse.universe_exists_every_item",
   "text": "weight-model-proof.md",
   "provenance": "authored"
 }

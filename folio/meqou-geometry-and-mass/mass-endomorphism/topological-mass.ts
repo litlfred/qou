@@ -6,7 +6,7 @@ export default proposition({
   proofs: ["prf:topological-mass-splitting"],
   title: "How the mass splits along the brane tower",
   tags: ["mass", "topological-decomposition", "descent-involution"],
-  lean: { ref: "qou:MathlibExt.AugmentedMassSplit.mass_split",
+  lean: { ref: "qou:MathlibExt.AugmentedMassSplit.topological_mass_every_item",
     validation: "leanok",
   },
   uses: [
@@ -14,6 +14,7 @@ export default proposition({
     "meqou-foundations:def:recursive-brane-tower",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item: MathlibExt.AugmentedMassSplit.topological_mass_every_item (MathlibExt/AugmentedMassEveryItem.lean); before, it named mass_split only. New in one theorem: items 1 to 3, the two levels on which the degree condition holds, the dual numbers and the first-order level over R[t, 1/t]. Axioms propext, Classical.choice, Quot.sound at most. Issue #21388." },
     {
       kind: "status",
       date: "2026-12-28",

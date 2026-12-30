@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-block-rigidity"
   ],
+  "leanRef": "qou:QOU.GoldmanIwahori.block_rigidity_every_item",
   "text": "block-rigidity-proof.md",
   "provenance": "authored"
 }

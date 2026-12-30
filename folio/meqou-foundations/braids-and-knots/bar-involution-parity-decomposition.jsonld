@@ -19,7 +19,7 @@
   "proofs": [
     "papers/meqou-foundations/blocks/prf-bar-involution-parity-decomposition"
   ],
-  "leanRef": "qou:QOU.Mass.evenPart_add_oddPart",
+  "leanRef": "qou:QOU.Mass.parity_decomposition_every_item",
   "text": "bar-involution-parity-decomposition.md",
   "leanSource": "bar-involution-parity-decomposition.lean",
   "provenance": "authored"

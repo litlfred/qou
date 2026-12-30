@@ -24,7 +24,7 @@
     "tetrahedra",
     "counting"
   ],
-  "leanRef": "qou:QOU.Nuclear.FccUpTetrahedraCounting.card_upTets_le",
+  "leanRef": "qou:QOU.Nuclear.FccUpTetrahedraCounting.fcc_up_tetrahedra_every_item",
   "text": "fcc-up-tetrahedra-count.md",
   "provenance": "authored"
 }

@@ -17,6 +17,7 @@
     "papers/meqou-standard-model/blocks/prop-borromean-decuplet",
     "papers/meqou-standard-model/blocks/prop-schur-weyl-eightfold"
   ],
+  "leanRef": "qou:QuantumWeight.QWt.decuplet_every_item",
   "text": "borromean-decuplet-derivation-proof.md",
   "provenance": "authored"
 }

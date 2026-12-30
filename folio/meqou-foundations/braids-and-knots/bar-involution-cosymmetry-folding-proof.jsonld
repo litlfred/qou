@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/thm-bar-involution-cosymmetry-folding"
   ],
-  "leanRef": "qou:QOU.PreTranscription.BarInvolutionCosymmetryFolding.bar_involution_cosymmetry_folding_package",
+  "leanRef": "qou:QOU.PreTranscription.BarInvolutionCosymmetryFolding.bar_involution_every_item",
   "leanVerified": true,
   "text": "bar-involution-cosymmetry-folding-proof.md",
   "provenance": "authored"

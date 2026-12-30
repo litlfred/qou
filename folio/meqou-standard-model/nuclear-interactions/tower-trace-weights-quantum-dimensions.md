@@ -6,7 +6,7 @@ $$
 $$
 *Then $w_m = w_0\,[m+1]_q$ for all $m \ge 0$. Conversely, $w_m = [m+1]_q$ satisfies the assumption.*
 
-*(b) Let $R$ be a field, and let $q - q^{-1}$ and $q + q^{-1}$ be different from zero. Then for every $n \ge 0$, with $\binom{n}{-1} = 0$,*
+*(b) For every $n \ge 0$, with $\binom{n}{-1} = 0$,*
 $$
   \sum_{0 \le k \le n/2} \left(\binom{n}{k} - \binom{n}{k-1}\right) \frac{[n - 2k + 1]_q}{[2]_q^{\,n}} = 1 .
 $$

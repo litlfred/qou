@@ -25,9 +25,8 @@ $$
 arithmetic, and the imaginary part follows from
 [the leading form](#prop:figure-eight-leading-complex-volume) by adding $a_4u^4$. $\square$
 
-The term-wise integration is elementary; what is proved are the
-resulting relations $a_2 = -\tau/4$ and $a_4 = -v_3/8$ between the defined constants, and the
-imaginary-part formula. The inputs $\tau$ and $v_3$ are recognised in
+The relation $a_{2k} = -v_{2k-1}/(4k)$ holds for the Taylor coefficients at $0$ of any $v$ and any
+$\mathfrak{V}$ with $\mathfrak{V}' = -\tfrac12 v$ near $0$. The inputs $\tau$ and $v_3$ are recognised in
 $\mathbb{Q}(\sqrt{-3})$ from the $A$-polynomial by computation and enter as definitions; they
 are inputs to the lemma. The lemma stops at order $u^4$ and claims no closed form for
 the series. The closed form $-\tfrac{\sqrt3}{2}\,i\log\cos u$, which agrees through $u^4$, predicts

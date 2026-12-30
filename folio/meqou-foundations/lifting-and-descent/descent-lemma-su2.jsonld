@@ -24,6 +24,7 @@
     "descent",
     "surjectivity"
   ],
+  "leanRef": "qou:QOU.BraidKnot.SL2Coordinate.descent_every_item",
   "text": "descent-lemma-su2.md",
   "provenance": "authored"
 }

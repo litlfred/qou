@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-uniform-ball-against-separated-charges"
   ],
-  "leanRef": "qou:QOU.Nuclear.UniformSphereVersusSites.sphere_gt_sites",
+  "leanRef": "qou:QOU.Nuclear.UniformSphereVersusSites.uniform_ball_every_item",
   "text": "uniform-ball-against-separated-charges-proof.md",
   "provenance": "authored"
 }

@@ -18,3 +18,5 @@ $$
   S = \{\, \ell_1(s) + h(s) : s \in S_0 \,\}
 $$
 for a unique morphism $h \colon S_0 \to I$. Conversely every such graph meets $I$ only in $0$. So the subobjects outside the boundary are the graphs of morphisms from subobjects of $A_0$ to $I$.
+
+**Other rings.** All of this holds for the coordinate algebra of $\mathrm{SL}_2$ over every non-zero commutative ring. The invariant function is $1 - \omega_0^2 - \omega_- \omega_+$, with $\omega_0, \omega_\pm$ the entries of $g^{-1} dg$. It is $1 + \omega_1^2 + \omega_2^2 + \omega_3^2$ when $2$ is a unit and $-1$ is a square. The statement on graphs holds for every set of pairs $(g, h)$ acting by left and right translation.

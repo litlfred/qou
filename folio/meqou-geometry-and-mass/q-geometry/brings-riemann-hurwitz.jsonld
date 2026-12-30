@@ -13,6 +13,9 @@
   "label": "lem:brings-riemann-hurwitz",
   "kind": "lemma",
   "title": "Riemann--Hurwitz count for a degree-4 covering $\\Sigma_4 \\to \\mathbb{P}^1$",
+  "uses": [
+    "papers/meqou-foundations/blocks/lem-riemann-hurwitz"
+  ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-brings-riemann-hurwitz"
   ],
@@ -22,7 +25,7 @@
     "brings-surface",
     "s5-symmetry"
   ],
-  "leanRef": "qou:QOU.MassTheory.brings_riemann_hurwitz_explicit",
+  "leanRef": "qou:QOU.BringsSurface.BringRiemannHurwitz.brings_riemann_hurwitz_every_item",
   "text": "brings-riemann-hurwitz.md",
   "provenance": "authored"
 }

@@ -59,6 +59,22 @@
         },
         "reviewed_tree": "8da561658e3379617de33a7e10e1937e6d617ab4",
         "evidence": "Items 1 to 5 against channels, slN_colour_framing (with casimir_VV, exchange, dual_gT), monodromy_eq_iff and forced_framing_eq_inv, over commutative rings. Independent reading 2026-12-23 by the thread 'Fix the unit behind the linear spectral measure' passed; its fix (each hypothesis on its own item) and notes are applied. Axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "a7813e6d0f26",
+          "ts": "4d5474e9a149",
+          "lean": "3431eb1061ac",
+          "lean_statement": "9d8499e6a570"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2d4ad4dc1099d8621b2524934ca2bfedda904f53",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

@@ -30,7 +30,7 @@
     "cellular",
     "ring-first"
   ],
-  "leanRef": "qou:QOU.BraidKnot.MurphyRestricted.simple_classification_anyRing",
+  "leanRef": "qou:QOU.BraidKnot.MurphyRestricted.simple_modules_every_item",
   "text": "hecke-simple-modules-restricted.md",
   "provenance": "authored"
 }

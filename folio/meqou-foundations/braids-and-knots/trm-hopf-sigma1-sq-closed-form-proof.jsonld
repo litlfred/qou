@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-trm-hopf-sigma1-sq-closed-form"
   ],
+  "leanRef": "qou:QOU.Braiding.trM_sigma1_sq_every_item",
   "text": "trm-hopf-sigma1-sq-closed-form-proof.md",
   "provenance": "authored"
 }

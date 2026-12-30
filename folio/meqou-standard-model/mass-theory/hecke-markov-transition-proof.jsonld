@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-hecke-markov-transition"
   ],
+  "leanRef": "qou:QOU.MassTheory.Backing.HeckeMarkovTransition.hecke_markov_transition_every_item",
   "text": "hecke-markov-transition-proof.md",
   "provenance": "authored"
 }

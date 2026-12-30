@@ -39,6 +39,38 @@
         },
         "reviewed_tree": "dcd2bc9f1d6614b26e53b68e436ee6b6ba0a9201",
         "evidence": "Read against Lean: only a citation of thurston1978 became a link to thm:figure-eight-complement, proved by QOU.Core.FigureEightComplement.figureEight_complement (complement of the drawn figure-eight knot = two regular ideal tetrahedra, complete, volume 2 Cl_2(pi/3)). The statement of this block and its Lean theorem are unchanged and still agree."
+      },
+      {
+        "field_hash": {
+          "md": "db22a36733b3",
+          "ts": "c692db30db35",
+          "lean": "1c538dae4eb4",
+          "lean_statement": "c297ddc9b414"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "710112fea1e6150d69ff36662c9748d059a8a389",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "db22a36733b3",
+          "ts": "ce36572e1428",
+          "lean": "083407a31cd0",
+          "lean_statement": "17e2cdaa1378"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2dc83b4626e68d1ca05feefafb8cf4877112caa7",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

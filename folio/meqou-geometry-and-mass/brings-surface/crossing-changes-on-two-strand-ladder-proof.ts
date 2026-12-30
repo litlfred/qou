@@ -5,5 +5,5 @@ export default proof({
   of: "prop:crossing-changes-on-two-strand-ladder",
   title: "Proof: Crossing changes along the two-strand torus ladder",
   uses: ["prop:crossing-changes-on-two-strand-ladder"],
-  lean: { ref: "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.two_strand_ladder_distance" },
+  lean: { ref: "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.two_strand_ladder_every_item" },
 });

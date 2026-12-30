@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:mixed-cable-recoupling-defect",
   lean: {
-    ref: "qou:QOU.StandardModel.N18Recoupling.mixed_cable_multiplicative_iff",
+    ref: "qou:QOU.StandardModel.N18Recoupling.mixed_cable_every_item",
     validation: "leanok",
   },
   title: "Recoupling through the hook cable: forced weights and the exact defect of the scalar cut",
@@ -12,6 +12,7 @@ export default proposition({
   proofs: ["prf:mixed-cable-recoupling-defect"],
   tags: ["mass-tower", "temperley-lieb", "recoupling", "extensivity"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item: QOU.StandardModel.N18Recoupling.mixed_cable_every_item (QOU/StandardModel/MixedCableEveryItem.lean); before, it named one item only. The recoupling F is now an array and the glued trace is the sum of a_i F_ij b_j F_ji. Axioms propext, Classical.choice, Quot.sound at most. Issue #21304." },
     {
       kind: "status",
       date: "2026-12-18",

@@ -22,6 +22,7 @@
     "references/dipper-james1986",
     "references/azumaya1951"
   ],
+  "leanRef": "qou:QOU.BraidKnot.MurphyRestricted.simple_modules_every_item",
   "leanVerified": true,
   "text": "hecke-simple-modules-restricted-proof.md",
   "provenance": "authored"

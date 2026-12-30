@@ -25,7 +25,7 @@
     "classical-limit",
     "bound"
   ],
-  "leanRef": "qou:QOU.Nuclear.BondNetwork.traceT_lower",
+  "leanRef": "qou:QOU.Nuclear.BondNetwork.bond_network_every_item",
   "text": "bond-network-trace-lower-bound.md",
   "provenance": "authored"
 }

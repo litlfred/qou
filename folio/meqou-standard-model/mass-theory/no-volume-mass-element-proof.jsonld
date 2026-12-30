@@ -18,6 +18,7 @@
     "papers/meqou-standard-model/blocks/prop-vacuum-volume-scale-not-mass",
     "papers/meqou-geometry-and-mass/blocks/prop-braid-trace-never-zero"
   ],
+  "leanRef": "qou:QOU.Torsion.NoVolumeMassElement.no_volume_mass_every_item",
   "text": "no-volume-mass-element-proof.md",
   "provenance": "authored"
 }

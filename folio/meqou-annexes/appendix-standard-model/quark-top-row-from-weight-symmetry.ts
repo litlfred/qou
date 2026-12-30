@@ -15,10 +15,11 @@ export default proposition({
     "meqou-standard-model:rem:knot-particle-dictionary",
   ],
   lean: {
-    ref: "qou:QOU.StandardModel.QuarkWords.up_mem_of_down_mem",
+    ref: "qou:QOU.StandardModel.QuarkWords.top_row_every_item",
   },
   tags: ["standard-model", "quarks", "strong-cp", "generations", "key-result"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.StandardModel.QuarkWords.top_row_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21250." },
     {
       kind: "status",
       date: "2026-12-05",

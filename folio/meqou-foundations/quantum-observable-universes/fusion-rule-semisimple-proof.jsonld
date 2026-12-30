@@ -19,6 +19,7 @@
     "papers/meqou-foundations/blocks/prop-temperley-lieb-comodule-maps",
     "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two"
   ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLRectFibre.fusion_every_item",
   "text": "fusion-rule-semisimple-proof.md",
   "provenance": "authored"
 }

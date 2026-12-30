@@ -24,7 +24,7 @@
     "uniqueness",
     "number-theoretic"
   ],
-  "leanRef": "qou:QOU.Archimedean.TorusKnotGenusFour.torus_knot_genus_four_unique_iff",
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.torus_genus_four_every_item",
   "text": "torus-knot-genus-four-unique.md",
   "leanSource": "torus-knot-genus-four-unique.lean",
   "provenance": "authored"

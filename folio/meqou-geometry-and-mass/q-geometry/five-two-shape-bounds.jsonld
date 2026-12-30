@@ -21,7 +21,7 @@
     "ideal-tetrahedron",
     "certified-bounds"
   ],
-  "leanRef": "qou:QOU.Knot.FiveTwoShapeBounds.fiveTwoShape_im_bounds",
+  "leanRef": "qou:QOU.Knot.FiveTwoShapeBounds.five_two_shape_every_item",
   "text": "five-two-shape-bounds.md",
   "provenance": "authored"
 }

@@ -16,7 +16,10 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-chiral-holonomy-charge-symmetry"
   ],
-  "leanRef": "qou:QOU.Nuclear.ChiralHolonomyChargeSymmetry.charge_symmetry_three_strands",
+  "cites": [
+    "references/kassel2008"
+  ],
+  "leanRef": "qou:HeckeTemperleyLieb.WeightReversal.charge_symmetry_every_item",
   "text": "chiral-holonomy-charge-symmetry-proof.md",
   "provenance": "authored"
 }

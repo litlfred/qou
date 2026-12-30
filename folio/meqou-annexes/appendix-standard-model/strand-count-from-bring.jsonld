@@ -23,7 +23,7 @@
     "standard-model",
     "brings-surface"
   ],
-  "leanRef": "qou:QOU.StandardModel.StrandCount.strandCount_eq_five",
+  "leanRef": "qou:QOU.StandardModel.StrandCount.strand_count_every_item",
   "text": "strand-count-from-bring.md",
   "provenance": "authored"
 }

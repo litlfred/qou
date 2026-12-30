@@ -19,7 +19,7 @@
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-tate-curve-cusp"
   ],
-  "leanRef": "qou:QOU.GaussManin.TateCurveCusp.cusp_invariant_differential",
+  "leanRef": "qou:QOU.GaussManin.TateCurveCusp.tate_curve_every_item",
   "text": "tate-curve-cusp.md",
   "provenance": "authored"
 }

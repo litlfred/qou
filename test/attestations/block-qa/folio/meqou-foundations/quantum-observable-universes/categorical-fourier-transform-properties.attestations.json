@@ -495,6 +495,22 @@
         "reviewed_sha": "a61b94c71eb4804ed9dcb4941ffa4b686f517969",
         "evidence": "Three declarative sentences, each one clause plus a list; all read aloud cleanly."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "959c2829b95f",
+          "ts": "980ffb81eac6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e7f8f1b078899e83f38536e5f912e8b726ce7824",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

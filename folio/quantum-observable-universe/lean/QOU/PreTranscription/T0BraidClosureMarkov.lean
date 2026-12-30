@@ -137,4 +137,26 @@ theorem markov_moves_trace_identities [BraidedCategory C] :
   · intro X V β
     rw [← tensorHom_id, qTrRight_tensorHom_of_braided]
 
+/-- **`prop:markov-moves-trace-identities`, every item.** (1) The closure is a class function.
+(2) The trace is the trace of the partial trace. (3) The partial trace of the stabilisation of `β` by any
+`c : V ⊗ V ⟶ V ⊗ V` is `β` followed by the partial trace of `c` on the last strand, so the traces of
+the two stabilisations by a crossing are the traces of `β` followed by the two curls. (4) If the partial
+trace of `c` is a scalar `s`, the trace of the stabilisation is `s` times the trace of `β`.
+(5) Without a crossing the trace is multiplied by the trace of the identity of `V`. -/
+theorem markov_moves_every_item [BraidedCategory C] :
+    (∀ {G : Type w} [Group G] {Y : C} (ρ : G →* Aut Y) (g β : G),
+      braidClosure ρ (g * β * g⁻¹) = braidClosure ρ β) ∧
+    (∀ {Y V : C} (g : Y ⊗ V ⟶ Y ⊗ V), qTrRight g = qTrRight (ptrRight g)) ∧
+    (∀ {X V : C} (β : X ⊗ V ⟶ X ⊗ V),
+      (∀ c : V ⊗ V ⟶ V ⊗ V, ptrRight (stabilise β c) = β ≫ (X ◁ ptrRight c)) ∧
+      qTrRight (stabilise β (β_ V V).hom) = qTrRight (β ≫ (X ◁ ptrRight (β_ V V).hom)) ∧
+      qTrRight (stabilise β (β_ V V).inv) = qTrRight (β ≫ (X ◁ ptrRight (β_ V V).inv))) ∧
+    (∀ {X V : C} (β : X ⊗ V ⟶ X ⊗ V) (c : V ⊗ V ⟶ V ⊗ V) (s : 𝟙_ C ⟶ 𝟙_ C),
+      ptrRight c = (λ_ V).inv ≫ (s ▷ V) ≫ (λ_ V).hom →
+      qTrRight (stabilise β c) = s ≫ qTrRight β) ∧
+    (∀ {X V : C} (β : X ⊗ V ⟶ X ⊗ V),
+      qTrRight (β ▷ V) = qTrRight β ≫ qTrRight (𝟙 V)) := by
+  obtain ⟨h1, h2, h3, h4, h5⟩ := markov_moves_trace_identities.{v, u, w} (C := C)
+  exact ⟨h1, h2, fun β => ⟨fun c => ptrRight_stabilise β c, h3 β⟩, h4, h5⟩
+
 end QOU.PreTranscription.T0BraidClosureMarkov

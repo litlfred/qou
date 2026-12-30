@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Bar intertwines the braid action on the figure-8 cell with its barred braid action",
   lean: {
-    ref: "qou:QOU.BringsSurface.HoefsmitBarSelfDual.figure_8_bar_equivariant",
+    ref: "qou:QOU.BringsSurface.HoefsmitBarSelfDual.bar_braid_every_item",
     validation: "not_checked",
   },
   uses: [
@@ -22,6 +22,7 @@ export default proposition({
     "theorem-level",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.BringsSurface.HoefsmitBarSelfDual.bar_braid_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21252." },
     {
       kind: "status",
       date: "2026-12-15",

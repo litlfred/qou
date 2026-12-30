@@ -326,5 +326,162 @@ theorem interactingZ_step (A : (U → R) →+ (U → R)) (M : (U → R) → (U �
     (h2 k) (hE k) hs]
 
 end Step
+section EveryItem
+
+variable {R : Type*} [CommRing R] {I : Ideal R} (hI : DividedPowers I)
+variable {V U S : Type*} [Fintype V] [DecidableEq V] [Fintype U] [DecidableEq U] [Fintype S]
+  [DecidableEq S]
+
+/-- The field of a source under a right inverse `G` of a kernel `L` solves `L X = J`. -/
+theorem solve_field (L G : V → V → R) (h : ∀ x z, ∑ y, L x y * G y z = if x = z then 1 else 0)
+    (J : V → R) (x : V) : ∑ y, L x y * field G J y = J x := by
+  simp only [field, mul_sum]
+  rw [sum_comm]
+  calc ∑ z, ∑ y, L x y * (G y z * J z) = ∑ z, (if x = z then 1 else 0) * J z :=
+        sum_congr rfl fun z _ => by
+          rw [← h x z, sum_mul]; exact sum_congr rfl fun _ _ => by ring
+    _ = J x := by simp
+
+/-- A kernel as an additive operator on sources. -/
+def kernelOp (L : U → U → R) : (U → R) →+ (U → R) where
+  toFun v := field L v
+  map_zero' := by funext x; simp [field]
+  map_add' u v := by funext x; simp [field, mul_add, sum_add_distrib]
+
+/-- **Adding one site to the network, for the pair energy itself.** `L` is the symmetric kernel of
+the region and `G` its two-sided inverse; `b` and `d` border it, and `G'` is a right inverse of the
+bordered kernel. The partition function of `G'` on `U ∪ {v}` is the sum over configurations of the
+Boltzmann series of the old region times that of `s x_v²`. -/
+theorem pairZ_add_site (L G : U → U → R) (hL : ∀ x y, L x y = L y x)
+    (hLG : ∀ x z, ∑ y, L x y * G y z = if x = z then 1 else 0)
+    (hGL : ∀ x z, ∑ y, G x y * L y z = if x = z then 1 else 0)
+    (b : U → R) (d : R) (G' : Option U → Option U → R)
+    (h1 : ∀ x z, ∑ y, L x y * G' (some y) z + G' none z * b x = if some x = z then 1 else 0)
+    (h2 : ∀ z, ∑ y, b y * G' (some y) z + d * G' none z = if none = z then 1 else 0)
+    (hG : ∀ x y, G x y ∈ I) (hs : d - pairEnergy G b ∈ I) (wt e : S → R) (N : ℕ) :
+    pairZ hI wt e G' N =
+      ∑ k ∈ (univ : Finset (Option U × S)).sym N,
+        PowerSeries.C (dpWeight hI wt (k : Multiset (Option U × S))) *
+          (boltz hI (pairEnergy G (fun u => source e (k : Multiset (Option U × S)) (some u))) *
+            boltz hI ((d - pairEnergy G b) *
+              field G' (source e (k : Multiset (Option U × S))) none ^ 2)) := by
+  have hinv : ∀ v : U → R, field G (field L v) = v := fun v => by
+    funext x
+    exact solve_field G L hGL v x
+  have hsm : ∀ (c : R) (v : U → R), field L (c • v) = c • field L v := fun c v => by
+    funext x
+    simp only [field, Pi.smul_apply, smul_eq_mul, mul_sum]
+    exact sum_congr rfl fun _ _ => by ring
+  have hsa : ∀ u v : U → R, dot u (field L v) = dot (field L u) v := fun u v => by
+    simp only [dot, field, mul_sum, sum_mul]
+    rw [sum_comm]
+    exact sum_congr rfl fun x _ => sum_congr rfl fun y _ => by rw [hL y x]; ring
+  have hsol : ∀ v : U → R, field L (field G v) = v := fun v => by
+    funext x
+    exact solve_field L G hLG v x
+  have key := interactingZ_step hI (kernelOp L) (field G) hinv hsm hsa b (field G b) d (hsol b)
+    (by rw [← pairEnergy_eq_dot]; exact hs) wt (fun k u => source e k (some u))
+    (fun k => source e k none) (fun k => field G fun u => source e k (some u))
+    (fun k u => field G' (source e k) (some u)) (fun k => field G' (source e k) none)
+    (fun k => hsol _)
+    (fun k => by
+      funext x
+      change ∑ y, L x y * field G' (source e k) (some y) + field G' (source e k) none * b x = _
+      simp only [field, mul_sum, sum_mul]
+      rw [sum_comm, ← sum_add_distrib]
+      calc _ = ∑ z, (if some x = z then 1 else 0) * source e k z :=
+            sum_congr rfl fun z _ => by
+              rw [← h1 x z, add_mul, sum_mul]
+              congr 1
+              · exact sum_congr rfl fun _ _ => by ring
+              · ring
+        _ = _ := by simp)
+    (fun k => by
+      simp only [dot, field, mul_sum]
+      rw [sum_comm, ← sum_add_distrib]
+      calc _ = ∑ z, (if none = z then 1 else 0) * source e k z :=
+            sum_congr rfl fun z _ => by
+              rw [← h2 z, add_mul, sum_mul]
+              congr 1
+              · exact sum_congr rfl fun _ _ => by ring
+              · ring
+        _ = _ := by simp)
+    (fun k => by rw [← pairEnergy_eq_dot]; exact pairEnergy_mem G hG _) N
+  simp only [← pairEnergy_eq_dot] at key
+  rw [← key, pairZ]
+  congr 1
+  funext k
+  rw [pairEnergy_eq_dot, dot, Fintype.sum_option]
+  exact add_comm _ _
+
+/-- **Every item of the proposition on the interacting quantum pressure.** -/
+theorem pressure_every_item :
+    ((∀ E ∈ I, ∀ E' ∈ I, boltz hI (E + E') = boltz hI E * boltz hI E') ∧
+      ∀ (G : V → V → R), (∀ x y, G x y ∈ I) → ∀ J : V → R,
+        boltz hI (pairEnergy G J) = ∏ p : V × V, boltz hI (J p.1 * G p.1 p.2 * J p.2)) ∧
+    ((∀ (w e : S → R), (∀ s, w s ∈ I) → ∀ N : ℕ,
+        pairZ hI w e (fun _ _ : V => (0 : R)) N =
+          PowerSeries.C (hI.dpow N ((Fintype.card V : R) * ∑ s, w s))) ∧
+      ∀ {H : Type*} [AddCommGroup H] (tr : H →+ R) (b : S → H) (e : S → R),
+        (∀ s, tr (b s) ∈ I) → ∀ N n : ℕ,
+        pairZ hI (fun s => tr (b s)) e (fun _ _ : Fin n => (0 : R)) N =
+          PowerSeries.C (QuantumPressureWellFormed.partitionZ hI tr b N n)) ∧
+    ((∀ (G : V → V → R), (∀ x y, G x y = G y x) → ∀ (J : V → R) (y : V) (a : R),
+        pairEnergy G (fun x => J x + if x = y then a else 0) =
+          pairEnergy G J + 2 * a * field G J y + a ^ 2 * G y y) ∧
+      ∀ (G L : V → V → R), (∀ x z, ∑ y, G x y * L y z = if x = z then 1 else 0) →
+        ∀ J X : V → R, (∀ y, ∑ z, L y z * X z = J y) → pairEnergy G J = dot J X) ∧
+    ((∀ (A : (U → R) →+ (U → R)) (M : (U → R) → (U → R)), (∀ v, M (A v) = v) →
+        (∀ (c : R) v, A (c • v) = c • A v) → (∀ u v, dot u (A v) = dot (A u) v) →
+        ∀ (b J φ w X : U → R) (d xv Jv : R), A φ = J → A w = b → A X + xv • b = J →
+          dot b X + d * xv = Jv →
+          (d - dot b w) * xv = Jv - dot b φ ∧
+          dot J X + Jv * xv = dot J φ + (d - dot b w) * xv ^ 2 ∧
+          (dot J φ ∈ I → d - dot b w ∈ I →
+            boltz hI (dot J X + Jv * xv) =
+              boltz hI (dot J φ) * boltz hI ((d - dot b w) * xv ^ 2))) ∧
+      ∀ (L G : U → U → R), (∀ x y, L x y = L y x) →
+        (∀ x z, ∑ y, L x y * G y z = if x = z then 1 else 0) →
+        (∀ x z, ∑ y, G x y * L y z = if x = z then 1 else 0) →
+        ∀ (b : U → R) (d : R) (G' : Option U → Option U → R),
+        (∀ x z, ∑ y, L x y * G' (some y) z + G' none z * b x = if some x = z then 1 else 0) →
+        (∀ z, ∑ y, b y * G' (some y) z + d * G' none z = if none = z then 1 else 0) →
+        (∀ x y, G x y ∈ I) → d - pairEnergy G b ∈ I → ∀ (wt e : S → R) (N : ℕ),
+        pairZ hI wt e G' N =
+          ∑ k ∈ (univ : Finset (Option U × S)).sym N,
+            PowerSeries.C (dpWeight hI wt (k : Multiset (Option U × S))) *
+              (boltz hI (pairEnergy G
+                  (fun u => source e (k : Multiset (Option U × S)) (some u))) *
+                boltz hI ((d - pairEnergy G b) *
+                  field G' (source e (k : Multiset (Option U × S))) none ^ 2))) ∧
+    ∀ (A : (U → R) →+ (U → R)) (M : (U → R) → (U → R)), (∀ v, M (A v) = v) →
+      (∀ (c : R) v, A (c • v) = c • A v) → (∀ u v, dot u (A v) = dot (A u) v) →
+      ∀ (b w : U → R) (d : R), A w = b → d - dot b w ∈ I →
+      ∀ (wt : S → R) (J : Multiset (Option U × S) → U → R) (Jv : Multiset (Option U × S) → R)
+        (φ X : Multiset (Option U × S) → U → R) (xv : Multiset (Option U × S) → R),
+      (∀ k, A (φ k) = J k) → (∀ k, A (X k) + xv k • b = J k) →
+      (∀ k, dot b (X k) + d * xv k = Jv k) → (∀ k, dot (J k) (φ k) ∈ I) → ∀ N : ℕ,
+      interactingZ hI wt (fun k => dot (J k) (X k) + Jv k * xv k) N =
+        ∑ k ∈ (univ : Finset (Option U × S)).sym N,
+          PowerSeries.C (dpWeight hI wt (k : Multiset (Option U × S))) *
+            (boltz hI (dot (J k) (φ k)) * boltz hI ((d - dot b w) * xv k ^ 2)) := by
+  refine ⟨⟨fun E hE E' hE' => boltz_add hI hE hE', fun G hG J => ?_⟩,
+    ⟨fun w e hw N => pairZ_zero hI w e hw N, fun tr b e hw N n => ?_⟩,
+    ⟨fun G hG J y a => pairEnergy_add_single G hG J y a,
+      fun G L h J X hX => pairEnergy_of_solve G L h J X hX⟩,
+    ⟨fun A M hM hAs hA b J φ w X d xv Jv hφ hw h1 h2 => ?_,
+      fun L G hL hLG hGL b d G' h1 h2 hG hs wt e N =>
+        pairZ_add_site hI L G hL hLG hGL b d G' h1 h2 hG hs wt e N⟩,
+    fun A M hM hAs hA b w d hw hs wt J Jv φ X xv hφ h1 h2 hE N =>
+      interactingZ_step hI A M hM hAs hA b w d hw hs wt J Jv φ X xv hφ h1 h2 hE N⟩
+  · rw [pairEnergy, ← Fintype.sum_prod_type']
+    exact boltz_sum hI _ _ fun p _ => I.mul_mem_right _ (I.mul_mem_left _ (hG _ _))
+  · rw [pairZ_zero hI _ e hw, ← interactingZ_free hI (V := Fin n) _ hw,
+      interactingZ_free_eq_partitionZ hI tr b hw N n]
+  · have h := insertion_energy A M hM hAs hA b J φ w X d xv Jv hφ hw h1 h2
+    exact ⟨h.1, h.2, fun hE hs => insertion_boltz hI A M hM hAs hA b J φ w X d xv Jv hφ hw h1 h2 hE hs⟩
+
+end EveryItem
+
 
 end QOU.Information.InteractingQuantumPressure

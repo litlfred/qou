@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-sl-n-color-framing"
   ],
+  "leanRef": "qou:QOU.Braiding.SlNFraming.slN_framing_every_item",
   "text": "sl-n-color-framing-proof.md",
   "provenance": "authored"
 }

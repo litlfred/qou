@@ -26,7 +26,7 @@
     "substrate",
     "deformation"
   ],
-  "leanRef": "qou:QOU.AetherParameterAlgebra.aether_parameter_unique'",
+  "leanRef": "qou:QOU.AetherParameterAlgebra.aether_parameter_every_item",
   "text": "substrate-parameter-unique.md",
   "leanSource": "substrate-parameter-unique.lean",
   "provenance": "authored"

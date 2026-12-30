@@ -708,6 +708,36 @@
         "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
         "evidence": "proof, 267 w: read in full (three-step vanishing argument plus explicit Scope, Exclusion, and Relation sections). The two closure computations are correct: the closure of 1 in B_n is the n-component unlink, and the closure of a single sigma_i is an (n-1)-component unlink, both non-hyperbolic."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1e2fe5a8b5ec",
+          "ts": "7d2e6f8e7960"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1aff17824d89f385a1ed7a581504a2027d1ea9f1",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "bd931a13df9b",
+          "ts": "7d2e6f8e7960"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "3249e9c6ef97ed507b39a265a8f3ca7744da185f",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

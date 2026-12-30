@@ -6,7 +6,7 @@ export default proof({
   title: "Proof that the coinvariant Euler characteristic of $V_\\lambda$ is concentrated only for $(2,2)$",
   uses: ["prop:fake-degree-euler-not-concentrated"],
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.FakeDegreeParity.euler_tableaux_ne_concentrated",
+    ref: "qou:QOU.BraidsAndKnots.FakeDegreeParity.fake_degree_every_item",
     validation: "leanok",
   },
 });

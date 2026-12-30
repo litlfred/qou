@@ -32,7 +32,16 @@ Hence $T_\sigma e_{(3)} = q^{\ell(\sigma)}e_{(3)}$ and
 $e_{(3)}^2 = c\,e_{(3)}$ with $c = \sum_\sigma q^{2\ell(\sigma)} = 1 + 2q^2 + 2q^4 + q^6
 = (1 + q^2)(1 + q^2 + q^4)$, which is $6$ at $q = 1$. So $c^{-1}e_{(3)}$ is an
 idempotent wherever $c$ is invertible, and its image in $V^{\otimes 3}$ is the
-subspace on which each $T_i$ acts by $q$, the symmetric channel. At $q = 1$ the
+subspace on which each $T_i$ acts by $q$, the symmetric channel. That subspace is
+then free of rank ten over the base ring. Moving a letter past a smaller one costs
+one factor $q$, $e_{(3)}(\cdots v_b \otimes v_a \cdots) = q\,e_{(3)}(\cdots v_a \otimes v_b \cdots)$
+for $a < b$, so the images of the ten words with sorted letters span it. They are
+independent: the functional that adds the coefficients of the words with given
+letters, each multiplied by $q$ to the number of inversions, is multiplied by $c$ under $e_{(3)}$ and
+separates the ten images. On two flavours, the crossings map words in two
+of the letters to combinations of such words, so the symmetriser does too. The four images of the
+sorted words $000, 001, 011, 111$ therefore span the part of the channel on these words, and they are
+independent because they are four of the ten: the channel at $\dim V = 2$ is free of rank four. At $q = 1$ the
 constant is $6$, which is not invertible in characteristic $2$ or $3$.
 
 *Quantum dimensions.* For $U_q(\mathfrak{sl}_3)$,

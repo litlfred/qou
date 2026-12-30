@@ -14,9 +14,11 @@
   "kind": "remark",
   "title": "Birthdays as sign-sequence lengths, and properties of the grading",
   "uses": [
-    "papers/meqou-annexes/blocks/def-birthday-grading"
+    "papers/meqou-annexes/blocks/def-birthday-grading",
+    "papers/meqou-annexes/blocks/thm-conway-gonshor-sign-expansion"
   ],
   "interprets": "papers/meqou-annexes/blocks/def-birthday-grading",
+  "leanRef": "qou:QOU.AppendixSurreals.birthday_strata_every_item",
   "text": "birthday-grading-remark.md",
   "provenance": "authored"
 }

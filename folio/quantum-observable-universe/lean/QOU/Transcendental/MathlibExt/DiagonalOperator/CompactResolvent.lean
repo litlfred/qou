@@ -1,0 +1,67 @@
+import MathlibExt.DiagonalOperator.Entries
+
+/-!
+# Diagonal operators with compact resolvent
+
+`compact_resolvent_diagOp`: if only finitely many entries of `d` lie in each bounded interval, then every
+resolvent of the diagonal operator with entries `d` is a compact operator.
+
+Archimedean step: T2 compact_resolvent_diagOp
+-/
+
+set_option autoImplicit false
+
+namespace MathlibExt.DiagonalOperator
+
+variable {ι : Type*}
+
+/-- **The resolvent of a diagonal operator whose entries leave every bounded set is compact.** -/
+theorem compact_resolvent_diagOp [DecidableEq ι] {d : ι → ℝ} (hd : ∀ B : ℝ, {i | |d i| ≤ B}.Finite) {c : ℂ}
+    {R : L2 ι →L[ℂ] L2 ι} (hR : IsResolventAt (diagOp d) c R) : IsCompactOperator R := by
+  let F : Finset ι → L2 ι →L[ℂ] L2 ι := fun s =>
+    ∑ i ∈ s, (lp.singleContinuousLinearMap ℂ (fun _ : ι => ℂ) 2 i).comp ((entryL i).comp R)
+  have hF : ∀ s, IsCompactOperator (F s) := fun s => by
+    refine Finset.induction_on s ?_ fun i s hi ih => ?_
+    · show IsCompactOperator (⇑(∑ i ∈ (∅ : Finset ι), _ : L2 ι →L[ℂ] L2 ι))
+      rw [Finset.sum_empty]; exact isCompactOperator_zero
+    · show IsCompactOperator (⇑(∑ i ∈ insert i s, _ : L2 ι →L[ℂ] L2 ι))
+      rw [Finset.sum_insert hi]
+      exact ((isCompactOperator_functional ((entryL i).comp R)).clm_comp
+        (lp.singleContinuousLinearMap ℂ (fun _ : ι => ℂ) 2 i)).add ih
+  have entry : ∀ s v j, F s v j = if j ∈ s then R v j else 0 := fun s v j => by
+    have e : F s v = ∑ i ∈ s, (lp.single 2 i (R v i) : L2 ι) := by
+      simp only [F, sum_apply]; rfl
+    rw [e, lp.coeFn_sum, Finset.sum_apply]
+    have : ∀ i ∈ s, (lp.single 2 i (R v i) : L2 ι) j = if j = i then R v j else 0 := fun i _ => by
+      by_cases h : j = i
+      · subst h; rw [lp.single_apply_self, if_pos rfl]
+      · rw [lp.single_apply_ne _ _ _ h, if_neg h]
+    rw [Finset.sum_congr rfl this, Finset.sum_ite_eq]
+  refine isCompactOperator_of_tendsto (l := Filter.atTop) (F := F) (f := R) ?_ (Filter.Eventually.of_forall hF)
+  rw [Metric.tendsto_atTop]
+  intro ε hε
+  have hε2 : 0 < ε / 2 := half_pos hε
+  refine ⟨(hd ((ε / 2)⁻¹ + ‖c‖)).toFinset, fun s hs => ?_⟩
+  rw [dist_eq_norm]
+  refine lt_of_le_of_lt (ContinuousLinearMap.opNorm_le_bound _ hε2.le fun v => ?_) (half_lt_self hε)
+  refine norm_le_of_entries hε2.le fun j => ?_
+  show ‖F s v j - R v j‖ ≤ _
+  rw [entry]
+  by_cases hj : j ∈ s
+  · rw [if_pos hj, sub_self, norm_zero]; positivity
+  · rw [if_neg hj, zero_sub, norm_neg]
+    have h1 : (ε / 2)⁻¹ + ‖c‖ < |d j| := by
+      by_contra hn
+      exact hj (hs ((hd _).mem_toFinset.mpr (not_lt.mp hn)))
+    have h2 : (ε / 2)⁻¹ ≤ ‖c - d j‖ := by
+      have := norm_sub_norm_le (d j : ℂ) c
+      rw [Complex.norm_real, Real.norm_eq_abs, norm_sub_rev] at this
+      linarith
+    have h3 := congrArg norm (hR.entry v j)
+    rw [norm_mul] at h3
+    rw [← h3, ← mul_assoc]
+    refine le_mul_of_one_le_left (norm_nonneg _) ?_
+    calc (1 : ℝ) = ε / 2 * (ε / 2)⁻¹ := (mul_inv_cancel₀ hε2.ne').symm
+      _ ≤ _ := mul_le_mul_of_nonneg_left h2 hε2.le
+
+end MathlibExt.DiagonalOperator

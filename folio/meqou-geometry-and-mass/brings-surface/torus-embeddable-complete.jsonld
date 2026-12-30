@@ -38,7 +38,7 @@
     "seifert-genus",
     "brings-surface"
   ],
-  "leanRef": "qou:QOU.Archimedean.torus_embeddable_iff",
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.torus_knots_genus_le_four",
   "text": "torus-embeddable-complete.md",
   "leanSource": "torus-embeddable-complete.lean",
   "provenance": "authored"

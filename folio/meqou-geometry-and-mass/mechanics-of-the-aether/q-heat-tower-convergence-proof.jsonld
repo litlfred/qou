@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-q-heat-tower-convergence"
   ],
+  "leanRef": "qou:QOU.Core.HeckeTowerRates.heat_series_every_item",
   "text": "q-heat-tower-convergence-proof.md",
   "provenance": "authored"
 }

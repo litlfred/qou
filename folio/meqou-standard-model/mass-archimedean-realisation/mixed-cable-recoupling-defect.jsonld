@@ -31,7 +31,7 @@
     "recoupling",
     "extensivity"
   ],
-  "leanRef": "qou:QOU.StandardModel.N18Recoupling.mixed_cable_multiplicative_iff",
+  "leanRef": "qou:QOU.StandardModel.N18Recoupling.mixed_cable_every_item",
   "text": "mixed-cable-recoupling-defect.md",
   "provenance": "authored"
 }

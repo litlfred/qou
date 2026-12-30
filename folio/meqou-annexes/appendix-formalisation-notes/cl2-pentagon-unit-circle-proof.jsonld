@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-annexes/blocks/prop-cl2-pentagon-unit-circle"
   ],
+  "leanRef": "qou:QOU.Archimedean.Cl2PentagonUnitCircle.cl2_pentagon_every_item",
   "text": "cl2-pentagon-unit-circle-proof.md",
   "provenance": "authored"
 }

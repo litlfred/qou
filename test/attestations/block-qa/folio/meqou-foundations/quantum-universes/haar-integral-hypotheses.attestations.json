@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-universes/haar-integral-hypotheses",
+    "path": "folio/quantum-observable-universe/quantum-universes/haar-integral-hypotheses"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0aa97ab2d39f",
+          "ts": "21d1ecc5cad3",
+          "lean": "71314e61db4c",
+          "lean_statement": "1cd07d8a9f38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "6814c464972baefc8bfd3121955a2458df413ad4",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "35f27d8f2fed",
+          "ts": "21d1ecc5cad3",
+          "lean": "71314e61db4c",
+          "lean_statement": "1cd07d8a9f38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "56afc7fa5520e90e45b2024a531ea2082e2f2890",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

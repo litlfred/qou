@@ -195,6 +195,38 @@
         "reviewed_at": "2026-12-11T16:30:16.037Z",
         "reviewed_sha": "2f3d54f59759c61894e655fe38d5c046ab894e54",
         "evidence": "Statement restricted to spans of powers (md:1-9). weight_match_iso (x5-bring-weight-identification.lean): transcendental x, w eigenvectors with the same eigenvalue mu give K[x] ~ K[w], f(x) -> f(w), both actions f -> f(mu X) (equivariance). Proof supplies eigenvalues (prop:x5-z5-automorphism, lagrangeResolvent_shift_eigenvalue) and transcendence (x non-constant on infinite curve; w1 nonzero linear form on canonical curve, homogeneous ring a domain). Compiled, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "c87f96c29fd7",
+          "ts": "9fc0a526f47b",
+          "lean": "d357be4cb30a",
+          "lean_statement": "a1f3fec6d930"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1b3809c8068c9e8ab06a799592ccf1146017648e",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "c87f96c29fd7",
+          "ts": "9fc0a526f47b",
+          "lean": "d357be4cb30a",
+          "lean_statement": "a1f3fec6d930"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "380636469b135cbfef6400a6f2e63492e157fe36",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "milnor-amalgamated-flow": [

@@ -24,6 +24,7 @@
     "branch-point",
     "puiseux-expansion"
   ],
+  "leanRef": "qou:QOU.BraidKnot.ColourRatioBranch.colour_ratio_branch_every_item",
   "text": "colour-ratio-branch-point.md",
   "provenance": "authored"
 }

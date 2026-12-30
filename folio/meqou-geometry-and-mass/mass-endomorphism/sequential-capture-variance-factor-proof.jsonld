@@ -17,6 +17,7 @@
     "papers/meqou-geometry-and-mass/blocks/prop-sequential-capture-variance-factor",
     "papers/meqou-geometry-and-mass/blocks/prop-markov-trace-recursive-reducer"
   ],
+  "leanRef": "qou:QOU.SequentialCapture.sequential_capture_every_item",
   "text": "sequential-capture-variance-factor-proof.md",
   "provenance": "authored"
 }

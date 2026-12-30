@@ -35,7 +35,7 @@
     "kostka-frobenius",
     "crystal-basis-shortcut"
   ],
-  "leanRef": "qou:QOU.SchurWeyl.HookContentTelescope.sum_dim_hookContent",
+  "leanRef": "qou:QOU.SchurWeyl.HookContentTelescope.macdonald_hook_telescope_every_item",
   "text": "macdonald-hook-telescope.md",
   "leanSource": "macdonald-hook-telescope.lean",
   "provenance": "authored"

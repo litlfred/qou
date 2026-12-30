@@ -29,7 +29,7 @@
   "defines": [
     "frobenius-dual-h3"
   ],
-  "leanRef": "qou:QOU.Archimedean.frobeniusDual",
+  "leanRef": "qou:QOU.BraidKnot.ThreeStrandGram.IsDual",
   "text": "frobenius-dual-h3.md",
   "leanSource": "frobenius-dual-h3.lean",
   "provenance": "authored"

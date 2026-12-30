@@ -24,6 +24,38 @@
         "reviewed_at": "2026-12-07T23:38:39.385Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "evidence": "Statement (ab^-1)^3 = a^2 b^2 a^-2 b^-2 under aba=bab is exactly vertex_cube_eq_commutator (TransferMatrixLie.lean:68), any group; the commutator reading [A01,A12] is vertex_cube_eq_commutatorElement (:122). Narrative D=aba conjugation argument is the Lean's route. Kohno paragraph is an unproved remark after the proof, not part of the statement."
+      },
+      {
+        "field_hash": {
+          "md": "b6c00ee21135",
+          "ts": "5711d984b0c1",
+          "lean": "ccbaeeae1c13",
+          "lean_statement": "b87e760d5793"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "3249e9c6ef97ed507b39a265a8f3ca7744da185f",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "92186f3105bc",
+          "ts": "5711d984b0c1",
+          "lean": "ccbaeeae1c13",
+          "lean_statement": "b87e760d5793"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "eba172c3790fe56b7691e404475d7f1fd16e4940",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

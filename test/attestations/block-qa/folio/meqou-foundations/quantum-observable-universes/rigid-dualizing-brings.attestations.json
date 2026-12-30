@@ -517,6 +517,40 @@
         "evidence": "Full-context read of the block (example, five numbered steps + closing paragraph). reads aloud without stalling; example, five numbered steps + closing paragraph.",
         "notes": "clean"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c992f2782940",
+          "ts": "e23d6bd53efe",
+          "lean": "cdcfc20e4c2f",
+          "lean_statement": "0caeb2e32623"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "83f7d30799e989e6fa7a93874a31c30903f85f30",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "b7c9cf512c7e",
+          "ts": "075beecd8376",
+          "lean": "03a401a7dc98",
+          "lean_statement": "e12f9e8ea72e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e6582566e0b0fee1b89fa59b8f3fee487a2ba8c9",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

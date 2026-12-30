@@ -105,6 +105,22 @@
         "reviewed_tree": "01c83dc0730ed16c36fae165b22295a3c263ddbf",
         "evidence": "Re-read items 1 to 5, the proof and QuarkWordMassDeterminant.lean. The Lean is stated on units x k of a commutative ring for the up line and their inverses for the down line and never names an isospin, so calling the two lines flavour weight +1/2 and -1/2 changes nothing it proves.",
         "notes": "The reviewer also wrote the change: only the name of the weight moved from T3 to the flavour weight f."
+      },
+      {
+        "field_hash": {
+          "md": "4f78491088ce",
+          "ts": "88adaa8d8c20",
+          "lean": "b1438160da88",
+          "lean_statement": "9ab9e3831aa4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "d46d9fe90b3756644660c6deccc78f2ca108150a",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

@@ -527,6 +527,52 @@
         "evidence": "Full-context read of folio/meqou-foundations/quantum-universes/positive-dagger-su2.md (15 lines, kind=example, title=\"Positive-definite dagger in SU(2)\"). prose reads aloud without stalling; no noun-chain built for the eye only",
         "notes": "no fix needed"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2293d755936f",
+          "ts": "f57513b8a6f8",
+          "lean": "336fd7b58cc8",
+          "lean_statement": "ba048f6320e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "9d2a3930c964d5f7fc78991eb26158b41dc5456f",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "dc64ac66a832",
+          "ts": "5ae8ad14e115"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a6fb0dd9ef342dbbdf8c8abdb017dbb7017a1f98",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "dc64ac66a832",
+          "ts": "5ae8ad14e115"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "803e2024aa5e390a7d44ff3b8dc0d4d899bd8094",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

@@ -2,4 +2,4 @@
 
 **Proof.** The algebra is a quotient of a free algebra by the relations, so maps out of it are the families satisfying them. The transpositions satisfy them because $(i\,j)(i\,k)(i\,j) = (j\,k)$. $\square$
 
-$U(\mathfrak{t}_n)$ is the algebra in which the Lie algebra elements of the braid picture live. By Kohno's theorem it is the associated graded of the group algebra of the pure braid group, which is how the [cube of the photon vertex](#prop:photon-vertex-cube-commutator) acquires the leading term $[t_{01}, t_{12}]$.
+$U(\mathfrak{t}_n)$ is the algebra in which the Lie algebra elements of the braid picture live. By Kohno's theorem [@kohno1985] it is, over $\mathbb{Q}$, the associated graded ring of the group algebra of the pure braid group for the powers of the augmentation ideal. For three strands this holds over every commutative ring, and there the [cube of the photon vertex](#prop:photon-vertex-cube-commutator) has the leading term $[t_{01}, t_{12}]$.

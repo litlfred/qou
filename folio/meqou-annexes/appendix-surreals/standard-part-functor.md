@@ -36,19 +36,27 @@ $$
 
 **Functorial extension**
 
-For a $K$-linear category $\mathbf{C}$ equipped with a
-[birthday grading](#def:birthday-grading), define the **standard-
-part functor**
+Let $\mathbf{C}$ be a category that is linear over $K = \mathbf{No}$, with
+chosen bases of the hom-spaces, as in the definition of the
+[birthday grading](#def:birthday-grading), for which the structure constants
+of the composition are finite and the identities have finite coefficients.
+The morphisms with finite coefficients form a sub-category
+$\mathbf{C}^{\mathrm{fin}}$. Let $\mathbf{C}_{\mathbb{R}}$ be the
+$\mathbb{R}$-linear category with the same objects and bases, whose structure
+constants are the standard parts of those of $\mathbf{C}$. Define the
+**standard-part functor**
 
 $$
-  \mathrm{St} : \mathbf{C}_{\leq \omega + 1}^{\mathrm{fin}}
+  \mathrm{St} : \mathbf{C}^{\mathrm{fin}}
    \longrightarrow \mathbf{C}_{\mathbb{R}}
 $$
 
-from the finite-coefficient sub-category at birthday $\leq \omega + 1$
-to the archimedean sub-category. On objects it is the identity; on
-morphisms it applies $\mathrm{st}$ entrywise to the matrix
-representation of $f$ in any Hoefsmit-type basis.
+On objects it is the identity, and on morphisms it applies $\mathrm{st}$ to
+every coefficient, for example to the entries of the matrix of $f$ in a
+Hoefsmit-type basis. It is a functor because $\mathrm{st}$ is a ring
+homomorphism. A bound on the birthdays of the coefficients would not give a
+sub-category: $1/\omega$ is born on day $\omega$ and $2/\omega$ on day
+$\omega + 1$ ([proof](#rem:birthday-grading-remark)).
 
 Concretely, if $f \in \mathrm{Hom}_{\mathbf{C}}(X, Y)$ has matrix
 entries $f_{ij} = r_{ij} + \varepsilon \cdot s_{ij} + O(\varepsilon^2)$
@@ -60,7 +68,8 @@ r_{ij}$.
 1. **$K$-linear**: $\mathrm{St}(af + bg) = \mathrm{st}(a)\mathrm{St}(f) +
    \mathrm{st}(b)\mathrm{St}(g)$ for $a, b \in K_{\mathrm{fin}}$.
 2. **Monoidal**: $\mathrm{St}(f \otimes g) = \mathrm{St}(f) \otimes
-   \mathrm{St}(g)$ on finite-coefficient morphisms.
+   \mathrm{St}(g)$ on finite-coefficient morphisms, if $\mathbf{C}$ is monoidal
+   and the structure constants of $\otimes$ are finite.
 3. **Right inverse to inclusion**: $\mathrm{St} \circ \iota_{\mathbb{R}
    \hookrightarrow K} = \mathrm{id}_{\mathbf{C}_{\mathbb{R}}}$.
 4. **Classical limit = $\mathrm{St} \circ$ evaluation at

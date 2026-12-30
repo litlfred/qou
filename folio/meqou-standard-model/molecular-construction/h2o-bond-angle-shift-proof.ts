@@ -3,6 +3,7 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:h2o-bond-angle-shift",
   title: "Proof of Bent angle as a quadratic-well shift",
+  lean: { ref: "qou:QOU.Molecular.bond_angle_every_item" },
   uses: [
     "prop:h2o-bond-angle-shift",
     "prop:tetrahedral-hbond-directions",

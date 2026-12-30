@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-annexes/appendix-standard-model/sm-colour-homfly-level-three",
-    "path": "folio/meqou-annexes/appendix-standard-model/sm-colour-homfly-level-three"
+    "id": "folio/quantum-observable-universe/appendix-standard-model/sm-colour-homfly-level-three",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/sm-colour-homfly-level-three"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
@@ -125,6 +125,38 @@
         "reviewed_sha": "4c6aa903186e89c97d8852709aebe35451cab87b",
         "evidence": "Read the rewritten level-N paragraph against LevelTraceFactors.lean, JimboGL.jimboTrace_eq_wenzl and quantum_schur_weyl_duality; items 1 and 2 are unchanged.",
         "notes": "Reviewed by the agent that wrote the change. tr_eq_level and tr_mul_eq_zero_of_jimboEnd_eq_zero hold over any commutative ring with q and [N]_Q units; Wenzl's weights and the commutant statement are over a field with q not a root of unity, as the text says."
+      },
+      {
+        "field_hash": {
+          "md": "bf2aa2303cdf",
+          "ts": "5b61948be146",
+          "lean": "49b674d4b978",
+          "lean_statement": "7a74fc17d4e7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "b00aec6b0f5eb1d607d1476ae6fd7834e33caf34",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "bf2aa2303cdf",
+          "ts": "d2adfc6b3763",
+          "lean": "8e620616d08f",
+          "lean_statement": "69bbe1134b33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2dc83b4626e68d1ca05feefafb8cf4877112caa7",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       },
       {
         "field_hash": {

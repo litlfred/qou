@@ -9,10 +9,11 @@ export default proposition({
   title: "Five strands if strand relabellings are Bring's symmetries (conditional)",
   uses: ["prop:odd-strands-force-chirality", "meqou-geometry-and-mass:def:color-tube-coordinates", "meqou-geometry-and-mass:lem:bring-map-euler-characteristic"],
   lean: {
-    ref: "qou:QOU.StandardModel.StrandCount.strandCount_eq_five",
+    ref: "qou:QOU.StandardModel.StrandCount.strand_count_every_item",
   },
   tags: ["appendix", "standard-model", "brings-surface"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.StandardModel.StrandCount.strand_count_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21242." },
     {
       kind: "status",
       date: "2026-11-28",

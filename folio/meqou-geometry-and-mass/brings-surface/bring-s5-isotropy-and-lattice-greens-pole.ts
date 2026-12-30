@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:bring-s5-isotropy-and-lattice-greens-pole",
   lean: {
-    ref: "qou:QOU.StandardModel.BringS5HyperplaneSchurQuadraticIsotropyN64.joint_n64_n65_w4_isotropic_dispersion_and_pole",
+    ref: "qou:QOU.StandardModel.BringS5IsotropyEveryItem.bring_isotropy_green_every_item",
     validation: "leanok",
   },
   title:
@@ -32,6 +32,8 @@ export default theorem({
     "correlation-length",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "Correction after the second reading: the formula for a transposition-invariant quadratic form was stated without c_ij = c_ji and is false without it (c_01 = 1, c_10 = -1, all other coefficients 0). The hypothesis is added, and the Lean theorem now states the page's claim for an invariant form, in any number of variables (MathlibExt/InvariantQuadraticFormZeroSum.lean, invariant_form; counterexample symmetry_needed). All even power sums, and a lower bound for |A q^n + B q^-n| for either sign of A, are also in the theorem. Issue #21250." },
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.StandardModel.BringS5IsotropyEveryItem.bring_isotropy_green_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21250." },
     {
       kind: "status",
       date: "2026-12-17",

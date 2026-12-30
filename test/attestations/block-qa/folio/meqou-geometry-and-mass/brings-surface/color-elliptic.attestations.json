@@ -349,6 +349,22 @@
         "reviewed_tree": "90a7c3a90473736404f23b862060f0b9fbac41b1",
         "evidence": "Only change vs main: the name of z = x0/x1, 'spacetime ratio' -> 'weak ratio' (one word, no mathematical content); statement and Lean unchanged and previously agreeing.",
         "notes": "Owner attestation: Carl's card tap 2026-12-26 14:16:58Z 'Attest the reworded statements' (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMMEF6WjUSeJ37ZZFp4dPKUH), PR #19872."
+      },
+      {
+        "field_hash": {
+          "md": "bc5e99b3dd18",
+          "ts": "8572212507e0",
+          "lean": "fbe541aeb661",
+          "lean_statement": "1be8232da3c7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "44bab85e7f60e2fe7acc7a920f838fd88179f384",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-rater-strategy-clarity": [

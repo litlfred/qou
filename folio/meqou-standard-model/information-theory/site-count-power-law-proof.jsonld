@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-site-count-power-law"
   ],
-  "leanRef": "qou:QOU.Information.SiteCountPowerLaw.eq_natCast_of_coeff_ne_zero",
+  "leanRef": "qou:QOU.Information.SiteCountPowerLaw.power_law_every_item",
   "text": "site-count-power-law-proof.md",
   "provenance": "authored"
 }

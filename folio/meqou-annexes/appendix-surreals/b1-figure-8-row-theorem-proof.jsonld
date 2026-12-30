@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-annexes/blocks/prop-b1-figure-8-row-theorem"
   ],
+  "leanRef": "qou:QOU.Transcendental.MassTheory.FigureEightTraceEvaluation.figure_eight_row_every_item",
   "leanVerified": true,
   "text": "b1-figure-8-row-theorem-proof.md",
   "provenance": "authored"

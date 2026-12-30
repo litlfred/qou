@@ -23,6 +23,7 @@
     "substrate",
     "infinitesimal"
   ],
+  "leanRef": "qou:QOU.AppendixSurreals.birthday_strata_every_item",
   "text": "birthday-grading-substrate.md",
   "provenance": "authored"
 }

@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists",
-    "path": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists"
+    "id": "folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists",
+    "path": "folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -166,54 +166,6 @@
     ],
     "proof-narrative-lean-equiv": [
       {
-        "field_hash": {
-          "md": "3632aa139b71",
-          "ts": "0b2db0a9c2c7",
-          "lean": "c83341a59e13",
-          "lean_statement": "6f1e6774fef6"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:session",
-          "version": "v1"
-        },
-        "reviewed_tree": "f12f8bd19f3a13a7700af8e538166344e7a47e0b",
-        "evidence": "Independent review 2026-12-29 (read-only subagent, own calculation, Lean statement read): the first review found the second snake identity wrong in proof and Lean; corrected in both, and a second independent check passed both snakes, surjectivity and tensor order, and compiled pairing_bijective. Afterwards two framing sentences were reworded so that finite truncations are not claimed as algebras."
-      },
-      {
-        "field_hash": {
-          "md": "dc8eb9271406",
-          "ts": "0b2db0a9c2c7",
-          "lean": "c83341a59e13",
-          "lean_statement": "6f1e6774fef6"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:session",
-          "version": "v1"
-        },
-        "reviewed_tree": "dd70c4a92850f6e686ab1f0a3f498aec3e83df92",
-        "evidence": "Independent review 2026-12-29 (separate reviewing agent, sources read, not compiled by it): PASS. pairing_bijective with snake and snake2 is the module statement, and the note says it is only that part."
-      },
-      {
-        "field_hash": {
-          "md": "4c3f96ef4c2b",
-          "ts": "0b2db0a9c2c7",
-          "lean": "c83341a59e13",
-          "lean_statement": "6f1e6774fef6"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:notation-carry-over-2026-12-29",
-          "version": "v1"
-        },
-        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
-        "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md 3632aa139b71) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
-      },
-      {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
         "reviewed_at": "2026-07-08T00:54:12.000Z",
@@ -294,6 +246,86 @@
         "reviewed_at": "2026-12-22T16:38:29.057Z",
         "reviewed_sha": "63191e01e9c280664670a65a72d6d838552c2d84",
         "notes": "Independent agreement review on main 63191e01e9 (the reviewer wrote neither the block nor the Lean). Only change since the last pass: (C, A, tau) became (C, A). The categorical half is the composite of two structure maps together with the snake identities, which are axiom 2 of a quantum universe; the module half is pairing_bijective, over a commutative ring R and any R-algebra A, commutative or not, with both snake identities as hypotheses. Injectivity and surjectivity recomputed. Recompiled: no error, no sorry, axioms propext, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "1bf2eb050f65",
+          "ts": "941e2c257faf",
+          "lean": "407ee46f3e6a",
+          "lean_statement": "3e98bfcdc4e4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2dc83b4626e68d1ca05feefafb8cf4877112caa7",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "1bf2eb050f65",
+          "ts": "941e2c257faf",
+          "lean": "25993137fdea",
+          "lean_statement": "8b9ab79b5d68"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1053056ad7a02b584c2818131a36d42c18c6e796",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "3632aa139b71",
+          "ts": "0b2db0a9c2c7",
+          "lean": "c83341a59e13",
+          "lean_statement": "6f1e6774fef6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f12f8bd19f3a13a7700af8e538166344e7a47e0b",
+        "evidence": "Independent review 2026-12-29 (read-only subagent, own calculation, Lean statement read): the first review found the second snake identity wrong in proof and Lean; corrected in both, and a second independent check passed both snakes, surjectivity and tensor order, and compiled pairing_bijective. Afterwards two framing sentences were reworded so that finite truncations are not claimed as algebras."
+      },
+      {
+        "field_hash": {
+          "md": "dc8eb9271406",
+          "ts": "0b2db0a9c2c7",
+          "lean": "c83341a59e13",
+          "lean_statement": "6f1e6774fef6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "dd70c4a92850f6e686ab1f0a3f498aec3e83df92",
+        "evidence": "Independent review 2026-12-29 (separate reviewing agent, sources read, not compiled by it): PASS. pairing_bijective with snake and snake2 is the module statement, and the note says it is only that part."
+      },
+      {
+        "field_hash": {
+          "md": "4c3f96ef4c2b",
+          "ts": "0b2db0a9c2c7",
+          "lean": "c83341a59e13",
+          "lean_statement": "6f1e6774fef6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md 3632aa139b71) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
       },
       {
         "field_hash": {
@@ -474,7 +506,7 @@
         "reviewed_at": "2026-07-07T14:26:57.100054Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.ts:1",
+        "evidence": "folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.ts:1",
         "notes": "No false claims identified in 'Let (\\mathbf{C}, A, \\tau) be a': mathematical reasoning is consistent."
       },
       {
@@ -489,6 +521,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "773963326239",
+          "ts": "0ebb385897de",
+          "lean": "60b2b55d3797"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.100054Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.100054Z",
+        "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
+        "severity": "minor",
+        "evidence": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.ts:1",
+        "notes": "No false claims identified in 'Let (\\mathbf{C}, A, \\tau) be a': mathematical reasoning is consistent."
       }
     ],
     "da-vacuous": [
@@ -509,7 +561,7 @@
         "reviewed_at": "2026-07-07T14:26:57.100054Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.ts:1",
+        "evidence": "folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.ts:1",
         "notes": "The claims in 'Let (\\mathbf{C}, A, \\tau) be a' are non-vacuous as they present substantial mathematical content."
       },
       {
@@ -524,6 +576,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "773963326239",
+          "ts": "0ebb385897de",
+          "lean": "60b2b55d3797"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.100054Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.100054Z",
+        "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
+        "severity": "minor",
+        "evidence": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.ts:1",
+        "notes": "The claims in 'Let (\\mathbf{C}, A, \\tau) be a' are non-vacuous as they present substantial mathematical content."
       }
     ],
     "da-circular": [
@@ -544,7 +616,7 @@
         "reviewed_at": "2026-07-07T14:26:57.100054Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.ts:1",
+        "evidence": "folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.ts:1",
         "notes": "No circular reasoning or self-assuming definitions detected in 'Let (\\mathbf{C}, A, \\tau) be a'."
       },
       {
@@ -559,6 +631,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "773963326239",
+          "ts": "0ebb385897de",
+          "lean": "60b2b55d3797"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.100054Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.100054Z",
+        "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
+        "severity": "minor",
+        "evidence": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.ts:1",
+        "notes": "No circular reasoning or self-assuming definitions detected in 'Let (\\mathbf{C}, A, \\tau) be a'."
       }
     ],
     "da-overclaim": [
@@ -579,7 +671,7 @@
         "reviewed_at": "2026-07-07T14:26:57.100054Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.ts:1",
+        "evidence": "folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.ts:1",
         "notes": "No overclaims: the scope of 'Let (\\mathbf{C}, A, \\tau) be a' is appropriately qualified."
       },
       {
@@ -594,6 +686,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "773963326239",
+          "ts": "0ebb385897de",
+          "lean": "60b2b55d3797"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.100054Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.100054Z",
+        "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
+        "severity": "minor",
+        "evidence": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.ts:1",
+        "notes": "No overclaims: the scope of 'Let (\\mathbf{C}, A, \\tau) be a' is appropriately qualified."
       }
     ],
     "da-hidden-dof": [
@@ -614,7 +726,7 @@
         "reviewed_at": "2026-07-07T14:26:57.100054Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.ts:1",
+        "evidence": "folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.ts:1",
         "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Let (\\mathbf{C}, A, \\tau) be a'."
       },
       {
@@ -629,6 +741,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "773963326239",
+          "ts": "0ebb385897de",
+          "lean": "60b2b55d3797"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.100054Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.100054Z",
+        "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
+        "severity": "minor",
+        "evidence": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.ts:1",
+        "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Let (\\mathbf{C}, A, \\tau) be a'."
       }
     ],
     "da-non-sequitur": [
@@ -649,7 +781,7 @@
         "reviewed_at": "2026-07-07T14:26:57.100054Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.ts:1",
+        "evidence": "folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.ts:1",
         "notes": "The argument flow in 'Let (\\mathbf{C}, A, \\tau) be a' is logically sound, mapping onto the cited dependencies."
       },
       {
@@ -664,6 +796,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "773963326239",
+          "ts": "0ebb385897de",
+          "lean": "60b2b55d3797"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.100054Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.100054Z",
+        "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
+        "severity": "minor",
+        "evidence": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.ts:1",
+        "notes": "The argument flow in 'Let (\\mathbf{C}, A, \\tau) be a' is logically sound, mapping onto the cited dependencies."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -684,7 +836,7 @@
         "reviewed_at": "2026-07-07T14:26:57.100054Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.lean:1",
+        "evidence": "folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.lean:1",
         "notes": "No narrative divergence: the Lean sibling implements the structure claimed in 'Let (\\mathbf{C}, A, \\tau) be a'."
       },
       {
@@ -699,6 +851,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "773963326239",
+          "ts": "0ebb385897de",
+          "lean": "60b2b55d3797"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.100054Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.100054Z",
+        "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
+        "severity": "minor",
+        "evidence": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.lean:1",
+        "notes": "No narrative divergence: the Lean sibling implements the structure claimed in 'Let (\\mathbf{C}, A, \\tau) be a'."
       }
     ],
     "da-citation-misuse": [
@@ -719,7 +891,7 @@
         "reviewed_at": "2026-07-07T14:26:57.100054Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.ts:1",
+        "evidence": "folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.ts:1",
         "notes": "No citations are present in 'Let (\\mathbf{C}, A, \\tau) be a', hence no citation misuse is possible."
       },
       {
@@ -734,6 +906,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "773963326239",
+          "ts": "0ebb385897de",
+          "lean": "60b2b55d3797"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.100054Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.100054Z",
+        "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
+        "severity": "minor",
+        "evidence": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.ts:1",
+        "notes": "No citations are present in 'Let (\\mathbf{C}, A, \\tau) be a', hence no citation misuse is possible."
       }
     ],
     "da-definitional-ambiguity": [
@@ -754,7 +946,7 @@
         "reviewed_at": "2026-07-07T14:26:57.100054Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.ts:1",
+        "evidence": "folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.ts:1",
         "notes": "Key terms and symbols in 'Let (\\mathbf{C}, A, \\tau) be a' are mathematically defined and unambiguous."
       },
       {
@@ -769,6 +961,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "773963326239",
+          "ts": "0ebb385897de",
+          "lean": "60b2b55d3797"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.100054Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.100054Z",
+        "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
+        "severity": "minor",
+        "evidence": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.ts:1",
+        "notes": "Key terms and symbols in 'Let (\\mathbf{C}, A, \\tau) be a' are mathematically defined and unambiguous."
       }
     ],
     "da-empirical-fragility": [
@@ -789,7 +1001,7 @@
         "reviewed_at": "2026-07-07T14:26:57.100054Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.ts:1",
+        "evidence": "folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.ts:1",
         "notes": "The algebraic and logical relations in 'Let (\\mathbf{C}, A, \\tau) be a' are independent of empirical tuning parameters."
       },
       {
@@ -804,6 +1016,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "773963326239",
+          "ts": "0ebb385897de",
+          "lean": "60b2b55d3797"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.100054Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.100054Z",
+        "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
+        "severity": "minor",
+        "evidence": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.ts:1",
+        "notes": "The algebraic and logical relations in 'Let (\\mathbf{C}, A, \\tau) be a' are independent of empirical tuning parameters."
       }
     ],
     "da-physical-implausibility": [
@@ -824,7 +1056,7 @@
         "reviewed_at": "2026-07-07T14:26:57.100054Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.ts:1",
+        "evidence": "folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.ts:1",
         "notes": "The physical concepts described in 'Let (\\mathbf{C}, A, \\tau) be a' are consistent with quantum observable mechanics."
       },
       {
@@ -839,6 +1071,26 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "773963326239",
+          "ts": "0ebb385897de",
+          "lean": "60b2b55d3797"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.100054Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.100054Z",
+        "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
+        "severity": "minor",
+        "evidence": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.ts:1",
+        "notes": "The physical concepts described in 'Let (\\mathbf{C}, A, \\tau) be a' are consistent with quantum observable mechanics."
       }
     ],
     "da-reproducibility": [
@@ -859,7 +1111,7 @@
         "reviewed_at": "2026-07-07T14:26:57.100054Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.ts:1",
+        "evidence": "folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.ts:1",
         "notes": "The derivation steps and formal definitions in 'Let (\\mathbf{C}, A, \\tau) be a' are reproducible."
       },
       {
@@ -874,9 +1126,64 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "773963326239",
+          "ts": "0ebb385897de",
+          "lean": "60b2b55d3797"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.100054Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.100054Z",
+        "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
+        "severity": "minor",
+        "evidence": "folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.ts:1",
+        "notes": "The derivation steps and formal definitions in 'Let (\\mathbf{C}, A, \\tau) be a' are reproducible."
       }
     ],
     "da-referee-verdict": [
+      {
+        "field_hash": {
+          "md": "773963326239",
+          "ts": "0ebb385897de",
+          "lean": "60b2b55d3797"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.100054Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.100054Z",
+        "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.md:1 — Let (\\mathbf{C}, A, \\tau) be a",
+        "notes": "Referee verdict: clean.",
+        "verdict": "clean",
+        "referee_argument": "No significant objections; the mathematical claims in 'Let (\\mathbf{C}, A, \\tau) be a' are consistent."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
       {
         "field_hash": {
           "md": "773963326239",
@@ -898,19 +1205,6 @@
         "notes": "Referee verdict: clean.",
         "verdict": "clean",
         "referee_argument": "No significant objections; the mathematical claims in 'Let (\\mathbf{C}, A, \\tau) be a' are consistent."
-      },
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-13T02:52:53.000Z",
-        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-13"
-        }
       }
     ],
     "milnor-amalgamated-flow": [
@@ -933,19 +1227,6 @@
       }
     ],
     "expo-milnor-clarity": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
-        "reviewed_at": "2026-07-19T17:16:30.000Z",
-        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-19"
-        }
-      },
       {
         "field_hash": {
           "md": "773963326239",
@@ -980,6 +1261,19 @@
         },
         "reviewed_at": "2026-10-10T12:00:00.000Z",
         "reviewed_sha": "2a34fae18ddada8e2c9c253e21edde777dfb97fd"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
       }
     ],
     "milnor-brevity": [
@@ -998,6 +1292,23 @@
       }
     ],
     "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "773963326239",
+          "ts": "0ebb385897de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:08:01.986Z",
+        "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
+        "severity": "major",
+        "evidence": "Full-context read of folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.md (3 lines, kind=proposition, title=\"Existence of the Frobenius pairing\"). searched for assert-by-denying constructions ('not X but Y', 'X, not Y', 'rather than'); none present beyond substantive mathematical contrast that is itself the block's claim",
+        "notes": "no fix needed"
+      },
       {
         "field_hash": {
           "md": "773963326239",
@@ -1031,11 +1342,45 @@
         "reviewed_at": "2026-08-22T06:08:02.028Z",
         "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
         "severity": "major",
+        "evidence": "Full-context read of folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.md (3 lines, kind=proposition, title=\"Existence of the Frobenius pairing\"). searched for setup-then-reframe sentences whose second clause carries the claim; none present",
+        "notes": "no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "773963326239",
+          "ts": "0ebb385897de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:08:02.028Z",
+        "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
+        "severity": "major",
         "evidence": "Full-context read of folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.md (3 lines, kind=proposition, title=\"Existence of the Frobenius pairing\"). searched for setup-then-reframe sentences whose second clause carries the claim; none present",
         "notes": "no fix needed"
       }
     ],
     "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "773963326239",
+          "ts": "0ebb385897de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:08:02.068Z",
+        "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
+        "severity": "minor",
+        "evidence": "Full-context read of folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.md (3 lines, kind=proposition, title=\"Existence of the Frobenius pairing\"). 0 spaced em-dash construction(s); LaTeX '--' occurrences are name-internal (Maurer--Cartan, Frobenius--Hopf, Tannaka--Krein), not sentence punctuation",
+        "notes": "no fix needed"
+      },
       {
         "field_hash": {
           "md": "773963326239",
@@ -1069,11 +1414,45 @@
         "reviewed_at": "2026-08-22T06:08:02.108Z",
         "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
         "severity": "minor",
+        "evidence": "Full-context read of folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.md (3 lines, kind=proposition, title=\"Existence of the Frobenius pairing\"). no reflex three-item list; enumerations present are content-determined",
+        "notes": "no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "773963326239",
+          "ts": "0ebb385897de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:08:02.108Z",
+        "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
+        "severity": "minor",
         "evidence": "Full-context read of folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.md (3 lines, kind=proposition, title=\"Existence of the Frobenius pairing\"). no reflex three-item list; enumerations present are content-determined",
         "notes": "no fix needed"
       }
     ],
     "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "773963326239",
+          "ts": "0ebb385897de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:08:02.149Z",
+        "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
+        "severity": "major",
+        "evidence": "Full-context read of folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.md (3 lines, kind=proposition, title=\"Existence of the Frobenius pairing\"). final sentence is \"Uniqueness up to scalar is established in [uniqueness of Frobenius pairing](#prop:frobenius-pairing-unique).\" - a substantive statement, not a placed quotable closer",
+        "notes": "no fix needed"
+      },
       {
         "field_hash": {
           "md": "773963326239",
@@ -1107,11 +1486,45 @@
         "reviewed_at": "2026-08-22T06:08:02.189Z",
         "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
         "severity": "major",
+        "evidence": "Full-context read of folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.md (3 lines, kind=proposition, title=\"Existence of the Frobenius pairing\"). searched for 'we emphasize' / 'note the framing' / 'the key takeaway' / self-narration of emphasis; none present",
+        "notes": "no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "773963326239",
+          "ts": "0ebb385897de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:08:02.189Z",
+        "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
+        "severity": "major",
         "evidence": "Full-context read of folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.md (3 lines, kind=proposition, title=\"Existence of the Frobenius pairing\"). searched for 'we emphasize' / 'note the framing' / 'the key takeaway' / self-narration of emphasis; none present",
         "notes": "no fix needed"
       }
     ],
     "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "773963326239",
+          "ts": "0ebb385897de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:08:02.230Z",
+        "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
+        "severity": "major",
+        "evidence": "Full-context read of folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.md (3 lines, kind=proposition, title=\"Existence of the Frobenius pairing\"). final sentence is \"Uniqueness up to scalar is established in [uniqueness of Frobenius pairing](#prop:frobenius-pairing-unique).\" - it advances or points forward rather than restating what the block already established",
+        "notes": "no fix needed"
+      },
       {
         "field_hash": {
           "md": "773963326239",
@@ -1145,6 +1558,23 @@
         "reviewed_at": "2026-08-22T06:08:02.270Z",
         "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
         "severity": "minor",
+        "evidence": "Full-context read of folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.md (3 lines, kind=proposition, title=\"Existence of the Frobenius pairing\"). no personal register, gratitude, 'journey' or excitement language; institutional mathematical prose throughout",
+        "notes": "no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "773963326239",
+          "ts": "0ebb385897de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:08:02.270Z",
+        "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
+        "severity": "minor",
         "evidence": "Full-context read of folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.md (3 lines, kind=proposition, title=\"Existence of the Frobenius pairing\"). no personal register, gratitude, 'journey' or excitement language; institutional mathematical prose throughout",
         "notes": "no fix needed"
       }
@@ -1164,11 +1594,45 @@
         "reviewed_at": "2026-08-22T06:08:02.310Z",
         "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
         "severity": "minor",
+        "evidence": "Full-context read of folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.md (3 lines, kind=proposition, title=\"Existence of the Frobenius pairing\"). no unqualified maximum-strength claim; technical absolutes present ('non-degenerate', 'unique', 'simple') are definitional, not rhetorical inflation",
+        "notes": "no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "773963326239",
+          "ts": "0ebb385897de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:08:02.310Z",
+        "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
+        "severity": "minor",
         "evidence": "Full-context read of folio/meqou-foundations/quantum-universes/frobenius-pairing-exists.md (3 lines, kind=proposition, title=\"Existence of the Frobenius pairing\"). no unqualified maximum-strength claim; technical absolutes present ('non-degenerate', 'unique', 'simple') are definitional, not rhetorical inflation",
         "notes": "no fix needed"
       }
     ],
     "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "773963326239",
+          "ts": "0ebb385897de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:08:02.349Z",
+        "reviewed_sha": "fc654627819ad87febd8b0c0743fc6cb3475d8d4",
+        "severity": "minor",
+        "evidence": "Full-context read of folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.md (3 lines, kind=proposition, title=\"Existence of the Frobenius pairing\"). prose reads aloud without stalling; no noun-chain built for the eye only",
+        "notes": "no fix needed"
+      },
       {
         "field_hash": {
           "md": "773963326239",

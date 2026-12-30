@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-octet-mass-formula-second-order"
   ],
-  "leanRef": "qou:QOU.Eightfold.GellMannOkuboSecondOrder.meson_octet_second_order_surjective",
+  "leanRef": "qou:QOU.Eightfold.GellMannOkuboSecondOrder.gmo_second_order_every_item",
   "text": "octet-mass-formula-second-order-proof.md",
   "provenance": "authored"
 }

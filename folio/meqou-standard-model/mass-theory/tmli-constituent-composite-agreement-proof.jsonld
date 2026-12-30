@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/lem-tmli-constituent-composite-agreement"
   ],
+  "leanRef": "qou:QOU.BraidKnot.MonotoneMarkov.monotone_markov_every_item",
   "text": "tmli-constituent-composite-agreement-proof.md",
   "provenance": "authored"
 }

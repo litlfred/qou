@@ -47,6 +47,38 @@
       },
       {
         "field_hash": {
+          "md": "7d53b112eb23",
+          "ts": "983305dca2c1",
+          "lean": "f33868001db4",
+          "lean_statement": "521986fce2c9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "44bab85e7f60e2fe7acc7a920f838fd88179f384",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "7d53b112eb23",
+          "ts": "983305dca2c1",
+          "lean": "399f06f405a1",
+          "lean_statement": "450dd30e65c0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8f4498ec8857e5f8bb1563f13f24dd7c13119c6d",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
           "md": "d146e9548d68",
           "ts": "50014c46d709",
           "lean": "3b6e8445423d",
@@ -60,6 +92,38 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (4cc1e7884022) is unchanged since prior pass (agent:w9p5-slice-e-drain, md=7d53b112eb23), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "35a3f92f5f68",
+          "ts": "983305dca2c1",
+          "lean": "399f06f405a1",
+          "lean_statement": "450dd30e65c0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "3577e1ec9183d8512dd3d52537120be26f685bac",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "466a043bb57a",
+          "ts": "e7c055e1f69e",
+          "lean": "9cbc466f2ddc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-30T13:30:00Z",
+        "reviewed_tree": "d644974c866913a8672ff467a378b5b647c77adb",
+        "evidence": "Independent review 2026-12-30: two_component_seifert_every_item covers items 1-4 (closure permutation, two components, genus l and rank 2l+1, selection rule as an iff, the 2x2 transfer data, ribbon sign (-1)^2j); Lean is at least as general as the page; same route."
       }
     ],
     "proof-substantive": [

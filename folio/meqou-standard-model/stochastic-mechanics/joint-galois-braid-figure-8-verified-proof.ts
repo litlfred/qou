@@ -5,5 +5,5 @@ export default proof({
   title: "Proof that bar intertwines the braid action on the figure-8 cell",
   of: "prop:joint-galois-braid-figure-8-verified",
   uses: ["prop:joint-galois-braid-figure-8-verified"],
-  lean: { ref: "qou:QOU.BringsSurface.HoefsmitBarSelfDual.figure_8_bar_equivariant" },
+  lean: { ref: "qou:QOU.BringsSurface.HoefsmitBarSelfDual.bar_braid_every_item" },
 });

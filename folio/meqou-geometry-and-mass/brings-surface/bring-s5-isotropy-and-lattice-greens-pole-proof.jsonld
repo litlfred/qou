@@ -17,7 +17,7 @@
     "papers/meqou-geometry-and-mass/blocks/thm-bring-s5-isotropy-and-lattice-greens-pole",
     "papers/meqou-geometry-and-mass/blocks/thm-hyperelliptic-z5-classification"
   ],
-  "leanRef": "qou:QOU.StandardModel.LatticeGreensPoleAndCorrelationLengthN65.decaying_greens_mode_step_ratio_and_uniqueness",
+  "leanRef": "qou:QOU.StandardModel.BringS5IsotropyEveryItem.bring_isotropy_green_every_item",
   "leanVerified": true,
   "text": "bring-s5-isotropy-and-lattice-greens-pole-proof.md",
   "provenance": "authored"

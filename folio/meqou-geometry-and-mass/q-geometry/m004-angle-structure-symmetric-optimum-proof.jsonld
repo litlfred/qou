@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-m004-angle-structure-symmetric-optimum"
   ],
+  "leanRef": "qou:QOU.Knot.M004AngleStructure.symmetric_optimum_every_item",
   "text": "m004-angle-structure-symmetric-optimum-proof.md",
   "provenance": "authored"
 }

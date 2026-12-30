@@ -5,6 +5,6 @@ export default proof({
   of: "prop:psd-trace-orthogonality",
   title: "Proof that no block of a nuclear braid is both trace-dominant and PSD-dominant",
   uses: ["prop:psd-trace-orthogonality", "def:dominant-blocks", "meqou-foundations:prop:murphy-basis"],
-  lean: { ref: "qou:QOU.MassTheory.NucleusTraceOrthogonality.nucleus_traceOrthogonal", validation: "leanok" },
+  lean: { ref: "qou:QOU.MassTheory.DominantBlocks.dominant_blocks_every_item", validation: "leanok" },
   cites: ["mathas1999"],
 });

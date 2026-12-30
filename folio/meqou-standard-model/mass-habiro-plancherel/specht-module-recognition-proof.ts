@@ -5,4 +5,5 @@ export default proof({
   title: "Proof: recognising a Specht module when $n!$ is invertible",
   of: "thm:specht-module-recognition",
   uses: ["thm:specht-module-recognition"],
+  lean: { ref: "qou:QOU.BraidKnot.SpechtHook.specht_recognition_every_item" },
 });

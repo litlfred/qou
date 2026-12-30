@@ -32,7 +32,7 @@
     "lattice-greens-function",
     "correlation-length"
   ],
-  "leanRef": "qou:QOU.StandardModel.BringS5HyperplaneSchurQuadraticIsotropyN64.joint_n64_n65_w4_isotropic_dispersion_and_pole",
+  "leanRef": "qou:QOU.StandardModel.BringS5IsotropyEveryItem.bring_isotropy_green_every_item",
   "text": "bring-s5-isotropy-and-lattice-greens-pole.md",
   "provenance": "authored"
 }

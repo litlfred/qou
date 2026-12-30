@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-covariant-laplacian-multiplicity"
   ],
+  "leanRef": "qou:MathlibExt.Covariant.covariant_multiplicity_every_item",
   "text": "p1-spectral-sobolev-proof.md",
   "provenance": "authored"
 }

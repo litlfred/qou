@@ -19,9 +19,7 @@ This file proves the two facts behind that coefficient, over any commutative rin
   `tr(Y g₁ ⋯ gₖ) tr(Y)^(k-1) - ∏ tr(Y gᵢ)`, vanishes when the variance vanishes.
 
 Together: the defect, as a polynomial in `(h, z)`, vanishes on the curve `z² - h z - 1 = 0`,
-which is monic in `z`; that is the divisibility by `1 + h z - z²` checked exactly in
-`computations/probes/light_nuclei_a2_a3/sequential_capture_variance_probe.py`. The polynomial
-divisibility itself is that probe's statement, not a Lean statement here.
+which is monic in `z`; so it is divisible by `1 + h z - z²`, which is proved at the end of this file.
 
 Generic over `[CommRing R]` (§7c). Everything here is proved; nothing is assumed.
 -/
@@ -1122,5 +1120,121 @@ theorem sequential_capture_variance_factor {R : Type*} [CommRing R] (z h : R) :
           = ((g :: gs).map (fun x => towerTr z h (Y * x))).prod) :=
   ⟨towerTr_sq_sub_sq z h, fun hz => towerTr_mul_of_variance_zero z h hz,
     fun hz => productDefect_eq_zero_of_variance_zero z h hz⟩
+
+/-! ### The variance divides the defect
+
+Modulo `V = 1 + h z - z²` the equation `z² = h z + 1` holds, so modulo `V` the trace is a character
+and the product rule is exact. Hence `V` divides every defect, over every commutative ring. -/
+
+section Divides
+
+variable {R : Type*} [CommRing R] (z h : R)
+
+/-- Modulo `1 + h z - z²`, the trace of every word is `z ^ length`. -/
+theorem mk_G_eq_pow (l : List ℕ) :
+    Ideal.Quotient.mk (Ideal.span {1 + h * z - z ^ 2}) (G z h l) =
+      Ideal.Quotient.mk (Ideal.span {1 + h * z - z ^ 2}) z ^ l.length := by
+  set π := Ideal.Quotient.mk (Ideal.span {1 + h * z - z ^ 2})
+  have hv : π z ^ 2 = π h * π z + 1 := by
+    have : π (1 + h * z - z ^ 2) = 0 :=
+      Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.subset_span rfl)
+    rw [map_sub, map_add, map_one, map_mul, map_pow, sub_eq_zero] at this
+    exact this.symm.trans (add_comm _ _)
+  have t := trWord_isMarkovTrace z h
+  have hs : Supp (l.sum + 1) (zw l) := supp_zw fun _ ha => lt_sum_succ ha
+  have hm : IsMarkovTrace (fun n (w : List ℤ) => π (trWord z h n w))
+      (fun β j => β.map (· + Int.ofNat j)) (π z) (π h) :=
+    { strip := fun n w hw => by rw [t.strip n w hw, map_mul]
+      cyclic := fun n u v hu hv => congrArg π (t.cyclic n u v hu hv)
+      embed_disjoint := fun _ _ => rfl
+      normalised := fun n => by rw [t.normalised n, map_one]
+      stable := fun n w hw => congrArg π (t.stable n w hw)
+      hecke := fun n u v i hw => by rw [t.hecke n u v i hw, map_add, map_mul]
+      braid := fun n u v i hw => congrArg π (t.braid n u v i hw)
+      far_comm := fun n u v i j hij hw => congrArg π (t.far_comm n u v i j hij hw) }
+  have := markovTrace_unique hm (pow_length_isMarkovTrace (π z) (π h) hv) (l.sum + 1) (zw l) hs
+  simpa [G, zw] using this
+
+/-- **The variance divides the defect of multiplicativity**: `1 + h z - z²` divides
+`tr(X Y) - tr(X) tr(Y)`, for all `X`, `Y`, over every commutative ring. -/
+theorem variance_dvd_mul_sub (X Y : HeckeTower R h) :
+    1 + h * z - z ^ 2 ∣ towerTr z h (X * Y) - towerTr z h X * towerTr z h Y := by
+  rw [← Ideal.mem_span_singleton]
+  have hX := mem_allWords h X
+  induction hX using Submodule.span_induction with
+  | mem x hx =>
+    obtain ⟨l, rfl⟩ := hx
+    have hY := mem_allWords h Y
+    induction hY using Submodule.span_induction with
+    | mem y hy =>
+      obtain ⟨l', rfl⟩ := hy
+      rw [← twWord_append, towerTr_twWord, towerTr_twWord, towerTr_twWord,
+        ← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_mul, mk_G_eq_pow, mk_G_eq_pow, mk_G_eq_pow,
+        List.length_append, pow_add, sub_self]
+    | zero => simp
+    | add a b _ _ ha hb =>
+      have := add_mem ha hb
+      rw [mul_add, map_add, map_add, mul_add, add_sub_add_comm]; exact this
+    | smul r a _ ha =>
+      have := Ideal.mul_mem_left _ r ha
+      rw [mul_smul_comm, map_smul, map_smul, smul_eq_mul, smul_eq_mul, mul_left_comm, ← mul_sub]
+      exact this
+  | zero => simp
+  | add a b _ _ ha hb =>
+    have := add_mem ha hb
+    rw [add_mul, map_add, map_add, add_mul, add_sub_add_comm]; exact this
+  | smul r a _ ha =>
+    have := Ideal.mul_mem_left _ r ha
+    rw [smul_mul_assoc, map_smul, map_smul, smul_eq_mul, smul_eq_mul, mul_assoc, ← mul_sub]
+    exact this
+
+/-- **The variance divides every product-rule defect**: `1 + h z - z²` divides
+`tr(Y g₁⋯gₖ) tr(Y)^(k-1) - ∏ tr(Y gᵢ)`, over every commutative ring. -/
+theorem variance_dvd_productDefect (Y g : HeckeTower R h) (gs : List (HeckeTower R h)) :
+    1 + h * z - z ^ 2 ∣ capture z h Y (g :: gs) * towerTr z h Y ^ gs.length
+      - ((g :: gs).map (fun x => towerTr z h (Y * x))).prod := by
+  set π := Ideal.Quotient.mk (Ideal.span {1 + h * z - z ^ 2})
+  have mul : ∀ X Y, π (towerTr z h (X * Y)) = π (towerTr z h X) * π (towerTr z h Y) := fun X Y => by
+    rw [← map_mul, ← sub_eq_zero, ← map_sub]
+    exact Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton.2 (variance_dvd_mul_sub z h X Y))
+  rw [← Ideal.mem_span_singleton, ← Ideal.Quotient.eq_zero_iff_mem, map_sub, sub_eq_zero]
+  change π _ = π _
+  induction gs generalizing g with
+  | nil => simp [capture]
+  | cons g' gs ih =>
+    have e := ih g'
+    simp only [capture, List.prod_cons, List.map_cons, List.length_cons, mul, map_mul, map_pow]
+      at e ⊢
+    linear_combination (π (towerTr z h Y) * π (towerTr z h g)) * e
+
+end Divides
+
+/-- **`prop:sequential-capture-variance-factor`**, every item: the variance of a generator, the trace
+as a character where the variance is zero, the product rule there, and the divisibility of every
+defect by the variance. -/
+theorem sequential_capture_every_item {R : Type*} [CommRing R] (z h : R) :
+    (∀ i : ℕ, towerTr z h (twGen h i * twGen h i) - towerTr z h (twGen h i) ^ 2
+        = 1 + h * z - z ^ 2) ∧
+    (z ^ 2 = h * z + 1 ↔ ∀ X Y : HeckeTower R h,
+        towerTr z h (X * Y) = towerTr z h X * towerTr z h Y) ∧
+    (z ^ 2 = h * z + 1 → ∀ (Y g : HeckeTower R h) (gs : List (HeckeTower R h)),
+        capture z h Y (g :: gs) * towerTr z h Y ^ gs.length
+          = ((g :: gs).map (fun x => towerTr z h (Y * x))).prod) ∧
+    ((∀ X Y : HeckeTower R h,
+        1 + h * z - z ^ 2 ∣ towerTr z h (X * Y) - towerTr z h X * towerTr z h Y) ∧
+      ∀ (Y g : HeckeTower R h) (gs : List (HeckeTower R h)),
+        1 + h * z - z ^ 2 ∣ capture z h Y (g :: gs) * towerTr z h Y ^ gs.length
+          - ((g :: gs).map (fun x => towerTr z h (Y * x))).prod) ∧
+    ∀ q p : R, q * p = 1 → h = q - p → ∀ u : R, u * (q ^ 2 + 1) = 1 → z = q ^ 3 * u →
+      1 + h * z - z ^ 2 = (q ^ 4 + q ^ 2 + 1) * u ^ 2 := by
+  refine ⟨towerTr_sq_sub_sq z h, ⟨fun hz => towerTr_mul_of_variance_zero z h hz, fun H => ?_⟩,
+    fun hz => productDefect_eq_zero_of_variance_zero z h hz,
+    ⟨variance_dvd_mul_sub z h, variance_dvd_productDefect z h⟩, ?_⟩
+  · have h1 := towerTr_sq_sub_sq z h 0
+    rw [H, sq, sub_self] at h1
+    linear_combination h1
+  · rintro q p hqp rfl u hu rfl
+    have e : p * q ^ 3 = q ^ 2 := by linear_combination q ^ 2 * hqp
+    linear_combination (-(u * (q ^ 2 + 1) + 1) - (q ^ 4 - q ^ 2) * u) * hu - u * e
 
 end QOU.SequentialCapture

@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:interacting-quantum-pressure",
   defines: ["interacting-quantum-partition-function"],
   lean: {
-    ref: "qou:QOU.Information.InteractingQuantumPressure.interactingZ_step",
+    ref: "qou:QOU.Information.InteractingQuantumPressure.pressure_every_item",
     validation: "not_checked",
   },
   title: "The interacting quantum partition function and the exact one-site link to the field-sum pressure",
@@ -16,6 +16,7 @@ export default proposition({
   cites: ["widom1963", "dorfler-bullo2013"],
   tags: ["quantum-pressure", "fluid-dynamics", "partition-function", "divided-powers", "schur-complement", "insertion"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.Information.InteractingQuantumPressure.pressure_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21251." },
     {
       kind: "note",
       date: "2026-12-07",

@@ -17,6 +17,7 @@
     "papers/meqou-foundations/blocks/def-f-bor-borromean-observable"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-f-bor-borromean-observable",
+  "leanRef": "qou:QOU.BraidKnot.BorromeanNormaliser.normaliser_every_item",
   "text": "f-bor-borromean-observable-normaliser.md",
   "provenance": "authored"
 }

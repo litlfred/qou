@@ -25,7 +25,7 @@
     "compact-resolvent",
     "q-laplacian"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.QFourierModel.q_fourier_model_spectral_sobolev",
+  "leanRef": "qou:MathlibExt.DiagonalOperator.QFourier.q_fourier_model_every_item",
   "text": "q-fourier-model-spectral-sobolev.md",
   "provenance": "authored"
 }

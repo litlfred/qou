@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/observations/virtual-subword-remark",
+    "path": "folio/quantum-observable-universe/observations/virtual-subword-remark"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d60b8ec1b5de",
+          "ts": "1d222bdb80f9",
+          "lean": "3dfbd6e0efaa",
+          "lean_statement": "a090a57b4075"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "d711c426b793570f9e1975e151d07b4242be8919",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "74edda39df4c",
+          "ts": "b1950766788b",
+          "lean": "5e5f4fface6d",
+          "lean_statement": "6a96eaf3f854"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "11735c6ea559609875d926b32bbbc8a92c8445c9",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

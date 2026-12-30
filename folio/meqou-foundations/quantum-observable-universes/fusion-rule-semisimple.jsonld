@@ -27,7 +27,7 @@
     "semisimple",
     "conditional"
   ],
-  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLRectFibre.fusion_of_monoidal_fibre",
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLRectFibre.fusion_every_item",
   "text": "fusion-rule-semisimple.md",
   "provenance": "authored"
 }

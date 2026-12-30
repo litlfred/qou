@@ -21,7 +21,7 @@
     "odd-even",
     "pauli"
   ],
-  "leanRef": "qou:QOU.Nuclear.LevelFilling.sym_eq_sum",
+  "leanRef": "qou:QOU.Nuclear.LevelFilling.level_filling_every_item",
   "text": "level-filling-symmetry-energy.md",
   "provenance": "authored"
 }

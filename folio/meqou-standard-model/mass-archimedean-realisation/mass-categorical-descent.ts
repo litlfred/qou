@@ -18,9 +18,10 @@ export default proposition({
     "casimir",
     "wedderburn",
   ],
-  lean: { ref: "qou:QOU.MassTheory.DescentReadout.transient_vanishes_iff_isTrace" },
+  lean: { ref: "qou:QOU.MassTheory.DescentReadout.mass_categorical_descent_every_item" },
   uses: ["thm:centre-cocentre-descent", "thm:wedderburn-mass-formula"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.MassTheory.DescentReadout.mass_categorical_descent_every_item (QOU/MassTheory/MassCategoricalDescentEveryItem.lean). The central projection of item 3 is constructed from the splitting A = Z(A) + [A, A] (exists_split). Axioms propext, Classical.choice, Quot.sound at most. Issue #21304." },
     { kind: "status", date: "2026-12-15", body: "Owner card 2026-12-15 (cmsg_01H9cBvdoT3vcjHkS7QAyTqgEMr1Si6RGNPdTZGP47rRiM), option A \"Restate as a proved proposition\", after the 04:50:55Z card \"Build the real formalisation\" (bean qou-oq5r, route b). Was conj:mass-categorical-descent. Restated on the proved Lean of PR #14577: items 1-3 QOU/MassTheory/MassDescentReadout.lean, item 4 QOU/MassTheory/MassDescentAtomReadout.lean. The earlier liquid-drop split (surface, Coulomb, exchange and shell terms in the commutator part) is refuted for every trace readout by item 3 and kept only as a comparison paragraph; the old wording is in fsh-guts at retired-blocks/mass-theory/. The split-semisimple Hecke splitting used in item 3 is cited (Dipper-James 1986; Geck-Pfeiffer 2000). The old Lean carrier QOU/Confinement/mass_categorical_descent.lean is no longer the reference." },
     { kind: "status", date: "2026-11-16", body: "Restated (issue #8094) as a conjecture about a mass element and a functional, on top of the proved thm:centre-cocentre-descent. The clause 'the descended component resides in the centre' was false for the descent idempotent of def:descent-involution and is removed; the liquid-drop pairing is now a marked comparison paragraph." },
     { kind: "status", date: "2026-11-16", body: "Demoted from proposition on owner ruling 2026-11-16 (card \"Demote all six\"): the claim is not proved from established results, so it is stated as a conjecture. Label renamed conj:mass-categorical-descent -> conj:mass-categorical-descent." },

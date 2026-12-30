@@ -30,7 +30,7 @@
     "kinetic-scale",
     "classical-recovery"
   ],
-  "leanRef": "qou:QOU.Observations.BohrKineticScale.bohr_radius_of_dirac",
+  "leanRef": "qou:QOU.Observations.BohrVacuumRing.bohr_kinetic_scale_every_item",
   "text": "bohr-kinetic-scale-from-dirac.md",
   "provenance": "authored"
 }

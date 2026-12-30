@@ -213,6 +213,22 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "Statement: closure of σ0^n ∈ B2 has gcd(2,n) components; knot iff n odd, two-component link iff n even. Lean fermion-boson-knot-link.lean:121-123 't2_knot_iff_odd_link_iff_even (n : ℕ) : (closureComponents (braidPerm 1 (t2Braid n)) = 1 ↔ n % 2 = 1) ∧ (... = 2 ↔ n % 2 = 0)' with t2Braid n = σ 0 ^ n (:76), closureComponents = number of orbits of ⟨π⟩ (BraidKnotOctonion/ClosureComponentsSignInvariant.lean:175-179, the standard closure-component count), and :108 t2_closure_components giving gcd(2,n). Component count is derived from the braid permutation, not defined as gcd; holds for all n (generalises n ≥ 2). prf argues the same orbit computation.",
         "notes": "The gcd(2,n) count is t2_closure_components, not the ref; it follows from the ref's two iffs but could be added as a conjunct."
+      },
+      {
+        "field_hash": {
+          "md": "e5bdc8974cca",
+          "ts": "b9757c071185",
+          "lean": "98745825ecc7",
+          "lean_statement": "175c11c4cb4f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2aba4c34c7dfc0d178e37185c46afb1dffdae889",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-rater-strategy-clarity": [

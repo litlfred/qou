@@ -18,6 +18,7 @@
     "papers/meqou-geometry-and-mass/blocks/prop-frobenius-gram-matrix"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/def-frobenius-dual-h3",
+  "leanRef": "qou:QOU.BraidKnot.ThreeStrandGram.frobenius_dual_every_item",
   "text": "frobenius-dual-h3-remark.md",
   "provenance": "authored"
 }

@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-covariant-q-laplacian-central"
   ],
+  "leanRef": "qou:QOU.QuantumGroup.CovariantQLaplacian.laplacian_central_every_item",
   "text": "covariant-q-laplacian-central-proof.md",
   "provenance": "authored"
 }

@@ -38,6 +38,22 @@
         },
         "reviewed_tree": "17d8146c599bda8c43acf8086af8b9b649cb7f02",
         "evidence": "lean.ref names one theorem that states every item; compiled with lean-direct, axioms propext, Classical.choice, Quot.sound"
+      },
+      {
+        "field_hash": {
+          "md": "2139dd3ed86e",
+          "ts": "024f0d42f249",
+          "lean": "d18aeb4c3c77",
+          "lean_statement": "873698d867cc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "73f9e8eab41b210209bbbbcaf91180591910cb9a",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

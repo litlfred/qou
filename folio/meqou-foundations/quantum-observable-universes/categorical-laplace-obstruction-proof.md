@@ -6,4 +6,6 @@ A transform in finite rank is controlled by finitely many coefficients. A produc
 
 **The transforms are constant.** Power series over $R$ have no zero divisors. So $\mathcal{L}[f] = 0$ or $\mathcal{L}[f] = c$, and in both cases the coefficient of $s$ is zero: $\mathrm{tr}(Xf) = 0$. This holds for every $f$, and by the condition on the trace $X = 0$.
 
+**Endomorphisms.** Let $E = \mathrm{End}(A)$ with $A$ free of finite rank. By Cayley–Hamilton $X$ satisfies its characteristic polynomial, which is monic. For $v \in A$ and a linear form $\varphi$ on $A$ let $f(w) = \varphi(w)\,v$. Then $\mathrm{tr}(a f) = \varphi(a v)$. If this is zero for all $\varphi$ and $v$, then $a = 0$, because $A$ is free. So both assumptions hold.
+
 Nothing about $\star$ was used beyond the identity, not even that it is linear or associative. In rank one it fails at once: for $E = R$ and $X = x$, the square of $\mathcal{L}[1]$ has the coefficients $1$ and $-2x$, and the only $h$ with the right constant term is $1$, with the second coefficient $-x$. $\square$

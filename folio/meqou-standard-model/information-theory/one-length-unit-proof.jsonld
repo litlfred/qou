@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-one-length-unit"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.LengthDimensionalAnalysis.length_exponents_unique",
+  "leanRef": "qou:QOU.FluidDynamics.LengthDimensionalAnalysis.length_unit_every_item",
   "text": "one-length-unit-proof.md",
   "provenance": "authored"
 }

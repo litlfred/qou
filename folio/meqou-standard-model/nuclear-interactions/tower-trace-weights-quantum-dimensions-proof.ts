@@ -5,5 +5,5 @@ export default proof({
   of: "prop:tower-trace-weights-quantum-dimensions",
   title: "Proof: The weights of a scaling tower trace are quantum dimensions",
   uses: ["prop:tower-trace-weights-quantum-dimensions"],
-  lean: { ref: "qou:QOU.Nuclear.SpectralDualityTransfer.markov_weights_eq_qdim" },
+  lean: { ref: "qou:QOU.Nuclear.SpectralDualityTransfer.tower_trace_weights_every_item" },
 });

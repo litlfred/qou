@@ -68,6 +68,22 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "evidence": "QOU.Archimedean.genus_filtration_obstruction proves for odd p>=3 the nonzero u^5 component iff 11<=p and constant term 1, from proved monic/degree lemmas. Stale sentence in genus-filtration-ideal-proof.md last paragraph and .ts caveat still call the decl an unasserted Prop.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "04d5a38359e7",
+          "ts": "73d8a2618f65",
+          "lean": "fef7952f37e2",
+          "lean_statement": "4b1068ef8fb6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1aff17824d89f385a1ed7a581504a2027d1ea9f1",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "milnor-amalgamated-flow": [

@@ -29,7 +29,7 @@
     "intersection-form",
     "characteristic-two"
   ],
-  "leanRef": "qou:QOU.BringsSurface.BringH1Cup.cupZ_periods",
+  "leanRef": "qou:QOU.BringsSurface.BringH1Cup.cup_form_every_item",
   "text": "bring-h1-cup-form.md",
   "provenance": "authored"
 }

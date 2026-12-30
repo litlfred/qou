@@ -23,6 +23,7 @@
     "su2",
     "example"
   ],
+  "leanRef": "qou:QOU.Braiding.SpinHalf.spin_half_braiding_every_item",
   "text": "braid-group-su2.md",
   "provenance": "authored"
 }

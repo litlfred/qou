@@ -126,4 +126,31 @@ theorem eq_stab_of_index_five (H : Subgroup (Perm (Fin 5))) [DecidablePred (· �
     ∃ i : Fin 5, ∀ g, g ∈ H ↔ g ∈ stab i :=
   eq_stab_of_card H (card_of_index_five H h)
 
+/-- **Every item of the page.** In `S₅` index `5` and order `24` are the same condition; a subgroup
+with it is the stabiliser of one of the five strands, and each of these five stabilisers has index
+`5`. So for every transitive action of `S₅` on five points each point stabiliser is the stabiliser
+of a strand. -/
+theorem index_five_every_item :
+    (∀ H : Subgroup (Perm (Fin 5)), H.index = 5 ↔ Nat.card H = 24) ∧
+    (∀ (H : Subgroup (Perm (Fin 5))) [DecidablePred (· ∈ H)], H.index = 5 →
+      ∃ i : Fin 5, H = MulAction.stabilizer (Perm (Fin 5)) i) ∧
+    (∀ i : Fin 5, (MulAction.stabilizer (Perm (Fin 5)) i).index = 5) ∧
+    ∀ {X : Type*} [MulAction (Perm (Fin 5)) X] [MulAction.IsPretransitive (Perm (Fin 5)) X],
+      Nat.card X = 5 → ∀ (x : X) [DecidablePred (· ∈ MulAction.stabilizer (Perm (Fin 5)) x)],
+      ∃ i : Fin 5, MulAction.stabilizer (Perm (Fin 5)) x = MulAction.stabilizer (Perm (Fin 5)) i := by
+  have h120 : Nat.card (Perm (Fin 5)) = 120 := by
+    rw [Nat.card_eq_fintype_card, Fintype.card_perm, Fintype.card_fin]; rfl
+  have h1 : ∀ (H : Subgroup (Perm (Fin 5))) [DecidablePred (· ∈ H)], H.index = 5 →
+      ∃ i : Fin 5, H = MulAction.stabilizer (Perm (Fin 5)) i := fun H _ h => by
+    obtain ⟨i, hi⟩ := eq_stab_of_index_five H h
+    refine ⟨i, Subgroup.ext fun g => (hi g).trans ?_⟩
+    rw [MulAction.mem_stabilizer_iff]
+    simp [stab]
+  refine ⟨fun H => ⟨card_of_index_five H, fun h => ?_⟩, fun H _ h => h1 H h, fun i => ?_,
+    fun {X} _ _ hX x _ => h1 _ ?_⟩
+  · have := H.card_mul_index
+    rw [h, h120] at this; omega
+  · rw [MulAction.index_stabilizer_of_transitive, Nat.card_eq_fintype_card, Fintype.card_fin]
+  · rw [MulAction.index_stabilizer_of_transitive, hX]
+
 end QOU.StandardModel.IndexFive

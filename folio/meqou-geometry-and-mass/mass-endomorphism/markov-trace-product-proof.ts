@@ -11,4 +11,5 @@ export default proof({
       body: "The figures 0.1245 and 0.5514 were quoted here as the main values until 2026-10-10; they are the excised convention-C values. Earlier versions also had the two values swapped.",
     },
   ],
+  lean: { ref: "qou:QOU.BraidKnot.MonotoneMarkov.monotone_markov_every_item" },
 });

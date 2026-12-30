@@ -29,7 +29,7 @@
     "little-q-jacobi",
     "quantum-su2"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.ComponentLap.peterWeylBasis_repr_apply",
+  "leanRef": "qou:QOU.FluidDynamics.ComponentLap.peterWeyl_every_item",
   "text": "oq-su2-q-laplacian-eigenbasis.md",
   "provenance": "authored"
 }

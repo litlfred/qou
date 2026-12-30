@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-annexes/blocks/prop-stern-brocot-lawvere-cuts"
   ],
+  "leanRef": "qou:QOU.AppendixSurreals.SternBrocotLawvereCuts.stern_brocot_every_item",
   "leanVerified": true,
   "text": "stern-brocot-lawvere-cuts-proof.md",
   "provenance": "authored"

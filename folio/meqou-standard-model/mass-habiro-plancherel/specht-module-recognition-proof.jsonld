@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/thm-specht-module-recognition"
   ],
+  "leanRef": "qou:QOU.BraidKnot.SpechtHook.specht_recognition_every_item",
   "leanVerified": true,
   "text": "specht-module-recognition-proof.md",
   "provenance": "authored"

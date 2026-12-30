@@ -24,7 +24,7 @@
     "volume-form",
     "exclusion"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.ChargeVersusVolumeForms.separate_volume_forms",
+  "leanRef": "qou:QOU.EightfoldWay.JointVolumeForm.separate_forms_every_item",
   "text": "separate-volume-forms-nucleon-charges.md",
   "provenance": "authored"
 }

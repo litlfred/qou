@@ -23,7 +23,7 @@
     "witt-group",
     "anomaly"
   ],
-  "leanRef": "qou:QOU.StandardModel.HyperchargeZ16.nu_with_singlet",
+  "leanRef": "qou:QOU.StandardModel.HyperchargeZ16.weyl_count_every_item",
   "text": "weyl-fermion-count-mod-sixteen.md",
   "provenance": "authored"
 }

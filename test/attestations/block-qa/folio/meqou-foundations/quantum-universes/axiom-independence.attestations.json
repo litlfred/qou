@@ -544,6 +544,40 @@
         "evidence": "Full-context read of folio/meqou-foundations/quantum-universes/axiom-independence.md (13 lines, kind=remark, title=\"Independence of the QU axioms\"). prose reads aloud without stalling; no noun-chain built for the eye only",
         "notes": "no fix needed"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "26df6c12f5f5",
+          "ts": "98e9ce08cbc8",
+          "lean": "83c38c49cf24",
+          "lean_statement": "c31337b3efa0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e7f8f1b078899e83f38536e5f912e8b726ce7824",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "7c2ad2fe2a16",
+          "ts": "e13c12337ff5",
+          "lean": "28aea99a2245",
+          "lean_statement": "30bc54356ed5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "02d27203c3ff76627827276c272649485b5d7b41",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

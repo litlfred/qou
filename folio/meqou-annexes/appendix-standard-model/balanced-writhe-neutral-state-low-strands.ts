@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:balanced-writhe-neutral-state-low-strands",
   lean: {
-    ref: "qou:QOU.StandardModel.BalancedWritheNeutralState.balanced_writhe_neutral_state_package",
+    ref: "qou:QOU.BraidKnotOctonion.NeutralBraidStates.balanced_writhe_neutral_every_item",
     validation: "leanok",
   },
   title:
@@ -23,6 +23,7 @@ export default proposition({
     "burau",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.BraidKnotOctonion.NeutralBraidStates.balanced_writhe_neutral_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21262." },
     { kind: "caveat", date: "2026-12-29", body: "The row-36 reading and its two conjecture edges (conj:physics-sm-completeness-against-qou, conj:gauge-hecke-realization) moved out of the statement into a following paragraph marked as a conjectural reading; the Lean `balanced_writhe_neutral_state_package` uses neither. Generator indices now match the Lean: $T_0, \\dots, T_{n-2}$, so item 3's $(\\sigma_0\\sigma_1^{-1})^3$ is in range (RT-3 rank 3, owner card 2026-12-29; bean qou-da6d)." },
     { kind: "status", date: "2026-12-27", body: "The statement for every three-strand braid is no longer cited: it is prop:gauge-hecke-braid-three-faithful (heckeBraidThree_injective, HeckeTemperleyLieb/GaugeHeckeBraidThreeFaithful.lean)." },
     {

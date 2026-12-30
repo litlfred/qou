@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/lem-chebyshev-degree-genus"
   ],
+  "leanRef": "qou:QOU.BraidsAndKnots.ChebyshevDegreeGenus.chebyshev_degree_genus_every_item",
   "text": "chebyshev-degree-genus-proof.md",
   "provenance": "authored"
 }

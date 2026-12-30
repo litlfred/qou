@@ -22,7 +22,7 @@
     "ideal-tetrahedron",
     "dilogarithm"
   ],
-  "leanRef": "qou:QOU.Transcendental.MassTheory.QProductZerosNotCusps.tendsto_zero_and_not_volume",
+  "leanRef": "qou:QOU.Transcendental.MassTheory.QProductZerosNotCusps.q_product_zeros_every_item",
   "text": "q-product-zeros-not-cusps.md",
   "provenance": "authored"
 }

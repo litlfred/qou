@@ -3,6 +3,7 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:u1-equivariant-reduction",
   title: "Proof of $\\mathrm{U}(1)$-equivariant reduction of the exceptional divisor",
+  lean: { ref: "qou:QOU.U1Reduction.u1_equivariant_reduction" },
   uses: ["prop:u1-equivariant-reduction"],
   authorNotes: [
     { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Former wording: Steps 1 to 3 are the Lean theorem `QOU.U1Reduction.u1EquivariantReduction` (orbits are the level sets of the height, the image is $[-1,1]$, the fixed points are the poles, the action is free over the interior)." },

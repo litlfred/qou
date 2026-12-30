@@ -71,6 +71,36 @@
         },
         "reviewed_tree": "44857d7abf4d7bef33d16202ef6a4b3c87c930a0",
         "evidence": "Items 1-4 unchanged. The text after them now states EvenPairCount.even_count_exact, defect_nonneg, defect_eq_zero_iff, contact_energy_exact and defect_two_pairs, which are outside lean.ref. That the shape (m+T,m+T,m,m) carries S=0 with isospin T is cited as classical, not formalised. Reviewed by the thread that made the edit, not independently."
+      },
+      {
+        "field_hash": {
+          "md": "0273e6683c2d",
+          "ts": "6b60df3ae8aa",
+          "lean": "724101ec4f10"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "b9ffcf23d44e48e235419633e7f8d06443370d68",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "0273e6683c2d",
+          "ts": "d33c109bf5e2",
+          "lean": "724101ec4f10"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d6d198c3676cdfbccc130664c2e8cab8212f1f4",
+        "evidence": "The theorem named in lean.ref states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

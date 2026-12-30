@@ -21,6 +21,22 @@
         },
         "reviewed_tree": "8e85eba77b7d76c0174f089d4b2322336907f1a2",
         "evidence": "Read again after the citation of Milnor became a link to thm:ideal-tetrahedron-volume; the mathematics of the block and its Lean reference are unchanged and agree."
+      },
+      {
+        "field_hash": {
+          "md": "2b96d41bd6a6",
+          "ts": "d2f25301a012",
+          "lean": "347aed0bb52b",
+          "lean_statement": "faa10ccb0af4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "b00aec6b0f5eb1d607d1476ae6fd7834e33caf34",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

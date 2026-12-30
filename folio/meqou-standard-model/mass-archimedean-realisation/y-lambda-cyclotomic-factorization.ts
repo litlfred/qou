@@ -2,7 +2,8 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `y_lambda_cyclotomic_factorization` proves, for $n = 2$ only, that the stated cyclotomic denominator is nonzero, so the two numerators can be divided by it; that $y_\\lambda = P_\\lambda/D_n$ for the Jones–Markov coefficients, and the cases $n = 3, 4$, are not formalised." },
+    { kind: "status", date: "2026-12-28", body: "The statement now covers every n, over a commutative ring with q and 1 - q^m (m nonzero) units, with the numerators written out; before it covered n = 2, 3, 4. The sentence that hook-length data determines the denominators is gone: the denominator is Phi_8^n for every shape. lean.ref names one theorem that states every item: QOU.MassTheory.Backing.YLambdaCyclotomicFactorization.y_lambda_cyclotomic_every_item (QOU/MassTheory/Backing/YLambdaCyclotomicEveryItem.lean). Axioms propext, Classical.choice, Quot.sound at most. Issue #21304." },
+    { kind: "caveat", date: "2026-11-29", body: "(Superseded 2026-12-28.) The Lean declaration `y_lambda_cyclotomic_factorization` proves, for $n = 2$ only, that the stated cyclotomic denominator is nonzero, so the two numerators can be divided by it; that $y_\\lambda = P_\\lambda/D_n$ for the Jones–Markov coefficients, and the cases $n = 3, 4$, are not formalised." },
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
     {
       kind: "status",
@@ -42,9 +43,9 @@ Rewritten to assert the **structural** claim this proposition actually makes —
   ],
   label: "prop:y-lambda-cyclotomic-factorization",
   title:
-    "Cyclotomic factorisation of $y_\\lambda$ at $H_n(R, q)$ for small $n$ via Wenzl-bridge",
+    "Cyclotomic factorisation of $y_\\lambda$ at $H_n(R, q)$ via the Wenzl bridge",
   lean: {
-    ref: "qou:QOU.MassTheory.Backing.YLambdaCyclotomicFactorization.y_lambda_cyclotomic_factorization",
+    ref: "qou:QOU.MassTheory.Backing.YLambdaCyclotomicFactorization.y_lambda_cyclotomic_every_item",
     validation: "not_checked",
   },
   uses: ["prop:y-lambda-closed-form-wenzl-bridge"],

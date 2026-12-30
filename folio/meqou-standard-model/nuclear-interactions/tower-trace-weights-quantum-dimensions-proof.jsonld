@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-tower-trace-weights-quantum-dimensions"
   ],
-  "leanRef": "qou:QOU.Nuclear.SpectralDualityTransfer.markov_weights_eq_qdim",
+  "leanRef": "qou:QOU.Nuclear.SpectralDualityTransfer.tower_trace_weights_every_item",
   "text": "tower-trace-weights-quantum-dimensions-proof.md",
   "provenance": "authored"
 }

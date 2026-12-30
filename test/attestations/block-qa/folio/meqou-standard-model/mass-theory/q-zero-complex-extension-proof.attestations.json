@@ -687,6 +687,36 @@
         "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
         "evidence": "Full read of the two-paragraph proof. The load-bearing step is checked and correct: |q|>1 on C implies |q|>0 implies q!=0, hence q is a unit in the field C, so identities stated over {R : Type*} [CommRing R] with {q : R} a unit specialise. The base-ring claim about the four cited Lean files is consistent with AGENTS.md 7c (generic R, no ordering predicate). Clean, short, no rhetorical construction anywhere. No trap of this category."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "183fde56b9e5",
+          "ts": "c8aba6195b0e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1aff17824d89f385a1ed7a581504a2027d1ea9f1",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "aa439bebf343",
+          "ts": "c8aba6195b0e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "3249e9c6ef97ed507b39a265a8f3ca7744da185f",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

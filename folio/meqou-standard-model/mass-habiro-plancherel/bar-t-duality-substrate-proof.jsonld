@@ -20,6 +20,7 @@
     "papers/meqou-standard-model/blocks/prop-bar-self-dual-confinement-band",
     "papers/meqou-geometry-and-mass/blocks/rem-t-duality-elliptic"
   ],
+  "leanRef": "qou:MathlibExt.BarDuality.bar_t_duality_every_item",
   "text": "bar-t-duality-substrate-proof.md",
   "provenance": "authored"
 }

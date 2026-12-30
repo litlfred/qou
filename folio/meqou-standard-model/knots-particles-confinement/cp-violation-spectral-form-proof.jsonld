@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-cp-character-ratio-writhe"
   ],
+  "leanRef": "qou:QOU.Observations.CPWritheRatio.writhe_ratio_every_item",
   "text": "cp-violation-spectral-form-proof.md",
   "provenance": "authored"
 }

@@ -17,7 +17,7 @@
     "papers/meqou-annexes/blocks/prop-q-pochhammer-todd-expansion",
     "papers/meqou-annexes/blocks/thm-divided-power-generating-functions"
   ],
-  "leanRef": "qou:QOU.QBeta.ToddDilogExpansion.hbarLogPoch_eq_todd_expansion",
+  "leanRef": "qou:QOU.QBeta.ToddDilogExpansion.todd_expansion_every_item",
   "text": "q-pochhammer-todd-expansion-proof.md",
   "provenance": "authored"
 }

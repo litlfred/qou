@@ -5,10 +5,12 @@ exactly $w_i$, with Hecke reduction $\rho(w_i) = a_i\sigma_i + b_i$.
 The [Markov trace product](#meqou-geometry-and-mass:thm:markov-trace-product) then gives
 $\mathrm{tr}_M(\rho(\beta_{\mathfrak{H}})) = \prod_i (z\,a_i + b_i)
 = \prod_i \hat{V}_i^{\mathrm{const}}$, and cyclicity of
-$\mathrm{tr}_M$ covers the rotations.
+$\mathrm{tr}_M$ covers the rotations: the letters of a rotation at
+$\sigma_i$ are a rotation of $w_i$, which has the same reduction
+$a_i\sigma_i + b_i$, because the elements $a\sigma_i + b$ commute.
 
 For the counterexample, $\sigma_0\sigma_1\sigma_0\sigma_1 =
 h\,\sigma_0\sigma_1\sigma_0 + \sigma_1\sigma_0$ by the braid and Hecke
 relations, so its trace is $h(hz^2 + z) + z^2$, while the grouped
-product is $(hz + 1)^2$; these differ by
+product is $(hz + 1)^2$. The trace minus the product is
 $z^2 - hz - 1 = -(q^4+q^2+1)/(q^2+1)^2$. $\square$

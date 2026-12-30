@@ -30,7 +30,7 @@
     "classical-limit",
     "archimedean"
   ],
-  "leanRef": "qou:QOU.QCasimirEigenvalue_classical_limit",
+  "leanRef": "qou:QOU.q_casimir_classical_every_item",
   "text": "q-casimir-classical-limit.md",
   "leanSource": "q-casimir-classical-limit.lean",
   "provenance": "authored"

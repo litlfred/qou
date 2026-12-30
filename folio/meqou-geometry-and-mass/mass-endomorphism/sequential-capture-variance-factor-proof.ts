@@ -17,4 +17,5 @@ export default proof({
         "block proves items 1-3 and the divisibility step that turns item 3 into the factor V.",
     },
   ],
+  lean: { ref: "qou:QOU.SequentialCapture.sequential_capture_every_item" },
 });

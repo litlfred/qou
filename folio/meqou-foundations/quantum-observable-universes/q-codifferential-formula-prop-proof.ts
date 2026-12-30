@@ -3,6 +3,7 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:q-codifferential-formula",
   title: "Proof of the closed formula for the q-codifferential",
+  lean: { ref: "qou:QOU.QuantumGeometry.q_codifferential_every_item" },
   uses: [
     "prop:q-codifferential-formula",
     "def:categorical-q-ext-deriv",

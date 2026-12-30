@@ -30,7 +30,7 @@
     "covariant-calculus",
     "ring-first"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.twistedDerivation_cartan_unique",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.cartan_every_item",
   "text": "oq-su2-cartan-functional-unique.md",
   "provenance": "authored"
 }

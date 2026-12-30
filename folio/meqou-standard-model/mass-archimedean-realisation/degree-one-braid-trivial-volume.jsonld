@@ -26,7 +26,7 @@
     "archimedean",
     "unknot"
   ],
-  "leanRef": "qou:QOU.Photon.support_words_not_hyperbolic",
+  "leanRef": "qou:QOU.Photon.degree_one_braid_every_item",
   "text": "degree-one-braid-trivial-volume.md",
   "leanSource": "degree-one-braid-trivial-volume.lean",
   "provenance": "authored"

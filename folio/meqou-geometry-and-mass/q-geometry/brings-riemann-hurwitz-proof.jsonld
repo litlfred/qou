@@ -17,6 +17,7 @@
     "papers/meqou-geometry-and-mass/blocks/lem-brings-riemann-hurwitz",
     "papers/meqou-foundations/blocks/lem-riemann-hurwitz"
   ],
+  "leanRef": "qou:QOU.BringsSurface.BringRiemannHurwitz.brings_riemann_hurwitz_every_item",
   "text": "brings-riemann-hurwitz-proof.md",
   "provenance": "authored"
 }

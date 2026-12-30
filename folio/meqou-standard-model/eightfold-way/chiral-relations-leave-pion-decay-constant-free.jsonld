@@ -32,7 +32,7 @@
     "pion",
     "exclusion"
   ],
-  "leanRef": "qou:QOU.StandardModel.PionDecayConstantUndetermined.existsUnique_solution",
+  "leanRef": "qou:QOU.StandardModel.PionDecayConstantUndetermined.pion_decay_constant_every_item",
   "text": "chiral-relations-leave-pion-decay-constant-free.md",
   "provenance": "authored"
 }

@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-wz-eps-laplacian-vanishes"
   ],
+  "leanRef": "qou:QOU.QuantumGroup.QuantumPlaneWZ.wz_eps_every_item",
   "text": "wz-eps-laplacian-vanishes-proof.md",
   "provenance": "authored"
 }

@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-separable-algebras-level-k"
   ],
+  "leanRef": "qou:HeckeTemperleyLieb.KirillovOstrik.kirillovOstrik_every_item",
   "text": "separable-algebras-level-k-proof.md",
   "provenance": "authored"
 }

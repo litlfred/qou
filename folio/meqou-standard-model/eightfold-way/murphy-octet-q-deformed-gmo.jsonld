@@ -29,7 +29,7 @@
     "hecke-algebra",
     "lambda-sigma"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.MurphyOctetQDeformedGmo.signs_of_orientation",
+  "leanRef": "qou:QOU.EightfoldWay.MurphyOctetQDeformedGmo.q_deformed_gmo_every_item",
   "text": "murphy-octet-q-deformed-gmo.md",
   "provenance": "authored"
 }

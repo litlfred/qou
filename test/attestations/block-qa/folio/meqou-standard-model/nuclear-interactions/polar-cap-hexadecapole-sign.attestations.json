@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "144e3e2de12a9ca796089adfafa639c294637b1a",
         "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free, for $8P_4$ over an ordered commutative ring: `kramers_polar_cap_p4_sign_transition` (`QOU/Nuclear/HexadecapoleAndHeavyMonopoleQAlpha.lean`); that the polynomial $8F$ is an antiderivative of $8P_4$ is the first identity of `legendre_hexadecapole_moments_and_anharmonic_coupling`. The integral over the reals and the quadrupole comparison are elementary and not in Lean."
+      },
+      {
+        "field_hash": {
+          "md": "dc2a87326f67",
+          "ts": "bff5850b5bad",
+          "lean": "df3c7b93cf68",
+          "lean_statement": "12966be87db4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1aff17824d89f385a1ed7a581504a2027d1ea9f1",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

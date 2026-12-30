@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-hoefsmit-binding-amplitude"
   ],
+  "leanRef": "qou:QOU.BraidsAndKnots.hoefsmit_binding_every_item",
   "text": "hoefsmit-binding-amplitude-proof.md",
   "provenance": "authored"
 }

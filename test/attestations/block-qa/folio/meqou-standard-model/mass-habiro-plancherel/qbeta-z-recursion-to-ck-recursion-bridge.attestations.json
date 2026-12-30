@@ -257,6 +257,22 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "qbeta-z-recursion-to-ck-recursion-bridge.lean:62-71",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "2920bb0342c8",
+          "ts": "bfd6124ba4e3",
+          "lean": "1ef8dc1e09ed",
+          "lean_statement": "30c7bb00aba1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "61e9075f772cfac5bd3bf41e8d1dc8c4b84d636b",
+        "evidence": "The recursion is solved for its last term by dividing by 4(n+1), in the narrative and in Lean; the closing remark now separates the function of this recursion from the canonical Markov parameter."
       }
     ],
     "proof-rater-strategy-clarity": [

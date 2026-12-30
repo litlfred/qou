@@ -35,7 +35,7 @@
     "pre-archimedean",
     "ring-first"
   ],
-  "leanRef": "qou:QOU.MassTheory.ProtonRelation.ProtonBlochRelation.toProtonIdentity",
+  "leanRef": "qou:QOU.MassTheory.ProtonRelation.proton_bloch_every_item",
   "text": "proton-borromean-assembly-pre-archimedean.md",
   "provenance": "authored"
 }

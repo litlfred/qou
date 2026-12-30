@@ -27,7 +27,7 @@
     "surface-term",
     "shell-term"
   ],
-  "leanRef": "qou:QOU.Nuclear.AtomWordAdditiveReadout.no_surface",
+  "leanRef": "qou:QOU.Nuclear.AtomWordAdditiveReadout.atom_word_readout_every_item",
   "text": "atom-word-additive-readout.md",
   "provenance": "authored"
 }

@@ -230,6 +230,38 @@
         "reviewed_sha": "2481b5ddb8efaee24a05ba20c66d2ab52a0cadd5",
         "evidence": "The PR adds the condition 'whenever the Poincaré polynomial Σ q^{2ℓ(w)} is nonzero'. That is exactly the Lean hypothesis hgen : poincare K (q^2) n ≠ 0 of symmetric_assembly_projector_idempotent, which gives E·E = E, E ≠ 0, central, with σ_i acting by q. Statement and Lean now agree, including the generic-q special case.",
         "notes": "Re-review after the PR #13151 wording fix (2026-12-11)."
+      },
+      {
+        "field_hash": {
+          "md": "5f7d68f4522f",
+          "ts": "60105c46f3aa",
+          "lean": "4e06e7bdd687",
+          "lean_statement": "b38c9a314915"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "44bab85e7f60e2fe7acc7a920f838fd88179f384",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "5f7d68f4522f",
+          "ts": "60105c46f3aa",
+          "lean": "4e06e7bdd687",
+          "lean_statement": "b38c9a314915"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8f4498ec8857e5f8bb1563f13f24dd7c13119c6d",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-rater-strategy-clarity": [

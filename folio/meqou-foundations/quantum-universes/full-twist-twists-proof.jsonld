@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-full-twist-twists"
   ],
+  "leanRef": "qou:QOU.PreTranscription.T0FullTwist.full_twist_every_item",
   "text": "full-twist-twists-proof.md",
   "provenance": "authored"
 }

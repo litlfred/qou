@@ -27,7 +27,7 @@
     "jet-bundle",
     "direct-summand"
   ],
-  "leanRef": "qou:JetModuleSplitting.jetRetract_comp_jetSection",
+  "leanRef": "qou:JetModuleSplitting.jet_every_item",
   "text": "jet-prolongation-categorical-jet.md",
   "provenance": "authored"
 }

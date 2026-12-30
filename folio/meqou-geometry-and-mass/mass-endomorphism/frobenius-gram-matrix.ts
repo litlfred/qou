@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:frobenius-gram-matrix",
-  lean: { ref: "qou:QOU.MassTheory.Backing.FrobeniusGramMatrix.frobenius_gram_matrix", validation: "not_checked" },
+  lean: { ref: "qou:QOU.BraidKnot.ThreeStrandGram.gram_every_item", validation: "not_checked" },
   title: "Frobenius Gram matrix and dual construction in $H_3(q)$",
   uses: ["prop:corrected-markov-trace"],
   tags: [
@@ -50,7 +50,8 @@ export default proposition({
     // in places. Repairing that is authoring, not a status fix.
   },
   authorNotes: [
-    { kind: "note", date: "2026-12-11", body: "Statement narrowed to what the Lean proves (owner standing rule 2026-12-11, rule 4: keep the proved part). lean.ref repointed from the unresolved TwistedFrobeniusHopf.frobenius_gram_matrix to QOU.MassTheory.Backing.FrobeniusGramMatrix.frobenius_gram_matrix, which proves, over any commutative ring: the 36 entries from the normal-form product and the trace (gram_eq_stated), symmetry, the determinant for all z, h (gram_det) and in q (gram_det_q), and, at (q²+1)z = q³ with q a unit, the antisymmetriser kernel vector, det G = 0 and the cleared leading 5×5 minor (leadingMinor_det); leadingMinor_det_neg gives its sign over an ordered ring. The rank consequence, the characteristic polynomials, the spectra and signatures and the decimal spectrum moved to rem:frobenius-gram-matrix-spectra." },
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item: QOU.BraidKnot.ThreeStrandGram.gram_every_item (BraidKnotOctonion/ThreeStrandStarForm.lean); before, it named frobenius_gram_matrix only. The traces are those of the Hecke tower itself (towerTr), not of a table of products, and the six elements are proved to be a basis of the three-strand algebra over every commutative ring. Axioms propext, Classical.choice, Quot.sound at most. Issue #21366." },
+    { kind: "note", date: "2026-12-11", body: "(Superseded 2026-12-28.) Statement narrowed to what the Lean proves (owner standing rule 2026-12-11, rule 4: keep the proved part). lean.ref repointed from the unresolved TwistedFrobeniusHopf.frobenius_gram_matrix to QOU.MassTheory.Backing.FrobeniusGramMatrix.frobenius_gram_matrix, which proves, over any commutative ring: the 36 entries from the normal-form product and the trace (gram_eq_stated), symmetry, the determinant for all z, h (gram_det) and in q (gram_det_q), and, at (q²+1)z = q³ with q a unit, the antisymmetriser kernel vector, det G = 0 and the cleared leading 5×5 minor (leadingMinor_det); leadingMinor_det_neg gives its sign over an ordered ring. The rank consequence, the characteristic polynomials, the spectra and signatures and the decimal spectrum moved to rem:frobenius-gram-matrix-spectra." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): measured $2.89\\times10^{-51}$ at 50 dps ([`GramSignature.lean`](../../quantum-observable-universe/lean/QOU/QBeta/GramSignature.lean))" },
     {
       kind: "refined-framing",

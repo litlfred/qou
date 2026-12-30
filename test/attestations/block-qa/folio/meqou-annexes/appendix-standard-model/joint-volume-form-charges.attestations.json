@@ -3,11 +3,58 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-annexes/appendix-standard-model/joint-volume-form-charges",
-    "path": "folio/meqou-annexes/appendix-standard-model/joint-volume-form-charges"
+    "id": "folio/quantum-observable-universe/appendix-standard-model/joint-volume-form-charges",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/joint-volume-form-charges"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "885a281f15c6",
+          "ts": "26c9a52fc9f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r7-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:39:13.875838Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Items 1-3 (md:1-7) = folio/quantum-observable-universe/lean/QOU/EightfoldWay/JointVolumeForm.lean cupcap_sq + crossing_quadratic (eta>>eps = delta id_L, e = eps>>eta, L arbitrary, R-linear category), fibre_charge_weight (1-q' non-zero-divisor, charges of weight w = diag(x, w-x)), nucleon_joint (five charges sum to 0, proton h+3y, neutron -h+3y, neutral neutron => proton 6y). Proof explains each computation. Compiled exit 0; axioms propext, Classical.choice, Quot.sound (crossing_quadratic: propext). Note: lean.ref names item 3 only; items 1-2 are in the same module."
+      },
+      {
+        "field_hash": {
+          "md": "885a281f15c6",
+          "ts": "ac80080c278f",
+          "lean": "b8985f4918f6",
+          "lean_statement": "2d064157a0b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2aba4c34c7dfc0d178e37185c46afb1dffdae889",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "885a281f15c6",
+          "ts": "ac80080c278f",
+          "lean": "36a8e9ab34a7",
+          "lean_statement": "0a0c41e8de86"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a780fdad789b4b310bafb65346094603c8e18e5b",
+        "evidence": "The theorem named in lean.ref states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
       {
         "field_hash": {
           "md": "cbd81f3c0708",

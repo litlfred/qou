@@ -218,4 +218,16 @@ theorem invariants_eq_line {q qi : R} (hqi : q * qi = 1) (w : T3 R) :
       simp only [DF3R, Pi.zero_apply] at h ⊢
       split_ifs at h ⊢ <;> linear_combination c * h
 
+/-- **Every item of the page.** For a unit `q`, a vector `w` of `V^{⊗3}` is killed by the coproducts
+of `E₁`, `E₂`, `F₁`, `F₂` exactly when it is a multiple of `ε_q`, and then `w = w₁₂₃ ε_q`; here
+`ε_q` has the coefficient `1` at `e₁ ⊗ e₂ ⊗ e₃`. -/
+theorem singlet_every_item {q qi : R} (hqi : q * qi = 1) :
+    epsR qi 0 1 2 = 1 ∧ ∀ w : T3 R,
+      (((∀ i, DE3R q qi i w = 0) ∧ ∀ i, DF3R q qi i w = 0) ↔
+        ∃ c : R, w = fun a b c' => c * epsR qi a b c') ∧
+      (((∀ i, DE3R q qi i w = 0) ∧ ∀ i, DF3R q qi i w = 0) ↔
+        w = fun a b c' => w 0 1 2 * epsR qi a b c') := by
+  refine ⟨by simp [epsR], fun w => ⟨invariants_eq_line hqi w, fun h => invariant_unique hqi w h.1 h.2,
+    fun h => (invariants_eq_line hqi w).2 ⟨_, h⟩⟩⟩
+
 end QOU.Braiding.JimboGl3Invariants

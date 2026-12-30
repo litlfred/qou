@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-universes/curl-is-twist",
+    "path": "folio/quantum-observable-universe/quantum-universes/curl-is-twist"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d8ec112495cc",
+          "ts": "6cd4ab337552",
+          "lean": "d57f1d67feb9",
+          "lean_statement": "ab1b941c395a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "9faaebf42f7c69c19d61edc72092895636d54892",
+        "evidence": "Compared statement, proof and Lean (T0PivotalTwist, T0CharacterTwist) item by item; both files compile, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "d8ec112495cc",
+          "ts": "fcb64464a730",
+          "lean": "c482bd6e8bb8",
+          "lean_statement": "1fa4943e6251"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "d3602a2d257d1981a6410bbe8e95ff1bcf2277fd",
+        "evidence": "All five items are stated by pivotal_structures_are_twists; proof text compared with the Lean again after the second reading."
+      }
+    ]
+  }
+}

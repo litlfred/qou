@@ -21,6 +21,7 @@
     "su2",
     "frobenius"
   ],
+  "leanRef": "qou:QOU.BraidKnot.SU2PeterWeyl.frobenius_relation_every_item",
   "text": "frobenius-relation-su2.md",
   "provenance": "authored"
 }

@@ -29,7 +29,7 @@
     "quantum-pressure",
     "viscosity"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.EuclideanColeHopf.burgers_of_euclidean_madelung",
+  "leanRef": "qou:QOU.FluidDynamics.EuclideanColeHopf.cole_hopf_every_item",
   "text": "euclidean-cole-hopf-viscosity.md",
   "provenance": "authored"
 }

@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-q-product-zeros-not-cusps"
   ],
+  "leanRef": "qou:QOU.Transcendental.MassTheory.QProductZerosNotCusps.q_product_zeros_every_item",
   "text": "q-product-zeros-not-cusps-proof.md",
   "provenance": "authored"
 }

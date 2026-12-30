@@ -33,7 +33,7 @@
     "electrical-network",
     "dirichlet-to-neumann"
   ],
-  "leanRef": "qou:QOU.Information.BoundaryPairing.energy_eq_terminal_flux",
+  "leanRef": "qou:QOU.Information.BoundaryPairing.boundary_pairing_every_item",
   "text": "quantum-pressure-boundary-pairing.md",
   "provenance": "authored"
 }
