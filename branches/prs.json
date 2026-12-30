@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T21:19:08Z",
- "generatedBy": "preview-index.yml run 52841845970",
+ "generatedAt": "2026-12-30T21:24:13Z",
+ "generatedBy": "preview-index.yml run 52842715163",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,20 +109,6 @@
   }
  },
  "prs": [
-  {
-   "number": 21905,
-   "title": "feat(standard_model,lean): SU(7)_dark ADM direct detection (LZ/XENONnT/DarkSide-50/CRESST-III/8B fog) & Bullet-Cluster SIDM audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "db0d212db278caeaa43f72869c4ee0580372af76",
-   "branch": "antigravity/w12-su7-dark-dm-direct-detection-2026-12-30",
-   "updatedAt": "2026-12-30T21:18:13Z",
-   "createdAt": "2026-12-30T18:43:08Z",
-   "author": "litlfred",
-   "thread": {}
-  },
   {
    "number": 22030,
    "title": "feat(composite-pdf): Option P2 Phase 3 \u2014 repin platform & declare meqou-complete CompositePublication",
@@ -1594,20 +1580,6 @@
    "branch": "antigravity/w9-nuclear-gdr-dipole-polarizability-2026-12-30",
    "updatedAt": "2026-12-30T18:44:51Z",
    "createdAt": "2026-12-30T18:44:50Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21906,
-   "title": "feat(jwst): scaled 254-spectrum DJA v4.5 all-sky, dense-patch, and Paschen 3x3 Wronskian bounds",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "388a46358358de4a5dc270db79437c4437b20e99",
-   "branch": "antigravity/w13b-jwst-dja-population-150-sweep-2026-12-30",
-   "updatedAt": "2026-12-30T18:44:29Z",
-   "createdAt": "2026-12-30T18:44:28Z",
    "author": "litlfred",
    "thread": {}
   },
