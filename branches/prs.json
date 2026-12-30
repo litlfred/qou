@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T22:22:19Z",
- "generatedBy": "preview-index.yml run 52851607357",
+ "generatedAt": "2026-12-30T22:34:13Z",
+ "generatedBy": "preview-index.yml run 52853798754",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,23 @@
   }
  },
  "prs": [
+  {
+   "number": 22036,
+   "title": "fix(computations): Wave 18 q0Anchor stamp + 100-hit float64 cleanup across 20 probes",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1adbfcbe9468184126cde3b71b42d760dbf1a674",
+   "branch": "claude/stabilize-witness-assertions-q0-wave18-2026-12-30",
+   "updatedAt": "2026-12-30T22:24:56Z",
+   "createdAt": "2026-12-30T22:24:54Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_c7db6e73eb39434b8460db4eab035ffc"
+   }
+  },
   {
    "number": 22035,
    "title": "docs(koszul): wire coupled-strand/non-Abelian Koszul pullback & SU(3) Goldstone/unit-weight bridges (Slice K5)",
@@ -804,23 +821,6 @@
    "createdAt": "2026-12-30T19:41:20Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21973,
-   "title": "bib(references): Batch-14 CSL-JSON Crossref metadata hygiene across 32 disjoint records (qou-au9r)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "0c38f80b6457a83963467f3182fdd0325b92baa7",
-   "branch": "claude/bibliography-csl-hygiene-batch14-2026-12-30",
-   "updatedAt": "2026-12-30T19:39:00Z",
-   "createdAt": "2026-12-30T19:38:57Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
   },
   {
    "number": 21972,
