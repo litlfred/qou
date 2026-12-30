@@ -300,11 +300,8 @@ export default chapter({
       blocks: [
         "bi-filtration-adelic-realization-bridge-intro",
         "two-filtration-bridge-general",
-        "hq-bi-filtration",
         "hq-bi-filtration-axes-grid",
         "bring-trilog-depth-3-witness",
-        "joint-galois-braid-cells",
-        "joint-galois-braid-cells-proof",
         "archimedean-realization-functor",
         "quantum-dilogarithm-volume",
         "archimedean-functor-uniqueness",

@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/prose-reeb-infinitesimal-galois-braid-commutation-intro",
+  "@id": "papers/meqou-geometry-and-mass/blocks/prose-reeb-infinitesimal-galois-braid-commutation-intro",
   "@type": [
     "folio-assistant-core:Prose",
     "doco:Section"

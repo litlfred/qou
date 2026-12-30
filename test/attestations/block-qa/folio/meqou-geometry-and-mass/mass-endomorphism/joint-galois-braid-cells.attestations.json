@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-standard-model/mass-theory/joint-galois-braid-cells",
-    "path": "folio/meqou-standard-model/mass-theory/joint-galois-braid-cells"
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/joint-galois-braid-cells",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/joint-galois-braid-cells"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
@@ -26,7 +26,7 @@
       },
       {
         "field_hash": {
-          "md": "c466054e0ff6",
+          "md": "ac7c07ad1e36",
           "ts": "bcd7762ab0ad",
           "lean": "fc95015f1ad4",
           "lean_statement": "a0ab2b7c5025"

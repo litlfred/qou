@@ -371,6 +371,16 @@ export default chapter({
       ],
     }),
     section({
+      title: "The Reeb infinitesimal and motivic-Galois braid commutation",
+      label: "sec:aether-reeb-infinitesimal-galois-braid-commutation",
+      blocks: [
+        "reeb-infinitesimal-galois-braid-commutation-intro",
+        "joint-galois-braid-figure-8-verified",
+        "joint-galois-braid-figure-8-verified-proof",
+        "joint-galois-braid-figure-8-verified-interpretation",
+      ],
+    }),
+    section({
       title: "Lusztig canonical basis, the AJ correspondence, and the reverse limit",
       label: "sec:aether-canonical-basis-reverse-limits",
       blocks: [

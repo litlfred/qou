@@ -2618,7 +2618,7 @@
   "criteria": [
    "clarity-defn-tight"
   ],
-  "mdPath": "folio/meqou-standard-model/mass-theory/hq-bi-filtration.md",
+  "mdPath": "folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.md",
   "chapter": "mass-theory"
  },
  {
@@ -5027,7 +5027,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/meqou-standard-model/stochastic-mechanics/joint-galois-braid-figure-8-verified-interpretation.md",
+  "mdPath": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/joint-galois-braid-figure-8-verified-interpretation.md",
   "chapter": "stochastic-mechanics"
  },
  {

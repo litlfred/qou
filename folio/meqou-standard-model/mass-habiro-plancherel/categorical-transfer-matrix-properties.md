@@ -1,6 +1,6 @@
 The [categorical transfer matrix](#def:categorical-transfer-matrix)
 $\mathcal{T}(\mathfrak{H})$ arises from a configuration-space picture
-of the constituent insertion points, a :refterm[bi-filtration]{#hq-bi-filtration} on the interaction
+of the constituent insertion points, a :refterm[bi-filtration]{#meqou-geometry-and-mass:hq-bi-filtration} on the interaction
 structure, and the two levels at which a braiding operation may act.
 The well-definedness of the equivalence class, and its categorification
 to a Lusztig canonical-basis vector, are spelled out below.

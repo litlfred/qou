@@ -15,7 +15,7 @@
   "title": "Placement of the Hoefsmit pairing at depth 0 of the bi-filtration grid",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-knot-indexed-convolution-grid",
-    "papers/meqou-standard-model/blocks/def-hq-bi-filtration",
+    "papers/meqou-geometry-and-mass/blocks/def-hq-bi-filtration",
     "papers/meqou-foundations/blocks/prop-hoefsmit-seminormal-form"
   ],
   "proofs": [

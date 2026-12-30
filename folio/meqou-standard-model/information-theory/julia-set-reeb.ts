@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "rem:reeb-exceptional-divisor",
+  interprets: "meqou-geometry-and-mass:rem:reeb-exceptional-divisor",
   label: "rem:julia-set-reeb",
   title: "Julia set of the Reeb flow on the exceptional divisor",
   tags: [
@@ -15,7 +15,7 @@ export default remark({
   ],
   uses: [
     "meqou-geometry-and-mass:rem:discrete-planck-step",
-    "rem:reeb-exceptional-divisor",
+    "meqou-geometry-and-mass:rem:reeb-exceptional-divisor",
     "rem:golden-ratio-degeneration",
   ],
 });

@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/def-hq-bi-filtration",
+  "@id": "papers/meqou-geometry-and-mass/blocks/def-hq-bi-filtration",
   "@type": [
     "folio-assistant-sci:Definition",
     "doco:Section"

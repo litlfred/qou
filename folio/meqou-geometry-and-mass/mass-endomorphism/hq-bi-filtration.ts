@@ -10,7 +10,7 @@ export default definition({
     validation: "not_checked",
   },
   uses: [
-    "meqou-geometry-and-mass:rem:bring-embeddable-knots",
+    "rem:bring-embeddable-knots",
   ],
   cites: ["kontsevich1995", "bloch2000"],
   tags: [

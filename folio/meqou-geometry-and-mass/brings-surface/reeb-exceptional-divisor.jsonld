@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/rem-reeb-exceptional-divisor",
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-reeb-exceptional-divisor",
   "@type": [
     "folio-assistant-core:Remark",
     "doco:Section"

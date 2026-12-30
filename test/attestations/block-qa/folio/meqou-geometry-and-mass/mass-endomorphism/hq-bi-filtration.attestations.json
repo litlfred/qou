@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-standard-model/mass-theory/hq-bi-filtration",
-    "path": "folio/meqou-standard-model/mass-theory/hq-bi-filtration"
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration"
   },
   "criteria": {
     "voice-scholarly-default": [
@@ -106,7 +106,7 @@
         },
         "reviewed_at": "2026-06-28T10:58:42.121Z",
         "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
-        "notes": "The Lean theorem statement in folio/meqou-standard-model/mass-theory/hq-bi-filtration.lean matches the mathematical statement in /Users/litlfred/space_cats/qou/folio/meqou-standard-model/mass-theory/hq-bi-filtration.md.",
+        "notes": "The Lean theorem statement in folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.lean matches the mathematical statement in /Users/litlfred/space_cats/qou/folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.md.",
         "severity": "minor",
         "evidence": "hq-bi-filtration.lean:1 \u2014 Lean file exists"
       },
@@ -141,7 +141,7 @@
         },
         "reviewed_at": "2026-06-28T10:58:42.127Z",
         "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
-        "notes": "The mathematical claims in 'Knot-indexed bi-filtration $\\\\mathcal{H}_q^{(n, K)}$ on the substrate convolution algebra' are unverified due to compile errors in the Lean sibling file: folio/meqou-standard-model/mass-theory/hq-bi-filtration.lean:1:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Hopf/Basic.olean' of module Mathlib.Algebra.Hopf.Basic does not exist.",
+        "notes": "The mathematical claims in 'Knot-indexed bi-filtration $\\\\mathcal{H}_q^{(n, K)}$ on the substrate convolution algebra' are unverified due to compile errors in the Lean sibling file: folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.lean:1:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Hopf/Basic.olean' of module Mathlib.Algebra.Hopf.Basic does not exist.",
         "severity": "minor",
         "evidence": "hq-bi-filtration.lean:1"
       },
@@ -306,7 +306,7 @@
         },
         "reviewed_at": "2026-06-28T10:58:42.157Z",
         "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
-        "notes": "Logical gaps exist due to compilation failure in folio/meqou-standard-model/mass-theory/hq-bi-filtration.lean.",
+        "notes": "Logical gaps exist due to compilation failure in folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.lean.",
         "severity": "minor",
         "evidence": "hq-bi-filtration.lean:1"
       },
@@ -339,9 +339,9 @@
         },
         "reviewed_at": "2026-06-28T10:58:42.164Z",
         "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
-        "notes": "The Lean sibling folio/meqou-standard-model/mass-theory/hq-bi-filtration.lean fails compilation, causing divergence from the narrative.",
+        "notes": "The Lean sibling folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.lean fails compilation, causing divergence from the narrative.",
         "severity": "minor",
-        "evidence": "The Lean sibling folio/meqou-standard-model/mass-theory/hq-bi-filtration.lean fails compilation, causing divergence from the narrative."
+        "evidence": "The Lean sibling folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.lean fails compilation, causing divergence from the narrative."
       },
       {
         "result": "pass",
@@ -504,9 +504,9 @@
         },
         "reviewed_at": "2026-06-28T10:58:42.198Z",
         "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
-        "notes": "The Lean sibling folio/meqou-standard-model/mass-theory/hq-bi-filtration.lean fails compilation, indicating a reproducibility failure.",
+        "notes": "The Lean sibling folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.lean fails compilation, indicating a reproducibility failure.",
         "severity": "minor",
-        "evidence": "hq-bi-filtration.lean:1 \u2014 folio/meqou-standard-model/mass-theory/hq-bi-filtration.lean:1:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Hopf/Basic.olean' of module Mathlib.Algebra.Hopf.Basic does not exist"
+        "evidence": "hq-bi-filtration.lean:1 \u2014 folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.lean:1:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Hopf/Basic.olean' of module Mathlib.Algebra.Hopf.Basic does not exist"
       },
       {
         "result": "pass",
@@ -537,11 +537,11 @@
         },
         "reviewed_at": "2026-06-28T10:58:42.205Z",
         "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
-        "notes": "Referee verdict: open-objection. Lean sibling folio/meqou-standard-model/mass-theory/hq-bi-filtration.lean fails compilation: folio/meqou-standard-model/mass-theory/hq-bi-filtration.lean:1:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Hopf/Basic.olean' of module Mathlib.Algebra.Hopf.Basic does not exist",
+        "notes": "Referee verdict: open-objection. Lean sibling folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.lean fails compilation: folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.lean:1:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Hopf/Basic.olean' of module Mathlib.Algebra.Hopf.Basic does not exist",
         "severity": "critical",
         "verdict": "open-objection",
-        "referee_argument": "The Lean sibling folio/meqou-standard-model/mass-theory/hq-bi-filtration.lean contains compilation errors: folio/meqou-standard-model/mass-theory/hq-bi-filtration.lean:1:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Hopf/Basic.olean' of module Mathlib.Algebra.Hopf.Basic does not exist, invalidating the claimed formalization.",
-        "evidence": "Referee verdict: open-objection. Lean sibling folio/meqou-standard-model/mass-theory/hq-bi-filtration.lean fails compilation: folio/meqou-standard-model/mass-theory/hq-bi-filtration.lean:1:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Hopf/Basic.olean' of module Mathlib.Algebra.Hopf.Basic does not exist"
+        "referee_argument": "The Lean sibling folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.lean contains compilation errors: folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.lean:1:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Hopf/Basic.olean' of module Mathlib.Algebra.Hopf.Basic does not exist, invalidating the claimed formalization.",
+        "evidence": "Referee verdict: open-objection. Lean sibling folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.lean fails compilation: folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.lean:1:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Hopf/Basic.olean' of module Mathlib.Algebra.Hopf.Basic does not exist"
       },
       {
         "result": "pass",

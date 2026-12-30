@@ -451,7 +451,6 @@ export default chapter({
         "phi-b-bar-parity-interpretation",
         "q-beta-c-k-recursion-from-habiro-q-difference-interpretation",
         "hahn-exton-connection-prior-art",
-        "reeb-exceptional-divisor",
         "vertex-operator-remark",
         "hecke-charge-mass-duality",
         "q-reeb-flow-on-color-coords-remark",

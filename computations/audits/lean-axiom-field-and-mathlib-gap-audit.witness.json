@@ -7823,7 +7823,7 @@
    "name": "QOU.AlgebraicSubstrate.HqBiFiltration.BiFiltration",
    "short": "BiFiltration",
    "kind": "structure",
-   "file": "folio/meqou-standard-model/mass-theory/hq-bi-filtration.lean",
+   "file": "folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.lean",
    "line": 24,
    "prop_fields": 2,
    "fields": 4,

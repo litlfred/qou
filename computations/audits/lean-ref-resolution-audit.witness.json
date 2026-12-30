@@ -12369,7 +12369,7 @@
         "resolved_via": "lake_root"
       },
       {
-        "path": "folio/meqou-standard-model/mass-theory/hq-bi-filtration.ts",
+        "path": "folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.ts",
         "ref": "qou:QOU.AlgebraicSubstrate.HqBiFiltration.BiFiltration",
         "kind": "definition",
         "pkg": "qou",
@@ -12380,7 +12380,7 @@
         "lake_root_declares": true,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/meqou-standard-model/mass-theory/hq-bi-filtration.lean",
+          "folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.lean",
           "folio/quantum-observable-universe/lean/QOU/AlgebraicSubstrate/HqBiFiltration/BiFiltration.lean"
         ],
         "grep_hit": true,
@@ -25037,7 +25037,7 @@
         "resolved_via": "lake_parent"
       },
       {
-        "path": "folio/meqou-standard-model/stochastic-mechanics/joint-galois-braid-figure-8-verified.ts",
+        "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/joint-galois-braid-figure-8-verified.ts",
         "ref": "qou:QOU.AlgebraicSubstrate.JointGaloisBraidFigure8.figure_8_joint_action",
         "kind": "conjecture",
         "pkg": "qou",

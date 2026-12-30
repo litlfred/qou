@@ -7,7 +7,7 @@ export default remark({
   interprets: "meqou-standard-model:conj:gb-depth-period-correspondence",
   uses: [
     "conj:b1-hyperbolic-rows-theorem",
-    "meqou-standard-model:thm:joint-galois-braid-cells",
+    "meqou-geometry-and-mass:thm:joint-galois-braid-cells",
     "meqou-standard-model:prop:cl3-zeta5-orbit-sum-identity",
     "meqou-standard-model:rem:jones-faithfulness-crossing-8",
   ],

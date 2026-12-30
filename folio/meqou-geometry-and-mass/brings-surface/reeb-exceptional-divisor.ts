@@ -8,7 +8,7 @@ export default remark({
     "meqou-foundations:def:reeb-time-loop",
     "meqou-foundations:def:categorical-time",
     "meqou-foundations:ex:q-reeb-flow",
-    "meqou-geometry-and-mass:rem:brings-smoothness",
+    "rem:brings-smoothness",
     "meqou-foundations:rem:heisenberg-commutator",
     "meqou-foundations:conj:vertex-is-exceptional-divisor",
   ],

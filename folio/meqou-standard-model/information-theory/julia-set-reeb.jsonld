@@ -15,10 +15,10 @@
   "title": "Julia set of the Reeb flow on the exceptional divisor",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/rem-discrete-planck-step",
-    "papers/meqou-standard-model/blocks/rem-reeb-exceptional-divisor",
+    "papers/meqou-geometry-and-mass/blocks/rem-reeb-exceptional-divisor",
     "papers/meqou-standard-model/blocks/rem-golden-ratio-degeneration"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/rem-reeb-exceptional-divisor",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/rem-reeb-exceptional-divisor",
   "tags": [
     "julia-set",
     "reeb",

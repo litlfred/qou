@@ -2342,7 +2342,7 @@
       "definition": "*The double-indexed family $\\{\\mathcal{H}_q^{(n, K)}\\}_{n \\geq 0,\\;K}$ is the **bi-filtration**: a horizontal axis of iterated-integral depth $n$ (Goncharov side) and a vertical axis of knot/braid class $K$ (Hecke cell side).*",
       "notation": "hq-bi-filtration",
       "scopeNote": "Defined at def:hq-bi-filtration (definition) in \"Mass Analysis\", section \"Knot-Indexed Bi-Filtration and the Adelic Base Ring\"; Lean: qou:QOU.BringsSurface.HqBiFiltration.BiFiltration.",
-      "source": "folio/meqou-standard-model/mass-theory/hq-bi-filtration.md#def:hq-bi-filtration",
+      "source": "folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.md#def:hq-bi-filtration",
       "status": "authored"
     },
     {

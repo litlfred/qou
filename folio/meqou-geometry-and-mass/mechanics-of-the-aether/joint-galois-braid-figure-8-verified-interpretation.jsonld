@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/rem-joint-galois-braid-figure-8-verified-interpretation",
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-joint-galois-braid-figure-8-verified-interpretation",
   "@type": [
     "folio-assistant-core:Remark",
     "doco:Section"
@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "Bar as a semilinear intertwiner on the figure-8 cell",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-joint-galois-braid-figure-8-verified",
-    "papers/meqou-standard-model/blocks/thm-joint-galois-braid-cells",
+    "papers/meqou-geometry-and-mass/blocks/prop-joint-galois-braid-figure-8-verified",
+    "papers/meqou-geometry-and-mass/blocks/thm-joint-galois-braid-cells",
     "papers/meqou-annexes/blocks/rem-b1-figure-8-row-depth-reading"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-joint-galois-braid-figure-8-verified",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-joint-galois-braid-figure-8-verified",
   "text": "joint-galois-braid-figure-8-verified-interpretation.md",
   "provenance": "authored"
 }

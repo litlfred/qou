@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/prf-joint-galois-braid-cells",
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-joint-galois-braid-cells",
   "@type": [
     "folio-assistant-sci:Proof",
     "doco:Section"
@@ -14,7 +14,7 @@
   "kind": "proof",
   "title": "Proof: the bar involution and the braid action on the cells of the Hecke algebra",
   "uses": [
-    "papers/meqou-standard-model/blocks/thm-joint-galois-braid-cells",
+    "papers/meqou-geometry-and-mass/blocks/thm-joint-galois-braid-cells",
     "papers/meqou-foundations/blocks/prop-hecke-semisimple-criterion"
   ],
   "text": "joint-galois-braid-cells-proof.md",

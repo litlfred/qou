@@ -3,10 +3,10 @@
 filtered by iterated-integral depth
 $G^{(0)} \subseteq G^{(1)} \subseteq \cdots$.
 For each Bring-embeddable knot/link $K$ ([Bring-embeddable
-knots](#meqou-geometry-and-mass:rem:bring-embeddable-knots)) with dominant cell
+knots](#rem:bring-embeddable-knots)) with dominant cell
 $\lambda_K \vdash n_K$ and central primitive idempotent
 $e_{\lambda_K} \in Z(H_{n_K}(q))$
-([explicit central idempotent](#meqou-geometry-and-mass:prop:explicit-central-idempotent)),
+([explicit central idempotent](#prop:explicit-central-idempotent)),
 the **knot-$K$-localised depth-$n$ stratum** is*
 
 $$
@@ -21,4 +21,4 @@ is the **:defterm[bi-filtration]{#hq-bi-filtration}**: a horizontal axis of iter
 depth $n$ (Goncharov side) and a vertical axis of knot/braid class
 $K$ (Hecke cell side).*
 
-Its axes, their refinements, its compatibility with the Hopf and braid structures and the low-$(n, K)$ grid are in [the follow-on remark](#rem:hq-bi-filtration-axes-grid).
+Its axes, their refinements, its compatibility with the Hopf and braid structures and the low-$(n, K)$ grid are in [the follow-on remark](#meqou-standard-model:rem:hq-bi-filtration-axes-grid).
