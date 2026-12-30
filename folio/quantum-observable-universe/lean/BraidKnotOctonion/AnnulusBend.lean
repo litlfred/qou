@@ -17,7 +17,7 @@ For a pairing of `F` and `E`, an endomorphism of `F` in the annulus bends to one
 sides of the strand change places (`bend_sideL`, `bend_sideR`), and the turn of `F` bends to the inverse
 of the turn of `E` (`turn_bend`).
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
 -/
 
 namespace QOU.OrientedSkein.AnnulusRow

@@ -15,7 +15,7 @@ of Hadji and Morton: the diagonal subscripts of the determinant are the parts of
 the `k'` starred rows, then the parts of `lam`. The scalar `value` of `mixed_eigen` for it is a sum over the
 contents of the cells (`value_index`).
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §3.1
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §3.1
 -/
 
 namespace MathlibExt.MeridianDeterminant
