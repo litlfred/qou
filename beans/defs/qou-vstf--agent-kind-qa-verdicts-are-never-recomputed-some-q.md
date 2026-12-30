@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-09-04T22:05:10Z
-updated_at: 2026-12-30T12:21:00Z
+updated_at: 2026-12-30T13:33:39Z
 parent: qou-5vkl
 ---
 
@@ -268,3 +268,15 @@ Key findings:
   - Archived **`137`** verified orphaned/superseded `.attestations.json` stores (`131` across `meqou-*` + `speculative-open-problems`, `6` under `quantum-observable-universe/{appendix-qvalues,q-geometric-langlands}`) byte-identically to `cat/cat-harness/fsh-guts @ d155f88d242` (`fsh-guts/deprecated/orphaned-attestations/`) via `scripts/retire-to-fsh-guts.sh` (`fsh-guts-deletion-guard.py --base origin/main`: `OK`).
   - Relocated **`1`** 4-key byte-matching moved store (`sdp-weak-duality-proof.attestations.json`: `appendix-mass-binding-algorithms -> appendix-finite-duality`) and updated `subject.id`/`subject.path`.
   - Combined with `#21709` (`3` stores), **`141 / 141` (`100%`)** of MEQOU + `speculative-open-problems` + legacy `quantum-observable-universe` blockless `.attestations.json` stores are retired or relocated (leaving only 1 companion-paper store `unital-groebner-bases/unital-groebner-bases-chapter/buchberger-converse.attestations.json`).
+
+
+### Batch 4A Cold Re-Review Landed in Ready PR `#21775` (`2026-12-30T13:33:39Z`, Sibling S7)
+
+- Opened **Ready PR `#21775`** (`Closes #21760`, branch `claude/vstf-batch4a-proof-qa-rereview-2026-12-30`, HEAD `7e1b02e811d39a0d908cc3278e8a1365f50e0cb6`, `merge-guard` **`9/9 PASS`**, `KG-UPDATE: PASS`, `strangler-ratchet-diff --fast` clean across all 16 ratchets).
+- Cold-reviewed **`18` strictly file-disjoint post-`#21664` blocks (`19` `proof-*` verdicts total, `0` content edits)** via `qa-agent-entry.ts`:
+  - **Emptied all `3` missing-`field_hash` `proof-no-false-premise` `fail` verdicts across the corpus (`3 -> 0`):**
+    1. `meqou-standard-model/mass-habiro-plancherel/jet-filtration-binding-extensive`: `pass` (`QOU.Mass.jetBinding_extensive` sorry-free under inhabited sign hypotheses).
+    2. `meqou-standard-model/mass-habiro-plancherel/magic-A-binding-formula`: `proof-no-false-premise` -> `pass` (`conj:magic-numbers-bring` dropped `2026-12-27`); `proof-narrative-lean-equiv` -> honest fresh-hash `fail` (`MagicABindingFormula.rho_F : Nat -> Nat -> R` unconstrained per `(Z, N)`, filed child bean **`qou-mabf`** under `qou-5vkl`).
+    3. `meqou-standard-model/mass-theory/three-calibration-inputs`: honest fresh-hash `fail` (`Z[q_0^{+-1/2}]` in `.md:9-23` / `ThreeCalibrationFactorisation.factorises` contradicted by `E_0 = m_e/(q_0(q_0-1))` in `.md:25-28` and period observables; tracked by open bean **`qou-ro86`** under `qou-5vkl`).
+  - **Drained `15` platform-stale `proof-substantive` (`9`) and `proof-statement-integrity` (`6`) `fail` blocks to cold-verified `pass`** (`braid-chirality-blind-to-hypercharge-sign`, `alexander-theorem`, `markov-theorem`, `pontryagin-dual-coxeter-character`, `trace-locality-meets-gs-nonlocality`, `trm-hopf-sigma1-sq-closed-form`, `q-heat-equation-unique`, `r-matrix-braiding-structure`, `mi-sw-abelianisation`, `feynman-markov-identification`, `topological-mass-cat-eigenspace`, `atom-word-unique`, `sorting-color-energy`, `box-braid-irreducibility`, `nucleon-ordering-factorization`).
+- **Sidecar migration note for Batch 4B:** `4` additional already-verified blocks (`knot-eigenbasis-complete`, `spectral-sequence-collapse`, `hyperelliptic-z5-classification`, `rj-canonical-inner-product`) carry un-migrated co-located `<block>.qa.json` sidecar judgements (`agent:lane2-2026-12-22`) that require `bun run cat qa:attestations:migrate` before `qa-agent-entry.ts` writes to their stores.
