@@ -2,7 +2,7 @@
 # qou-au2d
 $schema: bean/1.0.0
 title: 'Post-#21664 mechanical hygiene: refresh drifted non-OA bibliography tables and clear 2 stale July-7 jones-markov-trace da-* compile-artifact fails + 3 orphaned deleted-block attestations'
-status: open
+status: todo
 type: bug
 priority: normal
 tags:

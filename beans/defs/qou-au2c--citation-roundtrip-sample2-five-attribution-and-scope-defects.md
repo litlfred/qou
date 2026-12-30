@@ -2,7 +2,7 @@
 # qou-au2c
 $schema: bean/1.0.0
 title: 'Citation round-trip QA (qou-au9r Sample 2): 5 attribution/scope defects (Orlov adjoint hypothesis, Thomas-Fermi variational/TFSD attribution, Walton-Wang n>=2, SDP muon-q0 prose, Mayer belt placement)'
-status: open
+status: todo
 type: bug
 priority: normal
 tags:
