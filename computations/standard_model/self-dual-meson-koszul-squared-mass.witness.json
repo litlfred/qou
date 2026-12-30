@@ -1,0 +1,226 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T14:07:28.392008+00:00",
+  "commitSha": "8c9d63b9d97d9011387d4dc709b20c5d41ae0469",
+  "assertions": [
+    {
+      "name": "sympy_exact_stage_t2_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy ring verification of all 3 algebraic pillars of SelfDualMesonKoszulSquaredMassBridge.lean"
+    },
+    {
+      "name": "self_dual_koszul_fpi_identity_residual",
+      "computed": "4.3110451245295894501e-116",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "[3]_q * K_{W,W*} * dM2_qdim = q * [2]_q * f_pi^2 exact ring identity"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "8.6074215163874533208e-116",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Max relative discrepancy across all 19 pure derived quantities (120-dps Arb vs 115-dps mpmath)"
+    },
+    {
+      "name": "flint_arb_certified_ball_radii",
+      "computed": "2.8686837891137762194e-120",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Max certified relative FLINT Arb ball radius across all 19 pure derived quantities"
+    },
+    {
+      "name": "pure_mathematical_ordering_certificates",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "0 < hbar_q^2 < K_{W,W*}, 2 < [2]_q, 3 < [3]_q, 3[2]_q < 2[3]_q, M_hyb^2 < M_qdim^2 < M_class^2"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 198,
+  "computation": "self-dual-meson-koszul-squared-mass",
+  "scriptFile": "self_dual_meson_koszul_squared_mass_probe.py",
+  "scriptHash": "30c5dfcb5b80",
+  "scriptCommitSha": "8c9d63b9d97d9011387d4dc709b20c5d41ae0469",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/self_dual_meson_koszul_squared_mass_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/self_dual_meson_koszul_squared_mass_probe.py"
+  },
+  "description": "Zero-fit dual 120-dps python-flint + 115-dps mpmath + exact SymPy witness (85-dps output) certifying QOU.MassTheory.SelfDualMesonKoszulSquaredMassBridge: self-dual W ⊗ W* Koszul shift-Laplacian K_{W,W*} = -(1-p)(1-q) = q*hbar_q^2 = [2]_q - 2, three-sector cusp-excess taxonomy, quantum-dimension dipole-to-baryon identity 2[3]_q - 3[2]_q = (2[2]_q + 1)*K_{W,W*}, self-dual Koszul f_pi/KSRF squared-mass law, and light/strange/heavy-light meson audit (0 measurement-based gates, selected='none', fake_retirements=0).",
+  "data": {
+    "policy_and_governance": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "fake_retirements": 0,
+      "measurement_based_pass_fail_gates": 0,
+      "flint_dps": 120,
+      "work_dps_mpmath": 115,
+      "output_dps": 85
+    },
+    "sympy_certifications": {
+      "pillar1_self_dual_laplacian_defects": 0,
+      "pillar2_qdim_dipole_baryon_defects": 0,
+      "pillar3_ksrf_and_gmo_defects": 0
+    },
+    "pillar1_and_2_self_dual_koszul_and_qdim_ratio_85dps": {
+      "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "hbar_q_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "qdim2_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "qdim3_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "K_self_dual_85dps": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "qdim2_over_qdim3_85dps": "0.6606737736611729470365178940017612557319431773038689998795067003560572367359296713035",
+      "f_pi_QOU_MeV_85dps": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",
+      "dM2_hybrid_GeV2_85dps": "0.5784753543757869329979192079700217403963806210468240446140705113962690961356628417686",
+      "dM2_qdim_GeV2_85dps": "0.5816271387907810763928059747576968858823060960274855121499114468011492381737501341787",
+      "dM2_classical_GeV2_85dps": "0.5869030091988778331277596443509851880258748824"
+    },
+    "pillar3_ksrf_and_arms_85dps": {
+      "g_ksrf_arm4_85dps": "5.897101315379351636445935614185364040641911298057240645845845489805508004485864029067",
+      "g_ksrf_arm3_85dps": "5.800761585001043323375454171051811232441119570727836911032768426127051229037929757152",
+      "m_rho_arms_MeV_85dps": {
+        "arm1_classical_chiral_2over3_mp2": "766.0959529973238496717084749894283628912379037413711477312287684131379162126370381772",
+        "arm2_classical_chiral_plus_mpi2": "778.7059155827891443383452773646675990433454867894595875517019106213569057574074085363",
+        "arm3_qdim_bare_q2_over_q3_mp2": "762.6448313538754170534581148711266696406289699379823791165927735315684102882488852706",
+        "arm4_qdim_plus_mpi2": "775.3109263744018565866497440164841966736033191246081180960827135573546539372839000647",
+        "arm5_hybrid_2_over_q3_plus_mpi2": "773.2756611587739821366949958654383399451368069989298260079973747599251984430149245737"
+      }
+    },
+    "dual_engine_certification": {
+      "num_certified_quantities": 19,
+      "max_rel_diff_flint_vs_mpmath": "8.60742151639e-116",
+      "max_flint_arb_rel_radius": "2.86868378911e-120"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Owner Ruling #23: PDG 2024 published meson masses and decay constants enter strictly as post-derivation comparison targets; zero measured non-calibration literals enter any algebraic proof, model selection, or pass/fail assertion.",
+      "sources": {
+        "PDG_2024_mesons": {
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024)",
+          "m_pi_pm_MeV": "139.57039",
+          "m_pi_0_MeV": "134.9768",
+          "m_K_pm_MeV": "493.677",
+          "m_K_0_MeV": "497.611",
+          "m_rho_MeV": "775.26",
+          "m_rho_unc_MeV": "0.23",
+          "m_omega_MeV": "782.66",
+          "m_omega_unc_MeV": "0.13",
+          "m_Kstar_pm_MeV": "891.67",
+          "m_Kstar_pm_unc_MeV": "0.26",
+          "m_Kstar_0_MeV": "895.55",
+          "m_phi_MeV": "1019.461",
+          "m_phi_unc_MeV": "0.016",
+          "m_a1_MeV": "1230.0",
+          "m_D_pm_MeV": "1869.66",
+          "m_Dstar_pm_MeV": "2010.26",
+          "m_Ds_MeV": "1968.35",
+          "m_Dsstar_MeV": "2112.2",
+          "m_B_pm_MeV": "5279.34",
+          "m_Bstar_MeV": "5324.71",
+          "f_pi_MeV": "92.07",
+          "f_pi_unc_MeV": "0.85",
+          "g_rho_pipi": "5.95",
+          "g_rho_pipi_unc": "0.04"
+        }
+      },
+      "diagnostic_hyperfine_splittings_GeV2": {
+        "QOU_qdim_dM2_GeV2": "0.58162714",
+        "QOU_classical_dM2_GeV2": "0.58690301",
+        "PDG_rho_minus_pi_GeV2": "0.58154817",
+        "QOU_qdim_vs_rho_minus_pi_pct": "0.0135784",
+        "PDG_omega_minus_pi0_GeV2": "0.59433794",
+        "PDG_Kstar_minus_K_GeV2": "0.55135841",
+        "PDG_Dstar_minus_D_GeV2": "0.54551675",
+        "PDG_Dsstar_minus_Ds_GeV2": "0.58698712",
+        "PDG_Bstar_minus_B_GeV2": "0.48110575"
+      },
+      "diagnostic_meson_nonet_arms_vs_PDG2024": {
+        "arm1_classical_chiral_2over3_mp2": {
+          "m_rho_MeV": "766.095953",
+          "m_rho_rel_err_pct": "-1.18206",
+          "m_rho_pull_PDG_sigma": "-39.8437",
+          "m_Kstar_GMO_MeV": "900.6331638",
+          "m_Kstar_rel_err_pm_pct": "1.00521",
+          "m_Kstar_rel_err_0_pct": "0.567602",
+          "m_phi_GMO_MeV": "1017.534856",
+          "m_phi_rel_err_pct": "-0.188938"
+        },
+        "arm2_classical_chiral_plus_mpi2": {
+          "m_rho_MeV": "778.7059156",
+          "m_rho_rel_err_pct": "0.444485",
+          "m_rho_pull_PDG_sigma": "14.9822",
+          "m_Kstar_GMO_MeV": "911.3835579",
+          "m_Kstar_rel_err_pm_pct": "2.21086",
+          "m_Kstar_rel_err_0_pct": "1.76803",
+          "m_phi_GMO_MeV": "1027.062353",
+          "m_phi_rel_err_pct": "0.745625"
+        },
+        "arm3_qdim_bare_q2_over_q3_mp2": {
+          "m_rho_MeV": "762.6448314",
+          "m_rho_rel_err_pct": "-1.62722",
+          "m_rho_pull_PDG_sigma": "-54.8486",
+          "m_Kstar_GMO_MeV": "897.699407",
+          "m_Kstar_rel_err_pm_pct": "0.676193",
+          "m_Kstar_rel_err_0_pct": "0.24001",
+          "m_phi_GMO_MeV": "1014.939068",
+          "m_phi_rel_err_pct": "-0.443561"
+        },
+        "arm4_qdim_plus_mpi2": {
+          "m_rho_MeV": "775.3109264",
+          "m_rho_rel_err_pct": "0.00656894",
+          "m_rho_pull_PDG_sigma": "0.221419",
+          "m_Kstar_GMO_MeV": "908.4845178",
+          "m_Kstar_rel_err_pm_pct": "1.88573",
+          "m_Kstar_rel_err_0_pct": "1.44431",
+          "m_phi_GMO_MeV": "1024.490706",
+          "m_phi_rel_err_pct": "0.493369"
+        },
+        "arm5_hybrid_2_over_q3_plus_mpi2": {
+          "m_rho_MeV": "773.2756612",
+          "m_rho_rel_err_pct": "-0.255958",
+          "m_rho_pull_PDG_sigma": "-8.62756",
+          "m_Kstar_GMO_MeV": "906.7482201",
+          "m_Kstar_rel_err_pm_pct": "1.69101",
+          "m_Kstar_rel_err_0_pct": "1.25043",
+          "m_phi_GMO_MeV": "1022.951329",
+          "m_phi_rel_err_pct": "0.34237"
+        }
+      },
+      "diagnostic_fpi_and_ksrf_vs_PDG2024": {
+        "f_pi_QOU_MeV": "92.965609",
+        "f_pi_rel_err_pct": "0.972748",
+        "f_pi_pull_sigma": "1.05366",
+        "g_ksrf_arm4": "5.8971013",
+        "g_ksrf_arm4_rel_err_pct": "-0.889054",
+        "g_ksrf_arm4_pull_sigma": "-1.32247"
+      }
+    }
+  }
+}
