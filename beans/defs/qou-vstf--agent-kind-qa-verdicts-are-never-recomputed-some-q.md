@@ -311,3 +311,7 @@ Key findings:
 ### Wave 9 / Batch 7 Progress (2026-12-30T18:51:45Z, Sibling S7)
 - Opened Ready PR `#21915` (`Closes #21903`, branch `claude/vstf-batch7-trap-rereview-2026-12-30`, HEAD `d79749d44e72aad1daecb8397a0d99edc20f94ca`, `merge-guard` `9/9 PASS`).
 - Cold-adjudicated `46` stale `trap-*` verdicts across `30` strictly file-disjoint `.attestations.json` stores in `meqou-annexes` and `meqou-empirics` (`0` `.md`/`.ts`/`.lean`/`.qa.json` edits or deletions): `20 pass` and `26` honest fresh-hash `fail` verdicts (`480 -> 450` remaining disjoint stale `trap-*` stores).
+
+### Wave 10 / Batch 8 Progress (2026-12-30T19:06:00Z, Sibling S7)
+- Opened Ready PR `#21935` (`Closes #21917`, branch `claude/vstf-batch8-trap-rereview-2026-12-30`, HEAD `970c8cc6d7e2d944a6b1913049aea183e1dcbc19`, `merge-guard` `9/9 PASS`).
+- Cold-adjudicated `38` stale `trap-*` verdicts across `30` strictly file-disjoint `.attestations.json` stores in `meqou-empirics/predicted-spectra` (`0` `.md`/`.ts`/`.lean`/`.qa.json` edits or deletions): `24 pass` and `14` honest fresh-hash `fail` verdicts (`450 -> 420` remaining disjoint stale `trap-*` stores).
