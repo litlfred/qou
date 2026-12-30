@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T03:29:35Z",
- "generatedBy": "preview-index.yml run 52670827575",
+ "generatedAt": "2026-12-30T03:44:43Z",
+ "generatedBy": "preview-index.yml run 52673250310",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,23 @@
   }
  },
  "prs": [
+  {
+   "number": 21707,
+   "title": "fix(lean): resolve MathlibExt SL2ClebschGordan vs Sl2ClebschGordan case collision (SL2GroupClebschGordan & Sl2LieClebschGordan)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "03aa0141428682f7beaddab509d56cb34294170d",
+   "branch": "claude/2b8w-fix-sl2-clebsch-gordan-case-collision-2026-12-30",
+   "updatedAt": "2026-12-30T03:32:09Z",
+   "createdAt": "2026-12-30T03:31:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_61627919c59b4302a5e0f204c5ba1f13"
+   }
+  },
   {
    "number": 21705,
    "title": "Target 5 step 11: cell over-counting at heavy A (scope a, nothing wired)",
