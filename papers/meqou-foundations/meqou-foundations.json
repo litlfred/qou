@@ -1,10 +1,10 @@
 {
   "$schema": "folio-paper-pdf/v1",
   "paper": "meqou-foundations",
-  "commit": "1416b836a58edb38e00fac849ad1028ba4913e71",
-  "commitDate": "2026-12-29T23:00:46-05:00",
+  "commit": "2cbe887b92037f0ba3100fd3c6ffbd45832e37c1",
+  "commitDate": "2026-12-30T07:27:06-05:00",
   "pages": 642,
-  "bytes": 6042384,
+  "bytes": 6042091,
   "latexErrors": 0,
   "undefinedCitations": 0,
   "undefinedReferences": 0,
