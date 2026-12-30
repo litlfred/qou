@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-foundations/quantum-networks-and-entanglement/reeb-hodge-continuum-maxwell-limit",
-    "path": "folio/meqou-foundations/quantum-networks-and-entanglement/reeb-hodge-continuum-maxwell-limit"
+    "id": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/reeb-hodge-continuum-maxwell-limit",
+    "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/reeb-hodge-continuum-maxwell-limit"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
