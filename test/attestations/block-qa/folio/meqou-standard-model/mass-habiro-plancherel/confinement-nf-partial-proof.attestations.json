@@ -375,6 +375,23 @@
         "notes": "Lean proof contains compilation errors.",
         "evidence": "folio/meqou-standard-model/mass-theory/confinement-nf-partial-proof.lean:1",
         "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "e5064e49dc89",
+          "ts": "1b63b8428119",
+          "lean": "6e15f4cbcf56",
+          "lean_statement": "3f7021a25c10"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch5",
+          "version": "v1"
+        },
+        "reviewed_tree": "930cb7606492b0efc009124708b326abfb3402fc",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 5): statement is explicitly formulated for a finite linear program over R (or linearly ordered field), and confinement-nf-partial-proof-proof.md proves T_3 and T_1 via ordered-field Farkas and Goldman-Tucker convex averaging and T_2 from |Delta_resid| <= duality_gap = 0, matching its ordered-field LP domain."
       }
     ],
     "proof-rater-strategy-clarity": [

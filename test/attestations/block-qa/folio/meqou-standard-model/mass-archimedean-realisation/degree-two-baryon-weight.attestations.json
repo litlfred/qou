@@ -146,6 +146,23 @@
         "notes": "Lean proof contains compilation errors.",
         "evidence": "folio/meqou-standard-model/mass-theory/degree-two-baryon-weight.lean:1 — folio/meqou-standard-model/mass-theory/degree-two-baryon-weight.lean:21:44: error: unsolved goals",
         "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "bd41207f748d",
+          "ts": "ff3966da317e",
+          "lean": "2154f162a512",
+          "lean_statement": "a19849be96f8"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch5",
+          "version": "v1"
+        },
+        "reviewed_tree": "930cb7606492b0efc009124708b326abfb3402fc",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 5): .ts manifest is kind definition (def:degree-two-baryon-weight); wall-side-proof has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-narrative-lean-equiv": [
