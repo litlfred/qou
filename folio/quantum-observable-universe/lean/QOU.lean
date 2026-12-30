@@ -17775,6 +17775,7 @@ import QOU.EightfoldWay.DiquarkAntiquarkQDimForcesThree
 import CompactQuantumMetrics.HaarInvarianceStatement
 import QCalculus.QIntegerAlexanderTorus
 import QOU.Core.DiracPowerExpansion
+import QOU.Core.GenericStrandPullbackFoundations
 import MathlibExt.Electrical.ElectricalBraidStatements
 import CompactQuantumMetrics.BringCanonicalRing.Statement
 import CompactQuantumMetrics.ComponentVacuumPresheaf
