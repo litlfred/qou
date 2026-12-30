@@ -14,7 +14,7 @@ The closed powers of the turn and the closed rows `h_n` satisfy Newton's identit
 coefficient of `h_n` is a unit times the quantum integer of `n`, and the coefficient of the closed `n`-th power of the
 turn is a unit.
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
 -/
 
 namespace QOU.OrientedSkein.AnnulusRow
