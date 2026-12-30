@@ -7,7 +7,7 @@ type: task
 priority: high
 parent: qou-swrm
 created_at: 2026-12-29T23:01:54Z
-updated_at: 2026-12-30T22:01:01Z
+updated_at: 2026-12-30T22:15:42Z
 ---
 
 ## Role & Peer Coordination
@@ -109,3 +109,4 @@ updated_at: 2026-12-30T22:01:01Z
 - `2026-12-30T20:47:00Z`: active `merge-steward`; Train 13 continuing (`0` LLM tokens); `S2` finished 100.00% cold citation audit (`#22027`); 5 subagents paused on 429 until `22:10:20Z` (auto-resume timer set).
 - `2026-12-30T21:00:24Z`: active `merge-steward`; Option P2 Phase 3 (`meqou-complete`) passed `paper-preflight` (51 files, 0 errors); Train 13 landing; subagents auto-resume at `22:11Z`.
 - `2026-12-30T22:01:01Z`: active `merge-steward`; Train 13 DONE (27/33 landed, 138/138 total on `f26333ebed41`); Option P2 Phase 3 `#22030` opened & leading Train 14; subagents auto-resume at `22:11Z`.
+- `2026-12-30T22:15:42Z`: active `merge-steward`; Train 14 rolling (`#21930` HOW-TO-BUILD + `#21939` Slice K3 landed, `140+` total); `Site publish 52850753212` running; 4 active siblings resumed post-429; `#22030` Option P2 awaiting owner workflow-scope tap.
