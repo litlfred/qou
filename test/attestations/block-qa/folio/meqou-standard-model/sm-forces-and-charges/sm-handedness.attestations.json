@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "13295b338de46e4508fbed338ef9acaf793c0f63",
         "evidence": "Fresh reviewer compared statement, narrative proof and Lean conjunct by conjunct and recomputed every sum and case; they agree."
+      },
+      {
+        "field_hash": {
+          "md": "ddb7eb91462c",
+          "ts": "284b10352156",
+          "lean": "3ab5acc59f27",
+          "lean_statement": "c01893be20f9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-s2-wave5-20261230",
+          "version": "v1"
+        },
+        "reviewed_tree": "1cc77fec8a54bffbb1124931c120c74f211430d1",
+        "evidence": "Cold 3-round-trip independent verification (RT-1/RT-2/RT-3): both items of sm-handedness.md match the 3 conjuncts of QOU.StandardModel.StrandGrid.handedness (StandardModelCharges.lean:116-128): (1) every Matter position has a ColourFree Doublet partner and in every such mass pair ((p.2 = 1 ∧ p'.2 != 1) ∨ (p.2 != 1 ∧ p'.2 = 1)), and (2) for k != 0, kind (-2k) (3k) p' = dualKind (-2k) (3k) p on Matter positions iff p = (0,0) ∧ p' = (0,0); -proof.md matches the 6-position check (0 sorry)."
       }
     ]
   }

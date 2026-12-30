@@ -87,6 +87,22 @@
         },
         "reviewed_tree": "e670439216423f2a1de14bc5241ccb94a544db01",
         "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "cd863e5d515b",
+          "ts": "1cae01e875f4",
+          "lean": "b65ffea11436",
+          "lean_statement": "46239c43d584"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-s2-wave5-20261230",
+          "version": "v1"
+        },
+        "reviewed_tree": "1cc77fec8a54bffbb1124931c120c74f211430d1",
+        "evidence": "Cold 3-round-trip independent verification (RT-1/RT-2/RT-3): all preamble basis/direct-sum claims, the ideal-pair classification, and the field/Cartan consequences of strand-pair-submodules.md match MathlibExt.QuantumTensorSquare.strand_pair_submodules_every_item (EveryItem.lean:158-197) over CommRing R with units q and q^2 + 1 on n = m + 2 >= 2 colours; -proof.md matches raise_e/lower_e, path isolation of symCoeff/altCoeff, piece_eq, and piece_le_iff (0 sorry)."
       }
     ]
   }
