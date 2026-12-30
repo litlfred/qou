@@ -17934,3 +17934,4 @@ import QOU.Transcendental.QCalculus.FiveTwoResurgence.ThirdLead
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.ThirdSecond
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.VolumeExpo
 import QOU.Transcendental.QCalculus.FiveTwoResurgence
+import QOU.MassTheory.ChiralWeinbergAndChromomagneticBridge
