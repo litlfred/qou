@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-30T15:18:24Z",
- "generatedBy": "preview-index.yml run 52778608458",
+ "generatedAt": "2026-12-30T15:21:46Z",
+ "generatedBy": "preview-index.yml run 52779276236",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,40 +110,26 @@
  },
  "prs": [
   {
-   "number": 21817,
-   "title": "foundations(N71,F39): pure [CommRing R] U_q(sl_2) skew-Howe completion & exact crossing-direction lock (alpha = q iff)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "545391068992766ce72ebbeb6882844b7ab017df",
-   "branch": "antigravity/n71-flavour-doublet-and-crossing-lock-2026-12-30",
-   "updatedAt": "2026-12-30T15:15:03Z",
-   "createdAt": "2026-12-30T14:33:25Z",
+   "number": 21830,
+   "title": "mass: Mp2(Z)/S-duality uniqueness of E_eta (qou-d0g5/F45) & closed Higgs/top/RGE/STU EW stack",
+   "stage": "ready",
+   "labels": [],
+   "head": "c0e2137a2fdcd63c0fade0e857299c46bee67983",
+   "branch": "antigravity/metaplectic-eta-and-higgs-ew-closure-2026-12-30",
+   "updatedAt": "2026-12-30T15:20:13Z",
+   "createdAt": "2026-12-30T15:20:13Z",
    "author": "litlfred",
    "thread": {}
   },
   {
-   "number": 21828,
-   "title": "alpha(qou-afb4): symmetric Tropp Matrix-Gaussian & Chebyshev layer-cake unconditional window (0.0723 / 78.8% of t_phys, 1.545e6x gain)",
+   "number": 21829,
+   "title": "feat(standard-model): native q-color Fierz bag parameters, heavy-meson leptonic LFU, & |V_cb| diagnostic (Lean T2 + 100/85-dps witness)",
    "stage": "ready",
    "labels": [],
-   "head": "87dcc99227e0ed147cd426201f1921de63b602a2",
-   "branch": "antigravity/alpha-tropp-matrix-gaussian-unconditional-tphys-2026-12-30",
-   "updatedAt": "2026-12-30T15:14:51Z",
-   "createdAt": "2026-12-30T15:14:51Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21827,
-   "title": "lean,comp(sm): Level-5 Gamma_0(5) A_4*/A_4 modular theta bridge, Epstein-zeta golden-ratio determinant ratio, Jacobi-theta Koide Q=2/3 cone & proton -12/muon audit",
-   "stage": "ready",
-   "labels": [],
-   "head": "e522fed286b995e3b7d2c919f03177ec0c8acf17",
-   "branch": "antigravity/w12-a4star-modular-theta-mass-bridge-2026-12-30",
-   "updatedAt": "2026-12-30T15:14:21Z",
-   "createdAt": "2026-12-30T15:14:21Z",
+   "head": "4ba0c65eb504726887770ea2deb202a877927b15",
+   "branch": "antigravity/w7-qcolor-fierz-bag-leptonic-vcb",
+   "updatedAt": "2026-12-30T15:18:54Z",
+   "createdAt": "2026-12-30T15:18:54Z",
    "author": "litlfred",
    "thread": {}
   },
