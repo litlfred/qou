@@ -2,14 +2,14 @@
 # qou-au9c
 $schema: bean/1.0.0
 title: 'Citation round-trip Sample 9 ([900:1020]): fix CR 3-manifold two-Levi-eigenvalue contradiction in cr-structure-lorentzian-lift, TFSD companion cite, and 4 ref metadata defects'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
     - citations
     - stabilization
 created_at: 2026-12-30T11:32:00Z
-updated_at: 2026-12-30T11:32:00Z
+updated_at: 2026-12-30T11:55:00Z
 parent: qou-5vkl
 ---
 
@@ -39,3 +39,7 @@ Cold round-trip citation verification Sample 9 (`[900:1020]` of `4,706` external
 - `cr-structure-lorentzian-lift.md:12-32` and `FeffermanLorentzianHorizonEntropy.lean:23-24` distinguish general rank-$2$ screen eigenvalues $(\ell_1, \ell_2)$ from the $J$-invariant CR $3$-manifold case $\ell_1 = \ell_2 = \ell > 0$ (consistent with `core-levi-form.md:46` and Fefferman 1976 / Lee 1986);
 - `lipkin-nogami-shared-core-qbeta-qalpha-conjecture.md:4` cites Scott (1952), Schwinger (1980/1981), and Roberts (1968) alongside `thomas1927-tf` (tracked with `qou-au2c` Item 2);
 - `susskind-thorlacius1993.json`, `feray-meliot2012.json`, `andersen-hansen2006.json`, `pachner1991.json`, `birman-lubotzky-mccarthy1983.json`, and `bohr1913.json` metadata cleanups are applied after Crossref verification.
+
+## Progress (`2026-12-30T11:55Z` — Item 3 CSL-JSON Metadata Cleanups Packaged in Ready PR `#21730`)
+- All 6 bibliography JSON metadata cleanups in §3 (`susskind-thorlacius1993.json`, `feray-meliot2012.json`, `andersen-hansen2006.json`, `pachner1991.json`, `birman-lubotzky-mccarthy1983.json`, `bohr1913.json`) are verified against publisher records and packaged in Ready PR **[`#21730`](https://github.com/litlfred/qou/pull/21730)** (`Closes #21729`, `claude/bibliography-csl-hygiene-batch2-2026-12-30` @ `b219828f7c4741d4baa469f82642607de61838e7`, **`9/9 PASS`** on `merge-guard.ts`).
+- Items 1 (`cr-structure-lorentzian-lift.md` / `FeffermanLorentzianHorizonEntropy.lean`) and 2 (`lipkin-nogami-shared-core-qbeta-qalpha-conjecture.md`) remain open pending math/content card.
