@@ -386,6 +386,56 @@
         "reviewed_at": "2026-12-23T12:05:00.000Z",
         "reviewed_sha": "e351a59f0701c96f51976ad3d304bfba445b74c8",
         "evidence": "Existence, uniqueness and the quotient statement against JonesMarkovCommRing.lean; TL_n is free of Catalan rank with no condition, by spanning, planar matchings and a surjective endomorphism, as in the Lean. Independent reading 2026-12-23 by the thread 'Fix the unit behind the linear spectral measure' passed; its fixes are applied."
+      },
+      {
+        "field_hash": {
+          "md": "ade3683f937f",
+          "ts": "b3ae861d890a",
+          "lean": "8f66347a4b6a",
+          "lean_statement": "4e72b4453cdc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:38:18.835Z",
+        "reviewed_sha": "9fa891c038dfe5294759e5b6da93cafe2d1f6639",
+        "evidence": "Narrative and Lean (jones_markov_trace_closure) agree clause by clause: uniqueness, block weights, radical, Temperley-Lieb quotient, and the Jones polynomial of a closed braid through a linear functional on the Hecke algebra, its two stabilisations and uniqueness; existence by the state sum."
+      },
+      {
+        "field_hash": {
+          "md": "2fed90491184",
+          "ts": "b8a1d357483f",
+          "lean": "8f66347a4b6a",
+          "lean_statement": "4e72b4453cdc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:27:24.769Z",
+        "reviewed_sha": "26f11e1f27f4243029d6026b9762bdd596636714",
+        "evidence": "Lean reference is now the complex case, with block separation discharged from q not a root of unity; statement without the numerical value."
+      },
+      {
+        "field_hash": {
+          "md": "85b1e5994b10",
+          "ts": "1b3f8da657e6",
+          "lean": "a0549e461efe",
+          "lean_statement": "4e72b4453cdc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-cold-independent-review-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip review of thm:jones-markov-trace (.md, prf:jones-markov-trace, and BraidKnotOctonion/JonesMarkovCommRing.lean): QOU.SchurWeyl.JonesMarkovCommRing.jones_markov_trace_commRing proves all 8 conjuncts over [CommRing R] with units q and [2]_q (0 sorry): Markov trace existence and uniqueness at z = q^3/(q^2+1), Schur-Weyl two-row block weights s_λ(q,q^-1)/[2]_q^n under unit s_2..s_n, vanishing for ℓ(λ) ≥ 3, unit and non-zero-divisor criteria for ℓ(λ) ≤ 2, radical characterisation under s_{n+1} ∈ R⁰, TL_n(q) surjection and kernel = radical under s_3..s_{n+1} ∈ R⁰ with free Catalan rank C_n, and Jones link-invariant existence plus closed-braid formula under q - q^-1 ∈ R⁰."
       }
     ],
     "proof-rater-strategy-clarity": [
