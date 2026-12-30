@@ -24,5 +24,7 @@
   "dcterms:isPartOf": "IEEE Transactions on Circuits and Systems I: Regular Papers",
   "bibo:volume": "60",
   "bibo:issue": "1",
-  "bibo:pages": "150-163"
+  "bibo:pages": "150-163",
+  "bibo:doi": "10.1109/TCSI.2012.2215780",
+  "dcterms:identifier": "https://doi.org/10.1109/TCSI.2012.2215780"
 }

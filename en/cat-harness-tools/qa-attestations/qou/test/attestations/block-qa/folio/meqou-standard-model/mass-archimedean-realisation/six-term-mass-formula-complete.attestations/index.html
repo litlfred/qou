@@ -266,6 +266,22 @@
       &quot;severity&quot;: &quot;critical&quot;,
       &quot;evidence&quot;: &quot;lean/QOU/BraidKnot/six_term_mass_formula_complete.lean does not establish the .md claim. Before this branch: SixTermMassFormulaContext carried cat_mass and term1..term6 as opaque fields plus a field claim_six_term_sum asserting the sum, and six_term_mass_formula_complete returned that field (AGENTS.md 3b-cond item 5). Now the file declares six_term_mass_formula_complete as a Prop-valued def over caller-supplied data and proves nothing about it. None of the six terms the .md names (|tr_M(T_w)|, the Phi_q vertex sums, m_e*tau(C_dim_q), a_K*C_K, the cyclotomic residue sum) is encoded anywhere in the file.&quot;,
       &quot;notes&quot;: &quot;Repaired on this branch to AGENTS.md 1a disposition 3 (name the claim, assert nothing). A sorry (disposition 2) would have been WRONG here and that is proved in-file rather than argued: not_sixTermSplit_of_independent refutes the schema at free data (1 != 0+...+0), so a sorry would read as \&quot;true, not yet proved\&quot; over a refutable statement; sixTermSplit_sum shows the schema constrains nothing about the terms. Verdict stays fail because the block kind is theorem and the .md claim is still unencoded - the repair made the gap visible, it did not close it. Bean qou-z9ws.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;77aba34e7419&quot;,
+        &quot;ts&quot;: &quot;dbbce2efd232&quot;,
+        &quot;lean&quot;: &quot;3ea6e3904f38&quot;
+      },
+      &quot;result&quot;: &quot;n/a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch4b&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;90d0b1cd3d8f7d0b0307768dc46d106ce9811a44&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 4B): restated 2026-12-07 (owner card 2026-12-07 17:19Z, bean qou-z4ti) to kind definition (def:six-term-mass-expression); proof-statement-integrity has applies_to [&#39;theorem&#39;, &#39;lemma&#39;, &#39;proposition&#39;, &#39;corollary&#39;].&quot;
     }
   ],
   &quot;proof-no-self-assuming-projection&quot;: [

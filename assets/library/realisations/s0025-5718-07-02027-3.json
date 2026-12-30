@@ -255,12 +255,12 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ColemanPolylog",
      "files": 89,
-     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ColemanPolylog"
+     "href": "https://github.com/litlfred/qou/tree/6eb7321b9738408d8c00952e752eae46b9734839/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ColemanPolylog"
     },
     {
      "path": "folio/meqou-foundations/quantum-observable-universes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-foundations/quantum-observable-universes"
+     "href": "https://github.com/litlfred/qou/tree/6eb7321b9738408d8c00952e752eae46b9734839/folio/meqou-foundations/quantum-observable-universes"
     }
    ]
   }
@@ -273,6 +273,7 @@
    "Rob de Jeu"
   ],
   "issued": "2008",
-  "container": "Mathematics of Computation"
+  "container": "Mathematics of Computation",
+  "url": "https://doi.org/10.1090/S0025-5718-07-02027-3"
  }
 }

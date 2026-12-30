@@ -44,7 +44,7 @@
     {
      "path": "folio/speculative-open-problems/q-geometric-langlands",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/speculative-open-problems/q-geometric-langlands"
+     "href": "https://github.com/litlfred/qou/tree/6eb7321b9738408d8c00952e752eae46b9734839/folio/speculative-open-problems/q-geometric-langlands"
     }
    ]
   }
@@ -57,6 +57,7 @@
    "Kazuya Yonekura"
   ],
   "issued": "2018",
+  "container": "Journal of High Energy Physics",
   "url": "https://arxiv.org/abs/1803.04009"
  }
 }

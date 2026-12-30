@@ -23,24 +23,25 @@
     {
      "path": "folio/meqou-geometry-and-mass/mass-endomorphism",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-geometry-and-mass/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/6eb7321b9738408d8c00952e752eae46b9734839/folio/meqou-geometry-and-mass/mass-endomorphism"
     },
     {
      "path": "folio/meqou-standard-model/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-standard-model/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/6eb7321b9738408d8c00952e752eae46b9734839/folio/meqou-standard-model/mass-archimedean-realisation"
     }
    ]
   }
  },
  "source": {
-  "title": "HYPERBOLIC 3-MANIFOLDS, THE BLOCH GROUP, AND THE WORK OF WALTER NEUMANN",
+  "title": "Hyperbolic 3-manifolds, the Bloch group, and the work of Walter Neumann",
   "reference": "arxiv-2304.12545v1",
   "authors": [
    "Stavros Garoufalidis",
    "Don Zagier"
   ],
   "issued": "2023",
+  "container": "Celebratio Mathematica",
   "url": "https://arxiv.org/abs/2304.12545"
  }
 }

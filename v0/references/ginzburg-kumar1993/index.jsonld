@@ -24,5 +24,7 @@
   "dcterms:isPartOf": "Duke Mathematical Journal",
   "bibo:volume": "69",
   "bibo:issue": "1",
-  "bibo:pages": "179-198"
+  "bibo:pages": "179-198",
+  "bibo:doi": "10.1215/S0012-7094-93-06909-8",
+  "dcterms:identifier": "https://doi.org/10.1215/S0012-7094-93-06909-8"
 }

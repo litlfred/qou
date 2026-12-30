@@ -3340,6 +3340,7 @@
     "container-title": "Communications in Mathematical Physics",
     "volume": "149",
     "page": "149-159",
+    "DOI": "10.1007/BF02096627",
     "URL": "https://link.springer.com/article/10.1007/BF02096627"
   },
   {
@@ -3451,9 +3452,11 @@
     "container-title": "Annals of Mathematics (2)",
     "volume": "160",
     "issue": "1",
+    "page": "237-313",
+    "DOI": "10.4007/annals.2004.160.237",
     "URL": "https://annals.math.princeton.edu/2004/160-1/p06",
     "arxiv": "math/0207168",
-    "note": "All algebraic relations over the algebraic closure of F_q(θ) among special values of Thakur's geometric Γ and π̃ come from the standard functional equations: the function-field analogue of the Rohrlich–Lang conjecture. Multiplicative form stated as the cited class AndersonBrownawellPapanikolas (MathlibExt/FunctionField/AndersonBrownawellPapanikolas.lean). Record checked on the Annals page and arXiv (2026-12-04); page range not checked."
+    "note": "Ann. of Math. (2) 160(1) (2004), 237-313, DOI 10.4007/annals.2004.160.237; arXiv:math/0207168. All algebraic relations over the algebraic closure of F_q(θ) among special values of Thakur's geometric Γ and π̃ come from the standard functional equations: the function-field analogue of the Rohrlich–Lang conjecture. Multiplicative form stated as the cited class AndersonBrownawellPapanikolas (MathlibExt/FunctionField/AndersonBrownawellPapanikolas.lean)."
   },
   {
     "id": "anderson1992-variational-bicomplex",
@@ -4551,6 +4554,7 @@
     "container-title": "Communications in Contemporary Mathematics",
     "volume": "27",
     "issue": "5",
+    "page": "2450029",
     "DOI": "10.1142/S0219199724500299",
     "URL": "https://arxiv.org/abs/2306.00558",
     "note": "arXiv:2306.00558."
@@ -5345,7 +5349,7 @@
   },
   {
     "id": "arxiv-1910.09966v1",
-    "type": "article",
+    "type": "article-journal",
     "title": "Braids, 3-manifolds, elementary particles: number theory and symmetry in particle physics",
     "author": [
       {
@@ -5360,8 +5364,13 @@
         ]
       ]
     },
+    "container-title": "Symmetry",
+    "volume": "11",
+    "issue": "10",
+    "page": "1298",
+    "DOI": "10.3390/sym11101298",
     "URL": "https://arxiv.org/abs/1910.09966",
-    "note": "PDF library/arxiv-1910.09966v1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record. Verified 2026-11-15 against page 1 of the held PDF (authors, arXiv v1 year)."
+    "note": "PDF library/arxiv-1910.09966v1/ — arXiv:1910.09966; published in Symmetry 11(10) (2019), 1298, DOI 10.3390/sym11101298."
   },
   {
     "id": "symmetry-11-01298",
@@ -7357,7 +7366,7 @@
   },
   {
     "id": "banica1998-quantum-subfactors",
-    "type": "article",
+    "type": "article-journal",
     "title": "Representations of compact quantum groups and subfactors",
     "author": [
       {
@@ -7368,13 +7377,16 @@
     "issued": {
       "date-parts": [
         [
-          1998
+          1999
         ]
       ]
     },
+    "container-title": "Journal für die reine und angewandte Mathematik",
+    "volume": "509",
+    "page": "167-198",
     "URL": "https://arxiv.org/abs/math/9804015",
     "number": "arXiv:math/9804015v2",
-    "note": "Metadata read from page 1 of the held text (library/arxiv-math-9804015v2): arXiv:math/9804015v2 [math.QA], 28 Oct 1998. Section 6 (Theorem 6.1, Proposition 6.1, Corollary 6.2) is the Kesten-type result. HUMAN-REVIEW: unreviewed."
+    "note": "J. Reine Angew. Math. 509 (1999), 167-198; arXiv:math/9804015v2 [math.QA] (28 Oct 1998, preprint year retained in key; held at library/arxiv-math-9804015v2). Section 6 (Theorem 6.1, Proposition 6.1, Corollary 6.2) is the Kesten-type coamenability result."
   },
   {
     "id": "banica-vergnioux2008-growth-estimates",
@@ -7737,6 +7749,7 @@
     "volume": "1996",
     "issue": "15",
     "page": "733-751",
+    "DOI": "10.1155/S1073792896000463",
     "URL": "https://arxiv.org/abs/alg-geom/9607008",
     "note": "arXiv:alg-geom/9607008"
   },
@@ -11066,6 +11079,8 @@
     "volume": "77",
     "issue": "262",
     "page": "1105-1134",
+    "DOI": "10.1090/S0025-5718-07-02027-3",
+    "URL": "https://doi.org/10.1090/S0025-5718-07-02027-3",
     "note": "PDF library/s0025-5718-07-02027-3/ — Algorithmic p-adic polylogarithms."
   },
   {
@@ -11441,7 +11456,7 @@
   },
   {
     "id": "bhowmick-mukhopadhyay2019",
-    "type": "article",
+    "type": "article-journal",
     "title": "Covariant connections on bicovariant differential calculus",
     "author": [
       {
@@ -11456,12 +11471,16 @@
     "issued": {
       "date-parts": [
         [
-          2019
+          2020
         ]
       ]
     },
+    "container-title": "Journal of Algebra",
+    "volume": "563",
+    "page": "198-250",
+    "DOI": "10.1016/j.jalgebra.2020.08.001",
     "URL": "https://arxiv.org/abs/1912.04689",
-    "note": "arXiv:1912.04689. Left-connection metric compatibility (eq. 25thnov20192) and Prop. 25thnov20191 read from the arXiv TeX source 2026-12-19. ACCESS: arXiv preprint, no full text held (light ingest). UNVERIFIED: journal publication details."
+    "note": "arXiv:1912.04689; published in J. Algebra 563 (2020), 198-250, DOI 10.1016/j.jalgebra.2020.08.001. Left-connection metric compatibility (eq. 25thnov20192) and Prop. 25thnov20191 read from the arXiv TeX source 2026-12-19. ACCESS: arXiv preprint, no full text held (light ingest)."
   },
   {
     "id": "bialynicki1973",
@@ -11622,7 +11641,9 @@
     },
     "container-title": "Communications in Mathematical Physics",
     "volume": "262",
+    "issue": "3",
     "page": "703-728",
+    "DOI": "10.1007/s00220-005-1442-2",
     "URL": "https://arxiv.org/abs/math/0502018",
     "note": "PDF library/arxiv-math-0502018v2/."
   },
@@ -13768,10 +13789,12 @@
       ]
     },
     "publisher": "American Mathematical Society",
+    "DOI": "10.1090/crmm/011",
     "ISBN": "978-0-8218-2973-8",
+    "URL": "https://doi.org/10.1090/crmm/011",
     "publisher-place": "Providence, RI",
     "collection-title": "CRM Monograph Series",
-    "collection-number": 11
+    "collection-number": "11"
   },
   {
     "id": "arxiv-2605.28781v1",
@@ -14107,6 +14130,8 @@
     "container-title": "Journal of Pure and Applied Algebra",
     "volume": "214",
     "page": "1501-1522",
+    "DOI": "10.1016/j.jpaa.2009.07.013",
+    "URL": "https://doi.org/10.1016/j.jpaa.2009.07.013",
     "note": "arXiv:0802.0162. Proposition 7.1: the four-dimensional Sklyanin algebra is the ring of the second derivatives of a form of degree four, and the complex of derivatives of the form resolves it."
   },
   {
@@ -14511,7 +14536,7 @@
   },
   {
     "id": "bokutchenli2011",
-    "type": "article",
+    "type": "chapter",
     "title": "Gröbner-Shirshov bases for categories",
     "author": [
       {
@@ -14530,12 +14555,17 @@
     "issued": {
       "date-parts": [
         [
-          2011
+          2012
         ]
       ]
     },
+    "container-title": "Operads and Universal Algebra",
+    "publisher": "World Scientific",
+    "page": "1-23",
     "URL": "https://arxiv.org/abs/1101.1563",
-    "note": "PDF library/arxiv-1101.1563v1/ — joined 2026-08-16: the library held this paper unlinked, so it read as an unregistered document. Establishes the Composition-Diamond lemma for small categories presented by a graph (quiver) plus defining relations, working in the free category partial algebra kC(X) of uniform (matching source/target) partial words. Theorem 4.4: S is a Gröbner-Shirshov basis <=> every f in Id(S) has leading word divisible as a·s̄·b <=> Irr(S) is a linear basis of kC(X)/Id(S). Also gives GS bases for the simplicial and cyclic categories. arXiv:1101.1563v1 [math.RA]."
+    "note": "PDF library/arxiv-1101.1563v1/ — joined 2026-08-16: the library held this paper unlinked, so it read as an unregistered document. Establishes the Composition-Diamond lemma for small categories presented by a graph (quiver) plus defining relations, working in the free category partial algebra kC(X) of uniform (matching source/target) partial words. Theorem 4.4: S is a Gröbner-Shirshov basis <=> every f in Id(S) has leading word divisible as a·s̄·b <=> Irr(S) is a linear basis of kC(X)/Id(S). Also gives GS bases for the simplicial and cyclic categories. arXiv:1101.1563v1 [math.RA].",
+    "collection-title": "Nankai Series in Pure, Applied Mathematics and Theoretical Physics",
+    "collection-number": "9"
   },
   {
     "id": "bokutchen2014",
@@ -20086,7 +20116,7 @@
   },
   {
     "id": "chae-wolf2016dss",
-    "type": "article",
+    "type": "article-journal",
     "title": "Removing discretely self-similar singularities for the 3D Navier-Stokes equations",
     "author": [
       {
@@ -20101,12 +20131,17 @@
     "issued": {
       "date-parts": [
         [
-          2016
+          2017
         ]
       ]
     },
+    "container-title": "Communications in Partial Differential Equations",
+    "volume": "42",
+    "issue": "9",
+    "page": "1359-1374",
+    "DOI": "10.1080/03605302.2017.1358275",
     "URL": "https://arxiv.org/abs/1610.09464",
-    "note": "arXiv:1610.09464 (year of the preprint). Journal version not verified. Added 2026-11-21 for the regularity-breakdown restatement (issue #8864)."
+    "note": "arXiv:1610.09464 (preprint year 2016 retained in key); published in Comm. Partial Differential Equations 42(9) (2017), 1359-1374, DOI 10.1080/03605302.2017.1358275. Added 2026-11-21 for the regularity-breakdown restatement (issue #8864)."
   },
   {
     "id": "chae2024",
@@ -20786,9 +20821,12 @@
       ]
     },
     "container-title": "Nuclear Physics B",
+    "volume": "128",
+    "issue": "3",
+    "page": "506-536",
     "DOI": "10.1016/0550-3213(77)90057-8",
     "URL": "https://doi.org/10.1016/0550-3213(77)90057-8",
-    "note": "Title/authors/year/DOI from CERN record via ebusca.uv.mx 2026-12-18 (T6-lit); journal from DOI prefix; volume/pages UNVERIFIED. Origin of m_b = m_tau at unification (P2). Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+    "note": "Nucl. Phys. B 128(3) (1977), 506-536, DOI 10.1016/0550-3213(77)90057-8. Origin of m_b = m_tau at unification (P2). Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
   },
   {
     "id": "chapoton2016",
@@ -21205,7 +21243,7 @@
   },
   {
     "id": "chen-fallbacher-mahanthappa-ratz-trautner2014",
-    "type": "article",
+    "type": "article-journal",
     "title": "CP Violation from Finite Groups",
     "author": [
       {
@@ -21236,8 +21274,12 @@
         ]
       ]
     },
+    "container-title": "Nuclear Physics B",
+    "volume": "883",
+    "page": "267-305",
+    "DOI": "10.1016/j.nuclphysb.2014.03.023",
     "URL": "https://arxiv.org/abs/1402.0507",
-    "note": "Title and authors verified 2026-12-18 by web fetch of arXiv 1402.0507 (PDF); journal not verified, left out. Classifies finite groups by the twisted Frobenius-Schur indicator; A5 is type II A (a CP with real Clebsch-Gordan coefficients exists). Cited by conj:ckm-hodge-dual-coupling (owner card 2026-12-18 19:31Z, 'Restate as CP-odd map')."
+    "note": "arXiv:1402.0507; Nucl. Phys. B 883 (2014), 267-305, DOI 10.1016/j.nuclphysb.2014.03.023. Classifies finite groups by the twisted Frobenius-Schur indicator; A5 is type II A (a CP with real Clebsch-Gordan coefficients exists). Cited by conj:ckm-hodge-dual-coupling (owner card 2026-12-18 19:31Z, 'Restate as CP-odd map')."
   },
   {
     "id": "chen-king-medina-valle2024",
@@ -21635,7 +21677,7 @@
   },
   {
     "id": "cheng1976",
-    "type": "article",
+    "type": "article-journal",
     "title": "Eigenfunctions and nodal sets",
     "author": [
       {
@@ -21652,8 +21694,10 @@
     },
     "container-title": "Commentarii Mathematici Helvetici",
     "volume": "51",
+    "issue": "1",
     "page": "43-55",
     "DOI": "10.1007/BF02568142",
+    "URL": "https://doi.org/10.1007/BF02568142",
     "note": "Metadata from the bibliography of arXiv:2302.02540v3 ([Che76]) and the EuDML record 139642, 2026-12-28. EuDML gives the last page as 56. The text of the article was not read."
   },
   {
@@ -21754,8 +21798,11 @@
     },
     "container-title": "Inventiones Mathematicae",
     "volume": "106",
+    "issue": "1",
     "page": "411-431",
-    "note": "Cut from the GDZ Göttingen scan of Invent. Math. vol. 106 (PDF pp. 418-438; PDF p. 439, journal p. 432, is blank and omitted); OCR text only. GDZ terms: reproductions may not be donated to other repositories. DOI not recorded (not verified here). PDF library/cherednik1991-kz-dunkl/."
+    "DOI": "10.1007/BF01243918",
+    "URL": "https://doi.org/10.1007/BF01243918",
+    "note": "Invent. Math. 106(1) (1991), 411-431, DOI 10.1007/BF01243918. Cut from the GDZ Göttingen scan of Invent. Math. vol. 106 (PDF pp. 418-438; PDF p. 439, journal p. 432, is blank and omitted); OCR text only. GDZ terms: reproductions may not be donated to other repositories. PDF library/cherednik1991-kz-dunkl/."
   },
   {
     "id": "cherednik1992",
@@ -25053,7 +25100,7 @@
   },
   {
     "id": "crampe-poulain-dandecy2020",
-    "type": "article",
+    "type": "article-journal",
     "title": "Fused braids and centralisers of tensor representations of $U_q(gl_N)$",
     "author": [
       {
@@ -25068,12 +25115,17 @@
     "issued": {
       "date-parts": [
         [
-          2020
+          2023
         ]
       ]
     },
+    "container-title": "Algebras and Representation Theory",
+    "volume": "26",
+    "issue": "3",
+    "page": "901-955",
+    "DOI": "10.1007/s10468-022-10116-7",
     "URL": "https://arxiv.org/abs/2001.11372",
-    "number": "arXiv:2001.11372"
+    "note": "Published in Algebr. Represent. Theory 26(3) (2023), 901-955 (DOI 10.1007/s10468-022-10116-7, verified against Crossref; online 2022); 2020 preprint arXiv:2001.11372v1 held at library/arxiv-2001.11372v1/ (id 'crampe-poulain-dandecy2020' retained for cross-ref stability)."
   },
   {
     "id": "arxiv-2001.11372v1",
@@ -29139,23 +29191,6 @@
     "note": "arXiv:1511.05628"
   },
   {
-    "id": "dimofte2015",
-    "type": "article",
-    "title": "QUANTUM MODULARITY AND COMPLEX CHERN-SIMONS THEORY",
-    "author": [
-      {
-        "family": "DIMOFTE",
-        "given": "TUDOR"
-      },
-      {
-        "family": "GAROUFALIDIS",
-        "given": "STAVROS"
-      }
-    ],
-    "URL": "https://arxiv.org/abs/1511.05628",
-    "note": "PDF library/arxiv-1511.05628v1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
-  },
-  {
     "id": "arxiv-1202.6268v2",
     "type": "article-journal",
     "title": "THE QUANTUM CONTENT OF THE GLUING EQUATIONS",
@@ -29350,6 +29385,7 @@
     },
     "container-title": "Geometry & Topology",
     "volume": "17",
+    "issue": "3",
     "page": "1253-1315",
     "DOI": "10.2140/gt.2013.17.1253",
     "URL": "https://doi.org/10.2140/gt.2013.17.1253",
@@ -29412,6 +29448,35 @@
     "DOI": "10.1088/1751-8121/aa6a5b",
     "URL": "https://doi.org/10.1088/1751-8121/aa6a5b",
     "note": "arXiv:1608.02961 [hep-th]. Crossref-verified DOI 10.1088/1751-8121/aa6a5b. Held at library/arxiv-1608.02961v3/. Rated supporting in the bean qou-jl8h library relevance triage (complex Chern-Simons review, 3d-3d correspondence, complex volume)."
+  },
+  {
+    "id": "dimofte2015",
+    "type": "article-journal",
+    "title": "Quantum modularity and complex Chern–Simons theory",
+    "author": [
+      {
+        "family": "Dimofte",
+        "given": "Tudor"
+      },
+      {
+        "family": "Garoufalidis",
+        "given": "Stavros"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "container-title": "Communications in Number Theory and Physics",
+    "volume": "12",
+    "issue": "1",
+    "page": "1-52",
+    "DOI": "10.4310/CNTP.2018.v12.n1.a1",
+    "URL": "https://arxiv.org/abs/1511.05628",
+    "note": "Published in Commun. Number Theory Phys. 12(1) (2018), 1-52 (DOI 10.4310/CNTP.2018.v12.n1.a1, verified against Crossref); 2015 preprint arXiv:1511.05628v1 held at library/arxiv-1511.05628v1/ (id 'dimofte2015' retained for cross-ref stability)."
   },
   {
     "id": "arxiv-1108.4389v1",
@@ -29604,7 +29669,7 @@
     "page": "610-624",
     "DOI": "10.1098/rspa.1928.0023",
     "URL": "https://doi.org/10.1098/rspa.1928.0023",
-    "note": "Title, authors and venue confirmed by web search 2026-12-15; volume, pages and DOI recalled, not resolved against Crossref. Light ingest (owner 2026-12-04): citation only, no full text. Cited by the Bohr-model and Zeeman blocks (PR #14740)."
+    "note": "Proc. R. Soc. Lond. A 117(778) (1928), 610-624, DOI 10.1098/rspa.1928.0023 (verified against Royal Society / Crossref record). Light ingest (owner 2026-12-04): citation only, no full text. Cited by the Bohr-model and Zeeman blocks (PR #14740)."
   },
   {
     "id": "dirac1939",
@@ -30295,6 +30360,8 @@
     "volume": "60",
     "issue": "1",
     "page": "150-163",
+    "DOI": "10.1109/TCSI.2012.2215780",
+    "URL": "https://doi.org/10.1109/TCSI.2012.2215780",
     "note": "Cited in the module docstrings of lean/MathlibExt/Electrical (front F7, 2026-11-30); metadata as given there."
   },
   {
@@ -33302,7 +33369,7 @@
   },
   {
     "id": "enriquez2006",
-    "type": "article",
+    "type": "article-journal",
     "title": "On the Drinfeld generators of grt1(k) and Γ-functions for associators",
     "author": [
       {
@@ -33317,8 +33384,13 @@
         ]
       ]
     },
+    "container-title": "Mathematical Research Letters",
+    "volume": "13",
+    "issue": "2",
+    "page": "231-243",
+    "DOI": "10.4310/MRL.2006.v13.n2.a5",
     "URL": "https://arxiv.org/abs/math/0502084",
-    "note": "arXiv:math/0502084, submitted 4 Feb 2005. Published in Mathematical Research Letters (2006); journal volume and pages not verified here."
+    "note": "arXiv:math/0502084; Math. Res. Lett. 13(2) (2006), 231-243, DOI 10.4310/MRL.2006.v13.n2.a5."
   },
   {
     "id": "enriquez2007",
@@ -35285,7 +35357,7 @@
   },
   {
     "id": "feng-rowell-ming2022-braided-su-n-k",
-    "type": "article",
+    "type": "article-journal",
     "title": "Reconstructing braided subcategories of $SU(N)_k$",
     "author": [
       {
@@ -35293,25 +35365,28 @@
         "given": "Zhaobidan"
       },
       {
-        "family": "Rowell",
-        "given": "Eric C."
-      },
-      {
         "family": "Ming",
         "given": "Shuang"
+      },
+      {
+        "family": "Rowell",
+        "given": "Eric C."
       }
     ],
     "issued": {
       "date-parts": [
         [
-          2022
+          2023
         ]
       ]
     },
-    "container-title": "arXiv",
+    "container-title": "Journal of Algebra",
+    "volume": "635",
+    "page": "436-458",
+    "DOI": "10.1016/j.jalgebra.2023.08.005",
     "URL": "https://arxiv.org/abs/2202.00121",
     "number": "arXiv:2202.00121",
-    "note": "ACCESS: arXiv open page; arXiv licence non-exclusive distribution 1.0 (not an open licence), read from the arXiv abstract page 2026-12-18. Full text not read; not placed in library/ or redistributed (light ingest, owner 2026-12-04). Verified 2026-12-18 from https://arxiv.org/abs/2202.00121 (curl) and the arXiv API: title, authors, year, arXiv number (author order Feng, Rowell, Ming as on arXiv); no journal reference or DOI shown there. UNVERIFIED: journal venue, volume, pages and DOI. Depth: abstract only (v2). Verdict: extends Kazhdan-Wenzl (fusion categories with SU(N)_k fusion rules, classified up to twist) to braided fusion categories, with similar results for some subcategories of SU(N)_k. Candidate source for which braidings on a Kazhdan-Wenzl-twisted SU(3)_k exist, i.e. whether the colour framing phase and Z/3 cocycle are forced. Not used by QOU; nothing wired."
+    "note": "Published in J. Algebra 635 (2023), 436-458, DOI 10.1016/j.jalgebra.2023.08.005 (published author order Feng, Ming, Rowell); arXiv:2202.00121. ACCESS: light ingest (owner 2026-12-04), abstract read from arXiv; extends Kazhdan-Wenzl classification of fusion categories with SU(N)_k fusion rules to braided fusion categories and braided subcategories of SU(N)_k."
   },
   {
     "id": "1104248094",
@@ -40181,7 +40256,7 @@
   },
   {
     "id": "arxiv-1803.04009v2",
-    "type": "article",
+    "type": "article-journal",
     "title": "Symmetry enhancement and closing of knots in 3d/3d correspondence",
     "author": [
       {
@@ -40200,8 +40275,13 @@
         ]
       ]
     },
+    "container-title": "Journal of High Energy Physics",
+    "volume": "2018",
+    "issue": "7",
+    "page": "145",
+    "DOI": "10.1007/JHEP07(2018)145",
     "URL": "https://arxiv.org/abs/1803.04009",
-    "note": "PDF library/arxiv-1803.04009v2/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record. Verified 2026-11-15 against page 1 of the held PDF (authors, arXiv v1 year)."
+    "note": "PDF library/arxiv-1803.04009v2/ — JHEP 07 (2018) 145, DOI 10.1007/JHEP07(2018)145; arXiv:1803.04009v2 [hep-th]."
   },
   {
     "id": "arxiv-1803.04009v2",
@@ -41654,7 +41734,7 @@
   {
     "id": "arxiv-2304.12545v1",
     "type": "article",
-    "title": "HYPERBOLIC 3-MANIFOLDS, THE BLOCH GROUP, AND THE WORK OF WALTER NEUMANN",
+    "title": "Hyperbolic 3-manifolds, the Bloch group, and the work of Walter Neumann",
     "author": [
       {
         "family": "Garoufalidis",
@@ -41672,8 +41752,10 @@
         ]
       ]
     },
+    "container-title": "Celebratio Mathematica",
+    "DOI": "10.48550/arXiv.2304.12545",
     "URL": "https://arxiv.org/abs/2304.12545",
-    "note": "PDF library/arxiv-2304.12545v1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record. Verified 2026-11-15 against page 1 of the held PDF (authors, arXiv v1 year)."
+    "note": "PDF library/arxiv-2304.12545v1/ — published in Celebratio Mathematica (Walter D. Neumann volume, 2023); arXiv:2304.12545, DataCite DOI 10.48550/arXiv.2304.12545."
   },
   {
     "id": "garoufalidis-zagier2023",
@@ -41734,7 +41816,7 @@
     "page": "29",
     "DOI": "10.1007/s40687-023-00391-1",
     "URL": "https://arxiv.org/abs/2012.00062",
-    "note": "arXiv:2012.00062, Res. Math. Sci. 10 (2023) Paper No. 29. Added 2026-07-17 from library/arxiv-2012.00062v3/2012.00062v3.pdf. Companion to garoufalidis-gu-marino2021: the state-integral partition function $Z_M(u;\\tau)$, its $q$-holonomic module and descendants $W_m(x;q)$ (holomorphic for $|q|\\neq 1$), and the Stokes matrices for real $u$ (§5.6). Key structural fact for the 1ppq $A_\\omega$ target: the Stokes constants are integers equal to the Donaldson–Thomas invariants of the associated $q$-difference structure (eq. 16(d)) — a derived integer count, not a fit. ERRATUM (found 2026-11-28, bean qou-s5qs): eq. (5.59a) as printed (v3 TeX label S41p) has left factor [[0,-1],[1,1]], which gives S^+(0) = [[-1,-3],[0,1]] and det S^+ = -1, contradicting the paper's own (5.60) and (61). QOU uses [[0,1],[1,1]] (first row's sign flipped), confirmed independently by eq. (21) via the DGG tetrahedral index; see the errata field.",
+    "note": "arXiv:2012.00062, Res. Math. Sci. 10 (2023) Paper No. 29. Added 2026-07-17 from library/arxiv-2012.00062v3/2012.00062v3.pdf. Companion to garoufalidis-gu-marino2021: the state-integral partition function $Z_M(u;\\tau)$, its $q$-holonomic module and descendants $W_m(x;q)$ (holomorphic for $|q|\\neq 1$), and the Stokes matrices for real $u$ (§5.6). Key structural fact for the 1ppq $A_\\omega$ target: the Stokes constants are integers equal to the Donaldson–Thomas invariants of the associated $q$-difference structure (eq. 16(d)) — a derived integer count, not a fit. ERRATUM (found 2026-11-28, bean qou-s5qs): §3.1 eq. (59a) as printed (v3 TeX label S41p) has left factor [[0,-1],[1,1]], which gives S^+(0) = [[-1,-3],[0,1]] and det S^+ = -1, contradicting the paper's own (60) and (61). QOU uses [[0,1],[1,1]] (first row's sign flipped), confirmed independently by eq. (21) via the DGG tetrahedral index; see the errata field.",
     "errata": [
       {
         "id": "ggm2023-5.59a-row-sign",
@@ -41742,15 +41824,15 @@
         "foundBy": "agent (thread 'Assess alien calculus for open gaps'), bean qou-s5qs",
         "location": {
           "version": "arXiv 2012.00062v3",
-          "equation": "(5.59a)",
+          "equation": "(59a)",
           "texLabel": "S41p",
           "sourceFile": "library/arxiv-2012.00062v3/source/files/GGM_peacock_20v4.tex",
           "sourceLine": 1459
         },
         "asPrinted": "S^+(q) = (1/2) [[0,-1],[1,1]] W_{-1}(q) [[0,1],[1,0]] W_{-1}(q)^T [[0,-1],[1,2]]",
-        "nature": "Sign error in the first row of the left factor. As printed, S^+(0) = [[-1,-3],[0,1]] and det S^+ = -1, which contradicts the same paper's eq. (5.60) S^+(0) = [[1,3],[0,1]] and eq. (61) S^+_{11} - 1 = -8q - ... (so S^+_{11}(0) = 1).",
+        "nature": "Sign error in the first row of the left factor (§3.1, eq. (59a)). As printed, S^+(0) = [[-1,-3],[0,1]] and det S^+ = -1, which contradicts the same paper's eq. (60) S^+(0) = [[1,3],[0,1]] and eq. (61) S^+_{11} - 1 = -8q - ... (so S^+_{11}(0) = 1).",
         "qouUses": "S^+(q) = (1/2) [[0,1],[1,1]] W_{-1}(q) [[0,1],[1,0]] W_{-1}(q)^T [[0,-1],[1,2]]",
-        "reason": "Restores (5.60), (61) and det S^+ = 1. Fixed independently of (5.59a) by eq. (21), S^+_{11}(q) = Ind^rot_{4_1}(0,1;q): the rotated 3D index computed from the Dimofte-Gaiotto-Gukov tetrahedral index gives 1 - 8q - 9q^2 + 18q^3 + 46q^4 + 90q^5 + 62q^6 with leading +1. Eq. (5.59b) for S^- is correct as printed.",
+        "reason": "Restores (60), (61) and det S^+ = 1. Fixed independently of (59a) by eq. (21), S^+_{11}(q) = Ind^rot_{4_1}(0,1;q): the rotated 3D index computed from the Dimofte-Gaiotto-Gukov tetrahedral index gives 1 - 8q - 9q^2 + 18q^3 + 46q^4 + 90q^5 + 62q^6 with leading +1. Eq. (59b) for S^- is correct as printed.",
         "evidence": [
           "computations/probes/figure_eight_stokes_q_series_probe.py",
           "computations/probes/figure-eight-stokes-q-series.witness.json"
@@ -42096,7 +42178,7 @@
   },
   {
     "id": "gasser-leutwyler-1985",
-    "type": "article",
+    "type": "article-journal",
     "title": "Chiral Perturbation Theory: Expansions in the Mass of the Strange Quark",
     "author": [
       {
@@ -42117,8 +42199,10 @@
     },
     "container-title": "Nuclear Physics B",
     "volume": "250",
+    "issue": "1-4",
     "page": "465-516",
     "DOI": "10.1016/0550-3213(85)90492-4",
+    "URL": "https://doi.org/10.1016/0550-3213(85)90492-4",
     "note": "PDF library/np-b250-1985-465/ — The SU(3) companion to Gasser-Leutwyler 1984; the primary source for the O(p^4) chiral expansion of the pseudoscalar octet masses and decay constants. Page 1 masthead: 'Nuclear Physics B250 (1985) 465-516, North-Holland Publishing Company'; received 3 July 1984, revised 27 September 1984. Leading-order eigenvalues at eq. (5.18), p. 478; the Goldstone statement at p. 470. CAUTION: this is a scanned journal PDF with a moderate-quality text layer — subscripts and Greek are mangled throughout the extracted sections (e.g. 'M~' for M_eta, 'rn~' for m_s), so quote from the PDF page, not from library/np-b250-1985-465/sections/. Registered from library intake; DOI supplied by the author, title/authors/volume/pages verified against the page-1 masthead."
   },
   {
@@ -42177,12 +42261,17 @@
     "issued": {
       "date-parts": [
         [
-          2020
+          2015
         ]
       ]
     },
+    "container-title": "The European Physical Journal C",
+    "volume": "75",
+    "issue": "8",
+    "page": "375",
+    "DOI": "10.1140/epjc/s10052-015-3580-9",
     "URL": "https://arxiv.org/abs/1506.06747",
-    "note": "arXiv:1506.06747v3 [hep-ph] (30 Mar 2020); report number INT-PUB-15-027. Journal reference not on page 1 and not added. Ingested 2026-11-18 and held at library/arxiv-1506.06747v3/ from the owner upload (commit 521b87dca7, epic qou-s4ws). Metadata read from page 1 of the PDF; nothing added from memory. HUMAN-REVIEW: unreviewed."
+    "note": "Eur. Phys. J. C 75(8) (2015), 375, DOI 10.1140/epjc/s10052-015-3580-9; Erratum Eur. Phys. J. C 80 (2020), 353, DOI 10.1140/epjc/s10052-020-7905-y (incorporated in arXiv:1506.06747v3 [hep-ph], 30 Mar 2020; report INT-PUB-15-027; key retains v3/erratum year 2020). Held at library/arxiv-1506.06747v3/ (commit 521b87dca7, epic qou-s4ws)."
   },
   {
     "id": "gasser-leutwyler-rusetsky-2020-epjc",
@@ -42530,19 +42619,6 @@
     "URL": "https://arxiv.org/abs/1801.06951"
   },
   {
-    "id": "gavrilik2001",
-    "type": "article",
-    "title": "Quantum algebras in phenomenological description of particle properties",
-    "author": [
-      {
-        "family": "Gavrilik",
-        "given": "A. M."
-      }
-    ],
-    "URL": "https://arxiv.org/abs/hep-ph/0103325",
-    "note": "PDF library/arxiv-hep-ph-0103325v4/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record. Id was the doc-id `arxiv-hep-ph-0103325v4`, a machine fallback: the byline is 'A.M. Gavrilik a' with the Elsevier affiliation letter welded to the surname, so no author parsed and the entry captured abstract prose instead. Nothing cited that id; a Lean proof cited `gavrilik2001`, which resolved to nothing. Renamed to the key in use and the author filled from page 1. Year 2001 is the arXiv submission (hep-ph/0103325, March 2001); the v4 stamp reads 2002."
-  },
-  {
     "id": "gavrilik1997",
     "type": "article",
     "title": "Quantum Groups in Hadron Phenomenology",
@@ -42581,6 +42657,30 @@
     },
     "URL": "https://arxiv.org/abs/hep-ph/0011057",
     "note": "arXiv:hep-ph/0011057. Read via ar5iv 2026-12-18 (T6-lit). q = exp(i pi/7), theta_C = pi/14. Venue UNVERIFIED. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+  },
+  {
+    "id": "gavrilik2001",
+    "type": "article-journal",
+    "title": "Quantum algebras in phenomenological description of particle properties",
+    "author": [
+      {
+        "family": "Gavrilik",
+        "given": "A. M."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2001
+        ]
+      ]
+    },
+    "container-title": "Nuclear Physics B - Proceedings Supplements",
+    "volume": "102-103",
+    "page": "298-305",
+    "DOI": "10.1016/S0920-5632(01)01570-5",
+    "URL": "https://arxiv.org/abs/hep-ph/0103325",
+    "note": "Nucl. Phys. B Proc. Suppl. 102-103 (2001), 298-305 (DOI 10.1016/S0920-5632(01)01570-5, verified against Crossref); arXiv:hep-ph/0103325v4 held at library/arxiv-hep-ph-0103325v4/."
   },
   {
     "id": "gavrilik-kachurik2003",
@@ -43997,6 +44097,8 @@
     "volume": "69",
     "issue": "1",
     "page": "179-198",
+    "DOI": "10.1215/S0012-7094-93-06909-8",
+    "URL": "https://doi.org/10.1215/S0012-7094-93-06909-8",
     "note": "The cohomology of the small quantum group u_q at an odd root of unity is the coordinate ring of the nilpotent cone; in particular Ext^1 is nonzero, unlike generic q. Cited by rem:rh-cech-patching (2026-12-04)."
   },
   {
@@ -45195,6 +45297,8 @@
       ]
     },
     "publisher": "Springer-Verlag",
+    "DOI": "10.1007/978-1-4613-9641-3",
+    "URL": "https://doi.org/10.1007/978-1-4613-9641-3",
     "collection-title": "Mathematical Sciences Research Institute Publications",
     "collection-number": "14",
     "publisher-place": "New York",
@@ -46742,6 +46846,7 @@
     "container-title": "Publications mathématiques de l'IHÉS",
     "volume": "56",
     "page": "5-99",
+    "DOI": "10.1007/BF02698693",
     "URL": "https://www.numdam.org/item/PMIHES_1982__56__5_0/"
   },
   {
@@ -47877,7 +47982,7 @@
   },
   {
     "id": "gurevich-saponov2012-braided-algebras",
-    "type": "article",
+    "type": "article-journal",
     "title": "Braided algebras and their applications to noncommutative geometry",
     "author": [
       {
@@ -47892,12 +47997,17 @@
     "issued": {
       "date-parts": [
         [
-          2012
+          2013
         ]
       ]
     },
+    "container-title": "Advances in Applied Mathematics",
+    "volume": "51",
+    "issue": "2",
+    "page": "228-253",
+    "DOI": "10.1016/j.aam.2013.02.004",
     "URL": "https://arxiv.org/abs/1211.5506",
-    "note": "ACCESS: light ingest. arXiv:1211.5506v1 [math.QA], 23 Nov 2012, identified from the first page; journal venue not verified here. Open-access arXiv preprint; PDF held in litlfred/qou-private commit cb48742d2 (uploads/1211.5506v1.pdf), from the 2026-12-13 project uploads, not committed here."
+    "note": "ACCESS: light ingest. arXiv:1211.5506v1 [math.QA] (23 Nov 2012, preprint year retained in key); published in Adv. Appl. Math. 51(2) (2013), 228-253, DOI 10.1016/j.aam.2013.02.004. PDF held in litlfred/qou-private commit cb48742d2 (uploads/1211.5506v1.pdf)."
   },
   {
     "id": "guttinger1932",
@@ -48339,7 +48449,7 @@
     "container-title": "Recent progress towards the volume conjecture (RIMS Kokyuroku)",
     "volume": "1172",
     "page": "34-43",
-    "note": "Sūrikaisekikenkyūsho Kōkyūroku No. 1172 (2000), 34-43 — unrefereed proceedings, no DOI/arXiv. Citation CONFIRMED 2026-07-06 (ds4b literature check, PR #3434; title pluralised to match standard citations): the single-sum cyclotomic expansion of the colored Jones of simple links including the BORROMEAN RINGS, symmetric in the three colors — the key input to the Garoufalidis-Lê 2011 Borromean volume-conjecture appendix (garoufalidis-le-2011) and the published-derivation companion masbaum2003 (twist knots). Exact formula NOT transcribed into the corpus yet (PDF unavailable in-sandbox; bean n920). Distinct from habiro2002 (bottom tangles) and habiro2004cyclotomic (Habiro ring)."
+    "note": "Sūrikaisekikenkyūsho Kōkyūroku No. 1172 (2000), 34-43 — unrefereed proceedings, no DOI/arXiv; held at library/1172-3/1172-3.pdf. Citation CONFIRMED 2026-07-06 (ds4b literature check, PR #3434; title pluralised to match standard citations): the single-sum cyclotomic expansion of the colored Jones of simple links including the BORROMEAN RINGS, symmetric in the three colors — the key input to the Garoufalidis-Lê 2011 Borromean volume-conjecture appendix (garoufalidis-le-2011) and the published-derivation companion masbaum2003 (twist knots). Distinct from habiro2002 (bottom tangles) and habiro2004cyclotomic (Habiro ring)."
   },
   {
     "id": "habiro2002-sl2",
@@ -48484,6 +48594,7 @@
     },
     "container-title": "K-Theory",
     "volume": "34",
+    "issue": "4",
     "page": "327-360",
     "DOI": "10.1007/s10977-005-3118-2",
     "URL": "https://arxiv.org/abs/math/0405249",
@@ -49507,7 +49618,7 @@
   },
   {
     "id": "arxiv-1301.4504v4",
-    "type": "article",
+    "type": "article-journal",
     "title": "Quantum Computation vs. Firewalls",
     "author": [
       {
@@ -49526,8 +49637,13 @@
         ]
       ]
     },
+    "container-title": "Journal of High Energy Physics",
+    "volume": "2013",
+    "issue": "6",
+    "page": "085",
+    "DOI": "10.1007/JHEP06(2013)085",
     "URL": "https://arxiv.org/abs/1301.4504",
-    "note": "PDF library/arxiv-1301.4504v4/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record. Verified 2026-11-15 against page 1 of the held PDF (authors, arXiv v1 year)."
+    "note": "PDF library/arxiv-1301.4504v4/ — arXiv:1301.4504; published in J. High Energy Phys. 2013(6) (2013), 085, DOI 10.1007/JHEP06(2013)085."
   },
   {
     "id": "harlow-ooguri2021",
@@ -49689,10 +49805,12 @@
         ]
       ]
     },
+    "publisher": "Springer",
     "volume": "52",
     "DOI": "10.1007/978-1-4757-3849-0",
     "URL": "https://doi.org/10.1007/978-1-4757-3849-0",
-    "note": "Graduate Texts in Mathematics 52. Cited for Riemann–Roch on a curve (IV.1), Serre duality (III.7), the canonical embedding of a non-hyperelliptic genus-4 curve as a (2,3) complete intersection in P^3 (IV.5, Example 5.2.2), and the normal-bundle sequence of a complete intersection (II.8). Not ingested."
+    "note": "Graduate Texts in Mathematics 52. Cited for Riemann–Roch on a curve (IV.1), Serre duality (III.7), the canonical embedding of a non-hyperelliptic genus-4 curve as a (2,3) complete intersection in P^3 (IV.5, Example 5.2.2), and the normal-bundle sequence of a complete intersection (II.8). Not ingested.",
+    "collection-title": "Graduate Texts in Mathematics"
   },
   {
     "id": "hartwig-terwilliger2007",
@@ -51064,19 +51182,6 @@
     "note": "arXiv:math/0403224"
   },
   {
-    "id": "hikami2001",
-    "type": "article",
-    "title": "Hyperbolic Structure Arising from a Knot Invariant",
-    "author": [
-      {
-        "family": "Hikami",
-        "given": "Kazuhiro"
-      }
-    ],
-    "URL": "https://arxiv.org/abs/math-ph/0105039",
-    "note": "PDF library/arxiv-math-ph-0105039v1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
-  },
-  {
     "id": "1172-4",
     "type": "document",
     "title": "Notes on Construction of the Knot Invariant from Quantum Dilogarithm Function",
@@ -51148,6 +51253,31 @@
     "container-title": "RIMS Kôkyûroku",
     "volume": "1172",
     "note": "PDF library/1172-4/ — author and RIMS Kôkyûroku 1172 (2000) metadata verified."
+  },
+  {
+    "id": "hikami2001",
+    "type": "article-journal",
+    "title": "Hyperbolic Structure Arising from a Knot Invariant",
+    "author": [
+      {
+        "family": "Hikami",
+        "given": "Kazuhiro"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2001
+        ]
+      ]
+    },
+    "container-title": "International Journal of Modern Physics A",
+    "volume": "16",
+    "issue": "19",
+    "page": "3309-3333",
+    "DOI": "10.1142/S0217751X0100444X",
+    "URL": "https://arxiv.org/abs/math-ph/0105039",
+    "note": "Internat. J. Modern Phys. A 16(19) (2001), 3309-3333 (DOI 10.1142/S0217751X0100444X, verified against Crossref); arXiv:math-ph/0105039v1 held at library/arxiv-math-ph-0105039v1/."
   },
   {
     "id": "hikami-kirillov2003",
@@ -52319,9 +52449,12 @@
       ]
     },
     "container-title": "Progress of Theoretical and Experimental Physics",
+    "volume": "2015",
+    "issue": "11",
+    "page": "111B01",
     "DOI": "10.1093/ptep/ptv153",
     "URL": "https://doi.org/10.1093/ptep/ptv153",
-    "note": "arXiv:1504.03817. Title, authors and arXiv id from the arXiv abstract page opened in the gauge-Higgs prior-art search (R3-gaugehiggs, 2026-12-18); journal volume and pages not verified there, so omitted. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+    "note": "arXiv:1504.03817; Prog. Theor. Exp. Phys. 2015(11) (2015), 111B01, DOI 10.1093/ptep/ptv153. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
   },
   {
     "id": "arxiv-2301.00125v3",
@@ -53806,6 +53939,7 @@
     },
     "container-title": "Transactions of the American Mathematical Society",
     "volume": "346",
+    "issue": "1",
     "page": "63-116",
     "DOI": "10.1090/S0002-9947-1994-1264148-6",
     "URL": "https://doi.org/10.1090/S0002-9947-1994-1264148-6",
@@ -57039,8 +57173,9 @@
     "container-title": "Algebra i Analiz",
     "volume": "8",
     "issue": "4",
+    "page": "63-74",
     "URL": "https://arxiv.org/abs/q-alg/9503005",
-    "note": "[unreviewed] by agent (claude-opus-5-5) 2026-12-10. arXiv q-alg/9503005 (submitted 1995-03-14), read via arxiv.org: §3, eq. (3.5) writes the Drinfeld-double R-matrix as R_{12,34} = S''_{14} S_{13} S~_{24} S'_{23} (four Heisenberg-double S-factors); the Yang-Baxter equation (3.7) follows from eight pentagon relations ((1.2), (3.2), (3.8)). Journal volume/issue from the mathdoc record AA_1996_8_4_a2 (Algebra i Analiz 8:4, 1996); page range not verified, so omitted. Recorded by reference, held at library/arxiv-q-alg-9503005v1/ (2026-12-19, bean qou-ou7a): arXiv assumed-1991-2003 licence, so no text is held; the PDF goes to litlfred/qou-private uploads (owner ruling 2026-11-25)."
+    "note": "Algebra i Analiz 8(4) (1996), 63-74 (English transl. St. Petersburg Math. J. 8(4) (1997), 585-592); arXiv:q-alg/9503005 (submitted 1995-03-14): §3, eq. (3.5) writes the Drinfeld-double R-matrix as R_{12,34} = S''_{14} S_{13} S~_{24} S'_{23}; the Yang-Baxter equation (3.7) follows from eight pentagon relations ((1.2), (3.2), (3.8)). Recorded by reference (bean qou-ou7a; PDF in litlfred/qou-private uploads)."
   },
   {
     "id": "kashaev-korepanov-sergeev1998",
@@ -57671,7 +57806,7 @@
   },
   {
     "id": "kattan2024",
-    "type": "article",
+    "type": "article-journal",
     "title": "Hecke–Farey coordinates for Bring’s surface",
     "author": [
       {
@@ -57690,8 +57825,13 @@
         ]
       ]
     },
+    "container-title": "Pure Mathematical Sciences",
+    "volume": "13",
+    "issue": "1",
+    "page": "13-27",
+    "DOI": "10.12988/pms.2024.91598",
     "URL": "https://arxiv.org/abs/2402.08782",
-    "note": "PDF library/arxiv-2402.08782v1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record. Verified 2026-11-15 against page 1 of the held PDF (authors, arXiv v1 year)."
+    "note": "PDF library/arxiv-2402.08782v1/ — arXiv:2402.08782; published in Pure Mathematical Sciences 13(1) (2024), 13-27, DOI 10.12988/pms.2024.91598."
   },
   {
     "id": "arxiv-2402.08782v1",
@@ -58010,7 +58150,8 @@
     },
     "container-title": "Physical Review Letters",
     "volume": "16",
-    "page": "255",
+    "issue": "6",
+    "page": "255-257",
     "DOI": "10.1103/PhysRevLett.16.255",
     "URL": "https://doi.org/10.1103/PhysRevLett.16.255"
   },
@@ -59907,7 +60048,8 @@
     },
     "publisher": "B. G. Teubner",
     "URL": "https://archive.org/details/vorlesungenber00kleiuoft",
-    "publisher-place": "Leipzig"
+    "publisher-place": "Leipzig",
+    "note": "Original German edition published by B. G. Teubner, Leipzig (1884); English translation by G. G. Morrice appeared in 1888 (id 'klein1888' retained for cross-ref stability; cf. duplicate entry klein1884ikosaeder)."
   },
   {
     "id": "klein1884ikosaeder",
@@ -61242,9 +61384,11 @@
     "container-title": "Orthogonal Polynomials: Theory and Practice",
     "publisher": "Kluwer Academic Publishers",
     "page": "257-292",
+    "DOI": "10.1007/978-94-009-0555-9_13",
+    "URL": "https://doi.org/10.1007/978-94-009-0555-9_13",
     "publisher-place": "Dordrecht",
-    "collection-title": "NATO ASI Series C",
-    "collection-number": 294,
+    "collection-title": "NATO ASI Series C: Mathematical and Physical Sciences",
+    "collection-number": "294",
     "note": "Survey of the SU_q(2) ↔ little-q-Jacobi-polynomial matrix-coefficient dictionary and the SU_q(2)→E_q(2) contraction sending little-q-Jacobi → q-Bessel (the quantum Mehler–Heine limit). Grounds the QOU home-grown-object ↔ q-special-function dictionary."
   },
   {
@@ -61757,8 +61901,11 @@
     },
     "container-title": "Centaurus",
     "volume": "44",
+    "issue": "1-2",
     "page": "32-114",
-    "note": "The standard historical account of the vortex-atom programme (Helmholtz, Kelvin, Tait, Maxwell, J. J. Thomson and others), 1867 to about 1900. Volume and pages verified 2026-11-22 from the article's first page; DOI not verified here, so omitted."
+    "DOI": "10.1034/j.1600-0498.2002.440102.x",
+    "URL": "https://doi.org/10.1034/j.1600-0498.2002.440102.x",
+    "note": "Centaurus 44(1-2) (2002), 32-114, DOI 10.1034/j.1600-0498.2002.440102.x. The standard historical account of the vortex-atom programme (Helmholtz, Kelvin, Tait, Maxwell, J. J. Thomson and others), 1867 to about 1900."
   },
   {
     "id": "kraehmer2004",
@@ -62848,7 +62995,7 @@
   },
   {
     "id": "kyed2008",
-    "type": "article",
+    "type": "article-journal",
     "title": "$L^2$-Betti numbers of coamenable quantum groups",
     "author": [
       {
@@ -62863,8 +63010,11 @@
         ]
       ]
     },
+    "container-title": "Münster Journal of Mathematics",
+    "volume": "1",
+    "page": "143-179",
     "URL": "https://arxiv.org/abs/0704.1582",
-    "note": "Thm 4.3-4.4: the Kesten criterion of Skandalis, proved by Banica (Representations of compact quantum groups and subfactors, J. reine angew. Math. 509, 1999): a compact quantum group is coamenable iff the dimension n_u of a generating corepresentation lies in the spectrum of Re chi(u). Section 7: A_o(2) is coamenable (Banica 1999, Fusion rules for representations of compact quantum groups, Expo. Math. 17, 5.1). Consumed by FibreCoamenability.lean. Added 2026-12-13 from arXiv 0704.1582v4; journal reference not checked."
+    "note": "Münster J. Math. 1 (2008), 143-179; arXiv:0704.1582v4. Thm 4.3-4.4: the Kesten criterion of Skandalis, proved by Banica (J. Reine Angew. Math. 509, 1999): a compact quantum group is coamenable iff the dimension n_u of a generating corepresentation lies in the spectrum of Re chi(u). Section 7: A_o(2) is coamenable. Consumed by FibreCoamenability.lean."
   },
   {
     "id": "kyed2008-l2-betti-coamenable",
@@ -63585,8 +63735,9 @@
     "publisher": "Secrétariat mathématique, Paris",
     "volume": "19",
     "issue": "2",
+    "page": "1-6",
     "URL": "https://www.numdam.org/item/SDPP_1977-1978__19_2_A14_0/",
-    "note": "Séminaire 1977/78. Distribution relations (Gauss multiplication) and the standard relations among Γ at rational arguments; source of the Rohrlich–Lang conjecture stated as RohrlichLangConjecture (QOU.Transcendental.Zeta.GammaRohrlichLang). Record verified on Numdam (2026-12-04); exposé page range not checked."
+    "note": "Séminaire Delange–Pisot–Poitou 19(2) (1977/78), Exposé no. 40, pp. 1-6 (verified on Numdam SDPP_1977-1978__19_2_A14_0). Distribution relations (Gauss multiplication) and the standard relations among Γ at rational arguments; source of RohrlichLangConjecture (QOU.Transcendental.Zeta.GammaRohrlichLang)."
   },
   {
     "id": "lang2002algebra",
@@ -64778,7 +64929,7 @@
   },
   {
     "id": "lebed2013-braided-systems",
-    "type": "article",
+    "type": "article-journal",
     "title": "Braided Systems: a Unified Treatment of Algebraic Structures with Several Operations",
     "author": [
       {
@@ -64789,10 +64940,15 @@
     "issued": {
       "date-parts": [
         [
-          2013
+          2017
         ]
       ]
     },
+    "container-title": "Homology, Homotopy and Applications",
+    "volume": "19",
+    "issue": "2",
+    "page": "141-174",
+    "DOI": "10.4310/HHA.2017.v19.n2.a9",
     "URL": "https://arxiv.org/abs/1305.0944",
     "note": "arXiv:1305.0944. Associativity, Leibniz, self-distributivity and bialgebra compatibility as (mixed) braid relations."
   },
@@ -65121,8 +65277,10 @@
     },
     "container-title": "Physical Review",
     "volume": "104",
-    "page": "254",
+    "issue": "1",
+    "page": "254-258",
     "DOI": "10.1103/PhysRev.104.254",
+    "URL": "https://doi.org/10.1103/PhysRev.104.254",
     "note": "Upload PhysRev.104.254.pdf; DOI matches the upload file name. Ingested 2026-11-15 and held at library/lee-yang-1956-physrev-104-254/ from the owner upload (commit 947381c, epic qou-s4ws). Metadata read from page 1 of the PDF; nothing added from memory. HUMAN-REVIEW: unreviewed."
   },
   {
@@ -67340,9 +67498,12 @@
       ]
     },
     "container-title": "Physics Letters B",
+    "volume": "378",
+    "issue": "1-4",
+    "page": "313-318",
     "DOI": "10.1016/0370-2693(96)00386-3",
     "URL": "https://doi.org/10.1016/0370-2693(96)00386-3",
-    "note": "arXiv:hep-ph/9602366. Read from arXiv abs 2026-12-18 (T6-lit); journal from DOI prefix; volume/pages UNVERIFIED. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+    "note": "Phys. Lett. B 378(1-4) (1996), 313-318, DOI 10.1016/0370-2693(96)00386-3; arXiv:hep-ph/9602366. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
   },
   {
     "id": "leutwyler2009-light-quark-masses",
@@ -68939,6 +69100,7 @@
     },
     "container-title": "SciPost Physics",
     "volume": "8",
+    "issue": "1",
     "page": "009",
     "DOI": "10.21468/SciPostPhys.8.1.009",
     "URL": "https://arxiv.org/abs/1907.00514",
@@ -70070,6 +70232,8 @@
       ]
     },
     "publisher": "Cambridge University Press",
+    "DOI": "10.1017/9781316672815",
+    "URL": "https://doi.org/10.1017/9781316672815",
     "publisher-place": "Cambridge",
     "note": "Cited in the module docstrings of lean/MathlibExt/Electrical (front F7, 2026-11-30); metadata as given there."
   },
@@ -71748,23 +71912,6 @@
     "note": "arXiv:2312.00624"
   },
   {
-    "id": "mario2023",
-    "type": "article",
-    "title": "On the structure of wave functions in complex Chern–Simons theory",
-    "author": [
-      {
-        "family": "Mariño",
-        "given": "Marcos"
-      },
-      {
-        "family": "Rella",
-        "given": "Claudia"
-      }
-    ],
-    "URL": "https://arxiv.org/abs/2312.00624",
-    "note": "PDF library/arxiv-2312.00624v1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
-  },
-  {
     "id": "arxiv-2302.08363v2",
     "type": "article-journal",
     "title": "On the structure of trans-series in quantum field theory",
@@ -71795,6 +71942,34 @@
     "DOI": "10.3842/SIGMA.2025.065",
     "URL": "https://arxiv.org/abs/2302.08363",
     "note": "PDF library/arxiv-2302.08363v2/ — registered from library intake; journal reference SIGMA 21 (2025) 065, Bibliographic fields verified 2026-12-29 against the DOI record."
+  },
+  {
+    "id": "mario2023",
+    "type": "article-journal",
+    "title": "On the structure of wave functions in complex Chern–Simons theory",
+    "author": [
+      {
+        "family": "Mariño",
+        "given": "Marcos"
+      },
+      {
+        "family": "Rella",
+        "given": "Claudia"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "Symmetry, Integrability and Geometry: Methods and Applications",
+    "volume": "22",
+    "page": "002",
+    "DOI": "10.3842/SIGMA.2026.002",
+    "URL": "https://arxiv.org/abs/2312.00624",
+    "note": "PDF library/arxiv-2312.00624v1/ — arXiv:2312.00624 (2023); published in SIGMA 22 (2026), 002, 45 pp., DOI 10.3842/SIGMA.2026.002 (key retains preprint year 2023)."
   },
   {
     "id": "mariscotti1969",
@@ -73035,7 +73210,10 @@
       ]
     },
     "container-title": "Proceedings of Symposia in Pure Mathematics",
-    "note": "Author and title written at the citing site: `-- Ref: [mckay1980graphs] McKay, Graphs, singularities, finite groups` (BraidsAndKnots/S5SO3FiberAction.lean:609, paired with [klein1888]). Cited for the McKay correspondence between the 9 irreducible representations of the binary icosahedral group 2I and the 9 nodes of the affine E8 Dynkin diagram, with dimensions equal to the Coxeter marks. Year 1980 from the key. UNVERIFIED: volume and page range — omitted rather than guessed. Registered by the dangling-citation drain, bean qou-ghy5."
+    "publisher": "American Mathematical Society",
+    "volume": "37",
+    "page": "183-186",
+    "note": "In The Santa Cruz Conference on Finite Groups (Univ. California, Santa Cruz, Calif., 1979), Proc. Sympos. Pure Math. 37, Amer. Math. Soc., Providence, R.I. (1980), pp. 183-186. Cited for the McKay correspondence between the 9 irreducible representations of the binary icosahedral group 2I and the 9 nodes of the affine E8 Dynkin diagram."
   },
   {
     "id": "mclaughlin2008",
@@ -73795,6 +73973,8 @@
     "container-title": "Algebraic & Geometric Topology",
     "volume": "3",
     "page": "557-568",
+    "DOI": "10.2140/agt.2003.3.557",
+    "URL": "https://doi.org/10.2140/agt.2003.3.557",
     "note": "PDF library/0110001v3/ — Title and authors read from the AGT banner page."
   },
   {
@@ -74395,6 +74575,7 @@
     },
     "container-title": "Annals of Mathematics",
     "volume": "59",
+    "issue": "2",
     "page": "177-195",
     "DOI": "10.2307/1969685",
     "URL": "https://doi.org/10.2307/1969685",
@@ -75541,7 +75722,9 @@
     },
     "container-title": "Journal für die reine und angewandte Mathematik",
     "volume": "550",
-    "page": "141-167"
+    "page": "141-167",
+    "DOI": "10.1515/crll.2002.070",
+    "URL": "https://doi.org/10.1515/crll.2002.070"
   },
   {
     "id": "morishita2012",
@@ -75638,33 +75821,6 @@
     "note": "PDF library/90-1-219/"
   },
   {
-    "id": "morita2011",
-    "type": "article",
-    "title": "A Connection Formula of the Hahn-Exton q-Bessel Function",
-    "author": [
-      {
-        "family": "Morita",
-        "given": "Takeshi"
-      }
-    ],
-    "DOI": "10.3842/SIGMA.2011.115",
-    "URL": "https://arxiv.org/abs/1105.1998",
-    "note": "PDF library/arxiv-1105.1998v3/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
-  },
-  {
-    "id": "morita2012",
-    "type": "article",
-    "title": "On local solutions of the Ramanujan equation and their connection formulae",
-    "author": [
-      {
-        "family": "MORITA",
-        "given": "Takeshi"
-      }
-    ],
-    "URL": "https://arxiv.org/abs/1203.3404",
-    "note": "PDF library/arxiv-1203.3404v1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
-  },
-  {
     "id": "morita2014",
     "type": "article",
     "title": "The Stokes phenomenon for the Ramanujan’s q-difference equation and its higher order extension",
@@ -75698,6 +75854,30 @@
     "note": "PDF library/arxiv-1104.0755v2/"
   },
   {
+    "id": "morita2011",
+    "type": "article-journal",
+    "title": "A Connection Formula of the Hahn-Exton q-Bessel Function",
+    "author": [
+      {
+        "family": "Morita",
+        "given": "Takeshi"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "container-title": "Symmetry, Integrability and Geometry: Methods and Applications",
+    "volume": "7",
+    "page": "115",
+    "DOI": "10.3842/SIGMA.2011.115",
+    "URL": "https://arxiv.org/abs/1105.1998",
+    "note": "SIGMA 7 (2011), 115, 11 pages (DOI 10.3842/SIGMA.2011.115, verified against Crossref); held copy at library/arxiv-1105.1998v3/."
+  },
+  {
     "id": "morita2012b",
     "type": "article",
     "title": "An asymptotic formula of the divergent bilateral basic hypergeometric series",
@@ -75716,6 +75896,26 @@
     },
     "URL": "https://arxiv.org/abs/1205.1453",
     "note": "arXiv:1205.1453 (v2). Registered 2026-09-07 from the title page, owner upload for the Stokes / q-difference arc. The divergent bilateral series 1ψ0(a;−;q,x) is the formal solution (eq. 20) of the degenerate first-order q-difference equation ((1/q − ax)σ_q + x) u = 0 (eq. 19); Thm 1 (§3.2): its first-kind q-Borel–Laplace resummation in the direction λ equals an explicit product of theta quotients θ(aqλ)/θ(qλ) · θ(ax/λ)/θ(x/λ) times 1/(1/ax;q)_∞, valid off the q-spiral [−λ;q]; Cor 1: the connection coefficient C(x;q) is q-elliptic; Thm 2 (§4): the q → 1 limit recovers the bilateral hypergeometric 1H0. A worked precedent, alongside morita2014, in which the summation-direction dependence of a q-Borel–Laplace resummation sits entirely in a theta quotient — the shape bean qou-wgnx's route (a) needs for the C1 connection matrix."
+  },
+  {
+    "id": "morita2012",
+    "type": "article",
+    "title": "On local solutions of the Ramanujan equation and their connection formulae",
+    "author": [
+      {
+        "family": "Morita",
+        "given": "Takeshi"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/1203.3404",
+    "note": "arXiv:1203.3404v1 [math.CA], 15 Mar 2012, held at library/arxiv-1203.3404v1/. A revised journal version appeared in The Ramanujan Journal 34(3) (2014), 329-346 (DOI 10.1007/s11139-013-9519-6); preprint metadata retained here to match the held 2012 copy."
   },
   {
     "id": "arxiv-1104.0755v2",
@@ -76990,19 +77190,6 @@
     "note": "arXiv:math/0405126"
   },
   {
-    "id": "murakami2004a",
-    "type": "article",
-    "title": "ASYMPTOTIC BEHAVIORS OF THE COLORED JONES POLYNOMIALS OF A TORUS KNOT",
-    "author": [
-      {
-        "family": "MURAKAMI",
-        "given": "HITOSHI"
-      }
-    ],
-    "URL": "https://arxiv.org/abs/math/0405126",
-    "note": "PDF library/arxiv-math-0405126v1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record. Published as Internat. J. Math. 15 (2004) 547-555. Theorem 1.1: for the torus knot $T(a,b)$ and $r$ near 1, $r \\notin \\mathbb{R}$, the limit of $J_N(T(a,b); e^{2\\pi i r/N})$ is $1/\\Delta(T(a,b); e^{2\\pi i r})$ (inverse Alexander polynomial) for $\\mathrm{Im}\\,r < 0$, and grows exponentially with exponent $(1 - 1/(2abr) - abr/2)\\pi i$ (pure Chern-Simons phase family) for $\\mathrm{Im}\\,r > 0$ — discontinuous across real $r$ (Remark 1.2), so torus-knot colored-Jones asymptotics admit NO volume/CS extraction (contrast the figure-eight); at $r = 1$ growth is polynomial $\\sim N^{3/2}$ (Kashaev-Tirkkonen), matching Gromov norm 0. This is the citable published invariant behind the corpus position that torus knots carry no volume-route mass (rem:torus-knot-zero-volume-via-reeb, TorusKnotMass.lean, the 2026-06-30 muon-ID ruling). Two-branch statement verified against the PDF in folio/bib-qa-verifications.json (2026-08-08 assessment)."
-  },
-  {
     "id": "arxiv-2109.04664v4",
     "type": "article-journal",
     "title": "ON THE ASYMPTOTIC BEHAVIOR OF THE COLORED JONES POLYNOMIAL OF THE FIGURE-EIGHT KNOT ASSOCIATED WITH A REAL NUMBER",
@@ -77168,17 +77355,13 @@
     "note": "Experiment. Math. 11 (2002), no. 3, 427-435; arXiv:math/0108087. Formulates the Complexified Volume Conjecture 2*pi * lim_{N->inf} log J_N(K; exp(2*pi*i/N)) / N = Vol(K) + i*CS(K) (cited as [49] in murakami2008-acta-vietnam Conjecture 2.2), complementing the real-modulus Conjecture 5.1 of murakami-murakami2001. Verified via Crossref API & library/0803219 (2026-11-28). Held at library/0803219/."
   },
   {
-    "id": "murakami2004",
-    "type": "article",
-    "title": "The colored Jones polynomials of the figure-eight knot and its Dehn surgery spaces",
+    "id": "murakami2004a",
+    "type": "article-journal",
+    "title": "Asymptotic behaviors of the colored Jones polynomials of a torus knot",
     "author": [
       {
         "family": "Murakami",
         "given": "Hitoshi"
-      },
-      {
-        "family": "Yokota",
-        "given": "Yoshiyuki"
       }
     ],
     "issued": {
@@ -77188,8 +77371,13 @@
         ]
       ]
     },
-    "URL": "https://arxiv.org/abs/math/0401084",
-    "note": "arXiv:math/0401084. Title and authors read from the held v3 (library/arxiv-math-0401084v3, dated 9 Mar 2006); v1 was titled 'Some limits of the colored Jones polynomials of the figure-eight knot', single author. The corpus cites it for the deformed volume-conjecture normalisation q_eval = exp((u + 2*pi*i)/N), confirmed verbatim in Thm 2.2 of v3 (with Cor. 2.4 for the Dehn-surgery volume and Chern-Simons)."
+    "container-title": "International Journal of Mathematics",
+    "volume": "15",
+    "issue": "6",
+    "page": "547-555",
+    "DOI": "10.1142/S0129167X04002454",
+    "URL": "https://arxiv.org/abs/math/0405126",
+    "note": "Internat. J. Math. 15(6) (2004), 547-555 (DOI 10.1142/S0129167X04002454, verified against Crossref); arXiv:math/0405126v1 held at library/arxiv-math-0405126v1/. Theorem 1.1: for the torus knot $T(a,b)$ and $r$ near 1, $r \\notin \\mathbb{R}$, the limit of $J_N(T(a,b); e^{2\\pi i r/N})$ is $1/\\Delta(T(a,b); e^{2\\pi i r})$ (inverse Alexander polynomial) for $\\mathrm{Im}\\,r < 0$, and grows exponentially with exponent $(1 - 1/(2abr) - abr/2)\\pi i$ (pure Chern-Simons phase family) for $\\mathrm{Im}\\,r > 0$ — discontinuous across real $r$ (Remark 1.2), so torus-knot colored-Jones asymptotics admit NO volume/CS extraction (contrast the figure-eight); at $r = 1$ growth is polynomial $\\sim N^{3/2}$ (Kashaev-Tirkkonen), matching Gromov norm 0. This is the citable published invariant behind the corpus position that torus knots carry no volume-route mass (rem:torus-knot-zero-volume-via-reeb, TorusKnotMass.lean, the 2026-06-30 muon-ID ruling). Two-branch statement verified against the PDF in folio/bib-qa-verifications.json (2026-08-08 assessment)."
   },
   {
     "id": "murakami2006",
@@ -77217,6 +77405,34 @@
     "note": "PDF library/arxiv-math-0603217v3/ — registered from library intake; arXiv:math/0603217 (2006). Bibliographic fields verified 2026-12-29 against Crossref (DOI 10.1016/j.aim.2006.09.005): Adv. Math. 211(2) 678-683 (2007)."
   },
   {
+    "id": "murakami2004",
+    "type": "article-journal",
+    "title": "The colored Jones polynomials of the figure-eight knot and its Dehn surgery spaces",
+    "author": [
+      {
+        "family": "Murakami",
+        "given": "Hitoshi"
+      },
+      {
+        "family": "Yokota",
+        "given": "Yoshiyuki"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2007
+        ]
+      ]
+    },
+    "container-title": "Journal für die reine und angewandte Mathematik",
+    "volume": "607",
+    "page": "47-68",
+    "DOI": "10.1515/CRELLE.2007.045",
+    "URL": "https://arxiv.org/abs/math/0401084",
+    "note": "arXiv:math/0401084 (key retains v1 year 2004; held v3 at library/arxiv-math-0401084v3); published in J. Reine Angew. Math. 607 (2007), 47-68, DOI 10.1515/CRELLE.2007.045. Cited for the deformed volume-conjecture normalisation q_eval = exp((u + 2*pi*i)/N) in Thm 2.2 (with Cor. 2.4 for the Dehn-surgery volume and Chern-Simons)."
+  },
+  {
     "id": "murakami2008-acta-vietnam",
     "type": "article-journal",
     "title": "An introduction to the volume conjecture and its generalizations",
@@ -77241,7 +77457,7 @@
   },
   {
     "id": "murakami-h2010",
-    "type": "article",
+    "type": "chapter",
     "title": "An introduction to the volume conjecture",
     "author": [
       {
@@ -77252,12 +77468,18 @@
     "issued": {
       "date-parts": [
         [
-          2010
+          2011
         ]
       ]
     },
+    "container-title": "Interactions Between Hyperbolic Geometry, Quantum Topology and Number Theory",
+    "publisher": "American Mathematical Society",
+    "volume": "541",
+    "page": "1-40",
+    "DOI": "10.1090/conm/541",
     "URL": "https://arxiv.org/abs/1002.0126",
-    "note": "PDF library/arxiv-1002.0126v1/ — Hitoshi Murakami, 'An introduction to the volume conjecture' (arXiv:1002.0126 [math.GT], 2010; published in Interactions Between Hyperbolic Geometry, Quantum Topology and Number Theory, Contemp. Math. 541, AMS, 2011, pp. 1-40). Recorded per bean qou-ni2p: an earlier automated intake heuristic mis-joined this survey onto faddeev_kashaev1994 (which already held its true 1993/1994 Mod. Phys. Lett. A upload); `scripts/sync-references-library.py` now warns whenever two non-duplicate library directories claim the same reference id."
+    "note": "PDF library/arxiv-1002.0126v1/ — Hitoshi Murakami, 'An introduction to the volume conjecture' (arXiv:1002.0126 [math.GT], 2010; published in Interactions Between Hyperbolic Geometry, Quantum Topology and Number Theory, Contemp. Math. 541, AMS, 2011, pp. 1-40). Recorded per bean qou-ni2p: an earlier automated intake heuristic mis-joined this survey onto faddeev_kashaev1994 (which already held its true 1993/1994 Mod. Phys. Lett. A upload); `scripts/sync-references-library.py` now warns whenever two non-duplicate library directories claim the same reference id.",
+    "collection-title": "Contemporary Mathematics"
   },
   {
     "id": "murakami-h2011",
@@ -79054,6 +79276,7 @@
     "container-title": "Kongelige Danske Videnskabernes Selskab, Matematisk-fysiske Meddelelser",
     "volume": "29",
     "issue": "16",
+    "page": "1-68",
     "note": "Axially deformed single-particle well: a spherical j level splits into (2j+1)/2 Kramers doublets labelled by Omega. Record checked 2026-12-05 at lup.lub.lu.se/record/4941137. Cited by QOU/Nuclear/DeformedShellQuadrupole.lean (bean qou-jn4w, D18). Light ingest: citation only."
   },
   {
@@ -79550,7 +79773,7 @@
   {
     "id": "nogga2003",
     "type": "article-journal",
-    "title": "The three-nucleon bound state using realistic potential models",
+    "title": "Three-nucleon bound states using realistic potential models",
     "author": [
       {
         "family": "Nogga",
@@ -79588,9 +79811,13 @@
         ]
       ]
     },
+    "container-title": "Physical Review C",
+    "volume": "67",
+    "issue": "3",
+    "page": "034004",
     "DOI": "10.1103/PhysRevC.67.034004",
     "URL": "https://arxiv.org/abs/nucl-th/0202037",
-    "note": "arXiv:nucl-th/0202037. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI inferred from DOI (Phys. Rev. C 67, 034004 (inferred from DOI)). Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou."
+    "note": "Phys. Rev. C 67(3) (2003), 034004 (DOI 10.1103/PhysRevC.67.034004, verified against APS/Crossref); arXiv:nucl-th/0202037. Light ingest (owner 2026-12-04): citation only, no full text in public qou."
   },
   {
     "id": "nolen-schiffer1969",
@@ -80396,8 +80623,10 @@
     },
     "container-title": "Quantum Topology",
     "volume": "7",
+    "issue": "4",
     "page": "669-735",
     "DOI": "10.4171/QT/83",
+    "URL": "https://doi.org/10.4171/QT/83",
     "note": "PDF library/104171-qt-83/ — The PUBLISHED version. library/ki52/ holds a preprint of the same paper; the two are one work in two copies."
   },
   {
@@ -80420,7 +80649,9 @@
     "container-title": "International Journal of Mathematics",
     "volume": "28",
     "issue": "13",
+    "page": "1750096",
     "DOI": "10.1142/S0129167X17500963",
+    "URL": "https://doi.org/10.1142/S0129167X17500963",
     "number": "1750096",
     "note": "[unreviewed] by agent (claude-opus-5-5) 2026-12-10. Volume, issue, article number from T. Ohtsuki's publication list (143 pp.); DOI from the World Scientific record. Leading terms give the volume and Chern-Simons invariant, via a 4-variable saddle point method. Full text not ingested (publisher host not reachable from this session). ACCESS (checked 2026-12-27): publisher copy (World Scientific) paywalled; no arXiv version found by author/title search of the arXiv API. Needs an owner-supplied PDF if a result is relied on."
   },
@@ -81128,8 +81359,10 @@
     },
     "container-title": "Communications in Mathematical Physics",
     "volume": "42",
+    "issue": "3",
     "page": "281-305",
-    "DOI": "10.1007/BF01608978"
+    "DOI": "10.1007/BF01608978",
+    "URL": "https://doi.org/10.1007/BF01608978"
   },
   {
     "id": "ostrik1997",
@@ -81316,7 +81549,7 @@
   },
   {
     "id": "pak2014-catalan",
-    "type": "article",
+    "type": "chapter",
     "title": "History of Catalan numbers",
     "author": [
       {
@@ -81327,12 +81560,16 @@
     "issued": {
       "date-parts": [
         [
-          2014
+          2015
         ]
       ]
     },
+    "container-title": "Catalan Numbers",
+    "publisher": "Cambridge University Press",
+    "page": "177-190",
+    "DOI": "10.1017/CBO9781139871495",
     "URL": "https://arxiv.org/abs/1408.5711",
-    "note": "Read 2026-12-29: Mingantu, Euler, Segner and Catalan with dates."
+    "note": "Appendix B (pp. 177-190) of Richard P. Stanley, Catalan Numbers, Cambridge University Press (2015), DOI 10.1017/CBO9781139871495; expanded preprint at arXiv:1408.5711. Read 2026-12-29: Mingantu, Euler, Segner and Catalan with dates."
   },
   {
     "id": "arxiv-1907.03683v4",
@@ -81606,6 +81843,7 @@
     "container-title": "Inventiones Mathematicae",
     "volume": "171",
     "page": "123-174",
+    "DOI": "10.1007/s00222-007-0073-y",
     "URL": "https://arxiv.org/abs/math/0506078",
     "note": "Function-field period conjecture for t-motives."
   },
@@ -82458,7 +82696,6 @@
     },
     "publisher": "Bodley Head",
     "ISBN": "978-0-224-08036-1",
-    "URL": "https://en.wikipedia.org/wiki/Cycles_of_Time",
     "publisher-place": "London"
   },
   {
@@ -88663,9 +88900,13 @@
       ]
     },
     "publisher": "Springer",
+    "DOI": "10.1007/978-1-4757-6804-6",
     "ISBN": "978-0-387-95067-9",
+    "URL": "https://doi.org/10.1007/978-1-4757-6804-6",
     "publisher-place": "New York",
-    "edition": "2nd"
+    "edition": "2",
+    "collection-title": "Graduate Texts in Mathematics",
+    "collection-number": "203"
   },
   {
     "id": "sahai2024",
@@ -89207,8 +89448,10 @@
     },
     "container-title": "Physics Letters B",
     "volume": "407",
+    "issue": "2",
     "page": "103-109",
     "DOI": "10.1016/S0370-2693(97)00711-9",
+    "URL": "https://doi.org/10.1016/S0370-2693(97)00711-9",
     "note": "Empirical extraction of the Wigner energy term $\\Delta_W \\approx 6.3$ MeV in the nuclear mass formula, attributed to T=0 isoscalar proton-neutron pairing."
   },
   {
@@ -91426,7 +91669,11 @@
       ]
     },
     "publisher": "Springer",
-    "note": "Title is quoted verbatim at all six citing sites, which cite it for two distinct facts: Schur's lemma (MatrixSchurCommutant, SchurInvariantFormProportional, GaugeGroupThreeScale, InvariantFormTransport) and the Tits deformation theorem (CanonicalTitsIso, TauS5EquivarianceReduction). Author from the key and the title; year 1977 from the key, consistent with the English GTM edition. UNVERIFIED: publisher, series/volume, edition, ISBN — no publisher record was reachable (egress closed, 2026-08-23). No DOI/URL claimed. Registered by the dangling-citation drain, bean qou-ghy5."
+    "DOI": "10.1007/978-1-4684-9458-7",
+    "URL": "https://doi.org/10.1007/978-1-4684-9458-7",
+    "note": "Springer Graduate Texts in Mathematics 42 (1977), DOI 10.1007/978-1-4684-9458-7. Cited for Schur's lemma (MatrixSchurCommutant, SchurInvariantFormProportional, GaugeGroupThreeScale, InvariantFormTransport) and the Tits deformation theorem (CanonicalTitsIso, TauS5EquivarianceReduction).",
+    "collection-title": "Graduate Texts in Mathematics",
+    "collection-number": "42"
   },
   {
     "id": "serre1980",
@@ -92449,6 +92696,7 @@
     "container-title": "Historia Mathematica",
     "volume": "12",
     "page": "229-244",
+    "DOI": "10.1016/0315-0860(85)90021-7",
     "URL": "https://courses.cs.cornell.edu/cs2110/2017fa/L25-Fibonacci/Singh-so-called-Fibs.pdf",
     "note": "Read 2026-12-29 at the URL: Virahanka between about 600 and 800, Gopala before 1135, Hemachandra about 1150."
   },
@@ -92775,26 +93023,6 @@
     "note": "arXiv:math/0411647"
   },
   {
-    "id": "sniady2006asymptotics",
-    "type": "article",
-    "title": "Asymptotics of characters of symmetric groups, genus expansion and free probability",
-    "author": [
-      {
-        "family": "Śniady",
-        "given": "Piotr"
-      }
-    ],
-    "issued": {
-      "date-parts": [
-        [
-          2005
-        ]
-      ]
-    },
-    "URL": "https://arxiv.org/abs/math/0411647",
-    "note": "arXiv:math/0411647v2 [math.CO], 21 Oct 2005. Author, title, arXiv id and preprint date read directly off library/arxiv-math-0411647v2/0411647v2.pdf. The corpus elsewhere asserts a published version in Probab. Theory Relat. Fields 136 (2006) 263-297, DOI 10.1007/s00440-005-0479-7 - that journal metadata is NOT recorded here because it could not be verified in-session (arxiv.org and doi.org are egress-blocked from the agent sandbox) and the local PDF is the preprint. A reader with network access should confirm and promote this entry to article-journal. Consumed for Thm 4.14 (the Sigma-hat_3 = R_4 + R_2 identity that wlambda_covariance_kernel_frontier.py verifies numerically) and Prop 3.4 (deg Sigma_pi = n - 2*genus(pi))."
-  },
-  {
     "id": "sniady2005",
     "type": "article-journal",
     "title": "Gaussian fluctuations of characters of symmetric groups and of Young diagrams",
@@ -92818,6 +93046,31 @@
     "DOI": "10.1007/s00440-005-0483-y",
     "URL": "https://doi.org/10.1007/s00440-005-0483-y",
     "note": "arXiv:math/0501112 [math.CO]. Crossref-verified DOI 10.1007/s00440-005-0483-y. Held at library/arxiv-math-0501112v3/. Rated supporting in the bean qou-jl8h library relevance triage (Gaussian fluctuations of S_n characters)."
+  },
+  {
+    "id": "sniady2006asymptotics",
+    "type": "article-journal",
+    "title": "Asymptotics of characters of symmetric groups, genus expansion and free probability",
+    "author": [
+      {
+        "family": "Śniady",
+        "given": "Piotr"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2006
+        ]
+      ]
+    },
+    "container-title": "Discrete Mathematics",
+    "volume": "306",
+    "issue": "7",
+    "page": "624-665",
+    "DOI": "10.1016/j.disc.2006.02.004",
+    "URL": "https://arxiv.org/abs/math/0411647",
+    "note": "Published in Discrete Mathematics 306(7) (2006), 624-665 (DOI 10.1016/j.disc.2006.02.004, verified against Crossref); preprint arXiv:math/0411647v2 [math.CO], 21 Oct 2005, held at library/arxiv-math-0411647v2/0411647v2.pdf (Theorem 4.14 and Proposition 3.4 numbering verified on the held preprint). Note: an earlier corpus note conflated this paper with Śniady's companion article 'Gaussian fluctuations of characters of symmetric groups and of Young diagrams', Probab. Theory Relat. Fields 136(2) (2006), 263-297 (DOI 10.1007/s00440-005-0483-y, arXiv:math/0411428), and cited DOI 10.1007/s00440-005-0479-7 (which belongs to Berestycki and Durrett 2006)."
   },
   {
     "id": "arxiv-2608.06005v2",
@@ -95269,15 +95522,22 @@
   {
     "id": "takata2004",
     "type": "article",
-    "title": "THE COLORED JONES POLYNOMIAL AND THE A-POLYNOMIAL FOR TWIST KNOTS",
+    "title": "The colored Jones polynomial and the A-polynomial for twist knots",
     "author": [
       {
-        "family": "TAKATA",
-        "given": "TOSHIE"
+        "family": "Takata",
+        "given": "Toshie"
       }
     ],
+    "issued": {
+      "date-parts": [
+        [
+          2004
+        ]
+      ]
+    },
     "URL": "https://arxiv.org/abs/math/0401068",
-    "note": "PDF library/arxiv-math-0401068v1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+    "note": "arXiv:math/0401068v1 [math.GT], 9 Jan 2004. Held copy at library/arxiv-math-0401068v1/0401068v1.pdf; author, title, and submission year verified from the held preprint."
   },
   {
     "id": "takata2008",
@@ -100823,7 +101083,10 @@
     "container-title": "Pure and Applied Mathematics Quarterly",
     "volume": "2",
     "issue": "2",
-    "note": "Survey of transcendence and algebraic independence of periods, including Gamma values at rational points. Cited in the Rohrlich-Lang literature check, docs/audits/2026-12-04-rohrlich-lang-gaps-literature.md. Title and venue checked via web search (2026-12-04); full text not read, pages not checked."
+    "page": "435-463",
+    "DOI": "10.4310/PAMQ.2006.v2.n2.a3",
+    "URL": "https://doi.org/10.4310/PAMQ.2006.v2.n2.a3",
+    "note": "Pure Appl. Math. Q. 2(2) (2006), 435-463, DOI 10.4310/PAMQ.2006.v2.n2.a3. Survey of transcendence and algebraic independence of periods, including Gamma values at rational points. Cited in the Rohrlich-Lang literature check, docs/audits/2026-12-04-rohrlich-lang-gaps-literature.md."
   },
   {
     "id": "waldschmidt2009-auxiliary-functions-transcendence",
@@ -101260,7 +101523,7 @@
     "page": "543-574",
     "DOI": "10.1007/s00209-016-1666-1",
     "URL": "https://arxiv.org/abs/1503.09185",
-    "note": "The universal quantum groups coacting on the dimension-2 Artin–Schelter regular algebra in n generators (a quotient of the free algebra by one non-degenerate quadratic relation, the quantum symmetric algebra of a Bichon fibre) have finite Gelfand–Kirillov dimension if and only if n = 2 (abstract; Theorem 0.3). Cited for named choice N46 (conj:fibre-polynomial-growth). Added 2026-12-07. Verified 2026-12-07 against the Springer publisher record: Math. Z. 284(1) (2016), pp. 543-574, DOI 10.1007/s00209-016-1666-1; arXiv preprint 1503.09185."
+    "note": "The universal quantum groups coacting on global-dimension-2 Gorenstein quadratic regular algebras in n generators (quotients of the free algebra by one non-degenerate quadratic relation, Artin–Schelter regular for n = 2 and Zhang's non-Noetherian regular algebras for n >= 3) have finite Gelfand–Kirillov dimension if and only if n = 2 (abstract; Theorem 0.3). Cited for named choice N46 (conj:fibre-polynomial-growth). Added 2026-12-07. Verified 2026-12-07 against the Springer publisher record: Math. Z. 284(1) (2016), pp. 543-574, DOI 10.1007/s00209-016-1666-1; arXiv preprint 1503.09185."
   },
   {
     "id": "wang2023",
@@ -102787,7 +103050,7 @@
   },
   {
     "id": "willand2013",
-    "type": "article",
+    "type": "article-journal",
     "title": "Norm-conserving pseudopotentials with chemical accuracy compared to all-electron calculations",
     "author": [
       {
@@ -102830,8 +103093,13 @@
         ]
       ]
     },
+    "container-title": "The Journal of Chemical Physics",
+    "volume": "138",
+    "issue": "10",
+    "page": "104109",
+    "DOI": "10.1063/1.4793260",
     "URL": "https://arxiv.org/abs/1212.6011",
-    "note": "ACCESS: light ingest. arXiv:1212.6011v2 [physics.chem-ph], 1 Mar 2013, identified from the first page; journal reference not verified here. Owner upload 2026-12-13 (conductance reviews); PDF held in litlfred/qou-private commit aef1021b4 (uploads/1212.6011v2.pdf), not committed here."
+    "note": "ACCESS: light ingest. J. Chem. Phys. 138(10), 104109 (2013), DOI 10.1063/1.4793260; arXiv:1212.6011v2 [physics.chem-ph]. Owner upload 2026-12-13 (conductance reviews); PDF held in litlfred/qou-private commit aef1021b4 (uploads/1212.6011v2.pdf), not committed here."
   },
   {
     "id": "arxiv-0707.2052v1",
@@ -105087,6 +105355,9 @@
     },
     "container-title": "Journal of Noncommutative Geometry",
     "volume": "8",
+    "issue": "4",
+    "page": "1083-1099",
+    "DOI": "10.4171/JNCG/179",
     "URL": "https://arxiv.org/abs/1109.1919",
     "note": "arXiv:1109.1919. PDF library/arxiv-1109.1919v3/1109.1919v3.pdf. Descent data in cosimplicial crossed groupoids; a weak equivalence induces a bijection on gauge classes of descent data (Thm 0.1 / 2.4). Ingested 2026-09-05 (owner upload ad60e3f2)."
   },
@@ -106268,7 +106539,7 @@
     "issue": "6",
     "page": "1645-1653",
     "DOI": "10.1090/S0002-9939-98-04480-3",
-    "note": "Classifies the Artin–Schelter regular algebras of global dimension 2: k<x_1..x_n>/(sum E_ij x_i x_j) with E invertible, n >= 2; Noetherian (equivalently of finite GK dimension) exactly when n = 2. Cited by condition 3(b) of def:quantum-observable-universe (added 2026-12-18). Bibliographic data not yet checked against the publisher record."
+    "note": "Proc. Amer. Math. Soc. 126(6) (1998), 1645-1653 (DOI 10.1090/S0002-9939-98-04480-3, verified against Crossref). Classifies connected graded global-dimension-2 algebras k<x_1..x_n>/(sum E_ij x_i x_j) with E invertible, n >= 2: all are Zhang (non-Noetherian) regular of global dimension 2, and they are Noetherian / of finite GK dimension (hence Artin-Schelter regular, which requires polynomial growth) if and only if n = 2. Cited by condition 3(b) of def:quantum-observable-universe."
   },
   {
     "id": "arxiv-2409.09372v4",

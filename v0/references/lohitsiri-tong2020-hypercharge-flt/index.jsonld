@@ -23,6 +23,7 @@
   "dcterms:issued": "2020",
   "dcterms:isPartOf": "SciPost Physics",
   "bibo:volume": "8",
+  "bibo:issue": "1",
   "bibo:pages": "009",
   "bibo:doi": "10.21468/SciPostPhys.8.1.009",
   "dcterms:identifier": "https://arxiv.org/abs/1907.00514"

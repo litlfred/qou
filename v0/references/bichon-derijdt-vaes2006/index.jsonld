@@ -24,6 +24,8 @@
   "dcterms:issued": "2006",
   "dcterms:isPartOf": "Communications in Mathematical Physics",
   "bibo:volume": "262",
+  "bibo:issue": "3",
   "bibo:pages": "703-728",
+  "bibo:doi": "10.1007/s00220-005-1442-2",
   "dcterms:identifier": "https://arxiv.org/abs/math/0502018"
 }

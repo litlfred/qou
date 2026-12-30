@@ -22,5 +22,6 @@
   "dcterms:issued": "1955",
   "dcterms:isPartOf": "Kongelige Danske Videnskabernes Selskab, Matematisk-fysiske Meddelelser",
   "bibo:volume": "29",
-  "bibo:issue": "16"
+  "bibo:issue": "16",
+  "bibo:pages": "1-68"
 }

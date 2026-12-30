@@ -21,6 +21,9 @@
   ],
   "dcterms:issued": "1996",
   "dcterms:isPartOf": "Physics Letters B",
+  "bibo:volume": "378",
+  "bibo:issue": "1-4",
+  "bibo:pages": "313-318",
   "bibo:doi": "10.1016/0370-2693(96)00386-3",
   "dcterms:identifier": "https://doi.org/10.1016/0370-2693(96)00386-3"
 }

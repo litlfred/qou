@@ -26,6 +26,7 @@
   "dcterms:isPartOf": "Communications in Contemporary Mathematics",
   "bibo:volume": "27",
   "bibo:issue": "5",
+  "bibo:pages": "2450029",
   "bibo:doi": "10.1142/S0219199724500299",
   "dcterms:identifier": "https://arxiv.org/abs/2306.00558"
 }

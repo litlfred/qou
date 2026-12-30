@@ -50,7 +50,7 @@
     {
      "path": "folio/meqou-foundations/braids-and-knots",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-foundations/braids-and-knots"
+     "href": "https://github.com/litlfred/qou/tree/6eb7321b9738408d8c00952e752eae46b9734839/folio/meqou-foundations/braids-and-knots"
     }
    ]
   }
@@ -63,7 +63,8 @@
    "Yuqun Chen",
    "Yu Li"
   ],
-  "issued": "2011",
+  "issued": "2012",
+  "container": "Operads and Universal Algebra",
   "url": "https://arxiv.org/abs/1101.1563"
  }
 }

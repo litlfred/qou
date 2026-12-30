@@ -13,11 +13,17 @@
   "@id": "https://litlfred.github.io/qou/v0/references/murakami2004a",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
-  "dcterms:title": "ASYMPTOTIC BEHAVIORS OF THE COLORED JONES POLYNOMIALS OF A TORUS KNOT",
+  "dcterms:title": "Asymptotic behaviors of the colored Jones polynomials of a torus knot",
   "dcterms:creator": [
-    "MURAKAMI, HITOSHI"
+    "Murakami, Hitoshi"
   ],
+  "dcterms:issued": "2004",
+  "dcterms:isPartOf": "International Journal of Mathematics",
+  "bibo:volume": "15",
+  "bibo:issue": "6",
+  "bibo:pages": "547-555",
+  "bibo:doi": "10.1142/S0129167X04002454",
   "dcterms:identifier": "https://arxiv.org/abs/math/0405126"
 }

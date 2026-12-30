@@ -767,6 +767,23 @@
       &quot;reviewed_sha&quot;: &quot;dff81ab26e4444b824776e740a1e8c3330b879a5&quot;,
       &quot;evidence&quot;: &quot;lean.ref QOU.BraidsAndKnots.pontryagin_dual_coxeter_character_structural (pontryagin-dual-coxeter-character.lean:98) proves only &#39;(∀ (φ ψ : ZMod 2 →+ ZMod 2), φ 1 = ψ 1 → φ = ψ) ∧ Equiv.Perm.sign (Equiv.swap 0 1 : Fin n) = -1&#39;. The narrative claims S_n^ab ≅ Z/2 and Hom(Z/2, C^×) ≅ Z/2 canonically via the sign character, plus the identification with the bar-involution Z/2. None of these is stated: no abelianisation, no C^×-valued character group (endomorphisms of ZMod 2 are used instead), no isomorphism, no bar involution; sign(swap 0 1) = -1 is only surjectivity of sign, not that it is the abelianisation. Stub weakening (Class A): true, sorry-free facts that do not carry the theorem. The .ts caveat already admits this. Fix: prove Abelianization (Perm (Fin n)) ≃* Multiplicative (ZMod 2) for n ≥ 2 (via sign and Mathlib&#39;s closure of swaps), and (ZMod 2 →* ℂˣ) ≃ ZMod 2 (or Multiplicative (ZMod 2) →* ℂˣ), bundled; drop or separately formalise the bar-involution sentence.&quot;,
       &quot;notes&quot;: &quot;Independent reviewer (did not author this block); thread &#39;Drain braids-and-knots proofs&#39;, bean qou-kmab.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ac81abc8967d&quot;,
+        &quot;ts&quot;: &quot;1ecd4fe99627&quot;,
+        &quot;lean&quot;: &quot;06ad7a2cf64c&quot;,
+        &quot;lean_statement&quot;: &quot;bd424ce656f2&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch4a&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;a72fc378a70020f5ef5900ab191db6e2e896aeb1&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 4A): lean.ref QOU.BraidsAndKnots.pontryagin_dual_coxeter_character (pontryagin-dual-coxeter-character.lean:149-225) proves commutator_perm_eq_alternatingGroup ([S_n, S_n] = A_n for every finite alpha via 3-cycle square conjugacy), abelianizationPermEquivSign (S_n^ab ~=* Z^x for 2 &lt;= n), character_perm_eq_one_or_sign (every chi : S_n^ab -&gt;* C^x is 1 or sign), and non-triviality of sign, matching -proof.md Steps 1-3.&quot;
     }
   ],
   &quot;trap-negation-contrast&quot;: [

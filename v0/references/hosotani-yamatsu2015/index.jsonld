@@ -22,6 +22,9 @@
   ],
   "dcterms:issued": "2015",
   "dcterms:isPartOf": "Progress of Theoretical and Experimental Physics",
+  "bibo:volume": "2015",
+  "bibo:issue": "11",
+  "bibo:pages": "111B01",
   "bibo:doi": "10.1093/ptep/ptv153",
   "dcterms:identifier": "https://doi.org/10.1093/ptep/ptv153"
 }

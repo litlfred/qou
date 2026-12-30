@@ -13,11 +13,16 @@
   "@id": "https://litlfred.github.io/qou/v0/references/gavrilik2001",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "Quantum algebras in phenomenological description of particle properties",
   "dcterms:creator": [
     "Gavrilik, A. M."
   ],
+  "dcterms:issued": "2001",
+  "dcterms:isPartOf": "Nuclear Physics B - Proceedings Supplements",
+  "bibo:volume": "102-103",
+  "bibo:pages": "298-305",
+  "bibo:doi": "10.1016/S0920-5632(01)01570-5",
   "dcterms:identifier": "https://arxiv.org/abs/hep-ph/0103325"
 }

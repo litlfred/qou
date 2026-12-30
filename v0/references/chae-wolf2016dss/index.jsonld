@@ -13,13 +13,18 @@
   "@id": "https://litlfred.github.io/qou/v0/references/chae-wolf2016dss",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "Removing discretely self-similar singularities for the 3D Navier-Stokes equations",
   "dcterms:creator": [
     "Chae, Dongho",
     "Wolf, Jörg"
   ],
-  "dcterms:issued": "2016",
+  "dcterms:issued": "2017",
+  "dcterms:isPartOf": "Communications in Partial Differential Equations",
+  "bibo:volume": "42",
+  "bibo:issue": "9",
+  "bibo:pages": "1359-1374",
+  "bibo:doi": "10.1080/03605302.2017.1358275",
   "dcterms:identifier": "https://arxiv.org/abs/1610.09464"
 }

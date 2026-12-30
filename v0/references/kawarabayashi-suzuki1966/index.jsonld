@@ -23,7 +23,8 @@
   "dcterms:issued": "1966",
   "dcterms:isPartOf": "Physical Review Letters",
   "bibo:volume": "16",
-  "bibo:pages": "255",
+  "bibo:issue": "6",
+  "bibo:pages": "255-257",
   "bibo:doi": "10.1103/PhysRevLett.16.255",
   "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.16.255"
 }

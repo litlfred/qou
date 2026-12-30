@@ -23,5 +23,6 @@
   "dcterms:isPartOf": "Historia Mathematica",
   "bibo:volume": "12",
   "bibo:pages": "229-244",
+  "bibo:doi": "10.1016/0315-0860(85)90021-7",
   "dcterms:identifier": "https://courses.cs.cornell.edu/cs2110/2017fa/L25-Fibonacci/Singh-so-called-Fibs.pdf"
 }

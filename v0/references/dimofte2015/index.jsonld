@@ -13,12 +13,18 @@
   "@id": "https://litlfred.github.io/qou/v0/references/dimofte2015",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
-  "dcterms:title": "QUANTUM MODULARITY AND COMPLEX CHERN-SIMONS THEORY",
+  "dcterms:title": "Quantum modularity and complex Chern–Simons theory",
   "dcterms:creator": [
-    "DIMOFTE, TUDOR",
-    "GAROUFALIDIS, STAVROS"
+    "Dimofte, Tudor",
+    "Garoufalidis, Stavros"
   ],
+  "dcterms:issued": "2018",
+  "dcterms:isPartOf": "Communications in Number Theory and Physics",
+  "bibo:volume": "12",
+  "bibo:issue": "1",
+  "bibo:pages": "1-52",
+  "bibo:doi": "10.4310/CNTP.2018.v12.n1.a1",
   "dcterms:identifier": "https://arxiv.org/abs/1511.05628"
 }

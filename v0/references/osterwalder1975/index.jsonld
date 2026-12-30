@@ -23,6 +23,8 @@
   "dcterms:issued": "1975",
   "dcterms:isPartOf": "Communications in Mathematical Physics",
   "bibo:volume": "42",
+  "bibo:issue": "3",
   "bibo:pages": "281-305",
-  "bibo:doi": "10.1007/BF01608978"
+  "bibo:doi": "10.1007/BF01608978",
+  "dcterms:identifier": "https://doi.org/10.1007/BF01608978"
 }

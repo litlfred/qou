@@ -10959,8 +10959,8 @@
    "provenance": {
     "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
     "path": "data.juno.ratio.value",
-    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
-    "scriptHash": "6381ad802400"
+    "commitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
+    "scriptHash": "f91c40cbb87d"
    }
   },
   {
@@ -10975,8 +10975,8 @@
    "provenance": {
     "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
     "path": "data.minimum_mass_sum_NO_meV",
-    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
-    "scriptHash": "6381ad802400"
+    "commitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
+    "scriptHash": "f91c40cbb87d"
    }
   },
   {
@@ -10991,8 +10991,8 @@
    "provenance": {
     "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
     "path": "data.ratio_f3.k_0_classical_16h4.pull_sigma",
-    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
-    "scriptHash": "6381ad802400"
+    "commitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
+    "scriptHash": "f91c40cbb87d"
    }
   },
   {
@@ -11007,8 +11007,8 @@
    "provenance": {
     "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
     "path": "data.ratio_f3.k_minus_1_markov_normalised.pull_sigma",
-    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
-    "scriptHash": "6381ad802400"
+    "commitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
+    "scriptHash": "f91c40cbb87d"
    }
   },
   {
@@ -11023,8 +11023,8 @@
    "provenance": {
     "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
     "path": "data.ratio_f3.k_plus_1_unnormalised.pull_sigma",
-    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
-    "scriptHash": "6381ad802400"
+    "commitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
+    "scriptHash": "f91c40cbb87d"
    }
   },
   {
@@ -11039,8 +11039,8 @@
    "provenance": {
     "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
     "path": "data.scale.with_running.dm31_sq_eV2.rel_pct",
-    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
-    "scriptHash": "6381ad802400"
+    "commitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
+    "scriptHash": "f91c40cbb87d"
    }
   },
   {
@@ -11055,8 +11055,8 @@
    "provenance": {
     "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
     "path": "data.scale.with_running.sqrt_dm31_eV.predicted",
-    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
-    "scriptHash": "6381ad802400"
+    "commitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
+    "scriptHash": "f91c40cbb87d"
    }
   },
   {
@@ -11071,8 +11071,8 @@
    "provenance": {
     "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
     "path": "data.scale.without_running.dm21_sq_eV2_k_0.pull_sigma",
-    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
-    "scriptHash": "6381ad802400"
+    "commitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
+    "scriptHash": "f91c40cbb87d"
    }
   },
   {
@@ -11087,8 +11087,8 @@
    "provenance": {
     "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
     "path": "data.scale.without_running.dm31_sq_eV2.pull_sigma",
-    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
-    "scriptHash": "6381ad802400"
+    "commitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
+    "scriptHash": "f91c40cbb87d"
    }
   },
   {
@@ -11103,8 +11103,8 @@
    "provenance": {
     "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
     "path": "data.sin2_theta12.arm_C3_bring_z5_phase.pull_sigma",
-    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
-    "scriptHash": "6381ad802400"
+    "commitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
+    "scriptHash": "f91c40cbb87d"
    }
   },
   {
@@ -11119,8 +11119,8 @@
    "provenance": {
     "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
     "path": "data.sin2_theta12.arm_C3_TM2_slice.predicted",
-    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
-    "scriptHash": "6381ad802400"
+    "commitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
+    "scriptHash": "f91c40cbb87d"
    }
   },
   {
@@ -11135,8 +11135,8 @@
    "provenance": {
     "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
     "path": "data.sin2_theta12.arm_C3_TM2_slice.pull_sigma",
-    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
-    "scriptHash": "6381ad802400"
+    "commitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
+    "scriptHash": "f91c40cbb87d"
    }
   },
   {
@@ -11151,8 +11151,8 @@
    "provenance": {
     "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
     "path": "data.sin2_theta12.f10_branch_A.pull_sigma",
-    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
-    "scriptHash": "6381ad802400"
+    "commitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
+    "scriptHash": "f91c40cbb87d"
    }
   },
   {
@@ -11167,8 +11167,8 @@
    "provenance": {
     "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
     "path": "data.sin2_theta12.f10_branch_B.pull_sigma",
-    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
-    "scriptHash": "6381ad802400"
+    "commitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
+    "scriptHash": "f91c40cbb87d"
    }
   },
   {
@@ -11183,8 +11183,8 @@
    "provenance": {
     "file": "computations/standard_model/neutrino-juno-comparison.witness.json",
     "path": "data.sin2_theta12.TM2_lower_bound_one_third.pull_sigma",
-    "commitSha": "ec9e4e76bb8edd3bf96458f54591698500c12bee",
-    "scriptHash": "6381ad802400"
+    "commitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
+    "scriptHash": "f91c40cbb87d"
    }
   },
   {

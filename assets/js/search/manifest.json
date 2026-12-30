@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "381774f28747625a86155ab42cde68fb261b20bc3db09514df98b34ac117c3cb",
+    "sha256": "95b3b9ed66ff764199255dcaf355a8b4eec714197bab858922a87a672cc58331",
     "entries": 14190,
-    "bytes": 79481934
+    "bytes": 79488508
   },
   "scopes": [
     {
@@ -19,7 +19,7 @@
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
       "entries": 10851,
-      "bytes": 57202032
+      "bytes": 57207391
     },
     {
       "id": "doc-en-fothleitner2003-quaternionic-flags",
@@ -43,7 +43,7 @@
       "bytes": 3063100,
       "index": {
         "path": "assets/js/search/doc-en-meqou-annexes.idx.json",
-        "bytes": 10439308
+        "bytes": 10439345
       }
     },
     {
@@ -62,10 +62,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-meqou-foundations.json",
       "entries": 106,
-      "bytes": 3418005,
+      "bytes": 3418021,
       "index": {
         "path": "assets/js/search/doc-en-meqou-foundations.idx.json",
-        "bytes": 8745886
+        "bytes": 8745811
       }
     },
     {
@@ -73,10 +73,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-meqou-geometry-and-mass.json",
       "entries": 71,
-      "bytes": 2771866,
+      "bytes": 2771876,
       "index": {
         "path": "assets/js/search/doc-en-meqou-geometry-and-mass.idx.json",
-        "bytes": 7387613
+        "bytes": 7387709
       }
     },
     {
@@ -84,10 +84,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-meqou-standard-model.json",
       "entries": 215,
-      "bytes": 6111812,
+      "bytes": 6113001,
       "index": {
         "path": "assets/js/search/doc-en-meqou-standard-model.idx.json",
-        "bytes": 16695636
+        "bytes": 16700214
       }
     },
     {
@@ -119,7 +119,7 @@
       "bytes": 4699463,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 14154911
+        "bytes": 14152485
       }
     },
     {
@@ -148,5 +148,5 @@
     "zh"
   ],
   "sourcePrefixed": true,
-  "base": "https://raw.githubusercontent.com/litlfred/qou/b50f60e5579b7efdbe314b9d24a2cc78075b4542/search-index/"
+  "base": "https://raw.githubusercontent.com/litlfred/qou/8551036d57f169bebd1a6e4732a0c63a9a6dbdf2/search-index/"
 }

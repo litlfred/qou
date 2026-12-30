@@ -32,17 +32,17 @@
     {
      "path": "folio/meqou-geometry-and-mass/brings-surface",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-geometry-and-mass/brings-surface"
+     "href": "https://github.com/litlfred/qou/tree/6eb7321b9738408d8c00952e752eae46b9734839/folio/meqou-geometry-and-mass/brings-surface"
     },
     {
      "path": "folio/meqou-geometry-and-mass/q-geometry",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-geometry-and-mass/q-geometry"
+     "href": "https://github.com/litlfred/qou/tree/6eb7321b9738408d8c00952e752eae46b9734839/folio/meqou-geometry-and-mass/q-geometry"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface"
+     "href": "https://github.com/litlfred/qou/tree/6eb7321b9738408d8c00952e752eae46b9734839/folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface"
     }
    ]
   }
@@ -55,6 +55,7 @@
    "David Singerman"
   ],
   "issued": "2024",
+  "container": "Pure Mathematical Sciences",
   "url": "https://arxiv.org/abs/2402.08782"
  }
 }

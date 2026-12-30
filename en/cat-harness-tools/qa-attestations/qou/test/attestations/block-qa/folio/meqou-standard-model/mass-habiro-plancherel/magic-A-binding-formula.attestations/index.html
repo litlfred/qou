@@ -285,6 +285,23 @@
       &quot;reviewed_at&quot;: &quot;2026-11-21T08:16:53.725Z&quot;,
       &quot;reviewed_sha&quot;: &quot;b0af11457ef9bb444f5b04ca38c5e93b52e59fdd&quot;,
       &quot;evidence&quot;: &quot;[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: label-to-title link renames in the conditional banner. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: magic-A-binding-formula.lean:113-127 class field `formula : ∀ Z N, isDoublyMagic Z N → B Z N = rho_F Z N * m_e * ((Z + N : ℕ) : R) * CatalanPrefactor.vol_borromean` projected by `magic_A_binding_formula`; rho_F free. md:27 &#39;compared to the experimental value 28.296 MeV — a relative miss of +5.9%&#39; inside the theorem&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5b2f89a39813&quot;,
+        &quot;ts&quot;: &quot;8d4db0ddf824&quot;,
+        &quot;lean&quot;: &quot;78b6baf8125e&quot;,
+        &quot;lean_statement&quot;: &quot;1cfb30183d69&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch4a&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;a72fc378a70020f5ef5900ab191db6e2e896aeb1&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 4A): magic-A-binding-formula.lean:96-115 defines MagicABindingFormula.rho_F : Nat -&gt; Nat -&gt; R as an unconstrained function of (Z, N) rather than a regime constant, making B Z N = rho_F Z N * m_e * (Z + N) * vol_borromean trivially satisfiable for every B : Nat -&gt; Nat -&gt; R over R when m_e * 8G != 0; lean.ref magic_A_binding_formula (:110) projects hMA.formula and omits the 4He rho_F = 2 specialization in .md:17-23. Tracked by bean qou-mabf under qou-5vkl.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [
@@ -398,6 +415,23 @@
         &quot;agent_date&quot;: &quot;2026-07-07&quot;
       },
       &quot;evidence&quot;: &quot;Block contains unsupported statements or placeholders (sorry/admit/TODO). Author resolution needed.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5b2f89a39813&quot;,
+        &quot;ts&quot;: &quot;8d4db0ddf824&quot;,
+        &quot;lean&quot;: &quot;78b6baf8125e&quot;,
+        &quot;lean_statement&quot;: &quot;1cfb30183d69&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch4a&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;a72fc378a70020f5ef5900ab191db6e2e896aeb1&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 4A): false condition conj:magic-numbers-bring (refuted by prop:bring-lattice-ranks) was dropped 2026-12-27; magic-A-binding-formula.lean:49-125 contains zero sorry/admit/TODO, zero custom axioms, inhabited predicate he4_is_doubly_magic (isDoublyMagic 2 2), and consistent [CommRing R] class MagicABindingFormula.&quot;
     }
   ],
   &quot;proof-no-decide-masking&quot;: [

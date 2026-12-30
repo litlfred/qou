@@ -40,7 +40,7 @@
     "clausen",
     "figure-eight"
   ],
-  "leanRef": "qou:QOU.Knot.FigureEightVolume.abs_deviation_le_masterErr",
+  "leanRef": "qou:QOU.Knot.FigureEightVolume.figure_eight_kashaev_riemann_squeeze_package",
   "text": "figure-eight-kashaev-riemann-squeeze.md",
   "provenance": "authored"
 }
@@ -85,9 +85,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><em>Moreover <code class="language-math math-inline">-\tfrac12 \mathrm{Cl}_2(2kh) \le \tfrac12 \mathrm{Cl}_2(\pi/3)</code> at every interior grid
 point, and</em></p>
 <pre><code class="language-math math-display">\frac{2\pi}{N}\,\log \langle 4_1 \rangle_N \;\longrightarrow\; 2\,\mathrm{Cl}_2(\pi/3) \qquad (N \to \infty).</code></pre>
-<p><em>Proof.</em> The bound compares each log-sine Riemann sum with the integral
-<code class="language-math math-inline">-\tfrac12\mathrm{Cl}_2(2kh) = \int_0^{kh} \log(2\sin t)\,dt</code>; the error term <code class="language-math math-inline">E(N)</code> does not
-depend on <code class="language-math math-inline">k</code>, which is the point. The grid bound is item 4 of the
+<p><em>Proof.</em> Write <code class="language-math math-inline">f(t) = \log(2\sin t)</code> and <code class="language-math math-inline">c_N = h\bigl(\lvert f(h)\rvert + \log 2\bigr)</code>. Since <code class="language-math math-inline">h = \pi/N \ge 0</code> and <code class="language-math math-inline">\log 2 \ge 0</code>, every summand of <code class="language-math math-inline">E(N)</code> is non-negative, giving <code class="language-math math-inline">E(N) \ge 0</code>. As <code class="language-math math-inline">N \to \infty</code>, <code class="language-math math-inline">h \to 0^+</code> so <code class="language-math math-inline">\mathrm{Cl}_2(2h) \to \mathrm{Cl}_2(0) = 0</code> by continuity of <code class="language-math math-inline">\mathrm{Cl}_2</code>, while <code class="language-math math-inline">\sin h / h \to 1</code> implies <code class="language-math math-inline">h\log(2\sin h) = h\log(2\sin h / h) + h\log h \to 0</code>; thus <code class="language-math math-inline">c_N \to 0</code> and <code class="language-math math-inline">E(N) \to 0</code>. For the uniform Riemann-sum bound (<code class="language-math math-inline">N \ge 4</code>, <code class="language-math math-inline">1 \le k \le N - 1</code>), compare the log-sine sum with <code class="language-math math-inline">-\tfrac12\mathrm{Cl}_2(2kh) = \int_0^{kh} f(t)\,dt</code>, noting that <code class="language-math math-inline">\lvert f(t)\rvert \le \lvert f(h)\rvert + \log 2</code> on <code class="language-math math-inline">[h, \pi - h]</code>: on the rising half <code class="language-math math-inline">(0, \pi/2]</code> (<code class="language-math math-inline">k + 1 \le \lfloor N/2\rfloor</code>), <code class="language-math math-inline">f</code> increases monotonically, so integral comparison leaves only the first cell <code class="language-math math-inline">[0, h]</code> and one endpoint term, bounded by <code class="language-math math-inline">\bigl|\tfrac12\mathrm{Cl}_2(2h)\bigr| + h\lvert f(h)\rvert + c_N</code>; each of the two midpoint steps <code class="language-math math-inline">k = \lfloor N/2\rfloor</code> and <code class="language-math math-inline">k = \lfloor N/2\rfloor + 1</code> straddling <code class="language-math math-inline">\pi/2</code> adds at most <code class="language-math math-inline">2c_N</code>; and on the falling half <code class="language-math math-inline">[\pi/2, \pi)</code> (<code class="language-math math-inline">k \ge \lfloor N/2\rfloor + 2</code>), <code class="language-math math-inline">f</code> decreases monotonically, so comparing the tail from <code class="language-math math-inline">\lfloor N/2\rfloor + 2</code> to <code class="language-math math-inline">k</code> adds at most <code class="language-math math-inline">2c_N</code>, giving <code class="language-math math-inline">1 + 2 + 2 + 2 = 7</code> copies of <code class="language-math math-inline">c_N</code> uniformly in <code class="language-math math-inline">k</code>. The grid bound is item 4 of the
 <a href="../../../../../en/meqou-standard-model/#lem:figure-eight-kashaev-saddle">saddle lemma</a>. For the limit, the upper envelope uses
 <code class="language-math math-inline">\log\langle 4_1 \rangle_N \le \log N + \log \max_k P_N(k)</code> and
 <code class="language-math math-inline">\log P_N(k) = 2\sum_{j \le k} \log(2\sin jh)</code>, so that</p>
@@ -100,7 +98,7 @@ side to <code class="language-math math-inline">2\,\mathrm{Cl}_2(\pi/3)</code>. 
 <a href="../../../../../en/meqou-standard-model/#thm:volume-conjecture-figure-eight-borromean">the volume conjecture for the figure-eight knot</a>,
 proved by elementary means: a uniform Riemann-sum estimate and the location of the minimum of
 <code class="language-math math-inline">\mathrm{Cl}_2</code>, with no saddle-point theorem for contour integrals. The limit itself was first
-proved by Ekholm <span class="cite" data-keys="murakami-h2010">[<a href="../../../../../en/folio-assistant-core/bibliography/references/murakami-h2010/">Murakami 2010</a>, §3.2]</span>, and Andersen and Hansen obtain it as a corollary of their finer
+proved by Ekholm <span class="cite" data-keys="murakami-h2010">[<a href="../../../../../en/folio-assistant-core/bibliography/references/murakami-h2010/">Murakami 2011</a>, §3.2]</span>, and Andersen and Hansen obtain it as a corollary of their finer
 asymptotic formula <span class="cite" data-keys="andersen-hansen2006">[<a href="../../../../../en/folio-assistant-core/bibliography/references/andersen-hansen2006/">Andersen and Hansen 2006</a>]</span>; the conjecture is Kashaev's
 <span class="cite" data-keys="kashaev1997">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kashaev1997/">Kashaev 1997</a>]</span> in the form of Murakami–Murakami <span class="cite" data-keys="murakami-murakami2001">[<a href="../../../../../en/folio-assistant-core/bibliography/references/murakami-murakami2001/">Murakami and Murakami 2001</a>]</span>.</p>
 </div>
@@ -116,7 +114,7 @@ asymptotic formula <span class="cite" data-keys="andersen-hansen2006">[<a href="
 <dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/lem-figure-eight-kashaev-saddle</li><li>papers/meqou-geometry-and-mass/blocks/prop-figure-eight-kashaev-habiro-reading</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/kashaev1997</li><li>references/murakami-murakami2001</li><li>references/andersen-hansen2006</li><li>references/murakami-h2010</li></ul></dd>
 <dt>tags</dt><dd><ul><li>kashaev</li><li>volume-conjecture</li><li>riemann-sum</li><li>clausen</li><li>figure-eight</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Knot.FigureEightVolume.abs_deviation_le_masterErr</dd>
+<dt>leanRef</dt><dd>qou:QOU.Knot.FigureEightVolume.figure_eight_kashaev_riemann_squeeze_package</dd>
 <dt>text</dt><dd>figure-eight-kashaev-riemann-squeeze.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

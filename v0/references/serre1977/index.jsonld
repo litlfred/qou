@@ -20,5 +20,7 @@
     "Serre, Jean-Pierre"
   ],
   "dcterms:issued": "1977",
-  "dcterms:publisher": "Springer"
+  "dcterms:publisher": "Springer",
+  "bibo:doi": "10.1007/978-1-4684-9458-7",
+  "dcterms:identifier": "https://doi.org/10.1007/978-1-4684-9458-7"
 }

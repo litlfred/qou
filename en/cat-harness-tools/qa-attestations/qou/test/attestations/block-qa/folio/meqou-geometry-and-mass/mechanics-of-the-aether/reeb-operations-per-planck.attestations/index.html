@@ -201,6 +201,119 @@
   &quot;path&quot;: &quot;folio/meqou-geometry-and-mass/mechanics-of-the-aether/reeb-operations-per-planck&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;d8d8e1dcb06d&quot;,
+        &quot;ts&quot;: &quot;c4e072d63d44&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-09T23:26:55.828Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92cd9c46f945ebd32066dedbfed7e71e0ebf36ad&quot;,
+      &quot;notes&quot;: &quot;Verified 1-to-1 against QOU.Information.reeb_operations_per_planck_count and reeb_operations_per_planck_real (QOU/InformationTheory/reeb_operations_per_planck.lean:127,146, sorry-free): over [CommRing R] with q and q-1 units, n * hbar_q = 1 gives n = q * (q-1)^-1 = hbar_q^-1, and 0 &lt; hbar_q &lt; 1 &lt; n for real q &gt; 1.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;739dae35ee9d&quot;,
+        &quot;ts&quot;: &quot;189130abf8e6&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:reviewer-reeb-planck&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T23:01:35.324Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b487b3b7bbc7026dc0d8186f37e25bc34b70eeb5&quot;,
+      &quot;evidence&quot;: &quot;Algebraic part matches QOU.Information.reeb_operations_per_planck_count (CommRing, q*qinv=1, IsUnit (q-1), n*((q-1)*qinv)=1 ⇒ IsUnit ℏ_q, n(q-1)=q, n=q·(q-1)⁻¹=ℏ_q⁻¹), but statement line 9 asserts as a conclusion &#39;with each iteration executing one braiding evaluation (a single R-matrix application) and one jet-prolongation step&#39;, which neither _count nor _real proves and the proof narrative never argues; also line 9 claims &#39;any strict ordered field&#39; and omits the q&gt;1 hypothesis while reeb_operations_per_planck_real is only over ℝ with 1&lt;q.&quot;,
+      &quot;notes&quot;: &quot;fresh reviewer 2026-12-18&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;14140aae4525&quot;,
+        &quot;ts&quot;: &quot;189130abf8e6&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:reviewer-reeb-planck-2&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T23:02:26.283Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b487b3b7bbc7026dc0d8186f37e25bc34b70eeb5&quot;,
+      &quot;evidence&quot;: &quot;QOU.Information.reeb_operations_per_planck_count (CommRing R, q*qinv=1, IsUnit (q-1), n*((q-1)*qinv)=1 ⊢ IsUnit ħ_q ∧ n(q-1)=q ∧ n=q*Ring.inverse(q-1) ∧ n=Ring.inverse ħ_q) matches statement lines 1-6 and proof lines 1-7 (t_P = q(q-1)^{-1} is the definition); reeb_operations_per_planck_real (q:ℝ, 1&lt;q ⊢ 0&lt;(q-1)/q&lt;1 ∧ 1&lt;q/(q-1)) matches statement line 9 and proof line 7. The braiding/R-matrix/jet-step reading is framed as modelling, and the regime table and information-rate remarks come after the end mark.&quot;,
+      &quot;notes&quot;: &quot;fresh reviewer 2026-12-18&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;739dae35ee9d&quot;,
+        &quot;ts&quot;: &quot;189130abf8e6&quot;,
+        &quot;lean&quot;: &quot;6f2d945eda28&quot;,
+        &quot;lean_statement&quot;: &quot;8cf84012536b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:w1-info-theory-spine&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-16T13:15:33.769Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;f95b7ed0dc6c8973f7a47d1c0db7387236ba7e68&quot;,
+      &quot;notes&quot;: &quot;Verified 1-to-1 statement and proof equivalence between .md, prf: block, and compiled 0-sorry Lean theorem.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;739dae35ee9d&quot;,
+        &quot;ts&quot;: &quot;189130abf8e6&quot;,
+        &quot;lean&quot;: &quot;6f2d945eda28&quot;,
+        &quot;lean_statement&quot;: &quot;8cf84012536b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:w1-info-theory-spine&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-16T13:20:05.843Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;f95b7ed0dc6c8973f7a47d1c0db7387236ba7e68&quot;,
+      &quot;notes&quot;: &quot;Verified 1-to-1 statement and proof equivalence between .md, prf: block, and compiled 0-sorry Lean theorem.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;14140aae4525&quot;,
+        &quot;ts&quot;: &quot;0cd5315d7c5d&quot;,
+        &quot;lean&quot;: &quot;8febfa87efb3&quot;,
+        &quot;lean_statement&quot;: &quot;cce95dca80e1&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:cold-equiv-reviewer-d1778431&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;bc045365805db61f3dc8c34713bc460ff37fd8d1&quot;,
+      &quot;evidence&quot;: &quot;Over any [CommRing R] with q * qinv = 1, IsUnit (q - 1), and n * ((q - 1) * qinv) = 1, QOU.Information.reeb_operations_per_planck_complete proves all algebraic claims of reeb-operations-per-planck.md — IsUnit ((q - 1) * qinv), n * (q - 1) = q, n = q * Ring.inverse (q - 1), and n = Ring.inverse ((q - 1) * qinv) — together with 0 &lt; ℏ_q &lt; 1 &lt; n_R(q) for real q &gt; 1 (reeb_operations_per_planck_real) and over any strictly ordered commutative ring S. reeb-operations-per-planck-proof.md mirrors the Lean proof step for step.&quot;,
+      &quot;notes&quot;: &quot;Independent cold 3-round-trip narrative/Lean equivalence review (qou-ub3r, qou-ub4p, qou-fw9n, qou-96s3; 2026-12-30).&quot;
+    }
+  ],
   &quot;voice-branch-jargon&quot;: [
     {
       &quot;result&quot;: &quot;pass&quot;,
@@ -439,36 +552,6 @@
       &quot;reviewed_sha&quot;: &quot;3d013432534476e0631face07ace0a9965f94c53&quot;,
       &quot;notes&quot;: &quot;Missing proof.&quot;,
       &quot;evidence&quot;: &quot;Missing proof.&quot;
-    }
-  ],
-  &quot;proof-narrative-lean-equiv&quot;: [
-    {
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.&quot;,
-      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
-        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
-        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
-        &quot;agent_date&quot;: &quot;2026-07-08&quot;
-      }
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;d8d8e1dcb06d&quot;,
-        &quot;ts&quot;: &quot;c4e072d63d44&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:session&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-09T23:26:55.828Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;92cd9c46f945ebd32066dedbfed7e71e0ebf36ad&quot;,
-      &quot;notes&quot;: &quot;Verified 1-to-1 against QOU.Information.reeb_operations_per_planck_count and reeb_operations_per_planck_real (QOU/InformationTheory/reeb_operations_per_planck.lean:127,146, sorry-free): over [CommRing R] with q and q-1 units, n * hbar_q = 1 gives n = q * (q-1)^-1 = hbar_q^-1, and 0 &lt; hbar_q &lt; 1 &lt; n for real q &gt; 1.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

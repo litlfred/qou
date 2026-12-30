@@ -23,5 +23,6 @@
   "dcterms:isPartOf": "Inventiones Mathematicae",
   "bibo:volume": "171",
   "bibo:pages": "123-174",
+  "bibo:doi": "10.1007/s00222-007-0073-y",
   "dcterms:identifier": "https://arxiv.org/abs/math/0506078"
 }

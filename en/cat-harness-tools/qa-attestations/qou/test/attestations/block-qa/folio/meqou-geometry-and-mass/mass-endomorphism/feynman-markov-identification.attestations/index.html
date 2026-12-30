@@ -631,6 +631,23 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;markovTrace_branching had the branching identity as the class field ctx.markovTrace_branching and its body returned that field - 3b-cond item 5 - under docstrings asserting an opaque encoding and a sorry, neither of which existed. The sharpest part is the docstring paragraph immediately following, which is CORRECT about its own predecessor: \&quot;A previous revision took the branching identity as a hypothesis h_branching on the main theorem - definitionally the conclusion - so the substantive identity was assumed rather than stated; that encoding (and its docstrings claim of a sorry that did not exist) is corrected here.\&quot; That correction moved the hypothesis from a theorem argument into a class field - the same assumption under a different binder - and carried the false sorry claim forward verbatim. A documented fix that reinstated the documented defect in the commit that names it.&quot;,
       &quot;notes&quot;: &quot;Repaired to 1a disposition 3. markov_identification now derives clause (ii) from the branching identity taken as a hypothesis. Clause (i) (amplitudeEigenbasis_eq_sum) is kept and explicitly LABELLED definitional - rfl consults nothing about braids, Hecke algebras or Specht modules - so it is not mistaken for evidence about clause (ii). not_markovTrace_branching_of_free_data refutes the identity at free data, which is why a sorry would have been unsound and why a later attempt to add one fails against a standing counterexample; this is the third encoding of this lemma to claim a sorry it did not have. Verdict major not critical: the implication is derived. Open: the Wenzl-bridge decomposition tr_M = sum_lambda w_lambda tr_S_lambda itself. Nothing constructs rho_n, H_n(R,q), the Specht modules, or the quantum dimensions in w_lambda. The in-repo RSK infrastructure proves the classical Burnside identity for symmetric groups, not this branching. Verified lean-direct exit 0. Bean qou-z9ws.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0a2ca4dd244c&quot;,
+        &quot;ts&quot;: &quot;2688a89b8b55&quot;,
+        &quot;lean&quot;: &quot;c4ef9c60f2d9&quot;,
+        &quot;lean_statement&quot;: &quot;37ed3bb5f833&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch4a&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;a72fc378a70020f5ef5900ab191db6e2e896aeb1&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 4A): lean.ref QOU.FeynmanPathIntegrals.eigenbasisAmplitude_conventionD (QOU/StandardModel/FeynmanEigenbasisAmplitude.lean:100-129) derives amplitudeEigenbasis = T.tr n x at z = q^3/(q^2+1) from Wenzl/Ocneanu Markov-trace uniqueness (markov_identification_of_markovTrace, zero self-assuming class field), two-row reduction, and vanishing of ocneanuWeight for diagrams with &gt;= 3 rows. Matches .md and -proof.md.&quot;
     }
   ],
   &quot;proof-no-trivial-true&quot;: [

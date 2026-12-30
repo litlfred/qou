@@ -13,15 +13,18 @@
   "@id": "https://litlfred.github.io/qou/v0/references/feng-rowell-ming2022-braided-su-n-k",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "Reconstructing braided subcategories of $SU(N)_k$",
   "dcterms:creator": [
     "Feng, Zhaobidan",
-    "Rowell, Eric C.",
-    "Ming, Shuang"
+    "Ming, Shuang",
+    "Rowell, Eric C."
   ],
-  "dcterms:issued": "2022",
-  "dcterms:isPartOf": "arXiv",
+  "dcterms:issued": "2023",
+  "dcterms:isPartOf": "Journal of Algebra",
+  "bibo:volume": "635",
+  "bibo:pages": "436-458",
+  "bibo:doi": "10.1016/j.jalgebra.2023.08.005",
   "dcterms:identifier": "https://arxiv.org/abs/2202.00121"
 }

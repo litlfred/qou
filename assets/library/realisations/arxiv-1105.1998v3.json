@@ -77,7 +77,7 @@
     {
      "path": "folio/meqou-standard-model/mass-habiro-plancherel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/bbc514eb858cd1c5aa8e0e4c055b39300bf88ec8/folio/meqou-standard-model/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/6eb7321b9738408d8c00952e752eae46b9734839/folio/meqou-standard-model/mass-habiro-plancherel"
     }
    ]
   }
@@ -88,6 +88,8 @@
   "authors": [
    "Takeshi Morita"
   ],
+  "issued": "2011",
+  "container": "Symmetry, Integrability and Geometry: Methods and Applications",
   "url": "https://arxiv.org/abs/1105.1998"
  }
 }

@@ -248,6 +248,75 @@
         &quot;md&quot;: &quot;19fb25411e3e&quot;,
         &quot;ts&quot;: &quot;52d13b6b8d12&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;d0bcd117257a&quot;,
+        &quot;ts&quot;: &quot;81cbab46573c&quot;,
+        &quot;lean&quot;: &quot;eed393562308&quot;,
+        &quot;lean_statement&quot;: &quot;7f649b706c28&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer-h&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T19:42:56.010Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9628da335b435c7bdcc5ba3d3e227645a61524d9&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;per-nucleon-shift-additive-linearity.md:8 defines P_p, P_n only as &#39;the traces of the proton and neutron words&#39;, but the orders -9, -9 (proof.md:15, Lean NucleonWordTraceClosedForm.protonPoly_conventionD/neutronPoly_conventionD) hold only at the intra-nucleon averaged shift a = -h/2, which the statement never names. The five orders in proof.md:13-19 are read off the closed forms in prose; no Lean theorem computes ord_{q=0} or 12Z+20N+14, and AtomTracePoleOrder.lean:42-46 (&#39;What is not claimed: the values of the five numbers ... done outside this file&#39;) is now stale against the bond_*_conventionD theorems in the same file.&quot;,
+      &quot;notes&quot;: &quot;Structure matches Lean: tr_atomWord product, v_tr_atomWord, v_tr_atomWord_canonical (Z=a+1, N=b+1 regrouped to the md affine form, d_pp=0, d_nn=-h), succ_left/right increments. sympy check: z+d_pn and z-h closed forms are exact; orders (P_p,P_n,z,z-h,z+d_pn)=(-9,-9,3,-1,-5); exact traces at (1,1),(2,1),(1,2),(2,2),(3,4) give pole orders 46,58,66,78,130 = 12Z+20N+14. No measured value in the proof. Lean not compiled here (no Mathlib cache in container; AtomTracePoleOrder.olean absent); bond_pn_conventionD closes with ring_nf, worth a build check. Fix: name a = -h/2 (the averaged letters) in the statement and either add a Lean ord computation or say the order read-off is elementary and done in prose.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e70c6c4653ce&quot;,
+        &quot;ts&quot;: &quot;81cbab46573c&quot;,
+        &quot;lean&quot;: &quot;f70ad567cef9&quot;,
+        &quot;lean_statement&quot;: &quot;7f649b706c28&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:thread-nuclear-pullbacks&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T19:43:52.336Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9628da335b435c7bdcc5ba3d3e227645a61524d9&quot;,
+      &quot;notes&quot;: &quot;Independent reviewer agent:independent-reviewer-h found no errors; its minor points (averaged shift a = -h/2 named in the statement, stale Lean scope comment, two loose JSJ phrases, Hoefsmit citation) are fixed in this state. Lean sorry-free, axioms propext/Classical.choice/Quot.sound.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e70c6c4653ce&quot;,
+        &quot;ts&quot;: &quot;81cbab46573c&quot;,
+        &quot;lean&quot;: &quot;be759d1c015d&quot;,
+        &quot;lean_statement&quot;: &quot;65573a17a95e&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:thread-nuclear-pullbacks&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T19:59:40.607Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;aa1cfcb4d5eb311999724e432afd7ea77af258df&quot;,
+      &quot;notes&quot;: &quot;Re-recorded after the convention-D bond lemmas were restated ring-first (units, cleared denominators); statement and proof unchanged. Independent reviewer agent:independent-reviewer-h: no errors.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;19fb25411e3e&quot;,
+        &quot;ts&quot;: &quot;6e4d80d0db3d&quot;,
+        &quot;lean&quot;: &quot;99b38c744543&quot;,
+        &quot;lean_statement&quot;: &quot;da854843cd40&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s6-cold-independent-review-wave3-2026-12-30&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;c942ae527a57a0b6578eb971eec39a9335621004&quot;,
+      &quot;evidence&quot;: &quot;Cold 3-round-trip review of prop:per-nucleon-shift-additive-linearity (.md, prf:per-nucleon-shift-additive-linearity, and QOU/MassTheory/AtomTracePoleOrderCleared.lean): QOU.Mass.AtomTracePoleOrderCleared.per_nucleon_shift_additive_linearity proves all claims over [CommRing R] [IsDomain R] [CharZero R] (0 sorry): affine AddValuation decomposition of tr_M W(Z,N), cleared polynomial identity clearing q^(6Z+10N+7) and (q^2+1)^(3Z+N-1), and non-vanishing of atomNumerator at q = 0 (pole order 12Z+20N+14 in u) and at i^2 = -1 (pole order 3Z+N-1 at roots of u^4+1).&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

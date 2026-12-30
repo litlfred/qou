@@ -23,6 +23,7 @@
   "dcterms:issued": "2005",
   "dcterms:isPartOf": "K-Theory",
   "bibo:volume": "34",
+  "bibo:issue": "4",
   "bibo:pages": "327-360",
   "bibo:doi": "10.1007/s10977-005-3118-2",
   "dcterms:identifier": "https://arxiv.org/abs/math/0405249"

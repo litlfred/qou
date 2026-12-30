@@ -24,5 +24,7 @@
   "dcterms:isPartOf": "Mathematics of Computation",
   "bibo:volume": "77",
   "bibo:issue": "262",
-  "bibo:pages": "1105-1134"
+  "bibo:pages": "1105-1134",
+  "bibo:doi": "10.1090/S0025-5718-07-02027-3",
+  "dcterms:identifier": "https://doi.org/10.1090/S0025-5718-07-02027-3"
 }

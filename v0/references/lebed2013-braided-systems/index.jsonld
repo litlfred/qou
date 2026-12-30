@@ -13,12 +13,17 @@
   "@id": "https://litlfred.github.io/qou/v0/references/lebed2013-braided-systems",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "Braided Systems: a Unified Treatment of Algebraic Structures with Several Operations",
   "dcterms:creator": [
     "Lebed, Victoria"
   ],
-  "dcterms:issued": "2013",
+  "dcterms:issued": "2017",
+  "dcterms:isPartOf": "Homology, Homotopy and Applications",
+  "bibo:volume": "19",
+  "bibo:issue": "2",
+  "bibo:pages": "141-174",
+  "bibo:doi": "10.4310/HHA.2017.v19.n2.a9",
   "dcterms:identifier": "https://arxiv.org/abs/1305.0944"
 }

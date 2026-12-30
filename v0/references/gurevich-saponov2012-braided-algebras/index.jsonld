@@ -13,13 +13,18 @@
   "@id": "https://litlfred.github.io/qou/v0/references/gurevich-saponov2012-braided-algebras",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "Braided algebras and their applications to noncommutative geometry",
   "dcterms:creator": [
     "Gurevich, Dimitri",
     "Saponov, Pavel"
   ],
-  "dcterms:issued": "2012",
+  "dcterms:issued": "2013",
+  "dcterms:isPartOf": "Advances in Applied Mathematics",
+  "bibo:volume": "51",
+  "bibo:issue": "2",
+  "bibo:pages": "228-253",
+  "bibo:doi": "10.1016/j.aam.2013.02.004",
   "dcterms:identifier": "https://arxiv.org/abs/1211.5506"
 }

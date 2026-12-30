@@ -13,12 +13,16 @@
   "@id": "https://litlfred.github.io/qou/v0/references/morita2011",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "A Connection Formula of the Hahn-Exton q-Bessel Function",
   "dcterms:creator": [
     "Morita, Takeshi"
   ],
+  "dcterms:issued": "2011",
+  "dcterms:isPartOf": "Symmetry, Integrability and Geometry: Methods and Applications",
+  "bibo:volume": "7",
+  "bibo:pages": "115",
   "bibo:doi": "10.3842/SIGMA.2011.115",
   "dcterms:identifier": "https://arxiv.org/abs/1105.1998"
 }

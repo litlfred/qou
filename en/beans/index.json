@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1605,
+      "count": 1607,
       "unit": "open beans"
     }
   },
@@ -39726,7 +39726,9 @@
         "qou-auec",
         "qou-aufc",
         "qou-augc",
-        "qou-auhc"
+        "qou-auhc",
+        "qou-auic",
+        "qou-aujc"
       ],
       "createdAt": "2026-12-28T04:30:00Z",
       "updatedAt": "2026-12-30T12:13:00Z",
@@ -39914,6 +39916,40 @@
       "preview": "## Context\n\nCold round-trip primary-source audit of `qou-au9r` **Sample 17 (`[1860:1980]`)** across `folio/meqou-*/` and `folio/speculative-open-problems/` in the canonical deterministic SHA-256 order (`4,706` external `\\cite` occurrences total on `origin/main @ bbc514eb858c`; `[1860] = 6538a64f97ff697e` .. `[1979] = 6c9d949efb9e2033`, `QOU = 113`, `Spec = 7`, `unique_keys = 108`).\n\n**Verdict:** *",
       "file": "beans/defs/qou-auhc--citation-support-audit-sample-17-findings-1860-1980.md",
       "page": "qou-auhc/"
+    },
+    {
+      "id": "qou-auic",
+      "title": "Citation-support audit Sample 18 ([1980:2100]) findings: knotted-particles-history.md:46-48 prose author-name misattribution ('Joel Avrin' vs Jack S. Avrin) and referenced-only library pointers",
+      "status": "todo",
+      "type": "bug",
+      "priority": "normal",
+      "parent": "qou-tcvs",
+      "blocking": [
+        "qou-au9r"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-30T13:50:00Z",
+      "updatedAt": "2026-12-30T13:50:00Z",
+      "preview": "## Context\n\nCold round-trip primary-source audit of `qou-au9r` **Sample 18 (`[1980:2100]`)** across `folio/meqou-*/` and `folio/speculative-open-problems/` in the canonical deterministic SHA-256 order (`4,706` external `\\cite` occurrences total on `origin/main @ cb9556410d7b`; verified continuity `[1979] = 6c9d949efb9e2033`, `[1980] = 6c9fd4b66a24e1fd` .. `[2099] = 729a025f26bbb353`, `QOU = 115`, ",
+      "file": "beans/defs/qou-auic--citation-support-audit-sample-18-findings-1980-2100.md",
+      "page": "qou-auic/"
+    },
+    {
+      "id": "qou-aujc",
+      "title": "Citation-support audit Sample 19 ([2100:2220]) findings: 120/120 supported, quantum-universe-model.md:8 locator syntax, and referenced-only library pointers",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-tcvs",
+      "blocking": [
+        "qou-au9r"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-12-30T13:50:00Z",
+      "updatedAt": "2026-12-30T13:50:00Z",
+      "preview": "## Context\n\nCold round-trip primary-source audit of `qou-au9r` **Sample 19 (`[2100:2220]`)** across `folio/meqou-*/` and `folio/speculative-open-problems/` in the canonical deterministic SHA-256 order (`4,706` external `\\cite` occurrences total on `origin/main @ cb9556410d7b`; `[2100] = 72b0acb0718c8ba6` .. `[2219] = 78871f6386de47b5`, `QOU = 108`, `Spec = 12`, `unique_keys = 106`).\n\n**Verdict:** ",
+      "file": "beans/defs/qou-aujc--citation-support-audit-sample-19-findings-2100-2220.md",
+      "page": "qou-aujc/"
     },
     {
       "id": "qou-auq3",
@@ -63709,7 +63745,7 @@
     },
     {
       "id": "qou-hd30",
-      "title": "Handover: QOU Swarm State 2026-12-30 (15 Ready PRs, 8 Conditional/QA Beans, Non-Merge-Manager Mode)",
+      "title": "Handover: QOU Swarm & Active Merge Manager 2026-12-30 (80 PRs Landed, 29 Ours on Main, Train 6 Running)",
       "status": "in-progress",
       "type": "task",
       "priority": "high",
@@ -63717,8 +63753,8 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T11:45:00Z",
-      "updatedAt": "2026-12-30T13:27:00Z",
-      "preview": "# QOU Swarm Living Handover — 2026-12-30 13:27 UTC (05:27 PST)\n\n- **Repository:** `https://github.com/litlfred/qou` (`origin/main` advanced past `#21741`/`#21748`/`#21756`, post-`#21664` 5-paper `meqou-*` split, Lean `v4.35.0`, `MathlibContrib`)\n- **Mode:** **NON-MERGE-MANAGER MODE** — **NEVER call `gh pr merge`!** Another author/agent runs merges. Worker 3 runs local Lean `v4.35.0` compile + CI/s",
+      "updatedAt": "2026-12-30T14:48:00Z",
+      "preview": "# QOU Swarm & Active Merge-Manager Living Handover — 2026-12-30 14:48 UTC (06:48 PST)\n\n- **Repository:** `https://github.com/litlfred/qou` (**`80` PRs landed on `origin/main` today — `29` of our Dec 30 PRs now MERGED on `origin/main`!**)\n- **Mode:** **ACTIVE MERGE MANAGER + SWARM MANAGER** (authorized `14:19 UTC` under `13:42Z` + `14:19Z` owner rulings; Worker 3 running strangler/KG/preflight-gate",
       "file": "beans/defs/qou-hd30--handover-qou-swarm-state-2026-12-30.md",
       "page": "qou-hd30/"
     },
@@ -64926,7 +64962,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T23:00:00Z",
-      "updatedAt": "2026-12-30T13:36:54Z",
+      "updatedAt": "2026-12-30T14:42:43Z",
       "preview": "User, 2026-12-13 22:51Z, verbatim: \"update/start a handover bean. ask siblongs to contribute.  have them upate every 15 minutes\".\n\n**Purpose.** When the QOU coordinator (or any thread) is recycled, read THIS bean first. It supersedes **qou-cohd** (2026-12-04, last section refresh 2026-12-06, 1476 lines), which stays as history and holds the standing user rules (its section 0); those rules still ap",
       "file": "beans/defs/qou-ho13--handover-qou-swarm-state-2026-12-13.md",
       "page": "qou-ho13/"
@@ -93597,6 +93633,21 @@
       "page": "qou-q6j3/"
     },
     {
+      "id": "qou-q6j4",
+      "title": "6j infra: fusion step is a tridiagonal eigen-equation (qInt bridge, audit connection 1)",
+      "status": "completed",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-q6ji",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-30T15:00:00Z",
+      "updatedAt": "2026-12-30T14:58:00Z",
+      "preview": "Closes gap 1 of docs/audits/2026-12-17-sixj-askey-vs-spectral-duality-connection.md. New file QOU/Nuclear/FusionStepEigencolumnBridge.lean: isStationaryHarmonic_iff_isEigencolumn (a = 1, b = 0, c = 1, theta = l), chebU_eq_qInt_succ, qInt_succ_isStationaryHarmonic, harmonic_eq_qInt_succ. Lean only, no statement changed, no new q-integer carrier.\n\n- 2026-12-30: PR https://github.com/litlfred/qou/pul",
+      "file": "beans/defs/qou-q6j4--6j-infra-fusion-step-is-a-tridiagonal-eigen-equation-qint-bridge.md",
+      "page": "qou-q6j4/"
+    },
+    {
       "id": "qou-q6jg",
       "title": "Cite 0305275v1.pdf at rem:knot-complement-group",
       "status": "completed",
@@ -103585,7 +103636,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-29T23:01:54Z",
-      "updatedAt": "2026-12-30T13:30:26Z",
+      "updatedAt": "2026-12-30T14:40:54Z",
       "preview": "## Role & Peer Coordination\n- **Coordinator session:** `92bff8c9-777d-458a-a380-8dd5bf5cc0f3` (Antigravity local Mac swarm, 8 cores / 24 GB RAM; max `<= 3` concurrent Lean `v4.35.0` workers at `LEAN_NUM_THREADS=1 -j 1 nice -n 15` + `2` lightweight non-Lean hygiene workers).\n- **Merge boundary (`STRICT`):** Non-merge worker swarm (`#never-self-merge`). Active peer swarm manager & merge steward rema",
       "file": "beans/defs/qou-sw29--swarm-antigravity-stabilization-drain-2026-12-29.md",
       "page": "qou-sw29/"
@@ -131410,6 +131461,20 @@
       ]
     },
     {
+      "blocker": "qou-auic",
+      "blocked": "qou-au9r",
+      "declaredOn": [
+        "blocking"
+      ]
+    },
+    {
+      "blocker": "qou-aujc",
+      "blocked": "qou-au9r",
+      "declaredOn": [
+        "blocking"
+      ]
+    },
+    {
       "blocker": "qou-b1k4",
       "blocked": "qou-4iop",
       "declaredOn": [
@@ -133677,14 +133742,14 @@
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
         "epics": 22,
-        "total": 962,
+        "total": 964,
         "closed": 778,
-        "open": 176,
+        "open": 178,
         "inProgress": 113,
-        "todo": 57,
+        "todo": 59,
         "draft": 6,
         "unclassified": 8,
-        "share": 0.8155136268343816,
+        "share": 0.8138075313807531,
         "page": "qou-5vkl/"
       },
       {
@@ -133693,20 +133758,20 @@
         "file": "beans/defs/qou-stm0--milestone-strangulation-every-strangler-ratchet-to-zero.md",
         "status": "todo",
         "epics": 17,
-        "total": 154,
-        "closed": 92,
+        "total": 155,
+        "closed": 93,
         "open": 62,
         "inProgress": 38,
         "todo": 24,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.5974025974025974,
+        "share": 0.6,
         "page": "qou-stm0/"
       }
     ],
     "orphanOpen": 0,
-    "openTotal": 1605,
-    "coveredOpen": 1598,
+    "openTotal": 1607,
+    "coveredOpen": 1600,
     "duplicateIds": 0
   }
 }

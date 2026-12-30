@@ -217,6 +217,23 @@
       },
       &quot;reviewed_tree&quot;: &quot;c412fa68843853a75751665d184dd04501e1aa1f&quot;,
       &quot;evidence&quot;: &quot;(i) is RiemannSurfaceField.invariant_forms: L injective, L eta = pullback q eta, range L = the forms fixed by every h in H, finrank of the range = genus Y; the quotient Y with fibres the orbits is riemann_hurwitz_quotient. (ii) is bring_quotient_genus, with psi pi = sgn(pi)(fix(pi) - 1); the table is quotientGenus with the clause for every subgroup conjugate to rep i, and the list is complete by SubgroupsS5.existsUnique_conj_rep (1 + 2 + 6 + 10 = 19). (iii) is strand_forms: genus 1, eta nonzero, pullback q eta = L (4 at i, -1 elsewhere), and the zeros by &#39;(L a).1 x = 0 iff sum a j * F x x j = 0&#39; with sum x j = 0. The narrative follows the Lean route: descent off the branch points, removable singularity by order of vanishing, double count of fixed points, and a 3-cycle in Alt(i).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;056380d60f21&quot;,
+        &quot;ts&quot;: &quot;8e33e6f83de0&quot;,
+        &quot;lean&quot;: &quot;80c59d9f0c2b&quot;,
+        &quot;lean_statement&quot;: &quot;ce32355f5df6&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:cold-equiv-reviewer-d1778431&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;bc045365805db61f3dc8c34713bc460ff37fd8d1&quot;,
+      &quot;evidence&quot;: &quot;RiemannSurfaceField.bring_quotient_genus_complete (sorry-free across QuotientGenusComplete.lean, InvariantForms.lean, QuotientGenus.lean, and StrandForms.lean, with IsCurve X bringEqs inhabited by exists_bring_surface) matches all three parts and the 19-subgroup table of bring-quotient-genus.md: (i) orbit quotient surface existence (riemann_hurwitz_quotient) and linear pullback bijection onto H-invariant holomorphic differentials of dimension g(X_0/H) (invariant_forms); (ii) |G| * g(X/G) = ∑_{π ∈ G} psi π (bring_quotient_genus), unique conjugacy to SubgroupsS5.rep i (existsUnique_conj_rep), and genus counts 1, 2, 6, 10 at genera 4, 2, 1, 0; and (iii) g(X/Alt(i)) = 1 with nonzero differential pulling back to ω_u (u = 5e_i - (1,...,1)), ω_u ≠ 0, and (L u).1 x = 0 ↔ F x x i = 0 (strand_forms).&quot;,
+      &quot;notes&quot;: &quot;Independent cold 3-round-trip narrative/Lean equivalence review (qou-ub3r, qou-ub4p, qou-fw9n, qou-96s3; 2026-12-30).&quot;
     }
   ]
 }</pre></dd>

@@ -23,6 +23,7 @@
   "dcterms:issued": "2013",
   "dcterms:isPartOf": "Geometry & Topology",
   "bibo:volume": "17",
+  "bibo:issue": "3",
   "bibo:pages": "1253-1315",
   "bibo:doi": "10.2140/gt.2013.17.1253",
   "dcterms:identifier": "https://doi.org/10.2140/gt.2013.17.1253"

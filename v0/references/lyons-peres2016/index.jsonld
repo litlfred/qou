@@ -21,5 +21,7 @@
     "Peres, Yuval"
   ],
   "dcterms:issued": "2016",
-  "dcterms:publisher": "Cambridge University Press"
+  "dcterms:publisher": "Cambridge University Press",
+  "bibo:doi": "10.1017/9781316672815",
+  "dcterms:identifier": "https://doi.org/10.1017/9781316672815"
 }

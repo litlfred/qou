@@ -13,13 +13,18 @@
   "@id": "https://litlfred.github.io/qou/v0/references/crampe-poulain-dandecy2020",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "Fused braids and centralisers of tensor representations of $U_q(gl_N)$",
   "dcterms:creator": [
     "Crampé, Nicolas",
     "Poulain d'Andecy, Loïc"
   ],
-  "dcterms:issued": "2020",
+  "dcterms:issued": "2023",
+  "dcterms:isPartOf": "Algebras and Representation Theory",
+  "bibo:volume": "26",
+  "bibo:issue": "3",
+  "bibo:pages": "901-955",
+  "bibo:doi": "10.1007/s10468-022-10116-7",
   "dcterms:identifier": "https://arxiv.org/abs/2001.11372"
 }

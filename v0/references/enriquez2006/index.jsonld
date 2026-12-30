@@ -13,12 +13,17 @@
   "@id": "https://litlfred.github.io/qou/v0/references/enriquez2006",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "On the Drinfeld generators of grt1(k) and Γ-functions for associators",
   "dcterms:creator": [
     "Enriquez, Benjamin"
   ],
   "dcterms:issued": "2006",
+  "dcterms:isPartOf": "Mathematical Research Letters",
+  "bibo:volume": "13",
+  "bibo:issue": "2",
+  "bibo:pages": "231-243",
+  "bibo:doi": "10.4310/MRL.2006.v13.n2.a5",
   "dcterms:identifier": "https://arxiv.org/abs/math/0502084"
 }

@@ -201,42 +201,6 @@
   &quot;path&quot;: &quot;folio/meqou-geometry-and-mass/mass-endomorphism/universal-braid-branching&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
-  &quot;voice-scholarly-default&quot;: [
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;691b1d846f6e&quot;,
-        &quot;ts&quot;: &quot;4ed1b5b75b2a&quot;,
-        &quot;lean&quot;: &quot;2d35407ae9ce&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
-      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;one-voice-audit&quot;,
-        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
-      }
-    }
-  ],
-  &quot;voice-ai-slop&quot;: [
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;691b1d846f6e&quot;,
-        &quot;ts&quot;: &quot;4ed1b5b75b2a&quot;,
-        &quot;lean&quot;: &quot;2d35407ae9ce&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
-      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;one-voice-audit&quot;,
-        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
-      }
-    }
-  ],
   &quot;proof-narrative-lean-equiv&quot;: [
     {
       &quot;result&quot;: &quot;pass&quot;,
@@ -286,6 +250,76 @@
       &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;Lean proves the Young-lattice induction but takes the branching rule chi(lambda) = sum over one-cell removals as hypothesis h_rec, i.e. the Hecke restriction theorem the proof uses; the base-character table from the Hoefsmit seminormal form is not derived (only tr M^3 = t^3-3t from an assumed SL2 Cayley-Hamilton).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ee3d57ad7287&quot;,
+        &quot;ts&quot;: &quot;a7faf2afd641&quot;,
+        &quot;lean&quot;: &quot;a9e6c434dd23&quot;,
+        &quot;lean_statement&quot;: &quot;b7dc802e8fff&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lane2-2026-12-22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T18:57:22.198Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e2a96a68ebe0063d0003f4a365c8c28a7e4047a7&quot;,
+      &quot;evidence&quot;: &quot;universal_braid_character: branching by trace_restrict in Hoefsmit&#39;s basis as in the Restriction paragraph, base characters from trace_figureEight and trace_borromean&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ee3d57ad7287&quot;,
+        &quot;ts&quot;: &quot;a7faf2afd641&quot;,
+        &quot;lean&quot;: &quot;bca1d0556b7f&quot;,
+        &quot;lean_statement&quot;: &quot;75a387f0db44&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch4b&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;90d0b1cd3d8f7d0b0307768dc46d106ce9811a44&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 4B): lean.ref QOU.SchurWeyl.ThreeStrandCharacters.universal_braid_character (BraidKnotOctonion/ThreeStrandCharacters.lean:397-421, via SeminormalRestriction.trace_restrict) proves sorry-free over [CommRing R] (q and 1 - q^m units for m != 0) with zero branching hypothesis that for every |lambda| = n + 1 &gt;= 3 and every b in H_3(R,q), chi(b, lambda) = f^{lambda/[3]} chi_sym + f^{lambda/[2,1]} chi_std + f^{lambda/[1^3]} chi_alt, plus all 3 table rows (4_1, Borromean, unknot).&quot;
+    }
+  ],
+  &quot;voice-scholarly-default&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;691b1d846f6e&quot;,
+        &quot;ts&quot;: &quot;4ed1b5b75b2a&quot;,
+        &quot;lean&quot;: &quot;2d35407ae9ce&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;voice-ai-slop&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;691b1d846f6e&quot;,
+        &quot;ts&quot;: &quot;4ed1b5b75b2a&quot;,
+        &quot;lean&quot;: &quot;2d35407ae9ce&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [

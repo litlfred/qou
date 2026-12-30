@@ -20,5 +20,8 @@
     "McKay, John"
   ],
   "dcterms:issued": "1980",
-  "dcterms:isPartOf": "Proceedings of Symposia in Pure Mathematics"
+  "dcterms:publisher": "American Mathematical Society",
+  "dcterms:isPartOf": "Proceedings of Symposia in Pure Mathematics",
+  "bibo:volume": "37",
+  "bibo:pages": "183-186"
 }

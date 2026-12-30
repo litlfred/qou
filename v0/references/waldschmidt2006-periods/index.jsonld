@@ -22,5 +22,8 @@
   "dcterms:issued": "2006",
   "dcterms:isPartOf": "Pure and Applied Mathematics Quarterly",
   "bibo:volume": "2",
-  "bibo:issue": "2"
+  "bibo:issue": "2",
+  "bibo:pages": "435-463",
+  "bibo:doi": "10.4310/PAMQ.2006.v2.n2.a3",
+  "dcterms:identifier": "https://doi.org/10.4310/PAMQ.2006.v2.n2.a3"
 }

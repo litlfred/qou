@@ -22,6 +22,8 @@
   "dcterms:issued": "2016",
   "dcterms:isPartOf": "Quantum Topology",
   "bibo:volume": "7",
+  "bibo:issue": "4",
   "bibo:pages": "669-735",
-  "bibo:doi": "10.4171/QT/83"
+  "bibo:doi": "10.4171/QT/83",
+  "dcterms:identifier": "https://doi.org/10.4171/QT/83"
 }

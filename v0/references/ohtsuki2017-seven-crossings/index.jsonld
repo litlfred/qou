@@ -23,5 +23,7 @@
   "dcterms:isPartOf": "International Journal of Mathematics",
   "bibo:volume": "28",
   "bibo:issue": "13",
-  "bibo:doi": "10.1142/S0129167X17500963"
+  "bibo:pages": "1750096",
+  "bibo:doi": "10.1142/S0129167X17500963",
+  "dcterms:identifier": "https://doi.org/10.1142/S0129167X17500963"
 }

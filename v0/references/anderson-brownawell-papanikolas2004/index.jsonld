@@ -25,5 +25,7 @@
   "dcterms:isPartOf": "Annals of Mathematics (2)",
   "bibo:volume": "160",
   "bibo:issue": "1",
+  "bibo:pages": "237-313",
+  "bibo:doi": "10.4007/annals.2004.160.237",
   "dcterms:identifier": "https://annals.math.princeton.edu/2004/160-1/p06"
 }

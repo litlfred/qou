@@ -22,5 +22,7 @@
   "dcterms:issued": "2002",
   "dcterms:isPartOf": "Journal für die reine und angewandte Mathematik",
   "bibo:volume": "550",
-  "bibo:pages": "141-167"
+  "bibo:pages": "141-167",
+  "bibo:doi": "10.1515/crll.2002.070",
+  "dcterms:identifier": "https://doi.org/10.1515/crll.2002.070"
 }

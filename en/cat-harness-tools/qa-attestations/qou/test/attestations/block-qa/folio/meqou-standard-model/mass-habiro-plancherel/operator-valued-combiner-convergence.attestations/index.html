@@ -201,24 +201,6 @@
   &quot;path&quot;: &quot;folio/meqou-standard-model/mass-habiro-plancherel/operator-valued-combiner-convergence&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
-  &quot;milnor-amalgamated-flow&quot;: [
-    {
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;notes&quot;: &quot;Kept all formulas. Removed overly defensive framing.&quot;,
-      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.915977Z&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;milnor-editor&quot;,
-        &quot;version&quot;: &quot;v1&quot;,
-        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
-        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.915977Z&quot;
-      },
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;a556dae8fdc0&quot;,
-        &quot;ts&quot;: &quot;44f5c1dfc342&quot;
-      }
-    }
-  ],
   &quot;proof-narrative-lean-equiv&quot;: [
     {
       &quot;result&quot;: &quot;pass&quot;,
@@ -244,6 +226,56 @@
         &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
         &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
         &quot;agent_date&quot;: &quot;2026-07-07&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;bf339326f1b7&quot;,
+        &quot;ts&quot;: &quot;eb98814c76dc&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-opus-5.5/thread-spectral-unit (independent reviewer)&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T22:41:21.134Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9deb6048d5b8b759f148d6405b5dd20fd9067612&quot;,
+      &quot;notes&quot;: &quot;Agent verdict, independent of the authoring thread. Read the statement and proof .md against QOU.Mass.CombinerRecursion (tr_atomWord_succ, tr_atomWord_telescope, tr_atomWord_succ_colimit) and AtomTraceFactorisation.tr_atomWord. Match: atom word = nucleon blocks (proton word wp / neutron word wn on strands 3k..3k+2) joined by g_{3k+2}+d_k; cv(A) = atomWord(A-2); w(A) = (z+d_{A-1})P_nu(z) with P_nu read on strands 0,1,2; A&gt;=2; telescoped product; any Markov trace family at any z over any CommRing with q*qi=1; no division. Proof narrative follows the Lean route (closed-form factorisation, then quotient of products by ring). Minor, non-blocking: Lean words are products of letters a*1+b*g_i (i&lt;=1), slightly more general than &#39;words in the generators&#39;; the telescope is proved for a general braided tower but the block&#39;s lean ref names only the succ_colimit step.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;bf339326f1b7&quot;,
+        &quot;ts&quot;: &quot;00a3173e383a&quot;,
+        &quot;lean&quot;: &quot;64a026e52478&quot;,
+        &quot;lean_statement&quot;: &quot;812e36ef3e11&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:wave4-bundled-equiv-s4-2026-12-30&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;6e7abc1c001b933082153e0919247d0936acffdc&quot;,
+      &quot;evidence&quot;: &quot;Cold review of prop:operator-valued-combiner-convergence (.md + -proof.md) against QOU.Mass.CombinerRecursion.operator_valued_combiner_convergence (QOU/MassTheory/CombinerRecursion.lean, no sorry, axioms propext/Classical.choice/Quot.sound). Statement .md claims both single-step peel cv(A+1) = w(A) cv(A) with w(A) = (z + d_{A-1}) P_nu(z) and telescoped product cv(A) = cv(2) prod_{k=2}^{A-1} w(k) for every Markov trace on the Iwahori-Hecke tower at any parameter z. Bundled theorem proves both conjuncts on trFam U over [CommRing K] via tr_atomWord_succ_colimit and tr_atomWord_telescope_colimit (from AtomTraceFactorisation.tr_atomWord), matching the narrative proof&#39;s three-step factorisation and ratio/telescoping argument without division.&quot;,
+      &quot;notes&quot;: &quot;Bundled both single-step recursion and telescoped product (Closes qou-ox30)&quot;
+    }
+  ],
+  &quot;milnor-amalgamated-flow&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Kept all formulas. Removed overly defensive framing.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.915977Z&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;milnor-editor&quot;,
+        &quot;version&quot;: &quot;v1&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.915977Z&quot;
+      },
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a556dae8fdc0&quot;,
+        &quot;ts&quot;: &quot;44f5c1dfc342&quot;
       }
     }
   ],

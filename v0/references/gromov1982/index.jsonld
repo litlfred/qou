@@ -23,5 +23,6 @@
   "dcterms:isPartOf": "Publications mathématiques de l'IHÉS",
   "bibo:volume": "56",
   "bibo:pages": "5-99",
+  "bibo:doi": "10.1007/BF02698693",
   "dcterms:identifier": "https://www.numdam.org/item/PMIHES_1982__56__5_0/"
 }

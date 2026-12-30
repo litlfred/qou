@@ -26,6 +26,8 @@
   "dcterms:issued": "1997",
   "dcterms:isPartOf": "Physics Letters B",
   "bibo:volume": "407",
+  "bibo:issue": "2",
   "bibo:pages": "103-109",
-  "bibo:doi": "10.1016/S0370-2693(97)00711-9"
+  "bibo:doi": "10.1016/S0370-2693(97)00711-9",
+  "dcterms:identifier": "https://doi.org/10.1016/S0370-2693(97)00711-9"
 }

@@ -13,12 +13,17 @@
   "@id": "https://litlfred.github.io/qou/v0/references/mario2023",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "On the structure of wave functions in complex Chern–Simons theory",
   "dcterms:creator": [
     "Mariño, Marcos",
     "Rella, Claudia"
   ],
+  "dcterms:issued": "2026",
+  "dcterms:isPartOf": "Symmetry, Integrability and Geometry: Methods and Applications",
+  "bibo:volume": "22",
+  "bibo:pages": "002",
+  "bibo:doi": "10.3842/SIGMA.2026.002",
   "dcterms:identifier": "https://arxiv.org/abs/2312.00624"
 }

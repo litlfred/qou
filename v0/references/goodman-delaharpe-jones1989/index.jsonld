@@ -22,5 +22,7 @@
     "Jones, Vaughan F. R."
   ],
   "dcterms:issued": "1989",
-  "dcterms:publisher": "Springer-Verlag"
+  "dcterms:publisher": "Springer-Verlag",
+  "bibo:doi": "10.1007/978-1-4613-9641-3",
+  "dcterms:identifier": "https://doi.org/10.1007/978-1-4613-9641-3"
 }

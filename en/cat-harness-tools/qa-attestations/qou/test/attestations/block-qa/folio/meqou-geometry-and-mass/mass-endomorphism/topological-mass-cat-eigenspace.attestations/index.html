@@ -335,6 +335,22 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;lean/QOU/TopologicalMass/cat_eigenspace_decomposition.lean did not derive the decomposition. CatEigenspaceDecompositionContext carried the conclusion as the field \&quot;decomposition\&quot; and the theorem body was ctx.decomposition, under a docstring asserting the body was an honest sorry (3b-cond item 5). Sharper point: alpha, tau_hat, tr, nrm and m_rho were ALL fields, so the instance chose them - and nrm : R -&gt; R is an arbitrary function, nothing making it a norm, sub-additive or even non-negative, tr likewise. So the equation was not a claim about traces and norms but about three unconstrained functions. The file had also been repaired once before: its own notes record that the prior version laundered alpha = alpha_descended + alpha_transient through a fictitious intermediate_sum.&quot;,
       &quot;notes&quot;: &quot;Repaired to 1a disposition 3, and the two halves are now separated. split_eq states the algebraic identity alpha = tau(alpha) + (alpha - tau(alpha)) AS A TAUTOLOGY - it holds for every tau whatever - because that is exactly what the pre-repair version laundered as the lemmas content; naming it trivial is what stops it being mistaken for the claim again. transient_antiInvariant is real derived content: given tau additive on differences and involutive, the transient component lies in the -1 eigenspace, tau(alpha - tau alpha) = -(alpha - tau alpha). That is the eigenspace statement the lemma name promises, sorry-free and independent of any norm. Verdict major not critical: the eigenspace half is derived. Still open: norm-additivity (Pythagoras for the star-compatible Frobenius pairing) is the whole content and cannot even be stated honestly while nrm is an arbitrary function - it is a claim about a norm INDUCED by a pairing, and no pairing is constructed. Verified lean-direct exit 0. Bean qou-z9ws.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;8eb896c3e0f9&quot;,
+        &quot;ts&quot;: &quot;647f400b9df3&quot;,
+        &quot;lean&quot;: &quot;b3df259b4725&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch4a&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;a72fc378a70020f5ef5900ab191db6e2e896aeb1&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 4A): lean.ref QOU.TopologicalMass.cat_eigenspace_decomposition (MathlibContrib/Analysis/InnerProductSpace/CatEigenspaceDecomposition.lean:75-113, re-exported by QOU/MassTheory/cat_eigenspace_decomposition.lean) proves orthogonality inner (ell (d alpha)) (alpha - ell (d alpha)) = 0 and ||alpha||^2 = ||ell(d alpha)||^2 + ||alpha - ell(d alpha)||^2 from d o ell = id and self-adjointness (S), plus cat_eigenspace_trace_sq (:93) and trace_orthogonality_needed (:109).&quot;
     }
   ],
   &quot;proof-no-self-assuming-projection&quot;: [

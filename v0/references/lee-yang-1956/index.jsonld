@@ -23,6 +23,8 @@
   "dcterms:issued": "1956",
   "dcterms:isPartOf": "Physical Review",
   "bibo:volume": "104",
-  "bibo:pages": "254",
-  "bibo:doi": "10.1103/PhysRev.104.254"
+  "bibo:issue": "1",
+  "bibo:pages": "254-258",
+  "bibo:doi": "10.1103/PhysRev.104.254",
+  "dcterms:identifier": "https://doi.org/10.1103/PhysRev.104.254"
 }

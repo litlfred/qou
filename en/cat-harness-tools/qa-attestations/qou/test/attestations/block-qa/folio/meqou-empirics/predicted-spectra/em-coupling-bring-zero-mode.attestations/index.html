@@ -385,6 +385,23 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;lean.ref bring_zero_mode_additive_form (lean/QOU/Transcendental/MassTheory/EmCouplingBringZeroModeBloch.lean:127, compiles) assumes [BringZeroModeBlochClass] and returns its field: an algebraic Bloch-Wigner combination with value hodgeRatio 4. That class is documented as expected false with no instance. The md statement (md:2-12) is: under the additive postulate and the [10]_q coefficient, 1/alpha_EM = q[9]_q[10]_q + 2g/(4pi(g-1)) + O(alpha), with 2/(3pi) = b_1/Area = Vol(S^2)/(3 Vol(S^3)). Nothing of that (alpha_EM, the additive hypothesis, b_1, Gauss-Bonnet area, sphere volumes) is in the Lean statement; the narrative proof does not use any Bloch class (the md itself says one &#39;is not needed&#39;). The O(alpha) term is not a formal claim at all. Lean validation is marked not_checked.&quot;,
       &quot;notes&quot;: &quot;Retarget lean.ref to a theorem taking the additive postulate as an explicit hypothesis (invAlpha = tree + b1/Area + r) and concluding invAlpha = q[9]_q[10]_q + 2/(3pi) + r using hodgeRatio_at_g4 and the Gauss-Bonnet/tiling lemmas in QOU/MassTheory/EmCouplingBringZeroMode.lean; drop O(alpha) from the formal statement (owner: wording of the statement). Keep the CODATA comparison out of the proposition (it is already outside statement/proof).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1c03e35d334a&quot;,
+        &quot;ts&quot;: &quot;69cdc0b828f1&quot;,
+        &quot;lean&quot;: &quot;6f8ac39b9133&quot;,
+        &quot;lean_statement&quot;: &quot;7540509000b1&quot;
+      },
+      &quot;result&quot;: &quot;n/a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch4b&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;90d0b1cd3d8f7d0b0307768dc46d106ce9811a44&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 4B): demoted 2026-12-11 from prop:em-coupling-bring-zero-mode to kind conjecture (conj:em-coupling-bring-zero-mode, tracking bean qou-rfj2); proof-narrative-lean-equiv has applies_to [&#39;theorem&#39;, &#39;lemma&#39;, &#39;proposition&#39;, &#39;corollary&#39;].&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [
@@ -1365,6 +1382,23 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;bring_zero_mode_additive_form is rw [hodgeRatio_at_g4]; exact hZ.bring_zero_mode_realised: the conclusion is the class field restated (self-assuming), and the class is documented as expected false, so the theorem carries no content.&quot;,
       &quot;notes&quot;: &quot;See proof-narrative-lean-equiv notes.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1c03e35d334a&quot;,
+        &quot;ts&quot;: &quot;69cdc0b828f1&quot;,
+        &quot;lean&quot;: &quot;6f8ac39b9133&quot;,
+        &quot;lean_statement&quot;: &quot;7540509000b1&quot;
+      },
+      &quot;result&quot;: &quot;n/a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch4b&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;90d0b1cd3d8f7d0b0307768dc46d106ce9811a44&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 4B): demoted 2026-12-11 from prop:em-coupling-bring-zero-mode to kind conjecture (conj:em-coupling-bring-zero-mode, tracking bean qou-rfj2); proof-substantive has applies_to [&#39;theorem&#39;, &#39;lemma&#39;, &#39;proposition&#39;, &#39;corollary&#39;].&quot;
     }
   ]
 }</pre></dd>

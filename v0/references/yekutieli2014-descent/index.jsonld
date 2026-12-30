@@ -22,5 +22,8 @@
   "dcterms:issued": "2014",
   "dcterms:isPartOf": "Journal of Noncommutative Geometry",
   "bibo:volume": "8",
+  "bibo:issue": "4",
+  "bibo:pages": "1083-1099",
+  "bibo:doi": "10.4171/JNCG/179",
   "dcterms:identifier": "https://arxiv.org/abs/1109.1919"
 }

@@ -23,5 +23,6 @@
   "dcterms:isPartOf": "Algebra i Analiz",
   "bibo:volume": "8",
   "bibo:issue": "4",
+  "bibo:pages": "63-74",
   "dcterms:identifier": "https://arxiv.org/abs/q-alg/9503005"
 }

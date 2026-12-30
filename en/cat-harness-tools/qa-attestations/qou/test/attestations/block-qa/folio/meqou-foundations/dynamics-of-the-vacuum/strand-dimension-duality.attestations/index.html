@@ -217,6 +217,22 @@
       },
       &quot;reviewed_tree&quot;: &quot;fd489c4b81e2e7d19c009230d69197a47c55deef&quot;,
       &quot;evidence&quot;: &quot;Review by the authoring thread, 2026-12-29 (not independent). Read item by item against the Lean: items 1, 2 and 4 and Y* = Lambda^(k-1) Y are strand_dimension_duality with a = r q, b = r/q and degree k + 1. The rank remark at the end is a consequence of item 3.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;477cf59115eb&quot;,
+        &quot;ts&quot;: &quot;615618923da4&quot;,
+        &quot;lean&quot;: &quot;9048697f4cb0&quot;,
+        &quot;lean_statement&quot;: &quot;892a08412f75&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:antigravity-s2-wave2-20261229&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;312bb416055ea7e63f93f771ae4f017ab35647bc&quot;,
+      &quot;evidence&quot;: &quot;Cold 3-round-trip independent review against MathlibExt.ForceOfAStrand.strand_dimension_duality (MathlibExt/StrandDuality.lean:316-339, with StrandDimension.lean and StrandAntisymmetriser.lean). Hypotheses match under a = r*q, b = r*q^-1, k_md = k + 1: TwoEigenvalues a b Y, units r, q and qnum a b i = r^(i-1)*[i]_q for 1 &lt;= i &lt;= k+1, faithful scalar action hR on vacuum, trivial top exterior power T : ExteriorPower (-b) Y (k+1) with T.obj iso unit and vanishing at k+2, ExteriorPower (-b) Y k, and Loop Y d closing via evaluation with unit curl. All 4 numbered items match the 4 conjuncts of strand_dimension_duality: (1) a^(k+1)*d = qnum a b (k+1), giving d = r^-1*q^(-k_md)*[k_md]; (2) closed i-th antisymmetriser product identity giving (r^-1*q^(-k_md))^i * q-binomial(k_md, i); (3) IsIso ((volumePair ...).fromDual O &gt;&gt; E.pi) giving Y* iso Lambda^(k_md-1) Y; (4) (a^(k+2)*b^k) smul id_Y = (r^k_md * q)^2 smul id_Y = id_Y. Narrative proof matches Loop.dimension, closeAll_antisymmetriser + factor_eq, snake_value / snake_value_under, dual_iso, and scale step by step; 0 sorry.&quot;
     }
   ]
 }</pre></dd>

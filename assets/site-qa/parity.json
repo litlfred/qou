@@ -2,7 +2,6 @@
  "$schema": "site-parity-report/v1",
  "outcome": "published-with-shortfall",
  "shortfall": [
-  "directories the current root serves and the candidate does not: quantum-observable-universe/",
   "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, code/, content/, drafts/, fred2005-formal-groups/, lean/, papers/, python-api/, quantum-observable-universe/, rust-api/, schema-docs/ (against the last clean publish)"
  ],
  "droppedByRuling": [
@@ -12,13 +11,13 @@
   }
  ],
  "current": {
-  "pages": 110600,
+  "pages": 110520,
   "counts": {
    "siteNav": 0,
-   "search": 88847,
-   "navbarRow": 88847,
-   "rail": 95798,
-   "translationMeta": 7841
+   "search": 88999,
+   "navbarRow": 88999,
+   "rail": 95829,
+   "translationMeta": 7871
   },
   "dirs": [
    "about",
@@ -41,11 +40,15 @@
    "fr",
    "id-lookup",
    "leitner2005-formal-groups",
+   "meqou-annexes",
+   "meqou-empirics",
+   "meqou-foundations",
+   "meqou-geometry-and-mass",
+   "meqou-standard-model",
    "ns",
    "payload",
    "process",
    "qou",
-   "quantum-observable-universe",
    "ru",
    "simulators",
    "skill",
@@ -67,12 +70,12 @@
   ]
  },
  "candidate": {
-  "pages": 110515,
+  "pages": 110550,
   "counts": {
    "siteNav": 0,
-   "search": 88994,
-   "navbarRow": 88994,
-   "rail": 95824,
+   "search": 88996,
+   "navbarRow": 88996,
+   "rail": 95836,
    "translationMeta": 7866
   },
   "dirs": [

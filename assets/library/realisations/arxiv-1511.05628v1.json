@@ -45,12 +45,14 @@
   }
  },
  "source": {
-  "title": "QUANTUM MODULARITY AND COMPLEX CHERN-SIMONS THEORY",
+  "title": "Quantum modularity and complex Chern–Simons theory",
   "reference": "dimofte2015",
   "authors": [
-   "TUDOR DIMOFTE",
-   "STAVROS GAROUFALIDIS"
+   "Tudor Dimofte",
+   "Stavros Garoufalidis"
   ],
+  "issued": "2018",
+  "container": "Communications in Number Theory and Physics",
   "url": "https://arxiv.org/abs/1511.05628"
  }
 }

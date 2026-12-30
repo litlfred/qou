@@ -2475,6 +2475,7 @@
       "dcterms:isPartOf": "Communications in Mathematical Physics",
       "bibo:volume": "149",
       "bibo:pages": "149-159",
+      "bibo:doi": "10.1007/BF02096627",
       "dcterms:identifier": "https://link.springer.com/article/10.1007/BF02096627"
     },
     {
@@ -2544,6 +2545,8 @@
       "dcterms:isPartOf": "Annals of Mathematics (2)",
       "bibo:volume": "160",
       "bibo:issue": "1",
+      "bibo:pages": "237-313",
+      "bibo:doi": "10.4007/annals.2004.160.237",
       "dcterms:identifier": "https://annals.math.princeton.edu/2004/160-1/p06"
     },
     {
@@ -3247,6 +3250,7 @@
       "dcterms:isPartOf": "Communications in Contemporary Mathematics",
       "bibo:volume": "27",
       "bibo:issue": "5",
+      "bibo:pages": "2450029",
       "bibo:doi": "10.1142/S0219199724500299",
       "dcterms:identifier": "https://arxiv.org/abs/2306.00558"
     },
@@ -3797,13 +3801,18 @@
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1910.09966v1",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Braids, 3-manifolds, elementary particles: number theory and symmetry in particle physics",
       "dcterms:creator": [
         "Asselmeyer-Maluga, T."
       ],
       "dcterms:issued": "2019",
+      "dcterms:isPartOf": "Symmetry",
+      "bibo:volume": "11",
+      "bibo:issue": "10",
+      "bibo:pages": "1298",
+      "bibo:doi": "10.3390/sym11101298",
       "dcterms:identifier": "https://arxiv.org/abs/1910.09966"
     },
     {
@@ -5188,13 +5197,16 @@
       "@id": "https://litlfred.github.io/qou/v0/references/banica1998-quantum-subfactors",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Representations of compact quantum groups and subfactors",
       "dcterms:creator": [
         "Banica, Teodor"
       ],
-      "dcterms:issued": "1998",
+      "dcterms:issued": "1999",
+      "dcterms:isPartOf": "Journal für die reine und angewandte Mathematik",
+      "bibo:volume": "509",
+      "bibo:pages": "167-198",
       "dcterms:identifier": "https://arxiv.org/abs/math/9804015"
     },
     {
@@ -5429,6 +5441,7 @@
       "bibo:volume": "1996",
       "bibo:issue": "15",
       "bibo:pages": "733-751",
+      "bibo:doi": "10.1155/S1073792896000463",
       "dcterms:identifier": "https://arxiv.org/abs/alg-geom/9607008"
     },
     {
@@ -7505,7 +7518,9 @@
       "dcterms:isPartOf": "Mathematics of Computation",
       "bibo:volume": "77",
       "bibo:issue": "262",
-      "bibo:pages": "1105-1134"
+      "bibo:pages": "1105-1134",
+      "bibo:doi": "10.1090/S0025-5718-07-02027-3",
+      "dcterms:identifier": "https://doi.org/10.1090/S0025-5718-07-02027-3"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/besshosato2021",
@@ -7748,14 +7763,18 @@
       "@id": "https://litlfred.github.io/qou/v0/references/bhowmick-mukhopadhyay2019",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Covariant connections on bicovariant differential calculus",
       "dcterms:creator": [
         "Bhowmick, Jyotishman",
         "Mukhopadhyay, Sugato"
       ],
-      "dcterms:issued": "2019",
+      "dcterms:issued": "2020",
+      "dcterms:isPartOf": "Journal of Algebra",
+      "bibo:volume": "563",
+      "bibo:pages": "198-250",
+      "bibo:doi": "10.1016/j.jalgebra.2020.08.001",
       "dcterms:identifier": "https://arxiv.org/abs/1912.04689"
     },
     {
@@ -7872,7 +7891,9 @@
       "dcterms:issued": "2006",
       "dcterms:isPartOf": "Communications in Mathematical Physics",
       "bibo:volume": "262",
+      "bibo:issue": "3",
       "bibo:pages": "703-728",
+      "bibo:doi": "10.1007/s00220-005-1442-2",
       "dcterms:identifier": "https://arxiv.org/abs/math/0502018"
     },
     {
@@ -9323,7 +9344,9 @@
       ],
       "dcterms:issued": "2000",
       "dcterms:publisher": "American Mathematical Society",
-      "bibo:isbn": "978-0-8218-2973-8"
+      "bibo:doi": "10.1090/crmm/011",
+      "bibo:isbn": "978-0-8218-2973-8",
+      "dcterms:identifier": "https://doi.org/10.1090/crmm/011"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2605.28781v1",
@@ -9544,7 +9567,9 @@
       "dcterms:issued": "2010",
       "dcterms:isPartOf": "Journal of Pure and Applied Algebra",
       "bibo:volume": "214",
-      "bibo:pages": "1501-1522"
+      "bibo:pages": "1501-1522",
+      "bibo:doi": "10.1016/j.jpaa.2009.07.013",
+      "dcterms:identifier": "https://doi.org/10.1016/j.jpaa.2009.07.013"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/boden-shimoda2023",
@@ -9808,7 +9833,7 @@
       "@id": "https://litlfred.github.io/qou/v0/references/bokutchenli2011",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:Chapter"
       ],
       "dcterms:title": "Gröbner-Shirshov bases for categories",
       "dcterms:creator": [
@@ -9816,7 +9841,10 @@
         "Chen, Yuqun",
         "Li, Yu"
       ],
-      "dcterms:issued": "2011",
+      "dcterms:issued": "2012",
+      "dcterms:publisher": "World Scientific",
+      "dcterms:isPartOf": "Operads and Universal Algebra",
+      "bibo:pages": "1-23",
       "dcterms:identifier": "https://arxiv.org/abs/1101.1563"
     },
     {
@@ -13415,14 +13443,19 @@
       "@id": "https://litlfred.github.io/qou/v0/references/chae-wolf2016dss",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Removing discretely self-similar singularities for the 3D Navier-Stokes equations",
       "dcterms:creator": [
         "Chae, Dongho",
         "Wolf, Jörg"
       ],
-      "dcterms:issued": "2016",
+      "dcterms:issued": "2017",
+      "dcterms:isPartOf": "Communications in Partial Differential Equations",
+      "bibo:volume": "42",
+      "bibo:issue": "9",
+      "bibo:pages": "1359-1374",
+      "bibo:doi": "10.1080/03605302.2017.1358275",
       "dcterms:identifier": "https://arxiv.org/abs/1610.09464"
     },
     {
@@ -13844,6 +13877,9 @@
       ],
       "dcterms:issued": "1977",
       "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "128",
+      "bibo:issue": "3",
+      "bibo:pages": "506-536",
       "bibo:doi": "10.1016/0550-3213(77)90057-8",
       "dcterms:identifier": "https://doi.org/10.1016/0550-3213(77)90057-8"
     },
@@ -14091,7 +14127,7 @@
       "@id": "https://litlfred.github.io/qou/v0/references/chen-fallbacher-mahanthappa-ratz-trautner2014",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "CP Violation from Finite Groups",
       "dcterms:creator": [
@@ -14102,6 +14138,10 @@
         "Trautner, Andreas"
       ],
       "dcterms:issued": "2014",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "883",
+      "bibo:pages": "267-305",
+      "bibo:doi": "10.1016/j.nuclphysb.2014.03.023",
       "dcterms:identifier": "https://arxiv.org/abs/1402.0507"
     },
     {
@@ -14361,7 +14401,7 @@
       "@id": "https://litlfred.github.io/qou/v0/references/cheng1976",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Eigenfunctions and nodal sets",
       "dcterms:creator": [
@@ -14370,8 +14410,10 @@
       "dcterms:issued": "1976",
       "dcterms:isPartOf": "Commentarii Mathematici Helvetici",
       "bibo:volume": "51",
+      "bibo:issue": "1",
       "bibo:pages": "43-55",
-      "bibo:doi": "10.1007/BF02568142"
+      "bibo:doi": "10.1007/BF02568142",
+      "dcterms:identifier": "https://doi.org/10.1007/BF02568142"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/cheng-ge-xue1991",
@@ -14428,7 +14470,10 @@
       "dcterms:issued": "1991",
       "dcterms:isPartOf": "Inventiones Mathematicae",
       "bibo:volume": "106",
-      "bibo:pages": "411-431"
+      "bibo:issue": "1",
+      "bibo:pages": "411-431",
+      "bibo:doi": "10.1007/BF01243918",
+      "dcterms:identifier": "https://doi.org/10.1007/BF01243918"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/cherednik1992",
@@ -16644,14 +16689,19 @@
       "@id": "https://litlfred.github.io/qou/v0/references/crampe-poulain-dandecy2020",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Fused braids and centralisers of tensor representations of $U_q(gl_N)$",
       "dcterms:creator": [
         "Crampé, Nicolas",
         "Poulain d'Andecy, Loïc"
       ],
-      "dcterms:issued": "2020",
+      "dcterms:issued": "2023",
+      "dcterms:isPartOf": "Algebras and Representation Theory",
+      "bibo:volume": "26",
+      "bibo:issue": "3",
+      "bibo:pages": "901-955",
+      "bibo:doi": "10.1007/s10468-022-10116-7",
       "dcterms:identifier": "https://arxiv.org/abs/2001.11372"
     },
     {
@@ -19328,19 +19378,6 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1511.05628v1"
     },
     {
-      "@id": "https://litlfred.github.io/qou/v0/references/dimofte2015",
-      "@type": [
-        "fabio:Work",
-        "bibo:Article"
-      ],
-      "dcterms:title": "QUANTUM MODULARITY AND COMPLEX CHERN-SIMONS THEORY",
-      "dcterms:creator": [
-        "DIMOFTE, TUDOR",
-        "GAROUFALIDIS, STAVROS"
-      ],
-      "dcterms:identifier": "https://arxiv.org/abs/1511.05628"
-    },
-    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1202.6268v2",
       "@type": [
         "fabio:Work",
@@ -19456,6 +19493,7 @@
       "dcterms:issued": "2013",
       "dcterms:isPartOf": "Geometry & Topology",
       "bibo:volume": "17",
+      "bibo:issue": "3",
       "bibo:pages": "1253-1315",
       "bibo:doi": "10.2140/gt.2013.17.1253",
       "dcterms:identifier": "https://doi.org/10.2140/gt.2013.17.1253"
@@ -19497,6 +19535,25 @@
       "bibo:pages": "443009",
       "bibo:doi": "10.1088/1751-8121/aa6a5b",
       "dcterms:identifier": "https://doi.org/10.1088/1751-8121/aa6a5b"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/dimofte2015",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Quantum modularity and complex Chern–Simons theory",
+      "dcterms:creator": [
+        "Dimofte, Tudor",
+        "Garoufalidis, Stavros"
+      ],
+      "dcterms:issued": "2018",
+      "dcterms:isPartOf": "Communications in Number Theory and Physics",
+      "bibo:volume": "12",
+      "bibo:issue": "1",
+      "bibo:pages": "1-52",
+      "bibo:doi": "10.4310/CNTP.2018.v12.n1.a1",
+      "dcterms:identifier": "https://arxiv.org/abs/1511.05628"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1108.4389v1",
@@ -20093,7 +20150,9 @@
       "dcterms:isPartOf": "IEEE Transactions on Circuits and Systems I: Regular Papers",
       "bibo:volume": "60",
       "bibo:issue": "1",
-      "bibo:pages": "150-163"
+      "bibo:pages": "150-163",
+      "bibo:doi": "10.1109/TCSI.2012.2215780",
+      "dcterms:identifier": "https://doi.org/10.1109/TCSI.2012.2215780"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/dotsenko-khoroshkin2010",
@@ -22036,13 +22095,18 @@
       "@id": "https://litlfred.github.io/qou/v0/references/enriquez2006",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "On the Drinfeld generators of grt1(k) and Γ-functions for associators",
       "dcterms:creator": [
         "Enriquez, Benjamin"
       ],
       "dcterms:issued": "2006",
+      "dcterms:isPartOf": "Mathematical Research Letters",
+      "bibo:volume": "13",
+      "bibo:issue": "2",
+      "bibo:pages": "231-243",
+      "bibo:doi": "10.4310/MRL.2006.v13.n2.a5",
       "dcterms:identifier": "https://arxiv.org/abs/math/0502084"
     },
     {
@@ -23340,16 +23404,19 @@
       "@id": "https://litlfred.github.io/qou/v0/references/feng-rowell-ming2022-braided-su-n-k",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Reconstructing braided subcategories of $SU(N)_k$",
       "dcterms:creator": [
         "Feng, Zhaobidan",
-        "Rowell, Eric C.",
-        "Ming, Shuang"
+        "Ming, Shuang",
+        "Rowell, Eric C."
       ],
-      "dcterms:issued": "2022",
-      "dcterms:isPartOf": "arXiv",
+      "dcterms:issued": "2023",
+      "dcterms:isPartOf": "Journal of Algebra",
+      "bibo:volume": "635",
+      "bibo:pages": "436-458",
+      "bibo:doi": "10.1016/j.jalgebra.2023.08.005",
       "dcterms:identifier": "https://arxiv.org/abs/2202.00121"
     },
     {
@@ -26587,7 +26654,7 @@
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1803.04009v2",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Symmetry enhancement and closing of knots in 3d/3d correspondence",
       "dcterms:creator": [
@@ -26595,6 +26662,11 @@
         "Yonekura, Kazuya"
       ],
       "dcterms:issued": "2018",
+      "dcterms:isPartOf": "Journal of High Energy Physics",
+      "bibo:volume": "2018",
+      "bibo:issue": "7",
+      "bibo:pages": "145",
+      "bibo:doi": "10.1007/JHEP07(2018)145",
       "dcterms:identifier": "https://arxiv.org/abs/1803.04009"
     },
     {
@@ -27554,12 +27626,14 @@
         "fabio:Work",
         "bibo:Article"
       ],
-      "dcterms:title": "HYPERBOLIC 3-MANIFOLDS, THE BLOCH GROUP, AND THE WORK OF WALTER NEUMANN",
+      "dcterms:title": "Hyperbolic 3-manifolds, the Bloch group, and the work of Walter Neumann",
       "dcterms:creator": [
         "Garoufalidis, Stavros",
         "Zagier, Don"
       ],
       "dcterms:issued": "2023",
+      "dcterms:isPartOf": "Celebratio Mathematica",
+      "bibo:doi": "10.48550/arXiv.2304.12545",
       "dcterms:identifier": "https://arxiv.org/abs/2304.12545"
     },
     {
@@ -27810,7 +27884,7 @@
       "@id": "https://litlfred.github.io/qou/v0/references/gasser-leutwyler-1985",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Chiral Perturbation Theory: Expansions in the Mass of the Strange Quark",
       "dcterms:creator": [
@@ -27820,8 +27894,10 @@
       "dcterms:issued": "1985",
       "dcterms:isPartOf": "Nuclear Physics B",
       "bibo:volume": "250",
+      "bibo:issue": "1-4",
       "bibo:pages": "465-516",
-      "bibo:doi": "10.1016/0550-3213(85)90492-4"
+      "bibo:doi": "10.1016/0550-3213(85)90492-4",
+      "dcterms:identifier": "https://doi.org/10.1016/0550-3213(85)90492-4"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/gasser-rusetsky-scimemi2003",
@@ -27853,7 +27929,12 @@
         "Leutwyler, H.",
         "Rusetsky, A."
       ],
-      "dcterms:issued": "2020",
+      "dcterms:issued": "2015",
+      "dcterms:isPartOf": "The European Physical Journal C",
+      "bibo:volume": "75",
+      "bibo:issue": "8",
+      "bibo:pages": "375",
+      "bibo:doi": "10.1140/epjc/s10052-015-3580-9",
       "dcterms:identifier": "https://arxiv.org/abs/1506.06747"
     },
     {
@@ -28065,18 +28146,6 @@
       "dcterms:identifier": "https://arxiv.org/abs/1801.06951"
     },
     {
-      "@id": "https://litlfred.github.io/qou/v0/references/gavrilik2001",
-      "@type": [
-        "fabio:Work",
-        "bibo:Article"
-      ],
-      "dcterms:title": "Quantum algebras in phenomenological description of particle properties",
-      "dcterms:creator": [
-        "Gavrilik, A. M."
-      ],
-      "dcterms:identifier": "https://arxiv.org/abs/hep-ph/0103325"
-    },
-    {
       "@id": "https://litlfred.github.io/qou/v0/references/gavrilik1997",
       "@type": [
         "fabio:Work",
@@ -28101,6 +28170,23 @@
       ],
       "dcterms:issued": "2000",
       "dcterms:identifier": "https://arxiv.org/abs/hep-ph/0011057"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/gavrilik2001",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Quantum algebras in phenomenological description of particle properties",
+      "dcterms:creator": [
+        "Gavrilik, A. M."
+      ],
+      "dcterms:issued": "2001",
+      "dcterms:isPartOf": "Nuclear Physics B - Proceedings Supplements",
+      "bibo:volume": "102-103",
+      "bibo:pages": "298-305",
+      "bibo:doi": "10.1016/S0920-5632(01)01570-5",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-ph/0103325"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/gavrilik-kachurik2003",
@@ -29056,7 +29142,9 @@
       "dcterms:isPartOf": "Duke Mathematical Journal",
       "bibo:volume": "69",
       "bibo:issue": "1",
-      "bibo:pages": "179-198"
+      "bibo:pages": "179-198",
+      "bibo:doi": "10.1215/S0012-7094-93-06909-8",
+      "dcterms:identifier": "https://doi.org/10.1215/S0012-7094-93-06909-8"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/giorgetti-yuan-zhao2024",
@@ -29756,7 +29844,9 @@
         "Jones, Vaughan F. R."
       ],
       "dcterms:issued": "1989",
-      "dcterms:publisher": "Springer-Verlag"
+      "dcterms:publisher": "Springer-Verlag",
+      "bibo:doi": "10.1007/978-1-4613-9641-3",
+      "dcterms:identifier": "https://doi.org/10.1007/978-1-4613-9641-3"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/gorbounov-talalaev2019",
@@ -30727,6 +30817,7 @@
       "dcterms:isPartOf": "Publications mathématiques de l'IHÉS",
       "bibo:volume": "56",
       "bibo:pages": "5-99",
+      "bibo:doi": "10.1007/BF02698693",
       "dcterms:identifier": "https://www.numdam.org/item/PMIHES_1982__56__5_0/"
     },
     {
@@ -31470,14 +31561,19 @@
       "@id": "https://litlfred.github.io/qou/v0/references/gurevich-saponov2012-braided-algebras",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Braided algebras and their applications to noncommutative geometry",
       "dcterms:creator": [
         "Gurevich, Dimitri",
         "Saponov, Pavel"
       ],
-      "dcterms:issued": "2012",
+      "dcterms:issued": "2013",
+      "dcterms:isPartOf": "Advances in Applied Mathematics",
+      "bibo:volume": "51",
+      "bibo:issue": "2",
+      "bibo:pages": "228-253",
+      "bibo:doi": "10.1016/j.aam.2013.02.004",
       "dcterms:identifier": "https://arxiv.org/abs/1211.5506"
     },
     {
@@ -31846,6 +31942,7 @@
       "dcterms:issued": "2005",
       "dcterms:isPartOf": "K-Theory",
       "bibo:volume": "34",
+      "bibo:issue": "4",
       "bibo:pages": "327-360",
       "bibo:doi": "10.1007/s10977-005-3118-2",
       "dcterms:identifier": "https://arxiv.org/abs/math/0405249"
@@ -32499,7 +32596,7 @@
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1301.4504v4",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Quantum Computation vs. Firewalls",
       "dcterms:creator": [
@@ -32507,6 +32604,11 @@
         "Hayden, Patrick"
       ],
       "dcterms:issued": "2013",
+      "dcterms:isPartOf": "Journal of High Energy Physics",
+      "bibo:volume": "2013",
+      "bibo:issue": "6",
+      "bibo:pages": "085",
+      "bibo:doi": "10.1007/JHEP06(2013)085",
       "dcterms:identifier": "https://arxiv.org/abs/1301.4504"
     },
     {
@@ -32619,6 +32721,7 @@
         "Hartshorne, Robin"
       ],
       "dcterms:issued": "1977",
+      "dcterms:publisher": "Springer",
       "bibo:volume": "52",
       "bibo:doi": "10.1007/978-1-4757-3849-0",
       "dcterms:identifier": "https://doi.org/10.1007/978-1-4757-3849-0"
@@ -33542,18 +33645,6 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0403224v1"
     },
     {
-      "@id": "https://litlfred.github.io/qou/v0/references/hikami2001",
-      "@type": [
-        "fabio:Work",
-        "bibo:Article"
-      ],
-      "dcterms:title": "Hyperbolic Structure Arising from a Knot Invariant",
-      "dcterms:creator": [
-        "Hikami, Kazuhiro"
-      ],
-      "dcterms:identifier": "https://arxiv.org/abs/math-ph/0105039"
-    },
-    {
       "@id": "https://litlfred.github.io/qou/v0/references/1172-4",
       "@type": [
         "fabio:Work",
@@ -33613,6 +33704,24 @@
       "dcterms:issued": "2000",
       "dcterms:isPartOf": "RIMS Kôkyûroku",
       "bibo:volume": "1172"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/hikami2001",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Hyperbolic Structure Arising from a Knot Invariant",
+      "dcterms:creator": [
+        "Hikami, Kazuhiro"
+      ],
+      "dcterms:issued": "2001",
+      "dcterms:isPartOf": "International Journal of Modern Physics A",
+      "bibo:volume": "16",
+      "bibo:issue": "19",
+      "bibo:pages": "3309-3333",
+      "bibo:doi": "10.1142/S0217751X0100444X",
+      "dcterms:identifier": "https://arxiv.org/abs/math-ph/0105039"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/hikami-kirillov2003",
@@ -34357,6 +34466,9 @@
       ],
       "dcterms:issued": "2015",
       "dcterms:isPartOf": "Progress of Theoretical and Experimental Physics",
+      "bibo:volume": "2015",
+      "bibo:issue": "11",
+      "bibo:pages": "111B01",
       "bibo:doi": "10.1093/ptep/ptv153",
       "dcterms:identifier": "https://doi.org/10.1093/ptep/ptv153"
     },
@@ -35430,6 +35542,7 @@
       "dcterms:issued": "1994",
       "dcterms:isPartOf": "Transactions of the American Mathematical Society",
       "bibo:volume": "346",
+      "bibo:issue": "1",
       "bibo:pages": "63-116",
       "bibo:doi": "10.1090/S0002-9947-1994-1264148-6",
       "dcterms:identifier": "https://doi.org/10.1090/S0002-9947-1994-1264148-6"
@@ -37584,6 +37697,7 @@
       "dcterms:isPartOf": "Algebra i Analiz",
       "bibo:volume": "8",
       "bibo:issue": "4",
+      "bibo:pages": "63-74",
       "dcterms:identifier": "https://arxiv.org/abs/q-alg/9503005"
     },
     {
@@ -38009,7 +38123,7 @@
       "@id": "https://litlfred.github.io/qou/v0/references/kattan2024",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Hecke–Farey coordinates for Bring’s surface",
       "dcterms:creator": [
@@ -38017,6 +38131,11 @@
         "Singerman, David"
       ],
       "dcterms:issued": "2024",
+      "dcterms:isPartOf": "Pure Mathematical Sciences",
+      "bibo:volume": "13",
+      "bibo:issue": "1",
+      "bibo:pages": "13-27",
+      "bibo:doi": "10.12988/pms.2024.91598",
       "dcterms:identifier": "https://arxiv.org/abs/2402.08782"
     },
     {
@@ -38236,7 +38355,8 @@
       "dcterms:issued": "1966",
       "dcterms:isPartOf": "Physical Review Letters",
       "bibo:volume": "16",
-      "bibo:pages": "255",
+      "bibo:issue": "6",
+      "bibo:pages": "255-257",
       "bibo:doi": "10.1103/PhysRevLett.16.255",
       "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.16.255"
     },
@@ -40447,7 +40567,9 @@
       "dcterms:issued": "1990",
       "dcterms:publisher": "Kluwer Academic Publishers",
       "dcterms:isPartOf": "Orthogonal Polynomials: Theory and Practice",
-      "bibo:pages": "257-292"
+      "bibo:pages": "257-292",
+      "bibo:doi": "10.1007/978-94-009-0555-9_13",
+      "dcterms:identifier": "https://doi.org/10.1007/978-94-009-0555-9_13"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/koornwinderswarttouw1992",
@@ -40805,7 +40927,10 @@
       "dcterms:issued": "2002",
       "dcterms:isPartOf": "Centaurus",
       "bibo:volume": "44",
-      "bibo:pages": "32-114"
+      "bibo:issue": "1-2",
+      "bibo:pages": "32-114",
+      "bibo:doi": "10.1034/j.1600-0498.2002.440102.x",
+      "dcterms:identifier": "https://doi.org/10.1034/j.1600-0498.2002.440102.x"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/kraehmer2004",
@@ -41532,13 +41657,16 @@
       "@id": "https://litlfred.github.io/qou/v0/references/kyed2008",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "$L^2$-Betti numbers of coamenable quantum groups",
       "dcterms:creator": [
         "Kyed, David"
       ],
       "dcterms:issued": "2008",
+      "dcterms:isPartOf": "Münster Journal of Mathematics",
+      "bibo:volume": "1",
+      "bibo:pages": "143-179",
       "dcterms:identifier": "https://arxiv.org/abs/0704.1582"
     },
     {
@@ -42032,6 +42160,7 @@
       "dcterms:isPartOf": "Séminaire Delange–Pisot–Poitou. Théorie des nombres",
       "bibo:volume": "19",
       "bibo:issue": "2",
+      "bibo:pages": "1-6",
       "dcterms:identifier": "https://www.numdam.org/item/SDPP_1977-1978__19_2_A14_0/"
     },
     {
@@ -42845,13 +42974,18 @@
       "@id": "https://litlfred.github.io/qou/v0/references/lebed2013-braided-systems",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Braided Systems: a Unified Treatment of Algebraic Structures with Several Operations",
       "dcterms:creator": [
         "Lebed, Victoria"
       ],
-      "dcterms:issued": "2013",
+      "dcterms:issued": "2017",
+      "dcterms:isPartOf": "Homology, Homotopy and Applications",
+      "bibo:volume": "19",
+      "bibo:issue": "2",
+      "bibo:pages": "141-174",
+      "bibo:doi": "10.4310/HHA.2017.v19.n2.a9",
       "dcterms:identifier": "https://arxiv.org/abs/1305.0944"
     },
     {
@@ -43088,8 +43222,10 @@
       "dcterms:issued": "1956",
       "dcterms:isPartOf": "Physical Review",
       "bibo:volume": "104",
-      "bibo:pages": "254",
-      "bibo:doi": "10.1103/PhysRev.104.254"
+      "bibo:issue": "1",
+      "bibo:pages": "254-258",
+      "bibo:doi": "10.1103/PhysRev.104.254",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRev.104.254"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/lefschetz1926",
@@ -43333,6 +43469,9 @@
       ],
       "dcterms:issued": "1996",
       "dcterms:isPartOf": "Physics Letters B",
+      "bibo:volume": "378",
+      "bibo:issue": "1-4",
+      "bibo:pages": "313-318",
       "bibo:doi": "10.1016/0370-2693(96)00386-3",
       "dcterms:identifier": "https://doi.org/10.1016/0370-2693(96)00386-3"
     },
@@ -44412,6 +44551,7 @@
       "dcterms:issued": "2020",
       "dcterms:isPartOf": "SciPost Physics",
       "bibo:volume": "8",
+      "bibo:issue": "1",
       "bibo:pages": "009",
       "bibo:doi": "10.21468/SciPostPhys.8.1.009",
       "dcterms:identifier": "https://arxiv.org/abs/1907.00514"
@@ -45150,7 +45290,9 @@
         "Peres, Yuval"
       ],
       "dcterms:issued": "2016",
-      "dcterms:publisher": "Cambridge University Press"
+      "dcterms:publisher": "Cambridge University Press",
+      "bibo:doi": "10.1017/9781316672815",
+      "dcterms:identifier": "https://doi.org/10.1017/9781316672815"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/lyubashenko1994-modular-properties-ribbon-abelian",
@@ -46295,19 +46437,6 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2312.00624v1"
     },
     {
-      "@id": "https://litlfred.github.io/qou/v0/references/mario2023",
-      "@type": [
-        "fabio:Work",
-        "bibo:Article"
-      ],
-      "dcterms:title": "On the structure of wave functions in complex Chern–Simons theory",
-      "dcterms:creator": [
-        "Mariño, Marcos",
-        "Rella, Claudia"
-      ],
-      "dcterms:identifier": "https://arxiv.org/abs/2312.00624"
-    },
-    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2302.08363v2",
       "@type": [
         "fabio:Work",
@@ -46325,6 +46454,24 @@
       "bibo:pages": "065",
       "bibo:doi": "10.3842/SIGMA.2025.065",
       "dcterms:identifier": "https://arxiv.org/abs/2302.08363"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/mario2023",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On the structure of wave functions in complex Chern–Simons theory",
+      "dcterms:creator": [
+        "Mariño, Marcos",
+        "Rella, Claudia"
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:isPartOf": "Symmetry, Integrability and Geometry: Methods and Applications",
+      "bibo:volume": "22",
+      "bibo:pages": "002",
+      "bibo:doi": "10.3842/SIGMA.2026.002",
+      "dcterms:identifier": "https://arxiv.org/abs/2312.00624"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/mariscotti1969",
@@ -47182,7 +47329,10 @@
         "McKay, John"
       ],
       "dcterms:issued": "1980",
-      "dcterms:isPartOf": "Proceedings of Symposia in Pure Mathematics"
+      "dcterms:publisher": "American Mathematical Society",
+      "dcterms:isPartOf": "Proceedings of Symposia in Pure Mathematics",
+      "bibo:volume": "37",
+      "bibo:pages": "183-186"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/mclaughlin2008",
@@ -47752,7 +47902,9 @@
       "dcterms:issued": "2003",
       "dcterms:isPartOf": "Algebraic & Geometric Topology",
       "bibo:volume": "3",
-      "bibo:pages": "557-568"
+      "bibo:pages": "557-568",
+      "bibo:doi": "10.2140/agt.2003.3.557",
+      "dcterms:identifier": "https://doi.org/10.2140/agt.2003.3.557"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2503.08846v1",
@@ -48175,6 +48327,7 @@
       "dcterms:issued": "1954",
       "dcterms:isPartOf": "Annals of Mathematics",
       "bibo:volume": "59",
+      "bibo:issue": "2",
       "bibo:pages": "177-195",
       "bibo:doi": "10.2307/1969685",
       "dcterms:identifier": "https://doi.org/10.2307/1969685"
@@ -48944,7 +49097,9 @@
       "dcterms:issued": "2002",
       "dcterms:isPartOf": "Journal für die reine und angewandte Mathematik",
       "bibo:volume": "550",
-      "bibo:pages": "141-167"
+      "bibo:pages": "141-167",
+      "bibo:doi": "10.1515/crll.2002.070",
+      "dcterms:identifier": "https://doi.org/10.1515/crll.2002.070"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/morishita2012",
@@ -49014,31 +49169,6 @@
       "bibo:pages": "219"
     },
     {
-      "@id": "https://litlfred.github.io/qou/v0/references/morita2011",
-      "@type": [
-        "fabio:Work",
-        "bibo:Article"
-      ],
-      "dcterms:title": "A Connection Formula of the Hahn-Exton q-Bessel Function",
-      "dcterms:creator": [
-        "Morita, Takeshi"
-      ],
-      "bibo:doi": "10.3842/SIGMA.2011.115",
-      "dcterms:identifier": "https://arxiv.org/abs/1105.1998"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/v0/references/morita2012",
-      "@type": [
-        "fabio:Work",
-        "bibo:Article"
-      ],
-      "dcterms:title": "On local solutions of the Ramanujan equation and their connection formulae",
-      "dcterms:creator": [
-        "MORITA, Takeshi"
-      ],
-      "dcterms:identifier": "https://arxiv.org/abs/1203.3404"
-    },
-    {
       "@id": "https://litlfred.github.io/qou/v0/references/morita2014",
       "@type": [
         "fabio:Work",
@@ -49064,6 +49194,23 @@
       "dcterms:identifier": "https://arxiv.org/abs/1104.0755"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/morita2011",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A Connection Formula of the Hahn-Exton q-Bessel Function",
+      "dcterms:creator": [
+        "Morita, Takeshi"
+      ],
+      "dcterms:issued": "2011",
+      "dcterms:isPartOf": "Symmetry, Integrability and Geometry: Methods and Applications",
+      "bibo:volume": "7",
+      "bibo:pages": "115",
+      "bibo:doi": "10.3842/SIGMA.2011.115",
+      "dcterms:identifier": "https://arxiv.org/abs/1105.1998"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/morita2012b",
       "@type": [
         "fabio:Work",
@@ -49075,6 +49222,19 @@
       ],
       "dcterms:issued": "2012",
       "dcterms:identifier": "https://arxiv.org/abs/1205.1453"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/morita2012",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "On local solutions of the Ramanujan equation and their connection formulae",
+      "dcterms:creator": [
+        "Morita, Takeshi"
+      ],
+      "dcterms:issued": "2012",
+      "dcterms:identifier": "https://arxiv.org/abs/1203.3404"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1104.0755v2",
@@ -49992,18 +50152,6 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0405126v1"
     },
     {
-      "@id": "https://litlfred.github.io/qou/v0/references/murakami2004a",
-      "@type": [
-        "fabio:Work",
-        "bibo:Article"
-      ],
-      "dcterms:title": "ASYMPTOTIC BEHAVIORS OF THE COLORED JONES POLYNOMIALS OF A TORUS KNOT",
-      "dcterms:creator": [
-        "MURAKAMI, HITOSHI"
-      ],
-      "dcterms:identifier": "https://arxiv.org/abs/math/0405126"
-    },
-    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2109.04664v4",
       "@type": [
         "fabio:Work",
@@ -50118,18 +50266,22 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/0108087"
     },
     {
-      "@id": "https://litlfred.github.io/qou/v0/references/murakami2004",
+      "@id": "https://litlfred.github.io/qou/v0/references/murakami2004a",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
-      "dcterms:title": "The colored Jones polynomials of the figure-eight knot and its Dehn surgery spaces",
+      "dcterms:title": "Asymptotic behaviors of the colored Jones polynomials of a torus knot",
       "dcterms:creator": [
-        "Murakami, Hitoshi",
-        "Yokota, Yoshiyuki"
+        "Murakami, Hitoshi"
       ],
       "dcterms:issued": "2004",
-      "dcterms:identifier": "https://arxiv.org/abs/math/0401084"
+      "dcterms:isPartOf": "International Journal of Mathematics",
+      "bibo:volume": "15",
+      "bibo:issue": "6",
+      "bibo:pages": "547-555",
+      "bibo:doi": "10.1142/S0129167X04002454",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0405126"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/murakami2006",
@@ -50148,6 +50300,24 @@
       "bibo:pages": "678-683",
       "bibo:doi": "10.1016/j.aim.2006.09.005",
       "dcterms:identifier": "https://arxiv.org/abs/math/0603217"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/murakami2004",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The colored Jones polynomials of the figure-eight knot and its Dehn surgery spaces",
+      "dcterms:creator": [
+        "Murakami, Hitoshi",
+        "Yokota, Yoshiyuki"
+      ],
+      "dcterms:issued": "2007",
+      "dcterms:isPartOf": "Journal für die reine und angewandte Mathematik",
+      "bibo:volume": "607",
+      "bibo:pages": "47-68",
+      "bibo:doi": "10.1515/CRELLE.2007.045",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0401084"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/murakami2008-acta-vietnam",
@@ -50169,13 +50339,18 @@
       "@id": "https://litlfred.github.io/qou/v0/references/murakami-h2010",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:Chapter"
       ],
       "dcterms:title": "An introduction to the volume conjecture",
       "dcterms:creator": [
         "Murakami, Hitoshi"
       ],
-      "dcterms:issued": "2010",
+      "dcterms:issued": "2011",
+      "dcterms:publisher": "American Mathematical Society",
+      "dcterms:isPartOf": "Interactions Between Hyperbolic Geometry, Quantum Topology and Number Theory",
+      "bibo:volume": "541",
+      "bibo:pages": "1-40",
+      "bibo:doi": "10.1090/conm/541",
       "dcterms:identifier": "https://arxiv.org/abs/1002.0126"
     },
     {
@@ -51432,7 +51607,8 @@
       "dcterms:issued": "1955",
       "dcterms:isPartOf": "Kongelige Danske Videnskabernes Selskab, Matematisk-fysiske Meddelelser",
       "bibo:volume": "29",
-      "bibo:issue": "16"
+      "bibo:issue": "16",
+      "bibo:pages": "1-68"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/nilsson1969",
@@ -51754,7 +51930,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "The three-nucleon bound state using realistic potential models",
+      "dcterms:title": "Three-nucleon bound states using realistic potential models",
       "dcterms:creator": [
         "Nogga, A.",
         "Kievsky, A.",
@@ -51765,6 +51941,10 @@
         "Viviani, M."
       ],
       "dcterms:issued": "2003",
+      "dcterms:isPartOf": "Physical Review C",
+      "bibo:volume": "67",
+      "bibo:issue": "3",
+      "bibo:pages": "034004",
       "bibo:doi": "10.1103/PhysRevC.67.034004",
       "dcterms:identifier": "https://arxiv.org/abs/nucl-th/0202037"
     },
@@ -52357,8 +52537,10 @@
       "dcterms:issued": "2016",
       "dcterms:isPartOf": "Quantum Topology",
       "bibo:volume": "7",
+      "bibo:issue": "4",
       "bibo:pages": "669-735",
-      "bibo:doi": "10.4171/QT/83"
+      "bibo:doi": "10.4171/QT/83",
+      "dcterms:identifier": "https://doi.org/10.4171/QT/83"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/ohtsuki2017-seven-crossings",
@@ -52374,7 +52556,9 @@
       "dcterms:isPartOf": "International Journal of Mathematics",
       "bibo:volume": "28",
       "bibo:issue": "13",
-      "bibo:doi": "10.1142/S0129167X17500963"
+      "bibo:pages": "1750096",
+      "bibo:doi": "10.1142/S0129167X17500963",
+      "dcterms:identifier": "https://doi.org/10.1142/S0129167X17500963"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/ohtsuki-yokota2018",
@@ -52930,8 +53114,10 @@
       "dcterms:issued": "1975",
       "dcterms:isPartOf": "Communications in Mathematical Physics",
       "bibo:volume": "42",
+      "bibo:issue": "3",
       "bibo:pages": "281-305",
-      "bibo:doi": "10.1007/BF01608978"
+      "bibo:doi": "10.1007/BF01608978",
+      "dcterms:identifier": "https://doi.org/10.1007/BF01608978"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/ostrik1997",
@@ -53057,13 +53243,17 @@
       "@id": "https://litlfred.github.io/qou/v0/references/pak2014-catalan",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:Chapter"
       ],
       "dcterms:title": "History of Catalan numbers",
       "dcterms:creator": [
         "Pak, Igor"
       ],
-      "dcterms:issued": "2014",
+      "dcterms:issued": "2015",
+      "dcterms:publisher": "Cambridge University Press",
+      "dcterms:isPartOf": "Catalan Numbers",
+      "bibo:pages": "177-190",
+      "bibo:doi": "10.1017/CBO9781139871495",
       "dcterms:identifier": "https://arxiv.org/abs/1408.5711"
     },
     {
@@ -53254,6 +53444,7 @@
       "dcterms:isPartOf": "Inventiones Mathematicae",
       "bibo:volume": "171",
       "bibo:pages": "123-174",
+      "bibo:doi": "10.1007/s00222-007-0073-y",
       "dcterms:identifier": "https://arxiv.org/abs/math/0506078"
     },
     {
@@ -53826,8 +54017,7 @@
       ],
       "dcterms:issued": "2010",
       "dcterms:publisher": "Bodley Head",
-      "bibo:isbn": "978-0-224-08036-1",
-      "dcterms:identifier": "https://en.wikipedia.org/wiki/Cycles_of_Time"
+      "bibo:isbn": "978-0-224-08036-1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/perdew-parr-levy-balduz1982",
@@ -58133,7 +58323,9 @@
       ],
       "dcterms:issued": "2001",
       "dcterms:publisher": "Springer",
-      "bibo:isbn": "978-0-387-95067-9"
+      "bibo:doi": "10.1007/978-1-4757-6804-6",
+      "bibo:isbn": "978-0-387-95067-9",
+      "dcterms:identifier": "https://doi.org/10.1007/978-1-4757-6804-6"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/sahai2024",
@@ -58488,8 +58680,10 @@
       "dcterms:issued": "1997",
       "dcterms:isPartOf": "Physics Letters B",
       "bibo:volume": "407",
+      "bibo:issue": "2",
       "bibo:pages": "103-109",
-      "bibo:doi": "10.1016/S0370-2693(97)00711-9"
+      "bibo:doi": "10.1016/S0370-2693(97)00711-9",
+      "dcterms:identifier": "https://doi.org/10.1016/S0370-2693(97)00711-9"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/satula-dobaczewski-nazarewicz1998",
@@ -60072,7 +60266,9 @@
         "Serre, Jean-Pierre"
       ],
       "dcterms:issued": "1977",
-      "dcterms:publisher": "Springer"
+      "dcterms:publisher": "Springer",
+      "bibo:doi": "10.1007/978-1-4684-9458-7",
+      "dcterms:identifier": "https://doi.org/10.1007/978-1-4684-9458-7"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/serre1980",
@@ -60784,6 +60980,7 @@
       "dcterms:isPartOf": "Historia Mathematica",
       "bibo:volume": "12",
       "bibo:pages": "229-244",
+      "bibo:doi": "10.1016/0315-0860(85)90021-7",
       "dcterms:identifier": "https://courses.cs.cornell.edu/cs2110/2017fa/L25-Fibonacci/Singh-so-called-Fibs.pdf"
     },
     {
@@ -61024,19 +61221,6 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0411647v2"
     },
     {
-      "@id": "https://litlfred.github.io/qou/v0/references/sniady2006asymptotics",
-      "@type": [
-        "fabio:Work",
-        "bibo:Article"
-      ],
-      "dcterms:title": "Asymptotics of characters of symmetric groups, genus expansion and free probability",
-      "dcterms:creator": [
-        "Śniady, Piotr"
-      ],
-      "dcterms:issued": "2005",
-      "dcterms:identifier": "https://arxiv.org/abs/math/0411647"
-    },
-    {
       "@id": "https://litlfred.github.io/qou/v0/references/sniady2005",
       "@type": [
         "fabio:Work",
@@ -61053,6 +61237,24 @@
       "bibo:pages": "263-297",
       "bibo:doi": "10.1007/s00440-005-0483-y",
       "dcterms:identifier": "https://doi.org/10.1007/s00440-005-0483-y"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/sniady2006asymptotics",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Asymptotics of characters of symmetric groups, genus expansion and free probability",
+      "dcterms:creator": [
+        "Śniady, Piotr"
+      ],
+      "dcterms:issued": "2006",
+      "dcterms:isPartOf": "Discrete Mathematics",
+      "bibo:volume": "306",
+      "bibo:issue": "7",
+      "bibo:pages": "624-665",
+      "bibo:doi": "10.1016/j.disc.2006.02.004",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0411647"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2608.06005v2",
@@ -62827,10 +63029,11 @@
         "fabio:Work",
         "bibo:Article"
       ],
-      "dcterms:title": "THE COLORED JONES POLYNOMIAL AND THE A-POLYNOMIAL FOR TWIST KNOTS",
+      "dcterms:title": "The colored Jones polynomial and the A-polynomial for twist knots",
       "dcterms:creator": [
-        "TAKATA, TOSHIE"
+        "Takata, Toshie"
       ],
+      "dcterms:issued": "2004",
       "dcterms:identifier": "https://arxiv.org/abs/math/0401068"
     },
     {
@@ -66894,7 +67097,10 @@
       "dcterms:issued": "2006",
       "dcterms:isPartOf": "Pure and Applied Mathematics Quarterly",
       "bibo:volume": "2",
-      "bibo:issue": "2"
+      "bibo:issue": "2",
+      "bibo:pages": "435-463",
+      "bibo:doi": "10.4310/PAMQ.2006.v2.n2.a3",
+      "dcterms:identifier": "https://doi.org/10.4310/PAMQ.2006.v2.n2.a3"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/waldschmidt2009-auxiliary-functions-transcendence",
@@ -68217,7 +68423,7 @@
       "@id": "https://litlfred.github.io/qou/v0/references/willand2013",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Norm-conserving pseudopotentials with chemical accuracy compared to all-electron calculations",
       "dcterms:creator": [
@@ -68231,6 +68437,11 @@
         "Goedecker, Stefan"
       ],
       "dcterms:issued": "2013",
+      "dcterms:isPartOf": "The Journal of Chemical Physics",
+      "bibo:volume": "138",
+      "bibo:issue": "10",
+      "bibo:pages": "104109",
+      "bibo:doi": "10.1063/1.4793260",
       "dcterms:identifier": "https://arxiv.org/abs/1212.6011"
     },
     {
@@ -69627,6 +69838,9 @@
       "dcterms:issued": "2014",
       "dcterms:isPartOf": "Journal of Noncommutative Geometry",
       "bibo:volume": "8",
+      "bibo:issue": "4",
+      "bibo:pages": "1083-1099",
+      "bibo:doi": "10.4171/JNCG/179",
       "dcterms:identifier": "https://arxiv.org/abs/1109.1919"
     },
     {

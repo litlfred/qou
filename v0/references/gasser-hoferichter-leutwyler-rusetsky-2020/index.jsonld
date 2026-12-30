@@ -22,6 +22,11 @@
     "Leutwyler, H.",
     "Rusetsky, A."
   ],
-  "dcterms:issued": "2020",
+  "dcterms:issued": "2015",
+  "dcterms:isPartOf": "The European Physical Journal C",
+  "bibo:volume": "75",
+  "bibo:issue": "8",
+  "bibo:pages": "375",
+  "bibo:doi": "10.1140/epjc/s10052-015-3580-9",
   "dcterms:identifier": "https://arxiv.org/abs/1506.06747"
 }

@@ -217,6 +217,22 @@
       },
       &quot;reviewed_tree&quot;: &quot;8b2c2872590baef396e76254fc7e06147ccbf07c&quot;,
       &quot;evidence&quot;: &quot;z z_- = 1/[2]_q^2 with z=q^3/(q^2+1); markovZ_mul_mirror and markovZ_sub_heckeH; bar swap and coordinate proved in prose; lean-direct exit 0, standard axioms.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;59181948c265&quot;,
+        &quot;ts&quot;: &quot;c3e887526a33&quot;,
+        &quot;lean&quot;: &quot;fe3cecf8265f&quot;,
+        &quot;lean_statement&quot;: &quot;db22525e2e1b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:cold-equiv-w4-930ea388&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;0d1065f75cbe51e40f34fa97b3e51271c3ebc9e2&quot;,
+      &quot;evidence&quot;: &quot;Audited markov-loop-product-inverse-square.md and markov-loop-product-inverse-square-proof.md against QOU.MassTheory.ChainTraceFactor.markov_loop_product_inverse_square (QOU/MassTheory/ChainTraceFactor.lean:234-251; 0 sorry, no Nonempty stub, standard axioms). Ambient hypotheses {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : K) (hq : q != 0) with markovZ q := q^3 / (q^2 + 1) and heckeH q := QStep.stepTwo q q^-1 match .md:1. Conjunct 1 (markovZ_sub_heckeH) proves z_- = 1 / (q * (q^2 + 1)) (.md:4a, -proof.md:3-6). Conjunct 2 (markovZ_mul_mirror and QStep.qIntSym_two) proves z * z_- = 1 / (q + q^-1)^2 = 1 / (QStep.qIntSym q q^-1 2)^2 (1 / [2]_q^2, .md:4b, -proof.md:9-12). Conjunct 3 (markovZ_inv, markovZ_sub_heckeH_inv, markovZ_mul_mirror_inv) proves bar-involution exchange z(q^-1) = z_-(q), z_-(q^-1) = z(q), and product invariance w(q^-1) = w(q) (.md:7, -proof.md:7). Conjunct 4 (inv_two_mul_markovZ_mul_mirror_sub_one, markovZ_mul_mirror_expanded, toroidalCoord_ge_one) proves 1 / (2 * w) - 1 = (q^2 + (q^-1)^2) / 2 (.md:10), w = 1 / (q^2 + 2 + (q^-1)^2), and scoped (0 &lt; q -&gt; 1 &lt;= (q^2 + (q^-1)^2) / 2 and ((q^2 + (q^-1)^2) / 2 = 1 &lt;-&gt; q = 1)) (-proof.md:14-18).&quot;
     }
   ]
 }</pre></dd>

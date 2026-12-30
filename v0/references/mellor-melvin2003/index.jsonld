@@ -23,5 +23,7 @@
   "dcterms:issued": "2003",
   "dcterms:isPartOf": "Algebraic & Geometric Topology",
   "bibo:volume": "3",
-  "bibo:pages": "557-568"
+  "bibo:pages": "557-568",
+  "bibo:doi": "10.2140/agt.2003.3.557",
+  "dcterms:identifier": "https://doi.org/10.2140/agt.2003.3.557"
 }

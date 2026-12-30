@@ -24,5 +24,6 @@
   "dcterms:isPartOf": "Séminaire Delange–Pisot–Poitou. Théorie des nombres",
   "bibo:volume": "19",
   "bibo:issue": "2",
+  "bibo:pages": "1-6",
   "dcterms:identifier": "https://www.numdam.org/item/SDPP_1977-1978__19_2_A14_0/"
 }

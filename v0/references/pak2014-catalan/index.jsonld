@@ -13,12 +13,16 @@
   "@id": "https://litlfred.github.io/qou/v0/references/pak2014-catalan",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:Chapter"
   ],
   "dcterms:title": "History of Catalan numbers",
   "dcterms:creator": [
     "Pak, Igor"
   ],
-  "dcterms:issued": "2014",
+  "dcterms:issued": "2015",
+  "dcterms:publisher": "Cambridge University Press",
+  "dcterms:isPartOf": "Catalan Numbers",
+  "bibo:pages": "177-190",
+  "bibo:doi": "10.1017/CBO9781139871495",
   "dcterms:identifier": "https://arxiv.org/abs/1408.5711"
 }

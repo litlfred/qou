@@ -218,6 +218,40 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;Class B, the Lean proof is sorry (first review). lean.ref prop_2_2_5 (Leitner2005/Thesis/Pending.lean:28-33) states the md&#39;s iff (½{ , } integrates to order n iff π_&lt; does; Invertible 2) but its proof is &#39;sorry&#39; (file header: &#39;formalised but not proved; #print axioms shows sorryAx&#39;), and the .ts says validation: stub. The md block carries a narrative proof (erratum E2.9: transport along f = id − λφ). So the statement agrees but the block claims a proof the Lean does not give.&quot;,
       &quot;notes&quot;: &quot;Fix: prove prop_2_2_5 in Lean (needs the inverse of f mod λ^{n+1} and the transported coefficient maps, per the file header), or demote the block to a conjecture with a bean until then.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;78857a6c9b7f&quot;,
+        &quot;ts&quot;: &quot;75d98fc80b63&quot;,
+        &quot;lean&quot;: &quot;83a836d64c72&quot;,
+        &quot;lean_statement&quot;: &quot;9f7a46a9dbae&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lane2-2026-12-22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T13:10:36.470Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;67ff304bd1015601e826c1a87d73e16492c542e0&quot;,
+      &quot;evidence&quot;: &quot;Lean prop_2_2_5: for an alternating bracket and 2 invertible, half the KKS bracket is the first coefficient of a deformation of order n iff the skewed bracket is, every n in N or infinity. The statement asks a Q-algebra and a finite dimensional Lie algebra, a special case. The written proof is the Lean one: transport along 1 - lambda phi, comparison after applying 1 - lambda phi, truncation, and the converse with -phi.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;78857a6c9b7f&quot;,
+        &quot;ts&quot;: &quot;75d98fc80b63&quot;,
+        &quot;lean&quot;: &quot;83a836d64c72&quot;,
+        &quot;lean_statement&quot;: &quot;9f7a46a9dbae&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch4b&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;90d0b1cd3d8f7d0b0307768dc46d106ce9811a44&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 4B): lean.ref Leitner2005.Thesis.prop_2_2_5 (folio/leitner2005-formal-groups/lean/Leitner2005/Thesis/Transport.lean:313-327, via Transport.exists_deformation_iff :287) proves sorry-free over [CommRing k] [Invertible (2 : k)] for every order n &lt;= infty and alternating bracket br on MvPolynomial sigma k that (1/2){ , } lifts to an order-n deformation iff pi_&lt; does, matching .md and cohomologous-proof.md (erratum E2.9 transport f = id - lambda * phi).&quot;
     }
   ]
 }</pre></dd>

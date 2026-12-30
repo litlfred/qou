@@ -25,5 +25,7 @@
   "dcterms:issued": "1990",
   "dcterms:publisher": "Kluwer Academic Publishers",
   "dcterms:isPartOf": "Orthogonal Polynomials: Theory and Practice",
-  "bibo:pages": "257-292"
+  "bibo:pages": "257-292",
+  "bibo:doi": "10.1007/978-94-009-0555-9_13",
+  "dcterms:identifier": "https://doi.org/10.1007/978-94-009-0555-9_13"
 }

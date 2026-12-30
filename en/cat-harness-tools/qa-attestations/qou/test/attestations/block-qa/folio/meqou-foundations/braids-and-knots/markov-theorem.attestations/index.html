@@ -256,6 +256,23 @@
       &quot;reviewed_sha&quot;: &quot;dff81ab26e4444b824776e740a1e8c3330b879a5&quot;,
       &quot;evidence&quot;: &quot;lean.ref QOU.LinkCarrier.MarkovTheorem (lean/QOU/BraidsAndKnots/LinkCarrier.lean:137) is not a theorem: it is &#39;def MarkovTheorem (M : LinkModel) : Prop := ∀ a b : AnyBraid, M.close a = M.close b ↔ MarkovEquiv a b&#39;, an unproved Prop about an arbitrary LinkModel (a bare type with a map from braids, no geometry, no link type), so for a general M it is false and nothing about isotopy of closures is proved. Neither direction of the narrative&#39;s iff is formalised for actual link types; the &#39;easy direction&#39; proved in the file is only that Markov-trace invariants descend to Markov classes (MarkovTrace.inv_eq_of_markovEquiv), and closureEquiv takes MarkovTheorem as a hypothesis. The narrative proof is a citation to markov1936/birman1974. Fix: since the proof is external, make this case (c): add provedIn { cite: &#39;birman1974&#39;, locator } (and drop the lean.ref claim of a proof), or restate as conjecture-with-bean until a PL link carrier with a closure map exists (bean 37dd).&quot;,
       &quot;notes&quot;: &quot;Independent reviewer (did not author this block); thread &#39;Drain braids-and-knots proofs&#39;, bean qou-kmab.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;70c4272637ff&quot;,
+        &quot;ts&quot;: &quot;540ef685b7c4&quot;,
+        &quot;lean&quot;: &quot;89154e291d43&quot;,
+        &quot;lean_statement&quot;: &quot;3fb4f385f348&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s7-vstf-batch4a&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;a72fc378a70020f5ef5900ab191db6e2e896aeb1&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;Cold re-review (qou-vstf Batch 4A): lean.ref QOU.MathlibExt.PL.GeomBraid.markovTheorem_linkTypes (QOU/BraidsAndKnots/GenBraid/LinkTypes.lean:71-73) proves both directions of Markov&#39;s theorem (linkTypes.close a = linkTypes.close b &lt;-&gt; MarkovEquiv a b) for nonempty polygonal links in R^3 up to Delta-equivalence, yielding braidClosureEquiv (:91) and linkInvariantEquiv (:98). Zero sorry, standard axioms, matching markov-theorem-proof.md.&quot;
     }
   ]
 }</pre></dd>

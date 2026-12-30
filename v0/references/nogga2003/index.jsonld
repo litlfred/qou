@@ -15,7 +15,7 @@
     "fabio:Work",
     "bibo:AcademicArticle"
   ],
-  "dcterms:title": "The three-nucleon bound state using realistic potential models",
+  "dcterms:title": "Three-nucleon bound states using realistic potential models",
   "dcterms:creator": [
     "Nogga, A.",
     "Kievsky, A.",
@@ -26,6 +26,10 @@
     "Viviani, M."
   ],
   "dcterms:issued": "2003",
+  "dcterms:isPartOf": "Physical Review C",
+  "bibo:volume": "67",
+  "bibo:issue": "3",
+  "bibo:pages": "034004",
   "bibo:doi": "10.1103/PhysRevC.67.034004",
   "dcterms:identifier": "https://arxiv.org/abs/nucl-th/0202037"
 }

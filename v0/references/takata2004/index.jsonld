@@ -15,9 +15,10 @@
     "fabio:Work",
     "bibo:Article"
   ],
-  "dcterms:title": "THE COLORED JONES POLYNOMIAL AND THE A-POLYNOMIAL FOR TWIST KNOTS",
+  "dcterms:title": "The colored Jones polynomial and the A-polynomial for twist knots",
   "dcterms:creator": [
-    "TAKATA, TOSHIE"
+    "Takata, Toshie"
   ],
+  "dcterms:issued": "2004",
   "dcterms:identifier": "https://arxiv.org/abs/math/0401068"
 }
