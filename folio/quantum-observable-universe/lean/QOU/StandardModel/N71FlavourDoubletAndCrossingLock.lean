@@ -81,8 +81,8 @@ variable {R : Type*} [CommRing R]
 
 section SkewHoweLambdaQ
 
-/-- Scalar faithfulness of an element `x` in an `R`-module: no nonzero scalar kills `x`. -/
-def ScalarFaithful {M : Type*} [AddCommMonoid M] [Module R M] (x : M) : Prop :=
+/-- Scalar faithfulness of an element `x` in an `R`-algebra: no nonzero scalar kills `x`. -/
+def ScalarFaithful {A : Type*} [Ring A] [Algebra R A] (x : A) : Prop :=
   ∀ r : R, r • x = 0 → r = 0
 
 /-- Abstract defining relations of the two-colour slice of the colour-flavour quantum exterior
@@ -109,12 +109,12 @@ theorem LambdaQ2Relations.d0_u0_eq {A : Type*} [Ring A] [Algebra R A] {q qi : R}
   rw [h1, one_smul]
 
 /-- **Raising Skew-Derivation Uniqueness on `Λ_q(2, 3)`:**
-Any `R`-linear raising skew-derivation `E(ab) = a E(b) + E(a) S(b)` mapping `d_c ↦ u_c`,
+Any additive raising skew-derivation `E(ab) = a E(b) + E(a) S(b)` mapping `d_c ↦ u_c`,
 `u_c ↦ 0` with diagonal scaling `S(u_c) = v₀ • u_c`, `S(d_c) = v₁ • d_c` uniquely forces
 `v₀ = q` and `v₁ = q⁻¹` over every `[CommRing R]`. -/
 theorem skew_derivation_raising_unique {A : Type*} [Ring A] [Algebra R A] {q qi v0 v1 : R}
     (L : LambdaQ2Relations R A q qi)
-    (E : A →ₗ[R] A) (S : A → A)
+    (E : A →+ A) (S : A → A)
     (hE_mul : ∀ a b : A, E (a * b) = a * E b + E a * S b)
     (hEu0 : E L.u0 = 0) (hEd0 : E L.d0 = L.u0) (hEd1 : E L.d1 = L.u1)
     (hSu0 : S L.u0 = v0 • L.u0) (hSd0 : S L.d0 = v1 • L.d0)
@@ -135,12 +135,12 @@ theorem skew_derivation_raising_unique {A : Type*} [Ring A] [Algebra R A] {q qi 
   exact ⟨hv0, hv1⟩
 
 /-- **Lowering Skew-Derivation Uniqueness on `Λ_q(2, 3)`:**
-Dually, any `R`-linear lowering skew-derivation `F(ab) = F(a) b + T(a) F(b)` mapping `u_c ↦ d_c`,
+Dually, any additive lowering skew-derivation `F(ab) = F(a) b + T(a) F(b)` mapping `u_c ↦ d_c`,
 `d_c ↦ 0` with diagonal scaling `T(u_c) = w₀ • u_c`, `T(d_c) = w₁ • d_c` uniquely forces
 `w₀ = q⁻¹` and `w₁ = q` (`T = K⁻¹`, the exact opposite `U_q(sl_2)` coproduct). -/
 theorem skew_derivation_lowering_unique {A : Type*} [Ring A] [Algebra R A] {q qi w0 w1 : R}
     (L : LambdaQ2Relations R A q qi)
-    (F : A →ₗ[R] A) (T : A → A)
+    (F : A →+ A) (T : A → A)
     (hF_mul : ∀ a b : A, F (a * b) = F a * b + T a * F b)
     (hFu0 : F L.u0 = L.d0) (hFd1 : F L.d1 = 0)
     (hTu0 : T L.u0 = w0 • L.u0) (hTd1 : T L.d1 = w1 • L.d1)
@@ -168,7 +168,7 @@ multiplicative algebra maps with `(E, F)` skew-derivations satisfying `K(F b) = 
 Consequently, the cleared `U_q(sl_2)` relation `(q - qi) • (E(F x) - F(E x)) = K x - Ki x`
 propagates automatically from single-quark generators to EVERY multi-quark product! -/
 theorem uq_sl2_commutator_leibniz {A : Type*} [Ring A] [Algebra R A] {q qi : R} (hq : q * qi = 1)
-    (E F : A →ₗ[R] A) (K Ki : A → A)
+    (E F : A →+ A) (K Ki : A → A)
     (hE_mul : ∀ a b : A, E (a * b) = a * E b + E a * K b)
     (hF_mul : ∀ a b : A, F (a * b) = F a * b + Ki a * F b)
     (hEKi : ∀ a : A, E (Ki a) = (q ^ 2) • Ki (E a))
@@ -188,7 +188,7 @@ theorem uq_sl2_commutator_leibniz {A : Type*} [Ring A] [Algebra R A] {q qi : R} 
 
 /-- Cleared `U_q(sl_2)` commutator preservation under multiplication over every `[CommRing R]`. -/
 theorem uq_sl2_cleared_comm_mul {A : Type*} [Ring A] [Algebra R A] {q qi : R} (hq : q * qi = 1)
-    (E F : A →ₗ[R] A) (K Ki : A → A)
+    (E F : A →+ A) (K Ki : A → A)
     (hK_mul : ∀ a b : A, K (a * b) = K a * K b)
     (hKi_mul : ∀ a b : A, Ki (a * b) = Ki a * Ki b)
     (hE_mul : ∀ a b : A, E (a * b) = a * E b + E a * K b)
