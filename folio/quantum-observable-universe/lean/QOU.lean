@@ -6921,6 +6921,7 @@ import QOU.StandardModel.SunyaevZeldovichAndCMBDistortionsBridge
 import QOU.StandardModel.SuperallowedFtAndSolarPPBridge
 import QOU.StandardModel.TauPositivityThreshold
 import QOU.StandardModel.ThermalFreezeOutAndStrongCPCosmologyBridge
+import QOU.StandardModel.ThetaFunctionFlavorAndBringModularBridge
 import QOU.StandardModel.ThetaQcdFramingCp
 import QOU.StandardModel.ThresholdPeriodBound
 import QOU.StandardModel.TopHelicityAndWBosonDecaysBridge
