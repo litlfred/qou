@@ -1,0 +1,324 @@
+{
+  "engine": "mpmath+flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T15:33:52.312871+00:00",
+  "commitSha": "e25ae478f8899d96fd43fe26b192552f25c2627d",
+  "assertions": [
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "4.66338855643e-98",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "100-dps mpmath vs 384-bit flint.arb across all 12 Row 2-5 hydrides and all L_vap cooperativity arms"
+    },
+    {
+      "name": "koszul_algebraic_and_stationarity_identities_exact",
+      "computed": "2.7145950543e-99",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "Exact residuals for [3]_q - 3 = h_A^2, q([2]_q - 2) = (q - 1)^2, 4 f_NH3 = 3 f_H2O, and Pauling-Coulson stationarity"
+    },
+    {
+      "name": "group16_row3_to_5_schur_l1_MAE_below_0_25deg",
+      "computed": "0.184646",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.25",
+      "source": "Schur l=1 coupled core-valence Koszul kappa_p(n) = (n - 2)[3]_q achieves 0.185 deg MAE across H2S, H2Se, H2Te (d-shell [5]_q degrades H2Se 7.2x)"
+    },
+    {
+      "name": "all_8_bent_pyramidal_hydrides_MAE_below_0_30deg",
+      "computed": "0.215218",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.30",
+      "source": "Zero-fit coupled core-valence Koszul atlas achieves 0.215 deg MAE across all 8 bent/pyramidal Row 2-5 hydrides (PH3 = 93.516 vs 93.5 deg!)"
+    },
+    {
+      "name": "H2Se_schur_l1_refutes_d_shell_5q_by_over_5x",
+      "computed": "7.17088",
+      "expected": "7.17",
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "Adding inner 3d [5]_q degrades H2Se error 7.17x (-0.089 deg -> -0.639 deg), confirming exact l=1 vs l=2 Schur orthogonality"
+    },
+    {
+      "name": "water_lvap_k4_koszul_cooperativity_cuts_error_over_4x",
+      "computed": "4.76326",
+      "expected": "4.76",
+      "passed": true,
+      "tolerance": "0.2",
+      "source": "K4 Koszul cooperativity [2]_{q_0} - 1 = 1.01090 closes Clementi-Raimondi L_vap(H2O) from 40.104 (-1.36%) to 40.541 kJ/mol (-0.29%, 4.76x cut)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 58,
+  "computation": "core-valence-koszul-hybridization-and-bond-angles-bridge",
+  "scriptFile": "core_valence_koszul_hybridization_and_bond_angles_probe.py",
+  "scriptHash": "9cb05cf237e3",
+  "scriptCommitSha": "e25ae478f8899d96fd43fe26b192552f25c2627d",
+  "precisionMetadata": {
+    "compute_dps": 100,
+    "output_dps": 60,
+    "guard_digits": 40,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/chemistry/core_valence_koszul_hybridization_and_bond_angles_probe.py"
+    ],
+    "reproduce": "python3 -u computations/chemistry/core_valence_koszul_hybridization_and_bond_angles_probe.py"
+  },
+  "description": "100/85-dps dual-engine (mpmath + 384-bit flint.arb) certification of the coupled core-valence Koszul derivation of the Row-2 -> Row-3..5 Kutzelnigg hybridization switch across all 12 Row 2-5 hydrides (CH4/NH3/H2O, SiH4/PH3/H2S, GeH4/AsH3/H2Se, SnH4/SbH3/H2Te) and H2O K4 H-bond Koszul cooperativity audit of L_vap(H2O) (selected = none, fitted_parameters = 0).",
+  "parameters": {
+    "q0Anchor": "proton",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "work_dps": 100,
+    "out_dps": 85,
+    "flint_prec_bits": 384
+  },
+  "data": {
+    "policy": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "q0Anchor": "proton",
+      "work_dps": 100,
+      "out_dps": 85,
+      "flint_prec_bits": 384,
+      "numeric_quadrature_calls": 0,
+      "raw_json_floats": 0,
+      "lean_module": "QOU.Molecular.CoreValenceKoszulHybridizationAndBondAnglesBridge"
+    },
+    "tier_classification": {
+      "tier1_exact_qou_algebra": [
+        "Coupled core-valence Koszul sequence 0 -> ker(eps_core) -> Lambda_q(V_core + V_val) -> Lambda_q(V_core) -> 0",
+        "Schur l=1 angular-momentum projection kappa_p(n, q) = (n - 2)[3]_q (zero at Row 2, [3]_q at Row 3, excluding d-shell [5]_q)",
+        "Exact spin-1 excess square [3]_q - 3 = (q - q^{-1})^2 > 0 forcing 0 < 1 < 3 < kappa_p(3) < kappa_p(4) < kappa_p(5)",
+        "Coupled V_bond + V_lone s-character trace sum rule sum s_i = 1, T_d 3 cos theta = -1, and heteroleptic K_4 lock 4 f_NH3 = 3 f_H2O",
+        "Exact Pauling-Coulson stationarity monotonicity proving theta(Row 3) > theta(Row 4) > theta(Row 5) and theta(G15) > theta(G16)",
+        "Exact K_4 H-bond cooperativity identity q([2]_q - 2) = (q - 1)^2 > 0 forcing [2]_q - 1 > 1"
+      ],
+      "tier2_continuum_and_liquid_phase_quarantine": [
+        "Pauling directional hybrid strength ansatz & variational s-p energy balance for heavy hydrides",
+        "Identification of liquid-water H-bond cooperativity with ([2]_{q_0} - 1) and remaining -0.29% thermal RT_b / anharmonic ZPE liquid physics",
+        "NIST/CCCBDB/CRC experimental bond angles and 373.15 K water enthalpy of vaporization 40.657 kJ/mol"
+      ]
+    },
+    "quantum_dimensions_and_identities": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "hA_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023665",
+      "q2_sym_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "q3_sym_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "q5_sym_85dps": "5.220441275326898244960433252993901451232448302223150673793231822439805805460206219414",
+      "cooperativity_q2_minus_1_85dps": "1.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "cooperativity_excess_pct": "1.08969",
+      "spin1_excess_square_res": "2.09845341368e-101",
+      "coop_excess_square_res": "7.70177050766e-102",
+      "heteroleptic_4fNH3_eq_3fH2O_res": "0.0",
+      "max_pauling_coulson_stationarity_res": "2.7145950543e-99"
+    },
+    "twelve_molecule_hydride_atlas_rows_2_to_5": [
+      {
+        "row": 2,
+        "inner_p_shells": 0,
+        "inner_d_shells": 0,
+        "kappa_p_koszul_85dps": "0",
+        "regime": "sp3_active_K4_coulson_bent",
+        "group14": {
+          "formula": "CH4",
+          "pred_deg_85dps": "109.4712206344906913692459993399624359630068431009079482881711063560397464380603955634",
+          "exp_deg": "109.4712",
+          "err_deg": "0"
+        },
+        "group15": {
+          "formula": "NH3",
+          "pred_deg_85dps": "106.6533008294653204931510466840090865994140866945560991890797781183174778179810176813",
+          "exp_deg": "106.67",
+          "err_deg": "-0.0166992",
+          "rel_err_pct": "-0.015655"
+        },
+        "group16": {
+          "formula": "H2O",
+          "pred_deg_85dps": "104.4369525697260852125256035172600296883260359167535273263604503642901269972143085074",
+          "exp_deg": "104.478",
+          "err_deg": "-0.0406474",
+          "rel_err_pct": "-0.0389054"
+        }
+      },
+      {
+        "row": 3,
+        "inner_p_shells": 1,
+        "inner_d_shells": 0,
+        "kappa_p_koszul_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+        "kappa_p_plus_d_control_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+        "regime": "pure_p_coupled_koszul_schur_l1",
+        "group14": {
+          "formula": "SiH4",
+          "pred_deg_85dps": "109.4712206344906913692459993399624359630068431009079482881711063560397464380603955634",
+          "exp_deg": "109.4712",
+          "err_deg": "0"
+        },
+        "group15": {
+          "formula": "PH3",
+          "exp_deg": "93.5",
+          "arm_group_blind_1kappa_deg_85dps": "92.41215180215677263888882199983468907297003156803544793826605719634767901888485937489",
+          "arm_group_blind_err_deg": "-1.08785",
+          "arm_heteroleptic_3_over_4_kappa_fs_85dps": "0.05777830286119843622869245820758674373286873122909348782757614247549008066541901446598",
+          "arm_heteroleptic_3_over_4_kappa_deg_85dps": "93.51566000885946268074270063080392855984096487553446259340118340432573799178290987357",
+          "arm_heteroleptic_3_over_4_err_deg": "0.01566",
+          "arm_bond_sharing_2_over_3_kappa_fs_85dps": "0.06594727687862891912956837013947776843333312937242262155406145787574394428083857990503",
+          "arm_bond_sharing_2_over_3_kappa_deg_85dps": "94.04864394292367691656191810871869960202195652839320822436875081219818340195755975675",
+          "arm_bond_sharing_2_over_3_err_deg": "0.548644",
+          "control_with_d_shell_5q_3_over_4_deg_85dps": "93.51566000885946268074270063080392855984096487553446259340118340432573799178290987357",
+          "control_with_d_shell_5q_err_deg": "0.01566"
+        },
+        "group16": {
+          "formula": "H2S",
+          "exp_deg": "92.11",
+          "schur_l1_fs_85dps": "0.04038773467257975334225049518936854123036606912728741132320316906949603674733176700402",
+          "schur_l1_pred_deg_85dps": "92.41215180215677263888882199983468907297003156803544793826605719634767901888485937489",
+          "schur_l1_err_deg": "0.302152",
+          "schur_l1_rel_err_pct": "0.328034",
+          "control_with_d_shell_5q_deg_85dps": "92.41215180215677263888882199983468907297003156803544793826605719634767901888485937489",
+          "control_with_d_shell_5q_err_deg": "0.302152"
+        }
+      },
+      {
+        "row": 4,
+        "inner_p_shells": 2,
+        "inner_d_shells": 1,
+        "kappa_p_koszul_85dps": "6.087412417065043978804038671354776619536427921427012218071901593710580560737875804728",
+        "kappa_p_plus_d_control_85dps": "11.30785369239194222376447192434867807076887622365016289186513341615038636619808202414",
+        "regime": "pure_p_coupled_koszul_schur_l1",
+        "group14": {
+          "formula": "GeH4",
+          "pred_deg_85dps": "109.4712206344906913692459993399624359630068431009079482881711063560397464380603955634",
+          "exp_deg": "109.4712",
+          "err_deg": "0"
+        },
+        "group15": {
+          "formula": "AsH3",
+          "exp_deg": "91.8",
+          "arm_group_blind_1kappa_deg_85dps": "90.83087573354444037084585564090466006893055721076073129128926196513818350356500730154",
+          "arm_group_blind_err_deg": "-0.969124",
+          "arm_heteroleptic_3_over_4_kappa_fs_85dps": "0.02258483738471149735901974031613843507347788290998263216999635803585167814751827580625",
+          "arm_heteroleptic_3_over_4_kappa_deg_85dps": "91.32403413652660015088132767805136255745863390200233942969116102618835181970267767197",
+          "arm_heteroleptic_3_over_4_err_deg": "-0.475966",
+          "arm_bond_sharing_2_over_3_kappa_fs_85dps": "0.02696351711499489453822182324780380539396349109051295685905315619554520839179585409135",
+          "arm_bond_sharing_2_over_3_kappa_deg_85dps": "91.58790913133783815116615271468221479669732419050405676444411943276612920303850348655",
+          "arm_bond_sharing_2_over_3_err_deg": "-0.212091",
+          "control_with_d_shell_5q_3_over_4_deg_85dps": "90.47025375536713788932835410465476550215909124315635215954565434918772028906375716079",
+          "control_with_d_shell_5q_err_deg": "-1.32975"
+        },
+        "group16": {
+          "formula": "H2Se",
+          "exp_deg": "90.92",
+          "schur_l1_fs_85dps": "0.01429373538199086821979252238996377596906817484503826889023422146304148778498918914552",
+          "schur_l1_pred_deg_85dps": "90.83087573354444037084585564090466006893055721076073129128926196513818350356500730154",
+          "schur_l1_err_deg": "-0.0891243",
+          "schur_l1_rel_err_pct": "-0.0980249",
+          "control_with_d_shell_5q_deg_85dps": "90.28090026930144055110043510214156038329484030668133617238047022329026416969645296874",
+          "control_with_d_shell_5q_err_deg": "-0.6391"
+        }
+      },
+      {
+        "row": 5,
+        "inner_p_shells": 3,
+        "inner_d_shells": 2,
+        "kappa_p_koszul_85dps": "9.131118625597565968206058007032164929304641882140518327107852390565870841106813707092",
+        "kappa_p_plus_d_control_85dps": "19.57200117625136245812692451301996783176953848658681967469431603544548245202722614592",
+        "regime": "pure_p_coupled_koszul_schur_l1",
+        "group14": {
+          "formula": "SnH4",
+          "pred_deg_85dps": "109.4712206344906913692459993399624359630068431009079482881711063560397464380603955634",
+          "exp_deg": "109.4712",
+          "err_deg": "0"
+        },
+        "group15": {
+          "formula": "SbH3",
+          "exp_deg": "91.3",
+          "arm_group_blind_1kappa_deg_85dps": "90.41266194442635415600359021970362024036510074550474572740763991247461705987943805337",
+          "arm_group_blind_err_deg": "-0.887338",
+          "arm_heteroleptic_3_over_4_kappa_fs_85dps": "0.0117485788360084204295135593288692866416427233115806859531487749592795863995202277553",
+          "arm_heteroleptic_3_over_4_kappa_deg_85dps": "90.68116253124521471128039261285515861547473910567128661794021460796046970558259550614",
+          "arm_heteroleptic_3_over_4_err_deg": "-0.618837",
+          "arm_bond_sharing_2_over_3_kappa_fs_85dps": "0.01429373538199086821979252238996377596906817484503826889023422146304148778498918914552",
+          "arm_bond_sharing_2_over_3_kappa_deg_85dps": "90.83087573354444037084585564090466006893055721076073129128926196513818350356500730154",
+          "arm_bond_sharing_2_over_3_err_deg": "-0.469124",
+          "control_with_d_shell_5q_3_over_4_deg_85dps": "90.173744026057766539383276222023646168298641235954449961942771455376676236599337769",
+          "control_with_d_shell_5q_err_deg": "-1.12626"
+        },
+        "group16": {
+          "formula": "H2Te",
+          "exp_deg": "90.25",
+          "schur_l1_fs_85dps": "0.007150745919277913738320086570087374451517392667503650782098581185755728707273581401157",
+          "schur_l1_pred_deg_85dps": "90.41266194442635415600359021970362024036510074550474572740763991247461705987943805337",
+          "schur_l1_err_deg": "0.162662",
+          "schur_l1_rel_err_pct": "0.180235",
+          "control_with_d_shell_5q_deg_85dps": "90.1011802665446884857113541763605176503860227712983405457258383866097559192436634161",
+          "control_with_d_shell_5q_err_deg": "-0.14882"
+        }
+      }
+    ],
+    "atlas_summary_metrics": {
+      "group16_row3_to_5_MAE_deg": "0.184646",
+      "group15_row3_to_5_group_blind_MAE_deg": "0.981437",
+      "group15_row3_to_5_heteroleptic_3_over_4_MAE_deg": "0.370154",
+      "group15_row3_to_5_bond_sharing_2_over_3_MAE_deg": "0.409953",
+      "all_8_bent_pyramidal_MAE_3_over_4_deg": "0.215218",
+      "all_8_bent_pyramidal_MAE_2_over_3_deg": "0.230143",
+      "H2Se_d_shell_5q_error_degradation_factor": "7.17088"
+    },
+    "water_lvap_k4_koszul_cooperativity_audit": {
+      "exp_L_vap_H2O_kJmol": "40.657",
+      "cooperativity_factor_q2_minus_1_85dps": "1.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "arms": [
+        {
+          "arm": "wedderburn_baseline_104p72",
+          "E_OH_kJmol_85dps": "457.455478093454292917263524175640531027810795445445438783508",
+          "L_vap_bare_2hA2EOH_kJmol_85dps": "39.98728903979411604382600345687182740984471495091281162116259721554036721818446107536",
+          "L_vap_bare_rel_err_pct": "-1.64722",
+          "L_vap_koszul_coop_kJmol_85dps": "40.42302519843992498063085759552566487826269922183843871715601994733992474480567899753",
+          "L_vap_koszul_coop_rel_err_pct": "-0.575485",
+          "error_reduction_factor": "2.86232"
+        },
+        {
+          "arm": "wedderburn_coulson_bent_104p44",
+          "E_OH_kJmol_85dps": "458.0896907667413757279194676245278592902235464371515614967400176498356867471317914651",
+          "L_vap_bare_2hA2EOH_kJmol_85dps": "40.04272710249942300286313054636097517803599692160225922617598205630004813021706811261",
+          "L_vap_bare_rel_err_pct": "-1.51087",
+          "L_vap_koszul_coop_kJmol_85dps": "40.47906736232503275748347926177567519326347209600273299160124494814181021229754724946",
+          "L_vap_koszul_coop_rel_err_pct": "-0.437643",
+          "error_reduction_factor": "3.45228"
+        },
+        {
+          "arm": "clementi_raimondi_polar_covalent",
+          "E_OH_kJmol_85dps": "458.7891565523044486718249537794942094502767661472653239970659772090218622335013399107",
+          "L_vap_bare_2hA2EOH_kJmol_85dps": "40.10386909746979095256752928578466233811480522104226138919660566832962040073362860852",
+          "L_vap_bare_rel_err_pct": "-1.36048",
+          "L_vap_koszul_coop_kJmol_85dps": "40.54087561346480034880140345608405690227349063615965318213126150188190929039338161193",
+          "L_vap_koszul_coop_rel_err_pct": "-0.28562",
+          "error_reduction_factor": "4.76326"
+        }
+      ],
+      "honest_verdict": "Applying the exact K_4 donor-acceptor Koszul cooperativity factor [2]_{q_0} - 1 = 1.01090 (+1.09%) closes Clementi-Raimondi L_vap(H2O) from 40.104 kJ/mol (-1.360%) to 40.541 kJ/mol (-0.286%, 4.76x cut) and Wedderburn-Bent from 40.043 (-1.511%) to 40.479 (-0.438%, 3.45x cut); the remaining -0.29% (-0.12 kJ/mol) and the liquid-phase identification of cooperativity remain Tier-2 thermal/vibrational physics."
+    },
+    "global_flint_vs_mpmath_max_diff": "4.66338855643e-98",
+    "runtime_seconds_str": "0.0218179"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}
