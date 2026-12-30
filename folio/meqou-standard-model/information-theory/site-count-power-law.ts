@@ -9,7 +9,7 @@ export default proposition({
   title: "A constant correction to the ideal gas law needs a power law in the site count",
   proofs: ["prf:site-count-power-law"],
   lean: { ref: "qou:QOU.Information.SiteCountPowerLaw.power_law_every_item" },
-  uses: ["def:quantum-pressure"],
+  uses: ["meqou-geometry-and-mass:def:quantum-pressure"],
   tags: ["ideal-gas", "statistical-mechanics", "equation-of-state", "obstruction"],
   authorNotes: [
     { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.Information.SiteCountPowerLaw.power_law_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21255." },

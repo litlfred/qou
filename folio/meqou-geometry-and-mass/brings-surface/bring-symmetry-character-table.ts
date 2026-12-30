@@ -5,7 +5,7 @@ export default remark({
   label: "rem:bring-symmetry-character-table",
   title: "The full symmetry group of Bring's surface and its character table",
   lean: { ref: "qou:QOU.BringsSurface.SymmetryGroup.bring_symmetry_every_item" },
-  uses: ["def:brings-surface", "prop:bring-discrete-sunset"],
+  uses: ["meqou-foundations:def:brings-surface", "prop:bring-discrete-sunset"],
   cites: ["cook2021"],
   tags: ["brings-surface", "representation-theory", "spectral-geometry"],
   authorNotes: [

@@ -1,6 +1,6 @@
 Let $\mathfrak{S}_q$ be the :refterm[categorical action]{#categorical-action}, and assume that the pairing $(x, y) \mapsto \int_A (x^* \cdot y)$ is non-degenerate and that, through the [positive definite dagger](#prop:positive-definite-dagger), the variations $(\delta\psi)^*$ range over all covectors. Two of the variational equations of $\mathfrak{S}_q$ are then the following.
 
-1. **Vary $\psi$ (matter reading).** Vary $\psi$ and $\psi^*$ independently. Then $\delta\mathfrak{S}_q / \delta\psi^* = 0$ in every direction exactly when the *:refterm[categorical transport equation]{#categorical-transport}* holds:
+1. **Vary $\psi$ (matter reading).** Vary $\psi$ and $\psi^*$ independently. Then $\delta\mathfrak{S}_q / \delta\psi^* = 0$ in every direction exactly when the *:refterm[categorical transport equation]{#meqou-annexes:categorical-transport}* holds:
    $$
      D_\nabla\psi =  0.
    $$

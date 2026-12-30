@@ -5,7 +5,7 @@ export default remark({
   title:
     "Macdonald coordinate $u = q^2$ discharges — closed-form rational identities replacing $\\mathtt{Real.sqrt}$-laden scalar invariants ($b^2 = (u^2+u+1)/(u+1)^2$, $\\dim_q^2 V_{(2,1)} = u + 2 + u^{-1}$, etc.)",
   lean: { ref: "qou:QOU.BraidKnot.u_coordinate_every_item" },
-  uses: ["rem:h3-hecke-idempotents"],
+  uses: ["meqou-foundations:rem:h3-hecke-idempotents"],
   cites: [
     "macdonald1995",
     "hoefsmit1974",

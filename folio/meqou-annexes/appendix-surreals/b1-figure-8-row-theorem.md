@@ -12,6 +12,6 @@ $$
 $$
   \lim_{q \to 1} \operatorname{Im}\, \operatorname{tr}_q\bigl(e_{(2,2)} \cdot \mathrm{Li}_2^q(\zeta_6)\bigr) = 2\,\mathrm{Cl}_2(\pi/3) .
 $$
-5. The right-hand side is the hyperbolic volume $\mathrm{Vol}(4_1)$ of the figure-eight knot complement, that is, of $\mathbb{H}^3$ modulo [Riley's group](#thm:figure-eight-complement). It consists of two regular ideal tetrahedra, [each of volume $\mathrm{Cl}_2(\pi/3)$](#thm:ideal-tetrahedron-volume).
+5. The right-hand side is the hyperbolic volume $\mathrm{Vol}(4_1)$ of the figure-eight knot complement, that is, of $\mathbb{H}^3$ modulo [Riley's group](#meqou-geometry-and-mass:thm:figure-eight-complement). It consists of two regular ideal tetrahedra, [each of volume $\mathrm{Cl}_2(\pi/3)$](#meqou-geometry-and-mass:thm:ideal-tetrahedron-volume).
 
 Items 1, 2 and the value $\operatorname{tr}_q(e_{(2,2)}) = 2$ hold over every commutative ring in which $q$ and $\delta(\delta^2 - 1)$ are units.

@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:perpetual-obstruction-depth-omega",
   title: "The perpetual obstruction is not a single surreal grade",
-  interprets: "conj:motivic-perpetual-obstruction-euler",
+  interprets: "meqou-foundations:conj:motivic-perpetual-obstruction-euler",
   lean: { ref: "qou:MathlibExt.HahnOmega.depth_omega_every_item" },
   uses: [
     "meqou-foundations:conj:motivic-perpetual-obstruction-euler",

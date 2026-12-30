@@ -18,7 +18,7 @@ $$
 
 Conversely, these values satisfy all relations. In the symmetric form $b = c$ this is $b^2(q) = 1 - 1/[2]_q^2$.
 
-**The closed form.** Since $[2]_q^2 = h^2 + 4$, the quantity $c_5 = -b^2 - \tfrac12$ of [the decomposition](#prop:c5-involution-leibniz-decomposition) is
+**The closed form.** Since $[2]_q^2 = h^2 + 4$, the quantity $c_5 = -b^2 - \tfrac12$ of [the decomposition](#meqou-standard-model:prop:c5-involution-leibniz-decomposition) is
 
 $$
 c_5(q) \;=\; -\tfrac{3}{2} + \frac{1}{[2]_q^2} \;=\; -\tfrac{3}{2} + \frac{1}{h^2 + 4}.
@@ -42,4 +42,4 @@ $$
 y_{(3)} = 1 - \frac{2}{[2]_q^2}, \qquad y_{(2,1)} = \frac{1}{[2]_q^2}, \qquad y_{(1^3)} = 0 .
 $$
 
-So $1/[2]_q^2$ is the weight of $(2,1)$, which is [the isospin-singlet weight](#prop:branching-identity-isospin-weights) $\mu_-$.
+So $1/[2]_q^2$ is the weight of $(2,1)$, which is [the isospin-singlet weight](#meqou-standard-model:prop:branching-identity-isospin-weights) $\mu_-$.

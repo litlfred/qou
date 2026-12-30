@@ -7,7 +7,7 @@ export default proposition({
   lean: {
     ref: "qou:QOU.MathlibExt.PL.GeomBraid.torus_genus_four_every_item",
   },
-  uses: ["prop:torus-knot-generators", "prop:positive-braid-genus"],
+  uses: ["meqou-geometry-and-mass:prop:torus-knot-generators", "meqou-foundations:prop:positive-braid-genus"],
   authorNotes: [
     { kind: "status", date: "2026-12-29", body: "Bean qou-elxs. Lean: QOU/BraidsAndKnots/GenBraid/TorusKnotTypes.lean states the result for knots in three-space, with the inequality of the two knots and the least number of crossings of a closed braid. QOU.Archimedean.TorusKnotGenusFour keeps the arithmetic statement alone." },
   ],

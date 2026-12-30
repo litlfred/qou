@@ -1,4 +1,4 @@
-*Let $Y$ be a compact Riemann surface of genus $0$, and let $\pi \colon \Sigma_4 \to Y$ be a holomorphic map of degree $4$ from Bring's surface, with branch points $y_1, \dots, y_b$. Over each $y_k$ the fibre is a partition $e_{k,1} + \dots + e_{k,m_k} = 4$ into ramification indices $e_{k,i} \geq 1$ with $m_k < 4$ parts, and the local ramification there is $R_k = \sum_i (e_{k,i} - 1)$. By [the Riemann--Hurwitz formula](#lem:riemann-hurwitz):*
+*Let $Y$ be a compact Riemann surface of genus $0$, and let $\pi \colon \Sigma_4 \to Y$ be a holomorphic map of degree $4$ from Bring's surface, with branch points $y_1, \dots, y_b$. Over each $y_k$ the fibre is a partition $e_{k,1} + \dots + e_{k,m_k} = 4$ into ramification indices $e_{k,i} \geq 1$ with $m_k < 4$ parts, and the local ramification there is $R_k = \sum_i (e_{k,i} - 1)$. By [the Riemann--Hurwitz formula](#meqou-foundations:lem:riemann-hurwitz):*
 
 1. *the total ramification is*
 $$

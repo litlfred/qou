@@ -39,4 +39,4 @@ grades. The depth-$\omega$ slot can hold a further datum, invisible to each $\va
 beyond-all-orders term of a transseries, but the finite grades do not determine it.
 
 **Scope.** This says nothing about hyperbolic volumes: a volume has
-[no contributions above level 0](#rem:tangent-tower-evaluation) of the brane tower.
+[no contributions above level 0](#meqou-geometry-and-mass:rem:tangent-tower-evaluation) of the brane tower.

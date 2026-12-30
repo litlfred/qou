@@ -5,7 +5,7 @@ export default remark({
   lean: { ref: "qou:MathlibExt.ChernCharacterDimension.chern_dimension_every_item" },
   title: "The categorical dimension factors through the Chern character",
   interprets: "def:chern-character",
-  uses: ["def:chern-character", "def:rigid-monoidal-category", "def:categorical-trace", "rem:glossary-pivotal-category"],
+  uses: ["def:chern-character", "def:rigid-monoidal-category", "def:categorical-trace", "meqou-annexes:rem:glossary-pivotal-category"],
   authorNotes: [
     { kind: "status", date: "2026-12-28", body: "Bean qou-elxg. Second reading: the theorem states that the projections onto the V_lambda are orthogonal central idempotents." },
     { kind: "status", date: "2026-12-28", body: "Bean qou-elxg. Second reading: p_lambda splits through one copy of V_lambda (in a block with multiplicity n the central idempotent has class n[id]); the pivotal structure of Rep(SU(2)) is named, and the Lean theorem has its trace and the one of the other structure." },

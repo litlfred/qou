@@ -14,7 +14,7 @@ More generally $(f(x + h) - f(x))/h$ is finite with standard part $f'(x)$, for e
 
 The number $d_{1 + \varepsilon} f(x)$ need not be born by day $\omega$. For $f(x) = x^2$, $x = 2$ and $\varepsilon = 1/\omega$ it is $4 + 2\varepsilon$, which is born later.
 
-This suggests a replacement for the [classical limit functor](#def:classical-limit-functor), which carries an obstruction: instead of taking $q \to 1$ as a topological limit in $\mathbb{R}$, evaluate at a specific surreal number infinitely close to $1$ and take the standard part. For polynomials and rational functions this uses algebra only.
+This suggests a replacement for the [classical limit functor](#meqou-foundations:def:classical-limit-functor), which carries an obstruction: instead of taking $q \to 1$ as a topological limit in $\mathbb{R}$, evaluate at a specific surreal number infinitely close to $1$ and take the standard part. For polynomials and rational functions this uses algebra only.
 
 **Significance for QOU.** The outputs of the main paper's mass formula are rational functions $F(q)$, evaluated at a real aether value $q_0$. Let $F = f/g$ with real polynomials $f, g$ and $g(q_0) \neq 0$. For every infinitesimal $h$ the number $F(q_0 + h)$ is finite, and
 $$

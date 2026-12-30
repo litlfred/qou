@@ -1,4 +1,4 @@
-Consider the :refterm[aether deformation parameter]{#aether-parameter} $q = 1 + \varepsilon$ for the infinitesimal $\varepsilon = 1/\omega \in \mathbf{No}$. The sign sequence $(+, -, -, -, \ldots)$ of $\varepsilon$ has length $1 + \omega = \omega$, so $b(\varepsilon) = \omega$, and also $b(q) = \omega$. The associated parameters have the following birthdays.
+Consider the :refterm[aether deformation parameter]{#meqou-foundations:aether-parameter} $q = 1 + \varepsilon$ for the infinitesimal $\varepsilon = 1/\omega \in \mathbf{No}$. The sign sequence $(+, -, -, -, \ldots)$ of $\varepsilon$ has length $1 + \omega = \omega$, so $b(\varepsilon) = \omega$, and also $b(q) = \omega$. The associated parameters have the following birthdays.
 - $c_q = 1/(q - 1) = 1/\varepsilon = \omega$ has birthday $\omega$.
 - $\hbar_q = (q-1)/q = \varepsilon(1 + \varepsilon)^{-1}$ has birthday larger than $\omega$.
 - $d_H(q) = (2q-1)^2/q^3 = (1 + 2\varepsilon)^2(1 + \varepsilon)^{-3}$ has birthday larger than $\omega$.

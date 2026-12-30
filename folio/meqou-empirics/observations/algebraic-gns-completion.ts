@@ -4,8 +4,8 @@ export default remark({
   label: "rem:algebraic-gns-completion",
   title: "Positivity of the Markov trace and the Hilbert completion of the GNS space",
   lean: { ref: "qou:QOU.SchurWeyl.HeckeStar.markov_hilbert_space_every_item" },
-  interprets: "prop:algebraic-gns-embedding",
-  uses: ["prop:algebraic-gns-embedding", "thm:jones-markov-trace", "prop:wedderburn-weight-canonical"],
+  interprets: "meqou-standard-model:prop:algebraic-gns-embedding",
+  uses: ["meqou-standard-model:prop:algebraic-gns-embedding", "meqou-foundations:thm:jones-markov-trace", "meqou-standard-model:prop:wedderburn-weight-canonical"],
   cites: ["jones1985", "jones1987", "wenzl1988"],
   tags: ["gns", "markov-trace", "positivity", "temperley-lieb", "hilbert-space"],
   authorNotes: [

@@ -1,6 +1,6 @@
 Algebraic rearrangement of the 3-term recursion
 $4(n+1)\, a_{n+1} + 6n\, a_n + (2n-1)\, a_{n-1} = 0$ from
-[Per-block character closed forms: extensions](../mass-endomorphism/qbeta-per-block-chi-closed-forms-extensions.md), Extension 5, dividing through by $4(n+1)$ (positive for $n \geq 0$).
+[Per-block character closed forms: extensions](../../meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms-extensions.md), Extension 5, dividing through by $4(n+1)$ (positive for $n \geq 0$).
 
 **Structural relationship to the constant-kernel recursion**
 
@@ -50,7 +50,7 @@ shapes differ). However:
    the canonical Markov parameter $q^3/(q^2+1)$, and that parameter is the
    one that enters $\Delta\mathrm{tr}_M(q)$ through the canonical Wenzl
    weights $y_\lambda(q)$ (see
-   [Per-block character closed forms: extensions](../mass-endomorphism/qbeta-per-block-chi-closed-forms-extensions.md),
+   [Per-block character closed forms: extensions](../../meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms-extensions.md),
    Extension 4). To recover the f-map one would eventually convolve the
    Taylor expansions of those weights against the per-block characters.
    The numbers $a_n$ are not the coefficients of those weights, and the

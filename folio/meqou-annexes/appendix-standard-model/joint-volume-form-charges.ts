@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:joint-volume-form-charges",
   title: "One joint volume form keeps the crossing relation and allows a neutral neutron",
   lean: { ref: "qou:QOU.EightfoldWay.JointVolumeForm.joint_forms_every_item" },
-  uses: ["prop:separate-volume-forms-nucleon-charges", "prop:fusion-rule-semisimple"],
+  uses: ["prop:separate-volume-forms-nucleon-charges", "meqou-foundations:prop:fusion-rule-semisimple"],
   tags: ["standard-model", "hypercharge", "volume-form"],
   authorNotes: [
     { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.EightfoldWay.JointVolumeForm.joint_forms_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21247." },

@@ -4,7 +4,7 @@ export default remark({
   label: "rem:torus-genus-index-reading",
   title: "The indices 9 and 3 as 2-strand torus-knot labels of a genus: a reading",
   lean: { ref: "qou:QOU.EightfoldWay.TorusGenusIndexKnots.torus_genus_index_every_item" },
-  uses: ["prop:parabolic-pair-family", "prop:torus-knot-genus-four-unique", "prop:positive-braid-genus", "rem:em-coupling-chern-simons"],
+  uses: ["prop:parabolic-pair-family", "meqou-standard-model:prop:torus-knot-genus-four-unique", "meqou-foundations:prop:positive-braid-genus", "meqou-empirics:rem:em-coupling-chern-simons"],
   tags: ["standard-model", "alpha-em", "meson", "torus-knots", "reading", "scope"],
   authorNotes: [
     { kind: "status", date: "2026-12-29", body: "Bean qou-elxu. Lean: QOU/EightfoldWay/TorusGenusIndexKnots.lean states items 1 to 5 for the closures of the torus braids in three-space with their Seifert genus. New in item 4: when the 2-strand knot is the only torus knot of its genus." },
