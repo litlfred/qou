@@ -10,7 +10,8 @@ tags:
     - compute-accuracy
     - conjecture-tracking
 created_at: 2026-12-27T17:05:00Z
-updated_at: 2026-12-27T17:05:00Z
+updated_at: 2026-12-30T00:01:49Z
+parent: b9cj
 ---
 
 Tracks the open conjecture `conj:lamb-higher-order-terms`

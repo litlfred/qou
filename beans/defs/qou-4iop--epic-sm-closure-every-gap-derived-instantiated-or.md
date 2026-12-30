@@ -6,8 +6,8 @@ status: todo
 type: epic
 priority: high
 created_at: 2026-12-13T12:23:24Z
-updated_at: 2026-12-13T12:23:24Z
-parent: qou-htfv
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-0uga
 blocked_by:
     - qou-mr0u
     - qou-d69e
@@ -78,3 +78,6 @@ Epic for milestone qou-htfv. One child bean per gap not already tracked; existin
 Also related: qou-8lxd (eightfold epic), qou-bukc (Forces table complete milestone; the v-* children block it), qou-w5e5 (completed comparison for the two-stage threshold).
 
 Out of scope here (owned by nucleon/beta threads): NucleonSplitScale, WeakAxialAndCabibboCayleyClass, binding A1-A4 classes (ledger §3b.2).
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from epic `qou-htfv` to nearest legal milestone ancestor `qou-0uga` (`epic` requires a `milestone` parent).

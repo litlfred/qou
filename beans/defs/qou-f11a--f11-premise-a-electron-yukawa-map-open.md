@@ -8,7 +8,8 @@ tags:
     - standard-model
     - f-table
 created_at: 2026-12-29T08:30:00Z
-updated_at: 2026-12-29T08:30:00Z
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-htfv
 ---
 
 Owner decision 2026-12-29 (card "Give F11 Premise A (electron Yukawa map) a conjecture block?", option "Bean only, not in the paper"; owner said "go" on the recommended option in thread "Finish mixing and electroweak PRs"): Premise A stays out of the paper until it has a precise statement. This bean is its tracker.

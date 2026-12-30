@@ -1,4 +1,5 @@
 ---
+# qou-bxtm
 $schema: bean/1.0.0
 title: 'Commuting transfer matrices and Hamiltonian of the Baxterised Hecke generator'
 status: completed

@@ -9,8 +9,8 @@ tags:
     - exact-solutions
     - compute-accuracy
 created_at: 2026-12-11T05:08:17Z
-updated_at: 2026-12-25T14:06:17Z
-parent: qou-sdx0
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-stm0
 ---
 
 Owner, 2026-12-11, verbatim: "bean to find exact solutions".
@@ -27,3 +27,6 @@ Every child is completed; no paper-cited witness is produced by a numerical sear
 
 ## 2026-12-25 — epic goal re-checked, stays open (thread "Drain work items on epics")
 All children are completed. The second clause of 'Done when' (no paper-cited witness is produced by a numerical search) has not been verified on main. The next step is a census of witnesses whose producer uses a root finder, findroot or optimize, cited by a paper block.
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from epic `qou-sdx0` to nearest legal milestone ancestor `qou-stm0` (`epic` requires a `milestone` parent).

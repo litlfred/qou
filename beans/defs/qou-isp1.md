@@ -1,7 +1,8 @@
+---
 # qou-isp1
 $schema: bean/1.0.0
 title: "Independent strands: definition and splitting theorem in Volume I"
-status: in-progress
+status: completed
 type: task
 priority: normal
 parent: qou-5vkl
@@ -9,7 +10,7 @@ pr: 21559
 tags:
     - quantum-observable-universes
 created_at: 2026-12-29T16:36:30Z
-updated_at: 2026-12-29T16:36:30Z
+updated_at: 2026-12-30T00:01:49Z
 ---
 
 Thread "Prove independent strands always split". PR: https://github.com/litlfred/qou/pull/21559 (branch claude/independent-strands-split-2026-12-29, head b1365fbaa509). Opened on the owner's tap, 2026-12-29 16:30Z.
@@ -28,3 +29,6 @@ Thread "Prove independent strands always split". PR: https://github.com/litlfred
 - check-sidecars.sh timed out, so it has no result for this branch.
 - The counterexamples were not checked against N1, W0 and W1.
 - The unit is written as a raw empty-set glyph; the notation work may replace it with its macro.
+
+## 2026-12-29 status-lag close (qou-y48h Batch 2)
+Verified 100% landed on `origin/main` (`728e4fdb41c8`) via merged PR `#21559` (`merge_commit_sha=169ca762e82906ac071663ede79e0a28c2b1c198`): `MathlibExt/StrandsSplit.lean` and `MathlibExt/StrandsSplitSimple.lean` (`0 sorry`), `def:independent-strands`, `prop:strands-split`, `prop:independent-strands-meet`, `prop:simple-strands-split`, and `docs/audits/2026-12-29-separated-strands.md` are all live on `origin/main`. Rule §13a verified (`0` open conjecture references).

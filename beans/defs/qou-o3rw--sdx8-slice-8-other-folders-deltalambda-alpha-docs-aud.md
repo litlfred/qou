@@ -10,8 +10,8 @@ tags:
     - strangler
     - stabilization
 created_at: 2026-12-22T17:40:00Z
-updated_at: 2026-12-23T11:01:00Z
-parent: qou-sdx8
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-sdx0
 ---
 
 Slice 8 of qou-sdx8, carved 2026-12-22 by measuring `python3 scripts/nonexact-compute-audit.py --json` on main 63191e01e9 (clusters rootfind, fit, identify only). This slice: 43 files, rootfind 35, fit 24, identify 19.
@@ -92,3 +92,6 @@ _2026-12-22T19:17:47Z_ — Batch 4 READY PR #17566 (Refs #17527, head `cdd412473
 - **2026-12-23T10:05:00Z (antigravity swarm):** Post-merge Ready PR **`#18230`** (`Refs #17527`, branch `antigravity/sdx8-rootfind-identify-postmerge-2026-12-23`, head `ad9be74134a9`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 163 open PRs): drained **6 probes / 18 non-exact sites** (`4 rootfind + 5 fit + 7 identify + 2 precision`; exact `CRootOf` via `exact_algebraic`, `certified_poly_roots`, Legendre CF certification, 5 proved Bernoulli B_3 & Dirichlet L(3, chi_5) identities; 3/3 witnesses value-identical).
 
 - **2026-12-23T11:01:00Z (antigravity swarm):** Post-merge Ready PR **`#18256`** (`Refs #17527`, `Refs #12609`, branch `antigravity/sdx8-rootfind-identify-saddle-batch2-2026-12-23`, head `d1555d06931d`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 177 open PRs): drained **19 non-exact hits** (`6 saddle-compute + 1 rootfind + 8 fit + 1 identify + 3 precision`) across 5 probes (`tetraplectic_nahm` `saddle-compute 6->0`, `which_functional` exact Kronecker LP `gap -> 0.0`, `wedderburn_sdp_extreme_point` spectral certificate, `qbeta_residue_followup_pslq_periods` Legendre CF, `regular_rep_modulus_spread` exact H_3(q) Wedderburn-Artin `1+1+2+2` error `6.5e-20 -> 2.3e-41` & `>120s -> 22.6s`). Exhausts 100% of fast/moderate genuinely drainable `rootfind`/`identify`/`fit`/`saddle-compute` targets.
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from task `qou-sdx8` to nearest legal ancestor `qou-sdx0` (`task` cannot have a `task` parent).

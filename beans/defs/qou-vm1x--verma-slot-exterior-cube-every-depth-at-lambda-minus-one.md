@@ -5,8 +5,8 @@ title: 'Verma slot: braided exterior cube vanishes at every depth at λ = −1 (
 status: todo
 type: task
 created_at: 2026-12-27T04:15:00Z
-updated_at: 2026-12-27T04:15:00Z
-parent: qou-nyo9
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-mfx2
 ---
 
 Owner thread "Narrow the mass tower's unknowns" (N18 level premise). Audit:
@@ -60,3 +60,6 @@ Next routes:
 
 ## 2026-12-29 status
 Carl tapped "Paper and Lean PR" (08:00Z). PR #21499 (stacked on #20405, ready): prop:verma-cube-lambda-minus-one, proof, remark on fixed-q exceptions. Lean: AskeyWilsonTridiagonal (tridiagonality), QRacahJacobiData (q-Racah data solve both AW recursions, reflection symmetry, recurrence uniqueness). Two independent reviews, all fixes applied, verdict recorded. Main (Lean 4.35) merged into #20394, #20405, #21499; all Lean compiles on 4.35; gates pass. Open: q₀ ∉ Z (exact full rank to depth 23 at the 16-digit value). Next: merge manager lands #20405 then #21499.
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from task `qou-nyo9` to nearest legal ancestor `qou-mfx2` (`task` cannot have a `task` parent).

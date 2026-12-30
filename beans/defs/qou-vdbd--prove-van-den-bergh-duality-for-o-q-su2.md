@@ -1,4 +1,5 @@
 ---
+# qou-vdbd
 $schema: bean/1.0.0
 title: 'Prove Van den Bergh duality for O_q(SU(2)) in all degrees'
 status: completed

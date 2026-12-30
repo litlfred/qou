@@ -9,8 +9,8 @@ tags:
     - filtration
     - hecke
 created_at: 2026-12-17T13:37:44Z
-updated_at: 2026-12-25T14:06:17Z
-parent: qou-ifwe
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-stm0
 ---
 
 Owner, 2026-12-17, verbatim: "work filtration story. keep chipping away"; idea: "we may have disconnected graphs that come together at higher filtration"; follow-up: "can we prove iteratively all L?"
@@ -23,3 +23,6 @@ Children: qou-fst1 (first PR), qou-fst2 (census b0/Brunnian predicates), qou-fst
 
 ## 2026-12-25 — epic goal re-checked, stays open (thread "Drain work items on epics")
 All listed children are closed. The owner's directive is open-ended ("keep chipping away", "can we prove iteratively all L?"), so this is not done just because no children are left. The next step is a child bean for the all-L statements that are still open.
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from epic `qou-ifwe` to nearest legal milestone ancestor `qou-stm0` (`epic` requires a `milestone` parent).

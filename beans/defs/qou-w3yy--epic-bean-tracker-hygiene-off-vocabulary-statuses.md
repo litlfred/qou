@@ -6,7 +6,7 @@ status: in-progress
 type: epic
 priority: high
 created_at: 2026-09-26T10:50:40Z
-updated_at: 2026-12-25T14:06:17Z
+updated_at: 2026-12-30T00:01:49Z
 parent: qou-5vkl
 ---
 
@@ -59,3 +59,16 @@ Left, and why: 31 open orphans are mathematics or research beans (e.g. `qou-jpyb
 
 ## 2026-12-25 — epic goal re-checked, stays open (thread "Drain work items on epics")
 Re-measured on beans 7845459e. No off-vocabulary statuses are left (the 17 'status: open' beans are now todo) and no parents are broken. Orphan open beans are 7 of 1,570 (0.4%), down from 83%. Still left: 7 orphans (bcdrlsnx, ub28, atpth8ap7, uqt3drnxcok, kbeq, shom, yrxx) and 27 open beans whose parent is a task. Close once those are re-parented.
+
+## 2026-12-29 — Live Re-Measurement & Hygiene Sweep across 8,614 Bean Files (`8,628` entries in `beans/defs/`, Worker S2 `qou-sw29`)
+Re-measured `origin/cat/cat-harness/beans` (`+2,147` `.md` bean files since the 2026-12-03 `6,467`-file audit) with `beans check`, `scripts/check-beans.sh`, and `cat-harness-tools/scripts/check-bean-parents.ts`:
+- **Frontmatter & duplicate-ID repairs (`scripts/check-beans.sh`: `88 -> 5` lines; `0` duplicate IDs; `0` off-vocabulary `status:` advisories):**
+  - Fixed **36** Shape-3 files missing opening `---` (`qou-cbrt`, `qou-isp1`, `qou-itr3`, `qou-elwx..qou-elyd`).
+  - Fixed **46** files missing line-2 `# <id>` header (skipped **1** `< 2h` active-writer-locked bean: `qou-cr35`, created `2026-12-29T23:18:09Z`; remaining 4 lines in `check-beans.sh` are non-bean `beans/defs/README.md`).
+  - Resolved **2** duplicate bean IDs via `git mv`: `qou-tcl4--time-clean-ups-... -> qou-tclu` (preserving 2026-11-27 `qou-tcl4--g4-flavour-rank-one-a-ge-2.md`) and `qou-2ilf--prove-cited-result-... -> qou-2ilg` (preserving `qou-2ilf.md` icosahedral lift cited in `owner-rulings.md`).
+- **Parent-hierarchy & orphan repairs (`check-bean-parents.ts`: `118 -> 1` finding across `1,411` open beans):**
+  - Fixed **26** `epic-under-epic` violations (re-pointed to nearest legal milestone ancestor with dated notes).
+  - Fixed **1** `parent-not-higher` feature-under-feature violation (`qou-rat8`: `qou-3fdg -> qou-dk7p`).
+  - Fixed **18** `parent-type` task-under-task violations (re-pointed to nearest legal epic/milestone ancestor with dated notes; skipped **1** active-sibling-locked bean `qou-en18` under `qou-en17`).
+  - Assigned accurate topical parents to **93** open orphan non-milestone beans (`0` `no-parent` open beans remaining across all 8,614 `.md` files).
+- **Held exclusions verified untouched:** `0` `status: open` beans exist under `qou-cj0x` / `qou-lg0x` (untouched); `< 2h` `qou-cr35` and active sibling beans (`qou-en18`, `qou-ho13`, `qou-sw29`, etc.) untouched. Keeping `qou-w3yy` `in-progress` only until `< 2h` lock expires on `qou-cr35` and `qou-en18` finishes.

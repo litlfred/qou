@@ -5,9 +5,9 @@ title: 'EPIC: M_tower from the categorical Markov tower (Wedderburn blocks, Frob
 status: in-progress
 type: epic
 priority: high
-parent: qou-mfx1
+parent: qou-10v9
 created_at: 2026-11-30T12:10:00Z
-updated_at: 2026-11-30T12:10:00Z
+updated_at: 2026-12-30T00:01:49Z
 ---
 
 Owner, 2026-11-30, verbatim: "We should be able to go from the categorical definition of a mouse [Markov] Tower and look it down through the whataburn [Wedderburn] blocks and what not and the frobenius bearing [pairing] and get something like the mass Tower formula that we have or something akin to it. We just need to make sure that we break up all the operators and figure out the characters that are being represented and keep track of all the explanation [exponentials] and poly logarithms. What do we need to do? What gaps do we need to close?" Then "go" (probes P1-P3 before the principles) and "dispath multple agens?" (parallelise).
@@ -32,3 +32,6 @@ Established at dispatch (from the code, computations/_li_2_q_util.py li_2_q + li
 - F2 DONE, merged (Lean markovWeights_two_slot_factor: grouped Markov cumulant ≡ 0; z² = disconnected moment). Owner: pair term from word order → F2b (same session).
 - 12:45Z: this epic is now under milestone qou-mfx1 ("Fix the mass formula"); the def → polylog work moved to sibling epic qou-mfx2.
 - 17:45Z: P1–P3 and A1–A5 are done (see docs/audits/2026-11-30-mtower-open-questions.md); B.3 done; B.1 partly (e = q − σ is the Jones projection inside R_k, Lean on TL₂/TL₃). #10489 is going to main.
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from epic `qou-mfx1` to nearest legal milestone ancestor `qou-10v9` (`epic` requires a `milestone` parent).

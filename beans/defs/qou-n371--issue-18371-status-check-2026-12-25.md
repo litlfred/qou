@@ -9,7 +9,8 @@ tags:
     - n-table
     - result-completeness
 created_at: 2026-12-25T18:10:00Z
-updated_at: 2026-12-25T18:10:00Z
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-nt00
 ---
 
 Findings for GitHub issue #18371 ("Top-level named choices: prove what follows, state what stays chosen"), checked read-only on main 0cf9fb3600c by thread "Drain Vol III–VI completeness findings". No content changed. Rows belong to the N/F-table swarm.

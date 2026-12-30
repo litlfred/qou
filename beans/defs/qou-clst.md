@@ -1,4 +1,5 @@
 ---
+# qou-clst
 $schema: bean/1.0.0
 title: 'Cox-Little-Schenck, Prop. 4.3.3 and (7.1.4): sections of a toric divisor are counted by lattice points; Lam-Pylyavskyy Prop. 2.1'
 status: completed

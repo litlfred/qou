@@ -9,8 +9,8 @@ tags:
     - stabilization
     - witness-sweep
 created_at: 2026-12-22T17:20:00Z
-updated_at: 2026-12-27T22:55:00Z
-parent: qou-5glq
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-trd0
 ---
 
 Witness sweep shard-02, main 8e2a805994. Each prints a REFUSED / BLOCKED / DASHBOARD MOVED guard and exits 1 by design, because its inputs are convention-C rungs or the c_2..c_10 rungs are recorded unresolved. The committed witness stays as the historical run. Done when each is either re-derived under convention D once its inputs exist (see qou-cds1) or retired to fsh-guts.
@@ -31,3 +31,6 @@ Claimed by thread "Drain stability beans, slice 4 of 5" (PR #20785). Starting wi
 ## 2026-12-27 22:55Z retire 2, keep 2 (swarm manager pick under owner rule 2026-12-06)
 - Retired to fsh-guts (bin aabba7d35d; PR #20785 commit 72344334d8): qbeta_braid_nf_sdp_offset_probe, qbeta_closed_form_wiring_n4_to_n10. Witnesses kept as records. braid_nf helper copied into qbeta_lorentzian_gram_offset_probe (payload identical).
 - Remaining open: qbeta_ck_q_difference_kernel_on_corrected_probe and qbeta_ck_recurrence_first_cut, waiting on qou-cds1 (c_2..c_10 rungs). Bean stays open until they run.
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from task `qou-5glq` to nearest legal ancestor `qou-trd0` (`task` cannot have a `task` parent).

@@ -8,8 +8,8 @@ priority: normal
 tags:
     - lean-cache
 created_at: 2026-12-15T08:10:00Z
-updated_at: 2026-12-27T14:26:00Z
-parent: qou-sfms
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-swrm
 ---
 
 Issue #14584. lean-direct reports an error at `end_to_end` in `QOU/Core/LightningPath.lean` on main 90fa964061. The source compiles: the restored Lake cache has oleans for `QOU.MassTheory.MassDerivation`, `QOU.Observations.Calculations` and `QOU.Observations.CODATAChain` built before the 2026-12-11 symbolic restatement. Rebuilding those three in order (each rc 0) makes LightningPath compile with no errors (measured 2026-12-15, thread "Drain the stability backlog chores").
@@ -35,3 +35,6 @@ Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). L
 On main 801f7d798f, after scripts/lean-cache-restore.sh (base seed + refresh addon + gap addon; 3697 mathlib + 3465 QOU oleans), LightningPath.lean does NOT compile straight away: an imported module olean is missing (QOU.Core.CategoricalInstanton), because the cache predates main. scripts/lean-direct-cone.sh QOU.Core.LightningPath then had to compile 440 modules. First pass: 304 ok, 2 errors, 116 blocked. Both errors were "environment already contains" a name moved into a split submodule (cLiTwoExt, regularTetrahedron): the parent oleans QOU.Transcendental.QCalculus.ComplexDilogarithm and QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity stayed the pre-split 2026-12-08 copies although the run listed them ok. A second pass rebuilt them; then all 440 are ok and LightningPath compiles with no error. The original end_to_end mismatch is gone.
 
 Still not met: a fresh restore alone does not give a clean LightningPath. The fix is a reseed of the refresh addon from current main (scripts/lean-publish-refresh-oleans.sh), which is the merge steward's Lean cache lane; this thread does not push cache branches. Side finding for that lane: on the first cone pass a split parent module can keep its stale olean while being reported ok; run the cone twice or remove stale parent oleans before trusting it.
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from task `qou-sfms` to nearest legal ancestor `qou-swrm` (`bug` cannot have a `task` parent).

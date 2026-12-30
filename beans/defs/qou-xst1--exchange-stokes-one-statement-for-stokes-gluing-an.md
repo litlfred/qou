@@ -6,7 +6,8 @@ status: in-progress
 type: epic
 priority: normal
 created_at: 2026-12-28T17:27:40Z
-updated_at: 2026-12-28T17:27:40Z
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-rtxm
 ---
 
 litlfred 2026-12-28: "make sure all downstream work well. see what this can clean up and simplify in lean and expostioion"; "can we restate non-abeleain stokes proofs on this?"; flat gluing round an edge "should be something just like" Yekutieli.

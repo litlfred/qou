@@ -1,4 +1,5 @@
 ---
+# qou-tilt
 $schema: bean/1.0.0
 title: 'Prove that tilting modules of U_q(sl_2) are the summands of tensor powers'
 status: in-progress

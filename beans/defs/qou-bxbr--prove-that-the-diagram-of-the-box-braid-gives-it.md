@@ -1,4 +1,5 @@
 ---
+# qou-bxbr
 $schema: bean/1.0.0
 title: 'Prove that the diagram of the box braid gives its skein tree (prop:box-braid-irreducibility)'
 status: completed

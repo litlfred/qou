@@ -10,8 +10,8 @@ tags:
     - vacuum-ring
     - pre-transcription
 created_at: 2026-12-17T12:01:25Z
-updated_at: 2026-12-17T12:29:16Z
-parent: qou-ifwe
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-stm0
 ---
 
 Owner directive (litlfred, 2026-12-17, verbatim):
@@ -39,3 +39,6 @@ Note: Any restatement of an existing monograph block's mathematical claim follow
   `V0`: `749` Lean / `1,572` `.md`; `V1`: `1,416` Lean / `123` `.md`; `V2`: `569` Lean / `1,081` `.md`; `A1` (`QU`): `14` Lean / `57` `.md`; `A2` (`QOU`): `27` Lean / `739` `.md`; `T3_T4` (post-`τ`): `1,340` Lean (`T3=291`, `T4=1,049`) / `898` `.md`.
 - **Over-Hypothesis Debt Totals:** `field_on_ring_algebra = 705` (`593` Lean, `112` `.md`); `chiral_q_on_bar_even = 18` Lean; `overbundled_qou_axiom = 157` (`7` Lean, `150` `.md`); `gratuitous_post_tau_fibre = 1,148` Lean (`74 / 87` in `QOU/StandardModel/`, `22 / 24` in `QOU/EightfoldWay/`).
 - **Strategic Synthesis Pillar (`qou-sm5m`, owner directive 2026-12-17):** Strangulation is explicitly directed at exposing the **Five Universal Master Theorems** from which all 27 SM Lagrangian terms and 26 parameters descend.
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from epic `qou-ifwe` to nearest legal milestone ancestor `qou-stm0` (`epic` requires a `milestone` parent).

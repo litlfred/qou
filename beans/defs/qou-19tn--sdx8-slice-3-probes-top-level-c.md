@@ -10,8 +10,8 @@ tags:
     - strangler
     - stabilization
 created_at: 2026-12-22T17:40:00Z
-updated_at: 2026-12-23T09:01:00Z
-parent: qou-sdx8
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-sdx0
 ---
 
 Slice 3 of qou-sdx8, carved 2026-12-22 by measuring `python3 scripts/nonexact-compute-audit.py --json` on main 63191e01e9 (clusters rootfind, fit, identify only). This slice: 53 files, rootfind 85, fit 10, identify 17.
@@ -98,3 +98,6 @@ _2026-12-22T20:31:58Z_ — Batch 4 READY PR #17627 (Refs #17539, head `f4ab758ba
 - Remaining 21 files triaged: 1 slow (~17m) computable (`the_torsion_half_is_not_an_invariant_probe`), 8 open-PR-conflicted (6 in #17409, 1 in #17458, 1 in #17574), 2 missing VM libs (`snappy`/`cypari`: route74/75), 10 genuine multi-term PSLQ/Borel-Pade/LP-SDP study probes (exclusion candidates).
 
 - **2026-12-23T09:01:00Z (antigravity swarm):** All 4 `qou-19tn` (`sdx8` slice 3) PRs (`#17541`, `#17568`, `#17579`, `#17627`) are now **MERGED** onto `origin/main`! Releasing claim (`in-progress -> todo`) for any remaining slow/blocked slice-3 tail.
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from task `qou-sdx8` to nearest legal ancestor `qou-sdx0` (`task` cannot have a `task` parent).

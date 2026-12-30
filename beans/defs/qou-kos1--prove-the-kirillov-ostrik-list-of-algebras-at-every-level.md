@@ -1,4 +1,5 @@
 ---
+# qou-kos1
 $schema: bean/1.0.0
 title: 'Prove the Kirillov-Ostrik list of algebras at every level'
 status: in-progress

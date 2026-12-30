@@ -9,8 +9,8 @@ tags:
     - constructive
     - axioms
 created_at: 2026-11-29T17:05:00Z
-updated_at: 2026-12-07T20:25:00Z
-parent: qou-ifwe
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-stm0
 ---
 
 There are 4,074 noncomputable definitions. 2,280 touch ℝ or ℂ, and those belong to qou-dk7p and qou-b86f. The other 1,794 are noncomputable for algebraic reasons, such as Classical.choose, Polynomial and Finsupp operations, or a choice-based instance. Triage them by cause, using decls.csv.gz in /mnt/project-files/constructive-strata-2026-11-29/. Make a def computable where the cause is local (a missing Decidable instance or a chosen witness); where the cause is in Mathlib, record it. Medium. Each edit waits on the owner's go.
@@ -30,3 +30,6 @@ Batch 3 (40 files with no olean, cone-build each first, ~5 min/file): 5 done and
 
 
 2026-12-08: batch 3c in PR #13249 (head 76857652744): 57 keywords dropped in 17 files, verified on the warm cache. 14 files had none to drop. Skipped (broken on main): MathlibExt/AffineGroupPoints, MathlibExt/DividedPowerSL2Tower, QOU/BraidsAndKnots/HAdicDrinfeld/TowerBase, QOU/Core/HeckeBlockBondCubicY311. 69 modules fail to compile on main (report: /mnt/project-files/constructive-strata-2026-12-07/lean-direct-all-2026-12-08.tsv).
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from epic `qou-ifwe` to nearest legal milestone ancestor `qou-stm0` (`epic` requires a `milestone` parent).

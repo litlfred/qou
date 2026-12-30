@@ -2,14 +2,15 @@
 # qou-hvti
 $schema: bean/1.0.0
 title: "The volume of a cusped hyperbolic 3-manifold is a topological invariant"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T14:50:00Z
-updated_at: 2026-12-27T15:10:00Z
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-pcit
 ---
 
 Pages use Mostow-Prasad rigidity to speak of "the" volume of a knot complement. The volume part follows from the relative simplicial volume (`QOU.HyperbolicVolume.exists_relative_simplicialVolume_of_finite`): if two hyperbolic 3-manifolds of finite volume, not compact, are homeomorphic, then their volumes are equal.
@@ -43,3 +44,6 @@ Advice, not a condition: step 3 says that the complement of the shrunk horoballs
 2026-12-27 15:30Z: the reader's condition is met at eff41d6cd8: the page says that every complete orientable structure is such a quotient, citing Culler for the lift; step 3 gives the reason for compactness. Card posted.
 
 **Condition settled, read at eff41d6cd8.** The page says that the group lifts to SL₂(ℂ), citing Culler, and step 3 gives the reason for compactness. Both are right.
+
+## 2026-12-29 status-lag close (qou-y48h Batch 2)
+Verified 100% landed on `origin/main` (`728e4fdb41c8`) via merged PR `#20851` (`merge_commit_sha=dd94f8551ed`, commit `eff41d6cd8`), closing Issue `#20825`: `QOU.HyperbolicVolume.volume_eq_of_homeomorph` (`0 sorry`, standard axioms only) and `folio/quantum-observable-universe/mass-archimedean-realisation/hyperbolic-volume-topological-invariant.{ts,md}` (with second-reader condition settled at `eff41d6cd8`) are live on `origin/main`. Rule §13a verified (`0` open conjecture references).

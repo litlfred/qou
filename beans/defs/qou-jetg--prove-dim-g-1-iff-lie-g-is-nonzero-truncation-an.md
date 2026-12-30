@@ -1,4 +1,5 @@
 ---
+# qou-jetg
 $schema: bean/1.0.0
 title: 'Prove dim G >= 1 iff Lie(G) is nonzero, truncation and TG = G x Lie G (prop:jet-prolongation)'
 status: completed

@@ -6,7 +6,8 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-26T12:10:00Z
-updated_at: 2026-12-26T12:10:00Z
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-ifwe
 ---
 
 Thread "Port the QuantumSl2 R-matrix chain to Module.End" (Carl: "Keep draining", Dec 26).

@@ -10,7 +10,8 @@ tags:
     - compute-accuracy
     - proton-radius
 created_at: 2026-12-27T17:20:00Z
-updated_at: 2026-12-27T17:20:00Z
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-myts
 ---
 
 Claimed by thread "Close the Lamb shift and Balmer accuracy gap" (PR 19854 branch claude/project-thread-6y4fbw).

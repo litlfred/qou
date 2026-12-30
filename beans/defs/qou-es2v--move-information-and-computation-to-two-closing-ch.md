@@ -5,7 +5,8 @@ status: in-progress
 type: feature
 priority: high
 created_at: 2026-12-28T22:38:53Z
-updated_at: 2026-12-29T00:23:14Z
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-aajn
 ---
 
 Owner approval 2026-12-28 22:32Z, card cmsg_01H9cBvdoT3vcjHkS7QAyTqg2WBYQMLBgGLBzVLuhquEaC, option 'Approve, Information first'. Issue https://github.com/litlfred/qou/issues/21446. Plan https://claude.ai/artifact/SEqREPDFXzyFf2VELnRRhh.

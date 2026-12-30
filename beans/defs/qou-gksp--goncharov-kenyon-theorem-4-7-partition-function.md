@@ -1,4 +1,5 @@
 ---
+# qou-gksp
 $schema: bean/1.0.0
 title: 'Goncharov-Kenyon Theorem 4.7 (partition function, uniqueness) and Lemma 5.11 (star-triangle as four mutations)'
 status: completed

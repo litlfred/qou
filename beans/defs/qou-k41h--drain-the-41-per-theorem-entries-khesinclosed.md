@@ -9,8 +9,8 @@ tags:
     - lean-strangler
     - per-theorem
 created_at: 2026-12-27T02:56:36Z
-updated_at: 2026-12-27T02:56:36Z
-parent: qou-brw5
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-pcit
 ---
 
 The proof of Khesin's Theorem 2.5 (qou-uw6v, issue 18485, branch `claude/khesin-suitable-paths-179835`) has one statement per file. `scripts/transcendental-per-theorem-audit.py` first counted 105 of these files as elementary. 62 were moved to `MathlibExt/CurvePieces/` and 2 unused ones were dropped. 41 remain, each with debt 1.
@@ -27,3 +27,6 @@ Cones/{NrmAddLe, NrmSegmentLe}, EndLoops/{NrmEnd, NrmMid, NrmTip}, FlatPotential
 
 - the audit's words for analysis include the measure-theoretic ones, with fixtures in `--selftest` (owner's choice), or the 21 are drained otherwise;
 - each of the 20 is restated for an abstract gauge, a set of times or a chart-free map and moved out of `QOU/Transcendental/`, or merged into the one file that uses it.
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from task `qou-brw5` to nearest legal ancestor `qou-pcit` (`task` cannot have a `task` parent).

@@ -2,14 +2,15 @@
 # qou-elwh
 $schema: bean/1.0.0
 title: "Correct the easy points of the Jones polynomial: eight, not six"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-28T14:10:00Z
-updated_at: 2026-12-28T14:10:00Z
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-pcit
 ---
 
 Thread "Prove cited information and knot results in Lean" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21298
@@ -37,3 +38,6 @@ Two remarks, not clauses. The old author notes of 2026-12-07 and 2026-11-28 on t
 This corrects a cited fact, so it needs the owner's card.
 
 **Clause settled, read at 672e753517.** The page says "at every other non-zero algebraic `t`". This is the only change to the texts and the Lean files since e67502bb3a, so the signature holds for this head, with no open clause.
+
+## 2026-12-29 status-lag close (qou-y48h Batch 2)
+Verified 100% landed on `origin/main` (`728e4fdb41c8`) via merged PR `#21305` (`merge_commit_sha=8b1fbbed226`, commits `e67502bb3a` & `672e753517`), closing Issue `#21298`: `jvw_tractable_orders_every_item` (`JonesTractableOrdersSets.lean`, `0 sorry`) and all four target pages (`jvw-tractable-orders`, `skein-transseries-grade-and-counting-decision-barrier`, `qou-p-neq-np`, `p-vs-np-framing-intro`) with the second-reader clause settled are live on `origin/main`. Rule §13a verified (`0` open conjecture references).

@@ -9,8 +9,8 @@ tags:
     - constructive
     - axioms
 created_at: 2026-11-29T17:05:00Z
-updated_at: 2026-12-07T20:00:00Z
-parent: qou-ifwe
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-stm0
 ---
 
 Nine Lean axioms declared in qou, which 17 declarations depend on: HoefsmitMatrix_hecke_relation and HoefsmitMatrix_braid_relation (QOU.HeckeAlgebra.Hoefsmit), heckeFormalGenerator_T_relation (QOU.HeckeAlgebra.Formal), MarkovTrace_markov_axiom (QOU.HeckeAlgebra.MarkovTrace), three IwahoriHeckeAlgebra central-idempotent axioms (QOU.BraidKnot.IwahoriHeckeAPI), weierstrass_diff_eq_axiom (QOU.Archimedean.WeierstrassProjection) and b1_holds_at_row (QOU.AppendixSurreals.B1HyperbolicRowsTheorem). Check each against the open-conjecture ledger b9cj before working on it. Then either discharge it as a theorem, or make it an explicit hypothesis so the declarations using it get a real stratum. Medium.
@@ -28,3 +28,5 @@ Re-measured on main 9c4af644b with a comment-aware scan: the Lean library declar
 
 #12969 merged. The class it added was false as stated (ZMod 11, lambda=(3,2): a hook-5 denominator of (5) vanishes and x/0=0 changes Z_5 while D_(3,2) stays nonzero). PR #13019 corrects the hypothesis to 1+q^2 != 0 and q^(2k) != 1 for 1<=k<=n, then **proves** it: y_lambda_cyclotomic_via_recipe is a theorem, P_lambda = prod_cells (q^(2i) - q^(4+2j)) in Z[X], class removed. Also partitionFunctionZ_closed_form: Z_n(q) = (1+q^2)^n in any field under those hypotheses. Axioms [propext, Classical.choice, Quot.sound]. After #13019 merges nothing in this epic is assumed; left only: a census re-run on a reseeded cache, then close.
 
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from epic `qou-ifwe` to nearest legal milestone ancestor `qou-stm0` (`epic` requires a `milestone` parent).

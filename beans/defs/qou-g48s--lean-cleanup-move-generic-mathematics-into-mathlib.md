@@ -9,8 +9,8 @@ tags:
     - constructive
     - lean-cleanup
 created_at: 2026-11-29T14:25:21Z
-updated_at: 2026-12-02T00:48:02Z
-parent: qou-ifwe
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-stm0
 targets:
     - 'rem:mathlib-upstreaming-laurent-pl-links'
 ---
@@ -44,3 +44,6 @@ The two-tier layout (owner 2026-11-23, bean qou-lnkg, landed PR #9364 via qou-lr
 
 
 - **2026-12-03T13:23Z (session_0151ZZJy1AVkFZ7kVUxgipSw), triage (excluding qou-lwoj):** no new movable item found beyond what is recorded. A and the module-map pass are done; the 64 pure-math files in lib QOU still need the owner's classification call (card already posted 2026-11-29). New generic work from this session lands directly in MathlibExt with Mathlib-style namespaces (MathlibExt/HurwitzExpLog.lean, extending HurwitzSeries). Waiting on owner.
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from epic `qou-ifwe` to nearest legal milestone ancestor `qou-stm0` (`epic` requires a `milestone` parent).

@@ -1,4 +1,5 @@
 ---
+# qou-rjsp
 $schema: bean/1.0.0
 title: 'Identify the Specht modules in the general-r Rosso-Jones formula (prop:rj-canonical-inner-product)'
 status: completed

@@ -8,8 +8,9 @@ priority: high
 tags:
     - reorg-2026-12-29
 created_at: 2026-12-29T16:38:00Z
-updated_at: 2026-12-29T20:20:00Z
+updated_at: 2026-12-30T00:01:49Z
 related: [qou-es2v]
+parent: qou-aajn
 ---
 
 **Status 2026-12-29 20:20Z: handed over; nobody is working on this now** (owner, 20:18Z: "agent taking over. stand down."). Step 1 is done: PR 21590 merged to main at 19:23Z. No branch or PR is open. The large moves have not started; they wait for the notation PR (see Waits on).

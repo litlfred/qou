@@ -6,7 +6,8 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-23T05:05:36Z
-updated_at: 2026-12-23T09:18:00Z
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-ifwe
 ---
 
 Drain the real-analysis counters that the Bost-Connes, Kohno and type III_1 proofs add (issue #17946, branch claude/project-thread-7qhxct).

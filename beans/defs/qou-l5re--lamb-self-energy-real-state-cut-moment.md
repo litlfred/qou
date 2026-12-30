@@ -10,7 +10,8 @@ tags:
     - compute-accuracy
     - conjecture-tracking
 created_at: 2026-12-27T16:40:00Z
-updated_at: 2026-12-29T18:38:48Z
+updated_at: 2026-12-30T00:01:49Z
+parent: b9cj
 ---
 
 Tracks the open conjecture `conj:lamb-self-energy-real-state`

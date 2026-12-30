@@ -7,8 +7,8 @@ type: task
 tags:
     - lean-formalisation
 created_at: 2026-12-23T01:09:49Z
-updated_at: 2026-12-23T01:09:49Z
-parent: qou-g7f9
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-pcit
 targets:
     - 'prop:borel-partial-resolution'
 ---
@@ -68,3 +68,6 @@ On `claude/project-thread-7txkb2` (head after merge of main bd42d0a383; no PR ye
 ## 2026-12-23 update: general form, all merge checks clean
 
 Moved the corollary to `MathlibExt/RationalKFractionField.lean` (namespace `FractionFieldK`), head ef5e7d6c3f38: for a Dedekind domain R that is a finite free ℤ-module and any fraction field K of R, `nonempty_rationalK_equiv : Nonempty (RationalK K m ≃ₗ[ℚ] RationalK R m)` for m ≥ 2, from `ArithmeticStability R K` alone. Number fields: R := 𝓞 F, K := F (instances resolve). Strangler ratchet clean (the Transcendental crossing is gone). Remaining: discharge `ArithmeticStability` from the de Rham thread's theorem once its files reach main; owner card for the PR.
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from task `qou-g7f9` to nearest legal ancestor `qou-pcit` (`task` cannot have a `task` parent).

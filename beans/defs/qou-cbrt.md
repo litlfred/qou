@@ -1,3 +1,4 @@
+---
 # qou-cbrt
 $schema: bean/1.0.0
 title: "Cube root of q from the volume form of colour"

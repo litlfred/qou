@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T13:56:57Z
-updated_at: 2026-12-29T23:26:04Z
+updated_at: 2026-12-30T00:01:49Z
 parent: qou-5vkl
 ---
 
@@ -97,3 +97,12 @@ Scanned the last section of all 102 open children for a stated closing condition
 
 ## 2026-12-29 pass over open descendants of milestone qou-5vkl (Worker S2, qou-sw29)
 Read the full body and last section of all eligible open `qou-5vkl` descendants (`139` open before pass; respected `< 2h` single-writer lock and active sibling exclusions). Verified PR merge status via GitHub REST API and live `origin/main` @ `34ebbd0a6ca1` state + Rule-13a conjecture checks before flipping **9** completed beans (`139 -> 130` open `qou-5vkl` descendants): `qou-6irj` (#20785), `qou-5qgy` (#21319), `qou-yoqw` (#21323), `qou-f32q` (#21573/#21562), `qou-qrs1` (#18825), `qou-mbl2` (#20290), `qou-flgf` (#20692), `qou-vrtx` (#20749), and `qou-6qu2` (32/32 Group A-E PRs merged). Intentionally left open: `qou-qzvs` (18/18 children done, but cited by 10 `-- Ref: [leitner2026]` Lean conjecture classes under Rule 13a), `qou-lpc1` (still needs Lean cache reseed), `qou-s2gt` (patch not yet on `main`), `qou-9f1c` (#8010/#9104 still open under `qou-rlqb`), and beans whose closing PRs remain unmerged (`qou-vstf` cat-harness-tools#2756; `qou-ghum` cat-harness-tools#2750 + sci#373; `qou-lpf6` #20255; `qou-1bug` #20368; `qou-lei1` #21393; `qou-4jbd`/`qou-9hrk`/`qou-jv66`/`qou-kvok`/`qou-xcpn` #21410; `qou-aue6` #21414).
+
+## 2026-12-29 — Batch 2 verified status-lag closures (Worker S2, `qou-sw29`)
+Swept remaining open `qou-5vkl` descendants (including newly frontmatter-repaired beans from `qou-w3yy`) and R5-N7 stabilization beans against `origin/main` (`728e4fdb41c8`) and GitHub PR/Issue state (Rule §13a `0` open conjecture references verified on each):
+- Closed **4** additional 100%-merged status-lag beans (`13` total across Batches 1–2):
+  1. `qou-isp1` — PR `#21559` merged (`169ca762e829`, `StrandsSplit.lean` & 5 independent-strand blocks live on `main`).
+  2. `qou-swlk` — PR `#20631` merged (`419431713b5`, Issue `#20607` closed `2026-12-27`, quantum Schur–Weyl proof links + second-reader fixes live on `main`).
+  3. `qou-elwh` — PR `#21305` merged (`8b1fbbed226`, Issue `#21298`, `jvw_tractable_orders_every_item` + 8 Jones easy points live on `main`).
+  4. `qou-hvti` — PR `#20851` merged (`dd94f8551ed`, Issue `#20825`, `QOU.HyperbolicVolume.volume_eq_of_homeomorph` + `thm:hyperbolic-volume-topological-invariant` live on `main`).
+- Verified genuinely partial / open PRs kept open (`qou-aue6` `#21414` open, `qou-1bug` `#20368` open + `pre-transcription-audit.py --check` rc=1, `qou-4jbd`/`qou-9hrk`/`qou-jv66`/`qou-kvok` `#21410` open, `qou-lpf6` `#20255` open, `qou-uf8n` `#20933` open, `qou-8bxv` `#20353`/`#20395` open).

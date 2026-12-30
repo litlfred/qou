@@ -10,11 +10,12 @@ tags:
     - tracking
     - observations
 created_at: 2026-12-26T22:50:00Z
-updated_at: 2026-12-27T01:10:00Z
+updated_at: 2026-12-30T00:01:49Z
 targets:
     - 'conj:q-plancherel-asymptotic-skeleton'
     - 'thm:q-plancherel-row-law'
     - 'prop:q-plancherel-identities'
+parent: b9cj
 ---
 
 Tracks conj:q-plancherel-asymptotic-skeleton. The law of large numbers with rate 4qn/(1-q^2) and the conjugation and fake-degree identities are proved on branch `claude/qplancherel-identities` (thm:q-plancherel-row-law, prop:q-plancherel-identities).

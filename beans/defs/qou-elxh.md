@@ -1,3 +1,4 @@
+---
 # qou-elxh
 $schema: bean/1.0.0
 title: "Descent and jets on the tangent group of SU(2); the dagger of a twisted antipode"
@@ -8,7 +9,8 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-28T22:23:00Z
-updated_at: 2026-12-28T22:23:00Z
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-pcit
 ---
 
 Thread "Prove cited information and knot results in Lean" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21437

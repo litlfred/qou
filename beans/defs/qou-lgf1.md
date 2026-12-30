@@ -1,4 +1,5 @@
 ---
+# qou-lgf1
 $schema: bean/1.0.0
 title: 'Prove the decay of the lattice Green function used in the Rydberg scale balance'
 status: completed

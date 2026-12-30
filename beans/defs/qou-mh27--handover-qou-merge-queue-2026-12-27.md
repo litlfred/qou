@@ -9,7 +9,8 @@ tags:
     - merge-queue
     - handover
 created_at: 2026-12-27T02:35:00Z
-updated_at: 2026-12-27T03:35:00Z
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-swrm
 ---
 
 ## For the new qou merge manager

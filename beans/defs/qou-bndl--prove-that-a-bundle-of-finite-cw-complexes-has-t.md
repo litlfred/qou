@@ -1,4 +1,5 @@
 ---
+# qou-bndl
 $schema: bean/1.0.0
 title: 'Prove that a bundle of finite CW complexes has the product cell structure (prop:euler-char-stability)'
 status: completed

@@ -1,4 +1,5 @@
 ---
+# qou-rdbx
 $schema: bean/1.0.0
 title: 'Correct, then prove, the rigid dualizing complex of O_q(SU(2)) (ex:rigid-dualizing-brings)'
 status: completed

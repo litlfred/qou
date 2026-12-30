@@ -6,8 +6,8 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-19T14:50:00Z
-updated_at: 2026-12-19T16:40:00Z
-parent: qou-n2aa
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-vo9t
 ---
 
 Fix bean for the named premise class `CentralExtension.Cech.Genus4.BringKappaZeroAgreesWithModel`
@@ -61,3 +61,6 @@ Still open, and the reason this bean stays open: the step "such a surface is Bri
 
 - kernel-check the single generating-vector class;
 - prove the isomorphism with the dart model `deg3_icosahedral_surface`.
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from task `qou-n2aa` to nearest legal ancestor `qou-vo9t` (`task` cannot have a `task` parent).

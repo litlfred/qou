@@ -8,8 +8,8 @@ priority: high
 tags:
     - implicit-rules
 created_at: 2026-12-27T04:35:00Z
-updated_at: 2026-12-27T04:35:00Z
-parent: qou-nt00
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-0uga
 ---
 
 litlfred, 2026-12-27 04:04Z: *"Make sure we keep track of all implicit rules in the appropriate tracking tables"*, *"And add to the work items too"*, *"Derive"*.
@@ -39,3 +39,6 @@ In that track the isospin energy depends only on the total isospin of the word, 
 Every rule in the index is derived, shown not to matter, or ruled by litlfred as a named choice.
 
 Index of all rules: `docs/audits/2026-12-27-implicit-rules-ledger.md` on branch claude/project-thread-bivb08.
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from epic `qou-nt00` to nearest legal milestone ancestor `qou-0uga` (`epic` requires a `milestone` parent).

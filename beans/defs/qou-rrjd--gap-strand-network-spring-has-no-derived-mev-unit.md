@@ -6,10 +6,11 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-29T21:45:00Z
-updated_at: 2026-12-29T21:45:00Z
+updated_at: 2026-12-30T00:01:49Z
 targets:
     - 'prop:colour-ladder-massive-kenyon-chain'
     - 'prop:braid-stiffness-damping'
+parent: qou-0uga
 ---
 
 Owner question 2026-12-29 21:17Z (thread "Fit light and heavy nuclei together"): "So we are missing something like a spring constant derivation in the qou/ volume One?"

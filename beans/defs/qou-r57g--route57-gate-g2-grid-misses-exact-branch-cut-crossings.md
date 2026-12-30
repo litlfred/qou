@@ -10,8 +10,8 @@ tags:
     - qbeta
     - science-finding
 created_at: 2026-12-23T02:09:00Z
-updated_at: 2026-12-23T02:09:00Z
-parent: qou-sdx9
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-sdx0
 ---
 
 Discovered during the `qou-sdx9` `grid` cluster exact-compute sweep (PR #17925). Left untouched on `main` pending owner/science review.
@@ -27,3 +27,6 @@ Replacing the discrete grid with the exact linear/quadratic continuum equations 
 
 ## Action needed
 Owner/science review of Route 57 Gate G2 and whether the probe verdict & any citing blocks need an owner card / retraction or path deformation.
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from task `qou-sdx9` to nearest legal ancestor `qou-sdx0` (`bug` cannot have a `task` parent).

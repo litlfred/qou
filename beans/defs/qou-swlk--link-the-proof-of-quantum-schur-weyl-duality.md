@@ -1,14 +1,14 @@
 ---
 # qou-swlk
 title: "Link the paper's own proof where quantum Schur-Weyl duality is still cited"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T11:36:00Z
-updated_at: 2026-12-27T11:36:00Z
+updated_at: 2026-12-30T00:01:49Z
 parent: qou-5vkl
 targets:
     - 'prop:quantum-schur-weyl-duality'
@@ -46,3 +46,6 @@ The links to `prop:gauge-hecke-braid-three-faithful` and `prop:truncated-categor
 Advice, not conditions:
 - `hecke-mass-element-remark` and `hecke-mass-trace-proof` use the other half of the duality (every equivariant map comes from H_n) without a condition. This bean asks for the hypothesis where a claim depends on it: a field and q not a root of unity.
 - Not touched by this change, but in a paragraph it edits: `knot-particle-dictionary` says that V^(⊗n) carries a faithful B_n-action. For n = 3 this is proved in the paper at generic q; for general n it is, as far as the reader knows, an open question.
+
+## 2026-12-29 status-lag close (qou-y48h Batch 2)
+Verified 100% landed on `origin/main` (`728e4fdb41c8`) via merged PR `#20631` (`merge_commit_sha=419431713b5`, commits `ff6b4f3c619`..`d2ca948b4af`), closing Issue `#20607` (`closed_at=2026-12-27T16:48:59Z`): all passages re-pointed to `prop:quantum-schur-weyl-duality`, `prop:gauge-hecke-braid-three-faithful`, and `prop:truncated-category-every-root` with both second-reader corrections (`62fb5f849ac`) and agreement reviews (`d2ca948b4af`) live on `origin/main`. Rule §13a verified (`0` open conjecture references).

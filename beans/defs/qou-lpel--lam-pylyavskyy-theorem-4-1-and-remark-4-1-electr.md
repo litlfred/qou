@@ -1,4 +1,5 @@
 ---
+# qou-lpel
 $schema: bean/1.0.0
 title: 'Lam-Pylyavskyy Theorem 4.1 and Remark 4.1: electrical relations for exponentials'
 status: completed

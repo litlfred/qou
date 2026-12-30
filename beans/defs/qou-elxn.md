@@ -1,3 +1,4 @@
+---
 # qou-elxn
 $schema: bean/1.0.0
 title: "Compatibility of the braid action with the lifting theorem"
@@ -8,7 +9,8 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-29T00:38:00Z
-updated_at: 2026-12-29T00:38:00Z
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-pcit
 ---
 
 Thread "Prove cited information and knot results in Lean" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21462

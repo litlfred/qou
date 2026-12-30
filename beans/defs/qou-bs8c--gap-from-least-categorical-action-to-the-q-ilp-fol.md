@@ -5,7 +5,8 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-28T17:50:44Z
-updated_at: 2026-12-28T19:06:27Z
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-xst1
 ---
 
 Tracks what the pairing page (`sec:vacuum-pairing`, dynamics-of-the-vacuum) and the observation chapter (`chap:photon-observation`) leave underived. Owner 2026-12-28 16:40Z, verbatim: "to we have folding <--> q-ILP <--> non-abelian Stokes/yekutieli fully derived from minimizing categorical action, cap, cup, transcription and R matrix formulation for a photon/particle interaction? for a particle/particle interfation?"

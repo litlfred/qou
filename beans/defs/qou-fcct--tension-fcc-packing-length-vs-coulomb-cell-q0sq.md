@@ -9,8 +9,8 @@ tags:
     - stability
     - nuclear-radius
 created_at: 2026-12-04T16:50:00Z
-updated_at: 2026-12-22T10:37:10Z
-parent: qou-usft
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-8lxd
 targets:
     - 'conj:coulomb-cell-fibre-steps'
     - 'conj:linear-spectral-measure'
@@ -40,3 +40,6 @@ Newer than this bean's last note: commits 44ce9423f6 and 0857e9b218 (2026-12-13)
 
 ## 2026-12-22 evidence from qou-uk3z (relayed from the Bohr thread)
 Preregistered out-of-sample probe, branch claude/project-thread-fw5x6e, computations/probes/uk3z_mirror_out_of_sample/: fixed law (3/5)·α·ΔZ(Z−1)·m_π/A^{1/3} on 28 mirror pairs, A = 9..75. Mean ratio 1.040 (pass), range 0.786..1.091 (pass), slope vs A^{1/3} +0.096 against bar 0.05 (FAIL). Magnitude holds; the A^{1/3} radius law is not flat — same direction as this tension. Measured values: evidence for choosing the radius law, never inputs to a proof.
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from task `qou-usft` to nearest legal ancestor `qou-8lxd` (`task` cannot have a `task` parent).

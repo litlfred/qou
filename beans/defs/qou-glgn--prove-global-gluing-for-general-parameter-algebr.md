@@ -1,4 +1,5 @@
 ---
+# qou-glgn
 $schema: bean/1.0.0
 title: 'Prove global gluing for general parameter algebras and changes of cover (prop:global-gluing)'
 status: completed

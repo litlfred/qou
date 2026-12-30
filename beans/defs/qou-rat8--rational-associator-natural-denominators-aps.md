@@ -6,8 +6,8 @@ status: in-progress
 type: feature
 priority: normal
 created_at: 2026-12-05T00:40:00Z
-updated_at: 2026-12-22T19:40:29Z
-parent: qou-3fdg
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-dk7p
 ---
 
 Carl (Dec 4 2026, 6:46 PM ET): "And the rational tower forms". Source: braided-literature-gaps survey item (Alekseev–Podkopaeva–Ševera, arXiv:1002.2331).
@@ -43,3 +43,6 @@ PR #17456 merged 2026-12-22 (eight Lean results). What this item still needs is 
 **2026-12-23, PR #18138 merged** (12:19Z, merge commit `5844ef16e2`). On main now. The lifting step at degrees d >= 10 for `exp(x/2)`, listed as missing on 2026-12-22, is covered by the theorem in `AllLevels.lean`. Session: https://claude.ai/code/session_01Qmmkt5a1xDRYx8MVsKzHEq
 
 **2026-12-23, PR #18343 merged** (15:28Z, merge commit `de4b3c844b`, issue #18340). The rational-associator files no longer assume an integral domain: their results hold over any commutative ℚ-algebra (nontrivial where a theorem descends to ℚ), and descent has a version over any commutative ring with a retraction (`Descent.lean`, `exists_of_baseChange_of_retraction`). Session: https://claude.ai/code/session_01Qmmkt5a1xDRYx8MVsKzHEq
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from feature `qou-3fdg` to nearest legal epic ancestor `qou-dk7p` (`feature` requires an `epic` or `milestone` parent).

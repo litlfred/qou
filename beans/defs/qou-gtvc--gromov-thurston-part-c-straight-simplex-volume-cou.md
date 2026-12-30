@@ -1,4 +1,5 @@
 ---
+# qou-gtvc
 $schema: bean/1.0.0
 title: 'Gromov–Thurston part (c): straight-simplex volume counting, Σ aσ vol(str σ) = Vol(M) and Vol(M) ≤ v‖M‖'
 status: completed

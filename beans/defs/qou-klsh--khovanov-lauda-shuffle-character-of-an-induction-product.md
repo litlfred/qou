@@ -1,4 +1,5 @@
 ---
+# qou-klsh
 $schema: bean/1.0.0
 title: 'Khovanov-Lauda 2009, Prop. 2.16 and Lemma 2.20: the character of an induction product is the quantum shuffle'
 status: completed

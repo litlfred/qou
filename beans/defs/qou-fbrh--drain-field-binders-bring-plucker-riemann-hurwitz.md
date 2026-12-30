@@ -9,8 +9,8 @@ tags:
     - lean-strangler
     - base-ring
 created_at: 2026-12-23T11:15:00Z
-updated_at: 2026-12-24T05:44:03Z
-parent: qou-brw5
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-pcit
 ---
 
 PR 18168 adds 68 Lean files (BringGenus, Plucker, RiemannHurwitz, BringTritangent*) with field binders: 82 base-ring crossings (67 field-class, 15 field-tactic) and 66 new post-transcription modules.
@@ -31,3 +31,6 @@ litlfred allowed (card, "Allow the 11 files") the function-field version of Reye
 
 ## 2026-12-24 08:05Z PR 18830: 8 more files
 litlfred allowed (card, "Open it, merge when checks pass") the Riemann surface proof of Reyes-Carocca Theorem 2: `RiemannHurwitz/{BringPoints,CanonicalEmbedding,CoordinateDifferential,PlaceOverPoint,QuarticPoints,SeparatingSubfield,SimpleWeights}` (field-bound, stage 4) and `SequenceSpan` (any ring, stage 3).
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from task `qou-brw5` to nearest legal ancestor `qou-pcit` (`task` cannot have a `task` parent).

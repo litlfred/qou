@@ -7,8 +7,8 @@ type: task
 tags:
     - lean-formalisation
 created_at: 2026-12-22T23:07:54Z
-updated_at: 2026-12-23T00:50:00Z
-parent: qou-g7f9
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-pcit
 ---
 
 Part 5 of the list on qou-g7f9 (Borel's rank theorem, issue #17599). Interface agreed with the lead thread; the torus coordinates and all constants stay explicit, because Borel's growth conditions on forms need them.
@@ -67,3 +67,6 @@ Needed: (a) compatibility: the component at a place of StarDot.gs/dot/coef is th
 
 ## 2026-12-23T05:10:00Z — measure steps (a), (b) groundwork pushed
 StarGramSchmidt.map_dot/map_coef/map_gs (GS commutes with star ring homs, e.g. the projection E -> F_w); MathlibExt/StarGramSchmidtOrth.lean: dotForm, orth_eq_gs, sqLen_eq_dot, coeff_eq_coef (StarDot GS = LatticeReduction.orth over a field with trivial star; transport to EuclideanSpace R by LatticeSiegelGram.sqLen_gram/coeff_gram with c = 1). Next: (c) Hermitian Siegel volume over C^n as one Transcendental theorem mirroring SiegelVolume.lean (needs a StarDot lemma: GS of the frame proj v 1 (v (j+1)) is gs v (j+1); unitary split of C^{n+1} by OrthonormalBasis extension; coefficient along v in a disc of area pi u^2 |v|^2; scaling by a real r multiplies volume by r^{2n^2}); then (d) cone Haar measure on G^1 and covolume.
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from task `qou-g7f9` to nearest legal ancestor `qou-pcit` (`task` cannot have a `task` parent).

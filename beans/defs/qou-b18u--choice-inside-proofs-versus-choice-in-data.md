@@ -9,8 +9,8 @@ tags:
     - constructive
     - axioms
 created_at: 2026-11-29T17:05:00Z
-updated_at: 2026-12-03T13:56:00Z
-parent: qou-ifwe
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-stm0
 ---
 
 27,420 S2 declarations touch neither ℝ nor ℂ. They get Classical.choice only because Mathlib uses it inside proofs (Fin.fintype, Finset.range, Field.toEuclideanDomain, Nat.instAtLeastTwoHAddOfNat). qou cannot remove that without changing Mathlib. Proposal: add a stratum, S2p, for declarations whose choice occurs only inside Prop-valued subterms, so that the data is computable and choice-free. The scanner would also track which subterms are proofs. That separates what qou can make constructive from Mathlib's floor. Research item. It decides how S2 is reported, and changes no content.
@@ -23,3 +23,6 @@ Proposal and proxy in PR #10961 (docs/audits/2026-12-03-constructive-strata-axio
 ## 2026-12-07T17:30Z (session_01Qmmkt5JSL8XN7vNxhvt1L4)
 
 Draft #11780 (choice-in-data 'databits' column and the s2p_* summary keys) is re-applied onto current main in PR #12969. The scanner runs on QOU.Core.AntipodeDetermined: 262 rows, exit 0. The full census on a refreshed cache is still to run.
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from epic `qou-ifwe` to nearest legal milestone ancestor `qou-stm0` (`epic` requires a `milestone` parent).

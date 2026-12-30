@@ -9,7 +9,8 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T16:35:00Z
-updated_at: 2026-12-27T16:35:00Z
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-pcit
 ---
 
 `rem:markov-curl-twist` and `prop:convention-d-is-hecke-twist` cite Turaev, Kassel and EGNO for: the curl of the braiding is the twist, and pivotal structures correspond to balancings through the Drinfeld isomorphism. Lean on main has the curl for the pivotal structure of a given twist (`T0KinkLemma`, `T0NegativeKinkLemma`), and no page states it.

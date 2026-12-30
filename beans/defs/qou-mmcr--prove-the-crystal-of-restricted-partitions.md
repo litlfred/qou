@@ -1,4 +1,5 @@
 ---
+# qou-mmcr
 $schema: bean/1.0.0
 title: 'Prove that the restricted partitions form the crystal component of the empty partition'
 status: in-progress

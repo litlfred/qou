@@ -9,7 +9,8 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-28T10:34:25Z
-updated_at: 2026-12-28T10:34:25Z
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-pcit
 ---
 
 Thread "Prove cited information and knot results in Lean" (R5-N7). Issue #21259.

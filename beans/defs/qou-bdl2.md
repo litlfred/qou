@@ -1,4 +1,5 @@
 ---
+# qou-bdl2
 title: "Bergman's Diamond Lemma (Theorem 1.2) in the source's generality: partial orders, all four conditions"
 status: completed
 type: task

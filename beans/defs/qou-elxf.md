@@ -1,3 +1,4 @@
+---
 # qou-elxf
 $schema: bean/1.0.0
 title: "Hochschild homology in low degrees: one Lean theorem for every claim"
@@ -8,7 +9,8 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-28T21:49:00Z
-updated_at: 2026-12-28T21:49:00Z
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-pcit
 ---
 
 Thread "Prove cited information and knot results in Lean" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21426

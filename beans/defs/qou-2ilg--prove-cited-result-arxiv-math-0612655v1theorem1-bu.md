@@ -1,5 +1,5 @@
 ---
-# qou-2ilf
+# qou-2ilg
 $schema: bean/1.0.0
 title: Prove cited result arxiv-math-0612655v1#theorem:1 (butruille2010) in Lean
 status: completed
@@ -8,7 +8,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:21Z
-updated_at: 2026-12-23T17:29:21Z
+updated_at: 2026-12-30T00:01:49Z
 parent: qou-5vkl
 ---
 
@@ -138,3 +138,6 @@ Then Myers-Steenrod for X.
 - Reading of the source: strict nearly Kähler, and homogeneous under automorphisms of the nearly Kähler structure (errata (a) and (b) in `ButruilleHomogeneousNearlyKahler.lean`).
 
 2026-12-28 (19): PR #21267 is merged (DR-3616). `cited-result-audit.py` lists `arxiv-math-0612655v1#theorem:1` as proved. Done.
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-issued bean ID from duplicate `qou-2ilf` (already owned by `qou-2ilf.md` icosahedral lift, cited in `docs/coordination/owner-rulings.md`) to `qou-2ilg`.

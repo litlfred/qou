@@ -7,8 +7,8 @@ type: task
 tags:
     - lean-formalisation
 created_at: 2026-12-22T22:21:00Z
-updated_at: 2026-12-22T22:39:00Z
-parent: qou-8e6n
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-pcit
 ---
 
 Work package 3 of `/mnt/project-files/weil-riemann-roch/PLAN.md`, on top of the Riemann–Roch files R1–R16 there.
@@ -31,3 +31,6 @@ C1.lean–C8.lean and C-README.md (theorem table, compile order) are in the proj
 - K/k any separable algebraic extension: `ConstExt.exists_functionField`, `tensor_functionField`, `genus_eq` (needs no hypothesis on the constant field), `constants_closed`.
 - k finite, [K:k] = r: `ncard_places₁/₂` = gcd(d, r), `primeDeg_place₁/₂` = d / gcd(d, r); the general form is for a maximal ideal of any commutative k-algebra (`ncard_primesOver`, `finrank_of_mem_primesOver`).
 Left open: entry into qou, after PR #17603 merges and the owner says yes on a card.
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from task `qou-8e6n` to nearest legal ancestor `qou-pcit` (`task` cannot have a `task` parent).

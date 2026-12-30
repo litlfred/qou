@@ -1,4 +1,5 @@
 ---
+# qou-lk41
 title: 'Lukac (math/0110119) Lemma 4.1: the closure of a Hecke idempotent is an eigenvector of the meridian map'
 status: completed
 type: task

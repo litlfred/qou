@@ -1,3 +1,4 @@
+---
 # qou-itr3
 $schema: bean/1.0.0
 title: 'Two ideal triangulations of any cusped 3-manifold, hyperbolic or not, compute the same volume of a representation'

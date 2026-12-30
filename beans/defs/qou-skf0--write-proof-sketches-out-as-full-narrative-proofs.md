@@ -8,8 +8,8 @@ tags:
     - narrative-proof
     - proof-sketch
 created_at: 2026-12-18T18:55:00Z
-updated_at: 2026-12-28T07:14:01Z
-parent: qou-uisz
+updated_at: 2026-12-30T00:01:49Z
+parent: qou-lpep
 ---
 
 Owner, 2026-12-18 (thread "Add proof sketch and Lean-verified labels"): *"dispatch agent to work sketches -> full proofs. put in appropriate milestone"*. Milestone qou-lpep (Exposition & paper), epic qou-uisz (Fill missing narrative proofs).
@@ -243,3 +243,6 @@ The two q-geometric Langlands sketches are done on a local branch, and the owner
 - Classical limit: the rank-one torus case on the projective line is proved for every unit q, including q = 1 and roots of unity. The general statement stays a conjecture under cj1f2, and its sketch is retired.
 
 All 16 ratchets are clean.
+
+## 2026-12-29 tracker hygiene (qou-w3yy)
+Re-pointed `parent` from epic `qou-uisz` to nearest legal milestone ancestor `qou-lpep` (`epic` requires a `milestone` parent).
