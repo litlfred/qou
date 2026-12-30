@@ -187,6 +187,23 @@
         "notes": "Lean proof contains compilation errors.",
         "severity": "minor",
         "evidence": "Lean proof contains compilation errors."
+      },
+      {
+        "field_hash": {
+          "md": "738d726d8bac",
+          "ts": "50a13631f3ef",
+          "lean": "e9174fe6d424",
+          "lean_statement": "1ec9ef0ffd6c"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch5",
+          "version": "v1"
+        },
+        "reviewed_tree": "930cb7606492b0efc009124708b326abfb3402fc",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 5): .ts manifest is kind definition (def:hadron-half-life, renamed from prop:hadron-half-life); wall-side-proof has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-narrative-lean-equiv": [

@@ -21,5 +21,6 @@
   },
   "DOI": "10.1007/BF01206187",
   "URL": "https://doi.org/10.1007/BF01206187",
-  "note": "Verified 2026-12-18 from doi.org record (T6-lit). Prior art for P1 (y_t = g_U as a coupling relation). Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+  "note": "Verified 2026-12-18 from doi.org record (T6-lit). Prior art for P1 (y_t = g_U as a coupling relation). Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md).",
+  "issue": "1-2"
 }
