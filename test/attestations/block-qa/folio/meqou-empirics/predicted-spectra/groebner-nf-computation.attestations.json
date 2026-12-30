@@ -425,6 +425,21 @@
         "severity": "minor",
         "evidence": "The multi-generator claim is stated four times across three sections: the heading 'The Pauli factor is a multi-generator phenomenon'; then 'Irrep separation demands the multi-generator interaction ... This requires the full Groebner--Shirshov normal form.'; then the heading 'The $6\\times6$ transfer matrix provides no shortcut'; then, as that section's closer, 'The Pauli factor $F_{Pauli}$ is irreducibly multi-generator. No per-generator transfer matrix can compute it.' The final pair is a section-closing restatement of a claim the eigenvalue computation two sentences earlier has just established.",
         "notes": "Structural, not edited. Proposed fix: delete 'The Pauli factor $F_{Pauli}$ is irreducibly multi-generator.' and keep only 'No per-generator transfer matrix can compute it.', which is the sharper statement and the one the eigenvalue argument actually licenses."
+      },
+      {
+        "field_hash": {
+          "md": "b172ef143b9d",
+          "ts": "fa4239d1e60f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 8): the four-time multi-generator restatement was replaced by the concise section 'The Pauli factor is a character ratio' deriving F_Pauli^{(A)} once."
       }
     ],
     "trap-performed-warmth": [
@@ -478,6 +493,21 @@
         "severity": "minor",
         "evidence": "Three agentless nominalisations in the argumentative sections, where clarity matters most: 'Irrep separation demands the multi-generator interaction, determining how $\\sigma_0$ and $\\sigma_1$ act together.' (nominal subject plus a participle with no clear head), 'This quantity eludes the $2\\times2$ transfer matrix.' ('eludes' for 'cannot be computed by'), and 'Adjacency correlation represents the non-commutative coupling between neighbouring crossings.' ('represents' for 'is').",
         "notes": "Structural, not edited. Proposed fix for the first: 'Separating the irreps requires knowing how $\\sigma_0$ and $\\sigma_1$ act together, which no single generator determines.' Two content items reported to the batch: (i) 'The weight grows exponentially' sits directly beside 'This scales by $q-q^{-1}\\approx0.209$', a factor below 1, so the two sentences pull opposite ways and the reader cannot tell whether h(l) growth is meant to dominate; (ii) 'For $^{16}O$ at strand 8, $\\sigma_7\\sigma_8$ appears 52,230 times' - a 3-braid indexing convention sigma_0..sigma_{A-2} puts sigma_8 at 10 strands, so the strand-count indexing needs stating."
+      },
+      {
+        "field_hash": {
+          "md": "b172ef143b9d",
+          "ts": "fa4239d1e60f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 8): 'Irrep separation demands the multi-generator interaction...' and 'This quantity eludes the 2x2 transfer matrix.' were removed in the character-ratio rewrite."
       }
     ]
   }
