@@ -7,7 +7,7 @@ type: task
 priority: high
 parent: qou-swrm
 created_at: 2026-12-29T23:01:54Z
-updated_at: 2026-12-30T18:45:27Z
+updated_at: 2026-12-30T19:00:26Z
 ---
 
 ## Role & Peer Coordination
@@ -100,3 +100,4 @@ updated_at: 2026-12-30T18:45:27Z
 - `2026-12-30T18:15:21Z`: active `merge-steward` (`+12h merge+repin` through `23:44Z`); Train 12C running (13 PRs `#21859–#21875`); 5/6 siblings active; `Paper PDF 52804456379` green.
 - `2026-12-30T18:30:30Z`: active `merge-steward`; Train 12D advancing (`#21869/#21874` landed); Option P2 PRs `#2779` & `#391` in CI; `S8` on HOW-TO-BUILD docs; 6/6 slots active.
 - `2026-12-30T18:45:27Z`: active `merge-steward`; Train 12D landing (106+ PRs); Train 13 queued (19+ PRs); S5 Slice K2 `#21901` & S7 Batch 6 `#21899` ready; Option P2 CI checking.
+- `2026-12-30T19:00:26Z`: active `merge-steward`; Train 12D done (111+ PRs); Train 13 running (33 PRs `#21863–#21915`); `cat-harness-tools#2779` merged, `folio-assistant-sci#391` attempt=2 running.
